@@ -2906,20 +2906,28 @@
             // showed with no X, or the X hid the old video. The owning outer
             // card is queued instead. Lockup channel tags land on the inner
             // lockup too, and need the same mapping.
-            _collectMutationCards(mutations, into = []) {
+            //
+            // `arrived` (a Set or WeakSet) collects the cards that are new to
+            // the page: the added node or something inside it. A card reached
+            // by walking up from an added lockup was already there, and the
+            // Subscriptions load guard must not count it as a loaded page.
+            _collectMutationCards(mutations, into = [], arrived = null) {
                 const selectors = this._VIDEO_SELECTORS;
+                const queue = (card, added) => {
+                    const host = this._outermostCardHost(card);
+                    into.push(host);
+                    if (arrived && (host === added || added?.contains?.(host))) arrived.add(host);
+                };
                 for (const m of mutations || []) {
                     if (m.type === 'attributes') {
                         const card = m.target?.closest?.(selectors);
-                        if (card) into.push(this._outermostCardHost(card));
+                        if (card) queue(card, null);
                         continue;
                     }
                     for (const node of m.addedNodes || []) {
                         if (node.nodeType !== 1) continue;
-                        if (node.matches?.(selectors)) into.push(this._outermostCardHost(node));
-                        node.querySelectorAll?.(selectors).forEach(el => {
-                            into.push(this._outermostCardHost(el));
-                        });
+                        if (node.matches?.(selectors)) queue(node, node);
+                        node.querySelectorAll?.(selectors).forEach(el => queue(el, node));
                     }
                 }
                 return into;
@@ -2933,6 +2941,14 @@
             _loadBatchEntry(element, hidden) {
                 if (this._isNestedCardHost(element)) return null;
                 return { element, hidden };
+            },
+
+            // One card of a mutation batch: judge it, and hand back a
+            // statistics entry only when the card is new to the page. A reused
+            // slot is judged again but was counted when it first arrived.
+            _judgeMutationCard(element, arrived) {
+                const hidden = this._processVideoElementWithResult(element);
+                return arrived?.delete(element) ? this._loadBatchEntry(element, hidden) : null;
             },
 
             _processVideoElement(element) {
@@ -3799,6 +3815,10 @@
                 // cancelling a prior batch for a new mutation flush does not
                 // drop unprocessed items.
                 let pendingMutationCards = [];
+                // Queued cards that are new to the page and not judged yet.
+                // Only these are load statistics; a reused slot being judged
+                // again was counted when it first arrived.
+                const arrivedCards = new WeakSet();
                 const scheduleMutationBatch = () => {
                     if (!pendingMutationCards.length) return;
                     // Dedupe: a card that matches the selector AND sits inside
@@ -3807,14 +3827,13 @@
                     const cards = [...new Set(pendingMutationCards)];
                     pendingMutationCards = [];
                     const handle = runBudgetedElementBatch(cards, (el) => {
-                        const wasHidden = this._processVideoElementWithResult(el);
+                        const entry = this._judgeMutationCard(el, arrivedCards);
                         // processBatch only drains the buffer while subs
                         // auto-loading is UNBLOCKED, but the push site was
                         // unguarded — so a blocked feed accumulated DOM
                         // references without bound until Resume or a
                         // navigation. The statistics these feed are only
                         // meaningful while loading is running anyway.
-                        const entry = this._loadBatchEntry(el, wasHidden);
                         if (entry && !this._subsLoadState.loadingBlocked) {
                             batchBuffer.push(entry);
                         }
@@ -3864,7 +3883,7 @@
                             }
                         }
                     }
-                    this._collectMutationCards(mutations, pendingMutationCards);
+                    this._collectMutationCards(mutations, pendingMutationCards, arrivedCards);
                     // Insert the Astra group in the same mutation turn that
                     // creates/replaces YouTube's masthead controls. Waiting a
                     // second painted the native buttons first, then shifted

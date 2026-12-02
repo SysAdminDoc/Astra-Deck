@@ -86,6 +86,11 @@ class FakeElement {
         this.parentElement = null;
     }
     matches(selector) { return selectorMatches(selector, this); }
+    contains(other) {
+        for (let node = other; node; node = node.parentElement) if (node === this) return true;
+        return false;
+    }
+
     closest(selector) {
         for (let node = this; node; node = node.parentElement) {
             if (selectorMatches(selector, node)) return node;
@@ -283,6 +288,70 @@ test('a slot whose new lockup has no links yet drops the old id stamp', () => {
         assert.equal(slot.dataset.ytkitVideoId, undefined,
             'a stale stamp would let a later read act on the previous video');
         assert.equal(slot.classList.contains('ytkit-video-hidden'), false);
+    } finally {
+        restore();
+    }
+});
+
+test('only cards new to the page count toward the Subscriptions load statistics', () => {
+    // The load guard reads each batch as "a page that just arrived". A reused
+    // slot is judged again, but it was counted when it first arrived.
+    const { feature, grid, restore } = setup();
+    try {
+        const arrived = new WeakSet();
+        const slot = new FakeElement('ytd-rich-item-renderer');
+        slot.appendChild(lockup('AAAAAAAAAAA'));
+        grid.appendChild(slot);
+        feature._collectMutationCards([{ type: 'childList', target: grid, addedNodes: [slot] }], [], arrived);
+        assert.ok(arrived.has(slot), 'a card added to the grid is a new arrival');
+        arrived.delete(slot);
+
+        // A continuation page lands as one container holding its cards.
+        const page = new FakeElement('div');
+        const paged = page.appendChild(new FakeElement('ytd-rich-item-renderer'));
+        paged.appendChild(lockup('BBBBBBBBBBB'));
+        grid.appendChild(page);
+        feature._collectMutationCards([{ type: 'childList', target: grid, addedNodes: [page] }], [], arrived);
+        assert.ok(arrived.has(paged), 'a card inside an added container is a new arrival');
+
+        const queued = feature._collectMutationCards([recycle(slot, 'CCCCCCCCCCC')], [], arrived);
+        assert.ok(queued.includes(slot), 'the reused slot is still queued to be judged');
+        assert.ok(!arrived.has(slot), 'but it is not a new arrival');
+
+        const inner = slot.querySelector('yt-lockup-view-model');
+        feature._collectMutationCards([
+            { type: 'attributes', target: inner, attributeName: 'data-ytkit-lockup-channels', addedNodes: [] }
+        ], [], arrived);
+        assert.ok(!arrived.has(slot), 'a late channel tag is not a new card either');
+    } finally {
+        restore();
+    }
+});
+
+test('a judged card reports to the load statistics once, when it arrives', () => {
+    const { feature, grid, restore } = setup({ hidden: ['HHHHHHHHHHH'] });
+    try {
+        const arrived = new WeakSet();
+        const slot = new FakeElement('ytd-rich-item-renderer');
+        slot.appendChild(lockup('AAAAAAAAAAA'));
+        grid.appendChild(slot);
+        feature._collectMutationCards([{ type: 'childList', target: grid, addedNodes: [slot] }], [], arrived);
+        const first = feature._judgeMutationCard(slot, arrived);
+        assert.ok(first && first.element === slot, 'the arrival is one statistics entry');
+        assert.equal(first.hidden, false);
+
+        // The slot is reused for a hidden video: judged, hidden, not recounted.
+        feature._collectMutationCards([recycle(slot, 'HHHHHHHHHHH')], [], arrived);
+        assert.equal(feature._judgeMutationCard(slot, arrived), null,
+            'a reused slot would read as a page that arrived already hidden');
+        assert.equal(slot.classList.contains('ytkit-video-hidden'), true, 'it is still judged');
+
+        // Judging the same arrival twice (a requeued batch) counts it once.
+        const next = grid.appendChild(new FakeElement('ytd-rich-item-renderer'));
+        next.appendChild(lockup('HHHHHHHHHHH'));
+        feature._collectMutationCards([{ type: 'childList', target: grid, addedNodes: [next] }], [], arrived);
+        assert.equal(feature._judgeMutationCard(next, arrived)?.hidden, true);
+        assert.equal(feature._judgeMutationCard(next, arrived), null);
     } finally {
         restore();
     }
