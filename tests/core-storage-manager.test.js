@@ -215,3 +215,43 @@ test('two managers on one window both flush their debounced writes on unload', (
         global.document = priorDocument;
     }
 });
+
+test('a save made while the page is going away is written at once', () => {
+    // Watch time and the resume position save from their own pagehide
+    // handlers. Those ran after the only unload flush (beforeunload), so the
+    // value sat behind a 500 ms timer that died with the page: each tab close
+    // dropped the last stretch of watch time and the final resume position.
+    const factory = loadFactoryIntoFreshGlobal();
+    const handlers = { window: {}, document: {} };
+    const options = {};
+    const priorWindow = global.window;
+    const priorDocument = global.document;
+    try {
+        global.window = { addEventListener: (type, fn, opts) => { handlers.window[type] = fn; options[type] = opts; } };
+        global.document = { addEventListener: (type, fn) => { handlers.document[type] = fn; } };
+        const backing = makeBackingStore();
+        const cache = factory({ ...backing, getSaveDebounceMs: () => 60000 });
+        cache._initUnloadFlush();
+        const written = () => backing.writeLog.filter(e => e.kind === 'many').map(e => e.entries);
+
+        cache.set('queued', 1);
+        assert.deepEqual(written(), [], 'an ordinary save waits for the debounce');
+        assert.equal(options.pagehide?.capture, true, 'the page-hiding flag must be up before feature handlers run');
+        handlers.window.pagehide();
+        assert.deepEqual(written(), [{ queued: 1 }], 'pagehide flushes what was already queued');
+
+        // A feature's own pagehide handler runs next and saves its last value.
+        cache.set('resume', { time: 615 });
+        assert.deepEqual(written(), [{ queued: 1 }, { resume: { time: 615 } }]);
+        assert.equal(cache._saveTimeout, null, 'nothing is left waiting on a timer');
+
+        // Back from the back/forward cache: saves are debounced again.
+        handlers.window.pageshow();
+        cache.set('later', 2);
+        assert.equal(written().length, 2);
+        clearTimeout(cache._saveTimeout);
+    } finally {
+        global.window = priorWindow;
+        global.document = priorDocument;
+    }
+});

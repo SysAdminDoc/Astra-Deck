@@ -21,6 +21,9 @@
     let storageFlushBackoffMs = 0;
     let storageFlushFailureCount = 0;
     let storageFlushInFlight = null;
+    // True from pagehide until the page is shown again (a back/forward cache
+    // restore). While it is set, a write does not wait behind another one.
+    let pageHiding = false;
     // Settings save() surfaces its own failures (rollback + role=alert toast)
     // and the flush retries with backoff, but fire-and-forget auxiliary writes
     // — watch progress, sticky-chat layout, the low-power backup — never
@@ -500,7 +503,7 @@
                 error: new Error('Extension context invalidated. Reload the page.')
             });
         }
-        if (storageFlushInFlight) {
+        if (storageFlushInFlight && !pageHiding) {
             // Serialize flushes: with two set() calls in flight, an OLDER
             // failed flush could merge-back and retry its stale values over
             // a NEWER value the competing flush already persisted, leaving
@@ -532,7 +535,7 @@
         // Never rejects: failures merge back for retry. The resolved
         // { ok, error } result is how callers that need write confirmation
         // (e.g. the settings-import transaction) observe a failed flush.
-        storageFlushInFlight = chrome.storage.local.set(writes).then(() => {
+        const flush = chrome.storage.local.set(writes).then(() => {
             // Success — clear any backoff so the next flush runs on the
             // normal debounce schedule instead of the failure cadence.
             storageFlushBackoffMs = 0;
@@ -565,7 +568,13 @@
             schedulePendingStorageFlush();
             reportPersistentStorageFailure(error, Object.keys(writes));
             return { ok: false, error };
-        }).finally(() => {
+        });
+        // The page is going away with a write still in flight. Waiting behind
+        // it would leave these values to a continuation that never runs once
+        // the page is gone, so they went out now, alongside it. The store
+        // still receives the two in the order they were sent.
+        if (storageFlushInFlight) return flush;
+        storageFlushInFlight = flush.finally(() => {
             storageFlushInFlight = null;
         });
         return storageFlushInFlight;
@@ -614,7 +623,11 @@
         if (storageFlushGuardsInstalled) return;
         const flush = () => { void flushPendingStorageWrites(); };
         window.addEventListener('beforeunload', flush, { capture: true });
-        window.addEventListener('pagehide', flush, { capture: true });
+        window.addEventListener('pagehide', () => {
+            pageHiding = true;
+            flush();
+        }, { capture: true });
+        window.addEventListener('pageshow', () => { pageHiding = false; });
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'hidden') flush();
         });

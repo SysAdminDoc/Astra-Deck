@@ -63,6 +63,7 @@ const DEFAULT_ECHO_TTL_MS = 1500;
             _cache: {},
             _dirty: new Set(),
             _saveTimeout: null,
+            _pageHiding: false,
             _recentLocalWrites: new Map(),
 
             _serialize(value) {
@@ -126,7 +127,22 @@ const DEFAULT_ECHO_TTL_MS = 1500;
                 this._cache[key] = value;
                 this._dirty.add(key);
                 this._rememberLocalWrite(key, value);
+                // The debounce timer dies with the page, so a save made while
+                // the page is going away is written now. Watch time and the
+                // resume position both save from their own pagehide handlers.
+                if (this._pageHiding) {
+                    this._flushNow();
+                    return;
+                }
                 this._scheduleSave();
+            },
+
+            _flushNow() {
+                if (this._saveTimeout) {
+                    clearTimeout(this._saveTimeout);
+                    this._saveTimeout = null;
+                }
+                if (this._dirty.size > 0) this._flush();
             },
 
             _scheduleSave() {
@@ -183,13 +199,23 @@ const DEFAULT_ECHO_TTL_MS = 1500;
                 _installedUnloadHooks.set(window, managers);
                 window.addEventListener('beforeunload', () => {
                     for (const { manager: self, flushPendingStorageWrites: flushPending } of managers) {
-                        if (self._saveTimeout) {
-                            clearTimeout(self._saveTimeout);
-                            self._saveTimeout = null;
-                        }
-                        if (self._dirty.size > 0) self._flush();
+                        self._flushNow();
                         void flushPending();
                     }
+                });
+                // pagehide comes after beforeunload, and it is where features
+                // make their last save. Capture, so the flag is up before any
+                // of their handlers on this window run. A page restored from
+                // the back/forward cache goes back to debounced saves.
+                window.addEventListener('pagehide', () => {
+                    for (const { manager: self, flushPendingStorageWrites: flushPending } of managers) {
+                        self._pageHiding = true;
+                        self._flushNow();
+                        void flushPending();
+                    }
+                }, { capture: true });
+                window.addEventListener('pageshow', () => {
+                    for (const { manager: self } of managers) self._pageHiding = false;
                 });
                 document.addEventListener('yt-navigate-start', () => {
                     for (const { manager: self, flushPendingStorageWrites: flushPending } of managers) {
