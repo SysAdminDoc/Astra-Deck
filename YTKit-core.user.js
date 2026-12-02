@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Core Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.110.3
+// @version      4.110.4
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -757,11 +757,34 @@ __astraDeckRegistry["core/storage.js"] = function (globalThis, self, window, chr
 	let storageFlushBackoffMs = 0;
 	let storageFlushFailureCount = 0;
 	let storageFlushInFlight = null;
+	let pageHiding = false;
 	const STORAGE_PERSISTENT_FAILURE_THRESHOLD = 3;
 	let storagePersistentFailureReported = false;
 	let onStoragePersistentFailure = null;
 	const privateMemoryKeys = new Set();
 	let privateMemoryNoticeSent = false;
+	const storageChangeListeners = new Set();
+	const privateMemoryWriteListeners = new Set();
+	function subscribe(listeners, listener) {
+		if (typeof listener !== 'function') return () => {};
+		listeners.add(listener);
+		return () => { listeners.delete(listener); };
+	}
+	function notify(listeners, payload) {
+		for (const listener of [...listeners]) {
+			try {
+				listener(payload);
+			} catch (error) {
+				console.warn('[YTKit] Storage listener failed:', error);
+			}
+		}
+	}
+	function onStorageChanged(listener) {
+		return subscribe(storageChangeListeners, listener);
+	}
+	function onPrivateMemoryWrite(listener) {
+		return subscribe(privateMemoryWriteListeners, listener);
+	}
 	function keepsInPrivateMemory(key) {
 		const state = typeof core.privateContextState === 'function' ? core.privateContextState() : 'unknown';
 		if (state === 'regular') return false;
@@ -781,10 +804,7 @@ __astraDeckRegistry["core/storage.js"] = function (globalThis, self, window, chr
 		}
 		if (held.length > 0 && !privateMemoryNoticeSent) {
 			privateMemoryNoticeSent = true;
-			try {
-				window.dispatchEvent(new CustomEvent('ytkit-private-memory-write'));
-			} catch (_) {
-			}
+			notify(privateMemoryWriteListeners);
 		}
 		return { durable, held };
 	}
@@ -977,13 +997,73 @@ __astraDeckRegistry["core/storage.js"] = function (globalThis, self, window, chr
 		return Object.freeze({ clear, restore, snapshot });
 	}
 	function emitStorageUpdate(changes, source = 'chrome-storage') {
-		try {
-			window.dispatchEvent(new CustomEvent('ytkit-storage-changed', {
-				detail: { changes, source }
-			}));
-		} catch (error) {
-			console.warn('[YTKit] Failed to dispatch storage event:', error);
+		notify(storageChangeListeners, { changes, source });
+	}
+	const unechoedWrites = new Map();
+	const UNECHOED_WRITE_GRACE_MS = 1500;
+	function sameStoredValue(a, b) {
+		if (a === b) return true;
+		const plain = (value) => (value === undefined || typeof value === 'function'
+			|| (typeof value === 'number' && !Number.isFinite(value)) ? null : value);
+		a = plain(a);
+		b = plain(b);
+		if (a === b) return true;
+		if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+		const aIsArray = Array.isArray(a);
+		if (aIsArray !== Array.isArray(b)) return false;
+		if (aIsArray) {
+			if (a.length !== b.length) return false;
+			for (let index = 0; index < a.length; index += 1) {
+				if (!sameStoredValue(a[index], b[index])) return false;
+			}
+			return true;
 		}
+		const kept = (object) => Object.keys(object)
+			.filter((key) => object[key] !== undefined && typeof object[key] !== 'function');
+		const aKeys = kept(a);
+		if (aKeys.length !== kept(b).length) return false;
+		for (const key of aKeys) {
+			if (!Object.prototype.hasOwnProperty.call(b, key)) return false;
+			if (!sameStoredValue(a[key], b[key])) return false;
+		}
+		return true;
+	}
+	function forgetUnechoedWrite(key, entry) {
+		const waiting = unechoedWrites.get(key);
+		if (!waiting) return;
+		const at = waiting.indexOf(entry);
+		if (at === -1) return;
+		waiting.splice(at, 1);
+		if (waiting.length === 0) unechoedWrites.delete(key);
+	}
+	function snapshotSentValue(value) {
+		if (!value || typeof value !== 'object') return value;
+		try {
+			return JSON.parse(JSON.stringify(value));
+		} catch (_) {
+			return value;
+		}
+	}
+	function isSupersededByLocalWrite(key, change) {
+		const waiting = unechoedWrites.get(key);
+		if (waiting) {
+			const at = 'newValue' in change
+				? waiting.findIndex((entry) => sameStoredValue(entry.value, change.newValue))
+				: -1;
+			if (at === -1) {
+				const newest = waiting[waiting.length - 1];
+				const landedAfterOurs = newest.saved === true
+					&& 'oldValue' in change
+					&& sameStoredValue(newest.value, change.oldValue);
+				if (!landedAfterOurs) return true;
+				unechoedWrites.delete(key);
+			} else {
+				waiting.splice(0, at + 1);
+				if (waiting.length > 0) return true;
+				unechoedWrites.delete(key);
+			}
+		}
+		return Object.prototype.hasOwnProperty.call(pendingStorageWrites, key);
 	}
 	const preloadWindowDeletions = new Set();
 	let storagePreloadError = null;
@@ -1049,7 +1129,7 @@ __astraDeckRegistry["core/storage.js"] = function (globalThis, self, window, chr
 				error: new Error('Extension context invalidated. Reload the page.')
 			});
 		}
-		if (storageFlushInFlight) {
+		if (storageFlushInFlight && !pageHiding) {
 			return storageFlushInFlight.then((result) => {
 				if (result && result.ok === false && storageFlushBackoffMs > 0) {
 					return new Promise((resolve) => {
@@ -1061,15 +1141,31 @@ __astraDeckRegistry["core/storage.js"] = function (globalThis, self, window, chr
 		}
 		const writes = pendingStorageWrites;
 		pendingStorageWrites = Object.create(null);
-		storageFlushInFlight = chrome.storage.local.set(writes).then(() => {
+		const sent = Object.keys(writes).map((key) => {
+			const entry = { value: snapshotSentValue(writes[key]), saved: false };
+			const waiting = unechoedWrites.get(key);
+			if (waiting) waiting.push(entry);
+			else unechoedWrites.set(key, [entry]);
+			return [key, entry];
+		});
+		const flush = chrome.storage.local.set(writes).then(() => {
 			storageFlushBackoffMs = 0;
 			storageFlushFailureCount = 0;
 			storagePersistentFailureReported = false;
+			for (const [, entry] of sent) entry.saved = true;
+			setTimeout(() => {
+				for (const [key, entry] of sent) forgetUnechoedWrite(key, entry);
+			}, UNECHOED_WRITE_GRACE_MS);
 			return { ok: true };
 		}).catch((error) => {
 			console.warn('[YTKit] Storage flush failed:', error);
 			const merged = Object.create(null);
-			Object.assign(merged, writes);
+			for (const [key, entry] of sent) {
+				const waiting = unechoedWrites.get(key);
+				const at = waiting ? waiting.indexOf(entry) : -1;
+				if (at !== -1 && at === waiting.length - 1) merged[key] = writes[key];
+				forgetUnechoedWrite(key, entry);
+			}
 			Object.assign(merged, pendingStorageWrites);
 			pendingStorageWrites = merged;
 			storageFlushFailureCount += 1;
@@ -1080,7 +1176,9 @@ __astraDeckRegistry["core/storage.js"] = function (globalThis, self, window, chr
 			schedulePendingStorageFlush();
 			reportPersistentStorageFailure(error, Object.keys(writes));
 			return { ok: false, error };
-		}).finally(() => {
+		});
+		if (storageFlushInFlight) return flush;
+		storageFlushInFlight = flush.finally(() => {
 			storageFlushInFlight = null;
 		});
 		return storageFlushInFlight;
@@ -1120,7 +1218,11 @@ __astraDeckRegistry["core/storage.js"] = function (globalThis, self, window, chr
 		if (storageFlushGuardsInstalled) return;
 		const flush = () => { void flushPendingStorageWrites(); };
 		window.addEventListener('beforeunload', flush, { capture: true });
-		window.addEventListener('pagehide', flush, { capture: true });
+		window.addEventListener('pagehide', () => {
+			pageHiding = true;
+			flush();
+		}, { capture: true });
+		window.addEventListener('pageshow', () => { pageHiding = false; });
 		document.addEventListener('visibilitychange', () => {
 			if (document.visibilityState === 'hidden') flush();
 		});
@@ -1135,6 +1237,7 @@ __astraDeckRegistry["core/storage.js"] = function (globalThis, self, window, chr
 				const normalizedChanges = {};
 				for (const [key, change] of Object.entries(changes)) {
 					if (privateMemoryKeys.has(key)) continue;
+					if (isSupersededByLocalWrite(key, change)) continue;
 					if ('newValue' in change) {
 						extensionStateCache[key] = change.newValue;
 						preloadWindowDeletions.delete(key);
@@ -1161,6 +1264,8 @@ __astraDeckRegistry["core/storage.js"] = function (globalThis, self, window, chr
 		hasPrivateMemoryKeys,
 		installStorageChangeListener,
 		installStorageFlushGuards,
+		onPrivateMemoryWrite,
+		onStorageChanged,
 		preloadExtensionState,
 		storageRead,
 		storageReadJSON,
@@ -8601,7 +8706,8 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 	const IMPORTED_FILTER_SOURCES = new Set(['blocktube', 'channelsieve']);
 	const BLOCKTUBE_MAX_BYTES = 8 * 1024 * 1024;
 	const BLOCKTUBE_MAX_LINES_PER_FIELD = 20000;
-	const BLOCKTUBE_LIMITS = Object.freeze({ blockedChannels: 2000, hiddenVideos: 5000, filterRules: IMPORTED_FILTER_RULES_MAX });
+	const LOCAL_VIDEO_LIST_MAX = 50000;
+	const BLOCKTUBE_LIMITS = Object.freeze({ blockedChannels: 2000, hiddenVideos: LOCAL_VIDEO_LIST_MAX, filterRules: IMPORTED_FILTER_RULES_MAX });
 	const BLOCKTUBE_KEYWORD_BOUNDARY = "[ \n\r\t!@#$%^&*()_\\-=+\\[\\]\\\\\\|;:'\",\\.\\/<>\\?`~:]+";
 	const HIGHLIGHT_EXPORT_VERSION = 1;
 	const HIGHLIGHT_EXPORT_KIND = 'video-highlight-bundle';
@@ -9341,8 +9447,8 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 	}
 	function sanitizeDomainValue(id, value) {
 		switch (id) {
-		case 'hiddenVideos': return sanitizeVideoIds(value, 5000);
-		case 'allowedVideos': return sanitizeVideoIds(value, 5000);
+		case 'hiddenVideos': return sanitizeVideoIds(value, LOCAL_VIDEO_LIST_MAX);
+		case 'allowedVideos': return sanitizeVideoIds(value, LOCAL_VIDEO_LIST_MAX);
 		case 'markedWatchedVideos': return sanitizeVideoIds(Array.isArray(value) ? value.slice(-5000) : value, 5000);
 		case 'blockedChannels': return sanitizeBlockedChannels(value);
 		case 'allowedChannels': return sanitizeBlockedChannels(value);
@@ -10168,6 +10274,7 @@ const DEFAULT_ECHO_TTL_MS = 1500;
 			_cache: {},
 			_dirty: new Set(),
 			_saveTimeout: null,
+			_pageHiding: false,
 			_recentLocalWrites: new Map(),
 			_serialize(value) {
 				try {
@@ -10221,7 +10328,18 @@ const DEFAULT_ECHO_TTL_MS = 1500;
 				this._cache[key] = value;
 				this._dirty.add(key);
 				this._rememberLocalWrite(key, value);
+				if (this._pageHiding) {
+					this._flushNow();
+					return;
+				}
 				this._scheduleSave();
+			},
+			_flushNow() {
+				if (this._saveTimeout) {
+					clearTimeout(this._saveTimeout);
+					this._saveTimeout = null;
+				}
+				if (this._dirty.size > 0) this._flush();
 			},
 			_scheduleSave() {
 				if (this._saveTimeout) return;
@@ -10261,13 +10379,19 @@ const DEFAULT_ECHO_TTL_MS = 1500;
 				_installedUnloadHooks.set(window, managers);
 				window.addEventListener('beforeunload', () => {
 					for (const { manager: self, flushPendingStorageWrites: flushPending } of managers) {
-						if (self._saveTimeout) {
-							clearTimeout(self._saveTimeout);
-							self._saveTimeout = null;
-						}
-						if (self._dirty.size > 0) self._flush();
+						self._flushNow();
 						void flushPending();
 					}
+				});
+				window.addEventListener('pagehide', () => {
+					for (const { manager: self, flushPendingStorageWrites: flushPending } of managers) {
+						self._pageHiding = true;
+						self._flushNow();
+						void flushPending();
+					}
+				}, { capture: true });
+				window.addEventListener('pageshow', () => {
+					for (const { manager: self } of managers) self._pageHiding = false;
 				});
 				document.addEventListener('yt-navigate-start', () => {
 					for (const { manager: self, flushPendingStorageWrites: flushPending } of managers) {
@@ -11684,6 +11808,19 @@ __astraDeckRegistry["core/date-time.js"] = function (globalThis, self, window, c
 			dateStyle: options.dateStyle || 'medium'
 		}).format(date);
 	}
+	function restoreRelativeDates(text, root) {
+		let restored = String(text ?? '');
+		if (!root?.querySelectorAll) return restored;
+		const rewritten = Array.from(root.querySelectorAll('[data-ytkit-absolute-date]'));
+		if (root.dataset?.ytkitAbsoluteDate) rewritten.push(root);
+		for (const node of rewritten) {
+			const shown = node.dataset?.ytkitAbsoluteDate;
+			if (!shown) continue;
+			const replaced = `${node.dataset.ytkitOriginalDateText || ''} ${node.dataset.ytkitOriginalDateAria || ''}`.trim();
+			restored = restored.split(shown).join(` ${replaced} `);
+		}
+		return restored;
+	}
 	function formatRelativeTimestamp(value, options = {}) {
 		const timestamp = value instanceof Date ? value.getTime() : Number(value);
 		const nowValue = options.now instanceof Date ? options.now.getTime() : Number(options.now ?? Date.now());
@@ -11786,7 +11923,8 @@ __astraDeckRegistry["core/date-time.js"] = function (globalThis, self, window, c
 		hasExplicitTime,
 		parseRelativeYouTubeAge,
 		parseYouTubeDate,
-		readWatchUploadDate
+		readWatchUploadDate,
+		restoreRelativeDates
 	});
 })();
 };
@@ -19862,7 +20000,7 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 	const SYNC_MAX_PAYLOAD_BYTES = 90 * 1024;
 	const SYNC_CHUNK_BYTES = 6000;
 	const SYNC_MAX_CHUNKS = 32;
-	const SYNC_MAX_UNDO_BYTES = 2 * 1024 * 1024;
+	const SYNC_MAX_UNDO_BYTES = 6 * 1024 * 1024;
 	const SYNC_QUOTA = Object.freeze({
 		totalBytes: 102400,
 		bytesPerItem: 8192,

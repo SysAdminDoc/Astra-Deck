@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.110.4] (2026-12-02)
+
 ### Fixed
 - Clicking the X on a thumbnail hides that video again after YouTube redraws a feed. YouTube reuses a grid's card slots when you switch a chip, re-sort or come back to a page, and Video Hider kept treating a reused slot as the video that used to be in it. The new video showed up with no X, or the X saved the old video's ID and the one you clicked stayed put. A hidden video's leftover state could also hide whatever landed in its slot next.
 - A collaboration video from a blocked channel gets hidden in feeds even when YouTube fills in the second channel late. The recheck that handles that was being skipped on feed cards.

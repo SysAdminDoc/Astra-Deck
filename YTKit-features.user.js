@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.110.3
+// @version      4.110.4
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -9493,7 +9493,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 			sanitizeImportedVideoIdList = value => (Array.isArray(value) ? value : []),
 			sanitizeImportedBlockedChannels = value => (Array.isArray(value) ? value : []),
 			sanitizeImportedAllowedChannels = null,
-			IMPORT_LIMITS = { hiddenVideos: 5000, allowedVideos: 5000, markedWatchedVideos: 5000, blockedChannels: 2000, allowedChannels: 2000 },
+			IMPORT_LIMITS = { hiddenVideos: 50000, allowedVideos: 50000, markedWatchedVideos: 5000, blockedChannels: 2000, allowedChannels: 2000 },
 			VIDEO_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/,
 			normalizeBlockedChannelRecord = value => value,
 			getBlockedChannelIdentityKeys = value => (value ? [String(value.id || value.channelId || value.handle || value.url || value)] : []),
@@ -10114,9 +10114,11 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 			_addAllowedVideos(videoIds, options = {}) {
 				if (!options.force && appState.settings.hideVideosRememberRestoredVideos === false) return [];
 				const allowed = this._getAllowedVideos();
+				const present = new Set(allowed);
 				const added = [];
 				for (const id of videoIds || []) {
-					if (!VIDEO_ID_PATTERN.test(id) || allowed.includes(id)) continue;
+					if (!VIDEO_ID_PATTERN.test(id) || present.has(id)) continue;
+					present.add(id);
 					allowed.push(id);
 					added.push(id);
 				}
@@ -10193,21 +10195,41 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 			},
 			_addHiddenVideos(videoIds) {
 				const hidden = this._getHiddenVideos();
+				const present = new Set(hidden);
 				const added = [];
 				const validIds = [];
 				for (const id of videoIds || []) {
 					if (!VIDEO_ID_PATTERN.test(id)) continue;
 					validIds.push(id);
-					if (hidden.includes(id)) continue;
+					if (present.has(id)) continue;
+					present.add(id);
 					hidden.push(id);
 					added.push(id);
 				}
 				if (validIds.length > 0) this._removeAllowedVideos(validIds);
-				if (hidden.length > IMPORT_LIMITS.hiddenVideos) {
-					hidden.splice(0, hidden.length - IMPORT_LIMITS.hiddenVideos);
+				const overflow = hidden.length - IMPORT_LIMITS.hiddenVideos;
+				if (overflow > 0) {
+					hidden.splice(0, overflow);
+					this._noteHiddenListFull(overflow);
 				}
 				if (added.length > 0) this._setHiddenVideos(hidden);
 				return added;
+			},
+			_hiddenListFullNoticeShown: false,
+			_noteHiddenListFull(dropped) {
+				DebugManager.log('VideoHider', `Hidden list full at ${IMPORT_LIMITS.hiddenVideos}; dropped the ${dropped} oldest`);
+				if (this._hiddenListFullNoticeShown) return;
+				this._hiddenListFullNoticeShown = true;
+				setTimeoutFn(() => showToast(
+					t('videoHiderHiddenListFullTpl', 'Your hidden list is full ({count} videos), so the oldest hides are dropped to make room.')
+						.replace('{count}', () => Number(IMPORT_LIMITS.hiddenVideos).toLocaleString()),
+					'#f59e0b',
+					{
+						duration: 8,
+						tone: 'warning',
+						action: { text: t('toastActionManage', 'Manage'), onClick: () => this._showManager() }
+					}
+				), 5500);
 			},
 			_removeHiddenVideos(videoIds) {
 				const idSet = new Set(videoIds || []);
@@ -10802,6 +10824,14 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				const vidEl = element.querySelector('[data-video-id]');
 				return vidEl ? vidEl.getAttribute('data-video-id') : null;
 			},
+			_currentCardVideoId(element) {
+				const id = this._extractVideoId(element);
+				if (id) {
+					element.dataset.ytkitVideoId = id;
+					return id;
+				}
+				return element?.dataset?.ytkitVideoId || null;
+			},
 			_normalizeVideoIdInput(value) {
 				const raw = String(value || '').trim();
 				if (VIDEO_ID_PATTERN.test(raw)) return raw;
@@ -11162,7 +11192,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				const title = this._extractTitle(element);
 				const descriptionText = this._extractDescriptionText(element);
 				const channelText = this._extractChannelText(element);
-				const rowsText = Array.from(element.querySelectorAll('#metadata-line, ytd-video-meta-block, #meta, ytd-badge-supported-renderer, ytd-thumbnail-overlay-time-status-renderer, ytd-thumbnail-overlay-bottom-panel-renderer, ytd-thumbnail-overlay-side-panel-renderer, yt-content-metadata-view-model, yt-thumbnail-badge-view-model'))
+				const printedRowsText = Array.from(element.querySelectorAll('#metadata-line, ytd-video-meta-block, #meta, ytd-badge-supported-renderer, ytd-thumbnail-overlay-time-status-renderer, ytd-thumbnail-overlay-bottom-panel-renderer, ytd-thumbnail-overlay-side-panel-renderer, yt-content-metadata-view-model, yt-thumbnail-badge-view-model'))
 					.map(node => {
 						let parts = [node];
 						if (node.tagName === 'YT-CONTENT-METADATA-VIEW-MODEL') {
@@ -11178,7 +11208,9 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 							: '';
 						return `${text} ${node.getAttribute('aria-label') || ''} ${labels}`;
 					})
-					.join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
+					.join(' ');
+				const rowsText = (globalThis.YTKitCore?.restoreRelativeDates?.(printedRowsText, element) ?? printedRowsText)
+					.replace(/\s+/g, ' ').trim().toLowerCase();
 				const normalizedRowsText = foldRowText(rowsText);
 				const metadataText = `${title} ${rowsText}`.replace(/\s+/g, ' ').trim();
 				const hrefText = Array.from(element.querySelectorAll('a[href]')).map(link => link.getAttribute('href') || '').join(' ').toLowerCase();
@@ -11402,7 +11434,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				btn.addEventListener('click', e => {
 					e.preventDefault();
 					e.stopPropagation();
-					const id = element.dataset.ytkitVideoId || this._extractVideoId(element) || videoId;
+					const id = this._currentCardVideoId(element) || videoId;
 					if (!id) return;
 					if (this._isVideoMarkedWatched(id)) this._unmarkWatchedVideo(id, element);
 					else this._markWatchedVideo(id, element);
@@ -11434,7 +11466,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				btn.addEventListener('click', e => {
 					e.preventDefault();
 					e.stopPropagation();
-					const id = element.dataset.ytkitVideoId || this._extractVideoId(element) || videoId;
+					const id = this._currentCardVideoId(element) || videoId;
 					if (id) this._hideVideo(id, element);
 				});
 				btn.title = appState.settings.hideVideosAllowChannelBlock === false
@@ -11758,15 +11790,50 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 			_isNestedCardHost(element) {
 				return !!element?.parentElement?.closest?.(this._VIDEO_SELECTORS);
 			},
+			_outermostCardHost(element) {
+				let host = element;
+				let parent = host?.parentElement?.closest?.(this._VIDEO_SELECTORS);
+				while (parent) {
+					host = parent;
+					parent = host.parentElement?.closest?.(this._VIDEO_SELECTORS);
+				}
+				return host;
+			},
+			_collectMutationCards(mutations, into = [], arrived = null) {
+				const selectors = this._VIDEO_SELECTORS;
+				const queue = (card, added) => {
+					const host = this._outermostCardHost(card);
+					into.push(host);
+					if (arrived && (host === added || added?.contains?.(host))) arrived.add(host);
+				};
+				for (const m of mutations || []) {
+					if (m.type === 'attributes') {
+						const card = m.target?.closest?.(selectors);
+						if (card) queue(card, null);
+						continue;
+					}
+					for (const node of m.addedNodes || []) {
+						if (node.nodeType !== 1) continue;
+						if (node.matches?.(selectors)) queue(node, node);
+						node.querySelectorAll?.(selectors).forEach(el => queue(el, node));
+					}
+				}
+				return into;
+			},
 			_loadBatchEntry(element, hidden) {
 				if (this._isNestedCardHost(element)) return null;
 				return { element, hidden };
+			},
+			_judgeMutationCard(element, arrived) {
+				const hidden = this._processVideoElementWithResult(element);
+				return arrived?.delete(element) ? this._loadBatchEntry(element, hidden) : null;
 			},
 			_processVideoElement(element) {
 				if (this._isNestedCardHost(element)) return;
 				element.dataset.ytkitHideProcessed = 'true';
 				const videoId = this._extractVideoId(element);
 				if (videoId) element.dataset.ytkitVideoId = videoId;
+				else delete element.dataset.ytkitVideoId;
 				if (!this._isScopeEnabledForPath()) {
 					this._applyVideoHiddenState(element, false);
 					this._applyMarkedWatchedState(element, false);
@@ -11784,6 +11851,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				element.dataset.ytkitHideProcessed = 'true';
 				const videoId = this._extractVideoId(element);
 				if (videoId) element.dataset.ytkitVideoId = videoId;
+				else delete element.dataset.ytkitVideoId;
 				if (!this._isScopeEnabledForPath()) {
 					this._applyVideoHiddenState(element, false);
 					this._applyMarkedWatchedState(element, false);
@@ -12020,6 +12088,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					this._applyVideoHiddenState(v.element, true);
 				});
 				if (hidden.length > IMPORT_LIMITS.hiddenVideos) {
+					this._noteHiddenListFull(hidden.length - IMPORT_LIMITS.hiddenVideos);
 					hidden.splice(0, hidden.length - IMPORT_LIMITS.hiddenVideos);
 				}
 				if (videos.length) this._setHiddenVideos(hidden);
@@ -12494,7 +12563,6 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				this._styleElement = injectStyle(css, this.id, true);
 				this._evaluateDirectWatchBlock();
 				this._processAllVideos();
-				const selectors = this._VIDEO_SELECTORS;
 				let batchBuffer = [];
 				let batchTimeout = null;
 				let pagesSinceBatch = 0;
@@ -12522,13 +12590,13 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					this._updatePageActionButtons();
 				};
 				let pendingMutationCards = [];
+				const arrivedCards = new WeakSet();
 				const scheduleMutationBatch = () => {
 					if (!pendingMutationCards.length) return;
 					const cards = [...new Set(pendingMutationCards)];
 					pendingMutationCards = [];
 					const handle = runBudgetedElementBatch(cards, (el) => {
-						const wasHidden = this._processVideoElementWithResult(el);
-						const entry = this._loadBatchEntry(el, wasHidden);
+						const entry = this._judgeMutationCard(el, arrivedCards);
 						if (entry && !this._subsLoadState.loadingBlocked) {
 							batchBuffer.push(entry);
 						}
@@ -12555,27 +12623,18 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					});
 				};
 				this._observer = new MutationObserver(mutations => {
-					for (const m of mutations) {
-						if (m.type === 'attributes') {
-							const card = m.target.closest?.(selectors);
-							if (card) pendingMutationCards.push(card);
-							continue;
-						}
-						for (const node of m.addedNodes) {
-							if (node.nodeType !== 1) continue;
-							if (window.location.pathname === '/feed/subscriptions'
-								&& (node.matches?.('ytd-continuation-item-renderer')
-									|| node.querySelector?.('ytd-continuation-item-renderer'))) {
-								pagesSinceBatch += 1;
+					if (window.location.pathname === '/feed/subscriptions') {
+						for (const m of mutations) {
+							for (const node of m.addedNodes || []) {
+								if (node.nodeType === 1
+									&& (node.matches?.('ytd-continuation-item-renderer')
+										|| node.querySelector?.('ytd-continuation-item-renderer'))) {
+									pagesSinceBatch += 1;
+								}
 							}
-							if (node.matches?.(selectors)) {
-								pendingMutationCards.push(node);
-							}
-							node.querySelectorAll?.(selectors).forEach(el => {
-								pendingMutationCards.push(el);
-							});
 						}
 					}
+					this._collectMutationCards(mutations, pendingMutationCards, arrivedCards);
 					if (this._mutationTouchesMastheadControls(mutations)) {
 						this._syncMastheadPageActions();
 					}
@@ -12616,7 +12675,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				});
 				checkPages();
 				this._chipClickHandler = (e) => {
-					const chip = e.target.closest('yt-chip-cloud-chip-renderer, ytd-feed-filter-chip-bar-renderer yt-formatted-string');
+					const chip = e.target.closest?.('chip-shape, yt-chip-cloud-chip-renderer, ytd-feed-filter-chip-bar-renderer yt-formatted-string');
 					if (chip) {
 						this._processAllVideosDebounced(800);
 						if (this._chipSecondPassTimer) clearTimeout(this._chipSecondPassTimer);
@@ -13749,7 +13808,7 @@ __astraDeckRegistry["features/subscription-view/index.js"] = function (globalThi
 			'.inline-metadata-item',
 			'ytd-video-meta-block'
 		].join(', ')).map((node) => String(node?.textContent || ''))).join(' · ');
-		return parseRelativeAgeMs(metadata);
+		return parseRelativeAgeMs(globalThis.YTKitCore?.restoreRelativeDates?.(metadata, card) ?? metadata);
 	}
 	function stampOriginalIndices(container) {
 		const cards = queryAll(container, CARD_SELECTOR);
@@ -14660,7 +14719,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				const href = link.getAttribute('href') || '';
 				const m = href.match(/\/channel\/([A-Za-z0-9_-]+)/);
 				if (m) return m[1];
-				const h = href.match(/^\/@([A-Za-z0-9._-]+)/);
+				const h = href.match(/^(?:https?:\/\/(?:www\.|m\.)?youtube\.com)?\/@([A-Za-z0-9._-]+)/);
 				if (h) return '@' + h[1];
 				return '';
 			},
@@ -14696,11 +14755,12 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					const lockupRows = Array.from(card.querySelectorAll('.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row'));
 					const bylineFirst = lockupRows.length > 1
 						&& !lockupRows[0].querySelector('.ytContentMetadataViewModelMetadataText[aria-label], .yt-content-metadata-view-model__metadata-text[aria-label]');
-					const metadataText = lockupRows.length
+					const printedText = lockupRows.length
 						? lockupRows.slice(bylineFirst ? 1 : 0)
 							.map(row => `${row.textContent} ${Array.from(row.querySelectorAll('[aria-label]'), node => node.getAttribute('aria-label')).join(' ')}`)
 							.join(' ')
 						: oldCardMetadataText(card);
+					const metadataText = globalThis.YTKitCore?.restoreRelativeDates?.(printedText, card) ?? printedText;
 					const isStreamed = filterStreamed && /\b(?:Streamed|Streamed live)\b/i.test(metadataText);
 					if (isLive || isStreamed) card.classList.add('ytkit-sub-hidden-by-type');
 					else card.classList.remove('ytkit-sub-hidden-by-type');
@@ -14738,7 +14798,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				});
 			},
 			_getCardMetaText(card) {
-				return [
+				const printed = [
 					card.querySelector('#metadata-line')?.textContent,
 					card.querySelector('ytd-video-meta-block')?.textContent,
 					card.querySelector('#meta')?.textContent,
@@ -14746,6 +14806,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					card.querySelector('[aria-label*="view"]')?.getAttribute?.('aria-label'),
 					card.textContent
 				].filter(Boolean).join(' ');
+				return globalThis.YTKitCore?.restoreRelativeDates?.(printed, card) ?? printed;
 			},
 			_extractCardAgeMs(text) {
 				const raw = String(text || '').replace(/\u00a0/g, ' ').trim().toLowerCase();
@@ -15831,7 +15892,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer').forEach(card => {
 					const id = this._extractChannelIdFromCard(card);
 					if (!id || !allowed.has(id)) return;
-					const t = (card.querySelector('#video-title, [id="video-title"]')?.textContent || '').trim();
+					const t = (card.querySelector('#video-title, [id="video-title"], a.ytLockupMetadataViewModelTitle')?.textContent || '').trim();
 					if (t) titles.push(t);
 				});
 				if (!titles.length) {
@@ -16285,7 +16346,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					}, 8000);
 				};
 				addNavigateRule(this.id, this._navRule);
-				addScopedMutationRule(this.id, 'ytd-rich-item-renderer, ytd-video-renderer', () => {
+				addScopedMutationRule(this.id, 'ytd-rich-item-renderer, ytd-video-renderer, yt-lockup-view-model', () => {
 					if (window.location.pathname !== '/feed/subscriptions') return;
 					this._applyGroupFilter();
 					this._applyContentTypeFilter();
@@ -18465,6 +18526,30 @@ function buildSettingsPanel() {
 			];
 			const tabButtons = new Map();
 			let activeTabId = tabs[0].id;
+			const VIDEO_LIST_PAGE_SIZE = 60;
+			const videoListShown = { videos: VIDEO_LIST_PAGE_SIZE, allowed: VIDEO_LIST_PAGE_SIZE };
+			const appendPagedVideoCards = (ids, key, renderCard) => {
+				const newestFirst = ids.slice().reverse();
+				let shown = Math.min(newestFirst.length, videoListShown[key] || VIDEO_LIST_PAGE_SIZE);
+				newestFirst.slice(0, shown).forEach(renderCard);
+				if (shown >= newestFirst.length) return null;
+				const moreBtn = document.createElement('button');
+				moreBtn.type = 'button';
+				moreBtn.className = 'ytkit-vh-clear-btn ytkit-vh-more-btn';
+				const label = () => t('videoHiderShowMoreTpl', 'Show More ({shown} of {total} shown)')
+					.replace('{shown}', () => shown.toLocaleString())
+					.replace('{total}', () => newestFirst.length.toLocaleString());
+				moreBtn.textContent = label();
+				moreBtn.onclick = () => {
+					const next = Math.min(newestFirst.length, shown + VIDEO_LIST_PAGE_SIZE);
+					newestFirst.slice(shown, next).forEach(renderCard);
+					shown = next;
+					videoListShown[key] = shown;
+					if (shown >= newestFirst.length) moreBtn.remove();
+					else moreBtn.textContent = label();
+				};
+				return moreBtn;
+			};
 			const isChannelAllowlistMode = () => appState.settings.hideVideosChannelAllowlist === true;
 			const getManagedChannels = () => isChannelAllowlistMode()
 				? (videoHiderFeature?._getAllowedChannels?.() || [])
@@ -18968,7 +19053,7 @@ function buildSettingsPanel() {
 							t('videoHiderReviewCopy', 'Restore one item at a time, remove an entry from the list without creating an exception, or reset the whole list if you want YouTube recommendations to start fresh again.')
 						));
 						tabContent.appendChild(createHiddenEntryForm());
-						videos.forEach(vid => {
+						const moreHidden = appendPagedVideoCards(videos, 'videos', vid => {
 							const item = document.createElement('article');
 							item.className = 'ytkit-vh-card ytkit-vh-card--video';
 							const thumbLink = document.createElement('a');
@@ -19075,6 +19160,7 @@ function buildSettingsPanel() {
 							grid.appendChild(item);
 						});
 						tabContent.appendChild(grid);
+						if (moreHidden) tabContent.appendChild(moreHidden);
 						const clearBtn = document.createElement('button');
 						clearBtn.type = 'button';
 						clearBtn.className = 'ytkit-vh-clear-btn';
@@ -19182,7 +19268,7 @@ function buildSettingsPanel() {
 							t('videoHiderExceptionsCopy', 'Remove an exception to let automatic rules evaluate the video again, or hide it again to move it back to the hidden list.')
 						));
 						tabContent.appendChild(createAllowedEntryForm());
-						allowed.forEach(vid => {
+						const moreAllowed = appendPagedVideoCards(allowed, 'allowed', vid => {
 							const item = document.createElement('article');
 							item.className = 'ytkit-vh-card ytkit-vh-card--video';
 							const thumbLink = document.createElement('a');
@@ -19278,6 +19364,7 @@ function buildSettingsPanel() {
 							grid.appendChild(item);
 						});
 						tabContent.appendChild(grid);
+						if (moreAllowed) tabContent.appendChild(moreAllowed);
 						const clearBtn = document.createElement('button');
 						clearBtn.type = 'button';
 						clearBtn.className = 'ytkit-vh-clear-btn';
@@ -21008,19 +21095,26 @@ function attachUIEventListeners() {
 				}
 				return;
 			}
+			const reloadImportedLists = (source) => {
+				const lists = [
+					[STORAGE_KEYS.settings, settingsManager.defaults],
+					[STORAGE_KEYS.hiddenVideos, []],
+					[STORAGE_KEYS.allowedVideos, []],
+					[STORAGE_KEYS.markedWatchedVideos, []],
+					[STORAGE_KEYS.blockedChannels, []],
+					[STORAGE_KEYS.allowedChannels, []],
+					[STORAGE_KEYS.importedFilterRules, []],
+					[STORAGE_KEYS.bookmarks, {}]
+				];
+				handleExternalStorageChanges(Object.fromEntries(lists.map(([key, fallback]) => [
+					key, { newValue: StorageManager.get(key, fallback) }
+				])), source, { forceApplyLocal: true });
+			};
 			if (e.target.closest('#ytkit-import')) {
 				handleFileImport(async (content) => {
 					const result = await settingsManager.importAllSettingsDetailed(content);
 					if (result?.ok) {
-						handleExternalStorageChanges({
-							[STORAGE_KEYS.settings]: { newValue: StorageManager.get(STORAGE_KEYS.settings, settingsManager.defaults) },
-							[STORAGE_KEYS.hiddenVideos]: { newValue: StorageManager.get(STORAGE_KEYS.hiddenVideos, []) },
-							[STORAGE_KEYS.allowedVideos]: { newValue: StorageManager.get(STORAGE_KEYS.allowedVideos, []) },
-							[STORAGE_KEYS.blockedChannels]: { newValue: StorageManager.get(STORAGE_KEYS.blockedChannels, []) },
-							[STORAGE_KEYS.allowedChannels]: { newValue: StorageManager.get(STORAGE_KEYS.allowedChannels, []) },
-							[STORAGE_KEYS.importedFilterRules]: { newValue: StorageManager.get(STORAGE_KEYS.importedFilterRules, []) },
-							[STORAGE_KEYS.bookmarks]: { newValue: StorageManager.get(STORAGE_KEYS.bookmarks, {}) }
-						}, 'import', { forceApplyLocal: true });
+						reloadImportedLists('import');
 						showToast(result.message, '#22c55e', {
 							duration: 8,
 							action: {
@@ -21028,15 +21122,7 @@ function attachUIEventListeners() {
 								onClick: async () => {
 									const undo = await settingsManager.undoLastSettingsImport();
 									if (undo?.ok) {
-										handleExternalStorageChanges({
-											[STORAGE_KEYS.settings]: { newValue: StorageManager.get(STORAGE_KEYS.settings, settingsManager.defaults) },
-											[STORAGE_KEYS.hiddenVideos]: { newValue: StorageManager.get(STORAGE_KEYS.hiddenVideos, []) },
-											[STORAGE_KEYS.allowedVideos]: { newValue: StorageManager.get(STORAGE_KEYS.allowedVideos, []) },
-											[STORAGE_KEYS.blockedChannels]: { newValue: StorageManager.get(STORAGE_KEYS.blockedChannels, []) },
-											[STORAGE_KEYS.allowedChannels]: { newValue: StorageManager.get(STORAGE_KEYS.allowedChannels, []) },
-											[STORAGE_KEYS.importedFilterRules]: { newValue: StorageManager.get(STORAGE_KEYS.importedFilterRules, []) },
-											[STORAGE_KEYS.bookmarks]: { newValue: StorageManager.get(STORAGE_KEYS.bookmarks, {}) }
-										}, 'import-undo', { forceApplyLocal: true });
+										reloadImportedLists('import-undo');
 										showToast(undo.message, '#6b7280', { duration: 4, tone: 'neutral' });
 										setPanelStatus(undo.message, 'warn');
 									} else {
@@ -23736,9 +23822,15 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 			const suffix = t('ui_rydCardRatioSuffix', 'liked · estimated by Return YouTube Dislike');
 			return `${ratio}% ${suffix}`;
 		}
+		function _followReusedCard(card, state) {
+			if (_extractVideoId(card) === state.videoId) return false;
+			_observeCard(card);
+			return true;
+		}
 		function _renderCard(card, data) {
 			const state = _cards.get(card);
 			if (!state) return;
+			if (_followReusedCard(card, state)) return;
 			const ratio = calculateLikeRatio(data);
 			if (ratio == null) {
 				_clearCard(card);
@@ -23852,6 +23944,7 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 		function _requestCard(card) {
 			const state = _cards.get(card);
 			if (!state || !_visibleCards.has(card)) return;
+			if (_followReusedCard(card, state)) return;
 			const provider = getProvider?.();
 			if (!provider?._fetch || !provider?._readCache) return;
 			const ready = _results.get(state.videoId);
@@ -23886,6 +23979,14 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 			if (!_cardsByVideo.has(videoId)) _cardsByVideo.set(videoId, new Set());
 			_cardsByVideo.get(videoId).add(card);
 			_observer?.observe?.(card);
+			if (previous && _visibleCards.has(card)) _requestCard(card);
+		}
+		function _outerCardHost(element) {
+			let host = null;
+			for (let up = element?.parentElement?.closest?.(CARD_SELECTOR); up; up = up.parentElement?.closest?.(CARD_SELECTOR)) {
+				host = up;
+			}
+			return host;
 		}
 		function _pruneCards() {
 			for (const card of Array.from(_cards.keys())) {
@@ -23959,7 +24060,15 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 				_scan(documentRef);
 				addScopedMutationRule('returnDislikeOnCards', CARD_SELECTOR, (_target, addedElements) => {
 					if (addedElements?.length) {
-						for (const element of addedElements) _scan(element);
+						const hosts = new Set();
+						for (const element of addedElements) {
+							if (element?.matches?.(CARD_SELECTOR)) {
+								const host = _outerCardHost(element);
+								if (host) hosts.add(host);
+							}
+							_scan(element);
+						}
+						for (const host of hosts) _observeCard(host);
 					} else {
 						_scan(documentRef);
 					}
@@ -25270,8 +25379,10 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 			_persistTimer: null,
 			_REVEAL_AFTER_MS: 7000,
 			_revealTimers: new Set(),
+			_hostRefused: false,
 			init() {
 				const self = this;
+				this._hostRefused = false;
 				const cached = storageReadJSON('da_branding_cache', null);
 				if (cached) {
 					const ttl = parseInt(appState.settings.daCacheTTL || '4', 10) * 3600000;
@@ -25312,12 +25423,13 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 					else self._connectObserver();
 					self._syncWatchTimer();
 				};
-				this._observer = new MutationObserver(() => {
+				this._observer = new MutationObserver((mutations) => {
 					if (isWatchPagePath()) return;
 					if (!self._anySurfaceEnabledHere()) {
 						self._disconnectObserver();
 						return;
 					}
+					self._restartReusedSlots(mutations);
 					clearTimeout(self._processTimer);
 					self._processTimer = setTimeout(() => self._processPage(), 300);
 				});
@@ -25332,7 +25444,7 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 				return `[data-da-video-id]:not([data-da-surface-skipped]):not([data-da-override]) :is(${this._CARD_THUMB_SELECTORS}){filter:grayscale(${gray})!important}`;
 			},
 			_hideWhileFetching(el, parts, videoId) {
-				if (appState.settings.daHideWhileFetching === false || !parts.length) return () => {};
+				if (this._hostRefused || appState.settings.daHideWhileFetching === false || !parts.length) return () => {};
 				el.dataset.daHide = parts.join(' ');
 				el.dataset.daFetching = videoId;
 				let timer = null;
@@ -25346,6 +25458,14 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 				timer = setTimeout(reveal, this._REVEAL_AFTER_MS);
 				this._revealTimers.add(timer);
 				return reveal;
+			},
+			_stopForRefusedHost() {
+				if (this._hostRefused) return;
+				this._hostRefused = true;
+				for (const el of document.querySelectorAll('[data-da-fetching]')) {
+					delete el.dataset.daHide;
+					delete el.dataset.daFetching;
+				}
 			},
 			_hideCard(el, videoId) {
 				const parts = [];
@@ -25387,6 +25507,7 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 						delete this._cacheMeta[videoId];
 					}
 				}
+				if (this._hostRefused) return null;
 				if (this._pending[videoId]) return this._pending[videoId];
 				const promise = this._doFetch(videoId, byHash);
 				this._pending[videoId] = promise;
@@ -25463,6 +25584,10 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 					if (/invalid.*payload/i.test(error?.message || '')) failureDetail.errorClass = 'invalid-payload';
 					ExternalApiHealth?.recordFailure?.('deArrow', error, failureDetail);
 					DiagnosticLog?.record?.('deArrow', `branding fetch failed for ${videoId}: ${error?.message || 'unknown error'}`);
+					if (gen === this._generation
+						&& ExternalApiHealth?.classifyFailure?.(error, failureDetail) === 'permission-denied') {
+						this._stopForRefusedHost();
+					}
 					return null;
 				}
 				if (gen !== this._generation) return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
@@ -25823,6 +25948,7 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 			},
 			destroy() {
 				this._generation++;
+				this._hostRefused = false;
 				clearTimeout(this._processTimer);
 				this._processTimer = null;
 				clearTimeout(this._resetTimer);
@@ -25890,6 +26016,32 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 				for (const card of document.querySelectorAll('[data-da-video-id]')) {
 					if (this._cardVideoId(card) !== card.dataset.daVideoId) this._resetCard(card);
 				}
+			},
+			_outermostCard(node) {
+				let host = node?.closest?.(this._CARD_SELECTORS) || null;
+				for (let up = host?.parentElement?.closest?.(this._CARD_SELECTORS); up; up = up.parentElement?.closest?.(this._CARD_SELECTORS)) {
+					host = up;
+				}
+				return host;
+			},
+			_restartReusedSlots(mutations) {
+				const hosts = new Map();
+				for (const m of mutations || []) {
+					if (!m.addedNodes?.length) continue;
+					const host = this._outermostCard(m.target);
+					if (!host || host.dataset?.daProcessed !== '1') continue;
+					const swapped = Array.from(m.addedNodes || []).some((node) => node?.nodeType === 1
+						&& !!(node.matches?.(this._CARD_SELECTORS) || node.querySelector?.(this._CARD_SELECTORS)));
+					hosts.set(host, hosts.get(host) || swapped);
+				}
+				for (const [host, swapped] of hosts) {
+					if (swapped || this._showsAnotherVideo(host)) this._resetCard(host);
+				}
+			},
+			_showsAnotherVideo(card) {
+				const shown = this._cardVideoId(card);
+				if (!shown || !VIDEO_ID_PATTERN.test(shown) || shown === card.dataset.daVideoId) return false;
+				return card.dataset.daVideoId !== undefined || !this._isCollectionCard(card);
 			}
 		};
 	}

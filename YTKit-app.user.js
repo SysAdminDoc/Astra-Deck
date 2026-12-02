@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.110.3
+// @version      4.110.4
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -85,6 +85,8 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 		injectStyle,
 		installStorageChangeListener,
 		installStorageFlushGuards,
+		onPrivateMemoryWrite,
+		onStorageChanged,
 		setStoragePersistentFailureHandler,
 		isLiveChatFrame,
 		isLiveChatPath,
@@ -183,6 +185,8 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 		!injectStyle ||
 		!installStorageChangeListener ||
 		!installStorageFlushGuards ||
+		!onPrivateMemoryWrite ||
+		!onStorageChanged ||
 		!isLiveChatFrame ||
 		!isLiveChatPath ||
 		!isShortsPagePath ||
@@ -616,6 +620,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 				lastErr = e;
 				if (e?.name === 'AbortError') throw e;
 				if (!idempotent || attempt >= retries) break;
+				if (/runtime host permission not granted|remote list host is not permitted/i.test(String(e?.message || ''))) break;
 				await _waitForRequestRetry(baseDelayMs * Math.pow(2, attempt), signal);
 			}
 		}
@@ -801,7 +806,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.110.3';
+	const YTKIT_VERSION = '4.110.4';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -1224,8 +1229,8 @@ const STORAGE_KEYS = Object.freeze({
 	const UNSAFE_OBJECT_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
 	const VIDEO_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/;
 	const IMPORT_LIMITS = Object.freeze({
-		hiddenVideos: 5000,
-		allowedVideos: 5000,
+		hiddenVideos: 50000,
+		allowedVideos: 50000,
 		markedWatchedVideos: 5000,
 		blockedChannels: 2000,
 		allowedChannels: 2000,
@@ -5554,11 +5559,10 @@ const STORAGE_KEYS = Object.freeze({
 	function attachExtensionBridgeListeners() {
 		if (_extensionBridgeAttached) return;
 		_extensionBridgeAttached = true;
-		window.addEventListener('ytkit-storage-changed', (event) => {
-			const detail = event.detail || {};
-			handleExternalStorageChanges(detail.changes || {}, detail.source || 'storage');
+		onStorageChanged(({ changes, source } = {}) => {
+			handleExternalStorageChanges(changes || {}, source || 'storage');
 		});
-		window.addEventListener('ytkit-private-memory-write', () => {
+		onPrivateMemoryWrite(() => {
 			const MARK = '_ytkit_private_memory_notice';
 			const known = globalThis.YTKitCore?.privateContextState?.() === 'private';
 			let markStore = null;
@@ -6758,6 +6762,14 @@ const STORAGE_KEYS = Object.freeze({
 						});
 					}
 				};
+				const releaseReusedCards = () => {
+					document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => {
+						if (el.querySelector('a[href^="/shorts"]')) return;
+						el.style.display = '';
+						delete el.dataset.ytkitShortsHidden;
+						applyHideAttribution(el, { featureId: this.id, hidden: false });
+					});
+				};
 				const scanPage = () => {
 					if (isExemptPage()) {
 						document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => {
@@ -6767,18 +6779,14 @@ const STORAGE_KEYS = Object.freeze({
 						});
 						return;
 					}
-					document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => {
-						if (el.querySelector('a[href^="/shorts"]')) return;
-						el.style.display = '';
-						delete el.dataset.ytkitShortsHidden;
-						applyHideAttribution(el, { featureId: this.id, hidden: false });
-					});
+					releaseReusedCards();
 					document.querySelectorAll('a[href^="/shorts"]').forEach(hideShort);
 				};
 				scanPage();
 				addMutationRule(this.id, () => {
 					if (isWatchPagePath()) return;
 					if (!isExemptPage()) {
+						releaseReusedCards();
 						document.querySelectorAll('a[href^="/shorts"]').forEach(hideShort);
 					}
 				});
@@ -6982,6 +6990,7 @@ const STORAGE_KEYS = Object.freeze({
 			icon: 'lock',
 			pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS],
 			_cardSelector: 'ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer',
+			_contentSelector: 'yt-lockup-view-model, yt-badge-view-model, badge-shape, ytd-badge-supported-renderer',
 			_hiddenMarker: 'ytkitMembersOnlyHidden',
 			_displayMarker: 'ytkitMembersOnlyDisplay',
 			_normalizeText(value) {
@@ -7024,7 +7033,9 @@ const STORAGE_KEYS = Object.freeze({
 				if (addedElements.length) {
 					addedElements.forEach((el) => {
 						if (!(el instanceof Element)) return;
-						if (el.matches?.(this._cardSelector)) cards.add(el);
+						for (let host = el.closest(this._cardSelector); host; host = host.parentElement?.closest(this._cardSelector)) {
+							cards.add(host);
+						}
 						el.querySelectorAll?.(this._cardSelector).forEach((card) => cards.add(card));
 					});
 				} else {
@@ -7034,7 +7045,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			init() {
 				this._processCards();
-				addScopedMutationRule(this.id, this._cardSelector, (_targetNode, addedElements) => {
+				addScopedMutationRule(this.id, `${this._cardSelector}, ${this._contentSelector}`, (_targetNode, addedElements) => {
 					this._processCards(addedElements);
 				});
 				addNavigateRule(this.id, () => this._processCards());
@@ -8566,7 +8577,6 @@ const STORAGE_KEYS = Object.freeze({
 			_COLLAB_SELECTOR: 'yt-avatar-stack-view-model, .ytAvatarStackViewModelHost',
 			_MAX_HIDDEN_RATIO: 0.25,
 			_RATIO_GUARD_MIN_CARDS: 8,
-			_observer: null,
 			_navTimer: null,
 			_scanTimer: null,
 			_styleElement: null,
@@ -8621,11 +8631,13 @@ const STORAGE_KEYS = Object.freeze({
 				}
 				if (window.location.pathname !== '/feed/subscriptions') return;
 				this._processVisibleCards();
-				const feed = document.querySelector('ytd-section-list-renderer > div#contents');
-				if (feed) {
-					this._observer = new MutationObserver(() => this._scheduleScan(250));
-					this._observer.observe(feed, { childList: true, subtree: true });
-				}
+				addScopedMutationRule(
+					this.id,
+					`${this._CARD_SELECTOR}, yt-lockup-view-model, ${this._COLLAB_SELECTOR}`,
+					() => {
+						if (window.location.pathname === '/feed/subscriptions') this._scheduleScan(250);
+					}
+				);
 				this._navTimer = null;
 				addNavigateRule(this.id, () => {
 					if (window.location.pathname === '/feed/subscriptions') {
@@ -8635,8 +8647,7 @@ const STORAGE_KEYS = Object.freeze({
 				});
 			},
 			destroy() {
-				this._observer?.disconnect();
-				this._observer = null;
+				removeScopedMutationRule(this.id);
 				clearTimeout(this._navTimer);
 				this._navTimer = null;
 				clearTimeout(this._scanTimer);
@@ -9954,24 +9965,29 @@ const STORAGE_KEYS = Object.freeze({
 				progress[videoId] = { p: Math.min(percent, 100), t: Date.now() };
 				this._writeProgress(progress);
 			},
+			_THUMB_SELECTOR: 'ytd-rich-item-renderer a#thumbnail, ytd-video-renderer a#thumbnail, ytd-compact-video-renderer a#thumbnail, ytd-grid-video-renderer a#thumbnail, a.ytLockupViewModelContentImage',
 			_addProgressBars() {
 				const progress = this._getProgress();
 				if (Object.keys(progress).length === 0) return;
-				document.querySelectorAll('ytd-rich-item-renderer a#thumbnail, ytd-video-renderer a#thumbnail, ytd-compact-video-renderer a#thumbnail, ytd-grid-video-renderer a#thumbnail').forEach(thumb => {
-					if (thumb.querySelector('.ytkit-progress-bar')) return;
-					const href = thumb.getAttribute('href');
-					if (!href) return;
-					const match = href.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
-					if (!match) return;
-					const videoId = match[1];
-					const entry = progress[videoId];
-					if (!entry) return;
-					const bar = document.createElement('div');
-					bar.className = 'ytkit-progress-bar';
+				document.querySelectorAll(this._THUMB_SELECTOR).forEach(thumb => {
+					const match = (thumb.getAttribute('href') || '').match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+					const videoId = match ? match[1] : '';
+					const entry = videoId && Object.prototype.hasOwnProperty.call(progress, videoId) ? progress[videoId] : null;
+					let bar = thumb.querySelector('.ytkit-progress-bar');
+					if (!entry) {
+						bar?.remove();
+						return;
+					}
+					if (bar?.dataset.ytkitVideoId === videoId) return;
+					if (!bar) {
+						bar = document.createElement('div');
+						bar.className = 'ytkit-progress-bar';
+						thumb.style.position = thumb.style.position || 'relative';
+						thumb.appendChild(bar);
+					}
+					bar.dataset.ytkitVideoId = videoId;
 					bar.style.setProperty('--ytkit-progress-width', `${entry.p}%`);
-					if (entry.p >= 90) bar.classList.add('is-complete');
-					thumb.style.position = thumb.style.position || 'relative';
-					thumb.appendChild(bar);
+					bar.classList.toggle('is-complete', entry.p >= 90);
 				});
 			},
 			init() {
@@ -14792,7 +14808,9 @@ const STORAGE_KEYS = Object.freeze({
 			_PERSIST_INTERVAL_MS: 60000,
 			_lastPersist: 0,
 			_dirty: false,
+			_finished: null,
 			_flushHandler: null,
+			_stopStorageWatch: null,
 			_generation: 0,
 			_cancelReadyWait: null,
 			_scheduleRestore(delay = 2000) {
@@ -14822,8 +14840,38 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			async _load() {
 				this._positions = this._toPositionMap(await StorageManager.get('ytkit_resume_positions'));
+				this._finished = new Map();
 				this._lastPersist = 0;
 				this._dirty = false;
+			},
+			_mergeExternalPositions(change) {
+				if (!this._positions) return;
+				const stored = this._toPositionMap(change?.newValue);
+				const before = this._toPositionMap(change?.oldValue);
+				for (const [id, theirs] of stored) {
+					const finishedAt = this._finished?.get(id);
+					if (finishedAt) {
+						if (theirs.ts <= finishedAt) {
+							this._dirty = true;
+							continue;
+						}
+						this._finished.delete(id);
+					}
+					const mine = this._positions.get(id);
+					if (!mine || theirs.ts > mine.ts) this._positions.set(id, theirs);
+				}
+				for (const [id, theirs] of before) {
+					if (stored.has(id)) continue;
+					const mine = this._positions.get(id);
+					if (mine && mine.ts <= theirs.ts) this._positions.delete(id);
+				}
+				for (const [id, mine] of this._positions) {
+					const theirs = stored.get(id);
+					if (!theirs || theirs.ts < mine.ts) {
+						this._dirty = true;
+						break;
+					}
+				}
 			},
 			async _save(force = false) {
 				if (!this._positions || (!force && !this._dirty)) return;
@@ -14848,12 +14896,14 @@ const STORAGE_KEYS = Object.freeze({
 				if (time < 10 || (duration - time) < 10) {
 					if (this._positions.has(vid)) {
 						this._positions.delete(vid);
+						this._finished?.set(vid, Date.now());
 						this._dirty = true;
 						void this._save().catch(error => DebugManager.log('Resume', `Save failed: ${error.message}`));
 					}
 					return;
 				}
 				this._positions.set(vid, { time, ts: Date.now() });
+				this._finished?.delete(vid);
 				this._dirty = true;
 				void this._save().catch(error => DebugManager.log('Resume', `Save failed: ${error.message}`));
 			},
@@ -14899,6 +14949,11 @@ const STORAGE_KEYS = Object.freeze({
 					void this._save(true).catch(error => DebugManager.log('Resume', `Save failed: ${error.message}`));
 				};
 				window.addEventListener('pagehide', this._flushHandler);
+				this._stopStorageWatch?.();
+				this._stopStorageWatch = onStorageChanged(({ changes } = {}) => {
+					const change = changes?.ytkit_resume_positions;
+					if (change) this._mergeExternalPositions(change);
+				});
 				if (this._saveInterval) clearInterval(this._saveInterval);
 				this._saveInterval = setInterval(() => this._savePosition(), 15000);
 				this._scheduleRestore(2000);
@@ -14911,6 +14966,8 @@ const STORAGE_KEYS = Object.freeze({
 					window.removeEventListener('pagehide', this._flushHandler);
 					this._flushHandler = null;
 				}
+				this._stopStorageWatch?.();
+				this._stopStorageWatch = null;
 				this._savePosition();
 				void this._save(true).catch(error => DebugManager.log('Resume', `Save failed: ${error.message}`));
 				removeNavigateRule('resumePlayback');
@@ -16583,7 +16640,7 @@ const STORAGE_KEYS = Object.freeze({
 			_videoRef: null,
 			_endedHandler: null,
 			_docClickHandler: null,
-			_storageHandler: null,
+			_stopStorageWatch: null,
 			_read() {
 				const stored = storageReadJSON(this._KEY, null);
 				const seen = new Set();
@@ -17222,13 +17279,12 @@ const STORAGE_KEYS = Object.freeze({
 				this._endedHandler = () => this._finishCurrent();
 				this._attachEnded();
 				this._registerWatchButton();
-				this._storageHandler = (event) => {
-					if (!event?.detail?.changes || !(this._KEY in event.detail.changes)) return;
+				this._stopStorageWatch = onStorageChanged(({ changes } = {}) => {
+					if (!changes || !(this._KEY in changes)) return;
 					this._renderPill();
 					if (this._panel) this._renderPanelRows();
 					this._syncButtons();
-				};
-				window.addEventListener('ytkit-storage-changed', this._storageHandler);
+				});
 				this._renderPill();
 				this._scheduleAddButtons(1500);
 				addNavigateRule('persistentQueue', () => {
@@ -17248,9 +17304,9 @@ const STORAGE_KEYS = Object.freeze({
 				if (this._videoRef && this._endedHandler) this._videoRef.removeEventListener('ended', this._endedHandler);
 				this._videoRef = null;
 				this._endedHandler = null;
-				if (this._storageHandler) {
-					window.removeEventListener('ytkit-storage-changed', this._storageHandler);
-					this._storageHandler = null;
+				if (this._stopStorageWatch) {
+					this._stopStorageWatch();
+					this._stopStorageWatch = null;
 				}
 				removeNavigateRule('persistentQueue');
 				removeScopedMutationRule('persistentQueue');
@@ -22619,14 +22675,17 @@ const STORAGE_KEYS = Object.freeze({
 			group: 'Home / Subscriptions',
 			icon: 'calendar',
 			_styleEl: null, _mutRule: null,
+			_META_SELECTOR: '#metadata-line, .ytd-video-meta-block, ytd-video-meta-block, yt-content-metadata-view-model',
+			_AGE_CLASSES: ['ytkit-age-fresh', 'ytkit-age-week', 'ytkit-age-month', 'ytkit-age-year', 'ytkit-age-ancient', 'ytkit-age-newest'],
+			_judgedFrom: null,
 			_ageClass(txt) {
 				if (!txt) return null;
 				const t = txt.toLowerCase();
-				if (/(second|minute|hour)s? ago/.test(t)) return 'fresh';
-				if (/\b(\d+)\s+days?\s+ago/.test(t)) return 'week';
-				if (/\b(\d+)\s+weeks?\s+ago/.test(t)) return 'month';
-				if (/\b(\d+)\s+months?\s+ago/.test(t)) return 'year';
-				if (/\b(\d+)\s+years?\s+ago/.test(t)) return 'ancient';
+				if (/(second|minute|hour)s? ago/.test(t) || /\b\d+\s*(?:s|min|m|h) ago/.test(t)) return 'fresh';
+				if (/\b(\d+)\s+days?\s+ago/.test(t) || /\b\d+\s*d ago/.test(t)) return 'week';
+				if (/\b(\d+)\s+weeks?\s+ago/.test(t) || /\b\d+\s*w ago/.test(t)) return 'month';
+				if (/\b(\d+)\s+months?\s+ago/.test(t) || /\b\d+\s*mo ago/.test(t)) return 'year';
+				if (/\b(\d+)\s+years?\s+ago/.test(t) || /\b\d+\s*y ago/.test(t)) return 'ancient';
 				return null;
 			},
 			_findRelativeDateElement(meta) {
@@ -22658,15 +22717,24 @@ const STORAGE_KEYS = Object.freeze({
 			_process() {
 				const items = document.querySelectorAll('ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer, ytd-compact-video-renderer');
 				let freshest = null;
+				if (!this._judgedFrom) this._judgedFrom = new WeakMap();
 				for (const it of items) {
-					if (it.dataset.ytkitAge) continue;
-					const meta = it.querySelector('#metadata-line, .ytd-video-meta-block, ytd-video-meta-block');
-					const txt = meta?.textContent || '';
+					const meta = it.querySelector(this._META_SELECTOR);
+					if (it.dataset.ytkitAge) {
+						if (this._judgedFrom.get(it) === meta) continue;
+						delete it.dataset.ytkitAge;
+						it.classList.remove(...this._AGE_CLASSES);
+					}
+					if (!meta) continue;
+					const dateEl = this._findRelativeDateElement(meta);
+					const rewritten = dateEl ? null : meta.querySelector('[data-ytkit-absolute-date]');
+					const txt = dateEl?.textContent || rewritten?.dataset.ytkitOriginalDateText || meta.textContent || '';
 					const cls = this._ageClass(txt);
 					if (cls) {
 						this._decorateAbsoluteDate(meta);
 						it.dataset.ytkitAge = cls;
 						it.classList.add('ytkit-age-' + cls);
+						this._judgedFrom.set(it, meta);
 						if (cls === 'fresh' && !freshest) freshest = it;
 					}
 				}
@@ -22685,7 +22753,7 @@ const STORAGE_KEYS = Object.freeze({
 				this._mutRule = () => this._process();
 				addScopedMutationRule(
 					'videoAgeColors',
-					'ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer, ytd-compact-video-renderer',
+					'ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model',
 					this._mutRule
 				);
 				addNavigateRule('videoAgeColors', () => { this._scrolledToNewest = false; this._mutRule(); });
@@ -22697,7 +22765,7 @@ const STORAGE_KEYS = Object.freeze({
 				this._scrolledToNewest = false;
 				document.querySelectorAll('[data-ytkit-age]').forEach(el => {
 					delete el.dataset.ytkitAge;
-					el.classList.remove('ytkit-age-fresh', 'ytkit-age-week', 'ytkit-age-month', 'ytkit-age-year', 'ytkit-age-ancient', 'ytkit-age-newest');
+					el.classList.remove(...this._AGE_CLASSES);
 				});
 				document.querySelectorAll('[data-ytkit-absolute-date]').forEach((el) => {
 					if (el.textContent === el.dataset.ytkitAbsoluteDate) {
@@ -26142,9 +26210,29 @@ const STORAGE_KEYS = Object.freeze({
 				if (!(target instanceof Element)) return null;
 				return target.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer');
 			},
+			_showsVideo(card, id) {
+				return !!card?.isConnected && this._extractVideoIdFromCard(card) === id;
+			},
+			_dropStalePicks(settled = false) {
+				if (!this._selected?.size) return;
+				const dropped = [];
+				for (const [id, card] of [...this._selected]) {
+					const showing = card.isConnected ? this._extractVideoIdFromCard(card) : null;
+					if (showing === id || (showing === '' && !settled)) continue;
+					this._selected.delete(id);
+					dropped.push(card);
+				}
+				if (!dropped.length) return;
+				const stillPicked = new Set(this._selected.values());
+				for (const card of dropped) {
+					if (!stillPicked.has(card)) delete card.dataset.ytkitBulkSelected;
+				}
+				this._renderActionBar();
+			},
 			_toggleCardSelection(card) {
 				if (!card) return;
 				if (!this._selected) this._selected = new Map();
+				this._dropStalePicks();
 				const id = this._extractVideoIdFromCard(card);
 				if (!id) return;
 				if (this._selected.has(id)) {
@@ -26163,6 +26251,7 @@ const STORAGE_KEYS = Object.freeze({
 				this._renderActionBar();
 			},
 			_bulkHide() {
+				this._dropStalePicks(true);
 				if (!this._selected?.size) return;
 				const vh = getFeatureById('hideVideosFromHome');
 				const ids = Array.from(this._selected.keys());
@@ -26179,6 +26268,7 @@ const STORAGE_KEYS = Object.freeze({
 				vh?._processAllVideos?.();
 			},
 			_bulkAllow() {
+				this._dropStalePicks(true);
 				if (!this._selected?.size) return;
 				const vh = getFeatureById('hideVideosFromHome');
 				if (!vh?._addAllowedVideos) return;
@@ -26197,6 +26287,7 @@ const STORAGE_KEYS = Object.freeze({
 				vh._processAllVideos?.();
 			},
 			_bulkCopy() {
+				this._dropStalePicks(true);
 				if (!this._selected?.size) return;
 				const urls = Array.from(this._selected.keys()).map(id => `https://www.youtube.com/watch?v=${id}`).join('\n');
 				if (navigator.clipboard?.writeText) {
@@ -26260,6 +26351,7 @@ const STORAGE_KEYS = Object.freeze({
 					if (typeof showToast === 'function') showToast(t('bulkScrubRunning', 'A scrub session is already running.'), '#f59e0b');
 					return;
 				}
+				this._dropStalePicks(true);
 				if (!this._selected?.size) {
 					if (typeof showToast === 'function') showToast(t('bulkScrubSelectFirst', 'Select cards to scrub first.'), '#6b7280');
 					return;
@@ -26276,8 +26368,8 @@ const STORAGE_KEYS = Object.freeze({
 				try {
 					for (const [videoId, card] of picked) {
 						if (this._lifecycleToken !== sessionToken) break;
-						if (!card.isConnected) {
-							results.push({ videoId, applied: false, reason: 'card-gone' });
+						if (!this._showsVideo(card, videoId)) {
+							results.push({ videoId, applied: false, reason: card.isConnected ? 'card-changed' : 'card-gone' });
 							continue;
 						}
 						const applied = await this._applyNativeCardAction(card, matchTexts, iconTypes);
@@ -26311,7 +26403,7 @@ const STORAGE_KEYS = Object.freeze({
 				const hiddenIdSet = new Set(hiddenIds);
 				for (const [, card] of picked) delete card.dataset.ytkitBulkSelected;
 				for (const [id, card] of picked) {
-					if (hiddenIdSet.has(id)) card.classList.add('ytkit-video-hidden');
+					if (hiddenIdSet.has(id) && this._showsVideo(card, id)) card.classList.add('ytkit-video-hidden');
 					this._selected?.delete(id);
 				}
 				this._renderActionBar();
@@ -26377,9 +26469,11 @@ const STORAGE_KEYS = Object.freeze({
 				if (this._toggleBtn) this._toggleBtn.dataset.active = '1';
 				this._findActionBar();
 				this._renderActionBar();
+				addMutationRule(this.id, () => this._dropStalePicks());
 			},
 			_exitSelectMode() {
 				this._selectMode = false;
+				removeMutationRule(this.id);
 				delete document.body.dataset.ytkitBulkSelect;
 				if (this._toggleBtn) this._toggleBtn.dataset.active = '0';
 				this._clearSelection();
