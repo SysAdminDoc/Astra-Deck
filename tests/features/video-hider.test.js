@@ -1853,3 +1853,64 @@ test('the watched filter reads the bar YouTube draws on lockups and on search re
     assert.equal(feature._extractWatchedRatio(card('ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress', '88%')), 88);
     assert.equal(feature._extractWatchedRatio({ querySelector: () => null }), 0);
 });
+
+test('a full hidden list drops only its oldest hides and says so once', () => {
+    // At the old 5000 cap the list filled in normal use and every new hide
+    // quietly pushed the oldest one out, so long-hidden videos came back.
+    const { mod } = loadModule();
+    const ids = (count, seed) => Array.from({ length: count }, (_, index) => (seed + String(index).padStart(6, '0')).slice(0, 11));
+    const storage = new Map([['ytkit-hidden-videos', ids(49990, 'aaaaa')]]);
+    const toasts = [];
+    const timers = [];
+    const feature = mod.createHideVideosFromHomeFeature({
+        appState: { settings: {} },
+        storageRead: (key, fallback) => (storage.has(key) ? storage.get(key) : fallback),
+        storageWrite: (key, value) => storage.set(key, value),
+        showToast: (message) => toasts.push(message),
+        setTimeoutFn: (callback) => { timers.push(callback); return timers.length; }
+    });
+
+    const page = ids(30, 'bbbbb');
+    const added = feature._addHiddenVideos(page);
+    assert.equal(added.length, 30);
+    const stored = storage.get('ytkit-hidden-videos');
+    assert.equal(stored.length, 50000, 'the list holds 50,000 hides');
+    assert.equal(stored[0], 'aaaaa000020', 'only the 20 oldest went');
+    assert.deepEqual(stored.slice(-30), page, 'the new hides are all kept');
+
+    assert.equal(timers.length, 1, 'the full-list notice waits for the hide toast to finish');
+    timers[0]();
+    assert.equal(toasts.length, 1);
+    assert.match(toasts[0], /full \(50[,.  ]?000 videos\)/);
+
+    feature._addHiddenVideos(ids(5, 'ccccc'));
+    assert.equal(timers.length, 1, 'the notice shows once per page load');
+    assert.equal(storage.get('ytkit-hidden-videos').length, 50000);
+
+    // Hide All writes the list through its own batch and is the quickest way
+    // to fill it, so it has to say so as well.
+    const sweepStorage = new Map([['ytkit-hidden-videos', ids(49990, 'aaaaa')]]);
+    const sweepTimers = [];
+    const sweeper = mod.createHideVideosFromHomeFeature({
+        appState: { settings: {} },
+        storageRead: (key, fallback) => (sweepStorage.has(key) ? sweepStorage.get(key) : fallback),
+        storageWrite: (key, value) => sweepStorage.set(key, value),
+        showToast: () => {},
+        setTimeoutFn: (callback) => { sweepTimers.push(callback); return sweepTimers.length; }
+    });
+    // No cards in this test, so the batch only has the list to write.
+    const savedHTMLElement = globalThis.HTMLElement;
+    globalThis.HTMLElement = class {};
+    let swept;
+    try {
+        swept = sweeper._hideVideoBatch(ids(30, 'ddddd').map(id => ({ id, element: null })));
+    } finally {
+        if (savedHTMLElement === undefined) delete globalThis.HTMLElement;
+        else globalThis.HTMLElement = savedHTMLElement;
+    }
+    assert.equal(swept.newlyHidden, 30);
+    const sweptList = sweepStorage.get('ytkit-hidden-videos');
+    assert.equal(sweptList.length, 50000);
+    assert.equal(sweptList[0], 'aaaaa000020', 'Hide All drops the oldest too');
+    assert.equal(sweepTimers.length, 1, 'and reports the full list');
+});

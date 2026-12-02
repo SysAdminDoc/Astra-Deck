@@ -67,7 +67,11 @@
     const IMPORTED_FILTER_SOURCES = new Set(['blocktube', 'channelsieve']);
     const BLOCKTUBE_MAX_BYTES = 8 * 1024 * 1024;
     const BLOCKTUBE_MAX_LINES_PER_FIELD = 20000;
-    const BLOCKTUBE_LIMITS = Object.freeze({ blockedChannels: 2000, hiddenVideos: 5000, filterRules: IMPORTED_FILTER_RULES_MAX });
+    // The local hidden and allowed video lists. Matches IMPORT_LIMITS in
+    // ytkit.js and popup.js; a smaller number here cut the list back down
+    // whenever a sync merge or a filter-list apply passed through.
+    const LOCAL_VIDEO_LIST_MAX = 50000;
+    const BLOCKTUBE_LIMITS = Object.freeze({ blockedChannels: 2000, hiddenVideos: LOCAL_VIDEO_LIST_MAX, filterRules: IMPORTED_FILTER_RULES_MAX });
     // BlockTube's keyword boundary, copied from its compileRegex: a keyword
     // only matches as a whole word between these characters or the ends.
     const BLOCKTUBE_KEYWORD_BOUNDARY = "[ \n\r\t!@#$%^&*()_\\-=+\\[\\]\\\\\\|;:'\",\\.\\/<>\\?`~:]+";
@@ -920,8 +924,8 @@
 
     function sanitizeDomainValue(id, value) {
         switch (id) {
-        case 'hiddenVideos': return sanitizeVideoIds(value, 5000);
-        case 'allowedVideos': return sanitizeVideoIds(value, 5000);
+        case 'hiddenVideos': return sanitizeVideoIds(value, LOCAL_VIDEO_LIST_MAX);
+        case 'allowedVideos': return sanitizeVideoIds(value, LOCAL_VIDEO_LIST_MAX);
         case 'markedWatchedVideos': return sanitizeVideoIds(Array.isArray(value) ? value.slice(-5000) : value, 5000);
         case 'blockedChannels': return sanitizeBlockedChannels(value);
         case 'allowedChannels': return sanitizeBlockedChannels(value);

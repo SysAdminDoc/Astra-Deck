@@ -8393,6 +8393,9 @@
   "videoHiderFiltersLimitsTab": {
     "message": "フィルターと上限"
   },
+  "videoHiderHiddenListFullTpl": {
+    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+  },
   "videoHiderHiddenListRestored": {
     "message": "非表示リストを復元しました"
   },
@@ -8746,6 +8749,9 @@
   },
   "videoHiderScopeWatchTitle": {
     "message": "再生ページ"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "Show More ({shown} of {total} shown)"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "非表示カードの横に、どのローカルルールが一致したかを説明する短いメモを表示します。"

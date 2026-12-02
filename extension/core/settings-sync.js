@@ -44,9 +44,10 @@
     const SYNC_MAX_PAYLOAD_BYTES = 90 * 1024;
     const SYNC_CHUNK_BYTES = 6000;
     const SYNC_MAX_CHUNKS = 32;
-    // Room for every list at its local cap (5000 videos, 2000 channels each)
-    // plus the settings bag; it lives in storage.local, not the sync quota.
-    const SYNC_MAX_UNDO_BYTES = 2 * 1024 * 1024;
+    // Room for every list at its local cap (50000 hidden and 50000 allowed
+    // videos, 5000 marked watched, 2000 channels each, about 2.3 MB) plus
+    // the settings bag; it lives in storage.local, not the sync quota.
+    const SYNC_MAX_UNDO_BYTES = 6 * 1024 * 1024;
     const SYNC_QUOTA = Object.freeze({
         totalBytes: 102400,
         bytesPerItem: 8192,

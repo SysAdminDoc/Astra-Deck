@@ -547,8 +547,8 @@ const STORAGE_KEYS = {
 
 const VIDEO_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/;
 const IMPORT_LIMITS = Object.freeze({
-    hiddenVideos: 5000,
-    allowedVideos: 5000,
+    hiddenVideos: 50000,
+    allowedVideos: 50000,
     blockedChannels: 2000,
     allowedChannels: 2000,
     bookmarkVideos: 400,

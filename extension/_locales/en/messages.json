@@ -8463,6 +8463,9 @@
   "videoHiderFiltersLimitsTab": {
     "message": "Filters & Limits"
   },
+  "videoHiderHiddenListFullTpl": {
+    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+  },
   "videoHiderHiddenListRestored": {
     "message": "Hidden list restored"
   },
@@ -8816,6 +8819,9 @@
   },
   "videoHiderScopeWatchTitle": {
     "message": "Watch pages"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "Show More ({shown} of {total} shown)"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "Show a small note beside every card Astra Deck hides, whether it came from Video Hider, Hide Collaborations, Hide planned livestreams, or Remove Shorts. The note names the feature and the rule that matched."

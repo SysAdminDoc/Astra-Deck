@@ -320,8 +320,8 @@ function buildTypicalLocalPayload(repoRoot = REPO_ROOT) {
 function buildCapStressPayload(repoRoot = REPO_ROOT) {
     return {
         ...buildUiPreferencesPayload(repoRoot),
-        [STORAGE_KEYS.hiddenVideos]: makeHiddenVideos(5000),
-        [STORAGE_KEYS.allowedVideos]: makeHiddenVideos(5000),
+        [STORAGE_KEYS.hiddenVideos]: makeHiddenVideos(50000),
+        [STORAGE_KEYS.allowedVideos]: makeHiddenVideos(50000),
         [STORAGE_KEYS.blockedChannels]: makeBlockedChannels(2000),
         [STORAGE_KEYS.allowedChannels]: makeBlockedChannels(2000),
         [STORAGE_KEYS.bookmarks]: makeBookmarks(400, 100),

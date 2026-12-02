@@ -255,7 +255,7 @@
             sanitizeImportedVideoIdList = value => (Array.isArray(value) ? value : []),
             sanitizeImportedBlockedChannels = value => (Array.isArray(value) ? value : []),
             sanitizeImportedAllowedChannels = null,
-            IMPORT_LIMITS = { hiddenVideos: 5000, allowedVideos: 5000, markedWatchedVideos: 5000, blockedChannels: 2000, allowedChannels: 2000 },
+            IMPORT_LIMITS = { hiddenVideos: 50000, allowedVideos: 50000, markedWatchedVideos: 5000, blockedChannels: 2000, allowedChannels: 2000 },
             VIDEO_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/,
             normalizeBlockedChannelRecord = value => value,
             getBlockedChannelIdentityKeys = value => (value ? [String(value.id || value.channelId || value.handle || value.url || value)] : []),
@@ -960,9 +960,11 @@
             _addAllowedVideos(videoIds, options = {}) {
                 if (!options.force && appState.settings.hideVideosRememberRestoredVideos === false) return [];
                 const allowed = this._getAllowedVideos();
+                const present = new Set(allowed);
                 const added = [];
                 for (const id of videoIds || []) {
-                    if (!VIDEO_ID_PATTERN.test(id) || allowed.includes(id)) continue;
+                    if (!VIDEO_ID_PATTERN.test(id) || present.has(id)) continue;
+                    present.add(id);
                     allowed.push(id);
                     added.push(id);
                 }
@@ -1040,21 +1042,49 @@
             },
             _addHiddenVideos(videoIds) {
                 const hidden = this._getHiddenVideos();
+                // A Set, not hidden.includes(): Hide All passes a page of ids
+                // against a list that can hold tens of thousands.
+                const present = new Set(hidden);
                 const added = [];
                 const validIds = [];
                 for (const id of videoIds || []) {
                     if (!VIDEO_ID_PATTERN.test(id)) continue;
                     validIds.push(id);
-                    if (hidden.includes(id)) continue;
+                    if (present.has(id)) continue;
+                    present.add(id);
                     hidden.push(id);
                     added.push(id);
                 }
                 if (validIds.length > 0) this._removeAllowedVideos(validIds);
-                if (hidden.length > IMPORT_LIMITS.hiddenVideos) {
-                    hidden.splice(0, hidden.length - IMPORT_LIMITS.hiddenVideos);
+                const overflow = hidden.length - IMPORT_LIMITS.hiddenVideos;
+                if (overflow > 0) {
+                    hidden.splice(0, overflow);
+                    this._noteHiddenListFull(overflow);
                 }
                 if (added.length > 0) this._setHiddenVideos(hidden);
                 return added;
+            },
+            _hiddenListFullNoticeShown: false,
+            // The list used to drop its oldest hides without a word once it
+            // filled, so they just started showing up in feeds again. Say so
+            // once per page load; DebugManager keeps the running count. Toasts
+            // replace each other, and the hide that filled the list is about to
+            // show its own "Video hidden" toast with Undo, so this one waits
+            // for that to finish.
+            _noteHiddenListFull(dropped) {
+                DebugManager.log('VideoHider', `Hidden list full at ${IMPORT_LIMITS.hiddenVideos}; dropped the ${dropped} oldest`);
+                if (this._hiddenListFullNoticeShown) return;
+                this._hiddenListFullNoticeShown = true;
+                setTimeoutFn(() => showToast(
+                    t('videoHiderHiddenListFullTpl', 'Your hidden list is full ({count} videos), so the oldest hides are dropped to make room.')
+                        .replace('{count}', () => Number(IMPORT_LIMITS.hiddenVideos).toLocaleString()),
+                    '#6b7280',
+                    {
+                        duration: 8,
+                        tone: 'neutral',
+                        action: { text: t('toastActionManage', 'Manage'), onClick: () => this._showManager() }
+                    }
+                ), 5500);
             },
             _removeHiddenVideos(videoIds) {
                 const idSet = new Set(videoIds || []);
@@ -3264,6 +3294,7 @@
                     this._applyVideoHiddenState(v.element, true);
                 });
                 if (hidden.length > IMPORT_LIMITS.hiddenVideos) {
+                    this._noteHiddenListFull(hidden.length - IMPORT_LIMITS.hiddenVideos);
                     hidden.splice(0, hidden.length - IMPORT_LIMITS.hiddenVideos);
                 }
                 if (videos.length) this._setHiddenVideos(hidden);

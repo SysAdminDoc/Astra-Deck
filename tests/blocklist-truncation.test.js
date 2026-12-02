@@ -18,10 +18,10 @@ const persisted = require('../extension/core/persisted-domains');
 const videoId = (n) => 'v' + String(n).padStart(10, '0');
 
 test('sanitizeVideoIds keeps the newest ids, not the oldest', () => {
-    const ids = Array.from({ length: 6000 }, (_, index) => videoId(index));
+    const ids = Array.from({ length: 51000 }, (_, index) => videoId(index));
     const kept = persisted.sanitizeDomainValue('hiddenVideos', ids);
-    assert.equal(kept.length, 5000);
-    assert.equal(kept[kept.length - 1], videoId(5999), 'the most recently hidden video must survive');
+    assert.equal(kept.length, 50000);
+    assert.equal(kept[kept.length - 1], videoId(50999), 'the most recently hidden video must survive');
     assert.equal(kept[0], videoId(1000), 'the oldest thousand are the ones dropped');
 });
 
@@ -181,4 +181,38 @@ test('the write path and the sync path agree on which end is newest', () => {
         'the write-time trim must still drop from the front, oldest first');
     assert.ok(hider.includes('this._setBlockedChannels([...channels, record]);'),
         'blocked channels must still be appended, newest last');
+});
+
+test('every copy of the hidden and allowed video caps agrees with the storage sanitizer', () => {
+    // The local lists were raised to 50,000. Any copy left smaller cuts the
+    // list back the next time its path runs (an import, a popup apply, a sync
+    // merge), so each one is read from its own source and compared with what
+    // the shared sanitizer actually keeps.
+    const persisted = require('../extension/core/persisted-domains.js');
+    const ids = Array.from({ length: 50001 }, (_, index) => 'v' + String(index).padStart(10, '0'));
+    const keptHidden = persisted.sanitizeDomainValue('hiddenVideos', ids);
+    const keptAllowed = persisted.sanitizeDomainValue('allowedVideos', ids);
+    assert.equal(keptHidden.length, 50000);
+    assert.equal(keptHidden[keptHidden.length - 1], ids[50000], 'the newest hide survives');
+    assert.equal(keptAllowed.length, 50000);
+
+    const limitsIn = (file, anchor) => {
+        const source = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+        const start = source.indexOf(anchor);
+        assert.ok(start > -1, `${file} must declare ${anchor}`);
+        const block = source.slice(start, source.indexOf('}', start));
+        const read = (key) => {
+            const at = block.indexOf(key + ':');
+            return at < 0 ? NaN : Number.parseInt(block.slice(at + key.length + 1).trim(), 10);
+        };
+        return { hiddenVideos: read('hiddenVideos'), allowedVideos: read('allowedVideos') };
+    };
+    for (const [file, anchor] of [
+        ['extension/ytkit.js', 'const IMPORT_LIMITS = Object.freeze({'],
+        ['extension/popup.js', 'const IMPORT_LIMITS = Object.freeze({'],
+        ['extension/features/video-hider/index.js', 'IMPORT_LIMITS = {']
+    ]) {
+        assert.deepEqual(limitsIn(file, anchor), { hiddenVideos: keptHidden.length, allowedVideos: keptAllowed.length },
+            `${file} must use the same caps the storage sanitizer keeps`);
+    }
 });

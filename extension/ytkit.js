@@ -1576,8 +1576,11 @@ const STORAGE_KEYS = Object.freeze({
     const UNSAFE_OBJECT_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
     const VIDEO_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/;
     const IMPORT_LIMITS = Object.freeze({
-        hiddenVideos: 5000,
-        allowedVideos: 5000,
+        // Every hide is kept until this many; past it the oldest go.
+        // 5000 filled up in normal use (Hide All on Subscriptions adds a
+        // page at a time) and old hides started coming back.
+        hiddenVideos: 50000,
+        allowedVideos: 50000,
         markedWatchedVideos: 5000,
         blockedChannels: 2000,
         allowedChannels: 2000,

@@ -1577,6 +1577,35 @@ function buildSettingsPanel() {
             const tabButtons = new Map();
             let activeTabId = tabs[0].id;
 
+            // The hidden and allowed lists hold up to 50,000 ids and each
+            // entry here is a thumbnail card. Building all of them froze the
+            // panel long before that, so the newest come first, a page at a
+            // time. The count shown survives the re-render after an action.
+            const VIDEO_LIST_PAGE_SIZE = 60;
+            const videoListShown = { videos: VIDEO_LIST_PAGE_SIZE, allowed: VIDEO_LIST_PAGE_SIZE };
+            const appendPagedVideoCards = (ids, key, renderCard) => {
+                const newestFirst = ids.slice().reverse();
+                let shown = Math.min(newestFirst.length, videoListShown[key] || VIDEO_LIST_PAGE_SIZE);
+                newestFirst.slice(0, shown).forEach(renderCard);
+                if (shown >= newestFirst.length) return null;
+                const moreBtn = document.createElement('button');
+                moreBtn.type = 'button';
+                moreBtn.className = 'ytkit-vh-clear-btn ytkit-vh-more-btn';
+                const label = () => t('videoHiderShowMoreTpl', 'Show More ({shown} of {total} shown)')
+                    .replace('{shown}', () => shown.toLocaleString())
+                    .replace('{total}', () => newestFirst.length.toLocaleString());
+                moreBtn.textContent = label();
+                moreBtn.onclick = () => {
+                    const next = Math.min(newestFirst.length, shown + VIDEO_LIST_PAGE_SIZE);
+                    newestFirst.slice(shown, next).forEach(renderCard);
+                    shown = next;
+                    videoListShown[key] = shown;
+                    if (shown >= newestFirst.length) moreBtn.remove();
+                    else moreBtn.textContent = label();
+                };
+                return moreBtn;
+            };
+
             // Channel Allowlist mode swaps which list the channels tab manages.
             // This pane always showed the blocklist, so in allowlist mode it
             // listed, counted and cleared the wrong channels. Same helpers as
@@ -2127,7 +2156,7 @@ function buildSettingsPanel() {
                             t('videoHiderReviewCopy', 'Restore one item at a time, remove an entry from the list without creating an exception, or reset the whole list if you want YouTube recommendations to start fresh again.')
                         ));
                         tabContent.appendChild(createHiddenEntryForm());
-                        videos.forEach(vid => {
+                        const moreHidden = appendPagedVideoCards(videos, 'videos', vid => {
                             const item = document.createElement('article');
                             item.className = 'ytkit-vh-card ytkit-vh-card--video';
                             const thumbLink = document.createElement('a');
@@ -2238,6 +2267,7 @@ function buildSettingsPanel() {
                             grid.appendChild(item);
                         });
                         tabContent.appendChild(grid);
+                        if (moreHidden) tabContent.appendChild(moreHidden);
                         const clearBtn = document.createElement('button');
                         clearBtn.type = 'button';
                         clearBtn.className = 'ytkit-vh-clear-btn';
@@ -2345,7 +2375,7 @@ function buildSettingsPanel() {
                             t('videoHiderExceptionsCopy', 'Remove an exception to let automatic rules evaluate the video again, or hide it again to move it back to the hidden list.')
                         ));
                         tabContent.appendChild(createAllowedEntryForm());
-                        allowed.forEach(vid => {
+                        const moreAllowed = appendPagedVideoCards(allowed, 'allowed', vid => {
                             const item = document.createElement('article');
                             item.className = 'ytkit-vh-card ytkit-vh-card--video';
                             const thumbLink = document.createElement('a');
@@ -2441,6 +2471,7 @@ function buildSettingsPanel() {
                             grid.appendChild(item);
                         });
                         tabContent.appendChild(grid);
+                        if (moreAllowed) tabContent.appendChild(moreAllowed);
                         const clearBtn = document.createElement('button');
                         clearBtn.type = 'button';
                         clearBtn.className = 'ytkit-vh-clear-btn';

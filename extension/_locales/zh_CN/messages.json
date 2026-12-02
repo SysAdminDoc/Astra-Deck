@@ -8393,6 +8393,9 @@
   "videoHiderFiltersLimitsTab": {
     "message": "筛选器和限制"
   },
+  "videoHiderHiddenListFullTpl": {
+    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+  },
   "videoHiderHiddenListRestored": {
     "message": "隐藏列表已恢复"
   },
@@ -8746,6 +8749,9 @@
   },
   "videoHiderScopeWatchTitle": {
     "message": "观看页"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "Show More ({shown} of {total} shown)"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "在每张隐藏卡片旁显示一条小提示，说明匹配的是哪条本地规则。"

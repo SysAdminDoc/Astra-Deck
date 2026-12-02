@@ -816,3 +816,65 @@ test('a heavy payload fits the sync quota the way Chrome counts it', () => {
     assert.ok(total + 1024 <= sync.SYNC_QUOTA.totalBytes, `the chunks cost ${total} bytes, leaving no room for the metadata`);
     assert.ok(Math.max(...costs) <= sync.SYNC_QUOTA.bytesPerItem, 'every chunk fits the per-item quota');
 });
+
+test('a device at the local list caps keeps every hide through a truncated pull', async () => {
+    // The local hidden list holds 50,000 ids. The shared domain sanitizer
+    // still cut it to 5000 on every merge, so a pull from another device
+    // deleted all but the newest 5000 hides here, and an Undo snapshot of
+    // full lists was refused as too large.
+    const longName = (index) => `Channel ${index} `.padEnd(200, 'x');
+    const channels = (count, seed) => Array.from({ length: count }, (_, index) => ({
+        id: `UC${seed}${String(index).padStart(21, '0')}`,
+        name: longName(index)
+    }));
+    const mine = videoIds(50000, 'aaaaa');
+    const allowed = videoIds(50000, 'ccccc');
+    const local = syncFixture(mine, {
+        'ytkit-video-hider-allowed-videos': allowed,
+        'ytkit-marked-watched-videos': videoIds(5000, 'wwwww'),
+        'ytkit-blocked-channels': channels(2000, 'b'),
+        'ytkit-allowed-channels': channels(2000, 'a')
+    });
+    const account = makeStorage({}, 'sync');
+    const controller = sync.createSettingsSyncController({
+        localStorage: local,
+        syncStorage: account,
+        ...settingsOptions,
+        callApi: (target, method, ...args) => target[method](...args)
+    });
+    controller.installListeners();
+    assert.equal((await controller.initialize()).ok, true);
+
+    // The other device holds the same allowed list and one newer hide.
+    const theirs = [...mine.slice(1), 'bbbbb000000'];
+    const remoteInfo = sync.buildSyncPayload(
+        { syncSettings: true, privacyDataFlowPanel: true },
+        { ...syncFixture(theirs, { 'ytkit-video-hider-allowed-videos': allowed }).snapshot() },
+        settingsOptions
+    );
+    assert.ok(remoteInfo.truncatedDomains.includes('hiddenVideos'));
+    const previous = readRemotePayload(account).meta;
+    const remoteMeta = makeMeta(remoteInfo, {
+        updatedAt: previous.updatedAt + 1000,
+        sequence: previous.sequence + 1,
+        deviceId: 'remote-device'
+    });
+    const remoteEntries = { [sync.SYNC_META_KEY]: remoteMeta };
+    remoteInfo.chunks.forEach((chunk, index) => {
+        remoteEntries[`${sync.SYNC_CHUNK_PREFIX}${index}`] = chunk;
+    });
+    account.setSilently(remoteEntries);
+
+    const pulled = await controller.handleSyncChanges({ [sync.SYNC_META_KEY]: { newValue: remoteMeta } });
+    assert.equal(pulled.ok, true, `the pull must apply: ${JSON.stringify(pulled.error || null)}`);
+    const after = local.snapshot()['ytkit-hidden-videos'];
+    assert.equal(after.length, 50000, 'the merge keeps the list at the local cap, not 5000');
+    assert.equal(after[after.length - 1], 'bbbbb000000', 'the remote device\'s newest hide arrives');
+    assert.equal(local.snapshot()['ytkit-video-hider-allowed-videos'].length, 50000,
+        'the allowed list keeps its local cap too');
+
+    // The Undo snapshot holds every list at its cap, about 2.5 MB here.
+    assert.equal((await controller.undo()).ok, true);
+    assert.deepEqual(local.snapshot()['ytkit-hidden-videos'], mine, 'Undo restores every entry the device had');
+    assert.equal(local.snapshot()['ytkit-blocked-channels'].length, 2000);
+});

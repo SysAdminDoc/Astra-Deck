@@ -8393,6 +8393,9 @@
   "videoHiderFiltersLimitsTab": {
     "message": "Filtros e limites"
   },
+  "videoHiderHiddenListFullTpl": {
+    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+  },
   "videoHiderHiddenListRestored": {
     "message": "Lista de ocultos restaurada"
   },
@@ -8746,6 +8749,9 @@
   },
   "videoHiderScopeWatchTitle": {
     "message": "Páginas de exibição"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "Show More ({shown} of {total} shown)"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "Mostrar uma pequena nota ao lado de cada card oculto explicando qual regra local correspondeu."

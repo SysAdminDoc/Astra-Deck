@@ -8393,6 +8393,9 @@
   "videoHiderFiltersLimitsTab": {
     "message": "필터 및 제한"
   },
+  "videoHiderHiddenListFullTpl": {
+    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+  },
   "videoHiderHiddenListRestored": {
     "message": "숨김 목록 복원됨"
   },
@@ -8746,6 +8749,9 @@
   },
   "videoHiderScopeWatchTitle": {
     "message": "시청 페이지"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "Show More ({shown} of {total} shown)"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "각 숨긴 카드 옆에 어떤 로컬 규칙이 일치했는지 설명하는 짧은 메모를 표시합니다."

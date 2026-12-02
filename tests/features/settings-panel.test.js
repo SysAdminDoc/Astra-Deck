@@ -1463,3 +1463,34 @@ test('the extension leaves the release note to its popup', () => {
     assert.equal(note, null);
     assert.equal(storage.ytkit_last_seen_version, '4.96.0', 'the popup owns this key in the extension');
 });
+
+test('a long hidden list renders newest first, a page at a time', () => {
+    // The hidden list holds up to 50,000 ids and each row is a thumbnail
+    // card; the pane built every one of them on open.
+    const hidden = Array.from({ length: 130 }, (_, index) => ('hid' + String(index).padStart(8, '0')));
+    const storage = { 'ytkit-hidden-videos': hidden.slice(), 'ytkit-video-hider-allowed-videos': [] };
+    const pages = [];
+    let moreLeftAtEnd = null;
+    buildRealPanel([
+        { id: 'hideVideosFromHome', name: 'Video Hider', group: 'Playlists', type: 'checkbox', init() {}, destroy() {} }
+    ], { hideVideosFromHome: false }, {
+        storage,
+        storageKeys: { hiddenVideos: 'ytkit-hidden-videos', allowedVideos: 'ytkit-video-hider-allowed-videos' },
+        act(doc) {
+            const shownIds = () => [...doc.querySelectorAll('.ytkit-vh-card--video .ytkit-vh-item-title--code')]
+                .map((node) => node.textContent);
+            const more = () => doc.querySelector('.ytkit-vh-more-btn');
+            pages.push(shownIds());
+            more()?.onclick();
+            pages.push(shownIds());
+            more()?.onclick();
+            pages.push(shownIds());
+            moreLeftAtEnd = !!more();
+        }
+    });
+    assert.equal(pages[0].length, 60, 'the first page is 60 cards');
+    assert.equal(pages[0][0], hidden[129], 'the newest hide comes first');
+    assert.equal(pages[1].length, 120);
+    assert.deepEqual(pages[2], hidden.slice().reverse(), 'Show More reaches every entry, newest to oldest');
+    assert.equal(moreLeftAtEnd, false, 'the button goes once everything is shown');
+});

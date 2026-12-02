@@ -8393,6 +8393,9 @@
   "videoHiderFiltersLimitsTab": {
     "message": "Фильтры и ограничения"
   },
+  "videoHiderHiddenListFullTpl": {
+    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+  },
   "videoHiderHiddenListRestored": {
     "message": "Список скрытых восстановлен"
   },
@@ -8746,6 +8749,9 @@
   },
   "videoHiderScopeWatchTitle": {
     "message": "Страницы просмотра"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "Show More ({shown} of {total} shown)"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "Показывать рядом с каждой скрытой карточкой небольшую заметку с объяснением, какое локальное правило сработало."
