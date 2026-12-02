@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.110.4
+// @version      4.110.5
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -806,7 +806,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.110.4';
+	const YTKIT_VERSION = '4.110.5';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -1317,9 +1317,9 @@ const STORAGE_KEYS = Object.freeze({
 	}
 	function normalizeChannelUrlCandidate(value) {
 		const raw = typeof value === 'string' ? value.trim() : '';
-		if (!raw) return null;
+		if (!raw || !/^(?:(?:https?:)?\/\/|\/)/i.test(raw)) return null;
 		try {
-			const parsed = new URL(raw, window.location.href);
+			const parsed = new URL(raw, 'https://www.youtube.com/');
 			if (!isYouTubeHostname(parsed.hostname)) return null;
 			return parsed;
 		} catch (error) {
@@ -1343,6 +1343,13 @@ const STORAGE_KEYS = Object.freeze({
 		const pathname = parsed ? parsed.pathname : raw;
 		const segments = pathname.split('/').map(part => decodeChannelPathSegment(part)).filter(Boolean);
 		const lowerSegments = segments.map(part => part.toLowerCase());
+		if (parsed && segments.length) {
+			const last = segments[segments.length - 1];
+			const madeUp = YOUTUBE_CHANNEL_ID_PATTERN.test(last)
+				? !(segments.length === 2 && ['channel', 'c', 'user'].includes(lowerSegments[0]))
+				: YOUTUBE_CHANNEL_HANDLE_PATTERN.test(last) && segments.length > 1;
+			if (madeUp) return getChannelIdentityFromValue(last);
+		}
 		const channelIndex = lowerSegments.indexOf('channel');
 		if (channelIndex > -1 && YOUTUBE_CHANNEL_ID_PATTERN.test(segments[channelIndex + 1] || '')) {
 			identity.channelId = segments[channelIndex + 1];
@@ -1378,6 +1385,7 @@ const STORAGE_KEYS = Object.freeze({
 			identity.channelId = identity.channelId || getChannelIdentityFromValue(entry.channelId)?.channelId || fromUrl?.channelId || '';
 			identity.handle = identity.handle || getChannelIdentityFromValue(entry.handle)?.handle || fromUrl?.handle || '';
 			identity.vanity = identity.vanity || fromUrl?.vanity || '';
+			identity.url = identity.url || fromUrl?.url || '';
 		}
 		const nameSource = isPlainObject(entry) && typeof entry.name === 'string'
 			? entry.name
