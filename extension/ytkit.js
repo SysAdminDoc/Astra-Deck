@@ -1703,9 +1703,14 @@ const STORAGE_KEYS = Object.freeze({
 
     function normalizeChannelUrlCandidate(value) {
         const raw = typeof value === 'string' ? value.trim() : '';
-        if (!raw) return null;
+        // Only something written as an address is one: a full URL, or a path
+        // from the site root. A bare channel id, handle or custom name is an
+        // identity and the open page has no say in it. Resolved against the
+        // page's own address, a saved id read on /@NASA/videos came out as
+        // /@NASA/UC..., and the saved channel took NASA's handle.
+        if (!raw || !/^(?:(?:https?:)?\/\/|\/)/i.test(raw)) return null;
         try {
-            const parsed = new URL(raw, window.location.href);
+            const parsed = new URL(raw, 'https://www.youtube.com/');
             if (!isYouTubeHostname(parsed.hostname)) return null;
             return parsed;
         } catch (error) {
@@ -1731,6 +1736,19 @@ const STORAGE_KEYS = Object.freeze({
         const pathname = parsed ? parsed.pathname : raw;
         const segments = pathname.split('/').map(part => decodeChannelPathSegment(part)).filter(Boolean);
         const lowerSegments = segments.map(part => part.toLowerCase());
+
+        // Versions up to 4.110.4 saved the result of that as the channel's
+        // address, so stored lists hold /UC..., /feed/UC..., /feed/@name and
+        // /@Someone/UC.... Only the last part of one of those is the channel.
+        // A real address ends in an id only as /channel/UC..., and in a handle
+        // only as /@name.
+        if (parsed && segments.length) {
+            const last = segments[segments.length - 1];
+            const madeUp = YOUTUBE_CHANNEL_ID_PATTERN.test(last)
+                ? !(segments.length === 2 && ['channel', 'c', 'user'].includes(lowerSegments[0]))
+                : YOUTUBE_CHANNEL_HANDLE_PATTERN.test(last) && segments.length > 1;
+            if (madeUp) return getChannelIdentityFromValue(last);
+        }
 
         const channelIndex = lowerSegments.indexOf('channel');
         if (channelIndex > -1 && YOUTUBE_CHANNEL_ID_PATTERN.test(segments[channelIndex + 1] || '')) {
@@ -1777,6 +1795,8 @@ const STORAGE_KEYS = Object.freeze({
             identity.channelId = identity.channelId || getChannelIdentityFromValue(entry.channelId)?.channelId || fromUrl?.channelId || '';
             identity.handle = identity.handle || getChannelIdentityFromValue(entry.handle)?.handle || fromUrl?.handle || '';
             identity.vanity = identity.vanity || fromUrl?.vanity || '';
+            // The address is the entry's own, never one worked out from its id.
+            identity.url = identity.url || fromUrl?.url || '';
         }
         const nameSource = isPlainObject(entry) && typeof entry.name === 'string'
             ? entry.name

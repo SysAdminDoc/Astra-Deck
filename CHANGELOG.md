@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Fixed
+- Blocking a channel doesn't spill onto other channels anymore. Video Hider read a blocked channel's saved ID as though it were a link on the page you had open. On another channel's Videos tab that turned the block into one for the channel you were visiting, and it was saved that way, so that channel's videos opened paused behind the Blocked channel screen. A block now means the same channel on every page, and so does an entry in the allowed-channels list. The saved list also stops being rewritten each time you move between a feed, a video and a channel page.
+
 ### Security
 - `minimatch` moves to 11.0.10, `ws` to 8.23.1 and `cross-spawn` to 7.1.2, all patched releases of build and test tooling. None of them ships inside the extension, and the development dependency audit is clean again.
 
