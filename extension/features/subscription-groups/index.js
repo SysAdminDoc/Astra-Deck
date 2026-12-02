@@ -792,7 +792,9 @@
                 const href = link.getAttribute('href') || '';
                 const m = href.match(/\/channel\/([A-Za-z0-9_-]+)/);
                 if (m) return m[1];
-                const h = href.match(/^\/@([A-Za-z0-9._-]+)/);
+                // A card with no channel id is hidden by every group, so the
+                // handle is read from a full URL as well as a relative one.
+                const h = href.match(/^(?:https?:\/\/(?:www\.|m\.)?youtube\.com)?\/@([A-Za-z0-9._-]+)/);
                 if (h) return '@' + h[1];
                 return '';
             },

@@ -270,3 +270,22 @@ test('AI tags read titles from the lockup cards the Subscriptions feed renders',
         restore();
     }
 });
+
+// A card whose channel can't be named is hidden by every group, so a channel
+// link written as a full URL would empty the feed whenever a group is on.
+// The 2026-08-09 capture is stored that way, and is used as stored here.
+test('a channel link written as a full URL still names its channel', () => {
+    const capture = fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'subs-collaboration-cards.html'), 'utf8');
+    const [card] = parseMarkup(capture.split('<!-- ordinary upload 2')[1].replace(/^[^>]*>/, ''));
+    assert.equal(card.querySelector('a[href*="/@"]').getAttribute('href'), 'https://www.youtube.com/@weathermanplus');
+
+    const { feature, grid, restore } = setup({
+        subscriptionGroupData: { weather: { name: 'Weather', channelIds: ['@weathermanplus'] } }
+    });
+    try {
+        grid.appendChild(card);
+        assert.equal(feature._extractChannelIdFromCard(card), '@weathermanplus');
+    } finally {
+        restore();
+    }
+});
