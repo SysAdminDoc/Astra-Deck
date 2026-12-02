@@ -36,6 +36,12 @@ class FakeClassList {
     }
 }
 
+class FakeStyle {
+    setProperty(name, value) { this[name] = String(value); }
+    getPropertyValue(name) { return this[name] || ''; }
+    removeProperty(name) { delete this[name]; }
+}
+
 class FakeElement {
     constructor(tag, attrs = {}) {
         this.tag = String(tag).toLowerCase();
@@ -45,7 +51,7 @@ class FakeElement {
         this.parentElement = null;
         this.nodeType = 1;
         this.dataset = datasetFor(this.attrs);
-        this.style = {};
+        this.style = new FakeStyle();
         this.listeners = {};
         this.textContent = '';
         this.classList = new FakeClassList(this);
@@ -55,6 +61,7 @@ class FakeElement {
     get id() { return this.attrs.id; }
     get href() { return this.attrs.href ? new URL(this.attrs.href, 'https://www.youtube.com').href : ''; }
     get parentNode() { return this.parentElement; }
+    get childElementCount() { return this.children.length; }
     get isConnected() { return true; }
     get nextSibling() {
         const siblings = this.parentElement?.children || [];
@@ -131,9 +138,11 @@ class FakeElement {
 
 /**
  * A 2026 feed lockup for one video, shaped like the subscriptions capture.
- * `membersOnly` adds the badge, `collaboration` the stacked avatars.
+ * `membersOnly` adds the badge, `collaboration` the stacked avatars, and
+ * `age` the metadata row as YouTube prints it: a view count and an
+ * abbreviated age in adjacent spans, spelled out only on their aria-labels.
  */
-function lockup(videoId, { membersOnly = false, collaboration = false } = {}) {
+function lockup(videoId, { membersOnly = false, collaboration = false, age = '' } = {}) {
     const host = new FakeElement('yt-lockup-view-model', { class: 'ytd-rich-item-renderer lockup ytLockupViewModelWrapper' });
     const inner = host.appendChild(new FakeElement('div', { class: `ytLockupViewModelHost content-id-${videoId}` }));
     inner.appendChild(new FakeElement('a', {
@@ -148,6 +157,18 @@ function lockup(videoId, { membersOnly = false, collaboration = false } = {}) {
         badge.textContent = 'Members only';
     }
     if (collaboration) inner.appendChild(new FakeElement('yt-avatar-stack-view-model', { class: 'ytAvatarStackViewModelHost' }));
+    if (age) {
+        const row = inner.appendChild(new FakeElement('yt-content-metadata-view-model', { class: 'ytContentMetadataViewModelHost' }))
+            .appendChild(new FakeElement('div', { class: 'ytContentMetadataViewModelMetadataRow' }));
+        const views = row.appendChild(new FakeElement('span', {
+            class: 'ytAttributedStringHost ytContentMetadataViewModelMetadataText', 'aria-label': '1.1 million views'
+        }));
+        views.textContent = '1.1M';
+        const when = row.appendChild(new FakeElement('span', {
+            class: 'ytAttributedStringHost ytContentMetadataViewModelMetadataText ytContentMetadataViewModelMetadataTextLastPart'
+        }));
+        when.textContent = age;
+    }
     return host;
 }
 

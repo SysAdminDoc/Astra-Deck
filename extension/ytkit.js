@@ -16385,24 +16385,34 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._writeProgress(progress);
             },
 
+            // The lockup cards on Home, Subscriptions, channel grids and the
+            // watch sidebar link their thumbnail with a class and no id.
+            _THUMB_SELECTOR: 'ytd-rich-item-renderer a#thumbnail, ytd-video-renderer a#thumbnail, ytd-compact-video-renderer a#thumbnail, ytd-grid-video-renderer a#thumbnail, a.ytLockupViewModelContentImage',
+
             _addProgressBars() {
                 const progress = this._getProgress();
                 if (Object.keys(progress).length === 0) return;
-                document.querySelectorAll('ytd-rich-item-renderer a#thumbnail, ytd-video-renderer a#thumbnail, ytd-compact-video-renderer a#thumbnail, ytd-grid-video-renderer a#thumbnail').forEach(thumb => {
-                    if (thumb.querySelector('.ytkit-progress-bar')) return;
-                    const href = thumb.getAttribute('href');
-                    if (!href) return;
-                    const match = href.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
-                    if (!match) return;
-                    const videoId = match[1];
-                    const entry = progress[videoId];
-                    if (!entry) return;
-                    const bar = document.createElement('div');
-                    bar.className = 'ytkit-progress-bar';
+                document.querySelectorAll(this._THUMB_SELECTOR).forEach(thumb => {
+                    const match = (thumb.getAttribute('href') || '').match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+                    const videoId = match ? match[1] : '';
+                    const entry = videoId && Object.prototype.hasOwnProperty.call(progress, videoId) ? progress[videoId] : null;
+                    let bar = thumb.querySelector('.ytkit-progress-bar');
+                    // A reused card keeps its thumbnail link, and with it the
+                    // bar of the video it showed before.
+                    if (!entry) {
+                        bar?.remove();
+                        return;
+                    }
+                    if (bar?.dataset.ytkitVideoId === videoId) return;
+                    if (!bar) {
+                        bar = document.createElement('div');
+                        bar.className = 'ytkit-progress-bar';
+                        thumb.style.position = thumb.style.position || 'relative';
+                        thumb.appendChild(bar);
+                    }
+                    bar.dataset.ytkitVideoId = videoId;
                     bar.style.setProperty('--ytkit-progress-width', `${entry.p}%`);
-                    if (entry.p >= 90) bar.classList.add('is-complete');
-                    thumb.style.position = thumb.style.position || 'relative';
-                    thumb.appendChild(bar);
+                    bar.classList.toggle('is-complete', entry.p >= 90);
                 });
             },
 
@@ -31581,14 +31591,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Home / Subscriptions',
             icon: 'calendar',
             _styleEl: null, _mutRule: null,
+            // The lockup cards on Home, Subscriptions and channel grids keep
+            // their metadata in a yt-content-metadata-view-model.
+            _META_SELECTOR: '#metadata-line, .ytd-video-meta-block, ytd-video-meta-block, yt-content-metadata-view-model',
+            _AGE_CLASSES: ['ytkit-age-fresh', 'ytkit-age-week', 'ytkit-age-month', 'ytkit-age-year', 'ytkit-age-ancient', 'ytkit-age-newest'],
+            // The metadata element each card was judged from. A reused slot
+            // gets a new one along with its new lockup.
+            _judgedFrom: null,
+            // Those cards also abbreviate the unit: "3h ago", "6d ago",
+            // "1mo ago", "4y ago". A bare "m" is a minute.
             _ageClass(txt) {
                 if (!txt) return null;
                 const t = txt.toLowerCase();
-                if (/(second|minute|hour)s? ago/.test(t)) return 'fresh';
-                if (/\b(\d+)\s+days?\s+ago/.test(t)) return 'week';
-                if (/\b(\d+)\s+weeks?\s+ago/.test(t)) return 'month';
-                if (/\b(\d+)\s+months?\s+ago/.test(t)) return 'year';
-                if (/\b(\d+)\s+years?\s+ago/.test(t)) return 'ancient';
+                if (/(second|minute|hour)s? ago/.test(t) || /\b\d+\s*(?:s|min|m|h) ago/.test(t)) return 'fresh';
+                if (/\b(\d+)\s+days?\s+ago/.test(t) || /\b\d+\s*d ago/.test(t)) return 'week';
+                if (/\b(\d+)\s+weeks?\s+ago/.test(t) || /\b\d+\s*w ago/.test(t)) return 'month';
+                if (/\b(\d+)\s+months?\s+ago/.test(t) || /\b\d+\s*mo ago/.test(t)) return 'year';
+                if (/\b(\d+)\s+years?\s+ago/.test(t) || /\b\d+\s*y ago/.test(t)) return 'ancient';
                 return null;
             },
             _findRelativeDateElement(meta) {
@@ -31622,15 +31641,30 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _process() {
                 const items = document.querySelectorAll('ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer, ytd-compact-video-renderer');
                 let freshest = null;
+                if (!this._judgedFrom) this._judgedFrom = new WeakMap();
                 for (const it of items) {
-                    if (it.dataset.ytkitAge) continue;
-                    const meta = it.querySelector('#metadata-line, .ytd-video-meta-block, ytd-video-meta-block');
-                    const txt = meta?.textContent || '';
+                    const meta = it.querySelector(this._META_SELECTOR);
+                    if (it.dataset.ytkitAge) {
+                        if (this._judgedFrom.get(it) === meta) continue;
+                        // The slot holds another video now.
+                        delete it.dataset.ytkitAge;
+                        it.classList.remove(...this._AGE_CLASSES);
+                    }
+                    if (!meta) continue;
+                    // The date is read from its own span. A lockup prints
+                    // "1.1M" and "6d ago" in neighbouring spans with nothing
+                    // between them, so the row's whole text has no age in it.
+                    // A date this feature already turned absolute still
+                    // carries the text it replaced.
+                    const dateEl = this._findRelativeDateElement(meta);
+                    const rewritten = dateEl ? null : meta.querySelector('[data-ytkit-absolute-date]');
+                    const txt = dateEl?.textContent || rewritten?.dataset.ytkitOriginalDateText || meta.textContent || '';
                     const cls = this._ageClass(txt);
                     if (cls) {
                         this._decorateAbsoluteDate(meta);
                         it.dataset.ytkitAge = cls;
                         it.classList.add('ytkit-age-' + cls);
+                        this._judgedFrom.set(it, meta);
                         if (cls === 'fresh' && !freshest) freshest = it;
                     }
                 }
@@ -31665,7 +31699,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._mutRule = () => this._process();
                 addScopedMutationRule(
                     'videoAgeColors',
-                    'ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer, ytd-compact-video-renderer',
+                    'ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model',
                     this._mutRule
                 );
                 addNavigateRule('videoAgeColors', () => { this._scrolledToNewest = false; this._mutRule(); });
@@ -31677,7 +31711,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._scrolledToNewest = false;
                 document.querySelectorAll('[data-ytkit-age]').forEach(el => {
                     delete el.dataset.ytkitAge;
-                    el.classList.remove('ytkit-age-fresh', 'ytkit-age-week', 'ytkit-age-month', 'ytkit-age-year', 'ytkit-age-ancient', 'ytkit-age-newest');
+                    el.classList.remove(...this._AGE_CLASSES);
                 });
                 document.querySelectorAll('[data-ytkit-absolute-date]').forEach((el) => {
                     if (el.textContent === el.dataset.ytkitAbsoluteDate) {

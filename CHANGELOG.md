@@ -20,6 +20,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Remove Shorts gives a slot back as soon as a regular video replaces the Short in it. Before, the slot stayed empty until you went to another page.
 - Hide Collaborations works on videos that load as you scroll Subscriptions. It only judged the cards that were there when the page opened.
 - Bulk Select acts on the videos you picked. If the feed redrew after you selected cards, Hide and Allow landed on whatever video had taken those slots, and Not interested or Don't recommend channel could go to YouTube for a video you never chose. A pick now drops out when its card changes, and the outline comes off with it.
+- Watch Progress Indicators shows its bars on Home, Subscriptions, channel pages and the watch sidebar again. It was still looking for the old thumbnail markup, which those pages stopped using. A reused search result also drops the last video's bar now.
+- Video Age Color Coding works on Home, Subscriptions and channel pages again. Those cards print the age as "6d ago" in a different spot, and the feature only read the old "6 days ago" line. A reused slot takes the color of the video that's in it now.
 
 ### Security
 - A script running on the YouTube page can't read or fake the extension's storage updates anymore. They went out as a page event that carried each changed value (settings, bookmarks, watch history), and a faked one could empty the hidden list or flip settings in that tab. Updates now stay inside the extension's own script.
