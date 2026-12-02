@@ -8394,7 +8394,7 @@
     "message": "Filter und Grenzen"
   },
   "videoHiderHiddenListFullTpl": {
-    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+    "message": "Ihre Ausblendliste ist voll ({count} Videos). Die ältesten Einträge werden entfernt, um Platz zu schaffen."
   },
   "videoHiderHiddenListRestored": {
     "message": "Ausblendliste wiederhergestellt"
@@ -8751,7 +8751,7 @@
     "message": "Wiedergabeseiten"
   },
   "videoHiderShowMoreTpl": {
-    "message": "Show More ({shown} of {total} shown)"
+    "message": "Mehr anzeigen ({shown} von {total} angezeigt)"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "Eine kurze Notiz neben jeder ausgeblendeten Karte anzeigen, die erklärt, welche lokale Regel zutraf."

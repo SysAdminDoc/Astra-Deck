@@ -8394,7 +8394,7 @@
     "message": "筛选器和限制"
   },
   "videoHiderHiddenListFullTpl": {
-    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+    "message": "隐藏列表已满（{count} 个视频），最早的条目会被移除以腾出空间。"
   },
   "videoHiderHiddenListRestored": {
     "message": "隐藏列表已恢复"
@@ -8751,7 +8751,7 @@
     "message": "观看页"
   },
   "videoHiderShowMoreTpl": {
-    "message": "Show More ({shown} of {total} shown)"
+    "message": "显示更多（已显示 {shown} / {total}）"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "在每张隐藏卡片旁显示一条小提示，说明匹配的是哪条本地规则。"

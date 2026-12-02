@@ -8394,7 +8394,7 @@
     "message": "フィルターと上限"
   },
   "videoHiderHiddenListFullTpl": {
-    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+    "message": "非表示リストがいっぱいです（{count} 本）。古いものから削除して空きを作ります。"
   },
   "videoHiderHiddenListRestored": {
     "message": "非表示リストを復元しました"
@@ -8751,7 +8751,7 @@
     "message": "再生ページ"
   },
   "videoHiderShowMoreTpl": {
-    "message": "Show More ({shown} of {total} shown)"
+    "message": "さらに表示（{total} 件中 {shown} 件を表示中）"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "非表示カードの横に、どのローカルルールが一致したかを説明する短いメモを表示します。"

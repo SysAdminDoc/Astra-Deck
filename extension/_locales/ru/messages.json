@@ -8394,7 +8394,7 @@
     "message": "Фильтры и ограничения"
   },
   "videoHiderHiddenListFullTpl": {
-    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+    "message": "Список скрытых заполнен ({count} видео), поэтому самые старые записи удаляются, чтобы освободить место."
   },
   "videoHiderHiddenListRestored": {
     "message": "Список скрытых восстановлен"
@@ -8751,7 +8751,7 @@
     "message": "Страницы просмотра"
   },
   "videoHiderShowMoreTpl": {
-    "message": "Show More ({shown} of {total} shown)"
+    "message": "Показать ещё (показано {shown} из {total})"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "Показывать рядом с каждой скрытой карточкой небольшую заметку с объяснением, какое локальное правило сработало."

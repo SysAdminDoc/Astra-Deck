@@ -8394,7 +8394,7 @@
     "message": "الفلاتر والحدود"
   },
   "videoHiderHiddenListFullTpl": {
-    "message": "Your hidden list is full ({count} videos), so the oldest hides are dropped to make room."
+    "message": "قائمة المخفي ممتلئة ({count} فيديو)، لذلك تُحذف أقدم الإدخالات لإفساح المجال."
   },
   "videoHiderHiddenListRestored": {
     "message": "تمت استعادة قائمة المخفي"
@@ -8751,7 +8751,7 @@
     "message": "صفحات المشاهدة"
   },
   "videoHiderShowMoreTpl": {
-    "message": "Show More ({shown} of {total} shown)"
+    "message": "عرض المزيد (يظهر {shown} من {total})"
   },
   "videoHiderShowFilterReasonDesc": {
     "message": "إظهار ملاحظة صغيرة بجانب كل بطاقة مخفية توضّح القاعدة المحلية التي طابقتها."
