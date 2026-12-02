@@ -355,12 +355,13 @@
                     else self._connectObserver();
                     self._syncWatchTimer();
                 };
-                this._observer = new MutationObserver(() => {
+                this._observer = new MutationObserver((mutations) => {
                     if (isWatchPagePath()) return;
                     if (!self._anySurfaceEnabledHere()) {
                         self._disconnectObserver();
                         return;
                     }
+                    self._restartReusedSlots(mutations);
                     clearTimeout(self._processTimer);
                     self._processTimer = setTimeout(() => self._processPage(), 300);
                 });
@@ -1065,6 +1066,45 @@
                 for (const card of document.querySelectorAll('[data-da-video-id]')) {
                     if (this._cardVideoId(card) !== card.dataset.daVideoId) this._resetCard(card);
                 }
+            },
+            // The card that owns a node: the outermost card host around it.
+            _outermostCard(node) {
+                let host = node?.closest?.(this._CARD_SELECTORS) || null;
+                for (let up = host?.parentElement?.closest?.(this._CARD_SELECTORS); up; up = up.parentElement?.closest?.(this._CARD_SELECTORS)) {
+                    host = up;
+                }
+                return host;
+            },
+            // A chip switch, re-sort or back navigation keeps each grid slot's
+            // ytd-rich-item-renderer and swaps a new lockup in under it, with
+            // no navigation. The slot kept its processed flag and the old
+            // video's id, the new lockup was skipped as nested, and the new
+            // video showed its own clickbait title and cover. A processed slot
+            // that gets a new card inside it, or now links another video,
+            // starts over. A slot that was only moved is its own mutation's
+            // added node, not a change inside a card, and keeps its work.
+            _restartReusedSlots(mutations) {
+                const hosts = new Map();
+                for (const m of mutations || []) {
+                    if (!m.addedNodes?.length) continue;
+                    const host = this._outermostCard(m.target);
+                    if (!host || host.dataset?.daProcessed !== '1') continue;
+                    const swapped = Array.from(m.addedNodes || []).some((node) => node?.nodeType === 1
+                        && !!(node.matches?.(this._CARD_SELECTORS) || node.querySelector?.(this._CARD_SELECTORS)));
+                    hosts.set(host, hosts.get(host) || swapped);
+                }
+                for (const [host, swapped] of hosts) {
+                    if (swapped || this._showsAnotherVideo(host)) this._resetCard(host);
+                }
+            },
+            // Links a video other than the one it was processed for. A lockup
+            // whose links haven't rendered yet waits for the change that adds
+            // them. A card taken before its links rendered has no id and is
+            // checked too, except a playlist or mix, which never gets one.
+            _showsAnotherVideo(card) {
+                const shown = this._cardVideoId(card);
+                if (!shown || !VIDEO_ID_PATTERN.test(shown) || shown === card.dataset.daVideoId) return false;
+                return card.dataset.daVideoId !== undefined || !this._isCollectionCard(card);
             }
         };
     }

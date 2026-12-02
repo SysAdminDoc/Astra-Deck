@@ -4408,7 +4408,7 @@ test('subscriptionGroups keys by channel ID and survives SPA navigation', () => 
         'must extract channel IDs from /channel/UC… links');
     assert.match(block, /addNavigateRule\(this\.id/,
         'must hook the SPA navigate event so groups re-apply on route changes');
-    assert.match(block, /addScopedMutationRule\(this\.id, 'ytd-rich-item-renderer, ytd-video-renderer'/,
+    assert.match(block, /addScopedMutationRule\(this\.id, 'ytd-rich-item-renderer, ytd-video-renderer, yt-lockup-view-model'/,
         'must hook a scoped mutation rule so newly-rendered cards get filtered without reacting to injected badges');
 });
 
@@ -13536,7 +13536,7 @@ test('subscriptionGroups filters content type for lazily-loaded cards', () => {
     // until the next navigation while the group filter on the same cards
     // worked — inconsistent by construction.
     const source = subscriptionGroupsBlock();
-    const idx = source.indexOf("addScopedMutationRule(this.id, 'ytd-rich-item-renderer, ytd-video-renderer'");
+    const idx = source.indexOf("addScopedMutationRule(this.id, 'ytd-rich-item-renderer, ytd-video-renderer, yt-lockup-view-model'");
     assert.ok(idx > -1, 'the module must register the feed scoped mutation rule');
     const region = source.slice(idx, idx + 700);
     assert.match(region, /this\._applyGroupFilter\(\)/,

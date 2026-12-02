@@ -22,6 +22,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Bulk Select acts on the videos you picked. If the feed redrew after you selected cards, Hide and Allow landed on whatever video had taken those slots, and Not interested or Don't recommend channel could go to YouTube for a video you never chose. A pick now drops out when its card changes, and the outline comes off with it.
 - Watch Progress Indicators shows its bars on Home, Subscriptions, channel pages and the watch sidebar again. It was still looking for the old thumbnail markup, which those pages stopped using. A reused search result also drops the last video's bar now.
 - Video Age Color Coding works on Home, Subscriptions and channel pages again. Those cards print the age as "6d ago" in a different spot, and the feature only read the old "6 days ago" line. A reused slot takes the color of the video that's in it now.
+- DeArrow replaces titles and covers on cards YouTube reuses. After a chip switch, a re-sort or going back, the videos dealt into existing slots kept their original titles and thumbnails until the next page load.
+- Thumbnail Like-Ratio Bars shows the ratio of the video that's in the card. When YouTube reused a card, a late answer could paint the previous video's ratio on it.
+- A subscription group keeps filtering after the feed redraws. Videos swapped into existing slots weren't checked against the active group, so channels outside it could slip through.
+- AI tags for a subscription group read video titles from the current Subscriptions cards again. They were looking for the old title element and found nothing to tag.
 
 ### Security
 - A script running on the YouTube page can't read or fake the extension's storage updates anymore. They went out as a page event that carried each changed value (settings, bookmarks, watch history), and a faked one could empty the hidden list or flip settings in that tab. Updates now stay inside the extension's own script.

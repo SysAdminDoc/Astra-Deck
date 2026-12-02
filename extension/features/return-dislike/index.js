@@ -638,9 +638,21 @@
             return `${ratio}% ${suffix}`;
         }
 
+        // YouTube reuses card elements for another video: a chip switch or
+        // re-sort swaps a new lockup in under a slot it keeps, or re-points
+        // the same nodes. A card whose links name another video now is
+        // tracked again for that one. Returns whether it changed.
+        function _followReusedCard(card, state) {
+            if (_extractVideoId(card) === state.videoId) return false;
+            _observeCard(card);
+            return true;
+        }
+
         function _renderCard(card, data) {
             const state = _cards.get(card);
             if (!state) return;
+            // A late answer for the video this card used to show.
+            if (_followReusedCard(card, state)) return;
             const ratio = calculateLikeRatio(data);
             if (ratio == null) {
                 _clearCard(card);
@@ -762,6 +774,7 @@
         function _requestCard(card) {
             const state = _cards.get(card);
             if (!state || !_visibleCards.has(card)) return;
+            if (_followReusedCard(card, state)) return;
             const provider = getProvider?.();
             if (!provider?._fetch || !provider?._readCache) return;
             const ready = _results.get(state.videoId);
@@ -797,6 +810,18 @@
             if (!_cardsByVideo.has(videoId)) _cardsByVideo.set(videoId, new Set());
             _cardsByVideo.get(videoId).add(card);
             _observer?.observe?.(card);
+            // A card already on screen gets no new intersection report, so
+            // the video it shows now is asked for here.
+            if (previous && _visibleCards.has(card)) _requestCard(card);
+        }
+
+        // The outermost card host above an element, or null at the top.
+        function _outerCardHost(element) {
+            let host = null;
+            for (let up = element?.parentElement?.closest?.(CARD_SELECTOR); up; up = up.parentElement?.closest?.(CARD_SELECTOR)) {
+                host = up;
+            }
+            return host;
         }
 
         function _pruneCards() {
@@ -886,7 +911,17 @@
                 _scan(documentRef);
                 addScopedMutationRule('returnDislikeOnCards', CARD_SELECTOR, (_target, addedElements) => {
                     if (addedElements?.length) {
-                        for (const element of addedElements) _scan(element);
+                        // A lockup swapped in under a slot YouTube kept means
+                        // the slot shows that video now too.
+                        const hosts = new Set();
+                        for (const element of addedElements) {
+                            if (element?.matches?.(CARD_SELECTOR)) {
+                                const host = _outerCardHost(element);
+                                if (host) hosts.add(host);
+                            }
+                            _scan(element);
+                        }
+                        for (const host of hosts) _observeCard(host);
                     } else {
                         _scan(documentRef);
                     }

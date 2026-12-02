@@ -2115,7 +2115,8 @@
                 document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer').forEach(card => {
                     const id = this._extractChannelIdFromCard(card);
                     if (!id || !allowed.has(id)) return;
-                    const t = (card.querySelector('#video-title, [id="video-title"]')?.textContent || '').trim();
+                    // Lockup cards carry their title in the metadata link, not #video-title.
+                    const t = (card.querySelector('#video-title, [id="video-title"], a.ytLockupMetadataViewModelTitle')?.textContent || '').trim();
                     if (t) titles.push(t);
                 });
                 if (!titles.length) {
@@ -2622,7 +2623,10 @@
                     }, 8000);
                 };
                 addNavigateRule(this.id, this._navRule);
-                addScopedMutationRule(this.id, 'ytd-rich-item-renderer, ytd-video-renderer', () => {
+                // A grid redraw keeps the ytd-rich-item-renderer slots and
+                // swaps new lockups in under them, so a lockup arriving on its
+                // own means a slot shows another video now.
+                addScopedMutationRule(this.id, 'ytd-rich-item-renderer, ytd-video-renderer, yt-lockup-view-model', () => {
                     if (window.location.pathname !== '/feed/subscriptions') return;
                     this._applyGroupFilter();
                     // Infinite-scroll cards were group-filtered but never
