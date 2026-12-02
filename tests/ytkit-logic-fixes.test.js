@@ -462,21 +462,26 @@ test('bulkCardActions logs a partial scrub after teardown and hides without Vide
         'getFeatureById',
         'showToast',
         't',
+        'location',
         '"use strict"; return (' + objectLiteral + ');'
     )(
         { HOME: 'home', SUBSCRIPTIONS: 'subscriptions', SEARCH: 'search', CHANNEL: 'channel', WATCH: 'watch' },
         () => null,
         () => {},
-        (_key, fallback) => fallback
+        (_key, fallback) => fallback,
+        { href: 'https://www.youtube.com/' }
     );
+    // A pick only counts while its card still shows the picked video.
+    const showing = (videoId) => () => ({ href: `https://www.youtube.com/watch?v=${videoId}` });
 
     let releaseNativeAction;
     const card = {
         isConnected: true,
         dataset: {},
-        classList: { add() {}, remove() {} }
+        classList: { add() {}, remove() {} },
+        querySelector: showing('scrubbed001')
     };
-    feature._selected = new Map([['video-1', card]]);
+    feature._selected = new Map([['scrubbed001', card]]);
     feature._applyNativeCardAction = () => new Promise(resolve => { releaseNativeAction = resolve; });
     const sessions = [];
     feature._appendScrubSession = session => sessions.push(session);
@@ -493,14 +498,16 @@ test('bulkCardActions logs a partial scrub after teardown and hides without Vide
     assert.deepEqual(sessions[0].videoIds, [], 'a destroyed feature must not claim local hides it could not finalize');
 
     const hiddenCard = {
+        isConnected: true,
         dataset: {},
         classList: {
             hidden: false,
             add() { this.hidden = true; },
             remove() {}
-        }
+        },
+        querySelector: showing('hidden00002')
     };
-    feature._selected = new Map([['video-2', hiddenCard]]);
+    feature._selected = new Map([['hidden00002', hiddenCard]]);
     feature._bulkHide();
     assert.equal(hiddenCard.classList.hidden, true,
         'bulk Hide must still hide the selected card when Video Hider is unavailable');

@@ -11363,6 +11363,20 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     }
                 };
 
+                // Feed cards are recycled. A card hidden as a Short can be
+                // reused for a regular video, and the marker plus the inline
+                // display:none ride along with it. A chip switch or a re-sort
+                // does that with no navigation, so this runs on every
+                // mutation pass as well as on each scan.
+                const releaseReusedCards = () => {
+                    document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => {
+                        if (el.querySelector('a[href^="/shorts"]')) return;
+                        el.style.display = '';
+                        delete el.dataset.ytkitShortsHidden;
+                        applyHideAttribution(el, { featureId: this.id, hidden: false });
+                    });
+                };
+
                 const scanPage = () => {
                     if (isExemptPage()) {
                         // Restore any previously hidden shorts when navigating to exempt pages
@@ -11373,16 +11387,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         });
                         return;
                     }
-                    // Feed cards are recycled. A card hidden as a Short can
-                    // be reused for a regular video, and the marker plus the
-                    // inline display:none ride along with it - so re-check
-                    // every hidden card before hiding anything new.
-                    document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => {
-                        if (el.querySelector('a[href^="/shorts"]')) return;
-                        el.style.display = '';
-                        delete el.dataset.ytkitShortsHidden;
-                        applyHideAttribution(el, { featureId: this.id, hidden: false });
-                    });
+                    releaseReusedCards();
                     document.querySelectorAll('a[href^="/shorts"]').forEach(hideShort);
                 };
 
@@ -11393,6 +11398,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 addMutationRule(this.id, () => {
                     if (isWatchPagePath()) return;
                     if (!isExemptPage()) {
+                        releaseReusedCards();
                         document.querySelectorAll('a[href^="/shorts"]').forEach(hideShort);
                     }
                 });
@@ -11662,6 +11668,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'lock',
             pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS],
             _cardSelector: 'ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer',
+            // YouTube refills a grid slot by swapping the lockup inside it,
+            // and a badge can land after its card. Neither adds a node that
+            // matches the card selector, so the mutation rule wakes for these
+            // too and the card around them is judged again.
+            _contentSelector: 'yt-lockup-view-model, yt-badge-view-model, badge-shape, ytd-badge-supported-renderer',
             _hiddenMarker: 'ytkitMembersOnlyHidden',
             _displayMarker: 'ytkitMembersOnlyDisplay',
             _normalizeText(value) {
@@ -11705,7 +11716,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (addedElements.length) {
                     addedElements.forEach((el) => {
                         if (!(el instanceof Element)) return;
-                        if (el.matches?.(this._cardSelector)) cards.add(el);
+                        for (let host = el.closest(this._cardSelector); host; host = host.parentElement?.closest(this._cardSelector)) {
+                            cards.add(host);
+                        }
                         el.querySelectorAll?.(this._cardSelector).forEach((card) => cards.add(card));
                     });
                 } else {
@@ -11715,7 +11728,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             init() {
                 this._processCards();
-                addScopedMutationRule(this.id, this._cardSelector, (_targetNode, addedElements) => {
+                addScopedMutationRule(this.id, `${this._cardSelector}, ${this._contentSelector}`, (_targetNode, addedElements) => {
                     this._processCards(addedElements);
                 });
                 addNavigateRule(this.id, () => this._processCards());
@@ -14414,7 +14427,6 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // implementation run at 31% of the feed with no visible symptom.
             _MAX_HIDDEN_RATIO: 0.25,
             _RATIO_GUARD_MIN_CARDS: 8,
-            _observer: null,
             _navTimer: null,
             _scanTimer: null,
             _styleElement: null,
@@ -14482,12 +14494,19 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._processVisibleCards();
 
                 // Batches are re-scanned whole rather than per added node, so
-                // the ratio guard sees the real feed every time.
-                const feed = document.querySelector('ytd-section-list-renderer > div#contents');
-                if (feed) {
-                    this._observer = new MutationObserver(() => this._scheduleScan(250));
-                    this._observer.observe(feed, { childList: true, subtree: true });
-                }
+                // the ratio guard sees the real feed every time. The shared
+                // observer wakes this for a new card, for a lockup swapped
+                // into a slot that stays, and for stacked avatars that land
+                // after their card. This used to watch a section list for new
+                // cards, which the feed's grid layout doesn't have, so cards
+                // that loaded on scroll were never judged.
+                addScopedMutationRule(
+                    this.id,
+                    `${this._CARD_SELECTOR}, yt-lockup-view-model, ${this._COLLAB_SELECTOR}`,
+                    () => {
+                        if (window.location.pathname === '/feed/subscriptions') this._scheduleScan(250);
+                    }
+                );
 
                 this._navTimer = null;
                 addNavigateRule(this.id, () => {
@@ -14499,8 +14518,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             destroy() {
-                this._observer?.disconnect();
-                this._observer = null;
+                removeScopedMutationRule(this.id);
                 clearTimeout(this._navTimer);
                 this._navTimer = null;
                 clearTimeout(this._scanTimer);
@@ -35632,9 +35650,39 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return target.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer');
             },
 
+            // A grid slot can be dealt a different video after it was picked
+            // (a chip switch, a re-sort, YouTube redrawing a row). Every
+            // action here works on the card element, so a pick only counts
+            // while its card still shows that video.
+            _showsVideo(card, id) {
+                return !!card?.isConnected && this._extractVideoIdFromCard(card) === id;
+            },
+
+            // `settled` is for the moment a button is pressed: a card whose
+            // link isn't there is dropped too. Between presses such a card is
+            // left alone, since it may only be mid-render.
+            _dropStalePicks(settled = false) {
+                if (!this._selected?.size) return;
+                const dropped = [];
+                for (const [id, card] of [...this._selected]) {
+                    const showing = card.isConnected ? this._extractVideoIdFromCard(card) : null;
+                    if (showing === id || (showing === '' && !settled)) continue;
+                    this._selected.delete(id);
+                    dropped.push(card);
+                }
+                if (!dropped.length) return;
+                // The video now in a reused slot may have been picked since.
+                const stillPicked = new Set(this._selected.values());
+                for (const card of dropped) {
+                    if (!stillPicked.has(card)) delete card.dataset.ytkitBulkSelected;
+                }
+                this._renderActionBar();
+            },
+
             _toggleCardSelection(card) {
                 if (!card) return;
                 if (!this._selected) this._selected = new Map();
+                this._dropStalePicks();
                 const id = this._extractVideoIdFromCard(card);
                 if (!id) return;
                 if (this._selected.has(id)) {
@@ -35655,6 +35703,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _bulkHide() {
+                this._dropStalePicks(true);
                 if (!this._selected?.size) return;
                 const vh = getFeatureById('hideVideosFromHome');
                 const ids = Array.from(this._selected.keys());
@@ -35672,6 +35721,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _bulkAllow() {
+                this._dropStalePicks(true);
                 if (!this._selected?.size) return;
                 const vh = getFeatureById('hideVideosFromHome');
                 if (!vh?._addAllowedVideos) return;
@@ -35691,6 +35741,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _bulkCopy() {
+                this._dropStalePicks(true);
                 if (!this._selected?.size) return;
                 const urls = Array.from(this._selected.keys()).map(id => `https://www.youtube.com/watch?v=${id}`).join('\n');
                 if (navigator.clipboard?.writeText) {
@@ -35768,6 +35819,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (typeof showToast === 'function') showToast(t('bulkScrubRunning', 'A scrub session is already running.'), '#f59e0b');
                     return;
                 }
+                this._dropStalePicks(true);
                 if (!this._selected?.size) {
                     if (typeof showToast === 'function') showToast(t('bulkScrubSelectFirst', 'Select cards to scrub first.'), '#6b7280');
                     return;
@@ -35784,8 +35836,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 try {
                     for (const [videoId, card] of picked) {
                         if (this._lifecycleToken !== sessionToken) break;
-                        if (!card.isConnected) {
-                            results.push({ videoId, applied: false, reason: 'card-gone' });
+                        // The row can be redrawn while an earlier card's
+                        // feedback is going out. Native feedback is the half
+                        // that can't be undone, so it only ever goes to the
+                        // video that was picked.
+                        if (!this._showsVideo(card, videoId)) {
+                            results.push({ videoId, applied: false, reason: card.isConnected ? 'card-changed' : 'card-gone' });
                             continue;
                         }
                         const applied = await this._applyNativeCardAction(card, matchTexts, iconTypes);
@@ -35825,7 +35881,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const hiddenIdSet = new Set(hiddenIds);
                 for (const [, card] of picked) delete card.dataset.ytkitBulkSelected;
                 for (const [id, card] of picked) {
-                    if (hiddenIdSet.has(id)) card.classList.add('ytkit-video-hidden');
+                    if (hiddenIdSet.has(id) && this._showsVideo(card, id)) card.classList.add('ytkit-video-hidden');
                     this._selected?.delete(id);
                 }
                 this._renderActionBar();
@@ -35896,10 +35952,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (this._toggleBtn) this._toggleBtn.dataset.active = '1';
                 this._findActionBar();
                 this._renderActionBar();
+                // Takes the outline off a slot as soon as its video changes.
+                addMutationRule(this.id, () => this._dropStalePicks());
             },
 
             _exitSelectMode() {
                 this._selectMode = false;
+                removeMutationRule(this.id);
                 delete document.body.dataset.ytkitBulkSelect;
                 if (this._toggleBtn) this._toggleBtn.dataset.active = '0';
                 this._clearSelection();

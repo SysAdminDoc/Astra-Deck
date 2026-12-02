@@ -12,126 +12,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { selectorMatches } = require('../helpers/monolith');
+const { FakeElement, lockup, recycle } = require('../helpers/feed-dom');
 
 require('../../extension/core/text-metrics.js');
 require('../../extension/core/date-time.js');
 const { createHideVideosFromHomeFeature } = require('../../extension/features/video-hider/index.js');
-
-class FakeClassList {
-    constructor(owner) { this.owner = owner; }
-    _list() { return String(this.owner.attrs.class || '').split(/\s+/).filter(Boolean); }
-    _write(list) { this.owner.attrs.class = list.join(' '); }
-    contains(name) { return this._list().includes(name); }
-    add(...names) { const list = this._list(); names.forEach(name => { if (!list.includes(name)) list.push(name); }); this._write(list); }
-    remove(...names) { this._write(this._list().filter(name => !names.includes(name))); }
-    toggle(name, force) {
-        const on = force === undefined ? !this.contains(name) : !!force;
-        if (on) this.add(name); else this.remove(name);
-        return on;
-    }
-}
-
-class FakeElement {
-    constructor(tag, attrs = {}) {
-        this.tag = String(tag).toLowerCase();
-        this.tagName = this.tag.toUpperCase();
-        this.attrs = { ...attrs };
-        this.children = [];
-        this.parentElement = null;
-        this.nodeType = 1;
-        this.dataset = {};
-        this.style = {};
-        this.listeners = {};
-        this.textContent = '';
-        this.classList = new FakeClassList(this);
-    }
-    get className() { return this.attrs.class || ''; }
-    set className(value) { this.attrs.class = String(value); }
-    get id() { return this.attrs.id; }
-    get href() { return this.attrs.href ? new URL(this.attrs.href, 'https://www.youtube.com').href : ''; }
-    get parentNode() { return this.parentElement; }
-    get isConnected() { return true; }
-    get nextSibling() {
-        const siblings = this.parentElement?.children || [];
-        return siblings[siblings.indexOf(this) + 1] || null;
-    }
-    get ancestors() {
-        const chain = [];
-        for (let node = this.parentElement; node; node = node.parentElement) chain.unshift(node);
-        return chain;
-    }
-    getAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attrs, name) ? this.attrs[name] : null; }
-    setAttribute(name, value) { this.attrs[name] = String(value); }
-    removeAttribute(name) { delete this.attrs[name]; }
-    hasAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attrs, name); }
-    appendChild(child) {
-        child.remove();
-        child.parentElement = this;
-        this.children.push(child);
-        return child;
-    }
-    insertBefore(child, reference) {
-        child.remove();
-        child.parentElement = this;
-        const index = reference ? this.children.indexOf(reference) : -1;
-        if (index > -1) this.children.splice(index, 0, child);
-        else this.children.push(child);
-        return child;
-    }
-    remove() {
-        if (!this.parentElement) return;
-        const siblings = this.parentElement.children;
-        siblings.splice(siblings.indexOf(this), 1);
-        this.parentElement = null;
-    }
-    matches(selector) { return selectorMatches(selector, this); }
-    contains(other) {
-        for (let node = other; node; node = node.parentElement) if (node === this) return true;
-        return false;
-    }
-
-    closest(selector) {
-        for (let node = this; node; node = node.parentElement) {
-            if (selectorMatches(selector, node)) return node;
-        }
-        return null;
-    }
-    querySelectorAll(selector) {
-        const found = [];
-        const walk = (node) => {
-            for (const child of node.children) {
-                if (selectorMatches(selector, child)) found.push(child);
-                walk(child);
-            }
-        };
-        walk(this);
-        return found;
-    }
-    querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
-    addEventListener(type, handler) { (this.listeners[type] ||= []).push(handler); }
-    removeEventListener(type, handler) {
-        this.listeners[type] = (this.listeners[type] || []).filter(fn => fn !== handler);
-    }
-    click() {
-        const event = { type: 'click', target: this, preventDefault() {}, stopPropagation() {} };
-        (this.listeners.click || []).forEach(handler => handler(event));
-    }
-}
-
-/** A 2026 feed lockup for one video, shaped like the subscriptions capture. */
-function lockup(videoId) {
-    const host = new FakeElement('yt-lockup-view-model', { class: 'ytd-rich-item-renderer lockup ytLockupViewModelWrapper' });
-    const inner = host.appendChild(new FakeElement('div', { class: `ytLockupViewModelHost content-id-${videoId}` }));
-    inner.appendChild(new FakeElement('a', {
-        class: 'ytLockupViewModelContentImage',
-        href: `/watch?v=${videoId}`,
-        'aria-hidden': 'true'
-    }));
-    const title = inner.appendChild(new FakeElement('a', { class: 'ytLockupMetadataViewModelTitle', href: `/watch?v=${videoId}` }));
-    title.textContent = `Video ${videoId}`;
-    return host;
-}
 
 function setup({ hidden = [] } = {}) {
     const saved = {
@@ -172,13 +57,6 @@ function setup({ hidden = [] } = {}) {
         }
     };
     return { feature, storage, grid, restore };
-}
-
-/** The slot keeps its ytd-rich-item-renderer; only the lockup inside changes. */
-function recycle(slot, videoId) {
-    slot.children.slice().forEach(child => child.remove());
-    const fresh = slot.appendChild(lockup(videoId));
-    return { type: 'childList', target: slot, addedNodes: [fresh] };
 }
 
 /** What the observer's batch does with the cards a mutation turned up. */

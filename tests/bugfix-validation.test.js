@@ -286,7 +286,7 @@ test('hideMembersOnly defaults on and detects modern lockup badges', () => {
         'hideMembersOnly should inspect metadata badge wrappers used by new lockups');
     assert.ok(block.includes("includes('members only')"),
         'hideMembersOnly should match the visible members-only badge text');
-    assert.ok(block.includes('addScopedMutationRule(this.id, this._cardSelector'),
+    assert.ok(block.includes('addScopedMutationRule(this.id, `${this._cardSelector}, '),
         'hideMembersOnly should react to newly inserted feed cards efficiently');
     assert.ok(block.includes("card.style.display = 'none'"),
         'hideMembersOnly should hide matched feed cards directly');

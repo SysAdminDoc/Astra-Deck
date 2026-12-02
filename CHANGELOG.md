@@ -16,6 +16,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Importing a backup from the settings panel refreshes the marked-watched list in the open tab. The tab kept its old list in memory, and the next video you marked or unmarked there saved that old list over the imported one. Undoing an import had the same gap.
 - Closing a tab keeps the last stretch of watch time and the latest resume position. Both are saved as the page goes away, and that save sat behind a short timer that never got to run.
 - With YouTube open in two tabs, each tab keeps the other's resume positions. A tab used to save its own copy of the list over whatever the other tab had saved since, so a video you paused in one tab could start from the beginning the next time you opened it.
+- Hide Members Only doesn't leave gaps in a feed anymore. When YouTube reused a hidden members-only slot for an ordinary video (switching a chip does it), that video stayed invisible until the next page load. A members-only video dealt into a reused slot, or one whose badge showed up late, slipped through too.
+- Remove Shorts gives a slot back as soon as a regular video replaces the Short in it. Before, the slot stayed empty until you went to another page.
+- Hide Collaborations works on videos that load as you scroll Subscriptions. It only judged the cards that were there when the page opened.
+- Bulk Select acts on the videos you picked. If the feed redrew after you selected cards, Hide and Allow landed on whatever video had taken those slots, and Not interested or Don't recommend channel could go to YouTube for a video you never chose. A pick now drops out when its card changes, and the outline comes off with it.
 
 ### Security
 - A script running on the YouTube page can't read or fake the extension's storage updates anymore. They went out as a page event that carried each changed value (settings, bookmarks, watch history), and a faked one could empty the hidden list or flip settings in that tab. Updates now stay inside the extension's own script.
