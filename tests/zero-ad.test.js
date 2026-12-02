@@ -327,9 +327,18 @@ test('a Firefox startup timeout is still the error when the profile will not del
     // message, and the cleanup note used to be appended to it in place.
     const originalFetch = globalThis.fetch;
     const originalRmSync = fs.rmSync;
+    const originalMkdtempSync = fs.mkdtempSync;
+    // A hung start is retried, and every attempt makes a profile the stubbed
+    // delete leaves behind. Remember them all so none stay in the temp folder.
+    const profiles = [];
     globalThis.fetch = async (url) => {
         if (String(url).endsWith('/status')) return new Response(JSON.stringify({ value: { ready: true } }));
         throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+    };
+    fs.mkdtempSync = (...args) => {
+        const created = originalMkdtempSync(...args);
+        profiles.push(created);
+        return created;
     };
     fs.rmSync = () => {
         const error = new Error('simulated profile lock');
@@ -344,9 +353,13 @@ test('a Firefox startup timeout is still the error when the profile will not del
     } finally {
         globalThis.fetch = originalFetch;
         fs.rmSync = originalRmSync;
+        fs.mkdtempSync = originalMkdtempSync;
+        for (const profile of profiles) {
+            if (fs.existsSync(profile)) fs.rmSync(profile, { recursive: true, force: true });
+        }
     }
-    const profile = /\(([^()]*astra-firefox-webdriver-[^()]*)\)/.exec(failure?.message || '')?.[1];
-    if (profile && fs.existsSync(profile)) fs.rmSync(profile, { recursive: true, force: true });
+    assert.ok(profiles.length > 0, 'the start made at least one profile');
+    assert.ok(profiles.every((profile) => !fs.existsSync(profile)), 'no profile is left in the temp folder');
     assert.ok(failure, 'startup must fail');
     assert.match(failure.message, /aborted due to timeout/, 'the startup error is what gets reported');
     assert.match(failure.message, /profile cleanup failed: simulated profile lock/, 'with the cleanup failure after it');

@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Tests
+- The Firefox startup test deletes every temporary profile it makes. It used to leave two folders behind in the temp directory on each run of the suite.
+
 ## [4.110.4] (2026-12-02)
 
 ### Fixed
