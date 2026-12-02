@@ -77,11 +77,11 @@
     },
     {
       "package": "minimatch",
-      "range": "^11.0.3",
-      "reason": "A glob with repeated **/.. grows its pattern set without bound at optimizationLevel 2 and up, and every release below 11.0.1 is affected. Globs here come from this repository and from web-ext, so it is reachable only through development tooling. eslint 10 and the eslint 9 inside addons-linter read only the Minimatch class and the named exports, which 11 keeps.",
+      "range": "^11.0.7",
+      "reason": "A glob with repeated **/.. grows its pattern set without bound at optimizationLevel 2 and up, and every release below 11.0.1 is affected. Globs here come from this repository and from web-ext, so it is reachable only through development tooling. eslint 10 and the eslint 9 inside addons-linter read only the Minimatch class and the named exports, which 11 keeps. The floor is 11.0.7 because 11.0.0 through 11.0.6 compile a long run of wildcards in quadratic time (GHSA-cf2h-pxjq-68xw).",
       "answersAdvisory": "GHSA-g3hv-75wg-m249",
       "advisoryUrl": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
-      "lastCheckedOn": "2026-10-31",
+      "lastCheckedOn": "2026-12-02",
       "recheckBecause": "Drop the pin once eslint and addons-linter both declare a fixed minimatch range themselves."
     },
     {

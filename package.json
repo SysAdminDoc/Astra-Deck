@@ -128,7 +128,7 @@
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
     "web-ext": "10.7.0",
-    "ws": "8.22.0"
+    "ws": "8.23.1"
   },
   "overrides": {
     "@devicefarmer/adbkit": "file:./scripts/npm-stubs/devicefarmer-adbkit",
@@ -137,7 +137,7 @@
     "deepmerge": "file:./scripts/npm-stubs/deepmerge",
     "fast-uri": "^3.1.9",
     "js-yaml": "^4.3.2",
-    "minimatch": "^11.0.3",
+    "minimatch": "^11.0.7",
     "multimatch": "file:./scripts/npm-stubs/multimatch",
     "shell-quote": "^1.12.0",
     "source-map-js": "^1.2.2",

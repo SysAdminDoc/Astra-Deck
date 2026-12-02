@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Security
+- `minimatch` moves to 11.0.10, `ws` to 8.23.1 and `cross-spawn` to 7.1.2, all patched releases of build and test tooling. None of them ships inside the extension, and the development dependency audit is clean again.
+
 ### Tests
 - The Firefox startup test deletes every temporary profile it makes. It used to leave two folders behind in the temp directory on each run of the suite.
 
