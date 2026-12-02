@@ -2380,7 +2380,7 @@ test('branch CodeQL URL, DOM, and storage guardrails stay hardened', () => {
             `${label} quick-link labels and delete icons must be built with DOM APIs`);
     }
 
-    assert.match(ytkitSource, /this\._positions\.set\(vid, \{ time, ts: Date\.now\(\) \}\);\s*this\._dirty = true;\s*void this\._save\(\)\.catch/,
+    assert.match(ytkitSource, /this\._positions\.set\(vid, \{ time, ts: Date\.now\(\) \}\);\s*this\._finished\?\.delete\(vid\);\s*this\._dirty = true;\s*void this\._save\(\)\.catch/,
         'extension resume playback must persist a newly sampled mid-video position');
     assert.match(ytkitSource, /await StorageManager\.set\('ytkit_resume_positions', Object\.fromEntries\(this\._positions\)\)/,
         'extension resume playback must write sampled positions through StorageManager');
