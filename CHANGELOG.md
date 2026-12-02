@@ -26,6 +26,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Thumbnail Like-Ratio Bars shows the ratio of the video that's in the card. When YouTube reused a card, a late answer could paint the previous video's ratio on it.
 - A subscription group keeps filtering after the feed redraws. Videos swapped into existing slots weren't checked against the active group, so channels outside it could slip through.
 - AI tags for a subscription group read video titles from the current Subscriptions cards again. They were looking for the old title element and found nothing to tag.
+- Feed titles and thumbnails don't go blank for seven seconds when the browser hasn't been given access to the DeArrow server. Each refused lookup was retried while its card stayed hidden, on every page. DeArrow stops asking after the first refusal now, and refused SponsorBlock and Return YouTube Dislike lookups aren't retried either.
 
 ### Security
 - A script running on the YouTube page can't read or fake the extension's storage updates anymore. They went out as a page event that carried each changed value (settings, bookmarks, watch history), and a faked one could empty the hidden list or flip settings in that tab. Updates now stay inside the extension's own script.

@@ -730,6 +730,11 @@
                 lastErr = e;
                 if (e?.name === 'AbortError') throw e;
                 if (!idempotent || attempt >= retries) break;
+                // The background refuses a host the browser was never
+                // granted, or a list URL it won't fetch, before anything
+                // leaves. Asking again gets the same answer, and the backoff
+                // only kept the caller waiting 7 s to hear it.
+                if (/runtime host permission not granted|remote list host is not permitted/i.test(String(e?.message || ''))) break;
                 await _waitForRequestRetry(baseDelayMs * Math.pow(2, attempt), signal);
             }
         }

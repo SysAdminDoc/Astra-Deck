@@ -67,6 +67,30 @@ test('retry: false opts one request out of backoff and is not forwarded', async 
     assert.equal('retry' in seen[0], false);
 });
 
+// In the store build the SponsorBlock, DeArrow and Return YouTube Dislike
+// servers are hosts the browser grants on request. Until one is granted the
+// background refuses every request to it before anything leaves, and says
+// so. Asking again gets the same answer, so the three retries only put
+// 1 + 2 + 4 s between the refusal and the feature that was waiting on it.
+test('a host the browser was never granted is refused once, with no backoff', async () => {
+    for (const refusal of [
+        'Runtime host permission not granted: https://sponsor.ajay.app/*',
+        'Remote list host is not permitted: private-address'
+    ]) {
+        let calls = 0;
+        const fx = wrapper(async () => { calls += 1; throw new Error(refusal); });
+        await assert.rejects(
+            fx.extensionRequestWithRetry({ method: 'GET', url: 'https://sponsor.ajay.app/api/branding?videoID=abc123DEF45' }),
+            (error) => error.message === refusal);
+        assert.equal(calls, 1, refusal);
+    }
+
+    let calls = 0;
+    const fx = wrapper(async () => { calls += 1; throw new Error('Failed to fetch'); });
+    await assert.rejects(fx.extensionRequestWithRetry({ method: 'GET', url: 'https://sponsor.ajay.app/api/branding?videoID=abc123DEF45' }));
+    assert.equal(calls, 4, 'a dropped connection is still retried');
+});
+
 function downloadFeature(extensionRequestAsync, toasts) {
     const fx = wrapper(extensionRequestAsync);
     globalThis.document = fakeTreeDocument(() => null);

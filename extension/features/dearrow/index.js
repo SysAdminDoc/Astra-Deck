@@ -273,8 +273,14 @@
             // shows its own title and cover again after this long.
             _REVEAL_AFTER_MS: 7000,
             _revealTimers: new Set(),
+            // The browser hasn't been given the DeArrow server (the store
+            // build asks for it when DeArrow is turned on). Every lookup is
+            // refused the same way, so nothing is hidden or asked for until
+            // the feature starts again.
+            _hostRefused: false,
             init() {
                 const self = this;
+                this._hostRefused = false;
                 // Load persistent cache
                 const cached = storageReadJSON('da_branding_cache', null);
                 if (cached) {
@@ -387,7 +393,7 @@
             // clickbait never flashes (upstream's hideDetailsWhileFetching).
             // Returns the function that shows it again.
             _hideWhileFetching(el, parts, videoId) {
-                if (appState.settings.daHideWhileFetching === false || !parts.length) return () => {};
+                if (this._hostRefused || appState.settings.daHideWhileFetching === false || !parts.length) return () => {};
                 el.dataset.daHide = parts.join(' ');
                 el.dataset.daFetching = videoId;
                 let timer = null;
@@ -401,6 +407,15 @@
                 timer = setTimeout(reveal, this._REVEAL_AFTER_MS);
                 this._revealTimers.add(timer);
                 return reveal;
+            },
+            // Shows every card still hidden for a lookup, and hides no more.
+            _stopForRefusedHost() {
+                if (this._hostRefused) return;
+                this._hostRefused = true;
+                for (const el of document.querySelectorAll('[data-da-fetching]')) {
+                    delete el.dataset.daHide;
+                    delete el.dataset.daFetching;
+                }
             },
             _hideCard(el, videoId) {
                 const parts = [];
@@ -444,6 +459,7 @@
                         delete this._cacheMeta[videoId];
                     }
                 }
+                if (this._hostRefused) return null;
                 // Deduplicate in-flight fetches for the same videoId
                 if (this._pending[videoId]) return this._pending[videoId];
                 const promise = this._doFetch(videoId, byHash);
@@ -529,6 +545,10 @@
                     if (/invalid.*payload/i.test(error?.message || '')) failureDetail.errorClass = 'invalid-payload';
                     ExternalApiHealth?.recordFailure?.('deArrow', error, failureDetail);
                     DiagnosticLog?.record?.('deArrow', `branding fetch failed for ${videoId}: ${error?.message || 'unknown error'}`);
+                    if (gen === this._generation
+                        && ExternalApiHealth?.classifyFailure?.(error, failureDetail) === 'permission-denied') {
+                        this._stopForRefusedHost();
+                    }
                     return null;
                 }
                 // Feature was torn down while this request was in flight —
@@ -993,6 +1013,7 @@
             },
             destroy() {
                 this._generation++;
+                this._hostRefused = false;
                 clearTimeout(this._processTimer);
                 this._processTimer = null;
                 clearTimeout(this._resetTimer);

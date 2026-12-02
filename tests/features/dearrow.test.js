@@ -1115,6 +1115,73 @@ test('hideDetailsWhileFetching hides a card until its lookup answers, and never 
     assert.deepEqual(options, { byHash: true });
 });
 
+// Until the browser is given the DeArrow server (the store build asks for
+// it when DeArrow is turned on), the background refuses every lookup. Each
+// card was still hidden while its lookup was retried, so a feed showed blank
+// titles and covers for seven seconds on every load.
+test('a DeArrow server the browser was never granted is asked once and hides nothing after that', async () => {
+    require('../../extension/core/external-api-health.js');
+    const hidden = (card) => ({ hide: card.dataset.daHide, fetching: card.dataset.daFetching });
+    const shown = { hide: undefined, fetching: undefined };
+    const cardFor = (videoId) => {
+        const { card } = lockupCard({ videoId });
+        card.dataset.daVideoId = videoId;
+        return card;
+    };
+    const build = (failure) => {
+        const asked = [];
+        const feature = createDeArrowFeature({
+            appState: { settings: surfaceSettings() },
+            ExternalApiHealth: globalThis.YTKitCore.createExternalApiHealth({}),
+            extensionFetchJson: async ({ url }) => { asked.push(url); throw new Error(failure); }
+        });
+        return { feature, asked };
+    };
+    const apply = (feature, card) => feature._applyCard(card, card.dataset.daVideoId, feature._generation, feature._routeToken);
+
+    const { feature, asked } = build('Runtime host permission not granted: https://sponsor.ajay.app/*');
+    const first = cardFor('abc123DEF45');
+    const queued = cardFor('zzz123DEF45');
+    const page = { querySelectorAll: (selector) => (selector === '[data-da-fetching]'
+        ? [first, queued].filter((card) => card.dataset.daFetching)
+        : []) };
+    await withGlobals({ document: page }, async () => {
+        // A feed pass hides every queued card before the first lookup answers.
+        feature._hideCard(queued, 'zzz123DEF45');
+        assert.deepEqual(hidden(queued), { hide: 'title thumb', fetching: 'zzz123DEF45' });
+        await apply(feature, first);
+        assert.deepEqual(hidden(first), shown);
+        assert.deepEqual(hidden(queued), shown, 'cards waiting behind the refusal are shown right away');
+        const askedOnce = asked.length;
+        assert.ok(askedOnce >= 1 && asked.every((url) => url.includes('abc123DEF45')), JSON.stringify(asked));
+
+        const later = cardFor('yyy123DEF45');
+        const pass = apply(feature, later);
+        assert.deepEqual(hidden(later), shown, 'nothing is hidden for a lookup that cannot be made');
+        await pass;
+        assert.equal(asked.length, askedOnce, 'and the refused server is not asked again');
+
+        // Turning DeArrow off and on is what asks the browser for the server.
+        feature.destroy();
+        const afterRestart = cardFor('xxx123DEF45');
+        const again = apply(feature, afterRestart);
+        assert.deepEqual(hidden(afterRestart), { hide: 'title thumb', fetching: 'xxx123DEF45' }, 'a restart tries again');
+        await again;
+    });
+
+    // An outage is not a refusal: the next card is still looked up.
+    const outage = build('Failed to fetch');
+    await withGlobals({ document: { querySelectorAll: () => [] } }, async () => {
+        await apply(outage.feature, cardFor('abc123DEF45'));
+        const before = outage.asked.length;
+        const next = cardFor('yyy123DEF45');
+        const pass = apply(outage.feature, next);
+        assert.deepEqual(hidden(next), { hide: 'title thumb', fetching: 'yyy123DEF45' });
+        await pass;
+        assert.ok(outage.asked.length > before, 'the server is asked again after an outage');
+    });
+});
+
 test('thumbnailSaturationLevel fades covers on the cards DeArrow handles', async () => {
     assert.doesNotMatch(await initCss({}), /grayscale/, '100 leaves covers alone');
     const faded = await initCss({ daThumbSaturation: 40 });
