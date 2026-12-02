@@ -220,7 +220,7 @@ test('a judged card reports to the load statistics once, when it arrives', () =>
 
         // The slot is reused for a hidden video: judged, hidden, not recounted.
         feature._collectMutationCards([recycle(slot, 'HHHHHHHHHHH')], [], arrived);
-        assert.equal(feature._judgeMutationCard(slot, arrived), null,
+        assert.ok(feature._judgeMutationCard(slot, arrived) === null,
             'a reused slot would read as a page that arrived already hidden');
         assert.equal(slot.classList.contains('ytkit-video-hidden'), true, 'it is still judged');
 
@@ -229,7 +229,7 @@ test('a judged card reports to the load statistics once, when it arrives', () =>
         next.appendChild(lockup('HHHHHHHHHHH'));
         feature._collectMutationCards([{ type: 'childList', target: grid, addedNodes: [next] }], [], arrived);
         assert.equal(feature._judgeMutationCard(next, arrived)?.hidden, true);
-        assert.equal(feature._judgeMutationCard(next, arrived), null);
+        assert.ok(feature._judgeMutationCard(next, arrived) === null, 'the second judging counts nothing');
     } finally {
         restore();
     }

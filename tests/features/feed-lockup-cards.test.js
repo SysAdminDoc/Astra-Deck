@@ -76,7 +76,7 @@ test('a video you started shows its progress bar on a 2026 feed card', () => {
     assert.equal(width(started), '40%');
     assert.equal(bar(started).parentElement.matches('a.ytLockupViewModelContentImage'), true, 'the bar sits on the thumbnail');
     assert.equal(bar(finished).classList.contains('is-complete'), true);
-    assert.equal(bar(untouched), null);
+    assert.ok(bar(untouched) === null, 'a video never started has no bar');
 });
 
 test('a reused card shows the progress of the video it holds now', () => {
@@ -90,7 +90,7 @@ test('a reused card shows the progress of the video it holds now', () => {
 
     link.setAttribute('href', `/watch?v=${C}`);
     observer.deliver(body);
-    assert.equal(bar(result), null, 'a video never started has no bar');
+    assert.ok(bar(result) === null, 'a video never started has no bar');
 
     link.setAttribute('href', `/watch?v=${B}`);
     observer.deliver(body);
