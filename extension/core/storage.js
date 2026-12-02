@@ -329,6 +329,79 @@
         notify(storageChangeListeners, { changes, source });
     }
 
+    // chrome.storage reports every write back to the tab that made it, and
+    // the cache took each report as the newest value. With two writes to one
+    // key in flight, the first one's echo put the older value back: hide video
+    // A, hide B before A's save had come back, and B reappeared. A third hide
+    // in that window was built on the rolled-back list and dropped B for good.
+    //
+    // Reports arrive in the order the writes landed. So a report for a key is
+    // older than this tab's own state whenever the tab has a write for that
+    // key still queued, or sent and not yet echoed. Those reports are dropped;
+    // the echo of the tab's newest write is the one that gets through.
+    //
+    // Sent values wait here for their echo, oldest first.
+    const unechoedWrites = new Map();
+    // A write that matched what was already stored produces no echo at all,
+    // so a sent value stops waiting this long after its save resolved.
+    const UNECHOED_WRITE_GRACE_MS = 1500;
+
+    // chrome hands objects back with their keys sorted and drops what JSON
+    // drops, so an echo is compared the way JSON would see both sides.
+    function sameStoredValue(a, b) {
+        if (a === b) return true;
+        const plain = (value) => (value === undefined || typeof value === 'function'
+            || (typeof value === 'number' && !Number.isFinite(value)) ? null : value);
+        a = plain(a);
+        b = plain(b);
+        if (a === b) return true;
+        if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+        const aIsArray = Array.isArray(a);
+        if (aIsArray !== Array.isArray(b)) return false;
+        if (aIsArray) {
+            if (a.length !== b.length) return false;
+            for (let index = 0; index < a.length; index += 1) {
+                if (!sameStoredValue(a[index], b[index])) return false;
+            }
+            return true;
+        }
+        const kept = (object) => Object.keys(object)
+            .filter((key) => object[key] !== undefined && typeof object[key] !== 'function');
+        const aKeys = kept(a);
+        if (aKeys.length !== kept(b).length) return false;
+        for (const key of aKeys) {
+            if (!Object.prototype.hasOwnProperty.call(b, key)) return false;
+            if (!sameStoredValue(a[key], b[key])) return false;
+        }
+        return true;
+    }
+
+    function forgetUnechoedWrite(key, entry) {
+        const waiting = unechoedWrites.get(key);
+        if (!waiting) return;
+        const at = waiting.indexOf(entry);
+        if (at === -1) return;
+        waiting.splice(at, 1);
+        if (waiting.length === 0) unechoedWrites.delete(key);
+    }
+
+    // True when `change` is older than what this tab already holds for `key`.
+    function isSupersededByLocalWrite(key, change) {
+        const waiting = unechoedWrites.get(key);
+        if (waiting) {
+            const at = 'newValue' in change
+                ? waiting.findIndex((entry) => sameStoredValue(entry.value, change.newValue))
+                : -1;
+            // Not one of ours, so it landed before the write still waiting.
+            if (at === -1) return true;
+            // Ours. Earlier sends that never echoed changed nothing.
+            waiting.splice(0, at + 1);
+            if (waiting.length > 0) return true;
+            unechoedWrites.delete(key);
+        }
+        return Object.prototype.hasOwnProperty.call(pendingStorageWrites, key);
+    }
+
     // Keys deleted while the initial get(null) is in flight. Cleared once the
     // preload has resolved and the merge can no longer overwrite them.
     const preloadWindowDeletions = new Set();
@@ -448,6 +521,13 @@
 
         const writes = pendingStorageWrites;
         pendingStorageWrites = Object.create(null);
+        const sent = Object.keys(writes).map((key) => {
+            const entry = { value: writes[key] };
+            const waiting = unechoedWrites.get(key);
+            if (waiting) waiting.push(entry);
+            else unechoedWrites.set(key, [entry]);
+            return [key, entry];
+        });
 
         // Never rejects: failures merge back for retry. The resolved
         // { ok, error } result is how callers that need write confirmation
@@ -458,9 +538,15 @@
             storageFlushBackoffMs = 0;
             storageFlushFailureCount = 0;
             storagePersistentFailureReported = false;
+            setTimeout(() => {
+                for (const [key, entry] of sent) forgetUnechoedWrite(key, entry);
+            }, UNECHOED_WRITE_GRACE_MS);
             return { ok: true };
         }).catch((error) => {
             console.warn('[YTKit] Storage flush failed:', error);
+            // Nothing landed, so no echo is coming. The values go back in
+            // the queue below, which keeps them ahead of older reports.
+            for (const [key, entry] of sent) forgetUnechoedWrite(key, entry);
             // Merge back onto a prototype-less target so retries cannot
             // inherit Object.prototype entries. Newer pending writes that
             // arrived while the failing set() was in flight take precedence
@@ -544,6 +630,7 @@
                 const normalizedChanges = {};
                 for (const [key, change] of Object.entries(changes)) {
                     if (privateMemoryKeys.has(key)) continue;
+                    if (isSupersededByLocalWrite(key, change)) continue;
                     if ('newValue' in change) {
                         extensionStateCache[key] = change.newValue;
                         preloadWindowDeletions.delete(key);

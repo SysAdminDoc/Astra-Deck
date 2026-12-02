@@ -1,5 +1,11 @@
 'use strict';
 
+// chrome.storage reports every write back to the tab that made it. The cache
+// took each report as the newest value, so with two writes to one key in
+// flight the first one's echo put the older value back: hide video A, hide B
+// before A's save came back, and B reappeared. A third hide in that window
+// was built on the rolled-back list and dropped B for good.
+
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -57,6 +63,102 @@ function loadStorage() {
         settle: () => new Promise((resolve) => setImmediate(resolve))
     };
 }
+
+test("an earlier save's echo doesn't roll back a newer hide", async () => {
+    const tab = loadStorage();
+    tab.core.storageWrite(KEY, ['A'], { immediate: true });
+    assert.equal(tab.sets.length, 1, 'the first save is in flight');
+
+    // The second hide lands before the first save has come back.
+    tab.core.storageWrite(KEY, ['A', 'B'], { immediate: true });
+    tab.report({ [KEY]: { oldValue: [], newValue: ['A'] } });
+    assert.deepEqual(tab.read(), ['A', 'B'], 'the cache must keep the newer list');
+    assert.deepEqual(tab.delivered, [], 'and nothing may be told the list went back to one video');
+
+    tab.sets[0].resolve();
+    await tab.settle();
+    assert.equal(tab.sets.length, 2, 'the second save follows the first');
+    assert.deepEqual(tab.sets[1].writes[KEY], ['A', 'B']);
+    tab.report({ [KEY]: { oldValue: ['A'], newValue: ['A', 'B'] } });
+    tab.sets[1].resolve();
+    await tab.settle();
+    assert.deepEqual(tab.read(), ['A', 'B']);
+    assert.deepEqual(tab.delivered, [{ key: KEY, value: ['A', 'B'] }],
+        'the echo of the newest save is still reported, once');
+});
+
+test('an echo that arrives after its save resolved is still recognized', async () => {
+    // Firefox answers the write first and reports the change afterwards.
+    const tab = loadStorage();
+    tab.core.storageWrite(KEY, ['A'], { immediate: true });
+    tab.sets[0].resolve();
+    await tab.settle();
+    tab.core.storageWrite(KEY, ['A', 'B']);
+    tab.report({ [KEY]: { oldValue: [], newValue: ['A'] } });
+    assert.deepEqual(tab.read(), ['A', 'B'], 'a late echo is older than the queued hide');
+    assert.deepEqual(tab.delivered, []);
+});
+
+test('a change from another tab is dropped only while this tab has a newer write on the way', async () => {
+    const tab = loadStorage();
+    tab.report({ [KEY]: { newValue: ['X'] } });
+    assert.deepEqual(tab.read(), ['X'], 'with nothing of its own on the way, the tab takes the change');
+    assert.deepEqual(tab.delivered, [{ key: KEY, value: ['X'] }]);
+
+    // Queued here, not saved yet: this write lands after the other tab's and
+    // replaces it, so the other tab's value is already history.
+    tab.core.storageWrite(KEY, ['X', 'A']);
+    tab.report({ [KEY]: { oldValue: ['X'], newValue: ['X', 'Y'] } });
+    assert.deepEqual(tab.read(), ['X', 'A']);
+    assert.equal(tab.delivered.length, 1, 'no report for a value this tab is about to replace');
+
+    tab.core.flushPendingStorageWrites();
+    tab.report({ [KEY]: { oldValue: ['X', 'Y'], newValue: ['X', 'A'] } });
+    tab.sets[tab.sets.length - 1].resolve();
+    await tab.settle();
+
+    // Once this tab's write has come back, the next outside change counts.
+    tab.report({ [KEY]: { oldValue: ['X', 'A'], newValue: ['X', 'A', 'Z'] } });
+    assert.deepEqual(tab.read(), ['X', 'A', 'Z']);
+    assert.deepEqual(tab.delivered.map((entry) => entry.value), [['X'], ['X', 'A'], ['X', 'A', 'Z']]);
+});
+
+test('an object echo matches whatever order chrome returns its keys in', async () => {
+    const tab = loadStorage();
+    tab.core.storageWrite('ytkit-watch-progress', { zed: { t: 1 }, alpha: { t: 2, skipped: undefined } }, { immediate: true });
+    tab.core.storageWrite('ytkit-watch-progress', { zed: { t: 1 }, alpha: { t: 3 } });
+    tab.report({ 'ytkit-watch-progress': { newValue: { alpha: { t: 2 }, zed: { t: 1 } } } });
+    assert.equal(tab.core.storageRead('ytkit-watch-progress', null).alpha.t, 3);
+
+    tab.sets[0].resolve();
+    await tab.settle();
+    tab.core.flushPendingStorageWrites();
+    tab.report({ 'ytkit-watch-progress': { newValue: { alpha: { t: 3 }, zed: { t: 1 } } } });
+    assert.deepEqual(tab.delivered.map((entry) => entry.key), ['ytkit-watch-progress'],
+        'the newest save reports once; the stale one never does');
+});
+
+test('a save that changed nothing stops shielding its key after the grace period', async () => {
+    // chrome reports no change for a write that matched what was stored, so
+    // no echo ever arrives to clear it.
+    const tab = loadStorage();
+    tab.core.storageWrite(KEY, ['A'], { immediate: true });
+    tab.sets[0].resolve();
+    await tab.settle();
+    tab.runTimers();
+    tab.report({ [KEY]: { oldValue: ['A'], newValue: ['A', 'Q'] } });
+    assert.deepEqual(tab.read(), ['A', 'Q'], 'another tab must be heard again');
+});
+
+test('a failed save keeps its value ahead of what other tabs wrote meanwhile', async () => {
+    const tab = loadStorage();
+    tab.core.storageWrite(KEY, ['A'], { immediate: true });
+    tab.sets[0].reject(new Error('QUOTA_BYTES quota exceeded'));
+    await tab.settle();
+    // The write is queued for a retry, so it is still the newer intent.
+    tab.report({ [KEY]: { newValue: ['X'] } });
+    assert.deepEqual(tab.read(), ['A']);
+});
 
 test('the page can neither read a storage change nor forge one', () => {
     // A page shares window events with its content scripts. Changes used to
