@@ -1070,7 +1070,9 @@
             // once per page load; DebugManager keeps the running count. Toasts
             // replace each other, and the hide that filled the list is about to
             // show its own "Video hidden" toast with Undo, so this one waits
-            // for that to finish.
+            // for that to finish. It goes out as a warning: with Action Toasts
+            // off (the default) only errors and warnings are drawn, and a
+            // neutral notice here would reach screen readers alone.
             _noteHiddenListFull(dropped) {
                 DebugManager.log('VideoHider', `Hidden list full at ${IMPORT_LIMITS.hiddenVideos}; dropped the ${dropped} oldest`);
                 if (this._hiddenListFullNoticeShown) return;
@@ -1078,10 +1080,10 @@
                 setTimeoutFn(() => showToast(
                     t('videoHiderHiddenListFullTpl', 'Your hidden list is full ({count} videos), so the oldest hides are dropped to make room.')
                         .replace('{count}', () => Number(IMPORT_LIMITS.hiddenVideos).toLocaleString()),
-                    '#6b7280',
+                    '#f59e0b',
                     {
                         duration: 8,
-                        tone: 'neutral',
+                        tone: 'warning',
                         action: { text: t('toastActionManage', 'Manage'), onClick: () => this._showManager() }
                     }
                 ), 5500);

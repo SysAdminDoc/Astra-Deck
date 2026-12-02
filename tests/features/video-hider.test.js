@@ -1866,7 +1866,7 @@ test('a full hidden list drops only its oldest hides and says so once', () => {
         appState: { settings: {} },
         storageRead: (key, fallback) => (storage.has(key) ? storage.get(key) : fallback),
         storageWrite: (key, value) => storage.set(key, value),
-        showToast: (message) => toasts.push(message),
+        showToast: (message, color, options) => toasts.push({ message, color, options }),
         setTimeoutFn: (callback) => { timers.push(callback); return timers.length; }
     });
 
@@ -1881,7 +1881,15 @@ test('a full hidden list drops only its oldest hides and says so once', () => {
     assert.equal(timers.length, 1, 'the full-list notice waits for the hide toast to finish');
     timers[0]();
     assert.equal(toasts.length, 1);
-    assert.match(toasts[0], /full \(50[,.  ]?000 videos\)/);
+    // Out of the box only errors and warnings are drawn; every other toast
+    // goes to screen readers alone. A neutral notice here was still silence.
+    const { isQuietToast } = require('../helpers/monolith').loadDeclarations(
+        ['normalizeToastTone', 'inferToastTone', 'isQuietToast'],
+        { appState: { settings: {} }, document: { body: { classList: { contains: () => false } } } }
+    );
+    assert.equal(isQuietToast('#22c55e', {}), true, 'a plain success toast is quiet by default');
+    assert.equal(isQuietToast(toasts[0].color, toasts[0].options), false, 'the full-list notice is drawn on screen');
+    assert.match(toasts[0].message, /full \(50[,.  ]?000 videos\)/);
 
     feature._addHiddenVideos(ids(5, 'ccccc'));
     assert.equal(timers.length, 1, 'the notice shows once per page load');
