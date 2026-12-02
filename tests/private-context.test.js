@@ -66,6 +66,10 @@ function loadStorage({ incognito, withRegistry = true } = {}) {
     if (withRegistry) context.YTKitCore.persistedDomains = persisted;
     vm.runInContext(read('extension/core/storage.js'), context);
     context.YTKitCore.installStorageChangeListener();
+    // Both notices are delivered inside this world; anything left on
+    // `window` would land in `events` through dispatchEvent as well.
+    context.YTKitCore.onStorageChanged((detail) => events.push({ type: 'ytkit-storage-changed', detail }));
+    context.YTKitCore.onPrivateMemoryWrite(() => events.push({ type: 'ytkit-private-memory-write' }));
     return { core: context.YTKitCore, writes, events, echo: (changes) => changeListener(changes, 'local') };
 }
 
@@ -168,7 +172,7 @@ test('diagnostic entries from a private window stay out of the saved settings', 
 test('the page wires the private context into diagnostics and tells the user once', () => {
     const ytkit = read('extension/ytkit.js');
     assert.match(ytkit, /keepInMemory: \(\) => \(globalThis\.YTKitCore\?\.privateContextState\?\.\(\) \?\? 'unknown'\) !== 'regular'/);
-    assert.match(ytkit, /addEventListener\('ytkit-private-memory-write'/);
+    assert.match(ytkit, /onPrivateMemoryWrite\(\(\) => \{/);
     const en = JSON.parse(read('extension/_locales/en/messages.json'));
     assert.ok(en.privateMemoryNotice?.message, 'the private notice is localized');
     assert.ok(en.privateMemoryUnknownNotice?.message);
@@ -180,7 +184,7 @@ test('the page wires the private context into diagnostics and tells the user onc
 // fails here.
 function bootPrivateNotice(state) {
     const ytkit = read('extension/ytkit.js');
-    const start = ytkit.indexOf("window.addEventListener('ytkit-private-memory-write'");
+    const start = ytkit.indexOf('onPrivateMemoryWrite(() => {');
     const end = ytkit.indexOf('\n        });\n', start) + '\n        });\n'.length;
     assert.ok(start > 0 && end > start, 'the listener is where the test expects it');
     const quietStart = ytkit.indexOf('function isQuietToast(');
@@ -198,7 +202,7 @@ function bootPrivateNotice(state) {
         localStorage: storage(stores.localStorage),
         sessionStorage: storage(stores.sessionStorage),
         YTKitCore: { privateContextState: () => state },
-        window: { addEventListener: (_type, fn) => { listener = fn; } }
+        onPrivateMemoryWrite: (fn) => { listener = fn; }
     });
     context.globalThis = context;
     vm.runInContext(`${ytkit.slice(quietStart, quietEnd)}

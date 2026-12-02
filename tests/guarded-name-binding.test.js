@@ -139,6 +139,8 @@ test('the feature timing request answers from the recorded init times', () => {
     loadDeclarations(['attachExtensionBridgeListeners'], {
         _extensionBridgeAttached: false,
         window: windowRef,
+        onStorageChanged: () => () => {},
+        onPrivateMemoryWrite: () => () => {},
         chrome: { runtime: { onMessage: { addListener(fn) { listener = fn; } } } },
         PANEL_MESSAGE_TYPES: new Proxy({}, { get: (_target, prop) => `panel:${String(prop)}` }),
         getFeatureHealthSnapshot: () => [

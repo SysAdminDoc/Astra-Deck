@@ -37,6 +37,7 @@ function queueFixture({ items = [], claim, currentVideoId = 'abcdefghijk', flexy
     const toasts = [];
     const navigations = [];
     const listeners = new Map();
+    const storageWatchers = [];
     const persistentButtons = new Map();
     const styles = [];
     const video = {
@@ -93,6 +94,10 @@ function queueFixture({ items = [], claim, currentVideoId = 'abcdefghijk', flexy
             addEventListener: (type, handler) => listeners.set(type, handler),
             removeEventListener: (type) => listeners.delete(type)
         },
+        onStorageChanged: (watcher) => {
+            storageWatchers.push(watcher);
+            return () => { storageWatchers.splice(storageWatchers.indexOf(watcher), 1); };
+        },
         storageReadJSON: (key, fallback) => (store.has(key) ? store.get(key) : fallback),
         storageWriteJSON: (key, value) => store.set(key, value),
         showToast: (message, _colour, options) => toasts.push({ message, options }),
@@ -114,7 +119,7 @@ function queueFixture({ items = [], claim, currentVideoId = 'abcdefghijk', flexy
         FileReader: StubFileReader
     });
     return {
-        feature, doc, store, toasts, navigations, listeners, created, rules,
+        feature, doc, store, toasts, navigations, listeners, storageWatchers, created, rules,
         appState, cardButton, persistentButtons, styles, video
     };
 }
@@ -409,6 +414,7 @@ test('persistentQueue keeps the thumbnail action visible and follows recycled ca
         document: documentRef,
         location: { href: '' },
         window: { addEventListener() {}, removeEventListener() {} },
+        onStorageChanged: () => () => {},
         storageReadJSON: (key, fallback) => store.get(key) || fallback,
         storageWriteJSON: (key, value) => store.set(key, value),
         showToast() {},
@@ -454,6 +460,7 @@ function treeQueue(store, documentRef = fakeTreeDocument(), extra = {}) {
         appState: { settings: {} },
         location: { href: '' },
         window: { addEventListener() {}, removeEventListener() {} },
+        onStorageChanged: () => () => {},
         storageReadJSON: (key, fallback) => store.get(key) || fallback,
         storageWriteJSON: (key, value) => store.set(key, value),
         showToast: (message, _colour, options) => toasts.push({ message, options }),
@@ -675,24 +682,25 @@ test('persistentQueue import keeps valid ids, reports duplicates, and survives a
 });
 
 test('persistentQueue re-renders when another tab edits the queue, and detaches on destroy', () => {
-    const { feature, doc, store, listeners, rules, cardButton, persistentButtons } = queueFixture({ items: [entry('aaaaaaaaaaa', 'Alpha')] });
+    const { feature, doc, store, listeners, storageWatchers, rules, cardButton, persistentButtons } = queueFixture({ items: [entry('aaaaaaaaaaa', 'Alpha')] });
 
     feature.init();
-    const handler = listeners.get('ytkit-storage-changed');
+    const handler = storageWatchers[0];
     assert.equal(typeof handler, 'function', 'the pill must follow cross-tab storage changes');
+    assert.equal(listeners.has('ytkit-storage-changed'), false, 'a window listener is one the page can call');
 
     assert.equal(doc.body.children.length, 1);
     assert.equal(doc.body.children[0].textContent, 'Watch Feed · 1');
 
     store.set('ytkit-queue', { v: 1, items: [entry('aaaaaaaaaaa'), entry('bbbbbbbbbbb')] });
-    handler({ detail: { changes: { 'other-key': 1 } } });
+    handler({ changes: { 'other-key': 1 } });
     assert.equal(doc.body.children[0].textContent, 'Watch Feed · 1', 'an unrelated key must not re-render');
 
-    handler({ detail: { changes: { 'ytkit-queue': 1 } } });
+    handler({ changes: { 'ytkit-queue': 1 } });
     assert.equal(doc.body.children[0].textContent, 'Watch Feed · 2');
 
     feature.destroy();
-    assert.equal(listeners.has('ytkit-storage-changed'), false, 'destroy detaches the storage listener');
+    assert.equal(storageWatchers.length, 0, 'destroy detaches the storage listener');
     // A leaked navigate or mutation rule keeps re-rendering the pill after the
     // feature is switched off, and a leaked card button keeps offering to queue.
     assert.equal(rules.navigate.has('persistentQueue'), false, 'destroy releases the navigate rule');

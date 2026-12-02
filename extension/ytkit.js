@@ -77,6 +77,8 @@
         injectStyle,
         installStorageChangeListener,
         installStorageFlushGuards,
+        onPrivateMemoryWrite,
+        onStorageChanged,
         setStoragePersistentFailureHandler,
         isLiveChatFrame,
         isLiveChatPath,
@@ -207,6 +209,8 @@
         !injectStyle ||
         !installStorageChangeListener ||
         !installStorageFlushGuards ||
+        !onPrivateMemoryWrite ||
+        !onStorageChanged ||
         !isLiveChatFrame ||
         !isLiveChatPath ||
         !isShortsPagePath ||
@@ -7584,9 +7588,10 @@ const STORAGE_KEYS = Object.freeze({
         if (_extensionBridgeAttached) return;
         _extensionBridgeAttached = true;
 
-        window.addEventListener('ytkit-storage-changed', (event) => {
-            const detail = event.detail || {};
-            handleExternalStorageChanges(detail.changes || {}, detail.source || 'storage');
+        // Subscribed in this world, not on `window`: the page can dispatch a
+        // window event, and a forged one emptied the hidden list here.
+        onStorageChanged(({ changes, source } = {}) => {
+            handleExternalStorageChanges(changes || {}, source || 'storage');
         });
 
         // A private window keeps watch history, the Watch Feed and in-app
@@ -7597,7 +7602,7 @@ const STORAGE_KEYS = Object.freeze({
         // stays in sessionStorage and never lands in the profile's page
         // storage. The tone is a warning because quiet toasts only reach
         // screen readers, and this one has to be seen.
-        window.addEventListener('ytkit-private-memory-write', () => {
+        onPrivateMemoryWrite(() => {
             const MARK = '_ytkit_private_memory_notice';
             const known = globalThis.YTKitCore?.privateContextState?.() === 'private';
             let markStore = null;
@@ -24822,13 +24827,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // Another tab's edits reach this one through the shared storage
                 // bridge; without this the pill and panel showed a queue that no
                 // longer existed.
-                this._storageHandler = (event) => {
-                    if (!event?.detail?.changes || !(this._KEY in event.detail.changes)) return;
+                this._stopStorageWatch = onStorageChanged(({ changes } = {}) => {
+                    if (!changes || !(this._KEY in changes)) return;
                     this._renderPill();
                     if (this._panel) this._renderPanelRows();
                     this._syncButtons();
-                };
-                window.addEventListener('ytkit-storage-changed', this._storageHandler);
+                });
                 this._renderPill();
                 this._scheduleAddButtons(1500);
                 addNavigateRule('persistentQueue', () => {
@@ -24848,9 +24852,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (this._videoRef && this._endedHandler) this._videoRef.removeEventListener('ended', this._endedHandler);
                 this._videoRef = null;
                 this._endedHandler = null;
-                if (this._storageHandler) {
-                    window.removeEventListener('ytkit-storage-changed', this._storageHandler);
-                    this._storageHandler = null;
+                if (this._stopStorageWatch) {
+                    this._stopStorageWatch();
+                    this._stopStorageWatch = null;
                 }
                 removeNavigateRule('persistentQueue');
                 removeScopedMutationRule('persistentQueue');

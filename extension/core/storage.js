@@ -44,6 +44,38 @@
     const privateMemoryKeys = new Set();
     let privateMemoryNoticeSent = false;
 
+    // Listeners in this script's own world. Both notices used to be window
+    // events, and a page shares window events with its content scripts: page
+    // script could read every stored change off `detail`, and could dispatch
+    // one of its own to make this side apply a change that never happened (an
+    // empty hidden list, a blank watch-time ledger, any setting).
+    const storageChangeListeners = new Set();
+    const privateMemoryWriteListeners = new Set();
+
+    function subscribe(listeners, listener) {
+        if (typeof listener !== 'function') return () => {};
+        listeners.add(listener);
+        return () => { listeners.delete(listener); };
+    }
+
+    function notify(listeners, payload) {
+        for (const listener of [...listeners]) {
+            try {
+                listener(payload);
+            } catch (error) {
+                console.warn('[YTKit] Storage listener failed:', error);
+            }
+        }
+    }
+
+    function onStorageChanged(listener) {
+        return subscribe(storageChangeListeners, listener);
+    }
+
+    function onPrivateMemoryWrite(listener) {
+        return subscribe(privateMemoryWriteListeners, listener);
+    }
+
     function keepsInPrivateMemory(key) {
         const state = typeof core.privateContextState === 'function' ? core.privateContextState() : 'unknown';
         if (state === 'regular') return false;
@@ -67,11 +99,7 @@
         }
         if (held.length > 0 && !privateMemoryNoticeSent) {
             privateMemoryNoticeSent = true;
-            try {
-                window.dispatchEvent(new CustomEvent('ytkit-private-memory-write'));
-            } catch (_) {
-                // reason: the notice is a courtesy; the fence already held
-            }
+            notify(privateMemoryWriteListeners);
         }
         return { durable, held };
     }
@@ -298,13 +326,7 @@
     }
 
     function emitStorageUpdate(changes, source = 'chrome-storage') {
-        try {
-            window.dispatchEvent(new CustomEvent('ytkit-storage-changed', {
-                detail: { changes, source }
-            }));
-        } catch (error) {
-            console.warn('[YTKit] Failed to dispatch storage event:', error);
-        }
+        notify(storageChangeListeners, { changes, source });
     }
 
     // Keys deleted while the initial get(null) is in flight. Cleared once the
@@ -553,6 +575,8 @@
         hasPrivateMemoryKeys,
         installStorageChangeListener,
         installStorageFlushGuards,
+        onPrivateMemoryWrite,
+        onStorageChanged,
         preloadExtensionState,
         storageRead,
         storageReadJSON,

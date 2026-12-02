@@ -13,6 +13,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Settings sync doesn't cut a long hidden list down anymore. A pull from another device trimmed the list to its newest 5,000 hides even when both devices held more.
 - The Hidden Videos and Allowed Videos tabs in settings open quickly with a long list. They show your newest 60 entries first with a Show More button, instead of building a thumbnail card for every entry at once.
 
+### Security
+- A script running on the YouTube page can't read or fake the extension's storage updates anymore. They went out as a page event that carried each changed value (settings, bookmarks, watch history), and a faked one could empty the hidden list or flip settings in that tab. Updates now stay inside the extension's own script.
+
 ## [4.110.3] (2026-11-25)
 
 ### Fixed
