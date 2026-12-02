@@ -31,6 +31,8 @@ function harness(saved) {
     let nextTimer = 1;
     const intervals = new Set();
     const loads = [];
+    const writes = [];
+    const storageListeners = new Set();
     const location = { href: `https://www.youtube.com/watch?v=${A}` };
     const video = Object.assign(listenerTarget(), { readyState: 0, currentTime: 0, duration: 600 });
     const win = listenerTarget();
@@ -48,7 +50,11 @@ function harness(saved) {
         isSafeObjectKey: (key) => !['__proto__', 'constructor', 'prototype'].includes(key),
         StorageManager: {
             get: () => new Promise((resolve) => loads.push(() => resolve(saved))),
-            set: async () => {}
+            set: async (key, value) => { writes.push({ key, value: JSON.parse(JSON.stringify(value)) }); }
+        },
+        onStorageChanged: (listener) => {
+            storageListeners.add(listener);
+            return () => { storageListeners.delete(listener); };
         },
         addNavigateRule: (_id, fn) => { navigate = fn; },
         removeNavigateRule: () => { navigate = null; }
@@ -59,7 +65,22 @@ function harness(saved) {
         for (const [, fn] of due) fn();
     };
     const settle = () => new Promise((resolve) => setImmediate(resolve));
-    return { feature, timers, intervals, loads, location, video, win, runTimers, settle, navigate: () => navigate?.() };
+    // What chrome.storage reports to this tab when another tab saves.
+    const otherTabSaved = (oldValue, newValue) => {
+        for (const listener of [...storageListeners]) {
+            listener({ changes: { ytkit_resume_positions: { oldValue, newValue } }, source: 'chrome-storage' });
+        }
+    };
+    // Closing or leaving the tab samples the player and saves at once.
+    const leavePage = async () => {
+        win.fire('pagehide');
+        await settle();
+        return writes.at(-1)?.value;
+    };
+    return {
+        feature, timers, intervals, loads, writes, storageListeners, location, video, win,
+        runTimers, settle, otherTabSaved, leavePage, navigate: () => navigate?.()
+    };
 }
 
 test('a restore still waiting for the player never seeks the video that replaced it', async () => {
@@ -98,16 +119,78 @@ test('an init superseded during its load installs nothing, and destroy leaves no
     h.loads.shift()();
     await Promise.all([first, second]);
     assert.equal(h.win.count('pagehide'), 1, 'only the newest init installs a pagehide listener');
+    assert.equal(h.storageListeners.size, 1, 'and one storage listener');
 
     h.runTimers();
     await h.settle();
     h.feature._initialized = false;
     h.feature.destroy();
     assert.equal(h.win.count('pagehide'), 0, 'destroy removes the listener');
+    assert.equal(h.storageListeners.size, 0, 'and stops watching storage');
     assert.equal(h.video.count('loadeddata'), 0, 'destroy cancels a pending player wait');
     assert.equal(h.timers.size, 0, 'no restore timer survives destroy');
     assert.equal(h.intervals.size, 0, 'no save interval survives destroy');
     h.video.fire('loadeddata');
     await h.settle();
     assert.equal(h.video.currentTime, 0, 'nothing seeks after destroy');
+});
+
+async function startOn(saved) {
+    const h = harness(saved);
+    h.feature._initialized = true;
+    const init = h.feature.init();
+    h.loads.shift()();
+    await init;
+    return h;
+}
+
+test("a position another tab saved survives this tab's next save", async () => {
+    // Every tab writes its whole map. One that loaded before another tab saved
+    // used to write its own copy back, and the other tab's video lost its spot.
+    const atLoad = { [A]: { time: 123, ts: 1000 } };
+    const h = await startOn(atLoad);
+
+    h.otherTabSaved(atLoad, { ...atLoad, [B]: { time: 40, ts: 2000 } });
+
+    h.video.currentTime = 200;
+    const saved = await h.leavePage();
+    assert.equal(saved?.[B]?.time, 40, "the other tab's spot in B is still stored");
+    assert.equal(saved[A].time, 200, "next to this tab's own spot in A");
+});
+
+test('the newer of two positions for one video wins, whichever tab sampled it', async () => {
+    const atLoad = { [B]: { time: 40, ts: 1000 } };
+    const h = await startOn(atLoad);
+
+    // This tab plays A to 200 s and saves.
+    h.video.currentTime = 200;
+    const first = await h.leavePage();
+    assert.equal(first[A].time, 200);
+    // It moves on to B, so A is no longer the video it samples.
+    h.location.href = `https://www.youtube.com/watch?v=${B}`;
+    h.video.currentTime = 300;
+
+    // A tab that sampled A before this one did saves its older copy.
+    h.otherTabSaved(first, { ...first, [A]: { time: 50, ts: first[A].ts - 5000 } });
+    assert.equal((await h.leavePage())[A].time, 200, 'an older copy does not replace a newer spot');
+
+    // A tab that watched A after this one did saves a later spot.
+    const before = h.writes.at(-1).value;
+    h.otherTabSaved(before, { ...before, [A]: { time: 555, ts: before[A].ts + 5000 } });
+    assert.equal((await h.leavePage())[A].time, 555, 'a newer copy does');
+});
+
+test('a video another tab finished stops resuming here, unless this tab watched it later', async () => {
+    const atLoad = { [A]: { time: 123, ts: 1000 }, [B]: { time: 40, ts: 2000 } };
+    const h = await startOn(atLoad);
+
+    // This tab is partway through A. Another tab, holding the copies from
+    // load, plays both videos to the end and drops them.
+    h.video.currentTime = 200;
+    await h.leavePage();
+    h.otherTabSaved(atLoad, {});
+
+    const saved = await h.leavePage();
+    assert.equal(saved[B], undefined, 'B was finished over there and is not put back');
+    assert.equal(saved[A]?.time, 200, 'A was sampled here after the copy that tab dropped');
 });

@@ -21990,6 +21990,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _lastPersist: 0,
             _dirty: false,
             _flushHandler: null,
+            _stopStorageWatch: null,
             // Bumped by every init and destroy, so an init or restore that was
             // superseded while it awaited can tell and stop.
             _generation: 0,
@@ -22027,6 +22028,36 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._positions = this._toPositionMap(await StorageManager.get('ytkit_resume_positions'));
                 this._lastPersist = 0;
                 this._dirty = false;
+            },
+
+            // Another tab saved its positions. Every tab writes its whole map,
+            // so a tab that never took the other's entries in put its own
+            // older copy back over them at its next save.
+            _mergeExternalPositions(change) {
+                if (!this._positions) return;
+                const stored = this._toPositionMap(change?.newValue);
+                const before = this._toPositionMap(change?.oldValue);
+                for (const [id, theirs] of stored) {
+                    const mine = this._positions.get(id);
+                    if (!mine || theirs.ts > mine.ts) this._positions.set(id, theirs);
+                }
+                // Gone since the last stored value: the other tab finished the
+                // video or pruned the entry. A position sampled here after the
+                // one it dropped is newer, and stays.
+                for (const [id, theirs] of before) {
+                    if (stored.has(id)) continue;
+                    const mine = this._positions.get(id);
+                    if (mine && mine.ts <= theirs.ts) this._positions.delete(id);
+                }
+                // Whatever this tab still holds that storage doesn't goes out
+                // with its next save.
+                for (const [id, mine] of this._positions) {
+                    const theirs = stored.get(id);
+                    if (!theirs || theirs.ts < mine.ts) {
+                        this._dirty = true;
+                        break;
+                    }
+                }
             },
 
             async _save(force = false) {
@@ -22120,6 +22151,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     void this._save(true).catch(error => DebugManager.log('Resume', `Save failed: ${error.message}`));
                 };
                 window.addEventListener('pagehide', this._flushHandler);
+                this._stopStorageWatch?.();
+                this._stopStorageWatch = onStorageChanged(({ changes } = {}) => {
+                    const change = changes?.ytkit_resume_positions;
+                    if (change) this._mergeExternalPositions(change);
+                });
                 // Save position every 15 seconds.
                 // Clear any existing interval so a rapid re-init (e.g. async load
                 // overlap during a disable/enable toggle) cannot stack loops.
@@ -22135,6 +22171,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     window.removeEventListener('pagehide', this._flushHandler);
                     this._flushHandler = null;
                 }
+                this._stopStorageWatch?.();
+                this._stopStorageWatch = null;
                 this._savePosition();
                 void this._save(true).catch(error => DebugManager.log('Resume', `Save failed: ${error.message}`));
                 removeNavigateRule('resumePlayback');
