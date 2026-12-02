@@ -11,7 +11,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { selectorMatches } = require('../helpers/monolith');
+const { selectorMatches, loadFeature } = require('../helpers/monolith');
 
 require('../../extension/core/text-metrics.js');
 require('../../extension/core/date-time.js');
@@ -28,7 +28,20 @@ function decodeEntities(value) {
         .replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 }
 
-/** A read-only element over a parsed tree, enough for the extractors. */
+/** A dataset kept in the element's attributes, so `[data-x]` selectors see it. */
+function datasetOver(attrs) {
+    const name = key => 'data-' + String(key).replace(/[A-Z]/g, letter => '-' + letter.toLowerCase());
+    const has = key => typeof key === 'string' && Object.prototype.hasOwnProperty.call(attrs, name(key));
+    return new Proxy({}, {
+        get: (_target, key) => (has(key) ? attrs[name(key)] : undefined),
+        set: (_target, key, value) => { attrs[name(key)] = String(value); return true; },
+        has: (_target, key) => has(key),
+        deleteProperty: (_target, key) => { delete attrs[name(key)]; return true; }
+    });
+}
+
+/** An element over a parsed tree, enough for the extractors and for a
+ *  feature that rewrites one element's text and attributes. */
 function makeElement(tag, attrs, parent) {
     const element = {
         tag,
@@ -36,9 +49,12 @@ function makeElement(tag, attrs, parent) {
         attrs,
         parent,
         children: [],
-        dataset: {},
+        dataset: datasetOver(attrs),
         get href() { return attrs.href; },
         get className() { return attrs.class || ''; },
+        get title() { return attrs.title || ''; },
+        set title(value) { attrs.title = String(value); },
+        get childElementCount() { return this.children.filter(child => child.tag).length; },
         get ancestors() {
             const chain = [];
             for (let node = this.parent; node && node.tag !== '#root'; node = node.parent) chain.unshift(node);
@@ -47,8 +63,14 @@ function makeElement(tag, attrs, parent) {
         get textContent() {
             return this.children.map(child => (child.tag ? child.textContent : child.text)).join('');
         },
+        set textContent(value) {
+            this.children = [{ text: String(value) }];
+        },
         getAttribute(name) {
             return Object.prototype.hasOwnProperty.call(attrs, name) ? attrs[name] : null;
+        },
+        setAttribute(name, value) {
+            attrs[name] = String(value);
         },
         hasAttribute(name) {
             return Object.prototype.hasOwnProperty.call(attrs, name);
@@ -536,6 +558,86 @@ test('subscription sort reads the age off the lockup aria-label', () => {
     const now = Date.now();
     assert.equal(extractLoadedAgeMs(cards.channelLockup(), now), 6 * DAY_MS);
     assert.equal(extractLoadedAgeMs(cards.oldLockup(), now), 10 * 2_629_746_000);
+});
+
+// Video Age Color Coding prints "≈ Nov 24, 2026" over a card's "6d ago" and
+// over the "6 days ago" on its label. Those were the only places the card
+// gave its age or said "Streamed", so the age rules, the Subscriptions sort,
+// the new-since-last-visit marker and the streamed filter all went blind on a
+// card once its date was rewritten. The real writer rewrites these fixtures.
+function withAbsoluteDate(card) {
+    const colors = loadFeature('videoAgeColors', {
+        document: { querySelectorAll: () => [] },
+        location: { pathname: '/' },
+        YTKitCore: globalThis.YTKitCore
+    });
+    const meta = card.querySelector(colors._META_SELECTOR);
+    colors._decorateAbsoluteDate(meta);
+    const date = card.querySelector('[data-ytkit-absolute-date]');
+    assert.ok(date, 'the fixture date was rewritten');
+    assert.match(date.textContent, /^≈ /);
+    assert.equal(date.getAttribute('aria-label'), date.textContent, 'label and text both turn absolute');
+    return card;
+}
+
+test('a date Video Age Color Coding turned absolute still gives Video Hider the age', () => {
+    const hider = feature();
+    const read = card => hider._extractVideoMetadata(card);
+    assert.equal(read(withAbsoluteDate(cards.channelLockup())).ageDays, 6);
+    assert.equal(read(withAbsoluteDate(cards.searchVideo())).ageDays, 1);
+    assert.equal(read(withAbsoluteDate(cards.oldSearch())).ageDays, 1);
+    const sidebar = read(withAbsoluteDate(cards.sidebarLockup())).ageDays;
+    assert.ok(sidebar >= 17 * 365 && sidebar <= 17 * 366 + 1, `17 years ago read as ${sidebar} days`);
+    const old = read(withAbsoluteDate(cards.oldLockup())).ageDays;
+    assert.ok(old >= 300 && old <= 310, `10 months ago read as ${old} days`);
+    // The year in the new date is not a view count.
+    for (const name of ['channelLockup', 'searchVideo', 'sidebarLockup']) {
+        assert.equal(read(withAbsoluteDate(cards[name]())).views, read(cards[name]()).views, name);
+    }
+});
+
+test('the Subscriptions sort still reads an age Video Age Color Coding turned absolute', () => {
+    const now = Date.now();
+    assert.equal(extractLoadedAgeMs(withAbsoluteDate(cards.channelLockup()), now), 6 * DAY_MS);
+    assert.equal(extractLoadedAgeMs(withAbsoluteDate(cards.oldLockup()), now), 10 * 2_629_746_000);
+    assert.equal(extractLoadedAgeMs(withAbsoluteDate(cards.searchVideo()), now), extractLoadedAgeMs(cards.searchVideo(), now));
+});
+
+test('subscription groups still read the age and "Streamed" off a date turned absolute', () => {
+    const { createSubscriptionGroupsFeature } = require('../../extension/features/subscription-groups/index.js');
+    const withClassList = (card) => {
+        const classes = new Set();
+        card.classList = { add: name => classes.add(name), remove: name => classes.delete(name), contains: name => classes.has(name) };
+        return card;
+    };
+    const streamed = withClassList(withAbsoluteDate(parseCard(CURRENT['lockup: channel live tab, streamed'])));
+    const oldStreamed = withClassList(withAbsoluteDate(parseCard(CURRENT['search: video']
+        .replace(/(<div id="metadata-line"[^>]*>)/, '$1<span>Streamed 2 years ago</span>'))));
+    const plain = withClassList(withAbsoluteDate(cards.channelLockup()));
+    const all = [streamed, oldStreamed, plain];
+
+    const originalDocument = globalThis.document;
+    globalThis.document = { querySelectorAll: () => all };
+    let groups;
+    try {
+        groups = createSubscriptionGroupsFeature({
+            appState: { settings: { subscriptionFilterStreamed: true } }
+        });
+        groups._runCardBatch = (label, list, callback) => list.forEach(callback);
+        groups._applyContentTypeFilter();
+    } finally {
+        globalThis.document = originalDocument;
+    }
+    const hidden = card => card.classList.contains('ytkit-sub-hidden-by-type');
+    assert.equal(hidden(streamed), true, 'a streamed lockup still hides');
+    assert.equal(hidden(oldStreamed), true, 'and an older streamed card');
+    assert.equal(hidden(plain), false);
+
+    // The new-since-last-visit marker and the quiet-channel list.
+    assert.equal(groups._extractCardAgeMs(groups._getCardMetaText(plain)), 6 * DAY_MS);
+    const lastVisit = { UCchannel: Date.now() - 7 * DAY_MS };
+    assert.equal(groups._isCardNewSinceLastVisit(plain, 'UCchannel', lastVisit), true, 'a 6 day old upload is new after a week away');
+    assert.equal(groups._isCardNewSinceLastVisit(plain, 'UCchannel', { UCchannel: Date.now() - 2 * DAY_MS }), false);
 });
 
 // Watch-sidebar lockups name their channel only in their own view model, which

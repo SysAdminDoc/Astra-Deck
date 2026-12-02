@@ -836,11 +836,14 @@
                     const lockupRows = Array.from(card.querySelectorAll('.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row'));
                     const bylineFirst = lockupRows.length > 1
                         && !lockupRows[0].querySelector('.ytContentMetadataViewModelMetadataText[aria-label], .yt-content-metadata-view-model__metadata-text[aria-label]');
-                    const metadataText = lockupRows.length
+                    const printedText = lockupRows.length
                         ? lockupRows.slice(bylineFirst ? 1 : 0)
                             .map(row => `${row.textContent} ${Array.from(row.querySelectorAll('[aria-label]'), node => node.getAttribute('aria-label')).join(' ')}`)
                             .join(' ')
                         : oldCardMetadataText(card);
+                    // Video Age Color Coding prints an absolute date over
+                    // "Streamed 4y ago" and its label.
+                    const metadataText = globalThis.YTKitCore?.restoreRelativeDates?.(printedText, card) ?? printedText;
                     const isStreamed = filterStreamed && /\b(?:Streamed|Streamed live)\b/i.test(metadataText);
                     if (isLive || isStreamed) card.classList.add('ytkit-sub-hidden-by-type');
                     else card.classList.remove('ytkit-sub-hidden-by-type');
@@ -881,7 +884,7 @@
             },
 
             _getCardMetaText(card) {
-                return [
+                const printed = [
                     card.querySelector('#metadata-line')?.textContent,
                     card.querySelector('ytd-video-meta-block')?.textContent,
                     card.querySelector('#meta')?.textContent,
@@ -889,6 +892,9 @@
                     card.querySelector('[aria-label*="view"]')?.getAttribute?.('aria-label'),
                     card.textContent
                 ].filter(Boolean).join(' ');
+                // Video Age Color Coding prints an absolute date over the
+                // card's "6d ago" and the "6 days ago" on its label.
+                return globalThis.YTKitCore?.restoreRelativeDates?.(printed, card) ?? printed;
             },
 
             _extractCardAgeMs(text) {

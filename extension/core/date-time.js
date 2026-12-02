@@ -119,6 +119,25 @@
         }).format(date);
     }
 
+    // Video Age Color Coding prints an absolute date over a card's relative
+    // one ("6d ago", and "6 days ago" on its label) and keeps what it
+    // replaced on the element. Text read off that card gets the relative
+    // date back here, for the features that work out an age from it or look
+    // for "Streamed" in it. Pass the text before folding its case or spaces.
+    function restoreRelativeDates(text, root) {
+        let restored = String(text ?? '');
+        if (!root?.querySelectorAll) return restored;
+        const rewritten = Array.from(root.querySelectorAll('[data-ytkit-absolute-date]'));
+        if (root.dataset?.ytkitAbsoluteDate) rewritten.push(root);
+        for (const node of rewritten) {
+            const shown = node.dataset?.ytkitAbsoluteDate;
+            if (!shown) continue;
+            const replaced = `${node.dataset.ytkitOriginalDateText || ''} ${node.dataset.ytkitOriginalDateAria || ''}`.trim();
+            restored = restored.split(shown).join(` ${replaced} `);
+        }
+        return restored;
+    }
+
     function formatRelativeTimestamp(value, options = {}) {
         const timestamp = value instanceof Date ? value.getTime() : Number(value);
         const nowValue = options.now instanceof Date ? options.now.getTime() : Number(options.now ?? Date.now());
@@ -236,6 +255,7 @@
         hasExplicitTime,
         parseRelativeYouTubeAge,
         parseYouTubeDate,
-        readWatchUploadDate
+        readWatchUploadDate,
+        restoreRelativeDates
     });
 })();

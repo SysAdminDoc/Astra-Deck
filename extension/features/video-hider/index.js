@@ -2180,7 +2180,9 @@
                 // The 2026-09 lockup rows abbreviate ("6d ago") and put the
                 // spelled-out form on the spans' aria-labels ("6 days ago"),
                 // so those labels ride along for the age and type checks.
-                const rowsText = Array.from(element.querySelectorAll('#metadata-line, ytd-video-meta-block, #meta, ytd-badge-supported-renderer, ytd-thumbnail-overlay-time-status-renderer, ytd-thumbnail-overlay-bottom-panel-renderer, ytd-thumbnail-overlay-side-panel-renderer, yt-content-metadata-view-model, yt-thumbnail-badge-view-model'))
+                // Video Age Color Coding prints an absolute date over both,
+                // so the relative one it replaced is put back first.
+                const printedRowsText = Array.from(element.querySelectorAll('#metadata-line, ytd-video-meta-block, #meta, ytd-badge-supported-renderer, ytd-thumbnail-overlay-time-status-renderer, ytd-thumbnail-overlay-bottom-panel-renderer, ytd-thumbnail-overlay-side-panel-renderer, yt-content-metadata-view-model, yt-thumbnail-badge-view-model'))
                     .map(node => {
                         let parts = [node];
                         if (node.tagName === 'YT-CONTENT-METADATA-VIEW-MODEL') {
@@ -2196,7 +2198,9 @@
                             : '';
                         return `${text} ${node.getAttribute('aria-label') || ''} ${labels}`;
                     })
-                    .join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
+                    .join(' ');
+                const rowsText = (globalThis.YTKitCore?.restoreRelativeDates?.(printedRowsText, element) ?? printedRowsText)
+                    .replace(/\s+/g, ' ').trim().toLowerCase();
                 // NFD splits Latin letters from their accents so the patterns
                 // below can be written unaccented — but it ALSO decomposes each
                 // Hangul syllable into conjoining Jamo, which are letters, not

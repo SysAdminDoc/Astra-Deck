@@ -73,7 +73,8 @@
             '.inline-metadata-item',
             'ytd-video-meta-block'
         ].join(', ')).map((node) => String(node?.textContent || ''))).join(' · ');
-        return parseRelativeAgeMs(metadata);
+        // Video Age Color Coding prints an absolute date over both.
+        return parseRelativeAgeMs(globalThis.YTKitCore?.restoreRelativeDates?.(metadata, card) ?? metadata);
     }
 
     function stampOriginalIndices(container) {
