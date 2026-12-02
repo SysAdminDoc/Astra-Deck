@@ -22022,6 +22022,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _PERSIST_INTERVAL_MS: 60000,
             _lastPersist: 0,
             _dirty: false,
+            // Videos this tab played to the end, and when. The save that drops
+            // one is held to once a minute, and a tab that took the old spot
+            // in before then still carries it in its own saves.
+            _finished: null,
             _flushHandler: null,
             _stopStorageWatch: null,
             // Bumped by every init and destroy, so an init or restore that was
@@ -22059,6 +22063,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             async _load() {
                 this._positions = this._toPositionMap(await StorageManager.get('ytkit_resume_positions'));
+                this._finished = new Map();
                 this._lastPersist = 0;
                 this._dirty = false;
             },
@@ -22071,6 +22076,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const stored = this._toPositionMap(change?.newValue);
                 const before = this._toPositionMap(change?.oldValue);
                 for (const [id, theirs] of stored) {
+                    const finishedAt = this._finished?.get(id);
+                    if (finishedAt) {
+                        // The spot this tab dropped when the video ended,
+                        // still held by a tab that hasn't heard. It comes out
+                        // of storage again with this tab's next save.
+                        if (theirs.ts <= finishedAt) {
+                            this._dirty = true;
+                            continue;
+                        }
+                        // Sampled after that: someone is watching it again.
+                        this._finished.delete(id);
+                    }
                     const mine = this._positions.get(id);
                     if (!mine || theirs.ts > mine.ts) this._positions.set(id, theirs);
                 }
@@ -22120,12 +22137,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     // Video finished or just started — remove saved position
                     if (this._positions.has(vid)) {
                         this._positions.delete(vid);
+                        this._finished?.set(vid, Date.now());
                         this._dirty = true;
                         void this._save().catch(error => DebugManager.log('Resume', `Save failed: ${error.message}`));
                     }
                     return;
                 }
                 this._positions.set(vid, { time, ts: Date.now() });
+                this._finished?.delete(vid);
                 this._dirty = true;
                 void this._save().catch(error => DebugManager.log('Resume', `Save failed: ${error.message}`));
             },
@@ -24133,7 +24152,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _videoRef: null,
             _endedHandler: null,
             _docClickHandler: null,
-            _storageHandler: null,
+            _stopStorageWatch: null,
 
             _read() {
                 const stored = storageReadJSON(this._KEY, null);

@@ -194,3 +194,31 @@ test('a video another tab finished stops resuming here, unless this tab watched 
     assert.equal(saved[B], undefined, 'B was finished over there and is not put back');
     assert.equal(saved[A]?.time, 200, 'A was sampled here after the copy that tab dropped');
 });
+
+test("a video this tab just finished isn't brought back by another tab's older copy", async () => {
+    // Dropping a finished video is saved at most once a minute. A tab that had
+    // taken this tab's spot in before then still carried it in its next save,
+    // and this tab took it back as if it were new.
+    const C = 'CCCCCCCCCCC';
+    const h = await startOn({});
+    h.video.currentTime = 200;
+    const first = await h.leavePage();
+    assert.equal(first[A].time, 200);
+
+    // A plays to its end here, and autoplay moves on to B.
+    h.video.currentTime = 595;
+    h.feature._savePosition();
+    h.location.href = `https://www.youtube.com/watch?v=${B}`;
+    h.video.currentTime = 30;
+
+    h.otherTabSaved(first, { ...first, [C]: { time: 40, ts: first[A].ts + 1 } });
+    const saved = await h.leavePage();
+    assert.equal(saved[A], undefined, 'A was finished here and stays finished');
+    assert.equal(saved[C]?.time, 40, "the other tab's own spot is kept");
+    assert.equal(saved[B]?.time, 30);
+
+    // Someone starts A again in another tab afterwards. That spot is new.
+    const before = h.writes.at(-1).value;
+    h.otherTabSaved(before, { ...before, [A]: { time: 77, ts: Date.now() + 5000 } });
+    assert.equal((await h.leavePage())[A]?.time, 77, 'a spot sampled after the finish counts');
+});
