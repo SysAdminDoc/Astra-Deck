@@ -4,6 +4,8 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ## Requested
 
+- [ ] P1 Find why a thumbnail click on Subscriptions doesn't open the video. Reported 2026-12-02 on 4.110.4, signed in, with other extensions installed. Signed out with the same settings and saved lists it doesn't reproduce. Every click opens and plays from a channel grid, a grid dressed as Subscriptions, a hashtag grid, after a watch page, after long hovers with Disable Hover Preview on and off, and in a tab left open across an extension reload. The signed-in feed itself is still unchecked, and that's where YouTube's hover preview runs. The next step is one observation from the report: whether the address changes to `/watch` at all, and whether a Blocked channel screen or a paused player shows.
+
 ## Research-Driven Additions
 
 ### Now (P1)
