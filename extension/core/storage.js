@@ -388,6 +388,19 @@
         if (waiting.length === 0) unechoedWrites.delete(key);
     }
 
+    // A caller may go on changing the array or object it handed over (Video
+    // Hider pushes its next hide onto the list it just saved). The value that
+    // waits for its echo is a copy of what was sent, the way JSON sees it, or
+    // it would grow to look like the next save and take that save's echo.
+    function snapshotSentValue(value) {
+        if (!value || typeof value !== 'object') return value;
+        try {
+            return JSON.parse(JSON.stringify(value));
+        } catch (_) {
+            return value;
+        }
+    }
+
     // True when `change` is older than what this tab already holds for `key`.
     function isSupersededByLocalWrite(key, change) {
         const waiting = unechoedWrites.get(key);
@@ -395,12 +408,24 @@
             const at = 'newValue' in change
                 ? waiting.findIndex((entry) => sameStoredValue(entry.value, change.newValue))
                 : -1;
-            // Not one of ours, so it landed before the write still waiting.
-            if (at === -1) return true;
-            // Ours. Earlier sends that never echoed changed nothing.
-            waiting.splice(0, at + 1);
-            if (waiting.length > 0) return true;
-            unechoedWrites.delete(key);
+            if (at === -1) {
+                // Not one of ours. If the store held this tab's newest saved
+                // value just before it, it landed after everything sent from
+                // here (a save that changed nothing gets no echo and would
+                // otherwise shield its key for the whole grace period).
+                const newest = waiting[waiting.length - 1];
+                const landedAfterOurs = newest.saved === true
+                    && 'oldValue' in change
+                    && sameStoredValue(newest.value, change.oldValue);
+                // Otherwise it landed before the write still waiting.
+                if (!landedAfterOurs) return true;
+                unechoedWrites.delete(key);
+            } else {
+                // Ours. Earlier sends that never echoed changed nothing.
+                waiting.splice(0, at + 1);
+                if (waiting.length > 0) return true;
+                unechoedWrites.delete(key);
+            }
         }
         return Object.prototype.hasOwnProperty.call(pendingStorageWrites, key);
     }
@@ -525,7 +550,7 @@
         const writes = pendingStorageWrites;
         pendingStorageWrites = Object.create(null);
         const sent = Object.keys(writes).map((key) => {
-            const entry = { value: writes[key] };
+            const entry = { value: snapshotSentValue(writes[key]), saved: false };
             const waiting = unechoedWrites.get(key);
             if (waiting) waiting.push(entry);
             else unechoedWrites.set(key, [entry]);
@@ -541,21 +566,30 @@
             storageFlushBackoffMs = 0;
             storageFlushFailureCount = 0;
             storagePersistentFailureReported = false;
+            for (const [, entry] of sent) entry.saved = true;
             setTimeout(() => {
                 for (const [key, entry] of sent) forgetUnechoedWrite(key, entry);
             }, UNECHOED_WRITE_GRACE_MS);
             return { ok: true };
         }).catch((error) => {
             console.warn('[YTKit] Storage flush failed:', error);
-            // Nothing landed, so no echo is coming. The values go back in
-            // the queue below, which keeps them ahead of older reports.
-            for (const [key, entry] of sent) forgetUnechoedWrite(key, entry);
             // Merge back onto a prototype-less target so retries cannot
             // inherit Object.prototype entries. Newer pending writes that
             // arrived while the failing set() was in flight take precedence
             // over the ones that failed.
             const merged = Object.create(null);
-            Object.assign(merged, writes);
+            for (const [key, entry] of sent) {
+                // A value is retried only while it is still this tab's newest
+                // send for its key. A page that is going away can have a
+                // newer one in flight behind it, or already landed, and the
+                // retry would put the older value back over that.
+                const waiting = unechoedWrites.get(key);
+                const at = waiting ? waiting.indexOf(entry) : -1;
+                if (at !== -1 && at === waiting.length - 1) merged[key] = writes[key];
+                // Nothing landed, so no echo is coming. Back in the queue,
+                // the value stays ahead of older reports.
+                forgetUnechoedWrite(key, entry);
+            }
             Object.assign(merged, pendingStorageWrites);
             pendingStorageWrites = merged;
             // Exponential backoff so persistent failures (QUOTA_BYTES,

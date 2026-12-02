@@ -146,8 +146,55 @@ test('a save that changed nothing stops shielding its key after the grace period
     tab.sets[0].resolve();
     await tab.settle();
     tab.runTimers();
-    tab.report({ [KEY]: { oldValue: ['A'], newValue: ['A', 'Q'] } });
+    // No old value to go by, so only the grace period lets this through.
+    tab.report({ [KEY]: { newValue: ['A', 'Q'] } });
     assert.deepEqual(tab.read(), ['A', 'Q'], 'another tab must be heard again');
+});
+
+test("another tab's change right after a save that changed nothing is heard at once", async () => {
+    const tab = loadStorage();
+    tab.report({ [KEY]: { newValue: ['A'] } });
+    // Saving what is already stored reports nothing back, so this value sits
+    // waiting for an echo until the grace period ends.
+    tab.core.storageWrite(KEY, ['A'], { immediate: true });
+    tab.sets[0].resolve();
+    await tab.settle();
+
+    // The store held this tab's value when the other tab's write landed, so
+    // that write is the newer one. Dropping it left this tab a list behind,
+    // and its next save put that older list back.
+    tab.report({ [KEY]: { oldValue: ['A'], newValue: ['A', 'Q'] } });
+    assert.deepEqual(tab.read(), ['A', 'Q']);
+    assert.deepEqual(tab.delivered.map((entry) => entry.value), [['A'], ['A', 'Q']]);
+
+    // A change that landed before this tab's save is still the older one.
+    tab.core.storageWrite(KEY, ['A', 'Q', 'B'], { immediate: true });
+    tab.report({ [KEY]: { oldValue: ['A', 'Q'], newValue: ['A', 'Q', 'Z'] } });
+    assert.deepEqual(tab.read(), ['A', 'Q', 'B'], 'its old value is not what this tab sent');
+});
+
+test('a list the caller keeps adding to still gets its newest echo through', async () => {
+    // Video Hider pushes the next hide onto the very array it just saved. The
+    // value waiting for its echo was that same array, so it grew to look like
+    // the newer save, took that save's echo, and left the newer one waiting.
+    const tab = loadStorage();
+    const list = ['A'];
+    tab.core.storageWrite(KEY, list, { immediate: true });
+    list.push('B');
+    tab.core.storageWrite(KEY, list.slice(), { immediate: true });
+    tab.report({ [KEY]: { oldValue: [], newValue: ['A'] } });
+    assert.deepEqual(tab.delivered, [], "the first save's echo is the older value");
+
+    tab.sets[0].resolve();
+    await tab.settle();
+    tab.report({ [KEY]: { oldValue: ['A'], newValue: ['A', 'B'] } });
+    tab.sets[1].resolve();
+    await tab.settle();
+    assert.deepEqual(tab.delivered, [{ key: KEY, value: ['A', 'B'] }], 'the newest save reports once');
+
+    // Nothing of this tab's is left waiting, so another tab is heard.
+    tab.report({ [KEY]: { newValue: ['A', 'B', 'Z'] } });
+    assert.deepEqual(tab.read(), ['A', 'B', 'Z']);
 });
 
 test('a failed save keeps its value ahead of what other tabs wrote meanwhile', async () => {
