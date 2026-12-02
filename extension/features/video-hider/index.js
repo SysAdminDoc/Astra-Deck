@@ -1725,6 +1725,18 @@
                 return vidEl ? vidEl.getAttribute('data-video-id') : null;
             },
 
+            // The card's id as the DOM has it right now, re-stamped so later
+            // reads agree. The stamp is only a fallback for a card whose
+            // links are mid-render.
+            _currentCardVideoId(element) {
+                const id = this._extractVideoId(element);
+                if (id) {
+                    element.dataset.ytkitVideoId = id;
+                    return id;
+                }
+                return element?.dataset?.ytkitVideoId || null;
+            },
+
             _normalizeVideoIdInput(value) {
                 const raw = String(value || '').trim();
                 if (VIDEO_ID_PATTERN.test(raw)) return raw;
@@ -2429,7 +2441,7 @@
                 btn.addEventListener('click', e => {
                     e.preventDefault();
                     e.stopPropagation();
-                    const id = element.dataset.ytkitVideoId || this._extractVideoId(element) || videoId;
+                    const id = this._currentCardVideoId(element) || videoId;
                     if (!id) return;
                     if (this._isVideoMarkedWatched(id)) this._unmarkWatchedVideo(id, element);
                     else this._markWatchedVideo(id, element);
@@ -2464,12 +2476,11 @@
                 btn.addEventListener('click', e => {
                     e.preventDefault();
                     e.stopPropagation();
-                    // Read the CURRENT id: YouTube re-binds new video data into
-                    // recycled card elements (chip clicks), and the closure's
-                    // videoId from button-creation time would hide the wrong
-                    // video. dataset.ytkitVideoId is refreshed on every
-                    // reprocess.
-                    const id = element.dataset.ytkitVideoId || this._extractVideoId(element) || videoId;
+                    // Read the id off the card as it is now: YouTube re-binds
+                    // new video data into recycled card elements (chip clicks),
+                    // so both the closure's videoId and the stamp from the last
+                    // scan can name the video that used to be here.
+                    const id = this._currentCardVideoId(element) || videoId;
                     if (id) this._hideVideo(id, element);
                 });
                 btn.title = appState.settings.hideVideosAllowChannelBlock === false
@@ -2874,6 +2885,46 @@
                 return !!element?.parentElement?.closest?.(this._VIDEO_SELECTORS);
             },
 
+            // The card that owns a verdict for this node: the node itself, or
+            // the outermost card host it sits in.
+            _outermostCardHost(element) {
+                let host = element;
+                let parent = host?.parentElement?.closest?.(this._VIDEO_SELECTORS);
+                while (parent) {
+                    host = parent;
+                    parent = host.parentElement?.closest?.(this._VIDEO_SELECTORS);
+                }
+                return host;
+            },
+
+            // Cards a batch of feed mutations needs (re)judged. YouTube keeps
+            // a grid slot's ytd-rich-item-renderer when it re-renders the grid
+            // (chip switch, re-sort, back/forward) and swaps a new lockup in
+            // under it. Queueing that inner lockup did nothing, since the
+            // scanner skips nested hosts, so the slot kept the previous
+            // video's id, hidden class and X button state: the new video
+            // showed with no X, or the X hid the old video. The owning outer
+            // card is queued instead. Lockup channel tags land on the inner
+            // lockup too, and need the same mapping.
+            _collectMutationCards(mutations, into = []) {
+                const selectors = this._VIDEO_SELECTORS;
+                for (const m of mutations || []) {
+                    if (m.type === 'attributes') {
+                        const card = m.target?.closest?.(selectors);
+                        if (card) into.push(this._outermostCardHost(card));
+                        continue;
+                    }
+                    for (const node of m.addedNodes || []) {
+                        if (node.nodeType !== 1) continue;
+                        if (node.matches?.(selectors)) into.push(this._outermostCardHost(node));
+                        node.querySelectorAll?.(selectors).forEach(el => {
+                            into.push(this._outermostCardHost(el));
+                        });
+                    }
+                }
+                return into;
+            },
+
             // One entry per card for the load statistics and the Hide All
             // sweep. The inner card of a 2026-09 lockup pair carries no
             // verdict and always reported "not hidden", so every batch read
@@ -2888,7 +2939,10 @@
                 if (this._isNestedCardHost(element)) return;
                 element.dataset.ytkitHideProcessed = 'true';
                 const videoId = this._extractVideoId(element);
+                // A recycled slot whose new lockup has no links yet must not
+                // keep the previous video's id.
                 if (videoId) element.dataset.ytkitVideoId = videoId;
+                else delete element.dataset.ytkitVideoId;
                 if (!this._isScopeEnabledForPath()) {
                     this._applyVideoHiddenState(element, false);
                     this._applyMarkedWatchedState(element, false);
@@ -2906,7 +2960,10 @@
                 if (this._isNestedCardHost(element)) return false;
                 element.dataset.ytkitHideProcessed = 'true';
                 const videoId = this._extractVideoId(element);
+                // A recycled slot whose new lockup has no links yet must not
+                // keep the previous video's id.
                 if (videoId) element.dataset.ytkitVideoId = videoId;
+                else delete element.dataset.ytkitVideoId;
                 if (!this._isScopeEnabledForPath()) {
                     this._applyVideoHiddenState(element, false);
                     this._applyMarkedWatchedState(element, false);
@@ -3702,7 +3759,6 @@
                 this._styleElement = injectStyle(css, this.id, true);
                 this._evaluateDirectWatchBlock();
                 this._processAllVideos();
-                const selectors = this._VIDEO_SELECTORS;
 
                 let batchBuffer = [];
                 let batchTimeout = null;
@@ -3797,28 +3853,18 @@
                     });
                 };
                 this._observer = new MutationObserver(mutations => {
-                    for (const m of mutations) {
-                        if (m.type === 'attributes') {
-                            // A lockup tagged after its card was judged.
-                            const card = m.target.closest?.(selectors);
-                            if (card) pendingMutationCards.push(card);
-                            continue;
-                        }
-                        for (const node of m.addedNodes) {
-                            if (node.nodeType !== 1) continue;
-                            if (window.location.pathname === '/feed/subscriptions'
-                                && (node.matches?.('ytd-continuation-item-renderer')
-                                    || node.querySelector?.('ytd-continuation-item-renderer'))) {
-                                pagesSinceBatch += 1;
+                    if (window.location.pathname === '/feed/subscriptions') {
+                        for (const m of mutations) {
+                            for (const node of m.addedNodes || []) {
+                                if (node.nodeType === 1
+                                    && (node.matches?.('ytd-continuation-item-renderer')
+                                        || node.querySelector?.('ytd-continuation-item-renderer'))) {
+                                    pagesSinceBatch += 1;
+                                }
                             }
-                            if (node.matches?.(selectors)) {
-                                pendingMutationCards.push(node);
-                            }
-                            node.querySelectorAll?.(selectors).forEach(el => {
-                                pendingMutationCards.push(el);
-                            });
                         }
                     }
+                    this._collectMutationCards(mutations, pendingMutationCards);
                     // Insert the Astra group in the same mutation turn that
                     // creates/replaces YouTube's masthead controls. Waiting a
                     // second painted the native buttons first, then shifted
@@ -3876,7 +3922,10 @@
                 // Filter chip clicks (e.g. "Recently uploaded") replace grid content
                 // without firing yt-navigate-finish. Detect and reprocess after DOM settles.
                 this._chipClickHandler = (e) => {
-                    const chip = e.target.closest('yt-chip-cloud-chip-renderer, ytd-feed-filter-chip-bar-renderer yt-formatted-string');
+                    // chip-shape is the 2026 chip (channel Latest/Popular,
+                    // feed topic chips); the older renderers stay for
+                    // layouts that still ship them.
+                    const chip = e.target.closest?.('chip-shape, yt-chip-cloud-chip-renderer, ytd-feed-filter-chip-bar-renderer yt-formatted-string');
                     if (chip) {
                         this._processAllVideosDebounced(800);
                         // Second pass for late-rendering thumbnails
