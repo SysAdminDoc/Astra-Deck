@@ -4425,19 +4425,31 @@ function attachUIEventListeners() {
                 }
                 return;
             }
+            // An import and its Undo write through this tab, so the storage
+            // echoes are skipped as its own and each feature is handed the new
+            // value here. A list left off keeps its old copy in memory, and
+            // the next change to it saves that copy over the import: the
+            // marked-watched list was missing.
+            const reloadImportedLists = (source) => {
+                const lists = [
+                    [STORAGE_KEYS.settings, settingsManager.defaults],
+                    [STORAGE_KEYS.hiddenVideos, []],
+                    [STORAGE_KEYS.allowedVideos, []],
+                    [STORAGE_KEYS.markedWatchedVideos, []],
+                    [STORAGE_KEYS.blockedChannels, []],
+                    [STORAGE_KEYS.allowedChannels, []],
+                    [STORAGE_KEYS.importedFilterRules, []],
+                    [STORAGE_KEYS.bookmarks, {}]
+                ];
+                handleExternalStorageChanges(Object.fromEntries(lists.map(([key, fallback]) => [
+                    key, { newValue: StorageManager.get(key, fallback) }
+                ])), source, { forceApplyLocal: true });
+            };
             if (e.target.closest('#ytkit-import')) {
                 handleFileImport(async (content) => {
                     const result = await settingsManager.importAllSettingsDetailed(content);
                     if (result?.ok) {
-                        handleExternalStorageChanges({
-                            [STORAGE_KEYS.settings]: { newValue: StorageManager.get(STORAGE_KEYS.settings, settingsManager.defaults) },
-                            [STORAGE_KEYS.hiddenVideos]: { newValue: StorageManager.get(STORAGE_KEYS.hiddenVideos, []) },
-                            [STORAGE_KEYS.allowedVideos]: { newValue: StorageManager.get(STORAGE_KEYS.allowedVideos, []) },
-                            [STORAGE_KEYS.blockedChannels]: { newValue: StorageManager.get(STORAGE_KEYS.blockedChannels, []) },
-                            [STORAGE_KEYS.allowedChannels]: { newValue: StorageManager.get(STORAGE_KEYS.allowedChannels, []) },
-                            [STORAGE_KEYS.importedFilterRules]: { newValue: StorageManager.get(STORAGE_KEYS.importedFilterRules, []) },
-                            [STORAGE_KEYS.bookmarks]: { newValue: StorageManager.get(STORAGE_KEYS.bookmarks, {}) }
-                        }, 'import', { forceApplyLocal: true });
+                        reloadImportedLists('import');
                         showToast(result.message, '#22c55e', {
                             duration: 8,
                             action: {
@@ -4445,15 +4457,7 @@ function attachUIEventListeners() {
                                 onClick: async () => {
                                     const undo = await settingsManager.undoLastSettingsImport();
                                     if (undo?.ok) {
-                                        handleExternalStorageChanges({
-                                            [STORAGE_KEYS.settings]: { newValue: StorageManager.get(STORAGE_KEYS.settings, settingsManager.defaults) },
-                                            [STORAGE_KEYS.hiddenVideos]: { newValue: StorageManager.get(STORAGE_KEYS.hiddenVideos, []) },
-                                            [STORAGE_KEYS.allowedVideos]: { newValue: StorageManager.get(STORAGE_KEYS.allowedVideos, []) },
-                                            [STORAGE_KEYS.blockedChannels]: { newValue: StorageManager.get(STORAGE_KEYS.blockedChannels, []) },
-                                            [STORAGE_KEYS.allowedChannels]: { newValue: StorageManager.get(STORAGE_KEYS.allowedChannels, []) },
-                                            [STORAGE_KEYS.importedFilterRules]: { newValue: StorageManager.get(STORAGE_KEYS.importedFilterRules, []) },
-                                            [STORAGE_KEYS.bookmarks]: { newValue: StorageManager.get(STORAGE_KEYS.bookmarks, {}) }
-                                        }, 'import-undo', { forceApplyLocal: true });
+                                        reloadImportedLists('import-undo');
                                         showToast(undo.message, '#6b7280', { duration: 4, tone: 'neutral' });
                                         setPanelStatus(undo.message, 'warn');
                                     } else {

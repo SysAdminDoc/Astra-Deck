@@ -1494,3 +1494,58 @@ test('a long hidden list renders newest first, a page at a time', () => {
     assert.deepEqual(pages[2], hidden.slice().reverse(), 'Show More reaches every entry, newest to oldest');
     assert.equal(moreLeftAtEnd, false, 'the button goes once everything is shown');
 });
+
+test('an import and its Undo hand every imported list to the page, marked-watched included', async () => {
+    // The import's own storage echoes are skipped, so a list left out of the
+    // reload stayed stale in the tab and the next mark or unmark saved the
+    // old copy over the imported one.
+    const keys = {
+        settings: 'k-settings', hiddenVideos: 'k-hidden', allowedVideos: 'k-allowed',
+        markedWatchedVideos: 'k-watched', blockedChannels: 'k-blocked', allowedChannels: 'k-allowed-channels',
+        importedFilterRules: 'k-rules', bookmarks: 'k-bookmarks'
+    };
+    const store = { 'k-watched': ['aaaaaaaaaaa'] };
+    const pushed = [];
+    const toasts = [];
+    await buildRealPanel([], {}, {
+        storageKeys: keys,
+        deps: {
+            StorageManager: { get: (key, fallback) => (key in store ? store[key] : fallback), set() {}, setSync: async () => ({ ok: true }) },
+            settingsManager: {
+                defaults: {},
+                save: async () => ({ ok: true }),
+                importAllSettingsDetailed: async () => {
+                    store['k-watched'] = ['bbbbbbbbbbb', 'ccccccccccc'];
+                    return { ok: true, message: 'Imported' };
+                },
+                undoLastSettingsImport: async () => {
+                    store['k-watched'] = ['aaaaaaaaaaa'];
+                    return { ok: true, message: 'Import undone' };
+                }
+            },
+            handleFileImport: (callback) => callback('{}'),
+            handleExternalStorageChanges: (changes, source, options) => pushed.push({ changes, source, force: options?.forceApplyLocal === true }),
+            showToast: (message, _color, options) => toasts.push({ message, undo: options?.action?.onClick || null })
+        },
+        async act(doc, runtime) {
+            runtime.attachUIEventListeners();
+            doc.body.classList.add(PANEL_OPEN_CLASS);
+            const importButton = doc.getElementById('ytkit-import');
+            assert.ok(importButton, 'the panel has an Import button');
+            for (const handler of doc.listeners.get('click') || []) handler({ target: importButton, preventDefault() {}, stopPropagation() {} });
+            await new Promise((resolve) => setImmediate(resolve));
+
+            assert.equal(pushed.length, 1, 'the import reloads the page once');
+            assert.equal(pushed[0].source, 'import');
+            assert.equal(pushed[0].force, true);
+            assert.deepEqual(Object.keys(pushed[0].changes).sort(), Object.values(keys).sort(),
+                'every list an import can rewrite is reloaded');
+            assert.deepEqual(pushed[0].changes['k-watched'].newValue, ['bbbbbbbbbbb', 'ccccccccccc']);
+
+            await toasts.at(-1).undo();
+            assert.equal(pushed.length, 2);
+            assert.equal(pushed[1].source, 'import-undo');
+            assert.deepEqual(pushed[1].changes['k-watched'].newValue, ['aaaaaaaaaaa'], 'Undo puts the old list back in the tab too');
+        }
+    });
+});

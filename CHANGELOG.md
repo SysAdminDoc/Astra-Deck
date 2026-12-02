@@ -13,6 +13,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Settings sync doesn't cut a long hidden list down anymore. A pull from another device trimmed the list to its newest 5,000 hides even when both devices held more.
 - The Hidden Videos and Allowed Videos tabs in settings open quickly with a long list. They show your newest 60 entries first with a Show More button, instead of building a thumbnail card for every entry at once.
 - Hiding several videos one after another keeps all of them hidden. If you clicked the next X before the last hide had finished saving, the older copy of the list came back for a moment. The newer video reappeared, and one more click in that moment dropped it from the list for good.
+- Importing a backup from the settings panel refreshes the marked-watched list in the open tab. The tab kept its old list in memory, and the next video you marked or unmarked there saved that old list over the imported one. Undoing an import had the same gap.
 
 ### Security
 - A script running on the YouTube page can't read or fake the extension's storage updates anymore. They went out as a page event that carried each changed value (settings, bookmarks, watch history), and a faked one could empty the hidden list or flip settings in that tab. Updates now stay inside the extension's own script.
