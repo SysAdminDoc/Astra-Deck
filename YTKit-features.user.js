@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.110.5
+// @version      4.110.6
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -4937,7 +4937,7 @@ __astraDeckRegistry["features/home-subs-css/index.js"] = function (globalThis, s
 		return `ytd-masthead yt-searchbox{margin-left:-180px;margin-right:-300px}`;
 	}
 	function buildDisablePlayOnHoverCss() {
-		return `ytd-video-preview,#preview,#mouseover-overlay,ytd-moving-thumbnail-renderer,ytd-thumbnail-overlay-loading-preview-renderer{display:none!important}`;
+		return `ytd-video-preview,ytd-video-preview-loader,#preview,#mouseover-overlay,ytd-moving-thumbnail-renderer,ytd-thumbnail-overlay-loading-preview-renderer{display:none!important}`;
 	}
 	function buildFullWidthSubscriptionsCss() {
 		return `ytd-browse[page-subtype="subscriptions"] #grid-container.ytd-two-column-browse-results-renderer{max-width:100%!important}`;

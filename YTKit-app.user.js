@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.110.5
+// @version      4.110.6
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -806,7 +806,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.110.5';
+	const YTKIT_VERSION = '4.110.6';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -6852,7 +6852,7 @@ const STORAGE_KEYS = Object.freeze({
 		},
 		cssFeature('disablePlayOnHover', 'Disable Hover Preview', 'Stop videos from playing when hovering over thumbnails', 'Home / Subscriptions', 'pause',
 			(globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildDisablePlayOnHoverCss && globalThis.YTKitFeatures.homeSubsCss.buildDisablePlayOnHoverCss())
-			|| `ytd-video-preview,#preview,#mouseover-overlay,ytd-moving-thumbnail-renderer,ytd-thumbnail-overlay-loading-preview-renderer{display:none!important}`),
+			|| `ytd-video-preview,ytd-video-preview-loader,#preview,#mouseover-overlay,ytd-moving-thumbnail-renderer,ytd-thumbnail-overlay-loading-preview-renderer{display:none!important}`),
 		cssFeature('fullWidthSubscriptions', 'Full-Width Subscriptions', 'Expand the subscription grid to fill the page', 'Home / Subscriptions', 'maximize',
 			(globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildFullWidthSubscriptionsCss && globalThis.YTKitFeatures.homeSubsCss.buildFullWidthSubscriptionsCss())
 			|| `ytd-browse[page-subtype="subscriptions"] #grid-container.ytd-two-column-browse-results-renderer{max-width:100%!important}`),
