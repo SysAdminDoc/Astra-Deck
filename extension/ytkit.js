@@ -11498,7 +11498,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         cssFeature('disablePlayOnHover', 'Disable Hover Preview', 'Stop videos from playing when hovering over thumbnails', 'Home / Subscriptions', 'pause',
             (globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildDisablePlayOnHoverCss && globalThis.YTKitFeatures.homeSubsCss.buildDisablePlayOnHoverCss())
-            || `ytd-video-preview, #preview, #mouseover-overlay,
+            || `ytd-video-preview, ytd-video-preview-loader, #preview, #mouseover-overlay,
                     ytd-moving-thumbnail-renderer,
                     ytd-thumbnail-overlay-loading-preview-renderer {
                         display: none !important;

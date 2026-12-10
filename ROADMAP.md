@@ -4,13 +4,13 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ## Requested
 
-- [ ] P1 Find why a thumbnail click on Subscriptions doesn't open the video. Reported 2026-12-02 on 4.110.4, signed in, with other extensions installed. Signed out with the same settings and saved lists it doesn't reproduce. Every click opens and plays from a channel grid, a grid dressed as Subscriptions, a hashtag grid, after a watch page, after long hovers with Disable Hover Preview on and off, and in a tab left open across an extension reload. The signed-in feed itself is still unchecked, and that's where YouTube's hover preview runs. The next step is one observation from the report: whether the address changes to `/watch` at all, and whether a Blocked channel screen or a paused player shows.
-
 ## Research-Driven Additions
 
 ### Now (P1)
 
 ### Next (P2)
+
+- [ ] P2 Make Disable Hover Preview stop the preview, not just hide it. Signed in, YouTube still loads and plays the hovered video (muted) inside the hidden `ytd-video-preview-loader` for as long as the pointer rests on the thumbnail, so the feature costs bandwidth and decoding while showing nothing. A capture-phase `play` listener that pauses any video inside `#video-preview` stopped it in a signed-in probe on 2026-12-10, and thumbnail clicks still opened. What that probe couldn't show is whether the watch page then plays: headless Camoufox left the watch player without a source even with no CSS at all. Check that in a signed-in Chromium with the extension loaded before shipping it, since a watch page that opens paused is the exact complaint this feature just had.
 
 - [ ] P2 Give the settings sidebar tools a place in narrow windows. Under 901px the panel turns the categories into one row of tabs and hides the sidebar footer, so the GitHub link, Diagnostics, the downloader page and the version number can't be reached until the window is wider.
 - [ ] P2 Earn back the startup debt. `scripts/startup-performance-baseline.json` carries 15 ms of `acceptedRegression` on first feature paint, because the core loader and feature module stages grew from 53 and 6 ms to about 78 and 15 ms as modules went from 9 to 32. Try not loading modules for features a default profile leaves off, then lower the debt to zero and delete it.

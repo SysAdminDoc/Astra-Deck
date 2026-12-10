@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Fixed
+- Clicking a thumbnail opens the video again when Disable Hover Preview is on. Signed in, YouTube now wraps its hover preview in an extra layer that sits right over the thumbnail you're pointing at. Astra hid the preview inside it but left that empty layer in place, so it caught the click and nothing opened. Only clicking the title worked. The whole layer is hidden now, so the thumbnail takes the click like it should.
+
 ## [4.110.5] (2026-12-02)
 
 ### Fixed

@@ -33,8 +33,12 @@
         return `ytd-masthead yt-searchbox { margin-left: -180px; margin-right: -300px; }`;
     }
 
+    // Signed in, YouTube's hover preview sits in ytd-app > #video-preview >
+    // ytd-video-preview-loader, whose container is laid over the hovered
+    // thumbnail. Hiding only ytd-video-preview left that empty container on
+    // top, so a thumbnail click hit it and opened nothing. The loader goes too.
     function buildDisablePlayOnHoverCss() {
-        return `ytd-video-preview, #preview, #mouseover-overlay,
+        return `ytd-video-preview, ytd-video-preview-loader, #preview, #mouseover-overlay,
                     ytd-moving-thumbnail-renderer,
                     ytd-thumbnail-overlay-loading-preview-renderer {
                         display: none !important;

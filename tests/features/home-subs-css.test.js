@@ -254,3 +254,27 @@ test('views on their own line ships off, and the monolith fallback carries the s
     const mod = require('../../extension/features/home-subs-css/index.js');
     assert.equal(normalize(fallback[1]), normalize(mod.buildViewsOnSeparateLineCss()));
 });
+
+test('Disable Hover Preview leaves nothing of the signed-in preview over the thumbnail', () => {
+    // Captured signed in on Subscriptions and Home, 2026-12-10: while a thumbnail
+    // is hovered, ytd-app > div#video-preview > ytd-video-preview-loader holds an
+    // empty div.ytdVideoPreviewLoaderVideoPreviewContainer laid over that
+    // thumbnail, beside ytd-video-preview (the player). With only
+    // ytd-video-preview hidden, elementFromPoint at the thumbnail's center was the
+    // container, not the thumbnail link, and 0 of 3 clicks opened the video.
+    const hiddenBy = (css) => new Set(cssRules(css)
+        .filter((rule) => /display: none !important/.test(rule.body))
+        .flatMap((rule) => rule.selectors));
+    delete require.cache[require.resolve('../../extension/features/home-subs-css/index.js')];
+    const mod = require('../../extension/features/home-subs-css/index.js');
+    const hidden = hiddenBy(mod.buildDisablePlayOnHoverCss());
+    assert.ok(hidden.has('ytd-video-preview-loader'),
+        'the loader host (and so the container over the thumbnail) is hidden');
+    assert.ok(hidden.has('ytd-video-preview'), 'the preview player stays hidden for layouts without the loader');
+
+    // The feature array keeps its own copy of the CSS for when the module is missing.
+    const ytkit = fs.readFileSync(path.join(__dirname, '..', '..', 'extension', 'ytkit.js'), 'utf8');
+    const fallback = /buildDisablePlayOnHoverCss\(\)\)\s*\|\|\s*`([^`]+)`/.exec(ytkit);
+    assert.ok(fallback, 'ytkit.js must carry a fallback for disablePlayOnHover');
+    assert.deepEqual([...hiddenBy(fallback[1])].sort(), [...hidden].sort());
+});
