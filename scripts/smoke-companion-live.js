@@ -8,6 +8,7 @@
 //   node scripts/smoke-companion-live.js                 press Download on a 19 second video
 //   node scripts/smoke-companion-live.js --no-download   stop once the popup has read the formats
 //   node scripts/smoke-companion-live.js --extension <dir> --browser <chrome.exe> --video <url>
+//   node scripts/smoke-companion-live.js --screenshot <file.png>   keep a picture of the finished card
 //
 // This is the one smoke that is meant to reach the real downloader, so it does
 // not launch through chromiumArgs(): scripts/companion-fence.js exists to keep
@@ -49,6 +50,7 @@ const DOWNLOADER_DIR = path.resolve(option('--downloader-dir', path.join(LOCAL_A
 const VIDEO_URL = option('--video', 'https://www.youtube.com/watch?v=jNQXAC9IVRw');
 const DOWNLOAD = !args.includes('--no-download');
 const KEEP_FILE = args.includes('--keep-file');
+const SCREENSHOT = option('--screenshot', '');
 const BASE = `http://${companionPorts.host}:${companionPorts.primaryPort}`;
 const NATIVE_HOST = 'com.astra.deck.downloader';
 
@@ -116,6 +118,8 @@ const UI_STATE = `(() => {
         progressState: text('.ytkit-dl-progress__state'),
         progressTitle: text('.ytkit-dl-progress__title'),
         progressCopy: text('.ytkit-dl-progress__status-copy'),
+        savedPath: text('.ytkit-dl-progress__saved:not([hidden]) .ytkit-dl-progress__saved-path'),
+        saveTo: text('.ytkit-dl-popup__dir-path'),
         prompt: text('#ytkit-install-prompt-desc'),
     };
 })()`;
@@ -238,15 +242,52 @@ async function run(browserBinary, profileDir) {
         })()`, 30000);
         const afterProbe = await evaluate(pageClient, UI_STATE);
         note('the popup reads the format list through the downloader', Boolean(formats), formats || afterProbe.prompt || (afterProbe.popup || '').slice(0, 160));
+        // Save to reads the downloader's /config. It said "Default" or the
+        // wrong folder and nothing else in the browser names where files go.
+        const saveTo = await waitFor(pageClient, `(() => {
+            const el = document.querySelector('.ytkit-dl-popup__dir-path');
+            return el && el.dataset.kind === 'path' ? el.textContent : '';
+        })()`, 15000);
+        const configuredFolder = String(downloaderConfig().DownloadPath || '');
+        note('the popup names the folder the downloader saves into',
+            Boolean(saveTo) && (!configuredFolder || saveTo === configuredFolder), saveTo || 'no folder shown');
 
         if (DOWNLOAD) {
             await evaluate(pageClient, 'document.querySelector(".ytkit-dl-popup .ytkit-dl-popup__go").click(); true');
             const final = await followDownload(pageClient);
             note('the progress card reaches Complete', Boolean(final && /complete/i.test(final.progressState || '')),
                 final ? `${final.progressState}: ${final.progressCopy || final.prompt || ''}` : 'timed out after 4 minutes');
+            if (SCREENSHOT && final) {
+                const box = await evaluate(pageClient, `(() => {
+                    const rect = document.querySelector('.ytkit-dl-progress')?.getBoundingClientRect();
+                    return rect ? { x: rect.x - 12, y: rect.y - 12, width: rect.width + 24, height: rect.height + 24 } : null;
+                })()`);
+                const capture = async (file) => {
+                    const shot = await pageClient.send('Page.captureScreenshot', {
+                        format: 'png',
+                        ...(box ? { clip: { ...box, scale: 1 } } : {}),
+                    });
+                    fs.writeFileSync(file, Buffer.from(shot.data, 'base64'));
+                    info('screenshot', file);
+                };
+                // The throwaway profile gets YouTube's light theme. The card's
+                // own styles key off html[dark], so flipping it shows the
+                // other theme without a second download.
+                const lightFile = path.resolve(SCREENSHOT);
+                const hadDark = await evaluate(pageClient, 'document.documentElement.hasAttribute("dark")');
+                await capture(lightFile);
+                await evaluate(pageClient, `document.documentElement.toggleAttribute("dark", ${!hadDark}); true`);
+                await sleep(300);
+                await capture(lightFile.replace(/(\.png)?$/i, hadDark ? '-light.png' : '-dark.png'));
+                await evaluate(pageClient, `document.documentElement.toggleAttribute("dark", ${hadDark}); true`);
+            }
             const known = new Set(historyBefore.map((entry) => entry.id));
             const fresh = (await downloaderHistory()).filter((entry) => !known.has(entry.id));
             note('the downloader recorded the download', fresh.length >= 1, fresh.map((entry) => `${entry.status} | ${entry.title}`).join(' ;; '));
+            const savedFile = String(fresh.find((entry) => entry.status === 'complete')?.filename || '');
+            note('the finished card shows where the file was saved',
+                Boolean(final && final.savedPath) && final.savedPath === savedFile.replace(/\s+/g, ' ').trim(),
+                (final && final.savedPath) || 'no location shown');
             for (const entry of fresh) {
                 const file = String(entry.filename || '');
                 if (!file) continue;
