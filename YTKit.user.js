@@ -50,19 +50,19 @@
 // @connect      generativelanguage.googleapis.com
 // @connect      apiv1.filmot.com
 // @connect      *
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/YTKit-core.user.js#sha256=3d0b81ffc7809e9ae6fc2bce0d49f30f4802fe17e24ad779f6c82c3b31320807
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/YTKit-features.user.js#sha256=f777f574fd28013f653b798e6232fd2ae7bb7755a44331dfdc99484237cb12db
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/YTKit-app.user.js#sha256=2e4695cd4b85680af5cd50931b7d61bbbe1d2f7b4ae3df55010b605e2876ed21
-// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/ar/messages.json#sha256=a32bf50bca566a5c97bf00b8a998c8429894a2407ed6f3b939aedd08f9a6132d
-// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/de/messages.json#sha256=a4d6215f6fb2862d373e6fb8560677d3e68cf979afd1a4667a1f27dcd74f5ebd
-// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/es/messages.json#sha256=c02c09f8892281b7289e1c26b0840253aef78151b1b2ab2f8def938a087574d9
-// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/fr/messages.json#sha256=7029c4210aa5b7a1fb9f88941e503cd3b6d3c3d242186bf1a64f7cdaed9de5f0
-// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/it/messages.json#sha256=9e71ce3b6fd8a02eb02e7746ed3857005241350b8186d224cdb6412419ad0a65
-// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/ja/messages.json#sha256=9b51c2209656727221ab8a82f2f187a7f1921aac22a81a77031fb6166b7c0542
-// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/ko/messages.json#sha256=979f89f78736866e983ddb956b9f41c231a520548a76a2c0d376758d073a49e3
-// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/pt_BR/messages.json#sha256=b6eb612c16baaf39048181747b5d3270e98e87ce8adc3e7fd9f5b98022d85863
-// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/ru/messages.json#sha256=70e83577b8d503f102cff81f8619626ec13f35f9fc9f76b510fde14fe5e5d976
-// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.112.0/extension/_locales/zh_CN/messages.json#sha256=84ddaef056db44080fc62748844e3c05b61c98b67afa46a9377f5405a33e9e67
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/YTKit-core.user.js#sha256=3d0b81ffc7809e9ae6fc2bce0d49f30f4802fe17e24ad779f6c82c3b31320807
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/YTKit-features.user.js#sha256=f777f574fd28013f653b798e6232fd2ae7bb7755a44331dfdc99484237cb12db
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/YTKit-app.user.js#sha256=2e4695cd4b85680af5cd50931b7d61bbbe1d2f7b4ae3df55010b605e2876ed21
+// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/ar/messages.json#sha256=a32bf50bca566a5c97bf00b8a998c8429894a2407ed6f3b939aedd08f9a6132d
+// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/de/messages.json#sha256=a4d6215f6fb2862d373e6fb8560677d3e68cf979afd1a4667a1f27dcd74f5ebd
+// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/es/messages.json#sha256=c02c09f8892281b7289e1c26b0840253aef78151b1b2ab2f8def938a087574d9
+// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/fr/messages.json#sha256=7029c4210aa5b7a1fb9f88941e503cd3b6d3c3d242186bf1a64f7cdaed9de5f0
+// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/it/messages.json#sha256=9e71ce3b6fd8a02eb02e7746ed3857005241350b8186d224cdb6412419ad0a65
+// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/ja/messages.json#sha256=9b51c2209656727221ab8a82f2f187a7f1921aac22a81a77031fb6166b7c0542
+// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/ko/messages.json#sha256=979f89f78736866e983ddb956b9f41c231a520548a76a2c0d376758d073a49e3
+// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/pt_BR/messages.json#sha256=b6eb612c16baaf39048181747b5d3270e98e87ce8adc3e7fd9f5b98022d85863
+// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/ru/messages.json#sha256=70e83577b8d503f102cff81f8619626ec13f35f9fc9f76b510fde14fe5e5d976
+// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/zh_CN/messages.json#sha256=84ddaef056db44080fc62748844e3c05b61c98b67afa46a9377f5405a33e9e67
 // ==/UserScript==
 
 // Generated by sync-userscript.js. Do not edit: the code that runs is the
