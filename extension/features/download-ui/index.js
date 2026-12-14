@@ -1625,7 +1625,7 @@
                     // copy. Shares the toast's wording.
                     if (this._pairingClosed) {
                         const closed = DOWNLOADER_FAILURE_COPY['extension-pairing-closed'];
-                        desc.textContent = `${closed.message} ${closed.advice}`;
+                        desc.textContent = [closed.message, closed.advice].join(' ');
                         prompt.dataset.state = 'error';
                         return;
                     }
