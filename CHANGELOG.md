@@ -6,6 +6,13 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+- Finished downloads tell you where they went. Astra Downloader saves into its own folder (your Videos folder unless you picked another), so the files never show up in the browser's download list. The progress panel used to say the download had finished and close four seconds later. Now it shows the saved file's full path with a Copy path button and stays open until you close it. Recent Downloads lists the path under each file it saved too.
+
+### Fixed
+- The Save to line in the download options follows the tab you're on. On the Audio tab it showed the video folder, even when audio downloads go to a separate audio folder.
+- Copy URL in the stream links list says the copy failed when the browser won't allow it. Before, nothing happened at all.
+
 ## [4.110.6] (2026-12-10)
 
 ### Fixed

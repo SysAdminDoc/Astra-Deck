@@ -10279,5 +10279,17 @@
   "filmotHostNeeded": {
     "message": "Chave salva, mas as buscas no Filmot só funcionam depois que você permitir o acesso do Astra Deck ao Filmot.",
     "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "dlProgressCopyPath": {
+    "message": "Copiar caminho"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "Copiar onde o download foi salvo"
+  },
+  "dlProgressPathCopied": {
+    "message": "Local copiado"
+  },
+  "dlProgressSavedTo": {
+    "message": "Salvo em"
   }
 }

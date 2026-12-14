@@ -10279,5 +10279,17 @@
   "filmotHostNeeded": {
     "message": "Ключ сохранён, но поиск в Filmot не заработает, пока вы не разрешите Astra Deck доступ к Filmot.",
     "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "dlProgressCopyPath": {
+    "message": "Копировать путь"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "Скопировать место сохранения загрузки"
+  },
+  "dlProgressPathCopied": {
+    "message": "Расположение скопировано"
+  },
+  "dlProgressSavedTo": {
+    "message": "Сохранено в"
   }
 }

@@ -10279,5 +10279,17 @@
   "filmotHostNeeded": {
     "message": "Schlüssel gespeichert, aber Filmot-Abfragen laufen erst, wenn du Astra Deck den Zugriff auf Filmot erlaubst.",
     "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "dlProgressCopyPath": {
+    "message": "Pfad kopieren"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "Speicherort des Downloads kopieren"
+  },
+  "dlProgressPathCopied": {
+    "message": "Speicherort kopiert"
+  },
+  "dlProgressSavedTo": {
+    "message": "Gespeichert unter"
   }
 }

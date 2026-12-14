@@ -10279,5 +10279,17 @@
   "filmotHostNeeded": {
     "message": "キーを保存しましたが、Astra Deck に Filmot へのアクセスを許可するまで Filmot の検索は実行できません。",
     "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "dlProgressCopyPath": {
+    "message": "パスをコピー"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "ダウンロードの保存先をコピー"
+  },
+  "dlProgressPathCopied": {
+    "message": "保存先をコピーしました"
+  },
+  "dlProgressSavedTo": {
+    "message": "保存先"
   }
 }

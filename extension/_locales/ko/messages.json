@@ -10279,5 +10279,17 @@
   "filmotHostNeeded": {
     "message": "키를 저장했지만 Astra Deck의 Filmot 접근을 허용해야 Filmot 조회가 실행됩니다.",
     "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "dlProgressCopyPath": {
+    "message": "경로 복사"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "다운로드가 저장된 위치 복사"
+  },
+  "dlProgressPathCopied": {
+    "message": "위치를 복사했습니다"
+  },
+  "dlProgressSavedTo": {
+    "message": "저장 위치"
   }
 }

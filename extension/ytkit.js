@@ -47552,6 +47552,98 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             box-shadow: 0 0 0 2px rgba(8,11,16,0.92), 0 0 0 4px rgba(239,68,68,0.22);
         }
 
+        /* Where the finished file was saved: the companion's own folder,
+           which nothing in the browser shows. */
+        .ytkit-dl-progress__saved {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 4px 10px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .ytkit-dl-progress__saved[hidden] {
+            display: none;
+        }
+
+        .ytkit-dl-progress__saved-label {
+            grid-column: 1 / -1;
+            color: rgba(255,255,255,0.62);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .ytkit-dl-progress__saved-path {
+            min-width: 0;
+            color: rgba(255,255,255,0.92);
+            font-family: "SF Mono", "Cascadia Mono", ui-monospace, Menlo, Consolas, monospace;
+            font-size: 11px;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .ytkit-dl-progress__copy {
+            appearance: none;
+            -webkit-appearance: none;
+            align-self: start;
+            min-height: 28px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.9);
+            font-family: var(--ytkit-font);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition:
+                border-color 180ms var(--ytkit-ease-out),
+                background-color 180ms var(--ytkit-ease-out),
+                transform 180ms var(--ytkit-ease-out);
+        }
+
+        .ytkit-dl-progress__copy:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.18);
+        }
+
+        .ytkit-dl-progress__copy:active {
+            transform: scale(0.985);
+        }
+
+        .ytkit-dl-progress__copy:focus-visible {
+            box-shadow: 0 0 0 2px rgba(8,11,16,0.92), 0 0 0 4px rgba(34,197,94,0.2);
+        }
+
+        html:not([dark]) .ytkit-dl-progress__saved {
+            border-color: var(--ytkit-premium-border, #d8dde5);
+            background: var(--ytkit-premium-raised, #f6f8fb);
+        }
+
+        html:not([dark]) .ytkit-dl-progress__saved-label {
+            color: var(--ytkit-premium-subtle, #5f6b79);
+        }
+
+        html:not([dark]) .ytkit-dl-progress__saved-path {
+            color: var(--ytkit-premium-text, #1f2937);
+        }
+
+        html:not([dark]) .ytkit-dl-progress__copy {
+            border-color: var(--ytkit-premium-border, #d8dde5);
+            background: var(--ytkit-premium-panel, #ffffff);
+            color: var(--ytkit-premium-text, #1f2937);
+        }
+
         /* ── Download Options Popup ── */
 
         .ytkit-dl-popup {

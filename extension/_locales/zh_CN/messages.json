@@ -10279,5 +10279,17 @@
   "filmotHostNeeded": {
     "message": "密钥已保存，但在你允许 Astra Deck 访问 Filmot 之前，无法进行 Filmot 查询。",
     "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "dlProgressCopyPath": {
+    "message": "复制路径"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "复制下载的保存位置"
+  },
+  "dlProgressPathCopied": {
+    "message": "已复制位置"
+  },
+  "dlProgressSavedTo": {
+    "message": "已保存到"
   }
 }

@@ -10279,5 +10279,17 @@
   "filmotHostNeeded": {
     "message": "Clé enregistrée, mais les recherches Filmot ne fonctionneront pas tant que vous n'aurez pas autorisé Astra Deck à accéder à Filmot.",
     "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "dlProgressCopyPath": {
+    "message": "Copier le chemin"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "Copier l’emplacement du téléchargement"
+  },
+  "dlProgressPathCopied": {
+    "message": "Emplacement copié"
+  },
+  "dlProgressSavedTo": {
+    "message": "Enregistré dans"
   }
 }

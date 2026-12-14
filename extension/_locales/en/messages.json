@@ -10401,5 +10401,17 @@
   "filmotHostNeeded": {
     "message": "Key saved, but Filmot lookups can't run until you allow Astra Deck to reach Filmot.",
     "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "dlProgressCopyPath": {
+    "message": "Copy path"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "Copy where the download was saved"
+  },
+  "dlProgressPathCopied": {
+    "message": "Location copied"
+  },
+  "dlProgressSavedTo": {
+    "message": "Saved to"
   }
 }

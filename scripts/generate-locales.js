@@ -10994,6 +10994,29 @@ for (const [locale, messages] of Object.entries(LOOK_DEFAULTS_TRANSLATIONS)) {
   LOOK_DEFAULTS_ENGLISH.forEach((english, index) => { T[locale][english] = messages[index]; });
 }
 
+// Download progress panel: where a finished download was saved.
+const DOWNLOAD_SAVED_LOCATION_ENGLISH = [
+  'Saved to',
+  'Copy path',
+  'Copy where the download was saved',
+  'Location copied'
+];
+const DOWNLOAD_SAVED_LOCATION_TRANSLATIONS = {
+  ar: ['تم الحفظ في', 'نسخ المسار', 'نسخ مكان حفظ التنزيل', 'تم نسخ الموقع'],
+  de: ['Gespeichert unter', 'Pfad kopieren', 'Speicherort des Downloads kopieren', 'Speicherort kopiert'],
+  es: ['Guardado en', 'Copiar ruta', 'Copiar dónde se guardó la descarga', 'Ubicación copiada'],
+  fr: ['Enregistré dans', 'Copier le chemin', 'Copier l’emplacement du téléchargement', 'Emplacement copié'],
+  it: ['Salvato in', 'Copia percorso', 'Copia il percorso in cui è stato salvato il download', 'Percorso copiato'],
+  ja: ['保存先', 'パスをコピー', 'ダウンロードの保存先をコピー', '保存先をコピーしました'],
+  ko: ['저장 위치', '경로 복사', '다운로드가 저장된 위치 복사', '위치를 복사했습니다'],
+  pt_BR: ['Salvo em', 'Copiar caminho', 'Copiar onde o download foi salvo', 'Local copiado'],
+  ru: ['Сохранено в', 'Копировать путь', 'Скопировать место сохранения загрузки', 'Расположение скопировано'],
+  zh_CN: ['已保存到', '复制路径', '复制下载的保存位置', '已复制位置']
+};
+for (const [locale, messages] of Object.entries(DOWNLOAD_SAVED_LOCATION_TRANSLATIONS)) {
+  DOWNLOAD_SAVED_LOCATION_ENGLISH.forEach((english, index) => { T[locale][english] = messages[index]; });
+}
+
 
 
 

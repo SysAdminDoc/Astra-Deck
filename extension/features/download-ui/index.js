@@ -1914,6 +1914,42 @@
             meta.appendChild(spd);
             meta.appendChild(eta);
 
+            // Where the file landed. The companion writes into its own folder
+            // (Videos by default, a picked or per-site folder otherwise), so
+            // the browser's download list never shows it and the panel used to
+            // close four seconds after "finished" with no location anywhere.
+            const saved = document.createElement('div');
+            saved.className = 'ytkit-dl-progress__saved';
+            saved.hidden = true;
+            const savedLabel = document.createElement('span');
+            savedLabel.className = 'ytkit-dl-progress__saved-label';
+            savedLabel.textContent = t('dlProgressSavedTo', 'Saved to');
+            const savedPath = document.createElement('span');
+            savedPath.className = 'ytkit-dl-progress__saved-path';
+            const copyPathBtn = document.createElement('button');
+            copyPathBtn.type = 'button';
+            copyPathBtn.className = 'ytkit-dl-progress__copy';
+            copyPathBtn.textContent = t('dlProgressCopyPath', 'Copy path');
+            copyPathBtn.setAttribute('aria-label', t('dlProgressCopyPathAria', 'Copy where the download was saved'));
+            copyPathBtn.addEventListener('click', async () => {
+                const location = savedPath.textContent;
+                if (!location) return;
+                try {
+                    await navigator.clipboard.writeText(location);
+                    showToast(t('dlProgressPathCopied', 'Location copied'), '#22c55e', { duration: 2 });
+                } catch (_) {
+                    showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444');
+                }
+            });
+            saved.appendChild(savedLabel);
+            saved.appendChild(savedPath);
+            saved.appendChild(copyPathBtn);
+            const showSavedLocation = (location) => {
+                savedPath.textContent = location;
+                savedPath.title = location;
+                saved.hidden = false;
+            };
+
             // A single status line, off-screen, is the only thing that speaks.
             // The visible percent and ETA keep updating every poll without
             // being announced, which is what a sighted user gets too: a number
@@ -1970,8 +2006,15 @@
             panel.appendChild(statusRow);
             panel.appendChild(bar);
             panel.appendChild(meta);
+            panel.appendChild(saved);
             panel.appendChild(actions);
             panel.appendChild(progressAnnouncer);
+            // A finished panel now stays until it is closed. Every panel sits
+            // in the same corner, so a new download clears the finished ones
+            // rather than stacking over them.
+            for (const finished of document.body.querySelectorAll?.('.ytkit-dl-progress') || []) {
+                if (finished.dataset?.state === 'success') finished.remove();
+            }
             document.body.appendChild(panel);
             MediaDLManager._raiseOverlay(panel);
 
@@ -2059,6 +2102,15 @@
                         spd.textContent = '';
                         eta.textContent = t('dlProgressReady', 'Ready');
                         setProgressState('success', t('dlProgressStateComplete', 'Complete'), t('dlProgressCompleteCopy', 'Astra Downloader finished successfully.'));
+                        // The companion reports the file it wrote, full path.
+                        // One that does not still has a configured folder.
+                        const savedFile = typeof data.filename === 'string' ? data.filename.trim() : '';
+                        const location = savedFile
+                            || configuredSaveFolder(await _fetchServerConfig(token), audioOnly);
+                        if (location && panel.isConnected) {
+                            showSavedLocation(location);
+                            return;
+                        }
                         setTimeout(() => panel.remove(), 4000);
                         return;
                     }
@@ -2707,6 +2759,15 @@
             } catch (_) { return null; }
         }
 
+        // The folder the companion saves into when nothing more specific is
+        // picked: the audio folder for audio when one is set, otherwise the
+        // download folder. This is the companion's own rule.
+        function configuredSaveFolder(cfg, audioOnly) {
+            const videoFolder = cfg?.downloadPath || cfg?.DownloadPath || '';
+            const audioFolder = cfg?.audioDownloadPath || cfg?.AudioDownloadPath || '';
+            return audioOnly && audioFolder ? audioFolder : videoFolder;
+        }
+
         function showDownloadPopup(anchorEl) {
             _closeDlPopup();
 
@@ -2786,6 +2847,7 @@
                 qualityRow.hidden = selectedMode === 'audio';
                 videoFormatRow.hidden = selectedMode !== 'video';
                 audioFormatRow.hidden = selectedMode !== 'audio';
+                syncSaveToForMode();
                 syncDownloadCta();
             };
             vidTab.addEventListener('click', () => { selectedMode = 'video'; updateTabs(); });
@@ -3032,7 +3094,9 @@
                 dirDisplay.dataset.kind = isPath ? 'path' : 'status';
             };
             setDirText(t('dlPopupLoading', 'Loading…'), false);
-            let serverDefaultPath = '';
+            // Audio can have its own folder, so the row follows the tab.
+            let serverConfig = null;
+            const serverDefaultPath = () => configuredSaveFolder(serverConfig, selectedMode === 'audio');
             const dirToggle = document.createElement('button');
             dirToggle.type = 'button';
             dirToggle.className = 'ytkit-dl-popup__dir-btn';
@@ -3052,7 +3116,7 @@
             };
             dirToggle.addEventListener('click', async () => {
                 if (customDir) {
-                    setDirState(serverDefaultPath, false);
+                    setDirState(serverDefaultPath(), false);
                     return;
                 }
                 const prevLabel = dirToggle.textContent;
@@ -3071,7 +3135,7 @@
                             'X-Auth-Token': mdl.token,
                             'Content-Type': 'application/json'
                         },
-                        data: JSON.stringify({ initial: customDir || serverDefaultPath || '' }),
+                        data: JSON.stringify({ initial: customDir || serverDefaultPath() || '' }),
                         timeout: 130000
                     });
                     if (data?.path) {
@@ -3089,6 +3153,9 @@
                     if (dirToggle.textContent === t('dlPopupPicking', 'Picking…')) dirToggle.textContent = prevLabel;
                 }
             });
+            const syncSaveToForMode = () => {
+                if (serverConfig && !customDir && dirDisplay.isConnected) setDirState(serverDefaultPath(), false);
+            };
             dirWrap.appendChild(dirDisplay);
             dirWrap.appendChild(dirToggle);
             dirRow.appendChild(dirWrap);
@@ -3458,14 +3525,9 @@
                     return;
                 }
                 const cfg = await _fetchServerConfig(mdl.token);
-                const path = cfg?.downloadPath || cfg?.DownloadPath || '';
-                if (path && dirDisplay.isConnected && !customDir) {
-                    serverDefaultPath = path;
-                    setDirText(path, true);
-                    dirDisplay.title = path;
-                } else if (!path && dirDisplay.isConnected) {
-                    setDirText(t('dlPopupDefault', 'Default'), false);
-                }
+                if (!dirDisplay.isConnected) return;
+                serverConfig = cfg || {};
+                if (!customDir) setDirState(serverDefaultPath(), false);
             })();
         }
 
@@ -3807,7 +3869,7 @@
                         btn.disabled = !f.url;
                         if (f.url) {
                             btn.addEventListener('click', () => {
-                                navigator.clipboard?.writeText(f.url).then(
+                                Promise.resolve().then(() => navigator.clipboard.writeText(f.url)).then(
                                     () => typeof showToast === 'function' && showToast(t('dlStreamCopied', 'Stream URL copied'), '#22c55e'),
                                     () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444')
                                 );
@@ -4026,6 +4088,7 @@
                     .ytkit-dl-history-panel ul{margin:0;padding:0;list-style:none;}
                     .ytkit-dl-history-panel li{padding:9px 2px;border-block-end:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.05));font-size:12px;}
                     .ytkit-dl-history-panel .meta{color:var(--yt-spec-text-secondary,rgba(255,255,255,0.62));font-size:11px;font-variant-numeric:tabular-nums;}
+                    .ytkit-dl-history-panel .path{margin-block-start:2px;color:var(--yt-spec-text-secondary,rgba(255,255,255,0.62));font:11px/1.4 ui-monospace,'Cascadia Mono',Consolas,monospace;overflow-wrap:anywhere;user-select:text;}
                     .ytkit-dl-history-panel__empty{padding:24px 4px;color:var(--yt-spec-text-secondary,rgba(255,255,255,0.65));font-style:italic;}
                     .ytkit-dl-history-panel__footer{display:flex;align-items:center;gap:8px;padding-block-start:10px;}
                     .ytkit-dl-history-panel__count{margin-inline-end:auto;color:var(--yt-spec-text-secondary,rgba(255,255,255,.65));font-variant-numeric:tabular-nums;}
@@ -4200,6 +4263,16 @@
                         entry.date
                     ].filter(Boolean).join(' • ');
                     item.append(title, meta);
+                    // The companion records the full path of every file it
+                    // wrote. A failed or skipped row has no file to point at.
+                    const savedFile = typeof entry.filename === 'string' ? entry.filename.trim() : '';
+                    if (savedFile && (!entry.status || entry.status === 'complete')) {
+                        const path = document.createElement('div');
+                        path.className = 'path';
+                        path.textContent = savedFile;
+                        path.title = savedFile;
+                        item.appendChild(path);
+                    }
                     list.appendChild(item);
                 }
                 body.appendChild(list);
