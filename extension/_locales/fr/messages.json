@@ -10291,5 +10291,26 @@
   },
   "dlProgressSavedTo": {
     "message": "Enregistré dans"
+  },
+  "dlOpenFolder": {
+    "message": "Ouvrir le dossier"
+  },
+  "dlOpenFolderAria": {
+    "message": "Afficher le fichier téléchargé dans l’Explorateur de fichiers"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "Impossible d’ouvrir le dossier, le chemin a donc été copié."
+  },
+  "dlOpenFolderFailed": {
+    "message": "Impossible d’ouvrir le dossier."
+  },
+  "dlOpenFolderGone": {
+    "message": "Ce dossier n’existe plus."
+  },
+  "dlOpenFolderMoved": {
+    "message": "Le fichier a été déplacé ou renommé, son dossier a donc été ouvert à la place."
+  },
+  "dlOpenFolderOpened": {
+    "message": "Ouvert dans l’Explorateur de fichiers"
   }
 }

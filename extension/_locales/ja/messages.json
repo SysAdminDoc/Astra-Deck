@@ -10291,5 +10291,26 @@
   },
   "dlProgressSavedTo": {
     "message": "保存先"
+  },
+  "dlOpenFolder": {
+    "message": "フォルダーを開く"
+  },
+  "dlOpenFolderAria": {
+    "message": "ダウンロードしたファイルをエクスプローラーで表示"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "フォルダーを開けなかったため、パスをコピーしました。"
+  },
+  "dlOpenFolderFailed": {
+    "message": "フォルダーを開けませんでした。"
+  },
+  "dlOpenFolderGone": {
+    "message": "そのフォルダーはもう存在しません。"
+  },
+  "dlOpenFolderMoved": {
+    "message": "ファイルが移動または名前変更されたため、代わりにフォルダーを開きました。"
+  },
+  "dlOpenFolderOpened": {
+    "message": "エクスプローラーで開きました"
   }
 }

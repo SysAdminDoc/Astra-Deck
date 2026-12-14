@@ -119,6 +119,7 @@ const UI_STATE = `(() => {
         progressTitle: text('.ytkit-dl-progress__title'),
         progressCopy: text('.ytkit-dl-progress__status-copy'),
         savedPath: text('.ytkit-dl-progress__saved:not([hidden]) .ytkit-dl-progress__saved-path'),
+        pathAction: document.querySelector('.ytkit-dl-progress__saved:not([hidden]) .ytkit-dl-progress__copy')?.dataset.action || null,
         saveTo: text('.ytkit-dl-popup__dir-path'),
         prompt: text('#ytkit-install-prompt-desc'),
     };
@@ -288,6 +289,12 @@ async function run(browserBinary, profileDir) {
             note('the finished card shows where the file was saved',
                 Boolean(final && final.savedPath) && final.savedPath === savedFile.replace(/\s+/g, ' ').trim(),
                 (final && final.savedPath) || 'no location shown');
+            // Never clicked here: a real reveal opens File Explorer on the
+            // desktop. The button only has to match what /health offers.
+            const expectedAction = health.canRevealDownloads === true ? 'open-folder' : 'copy-path';
+            note(`the finished card offers ${expectedAction === 'open-folder' ? 'Open folder' : 'Copy path'}`,
+                Boolean(final) && final.pathAction === expectedAction,
+                (final && final.pathAction) || 'the button has no action (a build before 4.112.0?)');
             for (const entry of fresh) {
                 const file = String(entry.filename || '');
                 if (!file) continue;

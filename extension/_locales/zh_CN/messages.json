@@ -10291,5 +10291,26 @@
   },
   "dlProgressSavedTo": {
     "message": "已保存到"
+  },
+  "dlOpenFolder": {
+    "message": "打开文件夹"
+  },
+  "dlOpenFolderAria": {
+    "message": "在文件资源管理器中显示下载的文件"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "无法打开文件夹，因此已复制路径。"
+  },
+  "dlOpenFolderFailed": {
+    "message": "无法打开文件夹。"
+  },
+  "dlOpenFolderGone": {
+    "message": "该文件夹已不存在。"
+  },
+  "dlOpenFolderMoved": {
+    "message": "文件已被移动或重命名，因此改为打开其所在文件夹。"
+  },
+  "dlOpenFolderOpened": {
+    "message": "已在文件资源管理器中打开"
   }
 }

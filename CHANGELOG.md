@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+- An Open folder button on a finished download, and on each file in Recent Downloads. It opens File Explorer with the file selected, or opens its folder if you've moved the file since. This needs the next Astra Downloader release. With an older one, the button stays Copy path.
+
 ### Security
 - `css-what` moves to 8.1.0, the release that stops re-emitting raw CSS delimiters from a parsed selector. It only reaches the Firefox lint tooling, never the extension, and the lint results are the same as before.
 

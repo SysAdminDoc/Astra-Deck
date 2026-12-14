@@ -11017,6 +11017,33 @@ for (const [locale, messages] of Object.entries(DOWNLOAD_SAVED_LOCATION_TRANSLAT
   DOWNLOAD_SAVED_LOCATION_ENGLISH.forEach((english, index) => { T[locale][english] = messages[index]; });
 }
 
+// Open folder (finished card and History). "File Explorer" uses the name
+// Windows shows in each language.
+const DOWNLOAD_OPEN_FOLDER_ENGLISH = [
+  'Open folder',
+  'Show the downloaded file in File Explorer',
+  'Opened in File Explorer',
+  'The file was moved or renamed, so its folder opened instead.',
+  'That folder no longer exists.',
+  "Couldn't open the folder, so the path was copied.",
+  "Couldn't open the folder."
+];
+const DOWNLOAD_OPEN_FOLDER_TRANSLATIONS = {
+  ar: ['فتح المجلد', 'إظهار الملف الذي تم تنزيله في مستكشف الملفات', 'تم الفتح في مستكشف الملفات', 'تم نقل الملف أو إعادة تسميته، لذا فُتح مجلده بدلاً منه.', 'هذا المجلد لم يعد موجودًا.', 'تعذّر فتح المجلد، لذا تم نسخ المسار.', 'تعذّر فتح المجلد.'],
+  de: ['Ordner öffnen', 'Heruntergeladene Datei im Datei-Explorer anzeigen', 'Im Datei-Explorer geöffnet', 'Die Datei wurde verschoben oder umbenannt, daher wurde stattdessen ihr Ordner geöffnet.', 'Dieser Ordner existiert nicht mehr.', 'Der Ordner konnte nicht geöffnet werden, daher wurde der Pfad kopiert.', 'Der Ordner konnte nicht geöffnet werden.'],
+  es: ['Abrir carpeta', 'Mostrar el archivo descargado en el Explorador de archivos', 'Abierto en el Explorador de archivos', 'El archivo se movió o cambió de nombre, así que se abrió su carpeta.', 'Esa carpeta ya no existe.', 'No se pudo abrir la carpeta, así que se copió la ruta.', 'No se pudo abrir la carpeta.'],
+  fr: ['Ouvrir le dossier', 'Afficher le fichier téléchargé dans l’Explorateur de fichiers', 'Ouvert dans l’Explorateur de fichiers', 'Le fichier a été déplacé ou renommé, son dossier a donc été ouvert à la place.', 'Ce dossier n’existe plus.', 'Impossible d’ouvrir le dossier, le chemin a donc été copié.', 'Impossible d’ouvrir le dossier.'],
+  it: ['Apri cartella', 'Mostra il file scaricato in Esplora file', 'Aperto in Esplora file', 'Il file è stato spostato o rinominato, quindi è stata aperta la sua cartella.', 'Quella cartella non esiste più.', 'Impossibile aprire la cartella, quindi il percorso è stato copiato.', 'Impossibile aprire la cartella.'],
+  ja: ['フォルダーを開く', 'ダウンロードしたファイルをエクスプローラーで表示', 'エクスプローラーで開きました', 'ファイルが移動または名前変更されたため、代わりにフォルダーを開きました。', 'そのフォルダーはもう存在しません。', 'フォルダーを開けなかったため、パスをコピーしました。', 'フォルダーを開けませんでした。'],
+  ko: ['폴더 열기', '다운로드한 파일을 파일 탐색기에서 표시', '파일 탐색기에서 열었습니다', '파일이 이동되었거나 이름이 바뀌어 대신 폴더를 열었습니다.', '해당 폴더가 더 이상 없습니다.', '폴더를 열 수 없어 경로를 복사했습니다.', '폴더를 열 수 없습니다.'],
+  pt_BR: ['Abrir pasta', 'Mostrar o arquivo baixado no Explorador de Arquivos', 'Aberto no Explorador de Arquivos', 'O arquivo foi movido ou renomeado, então a pasta dele foi aberta.', 'Essa pasta não existe mais.', 'Não foi possível abrir a pasta, então o caminho foi copiado.', 'Não foi possível abrir a pasta.'],
+  ru: ['Открыть папку', 'Показать загруженный файл в Проводнике', 'Открыто в Проводнике', 'Файл был перемещён или переименован, поэтому открыта его папка.', 'Этой папки больше нет.', 'Не удалось открыть папку, поэтому путь скопирован.', 'Не удалось открыть папку.'],
+  zh_CN: ['打开文件夹', '在文件资源管理器中显示下载的文件', '已在文件资源管理器中打开', '文件已被移动或重命名，因此改为打开其所在文件夹。', '该文件夹已不存在。', '无法打开文件夹，因此已复制路径。', '无法打开文件夹。']
+};
+for (const [locale, messages] of Object.entries(DOWNLOAD_OPEN_FOLDER_TRANSLATIONS)) {
+  DOWNLOAD_OPEN_FOLDER_ENGLISH.forEach((english, index) => { T[locale][english] = messages[index]; });
+}
+
 
 
 

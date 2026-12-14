@@ -10291,5 +10291,26 @@
   },
   "dlProgressSavedTo": {
     "message": "Сохранено в"
+  },
+  "dlOpenFolder": {
+    "message": "Открыть папку"
+  },
+  "dlOpenFolderAria": {
+    "message": "Показать загруженный файл в Проводнике"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "Не удалось открыть папку, поэтому путь скопирован."
+  },
+  "dlOpenFolderFailed": {
+    "message": "Не удалось открыть папку."
+  },
+  "dlOpenFolderGone": {
+    "message": "Этой папки больше нет."
+  },
+  "dlOpenFolderMoved": {
+    "message": "Файл был перемещён или переименован, поэтому открыта его папка."
+  },
+  "dlOpenFolderOpened": {
+    "message": "Открыто в Проводнике"
   }
 }

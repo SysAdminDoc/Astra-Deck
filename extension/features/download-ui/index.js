@@ -1004,6 +1004,10 @@
             _pairingClosed: false,
             _lastCheck: 0,
             _serverVersion: null,
+            // Astra Downloader 2.19 and newer answer POST /reveal/<id> by
+            // opening File Explorer on a finished download. Older copies
+            // don't have the route, so the UI offers Copy path instead.
+            _canReveal: false,
             _autoStartAttempted: false,
             _checkPromise: null,
             _CHECK_INTERVAL: 30000, // Re-check every 30s
@@ -1340,6 +1344,7 @@
                         // win the race on the next restart. Fresh every check.
                         this._foreignServer = foreignServer;
                         this._serverVersion = data.version || null;
+                        this._canReveal = data.canRevealDownloads === true;
                         this._lastCheck = now;
                         DebugManager.log('MediaDL', `Server running on port ${port} (v${this._serverVersion || '?'}, auth=${this._tokenSource}, ${data.downloads || 0} active)`);
                         return {
@@ -1363,6 +1368,7 @@
                     this._nativeChannelRequired = true;
                     this._foreignServer = foreignServer;
                     this._serverVersion = nativeRequiredStatus.version || null;
+                    this._canReveal = false;
                     this._lastCheck = now;
                     return { ...nativeRequiredStatus, foreignServer };
                 }
@@ -1373,7 +1379,39 @@
                 this._nativeTokenError = nativeToken.error;
                 this._nativeChannelRequired = false;
                 this._foreignServer = foreignServer;
+                this._canReveal = false;
                 return { ok: false, foreignServer };
+            },
+
+            // Asks the companion to open File Explorer on a finished
+            // download. Only the id travels: the companion looks the file up
+            // in its own queue and history, so a page can't point it at
+            // anything else. Never retried, since each call opens a window.
+            async revealDownload(id, token) {
+                const downloadId = String(id || '').trim();
+                if (!downloadId || !token) return { ok: false, status: 0, code: '' };
+                try {
+                    const { data } = await extensionFetchJson({
+                        method: 'POST',
+                        url: this.baseUrl() + '/reveal/' + encodeURIComponent(downloadId),
+                        headers: this._headers({ 'Content-Type': 'application/json', 'X-Auth-Token': token }),
+                        data: '{}',
+                        timeout: this._companionTimeout(5000),
+                        retry: false
+                    });
+                    return {
+                        ok: data?.ok === true,
+                        status: 200,
+                        code: '',
+                        fileMissing: data?.fileMissing === true
+                    };
+                } catch (error) {
+                    return {
+                        ok: false,
+                        status: Number(error?.response?.status) || 0,
+                        code: typeof error?.data?.code === 'string' ? error.data.code : ''
+                    };
+                }
             },
 
             // v4.47.0 NF18: on-demand yt-dlp self-update via the
@@ -1926,14 +1964,35 @@
             savedLabel.textContent = t('dlProgressSavedTo', 'Saved to');
             const savedPath = document.createElement('span');
             savedPath.className = 'ytkit-dl-progress__saved-path';
-            const copyPathBtn = document.createElement('button');
-            copyPathBtn.type = 'button';
-            copyPathBtn.className = 'ytkit-dl-progress__copy';
-            copyPathBtn.textContent = t('dlProgressCopyPath', 'Copy path');
-            copyPathBtn.setAttribute('aria-label', t('dlProgressCopyPathAria', 'Copy where the download was saved'));
-            copyPathBtn.addEventListener('click', async () => {
+            // Open folder when the companion can open Explorer on this file,
+            // Copy path on older companions or when only the folder is known.
+            const pathActionBtn = document.createElement('button');
+            pathActionBtn.type = 'button';
+            pathActionBtn.className = 'ytkit-dl-progress__copy';
+            let opensFolder = false;
+            const setPathAction = (canOpen) => {
+                opensFolder = canOpen;
+                pathActionBtn.dataset.action = canOpen ? 'open-folder' : 'copy-path';
+                pathActionBtn.textContent = canOpen
+                    ? t('dlOpenFolder', 'Open folder')
+                    : t('dlProgressCopyPath', 'Copy path');
+                pathActionBtn.setAttribute('aria-label', canOpen
+                    ? t('dlOpenFolderAria', 'Show the downloaded file in File Explorer')
+                    : t('dlProgressCopyPathAria', 'Copy where the download was saved'));
+            };
+            setPathAction(false);
+            pathActionBtn.addEventListener('click', async () => {
                 const location = savedPath.textContent;
                 if (!location) return;
+                if (opensFolder) {
+                    pathActionBtn.disabled = true;
+                    try {
+                        await openSavedFolder(id, location, token);
+                    } finally {
+                        pathActionBtn.disabled = false;
+                    }
+                    return;
+                }
                 try {
                     await navigator.clipboard.writeText(location);
                     showToast(t('dlProgressPathCopied', 'Location copied'), '#22c55e', { duration: 2 });
@@ -1943,10 +2002,11 @@
             });
             saved.appendChild(savedLabel);
             saved.appendChild(savedPath);
-            saved.appendChild(copyPathBtn);
-            const showSavedLocation = (location) => {
+            saved.appendChild(pathActionBtn);
+            const showSavedLocation = (location, { canOpen = false } = {}) => {
                 savedPath.textContent = location;
                 savedPath.title = location;
+                setPathAction(canOpen);
                 saved.hidden = false;
             };
 
@@ -2108,7 +2168,10 @@
                         const location = savedFile
                             || configuredSaveFolder(await _fetchServerConfig(token), audioOnly);
                         if (location && panel.isConnected) {
-                            showSavedLocation(location);
+                            // A folder from /config has no file to select.
+                            showSavedLocation(location, {
+                                canOpen: Boolean(savedFile) && MediaDLManager._canReveal === true
+                            });
                             return;
                         }
                         setTimeout(() => panel.remove(), 4000);
@@ -2766,6 +2829,39 @@
             const videoFolder = cfg?.downloadPath || cfg?.DownloadPath || '';
             const audioFolder = cfg?.audioDownloadPath || cfg?.AudioDownloadPath || '';
             return audioOnly && audioFolder ? audioFolder : videoFolder;
+        }
+
+        // Open folder, for the finished card and History. Explorer can open
+        // behind the browser when another window has focus, so a toast says
+        // it happened. When the companion can't open it, the path goes to the
+        // clipboard so the user still has a way to find the file.
+        async function openSavedFolder(id, location, token = null) {
+            let authToken = token;
+            if (!authToken) {
+                const status = await MediaDLManager.check();
+                authToken = status?.ok ? status.token : null;
+            }
+            const result = await MediaDLManager.revealDownload(id, authToken);
+            if (result.ok) {
+                if (result.fileMissing) {
+                    showToast(t('dlOpenFolderMoved', 'The file was moved or renamed, so its folder opened instead.'), '#f59e0b', { duration: 4 });
+                } else {
+                    showToast(t('dlOpenFolderOpened', 'Opened in File Explorer'), '#22c55e', { duration: 2 });
+                }
+                return true;
+            }
+            if (result.code === 'file-missing') {
+                showToast(t('dlOpenFolderGone', 'That folder no longer exists.'), '#ef4444');
+                return false;
+            }
+            try {
+                if (!location) throw new Error('no path');
+                await navigator.clipboard.writeText(location);
+                showToast(t('dlOpenFolderCopiedInstead', "Couldn't open the folder, so the path was copied."), '#f59e0b', { duration: 4 });
+            } catch (_) {
+                showToast(t('dlOpenFolderFailed', "Couldn't open the folder."), '#ef4444');
+            }
+            return false;
         }
 
         function showDownloadPopup(anchorEl) {
@@ -4089,6 +4185,7 @@
                     .ytkit-dl-history-panel li{padding:9px 2px;border-block-end:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.05));font-size:12px;}
                     .ytkit-dl-history-panel .meta{color:var(--yt-spec-text-secondary,rgba(255,255,255,0.62));font-size:11px;font-variant-numeric:tabular-nums;}
                     .ytkit-dl-history-panel .path{margin-block-start:2px;color:var(--yt-spec-text-secondary,rgba(255,255,255,0.62));font:11px/1.4 ui-monospace,'Cascadia Mono',Consolas,monospace;overflow-wrap:anywhere;user-select:text;}
+                    .ytkit-dl-history-panel li .open{margin-block-start:6px;min-height:28px;padding:4px 10px;}
                     .ytkit-dl-history-panel__empty{padding:24px 4px;color:var(--yt-spec-text-secondary,rgba(255,255,255,0.65));font-style:italic;}
                     .ytkit-dl-history-panel__footer{display:flex;align-items:center;gap:8px;padding-block-start:10px;}
                     .ytkit-dl-history-panel__count{margin-inline-end:auto;color:var(--yt-spec-text-secondary,rgba(255,255,255,.65));font-variant-numeric:tabular-nums;}
@@ -4272,6 +4369,23 @@
                         path.textContent = savedFile;
                         path.title = savedFile;
                         item.appendChild(path);
+                        if (MediaDLManager._canReveal === true && entry.id) {
+                            const open = document.createElement('button');
+                            open.type = 'button';
+                            open.className = 'ytkit-dl-history-panel__action open';
+                            open.dataset.action = 'open-folder';
+                            open.textContent = t('dlOpenFolder', 'Open folder');
+                            open.setAttribute('aria-label', t('dlOpenFolderAria', 'Show the downloaded file in File Explorer'));
+                            open.addEventListener('click', async () => {
+                                open.disabled = true;
+                                try {
+                                    await openSavedFolder(entry.id, savedFile);
+                                } finally {
+                                    open.disabled = false;
+                                }
+                            });
+                            item.appendChild(open);
+                        }
                     }
                     list.appendChild(item);
                 }

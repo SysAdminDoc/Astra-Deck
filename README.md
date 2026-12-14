@@ -165,7 +165,7 @@ security model, is documented in
 [its README](https://github.com/SysAdminDoc/AstraDownloader#readme). It
 downloads from any site yt-dlp supports, not only YouTube.
 
-Downloads don't show up in your browser's download list. Astra Downloader saves them to its own folder, your Videos folder unless you change it in its settings. Audio can go to a separate folder. The Save to line in the download options shows where the next file will go. When a download finishes, the progress panel shows the file's full path with a **Copy path** button, and **Recent Downloads** lists the path under every file it saved.
+Downloads don't show up in your browser's download list. Astra Downloader saves them to its own folder, your Videos folder unless you change it in its settings. Audio can go to a separate folder. The Save to line in the download options shows where the next file will go. When a download finishes, the progress panel shows the file's full path. **Open folder** opens File Explorer with the file selected, and **Recent Downloads** has the same button under every file it saved. Astra Downloader 2.18.1 and older can't open folders, so with those the button copies the path instead.
 
 Two details matter on this side of the boundary:
 

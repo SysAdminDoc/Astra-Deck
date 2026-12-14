@@ -10291,5 +10291,26 @@
   },
   "dlProgressSavedTo": {
     "message": "Guardado en"
+  },
+  "dlOpenFolder": {
+    "message": "Abrir carpeta"
+  },
+  "dlOpenFolderAria": {
+    "message": "Mostrar el archivo descargado en el Explorador de archivos"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "No se pudo abrir la carpeta, así que se copió la ruta."
+  },
+  "dlOpenFolderFailed": {
+    "message": "No se pudo abrir la carpeta."
+  },
+  "dlOpenFolderGone": {
+    "message": "Esa carpeta ya no existe."
+  },
+  "dlOpenFolderMoved": {
+    "message": "El archivo se movió o cambió de nombre, así que se abrió su carpeta."
+  },
+  "dlOpenFolderOpened": {
+    "message": "Abierto en el Explorador de archivos"
   }
 }

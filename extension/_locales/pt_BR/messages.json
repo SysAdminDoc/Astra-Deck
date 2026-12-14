@@ -10291,5 +10291,26 @@
   },
   "dlProgressSavedTo": {
     "message": "Salvo em"
+  },
+  "dlOpenFolder": {
+    "message": "Abrir pasta"
+  },
+  "dlOpenFolderAria": {
+    "message": "Mostrar o arquivo baixado no Explorador de Arquivos"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "Não foi possível abrir a pasta, então o caminho foi copiado."
+  },
+  "dlOpenFolderFailed": {
+    "message": "Não foi possível abrir a pasta."
+  },
+  "dlOpenFolderGone": {
+    "message": "Essa pasta não existe mais."
+  },
+  "dlOpenFolderMoved": {
+    "message": "O arquivo foi movido ou renomeado, então a pasta dele foi aberta."
+  },
+  "dlOpenFolderOpened": {
+    "message": "Aberto no Explorador de Arquivos"
   }
 }

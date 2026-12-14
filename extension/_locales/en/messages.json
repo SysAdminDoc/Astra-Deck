@@ -10413,5 +10413,26 @@
   },
   "dlProgressSavedTo": {
     "message": "Saved to"
+  },
+  "dlOpenFolder": {
+    "message": "Open folder"
+  },
+  "dlOpenFolderAria": {
+    "message": "Show the downloaded file in File Explorer"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "Couldn't open the folder, so the path was copied."
+  },
+  "dlOpenFolderFailed": {
+    "message": "Couldn't open the folder."
+  },
+  "dlOpenFolderGone": {
+    "message": "That folder no longer exists."
+  },
+  "dlOpenFolderMoved": {
+    "message": "The file was moved or renamed, so its folder opened instead."
+  },
+  "dlOpenFolderOpened": {
+    "message": "Opened in File Explorer"
   }
 }

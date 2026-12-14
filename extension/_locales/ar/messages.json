@@ -10291,5 +10291,26 @@
   },
   "dlProgressSavedTo": {
     "message": "تم الحفظ في"
+  },
+  "dlOpenFolder": {
+    "message": "فتح المجلد"
+  },
+  "dlOpenFolderAria": {
+    "message": "إظهار الملف الذي تم تنزيله في مستكشف الملفات"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "تعذّر فتح المجلد، لذا تم نسخ المسار."
+  },
+  "dlOpenFolderFailed": {
+    "message": "تعذّر فتح المجلد."
+  },
+  "dlOpenFolderGone": {
+    "message": "هذا المجلد لم يعد موجودًا."
+  },
+  "dlOpenFolderMoved": {
+    "message": "تم نقل الملف أو إعادة تسميته، لذا فُتح مجلده بدلاً منه."
+  },
+  "dlOpenFolderOpened": {
+    "message": "تم الفتح في مستكشف الملفات"
   }
 }

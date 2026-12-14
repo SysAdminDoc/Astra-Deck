@@ -10291,5 +10291,26 @@
   },
   "dlProgressSavedTo": {
     "message": "Salvato in"
+  },
+  "dlOpenFolder": {
+    "message": "Apri cartella"
+  },
+  "dlOpenFolderAria": {
+    "message": "Mostra il file scaricato in Esplora file"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "Impossibile aprire la cartella, quindi il percorso è stato copiato."
+  },
+  "dlOpenFolderFailed": {
+    "message": "Impossibile aprire la cartella."
+  },
+  "dlOpenFolderGone": {
+    "message": "Quella cartella non esiste più."
+  },
+  "dlOpenFolderMoved": {
+    "message": "Il file è stato spostato o rinominato, quindi è stata aperta la sua cartella."
+  },
+  "dlOpenFolderOpened": {
+    "message": "Aperto in Esplora file"
   }
 }
