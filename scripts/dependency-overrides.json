@@ -20,6 +20,15 @@
       "recheckBecause": "This package's history is a mitigation being bypassed rather than one fix holding, so a pin that looks current is not evidence that it is."
     },
     {
+      "package": "css-what",
+      "range": "^8.1.0",
+      "reason": "web-ext's addons-linter reaches css-what through cheerio and cheerio-select, and cheerio-select 2.1.0 (its newest release) still asks for ^6.1.0, which re-emits raw CSS delimiters from a parsed selector. 8.1.0 is ESM only, and Node 24 loads it through require(), so the CommonJS callers keep working. check:firefox gives the same 0 errors and 5 warnings per profile with the pin as without it.",
+      "answersAdvisory": "GHSA-4x64-245j-54h4",
+      "advisoryUrl": "https://github.com/advisories/GHSA-4x64-245j-54h4",
+      "lastCheckedOn": "2026-12-14",
+      "recheckBecause": "Drop the pin once cheerio-select depends on css-what 8.1.0 or newer, and recheck if the Node floor ever drops below a release that can require() an ES module."
+    },
+    {
       "package": "adm-zip",
       "range": "^0.6.1",
       "reason": "Transitive development dependency; 0.6.1 fixes destination-symlink traversal during archive extraction.",

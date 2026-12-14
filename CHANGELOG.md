@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Security
+- `css-what` moves to 8.1.0, the release that stops re-emitting raw CSS delimiters from a parsed selector. It only reaches the Firefox lint tooling, never the extension, and the lint results are the same as before.
+
 ## [4.111.0] (2026-12-14)
 
 ### Added
