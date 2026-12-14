@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.111.0] (2026-12-14)
+
 ### Added
 - Finished downloads tell you where they went. Astra Downloader saves into its own folder (your Videos folder unless you picked another), so the files never show up in the browser's download list. The progress panel used to say the download had finished and close four seconds later. Now it shows the saved file's full path with a Copy path button and stays open until you close it. Recent Downloads lists the path under each file it saved too.
 

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.110.6
+// @version      4.111.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -1256,7 +1256,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 					}
 					if (this._pairingClosed) {
 						const closed = DOWNLOADER_FAILURE_COPY['extension-pairing-closed'];
-						desc.textContent = `${closed.message} ${closed.advice}`;
+						desc.textContent = [closed.message, closed.advice].join(' ');
 						prompt.dataset.state = 'error';
 						return;
 					}
@@ -1511,6 +1511,37 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			meta.appendChild(pct);
 			meta.appendChild(spd);
 			meta.appendChild(eta);
+			const saved = document.createElement('div');
+			saved.className = 'ytkit-dl-progress__saved';
+			saved.hidden = true;
+			const savedLabel = document.createElement('span');
+			savedLabel.className = 'ytkit-dl-progress__saved-label';
+			savedLabel.textContent = t('dlProgressSavedTo', 'Saved to');
+			const savedPath = document.createElement('span');
+			savedPath.className = 'ytkit-dl-progress__saved-path';
+			const copyPathBtn = document.createElement('button');
+			copyPathBtn.type = 'button';
+			copyPathBtn.className = 'ytkit-dl-progress__copy';
+			copyPathBtn.textContent = t('dlProgressCopyPath', 'Copy path');
+			copyPathBtn.setAttribute('aria-label', t('dlProgressCopyPathAria', 'Copy where the download was saved'));
+			copyPathBtn.addEventListener('click', async () => {
+				const location = savedPath.textContent;
+				if (!location) return;
+				try {
+					await navigator.clipboard.writeText(location);
+					showToast(t('dlProgressPathCopied', 'Location copied'), '#22c55e', { duration: 2 });
+				} catch (_) {
+					showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444');
+				}
+			});
+			saved.appendChild(savedLabel);
+			saved.appendChild(savedPath);
+			saved.appendChild(copyPathBtn);
+			const showSavedLocation = (location) => {
+				savedPath.textContent = location;
+				savedPath.title = location;
+				saved.hidden = false;
+			};
 			const progressAnnouncer = document.createElement('span');
 			progressAnnouncer.className = 'ytkit-dl-progress__announcer';
 			progressAnnouncer.setAttribute('aria-live', 'polite');
@@ -1546,8 +1577,12 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			panel.appendChild(statusRow);
 			panel.appendChild(bar);
 			panel.appendChild(meta);
+			panel.appendChild(saved);
 			panel.appendChild(actions);
 			panel.appendChild(progressAnnouncer);
+			for (const finished of document.body.querySelectorAll?.('.ytkit-dl-progress') || []) {
+				if (finished.dataset?.state === 'success') finished.remove();
+			}
 			document.body.appendChild(panel);
 			MediaDLManager._raiseOverlay(panel);
 			setProgressState(
@@ -1625,6 +1660,13 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 						spd.textContent = '';
 						eta.textContent = t('dlProgressReady', 'Ready');
 						setProgressState('success', t('dlProgressStateComplete', 'Complete'), t('dlProgressCompleteCopy', 'Astra Downloader finished successfully.'));
+						const savedFile = typeof data.filename === 'string' ? data.filename.trim() : '';
+						const location = savedFile
+							|| configuredSaveFolder(await _fetchServerConfig(token), audioOnly);
+						if (location && panel.isConnected) {
+							showSavedLocation(location);
+							return;
+						}
 						setTimeout(() => panel.remove(), 4000);
 						return;
 					}
@@ -2139,6 +2181,11 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				return data;
 			} catch (_) { return null; }
 		}
+		function configuredSaveFolder(cfg, audioOnly) {
+			const videoFolder = cfg?.downloadPath || cfg?.DownloadPath || '';
+			const audioFolder = cfg?.audioDownloadPath || cfg?.AudioDownloadPath || '';
+			return audioOnly && audioFolder ? audioFolder : videoFolder;
+		}
 		function showDownloadPopup(anchorEl) {
 			_closeDlPopup();
 			const s = appState?.settings || {};
@@ -2207,6 +2254,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				qualityRow.hidden = selectedMode === 'audio';
 				videoFormatRow.hidden = selectedMode !== 'video';
 				audioFormatRow.hidden = selectedMode !== 'audio';
+				syncSaveToForMode();
 				syncDownloadCta();
 			};
 			vidTab.addEventListener('click', () => { selectedMode = 'video'; updateTabs(); });
@@ -2427,7 +2475,8 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				dirDisplay.dataset.kind = isPath ? 'path' : 'status';
 			};
 			setDirText(t('dlPopupLoading', 'Loading…'), false);
-			let serverDefaultPath = '';
+			let serverConfig = null;
+			const serverDefaultPath = () => configuredSaveFolder(serverConfig, selectedMode === 'audio');
 			const dirToggle = document.createElement('button');
 			dirToggle.type = 'button';
 			dirToggle.className = 'ytkit-dl-popup__dir-btn';
@@ -2447,7 +2496,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			};
 			dirToggle.addEventListener('click', async () => {
 				if (customDir) {
-					setDirState(serverDefaultPath, false);
+					setDirState(serverDefaultPath(), false);
 					return;
 				}
 				const prevLabel = dirToggle.textContent;
@@ -2466,7 +2515,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 							'X-Auth-Token': mdl.token,
 							'Content-Type': 'application/json'
 						},
-						data: JSON.stringify({ initial: customDir || serverDefaultPath || '' }),
+						data: JSON.stringify({ initial: customDir || serverDefaultPath() || '' }),
 						timeout: 130000
 					});
 					if (data?.path) {
@@ -2484,6 +2533,9 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 					if (dirToggle.textContent === t('dlPopupPicking', 'Picking…')) dirToggle.textContent = prevLabel;
 				}
 			});
+			const syncSaveToForMode = () => {
+				if (serverConfig && !customDir && dirDisplay.isConnected) setDirState(serverDefaultPath(), false);
+			};
 			dirWrap.appendChild(dirDisplay);
 			dirWrap.appendChild(dirToggle);
 			dirRow.appendChild(dirWrap);
@@ -2776,14 +2828,9 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 					return;
 				}
 				const cfg = await _fetchServerConfig(mdl.token);
-				const path = cfg?.downloadPath || cfg?.DownloadPath || '';
-				if (path && dirDisplay.isConnected && !customDir) {
-					serverDefaultPath = path;
-					setDirText(path, true);
-					dirDisplay.title = path;
-				} else if (!path && dirDisplay.isConnected) {
-					setDirText(t('dlPopupDefault', 'Default'), false);
-				}
+				if (!dirDisplay.isConnected) return;
+				serverConfig = cfg || {};
+				if (!customDir) setDirState(serverDefaultPath(), false);
 			})();
 		}
 		const downloadHealthPanel = {
@@ -3071,7 +3118,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 						btn.disabled = !f.url;
 						if (f.url) {
 							btn.addEventListener('click', () => {
-								navigator.clipboard?.writeText(f.url).then(
+								Promise.resolve().then(() => navigator.clipboard.writeText(f.url)).then(
 									() => typeof showToast === 'function' && showToast(t('dlStreamCopied', 'Stream URL copied'), '#22c55e'),
 									() => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444')
 								);
@@ -3262,7 +3309,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			},
 			_ensureStyles() {
 				if (this._styleElement) return;
-				this._styleElement = injectStyle(`.ytkit-dl-history-panel{position:fixed;inset-inline-end:24px;top:80px;z-index:9000;width:min(680px,calc(100vw - 32px));max-height:72vh;display:flex;flex-direction:column;padding:16px;border-radius:12px;background:var(--yt-spec-base-background,#0f0f10);color:var(--yt-spec-text-primary,#e5e7eb);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:13px/1.5 Roboto,Arial,sans-serif;box-shadow:0 18px 48px rgba(0,0,0,.55)}.ytkit-dl-history-panel h4{margin:0 0 10px;font-size:16px;font-weight:700;color:var(--yt-spec-text-primary,#fafafa)}.ytkit-dl-history-panel__filters{display:grid;grid-template-columns:minmax(180px,2fr) repeat(3,minmax(110px,1fr));gap:8px;margin-block-end:8px}.ytkit-dl-history-panel__dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block-end:10px}.ytkit-dl-history-panel input,.ytkit-dl-history-panel select{box-sizing:border-box;min-height:36px;width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);background:var(--yt-spec-menu-background,#18181b);color:var(--yt-spec-text-primary,#f4f4f5);font:inherit;outline:none;color-scheme:dark}.ytkit-dl-history-panel__body{min-height:120px;overflow:auto;border-block:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.08))}.ytkit-dl-history-panel ul{margin:0;padding:0;list-style:none}.ytkit-dl-history-panel li{padding:9px 2px;border-block-end:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.05));font-size:12px}.ytkit-dl-history-panel .meta{color:var(--yt-spec-text-secondary,rgba(255,255,255,0.62));font-size:11px;font-variant-numeric:tabular-nums}.ytkit-dl-history-panel__empty{padding:24px 4px;color:var(--yt-spec-text-secondary,rgba(255,255,255,0.65));font-style:italic}.ytkit-dl-history-panel__footer{display:flex;align-items:center;gap:8px;padding-block-start:10px}.ytkit-dl-history-panel__count{margin-inline-end:auto;color:var(--yt-spec-text-secondary,rgba(255,255,255,.65));font-variant-numeric:tabular-nums}.ytkit-dl-history-panel__action,.ytkit-dl-history-panel__close{min-height:32px;padding:5px 10px;border-radius:8px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#e5e7eb);font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-dl-history-panel__close{position:absolute;top:10px;inset-inline-end:10px}.ytkit-dl-history-panel__action:disabled{opacity:.45;cursor:default}.ytkit-dl-history-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 12px;margin-inline-start:8px;border-radius:8px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#e5e7eb);font:600 12px/1 'YouTube Sans',system-ui;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-dl-history-btn:hover,.ytkit-dl-history-panel__action:not(:disabled):hover,.ytkit-dl-history-panel__close:hover{background:var(--yt-spec-10-percent-layer,rgba(255,255,255,0.1))}.ytkit-dl-history-btn:focus-visible,.ytkit-dl-history-panel button:focus-visible,.ytkit-dl-history-panel input:focus-visible,.ytkit-dl-history-panel select:focus-visible{box-shadow:0 0 0 2px var(--yt-spec-base-background,#080b10),0 0 0 4px rgba(124,58,237,0.5)}@media(max-width:700px){.ytkit-dl-history-panel{inset-inline:16px;width:auto}.ytkit-dl-history-panel__filters{grid-template-columns:1fr 1fr}.ytkit-dl-history-panel__dates{grid-template-columns:1fr}}`, 'dl-history-panel', true);
+				this._styleElement = injectStyle(`.ytkit-dl-history-panel{position:fixed;inset-inline-end:24px;top:80px;z-index:9000;width:min(680px,calc(100vw - 32px));max-height:72vh;display:flex;flex-direction:column;padding:16px;border-radius:12px;background:var(--yt-spec-base-background,#0f0f10);color:var(--yt-spec-text-primary,#e5e7eb);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:13px/1.5 Roboto,Arial,sans-serif;box-shadow:0 18px 48px rgba(0,0,0,.55)}.ytkit-dl-history-panel h4{margin:0 0 10px;font-size:16px;font-weight:700;color:var(--yt-spec-text-primary,#fafafa)}.ytkit-dl-history-panel__filters{display:grid;grid-template-columns:minmax(180px,2fr) repeat(3,minmax(110px,1fr));gap:8px;margin-block-end:8px}.ytkit-dl-history-panel__dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block-end:10px}.ytkit-dl-history-panel input,.ytkit-dl-history-panel select{box-sizing:border-box;min-height:36px;width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);background:var(--yt-spec-menu-background,#18181b);color:var(--yt-spec-text-primary,#f4f4f5);font:inherit;outline:none;color-scheme:dark}.ytkit-dl-history-panel__body{min-height:120px;overflow:auto;border-block:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.08))}.ytkit-dl-history-panel ul{margin:0;padding:0;list-style:none}.ytkit-dl-history-panel li{padding:9px 2px;border-block-end:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.05));font-size:12px}.ytkit-dl-history-panel .meta{color:var(--yt-spec-text-secondary,rgba(255,255,255,0.62));font-size:11px;font-variant-numeric:tabular-nums}.ytkit-dl-history-panel .path{margin-block-start:2px;color:var(--yt-spec-text-secondary,rgba(255,255,255,0.62));font:11px/1.4 ui-monospace,'Cascadia Mono',Consolas,monospace;overflow-wrap:anywhere;user-select:text}.ytkit-dl-history-panel__empty{padding:24px 4px;color:var(--yt-spec-text-secondary,rgba(255,255,255,0.65));font-style:italic}.ytkit-dl-history-panel__footer{display:flex;align-items:center;gap:8px;padding-block-start:10px}.ytkit-dl-history-panel__count{margin-inline-end:auto;color:var(--yt-spec-text-secondary,rgba(255,255,255,.65));font-variant-numeric:tabular-nums}.ytkit-dl-history-panel__action,.ytkit-dl-history-panel__close{min-height:32px;padding:5px 10px;border-radius:8px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#e5e7eb);font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-dl-history-panel__close{position:absolute;top:10px;inset-inline-end:10px}.ytkit-dl-history-panel__action:disabled{opacity:.45;cursor:default}.ytkit-dl-history-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 12px;margin-inline-start:8px;border-radius:8px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#e5e7eb);font:600 12px/1 'YouTube Sans',system-ui;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-dl-history-btn:hover,.ytkit-dl-history-panel__action:not(:disabled):hover,.ytkit-dl-history-panel__close:hover{background:var(--yt-spec-10-percent-layer,rgba(255,255,255,0.1))}.ytkit-dl-history-btn:focus-visible,.ytkit-dl-history-panel button:focus-visible,.ytkit-dl-history-panel input:focus-visible,.ytkit-dl-history-panel select:focus-visible{box-shadow:0 0 0 2px var(--yt-spec-base-background,#080b10),0 0 0 4px rgba(124,58,237,0.5)}@media(max-width:700px){.ytkit-dl-history-panel{inset-inline:16px;width:auto}.ytkit-dl-history-panel__filters{grid-template-columns:1fr 1fr}.ytkit-dl-history-panel__dates{grid-template-columns:1fr}}`, 'dl-history-panel', true);
 			},
 			async _fetchHistory({ offset = this._filters.offset, limit = this._pageSize } = {}) {
 				try {
@@ -3415,6 +3462,14 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 						entry.date
 					].filter(Boolean).join(' • ');
 					item.append(title, meta);
+					const savedFile = typeof entry.filename === 'string' ? entry.filename.trim() : '';
+					if (savedFile && (!entry.status || entry.status === 'complete')) {
+						const path = document.createElement('div');
+						path.className = 'path';
+						path.textContent = savedFile;
+						path.title = savedFile;
+						item.appendChild(path);
+					}
 					list.appendChild(item);
 				}
 				body.appendChild(list);
