@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.112.0] (2026-12-14)
+
 ### Added
 - An Open folder button on a finished download, and on each file in Recent Downloads. It opens File Explorer with the file selected, or opens its folder if you've moved the file since. This needs the next Astra Downloader release. With an older one, the button stays Copy path.
 
