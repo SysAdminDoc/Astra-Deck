@@ -12,6 +12,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Fixed
 - The Save to line in the download options follows the tab you're on. On the Audio tab it showed the video folder, even when audio downloads go to a separate audio folder.
 - Copy URL in the stream links list says the copy failed when the browser won't allow it. Before, nothing happened at all.
+- A finished or failed download no longer leaves an empty box in the row under its progress bar. The speed and time left are cleared when a download stops, and their boxes stayed behind with nothing in them.
 
 ## [4.110.6] (2026-12-10)
 

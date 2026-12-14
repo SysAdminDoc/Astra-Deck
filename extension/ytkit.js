@@ -47513,6 +47513,12 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             font-variant-numeric: tabular-nums;
         }
 
+        /* Speed and ETA are blanked when a download stops; an empty chip
+           read as a broken control. */
+        .ytkit-dl-progress__stat:empty {
+            display: none;
+        }
+
         .ytkit-dl-progress__actions {
             display: flex;
             margin-top: 12px;
