@@ -101,6 +101,33 @@ test('settings controller serializes concurrent mutations without losing either 
     assert.equal(harness.writes.length, 2);
 });
 
+test('a failed transaction does not stall the ones queued behind it', async () => {
+    // The queue chains each transaction onto the last. A storage error has to
+    // come back as an ok:false result, never a rejection, and the transactions
+    // queued behind it still run, or one failed write would freeze settings
+    // until the page reloads.
+    let attempts = 0;
+    const harness = createHarness({ ordinaryToggle: false, boundedNumber: 5 }, {
+        writeSettings: async () => {
+            attempts += 1;
+            if (attempts === 1) throw new Error('quota exceeded');
+        }
+    });
+
+    const [first, second, third] = await Promise.all([
+        harness.controller.mutate('ordinaryToggle', true),
+        harness.controller.mutate('boundedNumber', 8),
+        harness.controller.mutateMany({ ordinaryToggle: true })
+    ]);
+    assert.equal(first.ok, false, 'the first write fails');
+    assert.equal(first.previous, false, 'and hands back the value to roll the UI back to');
+    assert.equal(second.ok, true, 'the next transaction still runs');
+    assert.equal(third.ok, true);
+    assert.equal(harness.settings.boundedNumber, 8);
+    assert.equal(harness.settings.ordinaryToggle, true, 'a later retry of the failed key lands');
+    assert.equal(attempts, 3);
+});
+
 test('patch mutations merge against the latest serialized state', async () => {
     const harness = createHarness({ ordinaryToggle: false, boundedNumber: 5 });
 

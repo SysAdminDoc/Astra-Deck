@@ -54,11 +54,6 @@ const backgroundSource = fs.readFileSync(
     'utf8'
 );
 
-const settingsControllerSource = fs.readFileSync(
-    path.join(__dirname, '..', 'extension', 'core', 'settings-controller.js'),
-    'utf8'
-);
-
 const settingsPanelSource = fs.readFileSync(
     path.join(__dirname, '..', 'extension', 'features', 'settings-panel', 'index.js'),
     'utf8'
@@ -577,8 +572,9 @@ test('all settings surfaces serialize mutations through the background controlle
     const fnBody = popupSource.slice(fnStart, fnStart + 1400);
     assert.match(fnBody, /getSettingsMutationController\(\)\.mutate\(key, value\)/,
         'popup writes must call the shared mutation contract');
-    assert.match(settingsControllerSource, /const task = chain\.catch\(\(\) => undefined\)\.then\(operation\)/,
-        'the shared controller must serialize each read-validate-write transaction');
+    // The controller's own queue (serial transactions, a failure that doesn't
+    // stall the next, the rollback result) is tested by running it in
+    // tests/settings-controller.test.js. This test keeps the cross-file wiring.
     assert.match(backgroundSource, /YTKIT_MUTATE_SETTING[\s\S]*_settingsMutationController\.mutate/,
         'the service worker must own the authoritative mutation queue');
     assert.match(ytkitSource, /controller\.mutateMany\(changes\)/,
@@ -591,8 +587,6 @@ test('all settings surfaces serialize mutations through the background controlle
     );
     assert.doesNotMatch(liveMutationHandler, /settingsManager\.save/,
         'a background-persisted live setting must not be written back by each receiving tab');
-    assert.match(settingsControllerSource, /previous:[\s\S]*value:[\s\S]*settings:/,
-        'the stable mutation result must carry persisted, previous, and rollback state');
 });
 
 test('popup.js requests declared optional hosts before enabling optional features', () => {
