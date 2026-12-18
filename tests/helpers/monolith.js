@@ -391,6 +391,15 @@ function loadFeatureFromSource(source, id, extraGlobals = {}) {
             sandbox
         );
     }
+    // The feed-card menu helper several features share. Evaluated here, in
+    // the feature's own sandbox, so it reads the same fake document and
+    // timers the test hands the feature.
+    if (!sandbox.CardMenus) {
+        vm.runInNewContext(
+            '(() => {' + declarationSourceFrom(source, 'CardMenus') + '\nglobalThis.CardMenus = CardMenus;})()',
+            sandbox
+        );
+    }
     const feature = vm.runInNewContext(`(${featureSourceFrom(source, id)})`, sandbox);
     feature._testHideAttributionCalls = sandbox.hideAttributionCalls;
     return feature;

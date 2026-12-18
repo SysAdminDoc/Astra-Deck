@@ -6,10 +6,10 @@
       "digest": "9897409d22353e07cbf260bb49e396f2171b88dc102056d14d2801e686bb9e8e"
     },
     "extension/ytkit.js": {
-      "count": 706,
-      "digest": "f1c991840a2c9b2baf4ca1a0b04fbe96445b1a3f22631829f8a0f38088f06a7e",
-      "strictCount": 123,
-      "strictDigest": "a9a3fe75bde90c7ae5390e3a94fa685a973310e5d9712b85ebe52267d389d6a6"
+      "count": 704,
+      "digest": "8248c0dc6e5e0e9fc951fd852a6112b35ff5ab18cef0cff8853cd63fe6257522",
+      "strictCount": 121,
+      "strictDigest": "4de1b457c5d90386067a7cea61a7959f7fd5bbfb5f3d59c37b1f33a12d71e5b0"
     }
   }
 }

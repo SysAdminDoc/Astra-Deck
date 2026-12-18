@@ -9143,6 +9143,9 @@
   "watchLaterNotInMenu": {
     "message": "« À regarder plus tard » est introuvable dans ce menu. Utilisez l’action Enregistrer native de cette carte."
   },
+  "notInterestedNotInMenu": {
+    "message": "YouTube ne propose pas « Pas intéressé » sur cette carte."
+  },
   "watchLaterNothingToRemove": {
     "message": "Rien à supprimer"
   },

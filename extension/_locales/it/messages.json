@@ -9143,6 +9143,9 @@
   "watchLaterNotInMenu": {
     "message": "«Guarda più tardi» non è stato trovato in questo menu. Usa l’azione Salva nativa di questa scheda."
   },
+  "notInterestedNotInMenu": {
+    "message": "YouTube non offre «Non mi interessa» per questa scheda."
+  },
   "watchLaterNothingToRemove": {
     "message": "Niente da rimuovere"
   },

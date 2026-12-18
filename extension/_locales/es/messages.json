@@ -9143,6 +9143,9 @@
   "watchLaterNotInMenu": {
     "message": "No se encontró «Ver más tarde» en este menú. Prueba la acción Guardar nativa de esta tarjeta."
   },
+  "notInterestedNotInMenu": {
+    "message": "YouTube no ofrece «No me interesa» en esta tarjeta."
+  },
   "watchLaterNothingToRemove": {
     "message": "Nada que quitar"
   },

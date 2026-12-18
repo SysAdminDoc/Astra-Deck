@@ -9143,6 +9143,9 @@
   "watchLaterNotInMenu": {
     "message": "Не удалось найти «Смотреть позже» в этом меню. Воспользуйтесь штатным действием «Сохранить» на этой карточке."
   },
+  "notInterestedNotInMenu": {
+    "message": "YouTube не предлагает «Не интересно» для этой карточки."
+  },
   "watchLaterNothingToRemove": {
     "message": "Нечего удалять"
   },

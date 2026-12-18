@@ -9143,6 +9143,9 @@
   "watchLaterNotInMenu": {
     "message": "„Später ansehen“ wurde in diesem Menü nicht gefunden. Nutze die native Speichern-Aktion auf dieser Karte."
   },
+  "notInterestedNotInMenu": {
+    "message": "YouTube bietet für diese Karte kein „Kein Interesse“ an."
+  },
   "watchLaterNothingToRemove": {
     "message": "Nichts zu entfernen"
   },

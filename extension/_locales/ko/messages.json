@@ -9143,6 +9143,9 @@
   "watchLaterNotInMenu": {
     "message": "이 메뉴에서 ‘나중에 볼 동영상’을 찾지 못했습니다. 이 카드의 기본 저장 기능을 사용하세요."
   },
+  "notInterestedNotInMenu": {
+    "message": "이 카드에서는 YouTube의 ‘관심 없음’을 사용할 수 없습니다."
+  },
   "watchLaterNothingToRemove": {
     "message": "삭제할 항목 없음"
   },

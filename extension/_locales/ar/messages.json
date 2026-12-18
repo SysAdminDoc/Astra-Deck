@@ -9143,6 +9143,9 @@
   "watchLaterNotInMenu": {
     "message": "تعذر العثور على «المشاهدة لاحقًا» في هذه القائمة. جرّب إجراء الحفظ الأصلي في هذه البطاقة."
   },
+  "notInterestedNotInMenu": {
+    "message": "لا يتيح YouTube خيار «غير مهتم» لهذه البطاقة."
+  },
   "watchLaterNothingToRemove": {
     "message": "لا شيء لإزالته"
   },

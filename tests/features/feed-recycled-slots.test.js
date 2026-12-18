@@ -211,17 +211,28 @@ function bulkFeed() {
         ...observer.globals
     });
     const shownVideo = (card) => new URL(card.querySelector('a').href).searchParams.get('v');
+    // YouTube's shared popup, open while a card's menu is showing.
+    const dropdown = page.body.appendChild(new FakeElement('tp-yt-iron-dropdown'));
+    let menuOpen = false;
+    dropdown.getBoundingClientRect = () => (menuOpen ? { width: 230, height: 336 } : { width: 0, height: 0 });
+    page.body.addEventListener('click', () => { menuOpen = false; });
     /** The card's three-dot button. Opening it is the first step of native feedback. */
     const giveMenu = (card) => {
         const button = card.children[0].appendChild(new FakeElement('ytd-menu-renderer'))
             .appendChild(new FakeElement('button'));
-        button.addEventListener('click', () => menuOpenedOn.push(shownVideo(card)));
+        button.addEventListener('click', () => {
+            menuOpenedOn.push(shownVideo(card));
+            menuOpen = true;
+        });
         return card;
     };
     // YouTube's "Not interested" item in the open menu.
-    const item = page.body.appendChild(new FakeElement('ytd-menu-service-item-renderer'));
+    const item = dropdown.appendChild(new FakeElement('ytd-menu-service-item-renderer'));
     item.data = { icon: { iconType: 'NOT_INTERESTED' } };
-    item.addEventListener('click', () => feedbackSent.push(menuOpenedOn.at(-1)));
+    item.addEventListener('click', () => {
+        feedbackSent.push(menuOpenedOn.at(-1));
+        menuOpen = false;
+    });
 
     const first = giveMenu(page.grid.appendChild(slot(A)));
     const second = giveMenu(page.grid.appendChild(slot(B)));

@@ -3900,9 +3900,10 @@ test('bulkCardActions scrub sessions are bounded, paced, logged locally, and und
         'native feedback clicks must be paced');
     // Concurrent-session guard.
     assert.match(block, /if \(this\._scrubRunning\)/, 'a second session must not start mid-run');
-    // Both native actions are supported.
-    assert.match(block, /'not interested'/, 'Not interested must be a native match target');
-    assert.match(block, /don't recommend channel/, "Don't recommend channel must be a native match target");
+    // Both native actions are supported, through the shared card-menu lookup
+    // (tests/features/locale-independent-matchers.test.js drives it).
+    assert.match(block, /CardMenus\.choose\(card, kind === 'dont-recommend' \? 'dontRecommend' : 'notInterested'/,
+        "Not interested and Don't recommend channel must both be native targets");
     // Local-only capped log + export.
     assert.match(block, /_SCRUB_LOG_KEY: 'ytkit-scrub-sessions'/, 'scrub log must have a stable storage key');
     assert.match(block, /while \(log\.length > this\._SCRUB_LOG_MAX\) log\.shift\(\)/,

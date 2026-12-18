@@ -89,6 +89,10 @@ class FakeElement {
         return child;
     }
     append(...children) { children.forEach(child => this.appendChild(child)); }
+    replaceChildren(...children) {
+        this.children.splice(0).forEach(child => { child.parentElement = null; });
+        this.append(...children);
+    }
     insertBefore(child, reference) {
         child.remove();
         child.parentElement = this;

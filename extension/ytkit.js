@@ -4040,6 +4040,147 @@ const STORAGE_KEYS = Object.freeze({
     const PLAYLIST_ROW_MENU_BUTTON_SELECTOR = '#menu yt-icon-button button, #menu button[aria-label*="Action menu"], .ytLockupMetadataViewModelMenuButton button';
     const PLAYLIST_MENU_ITEM_SELECTOR = 'ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model';
 
+    // A feed card's three-dot menu, in both card shapes (captured signed in,
+    // 2026-12-18). A yt-lockup-view-model card (Home, Subscriptions, channel
+    // grids, the watch sidebar) has its button in
+    // .ytLockupMetadataViewModelMenuButton and opens a yt-sheet-view-model of
+    // yt-list-item-view-model rows. The older renderers (search results) keep
+    // ytd-menu-renderer and open ytd-menu-service-item-renderer rows. Both
+    // land in the one tp-yt-iron-dropdown under ytd-popup-container, which
+    // carries no aria-hidden while the new sheet is open, so an open menu is
+    // found by its size.
+    //
+    // A lockup row has nothing locale-independent in its markup, and an old
+    // row's Polymer `data` lives in the page's world, out of a content
+    // script's reach. Both menus draw the same icon for an action though, and
+    // a path reads the same in every language, so a row is matched by a piece
+    // of its icon's path first, Polymer data second (where it is readable) and
+    // English text last. On Subscriptions the not-interested icon belongs to
+    // YouTube's "Hide", which is that feed's dismiss. The rarer icons load on
+    // demand and can be blank on a page's first menu, which is why `choose`
+    // keeps looking for a couple of seconds.
+    //
+    // An old card's yt-icon-button host opens the menu when clicked, but the
+    // card then opens the video as well: only a click on the inner button,
+    // which is where a pointer lands, stays a menu click. So the menu button
+    // is looked up selector by selector, inner button before host.
+    const CardMenus = Object.freeze({
+        BUTTON_SELECTORS: Object.freeze([
+            '.ytLockupMetadataViewModelMenuButton button',
+            '.yt-lockup-metadata-view-model__menu-button button',
+            'ytd-menu-renderer yt-icon-button button',
+            'ytd-menu-renderer yt-icon-button',
+            'ytd-menu-renderer button'
+        ]),
+        ROW_SELECTOR: 'yt-list-item-view-model, ytd-menu-service-item-renderer',
+        ACTIONS: Object.freeze({
+            notInterested: Object.freeze({
+                iconPath: '8.246 12.605L4.755 6.661',
+                iconTypes: Object.freeze(['NOT_INTERESTED']),
+                english: Object.freeze(['not interested'])
+            }),
+            dontRecommend: Object.freeze({
+                iconPath: 'Zm4 8H8a1 1 0 000 2h8a1 1 0 000-2Z',
+                iconTypes: Object.freeze(['REMOVE']),
+                english: Object.freeze(['don\'t recommend channel', 'don’t recommend channel'])
+            }),
+            watchLater: Object.freeze({
+                iconPath: 'v5.565l.485.292',
+                iconTypes: Object.freeze(['WATCH_LATER', 'ADD_TO_WATCH_LATER']),
+                playlistId: 'WL',
+                english: Object.freeze(['watch later'])
+            })
+        }),
+
+        findButton(card) {
+            if (!card?.querySelector) return null;
+            for (const selector of CardMenus.BUTTON_SELECTORS) {
+                const button = card.querySelector(selector);
+                if (button) return button;
+            }
+            return null;
+        },
+
+        _isOpen(dropdown) {
+            if (!dropdown || dropdown.getAttribute?.('aria-hidden') === 'true') return false;
+            if (dropdown.style?.display === 'none') return false;
+            const rect = dropdown.getBoundingClientRect?.();
+            return Boolean(rect && rect.width > 0 && rect.height > 0);
+        },
+
+        openMenus() {
+            return Array.from(document.querySelectorAll('tp-yt-iron-dropdown')).filter(dropdown => CardMenus._isOpen(dropdown));
+        },
+
+        _matchesStructurally(row, spec) {
+            const data = row.data;
+            if (data) {
+                if (spec.iconTypes.includes(String(data.icon?.iconType || ''))) return true;
+                const playlistId = data.serviceEndpoint?.playlistEditEndpoint?.playlistId;
+                if (spec.playlistId && String(playlistId || '').toUpperCase() === spec.playlistId) return true;
+            }
+            return Array.from(row.querySelectorAll?.('svg path') || [])
+                .some(path => String(path.getAttribute?.('d') || '').includes(spec.iconPath));
+        },
+
+        _matchesEnglish(row, spec) {
+            const text = [
+                row.getAttribute?.('aria-label'),
+                row.getAttribute?.('title'),
+                row.textContent,
+                row.querySelector?.('yt-formatted-string')?.getAttribute?.('title')
+            ].filter(Boolean).join(' ').toLowerCase();
+            return spec.english.some(match => text.includes(match));
+        },
+
+        // The row's own control: a lockup row listens on its inner button, an
+        // old row on the renderer itself.
+        findItem(action) {
+            const spec = CardMenus.ACTIONS[action];
+            if (!spec) return null;
+            const rows = CardMenus.openMenus().flatMap(dropdown => Array.from(dropdown.querySelectorAll(CardMenus.ROW_SELECTOR)));
+            const row = rows.find(candidate => CardMenus._matchesStructurally(candidate, spec))
+                || rows.find(candidate => CardMenus._matchesEnglish(candidate, spec));
+            if (!row) return null;
+            return row.matches?.('yt-list-item-view-model') ? (row.querySelector('button, a') || row) : row;
+        },
+
+        close() {
+            if (CardMenus.openMenus().length) document.body.click();
+        },
+
+        // Open `card`'s menu and click the row for `action`. Resolves true
+        // once a row was clicked, false when the card has no menu, the row
+        // never showed up (the menu is closed again) or `alive()` turned
+        // false meanwhile. One dropdown serves every card, so a menu still
+        // open for another card is closed first and given time to go.
+        async choose(card, action, { tries = 10, stepMs = 250, alive = () => true } = {}) {
+            const button = CardMenus.findButton(card);
+            if (!button) return false;
+            const wait = () => new Promise(resolve => setTimeout(resolve, stepMs));
+            for (let attempt = 0; CardMenus.openMenus().length && attempt < 4; attempt++) {
+                CardMenus.close();
+                await wait();
+            }
+            if (!alive()) return false;
+            button.click();
+            for (let attempt = 0; attempt < tries; attempt++) {
+                await wait();
+                if (!alive()) {
+                    CardMenus.close();
+                    return false;
+                }
+                const item = CardMenus.findItem(action);
+                if (item) {
+                    item.click();
+                    return true;
+                }
+            }
+            CardMenus.close();
+            return false;
+        }
+    });
+
     // The old sidebar stays in the DOM, hidden, next to the new header.
     function firstRenderedIn(selector) {
         return [...document.querySelectorAll(selector)].find((el) => el.getClientRects?.().length) || null;
@@ -18941,64 +19082,68 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: 'Add an X button on video thumbnails to quickly dismiss videos via YouTube\'s feedback API',
             group: 'Content',
             icon: 'x-circle',
+            // YouTube's menu offers Not interested on Home (Hide on
+            // Subscriptions, the same icon) and on some search results.
+            // Channel grids, playlists and history never have it.
+            pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS, PageTypes.SEARCH],
             _styleEl: null,
-            _feedbackTimers: null,
+            _lifecycleToken: 0,
+            _CARD_SELECTOR: 'ytd-rich-item-renderer, ytd-video-renderer',
+            // A Shorts shelf card has its own menu, not the lockup's.
+            _SHORTS_SELECTOR: 'ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2',
+            // A lockup card's picture is yt-thumbnail-view-model; the older
+            // renderers keep ytd-thumbnail.
+            _THUMBNAIL_SELECTORS: Object.freeze(['yt-thumbnail-view-model', 'ytd-thumbnail', 'a#thumbnail']),
 
-            // Open the card's three-dot menu and click YouTube's native
-            // "Not interested" item. Structural iconType match first (the
-            // English text test matched nothing on the other 10 locales),
-            // and the lookup retries because menu items render async — the
-            // old single next-animation-frame read usually fired before the
-            // menu existed, so even English users hid the card locally
-            // without ever sending YouTube the feedback signal.
+            // Open the card's three-dot menu and click YouTube's own "Not
+            // interested". CardMenus finds the row by its icon, so it works in
+            // every language, and keeps looking while the menu renders.
             _applyNativeFeedback(item) {
-                const menuBtn = item.querySelector('ytd-menu-renderer yt-icon-button, ytd-menu-renderer button');
-                if (!menuBtn) return;
-                if (!this._feedbackTimers) this._feedbackTimers = new Set();
-                menuBtn.click();
-                const tryClick = (attempt) => {
-                    for (const host of document.querySelectorAll('ytd-menu-service-item-renderer')) {
-                        if ((host?.data?.icon?.iconType || '') === 'NOT_INTERESTED') {
-                            host.click();
-                            return;
-                        }
-                    }
-                    const labels = document.querySelectorAll('ytd-menu-service-item-renderer yt-formatted-string, tp-yt-paper-listbox ytd-menu-service-item-renderer yt-formatted-string');
-                    for (const label of labels) {
-                        if ((label.textContent || '').toLowerCase().includes('not interested')) {
-                            label.closest('ytd-menu-service-item-renderer')?.click();
-                            return;
-                        }
-                    }
-                    if (attempt < 2) {
-                        const timer = setTimeout(() => {
-                            this._feedbackTimers?.delete(timer);
-                            tryClick(attempt + 1);
-                        }, 250);
-                        this._feedbackTimers.add(timer);
-                        return;
-                    }
-                    // Close the orphaned menu so the page isn't left with a
-                    // dangling dropdown when the item doesn't exist here.
-                    if (document.querySelector('tp-yt-iron-dropdown[aria-hidden="false"]')) document.body.click();
-                };
-                const opener = setTimeout(() => {
-                    this._feedbackTimers?.delete(opener);
-                    tryClick(0);
-                }, 250);
-                this._feedbackTimers.add(opener);
+                const token = this._lifecycleToken;
+                return CardMenus.choose(item, 'notInterested', { alive: () => token === this._lifecycleToken });
+            },
+
+            _findThumbnail(item) {
+                for (const selector of this._THUMBNAIL_SELECTORS) {
+                    const thumbnail = item.querySelector(selector);
+                    if (thumbnail) return thumbnail;
+                }
+                return null;
+            },
+
+            _cardVideoId(item) {
+                const link = item.querySelector('a[href*="/watch"], a[href*="/shorts/"]');
+                return link ? (getVideoId(link.href) || '') : '';
+            },
+
+            _unhide(item) {
+                delete item.dataset.ytkitNiHidden;
+                for (const property of ['display', 'opacity', 'transform', 'transition']) item.style.removeProperty(property);
+            },
+
+            // YouTube deals a new video into a grid slot it already drew (a
+            // chip switch, a re-sort). A slot dismissed here stays hidden only
+            // while it still holds the dismissed video; an empty slot is
+            // YouTube's own "removed" notice or one still rendering.
+            _releaseReusedSlots() {
+                document.querySelectorAll('[data-ytkit-ni-hidden]').forEach(item => {
+                    const showing = this._cardVideoId(item);
+                    if (showing && showing !== item.dataset.ytkitNiHidden) this._unhide(item);
+                });
             },
 
             _process() {
-                document.querySelectorAll('ytd-rich-item-renderer:not([ytkit-ni-btn]), ytd-video-renderer:not([ytkit-ni-btn])').forEach(item => {
-                    item.setAttribute('ytkit-ni-btn', '1');
-                    const thumbnail = item.querySelector('ytd-thumbnail, a#thumbnail');
+                this._releaseReusedSlots();
+                document.querySelectorAll(this._CARD_SELECTOR).forEach(item => {
+                    if (item.querySelector('.ytkit-not-interested-btn')) return;
+                    if (item.querySelector(this._SHORTS_SELECTOR)) return;
+                    const thumbnail = this._findThumbnail(item);
                     if (!thumbnail) return;
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'ytkit-not-interested-btn';
-                    btn.setAttribute('aria-label', 'Not interested');
-                    btn.title = 'Not interested';
+                    btn.setAttribute('aria-label', t('bulkNotInterested', 'Not interested'));
+                    btn.title = t('bulkNotInterested', 'Not interested');
                     btn.textContent = '\u00D7';
                     thumbnail.style.position = thumbnail.style.position || 'relative';
                     btn.style.zIndex = String(Z.HIDE_BTN);
@@ -19007,26 +19152,47 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     btn.onclick = (e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        // Try YouTube's native "Not Interested" via the three-dot menu
-                        this._applyNativeFeedback(item);
-                        // Visually dismiss immediately
+                        // Remember which video went, so the slot comes back
+                        // when YouTube puts another one in it.
+                        const dismissed = this._cardVideoId(item) || '1';
+                        const token = this._lifecycleToken;
+                        item.dataset.ytkitNiHidden = dismissed;
+                        Promise.resolve(this._applyNativeFeedback(item)).then((told) => {
+                            if (token !== this._lifecycleToken) return;
+                            if (told) {
+                                showToast(t('toastDismissed', 'Dismissed'), '#3ea6ff');
+                                return;
+                            }
+                            // YouTube never heard about it, so the card comes
+                            // back rather than vanishing until the next reload.
+                            if (item.dataset.ytkitNiHidden === dismissed) this._unhide(item);
+                            showToast(t('notInterestedNotInMenu', 'YouTube doesn’t offer Not interested on this card.'), '#f59e0b');
+                        });
                         item.style.transition = 'opacity 0.3s, transform 0.3s';
                         item.style.opacity = '0';
                         item.style.transform = 'scale(0.9)';
-                        setTimeout(() => { item.style.display = 'none'; }, 300);
-                        showToast(t('toastDismissed', 'Dismissed'), '#3ea6ff');
+                        setTimeout(() => {
+                            if (item.dataset.ytkitNiHidden) item.style.display = 'none';
+                        }, 300);
                     };
                 });
             },
 
             init() {
+                this._lifecycleToken += 1;
+                // Watch Feed's button holds the same corner, so this one moves
+                // over beside it when both are on a card.
                 const css = `
                     .ytkit-not-interested-btn {
                         position: absolute !important;
                         top: 4px !important;
-                        left: 4px !important;
+                        inset-inline-start: 4px !important;
                         font-size: 16px !important;
                         line-height: 1 !important;
+                    }
+                    :is(yt-thumbnail-view-model, ytd-thumbnail, a#thumbnail):has(.ytkit-queue-btn) > .ytkit-not-interested-btn {
+                        top: 14px !important;
+                        inset-inline-start: 56px !important;
                     }
                     ytd-rich-item-renderer:hover .ytkit-not-interested-btn,
                     ytd-video-renderer:hover .ytkit-not-interested-btn {
@@ -19034,19 +19200,17 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     }
                 `;
                 this._styleEl = injectStyle(css, this.id, true);
-                this._feedbackTimers = new Set();
                 this._process();
                 addMutationRule(this.id, () => this._process());
                 addNavigateRule('notInterested', () => this._process());
             },
             destroy() {
+                this._lifecycleToken += 1;
                 removeMutationRule(this.id);
                 removeNavigateRule('notInterested');
-                this._feedbackTimers?.forEach(timer => clearTimeout(timer));
-                this._feedbackTimers = null;
                 this._styleEl?.remove(); this._styleEl = null;
                 document.querySelectorAll('.ytkit-not-interested-btn').forEach(el => el.remove());
-                document.querySelectorAll('[ytkit-ni-btn]').forEach(el => el.removeAttribute('ytkit-ni-btn'));
+                document.querySelectorAll('[data-ytkit-ni-hidden]').forEach(item => this._unhide(item));
             }
         },
         {
@@ -24262,32 +24426,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     }, resetDelay);
                 }
             },
+            // The older renderers, plus a lockup that stands on its own (the
+            // watch sidebar). A lockup inside one of them is reached through it.
+            _CARD_SELECTOR: 'ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model',
+            _HOST_SELECTOR: 'ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer',
+            _THUMBNAIL_SELECTORS: Object.freeze(['ytd-thumbnail', 'yt-thumbnail-view-model', '#thumbnail']),
+
+            // The Watch Later row of the open menu, by its icon or playlist
+            // endpoint in any language, then by English text.
             _findWatchLaterMenuItem() {
-                const candidates = Array.from(document.querySelectorAll('ytd-menu-service-item-renderer tp-yt-paper-item, ytd-menu-service-item-renderer'));
-                // Structural match first: the Watch Later item's service
-                // endpoint edits playlist 'WL'. The "watch later" text test
-                // below is English-only, so on the other 10 locales every
-                // click on the quick-add button opened the menu, found
-                // nothing, and reported an error the user could not act on.
-                const structural = candidates.find((candidate) => {
-                    const host = candidate.matches?.('ytd-menu-service-item-renderer')
-                        ? candidate
-                        : candidate.closest?.('ytd-menu-service-item-renderer');
-                    const endpoint = host?.data?.serviceEndpoint?.playlistEditEndpoint;
-                    if (endpoint && String(endpoint.playlistId || '').toUpperCase() === 'WL') return true;
-                    const iconType = String(host?.data?.icon?.iconType || '');
-                    return iconType === 'WATCH_LATER' || iconType === 'ADD_TO_WATCH_LATER';
-                });
-                if (structural) return structural;
-                return candidates.find((candidate) => {
-                    const text = [
-                        candidate.getAttribute?.('aria-label'),
-                        candidate.getAttribute?.('title'),
-                        candidate.textContent,
-                        candidate.querySelector?.('yt-formatted-string')?.getAttribute?.('title')
-                    ].filter(Boolean).join(' ').toLowerCase();
-                    return text.includes('watch later');
-                }) || null;
+                return CardMenus.findItem('watchLater');
+            },
+
+            _findThumbnail(item) {
+                for (const selector of this._THUMBNAIL_SELECTORS) {
+                    const thumbnail = item.querySelector(selector);
+                    if (thumbnail) return thumbnail;
+                }
+                return null;
             },
 
             _scheduleAddButtons(delay = 1500) {
@@ -24299,13 +24455,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _addButtons() {
-                const thumbnails = document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer');
+                const thumbnails = document.querySelectorAll(this._CARD_SELECTOR);
                 thumbnails.forEach(item => {
+                    if (item.matches('yt-lockup-view-model') && item.parentElement?.closest(this._HOST_SELECTOR)) return;
                     if (item.querySelector('.ytkit-wl-btn')) return;
-                    const thumb = item.querySelector('ytd-thumbnail, #thumbnail');
+                    // A Mix or playlist card has no Watch Later row to click.
+                    if (item.querySelector('yt-collection-thumbnail-view-model')) return;
+                    const thumb = this._findThumbnail(item);
                     if (!thumb) return;
 
-                    const link = item.querySelector('a#thumbnail, a.yt-simple-endpoint[href*="/watch"], a.yt-simple-endpoint[href*="/shorts/"], a.yt-simple-endpoint[href*="/live/"]');
+                    const link = item.querySelector('a#thumbnail, a.ytLockupViewModelContentImage, a.yt-lockup-view-model__content-image, a.yt-simple-endpoint[href*="/watch"], a.yt-simple-endpoint[href*="/shorts/"], a.yt-simple-endpoint[href*="/live/"]');
                     const href = link?.href;
                     if (!href) return;
                     const videoId = getVideoId(href);
@@ -24325,8 +24484,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         if (btn.disabled) return;
                         this._setButtonState(btn, 'saving');
 
-                        const menuBtn = item.querySelector('ytd-menu-renderer yt-icon-button, #menu button, ytd-menu-renderer button');
-                        if (!menuBtn) {
+                        if (!CardMenus.findButton(item)) {
                             this._setButtonState(btn, 'error');
                             showToast(t('watchLaterSaveManually', 'Open More actions on this card to save it manually.'), '#f59e0b', {
                                 duration: 4,
@@ -24335,21 +24493,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             return;
                         }
 
-                        menuBtn.click();
-                        setTimeout(() => {
-                            const wlItem = this._findWatchLaterMenuItem();
-                            if (wlItem) {
-                                wlItem.click();
+                        CardMenus.choose(item, 'watchLater', { alive: () => btn.isConnected }).then((saved) => {
+                            if (!btn.isConnected) return;
+                            if (saved) {
                                 this._setButtonState(btn, 'saved');
-                            } else {
-                                document.body.click();
-                                this._setButtonState(btn, 'error');
-                                showToast(t('watchLaterNotInMenu', 'Couldn’t find Watch Later in this menu. Try the native Save action on this card.'), '#f59e0b', {
-                                    duration: 4,
-                                    tone: 'warning'
-                                });
+                                return;
                             }
-                        }, 300);
+                            this._setButtonState(btn, 'error');
+                            showToast(t('watchLaterNotInMenu', 'Couldn’t find Watch Later in this menu. Try the native Save action on this card.'), '#f59e0b', {
+                                duration: 4,
+                                tone: 'warning'
+                            });
+                        });
                     });
 
                     container.appendChild(btn);
@@ -24360,7 +24515,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 addNavigateRule('watchLaterQuickAdd', () => this._scheduleAddButtons(1500));
                 addScopedMutationRule(
                     'watchLaterQuickAdd',
-                    'ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer',
+                    'ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, yt-lockup-view-model',
                     () => this._scheduleAddButtons(800)
                 );
                 this._scheduleAddButtons(1500);
@@ -35876,14 +36031,17 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     body[data-ytkit-bulk-select="1"] ytd-rich-item-renderer,
                     body[data-ytkit-bulk-select="1"] ytd-video-renderer,
                     body[data-ytkit-bulk-select="1"] ytd-grid-video-renderer,
-                    body[data-ytkit-bulk-select="1"] ytd-compact-video-renderer{outline:2px dashed transparent;outline-offset:-4px;cursor:pointer;}
+                    body[data-ytkit-bulk-select="1"] ytd-compact-video-renderer,
+                    body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(.ytd-rich-item-renderer){outline:2px dashed transparent;outline-offset:-4px;cursor:pointer;}
                     body[data-ytkit-bulk-select="1"] ytd-rich-item-renderer:hover,
-                    body[data-ytkit-bulk-select="1"] ytd-video-renderer:hover{outline-color:var(--ytkit-accent-light,#c4b5fd);}
+                    body[data-ytkit-bulk-select="1"] ytd-video-renderer:hover,
+                    body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(.ytd-rich-item-renderer):hover{outline-color:var(--ytkit-accent-light,#c4b5fd);}
                     body[data-ytkit-bulk-select="1"] [data-ytkit-bulk-selected="1"]{outline-color:var(--ytkit-accent,#a78bfa)!important;background:rgba(var(--ytkit-accent-rgb,167,139,250),.12);}
                     ytd-rich-item-renderer.ytkit-video-hidden,
                     ytd-video-renderer.ytkit-video-hidden,
                     ytd-grid-video-renderer.ytkit-video-hidden,
-                    ytd-compact-video-renderer.ytkit-video-hidden{display:none!important;}
+                    ytd-compact-video-renderer.ytkit-video-hidden,
+                    yt-lockup-view-model.ytkit-video-hidden{display:none!important;}
                 `, 'bulk-card-actions', true);
             },
 
@@ -35968,9 +36126,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 _refreshCornerStack();
             },
 
+            // A lockup standing on its own (the watch sidebar) is a card as
+            // well; one inside a grid slot is picked through the slot.
             _findCard(target) {
                 if (!(target instanceof Element)) return null;
-                return target.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer');
+                return target.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer')
+                    || target.closest('yt-lockup-view-model');
             },
 
             // A grid slot can be dealt a different video after it was picked
@@ -36078,50 +36239,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
             },
 
-            // Open a card's three-dot menu and click the native feedback item
-            // whose label contains one of matchTexts. Same DOM path as the
-            // notInterestedButton feature; menu items render async so the
-            // lookup retries once after a short delay.
-            _applyNativeCardAction(card, matchTexts, iconTypes = []) {
-                return new Promise((resolve) => {
-                    const menuBtn = card.querySelector('ytd-menu-renderer yt-icon-button, ytd-menu-renderer button');
-                    if (!menuBtn) { resolve(false); return; }
-                    menuBtn.click();
-                    const tryClick = (attempt) => {
-                        // Structural match first (locale-independent): the
-                        // menu item's Polymer data carries the feedback icon
-                        // type (NOT_INTERESTED / REMOVE). Text is the
-                        // fallback — it only works on English UIs.
-                        if (iconTypes.length) {
-                            const hosts = document.querySelectorAll('ytd-menu-service-item-renderer');
-                            for (const host of hosts) {
-                                const iconType = host?.data?.icon?.iconType || '';
-                                if (iconTypes.includes(iconType)) {
-                                    host.click();
-                                    resolve(true);
-                                    return;
-                                }
-                            }
-                        }
-                        const items = document.querySelectorAll('ytd-menu-service-item-renderer yt-formatted-string, tp-yt-paper-listbox ytd-menu-service-item-renderer yt-formatted-string');
-                        for (const item of items) {
-                            const text = (item.textContent || '').toLowerCase();
-                            if (matchTexts.some(match => text.includes(match))) {
-                                item.closest('ytd-menu-service-item-renderer')?.click();
-                                resolve(true);
-                                return;
-                            }
-                        }
-                        if (attempt < 2) {
-                            setTimeout(() => tryClick(attempt + 1), 250);
-                            return;
-                        }
-                        // Close the orphaned menu so the page isn't left with a
-                        // dangling dropdown when the item doesn't exist here.
-                        if (document.querySelector('tp-yt-iron-dropdown[aria-hidden="false"]')) { document.body.click(); }
-                        resolve(false);
-                    };
-                    setTimeout(() => tryClick(0), 250);
+            // Open a card's three-dot menu and click YouTube's own "Not
+            // interested" or "Don't recommend channel", the same way the
+            // notInterestedButton feature does. CardMenus finds the row by its
+            // icon in any language and closes a menu that never shows it.
+            _applyNativeCardAction(card, kind) {
+                const token = this._lifecycleToken;
+                return CardMenus.choose(card, kind === 'dont-recommend' ? 'dontRecommend' : 'notInterested', {
+                    alive: () => token === this._lifecycleToken
                 });
             },
 
@@ -36147,10 +36272,6 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (typeof showToast === 'function') showToast(t('bulkScrubSelectFirst', 'Select cards to scrub first.'), '#6b7280');
                     return;
                 }
-                const matchTexts = kind === 'dont-recommend'
-                    ? ["don't recommend channel", 'don’t recommend channel']
-                    : ['not interested'];
-                const iconTypes = kind === 'dont-recommend' ? ['REMOVE'] : ['NOT_INTERESTED'];
                 const picked = Array.from(this._selected.entries()).slice(0, this._SCRUB_CAP);
                 const skipped = this._selected.size - picked.length;
                 const sessionToken = this._lifecycleToken;
@@ -36167,7 +36288,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             results.push({ videoId, applied: false, reason: card.isConnected ? 'card-changed' : 'card-gone' });
                             continue;
                         }
-                        const applied = await this._applyNativeCardAction(card, matchTexts, iconTypes);
+                        const applied = await this._applyNativeCardAction(card, kind);
                         results.push({ videoId, applied });
                         if (this._lifecycleToken !== sessionToken) break;
                         // Pace native feedback clicks so a session doesn't look
@@ -36239,7 +36360,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             text: t('bulkUndoHides', 'Undo hides'),
                             onClick: () => {
                                 vh?._removeHiddenVideos?.(hiddenIds);
-                                document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer').forEach(card => {
+                                document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model').forEach(card => {
                                     if (hiddenIdSet.has(this._extractVideoIdFromCard(card))) card.classList.remove('ytkit-video-hidden');
                                 });
                                 vh?._processAllVideos?.();
@@ -47069,11 +47190,18 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
         .ytkit-wl-btn {
             position: absolute !important;
             top: 6px !important;
-            right: 6px !important;
+            inset-inline-end: 6px !important;
             z-index: 50 !important;
             opacity: 0 !important;
             transform: translateY(-2px) !important;
             touch-action: manipulation !important;
+        }
+
+        /* Video Hider's X takes the same corner and sits above, so the clock
+           steps down below it when both are on a card. */
+        :is(a.ytLockupViewModelContentImage, a.yt-lockup-view-model__content-image, yt-thumbnail-view-model, a#thumbnail, ytd-thumbnail):has(> .ytkit-video-hide-btn) .ytkit-wl-btn {
+            top: 42px !important;
+            inset-inline-end: 8px !important;
         }
 
         .ytkit-wl-btn[data-state="saving"] {
@@ -47127,7 +47255,8 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
         ytd-rich-item-renderer:hover .ytkit-wl-btn,
         ytd-video-renderer:hover .ytkit-wl-btn,
         ytd-grid-video-renderer:hover .ytkit-wl-btn,
-        ytd-compact-video-renderer:hover .ytkit-wl-btn {
+        ytd-compact-video-renderer:hover .ytkit-wl-btn,
+        yt-lockup-view-model:hover .ytkit-wl-btn {
             opacity: 1 !important;
             transform: translateY(0) !important;
         }

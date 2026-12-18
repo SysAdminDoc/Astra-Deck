@@ -9143,6 +9143,9 @@
   "watchLaterNotInMenu": {
     "message": "このメニューで「後で見る」を見つけられませんでした。このカードの標準の保存操作をお試しください。"
   },
+  "notInterestedNotInMenu": {
+    "message": "このカードでは YouTube の「興味なし」を使えません。"
+  },
   "watchLaterNothingToRemove": {
     "message": "削除するものはありません"
   },

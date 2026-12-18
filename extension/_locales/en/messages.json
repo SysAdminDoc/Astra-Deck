@@ -9215,6 +9215,9 @@
   "watchLaterNotInMenu": {
     "message": "Couldn’t find Watch Later in this menu. Try the native Save action on this card."
   },
+  "notInterestedNotInMenu": {
+    "message": "YouTube doesn’t offer Not interested on this card."
+  },
   "watchLaterNothingToRemove": {
     "message": "Nothing to remove"
   },
