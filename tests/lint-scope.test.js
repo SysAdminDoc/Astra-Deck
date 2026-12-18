@@ -25,13 +25,41 @@ test('the lint script covers the tooling tier, not just extension source', () =>
 });
 
 test('the tooling tier is configured with Node globals and the catch-reason rule', () => {
-    const at = eslintConfig.indexOf("'scripts/**/*.js'");
-    assert.ok(at > 0, 'eslint.config.js must declare a scripts/ tier');
-    const block = eslintConfig.slice(at, at + 900);
-    assert.match(block, /local\/require-catch-reason.*error/s,
+    const config = require('../eslint.config.js');
+    const tier = config.find(block => (block.files || []).includes('scripts/**/*.js'));
+    assert.ok(tier, 'eslint.config.js must declare a scripts/ tier');
+    assert.equal(tier.rules['local/require-catch-reason'], 'error',
         'a silently swallowed error in a gate is how a gate starts passing without checking anything');
-    assert.match(block, /sharedNodeGlobals/, 'the tooling tier runs under Node, not a browser');
-    assert.match(block, /sourceType:\s*'commonjs'/);
+    assert.equal(tier.languageOptions.globals.require, 'readonly', 'the tooling tier runs under Node, not a browser');
+    assert.equal(tier.languageOptions.sourceType, 'commonjs');
+});
+
+test('every tier catches correctness bugs, and only extension code flags ${} in plain strings', async () => {
+    // Planted bugs, linted through the real config at a path in each tier.
+    const { ESLint } = require('eslint');
+    const eslint = new ESLint({ cwd: repoRoot });
+    const planted = [
+        'const options = { mode: 1, mode: 2 };',
+        'function pick(kind) { switch (kind) { case 1: kind += 1; case 2: return kind; default: return 0; } }',
+        'function bad(value) { return value === NaN; }',
+        'function swallow() { try { return 1; } finally { return 2; } }',
+        "const label = 'Hello ${name}';",
+        'module.exports = { options, pick, bad, swallow, label };'
+    ].join('\n');
+    const expected = ['no-dupe-keys', 'no-fallthrough', 'use-isnan', 'no-unsafe-finally'];
+    const tiers = {
+        'extension/features/lint-probe/index.js': [...expected, 'no-template-curly-in-string'],
+        'extension/core/lint-probe.js': [...expected, 'no-template-curly-in-string'],
+        'scripts/lint-probe.js': expected
+    };
+    for (const [filePath, rules] of Object.entries(tiers)) {
+        const [result] = await eslint.lintText(planted, { filePath: path.join(repoRoot, filePath) });
+        const found = new Set(result.messages.map(message => message.ruleId));
+        for (const rule of rules) assert.ok(found.has(rule), `${filePath} must report ${rule}`);
+        if (!rules.includes('no-template-curly-in-string')) {
+            assert.ok(!found.has('no-template-curly-in-string'), `${filePath} searches source text on purpose`);
+        }
+    }
 });
 
 test('the ESM runtime loader is linted as a module', () => {

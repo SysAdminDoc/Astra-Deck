@@ -52,7 +52,7 @@
     // Values come back as written. The formula prefix csvCell adds is a
     // spreadsheet safeguard and is not undone here.
     function parseCsv(text) {
-        const source = String(text ?? '').replace(/^﻿/, '');
+        const source = String(text ?? '').replace(/^\uFEFF/, '');
         const rows = [];
         let row = [];
         let cell = '';

@@ -10,6 +10,7 @@
 //     `// reason:` comment, pinning the v3.14.0 hardening invariant.
 //     Enforced on background.js, popup.js, extension/core/*.js, and
 //     ytkit.js after per-file audits confirmed full compliance.
+// Every block also runs ESLint's correctness rules (`correctnessRules`).
 
 const noPostAwaitAddListener = require('./scripts/eslint-rules/no-post-await-addlistener.js');
 const requireCatchReason = require('./scripts/eslint-rules/require-catch-reason.js');
@@ -87,14 +88,82 @@ const sharedLanguageOptions = {
     globals: sharedBrowserGlobals,
 };
 
+// ESLint's correctness rules: each one flags code that is wrong whatever the
+// style (a duplicate key, a case that falls through, a finally that swallows a
+// return, NaN compared with ===, a regex that can't match). All of them were
+// clean or fixed when they went on (2026-12-18), so any new finding is a bug.
+// Left off: no-undef and no-unused-vars (hundreds of findings, mostly globals
+// this config doesn't declare), no-control-regex (every match strips control
+// characters on purpose) and no-promise-executor-return (the sleep idiom).
+const correctnessRules = {
+    'local/require-catch-reason': 'error',
+    'no-constant-binary-expression': ['error', { checkRelationalComparisons: true }],
+    'array-callback-return': 'error',
+    'for-direction': 'error',
+    'getter-return': 'error',
+    'no-async-promise-executor': 'error',
+    'no-case-declarations': 'error',
+    'no-class-assign': 'error',
+    'no-compare-neg-zero': 'error',
+    'no-cond-assign': 'error',
+    'no-const-assign': 'error',
+    'no-constant-condition': 'error',
+    'no-debugger': 'error',
+    'no-dupe-args': 'error',
+    'no-dupe-class-members': 'error',
+    'no-dupe-else-if': 'error',
+    'no-dupe-keys': 'error',
+    'no-duplicate-case': 'error',
+    'no-empty-character-class': 'error',
+    'no-empty-pattern': 'error',
+    'no-ex-assign': 'error',
+    'no-fallthrough': 'error',
+    'no-func-assign': 'error',
+    'no-global-assign': 'error',
+    'no-import-assign': 'error',
+    'no-invalid-regexp': 'error',
+    'no-irregular-whitespace': ['error', { skipStrings: true, skipComments: true, skipRegExps: false, skipTemplates: true }],
+    'no-loss-of-precision': 'error',
+    'no-misleading-character-class': 'error',
+    'no-nonoctal-decimal-escape': 'error',
+    'no-obj-calls': 'error',
+    'no-octal': 'error',
+    'no-redeclare': 'error',
+    'no-self-assign': 'error',
+    'no-self-compare': 'error',
+    'no-setter-return': 'error',
+    'no-shadow-restricted-names': 'error',
+    'no-sparse-arrays': 'error',
+    'no-unmodified-loop-condition': 'error',
+    'no-unreachable': 'error',
+    'no-unsafe-finally': 'error',
+    'no-unsafe-negation': 'error',
+    'no-unsafe-optional-chaining': 'error',
+    'no-unused-labels': 'error',
+    'no-unused-private-class-members': 'error',
+    'no-useless-backreference': 'error',
+    'no-useless-catch': 'error',
+    'no-with': 'error',
+    'require-yield': 'error',
+    'use-isnan': 'error',
+    'valid-typeof': 'error',
+};
+
+// Extension code never builds source text, so a `${...}` inside a plain
+// string there is a template literal written with the wrong quotes. The gate
+// scripts search source text for template literals on purpose.
+const extensionRules = {
+    ...correctnessRules,
+    'no-template-curly-in-string': 'error',
+};
+
 module.exports = [
     {
         files: ['extension/background.js'],
         plugins: { local: localPlugin },
         rules: {
             'local/no-post-await-addlistener': 'error',
-            'local/require-catch-reason': 'error',
-            'no-constant-binary-expression': ['error', { checkRelationalComparisons: true }],
+            ...extensionRules,
         },
         languageOptions: sharedLanguageOptions,
     },
@@ -112,8 +181,7 @@ module.exports = [
         ],
         plugins: { local: localPlugin },
         rules: {
-            'local/require-catch-reason': 'error',
-            'no-constant-binary-expression': ['error', { checkRelationalComparisons: true }],
+            ...extensionRules,
         },
         languageOptions: sharedLanguageOptions,
     },
@@ -128,8 +196,7 @@ module.exports = [
         ],
         plugins: { local: localPlugin },
         rules: {
-            'local/require-catch-reason': 'error',
-            'no-constant-binary-expression': ['error', { checkRelationalComparisons: true }],
+            ...correctnessRules,
         },
         languageOptions: {
             ecmaVersion: 2022,
@@ -143,8 +210,7 @@ module.exports = [
         files: ['userscript/host.js'],
         plugins: { local: localPlugin },
         rules: {
-            'local/require-catch-reason': 'error',
-            'no-constant-binary-expression': ['error', { checkRelationalComparisons: true }],
+            ...extensionRules,
         },
         languageOptions: {
             ecmaVersion: 2022,
@@ -176,8 +242,7 @@ module.exports = [
         files: ['extension/runtime-core-loader.mjs'],
         plugins: { local: localPlugin },
         rules: {
-            'local/require-catch-reason': 'error',
-            'no-constant-binary-expression': ['error', { checkRelationalComparisons: true }],
+            ...extensionRules,
         },
         languageOptions: {
             ecmaVersion: 2022,

@@ -318,7 +318,11 @@
         }
 
         function pump() {
-            while (!closed && active < maxConcurrent && queue.length) run(queue.shift());
+            // A lookup can close the queue as it starts, so check on every pass.
+            while (active < maxConcurrent && queue.length) {
+                if (closed) return;
+                run(queue.shift());
+            }
         }
 
         function request(videoId) {
