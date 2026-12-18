@@ -164,7 +164,10 @@ test('a legacy backup carrying the store inside settings is extracted, not dropp
         'an import must read the legacy store before the settings are sanitized');
     assert.match(ytkit, /aiSummaries: StorageManager\.get\(STORAGE_KEYS\.aiSummaries, \{\}\)/,
         'and a new export must carry the store as a top-level field');
-    assert.match(ytkit, /\baiSummaries,\s*\n\s*exportVersion: 4/);
+    // The domain payload is spread after it and carries no aiSummaries field,
+    // so the store stays a top-level key of the file.
+    assert.match(ytkit, /const exportData = \{[^}]*\baiSummaries,/,
+        'the settings-panel export object must list the summary store');
 });
 
 test('the artifact service itself never touches a credential', () => {

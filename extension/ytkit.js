@@ -2807,7 +2807,7 @@ const STORAGE_KEYS = Object.freeze({
             ghost.className = 'ytkit-pc-ghost';
             ghost.dataset.pcId = id;
             ghost.type = 'button';
-            ghost.title = 'Restore: ' + label;
+            ghost.title = t('hiddenControlRestoreTpl', 'Restore: {label}').replace('{label}', () => label);
             // Build restore icon via DOM API (avoids TrustedHTML issues in non-policy browsers)
             const _svgNS = 'http://www.w3.org/2000/svg';
             const _ico = document.createElementNS(_svgNS, 'svg');
@@ -3506,6 +3506,7 @@ const STORAGE_KEYS = Object.freeze({
             closeBtn.className = 'ytkit-toast-close';
             closeBtn.type = 'button';
             closeBtn.setAttribute('aria-label', t('toastDismissAria', 'Dismiss notification'));
+            // i18n-static: a close glyph, not words
             closeBtn.textContent = '\u2715';
             closeBtn.addEventListener('click', (event) => {
                 event.stopPropagation();
@@ -11835,6 +11836,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (n > 0) {
                         this._styleEl = document.createElement('style');
                         this._styleEl.id = 'ytkit-videos-per-row';
+                        // i18n-static: CSS, not copy
                         this._styleEl.textContent = `ytd-browse[page-subtype="home"] #contents.ytd-rich-grid-renderer, ytd-browse[page-subtype="subscriptions"] #contents.ytd-rich-grid-renderer { --ytd-rich-grid-items-per-row: ${n} !important; --ytkit-feed-columns: repeat(${n}, minmax(0, 1fr)) !important; }`;
                         document.head.appendChild(this._styleEl);
                     }
@@ -12236,6 +12238,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (appState.settings.hideRelatedVideos) {
                     this._styleElement = document.createElement('style');
                     this._styleElement.id = 'yt-suite-expand-width';
+                    // i18n-static: CSS, not copy
                     this._styleElement.textContent = `ytd-watch-flexy #primary { max-width: none !important; }`;
                     document.head.appendChild(this._styleElement);
                 }
@@ -12667,7 +12670,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const toggle = document.createElement('button');
                     toggle.type = 'button';
                     toggle.className = 'ytkit-comment-replies-toggle';
-                    toggle.setAttribute('aria-label', 'Collapse replies');
+                    toggle.setAttribute('aria-label', t('commentRepliesCollapse', 'Collapse replies'));
 
                     const iconWrap = document.createElement('span');
                     iconWrap.className = 'ytkit-comment-replies-toggle-icon';
@@ -12706,7 +12709,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 toggle.dataset.state = collapsed ? 'collapsed' : 'expanded';
                 toggle.setAttribute('aria-expanded', String(!collapsed));
-                toggle.setAttribute('aria-label', collapsed ? 'Expand replies' : 'Collapse replies');
+                toggle.setAttribute('aria-label', collapsed ? t('commentRepliesExpand', 'Expand replies') : t('commentRepliesCollapse', 'Collapse replies'));
                 toggle.title = collapsed ? 'Show loaded replies' : 'Hide loaded replies';
                 label.textContent = collapsed ? 'Expand Replies' : 'Collapse Replies';
                 meta.textContent = this._getReplyMeta(replies, loadedCount);
@@ -12898,7 +12901,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             if (!hasBadge && authorEl && !authorEl.parentElement?.querySelector('.ytkit-comment-role-badge')) {
                                 const roleBadge = document.createElement('span');
                                 roleBadge.className = 'ytkit-comment-role-badge';
-                                roleBadge.textContent = 'OP';
+                                roleBadge.textContent = t('commentCreatorBadge', 'OP');
                                 roleBadge.setAttribute('translate', 'no');
                                 authorEl.after(roleBadge);
                             }
@@ -15382,7 +15385,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 icon.appendChild(svg);
                 const label = document.createElement('span');
                 label.className = 'ytkit-watch-action-btn__label';
-                label.textContent = 'Download';
+                label.textContent = t('dlWatchActionLabel', 'Download');
                 btn.appendChild(icon);
                 btn.appendChild(label);
                 btn.addEventListener('click', (e) => {
@@ -15433,7 +15436,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 header.id = 'ytkit-context-menu-title';
                 header.className = 'ytkit-context-menu-header';
                 header.setAttribute('role', 'presentation');
-                header.textContent = 'Local Downloads';
+                header.textContent = t('contextMenuLocalDownloadsTitle', 'Local Downloads');
                 menu.appendChild(header);
 
                 const items = [
@@ -15894,7 +15897,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 menu.id = dropId;
                 menu.className = 'ytkit-ql-drop';
                 menu.setAttribute('role', 'group');
-                menu.setAttribute('aria-label', 'Quick links menu');
+                menu.setAttribute('aria-label', t('quickLinksMenuAria', 'Quick links menu'));
                 const self = this;
                 let toggleBtn = parentEl.querySelector('.ytkit-ql-toggle');
                 if (!toggleBtn) {
@@ -15926,10 +15929,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     emptyState.className = 'ytkit-ql-empty';
                     const emptyTitle = document.createElement('div');
                     emptyTitle.className = 'ytkit-ql-empty-title';
-                    emptyTitle.textContent = 'No quick links yet';
+                    emptyTitle.textContent = t('quickLinksEmptyTitle', 'No quick links yet');
                     const emptyCopy = document.createElement('div');
                     emptyCopy.className = 'ytkit-ql-empty-copy';
-                    emptyCopy.textContent = 'Add a few destinations to turn this launcher into a faster home base.';
+                    emptyCopy.textContent = t('quickLinksEmptyCopy', 'Add a few destinations to turn this launcher into a faster home base.');
                     emptyState.appendChild(emptyTitle);
                     emptyState.appendChild(emptyCopy);
                     menu.appendChild(emptyState);
@@ -16492,7 +16495,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         background: rgba(0, 0, 0, 0.07);
                     }
 
-                    .ytkit-ql-editing .ytkit-ql-bottom-btn[title="Edit links"] {
+                    .ytkit-ql-editing .ytkit-ql-edit-btn {
                         opacity: 1;
                         color: #86c6ff;
                     }
@@ -17074,6 +17077,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
                 const hideFs = appState?.settings?.remainingTimeHideFullscreen && document.fullscreenElement;
                 this._el.style.display = hideFs ? 'none' : '';
+                // i18n-static: remaining-time readout
                 if (!hideFs) this._el.textContent = `(-${this._formatTime(remaining)})`;
             },
 
@@ -17382,6 +17386,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const ts = h > 0 ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${m}:${String(s).padStart(2,'0')}`;
                 const base = document.title.replace(/^\[\d+:[\d:]+\]\s*/, '');
                 if (!this._origTitle) this._origTitle = base;
+                // i18n-static: timestamp prefix on the page title
                 document.title = `[${ts}] ${base}`;
             },
 
@@ -17512,8 +17517,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'ytkit-reverse-btn';
-                btn.textContent = 'Reverse';
-                btn.title = 'Play oldest first';
+                btn.textContent = t('reversePlaylistButton', 'Reverse');
+                btn.title = t('reversePlaylistTitle', 'Play oldest first');
                 btn.onclick = () => {
                     const container = document.querySelector('ytd-playlist-panel-renderer #items');
                     if (!container) return;
@@ -17574,7 +17579,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 btn.href = rssUrl;
                 btn.target = '_blank';
                 btn.rel = 'noopener noreferrer';
-                btn.title = 'RSS Feed';
+                btn.title = t('rssFeedLinkTitle', 'RSS Feed');
+                // i18n-static: RSS is a format name; the title carries the localized label
                 btn.textContent = 'RSS';
                 container.appendChild(btn);
             },
@@ -17819,7 +17825,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 let icon = this._createIdleIcon();
                 let label = 'Shot';
                 let aria = 'Capture screenshot';
-                let title = 'Capture screenshot';
+                let title = t('screenshotCapture', 'Capture screenshot');
                 let resetDelay = 0;
 
                 btn.classList.remove('ytkit-player-btn--active', 'ytkit-player-btn--warn');
@@ -17828,19 +17834,19 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     icon = this._createLoadingIcon();
                     label = 'Saving…';
                     aria = 'Saving screenshot…';
-                    title = 'Saving screenshot…';
+                    title = t('screenshotSaving', 'Saving screenshot…');
                 } else if (state === 'saved') {
                     icon = ICONS.check();
                     label = 'Saved';
                     aria = 'Screenshot saved';
-                    title = 'Screenshot saved';
+                    title = t('screenshotSaved', 'Screenshot saved');
                     btn.classList.add('ytkit-player-btn--active');
                     resetDelay = 1800;
                 } else if (state === 'error') {
                     icon = ICONS.close();
                     label = 'Retry';
                     aria = 'Screenshot failed. Retry capture';
-                    title = 'Screenshot failed. Retry';
+                    title = t('screenshotFailedRetry', 'Screenshot failed. Retry');
                     btn.classList.add('ytkit-player-btn--warn');
                     resetDelay = 2400;
                 }
@@ -18629,6 +18635,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const preset = document.createElement('button');
                     preset.className = 'ytkit-sleep-popover__preset';
                     preset.type = 'button';
+                    // i18n-static: a number of minutes
                     preset.textContent = `${minutes}`;
                     preset.setAttribute('aria-label', tCount(minutes, 'sleepTimerPresetAriaTpl', 'Set sleep timer for {count} minute', 'Set sleep timer for {count} minutes').replace('{count}', () => String(minutes)));
                     preset.style.cssText = 'height:32px;border-radius:6px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.07);color:#f4f6fb;font:600 12px system-ui;cursor:pointer;';
@@ -18828,7 +18835,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-ab-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-ab-btn';
-                btn.title = 'A-B Loop: Click=Set A, Click again=Set B, Click again=Clear';
+                btn.title = t('abLoopTitle', 'A-B Loop: Click=Set A, Click again=Set B, Click again=Clear');
+                // i18n-static: loop point letters; the title carries the localized label
                 btn.textContent = 'A-B';
                 let clickCount = 0;
                 btn.onclick = (e) => {
@@ -18888,7 +18896,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!player || player.querySelector('.ytkit-speed-badge')) return;
                 this._badge = document.createElement('div');
                 this._badge.className = 'ytkit-speed-badge';
-                this._badge.title = 'Scroll to adjust speed (0.1x-16x)';
+                this._badge.title = t('fineSpeedBadgeTitle', 'Scroll to adjust speed (0.1x-16x)');
                 this._updateBadge();
                 this._wheelHandler = (e) => {
                     e.preventDefault();
@@ -18914,6 +18922,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const video = document.querySelector('video.html5-main-video');
                 if (!video) return;
                 const rate = video.playbackRate;
+                // i18n-static: playback-rate readout
                 this._badge.textContent = `${rate.toFixed(2)}x`;
                 this._badge.classList.toggle('is-modified', Math.abs(rate - 1) > 0.01);
             },
@@ -19009,6 +19018,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!container || container.hasAttribute('ytkit-vid-count')) return;
                 const badge = document.createElement('span');
                 badge.className = 'ytkit-channel-vid-count';
+                // i18n-static: a count after a separator
                 badge.textContent = ` · ${count}`;
                 container.setAttribute('ytkit-vid-count', '1');
                 ownerEl.after(badge);
@@ -19145,6 +19155,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     btn.className = 'ytkit-not-interested-btn';
                     btn.setAttribute('aria-label', t('bulkNotInterested', 'Not interested'));
                     btn.title = t('bulkNotInterested', 'Not interested');
+                    // i18n-static: a close glyph, not words
                     btn.textContent = '\u00D7';
                     thumbnail.style.position = thumbnail.style.position || 'relative';
                     btn.style.zIndex = String(Z.HIDE_BTN);
@@ -19403,6 +19414,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const del = document.createElement('button');
                     del.type = 'button';
                     del.className = 'ytkit-bookmark-delete';
+                    // i18n-static: a close glyph, not words
                     del.textContent = '\u00D7';
                     del.setAttribute('aria-label', t('timestampBookmarksDeleteAriaTpl', 'Delete bookmark at {time}')
                         .replace('{time}', this._formatTime(bm.t)));
@@ -19779,7 +19791,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'ytkit-load-more-btn';
-                    btn.textContent = 'Load More';
+                    btn.textContent = t('loadMoreButton', 'Load More');
                     btn.onclick = () => {
                         // Restore the continuation element so YouTube loads the
                         // next page. It stays marked "released" so the mutation
@@ -19866,9 +19878,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         const controls = this._pipWindow.document.createElement('div');
                         controls.className = 'controls';
                         const playBtn = this._pipWindow.document.createElement('button');
+                        // i18n-static: play and pause glyphs
                         playBtn.textContent = '\u23F8';
                         playBtn.onclick = () => {
+                            // i18n-static: play and pause glyphs
                             if (video.paused) { video.play().catch(() => {}); playBtn.textContent = '\u23F8'; }
+                            // i18n-static: play and pause glyphs
                             else { video.pause(); playBtn.textContent = '\u25B6'; }
                         };
                         const timeEl = this._pipWindow.document.createElement('span');
@@ -19877,6 +19892,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             const c = Math.floor(video.currentTime);
                             const d = Math.floor(video.duration || 0);
                             const fmt = (s) => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+                            // i18n-static: elapsed and total time
                             timeEl.textContent = `${fmt(c)} / ${fmt(d)}`;
                         }, 500);
                         controls.appendChild(playBtn);
@@ -19949,7 +19965,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-popout-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-popout-btn';
-                btn.title = 'Pop-out Player (YTKit)';
+                btn.title = t('popOutPlayerTitle', 'Pop-out Player (YTKit)');
                 TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>');
                 btn.onclick = (e) => { e.stopPropagation(); this._activate(); };
                 controls.insertBefore(btn, controls.firstChild);
@@ -20457,13 +20473,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const makeBtn = (label, dir) => {
                     const btn = document.createElement('button');
                     btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-chapter-nav';
-                    btn.title = `${label} Chapter`;
+                    btn.title = label;
                     btn.textContent = dir === 'prev' ? '|<' : '>|';
                     btn.onclick = (e) => { e.stopPropagation(); this._navigate(dir); };
                     return btn;
                 };
-                this._prevBtn = makeBtn('Previous', 'prev');
-                this._nextBtn = makeBtn('Next', 'next');
+                this._prevBtn = makeBtn(t('chapterNavPrevTitle', 'Previous Chapter'), 'prev');
+                this._nextBtn = makeBtn(t('chapterNavNextTitle', 'Next Chapter'), 'next');
                 // Insert after the next button or at the end
                 const nextBtn = controls.querySelector('.ytp-next-button');
                 if (nextBtn?.nextSibling) {
@@ -20526,7 +20542,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-loop-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-loop-btn';
-                btn.title = 'Toggle Loop';
+                btn.title = t('videoLoopToggleTitle', 'Toggle Loop');
                 TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>');
                 btn.onclick = (e) => {
                     e.stopPropagation();
@@ -21009,7 +21025,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const iframe = document.createElement('iframe');
                     iframe.src = embedUrl;
                     iframe.dataset.ytkitVideoId = videoId;
-                    iframe.title = 'Age-restricted YouTube video';
+                    iframe.title = t('ageRestrictedIframeTitle', 'Age-restricted YouTube video');
                     iframe.style.cssText = 'width:100%;height:100%;border:none;';
                     iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
                     iframe.setAttribute('allowfullscreen', '');
@@ -22704,25 +22720,28 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const title = document.createElement('div');
                 title.className = 'ytkit-mini-player-title';
                 const titleEl = document.querySelector('h1.ytd-watch-metadata yt-formatted-string, h1.title yt-formatted-string');
-                title.textContent = titleEl?.textContent || 'Now Playing';
+                title.textContent = titleEl?.textContent || t('miniPlayerNowPlaying', 'Now Playing');
 
                 // Play/Pause button
                 const playBtn = document.createElement('button');
                 playBtn.type = 'button';
                 playBtn.className = 'ytkit-mini-player-btn ytkit-mini-player-btn--primary';
-                playBtn.setAttribute('aria-label', 'Pause video');
+                playBtn.setAttribute('aria-label', t('miniPlayerPause', 'Pause video'));
+                // i18n-static: play and pause glyphs
                 playBtn.textContent = '\u23F8'; // pause symbol
                 playBtn.addEventListener('click', () => {
                     const v = document.querySelector('video');
                     if (!v) return;
                     if (v.paused) {
                         v.play().catch(() => {});
+                        // i18n-static: play and pause glyphs
                         playBtn.textContent = '\u23F8';
-                        playBtn.setAttribute('aria-label', 'Pause video');
+                        playBtn.setAttribute('aria-label', t('miniPlayerPause', 'Pause video'));
                     } else {
                         v.pause();
+                        // i18n-static: play and pause glyphs
                         playBtn.textContent = '\u25B6';
-                        playBtn.setAttribute('aria-label', 'Play video');
+                        playBtn.setAttribute('aria-label', t('miniPlayerPlay', 'Play video'));
                     }
                 });
 
@@ -22737,7 +22756,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const closeBtn = document.createElement('button');
                 closeBtn.type = 'button';
                 closeBtn.className = 'ytkit-mini-player-btn';
-                closeBtn.setAttribute('aria-label', 'Dismiss mini player bar');
+                closeBtn.setAttribute('aria-label', t('miniPlayerDismiss', 'Dismiss mini player bar'));
+                // i18n-static: a close glyph, not words
                 closeBtn.textContent = '\u00D7';
                 closeBtn.addEventListener('click', () => { bar.style.display = 'none'; this._dismissed = true; });
 
@@ -22841,9 +22861,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // Instead, add a button to the player controls
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-stats-btn';
-                btn.title = 'Toggle Stats';
+                btn.title = t('playbackStatsToggleTitle', 'Toggle Stats');
+                // i18n-static: compact label; title and aria-label carry the localized name
                 btn.textContent = 'STATS';
-                btn.setAttribute('aria-label', 'Toggle playback stats overlay');
+                btn.setAttribute('aria-label', t('playbackStatsToggleAria', 'Toggle playback stats overlay'));
                 btn.setAttribute('aria-pressed', 'false');
                 btn.addEventListener('click', () => {
                     const show = overlay.style.display === 'none';
@@ -23065,25 +23086,25 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 let icon = this._createIdleIcon();
                 let label = 'Copy';
                 let aria = 'Copy video title';
-                let title = 'Copy video title';
+                let title = t('copyVideoTitleIdle', 'Copy video title');
                 let resetDelay = 0;
 
                 if (state === 'copying') {
                     icon = this._createLoadingIcon();
                     label = 'Copying…';
                     aria = 'Copying video title…';
-                    title = 'Copying video title…';
+                    title = t('copyVideoTitleCopying', 'Copying video title…');
                 } else if (state === 'copied') {
                     icon = ICONS.check();
                     label = 'Copied';
                     aria = 'Video title copied';
-                    title = 'Video title copied';
+                    title = t('copyVideoTitleCopied', 'Video title copied');
                     resetDelay = 1800;
                 } else if (state === 'error') {
                     icon = ICONS.close();
                     label = 'Retry';
                     aria = 'Copy failed. Retry copying the video title';
-                    title = 'Copy failed. Retry';
+                    title = t('copyVideoTitleFailed', 'Copy failed. Retry');
                     resetDelay = 2400;
                 }
 
@@ -23467,6 +23488,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         this._overlay.style.display = 'none';
                     } else {
                         this._overlay.style.display = 'block';
+                        // i18n-static: playback-rate readout
                         this._overlay.textContent = `${rate}x`;
                     }
                 };
@@ -23678,6 +23700,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-pip-btn';
                 btn.title = 'Picture-in-Picture';
+                // i18n-static: PiP is the platform term; the title carries the full name
                 btn.textContent = 'PiP';
 
                 btn.addEventListener('click', async () => {
@@ -24406,21 +24429,21 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (state === 'saving') {
                     icon = this._createSavingIcon();
                     label = 'Saving to Watch Later…';
-                    title = 'Saving to Watch Later…';
+                    title = t('watchLaterQuickSaving', 'Saving to Watch Later…');
                 } else if (state === 'saved') {
                     icon = ICONS.check();
                     label = 'Saved to Watch Later';
-                    title = 'Saved to Watch Later';
+                    title = t('watchLaterQuickSaved', 'Saved to Watch Later');
                     resetDelay = 1800;
                 } else if (state === 'error') {
                     icon = ICONS.close();
                     label = 'Could not save to Watch Later';
-                    title = 'Could not save to Watch Later';
+                    title = t('watchLaterQuickFailed', 'Could not save to Watch Later');
                     resetDelay = 2200;
                 } else {
                     icon = this._createWatchLaterIcon();
                     label = 'Save to Watch Later';
-                    title = 'Save to Watch Later';
+                    title = t('watchLaterQuickSave', 'Save to Watch Later');
                 }
 
                 icon.setAttribute('aria-hidden', 'true');
@@ -26021,7 +26044,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 input.type = 'search';
                 input.placeholder = 'Search playlist…';
                 input.className = 'ytkit-playlist-search-input';
-                input.setAttribute('aria-label', 'Search playlist items');
+                input.setAttribute('aria-label', t('playlistSearchAria', 'Search playlist items'));
                 input.style.cssText = 'flex:1;min-height:28px;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:inherit;font:inherit;font-size:12px;outline:none;';
                 input.addEventListener('input', () => {
                     if (this._applyTimer) clearTimeout(this._applyTimer);
@@ -27380,6 +27403,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 const value = document.createElement('span');
                 value.className = 'ytkit-meta-chip__value';
+                // i18n-static: percentage readout
                 value.textContent = `${ratioValue}%`;
 
                 const label = document.createElement('span');
@@ -27791,7 +27815,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const badge = document.createElement('span');
                 badge.className = 'ytkit-sub-count-badge';
                 badge.setAttribute('translate', 'no');
-                badge.title = `Channel subscribers: ${count}`;
+                badge.title = t('channelSubCountTitleTpl', 'Channel subscribers: {count}').replace('{count}', () => String(count));
                 badge.setAttribute('aria-label', badge.title);
                 badge.textContent = count;
 
@@ -27876,7 +27900,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     }).format(rate)}x`;
                     this._statusEl.textContent = label;
                     this._statusEl.dataset.state = Math.abs(rate - 1) < 0.01 ? 'default' : 'active';
-                    this._statusEl.setAttribute('aria-label', `Current playback speed ${label}`);
+                    this._statusEl.setAttribute('aria-label', t('speedPresetsCurrentAriaTpl', 'Current playback speed {speed}').replace('{speed}', () => String(label)));
                 }
             },
 
@@ -27890,17 +27914,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const container = document.createElement('div');
                 container.className = 'ytkit-speed-presets';
                 container.setAttribute('role', 'group');
-                container.setAttribute('aria-label', 'Playback speed presets');
+                container.setAttribute('aria-label', t('speedPresetsAria', 'Playback speed presets'));
 
                 const header = document.createElement('div');
                 header.className = 'ytkit-speed-presets__header';
 
                 const title = document.createElement('span');
                 title.className = 'ytkit-speed-presets__title';
-                title.textContent = 'Speed Presets';
+                title.textContent = t('speedPresetsTitle', 'Speed Presets');
 
                 const status = document.createElement('span');
                 status.className = 'ytkit-speed-presets__status';
+                // i18n-static: playback-rate readout
                 status.textContent = '1x';
                 status.setAttribute('translate', 'no');
                 status.setAttribute('aria-live', 'polite');
@@ -27917,10 +27942,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     btn.type = 'button';
                     btn.className = 'ytkit-speed-btn';
                     btn.dataset.speed = String(speed);
+                    // i18n-static: playback-rate readout
                     btn.textContent = `${speed}x`;
                     btn.setAttribute('translate', 'no');
                     btn.setAttribute('aria-pressed', 'false');
-                    btn.title = `Set playback speed to ${speed}x`;
+                    btn.title = t('speedPresetsSetTitleTpl', 'Set playback speed to {speed}x').replace('{speed}', () => String(speed));
                     btn.addEventListener('click', () => {
                         const video = getMainVideoElement() || document.querySelector('video');
                         if (video) {
@@ -29123,8 +29149,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     this._cornerCleanup?.();
                     this._cornerCleanup = registerCornerStackElement('shortsSpeed', this._chip, 32);
                 }
+                // i18n-static: playback-rate readout
                 this._chip.textContent = `${this._speed}×`;
-                this._chip.setAttribute('aria-label', `Shorts playback speed ${this._speed}x. Click to cycle.`);
+                this._chip.setAttribute('aria-label', t('shortsSpeedChipAriaTpl', 'Shorts playback speed {speed}x. Click to cycle.').replace('{speed}', () => String(this._speed)));
             },
 
             init() {
@@ -29388,6 +29415,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     osd.style.cssText = 'position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.75);color:#fff;padding:6px 14px;border-radius:6px;font-size:18px;font-weight:700;font-family:"Roboto",sans-serif;z-index:60;pointer-events:none;transition:opacity 0.3s;opacity:0;';
                     player.appendChild(osd);
                 }
+                // i18n-static: playback-rate readout
                 osd.textContent = `${speed}x`;
                 osd.style.opacity = '1';
                 clearTimeout(this._osdTimeout);
@@ -29551,6 +29579,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     span.dataset.ytkitName = '1';
                     target.appendChild(span);
                 }
+                // i18n-static: the channel handle in brackets
                 span.textContent = `( ${name} )`;
                 span.dataset.ytkitResolvedName = name;
             },
@@ -29874,6 +29903,21 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 poi_highlight: 'Highlights',
             },
 
+            _categoryLabel(apiName, fallback) {
+                switch (apiName) {
+                    case 'sponsor': return t('sbProfileCategorySponsor', 'Sponsors');
+                    case 'intro': return t('sbProfileCategoryIntro', 'Intros');
+                    case 'outro': return t('sbProfileCategoryOutro', 'Outros');
+                    case 'selfpromo': return t('sbProfileCategorySelfpromo', 'Self-Promo');
+                    case 'interaction': return t('sbProfileCategoryInteraction', 'Interaction reminders');
+                    case 'music_offtopic': return t('sbProfileCategoryMusicOfftopic', 'Non-Music');
+                    case 'preview': return t('sbProfileCategoryPreview', 'Previews');
+                    case 'filler': return t('sbProfileCategoryFiller', 'Filler');
+                    case 'poi_highlight': return t('sbProfileCategoryHighlight', 'Highlights');
+                    default: return fallback || apiName;
+                }
+            },
+
             _CATEGORY_COLORS: {
                 sponsor: '#00d400',
                 selfpromo: '#ffff00',
@@ -30013,14 +30057,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 const title = document.createElement('div');
                 title.className = 'ytkit-sb-profile-panel-title';
-                title.textContent = 'SponsorBlock Categories';
+                title.textContent = t('sbProfileTitle', 'SponsorBlock Categories');
                 panel.appendChild(title);
 
                 for (const [apiName, label] of Object.entries(this._CATEGORY_LABELS)) {
                     const state = this._getCategoryState(channelId, apiName);
                     const row = document.createElement('div');
                     row.className = 'ytkit-sb-profile-row';
-                    row.title = `${label}: ${state.enabled ? 'skip' : 'allow'} (${state.source})`;
+                    const categoryLabel = this._categoryLabel(apiName, label);
+                    const actionLabel = state.enabled ? t('sbProfileActionSkip', 'skip') : t('sbProfileActionAllow', 'allow');
+                    const sourceLabel = state.source === 'channel' ? t('sbProfileSourceChannel', 'channel') : t('sbProfileSourceGlobal', 'global');
+                    // i18n-static: joins three localized labels
+                    row.title = `${categoryLabel}: ${actionLabel} (${sourceLabel})`;
 
                     const dot = document.createElement('span');
                     dot.className = 'ytkit-sb-profile-dot';
@@ -30031,12 +30079,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                     const labelEl = document.createElement('span');
                     labelEl.className = 'ytkit-sb-profile-label';
-                    labelEl.textContent = label;
+                    labelEl.textContent = categoryLabel;
                     row.appendChild(labelEl);
 
                     const stateEl = document.createElement('span');
                     stateEl.className = 'ytkit-sb-profile-state';
-                    stateEl.textContent = state.enabled ? 'skip' : 'allow';
+                    stateEl.textContent = actionLabel;
                     if (state.source === 'channel') stateEl.style.color = '#fed7aa';
                     row.appendChild(stateEl);
 
@@ -30055,7 +30103,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const resetBtn = document.createElement('button');
                     resetBtn.type = 'button';
                     resetBtn.className = 'ytkit-sb-profile-reset';
-                    resetBtn.textContent = 'Reset to global defaults';
+                    resetBtn.textContent = t('sbProfileReset', 'Reset to global defaults');
                     resetBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
                         this._resetChannel(channelId);
@@ -30106,7 +30154,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 chip.className = 'ytkit-sb-channel-chip';
                 this._btn = chip;
                 this._updateChipState(channelId);
-                chip.title = 'Click to configure SponsorBlock skip categories for this channel';
+                chip.title = t('sbProfileChipTitle', 'Click to configure SponsorBlock skip categories for this channel');
                 chip.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -31541,7 +31589,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-subdl-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-subdl-btn';
-                btn.title = 'Download SRT (YTKit)';
+                btn.title = t('subtitleDownloadTitle', 'Download SRT (YTKit)');
                 TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM6 13h4v2H6v-2zm0-3h10v2H6v-2zm12 5h-4v-2h4v2zm0-3h-2v-2h2v2z"/></svg>');
                 btn.onclick = (e) => { e.stopPropagation(); this._download(); };
                 controls.insertBefore(btn, controls.firstChild);
@@ -31637,7 +31685,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 ];
                 const title = document.createElement('div');
                 title.className = 'ytkit-vvf-title';
-                title.textContent = 'Visual Filters';
+                title.textContent = t('visualFiltersTitle', 'Visual Filters');
                 panel.appendChild(title);
                 for (const [key, label, min, max, unit] of fields) {
                     const row = document.createElement('div');
@@ -31646,12 +31694,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     lab.textContent = label;
                     const val = document.createElement('span');
                     val.className = 'ytkit-vvf-val';
+                    // i18n-static: slider value and its unit
                     val.textContent = `${appState.settings[key]}${unit}`;
                     const sl = document.createElement('input');
                     sl.type = 'range'; sl.min = min; sl.max = max;
                     sl.value = appState.settings[key];
                     sl.oninput = () => {
                         appState.settings[key] = parseInt(sl.value);
+                        // i18n-static: slider value and its unit
                         val.textContent = `${sl.value}${unit}`;
                         this._apply();
                     };
@@ -31661,7 +31711,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
                 const reset = document.createElement('button');
                 reset.className = 'ytkit-vvf-reset';
-                reset.textContent = 'Reset';
+                reset.textContent = t('commonReset', 'Reset');
                 reset.onclick = () => {
                     Object.assign(appState.settings, {
                         vvfBrightness: 100, vvfContrast: 100, vvfSaturation: 100,
@@ -31685,7 +31735,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-vvf-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-vvf-btn';
-                btn.title = 'Visual Filters (YTKit)';
+                btn.title = t('visualFiltersButtonTitle', 'Visual Filters (YTKit)');
                 TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm2 5h14v2H5v-2zm4 5h6v2H9v-2z"/></svg>');
                 btn.onclick = (e) => { e.stopPropagation(); this._togglePanel(); };
                 controls.insertBefore(btn, controls.firstChild);
@@ -32313,13 +32363,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             async _load(container) {
                 const vid = getVideoId();
-                if (!vid) { container.textContent = 'No video id'; return; }
-                container.textContent = 'Searching Reddit…';
+                if (!vid) { container.textContent = t('redditNoVideoId', 'No video ID on this page.'); return; }
+                container.textContent = t('redditSearching', 'Searching Reddit…');
                 try {
                     const url = `https://www.reddit.com/search.json?q=url%3Ayoutube.com%2Fwatch%3Fv%3D${vid}+OR+url%3Ayoutu.be%2F${vid}&sort=top&limit=15`;
                     const { data } = await extensionFetchJson({ url });
                     const posts = data?.data?.children || [];
-                    if (!posts.length) { container.textContent = 'No Reddit threads found for this video.'; return; }
+                    if (!posts.length) { container.textContent = t('redditNoThreads', 'No Reddit threads found for this video.'); return; }
                     container.textContent = '';
                     for (const p of posts) {
                         const d = p.data;
@@ -32361,12 +32411,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 panel.className = 'ytkit-rc-panel';
                 const head = document.createElement('div');
                 head.className = 'ytkit-rc-head';
-                head.textContent = 'Reddit Discussions';
+                head.textContent = t('redditDiscussionsTitle', 'Reddit Discussions');
                 const body = document.createElement('div');
                 body.className = 'ytkit-rc-body';
                 const btn = document.createElement('button');
                 btn.className = 'ytkit-rc-load';
-                btn.textContent = 'Load threads';
+                btn.textContent = t('redditLoadThreads', 'Load threads');
                 btn.onclick = () => { btn.remove(); this._load(body); };
                 panel.append(head, btn, body);
                 secondary.prepend(panel);
@@ -32709,6 +32759,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     bar.className = 'ytkit-wha-bar';
                     const pct = (d.secs / max) * 100;
                     bar.style.height = `${pct}%`;
+                    // i18n-static: a localized day label and a duration
                     bar.title = `${d.label}: ${this._fmt(d.secs)}`;
                     const lab = document.createElement('div');
                     lab.className = 'ytkit-wha-lbl';
@@ -33278,6 +33329,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         open.type = 'button';
                         open.className = 'ytkit-aisum-library-open';
                         const date = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(artifact.generatedAt));
+                        // i18n-static: artifact title and a date
                         open.textContent = `${artifact.title} · ${date}`;
                         open.addEventListener('click', () => this._renderArtifact(artifact));
                         const remove = document.createElement('button');
@@ -33659,7 +33711,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-chaps-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-chaps-btn';
-                btn.title = 'Copy Chapters as Markdown (YTKit)';
+                btn.title = t('copyChapterMarkdownTitle', 'Copy Chapters as Markdown (YTKit)');
                 TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24"><path d="M3 4h18v2H3V4zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/></svg>');
                 btn.onclick = (e) => { e.stopPropagation(); this._copy(); };
                 controls.insertBefore(btn, controls.firstChild);
@@ -34027,7 +34079,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const btn = document.createElement('button');
                     btn.className = 'ytkit-playlist-qr';
                     btn.type = 'button';
-                    btn.setAttribute('aria-label', 'Remove from playlist');
+                    btn.setAttribute('aria-label', t('playlistQuickRemoveAria', 'Remove from playlist'));
                     btn.textContent = '×';
                     btn.addEventListener('click', (e) => {
                         e.preventDefault();
@@ -35148,8 +35200,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 btn.id = 'ytkit-ai-handoff';
                 btn.className = 'ytp-button ytkit-ai-handoff';
                 btn.type = 'button';
-                btn.setAttribute('aria-label', 'Send transcript to AI tool');
-                btn.title = 'Send transcript to AI tool';
+                btn.setAttribute('aria-label', t('transcriptAiHandoffLabel', 'Send transcript to AI tool'));
+                btn.title = t('transcriptAiHandoffLabel', 'Send transcript to AI tool');
                 // Build SVG via DOM APIs — direct innerHTML throws under YouTube's
                 // TrustedTypes CSP. The rest of the codebase uses TrustedHTML.setHTML
                 // for HTML, but for a fixed icon glyph the DOM path is leaner.
@@ -36653,6 +36705,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const fill = this._hudEl.querySelector('[data-role="fill"]');
                 const num = this._hudEl.querySelector('[data-role="num"]');
                 if (fill) fill.style.width = `${pct}%`;
+                // i18n-static: percentage readout
                 if (num) num.textContent = `${pct}%`;
                 this._hudEl.dataset.visible = '1';
                 if (this._hudTimer) clearTimeout(this._hudTimer);
@@ -36665,7 +36718,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (this._player.querySelector('.ytkit-volume-hint')) return;
                 const hint = document.createElement('div');
                 hint.className = 'ytkit-volume-hint';
-                hint.textContent = 'Scroll to change volume';
+                hint.textContent = t('volumeWheelHint', 'Scroll to change volume');
                 this._player.appendChild(hint);
             },
             _onWheel(e) {
@@ -38194,7 +38247,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const close = document.createElement('button');
                 close.className = 'ytkit-local-ai-modal__close';
                 close.type = 'button';
-                close.textContent = 'Close';
+                close.textContent = t('commonClose', 'Close');
                 close.addEventListener('click', () => this._closeModal());
                 inner.appendChild(close);
                 overlay.appendChild(inner);
@@ -38236,7 +38289,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._btn = document.createElement('button');
                 this._btn.type = 'button';
                 this._btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-local-ai-launcher';
-                this._btn.textContent = 'Local Summary';
+                this._btn.textContent = t('localSummaryButton', 'Local Summary');
                 this._btn.title = this._hasApi()
                     ? 'Summarize this video using your browser\u2019s built-in AI model.'
                     : 'Chrome built-in Summarizer not detected. Click to learn how to enable it.';
@@ -38432,6 +38485,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 link.className = 'ytkit-ai-qa-citation';
                 link.href = service.timestampUrl(conversation, cue);
                 link.textContent = cue.timestamp;
+                // i18n-static: a localized label and a timestamp
                 link.setAttribute('aria-label', `${t('transcriptQaCitationLabel', 'Transcript citation')} ${cue.timestamp}`);
                 link.addEventListener('click', (event) => {
                     if (getVideoId() !== conversation.videoId) return;
@@ -39248,13 +39302,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     name.textContent = item.title || item.videoId;
                     const meta = document.createElement('span');
                     meta.className = 'ytkit-transcript-batch-meta';
-                    meta.textContent = `${item.source} - ${item.videoId}`;
+                    // i18n-static: a localized source label and a video id
+                    meta.textContent = `${this._batchSourceLabel(item.source)} - ${item.videoId}`;
                     video.append(name, meta);
 
                     const status = document.createElement('span');
                     status.className = 'ytkit-transcript-batch-status';
                     status.dataset.state = 'pending';
-                    status.textContent = 'pending';
+                    status.textContent = this._batchStateLabel('pending');
                     row.append(video, status);
                     list.appendChild(row);
                 }
@@ -39263,14 +39318,37 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .replace('{count}', () => String(items.length)).replace('{max}', () => String(this._BATCH_MAX)));
             },
 
+            // The row shows these words; `state` and `source` stay ids in the data.
+            _batchStateLabel(state) {
+                switch (state) {
+                    case 'pending': return t('transcriptBatchStatePending', 'pending');
+                    case 'running': return t('transcriptBatchStateRunning', 'running');
+                    case 'success': return t('transcriptBatchStateSuccess', 'done');
+                    case 'failed': return t('transcriptBatchStateFailed', 'failed');
+                    default: return String(state || '');
+                }
+            },
+
+            _batchSourceLabel(source) {
+                switch (source) {
+                    case 'current': return t('transcriptBatchSourceCurrent', 'Now playing');
+                    case 'playlist': return t('transcriptBatchSourcePlaylist', 'Playlist');
+                    case 'channel': return t('transcriptBatchSourceChannel', 'Channel');
+                    case 'related': return t('transcriptBatchSourceRelated', 'Related');
+                    case 'watch': return t('transcriptBatchSourceWatch', 'Watch page');
+                    default: return t('transcriptBatchSourceVisible', 'On screen');
+                }
+            },
+
             _setBatchRow(videoId, state, detail = '') {
                 const rows = Array.from(this._batchPanel?.querySelectorAll?.('.ytkit-transcript-batch-row') || []);
                 const row = rows.find(el => el.dataset.videoId === videoId);
                 const status = row?.querySelector?.('.ytkit-transcript-batch-status');
                 if (!status) return;
                 status.dataset.state = state;
-                status.textContent = detail ? `${state}: ${detail}` : state;
-                status.title = detail || state;
+                const label = this._batchStateLabel(state);
+                status.textContent = detail ? `${label}: ${detail}` : label;
+                status.title = detail || label;
             },
 
             _getTrackName(track) {
@@ -39435,7 +39513,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         const result = await this._fetchTranscriptForBatchItem(item, controller.signal);
                         results.push(result);
                         if (result.status === 'success') {
-                            this._setBatchRow(item.videoId, 'success', `${result.segmentCount} cues`);
+                            this._setBatchRow(item.videoId, 'success', tCount(result.segmentCount, 'transcriptBatchCuesTpl', '{count} cue', '{count} cues')
+                                .replace('{count}', () => String(result.segmentCount)));
                         } else {
                             this._setBatchRow(item.videoId, 'failed', result.failureReason);
                         }
@@ -40274,14 +40353,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const panel = document.createElement('div');
                 panel.className = 'ytkit-transcript-search-panel';
                 panel.setAttribute('role', 'dialog');
-                panel.setAttribute('aria-label', 'Search local transcript index');
+                panel.setAttribute('aria-label', t('transcriptIndexSearchLocal', 'Search local transcript index'));
                 const h = document.createElement('h4');
-                h.textContent = 'Search local transcript index';
+                h.textContent = t('transcriptIndexSearchLocal', 'Search local transcript index');
                 panel.appendChild(h);
                 const input = document.createElement('input');
                 input.type = 'search';
                 input.placeholder = 'Find phrases across every video you\u2019ve visited\u2026';
-                input.setAttribute('aria-label', 'Search transcript index');
+                input.setAttribute('aria-label', t('transcriptIndexInputAria', 'Search transcript index'));
                 input.addEventListener('input', () => {
                     if (this._inputTimer) clearTimeout(this._inputTimer);
                     this._inputTimer = setTimeout(() => {
@@ -40308,25 +40387,25 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 footer.className = 'ytkit-transcript-search-panel__footer';
                 const closeBtn = document.createElement('button');
                 closeBtn.type = 'button';
-                closeBtn.textContent = 'Close';
-                closeBtn.setAttribute('aria-label', 'Close transcript search');
+                closeBtn.textContent = t('commonClose', 'Close');
+                closeBtn.setAttribute('aria-label', t('transcriptIndexCloseAria', 'Close transcript search'));
                 closeBtn.addEventListener('click', () => this._closePanel());
                 const clearBtn = document.createElement('button');
                 clearBtn.type = 'button';
                 clearBtn.dataset.danger = '1';
-                clearBtn.textContent = 'Clear local index';
-                clearBtn.setAttribute('aria-label', 'Clear local transcript index');
+                clearBtn.textContent = t('transcriptIndexClear', 'Clear local index');
+                clearBtn.setAttribute('aria-label', t('transcriptIndexClearAria', 'Clear local transcript index'));
                 clearBtn.addEventListener('click', async () => {
                     if (clearBtn.dataset.confirm !== '1') {
                         clearBtn.dataset.confirm = '1';
-                        clearBtn.textContent = 'Clear again to confirm';
-                        clearBtn.setAttribute('aria-label', 'Confirm clearing the local transcript index');
+                        clearBtn.textContent = t('transcriptIndexClearConfirm', 'Clear again to confirm');
+                        clearBtn.setAttribute('aria-label', t('transcriptIndexClearConfirmAria', 'Confirm clearing the local transcript index'));
                         if (this._confirmTimer) clearTimeout(this._confirmTimer);
                         this._confirmTimer = setTimeout(() => {
                             this._confirmTimer = null;
                             delete clearBtn.dataset.confirm;
-                            clearBtn.textContent = 'Clear local index';
-                            clearBtn.setAttribute('aria-label', 'Clear local transcript index');
+                            clearBtn.textContent = t('transcriptIndexClear', 'Clear local index');
+                            clearBtn.setAttribute('aria-label', t('transcriptIndexClearAria', 'Clear local transcript index'));
                         }, 5000);
                         return;
                     }
@@ -40335,12 +40414,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     delete clearBtn.dataset.confirm;
                     clearBtn.disabled = true;
                     clearBtn.setAttribute('aria-busy', 'true');
-                    clearBtn.textContent = 'Clearing…';
+                    clearBtn.textContent = t('transcriptIndexClearing', 'Clearing…');
                     if (typeof window.__ytkitClearTranscriptIndex !== 'function') {
                         if (typeof showToast === 'function') showToast(t('toastTranscriptIndexOff', 'Transcript Search Index is off. Turn it on first.'), '#f59e0b');
                         clearBtn.disabled = false;
                         clearBtn.removeAttribute('aria-busy');
-                        clearBtn.textContent = 'Clear local index';
+                        clearBtn.textContent = t('transcriptIndexClear', 'Clear local index');
                         return;
                     }
                     try {
@@ -40355,8 +40434,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     } finally {
                         clearBtn.disabled = false;
                         clearBtn.removeAttribute('aria-busy');
-                        clearBtn.textContent = 'Clear local index';
-                        clearBtn.setAttribute('aria-label', 'Clear local transcript index');
+                        clearBtn.textContent = t('transcriptIndexClear', 'Clear local index');
+                        clearBtn.setAttribute('aria-label', t('transcriptIndexClearAria', 'Clear local transcript index'));
                     }
                 });
                 footer.append(closeBtn, clearBtn);
@@ -40383,8 +40462,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._btn = document.createElement('button');
                 this._btn.type = 'button';
                 this._btn.className = 'ytkit-transcript-search-btn';
-                this._btn.textContent = 'Search transcripts';
-                this._btn.setAttribute('aria-label', 'Search local transcript index');
+                this._btn.textContent = t('transcriptIndexSearchButton', 'Search transcripts');
+                this._btn.setAttribute('aria-label', t('transcriptIndexSearchLocal', 'Search local transcript index'));
                 this._btn.addEventListener('click', () => this._renderPanel());
                 anchor.insertAdjacentElement('afterend', this._btn);
             },
@@ -41245,12 +41324,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._vlcBtn = document.createElement('button');
                 this._vlcBtn.type = 'button';
                 this._vlcBtn.className = 'ytkit-vlc-btn ytkit-stream-links-btn';
+                // i18n-static: player product name
                 this._vlcBtn.textContent = 'VLC';
                 this._vlcBtn.addEventListener('click', () => this._handoff('ytvlc'));
                 anchor.insertAdjacentElement('afterend', this._vlcBtn);
                 this._mpvBtn = document.createElement('button');
                 this._mpvBtn.type = 'button';
                 this._mpvBtn.className = 'ytkit-mpv-btn ytkit-stream-links-btn';
+                // i18n-static: player product name
                 this._mpvBtn.textContent = 'MPV';
                 this._mpvBtn.addEventListener('click', () => this._handoff('ytmpv'));
                 this._vlcBtn.insertAdjacentElement('afterend', this._mpvBtn);
@@ -42405,8 +42486,15 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 name.textContent = surface.surface;
 
                 const meta = document.createElement('span');
-                const captureText = surface.needsFreshCapture ? ' · capture needed' : '';
-                meta.textContent = `${surface.hitCount} hit${surface.hitCount === 1 ? '' : 's'} · ${surface.missCount} miss${surface.missCount === 1 ? '' : 'es'} · ${surface.errorCount} error${surface.errorCount === 1 ? '' : 's'}${captureText}`;
+                const captureText = surface.needsFreshCapture ? ` · ${t('selectorHealthCaptureNeeded', 'capture needed')}` : '';
+                meta.textContent = [
+                    tCount(surface.hitCount, 'selectorHealthHitsTpl', '{count} hit', '{count} hits')
+                        .replace('{count}', () => String(surface.hitCount)),
+                    tCount(surface.missCount, 'selectorHealthMissesTpl', '{count} miss', '{count} misses')
+                        .replace('{count}', () => String(surface.missCount)),
+                    tCount(surface.errorCount, 'selectorHealthErrorsTpl', '{count} error', '{count} errors')
+                        .replace('{count}', () => String(surface.errorCount))
+                ].join(' · ') + captureText;
 
                 row.appendChild(name);
                 row.appendChild(meta);

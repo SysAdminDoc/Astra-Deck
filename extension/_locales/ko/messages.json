@@ -10447,5 +10447,311 @@
   },
   "videoHiderUnmarkWatchedNamedTpl": {
     "message": "시청 표시 해제: {title}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "복원: {label}"
+  },
+  "commentRepliesCollapse": {
+    "message": "답글 접기"
+  },
+  "commentRepliesExpand": {
+    "message": "답글 펼치기"
+  },
+  "commentCreatorBadge": {
+    "message": "작성자"
+  },
+  "dlWatchActionLabel": {
+    "message": "다운로드"
+  },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "로컬 다운로드"
+  },
+  "quickLinksMenuAria": {
+    "message": "빠른 링크 메뉴"
+  },
+  "quickLinksEmptyTitle": {
+    "message": "아직 빠른 링크가 없습니다"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "자주 가는 곳을 몇 개 추가하면 이 런처가 더 빠른 시작점이 됩니다."
+  },
+  "reversePlaylistButton": {
+    "message": "역순"
+  },
+  "reversePlaylistTitle": {
+    "message": "오래된 순으로 재생"
+  },
+  "rssFeedLinkTitle": {
+    "message": "RSS 피드"
+  },
+  "screenshotCapture": {
+    "message": "스크린샷 찍기"
+  },
+  "screenshotSaving": {
+    "message": "스크린샷 저장 중…"
+  },
+  "screenshotSaved": {
+    "message": "스크린샷을 저장했습니다"
+  },
+  "screenshotFailedRetry": {
+    "message": "스크린샷 실패. 다시 시도"
+  },
+  "abLoopTitle": {
+    "message": "A-B 반복: 클릭하면 A 설정, 다시 클릭하면 B 설정, 한 번 더 클릭하면 해제"
+  },
+  "fineSpeedBadgeTitle": {
+    "message": "스크롤하여 속도 조절 (0.1x-16x)"
+  },
+  "loadMoreButton": {
+    "message": "더 불러오기"
+  },
+  "popOutPlayerTitle": {
+    "message": "팝아웃 플레이어 (YTKit)"
+  },
+  "chapterNavPrevTitle": {
+    "message": "이전 챕터"
+  },
+  "chapterNavNextTitle": {
+    "message": "다음 챕터"
+  },
+  "videoLoopToggleTitle": {
+    "message": "반복 전환"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "연령 제한 YouTube 동영상"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "재생 중"
+  },
+  "miniPlayerPause": {
+    "message": "동영상 일시정지"
+  },
+  "miniPlayerPlay": {
+    "message": "동영상 재생"
+  },
+  "miniPlayerDismiss": {
+    "message": "미니 플레이어 바 닫기"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "통계 전환"
+  },
+  "playbackStatsToggleAria": {
+    "message": "재생 통계 오버레이 전환"
+  },
+  "copyVideoTitleIdle": {
+    "message": "동영상 제목 복사"
+  },
+  "copyVideoTitleCopying": {
+    "message": "동영상 제목 복사 중…"
+  },
+  "copyVideoTitleCopied": {
+    "message": "동영상 제목을 복사했습니다"
+  },
+  "copyVideoTitleFailed": {
+    "message": "복사 실패. 다시 시도"
+  },
+  "watchLaterQuickSaving": {
+    "message": "나중에 볼 동영상에 저장 중…"
+  },
+  "watchLaterQuickSaved": {
+    "message": "나중에 볼 동영상에 저장했습니다"
+  },
+  "watchLaterQuickFailed": {
+    "message": "나중에 볼 동영상에 저장하지 못했습니다"
+  },
+  "watchLaterQuickSave": {
+    "message": "나중에 볼 동영상에 저장"
+  },
+  "playlistSearchAria": {
+    "message": "재생목록 항목 검색"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "채널 구독자: {count}"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "현재 재생 속도 {speed}"
+  },
+  "speedPresetsAria": {
+    "message": "재생 속도 프리셋"
+  },
+  "speedPresetsTitle": {
+    "message": "속도 프리셋"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "재생 속도를 {speed}x로 설정"
+  },
+  "shortsSpeedChipAriaTpl": {
+    "message": "Shorts 재생 속도 {speed}x. 클릭하여 전환."
+  },
+  "sbProfileTitle": {
+    "message": "SponsorBlock 카테고리"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "스폰서"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "인트로"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "아웃트로"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "자기 홍보"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "상호작용 알림"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "음악 외"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "미리보기"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "잡담"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "하이라이트"
+  },
+  "sbProfileActionSkip": {
+    "message": "건너뛰기"
+  },
+  "sbProfileActionAllow": {
+    "message": "허용"
+  },
+  "sbProfileSourceChannel": {
+    "message": "채널"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "전체"
+  },
+  "sbProfileReset": {
+    "message": "전체 기본값으로 재설정"
+  },
+  "sbProfileChipTitle": {
+    "message": "클릭하여 이 채널의 SponsorBlock 건너뛰기 카테고리 설정"
+  },
+  "subtitleDownloadTitle": {
+    "message": "SRT 다운로드 (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "시각 필터"
+  },
+  "visualFiltersButtonTitle": {
+    "message": "시각 필터 (YTKit)"
+  },
+  "redditNoVideoId": {
+    "message": "이 페이지에 동영상 ID가 없습니다."
+  },
+  "redditSearching": {
+    "message": "Reddit 검색 중…"
+  },
+  "redditNoThreads": {
+    "message": "이 동영상에 대한 Reddit 스레드를 찾지 못했습니다."
+  },
+  "redditDiscussionsTitle": {
+    "message": "Reddit 토론"
+  },
+  "redditLoadThreads": {
+    "message": "스레드 불러오기"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "챕터를 Markdown으로 복사 (YTKit)"
+  },
+  "playlistQuickRemoveAria": {
+    "message": "재생목록에서 삭제"
+  },
+  "transcriptAiHandoffLabel": {
+    "message": "대본을 AI 도구로 보내기"
+  },
+  "volumeWheelHint": {
+    "message": "스크롤하여 볼륨 변경"
+  },
+  "localSummaryButton": {
+    "message": "로컬 요약"
+  },
+  "transcriptBatchStatePending": {
+    "message": "대기 중"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "진행 중"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "완료"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "실패"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "{count}개"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "{count}개"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "재생 중"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "재생목록"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "채널"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "관련"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "시청 페이지"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "화면에 표시됨"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "로컬 대본 색인 검색"
+  },
+  "transcriptIndexInputAria": {
+    "message": "대본 색인 검색"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "대본 검색 닫기"
+  },
+  "transcriptIndexClear": {
+    "message": "로컬 색인 지우기"
+  },
+  "transcriptIndexClearAria": {
+    "message": "로컬 대본 색인 지우기"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "다시 눌러 확인"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "로컬 대본 색인 지우기 확인"
+  },
+  "transcriptIndexClearing": {
+    "message": "지우는 중…"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "대본 검색"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "적중 {count}건"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "적중 {count}건"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "실패 {count}건"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "실패 {count}건"
+  },
+  "selectorHealthErrorsTplOne": {
+    "message": "오류 {count}건"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "오류 {count}건"
+  },
+  "selectorHealthCaptureNeeded": {
+    "message": "캡처 필요"
   }
 }

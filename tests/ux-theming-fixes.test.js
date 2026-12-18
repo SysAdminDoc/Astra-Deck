@@ -410,7 +410,7 @@ test('playback stats overlay drops hacker-green text and exposes toggle state', 
         'overlay base text must use the design-system primary #e8ecf4');
     assert.doesNotMatch(block, /color:#0f0;/,
         'the #0f0 hacker-green base text must be gone');
-    assert.match(block, /setAttribute\('aria-label', 'Toggle playback stats overlay'\)/,
+    assert.match(block, /setAttribute\('aria-label', t\('playbackStatsToggleAria', 'Toggle playback stats overlay'\)\)/,
         'STATS button must carry an accessible name');
     assert.match(block, /setAttribute\('aria-pressed', 'false'\)/,
         'STATS button must initialize aria-pressed');

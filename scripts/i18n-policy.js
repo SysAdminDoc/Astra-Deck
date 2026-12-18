@@ -52,6 +52,12 @@ const REVIEWED_EXACT_MESSAGES = Object.freeze([
     // Two brand names joined by an ampersand. German keeps the ampersand;
     // the other catalogues use their own conjunction.
     'SponsorBlock & DeArrow',
+    // The comment creator badge: "OP" is the same internet abbreviation in
+    // de/es/fr/it/pt_BR, and ru/ja/ko/ar/zh_CN translate it.
+    'OP',
+    // A transcript batch row's source: "Playlist" is the same word in
+    // de/fr/it/pt_BR, and the other catalogues translate it.
+    'Playlist',
     // The downloader failure toast: the brand name, a colon and two
     // translated sentences. Dashes, semicolons and a second full stop between
     // the sentences read wrong once both halves were translated, so most

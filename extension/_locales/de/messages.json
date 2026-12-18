@@ -10447,5 +10447,311 @@
   },
   "videoHiderUnmarkWatchedNamedTpl": {
     "message": "Markierung als gesehen entfernen: {title}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "Wiederherstellen: {label}"
+  },
+  "commentRepliesCollapse": {
+    "message": "Antworten einklappen"
+  },
+  "commentRepliesExpand": {
+    "message": "Antworten ausklappen"
+  },
+  "commentCreatorBadge": {
+    "message": "OP"
+  },
+  "dlWatchActionLabel": {
+    "message": "Herunterladen"
+  },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "Lokale Downloads"
+  },
+  "quickLinksMenuAria": {
+    "message": "Schnellzugriffsmenü"
+  },
+  "quickLinksEmptyTitle": {
+    "message": "Noch keine Schnellzugriffe"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "Füge ein paar Ziele hinzu, damit dieser Launcher zu deinem schnellen Ausgangspunkt wird."
+  },
+  "reversePlaylistButton": {
+    "message": "Umkehren"
+  },
+  "reversePlaylistTitle": {
+    "message": "Älteste zuerst abspielen"
+  },
+  "rssFeedLinkTitle": {
+    "message": "RSS-Feed"
+  },
+  "screenshotCapture": {
+    "message": "Screenshot aufnehmen"
+  },
+  "screenshotSaving": {
+    "message": "Screenshot wird gespeichert…"
+  },
+  "screenshotSaved": {
+    "message": "Screenshot gespeichert"
+  },
+  "screenshotFailedRetry": {
+    "message": "Screenshot fehlgeschlagen. Erneut versuchen"
+  },
+  "abLoopTitle": {
+    "message": "A-B-Schleife: Klick setzt A, zweiter Klick setzt B, dritter Klick löscht"
+  },
+  "fineSpeedBadgeTitle": {
+    "message": "Scrollen, um die Geschwindigkeit anzupassen (0.1x-16x)"
+  },
+  "loadMoreButton": {
+    "message": "Mehr laden"
+  },
+  "popOutPlayerTitle": {
+    "message": "Ausgelöster Player (YTKit)"
+  },
+  "chapterNavPrevTitle": {
+    "message": "Vorheriges Kapitel"
+  },
+  "chapterNavNextTitle": {
+    "message": "Nächstes Kapitel"
+  },
+  "videoLoopToggleTitle": {
+    "message": "Schleife umschalten"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "Altersbeschränktes YouTube-Video"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "Läuft gerade"
+  },
+  "miniPlayerPause": {
+    "message": "Video pausieren"
+  },
+  "miniPlayerPlay": {
+    "message": "Video abspielen"
+  },
+  "miniPlayerDismiss": {
+    "message": "Mini-Player-Leiste schließen"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "Statistik umschalten"
+  },
+  "playbackStatsToggleAria": {
+    "message": "Wiedergabestatistik-Overlay umschalten"
+  },
+  "copyVideoTitleIdle": {
+    "message": "Videotitel kopieren"
+  },
+  "copyVideoTitleCopying": {
+    "message": "Videotitel wird kopiert…"
+  },
+  "copyVideoTitleCopied": {
+    "message": "Videotitel kopiert"
+  },
+  "copyVideoTitleFailed": {
+    "message": "Kopieren fehlgeschlagen. Erneut versuchen"
+  },
+  "watchLaterQuickSaving": {
+    "message": "Wird zu „Später ansehen“ hinzugefügt…"
+  },
+  "watchLaterQuickSaved": {
+    "message": "Zu „Später ansehen“ hinzugefügt"
+  },
+  "watchLaterQuickFailed": {
+    "message": "Konnte nicht zu „Später ansehen“ hinzugefügt werden"
+  },
+  "watchLaterQuickSave": {
+    "message": "Zu „Später ansehen“ hinzufügen"
+  },
+  "playlistSearchAria": {
+    "message": "Playlist-Einträge durchsuchen"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "Kanalabonnenten: {count}"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "Aktuelle Wiedergabegeschwindigkeit {speed}"
+  },
+  "speedPresetsAria": {
+    "message": "Voreinstellungen für die Wiedergabegeschwindigkeit"
+  },
+  "speedPresetsTitle": {
+    "message": "Geschwindigkeits-Presets"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "Wiedergabegeschwindigkeit auf {speed}x setzen"
+  },
+  "shortsSpeedChipAriaTpl": {
+    "message": "Shorts-Wiedergabegeschwindigkeit {speed}x. Zum Wechseln klicken."
+  },
+  "sbProfileTitle": {
+    "message": "SponsorBlock-Kategorien"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "Sponsoren"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "Einleitungen"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "Abspanne"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "Eigenwerbung"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "Interaktionserinnerungen"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "Ohne Musik"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "Vorschauen"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "Füllmaterial"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "Höhepunkte"
+  },
+  "sbProfileActionSkip": {
+    "message": "überspringen"
+  },
+  "sbProfileActionAllow": {
+    "message": "zulassen"
+  },
+  "sbProfileSourceChannel": {
+    "message": "Kanal"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "allgemein"
+  },
+  "sbProfileReset": {
+    "message": "Auf allgemeine Standardwerte zurücksetzen"
+  },
+  "sbProfileChipTitle": {
+    "message": "Klicken, um die SponsorBlock-Kategorien für diesen Kanal festzulegen"
+  },
+  "subtitleDownloadTitle": {
+    "message": "SRT herunterladen (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "Visuelle Filter"
+  },
+  "visualFiltersButtonTitle": {
+    "message": "Visuelle Filter (YTKit)"
+  },
+  "redditNoVideoId": {
+    "message": "Keine Video-ID auf dieser Seite."
+  },
+  "redditSearching": {
+    "message": "Reddit wird durchsucht…"
+  },
+  "redditNoThreads": {
+    "message": "Keine Reddit-Threads zu diesem Video gefunden."
+  },
+  "redditDiscussionsTitle": {
+    "message": "Reddit-Diskussionen"
+  },
+  "redditLoadThreads": {
+    "message": "Threads laden"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "Kapitel als Markdown kopieren (YTKit)"
+  },
+  "playlistQuickRemoveAria": {
+    "message": "Aus Playlist entfernen"
+  },
+  "transcriptAiHandoffLabel": {
+    "message": "Transkript an KI-Tool senden"
+  },
+  "volumeWheelHint": {
+    "message": "Scrollen, um die Lautstärke zu ändern"
+  },
+  "localSummaryButton": {
+    "message": "Lokale Zusammenfassung"
+  },
+  "transcriptBatchStatePending": {
+    "message": "ausstehend"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "läuft"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "fertig"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "fehlgeschlagen"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "{count} Zeile"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "{count} Zeilen"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "Läuft gerade"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "Playlist"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "Kanal"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "Ähnlich"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "Wiedergabeseite"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "Auf dem Bildschirm"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "Lokalen Transkriptindex durchsuchen"
+  },
+  "transcriptIndexInputAria": {
+    "message": "Transkriptindex durchsuchen"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "Transkriptsuche schließen"
+  },
+  "transcriptIndexClear": {
+    "message": "Lokalen Index leeren"
+  },
+  "transcriptIndexClearAria": {
+    "message": "Lokalen Transkriptindex leeren"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "Zum Bestätigen erneut klicken"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "Leeren des lokalen Transkriptindex bestätigen"
+  },
+  "transcriptIndexClearing": {
+    "message": "Wird geleert…"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "Transkripte durchsuchen"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "{count} Treffer"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "{count} Treffer"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "{count} Fehlgriff"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "{count} Fehlgriffe"
+  },
+  "selectorHealthErrorsTplOne": {
+    "message": "{count} Fehler"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "{count} Fehler"
+  },
+  "selectorHealthCaptureNeeded": {
+    "message": "Erfassung nötig"
   }
 }

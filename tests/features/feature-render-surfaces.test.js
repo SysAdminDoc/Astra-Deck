@@ -1592,7 +1592,7 @@ test('researchSpacedReview renders one queue row per video and replaces the prev
 
     feature._renderBatchQueue([
         { videoId: 'aaaaaaaaaaa', title: 'First video', source: 'playlist' },
-        { videoId: 'bbbbbbbbbbb', title: '', source: 'feed' }
+        { videoId: 'bbbbbbbbbbb', title: '', source: 'visible' }
     ], null);
 
     const panel = feature._batchPanel;
@@ -1601,8 +1601,10 @@ test('researchSpacedReview renders one queue row per video and replaces the prev
     assert.equal(rows.length, 2);
     assert.deepEqual(Array.from(rows, (row) => row.dataset.videoId), ['aaaaaaaaaaa', 'bbbbbbbbbbb']);
     assert.deepEqual(textOf(panel, 'ytkit-transcript-batch-name'), ['First video', 'bbbbbbbbbbb']);
+    // The row names where a video came from in words; the source id stays in
+    // the data, so a reader never sees "visible" or "playlist".
     assert.deepEqual(textOf(panel, 'ytkit-transcript-batch-meta'),
-        ['playlist - aaaaaaaaaaa', 'feed - bbbbbbbbbbb']);
+        ['Playlist - aaaaaaaaaaa', 'On screen - bbbbbbbbbbb']);
     assert.deepEqual(Array.from(collect(panel, 'ytkit-transcript-batch-status'), (s) => s.dataset.state),
         ['pending', 'pending']);
     assert.equal(textOf(panel, 'ytkit-transcript-batch-summary')[0],

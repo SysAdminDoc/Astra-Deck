@@ -10447,5 +10447,311 @@
   },
   "videoHiderUnmarkWatchedNamedTpl": {
     "message": "Снять отметку «просмотрено»: {title}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "Вернуть: {label}"
+  },
+  "commentRepliesCollapse": {
+    "message": "Свернуть ответы"
+  },
+  "commentRepliesExpand": {
+    "message": "Развернуть ответы"
+  },
+  "commentCreatorBadge": {
+    "message": "Автор"
+  },
+  "dlWatchActionLabel": {
+    "message": "Скачать"
+  },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "Локальные загрузки"
+  },
+  "quickLinksMenuAria": {
+    "message": "Меню быстрых ссылок"
+  },
+  "quickLinksEmptyTitle": {
+    "message": "Быстрых ссылок пока нет"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "Добавьте несколько адресов, чтобы этот лаунчер стал быстрой отправной точкой."
+  },
+  "reversePlaylistButton": {
+    "message": "Обратный порядок"
+  },
+  "reversePlaylistTitle": {
+    "message": "Сначала самые старые"
+  },
+  "rssFeedLinkTitle": {
+    "message": "RSS-лента"
+  },
+  "screenshotCapture": {
+    "message": "Сделать снимок"
+  },
+  "screenshotSaving": {
+    "message": "Сохранение снимка…"
+  },
+  "screenshotSaved": {
+    "message": "Снимок сохранён"
+  },
+  "screenshotFailedRetry": {
+    "message": "Не удалось сделать снимок. Повторить"
+  },
+  "abLoopTitle": {
+    "message": "Цикл A-B: первый щелчок задаёт A, второй задаёт B, третий сбрасывает"
+  },
+  "fineSpeedBadgeTitle": {
+    "message": "Прокрутите, чтобы изменить скорость (0.1x-16x)"
+  },
+  "loadMoreButton": {
+    "message": "Загрузить ещё"
+  },
+  "popOutPlayerTitle": {
+    "message": "Плавающий плеер (YTKit)"
+  },
+  "chapterNavPrevTitle": {
+    "message": "Предыдущая глава"
+  },
+  "chapterNavNextTitle": {
+    "message": "Следующая глава"
+  },
+  "videoLoopToggleTitle": {
+    "message": "Переключить повтор"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "Видео YouTube с возрастным ограничением"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "Сейчас играет"
+  },
+  "miniPlayerPause": {
+    "message": "Приостановить видео"
+  },
+  "miniPlayerPlay": {
+    "message": "Воспроизвести видео"
+  },
+  "miniPlayerDismiss": {
+    "message": "Закрыть панель мини-плеера"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "Показать или скрыть статистику"
+  },
+  "playbackStatsToggleAria": {
+    "message": "Показать или скрыть наложение статистики воспроизведения"
+  },
+  "copyVideoTitleIdle": {
+    "message": "Копировать название видео"
+  },
+  "copyVideoTitleCopying": {
+    "message": "Копирование названия видео…"
+  },
+  "copyVideoTitleCopied": {
+    "message": "Название видео скопировано"
+  },
+  "copyVideoTitleFailed": {
+    "message": "Не удалось скопировать. Повторить"
+  },
+  "watchLaterQuickSaving": {
+    "message": "Сохранение в «Смотреть позже»…"
+  },
+  "watchLaterQuickSaved": {
+    "message": "Сохранено в «Смотреть позже»"
+  },
+  "watchLaterQuickFailed": {
+    "message": "Не удалось сохранить в «Смотреть позже»"
+  },
+  "watchLaterQuickSave": {
+    "message": "Сохранить в «Смотреть позже»"
+  },
+  "playlistSearchAria": {
+    "message": "Поиск по плейлисту"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "Подписчики канала: {count}"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "Текущая скорость воспроизведения {speed}"
+  },
+  "speedPresetsAria": {
+    "message": "Предустановки скорости воспроизведения"
+  },
+  "speedPresetsTitle": {
+    "message": "Предустановки скорости"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "Установить скорость {speed}x"
+  },
+  "shortsSpeedChipAriaTpl": {
+    "message": "Скорость Shorts {speed}x. Нажмите, чтобы переключить."
+  },
+  "sbProfileTitle": {
+    "message": "Категории SponsorBlock"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "Спонсоры"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "Вступления"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "Концовки"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "Самореклама"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "Призывы к действию"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "Без музыки"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "Превью"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "Филлер"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "Главное"
+  },
+  "sbProfileActionSkip": {
+    "message": "пропускать"
+  },
+  "sbProfileActionAllow": {
+    "message": "не пропускать"
+  },
+  "sbProfileSourceChannel": {
+    "message": "канал"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "общая"
+  },
+  "sbProfileReset": {
+    "message": "Сбросить к общим настройкам"
+  },
+  "sbProfileChipTitle": {
+    "message": "Нажмите, чтобы настроить категории SponsorBlock для этого канала"
+  },
+  "subtitleDownloadTitle": {
+    "message": "Скачать SRT (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "Визуальные фильтры"
+  },
+  "visualFiltersButtonTitle": {
+    "message": "Визуальные фильтры (YTKit)"
+  },
+  "redditNoVideoId": {
+    "message": "На этой странице нет ID видео."
+  },
+  "redditSearching": {
+    "message": "Поиск на Reddit…"
+  },
+  "redditNoThreads": {
+    "message": "Обсуждений этого видео на Reddit не найдено."
+  },
+  "redditDiscussionsTitle": {
+    "message": "Обсуждения на Reddit"
+  },
+  "redditLoadThreads": {
+    "message": "Загрузить обсуждения"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "Копировать главы в Markdown (YTKit)"
+  },
+  "playlistQuickRemoveAria": {
+    "message": "Удалить из плейлиста"
+  },
+  "transcriptAiHandoffLabel": {
+    "message": "Отправить транскрипт в ИИ-инструмент"
+  },
+  "volumeWheelHint": {
+    "message": "Прокрутите, чтобы изменить громкость"
+  },
+  "localSummaryButton": {
+    "message": "Локальная сводка"
+  },
+  "transcriptBatchStatePending": {
+    "message": "в очереди"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "выполняется"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "готово"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "ошибка"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "Фрагментов: {count}"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "Фрагментов: {count}"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "Сейчас играет"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "Плейлист"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "Канал"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "Похожее"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "Страница просмотра"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "На экране"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "Поиск по локальному индексу транскриптов"
+  },
+  "transcriptIndexInputAria": {
+    "message": "Поиск по индексу транскриптов"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "Закрыть поиск по транскриптам"
+  },
+  "transcriptIndexClear": {
+    "message": "Очистить локальный индекс"
+  },
+  "transcriptIndexClearAria": {
+    "message": "Очистить локальный индекс транскриптов"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "Нажмите ещё раз для подтверждения"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "Подтвердить очистку локального индекса транскриптов"
+  },
+  "transcriptIndexClearing": {
+    "message": "Очистка…"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "Поиск по транскриптам"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "Совпадений: {count}"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "Совпадений: {count}"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "Промахов: {count}"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "Промахов: {count}"
+  },
+  "selectorHealthErrorsTplOne": {
+    "message": "Ошибок: {count}"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "Ошибок: {count}"
+  },
+  "selectorHealthCaptureNeeded": {
+    "message": "нужен снимок"
   }
 }

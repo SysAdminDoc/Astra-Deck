@@ -10447,5 +10447,311 @@
   },
   "videoHiderUnmarkWatchedNamedTpl": {
     "message": "Desmarcar como visto: {title}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "Restaurar: {label}"
+  },
+  "commentRepliesCollapse": {
+    "message": "Contraer respuestas"
+  },
+  "commentRepliesExpand": {
+    "message": "Expandir respuestas"
+  },
+  "commentCreatorBadge": {
+    "message": "OP"
+  },
+  "dlWatchActionLabel": {
+    "message": "Descargar"
+  },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "Descargas locales"
+  },
+  "quickLinksMenuAria": {
+    "message": "Menú de enlaces rápidos"
+  },
+  "quickLinksEmptyTitle": {
+    "message": "Aún no hay enlaces rápidos"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "Añade algunos destinos para convertir este lanzador en un punto de partida más rápido."
+  },
+  "reversePlaylistButton": {
+    "message": "Invertir"
+  },
+  "reversePlaylistTitle": {
+    "message": "Reproducir primero los más antiguos"
+  },
+  "rssFeedLinkTitle": {
+    "message": "Feed RSS"
+  },
+  "screenshotCapture": {
+    "message": "Capturar pantalla"
+  },
+  "screenshotSaving": {
+    "message": "Guardando captura…"
+  },
+  "screenshotSaved": {
+    "message": "Captura guardada"
+  },
+  "screenshotFailedRetry": {
+    "message": "Error en la captura. Reintentar"
+  },
+  "abLoopTitle": {
+    "message": "Bucle A-B: un clic fija A, otro fija B y otro más lo borra"
+  },
+  "fineSpeedBadgeTitle": {
+    "message": "Desplázate para ajustar la velocidad (0.1x-16x)"
+  },
+  "loadMoreButton": {
+    "message": "Cargar más"
+  },
+  "popOutPlayerTitle": {
+    "message": "Player emergente (YTKit)"
+  },
+  "chapterNavPrevTitle": {
+    "message": "Capítulo anterior"
+  },
+  "chapterNavNextTitle": {
+    "message": "Capítulo siguiente"
+  },
+  "videoLoopToggleTitle": {
+    "message": "Activar o desactivar el bucle"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "Video de YouTube con restricción de edad"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "Reproduciendo ahora"
+  },
+  "miniPlayerPause": {
+    "message": "Pausar video"
+  },
+  "miniPlayerPlay": {
+    "message": "Reproducir video"
+  },
+  "miniPlayerDismiss": {
+    "message": "Cerrar la barra de reproductor mini"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "Mostrar u ocultar estadísticas"
+  },
+  "playbackStatsToggleAria": {
+    "message": "Mostrar u ocultar la superposición de estadísticas de reproducción"
+  },
+  "copyVideoTitleIdle": {
+    "message": "Copiar título del video"
+  },
+  "copyVideoTitleCopying": {
+    "message": "Copiando título del video…"
+  },
+  "copyVideoTitleCopied": {
+    "message": "Título del video copiado"
+  },
+  "copyVideoTitleFailed": {
+    "message": "No se pudo copiar. Reintentar"
+  },
+  "watchLaterQuickSaving": {
+    "message": "Guardando en Ver más tarde…"
+  },
+  "watchLaterQuickSaved": {
+    "message": "Guardado en Ver más tarde"
+  },
+  "watchLaterQuickFailed": {
+    "message": "No se pudo guardar en Ver más tarde"
+  },
+  "watchLaterQuickSave": {
+    "message": "Guardar en Ver más tarde"
+  },
+  "playlistSearchAria": {
+    "message": "Buscar en la lista de reproducción"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "Suscriptores del canal: {count}"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "Velocidad de reproducción actual {speed}"
+  },
+  "speedPresetsAria": {
+    "message": "Velocidades de reproducción predefinidas"
+  },
+  "speedPresetsTitle": {
+    "message": "Velocidades predefinidas"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "Establecer la velocidad en {speed}x"
+  },
+  "shortsSpeedChipAriaTpl": {
+    "message": "Velocidad de los Shorts {speed}x. Haz clic para cambiarla."
+  },
+  "sbProfileTitle": {
+    "message": "Categorías de SponsorBlock"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "Patrocinios"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "Introducciones"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "Cierres"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "Autopromoción"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "Recordatorios de interacción"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "Sin música"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "Avances"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "Relleno"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "Momentos destacados"
+  },
+  "sbProfileActionSkip": {
+    "message": "saltar"
+  },
+  "sbProfileActionAllow": {
+    "message": "permitir"
+  },
+  "sbProfileSourceChannel": {
+    "message": "canal"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "general"
+  },
+  "sbProfileReset": {
+    "message": "Restablecer los valores generales"
+  },
+  "sbProfileChipTitle": {
+    "message": "Haz clic para configurar las categorías de SponsorBlock de este canal"
+  },
+  "subtitleDownloadTitle": {
+    "message": "Descargar SRT (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "Filtros visuales"
+  },
+  "visualFiltersButtonTitle": {
+    "message": "Filtros visuales (YTKit)"
+  },
+  "redditNoVideoId": {
+    "message": "No hay ID de video en esta página."
+  },
+  "redditSearching": {
+    "message": "Buscando en Reddit…"
+  },
+  "redditNoThreads": {
+    "message": "No se encontraron hilos de Reddit sobre este video."
+  },
+  "redditDiscussionsTitle": {
+    "message": "Conversaciones de Reddit"
+  },
+  "redditLoadThreads": {
+    "message": "Cargar hilos"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "Copiar capítulos como Markdown (YTKit)"
+  },
+  "playlistQuickRemoveAria": {
+    "message": "Quitar de la lista de reproducción"
+  },
+  "transcriptAiHandoffLabel": {
+    "message": "Enviar la transcripción a una herramienta de IA"
+  },
+  "volumeWheelHint": {
+    "message": "Desplázate para cambiar el volumen"
+  },
+  "localSummaryButton": {
+    "message": "Resumen local"
+  },
+  "transcriptBatchStatePending": {
+    "message": "pendiente"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "en curso"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "listo"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "error"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "{count} segmento"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "{count} segmentos"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "Reproduciendo"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "Lista"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "Canal"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "Relacionado"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "Página de reproducción"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "En pantalla"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "Buscar en el índice local de transcripciones"
+  },
+  "transcriptIndexInputAria": {
+    "message": "Buscar en el índice de transcripciones"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "Cerrar la búsqueda de transcripciones"
+  },
+  "transcriptIndexClear": {
+    "message": "Borrar el índice local"
+  },
+  "transcriptIndexClearAria": {
+    "message": "Borrar el índice local de transcripciones"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "Vuelve a pulsar para confirmar"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "Confirmar el borrado del índice local de transcripciones"
+  },
+  "transcriptIndexClearing": {
+    "message": "Borrando…"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "Buscar transcripciones"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "{count} acierto"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "{count} aciertos"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "{count} fallo"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "{count} fallos"
+  },
+  "selectorHealthErrorsTplOne": {
+    "message": "Errores: {count}"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "Errores: {count}"
+  },
+  "selectorHealthCaptureNeeded": {
+    "message": "requiere captura"
   }
 }

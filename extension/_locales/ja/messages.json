@@ -10447,5 +10447,311 @@
   },
   "videoHiderUnmarkWatchedNamedTpl": {
     "message": "視聴済みを解除: {title}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "元に戻す: {label}"
+  },
+  "commentRepliesCollapse": {
+    "message": "返信を折りたたむ"
+  },
+  "commentRepliesExpand": {
+    "message": "返信を展開"
+  },
+  "commentCreatorBadge": {
+    "message": "投稿者"
+  },
+  "dlWatchActionLabel": {
+    "message": "ダウンロード"
+  },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "ローカルダウンロード"
+  },
+  "quickLinksMenuAria": {
+    "message": "クイックリンクメニュー"
+  },
+  "quickLinksEmptyTitle": {
+    "message": "クイックリンクはまだありません"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "よく使う行き先を追加すると、このランチャーがすばやい起点になります。"
+  },
+  "reversePlaylistButton": {
+    "message": "逆順"
+  },
+  "reversePlaylistTitle": {
+    "message": "古い順に再生"
+  },
+  "rssFeedLinkTitle": {
+    "message": "RSS フィード"
+  },
+  "screenshotCapture": {
+    "message": "スクリーンショットを撮る"
+  },
+  "screenshotSaving": {
+    "message": "スクリーンショットを保存中…"
+  },
+  "screenshotSaved": {
+    "message": "スクリーンショットを保存しました"
+  },
+  "screenshotFailedRetry": {
+    "message": "スクリーンショットに失敗しました。再試行"
+  },
+  "abLoopTitle": {
+    "message": "A-B ループ: クリックで A を設定、もう一度で B を設定、さらにもう一度で解除"
+  },
+  "fineSpeedBadgeTitle": {
+    "message": "スクロールで速度を調整 (0.1x-16x)"
+  },
+  "loadMoreButton": {
+    "message": "さらに読み込む"
+  },
+  "popOutPlayerTitle": {
+    "message": "ポップアウトプレーヤー (YTKit)"
+  },
+  "chapterNavPrevTitle": {
+    "message": "前のチャプター"
+  },
+  "chapterNavNextTitle": {
+    "message": "次のチャプター"
+  },
+  "videoLoopToggleTitle": {
+    "message": "ループの切り替え"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "年齢制限のある YouTube 動画"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "再生中"
+  },
+  "miniPlayerPause": {
+    "message": "動画を一時停止"
+  },
+  "miniPlayerPlay": {
+    "message": "動画を再生"
+  },
+  "miniPlayerDismiss": {
+    "message": "ミニプレーヤーバーを閉じる"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "統計の表示切り替え"
+  },
+  "playbackStatsToggleAria": {
+    "message": "再生統計オーバーレイの表示切り替え"
+  },
+  "copyVideoTitleIdle": {
+    "message": "動画タイトルをコピー"
+  },
+  "copyVideoTitleCopying": {
+    "message": "動画タイトルをコピー中…"
+  },
+  "copyVideoTitleCopied": {
+    "message": "動画タイトルをコピーしました"
+  },
+  "copyVideoTitleFailed": {
+    "message": "コピーに失敗しました。再試行"
+  },
+  "watchLaterQuickSaving": {
+    "message": "「後で見る」に保存中…"
+  },
+  "watchLaterQuickSaved": {
+    "message": "「後で見る」に保存しました"
+  },
+  "watchLaterQuickFailed": {
+    "message": "「後で見る」に保存できませんでした"
+  },
+  "watchLaterQuickSave": {
+    "message": "「後で見る」に保存"
+  },
+  "playlistSearchAria": {
+    "message": "再生リスト内を検索"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "チャンネル登録者: {count}"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "現在の再生速度 {speed}"
+  },
+  "speedPresetsAria": {
+    "message": "再生速度のプリセット"
+  },
+  "speedPresetsTitle": {
+    "message": "速度プリセット"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "再生速度を {speed}x にする"
+  },
+  "shortsSpeedChipAriaTpl": {
+    "message": "ショートの再生速度 {speed}x。クリックで切り替え。"
+  },
+  "sbProfileTitle": {
+    "message": "SponsorBlock のカテゴリ"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "スポンサー"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "イントロ"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "エンディング"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "自己宣伝"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "インタラクションの呼びかけ"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "音楽以外"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "プレビュー"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "脱線"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "ハイライト"
+  },
+  "sbProfileActionSkip": {
+    "message": "スキップ"
+  },
+  "sbProfileActionAllow": {
+    "message": "許可"
+  },
+  "sbProfileSourceChannel": {
+    "message": "チャンネル"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "全体"
+  },
+  "sbProfileReset": {
+    "message": "全体の既定値に戻す"
+  },
+  "sbProfileChipTitle": {
+    "message": "クリックしてこのチャンネルの SponsorBlock カテゴリを設定"
+  },
+  "subtitleDownloadTitle": {
+    "message": "SRT をダウンロード (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "ビジュアルフィルター"
+  },
+  "visualFiltersButtonTitle": {
+    "message": "ビジュアルフィルター (YTKit)"
+  },
+  "redditNoVideoId": {
+    "message": "このページには動画 ID がありません。"
+  },
+  "redditSearching": {
+    "message": "Reddit を検索中…"
+  },
+  "redditNoThreads": {
+    "message": "この動画に関する Reddit スレッドは見つかりませんでした。"
+  },
+  "redditDiscussionsTitle": {
+    "message": "Reddit の議論"
+  },
+  "redditLoadThreads": {
+    "message": "スレッドを読み込む"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "チャプターを Markdown でコピー (YTKit)"
+  },
+  "playlistQuickRemoveAria": {
+    "message": "再生リストから削除"
+  },
+  "transcriptAiHandoffLabel": {
+    "message": "文字起こしを AI ツールに送る"
+  },
+  "volumeWheelHint": {
+    "message": "スクロールで音量を変更"
+  },
+  "localSummaryButton": {
+    "message": "ローカル要約"
+  },
+  "transcriptBatchStatePending": {
+    "message": "待機中"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "実行中"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "完了"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "失敗"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "{count} 件"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "{count} 件"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "再生中"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "再生リスト"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "チャンネル"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "関連"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "再生ページ"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "画面上"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "ローカルの文字起こしインデックスを検索"
+  },
+  "transcriptIndexInputAria": {
+    "message": "文字起こしインデックスを検索"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "文字起こし検索を閉じる"
+  },
+  "transcriptIndexClear": {
+    "message": "ローカルインデックスを消去"
+  },
+  "transcriptIndexClearAria": {
+    "message": "ローカルの文字起こしインデックスを消去"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "もう一度押して確定"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "ローカルの文字起こしインデックスの消去を確定"
+  },
+  "transcriptIndexClearing": {
+    "message": "消去中…"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "文字起こしを検索"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "{count} 件ヒット"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "{count} 件ヒット"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "{count} 件ミス"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "{count} 件ミス"
+  },
+  "selectorHealthErrorsTplOne": {
+    "message": "{count} 件エラー"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "{count} 件エラー"
+  },
+  "selectorHealthCaptureNeeded": {
+    "message": "要キャプチャ"
   }
 }

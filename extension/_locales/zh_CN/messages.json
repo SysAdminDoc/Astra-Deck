@@ -10447,5 +10447,311 @@
   },
   "videoHiderUnmarkWatchedNamedTpl": {
     "message": "取消标为已观看：{title}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "恢复：{label}"
+  },
+  "commentRepliesCollapse": {
+    "message": "收起回复"
+  },
+  "commentRepliesExpand": {
+    "message": "展开回复"
+  },
+  "commentCreatorBadge": {
+    "message": "作者"
+  },
+  "dlWatchActionLabel": {
+    "message": "下载"
+  },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "本地下载"
+  },
+  "quickLinksMenuAria": {
+    "message": "快捷链接菜单"
+  },
+  "quickLinksEmptyTitle": {
+    "message": "还没有快捷链接"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "添加几个常用目的地，让这个启动器成为更快的起点。"
+  },
+  "reversePlaylistButton": {
+    "message": "倒序"
+  },
+  "reversePlaylistTitle": {
+    "message": "从最早的开始播放"
+  },
+  "rssFeedLinkTitle": {
+    "message": "RSS 订阅源"
+  },
+  "screenshotCapture": {
+    "message": "截图"
+  },
+  "screenshotSaving": {
+    "message": "正在保存截图…"
+  },
+  "screenshotSaved": {
+    "message": "截图已保存"
+  },
+  "screenshotFailedRetry": {
+    "message": "截图失败。重试"
+  },
+  "abLoopTitle": {
+    "message": "A-B 循环：点击设置 A，再次点击设置 B，再点一次清除"
+  },
+  "fineSpeedBadgeTitle": {
+    "message": "滚动以调整速度 (0.1x-16x)"
+  },
+  "loadMoreButton": {
+    "message": "加载更多"
+  },
+  "popOutPlayerTitle": {
+    "message": "弹出播放器 (YTKit)"
+  },
+  "chapterNavPrevTitle": {
+    "message": "上一章节"
+  },
+  "chapterNavNextTitle": {
+    "message": "下一章节"
+  },
+  "videoLoopToggleTitle": {
+    "message": "切换循环"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "有年龄限制的 YouTube 视频"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "正在播放"
+  },
+  "miniPlayerPause": {
+    "message": "暂停视频"
+  },
+  "miniPlayerPlay": {
+    "message": "播放视频"
+  },
+  "miniPlayerDismiss": {
+    "message": "关闭迷你播放器栏"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "切换统计"
+  },
+  "playbackStatsToggleAria": {
+    "message": "切换播放统计覆盖层"
+  },
+  "copyVideoTitleIdle": {
+    "message": "复制视频标题"
+  },
+  "copyVideoTitleCopying": {
+    "message": "正在复制视频标题…"
+  },
+  "copyVideoTitleCopied": {
+    "message": "已复制视频标题"
+  },
+  "copyVideoTitleFailed": {
+    "message": "复制失败。重试"
+  },
+  "watchLaterQuickSaving": {
+    "message": "正在保存到稍后观看…"
+  },
+  "watchLaterQuickSaved": {
+    "message": "已保存到稍后观看"
+  },
+  "watchLaterQuickFailed": {
+    "message": "无法保存到稍后观看"
+  },
+  "watchLaterQuickSave": {
+    "message": "保存到稍后观看"
+  },
+  "playlistSearchAria": {
+    "message": "搜索播放列表项目"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "频道订阅者：{count}"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "当前播放速度 {speed}"
+  },
+  "speedPresetsAria": {
+    "message": "播放速度预设"
+  },
+  "speedPresetsTitle": {
+    "message": "速度预设"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "将播放速度设为 {speed}x"
+  },
+  "shortsSpeedChipAriaTpl": {
+    "message": "Shorts 播放速度 {speed}x。点击切换。"
+  },
+  "sbProfileTitle": {
+    "message": "SponsorBlock 类别"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "赞助"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "片头"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "片尾"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "自我推广"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "互动提醒"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "非音乐"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "预告"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "闲聊"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "精彩片段"
+  },
+  "sbProfileActionSkip": {
+    "message": "跳过"
+  },
+  "sbProfileActionAllow": {
+    "message": "允许"
+  },
+  "sbProfileSourceChannel": {
+    "message": "频道"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "全局"
+  },
+  "sbProfileReset": {
+    "message": "重置为全局默认值"
+  },
+  "sbProfileChipTitle": {
+    "message": "点击为此频道配置 SponsorBlock 跳过类别"
+  },
+  "subtitleDownloadTitle": {
+    "message": "下载 SRT (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "视觉滤镜"
+  },
+  "visualFiltersButtonTitle": {
+    "message": "视觉滤镜 (YTKit)"
+  },
+  "redditNoVideoId": {
+    "message": "此页面没有视频 ID。"
+  },
+  "redditSearching": {
+    "message": "正在搜索 Reddit…"
+  },
+  "redditNoThreads": {
+    "message": "未找到关于此视频的 Reddit 帖子。"
+  },
+  "redditDiscussionsTitle": {
+    "message": "Reddit 讨论"
+  },
+  "redditLoadThreads": {
+    "message": "加载帖子"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "将章节复制为 Markdown (YTKit)"
+  },
+  "playlistQuickRemoveAria": {
+    "message": "从播放列表中移除"
+  },
+  "transcriptAiHandoffLabel": {
+    "message": "将字幕稿发送到 AI 工具"
+  },
+  "volumeWheelHint": {
+    "message": "滚动以调整音量"
+  },
+  "localSummaryButton": {
+    "message": "本地摘要"
+  },
+  "transcriptBatchStatePending": {
+    "message": "等待中"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "进行中"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "完成"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "失败"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "{count} 条"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "{count} 条"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "正在播放"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "播放列表"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "频道"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "相关"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "播放页"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "屏幕上"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "搜索本地字幕稿索引"
+  },
+  "transcriptIndexInputAria": {
+    "message": "搜索字幕稿索引"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "关闭字幕稿搜索"
+  },
+  "transcriptIndexClear": {
+    "message": "清除本地索引"
+  },
+  "transcriptIndexClearAria": {
+    "message": "清除本地字幕稿索引"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "再次点击以确认"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "确认清除本地字幕稿索引"
+  },
+  "transcriptIndexClearing": {
+    "message": "正在清除…"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "搜索字幕稿"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "命中 {count} 次"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "命中 {count} 次"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "未命中 {count} 次"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "未命中 {count} 次"
+  },
+  "selectorHealthErrorsTplOne": {
+    "message": "错误 {count} 次"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "错误 {count} 次"
+  },
+  "selectorHealthCaptureNeeded": {
+    "message": "需要采集"
   }
 }

@@ -231,7 +231,9 @@ test('Comment Search keeps its rendered copy localized in every shipped locale',
     ));
     assert.ok(baseline.entries['extension/ytkit.js'].count <= 911,
         'the Comment Search pass must retain its 23-literal reduction');
-    assert.ok(baseline.entries['extension/ytkit.js'].strictCount <= 315,
+    // The gate drops strictCount from an entry once it reaches zero and reads
+    // a missing one as zero, so this does the same.
+    assert.ok((baseline.entries['extension/ytkit.js'].strictCount || 0) <= 315,
         'the Comment Search pass must retain its 20 strict-sink reduction');
 
     const localesRoot = path.join(repoRoot, 'extension', '_locales');

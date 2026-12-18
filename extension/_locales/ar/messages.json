@@ -10447,5 +10447,311 @@
   },
   "videoHiderUnmarkWatchedNamedTpl": {
     "message": "إلغاء التعليم كمشاهد: {title}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "استعادة: {label}"
+  },
+  "commentRepliesCollapse": {
+    "message": "طي الردود"
+  },
+  "commentRepliesExpand": {
+    "message": "توسيع الردود"
+  },
+  "commentCreatorBadge": {
+    "message": "الناشر"
+  },
+  "dlWatchActionLabel": {
+    "message": "تنزيل"
+  },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "التنزيلات المحلية"
+  },
+  "quickLinksMenuAria": {
+    "message": "قائمة الروابط السريعة"
+  },
+  "quickLinksEmptyTitle": {
+    "message": "لا توجد روابط سريعة بعد"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "أضف بعض الوجهات ليصبح هذا المشغّل نقطة انطلاق أسرع."
+  },
+  "reversePlaylistButton": {
+    "message": "عكس"
+  },
+  "reversePlaylistTitle": {
+    "message": "تشغيل الأقدم أولاً"
+  },
+  "rssFeedLinkTitle": {
+    "message": "موجز RSS"
+  },
+  "screenshotCapture": {
+    "message": "التقاط لقطة شاشة"
+  },
+  "screenshotSaving": {
+    "message": "جارٍ حفظ لقطة الشاشة…"
+  },
+  "screenshotSaved": {
+    "message": "تم حفظ لقطة الشاشة"
+  },
+  "screenshotFailedRetry": {
+    "message": "فشل التقاط لقطة الشاشة. أعد المحاولة"
+  },
+  "abLoopTitle": {
+    "message": "تكرار A-B: نقرة تحدد A، ونقرة ثانية تحدد B، ونقرة ثالثة تمسح"
+  },
+  "fineSpeedBadgeTitle": {
+    "message": "مرّر لضبط السرعة (0.1x-16x)"
+  },
+  "loadMoreButton": {
+    "message": "تحميل المزيد"
+  },
+  "popOutPlayerTitle": {
+    "message": "مشغّل منفصل (YTKit)"
+  },
+  "chapterNavPrevTitle": {
+    "message": "الفصل السابق"
+  },
+  "chapterNavNextTitle": {
+    "message": "الفصل التالي"
+  },
+  "videoLoopToggleTitle": {
+    "message": "تبديل التكرار"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "فيديو YouTube مقيّد بالعمر"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "قيد التشغيل الآن"
+  },
+  "miniPlayerPause": {
+    "message": "إيقاف الفيديو مؤقتًا"
+  },
+  "miniPlayerPlay": {
+    "message": "تشغيل الفيديو"
+  },
+  "miniPlayerDismiss": {
+    "message": "إغلاق شريط المشغّل المصغّر"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "تبديل الإحصائيات"
+  },
+  "playbackStatsToggleAria": {
+    "message": "تبديل تراكب إحصائيات التشغيل"
+  },
+  "copyVideoTitleIdle": {
+    "message": "نسخ عنوان الفيديو"
+  },
+  "copyVideoTitleCopying": {
+    "message": "جارٍ نسخ عنوان الفيديو…"
+  },
+  "copyVideoTitleCopied": {
+    "message": "تم نسخ عنوان الفيديو"
+  },
+  "copyVideoTitleFailed": {
+    "message": "فشل النسخ. أعد المحاولة"
+  },
+  "watchLaterQuickSaving": {
+    "message": "جارٍ الحفظ في المشاهدة لاحقاً…"
+  },
+  "watchLaterQuickSaved": {
+    "message": "تم الحفظ في المشاهدة لاحقاً"
+  },
+  "watchLaterQuickFailed": {
+    "message": "تعذّر الحفظ في المشاهدة لاحقاً"
+  },
+  "watchLaterQuickSave": {
+    "message": "حفظ في المشاهدة لاحقاً"
+  },
+  "playlistSearchAria": {
+    "message": "البحث في عناصر قائمة التشغيل"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "مشتركو القناة: {count}"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "سرعة التشغيل الحالية {speed}"
+  },
+  "speedPresetsAria": {
+    "message": "إعدادات سرعة التشغيل المسبقة"
+  },
+  "speedPresetsTitle": {
+    "message": "سرعات مسبقة"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "ضبط سرعة التشغيل على {speed}x"
+  },
+  "shortsSpeedChipAriaTpl": {
+    "message": "سرعة تشغيل Shorts {speed}x. انقر للتبديل."
+  },
+  "sbProfileTitle": {
+    "message": "فئات SponsorBlock"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "الرعاة"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "المقدمات"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "الخاتمات"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "الترويج الذاتي"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "تذكيرات التفاعل"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "غير موسيقي"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "المعاينات"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "الحشو"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "أبرز اللحظات"
+  },
+  "sbProfileActionSkip": {
+    "message": "تخطٍّ"
+  },
+  "sbProfileActionAllow": {
+    "message": "سماح"
+  },
+  "sbProfileSourceChannel": {
+    "message": "قناة"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "عام"
+  },
+  "sbProfileReset": {
+    "message": "إعادة التعيين إلى الإعدادات العامة"
+  },
+  "sbProfileChipTitle": {
+    "message": "انقر لضبط فئات تخطي SponsorBlock لهذه القناة"
+  },
+  "subtitleDownloadTitle": {
+    "message": "تنزيل SRT (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "الفلاتر المرئية"
+  },
+  "visualFiltersButtonTitle": {
+    "message": "الفلاتر المرئية (YTKit)"
+  },
+  "redditNoVideoId": {
+    "message": "لا يوجد معرّف فيديو في هذه الصفحة."
+  },
+  "redditSearching": {
+    "message": "جارٍ البحث في Reddit…"
+  },
+  "redditNoThreads": {
+    "message": "لم يُعثر على نقاشات Reddit لهذا الفيديو."
+  },
+  "redditDiscussionsTitle": {
+    "message": "نقاشات Reddit"
+  },
+  "redditLoadThreads": {
+    "message": "تحميل النقاشات"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "نسخ الفصول بصيغة Markdown (YTKit)"
+  },
+  "playlistQuickRemoveAria": {
+    "message": "إزالة من قائمة التشغيل"
+  },
+  "transcriptAiHandoffLabel": {
+    "message": "إرسال النص المكتوب إلى أداة ذكاء اصطناعي"
+  },
+  "volumeWheelHint": {
+    "message": "مرّر لتغيير مستوى الصوت"
+  },
+  "localSummaryButton": {
+    "message": "ملخص محلي"
+  },
+  "transcriptBatchStatePending": {
+    "message": "قيد الانتظار"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "قيد التنفيذ"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "تم"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "فشل"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "عدد المقاطع: {count}"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "عدد المقاطع: {count}"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "قيد التشغيل"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "قائمة التشغيل"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "القناة"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "ذو صلة"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "صفحة المشاهدة"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "على الشاشة"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "البحث في فهرس النصوص المحلي"
+  },
+  "transcriptIndexInputAria": {
+    "message": "البحث في فهرس النصوص"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "إغلاق البحث في النصوص"
+  },
+  "transcriptIndexClear": {
+    "message": "مسح الفهرس المحلي"
+  },
+  "transcriptIndexClearAria": {
+    "message": "مسح فهرس النصوص المحلي"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "انقر مرة أخرى للتأكيد"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "تأكيد مسح فهرس النصوص المحلي"
+  },
+  "transcriptIndexClearing": {
+    "message": "جارٍ المسح…"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "البحث في النصوص"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "مطابقات: {count}"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "مطابقات: {count}"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "إخفاقات: {count}"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "إخفاقات: {count}"
+  },
+  "selectorHealthErrorsTplOne": {
+    "message": "أخطاء: {count}"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "أخطاء: {count}"
+  },
+  "selectorHealthCaptureNeeded": {
+    "message": "يلزم التقاط"
   }
 }
