@@ -483,8 +483,11 @@ test('bookmark and watch-history stores sanitise what they persist', () => {
     assert.deepEqual(Object.keys(loaded.days), [], 'a load drops malformed day buckets');
     assert.equal(loaded.total, 0, 'and normalises a negative total');
     const writtenStats = tracker._writeStats(loaded);
-    assert.equal(persisted.get(tracker._storageKey), writtenStats,
+    assert.equal(JSON.stringify(persisted.get(tracker._storageKey)), JSON.stringify(writtenStats),
         'and what the tracker persists is the sanitised ledger');
+    // A copy: later ticks grow the tracker's own object in place, and a save
+    // still queued must not grow with it (a merge would count them twice).
+    assert.ok(persisted.get(tracker._storageKey) !== writtenStats, 'the queued save is a snapshot');
 
     assertUserscriptShips('ytkit.js');
 });

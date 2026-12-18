@@ -388,6 +388,112 @@
         if (waiting.length === 0) unechoedWrites.delete(key);
     }
 
+    // Two tabs editing one key inside the same save window. Without a merge,
+    // the report of the other tab's write is dropped above (this tab's own
+    // write is newer and lands after it), so the later write wins whole: a
+    // video hidden in one tab vanished when another tab hid a different one,
+    // and two tabs playing at once each dropped watch time the other counted.
+    // A key with a resolver is merged three ways instead. `base` is what the
+    // store held before the other tab's write (the change's oldValue), so
+    // `local` minus `base` is this tab's unsaved edit and `remote` minus
+    // `base` is the other tab's. The result keeps both.
+    const storageMergeResolvers = new Map();
+
+    function registerStorageMergeResolver(key, resolver) {
+        if (typeof key !== 'string' || !key) return () => {};
+        if (typeof resolver !== 'function') {
+            storageMergeResolvers.delete(key);
+            return () => {};
+        }
+        storageMergeResolvers.set(key, resolver);
+        return () => {
+            if (storageMergeResolvers.get(key) === resolver) storageMergeResolvers.delete(key);
+        };
+    }
+
+    function getStorageMergeResolver(key) {
+        return storageMergeResolvers.get(key) || null;
+    }
+
+    // Runs a resolver and never lets one break the change listener: a resolver
+    // that throws, or hands back nothing, leaves this tab's value in place,
+    // which is what happened before resolvers existed.
+    function resolveStorageMerge(key, local, remote, base) {
+        const resolver = storageMergeResolvers.get(key);
+        if (!resolver) return { merged: false, value: remote };
+        try {
+            const value = resolver({ key, local, remote, base });
+            if (value === undefined) return { merged: false, value: local };
+            return { merged: true, value };
+        } catch (error) {
+            console.warn(`[YTKit] Storage merge for ${key} failed; keeping this tab's value.`, error);
+            return { merged: false, value: local };
+        }
+    }
+
+    // A list whose items have an identity (a video id, a channel's id, handle
+    // or URL). The other tab's additions and removals are replayed onto this
+    // tab's list, so the order stays this tab's and a merge that changes
+    // nothing returns an equal list (no write goes out for it). `identify`
+    // returns one key or several; two items are the same when any key matches.
+    function mergeIdentityList(identify = (item) => item) {
+        const keysOf = (item) => {
+            let keys;
+            try { keys = identify(item); } catch (_) { keys = null; /* reason: an item the identity can't read has no keys and is kept as is */ }
+            const list = Array.isArray(keys) ? keys : [keys];
+            return list.filter((key) => key !== null && key !== undefined && key !== '').map(String);
+        };
+        const keySetOf = (items) => {
+            const keys = new Set();
+            for (const item of items) for (const key of keysOf(item)) keys.add(key);
+            return keys;
+        };
+        const within = (keys, item) => keysOf(item).some((key) => keys.has(key));
+        return ({ local, remote, base }) => {
+            const localList = Array.isArray(local) ? local : [];
+            const remoteList = Array.isArray(remote) ? remote : [];
+            const baseList = Array.isArray(base) ? base : [];
+            const baseKeys = keySetOf(baseList);
+            const remoteKeys = keySetOf(remoteList);
+            // Items the other tab removed: there before, gone from its write.
+            const removedKeys = keySetOf(baseList.filter((item) => !within(remoteKeys, item)));
+            const merged = localList.filter((item) => !within(removedKeys, item));
+            const mergedKeys = keySetOf(merged);
+            for (const item of remoteList) {
+                // Only what the other tab added. An item this tab removed since
+                // the base is in the base, so it stays removed.
+                if (within(baseKeys, item) || within(mergedKeys, item)) continue;
+                merged.push(item);
+                for (const key of keysOf(item)) mergedKeys.add(key);
+            }
+            return merged;
+        };
+    }
+
+    // A ledger of seconds per day plus a running total (Watch Time Tracker).
+    // Both tabs only ever add, so this tab's growth since the base is added on
+    // top of the other tab's value. A shrink (old days pruned) is not a delta.
+    function mergeNumericLedger({ local, remote, base }) {
+        const plainObject = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
+        const amount = (value) => {
+            const number = Number(value);
+            return Number.isFinite(number) ? number : 0;
+        };
+        const localLedger = plainObject(local);
+        const remoteLedger = plainObject(remote);
+        const baseLedger = plainObject(base);
+        const localDays = plainObject(localLedger.days);
+        const baseDays = plainObject(baseLedger.days);
+        const merged = { ...remoteLedger, days: { ...plainObject(remoteLedger.days) } };
+        for (const [day, seconds] of Object.entries(localDays)) {
+            const growth = amount(seconds) - amount(baseDays[day]);
+            if (growth > 0) merged.days[day] = amount(merged.days[day]) + growth;
+        }
+        const totalGrowth = amount(localLedger.total) - amount(baseLedger.total);
+        if (totalGrowth > 0) merged.total = amount(remoteLedger.total) + totalGrowth;
+        return merged;
+    }
+
     // A caller may go on changing the array or object it handed over (Video
     // Hider pushes its next hide onto the list it just saved). The value that
     // waits for its echo is a copy of what was sent, the way JSON sees it, or
@@ -677,7 +783,27 @@
                 const normalizedChanges = {};
                 for (const [key, change] of Object.entries(changes)) {
                     if (privateMemoryKeys.has(key)) continue;
-                    if (isSupersededByLocalWrite(key, change)) continue;
+                    // Decided before isSupersededByLocalWrite, which consumes
+                    // this tab's echoes from the waiting list.
+                    const ownEcho = 'newValue' in change
+                        && (unechoedWrites.get(key) || []).some((entry) => sameStoredValue(entry.value, change.newValue));
+                    if (isSupersededByLocalWrite(key, change)) {
+                        // Another tab's write that landed before this tab's
+                        // queued or unechoed one. Ours lands last, so it has
+                        // to carry the other tab's edit too.
+                        if (ownEcho || !('newValue' in change) || !storageMergeResolvers.has(key)) continue;
+                        const local = extensionStateCache[key];
+                        const { merged, value } = resolveStorageMerge(key, local, change.newValue, change.oldValue);
+                        if (!merged || sameStoredValue(value, local)) continue;
+                        extensionStateCache[key] = value;
+                        // Still queued: the queued payload becomes the merge,
+                        // so no extra write. Already sent: one more write, so
+                        // the merge is what the store ends up holding.
+                        pendingStorageWrites[key] = value;
+                        schedulePendingStorageFlush();
+                        normalizedChanges[key] = { oldValue: local, newValue: value };
+                        continue;
+                    }
                     if ('newValue' in change) {
                         extensionStateCache[key] = change.newValue;
                         preloadWindowDeletions.delete(key);
@@ -705,8 +831,12 @@
     Object.assign(core, {
         createYouTubeStateManager,
         flushPendingStorageWrites,
+        getStorageMergeResolver,
         getStoragePreloadError,
         hasPrivateMemoryKeys,
+        mergeIdentityList,
+        mergeNumericLedger,
+        registerStorageMergeResolver,
         installStorageChangeListener,
         installStorageFlushGuards,
         onPrivateMemoryWrite,

@@ -2337,11 +2337,29 @@ const STORAGE_KEYS = Object.freeze({
                 },
                 set(key, value) { _cache[key] = value; },
                 setSync(key, value) { _cache[key] = value; },
-                syncFromExternal(key, value) { if (value === undefined) delete _cache[key]; else _cache[key] = value; },
+                syncFromExternal(key, value) { if (value === undefined) delete _cache[key]; else _cache[key] = value; return value; },
+                registerMergeResolver() { /* no-op in fallback */ },
                 _initUnloadFlush() { /* no-op in fallback */ }
             };
         })();
     StorageManager._initUnloadFlush();
+
+    // Keys two tabs can edit inside the same save window. Each is merged three
+    // ways on an incoming change (core/storage.js and the StorageManager both
+    // read this registry), so neither tab's edit is dropped. Video ids are their
+    // own identity; a channel matches on any of its id, handle, vanity or URL.
+    (() => {
+        const core = globalThis.YTKitCore || {};
+        if (typeof core.registerStorageMergeResolver !== 'function') return;
+        const byVideoId = core.mergeIdentityList((videoId) => videoId);
+        const byChannel = core.mergeIdentityList((record) => getBlockedChannelIdentityKeys(record));
+        core.registerStorageMergeResolver(STORAGE_KEYS.hiddenVideos, byVideoId);
+        core.registerStorageMergeResolver(STORAGE_KEYS.allowedVideos, byVideoId);
+        core.registerStorageMergeResolver(STORAGE_KEYS.markedWatchedVideos, byVideoId);
+        core.registerStorageMergeResolver(STORAGE_KEYS.blockedChannels, byChannel);
+        core.registerStorageMergeResolver(STORAGE_KEYS.allowedChannels, byChannel);
+        core.registerStorageMergeResolver(STORAGE_KEYS.watchTime, core.mergeNumericLedger);
+    })();
 
 
     //  TRANSCRIPT SERVICE - Multi-Method Extraction with Failover
@@ -7528,8 +7546,10 @@ const STORAGE_KEYS = Object.freeze({
             const localEcho = StorageManager.consumeLocalEcho(key, change?.newValue)
                 || (key === STORAGE_KEYS.settings && StorageManager.consumeLocalEcho(key, settingsEchoForm(change?.newValue)));
             if (localEcho && !options.forceApplyLocal) return;
-            StorageManager.syncFromExternal(key, change?.newValue);
-            filteredChanges[key] = change;
+            // A save of this tab's still waiting on the debounce is merged in,
+            // so features take the merged value, not the bare incoming one.
+            const held = StorageManager.syncFromExternal(key, change?.newValue, change);
+            filteredChanges[key] = held === change?.newValue ? change : { ...change, newValue: held };
         });
 
         if (Object.keys(filteredChanges).length === 0) return;
@@ -19725,6 +19745,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return this._statsCache;
             },
 
+            // The ticks after a save keep adding to _statsCache in place, and
+            // they are also in _pendingDelta. Handing the StorageManager the
+            // same object let those ticks into the queued save, so a merge with
+            // another tab's ledger counted them there and again from the delta.
+            _snapshotForSave(stats) {
+                return { ...stats, days: { ...(stats.days || {}) } };
+            },
+
             _writeStats(stats) {
                 // Persist without re-sanitizing the imported ledger on every tick.
                 // The ledger was already sanitized when it was loaded (via _getStats)
@@ -19735,7 +19763,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     this._dirty = true;
                     return stats;
                 }
-                StorageManager.set(this._storageKey, stats);
+                StorageManager.set(this._storageKey, this._snapshotForSave(stats));
                 this._lastPersist = now;
                 this._dirty = false;
                 this._pendingDelta = this._emptyPendingDelta();
@@ -19744,7 +19772,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             _flushStats() {
                 if (this._dirty && this._statsCache) {
-                    StorageManager.set(this._storageKey, this._statsCache);
+                    StorageManager.set(this._storageKey, this._snapshotForSave(this._statsCache));
                     this._lastPersist = Date.now();
                     this._dirty = false;
                     this._pendingDelta = this._emptyPendingDelta();

@@ -58,6 +58,12 @@ const DEFAULT_ECHO_TTL_MS = 1500;
         const echoTtlMs = Number.isFinite(options.echoTtlMs) && options.echoTtlMs > 0
             ? options.echoTtlMs
             : DEFAULT_ECHO_TTL_MS;
+        // Resolvers registered on this manager win; otherwise the shared
+        // registry in core/storage.js, the one the low-level layer merges with.
+        const sharedMergeResolver = typeof options.getMergeResolver === 'function'
+            ? options.getMergeResolver
+            : (key) => (typeof core.getStorageMergeResolver === 'function' ? core.getStorageMergeResolver(key) : null);
+        const localMergeResolvers = new Map();
 
         const manager = {
             _cache: {},
@@ -174,10 +180,48 @@ const DEFAULT_ECHO_TTL_MS = 1500;
                 return storageWrite(key, value, { immediate: true });
             },
 
-            syncFromExternal(key, value) {
+            registerMergeResolver(key, resolver) {
+                if (typeof key !== 'string' || !key) return;
+                if (typeof resolver === 'function') localMergeResolvers.set(key, resolver);
+                else localMergeResolvers.delete(key);
+            },
+
+            _mergeResolverFor(key) {
+                return localMergeResolvers.get(key) || sharedMergeResolver(key) || null;
+            },
+
+            // Applies another tab's value and returns the value this tab now
+            // holds, which is what callers should hand to features. A key with
+            // a save still waiting on the debounce used to lose that save here
+            // (the dirty flag was cleared under it). With a resolver, the
+            // waiting edit is merged onto the incoming value, three ways against
+            // `change.oldValue`, and saved again only when the merge differs
+            // from what arrived. Equal means the other tab already has this
+            // tab's edit, so no write goes out and no echo can loop back.
+            syncFromExternal(key, value, change) {
+                const resolver = this._dirty.has(key) && value !== undefined ? this._mergeResolverFor(key) : null;
+                if (resolver) {
+                    let merged;
+                    try {
+                        merged = resolver({ key, local: this._cache[key], remote: value, base: change?.oldValue });
+                    } catch (error) {
+                        merged = undefined;
+                        console.warn(`[YTKit] Merge for ${key} failed; the incoming value replaces this tab's.`, error);
+                    }
+                    if (merged !== undefined) {
+                        this._cache[key] = merged;
+                        if (this._serialize(merged) === this._serialize(value)) {
+                            this._dirty.delete(key);
+                        } else {
+                            this._scheduleSave();
+                        }
+                        return merged;
+                    }
+                }
                 if (value === undefined) delete this._cache[key];
                 else this._cache[key] = value;
                 this._dirty.delete(key);
+                return value;
             },
 
             // Idempotent install of beforeunload / yt-navigate-start hooks

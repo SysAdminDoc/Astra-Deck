@@ -13,6 +13,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - A missing AI provider key says so and tells you where to add one. AI Summary and Transcript Q&A used to call it something unexpected, or a rejected key, and the worker's other refusals (a provider the profile rules out, a rate limit) now carry their own reason through to the message.
 - The video right-click menu is a real menu: it takes focus when it opens, arrow keys move through it, Enter and Space press a row without reaching the page, and Escape hands focus back where it was. It also keeps YouTube's own menu from opening under it on the player, and Show transcript goes through YouTube's own button.
 - The anti-adblock and SponsorBlock buttons darken under the pointer instead of brightening, which lifted their white text below the contrast floor.
+- Two YouTube tabs no longer undo each other's edits. Hiding a video, marking one watched, or blocking or allowing a channel in one tab while another tab saved its own change a moment earlier used to keep only the later save, so the first tab's hide came back. Both edits are kept now, and a video one tab unhid stays unhidden.
+- Watch Time Tracker counts every tab's time. With two tabs playing at once, each tab's save could replace the other's, and seconds went missing from the day's total.
 
 ## [4.112.0] (2026-12-14)
 
