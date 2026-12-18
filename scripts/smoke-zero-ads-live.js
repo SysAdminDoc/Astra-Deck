@@ -2297,11 +2297,15 @@ async function runCandidate(candidate, stageDir, options) {
         await client.send('Page.navigate', {
             url: `https://www.youtube.com/results?search_query=${LIVE_WATCH_FIXTURE_ID}`
         });
+        // Wait for a link with a box, not just one in the DOM: on a loaded
+        // machine the results exist a while before they're laid out, and the
+        // click below only takes a visible link.
         await waitForExpression(
             client,
-            `Boolean(document.querySelector('a[href*="/watch?v=${LIVE_WATCH_FIXTURE_ID}"]'))`,
+            `Array.from(document.querySelectorAll('a[href*="/watch?v=${LIVE_WATCH_FIXTURE_ID}"]'))
+                .some((node) => node.getBoundingClientRect().width > 0 && node.getBoundingClientRect().height > 0)`,
             options.timeoutMs,
-            'the pinned search-result watch link'
+            'a visible pinned search-result watch link'
         );
         const spaStart = client.events.length;
         const clicked = await evaluate(client, `(() => {
