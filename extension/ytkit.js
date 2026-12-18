@@ -21125,12 +21125,20 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'maximize',
             _styleEl: null,
 
+            // A lockup's picture (yt-thumbnail-view-model) has no height of its
+            // own: its padding-top keeps it 16:9, so a min-height there would
+            // stack on top of the padding. Its hover preview isn't inside the
+            // card either. YouTube lays one player, ytd-video-preview-loader
+            // under #video-preview, over whichever thumbnail is hovered.
             init() {
                 const css = `
                     ytd-rich-item-renderer ytd-thumbnail { min-height: 180px !important; }
                     ytd-rich-item-renderer ytd-thumbnail img { object-fit: cover !important; }
+                    ytd-rich-item-renderer yt-thumbnail-view-model.ytThumbnailViewModelAspectRatio16By9 { padding-top: max(56.25%, 180px) !important; }
+                    ytd-rich-item-renderer yt-thumbnail-view-model img { object-fit: cover !important; }
                     ytd-moving-thumbnail-renderer { transform: scale(1.1) !important; transform-origin: center !important; z-index: 50 !important; transition: transform 0.2s ease !important; }
                     ytd-rich-item-renderer:hover ytd-moving-thumbnail-renderer { transform: scale(1.15) !important; }
+                    #video-preview .ytdVideoPreviewLoaderVideoPreviewContainer { transform: scale(1.15) !important; transform-origin: center !important; transition: transform 0.2s ease !important; }
                 `;
                 this._styleEl = injectStyle(css, this.id, true);
             },
@@ -27095,7 +27103,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     '#video-title-link',
                     '#meta',
                     '#metadata-line',
-                    'ytd-video-meta-block'
+                    'ytd-video-meta-block',
+                    // Search results draw their 4K and CC badges as
+                    // badge-shape now; a lockup has only its title and any
+                    // badge in its metadata rows.
+                    'yt-badge-supported-renderer badge-shape',
+                    '.ytLockupMetadataViewModelTitle',
+                    '.yt-lockup-metadata-view-model__title',
+                    'yt-content-metadata-view-model badge-shape'
                 ];
 
                 item.querySelectorAll(selectors.join(', ')).forEach((node) => {
@@ -27133,10 +27148,28 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }, delay);
             },
 
+            // The older renderers, plus a lockup that stands on its own (the
+            // watch sidebar). A lockup inside one of them is reached through it.
+            _CARD_SELECTOR: 'ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model',
+            _HOST_SELECTOR: 'ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer',
+            // A lockup's picture is a yt-thumbnail-view-model sized by its
+            // padding. Its link is taller than the picture, so a badge pinned
+            // to the link's bottom would hang below the image.
+            _THUMBNAIL_SELECTORS: Object.freeze(['ytd-thumbnail', 'yt-thumbnail-view-model', '#thumbnail']),
+
+            _findThumbnail(item) {
+                for (const selector of this._THUMBNAIL_SELECTORS) {
+                    const thumbnail = item.querySelector(selector);
+                    if (thumbnail) return thumbnail;
+                }
+                return null;
+            },
+
             _addBadges() {
-                const thumbnails = document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer');
+                const thumbnails = document.querySelectorAll(this._CARD_SELECTOR);
                 thumbnails.forEach(item => {
-                    const thumb = item.querySelector('ytd-thumbnail, #thumbnail');
+                    if (item.matches('yt-lockup-view-model') && item.parentElement?.closest(this._HOST_SELECTOR)) return;
+                    const thumb = this._findThumbnail(item);
                     if (!thumb) return;
                     const quality = this._getResolutionData(item);
                     const existingBadge = item.querySelector('.ytkit-res-badge');
@@ -27164,7 +27197,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 addNavigateRule('videoResolutionBadge', () => this._scheduleAddBadges(1500));
                 addScopedMutationRule(
                     'videoResolutionBadge',
-                    'ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer',
+                    'ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, yt-lockup-view-model',
                     () => this._scheduleAddBadges(800)
                 );
                 this._scheduleAddBadges(1500);
@@ -27671,14 +27704,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     ytd-rich-item-renderer ytd-thumbnail img,
                     ytd-video-renderer ytd-thumbnail img,
                     ytd-grid-video-renderer ytd-thumbnail img,
-                    ytd-compact-video-renderer ytd-thumbnail img {
+                    ytd-compact-video-renderer ytd-thumbnail img,
+                    yt-lockup-view-model yt-thumbnail-view-model img,
+                    ytm-shorts-lockup-view-model yt-thumbnail-view-model img {
                         filter: grayscale(100%) !important;
                         transition: filter 0.3s ease !important;
                     }
                     ytd-rich-item-renderer:hover ytd-thumbnail img,
                     ytd-video-renderer:hover ytd-thumbnail img,
                     ytd-grid-video-renderer:hover ytd-thumbnail img,
-                    ytd-compact-video-renderer:hover ytd-thumbnail img {
+                    ytd-compact-video-renderer:hover ytd-thumbnail img,
+                    yt-lockup-view-model:hover yt-thumbnail-view-model img,
+                    ytm-shorts-lockup-view-model:hover yt-thumbnail-view-model img {
                         filter: grayscale(0%) !important;
                     }
                 `;
@@ -37293,7 +37330,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: 'Restore the original-language thumbnail image on cards whose text was localised. Uses the player response on the watch page and YouTube\'s own same-origin oEmbed endpoint elsewhere, so it needs no extra site access.',
             group: 'Content',
             icon: 'image',
-            _THUMBNAIL_SELECTOR: 'ytd-thumbnail img[src], ytd-playlist-thumbnail img[src], yt-image img[src]',
+            // yt-thumbnail-view-model is the picture of a lockup card (Home,
+            // Subscriptions, channel grids, the watch sidebar).
+            _THUMBNAIL_SELECTOR: 'ytd-thumbnail img[src], ytd-playlist-thumbnail img[src], yt-image img[src], yt-thumbnail-view-model img[src]',
             // Cache oEmbed answers for the page session. A feed scroll can put
             // the same video in front of us repeatedly, and one request per
             // card per tick would be a self-inflicted rate limit.
@@ -37374,23 +37413,31 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
             },
 
+            // `_restore` keeps, per image, what YouTube drew and what was put in
+            // its place. YouTube reuses a card for another video by giving the
+            // same <img> a new src, so an image counts as swapped only while it
+            // still shows the swap; anything else is YouTube's newer picture
+            // and is never overwritten with the old video's.
+            _showsSwap(img) {
+                const entry = this._restore?.get(img);
+                return !!entry && img.getAttribute('src') === entry.applied;
+            },
+
             _applyOriginal(img, rendered, playerResponse, oEmbedThumbnailUrl) {
                 const resolved = resolveOriginalThumbnail?.(rendered, {
                     playerResponse,
                     oEmbedThumbnailUrl
                 });
                 if (!resolved) return false;
-                if (!this._restore.has(img)) this._restore.set(img, rendered);
+                this._restore.set(img, { rendered, applied: resolved.url });
                 img.setAttribute('src', resolved.url);
                 img.dataset.ytkitOriginalThumbnail = resolved.source;
                 // If the original 404s, put back exactly what YouTube rendered
                 // rather than leaving a broken image where a card used to be.
                 img.addEventListener('error', () => {
-                    const previous = this._restore.get(img);
-                    if (previous) {
-                        img.setAttribute('src', previous);
-                        delete img.dataset.ytkitOriginalThumbnail;
-                    }
+                    if (!this._showsSwap(img)) return;
+                    img.setAttribute('src', this._restore.get(img).rendered);
+                    delete img.dataset.ytkitOriginalThumbnail;
                 }, { once: true });
                 return true;
             },
@@ -37401,7 +37448,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     : null;
                 const images = document.querySelectorAll(this._THUMBNAIL_SELECTOR);
                 for (const img of images) {
-                    if (img.dataset.ytkitOriginalThumbnail) continue;
+                    if (img.dataset.ytkitOriginalThumbnail) {
+                        if (this._showsSwap(img)) continue;
+                        // A reused card: start over with the picture it shows now.
+                        delete img.dataset.ytkitOriginalThumbnail;
+                        this._restore.delete(img);
+                    }
                     const rendered = img.getAttribute('src') || '';
                     const videoId = this._videoIdFor(img);
                     if (!videoId) continue;
@@ -37422,6 +37474,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         if (!this._restore) return;
                         if (!meta?.thumbnailUrl || !img.isConnected) return;
                         if (img.dataset.ytkitOriginalThumbnail) return;
+                        // The card may have been handed another video while
+                        // the lookup was out.
+                        if (this._videoIdFor(img) !== videoId) return;
                         this._applyOriginal(img, img.getAttribute('src') || rendered, playerResponse, meta.thumbnailUrl);
                     }, (error) => {
                         // A thumbnail lookup is best effort. Without this the
@@ -37448,7 +37503,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 addNavigateRule(this.id, this._navRule);
                 addScopedMutationRule(
                     this.id,
-                    'ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer',
+                    'ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, yt-lockup-view-model',
                     () => this._schedule(800)
                 );
                 this._schedule(1200);
@@ -37460,10 +37515,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 removeNavigateRule(this.id);
                 removeScopedMutationRule(this.id);
                 this._navRule = null;
-                // Put every swapped image back the way YouTube rendered it.
+                // Put every swapped image back the way YouTube rendered it,
+                // unless YouTube has since given the card another picture.
                 document.querySelectorAll('img[data-ytkit-original-thumbnail]').forEach((img) => {
-                    const previous = this._restore?.get(img);
-                    if (previous) img.setAttribute('src', previous);
+                    if (this._showsSwap(img)) img.setAttribute('src', this._restore.get(img).rendered);
                     delete img.dataset.ytkitOriginalThumbnail;
                 });
                 // Before the state is nulled: the abort makes each pending

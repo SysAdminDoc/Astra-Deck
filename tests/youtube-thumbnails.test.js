@@ -176,6 +176,20 @@ test('the player response wins when it is available', () => {
     assert.equal(resolved.url, `https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`);
 });
 
+test('a watch-sidebar thumbnail never gets the watched video\'s picture', () => {
+    const core = loadThumbnails();
+    const OTHER = 'OtherVideo1';
+    const sidebar = `https://i.ytimg.com/vi/${OTHER}/hqdefault.jpg?sqp=abc&rs=def`;
+    const resolved = core.resolveOriginalThumbnail(sidebar, {
+        playerResponse: {
+            videoDetails: { thumbnail: { thumbnails: [{ url: `https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`, width: 1280 }] } }
+        },
+        oEmbedThumbnailUrl: `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`
+    });
+    assert.equal(resolved.source, 'canonical-url', 'neither the player response nor another video\'s oEmbed answer applies');
+    assert.equal(resolved.url, `https://i.ytimg.com/vi/${OTHER}/hqdefault.jpg`);
+});
+
 test('oEmbed is used on feed cards, where no player response exists', () => {
     const core = loadThumbnails();
     const rendered = `https://i.ytimg.com/vi/${VIDEO_ID}/hq720.jpg?sqp=abc&rs=def`;

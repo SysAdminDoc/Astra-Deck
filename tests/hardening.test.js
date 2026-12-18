@@ -8002,6 +8002,10 @@ test('v4.19.0 buildGrayscaleThumbnailsCss covers the four renderer surfaces and 
         assert.ok(css.includes(renderer.replace(' ytd-thumbnail', ':hover ytd-thumbnail')),
             'hover restore must cover ' + renderer);
     }
+    // Home, Subscriptions, channel grids and the watch sidebar are lockups.
+    assert.ok(css.includes('yt-lockup-view-model yt-thumbnail-view-model img'), 'thumbnail rule must cover lockup cards');
+    assert.ok(css.includes('yt-lockup-view-model:hover yt-thumbnail-view-model img'), 'hover restore must cover lockup cards');
+    assert.ok(css.includes('ytm-shorts-lockup-view-model:hover yt-thumbnail-view-model img'), 'hover restore must cover the Shorts shelf');
     assert.match(css, /filter: grayscale\(100%\) !important;/);
     assert.match(css, /filter: grayscale\(0%\) !important;/);
 });

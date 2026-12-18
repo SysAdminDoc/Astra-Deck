@@ -141,15 +141,20 @@
     // The documented fallback order, in one place so the feature and the tests
     // agree on it. Returns { url, source } or null when nothing beats what is
     // already rendered.
+    // The player response describes the video being watched, not every
+    // thumbnail on the watch page: the sidebar is full of other videos. A
+    // source only counts for a rendered thumbnail of the same video.
     function resolveOriginalThumbnail(rendered, sources = {}) {
+        const renderedVideoId = parseThumbnailUrl(rendered)?.videoId || null;
+        const sameVideo = (url) => !!renderedVideoId && parseThumbnailUrl(url)?.videoId === renderedVideoId;
         const fromPlayer = pickPlayerResponseThumbnail(sources.playerResponse);
-        if (fromPlayer && fromPlayer !== rendered) {
+        if (fromPlayer && fromPlayer !== rendered && sameVideo(fromPlayer)) {
             return { url: fromPlayer, source: 'player-response' };
         }
         const fromOEmbed = typeof sources.oEmbedThumbnailUrl === 'string'
             ? sources.oEmbedThumbnailUrl
             : null;
-        if (fromOEmbed && parseThumbnailUrl(fromOEmbed) && fromOEmbed !== rendered) {
+        if (fromOEmbed && fromOEmbed !== rendered && sameVideo(fromOEmbed)) {
             return { url: fromOEmbed, source: 'oembed' };
         }
         const canonical = canonicalThumbnailUrl(rendered);

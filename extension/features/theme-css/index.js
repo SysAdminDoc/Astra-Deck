@@ -114,19 +114,27 @@
 
     // grayscaleThumbnails: pure constant — no parameters. Returned as a
     // function for symmetry with the other builders so the test surface
-    // can call them uniformly.
+    // can call them uniformly. Home, Subscriptions, channel grids and the
+    // watch sidebar draw yt-lockup-view-model cards, whose picture is a
+    // yt-thumbnail-view-model; the channel avatar sits outside it. The
+    // Shorts shelf draws ytm-shorts-lockup-view-model around the same
+    // yt-thumbnail-view-model picture.
     function buildGrayscaleThumbnailsCss() {
         return '\n                    ytd-rich-item-renderer ytd-thumbnail img,\n'
             + '                    ytd-video-renderer ytd-thumbnail img,\n'
             + '                    ytd-grid-video-renderer ytd-thumbnail img,\n'
-            + '                    ytd-compact-video-renderer ytd-thumbnail img {\n'
+            + '                    ytd-compact-video-renderer ytd-thumbnail img,\n'
+            + '                    yt-lockup-view-model yt-thumbnail-view-model img,\n'
+            + '                    ytm-shorts-lockup-view-model yt-thumbnail-view-model img {\n'
             + '                        filter: grayscale(100%) !important;\n'
             + '                        transition: filter 0.3s ease !important;\n'
             + '                    }\n'
             + '                    ytd-rich-item-renderer:hover ytd-thumbnail img,\n'
             + '                    ytd-video-renderer:hover ytd-thumbnail img,\n'
             + '                    ytd-grid-video-renderer:hover ytd-thumbnail img,\n'
-            + '                    ytd-compact-video-renderer:hover ytd-thumbnail img {\n'
+            + '                    ytd-compact-video-renderer:hover ytd-thumbnail img,\n'
+            + '                    yt-lockup-view-model:hover yt-thumbnail-view-model img,\n'
+            + '                    ytm-shorts-lockup-view-model:hover yt-thumbnail-view-model img {\n'
             + '                        filter: grayscale(0%) !important;\n'
             + '                    }\n                ';
     }
