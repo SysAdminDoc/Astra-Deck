@@ -48,6 +48,13 @@
         'downloading',
         ...COMPANION_POSTPROCESS_STATES
     ]);
+    // The statuses that end the poll (`done` and `error` from older
+    // companions). None of them is a stage, so none sets the active label.
+    const COMPANION_TERMINAL_STATES = new Set(['done', 'complete', 'skipped', 'error', 'failed', 'cancelled']);
+    // While yt-dlp runs, `status` keeps the last post-processor it reported
+    // (a playlist's next video downloads still reading merging) and `step`
+    // follows its output, so these read their stage from `step`.
+    const YTDLP_PHASE_STATES = new Set(['downloading', 'merging', 'extracting']);
 
     function getCompanionPortCatalogue() {
         const catalogue = globalThis.YTKitCore?.companionPorts;
@@ -1876,6 +1883,45 @@
             ytKitDownload(videoUrl, audioOnly);
         }
 
+        // The name of one stage Astra Downloader reports, or null for a value
+        // this build does not know. download.py sets merging and extracting
+        // from yt-dlp's [Merger] and [ExtractAudio] lines, embedding (as
+        // `step` only) while yt-dlp writes metadata, subtitles or a thumbnail
+        // into the file, trimming for a clip cut and transcribing for local
+        // subtitles. All of them used to read Finishing.
+        function companionStageName(stage) {
+            switch (stage) {
+                case 'downloading':
+                case 'fetching':
+                    return t('dlProgressStateDownloading', 'Downloading');
+                case 'merging':
+                    return t('dlProgressStateMerging', 'Merging');
+                case 'extracting':
+                    return t('dlProgressStateExtracting', 'Extracting Audio');
+                case 'embedding':
+                    return t('dlProgressStateEmbedding', 'Embedding Metadata');
+                case 'trimming':
+                    return t('dlProgressStateTrimming', 'Trimming');
+                case 'transcribing':
+                    return t('dlProgressStateTranscribing', 'Generating Subtitles');
+                default:
+                    return null;
+            }
+        }
+
+        // The label for an active download. Trimming and transcribing run
+        // after yt-dlp exits and leave `step` where yt-dlp left it, so their
+        // status wins. A status this build does not know is a later stage it
+        // cannot name, and still reads Finishing.
+        function companionStageLabel(status, step) {
+            if (status && !YTDLP_PHASE_STATES.has(status)) {
+                return companionStageName(status) || t('dlProgressStateFinishing', 'Finishing');
+            }
+            return companionStageName(step)
+                || companionStageName(status)
+                || t('dlProgressStateDownloading', 'Downloading');
+        }
+
         // Show a persistent download progress bar anchored to the bottom of the page.
         function showDownloadProgress(id, token, audioOnly) {
             const panelId = 'ytkit-dl-progress-' + id;
@@ -2138,14 +2184,12 @@
                                 : t('dlProgressQueue', 'Queue'),
                             data.error || t('dlProgressWaiting', 'Waiting')
                         );
-                    } else {
+                    } else if (!COMPANION_TERMINAL_STATES.has(data.status)) {
                         spd.textContent = data.speed || t('dlProgressLocal', 'Local');
                         eta.textContent = data.eta ? t('dlProgressEtaPrefix', 'ETA') + ' ' + data.eta : (p >= 99 ? t('dlProgressWrappingUp', 'Wrapping up') : t('dlProgressInProgress', 'In progress'));
                         setProgressState(
                             'active',
-                            COMPANION_POSTPROCESS_STATES.has(data.status)
-                                ? t('dlProgressStateFinishing', 'Finishing')
-                                : t('dlProgressStateDownloading', 'Downloading'),
+                            companionStageLabel(data.status, data.step),
                             data.eta
                                 ? t('dlProgressActiveEtaTpl', `${p.toFixed(1)}% complete. ${data.eta} remaining.`).replace('{pct}', p.toFixed(1)).replace('{eta}', data.eta)
                                 : t('dlProgressActiveTpl', `${p.toFixed(1)}% complete. Stay on YouTube while Astra Downloader finishes.`).replace('{pct}', p.toFixed(1))
@@ -2199,7 +2243,30 @@
                         setTimeout(() => panel.remove(), 8000);
                         return;
                     }
-                    if (data.status === 'error' || data.status === 'failed' || data.status === 'cancelled') {
+                    if (data.status === 'cancelled') {
+                        stopPolling();
+                        // Someone stopped it in Astra Downloader (or it was
+                        // still queued when the app closed). That is a choice,
+                        // not a failure: it used to read Failed and Needs
+                        // Attention with a Repair button for a downloader that
+                        // was fine. The companion's "Cancelled by user." is
+                        // English, so it only goes to the diagnostic record.
+                        DiagnosticLog?.record?.('download-outcome', `cancelled: ${String(data.error || '').slice(0, 200)}`);
+                        fill.style.width = '0%';
+                        fill.classList.remove('is-error');
+                        fill.classList.remove('is-success');
+                        pct.textContent = '';
+                        spd.textContent = '';
+                        eta.textContent = '';
+                        setProgressState(
+                            'warning',
+                            t('dlProgressStateCancelled', 'Cancelled'),
+                            t('dlProgressCancelledCopy', 'This download was cancelled in Astra Downloader.')
+                        );
+                        setTimeout(() => panel.remove(), 8000);
+                        return;
+                    }
+                    if (data.status === 'error' || data.status === 'failed') {
                         stopPolling();
                         // A companion that names the cause gets the mapped copy
                         // and its own next step. Matching words in its English

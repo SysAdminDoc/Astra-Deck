@@ -404,35 +404,99 @@ test('every downloader failure reads its message and advice from the catalogue',
     }
 });
 
-test('a failed download card shows the localized failure, not the companion text', async () => {
-    const de = catalogue('de');
-    const toasts = [];
+/** Open one progress card and answer its first /status poll with `status`. */
+async function pollProgressCard(status, { t } = {}) {
     const realSetTimeout = globalThis.setTimeout;
     const previousDocument = globalThis.document;
+    const timers = [];
+    const toasts = [];
+    const prompts = [];
     globalThis.document = fakeTreeDocument(() => null);
-    globalThis.setTimeout = () => 0;
+    globalThis.setTimeout = (_callback, ms) => { timers.push(ms); return 0; };
     try {
         const feature = createDownloadUIFeature({
-            t: translator(de),
+            ...(t ? { t } : {}),
             showToast: (message) => toasts.push(String(message)),
-            extensionFetchJson: async () => ({
-                data: { status: 'failed', error_code: 'sign-in-required', error: 'Sign in to confirm you are not a bot' },
-            }),
+            extensionFetchJson: async () => ({ data: status }),
         });
-        feature.MediaDLManager.showInstallPrompt = () => null;
-        feature.showDownloadProgress('job-de', 'tok', false);
+        feature.MediaDLManager.showInstallPrompt = (mode) => { prompts.push(mode); return null; };
+        feature.showDownloadProgress('job1', 'tok', false);
         for (let i = 0; i < 10; i += 1) await new Promise((resolve) => setImmediate(resolve));
+        const panel = globalThis.document.body.children.find((node) => node.id === 'ytkit-dl-progress-job1');
+        return { panel, timers, toasts, prompts };
     } finally {
         globalThis.setTimeout = realSetTimeout;
-    }
-    try {
-        const panel = globalThis.document.body.children.find((node) => node.id === 'ytkit-dl-progress-job-de');
-        const expected = `${de.dlFailureSignInRequired.message} ${de.dlFailureSignInRequiredAdvice.message}`;
-        assert.equal(byClass(panel, 'ytkit-dl-progress__status-copy').textContent, expected);
-        assert.deepEqual(toasts, [expected]);
-    } finally {
         if (previousDocument === undefined) delete globalThis.document;
         else globalThis.document = previousDocument;
+    }
+}
+
+test('a failed download card shows the localized failure, not the companion text', async () => {
+    const de = catalogue('de');
+    const { panel, toasts } = await pollProgressCard(
+        { status: 'failed', error_code: 'sign-in-required', error: 'Sign in to confirm you are not a bot' },
+        { t: translator(de) }
+    );
+    const expected = `${de.dlFailureSignInRequired.message} ${de.dlFailureSignInRequiredAdvice.message}`;
+    assert.equal(byClass(panel, 'ytkit-dl-progress__status-copy').textContent, expected);
+    assert.deepEqual(toasts, [expected]);
+});
+
+// Astra Downloader's /status values (download.py). `status` names merging,
+// extracting, trimming and transcribing; embedding arrives as `step` only.
+// The card read Finishing for every one of them.
+test('the progress card names each stage Astra Downloader reports', async () => {
+    const de = catalogue('de');
+    const cases = [
+        [{ status: 'downloading', step: 'downloading' }, 'dlProgressStateDownloading'],
+        [{ status: 'merging', step: 'merging' }, 'dlProgressStateMerging'],
+        [{ status: 'extracting', step: 'extracting' }, 'dlProgressStateExtracting'],
+        [{ status: 'merging', step: 'embedding' }, 'dlProgressStateEmbedding'],
+        [{ status: 'downloading', step: 'embedding' }, 'dlProgressStateEmbedding'],
+        [{ status: 'trimming', step: 'embedding' }, 'dlProgressStateTrimming'],
+        [{ status: 'transcribing', step: 'merging' }, 'dlProgressStateTranscribing'],
+        // A playlist's next video downloads while `status` still says merging.
+        [{ status: 'merging', step: 'downloading' }, 'dlProgressStateDownloading'],
+        // Companions older than `step`.
+        [{ status: 'merging' }, 'dlProgressStateMerging'],
+        [{ status: 'extracting' }, 'dlProgressStateExtracting'],
+        // A stage this build cannot name.
+        [{ status: 'converting' }, 'dlProgressStateFinishing'],
+    ];
+    for (const [status, key] of cases) {
+        const { panel } = await pollProgressCard({ ...status, progress: 99.5 }, { t: translator(de) });
+        const label = `${status.status}/${status.step || '-'}`;
+        assert.equal(panel.dataset.state, 'active', label);
+        assert.equal(byClass(panel, 'ytkit-dl-progress__state').textContent, de[key].message, label);
+    }
+    const labels = ['Merging', 'Extracting', 'Embedding', 'Trimming', 'Transcribing', 'Finishing', 'Downloading']
+        .map((name) => de[`dlProgressState${name}`].message);
+    assert.equal(new Set(labels).size, labels.length, 'every stage reads differently');
+
+    // English is the in-code fallback.
+    const { panel } = await pollProgressCard({ status: 'extracting', step: 'extracting', progress: 100 });
+    assert.equal(byClass(panel, 'ytkit-dl-progress__state').textContent, 'Extracting Audio');
+});
+
+test('a download cancelled in Astra Downloader reads Cancelled, not as a failure', async () => {
+    for (const t of [undefined, translator(catalogue('de'))]) {
+        const { panel, timers, toasts, prompts } = await pollProgressCard(
+            { status: 'cancelled', step: 'cancelled', progress: 42, title: 'Clip', error: 'Cancelled by user.' },
+            { t }
+        );
+        const messages = t ? catalogue('de') : catalogue('en');
+        assert.equal(byClass(panel, 'ytkit-dl-progress__state').textContent, messages.dlProgressStateCancelled.message);
+        assert.equal(byClass(panel, 'ytkit-dl-progress__status-copy').textContent, messages.dlProgressCancelledCopy.message);
+        assert.notEqual(panel.dataset.state, 'error');
+        assert.equal(byClass(panel, 'ytkit-dl-progress__announcer').getAttribute('aria-live'), 'polite');
+        assert.equal(byClass(panel, 'ytkit-dl-progress__actions').hidden, true, 'no Repair downloader button');
+        assert.deepEqual(prompts, [], 'no repair prompt');
+        assert.deepEqual(toasts, []);
+        const fill = byClass(panel, 'ytkit-dl-progress__fill');
+        assert.equal(fill.classList.contains('is-error'), false);
+        assert.equal(fill.style.width, '0%');
+        assert.equal(byClass(panel, 'ytkit-dl-progress__title').textContent, 'Clip');
+        assert.ok(timers.includes(8000), 'the card closes itself like the other quiet outcomes');
     }
 });
 

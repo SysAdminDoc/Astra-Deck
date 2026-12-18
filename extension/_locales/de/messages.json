@@ -1547,6 +1547,27 @@
   "dlProgressStateUnknown": {
     "message": "Status unbekannt"
   },
+  "dlProgressStateMerging": {
+    "message": "Wird zusammengeführt"
+  },
+  "dlProgressStateExtracting": {
+    "message": "Audio wird extrahiert"
+  },
+  "dlProgressStateEmbedding": {
+    "message": "Metadaten werden eingebettet"
+  },
+  "dlProgressStateTrimming": {
+    "message": "Wird zugeschnitten"
+  },
+  "dlProgressStateTranscribing": {
+    "message": "Untertitel werden erstellt"
+  },
+  "dlProgressStateCancelled": {
+    "message": "Abgebrochen"
+  },
+  "dlProgressCancelledCopy": {
+    "message": "Dieser Download wurde in Astra Downloader abgebrochen."
+  },
   "dlProgressWaiting": {
     "message": "Warten"
   },

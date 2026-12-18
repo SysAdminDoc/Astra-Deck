@@ -1547,6 +1547,27 @@
   "dlProgressStateUnknown": {
     "message": "Статус неизвестен"
   },
+  "dlProgressStateMerging": {
+    "message": "Объединение"
+  },
+  "dlProgressStateExtracting": {
+    "message": "Извлечение звука"
+  },
+  "dlProgressStateEmbedding": {
+    "message": "Встраивание метаданных"
+  },
+  "dlProgressStateTrimming": {
+    "message": "Обрезка"
+  },
+  "dlProgressStateTranscribing": {
+    "message": "Создание субтитров"
+  },
+  "dlProgressStateCancelled": {
+    "message": "Отменено"
+  },
+  "dlProgressCancelledCopy": {
+    "message": "Эта загрузка отменена в Astra Downloader."
+  },
   "dlProgressWaiting": {
     "message": "Ожидание"
   },

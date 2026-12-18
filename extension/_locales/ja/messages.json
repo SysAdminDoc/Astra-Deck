@@ -1547,6 +1547,27 @@
   "dlProgressStateUnknown": {
     "message": "ステータス不明"
   },
+  "dlProgressStateMerging": {
+    "message": "結合中"
+  },
+  "dlProgressStateExtracting": {
+    "message": "音声を抽出中"
+  },
+  "dlProgressStateEmbedding": {
+    "message": "メタデータを埋め込み中"
+  },
+  "dlProgressStateTrimming": {
+    "message": "トリミング中"
+  },
+  "dlProgressStateTranscribing": {
+    "message": "字幕を生成中"
+  },
+  "dlProgressStateCancelled": {
+    "message": "キャンセル済み"
+  },
+  "dlProgressCancelledCopy": {
+    "message": "このダウンロードは Astra Downloader でキャンセルされました。"
+  },
   "dlProgressWaiting": {
     "message": "待機中"
   },

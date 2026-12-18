@@ -1547,6 +1547,27 @@
   "dlProgressStateUnknown": {
     "message": "상태 알 수 없음"
   },
+  "dlProgressStateMerging": {
+    "message": "병합 중"
+  },
+  "dlProgressStateExtracting": {
+    "message": "오디오 추출 중"
+  },
+  "dlProgressStateEmbedding": {
+    "message": "메타데이터 삽입 중"
+  },
+  "dlProgressStateTrimming": {
+    "message": "자르는 중"
+  },
+  "dlProgressStateTranscribing": {
+    "message": "자막 생성 중"
+  },
+  "dlProgressStateCancelled": {
+    "message": "취소됨"
+  },
+  "dlProgressCancelledCopy": {
+    "message": "이 다운로드는 Astra Downloader에서 취소되었습니다."
+  },
   "dlProgressWaiting": {
     "message": "대기 중"
   },

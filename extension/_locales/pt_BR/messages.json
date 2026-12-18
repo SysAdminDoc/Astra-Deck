@@ -1547,6 +1547,27 @@
   "dlProgressStateUnknown": {
     "message": "Status desconhecido"
   },
+  "dlProgressStateMerging": {
+    "message": "Mesclando"
+  },
+  "dlProgressStateExtracting": {
+    "message": "Extraindo áudio"
+  },
+  "dlProgressStateEmbedding": {
+    "message": "Incorporando metadados"
+  },
+  "dlProgressStateTrimming": {
+    "message": "Cortando"
+  },
+  "dlProgressStateTranscribing": {
+    "message": "Gerando legendas"
+  },
+  "dlProgressStateCancelled": {
+    "message": "Cancelado"
+  },
+  "dlProgressCancelledCopy": {
+    "message": "Este download foi cancelado no Astra Downloader."
+  },
   "dlProgressWaiting": {
     "message": "Aguardando"
   },

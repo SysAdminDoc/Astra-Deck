@@ -1547,6 +1547,27 @@
   "dlProgressStateUnknown": {
     "message": "Stato sconosciuto"
   },
+  "dlProgressStateMerging": {
+    "message": "Unione"
+  },
+  "dlProgressStateExtracting": {
+    "message": "Estrazione audio"
+  },
+  "dlProgressStateEmbedding": {
+    "message": "Incorporamento metadati"
+  },
+  "dlProgressStateTrimming": {
+    "message": "Ritaglio"
+  },
+  "dlProgressStateTranscribing": {
+    "message": "Generazione sottotitoli"
+  },
+  "dlProgressStateCancelled": {
+    "message": "Annullato"
+  },
+  "dlProgressCancelledCopy": {
+    "message": "Questo download è stato annullato in Astra Downloader."
+  },
   "dlProgressWaiting": {
     "message": "In attesa"
   },

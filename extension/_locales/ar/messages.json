@@ -1547,6 +1547,27 @@
   "dlProgressStateUnknown": {
     "message": "الحالة غير معروفة"
   },
+  "dlProgressStateMerging": {
+    "message": "جارٍ الدمج"
+  },
+  "dlProgressStateExtracting": {
+    "message": "جارٍ استخراج الصوت"
+  },
+  "dlProgressStateEmbedding": {
+    "message": "جارٍ تضمين البيانات الوصفية"
+  },
+  "dlProgressStateTrimming": {
+    "message": "جارٍ القص"
+  },
+  "dlProgressStateTranscribing": {
+    "message": "جارٍ إنشاء الترجمة"
+  },
+  "dlProgressStateCancelled": {
+    "message": "تم الإلغاء"
+  },
+  "dlProgressCancelledCopy": {
+    "message": "أُلغي هذا التنزيل في Astra Downloader."
+  },
   "dlProgressWaiting": {
     "message": "في الانتظار"
   },

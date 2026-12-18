@@ -469,9 +469,11 @@ test('download progress labels every companion stage and keeps polling through a
 
     const labelFor = (status) => [...new Set(seen.filter((entry) => entry.status === status).map((entry) => entry.label))];
     assert.deepEqual(labelFor('downloading'), ['Downloading']);
-    for (const status of ['merging', 'extracting', 'trimming', 'transcribing']) {
-        assert.deepEqual(labelFor(status), ['Finishing'], `${status} is not Downloading`);
-    }
+    // Each stage reads as itself, not as one shared Finishing.
+    assert.deepEqual(labelFor('merging'), ['Merging']);
+    assert.deepEqual(labelFor('extracting'), ['Extracting Audio']);
+    assert.deepEqual(labelFor('trimming'), ['Trimming']);
+    assert.deepEqual(labelFor('transcribing'), ['Generating Subtitles']);
     assert.equal(seen.length, statuses.length, 'a transcription that outlasts eight polls is still followed to the end');
     assert.equal(panelState?.textContent, 'Complete');
 });

@@ -1547,6 +1547,27 @@
   "dlProgressStateUnknown": {
     "message": "状态未知"
   },
+  "dlProgressStateMerging": {
+    "message": "合并中"
+  },
+  "dlProgressStateExtracting": {
+    "message": "正在提取音频"
+  },
+  "dlProgressStateEmbedding": {
+    "message": "正在嵌入元数据"
+  },
+  "dlProgressStateTrimming": {
+    "message": "正在剪辑"
+  },
+  "dlProgressStateTranscribing": {
+    "message": "正在生成字幕"
+  },
+  "dlProgressStateCancelled": {
+    "message": "已取消"
+  },
+  "dlProgressCancelledCopy": {
+    "message": "此下载已在 Astra Downloader 中取消。"
+  },
   "dlProgressWaiting": {
     "message": "等待中"
   },
