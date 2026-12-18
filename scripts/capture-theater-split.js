@@ -14,6 +14,8 @@
 // the --size given. --metrics also writes the split's geometry next to the
 // image (the column, owner card and action rows, overflow, the player box);
 // --resize WIDTHxHEIGHT then resizes the open split and measures it again.
+// --locale de loads the extension's German catalogue (any bundled one works);
+// add hl=de to --url for YouTube's own half of the page.
 // The browser is chrome-headless-shell only: CHROMIUM_PATH if set, otherwise
 // Playwright's copy under LOCALAPPDATA. It never starts a desktop browser.
 
@@ -164,7 +166,8 @@ const SPLIT_GEOMETRY_EXPRESSION = `(() => {
     };
 })()`;
 
-async function capture(binary, scheme, out, { watchUrl = WATCH_URL, metrics = false, size = DEFAULT_SIZE, resize = null } = {}) {
+async function capture(binary, scheme, out, { watchUrl = WATCH_URL, metrics = false, size = DEFAULT_SIZE, resize = null, locale = '' } = {}) {
+    if (locale && !/^[A-Za-z]{2,3}(?:_[A-Za-z0-9]{2,8})?$/.test(locale)) throw new Error(`--locale takes a catalogue name like de or pt_BR (got ${locale})`);
     const stageDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-split-stage-'));
     const settings = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'extension', 'default-settings.json'), 'utf8'));
     // Theater Split is opt-in since 4.106.0's calmer defaults, so turn on the
@@ -194,6 +197,16 @@ async function capture(binary, scheme, out, { watchUrl = WATCH_URL, metrics = fa
         await browser.send('Page.navigate', { url: watchUrl });
         await sleep(7000);
         await browser.evaluate(`document.querySelector('video')?.pause?.()`);
+        // The chrome stub takes its locale override from the page's query
+        // string when it loads, and YouTube has rewritten the watch URL by
+        // then, so put the parameter back just before the stub goes in.
+        if (locale) {
+            await browser.evaluate(`(() => {
+                const url = new URL(location.href);
+                url.searchParams.set('locale', ${JSON.stringify(locale)});
+                history.replaceState(history.state, '', url.href);
+            })()`);
+        }
         await browser.evaluate(`new Promise((resolve) => {
             const stub = document.createElement('script');
             stub.src = '/chrome-stub.js';
@@ -272,7 +285,7 @@ async function main() {
     const resize = args.resize ? parseSize(args.resize) : null;
     const schemes = args.scheme ? [args.scheme] : ['dark', 'light'];
     for (const scheme of schemes) {
-        await capture(binary, scheme, args.out ? path.resolve(args.out) : DEFAULT_OUTPUTS[scheme], { watchUrl: args.url || WATCH_URL, metrics: args.metrics === 'true' || Boolean(resize), size, resize });
+        await capture(binary, scheme, args.out ? path.resolve(args.out) : DEFAULT_OUTPUTS[scheme], { watchUrl: args.url || WATCH_URL, metrics: args.metrics === 'true' || Boolean(resize), size, resize, locale: args.locale || '' });
     }
 }
 
