@@ -22,6 +22,91 @@
         return text;
     }
 
+    // Saved channel ids are a UC id, or '@' and the whole handle as a reader
+    // sees it: percent-escapes decoded, NFC, case kept. YouTube links a
+    // handle outside plain ASCII percent-encoded ("/@%E6%9D%B1..."). Format 1
+    // read a handle only up to its first character outside A-Z, a-z, 0-9,
+    // '.', '_' and '-', so '@abc東京' was saved as '@abc' and '@東京' as
+    // nothing, and a card with no id is hidden by every group.
+    const CHANNEL_ID_FORMAT = 2;
+
+    function decodePercentEscapes(text) {
+        return String(text).replace(/(?:%[0-9A-Fa-f]{2})+/g, (run) => {
+            try {
+                return decodeURIComponent(run);
+            } catch (_) {
+                return run; // reason: an escape run that isn't UTF-8 stays as written
+            }
+        });
+    }
+
+    function normalizeChannelHandle(value) {
+        const text = String(value ?? '').trim();
+        if (!text.startsWith('@')) return '';
+        const body = decodePercentEscapes(text.slice(1)).normalize('NFC');
+        if (!body || body.length > 100 || /[\s/?#@<>"'`\\]|\p{Cc}/u.test(body)) return '';
+        return '@' + body;
+    }
+
+    // A channel id in the current form. Anything that isn't a handle is
+    // returned trimmed, as written.
+    function canonicalChannelId(value) {
+        const text = String(value ?? '').trim();
+        return text.startsWith('@') ? normalizeChannelHandle(text) : text;
+    }
+
+    // What format 1 read from this handle's link, when that was less than
+    // the whole handle: '@abc東京' -> '@abc'. Empty for a handle it read
+    // whole, and for one it couldn't read at all.
+    function legacyHandlePrefix(channelId) {
+        const id = String(channelId || '');
+        if (!id.startsWith('@')) return '';
+        const run = /^[A-Za-z0-9._-]*/.exec(id.slice(1))[0];
+        return run && run.length < id.length - 1 ? '@' + run : '';
+    }
+
+    function isPlainGroupRecord(value) {
+        return !!value && typeof value === 'object' && !Array.isArray(value);
+    }
+
+    // The one-time move of saved groups to format 2. Returns the groups map
+    // to save, or null when every group is already there. Ids are rewritten
+    // in place and an id that two spellings shared is kept once. An id that
+    // can't be read is kept as it was: nothing saved is dropped. A group
+    // saved under format 1 that holds a plain-ASCII handle is marked
+    // handlePrefixes, because that handle may be the cut-short '@abc' of
+    // '@abc東京'; it keeps matching the way it did.
+    function migrateGroupChannelIds(groups) {
+        if (!isPlainGroupRecord(groups)) return null;
+        let changed = false;
+        const next = {};
+        for (const [groupId, group] of Object.entries(groups)) {
+            if (!isPlainGroupRecord(group) || Number(group.idFormat) >= CHANNEL_ID_FORMAT) {
+                next[groupId] = group;
+                continue;
+            }
+            changed = true;
+            const migrated = { ...group, idFormat: CHANNEL_ID_FORMAT };
+            if (Array.isArray(group.channelIds)) {
+                const seen = new Set();
+                migrated.channelIds = [];
+                for (const raw of group.channelIds) {
+                    const id = typeof raw === 'string' ? (canonicalChannelId(raw) || raw) : raw;
+                    if (typeof id === 'string') {
+                        if (seen.has(id)) continue;
+                        seen.add(id);
+                    }
+                    migrated.channelIds.push(id);
+                }
+                if (migrated.channelIds.some(id => typeof id === 'string' && /^@[A-Za-z0-9._-]+$/.test(id))) {
+                    migrated.handlePrefixes = true;
+                }
+            }
+            next[groupId] = migrated;
+        }
+        return changed ? next : null;
+    }
+
     function createSubscriptionGroupsFeature(deps = {}) {
         const {
             PageTypes = { SUBSCRIPTIONS: 'subscriptions' },
@@ -429,14 +514,39 @@
 
             _getGroupChannelIdSet(groupId, groups = this._readGroups()) {
                 const group = groups[groupId];
-                const ids = new Set(Array.isArray(group?.channelIds) ? group.channelIds : []);
-                if (group && !this._getGroupParentId(groupId, groups)) {
-                    for (const childId of this._getChildGroupIds(groupId, groups)) {
-                        const child = groups[childId];
-                        if (Array.isArray(child?.channelIds)) child.channelIds.forEach(id => ids.add(id));
+                const ids = new Set();
+                // Plain-ASCII handles a format 1 group holds, which may be
+                // the cut-short form of a longer handle (see
+                // migrateGroupChannelIds). _groupSetHas matches those by prefix.
+                const handlePrefixes = new Set();
+                const take = (entry) => {
+                    if (!Array.isArray(entry?.channelIds)) return;
+                    for (const id of entry.channelIds) {
+                        ids.add(id);
+                        if (entry.handlePrefixes === true && typeof id === 'string' && /^@[A-Za-z0-9._-]+$/.test(id)) handlePrefixes.add(id);
                     }
+                };
+                take(group);
+                if (group && !this._getGroupParentId(groupId, groups)) {
+                    for (const childId of this._getChildGroupIds(groupId, groups)) take(groups[childId]);
                 }
+                ids.handlePrefixes = handlePrefixes;
                 return ids;
+            },
+
+            // Whether a channel belongs to the set _getGroupChannelIdSet built.
+            _groupSetHas(ids, channelId) {
+                if (!ids || !channelId) return false;
+                if (ids.has(channelId)) return true;
+                if (!ids.handlePrefixes?.size) return false;
+                const prefix = legacyHandlePrefix(channelId);
+                return !!prefix && ids.handlePrefixes.has(prefix);
+            },
+
+            _migrateSavedChannelIds() {
+                const next = migrateGroupChannelIds(this._readGroups());
+                if (next) this._writeGroups(next);
+                return !!next;
             },
 
             _playGroupAsQueue(groupId) {
@@ -449,7 +559,7 @@
                 for (const card of cards) {
                     if (card.classList.contains('ytkit-sub-hidden-by-group')) continue;
                     const channelId = this._extractChannelIdFromCard(card);
-                    if (!channelId || !allowed.has(channelId)) continue;
+                    if (!channelId || !this._groupSetHas(allowed, channelId)) continue;
                     const link = card.querySelector('a[href*="/watch?v="], a[href*="/shorts/"]');
                     if (!link) continue;
                     const m = link.href.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
@@ -495,6 +605,13 @@
                 ), '#22c55e');
             },
 
+            // A saved id as it goes in a youtube.com address: a handle's
+            // characters percent-encoded, the way YouTube links it.
+            _channelUrlPath(channelId) {
+                const id = String(channelId || '');
+                return id.startsWith('@') ? '@' + encodeURIComponent(id.slice(1)) : encodeURIComponent(id);
+            },
+
             _csvEscape(value) {
                 if (typeof csvCell === 'function') return csvCell(value);
                 const s = String(value ?? '');
@@ -521,7 +638,7 @@
                         if (!id) continue;
                         const handle = id.startsWith('@') ? id : '';
                         const url = handle
-                            ? `https://www.youtube.com/${handle}`
+                            ? `https://www.youtube.com/${this._channelUrlPath(handle)}`
                             : `https://www.youtube.com/channel/${id}`;
                         rows.push([name, id, handle, url].map(v => this._csvEscape(v)).join(','));
                     }
@@ -585,7 +702,7 @@
                                 skippedChannels += rawChannelIds.length - i;
                                 break;
                             }
-                            const channelId = typeof rawChannelIds[i] === 'string' ? rawChannelIds[i].trim() : '';
+                            const channelId = typeof rawChannelIds[i] === 'string' ? canonicalChannelId(rawChannelIds[i]) : '';
                             if (!channelId || channelId.length >= 64) {
                                 skippedChannels++;
                                 continue;
@@ -604,8 +721,13 @@
                             channelIds,
                             parentId: '',
                             sortMode: this._normalizeSubscriptionSortMode(raw.sortMode),
+                            idFormat: CHANNEL_ID_FORMAT,
                             updatedAt: Date.now()
                         };
+                        const savedFormat1 = !(Number(raw.idFormat) >= CHANNEL_ID_FORMAT);
+                        if ((savedFormat1 || raw.handlePrefixes === true) && channelIds.some(channelId => /^@[A-Za-z0-9._-]+$/.test(channelId))) {
+                            sanitized[id].handlePrefixes = true;
+                        }
                         const parentId = String(raw.parentId || '');
                         if (parentId && parentId !== id && parentId.length <= 64 && isSafeObjectKey(parentId)) rawParentById[id] = parentId;
                     }
@@ -680,8 +802,9 @@
                     if (!text || text.length > 512) continue;
                     const channel = /(?:^|[^A-Za-z0-9_-])(UC[A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/.exec(text);
                     if (channel) return channel[1];
-                    const handle = /(?:^|\/)@([A-Za-z0-9._-]{1,60})(?![A-Za-z0-9._-])/.exec(text);
-                    if (handle) return '@' + handle[1];
+                    const handle = /(?:^|\/)(@[^\s/?#&"'<>,;]{1,300})/.exec(text);
+                    const normalized = handle ? normalizeChannelHandle(handle[1]) : '';
+                    if (normalized) return normalized;
                 }
                 return '';
             },
@@ -760,6 +883,7 @@
                             channelIds: [],
                             parentId: '',
                             sortMode: this._normalizeSubscriptionSortMode(),
+                            idFormat: CHANNEL_ID_FORMAT,
                             updatedAt: Date.now()
                         };
                     const seen = new Set(target.channelIds);
@@ -818,10 +942,10 @@
                 const m = href.match(/\/channel\/([A-Za-z0-9_-]+)/);
                 if (m) return m[1];
                 // A card with no channel id is hidden by every group, so the
-                // handle is read from a full URL as well as a relative one.
-                const h = href.match(/^(?:https?:\/\/(?:www\.|m\.)?youtube\.com)?\/@([A-Za-z0-9._-]+)/);
-                if (h) return '@' + h[1];
-                return '';
+                // handle is read from a full URL as well as a relative one,
+                // and read whole (see normalizeChannelHandle).
+                const h = href.match(/^(?:https?:\/\/(?:www\.|m\.)?youtube\.com)?\/(@[^/?#]+)/);
+                return h ? normalizeChannelHandle(h[1]) : '';
             },
 
             _applyGroupFilter() {
@@ -835,7 +959,7 @@
                         return;
                     }
                     const channelId = this._extractChannelIdFromCard(card);
-                    if (!channelId || !allowed.has(channelId)) card.classList.add('ytkit-sub-hidden-by-group');
+                    if (!channelId || !this._groupSetHas(allowed, channelId)) card.classList.add('ytkit-sub-hidden-by-group');
                     else card.classList.remove('ytkit-sub-hidden-by-group');
                 }, () => this._renderGroupEmptyState(allowed));
             },
@@ -987,7 +1111,9 @@
             _isCardNewSinceLastVisit(card, channelId, lastVisit = this._sessionLastVisit || this._readLastVisit()) {
                 const id = String(channelId || '');
                 if (!id) return false;
-                const lastSeen = Number(lastVisit?.[id]) || 0;
+                // A visit stamped before handles were read whole sits under
+                // the cut-short id ('@abc' for '@abc東京').
+                const lastSeen = Number(lastVisit?.[id]) || Number(lastVisit?.[legacyHandlePrefix(id)]) || 0;
                 if (!lastSeen) return true;
                 const ageMs = this._extractCardAgeMs(this._getCardMetaText(card));
                 if (ageMs === null) return false;
@@ -1014,7 +1140,7 @@
                 const summaries = this._collectRenderedCardSummaries(lastVisit);
                 const buildEntry = (groupId, depth) => {
                     const allowed = this._getGroupChannelIdSet(groupId, groups);
-                    const matches = summaries.filter(item => allowed.has(item.channelId));
+                    const matches = summaries.filter(item => this._groupSetHas(allowed, item.channelId));
                     const newMatches = matches.filter(item => item.isNew);
                     return {
                         groupId,
@@ -1052,7 +1178,7 @@
                 // counter over-reports when a channel has several cards.
                 const markedChannels = new Set();
                 for (const item of summaries) {
-                    if (allowed && !allowed.has(item.channelId)) continue;
+                    if (allowed && !this._groupSetHas(allowed, item.channelId)) continue;
                     next[item.channelId] = now;
                     markedChannels.add(item.channelId);
                 }
@@ -2173,7 +2299,7 @@
                 const titles = [];
                 this._feedCards().forEach(card => {
                     const id = this._extractChannelIdFromCard(card);
-                    if (!id || !allowed.has(id)) return;
+                    if (!id || !this._groupSetHas(allowed, id)) return;
                     // Lockup cards carry their title in the metadata link, not #video-title.
                     const t = (card.querySelector('#video-title, [id="video-title"], a.ytLockupMetadataViewModelTitle')?.textContent || '').trim();
                     if (t) titles.push(t);
@@ -2291,6 +2417,7 @@
                             channelIds: [],
                             parentId: safeParentId,
                             sortMode: this._getActiveSortMode(),
+                            idFormat: CHANNEL_ID_FORMAT,
                             updatedAt: Date.now()
                         }
                     };
@@ -2648,6 +2775,7 @@
                 this._unsubscribeRunning = false;
                 this._unsubscribeSessionToken = null;
                 this._ensureStyles();
+                this._migrateSavedChannelIds();
                 this._navRule = () => {
                     if (window.location.pathname !== '/feed/subscriptions') {
                         this._lifecycleToken += 1;
@@ -2655,6 +2783,9 @@
                         return;
                     }
                     this._lifecycleToken += 1;
+                    // Groups can arrive after init (a restored backup, another
+                    // tab's save) still in the old id format.
+                    this._migrateSavedChannelIds();
                     // Track + clear these so a navigation away within the delay
                     // can't fire them on the wrong page. The 8s _stampLastVisit
                     // in particular would otherwise stamp lastVisit for whatever
@@ -3070,6 +3201,7 @@
             _sanitizeOpmlChannelId(value) {
                 const raw = String(value || '').trim();
                 if (!raw || raw.length > 128) return '';
+                if (raw.startsWith('@')) return normalizeChannelHandle(raw);
                 return /^[A-Za-z0-9_@./:-]+$/.test(raw) ? raw : '';
             },
 
@@ -3153,8 +3285,10 @@
                     const safeId = this._xmlEscape(channelId);
                     const label = safeId;
                     const pad = '  '.repeat(depth);
+                    const urlId = this._xmlEscape(this._channelUrlPath(channelId));
+                    const pageUrl = channelId.startsWith('@') ? `https://www.youtube.com/${urlId}` : `https://www.youtube.com/channel/${urlId}`;
                     // i18n-static: OPML export mirrors the channel identifier as its title.
-                    lines.push(`${pad}<outline type="rss" text="${label}" title="${label}" astra:channelId="${safeId}" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=${safeId}" htmlUrl="https://www.youtube.com/channel/${safeId}" />`);
+                    lines.push(`${pad}<outline type="rss" text="${label}" title="${label}" astra:channelId="${safeId}" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=${urlId}" htmlUrl="${pageUrl}" />`);
                 };
                 const renderGroup = (id, depth) => {
                     const group = groups[id];
@@ -3163,8 +3297,9 @@
                     const name = this._xmlEscape(group.name || id);
                     const color = this._xmlEscape(group.color || '#7c3aed');
                     const sortMode = this._xmlEscape(this._normalizeSubscriptionSortMode(group.sortMode));
+                    const prefixes = group.handlePrefixes === true ? ' astra:handlePrefixes="1"' : '';
                     // i18n-static: OPML export mirrors the user-entered group name as its title.
-                    lines.push(`${pad}<outline text="${name}" title="${name}" astra:type="group" astra:id="${this._xmlEscape(id)}" astra:color="${color}" astra:sortMode="${sortMode}">`);
+                    lines.push(`${pad}<outline text="${name}" title="${name}" astra:type="group" astra:id="${this._xmlEscape(id)}" astra:color="${color}" astra:sortMode="${sortMode}" astra:idFormat="${CHANNEL_ID_FORMAT}"${prefixes}>`);
                     const seen = new Set();
                     for (const channelId of Array.isArray(group.channelIds) ? group.channelIds : []) {
                         const safeChannelId = this._sanitizeOpmlChannelId(channelId);
@@ -3186,6 +3321,7 @@
                 const now = Date.now();
                 const groups = {};
                 const usedIds = new Set();
+                const savedFormat1 = new Set();
                 let duplicateChannels = 0;
                 let importedChannels = 0;
                 const makeUniqueGroupId = (base) => {
@@ -3206,6 +3342,7 @@
                         channelIds: [],
                         parentId: '',
                         sortMode: 'default',
+                        idFormat: CHANNEL_ID_FORMAT,
                         updatedAt: now
                     };
                     return 'imported_opml';
@@ -3245,12 +3382,20 @@
                         channelIds: [],
                         parentId: parentId && groups[parentId] && !groups[parentId].parentId ? parentId : '',
                         sortMode: this._normalizeSubscriptionSortMode(attrs['astra:sortMode']),
+                        idFormat: CHANNEL_ID_FORMAT,
                         updatedAt: now
                     };
+                    // Astra's own export from before format 2 carries the ids
+                    // it saved, cut-short handles included.
+                    // A migrated group exported since says so itself.
+                    if (attrs['astra:type'] === 'group' && (!(Number(attrs['astra:idFormat']) >= CHANNEL_ID_FORMAT) || attrs['astra:handlePrefixes'] === '1')) savedFormat1.add(groupId);
                     if (channelId) addChannel(groupId, channelId);
                     for (const child of node.children || []) visit(child, groupId);
                 };
                 for (const outline of outlines) visit(outline, '');
+                for (const groupId of savedFormat1) {
+                    if (groups[groupId]?.channelIds.some(channelId => /^@[A-Za-z0-9._-]+$/.test(channelId))) groups[groupId].handlePrefixes = true;
+                }
                 return { groups, duplicateChannels, importedChannels };
             },
 
@@ -3293,6 +3438,7 @@
                         channelIds,
                         updatedAt: Date.now()
                     };
+                    if (existing.handlePrefixes === true || group.handlePrefixes === true) merged[id].handlePrefixes = true;
                 }
                 return merged;
             },
@@ -3396,12 +3542,17 @@
 
     const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
     features.subscriptionGroups = Object.freeze({
-        createSubscriptionGroupsFeature
+        createSubscriptionGroupsFeature,
+        migrateGroupChannelIds,
+        normalizeChannelHandle
     });
 
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = {
-            createSubscriptionGroupsFeature
+            createSubscriptionGroupsFeature,
+            migrateGroupChannelIds,
+            normalizeChannelHandle,
+            legacyHandlePrefix
         };
     }
 })();
