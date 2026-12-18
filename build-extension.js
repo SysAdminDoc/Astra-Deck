@@ -63,6 +63,19 @@ const BUILD_PROFILES = Object.freeze({
     })
 });
 
+// An unpacked load of a GitHub Chrome zip gets its extension ID from this key
+// instead of from its folder path, so it answers to the published ID and Astra
+// Downloader 2.18.1 and older pair it without "Allow extension pairing". It is
+// the public half (base64 DER SPKI) of the maintainer CRX key, read from the
+// header of the published v4.46.0 CRX; no private key is involved.
+// chromium-store is the Chrome Web Store and Edge upload. The store refuses a
+// first upload that carries a key ("key field is not allowed in manifest") and
+// assigns the item its own ID, so that zip never gets one. Firefox builds drop
+// the field in scripts/manifest-patch.js.
+const CHROME_MANIFEST_PUBLIC_KEY = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnAiI6Jxc7Nt71ysaE6q2E74d6ATdr1mBJ+jOxJayI9hRuRTLYQmQkayfz3Qj+4iRnIzXvio2gJt3Z2+jGZ1aQgHXCpgUVGkFKWz1wE0uM7wa9FlvWwYy9d85A2i9KAdaVaWEKfq6UR47V+ghFR7eq5NBVl7flJR1uAiplcdKpKfu0Xw0+D6BNMVQgG5/2IIA17LSQ55NZBONdoLqe4upLUnlh3p1FoQoeFHixN/FXtnitenyMQfhtZO2kq7xfwA/I8TO7ZoX78mEak3DxGuJE+cWx+3YtLSsrGlHxLQb2WK44CmfsCAfcOeMGgJD6y5dh1LhQAhWx/cC4Qk8thoBiwIDAQAB';
+const CHROME_PUBLISHED_EXTENSION_ID = 'lgbiefafhjdbplelniclnflbbilennlg';
+const CHROME_MANIFEST_KEY_PROFILES = Object.freeze(['store-safe', 'github-full']);
+
 const CHROMIUM_STORE_REMOVED_PERMISSIONS = Object.freeze([
     'cookies',
     'downloads',
@@ -857,11 +870,34 @@ function patchStagedRuntimeGraph(stageDir, profile) {
     }
 }
 
+// Chrome's extension ID: the first 32 hex digits of the SHA-256 of the DER
+// SPKI public key, each mapped 0-f to a-p.
+function chromeExtensionIdFromPublicKey(base64Spki) {
+    const der = Buffer.from(String(base64Spki || ''), 'base64');
+    crypto.createPublicKey({ key: der, format: 'der', type: 'spki' });
+    return crypto.createHash('sha256').update(der).digest('hex').slice(0, 32)
+        .replace(/[0-9a-f]/g, (digit) => String.fromCharCode(97 + parseInt(digit, 16)));
+}
+
+function applyChromeManifestKey(chromeManifest, profile, publicKey = CHROME_MANIFEST_PUBLIC_KEY) {
+    const normalized = normalizeBuildProfile(profile);
+    delete chromeManifest.key;
+    if (!CHROME_MANIFEST_KEY_PROFILES.includes(normalized)) return chromeManifest;
+    // A wrong key would ship zips that answer to some other ID.
+    const derivedId = chromeExtensionIdFromPublicKey(publicKey);
+    if (derivedId !== CHROME_PUBLISHED_EXTENSION_ID) {
+        throw new Error(`Chrome manifest key derives ${derivedId}, not the published ID ${CHROME_PUBLISHED_EXTENSION_ID}`);
+    }
+    chromeManifest.key = publicKey;
+    return chromeManifest;
+}
+
 function patchStagedManifest(stageDir, profile, browser) {
     const manifestPath = path.join(stageDir, 'manifest.json');
     const stagedManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     patchManifestForBuildProfile(stagedManifest, profile, browser);
     if (browser === 'firefox') patchManifestForFirefox(stagedManifest, profile);
+    else applyChromeManifestKey(stagedManifest, profile);
     fs.writeFileSync(manifestPath, JSON.stringify(stagedManifest, null, 2) + '\n', 'utf8');
     patchStagedRuntimeGraph(stageDir, profile);
 }
@@ -1114,9 +1150,14 @@ module.exports = {
     BUILD_PROFILE_IDS,
     BUILD_PROFILE_MANIFEST_KEY,
     BUILD_PROFILES,
+    CHROME_MANIFEST_KEY_PROFILES,
+    CHROME_MANIFEST_PUBLIC_KEY,
+    CHROME_PUBLISHED_EXTENSION_ID,
     CHROMIUM_STORE_REMOVED_PERMISSIONS,
     DOWNLOAD_UI_MODULE,
+    applyChromeManifestKey,
     buildExtensionPagesCsp,
+    chromeExtensionIdFromPublicKey,
     copyDir,
     CRX_SIGNING_PROVENANCE_NAME,
     defaultCrxKeyPath,

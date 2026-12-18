@@ -92,6 +92,9 @@ function patchManifestForFirefox(ffManifest, profile = FIREFOX_AUTO_UPDATE_PROFI
     // sidebar_action which has a different API surface. Strip both so
     // Firefox builds don't carry unsupported keys.
     delete ffManifest.side_panel;
+    // Chrome-only identity. Firefox takes its ID from gecko.id above, and a
+    // Chrome public key has no business in an XPI.
+    delete ffManifest.key;
     // Chrome-only compatibility declaration. Firefox states its own floor
     // through browser_specific_settings.gecko.strict_min_version above, and
     // addons-linter reports an unknown manifest key rather than ignoring it.
