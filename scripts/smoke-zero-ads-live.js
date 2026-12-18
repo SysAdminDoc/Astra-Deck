@@ -770,18 +770,22 @@ async function captureWatchDetails(client, name) {
         };
         const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
         const activeFlexy = document.querySelector('ytd-watch-flexy:not([hidden])');
-        const pickNode = (selector) => {
+        // prefer, when given, picks the first shown node it accepts before
+        // falling back to the first shown one.
+        const pickNode = (selector, prefer = null) => {
             const candidates = [...document.querySelectorAll(selector)].filter(node => {
                 if (node.closest('[hidden], [aria-hidden="true"]')) return false;
                 const owner = node.closest('ytd-watch-flexy');
                 return !owner || !activeFlexy || owner === activeFlexy;
             });
-            return candidates.find(node => {
+            const shown = (node) => {
                 const style = getComputedStyle(node);
                 const rect = node.getBoundingClientRect();
                 return style.display !== 'none' && style.visibility !== 'hidden'
                     && rect.width > 0 && rect.height > 0;
-            }) || candidates[0] || null;
+            };
+            return (prefer && candidates.find(node => prefer(node) && shown(node)))
+                || candidates.find(shown) || candidates[0] || null;
         };
         const effectiveBackground = (node) => {
             let current = node;
@@ -805,8 +809,8 @@ async function captureWatchDetails(client, name) {
             const bgLum = 0.2126 * luminance(bg[0]) + 0.7152 * luminance(bg[1]) + 0.0722 * luminance(bg[2]);
             return (Math.max(fgLum, bgLum) + 0.05) / (Math.min(fgLum, bgLum) + 0.05);
         };
-        const inspect = (selector) => {
-            const node = pickNode(selector);
+        const inspect = (selector, prefer = null) => {
+            const node = pickNode(selector, prefer);
             if (!node) return null;
             const style = getComputedStyle(node);
             const rect = node.getBoundingClientRect();
@@ -848,7 +852,7 @@ async function captureWatchDetails(client, name) {
             'ytd-watch-metadata h1 yt-formatted-string, ytd-watch-metadata #title .yt-core-attributed-string, ytd-watch-metadata #title .ytAttributedStringHost, ytd-watch-metadata h1',
             'ytd-watch-metadata #owner',
             'ytd-watch-metadata #actions button, ytd-watch-metadata #owner button'
-        ].map(inspect);
+        ].map(selector => inspect(selector));
         const commentSelectors = [
             'ytd-comments#comments',
             'ytd-comments-header-renderer #count',
@@ -862,7 +866,7 @@ async function captureWatchDetails(client, name) {
         );
         commentTarget?.scrollIntoView({ block: 'center', behavior: 'instant' });
         await delay(600);
-        const commentSurfaces = commentSelectors.map(inspect);
+        const commentSurfaces = commentSelectors.map(selector => inspect(selector));
         const chip = pickNode('ytd-comments#comments ytd-author-comment-badge-renderer[creator]');
         const chipName = chip?.querySelector('#channel-name #text') || null;
         const creatorChip = chip && chipName
@@ -912,10 +916,14 @@ async function captureWatchDetails(client, name) {
             'ytd-watch-next-secondary-results-renderer #video-title'
         ].join(', ');
         const liveChatSelector = 'ytd-live-chat-frame#chat:not([hidden]):not([aria-hidden="true"])';
-        const supportTarget = pickNode(relatedSelector) || pickNode(liveChatSelector);
+        // A related title can be one character (a real video is titled "0",
+        // recommended signed out on 2026-12-18), which measures under the
+        // 100 px collapse check below. Measure the first with a few words.
+        const titleWithWords = (node) => String(node.textContent || '').trim().length >= 12;
+        const supportTarget = pickNode(relatedSelector, titleWithWords) || pickNode(liveChatSelector);
         supportTarget?.scrollIntoView({ block: 'center', behavior: 'instant' });
         await delay(600);
-        const related = inspect(relatedSelector);
+        const related = inspect(relatedSelector, titleWithWords);
         const liveChat = inspect(liveChatSelector);
         const scrollingElement = document.scrollingElement;
         return {
@@ -2309,13 +2317,21 @@ async function runCandidate(candidate, stageDir, options) {
             'a visible pinned search-result watch link'
         );
         const spaStart = client.events.length;
-        const clicked = await evaluate(client, `(() => {
-            const link = Array.from(document.querySelectorAll('a[href*="/watch?v=${LIVE_WATCH_FIXTURE_ID}"]'))
-                .find((node) => node.getBoundingClientRect().width > 0 && node.getBoundingClientRect().height > 0);
-            if (!link) return false;
-            link.click();
-            return true;
-        })()`);
+        // Retry the click for a few seconds: YouTube can redraw the results
+        // between the wait above and this click, which left no visible link
+        // for one moment (seen 2026-12-18 here and in the Firefox smoke at
+        // the same time).
+        let clicked = false;
+        for (let attempt = 0; attempt < 20 && !clicked; attempt += 1) {
+            if (attempt) await sleep(250);
+            clicked = await evaluate(client, `(() => {
+                const link = Array.from(document.querySelectorAll('a[href*="/watch?v=${LIVE_WATCH_FIXTURE_ID}"]'))
+                    .find((node) => node.getBoundingClientRect().width > 0 && node.getBoundingClientRect().height > 0);
+                if (!link) return false;
+                link.click();
+                return true;
+            })()`);
+        }
         if (!clicked) throw new Error('Could not click a visible native watch link for SPA verification');
         await waitForExpression(
             client,

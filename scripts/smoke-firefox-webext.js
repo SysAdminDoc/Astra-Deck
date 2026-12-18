@@ -559,7 +559,17 @@ async function runAutomatedFirefoxSmoke(opts, firefox, stageRoot, stageDir, mani
             (value) => value?.search && /\/watch\?v=/.test(value.link?.href || ''),
             { timeoutMs: opts.timeoutMs, label: 'a visible Firefox YouTube search-result watch link' }
         );
-        const activatedWatchLink = await evaluateJson(client, context, firefoxWatchLinkExpression());
+        // Wait again rather than read once: YouTube can redraw the results
+        // between the wait above and this read, which left no visible link
+        // for one moment (seen 2026-12-18 in this smoke and the Chromium one
+        // at the same time).
+        const activatedWatchLink = await waitForJson(
+            client,
+            context,
+            firefoxWatchLinkExpression(),
+            (value) => /\/watch\?v=/.test(value?.href || ''),
+            { timeoutMs: Math.min(opts.timeoutMs, 15000), label: 'the search-result watch link after YouTube redraws the results' }
+        );
         if (!/\/watch\?v=/.test(activatedWatchLink?.href || '')) {
             throw new Error(`Could not resolve a visible Firefox watch link: ${JSON.stringify(activatedWatchLink)}`);
         }
