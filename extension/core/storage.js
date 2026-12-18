@@ -75,6 +75,93 @@
         return subscribe(storageChangeListeners, listener);
     }
 
+    // Signals between Astra tabs (Pause Other Tabs, picture-in-picture
+    // handoff). They were BroadcastChannels on YouTube's origin, which page
+    // script can open as well: any page could pause playback in every other
+    // tab or take picture-in-picture away from it. A signal is now a write to
+    // extension storage under its own key, which page script can neither read
+    // nor write, and the userscript host carries it between tabs through the
+    // manager's storage the same way. The change listener hands it to this
+    // world's subscribers and keeps it out of the cache and out of the
+    // storage-change fan-out. A signal from a private window is removed as soon
+    // as it lands, so the window leaves nothing behind on disk.
+    const TAB_SIGNAL_PREFIX = '_ytkitTabSignal:';
+    const tabSignalListeners = new Map();
+    const tabSignalSource = (() => {
+        try {
+            if (typeof crypto?.randomUUID === 'function') return crypto.randomUUID();
+        } catch (_) {
+            // reason: crypto can be missing in a test context; the fallback below is unique enough per tab
+        }
+        return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+    })();
+    let tabSignalSequence = 0;
+
+    function tabSignalScope() {
+        return typeof core.privateContextState === 'function' ? core.privateContextState() : 'unknown';
+    }
+
+    function onTabSignal(channel, listener) {
+        if (typeof channel !== 'string' || !channel || typeof listener !== 'function') return () => {};
+        let listeners = tabSignalListeners.get(channel);
+        if (!listeners) {
+            listeners = new Set();
+            tabSignalListeners.set(channel, listeners);
+        }
+        listeners.add(listener);
+        return () => {
+            listeners.delete(listener);
+            if (listeners.size === 0 && tabSignalListeners.get(channel) === listeners) tabSignalListeners.delete(channel);
+        };
+    }
+
+    // Resolves true once the signal is written; false when this tab can't
+    // reach extension storage (the caller degrades the way it did when a
+    // BroadcastChannel couldn't open).
+    function postTabSignal(channel, payload = null) {
+        if (typeof channel !== 'string' || !channel) return Promise.resolve(false);
+        if (!core.hasExtensionContext?.() || typeof chrome?.storage?.local?.set !== 'function') return Promise.resolve(false);
+        tabSignalSequence += 1;
+        const key = TAB_SIGNAL_PREFIX + channel;
+        const scope = tabSignalScope();
+        const signal = { source: tabSignalSource, seq: tabSignalSequence, at: Date.now(), scope, payload };
+        let written;
+        try {
+            written = Promise.resolve(chrome.storage.local.set({ [key]: signal }));
+        } catch (error) {
+            written = Promise.reject(error);
+        }
+        return written.then(() => {
+            if (scope === 'private' && typeof chrome.storage.local.remove === 'function') {
+                void Promise.resolve(chrome.storage.local.remove(key)).catch(() => {
+                    // reason: the next signal overwrites the key anyway
+                });
+            }
+            return true;
+        }, (error) => {
+            console.warn(`[YTKit] Tab signal ${channel} could not be sent:`, error);
+            return false;
+        });
+    }
+
+    function deliverTabSignal(key, change) {
+        const signal = change?.newValue;
+        if (!signal || typeof signal !== 'object' || signal.source === tabSignalSource) return;
+        // A private window and a regular one don't signal each other. A tab
+        // that can't tell which it is (the userscript) takes every signal.
+        const scope = tabSignalScope();
+        if (signal.scope !== scope && signal.scope !== 'unknown' && scope !== 'unknown') return;
+        const listeners = tabSignalListeners.get(key.slice(TAB_SIGNAL_PREFIX.length));
+        if (!listeners) return;
+        for (const listener of [...listeners]) {
+            try {
+                listener(signal.payload, { at: signal.at });
+            } catch (error) {
+                console.warn('[YTKit] Tab signal listener failed:', error);
+            }
+        }
+    }
+
     function onPrivateMemoryWrite(listener) {
         return subscribe(privateMemoryWriteListeners, listener);
     }
@@ -562,7 +649,7 @@
                     // clobber a key the cache already holds.
                     const snapshot = await chrome.storage.local.get(null);
                     for (const k in snapshot) {
-                        if (preloadWindowDeletions.has(k)) continue;
+                        if (preloadWindowDeletions.has(k) || k.startsWith(TAB_SIGNAL_PREFIX)) continue;
                         if (!Object.prototype.hasOwnProperty.call(extensionStateCache, k)) {
                             extensionStateCache[k] = snapshot[k];
                         }
@@ -793,6 +880,10 @@
             try {
                 const normalizedChanges = {};
                 for (const [key, change] of Object.entries(changes)) {
+                    if (key.startsWith(TAB_SIGNAL_PREFIX)) {
+                        deliverTabSignal(key, change);
+                        continue;
+                    }
                     if (privateMemoryKeys.has(key)) continue;
                     // Decided before isSupersededByLocalWrite, which consumes
                     // this tab's echoes from the waiting list.
@@ -852,6 +943,8 @@
         installStorageFlushGuards,
         onPrivateMemoryWrite,
         onStorageChanged,
+        onTabSignal,
+        postTabSignal,
         preloadExtensionState,
         storageRead,
         storageReadJSON,

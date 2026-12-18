@@ -810,11 +810,9 @@
             firstMissAt: stat.firstMissAt,
             at: Date.now()
         };
-        try {
-            globalThis.dispatchEvent?.(new CustomEvent('ytkit-selector-miss', { detail }));
-        } catch (_) {
-            // reason: CustomEvent is unavailable in some unit-test contexts.
-        }
+        // In-world only (core/env.js): a window event let page script write
+        // misses of its own into the diagnostic log.
+        core.emitIsolatedEvent?.('ytkit-selector-miss', detail);
         if (options.debug) {
             console.debug('[YTKit] Selector miss:', detail);
         }
@@ -934,13 +932,10 @@
 
         globalThis[SHAPE_DRIFT_REENTRY_FLAG] = true;
         try {
-            // Always dispatch the CustomEvent too — unit tests and the
-            // userscript build rely on it. In a real extension context
-            // the chrome.runtime message above is the authoritative
-            // channel; the event is purely a same-frame fallback.
-            globalThis.dispatchEvent?.(new CustomEvent('ytkit-selector-shape-drift', { detail }));
-        } catch (_) {
-            // reason: CustomEvent not available in some unit-test contexts.
+            // The same-frame copy of the runtime message above. It was a
+            // window event, which page script can read and forge; listeners
+            // now subscribe in this world (core/env.js).
+            core.emitIsolatedEvent?.('ytkit-selector-shape-drift', detail);
         } finally {
             globalThis[SHAPE_DRIFT_REENTRY_FLAG] = false;
         }

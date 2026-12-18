@@ -1014,8 +1014,11 @@ function commentSearchFixture(threadTexts = []) {
 
     const events = [];
     const doc = renderDocument((selector) => (selector.includes('ytd-comments#comments') ? comments : []));
-    doc.dispatchEvent = (event) => events.push(event);
+    // The filter state goes out on the in-world bus (core/env.js), never as a
+    // document event page script could forge.
+    doc.dispatchEvent = () => { throw new Error('comment filter state must not be a document event'); };
     const feature = loadFeature('commentSearch', {
+        YTKitCore: { emitIsolatedEvent: (type, detail) => events.push({ type, detail }) },
         document: doc,
         isWatchPagePath: () => true,
         Intl,

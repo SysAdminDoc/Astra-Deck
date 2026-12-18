@@ -79,6 +79,8 @@
         installStorageFlushGuards,
         onPrivateMemoryWrite,
         onStorageChanged,
+        onTabSignal,
+        postTabSignal,
         setStoragePersistentFailureHandler,
         isLiveChatFrame,
         isLiveChatPath,
@@ -872,7 +874,9 @@
     // reports, and settings panels. They never create unsolicited overlays on
     // YouTube. User-triggered action feedback continues to use normal toasts.
 
-    window.addEventListener('ytkit-selector-miss', (event) => {
+    // Subscribed in this world (core/env.js), never on window or document:
+    // page script could dispatch either and fill the log with its own lines.
+    globalThis.YTKitCore?.onIsolatedEvent?.('ytkit-selector-miss', (event) => {
         const detail = event?.detail || {};
         const surface = String(detail.surface || 'unknown').slice(0, 80);
         const selector = String(detail.selector || 'unknown').slice(0, 180);
@@ -880,7 +884,7 @@
         DiagnosticLog.record('selector-health', `${surface} ${issue}: ${selector}`);
     });
 
-    document.addEventListener('ytkit-mutation-rule-circuit-open', (event) => {
+    globalThis.YTKitCore?.onIsolatedEvent?.('ytkit-mutation-rule-circuit-open', (event) => {
         const detail = event?.detail || {};
         const featureId = String(detail.featureId || 'unknown').slice(0, 100);
         const reason = String(detail.reason || 'budget').slice(0, 40);
@@ -3926,59 +3930,59 @@ const STORAGE_KEYS = Object.freeze({
     // left the first tab still playing into the same speakers with a stale
     // popped flag.
     //
-    // This announces ownership on its own BroadcastChannel — deliberately not
-    // the one pauseOtherTabs uses, because that feature is independently
-    // toggleable and PiP handoff must not depend on it being on. The losing tab
-    // tears down ITS OWN state: it pauses its video and clears its flag. What
-    // the browser does with the other PiP *window* is its business and varies
-    // by engine; this guarantees only that exactly one tab keeps playing.
+    // This announces ownership on its own tab signal (core/storage.js),
+    // deliberately not the one pauseOtherTabs uses, because that feature is
+    // independently toggleable and PiP handoff must not depend on it being on.
+    // It used to be a BroadcastChannel on YouTube's origin, which page script
+    // could post 'claim' to and take PiP away from the tab playing it. The
+    // losing tab tears down ITS OWN state: it pauses its video and clears its
+    // flag. What the browser does with the other PiP *window* is its business
+    // and varies by engine; this guarantees only that exactly one tab keeps
+    // playing.
     const PipOwnership = (() => {
-        const CHANNEL_NAME = 'ytkit-pip-ownership';
-        let channel = null;
+        const SIGNAL_NAME = 'pip-ownership';
+        let unsubscribe = null;
         let releaseLocal = null;
-        let opened = false;
 
         function open() {
-            if (opened) return channel;
-            opened = true;
+            if (unsubscribe) return true;
             try {
-                channel = new BroadcastChannel(CHANNEL_NAME);
-                channel.onmessage = (event) => {
-                    if (event?.data !== 'claim') return;
+                if (typeof onTabSignal !== 'function' || typeof postTabSignal !== 'function') {
+                    throw new Error('tab signals unavailable');
+                }
+                unsubscribe = onTabSignal(SIGNAL_NAME, (message) => {
+                    if (message !== 'claim') return;
                     const release = releaseLocal;
                     releaseLocal = null;
                     try { release?.(); }
                     catch (e) { DebugManager.log('PipOwnership', `release failed: ${e.message}`); }
-                };
+                });
             } catch (e) {
-                // Site-data APIs can be denied by browser privacy settings —
-                // same degradation posture as pauseOtherTabs.
-                channel = null;
-                DebugManager.log('PipOwnership', `channel unavailable: ${e.message}`);
+                // Without extension storage (an invalidated context) PiP still
+                // works, just without cross-tab coordination.
+                unsubscribe = null;
+                DebugManager.log('PipOwnership', `signal unavailable: ${e.message}`);
             }
-            return channel;
+            return !!unsubscribe;
         }
 
         return {
             // `onLoss` runs when ANOTHER tab claims PiP.
             claim(onLoss) {
                 releaseLocal = typeof onLoss === 'function' ? onLoss : null;
-                const ch = open();
-                if (!ch) return false;
-                try { ch.postMessage('claim'); return true; }
-                catch (e) {
-                    DebugManager.log('PipOwnership', `claim failed: ${e.message}`);
-                    return false;
-                }
+                if (!open()) return false;
+                void postTabSignal(SIGNAL_NAME, 'claim').then((sent) => {
+                    if (!sent) DebugManager.log('PipOwnership', 'claim could not be sent');
+                });
+                return true;
             },
             release() { releaseLocal = null; },
             close() {
                 releaseLocal = null;
-                opened = false;
-                try { channel?.close(); } catch (_) { /* reason: already unusable */ }
-                channel = null;
+                try { unsubscribe?.(); } catch (_) { /* reason: a listener set can't throw on delete; kept so teardown never fails */ }
+                unsubscribe = null;
             },
-            _state() { return { open: opened, hasChannel: !!channel, holdsLocal: !!releaseLocal }; }
+            _state() { return { open: !!unsubscribe, hasChannel: !!unsubscribe, holdsLocal: !!releaseLocal }; }
         };
     })();
 
@@ -18191,48 +18195,54 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: 'When a video starts playing, pause YouTube in all other tabs',
             group: 'Playback',
             icon: 'pause-circle',
-            _channel: null,
+            // A tab signal (core/storage.js), not a BroadcastChannel: page
+            // script on YouTube could open 'ytkit-pause-sync' too and pause
+            // playback in every other tab.
+            _SIGNAL: 'pause-sync',
+            _unsubscribe: null,
             _playHandler: null,
+            _sendFailing: false,
 
-            _recordChannelFailure(operation, error) {
+            _recordSignalFailure(operation, error) {
                 const reason = error?.name || error?.message || 'unavailable';
-                console.warn(`[YTKit] pauseOtherTabs BroadcastChannel ${operation} failed; cross-tab pause sync is degraded.`, error);
-                DiagnosticLog?.record?.('broadcast-channel', `pauseOtherTabs ${operation} failed; cross-tab pause sync degraded: ${reason}`);
+                console.warn(`[YTKit] pauseOtherTabs tab signal ${operation} failed; cross-tab pause sync is degraded.`, error);
+                DiagnosticLog?.record?.('tab-signal', `pauseOtherTabs ${operation} failed; cross-tab pause sync degraded: ${reason}`);
             },
-            _openChannel() {
+            _pauseForOtherTab() {
+                const video = getMainVideoElement();
+                if (video && !video.paused) {
+                    video.__ytkit_pausedByBroadcast = true;
+                    video.pause();
+                }
+            },
+            _subscribe() {
                 try {
-                    if (typeof BroadcastChannel !== 'function') {
-                        throw new Error('BroadcastChannel unavailable');
+                    if (typeof onTabSignal !== 'function' || typeof postTabSignal !== 'function') {
+                        throw new Error('tab signals unavailable');
                     }
-                    const channel = new BroadcastChannel('ytkit-pause-sync');
-                    channel.onmessage = (e) => {
-                        if (e.data === 'pause') {
-                            const video = getMainVideoElement();
-                            if (video && !video.paused) {
-                                video.__ytkit_pausedByBroadcast = true;
-                                video.pause();
-                            }
-                        }
-                    };
-                    return channel;
+                    return onTabSignal(this._SIGNAL, (message) => {
+                        if (message === 'pause') this._pauseForOtherTab();
+                    });
                 } catch (error) {
-                    this._recordChannelFailure('open', error);
+                    this._recordSignalFailure('subscribe', error);
                     return null;
                 }
             },
             _broadcastPause() {
-                if (!this._channel) return;
-                try {
-                    this._channel.postMessage('pause');
-                } catch (error) {
-                    this._recordChannelFailure('postMessage', error);
-                    try { this._channel.close(); } catch (_) { /* reason: channel already unusable */ }
-                    this._channel = null;
-                }
+                if (!this._unsubscribe) return;
+                void postTabSignal(this._SIGNAL, 'pause').then((sent) => {
+                    // One breadcrumb per failing stretch, not one per play.
+                    if (sent) {
+                        this._sendFailing = false;
+                    } else if (!this._sendFailing && this._unsubscribe) {
+                        this._sendFailing = true;
+                        this._recordSignalFailure('send', new Error('extension storage refused the signal'));
+                    }
+                });
             },
             init() {
-                this._channel = this._openChannel();
-                if (!this._channel) return;
+                this._unsubscribe = this._subscribe();
+                if (!this._unsubscribe) return;
                 this._playHandler = (event) => {
                     // Only the main player counts. Hovering a thumbnail starts a
                     // muted preview player whose play event used to pause the
@@ -18249,8 +18259,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             destroy() {
                 if (this._playHandler) document.removeEventListener('play', this._playHandler, true);
                 this._playHandler = null;
-                try { this._channel?.close(); } catch (_) { /* reason: degraded BroadcastChannel may throw on close */ }
-                this._channel = null;
+                try { this._unsubscribe?.(); } catch (_) { /* reason: a listener set can't throw on delete; kept so teardown never fails */ }
+                this._unsubscribe = null;
+                this._sendFailing = false;
             }
         },
 
@@ -26024,15 +26035,15 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._lastThreadCount = threads.length;
                 this._updatePresentation({ query, visible, total: threads.length });
 
-                document.dispatchEvent(new CustomEvent('ytkit-comment-filter', {
-                    detail: {
-                        query,
-                        visible,
-                        total: threads.length,
-                        hasMatches: visible > 0,
-                        isPending: threads.length === 0
-                    }
-                }));
+                // In-world only: as a document event, page script could hand
+                // the comment navigator a filter state of its choosing.
+                globalThis.YTKitCore?.emitIsolatedEvent?.('ytkit-comment-filter', {
+                    query,
+                    visible,
+                    total: threads.length,
+                    hasMatches: visible > 0,
+                    isPending: threads.length === 0
+                });
             },
 
             _create() {
@@ -26481,9 +26492,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     this._restoreSearchHiddenThread(thread);
                 });
                 const total = document.querySelectorAll('ytd-comment-thread-renderer').length;
-                document.dispatchEvent(new CustomEvent('ytkit-comment-filter', {
-                    detail: { query: '', visible: total, total }
-                }));
+                globalThis.YTKitCore?.emitIsolatedEvent?.('ytkit-comment-filter', { query: '', visible: total, total });
                 this._bar?.remove(); this._bar = null;
                 this._input = null;
                 this._countEl = null;
@@ -28714,7 +28723,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     }, delay);
                 };
 
-                document.addEventListener('ytkit-comment-filter', this._filterHandler);
+                globalThis.YTKitCore?.onIsolatedEvent?.('ytkit-comment-filter', this._filterHandler);
                 addNavigateRule(this.id, () => {
                     this._setActiveThread(null);
                     this._container?.remove();
@@ -28755,7 +28764,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (this._refreshTimer) { clearTimeout(this._refreshTimer); this._refreshTimer = null; }
                 removeNavigateRule(this.id);
                 removeMutationRule(this.id + '-sync');
-                document.removeEventListener('ytkit-comment-filter', this._filterHandler);
+                globalThis.YTKitCore?.offIsolatedEvent?.('ytkit-comment-filter', this._filterHandler);
                 this._filterHandler = null;
                 this._setActiveThread(null);
                 this._styleEl?.remove(); this._styleEl = null;

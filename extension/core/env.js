@@ -47,8 +47,51 @@
         return 'unknown';
     }
 
+    // Events between Astra's own scripts in this world. They were DOM events
+    // on window or document, which page script shares with content scripts:
+    // it could read every one off `detail`, and dispatch its own to write a
+    // fake selector miss or circuit break into the diagnostic log, or hand the
+    // comment filter a state of its choosing. Listeners registered here can
+    // only be reached from this world. A listener gets `{ type, detail }`, the
+    // two fields the DOM handlers read, so a handler moves over unchanged.
+    const isolatedEventListeners = new Map();
+
+    function onIsolatedEvent(type, listener) {
+        if (typeof type !== 'string' || !type || typeof listener !== 'function') return () => {};
+        let listeners = isolatedEventListeners.get(type);
+        if (!listeners) {
+            listeners = new Set();
+            isolatedEventListeners.set(type, listeners);
+        }
+        listeners.add(listener);
+        return () => offIsolatedEvent(type, listener);
+    }
+
+    function offIsolatedEvent(type, listener) {
+        const listeners = isolatedEventListeners.get(type);
+        if (!listeners) return;
+        listeners.delete(listener);
+        if (listeners.size === 0) isolatedEventListeners.delete(type);
+    }
+
+    function emitIsolatedEvent(type, detail = null) {
+        const listeners = isolatedEventListeners.get(type);
+        if (!listeners) return;
+        const event = Object.freeze({ type, detail });
+        for (const listener of [...listeners]) {
+            try {
+                listener(event);
+            } catch (error) {
+                console.warn(`[YTKit] ${type} listener failed:`, error);
+            }
+        }
+    }
+
     Object.assign(core, {
+        emitIsolatedEvent,
         hasExtensionContext,
+        offIsolatedEvent,
+        onIsolatedEvent,
         privateContextState,
         isLiveChatFrame,
         isLiveChatPath,

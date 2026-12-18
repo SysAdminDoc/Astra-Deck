@@ -170,7 +170,6 @@ test('remainingTimeDisplay clears the readout when the player has no duration', 
 // ── pauseOtherTabs ─────────────────────────────────────────────────────
 test('pauseOtherTabs ignores muted thumbnail hover previews', () => {
     const posted = [];
-    const channel = { postMessage: (msg) => posted.push(msg), close() {} };
     let playHandler = null;
     const recordingDoc = Object.assign(fakeDocument(() => []), {
         addEventListener: (type, fn) => { if (type === 'play') playHandler = fn; },
@@ -179,9 +178,10 @@ test('pauseOtherTabs ignores muted thumbnail hover previews', () => {
 
     const feature = loadFeature('pauseOtherTabs', {
         document: recordingDoc,
-        getMainVideoElement: () => ({})
+        getMainVideoElement: () => ({}),
+        onTabSignal: () => () => {},
+        postTabSignal: (_channel, msg) => { posted.push(msg); return Promise.resolve(true); }
     });
-    feature._openChannel = () => channel;
     feature.init();
     assert.equal(typeof playHandler, 'function', 'a capture-phase play listener must be registered');
 

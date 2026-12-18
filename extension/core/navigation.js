@@ -419,11 +419,9 @@
         while (mutationRuleDiagnostics.length > MUTATION_DIAGNOSTIC_CAP) {
             mutationRuleDiagnostics.shift();
         }
-        if (typeof document?.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
-            document.dispatchEvent(new CustomEvent('ytkit-mutation-rule-circuit-open', {
-                detail: diagnostic
-            }));
-        }
+        // In-world only (core/env.js): a document event let page script write
+        // a circuit break of its own into the diagnostic log.
+        core.emitIsolatedEvent?.('ytkit-mutation-rule-circuit-open', diagnostic);
     }
 
     function openMutationRuleCircuit(health, reason) {

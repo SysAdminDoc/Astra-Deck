@@ -276,59 +276,70 @@ test('bypassPlaylistMode strips playlist parameters from thumbnail links', () =>
     assertUserscriptShips('ytkit.js');
 });
 
-test('pauseOtherTabs degrades to a no-op when BroadcastChannel is unavailable', () => {
-    // A userscript sandbox is the environment most likely to lack it, and it
-    // runs this same feature.
+test('pauseOtherTabs degrades to a no-op when tab signals are unavailable', () => {
+    // A host without extension storage (or a core that failed to load) is the
+    // environment this guard exists for; the feature records it and stays off.
     const recorded = [];
     const warnings = [];
     const documentRef = fakeTreeDocument(() => null);
     const feature = loadFeature('pauseOtherTabs', {
         document: documentRef,
-        // The environment this guard exists for: no BroadcastChannel at all.
-        BroadcastChannel: undefined,
+        onTabSignal: undefined,
+        postTabSignal: undefined,
         DiagnosticLog: { record: (channel, message) => recorded.push([channel, message]) },
         console: { warn: (...args) => warnings.push(args[0]) },
     });
 
     feature.init();
-    assert.equal(feature._channel, null, 'no channel means no channel');
+    assert.equal(feature._unsubscribe, null, 'no signal bus means no subscription');
     assert.equal(recorded.length, 1, 'the degraded state is recorded, not swallowed');
-    assert.equal(recorded[0][0], 'broadcast-channel');
+    assert.equal(recorded[0][0], 'tab-signal');
+    assert.match(recorded[0][1], /subscribe/, 'naming the operation that failed');
     assert.match(recorded[0][1], /degraded/i, 'and says what degraded');
     assert.equal(warnings.length, 1, 'and warns once');
 
-    // Broadcasting with no channel must not throw into the play handler.
+    // Broadcasting with no subscription must not throw into the play handler.
     assert.doesNotThrow(() => feature._broadcastPause());
     assert.doesNotThrow(() => feature.destroy());
     assertUserscriptShips('ytkit.js');
 });
 
-test('pauseOtherTabs drops a channel whose postMessage starts failing', () => {
+test('pauseOtherTabs records a refused signal once per failing stretch', async () => {
     const recorded = [];
-    let closed = 0;
-    class BrokenChannel {
-        postMessage() { throw new Error('channel closed by the browser'); }
-        close() { closed += 1; }
-    }
+    let accept = false;
+    let sends = 0;
     const feature = loadFeature('pauseOtherTabs', {
         document: fakeTreeDocument(() => null),
-        BroadcastChannel: BrokenChannel,
+        onTabSignal: () => () => {},
+        postTabSignal: () => {
+            sends += 1;
+            return Promise.resolve(accept);
+        },
         DiagnosticLog: { record: (channel, message) => recorded.push([channel, message]) },
         console: { warn() {} },
     });
+    const settle = () => new Promise((resolve) => setImmediate(resolve));
 
     feature.init();
-    assert.ok(feature._channel, 'the channel opens before it fails');
+    assert.ok(feature._unsubscribe, 'the subscription opens before a send fails');
     feature._broadcastPause();
+    await settle();
+    assert.equal(recorded.length, 1, 'the refusal is recorded');
+    assert.match(recorded[0][1], /send/, 'naming the operation that failed');
 
-    assert.equal(recorded.length, 1, 'the failure is recorded');
-    assert.match(recorded[0][1], /postMessage/, 'naming the operation that failed');
-    assert.equal(closed, 1, 'the unusable channel is closed');
-    assert.equal(feature._channel, null, 'and dropped, so it is not retried forever');
-
-    recorded.length = 0;
     feature._broadcastPause();
-    assert.deepEqual(recorded, [], 'a dropped channel logs once, not on every play');
+    await settle();
+    assert.equal(recorded.length, 1, 'a failing stretch logs once, not on every play');
+
+    accept = true;
+    feature._broadcastPause();
+    await settle();
+    accept = false;
+    feature._broadcastPause();
+    await settle();
+    assert.equal(recorded.length, 2, 'a send that recovers and fails again starts a new stretch');
+    assert.equal(sends, 4, 'every play still tries to signal the other tabs');
+    feature.destroy();
     assertUserscriptShips('ytkit.js');
 });
 

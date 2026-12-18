@@ -43,6 +43,7 @@ const selectorPackFiles = [
     'selector-packs/liveChatPlaceholder.js'
 ];
 const coreSources = [
+    'env.js',
     'registry.js',
     ...selectorPackFiles,
     'selectors.js',
@@ -85,7 +86,16 @@ function loadFoundation(extra = {}) {
     for (const { fileName, source } of coreSources) {
         vm.runInContext(source, context, { filename: `extension/core/${fileName}` });
     }
-    return context.globalThis.YTKitCore;
+    const core = context.globalThis.YTKitCore;
+    // The diagnostics go out on core/env.js's in-world bus now, not as window
+    // events. A test that passes `dispatchEvent` still hears them, as
+    // `{ type, detail }`.
+    if (typeof extra.dispatchEvent === 'function') {
+        for (const type of ['ytkit-selector-miss', 'ytkit-selector-shape-drift', 'ytkit-mutation-rule-circuit-open']) {
+            core.onIsolatedEvent(type, extra.dispatchEvent);
+        }
+    }
+    return core;
 }
 
 function createSanitizingTestParser() {

@@ -534,29 +534,22 @@ test('diagnosticLog destroy clears _errors for immediate storage relief', () => 
     assert.match(block, /DiagnosticLog\.clear\s*\(\s*\)/, 'destroy must call DiagnosticLog.clear()');
 });
 
-test('pauseOtherTabs degrades cleanly when BroadcastChannel is denied', () => {
-    const idx = ytkitSource.indexOf("id: 'pauseOtherTabs'");
-    assert.ok(idx > -1, 'pauseOtherTabs must exist');
-    const end = ytkitSource.indexOf("id: 'sleepTimer'", idx);
-    assert.ok(end > idx, 'pauseOtherTabs block must end before sleepTimer');
-    const block = ytkitSource.slice(idx, end);
-
-    assert.match(block, /_openChannel\s*\(\s*\)\s*\{[\s\S]*?try\s*\{/,
-        'BroadcastChannel construction must be behind an open helper try/catch');
-    assert.match(block, /typeof BroadcastChannel\s*!==\s*'function'/,
-        'missing BroadcastChannel API must be treated as a degraded mode');
-    assert.match(block, /new BroadcastChannel\('ytkit-pause-sync'\)/,
-        'pause sync must still use the expected channel name when available');
-    assert.match(block, /catch\s*\(error\)\s*\{[\s\S]*?_recordChannelFailure\('open',\s*error\)/,
-        'open failures must be reported instead of escaping feature init');
-    assert.match(block, /DiagnosticLog\?\.record\?\.\(\s*'broadcast-channel'/,
-        'BroadcastChannel degradation must write a diagnostic breadcrumb');
-    assert.match(block, /this\._channel\s*=\s*this\._openChannel\(\);[\s\S]*?if\s*\(!this\._channel\)\s*return;/,
-        'init must stop before adding play listeners when no channel is available');
-    assert.match(block, /_broadcastPause\s*\(\s*\)\s*\{[\s\S]*?this\._channel\.postMessage\('pause'\)/,
-        'postMessage must be isolated in a guarded helper');
-    assert.match(block, /catch\s*\(error\)\s*\{[\s\S]*?_recordChannelFailure\('postMessage',\s*error\)/,
-        'runtime postMessage failures must degrade without crashing later plays');
+// Behavior (degraded mode, failed sends, the preview filter) is covered by
+// tests/userscript-parity.test.js and tests/features/small-correctness-batch.
+// This only keeps a page-reachable channel from coming back: a BroadcastChannel
+// or DOM event on YouTube's origin can be posted to by any page script.
+test('no Astra signal rides a channel page script can reach', () => {
+    for (const [file, source] of Object.entries({
+        'extension/ytkit.js': ytkitSource,
+        'extension/core/selectors.js': fs.readFileSync(path.join(__dirname, '..', 'extension', 'core', 'selectors.js'), 'utf8'),
+        'extension/core/navigation.js': fs.readFileSync(path.join(__dirname, '..', 'extension', 'core', 'navigation.js'), 'utf8')
+    })) {
+        assert.doesNotMatch(source, /new BroadcastChannel\(/, `${file} must not open a BroadcastChannel`);
+        for (const name of ['ytkit-selector-miss', 'ytkit-selector-shape-drift', 'ytkit-mutation-rule-circuit-open', 'ytkit-comment-filter']) {
+            assert.doesNotMatch(source, new RegExp(`(?:addEventListener|CustomEvent)\\(\\s*'${name}'`),
+                `${file}: ${name} goes through core/env.js's in-world bus`);
+        }
+    }
 });
 
 test('crash-loop guard keeps an in-memory fallback when localStorage is denied', () => {
