@@ -596,6 +596,28 @@ test('Video Hider injects one top-right hide button into a modern thumbnail', ()
     }
 });
 
+test('the hide X is labeled through a message key in every channel-blocking mode', () => {
+    const { mod } = loadModule();
+    const keyed = (key, fallback) => `${key}|${fallback}`;
+    const labelFor = (settings) => {
+        const feature = mod.createHideVideosFromHomeFeature({ appState: { settings }, t: keyed });
+        feature._isChannelAllowlistMode = () => settings.hideVideosChannelAllowlist === true;
+        return feature._quickHideLabel().split('|')[0];
+    };
+    // The plain label used to be a bare English string when channel blocking
+    // was off, so it never followed the browser's language.
+    assert.equal(labelFor({ hideVideosAllowChannelBlock: false }), 'videoHiderHideVideoButton');
+    assert.equal(labelFor({ hideVideosAllowChannelBlock: true }), 'videoHiderHideButtonBlockChannel');
+    assert.equal(labelFor({ hideVideosAllowChannelBlock: true, hideVideosChannelAllowlist: true }), 'videoHiderHideButtonAllowChannel');
+    const locales = path.join(__dirname, '..', '..', 'extension', '_locales');
+    for (const locale of fs.readdirSync(locales)) {
+        const messages = JSON.parse(fs.readFileSync(path.join(locales, locale, 'messages.json'), 'utf8'));
+        for (const key of ['videoHiderHideVideoButton', 'videoHiderHideButtonBlockChannel', 'videoHiderHideButtonAllowChannel']) {
+            assert.ok(messages[key]?.message, `${locale} must translate ${key}`);
+        }
+    }
+});
+
 test('Video Hider records explainable reasons for automatic hide rules', () => {
     const { mod } = loadModule();
     const appState = {
