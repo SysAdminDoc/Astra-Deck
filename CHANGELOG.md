@@ -21,10 +21,22 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Downloader failure messages and their advice now appear in your language everywhere they show up: the toast, the failed download card, and the reconnect prompt with its Check again note. When the advice sends you to a button in Astra Downloader, it uses the name Astra Downloader shows in your language.
 - The download card names what Astra Downloader is doing (merging, extracting audio, embedding metadata, trimming or generating subtitles) instead of saying Finishing for all of them. A download you cancel in Astra Downloader now reads Cancelled, not Failed with a repair prompt.
 - The Export button in the settings panel saves the same backup as the toolbar popup. It used to leave out watch progress, watch time, resume positions and per-channel speeds, and its Import now restores them too (Undo included).
+- Not interested on Thumbnails, the Watch Later quick button, and Bulk Select's Not interested and Don't recommend channel work again on YouTube's current feed cards, in any language. That covers Home, Subscriptions, channel grids and the watch page sidebar.
+- Clicking the X or the Watch Later clock on a search result no longer opens the video as well. The two buttons also stopped sitting under Watch Feed's and Video Hider's buttons.
+- A dismissed card's spot in the grid doesn't stay blank anymore after YouTube puts another video in it.
+- Resolution Badge, Large Thumbnail Previews, Grayscale Thumbnails and Anti-Translate Thumbnails work on the current feed cards. Grayscale covers the Shorts shelf too, and Large Thumbnail Previews enlarges the hover preview again.
+- Anti-Translate Thumbnails no longer puts an earlier video's picture back on a card YouTube reused. On the watch page it also stopped giving every sidebar thumbnail the picture of the video you're watching.
+- Subscription Groups works on the Subscriptions page you're looking at. After a visit to Home it used to sort, filter and mark the hidden Home page instead.
+- Subscription Groups' NEW, STALE and STAGED badges show on the current Subscriptions cards again, right after the upload time. A long channel name gets shortened so the line stays on one row.
+- Switching a sorted Subscriptions feed back to Default after YouTube refreshes the grid puts the videos back in YouTube's order. Videos that load as you scroll after a sort land at the end instead of the top.
+- Subscription Groups recognizes channel handles in any script, like @東京03第2チャンネル. Saved groups are updated once without losing anything, and channels saved under a shortened handle keep showing in their group. OPML and CSV exports now link handle channels to their real pages.
+- You can reach Video Hider's hide and mark-watched buttons with Tab, and screen readers announce them with the video's title.
 
 ### Changed
 - YouTube pages have less to load before Astra starts. The settings panel's code (about 300 KB, the biggest piece of the extension) now loads the first time you open the panel instead of on every page, and the 33 small selector files load as one. Opening the panel from the popup still lands on the setting you asked for.
 - The store-safe and github-full Chrome zips now load with the published extension ID, so Astra Downloader 2.18.1 and older pair them without a trip to Allow extension pairing. The Chrome Web Store zip is unchanged.
+- When a card's menu has no Not interested (most search results), the X brings the card back with a notice instead of hiding it until you reload. Dismissed shows only once YouTube has taken the feedback.
+- The X no longer appears on channel pages, playlists, history or Shorts shelf cards, since YouTube never offers Not interested there.
 
 ### Security
 - Other scripts running on YouTube can't pause your video in other tabs or take picture-in-picture away from a tab anymore. Pause Other Tabs and the picture-in-picture handoff used a channel any script on youtube.com could join, and the selector-miss and slow-rule diagnostics could be faked the same way. Tabs now signal each other through the extension's own storage, the diagnostics use an event bus page scripts can't reach, and a private window and a regular one no longer pause each other.

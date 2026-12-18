@@ -40,6 +40,22 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
   hook visible once signed in, replace it.
   Blocked on: a signed-in session. Checked 2026-10-31 and again 2026-11-23: the harness profile `.auth/` has zero cookies. Use a test account, not Matt's own: Quick Remove and Remove Watched delete rows from real playlists.
 
+- [ ] P2: Press the lockup card menu actions for real on a throwaway account (2026-12-18)
+  Why: Not interested on Thumbnails, the Watch Later clock and Bulk Select's Not interested and Don't
+  recommend channel now reach YouTube's lockup menu by icon (`CardMenus` in `extension/ytkit.js`).
+  Proven signed in, read only, on 2026-12-18: on Home the menu code found all three items within 250 ms,
+  on Subscriptions it matched "Hide" and Save to Watch later, and it closed every menu it opened. It never
+  pressed an item, because those clicks change the account's recommendations and Watch Later.
+  Acceptance: on a throwaway account, the X on a Home card hides it, toasts Dismissed and the card stays
+  gone after a reload; the clock puts the video in Watch Later; Bulk Select's two actions do the same for
+  a picked set. While signed in there, open a profile whose Subscription Groups were saved before 4.113.0
+  and confirm the one-time handle rewrite keeps every channel in its group.
+  Blocked on: `.auth/` still has zero cookies (checked 2026-12-18), and the hard rule keeps account-changing
+  clicks off Matt's own profile.
+  Recommend: sign one throwaway Google account into the harness profile once (`.auth/`), because it unblocks
+  this item and the two above in one sitting at no risk to Matt's recommendations. If you'd rather not, the
+  read-only proof above stands and the fallback is a user report.
+
 ## P0: Channel promotion needs a human at a screen reader (verified 2026-09-14, again 2026-09-28 and 2026-09-29)
 
 - [ ] P0: Make release currency a blocking gate and promote the current release
@@ -147,6 +163,7 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
   To finish: `npm run a11y:evidence:template > docs/screen-reader-evidence.json`, fill in the rows during a real NVDA session on both browsers, then `npm run a11y:evidence` to validate. Staleness is automatic from there. Readiness re-fails for any covered surface whose source is touched after the newest record for it.
   JAWS and VoiceOver are already handled: either may be recorded as `not-applicable` with a stated reason. NVDA may not, since it is the minimum target.
   Retested 2026-11-23: no evidence file yet. NVDA needs an interactive desktop, and every UI check on this machine has to stay off Matt's screen, so it still needs a person running it.
+  Add to the first record (2026-12-18): Video Hider's stand-in buttons on Subscriptions should read "Hide video: <title>, button" and "Mark as watched: <title>, button". The DOM side is proven signed in (214 stand-ins on 102 cards, none inside the `aria-hidden` thumbnail link, Tab order mark-watched, hide, then YouTube's card controls); only what NVDA says is owed.
 
 ## P2: Research-driven, externally gated (2026-08-19)
 
