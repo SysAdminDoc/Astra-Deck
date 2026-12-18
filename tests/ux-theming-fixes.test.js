@@ -26,6 +26,10 @@ const earlyCss = read('extension', 'early.css');
 const ytkitSource = read('extension', 'ytkit.js');
 const downloadUiSource = read('extension', 'features', 'download-ui', 'index.js');
 const settingsPanelModuleSource = read('extension', 'features', 'settings-panel', 'index.js');
+// The panel's own two sheets, built the way the panel injects them (ytkit.js
+// hands in its z-index table). They load with the panel module.
+const { buildSettingsPanelSheets } = require('../extension/features/settings-panel/index.js');
+const panelSheets = buildSettingsPanelSheets({ SETTINGS_PANEL: 80001, SETTINGS_OVERLAY: 80000 }).join('\n');
 const settingsVisualSystemSource = read('extension', 'core', 'settings-visual-system.js');
 const settingsOverlaySmokeSource = read('scripts', 'smoke-settings-overlay.js');
 const sponsorBlockSource = read('extension', 'features', 'sponsorblock', 'index.js');
@@ -137,9 +141,9 @@ test('cleanUiPreset follows the new-feature recipe (defaults, schema, catalog, l
 // ── 2. Focus rings ──
 
 test('settings-panel generic focus-visible rule uses the strong focus-ring token', () => {
-    const ruleStart = ytkitSource.indexOf('#ytkit-settings-panel button:focus-visible');
+    const ruleStart = panelSheets.indexOf('#ytkit-settings-panel button:focus-visible');
     assert.ok(ruleStart > -1, 'generic panel focus-visible rule must exist');
-    const rule = ytkitSource.slice(ruleStart, ytkitSource.indexOf('}', ruleStart));
+    const rule = panelSheets.slice(ruleStart, panelSheets.indexOf('}', ruleStart));
     assert.match(rule, /box-shadow:\s*var\(--ytkit-focus-ring\)/,
         'panel focus ring must use the high-contrast --ytkit-focus-ring token, not the old 0.18-alpha shadow');
     assert.doesNotMatch(rule, /rgba\(255,107,74,0\.18\)/,
@@ -392,10 +396,10 @@ test('transcript eyebrow and search meta use catalog radii (no stadium pills)', 
         'transcript eyebrow must use 6px radius (was a 20px-tall 10px-radius pill)');
 
     const metaRe = /\n\.ytkit-search-meta \{/;
-    const metaMatch = metaRe.exec(ytkitSource);
+    const metaMatch = metaRe.exec(panelSheets);
     assert.ok(metaMatch, '.ytkit-search-meta rule must exist');
     const metaStart = metaMatch.index + 1;
-    const meta = ytkitSource.slice(metaStart, ytkitSource.indexOf('}', metaStart));
+    const meta = panelSheets.slice(metaStart, panelSheets.indexOf('}', metaStart));
     assert.match(meta, /border-radius:\s*6px/,
         'search meta chip must use 6px radius');
 });
@@ -449,7 +453,7 @@ test('companion toasts standardize on "Astra Downloader" (no MediaDL prefix)', (
 // ── 9. Feature preview tooltips for keyboard / AT users ──
 
 test('feature preview tooltips trigger on focus-within and mirror into aria-description', () => {
-    assert.ok(ytkitSource.includes('.ytkit-feature-card.ytkit-has-preview:focus-within::after'),
+    assert.ok(panelSheets.includes('.ytkit-feature-card.ytkit-has-preview:focus-within::after'),
         'preview tooltip must also open via :focus-within for keyboard users');
     assert.ok(settingsPanelModuleSource.includes("card.setAttribute('aria-description', previewText)"),
         'data-preview must be mirrored into aria-description for assistive tech');

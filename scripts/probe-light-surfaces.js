@@ -344,6 +344,9 @@ const STYLE_SOURCES = [
     ['extension/features/filmot-title-restore/index.js', null],
     ['extension/features/sponsorblock/index.js', null],
     ['extension/ytkit.js', null],
+    // The panel's own sheets load with its module on first open and go in just
+    // before the panel's visual system.
+    ['extension/features/settings-panel/index.js', null],
     // Only injected when the panel is first built, so after everything above. Without
     // it the panel's --ytkit-v3-* tokens don't exist here, and its rows read fallbacks.
     ['extension/core/settings-visual-system.js', 'SETTINGS_VISUAL_SYSTEM_CSS']

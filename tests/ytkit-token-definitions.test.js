@@ -157,7 +157,7 @@ test('the palette is injected at bootstrap, not from the settings-panel build', 
     const src = fs.readFileSync(path.join(ROOT, 'extension', 'ytkit.js'), 'utf8');
 
     const declared = src.indexOf('const PALETTE_CSS');
-    const panelFn = src.indexOf('function injectPanelStyles()');
+    const panelFn = src.indexOf('function injectPanelStyles(');
     assert.ok(declared > -1 && panelFn > -1, 'both anchors must exist');
     assert.ok(declared < panelFn, 'PALETTE_CSS must be declared outside injectPanelStyles');
 

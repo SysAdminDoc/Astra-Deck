@@ -38,7 +38,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - The example in Video Hider's channel fields is in your language, and the Arabic and Chinese language pickers write each language's name the way the other languages do.
 
 ### Changed
-- YouTube pages have less to load before Astra starts. The settings panel's code (about 300 KB, the biggest piece of the extension) now loads the first time you open the panel instead of on every page, and the 33 small selector files load as one. Opening the panel from the popup still lands on the setting you asked for.
+- YouTube pages have less to load before Astra starts. The settings panel's code (about 300 KB, the biggest piece of the extension) now loads the first time you open the panel instead of on every page, along with the panel's own 33 KB of styles, and the 33 small selector files load as one. Opening the panel from the popup still lands on the setting you asked for.
 - The store-safe and github-full Chrome zips now load with the published extension ID, so Astra Downloader 2.18.1 and older pair them without a trip to Allow extension pairing. The Chrome Web Store zip is unchanged.
 - When a card's menu has no Not interested (most search results), the X brings the card back with a notice instead of hiding it until you reload. Dismissed shows only once YouTube has taken the feedback.
 - The X no longer appears on channel pages, playlists, history or Shorts shelf cards, since YouTube never offers Not interested there.

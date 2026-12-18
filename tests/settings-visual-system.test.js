@@ -590,7 +590,7 @@ test('extension and userscript load the shared settings visual system before the
         'the userscript must load the visual system after core/styles.js');
     assert.ok(modules.features.includes('features/settings-panel/index.js'),
         'the userscript must load the settings panel in its feature group, after the foundation');
-    assert.match(settingsPanel, /ensurePanelStyles\?\.\(\);\s*globalThis\.YTKitCore\?\.ensureSettingsVisualSystem\?\.\(\);/);
+    assert.match(settingsPanel, /ensurePanelStyles\?\.\(buildSettingsPanelSheets\);\s*globalThis\.YTKitCore\?\.ensureSettingsVisualSystem\?\.\(\);/);
     assert.match(
         shell,
         /globalThis\.YTKitCore\?\.ensureSettingsVisualSystem\?\.\(\);\s*injectPanelStyles\._done = true;/
