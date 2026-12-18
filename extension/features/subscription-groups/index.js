@@ -436,7 +436,7 @@
                 const allowed = this._getGroupChannelIdSet(groupId, groups);
                 if (!allowed?.size) return;
                 const ids = [];
-                const cards = document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer');
+                const cards = this._feedCards();
                 for (const card of cards) {
                     if (card.classList.contains('ytkit-sub-hidden-by-group')) continue;
                     const channelId = this._extractChannelIdFromCard(card);
@@ -786,6 +786,22 @@
                 }
             },
 
+            // YouTube keeps every browse page it has shown in the document and
+            // hides the others. After Home -> Subscriptions a document-wide
+            // query met Home's grid first, so the toolbar, the sort, the
+            // filters and the last-visit stamps landed on the hidden Home page.
+            _feedRoot() {
+                const browse = document.querySelector?.('ytd-browse[page-subtype="subscriptions"]');
+                if (browse) return browse;
+                // No browse pages at all (an older layout): the document.
+                return document.querySelector?.('ytd-browse') ? null : document;
+            },
+
+            _feedCards() {
+                const root = this._feedRoot();
+                return root ? Array.from(root.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer')) : [];
+            },
+
             _extractChannelIdFromCard(card) {
                 const link = card.querySelector('a[href*="/channel/"], a[href*="/@"]');
                 if (!link) return '';
@@ -803,7 +819,7 @@
                 const groups = this._readGroups();
                 const active = this._activeGroupId;
                 const allowed = active && groups[active] ? this._getGroupChannelIdSet(active, groups) : null;
-                const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+                const cards = this._feedCards();
                 return this._runCardBatch('group-filter', cards, card => {
                     if (!allowed) {
                         card.classList.remove('ytkit-sub-hidden-by-group');
@@ -818,7 +834,7 @@
             _applyContentTypeFilter() {
                 const filterLive = !!appState?.settings?.subscriptionFilterLive;
                 const filterStreamed = !!appState?.settings?.subscriptionFilterStreamed;
-                const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+                const cards = this._feedCards();
                 return this._runCardBatch('content-type-filter', cards, card => {
                     if (!filterLive && !filterStreamed) {
                         card.classList.remove('ytkit-sub-hidden-by-type');
@@ -856,7 +872,7 @@
                 document.querySelectorAll('.ytkit-sub-new-badge').forEach(el => el.remove());
                 if (!appState?.settings?.subscriptionShowNewSinceLastVisit) return;
                 const lastVisit = this._sessionLastVisit || this._readLastVisit();
-                const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+                const cards = this._feedCards();
                 return this._runCardBatch('new-since-markers', cards, card => {
                     const channelId = this._extractChannelIdFromCard(card);
                     if (!channelId) return;
@@ -875,7 +891,7 @@
             _stampLastVisit() {
                 const lastVisit = { ...this._readLastVisit() };
                 const now = Date.now();
-                const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+                const cards = this._feedCards();
                 return this._runCardBatch('stamp-last-visit', cards, card => {
                     const channelId = this._extractChannelIdFromCard(card);
                     if (channelId) lastVisit[channelId] = now;
@@ -958,7 +974,7 @@
             },
 
             _collectRenderedCardSummaries(lastVisit = this._sessionLastVisit || this._readLastVisit()) {
-                return Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'))
+                return this._feedCards()
                     .map(card => {
                         const channelId = this._extractChannelIdFromCard(card);
                         if (!channelId) return null;
@@ -1461,7 +1477,7 @@
 
             _collectDeadChannelCandidates() {
                 const candidates = new Map();
-                document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer').forEach(card => {
+                this._feedCards().forEach(card => {
                     if (card.classList.contains('ytkit-sub-hidden-by-group')) return;
                     const channelId = this._extractChannelIdFromCard(card);
                     if (!channelId) return;
@@ -1489,7 +1505,7 @@
                     delete card.dataset.ytkitChannelAgeDays;
                     delete card.dataset.ytkitStagedUnsubscribe;
                 });
-                const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+                const cards = this._feedCards();
                 this._runCardBatch('dead-channel-markers', cards, card => {
                     const channelId = this._extractChannelIdFromCard(card);
                     if (!channelId) return;
@@ -1928,7 +1944,7 @@
 
             _applySort(modeOverride) {
                 const mode = this._normalizeSubscriptionSortMode(modeOverride || this._getActiveSortMode());
-                const container = document.querySelector('ytd-rich-grid-renderer #contents, ytd-section-list-renderer #contents');
+                const container = this._feedRoot()?.querySelector('ytd-rich-grid-renderer #contents, ytd-section-list-renderer #contents');
                 if (!container) return;
                 const cards = Array.from(container.querySelectorAll(':scope > ytd-rich-item-renderer, :scope > ytd-video-renderer'));
                 if (!cards.length) return;
@@ -2120,7 +2136,7 @@
                 // channels in this group. Title-only — never transcripts here.
                 const allowed = this._getGroupChannelIdSet(groupId, groups);
                 const titles = [];
-                document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer').forEach(card => {
+                this._feedCards().forEach(card => {
                     const id = this._extractChannelIdFromCard(card);
                     if (!id || !allowed.has(id)) return;
                     // Lockup cards carry their title in the metadata link, not #video-title.
@@ -2265,7 +2281,7 @@
             },
 
             _renderToolbar() {
-                const target = document.querySelector('ytd-rich-grid-renderer, ytd-section-list-renderer');
+                const target = this._feedRoot()?.querySelector('ytd-rich-grid-renderer, ytd-section-list-renderer');
                 if (!target || !target.parentElement) return;
                 const hadDigestPanel = Boolean(this._digestPanel);
                 const hadHealthPanel = Boolean(this._healthPanel);

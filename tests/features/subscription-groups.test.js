@@ -1264,8 +1264,10 @@ test('Unwatched first moves cards with any watched bar YouTube draws to the end'
     const previousDocument = globalThis.document;
     const previousCore = globalThis.YTKitCore;
     globalThis.YTKitCore = loadCore('text-metrics.js');
+    const grid = { querySelectorAll: () => cards, appendChild() {} };
     globalThis.document = {
-        querySelector: () => ({ querySelectorAll: () => cards, appendChild() {} }),
+        // No browse pages here, so the sort reads the document's own grid.
+        querySelector: (selector) => (selector.includes('ytd-browse') ? null : grid),
         createDocumentFragment: () => ({ appendChild(node) { placed.push(node.name); } }),
     };
     try {
