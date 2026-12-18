@@ -12,7 +12,8 @@
 // content runtime the way the offline smokes do (chrome stub + runtime
 // bootstrap, default settings), opens the split and captures 1440x900, or
 // the --size given. --metrics also writes the split's geometry next to the
-// image (the column, owner card and action rows, overflow, the player box).
+// image (the column, owner card and action rows, overflow, the player box);
+// --resize WIDTHxHEIGHT then resizes the open split and measures it again.
 // The browser is chrome-headless-shell only: CHROMIUM_PATH if set, otherwise
 // Playwright's copy under LOCALAPPDATA. It never starts a desktop browser.
 
@@ -111,9 +112,16 @@ async function launch(binary, size = DEFAULT_SIZE) {
     };
     const close = async () => {
         try { ws.close(); } catch (_) { /* reason: the socket may already be closed */ }
+        // Wait for the browser to exit: a fixed pause left it holding the
+        // profile, so the delete failed quietly and every run leaked one.
+        const exited = proc.exitCode !== null ? Promise.resolve() : new Promise((resolve) => proc.once('exit', resolve));
         proc.kill();
-        await sleep(400);
-        try { fs.rmSync(profile, { recursive: true, force: true }); } catch (_) { /* reason: best-effort temp cleanup */ }
+        await Promise.race([exited, sleep(5000)]);
+        try {
+            fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+        } catch (error) {
+            console.warn(`[capture-theater-split] could not remove ${profile}: ${error.code || error.message}`);
+        }
     };
     await send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: 1, mobile: false });
     return { send, on, evaluate, close };
@@ -156,7 +164,7 @@ const SPLIT_GEOMETRY_EXPRESSION = `(() => {
     };
 })()`;
 
-async function capture(binary, scheme, out, { watchUrl = WATCH_URL, metrics = false, size = DEFAULT_SIZE } = {}) {
+async function capture(binary, scheme, out, { watchUrl = WATCH_URL, metrics = false, size = DEFAULT_SIZE, resize = null } = {}) {
     const stageDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-split-stage-'));
     const settings = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'extension', 'default-settings.json'), 'utf8'));
     // Theater Split is opt-in since 4.106.0's calmer defaults, so turn on the
@@ -233,7 +241,15 @@ async function capture(binary, scheme, out, { watchUrl = WATCH_URL, metrics = fa
                 }));
             })()`);
             const split = await browser.evaluate(SPLIT_GEOMETRY_EXPRESSION);
-            fs.writeFileSync(out.replace(/\.png$/i, '.json'), JSON.stringify({state, split, details}, null, 2));
+            let splitAfterResize = null;
+            if (resize) {
+                // Resize the open split the way a window drag would, then
+                // measure again, so the layout's own re-fit is what's tested.
+                await browser.send('Emulation.setDeviceMetricsOverride', { width: resize.width, height: resize.height, deviceScaleFactor: 1, mobile: false });
+                await sleep(1500);
+                splitAfterResize = await browser.evaluate(SPLIT_GEOMETRY_EXPRESSION);
+            }
+            fs.writeFileSync(out.replace(/\.png$/i, '.json'), JSON.stringify({state, split, splitAfterResize, details}, null, 2));
         }
         const { data } = await browser.send('Page.captureScreenshot', { format: 'png' });
         fs.writeFileSync(out, Buffer.from(data, 'base64'));
@@ -253,9 +269,10 @@ async function main() {
         return;
     }
     const size = parseSize(args.size);
+    const resize = args.resize ? parseSize(args.resize) : null;
     const schemes = args.scheme ? [args.scheme] : ['dark', 'light'];
     for (const scheme of schemes) {
-        await capture(binary, scheme, args.out ? path.resolve(args.out) : DEFAULT_OUTPUTS[scheme], { watchUrl: args.url || WATCH_URL, metrics: args.metrics === 'true', size });
+        await capture(binary, scheme, args.out ? path.resolve(args.out) : DEFAULT_OUTPUTS[scheme], { watchUrl: args.url || WATCH_URL, metrics: args.metrics === 'true' || Boolean(resize), size, resize });
     }
 }
 
