@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         YTKit v4.112.0
+// @name         YTKit v4.113.0
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.112.0
+// @version      4.113.0
 // @description  The Astra Deck YouTube extension as a userscript, with the same features, settings panel and themes. Loads its three YTKit libraries through @require, and downloads use the optional Astra Downloader companion app.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -50,19 +50,19 @@
 // @connect      generativelanguage.googleapis.com
 // @connect      apiv1.filmot.com
 // @connect      *
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/YTKit-core.user.js#sha256=3d0b81ffc7809e9ae6fc2bce0d49f30f4802fe17e24ad779f6c82c3b31320807
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/YTKit-features.user.js#sha256=f777f574fd28013f653b798e6232fd2ae7bb7755a44331dfdc99484237cb12db
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/YTKit-app.user.js#sha256=2e4695cd4b85680af5cd50931b7d61bbbe1d2f7b4ae3df55010b605e2876ed21
-// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/ar/messages.json#sha256=a32bf50bca566a5c97bf00b8a998c8429894a2407ed6f3b939aedd08f9a6132d
-// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/de/messages.json#sha256=a4d6215f6fb2862d373e6fb8560677d3e68cf979afd1a4667a1f27dcd74f5ebd
-// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/es/messages.json#sha256=c02c09f8892281b7289e1c26b0840253aef78151b1b2ab2f8def938a087574d9
-// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/fr/messages.json#sha256=7029c4210aa5b7a1fb9f88941e503cd3b6d3c3d242186bf1a64f7cdaed9de5f0
-// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/it/messages.json#sha256=9e71ce3b6fd8a02eb02e7746ed3857005241350b8186d224cdb6412419ad0a65
-// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/ja/messages.json#sha256=9b51c2209656727221ab8a82f2f187a7f1921aac22a81a77031fb6166b7c0542
-// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/ko/messages.json#sha256=979f89f78736866e983ddb956b9f41c231a520548a76a2c0d376758d073a49e3
-// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/pt_BR/messages.json#sha256=b6eb612c16baaf39048181747b5d3270e98e87ce8adc3e7fd9f5b98022d85863
-// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/ru/messages.json#sha256=70e83577b8d503f102cff81f8619626ec13f35f9fc9f76b510fde14fe5e5d976
-// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@e90b38adeca7e02d1b3154d2852673ace17a29c0/extension/_locales/zh_CN/messages.json#sha256=84ddaef056db44080fc62748844e3c05b61c98b67afa46a9377f5405a33e9e67
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/YTKit-core.user.js#sha256=7c11702a61d376395c13ce8c71a9812c4895adcabe9b141cf1ced3c42ca61324
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/YTKit-features.user.js#sha256=6739bd8f16334fffce489a2cfc13adafb1e6fa0742d7779522818f7c44026a37
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/YTKit-app.user.js#sha256=7185f75da3f2a614b37156591aba807606a5be772eb92f66d08ed2ee3f593ecb
+// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/ar/messages.json#sha256=eca7b5e250c5179d792d3807cf497ee0ba9fd38c185c0b86f2f388c3f19ae84e
+// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/de/messages.json#sha256=fa6cf23a288bc49d9305b860f16b273a4e6e291fd392613a6391e27a6a8f390f
+// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/es/messages.json#sha256=f243d024009b1b4dffefc9707df2e89ea0ac80af05c9cfeee213b1eda328fefd
+// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/fr/messages.json#sha256=6f35f3d930e8e96d1c80de4a8749fb869d7e1750afaff3671573786838b201ac
+// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/it/messages.json#sha256=b35b02c56b8653a9d13de8c6f6edab6418a3ded4c52ad3f8484448fd29f50c03
+// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/ja/messages.json#sha256=f04f332880785dabc4b47de53518bfc470bf68d50f97321295cfe2eb14c4f20c
+// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/ko/messages.json#sha256=151ee3abb9347b751ad3bb0e66fa9c25554d49c4cbcbf9165465c314c7deb6a8
+// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/pt_BR/messages.json#sha256=ad687d19abbc91041751cbd50e6f3f85a32b84f37b181289d4a3798bcfbe12d9
+// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/ru/messages.json#sha256=36a0cff6b098ff3176c7d0af9a369e34f528fd690efeef040f2c872921c94100
+// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.113.0/extension/_locales/zh_CN/messages.json#sha256=6bdab991fc91f3bcfa64565c1cf12e67d85b305721613771b11e1b40ceecb568
 // ==/UserScript==
 
 // Generated by sync-userscript.js. Do not edit: the code that runs is the
@@ -75,7 +75,7 @@
 // to probe the LAN. The extension refuses it for the same reason.
 
 const ASTRA_DECK_BUILD = {
-	"version": "4.112.0",
+	"version": "4.113.0",
 	"runtimeId": "astra-deck-userscript",
 	"menuLabel": "Open Astra Deck settings",
 	"credentialMenuLabel": "AI provider key",
@@ -138,7 +138,7 @@ const ASTRA_DECK_BUILD = {
 			"https://*/*"
 		],
 		"minimum_chrome_version": "120",
-		"version": "4.112.0",
+		"version": "4.113.0",
 		"x-ytkit-build-profile": "github-full",
 		"x-ytkit-host": "userscript"
 	},
@@ -810,6 +810,39 @@ const ASTRA_DECK_BUILD = {
 		"dlCobaltProfileOnly": "Cobalt fallback is only enabled in the GitHub/full profile.",
 		"dlCobaltRunningSkip": "Astra Downloader is running; fallback skipped.",
 		"dlFailureTpl": "Astra Downloader: {error} {advice}",
+		"dlFailureClientApiTooOld": "This Astra Deck is older than the installed Astra Downloader accepts.",
+		"dlFailureClientApiTooOldAdvice": "Update the Astra Deck extension, then retry.",
+		"dlFailurePoTokenRequired": "YouTube requires a PO token for this video.",
+		"dlFailurePoTokenRequiredAdvice": "Start the PO-token provider on 127.0.0.1:4416, then retry.",
+		"dlFailurePoProviderStale": "The PO-token provider returned a stale or unusable token.",
+		"dlFailurePoProviderStaleAdvice": "Update or restart bgutil-ytdlp-pot-provider, then retry.",
+		"dlFailureSabrLimited": "This video is currently SABR-limited.",
+		"dlFailureSabrLimitedAdvice": "Update yt-dlp when SABR support lands, or retry after YouTube exposes standard formats.",
+		"dlFailureDenoRuntimeMissing": "Deno is required for this yt-dlp build.",
+		"dlFailureDenoRuntimeMissingAdvice": "Install Deno or click the Deno health pill to provision it, then restart Astra Downloader.",
+		"dlFailureDenoRuntimeUnsupported": "Deno needs an update for this yt-dlp build.",
+		"dlFailureDenoRuntimeUnsupportedAdvice": "Upgrade Deno to 2.3.0 or newer, or click the Deno health pill to provision the bundled runtime.",
+		"dlFailureJsRuntimeMissing": "A JavaScript runtime is required for this yt-dlp build.",
+		"dlFailureJsRuntimeMissingAdvice": "Provision Deno, or install Node 22+ and select it in Astra Downloader settings.",
+		"dlFailureJsRuntimeUnverified": "The selected JavaScript runtime could not be verified.",
+		"dlFailureJsRuntimeUnverifiedAdvice": "Repair or replace the runtime in Astra Downloader, then retry.",
+		"dlFailureJsRuntimeUnsupported": "The selected JavaScript runtime needs an update.",
+		"dlFailureJsRuntimeUnsupportedAdvice": "Upgrade to Deno 2.3+ or Node 22+, then retry.",
+		"dlFailureEjsRuntimeNotReady": "The JavaScript runtime failed yt-dlp readiness checks.",
+		"dlFailureEjsRuntimeNotReadyAdvice": "Repair or replace the selected runtime in Astra Downloader, then retry.",
+		"dlFailureSignInRequired": "YouTube needs signed-in browser access for this video.",
+		"dlFailureSignInRequiredAdvice": "Sign in to YouTube, allow the cookie bridge, then retry.",
+		"dlFailureFfmpegMissingOrStale": "ffmpeg is missing, stale, or failed during merge.",
+		"dlFailureFfmpegMissingOrStaleAdvice": "Refresh ffmpeg from Astra Downloader before retrying.",
+		"dlFailureNetworkUnreachable": "Astra Downloader could not reach YouTube or a required provider.",
+		"dlFailureNetworkUnreachableAdvice": "Check your network, VPN, firewall, and provider process, then retry.",
+		"dlFailureNativeChannelRequired": "Astra Downloader is running but cannot share its private token with this browser.",
+		"dlFailureNativeChannelRequiredAdvice": "Update it with Download setup in the panel below, then choose Check again.",
+		"dlFailureUserscriptPairingRequired": "Astra Downloader is running but isn’t paired with the userscript yet.",
+		"dlFailureUserscriptPairingRequiredAdvice": "In Astra Downloader, open Browser extension and choose Pair userscript, then choose Check again below.",
+		"dlFailureExtensionPairingClosed": "Astra Downloader is running but hasn’t paired with this copy of Astra Deck yet.",
+		"dlFailureExtensionPairingClosedAdvice": "In Astra Downloader, open Browser extension and choose Allow extension pairing, then choose Check again here within two minutes.",
+		"dlFailureFallbackAdvice": "Open Astra Downloader diagnostics, then retry.",
 		"dlFormatAudio320": "320kbps, universal",
 		"dlFormatAudioAac": "AAC, Apple-friendly",
 		"dlFormatAudioLossless": "Lossless audio",
@@ -1002,6 +1035,13 @@ const ASTRA_DECK_BUILD = {
 		"dlProgressStateReconnecting": "Reconnecting",
 		"dlProgressStateSkipped": "Skipped",
 		"dlProgressStateUnknown": "Status Unknown",
+		"dlProgressStateMerging": "Merging",
+		"dlProgressStateExtracting": "Extracting Audio",
+		"dlProgressStateEmbedding": "Embedding Metadata",
+		"dlProgressStateTrimming": "Trimming",
+		"dlProgressStateTranscribing": "Generating Subtitles",
+		"dlProgressStateCancelled": "Cancelled",
+		"dlProgressCancelledCopy": "This download was cancelled in Astra Downloader.",
 		"dlProgressWaiting": "Waiting",
 		"dlProgressWrappingUp": "Wrapping up",
 		"dlRepairAria": "Open Astra Downloader repair steps",
@@ -2865,7 +2905,6 @@ const ASTRA_DECK_BUILD = {
 		"subscriptionArchiveNoChannels": "Add channels to this group before scheduling downloads.",
 		"subscriptionArchiveStartCompanion": "Start Astra Downloader before scheduling channel downloads.",
 		"subscriptionArchiveUnavailable": "The Astra Downloader companion is not available.",
-		"subscriptionBatchFallbackLabel": "subscription-groups:fallback",
 		"subscriptionChannelPlural": "channels",
 		"subscriptionChannelSingular": "channel",
 		"subscriptionChannelsMarkedReadTpl": "Marked {count} {channels} read for {group}",
@@ -3518,6 +3557,7 @@ const ASTRA_DECK_BUILD = {
 		"watchFeedRemoveVideoTpl": "Remove {title} from Watch Feed",
 		"watchFeedRowTooltipTpl": "{title} by {channel}",
 		"watchLaterNotInMenu": "Couldn’t find Watch Later in this menu. Try the native Save action on this card.",
+		"notInterestedNotInMenu": "YouTube doesn’t offer Not interested on this card.",
 		"watchLaterNothingToRemove": "Nothing to remove",
 		"watchLaterRemoveFailedOne": "Couldn’t remove {count} video. YouTube’s menu item wasn’t found.",
 		"watchLaterRemoveFailedOther": "Couldn’t remove {count} videos. YouTube’s menu item wasn’t found.",
@@ -3944,7 +3984,112 @@ const ASTRA_DECK_BUILD = {
 		"dlOpenFolderFailed": "Couldn't open the folder.",
 		"dlOpenFolderGone": "That folder no longer exists.",
 		"dlOpenFolderMoved": "The file was moved or renamed, so its folder opened instead.",
-		"dlOpenFolderOpened": "Opened in File Explorer"
+		"dlOpenFolderOpened": "Opened in File Explorer",
+		"videoHiderHideVideoNamedTpl": "Hide video: {title}",
+		"videoHiderMarkWatchedNamedTpl": "Mark as watched: {title}",
+		"videoHiderUnmarkWatchedNamedTpl": "Unmark as watched: {title}",
+		"hiddenControlRestoreTpl": "Restore: {label}",
+		"commentRepliesCollapse": "Collapse replies",
+		"commentRepliesExpand": "Expand replies",
+		"commentCreatorBadge": "OP",
+		"dlWatchActionLabel": "Download",
+		"contextMenuLocalDownloadsTitle": "Local Downloads",
+		"quickLinksMenuAria": "Quick links menu",
+		"quickLinksEmptyTitle": "No quick links yet",
+		"quickLinksEmptyCopy": "Add a few destinations to turn this launcher into a faster home base.",
+		"reversePlaylistButton": "Reverse",
+		"reversePlaylistTitle": "Play oldest first",
+		"rssFeedLinkTitle": "RSS Feed",
+		"screenshotCapture": "Capture screenshot",
+		"screenshotSaving": "Saving screenshot…",
+		"screenshotSaved": "Screenshot saved",
+		"screenshotFailedRetry": "Screenshot failed. Retry",
+		"abLoopTitle": "A-B Loop: Click=Set A, Click again=Set B, Click again=Clear",
+		"fineSpeedBadgeTitle": "Scroll to adjust speed (0.1x-16x)",
+		"loadMoreButton": "Load More",
+		"popOutPlayerTitle": "Pop-out Player (YTKit)",
+		"chapterNavPrevTitle": "Previous Chapter",
+		"chapterNavNextTitle": "Next Chapter",
+		"videoLoopToggleTitle": "Toggle Loop",
+		"ageRestrictedIframeTitle": "Age-restricted YouTube video",
+		"miniPlayerNowPlaying": "Now Playing",
+		"miniPlayerPause": "Pause video",
+		"miniPlayerPlay": "Play video",
+		"miniPlayerDismiss": "Dismiss mini player bar",
+		"playbackStatsToggleTitle": "Toggle Stats",
+		"playbackStatsToggleAria": "Toggle playback stats overlay",
+		"copyVideoTitleIdle": "Copy video title",
+		"copyVideoTitleCopying": "Copying video title…",
+		"copyVideoTitleCopied": "Video title copied",
+		"copyVideoTitleFailed": "Copy failed. Retry",
+		"watchLaterQuickSaving": "Saving to Watch Later…",
+		"watchLaterQuickSaved": "Saved to Watch Later",
+		"watchLaterQuickFailed": "Could not save to Watch Later",
+		"watchLaterQuickSave": "Save to Watch Later",
+		"playlistSearchAria": "Search playlist items",
+		"channelSubCountTitleTpl": "Channel subscribers: {count}",
+		"speedPresetsCurrentAriaTpl": "Current playback speed {speed}",
+		"speedPresetsAria": "Playback speed presets",
+		"speedPresetsTitle": "Speed Presets",
+		"speedPresetsSetTitleTpl": "Set playback speed to {speed}x",
+		"shortsSpeedChipAriaTpl": "Shorts playback speed {speed}x. Click to cycle.",
+		"sbProfileTitle": "SponsorBlock Categories",
+		"sbProfileCategorySponsor": "Sponsors",
+		"sbProfileCategoryIntro": "Intros",
+		"sbProfileCategoryOutro": "Outros",
+		"sbProfileCategorySelfpromo": "Self-Promo",
+		"sbProfileCategoryInteraction": "Interaction reminders",
+		"sbProfileCategoryMusicOfftopic": "Non-Music",
+		"sbProfileCategoryPreview": "Previews",
+		"sbProfileCategoryFiller": "Filler",
+		"sbProfileCategoryHighlight": "Highlights",
+		"sbProfileActionSkip": "skip",
+		"sbProfileActionAllow": "allow",
+		"sbProfileSourceChannel": "channel",
+		"sbProfileSourceGlobal": "global",
+		"sbProfileReset": "Reset to global defaults",
+		"sbProfileChipTitle": "Click to configure SponsorBlock skip categories for this channel",
+		"subtitleDownloadTitle": "Download SRT (YTKit)",
+		"visualFiltersTitle": "Visual Filters",
+		"visualFiltersButtonTitle": "Visual Filters (YTKit)",
+		"redditNoVideoId": "No video ID on this page.",
+		"redditSearching": "Searching Reddit…",
+		"redditNoThreads": "No Reddit threads found for this video.",
+		"redditDiscussionsTitle": "Reddit Discussions",
+		"redditLoadThreads": "Load threads",
+		"copyChapterMarkdownTitle": "Copy Chapters as Markdown (YTKit)",
+		"playlistQuickRemoveAria": "Remove from playlist",
+		"transcriptAiHandoffLabel": "Send transcript to AI tool",
+		"volumeWheelHint": "Scroll to change volume",
+		"localSummaryButton": "Local Summary",
+		"transcriptBatchStatePending": "pending",
+		"transcriptBatchStateRunning": "running",
+		"transcriptBatchStateSuccess": "done",
+		"transcriptBatchStateFailed": "failed",
+		"transcriptBatchCuesTplOne": "{count} cue",
+		"transcriptBatchCuesTplOther": "{count} cues",
+		"transcriptBatchSourceCurrent": "Now playing",
+		"transcriptBatchSourcePlaylist": "Playlist",
+		"transcriptBatchSourceChannel": "Channel",
+		"transcriptBatchSourceRelated": "Related",
+		"transcriptBatchSourceWatch": "Watch page",
+		"transcriptBatchSourceVisible": "On screen",
+		"transcriptIndexSearchLocal": "Search local transcript index",
+		"transcriptIndexInputAria": "Search transcript index",
+		"transcriptIndexCloseAria": "Close transcript search",
+		"transcriptIndexClear": "Clear local index",
+		"transcriptIndexClearAria": "Clear local transcript index",
+		"transcriptIndexClearConfirm": "Clear again to confirm",
+		"transcriptIndexClearConfirmAria": "Confirm clearing the local transcript index",
+		"transcriptIndexClearing": "Clearing…",
+		"transcriptIndexSearchButton": "Search transcripts",
+		"selectorHealthHitsTplOne": "{count} hit",
+		"selectorHealthHitsTplOther": "{count} hits",
+		"selectorHealthMissesTplOne": "{count} miss",
+		"selectorHealthMissesTplOther": "{count} misses",
+		"selectorHealthErrorsTplOne": "{count} error",
+		"selectorHealthErrorsTplOther": "{count} errors",
+		"selectorHealthCaptureNeeded": "capture needed"
 	}
 };
 

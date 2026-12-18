@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "4.112.0.selector.1",
+  "assetVersion": "4.113.0.selector.1",
   "packs": {
     "appShell": {
       "stable": [
@@ -944,7 +944,7 @@
         "a#thumbnail"
       ],
       "fallback": [
-        "ytThumbnailViewModelHost",
+        ".ytThumbnailViewModelHost",
         "ytd-thumbnail a#thumbnail"
       ],
       "hooks": {},
@@ -1158,5 +1158,5 @@
       "notes": "Route state is best read from ytd-watch-flexy[video-id]."
     }
   },
-  "digest": "sha256:943ca743cc59fc4799ac7cd63f293298d71e2df0835c487e866f1034b89b9c36"
+  "digest": "sha256:870715df5f0c43c4d5a5afbc52e7c603faa23242c57e822062fd16353a304389"
 }

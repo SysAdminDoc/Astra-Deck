@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.112.0
+// @version      4.113.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -35,6 +35,8 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		'downloading',
 		...COMPANION_POSTPROCESS_STATES
 	]);
+	const COMPANION_TERMINAL_STATES = new Set(['done', 'complete', 'skipped', 'error', 'failed', 'cancelled']);
+	const YTDLP_PHASE_STATES = new Set(['downloading', 'merging', 'extracting']);
 	function getCompanionPortCatalogue() {
 		const catalogue = globalThis.YTKitCore?.companionPorts;
 		if (catalogue?.ports?.length) return catalogue;
@@ -1286,7 +1288,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 					}
 					if (this._pairingClosed) {
 						const closed = DOWNLOADER_FAILURE_COPY['extension-pairing-closed'];
-						desc.textContent = [closed.message, closed.advice].join(' ');
+						desc.textContent = [closed.message(), closed.advice()].join(' ');
 						prompt.dataset.state = 'error';
 						return;
 					}
@@ -1439,7 +1441,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 							setPromptNote(t('dlInstallUserscriptNotPairedHint', 'Astra Downloader is running but did not pair. Choose Pair userscript there first, then check again within two minutes.'), 'error');
 						} else if (this._pairingClosed) {
 							setPromptButtonState(recheckBtn, t('dlInstallNotPaired', 'Not paired yet'), 'danger');
-							setPromptNote(DOWNLOADER_FAILURE_COPY['extension-pairing-closed'].advice, 'error');
+							setPromptNote(DOWNLOADER_FAILURE_COPY['extension-pairing-closed'].advice(), 'error');
 						} else {
 							setPromptButtonState(recheckBtn, t('dlInstallNotDetected', 'Not detected yet'), 'danger');
 							setPromptNote(t('dlInstallNotDetectedHint', 'Setup was not detected yet. Make sure the installer finished, then check again.'), 'error');
@@ -1476,6 +1478,33 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		function mediaDLDownload(videoUrl, audioOnly) {
 			DebugManager.log('MediaDL', `Download requested (legacy): ${videoUrl} (audio=${audioOnly})`);
 			ytKitDownload(videoUrl, audioOnly);
+		}
+		function companionStageName(stage) {
+			switch (stage) {
+				case 'downloading':
+				case 'fetching':
+					return t('dlProgressStateDownloading', 'Downloading');
+				case 'merging':
+					return t('dlProgressStateMerging', 'Merging');
+				case 'extracting':
+					return t('dlProgressStateExtracting', 'Extracting Audio');
+				case 'embedding':
+					return t('dlProgressStateEmbedding', 'Embedding Metadata');
+				case 'trimming':
+					return t('dlProgressStateTrimming', 'Trimming');
+				case 'transcribing':
+					return t('dlProgressStateTranscribing', 'Generating Subtitles');
+				default:
+					return null;
+			}
+		}
+		function companionStageLabel(status, step) {
+			if (status && !YTDLP_PHASE_STATES.has(status)) {
+				return companionStageName(status) || t('dlProgressStateFinishing', 'Finishing');
+			}
+			return companionStageName(step)
+				|| companionStageName(status)
+				|| t('dlProgressStateDownloading', 'Downloading');
 		}
 		function showDownloadProgress(id, token, audioOnly) {
 			const panelId = 'ytkit-dl-progress-' + id;
@@ -1687,14 +1716,12 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 								: t('dlProgressQueue', 'Queue'),
 							data.error || t('dlProgressWaiting', 'Waiting')
 						);
-					} else {
+					} else if (!COMPANION_TERMINAL_STATES.has(data.status)) {
 						spd.textContent = data.speed || t('dlProgressLocal', 'Local');
 						eta.textContent = data.eta ? t('dlProgressEtaPrefix', 'ETA') + ' ' + data.eta : (p >= 99 ? t('dlProgressWrappingUp', 'Wrapping up') : t('dlProgressInProgress', 'In progress'));
 						setProgressState(
 							'active',
-							COMPANION_POSTPROCESS_STATES.has(data.status)
-								? t('dlProgressStateFinishing', 'Finishing')
-								: t('dlProgressStateDownloading', 'Downloading'),
+							companionStageLabel(data.status, data.step),
 							data.eta
 								? t('dlProgressActiveEtaTpl', `${p.toFixed(1)}% complete. ${data.eta} remaining.`).replace('{pct}', p.toFixed(1)).replace('{eta}', data.eta)
 								: t('dlProgressActiveTpl', `${p.toFixed(1)}% complete. Stay on YouTube while Astra Downloader finishes.`).replace('{pct}', p.toFixed(1))
@@ -1737,7 +1764,24 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 						setTimeout(() => panel.remove(), 8000);
 						return;
 					}
-					if (data.status === 'error' || data.status === 'failed' || data.status === 'cancelled') {
+					if (data.status === 'cancelled') {
+						stopPolling();
+						DiagnosticLog?.record?.('download-outcome', `cancelled: ${String(data.error || '').slice(0, 200)}`);
+						fill.style.width = '0%';
+						fill.classList.remove('is-error');
+						fill.classList.remove('is-success');
+						pct.textContent = '';
+						spd.textContent = '';
+						eta.textContent = '';
+						setProgressState(
+							'warning',
+							t('dlProgressStateCancelled', 'Cancelled'),
+							t('dlProgressCancelledCopy', 'This download was cancelled in Astra Downloader.')
+						);
+						setTimeout(() => panel.remove(), 8000);
+						return;
+					}
+					if (data.status === 'error' || data.status === 'failed') {
 						stopPolling();
 						const mapped = (data.error_code || data.errorCode) ? classifyDownloaderFailureResponse(data) : null;
 						const failureReason = mapped
@@ -1851,98 +1895,98 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		}
 		const DOWNLOADER_FAILURE_COPY = Object.freeze({
 			'client-api-too-old': {
-				message: 'This Astra Deck is older than the installed Astra Downloader accepts.',
-				advice: 'Update the Astra Deck extension, then retry.',
+				message: () => t('dlFailureClientApiTooOld', 'This Astra Deck is older than the installed Astra Downloader accepts.'),
+				advice: () => t('dlFailureClientApiTooOldAdvice', 'Update the Astra Deck extension, then retry.'),
 				tone: '#f59e0b',
 				duration: 12,
 			},
 			'po-token-required': {
-				message: 'YouTube requires a PO token for this video.',
-				advice: 'Start the PO-token provider on 127.0.0.1:4416, then retry.',
+				message: () => t('dlFailurePoTokenRequired', 'YouTube requires a PO token for this video.'),
+				advice: () => t('dlFailurePoTokenRequiredAdvice', 'Start the PO-token provider on 127.0.0.1:4416, then retry.'),
 				tone: '#f59e0b',
 				duration: 10,
 			},
 			'po-provider-stale': {
-				message: 'The PO-token provider returned a stale or unusable token.',
-				advice: 'Update or restart bgutil-ytdlp-pot-provider, then retry.',
+				message: () => t('dlFailurePoProviderStale', 'The PO-token provider returned a stale or unusable token.'),
+				advice: () => t('dlFailurePoProviderStaleAdvice', 'Update or restart bgutil-ytdlp-pot-provider, then retry.'),
 				tone: '#f59e0b',
 				duration: 10,
 			},
 			'sabr-limited': {
-				message: 'This video is currently SABR-limited.',
-				advice: 'Update yt-dlp when SABR support lands, or retry after YouTube exposes standard formats.',
+				message: () => t('dlFailureSabrLimited', 'This video is currently SABR-limited.'),
+				advice: () => t('dlFailureSabrLimitedAdvice', 'Update yt-dlp when SABR support lands, or retry after YouTube exposes standard formats.'),
 				tone: '#f59e0b',
 				duration: 12,
 			},
 			'deno-runtime-missing': {
-				message: 'Deno is required for this yt-dlp build.',
-				advice: 'Install Deno or click the Deno health pill to provision it, then restart Astra Downloader.',
+				message: () => t('dlFailureDenoRuntimeMissing', 'Deno is required for this yt-dlp build.'),
+				advice: () => t('dlFailureDenoRuntimeMissingAdvice', 'Install Deno or click the Deno health pill to provision it, then restart Astra Downloader.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'deno-runtime-unsupported': {
-				message: 'Deno needs an update for this yt-dlp build.',
-				advice: 'Upgrade Deno to 2.3.0 or newer, or click the Deno health pill to provision the bundled runtime.',
+				message: () => t('dlFailureDenoRuntimeUnsupported', 'Deno needs an update for this yt-dlp build.'),
+				advice: () => t('dlFailureDenoRuntimeUnsupportedAdvice', 'Upgrade Deno to 2.3.0 or newer, or click the Deno health pill to provision the bundled runtime.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'js-runtime-missing': {
-				message: 'A JavaScript runtime is required for this yt-dlp build.',
-				advice: 'Provision Deno, or install Node 22+ and select it in Astra Downloader settings.',
+				message: () => t('dlFailureJsRuntimeMissing', 'A JavaScript runtime is required for this yt-dlp build.'),
+				advice: () => t('dlFailureJsRuntimeMissingAdvice', 'Provision Deno, or install Node 22+ and select it in Astra Downloader settings.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'js-runtime-unverified': {
-				message: 'The selected JavaScript runtime could not be verified.',
-				advice: 'Repair or replace the runtime in Astra Downloader, then retry.',
+				message: () => t('dlFailureJsRuntimeUnverified', 'The selected JavaScript runtime could not be verified.'),
+				advice: () => t('dlFailureJsRuntimeUnverifiedAdvice', 'Repair or replace the runtime in Astra Downloader, then retry.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'js-runtime-unsupported': {
-				message: 'The selected JavaScript runtime needs an update.',
-				advice: 'Upgrade to Deno 2.3+ or Node 22+, then retry.',
+				message: () => t('dlFailureJsRuntimeUnsupported', 'The selected JavaScript runtime needs an update.'),
+				advice: () => t('dlFailureJsRuntimeUnsupportedAdvice', 'Upgrade to Deno 2.3+ or Node 22+, then retry.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'ejs-runtime-not-ready': {
-				message: 'The JavaScript runtime failed yt-dlp readiness checks.',
-				advice: 'Repair or replace the selected runtime in Astra Downloader, then retry.',
+				message: () => t('dlFailureEjsRuntimeNotReady', 'The JavaScript runtime failed yt-dlp readiness checks.'),
+				advice: () => t('dlFailureEjsRuntimeNotReadyAdvice', 'Repair or replace the selected runtime in Astra Downloader, then retry.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'sign-in-required': {
-				message: 'YouTube needs signed-in browser access for this video.',
-				advice: 'Sign in to YouTube, allow the cookie bridge, then retry.',
+				message: () => t('dlFailureSignInRequired', 'YouTube needs signed-in browser access for this video.'),
+				advice: () => t('dlFailureSignInRequiredAdvice', 'Sign in to YouTube, allow the cookie bridge, then retry.'),
 				tone: '#f59e0b',
 				duration: 10,
 			},
 			'ffmpeg-missing-or-stale': {
-				message: 'ffmpeg is missing, stale, or failed during merge.',
-				advice: 'Refresh ffmpeg from Astra Downloader before retrying.',
+				message: () => t('dlFailureFfmpegMissingOrStale', 'ffmpeg is missing, stale, or failed during merge.'),
+				advice: () => t('dlFailureFfmpegMissingOrStaleAdvice', 'Refresh ffmpeg from Astra Downloader before retrying.'),
 				tone: '#ef4444',
 				duration: 10,
 			},
 			'network-unreachable': {
-				message: 'Astra Downloader could not reach YouTube or a required provider.',
-				advice: 'Check your network, VPN, firewall, and provider process, then retry.',
+				message: () => t('dlFailureNetworkUnreachable', 'Astra Downloader could not reach YouTube or a required provider.'),
+				advice: () => t('dlFailureNetworkUnreachableAdvice', 'Check your network, VPN, firewall, and provider process, then retry.'),
 				tone: '#ef4444',
 				duration: 8,
 			},
 			'native-channel-required': {
-				message: 'Astra Downloader is running but cannot share its private token with this browser.',
-				advice: 'Update it with Download setup in the panel below, then choose Check again.',
+				message: () => t('dlFailureNativeChannelRequired', 'Astra Downloader is running but cannot share its private token with this browser.'),
+				advice: () => t('dlFailureNativeChannelRequiredAdvice', 'Update it with Download setup in the panel below, then choose Check again.'),
 				tone: '#f59e0b',
 				duration: 12,
 			},
 			'userscript-pairing-required': {
-				message: 'Astra Downloader is running but isn\u2019t paired with the userscript yet.',
-				advice: 'In Astra Downloader, open Browser extension and choose Pair userscript, then choose Check again below.',
+				message: () => t('dlFailureUserscriptPairingRequired', 'Astra Downloader is running but isn\u2019t paired with the userscript yet.'),
+				advice: () => t('dlFailureUserscriptPairingRequiredAdvice', 'In Astra Downloader, open Browser extension and choose Pair userscript, then choose Check again below.'),
 				tone: '#f59e0b',
 				duration: 14,
 			},
 			'extension-pairing-closed': {
-				message: 'Astra Downloader is running but hasn’t paired with this copy of Astra Deck yet.',
-				advice: 'In Astra Downloader, open Browser extension and choose Allow extension pairing, then choose Check again here within two minutes.',
+				message: () => t('dlFailureExtensionPairingClosed', 'Astra Downloader is running but hasn’t paired with this copy of Astra Deck yet.'),
+				advice: () => t('dlFailureExtensionPairingClosedAdvice', 'In Astra Downloader, open Browser extension and choose Allow extension pairing, then choose Check again here within two minutes.'),
 				tone: '#f59e0b',
 				duration: 14,
 			},
@@ -1953,8 +1997,8 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			const code = String(rawCode || 'download-failed');
 			const preset = DOWNLOADER_FAILURE_COPY[code] || {};
 			const detail = String(resp?.error || '').slice(0, 300);
-			const message = String(preset.message || describeFailureCause({ code, message: detail })).slice(0, 220);
-			const advice = String(preset.advice || 'Open Astra Downloader diagnostics, then retry.').slice(0, 220);
+			const message = String(preset.message?.() || describeFailureCause({ code, message: detail })).slice(0, 220);
+			const advice = String(preset.advice?.() || t('dlFailureFallbackAdvice', 'Open Astra Downloader diagnostics, then retry.')).slice(0, 220);
 			return {
 				code,
 				detail,
@@ -4923,14 +4967,18 @@ __astraDeckRegistry["features/theme-css/index.js"] = function (globalThis, self,
 		return '\n                    ytd-rich-item-renderer ytd-thumbnail img,\n'
 			+ '                    ytd-video-renderer ytd-thumbnail img,\n'
 			+ '                    ytd-grid-video-renderer ytd-thumbnail img,\n'
-			+ '                    ytd-compact-video-renderer ytd-thumbnail img {\n'
+			+ '                    ytd-compact-video-renderer ytd-thumbnail img,\n'
+			+ '                    yt-lockup-view-model yt-thumbnail-view-model img,\n'
+			+ '                    ytm-shorts-lockup-view-model yt-thumbnail-view-model img {\n'
 			+ '                        filter: grayscale(100%) !important;\n'
 			+ '                        transition: filter 0.3s ease !important;\n'
 			+ '                    }\n'
 			+ '                    ytd-rich-item-renderer:hover ytd-thumbnail img,\n'
 			+ '                    ytd-video-renderer:hover ytd-thumbnail img,\n'
 			+ '                    ytd-grid-video-renderer:hover ytd-thumbnail img,\n'
-			+ '                    ytd-compact-video-renderer:hover ytd-thumbnail img {\n'
+			+ '                    ytd-compact-video-renderer:hover ytd-thumbnail img,\n'
+			+ '                    yt-lockup-view-model:hover yt-thumbnail-view-model img,\n'
+			+ '                    ytm-shorts-lockup-view-model:hover yt-thumbnail-view-model img {\n'
 			+ '                        filter: grayscale(0%) !important;\n'
 			+ '                    }\n                ';
 	}
@@ -5091,6 +5139,120 @@ __astraDeckRegistry["features/home-subs-css/index.js"] = function (globalThis, s
 	function buildDisablePlayOnHoverCss() {
 		return `ytd-video-preview,ytd-video-preview-loader,#preview,#mouseover-overlay,ytd-moving-thumbnail-renderer,ytd-thumbnail-overlay-loading-preview-renderer{display:none!important}`;
 	}
+	const HOVER_PREVIEW_HOST = '#video-preview, ytd-video-preview, ytd-video-preview-loader';
+	const HOVER_PREVIEW_NEVER_WITHIN = '#movie_player, ytd-player#ytd-player, ytd-watch-flexy, ytd-miniplayer, ytd-shorts';
+	const HOVER_PREVIEW_CARD = 'ytd-rich-item-renderer, yt-lockup-view-model, ytd-video-renderer, ytd-grid-video-renderer,'
+		+ ' ytd-compact-video-renderer, ytd-reel-item-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2';
+	const PLAYER_PAGE_PATH = /^\/(?:watch|shorts\/|live\/|embed\/)/;
+	function isHoverPreviewVideo(node) {
+		if (!node || typeof node.closest !== 'function') return false;
+		if (String(node.tagName || '').toUpperCase() !== 'VIDEO') return false;
+		return !!node.closest(HOVER_PREVIEW_HOST) && !node.closest(HOVER_PREVIEW_NEVER_WITHIN);
+	}
+	function createHoverPreviewPause(env = globalThis) {
+		const doc = env && env.document;
+		const LISTEN = { capture: true, passive: true };
+		let running = false;
+		let standingDown = false;
+		let navigating = false;
+		let pressedCard = null;
+		const onPlayerPage = () => PLAYER_PAGE_PATH.test(String(env?.location?.pathname || ''));
+		const cardOf = (node) => (node && typeof node.closest === 'function' ? node.closest(HOVER_PREVIEW_CARD) : null);
+		function pausePreview(video) {
+			if (!running || standingDown || navigating || onPlayerPage()) return false;
+			if (!isHoverPreviewVideo(video) || video.paused) return false;
+			try {
+				video.pause();
+				return true;
+			} catch (_) {
+				return false;
+			}
+		}
+		function pauseOpenPreviews() {
+			if (!doc || typeof doc.querySelectorAll !== 'function') return 0;
+			let paused = 0;
+			for (const host of doc.querySelectorAll(HOVER_PREVIEW_HOST)) {
+				for (const video of host.querySelectorAll('video')) {
+					if (pausePreview(video)) paused += 1;
+				}
+			}
+			return paused;
+		}
+		function resume() {
+			standingDown = false;
+			pressedCard = null;
+			pauseOpenPreviews();
+		}
+		const handlers = {
+			play(event) { pausePreview(event.target); },
+			playing(event) { pausePreview(event.target); },
+			pointerdown(event) {
+				standingDown = true;
+				pressedCard = cardOf(event.target);
+			},
+			click(event) {
+				standingDown = true;
+				pressedCard = cardOf(event.target) || pressedCard;
+			},
+			pointerover(event) {
+				if (!standingDown) return;
+				if (pressedCard && typeof pressedCard.contains === 'function' && pressedCard.contains(event.target)) return;
+				resume();
+			},
+			'yt-navigate-start'() { navigating = true; },
+			'yt-navigate-finish'() {
+				navigating = false;
+				resume();
+			}
+		};
+		function start() {
+			if (running || !doc || typeof doc.addEventListener !== 'function') return false;
+			running = true;
+			standingDown = false;
+			navigating = false;
+			pressedCard = null;
+			for (const [type, handler] of Object.entries(handlers)) doc.addEventListener(type, handler, LISTEN);
+			pauseOpenPreviews();
+			return true;
+		}
+		function stop() {
+			if (!running) return;
+			running = false;
+			pressedCard = null;
+			for (const [type, handler] of Object.entries(handlers)) doc.removeEventListener(type, handler, LISTEN);
+		}
+		return {
+			start,
+			stop,
+			pauseOpenPreviews,
+			isRunning: () => running,
+			isStandingDown: () => standingDown || navigating
+		};
+	}
+	function withHoverPreviewPause(spec, env = globalThis) {
+		let pause = null;
+		const scopes = Array.isArray(spec.pageScopes) ? spec.pageScopes : ['all'];
+		const inScope = (page) => scopes.includes('all') || scopes.includes(String(page || '').trim().toLowerCase());
+		return {
+			...spec,
+			init(ctx = {}) {
+				const result = spec.init(ctx);
+				pause?.stop();
+				pause = null;
+				if (inScope(ctx.currentPage)) {
+					pause = createHoverPreviewPause(env);
+					pause.start();
+				}
+				return result;
+			},
+			destroy(ctx = {}) {
+				pause?.stop();
+				pause = null;
+				return spec.destroy(ctx);
+			},
+			getHoverPreviewPause: () => pause
+		};
+	}
 	function buildFullWidthSubscriptionsCss() {
 		return `ytd-browse[page-subtype="subscriptions"] #grid-container.ytd-two-column-browse-results-renderer{max-width:100%!important}`;
 	}
@@ -5198,7 +5360,8 @@ __astraDeckRegistry["features/home-subs-css/index.js"] = function (globalThis, s
 		createLifecycleSpec('hideCreateButton',        'nav',          buildHideCreateButtonCss,        ['all']),
 		createLifecycleSpec('hideVoiceSearch',         'nav',          buildHideVoiceSearchCss,         ['all']),
 		createLifecycleSpec('widenSearchBar',          'shell',        buildWidenSearchBarCss,          ['all']),
-		createLifecycleSpec('disablePlayOnHover',      'shorts',       buildDisablePlayOnHoverCss,      ['home', 'subscriptions', 'search', 'channel']),
+		withHoverPreviewPause(
+			createLifecycleSpec('disablePlayOnHover',  'shorts',       buildDisablePlayOnHoverCss,      ['home', 'subscriptions', 'search', 'channel'])),
 		createLifecycleSpec('fullWidthSubscriptions',  'shell',        buildFullWidthSubscriptionsCss,  ['subscriptions']),
 		createLifecycleSpec('hideSubscriptionOptions', 'watch-player', buildHideSubscriptionOptionsCss, ['subscriptions']),
 		createLifecycleSpec('listFeedLayout',           'feed',         buildListFeedLayoutCss,          ['home', 'subscriptions', 'search', 'channel']),
@@ -5213,6 +5376,8 @@ __astraDeckRegistry["features/home-subs-css/index.js"] = function (globalThis, s
 		buildHideVoiceSearchCss,
 		buildWidenSearchBarCss,
 		buildDisablePlayOnHoverCss,
+		createHoverPreviewPause,
+		isHoverPreviewVideo,
 		buildFullWidthSubscriptionsCss,
 		buildHideSubscriptionOptionsCss,
 		buildListFeedLayoutCss,
@@ -5240,6 +5405,9 @@ __astraDeckRegistry["features/home-subs-css/index.js"] = function (globalThis, s
 			buildHideVoiceSearchCss,
 			buildWidenSearchBarCss,
 			buildDisablePlayOnHoverCss,
+			createHoverPreviewPause,
+			isHoverPreviewVideo,
+			withHoverPreviewPause,
 			buildFullWidthSubscriptionsCss,
 			buildHideSubscriptionOptionsCss,
 			buildListFeedLayoutCss,
@@ -6111,7 +6279,7 @@ __astraDeckRegistry["features/sticky-video-styles/index.js"] = function (globalT
 	function buildSplitCommentsCss() {
 		const COMMENT = `${PANE} :is(ytd-comment-view-model, ytd-comment-renderer)`;
 		const TOOLBAR = `${PANE} ytd-comment-engagement-bar #toolbar#toolbar`;
-		return `${PANE} ytd-comments#comments{display:block!important;margin:0!important;padding:0 0 48px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}${PANE} ytd-comments-header-renderer{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-height:0!important;margin:0 0 24px!important;padding:0!important;border:0!important}${PANE} ytd-comments-header-renderer :is(#title,#leading-section,#additional-section){display:inline-flex!important;align-items:center!important;gap:8px!important;min-width:0!important;margin:0!important}${PANE} ytd-comments-header-renderer #title{justify-content:space-between!important;gap:12px!important}${PANE} ytd-comments-header-renderer h3{margin:0!important;padding:0!important}${PANE} ytd-comments-header-renderer :is(h3,h2):empty{display:none!important}${PANE} ytd-comments-header-renderer :is(#count,yt-formatted-string.count-text){display:inline-flex!important;align-items:baseline!important;gap:0.3em!important;margin:0!important;color:var(--ytkit-split-text)!important;font-size:18px!important;font-weight:700!important;line-height:1.2!important;white-space:normal!important;opacity:1!important;font-variant-numeric:tabular-nums!important}${PANE} ytd-comments-header-renderer yt-formatted-string.count-text > span{display:inline-block!important}${PANE} ytd-comments-header-renderer #count::before{content:none!important;display:none!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer){display:inline-flex!important;margin:0!important;opacity:1!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) :is(tp-yt-paper-button,button,#label){display:inline-flex!important;align-items:center!important;gap:8px!important;height:var(--ytkit-split-control-h)!important;min-height:var(--ytkit-split-control-h)!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:var(--ytkit-split-radius)!important;background:transparent!important;color:var(--ytkit-split-text)!important;font-size:13px!important;font-weight:500!important;transition:background-color 160ms var(--ytkit-split-ease)!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) :is(tp-yt-paper-button,button,#label):hover{background:var(--ytkit-split-control-hover)!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) :is(tp-yt-paper-button,button,#label):focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:2px!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) :is(#icon-label,#label-icon,yt-icon,svg,path){color:inherit!important;fill:currentColor!important;-webkit-text-fill-color:currentColor!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) yt-icon{width:20px!important;height:20px!important}${PANE} ytd-comments-header-renderer :is(ytd-comment-simplebox-renderer,#simple-box){width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;transform:none!important}${PANE} ytd-comments-header-renderer #simple-box{margin-top:16px!important}${PANE} ytd-comment-simplebox-renderer #thumbnail-input-row{display:grid!important;grid-template-columns:32px minmax(0,1fr)!important;align-items:center!important;gap:12px!important;width:100%!important}${PANE} ytd-comment-simplebox-renderer :is(#author-thumbnail,#avatar,#author-thumbnail img,#avatar img,#author-thumbnail yt-img-shadow,#avatar yt-img-shadow){width:32px!important;height:32px!important;margin:0!important;border-radius:var(--ytkit-split-radius-sm)!important}${PANE} ytd-comment-simplebox-renderer :is(#main,#creation-box,#input-container,tp-yt-paper-input-container,#contenteditable-root){width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}${PANE} ytd-comment-simplebox-renderer #placeholder-area{display:flex!important;align-items:center!important;width:100%!important;min-height:44px!important;margin:0!important;padding:0 14px!important;border:1px solid var(--ytkit-split-border)!important;border-radius:var(--ytkit-split-radius)!important;background:var(--ytkit-split-raised)!important;color:var(--ytkit-split-muted)!important;font-size:14px!important;box-sizing:border-box!important;cursor:text!important;transition:background-color 160ms var(--ytkit-split-ease),border-color 160ms var(--ytkit-split-ease)!important}${PANE} ytd-comment-simplebox-renderer #placeholder-area:hover{background:var(--ytkit-split-hover)!important}${PANE} ytd-comment-simplebox-renderer #placeholder-area:focus-within{border-color:var(--ytkit-split-accent)!important}${PANE} ytd-comment-simplebox-renderer > :is(#author-thumbnail,#placeholder-area,#attachments,#thumbnail-input-row)[hidden],${PANE} ytd-comment-simplebox-renderer:has(> #comment-dialog:not([hidden])) > :is(#author-thumbnail,#placeholder-area,#attachments,#thumbnail-input-row){display:none!important}${PANE} ytd-comment-simplebox-renderer:has(> #comment-dialog:not([hidden])){display:grid!important;grid-template-columns:minmax(0,1fr)!important}${PANE} ytd-comment-simplebox-renderer #comment-dialog :is(ytd-commentbox,#main,#creation-box){width:100%!important;min-width:0!important;box-sizing:border-box!important}${PANE} ytd-commentbox #creation-box{padding:9px 14px!important;border:1px solid transparent!important;border-radius:var(--ytkit-split-radius)!important;background:var(--ytkit-split-raised)!important;transition:border-color 160ms var(--ytkit-split-ease)!important}${PANE} ytd-commentbox #creation-box:focus-within{border-color:var(--ytkit-split-accent)!important}${PANE} ytd-commentbox :is(#input-container,#contenteditable-textarea){min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}${PANE} ytd-commentbox #input-container :is(.unfocused-line,.focused-line){display:none!important}${PANE} ytd-commentbox #contenteditable-root{color:var(--ytkit-split-text)!important;font-size:14px!important;line-height:1.5!important;caret-color:var(--ytkit-split-accent)!important}${PANE} ytd-commentbox :is(#cancel-button,#submit-button) ${BUTTON}{height:var(--ytkit-split-control-h)!important;padding:0 14px!important;border-radius:var(--ytkit-split-radius)!important;font-size:13px!important;font-weight:600!important}${PANE} ytd-commentbox #submit-button ${BUTTON}:not([disabled]):not([aria-disabled="true"]){background:var(--ytkit-split-accent-ink)!important;color:var(--ytkit-split-panel)!important}${PANE} ytd-commentbox :is(#cancel-button,#submit-button) ${BUTTON}:focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:2px!important}${PANE} ytd-comment-thread-renderer:where(:not([hidden])),${COMMENT}:where(:not([hidden])){display:block!important}${PANE} ytd-comment-thread-renderer{margin:0 0 16px!important;padding:0 0 16px!important;border:0!important;border-bottom:1px solid var(--ytkit-split-hairline)!important;background:none!important;content-visibility:auto!important;contain-intrinsic-size:auto 180px!important}${PANE} ytd-comment-thread-renderer:last-child{border-bottom:0!important}${PANE} ytd-comment-thread-renderer ytd-comment-thread-renderer{margin:0!important;border-bottom:0!important}${PANE} ytd-comment-thread-renderer div.thread-hitbox{display:none!important}${COMMENT}{margin:0!important;padding:0!important;border:0!important;background:none!important}${COMMENT} > #body{position:relative!important;display:grid!important;grid-template-columns:32px minmax(0,1fr) auto!important;align-items:start!important;column-gap:12px!important;margin:0!important;padding:0!important}${COMMENT} #author-thumbnail{position:relative!important;width:32px!important;height:auto!important;margin:0!important}${COMMENT} :is(#author-thumbnail-button,#author-thumbnail a){display:block!important;padding:0!important;border-radius:var(--ytkit-split-radius-sm)!important}${COMMENT} :is(#author-thumbnail img,#author-thumbnail yt-img-shadow){display:block!important;width:32px!important;height:32px!important;border-radius:var(--ytkit-split-radius-sm)!important}${COMMENT} #author-thumbnail .threadline{display:none!important}${COMMENT} > #body > #main{min-width:0!important;margin:0!important;padding:0!important}${COMMENT} #header{margin:0 0 4px!important;padding:0!important}${COMMENT} #header-author{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 8px!important;margin:0!important}${COMMENT} #header-author h3{margin:0!important}${COMMENT} #author-text,${COMMENT} #author-text span{color:var(--ytkit-split-text)!important;font-size:13px!important;font-weight:600!important;line-height:1.3!important;text-decoration:none!important}${COMMENT} #author-text.ytd-comment-view-model[href]{border-radius:4px!important}${COMMENT} :is(#published-time-text,#published-time-text a){color:var(--ytkit-split-muted)!important;font-size:12px!important;line-height:1.3!important;text-decoration:none!important}${COMMENT} #pinned-comment-badge :is(ytw-pinned-comment-badge-renderer,ytd-pinned-comment-badge-renderer,#badge,.badge){color:var(--ytkit-split-muted)!important;font-size:12px!important}${COMMENT} ytd-author-comment-badge-renderer{font-size:12px!important}${COMMENT} #author-comment-badge{margin:0!important}${COMMENT} ytd-author-comment-badge-renderer{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:1px 8px!important;border-radius:var(--ytkit-split-radius-sm)!important;background:var(--ytkit-split-control)!important;color:var(--ytkit-split-text)!important}${COMMENT} ytd-author-comment-badge-renderer[creator]{background:var(--ytkit-split-text)!important;color:var(--ytkit-split-panel)!important}${COMMENT} ytd-author-comment-badge-renderer *:not(tp-yt-paper-tooltip,tp-yt-paper-tooltip *){color:inherit!important;-webkit-text-fill-color:currentColor!important}${COMMENT} ytd-author-comment-badge-renderer :is(yt-icon,svg,path){color:inherit!important;fill:currentColor!important}${COMMENT} :is(#content-text,#content-text span){margin:0!important;padding:0!important;color:var(--ytkit-split-text)!important;font-size:14px!important;line-height:1.5!important;overflow-wrap:anywhere!important}${COMMENT} #content-text a{color:var(--ytkit-split-accent-ink)!important}${COMMENT} :is(#content-text,#content-text *,yt-core-attributed-string,.yt-core-attributed-string){-webkit-user-select:text!important;user-select:text!important;cursor:text!important;pointer-events:auto!important}${COMMENT} #content-text a{cursor:pointer!important}${PANE} .thread-hitbox.style-scope.ytd-comment-thread-renderer{display:none!important;pointer-events:none!important}${COMMENT} ytd-expander :is(#more,#less,tp-yt-paper-button){margin:4px 0 0!important;padding:0!important;color:var(--ytkit-split-muted)!important;font-size:13px!important;font-weight:600!important;text-transform:none!important}${PANE} ytd-comment-engagement-bar#action-buttons,${PANE} #action-buttons.ytd-comment-view-model{margin:4px 0 0 -8px!important;padding:0!important}${PANE} ytd-comment-engagement-bar #toolbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;column-gap:0!important;min-height:var(--ytkit-split-control-h)!important;margin:0!important;padding:0!important}${TOOLBAR} > :is(#like-button,#dislike-button,#reply-button-end,#creator-heart-button,#creator-heart){display:inline-flex!important;align-items:center!important;height:32px!important;min-height:0!important;margin:0!important;padding:0!important}${TOOLBAR} > :is(#like-button,#dislike-button,#reply-button-end) > :is(yt-button-shape,ytd-button-renderer,yt-icon-button){display:inline-flex!important;height:32px!important;margin:0!important}${TOOLBAR} ${BUTTON},${TOOLBAR} :where(#like-button,#dislike-button) button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:auto!important;min-width:32px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0 8px!important;border:0!important;border-radius:var(--ytkit-split-radius)!important;background:transparent!important;color:var(--ytkit-split-muted)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;opacity:1!important;cursor:pointer!important;transition:background-color 160ms var(--ytkit-split-ease),color 160ms var(--ytkit-split-ease),transform 120ms var(--ytkit-split-ease)!important}${TOOLBAR} :is(#like-button,#dislike-button) ${BUTTON}{width:32px!important;padding:0!important}${TOOLBAR} #reply-button-end ${BUTTON}{min-width:48px!important;padding:0 12px!important;color:var(--ytkit-split-text)!important;font-size:13px!important;font-weight:600!important}${TOOLBAR} ${BUTTON}:hover{background:var(--ytkit-split-control-hover)!important;color:var(--ytkit-split-text)!important}${TOOLBAR} ${BUTTON}:active{background:var(--ytkit-split-control-active)!important;transform:scale(0.96)!important}${TOOLBAR} ${BUTTON}[aria-pressed="true"]{background:var(--ytkit-split-accent-soft)!important;color:var(--ytkit-split-accent-ink)!important}${TOOLBAR} ${BUTTON}:is([disabled],[aria-disabled="true"]){opacity:0.45!important;cursor:default!important;transform:none!important}${TOOLBAR} ${BUTTON}:focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:1px!important}${TOOLBAR} ${BUTTON} *{background:transparent!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}${TOOLBAR} :is(.ytSpecButtonShapeNextIcon,.yt-spec-button-shape-next__icon,yt-icon,.ytIconWrapperHost,.yt-icon-shape){width:18px!important;height:18px!important;margin:0!important}${TOOLBAR} :is(.ytIconWrapperHost,.yt-icon-shape) svg{width:100%!important;height:100%!important;fill:currentColor!important}${TOOLBAR} :is(yt-touch-feedback-shape,.ytSpecTouchFeedbackShapeHost,yt-interaction){display:none!important}${PANE} ytd-comment-engagement-bar #vote-count-middle{display:inline-flex!important;align-items:center!important;min-width:0!important;height:32px!important;margin:0 8px 0 -2px!important;padding:0!important;border:0!important;background:transparent!important;color:var(--ytkit-split-muted)!important;font-size:12px!important;font-weight:500!important;font-variant-numeric:tabular-nums!important;pointer-events:none!important;transition:color 160ms var(--ytkit-split-ease)!important}${TOOLBAR} > #like-button:hover + #vote-count-middle{color:var(--ytkit-split-text)!important}${TOOLBAR} > #like-button:has(${BUTTON}[aria-pressed="true"]) + #vote-count-middle{color:var(--ytkit-split-accent-ink)!important}${PANE} ytd-comment-engagement-bar #vote-count-middle:empty{margin:0!important}${PANE} ytd-comment-engagement-bar #vote-count-middle::before,${PANE} ytd-comment-engagement-bar #vote-count-middle::after{content:none!important;display:none!important;border:0!important;background:transparent!important}${PANE} ytd-comment-engagement-bar #creator-heart-button :is(yt-interaction,#hearted-border){display:none!important}${PANE} ytd-comment-engagement-bar #creator-heart-button :is(#hearted,#hearted svg){width:14px!important;height:14px!important;color:#ff4e45!important;fill:currentColor!important}${PANE} ytd-comment-engagement-bar #creator-heart-button #hearted-thumbnail{width:18px!important;height:18px!important;border-radius:4px!important}${COMMENT} > #body > #action-menu{align-self:start!important;margin:-4px -8px 0 0!important;opacity:0!important;transition:opacity 160ms var(--ytkit-split-ease)!important}${PANE} ytd-comment-thread-renderer :is(ytd-comment-view-model,ytd-comment-renderer):is(:hover,:focus-within) > #body > #action-menu,${COMMENT} > #body > #action-menu:has([aria-expanded="true"]){opacity:1!important}${COMMENT} > #body > #action-menu :is(yt-icon-button,button#button){width:32px!important;height:32px!important;padding:4px!important;border-radius:var(--ytkit-split-radius)!important;color:var(--ytkit-split-muted)!important}${COMMENT} > #body > #action-menu button#button:hover{background:var(--ytkit-split-control-hover)!important;color:var(--ytkit-split-text)!important}${COMMENT} > #body > #action-menu button#button:focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:1px!important}${COMMENT} > #body > #action-menu yt-interaction{display:none!important}${PANE} ytd-comment-thread-renderer #replies{margin:2px 0 0!important;padding:0!important}${PANE} ytd-comment-replies-renderer{display:block!important;margin:0 0 0 44px!important;padding:0!important}${PANE} ytd-comment-replies-renderer ytd-comment-replies-renderer{margin-inline-start:32px!important}${PANE} ytd-comment-replies-renderer :is(ytd-comment-view-model,ytd-comment-renderer) > #body{grid-template-columns:24px minmax(0,1fr) auto!important;column-gap:10px!important}${PANE} ytd-comment-replies-renderer :is(ytd-comment-view-model,ytd-comment-renderer) :is(#author-thumbnail,#author-thumbnail img,#author-thumbnail yt-img-shadow){width:24px!important;height:24px!important;border-radius:4px!important}${PANE} ytd-comment-replies-renderer :is(#expander-contents,#contents){margin:0!important;padding:0!important}${PANE} ytd-comment-replies-renderer :is(#expander-contents,#contents) > :is(ytd-comment-view-model,ytd-comment-renderer,yt-sub-thread){margin-top:12px!important}${PANE} ytd-comment-replies-renderer :is(.ytSubThreadThreadline,.ytSubThreadShadow){display:none!important}${PANE} ytd-comment-replies-renderer .ytSubThreadSubThreadContent{margin:0!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,.show-replies-button,.show-more-replies-button){margin:0!important;padding:0!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,ytd-continuation-item-renderer) ${BUTTON}{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;height:32px!important;min-height:32px!important;margin:0 0 0 -12px!important;padding:0 12px!important;border:0!important;border-radius:var(--ytkit-split-radius)!important;background:transparent!important;color:var(--ytkit-split-accent-ink)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;font-size:13px!important;font-weight:600!important;transition:background-color 160ms var(--ytkit-split-ease)!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,ytd-continuation-item-renderer) ${BUTTON}:hover{background:var(--ytkit-split-accent-soft)!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,ytd-continuation-item-renderer) ${BUTTON}:focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:1px!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,ytd-continuation-item-renderer) ${BUTTON} :is(yt-icon,.ytIconWrapperHost,.yt-icon-shape,svg){width:18px!important;height:18px!important;fill:currentColor!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread) ${BUTTON} *{background:transparent!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}${PANE} ytd-comment-replies-renderer :is(yt-touch-feedback-shape,.ytSpecTouchFeedbackShapeHost){display:none!important}${PANE} :is(ytd-comment-replies-renderer,ytd-comments) ytd-continuation-item-renderer{margin:8px 0!important}@container ytkit-split-owner (max-width:360px){${META} #owner .ytkit-split-owner-actions{gap:6px!important}${META} #owner :is(.ytkit-local-dl-btn,.ytkit-watch-feed-btn){width:var(--ytkit-split-control-h)!important;padding:0!important}${META} #owner :is(.ytkit-local-dl-btn .ytkit-watch-action-btn__label,.ytkit-watch-feed-btn > span){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}}@media (max-width:1100px){${ROOT}{--ytkit-split-pane-padding:22px 18px 64px}${META} #title .ytkit-split-title-bar{grid-template-columns:auto auto minmax(0,1fr)!important;grid-template-areas:"date date date" "home actions space"!important}${PANE} ytd-comments-header-renderer #title{flex-wrap:wrap!important;gap:6px!important}}@container ytkit-split-pane (max-width:400px){${META} #title #ytkit-po-logo-wrap .ytkit-ql-drop{left:0!important;right:auto!important;transform-origin:top left!important}${META} #title .ytkit-split-title-bar{grid-template-columns:auto auto minmax(0,1fr)!important;grid-template-areas:"date date date" "home actions space"!important}${PANE} ytd-comments-header-renderer #title{flex-wrap:wrap!important;gap:6px!important}}@container ytkit-split-pane (max-width:260px){${META} #owner{grid-template-areas:"owner owner" "sub sub" "actions actions"!important}${META} #owner #subscribe-button{justify-self:start!important}${META} #owner .ytkit-split-owner-actions{flex-wrap:wrap!important}${PANE} ytd-comments-header-renderer :is(#count,yt-formatted-string.count-text){font-size:16px!important}}@media (prefers-reduced-motion:reduce){${ROOT} :is(#ytkit-split-divider,#ytkit-split-divider::before,#ytkit-split-divider .ytkit-divider-pip,#ytkit-split-close,.ytkit-split-width-btn,#ytkit-split-collapse-strip::after,.ytkit-split-replay-tab),${PANE} :is(button,tp-yt-paper-button,a,#description,#placeholder-area,#action-menu,${BUTTON_CLASSES}){transition:none!important;transform:none!important}}@media (forced-colors:active){${ROOT} #ytkit-split-divider{background:Canvas!important;forced-color-adjust:none!important}${ROOT} #ytkit-split-divider::before{background:CanvasText!important}${ROOT} #ytkit-split-divider .ytkit-divider-pip{border-color:ButtonText!important;background:ButtonFace!important;color:ButtonText!important}${ROOT} #ytkit-split-divider:is(:hover,:focus-visible) .ytkit-divider-pip{border-color:Highlight!important;background:Highlight!important;color:HighlightText!important}${ROOT} :is(#ytkit-split-close,.ytkit-split-width-btn){border:1px solid ButtonText!important;background:ButtonFace!important;color:ButtonText!important}${ROOT} .ytkit-split-width-btn:disabled{border-color:GrayText!important;color:GrayText!important}${ROOT} #ytkit-split-replay-tabs{border-color:CanvasText!important;background:Canvas!important}${ROOT} #ytkit-split-replay-tabs .ytkit-split-replay-tab{border:1px solid ButtonText!important;background:ButtonFace!important;color:ButtonText!important}${ROOT} #ytkit-split-replay-tabs .ytkit-split-replay-tab[aria-pressed="true"]{border-color:Highlight!important;background:Highlight!important;color:HighlightText!important}${ROOT} #ytkit-split-replay-tabs .ytkit-split-replay-tab:focus-visible{outline:2px solid Highlight!important}${PANE} :is(${BUTTON_CLASSES},#placeholder-area,#description,.ytkit-local-dl-btn,.ytkit-watch-feed-btn,.ytkit-trigger-btn){border:1px solid ButtonText!important;background:ButtonFace!important;color:ButtonText!important}${PANE} ${BUTTON}[aria-pressed="true"]{border-color:Highlight!important;background:Highlight!important;color:HighlightText!important}${ROOT} :is(#ytkit-split-close,.ytkit-split-width-btn,#ytkit-split-divider .ytkit-divider-pip):focus-visible,${PANE} :is(${BUTTON_CLASSES},.ytkit-local-dl-btn,.ytkit-watch-feed-btn,.ytkit-trigger-btn,a,tp-yt-paper-button):focus-visible{outline:2px solid Highlight!important}${PANE}{border-inline-start:1px solid CanvasText!important}}`;
+		return `${PANE} ytd-comments#comments{display:block!important;margin:0!important;padding:0 0 48px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}${PANE} ytd-comments-header-renderer{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-height:0!important;margin:0 0 24px!important;padding:0!important;border:0!important}${PANE} ytd-comments-header-renderer :is(#title,#leading-section,#additional-section){display:inline-flex!important;align-items:center!important;gap:8px!important;min-width:0!important;margin:0!important}${PANE} ytd-comments-header-renderer #title{justify-content:space-between!important;gap:12px!important}${PANE} ytd-comments-header-renderer h3{margin:0!important;padding:0!important}${PANE} ytd-comments-header-renderer :is(h3,h2):empty{display:none!important}${PANE} ytd-comments-header-renderer :is(#count,yt-formatted-string.count-text){display:inline-flex!important;align-items:baseline!important;gap:0.3em!important;margin:0!important;color:var(--ytkit-split-text)!important;font-size:18px!important;font-weight:700!important;line-height:1.2!important;white-space:normal!important;opacity:1!important;font-variant-numeric:tabular-nums!important}${PANE} ytd-comments-header-renderer yt-formatted-string.count-text > span{display:inline-block!important}${PANE} ytd-comments-header-renderer #count::before{content:none!important;display:none!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer){display:inline-flex!important;margin:0!important;opacity:1!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) :is(tp-yt-paper-button,button,#label){display:inline-flex!important;align-items:center!important;gap:8px!important;height:var(--ytkit-split-control-h)!important;min-height:var(--ytkit-split-control-h)!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:var(--ytkit-split-radius)!important;background:transparent!important;color:var(--ytkit-split-text)!important;font-size:13px!important;font-weight:500!important;transition:background-color 160ms var(--ytkit-split-ease)!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) :is(tp-yt-paper-button,button,#label):hover{background:var(--ytkit-split-control-hover)!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) :is(tp-yt-paper-button,button,#label):focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:2px!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) :is(#icon-label,#label-icon,yt-icon,svg,path){color:inherit!important;fill:currentColor!important;-webkit-text-fill-color:currentColor!important}${PANE} ytd-comments-header-renderer :is(#sort-menu,yt-sort-filter-sub-menu-renderer) yt-icon{width:20px!important;height:20px!important}${PANE} ytd-comments-header-renderer :is(ytd-comment-simplebox-renderer,#simple-box){width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;transform:none!important}${PANE} ytd-comments-header-renderer #simple-box{margin-top:16px!important}${PANE} ytd-comment-simplebox-renderer #thumbnail-input-row{display:grid!important;grid-template-columns:32px minmax(0,1fr)!important;align-items:center!important;gap:12px!important;width:100%!important}${PANE} ytd-comment-simplebox-renderer :is(#author-thumbnail,#avatar,#author-thumbnail img,#avatar img,#author-thumbnail yt-img-shadow,#avatar yt-img-shadow){width:32px!important;height:32px!important;margin:0!important;border-radius:var(--ytkit-split-radius-sm)!important}${PANE} ytd-comment-simplebox-renderer :is(#main,#creation-box,#input-container,tp-yt-paper-input-container,#contenteditable-root){width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}${PANE} ytd-comment-simplebox-renderer #placeholder-area{display:flex!important;align-items:center!important;width:100%!important;min-height:44px!important;margin:0!important;padding:0 14px!important;border:1px solid var(--ytkit-split-border)!important;border-radius:var(--ytkit-split-radius)!important;background:var(--ytkit-split-raised)!important;color:var(--ytkit-split-muted)!important;font-size:14px!important;box-sizing:border-box!important;cursor:text!important;transition:background-color 160ms var(--ytkit-split-ease),border-color 160ms var(--ytkit-split-ease)!important}${PANE} ytd-comment-simplebox-renderer #placeholder-area:hover{background:var(--ytkit-split-hover)!important}${PANE} ytd-comment-simplebox-renderer #placeholder-area:focus-within{border-color:var(--ytkit-split-accent)!important}${PANE} ytd-comment-simplebox-renderer > :is(#author-thumbnail,#placeholder-area,#attachments,#thumbnail-input-row)[hidden],${PANE} ytd-comment-simplebox-renderer:has(> #comment-dialog:not([hidden])) > :is(#author-thumbnail,#placeholder-area,#attachments,#thumbnail-input-row){display:none!important}${PANE} ytd-comment-simplebox-renderer:has(> #comment-dialog:not([hidden])){display:grid!important;grid-template-columns:minmax(0,1fr)!important}${PANE} ytd-comment-simplebox-renderer #comment-dialog :is(ytd-commentbox,#main,#creation-box){width:100%!important;min-width:0!important;box-sizing:border-box!important}${PANE} ytd-commentbox #creation-box{padding:9px 14px!important;border:1px solid transparent!important;border-radius:var(--ytkit-split-radius)!important;background:var(--ytkit-split-raised)!important;transition:border-color 160ms var(--ytkit-split-ease)!important}${PANE} ytd-commentbox #creation-box:focus-within{border-color:var(--ytkit-split-accent)!important}${PANE} ytd-commentbox :is(#input-container,#contenteditable-textarea){min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}${PANE} ytd-commentbox #input-container :is(.unfocused-line,.focused-line){display:none!important}${PANE} ytd-commentbox #contenteditable-root{color:var(--ytkit-split-text)!important;font-size:14px!important;line-height:1.5!important;caret-color:var(--ytkit-split-accent)!important}${PANE} ytd-commentbox :is(#cancel-button,#submit-button) ${BUTTON}{height:var(--ytkit-split-control-h)!important;padding:0 14px!important;border-radius:var(--ytkit-split-radius)!important;font-size:13px!important;font-weight:600!important}${PANE} ytd-commentbox #submit-button ${BUTTON}:not([disabled]):not([aria-disabled="true"]){background:var(--ytkit-split-accent-ink)!important;color:var(--ytkit-split-panel)!important}${PANE} ytd-commentbox :is(#cancel-button,#submit-button) ${BUTTON}:focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:2px!important}${PANE} ytd-comment-thread-renderer:where(:not([hidden])),${COMMENT}:where(:not([hidden])){display:block!important}${PANE} ytd-comment-thread-renderer{margin:0 0 16px!important;padding:0 0 16px!important;border:0!important;border-bottom:1px solid var(--ytkit-split-hairline)!important;background:none!important;content-visibility:auto!important;contain-intrinsic-size:auto 180px!important}${PANE} ytd-comment-thread-renderer:last-child{border-bottom:0!important}${PANE} ytd-comment-thread-renderer ytd-comment-thread-renderer{margin:0!important;border-bottom:0!important}${PANE} ytd-comment-thread-renderer div.thread-hitbox{display:none!important}${COMMENT}{margin:0!important;padding:0!important;border:0!important;background:none!important}${COMMENT} > #body{position:relative!important;display:grid!important;grid-template-columns:32px minmax(0,1fr) auto!important;align-items:start!important;column-gap:12px!important;margin:0!important;padding:0!important}${COMMENT} #author-thumbnail{position:relative!important;width:32px!important;height:auto!important;margin:0!important}${COMMENT} :is(#author-thumbnail-button,#author-thumbnail a){display:block!important;padding:0!important;border-radius:var(--ytkit-split-radius-sm)!important}${COMMENT} :is(#author-thumbnail img,#author-thumbnail yt-img-shadow){display:block!important;width:32px!important;height:32px!important;border-radius:var(--ytkit-split-radius-sm)!important}${COMMENT} #author-thumbnail .threadline{display:none!important}${COMMENT} > #body > #main{min-width:0!important;margin:0!important;padding:0!important}${COMMENT} #header{margin:0 0 4px!important;padding:0!important}${COMMENT} #header-author{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 8px!important;margin:0!important}${COMMENT} #header-author h3{margin:0!important}${COMMENT} #author-text,${COMMENT} #author-text span{color:var(--ytkit-split-text)!important;font-size:13px!important;font-weight:600!important;line-height:1.3!important;text-decoration:none!important}${COMMENT} #author-text.ytd-comment-view-model[href]{border-radius:4px!important}${COMMENT} :is(#published-time-text,#published-time-text a){color:var(--ytkit-split-muted)!important;font-size:12px!important;line-height:1.3!important;text-decoration:none!important}${COMMENT} #pinned-comment-badge :is(ytw-pinned-comment-badge-renderer,ytd-pinned-comment-badge-renderer,#badge,.badge){color:var(--ytkit-split-muted)!important;font-size:12px!important}${COMMENT} ytd-author-comment-badge-renderer{font-size:12px!important}${COMMENT} #author-comment-badge{margin:0!important}${COMMENT} ytd-author-comment-badge-renderer{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:1px 8px!important;border-radius:var(--ytkit-split-radius-sm)!important;background:var(--ytkit-split-control)!important;color:var(--ytkit-split-text)!important}${COMMENT} ytd-author-comment-badge-renderer[creator]{background:var(--ytkit-split-text)!important;color:var(--ytkit-split-panel)!important}${COMMENT} ytd-author-comment-badge-renderer *:not(tp-yt-paper-tooltip,tp-yt-paper-tooltip *){color:inherit!important;-webkit-text-fill-color:currentColor!important}${COMMENT} ytd-author-comment-badge-renderer :is(yt-icon,svg,path){color:inherit!important;fill:currentColor!important}${COMMENT} :is(#content-text,#content-text span){margin:0!important;padding:0!important;color:var(--ytkit-split-text)!important;font-size:14px!important;line-height:1.5!important;overflow-wrap:anywhere!important}${COMMENT} #content-text a{color:var(--ytkit-split-accent-ink)!important}${COMMENT} :is(#content-text,#content-text *,yt-core-attributed-string,.yt-core-attributed-string){-webkit-user-select:text!important;user-select:text!important;cursor:text!important;pointer-events:auto!important}${COMMENT} #content-text a{cursor:pointer!important}${PANE} .thread-hitbox.style-scope.ytd-comment-thread-renderer{display:none!important;pointer-events:none!important}${COMMENT} ytd-expander :is(#more,#less,tp-yt-paper-button){margin:4px 0 0!important;padding:0!important;color:var(--ytkit-split-muted)!important;font-size:13px!important;font-weight:600!important;text-transform:none!important}${PANE} ytd-comment-engagement-bar#action-buttons,${PANE} #action-buttons.ytd-comment-view-model{margin:4px 0 0 -8px!important;padding:0!important}${PANE} ytd-comment-engagement-bar #toolbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;column-gap:0!important;min-height:var(--ytkit-split-control-h)!important;margin:0!important;padding:0!important}${TOOLBAR} > :is(#like-button,#dislike-button,#reply-button-end,#creator-heart-button,#creator-heart){display:inline-flex!important;align-items:center!important;height:32px!important;min-height:0!important;margin:0!important;padding:0!important}${TOOLBAR} > :is(#like-button,#dislike-button,#reply-button-end) > :is(yt-button-shape,ytd-button-renderer,yt-icon-button){display:inline-flex!important;height:32px!important;margin:0!important}${TOOLBAR} ${BUTTON},${TOOLBAR} :where(#like-button,#dislike-button) button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:auto!important;min-width:32px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0 8px!important;border:0!important;border-radius:var(--ytkit-split-radius)!important;background:transparent!important;color:var(--ytkit-split-muted)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;opacity:1!important;cursor:pointer!important;transition:background-color 160ms var(--ytkit-split-ease),color 160ms var(--ytkit-split-ease),transform 120ms var(--ytkit-split-ease)!important}${TOOLBAR} :is(#like-button,#dislike-button) ${BUTTON}{width:32px!important;padding:0!important}${TOOLBAR} #reply-button-end ${BUTTON}{min-width:48px!important;padding:0 12px!important;color:var(--ytkit-split-text)!important;font-size:13px!important;font-weight:600!important}${TOOLBAR} ${BUTTON}:hover{background:var(--ytkit-split-control-hover)!important;color:var(--ytkit-split-text)!important}${TOOLBAR} ${BUTTON}:active{background:var(--ytkit-split-control-active)!important;transform:scale(0.96)!important}${TOOLBAR} ${BUTTON}[aria-pressed="true"]{background:var(--ytkit-split-accent-soft)!important;color:var(--ytkit-split-accent-ink)!important}${TOOLBAR} ${BUTTON}:is([disabled],[aria-disabled="true"]){opacity:0.45!important;cursor:default!important;transform:none!important}${TOOLBAR} ${BUTTON}:focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:1px!important}${TOOLBAR} ${BUTTON} *{background:transparent!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}${TOOLBAR} :is(.ytSpecButtonShapeNextIcon,.yt-spec-button-shape-next__icon,yt-icon,.ytIconWrapperHost,.yt-icon-shape){width:18px!important;height:18px!important;margin:0!important}${TOOLBAR} :is(.ytIconWrapperHost,.yt-icon-shape) svg{width:100%!important;height:100%!important;fill:currentColor!important}${TOOLBAR} :is(yt-touch-feedback-shape,.ytSpecTouchFeedbackShapeHost,yt-interaction){display:none!important}${PANE} ytd-comment-engagement-bar #vote-count-middle{display:inline-flex!important;align-items:center!important;min-width:0!important;height:32px!important;margin:0 8px 0 -2px!important;padding:0!important;border:0!important;background:transparent!important;color:var(--ytkit-split-muted)!important;font-size:12px!important;font-weight:500!important;font-variant-numeric:tabular-nums!important;pointer-events:none!important;transition:color 160ms var(--ytkit-split-ease)!important}${TOOLBAR} > #like-button:hover + #vote-count-middle{color:var(--ytkit-split-text)!important}${TOOLBAR} > #like-button:has(${BUTTON}[aria-pressed="true"]) + #vote-count-middle{color:var(--ytkit-split-accent-ink)!important}${PANE} ytd-comment-engagement-bar #vote-count-middle:empty{margin:0!important}${PANE} ytd-comment-engagement-bar #vote-count-middle::before,${PANE} ytd-comment-engagement-bar #vote-count-middle::after{content:none!important;display:none!important;border:0!important;background:transparent!important}${PANE} ytd-comment-engagement-bar #creator-heart-button :is(yt-interaction,#hearted-border){display:none!important}${PANE} ytd-comment-engagement-bar #creator-heart-button :is(#hearted,#hearted svg){width:14px!important;height:14px!important;color:#ff4e45!important;fill:currentColor!important}${PANE} ytd-comment-engagement-bar #creator-heart-button #hearted-thumbnail{width:18px!important;height:18px!important;border-radius:4px!important}${COMMENT} > #body > #action-menu{align-self:start!important;margin:-4px -8px 0 0!important;opacity:0!important;transition:opacity 160ms var(--ytkit-split-ease)!important}${PANE} ytd-comment-thread-renderer :is(ytd-comment-view-model,ytd-comment-renderer):is(:hover,:focus-within) > #body > #action-menu,${COMMENT} > #body > #action-menu:has([aria-expanded="true"]){opacity:1!important}${COMMENT} > #body > #action-menu :is(yt-icon-button,button#button){width:32px!important;height:32px!important;padding:4px!important;border-radius:var(--ytkit-split-radius)!important;color:var(--ytkit-split-muted)!important}${COMMENT} > #body > #action-menu button#button:hover{background:var(--ytkit-split-control-hover)!important;color:var(--ytkit-split-text)!important}${COMMENT} > #body > #action-menu button#button:focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:1px!important}${COMMENT} > #body > #action-menu yt-interaction{display:none!important}${PANE} ytd-comment-thread-renderer #replies{margin:2px 0 0!important;padding:0!important}${PANE} ytd-comment-replies-renderer{display:block!important;margin:0 0 0 44px!important;padding:0!important}${PANE} ytd-comment-replies-renderer ytd-comment-replies-renderer{margin-inline-start:32px!important}${PANE} ytd-comment-replies-renderer :is(ytd-comment-view-model,ytd-comment-renderer) > #body{grid-template-columns:24px minmax(0,1fr) auto!important;column-gap:10px!important}${PANE} ytd-comment-replies-renderer :is(ytd-comment-view-model,ytd-comment-renderer) :is(#author-thumbnail,#author-thumbnail img,#author-thumbnail yt-img-shadow){width:24px!important;height:24px!important;border-radius:4px!important}${PANE} ytd-comment-replies-renderer :is(#expander-contents,#contents){margin:0!important;padding:0!important}${PANE} ytd-comment-replies-renderer :is(#expander-contents,#contents) > :is(ytd-comment-view-model,ytd-comment-renderer,yt-sub-thread){margin-top:12px!important}${PANE} ytd-comment-replies-renderer :is(.ytSubThreadThreadline,.ytSubThreadShadow){display:none!important}${PANE} ytd-comment-replies-renderer .ytSubThreadSubThreadContent{margin:0!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,.show-replies-button,.show-more-replies-button){margin:0!important;padding:0!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,ytd-continuation-item-renderer) ${BUTTON}{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;height:32px!important;min-height:32px!important;margin:0 0 0 -12px!important;padding:0 12px!important;border:0!important;border-radius:var(--ytkit-split-radius)!important;background:transparent!important;color:var(--ytkit-split-accent-ink)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;font-size:13px!important;font-weight:600!important;transition:background-color 160ms var(--ytkit-split-ease)!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,ytd-continuation-item-renderer) ${BUTTON}:hover{background:var(--ytkit-split-accent-soft)!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,ytd-continuation-item-renderer) ${BUTTON}:focus-visible{outline:2px solid var(--ytkit-split-accent)!important;outline-offset:1px!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread,ytd-continuation-item-renderer) ${BUTTON} :is(yt-icon,.ytIconWrapperHost,.yt-icon-shape,svg){width:18px!important;height:18px!important;fill:currentColor!important}${PANE} ytd-comment-replies-renderer :is(#more-replies,#more-replies-sub-thread,#less-replies,#less-replies-sub-thread) ${BUTTON} *{background:transparent!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}${PANE} ytd-comment-replies-renderer :is(yt-touch-feedback-shape,.ytSpecTouchFeedbackShapeHost){display:none!important}${PANE} :is(ytd-comment-replies-renderer,ytd-comments) ytd-continuation-item-renderer{margin:8px 0!important}${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="1"] .ytkit-watch-feed-btn,${META} #owner .ytkit-split-owner-actions:is([data-ytkit-fit="2"],[data-ytkit-fit="3"]) :is(.ytkit-local-dl-btn,.ytkit-watch-feed-btn){width:var(--ytkit-split-control-h)!important;padding:0!important}${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="1"] .ytkit-watch-feed-btn > span,${META} #owner .ytkit-split-owner-actions:is([data-ytkit-fit="2"],[data-ytkit-fit="3"]) :is(.ytkit-local-dl-btn .ytkit-watch-action-btn__label,.ytkit-watch-feed-btn > span){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="3"]{gap:4px!important}${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="3"] :is(like-button-view-model,#segmented-like-button) ${BUTTON}{padding-inline:8px 10px!important}${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="3"] :is(dislike-button-view-model,#segmented-dislike-button) ${BUTTON}{width:34px!important}@container ytkit-split-owner (max-width:360px){${META} #owner .ytkit-split-owner-actions{gap:6px!important}${META} #owner :is(.ytkit-local-dl-btn,.ytkit-watch-feed-btn){width:var(--ytkit-split-control-h)!important;padding:0!important}${META} #owner :is(.ytkit-local-dl-btn .ytkit-watch-action-btn__label,.ytkit-watch-feed-btn > span){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}}@media (max-width:1100px){${ROOT}{--ytkit-split-pane-padding:22px 18px 64px}${META} #title .ytkit-split-title-bar{grid-template-columns:auto auto minmax(0,1fr)!important;grid-template-areas:"date date date" "home actions space"!important}${PANE} ytd-comments-header-renderer #title{flex-wrap:wrap!important;gap:6px!important}}@container ytkit-split-pane (max-width:400px){${META} #title #ytkit-po-logo-wrap .ytkit-ql-drop{left:0!important;right:auto!important;transform-origin:top left!important}${META} #title .ytkit-split-title-bar{grid-template-columns:auto auto minmax(0,1fr)!important;grid-template-areas:"date date date" "home actions space"!important}${PANE} ytd-comments-header-renderer #title{flex-wrap:wrap!important;gap:6px!important}}@container ytkit-split-pane (max-width:260px){${META} #owner{grid-template-areas:"owner owner" "sub sub" "actions actions"!important}${META} #owner #subscribe-button{justify-self:start!important}${META} #owner .ytkit-split-owner-actions{flex-wrap:wrap!important}${PANE} ytd-comments-header-renderer :is(#count,yt-formatted-string.count-text){font-size:16px!important}}@media (prefers-reduced-motion:reduce){${ROOT} :is(#ytkit-split-divider,#ytkit-split-divider::before,#ytkit-split-divider .ytkit-divider-pip,#ytkit-split-close,.ytkit-split-width-btn,#ytkit-split-collapse-strip::after,.ytkit-split-replay-tab),${PANE} :is(button,tp-yt-paper-button,a,#description,#placeholder-area,#action-menu,${BUTTON_CLASSES}){transition:none!important;transform:none!important}}@media (forced-colors:active){${ROOT} #ytkit-split-divider{background:Canvas!important;forced-color-adjust:none!important}${ROOT} #ytkit-split-divider::before{background:CanvasText!important}${ROOT} #ytkit-split-divider .ytkit-divider-pip{border-color:ButtonText!important;background:ButtonFace!important;color:ButtonText!important}${ROOT} #ytkit-split-divider:is(:hover,:focus-visible) .ytkit-divider-pip{border-color:Highlight!important;background:Highlight!important;color:HighlightText!important}${ROOT} :is(#ytkit-split-close,.ytkit-split-width-btn){border:1px solid ButtonText!important;background:ButtonFace!important;color:ButtonText!important}${ROOT} .ytkit-split-width-btn:disabled{border-color:GrayText!important;color:GrayText!important}${ROOT} #ytkit-split-replay-tabs{border-color:CanvasText!important;background:Canvas!important}${ROOT} #ytkit-split-replay-tabs .ytkit-split-replay-tab{border:1px solid ButtonText!important;background:ButtonFace!important;color:ButtonText!important}${ROOT} #ytkit-split-replay-tabs .ytkit-split-replay-tab[aria-pressed="true"]{border-color:Highlight!important;background:Highlight!important;color:HighlightText!important}${ROOT} #ytkit-split-replay-tabs .ytkit-split-replay-tab:focus-visible{outline:2px solid Highlight!important}${PANE} :is(${BUTTON_CLASSES},#placeholder-area,#description,.ytkit-local-dl-btn,.ytkit-watch-feed-btn,.ytkit-trigger-btn){border:1px solid ButtonText!important;background:ButtonFace!important;color:ButtonText!important}${PANE} ${BUTTON}[aria-pressed="true"]{border-color:Highlight!important;background:Highlight!important;color:HighlightText!important}${ROOT} :is(#ytkit-split-close,.ytkit-split-width-btn,#ytkit-split-divider .ytkit-divider-pip):focus-visible,${PANE} :is(${BUTTON_CLASSES},.ytkit-local-dl-btn,.ytkit-watch-feed-btn,.ytkit-trigger-btn,a,tp-yt-paper-button):focus-visible{outline:2px solid Highlight!important}${PANE}{border-inline-start:1px solid CanvasText!important}}`;
 	}
 	const api = Object.freeze({
 		STYLE_IDS,
@@ -6651,7 +6819,7 @@ __astraDeckRegistry["features/sticky-video-header/index.js"] = function (globalT
 				return this._extractSplitFallbackDate(anchorEl?.textContent || '');
 			},
 			_formatSplitUploadDate(date) {
-				return new Intl.DateTimeFormat(undefined, {
+				return new Intl.DateTimeFormat(globalThis.YTKitCore?.formatLocale?.(), {
 					month: 'short',
 					day: 'numeric',
 					year: 'numeric'
@@ -6678,13 +6846,13 @@ __astraDeckRegistry["features/sticky-video-header/index.js"] = function (globalT
 				const count = Number(value);
 				if (!Number.isFinite(count) || count < 0) return '';
 				return t('preciseViewCountTpl', '{count} views')
-					.replace('{count}', new Intl.NumberFormat().format(Math.floor(count)));
+					.replace('{count}', new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.floor(count)));
 			},
 			_formatSplitWatchingCount(value) {
 				const count = Number(value);
 				if (!Number.isFinite(count) || count < 0) return '';
 				return t('stickyVideoWatchingNowTpl', '{count} watching now')
-					.replace('{count}', new Intl.NumberFormat().format(Math.floor(count)));
+					.replace('{count}', new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.floor(count)));
 			},
 			_getSplitViewCountLabel() {
 				const root = this._getBelow() || document;
@@ -7311,6 +7479,39 @@ __astraDeckRegistry["features/sticky-video-header/index.js"] = function (globalT
 					if (hasControls) topRow.dataset.ytkitSplitActionsDocked = '1';
 					else delete topRow.dataset.ytkitSplitActionsDocked;
 				}
+				this._fitSplitOwnerActions(dock);
+				this._watchSplitOwnerWidth(dock);
+			},
+			_fitSplitOwnerActions(dock = this._splitActionDock) {
+				if (!dock?.isConnected) return;
+				const fitsOneRow = () => {
+					const rects = Array.from(dock.children)
+						.map(child => child.getBoundingClientRect())
+						.filter(rect => rect.width > 0 && rect.height > 0);
+					if (rects.length < 2) return true;
+					const tops = rects.map(rect => rect.top);
+					return Math.max(...tops) - Math.min(...tops) < Math.min(...rects.map(rect => rect.height)) / 2;
+				};
+				for (const level of ['', '1', '2', '3']) {
+					if (level) dock.dataset.ytkitFit = level;
+					else delete dock.dataset.ytkitFit;
+					if (fitsOneRow()) return;
+				}
+			},
+			_watchSplitOwnerWidth(dock) {
+				if (typeof ResizeObserver !== 'function') return;
+				const target = this._getBelow() || dock?.parentElement;
+				if (!target || this._splitOwnerResizeTarget === target) return;
+				this._splitOwnerResizeObserver?.disconnect();
+				this._splitOwnerResizeTarget = target;
+				this._splitOwnerWidth = null;
+				this._splitOwnerResizeObserver = new ResizeObserver(entries => {
+					const width = Math.round(entries[entries.length - 1]?.contentRect?.width || 0);
+					if (width === this._splitOwnerWidth) return;
+					this._splitOwnerWidth = width;
+					this._fitSplitOwnerActions();
+				});
+				this._splitOwnerResizeObserver.observe(target);
 			},
 			_startSplitActionDock() {
 				if (!this._isActive || !this._isSplit) return;
@@ -7333,6 +7534,10 @@ __astraDeckRegistry["features/sticky-video-header/index.js"] = function (globalT
 				this._splitActionDockTimer = null;
 				this._splitActionDockObserver?.disconnect();
 				this._splitActionDockObserver = null;
+				this._splitOwnerResizeObserver?.disconnect();
+				this._splitOwnerResizeObserver = null;
+				this._splitOwnerResizeTarget = null;
+				this._splitOwnerWidth = null;
 				this._restoreSplitHeader();
 				const moved = this._splitActionDockMoved;
 				if (moved) {
@@ -9770,12 +9975,12 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				totalVideosHidden: 0
 			},
 			_formatSubsLoadCount(value) {
-				return new Intl.NumberFormat().format(Math.max(0, Math.floor(Number(value) || 0)));
+				return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Math.floor(Number(value) || 0)));
 			},
 			_formatSubsLoadPercent(value, total) {
 				if (!total) return '0%';
 				const percent = Math.max(0, Math.min(100, Math.round((Number(value) / Number(total)) * 100)));
-				return `${new Intl.NumberFormat().format(percent)}%`;
+				return `${new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(percent)}%`;
 			},
 			_createSubsLoadStat(label, value) {
 				const stat = document.createElement('div');
@@ -10374,7 +10579,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				this._hiddenListFullNoticeShown = true;
 				setTimeoutFn(() => showToast(
 					t('videoHiderHiddenListFullTpl', 'Your hidden list is full ({count} videos), so the oldest hides are dropped to make room.')
-						.replace('{count}', () => Number(IMPORT_LIMITS.hiddenVideos).toLocaleString()),
+						.replace('{count}', () => Number(IMPORT_LIMITS.hiddenVideos).toLocaleString(globalThis.YTKitCore?.formatLocale?.())),
 					'#f59e0b',
 					{
 						duration: 8,
@@ -11369,7 +11574,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				const heuristicText = `${title} ${descriptionText} ${channelText} ${hrefText}`;
 				const hasDuration = this._extractDuration(element) > 0;
 				const isShort = element.querySelector('ytd-reel-video-renderer, a[href*="/shorts/"], [href*="/shorts/"], [is-shorts]') ? true : null;
-				const isMembersOnly = element.querySelector('[aria-label="members only" i]') || /\bmembers only\b/.test(rowsText) ? true : null;
+				const isMembersOnly = element.querySelector('badge-shape.ytBadgeShapeCommerce, .badge-shape-wiz--commerce, .badge-style-type-members-only, [aria-label="members only" i]') || /\bmembers only\b/.test(rowsText) ? true : null;
 				const hasLiveMarker = !!element.querySelector('ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"], .badge-style-type-live-now, yt-icon-badge-shape[overlay-style="LIVE"], .ytBadgeShapeLive, .ytBadgeShapeThumbnailLive');
 				const hasUpcomingMarker = !!element.querySelector('ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"], [overlay-style="UPCOMING"], [data-upcoming], [is-upcoming]');
 				const rowsSayUpcoming = globalThis.YTKitCore?.isUpcomingCardText?.(normalizedRowsText) === true;
@@ -11537,21 +11742,24 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				svg.setAttribute('height', '14');
 				return svg;
 			},
+			_quickHideLabel() {
+				if (appState.settings.hideVideosAllowChannelBlock === false) return t('videoHiderHideVideoButton', 'Hide Video');
+				return this._isChannelAllowlistMode()
+					? t('videoHiderHideButtonAllowChannel', 'Hide this video (right-click to allow channel)')
+					: t('videoHiderHideButtonBlockChannel', 'Hide this video (right-click to block channel)');
+			},
 			_createHideButton() {
 				const btn = document.createElement('button');
 				btn.type = 'button';
 				btn.className = 'ytkit-video-hide-btn';
-				btn.title = appState.settings.hideVideosAllowChannelBlock === false
-					? 'Hide this video'
-					: this._isChannelAllowlistMode()
-						? t('videoHiderHideButtonAllowChannel', 'Hide this video (right-click to allow channel)')
-						: t('videoHiderHideButtonBlockChannel', 'Hide this video (right-click to block channel)');
+				btn.title = this._quickHideLabel();
 				btn.setAttribute('aria-label', btn.title);
 				btn.appendChild(this._createSVG('M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'));
 				return btn;
 			},
 			_createMarkWatchedButton(marked = false) {
 				const btn = document.createElement('button');
+				btn.type = 'button';
 				btn.className = 'ytkit-video-mark-watched-btn';
 				this._updateMarkWatchedButton(btn, marked);
 				btn.appendChild(this._createSVG('M20 6 9 17l-5-5 1.41-1.41L9 14.17 18.59 4.59 20 6z'));
@@ -11565,6 +11773,21 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				btn.title = label;
 				btn.setAttribute('aria-label', label);
 			},
+			_quickHideCard(element, videoId) {
+				const id = this._currentCardVideoId(element) || videoId;
+				if (id) this._hideVideo(id, element);
+			},
+			_quickBlockCardChannel(element) {
+				if (appState.settings.hideVideosAllowChannelBlock === false) return;
+				const channelInfo = this._extractChannelInfo(element);
+				if (channelInfo) this._blockChannel(channelInfo, element);
+			},
+			_toggleCardWatched(element, videoId) {
+				const id = this._currentCardVideoId(element) || videoId;
+				if (!id) return;
+				if (this._isVideoMarkedWatched(id)) this._unmarkWatchedVideo(id, element);
+				else this._markWatchedVideo(id, element);
+			},
 			_syncMarkWatchedButton(element, videoId) {
 				const thumbnail = this._findThumbnailContainer(element);
 				if (!thumbnail) return;
@@ -11572,11 +11795,13 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				const controlsEnabled = appState.settings.markWatchedVideos === true && this._isScopeEnabledForPath();
 				if (!controlsEnabled || !videoId) {
 					existing?.remove();
+					this._syncCardActionProxies(element, thumbnail, videoId);
 					return;
 				}
 				const marked = this._isVideoMarkedWatched(videoId);
 				if (existing) {
 					this._updateMarkWatchedButton(existing, marked);
+					this._syncCardActionProxies(element, thumbnail, videoId);
 					return;
 				}
 				if (typeof window !== 'undefined' && window.getComputedStyle && window.getComputedStyle(thumbnail).position === 'static') {
@@ -11586,12 +11811,10 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				btn.addEventListener('click', e => {
 					e.preventDefault();
 					e.stopPropagation();
-					const id = this._currentCardVideoId(element) || videoId;
-					if (!id) return;
-					if (this._isVideoMarkedWatched(id)) this._unmarkWatchedVideo(id, element);
-					else this._markWatchedVideo(id, element);
+					this._toggleCardWatched(element, videoId);
 				});
 				thumbnail.appendChild(btn);
+				this._syncCardActionProxies(element, thumbnail, videoId);
 			},
 			_syncQuickHideButton(element, videoId) {
 				const thumbnail = this._findThumbnailContainer(element);
@@ -11602,15 +11825,13 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					&& this._videoIdHidesApplyHere();
 				if (!controlsEnabled) {
 					existing?.remove();
+					this._syncCardActionProxies(element, thumbnail, videoId);
 					return;
 				}
 				if (existing) {
-					existing.title = appState.settings.hideVideosAllowChannelBlock === false
-						? 'Hide this video'
-						: this._isChannelAllowlistMode()
-							? t('videoHiderHideButtonAllowChannel', 'Hide this video (right-click to allow channel)')
-							: t('videoHiderHideButtonBlockChannel', 'Hide this video (right-click to block channel)');
+					existing.title = this._quickHideLabel();
 					existing.setAttribute('aria-label', existing.title);
+					this._syncCardActionProxies(element, thumbnail, videoId);
 					return;
 				}
 				if (window.getComputedStyle(thumbnail).position === 'static') thumbnail.style.position = 'relative';
@@ -11618,23 +11839,102 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				btn.addEventListener('click', e => {
 					e.preventDefault();
 					e.stopPropagation();
-					const id = this._currentCardVideoId(element) || videoId;
-					if (id) this._hideVideo(id, element);
+					this._quickHideCard(element, videoId);
 				});
-				btn.title = appState.settings.hideVideosAllowChannelBlock === false
-					? 'Hide this video'
-					: this._isChannelAllowlistMode()
-						? t('videoHiderHideButtonAllowChannel', 'Hide this video (right-click to allow channel)')
-						: t('videoHiderHideButtonBlockChannel', 'Hide this video (right-click to block channel)');
-				btn.setAttribute('aria-label', btn.title);
 				btn.addEventListener('contextmenu', e => {
 					e.preventDefault();
 					e.stopPropagation();
-					if (appState.settings.hideVideosAllowChannelBlock === false) return;
-					const channelInfo = this._extractChannelInfo(element);
-					if (channelInfo) this._blockChannel(channelInfo, element);
+					this._quickBlockCardChannel(element);
 				});
 				thumbnail.appendChild(btn);
+				this._syncCardActionProxies(element, thumbnail, videoId);
+			},
+			_syncCardActionProxies(element, thumbnail, videoId) {
+				const link = thumbnail?.closest?.('a[href]') || null;
+				const overlays = [
+					{ visible: thumbnail?.querySelector('.ytkit-video-mark-watched-btn'), kind: 'mark-watched' },
+					{ visible: thumbnail?.querySelector('.ytkit-video-hide-btn'), kind: 'hide' }
+				].filter(entry => entry.visible);
+				const parent = link?.parentElement || null;
+				let group = parent
+					? Array.from(parent.children || []).find(child => child.classList?.contains('ytkit-video-card-actions')) || null
+					: null;
+				const proxied = !!(link && parent && overlays.length);
+				for (const { visible } of overlays) {
+					if (proxied) {
+						if (visible.getAttribute?.('tabindex') !== '-1') visible.setAttribute('tabindex', '-1');
+						if (visible.getAttribute?.('aria-hidden') !== 'true') visible.setAttribute('aria-hidden', 'true');
+					} else {
+						visible.removeAttribute?.('tabindex');
+						visible.removeAttribute?.('aria-hidden');
+					}
+				}
+				if (!proxied) {
+					group?.remove();
+					return;
+				}
+				if (!group) {
+					group = document.createElement('span');
+					group.className = 'ytkit-video-card-actions';
+				}
+				if (group.parentElement !== parent || link.nextSibling !== group) parent.insertBefore(group, link.nextSibling);
+				const title = String(this._extractDisplayTitle(element) || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+				const named = (key, fallback, plain, plainFallback) => (
+					title ? t(key, fallback).replace('{title}', () => title) : t(plain, plainFallback)
+				);
+				const wanted = new Set(overlays.map(entry => entry.kind));
+				Array.from(group.children || []).forEach(child => {
+					if (!wanted.has(child.dataset?.action)) child.remove();
+				});
+				overlays.forEach(({ visible, kind }, index) => {
+					let proxy = Array.from(group.children || []).find(child => child.dataset?.action === kind) || null;
+					if (!proxy) {
+						proxy = document.createElement('button');
+						proxy.type = 'button';
+						proxy.className = 'ytkit-video-card-action';
+						proxy.dataset.action = kind;
+						if (kind === 'hide') {
+							proxy.addEventListener('click', e => {
+								e.preventDefault();
+								e.stopPropagation();
+								const focused = document.activeElement === proxy;
+								this._quickHideCard(element, videoId);
+								if (focused) this._focusNextCardAction(proxy);
+							});
+							proxy.addEventListener('contextmenu', e => {
+								e.preventDefault();
+								e.stopPropagation();
+								this._quickBlockCardChannel(element);
+							});
+						} else {
+							proxy.addEventListener('click', e => {
+								e.preventDefault();
+								e.stopPropagation();
+								this._toggleCardWatched(element, videoId);
+							});
+						}
+					}
+					const label = kind === 'hide'
+						? named('videoHiderHideVideoNamedTpl', 'Hide video: {title}', 'videoHiderHideVideoButton', 'Hide Video')
+						: visible.dataset.marked === 'true'
+							? named('videoHiderUnmarkWatchedNamedTpl', 'Unmark as watched: {title}', 'videoHiderUnmarkWatched', 'Unmark as watched')
+							: named('videoHiderMarkWatchedNamedTpl', 'Mark as watched: {title}', 'videoHiderMarkWatched', 'Mark as watched');
+					if (proxy.getAttribute('aria-label') !== label) proxy.setAttribute('aria-label', label);
+					if (kind === 'mark-watched') {
+						const pressed = visible.dataset.marked === 'true' ? 'true' : 'false';
+						if (proxy.getAttribute('aria-pressed') !== pressed) proxy.setAttribute('aria-pressed', pressed);
+					}
+					if (group.children[index] !== proxy) group.insertBefore(proxy, group.children[index] || null);
+				});
+			},
+			_focusNextCardAction(from) {
+				const all = Array.from(document.querySelectorAll('.ytkit-video-card-action'));
+				const start = all.indexOf(from);
+				const shown = (button) => button.isConnected !== false
+					&& !button.closest?.('.ytkit-video-hidden')
+					&& button.closest?.('.ytkit-video-card-actions') !== from.closest?.('.ytkit-video-card-actions');
+				const next = all.slice(start + 1).find(shown) || all.slice(0, Math.max(0, start)).reverse().find(shown);
+				try { next?.focus?.(); } catch (_) {   }
 			},
 			_showToast(message, buttons = []) {
 				showToast(message, '#6b7280', {
@@ -12590,6 +12890,29 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
                     .ytkit-video-mark-watched-btn:focus-visible { background: rgba(8, 145, 178, 0.96); border-color: rgba(255, 255, 255, 0.4); transform: scale(1.08); }
                     .ytkit-video-mark-watched-btn:focus-visible { outline: none; box-shadow: var(--ytkit-focus-ring); }
                     .ytkit-video-mark-watched-btn svg { width: 14px; height: 14px; fill: #fff; pointer-events: none; }
+                    /* Stand-ins for the two overlay buttons on a lockup card,
+                       whose thumbnail link YouTube hides from screen readers
+                       and the Tab key. Visually hidden; the overlay button a
+                       focused stand-in speaks for shows the focus ring. */
+                    .ytkit-video-card-actions {
+                        position: absolute !important;
+                        width: 1px !important;
+                        height: 1px !important;
+                        margin: -1px !important;
+                        padding: 0 !important;
+                        border: 0 !important;
+                        overflow: hidden !important;
+                        clip-path: inset(50%) !important;
+                        white-space: nowrap !important;
+                    }
+                    a:has(~ .ytkit-video-card-actions [data-action="hide"]:focus-visible) .ytkit-video-hide-btn,
+                    a:has(~ .ytkit-video-card-actions [data-action="mark-watched"]:focus-visible) .ytkit-video-mark-watched-btn {
+                        outline: none;
+                        box-shadow: var(--ytkit-focus-ring) !important;
+                        transform: scale(1.08);
+                    }
+                    a:has(~ .ytkit-video-card-actions [data-action="hide"]:focus-visible) .ytkit-video-hide-btn { background: rgba(220, 38, 38, 0.96) !important; border-color: rgba(255, 255, 255, 0.5) !important; }
+                    a:has(~ .ytkit-video-card-actions [data-action="mark-watched"]:focus-visible) .ytkit-video-mark-watched-btn { background: rgba(8, 145, 178, 0.96); border-color: rgba(255, 255, 255, 0.4); }
                     .ytkit-video-marked-watched { opacity: 0.48 !important; filter: saturate(0.72); }
                     .ytkit-video-hidden { display: none !important; }
                     html[data-ytkit-subs-paused] ytd-continuation-item-renderer { display: none !important; }
@@ -12877,6 +13200,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				removeNavigateRule('hideVideosFromHomeNav');
 				document.querySelectorAll('.ytkit-video-hide-btn').forEach(b => b.remove());
 				document.querySelectorAll('.ytkit-video-mark-watched-btn').forEach(b => b.remove());
+				document.querySelectorAll('.ytkit-video-card-actions').forEach(group => group.remove());
 				document.querySelectorAll('.ytkit-video-hidden').forEach(e => e.classList.remove('ytkit-video-hidden'));
 				document.querySelectorAll('.ytkit-video-marked-watched').forEach(e => e.classList.remove('ytkit-video-marked-watched'));
 				document.querySelectorAll('[data-ytkit-hide-processed]').forEach(e => delete e.dataset.ytkitHideProcessed);
@@ -14291,6 +14615,66 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 		}
 		return text;
 	}
+	const CHANNEL_ID_FORMAT = 2;
+	function decodePercentEscapes(text) {
+		return String(text).replace(/(?:%[0-9A-Fa-f]{2})+/g, (run) => {
+			try {
+				return decodeURIComponent(run);
+			} catch (_) {
+				return run;
+			}
+		});
+	}
+	function normalizeChannelHandle(value) {
+		const text = String(value ?? '').trim();
+		if (!text.startsWith('@')) return '';
+		const body = decodePercentEscapes(text.slice(1)).normalize('NFC');
+		if (!body || body.length > 100 || /[\s/?#@<>"'`\\]|\p{Cc}/u.test(body)) return '';
+		return '@' + body;
+	}
+	function canonicalChannelId(value) {
+		const text = String(value ?? '').trim();
+		return text.startsWith('@') ? normalizeChannelHandle(text) : text;
+	}
+	function legacyHandlePrefix(channelId) {
+		const id = String(channelId || '');
+		if (!id.startsWith('@')) return '';
+		const run = /^[A-Za-z0-9._-]*/.exec(id.slice(1))[0];
+		return run && run.length < id.length - 1 ? '@' + run : '';
+	}
+	function isPlainGroupRecord(value) {
+		return !!value && typeof value === 'object' && !Array.isArray(value);
+	}
+	function migrateGroupChannelIds(groups) {
+		if (!isPlainGroupRecord(groups)) return null;
+		let changed = false;
+		const next = {};
+		for (const [groupId, group] of Object.entries(groups)) {
+			if (!isPlainGroupRecord(group) || Number(group.idFormat) >= CHANNEL_ID_FORMAT) {
+				next[groupId] = group;
+				continue;
+			}
+			changed = true;
+			const migrated = { ...group, idFormat: CHANNEL_ID_FORMAT };
+			if (Array.isArray(group.channelIds)) {
+				const seen = new Set();
+				migrated.channelIds = [];
+				for (const raw of group.channelIds) {
+					const id = typeof raw === 'string' ? (canonicalChannelId(raw) || raw) : raw;
+					if (typeof id === 'string') {
+						if (seen.has(id)) continue;
+						seen.add(id);
+					}
+					migrated.channelIds.push(id);
+				}
+				if (migrated.channelIds.some(id => typeof id === 'string' && /^@[A-Za-z0-9._-]+$/.test(id))) {
+					migrated.handlePrefixes = true;
+				}
+			}
+			next[groupId] = migrated;
+		}
+		return changed ? next : null;
+	}
 	function createSubscriptionGroupsFeature(deps = {}) {
 		const {
 			PageTypes = { SUBSCRIPTIONS: 'subscriptions' },
@@ -14315,7 +14699,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				return {
 					cancel() {},
 					promise: Promise.resolve({
-						label: t('subscriptionBatchFallbackLabel', 'subscription-groups:fallback'),
+						label: 'subscription-groups:fallback',
 						total: list.length,
 						processed: list.length,
 						chunks: 1,
@@ -14438,7 +14822,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			},
 			_ensureStyles() {
 				if (this._styleElement) return;
-				this._styleElement = injectStyle(`.ytkit-sub-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}.ytkit-sub-toolbar__label{font:600 11px/1 Roboto,Arial,sans-serif;color:rgba(255,255,255,0.55);letter-spacing:.04em;text-transform:uppercase}.ytkit-sub-toolbar select,.ytkit-sub-toolbar button{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e5e7eb;font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-toolbar button:hover{background:rgba(255,255,255,0.1)}.ytkit-sub-toolbar select:focus-visible,.ytkit-sub-toolbar button:focus-visible,.ytkit-sub-group-chip:focus-visible,.ytkit-sub-digest-close:focus-visible,.ytkit-sub-digest-row button:focus-visible,.ytkit-sub-group-dialog__card button:focus-visible,.ytkit-sub-group-dialog__card input:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32);outline:none}.ytkit-sub-toolbar button[data-action="export"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32)}.ytkit-sub-toolbar button[data-action="scan-stale"]{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.32);color:#bfdbfe}.ytkit-sub-toolbar button[data-action="digest"]{background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.32);color:#bae6fd}.ytkit-sub-toolbar button[data-action="health"]{background:rgba(124,58,237,0.14);border-color:rgba(124,58,237,0.36);color:#ddd6fe}.ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{background:rgba(245,158,11,0.13);border-color:rgba(245,158,11,0.34);color:#fde68a}.ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.36);color:#fecaca}.ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-group-chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:4px 10px;border-radius:6px;background:rgba(124,58,237,0.16);border:1px solid rgba(124,58,237,0.32);color:#e9d5ff;font:600 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}.ytkit-sub-group-chip[data-depth="1"]{margin-inline-start:10px;background:rgba(59,130,246,0.13);border-color:rgba(59,130,246,0.28);color:#bfdbfe}.ytkit-sub-new-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;background:#22c55e;color:#022c14;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-digest-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-digest-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-digest-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-digest-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-digest-close,.ytkit-sub-digest-row button{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-digest-close:hover,.ytkit-sub-digest-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-group-dialog__card input{min-height:34px;outline:none}.ytkit-sub-group-dialog__card button{min-height:30px;outline:none;touch-action:manipulation}.ytkit-sub-digest-list{display:flex;flex-direction:column;gap:6px}.ytkit-sub-digest-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto auto;align-items:center;gap:8px;padding:8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-digest-row[data-depth="1"]{margin-inline-start:16px}.ytkit-sub-digest-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:700}.ytkit-sub-digest-count{font-variant-numeric:tabular-nums;color:#bae6fd;font-weight:700}.ytkit-sub-digest-muted{color:rgba(226,232,240,0.58);font-variant-numeric:tabular-nums}.ytkit-sub-digest-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-groups-empty{display:flex;flex:1 1 260px;flex-direction:column;gap:2px;min-width:220px;padding:8px 10px;border:1px dashed rgba(148,163,184,0.28)}.ytkit-sub-groups-empty strong{color:#f8fafc;font:700 12px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-groups-empty span{color:rgba(226,232,240,0.68);font:11px/1.35 Roboto,Arial,sans-serif}.ytkit-sub-health-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ytkit-sub-health-stat{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);color:rgba(226,232,240,0.78);font:600 11px/1.4 Roboto,Arial,sans-serif}.ytkit-sub-health-stat b{color:#f8fafc;font-variant-numeric:tabular-nums}.ytkit-sub-health-stat[data-tone="warn"] b{color:#fde68a}.ytkit-sub-health-stat[data-tone="staged"] b{color:#bbf7d0}.ytkit-sub-health-section{margin:12px 0 6px;color:rgba(226,232,240,0.66);font:700 11px/1.3 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}.ytkit-sub-health-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-health-row button{min-height:26px;padding:4px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-row button:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32)}.ytkit-sub-health-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ytkit-sub-health-actions button{min-height:28px;padding:5px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-actions button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-actions button:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32)}.ytkit-sub-health-error{padding:10px;border-radius:6px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:#fecaca}.ytkit-sub-dead-card{outline:1px solid rgba(245,158,11,0.34);outline-offset:-1px}.ytkit-sub-staged-card{outline:1px solid rgba(34,197,94,0.42);outline-offset:-1px}.ytkit-sub-dead-badge,.ytkit-sub-staged-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-dead-badge{background:#f59e0b;color:#1f1300}.ytkit-sub-staged-badge{background:#22c55e;color:#022c14}.ytkit-sub-hidden-by-group,.ytkit-sub-hidden-by-type{display:none!important}.ytkit-sub-group-empty{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.28);color:#fde68a;font:12px/1.45 Roboto,Arial,sans-serif}.ytkit-sub-members-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-members-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-members-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.ytkit-sub-members-action{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#f8fafc);font:700 12px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-sub-members-action:hover{background:var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12))}.ytkit-sub-members-action--danger{color:#fecaca;border-color:rgba(239,68,68,0.4)}html:not([dark]) .ytkit-sub-members-action{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.18)}html:not([dark]) .ytkit-sub-members-action--danger{color:#991b1b;border-color:rgba(153,27,27,0.35)}.ytkit-sub-members-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-members-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-members-close{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-members-close:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-members-close:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32)}.ytkit-sub-members-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;max-height:280px;overflow:auto}.ytkit-sub-members-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055);cursor:pointer}.ytkit-sub-members-row:hover{background:rgba(255,255,255,0.07)}.ytkit-sub-members-row input{accent-color:#7c3aed;cursor:pointer}.ytkit-sub-members-row input:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32);outline:none}.ytkit-sub-members-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:600}.ytkit-sub-members-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-group-dialog{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:rgba(0,0,0,0.55);font-family:Roboto,Arial,sans-serif}.ytkit-sub-group-dialog::backdrop{background:transparent}.ytkit-sub-group-dialog__card{width:min(420px,100%);min-width:min(320px,100%);box-sizing:border-box;padding:18px;border-radius:12px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#e5e7eb);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:13px/1.5 Roboto,Arial,sans-serif;box-shadow:0 22px 48px rgba(0,0,0,.6)}.ytkit-sub-group-dialog__title{font:600 14px/1.3 Roboto,Arial,sans-serif;color:var(--yt-spec-text-primary,#fafafa);margin-bottom:10px}.ytkit-sub-group-dialog__input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#fff);font:13px Roboto,Arial,sans-serif;box-sizing:border-box}.ytkit-sub-group-dialog__actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.ytkit-sub-group-dialog__button{padding:6px 12px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#e5e7eb);cursor:pointer;font:600 12px/1 Roboto,Arial,sans-serif}.ytkit-sub-group-dialog__button--primary{border-color:rgba(var(--ytkit-accent-rgb,124,58,237),0.5);background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}html:not([dark]) .ytkit-sub-toolbar{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar__label{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-toolbar select,html:not([dark]) .ytkit-sub-toolbar button{background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.12);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-toolbar button:hover{background:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar button[data-action="scan-stale"]{color:#1d4ed8}html:not([dark]) .ytkit-sub-toolbar button[data-action="digest"]{color:#075985}html:not([dark]) .ytkit-sub-toolbar button[data-action="health"]{color:#5b21b6}html:not([dark]) .ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{color:#92400e}html:not([dark]) .ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{color:#166534}html:not([dark]) .ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{color:#b91c1c}html:not([dark]) .ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{color:#166534}html:not([dark]) .ytkit-sub-group-chip{background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.38);color:#5b21b6}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}html:not([dark]) .ytkit-sub-group-chip[data-depth="1"]{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.34);color:#1d4ed8}html:not([dark]) .ytkit-sub-group-empty{background:rgba(245,158,11,0.1);border-color:rgba(180,83,9,0.4);color:#92400e}html:not([dark]) .ytkit-sub-digest-panel,html:not([dark]) .ytkit-sub-members-panel,html:not([dark]) .ytkit-sub-group-dialog__card{background:var(--yt-spec-raised-background,#fff);border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f);box-shadow:0 14px 32px rgba(15,23,42,0.18)}html:not([dark]) .ytkit-sub-digest-title,html:not([dark]) .ytkit-sub-members-title{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-meta,html:not([dark]) .ytkit-sub-members-meta,html:not([dark]) .ytkit-sub-digest-muted{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-digest-close,html:not([dark]) .ytkit-sub-digest-row button,html:not([dark]) .ytkit-sub-health-row button,html:not([dark]) .ytkit-sub-health-actions button,html:not([dark]) .ytkit-sub-members-close,html:not([dark]) .ytkit-sub-group-dialog__button{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-close:hover,html:not([dark]) .ytkit-sub-digest-row button:hover,html:not([dark]) .ytkit-sub-health-row button:hover,html:not([dark]) .ytkit-sub-health-actions button:hover,html:not([dark]) .ytkit-sub-members-close:hover,html:not([dark]) .ytkit-sub-group-dialog__button:hover{background:rgba(15,23,42,0.08)}html:not([dark]) .ytkit-sub-digest-row,html:not([dark]) .ytkit-sub-health-row,html:not([dark]) .ytkit-sub-members-row,html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty,html:not([dark]) .ytkit-sub-health-stat{background:rgba(15,23,42,0.035);border-color:rgba(15,23,42,0.1)}html:not([dark]) .ytkit-sub-digest-name,html:not([dark]) .ytkit-sub-members-name{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-count{color:#075985}html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-groups-empty{border-color:rgba(71,85,105,0.28)}html:not([dark]) .ytkit-sub-groups-empty strong{color:#0f172a}html:not([dark]) .ytkit-sub-groups-empty span{color:#475569}html:not([dark]) .ytkit-sub-health-stat{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-stat b{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-health-section{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-error{background:rgba(220,38,38,0.08);border-color:rgba(185,28,28,0.28);color:#991b1b}html:not([dark]) .ytkit-sub-group-dialog{background:rgba(15,23,42,0.28)}html:not([dark]) .ytkit-sub-group-dialog__input{background:#fff;border-color:rgba(15,23,42,0.2);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-group-dialog__button--primary{background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}html:not([dark]) .ytkit-sub-toolbar select:focus-visible,html:not([dark]) .ytkit-sub-toolbar button:focus-visible,html:not([dark]) .ytkit-sub-group-chip:focus-visible,html:not([dark]) .ytkit-sub-digest-close:focus-visible,html:not([dark]) .ytkit-sub-digest-row button:focus-visible,html:not([dark]) .ytkit-sub-group-dialog__card button:focus-visible,html:not([dark]) .ytkit-sub-group-dialog__card input:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(124,58,237,0.42)}`, 'subscription-groups', true);
+				this._styleElement = injectStyle(`.ytkit-sub-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}.ytkit-sub-toolbar__label{font:600 11px/1 Roboto,Arial,sans-serif;color:rgba(255,255,255,0.55);letter-spacing:.04em;text-transform:uppercase}.ytkit-sub-toolbar select,.ytkit-sub-toolbar button{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e5e7eb;font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-toolbar button:hover{background:rgba(255,255,255,0.1)}.ytkit-sub-toolbar select:focus-visible,.ytkit-sub-toolbar button:focus-visible,.ytkit-sub-group-chip:focus-visible,.ytkit-sub-digest-close:focus-visible,.ytkit-sub-digest-row button:focus-visible,.ytkit-sub-group-dialog__card button:focus-visible,.ytkit-sub-group-dialog__card input:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32);outline:none}.ytkit-sub-toolbar button[data-action="export"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32)}.ytkit-sub-toolbar button[data-action="scan-stale"]{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.32);color:#bfdbfe}.ytkit-sub-toolbar button[data-action="digest"]{background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.32);color:#bae6fd}.ytkit-sub-toolbar button[data-action="health"]{background:rgba(124,58,237,0.14);border-color:rgba(124,58,237,0.36);color:#ddd6fe}.ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{background:rgba(245,158,11,0.13);border-color:rgba(245,158,11,0.34);color:#fde68a}.ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.36);color:#fecaca}.ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-group-chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:4px 10px;border-radius:6px;background:rgba(124,58,237,0.16);border:1px solid rgba(124,58,237,0.32);color:#e9d5ff;font:600 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}.ytkit-sub-group-chip[data-depth="1"]{margin-inline-start:10px;background:rgba(59,130,246,0.13);border-color:rgba(59,130,246,0.28);color:#bfdbfe}.ytkit-sub-new-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;background:#22c55e;color:#022c14;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-digest-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-digest-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-digest-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-digest-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-digest-close,.ytkit-sub-digest-row button{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-digest-close:hover,.ytkit-sub-digest-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-group-dialog__card input{min-height:34px;outline:none}.ytkit-sub-group-dialog__card button{min-height:30px;outline:none;touch-action:manipulation}.ytkit-sub-digest-list{display:flex;flex-direction:column;gap:6px}.ytkit-sub-digest-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto auto;align-items:center;gap:8px;padding:8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-digest-row[data-depth="1"]{margin-inline-start:16px}.ytkit-sub-digest-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:700}.ytkit-sub-digest-count{font-variant-numeric:tabular-nums;color:#bae6fd;font-weight:700}.ytkit-sub-digest-muted{color:rgba(226,232,240,0.58);font-variant-numeric:tabular-nums}.ytkit-sub-digest-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-groups-empty{display:flex;flex:1 1 260px;flex-direction:column;gap:2px;min-width:220px;padding:8px 10px;border:1px dashed rgba(148,163,184,0.28)}.ytkit-sub-groups-empty strong{color:#f8fafc;font:700 12px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-groups-empty span{color:rgba(226,232,240,0.68);font:11px/1.35 Roboto,Arial,sans-serif}.ytkit-sub-health-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ytkit-sub-health-stat{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);color:rgba(226,232,240,0.78);font:600 11px/1.4 Roboto,Arial,sans-serif}.ytkit-sub-health-stat b{color:#f8fafc;font-variant-numeric:tabular-nums}.ytkit-sub-health-stat[data-tone="warn"] b{color:#fde68a}.ytkit-sub-health-stat[data-tone="staged"] b{color:#bbf7d0}.ytkit-sub-health-section{margin:12px 0 6px;color:rgba(226,232,240,0.66);font:700 11px/1.3 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}.ytkit-sub-health-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-health-row button{min-height:26px;padding:4px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-row button:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32)}.ytkit-sub-health-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ytkit-sub-health-actions button{min-height:28px;padding:5px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-actions button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-actions button:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32)}.ytkit-sub-health-error{padding:10px;border-radius:6px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:#fecaca}.ytkit-sub-dead-card{outline:1px solid rgba(245,158,11,0.34);outline-offset:-1px}.ytkit-sub-staged-card{outline:1px solid rgba(34,197,94,0.42);outline-offset:-1px}.ytkit-sub-dead-badge,.ytkit-sub-staged-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-dead-badge{background:#f59e0b;color:#1f1300}.ytkit-sub-staged-badge{background:#22c55e;color:#022c14}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row) > :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge){flex:none;align-self:center;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)){flex-wrap:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :first-child{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :not(:first-child){flex-shrink:0}.ytkit-sub-hidden-by-group,.ytkit-sub-hidden-by-type{display:none!important}.ytkit-sub-group-empty{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.28);color:#fde68a;font:12px/1.45 Roboto,Arial,sans-serif}.ytkit-sub-members-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-members-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-members-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.ytkit-sub-members-action{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#f8fafc);font:700 12px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-sub-members-action:hover{background:var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12))}.ytkit-sub-members-action--danger{color:#fecaca;border-color:rgba(239,68,68,0.4)}html:not([dark]) .ytkit-sub-members-action{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.18)}html:not([dark]) .ytkit-sub-members-action--danger{color:#991b1b;border-color:rgba(153,27,27,0.35)}.ytkit-sub-members-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-members-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-members-close{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-members-close:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-members-close:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32)}.ytkit-sub-members-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;max-height:280px;overflow:auto}.ytkit-sub-members-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055);cursor:pointer}.ytkit-sub-members-row:hover{background:rgba(255,255,255,0.07)}.ytkit-sub-members-row input{accent-color:#7c3aed;cursor:pointer}.ytkit-sub-members-row input:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32);outline:none}.ytkit-sub-members-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:600}.ytkit-sub-members-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-group-dialog{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:rgba(0,0,0,0.55);font-family:Roboto,Arial,sans-serif}.ytkit-sub-group-dialog::backdrop{background:transparent}.ytkit-sub-group-dialog__card{width:min(420px,100%);min-width:min(320px,100%);box-sizing:border-box;padding:18px;border-radius:12px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#e5e7eb);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:13px/1.5 Roboto,Arial,sans-serif;box-shadow:0 22px 48px rgba(0,0,0,.6)}.ytkit-sub-group-dialog__title{font:600 14px/1.3 Roboto,Arial,sans-serif;color:var(--yt-spec-text-primary,#fafafa);margin-bottom:10px}.ytkit-sub-group-dialog__input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#fff);font:13px Roboto,Arial,sans-serif;box-sizing:border-box}.ytkit-sub-group-dialog__actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.ytkit-sub-group-dialog__button{padding:6px 12px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#e5e7eb);cursor:pointer;font:600 12px/1 Roboto,Arial,sans-serif}.ytkit-sub-group-dialog__button--primary{border-color:rgba(var(--ytkit-accent-rgb,124,58,237),0.5);background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}html:not([dark]) .ytkit-sub-toolbar{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar__label{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-toolbar select,html:not([dark]) .ytkit-sub-toolbar button{background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.12);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-toolbar button:hover{background:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar button[data-action="scan-stale"]{color:#1d4ed8}html:not([dark]) .ytkit-sub-toolbar button[data-action="digest"]{color:#075985}html:not([dark]) .ytkit-sub-toolbar button[data-action="health"]{color:#5b21b6}html:not([dark]) .ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{color:#92400e}html:not([dark]) .ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{color:#166534}html:not([dark]) .ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{color:#b91c1c}html:not([dark]) .ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{color:#166534}html:not([dark]) .ytkit-sub-group-chip{background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.38);color:#5b21b6}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}html:not([dark]) .ytkit-sub-group-chip[data-depth="1"]{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.34);color:#1d4ed8}html:not([dark]) .ytkit-sub-group-empty{background:rgba(245,158,11,0.1);border-color:rgba(180,83,9,0.4);color:#92400e}html:not([dark]) .ytkit-sub-digest-panel,html:not([dark]) .ytkit-sub-members-panel,html:not([dark]) .ytkit-sub-group-dialog__card{background:var(--yt-spec-raised-background,#fff);border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f);box-shadow:0 14px 32px rgba(15,23,42,0.18)}html:not([dark]) .ytkit-sub-digest-title,html:not([dark]) .ytkit-sub-members-title{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-meta,html:not([dark]) .ytkit-sub-members-meta,html:not([dark]) .ytkit-sub-digest-muted{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-digest-close,html:not([dark]) .ytkit-sub-digest-row button,html:not([dark]) .ytkit-sub-health-row button,html:not([dark]) .ytkit-sub-health-actions button,html:not([dark]) .ytkit-sub-members-close,html:not([dark]) .ytkit-sub-group-dialog__button{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-close:hover,html:not([dark]) .ytkit-sub-digest-row button:hover,html:not([dark]) .ytkit-sub-health-row button:hover,html:not([dark]) .ytkit-sub-health-actions button:hover,html:not([dark]) .ytkit-sub-members-close:hover,html:not([dark]) .ytkit-sub-group-dialog__button:hover{background:rgba(15,23,42,0.08)}html:not([dark]) .ytkit-sub-digest-row,html:not([dark]) .ytkit-sub-health-row,html:not([dark]) .ytkit-sub-members-row,html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty,html:not([dark]) .ytkit-sub-health-stat{background:rgba(15,23,42,0.035);border-color:rgba(15,23,42,0.1)}html:not([dark]) .ytkit-sub-digest-name,html:not([dark]) .ytkit-sub-members-name{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-count{color:#075985}html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-groups-empty{border-color:rgba(71,85,105,0.28)}html:not([dark]) .ytkit-sub-groups-empty strong{color:#0f172a}html:not([dark]) .ytkit-sub-groups-empty span{color:#475569}html:not([dark]) .ytkit-sub-health-stat{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-stat b{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-health-section{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-error{background:rgba(220,38,38,0.08);border-color:rgba(185,28,28,0.28);color:#991b1b}html:not([dark]) .ytkit-sub-group-dialog{background:rgba(15,23,42,0.28)}html:not([dark]) .ytkit-sub-group-dialog__input{background:#fff;border-color:rgba(15,23,42,0.2);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-group-dialog__button--primary{background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}html:not([dark]) .ytkit-sub-toolbar select:focus-visible,html:not([dark]) .ytkit-sub-toolbar button:focus-visible,html:not([dark]) .ytkit-sub-group-chip:focus-visible,html:not([dark]) .ytkit-sub-digest-close:focus-visible,html:not([dark]) .ytkit-sub-digest-row button:focus-visible,html:not([dark]) .ytkit-sub-group-dialog__card button:focus-visible,html:not([dark]) .ytkit-sub-group-dialog__card input:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(124,58,237,0.42)}`, 'subscription-groups', true);
 			},
 			_readGroups() {
 				const data = appState?.settings?.[this._GROUPS_KEY];
@@ -14536,14 +14920,33 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			},
 			_getGroupChannelIdSet(groupId, groups = this._readGroups()) {
 				const group = groups[groupId];
-				const ids = new Set(Array.isArray(group?.channelIds) ? group.channelIds : []);
-				if (group && !this._getGroupParentId(groupId, groups)) {
-					for (const childId of this._getChildGroupIds(groupId, groups)) {
-						const child = groups[childId];
-						if (Array.isArray(child?.channelIds)) child.channelIds.forEach(id => ids.add(id));
+				const ids = new Set();
+				const handlePrefixes = new Set();
+				const take = (entry) => {
+					if (!Array.isArray(entry?.channelIds)) return;
+					for (const id of entry.channelIds) {
+						ids.add(id);
+						if (entry.handlePrefixes === true && typeof id === 'string' && /^@[A-Za-z0-9._-]+$/.test(id)) handlePrefixes.add(id);
 					}
+				};
+				take(group);
+				if (group && !this._getGroupParentId(groupId, groups)) {
+					for (const childId of this._getChildGroupIds(groupId, groups)) take(groups[childId]);
 				}
+				ids.handlePrefixes = handlePrefixes;
 				return ids;
+			},
+			_groupSetHas(ids, channelId) {
+				if (!ids || !channelId) return false;
+				if (ids.has(channelId)) return true;
+				if (!ids.handlePrefixes?.size) return false;
+				const prefix = legacyHandlePrefix(channelId);
+				return !!prefix && ids.handlePrefixes.has(prefix);
+			},
+			_migrateSavedChannelIds() {
+				const next = migrateGroupChannelIds(this._readGroups());
+				if (next) this._writeGroups(next);
+				return !!next;
 			},
 			_playGroupAsQueue(groupId) {
 				const MAX_IDS = 50;
@@ -14551,11 +14954,11 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				const allowed = this._getGroupChannelIdSet(groupId, groups);
 				if (!allowed?.size) return;
 				const ids = [];
-				const cards = document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer');
+				const cards = this._feedCards();
 				for (const card of cards) {
 					if (card.classList.contains('ytkit-sub-hidden-by-group')) continue;
 					const channelId = this._extractChannelIdFromCard(card);
-					if (!channelId || !allowed.has(channelId)) continue;
+					if (!channelId || !this._groupSetHas(allowed, channelId)) continue;
 					const link = card.querySelector('a[href*="/watch?v="], a[href*="/shorts/"]');
 					if (!link) continue;
 					const m = link.href.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
@@ -14599,6 +15002,10 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					'Exported subscription groups'
 				), '#22c55e');
 			},
+			_channelUrlPath(channelId) {
+				const id = String(channelId || '');
+				return id.startsWith('@') ? '@' + encodeURIComponent(id.slice(1)) : encodeURIComponent(id);
+			},
 			_csvEscape(value) {
 				if (typeof csvCell === 'function') return csvCell(value);
 				const s = String(value ?? '');
@@ -14620,7 +15027,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						if (!id) continue;
 						const handle = id.startsWith('@') ? id : '';
 						const url = handle
-							? `https://www.youtube.com/${handle}`
+							? `https://www.youtube.com/${this._channelUrlPath(handle)}`
 							: `https://www.youtube.com/channel/${id}`;
 						rows.push([name, id, handle, url].map(v => this._csvEscape(v)).join(','));
 					}
@@ -14682,7 +15089,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 								skippedChannels += rawChannelIds.length - i;
 								break;
 							}
-							const channelId = typeof rawChannelIds[i] === 'string' ? rawChannelIds[i].trim() : '';
+							const channelId = typeof rawChannelIds[i] === 'string' ? canonicalChannelId(rawChannelIds[i]) : '';
 							if (!channelId || channelId.length >= 64) {
 								skippedChannels++;
 								continue;
@@ -14701,8 +15108,13 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 							channelIds,
 							parentId: '',
 							sortMode: this._normalizeSubscriptionSortMode(raw.sortMode),
+							idFormat: CHANNEL_ID_FORMAT,
 							updatedAt: Date.now()
 						};
+						const savedFormat1 = !(Number(raw.idFormat) >= CHANNEL_ID_FORMAT);
+						if ((savedFormat1 || raw.handlePrefixes === true) && channelIds.some(channelId => /^@[A-Za-z0-9._-]+$/.test(channelId))) {
+							sanitized[id].handlePrefixes = true;
+						}
 						const parentId = String(raw.parentId || '');
 						if (parentId && parentId !== id && parentId.length <= 64 && isSafeObjectKey(parentId)) rawParentById[id] = parentId;
 					}
@@ -14766,8 +15178,9 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					if (!text || text.length > 512) continue;
 					const channel = /(?:^|[^A-Za-z0-9_-])(UC[A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/.exec(text);
 					if (channel) return channel[1];
-					const handle = /(?:^|\/)@([A-Za-z0-9._-]{1,60})(?![A-Za-z0-9._-])/.exec(text);
-					if (handle) return '@' + handle[1];
+					const handle = /(?:^|\/)(@[^\s/?#&"'<>,;]{1,300})/.exec(text);
+					const normalized = handle ? normalizeChannelHandle(handle[1]) : '';
+					if (normalized) return normalized;
 				}
 				return '';
 			},
@@ -14831,6 +15244,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 							channelIds: [],
 							parentId: '',
 							sortMode: this._normalizeSubscriptionSortMode(),
+							idFormat: CHANNEL_ID_FORMAT,
 							updatedAt: Date.now()
 						};
 					const seen = new Set(target.channelIds);
@@ -14865,35 +15279,43 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					return { ok: false, error: e.message };
 				}
 			},
+			_feedRoot() {
+				const browse = document.querySelector?.('ytd-browse[page-subtype="subscriptions"]');
+				if (browse) return browse;
+				return document.querySelector?.('ytd-browse') ? null : document;
+			},
+			_feedCards() {
+				const root = this._feedRoot();
+				return root ? Array.from(root.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer')) : [];
+			},
 			_extractChannelIdFromCard(card) {
 				const link = card.querySelector('a[href*="/channel/"], a[href*="/@"]');
 				if (!link) return '';
 				const href = link.getAttribute('href') || '';
 				const m = href.match(/\/channel\/([A-Za-z0-9_-]+)/);
 				if (m) return m[1];
-				const h = href.match(/^(?:https?:\/\/(?:www\.|m\.)?youtube\.com)?\/@([A-Za-z0-9._-]+)/);
-				if (h) return '@' + h[1];
-				return '';
+				const h = href.match(/^(?:https?:\/\/(?:www\.|m\.)?youtube\.com)?\/(@[^/?#]+)/);
+				return h ? normalizeChannelHandle(h[1]) : '';
 			},
 			_applyGroupFilter() {
 				const groups = this._readGroups();
 				const active = this._activeGroupId;
 				const allowed = active && groups[active] ? this._getGroupChannelIdSet(active, groups) : null;
-				const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+				const cards = this._feedCards();
 				return this._runCardBatch('group-filter', cards, card => {
 					if (!allowed) {
 						card.classList.remove('ytkit-sub-hidden-by-group');
 						return;
 					}
 					const channelId = this._extractChannelIdFromCard(card);
-					if (!channelId || !allowed.has(channelId)) card.classList.add('ytkit-sub-hidden-by-group');
+					if (!channelId || !this._groupSetHas(allowed, channelId)) card.classList.add('ytkit-sub-hidden-by-group');
 					else card.classList.remove('ytkit-sub-hidden-by-group');
 				}, () => this._renderGroupEmptyState(allowed));
 			},
 			_applyContentTypeFilter() {
 				const filterLive = !!appState?.settings?.subscriptionFilterLive;
 				const filterStreamed = !!appState?.settings?.subscriptionFilterStreamed;
-				const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+				const cards = this._feedCards();
 				return this._runCardBatch('content-type-filter', cards, card => {
 					if (!filterLive && !filterStreamed) {
 						card.classList.remove('ytkit-sub-hidden-by-type');
@@ -14918,16 +15340,22 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					else card.classList.remove('ytkit-sub-hidden-by-type');
 				});
 			},
+			_cardBadgeTarget(card) {
+				const older = card.querySelector('#metadata-line, ytd-video-meta-block, #meta');
+				if (older) return older;
+				const rows = card.querySelectorAll('.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row');
+				return rows.length ? rows[rows.length - 1] : null;
+			},
 			_applyNewSinceMarkers() {
 				document.querySelectorAll('.ytkit-sub-new-badge').forEach(el => el.remove());
 				if (!appState?.settings?.subscriptionShowNewSinceLastVisit) return;
 				const lastVisit = this._sessionLastVisit || this._readLastVisit();
-				const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+				const cards = this._feedCards();
 				return this._runCardBatch('new-since-markers', cards, card => {
 					const channelId = this._extractChannelIdFromCard(card);
 					if (!channelId) return;
 					if (this._isCardNewSinceLastVisit(card, channelId, lastVisit)) {
-						const target = card.querySelector('#metadata-line, ytd-video-meta-block, #meta');
+						const target = this._cardBadgeTarget(card);
 						if (target) {
 							const badge = document.createElement('span');
 							badge.className = 'ytkit-sub-new-badge';
@@ -14940,7 +15368,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			_stampLastVisit() {
 				const lastVisit = { ...this._readLastVisit() };
 				const now = Date.now();
-				const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+				const cards = this._feedCards();
 				return this._runCardBatch('stamp-last-visit', cards, card => {
 					const channelId = this._extractChannelIdFromCard(card);
 					if (channelId) lastVisit[channelId] = now;
@@ -15007,14 +15435,14 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			_isCardNewSinceLastVisit(card, channelId, lastVisit = this._sessionLastVisit || this._readLastVisit()) {
 				const id = String(channelId || '');
 				if (!id) return false;
-				const lastSeen = Number(lastVisit?.[id]) || 0;
+				const lastSeen = Number(lastVisit?.[id]) || Number(lastVisit?.[legacyHandlePrefix(id)]) || 0;
 				if (!lastSeen) return true;
 				const ageMs = this._extractCardAgeMs(this._getCardMetaText(card));
 				if (ageMs === null) return false;
 				return (Date.now() - ageMs) > lastSeen;
 			},
 			_collectRenderedCardSummaries(lastVisit = this._sessionLastVisit || this._readLastVisit()) {
-				return Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'))
+				return this._feedCards()
 					.map(card => {
 						const channelId = this._extractChannelIdFromCard(card);
 						if (!channelId) return null;
@@ -15032,7 +15460,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				const summaries = this._collectRenderedCardSummaries(lastVisit);
 				const buildEntry = (groupId, depth) => {
 					const allowed = this._getGroupChannelIdSet(groupId, groups);
-					const matches = summaries.filter(item => allowed.has(item.channelId));
+					const matches = summaries.filter(item => this._groupSetHas(allowed, item.channelId));
 					const newMatches = matches.filter(item => item.isNew);
 					return {
 						groupId,
@@ -15065,7 +15493,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				const now = Date.now();
 				const markedChannels = new Set();
 				for (const item of summaries) {
-					if (allowed && !allowed.has(item.channelId)) continue;
+					if (allowed && !this._groupSetHas(allowed, item.channelId)) continue;
 					next[item.channelId] = now;
 					markedChannels.add(item.channelId);
 				}
@@ -15268,7 +15696,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 							until.className = 'ytkit-sub-digest-muted';
 							until.textContent = entry.undoUntil
 								? t('subscriptionHealthUndoByTpl', 'undo by {date}')
-									.replace('{date}', new Date(entry.undoUntil).toLocaleDateString())
+									.replace('{date}', new Date(entry.undoUntil).toLocaleDateString(globalThis.YTKitCore?.formatLocale?.()))
 								: t('subscriptionHealthStaged', 'staged');
 							const undo = document.createElement('button');
 							undo.type = 'button';
@@ -15473,7 +15901,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			},
 			_collectDeadChannelCandidates() {
 				const candidates = new Map();
-				document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer').forEach(card => {
+				this._feedCards().forEach(card => {
 					if (card.classList.contains('ytkit-sub-hidden-by-group')) return;
 					const channelId = this._extractChannelIdFromCard(card);
 					if (!channelId) return;
@@ -15500,11 +15928,11 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					delete card.dataset.ytkitChannelAgeDays;
 					delete card.dataset.ytkitStagedUnsubscribe;
 				});
-				const cards = Array.from(document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer'));
+				const cards = this._feedCards();
 				this._runCardBatch('dead-channel-markers', cards, card => {
 					const channelId = this._extractChannelIdFromCard(card);
 					if (!channelId) return;
-					const target = card.querySelector('#metadata-line, ytd-video-meta-block, #meta');
+					const target = this._cardBadgeTarget(card);
 					const candidate = byId.get(channelId);
 					if (candidate) {
 						card.classList.add('ytkit-sub-dead-card');
@@ -15533,7 +15961,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 								? t(
 									'subscriptionStagedUndoTitleTpl',
 									'Unsubscribe staged. Undo window ends {date}.'
-								).replace('{date}', new Date(undoDate).toLocaleDateString())
+								).replace('{date}', new Date(undoDate).toLocaleDateString(globalThis.YTKitCore?.formatLocale?.()))
 								: t('subscriptionStagedReviewTitle', 'Unsubscribe staged for review.');
 							target.appendChild(badge);
 						}
@@ -15872,19 +16300,38 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				return fn ? fn(text, 0) : 0;
 			},
 			_cardVideoId(card) {
-				const href = card.querySelector('a#thumbnail[href], a[href*="/watch?v="]')?.getAttribute?.('href') || '';
-				const match = /[?&]v=([A-Za-z0-9_-]{11})/.exec(href);
+				const href = card.querySelector('a#thumbnail[href], a[href*="/watch?v="], a[href*="/shorts/"]')?.getAttribute?.('href') || '';
+				const match = /[?&]v=([A-Za-z0-9_-]{11})/.exec(href) || /\/shorts\/([A-Za-z0-9_-]{11})/.exec(href);
 				return match ? match[1] : '';
+			},
+			_stampNativeOrder(cards) {
+				const redrawn = cards.some((card) => {
+					if (card.dataset.ytkitOrigIdx === undefined) return false;
+					const stampedId = card.dataset.ytkitOrigId || '';
+					const videoId = this._cardVideoId(card);
+					return !!stampedId && !!videoId && stampedId !== videoId;
+				});
+				if (redrawn) cards.forEach(card => { delete card.dataset.ytkitOrigIdx; });
+				let nextOrigIdx = cards.reduce((max, card) => {
+					const idx = Number(card.dataset.ytkitOrigIdx);
+					return card.dataset.ytkitOrigIdx !== undefined && Number.isFinite(idx) && idx >= max ? idx + 1 : max;
+				}, 0);
+				cards.forEach(card => {
+					const videoId = this._cardVideoId(card);
+					if (card.dataset.ytkitOrigIdx === undefined) card.dataset.ytkitOrigIdx = String(nextOrigIdx++);
+					if (videoId) card.dataset.ytkitOrigId = videoId;
+					else if (card.dataset.ytkitOrigId === undefined) card.dataset.ytkitOrigId = '';
+				});
 			},
 			_applySort(modeOverride) {
 				const mode = this._normalizeSubscriptionSortMode(modeOverride || this._getActiveSortMode());
-				const container = document.querySelector('ytd-rich-grid-renderer #contents, ytd-section-list-renderer #contents');
+				const container = this._feedRoot()?.querySelector('ytd-rich-grid-renderer #contents, ytd-section-list-renderer #contents');
 				if (!container) return;
 				const cards = Array.from(container.querySelectorAll(':scope > ytd-rich-item-renderer, :scope > ytd-video-renderer'));
 				if (!cards.length) return;
 				if (mode === 'default') {
-					const stamped = cards.filter(card => card.dataset.ytkitOrigIdx !== undefined);
-					if (!stamped.length) return;
+					if (!cards.some(card => card.dataset.ytkitOrigIdx !== undefined)) return;
+					this._stampNativeOrder(cards);
 					cards.sort((a, b) =>
 						(Number(a.dataset.ytkitOrigIdx) || 0) - (Number(b.dataset.ytkitOrigIdx) || 0));
 					const frag = document.createDocumentFragment();
@@ -15892,16 +16339,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					container.appendChild(frag);
 					return;
 				}
-				let nextOrigIdx = cards.reduce((max, card) => {
-					const idx = Number(card.dataset.ytkitOrigIdx);
-					return Number.isFinite(idx) && idx >= max ? idx + 1 : max;
-				}, 0);
-				cards.forEach(card => {
-					const videoId = this._cardVideoId(card);
-					if (card.dataset.ytkitOrigIdx !== undefined && card.dataset.ytkitOrigId === videoId) return;
-					card.dataset.ytkitOrigIdx = String(nextOrigIdx++);
-					card.dataset.ytkitOrigId = videoId;
-				});
+				this._stampNativeOrder(cards);
 				const lastVisit = mode === 'new-since-last-visit' ? this._readLastVisit() : null;
 				const score = (card) => {
 					const text = card.textContent || '';
@@ -16041,9 +16479,9 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				).replace('{group}', () => group.name || groupId), '#7c3aed', { duration: 6 });
 				const allowed = this._getGroupChannelIdSet(groupId, groups);
 				const titles = [];
-				document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer').forEach(card => {
+				this._feedCards().forEach(card => {
 					const id = this._extractChannelIdFromCard(card);
-					if (!id || !allowed.has(id)) return;
+					if (!id || !this._groupSetHas(allowed, id)) return;
 					const t = (card.querySelector('#video-title, [id="video-title"], a.ytLockupMetadataViewModelTitle')?.textContent || '').trim();
 					if (t) titles.push(t);
 				});
@@ -16151,6 +16589,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 							channelIds: [],
 							parentId: safeParentId,
 							sortMode: this._getActiveSortMode(),
+							idFormat: CHANNEL_ID_FORMAT,
 							updatedAt: Date.now()
 						}
 					};
@@ -16173,7 +16612,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				});
 			},
 			_renderToolbar() {
-				const target = document.querySelector('ytd-rich-grid-renderer, ytd-section-list-renderer');
+				const target = this._feedRoot()?.querySelector('ytd-rich-grid-renderer, ytd-section-list-renderer');
 				if (!target || !target.parentElement) return;
 				const hadDigestPanel = Boolean(this._digestPanel);
 				const hadHealthPanel = Boolean(this._healthPanel);
@@ -16471,6 +16910,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				this._unsubscribeRunning = false;
 				this._unsubscribeSessionToken = null;
 				this._ensureStyles();
+				this._migrateSavedChannelIds();
 				this._navRule = () => {
 					if (window.location.pathname !== '/feed/subscriptions') {
 						this._lifecycleToken += 1;
@@ -16478,6 +16918,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						return;
 					}
 					this._lifecycleToken += 1;
+					this._migrateSavedChannelIds();
 					if (this._renderTimer) clearTimeout(this._renderTimer);
 					if (this._stampTimer) clearTimeout(this._stampTimer);
 					this._renderTimer = setTimeout(() => {
@@ -16817,6 +17258,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			_sanitizeOpmlChannelId(value) {
 				const raw = String(value || '').trim();
 				if (!raw || raw.length > 128) return '';
+				if (raw.startsWith('@')) return normalizeChannelHandle(raw);
 				return /^[A-Za-z0-9_@./:-]+$/.test(raw) ? raw : '';
 			},
 			_extractOpmlChannelId(attrs = {}) {
@@ -16896,7 +17338,9 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					const safeId = this._xmlEscape(channelId);
 					const label = safeId;
 					const pad = '  '.repeat(depth);
-					lines.push(`${pad}<outline type="rss" text="${label}" title="${label}" astra:channelId="${safeId}" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=${safeId}" htmlUrl="https://www.youtube.com/channel/${safeId}" />`);
+					const urlId = this._xmlEscape(this._channelUrlPath(channelId));
+					const pageUrl = channelId.startsWith('@') ? `https://www.youtube.com/${urlId}` : `https://www.youtube.com/channel/${urlId}`;
+					lines.push(`${pad}<outline type="rss" text="${label}" title="${label}" astra:channelId="${safeId}" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=${urlId}" htmlUrl="${pageUrl}" />`);
 				};
 				const renderGroup = (id, depth) => {
 					const group = groups[id];
@@ -16905,7 +17349,8 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					const name = this._xmlEscape(group.name || id);
 					const color = this._xmlEscape(group.color || '#7c3aed');
 					const sortMode = this._xmlEscape(this._normalizeSubscriptionSortMode(group.sortMode));
-					lines.push(`${pad}<outline text="${name}" title="${name}" astra:type="group" astra:id="${this._xmlEscape(id)}" astra:color="${color}" astra:sortMode="${sortMode}">`);
+					const prefixes = group.handlePrefixes === true ? ' astra:handlePrefixes="1"' : '';
+					lines.push(`${pad}<outline text="${name}" title="${name}" astra:type="group" astra:id="${this._xmlEscape(id)}" astra:color="${color}" astra:sortMode="${sortMode}" astra:idFormat="${CHANNEL_ID_FORMAT}"${prefixes}>`);
 					const seen = new Set();
 					for (const channelId of Array.isArray(group.channelIds) ? group.channelIds : []) {
 						const safeChannelId = this._sanitizeOpmlChannelId(channelId);
@@ -16926,6 +17371,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				const now = Date.now();
 				const groups = {};
 				const usedIds = new Set();
+				const savedFormat1 = new Set();
 				let duplicateChannels = 0;
 				let importedChannels = 0;
 				const makeUniqueGroupId = (base) => {
@@ -16946,6 +17392,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						channelIds: [],
 						parentId: '',
 						sortMode: 'default',
+						idFormat: CHANNEL_ID_FORMAT,
 						updatedAt: now
 					};
 					return 'imported_opml';
@@ -16980,12 +17427,17 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						channelIds: [],
 						parentId: parentId && groups[parentId] && !groups[parentId].parentId ? parentId : '',
 						sortMode: this._normalizeSubscriptionSortMode(attrs['astra:sortMode']),
+						idFormat: CHANNEL_ID_FORMAT,
 						updatedAt: now
 					};
+					if (attrs['astra:type'] === 'group' && (!(Number(attrs['astra:idFormat']) >= CHANNEL_ID_FORMAT) || attrs['astra:handlePrefixes'] === '1')) savedFormat1.add(groupId);
 					if (channelId) addChannel(groupId, channelId);
 					for (const child of node.children || []) visit(child, groupId);
 				};
 				for (const outline of outlines) visit(outline, '');
+				for (const groupId of savedFormat1) {
+					if (groups[groupId]?.channelIds.some(channelId => /^@[A-Za-z0-9._-]+$/.test(channelId))) groups[groupId].handlePrefixes = true;
+				}
 				return { groups, duplicateChannels, importedChannels };
 			},
 			_parseGroupsOpml(opmlText) {
@@ -17021,6 +17473,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						channelIds,
 						updatedAt: Date.now()
 					};
+					if (existing.handlePrefixes === true || group.handlePrefixes === true) merged[id].handlePrefixes = true;
 				}
 				return merged;
 			},
@@ -17120,11 +17573,16 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 	}
 	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
 	features.subscriptionGroups = Object.freeze({
-		createSubscriptionGroupsFeature
+		createSubscriptionGroupsFeature,
+		migrateGroupChannelIds,
+		normalizeChannelHandle
 	});
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
-			createSubscriptionGroupsFeature
+			createSubscriptionGroupsFeature,
+			migrateGroupChannelIds,
+			normalizeChannelHandle,
+			legacyHandlePrefix
 		};
 	}
 })();
@@ -17166,7 +17624,7 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				return `${year}-${month}-${day}`;
 			},
 			_formatMinutes(value) {
-				return new Intl.NumberFormat().format(Math.max(0, Math.floor(value)));
+				return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Math.floor(value)));
 			},
 			_isShortsRoute() {
 				return /^\/shorts(?:\/|$)/.test(String(globalThis.location?.pathname || ''));
@@ -17526,6 +17984,9 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 'use strict';
 (() => {
 	'use strict';
+	function buildSettingsPanelSheets(Z) {
+		return [`.ytkit-nav-btn{cursor:grab;user-select:none}.ytkit-nav-btn:active{cursor:grabbing}.ytkit-nav-btn.ytkit-dragging{opacity:0.3;transform:scale(0.95)}.ytkit-drag-above{box-shadow:0 -2px 0 0 var(--ytkit-accent) inset}.ytkit-drag-below{box-shadow:0 2px 0 0 var(--ytkit-accent) inset}.ytkit-feature-card.ytkit-has-preview{position:relative}.ytkit-feature-card.ytkit-has-preview::after{content:attr(data-preview);position:absolute;bottom:calc(100% + 8px);left:16px;right:16px;padding:8px 12px;background:#1a1a2e;color:var(--ytkit-text-secondary);font-size:11px;line-height:1.45;border-radius:8px;border:1px solid var(--ytkit-border);box-shadow:var(--ytkit-shadow-md);opacity:0;pointer-events:none;transition:opacity 0.2s ease 0.5s,transform 0.2s ease 0.5s;transform:translateY(4px);z-index:10;white-space:normal}.ytkit-feature-card.ytkit-has-preview:hover::after,.ytkit-feature-card.ytkit-has-preview:focus-within::after{opacity:1;transform:translateY(0)}@media (max-width:900px){#ytkit-settings-panel{width:98%;height:92vh;max-height:none;border-radius:12px}.ytkit-sidebar{width:190px;padding:6px 4px}.ytkit-nav-label{font-size:12px}.ytkit-nav-icon{width:26px;height:26px}.ytkit-nav-icon svg{width:13px;height:13px}.ytkit-content{padding:14px 16px}.ytkit-pane-title h2{font-size:16px}}@media (max-width:700px){.ytkit-body{flex-direction:column}.ytkit-sidebar{width:100%;flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:none;border-bottom:1px solid var(--ytkit-border);padding:8px;gap:4px;flex-shrink:0;max-height:none;height:auto}.ytkit-search-container{display:none}.ytkit-sidebar-divider{display:none}.ytkit-nav-group-label{display:none}.ytkit-nav-btn{flex-direction:column;gap:3px;padding:4px 8px;min-width:fit-content;white-space:nowrap;margin:0;border-radius:8px}.ytkit-nav-icon{width:24px;height:24px}.ytkit-nav-label{font-size:10px}.ytkit-nav-count{font-size:9px;padding:1px 4px}.ytkit-nav-arrow{display:none!important}.ytkit-content{padding:10px;flex:1;overflow-y:auto}.ytkit-pane-header{flex-wrap:wrap;gap:6px}.ytkit-toggle-all span{font-size:10px}.ytkit-feature-card{padding:4px 10px}.ytkit-feature-name{font-size:12px}.ytkit-feature-desc{font-size:10px}.ytkit-header{padding:4px 12px}.ytkit-title{font-size:18px}.ytkit-footer{padding:4px 12px;flex-wrap:wrap;gap:6px}.ytkit-footer-left{gap:6px}.ytkit-btn{padding:5px 10px;font-size:11px}.ytkit-feature-card.ytkit-has-preview::after{bottom:auto;top:calc(100% + 4px);left:8px;right:8px}}@media (max-width:480px){#ytkit-settings-panel{width:100%;height:100vh;border-radius:0;max-height:100vh}.ytkit-sidebar{padding:4px 0;gap:2px}.ytkit-nav-btn{padding:3px 6px}.ytkit-content{padding:10px}.ytkit-pane-title h2{font-size:14px}.ytkit-sub-card{margin-left:10px}.ytkit-feature-card.ytkit-has-preview::after{display:none}}`, `body.ytkit-panel-open{overflow:hidden!important}#ytkit-settings-panel,#ytkit-settings-panel *{box-sizing:border-box}#ytkit-settings-panel .ytkit-global-toast,#ytkit-settings-panel .ytkit-global-toast :not(button){box-sizing:content-box}#ytkit-settings-panel .ytkit-global-toast{font-size:10px;line-height:normal;color-scheme:normal}#ytkit-settings-panel ::-webkit-scrollbar{width:6px;height:6px}#ytkit-settings-panel ::-webkit-scrollbar-track{background:transparent}#ytkit-settings-panel ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12);border-radius:4px}#ytkit-settings-panel ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.24)}#ytkit-settings-panel{position:fixed;inset:auto;margin:0;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.96);z-index:${Z.SETTINGS_PANEL};display:flex;flex-direction:column;width:min(96vw,1260px);height:min(90vh,920px);max-height:920px;background:radial-gradient(ellipse at top left,rgba(255,107,74,0.05),transparent 40%),var(--ytkit-bg-base);border:1px solid var(--ytkit-border);border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,0.5);color-scheme:dark;font-family:var(--ytkit-font);color:var(--ytkit-text-primary);max-width:none;padding:0;opacity:0;pointer-events:none;transition:opacity 260ms var(--ytkit-ease-out),transform 260ms var(--ytkit-ease-out);overflow:hidden}#ytkit-settings-panel:modal{inset:auto!important;top:50%!important;right:auto!important;bottom:auto!important;left:50%!important;margin:0!important}#ytkit-settings-panel::backdrop{background:transparent}#ytkit-overlay{position:fixed;inset:0;z-index:${Z.SETTINGS_OVERLAY};background:radial-gradient(circle at 14% 10%,rgba(255,107,74,0.16),transparent 24%),radial-gradient(circle at 82% 12%,rgba(87,146,255,0.12),transparent 22%),linear-gradient(180deg,rgba(6,9,14,0.78),rgba(3,6,10,0.92));opacity:0;pointer-events:none;transition:opacity 220ms var(--ytkit-ease-out);overflow:hidden;isolation:isolate}#ytkit-overlay::before,#ytkit-overlay::after{content:'';position:absolute;inset:0;pointer-events:none}#ytkit-overlay::before{background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent 18%,transparent 74%,rgba(255,255,255,0.018)),repeating-linear-gradient(135deg,rgba(255,255,255,0.02) 0 1px,transparent 1px 18px);opacity:0.42}#ytkit-overlay::after{background:radial-gradient(circle at center,transparent 42%,rgba(2,4,8,0.22) 100%),linear-gradient(180deg,rgba(255,255,255,0.012),rgba(255,255,255,0));opacity:0.9}body.ytkit-panel-open #ytkit-overlay{opacity:1;pointer-events:auto}body.ytkit-panel-open #ytkit-settings-panel{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}.ytkit-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--ytkit-border);flex-shrink:0}.ytkit-brand{display:flex;align-items:center;gap:12px;min-width:0}.ytkit-brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,rgba(255,107,74,0.2),rgba(255,107,74,0.04));border:1px solid rgba(255,107,74,0.24);color:#fff;flex-shrink:0}.ytkit-brand-mark img,.ytkit-brand-mark svg{width:22px;height:22px}.ytkit-brand-image{display:block;width:24px;height:24px}.ytkit-brand-copy{min-width:0}.ytkit-eyebrow{display:inline-flex;margin-bottom:6px;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#ffb19a}.ytkit-title{margin:0;font-size:clamp(22px,2.05vw,30px);font-weight:800;letter-spacing:0}.ytkit-title-kit{color:#ff8f70}.ytkit-brand-intro{margin:6px 0 0;max-width:560px;font-size:12px;line-height:1.45;color:var(--ytkit-text-muted)}.ytkit-badge{padding:5px 10px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:var(--ytkit-text-secondary);font-size:10px;font-weight:700;letter-spacing:0.08em;box-shadow:none}.ytkit-close{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);cursor:pointer;transition:background-color 200ms var(--ytkit-ease-out),border-color 200ms var(--ytkit-ease-out),transform 200ms var(--ytkit-ease-out),color 200ms var(--ytkit-ease-out);flex-shrink:0}.ytkit-close:focus-visible{outline:none;box-shadow:var(--ytkit-focus-ring);border-color:rgba(255,107,74,0.42)}.ytkit-close svg{width:18px;height:18px;color:var(--ytkit-text-secondary)}.ytkit-close:hover{background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.3);transform:translateY(-1px)}.ytkit-body{display:flex;flex:1;overflow:hidden;min-height:0}.ytkit-sidebar{display:flex;flex-direction:column;width:286px;padding:16px 14px;gap:10px;background:linear-gradient(180deg,rgba(255,255,255,0.04),transparent 20%),rgba(9,13,18,0.88);border-right:1px solid rgba(255,255,255,0.08);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.12) transparent;scrollbar-gutter:stable;flex-shrink:0}.ytkit-sidebar-footnote strong{color:var(--ytkit-text-secondary)}.ytkit-search-container{position:relative;margin:0}.ytkit-search-input{padding:12px 84px 12px 40px;border-radius:12px;background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.08)}.ytkit-search-input::placeholder{color:var(--ytkit-text-muted)}.ytkit-search-icon{left:14px;width:15px;height:15px}.ytkit-search-meta{position:absolute;right:12px;top:50%;transform:translateY(-50%);padding:4px 8px;border-radius:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.06);color:var(--ytkit-text-secondary);font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}.ytkit-nav-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;width:100%;padding:6px 8px;background:transparent;text-align:left;border:1px solid transparent;border-radius:8px;cursor:pointer;transition:background-color 180ms var(--ytkit-ease-out),border-color 180ms var(--ytkit-ease-out),color 180ms var(--ytkit-ease-out)}.ytkit-nav-btn:focus-visible{outline:none;box-shadow:var(--ytkit-focus-ring);border-color:rgba(255,107,74,0.38)}.ytkit-nav-arrow{transition:opacity 180ms var(--ytkit-ease-out),transform 180ms var(--ytkit-ease-out)}.ytkit-nav-btn:hover .ytkit-nav-arrow{transform:translateX(2px)}.ytkit-nav-btn:hover{border-color:rgba(255,255,255,0.08)}.ytkit-nav-btn.active{background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));border-color:rgba(255,255,255,0.1)}.ytkit-nav-icon{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--cat-color,var(--ytkit-accent)) 10%,transparent);flex-shrink:0}.ytkit-nav-icon svg{width:16px;height:16px}.ytkit-nav-copy{display:flex;flex-direction:column;gap:2px;min-width:0}.ytkit-nav-label{font-size:12px;font-weight:700;color:var(--ytkit-text-primary)}.ytkit-nav-meta{display:block;font-size:10px;line-height:1.35;color:var(--ytkit-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ytkit-nav-count{padding:5px 8px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);font-size:10px;font-weight:700;font-variant-numeric:tabular-nums}.ytkit-nav-arrow{opacity:0.45}.ytkit-nav-btn.active .ytkit-nav-arrow,.ytkit-nav-btn:hover .ytkit-nav-arrow{opacity:1}.ytkit-content{flex:1;min-width:0;padding:14px 16px 16px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.12) transparent}.ytkit-pane{display:none;animation:ytkit-fade-in 220ms ease}.ytkit-pane.active,.ytkit-pane.ytkit-search-active{display:block}.ytkit-pane.ytkit-search-active .ytkit-pane-header{display:none}@keyframes ytkit-fade-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.ytkit-pane-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.08)}.ytkit-pane-title{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}.ytkit-pane-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#ffb19a}.ytkit-pane-title h2{font-size:clamp(16px,1.5vw,20px);font-weight:700;letter-spacing:0}.ytkit-pane-description{max-width:780px;margin:0;font-size:12px;line-height:1.5;color:var(--ytkit-text-muted)}.ytkit-pane-meta{display:flex;flex-wrap:wrap;gap:6px}.ytkit-pane-chip{display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:var(--ytkit-text-secondary);font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase}.ytkit-pane-actions{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}.ytkit-sidebar-divider{height:1px;background:rgba(255,255,255,0.08);margin:2px 0}.ytkit-toggle-all span{font-weight:700}.ytkit-reset-group-btn{padding:8px 12px;margin-right:0;border-radius:12px;background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.08);font-size:11px;font-weight:700}.ytkit-mediadl-banner{margin:0 0 12px;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.032),rgba(255,255,255,0.014)),rgba(10,13,18,0.92);box-shadow:inset 0 1px 0 rgba(255,255,255,0.03)}.ytkit-mediadl-banner[data-state="ready"]{border-color:rgba(34,197,94,0.18);background:radial-gradient(circle at top right,rgba(34,197,94,0.08),transparent 36%),linear-gradient(180deg,rgba(255,255,255,0.034),rgba(255,255,255,0.012)),rgba(9,15,12,0.94)}.ytkit-mediadl-banner[data-state="checking"]{border-color:rgba(59,130,246,0.18);background:radial-gradient(circle at top right,rgba(59,130,246,0.08),transparent 36%),linear-gradient(180deg,rgba(255,255,255,0.034),rgba(255,255,255,0.012)),rgba(9,13,19,0.94)}.ytkit-mediadl-banner[data-state="missing"]{border-color:rgba(245,158,11,0.18);background:radial-gradient(circle at top right,rgba(245,158,11,0.08),transparent 36%),linear-gradient(180deg,rgba(255,255,255,0.034),rgba(255,255,255,0.012)),rgba(16,13,9,0.94)}.ytkit-mediadl-banner__top{display:flex;align-items:center;justify-content:space-between;gap:12px}.ytkit-mediadl-banner__main{display:flex;align-items:center;gap:11px;flex:1;min-width:0}.ytkit-mediadl-banner__dot{width:10px;height:10px;border-radius:10px;flex-shrink:0;background:#6b7280;box-shadow:0 0 0 4px rgba(107,114,128,0.14);transition:background-color 180ms var(--ytkit-ease-out),box-shadow 180ms var(--ytkit-ease-out)}.ytkit-mediadl-banner[data-state="ready"] .ytkit-mediadl-banner__dot{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,0.14)}.ytkit-mediadl-banner[data-state="checking"] .ytkit-mediadl-banner__dot{background:#60a5fa;box-shadow:0 0 0 4px rgba(96,165,250,0.14)}.ytkit-mediadl-banner[data-state="missing"] .ytkit-mediadl-banner__dot{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,0.14)}.ytkit-mediadl-banner__copy{display:grid;gap:3px;min-width:0}.ytkit-mediadl-banner__title{color:var(--ytkit-text-primary);font-size:13px;font-weight:700;letter-spacing:0}.ytkit-mediadl-banner__status{color:rgba(255,255,255,0.62);font-size:11px;line-height:1.45}.ytkit-mediadl-banner__actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;flex-shrink:0}.ytkit-mediadl-banner__btn{appearance:none;-webkit-appearance:none;min-height:32px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);color:var(--ytkit-text-secondary);font-family:var(--ytkit-font);font-size:11px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:border-color 180ms var(--ytkit-ease-out),background-color 180ms var(--ytkit-ease-out),color 180ms var(--ytkit-ease-out),transform 180ms var(--ytkit-ease-out)}.ytkit-mediadl-banner__btn:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:var(--ytkit-text-primary)}.ytkit-mediadl-banner__btn--accent{border-color:rgba(34,197,94,0.24);background:rgba(34,197,94,0.16);color:rgba(241,255,245,0.96)}.ytkit-mediadl-banner__btn--accent:hover{background:rgba(34,197,94,0.22);border-color:rgba(34,197,94,0.34)}.ytkit-mediadl-banner__btn.is-success{border-color:rgba(34,197,94,0.28);background:rgba(34,197,94,0.2);color:#f4fff7}.ytkit-mediadl-banner__btn:disabled{opacity:0.62;cursor:wait}@media (max-width:720px){.ytkit-mediadl-banner__top{align-items:flex-start;flex-direction:column}.ytkit-mediadl-banner__actions{width:100%;justify-content:flex-start}}.ytkit-features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:3px}.ytkit-feature-card{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:6px;background:transparent;border:1px solid transparent;transition:background-color 160ms var(--ytkit-ease-out),border-color 160ms var(--ytkit-ease-out);position:relative}.ytkit-feature-card:hover{background:var(--ytkit-bg-hover);border-color:var(--ytkit-border)}.ytkit-feature-card.ytkit-card-enabled{background:color-mix(in srgb,var(--cat-color,var(--ytkit-accent)) 6%,transparent)}.ytkit-feature-card--textarea,.ytkit-feature-card--select,.ytkit-feature-card--info,.ytkit-feature-card--color,.ytkit-feature-card--range{grid-column:1 / -1;flex-wrap:wrap;padding:8px 10px;background:var(--ytkit-bg-surface);border:1px solid var(--ytkit-border-subtle);border-radius:8px}.ytkit-feature-main{display:flex;align-items:center;gap:7px;min-width:0;flex:1}.ytkit-feature-glyph{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:color-mix(in srgb,var(--feature-color,var(--ytkit-accent)) 12%,transparent);color:color-mix(in srgb,var(--feature-color,var(--ytkit-accent)) 80%,#fff);flex-shrink:0}.ytkit-feature-glyph svg{width:12px;height:12px}.ytkit-feature-info{min-width:0;flex:1}.ytkit-feature-meta{display:none}.ytkit-feature-badge{display:none}.ytkit-feature-badge-muted{color:var(--ytkit-text-muted)}.ytkit-feature-card--degraded .ytkit-feature-meta{display:flex;align-items:center;gap:5px;margin-bottom:4px}.ytkit-feature-card--degraded .ytkit-feature-badge[data-tone="warning"]{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid rgba(245,158,11,0.38);border-radius:6px;background:rgba(245,158,11,0.12);color:#fbbf24;font-size:9px;font-weight:700;line-height:1.2}html:not([dark]) .ytkit-feature-card--degraded .ytkit-feature-badge[data-tone="warning"]{color:#78350f}@media (forced-colors:active){.ytkit-feature-card--degraded .ytkit-feature-badge[data-tone="warning"]{border-color:Highlight;color:CanvasText;forced-color-adjust:auto}}.ytkit-feature-name{margin:0;font-size:12px;font-weight:550;letter-spacing:0;line-height:1.3;color:var(--ytkit-text-primary)}.ytkit-feature-desc{display:none}.ytkit-sub-features{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px;margin-left:14px;padding:4px 0 4px 10px;border-left:2px solid color-mix(in srgb,var(--cat-color,var(--ytkit-accent)) 20%,transparent);grid-column:1 / -1}.ytkit-sub-card{background:transparent;border:none;padding:3px 6px;border-radius:4px}.ytkit-sub-card:hover{background:rgba(255,255,255,0.03)}.ytkit-sub-card .ytkit-feature-glyph{width:18px;height:18px;border-radius:4px}.ytkit-sub-card .ytkit-feature-glyph svg{width:10px;height:10px}.ytkit-sub-card .ytkit-feature-name{font-size:11px;font-weight:500;color:var(--ytkit-text-secondary)}.ytkit-textarea-card,.ytkit-info-card{grid-column:1 / -1}.ytkit-feature-custom{width:100%;min-width:0}.ytkit-selector-health{display:grid;gap:9px;width:100%;margin-top:2px}.ytkit-selector-health__metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px}.ytkit-selector-health__metric{display:grid;gap:2px;padding:8px 9px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.07)}.ytkit-selector-health__metric strong{font-size:15px;line-height:1.1;color:var(--ytkit-text-primary)}.ytkit-selector-health__metric span{font-size:10px;line-height:1.25;color:var(--ytkit-text-muted)}.ytkit-selector-health__metric[data-state="good"] strong{color:#86efac}.ytkit-selector-health__metric[data-state="warn"] strong{color:#facc15}.ytkit-selector-health__metric[data-state="bad"] strong{color:#fca5a5}.ytkit-selector-health__rows{display:grid;gap:5px}.ytkit-selector-health__row{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:8px;align-items:center;padding:7px 9px;border-radius:6px;background:rgba(255,255,255,0.026);border:1px solid rgba(255,255,255,0.06)}.ytkit-selector-health__row strong{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ytkit-text-primary);font-size:11px}.ytkit-selector-health__row span,.ytkit-selector-health__empty{margin:0;color:var(--ytkit-text-secondary);font-size:11px;line-height:1.35}.ytkit-selector-health__row[data-state="warn"]{border-color:rgba(250,204,21,0.18)}.ytkit-selector-health__row[data-state="bad"]{border-color:rgba(248,113,113,0.22)}.ytkit-selector-health__actions{display:flex;flex-wrap:wrap;gap:6px}.ytkit-selector-health__btn{min-height:32px;padding:0 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.045);color:var(--ytkit-text-primary);font-size:11px;font-weight:650;cursor:pointer}.ytkit-selector-health__btn:hover{border-color:rgba(255,255,255,0.18);background:rgba(255,255,255,0.075)}.ytkit-selector-health__btn--primary{border-color:rgba(34,197,94,0.24);background:rgba(34,197,94,0.14)}.ytkit-selector-health__btn:focus-visible{outline:none;box-shadow:var(--ytkit-focus-ring)}.ytkit-textarea-card{grid-template-columns:1fr}.ytkit-input,.ytkit-select{width:100%;background:rgba(7,10,15,0.76);border:1px solid rgba(255,255,255,0.08);border-radius:6px;color:var(--ytkit-text-primary);font-family:var(--ytkit-font)}.ytkit-input{min-height:64px;padding:6px 10px;font-size:11px;line-height:1.4;resize:vertical}.ytkit-select{min-width:140px;padding:5px 8px;font-size:11px}.ytkit-switch{position:relative;width:36px;height:20px;flex-shrink:0}.ytkit-switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}.ytkit-switch-track{position:absolute;inset:0;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);border-radius:6px;transition:background-color 180ms ease,border-color 180ms ease,box-shadow 180ms ease}.ytkit-switch.active .ytkit-switch-track{background:var(--switch-color,var(--ytkit-accent));border-color:transparent;box-shadow:0 0 14px color-mix(in srgb,var(--switch-color,var(--ytkit-accent)) 45%,transparent)}.ytkit-switch-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.24);transition:transform 180ms ease,opacity 180ms ease,box-shadow 180ms ease;display:flex;align-items:center;justify-content:center}.ytkit-switch.active .ytkit-switch-thumb{transform:translateX(16px)}.ytkit-switch-icon{display:flex;opacity:0;transform:scale(0.5);transition:opacity 180ms ease,transform 180ms ease}.ytkit-switch-icon svg{width:8px;height:8px;color:var(--switch-color,var(--ytkit-accent))}.ytkit-switch.active .ytkit-switch-icon{opacity:1;transform:scale(1)}.ytkit-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px 16px;background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.08);flex-shrink:0}.ytkit-footer-left,.ytkit-footer-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc,.ytkit-search-clear,.ytkit-toggle-all){color:var(--ytkit-v3-muted,#5f6b79)!important}.ytkit-panel-status{flex:1 1 220px;min-width:160px;text-align:center;color:var(--ytkit-text-muted);font-size:11px;line-height:1.35}.ytkit-panel-status[data-tone="success"]{color:#86efac}.ytkit-panel-status[data-tone="warn"]{color:#facc15}.ytkit-panel-status[data-tone="error"]{color:#fca5a5}.ytkit-github{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);color:var(--ytkit-text-secondary);text-decoration:none;background:rgba(255,255,255,0.04);transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease}.ytkit-github:hover{color:var(--ytkit-text-primary);background:rgba(255,255,255,0.08)}.ytkit-github svg{width:18px;height:18px}.ytkit-version,.ytkit-shortcut{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid rgba(255,255,255,0.06);border-radius:10px;background:rgba(255,255,255,0.04);color:var(--ytkit-text-secondary);font-size:10px}.ytkit-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.05);color:var(--ytkit-text-primary);cursor:pointer;font-family:var(--ytkit-font);font-weight:800;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 180ms ease,box-shadow 180ms ease}.ytkit-btn svg{width:14px;height:14px}.ytkit-btn-primary{background:linear-gradient(135deg,#ff8668,#ff5f4a);box-shadow:0 16px 30px rgba(255,95,74,0.24)}.ytkit-btn-primary:hover{box-shadow:0 22px 34px rgba(255,95,74,0.3)}#ytkit-settings-panel button:focus-visible,#ytkit-settings-panel input:focus-visible,#ytkit-settings-panel select:focus-visible,#ytkit-settings-panel textarea:focus-visible,#ytkit-settings-panel a:focus-visible{outline:none;box-shadow:var(--ytkit-focus-ring);border-color:rgba(255,107,74,0.7)!important}@media (max-width:1120px){.ytkit-sidebar{width:228px}}@media (max-width:860px){#ytkit-settings-panel{width:100vw;height:100vh;border-radius:12px;max-height:100vh}.ytkit-body{flex-direction:column}.ytkit-sidebar{width:100%;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding:14px;gap:10px;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08)}.ytkit-search-container,.ytkit-sidebar-divider{display:block}.ytkit-features-grid{grid-template-columns:1fr}.ytkit-nav-btn{width:100%;min-width:0;padding:10px;gap:10px;border-radius:12px;white-space:normal}.ytkit-nav-arrow{display:block!important}.ytkit-pane-header{flex-direction:column;flex-wrap:nowrap}.ytkit-pane-actions{width:100%;justify-content:flex-start}}@media (max-width:620px){.ytkit-header,.ytkit-content,.ytkit-footer{padding-left:16px;padding-right:16px}.ytkit-header{flex-direction:column}.ytkit-sidebar{padding:12px 10px}.ytkit-sidebar-card,.ytkit-nav-btn{width:100%}.ytkit-sidebar-stats{grid-template-columns:1fr}.ytkit-nav-meta{display:none}.ytkit-toggle-all span,.ytkit-btn{font-size:12px}.ytkit-btn{padding:0 12px}.ytkit-feature-card{grid-template-columns:1fr}.ytkit-sub-features{margin-left:12px;padding-left:14px}}@media (prefers-reduced-motion:reduce){#ytkit-overlay,#ytkit-settings-panel,.ytkit-nav-btn,.ytkit-feature-card,.ytkit-trigger-btn,.ytkit-btn,.ytkit-close,.ytkit-feature-card::after{transition:none!important;animation:none!important}}`];
+	}
 	const PANEL_CATEGORY_FOR_GROUP = Object.freeze({
 		Interface: 'Home / Subscriptions',
 		Research: 'Watch Page',
@@ -18054,7 +18515,7 @@ function updatePanelInsightState() {
 		return note;
 	}
 function buildSettingsPanel() {
-		ensurePanelStyles?.();
+		ensurePanelStyles?.(buildSettingsPanelSheets);
 		globalThis.YTKitCore?.ensureSettingsVisualSystem?.();
 		if (!shouldBuildPrimaryUI()) return;
 		if (document.getElementById('ytkit-settings-panel')) return;
@@ -18687,8 +19148,8 @@ function buildSettingsPanel() {
 				moreBtn.type = 'button';
 				moreBtn.className = 'ytkit-vh-clear-btn ytkit-vh-more-btn';
 				const label = () => t('videoHiderShowMoreTpl', 'Show More ({shown} of {total} shown)')
-					.replace('{shown}', () => shown.toLocaleString())
-					.replace('{total}', () => newestFirst.length.toLocaleString());
+					.replace('{shown}', () => shown.toLocaleString(globalThis.YTKitCore?.formatLocale?.()))
+					.replace('{total}', () => newestFirst.length.toLocaleString(globalThis.YTKitCore?.formatLocale?.()));
 				moreBtn.textContent = label();
 				moreBtn.onclick = () => {
 					const next = Math.min(newestFirst.length, shown + VIDEO_LIST_PAGE_SIZE);
@@ -20825,6 +21286,23 @@ function buildSettingsPanel() {
 		footerRight.appendChild(footerActions);
 		footer.appendChild(footerStatus);
 		footer.appendChild(footerRight);
+		const narrowPanelQuery = typeof globalThis.matchMedia === 'function'
+			? globalThis.matchMedia('(max-width: 900px)')
+			: null;
+		let panelWasConnected = false;
+		const placeSidebarTools = () => {
+			if (panel.isConnected) panelWasConnected = true;
+			else if (panelWasConnected) {
+				narrowPanelQuery?.removeEventListener?.('change', placeSidebarTools);
+				return;
+			}
+			const narrow = !!narrowPanelQuery?.matches;
+			if (narrow && footerLeft.parentElement !== footer) footer.insertBefore(footerLeft, footerRight);
+			else if (!narrow && footerLeft.parentElement !== sidebar) sidebar.appendChild(footerLeft);
+			footer.classList.toggle('ytkit-footer--tools', narrow);
+		};
+		placeSidebarTools();
+		narrowPanelQuery?.addEventListener?.('change', placeSidebarTools);
 		panel.appendChild(header);
 		const releaseNote = buildReleaseNote();
 		if (releaseNote) panel.appendChild(releaseNote);
@@ -20961,7 +21439,7 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 		}
 		const feedStatus = f.id === 'featureDisableFeed' ? getFeatureDisableFeedStatus() : null;
 		if (feedStatus?.state === 'stale') {
-			const formatDate = (ms) => new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+			const formatDate = (ms) => new Date(ms).toLocaleDateString(globalThis.YTKitCore?.formatLocale?.(), { month: 'short', day: 'numeric' });
 			const stale = document.createElement('p');
 			stale.className = 'ytkit-feature-broken-note ytkit-feature-feed-stale';
 			stale.textContent = t(
@@ -21905,6 +22383,7 @@ function attachUIEventListeners() {
 	}
 	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
 	features.settingsPanel = Object.freeze({
+		buildSettingsPanelSheets,
 		createSettingsPanelRuntime,
 		resolveSettingsPresentationCategory,
 		groupFeaturesBySettingsPresentation,
@@ -21912,6 +22391,7 @@ function attachUIEventListeners() {
 	});
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
+			buildSettingsPanelSheets,
 			createSettingsPanelRuntime,
 			resolveSettingsPresentationCategory,
 			groupFeaturesBySettingsPresentation,
@@ -22765,7 +23245,7 @@ __astraDeckRegistry["features/search-while-watching/index.js"] = function (globa
 				_setStatus(t('searchWatchEmpty', 'No supported results found.'), 'empty');
 				return;
 			}
-			const count = Number(results.length).toLocaleString();
+			const count = Number(results.length).toLocaleString(globalThis.YTKitCore?.formatLocale?.());
 			_setStatus(t('searchWatchResultsStatus', '{count} results for "{query}"')
 				.replace('{count}', count)
 				.replace('{query}', () => query), 'ready');
@@ -24630,7 +25110,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 			_formatCacheTimestamp(timestamp) {
 				const date = new Date(timestamp);
 				if (!Number.isFinite(date.getTime())) return 'unknown time';
-				return date.toLocaleString(undefined, {
+				return date.toLocaleString(globalThis.YTKitCore?.formatLocale?.(), {
 					month: 'short',
 					day: 'numeric',
 					hour: 'numeric',
@@ -24968,7 +25448,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 			_formatAntiAdblockDeadline(value) {
 				const date = new Date(value);
 				if (!Number.isFinite(date.getTime())) return '';
-				return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+				return date.toLocaleTimeString(globalThis.YTKitCore?.formatLocale?.(), { hour: 'numeric', minute: '2-digit' });
 			},
 			_scheduleAntiAdblockDeadline() {
 				clearTimeout(this._antiAdblockDeadlineTimer);

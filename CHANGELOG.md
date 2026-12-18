@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.113.0] (2026-12-18)
+
 ### Fixed
 - Astra's buttons and panels read properly on YouTube's light theme. The Settings and quick-control buttons, the Player Download Menu, Speed Presets, the playlist tools, Copy title, the install prompt, the sleep timer, transcript search and batch, AI Summary and its citations, the settings search and the release note link all had colors written only for a dark page, so several showed white on white or dropped under the contrast floor when you pointed at them. Each one has its own light colors now, hover and pressed states included.
 - Buttons inside Astra's panels keep the size and weight their feature gave them. A shared rule used to force every control to inherit its panel's font, which turned the mini player's play button and the blocked screen's main action into 10px text. Panels now pick only the typeface.
