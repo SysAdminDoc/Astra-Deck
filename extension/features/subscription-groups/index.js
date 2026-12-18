@@ -244,6 +244,15 @@
                     .ytkit-sub-dead-badge,.ytkit-sub-staged-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em;}
                     .ytkit-sub-dead-badge{background:#f59e0b;color:#1f1300;}
                     .ytkit-sub-staged-badge{background:#22c55e;color:#022c14;}
+                    /* A lockup's metadata row wraps, so a badge after the age
+                       dropped to a line of its own on about half the cards
+                       (measured signed in, 2026-12-18). With a badge in it the
+                       row stays on one line and the channel name gives up the
+                       room, ending in an ellipsis; the age never shrinks. */
+                    :is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row) > :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge){flex:none;align-self:center;white-space:nowrap;}
+                    :is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)){flex-wrap:nowrap;}
+                    :is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :first-child{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+                    :is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :not(:first-child){flex-shrink:0;}
                     .ytkit-sub-hidden-by-group,.ytkit-sub-hidden-by-type{display:none !important;}
                     .ytkit-sub-group-empty{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.28);color:#fde68a;font:12px/1.45 Roboto,Arial,sans-serif;}
                     .ytkit-sub-members-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24);}
@@ -868,6 +877,18 @@
                 });
             },
 
+            // Where a card's NEW, STALE and STAGED badges go. A lockup card
+            // (Subscriptions since 2026-09) has none of the older containers:
+            // its badges follow the upload age at the end of the last
+            // metadata row, and the stylesheet keeps that row on one line by
+            // shortening the channel name instead of wrapping.
+            _cardBadgeTarget(card) {
+                const older = card.querySelector('#metadata-line, ytd-video-meta-block, #meta');
+                if (older) return older;
+                const rows = card.querySelectorAll('.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row');
+                return rows.length ? rows[rows.length - 1] : null;
+            },
+
             _applyNewSinceMarkers() {
                 document.querySelectorAll('.ytkit-sub-new-badge').forEach(el => el.remove());
                 if (!appState?.settings?.subscriptionShowNewSinceLastVisit) return;
@@ -877,7 +898,7 @@
                     const channelId = this._extractChannelIdFromCard(card);
                     if (!channelId) return;
                     if (this._isCardNewSinceLastVisit(card, channelId, lastVisit)) {
-                        const target = card.querySelector('#metadata-line, ytd-video-meta-block, #meta');
+                        const target = this._cardBadgeTarget(card);
                         if (target) {
                             const badge = document.createElement('span');
                             badge.className = 'ytkit-sub-new-badge';
@@ -1509,7 +1530,7 @@
                 this._runCardBatch('dead-channel-markers', cards, card => {
                     const channelId = this._extractChannelIdFromCard(card);
                     if (!channelId) return;
-                    const target = card.querySelector('#metadata-line, ytd-video-meta-block, #meta');
+                    const target = this._cardBadgeTarget(card);
                     const candidate = byId.get(channelId);
                     if (candidate) {
                         card.classList.add('ytkit-sub-dead-card');
