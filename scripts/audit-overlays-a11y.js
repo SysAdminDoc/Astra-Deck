@@ -450,10 +450,10 @@ function audit(sources = readSources(), { quiet = false } = {}) {
         hasMinTarget(ytkit, '.ytkit-transcript-line'),
         'Transcript controls must declare focus-visible and at least 24px target size');
     add('Transcript search dialog is labelled and closes on Escape',
-        ytkit.includes("panel.setAttribute('aria-label', 'Search local transcript index')") &&
-        ytkit.includes("input.setAttribute('aria-label', 'Search transcript index')") &&
+        ytkit.includes("panel.setAttribute('aria-label', t('transcriptIndexSearchLocal', 'Search local transcript index'))") &&
+        ytkit.includes("input.setAttribute('aria-label', t('transcriptIndexInputAria', 'Search transcript index'))") &&
         ytkit.includes("if (event.key === 'Escape')") &&
-        ytkit.includes("closeBtn.setAttribute('aria-label', 'Close transcript search')"),
+        ytkit.includes("closeBtn.setAttribute('aria-label', t('transcriptIndexCloseAria', 'Close transcript search'))"),
         'Transcript search dialog must be labelled and close on Escape');
     add('Transcript search actions have focus-visible and target size',
         ytkit.includes('.ytkit-transcript-search-btn:focus-visible') &&
