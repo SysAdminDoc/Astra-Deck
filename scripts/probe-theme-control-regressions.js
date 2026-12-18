@@ -15,7 +15,10 @@ const { spawn } = require('node:child_process');
 const WebSocket = require('ws');
 
 const { extractCss } = require('./probe-light-surfaces.js');
-const { DevtoolsClient, findBrowser, sleep, waitFor } = require('./smoke-settings-overlay.js');
+const {
+    DevtoolsClient, findBrowser, PROFILE_RM_OPTIONS, SETTLE_ANIMATIONS_EXPRESSION, sleep, stopBrowser,
+    sweepStaleProfiles, waitFor
+} = require('./smoke-settings-overlay.js');
 
 const REPO_ROOT = path.join(__dirname, '..');
 
@@ -260,6 +263,7 @@ async function main(argv = process.argv.slice(2)) {
     const browserPath = findBrowser(options.browser);
     if (!browserPath) throw new Error('Chrome is unavailable');
     const fixturePath = buildFixture(options.outDir);
+    sweepStaleProfiles();
     const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-theme-control-probe-'));
     const browser = spawn(browserPath, [
         '--headless=new',
@@ -303,15 +307,20 @@ async function main(argv = process.argv.slice(2)) {
             await client.evaluate(theme === 'dark'
                 ? "document.documentElement.setAttribute('dark', ''); document.documentElement.style.colorScheme = 'dark'; true"
                 : "document.documentElement.removeAttribute('dark'); document.documentElement.style.colorScheme = 'light'; true");
-            await sleep(180);
+            await client.evaluate(SETTLE_ANIMATIONS_EXPRESSION);
             report[theme] = await client.evaluate(READ_STATE);
             await captureElement(client, '#ytkit-ql-menu', path.join(options.outDir, `quick-links-${theme}.png`));
             await captureElement(client, '#engagementCapture', path.join(options.outDir, `like-count-${theme}.png`));
         }
         socket.close();
     } finally {
-        browser.kill();
-        try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch (_) { /* reason: temporary Chrome profile cleanup is best effort */ }
+        const browserExited = await stopBrowser(browser);
+        try {
+            fs.rmSync(profileDir, PROFILE_RM_OPTIONS);
+        } catch (error) {
+            console.warn(`[probe-theme-control-regressions] could not remove ${profileDir}: ${error.code || error.message}`
+                + (browserExited ? '' : ' (the browser was still running)'));
+        }
     }
 
     const failures = [...stateFailures(report.dark), ...stateFailures(report.light)];

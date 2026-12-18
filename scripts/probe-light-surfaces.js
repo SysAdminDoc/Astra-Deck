@@ -22,7 +22,10 @@ const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
 const WebSocket = require('ws');
-const { DevtoolsClient, findBrowser, sleep, waitFor } = require('./smoke-settings-overlay.js');
+const {
+    DevtoolsClient, findBrowser, PROFILE_RM_OPTIONS, SETTLE_ANIMATIONS_EXPRESSION, sleep, stopBrowser,
+    sweepStaleProfiles, waitFor
+} = require('./smoke-settings-overlay.js');
 
 const REPO_ROOT = path.join(__dirname, '..');
 const AA_NORMAL = 4.5;
@@ -662,6 +665,7 @@ async function main() {
     const stageDir = path.join(REPO_ROOT, 'build', 'light-surface-probe');
     fs.rmSync(stageDir, { recursive: true, force: true });
     const pagePath = buildPage(stageDir);
+    sweepStaleProfiles();
     const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-light-probe-'));
 
     const browser = spawn(browserPath, [
@@ -726,19 +730,24 @@ async function main() {
             await client.evaluate(theme === 'dark'
                 ? `document.documentElement.setAttribute('dark', ''); true`
                 : `document.documentElement.removeAttribute('dark'); true`);
-            await sleep(250);
+            await client.evaluate(SETTLE_ANIMATIONS_EXPRESSION);
             report[theme] = await client.evaluate(READ_ROWS);
             await forceState(['hover']);
-            // Long enough for the transitions these rules declare to finish.
-            await sleep(400);
+            // The hover rules declare transitions too; read once they finish.
+            await client.evaluate(SETTLE_ANIMATIONS_EXPRESSION);
             report.hover[theme] = await client.evaluate(READ_ROWS);
             await forceState([]);
-            await sleep(400);
+            await client.evaluate(SETTLE_ANIMATIONS_EXPRESSION);
         }
         ws.close();
     } finally {
-        browser.kill();
-        try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch (_) { /* reason: profile cleanup is best effort */ }
+        const browserExited = await stopBrowser(browser);
+        try {
+            fs.rmSync(profileDir, PROFILE_RM_OPTIONS);
+        } catch (error) {
+            console.warn(`[probe-light-surfaces] could not remove ${profileDir}: ${error.code || error.message}`
+                + (browserExited ? '' : ' (the browser was still running)'));
+        }
     }
 
     const lines = [];

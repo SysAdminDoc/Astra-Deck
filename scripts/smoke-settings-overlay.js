@@ -1137,6 +1137,81 @@ function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// Stop a spawned browser and wait for it to exit. Chrome holds its profile's
+// files until the whole process tree is gone, so deleting the profile straight
+// after kill() failed quietly and every run left one in the temp folder. On a
+// machine short of memory a killed browser took more than 3 s to go away, and
+// even after the exit Windows can keep the fresh cache files locked for several
+// seconds, so delete a profile with PROFILE_RM_OPTIONS' longer retries.
+// Resolves true once the browser has exited, false if it outlived timeoutMs.
+async function stopBrowser(browser, timeoutMs = 15000) {
+    const browserExit = browser.exitCode !== null || browser.signalCode !== null
+        ? Promise.resolve()
+        : new Promise((resolve) => browser.once('exit', resolve));
+    if (process.platform === 'win32' && browser.pid) {
+        try {
+            execFileSync('taskkill', ['/PID', String(browser.pid), '/T', '/F'], { stdio: 'ignore' });
+        } catch (_) { /* reason: the browser may already have exited; kill() below covers a failed taskkill */ }
+    }
+    // An already-dead child makes kill() a quiet no-op (ESRCH).
+    if (browser.exitCode === null && browser.signalCode === null) browser.kill();
+    let timer = null;
+    const timedOut = new Promise((resolve) => { timer = setTimeout(() => resolve(false), timeoutMs); });
+    const exited = await Promise.race([browserExit.then(() => true), timedOut]);
+    clearTimeout(timer);
+    return exited;
+}
+
+// Evaluate in the page after a theme switch or a forced pseudo state, before
+// reading colours. A fixed pause loses to a loaded machine: the light-surface
+// probe slept 250 ms, read a 180 ms colour transition mid-fade and reported
+// light-theme colours in the dark theme. This forces a style pass, lets two
+// frames start the transitions, then waits for every finite animation (5 s
+// ceiling). Resolves to how many it waited for.
+const SETTLE_ANIMATIONS_EXPRESSION = `(async () => {
+    const frame = () => new Promise((resolve) => {
+        requestAnimationFrame(() => resolve());
+        setTimeout(resolve, 100);
+    });
+    void getComputedStyle(document.documentElement).color;
+    await frame();
+    await frame();
+    const finite = document.getAnimations().filter((animation) => {
+        const timing = animation.effect?.getComputedTiming?.();
+        return Boolean(timing) && Number.isFinite(timing.endTime);
+    });
+    await Promise.race([
+        Promise.allSettled(finite.map((animation) => animation.finished)),
+        new Promise((resolve) => setTimeout(resolve, 5000))
+    ]);
+    return finite.length;
+})()`;
+
+// Node retries with a linear backoff, so this waits up to 16.5 s in total. Six
+// tries at 250 ms (5.25 s) lost to a profile Windows kept locked for 6 to 8 s
+// after Chrome exited.
+const PROFILE_RM_OPTIONS = Object.freeze({ recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+
+// After a long overlay run Windows held the closed profile for more than those
+// 16.5 s and let go within a minute or two. The next run removes what an
+// earlier one couldn't: only folders with these prefixes, and only ones older
+// than an hour, so a run still going elsewhere keeps its profile.
+const SCRATCH_PROFILE_PREFIXES = Object.freeze(['astra-overlay-smoke-', 'astra-light-probe-', 'astra-theme-control-probe-']);
+function sweepStaleProfiles(maxAgeMs = 60 * 60 * 1000) {
+    const tmp = os.tmpdir();
+    let removed = 0;
+    for (const entry of fs.readdirSync(tmp, { withFileTypes: true })) {
+        if (!entry.isDirectory() || !SCRATCH_PROFILE_PREFIXES.some((prefix) => entry.name.startsWith(prefix))) continue;
+        const target = path.join(tmp, entry.name);
+        try {
+            if (Date.now() - fs.statSync(target).mtimeMs < maxAgeMs) continue;
+            fs.rmSync(target, { recursive: true, force: true });
+            removed += 1;
+        } catch (_) { /* reason: a profile that is still locked gets another try on the next run */ }
+    }
+    return removed;
+}
+
 async function waitFor(fn, timeoutMs, label) {
     const start = Date.now();
     for (;;) {
@@ -1281,6 +1356,7 @@ async function main() {
     fs.rmSync(outDir, { recursive: true, force: true, maxRetries: 6, retryDelay: 250 });
     fs.mkdirSync(outDir, { recursive: true });
 
+    sweepStaleProfiles();
     const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-overlay-smoke-'));
     const fixtureUrl = 'file:///' + fixturePath.split(path.sep).join('/');
     const browserArgs = [
@@ -1913,27 +1989,26 @@ async function main() {
         }
         ws.close();
     } finally {
-        const browserExit = browser.exitCode !== null
-            ? Promise.resolve()
-            : new Promise((resolve) => browser.once('exit', resolve));
-        if (process.platform === 'win32' && browser.pid) {
-            try {
-                execFileSync('taskkill', ['/PID', String(browser.pid), '/T', '/F'], { stdio: 'ignore' });
-            } catch (_) { /* reason: browser may already have exited */ }
-        } else {
-            browser.kill();
-        }
-        await Promise.race([browserExit, sleep(3000)]);
+        const browserExited = await stopBrowser(browser);
         const cleanupFailures = [];
-        const removeTempTree = (target, label) => {
+        if (!opts.keepStage) {
             try {
-                fs.rmSync(target, { recursive: true, force: true, maxRetries: 6, retryDelay: 250 });
+                fs.rmSync(stageDir, PROFILE_RM_OPTIONS);
             } catch (err) {
-                cleanupFailures.push(`${label} cleanup failed: ${err.message}`);
+                cleanupFailures.push(`fixture stage cleanup failed: ${err.message}`);
             }
-        };
-        if (!opts.keepStage) removeTempTree(stageDir, 'fixture stage');
-        removeTempTree(profileDir, 'browser profile');
+        }
+        try {
+            fs.rmSync(profileDir, PROFILE_RM_OPTIONS);
+        } catch (err) {
+            // A browser that outlived taskkill is a leak worth failing on. A
+            // closed profile Windows still holds is not; the next run sweeps it.
+            if (browserExited) {
+                console.warn(`[settings-overlay-smoke] left ${profileDir} for the next run to remove: ${err.code || err.message}`);
+            } else {
+                cleanupFailures.push(`browser profile cleanup failed: ${err.message} (the browser was still running)`);
+            }
+        }
         if (cleanupFailures.length) failuresByState.cleanup = cleanupFailures;
     }
 
@@ -1997,7 +2072,11 @@ module.exports = {
     findBrowser,
     PANEL_SELECTOR,
     parseArgs,
+    PROFILE_RM_OPTIONS,
+    SETTLE_ANIMATIONS_EXPRESSION,
     sleep,
     STATES,
+    stopBrowser,
+    sweepStaleProfiles,
     waitFor,
 };
