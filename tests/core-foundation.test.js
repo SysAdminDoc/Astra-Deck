@@ -1031,6 +1031,86 @@ test('createPredicateSandbox opens the circuit after consecutive evaluator error
     assert.equal(compiled.evaluator({ unknown: 'x' }), true);
 });
 
+test('a predicate reaches only ctx and its own fields, never globals, prototypes or constructors', () => {
+    // The sandbox's promise is that a user-written predicate can read the
+    // card's fields and nothing else. These are the ways out a script would try.
+    const core = loadFoundation();
+    const debugCalls = [];
+    const { compile } = core.createPredicateSandbox({
+        debugLog: (category, message) => debugCalls.push([category, message])
+    });
+
+    for (const source of ['window.alert', 'globalThis.chrome', 'this.title', 'document.cookie', 'Function("return 1")']) {
+        const result = compile(source);
+        assert.equal(result.ok, false, `${source} must not compile`);
+        assert.match(result.error, /Only "ctx" is allowed/, `${source}: ${result.error}`);
+    }
+    for (const source of ['ctx.title.constructor("return 1")', 'ctx.title.toString()', 'ctx.title.replace("a", "b")']) {
+        const result = compile(source);
+        assert.equal(result.ok, false, `${source} must not compile`);
+        assert.match(result.error, /not allowed/, `${source}: ${result.error}`);
+    }
+    for (const source of ['ctx.title = "x"', 'ctx.title; ctx.page', '`${ctx.title}`', 'ctx["title"]']) {
+        assert.equal(compile(source).ok, false, `${source} must not compile`);
+    }
+
+    // Property reads stop at the context's own fields: inherited members and
+    // a string's prototype read as "not a known field", so the card doesn't match.
+    const card = Object.create({ secret: 'inherited' });
+    card.title = 'a review';
+    for (const source of ['ctx.secret === "inherited"', 'ctx.constructor !== null', 'ctx.title.constructor !== null', 'ctx.__proto__ !== null']) {
+        const result = compile(source);
+        assert.equal(result.ok, true, `${source} parses`);
+        assert.equal(result.evaluator(card), false, `${source} must not see past the card's own fields`);
+    }
+    assert.ok(debugCalls.some(([, message]) => /is not a known field/.test(message)),
+        'a blocked read is recorded, not thrown at the caller');
+
+    // The evaluator freezes its own copy, never the object the feature passed in.
+    const matches = compile('ctx.title.includes("review")');
+    const input = { title: 'a review' };
+    assert.equal(matches.evaluator(input), true);
+    assert.equal(Object.isFrozen(input), false, 'the caller keeps its own object unfrozen');
+});
+
+test('a predicate that runs past its 5 ms budget switches itself off until reset', () => {
+    // The evaluator reads the clock before and after each run. Exactly 5 ms is
+    // within budget; anything over turns the predicate off for the route, so a
+    // slow rule can't stall every card on a feed.
+    let clock = 0;
+    const readings = [];
+    const performance = { now: () => clock };
+    const core = loadFoundation({ performance });
+    const debugCalls = [];
+    const sandbox = core.createPredicateSandbox({
+        debugLog: (category, message) => debugCalls.push([category, message])
+    });
+    const compiled = sandbox.compile('ctx.title.includes("review")');
+    assert.equal(compiled.ok, true);
+    const timed = (elapsed, ctx) => {
+        const original = performance.now;
+        let first = true;
+        performance.now = () => {
+            const value = first ? clock : clock + elapsed;
+            first = false;
+            readings.push(value);
+            return value;
+        };
+        try { return compiled.evaluator(ctx); } finally { performance.now = original; clock += 100; }
+    };
+
+    assert.equal(timed(5, { title: 'a review' }), true, 'exactly 5 ms is within budget');
+    assert.equal(timed(5.01, { title: 'a review' }), false, 'over budget, the matching card reads false');
+    assert.ok(debugCalls.some(([, message]) => /exceeded 5ms budget/.test(message)), 'the cutoff is recorded');
+
+    const before = readings.length;
+    assert.equal(timed(0, { title: 'a review' }), false, 'switched off, it answers false without running');
+    assert.equal(readings.length, before, 'and without reading the clock');
+
+    compiled.evaluator.reset();
+    assert.equal(timed(1, { title: 'a review' }), true, 'reset() turns it back on');
+});
+
 test('predicate ! binds tighter than a comparison, exactly as in JavaScript', () => {
     // `!ctx.a === true` used to parse as `!(ctx.a === true)` — the opposite
     // result for a predicate that deliberately looks like JavaScript.

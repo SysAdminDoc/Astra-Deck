@@ -78,14 +78,6 @@ function subscriptionGroupsBlock() {
     return subscriptionGroupsSource;
 }
 
-// PredicateSandbox moved out of ytkit.js into
-// core/predicate-sandbox.js. The safety-invariant hardening tests read
-// this source instead so the tests follow the implementation.
-const predicateSandboxSource = fs.readFileSync(
-    path.join(__dirname, '..', 'extension', 'core', 'predicate-sandbox.js'),
-    'utf8'
-);
-
 function runNodeCommand(args, options = {}) {
     const { spawnSync } = require('child_process');
     return spawnSync(process.execPath, args, {
@@ -3687,46 +3679,10 @@ test('reaction spammer panel surfaces a one-shot rate-limit warning toast on fir
 });
 
 // ── v3.25.0 P1: Predicate sandbox safety invariants ──
-
-test('PredicateSandbox uses no eval / Function / with anywhere on its path', () => {
-    // The sandbox is Option C from docs/predicate-sandbox-investigation.md —
-    // expression-only AST walker. If `eval(`, `new Function(`, or `with (`
-    // appear inside the implementation the safety promise is broken.
-    // the canonical source is now extension/core/predicate-sandbox.js.
-    const block = predicateSandboxSource;
-    assert.ok(!/\beval\s*\(/.test(block),
-        'PredicateSandbox must not call eval()');
-    assert.ok(!/new\s+Function\s*\(/.test(block),
-        'PredicateSandbox must not use new Function()');
-    assert.ok(!/\bwith\s*\(/.test(block),
-        'PredicateSandbox must not use with()');
-});
-
-test('PredicateSandbox enforces ReDoS guard on user-supplied match/test patterns', () => {
-    const block = predicateSandboxSource;
-    assert.match(block, /hasUnsafeQuantifiers/,
-        'PredicateSandbox must expose a ReDoS guard helper');
-    assert.match(block, /nested quantifiers \(ReDoS risk\)/,
-        'PredicateSandbox must reject regex patterns with nested quantifiers');
-});
-
-test('PredicateSandbox compile returns ok:false with error position on parse failure', () => {
-    const block = predicateSandboxSource;
-    assert.match(block, /ok:\s*false[\s,]*error/,
-        'compile() must return an { ok:false, error, position } shape on failure');
-    assert.match(block, /position:\s*e instanceof PredicateError/,
-        'compile() must surface PredicateError positions to the caller');
-});
-
-test('PredicateSandbox runtime budget + circuit breaker auto-disable', () => {
-    const block = predicateSandboxSource;
-    assert.match(block, /BUDGET_MS\s*=\s*5/,
-        'Per-card budget must be 5 ms');
-    assert.match(block, /ERROR_CIRCUIT\s*=\s*10/,
-        'Circuit must open after 10 consecutive errors');
-    assert.match(block, /circuitOpen\s*=\s*true/,
-        'circuitOpen flag must be flipped when the budget or error gate trips');
-});
+// What the sandbox does (only ctx's own fields, the ReDoS guard, the error
+// shape, the 5 ms budget and the 10-error circuit) is tested by running it, in
+// tests/core-foundation.test.js. eval and new Function are gated repo-wide by
+// scripts/check-no-eval.js, and `with` by ESLint's no-with.
 
 test('ytkit.js consumes the PredicateSandbox factory and wires DebugManager telemetry', () => {
     // After the extraction, ytkit.js no longer holds
