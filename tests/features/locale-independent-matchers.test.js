@@ -14,7 +14,14 @@ const { FakeElement, feedDocument, slot, recycle } = require('../helpers/feed-do
 require('../../extension/core/text-metrics.js');
 const YTKitCore = globalThis.YTKitCore;
 
-const flush = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+// Wait for the click chain to finish rather than a fixed 20 ms: it runs
+// through setImmediate hops, and on a loaded machine 20 ms of wall clock can
+// pass before it reaches the end. The toast is its last step.
+const settled = async (done, ms = 5000) => {
+    const deadline = Date.now() + ms;
+    while (!done() && Date.now() < deadline) await new Promise(resolve => setImmediate(resolve));
+    await new Promise(resolve => setImmediate(resolve));
+};
 const visibleDropdown = (node) => {
     node.getBoundingClientRect = () => ({ width: 180, height: 120 });
     return node;
@@ -193,7 +200,7 @@ function niClickHarness(rows) {
 test('notInterestedButton hides the card once YouTube has the feedback', async () => {
     const notInterested = sheetRow('Not interested', ICON.notInterested);
     const { h, toasts } = niClickHarness(() => [sheetRow('Share', ICON.share).row, notInterested.row]);
-    await flush(20);
+    await settled(() => toasts.length > 0);
     assert.equal(notInterested.button.clicked, 1);
     assert.equal(h.card.style.display, 'none');
     assert.deepEqual(toasts, ['Dismissed']);
@@ -202,7 +209,7 @@ test('notInterestedButton hides the card once YouTube has the feedback', async (
 test('notInterestedButton brings the card back when its menu has no Not interested', async () => {
     // A search result's menu: Add to queue, Save to Watch later, Share, Report.
     const { h, toasts } = niClickHarness(() => [sheetRow('Share', ICON.share).row, sheetRow('Save to Watch later', ICON.watchLater).row]);
-    await flush(20);
+    await settled(() => toasts.length > 0);
     assert.equal(h.card.style.display, undefined, 'a card YouTube never heard about must not stay hidden');
     assert.equal(h.card.style.opacity, undefined);
     assert.equal(h.card.dataset.ytkitNiHidden, undefined);
