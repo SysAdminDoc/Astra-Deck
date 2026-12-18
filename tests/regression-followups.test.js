@@ -84,8 +84,9 @@ test('the userscript companion refuses any localhost server that is not Astra Do
 });
 
 test('the popup byte formatter scales past MB and stays locale-aware', () => {
+    const I18N = { override: null };
     const { formatBytes, formatCount } = loadDeclarationsFrom(
-        sources.popup, ['BYTE_UNITS', 'formatCount', 'formatBytes']
+        sources.popup, ['BYTE_UNITS', 'formatLocale', 'formatCount', 'formatBytes'], { I18N }
     );
 
     assert.equal(formatBytes(0), '0 B');
@@ -103,6 +104,10 @@ test('the popup byte formatter scales past MB and stays locale-aware', () => {
     assert.equal(formatCount('nonsense'), '0');
     assert.equal(formatCount(1234567), (1234567).toLocaleString(),
         'counts go through the locale formatter, not String()');
+    // A language picked in the popup wins over the browser's.
+    I18N.override = 'de';
+    assert.equal(formatCount(1234567), '1.234.567');
+    assert.equal(formatBytes(1536), '1,5 KB');
 });
 
 test('the popup stat cards clear the unavailable state when the numbers come back', () => {

@@ -338,6 +338,15 @@
         return (fallback != null) ? fallback : key;
     }
 
+    // Dates and numbers follow the language picked in the popup, so a German
+    // line doesn't read "Hochgeladen am Apr 23, 2005". With no pick it is
+    // undefined, which leaves Intl on the browser's own locale. Published on
+    // YTKitCore for the feature modules.
+    function formatLocale() {
+        return _i18n.overrideLocale ? _i18n.overrideLocale.replace('_', '-') : undefined;
+    }
+    if (globalThis.YTKitCore) globalThis.YTKitCore.formatLocale = formatLocale;
+
     // Failure copy. A surface names one of the closed set of localized causes
     // in core/failure-copy.js and the next action it implies; it never pastes
     // the thrown text or an HTTP status, which is unactionable for the reader,
@@ -6217,7 +6226,7 @@ const STORAGE_KEYS = Object.freeze({
                 const takeoutPayload = JSON.parse(jsonString);
                 const currentStats = StorageManager.get(STORAGE_KEYS.watchTime, { days: {}, total: 0 });
                 const result = mergeTakeoutWatchHistoryIntoStats(currentStats, takeoutPayload);
-                const fmt = (value) => new Intl.NumberFormat().format(Math.max(0, Number(value) || 0));
+                const fmt = (value) => new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Number(value) || 0));
                 if (result.parsed === 0) {
                     return {
                         ok: false,
@@ -12601,7 +12610,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             pages: [PageTypes.WATCH],
             _styleElement: null,
             _formatCount(value) {
-                return new Intl.NumberFormat().format(Math.max(0, Math.floor(Number(value) || 0)));
+                return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Math.floor(Number(value) || 0)));
             },
             _parseVoteCount(voteText) {
                 const raw = String(voteText || '').replace(/\u00A0/g, ' ').trim();
@@ -17637,7 +17646,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const playerResponse = _rw.ytInitialPlayerResponse;
                     const viewCount = playerResponse?.videoDetails?.viewCount;
                     if (infoEl && !infoEl.dataset.ytkitPrecise && viewCount) {
-                        const formatted = Number(viewCount).toLocaleString();
+                        const formatted = Number(viewCount).toLocaleString(globalThis.YTKitCore?.formatLocale?.());
                         const text = infoEl.textContent;
                         // Structural gate: ask the shared parser whether this
                         // element renders a view/watching count at all. The
@@ -21775,7 +21784,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     return;
                 }
                 const expires = provenance.expiresAt > 0
-                    ? new Date(provenance.expiresAt).toLocaleString()
+                    ? new Date(provenance.expiresAt).toLocaleString(globalThis.YTKitCore?.formatLocale?.())
                     : t('transcriptExpiryUnknown', 'not advertised');
                 this._setTranscriptMeta(
                     trackLabel,
@@ -23358,13 +23367,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return this._extractFallbackDate(anchorEl?.textContent || '');
             },
             _formatExactDate(date) {
-                return new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(date);
+                return new Intl.DateTimeFormat(globalThis.YTKitCore?.formatLocale?.(), { dateStyle: 'long' }).format(date);
             },
             _formatRelativeAge(date) {
                 const today = this._normalizeDate(new Date());
                 const target = this._normalizeDate(date);
                 const diffDays = this._daysBetween(target, today);
-                const relativeFormatter = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+                const relativeFormatter = new Intl.RelativeTimeFormat(globalThis.YTKitCore?.formatLocale?.(), { numeric: 'auto' });
 
                 if (diffDays === 0) return { label: 'Today', tone: 'current' };
                 if (diffDays === 1) return { label: 'Yesterday', tone: 'past' };
@@ -26129,7 +26138,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }, delay);
             },
             _formatCount(value) {
-                return new Intl.NumberFormat().format(Math.max(0, Math.floor(Number(value) || 0)));
+                return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Math.floor(Number(value) || 0)));
             },
             _getThreads() {
                 const comments = findCommentsRoot(document);
@@ -27254,7 +27263,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _el: null,
             _calculateTimer: null,
             _formatCount(value) {
-                return new Intl.NumberFormat().format(Math.max(0, Math.floor(Number(value) || 0)));
+                return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Math.floor(Number(value) || 0)));
             },
             _parseCompactCount(rawValue) {
                 const raw = String(rawValue || '').replace(/\u00A0/g, ' ').trim();
@@ -27315,7 +27324,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return max;
             },
             _formatRatio(value) {
-                return new Intl.NumberFormat(undefined, {
+                return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.(), {
                     minimumFractionDigits: value < 10 ? 1 : 0,
                     maximumFractionDigits: value < 10 ? 1 : 0
                 }).format(value);
@@ -27905,7 +27914,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 });
 
                 if (this._statusEl) {
-                    const label = `${new Intl.NumberFormat(undefined, {
+                    const label = `${new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.(), {
                         minimumFractionDigits: Number.isInteger(rate) ? 0 : 2,
                         maximumFractionDigits: 2
                     }).format(rate)}x`;
@@ -28581,7 +28590,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _filterState: null,
             _refreshTimer: null,
             _formatCount(value) {
-                return new Intl.NumberFormat().format(Math.max(0, Math.floor(Number(value) || 0)));
+                return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Math.floor(Number(value) || 0)));
             },
             _ensureNav() {
                 if (this._container || !isWatchPagePath()) return;
@@ -33339,7 +33348,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         const open = document.createElement('button');
                         open.type = 'button';
                         open.className = 'ytkit-aisum-library-open';
-                        const date = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(artifact.generatedAt));
+                        const date = new Intl.DateTimeFormat(globalThis.YTKitCore?.formatLocale?.(), { dateStyle: 'medium' }).format(new Date(artifact.generatedAt));
                         // i18n-static: artifact title and a date
                         open.textContent = `${artifact.title} · ${date}`;
                         open.addEventListener('click', () => this._renderArtifact(artifact));
@@ -33388,7 +33397,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 title.textContent = clean.title;
                 const meta = document.createElement('p');
                 meta.className = 'ytkit-aisum-meta';
-                const date = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(clean.generatedAt));
+                const date = new Intl.DateTimeFormat(globalThis.YTKitCore?.formatLocale?.(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(clean.generatedAt));
                 meta.textContent = [date, clean.transcriptLanguage || '—', `${clean.provider}/${clean.model}`].join(' · ');
                 const overview = document.createElement('p');
                 overview.className = 'ytkit-aisum-overview';

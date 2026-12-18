@@ -387,7 +387,7 @@
             _formatCacheTimestamp(timestamp) {
                 const date = new Date(timestamp);
                 if (!Number.isFinite(date.getTime())) return 'unknown time';
-                return date.toLocaleString(undefined, {
+                return date.toLocaleString(globalThis.YTKitCore?.formatLocale?.(), {
                     month: 'short',
                     day: 'numeric',
                     hour: 'numeric',
@@ -812,7 +812,7 @@
             _formatAntiAdblockDeadline(value) {
                 const date = new Date(value);
                 if (!Number.isFinite(date.getTime())) return '';
-                return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+                return date.toLocaleTimeString(globalThis.YTKitCore?.formatLocale?.(), { hour: 'numeric', minute: '2-digit' });
             },
 
             _scheduleAntiAdblockDeadline() {

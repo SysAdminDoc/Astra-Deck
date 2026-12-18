@@ -183,7 +183,7 @@
             },
 
             _formatSplitUploadDate(date) {
-                return new Intl.DateTimeFormat(undefined, {
+                return new Intl.DateTimeFormat(globalThis.YTKitCore?.formatLocale?.(), {
                     month: 'short',
                     day: 'numeric',
                     year: 'numeric'
@@ -216,13 +216,13 @@
                 const count = Number(value);
                 if (!Number.isFinite(count) || count < 0) return '';
                 return t('preciseViewCountTpl', '{count} views')
-                    .replace('{count}', new Intl.NumberFormat().format(Math.floor(count)));
+                    .replace('{count}', new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.floor(count)));
             },
             _formatSplitWatchingCount(value) {
                 const count = Number(value);
                 if (!Number.isFinite(count) || count < 0) return '';
                 return t('stickyVideoWatchingNowTpl', '{count} watching now')
-                    .replace('{count}', new Intl.NumberFormat().format(Math.floor(count)));
+                    .replace('{count}', new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.floor(count)));
             },
 
             // YouTube draws the count as a rolling-digit animation: every column

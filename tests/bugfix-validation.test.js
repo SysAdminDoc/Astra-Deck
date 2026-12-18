@@ -736,7 +736,7 @@ test('split title header shows upload date and docks quick links beside YouTube 
         'extension split should stack upload date and view count in the header metadata badge');
     assert.ok(source.includes('_getSplitViewCountText()')
         && source.includes('videoDetails?.viewCount')
-        && source.includes('new Intl.NumberFormat().format(Math.floor(count))'),
+        && source.includes('new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.floor(count))'),
         'extension split should format the current video view count from playerResponse');
     const { meta } = splitSheets();
     assert.ok(meta.includes('grid-template-columns: minmax(0, 1fr) auto auto !important;')

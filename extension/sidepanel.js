@@ -79,6 +79,12 @@ function applyDocumentLanguage() {
     } catch (_) { /* reason: lang/dir attributes are best-effort a11y metadata */ }
 }
 
+// Dates and numbers follow the language picked here, so a German popup
+// doesn't show English dates. With no pick, undefined keeps the browser's.
+function formatLocale() {
+    return I18N.override ? I18N.override.replace('_', '-') : undefined;
+}
+
 function t(key, fallback) {
     try {
         if (I18N.map && Object.prototype.hasOwnProperty.call(I18N.map, key)) {
@@ -274,12 +280,12 @@ function formatBytes(bytes) {
     // capping at MB (a multi-GB store read "2048.0 MB" here while the popup
     // said "2 GB"), with locale-aware decimals so German users see "1,5 KB".
     if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-    if (bytes < 1024) return `${bytes.toLocaleString()} B`;
+    if (bytes < 1024) return `${bytes.toLocaleString(formatLocale())} B`;
     let value = bytes;
     let unit = 0;
     while (value >= 1024 && unit < BYTE_UNITS.length - 1) { value /= 1024; unit += 1; }
     const decimals = value < 10 ? 2 : 1;
-    const num = value.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+    const num = value.toLocaleString(formatLocale(), { minimumFractionDigits: 0, maximumFractionDigits: decimals });
     return `${num} ${BYTE_UNITS[unit]}`;
 }
 

@@ -41,7 +41,7 @@
                 .replace('{minutes}', String(minutes))
             : String(translate('settingsShortsLedgerEmpty', 'No Shorts watch time recorded today.'))];
         if (snoozeUntil > now.getTime()) {
-            const time = new Intl.DateTimeFormat(undefined, {
+            const time = new Intl.DateTimeFormat(globalThis.YTKitCore?.formatLocale?.(), {
                 hour: 'numeric',
                 minute: '2-digit'
             }).format(new Date(snoozeUntil));

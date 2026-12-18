@@ -2981,8 +2981,8 @@ function buildSettingsPanel() {
                 moreBtn.type = 'button';
                 moreBtn.className = 'ytkit-vh-clear-btn ytkit-vh-more-btn';
                 const label = () => t('videoHiderShowMoreTpl', 'Show More ({shown} of {total} shown)')
-                    .replace('{shown}', () => shown.toLocaleString())
-                    .replace('{total}', () => newestFirst.length.toLocaleString());
+                    .replace('{shown}', () => shown.toLocaleString(globalThis.YTKitCore?.formatLocale?.()))
+                    .replace('{total}', () => newestFirst.length.toLocaleString(globalThis.YTKitCore?.formatLocale?.()));
                 moreBtn.textContent = label();
                 moreBtn.onclick = () => {
                     const next = Math.min(newestFirst.length, shown + VIDEO_LIST_PAGE_SIZE);
@@ -5495,7 +5495,7 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
         // using its older signed copy.
         const feedStatus = f.id === 'featureDisableFeed' ? getFeatureDisableFeedStatus() : null;
         if (feedStatus?.state === 'stale') {
-            const formatDate = (ms) => new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+            const formatDate = (ms) => new Date(ms).toLocaleDateString(globalThis.YTKitCore?.formatLocale?.(), { month: 'short', day: 'numeric' });
             const stale = document.createElement('p');
             stale.className = 'ytkit-feature-broken-note ytkit-feature-feed-stale';
             stale.textContent = t(

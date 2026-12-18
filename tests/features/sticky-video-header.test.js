@@ -225,3 +225,24 @@ test('the upload date line goes through the locale catalogue', () => {
         assert.doesNotMatch(text, /Uploaded/);
     });
 });
+
+test('the upload date and view count are written in the popup language, not the browser one', () => {
+    const core = globalThis.YTKitCore || (globalThis.YTKitCore = {});
+    const saved = core.formatLocale;
+    const date = new Date(Date.UTC(2005, 3, 23, 12));
+    try {
+        core.formatLocale = () => 'de';
+        const german = header({ t: (key, fallback) => (key === 'preciseViewCountTpl' ? '{count} Aufrufe' : fallback) });
+        assert.equal(german._formatSplitUploadDate(date), new Intl.DateTimeFormat('de', { month: 'short', day: 'numeric', year: 'numeric' }).format(date));
+        assert.match(german._formatSplitUploadDate(date), /^23\. Apr\.? 2005$/);
+        assert.equal(german._formatSplitViewCount(451747188), '451.747.188 Aufrufe');
+
+        // No pick in the popup leaves Intl on the browser's own locale.
+        core.formatLocale = () => undefined;
+        const browser = header();
+        assert.equal(browser._formatSplitViewCount(451747188), `${new Intl.NumberFormat().format(451747188)} views`);
+    } finally {
+        if (saved === undefined) delete core.formatLocale;
+        else core.formatLocale = saved;
+    }
+});

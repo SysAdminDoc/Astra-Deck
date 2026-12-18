@@ -296,7 +296,7 @@
                 _setStatus(t('searchWatchEmpty', 'No supported results found.'), 'empty');
                 return;
             }
-            const count = Number(results.length).toLocaleString();
+            const count = Number(results.length).toLocaleString(globalThis.YTKitCore?.formatLocale?.());
             // Single template so RTL/CJK locales can reorder the count, label,
             // and quoted query instead of receiving a fixed `count · label
             // "query"` composition with hardcoded curly quotes.

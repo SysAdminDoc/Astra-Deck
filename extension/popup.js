@@ -242,6 +242,12 @@ function applyDocumentLanguage() {
     } catch (_) { /* reason: lang/dir attributes are best-effort a11y metadata */ }
 }
 
+// Dates and numbers follow the language picked here, so a German popup
+// doesn't show English dates. With no pick, undefined keeps the browser's.
+function formatLocale() {
+    return I18N.override ? I18N.override.replace('_', '-') : undefined;
+}
+
 function t(key, fallback) {
     try {
         if (I18N.map && Object.prototype.hasOwnProperty.call(I18N.map, key)) {
@@ -1137,14 +1143,14 @@ function formatBytes(bytes) {
     // "1,5 KB", consistent with the tabular-numerals styling.
     while (value >= 1024 && unit < BYTE_UNITS.length - 1) { value /= 1024; unit += 1; }
     const decimals = value < 10 ? 2 : 1;
-    const num = value.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+    const num = value.toLocaleString(formatLocale(), { minimumFractionDigits: 0, maximumFractionDigits: decimals });
     return `${num} ${BYTE_UNITS[unit]}`;
 }
 
 // Locale-aware integer formatting for storage counts (grouping separators).
 function formatCount(n) {
     const v = Number(n);
-    return Number.isFinite(v) ? v.toLocaleString() : '0';
+    return Number.isFinite(v) ? v.toLocaleString(formatLocale()) : '0';
 }
 
 function countObjectEntries(value) {
@@ -6192,7 +6198,7 @@ function formatFilterListRelativeTime(timestamp) {
     const date = new Date(Number(timestamp));
     return Number.isNaN(date.getTime())
         ? t('filterListTimeUnknown', 'at an unknown time')
-        : date.toLocaleString();
+        : date.toLocaleString(formatLocale());
 }
 
 function getFilterListFailureText(code, httpStatus = 0) {

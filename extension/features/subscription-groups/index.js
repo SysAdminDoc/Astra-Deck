@@ -1406,7 +1406,7 @@
                             until.className = 'ytkit-sub-digest-muted';
                             until.textContent = entry.undoUntil
                                 ? t('subscriptionHealthUndoByTpl', 'undo by {date}')
-                                    .replace('{date}', new Date(entry.undoUntil).toLocaleDateString())
+                                    .replace('{date}', new Date(entry.undoUntil).toLocaleDateString(globalThis.YTKitCore?.formatLocale?.()))
                                 : t('subscriptionHealthStaged', 'staged');
                             const undo = document.createElement('button');
                             undo.type = 'button';
@@ -1686,7 +1686,7 @@
                                 ? t(
                                     'subscriptionStagedUndoTitleTpl',
                                     'Unsubscribe staged. Undo window ends {date}.'
-                                ).replace('{date}', new Date(undoDate).toLocaleDateString())
+                                ).replace('{date}', new Date(undoDate).toLocaleDateString(globalThis.YTKitCore?.formatLocale?.()))
                                 : t('subscriptionStagedReviewTitle', 'Unsubscribe staged for review.');
                             target.appendChild(badge);
                         }

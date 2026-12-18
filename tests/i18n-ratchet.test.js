@@ -353,3 +353,28 @@ test('every proofed locale string still translates the English it was proofed ag
     }
     assert.ok(entries > 0, 'an empty table means the scan read nothing');
 });
+
+test('dates and numbers follow the popup language, and the browser one when none is picked', () => {
+    const { loadDeclarations } = require('./helpers/monolith');
+    const core = {};
+    const { _i18n, formatLocale } = loadDeclarations(['_i18n', 'formatLocale'], { YTKitCore: core });
+    assert.equal(formatLocale(), undefined, 'no pick leaves Intl on the browser locale');
+    _i18n.overrideLocale = 'pt_BR';
+    assert.equal(formatLocale(), 'pt-BR', 'a catalogue name becomes the BCP 47 tag Intl takes');
+    assert.equal(new Intl.NumberFormat(formatLocale()).format(1234.5), '1.234,5');
+    _i18n.overrideLocale = 'de';
+    assert.equal(formatLocale(), 'de');
+
+    const ytkit = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
+    assert.match(ytkit, /if \(globalThis\.YTKitCore\) globalThis\.YTKitCore\.formatLocale = formatLocale;/,
+        'the feature modules reach it through YTKitCore');
+    // Every formatter the content scripts build names a locale: a bare
+    // Intl.NumberFormat() or toLocaleString() follows the browser, not the pick.
+    const page = (name) => fs.readFileSync(path.join(__dirname, '..', 'extension', name), 'utf8');
+    const sources = [ytkit, page('popup.js'), page('sidepanel.js'), ...fs.readdirSync(path.join(__dirname, '..', 'extension', 'features'))
+        .map((dir) => path.join(__dirname, '..', 'extension', 'features', dir, 'index.js'))
+        .filter((file) => fs.existsSync(file))
+        .map((file) => fs.readFileSync(file, 'utf8'))];
+    const bare = /new Intl\.(?:NumberFormat|DateTimeFormat|RelativeTimeFormat)\((?:undefined)?[,)]|\.toLocale(?:Date|Time)?String\((?:undefined)?[,)]/;
+    for (const source of sources) assert.doesNotMatch(source, bare);
+});

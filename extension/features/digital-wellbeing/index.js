@@ -58,7 +58,7 @@
             },
 
             _formatMinutes(value) {
-                return new Intl.NumberFormat().format(Math.max(0, Math.floor(value)));
+                return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Math.floor(value)));
             },
 
             _isShortsRoute() {

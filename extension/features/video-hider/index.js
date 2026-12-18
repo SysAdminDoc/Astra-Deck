@@ -405,12 +405,12 @@
                 totalVideosHidden: 0
             },
             _formatSubsLoadCount(value) {
-                return new Intl.NumberFormat().format(Math.max(0, Math.floor(Number(value) || 0)));
+                return new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(Math.max(0, Math.floor(Number(value) || 0)));
             },
             _formatSubsLoadPercent(value, total) {
                 if (!total) return '0%';
                 const percent = Math.max(0, Math.min(100, Math.round((Number(value) / Number(total)) * 100)));
-                return `${new Intl.NumberFormat().format(percent)}%`;
+                return `${new Intl.NumberFormat(globalThis.YTKitCore?.formatLocale?.()).format(percent)}%`;
             },
             _createSubsLoadStat(label, value) {
                 const stat = document.createElement('div');
@@ -1079,7 +1079,7 @@
                 this._hiddenListFullNoticeShown = true;
                 setTimeoutFn(() => showToast(
                     t('videoHiderHiddenListFullTpl', 'Your hidden list is full ({count} videos), so the oldest hides are dropped to make room.')
-                        .replace('{count}', () => Number(IMPORT_LIMITS.hiddenVideos).toLocaleString()),
+                        .replace('{count}', () => Number(IMPORT_LIMITS.hiddenVideos).toLocaleString(globalThis.YTKitCore?.formatLocale?.())),
                     '#f59e0b',
                     {
                         duration: 8,
