@@ -10435,5 +10435,14 @@
   },
   "dlOpenFolderOpened": {
     "message": "Im Datei-Explorer geöffnet"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "Video ausblenden: {title}"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "Als gesehen markieren: {title}"
+  },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "Markierung als gesehen entfernen: {title}"
   }
 }

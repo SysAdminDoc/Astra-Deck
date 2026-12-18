@@ -2425,15 +2425,19 @@
                 return svg;
             },
 
+            // The X's label. It tells a mouse user what a right-click does.
+            _quickHideLabel() {
+                if (appState.settings.hideVideosAllowChannelBlock === false) return t('videoHiderHideVideoButton', 'Hide Video');
+                return this._isChannelAllowlistMode()
+                    ? t('videoHiderHideButtonAllowChannel', 'Hide this video (right-click to allow channel)')
+                    : t('videoHiderHideButtonBlockChannel', 'Hide this video (right-click to block channel)');
+            },
+
             _createHideButton() {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'ytkit-video-hide-btn';
-                btn.title = appState.settings.hideVideosAllowChannelBlock === false
-                    ? 'Hide this video'
-                    : this._isChannelAllowlistMode()
-                        ? t('videoHiderHideButtonAllowChannel', 'Hide this video (right-click to allow channel)')
-                        : t('videoHiderHideButtonBlockChannel', 'Hide this video (right-click to block channel)');
+                btn.title = this._quickHideLabel();
                 btn.setAttribute('aria-label', btn.title);
                 btn.appendChild(this._createSVG('M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'));
                 return btn;
@@ -2441,6 +2445,7 @@
 
             _createMarkWatchedButton(marked = false) {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = 'ytkit-video-mark-watched-btn';
                 this._updateMarkWatchedButton(btn, marked);
                 btn.appendChild(this._createSVG('M20 6 9 17l-5-5 1.41-1.41L9 14.17 18.59 4.59 20 6z'));
@@ -2456,6 +2461,28 @@
                 btn.setAttribute('aria-label', label);
             },
 
+            // What the card's buttons do. Each reads the id off the card as it
+            // is now: YouTube re-binds new video data into recycled card
+            // elements (chip clicks), so both the caller's videoId and the
+            // stamp from the last scan can name the video that used to be here.
+            _quickHideCard(element, videoId) {
+                const id = this._currentCardVideoId(element) || videoId;
+                if (id) this._hideVideo(id, element);
+            },
+
+            _quickBlockCardChannel(element) {
+                if (appState.settings.hideVideosAllowChannelBlock === false) return;
+                const channelInfo = this._extractChannelInfo(element);
+                if (channelInfo) this._blockChannel(channelInfo, element);
+            },
+
+            _toggleCardWatched(element, videoId) {
+                const id = this._currentCardVideoId(element) || videoId;
+                if (!id) return;
+                if (this._isVideoMarkedWatched(id)) this._unmarkWatchedVideo(id, element);
+                else this._markWatchedVideo(id, element);
+            },
+
             _syncMarkWatchedButton(element, videoId) {
                 const thumbnail = this._findThumbnailContainer(element);
                 if (!thumbnail) return;
@@ -2463,11 +2490,13 @@
                 const controlsEnabled = appState.settings.markWatchedVideos === true && this._isScopeEnabledForPath();
                 if (!controlsEnabled || !videoId) {
                     existing?.remove();
+                    this._syncCardActionProxies(element, thumbnail, videoId);
                     return;
                 }
                 const marked = this._isVideoMarkedWatched(videoId);
                 if (existing) {
                     this._updateMarkWatchedButton(existing, marked);
+                    this._syncCardActionProxies(element, thumbnail, videoId);
                     return;
                 }
                 if (typeof window !== 'undefined' && window.getComputedStyle && window.getComputedStyle(thumbnail).position === 'static') {
@@ -2477,12 +2506,10 @@
                 btn.addEventListener('click', e => {
                     e.preventDefault();
                     e.stopPropagation();
-                    const id = this._currentCardVideoId(element) || videoId;
-                    if (!id) return;
-                    if (this._isVideoMarkedWatched(id)) this._unmarkWatchedVideo(id, element);
-                    else this._markWatchedVideo(id, element);
+                    this._toggleCardWatched(element, videoId);
                 });
                 thumbnail.appendChild(btn);
+                this._syncCardActionProxies(element, thumbnail, videoId);
             },
 
             _syncQuickHideButton(element, videoId) {
@@ -2496,15 +2523,13 @@
                     && this._videoIdHidesApplyHere();
                 if (!controlsEnabled) {
                     existing?.remove();
+                    this._syncCardActionProxies(element, thumbnail, videoId);
                     return;
                 }
                 if (existing) {
-                    existing.title = appState.settings.hideVideosAllowChannelBlock === false
-                        ? 'Hide this video'
-                        : this._isChannelAllowlistMode()
-                            ? t('videoHiderHideButtonAllowChannel', 'Hide this video (right-click to allow channel)')
-                            : t('videoHiderHideButtonBlockChannel', 'Hide this video (right-click to block channel)');
+                    existing.title = this._quickHideLabel();
                     existing.setAttribute('aria-label', existing.title);
+                    this._syncCardActionProxies(element, thumbnail, videoId);
                     return;
                 }
                 if (window.getComputedStyle(thumbnail).position === 'static') thumbnail.style.position = 'relative';
@@ -2512,27 +2537,116 @@
                 btn.addEventListener('click', e => {
                     e.preventDefault();
                     e.stopPropagation();
-                    // Read the id off the card as it is now: YouTube re-binds
-                    // new video data into recycled card elements (chip clicks),
-                    // so both the closure's videoId and the stamp from the last
-                    // scan can name the video that used to be here.
-                    const id = this._currentCardVideoId(element) || videoId;
-                    if (id) this._hideVideo(id, element);
+                    this._quickHideCard(element, videoId);
                 });
-                btn.title = appState.settings.hideVideosAllowChannelBlock === false
-                    ? 'Hide this video'
-                    : this._isChannelAllowlistMode()
-                        ? t('videoHiderHideButtonAllowChannel', 'Hide this video (right-click to allow channel)')
-                        : t('videoHiderHideButtonBlockChannel', 'Hide this video (right-click to block channel)');
-                btn.setAttribute('aria-label', btn.title);
                 btn.addEventListener('contextmenu', e => {
                     e.preventDefault();
                     e.stopPropagation();
-                    if (appState.settings.hideVideosAllowChannelBlock === false) return;
-                    const channelInfo = this._extractChannelInfo(element);
-                    if (channelInfo) this._blockChannel(channelInfo, element);
+                    this._quickBlockCardChannel(element);
                 });
                 thumbnail.appendChild(btn);
+                this._syncCardActionProxies(element, thumbnail, videoId);
+            },
+
+            // On a lockup card the thumbnail is a link YouTube marks
+            // aria-hidden with tabindex -1, so the X and the check inside it
+            // reached no screen reader and no Tab press. A visually hidden
+            // pair of buttons right after the link, outside it, carries the
+            // same actions with the video's title in their names. The overlay
+            // buttons stay for the mouse and leave the tab order, so nothing
+            // focusable is left inside the hidden link; a focused stand-in
+            // lights up the overlay button it stands for. Older cards keep
+            // their buttons beside the link and need no stand-ins.
+            _syncCardActionProxies(element, thumbnail, videoId) {
+                const link = thumbnail?.closest?.('a[href]') || null;
+                const overlays = [
+                    { visible: thumbnail?.querySelector('.ytkit-video-mark-watched-btn'), kind: 'mark-watched' },
+                    { visible: thumbnail?.querySelector('.ytkit-video-hide-btn'), kind: 'hide' }
+                ].filter(entry => entry.visible);
+                const parent = link?.parentElement || null;
+                let group = parent
+                    ? Array.from(parent.children || []).find(child => child.classList?.contains('ytkit-video-card-actions')) || null
+                    : null;
+                const proxied = !!(link && parent && overlays.length);
+                for (const { visible } of overlays) {
+                    if (proxied) {
+                        if (visible.getAttribute?.('tabindex') !== '-1') visible.setAttribute('tabindex', '-1');
+                        if (visible.getAttribute?.('aria-hidden') !== 'true') visible.setAttribute('aria-hidden', 'true');
+                    } else {
+                        visible.removeAttribute?.('tabindex');
+                        visible.removeAttribute?.('aria-hidden');
+                    }
+                }
+                if (!proxied) {
+                    group?.remove();
+                    return;
+                }
+                if (!group) {
+                    group = document.createElement('span');
+                    group.className = 'ytkit-video-card-actions';
+                }
+                if (group.parentElement !== parent || link.nextSibling !== group) parent.insertBefore(group, link.nextSibling);
+                const title = String(this._extractDisplayTitle(element) || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+                const named = (key, fallback, plain, plainFallback) => (
+                    title ? t(key, fallback).replace('{title}', () => title) : t(plain, plainFallback)
+                );
+                const wanted = new Set(overlays.map(entry => entry.kind));
+                Array.from(group.children || []).forEach(child => {
+                    if (!wanted.has(child.dataset?.action)) child.remove();
+                });
+                overlays.forEach(({ visible, kind }, index) => {
+                    let proxy = Array.from(group.children || []).find(child => child.dataset?.action === kind) || null;
+                    if (!proxy) {
+                        proxy = document.createElement('button');
+                        proxy.type = 'button';
+                        proxy.className = 'ytkit-video-card-action';
+                        proxy.dataset.action = kind;
+                        if (kind === 'hide') {
+                            proxy.addEventListener('click', e => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                const focused = document.activeElement === proxy;
+                                this._quickHideCard(element, videoId);
+                                if (focused) this._focusNextCardAction(proxy);
+                            });
+                            // The context-menu key does what a right-click on the X does.
+                            proxy.addEventListener('contextmenu', e => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                this._quickBlockCardChannel(element);
+                            });
+                        } else {
+                            proxy.addEventListener('click', e => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                this._toggleCardWatched(element, videoId);
+                            });
+                        }
+                    }
+                    const label = kind === 'hide'
+                        ? named('videoHiderHideVideoNamedTpl', 'Hide video: {title}', 'videoHiderHideVideoButton', 'Hide Video')
+                        : visible.dataset.marked === 'true'
+                            ? named('videoHiderUnmarkWatchedNamedTpl', 'Unmark as watched: {title}', 'videoHiderUnmarkWatched', 'Unmark as watched')
+                            : named('videoHiderMarkWatchedNamedTpl', 'Mark as watched: {title}', 'videoHiderMarkWatched', 'Mark as watched');
+                    if (proxy.getAttribute('aria-label') !== label) proxy.setAttribute('aria-label', label);
+                    if (kind === 'mark-watched') {
+                        const pressed = visible.dataset.marked === 'true' ? 'true' : 'false';
+                        if (proxy.getAttribute('aria-pressed') !== pressed) proxy.setAttribute('aria-pressed', pressed);
+                    }
+                    if (group.children[index] !== proxy) group.insertBefore(proxy, group.children[index] || null);
+                });
+            },
+
+            // A card hidden from its own stand-in takes the focus with it, so
+            // it moves on to the next card's first stand-in still showing.
+            _focusNextCardAction(from) {
+                const all = Array.from(document.querySelectorAll('.ytkit-video-card-action'));
+                const start = all.indexOf(from);
+                const shown = (button) => button.isConnected !== false
+                    && !button.closest?.('.ytkit-video-hidden')
+                    && button.closest?.('.ytkit-video-card-actions') !== from.closest?.('.ytkit-video-card-actions');
+                const next = all.slice(start + 1).find(shown) || all.slice(0, Math.max(0, start)).reverse().find(shown);
+                try { next?.focus?.(); } catch (_) { /* reason: focus moves are best-effort; the toast still offers Undo */ }
             },
 
             _showToast(message, buttons = []) {
@@ -3687,6 +3801,29 @@
                     .ytkit-video-mark-watched-btn:focus-visible { background: rgba(8, 145, 178, 0.96); border-color: rgba(255, 255, 255, 0.4); transform: scale(1.08); }
                     .ytkit-video-mark-watched-btn:focus-visible { outline: none; box-shadow: var(--ytkit-focus-ring); }
                     .ytkit-video-mark-watched-btn svg { width: 14px; height: 14px; fill: #fff; pointer-events: none; }
+                    /* Stand-ins for the two overlay buttons on a lockup card,
+                       whose thumbnail link YouTube hides from screen readers
+                       and the Tab key. Visually hidden; the overlay button a
+                       focused stand-in speaks for shows the focus ring. */
+                    .ytkit-video-card-actions {
+                        position: absolute !important;
+                        width: 1px !important;
+                        height: 1px !important;
+                        margin: -1px !important;
+                        padding: 0 !important;
+                        border: 0 !important;
+                        overflow: hidden !important;
+                        clip-path: inset(50%) !important;
+                        white-space: nowrap !important;
+                    }
+                    a:has(~ .ytkit-video-card-actions [data-action="hide"]:focus-visible) .ytkit-video-hide-btn,
+                    a:has(~ .ytkit-video-card-actions [data-action="mark-watched"]:focus-visible) .ytkit-video-mark-watched-btn {
+                        outline: none;
+                        box-shadow: var(--ytkit-focus-ring) !important;
+                        transform: scale(1.08);
+                    }
+                    a:has(~ .ytkit-video-card-actions [data-action="hide"]:focus-visible) .ytkit-video-hide-btn { background: rgba(220, 38, 38, 0.96) !important; border-color: rgba(255, 255, 255, 0.5) !important; }
+                    a:has(~ .ytkit-video-card-actions [data-action="mark-watched"]:focus-visible) .ytkit-video-mark-watched-btn { background: rgba(8, 145, 178, 0.96); border-color: rgba(255, 255, 255, 0.4); }
                     .ytkit-video-marked-watched { opacity: 0.48 !important; filter: saturate(0.72); }
                     .ytkit-video-hidden { display: none !important; }
                     html[data-ytkit-subs-paused] ytd-continuation-item-renderer { display: none !important; }
@@ -4034,6 +4171,7 @@
                 removeNavigateRule('hideVideosFromHomeNav');
                 document.querySelectorAll('.ytkit-video-hide-btn').forEach(b => b.remove());
                 document.querySelectorAll('.ytkit-video-mark-watched-btn').forEach(b => b.remove());
+                document.querySelectorAll('.ytkit-video-card-actions').forEach(group => group.remove());
                 document.querySelectorAll('.ytkit-video-hidden').forEach(e => e.classList.remove('ytkit-video-hidden'));
                 document.querySelectorAll('.ytkit-video-marked-watched').forEach(e => e.classList.remove('ytkit-video-marked-watched'));
                 document.querySelectorAll('[data-ytkit-hide-processed]').forEach(e => delete e.dataset.ytkitHideProcessed);

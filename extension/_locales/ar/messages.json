@@ -10435,5 +10435,14 @@
   },
   "dlOpenFolderOpened": {
     "message": "تم الفتح في مستكشف الملفات"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "إخفاء الفيديو: {title}"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "تعليم كمشاهد: {title}"
+  },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "إلغاء التعليم كمشاهد: {title}"
   }
 }

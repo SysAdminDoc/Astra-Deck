@@ -10435,5 +10435,14 @@
   },
   "dlOpenFolderOpened": {
     "message": "Aberto no Explorador de Arquivos"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "Ocultar vídeo: {title}"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "Marcar como assistido: {title}"
+  },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "Desmarcar como assistido: {title}"
   }
 }

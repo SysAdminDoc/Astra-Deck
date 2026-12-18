@@ -10435,5 +10435,14 @@
   },
   "dlOpenFolderOpened": {
     "message": "エクスプローラーで開きました"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "動画を非表示: {title}"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "視聴済みにする: {title}"
+  },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "視聴済みを解除: {title}"
   }
 }

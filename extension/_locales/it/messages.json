@@ -10435,5 +10435,14 @@
   },
   "dlOpenFolderOpened": {
     "message": "Aperto in Esplora file"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "Nascondi video: {title}"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "Segna come visto: {title}"
+  },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "Rimuovi il segno di visto: {title}"
   }
 }

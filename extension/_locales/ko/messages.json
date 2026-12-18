@@ -10435,5 +10435,14 @@
   },
   "dlOpenFolderOpened": {
     "message": "파일 탐색기에서 열었습니다"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "동영상 숨기기: {title}"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "시청한 동영상으로 표시: {title}"
+  },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "시청 표시 해제: {title}"
   }
 }

@@ -10435,5 +10435,14 @@
   },
   "dlOpenFolderOpened": {
     "message": "已在文件资源管理器中打开"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "隐藏视频：{title}"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "标为已观看：{title}"
+  },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "取消标为已观看：{title}"
   }
 }

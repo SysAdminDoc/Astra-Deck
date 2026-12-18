@@ -10557,5 +10557,14 @@
   },
   "dlOpenFolderOpened": {
     "message": "Opened in File Explorer"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "Hide video: {title}"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "Mark as watched: {title}"
+  },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "Unmark as watched: {title}"
   }
 }

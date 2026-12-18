@@ -10435,5 +10435,14 @@
   },
   "dlOpenFolderOpened": {
     "message": "Открыто в Проводнике"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "Скрыть видео: {title}"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "Отметить как просмотренное: {title}"
+  },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "Снять отметку «просмотрено»: {title}"
   }
 }
