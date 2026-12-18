@@ -24,9 +24,10 @@ const DEVTOOLS_FETCH_TIMEOUT_MS = 2000;
 const DYNAMIC_PAGE_RESOURCES = Object.freeze(
     getPageAccessibleResourceInventory().map((entry) => entry.resource)
 );
+// The loader reads the selector packs from one generated bundle.
 const DYNAMIC_RUNTIME_RESOURCES = Object.freeze([
     'runtime-core-loader.mjs',
-    ...getRuntimeModuleResources(),
+    ...require('./generate-runtime-bootstrap').withSelectorPackBundle(getRuntimeModuleResources()),
 ]);
 const PAGE_ACCESSIBLE_RESOURCES = Object.freeze([
     ...DYNAMIC_PAGE_RESOURCES,

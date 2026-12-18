@@ -7414,6 +7414,26 @@ const STORAGE_KEYS = Object.freeze({
         return false;
     }
 
+    // The extension loads features/settings-panel the first time the panel is
+    // asked for (LAZY_FEATURE_MODULES in scripts/generate-runtime-bootstrap.js),
+    // so a page where nobody opens it never parses it. The userscript ships
+    // the module inline and has no ensureFeatureModule.
+    const SETTINGS_PANEL_MODULE = 'features/settings-panel/index.js';
+    let _settingsPanelLoad = null;
+    function loadSettingsPanelRuntime() {
+        const ready = getSettingsPanelRuntime();
+        if (ready || !_settingsPanelRuntimeReady) return Promise.resolve(ready);
+        const ensure = globalThis.YTKitCore?.ensureFeatureModule;
+        if (typeof ensure !== 'function') return Promise.resolve(null);
+        if (!_settingsPanelLoad) {
+            _settingsPanelLoad = Promise.resolve()
+                .then(() => ensure(SETTINGS_PANEL_MODULE))
+                .then(() => getSettingsPanelRuntime(), () => null)
+                .finally(() => { _settingsPanelLoad = null; });
+        }
+        return _settingsPanelLoad;
+    }
+
     function isSettingsPanelOpen() {
         const runtime = getSettingsPanelRuntime();
         if (runtime?.isSettingsPanelOpen) return runtime.isSettingsPanelOpen();
@@ -7444,11 +7464,22 @@ const STORAGE_KEYS = Object.freeze({
     function setSettingsPanelOpen(open) {
         const runtime = getSettingsPanelRuntime();
         if (runtime?.setSettingsPanelOpen) return runtime.setSettingsPanelOpen(open);
-        return open ? reportSettingsPanelUnavailable() : false;
+        // Nothing loaded means no panel was ever built, so there is nothing
+        // to close.
+        if (!open) return false;
+        return openSettingsPanelWhenLoaded();
+    }
+
+    // Resolves to whatever the panel's own open returns, or false (with the
+    // unavailable toast) when the module can't be loaded.
+    async function openSettingsPanelWhenLoaded() {
+        const runtime = await loadSettingsPanelRuntime();
+        if (runtime?.setSettingsPanelOpen) return runtime.setSettingsPanelOpen(true);
+        return reportSettingsPanelUnavailable();
     }
 
     async function toggleSettingsPanel(force) {
-        const runtime = getSettingsPanelRuntime();
+        const runtime = getSettingsPanelRuntime() || (force === false ? null : await loadSettingsPanelRuntime());
         if (runtime?.toggleSettingsPanel) return runtime.toggleSettingsPanel(force);
         const wantOpen = force ?? !isSettingsPanelOpen();
         return setSettingsPanelOpen(wantOpen);
@@ -7769,16 +7800,20 @@ const STORAGE_KEYS = Object.freeze({
                 if (!message?.type || window.top !== window) return false;
 
                 if (message.type === PANEL_MESSAGE_TYPES.open) {
-                    setSettingsPanelOpen(true);
                     // Open first, then ask. The panel may already exist, in
                     // which case setSettingsPanelOpen builds nothing and the
                     // request would have nowhere to land. The key is shape
                     // checked on this side too; it crosses a process boundary.
-                    const focused = message.settingKey
-                        ? !!getSettingsPanelRuntime()?.requestSettingFocus?.(message.settingKey)
-                        : false;
-                    sendResponse?.({ ok: true, open: true, focused });
-                    return false;
+                    // The first open loads the panel module, so the answer
+                    // waits for it.
+                    void Promise.resolve(setSettingsPanelOpen(true)).then((opened) => {
+                        const runtime = getSettingsPanelRuntime();
+                        const focused = message.settingKey && runtime
+                            ? !!runtime.requestSettingFocus?.(message.settingKey)
+                            : false;
+                        sendResponse?.({ ok: true, open: !!runtime && opened !== false, focused });
+                    }, () => sendResponse?.({ ok: false, open: false, focused: false }));
+                    return true;
                 }
                 if (message.type === PANEL_MESSAGE_TYPES.close) {
                     setSettingsPanelOpen(false);

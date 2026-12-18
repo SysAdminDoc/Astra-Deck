@@ -97,6 +97,9 @@ test('every YTKitCore helper the isolated runtime reads is loaded into the isola
         }
         for (const [, name] of source.matchAll(CORE_WRITE)) publishedAtRuntime.add(name);
     }
+    // The bootstrap itself publishes what only it can do (ensureFeatureModule
+    // imports through its own allowlist and retry path) before ytkit.js runs.
+    for (const [, name] of read('runtime-bootstrap.js').matchAll(CORE_WRITE)) publishedAtRuntime.add(name);
     assert.ok(wanted.has('normalizeBlockedChannelId') && wanted.has('validateAiProviderEndpoint'),
         'the scan must see the reads this test was written for');
     assert.ok(earlierIsolatedScripts.includes('core/early-switches.js'),

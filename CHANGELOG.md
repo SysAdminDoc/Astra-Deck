@@ -17,6 +17,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Watch Time Tracker counts every tab's time. With two tabs playing at once, each tab's save could replace the other's, and seconds went missing from the day's total.
 - The Export button in the settings panel saves the same backup as the toolbar popup. It used to leave out watch progress, watch time, resume positions and per-channel speeds, and its Import now restores them too (Undo included).
 
+### Changed
+- YouTube pages have less to load before Astra starts. The settings panel's code (about 300 KB, the biggest piece of the extension) now loads the first time you open the panel instead of on every page, and the 33 small selector files load as one. Opening the panel from the popup still lands on the setting you asked for.
+
 ### Security
 - Other scripts running on YouTube can't pause your video in other tabs or take picture-in-picture away from a tab anymore. Pause Other Tabs and the picture-in-picture handoff used a channel any script on youtube.com could join, and the selector-miss and slow-rule diagnostics could be faked the same way. Tabs now signal each other through the extension's own storage, the diagnostics use an event bus page scripts can't reach, and a private window and a regular one no longer pause each other.
 

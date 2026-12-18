@@ -21,6 +21,7 @@ const {
     extractSettingsVersionFromSource
 } = require('./scripts/catalog-utils');
 const { patchManifestForFirefox } = require('./scripts/manifest-patch');
+const { withSelectorPackBundle } = require('./scripts/generate-runtime-bootstrap');
 const { COMPANION_PORT_CATALOGUE } = require('./scripts/companion-port-catalogue');
 const { buildDefaultsFromSchema } = require('./extension/core/settings-schema');
 const { ORIGIN_CATALOGUE, isOriginAvailableForProfile } = require('./extension/core/data-flow');
@@ -768,9 +769,11 @@ function getManifestWebAccessibleResources(browser = 'chromium', repoRoot = __di
     const pageResources = unique(
         getPageAccessibleResourceInventory(repoRoot).map((entry) => entry.resource)
     );
+    // The loader imports the selector packs as one generated bundle, so the
+    // bundle is exposed and the per-surface source files are not.
     const runtimeResources = unique([
         'runtime-core-loader.mjs',
-        ...getRuntimeModuleResources(repoRoot, profile),
+        ...withSelectorPackBundle(getRuntimeModuleResources(repoRoot, profile)),
     ]);
     const entries = [
         {

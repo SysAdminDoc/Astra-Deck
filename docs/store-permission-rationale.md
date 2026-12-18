@@ -250,12 +250,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 133 | `true` on every entry |
-| `store-safe` | firefox | A | 133 | omitted |
-| `chromium-store` | chromium | B | 132 | `true` on every entry |
-| `chromium-store` | firefox | B | 132 | omitted |
-| `github-full` | chromium | A | 133 | `true` on every entry |
-| `github-full` | firefox | A | 133 | omitted |
+| `store-safe` | chromium | A | 101 | `true` on every entry |
+| `store-safe` | firefox | A | 101 | omitted |
+| `chromium-store` | chromium | B | 100 | `true` on every entry |
+| `chromium-store` | firefox | B | 100 | omitted |
+| `github-full` | chromium | A | 101 | `true` on every entry |
+| `github-full` | firefox | A | 101 | omitted |
 
 #### Resource set A
 
@@ -294,39 +294,7 @@ Entry 2 resource paths:
 - `core/runtime-flags.js`
 - `core/local-ai.js`
 - `core/capability-probe.js`
-- `core/selector-packs/appShell.js`
-- `core/selector-packs/nav.js`
-- `core/selector-packs/search.js`
-- `core/selector-packs/searchResults.js`
-- `core/selector-packs/subscriptions.js`
-- `core/selector-packs/leftNav.js`
-- `core/selector-packs/feed.js`
-- `core/selector-packs/feedCard.js`
-- `core/selector-packs/feedExperimentChips.js`
-- `core/selector-packs/feedPlayables.js`
-- `core/selector-packs/feedPrompt.js`
-- `core/selector-packs/feedSponsored.js`
-- `core/selector-packs/thumbnail.js`
-- `core/selector-packs/shortsShelf.js`
-- `core/selector-packs/watch.js`
-- `core/selector-packs/relatedSidebar.js`
-- `core/selector-packs/player.js`
-- `core/selector-packs/mainVideo.js`
-- `core/selector-packs/playerChrome.js`
-- `core/selector-packs/playerSettings.js`
-- `core/selector-packs/sidebar.js`
-- `core/selector-packs/modals.js`
-- `core/selector-packs/comments.js`
-- `core/selector-packs/commentComposer.js`
-- `core/selector-packs/engagementPanels.js`
-- `core/selector-packs/transcriptPanel.js`
-- `core/selector-packs/settingsOverlay.js`
-- `core/selector-packs/profile.js`
-- `core/selector-packs/notifications.js`
-- `core/selector-packs/media.js`
-- `core/selector-packs/liveChatFrame.js`
-- `core/selector-packs/liveChat.js`
-- `core/selector-packs/liveChatPlaceholder.js`
+- `core/selector-packs.bundle.js`
 - `core/selectors.js`
 - `core/trusted-html.js`
 - `core/diagnostic-log.js`
@@ -451,39 +419,7 @@ Entry 2 resource paths:
 - `core/runtime-flags.js`
 - `core/local-ai.js`
 - `core/capability-probe.js`
-- `core/selector-packs/appShell.js`
-- `core/selector-packs/nav.js`
-- `core/selector-packs/search.js`
-- `core/selector-packs/searchResults.js`
-- `core/selector-packs/subscriptions.js`
-- `core/selector-packs/leftNav.js`
-- `core/selector-packs/feed.js`
-- `core/selector-packs/feedCard.js`
-- `core/selector-packs/feedExperimentChips.js`
-- `core/selector-packs/feedPlayables.js`
-- `core/selector-packs/feedPrompt.js`
-- `core/selector-packs/feedSponsored.js`
-- `core/selector-packs/thumbnail.js`
-- `core/selector-packs/shortsShelf.js`
-- `core/selector-packs/watch.js`
-- `core/selector-packs/relatedSidebar.js`
-- `core/selector-packs/player.js`
-- `core/selector-packs/mainVideo.js`
-- `core/selector-packs/playerChrome.js`
-- `core/selector-packs/playerSettings.js`
-- `core/selector-packs/sidebar.js`
-- `core/selector-packs/modals.js`
-- `core/selector-packs/comments.js`
-- `core/selector-packs/commentComposer.js`
-- `core/selector-packs/engagementPanels.js`
-- `core/selector-packs/transcriptPanel.js`
-- `core/selector-packs/settingsOverlay.js`
-- `core/selector-packs/profile.js`
-- `core/selector-packs/notifications.js`
-- `core/selector-packs/media.js`
-- `core/selector-packs/liveChatFrame.js`
-- `core/selector-packs/liveChat.js`
-- `core/selector-packs/liveChatPlaceholder.js`
+- `core/selector-packs.bundle.js`
 - `core/selectors.js`
 - `core/trusted-html.js`
 - `core/diagnostic-log.js`

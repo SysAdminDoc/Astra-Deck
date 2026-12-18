@@ -27,8 +27,11 @@ function walkJavaScript(dir, out = []) {
     return out;
 }
 
+// The bundle is generated from the packs, so it gets the packs' exemption.
 function isSelectorPack(relativePath) {
-    return relativePath.replace(/\\/g, '/').startsWith('extension/core/selector-packs/');
+    const normalized = relativePath.replace(/\\/g, '/');
+    return normalized.startsWith('extension/core/selector-packs/')
+        || normalized === 'extension/core/selector-packs.bundle.js';
 }
 
 function collectSelectorFindingsFromSource(source, relativePath) {

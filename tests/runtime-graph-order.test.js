@@ -208,7 +208,8 @@ test('a read before the export exists is reported, and one after it is not', () 
 
 test('every foundation module registers without calling a sibling at evaluation time', () => {
     const modules = foundationModules();
-    assert.ok(modules.length >= 70, `expected the full foundation graph, got ${modules.length}`);
+    // The 33 selector packs load as one bundle, so the graph is ~60 imports.
+    assert.ok(modules.length >= 60, `expected the full foundation graph, got ${modules.length}`);
     const forward = loadGraph(modules);
     const keys = Object.keys(forward.YTKitCore || {});
     assert.ok(keys.length > 50,

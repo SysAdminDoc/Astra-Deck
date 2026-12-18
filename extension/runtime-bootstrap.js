@@ -198,6 +198,11 @@
         ]
     }
     );
+    const LAZY_FEATURE_MODULES = Object.freeze(
+    [
+        "features/settings-panel/index.js"
+    ]
+    );
     const extensionRuntime = globalThis.chrome?.runtime || globalThis.browser?.runtime;
     const getURL = extensionRuntime?.getURL;
 
@@ -297,8 +302,9 @@
     // thrown by module code is never retried, so nothing executes twice.
     const FETCH_FAILURE = /dynamically imported module|importing a module script failed/i;
     const RETRY_PAUSES_MS = [0, 60, 250, 800];
-    const importRuntimeModule = async (modulePath) => {
-        const url = getURL(modulePath);
+    const importRuntimeModule = async (modulePath, query = '') => {
+        const url = getURL(modulePath) + query;
+        const retryJoin = query ? '&' : '?';
         let reason;
         try {
             return await import(url);
@@ -311,7 +317,7 @@
             if (!valueless && !fetchFailed) break;
             if (RETRY_PAUSES_MS[attempt]) await new Promise((resolve) => setTimeout(resolve, RETRY_PAUSES_MS[attempt]));
             try {
-                return await import(url + '?retry=' + attempt);
+                return await import(url + retryJoin + 'retry=' + attempt);
             } catch (error) {
                 reason = error;
             }
@@ -323,6 +329,34 @@
         );
         failure.module = modulePath;
         throw failure;
+    };
+
+    // On-demand feature modules (LAZY_FEATURE_MODULES). One import per module
+    // however many callers ask at once; a failed one is forgotten so the next
+    // request tries again, and it resolves false instead of throwing so a
+    // caller can say the surface is unavailable. The browser keeps a failed
+    // fetch in its module map, so a later try asks for a fresh URL.
+    const lazyFeatureLoads = new Map();
+    let lazyFeatureTries = 0;
+    const ensureFeatureModule = (modulePath) => {
+        if (!LAZY_FEATURE_MODULES.includes(modulePath)) return Promise.resolve(false);
+        let pending = lazyFeatureLoads.get(modulePath);
+        if (!pending) {
+            const query = lazyFeatureTries ? '?lazy=' + lazyFeatureTries : '';
+            lazyFeatureTries += 1;
+            pending = importRuntimeModule(modulePath, query).then(() => true, (error) => {
+                lazyFeatureLoads.delete(modulePath);
+                const reason = error?.message || String(error || 'unknown error');
+                console.error('[YTKit] feature module failed to load: ' + modulePath + ' - ' + reason);
+                globalThis.YTKitCore?.DiagnosticLog?.record?.(
+                    'feature-module-load',
+                    'feature module failed to load: ' + modulePath + ' - ' + reason
+                );
+                return false;
+            });
+            lazyFeatureLoads.set(modulePath, pending);
+        }
+        return pending;
     };
 
     const loadRuntime = async () => {
@@ -344,9 +378,11 @@
             console.error('[YTKit] Lifecycle route bridge failed to install; SPA route tokens will not advance');
         }
         bootstrapState.routeBridgeInstalled = routeBridgeInstalled;
+        if (globalThis.YTKitCore) globalThis.YTKitCore.ensureFeatureModule = ensureFeatureModule;
         const settings = await timeStage('settingsReadMs', () => settingsPromise);
         const deferredFeatureModules = optionalFeatureModules.filter((modulePath) =>
             modulePath !== 'features/download-ui/index.js'
+            && !LAZY_FEATURE_MODULES.includes(modulePath)
             && shouldLoadFeature(modulePath, settings)
         );
         stageTimings.featureModuleCount = deferredFeatureModules.length;

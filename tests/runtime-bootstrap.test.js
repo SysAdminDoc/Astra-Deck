@@ -7,6 +7,11 @@ const path = require('node:path');
 
 const repoRoot = path.join(__dirname, '..');
 const manifest = require('../extension/manifest.json');
+const {
+    SELECTOR_PACK_BUNDLE,
+    selectorPackModules,
+    withSelectorPackBundle,
+} = require('../scripts/generate-runtime-bootstrap.js');
 const bootstrapPath = path.join(repoRoot, 'extension', 'runtime-bootstrap.js');
 const loaderPath = path.join(repoRoot, 'extension', 'runtime-core-loader.mjs');
 const bootstrapSource = fs.readFileSync(bootstrapPath, 'utf8');
@@ -101,9 +106,9 @@ test('generated runtime order, manifest catalogue, and dynamic resource allowlis
     // use_dynamic_url — the real extension fails to boot. Measured, not guessed.
     assert.doesNotMatch(loaderSource, /^import '\.\//m,
         'static relative specifiers are incompatible with use_dynamic_url resources');
-    assert.deepEqual(readGeneratedLoaderModules(), generatedModules.slice(0, -1).filter(
+    assert.deepEqual(readGeneratedLoaderModules(), withSelectorPackBundle(generatedModules.slice(0, -1).filter(
         (modulePath) => !modulePath.startsWith('features/') || modulePath === 'features/download-ui/index.js'
-    ), 'the loader catalogue must track the manifest catalogue');
+    )), 'the loader catalogue must track the manifest catalogue, packs as one bundle');
     assert.match(loaderSource, /core\/browser-api\.js/);
     assert.match(loaderSource, /features\/download-ui\/index\.js/);
     assert.doesNotMatch(loaderSource, /import '\.\/ytkit\.js';/,
@@ -124,8 +129,36 @@ test('generated runtime order, manifest catalogue, and dynamic resource allowlis
     for (const modulePath of generatedModules) {
         assert.ok(fs.existsSync(path.join(repoRoot, 'extension', modulePath)),
             `${modulePath} must exist on disk`);
+    }
+    for (const modulePath of withSelectorPackBundle(generatedModules)) {
         assert.ok(warResources.has(modulePath),
             `${modulePath} must be exposed for the dynamic import URL`);
+    }
+    for (const modulePath of selectorPackModules(generatedModules)) {
+        assert.ok(!warResources.has(modulePath),
+            `${modulePath} is read from ${SELECTOR_PACK_BUNDLE}, so it must not be exposed on its own`);
+    }
+});
+
+// One import for the packs instead of 33. The bundle has to run exactly what
+// the separate files ran, in the same order, or a surface goes missing.
+test('the selector-pack bundle registers every surface the pack files do', () => {
+    const vm = require('node:vm');
+    const register = (sources) => {
+        const context = vm.createContext({});
+        context.globalThis = context;
+        for (const source of sources) vm.runInContext(source, context);
+        return context.YTKitCore.SurfacePackRegistry;
+    };
+    const packs = selectorPackModules(readGeneratedModules());
+    assert.equal(packs.length, 33);
+    const separate = register(packs.map((modulePath) =>
+        fs.readFileSync(path.join(repoRoot, 'extension', modulePath), 'utf8')));
+    const bundled = register([fs.readFileSync(path.join(repoRoot, 'extension', SELECTOR_PACK_BUNDLE), 'utf8')]);
+    assert.deepEqual([...bundled.keys()], [...separate.keys()], 'same surfaces, same order');
+    for (const [surface, pack] of separate) {
+        assert.deepEqual(JSON.parse(JSON.stringify(bundled.get(surface))), JSON.parse(JSON.stringify(pack)),
+            `${surface} must match its pack file`);
     }
 });
 

@@ -1422,9 +1422,10 @@ test('v4.5.3: manifest declares no keyboard shortcuts (Chrome + Firefox patched)
     );
     assert.deepEqual(
         ffManifest.web_accessible_resources.flatMap((entry) => entry.resources),
-        ['icons/32.png', 'assets/cat.gif', 'runtime-core-loader.mjs', ...runtimeModules(
-            manifest.content_scripts.find((entry) => runtimeModules(entry).includes('ytkit.js'))
-        )],
+        ['icons/32.png', 'assets/cat.gif', 'runtime-core-loader.mjs', ...require('../scripts/generate-runtime-bootstrap.js')
+            .withSelectorPackBundle(runtimeModules(
+                manifest.content_scripts.find((entry) => runtimeModules(entry).includes('ytkit.js'))
+            ))],
         'Firefox must retain the exact page-resource allowlist'
     );
 
@@ -3207,7 +3208,9 @@ test('build-extension gates web_accessible_resources policy for every profile', 
         path.join(__dirname, '..', 'extension', 'manifest.json'),
         'utf8',
     ));
-    const runtimeResources = builder.getRuntimeModuleResources();
+    // The loader reads the selector packs from one generated bundle.
+    const { withSelectorPackBundle } = require('../scripts/generate-runtime-bootstrap.js');
+    const runtimeResources = withSelectorPackBundle(builder.getRuntimeModuleResources());
     const matches = [
         'https://www.youtube.com/*',
         'https://youtube.com/*',
@@ -3241,9 +3244,9 @@ test('build-extension gates web_accessible_resources policy for every profile', 
         'source manifest WAR must match the reviewed build policy exactly');
 
     for (const profile of ['store-safe', 'chromium-store', 'github-full']) {
-        const profileRuntimeResources = builder.getRuntimeModuleResources(
+        const profileRuntimeResources = withSelectorPackBundle(builder.getRuntimeModuleResources(
             path.join(__dirname, '..'), profile
-        );
+        ));
         const expectedProfileChromiumWar = profile === 'chromium-store'
             ? builder.getManifestWebAccessibleResources('chromium', path.join(__dirname, '..'), profile)
             : expectedChromiumWar;
@@ -8341,7 +8344,10 @@ test('v4.20.0 userscript host runs the extension files in the extension order', 
     const foundationAt = loader.indexOf('export const FOUNDATION_MODULES = Object.freeze(');
     assert.ok(foundationAt > -1, 'runtime-core-loader.mjs must declare FOUNDATION_MODULES');
     const foundation = JSON.parse(loader.slice(loader.indexOf('[', foundationAt), loader.indexOf(']', foundationAt) + 1));
-    assert.deepEqual(modules.foundation, foundation,
+    // The extension imports the selector packs as one generated bundle; the
+    // userscript runs the same pack files one by one.
+    const { withSelectorPackBundle } = require('../scripts/generate-runtime-bootstrap.js');
+    assert.deepEqual(withSelectorPackBundle(modules.foundation), foundation,
         'the userscript foundation must be the extension core loader list, in order');
 
     const runtime = runtimeModules(manifest.content_scripts.find((entry) =>
