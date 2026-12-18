@@ -8,6 +8,8 @@ const path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process');
 const WebSocket = require('ws');
 
+const { firefoxCompanionFencePrefs } = require('./companion-fence');
+
 const DEFAULT_COMMAND_TIMEOUT_MS = 30000;
 const DEFAULT_STARTUP_TIMEOUT_MS = 20000;
 
@@ -260,6 +262,31 @@ async function startFirefoxSession(options) {
     throw lastError;
 }
 
+// Every session's profile carries the companion fence, applied after the
+// lane's own prefs so no lane can drop it: Astra Downloader builds after
+// 2.18.1 pair any extension ID that asks (scripts/companion-fence.js).
+function firefoxSessionCapabilities(options = {}) {
+    return {
+        alwaysMatch: {
+            browserName: 'firefox',
+            webSocketUrl: true,
+            acceptInsecureCerts: false,
+            pageLoadStrategy: 'normal',
+            'moz:firefoxOptions': {
+                binary: options.firefox,
+                args: options.headed ? [] : ['-headless'],
+                prefs: {
+                    'browser.shell.checkDefaultBrowser': false,
+                    'browser.startup.homepage_override.mstone': 'ignore',
+                    'datareporting.policy.dataSubmissionPolicyBypassNotification': true,
+                    ...options.prefs,
+                    ...firefoxCompanionFencePrefs()
+                }
+            }
+        }
+    };
+}
+
 async function startFirefoxSessionOnce(options) {
     const geckodriver = resolveGeckodriverExecutable(options.geckodriver || '');
     const port = await reserveLoopbackPort();
@@ -298,30 +325,10 @@ async function startFirefoxSessionOnce(options) {
     let client = null;
     try {
         await waitForWebDriver(port, options.startupTimeoutMs || DEFAULT_STARTUP_TIMEOUT_MS);
-        const firefoxArgs = options.headed ? [] : ['-headless'];
         const value = await requestJson(`http://127.0.0.1:${port}/session`, {
             method: 'POST',
             timeoutMs: options.startupTimeoutMs || DEFAULT_STARTUP_TIMEOUT_MS,
-            body: {
-                capabilities: {
-                    alwaysMatch: {
-                        browserName: 'firefox',
-                        webSocketUrl: true,
-                        acceptInsecureCerts: false,
-                        pageLoadStrategy: 'normal',
-                        'moz:firefoxOptions': {
-                            binary: options.firefox,
-                            args: firefoxArgs,
-                            prefs: {
-                                'browser.shell.checkDefaultBrowser': false,
-                                'browser.startup.homepage_override.mstone': 'ignore',
-                                'datareporting.policy.dataSubmissionPolicyBypassNotification': true,
-                                ...options.prefs
-                            }
-                        }
-                    }
-                }
-            }
+            body: { capabilities: firefoxSessionCapabilities(options) }
         });
         sessionId = value?.sessionId || '';
         const capabilities = value?.capabilities || {};
@@ -539,6 +546,7 @@ module.exports = {
     clickElementExpression,
     evaluateJson,
     executableCandidates,
+    firefoxSessionCapabilities,
     killProcessTree,
     pressEnterElementExpression,
     remotePrimitive,

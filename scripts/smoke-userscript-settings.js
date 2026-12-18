@@ -22,6 +22,7 @@ const {
     sleep,
     waitForDevTools
 } = require('./smoke-chromium-optional-hosts');
+const { companionFenceArgs, proveChromiumCompanionFence } = require('./companion-fence');
 
 const { LIBRARIES } = require('../sync-userscript');
 
@@ -316,11 +317,10 @@ async function checkDiagnostics(client, timeoutMs) {
     return result;
 }
 
-async function runCandidate(candidate, fixturePath, timeoutMs) {
-    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-userscript-settings-profile-'));
-    const port = await reserveLoopbackPort();
-    const fixtureUrl = `file:///${fixturePath.split(path.sep).join('/')}`;
-    const proc = spawn(candidate.path, [
+// The browser starts on about:blank with the companion fence flags; the
+// fixture only loads once the fence is proven from inside the page.
+function settingsBrowserArgs(profile, port) {
+    return [
         `--user-data-dir=${profile}`,
         `--remote-debugging-port=${port}`,
         '--no-first-run',
@@ -329,22 +329,37 @@ async function runCandidate(candidate, fixturePath, timeoutMs) {
         '--allow-file-access-from-files',
         '--headless=new',
         '--disable-gpu',
-        fixtureUrl
-    ], { cwd: REPO_ROOT, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+        ...companionFenceArgs(),
+        'about:blank'
+    ];
+}
+
+async function openFixtureBehindFence(client, fixtureUrl, prove = proveChromiumCompanionFence) {
+    const companionFence = await prove(client);
+    await client.send('Page.navigate', { url: fixtureUrl });
+    return companionFence;
+}
+
+async function runCandidate(candidate, fixturePath, timeoutMs) {
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-userscript-settings-profile-'));
+    const port = await reserveLoopbackPort();
+    const fixtureUrl = `file:///${fixturePath.split(path.sep).join('/')}`;
+    const proc = spawn(candidate.path, settingsBrowserArgs(profile, port),
+        { cwd: REPO_ROOT, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     let client = null;
     try {
         await waitForDevTools(port, timeoutMs);
         const deadline = Date.now() + timeoutMs;
         let page;
         while (Date.now() < deadline && !page) {
-            page = (await fetchJsonFromDevTools(port, '/json/list')).find((target) =>
-                target.type === 'page' && String(target.url).includes('fixture.html'));
+            page = (await fetchJsonFromDevTools(port, '/json/list')).find((target) => target.type === 'page');
             if (!page) await sleep(100);
         }
         if (!page) throw new Error('Could not find the userscript fixture page');
         client = await connectCdp(page.webSocketDebuggerUrl);
         await client.send('Runtime.enable');
         await client.send('Page.enable');
+        const companionFence = await openFixtureBehindFence(client, fixtureUrl);
         try {
             await waitForExpression(client, 'Boolean(window.ytkit && globalThis.__astraSmokeMenu?.length)',
                 timeoutMs, 'userscript runtime startup');
@@ -372,7 +387,7 @@ async function runCandidate(candidate, fixturePath, timeoutMs) {
         for (const state of STATES) states[state.name] = await auditState(client, state);
         const diagnostics = await checkDiagnostics(client, timeoutMs);
         await capture(client, 'diagnostics-copied');
-        return { browser: candidate.label, states, diagnostics };
+        return { browser: candidate.label, companionFence, states, diagnostics };
     } finally {
         client?.close();
         killProcessTree(proc);
@@ -393,6 +408,7 @@ async function main(argv = process.argv.slice(2)) {
         for (const candidate of candidates) {
             try {
                 const result = await runCandidate(candidate, fixturePath, options.timeoutMs);
+                console.log(`[smoke-userscript-settings] companion fence proven: ${result.companionFence.blocked} companion endpoints blocked`);
                 console.log(
                     `[smoke-userscript-settings] PASS — ${result.browser}; `
                     + '11 pages rendered at 1440x900 dark/light and 1920x1080 dark without clipping or overflow; '
@@ -418,4 +434,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { STATES, auditState, main, parseArgs };
+module.exports = { STATES, auditState, main, openFixtureBehindFence, parseArgs, settingsBrowserArgs };

@@ -25,6 +25,7 @@ const {
     waitForContext,
     waitForJson
 } = require('./firefox-webdriver');
+const { proveFirefoxCompanionFence } = require('./companion-fence');
 const {
     AD_SELECTORS,
     resolveFirefoxExecutable
@@ -473,9 +474,21 @@ function assertManagerFixture(manager, state, parserRequestObserved) {
     if (failures.length) throw new Error(`${manager.name}: ${failures.join('; ')}`);
 }
 
+// The userscript's MediaDL code reaches the companion through the manager's
+// GM_xmlhttpRequest, which leaves from this Firefox profile. The profile
+// carries the fence prefs (firefox-webdriver.js); this proves them from inside
+// Firefox before the manager or the userscript is installed.
+async function proveFenceBeforeInstall(client, prove) {
+    const tree = await client.command('browsingContext.getTree', {});
+    const context = tree.contexts?.[0]?.context;
+    if (!context) throw new Error('Firefox session has no top-level context for the companion fence check');
+    return prove(client, context);
+}
+
 async function runManager(manager, options, firefox, xpiPath, dependencies = {}) {
     const openFixture = dependencies.startFixtureServer || startFixtureServer;
     const openFirefox = dependencies.startFirefoxSession || startFirefoxSession;
+    const proveFence = dependencies.proveCompanionFence || proveFirefoxCompanionFence;
     const fixture = await openFixture();
     const token = `${manager.id}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     let session = null;
@@ -490,6 +503,7 @@ async function runManager(manager, options, firefox, xpiPath, dependencies = {})
             startupTimeoutMs: Math.min(options.timeoutMs, 30000)
         });
         const { client } = session;
+        const companionFence = await proveFenceBeforeInstall(client, proveFence);
         const installed = await client.command('webExtension.install', {
             extensionData: { type: 'archivePath', path: xpiPath.split(path.sep).join('/') }
         });
@@ -549,6 +563,7 @@ async function runManager(manager, options, firefox, xpiPath, dependencies = {})
         const result = {
             browser: 'Firefox',
             browserVersion: session.browserVersion,
+            companionFence,
             contract: CONTRACT,
             desktopOnly: true,
             extensionId: installed.extension,
@@ -588,6 +603,7 @@ async function runManager(manager, options, firefox, xpiPath, dependencies = {})
 async function runTamperedManager(manager, options, firefox, xpiPath, dependencies = {}) {
     const openFixture = dependencies.startFixtureServer || startFixtureServer;
     const openFirefox = dependencies.startFirefoxSession || startFirefoxSession;
+    const proveFence = dependencies.proveCompanionFence || proveFirefoxCompanionFence;
     const fixture = await openFixture({ tamper: TAMPERED_LIBRARY });
     let session = null;
     try {
@@ -601,6 +617,7 @@ async function runTamperedManager(manager, options, firefox, xpiPath, dependenci
             startupTimeoutMs: Math.min(options.timeoutMs, 30000)
         });
         const { client } = session;
+        await proveFenceBeforeInstall(client, proveFence);
         await client.command('webExtension.install', {
             extensionData: { type: 'archivePath', path: xpiPath.split(path.sep).join('/') }
         });

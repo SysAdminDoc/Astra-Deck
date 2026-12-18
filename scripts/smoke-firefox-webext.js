@@ -15,6 +15,11 @@ const { spawn, spawnSync } = require('node:child_process');
 
 const { createFirefoxStage } = require('./check-firefox-webext');
 const {
+    findListeningCompanionPorts,
+    firefoxCompanionFencePrefs,
+    proveFirefoxCompanionFence
+} = require('./companion-fence');
+const {
     captureScreenshot,
     clickElementExpression,
     evaluateJson,
@@ -190,6 +195,9 @@ function buildWebExtRunArgs(stageDir, firefox, opts) {
     if (opts.manualOptionalHosts) {
         args.push('--pref', firefoxUuidPreference(opts.extensionUuid));
     }
+    for (const [name, value] of Object.entries(firefoxCompanionFencePrefs())) {
+        args.push('--pref', `${name}=${value}`);
+    }
     if (!opts.headed) args.push('--arg=-headless');
     return args;
 }
@@ -208,6 +216,17 @@ function killProcessTree(proc) {
 
 function hasStartupFailure(output) {
     return /WebExtError|ExtensionError|Failed to start Firefox|Error:|TypeError:|ReferenceError:/i.test(output);
+}
+
+// The headed web-ext lane has no automation channel to run the in-browser
+// fence proof, so it carries the fence prefs and refuses to start while
+// anything listens on a companion port.
+async function assertNoCompanionListening(findListening = findListeningCompanionPorts) {
+    const listening = await findListening();
+    if (listening.length) {
+        throw new Error(`Something is listening on companion port ${listening.join(', ')} (a running Astra Downloader). `
+            + 'The manual lane cannot prove its fence from inside Firefox, so quit Astra Downloader and run it again.');
+    }
 }
 
 function runManualFirefoxSmoke(opts, firefox, stageRoot, stageDir, manifest) {
@@ -435,9 +454,11 @@ async function injectDeterministicAdShell(client, context, timeoutMs = 15000) {
     });
 }
 
-async function runAutomatedFirefoxSmoke(opts, firefox, stageRoot, stageDir, manifest) {
-    resolveGeckodriverExecutable(opts.geckodriver);
-    const session = await startFirefoxSession({
+async function runAutomatedFirefoxSmoke(opts, firefox, stageRoot, stageDir, manifest, dependencies = {}) {
+    const openFirefox = dependencies.startFirefoxSession || startFirefoxSession;
+    const proveFence = dependencies.proveCompanionFence || proveFirefoxCompanionFence;
+    if (!dependencies.startFirefoxSession) resolveGeckodriverExecutable(opts.geckodriver);
+    const session = await openFirefox({
         cwd: REPO_ROOT,
         firefox,
         geckodriver: opts.geckodriver,
@@ -455,6 +476,12 @@ async function runAutomatedFirefoxSmoke(opts, firefox, stageRoot, stageDir, mani
     });
     const { client } = session;
     try {
+        const tree = await client.command('browsingContext.getTree', {});
+        let context = tree.contexts?.[0]?.context;
+        if (!context) throw new Error('Firefox WebDriver session has no top-level browsing context');
+        // Before the extension exists in this profile: every companion port
+        // must be unreachable from inside Firefox.
+        const companionFence = await proveFence(client, context);
         await client.command('session.subscribe', {
             events: [
                 'network.beforeRequestSent',
@@ -469,9 +496,6 @@ async function runAutomatedFirefoxSmoke(opts, firefox, stageRoot, stageDir, mani
         if (installed.extension !== FIREFOX_GECKO_ID) {
             throw new Error(`Firefox installed unexpected extension id: ${installed.extension}`);
         }
-        const tree = await client.command('browsingContext.getTree', {});
-        let context = tree.contexts?.[0]?.context;
-        if (!context) throw new Error('Firefox WebDriver session has no top-level browsing context');
         await client.command('browsingContext.setViewport', {
             context,
             viewport: { width: 1440, height: 900 },
@@ -610,6 +634,7 @@ async function runAutomatedFirefoxSmoke(opts, firefox, stageRoot, stageDir, mani
         const result = {
             browser: 'Firefox',
             browserVersion: session.browserVersion,
+            companionFence,
             desktopOnly: true,
             dnrProbe,
             enabledRulesets: [ZERO_AD_RULESET_ID],
@@ -644,6 +669,7 @@ async function runAutomatedFirefoxSmoke(opts, firefox, stageRoot, stageDir, mani
 
 async function runFirefoxSmoke(opts) {
     const firefox = resolveFirefoxExecutable(opts.firefox);
+    if (opts.manualOptionalHosts) await assertNoCompanionListening();
     const stageRoot = opts.stageRoot || fs.mkdtempSync(path.join(os.tmpdir(), 'astra-firefox-smoke-'));
     fs.mkdirSync(stageRoot, { recursive: true });
     const stageDir = createFirefoxStage('store-safe', stageRoot);
@@ -667,6 +693,12 @@ async function main(argv = process.argv.slice(2)) {
         return result;
     }
     console.log(
+        `[smoke-firefox-webext] companion fence proven: ${result.companionFence.blocked} companion endpoints blocked`
+        + (result.companionFence.livePorts.length
+            ? `, including the running Astra Downloader on ${result.companionFence.livePorts.join(', ')}`
+            : '')
+    );
+    console.log(
         `[smoke-firefox-webext] PASS — Firefox ${result.browserVersion} loaded ${result.extensionId}; `
         + `${result.enabledRulesets.join(', ')} enabled; matching request blocked (${result.dnrProbe.errorText}); `
         + 'ad shells collapsed; home/search/SPA player intact'
@@ -688,6 +720,7 @@ module.exports = {
     FIREFOX_OPTIONAL_HOST_UUID,
     MANUAL_OPTIONAL_HOST_TIMEOUT_MS,
     ZERO_AD_RULESET_ID,
+    assertNoCompanionListening,
     assertPageSnapshot,
     firefoxWatchLinkNodeExpression,
     firefoxWatchLinkExpression,
@@ -705,5 +738,6 @@ module.exports = {
     parseArgs,
     proveMatchingRequestBlocked,
     resolveFirefoxExecutable,
+    runAutomatedFirefoxSmoke,
     runFirefoxSmoke
 };
