@@ -127,7 +127,7 @@
     "multimatch": "file:./scripts/npm-stubs/multimatch",
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
-    "web-ext": "10.7.0",
+    "web-ext": "10.10.0",
     "ws": "8.23.1"
   },
   "overrides": {
