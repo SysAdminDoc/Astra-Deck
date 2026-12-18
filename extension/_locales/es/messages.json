@@ -959,13 +959,13 @@
     "message": "Astra Downloader está en marcha pero aún no está emparejado con el userscript."
   },
   "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "En Astra Downloader, abre Browser extension y elige Pair userscript, y luego elige Comprobar de nuevo aquí abajo."
+    "message": "En Astra Downloader, abre Extensión del navegador y elige Pair userscript, y luego elige Comprobar de nuevo aquí abajo."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader está en marcha pero aún no se ha emparejado con esta copia de Astra Deck."
   },
   "dlFailureExtensionPairingClosedAdvice": {
-    "message": "En Astra Downloader, abre Browser extension y elige Allow extension pairing, y luego elige Comprobar de nuevo aquí antes de dos minutos."
+    "message": "En Astra Downloader, abre Extensión del navegador y elige Allow extension pairing, y luego elige Comprobar de nuevo aquí antes de dos minutos."
   },
   "dlFailureFallbackAdvice": {
     "message": "Abre el diagnóstico de Astra Downloader y vuelve a intentarlo."
@@ -1271,7 +1271,7 @@
     "message": "Astra Downloader está en marcha pero no se emparejó. Elige primero Pair userscript allí y vuelve a comprobar antes de dos minutos."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader está en marcha y necesita emparejarse una vez con el userscript. En Astra Downloader, abre Browser extension y elige Pair userscript, y luego elige Comprobar de nuevo aquí antes de dos minutos. El emparejamiento necesita Astra Downloader 2.16.0 o posterior, que instala el botón Descargar instalador de abajo."
+    "message": "Astra Downloader está en marcha y necesita emparejarse una vez con el userscript. En Astra Downloader, abre Extensión del navegador y elige Pair userscript, y luego elige Comprobar de nuevo aquí antes de dos minutos. El emparejamiento necesita Astra Downloader 2.16.0 o posterior, que instala el botón Descargar instalador de abajo."
   },
   "dlLocalOptionsTitle": {
     "message": "Mostrar opciones de descarga local",

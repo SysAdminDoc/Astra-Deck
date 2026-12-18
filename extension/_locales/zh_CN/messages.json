@@ -959,13 +959,13 @@
     "message": "Astra Downloader 正在运行，但尚未与用户脚本配对。"
   },
   "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "请在 Astra Downloader 中打开 Browser extension 并选择 Pair userscript，然后选择下方的“重新检查”。"
+    "message": "请在 Astra Downloader 中打开 “浏览器扩展” 并选择 Pair userscript，然后选择下方的“重新检查”。"
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader 正在运行，但尚未与此 Astra Deck 副本配对。"
   },
   "dlFailureExtensionPairingClosedAdvice": {
-    "message": "请在 Astra Downloader 中打开 Browser extension 并选择 Allow extension pairing，然后在两分钟内回到这里选择“重新检查”。"
+    "message": "请在 Astra Downloader 中打开 “浏览器扩展” 并选择 Allow extension pairing，然后在两分钟内回到这里选择“重新检查”。"
   },
   "dlFailureFallbackAdvice": {
     "message": "请打开 Astra Downloader 的诊断，然后重试。"
@@ -1271,7 +1271,7 @@
     "message": "Astra Downloader 正在运行，但没有完成配对。请先在其中选择 Pair userscript，然后在两分钟内再次检查。"
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader 正在运行，需要与用户脚本配对一次。在 Astra Downloader 中打开 Browser extension 并选择 Pair userscript，然后在两分钟内回到这里选择“重新检查”。配对需要 Astra Downloader 2.16.0 或更高版本，下方的“下载安装程序”会安装它。"
+    "message": "Astra Downloader 正在运行，需要与用户脚本配对一次。在 Astra Downloader 中打开 “浏览器扩展” 并选择 Pair userscript，然后在两分钟内回到这里选择“重新检查”。配对需要 Astra Downloader 2.16.0 或更高版本，下方的“下载安装程序”会安装它。"
   },
   "dlLocalOptionsTitle": {
     "message": "显示本地下载选项",

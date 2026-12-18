@@ -959,13 +959,13 @@
     "message": "O Astra Downloader está em execução, mas ainda não foi pareado com o userscript."
   },
   "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "No Astra Downloader, abra Browser extension e escolha Pair userscript, depois escolha Verificar novamente abaixo."
+    "message": "No Astra Downloader, abra Extensão do navegador e escolha Pair userscript, depois escolha Verificar novamente abaixo."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "O Astra Downloader está em execução, mas ainda não foi pareado com esta cópia do Astra Deck."
   },
   "dlFailureExtensionPairingClosedAdvice": {
-    "message": "No Astra Downloader, abra Browser extension e escolha Allow extension pairing, depois escolha Verificar novamente aqui em até dois minutos."
+    "message": "No Astra Downloader, abra Extensão do navegador e escolha Allow extension pairing, depois escolha Verificar novamente aqui em até dois minutos."
   },
   "dlFailureFallbackAdvice": {
     "message": "Abra o diagnóstico do Astra Downloader e tente de novo."
@@ -1271,7 +1271,7 @@
     "message": "O Astra Downloader está em execução, mas não pareou. Escolha Pair userscript nele primeiro e verifique de novo em até dois minutos."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "O Astra Downloader está em execução e precisa ser pareado uma vez com o userscript. No Astra Downloader, abra Browser extension e escolha Pair userscript, depois escolha Verificar novamente aqui em até dois minutos. O pareamento precisa do Astra Downloader 2.16.0 ou mais recente, que Baixar instalador, abaixo, instala."
+    "message": "O Astra Downloader está em execução e precisa ser pareado uma vez com o userscript. No Astra Downloader, abra Extensão do navegador e escolha Pair userscript, depois escolha Verificar novamente aqui em até dois minutos. O pareamento precisa do Astra Downloader 2.16.0 ou mais recente, que Baixar instalador, abaixo, instala."
   },
   "dlLocalOptionsTitle": {
     "message": "Mostrar opções de download local",

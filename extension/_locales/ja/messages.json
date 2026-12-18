@@ -959,13 +959,13 @@
     "message": "Astra Downloader は動作していますが、まだユーザースクリプトとペアリングされていません。"
   },
   "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "Astra Downloader で Browser extension を開いて Pair userscript を選び、下の「再確認」を選んでください。"
+    "message": "Astra Downloader で 「ブラウザー拡張機能」を開いて Pair userscript を選び、下の「再確認」を選んでください。"
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader は動作していますが、この Astra Deck とはまだペアリングされていません。"
   },
   "dlFailureExtensionPairingClosedAdvice": {
-    "message": "Astra Downloader で Browser extension を開いて Allow extension pairing を選び、2 分以内にここで「再確認」を選んでください。"
+    "message": "Astra Downloader で 「ブラウザー拡張機能」を開いて Allow extension pairing を選び、2 分以内にここで「再確認」を選んでください。"
   },
   "dlFailureFallbackAdvice": {
     "message": "Astra Downloader の診断を開いてから、もう一度お試しください。"
@@ -1271,7 +1271,7 @@
     "message": "Astra Downloader は起動していますが、ペアリングされませんでした。先に Astra Downloader で Pair userscript を選び、2 分以内にもう一度確認してください。"
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader は起動していますが、ユーザースクリプトと一度ペアリングする必要があります。Astra Downloader で Browser extension を開いて Pair userscript を選び、2 分以内にここで「再確認」を選んでください。ペアリングには Astra Downloader 2.16.0 以降が必要で、下の「セットアップをダウンロード」でインストールできます。"
+    "message": "Astra Downloader は起動していますが、ユーザースクリプトと一度ペアリングする必要があります。Astra Downloader で 「ブラウザー拡張機能」を開いて Pair userscript を選び、2 分以内にここで「再確認」を選んでください。ペアリングには Astra Downloader 2.16.0 以降が必要で、下の「セットアップをダウンロード」でインストールできます。"
   },
   "dlLocalOptionsTitle": {
     "message": "ローカルダウンロードのオプションを表示",

@@ -959,13 +959,13 @@
     "message": "Astra Downloader fonctionne mais n’est pas encore appairé avec le userscript."
   },
   "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "Dans Astra Downloader, ouvrez Browser extension et choisissez Pair userscript, puis choisissez Vérifier à nouveau ci-dessous."
+    "message": "Dans Astra Downloader, ouvrez Extension du navigateur et choisissez Pair userscript, puis choisissez Vérifier à nouveau ci-dessous."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader fonctionne mais n’est pas encore appairé avec cette copie d’Astra Deck."
   },
   "dlFailureExtensionPairingClosedAdvice": {
-    "message": "Dans Astra Downloader, ouvrez Browser extension et choisissez Allow extension pairing, puis choisissez Vérifier à nouveau ici dans les deux minutes."
+    "message": "Dans Astra Downloader, ouvrez Extension du navigateur et choisissez Allow extension pairing, puis choisissez Vérifier à nouveau ici dans les deux minutes."
   },
   "dlFailureFallbackAdvice": {
     "message": "Ouvrez les diagnostics d’Astra Downloader, puis réessayez."
@@ -1271,7 +1271,7 @@
     "message": "Astra Downloader est lancé mais ne s'est pas appairé. Choisissez d'abord Pair userscript dans l'application, puis vérifiez à nouveau dans les deux minutes."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader est lancé et doit être appairé une fois avec le userscript. Dans Astra Downloader, ouvrez Browser extension et choisissez Pair userscript, puis choisissez Vérifier à nouveau ici dans les deux minutes. L'appairage demande Astra Downloader 2.16.0 ou plus récent, que Télécharger l’installateur, ci-dessous, installe."
+    "message": "Astra Downloader est lancé et doit être appairé une fois avec le userscript. Dans Astra Downloader, ouvrez Extension du navigateur et choisissez Pair userscript, puis choisissez Vérifier à nouveau ici dans les deux minutes. L'appairage demande Astra Downloader 2.16.0 ou plus récent, que Télécharger l’installateur, ci-dessous, installe."
   },
   "dlLocalOptionsTitle": {
     "message": "Afficher les options de téléchargement local",

@@ -959,13 +959,13 @@
     "message": "Astra Downloader قيد التشغيل لكنه لم يقترن بالبرنامج النصي بعد."
   },
   "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "في Astra Downloader افتح Browser extension واختر Pair userscript، ثم اختر التحقق مرة أخرى أدناه."
+    "message": "في Astra Downloader افتح امتداد المتصفح واختر Pair userscript، ثم اختر التحقق مرة أخرى أدناه."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader قيد التشغيل لكنه لم يقترن بنسخة Astra Deck هذه بعد."
   },
   "dlFailureExtensionPairingClosedAdvice": {
-    "message": "في Astra Downloader افتح Browser extension واختر Allow extension pairing، ثم اختر التحقق مرة أخرى هنا خلال دقيقتين."
+    "message": "في Astra Downloader افتح امتداد المتصفح واختر Allow extension pairing، ثم اختر التحقق مرة أخرى هنا خلال دقيقتين."
   },
   "dlFailureFallbackAdvice": {
     "message": "افتح تشخيصات Astra Downloader ثم أعد المحاولة."
@@ -1271,7 +1271,7 @@
     "message": "يعمل Astra Downloader لكنه لم يقترن. اختر Pair userscript فيه أولًا، ثم تحقق مرة أخرى خلال دقيقتين."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "يعمل Astra Downloader ويحتاج إلى الاقتران بالبرنامج النصي مرة واحدة. في Astra Downloader افتح Browser extension واختر Pair userscript، ثم اختر التحقق مرة أخرى هنا خلال دقيقتين. يتطلب الاقتران Astra Downloader 2.16.0 أو أحدث، ويثبّته زر تنزيل ملف الإعداد أدناه."
+    "message": "يعمل Astra Downloader ويحتاج إلى الاقتران بالبرنامج النصي مرة واحدة. في Astra Downloader افتح امتداد المتصفح واختر Pair userscript، ثم اختر التحقق مرة أخرى هنا خلال دقيقتين. يتطلب الاقتران Astra Downloader 2.16.0 أو أحدث، ويثبّته زر تنزيل ملف الإعداد أدناه."
   },
   "dlLocalOptionsTitle": {
     "message": "إظهار خيارات التنزيل المحلي",

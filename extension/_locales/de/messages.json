@@ -959,13 +959,13 @@
     "message": "Astra Downloader läuft, ist aber noch nicht mit dem Userscript gekoppelt."
   },
   "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "Öffnen Sie in Astra Downloader „Browser extension“ und wählen Sie „Pair userscript“. Wählen Sie dann unten „Erneut prüfen“."
+    "message": "Öffnen Sie in Astra Downloader „Browser-Erweiterung“ und wählen Sie „Userscript koppeln“. Wählen Sie dann unten „Erneut prüfen“."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader läuft, ist aber noch nicht mit dieser Kopie von Astra Deck gekoppelt."
   },
   "dlFailureExtensionPairingClosedAdvice": {
-    "message": "Öffnen Sie in Astra Downloader „Browser extension“ und wählen Sie „Allow extension pairing“. Wählen Sie dann hier innerhalb von zwei Minuten „Erneut prüfen“."
+    "message": "Öffnen Sie in Astra Downloader „Browser-Erweiterung“ und wählen Sie „Erweiterungskopplung erlauben“. Wählen Sie dann hier innerhalb von zwei Minuten „Erneut prüfen“."
   },
   "dlFailureFallbackAdvice": {
     "message": "Öffnen Sie die Diagnose von Astra Downloader und versuchen Sie es dann erneut."
@@ -1268,10 +1268,10 @@
     "message": "Starten Sie den Dienst erneut, falls der Downloader bereits installiert ist."
   },
   "dlInstallUserscriptNotPairedHint": {
-    "message": "Astra Downloader läuft, wurde aber nicht gekoppelt. Wähle dort zuerst „Pair userscript“ und prüfe dann innerhalb von zwei Minuten erneut."
+    "message": "Astra Downloader läuft, wurde aber nicht gekoppelt. Wähle dort zuerst „Userscript koppeln“ und prüfe dann innerhalb von zwei Minuten erneut."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader läuft und muss einmal mit dem Userscript gekoppelt werden. Öffne in Astra Downloader „Browser extension“ und wähle „Pair userscript“, dann hier innerhalb von zwei Minuten „Erneut prüfen“. Die Kopplung braucht Astra Downloader 2.16.0 oder neuer, das „Setup herunterladen“ unten installiert."
+    "message": "Astra Downloader läuft und muss einmal mit dem Userscript gekoppelt werden. Öffne in Astra Downloader „Browser-Erweiterung“ und wähle „Userscript koppeln“, dann hier innerhalb von zwei Minuten „Erneut prüfen“. Die Kopplung braucht Astra Downloader 2.16.0 oder neuer, das „Setup herunterladen“ unten installiert."
   },
   "dlLocalOptionsTitle": {
     "message": "Lokale Download-Optionen anzeigen",

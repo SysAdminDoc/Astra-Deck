@@ -959,13 +959,13 @@
     "message": "Astra Downloader запущен, но ещё не сопряжён с юзерскриптом."
   },
   "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "В Astra Downloader откройте Browser extension и выберите Pair userscript, затем нажмите «Проверить снова» ниже."
+    "message": "В Astra Downloader откройте «Расширение браузера» и выберите Pair userscript, затем нажмите «Проверить снова» ниже."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader запущен, но ещё не сопряжён с этой копией Astra Deck."
   },
   "dlFailureExtensionPairingClosedAdvice": {
-    "message": "В Astra Downloader откройте Browser extension и выберите Allow extension pairing, затем в течение двух минут нажмите здесь «Проверить снова»."
+    "message": "В Astra Downloader откройте «Расширение браузера» и выберите Allow extension pairing, затем в течение двух минут нажмите здесь «Проверить снова»."
   },
   "dlFailureFallbackAdvice": {
     "message": "Откройте диагностику Astra Downloader и повторите попытку."
@@ -1271,7 +1271,7 @@
     "message": "Astra Downloader запущен, но сопряжение не прошло. Сначала выберите в нём Pair userscript, затем проверьте снова в течение двух минут."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader запущен, и его нужно один раз сопрячь с юзерскриптом. В Astra Downloader откройте Browser extension и выберите Pair userscript, затем в течение двух минут нажмите здесь «Проверить снова». Для сопряжения нужен Astra Downloader 2.16.0 или новее, его устанавливает кнопка «Скачать установщик» ниже."
+    "message": "Astra Downloader запущен, и его нужно один раз сопрячь с юзерскриптом. В Astra Downloader откройте «Расширение браузера» и выберите Pair userscript, затем в течение двух минут нажмите здесь «Проверить снова». Для сопряжения нужен Astra Downloader 2.16.0 или новее, его устанавливает кнопка «Скачать установщик» ниже."
   },
   "dlLocalOptionsTitle": {
     "message": "Показать параметры локальной загрузки",

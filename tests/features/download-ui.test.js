@@ -538,6 +538,41 @@ test('the pairing-closed repair prompt and its Check again note are localized', 
     }
 });
 
+test('pairing advice names Astra Downloader\'s buttons the way its own window shows them', () => {
+    // The user reads this advice and then looks for the button in Astra
+    // Downloader, whose window is translated too (2.19.x,
+    // astra_downloader/translations/*.ts). Its Browser extension page is
+    // translated in every locale; the two pairing buttons only in German.
+    const ASTRA_DOWNLOADER_LABELS = {
+        ar: ['امتداد المتصفح'],
+        de: ['Browser-Erweiterung', 'Userscript koppeln', 'Erweiterungskopplung erlauben'],
+        es: ['Extensión del navegador'],
+        fr: ['Extension du navigateur'],
+        it: ['Estensione del browser'],
+        ja: ['ブラウザー拡張機能'],
+        ko: ['브라우저 확장 프로그램'],
+        pt_BR: ['Extensão do navegador'],
+        ru: ['Расширение браузера'],
+        zh_CN: ['浏览器扩展']
+    };
+    const pageKeys = ['dlFailureUserscriptPairingRequiredAdvice', 'dlFailureExtensionPairingClosedAdvice', 'dlInstallUserscriptPairDesc'];
+    for (const locale of LOCALES.filter((name) => name !== 'en')) {
+        const labels = ASTRA_DOWNLOADER_LABELS[locale];
+        assert.ok(labels, `${locale} needs Astra Downloader's labels in this table`);
+        const messages = catalogue(locale);
+        for (const key of pageKeys) {
+            const text = messages[key].message;
+            assert.ok(text.includes(labels[0]), `${locale} ${key} must name the page as Astra Downloader does: ${text}`);
+            assert.ok(!text.includes('Browser extension'), `${locale} ${key} still names the page in English`);
+        }
+        if (locale === 'de') {
+            assert.ok(messages.dlFailureUserscriptPairingRequiredAdvice.message.includes(labels[1]));
+            assert.ok(messages.dlInstallUserscriptNotPairedHint.message.includes(labels[1]));
+            assert.ok(messages.dlFailureExtensionPairingClosedAdvice.message.includes(labels[2]));
+        }
+    }
+});
+
 test('download panel labels read as what is known, not as failures', () => {
     const fs = require('node:fs');
     const path = require('node:path');

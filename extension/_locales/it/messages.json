@@ -959,13 +959,13 @@
     "message": "Astra Downloader è in esecuzione ma non è ancora abbinato allo userscript."
   },
   "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "In Astra Downloader apri Browser extension e scegli Pair userscript, poi scegli Controlla di nuovo qui sotto."
+    "message": "In Astra Downloader apri Estensione del browser e scegli Pair userscript, poi scegli Controlla di nuovo qui sotto."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader è in esecuzione ma non si è ancora abbinato a questa copia di Astra Deck."
   },
   "dlFailureExtensionPairingClosedAdvice": {
-    "message": "In Astra Downloader apri Browser extension e scegli Allow extension pairing, poi scegli Controlla di nuovo qui entro due minuti."
+    "message": "In Astra Downloader apri Estensione del browser e scegli Allow extension pairing, poi scegli Controlla di nuovo qui entro due minuti."
   },
   "dlFailureFallbackAdvice": {
     "message": "Apri la diagnostica di Astra Downloader, poi riprova."
@@ -1271,7 +1271,7 @@
     "message": "Astra Downloader è in esecuzione ma non si è abbinato. Scegli prima Pair userscript lì, poi controlla di nuovo entro due minuti."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader è in esecuzione e va abbinato una volta allo userscript. In Astra Downloader apri Browser extension e scegli Pair userscript, poi scegli Controlla di nuovo qui entro due minuti. L'abbinamento richiede Astra Downloader 2.16.0 o successivo, che Scarica l'installer, qui sotto, installa."
+    "message": "Astra Downloader è in esecuzione e va abbinato una volta allo userscript. In Astra Downloader apri Estensione del browser e scegli Pair userscript, poi scegli Controlla di nuovo qui entro due minuti. L'abbinamento richiede Astra Downloader 2.16.0 o successivo, che Scarica l'installer, qui sotto, installa."
   },
   "dlLocalOptionsTitle": {
     "message": "Mostra le opzioni di download locale",
