@@ -1512,9 +1512,9 @@ ${PANE} ytd-comment-replies-renderer :is(yt-touch-feedback-shape, .ytSpecTouchFe
 ${PANE} :is(ytd-comment-replies-renderer, ytd-comments) ytd-continuation-item-renderer { margin: 8px 0 !important; }
 
 ${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="1"] .ytkit-watch-feed-btn,
-${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="2"] :is(.ytkit-local-dl-btn, .ytkit-watch-feed-btn) { width: var(--ytkit-split-control-h) !important; padding: 0 !important; }
+${META} #owner .ytkit-split-owner-actions:is([data-ytkit-fit="2"], [data-ytkit-fit="3"]) :is(.ytkit-local-dl-btn, .ytkit-watch-feed-btn) { width: var(--ytkit-split-control-h) !important; padding: 0 !important; }
 ${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="1"] .ytkit-watch-feed-btn > span,
-${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="2"] :is(.ytkit-local-dl-btn .ytkit-watch-action-btn__label, .ytkit-watch-feed-btn > span) {
+${META} #owner .ytkit-split-owner-actions:is([data-ytkit-fit="2"], [data-ytkit-fit="3"]) :is(.ytkit-local-dl-btn .ytkit-watch-action-btn__label, .ytkit-watch-feed-btn > span) {
     position: absolute !important;
     width: 1px !important;
     height: 1px !important;
@@ -1522,6 +1522,9 @@ ${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="2"] :is(.ytkit-local-d
     clip-path: inset(50%) !important;
     white-space: nowrap !important;
 }
+${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="3"] { gap: 4px !important; }
+${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="3"] :is(like-button-view-model, #segmented-like-button) ${BUTTON} { padding-inline: 8px 10px !important; }
+${META} #owner .ytkit-split-owner-actions[data-ytkit-fit="3"] :is(dislike-button-view-model, #segmented-dislike-button) ${BUTTON} { width: 34px !important; }
 
 @container ytkit-split-owner (max-width: 360px) {
     ${META} #owner .ytkit-split-owner-actions { gap: 6px !important; }

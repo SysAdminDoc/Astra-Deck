@@ -934,10 +934,12 @@
 
             // Like, Download, Watch Feed and the two tool buttons share one row
             // when they fit. When they don't, Watch Feed folds to its icon first
-            // and Download second (both keep their accessible names). This is
-            // measured rather than set at a breakpoint, because the labels change
-            // length with the locale and the pressed state, and the column
-            // changes width with the window and the divider.
+            // and Download second (both keep their accessible names), and last
+            // the row tightens its gaps and the like pill's padding, which
+            // YouTube's own count makes wider in some languages ("20 Mio."
+            // against "20M"). This is measured rather than set at a breakpoint,
+            // because the labels change length with the locale and the pressed
+            // state, and the column changes width with the window and the divider.
             _fitSplitOwnerActions(dock = this._splitActionDock) {
                 if (!dock?.isConnected) return;
                 const fitsOneRow = () => {
@@ -948,7 +950,7 @@
                     const tops = rects.map(rect => rect.top);
                     return Math.max(...tops) - Math.min(...tops) < Math.min(...rects.map(rect => rect.height)) / 2;
                 };
-                for (const level of ['', '1', '2']) {
+                for (const level of ['', '1', '2', '3']) {
                     if (level) dock.dataset.ytkitFit = level;
                     else delete dock.dataset.ytkitFit;
                     if (fitsOneRow()) return;

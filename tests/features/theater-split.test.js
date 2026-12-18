@@ -415,8 +415,8 @@ test('Theater Split folds owner action labels only as far as one row needs', () 
     make('div', { id: 'subscribe-button' }, owner);
     const buttons = make('div', { id: 'top-level-buttons-computed' }, make('div', { id: 'actions' }, topRow));
 
-    // A flex-wrap row with an 8 px gap, measured from the widths each control
-    // has at the dock's current fit level.
+    // A flex-wrap row with an 8 px gap (4 px at the tightest level), measured
+    // from the widths each control has at the dock's current fit level.
     let rowWidth = 402;
     const level = (dock) => Number(dock?.dataset?.ytkitFit || 0);
     const control = (tag, attrs, widthAt) => {
@@ -424,19 +424,22 @@ test('Theater Split folds owner action labels only as far as one row needs', () 
         node.widthAt = widthAt;
         node.getBoundingClientRect = () => {
             const dock = node.parentElement;
+            const gap = level(dock) >= 3 ? 4 : 8;
             let x = 0;
             let y = 0;
             for (const child of dock.children) {
                 const width = child.widthAt(level(dock));
                 if (x > 0 && x + width > rowWidth) { x = 0; y += 44; }
                 if (child === node) return { left: x, top: y, right: x + width, bottom: y + 36, width, height: 36 };
-                x += width + 8;
+                x += width + gap;
             }
             return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 };
         };
         return node;
     };
-    const like = control('segmented-like-dislike-button-view-model', {}, () => 115);
+    // The like pill at the tightest level loses 4 + 4 px of padding and 6 px
+    // off the dislike half.
+    const like = control('segmented-like-dislike-button-view-model', {}, (fit) => (fit >= 3 ? 101 : 115));
     const download = control('button', { class: 'ytkit-local-dl-btn' }, (fit) => (fit >= 2 ? 36 : 104));
     const watchFeed = control('button', { class: 'ytkit-watch-feed-btn' }, (fit) => (fit >= 1 ? 36 : 155));
     const bell = control('div', { id: 'notification-preference-button' }, () => 36);
@@ -485,9 +488,16 @@ test('Theater Split folds owner action labels only as far as one row needs', () 
         assert.ok(!dock.dataset.ytkitFit, 'a column that fits every label shows them all');
         assert.equal(rows(dock), 1);
 
+        // Both labels folded still needs 291 px at 8 px gaps; the tight level
+        // needs 261 px, which is the German row at 1024 px wide.
+        rowWidth = 280;
+        observer.callback([{ contentRect: { width: 280 } }]);
+        assert.equal(dock.dataset.ytkitFit, '3', 'a column too narrow for both folds tightens the row');
+        assert.equal(rows(dock), 1);
+
         rowWidth = 200;
         observer.callback([{ contentRect: { width: 200 } }]);
-        assert.equal(dock.dataset.ytkitFit, '2', 'when nothing fits one row it keeps the most compact level');
+        assert.equal(dock.dataset.ytkitFit, '3', 'when nothing fits one row it keeps the most compact level');
 
         feature._restoreSplitActionDock();
         assert.ok(observer.disconnected, 'closing the split stops watching the column');
@@ -503,8 +513,12 @@ test('Theater Split folds owner action labels only as far as one row needs', () 
     const css = styles.buildSplitShellCss() + styles.buildSplitMetaCss() + styles.buildSplitCommentsCss();
     assert.match(css, /\.ytkit-split-owner-actions\[data-ytkit-fit="1"\] \.ytkit-watch-feed-btn > span,/,
         'the first fit level hides only the Watch Feed label');
-    assert.match(css, /\.ytkit-split-owner-actions\[data-ytkit-fit="2"\] :is\(\.ytkit-local-dl-btn \.ytkit-watch-action-btn__label, \.ytkit-watch-feed-btn > span\) \{[^}]*clip-path: inset\(50%\)/,
-        'the second also hides Download, visually only');
+    assert.match(css, /\.ytkit-split-owner-actions:is\(\[data-ytkit-fit="2"\], \[data-ytkit-fit="3"\]\) :is\(\.ytkit-local-dl-btn \.ytkit-watch-action-btn__label, \.ytkit-watch-feed-btn > span\) \{[^}]*clip-path: inset\(50%\)/,
+        'the second and third also hide Download, visually only');
+    assert.match(css, /\.ytkit-split-owner-actions\[data-ytkit-fit="3"\] \{ gap: 4px !important; \}/,
+        'the third tightens the gaps');
+    assert.match(css, /\.ytkit-split-owner-actions\[data-ytkit-fit="3"\] :is\(like-button-view-model, #segmented-like-button\) [^{]+\{ padding-inline: 8px 10px !important; \}/,
+        'and the like pill');
 });
 
 test('Theater Split divider separates a click toggle from a drag resize', () => {

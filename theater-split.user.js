@@ -1456,9 +1456,9 @@
         body.ts-active #below.ytkit-split-scroll-surface ytd-comment-replies-renderer :is(yt-touch-feedback-shape, .ytSpecTouchFeedbackShapeHost) { display: none !important; }
         body.ts-active #below.ytkit-split-scroll-surface :is(ytd-comment-replies-renderer, ytd-comments) ytd-continuation-item-renderer { margin: 8px 0 !important; }
         body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="1"] .ytkit-watch-feed-btn,
-        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="2"] :is(.ytkit-local-dl-btn, .ytkit-watch-feed-btn) { width: var(--ts-control-h) !important; padding: 0 !important; }
+        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions:is([data-ytkit-fit="2"], [data-ytkit-fit="3"]) :is(.ytkit-local-dl-btn, .ytkit-watch-feed-btn) { width: var(--ts-control-h) !important; padding: 0 !important; }
         body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="1"] .ytkit-watch-feed-btn > span,
-        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="2"] :is(.ytkit-local-dl-btn .ytkit-watch-action-btn__label, .ytkit-watch-feed-btn > span) {
+        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions:is([data-ytkit-fit="2"], [data-ytkit-fit="3"]) :is(.ytkit-local-dl-btn .ytkit-watch-action-btn__label, .ytkit-watch-feed-btn > span) {
             position: absolute !important;
             width: 1px !important;
             height: 1px !important;
@@ -1466,6 +1466,9 @@
             clip-path: inset(50%) !important;
             white-space: nowrap !important;
         }
+        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="3"] { gap: 4px !important; }
+        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="3"] :is(like-button-view-model, #segmented-like-button) :is(.yt-spec-button-shape-next, .ytSpecButtonShapeNextHost) { padding-inline: 8px 10px !important; }
+        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="3"] :is(dislike-button-view-model, #segmented-dislike-button) :is(.yt-spec-button-shape-next, .ytSpecButtonShapeNextHost) { width: 34px !important; }
         @container ts-owner (max-width: 360px) {
             body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions { gap: 6px !important; }
             body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner :is(.ytkit-local-dl-btn, .ytkit-watch-feed-btn) { width: var(--ts-control-h) !important; padding: 0 !important; }
