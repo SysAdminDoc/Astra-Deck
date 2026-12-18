@@ -240,8 +240,8 @@ test('desktop settings keep labels readable and give Video Hider a summary row',
         /\.ytkit-pane-context-label,\s*#ytkit-settings-panel \.ytkit-pane-context-value \{[^}]*?white-space:\s*normal !important;/
     );
     const narrow = visualSystemSource.slice(visualSystemSource.indexOf('/* One scrolling row of tabs'));
-    assert.match(narrow.slice(0, 3000), /\.ytkit-nav-label \{[^}]*?white-space:\s*nowrap !important;/);
-    assert.match(narrow.slice(0, 3000), /\.ytkit-nav-list \{[^}]*?overflow-x:\s*auto !important;/);
+    assert.match(narrow.slice(0, 4000), /\.ytkit-nav-label \{[^}]*?white-space:\s*nowrap !important;/);
+    assert.match(narrow.slice(0, 4000), /\.ytkit-nav-list \{[^}]*?overflow-x:\s*auto !important;/);
     assert.match(
         visualSystemSource,
         /\.ytkit-vh-summary\s*\{[\s\S]*?grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/

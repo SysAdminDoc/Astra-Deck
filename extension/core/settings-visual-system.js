@@ -2481,9 +2481,12 @@
                 padding: 0 !important;
             }
 
+            /* row: the legacy sheet in ytkit.js stacks the icon over the
+               label under 701px, which made 109px tabs with 10px labels. */
             #ytkit-settings-panel .ytkit-nav-btn {
                 display: inline-flex !important;
                 flex: none !important;
+                flex-direction: row !important;
                 align-items: center !important;
                 gap: 8px !important;
                 width: auto !important;
@@ -2538,6 +2541,52 @@
             #ytkit-settings-panel .ytkit-pane-actions {
                 justify-self: start !important;
                 justify-content: flex-start !important;
+            }
+
+            /* The sidebar's tools (GitHub, diagnostics, the downloader setup,
+               the version) have no room in a row of tabs, so
+               features/settings-panel moves them into the footer, beside the
+               save status. */
+            /* A wrapping row: status and tools stay together, and the
+               actions drop to a line of their own only when all of it
+               doesn't fit (at 740px it doesn't, and the tools sat on top of
+               the status in a three-column grid). */
+            #ytkit-settings-panel .ytkit-footer.ytkit-footer--tools {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                align-items: center !important;
+                column-gap: 16px !important;
+                row-gap: 8px !important;
+            }
+
+            #ytkit-settings-panel .ytkit-footer.ytkit-footer--tools .ytkit-panel-status {
+                flex: 1 1 auto !important;
+                width: auto !important;
+                min-width: 0 !important;
+            }
+
+            #ytkit-settings-panel .ytkit-footer.ytkit-footer--tools .ytkit-footer-right {
+                flex: none !important;
+                margin-inline-start: auto !important;
+            }
+
+            /* width and min-height: a legacy sheet in ytkit.js makes
+               .ytkit-footer-left full width when narrow, and the rail version
+               of this strip is 44px tall. */
+            #ytkit-settings-panel .ytkit-footer .ytkit-sidebar-footer {
+                flex: none !important;
+                width: auto !important;
+                min-height: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 2px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+            }
+
+            #ytkit-settings-panel .ytkit-footer .ytkit-sidebar-footer .ytkit-version {
+                margin-inline: 6px 0 !important;
             }
         }
 
@@ -2726,6 +2775,18 @@
             #ytkit-settings-panel .ytkit-footer-actions .ytkit-btn-primary {
                 grid-column: 1 / -1 !important;
                 min-width: 0 !important;
+            }
+
+            /* Status and the moved sidebar tools share the first row; the
+               actions take the full width under them. */
+            #ytkit-settings-panel .ytkit-footer.ytkit-footer--tools .ytkit-footer-right {
+                flex: 1 1 100% !important;
+                margin-inline-start: 0 !important;
+            }
+
+            /* A tab is a touch target here. */
+            #ytkit-settings-panel .ytkit-nav-btn {
+                min-height: 44px !important;
             }
         }
 

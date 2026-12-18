@@ -3903,6 +3903,29 @@ function buildSettingsPanel() {
         footer.appendChild(footerStatus);
         footer.appendChild(footerRight);
 
+        // Under 901px the sidebar turns into one row of category tabs with no
+        // room for these tools, so they move into the footer beside the save
+        // status and go back when the window widens. Moving the one element
+        // keeps its ids and its place in the tab order single.
+        const narrowPanelQuery = typeof globalThis.matchMedia === 'function'
+            ? globalThis.matchMedia('(max-width: 900px)')
+            : null;
+        let panelWasConnected = false;
+        const placeSidebarTools = () => {
+            // A panel that was rebuilt or removed lets go of its listener.
+            if (panel.isConnected) panelWasConnected = true;
+            else if (panelWasConnected) {
+                narrowPanelQuery?.removeEventListener?.('change', placeSidebarTools);
+                return;
+            }
+            const narrow = !!narrowPanelQuery?.matches;
+            if (narrow && footerLeft.parentElement !== footer) footer.insertBefore(footerLeft, footerRight);
+            else if (!narrow && footerLeft.parentElement !== sidebar) sidebar.appendChild(footerLeft);
+            footer.classList.toggle('ytkit-footer--tools', narrow);
+        };
+        placeSidebarTools();
+        narrowPanelQuery?.addEventListener?.('change', placeSidebarTools);
+
         panel.appendChild(header);
         const releaseNote = buildReleaseNote();
         if (releaseNote) panel.appendChild(releaseNote);

@@ -334,7 +334,10 @@ const IN_PAGE_CHECKS = `(() => {
     }
     const headerSearch = panel.querySelector('.ytkit-header > .ytkit-command-search #ytkit-search');
     const liveBadge = panel.querySelector('.ytkit-header-live');
-    const sidebarFooter = panel.querySelector('.ytkit-sidebar > .ytkit-sidebar-footer');
+    // Under 901px the panel moves these tools into its footer.
+    const sidebarFooter = panel.querySelector(window.innerWidth <= 900
+        ? '.ytkit-footer > .ytkit-sidebar-footer'
+        : '.ytkit-sidebar > .ytkit-sidebar-footer');
     const footerActions = panel.querySelectorAll('.ytkit-footer-actions > button');
     const historyImport = panel.querySelector('.ytkit-footer-actions #ytkit-import-history');
     const insightsRail = panel.querySelector('.ytkit-insights');
@@ -443,13 +446,39 @@ const IN_PAGE_CHECKS = `(() => {
         const footerRect = panel.querySelector('.ytkit-footer')?.getBoundingClientRect();
         const firstNavRect = panel.querySelector('.ytkit-nav-btn')?.getBoundingClientRect();
         if (sidebarRect && sidebarRect.height > 96) failures.push('mobile navigation consumes ' + Math.round(sidebarRect.height) + 'px (>96px)');
-        if (navListRect && navListRect.width < Math.min(320, panel.clientWidth - 24)) {
-            failures.push('mobile navigation viewport collapses to ' + Math.round(navListRect.width) + 'px');
+        // Tabs are as wide as their names, so the row has to show at least two
+        // whole ones; a narrower viewport hides where the row goes.
+        const wholeTabs = navListRect
+            ? Array.from(panel.querySelectorAll('.ytkit-nav-btn')).filter((button) => {
+                const rect = button.getBoundingClientRect();
+                return rect.width > 0 && rect.left >= navListRect.left - 1 && rect.right <= navListRect.right + 1;
+            }).length
+            : 0;
+        if (navListRect && wholeTabs < 2) {
+            failures.push('mobile navigation viewport shows ' + wholeTabs + ' whole tab(s) in ' + Math.round(navListRect.width) + 'px');
         }
         if (footerRect && footerRect.height > 180) failures.push('mobile footer consumes ' + Math.round(footerRect.height) + 'px (>180px)');
-        if (firstNavRect && (firstNavRect.width < 140 || firstNavRect.height < 44 || firstNavRect.right <= 96)) {
-            failures.push('mobile navigation target is clipped at ' + Math.round(firstNavRect.width) + 'x' + Math.round(firstNavRect.height));
+        const firstNavLabel = panel.querySelector('.ytkit-nav-btn .ytkit-nav-label');
+        const labelCut = firstNavLabel && firstNavLabel.scrollWidth > firstNavLabel.clientWidth + 1;
+        if (firstNavRect && (firstNavRect.height < 44 || firstNavRect.width < 88 || labelCut)) {
+            failures.push('mobile navigation target is clipped at ' + Math.round(firstNavRect.width) + 'x' + Math.round(firstNavRect.height)
+                + (labelCut ? ' (label cut off)' : ''));
         }
+    }
+    if (window.innerWidth <= 900) {
+        // The sidebar footer can't sit in a row of tabs; its tools move to
+        // the panel footer and must still be on screen and reachable.
+        for (const selector of ['.ytkit-github[href]', '#ytkit-copy-diagnostics', '.ytkit-downloader-link', '.ytkit-version']) {
+            const tool = panel.querySelector(selector);
+            const rect = tool?.getBoundingClientRect();
+            const panelRect = panel.getBoundingClientRect();
+            if (!tool || !rect || rect.width === 0 || rect.height === 0
+                    || rect.bottom > panelRect.bottom + 1 || rect.top < panelRect.top - 1) {
+                failures.push('narrow window hides the sidebar tool ' + selector);
+            }
+        }
+    }
+    if (window.innerWidth <= 560) {
         // Descriptions used to paint ~2.5 lines on mobile: a two-line clamp box
         // with overflow: visible, so the third line sheared out from behind it
         // mid-glyph with no ellipsis. Content taller than its own box is the
