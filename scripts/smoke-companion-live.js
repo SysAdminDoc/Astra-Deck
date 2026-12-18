@@ -2,10 +2,12 @@
 
 // Live check of the extension against the Astra Downloader installed on this
 // machine: the Download button on a real watch page, pairing, the token over
-// native messaging, the format probe and one short download followed to
-// Complete.
+// native messaging, the format probe, one short download followed to Complete
+// (with every stage label the card showed on the way), then a second download
+// cancelled in the downloader, which the card has to report as Cancelled.
 //
 //   node scripts/smoke-companion-live.js                 press Download on a 19 second video
+//   node scripts/smoke-companion-live.js --no-cancel     skip the cancelled second download
 //   node scripts/smoke-companion-live.js --no-download   stop once the popup has read the formats
 //   node scripts/smoke-companion-live.js --extension <dir> --browser <chrome.exe> --video <url>
 //   node scripts/smoke-companion-live.js --screenshot <file.png>   keep a picture of the finished card
@@ -49,6 +51,7 @@ const EXTENSION_DIR = path.resolve(option('--extension',
 const DOWNLOADER_DIR = path.resolve(option('--downloader-dir', path.join(LOCAL_APP_DATA, 'AstraDownloader')));
 const VIDEO_URL = option('--video', 'https://www.youtube.com/watch?v=jNQXAC9IVRw');
 const DOWNLOAD = !args.includes('--no-download');
+const CANCEL = DOWNLOAD && !args.includes('--no-cancel');
 const KEEP_FILE = args.includes('--keep-file');
 const SCREENSHOT = option('--screenshot', '');
 const BASE = `http://${companionPorts.host}:${companionPorts.primaryPort}`;
@@ -83,13 +86,48 @@ function downloaderConfig() {
     return JSON.parse(fs.readFileSync(path.join(DOWNLOADER_DIR, 'config.json'), 'utf8'));
 }
 
-async function downloaderHistory() {
-    const response = await fetch(`${BASE}/history?limit=5`, {
+async function downloaderRequest(method, route) {
+    const response = await fetch(`${BASE}${route}`, {
+        method,
         headers: { 'X-MDL-Client': 'MediaDL', 'X-Auth-Token': downloaderConfig().ServerToken || '' },
     });
-    if (!response.ok) throw new Error(`/history answered HTTP ${response.status}`);
-    const body = await response.json();
+    const body = await response.json().catch(() => ({}));
+    return { status: response.status, body: body && typeof body === 'object' ? body : {} };
+}
+
+async function downloaderHistory() {
+    const { status, body } = await downloaderRequest('GET', '/history?limit=5');
+    if (status !== 200) throw new Error(`/history answered HTTP ${status}`);
     return Array.isArray(body.history) ? body.history : [];
+}
+
+async function downloaderQueueIds() {
+    const { status, body } = await downloaderRequest('GET', '/queue');
+    if (status !== 200) throw new Error(`/queue answered HTTP ${status}`);
+    return new Set((body.downloads || []).map((entry) => entry.id));
+}
+
+// Cancels the first download that shows up in the queue after `known` was
+// taken, the way the Cancel button in Astra Downloader's window does. Polled
+// tight so the cancel lands while yt-dlp is still starting on a short video.
+async function cancelNextDownload(known, timeoutMs = 30000) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+        const { status, body } = await downloaderRequest('GET', '/queue');
+        if (status !== 200) throw new Error(`/queue answered HTTP ${status}`);
+        const fresh = (body.downloads || []).find((entry) => !known.has(entry.id));
+        if (fresh) {
+            const answer = await downloaderRequest('DELETE', `/cancel/${encodeURIComponent(fresh.id)}`);
+            return {
+                statusBefore: fresh.status || null,
+                httpStatus: answer.status,
+                cancelled: answer.body.cancelled === true,
+                error: answer.body.error || null,
+            };
+        }
+        await sleep(150);
+    }
+    return null;
 }
 
 async function waitFor(client, expression, timeoutMs, everyMs = 500) {
@@ -157,7 +195,9 @@ const NATIVE_PROBE = `new Promise((resolve) => {
     }
 })`;
 
-async function followDownload(pageClient) {
+// Follows the progress card to a terminal state. Every distinct stage label
+// the card showed on the way lands in `stages`, in order.
+async function followDownload(pageClient, stages = []) {
     const seen = new Set();
     const deadline = Date.now() + 240000;
     while (Date.now() < deadline) {
@@ -174,12 +214,50 @@ async function followDownload(pageClient) {
                 seen.add(line);
                 info('progress', line);
             }
+            if (state.progressState && stages[stages.length - 1] !== state.progressState) stages.push(state.progressState);
             if (state.prompt) return state;
-            if (/complete|needs attention|nothing downloaded|unknown|lost/i.test(state.progressState || '')) return state;
+            if (/complete|cancelled|needs attention|nothing downloaded|unknown|lost/i.test(state.progressState || '')) return state;
         }
-        await sleep(1000);
+        // Short stages (Merging on a small file) last well under a second.
+        await sleep(250);
     }
     return null;
+}
+
+// A second download from the same card, cancelled in Astra Downloader as soon
+// as it is queued. The card has to say Cancelled, with the downloader named as
+// where it happened, and must not offer a repair or a retry prompt.
+async function cancelPass(pageClient) {
+    const historyBefore = new Set((await downloaderHistory()).map((entry) => entry.id));
+    const known = await downloaderQueueIds();
+    const popupOpen = await evaluate(pageClient, 'Boolean(document.querySelector(".ytkit-dl-popup .ytkit-dl-popup__go"))');
+    if (!popupOpen) await evaluate(pageClient, 'document.querySelector(".ytkit-local-dl-btn, .ytkit-download-btn").click(); true');
+    const hasPopup = await waitFor(pageClient, 'Boolean(document.querySelector(".ytkit-dl-popup .ytkit-dl-popup__go"))', 15000);
+    note('the download popup opens a second time', Boolean(hasPopup));
+    if (!hasPopup) return;
+    await evaluate(pageClient, 'document.querySelector(".ytkit-dl-popup .ytkit-dl-popup__go").click(); true');
+    const cancellation = await cancelNextDownload(known);
+    note('Astra Downloader takes the cancel', Boolean(cancellation && cancellation.cancelled),
+        cancellation ? JSON.stringify(cancellation) : 'the download never showed up in /queue');
+    // The finished card from the first pass still reads Complete until the
+    // new download takes it over.
+    await waitFor(pageClient, `(() => {
+        const el = document.querySelector('.ytkit-dl-progress__state');
+        return Boolean(el) && !/complete/i.test(el.textContent || '');
+    })()`, 30000, 250);
+    const stages = [];
+    const final = await followDownload(pageClient, stages);
+    info('stages the cancelled card showed', stages.join(' > ') || 'none');
+    note('the card reads Cancelled after a cancel in Astra Downloader',
+        Boolean(final && /cancelled/i.test(final.progressState || '') && !final.prompt),
+        final ? `${final.progressState}: ${final.progressCopy || final.prompt || ''}` : 'timed out after 4 minutes');
+    // A cancel that lost the race to a 19 second video leaves a real file.
+    const fresh = (await downloaderHistory()).filter((entry) => !historyBefore.has(entry.id));
+    info('downloader history after the cancel', fresh.map((entry) => entry.status).join(', ') || 'no new row');
+    for (const entry of fresh) {
+        const file = String(entry.filename || '');
+        if (file && fs.existsSync(file) && !KEEP_FILE) fs.rmSync(file, { force: true });
+    }
 }
 
 async function run(browserBinary, profileDir) {
@@ -255,9 +333,15 @@ async function run(browserBinary, profileDir) {
 
         if (DOWNLOAD) {
             await evaluate(pageClient, 'document.querySelector(".ytkit-dl-popup .ytkit-dl-popup__go").click(); true');
-            const final = await followDownload(pageClient);
+            const stages = [];
+            const final = await followDownload(pageClient, stages);
+            info('stages the card showed', stages.join(' > ') || 'none');
             note('the progress card reaches Complete', Boolean(final && /complete/i.test(final.progressState || '')),
                 final ? `${final.progressState}: ${final.progressCopy || final.prompt || ''}` : 'timed out after 4 minutes');
+            // Each stage reads as words in the card's language. A raw step id
+            // from the downloader (merging, extract_audio) is the old leak.
+            const rawSteps = stages.filter((label) => /^[a-z]+(?:[_-][a-z]+)*$/.test(label));
+            note('every stage label is written out, not a raw step name', rawSteps.length === 0, rawSteps.join(', ') || stages.join(' > '));
             if (SCREENSHOT && final) {
                 const box = await evaluate(pageClient, `(() => {
                     const rect = document.querySelector('.ytkit-dl-progress')?.getBoundingClientRect();
@@ -302,6 +386,8 @@ async function run(browserBinary, profileDir) {
                 note('the file is on disk', onDisk, onDisk ? `${fs.statSync(file).size} bytes` : file);
                 if (onDisk && !KEEP_FILE) fs.rmSync(file, { force: true });
             }
+
+            if (CANCEL) await cancelPass(pageClient);
         }
 
         const native = await evaluate(workerClient, NATIVE_PROBE);
