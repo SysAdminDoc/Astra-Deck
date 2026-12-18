@@ -879,6 +879,105 @@
   "dlFailureTpl": {
     "message": "Astra Downloader: {error} {advice}"
   },
+  "dlFailureClientApiTooOld": {
+    "message": "This Astra Deck is older than the installed Astra Downloader accepts."
+  },
+  "dlFailureClientApiTooOldAdvice": {
+    "message": "Update the Astra Deck extension, then retry."
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "YouTube requires a PO token for this video."
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "Start the PO-token provider on 127.0.0.1:4416, then retry."
+  },
+  "dlFailurePoProviderStale": {
+    "message": "The PO-token provider returned a stale or unusable token."
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "Update or restart bgutil-ytdlp-pot-provider, then retry."
+  },
+  "dlFailureSabrLimited": {
+    "message": "This video is currently SABR-limited."
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "Update yt-dlp when SABR support lands, or retry after YouTube exposes standard formats."
+  },
+  "dlFailureDenoRuntimeMissing": {
+    "message": "Deno is required for this yt-dlp build."
+  },
+  "dlFailureDenoRuntimeMissingAdvice": {
+    "message": "Install Deno or click the Deno health pill to provision it, then restart Astra Downloader."
+  },
+  "dlFailureDenoRuntimeUnsupported": {
+    "message": "Deno needs an update for this yt-dlp build."
+  },
+  "dlFailureDenoRuntimeUnsupportedAdvice": {
+    "message": "Upgrade Deno to 2.3.0 or newer, or click the Deno health pill to provision the bundled runtime."
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "A JavaScript runtime is required for this yt-dlp build."
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "Provision Deno, or install Node 22+ and select it in Astra Downloader settings."
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "The selected JavaScript runtime could not be verified."
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "Repair or replace the runtime in Astra Downloader, then retry."
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "The selected JavaScript runtime needs an update."
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "Upgrade to Deno 2.3+ or Node 22+, then retry."
+  },
+  "dlFailureEjsRuntimeNotReady": {
+    "message": "The JavaScript runtime failed yt-dlp readiness checks."
+  },
+  "dlFailureEjsRuntimeNotReadyAdvice": {
+    "message": "Repair or replace the selected runtime in Astra Downloader, then retry."
+  },
+  "dlFailureSignInRequired": {
+    "message": "YouTube needs signed-in browser access for this video."
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "Sign in to YouTube, allow the cookie bridge, then retry."
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg is missing, stale, or failed during merge."
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "Refresh ffmpeg from Astra Downloader before retrying."
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader could not reach YouTube or a required provider."
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "Check your network, VPN, firewall, and provider process, then retry."
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader is running but cannot share its private token with this browser."
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "Update it with Download setup in the panel below, then choose Check again."
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader is running but isn’t paired with the userscript yet."
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "In Astra Downloader, open Browser extension and choose Pair userscript, then choose Check again below."
+  },
+  "dlFailureExtensionPairingClosed": {
+    "message": "Astra Downloader is running but hasn’t paired with this copy of Astra Deck yet."
+  },
+  "dlFailureExtensionPairingClosedAdvice": {
+    "message": "In Astra Downloader, open Browser extension and choose Allow extension pairing, then choose Check again here within two minutes."
+  },
+  "dlFailureFallbackAdvice": {
+    "message": "Open Astra Downloader diagnostics, then retry."
+  },
   "dlFormatAudio320": {
     "message": "320kbps, universal"
   },

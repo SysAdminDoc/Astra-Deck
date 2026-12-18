@@ -869,7 +869,106 @@
     "message": "Astra Downloader запущен; резервный режим пропущен."
   },
   "dlFailureTpl": {
-    "message": "Astra Downloader — {error}; {advice}"
+    "message": "Astra Downloader: {error} {advice}"
+  },
+  "dlFailureClientApiTooOld": {
+    "message": "Эта версия Astra Deck слишком старая для установленного Astra Downloader."
+  },
+  "dlFailureClientApiTooOldAdvice": {
+    "message": "Обновите расширение Astra Deck и повторите попытку."
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "Для этого видео YouTube требует PO token."
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "Запустите провайдер PO token на 127.0.0.1:4416 и повторите попытку."
+  },
+  "dlFailurePoProviderStale": {
+    "message": "Провайдер PO token вернул устаревший или непригодный токен."
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "Обновите или перезапустите bgutil-ytdlp-pot-provider и повторите попытку."
+  },
+  "dlFailureSabrLimited": {
+    "message": "Это видео сейчас ограничено SABR."
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "Обновите yt-dlp, когда появится поддержка SABR, или повторите попытку, когда YouTube снова предложит стандартные форматы."
+  },
+  "dlFailureDenoRuntimeMissing": {
+    "message": "Для этой сборки yt-dlp нужен Deno."
+  },
+  "dlFailureDenoRuntimeMissingAdvice": {
+    "message": "Установите Deno или нажмите индикатор состояния Deno, чтобы подготовить его, затем перезапустите Astra Downloader."
+  },
+  "dlFailureDenoRuntimeUnsupported": {
+    "message": "Для этой сборки yt-dlp нужно обновить Deno."
+  },
+  "dlFailureDenoRuntimeUnsupportedAdvice": {
+    "message": "Обновите Deno до версии 2.3.0 или новее либо нажмите индикатор состояния Deno, чтобы подготовить встроенную среду выполнения."
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "Для этой сборки yt-dlp нужна среда выполнения JavaScript."
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "Подготовьте Deno или установите Node 22+ и выберите его в настройках Astra Downloader."
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "Не удалось проверить выбранную среду выполнения JavaScript."
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "Восстановите или замените среду выполнения в Astra Downloader и повторите попытку."
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "Выбранную среду выполнения JavaScript нужно обновить."
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "Обновитесь до Deno 2.3+ или Node 22+ и повторите попытку."
+  },
+  "dlFailureEjsRuntimeNotReady": {
+    "message": "Среда выполнения JavaScript не прошла проверки готовности yt-dlp."
+  },
+  "dlFailureEjsRuntimeNotReadyAdvice": {
+    "message": "Восстановите или замените выбранную среду выполнения в Astra Downloader и повторите попытку."
+  },
+  "dlFailureSignInRequired": {
+    "message": "Для этого видео YouTube нужен доступ из браузера, в котором выполнен вход."
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "Войдите в YouTube, разрешите передачу cookie и повторите попытку."
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg отсутствует, устарел или дал сбой при объединении."
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "Обновите ffmpeg в Astra Downloader, прежде чем повторять попытку."
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader не смог связаться с YouTube или нужным провайдером."
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "Проверьте сеть, VPN, брандмауэр и процесс провайдера, затем повторите попытку."
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader запущен, но не может передать свой закрытый токен этому браузеру."
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "Обновите его кнопкой «Скачать установщик» в панели ниже, затем нажмите «Проверить снова»."
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader запущен, но ещё не сопряжён с юзерскриптом."
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "В Astra Downloader откройте Browser extension и выберите Pair userscript, затем нажмите «Проверить снова» ниже."
+  },
+  "dlFailureExtensionPairingClosed": {
+    "message": "Astra Downloader запущен, но ещё не сопряжён с этой копией Astra Deck."
+  },
+  "dlFailureExtensionPairingClosedAdvice": {
+    "message": "В Astra Downloader откройте Browser extension и выберите Allow extension pairing, затем в течение двух минут нажмите здесь «Проверить снова»."
+  },
+  "dlFailureFallbackAdvice": {
+    "message": "Откройте диагностику Astra Downloader и повторите попытку."
   },
   "dlFormatAudio320": {
     "message": "320 кбит/с, универсальный"
@@ -1172,7 +1271,7 @@
     "message": "Astra Downloader запущен, но сопряжение не прошло. Сначала выберите в нём Pair userscript, затем проверьте снова в течение двух минут."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader запущен, и его нужно один раз сопрячь с юзерскриптом. В Astra Downloader откройте Browser extension и выберите Pair userscript, затем в течение двух минут нажмите здесь «Check again». Для сопряжения нужен Astra Downloader 2.16.0 или новее, его устанавливает кнопка Download setup ниже."
+    "message": "Astra Downloader запущен, и его нужно один раз сопрячь с юзерскриптом. В Astra Downloader откройте Browser extension и выберите Pair userscript, затем в течение двух минут нажмите здесь «Проверить снова». Для сопряжения нужен Astra Downloader 2.16.0 или новее, его устанавливает кнопка «Скачать установщик» ниже."
   },
   "dlLocalOptionsTitle": {
     "message": "Показать параметры локальной загрузки",

@@ -871,6 +871,105 @@
   "dlFailureTpl": {
     "message": "Astra Downloader: {error} · {advice}"
   },
+  "dlFailureClientApiTooOld": {
+    "message": "이 Astra Deck은 설치된 Astra Downloader가 허용하는 버전보다 오래되었습니다."
+  },
+  "dlFailureClientApiTooOldAdvice": {
+    "message": "Astra Deck 확장 프로그램을 업데이트한 후 다시 시도하세요."
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "이 동영상에는 YouTube의 PO token이 필요합니다."
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "127.0.0.1:4416에서 PO token 제공자를 시작한 후 다시 시도하세요."
+  },
+  "dlFailurePoProviderStale": {
+    "message": "PO token 제공자가 만료되었거나 사용할 수 없는 토큰을 반환했습니다."
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "bgutil-ytdlp-pot-provider를 업데이트하거나 다시 시작한 후 다시 시도하세요."
+  },
+  "dlFailureSabrLimited": {
+    "message": "이 동영상은 현재 SABR 제한을 받고 있습니다."
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "SABR 지원이 추가되면 yt-dlp를 업데이트하거나, YouTube가 표준 형식을 제공할 때 다시 시도하세요."
+  },
+  "dlFailureDenoRuntimeMissing": {
+    "message": "이 yt-dlp 빌드에는 Deno가 필요합니다."
+  },
+  "dlFailureDenoRuntimeMissingAdvice": {
+    "message": "Deno를 설치하거나 Deno 상태 필을 클릭해 준비한 다음 Astra Downloader를 다시 시작하세요."
+  },
+  "dlFailureDenoRuntimeUnsupported": {
+    "message": "이 yt-dlp 빌드를 쓰려면 Deno를 업데이트해야 합니다."
+  },
+  "dlFailureDenoRuntimeUnsupportedAdvice": {
+    "message": "Deno를 2.3.0 이상으로 업그레이드하거나 Deno 상태 필을 클릭해 함께 제공되는 런타임을 준비하세요."
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "이 yt-dlp 빌드에는 JavaScript 런타임이 필요합니다."
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "Deno를 준비하거나, Node 22+를 설치하고 Astra Downloader 설정에서 선택하세요."
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "선택한 JavaScript 런타임을 확인할 수 없습니다."
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "Astra Downloader에서 런타임을 복구하거나 교체한 후 다시 시도하세요."
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "선택한 JavaScript 런타임을 업데이트해야 합니다."
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "Deno 2.3+ 또는 Node 22+로 업그레이드한 후 다시 시도하세요."
+  },
+  "dlFailureEjsRuntimeNotReady": {
+    "message": "JavaScript 런타임이 yt-dlp 준비 검사를 통과하지 못했습니다."
+  },
+  "dlFailureEjsRuntimeNotReadyAdvice": {
+    "message": "Astra Downloader에서 선택한 런타임을 복구하거나 교체한 후 다시 시도하세요."
+  },
+  "dlFailureSignInRequired": {
+    "message": "이 동영상은 YouTube에 로그인한 브라우저에서만 접근할 수 있습니다."
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "YouTube에 로그인하고 쿠키 전달을 허용한 후 다시 시도하세요."
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg가 없거나 오래되었거나, 병합 중에 실패했습니다."
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "다시 시도하기 전에 Astra Downloader에서 ffmpeg를 새로 고치세요."
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader가 YouTube 또는 필요한 제공자에 연결하지 못했습니다."
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "네트워크, VPN, 방화벽, 제공자 프로세스를 확인한 후 다시 시도하세요."
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader가 실행 중이지만 비공개 토큰을 이 브라우저와 공유할 수 없습니다."
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "아래 패널의 설치 파일 다운로드로 업데이트한 다음 다시 확인을 선택하세요."
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader가 실행 중이지만 아직 유저스크립트와 페어링되지 않았습니다."
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "Astra Downloader에서 Browser extension을 열고 Pair userscript를 선택한 다음, 아래의 다시 확인을 선택하세요."
+  },
+  "dlFailureExtensionPairingClosed": {
+    "message": "Astra Downloader가 실행 중이지만 아직 이 Astra Deck과 페어링되지 않았습니다."
+  },
+  "dlFailureExtensionPairingClosedAdvice": {
+    "message": "Astra Downloader에서 Browser extension을 열고 Allow extension pairing을 선택한 다음, 2분 안에 여기서 다시 확인을 선택하세요."
+  },
+  "dlFailureFallbackAdvice": {
+    "message": "Astra Downloader 진단을 연 다음 다시 시도하세요."
+  },
   "dlFormatAudio320": {
     "message": "320kbps, 범용"
   },
@@ -1172,7 +1271,7 @@
     "message": "Astra Downloader가 실행 중이지만 페어링되지 않았습니다. 먼저 Astra Downloader에서 Pair userscript를 선택한 다음 2분 안에 다시 확인하세요."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader가 실행 중이며 유저스크립트와 한 번 페어링해야 합니다. Astra Downloader에서 Browser extension을 열고 Pair userscript를 선택한 다음, 2분 안에 여기서 Check again을 선택하세요. 페어링에는 Astra Downloader 2.16.0 이상이 필요하며, 아래 Download setup으로 설치할 수 있습니다."
+    "message": "Astra Downloader가 실행 중이며 유저스크립트와 한 번 페어링해야 합니다. Astra Downloader에서 Browser extension을 열고 Pair userscript를 선택한 다음, 2분 안에 여기서 다시 확인을 선택하세요. 페어링에는 Astra Downloader 2.16.0 이상이 필요하며, 아래 설치 파일 다운로드로 설치할 수 있습니다."
   },
   "dlLocalOptionsTitle": {
     "message": "로컬 다운로드 옵션 표시",

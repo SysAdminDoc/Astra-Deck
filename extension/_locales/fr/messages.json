@@ -871,6 +871,105 @@
   "dlFailureTpl": {
     "message": "Astra Downloader : {error} {advice}"
   },
+  "dlFailureClientApiTooOld": {
+    "message": "Cette version d’Astra Deck est trop ancienne pour l’Astra Downloader installé."
+  },
+  "dlFailureClientApiTooOldAdvice": {
+    "message": "Mettez à jour l’extension Astra Deck, puis réessayez."
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "YouTube exige un PO token pour cette vidéo."
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "Démarrez le fournisseur de PO token sur 127.0.0.1:4416, puis réessayez."
+  },
+  "dlFailurePoProviderStale": {
+    "message": "Le fournisseur de PO token a renvoyé un jeton périmé ou inutilisable."
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "Mettez à jour ou redémarrez bgutil-ytdlp-pot-provider, puis réessayez."
+  },
+  "dlFailureSabrLimited": {
+    "message": "Cette vidéo est actuellement limitée par SABR."
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "Mettez à jour yt-dlp quand la prise en charge de SABR sera disponible, ou réessayez quand YouTube proposera de nouveau les formats standard."
+  },
+  "dlFailureDenoRuntimeMissing": {
+    "message": "Deno est nécessaire pour cette version de yt-dlp."
+  },
+  "dlFailureDenoRuntimeMissingAdvice": {
+    "message": "Installez Deno ou cliquez sur la pilule de santé Deno pour l’installer, puis redémarrez Astra Downloader."
+  },
+  "dlFailureDenoRuntimeUnsupported": {
+    "message": "Deno doit être mis à jour pour cette version de yt-dlp."
+  },
+  "dlFailureDenoRuntimeUnsupportedAdvice": {
+    "message": "Mettez à jour Deno vers la version 2.3.0 ou plus récente, ou cliquez sur la pilule de santé Deno pour installer l’environnement d’exécution fourni."
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "Un environnement d’exécution JavaScript est nécessaire pour cette version de yt-dlp."
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "Installez Deno, ou installez Node 22+ et sélectionnez-le dans les paramètres d’Astra Downloader."
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "L’environnement d’exécution JavaScript sélectionné n’a pas pu être vérifié."
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "Réparez ou remplacez l’environnement d’exécution dans Astra Downloader, puis réessayez."
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "L’environnement d’exécution JavaScript sélectionné doit être mis à jour."
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "Passez à Deno 2.3+ ou Node 22+, puis réessayez."
+  },
+  "dlFailureEjsRuntimeNotReady": {
+    "message": "L’environnement d’exécution JavaScript n’a pas réussi les vérifications de yt-dlp."
+  },
+  "dlFailureEjsRuntimeNotReadyAdvice": {
+    "message": "Réparez ou remplacez l’environnement d’exécution sélectionné dans Astra Downloader, puis réessayez."
+  },
+  "dlFailureSignInRequired": {
+    "message": "YouTube demande un accès depuis un navigateur connecté pour cette vidéo."
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "Connectez-vous à YouTube, autorisez le transfert des cookies, puis réessayez."
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg est absent, obsolète ou a échoué pendant la fusion."
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "Actualisez ffmpeg depuis Astra Downloader avant de réessayer."
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader n’a pas pu joindre YouTube ou un fournisseur requis."
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "Vérifiez votre réseau, votre VPN, votre pare-feu et le processus du fournisseur, puis réessayez."
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader fonctionne mais ne peut pas partager son jeton privé avec ce navigateur."
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "Mettez-le à jour avec Télécharger l’installateur dans le panneau ci-dessous, puis choisissez Vérifier à nouveau."
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader fonctionne mais n’est pas encore appairé avec le userscript."
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "Dans Astra Downloader, ouvrez Browser extension et choisissez Pair userscript, puis choisissez Vérifier à nouveau ci-dessous."
+  },
+  "dlFailureExtensionPairingClosed": {
+    "message": "Astra Downloader fonctionne mais n’est pas encore appairé avec cette copie d’Astra Deck."
+  },
+  "dlFailureExtensionPairingClosedAdvice": {
+    "message": "Dans Astra Downloader, ouvrez Browser extension et choisissez Allow extension pairing, puis choisissez Vérifier à nouveau ici dans les deux minutes."
+  },
+  "dlFailureFallbackAdvice": {
+    "message": "Ouvrez les diagnostics d’Astra Downloader, puis réessayez."
+  },
   "dlFormatAudio320": {
     "message": "320 kbit/s, universel"
   },
@@ -1172,7 +1271,7 @@
     "message": "Astra Downloader est lancé mais ne s'est pas appairé. Choisissez d'abord Pair userscript dans l'application, puis vérifiez à nouveau dans les deux minutes."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader est lancé et doit être appairé une fois avec le userscript. Dans Astra Downloader, ouvrez Browser extension et choisissez Pair userscript, puis choisissez Check again ici dans les deux minutes. L'appairage demande Astra Downloader 2.16.0 ou plus récent, que Download setup, ci-dessous, installe."
+    "message": "Astra Downloader est lancé et doit être appairé une fois avec le userscript. Dans Astra Downloader, ouvrez Browser extension et choisissez Pair userscript, puis choisissez Vérifier à nouveau ici dans les deux minutes. L'appairage demande Astra Downloader 2.16.0 ou plus récent, que Télécharger l’installateur, ci-dessous, installe."
   },
   "dlLocalOptionsTitle": {
     "message": "Afficher les options de téléchargement local",

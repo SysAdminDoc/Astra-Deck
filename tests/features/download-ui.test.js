@@ -2,10 +2,26 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const {
     createDownloadUIFeature,
     AUTO_START_RETRY_BUDGET,
 } = require('../../extension/features/download-ui');
+const { fakeTreeDocument } = require('../helpers/monolith');
+
+const LOCALES_ROOT = path.join(__dirname, '..', '..', 'extension', '_locales');
+const LOCALES = fs.readdirSync(LOCALES_ROOT).filter((name) => fs.existsSync(path.join(LOCALES_ROOT, name, 'messages.json')));
+const catalogue = (locale) => JSON.parse(fs.readFileSync(path.join(LOCALES_ROOT, locale, 'messages.json'), 'utf8'));
+/** The extension's t() over one shipped catalogue. */
+const translator = (messages) => (key, fallback) => messages[key]?.message ?? fallback;
+
+const walk = (root) => {
+    const all = [];
+    (function visit(node) { all.push(node); for (const child of node.children || []) visit(child); })(root);
+    return all;
+};
+const byClass = (root, name) => walk(root).find((node) => String(node.className).split(/\s+/).includes(name)) || null;
 
 class FakeNode {
     constructor(tagName = 'div') {
@@ -347,6 +363,114 @@ test('every documented downloader error code keeps its recovery branch and copy'
         assert.ok(failure.nextAction.length > 0);
         assert.match(failure.tone, /^#/);
         assert.ok(failure.duration > 0);
+    }
+});
+
+const FAILURE_CODES = [
+    'client-api-too-old', 'po-token-required', 'po-provider-stale', 'sabr-limited',
+    'deno-runtime-missing', 'deno-runtime-unsupported', 'js-runtime-missing', 'js-runtime-unverified',
+    'js-runtime-unsupported', 'ejs-runtime-not-ready', 'sign-in-required', 'ffmpeg-missing-or-stale',
+    'network-unreachable', 'native-channel-required', 'userscript-pairing-required', 'extension-pairing-closed',
+];
+const failureKey = (code) => 'dlFailure' + code.split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join('');
+
+// The failure copy was a table of English strings, so the toast, the failed
+// card and the repair prompt read English in every locale.
+test('every downloader failure reads its message and advice from the catalogue', () => {
+    const en = catalogue('en');
+    // English is what it was: the catalogue and the in-code fallback agree.
+    const english = createDownloadUIFeature();
+    for (const code of FAILURE_CODES) {
+        const failure = english.classifyDownloaderFailureResponse({ error_code: code });
+        assert.equal(failure.message, en[failureKey(code)].message, code);
+        assert.equal(failure.advice, en[`${failureKey(code)}Advice`].message, code);
+    }
+    assert.equal(english.classifyDownloaderFailureResponse({ error_code: 'not-a-known-code' }).advice,
+        en.dlFailureFallbackAdvice.message);
+
+    for (const locale of LOCALES.filter((name) => name !== 'en')) {
+        const messages = catalogue(locale);
+        const feature = createDownloadUIFeature({ t: translator(messages) });
+        for (const code of FAILURE_CODES) {
+            const failure = feature.classifyDownloaderFailureResponse({ error_code: code });
+            const messageKey = failureKey(code);
+            assert.equal(failure.message, messages[messageKey].message, `${locale} ${code}`);
+            assert.equal(failure.advice, messages[`${messageKey}Advice`].message, `${locale} ${code}`);
+            assert.notEqual(failure.message, en[messageKey].message, `${locale} ${code} is still English`);
+            assert.notEqual(failure.advice, en[`${messageKey}Advice`].message, `${locale} ${code} advice is still English`);
+        }
+        const unknown = feature.classifyDownloaderFailureResponse({ error_code: 'not-a-known-code' });
+        assert.equal(unknown.advice, messages.dlFailureFallbackAdvice.message, locale);
+    }
+});
+
+test('a failed download card shows the localized failure, not the companion text', async () => {
+    const de = catalogue('de');
+    const toasts = [];
+    const realSetTimeout = globalThis.setTimeout;
+    const previousDocument = globalThis.document;
+    globalThis.document = fakeTreeDocument(() => null);
+    globalThis.setTimeout = () => 0;
+    try {
+        const feature = createDownloadUIFeature({
+            t: translator(de),
+            showToast: (message) => toasts.push(String(message)),
+            extensionFetchJson: async () => ({
+                data: { status: 'failed', error_code: 'sign-in-required', error: 'Sign in to confirm you are not a bot' },
+            }),
+        });
+        feature.MediaDLManager.showInstallPrompt = () => null;
+        feature.showDownloadProgress('job-de', 'tok', false);
+        for (let i = 0; i < 10; i += 1) await new Promise((resolve) => setImmediate(resolve));
+    } finally {
+        globalThis.setTimeout = realSetTimeout;
+    }
+    try {
+        const panel = globalThis.document.body.children.find((node) => node.id === 'ytkit-dl-progress-job-de');
+        const expected = `${de.dlFailureSignInRequired.message} ${de.dlFailureSignInRequiredAdvice.message}`;
+        assert.equal(byClass(panel, 'ytkit-dl-progress__status-copy').textContent, expected);
+        assert.deepEqual(toasts, [expected]);
+    } finally {
+        if (previousDocument === undefined) delete globalThis.document;
+        else globalThis.document = previousDocument;
+    }
+});
+
+test('the pairing-closed repair prompt and its Check again note are localized', async () => {
+    const previousDocument = globalThis.document;
+    const realSetTimeout = globalThis.setTimeout;
+    globalThis.document = new FakeDocument();
+    try {
+        const de = catalogue('de');
+        const feature = createDownloadUIFeature({ t: translator(de), showToast: () => {} });
+        const manager = feature.MediaDLManager;
+        manager._pairingClosed = true;
+        manager.showInstallPrompt('retry');
+
+        const prompt = document.body.querySelector('#ytkit-mediadl-install-prompt');
+        const description = prompt.querySelector('#ytkit-install-prompt-desc');
+        assert.equal(description.textContent,
+            `${de.dlFailureExtensionPairingClosed.message} ${de.dlFailureExtensionPairingClosedAdvice.message}`);
+
+        // Check again re-probes, still finds pairing closed, and says what to do.
+        manager.tryAutoStart = async () => {
+            manager._pairingClosed = true;
+            return { ok: false };
+        };
+        const recheck = prompt.querySelectorAll('button').find((button) => (
+            button.querySelector('.ytkit-install-prompt__btn-label')?.textContent === de.dlInstallCheckAgain.message
+        ));
+        assert.ok(recheck, 'the Check again button carries its localized label');
+        globalThis.setTimeout = () => 0;
+        await recheck.onclick();
+        const note = prompt.querySelector('.ytkit-install-prompt__note');
+        assert.equal(note.textContent, de.dlFailureExtensionPairingClosedAdvice.message);
+        // The note names the button by the label the reader sees on it.
+        assert.ok(note.textContent.includes(de.dlInstallCheckAgain.message), note.textContent);
+    } finally {
+        globalThis.setTimeout = realSetTimeout;
+        if (previousDocument === undefined) delete globalThis.document;
+        else globalThis.document = previousDocument;
     }
 });
 

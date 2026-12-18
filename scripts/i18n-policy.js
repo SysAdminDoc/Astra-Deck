@@ -51,7 +51,12 @@ const REVIEWED_EXACT_MESSAGES = Object.freeze([
     'Surfaces',
     // Two brand names joined by an ampersand. German keeps the ampersand;
     // the other catalogues use their own conjunction.
-    'SponsorBlock & DeArrow'
+    'SponsorBlock & DeArrow',
+    // The downloader failure toast: the brand name, a colon and two
+    // translated sentences. Dashes, semicolons and a second full stop between
+    // the sentences read wrong once both halves were translated, so most
+    // catalogues use this exact shape.
+    'Astra Downloader: {error} {advice}'
 ]);
 
 const DO_NOT_TRANSLATE_MESSAGES = new Set(REVIEWED_EXACT_MESSAGES);

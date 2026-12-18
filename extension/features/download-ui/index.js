@@ -1663,7 +1663,7 @@
                     // copy. Shares the toast's wording.
                     if (this._pairingClosed) {
                         const closed = DOWNLOADER_FAILURE_COPY['extension-pairing-closed'];
-                        desc.textContent = [closed.message, closed.advice].join(' ');
+                        desc.textContent = [closed.message(), closed.advice()].join(' ');
                         prompt.dataset.state = 'error';
                         return;
                     }
@@ -1831,7 +1831,7 @@
                             setPromptNote(t('dlInstallUserscriptNotPairedHint', 'Astra Downloader is running but did not pair. Choose Pair userscript there first, then check again within two minutes.'), 'error');
                         } else if (this._pairingClosed) {
                             setPromptButtonState(recheckBtn, t('dlInstallNotPaired', 'Not paired yet'), 'danger');
-                            setPromptNote(DOWNLOADER_FAILURE_COPY['extension-pairing-closed'].advice, 'error');
+                            setPromptNote(DOWNLOADER_FAILURE_COPY['extension-pairing-closed'].advice(), 'error');
                         } else {
                             setPromptButtonState(recheckBtn, t('dlInstallNotDetected', 'Not detected yet'), 'danger');
                             setPromptNote(t('dlInstallNotDetectedHint', 'Setup was not detected yet. Make sure the installer finished, then check again.'), 'error');
@@ -2325,6 +2325,10 @@
                 || message.includes('extension request failed');
         }
 
+        // `message` and `advice` are read when shown, not when this table is
+        // built, so every surface speaks the reader's locale. Each was a bare
+        // English string, which put the toast, the failed card and the repair
+        // prompt in English whatever the catalogue said.
         const DOWNLOADER_FAILURE_COPY = Object.freeze({
             // Two independently-versioned products share one port catalogue.
             // Without this the mismatch surfaced as an unexplained connection
@@ -2332,99 +2336,99 @@
             // running fine. A newer companion API on its own is not a
             // mismatch; only the companion's own minimum (or its 426) is.
             'client-api-too-old': {
-                message: 'This Astra Deck is older than the installed Astra Downloader accepts.',
-                advice: 'Update the Astra Deck extension, then retry.',
+                message: () => t('dlFailureClientApiTooOld', 'This Astra Deck is older than the installed Astra Downloader accepts.'),
+                advice: () => t('dlFailureClientApiTooOldAdvice', 'Update the Astra Deck extension, then retry.'),
                 tone: '#f59e0b',
                 duration: 12,
             },
             'po-token-required': {
-                message: 'YouTube requires a PO token for this video.',
-                advice: 'Start the PO-token provider on 127.0.0.1:4416, then retry.',
+                message: () => t('dlFailurePoTokenRequired', 'YouTube requires a PO token for this video.'),
+                advice: () => t('dlFailurePoTokenRequiredAdvice', 'Start the PO-token provider on 127.0.0.1:4416, then retry.'),
                 tone: '#f59e0b',
                 duration: 10,
             },
             'po-provider-stale': {
-                message: 'The PO-token provider returned a stale or unusable token.',
-                advice: 'Update or restart bgutil-ytdlp-pot-provider, then retry.',
+                message: () => t('dlFailurePoProviderStale', 'The PO-token provider returned a stale or unusable token.'),
+                advice: () => t('dlFailurePoProviderStaleAdvice', 'Update or restart bgutil-ytdlp-pot-provider, then retry.'),
                 tone: '#f59e0b',
                 duration: 10,
             },
             'sabr-limited': {
-                message: 'This video is currently SABR-limited.',
-                advice: 'Update yt-dlp when SABR support lands, or retry after YouTube exposes standard formats.',
+                message: () => t('dlFailureSabrLimited', 'This video is currently SABR-limited.'),
+                advice: () => t('dlFailureSabrLimitedAdvice', 'Update yt-dlp when SABR support lands, or retry after YouTube exposes standard formats.'),
                 tone: '#f59e0b',
                 duration: 12,
             },
             'deno-runtime-missing': {
-                message: 'Deno is required for this yt-dlp build.',
-                advice: 'Install Deno or click the Deno health pill to provision it, then restart Astra Downloader.',
+                message: () => t('dlFailureDenoRuntimeMissing', 'Deno is required for this yt-dlp build.'),
+                advice: () => t('dlFailureDenoRuntimeMissingAdvice', 'Install Deno or click the Deno health pill to provision it, then restart Astra Downloader.'),
                 tone: '#f59e0b',
                 duration: 15,
             },
             'deno-runtime-unsupported': {
-                message: 'Deno needs an update for this yt-dlp build.',
-                advice: 'Upgrade Deno to 2.3.0 or newer, or click the Deno health pill to provision the bundled runtime.',
+                message: () => t('dlFailureDenoRuntimeUnsupported', 'Deno needs an update for this yt-dlp build.'),
+                advice: () => t('dlFailureDenoRuntimeUnsupportedAdvice', 'Upgrade Deno to 2.3.0 or newer, or click the Deno health pill to provision the bundled runtime.'),
                 tone: '#f59e0b',
                 duration: 15,
             },
             'js-runtime-missing': {
-                message: 'A JavaScript runtime is required for this yt-dlp build.',
-                advice: 'Provision Deno, or install Node 22+ and select it in Astra Downloader settings.',
+                message: () => t('dlFailureJsRuntimeMissing', 'A JavaScript runtime is required for this yt-dlp build.'),
+                advice: () => t('dlFailureJsRuntimeMissingAdvice', 'Provision Deno, or install Node 22+ and select it in Astra Downloader settings.'),
                 tone: '#f59e0b',
                 duration: 15,
             },
             'js-runtime-unverified': {
-                message: 'The selected JavaScript runtime could not be verified.',
-                advice: 'Repair or replace the runtime in Astra Downloader, then retry.',
+                message: () => t('dlFailureJsRuntimeUnverified', 'The selected JavaScript runtime could not be verified.'),
+                advice: () => t('dlFailureJsRuntimeUnverifiedAdvice', 'Repair or replace the runtime in Astra Downloader, then retry.'),
                 tone: '#f59e0b',
                 duration: 15,
             },
             'js-runtime-unsupported': {
-                message: 'The selected JavaScript runtime needs an update.',
-                advice: 'Upgrade to Deno 2.3+ or Node 22+, then retry.',
+                message: () => t('dlFailureJsRuntimeUnsupported', 'The selected JavaScript runtime needs an update.'),
+                advice: () => t('dlFailureJsRuntimeUnsupportedAdvice', 'Upgrade to Deno 2.3+ or Node 22+, then retry.'),
                 tone: '#f59e0b',
                 duration: 15,
             },
             'ejs-runtime-not-ready': {
-                message: 'The JavaScript runtime failed yt-dlp readiness checks.',
-                advice: 'Repair or replace the selected runtime in Astra Downloader, then retry.',
+                message: () => t('dlFailureEjsRuntimeNotReady', 'The JavaScript runtime failed yt-dlp readiness checks.'),
+                advice: () => t('dlFailureEjsRuntimeNotReadyAdvice', 'Repair or replace the selected runtime in Astra Downloader, then retry.'),
                 tone: '#f59e0b',
                 duration: 15,
             },
             'sign-in-required': {
-                message: 'YouTube needs signed-in browser access for this video.',
-                advice: 'Sign in to YouTube, allow the cookie bridge, then retry.',
+                message: () => t('dlFailureSignInRequired', 'YouTube needs signed-in browser access for this video.'),
+                advice: () => t('dlFailureSignInRequiredAdvice', 'Sign in to YouTube, allow the cookie bridge, then retry.'),
                 tone: '#f59e0b',
                 duration: 10,
             },
             'ffmpeg-missing-or-stale': {
-                message: 'ffmpeg is missing, stale, or failed during merge.',
-                advice: 'Refresh ffmpeg from Astra Downloader before retrying.',
+                message: () => t('dlFailureFfmpegMissingOrStale', 'ffmpeg is missing, stale, or failed during merge.'),
+                advice: () => t('dlFailureFfmpegMissingOrStaleAdvice', 'Refresh ffmpeg from Astra Downloader before retrying.'),
                 tone: '#ef4444',
                 duration: 10,
             },
             'network-unreachable': {
-                message: 'Astra Downloader could not reach YouTube or a required provider.',
-                advice: 'Check your network, VPN, firewall, and provider process, then retry.',
+                message: () => t('dlFailureNetworkUnreachable', 'Astra Downloader could not reach YouTube or a required provider.'),
+                advice: () => t('dlFailureNetworkUnreachableAdvice', 'Check your network, VPN, firewall, and provider process, then retry.'),
                 tone: '#ef4444',
                 duration: 8,
             },
             'native-channel-required': {
-                message: 'Astra Downloader is running but cannot share its private token with this browser.',
-                advice: 'Update it with Download setup in the panel below, then choose Check again.',
+                message: () => t('dlFailureNativeChannelRequired', 'Astra Downloader is running but cannot share its private token with this browser.'),
+                advice: () => t('dlFailureNativeChannelRequiredAdvice', 'Update it with Download setup in the panel below, then choose Check again.'),
                 tone: '#f59e0b',
                 duration: 12,
             },
             'userscript-pairing-required': {
-                message: 'Astra Downloader is running but isn\u2019t paired with the userscript yet.',
-                advice: 'In Astra Downloader, open Browser extension and choose Pair userscript, then choose Check again below.',
+                message: () => t('dlFailureUserscriptPairingRequired', 'Astra Downloader is running but isn\u2019t paired with the userscript yet.'),
+                advice: () => t('dlFailureUserscriptPairingRequiredAdvice', 'In Astra Downloader, open Browser extension and choose Pair userscript, then choose Check again below.'),
                 tone: '#f59e0b',
                 duration: 14,
             },
             // The button is named as Astra Downloader labels it.
             'extension-pairing-closed': {
-                message: 'Astra Downloader is running but hasn’t paired with this copy of Astra Deck yet.',
-                advice: 'In Astra Downloader, open Browser extension and choose Allow extension pairing, then choose Check again here within two minutes.',
+                message: () => t('dlFailureExtensionPairingClosed', 'Astra Downloader is running but hasn’t paired with this copy of Astra Deck yet.'),
+                advice: () => t('dlFailureExtensionPairingClosedAdvice', 'In Astra Downloader, open Browser extension and choose Allow extension pairing, then choose Check again here within two minutes.'),
                 tone: '#f59e0b',
                 duration: 14,
             },
@@ -2442,8 +2446,8 @@
             // English whatever locale the reader runs, and shaped for a log.
             // Keep them for the diagnostic record and show the mapped copy.
             const detail = String(resp?.error || '').slice(0, 300);
-            const message = String(preset.message || describeFailureCause({ code, message: detail })).slice(0, 220);
-            const advice = String(preset.advice || 'Open Astra Downloader diagnostics, then retry.').slice(0, 220);
+            const message = String(preset.message?.() || describeFailureCause({ code, message: detail })).slice(0, 220);
+            const advice = String(preset.advice?.() || t('dlFailureFallbackAdvice', 'Open Astra Downloader diagnostics, then retry.')).slice(0, 220);
             return {
                 code,
                 detail,

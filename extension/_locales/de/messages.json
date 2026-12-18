@@ -869,7 +869,106 @@
     "message": "Astra Downloader läuft; Fallback übersprungen."
   },
   "dlFailureTpl": {
-    "message": "Astra Downloader – {error} {advice}"
+    "message": "Astra Downloader: {error} {advice}"
+  },
+  "dlFailureClientApiTooOld": {
+    "message": "Dieses Astra Deck ist älter, als der installierte Astra Downloader akzeptiert."
+  },
+  "dlFailureClientApiTooOldAdvice": {
+    "message": "Aktualisieren Sie die Astra Deck-Erweiterung und versuchen Sie es dann erneut."
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "YouTube verlangt für dieses Video ein PO-Token."
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "Starten Sie den PO-Token-Anbieter auf 127.0.0.1:4416 und versuchen Sie es dann erneut."
+  },
+  "dlFailurePoProviderStale": {
+    "message": "Der PO-Token-Anbieter hat ein veraltetes oder unbrauchbares Token geliefert."
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "Aktualisieren Sie bgutil-ytdlp-pot-provider oder starten Sie ihn neu und versuchen Sie es dann erneut."
+  },
+  "dlFailureSabrLimited": {
+    "message": "Dieses Video ist derzeit durch SABR eingeschränkt."
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "Aktualisieren Sie yt-dlp, sobald SABR unterstützt wird, oder versuchen Sie es erneut, wenn YouTube wieder Standardformate anbietet."
+  },
+  "dlFailureDenoRuntimeMissing": {
+    "message": "Dieser yt-dlp-Build benötigt Deno."
+  },
+  "dlFailureDenoRuntimeMissingAdvice": {
+    "message": "Installieren Sie Deno oder klicken Sie auf die Deno-Zustandsanzeige, um es bereitzustellen, und starten Sie dann Astra Downloader neu."
+  },
+  "dlFailureDenoRuntimeUnsupported": {
+    "message": "Deno muss für diesen yt-dlp-Build aktualisiert werden."
+  },
+  "dlFailureDenoRuntimeUnsupportedAdvice": {
+    "message": "Aktualisieren Sie Deno auf 2.3.0 oder neuer oder klicken Sie auf die Deno-Zustandsanzeige, um die mitgelieferte Laufzeit bereitzustellen."
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "Dieser yt-dlp-Build benötigt eine JavaScript-Laufzeit."
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "Stellen Sie Deno bereit oder installieren Sie Node 22+ und wählen Sie es in den Einstellungen von Astra Downloader aus."
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "Die ausgewählte JavaScript-Laufzeit konnte nicht überprüft werden."
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "Reparieren oder ersetzen Sie die Laufzeit in Astra Downloader und versuchen Sie es dann erneut."
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "Die ausgewählte JavaScript-Laufzeit muss aktualisiert werden."
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "Aktualisieren Sie auf Deno 2.3+ oder Node 22+ und versuchen Sie es dann erneut."
+  },
+  "dlFailureEjsRuntimeNotReady": {
+    "message": "Die JavaScript-Laufzeit hat die Bereitschaftsprüfung von yt-dlp nicht bestanden."
+  },
+  "dlFailureEjsRuntimeNotReadyAdvice": {
+    "message": "Reparieren oder ersetzen Sie die ausgewählte Laufzeit in Astra Downloader und versuchen Sie es dann erneut."
+  },
+  "dlFailureSignInRequired": {
+    "message": "YouTube verlangt für dieses Video Zugriff über einen angemeldeten Browser."
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "Melden Sie sich bei YouTube an, erlauben Sie die Cookie-Übergabe und versuchen Sie es dann erneut."
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg fehlt, ist veraltet oder ist beim Zusammenführen fehlgeschlagen."
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "Aktualisieren Sie ffmpeg in Astra Downloader, bevor Sie es erneut versuchen."
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader konnte YouTube oder einen benötigten Anbieter nicht erreichen."
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "Prüfen Sie Netzwerk, VPN, Firewall und den Anbieterprozess und versuchen Sie es dann erneut."
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader läuft, kann sein privates Token aber nicht mit diesem Browser teilen."
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "Aktualisieren Sie ihn mit „Setup herunterladen“ im Bereich unten und wählen Sie dann „Erneut prüfen“."
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader läuft, ist aber noch nicht mit dem Userscript gekoppelt."
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "Öffnen Sie in Astra Downloader „Browser extension“ und wählen Sie „Pair userscript“. Wählen Sie dann unten „Erneut prüfen“."
+  },
+  "dlFailureExtensionPairingClosed": {
+    "message": "Astra Downloader läuft, ist aber noch nicht mit dieser Kopie von Astra Deck gekoppelt."
+  },
+  "dlFailureExtensionPairingClosedAdvice": {
+    "message": "Öffnen Sie in Astra Downloader „Browser extension“ und wählen Sie „Allow extension pairing“. Wählen Sie dann hier innerhalb von zwei Minuten „Erneut prüfen“."
+  },
+  "dlFailureFallbackAdvice": {
+    "message": "Öffnen Sie die Diagnose von Astra Downloader und versuchen Sie es dann erneut."
   },
   "dlFormatAudio320": {
     "message": "320 kbit/s, universell"
@@ -1172,7 +1271,7 @@
     "message": "Astra Downloader läuft, wurde aber nicht gekoppelt. Wähle dort zuerst „Pair userscript“ und prüfe dann innerhalb von zwei Minuten erneut."
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader läuft und muss einmal mit dem Userscript gekoppelt werden. Öffne in Astra Downloader „Browser extension“ und wähle „Pair userscript“, dann hier innerhalb von zwei Minuten „Check again“. Die Kopplung braucht Astra Downloader 2.16.0 oder neuer, das „Download setup“ unten installiert."
+    "message": "Astra Downloader läuft und muss einmal mit dem Userscript gekoppelt werden. Öffne in Astra Downloader „Browser extension“ und wähle „Pair userscript“, dann hier innerhalb von zwei Minuten „Erneut prüfen“. Die Kopplung braucht Astra Downloader 2.16.0 oder neuer, das „Setup herunterladen“ unten installiert."
   },
   "dlLocalOptionsTitle": {
     "message": "Lokale Download-Optionen anzeigen",

@@ -871,6 +871,105 @@
   "dlFailureTpl": {
     "message": "Astra Downloader：{error} {advice}"
   },
+  "dlFailureClientApiTooOld": {
+    "message": "此 Astra Deck 版本低于已安装的 Astra Downloader 所接受的版本。"
+  },
+  "dlFailureClientApiTooOldAdvice": {
+    "message": "请更新 Astra Deck 扩展，然后重试。"
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "YouTube 要求为此视频提供 PO token。"
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "请在 127.0.0.1:4416 上启动 PO token 提供程序，然后重试。"
+  },
+  "dlFailurePoProviderStale": {
+    "message": "PO token 提供程序返回了过期或无法使用的令牌。"
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "请更新或重启 bgutil-ytdlp-pot-provider，然后重试。"
+  },
+  "dlFailureSabrLimited": {
+    "message": "此视频目前受 SABR 限制。"
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "请在 yt-dlp 支持 SABR 后更新它，或等 YouTube 提供标准格式后重试。"
+  },
+  "dlFailureDenoRuntimeMissing": {
+    "message": "此 yt-dlp 版本需要 Deno。"
+  },
+  "dlFailureDenoRuntimeMissingAdvice": {
+    "message": "请安装 Deno，或点击 Deno 健康状态标签进行配置，然后重启 Astra Downloader。"
+  },
+  "dlFailureDenoRuntimeUnsupported": {
+    "message": "此 yt-dlp 版本需要更新 Deno。"
+  },
+  "dlFailureDenoRuntimeUnsupportedAdvice": {
+    "message": "请将 Deno 升级到 2.3.0 或更高版本，或点击 Deno 健康状态标签配置内置运行时。"
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "此 yt-dlp 版本需要 JavaScript 运行时。"
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "请配置 Deno，或安装 Node 22+ 并在 Astra Downloader 设置中选择它。"
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "无法验证所选的 JavaScript 运行时。"
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "请在 Astra Downloader 中修复或更换运行时，然后重试。"
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "所选的 JavaScript 运行时需要更新。"
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "请升级到 Deno 2.3+ 或 Node 22+，然后重试。"
+  },
+  "dlFailureEjsRuntimeNotReady": {
+    "message": "JavaScript 运行时未通过 yt-dlp 的就绪检查。"
+  },
+  "dlFailureEjsRuntimeNotReadyAdvice": {
+    "message": "请在 Astra Downloader 中修复或更换所选运行时，然后重试。"
+  },
+  "dlFailureSignInRequired": {
+    "message": "此视频需要通过已登录 YouTube 的浏览器访问。"
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "请登录 YouTube，允许传递 Cookie，然后重试。"
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg 缺失、已过时，或在合并时失败。"
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "请先在 Astra Downloader 中更新 ffmpeg，再重试。"
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader 无法连接到 YouTube 或所需的提供程序。"
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "请检查网络、VPN、防火墙和提供程序进程，然后重试。"
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader 正在运行，但无法与此浏览器共享其私有令牌。"
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "请使用下方面板中的“下载安装程序”更新它，然后选择“重新检查”。"
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader 正在运行，但尚未与用户脚本配对。"
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "请在 Astra Downloader 中打开 Browser extension 并选择 Pair userscript，然后选择下方的“重新检查”。"
+  },
+  "dlFailureExtensionPairingClosed": {
+    "message": "Astra Downloader 正在运行，但尚未与此 Astra Deck 副本配对。"
+  },
+  "dlFailureExtensionPairingClosedAdvice": {
+    "message": "请在 Astra Downloader 中打开 Browser extension 并选择 Allow extension pairing，然后在两分钟内回到这里选择“重新检查”。"
+  },
+  "dlFailureFallbackAdvice": {
+    "message": "请打开 Astra Downloader 的诊断，然后重试。"
+  },
   "dlFormatAudio320": {
     "message": "320kbps，通用"
   },
@@ -1172,7 +1271,7 @@
     "message": "Astra Downloader 正在运行，但没有完成配对。请先在其中选择 Pair userscript，然后在两分钟内再次检查。"
   },
   "dlInstallUserscriptPairDesc": {
-    "message": "Astra Downloader 正在运行，需要与用户脚本配对一次。在 Astra Downloader 中打开 Browser extension 并选择 Pair userscript，然后在两分钟内回到这里选择“Check again”。配对需要 Astra Downloader 2.16.0 或更高版本，下方的 Download setup 会安装它。"
+    "message": "Astra Downloader 正在运行，需要与用户脚本配对一次。在 Astra Downloader 中打开 Browser extension 并选择 Pair userscript，然后在两分钟内回到这里选择“重新检查”。配对需要 Astra Downloader 2.16.0 或更高版本，下方的“下载安装程序”会安装它。"
   },
   "dlLocalOptionsTitle": {
     "message": "显示本地下载选项",
