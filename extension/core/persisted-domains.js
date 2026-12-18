@@ -1225,6 +1225,7 @@
     }
 
     const PAGE_DB = Object.freeze({
+        // i18n-static: IndexedDB database name, never shown
         name: 'ytkit-transcript-index',
         version: 3,
         records: 'transcripts',
@@ -1235,6 +1236,7 @@
         ageIndex: 'byIndexedAt'
     });
     const SNAPSHOT_META_VIDEO_ID = '__astra_snapshot_meta__';
+    // i18n-static: IndexedDB database name, never shown
     const EXTENSION_SNAPSHOT_DB = Object.freeze({ name: 'ytkit-extension-snapshots', version: 1, store: 'entries', index: 'bySnapshot' });
     const EXTENSION_SNAPSHOT_META_KEY = '__astra_snapshot_meta__';
 

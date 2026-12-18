@@ -1,10 +1,6 @@
 {
   "schemaVersion": 1,
   "entries": {
-    "extension/core/persisted-domains.js": {
-      "count": 2,
-      "digest": "9897409d22353e07cbf260bb49e396f2171b88dc102056d14d2801e686bb9e8e"
-    },
     "extension/ytkit.js": {
       "count": 583,
       "digest": "08942318f7c912a371e7f5c2fcfbf60bc267bd6388738b3735905ab067d60a04"
