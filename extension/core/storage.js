@@ -599,6 +599,17 @@
             : defaultValue;
     }
 
+    // Every cached key that starts with `prefix`, for the backup domains stored
+    // as one key per item (`ytkit_pc_*`).
+    function storageReadPrefix(prefix) {
+        const entries = {};
+        if (typeof prefix !== 'string' || !prefix) return entries;
+        for (const key of Object.keys(extensionStateCache)) {
+            if (key.startsWith(prefix)) entries[key] = extensionStateCache[key];
+        }
+        return entries;
+    }
+
     function hasPendingStorageWrites() {
         return Object.keys(pendingStorageWrites).length > 0;
     }
@@ -844,6 +855,7 @@
         preloadExtensionState,
         storageRead,
         storageReadJSON,
+        storageReadPrefix,
         storageWrite,
         storageWriteJSON,
         storageWriteMany,

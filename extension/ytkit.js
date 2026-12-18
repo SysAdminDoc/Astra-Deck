@@ -5628,6 +5628,10 @@ const STORAGE_KEYS = Object.freeze({
             const hiddenVideosForExport = sanitizeImportedHiddenVideos(hiddenVideos);
             const allowedVideosForExport = sanitizeImportedVideoIdList(allowedVideos, IMPORT_LIMITS.allowedVideos);
             const markedWatchedVideosForExport = sanitizeImportedMarkedWatchedVideos(markedWatchedVideos);
+            // The same domain payload the popup's backup carries. This export
+            // used to build its own list and left watch progress, watch time,
+            // resume positions and per-channel speeds out of the file.
+            const domainBackup = this._buildDomainBackup(exportSettings.settings);
             const exportData = {
                 astraDeckBackup: true,
                 settings: exportSettings.settings,
@@ -5640,8 +5644,9 @@ const STORAGE_KEYS = Object.freeze({
                 bookmarks: sanitizeImportedBookmarks(bookmarks),
                 importedFilterRules,
                 aiSummaries,
-                exportVersion: 4,
-                backupSchemaVersion: 1,
+                ...(domainBackup || {}),
+                exportVersion: domainBackup ? domainBackup.exportVersion : 4,
+                backupSchemaVersion: domainBackup ? domainBackup.backupSchemaVersion : 1,
                 settingsSchemaVersion: this.SETTINGS_VERSION,
                 settingsProfile: exportSettings.effectiveProfile,
                 scrubbedSettings: exportSettings.scrubbedKeys,
@@ -5650,6 +5655,74 @@ const STORAGE_KEYS = Object.freeze({
                 ytkitVersion: YTKIT_VERSION
             };
             return JSON.stringify(exportData, null, 2);
+        },
+        // Every backed-up domain, read through the StorageManager so a save
+        // still on its debounce is in the file. The transcript index lives in
+        // YouTube's IndexedDB and this export is synchronous, so it is listed
+        // as unavailable, the way the popup lists it when the page can't answer.
+        _buildDomainBackup(settings) {
+            const persisted = globalThis.YTKitCore?.persistedDomains;
+            if (typeof persisted?.buildIncludedDomainPayload !== 'function') return null;
+            try {
+                const missing = {};
+                const stored = {};
+                for (const domain of persisted.INCLUDED_DOMAINS || []) {
+                    if (!String(domain.location || '').startsWith('extension-local')) continue;
+                    if (domain.keyPrefix) {
+                        Object.assign(stored, globalThis.YTKitCore?.storageReadPrefix?.(domain.keyPrefix) || {});
+                        continue;
+                    }
+                    const value = StorageManager.get(domain.key, missing);
+                    if (value !== missing) stored[domain.key] = value;
+                }
+                return {
+                    domains: persisted.buildIncludedDomainPayload(stored, { settings }),
+                    unavailableDomains: ['transcriptIndex'],
+                    exclusions: (persisted.EXCLUDED_DOMAINS || []).map(({ id, reason }) => ({ id, reason })),
+                    exportVersion: persisted.BACKUP_EXPORT_VERSION || 5,
+                    backupSchemaVersion: persisted.BACKUP_SCHEMA_VERSION || 2
+                };
+            } catch (error) {
+                console.warn('[YTKit] Failed to collect backup domains for export:', error);
+                return null;
+            }
+        },
+        // Domains a backup's `domains` carries that the lists below don't
+        // cover (watch progress, watch time, resume positions, per-channel
+        // speeds and the rest), as storage writes. A backup from a newer
+        // schema is left alone rather than half-read.
+        _IN_PAGE_IMPORT_DOMAINS: new Set(['settings', 'hiddenVideos', 'allowedVideos', 'markedWatchedVideos',
+            'blockedChannels', 'allowedChannels', 'bookmarks', 'aiSummaries', 'importedFilterRules', 'transcriptIndex']),
+        _extraDomainWrites(importedData) {
+            const persisted = globalThis.YTKitCore?.persistedDomains;
+            if (!isPlainObject(importedData?.domains)
+                || typeof persisted?.domainsToExtensionWrites !== 'function'
+                || typeof persisted.sanitizeDomainValue !== 'function') return {};
+            const schemaVersion = Number(importedData.backupSchemaVersion);
+            if (!Number.isFinite(schemaVersion) || schemaVersion > (persisted.BACKUP_SCHEMA_VERSION || 2)) return {};
+            const picked = {};
+            for (const [id, value] of Object.entries(importedData.domains)) {
+                if (this._IN_PAGE_IMPORT_DOMAINS.has(id) || !isSafeObjectKey(id)) continue;
+                picked[id] = persisted.sanitizeDomainValue(id, value);
+            }
+            return persisted.domainsToExtensionWrites(picked);
+        },
+        // What Undo writes back for each of those keys: the stored value, or
+        // the domain's empty value when the key wasn't there.
+        _snapshotDomainWrites(writes) {
+            const persisted = globalThis.YTKitCore?.persistedDomains;
+            const empty = typeof persisted?.buildIncludedDomainPayload === 'function'
+                ? persisted.domainsToExtensionWrites(persisted.buildIncludedDomainPayload({}))
+                : {};
+            const missing = {};
+            const snapshot = {};
+            for (const key of Object.keys(writes)) {
+                const value = StorageManager.get(key, missing);
+                snapshot[key] = value !== missing
+                    ? value
+                    : (Object.prototype.hasOwnProperty.call(empty, key) ? empty[key] : null);
+            }
+            return snapshot;
         },
         async importAllSettingsDetailed(jsonString) {
             try {
@@ -5692,6 +5765,7 @@ const STORAGE_KEYS = Object.freeze({
                 // it out of the settings bag being imported.
                 if (isPlainObject(importedData.settings)) delete importedData.settings.aiSummaryArtifactsData;
                 delete importedData.aiSummaryArtifactsData;
+                const extraDomainWrites = this._extraDomainWrites(importedData);
                 if (importedData.exportVersion >= 3) {
                     settings = this._sanitize(importedData.settings || {});
                     rawHiddenVideos = getImportedFilteredVideoPosts(importedData);
@@ -5738,7 +5812,8 @@ const STORAGE_KEYS = Object.freeze({
                     || (allowedChannels !== null && allowedChannels.length > 0)
                     || (bookmarks !== null && Object.keys(bookmarks).length > 0)
                     || (aiSummaries !== null && Object.keys(aiSummaries).length > 0)
-                    || (importedFilterRules !== null && importedFilterRules.length > 0);
+                    || (importedFilterRules !== null && importedFilterRules.length > 0)
+                    || Object.keys(extraDomainWrites).length > 0;
                 if (Object.keys(settings).length > 0 && !hasValidKey) return { ok: false, message: t('statusSettingsImportNoKnownKeys', 'No known settings found in file.') };
                 if (!hasImportedData) return { ok: false, message: t('statusSettingsImportNothing', 'No importable settings or local data found.') };
 
@@ -5754,6 +5829,7 @@ const STORAGE_KEYS = Object.freeze({
                     bookmarks: StorageManager.get(STORAGE_KEYS.bookmarks, {}),
                     aiSummaries: StorageManager.get(STORAGE_KEYS.aiSummaries, {}),
                     importedFilterRules: StorageManager.get(STORAGE_KEYS.importedFilterRules, []),
+                    extraDomains: this._snapshotDomainWrites(extraDomainWrites),
                 };
 
                 const newSettings = this._prepareImportedSettings(settings, {
@@ -5768,7 +5844,8 @@ const STORAGE_KEYS = Object.freeze({
                     ...(allowedChannels !== null ? { [STORAGE_KEYS.allowedChannels]: allowedChannels } : {}),
                     ...(bookmarks !== null ? { [STORAGE_KEYS.bookmarks]: bookmarks } : {}),
                     ...(aiSummaries !== null ? { [STORAGE_KEYS.aiSummaries]: aiSummaries } : {}),
-                    ...(importedFilterRules !== null ? { [STORAGE_KEYS.importedFilterRules]: importedFilterRules } : {})
+                    ...(importedFilterRules !== null ? { [STORAGE_KEYS.importedFilterRules]: importedFilterRules } : {}),
+                    ...extraDomainWrites
                 });
                 if (!Number.isFinite(bytesEstimate) || bytesEstimate > IMPORT_LIMITS.totalBytes) {
                     throw new Error('Import data exceeds extension storage budget');
@@ -5821,7 +5898,8 @@ const STORAGE_KEYS = Object.freeze({
                         StorageManager.setSync(STORAGE_KEYS.allowedChannels, snapshot.allowedChannels),
                         StorageManager.setSync(STORAGE_KEYS.bookmarks, snapshot.bookmarks),
                         StorageManager.setSync(STORAGE_KEYS.aiSummaries, snapshot.aiSummaries),
-                        StorageManager.setSync(STORAGE_KEYS.importedFilterRules, snapshot.importedFilterRules)
+                        StorageManager.setSync(STORAGE_KEYS.importedFilterRules, snapshot.importedFilterRules),
+                        ...Object.entries(snapshot.extraDomains || {}).map(([key, value]) => StorageManager.setSync(key, value))
                     ];
                     return Promise.all(writes).then((results) => {
                         const failed = results.find((result) => result && result.ok === false);
@@ -5856,6 +5934,7 @@ const STORAGE_KEYS = Object.freeze({
                         if (bookmarks !== null) writes.push(StorageManager.setSync(STORAGE_KEYS.bookmarks, bookmarks));
                         if (aiSummaries !== null) writes.push(StorageManager.setSync(STORAGE_KEYS.aiSummaries, aiSummaries));
                         if (importedFilterRules !== null) writes.push(StorageManager.setSync(STORAGE_KEYS.importedFilterRules, importedFilterRules));
+                        for (const [key, value] of Object.entries(extraDomainWrites)) writes.push(StorageManager.setSync(key, value));
                         return Promise.all(writes).then((results) => {
                             const failed = results.find((result) => result && result.ok === false);
                             if (failed) {

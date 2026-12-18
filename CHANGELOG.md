@@ -15,6 +15,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - The anti-adblock and SponsorBlock buttons darken under the pointer instead of brightening, which lifted their white text below the contrast floor.
 - Two YouTube tabs no longer undo each other's edits. Hiding a video, marking one watched, or blocking or allowing a channel in one tab while another tab saved its own change a moment earlier used to keep only the later save, so the first tab's hide came back. Both edits are kept now, and a video one tab unhid stays unhidden.
 - Watch Time Tracker counts every tab's time. With two tabs playing at once, each tab's save could replace the other's, and seconds went missing from the day's total.
+- The Export button in the settings panel saves the same backup as the toolbar popup. It used to leave out watch progress, watch time, resume positions and per-channel speeds, and its Import now restores them too (Undo included).
 
 ## [4.112.0] (2026-12-14)
 
