@@ -1953,14 +1953,43 @@
                 return fn ? fn(text, 0) : 0;
             },
 
-            // The stamp below describes ONE video. Cards are recycled by
-            // continuations, so the stamp has to name what it was made for or
-            // "restore YouTube's order" restores an order that no longer
-            // corresponds to anything.
+            // The order stamp below describes ONE video, so it names the video
+            // it was made for.
             _cardVideoId(card) {
-                const href = card.querySelector('a#thumbnail[href], a[href*="/watch?v="]')?.getAttribute?.('href') || '';
-                const match = /[?&]v=([A-Za-z0-9_-]{11})/.exec(href);
+                const href = card.querySelector('a#thumbnail[href], a[href*="/watch?v="], a[href*="/shorts/"]')?.getAttribute?.('href') || '';
+                const match = /[?&]v=([A-Za-z0-9_-]{11})/.exec(href) || /\/shorts\/([A-Za-z0-9_-]{11})/.exec(href);
                 return match ? match[1] : '';
+            },
+
+            // Stamp each card with its place in YouTube's order, so Default
+            // can put it back. When YouTube redraws the grid (a refresh, new
+            // uploads) it keeps the slots where they stand and fills them with
+            // its list in document order, so a stamped slot showing another
+            // video means the order on screen is YouTube's again: every card
+            // is stamped afresh from it. Restamping only the changed slots at
+            // the end of the order, as continuation cards are, put those
+            // videos at the bottom of Default. A card with no stamp came with
+            // a continuation after the last stamp and goes after the others.
+            _stampNativeOrder(cards) {
+                const redrawn = cards.some((card) => {
+                    if (card.dataset.ytkitOrigIdx === undefined) return false;
+                    const stampedId = card.dataset.ytkitOrigId || '';
+                    const videoId = this._cardVideoId(card);
+                    // An empty side is a card stamped or read before it
+                    // filled in, not another video.
+                    return !!stampedId && !!videoId && stampedId !== videoId;
+                });
+                if (redrawn) cards.forEach(card => { delete card.dataset.ytkitOrigIdx; });
+                let nextOrigIdx = cards.reduce((max, card) => {
+                    const idx = Number(card.dataset.ytkitOrigIdx);
+                    return card.dataset.ytkitOrigIdx !== undefined && Number.isFinite(idx) && idx >= max ? idx + 1 : max;
+                }, 0);
+                cards.forEach(card => {
+                    const videoId = this._cardVideoId(card);
+                    if (card.dataset.ytkitOrigIdx === undefined) card.dataset.ytkitOrigIdx = String(nextOrigIdx++);
+                    if (videoId) card.dataset.ytkitOrigId = videoId;
+                    else if (card.dataset.ytkitOrigId === undefined) card.dataset.ytkitOrigId = '';
+                });
             },
 
             _applySort(modeOverride) {
@@ -1974,8 +2003,8 @@
                     // index stamped before the first re-append; without this,
                     // switching back to 'default' kept the previous mode's DOM
                     // order until the next navigation.
-                    const stamped = cards.filter(card => card.dataset.ytkitOrigIdx !== undefined);
-                    if (!stamped.length) return;
+                    if (!cards.some(card => card.dataset.ytkitOrigIdx !== undefined)) return;
+                    this._stampNativeOrder(cards);
                     cards.sort((a, b) =>
                         (Number(a.dataset.ytkitOrigIdx) || 0) - (Number(b.dataset.ytkitOrigIdx) || 0));
                     const frag = document.createDocumentFragment();
@@ -1983,22 +2012,7 @@
                     container.appendChild(frag);
                     return;
                 }
-                // Stamp original DOM order once per card so 'default' can be
-                // restored later. Cards rendered after a sort get appended
-                // after the highest existing stamp (their native position).
-                let nextOrigIdx = cards.reduce((max, card) => {
-                    const idx = Number(card.dataset.ytkitOrigIdx);
-                    return Number.isFinite(idx) && idx >= max ? idx + 1 : max;
-                }, 0);
-                cards.forEach(card => {
-                    const videoId = this._cardVideoId(card);
-                    if (card.dataset.ytkitOrigIdx !== undefined && card.dataset.ytkitOrigId === videoId) return;
-                    // Either never stamped, or recycled into a different
-                    // video. A recycled card arrived with a continuation, so
-                    // the end of the native order is where it belongs.
-                    card.dataset.ytkitOrigIdx = String(nextOrigIdx++);
-                    card.dataset.ytkitOrigId = videoId;
-                });
+                this._stampNativeOrder(cards);
                 const lastVisit = mode === 'new-since-last-visit' ? this._readLastVisit() : null;
                 const score = (card) => {
                     const text = card.textContent || '';
