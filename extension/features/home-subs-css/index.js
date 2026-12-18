@@ -45,6 +45,155 @@
                     }`;
     }
 
+    // Hiding the preview does not stop it. Signed in, YouTube still loads the
+    // hovered video into the hidden preview player and plays it muted for as
+    // long as the pointer rests on the thumbnail, so Disable Hover Preview
+    // also pauses any video that starts playing inside the preview host.
+    //  * Never the watch player (#movie_player), the miniplayer, a Shorts
+    //    player, or anything on a watch, Shorts, live or embed page.
+    //  * A press, a click or a YouTube navigation stands it down, so whatever
+    //    YouTube carries from the preview into the watch page it opens is left
+    //    alone. It picks up again on the next page, or once the pointer moves
+    //    off the card that was pressed (a middle or Ctrl click opens a new tab
+    //    and leaves this page as it was).
+    // Measured signed in on Subscriptions, 2026-12-18, hovering 10 seconds:
+    // the CSS alone streamed 1.4 to 2.7 MB while the hidden preview played to
+    // 9 to 17 seconds. Paused, the preview stayed at 0 and loaded its first
+    // chunk (0.6 to 0.8 MB) and nothing after. A click still opened the watch
+    // page and its player played, its own video element, not the preview.
+    const HOVER_PREVIEW_HOST = '#video-preview, ytd-video-preview, ytd-video-preview-loader';
+    const HOVER_PREVIEW_NEVER_WITHIN = '#movie_player, ytd-player#ytd-player, ytd-watch-flexy, ytd-miniplayer, ytd-shorts';
+    const HOVER_PREVIEW_CARD = 'ytd-rich-item-renderer, yt-lockup-view-model, ytd-video-renderer, ytd-grid-video-renderer,'
+        + ' ytd-compact-video-renderer, ytd-reel-item-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2';
+    const PLAYER_PAGE_PATH = /^\/(?:watch|shorts\/|live\/|embed\/)/;
+
+    function isHoverPreviewVideo(node) {
+        if (!node || typeof node.closest !== 'function') return false;
+        if (String(node.tagName || '').toUpperCase() !== 'VIDEO') return false;
+        return !!node.closest(HOVER_PREVIEW_HOST) && !node.closest(HOVER_PREVIEW_NEVER_WITHIN);
+    }
+
+    function createHoverPreviewPause(env = globalThis) {
+        const doc = env && env.document;
+        const LISTEN = { capture: true, passive: true };
+        let running = false;
+        let standingDown = false;
+        let navigating = false;
+        let pressedCard = null;
+
+        const onPlayerPage = () => PLAYER_PAGE_PATH.test(String(env?.location?.pathname || ''));
+        const cardOf = (node) => (node && typeof node.closest === 'function' ? node.closest(HOVER_PREVIEW_CARD) : null);
+
+        function pausePreview(video) {
+            if (!running || standingDown || navigating || onPlayerPage()) return false;
+            if (!isHoverPreviewVideo(video) || video.paused) return false;
+            try {
+                video.pause();
+                return true;
+            } catch (_) {
+                // reason: a video torn down mid-play can throw; the next play event tries again
+                return false;
+            }
+        }
+
+        function pauseOpenPreviews() {
+            if (!doc || typeof doc.querySelectorAll !== 'function') return 0;
+            let paused = 0;
+            for (const host of doc.querySelectorAll(HOVER_PREVIEW_HOST)) {
+                for (const video of host.querySelectorAll('video')) {
+                    if (pausePreview(video)) paused += 1;
+                }
+            }
+            return paused;
+        }
+
+        function resume() {
+            standingDown = false;
+            pressedCard = null;
+            pauseOpenPreviews();
+        }
+
+        // playing as well as play: YouTube can keep the preview element
+        // unpaused between previews and only swap its source, and then the
+        // next preview starts with a playing event and no play.
+        const handlers = {
+            play(event) { pausePreview(event.target); },
+            playing(event) { pausePreview(event.target); },
+            pointerdown(event) {
+                standingDown = true;
+                pressedCard = cardOf(event.target);
+            },
+            click(event) {
+                standingDown = true;
+                pressedCard = cardOf(event.target) || pressedCard;
+            },
+            pointerover(event) {
+                if (!standingDown) return;
+                if (pressedCard && typeof pressedCard.contains === 'function' && pressedCard.contains(event.target)) return;
+                resume();
+            },
+            'yt-navigate-start'() { navigating = true; },
+            'yt-navigate-finish'() {
+                navigating = false;
+                resume();
+            }
+        };
+
+        function start() {
+            if (running || !doc || typeof doc.addEventListener !== 'function') return false;
+            running = true;
+            standingDown = false;
+            navigating = false;
+            pressedCard = null;
+            for (const [type, handler] of Object.entries(handlers)) doc.addEventListener(type, handler, LISTEN);
+            pauseOpenPreviews();
+            return true;
+        }
+
+        function stop() {
+            if (!running) return;
+            running = false;
+            pressedCard = null;
+            for (const [type, handler] of Object.entries(handlers)) doc.removeEventListener(type, handler, LISTEN);
+        }
+
+        return {
+            start,
+            stop,
+            pauseOpenPreviews,
+            isRunning: () => running,
+            isStandingDown: () => standingDown || navigating
+        };
+    }
+
+    // The CSS spec plus the pause. Both follow the feature's lifecycle: on
+    // with the setting on a feed page, off when the setting is turned off or
+    // the page leaves the feature's scope (the watch page among them).
+    function withHoverPreviewPause(spec, env = globalThis) {
+        let pause = null;
+        const scopes = Array.isArray(spec.pageScopes) ? spec.pageScopes : ['all'];
+        const inScope = (page) => scopes.includes('all') || scopes.includes(String(page || '').trim().toLowerCase());
+        return {
+            ...spec,
+            init(ctx = {}) {
+                const result = spec.init(ctx);
+                pause?.stop();
+                pause = null;
+                if (inScope(ctx.currentPage)) {
+                    pause = createHoverPreviewPause(env);
+                    pause.start();
+                }
+                return result;
+            },
+            destroy(ctx = {}) {
+                pause?.stop();
+                pause = null;
+                return spec.destroy(ctx);
+            },
+            getHoverPreviewPause: () => pause
+        };
+    }
+
     function buildFullWidthSubscriptionsCss() {
         return `ytd-browse[page-subtype="subscriptions"] #grid-container.ytd-two-column-browse-results-renderer {
                         max-width: 100% !important;
@@ -516,7 +665,8 @@ yt-chip-cloud-chip-renderer .ytChipShapeTextContent { font-size: 13px !important
         createLifecycleSpec('hideCreateButton',        'nav',          buildHideCreateButtonCss,        ['all']),
         createLifecycleSpec('hideVoiceSearch',         'nav',          buildHideVoiceSearchCss,         ['all']),
         createLifecycleSpec('widenSearchBar',          'shell',        buildWidenSearchBarCss,          ['all']),
-        createLifecycleSpec('disablePlayOnHover',      'shorts',       buildDisablePlayOnHoverCss,      ['home', 'subscriptions', 'search', 'channel']),
+        withHoverPreviewPause(
+            createLifecycleSpec('disablePlayOnHover',  'shorts',       buildDisablePlayOnHoverCss,      ['home', 'subscriptions', 'search', 'channel'])),
         createLifecycleSpec('fullWidthSubscriptions',  'shell',        buildFullWidthSubscriptionsCss,  ['subscriptions']),
         createLifecycleSpec('hideSubscriptionOptions', 'watch-player', buildHideSubscriptionOptionsCss, ['subscriptions']),
         createLifecycleSpec('listFeedLayout',           'feed',         buildListFeedLayoutCss,          ['home', 'subscriptions', 'search', 'channel']),
@@ -532,6 +682,8 @@ yt-chip-cloud-chip-renderer .ytChipShapeTextContent { font-size: 13px !important
         buildHideVoiceSearchCss,
         buildWidenSearchBarCss,
         buildDisablePlayOnHoverCss,
+        createHoverPreviewPause,
+        isHoverPreviewVideo,
         buildFullWidthSubscriptionsCss,
         buildHideSubscriptionOptionsCss,
         buildListFeedLayoutCss,
@@ -563,6 +715,9 @@ yt-chip-cloud-chip-renderer .ytChipShapeTextContent { font-size: 13px !important
             buildHideVoiceSearchCss,
             buildWidenSearchBarCss,
             buildDisablePlayOnHoverCss,
+            createHoverPreviewPause,
+            isHoverPreviewVideo,
+            withHoverPreviewPause,
             buildFullWidthSubscriptionsCss,
             buildHideSubscriptionOptionsCss,
             buildListFeedLayoutCss,

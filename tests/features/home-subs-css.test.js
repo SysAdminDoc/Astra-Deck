@@ -278,3 +278,241 @@ test('Disable Hover Preview leaves nothing of the signed-in preview over the thu
     assert.ok(fallback, 'ytkit.js must carry a fallback for disablePlayOnHover');
     assert.deepEqual([...hiddenBy(fallback[1])].sort(), [...hidden].sort());
 });
+
+// ── Disable Hover Preview: pausing the hidden preview ───────────────
+
+const { FakeElement } = require('../helpers/feed-dom');
+
+/** A video element that records pause() calls and fires nothing on its own. */
+function fakeVideo() {
+    const video = new FakeElement('video', { class: 'video-stream html5-main-video' });
+    video.paused = true;
+    video.pauseCalls = 0;
+    video.pause = () => { video.pauseCalls += 1; video.paused = true; };
+    return video;
+}
+
+/**
+ * The signed-in page as captured 2026-12-18: ytd-app holds the hover preview
+ * (#video-preview > ytd-video-preview-loader > ytd-video-preview > player) and
+ * the watch page's ytd-watch-flexy (#movie_player) side by side, plus a feed
+ * card whose thumbnail the pointer rests on.
+ */
+function hoverPage(pathname = '/feed/subscriptions') {
+    const body = new FakeElement('body');
+    const app = body.appendChild(new FakeElement('ytd-app'));
+    const preview = fakeVideo();
+    app.appendChild(new FakeElement('div', { id: 'video-preview' }))
+        .appendChild(new FakeElement('ytd-video-preview-loader', { class: 'ytdVideoPreviewLoaderHost' }))
+        .appendChild(new FakeElement('ytd-video-preview', { class: 'ytdVideoPreviewHost' }))
+        .appendChild(new FakeElement('div', { class: 'ytdVideoPreviewPlayerContainer' }))
+        .appendChild(new FakeElement('div', { id: 'inline-preview-player', class: 'html5-video-player' }))
+        .appendChild(preview);
+    const watch = fakeVideo();
+    app.appendChild(new FakeElement('ytd-page-manager', { id: 'page-manager' }))
+        .appendChild(new FakeElement('ytd-watch-flexy'))
+        .appendChild(new FakeElement('ytd-player', { id: 'ytd-player' }))
+        .appendChild(new FakeElement('div', { id: 'movie_player', class: 'html5-video-player' }))
+        .appendChild(watch);
+    const mini = fakeVideo();
+    app.appendChild(new FakeElement('ytd-miniplayer')).appendChild(mini);
+    const loose = fakeVideo();
+    body.appendChild(new FakeElement('div', { id: 'some-other-player' })).appendChild(loose);
+    const grid = body.appendChild(new FakeElement('ytd-rich-grid-renderer'));
+    const cardA = grid.appendChild(new FakeElement('ytd-rich-item-renderer'));
+    const thumbA = cardA.appendChild(new FakeElement('yt-lockup-view-model'))
+        .appendChild(new FakeElement('a', { class: 'ytLockupViewModelContentImage', href: '/watch?v=aaaaaaaaaaa' }));
+    const cardB = grid.appendChild(new FakeElement('ytd-rich-item-renderer'));
+    const thumbB = cardB.appendChild(new FakeElement('yt-lockup-view-model'))
+        .appendChild(new FakeElement('a', { class: 'ytLockupViewModelContentImage', href: '/watch?v=bbbbbbbbbbb' }));
+    const masthead = body.appendChild(new FakeElement('ytd-masthead'));
+
+    const listeners = new Map();
+    const document = {
+        body,
+        querySelectorAll: (selector) => body.querySelectorAll(selector),
+        addEventListener(type, handler, options) {
+            if (!listeners.has(type)) listeners.set(type, new Map());
+            listeners.get(type).set(handler, options);
+        },
+        removeEventListener(type, handler) { listeners.get(type)?.delete(handler); },
+        fire(type, target) {
+            for (const handler of [...(listeners.get(type)?.keys() || [])]) handler({ type, target });
+        },
+        listenerCount: () => [...listeners.values()].reduce((sum, set) => sum + set.size, 0),
+        optionsFor: (type) => [...(listeners.get(type)?.values() || [])]
+    };
+    const env = { document, location: { pathname } };
+    /** What the browser does when a video starts: paused flips, then play fires. */
+    const play = (video) => {
+        video.paused = false;
+        document.fire('play', video);
+        return video.paused;
+    };
+    return { env, document, preview, watch, mini, loose, thumbA, thumbB, masthead, play };
+}
+
+function freshHomeSubsModule() {
+    delete require.cache[require.resolve('../../extension/features/home-subs-css/index.js')];
+    return require('../../extension/features/home-subs-css/index.js');
+}
+
+test('Disable Hover Preview pauses a video that starts playing in the hidden preview, and nothing else', () => {
+    const mod = freshHomeSubsModule();
+    const page = hoverPage('/feed/subscriptions');
+    const pause = mod.createHoverPreviewPause(page.env);
+    assert.equal(pause.start(), true);
+    // Media events do not bubble, so only a capture listener on the document sees them.
+    for (const type of ['play', 'playing']) {
+        const options = page.document.optionsFor(type);
+        assert.equal(options.length, 1, `one ${type} listener`);
+        assert.equal(options[0].capture, true, `the ${type} listener captures`);
+    }
+
+    assert.equal(page.play(page.preview), true, 'the hovered preview is paused as it starts');
+    assert.equal(page.preview.pauseCalls, 1);
+    // YouTube can leave the element unpaused and swap in the next preview's
+    // source: that preview starts with playing alone.
+    page.preview.paused = false;
+    page.document.fire('playing', page.preview);
+    assert.equal(page.preview.paused, true, 'a preview that starts with only a playing event is paused too');
+    assert.equal(page.preview.pauseCalls, 2);
+    page.watch.paused = false;
+    page.document.fire('playing', page.watch);
+    assert.equal(page.watch.paused, false);
+    page.watch.paused = true;
+    assert.equal(page.play(page.watch), false, 'the watch player (#movie_player) keeps playing');
+    assert.equal(page.play(page.mini), false, 'the miniplayer keeps playing');
+    assert.equal(page.play(page.loose), false, 'a video outside the preview host keeps playing');
+    assert.equal(page.watch.pauseCalls + page.mini.pauseCalls + page.loose.pauseCalls, 0);
+
+    // A player under the preview host that is also a watch player is never touched.
+    assert.equal(mod.isHoverPreviewVideo(page.preview), true);
+    assert.equal(mod.isHoverPreviewVideo(page.watch), false);
+    const handedOver = new FakeElement('div', { id: 'video-preview' });
+    const moved = handedOver.appendChild(new FakeElement('div', { id: 'movie_player' })).appendChild(fakeVideo());
+    assert.equal(mod.isHoverPreviewVideo(moved), false);
+    assert.equal(mod.isHoverPreviewVideo(new FakeElement('div', { id: 'video-preview' })), false, 'only a video element');
+    pause.stop();
+});
+
+test('Disable Hover Preview never pauses anything on a watch, Shorts, live or embed page', () => {
+    const mod = freshHomeSubsModule();
+    for (const pathname of ['/watch', '/shorts/abc', '/live/abc', '/embed/abc']) {
+        const page = hoverPage(pathname);
+        const pause = mod.createHoverPreviewPause(page.env);
+        pause.start();
+        assert.equal(page.play(page.preview), false, `${pathname}: a preview playing there is left alone`);
+        assert.equal(page.preview.pauseCalls, 0);
+        pause.stop();
+    }
+});
+
+test('Disable Hover Preview stands down from a press until the next page or another card', () => {
+    const mod = freshHomeSubsModule();
+    const page = hoverPage('/');
+    const pause = mod.createHoverPreviewPause(page.env);
+    pause.start();
+
+    // The press that opens the video: whatever YouTube carries from the
+    // preview into the watch page must not be paused on the way.
+    page.document.fire('pointerdown', page.thumbA);
+    assert.equal(pause.isStandingDown(), true);
+    assert.equal(page.play(page.preview), false, 'a preview the user pressed on plays');
+    page.document.fire('click', page.thumbA);
+    page.document.fire('yt-navigate-start', page.thumbA);
+    page.document.fire('pointerover', page.masthead);
+    assert.equal(pause.isStandingDown(), true, 'moving the pointer mid-navigation does not bring it back');
+    page.preview.paused = true;
+    assert.equal(page.play(page.preview), false);
+    page.env.location.pathname = '/watch';
+    page.document.fire('yt-navigate-finish', page.document.body);
+    assert.equal(pause.isStandingDown(), false);
+    assert.equal(page.preview.pauseCalls, 0, 'landing on the watch page pauses nothing');
+    page.preview.paused = true;
+    assert.equal(page.play(page.preview), false, 'nor does a preview that starts there');
+
+    // Back on a feed, a middle or Ctrl click leaves the page where it was.
+    page.env.location.pathname = '/';
+    page.document.fire('yt-navigate-finish', page.document.body);
+    page.preview.paused = true;
+    assert.equal(page.play(page.preview), true);
+    page.document.fire('pointerdown', page.thumbA);
+    page.preview.paused = true;
+    assert.equal(page.play(page.preview), false);
+    page.document.fire('pointerover', page.thumbA);
+    assert.equal(pause.isStandingDown(), true, 'still over the pressed card');
+    page.document.fire('pointerover', page.thumbB);
+    assert.equal(pause.isStandingDown(), false, 'another card brings it back');
+    assert.equal(page.preview.paused, true, 'and the preview still playing from the press is paused then');
+    page.preview.paused = true;
+    assert.equal(page.play(page.preview), true);
+    pause.stop();
+});
+
+test('Disable Hover Preview pauses a preview already playing when it starts, and stop() lets go of everything', () => {
+    const mod = freshHomeSubsModule();
+    const page = hoverPage('/results');
+    page.preview.paused = false;
+    page.watch.paused = false;
+    const pause = mod.createHoverPreviewPause(page.env);
+    pause.start();
+    assert.equal(page.preview.paused, true, 'a preview playing when the feature turns on is paused');
+    assert.equal(page.watch.paused, false);
+    assert.equal(pause.start(), false, 'a second start adds nothing');
+    assert.equal(page.document.listenerCount(), 7);
+
+    pause.stop();
+    assert.equal(pause.isRunning(), false);
+    assert.equal(page.document.listenerCount(), 0, 'every listener is removed');
+    page.preview.paused = true;
+    assert.equal(page.play(page.preview), false, 'after stop a preview plays');
+    assert.equal(mod.createHoverPreviewPause({}).start(), false, 'no document, nothing to do');
+});
+
+test('Disable Hover Preview runs the pause with its CSS and tears both down together', () => {
+    const mod = freshHomeSubsModule();
+    const entry = mod.LIFECYCLE_SPECS.find((spec) => spec.id === 'disablePlayOnHover');
+    assert.deepEqual([...entry.pageScopes], ['home', 'subscriptions', 'search', 'channel']);
+    assert.equal(typeof entry.getHoverPreviewPause, 'function', 'the registered spec carries the pause');
+
+    const calls = [];
+    const cssSpec = {
+        id: 'disablePlayOnHover',
+        pageScopes: Object.freeze(['home', 'subscriptions']),
+        init: (ctx) => calls.push(['init', ctx.currentPage]),
+        destroy: () => calls.push(['destroy'])
+    };
+    const page = hoverPage('/');
+    const spec = mod.withHoverPreviewPause(cssSpec, page.env);
+    spec.init({ currentPage: 'home' });
+    assert.equal(spec.getHoverPreviewPause().isRunning(), true);
+    assert.equal(page.play(page.preview), true);
+    spec.init({ currentPage: 'subscriptions' });
+    assert.equal(page.document.listenerCount(), 7, 'a second init replaces the first pause, never stacks one');
+    spec.destroy({});
+    assert.equal(spec.getHoverPreviewPause(), null);
+    assert.equal(page.document.listenerCount(), 0);
+    page.preview.paused = true;
+    assert.equal(page.play(page.preview), false, 'turned off, the preview plays again');
+    spec.init({ currentPage: 'watch' });
+    assert.equal(spec.getHoverPreviewPause(), null, 'out of scope (the watch page) the pause never starts');
+    assert.equal(page.document.listenerCount(), 0);
+    assert.deepEqual(calls, [['init', 'home'], ['init', 'subscriptions'], ['destroy'], ['init', 'watch']],
+        'the CSS spec still runs underneath');
+
+    // The registered entry reads the page's own document.
+    const saved = { document: globalThis.document, location: globalThis.location };
+    const live = hoverPage('/feed/subscriptions');
+    globalThis.document = live.document;
+    globalThis.location = live.env.location;
+    try {
+        entry.init({ currentPage: 'subscriptions' });
+        assert.equal(live.play(live.preview), true);
+        entry.destroy({ currentPage: 'subscriptions' });
+        assert.equal(live.document.listenerCount(), 0);
+    } finally {
+        if (saved.document === undefined) delete globalThis.document; else globalThis.document = saved.document;
+        if (saved.location === undefined) delete globalThis.location; else globalThis.location = saved.location;
+    }
+});
