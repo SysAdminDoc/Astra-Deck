@@ -1601,6 +1601,9 @@
   "failureCauseCancelled": {
     "message": "Die Anfrage wurde abgebrochen."
   },
+  "failureCauseCredentialMissing": {
+    "message": "Für diesen Dienst ist kein Schlüssel festgelegt. Füge im Popup von Astra Deck in der Symbolleiste oder im Menü des Userscript-Managers einen hinzu und versuche es erneut."
+  },
   "failureCauseNetwork": {
     "message": "Der Dienst war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
   },

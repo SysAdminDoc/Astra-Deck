@@ -12,7 +12,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const repoRoot = path.join(__dirname, '..');
 const probe = require('../scripts/probe-light-surfaces.js');
@@ -50,9 +52,22 @@ test('every probed child is a real class the extension renders', () => {
     const authored = files.map((file) => fs.readFileSync(file, 'utf8')).join('\n');
 
     for (const [, child, label] of probe.allCases()) {
-        assert.ok(authored.includes(child),
-            `${label}: .${child} must exist in the extension, or the probe measures nothing`);
+        // A row can add a state class after the name, such as "is-active".
+        const [name] = child.split(' ');
+        assert.ok(authored.includes(name),
+            `${label}: .${name} must exist in the extension, or the probe measures nothing`);
     }
+});
+
+// A hover rule isn't there at rest. .ytkit-copy-title-btn went white on white under
+// the pointer, and the thumbnail buttons went white on a pale wash, with every row in
+// this probe passing.
+test('the probe reads every row hovered as well as at rest, in both themes', () => {
+    const source = fs.readFileSync(path.join(repoRoot, 'scripts', 'probe-light-surfaces.js'), 'utf8');
+    assert.match(source, /CSS\.forcePseudoState/, 'hover has to be forced, the probe has no pointer');
+    assert.match(source, /report\.hover\[theme\] = await client\.evaluate\(READ_ROWS\)/,
+        'each theme has to read the rows again under hover');
+    assert.match(source, /failures\.push\(`\$\{label\} hovered/, 'a low hover reading has to fail the run');
 });
 
 test('the probe reads real stylesheets, not an empty page', () => {
@@ -71,6 +86,124 @@ test('the probe reads real stylesheets, not an empty page', () => {
             const closes = (chunk.match(/\}/g) || []).length;
             assert.equal(opens, closes, 'an unbalanced chunk would poison the sheet it lands in');
         }
+    }
+});
+
+// ytkit.js has `${origin}/*` and '*://*/*' in plain code. Read as comment openers
+// they ran on to the next real comment and took about 205 KB of the file with
+// them, AI Summary's whole sheet included, and every row under those rules still
+// passed, reading the panel's own color.
+test('a path in a JS string can\'t swallow the rules after it', () => {
+    const rules = probe.extractCss('extension/ytkit.js', null).join('\n');
+    for (const selector of ['.ytkit-aisum-citation', '.ytkit-aisum-head h3', 'html:not([dark]) .ytkit-aisum-library']) {
+        assert.ok(rules.includes(selector), `${selector} has to reach the probe page`);
+    }
+});
+
+// parentEl.querySelector('.ytkit-ql-toggle')?.focus({ preventScroll: true }) looks like
+// selector{body} to the matcher. Its open paren made the parser swallow the rest of that
+// <style>: 174 rules, Quick Links and the queue button among them.
+test('a JS call that looks like a rule never reaches the page', () => {
+    const rules = probe.extractCss('extension/ytkit.js', null).join('\n');
+    assert.ok(!rules.includes('querySelector('), 'a JS call was taken for a selector');
+    for (const selector of ['.ytkit-queue-btn', '#ytkit-ql-wrap', '.ytkit-ql-drop']) {
+        assert.ok(rules.includes(selector), `${selector} has to reach the probe page`);
+    }
+    for (const [, prelude] of rules.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+        assert.ok(probe.isBalancedPrelude(prelude), `this would swallow what follows it: ${prelude.trim().slice(0, 120)}`);
+    }
+});
+
+test('a selector counts as balanced only when everything in it closes', () => {
+    for (const good of [
+        '.ytkit-a',
+        'html:not([dark]) .ytkit-a:is(:hover, :focus-visible)',
+        '.ytkit-a[title="a (b"]',
+        ".ytkit-a[title='a]']"
+    ]) {
+        assert.ok(probe.isBalancedPrelude(good), good);
+    }
+    for (const bad of [
+        "parentEl.querySelector('.ytkit-ql-toggle')?.focus(",
+        "injectStyle('.ytkit-planned-livestream-hidden",
+        '.ytkit-a)(',
+        '.ytkit-a[(])'
+    ]) {
+        assert.ok(!probe.isBalancedPrelude(bad), bad);
+    }
+});
+
+test('a sheet the parser gave up on fails the run', () => {
+    const source = fs.readFileSync(path.join(repoRoot, 'scripts', 'probe-light-surfaces.js'), 'utf8');
+    assert.match(source, /document\.styleSheets\]\.map\(\(sheet\) => sheet\.cssRules\.length\)/,
+        'the count has to come from what the browser parsed');
+    assert.match(source, /failures\.push\(`sheet \$\{index\} kept only/, 'a lost sheet has to fail the run');
+});
+
+// Runs the page script against a small fake page, so the arithmetic can be read on its own.
+function readRow(layers, pageGround = 'rgb(15, 15, 15)') {
+    const style = (backgroundColor, backgroundImage = 'none') => ({ color: 'rgb(255, 255, 255)', backgroundColor, backgroundImage });
+    const body = { style: style(pageGround), parentElement: null, appendChild() {} };
+    let node = body;
+    for (const [color, image] of [...layers].reverse()) {
+        node = { style: style(color, image), parentElement: node, dataset: {} };
+    }
+    node.dataset.probe = '0';
+    const document = {
+        body,
+        querySelectorAll: () => [node],
+        createElement: () => ({ style: style('rgba(0, 0, 0, 0)'), parentElement: body, remove() {} })
+    };
+    const [row] = vm.runInNewContext(probe.READ_ROWS, { document, getComputedStyle: (el) => el.style });
+    return row;
+}
+
+test('two translucent washes stack on what is under them, not on white', () => {
+    const row = readRow([['rgba(255, 255, 255, 0.07)'], ['rgba(255, 255, 255, 0.05)']]);
+    assert.equal(row.ground, 'rgb(43, 43, 43)');
+    assert.ok(row.ratio > 10, `read ${row.ratio}:1`);
+});
+
+test('a single opaque ground stops the walk where it is', () => {
+    assert.equal(readRow([['rgb(0, 128, 0)'], ['rgb(255, 0, 0)']]).ground, 'rgb(0, 128, 0)');
+});
+
+test('a gradient paints over its own element\'s color, not under it', () => {
+    const row = readRow([['rgb(0, 0, 0)', 'linear-gradient(rgb(255, 255, 255), rgb(240, 240, 240))']]);
+    assert.ok(row.ratio < 1.2, `read ${row.ratio}:1 on ${row.ground}`);
+});
+
+test('a theme setting that is off by default never reaches the probe page', () => {
+    const page = probe.extractCss('extension/ytkit.js', null).join('\n');
+    assert.doesNotMatch(page, /html:not\(\[light\]\)/);
+    assert.match(page, /\.ytkit-trigger-btn/);
+});
+
+test('the probe page carries the settings panel\'s tokens', () => {
+    const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-probe-settings-'));
+    try {
+        const page = fs.readFileSync(probe.buildPage(stage), 'utf8');
+        assert.match(page, /#ytkit-settings-panel\s*\{[^{}]*--ytkit-v3-muted\s*:/,
+            'without these, every row in the panel reads a fallback color');
+    } finally {
+        fs.rmSync(stage, { recursive: true, force: true });
+    }
+});
+
+test('a real CSS comment still goes, and takes nothing else', () => {
+    const written = path.join(os.tmpdir(), `astra-probe-comments-${process.pid}.js`);
+    fs.writeFileSync(written, [
+        "const glob = '*://*/*';",
+        "const own = `${origin}/*`;",
+        "const sheet = `.ytkit-kept-one { color: red; } /* gone { color: blue; } */ .ytkit-kept-two { color: green; }`;"
+    ].join('\n'));
+    try {
+        const rules = probe.extractCss(path.relative(repoRoot, written), null).join('\n');
+        assert.ok(rules.includes('.ytkit-kept-one'), 'the rule before the comment stays');
+        assert.ok(rules.includes('.ytkit-kept-two'), 'the rule after the comment stays');
+        assert.ok(!rules.includes('blue'), 'the comment goes');
+    } finally {
+        fs.rmSync(written, { force: true });
     }
 });
 

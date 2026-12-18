@@ -1400,6 +1400,7 @@ test('a userscript update shows the release note once, and dismissing it records
     const { note, afterDismiss } = buildReleaseNotePanel({ storage });
     assert.ok(note, 'the panel must carry the note after an update');
     assert.match(note.text, /Updated to v4\.97\.0 \(from v4\.96\.0\)\. See what changed\./);
+    assert.match(note.text, /^Updated to v4/, 'the note says "Updated" once, not "Updated Updated to"');
     assert.equal(note.href, 'https://github.com/SysAdminDoc/Astra-Deck/blob/main/CHANGELOG.md');
     assert.equal(note.beforeBody, true, 'the note sits between the header and the body');
     assert.equal(afterDismiss, false, 'dismissing removes it');

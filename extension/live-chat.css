@@ -334,6 +334,25 @@ html[data-ytkit-livechat-premium] #send-button.yt-live-chat-message-input-render
     box-shadow: none;
 }
 
+/* Whatever else YouTube puts in the input panel, its sign-in prompt
+   first. Those colors come from the sheet it serves for the page's
+   theme, so on a light page the prompt stayed white in the dark chat. */
+html[data-ytkit-livechat-premium] #input-panel > * {
+    border-top: 1px solid var(--ytkit-livechat-border);
+    background: #07101b !important;
+    color: var(--ytkit-livechat-muted) !important;
+}
+html[data-ytkit-livechat-premium] yt-live-chat-message-renderer #subtext {
+    color: var(--ytkit-livechat-muted) !important;
+}
+html[data-ytkit-livechat-premium] yt-live-chat-message-renderer :is(a, button) {
+    background: rgba(255,255,255,0.08) !important;
+    color: var(--ytkit-livechat-text) !important;
+}
+html[data-ytkit-livechat-premium] yt-live-chat-message-renderer :is(a, button):is(:hover, :focus-visible) {
+    background: rgba(255,255,255,0.14) !important;
+}
+
 html[data-ytkit-livechat-premium] ::-webkit-scrollbar { width: 10px; }
 html[data-ytkit-livechat-premium] ::-webkit-scrollbar-track { background: transparent; }
 html[data-ytkit-livechat-premium] ::-webkit-scrollbar-thumb {

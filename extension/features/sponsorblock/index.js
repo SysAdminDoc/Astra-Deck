@@ -1114,15 +1114,15 @@
                         padding: 0 15px !important;
                         border: 1px solid rgba(255, 255, 255, 0.12) !important;
                         border-radius: 10px !important;
-                        background: #ff684f !important;
+                        background: #cf352f !important;
                         color: #fff !important;
                         box-shadow: 0 8px 22px rgba(255, 80, 56, 0.24) !important;
                         font: 700 12px/1 Roboto, Arial, sans-serif !important;
                         cursor: pointer !important;
-                        transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease !important;
+                        transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease !important;
                     }
                     .ytkit-anti-adblock-action:hover:not(:disabled) {
-                        filter: brightness(1.08) !important;
+                        background: #b92c27 !important;
                         transform: translateY(-1px) !important;
                         box-shadow: 0 11px 26px rgba(255, 80, 56, 0.3) !important;
                     }

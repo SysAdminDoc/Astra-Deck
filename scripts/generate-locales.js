@@ -2354,6 +2354,21 @@ const STORAGE_WRITE_FAILURE_TRANSLATIONS = {
   zh_CN: { 'Astra Deck cannot save to this browser profile. Recent changes may be lost.': 'Astra Deck 无法保存到此浏览器配置文件。最近的更改可能会丢失。' }
 };
 for (const [locale, messages] of Object.entries(STORAGE_WRITE_FAILURE_TRANSLATIONS)) Object.assign(T[locale], messages);
+// AI Summary and Transcript Q&A with no provider key set.
+const CREDENTIAL_MISSING_ENGLISH = 'No key is set for this service. Add one in the Astra Deck toolbar popup or the userscript manager menu, then try again.';
+const CREDENTIAL_MISSING_TRANSLATIONS = {
+  ar: 'لم يتم تعيين مفتاح لهذه الخدمة. أضف مفتاحًا من نافذة Astra Deck المنبثقة في شريط الأدوات أو من قائمة مدير السكربتات، ثم حاول مرة أخرى.',
+  de: 'Für diesen Dienst ist kein Schlüssel festgelegt. Füge im Popup von Astra Deck in der Symbolleiste oder im Menü des Userscript-Managers einen hinzu und versuche es erneut.',
+  es: 'No hay ninguna clave configurada para este servicio. Añade una en la ventana emergente de Astra Deck de la barra de herramientas o en el menú del gestor de scripts de usuario y vuelve a intentarlo.',
+  fr: 'Aucune clé n’est définie pour ce service. Ajoutez-en une dans la fenêtre contextuelle d’Astra Deck de la barre d’outils ou dans le menu du gestionnaire de scripts, puis réessayez.',
+  it: 'Nessuna chiave impostata per questo servizio. Aggiungine una nel popup di Astra Deck nella barra degli strumenti o nel menu del gestore di userscript, quindi riprova.',
+  ja: 'このサービスのキーが設定されていません。ツールバーの Astra Deck ポップアップまたはユーザースクリプト マネージャーのメニューで追加してから、もう一度お試しください。',
+  ko: '이 서비스의 키가 설정되어 있지 않습니다. 도구 모음의 Astra Deck 팝업 또는 사용자 스크립트 관리자 메뉴에서 키를 추가한 후 다시 시도하세요.',
+  pt_BR: 'Nenhuma chave foi definida para este serviço. Adicione uma no pop-up do Astra Deck na barra de ferramentas ou no menu do gerenciador de userscripts e tente novamente.',
+  ru: 'Для этой службы не задан ключ. Добавьте его во всплывающем окне Astra Deck на панели инструментов или в меню менеджера пользовательских скриптов и повторите попытку.',
+  zh_CN: '尚未为此服务设置密钥。请在工具栏的 Astra Deck 弹出窗口或用户脚本管理器菜单中添加，然后重试。'
+};
+for (const [locale, message] of Object.entries(CREDENTIAL_MISSING_TRANSLATIONS)) T[locale][CREDENTIAL_MISSING_ENGLISH] = message;
 
 // Known-breakage notices. The feed itself carries no prose — the row copy is
 // localized here and only the issue NUMBER comes from the feed — so this table

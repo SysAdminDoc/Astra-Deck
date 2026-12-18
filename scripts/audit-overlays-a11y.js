@@ -727,6 +727,10 @@ function audit(sources = readSources(), { quiet = false } = {}) {
         /menu\.setAttribute\('aria-label', t\('astraContextMenuAria'/.test(ytkit)
         && /this\._menuDispose = installMenuKeyboardModel\(menu, \{/.test(ytkit),
         'An unnamed menu with no keydown handler tells the listener nothing and traps them');
+    add('The Player Download Menu is named, and can be left with Escape',
+        /menu\.setAttribute\('aria-labelledby', 'ytkit-context-menu-title'\)/.test(ytkit)
+        && /this\._menuDispose = installMenuKeyboardModel\(this\._menu, \{/.test(ytkit),
+        'An unnamed menu with no keydown handler tells the listener nothing and traps them');
     add('The AI Summary panel takes focus and gives it back',
         /this\._aisumDialogDispose = installDialogFocusContract\(panel, \{/.test(ytkit),
         'role="dialog" promises focus goes in on open and returns to the trigger on close');

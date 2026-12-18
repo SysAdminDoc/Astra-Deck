@@ -238,13 +238,27 @@ function makeDom() {
             },
             press(key, shiftKey = false) {
                 let prevented = false;
+                this.reachedPage = true;
+                const node = this;
                 const event = {
                     key,
                     shiftKey,
                     preventDefault() { prevented = true; },
-                    stopPropagation() {}
+                    stopPropagation() { node.reachedPage = false; }
                 };
                 for (const fn of (this.listeners.keydown || []).slice()) fn(event);
+                return prevented;
+            },
+            release(key) {
+                let prevented = false;
+                this.reachedPage = true;
+                const node = this;
+                const event = {
+                    key,
+                    preventDefault() { prevented = true; },
+                    stopPropagation() { node.reachedPage = false; }
+                };
+                for (const fn of (this.listeners.keyup || []).slice()) fn(event);
                 return prevented;
             }
         };
@@ -330,6 +344,31 @@ test('arrow keys move through a menu and wrap at both ends', () => {
 
     assert.deepEqual(items.map((item) => item.tabIndex), [0, -1, -1, -1],
         'the tab stop follows the selection');
+});
+
+// WHEN Enter or Space is pressed on a row, the press SHALL stay with the row.
+// YouTube's hotkeys listen further up the page. Measured on a real watch page:
+// its Space handler runs on keyup at the document, starts the video and cancels
+// the button's click, so the row was never pressed.
+test('Enter and Space press the focused row and never reach the page', () => {
+    const { menu, helpers } = menuFixture();
+    const dispose = helpers.installMenuKeyboardModel(menu, {});
+    for (const key of [' ', 'Enter']) {
+        assert.equal(menu.press(key), false,
+            `"${key}": the browser still has to turn the key into the button's own click`);
+        assert.equal(menu.reachedPage, false, `"${key}": the page's hotkeys must not see it go down`);
+        assert.equal(menu.release(key), false,
+            `"${key}": cancelling the release cancels the click`);
+        assert.equal(menu.reachedPage, false, `"${key}": the page's hotkeys must not see it come up`);
+    }
+    menu.press('k');
+    assert.equal(menu.reachedPage, true, 'a key the menu has no use for is left alone');
+    menu.release('k');
+    assert.equal(menu.reachedPage, true, 'going up as well as down');
+
+    dispose();
+    menu.release(' ');
+    assert.equal(menu.reachedPage, true, 'a closed menu holds nothing back');
 });
 
 // WHEN Escape is pressed, the menu SHALL close. The Astra context menu had no

@@ -28,11 +28,169 @@ const REPO_ROOT = path.join(__dirname, '..');
 const AA_NORMAL = 4.5;
 const AA_LARGE = 3.0;
 
-// [panel selector, child selector, label, isLargeText]
+// [panel selector, child selector, label, isLargeText, tag]
+// A panel starting with # is an id. isLargeText is also how an icon-only control
+// gets its 3:1 floor. tag defaults to div, and a rule written for button needs one.
 // The panel is the element the surface system forces its background onto; the
 // child is what the relight had to fix. Rendering the child INSIDE the panel is
 // the point: the bug was the pairing, not either rule alone.
 const CASES = [
+    // The way into Settings. It sits on the page itself, so the "panel" here is
+    // a class nothing styles: white on white went unseen until this row existed.
+    ['ytkit-probe-page-ground', 'ytkit-trigger-btn', 'Settings button on the page', false],
+    // AI Summary's pieces don't start with the panel's name, so the derived rows
+    // below never see them. Its citations read 2.11:1 on white until these existed.
+    ['ytkit-aisum-panel', 'ytkit-aisum-citation', 'AI Summary citation', false],
+    ['ytkit-aisum-panel', 'ytkit-aisum-meta', 'AI Summary details line', false],
+    ['ytkit-aisum-panel', 'ytkit-aisum-status', 'AI Summary status', false],
+    ['ytkit-aisum-panel', 'ytkit-aisum-status--error', 'AI Summary error', false],
+    ['ytkit-aisum-panel', 'ytkit-aisum-empty', 'AI Summary empty search', false],
+    // All of these read near 1:1 on real YouTube until they were named here. Their
+    // names don't start with a panel's, or they sit on the page with no panel at all.
+    ['ytkit-speed-presets', 'ytkit-speed-btn', 'Speed Presets button', false],
+    ['ytkit-speed-presets', 'ytkit-speed-btn-active', 'Speed Presets current speed', false],
+    ['ytkit-bookmarks-container', 'ytkit-bookmarks-empty-copy', 'Bookmarks empty line', false],
+    ['ytkit-bookmarks-container', 'ytkit-bookmark-jump-label', 'Saved bookmark name', false],
+    ['ytkit-bookmarks-container', 'ytkit-bookmark-jump-meta', 'Saved bookmark details', false],
+    ['ytkit-playlist-enhance', 'ytkit-playlist-action', 'Playlist tools button', false],
+    ['ytkit-probe-page-ground', 'ytkit-reverse-btn', 'Reverse button', false],
+    ['ytkit-probe-page-ground', 'ytkit-load-more-btn', 'Load More button', false],
+    ['ytkit-probe-page-ground', 'ytkit-rss-btn', 'RSS button', false],
+    ['ytkit-probe-page-ground', 'ytkit-playlist-duration', 'Playlist duration', false],
+    ['ytkit-probe-page-ground', 'ytkit-channel-vid-count', 'Channel video count', false],
+    ['ytkit-probe-page-ground', 'ytkit-age-badge', 'Video age badge', false],
+    ['ytkit-probe-page-ground', 'ytkit-heat-hot', 'Comment heat count', false],
+    ['ytkit-probe-page-ground', 'ytkit-heat-fire', 'Comment heat count, higher', false],
+    ['ytkit-search-state', 'ytkit-search-state-title', 'Settings search, nothing found', false],
+    ['ytkit-search-state', 'ytkit-search-state-copy', 'Settings search, nothing found copy', false],
+    ['ytkit-search-state', 'ytkit-search-state-badge', 'Settings search, nothing found badge', false],
+    // The accent as text. It read about 2.5:1 on its own pale wash.
+    ['ytkit-ai-qa-modal__body', 'ytkit-ai-qa-status ytkit-ai-qa-status--busy', 'Q&A busy status', false],
+    ['ytkit-ai-qa-modal__body', 'ytkit-ai-qa-citation', 'Q&A citation', false],
+    ['ytkit-transcript-line is-active', 'ytkit-transcript-line__ts', 'Transcript current line time', false],
+    ['ytkit-transcript-line is-active', 'ytkit-transcript-line__text', 'Transcript current line', false],
+    ['ytkit-dl-popup', 'ytkit-dl-popup__tab is-active', 'Download popup current tab', false],
+    ['ytkit-dl-popup', 'ytkit-dl-popup__chip is-active', 'Download popup current format', false],
+    // Only an icon until it's hovered, so no sweep of text ever read its color.
+    ['ytkit-probe-page-ground', 'ytkit-copy-title-btn', 'Copy title button', false],
+    // Each of these has a hover rule that turns its text white or near it.
+    ['ytkit-pm', 'ytkit-pm-close', 'Quick settings close', false, 'button'],
+    ['ytkit-pm', 'ytkit-pm-full-settings', 'Quick settings, full settings', false, 'button'],
+    ['#ytkit-settings-panel', 'ytkit-search-clear', 'Settings search clear', false, 'button'],
+    ['#ytkit-settings-panel', 'ytkit-hide-all-btn', 'Hide Videos, hide all', false, 'button'],
+    ['#ytkit-settings-panel', 'ytkit-hide-all-btn ytkit-hide-all-restore-btn', 'Hide Videos, restore', false, 'button'],
+    ['#ytkit-settings-panel', 'ytkit-hide-all-btn ytkit-hide-all-remove-btn', 'Hide Videos, remove', false, 'button'],
+    ['#ytkit-settings-panel', 'ytkit-vh-clear-btn ytkit-vh-clear-btn--danger', 'Video Hider, clear', false, 'button'],
+    ['#ytkit-comment-nav', 'ytkit-comment-nav-btn', 'Comment navigator button', false, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-comment-replies-toggle', 'Comment replies toggle', false, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-comment-replies-toggle-meta', 'Comment replies count', false],
+    ['#ytkit-mediadl-install-prompt', 'ytkit-install-prompt__btn ytkit-install-prompt__btn--primary', 'Install prompt, main button', false, 'button'],
+    ['#ytkit-mediadl-install-prompt', 'ytkit-install-prompt__btn ytkit-install-prompt__btn--ghost', 'Install prompt, plain button', false, 'button'],
+    ['#ytkit-mediadl-install-prompt', 'ytkit-install-prompt__btn ytkit-install-prompt__btn--quiet', 'Install prompt, quiet button', false, 'button'],
+    ['#ytkit-mediadl-install-prompt', 'ytkit-install-prompt__btn-meta', 'Install prompt, button detail', false],
+    // Quick Links' whole sheet was among what the parser lost.
+    ['ytkit-ql-drop', 'ytkit-ql-item', 'Quick Links row', false],
+    ['ytkit-ql-drop', 'ytkit-ql-empty-title', 'Quick Links empty title', false],
+    ['ytkit-ql-drop', 'ytkit-ql-empty-copy', 'Quick Links empty line', false],
+    ['ytkit-ql-drop', 'ytkit-ql-form-note', 'Quick Links form note', false],
+    ['ytkit-ql-drop', 'ytkit-ql-input', 'Quick Links field', false],
+    ['ytkit-ql-drop', 'ytkit-ql-add-btn', 'Quick Links, add', false, 'button'],
+    ['ytkit-ql-drop', 'ytkit-ql-bottom-btn', 'Quick Links, bottom button', true, 'button'],
+    ['ytkit-ql-drop', 'ytkit-ql-del', 'Quick Links, delete', true, 'button'],
+    // Over a thumbnail, so these need a ground of their own: a thin wash lets a bright
+    // picture show through under the white icon. Icons only, so the 3:1 floor.
+    ['ytkit-probe-page-ground', 'ytkit-video-hide-btn', 'Thumbnail, hide video', true, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-not-interested-btn', 'Thumbnail, not interested', true, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-wl-btn', 'Thumbnail, Watch Later', true, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-queue-btn', 'Thumbnail, add to queue', true, 'button'],
+    ['ytkit-pc-wrap', 'ytkit-pc-x', 'Feed card, remove', true, 'button'],
+    // These read var(--yt-spec-*, <a dark theme value>). YouTube no longer defines those
+    // tokens anywhere on the page, so each falls back to its dark value on a light page.
+    ['ytkit-video-notes-container', 'ytkit-video-notes-eyebrow', 'Video Notes eyebrow', false],
+    ['ytkit-video-notes-container', 'ytkit-video-notes-name', 'Video Notes name', false],
+    ['ytkit-video-notes-container', 'ytkit-video-notes-status', 'Video Notes status', false],
+    ['ytkit-video-notes-container', 'ytkit-video-notes-input', 'Video Notes field', false],
+    ['ytkit-video-notes-container', 'ytkit-video-notes-footer', 'Video Notes footer', false],
+    ['ytkit-video-notes-container ytkit-video-notes-empty', '', 'Video Notes empty title', false, 'strong'],
+    ['ytkit-video-notes-container ytkit-video-notes-empty', '', 'Video Notes empty line', false, 'span'],
+    ['ytkit-video-notes-container ytkit-video-notes-actions', '', 'Video Notes button', false, 'button'],
+    ['ytkit-dl-history-panel', '', 'Download History title', false, 'h4'],
+    ['ytkit-dl-history-panel', '', 'Download History field', false, 'input'],
+    ['ytkit-dl-history-panel', 'meta', 'Download History details', false],
+    ['ytkit-probe-page-ground', 'ytkit-dl-history-btn', 'Download History button', false, 'button'],
+    ['ytkit-stream-links-panel', '', 'Stream links title', false, 'h4'],
+    ['ytkit-stream-links-panel', '', 'Stream links row', false, 'li'],
+    ['ytkit-probe-page-ground', 'ytkit-stream-links-btn', 'Stream links button', false, 'button'],
+    ['ytkit-search-watch-panel', 'ytkit-search-watch-hint', 'Search While Watching hint', false],
+    ['ytkit-search-watch-panel', 'ytkit-search-watch-status', 'Search While Watching status', false],
+    ['ytkit-search-watch-panel', 'ytkit-search-watch-meta', 'Search While Watching details', false],
+    ['ytkit-search-watch-panel', 'ytkit-search-watch-close', 'Search While Watching close', false, 'button'],
+    ['ytkit-search-watch-panel', 'ytkit-search-watch-link', 'Search While Watching result', false, 'a'],
+    ['ytkit-search-watch-panel ytkit-search-watch-form', '', 'Search While Watching field', false, 'input'],
+    ['ytkit-search-watch-panel ytkit-search-watch-form', '', 'Search While Watching button', false, 'button'],
+    ['ytkit-video-insights', 'ytkit-video-insights__title', 'Video Insights title', false],
+    ['ytkit-video-insights', 'ytkit-video-insights__source', 'Video Insights source', false],
+    ['ytkit-video-insights', 'ytkit-video-insights__tag', 'Video Insights tag', false],
+    ['ytkit-video-insights', '', 'Video Insights label', false, 'dt'],
+    ['ytkit-video-insights', '', 'Video Insights value', false, 'dd'],
+    ['ytkit-video-insights', '', 'Video Insights link', false, 'a'],
+    ['ytkit-sub-group-dialog__card', 'ytkit-sub-group-dialog__title', 'Subscription Groups dialog title', false],
+    ['ytkit-sub-group-dialog__card', 'ytkit-sub-group-dialog__input', 'Subscription Groups dialog field', false],
+    ['ytkit-sub-group-dialog__card', 'ytkit-sub-group-dialog__button', 'Subscription Groups dialog button', false, 'button'],
+    ['ytkit-sub-view-toolbar', 'ytkit-sub-view-label', 'Subscriptions toolbar label', false],
+    ['ytkit-sub-view-toolbar', 'ytkit-sub-view-hint', 'Subscriptions toolbar hint', false],
+    ['ytkit-sub-view-toolbar ytkit-sub-view-controls', '', 'Subscriptions toolbar button', false, 'button'],
+    ['ytkit-wlwb-panel', 'ytkit-wlwb-status', 'Watch Later workbench status', false],
+    ['ytkit-wlwb-panel', 'ytkit-wlwb-meta', 'Watch Later workbench details', false],
+    ['ytkit-wlwb-panel', 'ytkit-wlwb-recovery-status', 'Watch Later workbench recovery status', false],
+    ['ytkit-wlwb-panel ytkit-wlwb-header', '', 'Watch Later workbench header button', false, 'button'],
+    ['ytkit-wlwb-panel ytkit-wlwb-controls', '', 'Watch Later workbench field', false, 'input'],
+    ['ytkit-wlwb-panel ytkit-wlwb-actions', '', 'Watch Later workbench button', false, 'button'],
+    ['ytkit-wlwb-panel ytkit-wlwb-recovery-row', '', 'Watch Later workbench restore', false, 'button'],
+    ['ytkit-wlwb-panel ytkit-wlwb-empty', '', 'Watch Later workbench empty title', false, 'strong'],
+    ['ytkit-wlwb-panel ytkit-wlwb-empty', '', 'Watch Later workbench empty line', false, 'span'],
+    ['ytkit-probe-page-ground', 'ytkit-wlwb-open', 'Watch Later workbench opener', false, 'button'],
+    ['ytkit-bulk-bar', '', 'Bulk actions button', false, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-bulk-toggle', 'Bulk actions toggle', false, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-ct-btn', 'Comment tools button', false, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-wtab', 'Watch Page Tab', false, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-watch-feed-btn', 'Watch Feed button', false, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-exact-upload-date', 'Exact upload date', false],
+    ['ytkit-probe-page-ground', 'ytkit-download-health__pill', 'Download health pill', false],
+    ['ytkit-sub-members-panel', 'ytkit-sub-members-title', 'Channel group members title', false],
+    ['ytkit-sub-members-panel', 'ytkit-sub-members-meta', 'Channel group members details', false],
+    ['ytkit-sub-members-panel', 'ytkit-sub-members-action', 'Channel group members action', false, 'button'],
+    // Named by the static scan, and no sweep has opened them.
+    ['ytkit-aisum-panel ytkit-aisum-actions', 'ytkit-aisum-delete', 'AI Summary delete', false, 'button'],
+    ['ytkit-wha-card', 'ytkit-wha-stat-l', 'Watch Stats stat label', false],
+    ['ytkit-rc-panel', 'ytkit-rc-meta', 'Reddit comment details', false],
+    ['ytkit-transcript-batch-panel', 'ytkit-transcript-batch-meta', 'Transcript batch details', false],
+    ['ytkit-pm', 'ytkit-pm-empty-title', 'Quick settings empty title', false],
+    ['ytkit-pm', 'ytkit-pm-empty-copy', 'Quick settings empty line', false],
+    ['ytkit-probe-page-ground', 'ytkit-sub-count-badge', 'Channel subscriber count', false],
+    ['ytkit-probe-page-ground', 'ytkit-rs-button ytkit-rs-button-primary', 'Reaction spammer, start', false, 'button'],
+    ['ytkit-probe-page-ground', 'ytkit-rs-button ytkit-rs-button-primary ytkit-rs-running', 'Reaction spammer, stop', false, 'button'],
+    ['ytkit-anti-adblock-recovery', 'ytkit-anti-adblock-action', 'Anti-adblock recovery button', false, 'button'],
+    // These sat in inline styles that a stylesheet row can't read, until they became classes.
+    ['ytkit-sleep-popover', 'ytkit-sleep-popover__title', 'Sleep timer title', false],
+    ['ytkit-sleep-popover', 'ytkit-sleep-popover__hint', 'Sleep timer hint', false],
+    ['ytkit-sleep-popover', 'ytkit-sleep-popover__label', 'Sleep timer field label', false],
+    ['ytkit-sleep-popover', 'ytkit-sleep-popover__input', 'Sleep timer field', false, 'input'],
+    ['ytkit-sleep-popover', 'ytkit-sleep-popover__error', 'Sleep timer error', false],
+    ['ytkit-sleep-popover', 'ytkit-sleep-popover__preset', 'Sleep timer preset', false, 'button'],
+    ['ytkit-sleep-popover', 'ytkit-sleep-popover__cancel', 'Sleep timer cancel', false, 'button'],
+    ['ytkit-sleep-popover', 'ytkit-sleep-popover__start', 'Sleep timer start', false, 'button'],
+    ['ytkit-playlist-search-bar', 'ytkit-playlist-search-count', 'Playlist search count', false],
+    // The panel paints its ground, and these keep their dark colors.
+    ['ytkit-vvf-panel', 'ytkit-vvf-title', 'Visual Filters title', false],
+    ['ytkit-vvf-panel ytkit-vvf-row', '', 'Visual Filters label', false, 'label'],
+    ['ytkit-vvf-panel', 'ytkit-vvf-reset', 'Visual Filters reset', false, 'button'],
+    ['ytkit-transcript-search-panel', '', 'Transcript search field', false, 'input'],
+    ['ytkit-transcript-search-panel', 'state', 'Transcript search hint', false],
+    ['ytkit-transcript-search-panel', 'ytkit-transcript-search-panel__usage', 'Transcript search storage line', false],
+    ['ytkit-transcript-search-panel ytkit-transcript-search-panel__footer', '', 'Transcript search footer button', false, 'button'],
+    ['ytkit-local-ai-modal__body', 'ytkit-local-ai-modal__close', 'Local Summary close', false, 'button'],
+    ['#ytkit-settings-panel', 'ytkit-mediadl-banner__btn ytkit-mediadl-banner__btn--accent', 'Downloads setup button', false, 'button'],
     ['ytkit-wellbeing-card', 'ytkit-wellbeing-title', 'Wellbeing title', true],
     ['ytkit-wellbeing-card', 'ytkit-wellbeing-msg', 'Wellbeing message', false],
     ['ytkit-wellbeing-card', 'ytkit-wellbeing-hint', 'Wellbeing hint', false],
@@ -66,7 +224,7 @@ const CASES = [
     // Descendants of surfaces the system has been repainting all along. The
     // acceptance for the relight was "each surface the system repaints gets a
     // light lane for its own descendants", and these were missed.
-    ['ytkit-context-menu', 'ytkit-context-menu-item', 'Context menu item', false],
+    ['ytkit-context-menu', 'ytkit-context-menu-item', 'Context menu item', false, 'button'],
     ['ytkit-bookmarks-container', 'ytkit-bookmarks-empty-title', 'Bookmarks empty title', false],
     ['ytkit-search-container', 'ytkit-search-hint', 'Search hint', false],
     ['ytkit-subs-load-banner', 'ytkit-subs-load-banner__btn', 'Subs banner button', false],
@@ -128,7 +286,7 @@ function derivedCases(css, sources) {
     // Which classes set a colour anywhere under extension/.
     const coloured = new Map();
     for (const text of sources) {
-        const withoutComments = text.replace(/\/\*[\s\S]*?\*\//g, '');
+        const withoutComments = stripCssComments(text);
         const RULE = /([^{}`;]{3,2000})\{([^{}`]{0,4000})\}/g;
         let match;
         while ((match = RULE.exec(withoutComments)) !== null) {
@@ -178,7 +336,17 @@ const STYLE_SOURCES = [
     ['extension/features/video-hider/index.js', null],
     ['extension/features/digital-wellbeing/index.js', null],
     ['extension/features/download-ui/index.js', null],
-    ['extension/ytkit.js', null]
+    ['extension/features/video-notes/index.js', null],
+    ['extension/features/search-while-watching/index.js', null],
+    ['extension/features/video-insights/index.js', null],
+    ['extension/features/subscription-groups/index.js', null],
+    ['extension/features/subscription-view/index.js', null],
+    ['extension/features/filmot-title-restore/index.js', null],
+    ['extension/features/sponsorblock/index.js', null],
+    ['extension/ytkit.js', null],
+    // Only injected when the panel is first built, so after everything above. Without
+    // it the panel's --ytkit-v3-* tokens don't exist here, and its rows read fallbacks.
+    ['extension/core/settings-visual-system.js', 'SETTINGS_VISUAL_SYSTEM_CSS']
 ];
 
 function httpGetJson(url) {
@@ -191,6 +359,19 @@ function httpGetJson(url) {
         req.on('timeout', () => req.destroy(new Error('timeout')));
         req.on('error', reject);
     });
+}
+
+// A CSS comment and nothing else.
+//
+// These files also carry `/*` in plain JS: `${origin}/*`, '*://*/*', features/*/index.js.
+// A plain non-greedy regex took those for openers and ran on to the next real
+// comment, so about 205 KB of ytkit.js never reached the page with no failure
+// anywhere. A comment inside a template can't hold a backtick, and one that comes
+// straight after a path character or a quote isn't a comment. (scripts/check-settings.js
+// has a scanner for the same trap, but it keeps template contents, and those are
+// the comments that have to go here.)
+function stripCssComments(source) {
+    return source.replace(/(?<![\w/*'"])\/\*[^`]*?\*\//g, '');
 }
 
 // Collect CSS rules out of a runtime module by matching the rules themselves.
@@ -246,6 +427,23 @@ function stripAtRuleBlocks(source) {
     return out + source.slice(cursor);
 }
 
+// Every paren, bracket and quote in a selector closes inside it.
+function isBalancedPrelude(prelude) {
+    const expected = [];
+    let quote = null;
+    for (let index = 0; index < prelude.length; index += 1) {
+        const ch = prelude[index];
+        if (quote) {
+            if (ch === '\\') index += 1;
+            else if (ch === quote) quote = null;
+        } else if (ch === '"' || ch === "'") quote = ch;
+        else if (ch === '(') expected.push(')');
+        else if (ch === '[') expected.push(']');
+        else if ((ch === ')' || ch === ']') && expected.pop() !== ch) return false;
+    }
+    return !quote && expected.length === 0;
+}
+
 function extractCss(relative, exportName) {
     const abs = path.join(REPO_ROOT, relative);
     if (!fs.existsSync(abs)) return [];
@@ -258,7 +456,7 @@ function extractCss(relative, exportName) {
     // invalid rule. CSS error recovery then skips to the next `}` and eats the
     // real rule that followed, which is how the primary-text lane went missing
     // while the muted and subtle lanes survived.
-    const withoutComments = stripAtRuleBlocks(source.replace(/\/\*[\s\S]*?\*\//g, ''));
+    const withoutComments = stripAtRuleBlocks(stripCssComments(source));
 
     const rules = [];
     // <prelude>{<body>} with no nested braces and no backtick or semicolon in
@@ -276,6 +474,14 @@ function extractCss(relative, exportName) {
         const definesTokens = /--ytkit-[a-z0-9-]+\s*:/i.test(body);
         if (!/[.#]ytkit-/.test(selector) && !definesTokens) continue;
         if (/=>|function|return |if \(|for \(|catch|typeof |await /.test(selector)) continue;
+        // parentEl.querySelector('.x')?.focus({ preventScroll: true }) has the shape of a
+        // rule too. The parser reads its open paren as running on, and takes the rest of
+        // that <style> with it.
+        if (!isBalancedPrelude(selector)) continue;
+        // The OLED and accent themes, settings that are off by default. They name
+        // html:not([light]), which this page always matches, and they'd paint YouTube's
+        // tokens near black under every surface in a light render.
+        if (selector.includes('html:not([light])')) continue;
         // A declaration block has at least one property.
         if (!/[a-z-]+\s*:/i.test(body)) continue;
         rules.push(selector.replace(/\$\{[^}]*\}/g, '0')
@@ -308,10 +514,11 @@ function buildPage(stageDir) {
         .flatMap(([rel, name]) => extractCss(rel, name))
         .map((chunk) => `<style>${chunk}</style>`)
         .join('\n');
-    const markup = allCases().map(([panel, child], index) =>
-        `<div ${panel.startsWith('ytkit-mediadl-install-prompt') || panel.startsWith('ytkit-reaction-spammer-panel')
-            ? `id="${panel}"` : `class="${panel}"`} data-probe-panel="${index}">`
-        + `<div class="${child}" data-probe="${index}">Sample text 123</div>`
+    const markup = allCases().map(([panel, child, , , tag = 'div'], index) =>
+        `<div ${panel.startsWith('#') ? `id="${panel.slice(1)}"`
+            : panel.startsWith('ytkit-mediadl-install-prompt') || panel.startsWith('ytkit-reaction-spammer-panel')
+                ? `id="${panel}"` : `class="${panel}"`} data-probe-panel="${index}">`
+        + `<${tag} class="${child}" data-probe="${index}">Sample text 123</${tag}>`
         + `</div>`
     ).join('\n');
     const html = `<!doctype html><html><head><meta charset="utf-8">
@@ -327,17 +534,23 @@ ${sheets}
 
 const READ_ROWS = `(() => {
     const parse = (value) => {
+        // What a color-mix() computes to.
+        const mixed = String(value).match(/color\\(srgb ([\\d.e-]+) ([\\d.e-]+) ([\\d.e-]+)(?: \\/ ([\\d.e-]+))?\\)/);
+        if (mixed) {
+            return { r: mixed[1] * 255, g: mixed[2] * 255, b: mixed[3] * 255, a: mixed[4] === undefined ? 1 : Number(mixed[4]) };
+        }
         const m = String(value).match(/rgba?\\(([^)]+)\\)/);
         if (!m) return null;
         const parts = m[1].split(',').map((p) => parseFloat(p.trim()));
         return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
     };
-    const over = (fg, bg) => ({
-        r: fg.r * fg.a + bg.r * (1 - fg.a),
-        g: fg.g * fg.a + bg.g * (1 - fg.a),
-        b: fg.b * fg.a + bg.b * (1 - fg.a),
-        a: 1
-    });
+    // Real source-over. Two washes stacked are still translucent, so the walk has to go on.
+    const over = (fg, bg) => {
+        const a = fg.a + bg.a * (1 - fg.a);
+        if (a <= 0) return { r: 0, g: 0, b: 0, a: 0 };
+        const mix = (top, under) => (top * fg.a + under * bg.a * (1 - fg.a)) / a;
+        return { r: mix(fg.r, bg.r), g: mix(fg.g, bg.g), b: mix(fg.b, bg.b), a };
+    };
     const lum = (c) => {
         const f = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
         return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
@@ -375,20 +588,17 @@ const READ_ROWS = `(() => {
     const groundsOf = (el) => {
         let node = el;
         let accs = [null];
-        const layer = (paint) => {
-            accs = accs.map((acc) => (acc ? over(acc, paint) : paint));
-        };
         while (node) {
             const stops = stopsOf(node);
             const bg = parse(getComputedStyle(node).backgroundColor);
-            if (bg && bg.a > 0) layer(bg);
-            if (stops.length) {
-                // The image paints over the colour. Fan out: one branch per stop.
-                const next = [];
-                for (const acc of accs) {
-                    for (const stop of stops) next.push(acc ? over(acc, stop) : stop);
-                }
-                accs = next;
+            const colored = bg && bg.a > 0;
+            // The image paints over this element's own colour, and both sit under whatever
+            // has been collected so far. Fan out: one branch per stop.
+            const paints = stops.length
+                ? stops.map((stop) => (colored ? over(stop, bg) : stop))
+                : colored ? [bg] : [];
+            if (paints.length) {
+                accs = accs.flatMap((acc) => paints.map((paint) => (acc ? over(acc, paint) : paint)));
             }
             if (accs.every((acc) => acc && acc.a >= 0.999)) return accs;
             node = node.parentElement;
@@ -434,6 +644,10 @@ const READ_ROWS = `(() => {
     return rows;
 })()`;
 
+// How many rules a sheet may lose to the CSS parser before the run fails. Chromium drops
+// ::-moz-range-thumb, which costs one. Something that isn't CSS costs everything after it.
+const SHEET_LOSS_LIMIT = 1;
+
 async function main() {
     const wantJson = process.argv.includes('--json');
     const browserPath = findBrowser('');
@@ -465,7 +679,7 @@ async function main() {
     });
 
     const failures = [];
-    const report = { dark: [], light: [] };
+    const report = { dark: [], light: [], hover: { dark: [], light: [] } };
     try {
         const port = new URL(devtoolsUrl).port;
         const page = await waitFor(async () => {
@@ -479,7 +693,31 @@ async function main() {
         const client = new DevtoolsClient(ws);
         await client.send('Page.enable');
         await client.send('Runtime.enable');
+        await client.send('DOM.enable');
+        await client.send('CSS.enable');
         await sleep(400);
+
+        // Nothing here fails loudly. A sheet the parser gave up on leaves its rows reading
+        // the browser's defaults, and they pass: 174 rules went missing that way, with
+        // every surface reported clear of AA.
+        const written = [...fs.readFileSync(pagePath, 'utf8').matchAll(/<style>([\s\S]*?)<\/style>/g)]
+            .map((sheet) => (sheet[1].match(/\{/g) || []).length);
+        const kept = await client.evaluate('[...document.styleSheets].map((sheet) => sheet.cssRules.length)');
+        written.forEach((count, index) => {
+            if (count - kept[index] <= SHEET_LOSS_LIMIT) return;
+            failures.push(`sheet ${index} kept only ${kept[index]} of ${count} rules; something in it isn't CSS`);
+        });
+
+        // A row and the panel around it both count as hovered, as they do under a
+        // real pointer. A rule that only matches a real <button> can't fire on these
+        // <div>s, so this covers hover rules written on a class.
+        const { root } = await client.send('DOM.getDocument', { depth: 0 });
+        const { nodeIds } = await client.send('DOM.querySelectorAll', {
+            nodeId: root.nodeId,
+            selector: '[data-probe], [data-probe-panel]'
+        });
+        const forceState = (forcedPseudoClasses) => Promise.all(nodeIds.map((nodeId) =>
+            client.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses })));
 
         for (const theme of ['dark', 'light']) {
             await client.evaluate(theme === 'dark'
@@ -487,6 +725,12 @@ async function main() {
                 : `document.documentElement.removeAttribute('dark'); true`);
             await sleep(250);
             report[theme] = await client.evaluate(READ_ROWS);
+            await forceState(['hover']);
+            // Long enough for the transitions these rules declare to finish.
+            await sleep(400);
+            report.hover[theme] = await client.evaluate(READ_ROWS);
+            await forceState([]);
+            await sleep(400);
         }
         ws.close();
     } finally {
@@ -511,6 +755,12 @@ async function main() {
             if (!ok) failures.push(`${label} [${theme}] ${row.ratio}:1 on ${row.ground} (floor ${floor}:1)`);
             lines.push(`  ${ok ? 'OK  ' : 'FAIL'} ${label.padEnd(28)} ${theme.padEnd(6)}`
                 + `${String(row.ratio).padStart(6)}:1   ${row.color} on ${row.ground}`);
+            const hovered = report.hover[theme].find((entry) => entry.index === index);
+            if (!hovered || hovered.error) { failures.push(`${label} hovered [${theme}] unreadable`); continue; }
+            if (hovered.ratio >= floor) continue;
+            failures.push(`${label} hovered [${theme}] ${hovered.ratio}:1 on ${hovered.ground} (floor ${floor}:1)`);
+            lines.push(`  FAIL ${(label + ', hovered').padEnd(28)} ${theme.padEnd(6)}`
+                + `${String(hovered.ratio).padStart(6)}:1   ${hovered.color} on ${hovered.ground}`);
         }
     }
 
@@ -518,7 +768,7 @@ async function main() {
     else lines.forEach((line) => console.log(line));
 
     if (failures.length) {
-        console.error(`\n[light-surface-probe] FAIL — ${failures.length} surface(s) below the AA floor:`);
+        console.error(`\n[light-surface-probe] FAIL — ${failures.length} surface(s) below the floor, or a sheet lost:`);
         failures.forEach((entry) => console.error('  ' + entry));
         process.exit(1);
     }
@@ -532,4 +782,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { CASES, allCases, derivedCases, extractCss, buildPage };
+module.exports = { CASES, allCases, derivedCases, extractCss, isBalancedPrelude, buildPage, READ_ROWS };

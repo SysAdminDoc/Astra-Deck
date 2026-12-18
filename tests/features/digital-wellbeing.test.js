@@ -103,7 +103,7 @@ function build({ settings = {}, store = {} } = {}) {
         },
         settingsManager: { save() {} },
         injectStyle: (css, id) => {
-            const handle = { id, removed: false, remove() { this.removed = true; } };
+            const handle = { id, css, removed: false, remove() { this.removed = true; } };
             styles.push(handle);
             return handle;
         }
@@ -493,6 +493,18 @@ test('a new local day starts the persisted counter from zero', (t) => {
     // daily cap fires immediately every morning.
     assert.equal(feature._persistedToday().seconds, 0);
     assert.notEqual(feature._persistedToday().date, '2001-01-01');
+});
+
+// The card sits under YouTube's 10px root, so a button with no size of its own
+// reads at 10px. tests/ux-theming-fixes.test.js pins the shared surface rule that
+// has to leave this one standing.
+test('the prompt button keeps its own type size against the shared surface rule', (t) => {
+    overlayEnvironment(t);
+    const { feature, styles } = build();
+    feature.init();
+    const css = styles[0].css;
+    feature.destroy();
+    assert.match(css, /\.ytkit-wellbeing-btn \{[^}]*\bfont: 700 14px /);
 });
 
 test('destroy flushes counted seconds rather than dropping them', (t) => {

@@ -2894,7 +2894,7 @@ const STORAGE_KEYS = Object.freeze({
         }
 
         .ytkit-pc-x:hover {
-            background: rgba(239,68,68,0.18);
+            background: color-mix(in srgb, rgb(239,68,68) 22%, rgb(8,11,16));
             border-color: rgba(239,68,68,0.28);
             color: #fff;
         }
@@ -3675,6 +3675,10 @@ const STORAGE_KEYS = Object.freeze({
                 event.preventDefault();
                 focusAt(list.length - 1);
                 return;
+            case 'Enter':
+            case ' ':
+                event.stopPropagation();
+                return;
             case 'Escape':
                 event.preventDefault();
                 event.stopPropagation();
@@ -3687,7 +3691,14 @@ const STORAGE_KEYS = Object.freeze({
             }
         };
 
+        // YouTube's Space handler runs on keyup at the document. It starts the video
+        // and cancels the button's own click, so the press has to stop here as well.
+        const onKeyup = (event) => {
+            if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+        };
+
         menu.addEventListener('keydown', onKeydown);
+        menu.addEventListener('keyup', onKeyup);
         // Open on the checked item where there is one: a radio menu that opens
         // on its first entry hides which option is currently in force.
         const checked = initial.findIndex((item) => item.getAttribute('aria-checked') === 'true');
@@ -3695,6 +3706,7 @@ const STORAGE_KEYS = Object.freeze({
 
         return () => {
             menu.removeEventListener('keydown', onKeydown);
+            menu.removeEventListener('keyup', onKeyup);
             _restoreOverlayFocus(menu, returnFocus);
         };
     }
@@ -12557,6 +12569,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         line-height: 1;
                         font-variant-numeric: tabular-nums;
                     }
+                    html:not([dark]) .ytkit-comment-replies-toggle {
+                        border-color: rgba(15, 23, 42, 0.14);
+                        background: rgba(15, 23, 42, 0.04);
+                        color: #17202b;
+                    }
+                    html:not([dark]) .ytkit-comment-replies-toggle:hover {
+                        border-color: rgba(15, 23, 42, 0.24);
+                        background: rgba(15, 23, 42, 0.08);
+                        color: #0f172a;
+                    }
+                    html:not([dark]) .ytkit-comment-replies-toggle-icon {
+                        background: rgba(15, 23, 42, 0.06);
+                    }
+                    html:not([dark]) .ytkit-comment-replies-toggle-meta {
+                        color: #566170;
+                    }
                     ytd-comment-replies-renderer[data-ytkit-replies-collapsed="1"] #expanded-threads,
                     ytd-comment-replies-renderer[data-ytkit-replies-collapsed="1"] #expander-contents {
                         display: none !important;
@@ -13085,6 +13113,25 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         background: rgba(255,255,255,0.05) !important;
                         color: var(--ytkit-livechat-soft) !important;
                         box-shadow: none;
+                    }
+
+                    /* Whatever else YouTube puts in the input panel, its sign-in prompt
+                       first. Those colors come from the sheet it serves for the page's
+                       theme, so on a light page the prompt stayed white in the dark chat. */
+                    html[data-ytkit-livechat-premium] #input-panel > * {
+                        border-top: 1px solid var(--ytkit-livechat-border);
+                        background: #07101b !important;
+                        color: var(--ytkit-livechat-muted) !important;
+                    }
+                    html[data-ytkit-livechat-premium] yt-live-chat-message-renderer #subtext {
+                        color: var(--ytkit-livechat-muted) !important;
+                    }
+                    html[data-ytkit-livechat-premium] yt-live-chat-message-renderer :is(a, button) {
+                        background: rgba(255,255,255,0.08) !important;
+                        color: var(--ytkit-livechat-text) !important;
+                    }
+                    html[data-ytkit-livechat-premium] yt-live-chat-message-renderer :is(a, button):is(:hover, :focus-visible) {
+                        background: rgba(255,255,255,0.14) !important;
                     }
 
                     html[data-ytkit-livechat-premium] ::-webkit-scrollbar { width: 10px; }
@@ -14228,10 +14275,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         color: #14181f;
                         font-weight: 700;
                     }
+                    /* The plain button's hover wash would replace the gradient under dark text. */
+                    .ytkit-rs-button-primary:hover {
+                        border-color: rgba(245,158,11,0.62);
+                        background: linear-gradient(135deg, #fcd34d, #fbbf24);
+                    }
                     .ytkit-rs-button-primary.ytkit-rs-running {
                         border-color: rgba(248,113,113,0.45);
-                        background: linear-gradient(135deg, #fb7185, #ef4444);
+                        background: linear-gradient(135deg, #e11d48, #b91c1c);
                         color: #fff;
+                    }
+                    .ytkit-rs-button-primary.ytkit-rs-running:hover {
+                        background: linear-gradient(135deg, #be123c, #991b1b);
                     }
                     .ytkit-rs-button-ghost {
                         width: 28px;
@@ -15074,6 +15129,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Downloads',
             icon: 'menu',
             _menu: null,
+            _menuDispose: null,
             _styleElement: null,
             _contextHandler: null,
             _clickHandler: null,
@@ -15083,17 +15139,21 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 this._styleElement = document.createElement('style');
                 this._styleElement.id = 'ytkit-context-menu-styles';
-                this._styleElement.textContent = `.ytkit-context-menu{position:fixed;z-index:${Z.CONTEXT_MENU};background:#1a1a2e;border:1px solid #333;border-radius:8px;padding:6px 0;min-width:220px;box-shadow:0 8px 32px rgba(0,0,0,0.5);font-family:"Roboto",Arial,sans-serif;font-size:14px;animation:ytkit-menu-fade 0.15s ease-out;} @keyframes ytkit-menu-fade{from{opacity:0;transform:scale(0.95);} to{opacity:1;transform:scale(1);} } .ytkit-context-menu-header{padding:8px 14px;color:#888;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #333;margin-bottom:4px;} .ytkit-context-menu-item{display:flex;align-items:center;gap:12px;padding:10px 14px;color:#e0e0e0;cursor:pointer;transition:background 0.1s;} .ytkit-context-menu-item:hover{background:#2d2d44;} .ytkit-context-menu-item svg{width:18px;height:18px;flex-shrink:0;} .ytkit-context-menu-item.ytkit-item-video svg{color:#22c55e;} .ytkit-context-menu-item.ytkit-item-audio svg{color:#a78bfa;} .ytkit-context-menu-item.ytkit-item-options svg{color:#6aa9ff;} .ytkit-context-menu-item.ytkit-item-setup svg{color:#fbbf24;} .ytkit-context-menu-divider{height:1px;background:#333;margin:6px 0;} .ytkit-context-menu-item .ytkit-shortcut{margin-left:auto;color:#666;font-size:12px;}`;
+                this._styleElement.textContent = `.ytkit-context-menu{position:fixed;z-index:${Z.CONTEXT_MENU};background:#1a1a2e;border:1px solid #333;border-radius:8px;padding:6px 0;min-width:220px;box-shadow:0 8px 32px rgba(0,0,0,0.5);font-family:"Roboto",Arial,sans-serif;font-size:14px;animation:ytkit-menu-fade 0.15s ease-out;} @keyframes ytkit-menu-fade{from{opacity:0;transform:scale(0.95);} to{opacity:1;transform:scale(1);} } .ytkit-context-menu-header{padding:8px 14px;color:#888;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #333;margin-bottom:4px;} .ytkit-context-menu .ytkit-context-menu-item{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border:0;background:transparent;color:#e0e0e0;font:inherit;text-align:left;cursor:pointer;transition:background 0.1s;} .ytkit-context-menu .ytkit-context-menu-item:is(:hover,:focus-visible){background:#2d2d44;} .ytkit-context-menu-item svg{width:18px;height:18px;flex-shrink:0;} .ytkit-context-menu-item.ytkit-item-video svg{color:#22c55e;} .ytkit-context-menu-item.ytkit-item-audio svg{color:#a78bfa;} .ytkit-context-menu-item.ytkit-item-options svg{color:#6aa9ff;} .ytkit-context-menu-item.ytkit-item-setup svg{color:#fbbf24;} .ytkit-context-menu-divider{height:1px;background:#333;margin:6px 0;} .ytkit-context-menu-item .ytkit-shortcut{margin-left:auto;color:#666;font-size:12px;}`;
                 document.head.appendChild(this._styleElement);
             },
 
             _createMenu() {
                 const menu = document.createElement('div');
                 menu.className = 'ytkit-context-menu';
+                menu.setAttribute('role', 'menu');
+                menu.setAttribute('aria-labelledby', 'ytkit-context-menu-title');
                 menu.style.display = 'none';
 
                 const header = document.createElement('div');
+                header.id = 'ytkit-context-menu-title';
                 header.className = 'ytkit-context-menu-header';
+                header.setAttribute('role', 'presentation');
                 header.textContent = 'Local Downloads';
                 menu.appendChild(header);
 
@@ -15124,11 +15184,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (item.divider) {
                         const divider = document.createElement('div');
                         divider.className = 'ytkit-context-menu-divider';
+                        divider.setAttribute('role', 'separator');
                         menu.appendChild(divider);
                         return;
                     }
 
-                    const el = document.createElement('div');
+                    const el = document.createElement('button');
+                    el.type = 'button';
+                    el.setAttribute('role', 'menuitem');
                     el.className = `ytkit-context-menu-item ${item.class}`;
                     el.dataset.action = item.id;
 
@@ -15228,6 +15291,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _showMenu(x, y) {
+                // Hand focus back first, so a menu reopened over itself still
+                // remembers what had focus before any menu did.
+                this._menuDispose?.();
+                this._menuDispose = null;
+                const active = document.activeElement;
+                const returnFocus = typeof active?.focus === 'function' ? active : null;
+
                 // Rebuild menu each time so it reflects current MediaDL server status
                 if (this._menu) this._menu.remove();
                 this._menu = this._createMenu();
@@ -15242,9 +15312,15 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 this._menu.style.left = Math.min(x, maxX) + 'px';
                 this._menu.style.top = Math.min(y, maxY) + 'px';
+                this._menuDispose = installMenuKeyboardModel(this._menu, {
+                    onClose: () => this._hideMenu(),
+                    returnFocus
+                });
             },
 
             _hideMenu() {
+                this._menuDispose?.();
+                this._menuDispose = null;
                 if (this._menu) {
                     this._menu.style.display = 'none';
                 }
@@ -15326,6 +15402,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     this._playerElement = null;
                 }
                 removeNavigateRule('contextMenuAttach');
+                this._menuDispose?.();
+                this._menuDispose = null;
                 this._menu?.remove();
                 this._menu = null;
                 this._styleElement?.remove();
@@ -16165,7 +16243,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         border: 1px solid rgba(255,255,255,0.1);
                         border-radius: 8px;
                         color: #fff;
-                        font-size: 10px;
+                        font-size: 12px;
                         padding: 6px 8px;
                         flex: 1 1 110px;
                         width: auto;
@@ -16183,7 +16261,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         background: rgba(255,255,255,0.08);
                         border: 1px solid rgba(255,255,255,0.1);
                         color: #fff;
-                        font-size: 10px;
+                        font-size: 12px;
                         font-weight: 700;
                         padding: 6px 8px;
                         border-radius: 8px;
@@ -18226,18 +18304,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 };
 
                 const title = document.createElement('div');
+                title.className = 'ytkit-sleep-popover__title';
                 title.textContent = t('sleepTimerTitle', 'Sleep timer');
                 title.style.cssText = 'font-size:13px;font-weight:700;color:#fff;';
 
                 const hint = document.createElement('div');
+                hint.className = 'ytkit-sleep-popover__hint';
                 hint.textContent = t('sleepTimerHint', 'Pause playback after the selected number of minutes.');
                 hint.style.cssText = 'color:rgba(244,246,251,0.72);';
 
                 const label = document.createElement('label');
+                label.className = 'ytkit-sleep-popover__label';
                 label.textContent = t('sleepTimerMinutesLabel', 'Minutes');
                 label.style.cssText = 'display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:600;color:rgba(244,246,251,0.78);';
 
                 const input = document.createElement('input');
+                input.className = 'ytkit-sleep-popover__input';
                 input.type = 'number';
                 input.min = '1';
                 input.max = '180';
@@ -18251,12 +18333,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const error = document.createElement('div');
                 error.setAttribute('role', 'alert');
                 error.setAttribute('aria-live', 'assertive');
+                error.className = 'ytkit-sleep-popover__error';
                 error.style.cssText = 'min-height:16px;color:#fecaca;font-size:11px;';
 
                 const presets = document.createElement('div');
                 presets.style.cssText = 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;';
                 [15, 30, 45, 60].forEach((minutes) => {
                     const preset = document.createElement('button');
+                    preset.className = 'ytkit-sleep-popover__preset';
                     preset.type = 'button';
                     preset.textContent = `${minutes}`;
                     preset.setAttribute('aria-label', tCount(minutes, 'sleepTimerPresetAriaTpl', 'Set sleep timer for {count} minute', 'Set sleep timer for {count} minutes').replace('{count}', () => String(minutes)));
@@ -18273,6 +18357,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 actions.style.cssText = 'display:flex;justify-content:flex-end;gap:8px;';
 
                 const cancel = document.createElement('button');
+                cancel.className = 'ytkit-sleep-popover__cancel';
                 cancel.type = 'button';
                 cancel.textContent = t('sleepTimerCancel', 'Cancel');
                 cancel.style.cssText = 'height:34px;border-radius:6px;border:1px solid rgba(255,255,255,0.14);background:transparent;color:rgba(244,246,251,0.78);padding:0 12px;font:600 12px system-ui;cursor:pointer;';
@@ -18283,6 +18368,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 });
 
                 const start = document.createElement('button');
+                start.className = 'ytkit-sleep-popover__start';
                 start.type = 'button';
                 start.textContent = t('sleepTimerStart', 'Start');
                 start.style.cssText = 'height:34px;border-radius:6px;border:1px solid rgba(34,197,94,0.42);background:rgba(34,197,94,0.18);color:#bbf7d0;padding:0 14px;font:700 12px system-ui;cursor:pointer;';
@@ -24889,8 +24975,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytkit-watch-feed-host { position: relative !important; }
                     .ytkit-queue-btn { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 52; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 1px solid rgba(255,255,255,.24); border-radius: 8px; background: rgba(10,12,18,.94); color: #fff; cursor: pointer; opacity: .96; box-shadow: 0 4px 14px rgba(0,0,0,.42); transition: transform .16s ease, background .16s ease, border-color .16s ease; }
                     .ytkit-queue-btn svg { width: 20px; height: 20px; pointer-events: none; }
-                    .ytkit-queue-btn:hover { transform: translateY(-1px) scale(1.04); background: rgba(var(--ytkit-accent-rgb,167,139,250),.96); border-color: rgba(255,255,255,.5); }
-                    .ytkit-queue-btn[aria-pressed="true"] { background: rgba(34,197,94,.94); border-color: rgba(220,252,231,.7); color: #fff; }
+                    .ytkit-queue-btn:hover { transform: translateY(-1px) scale(1.04); background: color-mix(in srgb, rgb(var(--ytkit-accent-rgb,167,139,250)) 62%, #000); border-color: rgba(255,255,255,.5); }
+                    .ytkit-queue-btn[aria-pressed="true"] { background: rgba(21,128,61,.96); border-color: rgba(220,252,231,.7); color: #fff; }
                     .ytkit-watch-feed-btn { box-sizing: border-box; min-height: 36px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(var(--ytkit-accent-rgb,167,139,250),.42); border-radius: 8px; background: rgba(var(--ytkit-accent-rgb,167,139,250),.14); color: var(--yt-spec-text-primary,#fff); font: 600 13px/1 Roboto,Arial,sans-serif; white-space: nowrap; cursor: pointer; }
                     .ytkit-watch-feed-btn svg { width: 18px; height: 18px; pointer-events: none; }
                     .ytkit-watch-feed-btn:hover { background: rgba(var(--ytkit-accent-rgb,167,139,250),.24); border-color: rgba(var(--ytkit-accent-rgb,167,139,250),.72); }
@@ -25617,6 +25703,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const input = document.createElement('input');
                 input.type = 'search';
                 input.placeholder = 'Search playlist…';
+                input.className = 'ytkit-playlist-search-input';
                 input.setAttribute('aria-label', 'Search playlist items');
                 input.style.cssText = 'flex:1;min-height:28px;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:inherit;font:inherit;font-size:12px;outline:none;';
                 input.addEventListener('input', () => {
@@ -25628,7 +25715,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 });
                 const count = document.createElement('span');
                 count.className = 'ytkit-playlist-search-count';
-                count.style.cssText = 'font-size:10px;color:rgba(255,255,255,0.5);white-space:nowrap;';
+                count.style.cssText = 'font-size:10px;white-space:nowrap;';
                 bar.appendChild(input);
                 bar.appendChild(count);
                 header.insertAdjacentElement('afterend', bar);
@@ -26181,7 +26268,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         --ytkit-comment-search-border: rgba(15, 23, 42, 0.14);
                         --ytkit-comment-search-text: rgba(15, 23, 42, 0.94);
                         --ytkit-comment-search-muted: rgba(30, 41, 59, 0.74);
-                        --ytkit-comment-search-subtle: rgba(51, 65, 85, 0.72);
+                        --ytkit-comment-search-subtle: rgba(51, 65, 85, 0.86);
                         box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
                     }
                     html:is(.ytkit-split-active, .ytkit-split-open) #below #comments .ytkit-comment-search {
@@ -28330,7 +28417,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         font-weight: 800;
                         letter-spacing: 0.12em;
                         text-transform: uppercase;
-                        color: rgba(255, 255, 255, 0.46);
+                        color: rgba(255, 255, 255, 0.62);
                     }
 
                     #ytkit-comment-nav .ytkit-comment-nav-filter {
@@ -33044,7 +33131,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     payload,
                     timeout: provider === 'ollama' ? 300000 : 120000
                 });
-                if (!result?.ok) throw new Error(result?.error?.message || 'AI request failed.');
+                if (!result?.ok) {
+                    const error = new Error(result?.error?.message || 'AI request failed.');
+                    if (result?.error?.code) error.code = result.error.code;
+                    throw error;
+                }
                 const data = result.data;
 
                 if (provider === 'openai' || provider === 'ollama') {
@@ -33109,7 +33200,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 } catch (e) {
                     if (e?.name === 'AbortError') return;
                     if (runToken !== this._runToken) return;
-                    this._showStatus(failureText('aiVideoSummary', e, 'aiSummaryFailed', 'Summary failed'), 'error');
+                    const message = e?.code === 'PROVIDER_PROFILE_BLOCKED'
+                        ? t('transcriptQaConfiguredUnavailable', 'The configured provider lane is unavailable in this build or profile.')
+                        : failureText('aiVideoSummary', e, 'aiSummaryFailed', 'Summary failed');
+                    this._showStatus(message, 'error');
                 } finally {
                     if (this._runController === controller) this._runController = null;
                 }
@@ -33139,8 +33233,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytkit-aisum-head h3 { margin: 0; color: #f5c2e7; font-size: 16px; }
                     .ytkit-aisum-close { min-width:36px; min-height:36px; background: transparent; border: none; color: #cdd6f4; font-size: 20px; cursor: pointer; }
                     .ytkit-aisum-content h4{margin:0 0 4px;color:#fff;font-size:15px}.ytkit-aisum-meta{margin:0 0 12px;color:#bac2de;font-size:11px}.ytkit-aisum-overview{margin:0 0 12px}.ytkit-aisum-bullets{display:grid;gap:8px;margin:0 0 12px;padding-left:20px}.ytkit-aisum-bullets li{padding-left:2px}.ytkit-aisum-citations{display:inline-flex;gap:5px;margin-left:7px;vertical-align:baseline}.ytkit-aisum-citation{display:inline-flex;padding:2px 6px;border:1px solid #585b70;border-radius:6px;color:#89b4fa;text-decoration:none;font:700 11px/1.3 system-ui}.ytkit-aisum-tldr{margin:12px 0;padding:10px;border-left:3px solid #cba6f7;background:rgba(203,166,247,.08)}
-                    .ytkit-aisum-actions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.ytkit-aisum-actions button,.ytkit-aisum-library-row button{min-height:36px;padding:7px 10px;border:1px solid #585b70;border-radius:6px;background:#313244;color:#cdd6f4;font-weight:700;cursor:pointer}.ytkit-aisum-actions .ytkit-aisum-delete,.ytkit-aisum-library-row .ytkit-aisum-delete{color:#fecaca;border-color:#7f1d1d}.ytkit-aisum-library{margin-top:12px;border-top:1px solid #45475a;padding-top:10px}.ytkit-aisum-library summary{min-height:36px;cursor:pointer;font-weight:700}.ytkit-aisum-search{box-sizing:border-box;width:100%;min-height:40px;margin:8px 0;padding:8px 10px;border:1px solid #585b70;border-radius:6px;background:#11111b;color:#cdd6f4}.ytkit-aisum-library-results{display:grid;gap:6px}.ytkit-aisum-library-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.ytkit-aisum-library-open{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ytkit-aisum-empty,.ytkit-aisum-status{color:#bac2de}.ytkit-aisum-status--error{color:#fca5a5}
-                    .ytkit-aisum-panel :focus-visible{outline:3px solid #89b4fa;outline-offset:2px}html:not([dark]) .ytkit-aisum-panel{background:#fff;color:#1f2937;border-color:#cbd5e1}html:not([dark]) .ytkit-aisum-content h4{color:#111827}html:not([dark]) .ytkit-aisum-meta,html:not([dark]) .ytkit-aisum-empty,html:not([dark]) .ytkit-aisum-status{color:#4b5563}html:not([dark]) .ytkit-aisum-actions button,html:not([dark]) .ytkit-aisum-library-row button,html:not([dark]) .ytkit-aisum-search{background:#f8fafc;color:#1f2937;border-color:#94a3b8}
+                    .ytkit-aisum-actions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.ytkit-aisum-actions button,.ytkit-aisum-library-row button{min-height:36px;padding:7px 10px;border:1px solid #585b70;border-radius:6px;background:#313244;color:#cdd6f4;font-weight:700;cursor:pointer}.ytkit-aisum-actions .ytkit-aisum-delete,.ytkit-aisum-library-row .ytkit-aisum-delete{color:#fecaca;border-color:#7f1d1d}.ytkit-aisum-library{margin-top:12px;border-top:1px solid #45475a;padding-top:10px}.ytkit-aisum-library summary{min-height:36px;cursor:pointer;font-weight:700}.ytkit-aisum-search{box-sizing:border-box;width:100%;min-height:40px;margin:8px 0;padding:8px 10px;border:1px solid #585b70;border-radius:6px;background:#11111b;color:#cdd6f4}.ytkit-aisum-library-results{display:grid;gap:6px}.ytkit-aisum-library-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.ytkit-aisum-library-open{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ytkit-aisum-empty,.ytkit-aisum-status{color:#bac2de}.ytkit-aisum-status--error{color:#fca5a5}.ytkit-aisum-actions button:hover,.ytkit-aisum-library-row button:hover{background:#45475a}.ytkit-aisum-citation:hover{background:rgba(137,180,250,.14)}
+                    .ytkit-aisum-panel :focus-visible{outline:3px solid #89b4fa;outline-offset:2px}html:not([dark]) .ytkit-aisum-panel{background:#fff;color:#1f2937;border-color:#cbd5e1}html:not([dark]) .ytkit-aisum-content h4{color:#111827}html:not([dark]) .ytkit-aisum-meta,html:not([dark]) .ytkit-aisum-empty,html:not([dark]) .ytkit-aisum-status{color:#4b5563}html:not([dark]) .ytkit-aisum-actions button,html:not([dark]) .ytkit-aisum-library-row button,html:not([dark]) .ytkit-aisum-search{background:#f8fafc;color:#1f2937;border-color:#94a3b8}html:not([dark]) .ytkit-aisum-actions button:hover,html:not([dark]) .ytkit-aisum-library-row button:hover{background:#e2e8f0}html:not([dark]) .ytkit-aisum-citation{color:#1d4ed8;border-color:#94a3b8}html:not([dark]) .ytkit-aisum-library{border-top-color:#cbd5e1}
                     @media(max-width:600px){.ytkit-aisum-panel{top:64px;inset-inline-end:8px;width:calc(100vw - 16px);max-height:calc(100vh - 72px)}}@media(forced-colors:active){.ytkit-aisum-panel,.ytkit-aisum-actions button,.ytkit-aisum-library-row button,.ytkit-aisum-search,.ytkit-aisum-citation{border:1px solid CanvasText;color:CanvasText;background:Canvas}}@media(prefers-reduced-motion:reduce){.ytkit-aisum-panel *{transition:none!important;scroll-behavior:auto!important}}
                 `, this.id, true);
                 this._scheduleInject(2000);
@@ -37650,6 +37744,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytkit-local-ai-modal__body h4{margin:0 0 12px;font:600 16px/1.3 system-ui;}
                     .ytkit-local-ai-modal__body pre{white-space:pre-wrap;font:13px/1.5 system-ui;}
                     .ytkit-local-ai-modal__close{margin-top:12px;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#e5e7eb;cursor:pointer;}
+                    .ytkit-local-ai-modal__close:hover{background:rgba(255,255,255,0.12);}
                 `, 'local-ai');
             },
 
@@ -38506,6 +38601,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytkit-transcript-batch-status[data-state="success"] { color: #22c55e !important; }
                     .ytkit-transcript-batch-status[data-state="failed"] { color: #f87171 !important; }
                     .ytkit-transcript-batch-status[data-state="running"] { color: #60a5fa !important; }
+                    html:not([dark]) .ytkit-transcript-batch-status[data-state="success"] { color: #166534 !important; }
+                    html:not([dark]) .ytkit-transcript-batch-status[data-state="failed"] { color: #b3261e !important; }
+                    html:not([dark]) .ytkit-transcript-batch-status[data-state="running"] { color: #1d4ed8 !important; }
                 `;
                 document.head.appendChild(this._styleEl);
             },
@@ -40918,10 +41016,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _onContext(e) {
-                const card = e.target.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer');
+                const card = e.target.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model');
                 const player = e.target.closest('#movie_player, .html5-video-player');
                 if (!card && !player) return;
                 e.preventDefault();
+                // YouTube opens its own menu from this event further down the page.
+                if (player) e.stopPropagation();
                 const items = [];
                 if (player) {
                     const id = getVideoId?.() || '';
@@ -40932,7 +41032,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         navigator.clipboard?.writeText(`https://youtu.be/${id}?t=${t}`);
                     }});
                     items.push({ label: 'Open transcript', action: () => {
-                        document.querySelector('button[aria-label*="transcript" i]')?.click();
+                        document.querySelector(globalThis.YTKitCore?.TRANSCRIPT_OPEN_BUTTON)?.click();
                     }});
                 }
                 if (card) {
@@ -42245,43 +42345,6 @@ html:not([dark]) {
 
 body.ytkit-panel-open {
     overflow: hidden !important;
-}
-
-.ytkit-trigger-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    margin: 0 4px;
-    background: transparent;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    transition:
-        background-color 180ms var(--ytkit-ease-out),
-        transform 180ms var(--ytkit-ease-out),
-        opacity 180ms var(--ytkit-ease-out);
-}
-
-.ytkit-trigger-btn svg {
-    width: 20px;
-    height: 20px;
-    color: var(--yt-spec-icon-inactive, #aaa);
-    transition:
-        color 180ms var(--ytkit-ease-out),
-        transform 220ms var(--ytkit-ease-out);
-}
-
-.ytkit-trigger-btn:hover {
-    background: rgba(255,255,255,0.08);
-}
-
-.ytkit-trigger-btn:hover svg,
-.ytkit-trigger-btn.active svg {
-    color: var(--yt-spec-text-primary, #fff);
-    transform: rotate(45deg);
 }
 
 #ytkit-settings-panel,
@@ -44776,32 +44839,6 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             }
         }
 
-        /* The trigger buttons' base look (this one and the gear beside it) is a
-           white icon on a white wash, which disappears on YouTube's light
-           masthead and under the video. */
-        html:not([dark]) .ytkit-trigger-btn {
-            border-color: rgba(15,23,42,0.12);
-            background: rgba(15,23,42,0.04);
-            color: #0f0f0f;
-        }
-
-        html:not([dark]) .ytkit-trigger-btn:hover,
-        html:not([dark]) .ytkit-trigger-btn.active {
-            border-color: rgba(15,23,42,0.20);
-            background: rgba(15,23,42,0.08);
-            color: #0f0f0f;
-        }
-
-        html:not([dark]) ytd-watch-flexy button.ytkit-trigger-btn {
-            border-color: rgba(15,23,42,0.12) !important;
-            background: rgba(15,23,42,0.04) !important;
-        }
-
-        html:not([dark]) ytd-watch-flexy button.ytkit-trigger-btn:hover {
-            border-color: rgba(15,23,42,0.20) !important;
-            background: rgba(15,23,42,0.08) !important;
-        }
-
         .ytkit-page-trigger.active svg,
         .ytkit-page-trigger:hover svg {
             transform: none !important;
@@ -45594,6 +45631,7 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             background: rgba(255,255,255,0.05);
             box-shadow: none;
             color: rgba(255,255,255,0.84);
+            cursor: pointer;
             transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
         }
 
@@ -45681,6 +45719,36 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
         ytd-watch-flexy button.ytkit-trigger-btn svg {
             width: 14px !important;
             height: 14px !important;
+        }
+
+        /* The trigger buttons' base look (this one and the gear beside it) is a
+           white icon on a white wash, which disappears on YouTube's light
+           masthead and under the video. This is the only light set. */
+        html:not([dark]) .ytkit-trigger-btn {
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        html:not([dark]) .ytkit-trigger-btn:hover,
+        html:not([dark]) .ytkit-trigger-btn.active {
+            border-color: #94a3b8;
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        html:not([dark]) ytd-watch-flexy button.ytkit-trigger-btn {
+            border-color: #cbd5e1 !important;
+            background: #f1f5f9 !important;
+        }
+
+        html:not([dark]) ytd-watch-flexy button.ytkit-trigger-btn:hover {
+            border-color: #94a3b8 !important;
+            background: #e2e8f0 !important;
+        }
+
+        html:not([dark]) .ytkit-page-trigger.active svg {
+            color: #c2410c !important;
         }
 
         #ytkit-ql-wrap {
@@ -45878,8 +45946,7 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             display: grid;
             gap: 10px;
             margin: 0 0 8px;
-            padding: 10px 0 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 10px 12px 12px;
         }
 
         .ytkit-speed-presets__header {
@@ -45938,7 +46005,7 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             background: rgba(255,255,255,0.04);
             color: rgba(255,255,255,0.74);
             font-family: var(--ytkit-font);
-            font-size: 9px;
+            font-size: 12px;
             font-weight: 600;
             letter-spacing: 0;
             text-transform: none;
@@ -46760,16 +46827,18 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             transition: opacity 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease !important;
         }
 
+        /* Over a thumbnail, so these stay opaque. A thin wash lets a bright picture
+           through under the white icon. */
         .ytkit-video-hide-btn:hover,
         .ytkit-not-interested-btn:hover {
-            background: rgba(239,68,68,0.18) !important;
+            background: color-mix(in srgb, rgb(239,68,68) 22%, rgb(8,11,16)) !important;
             border-color: rgba(239,68,68,0.32) !important;
             color: #fff !important;
             transform: none !important;
         }
 
         .ytkit-wl-btn:hover {
-            background: rgba(var(--ytkit-accent-rgb),0.18) !important;
+            background: color-mix(in srgb, rgb(var(--ytkit-accent-rgb)) 22%, rgb(8,11,16)) !important;
             border-color: rgba(var(--ytkit-accent-rgb),0.32) !important;
             color: #fff !important;
             transform: none !important;
@@ -49040,13 +49109,15 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
         html:not([dark]) .ytkit-vh-hero,
         html:not([dark]) .ytkit-vh-section,
         html:not([dark]) .ytkit-vh-card,
-        html:not([dark]) .ytkit-vh-stat-card {
+        html:not([dark]) .ytkit-vh-stat-card,
+        html:not([dark]) .ytkit-search-state {
             border-color: rgba(15,23,42,0.12) !important;
             background: #ffffff !important;
             box-shadow: 0 10px 24px rgba(15,23,42,0.08) !important;
         }
 
-        html:not([dark]) .ytkit-vh-hero.is-empty {
+        html:not([dark]) .ytkit-vh-hero.is-empty,
+        html:not([dark]) .ytkit-search-state.is-empty {
             border-color: rgba(197,106,32,0.28) !important;
             background: linear-gradient(180deg, rgba(255,173,117,0.14), rgba(255,255,255,0.9)), #ffffff !important;
         }
@@ -49055,10 +49126,12 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
         html:not([dark]) .ytkit-vh-section-title,
         html:not([dark]) .ytkit-vh-item-title,
         html:not([dark]) .ytkit-vh-toggle-title,
-        html:not([dark]) .ytkit-vh-stat-value {
+        html:not([dark]) .ytkit-vh-stat-value,
+        html:not([dark]) .ytkit-search-state-title {
             color: #17202b !important;
         }
 
+        html:not([dark]) .ytkit-search-state-copy,
         html:not([dark]) .ytkit-vh-hero__copy,
         html:not([dark]) .ytkit-vh-section-copy,
         html:not([dark]) .ytkit-vh-item-meta,
@@ -49069,6 +49142,7 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             color: #5a6673 !important;
         }
 
+        html:not([dark]) .ytkit-search-state-badge,
         html:not([dark]) .ytkit-vh-hero__eyebrow,
         html:not([dark]) .ytkit-vh-tab__badge,
         html:not([dark]) .ytkit-vh-pill {
@@ -49103,14 +49177,18 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
 
         html:not([dark]) .ytkit-vh-number,
         html:not([dark]) .ytkit-vh-list-btn,
-        html:not([dark]) .ytkit-vh-clear-btn {
+        html:not([dark]) .ytkit-vh-clear-btn,
+        html:not([dark]) .ytkit-load-more-btn,
+        html:not([dark]) .ytkit-reverse-btn {
             border-color: rgba(15,23,42,0.14) !important;
             background: rgba(15,23,42,0.04) !important;
             color: #17202b !important;
         }
 
         html:not([dark]) .ytkit-vh-list-btn:hover,
-        html:not([dark]) .ytkit-vh-clear-btn:hover {
+        html:not([dark]) .ytkit-vh-clear-btn:hover,
+        html:not([dark]) .ytkit-load-more-btn:hover,
+        html:not([dark]) .ytkit-reverse-btn:hover {
             background: rgba(15,23,42,0.08) !important;
             border-color: rgba(15,23,42,0.2) !important;
             color: #0f172a !important;
@@ -49440,7 +49518,7 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
         }
 
         .ytkit-bookmark-note-label {
-            color: rgba(255,255,255,0.46);
+            color: rgba(255,255,255,0.56);
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 0.08em;
@@ -50167,6 +50245,10 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             font-variant-numeric: tabular-nums;
         }
 
+        .ytkit-playlist-search-count {
+            color: rgba(255,255,255,0.5);
+        }
+
         .ytkit-remaining-time {
             margin-left: 10px;
             padding: 0;
@@ -50254,11 +50336,23 @@ html:not([dark]) .ytkit-lv-ratio .ytkit-meta-chip__label {
 html:not([dark]) .ytkit-pc-ghost,
 html:not([dark]) #comments .ytkit-search-count,
 html:not([dark]) .ytkit-remaining-time,
+html:not([dark]) .ytkit-playlist-duration,
 html:not([dark]) .ytkit-channel-vid-count,
+html:not([dark]) .ytkit-sub-count-badge,
 html:not([dark]) .ytkit-age-badge {
     color: #334155 !important;
     border-color: #cbd5e1 !important;
     background: #f1f5f9 !important;
+}
+
+html:not([dark]) .ytkit-playlist-search-count {
+    color: #566170 !important;
+}
+
+/* !important because the field's dark colors are inline. */
+html:not([dark]) .ytkit-playlist-search-input {
+    border-color: rgba(15,23,42,0.18) !important;
+    background: rgba(15,23,42,0.04) !important;
 }
 
 html:not([dark]) .ytkit-comment-role-badge {
@@ -50267,10 +50361,16 @@ html:not([dark]) .ytkit-comment-role-badge {
     background: #fff7ed !important;
 }
 
-html:not([dark]) .ytkit-heat-fire {
+html:not([dark]) .ytkit-heat-hot {
     color: #be123c !important;
     border-color: #fecdd3 !important;
     background: #fff1f2 !important;
+}
+
+html:not([dark]) .ytkit-heat-fire {
+    color: #9f1239 !important;
+    border-color: #fda4af !important;
+    background: #ffe4e6 !important;
 }
 
 html:not([dark]) .ytkit-rs-empty {
@@ -50440,6 +50540,42 @@ html:not([dark]) .ytkit-sb-channel-chip {
         .ytkit-copy-title-btn:disabled {
             cursor: progress;
             pointer-events: none;
+        }
+
+        /* The icon was white on white, and no text sweep sees that: the label stays
+           hidden until the pointer arrives. */
+        html:not([dark]) .ytkit-copy-title-btn {
+            background: rgba(15,23,42,0.04);
+            border-color: rgba(15,23,42,0.14);
+            color: #46525f;
+        }
+
+        html:not([dark]) .ytkit-copy-title-btn:hover {
+            background: rgba(15,23,42,0.08);
+            border-color: rgba(15,23,42,0.2);
+            color: #0f172a;
+        }
+
+        html:not([dark]) .ytkit-copy-title-btn:focus-visible {
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(var(--ytkit-accent-rgb),0.4);
+        }
+
+        html:not([dark]) .ytkit-copy-title-btn[data-state="copied"] {
+            color: #166534;
+            border-color: rgba(22,101,52,0.34);
+            background: #f0fdf4;
+        }
+
+        html:not([dark]) .ytkit-copy-title-btn[data-state="copying"] {
+            color: #0f172a;
+            border-color: rgba(var(--ytkit-accent-rgb),0.34);
+            background: rgba(var(--ytkit-accent-rgb),0.12);
+        }
+
+        html:not([dark]) .ytkit-copy-title-btn[data-state="error"] {
+            color: #b3261e;
+            border-color: rgba(179,38,30,0.34);
+            background: #fef2f2;
         }
 
         .ytkit-copy-title-btn__icon {

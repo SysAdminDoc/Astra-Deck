@@ -1601,6 +1601,9 @@
   "failureCauseCancelled": {
     "message": "La requête a été annulée."
   },
+  "failureCauseCredentialMissing": {
+    "message": "Aucune clé n’est définie pour ce service. Ajoutez-en une dans la fenêtre contextuelle d’Astra Deck de la barre d’outils ou dans le menu du gestionnaire de scripts, puis réessayez."
+  },
   "failureCauseNetwork": {
     "message": "Le service n’a pas pu être joint. Vérifiez votre connexion, puis réessayez."
   },

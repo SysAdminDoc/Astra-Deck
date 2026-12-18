@@ -1601,6 +1601,9 @@
   "failureCauseCancelled": {
     "message": "请求已取消。"
   },
+  "failureCauseCredentialMissing": {
+    "message": "尚未为此服务设置密钥。请在工具栏的 Astra Deck 弹出窗口或用户脚本管理器菜单中添加，然后重试。"
+  },
   "failureCauseNetwork": {
     "message": "无法连接到该服务。请检查网络连接后再试。"
   },

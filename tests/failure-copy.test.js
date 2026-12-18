@@ -105,6 +105,29 @@ test('an offline device is named as offline rather than as an unreachable servic
     assert.equal(onlineCore.classifyFailureCause(new Error('something odd')), 'unknown');
 });
 
+// All three read "Something unexpected went wrong" on AI Summary, live, because
+// their words match no prose pattern and no code had been taught to this table.
+test('the worker\'s AI refusals each name their own cause', () => {
+    const refused = (code, message) => {
+        const error = new Error(message);
+        error.code = code;
+        return core.classifyFailureCause(error);
+    };
+    assert.equal(refused('CREDENTIAL_MISSING', 'No openai credential is configured in the toolbar popup.'), 'credentialMissing');
+    assert.equal(refused('OPTIONAL_HOST_PERMISSION_DENIED', 'Host access for the configured BYO-key provider was not granted.'), 'permission');
+    assert.equal(refused('AI_RATE_LIMITED', 'AI requests from this tab are being sent too quickly.'), 'rateLimit');
+});
+
+test('a missing key says where a key goes, and doesn\'t claim one was rejected', () => {
+    const missing = new Error('No openai credential is configured in the toolbar popup.');
+    missing.code = 'CREDENTIAL_MISSING';
+    const copy = core.describeFailure(missing, translate);
+    assert.equal(copy, enMessages.failureCauseCredentialMissing.message);
+    assert.match(copy, /toolbar popup/);
+    assert.match(copy, /userscript manager menu/);
+    assert.doesNotMatch(copy, /rejected/);
+});
+
 test('the described copy never carries the thrown text', () => {
     const leaky = new Error('{"error":{"message":"sk-live-abcdef rejected by provider"}}');
     leaky.status = 401;

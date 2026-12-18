@@ -1601,6 +1601,9 @@
   "failureCauseCancelled": {
     "message": "A solicitação foi cancelada."
   },
+  "failureCauseCredentialMissing": {
+    "message": "Nenhuma chave foi definida para este serviço. Adicione uma no pop-up do Astra Deck na barra de ferramentas ou no menu do gerenciador de userscripts e tente novamente."
+  },
   "failureCauseNetwork": {
     "message": "Não foi possível acessar o serviço. Verifique sua conexão e tente novamente."
   },

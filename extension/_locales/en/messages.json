@@ -1611,6 +1611,9 @@
   "failureCauseCancelled": {
     "message": "The request was cancelled."
   },
+  "failureCauseCredentialMissing": {
+    "message": "No key is set for this service. Add one in the Astra Deck toolbar popup or the userscript manager menu, then try again."
+  },
   "failureCauseNetwork": {
     "message": "The service could not be reached. Check your connection, then try again."
   },

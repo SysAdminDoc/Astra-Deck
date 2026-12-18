@@ -16,6 +16,7 @@
         permission: { key: 'failureCausePermission', fallback: 'Access was not granted. Allow it, then retry.' },
         storage: { key: 'failureCauseStorage', fallback: 'There is not enough storage space. Free some space, then try again.' },
         auth: { key: 'failureCauseAuth', fallback: 'The credentials were rejected. Check the key in Settings, then retry.' },
+        credentialMissing: { key: 'failureCauseCredentialMissing', fallback: 'No key is set for this service. Add one in the Astra Deck toolbar popup or the userscript manager menu, then try again.' },
         rateLimit: { key: 'failureCauseRateLimit', fallback: 'Too many requests were sent. Wait a minute, then try again.' },
         server: { key: 'failureCauseServer', fallback: 'The service reported an error on its side. Try again later.' },
         notFound: { key: 'failureCauseNotFound', fallback: 'That item was not found. It may have moved or been removed.' },
@@ -53,7 +54,12 @@
         'invalid-payload': 'badData',
         'network-error': 'network',
         'no-data': 'notFound',
-        'unknown-error': 'unknown'
+        'unknown-error': 'unknown',
+        // The worker's refusals on the AI lanes. Their prose matches nothing below,
+        // so without these a missing key read as "something unexpected".
+        CREDENTIAL_MISSING: 'credentialMissing',
+        OPTIONAL_HOST_PERMISSION_DENIED: 'permission',
+        AI_RATE_LIMITED: 'rateLimit'
     });
 
     const NAME_MAP = Object.freeze({

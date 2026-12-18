@@ -6,6 +6,14 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Fixed
+- Astra's buttons and panels read properly on YouTube's light theme. The Settings and quick-control buttons, the Player Download Menu, Speed Presets, the playlist tools, Copy title, the install prompt, the sleep timer, transcript search and batch, AI Summary and its citations, the settings search and the release note link all had colors written only for a dark page, so several showed white on white or dropped under the contrast floor when you pointed at them. Each one has its own light colors now, hover and pressed states included.
+- Buttons inside Astra's panels keep the size and weight their feature gave them. A shared rule used to force every control to inherit its panel's font, which turned the mini player's play button and the blocked screen's main action into 10px text. Panels now pick only the typeface.
+- Premium live chat gives YouTube's sign-in prompt and its link-styled buttons their own colors, so on a light page the prompt no longer sits white inside the dark chat.
+- A missing AI provider key says so and tells you where to add one. AI Summary and Transcript Q&A used to call it something unexpected, or a rejected key, and the worker's other refusals (a provider the profile rules out, a rate limit) now carry their own reason through to the message.
+- The video right-click menu is a real menu: it takes focus when it opens, arrow keys move through it, Enter and Space press a row without reaching the page, and Escape hands focus back where it was. It also keeps YouTube's own menu from opening under it on the player, and Show transcript goes through YouTube's own button.
+- The anti-adblock and SponsorBlock buttons darken under the pointer instead of brightening, which lifted their white text below the contrast floor.
+
 ## [4.112.0] (2026-12-14)
 
 ### Added

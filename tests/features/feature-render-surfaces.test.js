@@ -774,6 +774,92 @@ test('videoContextMenu adds the installer row only while the companion is missin
     assert.deepEqual(prompts, ['install']);
 });
 
+test('videoContextMenu is a real menu of real buttons', () => {
+    const { feature } = contextMenuFixture({ downloaderRunning: false });
+
+    const menu = feature._createMenu();
+    assert.equal(menu.getAttribute('role'), 'menu');
+    const header = collect(menu, 'ytkit-context-menu-header')[0];
+    assert.ok(header.id, 'the header carries an id to name the menu by');
+    assert.equal(menu.getAttribute('aria-labelledby'), header.id, 'the menu takes its name from the header');
+    assert.equal(header.getAttribute('role'), 'presentation');
+
+    const items = collect(menu, 'ytkit-context-menu-item');
+    assert.equal(items.length, 4);
+    for (const item of items) {
+        assert.equal(item.tagName, 'BUTTON', 'Enter and Space only press a real button');
+        assert.equal(item.type, 'button');
+        assert.equal(item.getAttribute('role'), 'menuitem');
+    }
+    for (const divider of collect(menu, 'ytkit-context-menu-divider')) {
+        assert.equal(divider.getAttribute('role'), 'separator');
+    }
+});
+
+function menuKey(menu, key) {
+    menu.handlers.get('keydown')({ key, preventDefault() {}, stopPropagation() {} });
+}
+
+test('videoContextMenu takes focus on open, moves with the arrows, and Escape hands focus back', () => {
+    const { feature, doc } = contextMenuFixture();
+    const player = doc.createElement('div');
+    player.isConnected = true;
+    player.focus();
+
+    feature._showMenu(100, 120);
+    assert.equal(doc.activeElement?.dataset?.action, 'download-video', 'focus moves onto the first row');
+    menuKey(feature._menu, 'ArrowDown');
+    assert.equal(doc.activeElement?.dataset?.action, 'download-audio', 'an arrow moves to the next row');
+    menuKey(feature._menu, 'End');
+    assert.equal(doc.activeElement?.dataset?.action, 'download-options');
+
+    menuKey(feature._menu, 'Escape');
+    assert.equal(feature._menu.style.display, 'none', 'Escape closes it');
+    assert.ok(doc.activeElement === player, 'focus goes back to what had it');
+    assert.equal(feature._menu.handlers.has('keydown'), false, 'the keyboard model goes with the menu');
+});
+
+test('videoContextMenu hands focus back when a row is pressed, before the row acts', () => {
+    const { feature, doc, downloads } = contextMenuFixture();
+    const player = doc.createElement('div');
+    player.isConnected = true;
+    player.focus();
+
+    feature._showMenu(100, 120);
+    const row = collect(feature._menu, 'ytkit-context-menu-item')[1];
+    row.handlers.get('click')({ stopPropagation() {} });
+    assert.equal(downloads.length, 1, 'the row still acts');
+    assert.ok(doc.activeElement === player, 'focus does not stay on a hidden row');
+});
+
+test('videoContextMenu reopened over itself still remembers what had focus first', () => {
+    const { feature, doc } = contextMenuFixture();
+    const player = doc.createElement('div');
+    player.isConnected = true;
+    player.focus();
+
+    feature._showMenu(100, 120);
+    const first = feature._menu;
+    feature._showMenu(200, 220);
+    assert.equal(first.handlers.has('keydown'), false, 'the old menu lets go of its keys');
+    assert.equal(doc.activeElement?.dataset?.action, 'download-video', 'the new menu takes focus');
+    menuKey(feature._menu, 'Escape');
+    assert.ok(doc.activeElement === player, 'the row of the old menu is not what focus goes back to');
+});
+
+test('videoContextMenu turned off while open gives focus back', () => {
+    const { feature, doc } = contextMenuFixture();
+    const player = doc.createElement('div');
+    player.isConnected = true;
+    player.focus();
+
+    feature._showMenu(100, 120);
+    const menu = feature._menu;
+    feature.destroy();
+    assert.equal(menu.handlers.has('keydown'), false);
+    assert.ok(doc.activeElement === player);
+});
+
 test('videoContextMenu rebuilds on each open and clamps itself inside the viewport', () => {
     const { feature, doc } = contextMenuFixture();
 
@@ -1042,7 +1128,7 @@ test('commentSearch leaves a thread another feature hid alone', () => {
 // citation that the sanitiser drops must not reach the DOM either.
 const aiSummaryArtifacts = require('../../extension/core/ai-summary-artifacts.js');
 
-function aiSummaryFixture(store = {}) {
+function aiSummaryFixture(store = {}, extraGlobals = {}) {
     const doc = renderDocument(() => []);
     const toasts = [];
     const saved = [];
@@ -1061,7 +1147,8 @@ function aiSummaryFixture(store = {}) {
             set: (_key, value) => saved.push(value)
         },
         storageReadJSON: (_key, fallback) => store || fallback,
-        storageWriteJSON: (_key, value) => saved.push(value)
+        storageWriteJSON: (_key, value) => saved.push(value),
+        ...extraGlobals
     });
     // The feature reads the artifact service off the shared core namespace.
     feature._readArtifacts = () => store;
@@ -1091,6 +1178,52 @@ function artifactInput(overrides = {}) {
         ...overrides
     };
 }
+
+// A run that gets as far as the provider call, with the worker's answer in hand.
+function aiSummaryRunFixture(answer) {
+    const fixture = aiSummaryFixture({}, {
+        sendRuntimeMessage: async () => answer,
+        failureText: (_context, error, _key, label) => `${label}: ${error?.code || 'no code'}`
+    });
+    fixture.feature._requestByoHostAccess = async () => true;
+    fixture.feature._getProviderEndpoint = () => ({ provider: 'openai', endpoint: 'https://api.openai.com/v1/chat/completions' });
+    fixture.feature._fetchTranscript = async () => ({
+        title: 'A talk about caching',
+        language: 'en',
+        prepared: aiSummaryArtifacts.prepareCues([{ text: 'first cue', start: 1, end: 2 }])
+    });
+    fixture.status = () => {
+        const line = collect(fixture.doc.body.children[0], 'ytkit-aisum-status')[0];
+        return { text: line?.textContent, error: line?.className.includes('ytkit-aisum-status--error') };
+    };
+    return fixture;
+}
+
+test('aiVideoSummary carries the worker\'s reason for a refusal through to the words on screen', async () => {
+    const { feature, status } = aiSummaryRunFixture({
+        ok: false,
+        error: { code: 'CREDENTIAL_MISSING', message: 'No openai credential is configured in the toolbar popup.' }
+    });
+    await feature._run();
+    assert.deepEqual(status(), { text: 'Summary failed: CREDENTIAL_MISSING', error: true });
+});
+
+test('aiVideoSummary still reports a refusal that came with no reason', async () => {
+    const { feature, status } = aiSummaryRunFixture(undefined);
+    await feature._run();
+    assert.deepEqual(status(), { text: 'Summary failed: no code', error: true });
+});
+
+test('aiVideoSummary says the same as Transcript Q&A when the profile rules the provider out', async () => {
+    const { feature, status } = aiSummaryRunFixture({ ok: true, data: {} });
+    feature._requestByoHostAccess = async () => {
+        const error = new Error('The configured provider is unavailable in the effective privacy profile.');
+        error.code = 'PROVIDER_PROFILE_BLOCKED';
+        throw error;
+    };
+    await feature._run();
+    assert.deepEqual(status(), { text: 'The configured provider lane is unavailable in this build or profile.', error: true });
+});
 
 test('aiVideoSummary builds one dialog and replaces its content rather than appending', () => {
     const { feature, doc } = aiSummaryFixture();
@@ -2725,8 +2858,13 @@ function contextMenuActionsFixture() {
     const copied = [];
     const blocked = [];
     const video = { currentTime: 125 };
+    const opened = [];
+    const clickable = (name) => ({ click: () => opened.push(name) });
     const doc = renderDocument((selector) => {
         if (selector.includes('video.html5-main-video')) return [video];
+        // Both transcript panels sit hidden in the page, with their close buttons.
+        if (selector === 'button[aria-label*="transcript" i]') return [clickable('a hidden panel\'s close button')];
+        if (selector === 'ytd-video-description-transcript-section-renderer button') return [clickable('Show transcript')];
         return [];
     });
     doc.elementRect = { width: 200, height: 160 };
@@ -2739,13 +2877,21 @@ function contextMenuActionsFixture() {
         getFeatureById: (id) => (id === 'hideVideosFromHome' ? {
             _extractChannelInfo: () => ({ id: 'UCchannel' }),
             _blockChannel: (info) => blocked.push(info.id)
-        } : null)
+        } : null),
+        YTKitCore: { TRANSCRIPT_OPEN_BUTTON: 'ytd-video-description-transcript-section-renderer button' }
     });
-    return { feature, doc, copied, blocked, video };
+    return { feature, doc, copied, blocked, video, opened };
 }
 
 function contextEvent(target, x = 100, y = 120) {
-    return { target, clientX: x, clientY: y, preventDefault() {} };
+    return {
+        target,
+        clientX: x,
+        clientY: y,
+        stopped: 0,
+        preventDefault() {},
+        stopPropagation() { this.stopped += 1; }
+    };
 }
 
 function playerTarget() {
@@ -2779,6 +2925,43 @@ test('astraContextMenu offers the player actions on the player and nothing elsew
     assert.deepEqual(Array.from(menu.children, (item) => item.textContent),
         ['Copy video URL', 'Copy timestamp link', 'Open transcript']);
     assert.ok(menu.children.every((item) => item.getAttribute('role') === 'menuitem'));
+});
+
+// YouTube opens its own menu from the same event further down the page, so
+// without this both showed, with YouTube's dark one underneath.
+test('astraContextMenu keeps YouTube\'s own menu from opening under it on the player', () => {
+    const { feature } = contextMenuActionsFixture();
+    const onPlayer = contextEvent(playerTarget());
+    feature._onContext(onPlayer);
+    assert.equal(onPlayer.stopped, 1);
+
+    feature._hideMenu();
+    const onCard = contextEvent(cardTarget());
+    feature._onContext(onCard);
+    assert.equal(onCard.stopped, 0, 'a card has no menu of YouTube\'s to hold back');
+});
+
+// A watch page's related cards are bare lockups now, outside every older
+// renderer, so a right-click there got no menu at all.
+test('astraContextMenu counts a bare lockup as a card', () => {
+    const { feature, doc } = contextMenuActionsFixture();
+    const lockup = fakeNode({ tag: 'yt-lockup-view-model' });
+    lockup.closest = (selector) => (selector.split(',').some((part) => part.trim() === 'yt-lockup-view-model') ? lockup : null);
+    feature._onContext(contextEvent(lockup));
+    const labels = Array.from(doc.body.children[0].children, (node) => node.textContent);
+    assert.deepEqual(labels, ['Hide this channel', 'Copy card URL']);
+});
+
+// The word "transcript" in a label also matches the close buttons of the two
+// panels YouTube keeps hidden in the page, and those come first. Measured live:
+// the row did nothing.
+test('astraContextMenu opens the transcript through YouTube\'s own Show transcript button', () => {
+    const { feature, doc, opened } = contextMenuActionsFixture();
+    feature._onContext(contextEvent(playerTarget()));
+    const row = doc.body.children[0].children[2];
+    assert.equal(row.textContent, 'Open transcript');
+    row.handlers.get('click')();
+    assert.deepEqual(opened, ['Show transcript']);
 });
 
 test('astraContextMenu copies a timestamp link at the position the video is at', () => {

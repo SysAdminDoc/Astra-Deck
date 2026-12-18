@@ -665,11 +665,9 @@ function updatePanelInsightState() {
         note.setAttribute('role', 'status');
         const copy = document.createElement('span');
         copy.className = 'ytkit-release-note-copy';
-        const heading = document.createElement('strong');
-        heading.textContent = t('whatsNewTitle', 'Updated');
         const detail = document.createElement('span');
         detail.textContent = domains.formatReleaseNoteDetail(state, t);
-        copy.append(heading, detail);
+        copy.append(detail);
         const markSeen = () => storageWrite(key, state.version);
         // A plain link: no extension message to route, nothing fetched
         // until the user clicks.

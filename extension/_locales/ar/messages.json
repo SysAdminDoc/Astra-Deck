@@ -1601,6 +1601,9 @@
   "failureCauseCancelled": {
     "message": "تم إلغاء الطلب."
   },
+  "failureCauseCredentialMissing": {
+    "message": "لم يتم تعيين مفتاح لهذه الخدمة. أضف مفتاحًا من نافذة Astra Deck المنبثقة في شريط الأدوات أو من قائمة مدير السكربتات، ثم حاول مرة أخرى."
+  },
   "failureCauseNetwork": {
     "message": "تعذّر الوصول إلى الخدمة. تحقّق من اتصالك ثم حاول مرة أخرى."
   },

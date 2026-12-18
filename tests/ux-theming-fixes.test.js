@@ -28,6 +28,7 @@ const downloadUiSource = read('extension', 'features', 'download-ui', 'index.js'
 const settingsPanelModuleSource = read('extension', 'features', 'settings-panel', 'index.js');
 const settingsVisualSystemSource = read('extension', 'core', 'settings-visual-system.js');
 const settingsOverlaySmokeSource = read('scripts', 'smoke-settings-overlay.js');
+const sponsorBlockSource = read('extension', 'features', 'sponsorblock', 'index.js');
 const defaultSettings = JSON.parse(read('extension', 'default-settings.json'));
 const schemaModule = require('../extension/core/settings-schema.js');
 const { readUserscriptBuild, userscriptBundles } = require('./helpers/source');
@@ -780,4 +781,235 @@ test('the install prompt and download progress card enter the top layer', () => 
         'the install/repair prompt must be raised');
     assert.match(downloadUi, /MediaDLManager\._raiseOverlay\(panel\)/,
         'the download progress card must be raised');
+});
+
+// White on white. The Settings buttons' only colors were written for a dark
+// page, and the light smoke never rendered them because they live in the page
+// chrome. On a watch page the rule to beat carries !important.
+test('the Settings and quick-control buttons have a light theme of their own', () => {
+    assert.match(ytkitSource,
+        /html:not\(\[dark\]\) \.ytkit-trigger-btn \{[^}]*border-color: #cbd5e1;[^}]*background: #f1f5f9;[^}]*color: #334155;/);
+    assert.match(ytkitSource,
+        /html:not\(\[dark\]\) \.ytkit-trigger-btn:hover,\s*html:not\(\[dark\]\) \.ytkit-trigger-btn\.active \{[^}]*background: #e2e8f0;[^}]*color: #0f172a;/);
+    assert.match(ytkitSource,
+        /html:not\(\[dark\]\) ytd-watch-flexy button\.ytkit-trigger-btn \{[^}]*background: #f1f5f9 !important;/);
+    assert.match(ytkitSource,
+        /html:not\(\[dark\]\) ytd-watch-flexy button\.ytkit-trigger-btn:hover \{[^}]*background: #e2e8f0 !important;/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-page-trigger\.active svg \{\s*color: #c2410c !important;/);
+    // v4.109.0 shipped an rgba wash set in the same sheet; the slate set came later and
+    // won, so the older one only made the cascade harder to read. One set stays.
+    for (const selector of [
+        /html:not\(\[dark\]\) \.ytkit-trigger-btn \{/g,
+        /html:not\(\[dark\]\) ytd-watch-flexy button\.ytkit-trigger-btn \{/g,
+        /html:not\(\[dark\]\) ytd-watch-flexy button\.ytkit-trigger-btn:hover \{/g,
+    ]) {
+        assert.equal((ytkitSource.match(selector) || []).length, 1, String(selector));
+    }
+});
+
+// The first panel open appended a second size for these buttons, later in the
+// document than the first, so the top bar moved once and stayed moved.
+test('the Settings button has one size, before and after the panel first opens', () => {
+    const sized = [...ytkitSource.matchAll(/(?:^|\n)\s*\.ytkit-trigger-btn \{[^}]*\}/g)].map((match) => match[0]);
+    assert.equal(sized.length, 1, 'one base rule');
+    assert.match(sized[0], /width: 32px;/);
+    assert.match(sized[0], /cursor: pointer;/, 'a native button shows the plain arrow without this');
+});
+
+test('the Player Download Menu shows its hover and dividers in the light theme', () => {
+    assert.match(settingsVisualSystemSource,
+        /html:not\(\[dark\]\) \.ytkit-context-menu button:is\(:hover, :focus-visible\) \{\s*background: var\(--ytkit-premium-hover\) !important;/);
+    assert.match(settingsVisualSystemSource,
+        /html:not\(\[dark\]\) \.ytkit-context-menu-divider \{\s*background: var\(--ytkit-premium-border\) !important;/);
+    assert.match(settingsVisualSystemSource,
+        /html:not\(\[dark\]\) \.ytkit-context-menu-header \{\s*border-bottom-color: var\(--ytkit-premium-border\) !important;/);
+    for (const [kind, color] of [['video', '#15803d'], ['audio', '#6d28d9'], ['options', '#1d4ed8'], ['setup', '#b45309']]) {
+        assert.ok(settingsVisualSystemSource.includes(
+            `html:not([dark]) .ytkit-context-menu-item.ytkit-item-${kind} svg { color: ${color}; }`), kind);
+    }
+});
+
+// A shared class lets one feature's button rule reach the other's rows. Astra's
+// menu sets .ytkit-context-menu button, so the player rows need the longer form.
+test('the player menu rows beat the Astra menu\'s button rule', () => {
+    assert.match(ytkitSource, /\.ytkit-context-menu \.ytkit-context-menu-item\{display:flex;[^}]*width:100%;[^}]*border:0;[^}]*background:transparent;/);
+    assert.match(ytkitSource, /\.ytkit-context-menu \.ytkit-context-menu-item:is\(:hover,:focus-visible\)\{background:#2d2d44;\}/);
+});
+
+test('the release note link stays readable when hovered, and its text reads as text', () => {
+    assert.match(settingsVisualSystemSource,
+        /#ytkit-settings-panel \.ytkit-release-note-open:hover \{\s*color: var\(--ytkit-v3-text\) !important;/);
+    assert.match(settingsVisualSystemSource,
+        /#ytkit-settings-panel \.ytkit-release-note-copy span \{\s*color: var\(--ytkit-v3-text\) !important;/);
+});
+
+test('AI Summary citations and the library divider have light colors of their own', () => {
+    // #89b4fa on white read 2.11:1 live, on text this small, and the divider stayed near black.
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-aisum-citation\{color:#1d4ed8;border-color:#94a3b8\}/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-aisum-library\{border-top-color:#cbd5e1\}/);
+});
+
+test('AI Summary buttons and citations answer the pointer in both themes', () => {
+    assert.match(ytkitSource, /\.ytkit-aisum-actions button:hover,\.ytkit-aisum-library-row button:hover\{background:#45475a\}/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-aisum-actions button:hover,html:not\(\[dark\]\) \.ytkit-aisum-library-row button:hover\{background:#e2e8f0\}/);
+    assert.match(ytkitSource, /\.ytkit-aisum-citation:hover\{background:rgba\(137,180,250,\.14\)\}/);
+});
+
+// The rule used to say font: inherit !important on every control in about 35
+// surfaces, which beat each feature's own size and weight and left the control at
+// whatever the host inherited. Most hosts inherit YouTube's 10px root, so the mini
+// player's 18px play button and the blocked screen's 14px action both read 10px at
+// weight 400.
+test('the surface rule picks a control\'s typeface and leaves its size and weight to the feature', () => {
+    assert.doesNotMatch(settingsVisualSystemSource,
+        /:is\(button, input, select, textarea\) \{[^}]*\bfont: inherit !important;/);
+    // The two surface lists close with `)` before the control selector. The settings
+    // panel has a third rule of its own (Arial beside Inter), and it too sets only the
+    // typeface, so the panel's control sizes stay with the panel's own rules.
+    const held = settingsVisualSystemSource.match(
+        /\) :is\(button, input, select, textarea\) \{[^}]*\bfont-family: inherit !important;/g) || [];
+    assert.equal(held.length, 2);
+    assert.match(settingsVisualSystemSource,
+        /#ytkit-settings-panel :is\(button, input, select, textarea\) \{\s*font-family: inherit !important;\s*\}/);
+    // Zero specificity, so that any rule a feature writes for its control wins, and a
+    // control with no rule of its own follows its surface rather than the browser's 13.33px.
+    const defaults = settingsVisualSystemSource.match(
+        /:where\([^{}]*\) :where\(button, input, select, textarea\) \{\s*font-size: inherit;\s*font-weight: inherit;\s*line-height: inherit;\s*\}/g) || [];
+    assert.equal(defaults.length, 2);
+});
+
+// With the shared rule out of the way a designed 9px or 10px shows as written, so
+// these have sizes meant to be read. The surface system also draws Speed Presets as
+// a box, and its old strip padding left the text against the border.
+test('Speed Presets sits inside its box, and small controls stay readable', () => {
+    assert.match(ytkitSource, /\.ytkit-speed-presets \{[^}]*padding: 10px 12px 12px;/);
+    assert.match(ytkitSource, /\.ytkit-speed-btn \{[^}]*font-size: 12px;/);
+    assert.match(ytkitSource, /\.ytkit-ql-input \{[^}]*font-size: 12px;/);
+    assert.match(ytkitSource, /\.ytkit-ql-add-btn \{[^}]*font-size: 12px;/);
+});
+
+// The accent is fine on a dark ground and 2.5 to 2.8:1 on its own pale wash. These five
+// rules are !important, so they also beat the light lanes written for the same controls.
+test('accent-colored text has its own light value, and borders keep the accent', () => {
+    assert.match(settingsVisualSystemSource, /--ytkit-premium-accent-fill: #cf352f;\s*--ytkit-premium-accent-text: #ff5d4a;/);
+    assert.match(settingsVisualSystemSource, /--ytkit-premium-accent-text: #a12a25;/);
+    assert.doesNotMatch(settingsVisualSystemSource, /(?<![\w-])color: var\(--ytkit-premium-accent\) !important;/);
+    const asText = settingsVisualSystemSource.match(/(?<![\w-])color: var\(--ytkit-premium-accent-text\) !important;/g) || [];
+    assert.equal(asText.length, 5);
+});
+
+// The rule these used to rely on is scoped to the settings panel, and both of them render
+// outside it. The probe reads the resting rows, so these pin the states it doesn't render.
+test('Speed Presets and the playlist buttons have a light theme outside the settings panel', () => {
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) :is\(\.ytkit-speed-btn, \.ytkit-playlist-action\) \{[^}]*color: var\(--ytkit-premium-text\) !important;/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) :is\(\.ytkit-speed-btn, \.ytkit-playlist-action\):hover \{[^}]*background: var\(--ytkit-premium-hover\) !important;/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-speed-btn-active \{[^}]*color: var\(--ytkit-premium-accent-fill\) !important;/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-playlist-action:is\(\[data-state="active"\], \[data-state="success"\]\) \{[^}]*color: #166534 !important;/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-playlist-action\[data-state="busy"\] \{[^}]*color: var\(--ytkit-premium-accent-fill\) !important;/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-playlist-action\[data-state="error"\] \{[^}]*color: var\(--ytkit-premium-danger\) !important;/);
+});
+
+test('the install prompt\'s buttons answer the pointer in the light theme', () => {
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-install-prompt__btn:hover \{[^}]*background: var\(--ytkit-premium-hover\) !important;/);
+});
+
+test('Copy title has a light theme in every state it can be in', () => {
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-copy-title-btn \{[^}]*color: #46525f;/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-copy-title-btn:hover \{[^}]*color: #0f172a;/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-copy-title-btn:focus-visible \{[^}]*box-shadow: 0 0 0 2px #ffffff,/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-copy-title-btn\[data-state="copied"\] \{[^}]*color: #166534;/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-copy-title-btn\[data-state="copying"\] \{[^}]*color: #0f172a;/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-copy-title-btn\[data-state="error"\] \{[^}]*color: #b3261e;/);
+});
+
+test('the comment replies toggle has a light icon well', () => {
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-comment-replies-toggle-icon \{[^}]*background: rgba\(15, 23, 42, 0\.06\);/);
+});
+
+test('the empty settings search and the page buttons beside it have light rules of their own', () => {
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-search-state\.is-empty \{[^}]*background: linear-gradient/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-load-more-btn:hover,\s*html:not\(\[dark\]\) \.ytkit-reverse-btn:hover \{[^}]*color: #0f172a !important;/);
+});
+
+// Over a thumbnail, so a thin wash lets a bright picture through under the white icon.
+test('buttons over a thumbnail keep an opaque ground under the pointer', () => {
+    assert.match(ytkitSource, /\.ytkit-video-hide-btn:hover,\s*\.ytkit-not-interested-btn:hover \{\s*background: color-mix\(in srgb, rgb\(239,68,68\) 22%, rgb\(8,11,16\)\) !important;/);
+    assert.match(ytkitSource, /\.ytkit-wl-btn:hover \{\s*background: color-mix\(in srgb, rgb\(var\(--ytkit-accent-rgb\)\) 22%, rgb\(8,11,16\)\) !important;/);
+    assert.match(ytkitSource, /\.ytkit-pc-x:hover \{\s*background: color-mix\(in srgb, rgb\(239,68,68\) 22%, rgb\(8,11,16\)\);/);
+    assert.match(ytkitSource, /\.ytkit-queue-btn:hover \{[^}]*background: color-mix\(in srgb, rgb\(var\(--ytkit-accent-rgb,167,139,250\)\) 62%, #000\);/);
+    assert.match(ytkitSource, /\.ytkit-queue-btn\[aria-pressed="true"\] \{ background: rgba\(21,128,61,\.96\);/);
+});
+
+test('the sleep timer names its parts, and the light theme reaches past their inline colors', () => {
+    for (const part of ['title', 'hint', 'label', 'input', 'error', 'preset', 'cancel', 'start']) {
+        assert.ok(ytkitSource.includes(`.className = 'ytkit-sleep-popover__${part}';`), part);
+    }
+    assert.match(settingsVisualSystemSource, /\.ytkit-sleep-popover__title, \.ytkit-sleep-popover__input, \.ytkit-sleep-popover__preset\s*\) \{ color: var\(--ytkit-premium-text\) !important; \}/);
+    assert.match(settingsVisualSystemSource, /\.ytkit-sleep-popover__hint, \.ytkit-sleep-popover__label, \.ytkit-sleep-popover__cancel\s*\) \{ color: var\(--ytkit-premium-muted\) !important; \}/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-sleep-popover__error \{ color: var\(--ytkit-premium-danger\) !important; \}/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-sleep-popover__start \{\s*background: #f0fdf4 !important;[^}]*color: #166534 !important;/);
+    assert.match(settingsVisualSystemSource, /\.ytkit-sleep-popover__cancel, \.ytkit-sleep-popover__start\s*\):focus \{ box-shadow: var\(--ytkit-premium-focus\) !important; \}/);
+});
+
+test('every transcript batch state has a light color', () => {
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-transcript-batch-status\[data-state="success"\] \{ color: #166534 !important; \}/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-transcript-batch-status\[data-state="failed"\] \{ color: #b3261e !important; \}/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-transcript-batch-status\[data-state="running"\] \{ color: #1d4ed8 !important; \}/);
+});
+
+test('transcript search keeps its error, its results and its danger button readable on white', () => {
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-transcript-search-panel \.state\[data-tone="error"\] \{\s*color: var\(--ytkit-premium-danger\) !important;/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-transcript-search-panel li a \{ color: #5b21b6 !important; \}/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-transcript-search-panel \.state button \{ color: #5b21b6 !important; \}/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-transcript-search-panel li \{\s*border-bottom-color: var\(--ytkit-premium-border\) !important;/);
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) \.ytkit-transcript-search-panel__footer button\[data-danger="1"\] \{\s*background: #fef2f2 !important;[^}]*color: var\(--ytkit-premium-danger\) !important;/);
+});
+
+test('the anti-adblock button darkens under the pointer, since a brightness filter lifts it below the contrast floor', () => {
+    assert.match(sponsorBlockSource, /\.ytkit-anti-adblock-action:hover:not\(:disabled\) \{\s*background: #b92c27 !important;/);
+    assert.doesNotMatch(sponsorBlockSource, /filter: brightness/);
+    assert.doesNotMatch(sponsorBlockSource, /filter 140ms/);
+});
+
+test('the reaction spammer main button keeps a gradient under the pointer, running or not', () => {
+    assert.match(ytkitSource, /\.ytkit-rs-button-primary:hover \{[^}]*background: linear-gradient\(135deg, #fcd34d, #fbbf24\);/);
+    assert.match(ytkitSource, /\.ytkit-rs-button-primary\.ytkit-rs-running \{[^}]*background: linear-gradient\(135deg, #e11d48, #b91c1c\);/);
+    assert.match(ytkitSource, /\.ytkit-rs-button-primary\.ytkit-rs-running:hover \{[^}]*background: linear-gradient\(135deg, #be123c, #991b1b\);/);
+});
+
+test('YouTube\'s retired tokens get light values on the surfaces that read them, and never at the root', () => {
+    const rule = settingsVisualSystemSource.match(/html:not\(\[dark\]\) :is\(\s*\.ytkit-video-notes-container[^{]*\{([^}]*)\}/);
+    assert.ok(rule, 'the rule that defines them');
+    for (const [token, value] of [
+        ['text-primary', 'var(--ytkit-premium-text)'],
+        ['text-secondary', 'var(--ytkit-premium-muted)'],
+        ['10-percent-layer', 'var(--ytkit-premium-border)'],
+        ['badge-chip-background', 'var(--ytkit-premium-raised)'],
+        ['raised-background', 'var(--ytkit-premium-panel)'],
+        ['base-background', 'var(--ytkit-premium-panel)'],
+        ['menu-background', 'var(--ytkit-premium-panel)'],
+        ['call-to-action', '#065fd4']
+    ]) {
+        assert.ok(rule[1].includes(`--yt-spec-${token}: ${value};`), token);
+    }
+    assert.doesNotMatch(settingsVisualSystemSource, /html:not\(\[dark\]\) \{[^}]*--yt-spec-/);
+});
+
+test('the playlist search count and field have a light theme of their own', () => {
+    assert.ok(ytkitSource.includes("count.style.cssText = 'font-size:10px;white-space:nowrap;';"), 'an inline color would beat the stylesheet');
+    assert.ok(ytkitSource.includes("input.className = 'ytkit-playlist-search-input';"));
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-playlist-search-count \{\s*color: #566170 !important;/);
+    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-playlist-search-input \{\s*border-color: rgba\(15,23,42,0\.18\) !important;\s*background: rgba\(15,23,42,0\.04\) !important;/);
+});
+
+test('the Downloads setup button is white on its fill and hands the color back under the pointer', () => {
+    assert.match(settingsVisualSystemSource, /html:not\(\[dark\]\) #ytkit-settings-panel :is\(\s*\.ytkit-mediadl-banner__btn--accent, \.ytkit-mediadl-banner__btn\.is-success\s*\):not\(:hover\) \{ color: #fff !important; \}/);
+});
+
+test('small secondary text stays readable on its dark ground', () => {
+    assert.match(ytkitSource, /\.ytkit-comment-nav-label \{[^}]*color: rgba\(255, 255, 255, 0\.62\);/);
+    // Quick Controls' headings and page name: 7.6:1 on the panel's #202226.
+    assert.match(ytkitSource, /\.ytkit-pm \{[^}]*--ytkit-pm-muted: #b0b3bc;/);
+    assert.match(ytkitSource, /\.ytkit-bookmark-note-label \{\s*color: rgba\(255,255,255,0\.56\);/);
+    assert.match(ytkitSource, /--ytkit-comment-search-subtle: rgba\(51, 65, 85, 0\.86\);/);
 });

@@ -1601,6 +1601,9 @@
   "failureCauseCancelled": {
     "message": "リクエストはキャンセルされました。"
   },
+  "failureCauseCredentialMissing": {
+    "message": "このサービスのキーが設定されていません。ツールバーの Astra Deck ポップアップまたはユーザースクリプト マネージャーのメニューで追加してから、もう一度お試しください。"
+  },
   "failureCauseNetwork": {
     "message": "サービスに接続できませんでした。接続を確認してからもう一度お試しください。"
   },

@@ -462,7 +462,7 @@
         }
 
         #ytkit-settings-panel .ytkit-release-note-copy span {
-            color: var(--ytkit-v3-muted) !important;
+            color: var(--ytkit-v3-text) !important;
         }
 
         #ytkit-settings-panel .ytkit-release-note-open,
@@ -489,6 +489,10 @@
         #ytkit-settings-panel .ytkit-release-note-open:hover,
         #ytkit-settings-panel .ytkit-release-note-dismiss:hover {
             background: var(--ytkit-v3-surface-raised) !important;
+        }
+
+        #ytkit-settings-panel .ytkit-release-note-open:hover {
+            color: var(--ytkit-v3-text) !important;
         }
 
         #ytkit-settings-panel .ytkit-body {
@@ -3358,6 +3362,7 @@
             --ytkit-premium-accent: #ff5d4a;
             --ytkit-premium-accent-rgb: 255,93,74;
             --ytkit-premium-accent-fill: #cf352f;
+            --ytkit-premium-accent-text: #ff5d4a;
             --ytkit-premium-success: #45d978;
             --ytkit-premium-warning: #f6b863;
             --ytkit-premium-danger: #ff7a86;
@@ -3390,6 +3395,8 @@
                panel. These clear AA on #ffffff at 6.39:1 and 6.54:1. */
             --ytkit-premium-warning: #8a5200;
             --ytkit-premium-danger: #b3261e;
+            /* The accent itself reads 2.5 to 2.8:1 as text on its own pale wash. */
+            --ytkit-premium-accent-text: #a12a25;
             --ytkit-premium-scrollbar: rgba(30,53,78,0.30);
             --ytkit-premium-focus: 0 0 0 2px #ffffff, 0 0 0 4px rgba(207,53,47,0.55);
             --ytkit-premium-shadow: 0 18px 48px rgba(20,35,54,0.18);
@@ -3529,7 +3536,27 @@
         ) :is(button, input, select, textarea) {
             border-radius: 6px !important;
             box-shadow: none !important;
-            font: inherit !important;
+            font-family: inherit !important;
+        }
+
+        /* The surface picks the typeface. Size and weight stay with the feature, and a
+           control with neither follows its surface rather than the browser's 13.33px.
+           No specificity, so that any rule a feature writes for its control wins. */
+        :where(
+            .ytkit-dl-progress,
+            .ytkit-subs-load-banner,
+            .ytkit-sub-toolbar,
+            .ytkit-search-container,
+            #ytkit-mediadl-install-prompt,
+            #ytkit-reaction-spammer-panel,
+            .ytkit-mediadl-banner,
+            .ytkit-playlist-enhance,
+            .ytkit-speed-presets,
+            .ytkit-mini-player-bar
+        ) :where(button, input, select, textarea) {
+            font-size: inherit;
+            font-weight: inherit;
+            line-height: inherit;
         }
 
         /* A forced-colors palette paints no box-shadow, so this ring doesn't exist
@@ -3583,7 +3610,39 @@
             border-radius: 6px !important;
             border-color: var(--ytkit-premium-border) !important;
             box-shadow: none !important;
-            font: inherit !important;
+            font-family: inherit !important;
+        }
+
+        :where(
+            .ytkit-ai-qa-modal__body,
+            .ytkit-local-ai-modal__body,
+            .ytkit-aisum-panel,
+            .ytkit-transcript-search-panel,
+            .ytkit-transcript-batch-panel,
+            .ytkit-dl-popup,
+            .ytkit-dl-history-panel,
+            .ytkit-stream-links-panel,
+            .ytkit-vvf-panel,
+            .ytkit-wha-card,
+            .ytkit-sub-group-dialog__card,
+            .ytkit-sub-members-panel,
+            .ytkit-sub-digest-panel,
+            .ytkit-search-watch-panel,
+            .ytkit-video-notes-container,
+            .ytkit-bookmarks-container,
+            .ytkit-queue-panel,
+            .ytkit-wlwb-panel,
+            .ytkit-rc-panel,
+            .ytkit-speed-popup,
+            .ytkit-sleep-popover,
+            .ytkit-ql-drop,
+            .ytkit-context-menu,
+            .ytkit-wellbeing-card,
+            .ytkit-blocked-watch-dialog
+        ) :where(button, input, select, textarea) {
+            font-size: inherit;
+            font-weight: inherit;
+            line-height: inherit;
         }
 
         /* A forced-colors palette paints no box-shadow, so this ring doesn't exist
@@ -3658,6 +3717,8 @@
             .ytkit-install-prompt__btn, #ytkit-mediadl-install-prompt,
             .ytkit-ql-item, .ytkit-ql-empty-title, .ytkit-ql-input, .ytkit-ql-add-btn,
             .ytkit-ql-bottom-btn, .ytkit-context-menu-item, .ytkit-bookmarks-empty-title,
+            .ytkit-bookmark-jump-label, .ytkit-stream-links-panel h4, .ytkit-vvf-title,
+            .ytkit-vvf-reset, .ytkit-local-ai-modal__close,
             .ytkit-subs-load-banner__btn, .ytkit-subs-load-banner__stat-value,
             .ytkit-subs-load-banner__btn--quiet, .ytkit-subs-load-banner__btn--primary,
             .ytkit-mediadl-banner__title, .ytkit-mediadl-banner__btn,
@@ -3673,16 +3734,19 @@
             .ytkit-wellbeing-eyebrow, .ytkit-wha-close, .ytkit-install-prompt__close,
             .ytkit-install-prompt__note, .ytkit-ql-empty-copy,
             .ytkit-mediadl-banner__status, .ytkit-subs-load-banner__stat-label,
-            .ytkit-dl-history-panel__count, .ytkit-speed-presets__status
+            .ytkit-dl-history-panel__count, .ytkit-speed-presets__status,
+            .ytkit-vvf-row label, .ytkit-wha-stat-l
         ) { color: var(--ytkit-premium-muted) !important; }
         html:not([dark]) :is(
             .ytkit-bookmarks-status, .ytkit-bookmark-note-label, .ytkit-bookmark-delete,
+            .ytkit-bookmarks-empty-copy, .ytkit-bookmark-jump-meta,
             .ytkit-dl-progress__status-copy, .ytkit-playlist-enhance__status,
             .ytkit-speed-popup__sub, .ytkit-subs-load-banner__eyebrow,
             .ytkit-transcript-batch-meta, .ytkit-wha-lbl, .ytkit-wellbeing-hint,
             .ytkit-install-prompt__desc, .ytkit-install-prompt__steps,
+            .ytkit-install-prompt__btn-meta,
             .ytkit-ql-form-note, .ytkit-search-hint, .ytkit-context-menu-header,
-            .ytkit-dl-history-panel__empty
+            .ytkit-dl-history-panel__empty, .ytkit-rc-meta
         ) { color: var(--ytkit-premium-subtle) !important; }
         html:not([dark]) :is(
             .ytkit-rc-head, .ytkit-stream-links-panel__warn
@@ -3710,7 +3774,7 @@
             .ytkit-ql-input, .ytkit-ql-add-btn, .ytkit-ql-bottom-btn,
             .ytkit-subs-load-banner__btn, .ytkit-subs-load-banner__btn--quiet,
             .ytkit-mediadl-banner__btn, .ytkit-dl-history-panel__action,
-            .ytkit-dl-history-panel__close
+            .ytkit-dl-history-panel__close, .ytkit-vvf-reset, .ytkit-local-ai-modal__close
         ) {
             /* !important, unlike the block this grew out of. Feature
                sheets load after this one, so a plain declaration here
@@ -3722,6 +3786,12 @@
             border-color: var(--ytkit-premium-border) !important;
         }
 
+        /* The ground above is !important, so the button's own hover rule never showed. */
+        html:not([dark]) .ytkit-install-prompt__btn:hover {
+            background: var(--ytkit-premium-hover) !important;
+            border-color: var(--ytkit-premium-border-strong) !important;
+        }
+
         /* Branded pill: takes the accent fill the panel palette relights. */
         html:not([dark]) .ytkit-install-prompt__eyebrow { color: var(--ytkit-premium-accent-fill) !important; }
         /* The quick-link menu's "editing" affordance is #86c6ff, which reads
@@ -3730,6 +3800,21 @@
             .ytkit-ql-editing .ytkit-ql-bottom-btn[aria-pressed="true"],
             .ytkit-ql-bottom-btn[aria-pressed="true"]
         ) { color: var(--ytkit-premium-accent-fill) !important; }
+        /* The menu's hover and dividers were written for its dark ground: the
+           hover stayed dark under text the light lane had already turned dark. */
+        html:not([dark]) .ytkit-context-menu button:is(:hover, :focus-visible) {
+            background: var(--ytkit-premium-hover) !important;
+        }
+        html:not([dark]) .ytkit-context-menu-divider {
+            background: var(--ytkit-premium-border) !important;
+        }
+        html:not([dark]) .ytkit-context-menu-header {
+            border-bottom-color: var(--ytkit-premium-border) !important;
+        }
+        html:not([dark]) .ytkit-context-menu-item.ytkit-item-video svg { color: #15803d; }
+        html:not([dark]) .ytkit-context-menu-item.ytkit-item-audio svg { color: #6d28d9; }
+        html:not([dark]) .ytkit-context-menu-item.ytkit-item-options svg { color: #1d4ed8; }
+        html:not([dark]) .ytkit-context-menu-item.ytkit-item-setup svg { color: #b45309; }
         html:not([dark]) .ytkit-speed-popup__item:hover {
             background: var(--ytkit-premium-hover) !important;
             color: var(--ytkit-premium-text) !important;
@@ -3743,6 +3828,127 @@
         html:not([dark]) :is(
             .ytkit-transcript-search-panel__footer button, .ytkit-stream-links-panel button
         ):focus-visible { box-shadow: var(--ytkit-premium-focus) !important; }
+        /* White on white. The Speed Presets rule that used to cover these is scoped to
+           the settings panel, and the card moved out of it. */
+        html:not([dark]) :is(.ytkit-speed-btn, .ytkit-playlist-action) {
+            background: var(--ytkit-premium-raised) !important;
+            border-color: var(--ytkit-premium-border) !important;
+            color: var(--ytkit-premium-text) !important;
+        }
+        html:not([dark]) :is(.ytkit-speed-btn, .ytkit-playlist-action):hover {
+            background: var(--ytkit-premium-hover) !important;
+            border-color: var(--ytkit-premium-border-strong) !important;
+        }
+        html:not([dark]) .ytkit-speed-btn-active {
+            background: var(--ytkit-premium-raised) !important;
+            border-color: var(--ytkit-premium-accent) !important;
+            color: var(--ytkit-premium-accent-fill) !important;
+        }
+        html:not([dark]) .ytkit-playlist-action:is([data-state="active"], [data-state="success"]) {
+            background: #f0fdf4 !important;
+            border-color: rgba(22,101,52,0.34) !important;
+            color: #166534 !important;
+        }
+        html:not([dark]) .ytkit-playlist-action[data-state="busy"] {
+            border-color: var(--ytkit-premium-accent) !important;
+            color: var(--ytkit-premium-accent-fill) !important;
+        }
+        html:not([dark]) .ytkit-playlist-action[data-state="error"] {
+            background: #fef2f2 !important;
+            border-color: rgba(179,38,30,0.34) !important;
+            color: var(--ytkit-premium-danger) !important;
+        }
+        /* The grounds above are !important, so these buttons' own hover rules never showed. */
+        html:not([dark]) :is(.ytkit-vvf-reset, .ytkit-local-ai-modal__close):hover {
+            background: var(--ytkit-premium-hover) !important;
+            border-color: var(--ytkit-premium-border-strong) !important;
+        }
+        html:not([dark]) .ytkit-stream-links-btn:hover {
+            background: var(--ytkit-premium-hover) !important;
+        }
+        /* The text list above names the install prompt by id, which gives every class in
+           that list an id's weight. This one sits on the accent fill and stays white. */
+        html:not([dark]) #ytkit-settings-panel :is(
+            .ytkit-mediadl-banner__btn--accent, .ytkit-mediadl-banner__btn.is-success
+        ):not(:hover) { color: #fff !important; }
+        /* The sleep timer's colors are inline, written for a dark card, and this card goes
+           white with the other surfaces. Only !important reaches them. */
+        html:not([dark]) :is(
+            .ytkit-sleep-popover__title, .ytkit-sleep-popover__input, .ytkit-sleep-popover__preset
+        ) { color: var(--ytkit-premium-text) !important; }
+        html:not([dark]) :is(
+            .ytkit-sleep-popover__hint, .ytkit-sleep-popover__label, .ytkit-sleep-popover__cancel
+        ) { color: var(--ytkit-premium-muted) !important; }
+        html:not([dark]) .ytkit-sleep-popover__error { color: var(--ytkit-premium-danger) !important; }
+        html:not([dark]) :is(.ytkit-sleep-popover__input, .ytkit-sleep-popover__preset) {
+            background: var(--ytkit-premium-raised) !important;
+            border-color: var(--ytkit-premium-border) !important;
+        }
+        html:not([dark]) .ytkit-sleep-popover__cancel {
+            border-color: var(--ytkit-premium-border) !important;
+        }
+        html:not([dark]) :is(.ytkit-sleep-popover__preset, .ytkit-sleep-popover__cancel):hover {
+            background: var(--ytkit-premium-hover) !important;
+        }
+        html:not([dark]) .ytkit-sleep-popover__start {
+            background: #f0fdf4 !important;
+            border-color: rgba(22,101,52,0.34) !important;
+            color: #166534 !important;
+        }
+        html:not([dark]) .ytkit-sleep-popover__start:hover {
+            background: #dcfce7 !important;
+        }
+        html:not([dark]) :is(
+            .ytkit-sleep-popover__input, .ytkit-sleep-popover__preset,
+            .ytkit-sleep-popover__cancel, .ytkit-sleep-popover__start
+        ):focus { box-shadow: var(--ytkit-premium-focus) !important; }
+        /* Transcript search goes white with the other surfaces, and its field, rows and
+           buttons kept the colors they had on the dark card. */
+        html:not([dark]) .ytkit-transcript-search-panel input {
+            background: var(--ytkit-premium-raised) !important;
+            border-color: var(--ytkit-premium-border) !important;
+            color: var(--ytkit-premium-text) !important;
+        }
+        html:not([dark]) .ytkit-transcript-search-panel li {
+            border-bottom-color: var(--ytkit-premium-border) !important;
+        }
+        html:not([dark]) .ytkit-transcript-search-panel li a { color: #5b21b6 !important; }
+        html:not([dark]) .ytkit-transcript-search-panel .state { color: var(--ytkit-premium-muted) !important; }
+        html:not([dark]) .ytkit-transcript-search-panel .state[data-tone="error"] {
+            color: var(--ytkit-premium-danger) !important;
+        }
+        html:not([dark]) .ytkit-transcript-search-panel .state button { color: #5b21b6 !important; }
+        html:not([dark]) .ytkit-transcript-search-panel__footer button {
+            color: var(--ytkit-premium-text) !important;
+        }
+        html:not([dark]) .ytkit-transcript-search-panel__footer button:hover {
+            background: var(--ytkit-premium-hover) !important;
+        }
+        html:not([dark]) .ytkit-transcript-search-panel__footer button[data-danger="1"] {
+            background: #fef2f2 !important;
+            border-color: rgba(179,38,30,0.34) !important;
+            color: var(--ytkit-premium-danger) !important;
+        }
+        /* YouTube no longer defines --yt-spec-*, so a feature's var(--yt-spec-text-primary, #fff)
+           lands on its dark theme fallback. Named here rather than at the root because the
+           player and other dark cards on a light page rely on those fallbacks. */
+        html:not([dark]) :is(
+            .ytkit-video-notes-container, .ytkit-dl-history-panel, .ytkit-dl-history-btn,
+            .ytkit-stream-links-btn, .ytkit-search-watch-panel, .ytkit-video-insights,
+            .ytkit-sub-group-dialog__card, .ytkit-sub-members-panel, .ytkit-sub-view-toolbar,
+            .ytkit-wlwb-panel, .ytkit-wtab, .ytkit-exact-upload-date, .ytkit-download-health__pill
+        ) {
+            --yt-spec-text-primary: var(--ytkit-premium-text);
+            --yt-spec-text-secondary: var(--ytkit-premium-muted);
+            --yt-spec-10-percent-layer: var(--ytkit-premium-border);
+            --yt-spec-badge-chip-background: var(--ytkit-premium-raised);
+            --yt-spec-raised-background: var(--ytkit-premium-panel);
+            --yt-spec-base-background: var(--ytkit-premium-panel);
+            --yt-spec-menu-background: var(--ytkit-premium-panel);
+            --yt-spec-call-to-action: #065fd4;
+        }
+        /* Its ground is the border token, which muted text only just misses on. */
+        html:not([dark]) .ytkit-video-insights__source { color: var(--ytkit-premium-text) !important; }
 
         :is(
             .ytkit-pane-chip,
@@ -3871,7 +4077,7 @@
 
         html .ytkit-ai-qa-status--busy {
             border-color: rgba(var(--ytkit-premium-accent-rgb),0.34) !important;
-            color: var(--ytkit-premium-accent) !important;
+            color: var(--ytkit-premium-accent-text) !important;
         }
 
         html .ytkit-ai-qa-status--error {
@@ -3917,7 +4123,7 @@
             padding: 4px 8px !important;
             border-color: rgba(var(--ytkit-premium-accent-rgb),0.34) !important;
             background: rgba(var(--ytkit-premium-accent-rgb),0.08) !important;
-            color: var(--ytkit-premium-accent) !important;
+            color: var(--ytkit-premium-accent-text) !important;
         }
 
         html .ytkit-ai-qa-actions {
@@ -4072,7 +4278,7 @@
 
         .ytkit-transcript-line.is-active .ytkit-transcript-line__ts,
         .ytkit-transcript-line.is-active .ytkit-transcript-line__text {
-            color: var(--ytkit-premium-accent) !important;
+            color: var(--ytkit-premium-accent-text) !important;
         }
 
         .ytkit-transcript-line__text {
@@ -4160,7 +4366,7 @@
         .ytkit-dl-popup__tab[aria-selected="true"] {
             border-bottom-color: var(--ytkit-premium-accent) !important;
             background: rgba(var(--ytkit-premium-accent-rgb),0.06) !important;
-            color: var(--ytkit-premium-accent) !important;
+            color: var(--ytkit-premium-accent-text) !important;
         }
 
         .ytkit-dl-popup__close {
@@ -4203,7 +4409,7 @@
         .ytkit-dl-popup__chip[aria-pressed="true"] {
             border-color: var(--ytkit-premium-accent) !important;
             background: rgba(var(--ytkit-premium-accent-rgb),0.10) !important;
-            color: var(--ytkit-premium-accent) !important;
+            color: var(--ytkit-premium-accent-text) !important;
         }
 
         .ytkit-dl-popup__chip:hover:not(:disabled),

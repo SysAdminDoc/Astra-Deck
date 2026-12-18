@@ -59,6 +59,25 @@ test('generated live-chat CSS stays byte-equal to the monolith premium style', (
     assert.equal(fs.readFileSync(generatedPath, 'utf8'), generate());
 });
 
+// Premium chat is dark in either theme, on purpose. YouTube's sign-in prompt takes
+// its colors from the sheet it serves for the page's theme, and the frame's dark
+// attribute doesn't change those (measured), so on a light page it stayed white.
+test('premium chat gives YouTube\'s sign-in prompt and its link-styled button their own colors', () => {
+    const css = fs.readFileSync(path.join(EXTENSION_ROOT, 'live-chat.css'), 'utf8');
+    const rule = (selector) => {
+        const at = css.indexOf(`${selector} {`);
+        assert.ok(at >= 0, `${selector} has a rule`);
+        return css.slice(at, css.indexOf('}', at));
+    };
+    const scope = 'html[data-ytkit-livechat-premium]';
+    assert.match(rule(`${scope} #input-panel > *`), /background: #07101b !important/);
+    assert.match(rule(`${scope} #input-panel > *`), /color: var\(--ytkit-livechat-muted\) !important/);
+    assert.match(rule(`${scope} yt-live-chat-message-renderer #subtext`), /color: var\(--ytkit-livechat-muted\) !important/);
+    assert.match(rule(`${scope} yt-live-chat-message-renderer :is(a, button)`), /background: rgba\(255,255,255,0\.08\) !important/);
+    assert.match(rule(`${scope} yt-live-chat-message-renderer :is(a, button)`), /color: var\(--ytkit-livechat-text\) !important/);
+    assert.match(rule(`${scope} yt-live-chat-message-renderer :is(a, button):is(:hover, :focus-visible)`), /background: rgba\(255,255,255,0\.14\) !important/);
+});
+
 class FakeStyle {
     constructor() {
         this.display = '';
