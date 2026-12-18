@@ -554,9 +554,9 @@
       ],
       "fallback": [
         {
-          "selector": "ytThumbnailViewModelHost",
-          "matched": false,
-          "matchCount": 0
+          "selector": ".ytThumbnailViewModelHost",
+          "matched": true,
+          "matchCount": 32
         },
         {
           "selector": "ytd-thumbnail a#thumbnail",
@@ -565,7 +565,8 @@
         }
       ],
       "matchedSelectors": [
-        "yt-thumbnail-view-model"
+        "yt-thumbnail-view-model",
+        ".ytThumbnailViewModelHost"
       ]
     },
     "mainVideo": {
@@ -1123,9 +1124,9 @@
       ],
       "fallback": [
         {
-          "selector": "ytThumbnailViewModelHost",
-          "matched": false,
-          "matchCount": 0
+          "selector": ".ytThumbnailViewModelHost",
+          "matched": true,
+          "matchCount": 20
         },
         {
           "selector": "ytd-thumbnail a#thumbnail",
@@ -1137,6 +1138,7 @@
         "ytd-thumbnail",
         "yt-thumbnail-view-model",
         "a#thumbnail",
+        ".ytThumbnailViewModelHost",
         "ytd-thumbnail a#thumbnail"
       ]
     },
@@ -1343,7 +1345,7 @@
       ],
       "fallback": [
         {
-          "selector": "ytThumbnailViewModelHost",
+          "selector": ".ytThumbnailViewModelHost",
           "matched": false,
           "matchCount": 0
         },
@@ -1671,9 +1673,9 @@
       ],
       "fallback": [
         {
-          "selector": "ytThumbnailViewModelHost",
-          "matched": false,
-          "matchCount": 0
+          "selector": ".ytThumbnailViewModelHost",
+          "matched": true,
+          "matchCount": 20
         },
         {
           "selector": "ytd-thumbnail a#thumbnail",
@@ -1685,6 +1687,7 @@
         "ytd-thumbnail",
         "yt-thumbnail-view-model",
         "a#thumbnail",
+        ".ytThumbnailViewModelHost",
         "ytd-thumbnail a#thumbnail"
       ]
     },
@@ -1952,9 +1955,9 @@
       ],
       "fallback": [
         {
-          "selector": "ytThumbnailViewModelHost",
-          "matched": false,
-          "matchCount": 0
+          "selector": ".ytThumbnailViewModelHost",
+          "matched": true,
+          "matchCount": 35
         },
         {
           "selector": "ytd-thumbnail a#thumbnail",
@@ -1966,6 +1969,7 @@
         "ytd-thumbnail",
         "yt-thumbnail-view-model",
         "a#thumbnail",
+        ".ytThumbnailViewModelHost",
         "ytd-thumbnail a#thumbnail"
       ]
     },

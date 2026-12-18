@@ -15,7 +15,7 @@
     registry.set('thumbnail', Object.freeze({
         surface: 'thumbnail',
         stable: Object.freeze(['ytd-thumbnail', 'yt-thumbnail-view-model', 'a#thumbnail']),
-        fallback: Object.freeze(['ytThumbnailViewModelHost', 'ytd-thumbnail a#thumbnail']),
+        fallback: Object.freeze(['.ytThumbnailViewModelHost', 'ytd-thumbnail a#thumbnail']),
         captureEvidence: Object.freeze([
             'mhtml/YouTube.mhtml',
             'Subscriptions - YouTube.mhtml',
