@@ -6,10 +6,13 @@
 //
 //   npm run capture:theater-split            # both themes into outputs/
 //   node scripts/capture-theater-split.js --scheme dark --out <file.png>
+//   node scripts/capture-theater-split.js --scheme dark --size 1024x768 --metrics --out <file.png>
 //
 // It opens "Me at the zoo" in a headless browser, injects the extension's
 // content runtime the way the offline smokes do (chrome stub + runtime
-// bootstrap, default settings), opens the split and captures 1440x900.
+// bootstrap, default settings), opens the split and captures 1440x900, or
+// the --size given. --metrics also writes the split's geometry next to the
+// image (the column, owner card and action rows, overflow, the player box).
 // The browser is chrome-headless-shell only: CHROMIUM_PATH if set, otherwise
 // Playwright's copy under LOCALAPPDATA. It never starts a desktop browser.
 
@@ -22,8 +25,7 @@ const { buildFixture } = require('./smoke-settings-overlay.js');
 
 const REPO_ROOT = path.join(__dirname, '..');
 const WATCH_URL = 'https://www.youtube.com/watch?v=jNQXAC9IVRw';
-const WIDTH = 1440;
-const HEIGHT = 900;
+const DEFAULT_SIZE = Object.freeze({ width: 1440, height: 900 });
 const DEFAULT_OUTPUTS = Object.freeze({
     dark: path.join(REPO_ROOT, 'outputs', 'astra-deck-theater-split-dark-v10.png'),
     light: path.join(REPO_ROOT, 'outputs', 'astra-deck-theater-split-light-v10.png')
@@ -39,6 +41,13 @@ function parseArgs(argv) {
     return args;
 }
 
+function parseSize(value) {
+    if (!value) return DEFAULT_SIZE;
+    const match = /^(\d{3,4})x(\d{3,4})$/.exec(String(value).trim());
+    if (!match) throw new Error(`--size takes WIDTHxHEIGHT, like 1280x720 (got ${value})`);
+    return { width: Number(match[1]), height: Number(match[2]) };
+}
+
 function findHeadlessShell() {
     const explicit = process.env.CHROMIUM_PATH;
     if (explicit) return fs.existsSync(explicit) ? explicit : null;
@@ -52,10 +61,10 @@ function findHeadlessShell() {
     return null;
 }
 
-async function launch(binary) {
+async function launch(binary, size = DEFAULT_SIZE) {
     const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-split-capture-'));
     const proc = spawn(binary, ['--headless', '--disable-gpu', '--no-first-run', '--hide-scrollbars', '--mute-audio',
-        `--window-size=${WIDTH},${HEIGHT}`, '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'],
+        `--window-size=${size.width},${size.height}`, '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'],
     { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     const wsUrl = await new Promise((resolve, reject) => {
         let buffer = '';
@@ -106,18 +115,55 @@ async function launch(binary) {
         await sleep(400);
         try { fs.rmSync(profile, { recursive: true, force: true }); } catch (_) { /* reason: best-effort temp cleanup */ }
     };
-    await send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false });
+    await send('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: 1, mobile: false });
     return { send, on, evaluate, close };
 }
 
-async function capture(binary, scheme, out, { watchUrl = WATCH_URL, metrics = false } = {}) {
+// The split's layout at the current size: what a narrow or wide window can
+// break (a clipped column, owner actions wrapping into extra rows, the page
+// scrolling sideways, the player leaving the viewport).
+const SPLIT_GEOMETRY_EXPRESSION = `(() => {
+    const box = (el) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { left: Math.round(r.left), top: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) };
+    };
+    const shown = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const metadata = document.querySelector('#below.ytkit-split-scroll-surface ytd-watch-metadata');
+    const title = metadata?.querySelector('#title') || null;
+    const owner = metadata?.querySelector('#owner') || null;
+    const dock = owner?.querySelector(':scope > .ytkit-split-owner-actions') || null;
+    const actions = dock ? Array.from(dock.children).filter(shown) : [];
+    const rowTops = [...new Set(actions.map((el) => Math.round(el.getBoundingClientRect().top)))];
+    const overflow = (el) => Boolean(el && el.scrollWidth > el.clientWidth + 1);
+    const feed = dock?.querySelector('.ytkit-watch-feed-btn') || null;
+    const feedLabel = feed?.querySelector(':scope > span') || null;
+    return {
+        viewport: { width: innerWidth, height: innerHeight },
+        pageScrollsSideways: document.documentElement.scrollWidth > innerWidth + 1,
+        player: box(document.querySelector('#movie_player')),
+        column: box(document.querySelector('#ytkit-split-right')),
+        surface: box(document.querySelector('#below.ytkit-split-scroll-surface')),
+        metadata: box(metadata),
+        title: box(title),
+        owner: box(owner),
+        ownerActions: box(dock),
+        ownerActionRows: rowTops.length,
+        ownerActionWidths: actions.map((el) => ({ name: el.id || String(el.className || el.tagName).split(' ')[0], width: Math.round(el.getBoundingClientRect().width) })),
+        watchFeedLabelShown: Boolean(feedLabel && feedLabel.getBoundingClientRect().width > 2),
+        watchFeedName: feed ? (feed.getAttribute('aria-label') || feed.textContent.trim()) : null,
+        overflow: { title: overflow(title), owner: overflow(owner), ownerActions: overflow(dock) }
+    };
+})()`;
+
+async function capture(binary, scheme, out, { watchUrl = WATCH_URL, metrics = false, size = DEFAULT_SIZE } = {}) {
     const stageDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-split-stage-'));
     const settings = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'extension', 'default-settings.json'), 'utf8'));
     // Theater Split is opt-in since 4.106.0's calmer defaults, so turn on the
     // feature this script exists to photograph and leave the rest at defaults.
     settings.stickyVideo = true;
     buildFixture(stageDir, { runtimeSettings: settings });
-    const browser = await launch(binary);
+    const browser = await launch(binary, size);
     try {
         await browser.send('Page.enable');
         await browser.send('Runtime.enable');
@@ -186,11 +232,12 @@ async function capture(binary, scheme, out, { watchUrl = WATCH_URL, metrics = fa
                     return [selector, {fontSize: cs.fontSize, fontFamily: cs.fontFamily, background: cs.backgroundColor, padding: cs.padding, accent: cs.getPropertyValue('--ytkit-split-accent'), panel: cs.getPropertyValue('--ytkit-split-panel'), text: cs.getPropertyValue('--ytkit-split-text'), width: box.width, height: box.height, matched}];
                 }));
             })()`);
-            fs.writeFileSync(out.replace(/\.png$/i, '.json'), JSON.stringify({state, details}, null, 2));
+            const split = await browser.evaluate(SPLIT_GEOMETRY_EXPRESSION);
+            fs.writeFileSync(out.replace(/\.png$/i, '.json'), JSON.stringify({state, split, details}, null, 2));
         }
         const { data } = await browser.send('Page.captureScreenshot', { format: 'png' });
         fs.writeFileSync(out, Buffer.from(data, 'base64'));
-        console.log(`[capture-theater-split] ${scheme}: ${path.relative(REPO_ROOT, out)} (${state.comments} comments)`);
+        console.log(`[capture-theater-split] ${scheme} ${size.width}x${size.height}: ${path.relative(REPO_ROOT, out)} (${state.comments} comments)`);
     } finally {
         await browser.close();
         try { fs.rmSync(stageDir, { recursive: true, force: true }); } catch (_) { /* reason: best-effort temp cleanup */ }
@@ -205,9 +252,10 @@ async function main() {
         process.exitCode = 1;
         return;
     }
+    const size = parseSize(args.size);
     const schemes = args.scheme ? [args.scheme] : ['dark', 'light'];
     for (const scheme of schemes) {
-        await capture(binary, scheme, args.out ? path.resolve(args.out) : DEFAULT_OUTPUTS[scheme], { watchUrl: args.url || WATCH_URL, metrics: args.metrics === 'true' });
+        await capture(binary, scheme, args.out ? path.resolve(args.out) : DEFAULT_OUTPUTS[scheme], { watchUrl: args.url || WATCH_URL, metrics: args.metrics === 'true', size });
     }
 }
 
@@ -218,4 +266,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { findHeadlessShell };
+module.exports = { findHeadlessShell, parseSize };
