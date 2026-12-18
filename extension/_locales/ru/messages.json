@@ -7181,9 +7181,6 @@
   "subscriptionArchiveUnavailable": {
     "message": "Вспомогательное приложение Astra Downloader недоступно."
   },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
-  },
   "subscriptionChannelPlural": {
     "message": "каналов"
   },
@@ -8433,7 +8430,7 @@
     "message": "Список разрешённых"
   },
   "videoHiderChannelAllowlistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel или @handle"
   },
   "videoHiderChannelAllowlistToggle": {
     "message": "Использовать режим списка разрешённых каналов"
@@ -8460,7 +8457,7 @@
     "message": "Список блокировки"
   },
   "videoHiderChannelBlocklistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel или @handle"
   },
   "videoHiderChannelListCount": {
     "message": "{count} в вашем списке"

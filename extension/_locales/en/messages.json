@@ -7239,9 +7239,6 @@
   "subscriptionArchiveUnavailable": {
     "message": "The Astra Downloader companion is not available."
   },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
-  },
   "subscriptionChannelPlural": {
     "message": "channels"
   },

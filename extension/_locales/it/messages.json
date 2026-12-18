@@ -2154,7 +2154,7 @@
     "message": "Attivazione automatica sottotitoli"
   },
   "feature_autoTheaterMode_desc": {
-    "message": "Open videos in theater view"
+    "message": "Attiva automaticamente la modalità teatro (vista larga) quando apri un video"
   },
   "feature_autoTheaterMode_name": {
     "message": "Auto teatro"
@@ -2340,7 +2340,7 @@
     "message": "Aspetto Player classico"
   },
   "feature_cleanShareUrls_desc": {
-    "message": "Remove tracking from share links"
+    "message": "Rimuove i parametri di tracciamento (si, pp, feature) dai link di YouTube che copi o condividi"
   },
   "feature_cleanShareUrls_name": {
     "message": "URL puliti"
@@ -2412,7 +2412,7 @@
     "message": "Navigatore commenti"
   },
   "feature_commentSearch_desc": {
-    "message": "Filter watch-page comments inline"
+    "message": "Aggiunge una barra di ricerca sopra i commenti per filtrarli e trovare quelli che cerchi"
   },
   "feature_commentSearch_name": {
     "message": "Ricerca commenti"
@@ -2604,7 +2604,7 @@
     "message": "Pulsante anteprima DeArrow"
   },
   "feature_debugMode_desc": {
-    "message": "Record detailed local diagnostics"
+    "message": "Attiva un log diagnostico dettagliato nella console"
   },
   "feature_debugMode_name": {
     "message": "Modalità debug"
@@ -2622,7 +2622,7 @@
     "message": "Registro errori diagnostici"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "Track breaks and daily viewing"
+    "message": "Ti ricorda di fare una pausa ogni N minuti di riproduzione attiva, con un limite giornaliero di visione facoltativo. I timer continuano quando passi da una pagina di YouTube all’altra."
   },
   "feature_digitalWellbeing_name": {
     "message": "Benessere digitale"
@@ -2634,7 +2634,7 @@
     "message": "No riproduzione automatica"
   },
   "feature_disableInfiniteScroll_desc": {
-    "message": "Stop endless feed loading"
+    "message": "Sostituisce lo scorrimento infinito con un pulsante «Carica altro» nelle pagine Home, Ricerca e Iscrizioni"
   },
   "feature_disableInfiniteScroll_name": {
     "message": "Limita scorrimento"
@@ -3264,7 +3264,7 @@
     "message": "Nascondi \"Aggiungi alla coda\" sulle miniature"
   },
   "feature_hideRelatedVideos_desc": {
-    "message": "Clear the watch-page side rail"
+    "message": "Rimuove il pannello dei video correlati dalla pagina di visione"
   },
   "feature_hideRelatedVideos_name": {
     "message": "Nascondi correlati"
@@ -3444,7 +3444,7 @@
     "message": "Profilo basso consumo"
   },
   "feature_miniPlayerBar_desc": {
-    "message": "Keep controls visible while scrolling"
+    "message": "Mostra in basso una barra mini player fluttuante quando scorri oltre il video"
   },
   "feature_miniPlayerBar_name": {
     "message": "Barra mini player"
@@ -3624,7 +3624,7 @@
     "message": "Feed da guardare"
   },
   "feature_persistentSpeed_desc": {
-    "message": "Keep playback speed consistent"
+    "message": "Ricorda la tua velocità di riproduzione preferita e la applica automaticamente a ogni video"
   },
   "feature_persistentSpeed_name": {
     "message": "Velocità persistente"
@@ -3840,7 +3840,7 @@
     "message": "Ricorda volume"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Remove Shorts shelves and links"
+    "message": "Nasconde tutti i video Shorts dai feed e dai suggerimenti"
   },
   "feature_removeAllShorts_name": {
     "message": "Nascondi Shorts"
@@ -4347,7 +4347,7 @@
     "message": "Provider per le domande sulla trascrizione"
   },
   "feature_transcriptViewer_desc": {
-    "message": "Read, jump, and export captions"
+    "message": "Aggiunge alla barra laterale una trascrizione cliccabile, con salti ai timestamp ed esportazione (txt/srt/appunti/prompt LLM)"
   },
   "feature_transcriptViewer_name": {
     "message": "Barra trascrizione"
@@ -7180,9 +7180,6 @@
   },
   "subscriptionArchiveUnavailable": {
     "message": "Il companion Astra Downloader non è disponibile."
-  },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
   },
   "subscriptionChannelPlural": {
     "message": "canali"

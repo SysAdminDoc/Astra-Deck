@@ -15,6 +15,7 @@ const path = require('path');
 const {
     DO_NOT_TRANSLATE_TERMS,
     REVIEWED_EXACT_MESSAGES,
+    REVIEWED_IDENTICAL_BY_LOCALE,
     isFeatureMessageKey,
     isIntentionallyIdenticalMessage
 } = require('./i18n-policy');
@@ -157,7 +158,7 @@ function analyzeLocale(name, en, locale, enKeys) {
             continue;
         }
 
-        if (isIntentionallyIdenticalMessage(enMsg)) {
+        if (isIntentionallyIdenticalMessage(enMsg, name)) {
             row.intentionalIdentical += 1;
             if (featureKey) row.feature.intentionalIdentical += 1;
             continue;
@@ -268,6 +269,12 @@ function renderMarkdown(report, options = {}) {
     lines.push('Reviewed exact do-not-translate messages:');
     lines.push('');
     lines.push(reviewedExactMessages);
+    lines.push('');
+    lines.push('Templates made only of placeholders and punctuation count as intentional too. Reviewed per locale, where the English word is also the right one:');
+    lines.push('');
+    for (const [locale, messages] of Object.entries(REVIEWED_IDENTICAL_BY_LOCALE)) {
+        lines.push(`- ${locale}: ${messages.map((term) => `\`${term}\``).join(', ')}`);
+    }
     lines.push('');
     lines.push('## Warning Mode');
     lines.push('');

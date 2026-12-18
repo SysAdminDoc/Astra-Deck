@@ -168,6 +168,33 @@ test('i18n policy names protected terms and detects over-translation', () => {
     );
 });
 
+test('a word reviewed for one locale still counts as untranslated in the others', () => {
+    // "Home" is the Italian YouTube label, so Italian may keep it; German
+    // keeping it is a miss. A template with nothing but placeholders and
+    // punctuation can't be translated, so it never counts against a locale.
+    const root = makeTempDir('astra-i18n-per-locale-');
+    const localesDir = path.join(root, 'extension', '_locales');
+    const en = {
+        homeTitle: { message: 'Home' },
+        fractionTpl: { message: '{enabled}/{total}' },
+        itemsTpl: { message: '{count} items' }
+    };
+    for (const locale of ['en', 'de', 'it']) {
+        fs.mkdirSync(path.join(localesDir, locale), { recursive: true });
+        fs.writeFileSync(path.join(localesDir, locale, 'messages.json'), JSON.stringify(en, null, 2) + '\n');
+    }
+    const report = buildCoverageReport({ localesDir });
+    const counts = (name) => {
+        const row = report.rows.find((entry) => entry.name === name);
+        return { intentional: row.intentionalIdentical, placeholder: row.placeholderIdentical };
+    };
+
+    assert.deepEqual(counts('de'), { intentional: 1, placeholder: 2 },
+        'German must translate "Home" and "{count} items"');
+    assert.deepEqual(counts('it'), { intentional: 2, placeholder: 1 },
+        'Italian keeps "Home" but still owes "{count} items"');
+});
+
 test('README language table matches bundled locale directories', () => {
     const repoRoot = path.join(__dirname, '..');
     const localesDir = path.join(repoRoot, 'extension', '_locales');

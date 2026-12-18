@@ -96,7 +96,7 @@ function buildProofingQueue({ localesDir = LOCALES_DIR, locales = [] } = {}) {
             const current = messageOf(messages[key]);
             const hasKey = Object.prototype.hasOwnProperty.call(messages, key);
             const status = hasKey ? 'placeholder' : 'missing';
-            if (hasKey && (current !== english || isIntentionallyIdenticalMessage(english))) {
+            if (hasKey && (current !== english || isIntentionallyIdenticalMessage(english, locale))) {
                 continue;
             }
             entries.push({

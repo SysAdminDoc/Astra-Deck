@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "referenceLocale": "en",
-  "referenceKeys": 3570,
+  "referenceKeys": 3569,
   "locales": {
-    "ar": 41,
-    "de": 54,
-    "es": 50,
-    "fr": 46,
-    "it": 52,
-    "ja": 24,
-    "ko": 31,
-    "pt_BR": 48,
-    "ru": 30,
-    "zh_CN": 23
+    "ar": 0,
+    "de": 0,
+    "es": 0,
+    "fr": 0,
+    "it": 0,
+    "ja": 0,
+    "ko": 0,
+    "pt_BR": 0,
+    "ru": 0,
+    "zh_CN": 0
   }
 }

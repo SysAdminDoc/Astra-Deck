@@ -7181,9 +7181,6 @@
   "subscriptionArchiveUnavailable": {
     "message": "Astra Downloader 동반 서비스를 사용할 수 없습니다."
   },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
-  },
   "subscriptionChannelPlural": {
     "message": "채널"
   },
@@ -8433,7 +8430,7 @@
     "message": "허용 목록"
   },
   "videoHiderChannelAllowlistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel 또는 @handle"
   },
   "videoHiderChannelAllowlistToggle": {
     "message": "채널 허용 목록 모드 사용"
@@ -8460,7 +8457,7 @@
     "message": "차단 목록"
   },
   "videoHiderChannelBlocklistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel 또는 @handle"
   },
   "videoHiderChannelListCount": {
     "message": "내 목록: {count}"

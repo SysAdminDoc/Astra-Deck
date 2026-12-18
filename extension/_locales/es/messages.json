@@ -2154,7 +2154,7 @@
     "message": "Activar subtítulos automáticamente"
   },
   "feature_autoTheaterMode_desc": {
-    "message": "Open videos in theater view"
+    "message": "Activa automáticamente el modo cine (vista ancha) al abrir un video"
   },
   "feature_autoTheaterMode_name": {
     "message": "Auto cine"
@@ -2340,7 +2340,7 @@
     "message": "Reproductor clásico"
   },
   "feature_cleanShareUrls_desc": {
-    "message": "Remove tracking from share links"
+    "message": "Quita los parámetros de seguimiento (si, pp, feature) de los enlaces de YouTube que copias o compartes"
   },
   "feature_cleanShareUrls_name": {
     "message": "URLs limpias"
@@ -2412,7 +2412,7 @@
     "message": "Navegador de comentarios"
   },
   "feature_commentSearch_desc": {
-    "message": "Filter watch-page comments inline"
+    "message": "Agrega una barra de búsqueda sobre los comentarios para filtrarlos y encontrar los que buscas"
   },
   "feature_commentSearch_name": {
     "message": "Búsqueda de comentarios"
@@ -2604,7 +2604,7 @@
     "message": "Botón de vistazo DeArrow"
   },
   "feature_debugMode_desc": {
-    "message": "Record detailed local diagnostics"
+    "message": "Activa registros de diagnóstico detallados en la consola"
   },
   "feature_debugMode_name": {
     "message": "Modo depuración"
@@ -2622,7 +2622,7 @@
     "message": "Registro de errores de diagnóstico"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "Track breaks and daily viewing"
+    "message": "Te recuerda tomar un descanso cada N minutos de reproducción activa, con un límite diario opcional de tiempo de visualización. Los temporizadores siguen corriendo al pasar de una página de YouTube a otra."
   },
   "feature_digitalWellbeing_name": {
     "message": "Bienestar digital"
@@ -2634,7 +2634,7 @@
     "message": "Sin reproducción automática"
   },
   "feature_disableInfiniteScroll_desc": {
-    "message": "Stop endless feed loading"
+    "message": "Sustituye el desplazamiento infinito por un botón «Cargar más» en las páginas de inicio, búsqueda y suscripciones"
   },
   "feature_disableInfiniteScroll_name": {
     "message": "Limitar desplazamiento"
@@ -3264,7 +3264,7 @@
     "message": "Ocultar \"Agregar a la cola\" en miniaturas"
   },
   "feature_hideRelatedVideos_desc": {
-    "message": "Clear the watch-page side rail"
+    "message": "Quita el panel de videos relacionados de la página de reproducción"
   },
   "feature_hideRelatedVideos_name": {
     "message": "Ocultar relacionados"
@@ -3444,7 +3444,7 @@
     "message": "Perfil de bajo consumo"
   },
   "feature_miniPlayerBar_desc": {
-    "message": "Keep controls visible while scrolling"
+    "message": "Muestra una barra flotante de reproductor mini en la parte inferior cuando te desplazas más allá del video"
   },
   "feature_miniPlayerBar_name": {
     "message": "Barra de reproductor mini"
@@ -3624,7 +3624,7 @@
     "message": "Watch Feed"
   },
   "feature_persistentSpeed_desc": {
-    "message": "Keep playback speed consistent"
+    "message": "Recuerda tu velocidad de reproducción preferida y la aplica automáticamente a cada video"
   },
   "feature_persistentSpeed_name": {
     "message": "Velocidad persistente"
@@ -3840,7 +3840,7 @@
     "message": "Recordar volumen"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Remove Shorts shelves and links"
+    "message": "Oculta todos los videos de Shorts de los feeds y las recomendaciones"
   },
   "feature_removeAllShorts_name": {
     "message": "Ocultar Shorts"
@@ -4347,7 +4347,7 @@
     "message": "Proveedor para preguntas sobre la transcripción"
   },
   "feature_transcriptViewer_desc": {
-    "message": "Read, jump, and export captions"
+    "message": "Agrega a la barra lateral una transcripción en la que puedes hacer clic, con saltos por marcas de tiempo y exportación (txt/srt/portapapeles/prompt para LLM)"
   },
   "feature_transcriptViewer_name": {
     "message": "Barra lateral de transcripción"
@@ -7181,9 +7181,6 @@
   "subscriptionArchiveUnavailable": {
     "message": "El complemento Astra Downloader no está disponible."
   },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
-  },
   "subscriptionChannelPlural": {
     "message": "canales"
   },
@@ -8433,7 +8430,7 @@
     "message": "Lista de permitidos"
   },
   "videoHiderChannelAllowlistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel o @handle"
   },
   "videoHiderChannelAllowlistToggle": {
     "message": "Usar el modo de lista de canales permitidos"
@@ -8460,7 +8457,7 @@
     "message": "Lista de bloqueados"
   },
   "videoHiderChannelBlocklistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel o @handle"
   },
   "videoHiderChannelListCount": {
     "message": "{count} en tu lista"

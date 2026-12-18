@@ -2154,7 +2154,7 @@
     "message": "Activation automatique des sous-titres"
   },
   "feature_autoTheaterMode_desc": {
-    "message": "Open videos in theater view"
+    "message": "Passe automatiquement en mode cinéma (affichage large) à l’ouverture d’une vidéo"
   },
   "feature_autoTheaterMode_name": {
     "message": "Cinéma auto"
@@ -2340,7 +2340,7 @@
     "message": "Apparence classique du Player"
   },
   "feature_cleanShareUrls_desc": {
-    "message": "Remove tracking from share links"
+    "message": "Supprime les paramètres de suivi (si, pp, feature) des liens YouTube que vous copiez ou partagez"
   },
   "feature_cleanShareUrls_name": {
     "message": "URL propres"
@@ -2412,7 +2412,7 @@
     "message": "Navigateur de commentaires"
   },
   "feature_commentSearch_desc": {
-    "message": "Filter watch-page comments inline"
+    "message": "Ajoute une barre de recherche au-dessus des commentaires pour les filtrer et retrouver ceux qui vous intéressent"
   },
   "feature_commentSearch_name": {
     "message": "Recherche commentaires"
@@ -2604,7 +2604,7 @@
     "message": "Bouton aperçu DeArrow"
   },
   "feature_debugMode_desc": {
-    "message": "Record detailed local diagnostics"
+    "message": "Active une journalisation de diagnostic détaillée dans la console"
   },
   "feature_debugMode_name": {
     "message": "Mode débogage"
@@ -2622,7 +2622,7 @@
     "message": "Journal d'erreurs de diagnostic"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "Track breaks and daily viewing"
+    "message": "Vous rappelle de faire une pause toutes les N minutes de lecture active, avec une limite quotidienne de visionnage facultative. Les minuteurs continuent quand vous passez d’une page YouTube à l’autre."
   },
   "feature_digitalWellbeing_name": {
     "message": "Bien-être numérique"
@@ -2634,7 +2634,7 @@
     "message": "Pas de lecture auto"
   },
   "feature_disableInfiniteScroll_desc": {
-    "message": "Stop endless feed loading"
+    "message": "Remplace le défilement infini par un bouton « Charger plus » sur les pages Accueil, Recherche et Abonnements"
   },
   "feature_disableInfiniteScroll_name": {
     "message": "Limiter défilement"
@@ -3264,7 +3264,7 @@
     "message": "Masquer \"Ajouter à la file\" sur les miniatures"
   },
   "feature_hideRelatedVideos_desc": {
-    "message": "Clear the watch-page side rail"
+    "message": "Supprime le panneau des vidéos suggérées sur la page de visionnage"
   },
   "feature_hideRelatedVideos_name": {
     "message": "Masquer suggestions"
@@ -3444,7 +3444,7 @@
     "message": "Profil basse consommation"
   },
   "feature_miniPlayerBar_desc": {
-    "message": "Keep controls visible while scrolling"
+    "message": "Affiche en bas de l’écran une barre de mini-lecteur flottante lorsque vous faites défiler la page au-delà de la vidéo"
   },
   "feature_miniPlayerBar_name": {
     "message": "Mini lecteur"
@@ -3624,7 +3624,7 @@
     "message": "Fil de lecture"
   },
   "feature_persistentSpeed_desc": {
-    "message": "Keep playback speed consistent"
+    "message": "Mémorise votre vitesse de lecture préférée et l’applique automatiquement à chaque vidéo"
   },
   "feature_persistentSpeed_name": {
     "message": "Vitesse persistante"
@@ -3840,7 +3840,7 @@
     "message": "Mémoriser le volume"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Remove Shorts shelves and links"
+    "message": "Masque toutes les vidéos Shorts dans les flux et les recommandations"
   },
   "feature_removeAllShorts_name": {
     "message": "Masquer Shorts"
@@ -4347,7 +4347,7 @@
     "message": "Fournisseur pour les questions sur la transcription"
   },
   "feature_transcriptViewer_desc": {
-    "message": "Read, jump, and export captions"
+    "message": "Ajoute dans la barre latérale une transcription cliquable, avec navigation par horodatage et export (txt/srt/presse-papiers/prompt LLM)"
   },
   "feature_transcriptViewer_name": {
     "message": "Barre transcription"
@@ -7181,9 +7181,6 @@
   "subscriptionArchiveUnavailable": {
     "message": "Le compagnon Astra Downloader n’est pas disponible."
   },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
-  },
   "subscriptionChannelPlural": {
     "message": "chaînes"
   },
@@ -8433,7 +8430,7 @@
     "message": "Liste d’autorisation"
   },
   "videoHiderChannelAllowlistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel ou @handle"
   },
   "videoHiderChannelAllowlistToggle": {
     "message": "Utiliser le mode liste d’autorisation des chaînes"
@@ -8460,7 +8457,7 @@
     "message": "Liste de blocage"
   },
   "videoHiderChannelBlocklistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel ou @handle"
   },
   "videoHiderChannelListCount": {
     "message": "{count} dans votre liste"

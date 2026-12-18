@@ -131,7 +131,8 @@
                 return {
                     cancel() {},
                     promise: Promise.resolve({
-                        label: t('subscriptionBatchFallbackLabel', 'subscription-groups:fallback'),
+                        // i18n-static: batch id for diagnostics, like the one built below
+                        label: 'subscription-groups:fallback',
                         total: list.length,
                         processed: list.length,
                         chunks: 1,

@@ -1886,203 +1886,83 @@ T.ko = {
 const PROOFED_FEATURE_TRANSLATION_OVERRIDES = {
   "de": {
     "Remove Shorts": "Shorts ausblenden",
-    "Hide all Shorts videos from feeds and recommendations": "Remove Shorts shelves and links",
     "Clean Share URLs": "Saubere URLs",
-    "Strip tracking params (si, pp, feature) from copied/shared YouTube links": "Remove tracking from share links",
     "Hide Related Videos": "Verwandte ausblenden",
-    "Remove the related videos panel on watch pages": "Clear the watch-page side rail",
     "Blue Light Filter": "Blaulichtfilter",
-    "Apply a warm tint to reduce blue light emission. Configurable intensity.": "Warm the player for late viewing",
     "Disable Infinite Scroll": "Scrollen begrenzen",
-    "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages": "Stop endless feed loading",
     "Persistent Playback Speed": "Dauerhafte Geschwindigkeit",
-    "Remember your preferred playback speed globally and auto-apply it to every video": "Keep playback speed consistent",
-    "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)": "Read, jump, and export captions",
     "Auto Theater Mode": "Auto-Kino",
-    "Automatically enter theater (wide) mode when opening a video": "Open videos in theater view",
-    "Shows a floating mini-player bar at the bottom when you scroll past the video": "Keep controls visible while scrolling",
-    "Adds a search bar above comments to filter and find specific comments": "Filter watch-page comments inline",
-    "Disable Autoplay Next Video": "Keine automatische Wiedergabe",
-    "Prevents the next video from automatically playing when the current one finishes": "Stop the next video from starting",
-    "Automatically skip sponsored segments, intros, outros, and other non-content sections using crowdsourced data": "Skip crowd-marked sponsor segments",
-    "Replace clickbait titles and thumbnails with crowdsourced alternatives from the DeArrow database": "Replace clickbait titles and thumbnails",
-    "Enable verbose diagnostic logging to the console": "Record detailed local diagnostics",
-    "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.": "Track breaks and daily viewing"
+    "Disable Autoplay Next Video": "Keine automatische Wiedergabe"
   },
   "es": {
     "Remove Shorts": "Ocultar Shorts",
-    "Hide all Shorts videos from feeds and recommendations": "Remove Shorts shelves and links",
     "Clean Share URLs": "URLs limpias",
-    "Strip tracking params (si, pp, feature) from copied/shared YouTube links": "Remove tracking from share links",
     "Hide Related Videos": "Ocultar relacionados",
-    "Remove the related videos panel on watch pages": "Clear the watch-page side rail",
     "Blue Light Filter": "Filtro de luz azul",
-    "Apply a warm tint to reduce blue light emission. Configurable intensity.": "Warm the player for late viewing",
     "Disable Infinite Scroll": "Limitar desplazamiento",
-    "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages": "Stop endless feed loading",
     "Persistent Playback Speed": "Velocidad persistente",
-    "Remember your preferred playback speed globally and auto-apply it to every video": "Keep playback speed consistent",
-    "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)": "Read, jump, and export captions",
     "Auto Theater Mode": "Auto cine",
-    "Automatically enter theater (wide) mode when opening a video": "Open videos in theater view",
-    "Shows a floating mini-player bar at the bottom when you scroll past the video": "Keep controls visible while scrolling",
-    "Adds a search bar above comments to filter and find specific comments": "Filter watch-page comments inline",
-    "Disable Autoplay Next Video": "Sin reproducción automática",
-    "Prevents the next video from automatically playing when the current one finishes": "Stop the next video from starting",
-    "Automatically skip sponsored segments, intros, outros, and other non-content sections using crowdsourced data": "Skip crowd-marked sponsor segments",
-    "Replace clickbait titles and thumbnails with crowdsourced alternatives from the DeArrow database": "Replace clickbait titles and thumbnails",
-    "Enable verbose diagnostic logging to the console": "Record detailed local diagnostics",
-    "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.": "Track breaks and daily viewing"
+    "Disable Autoplay Next Video": "Sin reproducción automática"
   },
   "fr": {
     "Remove Shorts": "Masquer Shorts",
-    "Hide all Shorts videos from feeds and recommendations": "Remove Shorts shelves and links",
     "Clean Share URLs": "URL propres",
-    "Strip tracking params (si, pp, feature) from copied/shared YouTube links": "Remove tracking from share links",
     "Hide Related Videos": "Masquer suggestions",
-    "Remove the related videos panel on watch pages": "Clear the watch-page side rail",
     "Blue Light Filter": "Filtre lumière bleue",
-    "Apply a warm tint to reduce blue light emission. Configurable intensity.": "Warm the player for late viewing",
     "Disable Infinite Scroll": "Limiter défilement",
-    "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages": "Stop endless feed loading",
     "Persistent Playback Speed": "Vitesse persistante",
-    "Remember your preferred playback speed globally and auto-apply it to every video": "Keep playback speed consistent",
-    "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)": "Read, jump, and export captions",
     "Auto Theater Mode": "Cinéma auto",
-    "Automatically enter theater (wide) mode when opening a video": "Open videos in theater view",
-    "Shows a floating mini-player bar at the bottom when you scroll past the video": "Keep controls visible while scrolling",
-    "Adds a search bar above comments to filter and find specific comments": "Filter watch-page comments inline",
-    "Disable Autoplay Next Video": "Pas de lecture auto",
-    "Prevents the next video from automatically playing when the current one finishes": "Stop the next video from starting",
-    "Automatically skip sponsored segments, intros, outros, and other non-content sections using crowdsourced data": "Skip crowd-marked sponsor segments",
-    "Replace clickbait titles and thumbnails with crowdsourced alternatives from the DeArrow database": "Replace clickbait titles and thumbnails",
-    "Enable verbose diagnostic logging to the console": "Record detailed local diagnostics",
-    "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.": "Track breaks and daily viewing"
+    "Disable Autoplay Next Video": "Pas de lecture auto"
   },
   "it": {
     "Remove Shorts": "Nascondi Shorts",
-    "Hide all Shorts videos from feeds and recommendations": "Remove Shorts shelves and links",
     "Clean Share URLs": "URL puliti",
-    "Strip tracking params (si, pp, feature) from copied/shared YouTube links": "Remove tracking from share links",
     "Hide Related Videos": "Nascondi correlati",
-    "Remove the related videos panel on watch pages": "Clear the watch-page side rail",
     "Blue Light Filter": "Filtro luce blu",
-    "Apply a warm tint to reduce blue light emission. Configurable intensity.": "Warm the player for late viewing",
     "Disable Infinite Scroll": "Limita scorrimento",
-    "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages": "Stop endless feed loading",
     "Persistent Playback Speed": "Velocità persistente",
-    "Remember your preferred playback speed globally and auto-apply it to every video": "Keep playback speed consistent",
-    "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)": "Read, jump, and export captions",
     "Auto Theater Mode": "Auto teatro",
-    "Automatically enter theater (wide) mode when opening a video": "Open videos in theater view",
-    "Shows a floating mini-player bar at the bottom when you scroll past the video": "Keep controls visible while scrolling",
-    "Adds a search bar above comments to filter and find specific comments": "Filter watch-page comments inline",
-    "Disable Autoplay Next Video": "No riproduzione automatica",
-    "Prevents the next video from automatically playing when the current one finishes": "Stop the next video from starting",
-    "Automatically skip sponsored segments, intros, outros, and other non-content sections using crowdsourced data": "Skip crowd-marked sponsor segments",
-    "Replace clickbait titles and thumbnails with crowdsourced alternatives from the DeArrow database": "Replace clickbait titles and thumbnails",
-    "Enable verbose diagnostic logging to the console": "Record detailed local diagnostics",
-    "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.": "Track breaks and daily viewing"
+    "Disable Autoplay Next Video": "No riproduzione automatica"
   },
   "ja": {
     "Remove Shorts": "Shorts を非表示",
-    "Hide all Shorts videos from feeds and recommendations": "Remove Shorts shelves and links",
     "Clean Share URLs": "クリーンな URL",
-    "Strip tracking params (si, pp, feature) from copied/shared YouTube links": "Remove tracking from share links",
     "Hide Related Videos": "関連を非表示",
-    "Remove the related videos panel on watch pages": "Clear the watch-page side rail",
     "Blue Light Filter": "ブルーライトフィルター",
-    "Apply a warm tint to reduce blue light emission. Configurable intensity.": "Warm the player for late viewing",
     "Disable Infinite Scroll": "スクロール制限",
-    "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages": "Stop endless feed loading",
     "Persistent Playback Speed": "持続的な速度",
-    "Remember your preferred playback speed globally and auto-apply it to every video": "Keep playback speed consistent",
-    "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)": "Read, jump, and export captions",
     "Auto Theater Mode": "自動シアター",
-    "Automatically enter theater (wide) mode when opening a video": "Open videos in theater view",
-    "Shows a floating mini-player bar at the bottom when you scroll past the video": "Keep controls visible while scrolling",
-    "Adds a search bar above comments to filter and find specific comments": "Filter watch-page comments inline",
-    "Disable Autoplay Next Video": "自動再生なし",
-    "Prevents the next video from automatically playing when the current one finishes": "Stop the next video from starting",
-    "Automatically skip sponsored segments, intros, outros, and other non-content sections using crowdsourced data": "Skip crowd-marked sponsor segments",
-    "Replace clickbait titles and thumbnails with crowdsourced alternatives from the DeArrow database": "Replace clickbait titles and thumbnails",
-    "Enable verbose diagnostic logging to the console": "Record detailed local diagnostics",
-    "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.": "Track breaks and daily viewing"
+    "Disable Autoplay Next Video": "自動再生なし"
   },
   "ko": {
     "Remove Shorts": "Shorts 숨기기",
-    "Hide all Shorts videos from feeds and recommendations": "Remove Shorts shelves and links",
     "Clean Share URLs": "깨끗한 URL",
-    "Strip tracking params (si, pp, feature) from copied/shared YouTube links": "Remove tracking from share links",
     "Hide Related Videos": "관련 동영상 숨기기",
-    "Remove the related videos panel on watch pages": "Clear the watch-page side rail",
     "Blue Light Filter": "블루라이트 필터",
-    "Apply a warm tint to reduce blue light emission. Configurable intensity.": "Warm the player for late viewing",
     "Disable Infinite Scroll": "스크롤 제한",
-    "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages": "Stop endless feed loading",
     "Persistent Playback Speed": "지속적인 속도",
-    "Remember your preferred playback speed globally and auto-apply it to every video": "Keep playback speed consistent",
-    "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)": "Read, jump, and export captions",
     "Auto Theater Mode": "자동 시어터",
-    "Automatically enter theater (wide) mode when opening a video": "Open videos in theater view",
-    "Shows a floating mini-player bar at the bottom when you scroll past the video": "Keep controls visible while scrolling",
-    "Adds a search bar above comments to filter and find specific comments": "Filter watch-page comments inline",
-    "Disable Autoplay Next Video": "자동재생 없음",
-    "Prevents the next video from automatically playing when the current one finishes": "Stop the next video from starting",
-    "Automatically skip sponsored segments, intros, outros, and other non-content sections using crowdsourced data": "Skip crowd-marked sponsor segments",
-    "Replace clickbait titles and thumbnails with crowdsourced alternatives from the DeArrow database": "Replace clickbait titles and thumbnails",
-    "Enable verbose diagnostic logging to the console": "Record detailed local diagnostics",
-    "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.": "Track breaks and daily viewing"
+    "Disable Autoplay Next Video": "자동재생 없음"
   },
   "pt_BR": {
     "Remove Shorts": "Ocultar Shorts",
-    "Hide all Shorts videos from feeds and recommendations": "Remove Shorts shelves and links",
     "Clean Share URLs": "URLs limpas",
-    "Strip tracking params (si, pp, feature) from copied/shared YouTube links": "Remove tracking from share links",
     "Hide Related Videos": "Ocultar relacionados",
-    "Remove the related videos panel on watch pages": "Clear the watch-page side rail",
     "Blue Light Filter": "Filtro de luz azul",
-    "Apply a warm tint to reduce blue light emission. Configurable intensity.": "Warm the player for late viewing",
     "Disable Infinite Scroll": "Limitar rolagem",
-    "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages": "Stop endless feed loading",
     "Persistent Playback Speed": "Velocidade persistente",
-    "Remember your preferred playback speed globally and auto-apply it to every video": "Keep playback speed consistent",
-    "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)": "Read, jump, and export captions",
     "Auto Theater Mode": "Modo cinema auto",
-    "Automatically enter theater (wide) mode when opening a video": "Open videos in theater view",
-    "Shows a floating mini-player bar at the bottom when you scroll past the video": "Keep controls visible while scrolling",
-    "Adds a search bar above comments to filter and find specific comments": "Filter watch-page comments inline",
-    "Disable Autoplay Next Video": "Sem reprodução automática",
-    "Prevents the next video from automatically playing when the current one finishes": "Stop the next video from starting",
-    "Automatically skip sponsored segments, intros, outros, and other non-content sections using crowdsourced data": "Skip crowd-marked sponsor segments",
-    "Replace clickbait titles and thumbnails with crowdsourced alternatives from the DeArrow database": "Replace clickbait titles and thumbnails",
-    "Enable verbose diagnostic logging to the console": "Record detailed local diagnostics",
-    "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.": "Track breaks and daily viewing"
+    "Disable Autoplay Next Video": "Sem reprodução automática"
   },
   "ru": {
     "Remove Shorts": "Скрыть Shorts",
-    "Hide all Shorts videos from feeds and recommendations": "Remove Shorts shelves and links",
     "Clean Share URLs": "Чистые URL",
-    "Strip tracking params (si, pp, feature) from copied/shared YouTube links": "Remove tracking from share links",
     "Hide Related Videos": "Скрыть похожие",
-    "Remove the related videos panel on watch pages": "Clear the watch-page side rail",
     "Blue Light Filter": "Фильтр синего света",
-    "Apply a warm tint to reduce blue light emission. Configurable intensity.": "Warm the player for late viewing",
     "Disable Infinite Scroll": "Ограничить прокрутку",
-    "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages": "Stop endless feed loading",
     "Persistent Playback Speed": "Постоянная скорость",
-    "Remember your preferred playback speed globally and auto-apply it to every video": "Keep playback speed consistent",
-    "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)": "Read, jump, and export captions",
     "Auto Theater Mode": "Авто-театр",
-    "Automatically enter theater (wide) mode when opening a video": "Open videos in theater view",
-    "Shows a floating mini-player bar at the bottom when you scroll past the video": "Keep controls visible while scrolling",
-    "Adds a search bar above comments to filter and find specific comments": "Filter watch-page comments inline",
-    "Disable Autoplay Next Video": "Без автовоспроизведения",
-    "Prevents the next video from automatically playing when the current one finishes": "Stop the next video from starting",
-    "Automatically skip sponsored segments, intros, outros, and other non-content sections using crowdsourced data": "Skip crowd-marked sponsor segments",
-    "Replace clickbait titles and thumbnails with crowdsourced alternatives from the DeArrow database": "Replace clickbait titles and thumbnails",
-    "Enable verbose diagnostic logging to the console": "Record detailed local diagnostics",
-    "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.": "Track breaks and daily viewing"
+    "Disable Autoplay Next Video": "Без автовоспроизведения"
   }
 };
 
@@ -4695,7 +4575,6 @@ for (const [locale, messages] of Object.entries(SETTINGS_PANEL_TRANSLATIONS)) Ob
 
 const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
   de: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: 'NEU',
     STALE: 'VERALTET',
     '{days} days since the newest rendered upload on this card': 'Seit {days} Tagen kein neuer Upload auf dieser Karte',
@@ -4750,7 +4629,6 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Most popular (views)': 'Am beliebtesten (Aufrufe)'
   },
   es: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: 'NUEVO',
     STALE: 'ANTIGUO',
     '{days} days since the newest rendered upload on this card': 'Han pasado {days} días desde la carga más reciente mostrada en esta tarjeta',
@@ -4805,7 +4683,6 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Most popular (views)': 'Más populares (vistas)'
   },
   fr: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: 'NOUVEAU',
     STALE: 'ANCIEN',
     '{days} days since the newest rendered upload on this card': '{days} jours depuis la mise en ligne la plus récente affichée sur cette carte',
@@ -4860,7 +4737,6 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Most popular (views)': 'Plus populaires (vues)'
   },
   it: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: 'NUOVO',
     STALE: 'VECCHIO',
     '{days} days since the newest rendered upload on this card': '{days} giorni dall’ultimo caricamento mostrato su questa scheda',
@@ -4915,7 +4791,6 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Most popular (views)': 'Più popolari (visualizzazioni)'
   },
   pt_BR: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: 'NOVO',
     STALE: 'ANTIGO',
     '{days} days since the newest rendered upload on this card': '{days} dias desde o upload mais recente exibido neste cartão',
@@ -4970,7 +4845,6 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Most popular (views)': 'Mais populares (visualizações)'
   },
   ru: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: 'НОВОЕ',
     STALE: 'НЕАКТУАЛЬНО',
     '{days} days since the newest rendered upload on this card': 'Прошло дней с последней загрузки на этой карточке: {days}',
@@ -5025,7 +4899,6 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Most popular (views)': 'Самые популярные (просмотры)'
   },
   ja: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: '新着',
     STALE: '古い',
     '{days} days since the newest rendered upload on this card': 'このカードで最新のアップロードが表示されてから {days} 日',
@@ -5080,7 +4953,6 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Most popular (views)': '人気順（再生回数）'
   },
   ko: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: '새로움',
     STALE: '오래됨',
     '{days} days since the newest rendered upload on this card': '이 카드에 최신 업로드가 표시된 후 {days}일',
@@ -5135,7 +5007,6 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Most popular (views)': '인기순(조회수)'
   },
   ar: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: 'جديد',
     STALE: 'قديم',
     '{days} days since the newest rendered upload on this card': '{days} يومًا منذ أحدث تحميل معروض على هذه البطاقة',
@@ -5190,7 +5061,6 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Most popular (views)': 'الأكثر شعبية (المشاهدات)'
   },
   zh_CN: {
-    'subscription-groups:fallback': 'subscription-groups:fallback',
     NEW: '新',
     STALE: '过时',
     '{days} days since the newest rendered upload on this card': '此卡片显示的最新上传已过去 {days} 天',
@@ -11074,7 +10944,20 @@ for (const [locale, messages] of Object.entries(DOWNLOAD_OPEN_FOLDER_TRANSLATION
 const PROOFED_KEY_TRANSLATIONS = {
   ar: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} عناصر" },
-    settingsSearchSectionMatchesTplOne: { en: "{count} match", message: "تطابق واحد ({count})" }
+    settingsSearchSectionMatchesTplOne: { en: "{count} match", message: "تطابق واحد ({count})" },
+    videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel أو @handle" },
+    videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel أو @handle" },
+    languageAr: { en: "العربية (Arabic)", message: "العربية" },
+    languageEn: { en: "English", message: "الإنجليزية" },
+    languageDe: { en: "Deutsch (German)", message: "Deutsch (الألمانية)" },
+    languageEs: { en: "Español (Spanish)", message: "Español (الإسبانية)" },
+    languageFr: { en: "Français (French)", message: "Français (الفرنسية)" },
+    languageIt: { en: "Italiano (Italian)", message: "Italiano (الإيطالية)" },
+    languageJa: { en: "日本語 (Japanese)", message: "日本語 (اليابانية)" },
+    languageKo: { en: "한국어 (Korean)", message: "한국어 (الكورية)" },
+    languagePtBr: { en: "Português (Brazilian Portuguese)", message: "Português (البرتغالية البرازيلية)" },
+    languageRu: { en: "Русский (Russian)", message: "Русский (الروسية)" },
+    languageZhCn: { en: "简体中文 (Simplified Chinese)", message: "简体中文 (الصينية المبسطة)" }
   },
   de: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} Elemente" },
@@ -11082,14 +10965,40 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Legt einen warmen Farbton über das Bild, um den Blaulichtanteil zu verringern. Die Intensität ist einstellbar." },
     feature_disableAutoplayNext_desc: { en: "Prevents the next video from automatically playing when the current one finishes", message: "Verhindert, dass das nächste Video automatisch startet, wenn das aktuelle zu Ende ist" },
     settingsSectionTiming: { en: "Timing", message: "Zeitsteuerung" },
-    spCategory_watch_player: { en: "Video Player", message: "Video-Player" }
+    spCategory_watch_player: { en: "Video Player", message: "Video-Player" },
+    feature_removeAllShorts_desc: { en: "Hide all Shorts videos from feeds and recommendations", message: "Blendet alle Shorts-Videos in Feeds und Empfehlungen aus" },
+    feature_cleanShareUrls_desc: { en: "Strip tracking params (si, pp, feature) from copied/shared YouTube links", message: "Entfernt Tracking-Parameter (si, pp, feature) aus kopierten und geteilten YouTube-Links" },
+    feature_hideRelatedVideos_desc: { en: "Remove the related videos panel on watch pages", message: "Entfernt die Leiste mit verwandten Videos auf der Wiedergabeseite" },
+    feature_disableInfiniteScroll_desc: { en: "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages", message: "Ersetzt das endlose Scrollen auf Startseite, Suche und Abos durch eine Schaltfläche „Mehr laden“" },
+    feature_persistentSpeed_desc: { en: "Remember your preferred playback speed globally and auto-apply it to every video", message: "Merkt sich deine bevorzugte Wiedergabegeschwindigkeit und wendet sie automatisch auf jedes Video an" },
+    feature_transcriptViewer_desc: { en: "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)", message: "Fügt der Seitenleiste ein anklickbares Transkript mit Sprüngen zu Zeitmarken und Export hinzu (txt/srt/Zwischenablage/LLM-Prompt)" },
+    feature_autoTheaterMode_desc: { en: "Automatically enter theater (wide) mode when opening a video", message: "Wechselt beim Öffnen eines Videos automatisch in den Kinomodus (breite Ansicht)" },
+    feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Zeigt unten eine schwebende Mini-Player-Leiste, wenn du über das Video hinaus scrollst" },
+    feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Fügt über den Kommentaren eine Suchleiste hinzu, mit der du bestimmte Kommentare filtern und finden kannst" },
+    feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Schreibt ausführliche Diagnoseprotokolle in die Konsole" },
+    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Erinnert alle N Minuten aktiver Wiedergabe an eine Pause, dazu ein optionales Tageslimit für die Wiedergabezeit. Die Timer laufen beim Wechsel zwischen YouTube-Seiten weiter." },
+    videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel oder @handle" },
+    videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel oder @handle" }
   },
   es: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} elementos" },
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Aplica un tinte cálido para reducir la emisión de luz azul. La intensidad es configurable." },
     feature_disableAutoplayNext_desc: { en: "Prevents the next video from automatically playing when the current one finishes", message: "Evita que el siguiente video se reproduzca automáticamente cuando termina el actual" },
     spCategory_watch_player: { en: "Video Player", message: "Reproductor de vídeo" },
-    stickyVideoResizePanelsLabel: { en: "Resize Theater Split panels", message: "Cambiar el tamaño de los paneles de Modo cine dividido" }
+    stickyVideoResizePanelsLabel: { en: "Resize Theater Split panels", message: "Cambiar el tamaño de los paneles de Modo cine dividido" },
+    feature_removeAllShorts_desc: { en: "Hide all Shorts videos from feeds and recommendations", message: "Oculta todos los videos de Shorts de los feeds y las recomendaciones" },
+    feature_cleanShareUrls_desc: { en: "Strip tracking params (si, pp, feature) from copied/shared YouTube links", message: "Quita los parámetros de seguimiento (si, pp, feature) de los enlaces de YouTube que copias o compartes" },
+    feature_hideRelatedVideos_desc: { en: "Remove the related videos panel on watch pages", message: "Quita el panel de videos relacionados de la página de reproducción" },
+    feature_disableInfiniteScroll_desc: { en: "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages", message: "Sustituye el desplazamiento infinito por un botón «Cargar más» en las páginas de inicio, búsqueda y suscripciones" },
+    feature_persistentSpeed_desc: { en: "Remember your preferred playback speed globally and auto-apply it to every video", message: "Recuerda tu velocidad de reproducción preferida y la aplica automáticamente a cada video" },
+    feature_transcriptViewer_desc: { en: "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)", message: "Agrega a la barra lateral una transcripción en la que puedes hacer clic, con saltos por marcas de tiempo y exportación (txt/srt/portapapeles/prompt para LLM)" },
+    feature_autoTheaterMode_desc: { en: "Automatically enter theater (wide) mode when opening a video", message: "Activa automáticamente el modo cine (vista ancha) al abrir un video" },
+    feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Muestra una barra flotante de reproductor mini en la parte inferior cuando te desplazas más allá del video" },
+    feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Agrega una barra de búsqueda sobre los comentarios para filtrarlos y encontrar los que buscas" },
+    feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Activa registros de diagnóstico detallados en la consola" },
+    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Te recuerda tomar un descanso cada N minutos de reproducción activa, con un límite diario opcional de tiempo de visualización. Los temporizadores siguen corriendo al pasar de una página de YouTube a otra." },
+    videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel o @handle" },
+    videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel o @handle" }
   },
   fr: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} éléments" },
@@ -11099,7 +11008,20 @@ const PROOFED_KEY_TRANSLATIONS = {
     qtGroup_Focus: { en: "Focus", message: "Concentration" },
     settingsSectionSurfaces: { en: "Surfaces", message: "Zones" },
     stickyVideoResizePanelsLabel: { en: "Resize Theater Split panels", message: "Redimensionner les panneaux du Mode cinéma divisé" },
-    welcomePresetFocusTitle: { en: "Focus", message: "Concentration" }
+    welcomePresetFocusTitle: { en: "Focus", message: "Concentration" },
+    feature_removeAllShorts_desc: { en: "Hide all Shorts videos from feeds and recommendations", message: "Masque toutes les vidéos Shorts dans les flux et les recommandations" },
+    feature_cleanShareUrls_desc: { en: "Strip tracking params (si, pp, feature) from copied/shared YouTube links", message: "Supprime les paramètres de suivi (si, pp, feature) des liens YouTube que vous copiez ou partagez" },
+    feature_hideRelatedVideos_desc: { en: "Remove the related videos panel on watch pages", message: "Supprime le panneau des vidéos suggérées sur la page de visionnage" },
+    feature_disableInfiniteScroll_desc: { en: "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages", message: "Remplace le défilement infini par un bouton « Charger plus » sur les pages Accueil, Recherche et Abonnements" },
+    feature_persistentSpeed_desc: { en: "Remember your preferred playback speed globally and auto-apply it to every video", message: "Mémorise votre vitesse de lecture préférée et l’applique automatiquement à chaque vidéo" },
+    feature_transcriptViewer_desc: { en: "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)", message: "Ajoute dans la barre latérale une transcription cliquable, avec navigation par horodatage et export (txt/srt/presse-papiers/prompt LLM)" },
+    feature_autoTheaterMode_desc: { en: "Automatically enter theater (wide) mode when opening a video", message: "Passe automatiquement en mode cinéma (affichage large) à l’ouverture d’une vidéo" },
+    feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Affiche en bas de l’écran une barre de mini-lecteur flottante lorsque vous faites défiler la page au-delà de la vidéo" },
+    feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Ajoute une barre de recherche au-dessus des commentaires pour les filtrer et retrouver ceux qui vous intéressent" },
+    feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Active une journalisation de diagnostic détaillée dans la console" },
+    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Vous rappelle de faire une pause toutes les N minutes de lecture active, avec une limite quotidienne de visionnage facultative. Les minuteurs continuent quand vous passez d’une page YouTube à l’autre." },
+    videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel ou @handle" },
+    videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel ou @handle" }
   },
   it: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} elementi" },
@@ -11111,7 +11033,18 @@ const PROOFED_KEY_TRANSLATIONS = {
     settingsSearchSectionMatchesTplOther: { en: "{count} matches", message: "{count} risultati" },
     spCategory_watch_player: { en: "Video Player", message: "Player video" },
     stickyVideoResizePanelsLabel: { en: "Resize Theater Split panels", message: "Ridimensiona i pannelli della Modalità cinema divisa" },
-    welcomePresetFocusTitle: { en: "Focus", message: "Concentrazione" }
+    welcomePresetFocusTitle: { en: "Focus", message: "Concentrazione" },
+    feature_removeAllShorts_desc: { en: "Hide all Shorts videos from feeds and recommendations", message: "Nasconde tutti i video Shorts dai feed e dai suggerimenti" },
+    feature_cleanShareUrls_desc: { en: "Strip tracking params (si, pp, feature) from copied/shared YouTube links", message: "Rimuove i parametri di tracciamento (si, pp, feature) dai link di YouTube che copi o condividi" },
+    feature_hideRelatedVideos_desc: { en: "Remove the related videos panel on watch pages", message: "Rimuove il pannello dei video correlati dalla pagina di visione" },
+    feature_disableInfiniteScroll_desc: { en: "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages", message: "Sostituisce lo scorrimento infinito con un pulsante «Carica altro» nelle pagine Home, Ricerca e Iscrizioni" },
+    feature_persistentSpeed_desc: { en: "Remember your preferred playback speed globally and auto-apply it to every video", message: "Ricorda la tua velocità di riproduzione preferita e la applica automaticamente a ogni video" },
+    feature_transcriptViewer_desc: { en: "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)", message: "Aggiunge alla barra laterale una trascrizione cliccabile, con salti ai timestamp ed esportazione (txt/srt/appunti/prompt LLM)" },
+    feature_autoTheaterMode_desc: { en: "Automatically enter theater (wide) mode when opening a video", message: "Attiva automaticamente la modalità teatro (vista larga) quando apri un video" },
+    feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Mostra in basso una barra mini player fluttuante quando scorri oltre il video" },
+    feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Aggiunge una barra di ricerca sopra i commenti per filtrarli e trovare quelli che cerchi" },
+    feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Attiva un log diagnostico dettagliato nella console" },
+    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Ti ricorda di fare una pausa ogni N minuti di riproduzione attiva, con un limite giornaliero di visione facoltativo. I timer continuano quando passi da una pagina di YouTube all’altra." }
   },
   ja: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} 項目" },
@@ -11132,7 +11065,9 @@ const PROOFED_KEY_TRANSLATIONS = {
     resultsCountTpl: { en: "{count} {controls}", message: "{count} 件の{controls}" },
     settingsSearchSectionMatchesTplOne: { en: "{count} match", message: "{count} 件一致" },
     settingsSearchSectionMatchesTplOther: { en: "{count} matches", message: "{count} 件一致" },
-    videoHiderKeywordsPlaceholder: { en: "reaction, unboxing, prank, shorts…", message: "リアクション、開封、ドッキリ、shorts…" }
+    videoHiderKeywordsPlaceholder: { en: "reaction, unboxing, prank, shorts…", message: "リアクション、開封、ドッキリ、shorts…" },
+    videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel または @handle" },
+    videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel または @handle" }
   },
   ko: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count}개 항목" },
@@ -11150,13 +11085,26 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_persistentSpeed_desc: { en: "Remember your preferred playback speed globally and auto-apply it to every video", message: "선호하는 재생 속도를 전체 동영상에 대해 기억하고 모든 동영상에 자동으로 적용합니다" },
     feature_removeAllShorts_desc: { en: "Hide all Shorts videos from feeds and recommendations", message: "피드와 추천에서 모든 Shorts 동영상을 숨깁니다" },
     feature_transcriptViewer_desc: { en: "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)", message: "사이드바에 클릭할 수 있는 스크립트 패널을 추가하고, 타임스탬프 이동과 내보내기(txt/srt/클립보드/LLM 프롬프트)를 지원합니다" },
-    videoHiderKeywordsPlaceholder: { en: "reaction, unboxing, prank, shorts…", message: "리액션, 언박싱, 몰래카메라, 쇼츠…" }
+    videoHiderKeywordsPlaceholder: { en: "reaction, unboxing, prank, shorts…", message: "리액션, 언박싱, 몰래카메라, 쇼츠…" },
+    videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel 또는 @handle" },
+    videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel 또는 @handle" }
   },
   pt_BR: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} itens" },
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Aplica um tom quente para reduzir a emissão de luz azul. A intensidade é configurável." },
     feature_disableAutoplayNext_desc: { en: "Prevents the next video from automatically playing when the current one finishes", message: "Impede que o próximo vídeo seja reproduzido automaticamente quando o atual termina" },
-    stickyVideoResizePanelsLabel: { en: "Resize Theater Split panels", message: "Redimensionar painéis da Divisão em Modo Cinema" }
+    stickyVideoResizePanelsLabel: { en: "Resize Theater Split panels", message: "Redimensionar painéis da Divisão em Modo Cinema" },
+    feature_removeAllShorts_desc: { en: "Hide all Shorts videos from feeds and recommendations", message: "Oculta todos os vídeos Shorts dos feeds e das recomendações" },
+    feature_cleanShareUrls_desc: { en: "Strip tracking params (si, pp, feature) from copied/shared YouTube links", message: "Remove os parâmetros de rastreamento (si, pp, feature) dos links do YouTube que você copia ou compartilha" },
+    feature_hideRelatedVideos_desc: { en: "Remove the related videos panel on watch pages", message: "Remove o painel de vídeos relacionados da página de exibição" },
+    feature_disableInfiniteScroll_desc: { en: "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages", message: "Substitui a rolagem infinita por um botão “Carregar mais” nas páginas Início, Pesquisa e Inscrições" },
+    feature_persistentSpeed_desc: { en: "Remember your preferred playback speed globally and auto-apply it to every video", message: "Lembra a sua velocidade de reprodução preferida e a aplica automaticamente a todos os vídeos" },
+    feature_transcriptViewer_desc: { en: "Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)", message: "Adiciona à barra lateral uma transcrição clicável, com saltos por marcação de tempo e exportação (txt/srt/área de transferência/prompt de LLM)" },
+    feature_autoTheaterMode_desc: { en: "Automatically enter theater (wide) mode when opening a video", message: "Ativa automaticamente o modo cinema (visualização larga) ao abrir um vídeo" },
+    feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Mostra uma barra flutuante de mini player na parte inferior quando você rola a página além do vídeo" },
+    feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Adiciona uma barra de pesquisa acima dos comentários para filtrá-los e encontrar os que você procura" },
+    feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Ativa registros de diagnóstico detalhados no console" },
+    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Lembra você de fazer uma pausa a cada N minutos de reprodução ativa, com um limite diário opcional de tempo assistido. Os temporizadores continuam quando você passa de uma página do YouTube para outra." }
   },
   ru: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "Элементов: {count}" },
@@ -11177,13 +11125,20 @@ const PROOFED_KEY_TRANSLATIONS = {
     settingsSearchSectionMatchesTplOne: { en: "{count} match", message: "Совпадений: {count}" },
     settingsSearchSectionMatchesTplOther: { en: "{count} matches", message: "Совпадений: {count}" },
     spCategory_watch_player: { en: "Video Player", message: "Видеоплеер" },
-    stickyVideoResizePanelsLabel: { en: "Resize Theater Split panels", message: "Изменить размер панелей разделённого режима кинотеатра" }
+    stickyVideoResizePanelsLabel: { en: "Resize Theater Split panels", message: "Изменить размер панелей разделённого режима кинотеатра" },
+    videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel или @handle" },
+    videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel или @handle" }
   },
   zh_CN: {
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} 项" },
     settingsSearchSectionMatchesTplOne: { en: "{count} match", message: "{count} 个匹配" },
     settingsSearchSectionMatchesTplOther: { en: "{count} matches", message: "{count} 个匹配" },
-    videoHiderKeywordsPlaceholder: { en: "reaction, unboxing, prank, shorts…", message: "反应视频、开箱、整蛊、shorts…" }
+    videoHiderKeywordsPlaceholder: { en: "reaction, unboxing, prank, shorts…", message: "反应视频、开箱、整蛊、shorts…" },
+    videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel 或 @handle" },
+    videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel 或 @handle" },
+    languageAr: { en: "العربية (Arabic)", message: "العربية (阿拉伯语)" },
+    languageEn: { en: "English", message: "英语" },
+    languageZhCn: { en: "简体中文 (Simplified Chinese)", message: "简体中文" }
   }
 };
 

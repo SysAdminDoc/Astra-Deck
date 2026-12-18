@@ -4865,7 +4865,7 @@
     "message": "استيراد القواعد"
   },
   "languageAr": {
-    "message": "العربية (Arabic)"
+    "message": "العربية"
   },
   "languageAuto": {
     "message": "تلقائي (افتراضي المتصفح)"
@@ -4877,31 +4877,31 @@
     "message": "{language} — {percent}% translated"
   },
   "languageDe": {
-    "message": "Deutsch (German)"
+    "message": "Deutsch (الألمانية)"
   },
   "languageEn": {
-    "message": "English"
+    "message": "الإنجليزية"
   },
   "languageEs": {
-    "message": "Español (Spanish)"
+    "message": "Español (الإسبانية)"
   },
   "languageFr": {
-    "message": "Français (French)"
+    "message": "Français (الفرنسية)"
   },
   "languageIt": {
-    "message": "Italiano (Italian)"
+    "message": "Italiano (الإيطالية)"
   },
   "languageJa": {
-    "message": "日本語 (Japanese)"
+    "message": "日本語 (اليابانية)"
   },
   "languageKo": {
-    "message": "한국어 (Korean)"
+    "message": "한국어 (الكورية)"
   },
   "languagePtBr": {
-    "message": "Português (Brazilian Portuguese)"
+    "message": "Português (البرتغالية البرازيلية)"
   },
   "languageRu": {
-    "message": "Русский (Russian)"
+    "message": "Русский (الروسية)"
   },
   "languageSelectLabel": {
     "message": "لغة العرض"
@@ -4910,7 +4910,7 @@
     "message": "لغة العرض"
   },
   "languageZhCn": {
-    "message": "简体中文 (Simplified Chinese)"
+    "message": "简体中文 (الصينية المبسطة)"
   },
   "likeViewRatioAriaTpl": {
     "message": "نسبة الإعجاب {ratio}% بناءً على {likes} إعجاب و{views} مشاهدة"
@@ -7181,9 +7181,6 @@
   "subscriptionArchiveUnavailable": {
     "message": "تطبيق Astra Downloader المساند غير متاح."
   },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
-  },
   "subscriptionChannelPlural": {
     "message": "قنوات"
   },
@@ -8433,7 +8430,7 @@
     "message": "القائمة المسموح بها"
   },
   "videoHiderChannelAllowlistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel أو @handle"
   },
   "videoHiderChannelAllowlistToggle": {
     "message": "استخدام وضع القائمة المسموح بها للقنوات"
@@ -8460,7 +8457,7 @@
     "message": "قائمة الحظر"
   },
   "videoHiderChannelBlocklistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel أو @handle"
   },
   "videoHiderChannelListCount": {
     "message": "{count} في قائمتك"

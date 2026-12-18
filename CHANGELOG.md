@@ -33,6 +33,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - You can reach Video Hider's hide and mark-watched buttons with Tab, and screen readers announce them with the video's title. The X's tooltip is also in your language now when channel blocking is off.
 - Closing the quick links launcher turns off Edit links in every language. With the browser set to anything but English, the button stayed announced as pressed after the menu left edit mode.
 - A lot more of Astra shows up in your language. With the browser set to anything but English, button labels, tooltips and status text in about 40 features stayed in English. That included the per-channel SponsorBlock categories, chapter buttons, the playlist tools, Speed Presets, Copy title, the Watch Later and screenshot buttons, the Reddit panel and the hit and miss counts in Diagnostics. The transcript batch queue now says where each video came from in words (Playlist, On screen) instead of an internal name.
+- In German, Spanish, French, Italian and Brazilian Portuguese, 11 feature descriptions in the settings panel were an old English line rather than a translation. Remove Shorts, Clean Share URLs, Comment Search and Digital Wellbeing were among them. All 11 are translated now.
+- The example in Video Hider's channel fields is in your language, and the Arabic and Chinese language pickers write each language's name the way the other languages do.
 
 ### Changed
 - YouTube pages have less to load before Astra starts. The settings panel's code (about 300 KB, the biggest piece of the extension) now loads the first time you open the panel instead of on every page, and the 33 small selector files load as one. Opening the panel from the popup still lands on the setting you asked for.

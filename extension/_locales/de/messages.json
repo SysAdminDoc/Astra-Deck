@@ -2154,7 +2154,7 @@
     "message": "Untertitel automatisch aktivieren"
   },
   "feature_autoTheaterMode_desc": {
-    "message": "Open videos in theater view"
+    "message": "Wechselt beim Öffnen eines Videos automatisch in den Kinomodus (breite Ansicht)"
   },
   "feature_autoTheaterMode_name": {
     "message": "Auto-Kino"
@@ -2340,7 +2340,7 @@
     "message": "Klassischer Player-Stil"
   },
   "feature_cleanShareUrls_desc": {
-    "message": "Remove tracking from share links"
+    "message": "Entfernt Tracking-Parameter (si, pp, feature) aus kopierten und geteilten YouTube-Links"
   },
   "feature_cleanShareUrls_name": {
     "message": "Saubere URLs"
@@ -2412,7 +2412,7 @@
     "message": "Kommentar-Navigator"
   },
   "feature_commentSearch_desc": {
-    "message": "Filter watch-page comments inline"
+    "message": "Fügt über den Kommentaren eine Suchleiste hinzu, mit der du bestimmte Kommentare filtern und finden kannst"
   },
   "feature_commentSearch_name": {
     "message": "Kommentarsuche"
@@ -2604,7 +2604,7 @@
     "message": "DeArrow-Vorschau-Schaltfläche"
   },
   "feature_debugMode_desc": {
-    "message": "Record detailed local diagnostics"
+    "message": "Schreibt ausführliche Diagnoseprotokolle in die Konsole"
   },
   "feature_debugMode_name": {
     "message": "Debug-Modus"
@@ -2622,7 +2622,7 @@
     "message": "Diagnose-Fehlerprotokoll"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "Track breaks and daily viewing"
+    "message": "Erinnert alle N Minuten aktiver Wiedergabe an eine Pause, dazu ein optionales Tageslimit für die Wiedergabezeit. Die Timer laufen beim Wechsel zwischen YouTube-Seiten weiter."
   },
   "feature_digitalWellbeing_name": {
     "message": "Digitales Wohlbefinden"
@@ -2634,7 +2634,7 @@
     "message": "Keine automatische Wiedergabe"
   },
   "feature_disableInfiniteScroll_desc": {
-    "message": "Stop endless feed loading"
+    "message": "Ersetzt das endlose Scrollen auf Startseite, Suche und Abos durch eine Schaltfläche „Mehr laden“"
   },
   "feature_disableInfiniteScroll_name": {
     "message": "Scrollen begrenzen"
@@ -3264,7 +3264,7 @@
     "message": "\"Zur Warteschlange\" auf Thumbnails ausblenden"
   },
   "feature_hideRelatedVideos_desc": {
-    "message": "Clear the watch-page side rail"
+    "message": "Entfernt die Leiste mit verwandten Videos auf der Wiedergabeseite"
   },
   "feature_hideRelatedVideos_name": {
     "message": "Verwandte ausblenden"
@@ -3444,7 +3444,7 @@
     "message": "Energiesparprofil"
   },
   "feature_miniPlayerBar_desc": {
-    "message": "Keep controls visible while scrolling"
+    "message": "Zeigt unten eine schwebende Mini-Player-Leiste, wenn du über das Video hinaus scrollst"
   },
   "feature_miniPlayerBar_name": {
     "message": "Mini-Player-Leiste"
@@ -3624,7 +3624,7 @@
     "message": "Watch-Feed"
   },
   "feature_persistentSpeed_desc": {
-    "message": "Keep playback speed consistent"
+    "message": "Merkt sich deine bevorzugte Wiedergabegeschwindigkeit und wendet sie automatisch auf jedes Video an"
   },
   "feature_persistentSpeed_name": {
     "message": "Dauerhafte Geschwindigkeit"
@@ -3840,7 +3840,7 @@
     "message": "Lautstärke merken"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Remove Shorts shelves and links"
+    "message": "Blendet alle Shorts-Videos in Feeds und Empfehlungen aus"
   },
   "feature_removeAllShorts_name": {
     "message": "Shorts ausblenden"
@@ -4347,7 +4347,7 @@
     "message": "Anbieter für Transkript-Fragen"
   },
   "feature_transcriptViewer_desc": {
-    "message": "Read, jump, and export captions"
+    "message": "Fügt der Seitenleiste ein anklickbares Transkript mit Sprüngen zu Zeitmarken und Export hinzu (txt/srt/Zwischenablage/LLM-Prompt)"
   },
   "feature_transcriptViewer_name": {
     "message": "Transkript-Seitenleiste"
@@ -7181,9 +7181,6 @@
   "subscriptionArchiveUnavailable": {
     "message": "Der Astra Downloader-Begleiter ist nicht verfügbar."
   },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
-  },
   "subscriptionChannelPlural": {
     "message": "Kanäle"
   },
@@ -8433,7 +8430,7 @@
     "message": "Zulassungsliste"
   },
   "videoHiderChannelAllowlistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel oder @handle"
   },
   "videoHiderChannelAllowlistToggle": {
     "message": "Zulassungslisten-Modus für Kanäle verwenden"
@@ -8460,7 +8457,7 @@
     "message": "Sperrliste"
   },
   "videoHiderChannelBlocklistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel oder @handle"
   },
   "videoHiderChannelListCount": {
     "message": "{count} in Ihrer Liste"

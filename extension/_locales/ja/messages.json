@@ -7181,9 +7181,6 @@
   "subscriptionArchiveUnavailable": {
     "message": "Astra Downloader の連携アプリを利用できません。"
   },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
-  },
   "subscriptionChannelPlural": {
     "message": "チャンネル"
   },
@@ -8433,7 +8430,7 @@
     "message": "許可リスト"
   },
   "videoHiderChannelAllowlistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel または @handle"
   },
   "videoHiderChannelAllowlistToggle": {
     "message": "チャンネルの許可リストモードを使用"
@@ -8460,7 +8457,7 @@
     "message": "ブロックリスト"
   },
   "videoHiderChannelBlocklistPlaceholder": {
-    "message": "https://youtube.com/@channel or @handle"
+    "message": "https://youtube.com/@channel または @handle"
   },
   "videoHiderChannelListCount": {
     "message": "リスト内: {count}"

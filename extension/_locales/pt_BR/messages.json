@@ -2154,7 +2154,7 @@
     "message": "Ativar Legendas Automaticamente"
   },
   "feature_autoTheaterMode_desc": {
-    "message": "Open videos in theater view"
+    "message": "Ativa automaticamente o modo cinema (visualização larga) ao abrir um vídeo"
   },
   "feature_autoTheaterMode_name": {
     "message": "Modo cinema auto"
@@ -2340,7 +2340,7 @@
     "message": "Visual Clássico do Player"
   },
   "feature_cleanShareUrls_desc": {
-    "message": "Remove tracking from share links"
+    "message": "Remove os parâmetros de rastreamento (si, pp, feature) dos links do YouTube que você copia ou compartilha"
   },
   "feature_cleanShareUrls_name": {
     "message": "URLs limpas"
@@ -2412,7 +2412,7 @@
     "message": "Navegador de Comentários"
   },
   "feature_commentSearch_desc": {
-    "message": "Filter watch-page comments inline"
+    "message": "Adiciona uma barra de pesquisa acima dos comentários para filtrá-los e encontrar os que você procura"
   },
   "feature_commentSearch_name": {
     "message": "Pesquisar comentários"
@@ -2604,7 +2604,7 @@
     "message": "Botão de Espiar do DeArrow"
   },
   "feature_debugMode_desc": {
-    "message": "Record detailed local diagnostics"
+    "message": "Ativa registros de diagnóstico detalhados no console"
   },
   "feature_debugMode_name": {
     "message": "Modo de depuração"
@@ -2622,7 +2622,7 @@
     "message": "Registro de Erros de Diagnóstico"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "Track breaks and daily viewing"
+    "message": "Lembra você de fazer uma pausa a cada N minutos de reprodução ativa, com um limite diário opcional de tempo assistido. Os temporizadores continuam quando você passa de uma página do YouTube para outra."
   },
   "feature_digitalWellbeing_name": {
     "message": "Bem-estar digital"
@@ -2634,7 +2634,7 @@
     "message": "Sem reprodução automática"
   },
   "feature_disableInfiniteScroll_desc": {
-    "message": "Stop endless feed loading"
+    "message": "Substitui a rolagem infinita por um botão “Carregar mais” nas páginas Início, Pesquisa e Inscrições"
   },
   "feature_disableInfiniteScroll_name": {
     "message": "Limitar rolagem"
@@ -3264,7 +3264,7 @@
     "message": "Ocultar \"Adicionar à Fila\" nas Miniaturas"
   },
   "feature_hideRelatedVideos_desc": {
-    "message": "Clear the watch-page side rail"
+    "message": "Remove o painel de vídeos relacionados da página de exibição"
   },
   "feature_hideRelatedVideos_name": {
     "message": "Ocultar relacionados"
@@ -3444,7 +3444,7 @@
     "message": "Perfil de Baixo Consumo"
   },
   "feature_miniPlayerBar_desc": {
-    "message": "Keep controls visible while scrolling"
+    "message": "Mostra uma barra flutuante de mini player na parte inferior quando você rola a página além do vídeo"
   },
   "feature_miniPlayerBar_name": {
     "message": "Barra de mini player"
@@ -3624,7 +3624,7 @@
     "message": "Feed de Exibição"
   },
   "feature_persistentSpeed_desc": {
-    "message": "Keep playback speed consistent"
+    "message": "Lembra a sua velocidade de reprodução preferida e a aplica automaticamente a todos os vídeos"
   },
   "feature_persistentSpeed_name": {
     "message": "Velocidade persistente"
@@ -3840,7 +3840,7 @@
     "message": "Lembrar Volume"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Remove Shorts shelves and links"
+    "message": "Oculta todos os vídeos Shorts dos feeds e das recomendações"
   },
   "feature_removeAllShorts_name": {
     "message": "Ocultar Shorts"
@@ -4347,7 +4347,7 @@
     "message": "Provedor para perguntas sobre a transcrição"
   },
   "feature_transcriptViewer_desc": {
-    "message": "Read, jump, and export captions"
+    "message": "Adiciona à barra lateral uma transcrição clicável, com saltos por marcação de tempo e exportação (txt/srt/área de transferência/prompt de LLM)"
   },
   "feature_transcriptViewer_name": {
     "message": "Barra lateral de transcrição"
@@ -7180,9 +7180,6 @@
   },
   "subscriptionArchiveUnavailable": {
     "message": "O complemento Astra Downloader não está disponível."
-  },
-  "subscriptionBatchFallbackLabel": {
-    "message": "subscription-groups:fallback"
   },
   "subscriptionChannelPlural": {
     "message": "canais"

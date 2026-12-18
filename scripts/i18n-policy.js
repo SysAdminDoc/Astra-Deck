@@ -62,10 +62,63 @@ const REVIEWED_EXACT_MESSAGES = Object.freeze([
     // translated sentences. Dashes, semicolons and a second full stop between
     // the sentences read wrong once both halves were translated, so most
     // catalogues use this exact shape.
-    'Astra Downloader: {error} {advice}'
+    'Astra Downloader: {error} {advice}',
+    // YouTube's own product names, which YouTube leaves in English in every
+    // language this extension ships (Japanese included, for Shorts).
+    'YouTube Premium',
+    'YouTube Studio',
+    'Shorts',
+    // The build name on the welcome screen, a brand and a colon, file format
+    // acronyms, the version prefix, and the millisecond symbol.
+    'GitHub-Full',
+    'DeArrow: {mode}',
+    'API',
+    'CSV',
+    'OPML',
+    'v',
+    '{feature}: {ms}ms'
 ]);
 
+// English text that is also the right word in one target language, checked
+// per locale. Keyed by locale so a real miss in any other catalogue still
+// counts: "Home" is what Italian YouTube says, but Spanish has to translate it.
+// Reviewed 2026-12-18 against each catalogue's other copy and YouTube's own
+// wording in that language.
+const REVIEWED_IDENTICAL_BY_LOCALE = Object.freeze({
+    de: Object.freeze([
+        'Original', 'Feed', 'Global', 'Downloader', 'offline', 'Video', 'Gaming', 'Player',
+        'Format', 'Community', 'Status', 'Downloads', 'Auth', 'live', 'Live', 'LIVE',
+        'Start · 0:00', 'Dashboard', 'Astra Deck: Dashboard', 'System'
+    ]),
+    // Spanish keeps "Watch Feed" as the feature's name in every string that
+    // mentions it ("Agregar al Watch Feed").
+    es: Object.freeze([
+        'Original', 'Feed', 'Global', 'Local', 'Video', 'Gaming', 'intro', 'host {host}',
+        'est.', 'Sub', 'control', 'Error', 'General', '{count} videos',
+        'Watch Feed', 'Watch Feed · {count}'
+    ]),
+    fr: Object.freeze([
+        'Original', 'Global', 'Local', 'intro', 'outro', 'sponsor', 'est.', 'Format',
+        'Playlists', 'budget {used}/{limit}', '{count} services', 'Maintenance',
+        'Interaction', 'Extension', 'Sections', 'Note', 'Question', 'minutes'
+    ]),
+    it: Object.freeze([
+        'Feed', 'Downloader', 'offline', 'Video', 'Gaming', 'Player', 'Community', 'intro', 'outro',
+        'sponsor', 'host {host}', 'budget {used}/{limit}', 'cache {state}', 'driver',
+        'legacy', 'Home', 'Privacy', '{count} err', 'Mirror (sponsorblock.kavin.rocks)'
+    ]),
+    pt_BR: Object.freeze([
+        'Original', 'Feed', 'Global', 'Local', 'Downloader', 'offline', 'Player',
+        'host {host}', 'est.', 'Playlists', 'Status', 'Sub', 'Downloads', 'cache {state}',
+        '{count} item'
+    ]),
+    ja: Object.freeze(['Q&A']),
+    ko: Object.freeze(['Q&A'])
+});
+
 const DO_NOT_TRANSLATE_MESSAGES = new Set(REVIEWED_EXACT_MESSAGES);
+const REVIEWED_BY_LOCALE = new Map(Object.entries(REVIEWED_IDENTICAL_BY_LOCALE)
+    .map(([locale, messages]) => [locale, new Set(messages)]));
 const FEATURE_MESSAGE_RE = /^feature_[A-Za-z0-9_]+_(name|desc)$/;
 
 function messageText(value) {
@@ -76,8 +129,20 @@ function isFeatureMessageKey(key) {
     return FEATURE_MESSAGE_RE.test(key);
 }
 
-function isIntentionallyIdenticalMessage(message) {
-    return DO_NOT_TRANSLATE_MESSAGES.has(messageText(message));
+// A template made only of placeholders and punctuation ("{enabled}/{total}",
+// "{quality} · {size}") has no words to translate, so it reads the same in
+// every catalogue.
+function isPlaceholderOnlyMessage(message) {
+    const text = messageText(message);
+    return /\{[^}]+\}/.test(text) && !/\p{L}/u.test(text.replace(/\{[^}]*\}/g, ''));
+}
+
+// Without a locale, only the rules that hold in every catalogue apply.
+function isIntentionallyIdenticalMessage(message, locale = '') {
+    const text = messageText(message);
+    return DO_NOT_TRANSLATE_MESSAGES.has(text)
+        || isPlaceholderOnlyMessage(text)
+        || Boolean(locale && REVIEWED_BY_LOCALE.get(locale)?.has(text));
 }
 
 function missingProtectedTerms(sourceMessage, translatedMessage) {
@@ -91,7 +156,9 @@ function missingProtectedTerms(sourceMessage, translatedMessage) {
 module.exports = {
     DO_NOT_TRANSLATE_TERMS,
     REVIEWED_EXACT_MESSAGES,
+    REVIEWED_IDENTICAL_BY_LOCALE,
     isFeatureMessageKey,
     isIntentionallyIdenticalMessage,
+    isPlaceholderOnlyMessage,
     missingProtectedTerms
 };
