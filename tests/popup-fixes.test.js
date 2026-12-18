@@ -1024,14 +1024,21 @@ test('side panel byte formatting scales past MB and matches the popup', () => {
     assert.ok(start > -1, 'sidepanel must define formatBytes');
     const fn = sidepanel.slice(start, sidepanel.indexOf('function formatHumanName', start));
 
-    // Evaluate the real function rather than pinning its text.
-    const formatBytes = new Function(
-        "const BYTE_UNITS = ['B','KB','MB','GB','TB'];" + fn + '; return formatBytes;')();
+    // Evaluate the real function rather than pinning its text, with the side
+    // panel's own formatLocale() reading a stand-in for its language pick.
+    const localeStart = sidepanel.indexOf('function formatLocale');
+    assert.ok(localeStart > -1, 'sidepanel must define formatLocale');
+    const localeFn = sidepanel.slice(localeStart, sidepanel.indexOf('\n}\n', localeStart) + 2);
+    const I18N = { override: null };
+    const formatBytes = new Function('I18N',
+        "const BYTE_UNITS = ['B','KB','MB','GB','TB'];" + localeFn + fn + '; return formatBytes;')(I18N);
     assert.equal(formatBytes(0), '0 B');
     assert.equal(formatBytes(1024), '1 KB');
     assert.match(formatBytes(2 * 1024 ** 3), /\bGB$/,
         'a multi-GB store must not read as thousands of MB');
     assert.match(formatBytes(1024 ** 4), /\bTB$/);
+    I18N.override = 'de';
+    assert.equal(formatBytes(1536), '1,5 KB', 'a language picked in the popup wins over the browser one');
 });
 
 test('a denied host-permission prompt is not reported as a failed save', () => {
