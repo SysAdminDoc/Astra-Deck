@@ -993,8 +993,9 @@ test('the content script re-checks the key it was handed', () => {
     // in the peeled module's closure: the handler has to go through the runtime
     // accessor, not call a bare name ytkit.js does not define.
     const ytkit = fs.readFileSync(path.join(REPO_ROOT, 'extension', 'ytkit.js'), 'utf8');
+    // It asks once the open has settled, since the first open loads the module.
     assert.match(ytkit,
-        /getSettingsPanelRuntime\(\)\?\.requestSettingFocus\?\.\(message\.settingKey\)/,
+        /const runtime = getSettingsPanelRuntime\(\);[\s\S]{0,200}?runtime\.requestSettingFocus\?\.\(message\.settingKey\)/,
         'the handler has to reach the module that owns the requested key');
     assert.match(source, /^            requestSettingFocus,$/m,
         'and the runtime has to export it');

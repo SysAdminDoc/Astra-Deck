@@ -93,26 +93,32 @@ test('settings panel runtime does not memoise null before the module registers',
 
 // The inline copy those comments describe was retired on 2026-10-06. With no
 // module, opening the panel now says it didn't load and builds nothing, and
-// the calls that only refresh or wire an open panel do nothing at all.
-test('without the settings-panel module, an open request reports the panel unavailable', () => {
+// the calls that only refresh or wire an open panel do nothing at all. Since
+// the panel module loads on first open, an open request first tries to load
+// it, so the answer comes back as a promise.
+const LAZY_LOAD_DECLARATIONS = ['SETTINGS_PANEL_MODULE', '_settingsPanelLoad', 'loadSettingsPanelRuntime', 'openSettingsPanelWhenLoaded'];
+
+test('without the settings-panel module, an open request reports the panel unavailable', async () => {
     const { loadDeclarationsFrom } = require('./helpers/monolith');
     const src = fs.readFileSync(YTKIT_PATH, 'utf8');
     const toasts = [];
     const warnings = [];
     const body = { classList: { contains: () => false, toggle() { throw new Error('nothing may mark the body open'); } } };
     const api = loadDeclarationsFrom(src, [
+        ...LAZY_LOAD_DECLARATIONS,
         'reportSettingsPanelUnavailable', 'isSettingsPanelOpen', 'setSettingsPanelOpen',
         'toggleSettingsPanel', 'updateAllToggleStates', 'attachUIEventListeners'
     ], {
         console: { warn: (...args) => warnings.push(args.join(' ')) },
         document: { body, getElementById: () => { throw new Error('nothing may look for a panel to build'); } },
         PANEL_OPEN_CLASS: 'ytkit-panel-open',
+        _settingsPanelRuntimeReady: true,
         getSettingsPanelRuntime: () => null,
         showToast: (message, color) => toasts.push({ message, color }),
         t: (_key, fallback) => fallback
     });
 
-    assert.equal(api.setSettingsPanelOpen(true), false);
+    assert.equal(await api.setSettingsPanelOpen(true), false);
     assert.equal(toasts.length, 1);
     assert.match(toasts[0].message, /settings panel didn't load\. Reload the page/);
     assert.equal(toasts[0].color, '#ef4444');
@@ -131,15 +137,48 @@ test('the toggle path reaches the same notice', async () => {
     const src = fs.readFileSync(YTKIT_PATH, 'utf8');
     const toasts = [];
     const api = loadDeclarationsFrom(src, [
+        ...LAZY_LOAD_DECLARATIONS,
         'reportSettingsPanelUnavailable', 'isSettingsPanelOpen', 'setSettingsPanelOpen', 'toggleSettingsPanel'
     ], {
         console: { warn() {} },
         document: { body: { classList: { contains: () => false } } },
         PANEL_OPEN_CLASS: 'ytkit-panel-open',
+        _settingsPanelRuntimeReady: true,
         getSettingsPanelRuntime: () => null,
         showToast: (message) => toasts.push(message),
         t: (_key, fallback) => fallback
     });
     assert.equal(await api.toggleSettingsPanel(), false);
     assert.equal(toasts.length, 1);
+});
+
+test('a module that fails to load reports the panel unavailable, and one that loads opens it', async () => {
+    const { loadDeclarationsFrom } = require('./helpers/monolith');
+    const src = fs.readFileSync(YTKIT_PATH, 'utf8');
+    const toasts = [];
+    let runtime = null;
+    const asked = [];
+    const load = (ensureFeatureModule) => loadDeclarationsFrom(src, [
+        ...LAZY_LOAD_DECLARATIONS, 'reportSettingsPanelUnavailable', 'setSettingsPanelOpen'
+    ], {
+        console: { warn() {} },
+        _settingsPanelRuntimeReady: true,
+        YTKitCore: { ensureFeatureModule },
+        getSettingsPanelRuntime: () => runtime,
+        showToast: (message) => toasts.push(message),
+        t: (_key, fallback) => fallback
+    });
+
+    const failing = load(async (modulePath) => { asked.push(modulePath); throw new Error('network'); });
+    assert.equal(await failing.setSettingsPanelOpen(true), false);
+    assert.deepEqual(asked, ['features/settings-panel/index.js']);
+    assert.equal(toasts.length, 1, 'a failed load tells the user once');
+
+    const opened = [];
+    const loading = load(async () => {
+        runtime = { setSettingsPanelOpen: (open) => { opened.push(open); return true; } };
+    });
+    assert.equal(await loading.setSettingsPanelOpen(true), true);
+    assert.deepEqual(opened, [true], 'the loaded module opens the panel');
+    assert.equal(toasts.length, 1, 'a successful load shows no notice');
 });

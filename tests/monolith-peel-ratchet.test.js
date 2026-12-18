@@ -98,7 +98,10 @@ test('a retired inline fallback stays a stub, and the gate fails when it grows b
 
 test('with no settings-panel module, opening the panel reports it unavailable instead of building a copy', () => {
     const monolith = fs.readFileSync(path.join(REPO_ROOT, 'extension', 'ytkit.js'), 'utf8');
-    assert.match(monolith, /if \(runtime\?\.setSettingsPanelOpen\) return runtime\.setSettingsPanelOpen\(open\);\n\s+return open \? reportSettingsPanelUnavailable\(\) : false;/);
+    // The first open loads the module and reports it unavailable if that
+    // fails; tests/settings-panel-runtime-latch.test.js drives both outcomes.
+    assert.match(monolith, /if \(runtime\?\.setSettingsPanelOpen\) return runtime\.setSettingsPanelOpen\(open\);[\s\S]{0,200}?if \(!open\) return false;\s*return openSettingsPanelWhenLoaded\(\);/);
+    assert.match(monolith, /if \(runtime\?\.setSettingsPanelOpen\) return runtime\.setSettingsPanelOpen\(true\);\s*return reportSettingsPanelUnavailable\(\);/);
     assert.match(monolith, /t\('settingsPanelUnavailable', /);
     const en = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'extension', '_locales', 'en', 'messages.json'), 'utf8'));
     assert.ok(en.settingsPanelUnavailable?.message, 'the unavailable notice has an English message');
