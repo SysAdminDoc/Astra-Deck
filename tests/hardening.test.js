@@ -4614,28 +4614,80 @@ test('watch progress and watch-time stores enforce deterministic caps on write',
 // ── v3.30.0 P1: Research workspace invariants ──
 
 test('YouTube Takeout watch-history import feeds local analytics with dedupe ledger', () => {
-    assert.match(ytkitSource, /watchTimeImportedEntries:\s*5000/,
-        'watch-time store must cap the imported Takeout dedupe ledger');
-    assert.match(ytkitSource, /const TAKEOUT_WATCH_SECONDS = 60;/,
-        'Takeout imports must use a documented local-only estimate per watched entry');
-    assert.match(ytkitSource, /function normalizeTakeoutWatchTitle\(value\)[\s\S]*replace\(\s*\/\^Watched\\s\+\/i,\s*''\s*\)\.trim\(\)/,
-        'Takeout title normalization must strip the English Takeout "Watched " prefix and trim trailing spaces');
-    assert.match(ytkitSource, /function extractTakeoutVideoId\(value\)[\s\S]*searchParams\.get\('v'\)[\s\S]*\['shorts', 'embed', 'live'\]/,
-        'Takeout importer must resolve video ids from watch, shorts, embed, live, and youtu.be URLs');
-    assert.match(ytkitSource, /function mergeTakeoutWatchHistoryIntoStats\(currentStats, takeoutPayload, nowDate = new Date\(\)\)/,
-        'Takeout importer must merge into the existing watch-time stats shape');
-    assert.match(ytkitSource, /const key = `\$\{entry\.videoId\}@\$\{entry\.watchedAt\}`;[\s\S]*if \(importedLedger\[key\]\)/,
-        'Takeout duplicate handling must merge by video id plus watched timestamp');
-    assert.match(ytkitSource, /mergedDays\[entry\.dayKey\] = \(Number\(mergedDays\[entry\.dayKey\]\) \|\| 0\) \+ entry\.seconds;/,
-        'Takeout merge must rebuild daily totals from surviving imported entries');
+    const {
+        mergeTakeoutWatchHistoryIntoStats, normalizeTakeoutWatchTitle, extractTakeoutVideoId,
+    } = loadTakeoutMerge();
+    const id = 'jNQXAC9IVRw';
+    for (const value of [
+        id,
+        `https://www.youtube.com/watch?v=${id}&t=4`,
+        `https://youtu.be/${id}?si=abc`,
+        `https://www.youtube.com/shorts/${id}`,
+        `https://www.youtube.com/embed/${id}`,
+        `https://www.youtube.com/live/${id}`,
+    ]) {
+        assert.equal(extractTakeoutVideoId(value), id, `a video id must come out of ${value}`);
+    }
+    for (const value of ['', 'https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv', 'https://www.youtube.com/watch?v=short']) {
+        assert.equal(extractTakeoutVideoId(value), '', `no video id may come out of ${JSON.stringify(value)}`);
+    }
+    // English Takeout exports prefix every title with "Watched ".
+    assert.equal(normalizeTakeoutWatchTitle('Watched   Me at the   zoo  '), 'Me at the zoo');
+    assert.equal(normalizeTakeoutWatchTitle(''), 'Untitled YouTube video');
+
+    // Local midday keeps every day key on the same date in any time zone.
+    const now = new Date('2026-08-06T12:00:00');
+    const at = (day, second = 0) => new Date(Date.UTC(2026, 7, day, 12, 0, second)).toISOString();
+    const organic = { days: { '2026-08-01': 100 }, total: 100, imported: {} };
+    const result = mergeTakeoutWatchHistoryIntoStats(organic, { watchHistory: [
+        { titleUrl: `https://www.youtube.com/watch?v=${id}`, time: at(3), title: 'Watched One' },
+        { titleUrl: `https://www.youtube.com/watch?v=${id}`, time: at(3), title: 'Watched One again' },
+        { titleUrl: `https://www.youtube.com/watch?v=${id}`, time: at(4), title: 'Watched One, rewatched' },
+        { titleUrl: `https://www.youtube.com/watch?v=${id}`, time: at(8), title: 'Watched from a skewed clock' },
+        { titleUrl: `https://www.youtube.com/watch?v=${id}`, time: '2026-01-01T12:00:00.000Z', title: 'Watched long ago' },
+        { titleUrl: 'https://www.youtube.com/feed/history', time: at(3), title: 'Not a video' },
+    ] }, now);
+    // One entry per video id and watch time, 60 seconds each.
+    assert.equal(result.parsed, 5, 'the row without a video id is dropped while parsing');
+    assert.equal(result.imported, 2, 'a rewatch at another time is its own entry');
+    assert.equal(result.duplicates, 1, 'the same video at the same time is one entry');
+    assert.equal(result.skipped, 2, 'future-dated and out-of-window entries are skipped');
+    assert.deepEqual(Object.keys(result.stats).sort(), ['days', 'imported', 'total'],
+        'the merge returns the watch-time store shape');
+    // Spread: the merge runs in its own realm, whose objects fail a strict
+    // prototype comparison against literals made here.
+    assert.deepEqual({ ...result.stats.days }, { '2026-08-01': 100, '2026-08-03': 60, '2026-08-04': 60 });
+    assert.equal(result.stats.total, 220);
+    assert.equal(result.stats.imported[`${id}@${at(3)}`].title, 'One');
+
+    // The ledger keeps the newest 5000 entries, and the day totals count only
+    // the entries that survived the cap.
+    const ledger = {};
+    for (let index = 0; index < 5000; index++) {
+        const videoId = `v${String(index).padStart(10, '0')}`;
+        const watchedAt = at(2, index);
+        ledger[`${videoId}@${watchedAt}`] = { videoId, watchedAt, dayKey: '2026-08-02', title: 'Old', seconds: 60 };
+    }
+    const full = { days: { '2026-08-01': 100, '2026-08-02': 5000 * 60 }, total: 100 + 5000 * 60, imported: ledger };
+    const capped = mergeTakeoutWatchHistoryIntoStats(full, [
+        { titleUrl: 'https://www.youtube.com/watch?v=newaaaaaaaa', time: at(3), title: 'Watched New A' },
+        { titleUrl: 'https://www.youtube.com/watch?v=newbbbbbbbb', time: at(3), title: 'Watched New B' },
+    ], now);
+    assert.equal(capped.imported, 2);
+    assert.equal(Object.keys(capped.stats.imported).length, 5000, 'the dedupe ledger is capped at 5000 entries');
+    assert.equal(capped.stats.imported[`v0000000000@${at(2, 0)}`], undefined, 'the oldest entries fall off first');
+    assert.equal(capped.stats.imported[`v0000000001@${at(2, 1)}`], undefined, 'the oldest entries fall off first');
+    assert.deepEqual({ ...capped.stats.days }, { '2026-08-01': 100, '2026-08-02': 4998 * 60, '2026-08-03': 120 });
+    assert.equal(capped.stats.total, 100 + 5000 * 60);
+
+    // What a source check is the right tool for: the importer writes only the
+    // local watch-time store, never fetches, and the panel offers it.
     assert.match(ytkitSource, /StorageManager\.setSync\(STORAGE_KEYS\.watchTime, result\.stats\)/,
         'Takeout import must write only the local watch-time store');
     assert.match(settingsPanelSource, /createPanelActionButton\(\{\s*id: 'ytkit-import-history'/,
         'settings-panel module must expose the Takeout import action');
     assert.doesNotMatch(ytkitSource, /importYouTubeTakeoutWatchHistory[\s\S]{0,2500}fetch\(/,
         'Takeout import must stay local-only and never fetch remote metadata');
-    assert.match(ytkitSource, /const todayKey = formatLocalDateKey\(nowDate\);[\s\S]{0,600}dayKey > todayKey/,
-        'Takeout merge must reject future-dated entries so they cannot evict genuine recent days');
 });
 
 test('localAiSummary checks for Chrome built-in Summarizer and explicitly falls back to BYO providers', () => {
@@ -13319,8 +13371,10 @@ function loadTakeoutMerge() {
     // contiguous and carries no side-effecting top-level initializers, so it
     // can be evaluated wholesale rather than stitched together per helper.
     const source = ytkitSource.slice(capsBegin, end)
-        + '\n; ({ mergeTakeoutWatchHistoryIntoStats, sanitizeWatchTimeStats })';
-    return require('node:vm').runInNewContext(source, { console });
+        + '\n; ({ mergeTakeoutWatchHistoryIntoStats, sanitizeWatchTimeStats, normalizeTakeoutWatchTitle, extractTakeoutVideoId })';
+    // URL is a host global, not a language one: without it extractTakeoutVideoId
+    // silently drops to its regex fallback.
+    return require('node:vm').runInNewContext(source, { console, URL });
 }
 
 test('re-importing an overlapping Takeout export does not double-count watch time', () => {
