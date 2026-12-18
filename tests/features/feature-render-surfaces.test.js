@@ -64,6 +64,13 @@ function renderDocument(resolve = () => []) {
         node.setSelectionRange = () => {};
         node.querySelectorAll = (selector) => collectMatching(node, selector);
         node.querySelector = (selector) => collectMatching(node, selector)[0] || null;
+        // The launcher's edit mode slots its add form in ahead of a divider.
+        node.before = (...nodes) => {
+            const siblings = node.parentElement?.children;
+            if (!siblings) return;
+            for (const inserted of nodes) inserted.parentElement = node.parentElement;
+            siblings.splice(siblings.indexOf(node), 0, ...nodes);
+        };
         // Positioned surfaces clamp themselves against their own measured box.
         node.rect = { ...doc.elementRect };
         node.getBoundingClientRect = () => node.rect;
@@ -574,12 +581,13 @@ test('watchHistoryAnalytics closes the dialog it opened instead of stacking a se
 });
 
 // ── quickLinkMenu ──────────────────────────────────────────────────────
-function quickLinksFixture(quickLinkItems) {
+function quickLinksFixture(quickLinkItems, extraGlobals = {}) {
     const doc = renderDocument(() => []);
     const settings = { quickLinkItems, logoToSubscriptions: false };
     const saved = [];
     const toasts = [];
     const feature = loadFeature('quickLinkMenu', {
+        ...extraGlobals,
         document: doc,
         window: { location: { origin: 'https://www.youtube.com' } },
         URL,
@@ -639,6 +647,27 @@ test('quickLinkMenu builds visible footer controls from shared icons', () => {
         assert.equal(label.style.getPropertyValue('display'), 'none');
         assert.equal(label.style.getPropertyPriority('display'), 'important');
     }
+});
+
+test('quickLinkMenu un-presses Edit links when it closes, in any language', () => {
+    // Closing looked the Edit button up by its English aria-label, so in a
+    // translated browser it stayed pressed after the menu left edit mode.
+    const { feature, parent } = quickLinksFixture('History|/feed/history', {
+        t: (key, fallback) => (key === 'quickLinksEditAria' ? 'Launcher-Links bearbeiten' : fallback)
+    });
+    feature._buildMenu(parent, 'drop');
+    const menu = collect(parent, 'ytkit-ql-drop')[0];
+    const edit = collect(menu, 'ytkit-ql-bottom-btn')
+        .find((button) => button.getAttribute('aria-label') === 'Launcher-Links bearbeiten');
+    assert.ok(edit, 'the Edit control must carry the translated label');
+    edit.onclick({ preventDefault() {}, stopPropagation() {} });
+    assert.equal(edit.getAttribute('aria-pressed'), 'true');
+    assert.equal(menu.classList.contains('ytkit-ql-editing'), true);
+
+    feature._closeMenu(parent);
+
+    assert.equal(menu.classList.contains('ytkit-ql-editing'), false);
+    assert.equal(edit.getAttribute('aria-pressed'), 'false', 'a closed menu must not leave Edit announced as pressed');
 });
 
 test('quickLinkMenu renders one row per valid line and drops the ones it cannot resolve', () => {

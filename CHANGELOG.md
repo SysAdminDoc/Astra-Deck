@@ -31,6 +31,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Switching a sorted Subscriptions feed back to Default after YouTube refreshes the grid puts the videos back in YouTube's order. Videos that load as you scroll after a sort land at the end instead of the top.
 - Subscription Groups recognizes channel handles in any script, like @東京03第2チャンネル. Saved groups are updated once without losing anything, and channels saved under a shortened handle keep showing in their group. OPML and CSV exports now link handle channels to their real pages.
 - You can reach Video Hider's hide and mark-watched buttons with Tab, and screen readers announce them with the video's title. The X's tooltip is also in your language now when channel blocking is off.
+- Closing the quick links launcher turns off Edit links in every language. With the browser set to anything but English, the button stayed announced as pressed after the menu left edit mode.
 
 ### Changed
 - YouTube pages have less to load before Astra starts. The settings panel's code (about 300 KB, the biggest piece of the extension) now loads the first time you open the panel instead of on every page, and the 33 small selector files load as one. Opening the panel from the popup still lands on the setting you asked for.

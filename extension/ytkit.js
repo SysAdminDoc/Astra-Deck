@@ -15762,7 +15762,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 menu.classList.remove('ytkit-ql-editing');
                 const addForm = menu.querySelector('.ytkit-ql-add-form');
                 if (addForm) addForm.style.display = 'none';
-                const editBtn = menu.querySelector('.ytkit-ql-bottom-btn[aria-label="Edit launcher links"]');
+                // By class: the aria-label is translated.
+                const editBtn = menu.querySelector('.ytkit-ql-edit-btn');
                 if (editBtn) editBtn.setAttribute('aria-pressed', 'false');
                 this._setMenuExpanded(parentEl, false);
                 if (returnFocus) {
@@ -16038,7 +16039,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // Edit toggle
                 const editBtn = document.createElement('button');
                 editBtn.type = 'button';
-                editBtn.className = 'ytkit-ql-item ytkit-ql-bottom-btn';
+                editBtn.className = 'ytkit-ql-item ytkit-ql-bottom-btn ytkit-ql-edit-btn';
                 editBtn.title = t('quickLinksEditTitle', 'Edit links');
                 editBtn.setAttribute('aria-label', t('quickLinksEditAria', 'Edit launcher links'));
                 editBtn.setAttribute('aria-pressed', 'false');
