@@ -928,6 +928,51 @@
                     if (hasControls) topRow.dataset.ytkitSplitActionsDocked = '1';
                     else delete topRow.dataset.ytkitSplitActionsDocked;
                 }
+                this._fitSplitOwnerActions(dock);
+                this._watchSplitOwnerWidth(dock);
+            },
+
+            // Like, Download, Watch Feed and the two tool buttons share one row
+            // when they fit. When they don't, Watch Feed folds to its icon first
+            // and Download second (both keep their accessible names). This is
+            // measured rather than set at a breakpoint, because the labels change
+            // length with the locale and the pressed state, and the column
+            // changes width with the window and the divider.
+            _fitSplitOwnerActions(dock = this._splitActionDock) {
+                if (!dock?.isConnected) return;
+                const fitsOneRow = () => {
+                    const rects = Array.from(dock.children)
+                        .map(child => child.getBoundingClientRect())
+                        .filter(rect => rect.width > 0 && rect.height > 0);
+                    if (rects.length < 2) return true;
+                    const tops = rects.map(rect => rect.top);
+                    return Math.max(...tops) - Math.min(...tops) < Math.min(...rects.map(rect => rect.height)) / 2;
+                };
+                for (const level of ['', '1', '2']) {
+                    if (level) dock.dataset.ytkitFit = level;
+                    else delete dock.dataset.ytkitFit;
+                    if (fitsOneRow()) return;
+                }
+            },
+
+            // Re-fit when the column changes width. This watches the scroll
+            // surface rather than the owner card, because a fit changes the
+            // card's height, and resizing an observed box from its own callback
+            // is a ResizeObserver loop.
+            _watchSplitOwnerWidth(dock) {
+                if (typeof ResizeObserver !== 'function') return;
+                const target = this._getBelow() || dock?.parentElement;
+                if (!target || this._splitOwnerResizeTarget === target) return;
+                this._splitOwnerResizeObserver?.disconnect();
+                this._splitOwnerResizeTarget = target;
+                this._splitOwnerWidth = null;
+                this._splitOwnerResizeObserver = new ResizeObserver(entries => {
+                    const width = Math.round(entries[entries.length - 1]?.contentRect?.width || 0);
+                    if (width === this._splitOwnerWidth) return;
+                    this._splitOwnerWidth = width;
+                    this._fitSplitOwnerActions();
+                });
+                this._splitOwnerResizeObserver.observe(target);
             },
 
             _startSplitActionDock() {
@@ -955,6 +1000,10 @@
                 this._splitActionDockTimer = null;
                 this._splitActionDockObserver?.disconnect();
                 this._splitActionDockObserver = null;
+                this._splitOwnerResizeObserver?.disconnect();
+                this._splitOwnerResizeObserver = null;
+                this._splitOwnerResizeTarget = null;
+                this._splitOwnerWidth = null;
                 this._restoreSplitHeader();
 
                 const moved = this._splitActionDockMoved;

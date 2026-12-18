@@ -391,6 +391,122 @@ test('Theater Split keeps the Watch Feed button reachable on VOD and live pages'
     assert.match(css, /\.ytkit-split-live-meta > \.ytkit-watch-feed-btn\[aria-pressed="true"\] \{/);
 });
 
+test('Theater Split folds owner action labels only as far as one row needs', () => {
+    // The labeled row needs about 480 px and the column opens at 392 to 464 px,
+    // so the actions wrapped to a second row. Watch Feed folds first, Download
+    // only when the column is narrower still, and a wider column brings the
+    // labels back.
+    delete require.cache[require.resolve('../../extension/features/sticky-video-header/index.js')];
+    const { createStickyVideoHeaderMethods } = require('../../extension/features/sticky-video-header/index.js');
+    const documentRef = fakeTreeDocument();
+    const make = (tag, attrs = {}, parent = null) => {
+        const node = documentRef.createElement(tag);
+        for (const [name, value] of Object.entries(attrs)) {
+            if (name === 'class') node.className = value;
+            else node.setAttribute(name, value);
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+    };
+    const below = make('div', { id: 'below' }, documentRef.body);
+    const metadata = make('ytd-watch-metadata', {}, below);
+    const topRow = make('div', { id: 'top-row' }, metadata);
+    const owner = make('div', { id: 'owner' }, topRow);
+    make('div', { id: 'subscribe-button' }, owner);
+    const buttons = make('div', { id: 'top-level-buttons-computed' }, make('div', { id: 'actions' }, topRow));
+
+    // A flex-wrap row with an 8 px gap, measured from the widths each control
+    // has at the dock's current fit level.
+    let rowWidth = 402;
+    const level = (dock) => Number(dock?.dataset?.ytkitFit || 0);
+    const control = (tag, attrs, widthAt) => {
+        const node = make(tag, attrs, buttons);
+        node.widthAt = widthAt;
+        node.getBoundingClientRect = () => {
+            const dock = node.parentElement;
+            let x = 0;
+            let y = 0;
+            for (const child of dock.children) {
+                const width = child.widthAt(level(dock));
+                if (x > 0 && x + width > rowWidth) { x = 0; y += 44; }
+                if (child === node) return { left: x, top: y, right: x + width, bottom: y + 36, width, height: 36 };
+                x += width + 8;
+            }
+            return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 };
+        };
+        return node;
+    };
+    const like = control('segmented-like-dislike-button-view-model', {}, () => 115);
+    const download = control('button', { class: 'ytkit-local-dl-btn' }, (fit) => (fit >= 2 ? 36 : 104));
+    const watchFeed = control('button', { class: 'ytkit-watch-feed-btn' }, (fit) => (fit >= 1 ? 36 : 155));
+    const bell = control('div', { id: 'notification-preference-button' }, () => 36);
+    const page = control('button', { id: 'ytkit-page-btn-watch' }, () => 36);
+
+    const observed = [];
+    const savedDocument = globalThis.document;
+    const savedResizeObserver = globalThis.ResizeObserver;
+    globalThis.document = documentRef;
+    globalThis.ResizeObserver = class {
+        constructor(callback) { this.callback = callback; this.targets = []; observed.push(this); }
+        observe(target) { this.targets.push(target); }
+        disconnect() { this.targets = []; this.disconnected = true; }
+    };
+    try {
+        const feature = Object.assign(
+            { _isActive: true, _isSplit: true, _videoType: 'vod', _getBelow: () => below },
+            createStickyVideoHeaderMethods({ t: (_key, fallback) => fallback, getFeatureById: () => null })
+        );
+        feature._dockSplitHeader = () => {};
+        feature._findSplitNotificationControl = () => bell;
+        feature._findSplitPageControl = () => page;
+        feature._findSplitLikeControl = () => like;
+        feature._findSplitDownloadControl = () => download;
+        feature._findSplitWatchFeedControl = () => watchFeed;
+        const rows = (dock) => new Set(Array.from(dock.children).map(child => child.getBoundingClientRect().top)).size;
+
+        feature._dockSplitActions();
+        const dock = owner.querySelector('.ytkit-split-owner-actions');
+        assert.ok(watchFeed.parentElement === dock && download.parentElement === dock);
+        assert.equal(dock.dataset.ytkitFit, '1', 'a 402 px row folds only Watch Feed');
+        assert.equal(rows(dock), 1, 'and the actions sit on one row');
+
+        const observer = observed[0];
+        assert.ok(observer?.targets[0] === below, 'the column is watched, not the owner card the fit resizes');
+        feature._dockSplitActions();
+        assert.equal(observed.length, 1, 'a second dock pass keeps the one observer');
+
+        rowWidth = 340;
+        observer.callback([{ contentRect: { width: 340 } }]);
+        assert.equal(dock.dataset.ytkitFit, '2', 'a narrower column folds Download too');
+        assert.equal(rows(dock), 1);
+
+        rowWidth = 555;
+        observer.callback([{ contentRect: { width: 555 } }]);
+        assert.ok(!dock.dataset.ytkitFit, 'a column that fits every label shows them all');
+        assert.equal(rows(dock), 1);
+
+        rowWidth = 200;
+        observer.callback([{ contentRect: { width: 200 } }]);
+        assert.equal(dock.dataset.ytkitFit, '2', 'when nothing fits one row it keeps the most compact level');
+
+        feature._restoreSplitActionDock();
+        assert.ok(observer.disconnected, 'closing the split stops watching the column');
+        assert.ok(watchFeed.parentElement === buttons && download.parentElement === buttons);
+        assert.ok(!owner.querySelector('.ytkit-split-owner-actions'), 'and removes the dock with its fit level');
+    } finally {
+        globalThis.document = savedDocument;
+        if (savedResizeObserver === undefined) delete globalThis.ResizeObserver;
+        else globalThis.ResizeObserver = savedResizeObserver;
+    }
+
+    const { styles } = loadModule();
+    const css = styles.buildSplitShellCss() + styles.buildSplitMetaCss() + styles.buildSplitCommentsCss();
+    assert.match(css, /\.ytkit-split-owner-actions\[data-ytkit-fit="1"\] \.ytkit-watch-feed-btn > span,/,
+        'the first fit level hides only the Watch Feed label');
+    assert.match(css, /\.ytkit-split-owner-actions\[data-ytkit-fit="2"\] :is\(\.ytkit-local-dl-btn \.ytkit-watch-action-btn__label, \.ytkit-watch-feed-btn > span\) \{[^}]*clip-path: inset\(50%\)/,
+        'the second also hides Download, visually only');
+});
+
 test('Theater Split divider separates a click toggle from a drag resize', () => {
     const { mod } = loadModule();
     const documentRef = fakeTreeDocument();

@@ -17,6 +17,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Watch Time Tracker counts every tab's time. With two tabs playing at once, each tab's save could replace the other's, and seconds went missing from the day's total.
 - Disable Hover Preview now stops the hidden preview from playing, so resting the pointer on a thumbnail no longer streams the video in the background. Clicking the thumbnail still opens the video and it plays as usual.
 - In a window 900px wide or less, the settings panel keeps the GitHub link, Copy diagnostics, the downloader page and the version number in its footer. They used to vanish with the sidebar until the window got wider. The category tabs also stay one line each on a phone-sized window instead of stacking their icon over a clipped label.
+- Theater Split keeps Like, Download, Add to Watch Feed and its two tool buttons on one row. On windows around 1366 to 1440px wide they wrapped onto a second line and pushed the comments down. Now Add to Watch Feed shows just its icon when the row is short on room, then Download does too if needed, and both labels come back when the column is wide enough. It's measured, so a longer label in another language folds the same way.
 - The Export button in the settings panel saves the same backup as the toolbar popup. It used to leave out watch progress, watch time, resume positions and per-channel speeds, and its Import now restores them too (Undo included).
 
 ### Changed

@@ -1455,6 +1455,17 @@
         body.ts-active #below.ytkit-split-scroll-surface ytd-comment-replies-renderer :is(#more-replies, #more-replies-sub-thread, #less-replies, #less-replies-sub-thread) :is(.yt-spec-button-shape-next, .ytSpecButtonShapeNextHost) * { background: transparent !important; color: inherit !important; -webkit-text-fill-color: currentColor !important; }
         body.ts-active #below.ytkit-split-scroll-surface ytd-comment-replies-renderer :is(yt-touch-feedback-shape, .ytSpecTouchFeedbackShapeHost) { display: none !important; }
         body.ts-active #below.ytkit-split-scroll-surface :is(ytd-comment-replies-renderer, ytd-comments) ytd-continuation-item-renderer { margin: 8px 0 !important; }
+        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="1"] .ytkit-watch-feed-btn,
+        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="2"] :is(.ytkit-local-dl-btn, .ytkit-watch-feed-btn) { width: var(--ts-control-h) !important; padding: 0 !important; }
+        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="1"] .ytkit-watch-feed-btn > span,
+        body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions[data-ytkit-fit="2"] :is(.ytkit-local-dl-btn .ytkit-watch-action-btn__label, .ytkit-watch-feed-btn > span) {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            clip-path: inset(50%) !important;
+            white-space: nowrap !important;
+        }
         @container ts-owner (max-width: 360px) {
             body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner .ytkit-split-owner-actions { gap: 6px !important; }
             body.ts-active #below.ytkit-split-scroll-surface ytd-watch-metadata #owner :is(.ytkit-local-dl-btn, .ytkit-watch-feed-btn) { width: var(--ts-control-h) !important; padding: 0 !important; }

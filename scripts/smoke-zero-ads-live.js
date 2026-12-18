@@ -1453,11 +1453,12 @@ async function captureSplitMetadataLayout(client, theme) {
     if (!snapshot.titleFirst) failures.push(`${theme}: utility controls still precede the video title`);
     if (snapshot.utilityRowDelta > 6) failures.push(`${theme}: title utilities span multiple rows (${snapshot.utilityRowDelta.toFixed(1)}px)`);
     if (snapshot.title.height > 110) failures.push(`${theme}: title card is ${snapshot.title.height.toFixed(1)}px tall`);
-    // Like, Download, Add to Watch Feed and the two tool buttons need about 480 px,
-    // and the column opens at 392 to 464 px, so the actions take two rows: 41 px of
-    // channel, a 12 px gap and 80 px of actions. A third row would break these.
-    if (snapshot.owner.height > 140) failures.push(`${theme}: owner card is ${snapshot.owner.height.toFixed(1)}px tall`);
-    if (snapshot.metadata.height > 280) failures.push(`${theme}: metadata stack is ${snapshot.metadata.height.toFixed(1)}px tall`);
+    // Like, Download, Add to Watch Feed and the two tool buttons need about 480 px
+    // labeled, and the column opens at 392 to 464 px, so the dock folds labels
+    // until they share one row: 41 px of channel, a 12 px gap and 36 px of
+    // actions. A second action row would break these.
+    if (snapshot.owner.height > 110) failures.push(`${theme}: owner card is ${snapshot.owner.height.toFixed(1)}px tall`);
+    if (snapshot.metadata.height > 235) failures.push(`${theme}: metadata stack is ${snapshot.metadata.height.toFixed(1)}px tall`);
     if (snapshot.identitySubscribeDelta > 16) failures.push(`${theme}: subscribe control is not aligned with channel identity`);
     if (snapshot.actions && (snapshot.ownerActionGap < 4 || snapshot.ownerActionGap > 18)) {
         failures.push(`${theme}: channel-to-action gap is ${snapshot.ownerActionGap.toFixed(1)}px`);
