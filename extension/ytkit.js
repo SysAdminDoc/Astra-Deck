@@ -16495,14 +16495,19 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         background: rgba(0, 0, 0, 0.07);
                     }
 
-                    .ytkit-ql-editing .ytkit-ql-edit-btn {
-                        opacity: 1;
-                        color: #86c6ff;
-                    }
-
+                    /* Edit links is pressed exactly while the menu is editing.
+                       The theme colors above are !important, so the pressed
+                       color has to be too, or it never shows. */
                     .ytkit-ql-bottom-btn[aria-pressed="true"] {
                         opacity: 1;
-                        color: #86c6ff;
+                    }
+
+                    html[dark] body :is(.ytkit-ql-drop, #ytkit-ql-menu, #ytkit-po-drop) .ytkit-ql-bottom-btn[aria-pressed="true"] {
+                        color: #86c6ff !important;
+                    }
+
+                    html:not([dark]) body :is(.ytkit-ql-drop, #ytkit-ql-menu, #ytkit-po-drop) .ytkit-ql-bottom-btn[aria-pressed="true"] {
+                        color: #065fd4 !important;
                     }
 
                     .ytkit-ql-add-form {
