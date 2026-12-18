@@ -4955,7 +4955,7 @@ const STORAGE_KEYS = Object.freeze({
             monetizationIndicator: false,              // Surface 'sponsored', 'monetized off', mid-roll counts
             // v3.29.0 — Subscription manager
             subscriptionGroups: false,                 // Master toggle for groups + sort surface
-            subscriptionGroupData: {},                 // { groupId: { name, color, channelIds[], parentId, sortMode, updatedAt } }
+            subscriptionGroupData: {},                 // { groupId: { name, color, channelIds[], parentId, sortMode, idFormat, handlePrefixes?, updatedAt } }
             subscriptionSortMode: 'default',           // legacy/all-feed fallback; groups persist their own sortMode
             subscriptionShowNewSinceLastVisit: true,
             subscriptionLastVisitData: {},             // { channelId: lastVisitMs }
