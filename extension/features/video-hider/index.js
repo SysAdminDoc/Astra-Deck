@@ -2217,7 +2217,9 @@
                 const heuristicText = `${title} ${descriptionText} ${channelText} ${hrefText}`;
                 const hasDuration = this._extractDuration(element) > 0;
                 const isShort = element.querySelector('ytd-reel-video-renderer, a[href*="/shorts/"], [href*="/shorts/"], [is-shorts]') ? true : null;
-                const isMembersOnly = element.querySelector('[aria-label="members only" i]') || /\bmembers only\b/.test(rowsText) ? true : null;
+                // The commerce badge style marks members-only in every page
+                // language; the English words are the fallback for older markup.
+                const isMembersOnly = element.querySelector('badge-shape.ytBadgeShapeCommerce, .badge-shape-wiz--commerce, .badge-style-type-members-only, [aria-label="members only" i]') || /\bmembers only\b/.test(rowsText) ? true : null;
                 const hasLiveMarker = !!element.querySelector('ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"], .badge-style-type-live-now, yt-icon-badge-shape[overlay-style="LIVE"], .ytBadgeShapeLive, .ytBadgeShapeThumbnailLive');
                 const hasUpcomingMarker = !!element.querySelector('ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"], [overlay-style="UPCOMING"], [data-upcoming], [is-upcoming]');
                 // A 2026-09 lockup has none of those markers. Its premiere or

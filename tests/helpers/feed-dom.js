@@ -142,7 +142,7 @@ class FakeElement {
 
 /**
  * A 2026 feed lockup for one video, shaped like the subscriptions capture.
- * `membersOnly` adds the badge, `collaboration` the stacked avatars, and
+ * `membersOnly` adds the badge (a string sets its words), `collaboration` the stacked avatars, and
  * `age` the metadata row as YouTube prints it: a view count and an
  * abbreviated age in adjacent spans, spelled out only on their aria-labels.
  */
@@ -157,8 +157,14 @@ function lockup(videoId, { membersOnly = false, collaboration = false, age = '' 
     const title = inner.appendChild(new FakeElement('a', { class: 'ytLockupMetadataViewModelTitle', href: `/watch?v=${videoId}` }));
     title.textContent = `Video ${videoId}`;
     if (membersOnly) {
-        const badge = inner.appendChild(new FakeElement('yt-badge-view-model'));
-        badge.textContent = 'Members only';
+        // Shaped like the 2026-12-18 capture: the commerce badge style, with
+        // the words in the page's language. A string gives those words
+        // ('Nur für Kanalmitglieder' is what hl=de prints).
+        const words = typeof membersOnly === 'string' ? membersOnly : 'Members only';
+        const badge = inner.appendChild(new FakeElement('yt-badge-view-model', { class: 'ytBadgeViewModelHost' }));
+        const shape = badge.appendChild(new FakeElement('badge-shape', { class: 'ytBadgeShapeHost ytBadgeShapeCommerce ytBadgeShapeTypography' }));
+        const text = shape.appendChild(new FakeElement('div', { class: 'ytBadgeShapeText' }));
+        badge.textContent = shape.textContent = text.textContent = words;
     }
     if (collaboration) inner.appendChild(new FakeElement('yt-avatar-stack-view-model', { class: 'ytAvatarStackViewModelHost' }));
     if (age) {

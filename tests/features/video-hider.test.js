@@ -54,15 +54,21 @@ function predicateVideoCard({ title = 'Example video', rowText = '', short = fal
         href: '/shorts/abc12345678',
         getAttribute: name => name === 'href' ? '/shorts/abc12345678' : null
     };
+    // true is YouTube's English badge; a string is the badge in another page
+    // language, which only its commerce badge style gives away.
+    const words = typeof membersOnly === 'string' ? membersOnly : 'Members only';
     const membersBadge = {
-        textContent: 'Members only',
-        getAttribute: name => name === 'aria-label' ? 'Members only' : null
+        textContent: words,
+        getAttribute: name => name === 'aria-label' ? words : null
     };
+    const answersMembers = (selector) => (typeof membersOnly === 'string'
+        ? selector.split(',').some(part => part.trim() === 'badge-shape.ytBadgeShapeCommerce')
+        : membersOnly && selector.includes('members only'));
     return {
         querySelector(selector) {
             if (selector.includes('#video-title') || selector.includes('.title')) return titleNode;
             if (short && selector.includes('/shorts/')) return shortLink;
-            if (membersOnly && selector.includes('members only')) return membersBadge;
+            if (answersMembers(selector)) return membersBadge;
             return null;
         },
         querySelectorAll(selector) {
@@ -929,6 +935,13 @@ test('Video Hider predicate context derives age, Shorts, and members-only fields
         assert.equal(unknownCtx.ageDays, null);
         assert.equal(unknownCtx.isShort, null);
         assert.equal(unknownCtx.isMembersOnly, null);
+
+        const germanCtx = mod.createHideVideosFromHomeFeature()._buildPredicateCtx(
+            predicateVideoCard({ rowText: 'vor 2 Tagen', membersOnly: 'Nur für Kanalmitglieder' }),
+            'abc12345678',
+            null
+        );
+        assert.equal(germanCtx.isMembersOnly, true, 'a German members-only badge counts too');
     } finally {
         globalThis.window = originalWindow;
     }

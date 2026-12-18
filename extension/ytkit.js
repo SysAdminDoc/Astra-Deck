@@ -11999,8 +11999,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _badgeHasMembersOnlyText(node) {
                 return this._normalizeText(node?.textContent).includes('members only');
             },
+            // The badge's words follow the page language ("Nur für
+            // Kanalmitglieder" under hl=de, checked live 2026-12-18), so its
+            // commerce style is what marks a members-only card in every
+            // language. The English words stay as a fallback for older markup.
+            _membersBadgeSelector: 'badge-shape.ytBadgeShapeCommerce, .badge-shape-wiz--commerce, .badge-style-type-members-only',
             _isMembersOnlyCard(card) {
                 if (!(card instanceof Element)) return false;
+                if (card.querySelector(this._membersBadgeSelector)) return true;
                 if (card.matches('[aria-label*="members only" i]') || card.querySelector('[aria-label*="members only" i]')) return true;
 
                 const badgeNodes = card.querySelectorAll([

@@ -100,6 +100,22 @@ test('a members-only badge that arrives after its card still hides the card', ()
     assert.equal(shown(late), false);
 });
 
+test('a members-only card is hidden whatever language its badge is written in', () => {
+    const { feature, grid } = membersOnlyFeed();
+    const german = grid.appendChild(slot('MMMMMMMMMMM', { membersOnly: 'Nur für Kanalmitglieder' }));
+    const japanese = grid.appendChild(slot('JJJJJJJJJJJ', { membersOnly: 'メンバー限定' }));
+    const ordinary = grid.appendChild(slot(A));
+    // A plain badge on an ordinary video ("Neu") is not the commerce style.
+    ordinary.querySelector('.ytLockupViewModelHost')
+        .appendChild(new FakeElement('yt-badge-view-model', { class: 'ytBadgeViewModelHost' }))
+        .appendChild(new FakeElement('badge-shape', { class: 'ytBadgeShapeHost ytBadgeShapeDefault' }))
+        .textContent = 'Neu';
+    feature.init();
+    assert.equal(shown(german), false, 'the German members-only badge hides its card');
+    assert.equal(shown(japanese), false, 'so does the Japanese one');
+    assert.equal(shown(ordinary), true, 'an ordinary badge leaves the card alone');
+});
+
 // ── Remove Shorts ───────────────────────────────────────────────────────
 
 test('a slot hidden as a Short shows the regular video that replaces it, without a navigation', () => {
