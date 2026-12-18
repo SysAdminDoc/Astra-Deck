@@ -122,7 +122,7 @@ test('reprocessing keeps one set of stand-ins, and a recycled slot gets its own'
     }
 });
 
-test('mark-watched gets a stand-in too, ahead of hide like the overlay pair reads', () => {
+test('mark-watched gets a stand-in too, ahead of hide like the overlay pair reads', async () => {
     const { feature, grid, storage, restore } = setup({ markWatchedVideos: true });
     try {
         const slot = addCard(grid, 'AAAAAAAAAAA');
@@ -140,6 +140,8 @@ test('mark-watched gets a stand-in too, ahead of hide like the overlay pair read
         assert.equal(mark.getAttribute('aria-pressed'), 'true');
         assert.equal(mark.getAttribute('aria-label'), 'Unmark as watched: Video AAAAAAAAAAA');
     } finally {
+        // Marking rescans the page and reports back a tick later.
+        await new Promise((resolve) => setImmediate(resolve));
         restore();
     }
 });
