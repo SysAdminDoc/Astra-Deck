@@ -19,6 +19,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ### Changed
 - YouTube pages have less to load before Astra starts. The settings panel's code (about 300 KB, the biggest piece of the extension) now loads the first time you open the panel instead of on every page, and the 33 small selector files load as one. Opening the panel from the popup still lands on the setting you asked for.
+- The store-safe and github-full Chrome zips now load with the published extension ID, so Astra Downloader 2.18.1 and older pair them without a trip to Allow extension pairing. The Chrome Web Store zip is unchanged.
 
 ### Security
 - Other scripts running on YouTube can't pause your video in other tabs or take picture-in-picture away from a tab anymore. Pause Other Tabs and the picture-in-picture handoff used a channel any script on youtube.com could join, and the selector-miss and slow-rule diagnostics could be faked the same way. Tabs now signal each other through the extension's own storage, the diagnostics use an event bus page scripts can't reach, and a private window and a regular one no longer pause each other.

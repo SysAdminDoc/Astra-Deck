@@ -66,7 +66,9 @@ function parseArgs(argv) {
         headed: false,
         keepDownloads: false,
         managers: [],
-        timeoutMs: 60000
+        // webExtension.install took 0.4 to 23 s in quiet runs and passed 60 s
+        // once on a fully loaded machine (2026-12-18).
+        timeoutMs: 120000
     };
     for (let index = 0; index < argv.length; index += 1) {
         const arg = argv[index];
