@@ -84,7 +84,8 @@ test('Cyrillic comments are only classified when a marker distinguishes them', (
 test('the storage preload does not resurrect a key deleted mid-flight', () => {
     const src = read('extension', 'core', 'storage.js');
     assert.match(src, /const preloadWindowDeletions = new Set\(\);/);
-    assert.match(src, /if \(preloadWindowDeletions\.has\(k\)\) continue;/,
+    // Cross-tab signal keys are skipped by the same guard (325ad832).
+    assert.match(src, /if \(preloadWindowDeletions\.has\(k\)(?: \|\| [^;]*)?\) continue;/,
         'the skip-if-present merge must also skip keys deleted during the round-trip');
     assert.match(src, /if \(!extensionStateReady\) preloadWindowDeletions\.add\(key\);/,
         'deletions are only interesting while the preload is in flight');
