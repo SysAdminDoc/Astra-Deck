@@ -43,21 +43,32 @@ test('optional-host Chromium smoke gates dynamic assets and runtime modules sepa
         path.join(repoRoot, 'extension', 'manifest.json'),
         'utf8'
     ));
+    // The loader imports the selector packs as one generated bundle, so the
+    // page can reach the bundle where the first pack sat and no pack file.
+    const catalogue = runtimeModules(manifest.content_scripts.find((entry) =>
+        runtimeModules(entry).includes('ytkit.js')
+    ));
+    const firstPack = catalogue.findIndex((file) => file.startsWith('core/selector-packs/'));
+    assert.ok(firstPack > 0, 'the runtime catalogue still lists the selector packs');
+    const loaded = [
+        ...catalogue.slice(0, firstPack),
+        'core/selector-packs.bundle.js',
+        ...catalogue.slice(firstPack).filter((file) => !file.startsWith('core/selector-packs/'))
+    ];
     assert.deepEqual(smoke.PAGE_ACCESSIBLE_RESOURCES, [
         'icons/32.png',
         'assets/cat.gif',
         'runtime-core-loader.mjs',
-        ...runtimeModules(manifest.content_scripts.find((entry) =>
-            runtimeModules(entry).includes('ytkit.js')
-        ))
+        ...loaded
     ]);
     assert.deepEqual(smoke.DYNAMIC_PAGE_RESOURCES, ['icons/32.png', 'assets/cat.gif']);
-    assert.deepEqual(smoke.DYNAMIC_RUNTIME_RESOURCES, [
-        'runtime-core-loader.mjs',
-        ...runtimeModules(manifest.content_scripts.find((entry) =>
-            runtimeModules(entry).includes('ytkit.js')
-        ))
-    ]);
+    assert.deepEqual(smoke.DYNAMIC_RUNTIME_RESOURCES, ['runtime-core-loader.mjs', ...loaded]);
+    const runtimeEntry = manifest.web_accessible_resources.find((entry) =>
+        entry.resources.includes('runtime-core-loader.mjs'));
+    assert.deepEqual([...runtimeEntry.resources].sort(), [...smoke.DYNAMIC_RUNTIME_RESOURCES].sort(),
+        'the manifest exposes exactly the modules the loader imports');
+    assert.ok(!runtimeEntry.resources.some((file) => file.startsWith('core/selector-packs/')),
+        'no single selector pack is web-accessible once the bundle ships');
     assert.doesNotThrow(() => smoke.validateDynamicWebAccessibleResourceManifest(manifest));
     assert.match(smokeSource, /chrome\.runtime\.getURL\(resource\)/,
         'package smoke must resolve page assets through the runtime API');
