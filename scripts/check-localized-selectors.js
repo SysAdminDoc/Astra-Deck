@@ -71,10 +71,19 @@ function readBaseline() {
     return new Set(parsed.findings.map(String));
 }
 
+// A ratchet both ways: a new English selector fails, and so does a baseline
+// entry the code no longer has, so a fixed selector can't come back unseen.
+function compareToBaseline(findings, baseline) {
+    const found = new Set(findings.map((finding) => finding.key));
+    return {
+        additions: findings.filter((finding) => !baseline.has(finding.key)),
+        stale: [...baseline].filter((key) => !found.has(key)).sort()
+    };
+}
+
 function checkLocalizedSelectors() {
     const findings = collectSelectorFindings();
-    const baseline = readBaseline();
-    const additions = findings.filter((finding) => !baseline.has(finding.key));
+    const { additions, stale } = compareToBaseline(findings, readBaseline());
     if (additions.length) {
         const details = additions
             .map((finding) => `  - ${finding.file}: ${finding.selector}`)
@@ -84,7 +93,13 @@ function checkLocalizedSelectors() {
             `Move them behind a structural hook or add a reviewed fallback baseline entry:\n${details}`
         );
     }
-    return { findings, additions };
+    if (stale.length) {
+        throw new Error(
+            `localized-selector-baseline.json lists selector(s) the code no longer has. ` +
+            `Delete them so they can't return unreviewed:\n${stale.map((key) => `  - ${key}`).join('\n')}`
+        );
+    }
+    return { findings, additions, stale };
 }
 
 if (require.main === module) {
@@ -100,6 +115,7 @@ if (require.main === module) {
 module.exports = {
     collectSelectorFindings,
     collectSelectorFindingsFromSource,
+    compareToBaseline,
     checkLocalizedSelectors,
     normalizeSelector
 };

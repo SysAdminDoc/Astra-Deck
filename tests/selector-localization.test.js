@@ -89,4 +89,24 @@ test('hook fallback resolution records structural misses in selector health', ()
 test('repository localized selector baseline has no unreviewed additions', () => {
     const result = selectorGate.checkLocalizedSelectors();
     assert.equal(result.additions.length, 0);
+    assert.equal(result.stale.length, 0);
+});
+
+test('the localized selector baseline ratchets both ways', () => {
+    const findings = selectorGate.collectSelectorFindingsFromSource(
+        'a.querySelector(\'[aria-label*="Share"]\'); b.querySelector(\'[aria-label*="Save" i]\');',
+        'extension/features/demo/index.js'
+    );
+    const keys = findings.map((finding) => finding.key);
+    assert.equal(keys.length, 2);
+
+    const clean = selectorGate.compareToBaseline(findings, new Set(keys));
+    assert.deepEqual([clean.additions.length, clean.stale.length], [0, 0]);
+
+    const added = selectorGate.compareToBaseline(findings, new Set([keys[0]]));
+    assert.deepEqual(added.additions.map((finding) => finding.key), [keys[1]]);
+
+    const fixed = 'extension/features/demo/index.js|[aria-label*="Close"]';
+    const stale = selectorGate.compareToBaseline(findings, new Set([...keys, fixed]));
+    assert.deepEqual(stale.stale, [fixed], 'a baseline entry the code dropped must be reported');
 });
