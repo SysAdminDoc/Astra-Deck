@@ -607,3 +607,27 @@ test('no readable client version, no player request', async () => {
     assert.equal(card.span.textContent, 'Traducido');
     env.feature.destroy();
 });
+
+test('oEmbed restores titles for channels with non-ASCII @handles and matches NFC/NFD learned handles', async () => {
+    const encodedJapanese = `/@${encodeURIComponent('東京03第2チャンネル')}`;
+    const env = setup({
+        answer: () => response(200, oEmbed('コント「旅館」', encodedJapanese))
+    });
+    const card = lockupCard(VIDEO, 'Skit "Inn"');
+    env.body.append(card.lockup);
+    await env.pass();
+    assert.equal(card.span.textContent, 'コント「旅館」');
+    env.feature.destroy();
+
+    const envExc = setup({
+        exceptions: CHANNEL,
+        answer: () => response(200, oEmbed('Pokémon Original', '/@OfficialPok%C3%A9monTV'))
+    });
+    // Learn the same handle in NFD form; NFC normalization must still match the exception.
+    envExc.feature._learnHandle('@OfficialPoke\u0301monTV', CHANNEL);
+    const exceptedCard = lockupCard(OTHER, 'Translated Title');
+    envExc.body.append(exceptedCard.lockup);
+    await envExc.pass();
+    assert.equal(exceptedCard.span.textContent, 'Translated Title');
+    envExc.feature.destroy();
+});

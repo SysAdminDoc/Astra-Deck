@@ -36,7 +36,10 @@
 
     const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
     const CHANNEL_ID_PATTERN = /^UC[A-Za-z0-9_-]{22}$/;
-    const HANDLE_PATTERN = /^@[A-Za-z0-9._-]{3,30}$/;
+    const DISALLOWED_SLUG_CHARS = /[\s/?#@<>"'`\\;]|\p{Cc}/u;
+    const SLUG_HAS_ALNUM = /[\p{L}\p{N}]/u;
+    const MAX_CHANNEL_URL_CHARS = 512;
+    const MAX_CHANNEL_SLUG_CHARS = 100;
     const YOUTUBE_HOST_PATTERN = /^(?:www\.|m\.)?youtube\.com$/i;
     const OEMBED_ENDPOINT = 'https://www.youtube.com/oembed';
     const OEMBED_MAX_BYTES = 8 * 1024;
@@ -65,10 +68,27 @@
         return title.length > MAX_TITLE_CHARS ? '' : title;
     }
 
+    function isValidChannelSlug(value) {
+        if (typeof value !== 'string') return false;
+        const length = Array.from(value).length;
+        if (length < 1 || length > MAX_CHANNEL_SLUG_CHARS) return false;
+        if (DISALLOWED_SLUG_CHARS.test(value)) return false;
+        return SLUG_HAS_ALNUM.test(value);
+    }
+
+    function normalizeHandleSegment(rawSegment) {
+        const decoded = decodeURIComponentStrict(rawSegment);
+        if (!decoded || !decoded.startsWith('@')) return null;
+        const body = decoded.slice(1).normalize('NFC');
+        if (!isValidChannelSlug(body)) return null;
+        return `@${body.toLowerCase()}`;
+    }
+
     // YouTube's own channel URL forms only. Anything else in `author_url`
     // means the answer isn't the oEmbed document this expects.
     function parseChannelUrl(raw) {
-        if (typeof raw !== 'string' || !raw || raw.length > 300) return null;
+        if (typeof raw !== 'string' || !raw || raw.length > MAX_CHANNEL_URL_CHARS) return null;
+        if (/\p{Cc}/u.test(raw)) return null;
         let url;
         try {
             url = new URL(raw);
@@ -76,27 +96,33 @@
             return null;
         }
         if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+        if (url.username || url.password) return null;
         if (!YOUTUBE_HOST_PATTERN.test(url.hostname)) return null;
         const parts = url.pathname.split('/').filter(Boolean);
         if (parts.length < 1 || parts.length > 2) return null;
-        const head = decodeURIComponentSafe(parts[0]);
+        const head = decodeURIComponentStrict(parts[0]);
+        if (!head) return null;
         if (head === 'channel' && parts.length === 2 && isChannelId(parts[1])) {
             return { url: url.href, channelId: parts[1], handle: null };
         }
-        if (parts.length === 1 && HANDLE_PATTERN.test(head)) {
-            return { url: url.href, channelId: null, handle: head.toLowerCase() };
+        if (parts.length === 1) {
+            const handle = normalizeHandleSegment(parts[0]);
+            if (handle) return { url: url.href, channelId: null, handle };
         }
-        if ((head === 'c' || head === 'user') && parts.length === 2 && /^[A-Za-z0-9._-]{1,100}$/.test(parts[1])) {
-            return { url: url.href, channelId: null, handle: null };
+        if ((head === 'c' || head === 'user') && parts.length === 2) {
+            const slug = decodeURIComponentStrict(parts[1]);
+            if (slug && isValidChannelSlug(slug.normalize('NFC'))) {
+                return { url: url.href, channelId: null, handle: null };
+            }
         }
         return null;
     }
 
-    function decodeURIComponentSafe(value) {
+    function decodeURIComponentStrict(value) {
         try {
             return decodeURIComponent(value);
         } catch {
-            return value;
+            return null;
         }
     }
 

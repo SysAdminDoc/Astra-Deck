@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Fixed
+- Anti-Translate now restores original titles for channels with non-ASCII `@handle`, `/c/`, and `/user/` URLs (such as Japanese, Korean, Cyrillic, or accented Latin handles) instead of silently dropping their oEmbed responses.
+
 ## [4.113.0] (2026-12-18)
 
 ### Fixed

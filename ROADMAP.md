@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Accept Unicode `@handle` and channel slugs in Anti-Translate oEmbed parsing
-  Why: Channels with non-ASCII `@handle` or `/c/`/`/user/` URLs currently fail `parseChannelUrl()`, causing `parseOEmbedTitle()` to silently discard valid original titles.
-  Evidence: `extension/core/original-titles.js:39,86-91,118-119`, `zpix1/yt-anti-translate#170`.
-  Touches: `extension/core/original-titles.js`, `extension/features/anti-translate/index.js`, `tests/original-titles.test.js`, `tests/anti-translate-titles.test.js`.
-  Acceptance: `parseChannelUrl()` and `parseOEmbedTitle()` accept Unicode `@handle` and percent-encoded non-ASCII channel URLs (while still rejecting invalid schemes, hosts, control characters, and overlong paths), and regression tests cover accented Latin, Japanese, Korean, and Cyrillic handles.
-  Complexity: S
-
 - [ ] P1: Fix Auto-Dubbing original audio track detection and Shorts player selection
   Why: `isOriginalTrack()` currently matches `isDefault === true` without rejecting `isAutoDubbed === true`, and `getPlayer()` checks `#movie_player` before `#shorts-player`, leaving auto-dubbed desktop Shorts and default-dubbed videos on the AI track.
   Evidence: `extension/core/audio-track.js:69,127-135,218-222`, `r/youtube` desktop Shorts auto-dubbing reports.
@@ -80,6 +73,13 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Evidence: `YouTube-Enhancer/extension#1462` (strip "New" badges on watch recommendations), `insin/control-panel-for-youtube` `v1.40.0` (`2026-12-16`, new desktop Shorts Ambient Mode variant), `extension/default-settings.json:16,295` (absent in `v4.113.0` as of `2026-12-21`).
   Touches: `extension/core/settings-schema.js`, `extension/default-settings.json`, `extension/features/wave-8-css/index.js`, `extension/_locales/*/messages.json`, `tests/features/wave-8-css.test.js`.
   Acceptance: An opt-in (`false` by default) toggle hides recommendation "New" badges using locale-independent selectors, `noAmbientMode` covers YouTube's desktop Shorts Ambient Mode variant, `npm run check:settings && npm run i18n:coverage:gate && npm test` passes, and zero startup work runs when off.
+  Complexity: S
+
+- [ ] P2: Accept Unicode `@handles` in `feed-prefilter.js` lockup channel tags and blocklist normalization
+  Why: `LOCKUP_CHANNEL` and `normalizeChannelId()` in `extension/core/feed-prefilter.js` still restrict handles to `[A-Za-z0-9._-]`, so watch-sidebar lockup tags and prefilter handle matching drop non-ASCII channel handles.
+  Evidence: `extension/core/feed-prefilter.js:86,252,262` (discovered while fixing `extension/core/original-titles.js` on `2026-12-21`).
+  Touches: `extension/core/feed-prefilter.js`, `tests/feed-prefilter.test.js`, `tests/lockup-channel-tags.test.js`.
+  Acceptance: `normalizeChannelId()`, `describeLockupChannels()`, and `parseLockupChannels()` accept percent-encoded and NFC Unicode `@handles` (rejecting `;` and control/whitespace characters), and unit tests cover non-ASCII lockup tags and prefilter blocklist matches.
   Complexity: S
 
 ### Later (P3)

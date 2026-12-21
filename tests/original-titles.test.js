@@ -53,6 +53,52 @@ test('an oEmbed answer counts only with a title and a YouTube channel URL', () =
     assert.equal(core.parseOEmbedTitle([]), null);
 });
 
+test('oEmbed accepts Unicode @handles and channel slugs while rejecting malformed URLs', () => {
+    const core = loadCore();
+    const cases = [
+        ['https://www.youtube.com/@OfficialPok%C3%A9monTV', '@officialpokémontv'],
+        ['https://www.youtube.com/@OfficialPoke%CC%81monTV', '@officialpokémontv'],
+        [`https://www.youtube.com/@${encodeURIComponent('東京03第2チャンネル')}`, '@東京03第2チャンネル'],
+        [`https://www.youtube.com/@${encodeURIComponent('김프로')}`, '@김프로'],
+        [`https://www.youtube.com/@${encodeURIComponent('Кинопоиск')}`, '@кинопоиск'],
+    ];
+    for (const [authorUrl, expectedHandle] of cases) {
+        const parsed = core.parseOEmbedTitle(oEmbed('Original title', authorUrl));
+        assert.ok(parsed, `expected valid parse for ${authorUrl}`);
+        assert.equal(parsed.title, 'Original title');
+        assert.equal(parsed.channelId, null);
+        assert.equal(parsed.handle, expectedHandle);
+    }
+
+    for (const slugUrl of [
+        `https://www.youtube.com/c/${encodeURIComponent('東京チャンネル')}`,
+        `https://www.youtube.com/user/${encodeURIComponent('КиноКанал')}`,
+    ]) {
+        const parsed = core.parseOEmbedTitle(oEmbed('Slug title', slugUrl));
+        assert.ok(parsed, `expected valid slug parse for ${slugUrl}`);
+        assert.equal(parsed.title, 'Slug title');
+        assert.equal(parsed.handle, null);
+    }
+
+    for (const badUrl of [
+        'https://user:pass@www.youtube.com/@RickAstleyYT',
+        'https://www.youtube.com/@%ZZinvalid',
+        'https://www.youtube.com/@bad%0Ahandle',
+        'https://www.youtube.com/@bad\nhandle',
+        'https://www.youtube.com/@bad\thandle',
+        '\x00https://www.youtube.com/@valid\x00',
+        'https://www.youtube.com/@valid?q=\x00x',
+        'https://www.youtube.com/@bad%20handle',
+        'https://www.youtube.com/@bad%3Cscript%3E',
+        'https://www.youtube.com/@---',
+        'https://www.youtube.com/@',
+        `https://www.youtube.com/@${'a'.repeat(101)}`,
+        `https://www.youtube.com/c/${'a'.repeat(500)}`,
+    ]) {
+        assert.equal(core.parseOEmbedTitle(oEmbed('Original', badUrl)), null, `should reject ${badUrl}`);
+    }
+});
+
 test('a player answer counts only for the same video', () => {
     const core = loadCore();
     const good = core.parsePlayerTitle({ videoDetails: { videoId: VIDEO, title: ' Original\n title ', channelId: CHANNEL } }, VIDEO);

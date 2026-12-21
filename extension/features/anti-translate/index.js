@@ -139,7 +139,7 @@
 
             _learnHandle(handle, channelId) {
                 if (!handle || !channelId) return;
-                const key = String(handle).toLowerCase();
+                const key = String(handle).normalize('NFC').toLowerCase();
                 if (this._handles.has(key)) return;
                 if (this._handles.size >= this._MAX_LEARNED_HANDLES) this._handles.delete(this._handles.keys().next().value);
                 this._handles.set(key, channelId);
