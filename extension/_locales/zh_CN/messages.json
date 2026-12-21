@@ -1,9 +1,15 @@
 {
+  "abLoopTitle": {
+    "message": "A-B 循环：点击设置 A，再次点击设置 B，再点一次清除"
+  },
   "advancedFiltersHint": {
     "message": "使用 risk:、category:、scope: 或 profile:。空格组合过滤器，逗号匹配备选项。"
   },
   "advancedFiltersTitle": {
     "message": "高级过滤器"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "有年龄限制的 YouTube 视频"
   },
   "aiCredentialDeleteFailed": {
     "message": "无法删除凭据。"
@@ -200,6 +206,15 @@
   "audioOnlyUnavailable": {
     "message": "仅音频不可用"
   },
+  "autoDubbedAnnounceTpl": {
+    "message": "当前音轨为{track}；原始音轨可能可在播放器设置中选择。"
+  },
+  "autoDubbedToastTpl": {
+    "message": "音频：YouTube 选择了{track}。如有需要，可在播放器设置中切换为原始音轨。"
+  },
+  "autoDubbedTrackFallback": {
+    "message": "AI 配音音轨"
+  },
   "bisectAbort": {
     "message": "停止并恢复"
   },
@@ -239,6 +254,33 @@
   "bisectNothingEnabled": {
     "message": "没有开启任何功能，因此没有可查找的内容。"
   },
+  "bisectReportCulpritTpl": {
+    "message": "Astra Deck 功能二分查找：{feature}"
+  },
+  "bisectReportNoCulprit": {
+    "message": "Astra Deck 功能二分查找：没有单一功能是原因"
+  },
+  "bisectReportPageTpl": {
+    "message": "页面：{page}"
+  },
+  "bisectReportSearchedTplOne": {
+    "message": "在 {steps}内排查了 {count} 个已启用的功能"
+  },
+  "bisectReportSearchedTplOther": {
+    "message": "在 {steps}内排查了 {count} 个已启用的功能"
+  },
+  "bisectReportStepsTplOne": {
+    "message": "{count} 步"
+  },
+  "bisectReportStepsTplOther": {
+    "message": "{count} 步"
+  },
+  "bisectReportUnknown": {
+    "message": "未知"
+  },
+  "bisectReportUnknownBrowser": {
+    "message": "未知浏览器"
+  },
   "bisectRestoreFailed": {
     "message": "无法恢复你的设置。请打开设置并检查。"
   },
@@ -259,6 +301,45 @@
   },
   "bisectYes": {
     "message": "仍然会发生"
+  },
+  "blockTubeImportDuplicateTplOne": {
+    "message": "{count} 个已存在"
+  },
+  "blockTubeImportDuplicateTplOther": {
+    "message": "{count} 个已存在"
+  },
+  "blockTubeImportInvalidTplOne": {
+    "message": "{count} 个无效"
+  },
+  "blockTubeImportInvalidTplOther": {
+    "message": "{count} 个无效"
+  },
+  "blockTubeImportNothingTpl": {
+    "message": "{summary}。未做任何更改。"
+  },
+  "blockTubeImportOverLimitTplOne": {
+    "message": "{count} 个超出上限"
+  },
+  "blockTubeImportOverLimitTplOther": {
+    "message": "{count} 个超出上限"
+  },
+  "blockTubeImportSummaryTpl": {
+    "message": "BlockTube 备份：{summary}"
+  },
+  "blockTubeImportTooLarge": {
+    "message": "该 BlockTube 备份超过 8 MB，因此未导入任何内容。"
+  },
+  "blockTubeImportUnsupportedTplOne": {
+    "message": "{count} 个不支持"
+  },
+  "blockTubeImportUnsupportedTplOther": {
+    "message": "{count} 个不支持"
+  },
+  "blockTubeImportValidTplOne": {
+    "message": "已添加 {count} 个过滤器"
+  },
+  "blockTubeImportValidTplOther": {
+    "message": "已添加 {count} 个过滤器"
   },
   "blockedWatchAllowOnce": {
     "message": "允许一次"
@@ -317,43 +398,6 @@
   },
   "bulkHiddenTpl": {
     "message": "已隐藏 {count} 个视频"
-  },
-  "feature_presetAstraLook_desc": {
-    "message": "方形边角、无左侧边栏、更紧凑的网格、重新设计的观看页面、Player Dock 和 Theater Split。关闭即可恢复之前的值。"
-  },
-  "feature_presetAstraLook_name": {
-    "message": "Astra Look"
-  },
-  "feature_presetClassicLook_desc": {
-    "message": "YouTube 原本的布局:圆角、侧边栏、头像、相关视频和简介,同时保留 Astra 的清理功能。关闭即可恢复之前的值。"
-  },
-  "feature_presetClassicLook_name": {
-    "message": "经典 YouTube"
-  },
-  "presetAstraLookOff": {
-    "message": "Astra Look 已关闭。已恢复之前的值。",
-    "description": "Toast when the Astra Look preset is disabled"
-  },
-  "presetAstraLookOn": {
-    "message": "已应用 Astra Look。关闭即可还原。",
-    "description": "Toast when the Astra Look preset is enabled"
-  },
-  "presetClassicLookOff": {
-    "message": "经典 YouTube 外观已关闭。已恢复之前的值。",
-    "description": "Toast when the Classic YouTube preset is disabled"
-  },
-  "presetClassicLookOn": {
-    "message": "已应用经典 YouTube 外观。关闭即可还原。",
-    "description": "Toast when the Classic YouTube preset is enabled"
-  },
-  "settingsSectionShape": {
-    "message": "边角"
-  },
-  "settingsSectionStartingLook": {
-    "message": "初始外观"
-  },
-  "videoHiderHideAllSweepingTpl": {
-    "message": "已隐藏 {count} 个视频。其余视频将在加载时隐藏。"
   },
   "bulkHide": {
     "message": "隐藏"
@@ -502,6 +546,33 @@
   "channelAgeScheduledForTpl": {
     "message": "{date} 预定"
   },
+  "channelLengthSort_option": {
+    "message": "时长"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "频道订阅者：{count}"
+  },
+  "chapterNavLastChapter": {
+    "message": "已是最后一章"
+  },
+  "chapterNavNextTitle": {
+    "message": "下一章节"
+  },
+  "chapterNavPrevTitle": {
+    "message": "上一章节"
+  },
+  "chapterSkippedToastTpl": {
+    "message": "已跳过：“{title}”"
+  },
+  "chaptersCopiedMarkdownTplOne": {
+    "message": "已将 {count} 个章节复制为 Markdown"
+  },
+  "chaptersCopiedMarkdownTplOther": {
+    "message": "已将 {count} 个章节复制为 Markdown"
+  },
+  "chaptersNoneFound": {
+    "message": "未找到章节"
+  },
   "clearFilterAria": {
     "message": "清除快捷开关筛选"
   },
@@ -526,6 +597,9 @@
   "commentBlockUndoneTpl": {
     "message": "已取消屏蔽 {author}"
   },
+  "commentCreatorBadge": {
+    "message": "作者"
+  },
   "commentDuplicateHide": {
     "message": "隐藏相似评论"
   },
@@ -537,6 +611,39 @@
   },
   "commentHeatLikesTplOther": {
     "message": "{count} 个赞"
+  },
+  "commentNavAria": {
+    "message": "评论讨论串导航器"
+  },
+  "commentNavFilterTitleTpl": {
+    "message": "搜索筛选：{query}"
+  },
+  "commentNavLabel": {
+    "message": "讨论串导航器"
+  },
+  "commentNavNext": {
+    "message": "下一个"
+  },
+  "commentNavNextTitle": {
+    "message": "跳到下一个可见的评论讨论串"
+  },
+  "commentNavNoMatches": {
+    "message": "没有匹配的讨论串"
+  },
+  "commentNavPrevious": {
+    "message": "上一个"
+  },
+  "commentNavPreviousTitle": {
+    "message": "跳到上一个可见的评论讨论串"
+  },
+  "commentNavThreadsReady": {
+    "message": "可见的讨论串已就绪"
+  },
+  "commentRepliesCollapse": {
+    "message": "收起回复"
+  },
+  "commentRepliesExpand": {
+    "message": "展开回复"
   },
   "commentRepliesLoadedTplOne": {
     "message": "{count} 条回复"
@@ -577,6 +684,9 @@
   "commentSearchEyebrow": {
     "message": "在评论中查找"
   },
+  "commentSearchMatchPositionTpl": {
+    "message": "第 {current} 个匹配，共 {total} 个"
+  },
   "commentSearchNavigatorHint": {
     "message": "使用评论导航器中的“下一个”或“上一个”在匹配项之间跳转。"
   },
@@ -604,83 +714,14 @@
   "commentSearchSyncHint": {
     "message": "更多评论出现时，搜索栏会自动保持同步。"
   },
+  "commentSearchThreadPositionTpl": {
+    "message": "第 {current} 个讨论串，共 {total} 个"
+  },
+  "commentSearchThreadsReadyTpl": {
+    "message": "{total} 个讨论串中有 {visible} 个已就绪"
+  },
   "commentSearchWaiting": {
     "message": "正在等待评论加载…"
-  },
-  "commentNavNoMatches": {
-    "message": "没有匹配的讨论串"
-  },
-  "commentNavThreadsReady": {
-    "message": "可见的讨论串已就绪"
-  },
-  "commentNavFilterTitleTpl": {
-    "message": "搜索筛选：{query}"
-  },
-  "quickLinksInvalidUrlNote": {
-    "message": "请使用以 / 开头的路径或完整的 https:// 网址。"
-  },
-  "commentNavAria": {
-    "message": "评论讨论串导航器"
-  },
-  "commentNavLabel": {
-    "message": "讨论串导航器"
-  },
-  "commentNavPrevious": {
-    "message": "上一个"
-  },
-  "commentNavNext": {
-    "message": "下一个"
-  },
-  "commentNavPreviousTitle": {
-    "message": "跳到上一个可见的评论讨论串"
-  },
-  "commentNavNextTitle": {
-    "message": "跳到下一个可见的评论讨论串"
-  },
-  "quickLinksRemove": {
-    "message": "移除"
-  },
-  "quickLinksEdit": {
-    "message": "编辑"
-  },
-  "quickLinksEditTitle": {
-    "message": "编辑链接"
-  },
-  "quickLinksEditAria": {
-    "message": "编辑启动器链接"
-  },
-  "quickLinksLabelPlaceholder": {
-    "message": "名称…"
-  },
-  "quickLinksLabelAria": {
-    "message": "启动器链接名称"
-  },
-  "quickLinksUrlPlaceholder": {
-    "message": "/路径或网址…"
-  },
-  "quickLinksUrlAria": {
-    "message": "启动器链接目标"
-  },
-  "quickLinksAdd": {
-    "message": "添加"
-  },
-  "quickLinksAddAria": {
-    "message": "添加启动器链接"
-  },
-  "quickLinksSettings": {
-    "message": "设置"
-  },
-  "quickLinksSettingsTitle": {
-    "message": "打开设置"
-  },
-  "quickLinksSettingsAriaTpl": {
-    "message": "打开 {brand} 设置"
-  },
-  "chaptersNoneFound": {
-    "message": "未找到章节"
-  },
-  "chapterNavLastChapter": {
-    "message": "已是最后一章"
   },
   "commentSearchWaitingForQuery": {
     "message": "正在等待加载“{query}”的评论…"
@@ -757,6 +798,9 @@
   "commonUntitled": {
     "message": "无标题"
   },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "本地下载"
+  },
   "contextNoteAnyTab": {
     "message": "打开 YouTube 标签页后，快捷开关将开始同步。"
   },
@@ -783,6 +827,21 @@
   },
   "controlSingular": {
     "message": "项控件"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "将章节复制为 Markdown (YTKit)"
+  },
+  "copyVideoTitleCopied": {
+    "message": "已复制视频标题"
+  },
+  "copyVideoTitleCopying": {
+    "message": "正在复制视频标题…"
+  },
+  "copyVideoTitleFailed": {
+    "message": "复制失败。重试"
+  },
+  "copyVideoTitleIdle": {
+    "message": "复制视频标题"
   },
   "dataFlowActive": {
     "message": "活跃"
@@ -850,6 +909,48 @@
   "dataMgmtAria": {
     "message": "数据管理"
   },
+  "deArrowCasualIgnored": {
+    "message": "已忽略"
+  },
+  "deArrowChannelChipTitle": {
+    "message": "点击可切换此频道的 DeArrow 模式（DeArrow / 原始 / 关闭）"
+  },
+  "deArrowChannelChipTpl": {
+    "message": "DeArrow：{mode}"
+  },
+  "deArrowChannelOverrideToastTpl": {
+    "message": "此频道的 DeArrow 已设为“{mode}”。"
+  },
+  "deArrowCoverEnd": {
+    "message": "结尾附近的静帧"
+  },
+  "deArrowCoverMiddle": {
+    "message": "中间的静帧"
+  },
+  "deArrowCoverOriginal": {
+    "message": "保留原图"
+  },
+  "deArrowCoverRandom": {
+    "message": "随机帧 (DeArrow)"
+  },
+  "deArrowCoverStart": {
+    "message": "开头附近的静帧"
+  },
+  "deArrowModeDearrow": {
+    "message": "DeArrow"
+  },
+  "deArrowModeOff": {
+    "message": "关闭"
+  },
+  "deArrowModeOriginal": {
+    "message": "原始"
+  },
+  "deArrowTitleReplacedTpl": {
+    "message": "标题已由 DeArrow 替换：{title}"
+  },
+  "diagnosticsMenuCopyFailed": {
+    "message": "无法复制诊断信息。请打开设置面板，使用侧边栏底部的错误按钮。"
+  },
   "dlCobaltButtonTitle": {
     "message": "Astra Downloader 离线时使用自托管 Cobalt 实例"
   },
@@ -868,32 +969,11 @@
   "dlCobaltRunningSkip": {
     "message": "Astra Downloader 正在运行；已跳过备用功能。"
   },
-  "dlFailureTpl": {
-    "message": "Astra Downloader：{error} {advice}"
-  },
   "dlFailureClientApiTooOld": {
     "message": "此 Astra Deck 版本低于已安装的 Astra Downloader 所接受的版本。"
   },
   "dlFailureClientApiTooOldAdvice": {
     "message": "请更新 Astra Deck 扩展，然后重试。"
-  },
-  "dlFailurePoTokenRequired": {
-    "message": "YouTube 要求为此视频提供 PO token。"
-  },
-  "dlFailurePoTokenRequiredAdvice": {
-    "message": "请在 127.0.0.1:4416 上启动 PO token 提供程序，然后重试。"
-  },
-  "dlFailurePoProviderStale": {
-    "message": "PO token 提供程序返回了过期或无法使用的令牌。"
-  },
-  "dlFailurePoProviderStaleAdvice": {
-    "message": "请更新或重启 bgutil-ytdlp-pot-provider，然后重试。"
-  },
-  "dlFailureSabrLimited": {
-    "message": "此视频目前受 SABR 限制。"
-  },
-  "dlFailureSabrLimitedAdvice": {
-    "message": "请在 yt-dlp 支持 SABR 后更新它，或等 YouTube 提供标准格式后重试。"
   },
   "dlFailureDenoRuntimeMissing": {
     "message": "此 yt-dlp 版本需要 Deno。"
@@ -907,59 +987,11 @@
   "dlFailureDenoRuntimeUnsupportedAdvice": {
     "message": "请将 Deno 升级到 2.3.0 或更高版本，或点击 Deno 健康状态标签配置内置运行时。"
   },
-  "dlFailureJsRuntimeMissing": {
-    "message": "此 yt-dlp 版本需要 JavaScript 运行时。"
-  },
-  "dlFailureJsRuntimeMissingAdvice": {
-    "message": "请配置 Deno，或安装 Node 22+ 并在 Astra Downloader 设置中选择它。"
-  },
-  "dlFailureJsRuntimeUnverified": {
-    "message": "无法验证所选的 JavaScript 运行时。"
-  },
-  "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "请在 Astra Downloader 中修复或更换运行时，然后重试。"
-  },
-  "dlFailureJsRuntimeUnsupported": {
-    "message": "所选的 JavaScript 运行时需要更新。"
-  },
-  "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "请升级到 Deno 2.3+ 或 Node 22+，然后重试。"
-  },
   "dlFailureEjsRuntimeNotReady": {
     "message": "JavaScript 运行时未通过 yt-dlp 的就绪检查。"
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
     "message": "请在 Astra Downloader 中修复或更换所选运行时，然后重试。"
-  },
-  "dlFailureSignInRequired": {
-    "message": "此视频需要通过已登录 YouTube 的浏览器访问。"
-  },
-  "dlFailureSignInRequiredAdvice": {
-    "message": "请登录 YouTube，允许传递 Cookie，然后重试。"
-  },
-  "dlFailureFfmpegMissingOrStale": {
-    "message": "ffmpeg 缺失、已过时，或在合并时失败。"
-  },
-  "dlFailureFfmpegMissingOrStaleAdvice": {
-    "message": "请先在 Astra Downloader 中更新 ffmpeg，再重试。"
-  },
-  "dlFailureNetworkUnreachable": {
-    "message": "Astra Downloader 无法连接到 YouTube 或所需的提供程序。"
-  },
-  "dlFailureNetworkUnreachableAdvice": {
-    "message": "请检查网络、VPN、防火墙和提供程序进程，然后重试。"
-  },
-  "dlFailureNativeChannelRequired": {
-    "message": "Astra Downloader 正在运行，但无法与此浏览器共享其私有令牌。"
-  },
-  "dlFailureNativeChannelRequiredAdvice": {
-    "message": "请使用下方面板中的“下载安装程序”更新它，然后选择“重新检查”。"
-  },
-  "dlFailureUserscriptPairingRequired": {
-    "message": "Astra Downloader 正在运行，但尚未与用户脚本配对。"
-  },
-  "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "请在 Astra Downloader 中打开 “浏览器扩展” 并选择 Pair userscript，然后选择下方的“重新检查”。"
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader 正在运行，但尚未与此 Astra Deck 副本配对。"
@@ -969,6 +1001,75 @@
   },
   "dlFailureFallbackAdvice": {
     "message": "请打开 Astra Downloader 的诊断，然后重试。"
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg 缺失、已过时，或在合并时失败。"
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "请先在 Astra Downloader 中更新 ffmpeg，再重试。"
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "此 yt-dlp 版本需要 JavaScript 运行时。"
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "请配置 Deno，或安装 Node 22+ 并在 Astra Downloader 设置中选择它。"
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "所选的 JavaScript 运行时需要更新。"
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "请升级到 Deno 2.3+ 或 Node 22+，然后重试。"
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "无法验证所选的 JavaScript 运行时。"
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "请在 Astra Downloader 中修复或更换运行时，然后重试。"
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader 正在运行，但无法与此浏览器共享其私有令牌。"
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "请使用下方面板中的“下载安装程序”更新它，然后选择“重新检查”。"
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader 无法连接到 YouTube 或所需的提供程序。"
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "请检查网络、VPN、防火墙和提供程序进程，然后重试。"
+  },
+  "dlFailurePoProviderStale": {
+    "message": "PO token 提供程序返回了过期或无法使用的令牌。"
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "请更新或重启 bgutil-ytdlp-pot-provider，然后重试。"
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "YouTube 要求为此视频提供 PO token。"
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "请在 127.0.0.1:4416 上启动 PO token 提供程序，然后重试。"
+  },
+  "dlFailureSabrLimited": {
+    "message": "此视频目前受 SABR 限制。"
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "请在 yt-dlp 支持 SABR 后更新它，或等 YouTube 提供标准格式后重试。"
+  },
+  "dlFailureSignInRequired": {
+    "message": "此视频需要通过已登录 YouTube 的浏览器访问。"
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "请登录 YouTube，允许传递 Cookie，然后重试。"
+  },
+  "dlFailureTpl": {
+    "message": "Astra Downloader：{error} {advice}"
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader 正在运行，但尚未与用户脚本配对。"
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "请在 Astra Downloader 中打开 “浏览器扩展” 并选择 Pair userscript，然后选择下方的“重新检查”。"
   },
   "dlFormatAudio320": {
     "message": "320kbps，通用"
@@ -1047,6 +1148,24 @@
   },
   "dlHealthRegionAria": {
     "message": "下载器健康状态"
+  },
+  "dlHealthRuntimeBundledTpl": {
+    "message": "{status}（内置）"
+  },
+  "dlHealthRuntimeMissing": {
+    "message": "未安装"
+  },
+  "dlHealthRuntimeReady": {
+    "message": "就绪"
+  },
+  "dlHealthRuntimeRepairTitleTpl": {
+    "message": "修复已配置的 {runtime} 运行时"
+  },
+  "dlHealthRuntimeRepairTpl": {
+    "message": "{version} · 修复"
+  },
+  "dlHealthRuntimeUnverified": {
+    "message": "未验证"
   },
   "dlHealthSabrLimitedTitle": {
     "message": "部分 YouTube 视频使用仅限 SABR 的格式，yt-dlp 目前还无法原生下载。请参阅 yt-dlp issue #12482。"
@@ -1273,9 +1392,39 @@
   "dlInstallUserscriptPairDesc": {
     "message": "Astra Downloader 正在运行，需要与用户脚本配对一次。在 Astra Downloader 中打开 “浏览器扩展” 并选择 Pair userscript，然后在两分钟内回到这里选择“重新检查”。配对需要 Astra Downloader 2.16.0 或更高版本，下方的“下载安装程序”会安装它。"
   },
+  "dlInstallerReadyCopiedTpl": {
+    "message": "安装文件已就绪。{hint} 备用命令也已复制。"
+  },
+  "dlInstallerReadyTpl": {
+    "message": "安装文件已就绪。{hint}"
+  },
+  "dlInstallerRunHint": {
+    "message": "打开“下载”文件夹，双击安装文件即可安装。"
+  },
   "dlLocalOptionsTitle": {
     "message": "显示本地下载选项",
     "description": "Tooltip and label for the injected watch-page download button"
+  },
+  "dlOpenFolder": {
+    "message": "打开文件夹"
+  },
+  "dlOpenFolderAria": {
+    "message": "在文件资源管理器中显示下载的文件"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "无法打开文件夹，因此已复制路径。"
+  },
+  "dlOpenFolderFailed": {
+    "message": "无法打开文件夹。"
+  },
+  "dlOpenFolderGone": {
+    "message": "该文件夹已不存在。"
+  },
+  "dlOpenFolderMoved": {
+    "message": "文件已被移动或重命名，因此改为打开其所在文件夹。"
+  },
+  "dlOpenFolderOpened": {
+    "message": "已在文件资源管理器中打开"
   },
   "dlPopupAria": {
     "message": "下载选项"
@@ -1457,6 +1606,9 @@
   "dlProgressBadgeVideo": {
     "message": "视频下载"
   },
+  "dlProgressCancelledCopy": {
+    "message": "此下载已在 Astra Downloader 中取消。"
+  },
   "dlProgressCompleteCopy": {
     "message": "本地下载器已成功完成。"
   },
@@ -1465,6 +1617,12 @@
   },
   "dlProgressConnectVideo": {
     "message": "正在连接到 Astra Downloader。"
+  },
+  "dlProgressCopyPath": {
+    "message": "复制路径"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "复制下载的保存位置"
   },
   "dlProgressDismissAria": {
     "message": "关闭下载进度"
@@ -1496,6 +1654,9 @@
   "dlProgressLostTrackTitle": {
     "message": "已无法跟踪此下载"
   },
+  "dlProgressPathCopied": {
+    "message": "已复制位置"
+  },
   "dlProgressPreparing": {
     "message": "正在准备下载…"
   },
@@ -1508,8 +1669,14 @@
   "dlProgressReconnectingCopy": {
     "message": "本地下载器出现短暂故障 — 正在自动重试。"
   },
+  "dlProgressSavedTo": {
+    "message": "已保存到"
+  },
   "dlProgressSkippedDefault": {
     "message": "未下载任何内容。"
+  },
+  "dlProgressStateCancelled": {
+    "message": "已取消"
   },
   "dlProgressStateComplete": {
     "message": "已完成"
@@ -1517,8 +1684,14 @@
   "dlProgressStateDownloading": {
     "message": "下载中"
   },
+  "dlProgressStateEmbedding": {
+    "message": "正在嵌入元数据"
+  },
   "dlProgressStateError": {
     "message": "错误"
+  },
+  "dlProgressStateExtracting": {
+    "message": "正在提取音频"
   },
   "dlProgressStateFailed": {
     "message": "失败"
@@ -1528,6 +1701,9 @@
   },
   "dlProgressStateLost": {
     "message": "连接丢失"
+  },
+  "dlProgressStateMerging": {
+    "message": "合并中"
   },
   "dlProgressStateNeedsAttention": {
     "message": "需要处理"
@@ -1544,29 +1720,14 @@
   "dlProgressStateSkipped": {
     "message": "已跳过"
   },
-  "dlProgressStateUnknown": {
-    "message": "状态未知"
-  },
-  "dlProgressStateMerging": {
-    "message": "合并中"
-  },
-  "dlProgressStateExtracting": {
-    "message": "正在提取音频"
-  },
-  "dlProgressStateEmbedding": {
-    "message": "正在嵌入元数据"
+  "dlProgressStateTranscribing": {
+    "message": "正在生成字幕"
   },
   "dlProgressStateTrimming": {
     "message": "正在剪辑"
   },
-  "dlProgressStateTranscribing": {
-    "message": "正在生成字幕"
-  },
-  "dlProgressStateCancelled": {
-    "message": "已取消"
-  },
-  "dlProgressCancelledCopy": {
-    "message": "此下载已在 Astra Downloader 中取消。"
+  "dlProgressStateUnknown": {
+    "message": "状态未知"
   },
   "dlProgressWaiting": {
     "message": "等待中"
@@ -1601,14 +1762,44 @@
   "dlStreamWarning": {
     "message": "网址的有效期很短，在浏览器中可能无法使用。请改用 Astra Downloader，或交给 yt-dlp/VLC 处理。"
   },
+  "dlWatchActionLabel": {
+    "message": "下载"
+  },
   "dualSubtitleLanguageAuto": {
     "message": "自动选择备用语言"
   },
   "dualSubtitleTrackAria": {
     "message": "第二字幕"
   },
+  "dwBreakBadgeTpl": {
+    "message": "本次 {minutes} 分钟"
+  },
+  "dwBreakHint": {
+    "message": "播放已暂停，直到你选择继续。"
+  },
+  "dwBreakMessageTplOne": {
+    "message": "你已连续观看 {minutes} 分钟。继续之前，让眼睛休息一下，活动活动身体，或暂时看向屏幕之外。"
+  },
+  "dwBreakMessageTplOther": {
+    "message": "你已连续观看 {minutes} 分钟。继续之前，让眼睛休息一下，活动活动身体，或暂时看向屏幕之外。"
+  },
   "dwBreakTitle": {
     "message": "休息一下"
+  },
+  "dwDailyLimitBadgeTpl": {
+    "message": "今天 {minutes} 分钟"
+  },
+  "dwDailyLimitDismissButton": {
+    "message": "明天前不再提醒"
+  },
+  "dwDailyLimitHint": {
+    "message": "关闭此提醒后，在你的下一个本地日开始之前不会再出现。"
+  },
+  "dwDailyLimitMessageTplOne": {
+    "message": "你今天已观看 {minutes} 分钟。今天剩下的时间好好休息，或明天重新开始。"
+  },
+  "dwDailyLimitMessageTplOther": {
+    "message": "你今天已观看 {minutes} 分钟。今天剩下的时间好好休息，或明天重新开始。"
   },
   "dwDailyLimitTitle": {
     "message": "已达到每日上限"
@@ -1669,6 +1860,9 @@
   "extName": {
     "message": "Astra Deck",
     "description": "The extension name displayed in the browser UI."
+  },
+  "externalHealthAgeNever": {
+    "message": "从未"
   },
   "externalHealthAria": {
     "message": "外部 API 健康状态"
@@ -1822,15 +2016,6 @@
   },
   "featureHealthStatusStarting": {
     "message": "正在启动"
-  },
-  "privateMemoryNotice": {
-    "message": "隐私窗口：在这里产生的观看进度、历史记录、Watch Feed 更改和书签只保留到关闭窗口为止。复制、导出和下载仍可使用。"
-  },
-  "privateMemoryUnknownNotice": {
-    "message": "Astra 无法判断这是否为隐私窗口，因此观看进度、历史记录、Watch Feed 更改和书签只保留到关闭此标签页为止。"
-  },
-  "privateImportHeldNotice": {
-    "message": "这是隐私窗口，因此导入的历史记录、Watch Feed 和书签只保留到关闭窗口为止。"
   },
   "featureHealthTitle": {
     "message": "功能健康状态"
@@ -2192,6 +2377,12 @@
   "feature_channelAgeDisplay_name": {
     "message": "视频时间显示"
   },
+  "feature_channelLengthSort_desc": {
+    "message": "在频道“视频”标签页的排序菜单中添加“时长”。选择后会加载全部视频，并把最长的排在最前面。"
+  },
+  "feature_channelLengthSort_name": {
+    "message": "按时长排序频道视频"
+  },
   "feature_channelSubCount_desc": {
     "message": "在视频下方更显眼地显示频道订阅数"
   },
@@ -2504,11 +2695,65 @@
   "feature_daCacheTTL_name": {
     "message": "缓存时长"
   },
+  "feature_daCasualClever_desc": {
+    "message": "在休闲模式下保留原标题所需的“机智”类别票数。设为 0 则忽略该类别。"
+  },
+  "feature_daCasualClever_name": {
+    "message": "休闲投票：机智"
+  },
+  "feature_daCasualCreative_desc": {
+    "message": "在休闲模式下保留原标题所需的“有创意”类别票数。设为 0 则忽略该类别。"
+  },
+  "feature_daCasualCreative_name": {
+    "message": "休闲投票：有创意"
+  },
+  "feature_daCasualDescriptive_desc": {
+    "message": "在休闲模式下保留原标题所需的“描述性”类别票数。设为 0 则忽略该类别。"
+  },
+  "feature_daCasualDescriptive_name": {
+    "message": "休闲投票：描述性"
+  },
+  "feature_daCasualFormat_desc": {
+    "message": "在休闲模式下，仍然格式化投票者认可的原标题。"
+  },
+  "feature_daCasualFormat_name": {
+    "message": "格式化已认可的原标题"
+  },
+  "feature_daCasualFunny_desc": {
+    "message": "在休闲模式下保留原标题所需的“有趣”类别票数。设为 0 则忽略该类别。"
+  },
+  "feature_daCasualFunny_name": {
+    "message": "休闲投票：有趣"
+  },
+  "feature_daCasualOriginalThumb_desc": {
+    "message": "在休闲模式下，投票者认可原标题时也保留创作者的缩略图。"
+  },
+  "feature_daCasualOriginalThumb_name": {
+    "message": "同时保留缩略图"
+  },
+  "feature_daCasualOther_desc": {
+    "message": "在休闲模式下保留原标题所需的“其他”类别票数。设为 0 则忽略该类别。"
+  },
+  "feature_daCasualOther_name": {
+    "message": "休闲投票：其他"
+  },
+  "feature_daCleanEmojis_desc": {
+    "message": "从 DeArrow 格式化的标题中去掉表情符号和花体字。"
+  },
+  "feature_daCleanEmojis_name": {
+    "message": "移除表情符号"
+  },
   "feature_daFallbackFormat_desc": {
     "message": "当没有众包提交时，格式化原始标题"
   },
   "feature_daFallbackFormat_name": {
     "message": "格式化原始标题"
+  },
+  "feature_daHideWhileFetching_desc": {
+    "message": "在 DeArrow 返回结果前隐藏卡片的标题和缩略图，让标题党内容不会闪现。若 7 秒内没有结果，就恢复显示。"
+  },
+  "feature_daHideWhileFetching_name": {
+    "message": "加载时隐藏"
   },
   "feature_daReplaceThumbs_desc": {
     "message": "用视频截图替换标题党缩略图"
@@ -2575,6 +2820,12 @@
   },
   "feature_daThumbFallback_name": {
     "message": "无人提交的封面"
+  },
+  "feature_daThumbSaturation_desc": {
+    "message": "降低 DeArrow 处理的卡片缩略图的色彩。0% 为黑白。"
+  },
+  "feature_daThumbSaturation_name": {
+    "message": "缩略图饱和度"
   },
   "feature_daTitleFormat_desc": {
     "message": "如何格式化替换标题"
@@ -2779,6 +3030,14 @@
   },
   "feature_feedTriageProfile_name": {
     "message": "信息流精选配置"
+  },
+  "feature_filmotTitleRestore_desc": {
+    "message": "在播放列表菜单中打开“显示不可用的视频”后，恢复列表中已删除和私享视频的标题。会使用你在工具栏弹出窗口中设置的 API 密钥，将这些视频 ID 发送给 Filmot。没有密钥时，每一行会链接到 Filmot 上该视频的页面。",
+    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
+  },
+  "feature_filmotTitleRestore_name": {
+    "message": "恢复已删除视频的标题",
+    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
   },
   "feature_fineSpeedControl_desc": {
     "message": "扩展速度范围至 0.1x-16x，步进 0.05x。在速度标签上滚动即可调整。"
@@ -3062,6 +3321,12 @@
   "feature_hideAskAi_name": {
     "message": "隐藏向 AI 提问"
   },
+  "feature_hideAutoChapters_desc": {
+    "message": "从进度条和章节面板中移除 YouTube 自动生成的章节。创作者在说明中写的章节会保留。"
+  },
+  "feature_hideAutoChapters_name": {
+    "message": "隐藏 AI 章节"
+  },
   "feature_hideAutoplayToggle_desc": {
     "message": "从播放器控件中移除自动播放开关"
   },
@@ -3176,12 +3441,6 @@
   "feature_hideLatestPosts_name": {
     "message": "隐藏最新帖子"
   },
-  "feature_hideThumbnailBadges_desc": {
-    "message": "隐藏视频卡片上的“新”“4K”和“CC”标记。时长和已观看进度条保留。"
-  },
-  "feature_hideThumbnailBadges_name": {
-    "message": "隐藏缩略图标记"
-  },
   "feature_hideLiveChatEngagement_desc": {
     "message": "移除直播聊天中的互动提示"
   },
@@ -3278,6 +3537,12 @@
   "feature_hideSearchSidebar_name": {
     "message": "隐藏搜索侧边栏"
   },
+  "feature_hideShortsShopStickers_desc": {
+    "message": "隐藏覆盖在 YouTube Shorts 上的商店贴纸、推广披露标签和商品卡片。"
+  },
+  "feature_hideShortsShopStickers_name": {
+    "message": "隐藏 Shorts 购物贴纸"
+  },
   "feature_hideSidebar_desc": {
     "message": "完全移除左侧导航侧边栏"
   },
@@ -3289,6 +3554,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "隐藏布局选项"
+  },
+  "feature_hideThumbnailBadges_desc": {
+    "message": "隐藏视频卡片上的“新”“4K”和“CC”标记。时长和已观看进度条保留。"
+  },
+  "feature_hideThumbnailBadges_name": {
+    "message": "隐藏缩略图标记"
   },
   "feature_hideVideoEndContent_desc": {
     "message": "视频播放结束时移除片尾卡片、结束画面、注解和视频网格。是「隐藏片尾卡片」的超集。"
@@ -3319,6 +3590,18 @@
   },
   "feature_hideVideosLowSignalMinViews_name": {
     "message": "低信号播放次数阈值"
+  },
+  "feature_hideVideosMadeWithAiFilter_desc": {
+    "message": "隐藏 YouTube 标记为 AI 制作的视频。你打开视频时 Astra 会记下该标签，之后在所有地方隐藏这个视频的卡片。不发送任何内容。"
+  },
+  "feature_hideVideosMadeWithAiFilter_name": {
+    "message": "“AI 制作”标签"
+  },
+  "feature_hideVideosMadeWithAiLookups_desc": {
+    "message": "配合“AI 制作”标签使用。向 YouTube 查询每张卡片的标签，让带标签的视频在打开前就隐藏：每张卡片一个小请求，最多同时四个，不带你的 Cookie。"
+  },
+  "feature_hideVideosMadeWithAiLookups_name": {
+    "message": "查询 AI 标签"
   },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "隐藏标题、描述或频道文字中含有明确合成旁白标记的卡片。在本地运行，不使用网络或众包数据库。"
@@ -3728,6 +4011,18 @@
   "feature_premiumLiveChat_name": {
     "message": "高级直播聊天"
   },
+  "feature_presetAstraLook_desc": {
+    "message": "方形边角、无左侧边栏、更紧凑的网格、重新设计的观看页面、Player Dock 和 Theater Split。关闭即可恢复之前的值。"
+  },
+  "feature_presetAstraLook_name": {
+    "message": "Astra Look"
+  },
+  "feature_presetClassicLook_desc": {
+    "message": "YouTube 原本的布局:圆角、侧边栏、头像、相关视频和简介,同时保留 Astra 的清理功能。关闭即可恢复之前的值。"
+  },
+  "feature_presetClassicLook_name": {
+    "message": "经典 YouTube"
+  },
   "feature_presetFocus_desc": {
     "message": "无干扰观看：隐藏 Shorts、相关视频、无限滚动、通知和自动播放。启用禅模式和数字健康追踪。"
   },
@@ -3877,6 +4172,12 @@
   },
   "feature_researchTranscriptSearchPanel_name": {
     "message": "字幕搜索面板"
+  },
+  "feature_restoreClassicWatchLayout_desc": {
+    "message": "撤销 YouTube 自 2026 年 10 月开始测试的侧边面板观看页面。评论和说明回到视频下方，推荐视频回到右侧，影院模式按钮也会恢复。"
+  },
+  "feature_restoreClassicWatchLayout_name": {
+    "message": "经典观看布局"
   },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "保留频道和评论头像以及首页信息流栏目。关闭后页面会更简洁。"
@@ -4190,6 +4491,12 @@
   "feature_stickyVideo_name": {
     "message": "影院模式分屏"
   },
+  "feature_stopShortsLooping_desc": {
+    "message": "在 Shorts 播放到最后一帧时暂停而不是循环播放，同时保持手动重播和 Shorts 自动切换正常工作。"
+  },
+  "feature_stopShortsLooping_name": {
+    "message": "停止 Shorts 循环播放"
+  },
   "feature_storageQuotaLRU_desc": {
     "message": "LRU 限制增长中的设置（hiddenVideos、hiddenChannels、timestampBookmarks、da_branding_cache、sb_segments_cache）以防配额耗尽"
   },
@@ -4406,48 +4713,6 @@
   "feature_videoLoopButton_name": {
     "message": "视频循环按钮"
   },
-  "videoHiderImportedRuleChannelField": {
-    "message": "频道规则"
-  },
-  "videoHiderImportedRuleKeyword": {
-    "message": "关键词"
-  },
-  "videoHiderImportedRuleRegex": {
-    "message": "正则表达式"
-  },
-  "videoHiderImportedRuleRemove": {
-    "message": "移除"
-  },
-  "videoHiderImportedRuleRemoveAriaTpl": {
-    "message": "移除规则 {rule}"
-  },
-  "videoHiderImportedRuleTitleField": {
-    "message": "标题规则"
-  },
-  "videoHiderImportedRulesClearTpl": {
-    "message": "清除导入的规则 ({count})"
-  },
-  "videoHiderImportedRulesClearedTpl": {
-    "message": "已清除导入的规则 ({count})"
-  },
-  "videoHiderImportedRulesCopy": {
-    "message": "来自 BlockTube 或 ChannelSieve 导入的规则。每条规则只检查标题或只检查频道名称。"
-  },
-  "videoHiderImportedRulesEmpty": {
-    "message": "从 BlockTube 或 ChannelSieve 导入的标题和频道规则会显示在这里。"
-  },
-  "videoHiderImportedRulesRestored": {
-    "message": "已恢复导入的规则"
-  },
-  "videoHiderImportedRulesSaveFailed": {
-    "message": "更改未保存，请重试。"
-  },
-  "videoHiderImportedRulesTitle": {
-    "message": "导入的标题和频道规则"
-  },
-  "videoLoopButtonDockNote": {
-    "message": "开启 Astra 播放器停靠栏时，此按钮会被隐藏。请改用停靠栏中的循环播放按钮。"
-  },
   "feature_videoNotes_desc": {
     "message": "为当前视频保存本地笔记，导出笔记存档，并将存储限制为最近编辑的 1000 个视频。"
   },
@@ -4489,6 +4754,12 @@
   },
   "feature_videosPerRow_name": {
     "message": "每行视频数"
+  },
+  "feature_viewsOnSeparateLine_desc": {
+    "message": "在首页和订阅中，把观看次数和上传时间重新放到频道名称下方的单独一行，长频道名称不会再把它们截掉。"
+  },
+  "feature_viewsOnSeparateLine_name": {
+    "message": "观看次数单独一行"
   },
   "feature_vlcMpvHandoff_desc": {
     "message": "仅限 GitHub 完整配置文件。在播放器旁添加按钮，触发 ytvlc:// 或 ytmpv:// 协议 URL。协议处理程序必须在操作系统上注册 — Astra Deck 不会直接运行二进制文件。默认关闭。"
@@ -4537,6 +4808,12 @@
   },
   "feature_watchLaterWorkbench_name": {
     "message": "稍后观看工作台"
+  },
+  "feature_watchLayoutFlagOverrides_desc": {
+    "message": "Astra 已经关闭了侧边面板页面背后的标志。每行添加一个标志名称以关闭更多标志，或在 Astra 的某个标志前加上减号以保持其开启。"
+  },
+  "feature_watchLayoutFlagOverrides_name": {
+    "message": "额外的布局标志"
   },
   "feature_watchPageRestyle_desc": {
     "message": "为标题、描述和元数据提供高级观看页布局，不隐藏原生控件"
@@ -4627,6 +4904,18 @@
   },
   "feature_zenMode_name": {
     "message": "禅模式"
+  },
+  "filmotHostNeeded": {
+    "message": "密钥已保存，但在你允许 Astra Deck 访问 Filmot 之前，无法进行 Filmot 查询。",
+    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "filmotLookupLink": {
+    "message": "在 Filmot 上查找此视频",
+    "description": "Link shown on an unavailable playlist row when no title could be restored."
+  },
+  "filmotRestoredTooltip": {
+    "message": "标题已从 Filmot 恢复。点击可打开 Filmot 上该视频的页面。",
+    "description": "Tooltip on a playlist row whose title came from Filmot."
   },
   "filterListExportFail": {
     "message": "过滤列表导出失败"
@@ -4787,6 +5076,9 @@
   "filterTogglesPlaceholder": {
     "message": "筛选开关…"
   },
+  "fineSpeedBadgeTitle": {
+    "message": "滚动以调整速度 (0.1x-16x)"
+  },
   "floatingChatControlsAria": {
     "message": "悬浮聊天控件"
   },
@@ -4838,6 +5130,9 @@
   "healthTitle": {
     "message": "诊断"
   },
+  "heatmapJumpAfterAdToast": {
+    "message": "广告结束后跳到重播最多的片段"
+  },
   "heatmapJumpAria": {
     "message": "跳到最多重播的片段"
   },
@@ -4846,6 +5141,9 @@
   },
   "hiddenCardNoteTpl": {
     "message": "已被 {feature} 隐藏：{rule}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "恢复：{label}"
   },
   "hiddenRuleCollaboration": {
     "message": "多创作者上传"
@@ -4869,6 +5167,105 @@
   },
   "importFilterListBtn": {
     "message": "导入规则"
+  },
+  "importPreviewDroppedTplOne": {
+    "message": "丢弃 {count} 项"
+  },
+  "importPreviewDroppedTplOther": {
+    "message": "丢弃 {count} 项"
+  },
+  "importPreviewExcludedTplOne": {
+    "message": "有意排除了 {count} 个缓存、运行时、诊断或凭据域"
+  },
+  "importPreviewExcludedTplOther": {
+    "message": "有意排除了 {count} 个缓存、运行时、诊断或凭据域"
+  },
+  "importPreviewMergeTplOne": {
+    "message": "合并 {count} 项设置"
+  },
+  "importPreviewMergeTplOther": {
+    "message": "合并 {count} 项设置"
+  },
+  "importPreviewReplaceTplOne": {
+    "message": "替换 {count} 项"
+  },
+  "importPreviewReplaceTplOther": {
+    "message": "替换 {count} 项"
+  },
+  "importPreviewTpl": {
+    "message": "{replace}、{merge}、{dropped}；{excluded}"
+  },
+  "importSummaryAiSummariesTplOne": {
+    "message": "{count} 条 AI 摘要"
+  },
+  "importSummaryAiSummariesTplOther": {
+    "message": "{count} 条 AI 摘要"
+  },
+  "importSummaryAllowedChannelsTplOne": {
+    "message": "{count} 个允许的频道"
+  },
+  "importSummaryAllowedChannelsTplOther": {
+    "message": "{count} 个允许的频道"
+  },
+  "importSummaryAllowedVideosTplOne": {
+    "message": "{count} 个允许的视频"
+  },
+  "importSummaryAllowedVideosTplOther": {
+    "message": "{count} 个允许的视频"
+  },
+  "importSummaryBlockedChannelsTplOne": {
+    "message": "{count} 个已屏蔽频道"
+  },
+  "importSummaryBlockedChannelsTplOther": {
+    "message": "{count} 个已屏蔽频道"
+  },
+  "importSummaryBookmarksTplOne": {
+    "message": "{count} 个带书签的视频"
+  },
+  "importSummaryBookmarksTplOther": {
+    "message": "{count} 个带书签的视频"
+  },
+  "importSummaryDuplicatesTplOne": {
+    "message": "{count} 条重复"
+  },
+  "importSummaryDuplicatesTplOther": {
+    "message": "{count} 条重复"
+  },
+  "importSummaryExtrasTpl": {
+    "message": "{extras}。"
+  },
+  "importSummaryFilterRulesTplOne": {
+    "message": "{count} 条标题或频道规则"
+  },
+  "importSummaryFilterRulesTplOther": {
+    "message": "{count} 条标题或频道规则"
+  },
+  "importSummaryHiddenVideosTplOne": {
+    "message": "{count} 个隐藏视频"
+  },
+  "importSummaryHiddenVideosTplOther": {
+    "message": "{count} 个隐藏视频"
+  },
+  "importSummaryNoChanges": {
+    "message": "没有数值变化"
+  },
+  "importSummarySettingsTplOne": {
+    "message": "更新 {count} 项设置"
+  },
+  "importSummarySettingsTplOther": {
+    "message": "更新 {count} 项设置"
+  },
+  "importSummarySkippedTpl": {
+    "message": "跳过 {count} 个"
+  },
+  "importSummaryTpl": {
+    "message": "已导入 {summary}。"
+  },
+  "importSummaryWatchedVideosTplOne": {
+    "message": "{count} 个标记为已观看的视频"
+  },
+  "importSummaryWatchedVideosTplOther": {
+    "message": "{count} 个标记为已观看的视频"
   },
   "languageAr": {
     "message": "العربية (阿拉伯语)"
@@ -4931,11 +5328,32 @@
     "message": "直播 {latency}s · 缓冲 {buffer}s",
     "description": "Live-stream latency and buffered-ahead player readout"
   },
+  "loadMoreButton": {
+    "message": "加载更多"
+  },
   "loadingState": {
     "message": "加载中"
   },
+  "localSummaryButton": {
+    "message": "本地摘要"
+  },
   "maintenanceMenu": {
     "message": "维护"
+  },
+  "miniPlayerDismiss": {
+    "message": "关闭迷你播放器栏"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "正在播放"
+  },
+  "miniPlayerPause": {
+    "message": "暂停视频"
+  },
+  "miniPlayerPlay": {
+    "message": "播放视频"
+  },
+  "notInterestedNotInMenu": {
+    "message": "YouTube 未在此卡片上提供“不感兴趣”。"
   },
   "openDashboard": {
     "message": "仪表盘"
@@ -5003,6 +5421,66 @@
   "pageControlDismissTpl": {
     "message": "关闭{label}",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageModalAllSettings": {
+    "message": "所有设置"
+  },
+  "pageModalCloseAria": {
+    "message": "关闭快捷控制"
+  },
+  "pageModalEmptyCopy": {
+    "message": "所有功能都在“所有设置”中。"
+  },
+  "pageModalEmptyTitle": {
+    "message": "此处没有快捷控制"
+  },
+  "pageModalLabelDenseGrid": {
+    "message": "紧凑网格"
+  },
+  "pageModalLabelExpandWidth": {
+    "message": "加宽"
+  },
+  "pageModalLabelFullWidth": {
+    "message": "全宽"
+  },
+  "pageModalLabelMaxResolution": {
+    "message": "最高分辨率"
+  },
+  "pageModalLabelScheduled": {
+    "message": "已预定的直播"
+  },
+  "pageModalLabelSortByLength": {
+    "message": "按时长排序视频"
+  },
+  "pageModalLabelVideosPerRow": {
+    "message": "每行视频数"
+  },
+  "pageModalLabelVideosTab": {
+    "message": "在“视频”标签页打开"
+  },
+  "pageModalLabelWatched": {
+    "message": "已观看的视频"
+  },
+  "pageModalPageChannel": {
+    "message": "频道"
+  },
+  "pageModalPageWatch": {
+    "message": "播放页"
+  },
+  "pageModalSaveFailed": {
+    "message": "无法保存此更改，已恢复原样。"
+  },
+  "pageModalSectionHide": {
+    "message": "从动态中隐藏"
+  },
+  "pageModalSectionLayout": {
+    "message": "布局"
+  },
+  "pageModalSectionTitles": {
+    "message": "标题和缩略图"
+  },
+  "pageModalTitle": {
+    "message": "快捷控制"
   },
   "panelCloseAria": {
     "message": "关闭设置"
@@ -5093,6 +5571,12 @@
   },
   "playbackStatsDataUsage": {
     "message": "下载大小估算"
+  },
+  "playbackStatsToggleAria": {
+    "message": "切换播放统计覆盖层"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "切换统计"
   },
   "playerCcAria": {
     "message": "切换字幕"
@@ -5187,6 +5671,9 @@
   "playlistNoUrlsToast": {
     "message": "还没有可复制的播放列表网址。"
   },
+  "playlistQuickRemoveAria": {
+    "message": "从播放列表中移除"
+  },
   "playlistRestoreOrderTitle": {
     "message": "恢复播放列表的原始顺序"
   },
@@ -5195,6 +5682,18 @@
   },
   "playlistResumeLastTitle": {
     "message": "打开此播放列表记住的上一个视频"
+  },
+  "playlistSearchAria": {
+    "message": "搜索播放列表项目"
+  },
+  "playlistSearchFilteredCountTpl": {
+    "message": "{visible} / {total}"
+  },
+  "playlistSearchItemCountTplOne": {
+    "message": "{count} 项"
+  },
+  "playlistSearchItemCountTplOther": {
+    "message": "{count} 项"
   },
   "playlistShowDuplicates": {
     "message": "显示重复项"
@@ -5226,12 +5725,31 @@
   "playlistVideoCountTpl": {
     "message": "{count} 个视频"
   },
+  "popOutPlayerTitle": {
+    "message": "弹出播放器 (YTKit)"
+  },
   "popupTitle": {
     "message": "Astra Deck"
   },
   "preciseViewCountTpl": {
     "message": "{count} 次观看",
     "description": "Full view count rendered in place of YouTube's truncated one"
+  },
+  "presetAstraLookOff": {
+    "message": "Astra Look 已关闭。已恢复之前的值。",
+    "description": "Toast when the Astra Look preset is disabled"
+  },
+  "presetAstraLookOn": {
+    "message": "已应用 Astra Look。关闭即可还原。",
+    "description": "Toast when the Astra Look preset is enabled"
+  },
+  "presetClassicLookOff": {
+    "message": "经典 YouTube 外观已关闭。已恢复之前的值。",
+    "description": "Toast when the Classic YouTube preset is disabled"
+  },
+  "presetClassicLookOn": {
+    "message": "已应用经典 YouTube 外观。关闭即可还原。",
+    "description": "Toast when the Classic YouTube preset is enabled"
   },
   "presetFocusOff": {
     "message": "已关闭专注预设，此前的设置已还原。",
@@ -5273,8 +5791,20 @@
     "message": "已应用研究预设。关闭即可还原。",
     "description": "Toast when the Researcher preset is enabled"
   },
+  "privateImportHeldNotice": {
+    "message": "这是隐私窗口，因此导入的历史记录、Watch Feed 和书签只保留到关闭窗口为止。"
+  },
+  "privateMemoryNotice": {
+    "message": "隐私窗口：在这里产生的观看进度、历史记录、Watch Feed 更改和书签只保留到关闭窗口为止。复制、导出和下载仍可使用。"
+  },
+  "privateMemoryUnknownNotice": {
+    "message": "Astra 无法判断这是否为隐私窗口，因此观看进度、历史记录、Watch Feed 更改和书签只保留到关闭此标签页为止。"
+  },
   "profileImportFailed": {
     "message": "配置文件导入失败"
+  },
+  "protocolHandoffToastTpl": {
+    "message": "已交给 {player}。如果没有打开，请先在系统中注册该协议处理程序。"
   },
   "qtGroup_Feed_Cleanup": {
     "message": "信息流清理"
@@ -5411,11 +5941,11 @@
   "queueClear": {
     "message": "清除"
   },
-  "queueClose": {
-    "message": "关闭"
-  },
   "queueCleared": {
     "message": "观看列表已清除"
+  },
+  "queueClose": {
+    "message": "关闭"
   },
   "queueExport": {
     "message": "导出"
@@ -5434,6 +5964,72 @@
   },
   "quickGroupCountTpl": {
     "message": "{enabled}/{total}"
+  },
+  "quickLinksAdd": {
+    "message": "添加"
+  },
+  "quickLinksAddAria": {
+    "message": "添加启动器链接"
+  },
+  "quickLinksAddedTpl": {
+    "message": "已添加“{name}”"
+  },
+  "quickLinksEdit": {
+    "message": "编辑"
+  },
+  "quickLinksEditAria": {
+    "message": "编辑启动器链接"
+  },
+  "quickLinksEditTitle": {
+    "message": "编辑链接"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "添加几个常用目的地，让这个启动器成为更快的起点。"
+  },
+  "quickLinksEmptyTitle": {
+    "message": "还没有快捷链接"
+  },
+  "quickLinksInvalidUrlNote": {
+    "message": "请使用以 / 开头的路径或完整的 https:// 网址。"
+  },
+  "quickLinksLabelAria": {
+    "message": "启动器链接名称"
+  },
+  "quickLinksLabelPlaceholder": {
+    "message": "名称…"
+  },
+  "quickLinksLimitNoteTpl": {
+    "message": "已达上限（{count}/{max}）。请先删除上方的一项再添加新项。"
+  },
+  "quickLinksLimitToastTpl": {
+    "message": "快捷链接已达上限（{max}）。请删除一个后再添加。"
+  },
+  "quickLinksMenuAria": {
+    "message": "快捷链接菜单"
+  },
+  "quickLinksRemove": {
+    "message": "移除"
+  },
+  "quickLinksRemovedTpl": {
+    "message": "已删除“{name}”"
+  },
+  "quickLinksSettings": {
+    "message": "设置"
+  },
+  "quickLinksSettingsAriaTpl": {
+    "message": "打开 {brand} 设置"
+  },
+  "quickLinksSettingsTitle": {
+    "message": "打开设置"
+  },
+  "quickLinksUrlAria": {
+    "message": "启动器链接目标"
+  },
+  "quickLinksUrlPlaceholder": {
+    "message": "/路径或网址…"
+  },
+  "quickLinksUsageNoteTpl": {
+    "message": "请使用 /feed/history 这样的路径或完整的 https:// 网址。（已用 {count}/{max}）"
   },
   "quickToggleAriaTpl": {
     "message": "{name}。{description}。{state}。{permission}"
@@ -5531,11 +6127,26 @@
   "redditCommentsFailed": {
     "message": "无法加载 Reddit 讨论"
   },
+  "redditDiscussionsTitle": {
+    "message": "Reddit 讨论"
+  },
+  "redditLoadThreads": {
+    "message": "加载帖子"
+  },
+  "redditNoThreads": {
+    "message": "未找到关于此视频的 Reddit 帖子。"
+  },
+  "redditNoVideoId": {
+    "message": "此页面没有视频 ID。"
+  },
   "redditResultMetaTpl": {
     "message": "r/{subreddit} • {score} 分 • {comments} 条评论"
   },
   "redditResultUntitled": {
     "message": "(无标题)"
+  },
+  "redditSearching": {
+    "message": "正在搜索 Reddit…"
   },
   "reenableMediadlAria": {
     "message": "重新启用 Astra Downloader 安装提示"
@@ -5569,6 +6180,63 @@
   },
   "resultsVisibleTpl": {
     "message": "{count} 个匹配项"
+  },
+  "reversePlaylistButton": {
+    "message": "倒序"
+  },
+  "reversePlaylistTitle": {
+    "message": "从最早的开始播放"
+  },
+  "rssFeedLinkTitle": {
+    "message": "RSS 订阅源"
+  },
+  "sbProfileActionAllow": {
+    "message": "允许"
+  },
+  "sbProfileActionSkip": {
+    "message": "跳过"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "闲聊"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "精彩片段"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "互动提醒"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "片头"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "非音乐"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "片尾"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "预告"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "自我推广"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "赞助"
+  },
+  "sbProfileChipTitle": {
+    "message": "点击为此频道配置 SponsorBlock 跳过类别"
+  },
+  "sbProfileReset": {
+    "message": "重置为全局默认值"
+  },
+  "sbProfileSourceChannel": {
+    "message": "频道"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "全局"
+  },
+  "sbProfileTitle": {
+    "message": "SponsorBlock 类别"
   },
   "sbSegmentKeptAnnounceTpl": {
     "message": "正在播放此片段：{category}。在离开此视频之前不会跳过。",
@@ -5661,10 +6329,6 @@
   "schemaOverviewDiffDefault": {
     "message": "默认值"
   },
-  "schemaOverviewValueEmpty": {
-    "message": "为空",
-    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
-  },
   "schemaOverviewDiffEmpty": {
     "message": "所有设置均使用默认值。"
   },
@@ -5677,11 +6341,21 @@
   "schemaOverviewToolsAria": {
     "message": "设置差异工具"
   },
+  "schemaOverviewValueEmpty": {
+    "message": "为空",
+    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
+  },
   "schemaResetAriaTpl": {
     "message": "将 {key} 重置为默认值"
   },
   "schemaResetTitleTpl": {
     "message": "将 {key} 重置为默认值（{value}）"
+  },
+  "schemaSurfaceBackup": {
+    "message": "备份文件"
+  },
+  "schemaSurfaceBackupTitle": {
+    "message": "此设置暂无编辑器。请导出备份，在文件中修改该值，然后重新导入。"
   },
   "schemaSurfaceHere": {
     "message": "这里"
@@ -5695,8 +6369,20 @@
   "schemaSurfacePanelTitle": {
     "message": "此设置在 YouTube 上的 Astra Deck 面板中编辑。点击可打开。"
   },
+  "screenshotCapture": {
+    "message": "截图"
+  },
   "screenshotCaptureFailed": {
     "message": "截图失败"
+  },
+  "screenshotFailedRetry": {
+    "message": "截图失败。重试"
+  },
+  "screenshotSaved": {
+    "message": "截图已保存"
+  },
+  "screenshotSaving": {
+    "message": "正在保存截图…"
   },
   "searchWatchClose": {
     "message": "关闭搜索结果"
@@ -5758,6 +6444,9 @@
   "selectorHealthAssetTpl": {
     "message": "规则：{status} · {version} · {source}"
   },
+  "selectorHealthCaptureNeeded": {
+    "message": "需要采集"
+  },
   "selectorHealthCopyAria": {
     "message": "将选择器健康报告复制到剪贴板"
   },
@@ -5785,8 +6474,26 @@
   "selectorHealthEmpty": {
     "message": "尚未采样任何表面。"
   },
+  "selectorHealthErrorsTplOne": {
+    "message": "错误 {count} 次"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "错误 {count} 次"
+  },
   "selectorHealthExportAria": {
     "message": "导出选择器健康状态 JSON"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "命中 {count} 次"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "命中 {count} 次"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "未命中 {count} 次"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "未命中 {count} 次"
   },
   "selectorHealthRefreshAria": {
     "message": "刷新选择器规则"
@@ -5869,6 +6576,9 @@
   "settingsConflictWithTpl": {
     "message": "与 {featureName} 冲突"
   },
+  "settingsCopyDiagnosticsTitle": {
+    "message": "复制诊断信息用于错误报告"
+  },
   "settingsDlActionsAria": {
     "message": "下载器操作"
   },
@@ -5947,14 +6657,14 @@
   "settingsFeatureClearAriaTpl": {
     "message": "清除 {featureName}"
   },
+  "settingsFeatureFeedStaleTpl": {
+    "message": "无法刷新通知列表。正在使用 {checked} 检查过的副本，有效期至 {expires}。"
+  },
   "settingsFeatureKnownBroken": {
     "message": "已暂停：YouTube 的改动使该功能在此版本的 Astra Deck 中失效。你的设置未被更改，修复发布后会自动恢复。"
   },
   "settingsFeatureKnownBrokenIssueTpl": {
     "message": "问题 #{issue}"
-  },
-  "settingsFeatureFeedStaleTpl": {
-    "message": "无法刷新通知列表。正在使用 {checked} 检查过的副本，有效期至 {expires}。"
   },
   "settingsFooterSaved": {
     "message": "已保存"
@@ -5970,6 +6680,9 @@
   },
   "settingsHealthNeedsAttention": {
     "message": "需要注意"
+  },
+  "settingsHostAccessNeededAll": {
+    "message": "部分设置需要网站访问权限。请重试，并在浏览器提示中允许。"
   },
   "settingsHostAccessNeededTpl": {
     "message": "启用 {name} 前需要网站访问权限。请重试并批准浏览器的请求。"
@@ -6043,6 +6756,27 @@
   "settingsPanelContentControls": {
     "message": "内容控制"
   },
+  "settingsPanelUnavailable": {
+    "message": "设置面板未能加载。请重新加载页面后重试。"
+  },
+  "settingsProfileAppliedTpl": {
+    "message": "已应用配置：{name}。正在重新加载…"
+  },
+  "settingsProfileDeletedTpl": {
+    "message": "已删除配置：{name}"
+  },
+  "settingsProfileNotFoundTpl": {
+    "message": "找不到配置：{name}"
+  },
+  "settingsProfileSavedTpl": {
+    "message": "已保存配置：{name}"
+  },
+  "settingsProfilesImportedTplOne": {
+    "message": "已导入 {count} 个配置"
+  },
+  "settingsProfilesImportedTplOther": {
+    "message": "已导入 {count} 个配置"
+  },
   "settingsRangeSettingFallback": {
     "message": "范围设置"
   },
@@ -6078,6 +6812,12 @@
   },
   "settingsSearchNoneTpl": {
     "message": "未找到与“{query}”相关的设置"
+  },
+  "settingsSearchSectionMatchesTplOne": {
+    "message": "{count} 个匹配"
+  },
+  "settingsSearchSectionMatchesTplOther": {
+    "message": "{count} 个匹配"
   },
   "settingsSearchShowingTpl": {
     "message": "正在显示“{query}”在 {sections} 个分区中的结果。切换或编辑结果时，更改会自动保存。"
@@ -6187,6 +6927,9 @@
   "settingsSectionSession": {
     "message": "会话"
   },
+  "settingsSectionShape": {
+    "message": "边角"
+  },
   "settingsSectionSharingActions": {
     "message": "分享与操作"
   },
@@ -6195,6 +6938,9 @@
   },
   "settingsSectionSponsorblockDearrow": {
     "message": "SponsorBlock 与 DeArrow"
+  },
+  "settingsSectionStartingLook": {
+    "message": "初始外观"
   },
   "settingsSectionSurfaces": {
     "message": "显示面"
@@ -6289,34 +7035,20 @@
   "shortsDailyLimitMode_snooze": {
     "message": "暂停 5 分钟"
   },
+  "shortsSpeedChipAriaTpl": {
+    "message": "Shorts 播放速度 {speed}x。点击切换。"
+  },
   "sidebarDocTitle": {
     "message": "Astra Deck - Firefox 侧边栏"
   },
   "sidepanelDocTitle": {
     "message": "Astra Deck - 仪表盘"
   },
-  "sleepTimerHint": {
-    "message": "在所选分钟数后暂停播放。",
-    "description": "Explains what the sleep timer does"
-  },
-  "sleepTimerTitle": {
-    "message": "睡眠定时器",
-    "description": "Heading of the sleep timer popover"
-  },
-  "sleepTimerElapsedAnnounce": {
-    "message": "睡眠定时器已到时，播放已暂停。"
-  },
-  "sleepTimerCancelledAnnounce": {
-    "message": "睡眠定时器已取消。"
-  },
-  "sleepTimerChipLabel": {
-    "message": "睡眠："
+  "sleepTimerAddFiveAria": {
+    "message": "为睡眠定时器增加 5 分钟"
   },
   "sleepTimerAddFiveTitle": {
     "message": "增加 5 分钟"
-  },
-  "sleepTimerAddFiveAria": {
-    "message": "为睡眠定时器增加 5 分钟"
   },
   "sleepTimerCancel": {
     "message": "取消"
@@ -6324,26 +7056,70 @@
   "sleepTimerCancelAria": {
     "message": "取消睡眠定时器"
   },
-  "sleepTimerRangeError": {
-    "message": "请输入 1 到 180 分钟之间的值。"
+  "sleepTimerCancelledAnnounce": {
+    "message": "睡眠定时器已取消。"
   },
-  "sleepTimerSetAria": {
-    "message": "设置睡眠定时器"
+  "sleepTimerChipLabel": {
+    "message": "睡眠："
+  },
+  "sleepTimerElapsedAnnounce": {
+    "message": "睡眠定时器已到时，播放已暂停。"
+  },
+  "sleepTimerExtendedAnnounceTplOne": {
+    "message": "睡眠定时器已延长 {count} 分钟。"
+  },
+  "sleepTimerExtendedAnnounceTplOther": {
+    "message": "睡眠定时器已延长 {count} 分钟。"
+  },
+  "sleepTimerHint": {
+    "message": "在所选分钟数后暂停播放。",
+    "description": "Explains what the sleep timer does"
   },
   "sleepTimerMinutesLabel": {
     "message": "分钟"
   },
+  "sleepTimerPresetAriaTplOne": {
+    "message": "将睡眠定时器设为 {count} 分钟"
+  },
+  "sleepTimerPresetAriaTplOther": {
+    "message": "将睡眠定时器设为 {count} 分钟"
+  },
+  "sleepTimerRangeError": {
+    "message": "请输入 1 到 180 分钟之间的值。"
+  },
+  "sleepTimerSetAnnounceTplOne": {
+    "message": "睡眠定时器已设为 {count} 分钟。"
+  },
+  "sleepTimerSetAnnounceTplOther": {
+    "message": "睡眠定时器已设为 {count} 分钟。"
+  },
+  "sleepTimerSetAria": {
+    "message": "设置睡眠定时器"
+  },
   "sleepTimerStart": {
     "message": "开始"
+  },
+  "sleepTimerTitle": {
+    "message": "睡眠定时器",
+    "description": "Heading of the sleep timer popover"
   },
   "spAgeNever": {
     "message": "从未"
   },
+  "spCategory_a11y_perf": {
+    "message": "无障碍与性能"
+  },
   "spCategory_comments": {
     "message": "评论"
   },
+  "spCategory_content_filter": {
+    "message": "内容过滤"
+  },
   "spCategory_dev_diagnostics": {
     "message": "开发诊断"
+  },
+  "spCategory_downloads": {
+    "message": "下载"
   },
   "spCategory_enrichment": {
     "message": "增强"
@@ -6354,6 +7130,9 @@
   "spCategory_general": {
     "message": "常规"
   },
+  "spCategory_live_chat": {
+    "message": "实时聊天"
+  },
   "spCategory_nav": {
     "message": "导航"
   },
@@ -6363,38 +7142,26 @@
   "spCategory_privacy_profiles": {
     "message": "隐私配置"
   },
+  "spCategory_quality_codec": {
+    "message": "画质与编码"
+  },
   "spCategory_research_ai": {
     "message": "研究 AI"
-  },
-  "spCategory_shorts": {
-    "message": "Shorts"
-  },
-  "spCategory_watch_player": {
-    "message": "视频播放器"
   },
   "spCategory_shell": {
     "message": "页面布局"
   },
-  "spCategory_quality_codec": {
-    "message": "画质与编码"
-  },
-  "spCategory_content_filter": {
-    "message": "内容过滤"
-  },
-  "spCategory_live_chat": {
-    "message": "实时聊天"
+  "spCategory_shorts": {
+    "message": "Shorts"
   },
   "spCategory_subscriptions": {
     "message": "订阅"
   },
-  "spCategory_downloads": {
-    "message": "下载"
-  },
   "spCategory_subtitles": {
     "message": "字幕"
   },
-  "spCategory_a11y_perf": {
-    "message": "无障碍与性能"
+  "spCategory_watch_player": {
+    "message": "视频播放器"
   },
   "spContextChecking": {
     "message": "正在检查标签页"
@@ -6753,6 +7520,18 @@
   "speedPopupSub": {
     "message": "在更改之前应用于所有视频。"
   },
+  "speedPresetsAria": {
+    "message": "播放速度预设"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "当前播放速度 {speed}"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "将播放速度设为 {speed}x"
+  },
+  "speedPresetsTitle": {
+    "message": "速度预设"
+  },
   "sponsorCachedSegmentTitleTpl": {
     "message": "{label}（缓存于 {time}）"
   },
@@ -6992,11 +7771,23 @@
   "statusSettingsImportFailed": {
     "message": "导入时应用数据失败，已恢复之前的状态。"
   },
+  "statusSettingsImportInvalidFormat": {
+    "message": "文件格式无效。"
+  },
   "statusSettingsImportNoEntries": {
     "message": "未找到可导入的设置或本地数据。"
   },
   "statusSettingsImportNoKnown": {
     "message": "文件中未找到已知的设置项。"
+  },
+  "statusSettingsImportNoKnownKeys": {
+    "message": "文件中没有可识别的设置。"
+  },
+  "statusSettingsImportNothing": {
+    "message": "没有可导入的设置或本地数据。"
+  },
+  "statusSettingsImportUndoFailed": {
+    "message": "无法撤销导入。"
   },
   "statusSettingsImportUndone": {
     "message": "导入已撤销。已恢复之前的设置和本地数据。"
@@ -7088,23 +7879,32 @@
   "stickyVideoLiveVideoFallback": {
     "message": "直播视频"
   },
+  "stickyVideoNarrowerPanel": {
+    "message": "缩窄侧边面板"
+  },
   "stickyVideoNowWatching": {
     "message": "正在观看"
-  },
-  "stickyVideoQuickLinksAria": {
-    "message": "快速链接"
-  },
-  "stickyVideoResizePanelsLabel": {
-    "message": "调整影院模式分屏面板的大小"
   },
   "stickyVideoPanelWidthGroup": {
     "message": "侧边面板宽度"
   },
-  "stickyVideoWiderPanel": {
-    "message": "加宽侧边面板"
+  "stickyVideoQuickLinksAria": {
+    "message": "快速链接"
   },
-  "stickyVideoNarrowerPanel": {
-    "message": "缩窄侧边面板"
+  "stickyVideoReplayChatTab": {
+    "message": "聊天重放"
+  },
+  "stickyVideoReplayCommentsTab": {
+    "message": "评论"
+  },
+  "stickyVideoReplayPaneAria": {
+    "message": "侧边栏内容"
+  },
+  "stickyVideoResizePanelsLabel": {
+    "message": "调整影院模式分屏面板的大小"
+  },
+  "stickyVideoShowCommentsLabel": {
+    "message": "显示评论"
   },
   "stickyVideoSubscriptionsLink": {
     "message": "前往订阅"
@@ -7117,6 +7917,9 @@
   },
   "stickyVideoWatchingNowTpl": {
     "message": "{count} 人正在观看"
+  },
+  "stickyVideoWiderPanel": {
+    "message": "加宽侧边面板"
   },
   "storageBannerCorruptionTpl": {
     "message": "存储数据损坏 — 重置以恢复。"
@@ -7141,6 +7944,60 @@
   },
   "storageStatsAriaLabel": {
     "message": "存储统计"
+  },
+  "subImportChannelsTplOne": {
+    "message": "{count} 个频道"
+  },
+  "subImportChannelsTplOther": {
+    "message": "{count} 个频道"
+  },
+  "subImportDuplicateChannelsTplOne": {
+    "message": "跳过 {count} 个重复频道"
+  },
+  "subImportDuplicateChannelsTplOther": {
+    "message": "跳过 {count} 个重复频道"
+  },
+  "subImportGroupNameTpl": {
+    "message": "{source} 订阅"
+  },
+  "subImportNewTpl": {
+    "message": "新增 {count} 个"
+  },
+  "subImportRemovedTpl": {
+    "message": "移除 {count} 个"
+  },
+  "subImportReplacedAll": {
+    "message": "已替换所有分组。"
+  },
+  "subImportSkippedChannelsTplOne": {
+    "message": "跳过 {count} 个频道"
+  },
+  "subImportSkippedChannelsTplOther": {
+    "message": "跳过 {count} 个频道"
+  },
+  "subImportSkippedGroupsTplOne": {
+    "message": "跳过 {count} 个分组"
+  },
+  "subImportSkippedGroupsTplOther": {
+    "message": "跳过 {count} 个分组"
+  },
+  "subImportSkippedTpl": {
+    "message": "{skipped}。"
+  },
+  "subImportSummaryTplOne": {
+    "message": "已从 {source} 导入 {count} 个订阅分组（{details}）。"
+  },
+  "subImportSummaryTplOther": {
+    "message": "已从 {source} 导入 {count} 个订阅分组（{details}）。"
+  },
+  "subImportUpdatedTpl": {
+    "message": "更新 {count} 个"
+  },
+  "subStaleReasonTplOne": {
+    "message": "距其页面上最新上传已过 {count} 天"
+  },
+  "subStaleReasonTplOther": {
+    "message": "距其页面上最新上传已过 {count} 天"
   },
   "subscriptionAgeDaysShortTpl": {
     "message": "{days}天"
@@ -7691,11 +8548,35 @@
   "subtitleDownloadFailed": {
     "message": "字幕下载失败"
   },
+  "subtitleDownloadTitle": {
+    "message": "下载 SRT (YTKit)"
+  },
   "switchLabelOff": {
     "message": "关"
   },
   "switchLabelOn": {
     "message": "开"
+  },
+  "takeoutDuplicatesTplOne": {
+    "message": "{count} 条重复记录已存在。"
+  },
+  "takeoutDuplicatesTplOther": {
+    "message": "{count} 条重复记录已存在。"
+  },
+  "takeoutImportedTplOne": {
+    "message": "已将 {count} 条 Takeout 观看记录导入本地观看分析。"
+  },
+  "takeoutImportedTplOther": {
+    "message": "已将 {count} 条 Takeout 观看记录导入本地观看分析。"
+  },
+  "takeoutNothingNew": {
+    "message": "没有导入新的观看历史记录。"
+  },
+  "takeoutSkippedTplOne": {
+    "message": "{count} 条较早的记录超出了 {days} 天的分析时间范围。"
+  },
+  "takeoutSkippedTplOther": {
+    "message": "{count} 条较早的记录超出了 {days} 天的分析时间范围。"
   },
   "thumbnailDownloadAria": {
     "message": "下载缩略图"
@@ -7805,17 +8686,41 @@
   "toastActionOpen": {
     "message": "打开"
   },
+  "toastActionStop": {
+    "message": "停止"
+  },
   "toastActionUndo": {
     "message": "撤销"
   },
-  "toastActionStop": {
-    "message": "停止"
+  "toastAgeBypassNeedsAttention": {
+    "message": "年龄限制绕过无法处理此视频。详情请查看诊断日志。"
+  },
+  "toastAgeBypassed": {
+    "message": "已绕过年龄限制"
+  },
+  "toastAlreadyPoppedOut": {
+    "message": "视频已在单独窗口中，无需再次弹出"
+  },
+  "toastAutoDownloadStarted": {
+    "message": "已开始自动下载"
+  },
+  "toastCaughtUpToLive": {
+    "message": "已追上直播，速度已恢复为 1x。"
   },
   "toastCookieHandoffDisclosure": {
     "message": "身份验证下载：仅将所需的 YouTube 登录 Cookie 发送到此设备上的 Astra Downloader。"
   },
+  "toastCrashSafeMode": {
+    "message": "Astra Deck 连续多次崩溃，已切换到安全模式。请检查设置或将其重置。"
+  },
+  "toastDiagnosticLogActive": {
+    "message": "诊断日志已开启。如需分享，请打开设置面板，使用侧边栏底部的错误按钮。"
+  },
   "toastDismissAria": {
     "message": "关闭通知"
+  },
+  "toastDismissed": {
+    "message": "已忽略"
   },
   "toastDlCmdCopied": {
     "message": "已复制后备安装命令。仅在无法运行已下载的安装文件时使用。"
@@ -7853,8 +8758,98 @@
   "toastDlTimedOut": {
     "message": "Astra Downloader 响应时间过长。下载可能已经在队列中，请先检查下载器再重试。"
   },
+  "toastFeedTriageApplied": {
+    "message": "已应用信息流分拣。关闭后即可恢复之前的筛选设置。"
+  },
+  "toastFeedTriageOff": {
+    "message": "信息流分拣已关闭，之前的筛选设置已恢复。"
+  },
+  "toastFetchingCaptions": {
+    "message": "正在获取字幕…"
+  },
+  "toastHandoffFailed": {
+    "message": "转交失败，请查看诊断日志。"
+  },
+  "toastImportTooLargeTpl": {
+    "message": "导入文件超过了 {size} MB 的上限。"
+  },
+  "toastLoopCleared": {
+    "message": "已清除 A-B 循环"
+  },
+  "toastLoopPointATpl": {
+    "message": "循环起点 A 已设为 {time}"
+  },
+  "toastLoopPointBTpl": {
+    "message": "循环终点 B 已设为 {time}"
+  },
+  "toastLoopingTpl": {
+    "message": "正在循环 {start} 至 {end}"
+  },
+  "toastPipActive": {
+    "message": "画中画已开启"
+  },
+  "toastPipUnsupported": {
+    "message": "此处不支持画中画"
+  },
+  "toastPlaybackRecoveredTpl": {
+    "message": "已恢复播放（第 {attempt} 次尝试，共 {max} 次）"
+  },
+  "toastPlaylistReversed": {
+    "message": "已反转播放列表"
+  },
+  "toastPromptCopiedTargetOpened": {
+    "message": "已复制提示词并打开所选网站"
+  },
+  "toastSafeMode": {
+    "message": "安全模式：所有功能均已关闭。在控制台运行 ytkit.unsafe() 即可退出。"
+  },
+  "toastScreenshotCopyBlocked": {
+    "message": "截图已保存。复制到剪贴板被阻止，但 PNG 仍已下载。"
+  },
+  "toastScreenshotCopyUnavailable": {
+    "message": "截图已保存。此处无法将图片复制到剪贴板。"
+  },
+  "toastScreenshotSavedCopied": {
+    "message": "截图已保存并复制到剪贴板。"
+  },
+  "toastSleepTimerElapsed": {
+    "message": "睡眠定时器已到时，播放已暂停。"
+  },
+  "toastSpeedTpl": {
+    "message": "速度：{speed}x"
+  },
+  "toastSponsorBlockOverridesReset": {
+    "message": "此频道的 SponsorBlock 单独设置已恢复为全局默认值。"
+  },
+  "toastSrtDownloaded": {
+    "message": "SRT 已下载"
+  },
   "toastStorageWriteFailed": {
     "message": "Astra Deck 无法保存到此浏览器配置文件。最近的更改可能会丢失。"
+  },
+  "toastStudyExportOne": {
+    "message": "已导出 {format}（{count} 个书签）"
+  },
+  "toastStudyExportOther": {
+    "message": "已导出 {format}（{count} 个书签）"
+  },
+  "toastTitleStillLoading": {
+    "message": "视频标题仍在加载，请稍后再试。"
+  },
+  "toastTranscriptIndexClearFailed": {
+    "message": "无法清除字幕索引，请重试。"
+  },
+  "toastTranscriptIndexCleared": {
+    "message": "已清除字幕索引。"
+  },
+  "toastTranscriptIndexOff": {
+    "message": "字幕搜索索引已关闭，请先开启。"
+  },
+  "toastTranscriptIndexPaused": {
+    "message": "字幕索引已暂停。再次打开此视频时会重试。"
+  },
+  "toastVideoPoppedOut": {
+    "message": "视频已在单独窗口中打开"
   },
   "toggleRiskTooltip_api": {
     "message": "会与外部 API 服务器通信"
@@ -7886,8 +8881,17 @@
   "toggleUpdateFailTpl": {
     "message": "无法更新 {name}。请重试。"
   },
+  "transcriptAiHandoffLabel": {
+    "message": "将字幕稿发送到 AI 工具"
+  },
   "transcriptBatchCancelled": {
     "message": "页面跳转后已取消字幕批处理"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "{count} 条"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "{count} 条"
   },
   "transcriptBatchExportedToastTpl": {
     "message": "已导出字幕学习包（{done}/{total} 个成功）"
@@ -7895,8 +8899,44 @@
   "transcriptBatchExportedTpl": {
     "message": "已导出 {done}/{total}；失败项包含在 JSONL 中"
   },
+  "transcriptBatchFetchingTpl": {
+    "message": "正在获取 {current}/{total}，每个视频最多重试一次"
+  },
   "transcriptBatchQueueCapTpl": {
     "message": "队列上限 {count}，每个视频一次恢复"
+  },
+  "transcriptBatchQueuedTpl": {
+    "message": "已排队 {count}/{max}，每个视频最多重试一次"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "频道"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "正在播放"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "播放列表"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "相关"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "屏幕上"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "播放页"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "失败"
+  },
+  "transcriptBatchStatePending": {
+    "message": "等待中"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "进行中"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "完成"
   },
   "transcriptBatchTitle": {
     "message": "字幕学习包"
@@ -7946,6 +8986,15 @@
   "transcriptDownloadedTpl": {
     "message": "字幕已下载！（{count} 个片段）"
   },
+  "transcriptEmptyHelp": {
+    "message": "YouTube 为此视频提供了字幕轨道，但其中还没有可读的内容。请稍后再试。"
+  },
+  "transcriptEmptyMeta": {
+    "message": "字幕轨道已加载，但没有返回可读的内容。"
+  },
+  "transcriptEmptyTitle": {
+    "message": "转写为空"
+  },
   "transcriptExpand": {
     "message": "展开"
   },
@@ -7963,6 +9012,33 @@
   },
   "transcriptFetching": {
     "message": "正在获取转录文本…"
+  },
+  "transcriptIndexClear": {
+    "message": "清除本地索引"
+  },
+  "transcriptIndexClearAria": {
+    "message": "清除本地字幕稿索引"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "再次点击以确认"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "确认清除本地字幕稿索引"
+  },
+  "transcriptIndexClearing": {
+    "message": "正在清除…"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "关闭字幕稿搜索"
+  },
+  "transcriptIndexInputAria": {
+    "message": "搜索字幕稿索引"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "搜索字幕稿"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "搜索本地字幕稿索引"
   },
   "transcriptIndexUsageFailed": {
     "message": "无法测量本地索引。"
@@ -7984,6 +9060,15 @@
   },
   "transcriptLoadFailed": {
     "message": "转写加载失败"
+  },
+  "transcriptLoadingHelp": {
+    "message": "正在检查此视频可用的字幕轨道。"
+  },
+  "transcriptLoadingMeta": {
+    "message": "正在查找字幕轨道并准备导出操作。"
+  },
+  "transcriptLoadingTitle": {
+    "message": "正在加载转写…"
   },
   "transcriptMetaPanelTpl": {
     "message": "已从{source}加载（{age}）；{language}。"
@@ -8078,6 +9163,9 @@
   "transcriptQaThinking": {
     "message": "正在核对转录依据…"
   },
+  "transcriptReadProblem": {
+    "message": "Astra Deck 读取转写时遇到问题。"
+  },
   "transcriptRefreshedTrack": {
     "message": "字幕轨道已刷新"
   },
@@ -8087,26 +9175,11 @@
   "transcriptRetryableHelp": {
     "message": "YouTube 可能仍在准备字幕。请稍后再试。"
   },
-  "transcriptLoadingTitle": {
-    "message": "正在加载转写…"
+  "transcriptSearchNoMatchesTpl": {
+    "message": "没有与“{query}”匹配的字幕文本。"
   },
-  "transcriptLoadingHelp": {
-    "message": "正在检查此视频可用的字幕轨道。"
-  },
-  "transcriptLoadingMeta": {
-    "message": "正在查找字幕轨道并准备导出操作。"
-  },
-  "transcriptEmptyTitle": {
-    "message": "转写为空"
-  },
-  "transcriptEmptyHelp": {
-    "message": "YouTube 为此视频提供了字幕轨道，但其中还没有可读的内容。请稍后再试。"
-  },
-  "transcriptEmptyMeta": {
-    "message": "字幕轨道已加载，但没有返回可读的内容。"
-  },
-  "transcriptReadProblem": {
-    "message": "Astra Deck 读取转写时遇到问题。"
+  "transcriptSearchStillIndexing": {
+    "message": "当前视频仍在建立索引。"
   },
   "transcriptShowOriginal": {
     "message": "显示原文"
@@ -8333,6 +9406,12 @@
   "videoHiderAddedHiddenVideoToast": {
     "message": "视频已添加到隐藏列表"
   },
+  "videoHiderAiLabelDesc": {
+    "message": "YouTube 只在播放页显示“AI 制作”标签，从不在卡片上显示。"
+  },
+  "videoHiderAiLabelTitle": {
+    "message": "YouTube 的 AI 标签"
+  },
   "videoHiderAllowChannelButton": {
     "message": "允许频道"
   },
@@ -8344,6 +9423,16 @@
   },
   "videoHiderAllowVideoButton": {
     "message": "允许视频"
+  },
+  "videoHiderAllowedChannelAddedToast": {
+    "message": "已允许 {name}",
+    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
+  },
+  "videoHiderAllowedChannelCountTplOne": {
+    "message": "{count} 个允许的频道"
+  },
+  "videoHiderAllowedChannelCountTplOther": {
+    "message": "{count} 个允许的频道"
   },
   "videoHiderAllowedChannelLabel": {
     "message": "允许的频道"
@@ -8359,6 +9448,12 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "允许的频道"
+  },
+  "videoHiderAllowedProtectedTplOne": {
+    "message": "{count} 个允许的视频不受过滤影响"
+  },
+  "videoHiderAllowedProtectedTplOther": {
+    "message": "{count} 个允许的视频不受过滤影响"
   },
   "videoHiderAllowedVideoPreviewAltTpl": {
     "message": "允许的视频 {videoId} 的预览缩略图"
@@ -8381,18 +9476,6 @@
   "videoHiderAlreadyBlockedChannelToast": {
     "message": "{name} 已经屏蔽"
   },
-  "videoHiderBlockedChannelAddedToast": {
-    "message": "已屏蔽 {name}",
-    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
-  },
-  "videoHiderAllowedChannelAddedToast": {
-    "message": "已允许 {name}",
-    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
-  },
-  "videoHiderClearedAllowedChannelsToast": {
-    "message": "已清除 {count} 个允许的频道",
-    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
-  },
   "videoHiderAlreadyHiddenVideoToast": {
     "message": "视频已隐藏"
   },
@@ -8401,6 +9484,16 @@
   },
   "videoHiderBlockChannelButton": {
     "message": "屏蔽频道"
+  },
+  "videoHiderBlockedChannelAddedToast": {
+    "message": "已屏蔽 {name}",
+    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
+  },
+  "videoHiderBlockedChannelCountTplOne": {
+    "message": "{count} 个已屏蔽的频道"
+  },
+  "videoHiderBlockedChannelCountTplOther": {
+    "message": "{count} 个已屏蔽的频道"
   },
   "videoHiderBlockedChannelLabel": {
     "message": "已屏蔽的频道"
@@ -8492,6 +9585,10 @@
   "videoHiderClearHiddenListTpl": {
     "message": "仅清空隐藏列表（{count}）"
   },
+  "videoHiderClearedAllowedChannelsToast": {
+    "message": "已清除 {count} 个允许的频道",
+    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
+  },
   "videoHiderConsecutiveBatchesDesc": {
     "message": "数值越低停止越快。数值越高，在限制器介入前允许加载更多内容。"
   },
@@ -8510,6 +9607,12 @@
   "videoHiderEnableAria": {
     "message": "启用 Video Hider"
   },
+  "videoHiderExceptionsCopy": {
+    "message": "移除例外后，自动规则会重新判断该视频；再次隐藏则会把它移回隐藏列表。"
+  },
+  "videoHiderExceptionsEyebrow": {
+    "message": "手动例外"
+  },
   "videoHiderFeatureOff": {
     "message": "功能已关闭"
   },
@@ -8524,6 +9627,12 @@
   },
   "videoHiderHiddenListRestored": {
     "message": "隐藏列表已恢复"
+  },
+  "videoHiderHiddenReadyTplOne": {
+    "message": "{count} 个已隐藏视频待查看"
+  },
+  "videoHiderHiddenReadyTplOther": {
+    "message": "{count} 个已隐藏视频待查看"
   },
   "videoHiderHiddenReason": {
     "message": "由 Video Hider 隐藏：{reason}"
@@ -8545,6 +9654,9 @@
   },
   "videoHiderHideAgain": {
     "message": "再次隐藏"
+  },
+  "videoHiderHideAllSweepingTpl": {
+    "message": "已隐藏 {count} 个视频。其余视频将在加载时隐藏。"
   },
   "videoHiderHideAllowedVideoAriaTpl": {
     "message": "再次隐藏允许的视频 {videoId}"
@@ -8599,6 +9711,66 @@
   },
   "videoHiderHideVideoButton": {
     "message": "隐藏视频"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "隐藏视频：{title}"
+  },
+  "videoHiderImportedRuleChannelField": {
+    "message": "频道规则"
+  },
+  "videoHiderImportedRuleKeyword": {
+    "message": "关键词"
+  },
+  "videoHiderImportedRuleRegex": {
+    "message": "正则表达式"
+  },
+  "videoHiderImportedRuleRemove": {
+    "message": "移除"
+  },
+  "videoHiderImportedRuleRemoveAriaTpl": {
+    "message": "移除规则 {rule}"
+  },
+  "videoHiderImportedRuleTitleField": {
+    "message": "标题规则"
+  },
+  "videoHiderImportedRulesClearTpl": {
+    "message": "清除导入的规则 ({count})"
+  },
+  "videoHiderImportedRulesClearedTpl": {
+    "message": "已清除导入的规则 ({count})"
+  },
+  "videoHiderImportedRulesCopy": {
+    "message": "来自 BlockTube 或 ChannelSieve 导入的规则。每条规则只检查标题或只检查频道名称。"
+  },
+  "videoHiderImportedRulesEmpty": {
+    "message": "从 BlockTube 或 ChannelSieve 导入的标题和频道规则会显示在这里。"
+  },
+  "videoHiderImportedRulesRestored": {
+    "message": "已恢复导入的规则"
+  },
+  "videoHiderImportedRulesSaveFailed": {
+    "message": "更改未保存，请重试。"
+  },
+  "videoHiderImportedRulesTitle": {
+    "message": "导入的标题和频道规则"
+  },
+  "videoHiderInputAges": {
+    "message": "上传时间"
+  },
+  "videoHiderInputDurations": {
+    "message": "时长"
+  },
+  "videoHiderInputPairTpl": {
+    "message": "{first}或{second}"
+  },
+  "videoHiderInputTrioTpl": {
+    "message": "{first}、{second}或{third}"
+  },
+  "videoHiderInputViews": {
+    "message": "观看次数"
+  },
+  "videoHiderInputsUnreadableTpl": {
+    "message": "无法读取此页面卡片上的{inputs}，因此依赖它们的过滤器没有隐藏任何内容。"
   },
   "videoHiderInvalidChannelInput": {
     "message": "请输入有效的 YouTube 频道网址、用户名或频道 ID。"
@@ -8659,6 +9831,9 @@
   },
   "videoHiderMarkWatched": {
     "message": "标为已观看"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "标为已观看：{title}"
   },
   "videoHiderMarkWatchedToggle": {
     "message": "显示“标为已观看”按钮"
@@ -8737,6 +9912,9 @@
   },
   "videoHiderReasonLowView": {
     "message": "低观看量过滤器"
+  },
+  "videoHiderReasonMadeWithAi": {
+    "message": "YouTube 的“AI 制作”标签"
   },
   "videoHiderReasonManual": {
     "message": "你保存的隐藏列表"
@@ -8837,6 +10015,12 @@
   "videoHiderRestoredAllVideos": {
     "message": "已恢复所有视频"
   },
+  "videoHiderReviewCopy": {
+    "message": "可以逐个恢复，或在不创建例外的情况下从列表中移除条目；如果想让 YouTube 推荐重新开始，可以重置整个列表。"
+  },
+  "videoHiderReviewEyebrow": {
+    "message": "查看与恢复"
+  },
   "videoHiderRuleGuardTpl": {
     "message": "视频隐藏过滤器匹配了 {total} 张卡片中的 {count} 张，因此它们保持可见。"
   },
@@ -8876,14 +10060,14 @@
   "videoHiderScopeWatchTitle": {
     "message": "观看页"
   },
-  "videoHiderShowMoreTpl": {
-    "message": "显示更多（已显示 {shown} / {total}）"
-  },
   "videoHiderShowFilterReasonDesc": {
     "message": "在每张隐藏卡片旁显示一条小提示，说明匹配的是哪条本地规则。"
   },
   "videoHiderShowFilterReasonTitle": {
     "message": "解释隐藏卡片"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "显示更多（已显示 {shown} / {total}）"
   },
   "videoHiderShowThumbnailHideButtonDesc": {
     "message": "在支持的视频缩略图上显示 X 按钮，可一键隐藏。"
@@ -8951,6 +10135,9 @@
   "videoHiderUnmarkWatched": {
     "message": "取消标为已观看"
   },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "取消标为已观看：{title}"
+  },
   "videoHiderUnmarkedWatched": {
     "message": "已移除观看标记"
   },
@@ -9017,6 +10204,12 @@
   "videoInsightsUploaded": {
     "message": "上传时间"
   },
+  "videoLoopButtonDockNote": {
+    "message": "开启 Astra 播放器停靠栏时，此按钮会被隐藏。请改用停靠栏中的循环播放按钮。"
+  },
+  "videoLoopToggleTitle": {
+    "message": "切换循环"
+  },
   "videoNotesDelete": {
     "message": "删除"
   },
@@ -9080,20 +10273,29 @@
   "videoNotesTitle": {
     "message": "视频笔记"
   },
+  "visualFiltersButtonTitle": {
+    "message": "视觉滤镜 (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "视觉滤镜"
+  },
+  "volumeWheelHint": {
+    "message": "滚动以调整音量"
+  },
   "watchFeedAddButton": {
     "message": "添加到观看列表"
   },
   "watchFeedAddCurrent": {
     "message": "将此视频添加到观看列表"
   },
+  "watchFeedAddVideoTpl": {
+    "message": "将 {title} 添加到观看列表"
+  },
   "watchFeedAdded": {
     "message": "已添加到观看列表"
   },
   "watchFeedAddedButton": {
     "message": "已在观看列表中"
-  },
-  "watchFeedAddVideoTpl": {
-    "message": "将 {title} 添加到观看列表"
   },
   "watchFeedAlreadyAdded": {
     "message": "已在观看列表中"
@@ -9131,14 +10333,14 @@
   "watchFeedRemoveCurrent": {
     "message": "将此视频从观看列表中移除"
   },
-  "watchFeedRemoved": {
-    "message": "已从观看列表中移除"
-  },
   "watchFeedRemoveTpl": {
     "message": "从观看列表中移除：{title}"
   },
   "watchFeedRemoveVideoTpl": {
     "message": "将 {title} 从观看列表中移除"
+  },
+  "watchFeedRemoved": {
+    "message": "已从观看列表中移除"
   },
   "watchFeedRowTooltipTpl": {
     "message": "{title}（{channel}）"
@@ -9146,11 +10348,20 @@
   "watchLaterNotInMenu": {
     "message": "在此菜单中未找到“稍后观看”。请改用该卡片自带的保存操作。"
   },
-  "notInterestedNotInMenu": {
-    "message": "YouTube 未在此卡片上提供“不感兴趣”。"
-  },
   "watchLaterNothingToRemove": {
     "message": "没有可移除的内容"
+  },
+  "watchLaterQuickFailed": {
+    "message": "无法保存到稍后观看"
+  },
+  "watchLaterQuickSave": {
+    "message": "保存到稍后观看"
+  },
+  "watchLaterQuickSaved": {
+    "message": "已保存到稍后观看"
+  },
+  "watchLaterQuickSaving": {
+    "message": "正在保存到稍后观看…"
   },
   "watchLaterRemoveFailedOne": {
     "message": "无法移除 {count} 个视频。未找到 YouTube 的菜单项。"
@@ -9178,6 +10389,9 @@
   },
   "watchLaterScanning": {
     "message": "正在扫描…"
+  },
+  "watchTimeStatsTpl": {
+    "message": "今天：{today} | 本周：{week} | 累计：{total}"
   },
   "welcomeBody": {
     "message": "选择一个配置即可开始。你随时可以在“设置”中更改。"
@@ -9554,1207 +10768,5 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "应用 {selector} 的规则"
-  },
-  "settingsCopyDiagnosticsTitle": {
-    "message": "复制诊断信息用于错误报告"
-  },
-  "diagnosticsMenuCopyFailed": {
-    "message": "无法复制诊断信息。请打开设置面板，使用侧边栏底部的错误按钮。"
-  },
-  "feature_hideVideosMadeWithAiFilter_name": {
-    "message": "“AI 制作”标签"
-  },
-  "feature_hideVideosMadeWithAiFilter_desc": {
-    "message": "隐藏 YouTube 标记为 AI 制作的视频。你打开视频时 Astra 会记下该标签，之后在所有地方隐藏这个视频的卡片。不发送任何内容。"
-  },
-  "feature_hideVideosMadeWithAiLookups_name": {
-    "message": "查询 AI 标签"
-  },
-  "feature_hideVideosMadeWithAiLookups_desc": {
-    "message": "配合“AI 制作”标签使用。向 YouTube 查询每张卡片的标签，让带标签的视频在打开前就隐藏：每张卡片一个小请求，最多同时四个，不带你的 Cookie。"
-  },
-  "videoHiderReasonMadeWithAi": {
-    "message": "YouTube 的“AI 制作”标签"
-  },
-  "videoHiderAiLabelTitle": {
-    "message": "YouTube 的 AI 标签"
-  },
-  "videoHiderAiLabelDesc": {
-    "message": "YouTube 只在播放页显示“AI 制作”标签，从不在卡片上显示。"
-  },
-  "heatmapJumpAfterAdToast": {
-    "message": "广告结束后跳到重播最多的片段"
-  },
-  "schemaSurfaceBackup": {
-    "message": "备份文件"
-  },
-  "schemaSurfaceBackupTitle": {
-    "message": "此设置暂无编辑器。请导出备份，在文件中修改该值，然后重新导入。"
-  },
-  "dwDailyLimitBadgeTpl": {
-    "message": "今天 {minutes} 分钟"
-  },
-  "dwDailyLimitHint": {
-    "message": "关闭此提醒后，在你的下一个本地日开始之前不会再出现。"
-  },
-  "dwDailyLimitDismissButton": {
-    "message": "明天前不再提醒"
-  },
-  "dwBreakBadgeTpl": {
-    "message": "本次 {minutes} 分钟"
-  },
-  "dwBreakHint": {
-    "message": "播放已暂停，直到你选择继续。"
-  },
-  "dwDailyLimitMessageTplOne": {
-    "message": "你今天已观看 {minutes} 分钟。今天剩下的时间好好休息，或明天重新开始。"
-  },
-  "dwDailyLimitMessageTplOther": {
-    "message": "你今天已观看 {minutes} 分钟。今天剩下的时间好好休息，或明天重新开始。"
-  },
-  "dwBreakMessageTplOne": {
-    "message": "你已连续观看 {minutes} 分钟。继续之前，让眼睛休息一下，活动活动身体，或暂时看向屏幕之外。"
-  },
-  "dwBreakMessageTplOther": {
-    "message": "你已连续观看 {minutes} 分钟。继续之前，让眼睛休息一下，活动活动身体，或暂时看向屏幕之外。"
-  },
-  "subImportNewTpl": {
-    "message": "新增 {count} 个"
-  },
-  "subImportUpdatedTpl": {
-    "message": "更新 {count} 个"
-  },
-  "subImportRemovedTpl": {
-    "message": "移除 {count} 个"
-  },
-  "subImportReplacedAll": {
-    "message": "已替换所有分组。"
-  },
-  "subImportSkippedTpl": {
-    "message": "{skipped}。"
-  },
-  "subStaleReasonTplOne": {
-    "message": "距其页面上最新上传已过 {count} 天"
-  },
-  "subStaleReasonTplOther": {
-    "message": "距其页面上最新上传已过 {count} 天"
-  },
-  "subImportChannelsTplOne": {
-    "message": "{count} 个频道"
-  },
-  "subImportChannelsTplOther": {
-    "message": "{count} 个频道"
-  },
-  "subImportSkippedGroupsTplOne": {
-    "message": "跳过 {count} 个分组"
-  },
-  "subImportSkippedGroupsTplOther": {
-    "message": "跳过 {count} 个分组"
-  },
-  "subImportSkippedChannelsTplOne": {
-    "message": "跳过 {count} 个频道"
-  },
-  "subImportSkippedChannelsTplOther": {
-    "message": "跳过 {count} 个频道"
-  },
-  "subImportDuplicateChannelsTplOne": {
-    "message": "跳过 {count} 个重复频道"
-  },
-  "subImportDuplicateChannelsTplOther": {
-    "message": "跳过 {count} 个重复频道"
-  },
-  "subImportSummaryTplOne": {
-    "message": "已从 {source} 导入 {count} 个订阅分组（{details}）。"
-  },
-  "subImportSummaryTplOther": {
-    "message": "已从 {source} 导入 {count} 个订阅分组（{details}）。"
-  },
-  "subImportGroupNameTpl": {
-    "message": "{source} 订阅"
-  },
-  "dlInstallerReadyCopiedTpl": {
-    "message": "安装文件已就绪。{hint} 备用命令也已复制。"
-  },
-  "dlInstallerReadyTpl": {
-    "message": "安装文件已就绪。{hint}"
-  },
-  "bisectReportUnknown": {
-    "message": "未知"
-  },
-  "bisectReportCulpritTpl": {
-    "message": "Astra Deck 功能二分查找：{feature}"
-  },
-  "bisectReportNoCulprit": {
-    "message": "Astra Deck 功能二分查找：没有单一功能是原因"
-  },
-  "bisectReportUnknownBrowser": {
-    "message": "未知浏览器"
-  },
-  "bisectReportPageTpl": {
-    "message": "页面：{page}"
-  },
-  "bisectReportStepsTplOne": {
-    "message": "{count} 步"
-  },
-  "bisectReportStepsTplOther": {
-    "message": "{count} 步"
-  },
-  "bisectReportSearchedTplOne": {
-    "message": "在 {steps}内排查了 {count} 个已启用的功能"
-  },
-  "bisectReportSearchedTplOther": {
-    "message": "在 {steps}内排查了 {count} 个已启用的功能"
-  },
-  "importPreviewTpl": {
-    "message": "{replace}、{merge}、{dropped}；{excluded}"
-  },
-  "importPreviewReplaceTplOne": {
-    "message": "替换 {count} 项"
-  },
-  "importPreviewReplaceTplOther": {
-    "message": "替换 {count} 项"
-  },
-  "importPreviewMergeTplOne": {
-    "message": "合并 {count} 项设置"
-  },
-  "importPreviewMergeTplOther": {
-    "message": "合并 {count} 项设置"
-  },
-  "importPreviewDroppedTplOne": {
-    "message": "丢弃 {count} 项"
-  },
-  "importPreviewDroppedTplOther": {
-    "message": "丢弃 {count} 项"
-  },
-  "importPreviewExcludedTplOne": {
-    "message": "有意排除了 {count} 个缓存、运行时、诊断或凭据域"
-  },
-  "importPreviewExcludedTplOther": {
-    "message": "有意排除了 {count} 个缓存、运行时、诊断或凭据域"
-  },
-  "externalHealthAgeNever": {
-    "message": "从未"
-  },
-  "importSummaryNoChanges": {
-    "message": "没有数值变化"
-  },
-  "importSummarySkippedTpl": {
-    "message": "跳过 {count} 个"
-  },
-  "importSummaryTpl": {
-    "message": "已导入 {summary}。"
-  },
-  "importSummaryExtrasTpl": {
-    "message": "{extras}。"
-  },
-  "takeoutNothingNew": {
-    "message": "没有导入新的观看历史记录。"
-  },
-  "takeoutDuplicatesTplOne": {
-    "message": "{count} 条重复记录已存在。"
-  },
-  "takeoutDuplicatesTplOther": {
-    "message": "{count} 条重复记录已存在。"
-  },
-  "takeoutSkippedTplOne": {
-    "message": "{count} 条较早的记录超出了 {days} 天的分析时间范围。"
-  },
-  "takeoutSkippedTplOther": {
-    "message": "{count} 条较早的记录超出了 {days} 天的分析时间范围。"
-  },
-  "takeoutImportedTplOne": {
-    "message": "已将 {count} 条 Takeout 观看记录导入本地观看分析。"
-  },
-  "takeoutImportedTplOther": {
-    "message": "已将 {count} 条 Takeout 观看记录导入本地观看分析。"
-  },
-  "importSummarySettingsTplOne": {
-    "message": "更新 {count} 项设置"
-  },
-  "importSummarySettingsTplOther": {
-    "message": "更新 {count} 项设置"
-  },
-  "importSummaryHiddenVideosTplOne": {
-    "message": "{count} 个隐藏视频"
-  },
-  "importSummaryHiddenVideosTplOther": {
-    "message": "{count} 个隐藏视频"
-  },
-  "importSummaryAllowedVideosTplOne": {
-    "message": "{count} 个允许的视频"
-  },
-  "importSummaryAllowedVideosTplOther": {
-    "message": "{count} 个允许的视频"
-  },
-  "importSummaryWatchedVideosTplOne": {
-    "message": "{count} 个标记为已观看的视频"
-  },
-  "importSummaryWatchedVideosTplOther": {
-    "message": "{count} 个标记为已观看的视频"
-  },
-  "importSummaryBlockedChannelsTplOne": {
-    "message": "{count} 个已屏蔽频道"
-  },
-  "importSummaryBlockedChannelsTplOther": {
-    "message": "{count} 个已屏蔽频道"
-  },
-  "importSummaryAllowedChannelsTplOne": {
-    "message": "{count} 个允许的频道"
-  },
-  "importSummaryAllowedChannelsTplOther": {
-    "message": "{count} 个允许的频道"
-  },
-  "importSummaryBookmarksTplOne": {
-    "message": "{count} 个带书签的视频"
-  },
-  "importSummaryBookmarksTplOther": {
-    "message": "{count} 个带书签的视频"
-  },
-  "importSummaryAiSummariesTplOne": {
-    "message": "{count} 条 AI 摘要"
-  },
-  "importSummaryAiSummariesTplOther": {
-    "message": "{count} 条 AI 摘要"
-  },
-  "importSummaryFilterRulesTplOne": {
-    "message": "{count} 条标题或频道规则"
-  },
-  "importSummaryFilterRulesTplOther": {
-    "message": "{count} 条标题或频道规则"
-  },
-  "blockTubeImportValidTplOne": {
-    "message": "已添加 {count} 个过滤器"
-  },
-  "blockTubeImportValidTplOther": {
-    "message": "已添加 {count} 个过滤器"
-  },
-  "blockTubeImportDuplicateTplOne": {
-    "message": "{count} 个已存在"
-  },
-  "blockTubeImportDuplicateTplOther": {
-    "message": "{count} 个已存在"
-  },
-  "blockTubeImportInvalidTplOne": {
-    "message": "{count} 个无效"
-  },
-  "blockTubeImportInvalidTplOther": {
-    "message": "{count} 个无效"
-  },
-  "blockTubeImportUnsupportedTplOne": {
-    "message": "{count} 个不支持"
-  },
-  "blockTubeImportUnsupportedTplOther": {
-    "message": "{count} 个不支持"
-  },
-  "blockTubeImportOverLimitTplOne": {
-    "message": "{count} 个超出上限"
-  },
-  "blockTubeImportOverLimitTplOther": {
-    "message": "{count} 个超出上限"
-  },
-  "blockTubeImportSummaryTpl": {
-    "message": "BlockTube 备份：{summary}"
-  },
-  "blockTubeImportNothingTpl": {
-    "message": "{summary}。未做任何更改。"
-  },
-  "blockTubeImportTooLarge": {
-    "message": "该 BlockTube 备份超过 8 MB，因此未导入任何内容。"
-  },
-  "importSummaryDuplicatesTplOne": {
-    "message": "{count} 条重复"
-  },
-  "importSummaryDuplicatesTplOther": {
-    "message": "{count} 条重复"
-  },
-  "dlInstallerRunHint": {
-    "message": "打开“下载”文件夹，双击安装文件即可安装。"
-  },
-  "stickyVideoShowCommentsLabel": {
-    "message": "显示评论"
-  },
-  "stickyVideoReplayPaneAria": {
-    "message": "侧边栏内容"
-  },
-  "stickyVideoReplayCommentsTab": {
-    "message": "评论"
-  },
-  "stickyVideoReplayChatTab": {
-    "message": "聊天重放"
-  },
-  "settingsPanelUnavailable": {
-    "message": "设置面板未能加载。请重新加载页面后重试。"
-  },
-  "quickLinksRemovedTpl": {
-    "message": "已删除“{name}”"
-  },
-  "quickLinksAddedTpl": {
-    "message": "已添加“{name}”"
-  },
-  "quickLinksLimitNoteTpl": {
-    "message": "已达上限（{count}/{max}）。请先删除上方的一项再添加新项。"
-  },
-  "quickLinksUsageNoteTpl": {
-    "message": "请使用 /feed/history 这样的路径或完整的 https:// 网址。（已用 {count}/{max}）"
-  },
-  "quickLinksLimitToastTpl": {
-    "message": "快捷链接已达上限（{max}）。请删除一个后再添加。"
-  },
-  "sleepTimerSetAnnounceTplOne": {
-    "message": "睡眠定时器已设为 {count} 分钟。"
-  },
-  "sleepTimerSetAnnounceTplOther": {
-    "message": "睡眠定时器已设为 {count} 分钟。"
-  },
-  "sleepTimerExtendedAnnounceTplOne": {
-    "message": "睡眠定时器已延长 {count} 分钟。"
-  },
-  "sleepTimerExtendedAnnounceTplOther": {
-    "message": "睡眠定时器已延长 {count} 分钟。"
-  },
-  "sleepTimerPresetAriaTplOne": {
-    "message": "将睡眠定时器设为 {count} 分钟"
-  },
-  "sleepTimerPresetAriaTplOther": {
-    "message": "将睡眠定时器设为 {count} 分钟"
-  },
-  "watchTimeStatsTpl": {
-    "message": "今天：{today} | 本周：{week} | 累计：{total}"
-  },
-  "chapterSkippedToastTpl": {
-    "message": "已跳过：“{title}”"
-  },
-  "playlistSearchFilteredCountTpl": {
-    "message": "{visible} / {total}"
-  },
-  "playlistSearchItemCountTplOne": {
-    "message": "{count} 项"
-  },
-  "playlistSearchItemCountTplOther": {
-    "message": "{count} 项"
-  },
-  "commentSearchMatchPositionTpl": {
-    "message": "第 {current} 个匹配，共 {total} 个"
-  },
-  "commentSearchThreadPositionTpl": {
-    "message": "第 {current} 个讨论串，共 {total} 个"
-  },
-  "commentSearchThreadsReadyTpl": {
-    "message": "{total} 个讨论串中有 {visible} 个已就绪"
-  },
-  "settingsProfileSavedTpl": {
-    "message": "已保存配置：{name}"
-  },
-  "settingsProfileNotFoundTpl": {
-    "message": "找不到配置：{name}"
-  },
-  "settingsProfileAppliedTpl": {
-    "message": "已应用配置：{name}。正在重新加载…"
-  },
-  "settingsProfileDeletedTpl": {
-    "message": "已删除配置：{name}"
-  },
-  "settingsProfilesImportedTplOne": {
-    "message": "已导入 {count} 个配置"
-  },
-  "settingsProfilesImportedTplOther": {
-    "message": "已导入 {count} 个配置"
-  },
-  "chaptersCopiedMarkdownTplOne": {
-    "message": "已将 {count} 个章节复制为 Markdown"
-  },
-  "chaptersCopiedMarkdownTplOther": {
-    "message": "已将 {count} 个章节复制为 Markdown"
-  },
-  "autoDubbedTrackFallback": {
-    "message": "AI 配音音轨"
-  },
-  "autoDubbedToastTpl": {
-    "message": "音频：YouTube 选择了{track}。如有需要，可在播放器设置中切换为原始音轨。"
-  },
-  "autoDubbedAnnounceTpl": {
-    "message": "当前音轨为{track}；原始音轨可能可在播放器设置中选择。"
-  },
-  "deArrowModeDearrow": {
-    "message": "DeArrow"
-  },
-  "deArrowModeOriginal": {
-    "message": "原始"
-  },
-  "deArrowModeOff": {
-    "message": "关闭"
-  },
-  "deArrowChannelChipTpl": {
-    "message": "DeArrow：{mode}"
-  },
-  "deArrowTitleReplacedTpl": {
-    "message": "标题已由 DeArrow 替换：{title}"
-  },
-  "deArrowChannelChipTitle": {
-    "message": "点击可切换此频道的 DeArrow 模式（DeArrow / 原始 / 关闭）"
-  },
-  "deArrowChannelOverrideToastTpl": {
-    "message": "此频道的 DeArrow 已设为“{mode}”。"
-  },
-  "transcriptBatchQueuedTpl": {
-    "message": "已排队 {count}/{max}，每个视频最多重试一次"
-  },
-  "transcriptBatchFetchingTpl": {
-    "message": "正在获取 {current}/{total}，每个视频最多重试一次"
-  },
-  "transcriptSearchStillIndexing": {
-    "message": "当前视频仍在建立索引。"
-  },
-  "transcriptSearchNoMatchesTpl": {
-    "message": "没有与“{query}”匹配的字幕文本。"
-  },
-  "protocolHandoffToastTpl": {
-    "message": "已交给 {player}。如果没有打开，请先在系统中注册该协议处理程序。"
-  },
-  "pageModalTitle": {
-    "message": "快捷控制"
-  },
-  "pageModalPageWatch": {
-    "message": "播放页"
-  },
-  "pageModalPageChannel": {
-    "message": "频道"
-  },
-  "pageModalCloseAria": {
-    "message": "关闭快捷控制"
-  },
-  "pageModalSectionLayout": {
-    "message": "布局"
-  },
-  "pageModalSectionTitles": {
-    "message": "标题和缩略图"
-  },
-  "pageModalSectionHide": {
-    "message": "从动态中隐藏"
-  },
-  "pageModalLabelDenseGrid": {
-    "message": "紧凑网格"
-  },
-  "pageModalLabelFullWidth": {
-    "message": "全宽"
-  },
-  "pageModalLabelScheduled": {
-    "message": "已预定的直播"
-  },
-  "pageModalLabelWatched": {
-    "message": "已观看的视频"
-  },
-  "pageModalLabelVideosPerRow": {
-    "message": "每行视频数"
-  },
-  "pageModalLabelExpandWidth": {
-    "message": "加宽"
-  },
-  "pageModalLabelMaxResolution": {
-    "message": "最高分辨率"
-  },
-  "pageModalLabelVideosTab": {
-    "message": "在“视频”标签页打开"
-  },
-  "pageModalLabelSortByLength": {
-    "message": "按时长排序视频"
-  },
-  "pageModalAllSettings": {
-    "message": "所有设置"
-  },
-  "pageModalEmptyTitle": {
-    "message": "此处没有快捷控制"
-  },
-  "pageModalEmptyCopy": {
-    "message": "所有功能都在“所有设置”中。"
-  },
-  "pageModalSaveFailed": {
-    "message": "无法保存此更改，已恢复原样。"
-  },
-  "statusSettingsImportUndoFailed": {
-    "message": "无法撤销导入。"
-  },
-  "statusSettingsImportInvalidFormat": {
-    "message": "文件格式无效。"
-  },
-  "statusSettingsImportNoKnownKeys": {
-    "message": "文件中没有可识别的设置。"
-  },
-  "statusSettingsImportNothing": {
-    "message": "没有可导入的设置或本地数据。"
-  },
-  "videoHiderReviewEyebrow": {
-    "message": "查看与恢复"
-  },
-  "videoHiderHiddenReadyTplOne": {
-    "message": "{count} 个已隐藏视频待查看"
-  },
-  "videoHiderHiddenReadyTplOther": {
-    "message": "{count} 个已隐藏视频待查看"
-  },
-  "videoHiderReviewCopy": {
-    "message": "可以逐个恢复，或在不创建例外的情况下从列表中移除条目；如果想让 YouTube 推荐重新开始，可以重置整个列表。"
-  },
-  "videoHiderExceptionsEyebrow": {
-    "message": "手动例外"
-  },
-  "videoHiderAllowedProtectedTplOne": {
-    "message": "{count} 个允许的视频不受过滤影响"
-  },
-  "videoHiderAllowedProtectedTplOther": {
-    "message": "{count} 个允许的视频不受过滤影响"
-  },
-  "videoHiderExceptionsCopy": {
-    "message": "移除例外后，自动规则会重新判断该视频；再次隐藏则会把它移回隐藏列表。"
-  },
-  "videoHiderAllowedChannelCountTplOne": {
-    "message": "{count} 个允许的频道"
-  },
-  "videoHiderAllowedChannelCountTplOther": {
-    "message": "{count} 个允许的频道"
-  },
-  "videoHiderBlockedChannelCountTplOne": {
-    "message": "{count} 个已屏蔽的频道"
-  },
-  "videoHiderBlockedChannelCountTplOther": {
-    "message": "{count} 个已屏蔽的频道"
-  },
-  "settingsSearchSectionMatchesTplOne": {
-    "message": "{count} 个匹配"
-  },
-  "settingsSearchSectionMatchesTplOther": {
-    "message": "{count} 个匹配"
-  },
-  "settingsHostAccessNeededAll": {
-    "message": "部分设置需要网站访问权限。请重试，并在浏览器提示中允许。"
-  },
-  "videoHiderInputViews": {
-    "message": "观看次数"
-  },
-  "videoHiderInputAges": {
-    "message": "上传时间"
-  },
-  "videoHiderInputDurations": {
-    "message": "时长"
-  },
-  "videoHiderInputPairTpl": {
-    "message": "{first}或{second}"
-  },
-  "videoHiderInputTrioTpl": {
-    "message": "{first}、{second}或{third}"
-  },
-  "videoHiderInputsUnreadableTpl": {
-    "message": "无法读取此页面卡片上的{inputs}，因此依赖它们的过滤器没有隐藏任何内容。"
-  },
-  "dlHealthRuntimeMissing": {
-    "message": "未安装"
-  },
-  "dlHealthRuntimeUnverified": {
-    "message": "未验证"
-  },
-  "dlHealthRuntimeReady": {
-    "message": "就绪"
-  },
-  "dlHealthRuntimeRepairTpl": {
-    "message": "{version} · 修复"
-  },
-  "dlHealthRuntimeBundledTpl": {
-    "message": "{status}（内置）"
-  },
-  "dlHealthRuntimeRepairTitleTpl": {
-    "message": "修复已配置的 {runtime} 运行时"
-  },
-  "feature_restoreClassicWatchLayout_name": {
-    "message": "经典观看布局"
-  },
-  "feature_restoreClassicWatchLayout_desc": {
-    "message": "撤销 YouTube 自 2026 年 10 月开始测试的侧边面板观看页面。评论和说明回到视频下方，推荐视频回到右侧，影院模式按钮也会恢复。"
-  },
-  "feature_watchLayoutFlagOverrides_name": {
-    "message": "额外的布局标志"
-  },
-  "feature_watchLayoutFlagOverrides_desc": {
-    "message": "Astra 已经关闭了侧边面板页面背后的标志。每行添加一个标志名称以关闭更多标志，或在 Astra 的某个标志前加上减号以保持其开启。"
-  },
-  "feature_hideAutoChapters_name": {
-    "message": "隐藏 AI 章节"
-  },
-  "feature_hideAutoChapters_desc": {
-    "message": "从进度条和章节面板中移除 YouTube 自动生成的章节。创作者在说明中写的章节会保留。"
-  },
-  "feature_channelLengthSort_name": {
-    "message": "按时长排序频道视频"
-  },
-  "feature_channelLengthSort_desc": {
-    "message": "在频道“视频”标签页的排序菜单中添加“时长”。选择后会加载全部视频，并把最长的排在最前面。"
-  },
-  "channelLengthSort_option": {
-    "message": "时长"
-  },
-  "feature_viewsOnSeparateLine_name": {
-    "message": "观看次数单独一行"
-  },
-  "feature_viewsOnSeparateLine_desc": {
-    "message": "在首页和订阅中，把观看次数和上传时间重新放到频道名称下方的单独一行，长频道名称不会再把它们截掉。"
-  },
-  "toastPlaybackRecoveredTpl": {
-    "message": "已恢复播放（第 {attempt} 次尝试，共 {max} 次）"
-  },
-  "toastPlaylistReversed": {
-    "message": "已反转播放列表"
-  },
-  "toastScreenshotSavedCopied": {
-    "message": "截图已保存并复制到剪贴板。"
-  },
-  "toastScreenshotCopyBlocked": {
-    "message": "截图已保存。复制到剪贴板被阻止，但 PNG 仍已下载。"
-  },
-  "toastScreenshotCopyUnavailable": {
-    "message": "截图已保存。此处无法将图片复制到剪贴板。"
-  },
-  "toastSleepTimerElapsed": {
-    "message": "睡眠定时器已到时，播放已暂停。"
-  },
-  "toastLoopPointATpl": {
-    "message": "循环起点 A 已设为 {time}"
-  },
-  "toastLoopPointBTpl": {
-    "message": "循环终点 B 已设为 {time}"
-  },
-  "toastLoopingTpl": {
-    "message": "正在循环 {start} 至 {end}"
-  },
-  "toastLoopCleared": {
-    "message": "已清除 A-B 循环"
-  },
-  "toastDismissed": {
-    "message": "已忽略"
-  },
-  "toastVideoPoppedOut": {
-    "message": "视频已在单独窗口中打开"
-  },
-  "toastPipActive": {
-    "message": "画中画已开启"
-  },
-  "toastPipUnsupported": {
-    "message": "此处不支持画中画"
-  },
-  "toastAgeBypassNeedsAttention": {
-    "message": "年龄限制绕过无法处理此视频。详情请查看诊断日志。"
-  },
-  "toastAgeBypassed": {
-    "message": "已绕过年龄限制"
-  },
-  "toastTitleStillLoading": {
-    "message": "视频标题仍在加载，请稍后再试。"
-  },
-  "toastAlreadyPoppedOut": {
-    "message": "视频已在单独窗口中，无需再次弹出"
-  },
-  "toastCaughtUpToLive": {
-    "message": "已追上直播，速度已恢复为 1x。"
-  },
-  "toastSpeedTpl": {
-    "message": "速度：{speed}x"
-  },
-  "toastAutoDownloadStarted": {
-    "message": "已开始自动下载"
-  },
-  "toastSponsorBlockOverridesReset": {
-    "message": "此频道的 SponsorBlock 单独设置已恢复为全局默认值。"
-  },
-  "toastFetchingCaptions": {
-    "message": "正在获取字幕…"
-  },
-  "toastSrtDownloaded": {
-    "message": "SRT 已下载"
-  },
-  "toastDiagnosticLogActive": {
-    "message": "诊断日志已开启。如需分享，请打开设置面板，使用侧边栏底部的错误按钮。"
-  },
-  "toastPromptCopiedTargetOpened": {
-    "message": "已复制提示词并打开所选网站"
-  },
-  "toastHandoffFailed": {
-    "message": "转交失败，请查看诊断日志。"
-  },
-  "toastFeedTriageApplied": {
-    "message": "已应用信息流分拣。关闭后即可恢复之前的筛选设置。"
-  },
-  "toastFeedTriageOff": {
-    "message": "信息流分拣已关闭，之前的筛选设置已恢复。"
-  },
-  "toastStudyExportOne": {
-    "message": "已导出 {format}（{count} 个书签）"
-  },
-  "toastStudyExportOther": {
-    "message": "已导出 {format}（{count} 个书签）"
-  },
-  "toastTranscriptIndexCleared": {
-    "message": "已清除字幕索引。"
-  },
-  "toastTranscriptIndexClearFailed": {
-    "message": "无法清除字幕索引，请重试。"
-  },
-  "toastTranscriptIndexPaused": {
-    "message": "字幕索引已暂停。再次打开此视频时会重试。"
-  },
-  "toastTranscriptIndexOff": {
-    "message": "字幕搜索索引已关闭，请先开启。"
-  },
-  "toastImportTooLargeTpl": {
-    "message": "导入文件超过了 {size} MB 的上限。"
-  },
-  "toastSafeMode": {
-    "message": "安全模式：所有功能均已关闭。在控制台运行 ytkit.unsafe() 即可退出。"
-  },
-  "toastCrashSafeMode": {
-    "message": "Astra Deck 连续多次崩溃，已切换到安全模式。请检查设置或将其重置。"
-  },
-  "deArrowCoverRandom": {
-    "message": "随机帧 (DeArrow)"
-  },
-  "deArrowCoverStart": {
-    "message": "开头附近的静帧"
-  },
-  "deArrowCoverMiddle": {
-    "message": "中间的静帧"
-  },
-  "deArrowCoverEnd": {
-    "message": "结尾附近的静帧"
-  },
-  "deArrowCoverOriginal": {
-    "message": "保留原图"
-  },
-  "feature_daHideWhileFetching_name": {
-    "message": "加载时隐藏"
-  },
-  "feature_daHideWhileFetching_desc": {
-    "message": "在 DeArrow 返回结果前隐藏卡片的标题和缩略图，让标题党内容不会闪现。若 7 秒内没有结果，就恢复显示。"
-  },
-  "feature_daThumbSaturation_name": {
-    "message": "缩略图饱和度"
-  },
-  "feature_daThumbSaturation_desc": {
-    "message": "降低 DeArrow 处理的卡片缩略图的色彩。0% 为黑白。"
-  },
-  "feature_daCleanEmojis_name": {
-    "message": "移除表情符号"
-  },
-  "feature_daCleanEmojis_desc": {
-    "message": "从 DeArrow 格式化的标题中去掉表情符号和花体字。"
-  },
-  "feature_daCasualFormat_name": {
-    "message": "格式化已认可的原标题"
-  },
-  "feature_daCasualFormat_desc": {
-    "message": "在休闲模式下，仍然格式化投票者认可的原标题。"
-  },
-  "feature_daCasualOriginalThumb_name": {
-    "message": "同时保留缩略图"
-  },
-  "feature_daCasualOriginalThumb_desc": {
-    "message": "在休闲模式下，投票者认可原标题时也保留创作者的缩略图。"
-  },
-  "feature_daCasualFunny_name": {
-    "message": "休闲投票：有趣"
-  },
-  "feature_daCasualFunny_desc": {
-    "message": "在休闲模式下保留原标题所需的“有趣”类别票数。设为 0 则忽略该类别。"
-  },
-  "feature_daCasualCreative_name": {
-    "message": "休闲投票：有创意"
-  },
-  "feature_daCasualCreative_desc": {
-    "message": "在休闲模式下保留原标题所需的“有创意”类别票数。设为 0 则忽略该类别。"
-  },
-  "feature_daCasualClever_name": {
-    "message": "休闲投票：机智"
-  },
-  "feature_daCasualClever_desc": {
-    "message": "在休闲模式下保留原标题所需的“机智”类别票数。设为 0 则忽略该类别。"
-  },
-  "feature_daCasualDescriptive_name": {
-    "message": "休闲投票：描述性"
-  },
-  "feature_daCasualDescriptive_desc": {
-    "message": "在休闲模式下保留原标题所需的“描述性”类别票数。设为 0 则忽略该类别。"
-  },
-  "feature_daCasualOther_name": {
-    "message": "休闲投票：其他"
-  },
-  "feature_daCasualOther_desc": {
-    "message": "在休闲模式下保留原标题所需的“其他”类别票数。设为 0 则忽略该类别。"
-  },
-  "deArrowCasualIgnored": {
-    "message": "已忽略"
-  },
-  "feature_filmotTitleRestore_name": {
-    "message": "恢复已删除视频的标题",
-    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
-  },
-  "feature_filmotTitleRestore_desc": {
-    "message": "在播放列表菜单中打开“显示不可用的视频”后，恢复列表中已删除和私享视频的标题。会使用你在工具栏弹出窗口中设置的 API 密钥，将这些视频 ID 发送给 Filmot。没有密钥时，每一行会链接到 Filmot 上该视频的页面。",
-    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
-  },
-  "filmotRestoredTooltip": {
-    "message": "标题已从 Filmot 恢复。点击可打开 Filmot 上该视频的页面。",
-    "description": "Tooltip on a playlist row whose title came from Filmot."
-  },
-  "filmotLookupLink": {
-    "message": "在 Filmot 上查找此视频",
-    "description": "Link shown on an unavailable playlist row when no title could be restored."
-  },
-  "filmotHostNeeded": {
-    "message": "密钥已保存，但在你允许 Astra Deck 访问 Filmot 之前，无法进行 Filmot 查询。",
-    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
-  },
-  "dlProgressCopyPath": {
-    "message": "复制路径"
-  },
-  "dlProgressCopyPathAria": {
-    "message": "复制下载的保存位置"
-  },
-  "dlProgressPathCopied": {
-    "message": "已复制位置"
-  },
-  "dlProgressSavedTo": {
-    "message": "已保存到"
-  },
-  "dlOpenFolder": {
-    "message": "打开文件夹"
-  },
-  "dlOpenFolderAria": {
-    "message": "在文件资源管理器中显示下载的文件"
-  },
-  "dlOpenFolderCopiedInstead": {
-    "message": "无法打开文件夹，因此已复制路径。"
-  },
-  "dlOpenFolderFailed": {
-    "message": "无法打开文件夹。"
-  },
-  "dlOpenFolderGone": {
-    "message": "该文件夹已不存在。"
-  },
-  "dlOpenFolderMoved": {
-    "message": "文件已被移动或重命名，因此改为打开其所在文件夹。"
-  },
-  "dlOpenFolderOpened": {
-    "message": "已在文件资源管理器中打开"
-  },
-  "videoHiderHideVideoNamedTpl": {
-    "message": "隐藏视频：{title}"
-  },
-  "videoHiderMarkWatchedNamedTpl": {
-    "message": "标为已观看：{title}"
-  },
-  "videoHiderUnmarkWatchedNamedTpl": {
-    "message": "取消标为已观看：{title}"
-  },
-  "hiddenControlRestoreTpl": {
-    "message": "恢复：{label}"
-  },
-  "commentRepliesCollapse": {
-    "message": "收起回复"
-  },
-  "commentRepliesExpand": {
-    "message": "展开回复"
-  },
-  "commentCreatorBadge": {
-    "message": "作者"
-  },
-  "dlWatchActionLabel": {
-    "message": "下载"
-  },
-  "contextMenuLocalDownloadsTitle": {
-    "message": "本地下载"
-  },
-  "quickLinksMenuAria": {
-    "message": "快捷链接菜单"
-  },
-  "quickLinksEmptyTitle": {
-    "message": "还没有快捷链接"
-  },
-  "quickLinksEmptyCopy": {
-    "message": "添加几个常用目的地，让这个启动器成为更快的起点。"
-  },
-  "reversePlaylistButton": {
-    "message": "倒序"
-  },
-  "reversePlaylistTitle": {
-    "message": "从最早的开始播放"
-  },
-  "rssFeedLinkTitle": {
-    "message": "RSS 订阅源"
-  },
-  "screenshotCapture": {
-    "message": "截图"
-  },
-  "screenshotSaving": {
-    "message": "正在保存截图…"
-  },
-  "screenshotSaved": {
-    "message": "截图已保存"
-  },
-  "screenshotFailedRetry": {
-    "message": "截图失败。重试"
-  },
-  "abLoopTitle": {
-    "message": "A-B 循环：点击设置 A，再次点击设置 B，再点一次清除"
-  },
-  "fineSpeedBadgeTitle": {
-    "message": "滚动以调整速度 (0.1x-16x)"
-  },
-  "loadMoreButton": {
-    "message": "加载更多"
-  },
-  "popOutPlayerTitle": {
-    "message": "弹出播放器 (YTKit)"
-  },
-  "chapterNavPrevTitle": {
-    "message": "上一章节"
-  },
-  "chapterNavNextTitle": {
-    "message": "下一章节"
-  },
-  "videoLoopToggleTitle": {
-    "message": "切换循环"
-  },
-  "ageRestrictedIframeTitle": {
-    "message": "有年龄限制的 YouTube 视频"
-  },
-  "miniPlayerNowPlaying": {
-    "message": "正在播放"
-  },
-  "miniPlayerPause": {
-    "message": "暂停视频"
-  },
-  "miniPlayerPlay": {
-    "message": "播放视频"
-  },
-  "miniPlayerDismiss": {
-    "message": "关闭迷你播放器栏"
-  },
-  "playbackStatsToggleTitle": {
-    "message": "切换统计"
-  },
-  "playbackStatsToggleAria": {
-    "message": "切换播放统计覆盖层"
-  },
-  "copyVideoTitleIdle": {
-    "message": "复制视频标题"
-  },
-  "copyVideoTitleCopying": {
-    "message": "正在复制视频标题…"
-  },
-  "copyVideoTitleCopied": {
-    "message": "已复制视频标题"
-  },
-  "copyVideoTitleFailed": {
-    "message": "复制失败。重试"
-  },
-  "watchLaterQuickSaving": {
-    "message": "正在保存到稍后观看…"
-  },
-  "watchLaterQuickSaved": {
-    "message": "已保存到稍后观看"
-  },
-  "watchLaterQuickFailed": {
-    "message": "无法保存到稍后观看"
-  },
-  "watchLaterQuickSave": {
-    "message": "保存到稍后观看"
-  },
-  "playlistSearchAria": {
-    "message": "搜索播放列表项目"
-  },
-  "channelSubCountTitleTpl": {
-    "message": "频道订阅者：{count}"
-  },
-  "speedPresetsCurrentAriaTpl": {
-    "message": "当前播放速度 {speed}"
-  },
-  "speedPresetsAria": {
-    "message": "播放速度预设"
-  },
-  "speedPresetsTitle": {
-    "message": "速度预设"
-  },
-  "speedPresetsSetTitleTpl": {
-    "message": "将播放速度设为 {speed}x"
-  },
-  "shortsSpeedChipAriaTpl": {
-    "message": "Shorts 播放速度 {speed}x。点击切换。"
-  },
-  "sbProfileTitle": {
-    "message": "SponsorBlock 类别"
-  },
-  "sbProfileCategorySponsor": {
-    "message": "赞助"
-  },
-  "sbProfileCategoryIntro": {
-    "message": "片头"
-  },
-  "sbProfileCategoryOutro": {
-    "message": "片尾"
-  },
-  "sbProfileCategorySelfpromo": {
-    "message": "自我推广"
-  },
-  "sbProfileCategoryInteraction": {
-    "message": "互动提醒"
-  },
-  "sbProfileCategoryMusicOfftopic": {
-    "message": "非音乐"
-  },
-  "sbProfileCategoryPreview": {
-    "message": "预告"
-  },
-  "sbProfileCategoryFiller": {
-    "message": "闲聊"
-  },
-  "sbProfileCategoryHighlight": {
-    "message": "精彩片段"
-  },
-  "sbProfileActionSkip": {
-    "message": "跳过"
-  },
-  "sbProfileActionAllow": {
-    "message": "允许"
-  },
-  "sbProfileSourceChannel": {
-    "message": "频道"
-  },
-  "sbProfileSourceGlobal": {
-    "message": "全局"
-  },
-  "sbProfileReset": {
-    "message": "重置为全局默认值"
-  },
-  "sbProfileChipTitle": {
-    "message": "点击为此频道配置 SponsorBlock 跳过类别"
-  },
-  "subtitleDownloadTitle": {
-    "message": "下载 SRT (YTKit)"
-  },
-  "visualFiltersTitle": {
-    "message": "视觉滤镜"
-  },
-  "visualFiltersButtonTitle": {
-    "message": "视觉滤镜 (YTKit)"
-  },
-  "redditNoVideoId": {
-    "message": "此页面没有视频 ID。"
-  },
-  "redditSearching": {
-    "message": "正在搜索 Reddit…"
-  },
-  "redditNoThreads": {
-    "message": "未找到关于此视频的 Reddit 帖子。"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Reddit 讨论"
-  },
-  "redditLoadThreads": {
-    "message": "加载帖子"
-  },
-  "copyChapterMarkdownTitle": {
-    "message": "将章节复制为 Markdown (YTKit)"
-  },
-  "playlistQuickRemoveAria": {
-    "message": "从播放列表中移除"
-  },
-  "transcriptAiHandoffLabel": {
-    "message": "将字幕稿发送到 AI 工具"
-  },
-  "volumeWheelHint": {
-    "message": "滚动以调整音量"
-  },
-  "localSummaryButton": {
-    "message": "本地摘要"
-  },
-  "transcriptBatchStatePending": {
-    "message": "等待中"
-  },
-  "transcriptBatchStateRunning": {
-    "message": "进行中"
-  },
-  "transcriptBatchStateSuccess": {
-    "message": "完成"
-  },
-  "transcriptBatchStateFailed": {
-    "message": "失败"
-  },
-  "transcriptBatchCuesTplOne": {
-    "message": "{count} 条"
-  },
-  "transcriptBatchCuesTplOther": {
-    "message": "{count} 条"
-  },
-  "transcriptBatchSourceCurrent": {
-    "message": "正在播放"
-  },
-  "transcriptBatchSourcePlaylist": {
-    "message": "播放列表"
-  },
-  "transcriptBatchSourceChannel": {
-    "message": "频道"
-  },
-  "transcriptBatchSourceRelated": {
-    "message": "相关"
-  },
-  "transcriptBatchSourceWatch": {
-    "message": "播放页"
-  },
-  "transcriptBatchSourceVisible": {
-    "message": "屏幕上"
-  },
-  "transcriptIndexSearchLocal": {
-    "message": "搜索本地字幕稿索引"
-  },
-  "transcriptIndexInputAria": {
-    "message": "搜索字幕稿索引"
-  },
-  "transcriptIndexCloseAria": {
-    "message": "关闭字幕稿搜索"
-  },
-  "transcriptIndexClear": {
-    "message": "清除本地索引"
-  },
-  "transcriptIndexClearAria": {
-    "message": "清除本地字幕稿索引"
-  },
-  "transcriptIndexClearConfirm": {
-    "message": "再次点击以确认"
-  },
-  "transcriptIndexClearConfirmAria": {
-    "message": "确认清除本地字幕稿索引"
-  },
-  "transcriptIndexClearing": {
-    "message": "正在清除…"
-  },
-  "transcriptIndexSearchButton": {
-    "message": "搜索字幕稿"
-  },
-  "selectorHealthHitsTplOne": {
-    "message": "命中 {count} 次"
-  },
-  "selectorHealthHitsTplOther": {
-    "message": "命中 {count} 次"
-  },
-  "selectorHealthMissesTplOne": {
-    "message": "未命中 {count} 次"
-  },
-  "selectorHealthMissesTplOther": {
-    "message": "未命中 {count} 次"
-  },
-  "selectorHealthErrorsTplOne": {
-    "message": "错误 {count} 次"
-  },
-  "selectorHealthErrorsTplOther": {
-    "message": "错误 {count} 次"
-  },
-  "selectorHealthCaptureNeeded": {
-    "message": "需要采集"
   }
 }

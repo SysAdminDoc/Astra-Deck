@@ -866,6 +866,29 @@
             "reel-action-bar-view-model dislike-button-view-model"
           ],
           "notes": ""
+        },
+        "shorts.activeVideo": {
+          "stable": [
+            "ytd-reel-video-renderer[is-active] video",
+            "#shorts-player video"
+          ],
+          "fallback": [],
+          "notes": ""
+        },
+        "shorts.shopStickers": {
+          "stable": [
+            ".ytReelMetapanelViewModelMetapanelItem:has(> :is(yt-overlay-product-sticker, yt-shorts-disclosures-view-model))",
+            "ytd-shorts yt-overlay-product-sticker",
+            "ytd-reel-video-renderer yt-overlay-product-sticker",
+            "ytd-shorts yt-shopping-description-shelf-view-model",
+            "ytd-reel-video-renderer yt-shopping-description-shelf-view-model"
+          ],
+          "fallback": [
+            "ytd-reel-video-renderer ytd-merch-shelf-renderer",
+            "ytd-reel-video-renderer ytd-product-details-renderer",
+            "ytd-reel-video-renderer yt-product-card-view-model"
+          ],
+          "notes": ""
         }
       },
       "captureEvidence": [
@@ -1158,5 +1181,5 @@
       "notes": "Route state is best read from ytd-watch-flexy[video-id]."
     }
   },
-  "digest": "sha256:870715df5f0c43c4d5a5afbc52e7c603faa23242c57e822062fd16353a304389"
+  "digest": "sha256:a9dea40e0a1ef98f71a93590bce7c294d7be2c50456d929e26cd635dcf7fcd7a"
 }

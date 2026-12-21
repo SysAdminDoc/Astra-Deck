@@ -1,9 +1,15 @@
 {
+  "abLoopTitle": {
+    "message": "A-B ループ: クリックで A を設定、もう一度で B を設定、さらにもう一度で解除"
+  },
   "advancedFiltersHint": {
     "message": "risk:、category:、scope:、profile: を使用します。スペースでフィルターを組み合わせ、コンマで候補を指定します。"
   },
   "advancedFiltersTitle": {
     "message": "詳細フィルター"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "年齢制限のある YouTube 動画"
   },
   "aiCredentialDeleteFailed": {
     "message": "資格情報を削除できませんでした。"
@@ -200,6 +206,15 @@
   "audioOnlyUnavailable": {
     "message": "音声のみは利用できません"
   },
+  "autoDubbedAnnounceTpl": {
+    "message": "音声トラックは {track} です。オリジナルのトラックはプレーヤーの設定で選べる場合があります。"
+  },
+  "autoDubbedToastTpl": {
+    "message": "音声: YouTube が {track} を選択しました。必要ならプレーヤーの設定でオリジナルに切り替えてください。"
+  },
+  "autoDubbedTrackFallback": {
+    "message": "AI 吹き替えトラック"
+  },
   "bisectAbort": {
     "message": "中止して元に戻す"
   },
@@ -239,6 +254,33 @@
   "bisectNothingEnabled": {
     "message": "オンになっている機能がないため、調べる対象がありません。"
   },
+  "bisectReportCulpritTpl": {
+    "message": "Astra Deck 機能の絞り込み: {feature}"
+  },
+  "bisectReportNoCulprit": {
+    "message": "Astra Deck 機能の絞り込み: 原因となる単独の機能はありません"
+  },
+  "bisectReportPageTpl": {
+    "message": "ページ: {page}"
+  },
+  "bisectReportSearchedTplOne": {
+    "message": "有効な機能 {count} 件を {steps} で調査しました"
+  },
+  "bisectReportSearchedTplOther": {
+    "message": "有効な機能 {count} 件を {steps} で調査しました"
+  },
+  "bisectReportStepsTplOne": {
+    "message": "{count} ステップ"
+  },
+  "bisectReportStepsTplOther": {
+    "message": "{count} ステップ"
+  },
+  "bisectReportUnknown": {
+    "message": "不明"
+  },
+  "bisectReportUnknownBrowser": {
+    "message": "不明なブラウザ"
+  },
   "bisectRestoreFailed": {
     "message": "設定を元に戻せませんでした。設定を開いて確認してください。"
   },
@@ -259,6 +301,45 @@
   },
   "bisectYes": {
     "message": "まだ起きる"
+  },
+  "blockTubeImportDuplicateTplOne": {
+    "message": "{count} 件は登録済み"
+  },
+  "blockTubeImportDuplicateTplOther": {
+    "message": "{count} 件は登録済み"
+  },
+  "blockTubeImportInvalidTplOne": {
+    "message": "{count} 件は無効"
+  },
+  "blockTubeImportInvalidTplOther": {
+    "message": "{count} 件は無効"
+  },
+  "blockTubeImportNothingTpl": {
+    "message": "{summary}。何も変更されていません。"
+  },
+  "blockTubeImportOverLimitTplOne": {
+    "message": "{count} 件は上限超過"
+  },
+  "blockTubeImportOverLimitTplOther": {
+    "message": "{count} 件は上限超過"
+  },
+  "blockTubeImportSummaryTpl": {
+    "message": "BlockTube のバックアップ: {summary}"
+  },
+  "blockTubeImportTooLarge": {
+    "message": "この BlockTube のバックアップは 8 MB を超えているため、何もインポートしていません。"
+  },
+  "blockTubeImportUnsupportedTplOne": {
+    "message": "{count} 件は非対応"
+  },
+  "blockTubeImportUnsupportedTplOther": {
+    "message": "{count} 件は非対応"
+  },
+  "blockTubeImportValidTplOne": {
+    "message": "フィルターを {count} 件追加"
+  },
+  "blockTubeImportValidTplOther": {
+    "message": "フィルターを {count} 件追加"
   },
   "blockedWatchAllowOnce": {
     "message": "今回のみ許可"
@@ -317,43 +398,6 @@
   },
   "bulkHiddenTpl": {
     "message": "{count} 本の動画を非表示にしました"
-  },
-  "feature_presetAstraLook_desc": {
-    "message": "角を四角に、左サイドバーなし、より密なグリッド、再設計された視聴ページ、Player Dock、Theater Split。オフにすると以前の値に戻ります。"
-  },
-  "feature_presetAstraLook_name": {
-    "message": "Astra Look"
-  },
-  "feature_presetClassicLook_desc": {
-    "message": "YouTube 本来のレイアウトです。角丸、サイドバー、アバター、関連動画、説明を表示し、Astra のクリーンアップは有効のままです。オフにすると以前の値に戻ります。"
-  },
-  "feature_presetClassicLook_name": {
-    "message": "クラシック YouTube"
-  },
-  "presetAstraLookOff": {
-    "message": "Astra Look をオフにしました。以前の値に戻しました。",
-    "description": "Toast when the Astra Look preset is disabled"
-  },
-  "presetAstraLookOn": {
-    "message": "Astra Look を適用しました。オフにすると元に戻ります。",
-    "description": "Toast when the Astra Look preset is enabled"
-  },
-  "presetClassicLookOff": {
-    "message": "クラシック YouTube の外観をオフにしました。以前の値に戻しました。",
-    "description": "Toast when the Classic YouTube preset is disabled"
-  },
-  "presetClassicLookOn": {
-    "message": "クラシック YouTube の外観を適用しました。オフにすると元に戻ります。",
-    "description": "Toast when the Classic YouTube preset is enabled"
-  },
-  "settingsSectionShape": {
-    "message": "角"
-  },
-  "settingsSectionStartingLook": {
-    "message": "初期の外観"
-  },
-  "videoHiderHideAllSweepingTpl": {
-    "message": "{count} 本の動画を非表示にしました。残りは読み込まれ次第非表示にします。"
   },
   "bulkHide": {
     "message": "非表示"
@@ -502,6 +546,33 @@
   "channelAgeScheduledForTpl": {
     "message": "{date} に予定"
   },
+  "channelLengthSort_option": {
+    "message": "長さ"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "チャンネル登録者: {count}"
+  },
+  "chapterNavLastChapter": {
+    "message": "最後のチャプターです"
+  },
+  "chapterNavNextTitle": {
+    "message": "次のチャプター"
+  },
+  "chapterNavPrevTitle": {
+    "message": "前のチャプター"
+  },
+  "chapterSkippedToastTpl": {
+    "message": "スキップしました:「{title}」"
+  },
+  "chaptersCopiedMarkdownTplOne": {
+    "message": "{count} 件のチャプターを Markdown でコピーしました"
+  },
+  "chaptersCopiedMarkdownTplOther": {
+    "message": "{count} 件のチャプターを Markdown でコピーしました"
+  },
+  "chaptersNoneFound": {
+    "message": "チャプターが見つかりません"
+  },
   "clearFilterAria": {
     "message": "クイックトグルフィルターをクリア"
   },
@@ -526,6 +597,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} のブロックを解除しました"
   },
+  "commentCreatorBadge": {
+    "message": "投稿者"
+  },
   "commentDuplicateHide": {
     "message": "類似コメントを非表示"
   },
@@ -537,6 +611,39 @@
   },
   "commentHeatLikesTplOther": {
     "message": "高評価 {count} 件"
+  },
+  "commentNavAria": {
+    "message": "コメントスレッドナビゲーター"
+  },
+  "commentNavFilterTitleTpl": {
+    "message": "検索フィルター: {query}"
+  },
+  "commentNavLabel": {
+    "message": "スレッドナビゲーター"
+  },
+  "commentNavNext": {
+    "message": "次へ"
+  },
+  "commentNavNextTitle": {
+    "message": "次の表示中のコメントスレッドへ移動"
+  },
+  "commentNavNoMatches": {
+    "message": "一致するスレッドはありません"
+  },
+  "commentNavPrevious": {
+    "message": "前へ"
+  },
+  "commentNavPreviousTitle": {
+    "message": "前の表示中のコメントスレッドへ移動"
+  },
+  "commentNavThreadsReady": {
+    "message": "表示中のスレッドを利用できます"
+  },
+  "commentRepliesCollapse": {
+    "message": "返信を折りたたむ"
+  },
+  "commentRepliesExpand": {
+    "message": "返信を展開"
   },
   "commentRepliesLoadedTplOne": {
     "message": "返信 {count} 件"
@@ -577,6 +684,9 @@
   "commentSearchEyebrow": {
     "message": "コメント内を検索"
   },
+  "commentSearchMatchPositionTpl": {
+    "message": "一致 {current} / {total}"
+  },
   "commentSearchNavigatorHint": {
     "message": "コメントナビゲーターの「次へ」または「前へ」で一致項目間を移動できます。"
   },
@@ -604,83 +714,14 @@
   "commentSearchSyncHint": {
     "message": "新しいコメントが届くと、検索バーも自動で更新されます。"
   },
+  "commentSearchThreadPositionTpl": {
+    "message": "スレッド {current} / {total}"
+  },
+  "commentSearchThreadsReadyTpl": {
+    "message": "{total} 件中 {visible} 件のスレッドを表示可能"
+  },
   "commentSearchWaiting": {
     "message": "コメントの読み込みを待っています…"
-  },
-  "commentNavNoMatches": {
-    "message": "一致するスレッドはありません"
-  },
-  "commentNavThreadsReady": {
-    "message": "表示中のスレッドを利用できます"
-  },
-  "commentNavFilterTitleTpl": {
-    "message": "検索フィルター: {query}"
-  },
-  "quickLinksInvalidUrlNote": {
-    "message": "/ で始まるパスか、https:// から始まる完全な URL を入力してください。"
-  },
-  "commentNavAria": {
-    "message": "コメントスレッドナビゲーター"
-  },
-  "commentNavLabel": {
-    "message": "スレッドナビゲーター"
-  },
-  "commentNavPrevious": {
-    "message": "前へ"
-  },
-  "commentNavNext": {
-    "message": "次へ"
-  },
-  "commentNavPreviousTitle": {
-    "message": "前の表示中のコメントスレッドへ移動"
-  },
-  "commentNavNextTitle": {
-    "message": "次の表示中のコメントスレッドへ移動"
-  },
-  "quickLinksRemove": {
-    "message": "削除"
-  },
-  "quickLinksEdit": {
-    "message": "編集"
-  },
-  "quickLinksEditTitle": {
-    "message": "リンクを編集"
-  },
-  "quickLinksEditAria": {
-    "message": "ランチャーリンクを編集"
-  },
-  "quickLinksLabelPlaceholder": {
-    "message": "ラベル…"
-  },
-  "quickLinksLabelAria": {
-    "message": "ランチャーリンクのラベル"
-  },
-  "quickLinksUrlPlaceholder": {
-    "message": "/パス または URL…"
-  },
-  "quickLinksUrlAria": {
-    "message": "ランチャーリンクのリンク先"
-  },
-  "quickLinksAdd": {
-    "message": "追加"
-  },
-  "quickLinksAddAria": {
-    "message": "ランチャーリンクを追加"
-  },
-  "quickLinksSettings": {
-    "message": "設定"
-  },
-  "quickLinksSettingsTitle": {
-    "message": "設定を開く"
-  },
-  "quickLinksSettingsAriaTpl": {
-    "message": "{brand} の設定を開く"
-  },
-  "chaptersNoneFound": {
-    "message": "チャプターが見つかりません"
-  },
-  "chapterNavLastChapter": {
-    "message": "最後のチャプターです"
   },
   "commentSearchWaitingForQuery": {
     "message": "「{query}」のコメントを読み込んでいます…"
@@ -757,6 +798,9 @@
   "commonUntitled": {
     "message": "無題"
   },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "ローカルダウンロード"
+  },
   "contextNoteAnyTab": {
     "message": "クイックトグルは保存済みで、YouTube を開くと同期されます。"
   },
@@ -783,6 +827,21 @@
   },
   "controlSingular": {
     "message": "コントロール"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "チャプターを Markdown でコピー (YTKit)"
+  },
+  "copyVideoTitleCopied": {
+    "message": "動画タイトルをコピーしました"
+  },
+  "copyVideoTitleCopying": {
+    "message": "動画タイトルをコピー中…"
+  },
+  "copyVideoTitleFailed": {
+    "message": "コピーに失敗しました。再試行"
+  },
+  "copyVideoTitleIdle": {
+    "message": "動画タイトルをコピー"
   },
   "dataFlowActive": {
     "message": "アクティブ"
@@ -850,6 +909,48 @@
   "dataMgmtAria": {
     "message": "データ管理"
   },
+  "deArrowCasualIgnored": {
+    "message": "無視"
+  },
+  "deArrowChannelChipTitle": {
+    "message": "クリックするとこのチャンネルの DeArrow モードを切り替えます（DeArrow / オリジナル / オフ）"
+  },
+  "deArrowChannelChipTpl": {
+    "message": "DeArrow: {mode}"
+  },
+  "deArrowChannelOverrideToastTpl": {
+    "message": "このチャンネルの DeArrow を「{mode}」に設定しました。"
+  },
+  "deArrowCoverEnd": {
+    "message": "終盤付近の静止画"
+  },
+  "deArrowCoverMiddle": {
+    "message": "中間の静止画"
+  },
+  "deArrowCoverOriginal": {
+    "message": "元の画像を保持"
+  },
+  "deArrowCoverRandom": {
+    "message": "ランダムなフレーム (DeArrow)"
+  },
+  "deArrowCoverStart": {
+    "message": "冒頭付近の静止画"
+  },
+  "deArrowModeDearrow": {
+    "message": "DeArrow"
+  },
+  "deArrowModeOff": {
+    "message": "オフ"
+  },
+  "deArrowModeOriginal": {
+    "message": "オリジナル"
+  },
+  "deArrowTitleReplacedTpl": {
+    "message": "DeArrow がタイトルを置き換えました: {title}"
+  },
+  "diagnosticsMenuCopyFailed": {
+    "message": "診断をコピーできませんでした。設定パネルを開き、サイドバー下部のバグボタンを使ってください。"
+  },
   "dlCobaltButtonTitle": {
     "message": "Astra Downloader がオフラインのときに自己ホストの Cobalt インスタンスを使用"
   },
@@ -868,32 +969,11 @@
   "dlCobaltRunningSkip": {
     "message": "Astra Downloader が実行中のため、フォールバックをスキップしました。"
   },
-  "dlFailureTpl": {
-    "message": "Astra Downloader: {error} {advice}"
-  },
   "dlFailureClientApiTooOld": {
     "message": "この Astra Deck は、インストールされている Astra Downloader が受け付けるバージョンより古いです。"
   },
   "dlFailureClientApiTooOldAdvice": {
     "message": "Astra Deck 拡張機能を更新してから、もう一度お試しください。"
-  },
-  "dlFailurePoTokenRequired": {
-    "message": "この動画には YouTube の PO token が必要です。"
-  },
-  "dlFailurePoTokenRequiredAdvice": {
-    "message": "127.0.0.1:4416 で PO token プロバイダーを起動してから、もう一度お試しください。"
-  },
-  "dlFailurePoProviderStale": {
-    "message": "PO token プロバイダーが古いトークンか使えないトークンを返しました。"
-  },
-  "dlFailurePoProviderStaleAdvice": {
-    "message": "bgutil-ytdlp-pot-provider を更新または再起動してから、もう一度お試しください。"
-  },
-  "dlFailureSabrLimited": {
-    "message": "この動画は現在 SABR による制限を受けています。"
-  },
-  "dlFailureSabrLimitedAdvice": {
-    "message": "SABR に対応した yt-dlp が出たら更新するか、YouTube が標準フォーマットを提供するようになってから再試行してください。"
   },
   "dlFailureDenoRuntimeMissing": {
     "message": "この yt-dlp ビルドには Deno が必要です。"
@@ -907,59 +987,11 @@
   "dlFailureDenoRuntimeUnsupportedAdvice": {
     "message": "Deno を 2.3.0 以降に更新するか、Deno のヘルスピルをクリックして同梱のランタイムを準備してください。"
   },
-  "dlFailureJsRuntimeMissing": {
-    "message": "この yt-dlp ビルドには JavaScript ランタイムが必要です。"
-  },
-  "dlFailureJsRuntimeMissingAdvice": {
-    "message": "Deno を準備するか、Node 22+ をインストールして Astra Downloader の設定で選択してください。"
-  },
-  "dlFailureJsRuntimeUnverified": {
-    "message": "選択した JavaScript ランタイムを検証できませんでした。"
-  },
-  "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "Astra Downloader でランタイムを修復または置き換えてから、もう一度お試しください。"
-  },
-  "dlFailureJsRuntimeUnsupported": {
-    "message": "選択した JavaScript ランタイムは更新が必要です。"
-  },
-  "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "Deno 2.3+ または Node 22+ に更新してから、もう一度お試しください。"
-  },
   "dlFailureEjsRuntimeNotReady": {
     "message": "JavaScript ランタイムが yt-dlp の準備チェックに失敗しました。"
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
     "message": "Astra Downloader で選択中のランタイムを修復または置き換えてから、もう一度お試しください。"
-  },
-  "dlFailureSignInRequired": {
-    "message": "この動画には、YouTube にログインしたブラウザーからのアクセスが必要です。"
-  },
-  "dlFailureSignInRequiredAdvice": {
-    "message": "YouTube にログインし、Cookie の受け渡しを許可してから、もう一度お試しください。"
-  },
-  "dlFailureFfmpegMissingOrStale": {
-    "message": "ffmpeg が見つからないか古いか、結合中に失敗しました。"
-  },
-  "dlFailureFfmpegMissingOrStaleAdvice": {
-    "message": "再試行する前に、Astra Downloader から ffmpeg を更新してください。"
-  },
-  "dlFailureNetworkUnreachable": {
-    "message": "Astra Downloader が YouTube または必要なプロバイダーに接続できませんでした。"
-  },
-  "dlFailureNetworkUnreachableAdvice": {
-    "message": "ネットワーク、VPN、ファイアウォール、プロバイダーのプロセスを確認してから、もう一度お試しください。"
-  },
-  "dlFailureNativeChannelRequired": {
-    "message": "Astra Downloader は動作していますが、専用トークンをこのブラウザーと共有できません。"
-  },
-  "dlFailureNativeChannelRequiredAdvice": {
-    "message": "下のパネルの「セットアップをダウンロード」で更新し、「再確認」を選んでください。"
-  },
-  "dlFailureUserscriptPairingRequired": {
-    "message": "Astra Downloader は動作していますが、まだユーザースクリプトとペアリングされていません。"
-  },
-  "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "Astra Downloader で 「ブラウザー拡張機能」を開いて Pair userscript を選び、下の「再確認」を選んでください。"
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader は動作していますが、この Astra Deck とはまだペアリングされていません。"
@@ -969,6 +1001,75 @@
   },
   "dlFailureFallbackAdvice": {
     "message": "Astra Downloader の診断を開いてから、もう一度お試しください。"
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg が見つからないか古いか、結合中に失敗しました。"
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "再試行する前に、Astra Downloader から ffmpeg を更新してください。"
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "この yt-dlp ビルドには JavaScript ランタイムが必要です。"
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "Deno を準備するか、Node 22+ をインストールして Astra Downloader の設定で選択してください。"
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "選択した JavaScript ランタイムは更新が必要です。"
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "Deno 2.3+ または Node 22+ に更新してから、もう一度お試しください。"
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "選択した JavaScript ランタイムを検証できませんでした。"
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "Astra Downloader でランタイムを修復または置き換えてから、もう一度お試しください。"
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader は動作していますが、専用トークンをこのブラウザーと共有できません。"
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "下のパネルの「セットアップをダウンロード」で更新し、「再確認」を選んでください。"
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader が YouTube または必要なプロバイダーに接続できませんでした。"
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "ネットワーク、VPN、ファイアウォール、プロバイダーのプロセスを確認してから、もう一度お試しください。"
+  },
+  "dlFailurePoProviderStale": {
+    "message": "PO token プロバイダーが古いトークンか使えないトークンを返しました。"
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "bgutil-ytdlp-pot-provider を更新または再起動してから、もう一度お試しください。"
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "この動画には YouTube の PO token が必要です。"
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "127.0.0.1:4416 で PO token プロバイダーを起動してから、もう一度お試しください。"
+  },
+  "dlFailureSabrLimited": {
+    "message": "この動画は現在 SABR による制限を受けています。"
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "SABR に対応した yt-dlp が出たら更新するか、YouTube が標準フォーマットを提供するようになってから再試行してください。"
+  },
+  "dlFailureSignInRequired": {
+    "message": "この動画には、YouTube にログインしたブラウザーからのアクセスが必要です。"
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "YouTube にログインし、Cookie の受け渡しを許可してから、もう一度お試しください。"
+  },
+  "dlFailureTpl": {
+    "message": "Astra Downloader: {error} {advice}"
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader は動作していますが、まだユーザースクリプトとペアリングされていません。"
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "Astra Downloader で 「ブラウザー拡張機能」を開いて Pair userscript を選び、下の「再確認」を選んでください。"
   },
   "dlFormatAudio320": {
     "message": "320 kbps、汎用"
@@ -1047,6 +1148,24 @@
   },
   "dlHealthRegionAria": {
     "message": "ダウンローダーの状態"
+  },
+  "dlHealthRuntimeBundledTpl": {
+    "message": "{status}（同梱）"
+  },
+  "dlHealthRuntimeMissing": {
+    "message": "未インストール"
+  },
+  "dlHealthRuntimeReady": {
+    "message": "準備完了"
+  },
+  "dlHealthRuntimeRepairTitleTpl": {
+    "message": "設定済みの {runtime} ランタイムを修復"
+  },
+  "dlHealthRuntimeRepairTpl": {
+    "message": "{version} · 修復"
+  },
+  "dlHealthRuntimeUnverified": {
+    "message": "未確認"
   },
   "dlHealthSabrLimitedTitle": {
     "message": "一部の YouTube 動画は SABR 専用フォーマットを使用しており、yt-dlp はまだネイティブにダウンロードできません。yt-dlp の issue #12482 を参照してください。"
@@ -1273,9 +1392,39 @@
   "dlInstallUserscriptPairDesc": {
     "message": "Astra Downloader は起動していますが、ユーザースクリプトと一度ペアリングする必要があります。Astra Downloader で 「ブラウザー拡張機能」を開いて Pair userscript を選び、2 分以内にここで「再確認」を選んでください。ペアリングには Astra Downloader 2.16.0 以降が必要で、下の「セットアップをダウンロード」でインストールできます。"
   },
+  "dlInstallerReadyCopiedTpl": {
+    "message": "セットアップファイルの準備ができました。{hint} 代替コマンドもコピーしました。"
+  },
+  "dlInstallerReadyTpl": {
+    "message": "セットアップファイルの準備ができました。{hint}"
+  },
+  "dlInstallerRunHint": {
+    "message": "ダウンロードフォルダを開き、セットアップファイルをダブルクリックしてインストールしてください。"
+  },
   "dlLocalOptionsTitle": {
     "message": "ローカルダウンロードのオプションを表示",
     "description": "Tooltip and label for the injected watch-page download button"
+  },
+  "dlOpenFolder": {
+    "message": "フォルダーを開く"
+  },
+  "dlOpenFolderAria": {
+    "message": "ダウンロードしたファイルをエクスプローラーで表示"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "フォルダーを開けなかったため、パスをコピーしました。"
+  },
+  "dlOpenFolderFailed": {
+    "message": "フォルダーを開けませんでした。"
+  },
+  "dlOpenFolderGone": {
+    "message": "そのフォルダーはもう存在しません。"
+  },
+  "dlOpenFolderMoved": {
+    "message": "ファイルが移動または名前変更されたため、代わりにフォルダーを開きました。"
+  },
+  "dlOpenFolderOpened": {
+    "message": "エクスプローラーで開きました"
   },
   "dlPopupAria": {
     "message": "ダウンロードオプション"
@@ -1457,6 +1606,9 @@
   "dlProgressBadgeVideo": {
     "message": "動画ダウンロード"
   },
+  "dlProgressCancelledCopy": {
+    "message": "このダウンロードは Astra Downloader でキャンセルされました。"
+  },
   "dlProgressCompleteCopy": {
     "message": "Astra Downloader が正常に完了しました。"
   },
@@ -1465,6 +1617,12 @@
   },
   "dlProgressConnectVideo": {
     "message": "Astra Downloader に接続中。"
+  },
+  "dlProgressCopyPath": {
+    "message": "パスをコピー"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "ダウンロードの保存先をコピー"
   },
   "dlProgressDismissAria": {
     "message": "ダウンロード進捗を閉じる"
@@ -1496,6 +1654,9 @@
   "dlProgressLostTrackTitle": {
     "message": "このダウンロードの状況を把握できません"
   },
+  "dlProgressPathCopied": {
+    "message": "保存先をコピーしました"
+  },
   "dlProgressPreparing": {
     "message": "ダウンロードの準備中…"
   },
@@ -1508,8 +1669,14 @@
   "dlProgressReconnectingCopy": {
     "message": "Astra Downloader で一時的な接続障害が発生しました。自動的に再試行中です。"
   },
+  "dlProgressSavedTo": {
+    "message": "保存先"
+  },
   "dlProgressSkippedDefault": {
     "message": "何もダウンロードされませんでした。"
+  },
+  "dlProgressStateCancelled": {
+    "message": "キャンセル済み"
   },
   "dlProgressStateComplete": {
     "message": "完了"
@@ -1517,8 +1684,14 @@
   "dlProgressStateDownloading": {
     "message": "ダウンロード中"
   },
+  "dlProgressStateEmbedding": {
+    "message": "メタデータを埋め込み中"
+  },
   "dlProgressStateError": {
     "message": "エラー"
+  },
+  "dlProgressStateExtracting": {
+    "message": "音声を抽出中"
   },
   "dlProgressStateFailed": {
     "message": "失敗"
@@ -1528,6 +1701,9 @@
   },
   "dlProgressStateLost": {
     "message": "接続喪失"
+  },
+  "dlProgressStateMerging": {
+    "message": "結合中"
   },
   "dlProgressStateNeedsAttention": {
     "message": "注意が必要"
@@ -1544,29 +1720,14 @@
   "dlProgressStateSkipped": {
     "message": "スキップ"
   },
-  "dlProgressStateUnknown": {
-    "message": "ステータス不明"
-  },
-  "dlProgressStateMerging": {
-    "message": "結合中"
-  },
-  "dlProgressStateExtracting": {
-    "message": "音声を抽出中"
-  },
-  "dlProgressStateEmbedding": {
-    "message": "メタデータを埋め込み中"
+  "dlProgressStateTranscribing": {
+    "message": "字幕を生成中"
   },
   "dlProgressStateTrimming": {
     "message": "トリミング中"
   },
-  "dlProgressStateTranscribing": {
-    "message": "字幕を生成中"
-  },
-  "dlProgressStateCancelled": {
-    "message": "キャンセル済み"
-  },
-  "dlProgressCancelledCopy": {
-    "message": "このダウンロードは Astra Downloader でキャンセルされました。"
+  "dlProgressStateUnknown": {
+    "message": "ステータス不明"
   },
   "dlProgressWaiting": {
     "message": "待機中"
@@ -1601,14 +1762,44 @@
   "dlStreamWarning": {
     "message": "URL の有効期間は短く、ブラウザでは動作しない場合があります。代わりに Astra Downloader を使うか、yt-dlp/VLC に渡してください。"
   },
+  "dlWatchActionLabel": {
+    "message": "ダウンロード"
+  },
   "dualSubtitleLanguageAuto": {
     "message": "別の言語を自動選択"
   },
   "dualSubtitleTrackAria": {
     "message": "2 つ目の字幕"
   },
+  "dwBreakBadgeTpl": {
+    "message": "{minutes} 分連続"
+  },
+  "dwBreakHint": {
+    "message": "再開を選ぶまで再生は一時停止されます。"
+  },
+  "dwBreakMessageTplOne": {
+    "message": "{minutes} 分間視聴し続けています。続ける前に、目を休めたりストレッチをしたり、少し画面から目を離しましょう。"
+  },
+  "dwBreakMessageTplOther": {
+    "message": "{minutes} 分間視聴し続けています。続ける前に、目を休めたりストレッチをしたり、少し画面から目を離しましょう。"
+  },
   "dwBreakTitle": {
     "message": "休憩しましょう"
+  },
+  "dwDailyLimitBadgeTpl": {
+    "message": "本日 {minutes} 分"
+  },
+  "dwDailyLimitDismissButton": {
+    "message": "明日まで閉じる"
+  },
+  "dwDailyLimitHint": {
+    "message": "このリマインダーを閉じると、次のローカルの日が始まるまで表示されません。"
+  },
+  "dwDailyLimitMessageTplOne": {
+    "message": "今日は {minutes} 分視聴しました。今日はもう休むか、明日またリセットされた状態で戻ってきてください。"
+  },
+  "dwDailyLimitMessageTplOther": {
+    "message": "今日は {minutes} 分視聴しました。今日はもう休むか、明日またリセットされた状態で戻ってきてください。"
   },
   "dwDailyLimitTitle": {
     "message": "1日の上限に達しました"
@@ -1669,6 +1860,9 @@
   "extName": {
     "message": "Astra Deck",
     "description": "The extension name displayed in the browser UI."
+  },
+  "externalHealthAgeNever": {
+    "message": "なし"
   },
   "externalHealthAria": {
     "message": "外部 API の状態"
@@ -1822,15 +2016,6 @@
   },
   "featureHealthStatusStarting": {
     "message": "起動中"
-  },
-  "privateMemoryNotice": {
-    "message": "プライベートウィンドウ: ここでの再生位置、履歴、Watch Feed の変更、ブックマークはウィンドウを閉じるまでしか保持されません。コピー、エクスポート、ダウンロードは引き続き使えます。"
-  },
-  "privateMemoryUnknownNotice": {
-    "message": "Astra はこれがプライベートウィンドウかどうか判断できないため、再生位置、履歴、Watch Feed の変更、ブックマークはこのタブを閉じるまでしか保持されません。"
-  },
-  "privateImportHeldNotice": {
-    "message": "これはプライベートウィンドウのため、インポートした履歴、Watch Feed、ブックマークは閉じるまでしか保持されません。"
   },
   "featureHealthTitle": {
     "message": "機能の状態"
@@ -2192,6 +2377,12 @@
   "feature_channelAgeDisplay_name": {
     "message": "動画の経過年数表示"
   },
+  "feature_channelLengthSort_desc": {
+    "message": "チャンネルの「動画」タブの並べ替えメニューに「長さ」を追加します。選ぶとすべての動画を読み込み、長いものから順に表示します。"
+  },
+  "feature_channelLengthSort_name": {
+    "message": "チャンネル動画を長さで並べ替え"
+  },
   "feature_channelSubCount_desc": {
     "message": "動画の下にチャンネル登録者数をより目立つように表示"
   },
@@ -2504,11 +2695,65 @@
   "feature_daCacheTTL_name": {
     "message": "キャッシュ期間"
   },
+  "feature_daCasualClever_desc": {
+    "message": "カジュアルモードで元のタイトルを残すのに必要な「巧み」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
+  },
+  "feature_daCasualClever_name": {
+    "message": "カジュアル投票: 巧み"
+  },
+  "feature_daCasualCreative_desc": {
+    "message": "カジュアルモードで元のタイトルを残すのに必要な「独創的」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
+  },
+  "feature_daCasualCreative_name": {
+    "message": "カジュアル投票: 独創的"
+  },
+  "feature_daCasualDescriptive_desc": {
+    "message": "カジュアルモードで元のタイトルを残すのに必要な「説明的」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
+  },
+  "feature_daCasualDescriptive_name": {
+    "message": "カジュアル投票: 説明的"
+  },
+  "feature_daCasualFormat_desc": {
+    "message": "カジュアルモードで、投票者が承認した元のタイトルも整形します。"
+  },
+  "feature_daCasualFormat_name": {
+    "message": "承認された元のタイトルも整形"
+  },
+  "feature_daCasualFunny_desc": {
+    "message": "カジュアルモードで元のタイトルを残すのに必要な「面白い」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
+  },
+  "feature_daCasualFunny_name": {
+    "message": "カジュアル投票: 面白い"
+  },
+  "feature_daCasualOriginalThumb_desc": {
+    "message": "カジュアルモードで元のタイトルが承認されたとき、投稿者のサムネイルも残します。"
+  },
+  "feature_daCasualOriginalThumb_name": {
+    "message": "サムネイルも元のままにする"
+  },
+  "feature_daCasualOther_desc": {
+    "message": "カジュアルモードで元のタイトルを残すのに必要な「その他」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
+  },
+  "feature_daCasualOther_name": {
+    "message": "カジュアル投票: その他"
+  },
+  "feature_daCleanEmojis_desc": {
+    "message": "DeArrow が整形するタイトルから絵文字や装飾文字を取り除きます。"
+  },
+  "feature_daCleanEmojis_name": {
+    "message": "絵文字を取り除く"
+  },
   "feature_daFallbackFormat_desc": {
     "message": "クラウドソースの投稿がない場合の元タイトルのフォーマット"
   },
   "feature_daFallbackFormat_name": {
     "message": "元タイトルのフォーマット"
+  },
+  "feature_daHideWhileFetching_desc": {
+    "message": "DeArrow の応答があるまでカードのタイトルとサムネイルを隠し、釣りタイトルが一瞬でも見えないようにします。応答がなければ 7 秒後に元に戻ります。"
+  },
+  "feature_daHideWhileFetching_name": {
+    "message": "読み込み中は隠す"
   },
   "feature_daReplaceThumbs_desc": {
     "message": "釣りサムネイルを動画のスクリーンショットに置換"
@@ -2575,6 +2820,12 @@
   },
   "feature_daThumbFallback_name": {
     "message": "投稿のないサムネイル"
+  },
+  "feature_daThumbSaturation_desc": {
+    "message": "DeArrow が処理するカードのサムネイルの色を薄くします。0% で白黒になります。"
+  },
+  "feature_daThumbSaturation_name": {
+    "message": "サムネイルの彩度"
   },
   "feature_daTitleFormat_desc": {
     "message": "置換タイトルのフォーマット方法"
@@ -2779,6 +3030,14 @@
   },
   "feature_feedTriageProfile_name": {
     "message": "フィードトリアージプロファイル"
+  },
+  "feature_filmotTitleRestore_desc": {
+    "message": "プレイリストのメニューで「再生できない動画を表示」をオンにすると、削除済みや非公開の動画のタイトルを復元します。ツールバーのポップアップで設定した自分の API キーを使い、それらの動画 ID を Filmot に送信します。キーがない場合は、各行に Filmot のその動画のページへのリンクを表示します。",
+    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
+  },
+  "feature_filmotTitleRestore_name": {
+    "message": "削除された動画のタイトルを復元",
+    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
   },
   "feature_fineSpeedControl_desc": {
     "message": "速度範囲を 0.1x～16x に拡大し、0.05x 刻みで調整可能。速度バッジ上でスクロールして変更。"
@@ -3062,6 +3321,12 @@
   "feature_hideAskAi_name": {
     "message": "「AI に聞く」を非表示"
   },
+  "feature_hideAutoChapters_desc": {
+    "message": "YouTube が自動で生成したチャプターを、シークバーとチャプターパネルから取り除きます。クリエイターが概要欄に書いたチャプターはそのまま残ります。"
+  },
+  "feature_hideAutoChapters_name": {
+    "message": "AI チャプターを非表示"
+  },
   "feature_hideAutoplayToggle_desc": {
     "message": "プレーヤーコントロールから自動再生トグルスイッチを削除"
   },
@@ -3176,12 +3441,6 @@
   "feature_hideLatestPosts_name": {
     "message": "最新の投稿を非表示"
   },
-  "feature_hideThumbnailBadges_desc": {
-    "message": "動画カードの「新着」「4K」「CC」バッジを非表示にします。再生時間と視聴済みバーは残ります。"
-  },
-  "feature_hideThumbnailBadges_name": {
-    "message": "サムネイルのバッジを非表示"
-  },
   "feature_hideLiveChatEngagement_desc": {
     "message": "ライブチャットのエンゲージメントプロンプトを削除"
   },
@@ -3278,6 +3537,12 @@
   "feature_hideSearchSidebar_name": {
     "message": "検索サイドバーを非表示"
   },
+  "feature_hideShortsShopStickers_desc": {
+    "message": "YouTube ショート上に重ねて表示されるショップステッカーや商品カードを非表示にします。"
+  },
+  "feature_hideShortsShopStickers_name": {
+    "message": "ショートのショップステッカーを非表示"
+  },
   "feature_hideSidebar_desc": {
     "message": "左ナビゲーションサイドバーを完全に削除"
   },
@@ -3289,6 +3554,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "レイアウトオプションを非表示"
+  },
+  "feature_hideThumbnailBadges_desc": {
+    "message": "動画カードの「新着」「4K」「CC」バッジを非表示にします。再生時間と視聴済みバーは残ります。"
+  },
+  "feature_hideThumbnailBadges_name": {
+    "message": "サムネイルのバッジを非表示"
   },
   "feature_hideVideoEndContent_desc": {
     "message": "動画終了時にエンドカード、エンドスクリーン、注釈、動画グリッドを削除。「エンドスクリーンカードを非表示」の上位互換。"
@@ -3319,6 +3590,18 @@
   },
   "feature_hideVideosLowSignalMinViews_name": {
     "message": "反応が少ないと判定する再生回数"
+  },
+  "feature_hideVideosMadeWithAiFilter_desc": {
+    "message": "YouTube が AI で作成されたとラベル付けした動画を非表示にします。動画を開いたときに Astra がラベルを記録し、その後はどこでもその動画のカードを隠します。何も送信しません。"
+  },
+  "feature_hideVideosMadeWithAiFilter_name": {
+    "message": "「AI で作成」ラベル"
+  },
+  "feature_hideVideosMadeWithAiLookups_desc": {
+    "message": "「AI で作成」ラベルと併用します。各カードのラベルを YouTube に問い合わせ、ラベル付きの動画を開く前に隠します。カードごとに小さなリクエストを 1 件、同時に 4 件まで、Cookie なしで送信します。"
+  },
+  "feature_hideVideosMadeWithAiLookups_name": {
+    "message": "AI ラベルを照会"
   },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "タイトル、説明文、チャンネルのテキストに合成ナレーションを示す明確な表記があるカードを非表示にします。ネットワークやクラウドのデータベースを使わず、ローカルで実行されます。"
@@ -3728,6 +4011,18 @@
   "feature_premiumLiveChat_name": {
     "message": "プレミアムライブチャット"
   },
+  "feature_presetAstraLook_desc": {
+    "message": "角を四角に、左サイドバーなし、より密なグリッド、再設計された視聴ページ、Player Dock、Theater Split。オフにすると以前の値に戻ります。"
+  },
+  "feature_presetAstraLook_name": {
+    "message": "Astra Look"
+  },
+  "feature_presetClassicLook_desc": {
+    "message": "YouTube 本来のレイアウトです。角丸、サイドバー、アバター、関連動画、説明を表示し、Astra のクリーンアップは有効のままです。オフにすると以前の値に戻ります。"
+  },
+  "feature_presetClassicLook_name": {
+    "message": "クラシック YouTube"
+  },
   "feature_presetFocus_desc": {
     "message": "気が散らない視聴：Shorts、関連動画、無限スクロール、通知、自動再生を非表示。Zenモードとデジタルウェルビーイングトラッキングを有効化。"
   },
@@ -3877,6 +4172,12 @@
   },
   "feature_researchTranscriptSearchPanel_name": {
     "message": "文字起こし検索パネル"
+  },
+  "feature_restoreClassicWatchLayout_desc": {
+    "message": "YouTube が 2026 年 10 月にテストを始めたサイドパネル型の再生ページを元に戻します。コメントと概要欄は動画の下に、おすすめは右側に戻り、シアターモードのボタンも復活します。"
+  },
+  "feature_restoreClassicWatchLayout_name": {
+    "message": "クラシック再生レイアウト"
   },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "チャンネルとコメントのアバター、ホームフィードの棚を残します。オフにすると、それらがないすっきりしたページになります。"
@@ -4190,6 +4491,12 @@
   "feature_stickyVideo_name": {
     "message": "シアタースプリット"
   },
+  "feature_stopShortsLooping_desc": {
+    "message": "ショート動画をループ再生せず最後のフレームで一時停止します。手動での再再生や自動送りはそのまま使えます。"
+  },
+  "feature_stopShortsLooping_name": {
+    "message": "ショート動画のループを停止"
+  },
   "feature_storageQuotaLRU_desc": {
     "message": "増大する設定（hiddenVideos、hiddenChannels、timestampBookmarks、da_branding_cache、sb_segments_cache）に LRU 上限を設け、ストレージ枯渇を防止"
   },
@@ -4406,48 +4713,6 @@
   "feature_videoLoopButton_name": {
     "message": "動画ループボタン"
   },
-  "videoHiderImportedRuleChannelField": {
-    "message": "チャンネルのルール"
-  },
-  "videoHiderImportedRuleKeyword": {
-    "message": "キーワード"
-  },
-  "videoHiderImportedRuleRegex": {
-    "message": "正規表現"
-  },
-  "videoHiderImportedRuleRemove": {
-    "message": "削除"
-  },
-  "videoHiderImportedRuleRemoveAriaTpl": {
-    "message": "ルール {rule} を削除"
-  },
-  "videoHiderImportedRuleTitleField": {
-    "message": "タイトルのルール"
-  },
-  "videoHiderImportedRulesClearTpl": {
-    "message": "インポートしたルールを消去 ({count})"
-  },
-  "videoHiderImportedRulesClearedTpl": {
-    "message": "インポートしたルールを消去しました ({count})"
-  },
-  "videoHiderImportedRulesCopy": {
-    "message": "BlockTube または ChannelSieve からインポートしたルールです。各ルールはタイトルかチャンネル名のどちらか一方だけを確認します。"
-  },
-  "videoHiderImportedRulesEmpty": {
-    "message": "BlockTube または ChannelSieve からインポートしたタイトルとチャンネルのルールがここに表示されます。"
-  },
-  "videoHiderImportedRulesRestored": {
-    "message": "インポートしたルールを元に戻しました"
-  },
-  "videoHiderImportedRulesSaveFailed": {
-    "message": "変更を保存できませんでした。もう一度お試しください。"
-  },
-  "videoHiderImportedRulesTitle": {
-    "message": "インポートしたタイトルとチャンネルのルール"
-  },
-  "videoLoopButtonDockNote": {
-    "message": "Astra プレーヤードックがオンの間、このボタンは表示されません。代わりにドックのリピートボタンを使ってください。"
-  },
   "feature_videoNotes_desc": {
     "message": "現在の動画のローカルメモを保存し、メモのアーカイブをエクスポートし、保存領域を最近編集した動画1,000件に制限します。"
   },
@@ -4489,6 +4754,12 @@
   },
   "feature_videosPerRow_name": {
     "message": "1行あたりの動画数"
+  },
+  "feature_viewsOnSeparateLine_desc": {
+    "message": "ホームと登録チャンネルで、視聴回数と投稿からの経過時間をチャンネル名の下の別の行に戻し、長いチャンネル名で切れないようにします。"
+  },
+  "feature_viewsOnSeparateLine_name": {
+    "message": "視聴回数を別の行に表示"
   },
   "feature_vlcMpvHandoff_desc": {
     "message": "GitHub フルプロファイル専用。プレーヤー横に ytvlc:// または ytmpv:// プロトコル URL を発行するボタンを追加。プロトコルハンドラーは OS 側で登録が必要 — Astra Deck はバイナリを直接実行しません。デフォルトオフ。"
@@ -4537,6 +4808,12 @@
   },
   "feature_watchLaterWorkbench_name": {
     "message": "「後で見る」ワークベンチ"
+  },
+  "feature_watchLayoutFlagOverrides_desc": {
+    "message": "Astra はサイドパネル型ページの元になるフラグをすでにオフにしています。さらにオフにするフラグ名を 1 行に 1 つずつ追加するか、Astra のフラグの前にマイナス記号を付けるとそのフラグはオンのままになります。"
+  },
+  "feature_watchLayoutFlagOverrides_name": {
+    "message": "追加のレイアウトフラグ"
   },
   "feature_watchPageRestyle_desc": {
     "message": "ネイティブコントロールを隠さずに、タイトル、説明文、メタデータのプレミアム視聴ページレイアウト"
@@ -4627,6 +4904,18 @@
   },
   "feature_zenMode_name": {
     "message": "Zen モード"
+  },
+  "filmotHostNeeded": {
+    "message": "キーを保存しましたが、Astra Deck に Filmot へのアクセスを許可するまで Filmot の検索は実行できません。",
+    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "filmotLookupLink": {
+    "message": "この動画を Filmot で調べる",
+    "description": "Link shown on an unavailable playlist row when no title could be restored."
+  },
+  "filmotRestoredTooltip": {
+    "message": "Filmot からタイトルを復元しました。クリックすると Filmot のこの動画のページを開きます。",
+    "description": "Tooltip on a playlist row whose title came from Filmot."
   },
   "filterListExportFail": {
     "message": "フィルターリストのエクスポートに失敗しました"
@@ -4787,6 +5076,9 @@
   "filterTogglesPlaceholder": {
     "message": "フィルター — risk:api や category:downloads をお試しください"
   },
+  "fineSpeedBadgeTitle": {
+    "message": "スクロールで速度を調整 (0.1x-16x)"
+  },
   "floatingChatControlsAria": {
     "message": "フローティングチャットのコントロール"
   },
@@ -4838,6 +5130,9 @@
   "healthTitle": {
     "message": "診断"
   },
+  "heatmapJumpAfterAdToast": {
+    "message": "広告が終わったら最も繰り返し再生された場面へ移動します"
+  },
   "heatmapJumpAria": {
     "message": "最も再生された場面へジャンプ"
   },
@@ -4846,6 +5141,9 @@
   },
   "hiddenCardNoteTpl": {
     "message": "{feature} により非表示: {rule}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "元に戻す: {label}"
   },
   "hiddenRuleCollaboration": {
     "message": "複数クリエイターによる投稿"
@@ -4869,6 +5167,105 @@
   },
   "importFilterListBtn": {
     "message": "ルールをインポート"
+  },
+  "importPreviewDroppedTplOne": {
+    "message": "{count} 件を破棄"
+  },
+  "importPreviewDroppedTplOther": {
+    "message": "{count} 件を破棄"
+  },
+  "importPreviewExcludedTplOne": {
+    "message": "キャッシュ、ランタイム、診断、認証情報のドメイン {count} 件は意図的に除外"
+  },
+  "importPreviewExcludedTplOther": {
+    "message": "キャッシュ、ランタイム、診断、認証情報のドメイン {count} 件は意図的に除外"
+  },
+  "importPreviewMergeTplOne": {
+    "message": "設定 {count} 件をマージ"
+  },
+  "importPreviewMergeTplOther": {
+    "message": "設定 {count} 件をマージ"
+  },
+  "importPreviewReplaceTplOne": {
+    "message": "{count} 件を置き換え"
+  },
+  "importPreviewReplaceTplOther": {
+    "message": "{count} 件を置き換え"
+  },
+  "importPreviewTpl": {
+    "message": "{replace}、{merge}、{dropped}。{excluded}"
+  },
+  "importSummaryAiSummariesTplOne": {
+    "message": "AI 要約 {count} 件"
+  },
+  "importSummaryAiSummariesTplOther": {
+    "message": "AI 要約 {count} 件"
+  },
+  "importSummaryAllowedChannelsTplOne": {
+    "message": "許可したチャンネル {count} 件"
+  },
+  "importSummaryAllowedChannelsTplOther": {
+    "message": "許可したチャンネル {count} 件"
+  },
+  "importSummaryAllowedVideosTplOne": {
+    "message": "許可した動画 {count} 件"
+  },
+  "importSummaryAllowedVideosTplOther": {
+    "message": "許可した動画 {count} 件"
+  },
+  "importSummaryBlockedChannelsTplOne": {
+    "message": "ブロックしたチャンネル {count} 件"
+  },
+  "importSummaryBlockedChannelsTplOther": {
+    "message": "ブロックしたチャンネル {count} 件"
+  },
+  "importSummaryBookmarksTplOne": {
+    "message": "ブックマーク付きの動画 {count} 件"
+  },
+  "importSummaryBookmarksTplOther": {
+    "message": "ブックマーク付きの動画 {count} 件"
+  },
+  "importSummaryDuplicatesTplOne": {
+    "message": "重複 {count} 件"
+  },
+  "importSummaryDuplicatesTplOther": {
+    "message": "重複 {count} 件"
+  },
+  "importSummaryExtrasTpl": {
+    "message": "{extras}。"
+  },
+  "importSummaryFilterRulesTplOne": {
+    "message": "タイトル・チャンネルのルール {count} 件"
+  },
+  "importSummaryFilterRulesTplOther": {
+    "message": "タイトル・チャンネルのルール {count} 件"
+  },
+  "importSummaryHiddenVideosTplOne": {
+    "message": "非表示の動画 {count} 件"
+  },
+  "importSummaryHiddenVideosTplOther": {
+    "message": "非表示の動画 {count} 件"
+  },
+  "importSummaryNoChanges": {
+    "message": "値の変更なし"
+  },
+  "importSummarySettingsTplOne": {
+    "message": "設定 {count} 件を更新"
+  },
+  "importSummarySettingsTplOther": {
+    "message": "設定 {count} 件を更新"
+  },
+  "importSummarySkippedTpl": {
+    "message": "スキップ {count} 件"
+  },
+  "importSummaryTpl": {
+    "message": "{summary} をインポートしました。"
+  },
+  "importSummaryWatchedVideosTplOne": {
+    "message": "視聴済みにした動画 {count} 件"
+  },
+  "importSummaryWatchedVideosTplOther": {
+    "message": "視聴済みにした動画 {count} 件"
   },
   "languageAr": {
     "message": "العربية (アラビア語)"
@@ -4931,11 +5328,32 @@
     "message": "ライブ {latency} 秒 · バッファ {buffer} 秒",
     "description": "Live-stream latency and buffered-ahead player readout"
   },
+  "loadMoreButton": {
+    "message": "さらに読み込む"
+  },
   "loadingState": {
     "message": "読み込み中"
   },
+  "localSummaryButton": {
+    "message": "ローカル要約"
+  },
   "maintenanceMenu": {
     "message": "メンテナンス"
+  },
+  "miniPlayerDismiss": {
+    "message": "ミニプレーヤーバーを閉じる"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "再生中"
+  },
+  "miniPlayerPause": {
+    "message": "動画を一時停止"
+  },
+  "miniPlayerPlay": {
+    "message": "動画を再生"
+  },
+  "notInterestedNotInMenu": {
+    "message": "このカードでは YouTube の「興味なし」を使えません。"
   },
   "openDashboard": {
     "message": "ダッシュボード"
@@ -5003,6 +5421,66 @@
   "pageControlDismissTpl": {
     "message": "{label} を閉じる",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageModalAllSettings": {
+    "message": "すべての設定"
+  },
+  "pageModalCloseAria": {
+    "message": "クイック設定を閉じる"
+  },
+  "pageModalEmptyCopy": {
+    "message": "すべての機能は「すべての設定」にあります。"
+  },
+  "pageModalEmptyTitle": {
+    "message": "このページにはクイック設定がありません"
+  },
+  "pageModalLabelDenseGrid": {
+    "message": "コンパクトなグリッド"
+  },
+  "pageModalLabelExpandWidth": {
+    "message": "幅を広げる"
+  },
+  "pageModalLabelFullWidth": {
+    "message": "全幅"
+  },
+  "pageModalLabelMaxResolution": {
+    "message": "最高画質"
+  },
+  "pageModalLabelScheduled": {
+    "message": "予定されている配信"
+  },
+  "pageModalLabelSortByLength": {
+    "message": "動画を長さで並べ替え"
+  },
+  "pageModalLabelVideosPerRow": {
+    "message": "1 行あたりの動画数"
+  },
+  "pageModalLabelVideosTab": {
+    "message": "動画タブで開く"
+  },
+  "pageModalLabelWatched": {
+    "message": "視聴済みの動画"
+  },
+  "pageModalPageChannel": {
+    "message": "チャンネル"
+  },
+  "pageModalPageWatch": {
+    "message": "再生ページ"
+  },
+  "pageModalSaveFailed": {
+    "message": "変更を保存できませんでした。元の状態に戻しました。"
+  },
+  "pageModalSectionHide": {
+    "message": "フィードで非表示"
+  },
+  "pageModalSectionLayout": {
+    "message": "レイアウト"
+  },
+  "pageModalSectionTitles": {
+    "message": "タイトルとサムネイル"
+  },
+  "pageModalTitle": {
+    "message": "クイック設定"
   },
   "panelCloseAria": {
     "message": "設定を閉じる"
@@ -5093,6 +5571,12 @@
   },
   "playbackStatsDataUsage": {
     "message": "ダウンロードサイズの目安"
+  },
+  "playbackStatsToggleAria": {
+    "message": "再生統計オーバーレイの表示切り替え"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "統計の表示切り替え"
   },
   "playerCcAria": {
     "message": "字幕を切り替え"
@@ -5187,6 +5671,9 @@
   "playlistNoUrlsToast": {
     "message": "コピーできる再生リストの URL がまだ準備できていません。"
   },
+  "playlistQuickRemoveAria": {
+    "message": "再生リストから削除"
+  },
   "playlistRestoreOrderTitle": {
     "message": "再生リスト元の順序に戻す"
   },
@@ -5195,6 +5682,18 @@
   },
   "playlistResumeLastTitle": {
     "message": "この再生リストで最後に記憶された動画を開く"
+  },
+  "playlistSearchAria": {
+    "message": "再生リスト内を検索"
+  },
+  "playlistSearchFilteredCountTpl": {
+    "message": "{visible} / {total}"
+  },
+  "playlistSearchItemCountTplOne": {
+    "message": "{count} 件"
+  },
+  "playlistSearchItemCountTplOther": {
+    "message": "{count} 件"
   },
   "playlistShowDuplicates": {
     "message": "重複を表示"
@@ -5226,12 +5725,31 @@
   "playlistVideoCountTpl": {
     "message": "{count} 本の動画"
   },
+  "popOutPlayerTitle": {
+    "message": "ポップアウトプレーヤー (YTKit)"
+  },
   "popupTitle": {
     "message": "Astra Deck"
   },
   "preciseViewCountTpl": {
     "message": "{count} 回視聴",
     "description": "Full view count rendered in place of YouTube's truncated one"
+  },
+  "presetAstraLookOff": {
+    "message": "Astra Look をオフにしました。以前の値に戻しました。",
+    "description": "Toast when the Astra Look preset is disabled"
+  },
+  "presetAstraLookOn": {
+    "message": "Astra Look を適用しました。オフにすると元に戻ります。",
+    "description": "Toast when the Astra Look preset is enabled"
+  },
+  "presetClassicLookOff": {
+    "message": "クラシック YouTube の外観をオフにしました。以前の値に戻しました。",
+    "description": "Toast when the Classic YouTube preset is disabled"
+  },
+  "presetClassicLookOn": {
+    "message": "クラシック YouTube の外観を適用しました。オフにすると元に戻ります。",
+    "description": "Toast when the Classic YouTube preset is enabled"
   },
   "presetFocusOff": {
     "message": "集中プリセットをオフにしました。以前の値を復元しました。",
@@ -5273,8 +5791,20 @@
     "message": "リサーチプリセットを適用しました。オフにすると元に戻ります。",
     "description": "Toast when the Researcher preset is enabled"
   },
+  "privateImportHeldNotice": {
+    "message": "これはプライベートウィンドウのため、インポートした履歴、Watch Feed、ブックマークは閉じるまでしか保持されません。"
+  },
+  "privateMemoryNotice": {
+    "message": "プライベートウィンドウ: ここでの再生位置、履歴、Watch Feed の変更、ブックマークはウィンドウを閉じるまでしか保持されません。コピー、エクスポート、ダウンロードは引き続き使えます。"
+  },
+  "privateMemoryUnknownNotice": {
+    "message": "Astra はこれがプライベートウィンドウかどうか判断できないため、再生位置、履歴、Watch Feed の変更、ブックマークはこのタブを閉じるまでしか保持されません。"
+  },
   "profileImportFailed": {
     "message": "プロファイルのインポートに失敗しました"
+  },
+  "protocolHandoffToastTpl": {
+    "message": "{player} に渡しました。何も開かない場合は、先に OS でハンドラーを登録してください。"
   },
   "qtGroup_Feed_Cleanup": {
     "message": "フィードクリーンアップ"
@@ -5411,11 +5941,11 @@
   "queueClear": {
     "message": "クリア"
   },
-  "queueClose": {
-    "message": "閉じる"
-  },
   "queueCleared": {
     "message": "ウォッチフィードをクリアしました"
+  },
+  "queueClose": {
+    "message": "閉じる"
   },
   "queueExport": {
     "message": "エクスポート"
@@ -5434,6 +5964,72 @@
   },
   "quickGroupCountTpl": {
     "message": "{enabled}/{total}"
+  },
+  "quickLinksAdd": {
+    "message": "追加"
+  },
+  "quickLinksAddAria": {
+    "message": "ランチャーリンクを追加"
+  },
+  "quickLinksAddedTpl": {
+    "message": "「{name}」を追加しました"
+  },
+  "quickLinksEdit": {
+    "message": "編集"
+  },
+  "quickLinksEditAria": {
+    "message": "ランチャーリンクを編集"
+  },
+  "quickLinksEditTitle": {
+    "message": "リンクを編集"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "よく使う行き先を追加すると、このランチャーがすばやい起点になります。"
+  },
+  "quickLinksEmptyTitle": {
+    "message": "クイックリンクはまだありません"
+  },
+  "quickLinksInvalidUrlNote": {
+    "message": "/ で始まるパスか、https:// から始まる完全な URL を入力してください。"
+  },
+  "quickLinksLabelAria": {
+    "message": "ランチャーリンクのラベル"
+  },
+  "quickLinksLabelPlaceholder": {
+    "message": "ラベル…"
+  },
+  "quickLinksLimitNoteTpl": {
+    "message": "上限に達しました（{count}/{max}）。新しく追加するには上の項目を削除してください。"
+  },
+  "quickLinksLimitToastTpl": {
+    "message": "クイックリンクの上限（{max}）に達しました。新しく追加するには 1 つ削除してください。"
+  },
+  "quickLinksMenuAria": {
+    "message": "クイックリンクメニュー"
+  },
+  "quickLinksRemove": {
+    "message": "削除"
+  },
+  "quickLinksRemovedTpl": {
+    "message": "「{name}」を削除しました"
+  },
+  "quickLinksSettings": {
+    "message": "設定"
+  },
+  "quickLinksSettingsAriaTpl": {
+    "message": "{brand} の設定を開く"
+  },
+  "quickLinksSettingsTitle": {
+    "message": "設定を開く"
+  },
+  "quickLinksUrlAria": {
+    "message": "ランチャーリンクのリンク先"
+  },
+  "quickLinksUrlPlaceholder": {
+    "message": "/パス または URL…"
+  },
+  "quickLinksUsageNoteTpl": {
+    "message": "/feed/history のようなパス、または完全な https:// URL を入力してください。（{count}/{max} 使用中）"
   },
   "quickToggleAriaTpl": {
     "message": "{name}。{description}。{state}。{permission}"
@@ -5531,11 +6127,26 @@
   "redditCommentsFailed": {
     "message": "Reddit の議論を読み込めませんでした"
   },
+  "redditDiscussionsTitle": {
+    "message": "Reddit の議論"
+  },
+  "redditLoadThreads": {
+    "message": "スレッドを読み込む"
+  },
+  "redditNoThreads": {
+    "message": "この動画に関する Reddit スレッドは見つかりませんでした。"
+  },
+  "redditNoVideoId": {
+    "message": "このページには動画 ID がありません。"
+  },
   "redditResultMetaTpl": {
     "message": "r/{subreddit} • {score} ポイント • コメント {comments} 件"
   },
   "redditResultUntitled": {
     "message": "(無題)"
+  },
+  "redditSearching": {
+    "message": "Reddit を検索中…"
   },
   "reenableMediadlAria": {
     "message": "Astra Downloader のインストールプロンプトを再有効化"
@@ -5569,6 +6180,63 @@
   },
   "resultsVisibleTpl": {
     "message": "{count} 件が一致"
+  },
+  "reversePlaylistButton": {
+    "message": "逆順"
+  },
+  "reversePlaylistTitle": {
+    "message": "古い順に再生"
+  },
+  "rssFeedLinkTitle": {
+    "message": "RSS フィード"
+  },
+  "sbProfileActionAllow": {
+    "message": "許可"
+  },
+  "sbProfileActionSkip": {
+    "message": "スキップ"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "脱線"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "ハイライト"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "インタラクションの呼びかけ"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "イントロ"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "音楽以外"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "エンディング"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "プレビュー"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "自己宣伝"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "スポンサー"
+  },
+  "sbProfileChipTitle": {
+    "message": "クリックしてこのチャンネルの SponsorBlock カテゴリを設定"
+  },
+  "sbProfileReset": {
+    "message": "全体の既定値に戻す"
+  },
+  "sbProfileSourceChannel": {
+    "message": "チャンネル"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "全体"
+  },
+  "sbProfileTitle": {
+    "message": "SponsorBlock のカテゴリ"
   },
   "sbSegmentKeptAnnounceTpl": {
     "message": "この区間を再生しています: {category}。この動画を離れるまでスキップされません。",
@@ -5661,10 +6329,6 @@
   "schemaOverviewDiffDefault": {
     "message": "既定値"
   },
-  "schemaOverviewValueEmpty": {
-    "message": "空",
-    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
-  },
   "schemaOverviewDiffEmpty": {
     "message": "すべての設定が既定値です。"
   },
@@ -5677,11 +6341,21 @@
   "schemaOverviewToolsAria": {
     "message": "設定変更ツール"
   },
+  "schemaOverviewValueEmpty": {
+    "message": "空",
+    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
+  },
   "schemaResetAriaTpl": {
     "message": "{key} を既定値にリセット"
   },
   "schemaResetTitleTpl": {
     "message": "{key} を既定値にリセット（{value}）"
+  },
+  "schemaSurfaceBackup": {
+    "message": "バックアップファイル"
+  },
+  "schemaSurfaceBackupTitle": {
+    "message": "この設定にはまだ編集画面がありません。バックアップをエクスポートし、ファイル内の値を変更してからインポートしてください。"
   },
   "schemaSurfaceHere": {
     "message": "ここ"
@@ -5695,8 +6369,20 @@
   "schemaSurfacePanelTitle": {
     "message": "この設定は YouTube 上の Astra Deck パネルで編集します。押すと開きます。"
   },
+  "screenshotCapture": {
+    "message": "スクリーンショットを撮る"
+  },
   "screenshotCaptureFailed": {
     "message": "スクリーンショットの取得に失敗しました"
+  },
+  "screenshotFailedRetry": {
+    "message": "スクリーンショットに失敗しました。再試行"
+  },
+  "screenshotSaved": {
+    "message": "スクリーンショットを保存しました"
+  },
+  "screenshotSaving": {
+    "message": "スクリーンショットを保存中…"
   },
   "searchWatchClose": {
     "message": "検索結果を閉じる"
@@ -5758,6 +6444,9 @@
   "selectorHealthAssetTpl": {
     "message": "ルール: {status} · {version} · {source}"
   },
+  "selectorHealthCaptureNeeded": {
+    "message": "要キャプチャ"
+  },
   "selectorHealthCopyAria": {
     "message": "セレクターヘルスレポートをクリップボードにコピー"
   },
@@ -5785,8 +6474,26 @@
   "selectorHealthEmpty": {
     "message": "まだサーフェスがサンプリングされていません。"
   },
+  "selectorHealthErrorsTplOne": {
+    "message": "{count} 件エラー"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "{count} 件エラー"
+  },
   "selectorHealthExportAria": {
     "message": "セレクターの状態を JSON でエクスポート"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "{count} 件ヒット"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "{count} 件ヒット"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "{count} 件ミス"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "{count} 件ミス"
   },
   "selectorHealthRefreshAria": {
     "message": "セレクタールールを更新"
@@ -5869,6 +6576,9 @@
   "settingsConflictWithTpl": {
     "message": "{featureName} と競合します"
   },
+  "settingsCopyDiagnosticsTitle": {
+    "message": "バグ報告用に診断をコピー"
+  },
   "settingsDlActionsAria": {
     "message": "ダウンローダーのアクション"
   },
@@ -5947,14 +6657,14 @@
   "settingsFeatureClearAriaTpl": {
     "message": "{featureName} を消去"
   },
+  "settingsFeatureFeedStaleTpl": {
+    "message": "通知リストを更新できませんでした。{checked} に確認したコピーを使用しています（{expires} まで有効）。"
+  },
   "settingsFeatureKnownBroken": {
     "message": "一時停止中: YouTube の変更により、このバージョンの Astra Deck ではこの機能が動作しません。設定はそのままで、修正が届くと再び動作します。"
   },
   "settingsFeatureKnownBrokenIssueTpl": {
     "message": "課題 #{issue}"
-  },
-  "settingsFeatureFeedStaleTpl": {
-    "message": "通知リストを更新できませんでした。{checked} に確認したコピーを使用しています（{expires} まで有効）。"
   },
   "settingsFooterSaved": {
     "message": "保存済み"
@@ -5970,6 +6680,9 @@
   },
   "settingsHealthNeedsAttention": {
     "message": "要対応"
+  },
+  "settingsHostAccessNeededAll": {
+    "message": "一部の設定にはサイトへのアクセス許可が必要です。もう一度試して、ブラウザーの確認を承認してください。"
   },
   "settingsHostAccessNeededTpl": {
     "message": "{name} を有効にするにはサイトへのアクセス許可が必要です。もう一度試して、ブラウザの確認を許可してください。"
@@ -6043,6 +6756,27 @@
   "settingsPanelContentControls": {
     "message": "コンテンツ管理"
   },
+  "settingsPanelUnavailable": {
+    "message": "設定パネルを読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
+  },
+  "settingsProfileAppliedTpl": {
+    "message": "プロファイルを適用しました: {name}。再読み込みしています…"
+  },
+  "settingsProfileDeletedTpl": {
+    "message": "プロファイルを削除しました: {name}"
+  },
+  "settingsProfileNotFoundTpl": {
+    "message": "プロファイルが見つかりません: {name}"
+  },
+  "settingsProfileSavedTpl": {
+    "message": "プロファイルを保存しました: {name}"
+  },
+  "settingsProfilesImportedTplOne": {
+    "message": "{count} 件のプロファイルを読み込みました"
+  },
+  "settingsProfilesImportedTplOther": {
+    "message": "{count} 件のプロファイルを読み込みました"
+  },
   "settingsRangeSettingFallback": {
     "message": "スライダー設定"
   },
@@ -6078,6 +6812,12 @@
   },
   "settingsSearchNoneTpl": {
     "message": "「{query}」に一致する設定は見つかりませんでした"
+  },
+  "settingsSearchSectionMatchesTplOne": {
+    "message": "{count} 件一致"
+  },
+  "settingsSearchSectionMatchesTplOther": {
+    "message": "{count} 件一致"
   },
   "settingsSearchShowingTpl": {
     "message": "「{query}」の結果を {sections} 個のセクションにわたって表示中です。結果の切り替えや編集は自動的に保存されます。"
@@ -6187,6 +6927,9 @@
   "settingsSectionSession": {
     "message": "セッション"
   },
+  "settingsSectionShape": {
+    "message": "角"
+  },
   "settingsSectionSharingActions": {
     "message": "共有と操作"
   },
@@ -6195,6 +6938,9 @@
   },
   "settingsSectionSponsorblockDearrow": {
     "message": "SponsorBlock と DeArrow"
+  },
+  "settingsSectionStartingLook": {
+    "message": "初期の外観"
   },
   "settingsSectionSurfaces": {
     "message": "表示面"
@@ -6289,34 +7035,20 @@
   "shortsDailyLimitMode_snooze": {
     "message": "5 分スヌーズ"
   },
+  "shortsSpeedChipAriaTpl": {
+    "message": "ショートの再生速度 {speed}x。クリックで切り替え。"
+  },
   "sidebarDocTitle": {
     "message": "Astra Deck - Firefox サイドバー"
   },
   "sidepanelDocTitle": {
     "message": "Astra Deck - ダッシュボード"
   },
-  "sleepTimerHint": {
-    "message": "選択した分数の経過後に再生を一時停止します。",
-    "description": "Explains what the sleep timer does"
-  },
-  "sleepTimerTitle": {
-    "message": "スリープタイマー",
-    "description": "Heading of the sleep timer popover"
-  },
-  "sleepTimerElapsedAnnounce": {
-    "message": "スリープタイマーが終了しました。再生を一時停止しました。"
-  },
-  "sleepTimerCancelledAnnounce": {
-    "message": "スリープタイマーをキャンセルしました。"
-  },
-  "sleepTimerChipLabel": {
-    "message": "スリープ:"
+  "sleepTimerAddFiveAria": {
+    "message": "スリープタイマーに 5 分追加"
   },
   "sleepTimerAddFiveTitle": {
     "message": "5 分追加"
-  },
-  "sleepTimerAddFiveAria": {
-    "message": "スリープタイマーに 5 分追加"
   },
   "sleepTimerCancel": {
     "message": "キャンセル"
@@ -6324,26 +7056,70 @@
   "sleepTimerCancelAria": {
     "message": "スリープタイマーをキャンセル"
   },
-  "sleepTimerRangeError": {
-    "message": "1〜180 分の値を入力してください。"
+  "sleepTimerCancelledAnnounce": {
+    "message": "スリープタイマーをキャンセルしました。"
   },
-  "sleepTimerSetAria": {
-    "message": "スリープタイマーを設定"
+  "sleepTimerChipLabel": {
+    "message": "スリープ:"
+  },
+  "sleepTimerElapsedAnnounce": {
+    "message": "スリープタイマーが終了しました。再生を一時停止しました。"
+  },
+  "sleepTimerExtendedAnnounceTplOne": {
+    "message": "スリープタイマーを {count} 分延長しました。"
+  },
+  "sleepTimerExtendedAnnounceTplOther": {
+    "message": "スリープタイマーを {count} 分延長しました。"
+  },
+  "sleepTimerHint": {
+    "message": "選択した分数の経過後に再生を一時停止します。",
+    "description": "Explains what the sleep timer does"
   },
   "sleepTimerMinutesLabel": {
     "message": "分"
   },
+  "sleepTimerPresetAriaTplOne": {
+    "message": "スリープタイマーを {count} 分に設定"
+  },
+  "sleepTimerPresetAriaTplOther": {
+    "message": "スリープタイマーを {count} 分に設定"
+  },
+  "sleepTimerRangeError": {
+    "message": "1〜180 分の値を入力してください。"
+  },
+  "sleepTimerSetAnnounceTplOne": {
+    "message": "スリープタイマーを {count} 分に設定しました。"
+  },
+  "sleepTimerSetAnnounceTplOther": {
+    "message": "スリープタイマーを {count} 分に設定しました。"
+  },
+  "sleepTimerSetAria": {
+    "message": "スリープタイマーを設定"
+  },
   "sleepTimerStart": {
     "message": "開始"
+  },
+  "sleepTimerTitle": {
+    "message": "スリープタイマー",
+    "description": "Heading of the sleep timer popover"
   },
   "spAgeNever": {
     "message": "未実行"
   },
+  "spCategory_a11y_perf": {
+    "message": "アクセシビリティ・パフォーマンス"
+  },
   "spCategory_comments": {
     "message": "コメント"
   },
+  "spCategory_content_filter": {
+    "message": "コンテンツフィルター"
+  },
   "spCategory_dev_diagnostics": {
     "message": "開発者向け診断"
+  },
+  "spCategory_downloads": {
+    "message": "ダウンロード"
   },
   "spCategory_enrichment": {
     "message": "機能強化"
@@ -6354,6 +7130,9 @@
   "spCategory_general": {
     "message": "全般"
   },
+  "spCategory_live_chat": {
+    "message": "ライブチャット"
+  },
   "spCategory_nav": {
     "message": "ナビゲーション"
   },
@@ -6363,38 +7142,26 @@
   "spCategory_privacy_profiles": {
     "message": "プライバシープロファイル"
   },
+  "spCategory_quality_codec": {
+    "message": "画質・コーデック"
+  },
   "spCategory_research_ai": {
     "message": "リサーチAI"
-  },
-  "spCategory_shorts": {
-    "message": "Shorts"
-  },
-  "spCategory_watch_player": {
-    "message": "動画プレーヤー"
   },
   "spCategory_shell": {
     "message": "ページレイアウト"
   },
-  "spCategory_quality_codec": {
-    "message": "画質・コーデック"
-  },
-  "spCategory_content_filter": {
-    "message": "コンテンツフィルター"
-  },
-  "spCategory_live_chat": {
-    "message": "ライブチャット"
+  "spCategory_shorts": {
+    "message": "Shorts"
   },
   "spCategory_subscriptions": {
     "message": "登録チャンネル"
   },
-  "spCategory_downloads": {
-    "message": "ダウンロード"
-  },
   "spCategory_subtitles": {
     "message": "字幕"
   },
-  "spCategory_a11y_perf": {
-    "message": "アクセシビリティ・パフォーマンス"
+  "spCategory_watch_player": {
+    "message": "動画プレーヤー"
   },
   "spContextChecking": {
     "message": "タブを確認中"
@@ -6753,6 +7520,18 @@
   "speedPopupSub": {
     "message": "変更されるまで、すべての動画に適用されます。"
   },
+  "speedPresetsAria": {
+    "message": "再生速度のプリセット"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "現在の再生速度 {speed}"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "再生速度を {speed}x にする"
+  },
+  "speedPresetsTitle": {
+    "message": "速度プリセット"
+  },
   "sponsorCachedSegmentTitleTpl": {
     "message": "{label}（{time} にキャッシュ）"
   },
@@ -6992,11 +7771,23 @@
   "statusSettingsImportFailed": {
     "message": "データの適用中にインポートが失敗したため、以前の状態を復元しました。"
   },
+  "statusSettingsImportInvalidFormat": {
+    "message": "ファイル形式が正しくありません。"
+  },
   "statusSettingsImportNoEntries": {
     "message": "インポートできる設定やローカルデータが見つかりませんでした。"
   },
   "statusSettingsImportNoKnown": {
     "message": "ファイルに既知の設定が見つかりませんでした。"
+  },
+  "statusSettingsImportNoKnownKeys": {
+    "message": "ファイルに既知の設定がありません。"
+  },
+  "statusSettingsImportNothing": {
+    "message": "読み込める設定やローカルデータがありません。"
+  },
+  "statusSettingsImportUndoFailed": {
+    "message": "読み込みを元に戻せませんでした。"
   },
   "statusSettingsImportUndone": {
     "message": "インポートを元に戻しました。以前の設定とローカルデータを復元しました。"
@@ -7088,23 +7879,32 @@
   "stickyVideoLiveVideoFallback": {
     "message": "ライブ動画"
   },
+  "stickyVideoNarrowerPanel": {
+    "message": "サイドパネルを狭くする"
+  },
   "stickyVideoNowWatching": {
     "message": "視聴中"
-  },
-  "stickyVideoQuickLinksAria": {
-    "message": "クイックリンク"
-  },
-  "stickyVideoResizePanelsLabel": {
-    "message": "シアター分割パネルのサイズを変更"
   },
   "stickyVideoPanelWidthGroup": {
     "message": "サイドパネルの幅"
   },
-  "stickyVideoWiderPanel": {
-    "message": "サイドパネルを広くする"
+  "stickyVideoQuickLinksAria": {
+    "message": "クイックリンク"
   },
-  "stickyVideoNarrowerPanel": {
-    "message": "サイドパネルを狭くする"
+  "stickyVideoReplayChatTab": {
+    "message": "チャットのリプレイ"
+  },
+  "stickyVideoReplayCommentsTab": {
+    "message": "コメント"
+  },
+  "stickyVideoReplayPaneAria": {
+    "message": "サイドパネルの内容"
+  },
+  "stickyVideoResizePanelsLabel": {
+    "message": "シアター分割パネルのサイズを変更"
+  },
+  "stickyVideoShowCommentsLabel": {
+    "message": "コメントを表示"
   },
   "stickyVideoSubscriptionsLink": {
     "message": "登録チャンネルに移動"
@@ -7117,6 +7917,9 @@
   },
   "stickyVideoWatchingNowTpl": {
     "message": "{count} 人が視聴中"
+  },
+  "stickyVideoWiderPanel": {
+    "message": "サイドパネルを広くする"
   },
   "storageBannerCorruptionTpl": {
     "message": "ストレージデータが破損しています — リセットして復旧してください。"
@@ -7141,6 +7944,60 @@
   },
   "storageStatsAriaLabel": {
     "message": "ストレージ統計"
+  },
+  "subImportChannelsTplOne": {
+    "message": "{count} チャンネル"
+  },
+  "subImportChannelsTplOther": {
+    "message": "{count} チャンネル"
+  },
+  "subImportDuplicateChannelsTplOne": {
+    "message": "重複チャンネル {count} 件をスキップ"
+  },
+  "subImportDuplicateChannelsTplOther": {
+    "message": "重複チャンネル {count} 件をスキップ"
+  },
+  "subImportGroupNameTpl": {
+    "message": "{source} の登録チャンネル"
+  },
+  "subImportNewTpl": {
+    "message": "新規 {count} 件"
+  },
+  "subImportRemovedTpl": {
+    "message": "削除 {count} 件"
+  },
+  "subImportReplacedAll": {
+    "message": "すべてのグループを置き換えました。"
+  },
+  "subImportSkippedChannelsTplOne": {
+    "message": "スキップしたチャンネル {count} 件"
+  },
+  "subImportSkippedChannelsTplOther": {
+    "message": "スキップしたチャンネル {count} 件"
+  },
+  "subImportSkippedGroupsTplOne": {
+    "message": "スキップしたグループ {count} 件"
+  },
+  "subImportSkippedGroupsTplOther": {
+    "message": "スキップしたグループ {count} 件"
+  },
+  "subImportSkippedTpl": {
+    "message": "{skipped}。"
+  },
+  "subImportSummaryTplOne": {
+    "message": "{source} から登録チャンネルグループ {count} 件をインポートしました ({details})。"
+  },
+  "subImportSummaryTplOther": {
+    "message": "{source} から登録チャンネルグループ {count} 件をインポートしました ({details})。"
+  },
+  "subImportUpdatedTpl": {
+    "message": "更新 {count} 件"
+  },
+  "subStaleReasonTplOne": {
+    "message": "ページの最新アップロードから {count} 日経過"
+  },
+  "subStaleReasonTplOther": {
+    "message": "ページの最新アップロードから {count} 日経過"
   },
   "subscriptionAgeDaysShortTpl": {
     "message": "{days}日"
@@ -7691,11 +8548,35 @@
   "subtitleDownloadFailed": {
     "message": "字幕のダウンロードに失敗しました"
   },
+  "subtitleDownloadTitle": {
+    "message": "SRT をダウンロード (YTKit)"
+  },
   "switchLabelOff": {
     "message": "オフ"
   },
   "switchLabelOn": {
     "message": "オン"
+  },
+  "takeoutDuplicatesTplOne": {
+    "message": "重複 {count} 件はすでに存在していました。"
+  },
+  "takeoutDuplicatesTplOther": {
+    "message": "重複 {count} 件はすでに存在していました。"
+  },
+  "takeoutImportedTplOne": {
+    "message": "Takeout の視聴履歴 {count} 件をローカルの視聴分析にインポートしました。"
+  },
+  "takeoutImportedTplOther": {
+    "message": "Takeout の視聴履歴 {count} 件をローカルの視聴分析にインポートしました。"
+  },
+  "takeoutNothingNew": {
+    "message": "新しい視聴履歴はインポートされませんでした。"
+  },
+  "takeoutSkippedTplOne": {
+    "message": "古い履歴 {count} 件は {days} 日間の分析期間外でした。"
+  },
+  "takeoutSkippedTplOther": {
+    "message": "古い履歴 {count} 件は {days} 日間の分析期間外でした。"
   },
   "thumbnailDownloadAria": {
     "message": "サムネイルをダウンロード"
@@ -7805,17 +8686,41 @@
   "toastActionOpen": {
     "message": "開く"
   },
+  "toastActionStop": {
+    "message": "停止"
+  },
   "toastActionUndo": {
     "message": "取り消す"
   },
-  "toastActionStop": {
-    "message": "停止"
+  "toastAgeBypassNeedsAttention": {
+    "message": "年齢制限の回避でこの動画を処理できませんでした。詳細は診断ログにあります。"
+  },
+  "toastAgeBypassed": {
+    "message": "年齢制限を回避しました"
+  },
+  "toastAlreadyPoppedOut": {
+    "message": "動画はすでに別ウィンドウで開いています"
+  },
+  "toastAutoDownloadStarted": {
+    "message": "自動ダウンロードを開始しました"
+  },
+  "toastCaughtUpToLive": {
+    "message": "ライブに追いつきました。速度を 1x に戻しました。"
   },
   "toastCookieHandoffDisclosure": {
     "message": "認証付きダウンロード: 必要な YouTube ログイン Cookie だけが、このデバイス上の Astra Downloader に送信されます。"
   },
+  "toastCrashSafeMode": {
+    "message": "Astra Deck が続けてクラッシュしたため、セーフモードに切り替えました。設定を確認するか、リセットしてください。"
+  },
+  "toastDiagnosticLogActive": {
+    "message": "診断ログが有効です。共有するには、設定パネルを開き、サイドバー下部のバグボタンを使ってください。"
+  },
   "toastDismissAria": {
     "message": "通知を閉じる"
+  },
+  "toastDismissed": {
+    "message": "非表示にしました"
   },
   "toastDlCmdCopied": {
     "message": "フォールバックインストールコマンドをコピーしました。ダウンロードしたセットアップファイルを実行できない場合のみ使用してください。"
@@ -7853,8 +8758,98 @@
   "toastDlTimedOut": {
     "message": "Astra Downloader の応答に時間がかかりすぎました。ダウンロードはすでにキューに入っている可能性があります。再試行する前にダウンローダーを確認してください。"
   },
+  "toastFeedTriageApplied": {
+    "message": "フィードの整理を適用しました。オフにすると以前のフィルター設定に戻ります。"
+  },
+  "toastFeedTriageOff": {
+    "message": "フィードの整理をオフにしました。以前のフィルター設定に戻りました。"
+  },
+  "toastFetchingCaptions": {
+    "message": "字幕を取得しています…"
+  },
+  "toastHandoffFailed": {
+    "message": "受け渡しに失敗しました。診断ログを確認してください。"
+  },
+  "toastImportTooLargeTpl": {
+    "message": "インポートするファイルが上限の {size} MB を超えています。"
+  },
+  "toastLoopCleared": {
+    "message": "A-B ループを解除しました"
+  },
+  "toastLoopPointATpl": {
+    "message": "ループ地点 A を {time} に設定しました"
+  },
+  "toastLoopPointBTpl": {
+    "message": "ループ地点 B を {time} に設定しました"
+  },
+  "toastLoopingTpl": {
+    "message": "{start} から {end} までをループ再生中"
+  },
+  "toastPipActive": {
+    "message": "ピクチャー イン ピクチャーがオンです"
+  },
+  "toastPipUnsupported": {
+    "message": "ここではピクチャー イン ピクチャーを使用できません"
+  },
+  "toastPlaybackRecoveredTpl": {
+    "message": "再生を復旧しました（{max} 回中 {attempt} 回目）"
+  },
+  "toastPlaylistReversed": {
+    "message": "再生リストを逆順にしました"
+  },
+  "toastPromptCopiedTargetOpened": {
+    "message": "プロンプトをコピーし、選んだサイトを開きました"
+  },
+  "toastSafeMode": {
+    "message": "セーフモード: すべての機能がオフです。解除するにはコンソールで ytkit.unsafe() を実行してください。"
+  },
+  "toastScreenshotCopyBlocked": {
+    "message": "スクリーンショットを保存しました。クリップボードへのコピーはブロックされましたが、PNG はダウンロードされています。"
+  },
+  "toastScreenshotCopyUnavailable": {
+    "message": "スクリーンショットを保存しました。この環境では画像をクリップボードにコピーできません。"
+  },
+  "toastScreenshotSavedCopied": {
+    "message": "スクリーンショットを保存し、クリップボードにコピーしました。"
+  },
+  "toastSleepTimerElapsed": {
+    "message": "スリープタイマーが終了しました。再生を一時停止しました。"
+  },
+  "toastSpeedTpl": {
+    "message": "速度: {speed}x"
+  },
+  "toastSponsorBlockOverridesReset": {
+    "message": "このチャンネルの SponsorBlock の個別設定を全体の既定値に戻しました。"
+  },
+  "toastSrtDownloaded": {
+    "message": "SRT をダウンロードしました"
+  },
   "toastStorageWriteFailed": {
     "message": "Astra Deck はこのブラウザー プロファイルに保存できません。最近の変更が失われる可能性があります。"
+  },
+  "toastStudyExportOne": {
+    "message": "{format} を書き出しました（ブックマーク {count} 件）"
+  },
+  "toastStudyExportOther": {
+    "message": "{format} を書き出しました（ブックマーク {count} 件）"
+  },
+  "toastTitleStillLoading": {
+    "message": "動画のタイトルを読み込み中です。少し待ってからもう一度お試しください。"
+  },
+  "toastTranscriptIndexClearFailed": {
+    "message": "文字起こしのインデックスを消去できませんでした。もう一度お試しください。"
+  },
+  "toastTranscriptIndexCleared": {
+    "message": "文字起こしのインデックスを消去しました。"
+  },
+  "toastTranscriptIndexOff": {
+    "message": "文字起こし検索インデックスがオフです。先にオンにしてください。"
+  },
+  "toastTranscriptIndexPaused": {
+    "message": "文字起こしのインデックス作成を一時停止しました。この動画に戻ったときに再試行します。"
+  },
+  "toastVideoPoppedOut": {
+    "message": "動画を別ウィンドウで開きました"
   },
   "toggleRiskTooltip_api": {
     "message": "外部の API サーバーと通信します"
@@ -7886,8 +8881,17 @@
   "toggleUpdateFailTpl": {
     "message": "{name} を更新できませんでした。再試行してください。"
   },
+  "transcriptAiHandoffLabel": {
+    "message": "文字起こしを AI ツールに送る"
+  },
   "transcriptBatchCancelled": {
     "message": "ページ移動により文字起こしの一括処理を中止しました"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "{count} 件"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "{count} 件"
   },
   "transcriptBatchExportedToastTpl": {
     "message": "文字起こし学習パックを書き出しました（{done}/{total} 件成功）"
@@ -7895,8 +8899,44 @@
   "transcriptBatchExportedTpl": {
     "message": "{done}/{total} 件を書き出しました。失敗分は JSONL に含まれます"
   },
+  "transcriptBatchFetchingTpl": {
+    "message": "取得中 {current}/{total}（動画ごとに再取得は 1 回）"
+  },
   "transcriptBatchQueueCapTpl": {
     "message": "キュー上限 {count} 件、動画ごとに再取得は 1 回"
+  },
+  "transcriptBatchQueuedTpl": {
+    "message": "{count}/{max} 件を待機中（動画ごとに再取得は 1 回）"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "チャンネル"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "再生中"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "再生リスト"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "関連"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "画面上"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "再生ページ"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "失敗"
+  },
+  "transcriptBatchStatePending": {
+    "message": "待機中"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "実行中"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "完了"
   },
   "transcriptBatchTitle": {
     "message": "文字起こし学習パック"
@@ -7946,6 +8986,15 @@
   "transcriptDownloadedTpl": {
     "message": "文字起こしをダウンロードしました（{count} セグメント）"
   },
+  "transcriptEmptyHelp": {
+    "message": "この動画には YouTube の字幕トラックがありますが、まだ読み取れる行がありません。しばらくしてからもう一度お試しください。"
+  },
+  "transcriptEmptyMeta": {
+    "message": "字幕トラックは読み込まれましたが、読み取れる行は返されませんでした。"
+  },
+  "transcriptEmptyTitle": {
+    "message": "文字起こしが空です"
+  },
   "transcriptExpand": {
     "message": "展開"
   },
@@ -7963,6 +9012,33 @@
   },
   "transcriptFetching": {
     "message": "文字起こしを取得しています…"
+  },
+  "transcriptIndexClear": {
+    "message": "ローカルインデックスを消去"
+  },
+  "transcriptIndexClearAria": {
+    "message": "ローカルの文字起こしインデックスを消去"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "もう一度押して確定"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "ローカルの文字起こしインデックスの消去を確定"
+  },
+  "transcriptIndexClearing": {
+    "message": "消去中…"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "文字起こし検索を閉じる"
+  },
+  "transcriptIndexInputAria": {
+    "message": "文字起こしインデックスを検索"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "文字起こしを検索"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "ローカルの文字起こしインデックスを検索"
   },
   "transcriptIndexUsageFailed": {
     "message": "ローカルインデックスを測定できませんでした。"
@@ -7984,6 +9060,15 @@
   },
   "transcriptLoadFailed": {
     "message": "文字起こしを読み込めませんでした"
+  },
+  "transcriptLoadingHelp": {
+    "message": "この動画で利用できる字幕トラックを確認しています。"
+  },
+  "transcriptLoadingMeta": {
+    "message": "字幕トラックを探し、エクスポート操作を準備しています。"
+  },
+  "transcriptLoadingTitle": {
+    "message": "文字起こしを読み込み中…"
   },
   "transcriptMetaPanelTpl": {
     "message": "{source} から読み込み（{age}、{language}）。"
@@ -8078,6 +9163,9 @@
   "transcriptQaThinking": {
     "message": "文字起こしの根拠を確認しています…"
   },
+  "transcriptReadProblem": {
+    "message": "Astra Deck で文字起こしの読み取り中に問題が発生しました。"
+  },
   "transcriptRefreshedTrack": {
     "message": "トラックを更新"
   },
@@ -8087,26 +9175,11 @@
   "transcriptRetryableHelp": {
     "message": "YouTube がまだ字幕を準備している可能性があります。しばらくしてからもう一度お試しください。"
   },
-  "transcriptLoadingTitle": {
-    "message": "文字起こしを読み込み中…"
+  "transcriptSearchNoMatchesTpl": {
+    "message": "「{query}」に一致する文字起こしはありません。"
   },
-  "transcriptLoadingHelp": {
-    "message": "この動画で利用できる字幕トラックを確認しています。"
-  },
-  "transcriptLoadingMeta": {
-    "message": "字幕トラックを探し、エクスポート操作を準備しています。"
-  },
-  "transcriptEmptyTitle": {
-    "message": "文字起こしが空です"
-  },
-  "transcriptEmptyHelp": {
-    "message": "この動画には YouTube の字幕トラックがありますが、まだ読み取れる行がありません。しばらくしてからもう一度お試しください。"
-  },
-  "transcriptEmptyMeta": {
-    "message": "字幕トラックは読み込まれましたが、読み取れる行は返されませんでした。"
-  },
-  "transcriptReadProblem": {
-    "message": "Astra Deck で文字起こしの読み取り中に問題が発生しました。"
+  "transcriptSearchStillIndexing": {
+    "message": "現在の動画はまだインデックス作成中です。"
   },
   "transcriptShowOriginal": {
     "message": "原文を表示"
@@ -8333,6 +9406,12 @@
   "videoHiderAddedHiddenVideoToast": {
     "message": "動画を非表示リストに追加しました"
   },
+  "videoHiderAiLabelDesc": {
+    "message": "YouTube は「AI で作成」ラベルを再生ページにのみ表示し、カードには表示しません。"
+  },
+  "videoHiderAiLabelTitle": {
+    "message": "YouTube の AI ラベル"
+  },
   "videoHiderAllowChannelButton": {
     "message": "チャンネルを許可"
   },
@@ -8344,6 +9423,16 @@
   },
   "videoHiderAllowVideoButton": {
     "message": "動画を許可"
+  },
+  "videoHiderAllowedChannelAddedToast": {
+    "message": "{name} を許可しました",
+    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
+  },
+  "videoHiderAllowedChannelCountTplOne": {
+    "message": "許可したチャンネル {count} 件"
+  },
+  "videoHiderAllowedChannelCountTplOther": {
+    "message": "許可したチャンネル {count} 件"
   },
   "videoHiderAllowedChannelLabel": {
     "message": "許可中のチャンネル"
@@ -8359,6 +9448,12 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "許可するチャンネル"
+  },
+  "videoHiderAllowedProtectedTplOne": {
+    "message": "フィルターから保護された許可済み動画: {count} 本"
+  },
+  "videoHiderAllowedProtectedTplOther": {
+    "message": "フィルターから保護された許可済み動画: {count} 本"
   },
   "videoHiderAllowedVideoPreviewAltTpl": {
     "message": "許可した動画 {videoId} のプレビューサムネイル"
@@ -8381,18 +9476,6 @@
   "videoHiderAlreadyBlockedChannelToast": {
     "message": "{name} はすでにブロックされています"
   },
-  "videoHiderBlockedChannelAddedToast": {
-    "message": "{name} をブロックしました",
-    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
-  },
-  "videoHiderAllowedChannelAddedToast": {
-    "message": "{name} を許可しました",
-    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
-  },
-  "videoHiderClearedAllowedChannelsToast": {
-    "message": "許可したチャンネル {count} 件を消去しました",
-    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
-  },
   "videoHiderAlreadyHiddenVideoToast": {
     "message": "動画はすでに非表示です"
   },
@@ -8401,6 +9484,16 @@
   },
   "videoHiderBlockChannelButton": {
     "message": "チャンネルをブロック"
+  },
+  "videoHiderBlockedChannelAddedToast": {
+    "message": "{name} をブロックしました",
+    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
+  },
+  "videoHiderBlockedChannelCountTplOne": {
+    "message": "ブロックしたチャンネル {count} 件"
+  },
+  "videoHiderBlockedChannelCountTplOther": {
+    "message": "ブロックしたチャンネル {count} 件"
   },
   "videoHiderBlockedChannelLabel": {
     "message": "ブロック中のチャンネル"
@@ -8492,6 +9585,10 @@
   "videoHiderClearHiddenListTpl": {
     "message": "非表示リストだけを消去（{count}）"
   },
+  "videoHiderClearedAllowedChannelsToast": {
+    "message": "許可したチャンネル {count} 件を消去しました",
+    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
+  },
   "videoHiderConsecutiveBatchesDesc": {
     "message": "小さい値では早く停止します。大きい値では制限が作動する前に多く読み込めます。"
   },
@@ -8510,6 +9607,12 @@
   "videoHiderEnableAria": {
     "message": "Video Hider を有効化"
   },
+  "videoHiderExceptionsCopy": {
+    "message": "例外を削除すると自動ルールが動画を再び判定します。もう一度非表示にすると非表示リストに戻ります。"
+  },
+  "videoHiderExceptionsEyebrow": {
+    "message": "手動の例外"
+  },
   "videoHiderFeatureOff": {
     "message": "機能オフ"
   },
@@ -8524,6 +9627,12 @@
   },
   "videoHiderHiddenListRestored": {
     "message": "非表示リストを復元しました"
+  },
+  "videoHiderHiddenReadyTplOne": {
+    "message": "確認できる非表示の動画: {count} 本"
+  },
+  "videoHiderHiddenReadyTplOther": {
+    "message": "確認できる非表示の動画: {count} 本"
   },
   "videoHiderHiddenReason": {
     "message": "Video Hider により非表示: {reason}"
@@ -8545,6 +9654,9 @@
   },
   "videoHiderHideAgain": {
     "message": "再び非表示"
+  },
+  "videoHiderHideAllSweepingTpl": {
+    "message": "{count} 本の動画を非表示にしました。残りは読み込まれ次第非表示にします。"
   },
   "videoHiderHideAllowedVideoAriaTpl": {
     "message": "許可した動画 {videoId} を再び非表示"
@@ -8599,6 +9711,66 @@
   },
   "videoHiderHideVideoButton": {
     "message": "動画を非表示"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "動画を非表示: {title}"
+  },
+  "videoHiderImportedRuleChannelField": {
+    "message": "チャンネルのルール"
+  },
+  "videoHiderImportedRuleKeyword": {
+    "message": "キーワード"
+  },
+  "videoHiderImportedRuleRegex": {
+    "message": "正規表現"
+  },
+  "videoHiderImportedRuleRemove": {
+    "message": "削除"
+  },
+  "videoHiderImportedRuleRemoveAriaTpl": {
+    "message": "ルール {rule} を削除"
+  },
+  "videoHiderImportedRuleTitleField": {
+    "message": "タイトルのルール"
+  },
+  "videoHiderImportedRulesClearTpl": {
+    "message": "インポートしたルールを消去 ({count})"
+  },
+  "videoHiderImportedRulesClearedTpl": {
+    "message": "インポートしたルールを消去しました ({count})"
+  },
+  "videoHiderImportedRulesCopy": {
+    "message": "BlockTube または ChannelSieve からインポートしたルールです。各ルールはタイトルかチャンネル名のどちらか一方だけを確認します。"
+  },
+  "videoHiderImportedRulesEmpty": {
+    "message": "BlockTube または ChannelSieve からインポートしたタイトルとチャンネルのルールがここに表示されます。"
+  },
+  "videoHiderImportedRulesRestored": {
+    "message": "インポートしたルールを元に戻しました"
+  },
+  "videoHiderImportedRulesSaveFailed": {
+    "message": "変更を保存できませんでした。もう一度お試しください。"
+  },
+  "videoHiderImportedRulesTitle": {
+    "message": "インポートしたタイトルとチャンネルのルール"
+  },
+  "videoHiderInputAges": {
+    "message": "アップロードからの経過時間"
+  },
+  "videoHiderInputDurations": {
+    "message": "動画の長さ"
+  },
+  "videoHiderInputPairTpl": {
+    "message": "{first}または{second}"
+  },
+  "videoHiderInputTrioTpl": {
+    "message": "{first}、{second}、または{third}"
+  },
+  "videoHiderInputViews": {
+    "message": "再生回数"
+  },
+  "videoHiderInputsUnreadableTpl": {
+    "message": "このページのカードから{inputs}を読み取れないため、それを使うフィルターは何も非表示にしていません。"
   },
   "videoHiderInvalidChannelInput": {
     "message": "有効な YouTube のチャンネル URL、ハンドル、またはチャンネル ID を入力してください。"
@@ -8659,6 +9831,9 @@
   },
   "videoHiderMarkWatched": {
     "message": "視聴済みにする"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "視聴済みにする: {title}"
   },
   "videoHiderMarkWatchedToggle": {
     "message": "視聴済みにするボタンを表示"
@@ -8737,6 +9912,9 @@
   },
   "videoHiderReasonLowView": {
     "message": "低再生数フィルター"
+  },
+  "videoHiderReasonMadeWithAi": {
+    "message": "YouTube の「AI で作成」ラベル"
   },
   "videoHiderReasonManual": {
     "message": "保存した非表示リスト"
@@ -8837,6 +10015,12 @@
   "videoHiderRestoredAllVideos": {
     "message": "すべての動画を復元しました"
   },
+  "videoHiderReviewCopy": {
+    "message": "1 件ずつ復元したり、例外を作らずにリストから削除したりできます。YouTube のおすすめを最初からやり直したいときはリスト全体をリセットしてください。"
+  },
+  "videoHiderReviewEyebrow": {
+    "message": "確認と復元"
+  },
   "videoHiderRuleGuardTpl": {
     "message": "動画非表示のフィルターが {total} 件中 {count} 件に一致したため、表示を維持しました。"
   },
@@ -8876,14 +10060,14 @@
   "videoHiderScopeWatchTitle": {
     "message": "再生ページ"
   },
-  "videoHiderShowMoreTpl": {
-    "message": "さらに表示（{total} 件中 {shown} 件を表示中）"
-  },
   "videoHiderShowFilterReasonDesc": {
     "message": "非表示カードの横に、どのローカルルールが一致したかを説明する短いメモを表示します。"
   },
   "videoHiderShowFilterReasonTitle": {
     "message": "非表示カードの理由を表示"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "さらに表示（{total} 件中 {shown} 件を表示中）"
   },
   "videoHiderShowThumbnailHideButtonDesc": {
     "message": "対応する動画サムネイルに X ボタンを表示し、ワンクリックで非表示にします。"
@@ -8951,6 +10135,9 @@
   "videoHiderUnmarkWatched": {
     "message": "視聴済みを解除"
   },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "視聴済みを解除: {title}"
+  },
   "videoHiderUnmarkedWatched": {
     "message": "視聴済みマークを削除しました"
   },
@@ -9017,6 +10204,12 @@
   "videoInsightsUploaded": {
     "message": "アップロード日時"
   },
+  "videoLoopButtonDockNote": {
+    "message": "Astra プレーヤードックがオンの間、このボタンは表示されません。代わりにドックのリピートボタンを使ってください。"
+  },
+  "videoLoopToggleTitle": {
+    "message": "ループの切り替え"
+  },
   "videoNotesDelete": {
     "message": "削除"
   },
@@ -9080,20 +10273,29 @@
   "videoNotesTitle": {
     "message": "動画メモ"
   },
+  "visualFiltersButtonTitle": {
+    "message": "ビジュアルフィルター (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "ビジュアルフィルター"
+  },
+  "volumeWheelHint": {
+    "message": "スクロールで音量を変更"
+  },
   "watchFeedAddButton": {
     "message": "ウォッチフィードに追加"
   },
   "watchFeedAddCurrent": {
     "message": "この動画をウォッチフィードに追加"
   },
+  "watchFeedAddVideoTpl": {
+    "message": "{title} をウォッチフィードに追加"
+  },
   "watchFeedAdded": {
     "message": "ウォッチフィードに追加しました"
   },
   "watchFeedAddedButton": {
     "message": "ウォッチフィードに追加済み"
-  },
-  "watchFeedAddVideoTpl": {
-    "message": "{title} をウォッチフィードに追加"
   },
   "watchFeedAlreadyAdded": {
     "message": "すでにウォッチフィードにあります"
@@ -9131,14 +10333,14 @@
   "watchFeedRemoveCurrent": {
     "message": "この動画をウォッチフィードから削除"
   },
-  "watchFeedRemoved": {
-    "message": "ウォッチフィードから削除しました"
-  },
   "watchFeedRemoveTpl": {
     "message": "ウォッチフィードから削除: {title}"
   },
   "watchFeedRemoveVideoTpl": {
     "message": "{title} をウォッチフィードから削除"
+  },
+  "watchFeedRemoved": {
+    "message": "ウォッチフィードから削除しました"
   },
   "watchFeedRowTooltipTpl": {
     "message": "{title}（{channel}）"
@@ -9146,11 +10348,20 @@
   "watchLaterNotInMenu": {
     "message": "このメニューで「後で見る」を見つけられませんでした。このカードの標準の保存操作をお試しください。"
   },
-  "notInterestedNotInMenu": {
-    "message": "このカードでは YouTube の「興味なし」を使えません。"
-  },
   "watchLaterNothingToRemove": {
     "message": "削除するものはありません"
+  },
+  "watchLaterQuickFailed": {
+    "message": "「後で見る」に保存できませんでした"
+  },
+  "watchLaterQuickSave": {
+    "message": "「後で見る」に保存"
+  },
+  "watchLaterQuickSaved": {
+    "message": "「後で見る」に保存しました"
+  },
+  "watchLaterQuickSaving": {
+    "message": "「後で見る」に保存中…"
   },
   "watchLaterRemoveFailedOne": {
     "message": "{count} 本の動画を削除できませんでした。YouTube のメニュー項目が見つかりませんでした。"
@@ -9178,6 +10389,9 @@
   },
   "watchLaterScanning": {
     "message": "スキャン中…"
+  },
+  "watchTimeStatsTpl": {
+    "message": "今日: {today} | 今週: {week} | 合計: {total}"
   },
   "welcomeBody": {
     "message": "開始するプロファイルを選んでください。設定からいつでも変更できます。"
@@ -9554,1207 +10768,5 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "{selector} のルールを適用"
-  },
-  "settingsCopyDiagnosticsTitle": {
-    "message": "バグ報告用に診断をコピー"
-  },
-  "diagnosticsMenuCopyFailed": {
-    "message": "診断をコピーできませんでした。設定パネルを開き、サイドバー下部のバグボタンを使ってください。"
-  },
-  "feature_hideVideosMadeWithAiFilter_name": {
-    "message": "「AI で作成」ラベル"
-  },
-  "feature_hideVideosMadeWithAiFilter_desc": {
-    "message": "YouTube が AI で作成されたとラベル付けした動画を非表示にします。動画を開いたときに Astra がラベルを記録し、その後はどこでもその動画のカードを隠します。何も送信しません。"
-  },
-  "feature_hideVideosMadeWithAiLookups_name": {
-    "message": "AI ラベルを照会"
-  },
-  "feature_hideVideosMadeWithAiLookups_desc": {
-    "message": "「AI で作成」ラベルと併用します。各カードのラベルを YouTube に問い合わせ、ラベル付きの動画を開く前に隠します。カードごとに小さなリクエストを 1 件、同時に 4 件まで、Cookie なしで送信します。"
-  },
-  "videoHiderReasonMadeWithAi": {
-    "message": "YouTube の「AI で作成」ラベル"
-  },
-  "videoHiderAiLabelTitle": {
-    "message": "YouTube の AI ラベル"
-  },
-  "videoHiderAiLabelDesc": {
-    "message": "YouTube は「AI で作成」ラベルを再生ページにのみ表示し、カードには表示しません。"
-  },
-  "heatmapJumpAfterAdToast": {
-    "message": "広告が終わったら最も繰り返し再生された場面へ移動します"
-  },
-  "schemaSurfaceBackup": {
-    "message": "バックアップファイル"
-  },
-  "schemaSurfaceBackupTitle": {
-    "message": "この設定にはまだ編集画面がありません。バックアップをエクスポートし、ファイル内の値を変更してからインポートしてください。"
-  },
-  "dwDailyLimitBadgeTpl": {
-    "message": "本日 {minutes} 分"
-  },
-  "dwDailyLimitHint": {
-    "message": "このリマインダーを閉じると、次のローカルの日が始まるまで表示されません。"
-  },
-  "dwDailyLimitDismissButton": {
-    "message": "明日まで閉じる"
-  },
-  "dwBreakBadgeTpl": {
-    "message": "{minutes} 分連続"
-  },
-  "dwBreakHint": {
-    "message": "再開を選ぶまで再生は一時停止されます。"
-  },
-  "dwDailyLimitMessageTplOne": {
-    "message": "今日は {minutes} 分視聴しました。今日はもう休むか、明日またリセットされた状態で戻ってきてください。"
-  },
-  "dwDailyLimitMessageTplOther": {
-    "message": "今日は {minutes} 分視聴しました。今日はもう休むか、明日またリセットされた状態で戻ってきてください。"
-  },
-  "dwBreakMessageTplOne": {
-    "message": "{minutes} 分間視聴し続けています。続ける前に、目を休めたりストレッチをしたり、少し画面から目を離しましょう。"
-  },
-  "dwBreakMessageTplOther": {
-    "message": "{minutes} 分間視聴し続けています。続ける前に、目を休めたりストレッチをしたり、少し画面から目を離しましょう。"
-  },
-  "subImportNewTpl": {
-    "message": "新規 {count} 件"
-  },
-  "subImportUpdatedTpl": {
-    "message": "更新 {count} 件"
-  },
-  "subImportRemovedTpl": {
-    "message": "削除 {count} 件"
-  },
-  "subImportReplacedAll": {
-    "message": "すべてのグループを置き換えました。"
-  },
-  "subImportSkippedTpl": {
-    "message": "{skipped}。"
-  },
-  "subStaleReasonTplOne": {
-    "message": "ページの最新アップロードから {count} 日経過"
-  },
-  "subStaleReasonTplOther": {
-    "message": "ページの最新アップロードから {count} 日経過"
-  },
-  "subImportChannelsTplOne": {
-    "message": "{count} チャンネル"
-  },
-  "subImportChannelsTplOther": {
-    "message": "{count} チャンネル"
-  },
-  "subImportSkippedGroupsTplOne": {
-    "message": "スキップしたグループ {count} 件"
-  },
-  "subImportSkippedGroupsTplOther": {
-    "message": "スキップしたグループ {count} 件"
-  },
-  "subImportSkippedChannelsTplOne": {
-    "message": "スキップしたチャンネル {count} 件"
-  },
-  "subImportSkippedChannelsTplOther": {
-    "message": "スキップしたチャンネル {count} 件"
-  },
-  "subImportDuplicateChannelsTplOne": {
-    "message": "重複チャンネル {count} 件をスキップ"
-  },
-  "subImportDuplicateChannelsTplOther": {
-    "message": "重複チャンネル {count} 件をスキップ"
-  },
-  "subImportSummaryTplOne": {
-    "message": "{source} から登録チャンネルグループ {count} 件をインポートしました ({details})。"
-  },
-  "subImportSummaryTplOther": {
-    "message": "{source} から登録チャンネルグループ {count} 件をインポートしました ({details})。"
-  },
-  "subImportGroupNameTpl": {
-    "message": "{source} の登録チャンネル"
-  },
-  "dlInstallerReadyCopiedTpl": {
-    "message": "セットアップファイルの準備ができました。{hint} 代替コマンドもコピーしました。"
-  },
-  "dlInstallerReadyTpl": {
-    "message": "セットアップファイルの準備ができました。{hint}"
-  },
-  "bisectReportUnknown": {
-    "message": "不明"
-  },
-  "bisectReportCulpritTpl": {
-    "message": "Astra Deck 機能の絞り込み: {feature}"
-  },
-  "bisectReportNoCulprit": {
-    "message": "Astra Deck 機能の絞り込み: 原因となる単独の機能はありません"
-  },
-  "bisectReportUnknownBrowser": {
-    "message": "不明なブラウザ"
-  },
-  "bisectReportPageTpl": {
-    "message": "ページ: {page}"
-  },
-  "bisectReportStepsTplOne": {
-    "message": "{count} ステップ"
-  },
-  "bisectReportStepsTplOther": {
-    "message": "{count} ステップ"
-  },
-  "bisectReportSearchedTplOne": {
-    "message": "有効な機能 {count} 件を {steps} で調査しました"
-  },
-  "bisectReportSearchedTplOther": {
-    "message": "有効な機能 {count} 件を {steps} で調査しました"
-  },
-  "importPreviewTpl": {
-    "message": "{replace}、{merge}、{dropped}。{excluded}"
-  },
-  "importPreviewReplaceTplOne": {
-    "message": "{count} 件を置き換え"
-  },
-  "importPreviewReplaceTplOther": {
-    "message": "{count} 件を置き換え"
-  },
-  "importPreviewMergeTplOne": {
-    "message": "設定 {count} 件をマージ"
-  },
-  "importPreviewMergeTplOther": {
-    "message": "設定 {count} 件をマージ"
-  },
-  "importPreviewDroppedTplOne": {
-    "message": "{count} 件を破棄"
-  },
-  "importPreviewDroppedTplOther": {
-    "message": "{count} 件を破棄"
-  },
-  "importPreviewExcludedTplOne": {
-    "message": "キャッシュ、ランタイム、診断、認証情報のドメイン {count} 件は意図的に除外"
-  },
-  "importPreviewExcludedTplOther": {
-    "message": "キャッシュ、ランタイム、診断、認証情報のドメイン {count} 件は意図的に除外"
-  },
-  "externalHealthAgeNever": {
-    "message": "なし"
-  },
-  "importSummaryNoChanges": {
-    "message": "値の変更なし"
-  },
-  "importSummarySkippedTpl": {
-    "message": "スキップ {count} 件"
-  },
-  "importSummaryTpl": {
-    "message": "{summary} をインポートしました。"
-  },
-  "importSummaryExtrasTpl": {
-    "message": "{extras}。"
-  },
-  "takeoutNothingNew": {
-    "message": "新しい視聴履歴はインポートされませんでした。"
-  },
-  "takeoutDuplicatesTplOne": {
-    "message": "重複 {count} 件はすでに存在していました。"
-  },
-  "takeoutDuplicatesTplOther": {
-    "message": "重複 {count} 件はすでに存在していました。"
-  },
-  "takeoutSkippedTplOne": {
-    "message": "古い履歴 {count} 件は {days} 日間の分析期間外でした。"
-  },
-  "takeoutSkippedTplOther": {
-    "message": "古い履歴 {count} 件は {days} 日間の分析期間外でした。"
-  },
-  "takeoutImportedTplOne": {
-    "message": "Takeout の視聴履歴 {count} 件をローカルの視聴分析にインポートしました。"
-  },
-  "takeoutImportedTplOther": {
-    "message": "Takeout の視聴履歴 {count} 件をローカルの視聴分析にインポートしました。"
-  },
-  "importSummarySettingsTplOne": {
-    "message": "設定 {count} 件を更新"
-  },
-  "importSummarySettingsTplOther": {
-    "message": "設定 {count} 件を更新"
-  },
-  "importSummaryHiddenVideosTplOne": {
-    "message": "非表示の動画 {count} 件"
-  },
-  "importSummaryHiddenVideosTplOther": {
-    "message": "非表示の動画 {count} 件"
-  },
-  "importSummaryAllowedVideosTplOne": {
-    "message": "許可した動画 {count} 件"
-  },
-  "importSummaryAllowedVideosTplOther": {
-    "message": "許可した動画 {count} 件"
-  },
-  "importSummaryWatchedVideosTplOne": {
-    "message": "視聴済みにした動画 {count} 件"
-  },
-  "importSummaryWatchedVideosTplOther": {
-    "message": "視聴済みにした動画 {count} 件"
-  },
-  "importSummaryBlockedChannelsTplOne": {
-    "message": "ブロックしたチャンネル {count} 件"
-  },
-  "importSummaryBlockedChannelsTplOther": {
-    "message": "ブロックしたチャンネル {count} 件"
-  },
-  "importSummaryAllowedChannelsTplOne": {
-    "message": "許可したチャンネル {count} 件"
-  },
-  "importSummaryAllowedChannelsTplOther": {
-    "message": "許可したチャンネル {count} 件"
-  },
-  "importSummaryBookmarksTplOne": {
-    "message": "ブックマーク付きの動画 {count} 件"
-  },
-  "importSummaryBookmarksTplOther": {
-    "message": "ブックマーク付きの動画 {count} 件"
-  },
-  "importSummaryAiSummariesTplOne": {
-    "message": "AI 要約 {count} 件"
-  },
-  "importSummaryAiSummariesTplOther": {
-    "message": "AI 要約 {count} 件"
-  },
-  "importSummaryFilterRulesTplOne": {
-    "message": "タイトル・チャンネルのルール {count} 件"
-  },
-  "importSummaryFilterRulesTplOther": {
-    "message": "タイトル・チャンネルのルール {count} 件"
-  },
-  "blockTubeImportValidTplOne": {
-    "message": "フィルターを {count} 件追加"
-  },
-  "blockTubeImportValidTplOther": {
-    "message": "フィルターを {count} 件追加"
-  },
-  "blockTubeImportDuplicateTplOne": {
-    "message": "{count} 件は登録済み"
-  },
-  "blockTubeImportDuplicateTplOther": {
-    "message": "{count} 件は登録済み"
-  },
-  "blockTubeImportInvalidTplOne": {
-    "message": "{count} 件は無効"
-  },
-  "blockTubeImportInvalidTplOther": {
-    "message": "{count} 件は無効"
-  },
-  "blockTubeImportUnsupportedTplOne": {
-    "message": "{count} 件は非対応"
-  },
-  "blockTubeImportUnsupportedTplOther": {
-    "message": "{count} 件は非対応"
-  },
-  "blockTubeImportOverLimitTplOne": {
-    "message": "{count} 件は上限超過"
-  },
-  "blockTubeImportOverLimitTplOther": {
-    "message": "{count} 件は上限超過"
-  },
-  "blockTubeImportSummaryTpl": {
-    "message": "BlockTube のバックアップ: {summary}"
-  },
-  "blockTubeImportNothingTpl": {
-    "message": "{summary}。何も変更されていません。"
-  },
-  "blockTubeImportTooLarge": {
-    "message": "この BlockTube のバックアップは 8 MB を超えているため、何もインポートしていません。"
-  },
-  "importSummaryDuplicatesTplOne": {
-    "message": "重複 {count} 件"
-  },
-  "importSummaryDuplicatesTplOther": {
-    "message": "重複 {count} 件"
-  },
-  "dlInstallerRunHint": {
-    "message": "ダウンロードフォルダを開き、セットアップファイルをダブルクリックしてインストールしてください。"
-  },
-  "stickyVideoShowCommentsLabel": {
-    "message": "コメントを表示"
-  },
-  "stickyVideoReplayPaneAria": {
-    "message": "サイドパネルの内容"
-  },
-  "stickyVideoReplayCommentsTab": {
-    "message": "コメント"
-  },
-  "stickyVideoReplayChatTab": {
-    "message": "チャットのリプレイ"
-  },
-  "settingsPanelUnavailable": {
-    "message": "設定パネルを読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
-  },
-  "quickLinksRemovedTpl": {
-    "message": "「{name}」を削除しました"
-  },
-  "quickLinksAddedTpl": {
-    "message": "「{name}」を追加しました"
-  },
-  "quickLinksLimitNoteTpl": {
-    "message": "上限に達しました（{count}/{max}）。新しく追加するには上の項目を削除してください。"
-  },
-  "quickLinksUsageNoteTpl": {
-    "message": "/feed/history のようなパス、または完全な https:// URL を入力してください。（{count}/{max} 使用中）"
-  },
-  "quickLinksLimitToastTpl": {
-    "message": "クイックリンクの上限（{max}）に達しました。新しく追加するには 1 つ削除してください。"
-  },
-  "sleepTimerSetAnnounceTplOne": {
-    "message": "スリープタイマーを {count} 分に設定しました。"
-  },
-  "sleepTimerSetAnnounceTplOther": {
-    "message": "スリープタイマーを {count} 分に設定しました。"
-  },
-  "sleepTimerExtendedAnnounceTplOne": {
-    "message": "スリープタイマーを {count} 分延長しました。"
-  },
-  "sleepTimerExtendedAnnounceTplOther": {
-    "message": "スリープタイマーを {count} 分延長しました。"
-  },
-  "sleepTimerPresetAriaTplOne": {
-    "message": "スリープタイマーを {count} 分に設定"
-  },
-  "sleepTimerPresetAriaTplOther": {
-    "message": "スリープタイマーを {count} 分に設定"
-  },
-  "watchTimeStatsTpl": {
-    "message": "今日: {today} | 今週: {week} | 合計: {total}"
-  },
-  "chapterSkippedToastTpl": {
-    "message": "スキップしました:「{title}」"
-  },
-  "playlistSearchFilteredCountTpl": {
-    "message": "{visible} / {total}"
-  },
-  "playlistSearchItemCountTplOne": {
-    "message": "{count} 件"
-  },
-  "playlistSearchItemCountTplOther": {
-    "message": "{count} 件"
-  },
-  "commentSearchMatchPositionTpl": {
-    "message": "一致 {current} / {total}"
-  },
-  "commentSearchThreadPositionTpl": {
-    "message": "スレッド {current} / {total}"
-  },
-  "commentSearchThreadsReadyTpl": {
-    "message": "{total} 件中 {visible} 件のスレッドを表示可能"
-  },
-  "settingsProfileSavedTpl": {
-    "message": "プロファイルを保存しました: {name}"
-  },
-  "settingsProfileNotFoundTpl": {
-    "message": "プロファイルが見つかりません: {name}"
-  },
-  "settingsProfileAppliedTpl": {
-    "message": "プロファイルを適用しました: {name}。再読み込みしています…"
-  },
-  "settingsProfileDeletedTpl": {
-    "message": "プロファイルを削除しました: {name}"
-  },
-  "settingsProfilesImportedTplOne": {
-    "message": "{count} 件のプロファイルを読み込みました"
-  },
-  "settingsProfilesImportedTplOther": {
-    "message": "{count} 件のプロファイルを読み込みました"
-  },
-  "chaptersCopiedMarkdownTplOne": {
-    "message": "{count} 件のチャプターを Markdown でコピーしました"
-  },
-  "chaptersCopiedMarkdownTplOther": {
-    "message": "{count} 件のチャプターを Markdown でコピーしました"
-  },
-  "autoDubbedTrackFallback": {
-    "message": "AI 吹き替えトラック"
-  },
-  "autoDubbedToastTpl": {
-    "message": "音声: YouTube が {track} を選択しました。必要ならプレーヤーの設定でオリジナルに切り替えてください。"
-  },
-  "autoDubbedAnnounceTpl": {
-    "message": "音声トラックは {track} です。オリジナルのトラックはプレーヤーの設定で選べる場合があります。"
-  },
-  "deArrowModeDearrow": {
-    "message": "DeArrow"
-  },
-  "deArrowModeOriginal": {
-    "message": "オリジナル"
-  },
-  "deArrowModeOff": {
-    "message": "オフ"
-  },
-  "deArrowChannelChipTpl": {
-    "message": "DeArrow: {mode}"
-  },
-  "deArrowTitleReplacedTpl": {
-    "message": "DeArrow がタイトルを置き換えました: {title}"
-  },
-  "deArrowChannelChipTitle": {
-    "message": "クリックするとこのチャンネルの DeArrow モードを切り替えます（DeArrow / オリジナル / オフ）"
-  },
-  "deArrowChannelOverrideToastTpl": {
-    "message": "このチャンネルの DeArrow を「{mode}」に設定しました。"
-  },
-  "transcriptBatchQueuedTpl": {
-    "message": "{count}/{max} 件を待機中（動画ごとに再取得は 1 回）"
-  },
-  "transcriptBatchFetchingTpl": {
-    "message": "取得中 {current}/{total}（動画ごとに再取得は 1 回）"
-  },
-  "transcriptSearchStillIndexing": {
-    "message": "現在の動画はまだインデックス作成中です。"
-  },
-  "transcriptSearchNoMatchesTpl": {
-    "message": "「{query}」に一致する文字起こしはありません。"
-  },
-  "protocolHandoffToastTpl": {
-    "message": "{player} に渡しました。何も開かない場合は、先に OS でハンドラーを登録してください。"
-  },
-  "pageModalTitle": {
-    "message": "クイック設定"
-  },
-  "pageModalPageWatch": {
-    "message": "再生ページ"
-  },
-  "pageModalPageChannel": {
-    "message": "チャンネル"
-  },
-  "pageModalCloseAria": {
-    "message": "クイック設定を閉じる"
-  },
-  "pageModalSectionLayout": {
-    "message": "レイアウト"
-  },
-  "pageModalSectionTitles": {
-    "message": "タイトルとサムネイル"
-  },
-  "pageModalSectionHide": {
-    "message": "フィードで非表示"
-  },
-  "pageModalLabelDenseGrid": {
-    "message": "コンパクトなグリッド"
-  },
-  "pageModalLabelFullWidth": {
-    "message": "全幅"
-  },
-  "pageModalLabelScheduled": {
-    "message": "予定されている配信"
-  },
-  "pageModalLabelWatched": {
-    "message": "視聴済みの動画"
-  },
-  "pageModalLabelVideosPerRow": {
-    "message": "1 行あたりの動画数"
-  },
-  "pageModalLabelExpandWidth": {
-    "message": "幅を広げる"
-  },
-  "pageModalLabelMaxResolution": {
-    "message": "最高画質"
-  },
-  "pageModalLabelVideosTab": {
-    "message": "動画タブで開く"
-  },
-  "pageModalLabelSortByLength": {
-    "message": "動画を長さで並べ替え"
-  },
-  "pageModalAllSettings": {
-    "message": "すべての設定"
-  },
-  "pageModalEmptyTitle": {
-    "message": "このページにはクイック設定がありません"
-  },
-  "pageModalEmptyCopy": {
-    "message": "すべての機能は「すべての設定」にあります。"
-  },
-  "pageModalSaveFailed": {
-    "message": "変更を保存できませんでした。元の状態に戻しました。"
-  },
-  "statusSettingsImportUndoFailed": {
-    "message": "読み込みを元に戻せませんでした。"
-  },
-  "statusSettingsImportInvalidFormat": {
-    "message": "ファイル形式が正しくありません。"
-  },
-  "statusSettingsImportNoKnownKeys": {
-    "message": "ファイルに既知の設定がありません。"
-  },
-  "statusSettingsImportNothing": {
-    "message": "読み込める設定やローカルデータがありません。"
-  },
-  "videoHiderReviewEyebrow": {
-    "message": "確認と復元"
-  },
-  "videoHiderHiddenReadyTplOne": {
-    "message": "確認できる非表示の動画: {count} 本"
-  },
-  "videoHiderHiddenReadyTplOther": {
-    "message": "確認できる非表示の動画: {count} 本"
-  },
-  "videoHiderReviewCopy": {
-    "message": "1 件ずつ復元したり、例外を作らずにリストから削除したりできます。YouTube のおすすめを最初からやり直したいときはリスト全体をリセットしてください。"
-  },
-  "videoHiderExceptionsEyebrow": {
-    "message": "手動の例外"
-  },
-  "videoHiderAllowedProtectedTplOne": {
-    "message": "フィルターから保護された許可済み動画: {count} 本"
-  },
-  "videoHiderAllowedProtectedTplOther": {
-    "message": "フィルターから保護された許可済み動画: {count} 本"
-  },
-  "videoHiderExceptionsCopy": {
-    "message": "例外を削除すると自動ルールが動画を再び判定します。もう一度非表示にすると非表示リストに戻ります。"
-  },
-  "videoHiderAllowedChannelCountTplOne": {
-    "message": "許可したチャンネル {count} 件"
-  },
-  "videoHiderAllowedChannelCountTplOther": {
-    "message": "許可したチャンネル {count} 件"
-  },
-  "videoHiderBlockedChannelCountTplOne": {
-    "message": "ブロックしたチャンネル {count} 件"
-  },
-  "videoHiderBlockedChannelCountTplOther": {
-    "message": "ブロックしたチャンネル {count} 件"
-  },
-  "settingsSearchSectionMatchesTplOne": {
-    "message": "{count} 件一致"
-  },
-  "settingsSearchSectionMatchesTplOther": {
-    "message": "{count} 件一致"
-  },
-  "settingsHostAccessNeededAll": {
-    "message": "一部の設定にはサイトへのアクセス許可が必要です。もう一度試して、ブラウザーの確認を承認してください。"
-  },
-  "videoHiderInputViews": {
-    "message": "再生回数"
-  },
-  "videoHiderInputAges": {
-    "message": "アップロードからの経過時間"
-  },
-  "videoHiderInputDurations": {
-    "message": "動画の長さ"
-  },
-  "videoHiderInputPairTpl": {
-    "message": "{first}または{second}"
-  },
-  "videoHiderInputTrioTpl": {
-    "message": "{first}、{second}、または{third}"
-  },
-  "videoHiderInputsUnreadableTpl": {
-    "message": "このページのカードから{inputs}を読み取れないため、それを使うフィルターは何も非表示にしていません。"
-  },
-  "dlHealthRuntimeMissing": {
-    "message": "未インストール"
-  },
-  "dlHealthRuntimeUnverified": {
-    "message": "未確認"
-  },
-  "dlHealthRuntimeReady": {
-    "message": "準備完了"
-  },
-  "dlHealthRuntimeRepairTpl": {
-    "message": "{version} · 修復"
-  },
-  "dlHealthRuntimeBundledTpl": {
-    "message": "{status}（同梱）"
-  },
-  "dlHealthRuntimeRepairTitleTpl": {
-    "message": "設定済みの {runtime} ランタイムを修復"
-  },
-  "feature_restoreClassicWatchLayout_name": {
-    "message": "クラシック再生レイアウト"
-  },
-  "feature_restoreClassicWatchLayout_desc": {
-    "message": "YouTube が 2026 年 10 月にテストを始めたサイドパネル型の再生ページを元に戻します。コメントと概要欄は動画の下に、おすすめは右側に戻り、シアターモードのボタンも復活します。"
-  },
-  "feature_watchLayoutFlagOverrides_name": {
-    "message": "追加のレイアウトフラグ"
-  },
-  "feature_watchLayoutFlagOverrides_desc": {
-    "message": "Astra はサイドパネル型ページの元になるフラグをすでにオフにしています。さらにオフにするフラグ名を 1 行に 1 つずつ追加するか、Astra のフラグの前にマイナス記号を付けるとそのフラグはオンのままになります。"
-  },
-  "feature_hideAutoChapters_name": {
-    "message": "AI チャプターを非表示"
-  },
-  "feature_hideAutoChapters_desc": {
-    "message": "YouTube が自動で生成したチャプターを、シークバーとチャプターパネルから取り除きます。クリエイターが概要欄に書いたチャプターはそのまま残ります。"
-  },
-  "feature_channelLengthSort_name": {
-    "message": "チャンネル動画を長さで並べ替え"
-  },
-  "feature_channelLengthSort_desc": {
-    "message": "チャンネルの「動画」タブの並べ替えメニューに「長さ」を追加します。選ぶとすべての動画を読み込み、長いものから順に表示します。"
-  },
-  "channelLengthSort_option": {
-    "message": "長さ"
-  },
-  "feature_viewsOnSeparateLine_name": {
-    "message": "視聴回数を別の行に表示"
-  },
-  "feature_viewsOnSeparateLine_desc": {
-    "message": "ホームと登録チャンネルで、視聴回数と投稿からの経過時間をチャンネル名の下の別の行に戻し、長いチャンネル名で切れないようにします。"
-  },
-  "toastPlaybackRecoveredTpl": {
-    "message": "再生を復旧しました（{max} 回中 {attempt} 回目）"
-  },
-  "toastPlaylistReversed": {
-    "message": "再生リストを逆順にしました"
-  },
-  "toastScreenshotSavedCopied": {
-    "message": "スクリーンショットを保存し、クリップボードにコピーしました。"
-  },
-  "toastScreenshotCopyBlocked": {
-    "message": "スクリーンショットを保存しました。クリップボードへのコピーはブロックされましたが、PNG はダウンロードされています。"
-  },
-  "toastScreenshotCopyUnavailable": {
-    "message": "スクリーンショットを保存しました。この環境では画像をクリップボードにコピーできません。"
-  },
-  "toastSleepTimerElapsed": {
-    "message": "スリープタイマーが終了しました。再生を一時停止しました。"
-  },
-  "toastLoopPointATpl": {
-    "message": "ループ地点 A を {time} に設定しました"
-  },
-  "toastLoopPointBTpl": {
-    "message": "ループ地点 B を {time} に設定しました"
-  },
-  "toastLoopingTpl": {
-    "message": "{start} から {end} までをループ再生中"
-  },
-  "toastLoopCleared": {
-    "message": "A-B ループを解除しました"
-  },
-  "toastDismissed": {
-    "message": "非表示にしました"
-  },
-  "toastVideoPoppedOut": {
-    "message": "動画を別ウィンドウで開きました"
-  },
-  "toastPipActive": {
-    "message": "ピクチャー イン ピクチャーがオンです"
-  },
-  "toastPipUnsupported": {
-    "message": "ここではピクチャー イン ピクチャーを使用できません"
-  },
-  "toastAgeBypassNeedsAttention": {
-    "message": "年齢制限の回避でこの動画を処理できませんでした。詳細は診断ログにあります。"
-  },
-  "toastAgeBypassed": {
-    "message": "年齢制限を回避しました"
-  },
-  "toastTitleStillLoading": {
-    "message": "動画のタイトルを読み込み中です。少し待ってからもう一度お試しください。"
-  },
-  "toastAlreadyPoppedOut": {
-    "message": "動画はすでに別ウィンドウで開いています"
-  },
-  "toastCaughtUpToLive": {
-    "message": "ライブに追いつきました。速度を 1x に戻しました。"
-  },
-  "toastSpeedTpl": {
-    "message": "速度: {speed}x"
-  },
-  "toastAutoDownloadStarted": {
-    "message": "自動ダウンロードを開始しました"
-  },
-  "toastSponsorBlockOverridesReset": {
-    "message": "このチャンネルの SponsorBlock の個別設定を全体の既定値に戻しました。"
-  },
-  "toastFetchingCaptions": {
-    "message": "字幕を取得しています…"
-  },
-  "toastSrtDownloaded": {
-    "message": "SRT をダウンロードしました"
-  },
-  "toastDiagnosticLogActive": {
-    "message": "診断ログが有効です。共有するには、設定パネルを開き、サイドバー下部のバグボタンを使ってください。"
-  },
-  "toastPromptCopiedTargetOpened": {
-    "message": "プロンプトをコピーし、選んだサイトを開きました"
-  },
-  "toastHandoffFailed": {
-    "message": "受け渡しに失敗しました。診断ログを確認してください。"
-  },
-  "toastFeedTriageApplied": {
-    "message": "フィードの整理を適用しました。オフにすると以前のフィルター設定に戻ります。"
-  },
-  "toastFeedTriageOff": {
-    "message": "フィードの整理をオフにしました。以前のフィルター設定に戻りました。"
-  },
-  "toastStudyExportOne": {
-    "message": "{format} を書き出しました（ブックマーク {count} 件）"
-  },
-  "toastStudyExportOther": {
-    "message": "{format} を書き出しました（ブックマーク {count} 件）"
-  },
-  "toastTranscriptIndexCleared": {
-    "message": "文字起こしのインデックスを消去しました。"
-  },
-  "toastTranscriptIndexClearFailed": {
-    "message": "文字起こしのインデックスを消去できませんでした。もう一度お試しください。"
-  },
-  "toastTranscriptIndexPaused": {
-    "message": "文字起こしのインデックス作成を一時停止しました。この動画に戻ったときに再試行します。"
-  },
-  "toastTranscriptIndexOff": {
-    "message": "文字起こし検索インデックスがオフです。先にオンにしてください。"
-  },
-  "toastImportTooLargeTpl": {
-    "message": "インポートするファイルが上限の {size} MB を超えています。"
-  },
-  "toastSafeMode": {
-    "message": "セーフモード: すべての機能がオフです。解除するにはコンソールで ytkit.unsafe() を実行してください。"
-  },
-  "toastCrashSafeMode": {
-    "message": "Astra Deck が続けてクラッシュしたため、セーフモードに切り替えました。設定を確認するか、リセットしてください。"
-  },
-  "deArrowCoverRandom": {
-    "message": "ランダムなフレーム (DeArrow)"
-  },
-  "deArrowCoverStart": {
-    "message": "冒頭付近の静止画"
-  },
-  "deArrowCoverMiddle": {
-    "message": "中間の静止画"
-  },
-  "deArrowCoverEnd": {
-    "message": "終盤付近の静止画"
-  },
-  "deArrowCoverOriginal": {
-    "message": "元の画像を保持"
-  },
-  "feature_daHideWhileFetching_name": {
-    "message": "読み込み中は隠す"
-  },
-  "feature_daHideWhileFetching_desc": {
-    "message": "DeArrow の応答があるまでカードのタイトルとサムネイルを隠し、釣りタイトルが一瞬でも見えないようにします。応答がなければ 7 秒後に元に戻ります。"
-  },
-  "feature_daThumbSaturation_name": {
-    "message": "サムネイルの彩度"
-  },
-  "feature_daThumbSaturation_desc": {
-    "message": "DeArrow が処理するカードのサムネイルの色を薄くします。0% で白黒になります。"
-  },
-  "feature_daCleanEmojis_name": {
-    "message": "絵文字を取り除く"
-  },
-  "feature_daCleanEmojis_desc": {
-    "message": "DeArrow が整形するタイトルから絵文字や装飾文字を取り除きます。"
-  },
-  "feature_daCasualFormat_name": {
-    "message": "承認された元のタイトルも整形"
-  },
-  "feature_daCasualFormat_desc": {
-    "message": "カジュアルモードで、投票者が承認した元のタイトルも整形します。"
-  },
-  "feature_daCasualOriginalThumb_name": {
-    "message": "サムネイルも元のままにする"
-  },
-  "feature_daCasualOriginalThumb_desc": {
-    "message": "カジュアルモードで元のタイトルが承認されたとき、投稿者のサムネイルも残します。"
-  },
-  "feature_daCasualFunny_name": {
-    "message": "カジュアル投票: 面白い"
-  },
-  "feature_daCasualFunny_desc": {
-    "message": "カジュアルモードで元のタイトルを残すのに必要な「面白い」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
-  },
-  "feature_daCasualCreative_name": {
-    "message": "カジュアル投票: 独創的"
-  },
-  "feature_daCasualCreative_desc": {
-    "message": "カジュアルモードで元のタイトルを残すのに必要な「独創的」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
-  },
-  "feature_daCasualClever_name": {
-    "message": "カジュアル投票: 巧み"
-  },
-  "feature_daCasualClever_desc": {
-    "message": "カジュアルモードで元のタイトルを残すのに必要な「巧み」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
-  },
-  "feature_daCasualDescriptive_name": {
-    "message": "カジュアル投票: 説明的"
-  },
-  "feature_daCasualDescriptive_desc": {
-    "message": "カジュアルモードで元のタイトルを残すのに必要な「説明的」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
-  },
-  "feature_daCasualOther_name": {
-    "message": "カジュアル投票: その他"
-  },
-  "feature_daCasualOther_desc": {
-    "message": "カジュアルモードで元のタイトルを残すのに必要な「その他」カテゴリーの票数です。0 にするとそのカテゴリーを無視します。"
-  },
-  "deArrowCasualIgnored": {
-    "message": "無視"
-  },
-  "feature_filmotTitleRestore_name": {
-    "message": "削除された動画のタイトルを復元",
-    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
-  },
-  "feature_filmotTitleRestore_desc": {
-    "message": "プレイリストのメニューで「再生できない動画を表示」をオンにすると、削除済みや非公開の動画のタイトルを復元します。ツールバーのポップアップで設定した自分の API キーを使い、それらの動画 ID を Filmot に送信します。キーがない場合は、各行に Filmot のその動画のページへのリンクを表示します。",
-    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
-  },
-  "filmotRestoredTooltip": {
-    "message": "Filmot からタイトルを復元しました。クリックすると Filmot のこの動画のページを開きます。",
-    "description": "Tooltip on a playlist row whose title came from Filmot."
-  },
-  "filmotLookupLink": {
-    "message": "この動画を Filmot で調べる",
-    "description": "Link shown on an unavailable playlist row when no title could be restored."
-  },
-  "filmotHostNeeded": {
-    "message": "キーを保存しましたが、Astra Deck に Filmot へのアクセスを許可するまで Filmot の検索は実行できません。",
-    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
-  },
-  "dlProgressCopyPath": {
-    "message": "パスをコピー"
-  },
-  "dlProgressCopyPathAria": {
-    "message": "ダウンロードの保存先をコピー"
-  },
-  "dlProgressPathCopied": {
-    "message": "保存先をコピーしました"
-  },
-  "dlProgressSavedTo": {
-    "message": "保存先"
-  },
-  "dlOpenFolder": {
-    "message": "フォルダーを開く"
-  },
-  "dlOpenFolderAria": {
-    "message": "ダウンロードしたファイルをエクスプローラーで表示"
-  },
-  "dlOpenFolderCopiedInstead": {
-    "message": "フォルダーを開けなかったため、パスをコピーしました。"
-  },
-  "dlOpenFolderFailed": {
-    "message": "フォルダーを開けませんでした。"
-  },
-  "dlOpenFolderGone": {
-    "message": "そのフォルダーはもう存在しません。"
-  },
-  "dlOpenFolderMoved": {
-    "message": "ファイルが移動または名前変更されたため、代わりにフォルダーを開きました。"
-  },
-  "dlOpenFolderOpened": {
-    "message": "エクスプローラーで開きました"
-  },
-  "videoHiderHideVideoNamedTpl": {
-    "message": "動画を非表示: {title}"
-  },
-  "videoHiderMarkWatchedNamedTpl": {
-    "message": "視聴済みにする: {title}"
-  },
-  "videoHiderUnmarkWatchedNamedTpl": {
-    "message": "視聴済みを解除: {title}"
-  },
-  "hiddenControlRestoreTpl": {
-    "message": "元に戻す: {label}"
-  },
-  "commentRepliesCollapse": {
-    "message": "返信を折りたたむ"
-  },
-  "commentRepliesExpand": {
-    "message": "返信を展開"
-  },
-  "commentCreatorBadge": {
-    "message": "投稿者"
-  },
-  "dlWatchActionLabel": {
-    "message": "ダウンロード"
-  },
-  "contextMenuLocalDownloadsTitle": {
-    "message": "ローカルダウンロード"
-  },
-  "quickLinksMenuAria": {
-    "message": "クイックリンクメニュー"
-  },
-  "quickLinksEmptyTitle": {
-    "message": "クイックリンクはまだありません"
-  },
-  "quickLinksEmptyCopy": {
-    "message": "よく使う行き先を追加すると、このランチャーがすばやい起点になります。"
-  },
-  "reversePlaylistButton": {
-    "message": "逆順"
-  },
-  "reversePlaylistTitle": {
-    "message": "古い順に再生"
-  },
-  "rssFeedLinkTitle": {
-    "message": "RSS フィード"
-  },
-  "screenshotCapture": {
-    "message": "スクリーンショットを撮る"
-  },
-  "screenshotSaving": {
-    "message": "スクリーンショットを保存中…"
-  },
-  "screenshotSaved": {
-    "message": "スクリーンショットを保存しました"
-  },
-  "screenshotFailedRetry": {
-    "message": "スクリーンショットに失敗しました。再試行"
-  },
-  "abLoopTitle": {
-    "message": "A-B ループ: クリックで A を設定、もう一度で B を設定、さらにもう一度で解除"
-  },
-  "fineSpeedBadgeTitle": {
-    "message": "スクロールで速度を調整 (0.1x-16x)"
-  },
-  "loadMoreButton": {
-    "message": "さらに読み込む"
-  },
-  "popOutPlayerTitle": {
-    "message": "ポップアウトプレーヤー (YTKit)"
-  },
-  "chapterNavPrevTitle": {
-    "message": "前のチャプター"
-  },
-  "chapterNavNextTitle": {
-    "message": "次のチャプター"
-  },
-  "videoLoopToggleTitle": {
-    "message": "ループの切り替え"
-  },
-  "ageRestrictedIframeTitle": {
-    "message": "年齢制限のある YouTube 動画"
-  },
-  "miniPlayerNowPlaying": {
-    "message": "再生中"
-  },
-  "miniPlayerPause": {
-    "message": "動画を一時停止"
-  },
-  "miniPlayerPlay": {
-    "message": "動画を再生"
-  },
-  "miniPlayerDismiss": {
-    "message": "ミニプレーヤーバーを閉じる"
-  },
-  "playbackStatsToggleTitle": {
-    "message": "統計の表示切り替え"
-  },
-  "playbackStatsToggleAria": {
-    "message": "再生統計オーバーレイの表示切り替え"
-  },
-  "copyVideoTitleIdle": {
-    "message": "動画タイトルをコピー"
-  },
-  "copyVideoTitleCopying": {
-    "message": "動画タイトルをコピー中…"
-  },
-  "copyVideoTitleCopied": {
-    "message": "動画タイトルをコピーしました"
-  },
-  "copyVideoTitleFailed": {
-    "message": "コピーに失敗しました。再試行"
-  },
-  "watchLaterQuickSaving": {
-    "message": "「後で見る」に保存中…"
-  },
-  "watchLaterQuickSaved": {
-    "message": "「後で見る」に保存しました"
-  },
-  "watchLaterQuickFailed": {
-    "message": "「後で見る」に保存できませんでした"
-  },
-  "watchLaterQuickSave": {
-    "message": "「後で見る」に保存"
-  },
-  "playlistSearchAria": {
-    "message": "再生リスト内を検索"
-  },
-  "channelSubCountTitleTpl": {
-    "message": "チャンネル登録者: {count}"
-  },
-  "speedPresetsCurrentAriaTpl": {
-    "message": "現在の再生速度 {speed}"
-  },
-  "speedPresetsAria": {
-    "message": "再生速度のプリセット"
-  },
-  "speedPresetsTitle": {
-    "message": "速度プリセット"
-  },
-  "speedPresetsSetTitleTpl": {
-    "message": "再生速度を {speed}x にする"
-  },
-  "shortsSpeedChipAriaTpl": {
-    "message": "ショートの再生速度 {speed}x。クリックで切り替え。"
-  },
-  "sbProfileTitle": {
-    "message": "SponsorBlock のカテゴリ"
-  },
-  "sbProfileCategorySponsor": {
-    "message": "スポンサー"
-  },
-  "sbProfileCategoryIntro": {
-    "message": "イントロ"
-  },
-  "sbProfileCategoryOutro": {
-    "message": "エンディング"
-  },
-  "sbProfileCategorySelfpromo": {
-    "message": "自己宣伝"
-  },
-  "sbProfileCategoryInteraction": {
-    "message": "インタラクションの呼びかけ"
-  },
-  "sbProfileCategoryMusicOfftopic": {
-    "message": "音楽以外"
-  },
-  "sbProfileCategoryPreview": {
-    "message": "プレビュー"
-  },
-  "sbProfileCategoryFiller": {
-    "message": "脱線"
-  },
-  "sbProfileCategoryHighlight": {
-    "message": "ハイライト"
-  },
-  "sbProfileActionSkip": {
-    "message": "スキップ"
-  },
-  "sbProfileActionAllow": {
-    "message": "許可"
-  },
-  "sbProfileSourceChannel": {
-    "message": "チャンネル"
-  },
-  "sbProfileSourceGlobal": {
-    "message": "全体"
-  },
-  "sbProfileReset": {
-    "message": "全体の既定値に戻す"
-  },
-  "sbProfileChipTitle": {
-    "message": "クリックしてこのチャンネルの SponsorBlock カテゴリを設定"
-  },
-  "subtitleDownloadTitle": {
-    "message": "SRT をダウンロード (YTKit)"
-  },
-  "visualFiltersTitle": {
-    "message": "ビジュアルフィルター"
-  },
-  "visualFiltersButtonTitle": {
-    "message": "ビジュアルフィルター (YTKit)"
-  },
-  "redditNoVideoId": {
-    "message": "このページには動画 ID がありません。"
-  },
-  "redditSearching": {
-    "message": "Reddit を検索中…"
-  },
-  "redditNoThreads": {
-    "message": "この動画に関する Reddit スレッドは見つかりませんでした。"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Reddit の議論"
-  },
-  "redditLoadThreads": {
-    "message": "スレッドを読み込む"
-  },
-  "copyChapterMarkdownTitle": {
-    "message": "チャプターを Markdown でコピー (YTKit)"
-  },
-  "playlistQuickRemoveAria": {
-    "message": "再生リストから削除"
-  },
-  "transcriptAiHandoffLabel": {
-    "message": "文字起こしを AI ツールに送る"
-  },
-  "volumeWheelHint": {
-    "message": "スクロールで音量を変更"
-  },
-  "localSummaryButton": {
-    "message": "ローカル要約"
-  },
-  "transcriptBatchStatePending": {
-    "message": "待機中"
-  },
-  "transcriptBatchStateRunning": {
-    "message": "実行中"
-  },
-  "transcriptBatchStateSuccess": {
-    "message": "完了"
-  },
-  "transcriptBatchStateFailed": {
-    "message": "失敗"
-  },
-  "transcriptBatchCuesTplOne": {
-    "message": "{count} 件"
-  },
-  "transcriptBatchCuesTplOther": {
-    "message": "{count} 件"
-  },
-  "transcriptBatchSourceCurrent": {
-    "message": "再生中"
-  },
-  "transcriptBatchSourcePlaylist": {
-    "message": "再生リスト"
-  },
-  "transcriptBatchSourceChannel": {
-    "message": "チャンネル"
-  },
-  "transcriptBatchSourceRelated": {
-    "message": "関連"
-  },
-  "transcriptBatchSourceWatch": {
-    "message": "再生ページ"
-  },
-  "transcriptBatchSourceVisible": {
-    "message": "画面上"
-  },
-  "transcriptIndexSearchLocal": {
-    "message": "ローカルの文字起こしインデックスを検索"
-  },
-  "transcriptIndexInputAria": {
-    "message": "文字起こしインデックスを検索"
-  },
-  "transcriptIndexCloseAria": {
-    "message": "文字起こし検索を閉じる"
-  },
-  "transcriptIndexClear": {
-    "message": "ローカルインデックスを消去"
-  },
-  "transcriptIndexClearAria": {
-    "message": "ローカルの文字起こしインデックスを消去"
-  },
-  "transcriptIndexClearConfirm": {
-    "message": "もう一度押して確定"
-  },
-  "transcriptIndexClearConfirmAria": {
-    "message": "ローカルの文字起こしインデックスの消去を確定"
-  },
-  "transcriptIndexClearing": {
-    "message": "消去中…"
-  },
-  "transcriptIndexSearchButton": {
-    "message": "文字起こしを検索"
-  },
-  "selectorHealthHitsTplOne": {
-    "message": "{count} 件ヒット"
-  },
-  "selectorHealthHitsTplOther": {
-    "message": "{count} 件ヒット"
-  },
-  "selectorHealthMissesTplOne": {
-    "message": "{count} 件ミス"
-  },
-  "selectorHealthMissesTplOther": {
-    "message": "{count} 件ミス"
-  },
-  "selectorHealthErrorsTplOne": {
-    "message": "{count} 件エラー"
-  },
-  "selectorHealthErrorsTplOther": {
-    "message": "{count} 件エラー"
-  },
-  "selectorHealthCaptureNeeded": {
-    "message": "要キャプチャ"
   }
 }

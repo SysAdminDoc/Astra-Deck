@@ -251,3 +251,277 @@ test('auto-advance releases its navigate rule on teardown', () => {
     assert.equal(page.navigateRules.has('shortsAutoAdvance'), false,
         'a rule left registered keeps firing after the feature is switched off');
 });
+
+// ── Stop Shorts Looping & Hide Shorts Shop Stickers (peeled module) ──────
+
+const fs = require('node:fs');
+const path = require('node:path');
+const shortsControls = require('../../extension/features/shorts-controls/index.js');
+const { SETTINGS_SCHEMA } = require('../../extension/core/settings-schema.js');
+const defaultSettings = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', '..', 'extension', 'default-settings.json'), 'utf8')
+);
+
+function createLoopTestVideo({ duration = 15, playbackRate = 1, currentTime = 0, paused = false, loop = true } = {}) {
+    const listeners = new Map();
+    const tracks = [];
+    const video = {
+        duration,
+        playbackRate,
+        currentTime,
+        paused,
+        loop,
+        pauseCalls: 0,
+        textTracks: tracks,
+        addTextTrack(kind, label) {
+            const cues = [];
+            const track = {
+                kind,
+                label,
+                mode: 'showing',
+                cues,
+                addCue(c) { cues.push(c); },
+                removeCue(c) {
+                    const idx = cues.indexOf(c);
+                    if (idx !== -1) cues.splice(idx, 1);
+                }
+            };
+            tracks.push(track);
+            return track;
+        },
+        addEventListener(type, fn) {
+            if (!listeners.has(type)) listeners.set(type, new Set());
+            listeners.get(type).add(fn);
+        },
+        removeEventListener(type, fn) {
+            listeners.get(type)?.delete(fn);
+        },
+        dispatch(type) {
+            for (const fn of listeners.get(type) || []) fn({ type, target: video });
+        },
+        pause() {
+            video.paused = true;
+            video.pauseCalls += 1;
+            video.dispatch('pause');
+        },
+        listenerCount(type) {
+            return listeners.get(type)?.size || 0;
+        }
+    };
+    return video;
+}
+
+class FakeVTTCue {
+    constructor(startTime, endTime, text) {
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.text = text;
+        this.pauseOnExit = false;
+    }
+}
+
+test('stopShortsLooping and hideShortsShopStickers default to false in schema and defaults', () => {
+    for (const key of ['stopShortsLooping', 'hideShortsShopStickers']) {
+        assert.equal(defaultSettings[key], false, `${key} must default to false`);
+        const entry = SETTINGS_SCHEMA.find((item) => item.key === key);
+        assert.ok(entry, `${key} must exist in SETTINGS_SCHEMA`);
+        assert.equal(entry.defaultValue, false);
+        assert.equal(entry.category, 'shorts');
+    }
+});
+
+test('stopShortsLooping pauses a Short at its final frame and supports manual replay', () => {
+    const video = createLoopTestVideo({ duration: 15, playbackRate: 1, currentTime: 0, paused: false, loop: true });
+    const doc = {
+        querySelector: (selector) => (selector.includes('ytd-reel-video-renderer[is-active] video') ? video : null)
+    };
+    const controller = shortsControls.createShortsPlaybackController({
+        document: doc,
+        getPathname: () => '/shorts/abcdefghijk',
+        isAutoAdvanceEnabled: () => false,
+        VTTCue: FakeVTTCue
+    });
+
+    controller.sync();
+    assert.equal(video.textTracks.length, 1);
+    const track = video.textTracks[0];
+    assert.equal(track.label, shortsControls.TRACK_LABEL);
+    assert.equal(track.mode, 'hidden');
+    assert.equal(track.cues.length, 1);
+    assert.equal(track.cues[0].pauseOnExit, true);
+    assert.equal(track.cues[0].endTime, 14.9);
+
+    // Reaching the cue exit pauses at the final frame and latches pausedAtEnd.
+    video.currentTime = 14.9;
+    video.paused = true;
+    video.dispatch('pause');
+    assert.equal(controller.isPausedAtEnd(), true);
+
+    // Manual replay (unpausing at the final frame) resets to 0 cleanly.
+    video.paused = false;
+    video.dispatch('play');
+    assert.equal(video.currentTime, 0);
+    assert.equal(controller.isPausedAtEnd(), false);
+
+    // Seeking backward clears pausedAtEnd cleanly.
+    video.currentTime = 14.9;
+    video.paused = true;
+    video.dispatch('pause');
+    assert.equal(controller.isPausedAtEnd(), true);
+    video.currentTime = 4;
+    video.dispatch('seeking');
+    assert.equal(controller.isPausedAtEnd(), false);
+
+    controller.disconnect();
+    assert.equal(track.cues.length, 0);
+    assert.equal(track.mode, 'disabled');
+    assert.equal(video.listenerCount('play'), 0);
+});
+
+test('stopShortsLooping falls back to timeupdate pausing when VTTCue is unavailable', () => {
+    const video = createLoopTestVideo({ duration: 10, playbackRate: 1, currentTime: 9.95, paused: false });
+    const doc = { querySelector: () => video };
+    const controller = shortsControls.createShortsPlaybackController({
+        document: doc,
+        getPathname: () => '/shorts/abcdefghijk',
+        isAutoAdvanceEnabled: () => false,
+        VTTCue: null
+    });
+
+    controller.sync();
+    video.dispatch('timeupdate');
+    assert.equal(video.pauseCalls, 1);
+    assert.equal(video.paused, true);
+    assert.equal(controller.isPausedAtEnd(), true);
+    controller.disconnect();
+});
+
+test('stopShortsLooping yields when shortsAutoAdvance is enabled so auto-advance is never broken', () => {
+    const video = createLoopTestVideo({ duration: 12, currentTime: 11.95, paused: false });
+    const doc = { querySelector: () => video };
+    let autoAdvance = false;
+    const controller = shortsControls.createShortsPlaybackController({
+        document: doc,
+        getPathname: () => '/shorts/abcdefghijk',
+        isAutoAdvanceEnabled: () => autoAdvance,
+        VTTCue: FakeVTTCue
+    });
+
+    controller.sync();
+    assert.equal(video.textTracks[0].cues.length, 1);
+
+    autoAdvance = true;
+    controller.sync();
+    assert.equal(video.textTracks[0].cues.length, 0);
+    assert.equal(video.textTracks[0].mode, 'disabled');
+    assert.equal(video.listenerCount('timeupdate'), 0);
+    controller.disconnect();
+});
+
+test('hideShortsShopStickers injects Shorts-scoped commerce sticker selectors and cleans up on destroy', () => {
+    let injectedCss = '';
+    let removed = false;
+    const feature = shortsControls.createHideShortsShopStickersFeature({
+        injectStyle: (css) => {
+            injectedCss = css;
+            return { remove() { removed = true; } };
+        }
+    });
+
+    assert.equal(feature.id, 'hideShortsShopStickers');
+    feature.init();
+    assert.match(injectedCss, /ytd-shorts yt-overlay-product-sticker/);
+    assert.match(injectedCss, /ytd-shorts yt-shopping-description-shelf-view-model/);
+    assert.match(injectedCss, /yt-shorts-disclosures-view-model/);
+    assert.match(injectedCss, /display: none !important/);
+    assert.ok(shortsControls.SHORTS_SHOP_STICKER_SELECTORS.every(
+        (s) => s.includes('ytd-shorts') || s.includes('ytd-reel-video-renderer') || s.includes('ytReel')
+    ), 'every selector must be scoped to Shorts so Watch page merch shelves are never hidden');
+
+    feature.destroy();
+    assert.equal(removed, true);
+});
+
+test('stopShortsLooping feature re-syncs immediately when shortsAutoAdvance toggles live via ytkit-settings-changed', () => {
+    const video = createLoopTestVideo({ duration: 12, currentTime: 0, paused: false });
+    const docListeners = new Map();
+    const doc = {
+        querySelector: () => video,
+        addEventListener(type, fn) {
+            if (!docListeners.has(type)) docListeners.set(type, new Set());
+            docListeners.get(type).add(fn);
+        },
+        removeEventListener(type, fn) {
+            docListeners.get(type)?.delete(fn);
+        },
+        dispatch(type) {
+            for (const fn of docListeners.get(type) || []) fn({ type });
+        }
+    };
+    const appState = { settings: { shortsAutoAdvance: false } };
+    const feature = shortsControls.createStopShortsLoopingFeature({
+        document: doc,
+        getPathname: () => '/shorts/abcdefghijk',
+        VTTCue: FakeVTTCue,
+        appState
+    });
+
+    feature.init();
+    assert.equal(video.textTracks[0].cues.length, 1);
+
+    appState.settings.shortsAutoAdvance = true;
+    doc.dispatch('ytkit-settings-changed');
+    assert.equal(video.textTracks[0].cues.length, 0);
+    assert.equal(video.listenerCount('timeupdate'), 0);
+
+    appState.settings.shortsAutoAdvance = false;
+    doc.dispatch('ytkit-settings-changed');
+    assert.equal(video.textTracks[0].cues.length, 1);
+    assert.equal(video.listenerCount('timeupdate'), 1);
+
+    feature.destroy();
+    assert.equal(docListeners.get('ytkit-settings-changed')?.size || 0, 0);
+});
+
+test('stopShortsLooping clears stale cues on reused tracks, handles recycled videos, and replays cleanly above 2x', () => {
+    const video = createLoopTestVideo({ duration: 10, playbackRate: 3, currentTime: 0, paused: false });
+    const staleTrack = video.addTextTrack('metadata', shortsControls.TRACK_LABEL);
+    staleTrack.addCue(new FakeVTTCue(0, 2, 'stale'));
+    const doc = { querySelector: () => video };
+    const controller = shortsControls.createShortsPlaybackController({
+        document: doc,
+        getPathname: () => '/shorts/abcdefghijk',
+        VTTCue: FakeVTTCue
+    });
+
+    controller.sync();
+    assert.equal(staleTrack.cues.length, 1, 'stale cue must be cleared on track reuse');
+    assert.equal(staleTrack.cues[0].endTime, 9.7);
+
+    // Pause in the [endTime - 0.05, endTime) window at 3x and press Play -> must replay from 0.
+    video.currentTime = 9.67;
+    video.paused = true;
+    video.dispatch('pause');
+    assert.equal(controller.isPausedAtEnd(), true);
+    video.paused = false;
+    video.dispatch('play');
+    assert.equal(video.currentTime, 0, 'manual replay at 3x must reset currentTime to 0');
+
+    // Recycling the same <video> element clears pausedAtEnd and re-enables disabled track.
+    video.currentTime = 9.7;
+    video.paused = true;
+    video.dispatch('pause');
+    assert.equal(controller.isPausedAtEnd(), true);
+    staleTrack.mode = 'disabled';
+    staleTrack.cues.length = 0;
+    video.duration = 20;
+    video.currentTime = 0;
+    video.paused = false;
+    video.dispatch('loadedmetadata');
+    assert.equal(controller.isPausedAtEnd(), false);
+    assert.equal(staleTrack.mode, 'hidden');
+    assert.equal(staleTrack.cues.length, 1);
+    assert.equal(staleTrack.cues[0].endTime, 19.7);
+
+    controller.disconnect();
+});

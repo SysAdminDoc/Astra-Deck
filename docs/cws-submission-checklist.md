@@ -48,12 +48,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 101 | `true` on every entry |
-| `store-safe` | firefox | A | 101 | omitted |
-| `chromium-store` | chromium | B | 100 | `true` on every entry |
-| `chromium-store` | firefox | B | 100 | omitted |
-| `github-full` | chromium | A | 101 | `true` on every entry |
-| `github-full` | firefox | A | 101 | omitted |
+| `store-safe` | chromium | A | 102 | `true` on every entry |
+| `store-safe` | firefox | A | 102 | omitted |
+| `chromium-store` | chromium | B | 101 | `true` on every entry |
+| `chromium-store` | firefox | B | 101 | omitted |
+| `github-full` | chromium | A | 102 | `true` on every entry |
+| `github-full` | firefox | A | 102 | omitted |
 
 #### Resource set A
 
@@ -160,6 +160,7 @@ Entry 2 resource paths:
 - `features/look-presets/index.js`
 - `features/classic-watch-layout/index.js`
 - `features/hide-auto-chapters/index.js`
+- `features/shorts-controls/index.js`
 - `features/channel-length-sort/index.js`
 - `features/anti-translate/index.js`
 - `features/video-hider/index.js`
@@ -285,6 +286,7 @@ Entry 2 resource paths:
 - `features/look-presets/index.js`
 - `features/classic-watch-layout/index.js`
 - `features/hide-auto-chapters/index.js`
+- `features/shorts-controls/index.js`
 - `features/channel-length-sort/index.js`
 - `features/anti-translate/index.js`
 - `features/video-hider/index.js`

@@ -1,9 +1,15 @@
 {
+  "abLoopTitle": {
+    "message": "Bucle A-B: un clic fija A, otro fija B y otro más lo borra"
+  },
   "advancedFiltersHint": {
     "message": "Usa risk:, category:, scope: o profile:. Los espacios combinan filtros; las comas buscan alternativas."
   },
   "advancedFiltersTitle": {
     "message": "Filtros avanzados"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "Video de YouTube con restricción de edad"
   },
   "aiCredentialDeleteFailed": {
     "message": "No se pudo eliminar la credencial."
@@ -200,6 +206,15 @@
   "audioOnlyUnavailable": {
     "message": "Solo audio no disponible"
   },
+  "autoDubbedAnnounceTpl": {
+    "message": "La pista de audio es {track}. Puede que la original esté disponible en la configuración del reproductor."
+  },
+  "autoDubbedToastTpl": {
+    "message": "Audio: YouTube eligió {track}. Si lo prefieres, cambia a Original en la configuración del reproductor."
+  },
+  "autoDubbedTrackFallback": {
+    "message": "una pista doblada con IA"
+  },
   "bisectAbort": {
     "message": "Detener y restaurar"
   },
@@ -239,6 +254,33 @@
   "bisectNothingEnabled": {
     "message": "No hay funciones activadas, así que no hay nada que buscar."
   },
+  "bisectReportCulpritTpl": {
+    "message": "Búsqueda de funciones de Astra Deck: {feature}"
+  },
+  "bisectReportNoCulprit": {
+    "message": "Búsqueda de funciones de Astra Deck: ninguna función es la responsable"
+  },
+  "bisectReportPageTpl": {
+    "message": "Página: {page}"
+  },
+  "bisectReportSearchedTplOne": {
+    "message": "Se revisó {count} función activada en {steps}"
+  },
+  "bisectReportSearchedTplOther": {
+    "message": "Se revisaron {count} funciones activadas en {steps}"
+  },
+  "bisectReportStepsTplOne": {
+    "message": "{count} paso"
+  },
+  "bisectReportStepsTplOther": {
+    "message": "{count} pasos"
+  },
+  "bisectReportUnknown": {
+    "message": "desconocido"
+  },
+  "bisectReportUnknownBrowser": {
+    "message": "navegador desconocido"
+  },
   "bisectRestoreFailed": {
     "message": "No se pudieron restaurar tus ajustes. Abre Ajustes y revísalos."
   },
@@ -259,6 +301,45 @@
   },
   "bisectYes": {
     "message": "Sigue pasando"
+  },
+  "blockTubeImportDuplicateTplOne": {
+    "message": "{count} ya estaba"
+  },
+  "blockTubeImportDuplicateTplOther": {
+    "message": "{count} ya estaban"
+  },
+  "blockTubeImportInvalidTplOne": {
+    "message": "{count} no válido"
+  },
+  "blockTubeImportInvalidTplOther": {
+    "message": "{count} no válidos"
+  },
+  "blockTubeImportNothingTpl": {
+    "message": "{summary}. No se cambió nada."
+  },
+  "blockTubeImportOverLimitTplOne": {
+    "message": "{count} supera el límite"
+  },
+  "blockTubeImportOverLimitTplOther": {
+    "message": "{count} superan el límite"
+  },
+  "blockTubeImportSummaryTpl": {
+    "message": "Copia de BlockTube: {summary}"
+  },
+  "blockTubeImportTooLarge": {
+    "message": "Esa copia de BlockTube supera los 8 MB, así que no se importó nada."
+  },
+  "blockTubeImportUnsupportedTplOne": {
+    "message": "{count} no compatible"
+  },
+  "blockTubeImportUnsupportedTplOther": {
+    "message": "{count} no compatibles"
+  },
+  "blockTubeImportValidTplOne": {
+    "message": "{count} filtro añadido"
+  },
+  "blockTubeImportValidTplOther": {
+    "message": "{count} filtros añadidos"
   },
   "blockedWatchAllowOnce": {
     "message": "Permitir una vez"
@@ -317,43 +398,6 @@
   },
   "bulkHiddenTpl": {
     "message": "{count} videos ocultados"
-  },
-  "feature_presetAstraLook_desc": {
-    "message": "Esquinas cuadradas, sin barra lateral izquierda, cuadrículas más densas, una página de reproducción rediseñada, Player Dock y Theater Split. Desactívalo para restaurar los valores anteriores."
-  },
-  "feature_presetAstraLook_name": {
-    "message": "Astra Look"
-  },
-  "feature_presetClassicLook_desc": {
-    "message": "El diseño propio de YouTube: esquinas redondeadas, barra lateral, avatares, vídeos relacionados y descripción, con la limpieza de Astra activa. Desactívalo para restaurar los valores anteriores."
-  },
-  "feature_presetClassicLook_name": {
-    "message": "YouTube clásico"
-  },
-  "presetAstraLookOff": {
-    "message": "Astra Look desactivado. Valores anteriores restaurados.",
-    "description": "Toast when the Astra Look preset is disabled"
-  },
-  "presetAstraLookOn": {
-    "message": "Astra Look aplicado. Desactívalo para restaurar.",
-    "description": "Toast when the Astra Look preset is enabled"
-  },
-  "presetClassicLookOff": {
-    "message": "Aspecto de YouTube clásico desactivado. Valores anteriores restaurados.",
-    "description": "Toast when the Classic YouTube preset is disabled"
-  },
-  "presetClassicLookOn": {
-    "message": "Aspecto de YouTube clásico aplicado. Desactívalo para restaurar.",
-    "description": "Toast when the Classic YouTube preset is enabled"
-  },
-  "settingsSectionShape": {
-    "message": "Esquinas"
-  },
-  "settingsSectionStartingLook": {
-    "message": "Aspecto inicial"
-  },
-  "videoHiderHideAllSweepingTpl": {
-    "message": "Se ocultaron {count} videos. El resto se ocultará a medida que cargue."
   },
   "bulkHide": {
     "message": "Ocultar"
@@ -502,6 +546,33 @@
   "channelAgeScheduledForTpl": {
     "message": "Programado para {date}"
   },
+  "channelLengthSort_option": {
+    "message": "Duración"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "Suscriptores del canal: {count}"
+  },
+  "chapterNavLastChapter": {
+    "message": "Último capítulo"
+  },
+  "chapterNavNextTitle": {
+    "message": "Capítulo siguiente"
+  },
+  "chapterNavPrevTitle": {
+    "message": "Capítulo anterior"
+  },
+  "chapterSkippedToastTpl": {
+    "message": "Saltado: «{title}»"
+  },
+  "chaptersCopiedMarkdownTplOne": {
+    "message": "{count} capítulo copiado como Markdown"
+  },
+  "chaptersCopiedMarkdownTplOther": {
+    "message": "{count} capítulos copiados como Markdown"
+  },
+  "chaptersNoneFound": {
+    "message": "No se encontraron capítulos"
+  },
   "clearFilterAria": {
     "message": "Limpiar filtro de interruptores rápidos"
   },
@@ -526,6 +597,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} desbloqueado"
   },
+  "commentCreatorBadge": {
+    "message": "OP"
+  },
   "commentDuplicateHide": {
     "message": "Ocultar comentarios similares"
   },
@@ -537,6 +611,39 @@
   },
   "commentHeatLikesTplOther": {
     "message": "{count} Me gusta"
+  },
+  "commentNavAria": {
+    "message": "Navegador de hilos de comentarios"
+  },
+  "commentNavFilterTitleTpl": {
+    "message": "Filtro de búsqueda: {query}"
+  },
+  "commentNavLabel": {
+    "message": "Navegador de hilos"
+  },
+  "commentNavNext": {
+    "message": "Siguiente"
+  },
+  "commentNavNextTitle": {
+    "message": "Ir al siguiente hilo de comentarios visible"
+  },
+  "commentNavNoMatches": {
+    "message": "No hay hilos que coincidan"
+  },
+  "commentNavPrevious": {
+    "message": "Anterior"
+  },
+  "commentNavPreviousTitle": {
+    "message": "Ir al hilo de comentarios visible anterior"
+  },
+  "commentNavThreadsReady": {
+    "message": "Hilos visibles listos"
+  },
+  "commentRepliesCollapse": {
+    "message": "Contraer respuestas"
+  },
+  "commentRepliesExpand": {
+    "message": "Expandir respuestas"
   },
   "commentRepliesLoadedTplOne": {
     "message": "{count} respuesta"
@@ -577,6 +684,9 @@
   "commentSearchEyebrow": {
     "message": "Buscar en comentarios"
   },
+  "commentSearchMatchPositionTpl": {
+    "message": "Coincidencia {current} de {total}"
+  },
   "commentSearchNavigatorHint": {
     "message": "Usa Siguiente o Anterior en el navegador de comentarios para saltar entre coincidencias."
   },
@@ -604,83 +714,14 @@
   "commentSearchSyncHint": {
     "message": "La barra de búsqueda se mantendrá al día a medida que lleguen más comentarios."
   },
+  "commentSearchThreadPositionTpl": {
+    "message": "Hilo {current} de {total}"
+  },
+  "commentSearchThreadsReadyTpl": {
+    "message": "{visible} de {total} hilos listos"
+  },
   "commentSearchWaiting": {
     "message": "Esperando a que se carguen los comentarios…"
-  },
-  "commentNavNoMatches": {
-    "message": "No hay hilos que coincidan"
-  },
-  "commentNavThreadsReady": {
-    "message": "Hilos visibles listos"
-  },
-  "commentNavFilterTitleTpl": {
-    "message": "Filtro de búsqueda: {query}"
-  },
-  "quickLinksInvalidUrlNote": {
-    "message": "Usa una ruta que empiece por / o una URL https:// completa."
-  },
-  "commentNavAria": {
-    "message": "Navegador de hilos de comentarios"
-  },
-  "commentNavLabel": {
-    "message": "Navegador de hilos"
-  },
-  "commentNavPrevious": {
-    "message": "Anterior"
-  },
-  "commentNavNext": {
-    "message": "Siguiente"
-  },
-  "commentNavPreviousTitle": {
-    "message": "Ir al hilo de comentarios visible anterior"
-  },
-  "commentNavNextTitle": {
-    "message": "Ir al siguiente hilo de comentarios visible"
-  },
-  "quickLinksRemove": {
-    "message": "Quitar"
-  },
-  "quickLinksEdit": {
-    "message": "Editar"
-  },
-  "quickLinksEditTitle": {
-    "message": "Editar enlaces"
-  },
-  "quickLinksEditAria": {
-    "message": "Editar enlaces del lanzador"
-  },
-  "quickLinksLabelPlaceholder": {
-    "message": "Nombre…"
-  },
-  "quickLinksLabelAria": {
-    "message": "Nombre del enlace del lanzador"
-  },
-  "quickLinksUrlPlaceholder": {
-    "message": "/ruta o URL…"
-  },
-  "quickLinksUrlAria": {
-    "message": "Destino del enlace del lanzador"
-  },
-  "quickLinksAdd": {
-    "message": "Añadir"
-  },
-  "quickLinksAddAria": {
-    "message": "Añadir enlace al lanzador"
-  },
-  "quickLinksSettings": {
-    "message": "Configuración"
-  },
-  "quickLinksSettingsTitle": {
-    "message": "Abrir configuración"
-  },
-  "quickLinksSettingsAriaTpl": {
-    "message": "Abrir configuración de {brand}"
-  },
-  "chaptersNoneFound": {
-    "message": "No se encontraron capítulos"
-  },
-  "chapterNavLastChapter": {
-    "message": "Último capítulo"
   },
   "commentSearchWaitingForQuery": {
     "message": "Esperando a que se carguen comentarios para «{query}»…"
@@ -757,6 +798,9 @@
   "commonUntitled": {
     "message": "Sin título"
   },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "Descargas locales"
+  },
   "contextNoteAnyTab": {
     "message": "Los interruptores rápidos se guardan ahora y se sincronizan cuando YouTube está abierto."
   },
@@ -783,6 +827,21 @@
   },
   "controlSingular": {
     "message": "control"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "Copiar capítulos como Markdown (YTKit)"
+  },
+  "copyVideoTitleCopied": {
+    "message": "Título del video copiado"
+  },
+  "copyVideoTitleCopying": {
+    "message": "Copiando título del video…"
+  },
+  "copyVideoTitleFailed": {
+    "message": "No se pudo copiar. Reintentar"
+  },
+  "copyVideoTitleIdle": {
+    "message": "Copiar título del video"
   },
   "dataFlowActive": {
     "message": "activo"
@@ -850,6 +909,48 @@
   "dataMgmtAria": {
     "message": "Gestión de datos"
   },
+  "deArrowCasualIgnored": {
+    "message": "Ignorado"
+  },
+  "deArrowChannelChipTitle": {
+    "message": "Haz clic para cambiar el modo de DeArrow en este canal (DeArrow / Original / Desactivado)"
+  },
+  "deArrowChannelChipTpl": {
+    "message": "DeArrow: {mode}"
+  },
+  "deArrowChannelOverrideToastTpl": {
+    "message": "DeArrow está ahora en «{mode}» para este canal."
+  },
+  "deArrowCoverEnd": {
+    "message": "Imagen del final"
+  },
+  "deArrowCoverMiddle": {
+    "message": "Imagen de la mitad"
+  },
+  "deArrowCoverOriginal": {
+    "message": "Conservar la original"
+  },
+  "deArrowCoverRandom": {
+    "message": "Fotograma aleatorio (DeArrow)"
+  },
+  "deArrowCoverStart": {
+    "message": "Imagen del principio"
+  },
+  "deArrowModeDearrow": {
+    "message": "DeArrow"
+  },
+  "deArrowModeOff": {
+    "message": "Desactivado"
+  },
+  "deArrowModeOriginal": {
+    "message": "Original"
+  },
+  "deArrowTitleReplacedTpl": {
+    "message": "Título reemplazado por DeArrow: {title}"
+  },
+  "diagnosticsMenuCopyFailed": {
+    "message": "No se pudo copiar el diagnóstico. Abre los ajustes y usa el botón de error al pie de la barra lateral."
+  },
   "dlCobaltButtonTitle": {
     "message": "Usar tu instancia propia de Cobalt cuando Astra Downloader esté desconectado"
   },
@@ -868,32 +969,11 @@
   "dlCobaltRunningSkip": {
     "message": "Astra Downloader está en ejecución; se omite el respaldo."
   },
-  "dlFailureTpl": {
-    "message": "Astra Downloader: {error} {advice}"
-  },
   "dlFailureClientApiTooOld": {
     "message": "Este Astra Deck es más antiguo de lo que acepta el Astra Downloader instalado."
   },
   "dlFailureClientApiTooOldAdvice": {
     "message": "Actualiza la extensión Astra Deck y vuelve a intentarlo."
-  },
-  "dlFailurePoTokenRequired": {
-    "message": "YouTube exige un PO token para este video."
-  },
-  "dlFailurePoTokenRequiredAdvice": {
-    "message": "Inicia el proveedor de PO token en 127.0.0.1:4416 y vuelve a intentarlo."
-  },
-  "dlFailurePoProviderStale": {
-    "message": "El proveedor de PO token devolvió un token caducado o inservible."
-  },
-  "dlFailurePoProviderStaleAdvice": {
-    "message": "Actualiza o reinicia bgutil-ytdlp-pot-provider y vuelve a intentarlo."
-  },
-  "dlFailureSabrLimited": {
-    "message": "Este video está limitado por SABR en este momento."
-  },
-  "dlFailureSabrLimitedAdvice": {
-    "message": "Actualiza yt-dlp cuando llegue la compatibilidad con SABR, o vuelve a intentarlo cuando YouTube vuelva a ofrecer los formatos estándar."
   },
   "dlFailureDenoRuntimeMissing": {
     "message": "Esta versión de yt-dlp necesita Deno."
@@ -907,59 +987,11 @@
   "dlFailureDenoRuntimeUnsupportedAdvice": {
     "message": "Actualiza Deno a la 2.3.0 o posterior, o haz clic en el indicador de salud de Deno para instalar el entorno de ejecución incluido."
   },
-  "dlFailureJsRuntimeMissing": {
-    "message": "Esta versión de yt-dlp necesita un entorno de ejecución de JavaScript."
-  },
-  "dlFailureJsRuntimeMissingAdvice": {
-    "message": "Instala Deno, o instala Node 22+ y selecciónalo en los ajustes de Astra Downloader."
-  },
-  "dlFailureJsRuntimeUnverified": {
-    "message": "No se pudo verificar el entorno de ejecución de JavaScript seleccionado."
-  },
-  "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "Repara o sustituye el entorno de ejecución en Astra Downloader y vuelve a intentarlo."
-  },
-  "dlFailureJsRuntimeUnsupported": {
-    "message": "El entorno de ejecución de JavaScript seleccionado necesita una actualización."
-  },
-  "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "Actualiza a Deno 2.3+ o Node 22+ y vuelve a intentarlo."
-  },
   "dlFailureEjsRuntimeNotReady": {
     "message": "El entorno de ejecución de JavaScript no superó las comprobaciones de yt-dlp."
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
     "message": "Repara o sustituye el entorno de ejecución seleccionado en Astra Downloader y vuelve a intentarlo."
-  },
-  "dlFailureSignInRequired": {
-    "message": "YouTube necesita acceso desde un navegador con la sesión iniciada para este video."
-  },
-  "dlFailureSignInRequiredAdvice": {
-    "message": "Inicia sesión en YouTube, permite el envío de cookies y vuelve a intentarlo."
-  },
-  "dlFailureFfmpegMissingOrStale": {
-    "message": "Falta ffmpeg, está desactualizado o falló al unir los archivos."
-  },
-  "dlFailureFfmpegMissingOrStaleAdvice": {
-    "message": "Actualiza ffmpeg desde Astra Downloader antes de volver a intentarlo."
-  },
-  "dlFailureNetworkUnreachable": {
-    "message": "Astra Downloader no pudo conectar con YouTube ni con un proveedor necesario."
-  },
-  "dlFailureNetworkUnreachableAdvice": {
-    "message": "Revisa tu red, la VPN, el cortafuegos y el proceso del proveedor, y vuelve a intentarlo."
-  },
-  "dlFailureNativeChannelRequired": {
-    "message": "Astra Downloader está en marcha pero no puede compartir su token privado con este navegador."
-  },
-  "dlFailureNativeChannelRequiredAdvice": {
-    "message": "Actualízalo con Descargar instalador en el panel de abajo y elige Comprobar de nuevo."
-  },
-  "dlFailureUserscriptPairingRequired": {
-    "message": "Astra Downloader está en marcha pero aún no está emparejado con el userscript."
-  },
-  "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "En Astra Downloader, abre Extensión del navegador y elige Pair userscript, y luego elige Comprobar de nuevo aquí abajo."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader está en marcha pero aún no se ha emparejado con esta copia de Astra Deck."
@@ -969,6 +1001,75 @@
   },
   "dlFailureFallbackAdvice": {
     "message": "Abre el diagnóstico de Astra Downloader y vuelve a intentarlo."
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "Falta ffmpeg, está desactualizado o falló al unir los archivos."
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "Actualiza ffmpeg desde Astra Downloader antes de volver a intentarlo."
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "Esta versión de yt-dlp necesita un entorno de ejecución de JavaScript."
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "Instala Deno, o instala Node 22+ y selecciónalo en los ajustes de Astra Downloader."
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "El entorno de ejecución de JavaScript seleccionado necesita una actualización."
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "Actualiza a Deno 2.3+ o Node 22+ y vuelve a intentarlo."
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "No se pudo verificar el entorno de ejecución de JavaScript seleccionado."
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "Repara o sustituye el entorno de ejecución en Astra Downloader y vuelve a intentarlo."
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader está en marcha pero no puede compartir su token privado con este navegador."
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "Actualízalo con Descargar instalador en el panel de abajo y elige Comprobar de nuevo."
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader no pudo conectar con YouTube ni con un proveedor necesario."
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "Revisa tu red, la VPN, el cortafuegos y el proceso del proveedor, y vuelve a intentarlo."
+  },
+  "dlFailurePoProviderStale": {
+    "message": "El proveedor de PO token devolvió un token caducado o inservible."
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "Actualiza o reinicia bgutil-ytdlp-pot-provider y vuelve a intentarlo."
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "YouTube exige un PO token para este video."
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "Inicia el proveedor de PO token en 127.0.0.1:4416 y vuelve a intentarlo."
+  },
+  "dlFailureSabrLimited": {
+    "message": "Este video está limitado por SABR en este momento."
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "Actualiza yt-dlp cuando llegue la compatibilidad con SABR, o vuelve a intentarlo cuando YouTube vuelva a ofrecer los formatos estándar."
+  },
+  "dlFailureSignInRequired": {
+    "message": "YouTube necesita acceso desde un navegador con la sesión iniciada para este video."
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "Inicia sesión en YouTube, permite el envío de cookies y vuelve a intentarlo."
+  },
+  "dlFailureTpl": {
+    "message": "Astra Downloader: {error} {advice}"
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader está en marcha pero aún no está emparejado con el userscript."
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "En Astra Downloader, abre Extensión del navegador y elige Pair userscript, y luego elige Comprobar de nuevo aquí abajo."
   },
   "dlFormatAudio320": {
     "message": "320 kbps, universal"
@@ -1047,6 +1148,24 @@
   },
   "dlHealthRegionAria": {
     "message": "Estado del descargador"
+  },
+  "dlHealthRuntimeBundledTpl": {
+    "message": "{status} (incluido)"
+  },
+  "dlHealthRuntimeMissing": {
+    "message": "no instalado"
+  },
+  "dlHealthRuntimeReady": {
+    "message": "listo"
+  },
+  "dlHealthRuntimeRepairTitleTpl": {
+    "message": "Reparar el entorno de {runtime} configurado"
+  },
+  "dlHealthRuntimeRepairTpl": {
+    "message": "{version} · reparar"
+  },
+  "dlHealthRuntimeUnverified": {
+    "message": "sin verificar"
   },
   "dlHealthSabrLimitedTitle": {
     "message": "Algunos videos de YouTube usan formatos solo SABR que yt-dlp todavía no puede descargar de forma nativa. Consulta el issue #12482 de yt-dlp."
@@ -1273,9 +1392,39 @@
   "dlInstallUserscriptPairDesc": {
     "message": "Astra Downloader está en marcha y necesita emparejarse una vez con el userscript. En Astra Downloader, abre Extensión del navegador y elige Pair userscript, y luego elige Comprobar de nuevo aquí antes de dos minutos. El emparejamiento necesita Astra Downloader 2.16.0 o posterior, que instala el botón Descargar instalador de abajo."
   },
+  "dlInstallerReadyCopiedTpl": {
+    "message": "Archivo de instalación listo. {hint} También se copió el comando alternativo."
+  },
+  "dlInstallerReadyTpl": {
+    "message": "Archivo de instalación listo. {hint}"
+  },
+  "dlInstallerRunHint": {
+    "message": "Abre Descargas y haz doble clic en el archivo de instalación para instalar."
+  },
   "dlLocalOptionsTitle": {
     "message": "Mostrar opciones de descarga local",
     "description": "Tooltip and label for the injected watch-page download button"
+  },
+  "dlOpenFolder": {
+    "message": "Abrir carpeta"
+  },
+  "dlOpenFolderAria": {
+    "message": "Mostrar el archivo descargado en el Explorador de archivos"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "No se pudo abrir la carpeta, así que se copió la ruta."
+  },
+  "dlOpenFolderFailed": {
+    "message": "No se pudo abrir la carpeta."
+  },
+  "dlOpenFolderGone": {
+    "message": "Esa carpeta ya no existe."
+  },
+  "dlOpenFolderMoved": {
+    "message": "El archivo se movió o cambió de nombre, así que se abrió su carpeta."
+  },
+  "dlOpenFolderOpened": {
+    "message": "Abierto en el Explorador de archivos"
   },
   "dlPopupAria": {
     "message": "Opciones de descarga"
@@ -1457,6 +1606,9 @@
   "dlProgressBadgeVideo": {
     "message": "Descarga de video"
   },
+  "dlProgressCancelledCopy": {
+    "message": "Esta descarga se canceló en Astra Downloader."
+  },
   "dlProgressCompleteCopy": {
     "message": "Astra Downloader finalizó correctamente."
   },
@@ -1465,6 +1617,12 @@
   },
   "dlProgressConnectVideo": {
     "message": "Conectando con Astra Downloader."
+  },
+  "dlProgressCopyPath": {
+    "message": "Copiar ruta"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "Copiar dónde se guardó la descarga"
   },
   "dlProgressDismissAria": {
     "message": "Descartar progreso de descarga"
@@ -1496,6 +1654,9 @@
   "dlProgressLostTrackTitle": {
     "message": "Se perdió el seguimiento de esta descarga"
   },
+  "dlProgressPathCopied": {
+    "message": "Ubicación copiada"
+  },
   "dlProgressPreparing": {
     "message": "Preparando descarga…"
   },
@@ -1508,8 +1669,14 @@
   "dlProgressReconnectingCopy": {
     "message": "Interrupción momentánea con Astra Downloader — reintentando automáticamente."
   },
+  "dlProgressSavedTo": {
+    "message": "Guardado en"
+  },
   "dlProgressSkippedDefault": {
     "message": "No se descargó nada."
+  },
+  "dlProgressStateCancelled": {
+    "message": "Cancelado"
   },
   "dlProgressStateComplete": {
     "message": "Completo"
@@ -1517,8 +1684,14 @@
   "dlProgressStateDownloading": {
     "message": "Descargando"
   },
+  "dlProgressStateEmbedding": {
+    "message": "Incrustando metadatos"
+  },
   "dlProgressStateError": {
     "message": "Error"
+  },
+  "dlProgressStateExtracting": {
+    "message": "Extrayendo audio"
   },
   "dlProgressStateFailed": {
     "message": "Fallido"
@@ -1528,6 +1701,9 @@
   },
   "dlProgressStateLost": {
     "message": "Conexión perdida"
+  },
+  "dlProgressStateMerging": {
+    "message": "Uniendo"
   },
   "dlProgressStateNeedsAttention": {
     "message": "Requiere atención"
@@ -1544,29 +1720,14 @@
   "dlProgressStateSkipped": {
     "message": "Omitido"
   },
-  "dlProgressStateUnknown": {
-    "message": "Estado desconocido"
-  },
-  "dlProgressStateMerging": {
-    "message": "Uniendo"
-  },
-  "dlProgressStateExtracting": {
-    "message": "Extrayendo audio"
-  },
-  "dlProgressStateEmbedding": {
-    "message": "Incrustando metadatos"
+  "dlProgressStateTranscribing": {
+    "message": "Generando subtítulos"
   },
   "dlProgressStateTrimming": {
     "message": "Recortando"
   },
-  "dlProgressStateTranscribing": {
-    "message": "Generando subtítulos"
-  },
-  "dlProgressStateCancelled": {
-    "message": "Cancelado"
-  },
-  "dlProgressCancelledCopy": {
-    "message": "Esta descarga se canceló en Astra Downloader."
+  "dlProgressStateUnknown": {
+    "message": "Estado desconocido"
   },
   "dlProgressWaiting": {
     "message": "Esperando"
@@ -1601,14 +1762,44 @@
   "dlStreamWarning": {
     "message": "Las URLs duran poco y puede que no funcionen en tu navegador. Usa Astra Downloader o pásalas a yt-dlp/VLC."
   },
+  "dlWatchActionLabel": {
+    "message": "Descargar"
+  },
   "dualSubtitleLanguageAuto": {
     "message": "Idioma alternativo automático"
   },
   "dualSubtitleTrackAria": {
     "message": "Subtítulos secundarios"
   },
+  "dwBreakBadgeTpl": {
+    "message": "Sesión de {minutes} min"
+  },
+  "dwBreakHint": {
+    "message": "La reproducción está en pausa hasta que decidas reanudarla."
+  },
+  "dwBreakMessageTplOne": {
+    "message": "Llevas {minutes} minuto viendo vídeos. Descansa la vista, estírate o aparta la mirada de la pantalla un momento antes de continuar."
+  },
+  "dwBreakMessageTplOther": {
+    "message": "Llevas {minutes} minutos viendo vídeos. Descansa la vista, estírate o aparta la mirada de la pantalla un momento antes de continuar."
+  },
   "dwBreakTitle": {
     "message": "Tómate un descanso"
+  },
+  "dwDailyLimitBadgeTpl": {
+    "message": "{minutes} min hoy"
+  },
+  "dwDailyLimitDismissButton": {
+    "message": "Descartar hasta mañana"
+  },
+  "dwDailyLimitHint": {
+    "message": "Si descartas este aviso, no volverá a aparecer hasta que empiece tu próximo día local."
+  },
+  "dwDailyLimitMessageTplOne": {
+    "message": "Hoy has visto {minutes} minuto. Descansa el resto del día o vuelve mañana con el contador a cero."
+  },
+  "dwDailyLimitMessageTplOther": {
+    "message": "Hoy has visto {minutes} minutos. Descansa el resto del día o vuelve mañana con el contador a cero."
   },
   "dwDailyLimitTitle": {
     "message": "Límite diario alcanzado"
@@ -1669,6 +1860,9 @@
   "extName": {
     "message": "Astra Deck",
     "description": "The extension name displayed in the browser UI."
+  },
+  "externalHealthAgeNever": {
+    "message": "nunca"
   },
   "externalHealthAria": {
     "message": "Estado de las API externas"
@@ -1822,15 +2016,6 @@
   },
   "featureHealthStatusStarting": {
     "message": "Iniciando"
-  },
-  "privateMemoryNotice": {
-    "message": "Ventana privada: el progreso, el historial, los cambios en Watch Feed y los marcadores que hagas aquí solo se guardan hasta que la cierres. Copiar, Exportar y Descargar siguen funcionando."
-  },
-  "privateMemoryUnknownNotice": {
-    "message": "Astra no puede saber si esta es una ventana privada, así que el progreso, el historial, los cambios en Watch Feed y los marcadores solo se guardan hasta que cierres esta pestaña."
-  },
-  "privateImportHeldNotice": {
-    "message": "Esta es una ventana privada, así que el historial, Watch Feed y los marcadores importados solo duran hasta que la cierres."
   },
   "featureHealthTitle": {
     "message": "Estado de las funciones"
@@ -2192,6 +2377,12 @@
   "feature_channelAgeDisplay_name": {
     "message": "Mostrar antigüedad del video"
   },
+  "feature_channelLengthSort_desc": {
+    "message": "Añade Duración al menú de orden de la pestaña Vídeos de un canal. Al elegirla se cargan todos los vídeos y los más largos van primero."
+  },
+  "feature_channelLengthSort_name": {
+    "message": "Ordenar los vídeos del canal por duración"
+  },
   "feature_channelSubCount_desc": {
     "message": "Muestra el conteo de suscriptores del canal de forma más prominente debajo de los videos"
   },
@@ -2504,11 +2695,65 @@
   "feature_daCacheTTL_name": {
     "message": "Duración del Cache"
   },
+  "feature_daCasualClever_desc": {
+    "message": "Votos en la categoría «Ingenioso» que mantienen el título original en el modo casual. 0 ignora la categoría."
+  },
+  "feature_daCasualClever_name": {
+    "message": "Votos casuales: Ingenioso"
+  },
+  "feature_daCasualCreative_desc": {
+    "message": "Votos en la categoría «Creativo» que mantienen el título original en el modo casual. 0 ignora la categoría."
+  },
+  "feature_daCasualCreative_name": {
+    "message": "Votos casuales: Creativo"
+  },
+  "feature_daCasualDescriptive_desc": {
+    "message": "Votos en la categoría «Descriptivo» que mantienen el título original en el modo casual. 0 ignora la categoría."
+  },
+  "feature_daCasualDescriptive_name": {
+    "message": "Votos casuales: Descriptivo"
+  },
+  "feature_daCasualFormat_desc": {
+    "message": "En el modo casual, formatea igualmente un título original que los votantes aceptaron."
+  },
+  "feature_daCasualFormat_name": {
+    "message": "Formatear originales aceptados"
+  },
+  "feature_daCasualFunny_desc": {
+    "message": "Votos en la categoría «Divertido» que mantienen el título original en el modo casual. 0 ignora la categoría."
+  },
+  "feature_daCasualFunny_name": {
+    "message": "Votos casuales: Divertido"
+  },
+  "feature_daCasualOriginalThumb_desc": {
+    "message": "En el modo casual, conserva también la miniatura del creador cuando los votantes aceptaron el título original."
+  },
+  "feature_daCasualOriginalThumb_name": {
+    "message": "Conservar también la miniatura"
+  },
+  "feature_daCasualOther_desc": {
+    "message": "Votos en la categoría «Otro» que mantienen el título original en el modo casual. 0 ignora la categoría."
+  },
+  "feature_daCasualOther_name": {
+    "message": "Votos casuales: Otro"
+  },
+  "feature_daCleanEmojis_desc": {
+    "message": "Elimina los emojis y las letras decorativas de los títulos que formatea DeArrow."
+  },
+  "feature_daCleanEmojis_name": {
+    "message": "Quitar emojis"
+  },
   "feature_daFallbackFormat_desc": {
     "message": "Formatear el título original cuando no existe una propuesta colaborativa"
   },
   "feature_daFallbackFormat_name": {
     "message": "Formatear títulos originales"
+  },
+  "feature_daHideWhileFetching_desc": {
+    "message": "Oculta el título y la miniatura de una tarjeta hasta que DeArrow responde, para que el clickbait nunca aparezca. Vuelven a los 7 segundos si no responde."
+  },
+  "feature_daHideWhileFetching_name": {
+    "message": "Ocultar mientras carga"
   },
   "feature_daReplaceThumbs_desc": {
     "message": "Reemplazar Thumbnails clickbait con capturas del video"
@@ -2575,6 +2820,12 @@
   },
   "feature_daThumbFallback_name": {
     "message": "Portadas sin envío"
+  },
+  "feature_daThumbSaturation_desc": {
+    "message": "Quita color a las miniaturas de las tarjetas que procesa DeArrow. 0 % es blanco y negro."
+  },
+  "feature_daThumbSaturation_name": {
+    "message": "Saturación de miniaturas"
   },
   "feature_daTitleFormat_desc": {
     "message": "Cómo formatear los títulos de reemplazo"
@@ -2779,6 +3030,14 @@
   },
   "feature_feedTriageProfile_name": {
     "message": "Perfil de triaje del feed"
+  },
+  "feature_filmotTitleRestore_desc": {
+    "message": "Recupera los títulos de los videos eliminados y privados de una lista después de activar Mostrar videos no disponibles en el menú de la lista. Envía los ID de esos videos a Filmot con tu propia clave de API, que se configura en la ventana de la barra de herramientas. Sin clave, cada fila enlaza a la página de ese video en Filmot.",
+    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
+  },
+  "feature_filmotTitleRestore_name": {
+    "message": "Restaurar títulos de videos eliminados",
+    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
   },
   "feature_fineSpeedControl_desc": {
     "message": "Extender el rango de velocidad a 0.1x-16x con incrementos de 0.05x. Desplaza sobre el Badge de velocidad para ajustar."
@@ -3062,6 +3321,12 @@
   "feature_hideAskAi_name": {
     "message": "Ocultar Preguntar a la AI"
   },
+  "feature_hideAutoChapters_desc": {
+    "message": "Quita los capítulos que YouTube genera por su cuenta de la barra de progreso y del panel de capítulos. Los capítulos que el creador escribió en la descripción se mantienen."
+  },
+  "feature_hideAutoChapters_name": {
+    "message": "Ocultar capítulos de IA"
+  },
   "feature_hideAutoplayToggle_desc": {
     "message": "Elimina el interruptor de reproducción automática de los controles del reproductor"
   },
@@ -3176,12 +3441,6 @@
   "feature_hideLatestPosts_name": {
     "message": "Ocultar publicaciones recientes"
   },
-  "feature_hideThumbnailBadges_desc": {
-    "message": "Oculta las insignias \"Nuevo\", \"4K\" y \"CC\" de las tarjetas de video. La duración y la barra de visto se mantienen."
-  },
-  "feature_hideThumbnailBadges_name": {
-    "message": "Ocultar insignias de miniaturas"
-  },
   "feature_hideLiveChatEngagement_desc": {
     "message": "Eliminar avisos de interacción en el chat en vivo"
   },
@@ -3278,6 +3537,12 @@
   "feature_hideSearchSidebar_name": {
     "message": "Ocultar barra lateral de búsqueda"
   },
+  "feature_hideShortsShopStickers_desc": {
+    "message": "Oculta los stickers de Shop, avisos comerciales y tarjetas de productos superpuestas en YouTube Shorts."
+  },
+  "feature_hideShortsShopStickers_name": {
+    "message": "Ocultar etiquetas de compras en Shorts"
+  },
   "feature_hideSidebar_desc": {
     "message": "Eliminar completamente la barra lateral de navegación izquierda"
   },
@@ -3289,6 +3554,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "Ocultar opciones de diseño"
+  },
+  "feature_hideThumbnailBadges_desc": {
+    "message": "Oculta las insignias \"Nuevo\", \"4K\" y \"CC\" de las tarjetas de video. La duración y la barra de visto se mantienen."
+  },
+  "feature_hideThumbnailBadges_name": {
+    "message": "Ocultar insignias de miniaturas"
   },
   "feature_hideVideoEndContent_desc": {
     "message": "Eliminar tarjetas finales, pantalla final, anotaciones y cuadrícula de video cuando los videos terminan. Superconjunto de Ocultar tarjetas de pantalla final."
@@ -3319,6 +3590,18 @@
   },
   "feature_hideVideosLowSignalMinViews_name": {
     "message": "Umbral de vistas de poca señal"
+  },
+  "feature_hideVideosMadeWithAiFilter_desc": {
+    "message": "Oculta los videos que YouTube etiqueta como hechos con IA. Astra aprende la etiqueta al abrir un video y luego oculta sus tarjetas en todas partes. No envía nada."
+  },
+  "feature_hideVideosMadeWithAiFilter_name": {
+    "message": "Etiqueta \"Hecho con IA\""
+  },
+  "feature_hideVideosMadeWithAiLookups_desc": {
+    "message": "Funciona con la etiqueta \"Hecho con IA\". Pregunta a YouTube la etiqueta de cada tarjeta para que los videos etiquetados se oculten antes de abrirlos: una pequeña solicitud por tarjeta, cuatro a la vez, sin tus cookies."
+  },
+  "feature_hideVideosMadeWithAiLookups_name": {
+    "message": "Consultar etiquetas de IA"
   },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Oculta las tarjetas cuyo título, descripción o texto del canal contienen marcadores explícitos de narración sintética. Se ejecuta en local, sin red ni base de datos colectiva."
@@ -3728,6 +4011,18 @@
   "feature_premiumLiveChat_name": {
     "message": "Chat en vivo premium"
   },
+  "feature_presetAstraLook_desc": {
+    "message": "Esquinas cuadradas, sin barra lateral izquierda, cuadrículas más densas, una página de reproducción rediseñada, Player Dock y Theater Split. Desactívalo para restaurar los valores anteriores."
+  },
+  "feature_presetAstraLook_name": {
+    "message": "Astra Look"
+  },
+  "feature_presetClassicLook_desc": {
+    "message": "El diseño propio de YouTube: esquinas redondeadas, barra lateral, avatares, vídeos relacionados y descripción, con la limpieza de Astra activa. Desactívalo para restaurar los valores anteriores."
+  },
+  "feature_presetClassicLook_name": {
+    "message": "YouTube clásico"
+  },
   "feature_presetFocus_desc": {
     "message": "Visualización sin distracciones: oculta Shorts, videos relacionados, scroll infinito, notificaciones y autoplay. Activa modo Zen y seguimiento de bienestar digital."
   },
@@ -3877,6 +4172,12 @@
   },
   "feature_researchTranscriptSearchPanel_name": {
     "message": "Panel de búsqueda de transcripciones"
+  },
+  "feature_restoreClassicWatchLayout_desc": {
+    "message": "Deshace la página de reproducción con panel lateral que YouTube empezó a probar en octubre de 2026. Los comentarios y la descripción vuelven debajo del vídeo, las recomendaciones vuelven a la derecha y regresa el botón de modo cine."
+  },
+  "feature_restoreClassicWatchLayout_name": {
+    "message": "Diseño clásico de reproducción"
   },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "Mantiene los avatares de canales y comentarios y las secciones del feed de inicio. Desactívalo para una página más sobria sin ellos."
@@ -4190,6 +4491,12 @@
   "feature_stickyVideo_name": {
     "message": "Modo cine dividido"
   },
+  "feature_stopShortsLooping_desc": {
+    "message": "Pausa cada Short en su fotograma final en lugar de repetirlo, sin afectar la reproducción manual ni el avance automático de Shorts."
+  },
+  "feature_stopShortsLooping_name": {
+    "message": "Detener bucle de Shorts"
+  },
   "feature_storageQuotaLRU_desc": {
     "message": "Limitar mediante LRU las configuraciones que crecen (hiddenVideos, hiddenChannels, timestampBookmarks, da_branding_cache, sb_segments_cache) para evitar el agotamiento de cuota"
   },
@@ -4406,48 +4713,6 @@
   "feature_videoLoopButton_name": {
     "message": "Botón de bucle de video"
   },
-  "videoHiderImportedRuleChannelField": {
-    "message": "Regla de canal"
-  },
-  "videoHiderImportedRuleKeyword": {
-    "message": "Palabra clave"
-  },
-  "videoHiderImportedRuleRegex": {
-    "message": "Expresión regular"
-  },
-  "videoHiderImportedRuleRemove": {
-    "message": "Quitar"
-  },
-  "videoHiderImportedRuleRemoveAriaTpl": {
-    "message": "Quitar la regla {rule}"
-  },
-  "videoHiderImportedRuleTitleField": {
-    "message": "Regla de título"
-  },
-  "videoHiderImportedRulesClearTpl": {
-    "message": "Borrar reglas importadas ({count})"
-  },
-  "videoHiderImportedRulesClearedTpl": {
-    "message": "Reglas importadas borradas ({count})"
-  },
-  "videoHiderImportedRulesCopy": {
-    "message": "Reglas de una importación de BlockTube o ChannelSieve. Cada una revisa solo el título o solo el nombre del canal."
-  },
-  "videoHiderImportedRulesEmpty": {
-    "message": "Las reglas de título y canal de una importación de BlockTube o ChannelSieve aparecen aquí."
-  },
-  "videoHiderImportedRulesRestored": {
-    "message": "Reglas importadas restauradas"
-  },
-  "videoHiderImportedRulesSaveFailed": {
-    "message": "No se guardó el cambio. Inténtalo de nuevo."
-  },
-  "videoHiderImportedRulesTitle": {
-    "message": "Reglas importadas de título y canal"
-  },
-  "videoLoopButtonDockNote": {
-    "message": "Mientras el Panel Astra en el Player está activado, oculta este botón. Usa en su lugar el botón Repetir del panel."
-  },
   "feature_videoNotes_desc": {
     "message": "Guarda una nota local para el vídeo actual, exporta el archivo de notas y limita el almacenamiento a los 1000 vídeos editados más recientemente."
   },
@@ -4489,6 +4754,12 @@
   },
   "feature_videosPerRow_name": {
     "message": "Videos por fila"
+  },
+  "feature_viewsOnSeparateLine_desc": {
+    "message": "En Inicio y Suscripciones, vuelve a mostrar las visualizaciones y la antigüedad del video en su propia línea debajo del nombre del canal, para que un nombre de canal largo ya no las corte."
+  },
+  "feature_viewsOnSeparateLine_name": {
+    "message": "Visualizaciones en su propia línea"
   },
   "feature_vlcMpvHandoff_desc": {
     "message": "Solo perfil GitHub completo. Agrega botones junto al reproductor que lanzan URLs de protocolo ytvlc:// o ytmpv://. El manejador de protocolo debe estar registrado en tu SO — Astra Deck nunca ejecuta binarios directamente. Desactivado por defecto."
@@ -4537,6 +4808,12 @@
   },
   "feature_watchLaterWorkbench_name": {
     "message": "Mesa de trabajo de Ver más tarde"
+  },
+  "feature_watchLayoutFlagOverrides_desc": {
+    "message": "Astra ya desactiva las marcas que activan la página con panel lateral. Añade un nombre de marca por línea para desactivar más, o pon un signo menos delante de una de las de Astra para dejarla activada."
+  },
+  "feature_watchLayoutFlagOverrides_name": {
+    "message": "Marcas de diseño adicionales"
   },
   "feature_watchPageRestyle_desc": {
     "message": "Diseño premium de la página de visualización para título, descripción y metadatos sin ocultar controles nativos"
@@ -4627,6 +4904,18 @@
   },
   "feature_zenMode_name": {
     "message": "Modo Zen"
+  },
+  "filmotHostNeeded": {
+    "message": "Clave guardada, pero las búsquedas en Filmot no funcionarán hasta que permitas que Astra Deck acceda a Filmot.",
+    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "filmotLookupLink": {
+    "message": "Buscar este video en Filmot",
+    "description": "Link shown on an unavailable playlist row when no title could be restored."
+  },
+  "filmotRestoredTooltip": {
+    "message": "Título recuperado de Filmot. Haz clic para abrir su página de este video.",
+    "description": "Tooltip on a playlist row whose title came from Filmot."
   },
   "filterListExportFail": {
     "message": "Error al exportar la lista de filtros"
@@ -4787,6 +5076,9 @@
   "filterTogglesPlaceholder": {
     "message": "Filtrar — prueba risk:api o category:downloads"
   },
+  "fineSpeedBadgeTitle": {
+    "message": "Desplázate para ajustar la velocidad (0.1x-16x)"
+  },
   "floatingChatControlsAria": {
     "message": "Controles del chat flotante"
   },
@@ -4838,6 +5130,9 @@
   "healthTitle": {
     "message": "Diagnóstico"
   },
+  "heatmapJumpAfterAdToast": {
+    "message": "Saltará al momento más repetido cuando termine el anuncio"
+  },
   "heatmapJumpAria": {
     "message": "Saltar al momento más repetido"
   },
@@ -4846,6 +5141,9 @@
   },
   "hiddenCardNoteTpl": {
     "message": "Oculto por {feature}: {rule}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "Restaurar: {label}"
   },
   "hiddenRuleCollaboration": {
     "message": "subida de varios creadores"
@@ -4869,6 +5167,105 @@
   },
   "importFilterListBtn": {
     "message": "Importar reglas"
+  },
+  "importPreviewDroppedTplOne": {
+    "message": "{count} descartado"
+  },
+  "importPreviewDroppedTplOther": {
+    "message": "{count} descartados"
+  },
+  "importPreviewExcludedTplOne": {
+    "message": "{count} dominio de caché, ejecución, diagnóstico o credenciales excluido a propósito"
+  },
+  "importPreviewExcludedTplOther": {
+    "message": "{count} dominios de caché, ejecución, diagnóstico o credenciales excluidos a propósito"
+  },
+  "importPreviewMergeTplOne": {
+    "message": "{count} ajuste se combina"
+  },
+  "importPreviewMergeTplOther": {
+    "message": "{count} ajustes se combinan"
+  },
+  "importPreviewReplaceTplOne": {
+    "message": "{count} elemento se reemplaza"
+  },
+  "importPreviewReplaceTplOther": {
+    "message": "{count} elementos se reemplazan"
+  },
+  "importPreviewTpl": {
+    "message": "{replace}, {merge}, {dropped}; {excluded}"
+  },
+  "importSummaryAiSummariesTplOne": {
+    "message": "{count} resumen de IA"
+  },
+  "importSummaryAiSummariesTplOther": {
+    "message": "{count} resúmenes de IA"
+  },
+  "importSummaryAllowedChannelsTplOne": {
+    "message": "{count} canal permitido"
+  },
+  "importSummaryAllowedChannelsTplOther": {
+    "message": "{count} canales permitidos"
+  },
+  "importSummaryAllowedVideosTplOne": {
+    "message": "{count} vídeo permitido"
+  },
+  "importSummaryAllowedVideosTplOther": {
+    "message": "{count} vídeos permitidos"
+  },
+  "importSummaryBlockedChannelsTplOne": {
+    "message": "{count} canal bloqueado"
+  },
+  "importSummaryBlockedChannelsTplOther": {
+    "message": "{count} canales bloqueados"
+  },
+  "importSummaryBookmarksTplOne": {
+    "message": "{count} vídeo con marcadores"
+  },
+  "importSummaryBookmarksTplOther": {
+    "message": "{count} vídeos con marcadores"
+  },
+  "importSummaryDuplicatesTplOne": {
+    "message": "{count} duplicado"
+  },
+  "importSummaryDuplicatesTplOther": {
+    "message": "{count} duplicados"
+  },
+  "importSummaryExtrasTpl": {
+    "message": "{extras}."
+  },
+  "importSummaryFilterRulesTplOne": {
+    "message": "{count} regla de título o canal"
+  },
+  "importSummaryFilterRulesTplOther": {
+    "message": "{count} reglas de título o canal"
+  },
+  "importSummaryHiddenVideosTplOne": {
+    "message": "{count} vídeo oculto"
+  },
+  "importSummaryHiddenVideosTplOther": {
+    "message": "{count} vídeos ocultos"
+  },
+  "importSummaryNoChanges": {
+    "message": "sin cambios de valores"
+  },
+  "importSummarySettingsTplOne": {
+    "message": "{count} ajuste actualizado"
+  },
+  "importSummarySettingsTplOther": {
+    "message": "{count} ajustes actualizados"
+  },
+  "importSummarySkippedTpl": {
+    "message": "{count} omitidos"
+  },
+  "importSummaryTpl": {
+    "message": "Se importó {summary}."
+  },
+  "importSummaryWatchedVideosTplOne": {
+    "message": "{count} vídeo marcado como visto"
+  },
+  "importSummaryWatchedVideosTplOther": {
+    "message": "{count} vídeos marcados como vistos"
   },
   "languageAr": {
     "message": "العربية (árabe)"
@@ -4931,11 +5328,32 @@
     "message": "En vivo {latency}s · búfer {buffer}s",
     "description": "Live-stream latency and buffered-ahead player readout"
   },
+  "loadMoreButton": {
+    "message": "Cargar más"
+  },
   "loadingState": {
     "message": "Cargando"
   },
+  "localSummaryButton": {
+    "message": "Resumen local"
+  },
   "maintenanceMenu": {
     "message": "Mantenimiento"
+  },
+  "miniPlayerDismiss": {
+    "message": "Cerrar la barra de reproductor mini"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "Reproduciendo ahora"
+  },
+  "miniPlayerPause": {
+    "message": "Pausar video"
+  },
+  "miniPlayerPlay": {
+    "message": "Reproducir video"
+  },
+  "notInterestedNotInMenu": {
+    "message": "YouTube no ofrece «No me interesa» en esta tarjeta."
   },
   "openDashboard": {
     "message": "Panel"
@@ -5003,6 +5421,66 @@
   "pageControlDismissTpl": {
     "message": "Descartar {label}",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageModalAllSettings": {
+    "message": "Toda la configuración"
+  },
+  "pageModalCloseAria": {
+    "message": "Cerrar controles rápidos"
+  },
+  "pageModalEmptyCopy": {
+    "message": "Todas las funciones están en «Toda la configuración»."
+  },
+  "pageModalEmptyTitle": {
+    "message": "Aquí no hay controles rápidos"
+  },
+  "pageModalLabelDenseGrid": {
+    "message": "Cuadrícula compacta"
+  },
+  "pageModalLabelExpandWidth": {
+    "message": "Ampliar ancho"
+  },
+  "pageModalLabelFullWidth": {
+    "message": "Ancho completo"
+  },
+  "pageModalLabelMaxResolution": {
+    "message": "Resolución máxima"
+  },
+  "pageModalLabelScheduled": {
+    "message": "Directos programados"
+  },
+  "pageModalLabelSortByLength": {
+    "message": "Ordenar videos por duración"
+  },
+  "pageModalLabelVideosPerRow": {
+    "message": "Videos por fila"
+  },
+  "pageModalLabelVideosTab": {
+    "message": "Abrir en la pestaña Videos"
+  },
+  "pageModalLabelWatched": {
+    "message": "Videos vistos"
+  },
+  "pageModalPageChannel": {
+    "message": "Canal"
+  },
+  "pageModalPageWatch": {
+    "message": "Página de reproducción"
+  },
+  "pageModalSaveFailed": {
+    "message": "No se pudo guardar el cambio. Todo queda como estaba."
+  },
+  "pageModalSectionHide": {
+    "message": "Ocultar del feed"
+  },
+  "pageModalSectionLayout": {
+    "message": "Diseño"
+  },
+  "pageModalSectionTitles": {
+    "message": "Títulos y miniaturas"
+  },
+  "pageModalTitle": {
+    "message": "Controles rápidos"
   },
   "panelCloseAria": {
     "message": "Cerrar configuración"
@@ -5093,6 +5571,12 @@
   },
   "playbackStatsDataUsage": {
     "message": "Estimaciones del tamaño de descarga"
+  },
+  "playbackStatsToggleAria": {
+    "message": "Mostrar u ocultar la superposición de estadísticas de reproducción"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "Mostrar u ocultar estadísticas"
   },
   "playerCcAria": {
     "message": "Activar o desactivar subtítulos"
@@ -5187,6 +5671,9 @@
   "playlistNoUrlsToast": {
     "message": "Todavía no hay URLs de la lista listas para copiar."
   },
+  "playlistQuickRemoveAria": {
+    "message": "Quitar de la lista de reproducción"
+  },
   "playlistRestoreOrderTitle": {
     "message": "Restaurar el orden original de la lista"
   },
@@ -5195,6 +5682,18 @@
   },
   "playlistResumeLastTitle": {
     "message": "Abrir el último video recordado de esta lista"
+  },
+  "playlistSearchAria": {
+    "message": "Buscar en la lista de reproducción"
+  },
+  "playlistSearchFilteredCountTpl": {
+    "message": "{visible} de {total}"
+  },
+  "playlistSearchItemCountTplOne": {
+    "message": "{count} elemento"
+  },
+  "playlistSearchItemCountTplOther": {
+    "message": "{count} elementos"
   },
   "playlistShowDuplicates": {
     "message": "Mostrar duplicados"
@@ -5226,12 +5725,31 @@
   "playlistVideoCountTpl": {
     "message": "{count} videos"
   },
+  "popOutPlayerTitle": {
+    "message": "Player emergente (YTKit)"
+  },
   "popupTitle": {
     "message": "Astra Deck"
   },
   "preciseViewCountTpl": {
     "message": "{count} visualizaciones",
     "description": "Full view count rendered in place of YouTube's truncated one"
+  },
+  "presetAstraLookOff": {
+    "message": "Astra Look desactivado. Valores anteriores restaurados.",
+    "description": "Toast when the Astra Look preset is disabled"
+  },
+  "presetAstraLookOn": {
+    "message": "Astra Look aplicado. Desactívalo para restaurar.",
+    "description": "Toast when the Astra Look preset is enabled"
+  },
+  "presetClassicLookOff": {
+    "message": "Aspecto de YouTube clásico desactivado. Valores anteriores restaurados.",
+    "description": "Toast when the Classic YouTube preset is disabled"
+  },
+  "presetClassicLookOn": {
+    "message": "Aspecto de YouTube clásico aplicado. Desactívalo para restaurar.",
+    "description": "Toast when the Classic YouTube preset is enabled"
   },
   "presetFocusOff": {
     "message": "Preajuste Enfoque desactivado. Valores anteriores restaurados.",
@@ -5273,8 +5791,20 @@
     "message": "Preajuste Investigación aplicado. Desactívalo para restaurar.",
     "description": "Toast when the Researcher preset is enabled"
   },
+  "privateImportHeldNotice": {
+    "message": "Esta es una ventana privada, así que el historial, Watch Feed y los marcadores importados solo duran hasta que la cierres."
+  },
+  "privateMemoryNotice": {
+    "message": "Ventana privada: el progreso, el historial, los cambios en Watch Feed y los marcadores que hagas aquí solo se guardan hasta que la cierres. Copiar, Exportar y Descargar siguen funcionando."
+  },
+  "privateMemoryUnknownNotice": {
+    "message": "Astra no puede saber si esta es una ventana privada, así que el progreso, el historial, los cambios en Watch Feed y los marcadores solo se guardan hasta que cierres esta pestaña."
+  },
   "profileImportFailed": {
     "message": "Error al importar el perfil"
+  },
+  "protocolHandoffToastTpl": {
+    "message": "Enviado a {player}. Si no se abrió nada, registra primero el controlador en tu sistema operativo."
   },
   "qtGroup_Feed_Cleanup": {
     "message": "Limpieza de feed"
@@ -5411,11 +5941,11 @@
   "queueClear": {
     "message": "Limpiar"
   },
-  "queueClose": {
-    "message": "Cerrar"
-  },
   "queueCleared": {
     "message": "Watch Feed vaciado"
+  },
+  "queueClose": {
+    "message": "Cerrar"
   },
   "queueExport": {
     "message": "Exportar"
@@ -5434,6 +5964,72 @@
   },
   "quickGroupCountTpl": {
     "message": "{enabled}/{total}"
+  },
+  "quickLinksAdd": {
+    "message": "Añadir"
+  },
+  "quickLinksAddAria": {
+    "message": "Añadir enlace al lanzador"
+  },
+  "quickLinksAddedTpl": {
+    "message": "Se añadió «{name}»"
+  },
+  "quickLinksEdit": {
+    "message": "Editar"
+  },
+  "quickLinksEditAria": {
+    "message": "Editar enlaces del lanzador"
+  },
+  "quickLinksEditTitle": {
+    "message": "Editar enlaces"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "Añade algunos destinos para convertir este lanzador en un punto de partida más rápido."
+  },
+  "quickLinksEmptyTitle": {
+    "message": "Aún no hay enlaces rápidos"
+  },
+  "quickLinksInvalidUrlNote": {
+    "message": "Usa una ruta que empiece por / o una URL https:// completa."
+  },
+  "quickLinksLabelAria": {
+    "message": "Nombre del enlace del lanzador"
+  },
+  "quickLinksLabelPlaceholder": {
+    "message": "Nombre…"
+  },
+  "quickLinksLimitNoteTpl": {
+    "message": "Límite alcanzado ({count}/{max}). Quita una entrada de arriba para añadir otra."
+  },
+  "quickLinksLimitToastTpl": {
+    "message": "Se alcanzó el límite de Enlaces rápidos ({max}). Quita uno para añadir otro."
+  },
+  "quickLinksMenuAria": {
+    "message": "Menú de enlaces rápidos"
+  },
+  "quickLinksRemove": {
+    "message": "Quitar"
+  },
+  "quickLinksRemovedTpl": {
+    "message": "Se quitó «{name}»"
+  },
+  "quickLinksSettings": {
+    "message": "Configuración"
+  },
+  "quickLinksSettingsAriaTpl": {
+    "message": "Abrir configuración de {brand}"
+  },
+  "quickLinksSettingsTitle": {
+    "message": "Abrir configuración"
+  },
+  "quickLinksUrlAria": {
+    "message": "Destino del enlace del lanzador"
+  },
+  "quickLinksUrlPlaceholder": {
+    "message": "/ruta o URL…"
+  },
+  "quickLinksUsageNoteTpl": {
+    "message": "Usa una ruta del sitio como /feed/history o una URL https:// completa. ({count}/{max} usados)"
   },
   "quickToggleAriaTpl": {
     "message": "{name}. {description}. {state}.{permission}"
@@ -5531,11 +6127,26 @@
   "redditCommentsFailed": {
     "message": "No se pudieron cargar las conversaciones de Reddit"
   },
+  "redditDiscussionsTitle": {
+    "message": "Conversaciones de Reddit"
+  },
+  "redditLoadThreads": {
+    "message": "Cargar hilos"
+  },
+  "redditNoThreads": {
+    "message": "No se encontraron hilos de Reddit sobre este video."
+  },
+  "redditNoVideoId": {
+    "message": "No hay ID de video en esta página."
+  },
   "redditResultMetaTpl": {
     "message": "r/{subreddit} • puntos: {score} • comentarios: {comments}"
   },
   "redditResultUntitled": {
     "message": "(sin título)"
+  },
+  "redditSearching": {
+    "message": "Buscando en Reddit…"
   },
   "reenableMediadlAria": {
     "message": "Reactivar avisos de instalación de Astra Downloader"
@@ -5569,6 +6180,63 @@
   },
   "resultsVisibleTpl": {
     "message": "{count} coinciden"
+  },
+  "reversePlaylistButton": {
+    "message": "Invertir"
+  },
+  "reversePlaylistTitle": {
+    "message": "Reproducir primero los más antiguos"
+  },
+  "rssFeedLinkTitle": {
+    "message": "Feed RSS"
+  },
+  "sbProfileActionAllow": {
+    "message": "permitir"
+  },
+  "sbProfileActionSkip": {
+    "message": "saltar"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "Relleno"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "Momentos destacados"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "Recordatorios de interacción"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "Introducciones"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "Sin música"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "Cierres"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "Avances"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "Autopromoción"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "Patrocinios"
+  },
+  "sbProfileChipTitle": {
+    "message": "Haz clic para configurar las categorías de SponsorBlock de este canal"
+  },
+  "sbProfileReset": {
+    "message": "Restablecer los valores generales"
+  },
+  "sbProfileSourceChannel": {
+    "message": "canal"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "general"
+  },
+  "sbProfileTitle": {
+    "message": "Categorías de SponsorBlock"
   },
   "sbSegmentKeptAnnounceTpl": {
     "message": "Reproduciendo este segmento: {category}. No se omitirá hasta que salgas de este video.",
@@ -5661,10 +6329,6 @@
   "schemaOverviewDiffDefault": {
     "message": "Predeterminado"
   },
-  "schemaOverviewValueEmpty": {
-    "message": "Vacío",
-    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
-  },
   "schemaOverviewDiffEmpty": {
     "message": "Todos los ajustes usan sus valores predeterminados."
   },
@@ -5677,11 +6341,21 @@
   "schemaOverviewToolsAria": {
     "message": "Herramientas de cambios de ajustes"
   },
+  "schemaOverviewValueEmpty": {
+    "message": "Vacío",
+    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
+  },
   "schemaResetAriaTpl": {
     "message": "Restablecer {key} al valor predeterminado"
   },
   "schemaResetTitleTpl": {
     "message": "Restablecer {key} al valor predeterminado ({value})"
+  },
+  "schemaSurfaceBackup": {
+    "message": "archivo de copia"
+  },
+  "schemaSurfaceBackupTitle": {
+    "message": "Este ajuste aún no tiene editor. Exporta una copia de seguridad, cambia el valor en el archivo y vuelve a importarla."
   },
   "schemaSurfaceHere": {
     "message": "aquí"
@@ -5695,8 +6369,20 @@
   "schemaSurfacePanelTitle": {
     "message": "Este ajuste se edita en el panel de Astra Deck en YouTube. Lo abre."
   },
+  "screenshotCapture": {
+    "message": "Capturar pantalla"
+  },
   "screenshotCaptureFailed": {
     "message": "Error al capturar la imagen"
+  },
+  "screenshotFailedRetry": {
+    "message": "Error en la captura. Reintentar"
+  },
+  "screenshotSaved": {
+    "message": "Captura guardada"
+  },
+  "screenshotSaving": {
+    "message": "Guardando captura…"
   },
   "searchWatchClose": {
     "message": "Cerrar resultados de búsqueda"
@@ -5758,6 +6444,9 @@
   "selectorHealthAssetTpl": {
     "message": "Reglas: {status} · {version} · {source}"
   },
+  "selectorHealthCaptureNeeded": {
+    "message": "requiere captura"
+  },
   "selectorHealthCopyAria": {
     "message": "Copiar reporte de salud de selectores al portapapeles"
   },
@@ -5785,8 +6474,26 @@
   "selectorHealthEmpty": {
     "message": "Aún no se han muestreado superficies."
   },
+  "selectorHealthErrorsTplOne": {
+    "message": "Errores: {count}"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "Errores: {count}"
+  },
   "selectorHealthExportAria": {
     "message": "Exportar el estado de los selectores como JSON"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "{count} acierto"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "{count} aciertos"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "{count} fallo"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "{count} fallos"
   },
   "selectorHealthRefreshAria": {
     "message": "Actualizar reglas de selectores"
@@ -5869,6 +6576,9 @@
   "settingsConflictWithTpl": {
     "message": "entra en conflicto con {featureName}"
   },
+  "settingsCopyDiagnosticsTitle": {
+    "message": "Copiar el diagnóstico para un informe de error"
+  },
   "settingsDlActionsAria": {
     "message": "Acciones del descargador"
   },
@@ -5947,14 +6657,14 @@
   "settingsFeatureClearAriaTpl": {
     "message": "Borrar {featureName}"
   },
+  "settingsFeatureFeedStaleTpl": {
+    "message": "No se pudo actualizar la lista de avisos. Se usa la copia comprobada el {checked}, válida hasta el {expires}."
+  },
   "settingsFeatureKnownBroken": {
     "message": "En pausa: un cambio de YouTube rompió esta función en esta versión de Astra Deck. Tu ajuste no se ha tocado y volverá a funcionar cuando llegue una corrección."
   },
   "settingsFeatureKnownBrokenIssueTpl": {
     "message": "Incidencia n.º {issue}"
-  },
-  "settingsFeatureFeedStaleTpl": {
-    "message": "No se pudo actualizar la lista de avisos. Se usa la copia comprobada el {checked}, válida hasta el {expires}."
   },
   "settingsFooterSaved": {
     "message": "Guardado"
@@ -5970,6 +6680,9 @@
   },
   "settingsHealthNeedsAttention": {
     "message": "Se necesita atención"
+  },
+  "settingsHostAccessNeededAll": {
+    "message": "Algunos ajustes necesitan acceso a sitios. Vuelve a intentarlo y acepta el aviso del navegador."
   },
   "settingsHostAccessNeededTpl": {
     "message": "{name} necesita acceso al sitio antes de poder activarse. Vuelve a intentarlo y acepta el aviso del navegador."
@@ -6043,6 +6756,27 @@
   "settingsPanelContentControls": {
     "message": "Controles de contenido"
   },
+  "settingsPanelUnavailable": {
+    "message": "El panel de ajustes no se cargó. Recarga la página para volver a intentarlo."
+  },
+  "settingsProfileAppliedTpl": {
+    "message": "Perfil aplicado: {name}. Recargando…"
+  },
+  "settingsProfileDeletedTpl": {
+    "message": "Perfil eliminado: {name}"
+  },
+  "settingsProfileNotFoundTpl": {
+    "message": "No se encontró el perfil: {name}"
+  },
+  "settingsProfileSavedTpl": {
+    "message": "Perfil guardado: {name}"
+  },
+  "settingsProfilesImportedTplOne": {
+    "message": "Se importó {count} perfil"
+  },
+  "settingsProfilesImportedTplOther": {
+    "message": "Se importaron {count} perfiles"
+  },
   "settingsRangeSettingFallback": {
     "message": "Opción de rango"
   },
@@ -6078,6 +6812,12 @@
   },
   "settingsSearchNoneTpl": {
     "message": "No se encontraron ajustes para «{query}»"
+  },
+  "settingsSearchSectionMatchesTplOne": {
+    "message": "{count} coincidencia"
+  },
+  "settingsSearchSectionMatchesTplOther": {
+    "message": "{count} coincidencias"
   },
   "settingsSearchShowingTpl": {
     "message": "Mostrando resultados de {sections} secciones para «{query}». Los cambios se guardan automáticamente al activar o editar un resultado."
@@ -6187,6 +6927,9 @@
   "settingsSectionSession": {
     "message": "Sesión"
   },
+  "settingsSectionShape": {
+    "message": "Esquinas"
+  },
   "settingsSectionSharingActions": {
     "message": "Compartir y acciones"
   },
@@ -6195,6 +6938,9 @@
   },
   "settingsSectionSponsorblockDearrow": {
     "message": "SponsorBlock y DeArrow"
+  },
+  "settingsSectionStartingLook": {
+    "message": "Aspecto inicial"
   },
   "settingsSectionSurfaces": {
     "message": "Superficies"
@@ -6289,34 +7035,20 @@
   "shortsDailyLimitMode_snooze": {
     "message": "Posponer 5 minutos"
   },
+  "shortsSpeedChipAriaTpl": {
+    "message": "Velocidad de los Shorts {speed}x. Haz clic para cambiarla."
+  },
   "sidebarDocTitle": {
     "message": "Astra Deck - Barra lateral de Firefox"
   },
   "sidepanelDocTitle": {
     "message": "Astra Deck - Panel de control"
   },
-  "sleepTimerHint": {
-    "message": "Pausa la reproducción tras los minutos seleccionados.",
-    "description": "Explains what the sleep timer does"
-  },
-  "sleepTimerTitle": {
-    "message": "Temporizador",
-    "description": "Heading of the sleep timer popover"
-  },
-  "sleepTimerElapsedAnnounce": {
-    "message": "El temporizador terminó. Reproducción en pausa."
-  },
-  "sleepTimerCancelledAnnounce": {
-    "message": "Temporizador cancelado."
-  },
-  "sleepTimerChipLabel": {
-    "message": "Temporizador:"
+  "sleepTimerAddFiveAria": {
+    "message": "Añadir 5 minutos al temporizador"
   },
   "sleepTimerAddFiveTitle": {
     "message": "Añadir 5 minutos"
-  },
-  "sleepTimerAddFiveAria": {
-    "message": "Añadir 5 minutos al temporizador"
   },
   "sleepTimerCancel": {
     "message": "Cancelar"
@@ -6324,26 +7056,70 @@
   "sleepTimerCancelAria": {
     "message": "Cancelar el temporizador"
   },
-  "sleepTimerRangeError": {
-    "message": "Introduce un valor de 1 a 180 minutos."
+  "sleepTimerCancelledAnnounce": {
+    "message": "Temporizador cancelado."
   },
-  "sleepTimerSetAria": {
-    "message": "Configurar el temporizador"
+  "sleepTimerChipLabel": {
+    "message": "Temporizador:"
+  },
+  "sleepTimerElapsedAnnounce": {
+    "message": "El temporizador terminó. Reproducción en pausa."
+  },
+  "sleepTimerExtendedAnnounceTplOne": {
+    "message": "Temporizador ampliado {count} minuto."
+  },
+  "sleepTimerExtendedAnnounceTplOther": {
+    "message": "Temporizador ampliado {count} minutos."
+  },
+  "sleepTimerHint": {
+    "message": "Pausa la reproducción tras los minutos seleccionados.",
+    "description": "Explains what the sleep timer does"
   },
   "sleepTimerMinutesLabel": {
     "message": "Minutos"
   },
+  "sleepTimerPresetAriaTplOne": {
+    "message": "Configurar el temporizador para {count} minuto"
+  },
+  "sleepTimerPresetAriaTplOther": {
+    "message": "Configurar el temporizador para {count} minutos"
+  },
+  "sleepTimerRangeError": {
+    "message": "Introduce un valor de 1 a 180 minutos."
+  },
+  "sleepTimerSetAnnounceTplOne": {
+    "message": "Temporizador configurado para {count} minuto."
+  },
+  "sleepTimerSetAnnounceTplOther": {
+    "message": "Temporizador configurado para {count} minutos."
+  },
+  "sleepTimerSetAria": {
+    "message": "Configurar el temporizador"
+  },
   "sleepTimerStart": {
     "message": "Iniciar"
+  },
+  "sleepTimerTitle": {
+    "message": "Temporizador",
+    "description": "Heading of the sleep timer popover"
   },
   "spAgeNever": {
     "message": "nunca"
   },
+  "spCategory_a11y_perf": {
+    "message": "Accesibilidad y rendimiento"
+  },
   "spCategory_comments": {
     "message": "Comentarios"
   },
+  "spCategory_content_filter": {
+    "message": "Filtros de contenido"
+  },
   "spCategory_dev_diagnostics": {
     "message": "Diagnóstico de desarrollo"
+  },
+  "spCategory_downloads": {
+    "message": "Descargas"
   },
   "spCategory_enrichment": {
     "message": "Enriquecimiento"
@@ -6354,6 +7130,9 @@
   "spCategory_general": {
     "message": "General"
   },
+  "spCategory_live_chat": {
+    "message": "Chat en directo"
+  },
   "spCategory_nav": {
     "message": "Navegación"
   },
@@ -6363,38 +7142,26 @@
   "spCategory_privacy_profiles": {
     "message": "Perfiles de privacidad"
   },
+  "spCategory_quality_codec": {
+    "message": "Calidad y códecs"
+  },
   "spCategory_research_ai": {
     "message": "IA de investigación"
-  },
-  "spCategory_shorts": {
-    "message": "Shorts"
-  },
-  "spCategory_watch_player": {
-    "message": "Reproductor de vídeo"
   },
   "spCategory_shell": {
     "message": "Diseño de la página"
   },
-  "spCategory_quality_codec": {
-    "message": "Calidad y códecs"
-  },
-  "spCategory_content_filter": {
-    "message": "Filtros de contenido"
-  },
-  "spCategory_live_chat": {
-    "message": "Chat en directo"
+  "spCategory_shorts": {
+    "message": "Shorts"
   },
   "spCategory_subscriptions": {
     "message": "Suscripciones"
   },
-  "spCategory_downloads": {
-    "message": "Descargas"
-  },
   "spCategory_subtitles": {
     "message": "Subtítulos"
   },
-  "spCategory_a11y_perf": {
-    "message": "Accesibilidad y rendimiento"
+  "spCategory_watch_player": {
+    "message": "Reproductor de vídeo"
   },
   "spContextChecking": {
     "message": "Comprobando pestaña"
@@ -6753,6 +7520,18 @@
   "speedPopupSub": {
     "message": "Se aplica a todos los videos hasta que cambie."
   },
+  "speedPresetsAria": {
+    "message": "Velocidades de reproducción predefinidas"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "Velocidad de reproducción actual {speed}"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "Establecer la velocidad en {speed}x"
+  },
+  "speedPresetsTitle": {
+    "message": "Velocidades predefinidas"
+  },
   "sponsorCachedSegmentTitleTpl": {
     "message": "{label} (en caché desde {time})"
   },
@@ -6992,11 +7771,23 @@
   "statusSettingsImportFailed": {
     "message": "La importación falló al aplicar los datos; se restauró el estado anterior."
   },
+  "statusSettingsImportInvalidFormat": {
+    "message": "Formato de archivo no válido."
+  },
   "statusSettingsImportNoEntries": {
     "message": "No se encontraron ajustes ni datos locales importables."
   },
   "statusSettingsImportNoKnown": {
     "message": "No se encontraron ajustes conocidos en el archivo."
+  },
+  "statusSettingsImportNoKnownKeys": {
+    "message": "El archivo no contiene ajustes conocidos."
+  },
+  "statusSettingsImportNothing": {
+    "message": "No hay ajustes ni datos locales que importar."
+  },
+  "statusSettingsImportUndoFailed": {
+    "message": "No se pudo deshacer la importación."
   },
   "statusSettingsImportUndone": {
     "message": "Importación deshecha. Se restauraron los ajustes y datos locales anteriores."
@@ -7088,23 +7879,32 @@
   "stickyVideoLiveVideoFallback": {
     "message": "Vídeo en directo"
   },
+  "stickyVideoNarrowerPanel": {
+    "message": "Panel lateral más estrecho"
+  },
   "stickyVideoNowWatching": {
     "message": "Viendo ahora"
-  },
-  "stickyVideoQuickLinksAria": {
-    "message": "Enlaces rápidos"
-  },
-  "stickyVideoResizePanelsLabel": {
-    "message": "Cambiar el tamaño de los paneles de Modo cine dividido"
   },
   "stickyVideoPanelWidthGroup": {
     "message": "Ancho del panel lateral"
   },
-  "stickyVideoWiderPanel": {
-    "message": "Panel lateral más ancho"
+  "stickyVideoQuickLinksAria": {
+    "message": "Enlaces rápidos"
   },
-  "stickyVideoNarrowerPanel": {
-    "message": "Panel lateral más estrecho"
+  "stickyVideoReplayChatTab": {
+    "message": "Repetición del chat en directo"
+  },
+  "stickyVideoReplayCommentsTab": {
+    "message": "Comentarios"
+  },
+  "stickyVideoReplayPaneAria": {
+    "message": "Contenido del panel lateral"
+  },
+  "stickyVideoResizePanelsLabel": {
+    "message": "Cambiar el tamaño de los paneles de Modo cine dividido"
+  },
+  "stickyVideoShowCommentsLabel": {
+    "message": "Mostrar comentarios"
   },
   "stickyVideoSubscriptionsLink": {
     "message": "Ir a suscripciones"
@@ -7117,6 +7917,9 @@
   },
   "stickyVideoWatchingNowTpl": {
     "message": "{count} viendo ahora"
+  },
+  "stickyVideoWiderPanel": {
+    "message": "Panel lateral más ancho"
   },
   "storageBannerCorruptionTpl": {
     "message": "Datos de almacenamiento corruptos — Restablecer para recuperar."
@@ -7141,6 +7944,60 @@
   },
   "storageStatsAriaLabel": {
     "message": "Estadísticas de almacenamiento"
+  },
+  "subImportChannelsTplOne": {
+    "message": "{count} canal"
+  },
+  "subImportChannelsTplOther": {
+    "message": "{count} canales"
+  },
+  "subImportDuplicateChannelsTplOne": {
+    "message": "{count} canal duplicado omitido"
+  },
+  "subImportDuplicateChannelsTplOther": {
+    "message": "{count} canales duplicados omitidos"
+  },
+  "subImportGroupNameTpl": {
+    "message": "Suscripciones de {source}"
+  },
+  "subImportNewTpl": {
+    "message": "{count} nuevos"
+  },
+  "subImportRemovedTpl": {
+    "message": "{count} eliminados"
+  },
+  "subImportReplacedAll": {
+    "message": "Se reemplazaron todos los grupos."
+  },
+  "subImportSkippedChannelsTplOne": {
+    "message": "{count} canal omitido"
+  },
+  "subImportSkippedChannelsTplOther": {
+    "message": "{count} canales omitidos"
+  },
+  "subImportSkippedGroupsTplOne": {
+    "message": "{count} grupo omitido"
+  },
+  "subImportSkippedGroupsTplOther": {
+    "message": "{count} grupos omitidos"
+  },
+  "subImportSkippedTpl": {
+    "message": "{skipped}."
+  },
+  "subImportSummaryTplOne": {
+    "message": "Se importó {count} grupo de suscripciones desde {source} ({details})."
+  },
+  "subImportSummaryTplOther": {
+    "message": "Se importaron {count} grupos de suscripciones desde {source} ({details})."
+  },
+  "subImportUpdatedTpl": {
+    "message": "{count} actualizados"
+  },
+  "subStaleReasonTplOne": {
+    "message": "{count} día desde la última subida en su página"
+  },
+  "subStaleReasonTplOther": {
+    "message": "{count} días desde la última subida en su página"
   },
   "subscriptionAgeDaysShortTpl": {
     "message": "{days} d"
@@ -7691,11 +8548,35 @@
   "subtitleDownloadFailed": {
     "message": "Error al descargar los subtítulos"
   },
+  "subtitleDownloadTitle": {
+    "message": "Descargar SRT (YTKit)"
+  },
   "switchLabelOff": {
     "message": "desactivado"
   },
   "switchLabelOn": {
     "message": "activado"
+  },
+  "takeoutDuplicatesTplOne": {
+    "message": "{count} duplicado ya existía."
+  },
+  "takeoutDuplicatesTplOther": {
+    "message": "{count} duplicados ya existían."
+  },
+  "takeoutImportedTplOne": {
+    "message": "Se importó {count} entrada de reproducción de Takeout al análisis local de reproducciones."
+  },
+  "takeoutImportedTplOther": {
+    "message": "Se importaron {count} entradas de reproducción de Takeout al análisis local de reproducciones."
+  },
+  "takeoutNothingNew": {
+    "message": "No se importaron entradas nuevas del historial de reproducciones."
+  },
+  "takeoutSkippedTplOne": {
+    "message": "{count} entrada anterior quedó fuera de la ventana de análisis de {days} días."
+  },
+  "takeoutSkippedTplOther": {
+    "message": "{count} entradas anteriores quedaron fuera de la ventana de análisis de {days} días."
   },
   "thumbnailDownloadAria": {
     "message": "Descargar miniatura"
@@ -7805,17 +8686,41 @@
   "toastActionOpen": {
     "message": "Abrir"
   },
+  "toastActionStop": {
+    "message": "Detener"
+  },
   "toastActionUndo": {
     "message": "Deshacer"
   },
-  "toastActionStop": {
-    "message": "Detener"
+  "toastAgeBypassNeedsAttention": {
+    "message": "La omisión de la restricción de edad no pudo con este vídeo. Los detalles están en el registro de diagnóstico."
+  },
+  "toastAgeBypassed": {
+    "message": "Restricción de edad omitida"
+  },
+  "toastAlreadyPoppedOut": {
+    "message": "El vídeo ya está abierto en una ventana aparte"
+  },
+  "toastAutoDownloadStarted": {
+    "message": "Descarga automática iniciada"
+  },
+  "toastCaughtUpToLive": {
+    "message": "Al día con el directo. La velocidad vuelve a 1x."
   },
   "toastCookieHandoffDisclosure": {
     "message": "Descarga autenticada: solo las cookies de inicio de sesión de YouTube necesarias se envían a Astra Downloader en este dispositivo."
   },
+  "toastCrashSafeMode": {
+    "message": "Astra Deck falló varias veces seguidas y pasó al modo seguro. Revisa tus ajustes o restablécelos."
+  },
+  "toastDiagnosticLogActive": {
+    "message": "El registro de diagnóstico está activo. Para compartirlo, abre los ajustes y usa el botón de error al pie de la barra lateral."
+  },
   "toastDismissAria": {
     "message": "Descartar notificación"
+  },
+  "toastDismissed": {
+    "message": "Descartado"
   },
   "toastDlCmdCopied": {
     "message": "Comando de instalación de respaldo copiado. Úsalo solo si no puedes ejecutar el archivo de configuración descargado."
@@ -7853,8 +8758,98 @@
   "toastDlTimedOut": {
     "message": "Astra Downloader tardó demasiado en responder. Es posible que la descarga ya esté en cola, así que revisa el descargador antes de volver a intentarlo."
   },
+  "toastFeedTriageApplied": {
+    "message": "Triaje del feed aplicado. Desactívalo para recuperar tus filtros anteriores."
+  },
+  "toastFeedTriageOff": {
+    "message": "El triaje del feed está desactivado. Tus filtros anteriores han vuelto."
+  },
+  "toastFetchingCaptions": {
+    "message": "Obteniendo subtítulos…"
+  },
+  "toastHandoffFailed": {
+    "message": "La transferencia falló. Revisa el registro de diagnóstico."
+  },
+  "toastImportTooLargeTpl": {
+    "message": "El archivo de importación supera el límite de {size} MB."
+  },
+  "toastLoopCleared": {
+    "message": "Bucle A-B eliminado"
+  },
+  "toastLoopPointATpl": {
+    "message": "Punto A del bucle fijado en {time}"
+  },
+  "toastLoopPointBTpl": {
+    "message": "Punto B del bucle fijado en {time}"
+  },
+  "toastLoopingTpl": {
+    "message": "Repitiendo de {start} a {end}"
+  },
+  "toastPipActive": {
+    "message": "Imagen en imagen activada"
+  },
+  "toastPipUnsupported": {
+    "message": "Imagen en imagen no es compatible aquí"
+  },
+  "toastPlaybackRecoveredTpl": {
+    "message": "Reproducción recuperada (intento {attempt} de {max})"
+  },
+  "toastPlaylistReversed": {
+    "message": "Lista de reproducción invertida"
+  },
+  "toastPromptCopiedTargetOpened": {
+    "message": "Instrucción copiada y sitio elegido abierto"
+  },
+  "toastSafeMode": {
+    "message": "Modo seguro: todas las funciones están desactivadas. Ejecuta ytkit.unsafe() en la consola para salir."
+  },
+  "toastScreenshotCopyBlocked": {
+    "message": "Captura guardada. Se bloqueó la copia al portapapeles, pero el PNG se descargó igualmente."
+  },
+  "toastScreenshotCopyUnavailable": {
+    "message": "Captura guardada. Aquí no se pueden copiar imágenes al portapapeles."
+  },
+  "toastScreenshotSavedCopied": {
+    "message": "Captura guardada y copiada al portapapeles."
+  },
+  "toastSleepTimerElapsed": {
+    "message": "El temporizador terminó. Reproducción en pausa."
+  },
+  "toastSpeedTpl": {
+    "message": "Velocidad: {speed}x"
+  },
+  "toastSponsorBlockOverridesReset": {
+    "message": "Las excepciones de SponsorBlock de este canal vuelven a tus valores globales."
+  },
+  "toastSrtDownloaded": {
+    "message": "SRT descargado"
+  },
   "toastStorageWriteFailed": {
     "message": "Astra Deck no puede guardar en este perfil del navegador. Es posible que se pierdan los cambios recientes."
+  },
+  "toastStudyExportOne": {
+    "message": "{format} exportado con {count} marcador"
+  },
+  "toastStudyExportOther": {
+    "message": "{format} exportado con {count} marcadores"
+  },
+  "toastTitleStillLoading": {
+    "message": "El título del vídeo aún se está cargando. Inténtalo de nuevo en un momento."
+  },
+  "toastTranscriptIndexClearFailed": {
+    "message": "No se pudo borrar el índice de transcripciones. Inténtalo de nuevo."
+  },
+  "toastTranscriptIndexCleared": {
+    "message": "Índice de transcripciones borrado."
+  },
+  "toastTranscriptIndexOff": {
+    "message": "El índice de búsqueda de transcripciones está desactivado. Actívalo primero."
+  },
+  "toastTranscriptIndexPaused": {
+    "message": "Indexación de transcripciones en pausa. Se reintentará cuando vuelvas a este vídeo."
+  },
+  "toastVideoPoppedOut": {
+    "message": "Video abierto en ventana aparte"
   },
   "toggleRiskTooltip_api": {
     "message": "Se comunica con un servidor de API externo"
@@ -7886,8 +8881,17 @@
   "toggleUpdateFailTpl": {
     "message": "No se pudo actualizar {name}. Inténtalo de nuevo."
   },
+  "transcriptAiHandoffLabel": {
+    "message": "Enviar la transcripción a una herramienta de IA"
+  },
   "transcriptBatchCancelled": {
     "message": "Lote de transcripciones cancelado tras la navegación"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "{count} segmento"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "{count} segmentos"
   },
   "transcriptBatchExportedToastTpl": {
     "message": "Paquete de estudio de transcripciones exportado ({done}/{total} correctos)"
@@ -7895,8 +8899,44 @@
   "transcriptBatchExportedTpl": {
     "message": "Exportados {done}/{total}; los fallos se incluyen en JSONL"
   },
+  "transcriptBatchFetchingTpl": {
+    "message": "Obteniendo {current}/{total}, un intento de recuperación por video"
+  },
   "transcriptBatchQueueCapTpl": {
     "message": "Límite de cola {count}, una pasada de recuperación por vídeo"
+  },
+  "transcriptBatchQueuedTpl": {
+    "message": "{count}/{max} en cola, un intento de recuperación por video"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "Canal"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "Reproduciendo"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "Lista"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "Relacionado"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "En pantalla"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "Página de reproducción"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "error"
+  },
+  "transcriptBatchStatePending": {
+    "message": "pendiente"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "en curso"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "listo"
   },
   "transcriptBatchTitle": {
     "message": "Paquete de estudio de transcripciones"
@@ -7946,6 +8986,15 @@
   "transcriptDownloadedTpl": {
     "message": "¡Transcripción descargada! ({count} segmentos)"
   },
+  "transcriptEmptyHelp": {
+    "message": "YouTube tiene una pista de subtítulos para este video, pero aún no tiene líneas legibles. Inténtalo de nuevo en un momento."
+  },
+  "transcriptEmptyMeta": {
+    "message": "La pista de subtítulos se cargó, pero no devolvió líneas legibles."
+  },
+  "transcriptEmptyTitle": {
+    "message": "La transcripción está vacía"
+  },
   "transcriptExpand": {
     "message": "Expandir"
   },
@@ -7963,6 +9012,33 @@
   },
   "transcriptFetching": {
     "message": "Obteniendo transcripción…"
+  },
+  "transcriptIndexClear": {
+    "message": "Borrar el índice local"
+  },
+  "transcriptIndexClearAria": {
+    "message": "Borrar el índice local de transcripciones"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "Vuelve a pulsar para confirmar"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "Confirmar el borrado del índice local de transcripciones"
+  },
+  "transcriptIndexClearing": {
+    "message": "Borrando…"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "Cerrar la búsqueda de transcripciones"
+  },
+  "transcriptIndexInputAria": {
+    "message": "Buscar en el índice de transcripciones"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "Buscar transcripciones"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "Buscar en el índice local de transcripciones"
   },
   "transcriptIndexUsageFailed": {
     "message": "No se pudo medir el índice local."
@@ -7984,6 +9060,15 @@
   },
   "transcriptLoadFailed": {
     "message": "No se pudo cargar la transcripción"
+  },
+  "transcriptLoadingHelp": {
+    "message": "Comprobando las pistas de subtítulos disponibles para este video."
+  },
+  "transcriptLoadingMeta": {
+    "message": "Buscando pistas de subtítulos y preparando las acciones de exportación."
+  },
+  "transcriptLoadingTitle": {
+    "message": "Cargando transcripción…"
   },
   "transcriptMetaPanelTpl": {
     "message": "Cargada desde {source} ({age}); {language}."
@@ -8078,6 +9163,9 @@
   "transcriptQaThinking": {
     "message": "Comprobando las pruebas de la transcripción…"
   },
+  "transcriptReadProblem": {
+    "message": "Astra Deck tuvo un problema al leer la transcripción."
+  },
   "transcriptRefreshedTrack": {
     "message": "Pista actualizada"
   },
@@ -8087,26 +9175,11 @@
   "transcriptRetryableHelp": {
     "message": "Es posible que YouTube aún esté preparando los subtítulos. Inténtalo de nuevo en un momento."
   },
-  "transcriptLoadingTitle": {
-    "message": "Cargando transcripción…"
+  "transcriptSearchNoMatchesTpl": {
+    "message": "Ninguna transcripción coincide con «{query}»."
   },
-  "transcriptLoadingHelp": {
-    "message": "Comprobando las pistas de subtítulos disponibles para este video."
-  },
-  "transcriptLoadingMeta": {
-    "message": "Buscando pistas de subtítulos y preparando las acciones de exportación."
-  },
-  "transcriptEmptyTitle": {
-    "message": "La transcripción está vacía"
-  },
-  "transcriptEmptyHelp": {
-    "message": "YouTube tiene una pista de subtítulos para este video, pero aún no tiene líneas legibles. Inténtalo de nuevo en un momento."
-  },
-  "transcriptEmptyMeta": {
-    "message": "La pista de subtítulos se cargó, pero no devolvió líneas legibles."
-  },
-  "transcriptReadProblem": {
-    "message": "Astra Deck tuvo un problema al leer la transcripción."
+  "transcriptSearchStillIndexing": {
+    "message": "El video actual todavía se está indexando."
   },
   "transcriptShowOriginal": {
     "message": "Mostrar original"
@@ -8333,6 +9406,12 @@
   "videoHiderAddedHiddenVideoToast": {
     "message": "Vídeo añadido a la lista de ocultos"
   },
+  "videoHiderAiLabelDesc": {
+    "message": "YouTube solo muestra su etiqueta \"Hecho con IA\" en la página de reproducción, nunca en una tarjeta."
+  },
+  "videoHiderAiLabelTitle": {
+    "message": "La etiqueta de IA de YouTube"
+  },
   "videoHiderAllowChannelButton": {
     "message": "Permitir canal"
   },
@@ -8344,6 +9423,16 @@
   },
   "videoHiderAllowVideoButton": {
     "message": "Permitir video"
+  },
+  "videoHiderAllowedChannelAddedToast": {
+    "message": "{name} permitido",
+    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
+  },
+  "videoHiderAllowedChannelCountTplOne": {
+    "message": "{count} canal permitido"
+  },
+  "videoHiderAllowedChannelCountTplOther": {
+    "message": "{count} canales permitidos"
   },
   "videoHiderAllowedChannelLabel": {
     "message": "Canal permitido"
@@ -8359,6 +9448,12 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "Canales permitidos"
+  },
+  "videoHiderAllowedProtectedTplOne": {
+    "message": "{count} video permitido protegido de los filtros"
+  },
+  "videoHiderAllowedProtectedTplOther": {
+    "message": "{count} videos permitidos protegidos de los filtros"
   },
   "videoHiderAllowedVideoPreviewAltTpl": {
     "message": "Miniatura de vista previa del video permitido {videoId}"
@@ -8381,18 +9476,6 @@
   "videoHiderAlreadyBlockedChannelToast": {
     "message": "{name} ya está bloqueado"
   },
-  "videoHiderBlockedChannelAddedToast": {
-    "message": "{name} bloqueado",
-    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
-  },
-  "videoHiderAllowedChannelAddedToast": {
-    "message": "{name} permitido",
-    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
-  },
-  "videoHiderClearedAllowedChannelsToast": {
-    "message": "Se borraron {count} canales permitidos",
-    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
-  },
   "videoHiderAlreadyHiddenVideoToast": {
     "message": "El vídeo ya está oculto"
   },
@@ -8401,6 +9484,16 @@
   },
   "videoHiderBlockChannelButton": {
     "message": "Bloquear canal"
+  },
+  "videoHiderBlockedChannelAddedToast": {
+    "message": "{name} bloqueado",
+    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
+  },
+  "videoHiderBlockedChannelCountTplOne": {
+    "message": "{count} canal bloqueado"
+  },
+  "videoHiderBlockedChannelCountTplOther": {
+    "message": "{count} canales bloqueados"
   },
   "videoHiderBlockedChannelLabel": {
     "message": "Canal bloqueado"
@@ -8492,6 +9585,10 @@
   "videoHiderClearHiddenListTpl": {
     "message": "Borrar solo la lista de ocultos ({count})"
   },
+  "videoHiderClearedAllowedChannelsToast": {
+    "message": "Se borraron {count} canales permitidos",
+    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
+  },
   "videoHiderConsecutiveBatchesDesc": {
     "message": "Los valores bajos detienen antes. Los altos permiten cargar más contenido antes de que intervenga el limitador."
   },
@@ -8510,6 +9607,12 @@
   "videoHiderEnableAria": {
     "message": "Activar Video Hider"
   },
+  "videoHiderExceptionsCopy": {
+    "message": "Quita una excepción para que las reglas automáticas vuelvan a evaluar el video, u ocúltalo otra vez para devolverlo a la lista de ocultos."
+  },
+  "videoHiderExceptionsEyebrow": {
+    "message": "Excepciones manuales"
+  },
   "videoHiderFeatureOff": {
     "message": "Función desactivada"
   },
@@ -8524,6 +9627,12 @@
   },
   "videoHiderHiddenListRestored": {
     "message": "Lista de ocultos restaurada"
+  },
+  "videoHiderHiddenReadyTplOne": {
+    "message": "{count} video oculto para revisar"
+  },
+  "videoHiderHiddenReadyTplOther": {
+    "message": "{count} videos ocultos para revisar"
   },
   "videoHiderHiddenReason": {
     "message": "Oculto por Video Hider: {reason}"
@@ -8545,6 +9654,9 @@
   },
   "videoHiderHideAgain": {
     "message": "Ocultar de nuevo"
+  },
+  "videoHiderHideAllSweepingTpl": {
+    "message": "Se ocultaron {count} videos. El resto se ocultará a medida que cargue."
   },
   "videoHiderHideAllowedVideoAriaTpl": {
     "message": "Ocultar de nuevo el video permitido {videoId}"
@@ -8599,6 +9711,66 @@
   },
   "videoHiderHideVideoButton": {
     "message": "Ocultar video"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "Ocultar video: {title}"
+  },
+  "videoHiderImportedRuleChannelField": {
+    "message": "Regla de canal"
+  },
+  "videoHiderImportedRuleKeyword": {
+    "message": "Palabra clave"
+  },
+  "videoHiderImportedRuleRegex": {
+    "message": "Expresión regular"
+  },
+  "videoHiderImportedRuleRemove": {
+    "message": "Quitar"
+  },
+  "videoHiderImportedRuleRemoveAriaTpl": {
+    "message": "Quitar la regla {rule}"
+  },
+  "videoHiderImportedRuleTitleField": {
+    "message": "Regla de título"
+  },
+  "videoHiderImportedRulesClearTpl": {
+    "message": "Borrar reglas importadas ({count})"
+  },
+  "videoHiderImportedRulesClearedTpl": {
+    "message": "Reglas importadas borradas ({count})"
+  },
+  "videoHiderImportedRulesCopy": {
+    "message": "Reglas de una importación de BlockTube o ChannelSieve. Cada una revisa solo el título o solo el nombre del canal."
+  },
+  "videoHiderImportedRulesEmpty": {
+    "message": "Las reglas de título y canal de una importación de BlockTube o ChannelSieve aparecen aquí."
+  },
+  "videoHiderImportedRulesRestored": {
+    "message": "Reglas importadas restauradas"
+  },
+  "videoHiderImportedRulesSaveFailed": {
+    "message": "No se guardó el cambio. Inténtalo de nuevo."
+  },
+  "videoHiderImportedRulesTitle": {
+    "message": "Reglas importadas de título y canal"
+  },
+  "videoHiderInputAges": {
+    "message": "la antigüedad"
+  },
+  "videoHiderInputDurations": {
+    "message": "la duración"
+  },
+  "videoHiderInputPairTpl": {
+    "message": "{first} o {second}"
+  },
+  "videoHiderInputTrioTpl": {
+    "message": "{first}, {second} o {third}"
+  },
+  "videoHiderInputViews": {
+    "message": "las visualizaciones"
+  },
+  "videoHiderInputsUnreadableTpl": {
+    "message": "Las tarjetas de esta página no muestran {inputs} de forma legible, así que los filtros que dependen de esa información no ocultan nada."
   },
   "videoHiderInvalidChannelInput": {
     "message": "Introduce una URL, un handle o un ID de canal de YouTube válido."
@@ -8659,6 +9831,9 @@
   },
   "videoHiderMarkWatched": {
     "message": "Marcar como visto"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "Marcar como visto: {title}"
   },
   "videoHiderMarkWatchedToggle": {
     "message": "Mostrar botón de marcar como visto"
@@ -8737,6 +9912,9 @@
   },
   "videoHiderReasonLowView": {
     "message": "el filtro de pocas visualizaciones"
+  },
+  "videoHiderReasonMadeWithAi": {
+    "message": "la etiqueta \"Hecho con IA\" de YouTube"
   },
   "videoHiderReasonManual": {
     "message": "tu lista de vídeos ocultos"
@@ -8837,6 +10015,12 @@
   "videoHiderRestoredAllVideos": {
     "message": "Todos los vídeos restaurados"
   },
+  "videoHiderReviewCopy": {
+    "message": "Restaura los elementos de uno en uno, quita una entrada de la lista sin crear una excepción o restablece la lista completa si quieres que las recomendaciones de YouTube empiecen de cero."
+  },
+  "videoHiderReviewEyebrow": {
+    "message": "Revisar y restaurar"
+  },
   "videoHiderRuleGuardTpl": {
     "message": "Los filtros del ocultador de vídeos coincidieron con {count} de {total} tarjetas, por lo que se dejaron visibles."
   },
@@ -8876,14 +10060,14 @@
   "videoHiderScopeWatchTitle": {
     "message": "Páginas de reproducción"
   },
-  "videoHiderShowMoreTpl": {
-    "message": "Mostrar más ({shown} de {total} mostrados)"
-  },
   "videoHiderShowFilterReasonDesc": {
     "message": "Mostrar una nota breve junto a cada tarjeta oculta que explique qué regla local coincidió."
   },
   "videoHiderShowFilterReasonTitle": {
     "message": "Explicar las tarjetas ocultas"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "Mostrar más ({shown} de {total} mostrados)"
   },
   "videoHiderShowThumbnailHideButtonDesc": {
     "message": "Mostrar el botón X en las miniaturas compatibles para ocultar con un clic."
@@ -8951,6 +10135,9 @@
   "videoHiderUnmarkWatched": {
     "message": "Desmarcar como visto"
   },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "Desmarcar como visto: {title}"
+  },
   "videoHiderUnmarkedWatched": {
     "message": "Marca de visto eliminada"
   },
@@ -9017,6 +10204,12 @@
   "videoInsightsUploaded": {
     "message": "Subido"
   },
+  "videoLoopButtonDockNote": {
+    "message": "Mientras el Panel Astra en el Player está activado, oculta este botón. Usa en su lugar el botón Repetir del panel."
+  },
+  "videoLoopToggleTitle": {
+    "message": "Activar o desactivar el bucle"
+  },
   "videoNotesDelete": {
     "message": "Eliminar"
   },
@@ -9080,20 +10273,29 @@
   "videoNotesTitle": {
     "message": "Notas de vídeo"
   },
+  "visualFiltersButtonTitle": {
+    "message": "Filtros visuales (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "Filtros visuales"
+  },
+  "volumeWheelHint": {
+    "message": "Desplázate para cambiar el volumen"
+  },
   "watchFeedAddButton": {
     "message": "Agregar al Watch Feed"
   },
   "watchFeedAddCurrent": {
     "message": "Agregar este video al Watch Feed"
   },
+  "watchFeedAddVideoTpl": {
+    "message": "Agregar {title} al Watch Feed"
+  },
   "watchFeedAdded": {
     "message": "Agregado al Watch Feed"
   },
   "watchFeedAddedButton": {
     "message": "En el Watch Feed"
-  },
-  "watchFeedAddVideoTpl": {
-    "message": "Agregar {title} al Watch Feed"
   },
   "watchFeedAlreadyAdded": {
     "message": "Ya está en el Watch Feed"
@@ -9131,14 +10333,14 @@
   "watchFeedRemoveCurrent": {
     "message": "Quitar este video del Watch Feed"
   },
-  "watchFeedRemoved": {
-    "message": "Quitado del Watch Feed"
-  },
   "watchFeedRemoveTpl": {
     "message": "Quitar del Watch Feed: {title}"
   },
   "watchFeedRemoveVideoTpl": {
     "message": "Quitar {title} del Watch Feed"
+  },
+  "watchFeedRemoved": {
+    "message": "Quitado del Watch Feed"
   },
   "watchFeedRowTooltipTpl": {
     "message": "{title} de {channel}"
@@ -9146,11 +10348,20 @@
   "watchLaterNotInMenu": {
     "message": "No se encontró «Ver más tarde» en este menú. Prueba la acción Guardar nativa de esta tarjeta."
   },
-  "notInterestedNotInMenu": {
-    "message": "YouTube no ofrece «No me interesa» en esta tarjeta."
-  },
   "watchLaterNothingToRemove": {
     "message": "Nada que quitar"
+  },
+  "watchLaterQuickFailed": {
+    "message": "No se pudo guardar en Ver más tarde"
+  },
+  "watchLaterQuickSave": {
+    "message": "Guardar en Ver más tarde"
+  },
+  "watchLaterQuickSaved": {
+    "message": "Guardado en Ver más tarde"
+  },
+  "watchLaterQuickSaving": {
+    "message": "Guardando en Ver más tarde…"
   },
   "watchLaterRemoveFailedOne": {
     "message": "No se pudo quitar {count} video. No se encontró la opción del menú de YouTube."
@@ -9178,6 +10389,9 @@
   },
   "watchLaterScanning": {
     "message": "Analizando…"
+  },
+  "watchTimeStatsTpl": {
+    "message": "Hoy: {today} | Esta semana: {week} | Total: {total}"
   },
   "welcomeBody": {
     "message": "Elige un perfil para empezar. Puedes cambiarlo cuando quieras en Configuración."
@@ -9554,1207 +10768,5 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "Aplicar la regla de {selector}"
-  },
-  "settingsCopyDiagnosticsTitle": {
-    "message": "Copiar el diagnóstico para un informe de error"
-  },
-  "diagnosticsMenuCopyFailed": {
-    "message": "No se pudo copiar el diagnóstico. Abre los ajustes y usa el botón de error al pie de la barra lateral."
-  },
-  "feature_hideVideosMadeWithAiFilter_name": {
-    "message": "Etiqueta \"Hecho con IA\""
-  },
-  "feature_hideVideosMadeWithAiFilter_desc": {
-    "message": "Oculta los videos que YouTube etiqueta como hechos con IA. Astra aprende la etiqueta al abrir un video y luego oculta sus tarjetas en todas partes. No envía nada."
-  },
-  "feature_hideVideosMadeWithAiLookups_name": {
-    "message": "Consultar etiquetas de IA"
-  },
-  "feature_hideVideosMadeWithAiLookups_desc": {
-    "message": "Funciona con la etiqueta \"Hecho con IA\". Pregunta a YouTube la etiqueta de cada tarjeta para que los videos etiquetados se oculten antes de abrirlos: una pequeña solicitud por tarjeta, cuatro a la vez, sin tus cookies."
-  },
-  "videoHiderReasonMadeWithAi": {
-    "message": "la etiqueta \"Hecho con IA\" de YouTube"
-  },
-  "videoHiderAiLabelTitle": {
-    "message": "La etiqueta de IA de YouTube"
-  },
-  "videoHiderAiLabelDesc": {
-    "message": "YouTube solo muestra su etiqueta \"Hecho con IA\" en la página de reproducción, nunca en una tarjeta."
-  },
-  "heatmapJumpAfterAdToast": {
-    "message": "Saltará al momento más repetido cuando termine el anuncio"
-  },
-  "schemaSurfaceBackup": {
-    "message": "archivo de copia"
-  },
-  "schemaSurfaceBackupTitle": {
-    "message": "Este ajuste aún no tiene editor. Exporta una copia de seguridad, cambia el valor en el archivo y vuelve a importarla."
-  },
-  "dwDailyLimitBadgeTpl": {
-    "message": "{minutes} min hoy"
-  },
-  "dwDailyLimitHint": {
-    "message": "Si descartas este aviso, no volverá a aparecer hasta que empiece tu próximo día local."
-  },
-  "dwDailyLimitDismissButton": {
-    "message": "Descartar hasta mañana"
-  },
-  "dwBreakBadgeTpl": {
-    "message": "Sesión de {minutes} min"
-  },
-  "dwBreakHint": {
-    "message": "La reproducción está en pausa hasta que decidas reanudarla."
-  },
-  "dwDailyLimitMessageTplOne": {
-    "message": "Hoy has visto {minutes} minuto. Descansa el resto del día o vuelve mañana con el contador a cero."
-  },
-  "dwDailyLimitMessageTplOther": {
-    "message": "Hoy has visto {minutes} minutos. Descansa el resto del día o vuelve mañana con el contador a cero."
-  },
-  "dwBreakMessageTplOne": {
-    "message": "Llevas {minutes} minuto viendo vídeos. Descansa la vista, estírate o aparta la mirada de la pantalla un momento antes de continuar."
-  },
-  "dwBreakMessageTplOther": {
-    "message": "Llevas {minutes} minutos viendo vídeos. Descansa la vista, estírate o aparta la mirada de la pantalla un momento antes de continuar."
-  },
-  "subImportNewTpl": {
-    "message": "{count} nuevos"
-  },
-  "subImportUpdatedTpl": {
-    "message": "{count} actualizados"
-  },
-  "subImportRemovedTpl": {
-    "message": "{count} eliminados"
-  },
-  "subImportReplacedAll": {
-    "message": "Se reemplazaron todos los grupos."
-  },
-  "subImportSkippedTpl": {
-    "message": "{skipped}."
-  },
-  "subStaleReasonTplOne": {
-    "message": "{count} día desde la última subida en su página"
-  },
-  "subStaleReasonTplOther": {
-    "message": "{count} días desde la última subida en su página"
-  },
-  "subImportChannelsTplOne": {
-    "message": "{count} canal"
-  },
-  "subImportChannelsTplOther": {
-    "message": "{count} canales"
-  },
-  "subImportSkippedGroupsTplOne": {
-    "message": "{count} grupo omitido"
-  },
-  "subImportSkippedGroupsTplOther": {
-    "message": "{count} grupos omitidos"
-  },
-  "subImportSkippedChannelsTplOne": {
-    "message": "{count} canal omitido"
-  },
-  "subImportSkippedChannelsTplOther": {
-    "message": "{count} canales omitidos"
-  },
-  "subImportDuplicateChannelsTplOne": {
-    "message": "{count} canal duplicado omitido"
-  },
-  "subImportDuplicateChannelsTplOther": {
-    "message": "{count} canales duplicados omitidos"
-  },
-  "subImportSummaryTplOne": {
-    "message": "Se importó {count} grupo de suscripciones desde {source} ({details})."
-  },
-  "subImportSummaryTplOther": {
-    "message": "Se importaron {count} grupos de suscripciones desde {source} ({details})."
-  },
-  "subImportGroupNameTpl": {
-    "message": "Suscripciones de {source}"
-  },
-  "dlInstallerReadyCopiedTpl": {
-    "message": "Archivo de instalación listo. {hint} También se copió el comando alternativo."
-  },
-  "dlInstallerReadyTpl": {
-    "message": "Archivo de instalación listo. {hint}"
-  },
-  "bisectReportUnknown": {
-    "message": "desconocido"
-  },
-  "bisectReportCulpritTpl": {
-    "message": "Búsqueda de funciones de Astra Deck: {feature}"
-  },
-  "bisectReportNoCulprit": {
-    "message": "Búsqueda de funciones de Astra Deck: ninguna función es la responsable"
-  },
-  "bisectReportUnknownBrowser": {
-    "message": "navegador desconocido"
-  },
-  "bisectReportPageTpl": {
-    "message": "Página: {page}"
-  },
-  "bisectReportStepsTplOne": {
-    "message": "{count} paso"
-  },
-  "bisectReportStepsTplOther": {
-    "message": "{count} pasos"
-  },
-  "bisectReportSearchedTplOne": {
-    "message": "Se revisó {count} función activada en {steps}"
-  },
-  "bisectReportSearchedTplOther": {
-    "message": "Se revisaron {count} funciones activadas en {steps}"
-  },
-  "importPreviewTpl": {
-    "message": "{replace}, {merge}, {dropped}; {excluded}"
-  },
-  "importPreviewReplaceTplOne": {
-    "message": "{count} elemento se reemplaza"
-  },
-  "importPreviewReplaceTplOther": {
-    "message": "{count} elementos se reemplazan"
-  },
-  "importPreviewMergeTplOne": {
-    "message": "{count} ajuste se combina"
-  },
-  "importPreviewMergeTplOther": {
-    "message": "{count} ajustes se combinan"
-  },
-  "importPreviewDroppedTplOne": {
-    "message": "{count} descartado"
-  },
-  "importPreviewDroppedTplOther": {
-    "message": "{count} descartados"
-  },
-  "importPreviewExcludedTplOne": {
-    "message": "{count} dominio de caché, ejecución, diagnóstico o credenciales excluido a propósito"
-  },
-  "importPreviewExcludedTplOther": {
-    "message": "{count} dominios de caché, ejecución, diagnóstico o credenciales excluidos a propósito"
-  },
-  "externalHealthAgeNever": {
-    "message": "nunca"
-  },
-  "importSummaryNoChanges": {
-    "message": "sin cambios de valores"
-  },
-  "importSummarySkippedTpl": {
-    "message": "{count} omitidos"
-  },
-  "importSummaryTpl": {
-    "message": "Se importó {summary}."
-  },
-  "importSummaryExtrasTpl": {
-    "message": "{extras}."
-  },
-  "takeoutNothingNew": {
-    "message": "No se importaron entradas nuevas del historial de reproducciones."
-  },
-  "takeoutDuplicatesTplOne": {
-    "message": "{count} duplicado ya existía."
-  },
-  "takeoutDuplicatesTplOther": {
-    "message": "{count} duplicados ya existían."
-  },
-  "takeoutSkippedTplOne": {
-    "message": "{count} entrada anterior quedó fuera de la ventana de análisis de {days} días."
-  },
-  "takeoutSkippedTplOther": {
-    "message": "{count} entradas anteriores quedaron fuera de la ventana de análisis de {days} días."
-  },
-  "takeoutImportedTplOne": {
-    "message": "Se importó {count} entrada de reproducción de Takeout al análisis local de reproducciones."
-  },
-  "takeoutImportedTplOther": {
-    "message": "Se importaron {count} entradas de reproducción de Takeout al análisis local de reproducciones."
-  },
-  "importSummarySettingsTplOne": {
-    "message": "{count} ajuste actualizado"
-  },
-  "importSummarySettingsTplOther": {
-    "message": "{count} ajustes actualizados"
-  },
-  "importSummaryHiddenVideosTplOne": {
-    "message": "{count} vídeo oculto"
-  },
-  "importSummaryHiddenVideosTplOther": {
-    "message": "{count} vídeos ocultos"
-  },
-  "importSummaryAllowedVideosTplOne": {
-    "message": "{count} vídeo permitido"
-  },
-  "importSummaryAllowedVideosTplOther": {
-    "message": "{count} vídeos permitidos"
-  },
-  "importSummaryWatchedVideosTplOne": {
-    "message": "{count} vídeo marcado como visto"
-  },
-  "importSummaryWatchedVideosTplOther": {
-    "message": "{count} vídeos marcados como vistos"
-  },
-  "importSummaryBlockedChannelsTplOne": {
-    "message": "{count} canal bloqueado"
-  },
-  "importSummaryBlockedChannelsTplOther": {
-    "message": "{count} canales bloqueados"
-  },
-  "importSummaryAllowedChannelsTplOne": {
-    "message": "{count} canal permitido"
-  },
-  "importSummaryAllowedChannelsTplOther": {
-    "message": "{count} canales permitidos"
-  },
-  "importSummaryBookmarksTplOne": {
-    "message": "{count} vídeo con marcadores"
-  },
-  "importSummaryBookmarksTplOther": {
-    "message": "{count} vídeos con marcadores"
-  },
-  "importSummaryAiSummariesTplOne": {
-    "message": "{count} resumen de IA"
-  },
-  "importSummaryAiSummariesTplOther": {
-    "message": "{count} resúmenes de IA"
-  },
-  "importSummaryFilterRulesTplOne": {
-    "message": "{count} regla de título o canal"
-  },
-  "importSummaryFilterRulesTplOther": {
-    "message": "{count} reglas de título o canal"
-  },
-  "blockTubeImportValidTplOne": {
-    "message": "{count} filtro añadido"
-  },
-  "blockTubeImportValidTplOther": {
-    "message": "{count} filtros añadidos"
-  },
-  "blockTubeImportDuplicateTplOne": {
-    "message": "{count} ya estaba"
-  },
-  "blockTubeImportDuplicateTplOther": {
-    "message": "{count} ya estaban"
-  },
-  "blockTubeImportInvalidTplOne": {
-    "message": "{count} no válido"
-  },
-  "blockTubeImportInvalidTplOther": {
-    "message": "{count} no válidos"
-  },
-  "blockTubeImportUnsupportedTplOne": {
-    "message": "{count} no compatible"
-  },
-  "blockTubeImportUnsupportedTplOther": {
-    "message": "{count} no compatibles"
-  },
-  "blockTubeImportOverLimitTplOne": {
-    "message": "{count} supera el límite"
-  },
-  "blockTubeImportOverLimitTplOther": {
-    "message": "{count} superan el límite"
-  },
-  "blockTubeImportSummaryTpl": {
-    "message": "Copia de BlockTube: {summary}"
-  },
-  "blockTubeImportNothingTpl": {
-    "message": "{summary}. No se cambió nada."
-  },
-  "blockTubeImportTooLarge": {
-    "message": "Esa copia de BlockTube supera los 8 MB, así que no se importó nada."
-  },
-  "importSummaryDuplicatesTplOne": {
-    "message": "{count} duplicado"
-  },
-  "importSummaryDuplicatesTplOther": {
-    "message": "{count} duplicados"
-  },
-  "dlInstallerRunHint": {
-    "message": "Abre Descargas y haz doble clic en el archivo de instalación para instalar."
-  },
-  "stickyVideoShowCommentsLabel": {
-    "message": "Mostrar comentarios"
-  },
-  "stickyVideoReplayPaneAria": {
-    "message": "Contenido del panel lateral"
-  },
-  "stickyVideoReplayCommentsTab": {
-    "message": "Comentarios"
-  },
-  "stickyVideoReplayChatTab": {
-    "message": "Repetición del chat en directo"
-  },
-  "settingsPanelUnavailable": {
-    "message": "El panel de ajustes no se cargó. Recarga la página para volver a intentarlo."
-  },
-  "quickLinksRemovedTpl": {
-    "message": "Se quitó «{name}»"
-  },
-  "quickLinksAddedTpl": {
-    "message": "Se añadió «{name}»"
-  },
-  "quickLinksLimitNoteTpl": {
-    "message": "Límite alcanzado ({count}/{max}). Quita una entrada de arriba para añadir otra."
-  },
-  "quickLinksUsageNoteTpl": {
-    "message": "Usa una ruta del sitio como /feed/history o una URL https:// completa. ({count}/{max} usados)"
-  },
-  "quickLinksLimitToastTpl": {
-    "message": "Se alcanzó el límite de Enlaces rápidos ({max}). Quita uno para añadir otro."
-  },
-  "sleepTimerSetAnnounceTplOne": {
-    "message": "Temporizador configurado para {count} minuto."
-  },
-  "sleepTimerSetAnnounceTplOther": {
-    "message": "Temporizador configurado para {count} minutos."
-  },
-  "sleepTimerExtendedAnnounceTplOne": {
-    "message": "Temporizador ampliado {count} minuto."
-  },
-  "sleepTimerExtendedAnnounceTplOther": {
-    "message": "Temporizador ampliado {count} minutos."
-  },
-  "sleepTimerPresetAriaTplOne": {
-    "message": "Configurar el temporizador para {count} minuto"
-  },
-  "sleepTimerPresetAriaTplOther": {
-    "message": "Configurar el temporizador para {count} minutos"
-  },
-  "watchTimeStatsTpl": {
-    "message": "Hoy: {today} | Esta semana: {week} | Total: {total}"
-  },
-  "chapterSkippedToastTpl": {
-    "message": "Saltado: «{title}»"
-  },
-  "playlistSearchFilteredCountTpl": {
-    "message": "{visible} de {total}"
-  },
-  "playlistSearchItemCountTplOne": {
-    "message": "{count} elemento"
-  },
-  "playlistSearchItemCountTplOther": {
-    "message": "{count} elementos"
-  },
-  "commentSearchMatchPositionTpl": {
-    "message": "Coincidencia {current} de {total}"
-  },
-  "commentSearchThreadPositionTpl": {
-    "message": "Hilo {current} de {total}"
-  },
-  "commentSearchThreadsReadyTpl": {
-    "message": "{visible} de {total} hilos listos"
-  },
-  "settingsProfileSavedTpl": {
-    "message": "Perfil guardado: {name}"
-  },
-  "settingsProfileNotFoundTpl": {
-    "message": "No se encontró el perfil: {name}"
-  },
-  "settingsProfileAppliedTpl": {
-    "message": "Perfil aplicado: {name}. Recargando…"
-  },
-  "settingsProfileDeletedTpl": {
-    "message": "Perfil eliminado: {name}"
-  },
-  "settingsProfilesImportedTplOne": {
-    "message": "Se importó {count} perfil"
-  },
-  "settingsProfilesImportedTplOther": {
-    "message": "Se importaron {count} perfiles"
-  },
-  "chaptersCopiedMarkdownTplOne": {
-    "message": "{count} capítulo copiado como Markdown"
-  },
-  "chaptersCopiedMarkdownTplOther": {
-    "message": "{count} capítulos copiados como Markdown"
-  },
-  "autoDubbedTrackFallback": {
-    "message": "una pista doblada con IA"
-  },
-  "autoDubbedToastTpl": {
-    "message": "Audio: YouTube eligió {track}. Si lo prefieres, cambia a Original en la configuración del reproductor."
-  },
-  "autoDubbedAnnounceTpl": {
-    "message": "La pista de audio es {track}. Puede que la original esté disponible en la configuración del reproductor."
-  },
-  "deArrowModeDearrow": {
-    "message": "DeArrow"
-  },
-  "deArrowModeOriginal": {
-    "message": "Original"
-  },
-  "deArrowModeOff": {
-    "message": "Desactivado"
-  },
-  "deArrowChannelChipTpl": {
-    "message": "DeArrow: {mode}"
-  },
-  "deArrowTitleReplacedTpl": {
-    "message": "Título reemplazado por DeArrow: {title}"
-  },
-  "deArrowChannelChipTitle": {
-    "message": "Haz clic para cambiar el modo de DeArrow en este canal (DeArrow / Original / Desactivado)"
-  },
-  "deArrowChannelOverrideToastTpl": {
-    "message": "DeArrow está ahora en «{mode}» para este canal."
-  },
-  "transcriptBatchQueuedTpl": {
-    "message": "{count}/{max} en cola, un intento de recuperación por video"
-  },
-  "transcriptBatchFetchingTpl": {
-    "message": "Obteniendo {current}/{total}, un intento de recuperación por video"
-  },
-  "transcriptSearchStillIndexing": {
-    "message": "El video actual todavía se está indexando."
-  },
-  "transcriptSearchNoMatchesTpl": {
-    "message": "Ninguna transcripción coincide con «{query}»."
-  },
-  "protocolHandoffToastTpl": {
-    "message": "Enviado a {player}. Si no se abrió nada, registra primero el controlador en tu sistema operativo."
-  },
-  "pageModalTitle": {
-    "message": "Controles rápidos"
-  },
-  "pageModalPageWatch": {
-    "message": "Página de reproducción"
-  },
-  "pageModalPageChannel": {
-    "message": "Canal"
-  },
-  "pageModalCloseAria": {
-    "message": "Cerrar controles rápidos"
-  },
-  "pageModalSectionLayout": {
-    "message": "Diseño"
-  },
-  "pageModalSectionTitles": {
-    "message": "Títulos y miniaturas"
-  },
-  "pageModalSectionHide": {
-    "message": "Ocultar del feed"
-  },
-  "pageModalLabelDenseGrid": {
-    "message": "Cuadrícula compacta"
-  },
-  "pageModalLabelFullWidth": {
-    "message": "Ancho completo"
-  },
-  "pageModalLabelScheduled": {
-    "message": "Directos programados"
-  },
-  "pageModalLabelWatched": {
-    "message": "Videos vistos"
-  },
-  "pageModalLabelVideosPerRow": {
-    "message": "Videos por fila"
-  },
-  "pageModalLabelExpandWidth": {
-    "message": "Ampliar ancho"
-  },
-  "pageModalLabelMaxResolution": {
-    "message": "Resolución máxima"
-  },
-  "pageModalLabelVideosTab": {
-    "message": "Abrir en la pestaña Videos"
-  },
-  "pageModalLabelSortByLength": {
-    "message": "Ordenar videos por duración"
-  },
-  "pageModalAllSettings": {
-    "message": "Toda la configuración"
-  },
-  "pageModalEmptyTitle": {
-    "message": "Aquí no hay controles rápidos"
-  },
-  "pageModalEmptyCopy": {
-    "message": "Todas las funciones están en «Toda la configuración»."
-  },
-  "pageModalSaveFailed": {
-    "message": "No se pudo guardar el cambio. Todo queda como estaba."
-  },
-  "statusSettingsImportUndoFailed": {
-    "message": "No se pudo deshacer la importación."
-  },
-  "statusSettingsImportInvalidFormat": {
-    "message": "Formato de archivo no válido."
-  },
-  "statusSettingsImportNoKnownKeys": {
-    "message": "El archivo no contiene ajustes conocidos."
-  },
-  "statusSettingsImportNothing": {
-    "message": "No hay ajustes ni datos locales que importar."
-  },
-  "videoHiderReviewEyebrow": {
-    "message": "Revisar y restaurar"
-  },
-  "videoHiderHiddenReadyTplOne": {
-    "message": "{count} video oculto para revisar"
-  },
-  "videoHiderHiddenReadyTplOther": {
-    "message": "{count} videos ocultos para revisar"
-  },
-  "videoHiderReviewCopy": {
-    "message": "Restaura los elementos de uno en uno, quita una entrada de la lista sin crear una excepción o restablece la lista completa si quieres que las recomendaciones de YouTube empiecen de cero."
-  },
-  "videoHiderExceptionsEyebrow": {
-    "message": "Excepciones manuales"
-  },
-  "videoHiderAllowedProtectedTplOne": {
-    "message": "{count} video permitido protegido de los filtros"
-  },
-  "videoHiderAllowedProtectedTplOther": {
-    "message": "{count} videos permitidos protegidos de los filtros"
-  },
-  "videoHiderExceptionsCopy": {
-    "message": "Quita una excepción para que las reglas automáticas vuelvan a evaluar el video, u ocúltalo otra vez para devolverlo a la lista de ocultos."
-  },
-  "videoHiderAllowedChannelCountTplOne": {
-    "message": "{count} canal permitido"
-  },
-  "videoHiderAllowedChannelCountTplOther": {
-    "message": "{count} canales permitidos"
-  },
-  "videoHiderBlockedChannelCountTplOne": {
-    "message": "{count} canal bloqueado"
-  },
-  "videoHiderBlockedChannelCountTplOther": {
-    "message": "{count} canales bloqueados"
-  },
-  "settingsSearchSectionMatchesTplOne": {
-    "message": "{count} coincidencia"
-  },
-  "settingsSearchSectionMatchesTplOther": {
-    "message": "{count} coincidencias"
-  },
-  "settingsHostAccessNeededAll": {
-    "message": "Algunos ajustes necesitan acceso a sitios. Vuelve a intentarlo y acepta el aviso del navegador."
-  },
-  "videoHiderInputViews": {
-    "message": "las visualizaciones"
-  },
-  "videoHiderInputAges": {
-    "message": "la antigüedad"
-  },
-  "videoHiderInputDurations": {
-    "message": "la duración"
-  },
-  "videoHiderInputPairTpl": {
-    "message": "{first} o {second}"
-  },
-  "videoHiderInputTrioTpl": {
-    "message": "{first}, {second} o {third}"
-  },
-  "videoHiderInputsUnreadableTpl": {
-    "message": "Las tarjetas de esta página no muestran {inputs} de forma legible, así que los filtros que dependen de esa información no ocultan nada."
-  },
-  "dlHealthRuntimeMissing": {
-    "message": "no instalado"
-  },
-  "dlHealthRuntimeUnverified": {
-    "message": "sin verificar"
-  },
-  "dlHealthRuntimeReady": {
-    "message": "listo"
-  },
-  "dlHealthRuntimeRepairTpl": {
-    "message": "{version} · reparar"
-  },
-  "dlHealthRuntimeBundledTpl": {
-    "message": "{status} (incluido)"
-  },
-  "dlHealthRuntimeRepairTitleTpl": {
-    "message": "Reparar el entorno de {runtime} configurado"
-  },
-  "feature_restoreClassicWatchLayout_name": {
-    "message": "Diseño clásico de reproducción"
-  },
-  "feature_restoreClassicWatchLayout_desc": {
-    "message": "Deshace la página de reproducción con panel lateral que YouTube empezó a probar en octubre de 2026. Los comentarios y la descripción vuelven debajo del vídeo, las recomendaciones vuelven a la derecha y regresa el botón de modo cine."
-  },
-  "feature_watchLayoutFlagOverrides_name": {
-    "message": "Marcas de diseño adicionales"
-  },
-  "feature_watchLayoutFlagOverrides_desc": {
-    "message": "Astra ya desactiva las marcas que activan la página con panel lateral. Añade un nombre de marca por línea para desactivar más, o pon un signo menos delante de una de las de Astra para dejarla activada."
-  },
-  "feature_hideAutoChapters_name": {
-    "message": "Ocultar capítulos de IA"
-  },
-  "feature_hideAutoChapters_desc": {
-    "message": "Quita los capítulos que YouTube genera por su cuenta de la barra de progreso y del panel de capítulos. Los capítulos que el creador escribió en la descripción se mantienen."
-  },
-  "feature_channelLengthSort_name": {
-    "message": "Ordenar los vídeos del canal por duración"
-  },
-  "feature_channelLengthSort_desc": {
-    "message": "Añade Duración al menú de orden de la pestaña Vídeos de un canal. Al elegirla se cargan todos los vídeos y los más largos van primero."
-  },
-  "channelLengthSort_option": {
-    "message": "Duración"
-  },
-  "feature_viewsOnSeparateLine_name": {
-    "message": "Visualizaciones en su propia línea"
-  },
-  "feature_viewsOnSeparateLine_desc": {
-    "message": "En Inicio y Suscripciones, vuelve a mostrar las visualizaciones y la antigüedad del video en su propia línea debajo del nombre del canal, para que un nombre de canal largo ya no las corte."
-  },
-  "toastPlaybackRecoveredTpl": {
-    "message": "Reproducción recuperada (intento {attempt} de {max})"
-  },
-  "toastPlaylistReversed": {
-    "message": "Lista de reproducción invertida"
-  },
-  "toastScreenshotSavedCopied": {
-    "message": "Captura guardada y copiada al portapapeles."
-  },
-  "toastScreenshotCopyBlocked": {
-    "message": "Captura guardada. Se bloqueó la copia al portapapeles, pero el PNG se descargó igualmente."
-  },
-  "toastScreenshotCopyUnavailable": {
-    "message": "Captura guardada. Aquí no se pueden copiar imágenes al portapapeles."
-  },
-  "toastSleepTimerElapsed": {
-    "message": "El temporizador terminó. Reproducción en pausa."
-  },
-  "toastLoopPointATpl": {
-    "message": "Punto A del bucle fijado en {time}"
-  },
-  "toastLoopPointBTpl": {
-    "message": "Punto B del bucle fijado en {time}"
-  },
-  "toastLoopingTpl": {
-    "message": "Repitiendo de {start} a {end}"
-  },
-  "toastLoopCleared": {
-    "message": "Bucle A-B eliminado"
-  },
-  "toastDismissed": {
-    "message": "Descartado"
-  },
-  "toastVideoPoppedOut": {
-    "message": "Video abierto en ventana aparte"
-  },
-  "toastPipActive": {
-    "message": "Imagen en imagen activada"
-  },
-  "toastPipUnsupported": {
-    "message": "Imagen en imagen no es compatible aquí"
-  },
-  "toastAgeBypassNeedsAttention": {
-    "message": "La omisión de la restricción de edad no pudo con este vídeo. Los detalles están en el registro de diagnóstico."
-  },
-  "toastAgeBypassed": {
-    "message": "Restricción de edad omitida"
-  },
-  "toastTitleStillLoading": {
-    "message": "El título del vídeo aún se está cargando. Inténtalo de nuevo en un momento."
-  },
-  "toastAlreadyPoppedOut": {
-    "message": "El vídeo ya está abierto en una ventana aparte"
-  },
-  "toastCaughtUpToLive": {
-    "message": "Al día con el directo. La velocidad vuelve a 1x."
-  },
-  "toastSpeedTpl": {
-    "message": "Velocidad: {speed}x"
-  },
-  "toastAutoDownloadStarted": {
-    "message": "Descarga automática iniciada"
-  },
-  "toastSponsorBlockOverridesReset": {
-    "message": "Las excepciones de SponsorBlock de este canal vuelven a tus valores globales."
-  },
-  "toastFetchingCaptions": {
-    "message": "Obteniendo subtítulos…"
-  },
-  "toastSrtDownloaded": {
-    "message": "SRT descargado"
-  },
-  "toastDiagnosticLogActive": {
-    "message": "El registro de diagnóstico está activo. Para compartirlo, abre los ajustes y usa el botón de error al pie de la barra lateral."
-  },
-  "toastPromptCopiedTargetOpened": {
-    "message": "Instrucción copiada y sitio elegido abierto"
-  },
-  "toastHandoffFailed": {
-    "message": "La transferencia falló. Revisa el registro de diagnóstico."
-  },
-  "toastFeedTriageApplied": {
-    "message": "Triaje del feed aplicado. Desactívalo para recuperar tus filtros anteriores."
-  },
-  "toastFeedTriageOff": {
-    "message": "El triaje del feed está desactivado. Tus filtros anteriores han vuelto."
-  },
-  "toastStudyExportOne": {
-    "message": "{format} exportado con {count} marcador"
-  },
-  "toastStudyExportOther": {
-    "message": "{format} exportado con {count} marcadores"
-  },
-  "toastTranscriptIndexCleared": {
-    "message": "Índice de transcripciones borrado."
-  },
-  "toastTranscriptIndexClearFailed": {
-    "message": "No se pudo borrar el índice de transcripciones. Inténtalo de nuevo."
-  },
-  "toastTranscriptIndexPaused": {
-    "message": "Indexación de transcripciones en pausa. Se reintentará cuando vuelvas a este vídeo."
-  },
-  "toastTranscriptIndexOff": {
-    "message": "El índice de búsqueda de transcripciones está desactivado. Actívalo primero."
-  },
-  "toastImportTooLargeTpl": {
-    "message": "El archivo de importación supera el límite de {size} MB."
-  },
-  "toastSafeMode": {
-    "message": "Modo seguro: todas las funciones están desactivadas. Ejecuta ytkit.unsafe() en la consola para salir."
-  },
-  "toastCrashSafeMode": {
-    "message": "Astra Deck falló varias veces seguidas y pasó al modo seguro. Revisa tus ajustes o restablécelos."
-  },
-  "deArrowCoverRandom": {
-    "message": "Fotograma aleatorio (DeArrow)"
-  },
-  "deArrowCoverStart": {
-    "message": "Imagen del principio"
-  },
-  "deArrowCoverMiddle": {
-    "message": "Imagen de la mitad"
-  },
-  "deArrowCoverEnd": {
-    "message": "Imagen del final"
-  },
-  "deArrowCoverOriginal": {
-    "message": "Conservar la original"
-  },
-  "feature_daHideWhileFetching_name": {
-    "message": "Ocultar mientras carga"
-  },
-  "feature_daHideWhileFetching_desc": {
-    "message": "Oculta el título y la miniatura de una tarjeta hasta que DeArrow responde, para que el clickbait nunca aparezca. Vuelven a los 7 segundos si no responde."
-  },
-  "feature_daThumbSaturation_name": {
-    "message": "Saturación de miniaturas"
-  },
-  "feature_daThumbSaturation_desc": {
-    "message": "Quita color a las miniaturas de las tarjetas que procesa DeArrow. 0 % es blanco y negro."
-  },
-  "feature_daCleanEmojis_name": {
-    "message": "Quitar emojis"
-  },
-  "feature_daCleanEmojis_desc": {
-    "message": "Elimina los emojis y las letras decorativas de los títulos que formatea DeArrow."
-  },
-  "feature_daCasualFormat_name": {
-    "message": "Formatear originales aceptados"
-  },
-  "feature_daCasualFormat_desc": {
-    "message": "En el modo casual, formatea igualmente un título original que los votantes aceptaron."
-  },
-  "feature_daCasualOriginalThumb_name": {
-    "message": "Conservar también la miniatura"
-  },
-  "feature_daCasualOriginalThumb_desc": {
-    "message": "En el modo casual, conserva también la miniatura del creador cuando los votantes aceptaron el título original."
-  },
-  "feature_daCasualFunny_name": {
-    "message": "Votos casuales: Divertido"
-  },
-  "feature_daCasualFunny_desc": {
-    "message": "Votos en la categoría «Divertido» que mantienen el título original en el modo casual. 0 ignora la categoría."
-  },
-  "feature_daCasualCreative_name": {
-    "message": "Votos casuales: Creativo"
-  },
-  "feature_daCasualCreative_desc": {
-    "message": "Votos en la categoría «Creativo» que mantienen el título original en el modo casual. 0 ignora la categoría."
-  },
-  "feature_daCasualClever_name": {
-    "message": "Votos casuales: Ingenioso"
-  },
-  "feature_daCasualClever_desc": {
-    "message": "Votos en la categoría «Ingenioso» que mantienen el título original en el modo casual. 0 ignora la categoría."
-  },
-  "feature_daCasualDescriptive_name": {
-    "message": "Votos casuales: Descriptivo"
-  },
-  "feature_daCasualDescriptive_desc": {
-    "message": "Votos en la categoría «Descriptivo» que mantienen el título original en el modo casual. 0 ignora la categoría."
-  },
-  "feature_daCasualOther_name": {
-    "message": "Votos casuales: Otro"
-  },
-  "feature_daCasualOther_desc": {
-    "message": "Votos en la categoría «Otro» que mantienen el título original en el modo casual. 0 ignora la categoría."
-  },
-  "deArrowCasualIgnored": {
-    "message": "Ignorado"
-  },
-  "feature_filmotTitleRestore_name": {
-    "message": "Restaurar títulos de videos eliminados",
-    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
-  },
-  "feature_filmotTitleRestore_desc": {
-    "message": "Recupera los títulos de los videos eliminados y privados de una lista después de activar Mostrar videos no disponibles en el menú de la lista. Envía los ID de esos videos a Filmot con tu propia clave de API, que se configura en la ventana de la barra de herramientas. Sin clave, cada fila enlaza a la página de ese video en Filmot.",
-    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
-  },
-  "filmotRestoredTooltip": {
-    "message": "Título recuperado de Filmot. Haz clic para abrir su página de este video.",
-    "description": "Tooltip on a playlist row whose title came from Filmot."
-  },
-  "filmotLookupLink": {
-    "message": "Buscar este video en Filmot",
-    "description": "Link shown on an unavailable playlist row when no title could be restored."
-  },
-  "filmotHostNeeded": {
-    "message": "Clave guardada, pero las búsquedas en Filmot no funcionarán hasta que permitas que Astra Deck acceda a Filmot.",
-    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
-  },
-  "dlProgressCopyPath": {
-    "message": "Copiar ruta"
-  },
-  "dlProgressCopyPathAria": {
-    "message": "Copiar dónde se guardó la descarga"
-  },
-  "dlProgressPathCopied": {
-    "message": "Ubicación copiada"
-  },
-  "dlProgressSavedTo": {
-    "message": "Guardado en"
-  },
-  "dlOpenFolder": {
-    "message": "Abrir carpeta"
-  },
-  "dlOpenFolderAria": {
-    "message": "Mostrar el archivo descargado en el Explorador de archivos"
-  },
-  "dlOpenFolderCopiedInstead": {
-    "message": "No se pudo abrir la carpeta, así que se copió la ruta."
-  },
-  "dlOpenFolderFailed": {
-    "message": "No se pudo abrir la carpeta."
-  },
-  "dlOpenFolderGone": {
-    "message": "Esa carpeta ya no existe."
-  },
-  "dlOpenFolderMoved": {
-    "message": "El archivo se movió o cambió de nombre, así que se abrió su carpeta."
-  },
-  "dlOpenFolderOpened": {
-    "message": "Abierto en el Explorador de archivos"
-  },
-  "videoHiderHideVideoNamedTpl": {
-    "message": "Ocultar video: {title}"
-  },
-  "videoHiderMarkWatchedNamedTpl": {
-    "message": "Marcar como visto: {title}"
-  },
-  "videoHiderUnmarkWatchedNamedTpl": {
-    "message": "Desmarcar como visto: {title}"
-  },
-  "hiddenControlRestoreTpl": {
-    "message": "Restaurar: {label}"
-  },
-  "commentRepliesCollapse": {
-    "message": "Contraer respuestas"
-  },
-  "commentRepliesExpand": {
-    "message": "Expandir respuestas"
-  },
-  "commentCreatorBadge": {
-    "message": "OP"
-  },
-  "dlWatchActionLabel": {
-    "message": "Descargar"
-  },
-  "contextMenuLocalDownloadsTitle": {
-    "message": "Descargas locales"
-  },
-  "quickLinksMenuAria": {
-    "message": "Menú de enlaces rápidos"
-  },
-  "quickLinksEmptyTitle": {
-    "message": "Aún no hay enlaces rápidos"
-  },
-  "quickLinksEmptyCopy": {
-    "message": "Añade algunos destinos para convertir este lanzador en un punto de partida más rápido."
-  },
-  "reversePlaylistButton": {
-    "message": "Invertir"
-  },
-  "reversePlaylistTitle": {
-    "message": "Reproducir primero los más antiguos"
-  },
-  "rssFeedLinkTitle": {
-    "message": "Feed RSS"
-  },
-  "screenshotCapture": {
-    "message": "Capturar pantalla"
-  },
-  "screenshotSaving": {
-    "message": "Guardando captura…"
-  },
-  "screenshotSaved": {
-    "message": "Captura guardada"
-  },
-  "screenshotFailedRetry": {
-    "message": "Error en la captura. Reintentar"
-  },
-  "abLoopTitle": {
-    "message": "Bucle A-B: un clic fija A, otro fija B y otro más lo borra"
-  },
-  "fineSpeedBadgeTitle": {
-    "message": "Desplázate para ajustar la velocidad (0.1x-16x)"
-  },
-  "loadMoreButton": {
-    "message": "Cargar más"
-  },
-  "popOutPlayerTitle": {
-    "message": "Player emergente (YTKit)"
-  },
-  "chapterNavPrevTitle": {
-    "message": "Capítulo anterior"
-  },
-  "chapterNavNextTitle": {
-    "message": "Capítulo siguiente"
-  },
-  "videoLoopToggleTitle": {
-    "message": "Activar o desactivar el bucle"
-  },
-  "ageRestrictedIframeTitle": {
-    "message": "Video de YouTube con restricción de edad"
-  },
-  "miniPlayerNowPlaying": {
-    "message": "Reproduciendo ahora"
-  },
-  "miniPlayerPause": {
-    "message": "Pausar video"
-  },
-  "miniPlayerPlay": {
-    "message": "Reproducir video"
-  },
-  "miniPlayerDismiss": {
-    "message": "Cerrar la barra de reproductor mini"
-  },
-  "playbackStatsToggleTitle": {
-    "message": "Mostrar u ocultar estadísticas"
-  },
-  "playbackStatsToggleAria": {
-    "message": "Mostrar u ocultar la superposición de estadísticas de reproducción"
-  },
-  "copyVideoTitleIdle": {
-    "message": "Copiar título del video"
-  },
-  "copyVideoTitleCopying": {
-    "message": "Copiando título del video…"
-  },
-  "copyVideoTitleCopied": {
-    "message": "Título del video copiado"
-  },
-  "copyVideoTitleFailed": {
-    "message": "No se pudo copiar. Reintentar"
-  },
-  "watchLaterQuickSaving": {
-    "message": "Guardando en Ver más tarde…"
-  },
-  "watchLaterQuickSaved": {
-    "message": "Guardado en Ver más tarde"
-  },
-  "watchLaterQuickFailed": {
-    "message": "No se pudo guardar en Ver más tarde"
-  },
-  "watchLaterQuickSave": {
-    "message": "Guardar en Ver más tarde"
-  },
-  "playlistSearchAria": {
-    "message": "Buscar en la lista de reproducción"
-  },
-  "channelSubCountTitleTpl": {
-    "message": "Suscriptores del canal: {count}"
-  },
-  "speedPresetsCurrentAriaTpl": {
-    "message": "Velocidad de reproducción actual {speed}"
-  },
-  "speedPresetsAria": {
-    "message": "Velocidades de reproducción predefinidas"
-  },
-  "speedPresetsTitle": {
-    "message": "Velocidades predefinidas"
-  },
-  "speedPresetsSetTitleTpl": {
-    "message": "Establecer la velocidad en {speed}x"
-  },
-  "shortsSpeedChipAriaTpl": {
-    "message": "Velocidad de los Shorts {speed}x. Haz clic para cambiarla."
-  },
-  "sbProfileTitle": {
-    "message": "Categorías de SponsorBlock"
-  },
-  "sbProfileCategorySponsor": {
-    "message": "Patrocinios"
-  },
-  "sbProfileCategoryIntro": {
-    "message": "Introducciones"
-  },
-  "sbProfileCategoryOutro": {
-    "message": "Cierres"
-  },
-  "sbProfileCategorySelfpromo": {
-    "message": "Autopromoción"
-  },
-  "sbProfileCategoryInteraction": {
-    "message": "Recordatorios de interacción"
-  },
-  "sbProfileCategoryMusicOfftopic": {
-    "message": "Sin música"
-  },
-  "sbProfileCategoryPreview": {
-    "message": "Avances"
-  },
-  "sbProfileCategoryFiller": {
-    "message": "Relleno"
-  },
-  "sbProfileCategoryHighlight": {
-    "message": "Momentos destacados"
-  },
-  "sbProfileActionSkip": {
-    "message": "saltar"
-  },
-  "sbProfileActionAllow": {
-    "message": "permitir"
-  },
-  "sbProfileSourceChannel": {
-    "message": "canal"
-  },
-  "sbProfileSourceGlobal": {
-    "message": "general"
-  },
-  "sbProfileReset": {
-    "message": "Restablecer los valores generales"
-  },
-  "sbProfileChipTitle": {
-    "message": "Haz clic para configurar las categorías de SponsorBlock de este canal"
-  },
-  "subtitleDownloadTitle": {
-    "message": "Descargar SRT (YTKit)"
-  },
-  "visualFiltersTitle": {
-    "message": "Filtros visuales"
-  },
-  "visualFiltersButtonTitle": {
-    "message": "Filtros visuales (YTKit)"
-  },
-  "redditNoVideoId": {
-    "message": "No hay ID de video en esta página."
-  },
-  "redditSearching": {
-    "message": "Buscando en Reddit…"
-  },
-  "redditNoThreads": {
-    "message": "No se encontraron hilos de Reddit sobre este video."
-  },
-  "redditDiscussionsTitle": {
-    "message": "Conversaciones de Reddit"
-  },
-  "redditLoadThreads": {
-    "message": "Cargar hilos"
-  },
-  "copyChapterMarkdownTitle": {
-    "message": "Copiar capítulos como Markdown (YTKit)"
-  },
-  "playlistQuickRemoveAria": {
-    "message": "Quitar de la lista de reproducción"
-  },
-  "transcriptAiHandoffLabel": {
-    "message": "Enviar la transcripción a una herramienta de IA"
-  },
-  "volumeWheelHint": {
-    "message": "Desplázate para cambiar el volumen"
-  },
-  "localSummaryButton": {
-    "message": "Resumen local"
-  },
-  "transcriptBatchStatePending": {
-    "message": "pendiente"
-  },
-  "transcriptBatchStateRunning": {
-    "message": "en curso"
-  },
-  "transcriptBatchStateSuccess": {
-    "message": "listo"
-  },
-  "transcriptBatchStateFailed": {
-    "message": "error"
-  },
-  "transcriptBatchCuesTplOne": {
-    "message": "{count} segmento"
-  },
-  "transcriptBatchCuesTplOther": {
-    "message": "{count} segmentos"
-  },
-  "transcriptBatchSourceCurrent": {
-    "message": "Reproduciendo"
-  },
-  "transcriptBatchSourcePlaylist": {
-    "message": "Lista"
-  },
-  "transcriptBatchSourceChannel": {
-    "message": "Canal"
-  },
-  "transcriptBatchSourceRelated": {
-    "message": "Relacionado"
-  },
-  "transcriptBatchSourceWatch": {
-    "message": "Página de reproducción"
-  },
-  "transcriptBatchSourceVisible": {
-    "message": "En pantalla"
-  },
-  "transcriptIndexSearchLocal": {
-    "message": "Buscar en el índice local de transcripciones"
-  },
-  "transcriptIndexInputAria": {
-    "message": "Buscar en el índice de transcripciones"
-  },
-  "transcriptIndexCloseAria": {
-    "message": "Cerrar la búsqueda de transcripciones"
-  },
-  "transcriptIndexClear": {
-    "message": "Borrar el índice local"
-  },
-  "transcriptIndexClearAria": {
-    "message": "Borrar el índice local de transcripciones"
-  },
-  "transcriptIndexClearConfirm": {
-    "message": "Vuelve a pulsar para confirmar"
-  },
-  "transcriptIndexClearConfirmAria": {
-    "message": "Confirmar el borrado del índice local de transcripciones"
-  },
-  "transcriptIndexClearing": {
-    "message": "Borrando…"
-  },
-  "transcriptIndexSearchButton": {
-    "message": "Buscar transcripciones"
-  },
-  "selectorHealthHitsTplOne": {
-    "message": "{count} acierto"
-  },
-  "selectorHealthHitsTplOther": {
-    "message": "{count} aciertos"
-  },
-  "selectorHealthMissesTplOne": {
-    "message": "{count} fallo"
-  },
-  "selectorHealthMissesTplOther": {
-    "message": "{count} fallos"
-  },
-  "selectorHealthErrorsTplOne": {
-    "message": "Errores: {count}"
-  },
-  "selectorHealthErrorsTplOther": {
-    "message": "Errores: {count}"
-  },
-  "selectorHealthCaptureNeeded": {
-    "message": "requiere captura"
   }
 }

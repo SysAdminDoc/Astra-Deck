@@ -158,6 +158,7 @@
         "features/look-presets/index.js",
         "features/classic-watch-layout/index.js",
         "features/hide-auto-chapters/index.js",
+        "features/shorts-controls/index.js",
         "features/channel-length-sort/index.js",
         "features/anti-translate/index.js",
         "features/video-hider/index.js",

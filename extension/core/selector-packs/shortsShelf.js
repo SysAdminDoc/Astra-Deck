@@ -23,6 +23,27 @@
                 'ytd-reel-video-renderer dislike-button-view-model',
                 'reel-action-bar-view-model dislike-button-view-model'
             ])
+        }),
+        'shorts.activeVideo': Object.freeze({
+            stable: Object.freeze([
+                'ytd-reel-video-renderer[is-active] video',
+                '#shorts-player video'
+            ]),
+            fallback: Object.freeze([])
+        }),
+        'shorts.shopStickers': Object.freeze({
+            stable: Object.freeze([
+                '.ytReelMetapanelViewModelMetapanelItem:has(> :is(yt-overlay-product-sticker, yt-shorts-disclosures-view-model))',
+                'ytd-shorts yt-overlay-product-sticker',
+                'ytd-reel-video-renderer yt-overlay-product-sticker',
+                'ytd-shorts yt-shopping-description-shelf-view-model',
+                'ytd-reel-video-renderer yt-shopping-description-shelf-view-model'
+            ]),
+            fallback: Object.freeze([
+                'ytd-reel-video-renderer ytd-merch-shelf-renderer',
+                'ytd-reel-video-renderer ytd-product-details-renderer',
+                'ytd-reel-video-renderer yt-product-card-view-model'
+            ])
         })
     });
 

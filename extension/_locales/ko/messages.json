@@ -1,9 +1,15 @@
 {
+  "abLoopTitle": {
+    "message": "A-B 반복: 클릭하면 A 설정, 다시 클릭하면 B 설정, 한 번 더 클릭하면 해제"
+  },
   "advancedFiltersHint": {
     "message": "risk:, category:, scope: 또는 profile:을 사용하세요. 공백은 필터를 결합하고 쉼표는 대안을 찾습니다."
   },
   "advancedFiltersTitle": {
     "message": "고급 필터"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "연령 제한 YouTube 동영상"
   },
   "aiCredentialDeleteFailed": {
     "message": "자격 증명을 삭제하지 못했습니다."
@@ -200,6 +206,15 @@
   "audioOnlyUnavailable": {
     "message": "오디오 전용을 사용할 수 없음"
   },
+  "autoDubbedAnnounceTpl": {
+    "message": "오디오 트랙은 {track}입니다. 원본 트랙은 플레이어 설정에서 선택할 수 있습니다."
+  },
+  "autoDubbedToastTpl": {
+    "message": "오디오: YouTube가 {track}을(를) 선택했습니다. 원하면 플레이어 설정에서 원본으로 바꾸세요."
+  },
+  "autoDubbedTrackFallback": {
+    "message": "AI 더빙 트랙"
+  },
   "bisectAbort": {
     "message": "중단하고 복원"
   },
@@ -239,6 +254,33 @@
   "bisectNothingEnabled": {
     "message": "켜져 있는 기능이 없어 검색할 대상이 없습니다."
   },
+  "bisectReportCulpritTpl": {
+    "message": "Astra Deck 기능 이진 탐색: {feature}"
+  },
+  "bisectReportNoCulprit": {
+    "message": "Astra Deck 기능 이진 탐색: 원인이 되는 단일 기능이 없습니다"
+  },
+  "bisectReportPageTpl": {
+    "message": "페이지: {page}"
+  },
+  "bisectReportSearchedTplOne": {
+    "message": "사용 중인 기능 {count}개를 {steps}에 걸쳐 조사했습니다"
+  },
+  "bisectReportSearchedTplOther": {
+    "message": "사용 중인 기능 {count}개를 {steps}에 걸쳐 조사했습니다"
+  },
+  "bisectReportStepsTplOne": {
+    "message": "{count}단계"
+  },
+  "bisectReportStepsTplOther": {
+    "message": "{count}단계"
+  },
+  "bisectReportUnknown": {
+    "message": "알 수 없음"
+  },
+  "bisectReportUnknownBrowser": {
+    "message": "알 수 없는 브라우저"
+  },
   "bisectRestoreFailed": {
     "message": "설정을 되돌리지 못했습니다. 설정을 열어 확인해 주세요."
   },
@@ -259,6 +301,45 @@
   },
   "bisectYes": {
     "message": "아직 발생함"
+  },
+  "blockTubeImportDuplicateTplOne": {
+    "message": "{count}개는 이미 있음"
+  },
+  "blockTubeImportDuplicateTplOther": {
+    "message": "{count}개는 이미 있음"
+  },
+  "blockTubeImportInvalidTplOne": {
+    "message": "{count}개 잘못됨"
+  },
+  "blockTubeImportInvalidTplOther": {
+    "message": "{count}개 잘못됨"
+  },
+  "blockTubeImportNothingTpl": {
+    "message": "{summary}. 변경된 내용이 없습니다."
+  },
+  "blockTubeImportOverLimitTplOne": {
+    "message": "{count}개 한도 초과"
+  },
+  "blockTubeImportOverLimitTplOther": {
+    "message": "{count}개 한도 초과"
+  },
+  "blockTubeImportSummaryTpl": {
+    "message": "BlockTube 백업: {summary}"
+  },
+  "blockTubeImportTooLarge": {
+    "message": "이 BlockTube 백업은 8 MB를 넘어서 아무것도 가져오지 않았습니다."
+  },
+  "blockTubeImportUnsupportedTplOne": {
+    "message": "{count}개 지원 안 됨"
+  },
+  "blockTubeImportUnsupportedTplOther": {
+    "message": "{count}개 지원 안 됨"
+  },
+  "blockTubeImportValidTplOne": {
+    "message": "필터 {count}개 추가됨"
+  },
+  "blockTubeImportValidTplOther": {
+    "message": "필터 {count}개 추가됨"
   },
   "blockedWatchAllowOnce": {
     "message": "한 번만 허용"
@@ -317,43 +398,6 @@
   },
   "bulkHiddenTpl": {
     "message": "동영상 {count}개를 숨겼습니다"
-  },
-  "feature_presetAstraLook_desc": {
-    "message": "각진 모서리, 왼쪽 사이드바 없음, 더 촘촘한 그리드, 새로 디자인한 시청 페이지, Player Dock, Theater Split. 끄면 이전 값으로 돌아갑니다."
-  },
-  "feature_presetAstraLook_name": {
-    "message": "Astra Look"
-  },
-  "feature_presetClassicLook_desc": {
-    "message": "YouTube 본래의 레이아웃입니다. 둥근 모서리, 사이드바, 아바타, 관련 동영상과 설명을 표시하며 Astra의 정리 기능은 계속 켜져 있습니다. 끄면 이전 값으로 돌아갑니다."
-  },
-  "feature_presetClassicLook_name": {
-    "message": "클래식 YouTube"
-  },
-  "presetAstraLookOff": {
-    "message": "Astra Look을 껐습니다. 이전 값을 복원했습니다.",
-    "description": "Toast when the Astra Look preset is disabled"
-  },
-  "presetAstraLookOn": {
-    "message": "Astra Look을 적용했습니다. 끄면 되돌아갑니다.",
-    "description": "Toast when the Astra Look preset is enabled"
-  },
-  "presetClassicLookOff": {
-    "message": "클래식 YouTube 모양을 껐습니다. 이전 값을 복원했습니다.",
-    "description": "Toast when the Classic YouTube preset is disabled"
-  },
-  "presetClassicLookOn": {
-    "message": "클래식 YouTube 모양을 적용했습니다. 끄면 되돌아갑니다.",
-    "description": "Toast when the Classic YouTube preset is enabled"
-  },
-  "settingsSectionShape": {
-    "message": "모서리"
-  },
-  "settingsSectionStartingLook": {
-    "message": "시작 모양"
-  },
-  "videoHiderHideAllSweepingTpl": {
-    "message": "동영상 {count}개를 숨겼습니다. 나머지는 로드되는 대로 숨깁니다."
   },
   "bulkHide": {
     "message": "숨기기"
@@ -502,6 +546,33 @@
   "channelAgeScheduledForTpl": {
     "message": "{date}에 예약됨"
   },
+  "channelLengthSort_option": {
+    "message": "길이"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "채널 구독자: {count}"
+  },
+  "chapterNavLastChapter": {
+    "message": "마지막 챕터입니다"
+  },
+  "chapterNavNextTitle": {
+    "message": "다음 챕터"
+  },
+  "chapterNavPrevTitle": {
+    "message": "이전 챕터"
+  },
+  "chapterSkippedToastTpl": {
+    "message": "건너뜀: \"{title}\""
+  },
+  "chaptersCopiedMarkdownTplOne": {
+    "message": "챕터 {count}개를 마크다운으로 복사했습니다"
+  },
+  "chaptersCopiedMarkdownTplOther": {
+    "message": "챕터 {count}개를 마크다운으로 복사했습니다"
+  },
+  "chaptersNoneFound": {
+    "message": "챕터를 찾을 수 없습니다"
+  },
   "clearFilterAria": {
     "message": "빠른 토글 필터 지우기"
   },
@@ -526,6 +597,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author}님의 차단을 해제했습니다"
   },
+  "commentCreatorBadge": {
+    "message": "작성자"
+  },
   "commentDuplicateHide": {
     "message": "비슷한 댓글 숨기기"
   },
@@ -537,6 +611,39 @@
   },
   "commentHeatLikesTplOther": {
     "message": "좋아요 {count}개"
+  },
+  "commentNavAria": {
+    "message": "댓글 스레드 네비게이터"
+  },
+  "commentNavFilterTitleTpl": {
+    "message": "검색 필터: {query}"
+  },
+  "commentNavLabel": {
+    "message": "스레드 네비게이터"
+  },
+  "commentNavNext": {
+    "message": "다음"
+  },
+  "commentNavNextTitle": {
+    "message": "다음에 보이는 댓글 스레드로 이동"
+  },
+  "commentNavNoMatches": {
+    "message": "일치하는 스레드가 없습니다"
+  },
+  "commentNavPrevious": {
+    "message": "이전"
+  },
+  "commentNavPreviousTitle": {
+    "message": "이전에 보이는 댓글 스레드로 이동"
+  },
+  "commentNavThreadsReady": {
+    "message": "보이는 스레드 준비됨"
+  },
+  "commentRepliesCollapse": {
+    "message": "답글 접기"
+  },
+  "commentRepliesExpand": {
+    "message": "답글 펼치기"
   },
   "commentRepliesLoadedTplOne": {
     "message": "답글 {count}개"
@@ -577,6 +684,9 @@
   "commentSearchEyebrow": {
     "message": "댓글에서 찾기"
   },
+  "commentSearchMatchPositionTpl": {
+    "message": "일치 항목 {current}/{total}"
+  },
   "commentSearchNavigatorHint": {
     "message": "댓글 탐색기의 다음 또는 이전을 사용해 일치 항목 사이를 이동하세요."
   },
@@ -604,83 +714,14 @@
   "commentSearchSyncHint": {
     "message": "새 댓글이 들어오면 검색창도 자동으로 동기화됩니다."
   },
+  "commentSearchThreadPositionTpl": {
+    "message": "스레드 {current}/{total}"
+  },
+  "commentSearchThreadsReadyTpl": {
+    "message": "스레드 {total}개 중 {visible}개 준비됨"
+  },
   "commentSearchWaiting": {
     "message": "댓글을 불러오는 중입니다…"
-  },
-  "commentNavNoMatches": {
-    "message": "일치하는 스레드가 없습니다"
-  },
-  "commentNavThreadsReady": {
-    "message": "보이는 스레드 준비됨"
-  },
-  "commentNavFilterTitleTpl": {
-    "message": "검색 필터: {query}"
-  },
-  "quickLinksInvalidUrlNote": {
-    "message": "/로 시작하는 경로나 https://로 시작하는 전체 URL을 입력하세요."
-  },
-  "commentNavAria": {
-    "message": "댓글 스레드 네비게이터"
-  },
-  "commentNavLabel": {
-    "message": "스레드 네비게이터"
-  },
-  "commentNavPrevious": {
-    "message": "이전"
-  },
-  "commentNavNext": {
-    "message": "다음"
-  },
-  "commentNavPreviousTitle": {
-    "message": "이전에 보이는 댓글 스레드로 이동"
-  },
-  "commentNavNextTitle": {
-    "message": "다음에 보이는 댓글 스레드로 이동"
-  },
-  "quickLinksRemove": {
-    "message": "삭제"
-  },
-  "quickLinksEdit": {
-    "message": "편집"
-  },
-  "quickLinksEditTitle": {
-    "message": "링크 편집"
-  },
-  "quickLinksEditAria": {
-    "message": "런처 링크 편집"
-  },
-  "quickLinksLabelPlaceholder": {
-    "message": "이름…"
-  },
-  "quickLinksLabelAria": {
-    "message": "런처 링크 이름"
-  },
-  "quickLinksUrlPlaceholder": {
-    "message": "/경로 또는 URL…"
-  },
-  "quickLinksUrlAria": {
-    "message": "런처 링크 대상"
-  },
-  "quickLinksAdd": {
-    "message": "추가"
-  },
-  "quickLinksAddAria": {
-    "message": "런처 링크 추가"
-  },
-  "quickLinksSettings": {
-    "message": "설정"
-  },
-  "quickLinksSettingsTitle": {
-    "message": "설정 열기"
-  },
-  "quickLinksSettingsAriaTpl": {
-    "message": "{brand} 설정 열기"
-  },
-  "chaptersNoneFound": {
-    "message": "챕터를 찾을 수 없습니다"
-  },
-  "chapterNavLastChapter": {
-    "message": "마지막 챕터입니다"
   },
   "commentSearchWaitingForQuery": {
     "message": "“{query}”에 대한 댓글을 불러오는 중입니다…"
@@ -757,6 +798,9 @@
   "commonUntitled": {
     "message": "제목 없음"
   },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "로컬 다운로드"
+  },
   "contextNoteAnyTab": {
     "message": "빠른 토글이 저장되었으며 YouTube가 열리면 동기화됩니다."
   },
@@ -783,6 +827,21 @@
   },
   "controlSingular": {
     "message": "컨트롤"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "챕터를 Markdown으로 복사 (YTKit)"
+  },
+  "copyVideoTitleCopied": {
+    "message": "동영상 제목을 복사했습니다"
+  },
+  "copyVideoTitleCopying": {
+    "message": "동영상 제목 복사 중…"
+  },
+  "copyVideoTitleFailed": {
+    "message": "복사 실패. 다시 시도"
+  },
+  "copyVideoTitleIdle": {
+    "message": "동영상 제목 복사"
   },
   "dataFlowActive": {
     "message": "활성"
@@ -850,6 +909,48 @@
   "dataMgmtAria": {
     "message": "데이터 관리"
   },
+  "deArrowCasualIgnored": {
+    "message": "무시됨"
+  },
+  "deArrowChannelChipTitle": {
+    "message": "클릭하면 이 채널의 DeArrow 모드를 바꿉니다(DeArrow / 원본 / 끔)"
+  },
+  "deArrowChannelChipTpl": {
+    "message": "DeArrow: {mode}"
+  },
+  "deArrowChannelOverrideToastTpl": {
+    "message": "이 채널의 DeArrow를 \"{mode}\"(으)로 설정했습니다."
+  },
+  "deArrowCoverEnd": {
+    "message": "끝 부분의 정지 이미지"
+  },
+  "deArrowCoverMiddle": {
+    "message": "중간 부분의 정지 이미지"
+  },
+  "deArrowCoverOriginal": {
+    "message": "원본 유지"
+  },
+  "deArrowCoverRandom": {
+    "message": "임의 프레임 (DeArrow)"
+  },
+  "deArrowCoverStart": {
+    "message": "시작 부분의 정지 이미지"
+  },
+  "deArrowModeDearrow": {
+    "message": "DeArrow"
+  },
+  "deArrowModeOff": {
+    "message": "끔"
+  },
+  "deArrowModeOriginal": {
+    "message": "원본"
+  },
+  "deArrowTitleReplacedTpl": {
+    "message": "DeArrow가 제목을 바꿨습니다: {title}"
+  },
+  "diagnosticsMenuCopyFailed": {
+    "message": "진단을 복사할 수 없습니다. 설정 패널을 열고 사이드바 아래쪽의 버그 버튼을 사용하세요."
+  },
   "dlCobaltButtonTitle": {
     "message": "Astra Downloader가 오프라인일 때 자체 호스팅 Cobalt 인스턴스 사용"
   },
@@ -868,32 +969,11 @@
   "dlCobaltRunningSkip": {
     "message": "Astra Downloader가 실행 중이므로 대체 기능을 건너뜁니다."
   },
-  "dlFailureTpl": {
-    "message": "Astra Downloader: {error} · {advice}"
-  },
   "dlFailureClientApiTooOld": {
     "message": "이 Astra Deck은 설치된 Astra Downloader가 허용하는 버전보다 오래되었습니다."
   },
   "dlFailureClientApiTooOldAdvice": {
     "message": "Astra Deck 확장 프로그램을 업데이트한 후 다시 시도하세요."
-  },
-  "dlFailurePoTokenRequired": {
-    "message": "이 동영상에는 YouTube의 PO token이 필요합니다."
-  },
-  "dlFailurePoTokenRequiredAdvice": {
-    "message": "127.0.0.1:4416에서 PO token 제공자를 시작한 후 다시 시도하세요."
-  },
-  "dlFailurePoProviderStale": {
-    "message": "PO token 제공자가 만료되었거나 사용할 수 없는 토큰을 반환했습니다."
-  },
-  "dlFailurePoProviderStaleAdvice": {
-    "message": "bgutil-ytdlp-pot-provider를 업데이트하거나 다시 시작한 후 다시 시도하세요."
-  },
-  "dlFailureSabrLimited": {
-    "message": "이 동영상은 현재 SABR 제한을 받고 있습니다."
-  },
-  "dlFailureSabrLimitedAdvice": {
-    "message": "SABR 지원이 추가되면 yt-dlp를 업데이트하거나, YouTube가 표준 형식을 제공할 때 다시 시도하세요."
   },
   "dlFailureDenoRuntimeMissing": {
     "message": "이 yt-dlp 빌드에는 Deno가 필요합니다."
@@ -907,59 +987,11 @@
   "dlFailureDenoRuntimeUnsupportedAdvice": {
     "message": "Deno를 2.3.0 이상으로 업그레이드하거나 Deno 상태 필을 클릭해 함께 제공되는 런타임을 준비하세요."
   },
-  "dlFailureJsRuntimeMissing": {
-    "message": "이 yt-dlp 빌드에는 JavaScript 런타임이 필요합니다."
-  },
-  "dlFailureJsRuntimeMissingAdvice": {
-    "message": "Deno를 준비하거나, Node 22+를 설치하고 Astra Downloader 설정에서 선택하세요."
-  },
-  "dlFailureJsRuntimeUnverified": {
-    "message": "선택한 JavaScript 런타임을 확인할 수 없습니다."
-  },
-  "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "Astra Downloader에서 런타임을 복구하거나 교체한 후 다시 시도하세요."
-  },
-  "dlFailureJsRuntimeUnsupported": {
-    "message": "선택한 JavaScript 런타임을 업데이트해야 합니다."
-  },
-  "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "Deno 2.3+ 또는 Node 22+로 업그레이드한 후 다시 시도하세요."
-  },
   "dlFailureEjsRuntimeNotReady": {
     "message": "JavaScript 런타임이 yt-dlp 준비 검사를 통과하지 못했습니다."
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
     "message": "Astra Downloader에서 선택한 런타임을 복구하거나 교체한 후 다시 시도하세요."
-  },
-  "dlFailureSignInRequired": {
-    "message": "이 동영상은 YouTube에 로그인한 브라우저에서만 접근할 수 있습니다."
-  },
-  "dlFailureSignInRequiredAdvice": {
-    "message": "YouTube에 로그인하고 쿠키 전달을 허용한 후 다시 시도하세요."
-  },
-  "dlFailureFfmpegMissingOrStale": {
-    "message": "ffmpeg가 없거나 오래되었거나, 병합 중에 실패했습니다."
-  },
-  "dlFailureFfmpegMissingOrStaleAdvice": {
-    "message": "다시 시도하기 전에 Astra Downloader에서 ffmpeg를 새로 고치세요."
-  },
-  "dlFailureNetworkUnreachable": {
-    "message": "Astra Downloader가 YouTube 또는 필요한 제공자에 연결하지 못했습니다."
-  },
-  "dlFailureNetworkUnreachableAdvice": {
-    "message": "네트워크, VPN, 방화벽, 제공자 프로세스를 확인한 후 다시 시도하세요."
-  },
-  "dlFailureNativeChannelRequired": {
-    "message": "Astra Downloader가 실행 중이지만 비공개 토큰을 이 브라우저와 공유할 수 없습니다."
-  },
-  "dlFailureNativeChannelRequiredAdvice": {
-    "message": "아래 패널의 설치 파일 다운로드로 업데이트한 다음 다시 확인을 선택하세요."
-  },
-  "dlFailureUserscriptPairingRequired": {
-    "message": "Astra Downloader가 실행 중이지만 아직 유저스크립트와 페어링되지 않았습니다."
-  },
-  "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "Astra Downloader에서 브라우저 확장 프로그램을 열고 Pair userscript를 선택한 다음, 아래의 다시 확인을 선택하세요."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader가 실행 중이지만 아직 이 Astra Deck과 페어링되지 않았습니다."
@@ -969,6 +1001,75 @@
   },
   "dlFailureFallbackAdvice": {
     "message": "Astra Downloader 진단을 연 다음 다시 시도하세요."
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg가 없거나 오래되었거나, 병합 중에 실패했습니다."
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "다시 시도하기 전에 Astra Downloader에서 ffmpeg를 새로 고치세요."
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "이 yt-dlp 빌드에는 JavaScript 런타임이 필요합니다."
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "Deno를 준비하거나, Node 22+를 설치하고 Astra Downloader 설정에서 선택하세요."
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "선택한 JavaScript 런타임을 업데이트해야 합니다."
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "Deno 2.3+ 또는 Node 22+로 업그레이드한 후 다시 시도하세요."
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "선택한 JavaScript 런타임을 확인할 수 없습니다."
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "Astra Downloader에서 런타임을 복구하거나 교체한 후 다시 시도하세요."
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader가 실행 중이지만 비공개 토큰을 이 브라우저와 공유할 수 없습니다."
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "아래 패널의 설치 파일 다운로드로 업데이트한 다음 다시 확인을 선택하세요."
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader가 YouTube 또는 필요한 제공자에 연결하지 못했습니다."
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "네트워크, VPN, 방화벽, 제공자 프로세스를 확인한 후 다시 시도하세요."
+  },
+  "dlFailurePoProviderStale": {
+    "message": "PO token 제공자가 만료되었거나 사용할 수 없는 토큰을 반환했습니다."
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "bgutil-ytdlp-pot-provider를 업데이트하거나 다시 시작한 후 다시 시도하세요."
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "이 동영상에는 YouTube의 PO token이 필요합니다."
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "127.0.0.1:4416에서 PO token 제공자를 시작한 후 다시 시도하세요."
+  },
+  "dlFailureSabrLimited": {
+    "message": "이 동영상은 현재 SABR 제한을 받고 있습니다."
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "SABR 지원이 추가되면 yt-dlp를 업데이트하거나, YouTube가 표준 형식을 제공할 때 다시 시도하세요."
+  },
+  "dlFailureSignInRequired": {
+    "message": "이 동영상은 YouTube에 로그인한 브라우저에서만 접근할 수 있습니다."
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "YouTube에 로그인하고 쿠키 전달을 허용한 후 다시 시도하세요."
+  },
+  "dlFailureTpl": {
+    "message": "Astra Downloader: {error} · {advice}"
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader가 실행 중이지만 아직 유저스크립트와 페어링되지 않았습니다."
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "Astra Downloader에서 브라우저 확장 프로그램을 열고 Pair userscript를 선택한 다음, 아래의 다시 확인을 선택하세요."
   },
   "dlFormatAudio320": {
     "message": "320kbps, 범용"
@@ -1047,6 +1148,24 @@
   },
   "dlHealthRegionAria": {
     "message": "다운로더 상태"
+  },
+  "dlHealthRuntimeBundledTpl": {
+    "message": "{status}(번들)"
+  },
+  "dlHealthRuntimeMissing": {
+    "message": "없음"
+  },
+  "dlHealthRuntimeReady": {
+    "message": "준비됨"
+  },
+  "dlHealthRuntimeRepairTitleTpl": {
+    "message": "설정된 {runtime} 런타임 복구"
+  },
+  "dlHealthRuntimeRepairTpl": {
+    "message": "{version} · 복구"
+  },
+  "dlHealthRuntimeUnverified": {
+    "message": "확인 안 됨"
   },
   "dlHealthSabrLimitedTitle": {
     "message": "일부 YouTube 동영상은 yt-dlp가 아직 기본적으로 다운로드할 수 없는 SABR 전용 포맷을 사용합니다. yt-dlp 이슈 #12482를 참고하세요."
@@ -1273,9 +1392,39 @@
   "dlInstallUserscriptPairDesc": {
     "message": "Astra Downloader가 실행 중이며 유저스크립트와 한 번 페어링해야 합니다. Astra Downloader에서 브라우저 확장 프로그램을 열고 Pair userscript를 선택한 다음, 2분 안에 여기서 다시 확인을 선택하세요. 페어링에는 Astra Downloader 2.16.0 이상이 필요하며, 아래 설치 파일 다운로드로 설치할 수 있습니다."
   },
+  "dlInstallerReadyCopiedTpl": {
+    "message": "설치 파일이 준비되었습니다. {hint} 대체 명령도 복사했습니다."
+  },
+  "dlInstallerReadyTpl": {
+    "message": "설치 파일이 준비되었습니다. {hint}"
+  },
+  "dlInstallerRunHint": {
+    "message": "다운로드 폴더를 열고 설치 파일을 더블클릭하여 설치하세요."
+  },
   "dlLocalOptionsTitle": {
     "message": "로컬 다운로드 옵션 표시",
     "description": "Tooltip and label for the injected watch-page download button"
+  },
+  "dlOpenFolder": {
+    "message": "폴더 열기"
+  },
+  "dlOpenFolderAria": {
+    "message": "다운로드한 파일을 파일 탐색기에서 표시"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "폴더를 열 수 없어 경로를 복사했습니다."
+  },
+  "dlOpenFolderFailed": {
+    "message": "폴더를 열 수 없습니다."
+  },
+  "dlOpenFolderGone": {
+    "message": "해당 폴더가 더 이상 없습니다."
+  },
+  "dlOpenFolderMoved": {
+    "message": "파일이 이동되었거나 이름이 바뀌어 대신 폴더를 열었습니다."
+  },
+  "dlOpenFolderOpened": {
+    "message": "파일 탐색기에서 열었습니다"
   },
   "dlPopupAria": {
     "message": "다운로드 옵션"
@@ -1457,6 +1606,9 @@
   "dlProgressBadgeVideo": {
     "message": "비디오 다운로드"
   },
+  "dlProgressCancelledCopy": {
+    "message": "이 다운로드는 Astra Downloader에서 취소되었습니다."
+  },
   "dlProgressCompleteCopy": {
     "message": "Astra Downloader가 성공적으로 완료되었습니다."
   },
@@ -1465,6 +1617,12 @@
   },
   "dlProgressConnectVideo": {
     "message": "Astra Downloader에 연결 중."
+  },
+  "dlProgressCopyPath": {
+    "message": "경로 복사"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "다운로드가 저장된 위치 복사"
   },
   "dlProgressDismissAria": {
     "message": "다운로드 진행률 닫기"
@@ -1496,6 +1654,9 @@
   "dlProgressLostTrackTitle": {
     "message": "이 다운로드를 추적할 수 없음"
   },
+  "dlProgressPathCopied": {
+    "message": "위치를 복사했습니다"
+  },
   "dlProgressPreparing": {
     "message": "다운로드 준비 중…"
   },
@@ -1508,8 +1669,14 @@
   "dlProgressReconnectingCopy": {
     "message": "Astra Downloader에 잠시 문제가 발생했습니다. 자동으로 재시도 중입니다."
   },
+  "dlProgressSavedTo": {
+    "message": "저장 위치"
+  },
   "dlProgressSkippedDefault": {
     "message": "아무것도 다운로드되지 않았습니다."
+  },
+  "dlProgressStateCancelled": {
+    "message": "취소됨"
   },
   "dlProgressStateComplete": {
     "message": "완료"
@@ -1517,8 +1684,14 @@
   "dlProgressStateDownloading": {
     "message": "다운로드 중"
   },
+  "dlProgressStateEmbedding": {
+    "message": "메타데이터 삽입 중"
+  },
   "dlProgressStateError": {
     "message": "오류"
+  },
+  "dlProgressStateExtracting": {
+    "message": "오디오 추출 중"
   },
   "dlProgressStateFailed": {
     "message": "실패"
@@ -1528,6 +1701,9 @@
   },
   "dlProgressStateLost": {
     "message": "연결 끊김"
+  },
+  "dlProgressStateMerging": {
+    "message": "병합 중"
   },
   "dlProgressStateNeedsAttention": {
     "message": "주의 필요"
@@ -1544,29 +1720,14 @@
   "dlProgressStateSkipped": {
     "message": "건너뜀"
   },
-  "dlProgressStateUnknown": {
-    "message": "상태 알 수 없음"
-  },
-  "dlProgressStateMerging": {
-    "message": "병합 중"
-  },
-  "dlProgressStateExtracting": {
-    "message": "오디오 추출 중"
-  },
-  "dlProgressStateEmbedding": {
-    "message": "메타데이터 삽입 중"
+  "dlProgressStateTranscribing": {
+    "message": "자막 생성 중"
   },
   "dlProgressStateTrimming": {
     "message": "자르는 중"
   },
-  "dlProgressStateTranscribing": {
-    "message": "자막 생성 중"
-  },
-  "dlProgressStateCancelled": {
-    "message": "취소됨"
-  },
-  "dlProgressCancelledCopy": {
-    "message": "이 다운로드는 Astra Downloader에서 취소되었습니다."
+  "dlProgressStateUnknown": {
+    "message": "상태 알 수 없음"
   },
   "dlProgressWaiting": {
     "message": "대기 중"
@@ -1601,14 +1762,44 @@
   "dlStreamWarning": {
     "message": "URL은 수명이 짧아 브라우저에서 작동하지 않을 수 있습니다. 대신 Astra Downloader를 사용하거나 yt-dlp/VLC로 전달하세요."
   },
+  "dlWatchActionLabel": {
+    "message": "다운로드"
+  },
   "dualSubtitleLanguageAuto": {
     "message": "자동 대체 언어"
   },
   "dualSubtitleTrackAria": {
     "message": "보조 자막"
   },
+  "dwBreakBadgeTpl": {
+    "message": "{minutes}분 시청 중"
+  },
+  "dwBreakHint": {
+    "message": "다시 시작하기를 선택할 때까지 재생이 일시중지됩니다."
+  },
+  "dwBreakMessageTplOne": {
+    "message": "{minutes}분째 시청 중입니다. 계속하기 전에 눈을 쉬게 하고, 스트레칭을 하거나 잠시 화면에서 눈을 떼 보세요."
+  },
+  "dwBreakMessageTplOther": {
+    "message": "{minutes}분째 시청 중입니다. 계속하기 전에 눈을 쉬게 하고, 스트레칭을 하거나 잠시 화면에서 눈을 떼 보세요."
+  },
   "dwBreakTitle": {
     "message": "잠시 쉬세요"
+  },
+  "dwDailyLimitBadgeTpl": {
+    "message": "오늘 {minutes}분"
+  },
+  "dwDailyLimitDismissButton": {
+    "message": "내일까지 닫기"
+  },
+  "dwDailyLimitHint": {
+    "message": "이 알림을 닫으면 다음 현지 날짜가 시작될 때까지 다시 표시되지 않습니다."
+  },
+  "dwDailyLimitMessageTplOne": {
+    "message": "오늘 {minutes}분 시청했습니다. 남은 하루는 쉬거나, 내일 초기화된 상태로 다시 오세요."
+  },
+  "dwDailyLimitMessageTplOther": {
+    "message": "오늘 {minutes}분 시청했습니다. 남은 하루는 쉬거나, 내일 초기화된 상태로 다시 오세요."
   },
   "dwDailyLimitTitle": {
     "message": "일일 한도에 도달했습니다"
@@ -1669,6 +1860,9 @@
   "extName": {
     "message": "Astra Deck",
     "description": "The extension name displayed in the browser UI."
+  },
+  "externalHealthAgeNever": {
+    "message": "없음"
   },
   "externalHealthAria": {
     "message": "외부 API 상태"
@@ -1822,15 +2016,6 @@
   },
   "featureHealthStatusStarting": {
     "message": "시작하는 중"
-  },
-  "privateMemoryNotice": {
-    "message": "비공개 창: 여기서 만든 시청 진행 상황, 기록, Watch Feed 변경, 북마크는 창을 닫을 때까지만 유지됩니다. 복사, 내보내기, 다운로드는 계속 사용할 수 있습니다."
-  },
-  "privateMemoryUnknownNotice": {
-    "message": "Astra가 비공개 창인지 알 수 없어 시청 진행 상황, 기록, Watch Feed 변경, 북마크는 이 탭을 닫을 때까지만 유지됩니다."
-  },
-  "privateImportHeldNotice": {
-    "message": "비공개 창이므로 가져온 기록, Watch Feed, 북마크는 창을 닫을 때까지만 유지됩니다."
   },
   "featureHealthTitle": {
     "message": "기능 상태"
@@ -2192,6 +2377,12 @@
   "feature_channelAgeDisplay_name": {
     "message": "동영상 게시 기간 표시"
   },
+  "feature_channelLengthSort_desc": {
+    "message": "채널 동영상 탭의 정렬 메뉴에 길이를 추가합니다. 선택하면 모든 동영상을 불러와 긴 동영상부터 보여 줍니다."
+  },
+  "feature_channelLengthSort_name": {
+    "message": "채널 동영상을 길이순으로 정렬"
+  },
   "feature_channelSubCount_desc": {
     "message": "동영상 아래에 채널 구독자 수를 더 눈에 띄게 표시"
   },
@@ -2504,11 +2695,65 @@
   "feature_daCacheTTL_name": {
     "message": "캐시 유지 시간"
   },
+  "feature_daCasualClever_desc": {
+    "message": "캐주얼 모드에서 원래 제목을 유지하는 '재치 있음' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
+  },
+  "feature_daCasualClever_name": {
+    "message": "캐주얼 투표: 재치 있음"
+  },
+  "feature_daCasualCreative_desc": {
+    "message": "캐주얼 모드에서 원래 제목을 유지하는 '창의적' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
+  },
+  "feature_daCasualCreative_name": {
+    "message": "캐주얼 투표: 창의적"
+  },
+  "feature_daCasualDescriptive_desc": {
+    "message": "캐주얼 모드에서 원래 제목을 유지하는 '설명적' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
+  },
+  "feature_daCasualDescriptive_name": {
+    "message": "캐주얼 투표: 설명적"
+  },
+  "feature_daCasualFormat_desc": {
+    "message": "캐주얼 모드에서 투표자가 인정한 원래 제목도 다듬습니다."
+  },
+  "feature_daCasualFormat_name": {
+    "message": "인정된 원래 제목도 다듬기"
+  },
+  "feature_daCasualFunny_desc": {
+    "message": "캐주얼 모드에서 원래 제목을 유지하는 '재미있음' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
+  },
+  "feature_daCasualFunny_name": {
+    "message": "캐주얼 투표: 재미있음"
+  },
+  "feature_daCasualOriginalThumb_desc": {
+    "message": "캐주얼 모드에서 원래 제목이 인정되면 크리에이터의 썸네일도 그대로 둡니다."
+  },
+  "feature_daCasualOriginalThumb_name": {
+    "message": "썸네일도 그대로 두기"
+  },
+  "feature_daCasualOther_desc": {
+    "message": "캐주얼 모드에서 원래 제목을 유지하는 '기타' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
+  },
+  "feature_daCasualOther_name": {
+    "message": "캐주얼 투표: 기타"
+  },
+  "feature_daCleanEmojis_desc": {
+    "message": "DeArrow가 다듬는 제목에서 이모지와 장식 글자를 지웁니다."
+  },
+  "feature_daCleanEmojis_name": {
+    "message": "이모지 제거"
+  },
   "feature_daFallbackFormat_desc": {
     "message": "크라우드소싱 제출이 없을 때 원본 제목의 형식 지정"
   },
   "feature_daFallbackFormat_name": {
     "message": "원본 제목 형식"
+  },
+  "feature_daHideWhileFetching_desc": {
+    "message": "DeArrow가 응답할 때까지 카드의 제목과 썸네일을 숨겨서 낚시성 제목이 잠깐도 보이지 않게 합니다. 응답이 없으면 7초 뒤에 다시 나타납니다."
+  },
+  "feature_daHideWhileFetching_name": {
+    "message": "불러오는 동안 숨기기"
   },
   "feature_daReplaceThumbs_desc": {
     "message": "어그로 썸네일을 동영상 스크린샷으로 교체"
@@ -2575,6 +2820,12 @@
   },
   "feature_daThumbFallback_name": {
     "message": "제출 없는 썸네일"
+  },
+  "feature_daThumbSaturation_desc": {
+    "message": "DeArrow가 처리하는 카드의 썸네일 색을 옅게 합니다. 0%는 흑백입니다."
+  },
+  "feature_daThumbSaturation_name": {
+    "message": "썸네일 채도"
   },
   "feature_daTitleFormat_desc": {
     "message": "교체 제목의 형식 지정 방법"
@@ -2779,6 +3030,14 @@
   },
   "feature_feedTriageProfile_name": {
     "message": "피드 정리 프로필"
+  },
+  "feature_filmotTitleRestore_desc": {
+    "message": "재생목록 메뉴에서 '사용할 수 없는 동영상 표시'를 켜면 삭제되었거나 비공개인 동영상의 제목을 복원합니다. 도구 모음 팝업에서 설정한 본인의 API 키로 해당 동영상 ID를 Filmot에 보냅니다. 키가 없으면 각 행에 Filmot의 해당 동영상 페이지 링크가 표시됩니다.",
+    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
+  },
+  "feature_filmotTitleRestore_name": {
+    "message": "삭제된 동영상 제목 복원",
+    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
   },
   "feature_fineSpeedControl_desc": {
     "message": "속도 범위를 0.1x~16x, 0.05x 단위로 확장합니다. 속도 배지 위에서 스크롤하여 조정합니다."
@@ -3062,6 +3321,12 @@
   "feature_hideAskAi_name": {
     "message": "AI에게 질문 숨기기"
   },
+  "feature_hideAutoChapters_desc": {
+    "message": "YouTube가 자동으로 만든 챕터를 진행 표시줄과 챕터 패널에서 없앱니다. 크리에이터가 설명란에 작성한 챕터는 그대로 남습니다."
+  },
+  "feature_hideAutoChapters_name": {
+    "message": "AI 챕터 숨기기"
+  },
   "feature_hideAutoplayToggle_desc": {
     "message": "플레이어 컨트롤에서 자동재생 토글 스위치 제거"
   },
@@ -3176,12 +3441,6 @@
   "feature_hideLatestPosts_name": {
     "message": "최근 게시물 숨기기"
   },
-  "feature_hideThumbnailBadges_desc": {
-    "message": "동영상 카드의 \"새 동영상\", \"4K\", \"CC\" 배지를 숨깁니다. 재생 시간과 시청 표시줄은 유지됩니다."
-  },
-  "feature_hideThumbnailBadges_name": {
-    "message": "썸네일 배지 숨기기"
-  },
   "feature_hideLiveChatEngagement_desc": {
     "message": "실시간 채팅의 참여 유도 프롬프트 제거"
   },
@@ -3278,6 +3537,12 @@
   "feature_hideSearchSidebar_name": {
     "message": "검색 사이드바 숨기기"
   },
+  "feature_hideShortsShopStickers_desc": {
+    "message": "YouTube Shorts 위에 표시되는 쇼핑 스티커, 광고 표시 태그 및 제품 카드를 숨깁니다."
+  },
+  "feature_hideShortsShopStickers_name": {
+    "message": "Shorts 쇼핑 스티커 숨기기"
+  },
   "feature_hideSidebar_desc": {
     "message": "왼쪽 탐색 사이드바 완전히 제거"
   },
@@ -3289,6 +3554,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "레이아웃 옵션 숨기기"
+  },
+  "feature_hideThumbnailBadges_desc": {
+    "message": "동영상 카드의 \"새 동영상\", \"4K\", \"CC\" 배지를 숨깁니다. 재생 시간과 시청 표시줄은 유지됩니다."
+  },
+  "feature_hideThumbnailBadges_name": {
+    "message": "썸네일 배지 숨기기"
   },
   "feature_hideVideoEndContent_desc": {
     "message": "동영상이 끝날 때 종료 카드, 최종 화면, 주석, 동영상 그리드를 제거합니다. 최종 화면 카드 숨기기의 상위 기능입니다."
@@ -3319,6 +3590,18 @@
   },
   "feature_hideVideosLowSignalMinViews_name": {
     "message": "저반응 조회수 기준"
+  },
+  "feature_hideVideosMadeWithAiFilter_desc": {
+    "message": "YouTube가 AI로 제작되었다고 표시한 동영상을 숨깁니다. 동영상을 열 때 Astra가 라벨을 기억하고, 이후 모든 곳에서 해당 동영상 카드를 숨깁니다. 아무것도 전송하지 않습니다."
+  },
+  "feature_hideVideosMadeWithAiFilter_name": {
+    "message": "'AI로 제작' 라벨"
+  },
+  "feature_hideVideosMadeWithAiLookups_desc": {
+    "message": "'AI로 제작' 라벨과 함께 작동합니다. 각 카드의 라벨을 YouTube에 물어 라벨이 붙은 동영상을 열기 전에 숨깁니다. 카드당 작은 요청 하나, 한 번에 네 개까지, 쿠키 없이 보냅니다."
+  },
+  "feature_hideVideosMadeWithAiLookups_name": {
+    "message": "AI 라벨 조회"
   },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "제목, 설명 또는 채널 텍스트에 합성 내레이션을 나타내는 명확한 표시가 있는 카드를 숨깁니다. 네트워크나 크라우드 데이터베이스 없이 로컬에서 실행됩니다."
@@ -3728,6 +4011,18 @@
   "feature_premiumLiveChat_name": {
     "message": "프리미엄 실시간 채팅"
   },
+  "feature_presetAstraLook_desc": {
+    "message": "각진 모서리, 왼쪽 사이드바 없음, 더 촘촘한 그리드, 새로 디자인한 시청 페이지, Player Dock, Theater Split. 끄면 이전 값으로 돌아갑니다."
+  },
+  "feature_presetAstraLook_name": {
+    "message": "Astra Look"
+  },
+  "feature_presetClassicLook_desc": {
+    "message": "YouTube 본래의 레이아웃입니다. 둥근 모서리, 사이드바, 아바타, 관련 동영상과 설명을 표시하며 Astra의 정리 기능은 계속 켜져 있습니다. 끄면 이전 값으로 돌아갑니다."
+  },
+  "feature_presetClassicLook_name": {
+    "message": "클래식 YouTube"
+  },
   "feature_presetFocus_desc": {
     "message": "방해 없는 시청: Shorts, 관련 동영상, 무한 스크롤, 알림, 자동 재생 숨김. 젠 모드와 디지털 웰빙 추적 활성화."
   },
@@ -3877,6 +4172,12 @@
   },
   "feature_researchTranscriptSearchPanel_name": {
     "message": "대본 검색 패널"
+  },
+  "feature_restoreClassicWatchLayout_desc": {
+    "message": "YouTube가 2026년 10월부터 테스트 중인 사이드 패널 시청 페이지를 되돌립니다. 댓글과 설명은 동영상 아래로, 추천 동영상은 오른쪽으로 돌아가고 영화관 모드 버튼도 다시 나타납니다."
+  },
+  "feature_restoreClassicWatchLayout_name": {
+    "message": "클래식 시청 레이아웃"
   },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "채널과 댓글 아바타, 홈 피드 섹션을 유지합니다. 끄면 더 간결한 페이지가 됩니다."
@@ -4190,6 +4491,12 @@
   "feature_stickyVideo_name": {
     "message": "시어터 분할"
   },
+  "feature_stopShortsLooping_desc": {
+    "message": "Shorts를 반복하지 않고 마지막 프레임에서 일시정지하며, 수동 다시 재생과 Shorts 자동 넘기기는 그대로 유지합니다."
+  },
+  "feature_stopShortsLooping_name": {
+    "message": "Shorts 반복 재생 중지"
+  },
   "feature_storageQuotaLRU_desc": {
     "message": "할당량 소진을 방지하기 위해 증가하는 설정(hiddenVideos, hiddenChannels, timestampBookmarks, da_branding_cache, sb_segments_cache)에 LRU 상한 적용"
   },
@@ -4406,48 +4713,6 @@
   "feature_videoLoopButton_name": {
     "message": "동영상 반복 버튼"
   },
-  "videoHiderImportedRuleChannelField": {
-    "message": "채널 규칙"
-  },
-  "videoHiderImportedRuleKeyword": {
-    "message": "키워드"
-  },
-  "videoHiderImportedRuleRegex": {
-    "message": "정규식"
-  },
-  "videoHiderImportedRuleRemove": {
-    "message": "삭제"
-  },
-  "videoHiderImportedRuleRemoveAriaTpl": {
-    "message": "{rule} 규칙 삭제"
-  },
-  "videoHiderImportedRuleTitleField": {
-    "message": "제목 규칙"
-  },
-  "videoHiderImportedRulesClearTpl": {
-    "message": "가져온 규칙 지우기 ({count})"
-  },
-  "videoHiderImportedRulesClearedTpl": {
-    "message": "가져온 규칙을 지웠습니다 ({count})"
-  },
-  "videoHiderImportedRulesCopy": {
-    "message": "BlockTube 또는 ChannelSieve에서 가져온 규칙입니다. 각 규칙은 제목이나 채널 이름 중 하나만 확인합니다."
-  },
-  "videoHiderImportedRulesEmpty": {
-    "message": "BlockTube 또는 ChannelSieve에서 가져온 제목 및 채널 규칙이 여기에 표시됩니다."
-  },
-  "videoHiderImportedRulesRestored": {
-    "message": "가져온 규칙을 복원했습니다"
-  },
-  "videoHiderImportedRulesSaveFailed": {
-    "message": "변경 사항을 저장하지 못했습니다. 다시 시도하세요."
-  },
-  "videoHiderImportedRulesTitle": {
-    "message": "가져온 제목 및 채널 규칙"
-  },
-  "videoLoopButtonDockNote": {
-    "message": "Astra 플레이어 독이 켜져 있는 동안에는 이 버튼이 숨겨집니다. 대신 독의 반복 버튼을 사용하세요."
-  },
   "feature_videoNotes_desc": {
     "message": "현재 동영상의 로컬 메모를 보관하고 메모 보관함을 내보내며 저장 공간을 최근 편집한 동영상 1,000개로 제한합니다."
   },
@@ -4489,6 +4754,12 @@
   },
   "feature_videosPerRow_name": {
     "message": "행당 동영상 수"
+  },
+  "feature_viewsOnSeparateLine_desc": {
+    "message": "홈과 구독에서 조회수와 업로드 경과 시간을 채널 이름 아래 별도 줄로 다시 표시해, 긴 채널 이름 때문에 잘리지 않게 합니다."
+  },
+  "feature_viewsOnSeparateLine_name": {
+    "message": "조회수를 별도 줄에 표시"
   },
   "feature_vlcMpvHandoff_desc": {
     "message": "GitHub 전체 프로필 전용. ytvlc:// 또는 ytmpv:// 프로토콜 URL을 실행하는 버튼을 플레이어 옆에 추가합니다. 프로토콜 핸들러가 OS에 등록되어 있어야 합니다 — Astra Deck은 바이너리를 직접 실행하지 않습니다. 기본 꺼짐."
@@ -4537,6 +4808,12 @@
   },
   "feature_watchLaterWorkbench_name": {
     "message": "나중에 볼 동영상 작업대"
+  },
+  "feature_watchLayoutFlagOverrides_desc": {
+    "message": "Astra는 사이드 패널 페이지를 켜는 플래그를 이미 끕니다. 더 끌 플래그 이름을 한 줄에 하나씩 추가하거나, Astra의 플래그 앞에 빼기 기호를 붙여 켜 둔 채로 두세요."
+  },
+  "feature_watchLayoutFlagOverrides_name": {
+    "message": "추가 레이아웃 플래그"
   },
   "feature_watchPageRestyle_desc": {
     "message": "기본 컨트롤을 숨기지 않으면서 제목, 설명, 메타데이터를 위한 프리미엄 시청 페이지 레이아웃"
@@ -4627,6 +4904,18 @@
   },
   "feature_zenMode_name": {
     "message": "젠 모드"
+  },
+  "filmotHostNeeded": {
+    "message": "키를 저장했지만 Astra Deck의 Filmot 접근을 허용해야 Filmot 조회가 실행됩니다.",
+    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "filmotLookupLink": {
+    "message": "Filmot에서 이 동영상 찾아보기",
+    "description": "Link shown on an unavailable playlist row when no title could be restored."
+  },
+  "filmotRestoredTooltip": {
+    "message": "Filmot에서 제목을 복원했습니다. 클릭하면 Filmot의 이 동영상 페이지가 열립니다.",
+    "description": "Tooltip on a playlist row whose title came from Filmot."
   },
   "filterListExportFail": {
     "message": "필터 목록 내보내기 실패"
@@ -4787,6 +5076,9 @@
   "filterTogglesPlaceholder": {
     "message": "필터 — risk:api 또는 category:downloads 시도"
   },
+  "fineSpeedBadgeTitle": {
+    "message": "스크롤하여 속도 조절 (0.1x-16x)"
+  },
   "floatingChatControlsAria": {
     "message": "플로팅 채팅 컨트롤"
   },
@@ -4838,6 +5130,9 @@
   "healthTitle": {
     "message": "진단"
   },
+  "heatmapJumpAfterAdToast": {
+    "message": "광고가 끝나면 가장 많이 다시 본 장면으로 이동합니다"
+  },
   "heatmapJumpAria": {
     "message": "가장 많이 다시 본 구간으로 이동"
   },
@@ -4846,6 +5141,9 @@
   },
   "hiddenCardNoteTpl": {
     "message": "{feature}에서 숨김: {rule}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "복원: {label}"
   },
   "hiddenRuleCollaboration": {
     "message": "다중 크리에이터 업로드"
@@ -4869,6 +5167,105 @@
   },
   "importFilterListBtn": {
     "message": "규칙 가져오기"
+  },
+  "importPreviewDroppedTplOne": {
+    "message": "{count}개 제외됨"
+  },
+  "importPreviewDroppedTplOther": {
+    "message": "{count}개 제외됨"
+  },
+  "importPreviewExcludedTplOne": {
+    "message": "캐시, 런타임, 진단, 자격 증명 도메인 {count}개는 의도적으로 제외됨"
+  },
+  "importPreviewExcludedTplOther": {
+    "message": "캐시, 런타임, 진단, 자격 증명 도메인 {count}개는 의도적으로 제외됨"
+  },
+  "importPreviewMergeTplOne": {
+    "message": "설정 {count}개 병합"
+  },
+  "importPreviewMergeTplOther": {
+    "message": "설정 {count}개 병합"
+  },
+  "importPreviewReplaceTplOne": {
+    "message": "{count}개 항목 교체"
+  },
+  "importPreviewReplaceTplOther": {
+    "message": "{count}개 항목 교체"
+  },
+  "importPreviewTpl": {
+    "message": "{replace}, {merge}, {dropped}. {excluded}"
+  },
+  "importSummaryAiSummariesTplOne": {
+    "message": "AI 요약 {count}개"
+  },
+  "importSummaryAiSummariesTplOther": {
+    "message": "AI 요약 {count}개"
+  },
+  "importSummaryAllowedChannelsTplOne": {
+    "message": "허용한 채널 {count}개"
+  },
+  "importSummaryAllowedChannelsTplOther": {
+    "message": "허용한 채널 {count}개"
+  },
+  "importSummaryAllowedVideosTplOne": {
+    "message": "허용한 동영상 {count}개"
+  },
+  "importSummaryAllowedVideosTplOther": {
+    "message": "허용한 동영상 {count}개"
+  },
+  "importSummaryBlockedChannelsTplOne": {
+    "message": "차단한 채널 {count}개"
+  },
+  "importSummaryBlockedChannelsTplOther": {
+    "message": "차단한 채널 {count}개"
+  },
+  "importSummaryBookmarksTplOne": {
+    "message": "북마크가 있는 동영상 {count}개"
+  },
+  "importSummaryBookmarksTplOther": {
+    "message": "북마크가 있는 동영상 {count}개"
+  },
+  "importSummaryDuplicatesTplOne": {
+    "message": "중복 {count}개"
+  },
+  "importSummaryDuplicatesTplOther": {
+    "message": "중복 {count}개"
+  },
+  "importSummaryExtrasTpl": {
+    "message": "{extras}."
+  },
+  "importSummaryFilterRulesTplOne": {
+    "message": "제목 또는 채널 규칙 {count}개"
+  },
+  "importSummaryFilterRulesTplOther": {
+    "message": "제목 또는 채널 규칙 {count}개"
+  },
+  "importSummaryHiddenVideosTplOne": {
+    "message": "숨긴 동영상 {count}개"
+  },
+  "importSummaryHiddenVideosTplOther": {
+    "message": "숨긴 동영상 {count}개"
+  },
+  "importSummaryNoChanges": {
+    "message": "값 변경 없음"
+  },
+  "importSummarySettingsTplOne": {
+    "message": "설정 {count}개 업데이트"
+  },
+  "importSummarySettingsTplOther": {
+    "message": "설정 {count}개 업데이트"
+  },
+  "importSummarySkippedTpl": {
+    "message": "건너뜀 {count}개"
+  },
+  "importSummaryTpl": {
+    "message": "{summary}을(를) 가져왔습니다."
+  },
+  "importSummaryWatchedVideosTplOne": {
+    "message": "시청 완료로 표시한 동영상 {count}개"
+  },
+  "importSummaryWatchedVideosTplOther": {
+    "message": "시청 완료로 표시한 동영상 {count}개"
   },
   "languageAr": {
     "message": "العربية (아랍어)"
@@ -4931,11 +5328,32 @@
     "message": "라이브 {latency}초 · 버퍼 {buffer}초",
     "description": "Live-stream latency and buffered-ahead player readout"
   },
+  "loadMoreButton": {
+    "message": "더 불러오기"
+  },
   "loadingState": {
     "message": "로드 중"
   },
+  "localSummaryButton": {
+    "message": "로컬 요약"
+  },
   "maintenanceMenu": {
     "message": "유지보수"
+  },
+  "miniPlayerDismiss": {
+    "message": "미니 플레이어 바 닫기"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "재생 중"
+  },
+  "miniPlayerPause": {
+    "message": "동영상 일시정지"
+  },
+  "miniPlayerPlay": {
+    "message": "동영상 재생"
+  },
+  "notInterestedNotInMenu": {
+    "message": "이 카드에서는 YouTube의 ‘관심 없음’을 사용할 수 없습니다."
   },
   "openDashboard": {
     "message": "대시보드"
@@ -5003,6 +5421,66 @@
   "pageControlDismissTpl": {
     "message": "{label} 닫기",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageModalAllSettings": {
+    "message": "모든 설정"
+  },
+  "pageModalCloseAria": {
+    "message": "빠른 설정 닫기"
+  },
+  "pageModalEmptyCopy": {
+    "message": "모든 기능은 \"모든 설정\"에 있습니다."
+  },
+  "pageModalEmptyTitle": {
+    "message": "여기에는 빠른 설정이 없습니다"
+  },
+  "pageModalLabelDenseGrid": {
+    "message": "촘촘한 그리드"
+  },
+  "pageModalLabelExpandWidth": {
+    "message": "너비 확장"
+  },
+  "pageModalLabelFullWidth": {
+    "message": "전체 너비"
+  },
+  "pageModalLabelMaxResolution": {
+    "message": "최대 해상도"
+  },
+  "pageModalLabelScheduled": {
+    "message": "예정된 스트림"
+  },
+  "pageModalLabelSortByLength": {
+    "message": "길이순으로 동영상 정렬"
+  },
+  "pageModalLabelVideosPerRow": {
+    "message": "행당 동영상 수"
+  },
+  "pageModalLabelVideosTab": {
+    "message": "동영상 탭에서 열기"
+  },
+  "pageModalLabelWatched": {
+    "message": "시청한 동영상"
+  },
+  "pageModalPageChannel": {
+    "message": "채널"
+  },
+  "pageModalPageWatch": {
+    "message": "시청 페이지"
+  },
+  "pageModalSaveFailed": {
+    "message": "변경 사항을 저장하지 못해 이전 상태로 되돌렸습니다."
+  },
+  "pageModalSectionHide": {
+    "message": "피드에서 숨기기"
+  },
+  "pageModalSectionLayout": {
+    "message": "레이아웃"
+  },
+  "pageModalSectionTitles": {
+    "message": "제목 및 썸네일"
+  },
+  "pageModalTitle": {
+    "message": "빠른 설정"
   },
   "panelCloseAria": {
     "message": "설정 닫기"
@@ -5093,6 +5571,12 @@
   },
   "playbackStatsDataUsage": {
     "message": "다운로드 크기 추정치"
+  },
+  "playbackStatsToggleAria": {
+    "message": "재생 통계 오버레이 전환"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "통계 전환"
   },
   "playerCcAria": {
     "message": "자막 켜기 또는 끄기"
@@ -5187,6 +5671,9 @@
   "playlistNoUrlsToast": {
     "message": "복사할 수 있는 재생목록 URL이 아직 없습니다."
   },
+  "playlistQuickRemoveAria": {
+    "message": "재생목록에서 삭제"
+  },
   "playlistRestoreOrderTitle": {
     "message": "원래 재생목록 순서 복원"
   },
@@ -5195,6 +5682,18 @@
   },
   "playlistResumeLastTitle": {
     "message": "이 재생목록에서 기억된 마지막 동영상 열기"
+  },
+  "playlistSearchAria": {
+    "message": "재생목록 항목 검색"
+  },
+  "playlistSearchFilteredCountTpl": {
+    "message": "{total}개 중 {visible}개"
+  },
+  "playlistSearchItemCountTplOne": {
+    "message": "{count}개 항목"
+  },
+  "playlistSearchItemCountTplOther": {
+    "message": "{count}개 항목"
   },
   "playlistShowDuplicates": {
     "message": "중복 표시"
@@ -5226,12 +5725,31 @@
   "playlistVideoCountTpl": {
     "message": "동영상 {count}개"
   },
+  "popOutPlayerTitle": {
+    "message": "팝아웃 플레이어 (YTKit)"
+  },
   "popupTitle": {
     "message": "Astra Deck"
   },
   "preciseViewCountTpl": {
     "message": "조회수 {count}회",
     "description": "Full view count rendered in place of YouTube's truncated one"
+  },
+  "presetAstraLookOff": {
+    "message": "Astra Look을 껐습니다. 이전 값을 복원했습니다.",
+    "description": "Toast when the Astra Look preset is disabled"
+  },
+  "presetAstraLookOn": {
+    "message": "Astra Look을 적용했습니다. 끄면 되돌아갑니다.",
+    "description": "Toast when the Astra Look preset is enabled"
+  },
+  "presetClassicLookOff": {
+    "message": "클래식 YouTube 모양을 껐습니다. 이전 값을 복원했습니다.",
+    "description": "Toast when the Classic YouTube preset is disabled"
+  },
+  "presetClassicLookOn": {
+    "message": "클래식 YouTube 모양을 적용했습니다. 끄면 되돌아갑니다.",
+    "description": "Toast when the Classic YouTube preset is enabled"
   },
   "presetFocusOff": {
     "message": "집중 프리셋을 껐습니다. 이전 값을 복원했습니다.",
@@ -5273,8 +5791,20 @@
     "message": "리서치 프리셋을 적용했습니다. 끄면 되돌아갑니다.",
     "description": "Toast when the Researcher preset is enabled"
   },
+  "privateImportHeldNotice": {
+    "message": "비공개 창이므로 가져온 기록, Watch Feed, 북마크는 창을 닫을 때까지만 유지됩니다."
+  },
+  "privateMemoryNotice": {
+    "message": "비공개 창: 여기서 만든 시청 진행 상황, 기록, Watch Feed 변경, 북마크는 창을 닫을 때까지만 유지됩니다. 복사, 내보내기, 다운로드는 계속 사용할 수 있습니다."
+  },
+  "privateMemoryUnknownNotice": {
+    "message": "Astra가 비공개 창인지 알 수 없어 시청 진행 상황, 기록, Watch Feed 변경, 북마크는 이 탭을 닫을 때까지만 유지됩니다."
+  },
   "profileImportFailed": {
     "message": "프로필 가져오기에 실패했습니다"
+  },
+  "protocolHandoffToastTpl": {
+    "message": "{player}(으)로 넘겼습니다. 아무것도 열리지 않으면 먼저 OS에 핸들러를 등록하세요."
   },
   "qtGroup_Feed_Cleanup": {
     "message": "피드 정리"
@@ -5411,11 +5941,11 @@
   "queueClear": {
     "message": "지우기"
   },
-  "queueClose": {
-    "message": "닫기"
-  },
   "queueCleared": {
     "message": "시청 피드를 비웠습니다"
+  },
+  "queueClose": {
+    "message": "닫기"
   },
   "queueExport": {
     "message": "내보내기"
@@ -5434,6 +5964,72 @@
   },
   "quickGroupCountTpl": {
     "message": "{enabled}/{total}"
+  },
+  "quickLinksAdd": {
+    "message": "추가"
+  },
+  "quickLinksAddAria": {
+    "message": "런처 링크 추가"
+  },
+  "quickLinksAddedTpl": {
+    "message": "\"{name}\" 추가됨"
+  },
+  "quickLinksEdit": {
+    "message": "편집"
+  },
+  "quickLinksEditAria": {
+    "message": "런처 링크 편집"
+  },
+  "quickLinksEditTitle": {
+    "message": "링크 편집"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "자주 가는 곳을 몇 개 추가하면 이 런처가 더 빠른 시작점이 됩니다."
+  },
+  "quickLinksEmptyTitle": {
+    "message": "아직 빠른 링크가 없습니다"
+  },
+  "quickLinksInvalidUrlNote": {
+    "message": "/로 시작하는 경로나 https://로 시작하는 전체 URL을 입력하세요."
+  },
+  "quickLinksLabelAria": {
+    "message": "런처 링크 이름"
+  },
+  "quickLinksLabelPlaceholder": {
+    "message": "이름…"
+  },
+  "quickLinksLimitNoteTpl": {
+    "message": "한도에 도달했습니다({count}/{max}). 새 항목을 추가하려면 위의 항목을 삭제하세요."
+  },
+  "quickLinksLimitToastTpl": {
+    "message": "빠른 링크 한도({max})에 도달했습니다. 새로 추가하려면 하나를 삭제하세요."
+  },
+  "quickLinksMenuAria": {
+    "message": "빠른 링크 메뉴"
+  },
+  "quickLinksRemove": {
+    "message": "삭제"
+  },
+  "quickLinksRemovedTpl": {
+    "message": "\"{name}\" 삭제됨"
+  },
+  "quickLinksSettings": {
+    "message": "설정"
+  },
+  "quickLinksSettingsAriaTpl": {
+    "message": "{brand} 설정 열기"
+  },
+  "quickLinksSettingsTitle": {
+    "message": "설정 열기"
+  },
+  "quickLinksUrlAria": {
+    "message": "런처 링크 대상"
+  },
+  "quickLinksUrlPlaceholder": {
+    "message": "/경로 또는 URL…"
+  },
+  "quickLinksUsageNoteTpl": {
+    "message": "/feed/history 같은 경로나 전체 https:// URL을 입력하세요. ({count}/{max} 사용 중)"
   },
   "quickToggleAriaTpl": {
     "message": "{name}. {description}. {state}.{permission}"
@@ -5531,11 +6127,26 @@
   "redditCommentsFailed": {
     "message": "Reddit 토론을 불러오지 못했습니다"
   },
+  "redditDiscussionsTitle": {
+    "message": "Reddit 토론"
+  },
+  "redditLoadThreads": {
+    "message": "스레드 불러오기"
+  },
+  "redditNoThreads": {
+    "message": "이 동영상에 대한 Reddit 스레드를 찾지 못했습니다."
+  },
+  "redditNoVideoId": {
+    "message": "이 페이지에 동영상 ID가 없습니다."
+  },
   "redditResultMetaTpl": {
     "message": "r/{subreddit} • {score}점 • 댓글 {comments}개"
   },
   "redditResultUntitled": {
     "message": "(제목 없음)"
+  },
+  "redditSearching": {
+    "message": "Reddit 검색 중…"
   },
   "reenableMediadlAria": {
     "message": "Astra Downloader 설치 프롬프트 다시 활성화"
@@ -5569,6 +6180,63 @@
   },
   "resultsVisibleTpl": {
     "message": "{count}개 일치"
+  },
+  "reversePlaylistButton": {
+    "message": "역순"
+  },
+  "reversePlaylistTitle": {
+    "message": "오래된 순으로 재생"
+  },
+  "rssFeedLinkTitle": {
+    "message": "RSS 피드"
+  },
+  "sbProfileActionAllow": {
+    "message": "허용"
+  },
+  "sbProfileActionSkip": {
+    "message": "건너뛰기"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "잡담"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "하이라이트"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "상호작용 알림"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "인트로"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "음악 외"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "아웃트로"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "미리보기"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "자기 홍보"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "스폰서"
+  },
+  "sbProfileChipTitle": {
+    "message": "클릭하여 이 채널의 SponsorBlock 건너뛰기 카테고리 설정"
+  },
+  "sbProfileReset": {
+    "message": "전체 기본값으로 재설정"
+  },
+  "sbProfileSourceChannel": {
+    "message": "채널"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "전체"
+  },
+  "sbProfileTitle": {
+    "message": "SponsorBlock 카테고리"
   },
   "sbSegmentKeptAnnounceTpl": {
     "message": "이 구간을 재생합니다: {category}. 이 동영상을 나갈 때까지 건너뛰지 않습니다.",
@@ -5661,10 +6329,6 @@
   "schemaOverviewDiffDefault": {
     "message": "기본값"
   },
-  "schemaOverviewValueEmpty": {
-    "message": "비어 있음",
-    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
-  },
   "schemaOverviewDiffEmpty": {
     "message": "모든 설정이 기본값을 사용합니다."
   },
@@ -5677,11 +6341,21 @@
   "schemaOverviewToolsAria": {
     "message": "설정 변경 도구"
   },
+  "schemaOverviewValueEmpty": {
+    "message": "비어 있음",
+    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
+  },
   "schemaResetAriaTpl": {
     "message": "{key}을(를) 기본값으로 재설정"
   },
   "schemaResetTitleTpl": {
     "message": "{key}을(를) 기본값으로 재설정({value})"
+  },
+  "schemaSurfaceBackup": {
+    "message": "백업 파일"
+  },
+  "schemaSurfaceBackupTitle": {
+    "message": "이 설정은 아직 편집기가 없습니다. 백업을 내보내 파일에서 값을 바꾼 뒤 다시 가져오세요."
   },
   "schemaSurfaceHere": {
     "message": "여기"
@@ -5695,8 +6369,20 @@
   "schemaSurfacePanelTitle": {
     "message": "이 설정은 YouTube의 Astra Deck 패널에서 편집합니다. 눌러서 엽니다."
   },
+  "screenshotCapture": {
+    "message": "스크린샷 찍기"
+  },
   "screenshotCaptureFailed": {
     "message": "스크린샷 캡처에 실패했습니다"
+  },
+  "screenshotFailedRetry": {
+    "message": "스크린샷 실패. 다시 시도"
+  },
+  "screenshotSaved": {
+    "message": "스크린샷을 저장했습니다"
+  },
+  "screenshotSaving": {
+    "message": "스크린샷 저장 중…"
   },
   "searchWatchClose": {
     "message": "검색 결과 닫기"
@@ -5758,6 +6444,9 @@
   "selectorHealthAssetTpl": {
     "message": "규칙: {status} · {version} · {source}"
   },
+  "selectorHealthCaptureNeeded": {
+    "message": "캡처 필요"
+  },
   "selectorHealthCopyAria": {
     "message": "셀렉터 상태 보고서를 클립보드에 복사"
   },
@@ -5785,8 +6474,26 @@
   "selectorHealthEmpty": {
     "message": "아직 샘플링된 표면이 없습니다."
   },
+  "selectorHealthErrorsTplOne": {
+    "message": "오류 {count}건"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "오류 {count}건"
+  },
   "selectorHealthExportAria": {
     "message": "선택기 상태를 JSON으로 내보내기"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "적중 {count}건"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "적중 {count}건"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "실패 {count}건"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "실패 {count}건"
   },
   "selectorHealthRefreshAria": {
     "message": "선택자 규칙 새로 고침"
@@ -5869,6 +6576,9 @@
   "settingsConflictWithTpl": {
     "message": "{featureName}과(와) 충돌함"
   },
+  "settingsCopyDiagnosticsTitle": {
+    "message": "버그 신고용 진단 복사"
+  },
   "settingsDlActionsAria": {
     "message": "다운로더 작업"
   },
@@ -5947,14 +6657,14 @@
   "settingsFeatureClearAriaTpl": {
     "message": "{featureName} 지우기"
   },
+  "settingsFeatureFeedStaleTpl": {
+    "message": "알림 목록을 새로 고칠 수 없습니다. {checked}에 확인한 사본을 사용 중이며 {expires}까지 유효합니다."
+  },
   "settingsFeatureKnownBroken": {
     "message": "일시 중지됨: YouTube 변경으로 이 버전의 Astra Deck에서 이 기능이 작동하지 않습니다. 설정은 그대로이며 수정이 배포되면 다시 작동합니다."
   },
   "settingsFeatureKnownBrokenIssueTpl": {
     "message": "이슈 #{issue}"
-  },
-  "settingsFeatureFeedStaleTpl": {
-    "message": "알림 목록을 새로 고칠 수 없습니다. {checked}에 확인한 사본을 사용 중이며 {expires}까지 유효합니다."
   },
   "settingsFooterSaved": {
     "message": "저장됨"
@@ -5970,6 +6680,9 @@
   },
   "settingsHealthNeedsAttention": {
     "message": "주의 필요"
+  },
+  "settingsHostAccessNeededAll": {
+    "message": "일부 설정에는 사이트 액세스 권한이 필요합니다. 다시 시도하고 브라우저 요청을 승인하세요."
   },
   "settingsHostAccessNeededTpl": {
     "message": "{name}을(를) 켜려면 사이트 접근 권한이 필요합니다. 다시 시도한 뒤 브라우저 요청을 허용하세요."
@@ -6043,6 +6756,27 @@
   "settingsPanelContentControls": {
     "message": "콘텐츠 제어"
   },
+  "settingsPanelUnavailable": {
+    "message": "설정 패널을 불러오지 못했습니다. 페이지를 새로고침한 후 다시 시도하세요."
+  },
+  "settingsProfileAppliedTpl": {
+    "message": "프로필 적용됨: {name}. 다시 불러오는 중…"
+  },
+  "settingsProfileDeletedTpl": {
+    "message": "프로필 삭제됨: {name}"
+  },
+  "settingsProfileNotFoundTpl": {
+    "message": "프로필을 찾을 수 없음: {name}"
+  },
+  "settingsProfileSavedTpl": {
+    "message": "프로필 저장됨: {name}"
+  },
+  "settingsProfilesImportedTplOne": {
+    "message": "프로필 {count}개를 가져왔습니다"
+  },
+  "settingsProfilesImportedTplOther": {
+    "message": "프로필 {count}개를 가져왔습니다"
+  },
   "settingsRangeSettingFallback": {
     "message": "범위 설정"
   },
@@ -6078,6 +6812,12 @@
   },
   "settingsSearchNoneTpl": {
     "message": "“{query}”에 대한 설정을 찾을 수 없습니다"
+  },
+  "settingsSearchSectionMatchesTplOne": {
+    "message": "{count}개 일치"
+  },
+  "settingsSearchSectionMatchesTplOther": {
+    "message": "{count}개 일치"
   },
   "settingsSearchShowingTpl": {
     "message": "“{query}”에 대한 {sections}개 섹션의 결과를 표시합니다. 결과를 켜거나 수정하면 변경 사항이 자동으로 저장됩니다."
@@ -6187,6 +6927,9 @@
   "settingsSectionSession": {
     "message": "세션"
   },
+  "settingsSectionShape": {
+    "message": "모서리"
+  },
   "settingsSectionSharingActions": {
     "message": "공유 및 작업"
   },
@@ -6195,6 +6938,9 @@
   },
   "settingsSectionSponsorblockDearrow": {
     "message": "SponsorBlock 및 DeArrow"
+  },
+  "settingsSectionStartingLook": {
+    "message": "시작 모양"
   },
   "settingsSectionSurfaces": {
     "message": "표시 영역"
@@ -6289,34 +7035,20 @@
   "shortsDailyLimitMode_snooze": {
     "message": "5분 미루기"
   },
+  "shortsSpeedChipAriaTpl": {
+    "message": "Shorts 재생 속도 {speed}x. 클릭하여 전환."
+  },
   "sidebarDocTitle": {
     "message": "Astra Deck - Firefox 사이드바"
   },
   "sidepanelDocTitle": {
     "message": "Astra Deck - 대시보드"
   },
-  "sleepTimerHint": {
-    "message": "선택한 시간(분)이 지나면 재생을 일시중지합니다.",
-    "description": "Explains what the sleep timer does"
-  },
-  "sleepTimerTitle": {
-    "message": "취침 타이머",
-    "description": "Heading of the sleep timer popover"
-  },
-  "sleepTimerElapsedAnnounce": {
-    "message": "취침 타이머가 끝났습니다. 재생을 일시정지했습니다."
-  },
-  "sleepTimerCancelledAnnounce": {
-    "message": "취침 타이머를 취소했습니다."
-  },
-  "sleepTimerChipLabel": {
-    "message": "취침:"
+  "sleepTimerAddFiveAria": {
+    "message": "취침 타이머에 5분 추가"
   },
   "sleepTimerAddFiveTitle": {
     "message": "5분 추가"
-  },
-  "sleepTimerAddFiveAria": {
-    "message": "취침 타이머에 5분 추가"
   },
   "sleepTimerCancel": {
     "message": "취소"
@@ -6324,26 +7056,70 @@
   "sleepTimerCancelAria": {
     "message": "취침 타이머 취소"
   },
-  "sleepTimerRangeError": {
-    "message": "1~180분 사이의 값을 입력하세요."
+  "sleepTimerCancelledAnnounce": {
+    "message": "취침 타이머를 취소했습니다."
   },
-  "sleepTimerSetAria": {
-    "message": "취침 타이머 설정"
+  "sleepTimerChipLabel": {
+    "message": "취침:"
+  },
+  "sleepTimerElapsedAnnounce": {
+    "message": "취침 타이머가 끝났습니다. 재생을 일시정지했습니다."
+  },
+  "sleepTimerExtendedAnnounceTplOne": {
+    "message": "취침 타이머를 {count}분 연장했습니다."
+  },
+  "sleepTimerExtendedAnnounceTplOther": {
+    "message": "취침 타이머를 {count}분 연장했습니다."
+  },
+  "sleepTimerHint": {
+    "message": "선택한 시간(분)이 지나면 재생을 일시중지합니다.",
+    "description": "Explains what the sleep timer does"
   },
   "sleepTimerMinutesLabel": {
     "message": "분"
   },
+  "sleepTimerPresetAriaTplOne": {
+    "message": "취침 타이머를 {count}분으로 설정"
+  },
+  "sleepTimerPresetAriaTplOther": {
+    "message": "취침 타이머를 {count}분으로 설정"
+  },
+  "sleepTimerRangeError": {
+    "message": "1~180분 사이의 값을 입력하세요."
+  },
+  "sleepTimerSetAnnounceTplOne": {
+    "message": "취침 타이머를 {count}분으로 설정했습니다."
+  },
+  "sleepTimerSetAnnounceTplOther": {
+    "message": "취침 타이머를 {count}분으로 설정했습니다."
+  },
+  "sleepTimerSetAria": {
+    "message": "취침 타이머 설정"
+  },
   "sleepTimerStart": {
     "message": "시작"
+  },
+  "sleepTimerTitle": {
+    "message": "취침 타이머",
+    "description": "Heading of the sleep timer popover"
   },
   "spAgeNever": {
     "message": "없음"
   },
+  "spCategory_a11y_perf": {
+    "message": "접근성 및 성능"
+  },
   "spCategory_comments": {
     "message": "댓글"
   },
+  "spCategory_content_filter": {
+    "message": "콘텐츠 필터"
+  },
   "spCategory_dev_diagnostics": {
     "message": "개발 진단"
+  },
+  "spCategory_downloads": {
+    "message": "다운로드"
   },
   "spCategory_enrichment": {
     "message": "기능 확장"
@@ -6354,6 +7130,9 @@
   "spCategory_general": {
     "message": "일반"
   },
+  "spCategory_live_chat": {
+    "message": "실시간 채팅"
+  },
   "spCategory_nav": {
     "message": "탐색"
   },
@@ -6363,38 +7142,26 @@
   "spCategory_privacy_profiles": {
     "message": "개인정보 프로필"
   },
+  "spCategory_quality_codec": {
+    "message": "화질 및 코덱"
+  },
   "spCategory_research_ai": {
     "message": "리서치 AI"
-  },
-  "spCategory_shorts": {
-    "message": "Shorts"
-  },
-  "spCategory_watch_player": {
-    "message": "동영상 플레이어"
   },
   "spCategory_shell": {
     "message": "페이지 레이아웃"
   },
-  "spCategory_quality_codec": {
-    "message": "화질 및 코덱"
-  },
-  "spCategory_content_filter": {
-    "message": "콘텐츠 필터"
-  },
-  "spCategory_live_chat": {
-    "message": "실시간 채팅"
+  "spCategory_shorts": {
+    "message": "Shorts"
   },
   "spCategory_subscriptions": {
     "message": "구독"
   },
-  "spCategory_downloads": {
-    "message": "다운로드"
-  },
   "spCategory_subtitles": {
     "message": "자막"
   },
-  "spCategory_a11y_perf": {
-    "message": "접근성 및 성능"
+  "spCategory_watch_player": {
+    "message": "동영상 플레이어"
   },
   "spContextChecking": {
     "message": "탭 확인 중"
@@ -6753,6 +7520,18 @@
   "speedPopupSub": {
     "message": "변경될 때까지 모든 비디오에 적용됩니다."
   },
+  "speedPresetsAria": {
+    "message": "재생 속도 프리셋"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "현재 재생 속도 {speed}"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "재생 속도를 {speed}x로 설정"
+  },
+  "speedPresetsTitle": {
+    "message": "속도 프리셋"
+  },
   "sponsorCachedSegmentTitleTpl": {
     "message": "{label} ({time}에 캐시됨)"
   },
@@ -6992,11 +7771,23 @@
   "statusSettingsImportFailed": {
     "message": "데이터를 적용하는 중 가져오기에 실패했습니다. 이전 상태를 복원했습니다."
   },
+  "statusSettingsImportInvalidFormat": {
+    "message": "파일 형식이 올바르지 않습니다."
+  },
   "statusSettingsImportNoEntries": {
     "message": "가져올 수 있는 설정이나 로컬 데이터가 없습니다."
   },
   "statusSettingsImportNoKnown": {
     "message": "파일에서 알려진 설정을 찾을 수 없습니다."
+  },
+  "statusSettingsImportNoKnownKeys": {
+    "message": "파일에 알려진 설정이 없습니다."
+  },
+  "statusSettingsImportNothing": {
+    "message": "가져올 설정이나 로컬 데이터가 없습니다."
+  },
+  "statusSettingsImportUndoFailed": {
+    "message": "가져오기를 되돌리지 못했습니다."
   },
   "statusSettingsImportUndone": {
     "message": "가져오기를 실행 취소했습니다. 이전 설정과 로컬 데이터를 복원했습니다."
@@ -7088,23 +7879,32 @@
   "stickyVideoLiveVideoFallback": {
     "message": "라이브 동영상"
   },
+  "stickyVideoNarrowerPanel": {
+    "message": "사이드 패널 좁히기"
+  },
   "stickyVideoNowWatching": {
     "message": "시청 중"
-  },
-  "stickyVideoQuickLinksAria": {
-    "message": "빠른 링크"
-  },
-  "stickyVideoResizePanelsLabel": {
-    "message": "시어터 분할 패널 크기 조절"
   },
   "stickyVideoPanelWidthGroup": {
     "message": "사이드 패널 너비"
   },
-  "stickyVideoWiderPanel": {
-    "message": "사이드 패널 넓히기"
+  "stickyVideoQuickLinksAria": {
+    "message": "빠른 링크"
   },
-  "stickyVideoNarrowerPanel": {
-    "message": "사이드 패널 좁히기"
+  "stickyVideoReplayChatTab": {
+    "message": "실시간 채팅 다시보기"
+  },
+  "stickyVideoReplayCommentsTab": {
+    "message": "댓글"
+  },
+  "stickyVideoReplayPaneAria": {
+    "message": "사이드 패널 콘텐츠"
+  },
+  "stickyVideoResizePanelsLabel": {
+    "message": "시어터 분할 패널 크기 조절"
+  },
+  "stickyVideoShowCommentsLabel": {
+    "message": "댓글 표시"
   },
   "stickyVideoSubscriptionsLink": {
     "message": "구독으로 이동"
@@ -7117,6 +7917,9 @@
   },
   "stickyVideoWatchingNowTpl": {
     "message": "{count}명 시청 중"
+  },
+  "stickyVideoWiderPanel": {
+    "message": "사이드 패널 넓히기"
   },
   "storageBannerCorruptionTpl": {
     "message": "저장 공간 데이터가 손상됨 — 초기화하여 복구하세요."
@@ -7141,6 +7944,60 @@
   },
   "storageStatsAriaLabel": {
     "message": "스토리지 통계"
+  },
+  "subImportChannelsTplOne": {
+    "message": "채널 {count}개"
+  },
+  "subImportChannelsTplOther": {
+    "message": "채널 {count}개"
+  },
+  "subImportDuplicateChannelsTplOne": {
+    "message": "중복 채널 {count}개 건너뜀"
+  },
+  "subImportDuplicateChannelsTplOther": {
+    "message": "중복 채널 {count}개 건너뜀"
+  },
+  "subImportGroupNameTpl": {
+    "message": "{source} 구독"
+  },
+  "subImportNewTpl": {
+    "message": "신규 {count}개"
+  },
+  "subImportRemovedTpl": {
+    "message": "삭제 {count}개"
+  },
+  "subImportReplacedAll": {
+    "message": "모든 그룹을 교체했습니다."
+  },
+  "subImportSkippedChannelsTplOne": {
+    "message": "건너뛴 채널 {count}개"
+  },
+  "subImportSkippedChannelsTplOther": {
+    "message": "건너뛴 채널 {count}개"
+  },
+  "subImportSkippedGroupsTplOne": {
+    "message": "건너뛴 그룹 {count}개"
+  },
+  "subImportSkippedGroupsTplOther": {
+    "message": "건너뛴 그룹 {count}개"
+  },
+  "subImportSkippedTpl": {
+    "message": "{skipped}."
+  },
+  "subImportSummaryTplOne": {
+    "message": "{source}에서 구독 그룹 {count}개를 가져왔습니다 ({details})."
+  },
+  "subImportSummaryTplOther": {
+    "message": "{source}에서 구독 그룹 {count}개를 가져왔습니다 ({details})."
+  },
+  "subImportUpdatedTpl": {
+    "message": "업데이트 {count}개"
+  },
+  "subStaleReasonTplOne": {
+    "message": "페이지의 최신 업로드 이후 {count}일 경과"
+  },
+  "subStaleReasonTplOther": {
+    "message": "페이지의 최신 업로드 이후 {count}일 경과"
   },
   "subscriptionAgeDaysShortTpl": {
     "message": "{days}일"
@@ -7691,11 +8548,35 @@
   "subtitleDownloadFailed": {
     "message": "자막 다운로드에 실패했습니다"
   },
+  "subtitleDownloadTitle": {
+    "message": "SRT 다운로드 (YTKit)"
+  },
   "switchLabelOff": {
     "message": "꺼짐"
   },
   "switchLabelOn": {
     "message": "켜짐"
+  },
+  "takeoutDuplicatesTplOne": {
+    "message": "중복 {count}개는 이미 있었습니다."
+  },
+  "takeoutDuplicatesTplOther": {
+    "message": "중복 {count}개는 이미 있었습니다."
+  },
+  "takeoutImportedTplOne": {
+    "message": "Takeout 시청 기록 {count}개를 로컬 시청 분석으로 가져왔습니다."
+  },
+  "takeoutImportedTplOther": {
+    "message": "Takeout 시청 기록 {count}개를 로컬 시청 분석으로 가져왔습니다."
+  },
+  "takeoutNothingNew": {
+    "message": "가져온 새 시청 기록이 없습니다."
+  },
+  "takeoutSkippedTplOne": {
+    "message": "이전 기록 {count}개는 {days}일 분석 기간 밖이었습니다."
+  },
+  "takeoutSkippedTplOther": {
+    "message": "이전 기록 {count}개는 {days}일 분석 기간 밖이었습니다."
   },
   "thumbnailDownloadAria": {
     "message": "썸네일 다운로드"
@@ -7805,17 +8686,41 @@
   "toastActionOpen": {
     "message": "열기"
   },
+  "toastActionStop": {
+    "message": "중지"
+  },
   "toastActionUndo": {
     "message": "실행 취소"
   },
-  "toastActionStop": {
-    "message": "중지"
+  "toastAgeBypassNeedsAttention": {
+    "message": "연령 제한 우회가 이 동영상을 처리하지 못했습니다. 자세한 내용은 진단 로그에 있습니다."
+  },
+  "toastAgeBypassed": {
+    "message": "연령 제한을 우회했습니다"
+  },
+  "toastAlreadyPoppedOut": {
+    "message": "동영상이 이미 별도 창으로 열려 있습니다"
+  },
+  "toastAutoDownloadStarted": {
+    "message": "자동 다운로드를 시작했습니다"
+  },
+  "toastCaughtUpToLive": {
+    "message": "실시간에 도달했습니다. 속도를 1x로 되돌렸습니다."
   },
   "toastCookieHandoffDisclosure": {
     "message": "인증된 다운로드: 필요한 YouTube 로그인 쿠키만 이 기기의 Astra Downloader로 전송됩니다."
   },
+  "toastCrashSafeMode": {
+    "message": "Astra Deck가 여러 번 연속으로 충돌해 안전 모드로 전환했습니다. 설정을 확인하거나 초기화하세요."
+  },
+  "toastDiagnosticLogActive": {
+    "message": "진단 로그가 켜져 있습니다. 공유하려면 설정 패널을 열고 사이드바 아래쪽의 버그 버튼을 사용하세요."
+  },
   "toastDismissAria": {
     "message": "알림 닫기"
+  },
+  "toastDismissed": {
+    "message": "닫았습니다"
   },
   "toastDlCmdCopied": {
     "message": "대체 설치 명령이 복사되었습니다. 다운로드한 설치 파일을 실행할 수 없는 경우에만 사용하세요."
@@ -7853,8 +8758,98 @@
   "toastDlTimedOut": {
     "message": "Astra Downloader의 응답이 너무 늦었습니다. 다운로드가 이미 대기열에 있을 수 있으니 다시 시도하기 전에 다운로더를 확인하세요."
   },
+  "toastFeedTriageApplied": {
+    "message": "피드 정리를 적용했습니다. 끄면 이전 필터 설정으로 돌아갑니다."
+  },
+  "toastFeedTriageOff": {
+    "message": "피드 정리를 껐습니다. 이전 필터 설정으로 돌아왔습니다."
+  },
+  "toastFetchingCaptions": {
+    "message": "자막을 가져오는 중…"
+  },
+  "toastHandoffFailed": {
+    "message": "전달하지 못했습니다. 진단 로그를 확인하세요."
+  },
+  "toastImportTooLargeTpl": {
+    "message": "가져올 파일이 {size}MB 제한을 넘습니다."
+  },
+  "toastLoopCleared": {
+    "message": "A-B 반복을 해제했습니다"
+  },
+  "toastLoopPointATpl": {
+    "message": "반복 지점 A를 {time}에 설정했습니다"
+  },
+  "toastLoopPointBTpl": {
+    "message": "반복 지점 B를 {time}에 설정했습니다"
+  },
+  "toastLoopingTpl": {
+    "message": "{start}부터 {end}까지 반복 재생 중"
+  },
+  "toastPipActive": {
+    "message": "PIP 모드가 켜졌습니다"
+  },
+  "toastPipUnsupported": {
+    "message": "여기서는 PIP 모드를 지원하지 않습니다"
+  },
+  "toastPlaybackRecoveredTpl": {
+    "message": "재생을 복구했습니다({max}회 중 {attempt}번째 시도)"
+  },
+  "toastPlaylistReversed": {
+    "message": "재생목록 순서를 뒤집었습니다"
+  },
+  "toastPromptCopiedTargetOpened": {
+    "message": "프롬프트를 복사하고 선택한 사이트를 열었습니다"
+  },
+  "toastSafeMode": {
+    "message": "안전 모드: 모든 기능이 꺼져 있습니다. 해제하려면 콘솔에서 ytkit.unsafe()를 실행하세요."
+  },
+  "toastScreenshotCopyBlocked": {
+    "message": "스크린샷을 저장했습니다. 클립보드 복사는 차단되었지만 PNG는 다운로드되었습니다."
+  },
+  "toastScreenshotCopyUnavailable": {
+    "message": "스크린샷을 저장했습니다. 여기서는 이미지를 클립보드에 복사할 수 없습니다."
+  },
+  "toastScreenshotSavedCopied": {
+    "message": "스크린샷을 저장하고 클립보드에 복사했습니다."
+  },
+  "toastSleepTimerElapsed": {
+    "message": "취침 타이머가 끝났습니다. 재생을 일시정지했습니다."
+  },
+  "toastSpeedTpl": {
+    "message": "속도: {speed}x"
+  },
+  "toastSponsorBlockOverridesReset": {
+    "message": "이 채널의 SponsorBlock 개별 설정을 전체 기본값으로 되돌렸습니다."
+  },
+  "toastSrtDownloaded": {
+    "message": "SRT를 다운로드했습니다"
+  },
   "toastStorageWriteFailed": {
     "message": "Astra Deck이 이 브라우저 프로필에 저장할 수 없습니다. 새 변경사항이 손실될 수 있습니다."
+  },
+  "toastStudyExportOne": {
+    "message": "{format} 파일을 내보냈습니다(북마크 {count}개)"
+  },
+  "toastStudyExportOther": {
+    "message": "{format} 파일을 내보냈습니다(북마크 {count}개)"
+  },
+  "toastTitleStillLoading": {
+    "message": "동영상 제목을 아직 불러오는 중입니다. 잠시 후 다시 시도하세요."
+  },
+  "toastTranscriptIndexClearFailed": {
+    "message": "스크립트 색인을 지우지 못했습니다. 다시 시도하세요."
+  },
+  "toastTranscriptIndexCleared": {
+    "message": "스크립트 색인을 지웠습니다."
+  },
+  "toastTranscriptIndexOff": {
+    "message": "스크립트 검색 색인이 꺼져 있습니다. 먼저 켜세요."
+  },
+  "toastTranscriptIndexPaused": {
+    "message": "스크립트 색인 작업을 일시중지했습니다. 이 동영상으로 돌아오면 다시 시도합니다."
+  },
+  "toastVideoPoppedOut": {
+    "message": "동영상을 별도 창으로 열었습니다"
   },
   "toggleRiskTooltip_api": {
     "message": "외부 API 서버와 통신합니다"
@@ -7886,8 +8881,17 @@
   "toggleUpdateFailTpl": {
     "message": "{name}을(를) 업데이트할 수 없습니다. 다시 시도하세요."
   },
+  "transcriptAiHandoffLabel": {
+    "message": "대본을 AI 도구로 보내기"
+  },
   "transcriptBatchCancelled": {
     "message": "페이지 이동으로 스크립트 일괄 작업이 취소되었습니다"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "{count}개"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "{count}개"
   },
   "transcriptBatchExportedToastTpl": {
     "message": "스크립트 학습 팩을 내보냈습니다({done}/{total}개 성공)"
@@ -7895,8 +8899,44 @@
   "transcriptBatchExportedTpl": {
     "message": "{done}/{total}개를 내보냈습니다. 실패 항목은 JSONL에 포함됩니다"
   },
+  "transcriptBatchFetchingTpl": {
+    "message": "가져오는 중 {current}/{total}, 동영상마다 복구 시도 1회"
+  },
   "transcriptBatchQueueCapTpl": {
     "message": "대기열 상한 {count}개, 동영상당 복구 1회"
+  },
+  "transcriptBatchQueuedTpl": {
+    "message": "{count}/{max}개 대기 중, 동영상마다 복구 시도 1회"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "채널"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "재생 중"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "재생목록"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "관련"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "화면에 표시됨"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "시청 페이지"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "실패"
+  },
+  "transcriptBatchStatePending": {
+    "message": "대기 중"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "진행 중"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "완료"
   },
   "transcriptBatchTitle": {
     "message": "스크립트 학습 팩"
@@ -7946,6 +8986,15 @@
   "transcriptDownloadedTpl": {
     "message": "스크립트를 다운로드했습니다! ({count}개 세그먼트)"
   },
+  "transcriptEmptyHelp": {
+    "message": "이 동영상에 YouTube 자막 트랙이 있지만 아직 읽을 수 있는 줄이 없습니다. 잠시 후 다시 시도하세요."
+  },
+  "transcriptEmptyMeta": {
+    "message": "자막 트랙을 불러왔지만 읽을 수 있는 줄이 반환되지 않았습니다."
+  },
+  "transcriptEmptyTitle": {
+    "message": "스크립트가 비어 있습니다"
+  },
   "transcriptExpand": {
     "message": "펼치기"
   },
@@ -7963,6 +9012,33 @@
   },
   "transcriptFetching": {
     "message": "스크립트를 가져오는 중…"
+  },
+  "transcriptIndexClear": {
+    "message": "로컬 색인 지우기"
+  },
+  "transcriptIndexClearAria": {
+    "message": "로컬 대본 색인 지우기"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "다시 눌러 확인"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "로컬 대본 색인 지우기 확인"
+  },
+  "transcriptIndexClearing": {
+    "message": "지우는 중…"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "대본 검색 닫기"
+  },
+  "transcriptIndexInputAria": {
+    "message": "대본 색인 검색"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "대본 검색"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "로컬 대본 색인 검색"
   },
   "transcriptIndexUsageFailed": {
     "message": "로컬 색인을 측정할 수 없습니다."
@@ -7984,6 +9060,15 @@
   },
   "transcriptLoadFailed": {
     "message": "스크립트를 불러오지 못했습니다"
+  },
+  "transcriptLoadingHelp": {
+    "message": "이 동영상에서 사용할 수 있는 자막 트랙을 확인하는 중입니다."
+  },
+  "transcriptLoadingMeta": {
+    "message": "자막 트랙을 찾고 내보내기 작업을 준비하는 중입니다."
+  },
+  "transcriptLoadingTitle": {
+    "message": "스크립트 불러오는 중…"
   },
   "transcriptMetaPanelTpl": {
     "message": "{source}에서 로드됨({age}); {language}."
@@ -8078,6 +9163,9 @@
   "transcriptQaThinking": {
     "message": "대본 근거를 확인하는 중…"
   },
+  "transcriptReadProblem": {
+    "message": "Astra Deck에서 스크립트를 읽는 중 문제가 발생했습니다."
+  },
   "transcriptRefreshedTrack": {
     "message": "트랙 새로 고침"
   },
@@ -8087,26 +9175,11 @@
   "transcriptRetryableHelp": {
     "message": "YouTube에서 아직 자막을 준비 중일 수 있습니다. 잠시 후 다시 시도하세요."
   },
-  "transcriptLoadingTitle": {
-    "message": "스크립트 불러오는 중…"
+  "transcriptSearchNoMatchesTpl": {
+    "message": "\"{query}\"와(과) 일치하는 스크립트가 없습니다."
   },
-  "transcriptLoadingHelp": {
-    "message": "이 동영상에서 사용할 수 있는 자막 트랙을 확인하는 중입니다."
-  },
-  "transcriptLoadingMeta": {
-    "message": "자막 트랙을 찾고 내보내기 작업을 준비하는 중입니다."
-  },
-  "transcriptEmptyTitle": {
-    "message": "스크립트가 비어 있습니다"
-  },
-  "transcriptEmptyHelp": {
-    "message": "이 동영상에 YouTube 자막 트랙이 있지만 아직 읽을 수 있는 줄이 없습니다. 잠시 후 다시 시도하세요."
-  },
-  "transcriptEmptyMeta": {
-    "message": "자막 트랙을 불러왔지만 읽을 수 있는 줄이 반환되지 않았습니다."
-  },
-  "transcriptReadProblem": {
-    "message": "Astra Deck에서 스크립트를 읽는 중 문제가 발생했습니다."
+  "transcriptSearchStillIndexing": {
+    "message": "현재 동영상은 아직 색인 중입니다."
   },
   "transcriptShowOriginal": {
     "message": "원본 표시"
@@ -8333,6 +9406,12 @@
   "videoHiderAddedHiddenVideoToast": {
     "message": "동영상을 숨김 목록에 추가함"
   },
+  "videoHiderAiLabelDesc": {
+    "message": "YouTube는 'AI로 제작' 라벨을 시청 페이지에만 표시하고 카드에는 표시하지 않습니다."
+  },
+  "videoHiderAiLabelTitle": {
+    "message": "YouTube의 AI 라벨"
+  },
   "videoHiderAllowChannelButton": {
     "message": "채널 허용"
   },
@@ -8344,6 +9423,16 @@
   },
   "videoHiderAllowVideoButton": {
     "message": "동영상 허용"
+  },
+  "videoHiderAllowedChannelAddedToast": {
+    "message": "{name}을(를) 허용함",
+    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
+  },
+  "videoHiderAllowedChannelCountTplOne": {
+    "message": "허용한 채널 {count}개"
+  },
+  "videoHiderAllowedChannelCountTplOther": {
+    "message": "허용한 채널 {count}개"
   },
   "videoHiderAllowedChannelLabel": {
     "message": "허용된 채널"
@@ -8359,6 +9448,12 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "허용된 채널"
+  },
+  "videoHiderAllowedProtectedTplOne": {
+    "message": "필터에서 보호되는 허용 동영상 {count}개"
+  },
+  "videoHiderAllowedProtectedTplOther": {
+    "message": "필터에서 보호되는 허용 동영상 {count}개"
   },
   "videoHiderAllowedVideoPreviewAltTpl": {
     "message": "허용한 동영상 {videoId} 미리보기 썸네일"
@@ -8381,18 +9476,6 @@
   "videoHiderAlreadyBlockedChannelToast": {
     "message": "{name}은(는) 이미 차단됨"
   },
-  "videoHiderBlockedChannelAddedToast": {
-    "message": "{name}을(를) 차단함",
-    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
-  },
-  "videoHiderAllowedChannelAddedToast": {
-    "message": "{name}을(를) 허용함",
-    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
-  },
-  "videoHiderClearedAllowedChannelsToast": {
-    "message": "허용한 채널 {count}개 지움",
-    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
-  },
   "videoHiderAlreadyHiddenVideoToast": {
     "message": "동영상이 이미 숨겨져 있습니다"
   },
@@ -8401,6 +9484,16 @@
   },
   "videoHiderBlockChannelButton": {
     "message": "채널 차단"
+  },
+  "videoHiderBlockedChannelAddedToast": {
+    "message": "{name}을(를) 차단함",
+    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
+  },
+  "videoHiderBlockedChannelCountTplOne": {
+    "message": "차단한 채널 {count}개"
+  },
+  "videoHiderBlockedChannelCountTplOther": {
+    "message": "차단한 채널 {count}개"
   },
   "videoHiderBlockedChannelLabel": {
     "message": "차단된 채널"
@@ -8492,6 +9585,10 @@
   "videoHiderClearHiddenListTpl": {
     "message": "숨김 목록만 지우기({count})"
   },
+  "videoHiderClearedAllowedChannelsToast": {
+    "message": "허용한 채널 {count}개 지움",
+    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
+  },
   "videoHiderConsecutiveBatchesDesc": {
     "message": "값이 낮으면 더 빨리 중지합니다. 값이 높으면 제한기가 작동하기 전에 더 많이 로드합니다."
   },
@@ -8510,6 +9607,12 @@
   "videoHiderEnableAria": {
     "message": "Video Hider 활성화"
   },
+  "videoHiderExceptionsCopy": {
+    "message": "예외를 삭제하면 자동 규칙이 동영상을 다시 평가합니다. 다시 숨기면 숨긴 목록으로 돌아갑니다."
+  },
+  "videoHiderExceptionsEyebrow": {
+    "message": "수동 예외"
+  },
   "videoHiderFeatureOff": {
     "message": "기능 꺼짐"
   },
@@ -8524,6 +9627,12 @@
   },
   "videoHiderHiddenListRestored": {
     "message": "숨김 목록 복원됨"
+  },
+  "videoHiderHiddenReadyTplOne": {
+    "message": "검토할 숨긴 동영상 {count}개"
+  },
+  "videoHiderHiddenReadyTplOther": {
+    "message": "검토할 숨긴 동영상 {count}개"
   },
   "videoHiderHiddenReason": {
     "message": "Video Hider가 숨김: {reason}"
@@ -8545,6 +9654,9 @@
   },
   "videoHiderHideAgain": {
     "message": "다시 숨기기"
+  },
+  "videoHiderHideAllSweepingTpl": {
+    "message": "동영상 {count}개를 숨겼습니다. 나머지는 로드되는 대로 숨깁니다."
   },
   "videoHiderHideAllowedVideoAriaTpl": {
     "message": "허용한 동영상 {videoId} 다시 숨기기"
@@ -8599,6 +9711,66 @@
   },
   "videoHiderHideVideoButton": {
     "message": "동영상 숨기기"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "동영상 숨기기: {title}"
+  },
+  "videoHiderImportedRuleChannelField": {
+    "message": "채널 규칙"
+  },
+  "videoHiderImportedRuleKeyword": {
+    "message": "키워드"
+  },
+  "videoHiderImportedRuleRegex": {
+    "message": "정규식"
+  },
+  "videoHiderImportedRuleRemove": {
+    "message": "삭제"
+  },
+  "videoHiderImportedRuleRemoveAriaTpl": {
+    "message": "{rule} 규칙 삭제"
+  },
+  "videoHiderImportedRuleTitleField": {
+    "message": "제목 규칙"
+  },
+  "videoHiderImportedRulesClearTpl": {
+    "message": "가져온 규칙 지우기 ({count})"
+  },
+  "videoHiderImportedRulesClearedTpl": {
+    "message": "가져온 규칙을 지웠습니다 ({count})"
+  },
+  "videoHiderImportedRulesCopy": {
+    "message": "BlockTube 또는 ChannelSieve에서 가져온 규칙입니다. 각 규칙은 제목이나 채널 이름 중 하나만 확인합니다."
+  },
+  "videoHiderImportedRulesEmpty": {
+    "message": "BlockTube 또는 ChannelSieve에서 가져온 제목 및 채널 규칙이 여기에 표시됩니다."
+  },
+  "videoHiderImportedRulesRestored": {
+    "message": "가져온 규칙을 복원했습니다"
+  },
+  "videoHiderImportedRulesSaveFailed": {
+    "message": "변경 사항을 저장하지 못했습니다. 다시 시도하세요."
+  },
+  "videoHiderImportedRulesTitle": {
+    "message": "가져온 제목 및 채널 규칙"
+  },
+  "videoHiderInputAges": {
+    "message": "업로드 시기"
+  },
+  "videoHiderInputDurations": {
+    "message": "재생 시간"
+  },
+  "videoHiderInputPairTpl": {
+    "message": "{first} 또는 {second}"
+  },
+  "videoHiderInputTrioTpl": {
+    "message": "{first}, {second} 또는 {third}"
+  },
+  "videoHiderInputViews": {
+    "message": "조회수"
+  },
+  "videoHiderInputsUnreadableTpl": {
+    "message": "이 페이지의 카드에서 {inputs}을(를) 읽을 수 없어, 이를 사용하는 필터가 아무것도 숨기지 않습니다."
   },
   "videoHiderInvalidChannelInput": {
     "message": "올바른 YouTube 채널 URL, 핸들 또는 채널 ID를 입력하세요."
@@ -8659,6 +9831,9 @@
   },
   "videoHiderMarkWatched": {
     "message": "시청한 동영상으로 표시"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "시청한 동영상으로 표시: {title}"
   },
   "videoHiderMarkWatchedToggle": {
     "message": "시청 표시 버튼 보기"
@@ -8737,6 +9912,9 @@
   },
   "videoHiderReasonLowView": {
     "message": "낮은 조회수 필터"
+  },
+  "videoHiderReasonMadeWithAi": {
+    "message": "YouTube의 'AI로 제작' 라벨"
   },
   "videoHiderReasonManual": {
     "message": "저장한 숨김 목록"
@@ -8837,6 +10015,12 @@
   "videoHiderRestoredAllVideos": {
     "message": "모든 동영상 복원됨"
   },
+  "videoHiderReviewCopy": {
+    "message": "항목을 하나씩 복원하거나, 예외를 만들지 않고 목록에서 항목을 빼거나, YouTube 추천을 처음부터 다시 받고 싶다면 목록 전체를 초기화하세요."
+  },
+  "videoHiderReviewEyebrow": {
+    "message": "검토 및 복원"
+  },
   "videoHiderRuleGuardTpl": {
     "message": "동영상 숨기기 필터가 {total}개 중 {count}개에 일치하여 그대로 표시했습니다."
   },
@@ -8876,14 +10060,14 @@
   "videoHiderScopeWatchTitle": {
     "message": "시청 페이지"
   },
-  "videoHiderShowMoreTpl": {
-    "message": "더 보기({total}개 중 {shown}개 표시)"
-  },
   "videoHiderShowFilterReasonDesc": {
     "message": "각 숨긴 카드 옆에 어떤 로컬 규칙이 일치했는지 설명하는 짧은 메모를 표시합니다."
   },
   "videoHiderShowFilterReasonTitle": {
     "message": "숨긴 카드 이유 표시"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "더 보기({total}개 중 {shown}개 표시)"
   },
   "videoHiderShowThumbnailHideButtonDesc": {
     "message": "지원되는 동영상 썸네일에 X 버튼을 표시하여 한 번에 숨깁니다."
@@ -8951,6 +10135,9 @@
   "videoHiderUnmarkWatched": {
     "message": "시청 표시 해제"
   },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "시청 표시 해제: {title}"
+  },
   "videoHiderUnmarkedWatched": {
     "message": "시청함 표시를 제거했습니다"
   },
@@ -9017,6 +10204,12 @@
   "videoInsightsUploaded": {
     "message": "업로드 날짜"
   },
+  "videoLoopButtonDockNote": {
+    "message": "Astra 플레이어 독이 켜져 있는 동안에는 이 버튼이 숨겨집니다. 대신 독의 반복 버튼을 사용하세요."
+  },
+  "videoLoopToggleTitle": {
+    "message": "반복 전환"
+  },
   "videoNotesDelete": {
     "message": "삭제"
   },
@@ -9080,20 +10273,29 @@
   "videoNotesTitle": {
     "message": "동영상 메모"
   },
+  "visualFiltersButtonTitle": {
+    "message": "시각 필터 (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "시각 필터"
+  },
+  "volumeWheelHint": {
+    "message": "스크롤하여 볼륨 변경"
+  },
   "watchFeedAddButton": {
     "message": "시청 피드에 추가"
   },
   "watchFeedAddCurrent": {
     "message": "이 동영상을 시청 피드에 추가"
   },
+  "watchFeedAddVideoTpl": {
+    "message": "{title}을(를) 시청 피드에 추가"
+  },
   "watchFeedAdded": {
     "message": "시청 피드에 추가했습니다"
   },
   "watchFeedAddedButton": {
     "message": "시청 피드에 있음"
-  },
-  "watchFeedAddVideoTpl": {
-    "message": "{title}을(를) 시청 피드에 추가"
   },
   "watchFeedAlreadyAdded": {
     "message": "이미 시청 피드에 있습니다"
@@ -9131,14 +10333,14 @@
   "watchFeedRemoveCurrent": {
     "message": "이 동영상을 시청 피드에서 제거"
   },
-  "watchFeedRemoved": {
-    "message": "시청 피드에서 제거했습니다"
-  },
   "watchFeedRemoveTpl": {
     "message": "시청 피드에서 제거: {title}"
   },
   "watchFeedRemoveVideoTpl": {
     "message": "{title}을(를) 시청 피드에서 제거"
+  },
+  "watchFeedRemoved": {
+    "message": "시청 피드에서 제거했습니다"
   },
   "watchFeedRowTooltipTpl": {
     "message": "{title} · {channel}"
@@ -9146,11 +10348,20 @@
   "watchLaterNotInMenu": {
     "message": "이 메뉴에서 ‘나중에 볼 동영상’을 찾지 못했습니다. 이 카드의 기본 저장 기능을 사용하세요."
   },
-  "notInterestedNotInMenu": {
-    "message": "이 카드에서는 YouTube의 ‘관심 없음’을 사용할 수 없습니다."
-  },
   "watchLaterNothingToRemove": {
     "message": "삭제할 항목 없음"
+  },
+  "watchLaterQuickFailed": {
+    "message": "나중에 볼 동영상에 저장하지 못했습니다"
+  },
+  "watchLaterQuickSave": {
+    "message": "나중에 볼 동영상에 저장"
+  },
+  "watchLaterQuickSaved": {
+    "message": "나중에 볼 동영상에 저장했습니다"
+  },
+  "watchLaterQuickSaving": {
+    "message": "나중에 볼 동영상에 저장 중…"
   },
   "watchLaterRemoveFailedOne": {
     "message": "동영상 {count}개를 제거하지 못했습니다. YouTube 메뉴 항목을 찾을 수 없었습니다."
@@ -9178,6 +10389,9 @@
   },
   "watchLaterScanning": {
     "message": "검색 중…"
+  },
+  "watchTimeStatsTpl": {
+    "message": "오늘: {today} | 이번 주: {week} | 전체: {total}"
   },
   "welcomeBody": {
     "message": "시작할 프로필을 선택하세요. 설정에서 언제든지 바꿀 수 있습니다."
@@ -9554,1207 +10768,5 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "{selector} 규칙 적용"
-  },
-  "settingsCopyDiagnosticsTitle": {
-    "message": "버그 신고용 진단 복사"
-  },
-  "diagnosticsMenuCopyFailed": {
-    "message": "진단을 복사할 수 없습니다. 설정 패널을 열고 사이드바 아래쪽의 버그 버튼을 사용하세요."
-  },
-  "feature_hideVideosMadeWithAiFilter_name": {
-    "message": "'AI로 제작' 라벨"
-  },
-  "feature_hideVideosMadeWithAiFilter_desc": {
-    "message": "YouTube가 AI로 제작되었다고 표시한 동영상을 숨깁니다. 동영상을 열 때 Astra가 라벨을 기억하고, 이후 모든 곳에서 해당 동영상 카드를 숨깁니다. 아무것도 전송하지 않습니다."
-  },
-  "feature_hideVideosMadeWithAiLookups_name": {
-    "message": "AI 라벨 조회"
-  },
-  "feature_hideVideosMadeWithAiLookups_desc": {
-    "message": "'AI로 제작' 라벨과 함께 작동합니다. 각 카드의 라벨을 YouTube에 물어 라벨이 붙은 동영상을 열기 전에 숨깁니다. 카드당 작은 요청 하나, 한 번에 네 개까지, 쿠키 없이 보냅니다."
-  },
-  "videoHiderReasonMadeWithAi": {
-    "message": "YouTube의 'AI로 제작' 라벨"
-  },
-  "videoHiderAiLabelTitle": {
-    "message": "YouTube의 AI 라벨"
-  },
-  "videoHiderAiLabelDesc": {
-    "message": "YouTube는 'AI로 제작' 라벨을 시청 페이지에만 표시하고 카드에는 표시하지 않습니다."
-  },
-  "heatmapJumpAfterAdToast": {
-    "message": "광고가 끝나면 가장 많이 다시 본 장면으로 이동합니다"
-  },
-  "schemaSurfaceBackup": {
-    "message": "백업 파일"
-  },
-  "schemaSurfaceBackupTitle": {
-    "message": "이 설정은 아직 편집기가 없습니다. 백업을 내보내 파일에서 값을 바꾼 뒤 다시 가져오세요."
-  },
-  "dwDailyLimitBadgeTpl": {
-    "message": "오늘 {minutes}분"
-  },
-  "dwDailyLimitHint": {
-    "message": "이 알림을 닫으면 다음 현지 날짜가 시작될 때까지 다시 표시되지 않습니다."
-  },
-  "dwDailyLimitDismissButton": {
-    "message": "내일까지 닫기"
-  },
-  "dwBreakBadgeTpl": {
-    "message": "{minutes}분 시청 중"
-  },
-  "dwBreakHint": {
-    "message": "다시 시작하기를 선택할 때까지 재생이 일시중지됩니다."
-  },
-  "dwDailyLimitMessageTplOne": {
-    "message": "오늘 {minutes}분 시청했습니다. 남은 하루는 쉬거나, 내일 초기화된 상태로 다시 오세요."
-  },
-  "dwDailyLimitMessageTplOther": {
-    "message": "오늘 {minutes}분 시청했습니다. 남은 하루는 쉬거나, 내일 초기화된 상태로 다시 오세요."
-  },
-  "dwBreakMessageTplOne": {
-    "message": "{minutes}분째 시청 중입니다. 계속하기 전에 눈을 쉬게 하고, 스트레칭을 하거나 잠시 화면에서 눈을 떼 보세요."
-  },
-  "dwBreakMessageTplOther": {
-    "message": "{minutes}분째 시청 중입니다. 계속하기 전에 눈을 쉬게 하고, 스트레칭을 하거나 잠시 화면에서 눈을 떼 보세요."
-  },
-  "subImportNewTpl": {
-    "message": "신규 {count}개"
-  },
-  "subImportUpdatedTpl": {
-    "message": "업데이트 {count}개"
-  },
-  "subImportRemovedTpl": {
-    "message": "삭제 {count}개"
-  },
-  "subImportReplacedAll": {
-    "message": "모든 그룹을 교체했습니다."
-  },
-  "subImportSkippedTpl": {
-    "message": "{skipped}."
-  },
-  "subStaleReasonTplOne": {
-    "message": "페이지의 최신 업로드 이후 {count}일 경과"
-  },
-  "subStaleReasonTplOther": {
-    "message": "페이지의 최신 업로드 이후 {count}일 경과"
-  },
-  "subImportChannelsTplOne": {
-    "message": "채널 {count}개"
-  },
-  "subImportChannelsTplOther": {
-    "message": "채널 {count}개"
-  },
-  "subImportSkippedGroupsTplOne": {
-    "message": "건너뛴 그룹 {count}개"
-  },
-  "subImportSkippedGroupsTplOther": {
-    "message": "건너뛴 그룹 {count}개"
-  },
-  "subImportSkippedChannelsTplOne": {
-    "message": "건너뛴 채널 {count}개"
-  },
-  "subImportSkippedChannelsTplOther": {
-    "message": "건너뛴 채널 {count}개"
-  },
-  "subImportDuplicateChannelsTplOne": {
-    "message": "중복 채널 {count}개 건너뜀"
-  },
-  "subImportDuplicateChannelsTplOther": {
-    "message": "중복 채널 {count}개 건너뜀"
-  },
-  "subImportSummaryTplOne": {
-    "message": "{source}에서 구독 그룹 {count}개를 가져왔습니다 ({details})."
-  },
-  "subImportSummaryTplOther": {
-    "message": "{source}에서 구독 그룹 {count}개를 가져왔습니다 ({details})."
-  },
-  "subImportGroupNameTpl": {
-    "message": "{source} 구독"
-  },
-  "dlInstallerReadyCopiedTpl": {
-    "message": "설치 파일이 준비되었습니다. {hint} 대체 명령도 복사했습니다."
-  },
-  "dlInstallerReadyTpl": {
-    "message": "설치 파일이 준비되었습니다. {hint}"
-  },
-  "bisectReportUnknown": {
-    "message": "알 수 없음"
-  },
-  "bisectReportCulpritTpl": {
-    "message": "Astra Deck 기능 이진 탐색: {feature}"
-  },
-  "bisectReportNoCulprit": {
-    "message": "Astra Deck 기능 이진 탐색: 원인이 되는 단일 기능이 없습니다"
-  },
-  "bisectReportUnknownBrowser": {
-    "message": "알 수 없는 브라우저"
-  },
-  "bisectReportPageTpl": {
-    "message": "페이지: {page}"
-  },
-  "bisectReportStepsTplOne": {
-    "message": "{count}단계"
-  },
-  "bisectReportStepsTplOther": {
-    "message": "{count}단계"
-  },
-  "bisectReportSearchedTplOne": {
-    "message": "사용 중인 기능 {count}개를 {steps}에 걸쳐 조사했습니다"
-  },
-  "bisectReportSearchedTplOther": {
-    "message": "사용 중인 기능 {count}개를 {steps}에 걸쳐 조사했습니다"
-  },
-  "importPreviewTpl": {
-    "message": "{replace}, {merge}, {dropped}. {excluded}"
-  },
-  "importPreviewReplaceTplOne": {
-    "message": "{count}개 항목 교체"
-  },
-  "importPreviewReplaceTplOther": {
-    "message": "{count}개 항목 교체"
-  },
-  "importPreviewMergeTplOne": {
-    "message": "설정 {count}개 병합"
-  },
-  "importPreviewMergeTplOther": {
-    "message": "설정 {count}개 병합"
-  },
-  "importPreviewDroppedTplOne": {
-    "message": "{count}개 제외됨"
-  },
-  "importPreviewDroppedTplOther": {
-    "message": "{count}개 제외됨"
-  },
-  "importPreviewExcludedTplOne": {
-    "message": "캐시, 런타임, 진단, 자격 증명 도메인 {count}개는 의도적으로 제외됨"
-  },
-  "importPreviewExcludedTplOther": {
-    "message": "캐시, 런타임, 진단, 자격 증명 도메인 {count}개는 의도적으로 제외됨"
-  },
-  "externalHealthAgeNever": {
-    "message": "없음"
-  },
-  "importSummaryNoChanges": {
-    "message": "값 변경 없음"
-  },
-  "importSummarySkippedTpl": {
-    "message": "건너뜀 {count}개"
-  },
-  "importSummaryTpl": {
-    "message": "{summary}을(를) 가져왔습니다."
-  },
-  "importSummaryExtrasTpl": {
-    "message": "{extras}."
-  },
-  "takeoutNothingNew": {
-    "message": "가져온 새 시청 기록이 없습니다."
-  },
-  "takeoutDuplicatesTplOne": {
-    "message": "중복 {count}개는 이미 있었습니다."
-  },
-  "takeoutDuplicatesTplOther": {
-    "message": "중복 {count}개는 이미 있었습니다."
-  },
-  "takeoutSkippedTplOne": {
-    "message": "이전 기록 {count}개는 {days}일 분석 기간 밖이었습니다."
-  },
-  "takeoutSkippedTplOther": {
-    "message": "이전 기록 {count}개는 {days}일 분석 기간 밖이었습니다."
-  },
-  "takeoutImportedTplOne": {
-    "message": "Takeout 시청 기록 {count}개를 로컬 시청 분석으로 가져왔습니다."
-  },
-  "takeoutImportedTplOther": {
-    "message": "Takeout 시청 기록 {count}개를 로컬 시청 분석으로 가져왔습니다."
-  },
-  "importSummarySettingsTplOne": {
-    "message": "설정 {count}개 업데이트"
-  },
-  "importSummarySettingsTplOther": {
-    "message": "설정 {count}개 업데이트"
-  },
-  "importSummaryHiddenVideosTplOne": {
-    "message": "숨긴 동영상 {count}개"
-  },
-  "importSummaryHiddenVideosTplOther": {
-    "message": "숨긴 동영상 {count}개"
-  },
-  "importSummaryAllowedVideosTplOne": {
-    "message": "허용한 동영상 {count}개"
-  },
-  "importSummaryAllowedVideosTplOther": {
-    "message": "허용한 동영상 {count}개"
-  },
-  "importSummaryWatchedVideosTplOne": {
-    "message": "시청 완료로 표시한 동영상 {count}개"
-  },
-  "importSummaryWatchedVideosTplOther": {
-    "message": "시청 완료로 표시한 동영상 {count}개"
-  },
-  "importSummaryBlockedChannelsTplOne": {
-    "message": "차단한 채널 {count}개"
-  },
-  "importSummaryBlockedChannelsTplOther": {
-    "message": "차단한 채널 {count}개"
-  },
-  "importSummaryAllowedChannelsTplOne": {
-    "message": "허용한 채널 {count}개"
-  },
-  "importSummaryAllowedChannelsTplOther": {
-    "message": "허용한 채널 {count}개"
-  },
-  "importSummaryBookmarksTplOne": {
-    "message": "북마크가 있는 동영상 {count}개"
-  },
-  "importSummaryBookmarksTplOther": {
-    "message": "북마크가 있는 동영상 {count}개"
-  },
-  "importSummaryAiSummariesTplOne": {
-    "message": "AI 요약 {count}개"
-  },
-  "importSummaryAiSummariesTplOther": {
-    "message": "AI 요약 {count}개"
-  },
-  "importSummaryFilterRulesTplOne": {
-    "message": "제목 또는 채널 규칙 {count}개"
-  },
-  "importSummaryFilterRulesTplOther": {
-    "message": "제목 또는 채널 규칙 {count}개"
-  },
-  "blockTubeImportValidTplOne": {
-    "message": "필터 {count}개 추가됨"
-  },
-  "blockTubeImportValidTplOther": {
-    "message": "필터 {count}개 추가됨"
-  },
-  "blockTubeImportDuplicateTplOne": {
-    "message": "{count}개는 이미 있음"
-  },
-  "blockTubeImportDuplicateTplOther": {
-    "message": "{count}개는 이미 있음"
-  },
-  "blockTubeImportInvalidTplOne": {
-    "message": "{count}개 잘못됨"
-  },
-  "blockTubeImportInvalidTplOther": {
-    "message": "{count}개 잘못됨"
-  },
-  "blockTubeImportUnsupportedTplOne": {
-    "message": "{count}개 지원 안 됨"
-  },
-  "blockTubeImportUnsupportedTplOther": {
-    "message": "{count}개 지원 안 됨"
-  },
-  "blockTubeImportOverLimitTplOne": {
-    "message": "{count}개 한도 초과"
-  },
-  "blockTubeImportOverLimitTplOther": {
-    "message": "{count}개 한도 초과"
-  },
-  "blockTubeImportSummaryTpl": {
-    "message": "BlockTube 백업: {summary}"
-  },
-  "blockTubeImportNothingTpl": {
-    "message": "{summary}. 변경된 내용이 없습니다."
-  },
-  "blockTubeImportTooLarge": {
-    "message": "이 BlockTube 백업은 8 MB를 넘어서 아무것도 가져오지 않았습니다."
-  },
-  "importSummaryDuplicatesTplOne": {
-    "message": "중복 {count}개"
-  },
-  "importSummaryDuplicatesTplOther": {
-    "message": "중복 {count}개"
-  },
-  "dlInstallerRunHint": {
-    "message": "다운로드 폴더를 열고 설치 파일을 더블클릭하여 설치하세요."
-  },
-  "stickyVideoShowCommentsLabel": {
-    "message": "댓글 표시"
-  },
-  "stickyVideoReplayPaneAria": {
-    "message": "사이드 패널 콘텐츠"
-  },
-  "stickyVideoReplayCommentsTab": {
-    "message": "댓글"
-  },
-  "stickyVideoReplayChatTab": {
-    "message": "실시간 채팅 다시보기"
-  },
-  "settingsPanelUnavailable": {
-    "message": "설정 패널을 불러오지 못했습니다. 페이지를 새로고침한 후 다시 시도하세요."
-  },
-  "quickLinksRemovedTpl": {
-    "message": "\"{name}\" 삭제됨"
-  },
-  "quickLinksAddedTpl": {
-    "message": "\"{name}\" 추가됨"
-  },
-  "quickLinksLimitNoteTpl": {
-    "message": "한도에 도달했습니다({count}/{max}). 새 항목을 추가하려면 위의 항목을 삭제하세요."
-  },
-  "quickLinksUsageNoteTpl": {
-    "message": "/feed/history 같은 경로나 전체 https:// URL을 입력하세요. ({count}/{max} 사용 중)"
-  },
-  "quickLinksLimitToastTpl": {
-    "message": "빠른 링크 한도({max})에 도달했습니다. 새로 추가하려면 하나를 삭제하세요."
-  },
-  "sleepTimerSetAnnounceTplOne": {
-    "message": "취침 타이머를 {count}분으로 설정했습니다."
-  },
-  "sleepTimerSetAnnounceTplOther": {
-    "message": "취침 타이머를 {count}분으로 설정했습니다."
-  },
-  "sleepTimerExtendedAnnounceTplOne": {
-    "message": "취침 타이머를 {count}분 연장했습니다."
-  },
-  "sleepTimerExtendedAnnounceTplOther": {
-    "message": "취침 타이머를 {count}분 연장했습니다."
-  },
-  "sleepTimerPresetAriaTplOne": {
-    "message": "취침 타이머를 {count}분으로 설정"
-  },
-  "sleepTimerPresetAriaTplOther": {
-    "message": "취침 타이머를 {count}분으로 설정"
-  },
-  "watchTimeStatsTpl": {
-    "message": "오늘: {today} | 이번 주: {week} | 전체: {total}"
-  },
-  "chapterSkippedToastTpl": {
-    "message": "건너뜀: \"{title}\""
-  },
-  "playlistSearchFilteredCountTpl": {
-    "message": "{total}개 중 {visible}개"
-  },
-  "playlistSearchItemCountTplOne": {
-    "message": "{count}개 항목"
-  },
-  "playlistSearchItemCountTplOther": {
-    "message": "{count}개 항목"
-  },
-  "commentSearchMatchPositionTpl": {
-    "message": "일치 항목 {current}/{total}"
-  },
-  "commentSearchThreadPositionTpl": {
-    "message": "스레드 {current}/{total}"
-  },
-  "commentSearchThreadsReadyTpl": {
-    "message": "스레드 {total}개 중 {visible}개 준비됨"
-  },
-  "settingsProfileSavedTpl": {
-    "message": "프로필 저장됨: {name}"
-  },
-  "settingsProfileNotFoundTpl": {
-    "message": "프로필을 찾을 수 없음: {name}"
-  },
-  "settingsProfileAppliedTpl": {
-    "message": "프로필 적용됨: {name}. 다시 불러오는 중…"
-  },
-  "settingsProfileDeletedTpl": {
-    "message": "프로필 삭제됨: {name}"
-  },
-  "settingsProfilesImportedTplOne": {
-    "message": "프로필 {count}개를 가져왔습니다"
-  },
-  "settingsProfilesImportedTplOther": {
-    "message": "프로필 {count}개를 가져왔습니다"
-  },
-  "chaptersCopiedMarkdownTplOne": {
-    "message": "챕터 {count}개를 마크다운으로 복사했습니다"
-  },
-  "chaptersCopiedMarkdownTplOther": {
-    "message": "챕터 {count}개를 마크다운으로 복사했습니다"
-  },
-  "autoDubbedTrackFallback": {
-    "message": "AI 더빙 트랙"
-  },
-  "autoDubbedToastTpl": {
-    "message": "오디오: YouTube가 {track}을(를) 선택했습니다. 원하면 플레이어 설정에서 원본으로 바꾸세요."
-  },
-  "autoDubbedAnnounceTpl": {
-    "message": "오디오 트랙은 {track}입니다. 원본 트랙은 플레이어 설정에서 선택할 수 있습니다."
-  },
-  "deArrowModeDearrow": {
-    "message": "DeArrow"
-  },
-  "deArrowModeOriginal": {
-    "message": "원본"
-  },
-  "deArrowModeOff": {
-    "message": "끔"
-  },
-  "deArrowChannelChipTpl": {
-    "message": "DeArrow: {mode}"
-  },
-  "deArrowTitleReplacedTpl": {
-    "message": "DeArrow가 제목을 바꿨습니다: {title}"
-  },
-  "deArrowChannelChipTitle": {
-    "message": "클릭하면 이 채널의 DeArrow 모드를 바꿉니다(DeArrow / 원본 / 끔)"
-  },
-  "deArrowChannelOverrideToastTpl": {
-    "message": "이 채널의 DeArrow를 \"{mode}\"(으)로 설정했습니다."
-  },
-  "transcriptBatchQueuedTpl": {
-    "message": "{count}/{max}개 대기 중, 동영상마다 복구 시도 1회"
-  },
-  "transcriptBatchFetchingTpl": {
-    "message": "가져오는 중 {current}/{total}, 동영상마다 복구 시도 1회"
-  },
-  "transcriptSearchStillIndexing": {
-    "message": "현재 동영상은 아직 색인 중입니다."
-  },
-  "transcriptSearchNoMatchesTpl": {
-    "message": "\"{query}\"와(과) 일치하는 스크립트가 없습니다."
-  },
-  "protocolHandoffToastTpl": {
-    "message": "{player}(으)로 넘겼습니다. 아무것도 열리지 않으면 먼저 OS에 핸들러를 등록하세요."
-  },
-  "pageModalTitle": {
-    "message": "빠른 설정"
-  },
-  "pageModalPageWatch": {
-    "message": "시청 페이지"
-  },
-  "pageModalPageChannel": {
-    "message": "채널"
-  },
-  "pageModalCloseAria": {
-    "message": "빠른 설정 닫기"
-  },
-  "pageModalSectionLayout": {
-    "message": "레이아웃"
-  },
-  "pageModalSectionTitles": {
-    "message": "제목 및 썸네일"
-  },
-  "pageModalSectionHide": {
-    "message": "피드에서 숨기기"
-  },
-  "pageModalLabelDenseGrid": {
-    "message": "촘촘한 그리드"
-  },
-  "pageModalLabelFullWidth": {
-    "message": "전체 너비"
-  },
-  "pageModalLabelScheduled": {
-    "message": "예정된 스트림"
-  },
-  "pageModalLabelWatched": {
-    "message": "시청한 동영상"
-  },
-  "pageModalLabelVideosPerRow": {
-    "message": "행당 동영상 수"
-  },
-  "pageModalLabelExpandWidth": {
-    "message": "너비 확장"
-  },
-  "pageModalLabelMaxResolution": {
-    "message": "최대 해상도"
-  },
-  "pageModalLabelVideosTab": {
-    "message": "동영상 탭에서 열기"
-  },
-  "pageModalLabelSortByLength": {
-    "message": "길이순으로 동영상 정렬"
-  },
-  "pageModalAllSettings": {
-    "message": "모든 설정"
-  },
-  "pageModalEmptyTitle": {
-    "message": "여기에는 빠른 설정이 없습니다"
-  },
-  "pageModalEmptyCopy": {
-    "message": "모든 기능은 \"모든 설정\"에 있습니다."
-  },
-  "pageModalSaveFailed": {
-    "message": "변경 사항을 저장하지 못해 이전 상태로 되돌렸습니다."
-  },
-  "statusSettingsImportUndoFailed": {
-    "message": "가져오기를 되돌리지 못했습니다."
-  },
-  "statusSettingsImportInvalidFormat": {
-    "message": "파일 형식이 올바르지 않습니다."
-  },
-  "statusSettingsImportNoKnownKeys": {
-    "message": "파일에 알려진 설정이 없습니다."
-  },
-  "statusSettingsImportNothing": {
-    "message": "가져올 설정이나 로컬 데이터가 없습니다."
-  },
-  "videoHiderReviewEyebrow": {
-    "message": "검토 및 복원"
-  },
-  "videoHiderHiddenReadyTplOne": {
-    "message": "검토할 숨긴 동영상 {count}개"
-  },
-  "videoHiderHiddenReadyTplOther": {
-    "message": "검토할 숨긴 동영상 {count}개"
-  },
-  "videoHiderReviewCopy": {
-    "message": "항목을 하나씩 복원하거나, 예외를 만들지 않고 목록에서 항목을 빼거나, YouTube 추천을 처음부터 다시 받고 싶다면 목록 전체를 초기화하세요."
-  },
-  "videoHiderExceptionsEyebrow": {
-    "message": "수동 예외"
-  },
-  "videoHiderAllowedProtectedTplOne": {
-    "message": "필터에서 보호되는 허용 동영상 {count}개"
-  },
-  "videoHiderAllowedProtectedTplOther": {
-    "message": "필터에서 보호되는 허용 동영상 {count}개"
-  },
-  "videoHiderExceptionsCopy": {
-    "message": "예외를 삭제하면 자동 규칙이 동영상을 다시 평가합니다. 다시 숨기면 숨긴 목록으로 돌아갑니다."
-  },
-  "videoHiderAllowedChannelCountTplOne": {
-    "message": "허용한 채널 {count}개"
-  },
-  "videoHiderAllowedChannelCountTplOther": {
-    "message": "허용한 채널 {count}개"
-  },
-  "videoHiderBlockedChannelCountTplOne": {
-    "message": "차단한 채널 {count}개"
-  },
-  "videoHiderBlockedChannelCountTplOther": {
-    "message": "차단한 채널 {count}개"
-  },
-  "settingsSearchSectionMatchesTplOne": {
-    "message": "{count}개 일치"
-  },
-  "settingsSearchSectionMatchesTplOther": {
-    "message": "{count}개 일치"
-  },
-  "settingsHostAccessNeededAll": {
-    "message": "일부 설정에는 사이트 액세스 권한이 필요합니다. 다시 시도하고 브라우저 요청을 승인하세요."
-  },
-  "videoHiderInputViews": {
-    "message": "조회수"
-  },
-  "videoHiderInputAges": {
-    "message": "업로드 시기"
-  },
-  "videoHiderInputDurations": {
-    "message": "재생 시간"
-  },
-  "videoHiderInputPairTpl": {
-    "message": "{first} 또는 {second}"
-  },
-  "videoHiderInputTrioTpl": {
-    "message": "{first}, {second} 또는 {third}"
-  },
-  "videoHiderInputsUnreadableTpl": {
-    "message": "이 페이지의 카드에서 {inputs}을(를) 읽을 수 없어, 이를 사용하는 필터가 아무것도 숨기지 않습니다."
-  },
-  "dlHealthRuntimeMissing": {
-    "message": "없음"
-  },
-  "dlHealthRuntimeUnverified": {
-    "message": "확인 안 됨"
-  },
-  "dlHealthRuntimeReady": {
-    "message": "준비됨"
-  },
-  "dlHealthRuntimeRepairTpl": {
-    "message": "{version} · 복구"
-  },
-  "dlHealthRuntimeBundledTpl": {
-    "message": "{status}(번들)"
-  },
-  "dlHealthRuntimeRepairTitleTpl": {
-    "message": "설정된 {runtime} 런타임 복구"
-  },
-  "feature_restoreClassicWatchLayout_name": {
-    "message": "클래식 시청 레이아웃"
-  },
-  "feature_restoreClassicWatchLayout_desc": {
-    "message": "YouTube가 2026년 10월부터 테스트 중인 사이드 패널 시청 페이지를 되돌립니다. 댓글과 설명은 동영상 아래로, 추천 동영상은 오른쪽으로 돌아가고 영화관 모드 버튼도 다시 나타납니다."
-  },
-  "feature_watchLayoutFlagOverrides_name": {
-    "message": "추가 레이아웃 플래그"
-  },
-  "feature_watchLayoutFlagOverrides_desc": {
-    "message": "Astra는 사이드 패널 페이지를 켜는 플래그를 이미 끕니다. 더 끌 플래그 이름을 한 줄에 하나씩 추가하거나, Astra의 플래그 앞에 빼기 기호를 붙여 켜 둔 채로 두세요."
-  },
-  "feature_hideAutoChapters_name": {
-    "message": "AI 챕터 숨기기"
-  },
-  "feature_hideAutoChapters_desc": {
-    "message": "YouTube가 자동으로 만든 챕터를 진행 표시줄과 챕터 패널에서 없앱니다. 크리에이터가 설명란에 작성한 챕터는 그대로 남습니다."
-  },
-  "feature_channelLengthSort_name": {
-    "message": "채널 동영상을 길이순으로 정렬"
-  },
-  "feature_channelLengthSort_desc": {
-    "message": "채널 동영상 탭의 정렬 메뉴에 길이를 추가합니다. 선택하면 모든 동영상을 불러와 긴 동영상부터 보여 줍니다."
-  },
-  "channelLengthSort_option": {
-    "message": "길이"
-  },
-  "feature_viewsOnSeparateLine_name": {
-    "message": "조회수를 별도 줄에 표시"
-  },
-  "feature_viewsOnSeparateLine_desc": {
-    "message": "홈과 구독에서 조회수와 업로드 경과 시간을 채널 이름 아래 별도 줄로 다시 표시해, 긴 채널 이름 때문에 잘리지 않게 합니다."
-  },
-  "toastPlaybackRecoveredTpl": {
-    "message": "재생을 복구했습니다({max}회 중 {attempt}번째 시도)"
-  },
-  "toastPlaylistReversed": {
-    "message": "재생목록 순서를 뒤집었습니다"
-  },
-  "toastScreenshotSavedCopied": {
-    "message": "스크린샷을 저장하고 클립보드에 복사했습니다."
-  },
-  "toastScreenshotCopyBlocked": {
-    "message": "스크린샷을 저장했습니다. 클립보드 복사는 차단되었지만 PNG는 다운로드되었습니다."
-  },
-  "toastScreenshotCopyUnavailable": {
-    "message": "스크린샷을 저장했습니다. 여기서는 이미지를 클립보드에 복사할 수 없습니다."
-  },
-  "toastSleepTimerElapsed": {
-    "message": "취침 타이머가 끝났습니다. 재생을 일시정지했습니다."
-  },
-  "toastLoopPointATpl": {
-    "message": "반복 지점 A를 {time}에 설정했습니다"
-  },
-  "toastLoopPointBTpl": {
-    "message": "반복 지점 B를 {time}에 설정했습니다"
-  },
-  "toastLoopingTpl": {
-    "message": "{start}부터 {end}까지 반복 재생 중"
-  },
-  "toastLoopCleared": {
-    "message": "A-B 반복을 해제했습니다"
-  },
-  "toastDismissed": {
-    "message": "닫았습니다"
-  },
-  "toastVideoPoppedOut": {
-    "message": "동영상을 별도 창으로 열었습니다"
-  },
-  "toastPipActive": {
-    "message": "PIP 모드가 켜졌습니다"
-  },
-  "toastPipUnsupported": {
-    "message": "여기서는 PIP 모드를 지원하지 않습니다"
-  },
-  "toastAgeBypassNeedsAttention": {
-    "message": "연령 제한 우회가 이 동영상을 처리하지 못했습니다. 자세한 내용은 진단 로그에 있습니다."
-  },
-  "toastAgeBypassed": {
-    "message": "연령 제한을 우회했습니다"
-  },
-  "toastTitleStillLoading": {
-    "message": "동영상 제목을 아직 불러오는 중입니다. 잠시 후 다시 시도하세요."
-  },
-  "toastAlreadyPoppedOut": {
-    "message": "동영상이 이미 별도 창으로 열려 있습니다"
-  },
-  "toastCaughtUpToLive": {
-    "message": "실시간에 도달했습니다. 속도를 1x로 되돌렸습니다."
-  },
-  "toastSpeedTpl": {
-    "message": "속도: {speed}x"
-  },
-  "toastAutoDownloadStarted": {
-    "message": "자동 다운로드를 시작했습니다"
-  },
-  "toastSponsorBlockOverridesReset": {
-    "message": "이 채널의 SponsorBlock 개별 설정을 전체 기본값으로 되돌렸습니다."
-  },
-  "toastFetchingCaptions": {
-    "message": "자막을 가져오는 중…"
-  },
-  "toastSrtDownloaded": {
-    "message": "SRT를 다운로드했습니다"
-  },
-  "toastDiagnosticLogActive": {
-    "message": "진단 로그가 켜져 있습니다. 공유하려면 설정 패널을 열고 사이드바 아래쪽의 버그 버튼을 사용하세요."
-  },
-  "toastPromptCopiedTargetOpened": {
-    "message": "프롬프트를 복사하고 선택한 사이트를 열었습니다"
-  },
-  "toastHandoffFailed": {
-    "message": "전달하지 못했습니다. 진단 로그를 확인하세요."
-  },
-  "toastFeedTriageApplied": {
-    "message": "피드 정리를 적용했습니다. 끄면 이전 필터 설정으로 돌아갑니다."
-  },
-  "toastFeedTriageOff": {
-    "message": "피드 정리를 껐습니다. 이전 필터 설정으로 돌아왔습니다."
-  },
-  "toastStudyExportOne": {
-    "message": "{format} 파일을 내보냈습니다(북마크 {count}개)"
-  },
-  "toastStudyExportOther": {
-    "message": "{format} 파일을 내보냈습니다(북마크 {count}개)"
-  },
-  "toastTranscriptIndexCleared": {
-    "message": "스크립트 색인을 지웠습니다."
-  },
-  "toastTranscriptIndexClearFailed": {
-    "message": "스크립트 색인을 지우지 못했습니다. 다시 시도하세요."
-  },
-  "toastTranscriptIndexPaused": {
-    "message": "스크립트 색인 작업을 일시중지했습니다. 이 동영상으로 돌아오면 다시 시도합니다."
-  },
-  "toastTranscriptIndexOff": {
-    "message": "스크립트 검색 색인이 꺼져 있습니다. 먼저 켜세요."
-  },
-  "toastImportTooLargeTpl": {
-    "message": "가져올 파일이 {size}MB 제한을 넘습니다."
-  },
-  "toastSafeMode": {
-    "message": "안전 모드: 모든 기능이 꺼져 있습니다. 해제하려면 콘솔에서 ytkit.unsafe()를 실행하세요."
-  },
-  "toastCrashSafeMode": {
-    "message": "Astra Deck가 여러 번 연속으로 충돌해 안전 모드로 전환했습니다. 설정을 확인하거나 초기화하세요."
-  },
-  "deArrowCoverRandom": {
-    "message": "임의 프레임 (DeArrow)"
-  },
-  "deArrowCoverStart": {
-    "message": "시작 부분의 정지 이미지"
-  },
-  "deArrowCoverMiddle": {
-    "message": "중간 부분의 정지 이미지"
-  },
-  "deArrowCoverEnd": {
-    "message": "끝 부분의 정지 이미지"
-  },
-  "deArrowCoverOriginal": {
-    "message": "원본 유지"
-  },
-  "feature_daHideWhileFetching_name": {
-    "message": "불러오는 동안 숨기기"
-  },
-  "feature_daHideWhileFetching_desc": {
-    "message": "DeArrow가 응답할 때까지 카드의 제목과 썸네일을 숨겨서 낚시성 제목이 잠깐도 보이지 않게 합니다. 응답이 없으면 7초 뒤에 다시 나타납니다."
-  },
-  "feature_daThumbSaturation_name": {
-    "message": "썸네일 채도"
-  },
-  "feature_daThumbSaturation_desc": {
-    "message": "DeArrow가 처리하는 카드의 썸네일 색을 옅게 합니다. 0%는 흑백입니다."
-  },
-  "feature_daCleanEmojis_name": {
-    "message": "이모지 제거"
-  },
-  "feature_daCleanEmojis_desc": {
-    "message": "DeArrow가 다듬는 제목에서 이모지와 장식 글자를 지웁니다."
-  },
-  "feature_daCasualFormat_name": {
-    "message": "인정된 원래 제목도 다듬기"
-  },
-  "feature_daCasualFormat_desc": {
-    "message": "캐주얼 모드에서 투표자가 인정한 원래 제목도 다듬습니다."
-  },
-  "feature_daCasualOriginalThumb_name": {
-    "message": "썸네일도 그대로 두기"
-  },
-  "feature_daCasualOriginalThumb_desc": {
-    "message": "캐주얼 모드에서 원래 제목이 인정되면 크리에이터의 썸네일도 그대로 둡니다."
-  },
-  "feature_daCasualFunny_name": {
-    "message": "캐주얼 투표: 재미있음"
-  },
-  "feature_daCasualFunny_desc": {
-    "message": "캐주얼 모드에서 원래 제목을 유지하는 '재미있음' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
-  },
-  "feature_daCasualCreative_name": {
-    "message": "캐주얼 투표: 창의적"
-  },
-  "feature_daCasualCreative_desc": {
-    "message": "캐주얼 모드에서 원래 제목을 유지하는 '창의적' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
-  },
-  "feature_daCasualClever_name": {
-    "message": "캐주얼 투표: 재치 있음"
-  },
-  "feature_daCasualClever_desc": {
-    "message": "캐주얼 모드에서 원래 제목을 유지하는 '재치 있음' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
-  },
-  "feature_daCasualDescriptive_name": {
-    "message": "캐주얼 투표: 설명적"
-  },
-  "feature_daCasualDescriptive_desc": {
-    "message": "캐주얼 모드에서 원래 제목을 유지하는 '설명적' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
-  },
-  "feature_daCasualOther_name": {
-    "message": "캐주얼 투표: 기타"
-  },
-  "feature_daCasualOther_desc": {
-    "message": "캐주얼 모드에서 원래 제목을 유지하는 '기타' 카테고리의 투표 수입니다. 0이면 이 카테고리를 무시합니다."
-  },
-  "deArrowCasualIgnored": {
-    "message": "무시됨"
-  },
-  "feature_filmotTitleRestore_name": {
-    "message": "삭제된 동영상 제목 복원",
-    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
-  },
-  "feature_filmotTitleRestore_desc": {
-    "message": "재생목록 메뉴에서 '사용할 수 없는 동영상 표시'를 켜면 삭제되었거나 비공개인 동영상의 제목을 복원합니다. 도구 모음 팝업에서 설정한 본인의 API 키로 해당 동영상 ID를 Filmot에 보냅니다. 키가 없으면 각 행에 Filmot의 해당 동영상 페이지 링크가 표시됩니다.",
-    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
-  },
-  "filmotRestoredTooltip": {
-    "message": "Filmot에서 제목을 복원했습니다. 클릭하면 Filmot의 이 동영상 페이지가 열립니다.",
-    "description": "Tooltip on a playlist row whose title came from Filmot."
-  },
-  "filmotLookupLink": {
-    "message": "Filmot에서 이 동영상 찾아보기",
-    "description": "Link shown on an unavailable playlist row when no title could be restored."
-  },
-  "filmotHostNeeded": {
-    "message": "키를 저장했지만 Astra Deck의 Filmot 접근을 허용해야 Filmot 조회가 실행됩니다.",
-    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
-  },
-  "dlProgressCopyPath": {
-    "message": "경로 복사"
-  },
-  "dlProgressCopyPathAria": {
-    "message": "다운로드가 저장된 위치 복사"
-  },
-  "dlProgressPathCopied": {
-    "message": "위치를 복사했습니다"
-  },
-  "dlProgressSavedTo": {
-    "message": "저장 위치"
-  },
-  "dlOpenFolder": {
-    "message": "폴더 열기"
-  },
-  "dlOpenFolderAria": {
-    "message": "다운로드한 파일을 파일 탐색기에서 표시"
-  },
-  "dlOpenFolderCopiedInstead": {
-    "message": "폴더를 열 수 없어 경로를 복사했습니다."
-  },
-  "dlOpenFolderFailed": {
-    "message": "폴더를 열 수 없습니다."
-  },
-  "dlOpenFolderGone": {
-    "message": "해당 폴더가 더 이상 없습니다."
-  },
-  "dlOpenFolderMoved": {
-    "message": "파일이 이동되었거나 이름이 바뀌어 대신 폴더를 열었습니다."
-  },
-  "dlOpenFolderOpened": {
-    "message": "파일 탐색기에서 열었습니다"
-  },
-  "videoHiderHideVideoNamedTpl": {
-    "message": "동영상 숨기기: {title}"
-  },
-  "videoHiderMarkWatchedNamedTpl": {
-    "message": "시청한 동영상으로 표시: {title}"
-  },
-  "videoHiderUnmarkWatchedNamedTpl": {
-    "message": "시청 표시 해제: {title}"
-  },
-  "hiddenControlRestoreTpl": {
-    "message": "복원: {label}"
-  },
-  "commentRepliesCollapse": {
-    "message": "답글 접기"
-  },
-  "commentRepliesExpand": {
-    "message": "답글 펼치기"
-  },
-  "commentCreatorBadge": {
-    "message": "작성자"
-  },
-  "dlWatchActionLabel": {
-    "message": "다운로드"
-  },
-  "contextMenuLocalDownloadsTitle": {
-    "message": "로컬 다운로드"
-  },
-  "quickLinksMenuAria": {
-    "message": "빠른 링크 메뉴"
-  },
-  "quickLinksEmptyTitle": {
-    "message": "아직 빠른 링크가 없습니다"
-  },
-  "quickLinksEmptyCopy": {
-    "message": "자주 가는 곳을 몇 개 추가하면 이 런처가 더 빠른 시작점이 됩니다."
-  },
-  "reversePlaylistButton": {
-    "message": "역순"
-  },
-  "reversePlaylistTitle": {
-    "message": "오래된 순으로 재생"
-  },
-  "rssFeedLinkTitle": {
-    "message": "RSS 피드"
-  },
-  "screenshotCapture": {
-    "message": "스크린샷 찍기"
-  },
-  "screenshotSaving": {
-    "message": "스크린샷 저장 중…"
-  },
-  "screenshotSaved": {
-    "message": "스크린샷을 저장했습니다"
-  },
-  "screenshotFailedRetry": {
-    "message": "스크린샷 실패. 다시 시도"
-  },
-  "abLoopTitle": {
-    "message": "A-B 반복: 클릭하면 A 설정, 다시 클릭하면 B 설정, 한 번 더 클릭하면 해제"
-  },
-  "fineSpeedBadgeTitle": {
-    "message": "스크롤하여 속도 조절 (0.1x-16x)"
-  },
-  "loadMoreButton": {
-    "message": "더 불러오기"
-  },
-  "popOutPlayerTitle": {
-    "message": "팝아웃 플레이어 (YTKit)"
-  },
-  "chapterNavPrevTitle": {
-    "message": "이전 챕터"
-  },
-  "chapterNavNextTitle": {
-    "message": "다음 챕터"
-  },
-  "videoLoopToggleTitle": {
-    "message": "반복 전환"
-  },
-  "ageRestrictedIframeTitle": {
-    "message": "연령 제한 YouTube 동영상"
-  },
-  "miniPlayerNowPlaying": {
-    "message": "재생 중"
-  },
-  "miniPlayerPause": {
-    "message": "동영상 일시정지"
-  },
-  "miniPlayerPlay": {
-    "message": "동영상 재생"
-  },
-  "miniPlayerDismiss": {
-    "message": "미니 플레이어 바 닫기"
-  },
-  "playbackStatsToggleTitle": {
-    "message": "통계 전환"
-  },
-  "playbackStatsToggleAria": {
-    "message": "재생 통계 오버레이 전환"
-  },
-  "copyVideoTitleIdle": {
-    "message": "동영상 제목 복사"
-  },
-  "copyVideoTitleCopying": {
-    "message": "동영상 제목 복사 중…"
-  },
-  "copyVideoTitleCopied": {
-    "message": "동영상 제목을 복사했습니다"
-  },
-  "copyVideoTitleFailed": {
-    "message": "복사 실패. 다시 시도"
-  },
-  "watchLaterQuickSaving": {
-    "message": "나중에 볼 동영상에 저장 중…"
-  },
-  "watchLaterQuickSaved": {
-    "message": "나중에 볼 동영상에 저장했습니다"
-  },
-  "watchLaterQuickFailed": {
-    "message": "나중에 볼 동영상에 저장하지 못했습니다"
-  },
-  "watchLaterQuickSave": {
-    "message": "나중에 볼 동영상에 저장"
-  },
-  "playlistSearchAria": {
-    "message": "재생목록 항목 검색"
-  },
-  "channelSubCountTitleTpl": {
-    "message": "채널 구독자: {count}"
-  },
-  "speedPresetsCurrentAriaTpl": {
-    "message": "현재 재생 속도 {speed}"
-  },
-  "speedPresetsAria": {
-    "message": "재생 속도 프리셋"
-  },
-  "speedPresetsTitle": {
-    "message": "속도 프리셋"
-  },
-  "speedPresetsSetTitleTpl": {
-    "message": "재생 속도를 {speed}x로 설정"
-  },
-  "shortsSpeedChipAriaTpl": {
-    "message": "Shorts 재생 속도 {speed}x. 클릭하여 전환."
-  },
-  "sbProfileTitle": {
-    "message": "SponsorBlock 카테고리"
-  },
-  "sbProfileCategorySponsor": {
-    "message": "스폰서"
-  },
-  "sbProfileCategoryIntro": {
-    "message": "인트로"
-  },
-  "sbProfileCategoryOutro": {
-    "message": "아웃트로"
-  },
-  "sbProfileCategorySelfpromo": {
-    "message": "자기 홍보"
-  },
-  "sbProfileCategoryInteraction": {
-    "message": "상호작용 알림"
-  },
-  "sbProfileCategoryMusicOfftopic": {
-    "message": "음악 외"
-  },
-  "sbProfileCategoryPreview": {
-    "message": "미리보기"
-  },
-  "sbProfileCategoryFiller": {
-    "message": "잡담"
-  },
-  "sbProfileCategoryHighlight": {
-    "message": "하이라이트"
-  },
-  "sbProfileActionSkip": {
-    "message": "건너뛰기"
-  },
-  "sbProfileActionAllow": {
-    "message": "허용"
-  },
-  "sbProfileSourceChannel": {
-    "message": "채널"
-  },
-  "sbProfileSourceGlobal": {
-    "message": "전체"
-  },
-  "sbProfileReset": {
-    "message": "전체 기본값으로 재설정"
-  },
-  "sbProfileChipTitle": {
-    "message": "클릭하여 이 채널의 SponsorBlock 건너뛰기 카테고리 설정"
-  },
-  "subtitleDownloadTitle": {
-    "message": "SRT 다운로드 (YTKit)"
-  },
-  "visualFiltersTitle": {
-    "message": "시각 필터"
-  },
-  "visualFiltersButtonTitle": {
-    "message": "시각 필터 (YTKit)"
-  },
-  "redditNoVideoId": {
-    "message": "이 페이지에 동영상 ID가 없습니다."
-  },
-  "redditSearching": {
-    "message": "Reddit 검색 중…"
-  },
-  "redditNoThreads": {
-    "message": "이 동영상에 대한 Reddit 스레드를 찾지 못했습니다."
-  },
-  "redditDiscussionsTitle": {
-    "message": "Reddit 토론"
-  },
-  "redditLoadThreads": {
-    "message": "스레드 불러오기"
-  },
-  "copyChapterMarkdownTitle": {
-    "message": "챕터를 Markdown으로 복사 (YTKit)"
-  },
-  "playlistQuickRemoveAria": {
-    "message": "재생목록에서 삭제"
-  },
-  "transcriptAiHandoffLabel": {
-    "message": "대본을 AI 도구로 보내기"
-  },
-  "volumeWheelHint": {
-    "message": "스크롤하여 볼륨 변경"
-  },
-  "localSummaryButton": {
-    "message": "로컬 요약"
-  },
-  "transcriptBatchStatePending": {
-    "message": "대기 중"
-  },
-  "transcriptBatchStateRunning": {
-    "message": "진행 중"
-  },
-  "transcriptBatchStateSuccess": {
-    "message": "완료"
-  },
-  "transcriptBatchStateFailed": {
-    "message": "실패"
-  },
-  "transcriptBatchCuesTplOne": {
-    "message": "{count}개"
-  },
-  "transcriptBatchCuesTplOther": {
-    "message": "{count}개"
-  },
-  "transcriptBatchSourceCurrent": {
-    "message": "재생 중"
-  },
-  "transcriptBatchSourcePlaylist": {
-    "message": "재생목록"
-  },
-  "transcriptBatchSourceChannel": {
-    "message": "채널"
-  },
-  "transcriptBatchSourceRelated": {
-    "message": "관련"
-  },
-  "transcriptBatchSourceWatch": {
-    "message": "시청 페이지"
-  },
-  "transcriptBatchSourceVisible": {
-    "message": "화면에 표시됨"
-  },
-  "transcriptIndexSearchLocal": {
-    "message": "로컬 대본 색인 검색"
-  },
-  "transcriptIndexInputAria": {
-    "message": "대본 색인 검색"
-  },
-  "transcriptIndexCloseAria": {
-    "message": "대본 검색 닫기"
-  },
-  "transcriptIndexClear": {
-    "message": "로컬 색인 지우기"
-  },
-  "transcriptIndexClearAria": {
-    "message": "로컬 대본 색인 지우기"
-  },
-  "transcriptIndexClearConfirm": {
-    "message": "다시 눌러 확인"
-  },
-  "transcriptIndexClearConfirmAria": {
-    "message": "로컬 대본 색인 지우기 확인"
-  },
-  "transcriptIndexClearing": {
-    "message": "지우는 중…"
-  },
-  "transcriptIndexSearchButton": {
-    "message": "대본 검색"
-  },
-  "selectorHealthHitsTplOne": {
-    "message": "적중 {count}건"
-  },
-  "selectorHealthHitsTplOther": {
-    "message": "적중 {count}건"
-  },
-  "selectorHealthMissesTplOne": {
-    "message": "실패 {count}건"
-  },
-  "selectorHealthMissesTplOther": {
-    "message": "실패 {count}건"
-  },
-  "selectorHealthErrorsTplOne": {
-    "message": "오류 {count}건"
-  },
-  "selectorHealthErrorsTplOther": {
-    "message": "오류 {count}건"
-  },
-  "selectorHealthCaptureNeeded": {
-    "message": "캡처 필요"
   }
 }

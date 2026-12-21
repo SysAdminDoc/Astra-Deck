@@ -3112,6 +3112,8 @@ const STORAGE_KEYS = Object.freeze({
 			persistentQueueAutoAdvance: true,
 			shortsSpeedControl: false,
 			shortsAutoAdvance: false,
+			stopShortsLooping: false,
+			hideShortsShopStickers: false,
 			fullscreenScroll: false,
 			autoSubtitlesWhenMuted: false,
 			subtitlesOnRewind: false,
@@ -20484,6 +20486,38 @@ const STORAGE_KEYS = Object.freeze({
 				removeNavigateRule('shortsAutoAdvance');
 			}
 		},
+		(globalThis.YTKitFeatures?.shortsControls?.createStopShortsLoopingFeature?.({
+			PageTypes,
+			appState,
+			addMutationRule,
+			removeMutationRule,
+			addNavigateRule,
+			removeNavigateRule,
+			t
+		}) || {
+			id: 'stopShortsLooping',
+			name: t('feature_stopShortsLooping_name', 'Stop Shorts Looping'),
+			description: t('feature_stopShortsLooping_desc', 'Pause Shorts on their final frame instead of looping, while keeping manual replay and Shorts Auto-Advance working.'),
+			group: 'Content',
+			icon: 'pause-circle',
+			pages: [PageTypes.SHORTS],
+			init() { DebugManager.log('StopShortsLooping', 'Feature module unavailable'); },
+			destroy() {}
+		}),
+		(globalThis.YTKitFeatures?.shortsControls?.createHideShortsShopStickersFeature?.({
+			PageTypes,
+			injectStyle,
+			t
+		}) || {
+			id: 'hideShortsShopStickers',
+			name: t('feature_hideShortsShopStickers_name', 'Hide Shorts Shop Stickers'),
+			description: t('feature_hideShortsShopStickers_desc', 'Hide Shop stickers, disclosure tags, and product cards overlaid on YouTube Shorts.'),
+			group: 'Content',
+			icon: 'eye-off',
+			pages: [PageTypes.SHORTS],
+			init() { DebugManager.log('HideShortsShopStickers', 'Feature module unavailable'); },
+			destroy() {}
+		}),
 		{
 			id: 'themeAccentColor',
 			name: 'Accent Color',

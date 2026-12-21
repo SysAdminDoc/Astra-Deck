@@ -1,9 +1,15 @@
 {
+  "abLoopTitle": {
+    "message": "Цикл A-B: первый щелчок задаёт A, второй задаёт B, третий сбрасывает"
+  },
   "advancedFiltersHint": {
     "message": "Используйте risk:, category:, scope: или profile:. Пробелы объединяют фильтры, запятые задают варианты."
   },
   "advancedFiltersTitle": {
     "message": "Расширенные фильтры"
+  },
+  "ageRestrictedIframeTitle": {
+    "message": "Видео YouTube с возрастным ограничением"
   },
   "aiCredentialDeleteFailed": {
     "message": "Не удалось удалить учётные данные."
@@ -200,6 +206,15 @@
   "audioOnlyUnavailable": {
     "message": "Режим только звук недоступен"
   },
+  "autoDubbedAnnounceTpl": {
+    "message": "Звуковая дорожка: {track}. Оригинальная может быть доступна в настройках плеера."
+  },
+  "autoDubbedToastTpl": {
+    "message": "Звук: YouTube выбрал {track}. При желании переключитесь на оригинал в настройках плеера."
+  },
+  "autoDubbedTrackFallback": {
+    "message": "дорожку с ИИ-дубляжом"
+  },
   "bisectAbort": {
     "message": "Остановить и восстановить"
   },
@@ -239,6 +254,33 @@
   "bisectNothingEnabled": {
     "message": "Ни одна функция не включена, поэтому искать нечего."
   },
+  "bisectReportCulpritTpl": {
+    "message": "Поиск функции Astra Deck методом деления: {feature}"
+  },
+  "bisectReportNoCulprit": {
+    "message": "Поиск функции Astra Deck методом деления: ни одна отдельная функция не виновата"
+  },
+  "bisectReportPageTpl": {
+    "message": "Страница: {page}"
+  },
+  "bisectReportSearchedTplOne": {
+    "message": "Проверена {count} включённая функция за {steps}"
+  },
+  "bisectReportSearchedTplOther": {
+    "message": "Проверено включённых функций: {count} за {steps}"
+  },
+  "bisectReportStepsTplOne": {
+    "message": "{count} шаг"
+  },
+  "bisectReportStepsTplOther": {
+    "message": "{count} шагов"
+  },
+  "bisectReportUnknown": {
+    "message": "неизвестно"
+  },
+  "bisectReportUnknownBrowser": {
+    "message": "неизвестный браузер"
+  },
   "bisectRestoreFailed": {
     "message": "Не удалось вернуть ваши настройки. Откройте настройки и проверьте их."
   },
@@ -259,6 +301,45 @@
   },
   "bisectYes": {
     "message": "Всё ещё происходит"
+  },
+  "blockTubeImportDuplicateTplOne": {
+    "message": "{count} уже есть"
+  },
+  "blockTubeImportDuplicateTplOther": {
+    "message": "уже есть: {count}"
+  },
+  "blockTubeImportInvalidTplOne": {
+    "message": "{count} недопустимый"
+  },
+  "blockTubeImportInvalidTplOther": {
+    "message": "недопустимых: {count}"
+  },
+  "blockTubeImportNothingTpl": {
+    "message": "{summary}. Ничего не изменено."
+  },
+  "blockTubeImportOverLimitTplOne": {
+    "message": "{count} сверх лимита"
+  },
+  "blockTubeImportOverLimitTplOther": {
+    "message": "сверх лимита: {count}"
+  },
+  "blockTubeImportSummaryTpl": {
+    "message": "Резервная копия BlockTube: {summary}"
+  },
+  "blockTubeImportTooLarge": {
+    "message": "Эта резервная копия BlockTube больше 8 MB, поэтому ничего не импортировано."
+  },
+  "blockTubeImportUnsupportedTplOne": {
+    "message": "{count} не поддерживается"
+  },
+  "blockTubeImportUnsupportedTplOther": {
+    "message": "не поддерживается: {count}"
+  },
+  "blockTubeImportValidTplOne": {
+    "message": "добавлен {count} фильтр"
+  },
+  "blockTubeImportValidTplOther": {
+    "message": "добавлено фильтров: {count}"
   },
   "blockedWatchAllowOnce": {
     "message": "Разрешить один раз"
@@ -317,43 +398,6 @@
   },
   "bulkHiddenTpl": {
     "message": "Скрыто видео: {count}"
-  },
-  "feature_presetAstraLook_desc": {
-    "message": "Квадратные углы, без левой боковой панели, более плотные сетки, переработанная страница просмотра, Player Dock и Theater Split. Выключите, чтобы восстановить прежние значения."
-  },
-  "feature_presetAstraLook_name": {
-    "message": "Astra Look"
-  },
-  "feature_presetClassicLook_desc": {
-    "message": "Собственный макет YouTube: скруглённые углы, боковая панель, аватары, похожие видео и описание, а очистка Astra остаётся включённой. Выключите, чтобы восстановить прежние значения."
-  },
-  "feature_presetClassicLook_name": {
-    "message": "Классический YouTube"
-  },
-  "presetAstraLookOff": {
-    "message": "Astra Look выключен. Прежние значения восстановлены.",
-    "description": "Toast when the Astra Look preset is disabled"
-  },
-  "presetAstraLookOn": {
-    "message": "Astra Look применён. Выключите, чтобы восстановить.",
-    "description": "Toast when the Astra Look preset is enabled"
-  },
-  "presetClassicLookOff": {
-    "message": "Классический вид YouTube выключен. Прежние значения восстановлены.",
-    "description": "Toast when the Classic YouTube preset is disabled"
-  },
-  "presetClassicLookOn": {
-    "message": "Классический вид YouTube применён. Выключите, чтобы восстановить.",
-    "description": "Toast when the Classic YouTube preset is enabled"
-  },
-  "settingsSectionShape": {
-    "message": "Углы"
-  },
-  "settingsSectionStartingLook": {
-    "message": "Начальный вид"
-  },
-  "videoHiderHideAllSweepingTpl": {
-    "message": "Скрыто видео: {count}. Остальные будут скрыты по мере загрузки."
   },
   "bulkHide": {
     "message": "Скрыть"
@@ -502,6 +546,33 @@
   "channelAgeScheduledForTpl": {
     "message": "Запланировано на {date}"
   },
+  "channelLengthSort_option": {
+    "message": "Длительность"
+  },
+  "channelSubCountTitleTpl": {
+    "message": "Подписчики канала: {count}"
+  },
+  "chapterNavLastChapter": {
+    "message": "Последняя глава"
+  },
+  "chapterNavNextTitle": {
+    "message": "Следующая глава"
+  },
+  "chapterNavPrevTitle": {
+    "message": "Предыдущая глава"
+  },
+  "chapterSkippedToastTpl": {
+    "message": "Пропущено: «{title}»"
+  },
+  "chaptersCopiedMarkdownTplOne": {
+    "message": "Скопирована глава в Markdown: {count}"
+  },
+  "chaptersCopiedMarkdownTplOther": {
+    "message": "Скопировано глав в Markdown: {count}"
+  },
+  "chaptersNoneFound": {
+    "message": "Главы не найдены"
+  },
   "clearFilterAria": {
     "message": "Очистить фильтр быстрых переключателей"
   },
@@ -526,6 +597,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} разблокирован"
   },
+  "commentCreatorBadge": {
+    "message": "Автор"
+  },
   "commentDuplicateHide": {
     "message": "Скрыть похожие комментарии"
   },
@@ -537,6 +611,39 @@
   },
   "commentHeatLikesTplOther": {
     "message": "Лайков: {count}"
+  },
+  "commentNavAria": {
+    "message": "Навигатор по веткам комментариев"
+  },
+  "commentNavFilterTitleTpl": {
+    "message": "Фильтр поиска: {query}"
+  },
+  "commentNavLabel": {
+    "message": "Навигатор по веткам"
+  },
+  "commentNavNext": {
+    "message": "Далее"
+  },
+  "commentNavNextTitle": {
+    "message": "Перейти к следующей видимой ветке комментариев"
+  },
+  "commentNavNoMatches": {
+    "message": "Подходящих веток нет"
+  },
+  "commentNavPrevious": {
+    "message": "Назад"
+  },
+  "commentNavPreviousTitle": {
+    "message": "Перейти к предыдущей видимой ветке комментариев"
+  },
+  "commentNavThreadsReady": {
+    "message": "Видимые ветки готовы"
+  },
+  "commentRepliesCollapse": {
+    "message": "Свернуть ответы"
+  },
+  "commentRepliesExpand": {
+    "message": "Развернуть ответы"
   },
   "commentRepliesLoadedTplOne": {
     "message": "Ответов: {count}"
@@ -577,6 +684,9 @@
   "commentSearchEyebrow": {
     "message": "Поиск в комментариях"
   },
+  "commentSearchMatchPositionTpl": {
+    "message": "Совпадение {current} из {total}"
+  },
   "commentSearchNavigatorHint": {
     "message": "Используйте «Далее» или «Назад» в навигаторе комментариев для перехода между совпадениями."
   },
@@ -604,83 +714,14 @@
   "commentSearchSyncHint": {
     "message": "Поисковая строка будет обновляться по мере появления новых комментариев."
   },
+  "commentSearchThreadPositionTpl": {
+    "message": "Ветка {current} из {total}"
+  },
+  "commentSearchThreadsReadyTpl": {
+    "message": "Готово веток: {visible} из {total}"
+  },
   "commentSearchWaiting": {
     "message": "Ожидание загрузки комментариев…"
-  },
-  "commentNavNoMatches": {
-    "message": "Подходящих веток нет"
-  },
-  "commentNavThreadsReady": {
-    "message": "Видимые ветки готовы"
-  },
-  "commentNavFilterTitleTpl": {
-    "message": "Фильтр поиска: {query}"
-  },
-  "quickLinksInvalidUrlNote": {
-    "message": "Укажите путь, начинающийся с /, или полный адрес https://."
-  },
-  "commentNavAria": {
-    "message": "Навигатор по веткам комментариев"
-  },
-  "commentNavLabel": {
-    "message": "Навигатор по веткам"
-  },
-  "commentNavPrevious": {
-    "message": "Назад"
-  },
-  "commentNavNext": {
-    "message": "Далее"
-  },
-  "commentNavPreviousTitle": {
-    "message": "Перейти к предыдущей видимой ветке комментариев"
-  },
-  "commentNavNextTitle": {
-    "message": "Перейти к следующей видимой ветке комментариев"
-  },
-  "quickLinksRemove": {
-    "message": "Удалить"
-  },
-  "quickLinksEdit": {
-    "message": "Изменить"
-  },
-  "quickLinksEditTitle": {
-    "message": "Изменить ссылки"
-  },
-  "quickLinksEditAria": {
-    "message": "Изменить ссылки запуска"
-  },
-  "quickLinksLabelPlaceholder": {
-    "message": "Название…"
-  },
-  "quickLinksLabelAria": {
-    "message": "Название ссылки запуска"
-  },
-  "quickLinksUrlPlaceholder": {
-    "message": "/путь или адрес…"
-  },
-  "quickLinksUrlAria": {
-    "message": "Адрес ссылки запуска"
-  },
-  "quickLinksAdd": {
-    "message": "Добавить"
-  },
-  "quickLinksAddAria": {
-    "message": "Добавить ссылку запуска"
-  },
-  "quickLinksSettings": {
-    "message": "Настройки"
-  },
-  "quickLinksSettingsTitle": {
-    "message": "Открыть настройки"
-  },
-  "quickLinksSettingsAriaTpl": {
-    "message": "Открыть настройки {brand}"
-  },
-  "chaptersNoneFound": {
-    "message": "Главы не найдены"
-  },
-  "chapterNavLastChapter": {
-    "message": "Последняя глава"
   },
   "commentSearchWaitingForQuery": {
     "message": "Ожидание загрузки комментариев по запросу «{query}»…"
@@ -757,6 +798,9 @@
   "commonUntitled": {
     "message": "Без названия"
   },
+  "contextMenuLocalDownloadsTitle": {
+    "message": "Локальные загрузки"
+  },
   "contextNoteAnyTab": {
     "message": "Быстрые переключатели сохраняются и синхронизируются при открытии YouTube."
   },
@@ -783,6 +827,21 @@
   },
   "controlSingular": {
     "message": "элемент"
+  },
+  "copyChapterMarkdownTitle": {
+    "message": "Копировать главы в Markdown (YTKit)"
+  },
+  "copyVideoTitleCopied": {
+    "message": "Название видео скопировано"
+  },
+  "copyVideoTitleCopying": {
+    "message": "Копирование названия видео…"
+  },
+  "copyVideoTitleFailed": {
+    "message": "Не удалось скопировать. Повторить"
+  },
+  "copyVideoTitleIdle": {
+    "message": "Копировать название видео"
   },
   "dataFlowActive": {
     "message": "активен"
@@ -850,6 +909,48 @@
   "dataMgmtAria": {
     "message": "Управление данными"
   },
+  "deArrowCasualIgnored": {
+    "message": "Не учитывается"
+  },
+  "deArrowChannelChipTitle": {
+    "message": "Нажмите, чтобы сменить режим DeArrow для этого канала (DeArrow / Оригинал / Выкл.)"
+  },
+  "deArrowChannelChipTpl": {
+    "message": "DeArrow: {mode}"
+  },
+  "deArrowChannelOverrideToastTpl": {
+    "message": "Для этого канала DeArrow теперь в режиме «{mode}»."
+  },
+  "deArrowCoverEnd": {
+    "message": "Кадр в конце"
+  },
+  "deArrowCoverMiddle": {
+    "message": "Кадр из середины"
+  },
+  "deArrowCoverOriginal": {
+    "message": "Оставить оригинал"
+  },
+  "deArrowCoverRandom": {
+    "message": "Случайный кадр (DeArrow)"
+  },
+  "deArrowCoverStart": {
+    "message": "Кадр в начале"
+  },
+  "deArrowModeDearrow": {
+    "message": "DeArrow"
+  },
+  "deArrowModeOff": {
+    "message": "Выкл."
+  },
+  "deArrowModeOriginal": {
+    "message": "Оригинал"
+  },
+  "deArrowTitleReplacedTpl": {
+    "message": "Название заменено DeArrow: {title}"
+  },
+  "diagnosticsMenuCopyFailed": {
+    "message": "Не удалось скопировать диагностику. Откройте настройки и нажмите кнопку с жуком внизу боковой панели."
+  },
   "dlCobaltButtonTitle": {
     "message": "Использовать собственный экземпляр Cobalt, когда Astra Downloader не запущен"
   },
@@ -868,32 +969,11 @@
   "dlCobaltRunningSkip": {
     "message": "Astra Downloader запущен; резервный режим пропущен."
   },
-  "dlFailureTpl": {
-    "message": "Astra Downloader: {error} {advice}"
-  },
   "dlFailureClientApiTooOld": {
     "message": "Эта версия Astra Deck слишком старая для установленного Astra Downloader."
   },
   "dlFailureClientApiTooOldAdvice": {
     "message": "Обновите расширение Astra Deck и повторите попытку."
-  },
-  "dlFailurePoTokenRequired": {
-    "message": "Для этого видео YouTube требует PO token."
-  },
-  "dlFailurePoTokenRequiredAdvice": {
-    "message": "Запустите провайдер PO token на 127.0.0.1:4416 и повторите попытку."
-  },
-  "dlFailurePoProviderStale": {
-    "message": "Провайдер PO token вернул устаревший или непригодный токен."
-  },
-  "dlFailurePoProviderStaleAdvice": {
-    "message": "Обновите или перезапустите bgutil-ytdlp-pot-provider и повторите попытку."
-  },
-  "dlFailureSabrLimited": {
-    "message": "Это видео сейчас ограничено SABR."
-  },
-  "dlFailureSabrLimitedAdvice": {
-    "message": "Обновите yt-dlp, когда появится поддержка SABR, или повторите попытку, когда YouTube снова предложит стандартные форматы."
   },
   "dlFailureDenoRuntimeMissing": {
     "message": "Для этой сборки yt-dlp нужен Deno."
@@ -907,59 +987,11 @@
   "dlFailureDenoRuntimeUnsupportedAdvice": {
     "message": "Обновите Deno до версии 2.3.0 или новее либо нажмите индикатор состояния Deno, чтобы подготовить встроенную среду выполнения."
   },
-  "dlFailureJsRuntimeMissing": {
-    "message": "Для этой сборки yt-dlp нужна среда выполнения JavaScript."
-  },
-  "dlFailureJsRuntimeMissingAdvice": {
-    "message": "Подготовьте Deno или установите Node 22+ и выберите его в настройках Astra Downloader."
-  },
-  "dlFailureJsRuntimeUnverified": {
-    "message": "Не удалось проверить выбранную среду выполнения JavaScript."
-  },
-  "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "Восстановите или замените среду выполнения в Astra Downloader и повторите попытку."
-  },
-  "dlFailureJsRuntimeUnsupported": {
-    "message": "Выбранную среду выполнения JavaScript нужно обновить."
-  },
-  "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "Обновитесь до Deno 2.3+ или Node 22+ и повторите попытку."
-  },
   "dlFailureEjsRuntimeNotReady": {
     "message": "Среда выполнения JavaScript не прошла проверки готовности yt-dlp."
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
     "message": "Восстановите или замените выбранную среду выполнения в Astra Downloader и повторите попытку."
-  },
-  "dlFailureSignInRequired": {
-    "message": "Для этого видео YouTube нужен доступ из браузера, в котором выполнен вход."
-  },
-  "dlFailureSignInRequiredAdvice": {
-    "message": "Войдите в YouTube, разрешите передачу cookie и повторите попытку."
-  },
-  "dlFailureFfmpegMissingOrStale": {
-    "message": "ffmpeg отсутствует, устарел или дал сбой при объединении."
-  },
-  "dlFailureFfmpegMissingOrStaleAdvice": {
-    "message": "Обновите ffmpeg в Astra Downloader, прежде чем повторять попытку."
-  },
-  "dlFailureNetworkUnreachable": {
-    "message": "Astra Downloader не смог связаться с YouTube или нужным провайдером."
-  },
-  "dlFailureNetworkUnreachableAdvice": {
-    "message": "Проверьте сеть, VPN, брандмауэр и процесс провайдера, затем повторите попытку."
-  },
-  "dlFailureNativeChannelRequired": {
-    "message": "Astra Downloader запущен, но не может передать свой закрытый токен этому браузеру."
-  },
-  "dlFailureNativeChannelRequiredAdvice": {
-    "message": "Обновите его кнопкой «Скачать установщик» в панели ниже, затем нажмите «Проверить снова»."
-  },
-  "dlFailureUserscriptPairingRequired": {
-    "message": "Astra Downloader запущен, но ещё не сопряжён с юзерскриптом."
-  },
-  "dlFailureUserscriptPairingRequiredAdvice": {
-    "message": "В Astra Downloader откройте «Расширение браузера» и выберите Pair userscript, затем нажмите «Проверить снова» ниже."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader запущен, но ещё не сопряжён с этой копией Astra Deck."
@@ -969,6 +1001,75 @@
   },
   "dlFailureFallbackAdvice": {
     "message": "Откройте диагностику Astra Downloader и повторите попытку."
+  },
+  "dlFailureFfmpegMissingOrStale": {
+    "message": "ffmpeg отсутствует, устарел или дал сбой при объединении."
+  },
+  "dlFailureFfmpegMissingOrStaleAdvice": {
+    "message": "Обновите ffmpeg в Astra Downloader, прежде чем повторять попытку."
+  },
+  "dlFailureJsRuntimeMissing": {
+    "message": "Для этой сборки yt-dlp нужна среда выполнения JavaScript."
+  },
+  "dlFailureJsRuntimeMissingAdvice": {
+    "message": "Подготовьте Deno или установите Node 22+ и выберите его в настройках Astra Downloader."
+  },
+  "dlFailureJsRuntimeUnsupported": {
+    "message": "Выбранную среду выполнения JavaScript нужно обновить."
+  },
+  "dlFailureJsRuntimeUnsupportedAdvice": {
+    "message": "Обновитесь до Deno 2.3+ или Node 22+ и повторите попытку."
+  },
+  "dlFailureJsRuntimeUnverified": {
+    "message": "Не удалось проверить выбранную среду выполнения JavaScript."
+  },
+  "dlFailureJsRuntimeUnverifiedAdvice": {
+    "message": "Восстановите или замените среду выполнения в Astra Downloader и повторите попытку."
+  },
+  "dlFailureNativeChannelRequired": {
+    "message": "Astra Downloader запущен, но не может передать свой закрытый токен этому браузеру."
+  },
+  "dlFailureNativeChannelRequiredAdvice": {
+    "message": "Обновите его кнопкой «Скачать установщик» в панели ниже, затем нажмите «Проверить снова»."
+  },
+  "dlFailureNetworkUnreachable": {
+    "message": "Astra Downloader не смог связаться с YouTube или нужным провайдером."
+  },
+  "dlFailureNetworkUnreachableAdvice": {
+    "message": "Проверьте сеть, VPN, брандмауэр и процесс провайдера, затем повторите попытку."
+  },
+  "dlFailurePoProviderStale": {
+    "message": "Провайдер PO token вернул устаревший или непригодный токен."
+  },
+  "dlFailurePoProviderStaleAdvice": {
+    "message": "Обновите или перезапустите bgutil-ytdlp-pot-provider и повторите попытку."
+  },
+  "dlFailurePoTokenRequired": {
+    "message": "Для этого видео YouTube требует PO token."
+  },
+  "dlFailurePoTokenRequiredAdvice": {
+    "message": "Запустите провайдер PO token на 127.0.0.1:4416 и повторите попытку."
+  },
+  "dlFailureSabrLimited": {
+    "message": "Это видео сейчас ограничено SABR."
+  },
+  "dlFailureSabrLimitedAdvice": {
+    "message": "Обновите yt-dlp, когда появится поддержка SABR, или повторите попытку, когда YouTube снова предложит стандартные форматы."
+  },
+  "dlFailureSignInRequired": {
+    "message": "Для этого видео YouTube нужен доступ из браузера, в котором выполнен вход."
+  },
+  "dlFailureSignInRequiredAdvice": {
+    "message": "Войдите в YouTube, разрешите передачу cookie и повторите попытку."
+  },
+  "dlFailureTpl": {
+    "message": "Astra Downloader: {error} {advice}"
+  },
+  "dlFailureUserscriptPairingRequired": {
+    "message": "Astra Downloader запущен, но ещё не сопряжён с юзерскриптом."
+  },
+  "dlFailureUserscriptPairingRequiredAdvice": {
+    "message": "В Astra Downloader откройте «Расширение браузера» и выберите Pair userscript, затем нажмите «Проверить снова» ниже."
   },
   "dlFormatAudio320": {
     "message": "320 кбит/с, универсальный"
@@ -1047,6 +1148,24 @@
   },
   "dlHealthRegionAria": {
     "message": "Состояние загрузчика"
+  },
+  "dlHealthRuntimeBundledTpl": {
+    "message": "{status} (встроенный)"
+  },
+  "dlHealthRuntimeMissing": {
+    "message": "не установлен"
+  },
+  "dlHealthRuntimeReady": {
+    "message": "готов"
+  },
+  "dlHealthRuntimeRepairTitleTpl": {
+    "message": "Исправить настроенную среду {runtime}"
+  },
+  "dlHealthRuntimeRepairTpl": {
+    "message": "{version} · исправить"
+  },
+  "dlHealthRuntimeUnverified": {
+    "message": "не проверен"
   },
   "dlHealthSabrLimitedTitle": {
     "message": "Некоторые видео YouTube используют форматы только SABR, которые yt-dlp пока не умеет загружать напрямую. См. задачу yt-dlp #12482."
@@ -1273,9 +1392,39 @@
   "dlInstallUserscriptPairDesc": {
     "message": "Astra Downloader запущен, и его нужно один раз сопрячь с юзерскриптом. В Astra Downloader откройте «Расширение браузера» и выберите Pair userscript, затем в течение двух минут нажмите здесь «Проверить снова». Для сопряжения нужен Astra Downloader 2.16.0 или новее, его устанавливает кнопка «Скачать установщик» ниже."
   },
+  "dlInstallerReadyCopiedTpl": {
+    "message": "Установочный файл готов. {hint} Запасная команда тоже скопирована."
+  },
+  "dlInstallerReadyTpl": {
+    "message": "Установочный файл готов. {hint}"
+  },
+  "dlInstallerRunHint": {
+    "message": "Откройте «Загрузки» и дважды щёлкните установочный файл, чтобы установить."
+  },
   "dlLocalOptionsTitle": {
     "message": "Показать параметры локальной загрузки",
     "description": "Tooltip and label for the injected watch-page download button"
+  },
+  "dlOpenFolder": {
+    "message": "Открыть папку"
+  },
+  "dlOpenFolderAria": {
+    "message": "Показать загруженный файл в Проводнике"
+  },
+  "dlOpenFolderCopiedInstead": {
+    "message": "Не удалось открыть папку, поэтому путь скопирован."
+  },
+  "dlOpenFolderFailed": {
+    "message": "Не удалось открыть папку."
+  },
+  "dlOpenFolderGone": {
+    "message": "Этой папки больше нет."
+  },
+  "dlOpenFolderMoved": {
+    "message": "Файл был перемещён или переименован, поэтому открыта его папка."
+  },
+  "dlOpenFolderOpened": {
+    "message": "Открыто в Проводнике"
   },
   "dlPopupAria": {
     "message": "Параметры загрузки"
@@ -1457,6 +1606,9 @@
   "dlProgressBadgeVideo": {
     "message": "Загрузка видео"
   },
+  "dlProgressCancelledCopy": {
+    "message": "Эта загрузка отменена в Astra Downloader."
+  },
   "dlProgressCompleteCopy": {
     "message": "Astra Downloader успешно завершил загрузку."
   },
@@ -1465,6 +1617,12 @@
   },
   "dlProgressConnectVideo": {
     "message": "Подключение к Astra Downloader."
+  },
+  "dlProgressCopyPath": {
+    "message": "Копировать путь"
+  },
+  "dlProgressCopyPathAria": {
+    "message": "Скопировать место сохранения загрузки"
   },
   "dlProgressDismissAria": {
     "message": "Закрыть прогресс загрузки"
@@ -1496,6 +1654,9 @@
   "dlProgressLostTrackTitle": {
     "message": "Не удаётся отследить эту загрузку"
   },
+  "dlProgressPathCopied": {
+    "message": "Расположение скопировано"
+  },
   "dlProgressPreparing": {
     "message": "Подготовка загрузки…"
   },
@@ -1508,8 +1669,14 @@
   "dlProgressReconnectingCopy": {
     "message": "Кратковременный сбой Astra Downloader — повторная попытка автоматически."
   },
+  "dlProgressSavedTo": {
+    "message": "Сохранено в"
+  },
   "dlProgressSkippedDefault": {
     "message": "Ничего не было загружено."
+  },
+  "dlProgressStateCancelled": {
+    "message": "Отменено"
   },
   "dlProgressStateComplete": {
     "message": "Завершено"
@@ -1517,8 +1684,14 @@
   "dlProgressStateDownloading": {
     "message": "Загрузка"
   },
+  "dlProgressStateEmbedding": {
+    "message": "Встраивание метаданных"
+  },
   "dlProgressStateError": {
     "message": "Ошибка"
+  },
+  "dlProgressStateExtracting": {
+    "message": "Извлечение звука"
   },
   "dlProgressStateFailed": {
     "message": "Ошибка"
@@ -1528,6 +1701,9 @@
   },
   "dlProgressStateLost": {
     "message": "Соединение потеряно"
+  },
+  "dlProgressStateMerging": {
+    "message": "Объединение"
   },
   "dlProgressStateNeedsAttention": {
     "message": "Требует внимания"
@@ -1544,29 +1720,14 @@
   "dlProgressStateSkipped": {
     "message": "Пропущено"
   },
-  "dlProgressStateUnknown": {
-    "message": "Статус неизвестен"
-  },
-  "dlProgressStateMerging": {
-    "message": "Объединение"
-  },
-  "dlProgressStateExtracting": {
-    "message": "Извлечение звука"
-  },
-  "dlProgressStateEmbedding": {
-    "message": "Встраивание метаданных"
+  "dlProgressStateTranscribing": {
+    "message": "Создание субтитров"
   },
   "dlProgressStateTrimming": {
     "message": "Обрезка"
   },
-  "dlProgressStateTranscribing": {
-    "message": "Создание субтитров"
-  },
-  "dlProgressStateCancelled": {
-    "message": "Отменено"
-  },
-  "dlProgressCancelledCopy": {
-    "message": "Эта загрузка отменена в Astra Downloader."
+  "dlProgressStateUnknown": {
+    "message": "Статус неизвестен"
   },
   "dlProgressWaiting": {
     "message": "Ожидание"
@@ -1601,14 +1762,44 @@
   "dlStreamWarning": {
     "message": "Срок действия URL невелик, и в вашем браузере они могут не работать. Используйте Astra Downloader или передайте поток в yt-dlp/VLC."
   },
+  "dlWatchActionLabel": {
+    "message": "Скачать"
+  },
   "dualSubtitleLanguageAuto": {
     "message": "Альтернативный язык автоматически"
   },
   "dualSubtitleTrackAria": {
     "message": "Дополнительные субтитры"
   },
+  "dwBreakBadgeTpl": {
+    "message": "Сеанс {minutes} мин"
+  },
+  "dwBreakHint": {
+    "message": "Воспроизведение приостановлено, пока вы не решите продолжить."
+  },
+  "dwBreakMessageTplOne": {
+    "message": "Вы смотрите уже {minutes} минуту. Дайте глазам отдохнуть, разомнитесь или ненадолго отвлекитесь от экрана, прежде чем продолжить."
+  },
+  "dwBreakMessageTplOther": {
+    "message": "Вы смотрите уже {minutes} минут. Дайте глазам отдохнуть, разомнитесь или ненадолго отвлекитесь от экрана, прежде чем продолжить."
+  },
   "dwBreakTitle": {
     "message": "Сделайте перерыв"
+  },
+  "dwDailyLimitBadgeTpl": {
+    "message": "Сегодня {minutes} мин"
+  },
+  "dwDailyLimitDismissButton": {
+    "message": "Скрыть до завтра"
+  },
+  "dwDailyLimitHint": {
+    "message": "Если закрыть это напоминание, оно не появится до начала следующего локального дня."
+  },
+  "dwDailyLimitMessageTplOne": {
+    "message": "Сегодня вы смотрели {minutes} минуту. Отдохните до конца дня или возвращайтесь завтра с обнулённым счётчиком."
+  },
+  "dwDailyLimitMessageTplOther": {
+    "message": "Сегодня вы смотрели {minutes} минут. Отдохните до конца дня или возвращайтесь завтра с обнулённым счётчиком."
   },
   "dwDailyLimitTitle": {
     "message": "Достигнут дневной лимит"
@@ -1669,6 +1860,9 @@
   "extName": {
     "message": "Astra Deck",
     "description": "The extension name displayed in the browser UI."
+  },
+  "externalHealthAgeNever": {
+    "message": "никогда"
   },
   "externalHealthAria": {
     "message": "Состояние внешних API"
@@ -1822,15 +2016,6 @@
   },
   "featureHealthStatusStarting": {
     "message": "Запускается"
-  },
-  "privateMemoryNotice": {
-    "message": "Приватное окно: прогресс просмотра, история, изменения Watch Feed и закладки сохраняются только до его закрытия. Копирование, экспорт и загрузка по-прежнему работают."
-  },
-  "privateMemoryUnknownNotice": {
-    "message": "Astra не может определить, приватное ли это окно, поэтому прогресс просмотра, история, изменения Watch Feed и закладки сохраняются только до закрытия этой вкладки."
-  },
-  "privateImportHeldNotice": {
-    "message": "Это приватное окно, поэтому импортированные история, Watch Feed и закладки сохраняются только до его закрытия."
   },
   "featureHealthTitle": {
     "message": "Состояние функций"
@@ -2192,6 +2377,12 @@
   "feature_channelAgeDisplay_name": {
     "message": "Отображение возраста видео"
   },
+  "feature_channelLengthSort_desc": {
+    "message": "Добавляет пункт «Длительность» в меню сортировки на вкладке «Видео» канала. При выборе загружаются все видео, и самые длинные идут первыми."
+  },
+  "feature_channelLengthSort_name": {
+    "message": "Сортировать видео канала по длительности"
+  },
   "feature_channelSubCount_desc": {
     "message": "Более заметное отображение числа подписчиков канала под видео"
   },
@@ -2504,11 +2695,65 @@
   "feature_daCacheTTL_name": {
     "message": "Длительность кеша"
   },
+  "feature_daCasualClever_desc": {
+    "message": "Число голосов в категории «Остроумное», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
+  },
+  "feature_daCasualClever_name": {
+    "message": "Голоса обычного режима: Остроумное"
+  },
+  "feature_daCasualCreative_desc": {
+    "message": "Число голосов в категории «Творческое», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
+  },
+  "feature_daCasualCreative_name": {
+    "message": "Голоса обычного режима: Творческое"
+  },
+  "feature_daCasualDescriptive_desc": {
+    "message": "Число голосов в категории «Описательное», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
+  },
+  "feature_daCasualDescriptive_name": {
+    "message": "Голоса обычного режима: Описательное"
+  },
+  "feature_daCasualFormat_desc": {
+    "message": "В обычном режиме всё равно форматирует оригинальное название, принятое голосующими."
+  },
+  "feature_daCasualFormat_name": {
+    "message": "Форматировать принятые оригиналы"
+  },
+  "feature_daCasualFunny_desc": {
+    "message": "Число голосов в категории «Смешное», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
+  },
+  "feature_daCasualFunny_name": {
+    "message": "Голоса обычного режима: Смешное"
+  },
+  "feature_daCasualOriginalThumb_desc": {
+    "message": "В обычном режиме оставляет и превью автора, если голосующие приняли оригинальное название."
+  },
+  "feature_daCasualOriginalThumb_name": {
+    "message": "Оставлять и превью"
+  },
+  "feature_daCasualOther_desc": {
+    "message": "Число голосов в категории «Другое», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
+  },
+  "feature_daCasualOther_name": {
+    "message": "Голоса обычного режима: Другое"
+  },
+  "feature_daCleanEmojis_desc": {
+    "message": "Удаляет эмодзи и декоративные буквы из названий, которые форматирует DeArrow."
+  },
+  "feature_daCleanEmojis_name": {
+    "message": "Убирать эмодзи"
+  },
   "feature_daFallbackFormat_desc": {
     "message": "Формат оригинального заголовка, если нет краудсорсингового варианта"
   },
   "feature_daFallbackFormat_name": {
     "message": "Форматирование оригинальных заголовков"
+  },
+  "feature_daHideWhileFetching_desc": {
+    "message": "Скрывает название и превью карточки, пока DeArrow не ответит, чтобы кликбейт не мелькал. Без ответа они вернутся через 7 секунд."
+  },
+  "feature_daHideWhileFetching_name": {
+    "message": "Скрывать при загрузке"
   },
   "feature_daReplaceThumbs_desc": {
     "message": "Заменить кликбейтные миниатюры скриншотами видео"
@@ -2575,6 +2820,12 @@
   },
   "feature_daThumbFallback_name": {
     "message": "Обложки без предложений"
+  },
+  "feature_daThumbSaturation_desc": {
+    "message": "Приглушает цвет превью на карточках, которые обрабатывает DeArrow. При 0% превью чёрно-белое."
+  },
+  "feature_daThumbSaturation_name": {
+    "message": "Насыщенность превью"
   },
   "feature_daTitleFormat_desc": {
     "message": "Как форматировать заменённые заголовки"
@@ -2779,6 +3030,14 @@
   },
   "feature_feedTriageProfile_name": {
     "message": "Профиль фильтрации ленты"
+  },
+  "feature_filmotTitleRestore_desc": {
+    "message": "Возвращает названия удалённых и закрытых видео в плейлисте после того, как вы включите «Показать недоступные видео» в меню плейлиста. Идентификаторы этих видео отправляются в Filmot с вашим собственным ключом API, который задаётся во всплывающем окне на панели инструментов. Без ключа каждая строка ведёт на страницу видео в Filmot.",
+    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
+  },
+  "feature_filmotTitleRestore_name": {
+    "message": "Восстанавливать названия удалённых видео",
+    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
   },
   "feature_fineSpeedControl_desc": {
     "message": "Расширить диапазон скорости до 0.1x–16x с шагом 0.05x. Прокрутка на значке скорости для регулировки."
@@ -3062,6 +3321,12 @@
   "feature_hideAskAi_name": {
     "message": "Скрыть «Спросить ИИ»"
   },
+  "feature_hideAutoChapters_desc": {
+    "message": "Убирает главы, которые YouTube создаёт сам, с полосы прокрутки и из панели глав. Главы, которые автор указал в описании, остаются."
+  },
+  "feature_hideAutoChapters_name": {
+    "message": "Скрыть главы от ИИ"
+  },
   "feature_hideAutoplayToggle_desc": {
     "message": "Убрать переключатель автовоспроизведения из элементов управления плеера"
   },
@@ -3176,12 +3441,6 @@
   "feature_hideLatestPosts_name": {
     "message": "Скрыть последние публикации"
   },
-  "feature_hideThumbnailBadges_desc": {
-    "message": "Скрывает значки «Новое», «4K» и «CC» на карточках видео. Длительность и полоса просмотра остаются."
-  },
-  "feature_hideThumbnailBadges_name": {
-    "message": "Скрыть значки на миниатюрах"
-  },
   "feature_hideLiveChatEngagement_desc": {
     "message": "Убрать подсказки вовлечения в чате прямого эфира"
   },
@@ -3278,6 +3537,12 @@
   "feature_hideSearchSidebar_name": {
     "message": "Скрыть боковую панель поиска"
   },
+  "feature_hideShortsShopStickers_desc": {
+    "message": "Скрывает стикеры Shop, рекламные метки и карточки товаров поверх YouTube Shorts."
+  },
+  "feature_hideShortsShopStickers_name": {
+    "message": "Скрыть стикеры магазина в Shorts"
+  },
   "feature_hideSidebar_desc": {
     "message": "Полностью убрать левую навигационную боковую панель"
   },
@@ -3289,6 +3554,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "Скрыть параметры макета"
+  },
+  "feature_hideThumbnailBadges_desc": {
+    "message": "Скрывает значки «Новое», «4K» и «CC» на карточках видео. Длительность и полоса просмотра остаются."
+  },
+  "feature_hideThumbnailBadges_name": {
+    "message": "Скрыть значки на миниатюрах"
   },
   "feature_hideVideoEndContent_desc": {
     "message": "Убрать конечные заставки, финальный экран, аннотации и сетку видео по завершении. Включает в себя «Скрыть конечные заставки»."
@@ -3319,6 +3590,18 @@
   },
   "feature_hideVideosLowSignalMinViews_name": {
     "message": "Порог просмотров для малозаметных"
+  },
+  "feature_hideVideosMadeWithAiFilter_desc": {
+    "message": "Скрывает видео, которые YouTube помечает как созданные с помощью ИИ. Astra запоминает метку, когда вы открываете видео, и затем везде скрывает его карточки. Ничего не отправляет."
+  },
+  "feature_hideVideosMadeWithAiFilter_name": {
+    "message": "Метка «Создано с помощью ИИ»"
+  },
+  "feature_hideVideosMadeWithAiLookups_desc": {
+    "message": "Работает вместе с меткой «Создано с помощью ИИ». Запрашивает у YouTube метку каждой карточки, чтобы помеченные видео скрывались до открытия: один небольшой запрос на карточку, по четыре одновременно, без ваших cookie."
+  },
+  "feature_hideVideosMadeWithAiLookups_name": {
+    "message": "Проверять метки ИИ"
   },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Скрывать карточки, в названии, описании или тексте канала которых есть явные признаки синтетической озвучки. Работает локально, без сети и общей базы."
@@ -3728,6 +4011,18 @@
   "feature_premiumLiveChat_name": {
     "message": "Премиум-чат прямого эфира"
   },
+  "feature_presetAstraLook_desc": {
+    "message": "Квадратные углы, без левой боковой панели, более плотные сетки, переработанная страница просмотра, Player Dock и Theater Split. Выключите, чтобы восстановить прежние значения."
+  },
+  "feature_presetAstraLook_name": {
+    "message": "Astra Look"
+  },
+  "feature_presetClassicLook_desc": {
+    "message": "Собственный макет YouTube: скруглённые углы, боковая панель, аватары, похожие видео и описание, а очистка Astra остаётся включённой. Выключите, чтобы восстановить прежние значения."
+  },
+  "feature_presetClassicLook_name": {
+    "message": "Классический YouTube"
+  },
   "feature_presetFocus_desc": {
     "message": "Просмотр без отвлечений: скрыть Shorts, похожие видео, бесконечную прокрутку, уведомления и автовоспроизведение. Включает режим Дзен и отслеживание цифрового самочувствия."
   },
@@ -3877,6 +4172,12 @@
   },
   "feature_researchTranscriptSearchPanel_name": {
     "message": "Панель поиска по транскриптам"
+  },
+  "feature_restoreClassicWatchLayout_desc": {
+    "message": "Отменяет страницу просмотра с боковой панелью, которую YouTube начал тестировать в октябре 2026 года. Комментарии и описание возвращаются под видео, рекомендации снова справа, а кнопка театрального режима возвращается."
+  },
+  "feature_restoreClassicWatchLayout_name": {
+    "message": "Классический макет просмотра"
   },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "Оставляет аватары каналов и комментариев и разделы главной ленты. Выключите, чтобы страница стала проще."
@@ -4190,6 +4491,12 @@
   "feature_stickyVideo_name": {
     "message": "Разделённый режим кинотеатра"
   },
+  "feature_stopShortsLooping_desc": {
+    "message": "Ставит Shorts на паузу на последнем кадре вместо повтора, не мешая ручному повтору и автопереходу Shorts."
+  },
+  "feature_stopShortsLooping_name": {
+    "message": "Остановить повтор Shorts"
+  },
   "feature_storageQuotaLRU_desc": {
     "message": "LRU-ограничение растущих настроек (hiddenVideos, hiddenChannels, timestampBookmarks, da_branding_cache, sb_segments_cache) для предотвращения исчерпания квоты"
   },
@@ -4406,48 +4713,6 @@
   "feature_videoLoopButton_name": {
     "message": "Кнопка зацикливания видео"
   },
-  "videoHiderImportedRuleChannelField": {
-    "message": "Правило для канала"
-  },
-  "videoHiderImportedRuleKeyword": {
-    "message": "Ключевое слово"
-  },
-  "videoHiderImportedRuleRegex": {
-    "message": "Регулярное выражение"
-  },
-  "videoHiderImportedRuleRemove": {
-    "message": "Удалить"
-  },
-  "videoHiderImportedRuleRemoveAriaTpl": {
-    "message": "Удалить правило {rule}"
-  },
-  "videoHiderImportedRuleTitleField": {
-    "message": "Правило для названия"
-  },
-  "videoHiderImportedRulesClearTpl": {
-    "message": "Очистить импортированные правила ({count})"
-  },
-  "videoHiderImportedRulesClearedTpl": {
-    "message": "Импортированные правила очищены ({count})"
-  },
-  "videoHiderImportedRulesCopy": {
-    "message": "Правила из импорта BlockTube или ChannelSieve. Каждое проверяет только название или только имя канала."
-  },
-  "videoHiderImportedRulesEmpty": {
-    "message": "Здесь появятся правила для названий и каналов из импорта BlockTube или ChannelSieve."
-  },
-  "videoHiderImportedRulesRestored": {
-    "message": "Импортированные правила восстановлены"
-  },
-  "videoHiderImportedRulesSaveFailed": {
-    "message": "Изменение не сохранено. Попробуйте ещё раз."
-  },
-  "videoHiderImportedRulesTitle": {
-    "message": "Импортированные правила для названий и каналов"
-  },
-  "videoLoopButtonDockNote": {
-    "message": "Пока включён Док Astra в плеере, эта кнопка скрыта. Используйте кнопку «Повтор» в доке."
-  },
   "feature_videoNotes_desc": {
     "message": "Хранит локальную заметку для текущего видео, экспортирует архив заметок и ограничивает хранилище 1000 недавно изменённых видео."
   },
@@ -4489,6 +4754,12 @@
   },
   "feature_videosPerRow_name": {
     "message": "Видео в ряду"
+  },
+  "feature_viewsOnSeparateLine_desc": {
+    "message": "На главной и в подписках снова показывает число просмотров и давность загрузки на отдельной строке под названием канала, чтобы длинное название их больше не обрезало."
+  },
+  "feature_viewsOnSeparateLine_name": {
+    "message": "Просмотры на отдельной строке"
   },
   "feature_vlcMpvHandoff_desc": {
     "message": "Только для полного профиля GitHub. Добавляет кнопки рядом с плеером, которые запускают URL протоколов ytvlc:// или ytmpv://. Обработчик протокола должен быть зарегистрирован в вашей ОС — Astra Deck никогда не запускает бинарные файлы напрямую. По умолчанию выключено."
@@ -4537,6 +4808,12 @@
   },
   "feature_watchLaterWorkbench_name": {
     "message": "Рабочая область «Смотреть позже»"
+  },
+  "feature_watchLayoutFlagOverrides_desc": {
+    "message": "Astra уже отключает флаги, которые включают страницу с боковой панелью. Добавьте по одному имени флага в строке, чтобы отключить другие, или поставьте минус перед флагом Astra, чтобы оставить его включённым."
+  },
+  "feature_watchLayoutFlagOverrides_name": {
+    "message": "Дополнительные флаги макета"
   },
   "feature_watchPageRestyle_desc": {
     "message": "Премиум-макет страницы просмотра для заголовка, описания и метаданных без скрытия стандартных элементов управления"
@@ -4627,6 +4904,18 @@
   },
   "feature_zenMode_name": {
     "message": "Дзен-режим"
+  },
+  "filmotHostNeeded": {
+    "message": "Ключ сохранён, но поиск в Filmot не заработает, пока вы не разрешите Astra Deck доступ к Filmot.",
+    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
+  },
+  "filmotLookupLink": {
+    "message": "Найти это видео на Filmot",
+    "description": "Link shown on an unavailable playlist row when no title could be restored."
+  },
+  "filmotRestoredTooltip": {
+    "message": "Название восстановлено из Filmot. Нажмите, чтобы открыть страницу этого видео на Filmot.",
+    "description": "Tooltip on a playlist row whose title came from Filmot."
   },
   "filterListExportFail": {
     "message": "Не удалось экспортировать список фильтров"
@@ -4787,6 +5076,9 @@
   "filterTogglesPlaceholder": {
     "message": "Фильтр — попробуйте risk:api или category:downloads"
   },
+  "fineSpeedBadgeTitle": {
+    "message": "Прокрутите, чтобы изменить скорость (0.1x-16x)"
+  },
   "floatingChatControlsAria": {
     "message": "Элементы управления плавающим чатом"
   },
@@ -4838,6 +5130,9 @@
   "healthTitle": {
     "message": "Диагностика"
   },
+  "heatmapJumpAfterAdToast": {
+    "message": "Перейдём к самому пересматриваемому моменту, когда закончится реклама"
+  },
   "heatmapJumpAria": {
     "message": "Перейти к самому повторяемому моменту"
   },
@@ -4846,6 +5141,9 @@
   },
   "hiddenCardNoteTpl": {
     "message": "Скрыто функцией «{feature}»: {rule}"
+  },
+  "hiddenControlRestoreTpl": {
+    "message": "Вернуть: {label}"
   },
   "hiddenRuleCollaboration": {
     "message": "загрузка нескольких авторов"
@@ -4869,6 +5167,105 @@
   },
   "importFilterListBtn": {
     "message": "Импорт правил"
+  },
+  "importPreviewDroppedTplOne": {
+    "message": "отброшен {count}"
+  },
+  "importPreviewDroppedTplOther": {
+    "message": "отброшено: {count}"
+  },
+  "importPreviewExcludedTplOne": {
+    "message": "{count} домен кэша, среды выполнения, диагностики или учётных данных намеренно исключён"
+  },
+  "importPreviewExcludedTplOther": {
+    "message": "доменов кэша, среды выполнения, диагностики или учётных данных намеренно исключено: {count}"
+  },
+  "importPreviewMergeTplOne": {
+    "message": "будет объединена {count} настройка"
+  },
+  "importPreviewMergeTplOther": {
+    "message": "будет объединено настроек: {count}"
+  },
+  "importPreviewReplaceTplOne": {
+    "message": "будет заменён {count} элемент"
+  },
+  "importPreviewReplaceTplOther": {
+    "message": "будет заменено элементов: {count}"
+  },
+  "importPreviewTpl": {
+    "message": "{replace}, {merge}, {dropped}; {excluded}"
+  },
+  "importSummaryAiSummariesTplOne": {
+    "message": "{count} сводка ИИ"
+  },
+  "importSummaryAiSummariesTplOther": {
+    "message": "сводок ИИ: {count}"
+  },
+  "importSummaryAllowedChannelsTplOne": {
+    "message": "{count} разрешённый канал"
+  },
+  "importSummaryAllowedChannelsTplOther": {
+    "message": "разрешённых каналов: {count}"
+  },
+  "importSummaryAllowedVideosTplOne": {
+    "message": "{count} разрешённое видео"
+  },
+  "importSummaryAllowedVideosTplOther": {
+    "message": "разрешённых видео: {count}"
+  },
+  "importSummaryBlockedChannelsTplOne": {
+    "message": "{count} заблокированный канал"
+  },
+  "importSummaryBlockedChannelsTplOther": {
+    "message": "заблокированных каналов: {count}"
+  },
+  "importSummaryBookmarksTplOne": {
+    "message": "{count} видео с закладками"
+  },
+  "importSummaryBookmarksTplOther": {
+    "message": "видео с закладками: {count}"
+  },
+  "importSummaryDuplicatesTplOne": {
+    "message": "{count} дубликат"
+  },
+  "importSummaryDuplicatesTplOther": {
+    "message": "дубликатов: {count}"
+  },
+  "importSummaryExtrasTpl": {
+    "message": "{extras}."
+  },
+  "importSummaryFilterRulesTplOne": {
+    "message": "{count} правило для названия или канала"
+  },
+  "importSummaryFilterRulesTplOther": {
+    "message": "правил для названий и каналов: {count}"
+  },
+  "importSummaryHiddenVideosTplOne": {
+    "message": "{count} скрытое видео"
+  },
+  "importSummaryHiddenVideosTplOther": {
+    "message": "скрытых видео: {count}"
+  },
+  "importSummaryNoChanges": {
+    "message": "значения не изменились"
+  },
+  "importSummarySettingsTplOne": {
+    "message": "обновлена {count} настройка"
+  },
+  "importSummarySettingsTplOther": {
+    "message": "обновлено настроек: {count}"
+  },
+  "importSummarySkippedTpl": {
+    "message": "пропущено: {count}"
+  },
+  "importSummaryTpl": {
+    "message": "Импортировано: {summary}."
+  },
+  "importSummaryWatchedVideosTplOne": {
+    "message": "{count} видео, отмеченное как просмотренное"
+  },
+  "importSummaryWatchedVideosTplOther": {
+    "message": "видео, отмеченных как просмотренные: {count}"
   },
   "languageAr": {
     "message": "العربية (Арабский)"
@@ -4931,11 +5328,32 @@
     "message": "Эфир {latency} с · буфер {buffer} с",
     "description": "Live-stream latency and buffered-ahead player readout"
   },
+  "loadMoreButton": {
+    "message": "Загрузить ещё"
+  },
   "loadingState": {
     "message": "Загрузка"
   },
+  "localSummaryButton": {
+    "message": "Локальная сводка"
+  },
   "maintenanceMenu": {
     "message": "Обслуживание"
+  },
+  "miniPlayerDismiss": {
+    "message": "Закрыть панель мини-плеера"
+  },
+  "miniPlayerNowPlaying": {
+    "message": "Сейчас играет"
+  },
+  "miniPlayerPause": {
+    "message": "Приостановить видео"
+  },
+  "miniPlayerPlay": {
+    "message": "Воспроизвести видео"
+  },
+  "notInterestedNotInMenu": {
+    "message": "YouTube не предлагает «Не интересно» для этой карточки."
   },
   "openDashboard": {
     "message": "Панель"
@@ -5003,6 +5421,66 @@
   "pageControlDismissTpl": {
     "message": "Скрыть «{label}»",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageModalAllSettings": {
+    "message": "Все настройки"
+  },
+  "pageModalCloseAria": {
+    "message": "Закрыть быстрые настройки"
+  },
+  "pageModalEmptyCopy": {
+    "message": "Все функции есть в разделе «Все настройки»."
+  },
+  "pageModalEmptyTitle": {
+    "message": "Здесь нет быстрых настроек"
+  },
+  "pageModalLabelDenseGrid": {
+    "message": "Плотная сетка"
+  },
+  "pageModalLabelExpandWidth": {
+    "message": "Расширить"
+  },
+  "pageModalLabelFullWidth": {
+    "message": "Во всю ширину"
+  },
+  "pageModalLabelMaxResolution": {
+    "message": "Максимальное качество"
+  },
+  "pageModalLabelScheduled": {
+    "message": "Запланированные трансляции"
+  },
+  "pageModalLabelSortByLength": {
+    "message": "Сортировать видео по длительности"
+  },
+  "pageModalLabelVideosPerRow": {
+    "message": "Видео в ряду"
+  },
+  "pageModalLabelVideosTab": {
+    "message": "Открывать на вкладке «Видео»"
+  },
+  "pageModalLabelWatched": {
+    "message": "Просмотренные видео"
+  },
+  "pageModalPageChannel": {
+    "message": "Канал"
+  },
+  "pageModalPageWatch": {
+    "message": "Страница просмотра"
+  },
+  "pageModalSaveFailed": {
+    "message": "Не удалось сохранить изменение. Всё осталось как было."
+  },
+  "pageModalSectionHide": {
+    "message": "Скрыть из ленты"
+  },
+  "pageModalSectionLayout": {
+    "message": "Макет"
+  },
+  "pageModalSectionTitles": {
+    "message": "Названия и обложки"
+  },
+  "pageModalTitle": {
+    "message": "Быстрые настройки"
   },
   "panelCloseAria": {
     "message": "Закрыть настройки"
@@ -5093,6 +5571,12 @@
   },
   "playbackStatsDataUsage": {
     "message": "Оценки размера загрузки"
+  },
+  "playbackStatsToggleAria": {
+    "message": "Показать или скрыть наложение статистики воспроизведения"
+  },
+  "playbackStatsToggleTitle": {
+    "message": "Показать или скрыть статистику"
   },
   "playerCcAria": {
     "message": "Включить или выключить субтитры"
@@ -5187,6 +5671,9 @@
   "playlistNoUrlsToast": {
     "message": "URL плейлиста для копирования пока не готовы."
   },
+  "playlistQuickRemoveAria": {
+    "message": "Удалить из плейлиста"
+  },
   "playlistRestoreOrderTitle": {
     "message": "Восстановить исходный порядок плейлиста"
   },
@@ -5195,6 +5682,18 @@
   },
   "playlistResumeLastTitle": {
     "message": "Открыть последнее видео, запомненное для этого плейлиста"
+  },
+  "playlistSearchAria": {
+    "message": "Поиск по плейлисту"
+  },
+  "playlistSearchFilteredCountTpl": {
+    "message": "{visible} из {total}"
+  },
+  "playlistSearchItemCountTplOne": {
+    "message": "{count} элемент"
+  },
+  "playlistSearchItemCountTplOther": {
+    "message": "Элементов: {count}"
   },
   "playlistShowDuplicates": {
     "message": "Показать дубликаты"
@@ -5226,12 +5725,31 @@
   "playlistVideoCountTpl": {
     "message": "Видео: {count}"
   },
+  "popOutPlayerTitle": {
+    "message": "Плавающий плеер (YTKit)"
+  },
   "popupTitle": {
     "message": "Astra Deck"
   },
   "preciseViewCountTpl": {
     "message": "{count} просмотров",
     "description": "Full view count rendered in place of YouTube's truncated one"
+  },
+  "presetAstraLookOff": {
+    "message": "Astra Look выключен. Прежние значения восстановлены.",
+    "description": "Toast when the Astra Look preset is disabled"
+  },
+  "presetAstraLookOn": {
+    "message": "Astra Look применён. Выключите, чтобы восстановить.",
+    "description": "Toast when the Astra Look preset is enabled"
+  },
+  "presetClassicLookOff": {
+    "message": "Классический вид YouTube выключен. Прежние значения восстановлены.",
+    "description": "Toast when the Classic YouTube preset is disabled"
+  },
+  "presetClassicLookOn": {
+    "message": "Классический вид YouTube применён. Выключите, чтобы восстановить.",
+    "description": "Toast when the Classic YouTube preset is enabled"
   },
   "presetFocusOff": {
     "message": "Пресет «Фокус» выключен. Прежние значения восстановлены.",
@@ -5273,8 +5791,20 @@
     "message": "Пресет «Исследование» применён. Выключите, чтобы восстановить.",
     "description": "Toast when the Researcher preset is enabled"
   },
+  "privateImportHeldNotice": {
+    "message": "Это приватное окно, поэтому импортированные история, Watch Feed и закладки сохраняются только до его закрытия."
+  },
+  "privateMemoryNotice": {
+    "message": "Приватное окно: прогресс просмотра, история, изменения Watch Feed и закладки сохраняются только до его закрытия. Копирование, экспорт и загрузка по-прежнему работают."
+  },
+  "privateMemoryUnknownNotice": {
+    "message": "Astra не может определить, приватное ли это окно, поэтому прогресс просмотра, история, изменения Watch Feed и закладки сохраняются только до закрытия этой вкладки."
+  },
   "profileImportFailed": {
     "message": "Не удалось импортировать профиль"
+  },
+  "protocolHandoffToastTpl": {
+    "message": "Передано в {player}. Если ничего не открылось, сначала зарегистрируйте обработчик в системе."
   },
   "qtGroup_Feed_Cleanup": {
     "message": "Очистка ленты"
@@ -5411,11 +5941,11 @@
   "queueClear": {
     "message": "Очистить"
   },
-  "queueClose": {
-    "message": "Закрыть"
-  },
   "queueCleared": {
     "message": "Лента просмотра очищена"
+  },
+  "queueClose": {
+    "message": "Закрыть"
   },
   "queueExport": {
     "message": "Экспорт"
@@ -5434,6 +5964,72 @@
   },
   "quickGroupCountTpl": {
     "message": "{enabled}/{total}"
+  },
+  "quickLinksAdd": {
+    "message": "Добавить"
+  },
+  "quickLinksAddAria": {
+    "message": "Добавить ссылку запуска"
+  },
+  "quickLinksAddedTpl": {
+    "message": "«{name}» добавлено"
+  },
+  "quickLinksEdit": {
+    "message": "Изменить"
+  },
+  "quickLinksEditAria": {
+    "message": "Изменить ссылки запуска"
+  },
+  "quickLinksEditTitle": {
+    "message": "Изменить ссылки"
+  },
+  "quickLinksEmptyCopy": {
+    "message": "Добавьте несколько адресов, чтобы этот лаунчер стал быстрой отправной точкой."
+  },
+  "quickLinksEmptyTitle": {
+    "message": "Быстрых ссылок пока нет"
+  },
+  "quickLinksInvalidUrlNote": {
+    "message": "Укажите путь, начинающийся с /, или полный адрес https://."
+  },
+  "quickLinksLabelAria": {
+    "message": "Название ссылки запуска"
+  },
+  "quickLinksLabelPlaceholder": {
+    "message": "Название…"
+  },
+  "quickLinksLimitNoteTpl": {
+    "message": "Достигнут предел ({count}/{max}). Удалите запись выше, чтобы добавить новую."
+  },
+  "quickLinksLimitToastTpl": {
+    "message": "Достигнут предел быстрых ссылок ({max}). Удалите одну, чтобы добавить новую."
+  },
+  "quickLinksMenuAria": {
+    "message": "Меню быстрых ссылок"
+  },
+  "quickLinksRemove": {
+    "message": "Удалить"
+  },
+  "quickLinksRemovedTpl": {
+    "message": "«{name}» удалено"
+  },
+  "quickLinksSettings": {
+    "message": "Настройки"
+  },
+  "quickLinksSettingsAriaTpl": {
+    "message": "Открыть настройки {brand}"
+  },
+  "quickLinksSettingsTitle": {
+    "message": "Открыть настройки"
+  },
+  "quickLinksUrlAria": {
+    "message": "Адрес ссылки запуска"
+  },
+  "quickLinksUrlPlaceholder": {
+    "message": "/путь или адрес…"
+  },
+  "quickLinksUsageNoteTpl": {
+    "message": "Укажите путь вроде /feed/history или полный адрес https://. (Занято {count}/{max})"
   },
   "quickToggleAriaTpl": {
     "message": "{name}. {description}. {state}.{permission}"
@@ -5531,11 +6127,26 @@
   "redditCommentsFailed": {
     "message": "Не удалось загрузить обсуждения с Reddit"
   },
+  "redditDiscussionsTitle": {
+    "message": "Обсуждения на Reddit"
+  },
+  "redditLoadThreads": {
+    "message": "Загрузить обсуждения"
+  },
+  "redditNoThreads": {
+    "message": "Обсуждений этого видео на Reddit не найдено."
+  },
+  "redditNoVideoId": {
+    "message": "На этой странице нет ID видео."
+  },
   "redditResultMetaTpl": {
     "message": "r/{subreddit} • баллов: {score} • комментариев: {comments}"
   },
   "redditResultUntitled": {
     "message": "(без названия)"
+  },
+  "redditSearching": {
+    "message": "Поиск на Reddit…"
   },
   "reenableMediadlAria": {
     "message": "Повторно включить подсказки установки Astra Downloader"
@@ -5569,6 +6180,63 @@
   },
   "resultsVisibleTpl": {
     "message": "Совпадений: {count}"
+  },
+  "reversePlaylistButton": {
+    "message": "Обратный порядок"
+  },
+  "reversePlaylistTitle": {
+    "message": "Сначала самые старые"
+  },
+  "rssFeedLinkTitle": {
+    "message": "RSS-лента"
+  },
+  "sbProfileActionAllow": {
+    "message": "не пропускать"
+  },
+  "sbProfileActionSkip": {
+    "message": "пропускать"
+  },
+  "sbProfileCategoryFiller": {
+    "message": "Филлер"
+  },
+  "sbProfileCategoryHighlight": {
+    "message": "Главное"
+  },
+  "sbProfileCategoryInteraction": {
+    "message": "Призывы к действию"
+  },
+  "sbProfileCategoryIntro": {
+    "message": "Вступления"
+  },
+  "sbProfileCategoryMusicOfftopic": {
+    "message": "Без музыки"
+  },
+  "sbProfileCategoryOutro": {
+    "message": "Концовки"
+  },
+  "sbProfileCategoryPreview": {
+    "message": "Превью"
+  },
+  "sbProfileCategorySelfpromo": {
+    "message": "Самореклама"
+  },
+  "sbProfileCategorySponsor": {
+    "message": "Спонсоры"
+  },
+  "sbProfileChipTitle": {
+    "message": "Нажмите, чтобы настроить категории SponsorBlock для этого канала"
+  },
+  "sbProfileReset": {
+    "message": "Сбросить к общим настройкам"
+  },
+  "sbProfileSourceChannel": {
+    "message": "канал"
+  },
+  "sbProfileSourceGlobal": {
+    "message": "общая"
+  },
+  "sbProfileTitle": {
+    "message": "Категории SponsorBlock"
   },
   "sbSegmentKeptAnnounceTpl": {
     "message": "Воспроизводится этот сегмент: {category}. Он не будет пропущен, пока вы не покинете это видео.",
@@ -5661,10 +6329,6 @@
   "schemaOverviewDiffDefault": {
     "message": "По умолчанию"
   },
-  "schemaOverviewValueEmpty": {
-    "message": "Пусто",
-    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
-  },
   "schemaOverviewDiffEmpty": {
     "message": "Все настройки используют значения по умолчанию."
   },
@@ -5677,11 +6341,21 @@
   "schemaOverviewToolsAria": {
     "message": "Инструменты сравнения настроек"
   },
+  "schemaOverviewValueEmpty": {
+    "message": "Пусто",
+    "description": "Settings overview, changed-settings list: shown in place of a value that is an empty string or empty list."
+  },
   "schemaResetAriaTpl": {
     "message": "Сбросить {key} к значению по умолчанию"
   },
   "schemaResetTitleTpl": {
     "message": "Сбросить {key} к значению по умолчанию ({value})"
+  },
+  "schemaSurfaceBackup": {
+    "message": "файл резервной копии"
+  },
+  "schemaSurfaceBackupTitle": {
+    "message": "Для этого параметра пока нет редактора. Экспортируйте резервную копию, измените значение в файле и импортируйте её обратно."
   },
   "schemaSurfaceHere": {
     "message": "здесь"
@@ -5695,8 +6369,20 @@
   "schemaSurfacePanelTitle": {
     "message": "Эта настройка редактируется на панели Astra Deck в YouTube. Открывает её."
   },
+  "screenshotCapture": {
+    "message": "Сделать снимок"
+  },
   "screenshotCaptureFailed": {
     "message": "Не удалось сделать снимок кадра"
+  },
+  "screenshotFailedRetry": {
+    "message": "Не удалось сделать снимок. Повторить"
+  },
+  "screenshotSaved": {
+    "message": "Снимок сохранён"
+  },
+  "screenshotSaving": {
+    "message": "Сохранение снимка…"
   },
   "searchWatchClose": {
     "message": "Закрыть результаты поиска"
@@ -5758,6 +6444,9 @@
   "selectorHealthAssetTpl": {
     "message": "Правила: {status} · {version} · {source}"
   },
+  "selectorHealthCaptureNeeded": {
+    "message": "нужен снимок"
+  },
   "selectorHealthCopyAria": {
     "message": "Скопировать отчёт о состоянии селекторов в буфер обмена"
   },
@@ -5785,8 +6474,26 @@
   "selectorHealthEmpty": {
     "message": "Поверхности ещё не зафиксированы."
   },
+  "selectorHealthErrorsTplOne": {
+    "message": "Ошибок: {count}"
+  },
+  "selectorHealthErrorsTplOther": {
+    "message": "Ошибок: {count}"
+  },
   "selectorHealthExportAria": {
     "message": "Экспортировать состояние селекторов в JSON"
+  },
+  "selectorHealthHitsTplOne": {
+    "message": "Совпадений: {count}"
+  },
+  "selectorHealthHitsTplOther": {
+    "message": "Совпадений: {count}"
+  },
+  "selectorHealthMissesTplOne": {
+    "message": "Промахов: {count}"
+  },
+  "selectorHealthMissesTplOther": {
+    "message": "Промахов: {count}"
   },
   "selectorHealthRefreshAria": {
     "message": "Обновить правила селекторов"
@@ -5869,6 +6576,9 @@
   "settingsConflictWithTpl": {
     "message": "конфликтует с {featureName}"
   },
+  "settingsCopyDiagnosticsTitle": {
+    "message": "Скопировать диагностику для отчёта об ошибке"
+  },
   "settingsDlActionsAria": {
     "message": "Действия загрузчика"
   },
@@ -5947,14 +6657,14 @@
   "settingsFeatureClearAriaTpl": {
     "message": "Очистить {featureName}"
   },
+  "settingsFeatureFeedStaleTpl": {
+    "message": "Не удалось обновить список уведомлений. Используется копия, проверенная {checked}, она действует до {expires}."
+  },
   "settingsFeatureKnownBroken": {
     "message": "Приостановлено: изменение в YouTube сломало эту функцию в данной версии Astra Deck. Ваша настройка не изменена, функция заработает снова после выхода исправления."
   },
   "settingsFeatureKnownBrokenIssueTpl": {
     "message": "Задача №{issue}"
-  },
-  "settingsFeatureFeedStaleTpl": {
-    "message": "Не удалось обновить список уведомлений. Используется копия, проверенная {checked}, она действует до {expires}."
   },
   "settingsFooterSaved": {
     "message": "Сохранено"
@@ -5970,6 +6680,9 @@
   },
   "settingsHealthNeedsAttention": {
     "message": "Требует внимания"
+  },
+  "settingsHostAccessNeededAll": {
+    "message": "Некоторым настройкам нужен доступ к сайтам. Повторите попытку и подтвердите запрос браузера."
   },
   "settingsHostAccessNeededTpl": {
     "message": "Функции «{name}» нужен доступ к сайту, прежде чем её можно включить. Повторите попытку и подтвердите запрос браузера."
@@ -6043,6 +6756,27 @@
   "settingsPanelContentControls": {
     "message": "Управление контентом"
   },
+  "settingsPanelUnavailable": {
+    "message": "Панель настроек не загрузилась. Перезагрузите страницу и попробуйте снова."
+  },
+  "settingsProfileAppliedTpl": {
+    "message": "Профиль применён: {name}. Перезагрузка…"
+  },
+  "settingsProfileDeletedTpl": {
+    "message": "Профиль удалён: {name}"
+  },
+  "settingsProfileNotFoundTpl": {
+    "message": "Профиль не найден: {name}"
+  },
+  "settingsProfileSavedTpl": {
+    "message": "Профиль сохранён: {name}"
+  },
+  "settingsProfilesImportedTplOne": {
+    "message": "Импортирован профиль: {count}"
+  },
+  "settingsProfilesImportedTplOther": {
+    "message": "Импортировано профилей: {count}"
+  },
   "settingsRangeSettingFallback": {
     "message": "Настройка диапазона"
   },
@@ -6078,6 +6812,12 @@
   },
   "settingsSearchNoneTpl": {
     "message": "По запросу «{query}» настроек не найдено"
+  },
+  "settingsSearchSectionMatchesTplOne": {
+    "message": "Совпадений: {count}"
+  },
+  "settingsSearchSectionMatchesTplOther": {
+    "message": "Совпадений: {count}"
   },
   "settingsSearchShowingTpl": {
     "message": "Результаты по запросу «{query}» в разделах: {sections}. Изменения сохраняются автоматически при переключении или правке результата."
@@ -6187,6 +6927,9 @@
   "settingsSectionSession": {
     "message": "Сессия"
   },
+  "settingsSectionShape": {
+    "message": "Углы"
+  },
   "settingsSectionSharingActions": {
     "message": "Отправка и действия"
   },
@@ -6195,6 +6938,9 @@
   },
   "settingsSectionSponsorblockDearrow": {
     "message": "SponsorBlock и DeArrow"
+  },
+  "settingsSectionStartingLook": {
+    "message": "Начальный вид"
   },
   "settingsSectionSurfaces": {
     "message": "Поверхности"
@@ -6289,34 +7035,20 @@
   "shortsDailyLimitMode_snooze": {
     "message": "Отложить на 5 минут"
   },
+  "shortsSpeedChipAriaTpl": {
+    "message": "Скорость Shorts {speed}x. Нажмите, чтобы переключить."
+  },
   "sidebarDocTitle": {
     "message": "Astra Deck — боковая панель Firefox"
   },
   "sidepanelDocTitle": {
     "message": "Astra Deck — панель мониторинга"
   },
-  "sleepTimerHint": {
-    "message": "Приостановить воспроизведение через выбранное число минут.",
-    "description": "Explains what the sleep timer does"
-  },
-  "sleepTimerTitle": {
-    "message": "Таймер сна",
-    "description": "Heading of the sleep timer popover"
-  },
-  "sleepTimerElapsedAnnounce": {
-    "message": "Таймер сна истёк. Воспроизведение приостановлено."
-  },
-  "sleepTimerCancelledAnnounce": {
-    "message": "Таймер сна отменён."
-  },
-  "sleepTimerChipLabel": {
-    "message": "Сон:"
+  "sleepTimerAddFiveAria": {
+    "message": "Добавить 5 минут к таймеру сна"
   },
   "sleepTimerAddFiveTitle": {
     "message": "Добавить 5 минут"
-  },
-  "sleepTimerAddFiveAria": {
-    "message": "Добавить 5 минут к таймеру сна"
   },
   "sleepTimerCancel": {
     "message": "Отмена"
@@ -6324,26 +7056,70 @@
   "sleepTimerCancelAria": {
     "message": "Отменить таймер сна"
   },
-  "sleepTimerRangeError": {
-    "message": "Введите значение от 1 до 180 минут."
+  "sleepTimerCancelledAnnounce": {
+    "message": "Таймер сна отменён."
   },
-  "sleepTimerSetAria": {
-    "message": "Установить таймер сна"
+  "sleepTimerChipLabel": {
+    "message": "Сон:"
+  },
+  "sleepTimerElapsedAnnounce": {
+    "message": "Таймер сна истёк. Воспроизведение приостановлено."
+  },
+  "sleepTimerExtendedAnnounceTplOne": {
+    "message": "Таймер сна продлён на {count} минуту."
+  },
+  "sleepTimerExtendedAnnounceTplOther": {
+    "message": "Таймер сна продлён на {count} мин."
+  },
+  "sleepTimerHint": {
+    "message": "Приостановить воспроизведение через выбранное число минут.",
+    "description": "Explains what the sleep timer does"
   },
   "sleepTimerMinutesLabel": {
     "message": "Минуты"
   },
+  "sleepTimerPresetAriaTplOne": {
+    "message": "Установить таймер сна на {count} минуту"
+  },
+  "sleepTimerPresetAriaTplOther": {
+    "message": "Установить таймер сна на {count} мин."
+  },
+  "sleepTimerRangeError": {
+    "message": "Введите значение от 1 до 180 минут."
+  },
+  "sleepTimerSetAnnounceTplOne": {
+    "message": "Таймер сна установлен на {count} минуту."
+  },
+  "sleepTimerSetAnnounceTplOther": {
+    "message": "Таймер сна установлен на {count} мин."
+  },
+  "sleepTimerSetAria": {
+    "message": "Установить таймер сна"
+  },
   "sleepTimerStart": {
     "message": "Запустить"
+  },
+  "sleepTimerTitle": {
+    "message": "Таймер сна",
+    "description": "Heading of the sleep timer popover"
   },
   "spAgeNever": {
     "message": "никогда"
   },
+  "spCategory_a11y_perf": {
+    "message": "Доступность и производительность"
+  },
   "spCategory_comments": {
     "message": "Комментарии"
   },
+  "spCategory_content_filter": {
+    "message": "Фильтры контента"
+  },
   "spCategory_dev_diagnostics": {
     "message": "Диагностика разработчика"
+  },
+  "spCategory_downloads": {
+    "message": "Загрузки"
   },
   "spCategory_enrichment": {
     "message": "Дополнения"
@@ -6354,6 +7130,9 @@
   "spCategory_general": {
     "message": "Общие"
   },
+  "spCategory_live_chat": {
+    "message": "Чат трансляции"
+  },
   "spCategory_nav": {
     "message": "Навигация"
   },
@@ -6363,38 +7142,26 @@
   "spCategory_privacy_profiles": {
     "message": "Профили конфиденциальности"
   },
+  "spCategory_quality_codec": {
+    "message": "Качество и кодеки"
+  },
   "spCategory_research_ai": {
     "message": "Исследовательский ИИ"
-  },
-  "spCategory_shorts": {
-    "message": "Shorts"
-  },
-  "spCategory_watch_player": {
-    "message": "Видеоплеер"
   },
   "spCategory_shell": {
     "message": "Макет страницы"
   },
-  "spCategory_quality_codec": {
-    "message": "Качество и кодеки"
-  },
-  "spCategory_content_filter": {
-    "message": "Фильтры контента"
-  },
-  "spCategory_live_chat": {
-    "message": "Чат трансляции"
+  "spCategory_shorts": {
+    "message": "Shorts"
   },
   "spCategory_subscriptions": {
     "message": "Подписки"
   },
-  "spCategory_downloads": {
-    "message": "Загрузки"
-  },
   "spCategory_subtitles": {
     "message": "Субтитры"
   },
-  "spCategory_a11y_perf": {
-    "message": "Доступность и производительность"
+  "spCategory_watch_player": {
+    "message": "Видеоплеер"
   },
   "spContextChecking": {
     "message": "Проверка вкладки"
@@ -6753,6 +7520,18 @@
   "speedPopupSub": {
     "message": "Применяется ко всем видео до изменения."
   },
+  "speedPresetsAria": {
+    "message": "Предустановки скорости воспроизведения"
+  },
+  "speedPresetsCurrentAriaTpl": {
+    "message": "Текущая скорость воспроизведения {speed}"
+  },
+  "speedPresetsSetTitleTpl": {
+    "message": "Установить скорость {speed}x"
+  },
+  "speedPresetsTitle": {
+    "message": "Предустановки скорости"
+  },
   "sponsorCachedSegmentTitleTpl": {
     "message": "{label} (в кэше с {time})"
   },
@@ -6992,11 +7771,23 @@
   "statusSettingsImportFailed": {
     "message": "Не удалось применить данные при импорте, прежнее состояние восстановлено."
   },
+  "statusSettingsImportInvalidFormat": {
+    "message": "Неверный формат файла."
+  },
   "statusSettingsImportNoEntries": {
     "message": "Не найдено настроек или локальных данных для импорта."
   },
   "statusSettingsImportNoKnown": {
     "message": "В файле не найдено известных настроек."
+  },
+  "statusSettingsImportNoKnownKeys": {
+    "message": "В файле нет известных настроек."
+  },
+  "statusSettingsImportNothing": {
+    "message": "Нет настроек или локальных данных для импорта."
+  },
+  "statusSettingsImportUndoFailed": {
+    "message": "Не удалось отменить импорт."
   },
   "statusSettingsImportUndone": {
     "message": "Импорт отменён. Прежние настройки и локальные данные восстановлены."
@@ -7088,23 +7879,32 @@
   "stickyVideoLiveVideoFallback": {
     "message": "Прямая трансляция"
   },
+  "stickyVideoNarrowerPanel": {
+    "message": "Сузить боковую панель"
+  },
   "stickyVideoNowWatching": {
     "message": "Сейчас смотрите"
-  },
-  "stickyVideoQuickLinksAria": {
-    "message": "Быстрые ссылки"
-  },
-  "stickyVideoResizePanelsLabel": {
-    "message": "Изменить размер панелей разделённого режима кинотеатра"
   },
   "stickyVideoPanelWidthGroup": {
     "message": "Ширина боковой панели"
   },
-  "stickyVideoWiderPanel": {
-    "message": "Расширить боковую панель"
+  "stickyVideoQuickLinksAria": {
+    "message": "Быстрые ссылки"
   },
-  "stickyVideoNarrowerPanel": {
-    "message": "Сузить боковую панель"
+  "stickyVideoReplayChatTab": {
+    "message": "Повтор чата"
+  },
+  "stickyVideoReplayCommentsTab": {
+    "message": "Комментарии"
+  },
+  "stickyVideoReplayPaneAria": {
+    "message": "Содержимое боковой панели"
+  },
+  "stickyVideoResizePanelsLabel": {
+    "message": "Изменить размер панелей разделённого режима кинотеатра"
+  },
+  "stickyVideoShowCommentsLabel": {
+    "message": "Показать комментарии"
   },
   "stickyVideoSubscriptionsLink": {
     "message": "Перейти к подпискам"
@@ -7117,6 +7917,9 @@
   },
   "stickyVideoWatchingNowTpl": {
     "message": "Сейчас смотрят: {count}"
+  },
+  "stickyVideoWiderPanel": {
+    "message": "Расширить боковую панель"
   },
   "storageBannerCorruptionTpl": {
     "message": "Данные хранилища повреждены — Сбросьте для восстановления."
@@ -7141,6 +7944,60 @@
   },
   "storageStatsAriaLabel": {
     "message": "Статистика хранилища"
+  },
+  "subImportChannelsTplOne": {
+    "message": "{count} канал"
+  },
+  "subImportChannelsTplOther": {
+    "message": "{count} каналов"
+  },
+  "subImportDuplicateChannelsTplOne": {
+    "message": "пропущен {count} дубликат канала"
+  },
+  "subImportDuplicateChannelsTplOther": {
+    "message": "пропущено дубликатов каналов: {count}"
+  },
+  "subImportGroupNameTpl": {
+    "message": "Подписки из {source}"
+  },
+  "subImportNewTpl": {
+    "message": "новых: {count}"
+  },
+  "subImportRemovedTpl": {
+    "message": "удалено: {count}"
+  },
+  "subImportReplacedAll": {
+    "message": "Все группы заменены."
+  },
+  "subImportSkippedChannelsTplOne": {
+    "message": "пропущен {count} канал"
+  },
+  "subImportSkippedChannelsTplOther": {
+    "message": "пропущено каналов: {count}"
+  },
+  "subImportSkippedGroupsTplOne": {
+    "message": "пропущена {count} группа"
+  },
+  "subImportSkippedGroupsTplOther": {
+    "message": "пропущено групп: {count}"
+  },
+  "subImportSkippedTpl": {
+    "message": "{skipped}."
+  },
+  "subImportSummaryTplOne": {
+    "message": "Импортирована {count} группа подписок из {source} ({details})."
+  },
+  "subImportSummaryTplOther": {
+    "message": "Импортировано групп подписок: {count} из {source} ({details})."
+  },
+  "subImportUpdatedTpl": {
+    "message": "обновлено: {count}"
+  },
+  "subStaleReasonTplOne": {
+    "message": "{count} день с последней загрузки на её странице"
+  },
+  "subStaleReasonTplOther": {
+    "message": "{count} дней с последней загрузки на её странице"
   },
   "subscriptionAgeDaysShortTpl": {
     "message": "{days} дн."
@@ -7691,11 +8548,35 @@
   "subtitleDownloadFailed": {
     "message": "Не удалось скачать субтитры"
   },
+  "subtitleDownloadTitle": {
+    "message": "Скачать SRT (YTKit)"
+  },
   "switchLabelOff": {
     "message": "выкл"
   },
   "switchLabelOn": {
     "message": "вкл"
+  },
+  "takeoutDuplicatesTplOne": {
+    "message": "{count} дубликат уже существовал."
+  },
+  "takeoutDuplicatesTplOther": {
+    "message": "Дубликатов, которые уже существовали: {count}."
+  },
+  "takeoutImportedTplOne": {
+    "message": "Импортирована {count} запись просмотра из Takeout в локальную аналитику просмотров."
+  },
+  "takeoutImportedTplOther": {
+    "message": "Импортировано записей просмотра из Takeout в локальную аналитику просмотров: {count}."
+  },
+  "takeoutNothingNew": {
+    "message": "Новых записей истории просмотров не импортировано."
+  },
+  "takeoutSkippedTplOne": {
+    "message": "{count} более старая запись выходит за окно аналитики в {days} дн."
+  },
+  "takeoutSkippedTplOther": {
+    "message": "Более старых записей вне окна аналитики в {days} дн.: {count}."
   },
   "thumbnailDownloadAria": {
     "message": "Скачать обложку"
@@ -7805,17 +8686,41 @@
   "toastActionOpen": {
     "message": "Открыть"
   },
+  "toastActionStop": {
+    "message": "Остановить"
+  },
   "toastActionUndo": {
     "message": "Отменить"
   },
-  "toastActionStop": {
-    "message": "Остановить"
+  "toastAgeBypassNeedsAttention": {
+    "message": "Обход возрастного ограничения не справился с этим видео. Подробности в журнале диагностики."
+  },
+  "toastAgeBypassed": {
+    "message": "Возрастное ограничение обойдено"
+  },
+  "toastAlreadyPoppedOut": {
+    "message": "Видео уже открыто в отдельном окне"
+  },
+  "toastAutoDownloadStarted": {
+    "message": "Автоматическая загрузка началась"
+  },
+  "toastCaughtUpToLive": {
+    "message": "Вы догнали эфир. Скорость снова 1x."
   },
   "toastCookieHandoffDisclosure": {
     "message": "Авторизованное скачивание: в Astra Downloader на этом устройстве отправляются только необходимые файлы cookie для входа в YouTube."
   },
+  "toastCrashSafeMode": {
+    "message": "Astra Deck несколько раз подряд завершился с ошибкой и перешёл в безопасный режим. Проверьте настройки или сбросьте их."
+  },
+  "toastDiagnosticLogActive": {
+    "message": "Журнал диагностики включён. Чтобы поделиться им, откройте настройки и нажмите кнопку с жуком внизу боковой панели."
+  },
   "toastDismissAria": {
     "message": "Закрыть уведомление"
+  },
+  "toastDismissed": {
+    "message": "Скрыто"
   },
   "toastDlCmdCopied": {
     "message": "Резервная команда установки скопирована. Используйте её, только если не можете запустить загруженный файл установки."
@@ -7853,8 +8758,98 @@
   "toastDlTimedOut": {
     "message": "Astra Downloader слишком долго не отвечал. Загрузка, возможно, уже в очереди, поэтому проверьте загрузчик, прежде чем пробовать снова."
   },
+  "toastFeedTriageApplied": {
+    "message": "Сортировка ленты применена. Выключите её, чтобы вернуть прежние фильтры."
+  },
+  "toastFeedTriageOff": {
+    "message": "Сортировка ленты выключена. Прежние фильтры восстановлены."
+  },
+  "toastFetchingCaptions": {
+    "message": "Загрузка субтитров…"
+  },
+  "toastHandoffFailed": {
+    "message": "Не удалось передать. Проверьте журнал диагностики."
+  },
+  "toastImportTooLargeTpl": {
+    "message": "Файл импорта превышает ограничение в {size} МБ."
+  },
+  "toastLoopCleared": {
+    "message": "Повтор A-B сброшен"
+  },
+  "toastLoopPointATpl": {
+    "message": "Точка A повтора установлена на {time}"
+  },
+  "toastLoopPointBTpl": {
+    "message": "Точка B повтора установлена на {time}"
+  },
+  "toastLoopingTpl": {
+    "message": "Повтор с {start} до {end}"
+  },
+  "toastPipActive": {
+    "message": "Картинка в картинке включена"
+  },
+  "toastPipUnsupported": {
+    "message": "Режим «картинка в картинке» здесь не поддерживается"
+  },
+  "toastPlaybackRecoveredTpl": {
+    "message": "Воспроизведение восстановлено (попытка {attempt} из {max})"
+  },
+  "toastPlaylistReversed": {
+    "message": "Плейлист перевёрнут"
+  },
+  "toastPromptCopiedTargetOpened": {
+    "message": "Запрос скопирован, выбранный сайт открыт"
+  },
+  "toastSafeMode": {
+    "message": "Безопасный режим: все функции выключены. Чтобы выйти, выполните ytkit.unsafe() в консоли."
+  },
+  "toastScreenshotCopyBlocked": {
+    "message": "Снимок экрана сохранён. Копирование в буфер обмена заблокировано, но PNG всё равно скачан."
+  },
+  "toastScreenshotCopyUnavailable": {
+    "message": "Снимок экрана сохранён. Копировать изображения в буфер обмена здесь нельзя."
+  },
+  "toastScreenshotSavedCopied": {
+    "message": "Снимок экрана сохранён и скопирован в буфер обмена."
+  },
+  "toastSleepTimerElapsed": {
+    "message": "Таймер сна истёк. Воспроизведение приостановлено."
+  },
+  "toastSpeedTpl": {
+    "message": "Скорость: {speed}x"
+  },
+  "toastSponsorBlockOverridesReset": {
+    "message": "Исключения SponsorBlock для этого канала сброшены к вашим общим настройкам."
+  },
+  "toastSrtDownloaded": {
+    "message": "Файл SRT скачан"
+  },
   "toastStorageWriteFailed": {
     "message": "Astra Deck не может сохранить данные в этом профиле браузера. Недавние изменения могут быть потеряны."
+  },
+  "toastStudyExportOne": {
+    "message": "Экспортирован файл {format} с {count} закладкой"
+  },
+  "toastStudyExportOther": {
+    "message": "Экспортирован файл {format}, закладок: {count}"
+  },
+  "toastTitleStillLoading": {
+    "message": "Название видео ещё загружается. Повторите попытку через мгновение."
+  },
+  "toastTranscriptIndexClearFailed": {
+    "message": "Не удалось очистить индекс расшифровок. Повторите попытку."
+  },
+  "toastTranscriptIndexCleared": {
+    "message": "Индекс расшифровок очищен."
+  },
+  "toastTranscriptIndexOff": {
+    "message": "Поисковый индекс расшифровок выключен. Сначала включите его."
+  },
+  "toastTranscriptIndexPaused": {
+    "message": "Индексация расшифровок приостановлена. Она повторится, когда вы вернётесь к этому видео."
+  },
+  "toastVideoPoppedOut": {
+    "message": "Видео открыто в отдельном окне"
   },
   "toggleRiskTooltip_api": {
     "message": "Обращается к внешнему API-серверу"
@@ -7886,8 +8881,17 @@
   "toggleUpdateFailTpl": {
     "message": "Не удалось обновить {name}. Попробуйте снова."
   },
+  "transcriptAiHandoffLabel": {
+    "message": "Отправить транскрипт в ИИ-инструмент"
+  },
   "transcriptBatchCancelled": {
     "message": "Пакет расшифровок отменён после перехода"
+  },
+  "transcriptBatchCuesTplOne": {
+    "message": "Фрагментов: {count}"
+  },
+  "transcriptBatchCuesTplOther": {
+    "message": "Фрагментов: {count}"
   },
   "transcriptBatchExportedToastTpl": {
     "message": "Учебный пакет расшифровок экспортирован ({done}/{total} успешно)"
@@ -7895,8 +8899,44 @@
   "transcriptBatchExportedTpl": {
     "message": "Экспортировано {done}/{total}; ошибки включены в JSONL"
   },
+  "transcriptBatchFetchingTpl": {
+    "message": "Загрузка {current}/{total}, одна повторная попытка на видео"
+  },
   "transcriptBatchQueueCapTpl": {
     "message": "Лимит очереди {count}, один проход восстановления на видео"
+  },
+  "transcriptBatchQueuedTpl": {
+    "message": "В очереди {count}/{max}, одна повторная попытка на видео"
+  },
+  "transcriptBatchSourceChannel": {
+    "message": "Канал"
+  },
+  "transcriptBatchSourceCurrent": {
+    "message": "Сейчас играет"
+  },
+  "transcriptBatchSourcePlaylist": {
+    "message": "Плейлист"
+  },
+  "transcriptBatchSourceRelated": {
+    "message": "Похожее"
+  },
+  "transcriptBatchSourceVisible": {
+    "message": "На экране"
+  },
+  "transcriptBatchSourceWatch": {
+    "message": "Страница просмотра"
+  },
+  "transcriptBatchStateFailed": {
+    "message": "ошибка"
+  },
+  "transcriptBatchStatePending": {
+    "message": "в очереди"
+  },
+  "transcriptBatchStateRunning": {
+    "message": "выполняется"
+  },
+  "transcriptBatchStateSuccess": {
+    "message": "готово"
   },
   "transcriptBatchTitle": {
     "message": "Учебный пакет расшифровок"
@@ -7946,6 +8986,15 @@
   "transcriptDownloadedTpl": {
     "message": "Расшифровка загружена! ({count} сегм.)"
   },
+  "transcriptEmptyHelp": {
+    "message": "У YouTube есть дорожка субтитров для этого видео, но в ней пока нет читаемых строк. Повторите попытку через несколько секунд."
+  },
+  "transcriptEmptyMeta": {
+    "message": "Дорожка субтитров загружена, но читаемых строк не получено."
+  },
+  "transcriptEmptyTitle": {
+    "message": "Расшифровка пуста"
+  },
   "transcriptExpand": {
     "message": "Развернуть"
   },
@@ -7963,6 +9012,33 @@
   },
   "transcriptFetching": {
     "message": "Получение расшифровки…"
+  },
+  "transcriptIndexClear": {
+    "message": "Очистить локальный индекс"
+  },
+  "transcriptIndexClearAria": {
+    "message": "Очистить локальный индекс транскриптов"
+  },
+  "transcriptIndexClearConfirm": {
+    "message": "Нажмите ещё раз для подтверждения"
+  },
+  "transcriptIndexClearConfirmAria": {
+    "message": "Подтвердить очистку локального индекса транскриптов"
+  },
+  "transcriptIndexClearing": {
+    "message": "Очистка…"
+  },
+  "transcriptIndexCloseAria": {
+    "message": "Закрыть поиск по транскриптам"
+  },
+  "transcriptIndexInputAria": {
+    "message": "Поиск по индексу транскриптов"
+  },
+  "transcriptIndexSearchButton": {
+    "message": "Поиск по транскриптам"
+  },
+  "transcriptIndexSearchLocal": {
+    "message": "Поиск по локальному индексу транскриптов"
   },
   "transcriptIndexUsageFailed": {
     "message": "Не удалось измерить локальный индекс."
@@ -7984,6 +9060,15 @@
   },
   "transcriptLoadFailed": {
     "message": "Не удалось загрузить расшифровку"
+  },
+  "transcriptLoadingHelp": {
+    "message": "Проверяем доступные дорожки субтитров для этого видео."
+  },
+  "transcriptLoadingMeta": {
+    "message": "Ищем дорожки субтитров и готовим действия экспорта."
+  },
+  "transcriptLoadingTitle": {
+    "message": "Загрузка расшифровки…"
   },
   "transcriptMetaPanelTpl": {
     "message": "Источник: {source}; получено {age}; {language}."
@@ -8078,6 +9163,9 @@
   "transcriptQaThinking": {
     "message": "Проверяются фрагменты расшифровки…"
   },
+  "transcriptReadProblem": {
+    "message": "Astra Deck столкнулся с проблемой при чтении расшифровки."
+  },
   "transcriptRefreshedTrack": {
     "message": "Дорожка обновлена"
   },
@@ -8087,26 +9175,11 @@
   "transcriptRetryableHelp": {
     "message": "Возможно, YouTube ещё готовит субтитры. Повторите попытку через несколько секунд."
   },
-  "transcriptLoadingTitle": {
-    "message": "Загрузка расшифровки…"
+  "transcriptSearchNoMatchesTpl": {
+    "message": "Нет расшифровок по запросу «{query}»."
   },
-  "transcriptLoadingHelp": {
-    "message": "Проверяем доступные дорожки субтитров для этого видео."
-  },
-  "transcriptLoadingMeta": {
-    "message": "Ищем дорожки субтитров и готовим действия экспорта."
-  },
-  "transcriptEmptyTitle": {
-    "message": "Расшифровка пуста"
-  },
-  "transcriptEmptyHelp": {
-    "message": "У YouTube есть дорожка субтитров для этого видео, но в ней пока нет читаемых строк. Повторите попытку через несколько секунд."
-  },
-  "transcriptEmptyMeta": {
-    "message": "Дорожка субтитров загружена, но читаемых строк не получено."
-  },
-  "transcriptReadProblem": {
-    "message": "Astra Deck столкнулся с проблемой при чтении расшифровки."
+  "transcriptSearchStillIndexing": {
+    "message": "Текущее видео ещё индексируется."
   },
   "transcriptShowOriginal": {
     "message": "Показать оригинал"
@@ -8333,6 +9406,12 @@
   "videoHiderAddedHiddenVideoToast": {
     "message": "Видео добавлено в список скрытых"
   },
+  "videoHiderAiLabelDesc": {
+    "message": "YouTube показывает метку «Создано с помощью ИИ» только на странице просмотра, а не на карточках."
+  },
+  "videoHiderAiLabelTitle": {
+    "message": "Метка ИИ от YouTube"
+  },
   "videoHiderAllowChannelButton": {
     "message": "Разрешить канал"
   },
@@ -8344,6 +9423,16 @@
   },
   "videoHiderAllowVideoButton": {
     "message": "Разрешить видео"
+  },
+  "videoHiderAllowedChannelAddedToast": {
+    "message": "{name} разрешён",
+    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
+  },
+  "videoHiderAllowedChannelCountTplOne": {
+    "message": "Разрешённых каналов: {count}"
+  },
+  "videoHiderAllowedChannelCountTplOther": {
+    "message": "Разрешённых каналов: {count}"
   },
   "videoHiderAllowedChannelLabel": {
     "message": "Разрешённый канал"
@@ -8359,6 +9448,12 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "Разрешённые каналы"
+  },
+  "videoHiderAllowedProtectedTplOne": {
+    "message": "Разрешённых видео, защищённых от фильтров: {count}"
+  },
+  "videoHiderAllowedProtectedTplOther": {
+    "message": "Разрешённых видео, защищённых от фильтров: {count}"
   },
   "videoHiderAllowedVideoPreviewAltTpl": {
     "message": "Миниатюра разрешённого видео {videoId}"
@@ -8381,18 +9476,6 @@
   "videoHiderAlreadyBlockedChannelToast": {
     "message": "{name} уже заблокирован"
   },
-  "videoHiderBlockedChannelAddedToast": {
-    "message": "{name} заблокирован",
-    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
-  },
-  "videoHiderAllowedChannelAddedToast": {
-    "message": "{name} разрешён",
-    "description": "Video Hider channels tab, allowlist mode: toast after a pasted channel is added to the allowlist. {name} is the channel name."
-  },
-  "videoHiderClearedAllowedChannelsToast": {
-    "message": "Очищено разрешённых каналов: {count}",
-    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
-  },
   "videoHiderAlreadyHiddenVideoToast": {
     "message": "Видео уже скрыто"
   },
@@ -8401,6 +9484,16 @@
   },
   "videoHiderBlockChannelButton": {
     "message": "Заблокировать канал"
+  },
+  "videoHiderBlockedChannelAddedToast": {
+    "message": "{name} заблокирован",
+    "description": "Video Hider channels tab: toast after a pasted channel is added to the blocklist. {name} is the channel name."
+  },
+  "videoHiderBlockedChannelCountTplOne": {
+    "message": "Заблокированных каналов: {count}"
+  },
+  "videoHiderBlockedChannelCountTplOther": {
+    "message": "Заблокированных каналов: {count}"
   },
   "videoHiderBlockedChannelLabel": {
     "message": "Заблокированный канал"
@@ -8492,6 +9585,10 @@
   "videoHiderClearHiddenListTpl": {
     "message": "Очистить только список скрытых ({count})"
   },
+  "videoHiderClearedAllowedChannelsToast": {
+    "message": "Очищено разрешённых каналов: {count}",
+    "description": "Video Hider channels tab, allowlist mode: toast after the allowlist is cleared. {count} is how many channels were removed."
+  },
   "videoHiderConsecutiveBatchesDesc": {
     "message": "Меньшие значения останавливают загрузку быстрее. Большие позволяют загрузить больше до срабатывания ограничителя."
   },
@@ -8510,6 +9607,12 @@
   "videoHiderEnableAria": {
     "message": "Включить Video Hider"
   },
+  "videoHiderExceptionsCopy": {
+    "message": "Удалите исключение, чтобы автоматические правила снова проверяли видео, или скройте его снова, чтобы вернуть в список скрытых."
+  },
+  "videoHiderExceptionsEyebrow": {
+    "message": "Ручные исключения"
+  },
   "videoHiderFeatureOff": {
     "message": "Функция выключена"
   },
@@ -8524,6 +9627,12 @@
   },
   "videoHiderHiddenListRestored": {
     "message": "Список скрытых восстановлен"
+  },
+  "videoHiderHiddenReadyTplOne": {
+    "message": "Скрытых видео для просмотра: {count}"
+  },
+  "videoHiderHiddenReadyTplOther": {
+    "message": "Скрытых видео для просмотра: {count}"
   },
   "videoHiderHiddenReason": {
     "message": "Скрыто Video Hider: {reason}"
@@ -8545,6 +9654,9 @@
   },
   "videoHiderHideAgain": {
     "message": "Скрыть снова"
+  },
+  "videoHiderHideAllSweepingTpl": {
+    "message": "Скрыто видео: {count}. Остальные будут скрыты по мере загрузки."
   },
   "videoHiderHideAllowedVideoAriaTpl": {
     "message": "Снова скрыть разрешённое видео {videoId}"
@@ -8599,6 +9711,66 @@
   },
   "videoHiderHideVideoButton": {
     "message": "Скрыть видео"
+  },
+  "videoHiderHideVideoNamedTpl": {
+    "message": "Скрыть видео: {title}"
+  },
+  "videoHiderImportedRuleChannelField": {
+    "message": "Правило для канала"
+  },
+  "videoHiderImportedRuleKeyword": {
+    "message": "Ключевое слово"
+  },
+  "videoHiderImportedRuleRegex": {
+    "message": "Регулярное выражение"
+  },
+  "videoHiderImportedRuleRemove": {
+    "message": "Удалить"
+  },
+  "videoHiderImportedRuleRemoveAriaTpl": {
+    "message": "Удалить правило {rule}"
+  },
+  "videoHiderImportedRuleTitleField": {
+    "message": "Правило для названия"
+  },
+  "videoHiderImportedRulesClearTpl": {
+    "message": "Очистить импортированные правила ({count})"
+  },
+  "videoHiderImportedRulesClearedTpl": {
+    "message": "Импортированные правила очищены ({count})"
+  },
+  "videoHiderImportedRulesCopy": {
+    "message": "Правила из импорта BlockTube или ChannelSieve. Каждое проверяет только название или только имя канала."
+  },
+  "videoHiderImportedRulesEmpty": {
+    "message": "Здесь появятся правила для названий и каналов из импорта BlockTube или ChannelSieve."
+  },
+  "videoHiderImportedRulesRestored": {
+    "message": "Импортированные правила восстановлены"
+  },
+  "videoHiderImportedRulesSaveFailed": {
+    "message": "Изменение не сохранено. Попробуйте ещё раз."
+  },
+  "videoHiderImportedRulesTitle": {
+    "message": "Импортированные правила для названий и каналов"
+  },
+  "videoHiderInputAges": {
+    "message": "давность загрузки"
+  },
+  "videoHiderInputDurations": {
+    "message": "длительность"
+  },
+  "videoHiderInputPairTpl": {
+    "message": "{first} или {second}"
+  },
+  "videoHiderInputTrioTpl": {
+    "message": "{first}, {second} или {third}"
+  },
+  "videoHiderInputViews": {
+    "message": "число просмотров"
+  },
+  "videoHiderInputsUnreadableTpl": {
+    "message": "На карточках этой страницы не удаётся прочитать {inputs}, поэтому фильтры, которым это нужно, ничего не скрывают."
   },
   "videoHiderInvalidChannelInput": {
     "message": "Введите корректный URL канала YouTube, имя пользователя (@handle) или ID канала."
@@ -8659,6 +9831,9 @@
   },
   "videoHiderMarkWatched": {
     "message": "Отметить как просмотренное"
+  },
+  "videoHiderMarkWatchedNamedTpl": {
+    "message": "Отметить как просмотренное: {title}"
   },
   "videoHiderMarkWatchedToggle": {
     "message": "Показывать кнопку «Отметить как просмотренное»"
@@ -8737,6 +9912,9 @@
   },
   "videoHiderReasonLowView": {
     "message": "фильтр малопросматриваемых видео"
+  },
+  "videoHiderReasonMadeWithAi": {
+    "message": "метка YouTube «Создано с помощью ИИ»"
   },
   "videoHiderReasonManual": {
     "message": "ваш сохранённый список скрытых видео"
@@ -8837,6 +10015,12 @@
   "videoHiderRestoredAllVideos": {
     "message": "Все видео восстановлены"
   },
+  "videoHiderReviewCopy": {
+    "message": "Восстанавливайте записи по одной, удаляйте запись из списка без создания исключения или сбросьте весь список, если хотите, чтобы рекомендации YouTube начались заново."
+  },
+  "videoHiderReviewEyebrow": {
+    "message": "Просмотр и восстановление"
+  },
   "videoHiderRuleGuardTpl": {
     "message": "Фильтры скрытия видео совпали с {count} из {total} карточек, поэтому они остались видимыми."
   },
@@ -8876,14 +10060,14 @@
   "videoHiderScopeWatchTitle": {
     "message": "Страницы просмотра"
   },
-  "videoHiderShowMoreTpl": {
-    "message": "Показать ещё (показано {shown} из {total})"
-  },
   "videoHiderShowFilterReasonDesc": {
     "message": "Показывать рядом с каждой скрытой карточкой небольшую заметку с объяснением, какое локальное правило сработало."
   },
   "videoHiderShowFilterReasonTitle": {
     "message": "Пояснять скрытые карточки"
+  },
+  "videoHiderShowMoreTpl": {
+    "message": "Показать ещё (показано {shown} из {total})"
   },
   "videoHiderShowThumbnailHideButtonDesc": {
     "message": "Показывать кнопку X на поддерживаемых миниатюрах для скрытия одним нажатием."
@@ -8951,6 +10135,9 @@
   "videoHiderUnmarkWatched": {
     "message": "Снять отметку «просмотрено»"
   },
+  "videoHiderUnmarkWatchedNamedTpl": {
+    "message": "Снять отметку «просмотрено»: {title}"
+  },
   "videoHiderUnmarkedWatched": {
     "message": "Отметка о просмотре снята"
   },
@@ -9017,6 +10204,12 @@
   "videoInsightsUploaded": {
     "message": "Загружено"
   },
+  "videoLoopButtonDockNote": {
+    "message": "Пока включён Док Astra в плеере, эта кнопка скрыта. Используйте кнопку «Повтор» в доке."
+  },
+  "videoLoopToggleTitle": {
+    "message": "Переключить повтор"
+  },
   "videoNotesDelete": {
     "message": "Удалить"
   },
@@ -9080,20 +10273,29 @@
   "videoNotesTitle": {
     "message": "Заметки видео"
   },
+  "visualFiltersButtonTitle": {
+    "message": "Визуальные фильтры (YTKit)"
+  },
+  "visualFiltersTitle": {
+    "message": "Визуальные фильтры"
+  },
+  "volumeWheelHint": {
+    "message": "Прокрутите, чтобы изменить громкость"
+  },
   "watchFeedAddButton": {
     "message": "Добавить в ленту просмотра"
   },
   "watchFeedAddCurrent": {
     "message": "Добавить это видео в ленту просмотра"
   },
+  "watchFeedAddVideoTpl": {
+    "message": "Добавить «{title}» в ленту просмотра"
+  },
   "watchFeedAdded": {
     "message": "Добавлено в ленту просмотра"
   },
   "watchFeedAddedButton": {
     "message": "В ленте просмотра"
-  },
-  "watchFeedAddVideoTpl": {
-    "message": "Добавить «{title}» в ленту просмотра"
   },
   "watchFeedAlreadyAdded": {
     "message": "Уже в ленте просмотра"
@@ -9131,14 +10333,14 @@
   "watchFeedRemoveCurrent": {
     "message": "Убрать это видео из ленты просмотра"
   },
-  "watchFeedRemoved": {
-    "message": "Убрано из ленты просмотра"
-  },
   "watchFeedRemoveTpl": {
     "message": "Убрать из ленты просмотра: {title}"
   },
   "watchFeedRemoveVideoTpl": {
     "message": "Убрать «{title}» из ленты просмотра"
+  },
+  "watchFeedRemoved": {
+    "message": "Убрано из ленты просмотра"
   },
   "watchFeedRowTooltipTpl": {
     "message": "{title}, {channel}"
@@ -9146,11 +10348,20 @@
   "watchLaterNotInMenu": {
     "message": "Не удалось найти «Смотреть позже» в этом меню. Воспользуйтесь штатным действием «Сохранить» на этой карточке."
   },
-  "notInterestedNotInMenu": {
-    "message": "YouTube не предлагает «Не интересно» для этой карточки."
-  },
   "watchLaterNothingToRemove": {
     "message": "Нечего удалять"
+  },
+  "watchLaterQuickFailed": {
+    "message": "Не удалось сохранить в «Смотреть позже»"
+  },
+  "watchLaterQuickSave": {
+    "message": "Сохранить в «Смотреть позже»"
+  },
+  "watchLaterQuickSaved": {
+    "message": "Сохранено в «Смотреть позже»"
+  },
+  "watchLaterQuickSaving": {
+    "message": "Сохранение в «Смотреть позже»…"
   },
   "watchLaterRemoveFailedOne": {
     "message": "Не удалось удалить {count} видео. Пункт меню YouTube не найден."
@@ -9178,6 +10389,9 @@
   },
   "watchLaterScanning": {
     "message": "Сканирование…"
+  },
+  "watchTimeStatsTpl": {
+    "message": "Сегодня: {today} | За неделю: {week} | Всего: {total}"
   },
   "welcomeBody": {
     "message": "Выберите профиль, чтобы начать. Его можно изменить в любой момент в настройках."
@@ -9554,1207 +10768,5 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "Применить правило для {selector}"
-  },
-  "settingsCopyDiagnosticsTitle": {
-    "message": "Скопировать диагностику для отчёта об ошибке"
-  },
-  "diagnosticsMenuCopyFailed": {
-    "message": "Не удалось скопировать диагностику. Откройте настройки и нажмите кнопку с жуком внизу боковой панели."
-  },
-  "feature_hideVideosMadeWithAiFilter_name": {
-    "message": "Метка «Создано с помощью ИИ»"
-  },
-  "feature_hideVideosMadeWithAiFilter_desc": {
-    "message": "Скрывает видео, которые YouTube помечает как созданные с помощью ИИ. Astra запоминает метку, когда вы открываете видео, и затем везде скрывает его карточки. Ничего не отправляет."
-  },
-  "feature_hideVideosMadeWithAiLookups_name": {
-    "message": "Проверять метки ИИ"
-  },
-  "feature_hideVideosMadeWithAiLookups_desc": {
-    "message": "Работает вместе с меткой «Создано с помощью ИИ». Запрашивает у YouTube метку каждой карточки, чтобы помеченные видео скрывались до открытия: один небольшой запрос на карточку, по четыре одновременно, без ваших cookie."
-  },
-  "videoHiderReasonMadeWithAi": {
-    "message": "метка YouTube «Создано с помощью ИИ»"
-  },
-  "videoHiderAiLabelTitle": {
-    "message": "Метка ИИ от YouTube"
-  },
-  "videoHiderAiLabelDesc": {
-    "message": "YouTube показывает метку «Создано с помощью ИИ» только на странице просмотра, а не на карточках."
-  },
-  "heatmapJumpAfterAdToast": {
-    "message": "Перейдём к самому пересматриваемому моменту, когда закончится реклама"
-  },
-  "schemaSurfaceBackup": {
-    "message": "файл резервной копии"
-  },
-  "schemaSurfaceBackupTitle": {
-    "message": "Для этого параметра пока нет редактора. Экспортируйте резервную копию, измените значение в файле и импортируйте её обратно."
-  },
-  "dwDailyLimitBadgeTpl": {
-    "message": "Сегодня {minutes} мин"
-  },
-  "dwDailyLimitHint": {
-    "message": "Если закрыть это напоминание, оно не появится до начала следующего локального дня."
-  },
-  "dwDailyLimitDismissButton": {
-    "message": "Скрыть до завтра"
-  },
-  "dwBreakBadgeTpl": {
-    "message": "Сеанс {minutes} мин"
-  },
-  "dwBreakHint": {
-    "message": "Воспроизведение приостановлено, пока вы не решите продолжить."
-  },
-  "dwDailyLimitMessageTplOne": {
-    "message": "Сегодня вы смотрели {minutes} минуту. Отдохните до конца дня или возвращайтесь завтра с обнулённым счётчиком."
-  },
-  "dwDailyLimitMessageTplOther": {
-    "message": "Сегодня вы смотрели {minutes} минут. Отдохните до конца дня или возвращайтесь завтра с обнулённым счётчиком."
-  },
-  "dwBreakMessageTplOne": {
-    "message": "Вы смотрите уже {minutes} минуту. Дайте глазам отдохнуть, разомнитесь или ненадолго отвлекитесь от экрана, прежде чем продолжить."
-  },
-  "dwBreakMessageTplOther": {
-    "message": "Вы смотрите уже {minutes} минут. Дайте глазам отдохнуть, разомнитесь или ненадолго отвлекитесь от экрана, прежде чем продолжить."
-  },
-  "subImportNewTpl": {
-    "message": "новых: {count}"
-  },
-  "subImportUpdatedTpl": {
-    "message": "обновлено: {count}"
-  },
-  "subImportRemovedTpl": {
-    "message": "удалено: {count}"
-  },
-  "subImportReplacedAll": {
-    "message": "Все группы заменены."
-  },
-  "subImportSkippedTpl": {
-    "message": "{skipped}."
-  },
-  "subStaleReasonTplOne": {
-    "message": "{count} день с последней загрузки на её странице"
-  },
-  "subStaleReasonTplOther": {
-    "message": "{count} дней с последней загрузки на её странице"
-  },
-  "subImportChannelsTplOne": {
-    "message": "{count} канал"
-  },
-  "subImportChannelsTplOther": {
-    "message": "{count} каналов"
-  },
-  "subImportSkippedGroupsTplOne": {
-    "message": "пропущена {count} группа"
-  },
-  "subImportSkippedGroupsTplOther": {
-    "message": "пропущено групп: {count}"
-  },
-  "subImportSkippedChannelsTplOne": {
-    "message": "пропущен {count} канал"
-  },
-  "subImportSkippedChannelsTplOther": {
-    "message": "пропущено каналов: {count}"
-  },
-  "subImportDuplicateChannelsTplOne": {
-    "message": "пропущен {count} дубликат канала"
-  },
-  "subImportDuplicateChannelsTplOther": {
-    "message": "пропущено дубликатов каналов: {count}"
-  },
-  "subImportSummaryTplOne": {
-    "message": "Импортирована {count} группа подписок из {source} ({details})."
-  },
-  "subImportSummaryTplOther": {
-    "message": "Импортировано групп подписок: {count} из {source} ({details})."
-  },
-  "subImportGroupNameTpl": {
-    "message": "Подписки из {source}"
-  },
-  "dlInstallerReadyCopiedTpl": {
-    "message": "Установочный файл готов. {hint} Запасная команда тоже скопирована."
-  },
-  "dlInstallerReadyTpl": {
-    "message": "Установочный файл готов. {hint}"
-  },
-  "bisectReportUnknown": {
-    "message": "неизвестно"
-  },
-  "bisectReportCulpritTpl": {
-    "message": "Поиск функции Astra Deck методом деления: {feature}"
-  },
-  "bisectReportNoCulprit": {
-    "message": "Поиск функции Astra Deck методом деления: ни одна отдельная функция не виновата"
-  },
-  "bisectReportUnknownBrowser": {
-    "message": "неизвестный браузер"
-  },
-  "bisectReportPageTpl": {
-    "message": "Страница: {page}"
-  },
-  "bisectReportStepsTplOne": {
-    "message": "{count} шаг"
-  },
-  "bisectReportStepsTplOther": {
-    "message": "{count} шагов"
-  },
-  "bisectReportSearchedTplOne": {
-    "message": "Проверена {count} включённая функция за {steps}"
-  },
-  "bisectReportSearchedTplOther": {
-    "message": "Проверено включённых функций: {count} за {steps}"
-  },
-  "importPreviewTpl": {
-    "message": "{replace}, {merge}, {dropped}; {excluded}"
-  },
-  "importPreviewReplaceTplOne": {
-    "message": "будет заменён {count} элемент"
-  },
-  "importPreviewReplaceTplOther": {
-    "message": "будет заменено элементов: {count}"
-  },
-  "importPreviewMergeTplOne": {
-    "message": "будет объединена {count} настройка"
-  },
-  "importPreviewMergeTplOther": {
-    "message": "будет объединено настроек: {count}"
-  },
-  "importPreviewDroppedTplOne": {
-    "message": "отброшен {count}"
-  },
-  "importPreviewDroppedTplOther": {
-    "message": "отброшено: {count}"
-  },
-  "importPreviewExcludedTplOne": {
-    "message": "{count} домен кэша, среды выполнения, диагностики или учётных данных намеренно исключён"
-  },
-  "importPreviewExcludedTplOther": {
-    "message": "доменов кэша, среды выполнения, диагностики или учётных данных намеренно исключено: {count}"
-  },
-  "externalHealthAgeNever": {
-    "message": "никогда"
-  },
-  "importSummaryNoChanges": {
-    "message": "значения не изменились"
-  },
-  "importSummarySkippedTpl": {
-    "message": "пропущено: {count}"
-  },
-  "importSummaryTpl": {
-    "message": "Импортировано: {summary}."
-  },
-  "importSummaryExtrasTpl": {
-    "message": "{extras}."
-  },
-  "takeoutNothingNew": {
-    "message": "Новых записей истории просмотров не импортировано."
-  },
-  "takeoutDuplicatesTplOne": {
-    "message": "{count} дубликат уже существовал."
-  },
-  "takeoutDuplicatesTplOther": {
-    "message": "Дубликатов, которые уже существовали: {count}."
-  },
-  "takeoutSkippedTplOne": {
-    "message": "{count} более старая запись выходит за окно аналитики в {days} дн."
-  },
-  "takeoutSkippedTplOther": {
-    "message": "Более старых записей вне окна аналитики в {days} дн.: {count}."
-  },
-  "takeoutImportedTplOne": {
-    "message": "Импортирована {count} запись просмотра из Takeout в локальную аналитику просмотров."
-  },
-  "takeoutImportedTplOther": {
-    "message": "Импортировано записей просмотра из Takeout в локальную аналитику просмотров: {count}."
-  },
-  "importSummarySettingsTplOne": {
-    "message": "обновлена {count} настройка"
-  },
-  "importSummarySettingsTplOther": {
-    "message": "обновлено настроек: {count}"
-  },
-  "importSummaryHiddenVideosTplOne": {
-    "message": "{count} скрытое видео"
-  },
-  "importSummaryHiddenVideosTplOther": {
-    "message": "скрытых видео: {count}"
-  },
-  "importSummaryAllowedVideosTplOne": {
-    "message": "{count} разрешённое видео"
-  },
-  "importSummaryAllowedVideosTplOther": {
-    "message": "разрешённых видео: {count}"
-  },
-  "importSummaryWatchedVideosTplOne": {
-    "message": "{count} видео, отмеченное как просмотренное"
-  },
-  "importSummaryWatchedVideosTplOther": {
-    "message": "видео, отмеченных как просмотренные: {count}"
-  },
-  "importSummaryBlockedChannelsTplOne": {
-    "message": "{count} заблокированный канал"
-  },
-  "importSummaryBlockedChannelsTplOther": {
-    "message": "заблокированных каналов: {count}"
-  },
-  "importSummaryAllowedChannelsTplOne": {
-    "message": "{count} разрешённый канал"
-  },
-  "importSummaryAllowedChannelsTplOther": {
-    "message": "разрешённых каналов: {count}"
-  },
-  "importSummaryBookmarksTplOne": {
-    "message": "{count} видео с закладками"
-  },
-  "importSummaryBookmarksTplOther": {
-    "message": "видео с закладками: {count}"
-  },
-  "importSummaryAiSummariesTplOne": {
-    "message": "{count} сводка ИИ"
-  },
-  "importSummaryAiSummariesTplOther": {
-    "message": "сводок ИИ: {count}"
-  },
-  "importSummaryFilterRulesTplOne": {
-    "message": "{count} правило для названия или канала"
-  },
-  "importSummaryFilterRulesTplOther": {
-    "message": "правил для названий и каналов: {count}"
-  },
-  "blockTubeImportValidTplOne": {
-    "message": "добавлен {count} фильтр"
-  },
-  "blockTubeImportValidTplOther": {
-    "message": "добавлено фильтров: {count}"
-  },
-  "blockTubeImportDuplicateTplOne": {
-    "message": "{count} уже есть"
-  },
-  "blockTubeImportDuplicateTplOther": {
-    "message": "уже есть: {count}"
-  },
-  "blockTubeImportInvalidTplOne": {
-    "message": "{count} недопустимый"
-  },
-  "blockTubeImportInvalidTplOther": {
-    "message": "недопустимых: {count}"
-  },
-  "blockTubeImportUnsupportedTplOne": {
-    "message": "{count} не поддерживается"
-  },
-  "blockTubeImportUnsupportedTplOther": {
-    "message": "не поддерживается: {count}"
-  },
-  "blockTubeImportOverLimitTplOne": {
-    "message": "{count} сверх лимита"
-  },
-  "blockTubeImportOverLimitTplOther": {
-    "message": "сверх лимита: {count}"
-  },
-  "blockTubeImportSummaryTpl": {
-    "message": "Резервная копия BlockTube: {summary}"
-  },
-  "blockTubeImportNothingTpl": {
-    "message": "{summary}. Ничего не изменено."
-  },
-  "blockTubeImportTooLarge": {
-    "message": "Эта резервная копия BlockTube больше 8 MB, поэтому ничего не импортировано."
-  },
-  "importSummaryDuplicatesTplOne": {
-    "message": "{count} дубликат"
-  },
-  "importSummaryDuplicatesTplOther": {
-    "message": "дубликатов: {count}"
-  },
-  "dlInstallerRunHint": {
-    "message": "Откройте «Загрузки» и дважды щёлкните установочный файл, чтобы установить."
-  },
-  "stickyVideoShowCommentsLabel": {
-    "message": "Показать комментарии"
-  },
-  "stickyVideoReplayPaneAria": {
-    "message": "Содержимое боковой панели"
-  },
-  "stickyVideoReplayCommentsTab": {
-    "message": "Комментарии"
-  },
-  "stickyVideoReplayChatTab": {
-    "message": "Повтор чата"
-  },
-  "settingsPanelUnavailable": {
-    "message": "Панель настроек не загрузилась. Перезагрузите страницу и попробуйте снова."
-  },
-  "quickLinksRemovedTpl": {
-    "message": "«{name}» удалено"
-  },
-  "quickLinksAddedTpl": {
-    "message": "«{name}» добавлено"
-  },
-  "quickLinksLimitNoteTpl": {
-    "message": "Достигнут предел ({count}/{max}). Удалите запись выше, чтобы добавить новую."
-  },
-  "quickLinksUsageNoteTpl": {
-    "message": "Укажите путь вроде /feed/history или полный адрес https://. (Занято {count}/{max})"
-  },
-  "quickLinksLimitToastTpl": {
-    "message": "Достигнут предел быстрых ссылок ({max}). Удалите одну, чтобы добавить новую."
-  },
-  "sleepTimerSetAnnounceTplOne": {
-    "message": "Таймер сна установлен на {count} минуту."
-  },
-  "sleepTimerSetAnnounceTplOther": {
-    "message": "Таймер сна установлен на {count} мин."
-  },
-  "sleepTimerExtendedAnnounceTplOne": {
-    "message": "Таймер сна продлён на {count} минуту."
-  },
-  "sleepTimerExtendedAnnounceTplOther": {
-    "message": "Таймер сна продлён на {count} мин."
-  },
-  "sleepTimerPresetAriaTplOne": {
-    "message": "Установить таймер сна на {count} минуту"
-  },
-  "sleepTimerPresetAriaTplOther": {
-    "message": "Установить таймер сна на {count} мин."
-  },
-  "watchTimeStatsTpl": {
-    "message": "Сегодня: {today} | За неделю: {week} | Всего: {total}"
-  },
-  "chapterSkippedToastTpl": {
-    "message": "Пропущено: «{title}»"
-  },
-  "playlistSearchFilteredCountTpl": {
-    "message": "{visible} из {total}"
-  },
-  "playlistSearchItemCountTplOne": {
-    "message": "{count} элемент"
-  },
-  "playlistSearchItemCountTplOther": {
-    "message": "Элементов: {count}"
-  },
-  "commentSearchMatchPositionTpl": {
-    "message": "Совпадение {current} из {total}"
-  },
-  "commentSearchThreadPositionTpl": {
-    "message": "Ветка {current} из {total}"
-  },
-  "commentSearchThreadsReadyTpl": {
-    "message": "Готово веток: {visible} из {total}"
-  },
-  "settingsProfileSavedTpl": {
-    "message": "Профиль сохранён: {name}"
-  },
-  "settingsProfileNotFoundTpl": {
-    "message": "Профиль не найден: {name}"
-  },
-  "settingsProfileAppliedTpl": {
-    "message": "Профиль применён: {name}. Перезагрузка…"
-  },
-  "settingsProfileDeletedTpl": {
-    "message": "Профиль удалён: {name}"
-  },
-  "settingsProfilesImportedTplOne": {
-    "message": "Импортирован профиль: {count}"
-  },
-  "settingsProfilesImportedTplOther": {
-    "message": "Импортировано профилей: {count}"
-  },
-  "chaptersCopiedMarkdownTplOne": {
-    "message": "Скопирована глава в Markdown: {count}"
-  },
-  "chaptersCopiedMarkdownTplOther": {
-    "message": "Скопировано глав в Markdown: {count}"
-  },
-  "autoDubbedTrackFallback": {
-    "message": "дорожку с ИИ-дубляжом"
-  },
-  "autoDubbedToastTpl": {
-    "message": "Звук: YouTube выбрал {track}. При желании переключитесь на оригинал в настройках плеера."
-  },
-  "autoDubbedAnnounceTpl": {
-    "message": "Звуковая дорожка: {track}. Оригинальная может быть доступна в настройках плеера."
-  },
-  "deArrowModeDearrow": {
-    "message": "DeArrow"
-  },
-  "deArrowModeOriginal": {
-    "message": "Оригинал"
-  },
-  "deArrowModeOff": {
-    "message": "Выкл."
-  },
-  "deArrowChannelChipTpl": {
-    "message": "DeArrow: {mode}"
-  },
-  "deArrowTitleReplacedTpl": {
-    "message": "Название заменено DeArrow: {title}"
-  },
-  "deArrowChannelChipTitle": {
-    "message": "Нажмите, чтобы сменить режим DeArrow для этого канала (DeArrow / Оригинал / Выкл.)"
-  },
-  "deArrowChannelOverrideToastTpl": {
-    "message": "Для этого канала DeArrow теперь в режиме «{mode}»."
-  },
-  "transcriptBatchQueuedTpl": {
-    "message": "В очереди {count}/{max}, одна повторная попытка на видео"
-  },
-  "transcriptBatchFetchingTpl": {
-    "message": "Загрузка {current}/{total}, одна повторная попытка на видео"
-  },
-  "transcriptSearchStillIndexing": {
-    "message": "Текущее видео ещё индексируется."
-  },
-  "transcriptSearchNoMatchesTpl": {
-    "message": "Нет расшифровок по запросу «{query}»."
-  },
-  "protocolHandoffToastTpl": {
-    "message": "Передано в {player}. Если ничего не открылось, сначала зарегистрируйте обработчик в системе."
-  },
-  "pageModalTitle": {
-    "message": "Быстрые настройки"
-  },
-  "pageModalPageWatch": {
-    "message": "Страница просмотра"
-  },
-  "pageModalPageChannel": {
-    "message": "Канал"
-  },
-  "pageModalCloseAria": {
-    "message": "Закрыть быстрые настройки"
-  },
-  "pageModalSectionLayout": {
-    "message": "Макет"
-  },
-  "pageModalSectionTitles": {
-    "message": "Названия и обложки"
-  },
-  "pageModalSectionHide": {
-    "message": "Скрыть из ленты"
-  },
-  "pageModalLabelDenseGrid": {
-    "message": "Плотная сетка"
-  },
-  "pageModalLabelFullWidth": {
-    "message": "Во всю ширину"
-  },
-  "pageModalLabelScheduled": {
-    "message": "Запланированные трансляции"
-  },
-  "pageModalLabelWatched": {
-    "message": "Просмотренные видео"
-  },
-  "pageModalLabelVideosPerRow": {
-    "message": "Видео в ряду"
-  },
-  "pageModalLabelExpandWidth": {
-    "message": "Расширить"
-  },
-  "pageModalLabelMaxResolution": {
-    "message": "Максимальное качество"
-  },
-  "pageModalLabelVideosTab": {
-    "message": "Открывать на вкладке «Видео»"
-  },
-  "pageModalLabelSortByLength": {
-    "message": "Сортировать видео по длительности"
-  },
-  "pageModalAllSettings": {
-    "message": "Все настройки"
-  },
-  "pageModalEmptyTitle": {
-    "message": "Здесь нет быстрых настроек"
-  },
-  "pageModalEmptyCopy": {
-    "message": "Все функции есть в разделе «Все настройки»."
-  },
-  "pageModalSaveFailed": {
-    "message": "Не удалось сохранить изменение. Всё осталось как было."
-  },
-  "statusSettingsImportUndoFailed": {
-    "message": "Не удалось отменить импорт."
-  },
-  "statusSettingsImportInvalidFormat": {
-    "message": "Неверный формат файла."
-  },
-  "statusSettingsImportNoKnownKeys": {
-    "message": "В файле нет известных настроек."
-  },
-  "statusSettingsImportNothing": {
-    "message": "Нет настроек или локальных данных для импорта."
-  },
-  "videoHiderReviewEyebrow": {
-    "message": "Просмотр и восстановление"
-  },
-  "videoHiderHiddenReadyTplOne": {
-    "message": "Скрытых видео для просмотра: {count}"
-  },
-  "videoHiderHiddenReadyTplOther": {
-    "message": "Скрытых видео для просмотра: {count}"
-  },
-  "videoHiderReviewCopy": {
-    "message": "Восстанавливайте записи по одной, удаляйте запись из списка без создания исключения или сбросьте весь список, если хотите, чтобы рекомендации YouTube начались заново."
-  },
-  "videoHiderExceptionsEyebrow": {
-    "message": "Ручные исключения"
-  },
-  "videoHiderAllowedProtectedTplOne": {
-    "message": "Разрешённых видео, защищённых от фильтров: {count}"
-  },
-  "videoHiderAllowedProtectedTplOther": {
-    "message": "Разрешённых видео, защищённых от фильтров: {count}"
-  },
-  "videoHiderExceptionsCopy": {
-    "message": "Удалите исключение, чтобы автоматические правила снова проверяли видео, или скройте его снова, чтобы вернуть в список скрытых."
-  },
-  "videoHiderAllowedChannelCountTplOne": {
-    "message": "Разрешённых каналов: {count}"
-  },
-  "videoHiderAllowedChannelCountTplOther": {
-    "message": "Разрешённых каналов: {count}"
-  },
-  "videoHiderBlockedChannelCountTplOne": {
-    "message": "Заблокированных каналов: {count}"
-  },
-  "videoHiderBlockedChannelCountTplOther": {
-    "message": "Заблокированных каналов: {count}"
-  },
-  "settingsSearchSectionMatchesTplOne": {
-    "message": "Совпадений: {count}"
-  },
-  "settingsSearchSectionMatchesTplOther": {
-    "message": "Совпадений: {count}"
-  },
-  "settingsHostAccessNeededAll": {
-    "message": "Некоторым настройкам нужен доступ к сайтам. Повторите попытку и подтвердите запрос браузера."
-  },
-  "videoHiderInputViews": {
-    "message": "число просмотров"
-  },
-  "videoHiderInputAges": {
-    "message": "давность загрузки"
-  },
-  "videoHiderInputDurations": {
-    "message": "длительность"
-  },
-  "videoHiderInputPairTpl": {
-    "message": "{first} или {second}"
-  },
-  "videoHiderInputTrioTpl": {
-    "message": "{first}, {second} или {third}"
-  },
-  "videoHiderInputsUnreadableTpl": {
-    "message": "На карточках этой страницы не удаётся прочитать {inputs}, поэтому фильтры, которым это нужно, ничего не скрывают."
-  },
-  "dlHealthRuntimeMissing": {
-    "message": "не установлен"
-  },
-  "dlHealthRuntimeUnverified": {
-    "message": "не проверен"
-  },
-  "dlHealthRuntimeReady": {
-    "message": "готов"
-  },
-  "dlHealthRuntimeRepairTpl": {
-    "message": "{version} · исправить"
-  },
-  "dlHealthRuntimeBundledTpl": {
-    "message": "{status} (встроенный)"
-  },
-  "dlHealthRuntimeRepairTitleTpl": {
-    "message": "Исправить настроенную среду {runtime}"
-  },
-  "feature_restoreClassicWatchLayout_name": {
-    "message": "Классический макет просмотра"
-  },
-  "feature_restoreClassicWatchLayout_desc": {
-    "message": "Отменяет страницу просмотра с боковой панелью, которую YouTube начал тестировать в октябре 2026 года. Комментарии и описание возвращаются под видео, рекомендации снова справа, а кнопка театрального режима возвращается."
-  },
-  "feature_watchLayoutFlagOverrides_name": {
-    "message": "Дополнительные флаги макета"
-  },
-  "feature_watchLayoutFlagOverrides_desc": {
-    "message": "Astra уже отключает флаги, которые включают страницу с боковой панелью. Добавьте по одному имени флага в строке, чтобы отключить другие, или поставьте минус перед флагом Astra, чтобы оставить его включённым."
-  },
-  "feature_hideAutoChapters_name": {
-    "message": "Скрыть главы от ИИ"
-  },
-  "feature_hideAutoChapters_desc": {
-    "message": "Убирает главы, которые YouTube создаёт сам, с полосы прокрутки и из панели глав. Главы, которые автор указал в описании, остаются."
-  },
-  "feature_channelLengthSort_name": {
-    "message": "Сортировать видео канала по длительности"
-  },
-  "feature_channelLengthSort_desc": {
-    "message": "Добавляет пункт «Длительность» в меню сортировки на вкладке «Видео» канала. При выборе загружаются все видео, и самые длинные идут первыми."
-  },
-  "channelLengthSort_option": {
-    "message": "Длительность"
-  },
-  "feature_viewsOnSeparateLine_name": {
-    "message": "Просмотры на отдельной строке"
-  },
-  "feature_viewsOnSeparateLine_desc": {
-    "message": "На главной и в подписках снова показывает число просмотров и давность загрузки на отдельной строке под названием канала, чтобы длинное название их больше не обрезало."
-  },
-  "toastPlaybackRecoveredTpl": {
-    "message": "Воспроизведение восстановлено (попытка {attempt} из {max})"
-  },
-  "toastPlaylistReversed": {
-    "message": "Плейлист перевёрнут"
-  },
-  "toastScreenshotSavedCopied": {
-    "message": "Снимок экрана сохранён и скопирован в буфер обмена."
-  },
-  "toastScreenshotCopyBlocked": {
-    "message": "Снимок экрана сохранён. Копирование в буфер обмена заблокировано, но PNG всё равно скачан."
-  },
-  "toastScreenshotCopyUnavailable": {
-    "message": "Снимок экрана сохранён. Копировать изображения в буфер обмена здесь нельзя."
-  },
-  "toastSleepTimerElapsed": {
-    "message": "Таймер сна истёк. Воспроизведение приостановлено."
-  },
-  "toastLoopPointATpl": {
-    "message": "Точка A повтора установлена на {time}"
-  },
-  "toastLoopPointBTpl": {
-    "message": "Точка B повтора установлена на {time}"
-  },
-  "toastLoopingTpl": {
-    "message": "Повтор с {start} до {end}"
-  },
-  "toastLoopCleared": {
-    "message": "Повтор A-B сброшен"
-  },
-  "toastDismissed": {
-    "message": "Скрыто"
-  },
-  "toastVideoPoppedOut": {
-    "message": "Видео открыто в отдельном окне"
-  },
-  "toastPipActive": {
-    "message": "Картинка в картинке включена"
-  },
-  "toastPipUnsupported": {
-    "message": "Режим «картинка в картинке» здесь не поддерживается"
-  },
-  "toastAgeBypassNeedsAttention": {
-    "message": "Обход возрастного ограничения не справился с этим видео. Подробности в журнале диагностики."
-  },
-  "toastAgeBypassed": {
-    "message": "Возрастное ограничение обойдено"
-  },
-  "toastTitleStillLoading": {
-    "message": "Название видео ещё загружается. Повторите попытку через мгновение."
-  },
-  "toastAlreadyPoppedOut": {
-    "message": "Видео уже открыто в отдельном окне"
-  },
-  "toastCaughtUpToLive": {
-    "message": "Вы догнали эфир. Скорость снова 1x."
-  },
-  "toastSpeedTpl": {
-    "message": "Скорость: {speed}x"
-  },
-  "toastAutoDownloadStarted": {
-    "message": "Автоматическая загрузка началась"
-  },
-  "toastSponsorBlockOverridesReset": {
-    "message": "Исключения SponsorBlock для этого канала сброшены к вашим общим настройкам."
-  },
-  "toastFetchingCaptions": {
-    "message": "Загрузка субтитров…"
-  },
-  "toastSrtDownloaded": {
-    "message": "Файл SRT скачан"
-  },
-  "toastDiagnosticLogActive": {
-    "message": "Журнал диагностики включён. Чтобы поделиться им, откройте настройки и нажмите кнопку с жуком внизу боковой панели."
-  },
-  "toastPromptCopiedTargetOpened": {
-    "message": "Запрос скопирован, выбранный сайт открыт"
-  },
-  "toastHandoffFailed": {
-    "message": "Не удалось передать. Проверьте журнал диагностики."
-  },
-  "toastFeedTriageApplied": {
-    "message": "Сортировка ленты применена. Выключите её, чтобы вернуть прежние фильтры."
-  },
-  "toastFeedTriageOff": {
-    "message": "Сортировка ленты выключена. Прежние фильтры восстановлены."
-  },
-  "toastStudyExportOne": {
-    "message": "Экспортирован файл {format} с {count} закладкой"
-  },
-  "toastStudyExportOther": {
-    "message": "Экспортирован файл {format}, закладок: {count}"
-  },
-  "toastTranscriptIndexCleared": {
-    "message": "Индекс расшифровок очищен."
-  },
-  "toastTranscriptIndexClearFailed": {
-    "message": "Не удалось очистить индекс расшифровок. Повторите попытку."
-  },
-  "toastTranscriptIndexPaused": {
-    "message": "Индексация расшифровок приостановлена. Она повторится, когда вы вернётесь к этому видео."
-  },
-  "toastTranscriptIndexOff": {
-    "message": "Поисковый индекс расшифровок выключен. Сначала включите его."
-  },
-  "toastImportTooLargeTpl": {
-    "message": "Файл импорта превышает ограничение в {size} МБ."
-  },
-  "toastSafeMode": {
-    "message": "Безопасный режим: все функции выключены. Чтобы выйти, выполните ytkit.unsafe() в консоли."
-  },
-  "toastCrashSafeMode": {
-    "message": "Astra Deck несколько раз подряд завершился с ошибкой и перешёл в безопасный режим. Проверьте настройки или сбросьте их."
-  },
-  "deArrowCoverRandom": {
-    "message": "Случайный кадр (DeArrow)"
-  },
-  "deArrowCoverStart": {
-    "message": "Кадр в начале"
-  },
-  "deArrowCoverMiddle": {
-    "message": "Кадр из середины"
-  },
-  "deArrowCoverEnd": {
-    "message": "Кадр в конце"
-  },
-  "deArrowCoverOriginal": {
-    "message": "Оставить оригинал"
-  },
-  "feature_daHideWhileFetching_name": {
-    "message": "Скрывать при загрузке"
-  },
-  "feature_daHideWhileFetching_desc": {
-    "message": "Скрывает название и превью карточки, пока DeArrow не ответит, чтобы кликбейт не мелькал. Без ответа они вернутся через 7 секунд."
-  },
-  "feature_daThumbSaturation_name": {
-    "message": "Насыщенность превью"
-  },
-  "feature_daThumbSaturation_desc": {
-    "message": "Приглушает цвет превью на карточках, которые обрабатывает DeArrow. При 0% превью чёрно-белое."
-  },
-  "feature_daCleanEmojis_name": {
-    "message": "Убирать эмодзи"
-  },
-  "feature_daCleanEmojis_desc": {
-    "message": "Удаляет эмодзи и декоративные буквы из названий, которые форматирует DeArrow."
-  },
-  "feature_daCasualFormat_name": {
-    "message": "Форматировать принятые оригиналы"
-  },
-  "feature_daCasualFormat_desc": {
-    "message": "В обычном режиме всё равно форматирует оригинальное название, принятое голосующими."
-  },
-  "feature_daCasualOriginalThumb_name": {
-    "message": "Оставлять и превью"
-  },
-  "feature_daCasualOriginalThumb_desc": {
-    "message": "В обычном режиме оставляет и превью автора, если голосующие приняли оригинальное название."
-  },
-  "feature_daCasualFunny_name": {
-    "message": "Голоса обычного режима: Смешное"
-  },
-  "feature_daCasualFunny_desc": {
-    "message": "Число голосов в категории «Смешное», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
-  },
-  "feature_daCasualCreative_name": {
-    "message": "Голоса обычного режима: Творческое"
-  },
-  "feature_daCasualCreative_desc": {
-    "message": "Число голосов в категории «Творческое», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
-  },
-  "feature_daCasualClever_name": {
-    "message": "Голоса обычного режима: Остроумное"
-  },
-  "feature_daCasualClever_desc": {
-    "message": "Число голосов в категории «Остроумное», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
-  },
-  "feature_daCasualDescriptive_name": {
-    "message": "Голоса обычного режима: Описательное"
-  },
-  "feature_daCasualDescriptive_desc": {
-    "message": "Число голосов в категории «Описательное», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
-  },
-  "feature_daCasualOther_name": {
-    "message": "Голоса обычного режима: Другое"
-  },
-  "feature_daCasualOther_desc": {
-    "message": "Число голосов в категории «Другое», при котором в обычном режиме остаётся оригинальное название. 0 отключает категорию."
-  },
-  "deArrowCasualIgnored": {
-    "message": "Не учитывается"
-  },
-  "feature_filmotTitleRestore_name": {
-    "message": "Восстанавливать названия удалённых видео",
-    "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
-  },
-  "feature_filmotTitleRestore_desc": {
-    "message": "Возвращает названия удалённых и закрытых видео в плейлисте после того, как вы включите «Показать недоступные видео» в меню плейлиста. Идентификаторы этих видео отправляются в Filmot с вашим собственным ключом API, который задаётся во всплывающем окне на панели инструментов. Без ключа каждая строка ведёт на страницу видео в Filmot.",
-    "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
-  },
-  "filmotRestoredTooltip": {
-    "message": "Название восстановлено из Filmot. Нажмите, чтобы открыть страницу этого видео на Filmot.",
-    "description": "Tooltip on a playlist row whose title came from Filmot."
-  },
-  "filmotLookupLink": {
-    "message": "Найти это видео на Filmot",
-    "description": "Link shown on an unavailable playlist row when no title could be restored."
-  },
-  "filmotHostNeeded": {
-    "message": "Ключ сохранён, но поиск в Filmot не заработает, пока вы не разрешите Astra Deck доступ к Filmot.",
-    "description": "Shown in the toolbar popup when a Filmot key was saved and the browser prompt for its site was refused."
-  },
-  "dlProgressCopyPath": {
-    "message": "Копировать путь"
-  },
-  "dlProgressCopyPathAria": {
-    "message": "Скопировать место сохранения загрузки"
-  },
-  "dlProgressPathCopied": {
-    "message": "Расположение скопировано"
-  },
-  "dlProgressSavedTo": {
-    "message": "Сохранено в"
-  },
-  "dlOpenFolder": {
-    "message": "Открыть папку"
-  },
-  "dlOpenFolderAria": {
-    "message": "Показать загруженный файл в Проводнике"
-  },
-  "dlOpenFolderCopiedInstead": {
-    "message": "Не удалось открыть папку, поэтому путь скопирован."
-  },
-  "dlOpenFolderFailed": {
-    "message": "Не удалось открыть папку."
-  },
-  "dlOpenFolderGone": {
-    "message": "Этой папки больше нет."
-  },
-  "dlOpenFolderMoved": {
-    "message": "Файл был перемещён или переименован, поэтому открыта его папка."
-  },
-  "dlOpenFolderOpened": {
-    "message": "Открыто в Проводнике"
-  },
-  "videoHiderHideVideoNamedTpl": {
-    "message": "Скрыть видео: {title}"
-  },
-  "videoHiderMarkWatchedNamedTpl": {
-    "message": "Отметить как просмотренное: {title}"
-  },
-  "videoHiderUnmarkWatchedNamedTpl": {
-    "message": "Снять отметку «просмотрено»: {title}"
-  },
-  "hiddenControlRestoreTpl": {
-    "message": "Вернуть: {label}"
-  },
-  "commentRepliesCollapse": {
-    "message": "Свернуть ответы"
-  },
-  "commentRepliesExpand": {
-    "message": "Развернуть ответы"
-  },
-  "commentCreatorBadge": {
-    "message": "Автор"
-  },
-  "dlWatchActionLabel": {
-    "message": "Скачать"
-  },
-  "contextMenuLocalDownloadsTitle": {
-    "message": "Локальные загрузки"
-  },
-  "quickLinksMenuAria": {
-    "message": "Меню быстрых ссылок"
-  },
-  "quickLinksEmptyTitle": {
-    "message": "Быстрых ссылок пока нет"
-  },
-  "quickLinksEmptyCopy": {
-    "message": "Добавьте несколько адресов, чтобы этот лаунчер стал быстрой отправной точкой."
-  },
-  "reversePlaylistButton": {
-    "message": "Обратный порядок"
-  },
-  "reversePlaylistTitle": {
-    "message": "Сначала самые старые"
-  },
-  "rssFeedLinkTitle": {
-    "message": "RSS-лента"
-  },
-  "screenshotCapture": {
-    "message": "Сделать снимок"
-  },
-  "screenshotSaving": {
-    "message": "Сохранение снимка…"
-  },
-  "screenshotSaved": {
-    "message": "Снимок сохранён"
-  },
-  "screenshotFailedRetry": {
-    "message": "Не удалось сделать снимок. Повторить"
-  },
-  "abLoopTitle": {
-    "message": "Цикл A-B: первый щелчок задаёт A, второй задаёт B, третий сбрасывает"
-  },
-  "fineSpeedBadgeTitle": {
-    "message": "Прокрутите, чтобы изменить скорость (0.1x-16x)"
-  },
-  "loadMoreButton": {
-    "message": "Загрузить ещё"
-  },
-  "popOutPlayerTitle": {
-    "message": "Плавающий плеер (YTKit)"
-  },
-  "chapterNavPrevTitle": {
-    "message": "Предыдущая глава"
-  },
-  "chapterNavNextTitle": {
-    "message": "Следующая глава"
-  },
-  "videoLoopToggleTitle": {
-    "message": "Переключить повтор"
-  },
-  "ageRestrictedIframeTitle": {
-    "message": "Видео YouTube с возрастным ограничением"
-  },
-  "miniPlayerNowPlaying": {
-    "message": "Сейчас играет"
-  },
-  "miniPlayerPause": {
-    "message": "Приостановить видео"
-  },
-  "miniPlayerPlay": {
-    "message": "Воспроизвести видео"
-  },
-  "miniPlayerDismiss": {
-    "message": "Закрыть панель мини-плеера"
-  },
-  "playbackStatsToggleTitle": {
-    "message": "Показать или скрыть статистику"
-  },
-  "playbackStatsToggleAria": {
-    "message": "Показать или скрыть наложение статистики воспроизведения"
-  },
-  "copyVideoTitleIdle": {
-    "message": "Копировать название видео"
-  },
-  "copyVideoTitleCopying": {
-    "message": "Копирование названия видео…"
-  },
-  "copyVideoTitleCopied": {
-    "message": "Название видео скопировано"
-  },
-  "copyVideoTitleFailed": {
-    "message": "Не удалось скопировать. Повторить"
-  },
-  "watchLaterQuickSaving": {
-    "message": "Сохранение в «Смотреть позже»…"
-  },
-  "watchLaterQuickSaved": {
-    "message": "Сохранено в «Смотреть позже»"
-  },
-  "watchLaterQuickFailed": {
-    "message": "Не удалось сохранить в «Смотреть позже»"
-  },
-  "watchLaterQuickSave": {
-    "message": "Сохранить в «Смотреть позже»"
-  },
-  "playlistSearchAria": {
-    "message": "Поиск по плейлисту"
-  },
-  "channelSubCountTitleTpl": {
-    "message": "Подписчики канала: {count}"
-  },
-  "speedPresetsCurrentAriaTpl": {
-    "message": "Текущая скорость воспроизведения {speed}"
-  },
-  "speedPresetsAria": {
-    "message": "Предустановки скорости воспроизведения"
-  },
-  "speedPresetsTitle": {
-    "message": "Предустановки скорости"
-  },
-  "speedPresetsSetTitleTpl": {
-    "message": "Установить скорость {speed}x"
-  },
-  "shortsSpeedChipAriaTpl": {
-    "message": "Скорость Shorts {speed}x. Нажмите, чтобы переключить."
-  },
-  "sbProfileTitle": {
-    "message": "Категории SponsorBlock"
-  },
-  "sbProfileCategorySponsor": {
-    "message": "Спонсоры"
-  },
-  "sbProfileCategoryIntro": {
-    "message": "Вступления"
-  },
-  "sbProfileCategoryOutro": {
-    "message": "Концовки"
-  },
-  "sbProfileCategorySelfpromo": {
-    "message": "Самореклама"
-  },
-  "sbProfileCategoryInteraction": {
-    "message": "Призывы к действию"
-  },
-  "sbProfileCategoryMusicOfftopic": {
-    "message": "Без музыки"
-  },
-  "sbProfileCategoryPreview": {
-    "message": "Превью"
-  },
-  "sbProfileCategoryFiller": {
-    "message": "Филлер"
-  },
-  "sbProfileCategoryHighlight": {
-    "message": "Главное"
-  },
-  "sbProfileActionSkip": {
-    "message": "пропускать"
-  },
-  "sbProfileActionAllow": {
-    "message": "не пропускать"
-  },
-  "sbProfileSourceChannel": {
-    "message": "канал"
-  },
-  "sbProfileSourceGlobal": {
-    "message": "общая"
-  },
-  "sbProfileReset": {
-    "message": "Сбросить к общим настройкам"
-  },
-  "sbProfileChipTitle": {
-    "message": "Нажмите, чтобы настроить категории SponsorBlock для этого канала"
-  },
-  "subtitleDownloadTitle": {
-    "message": "Скачать SRT (YTKit)"
-  },
-  "visualFiltersTitle": {
-    "message": "Визуальные фильтры"
-  },
-  "visualFiltersButtonTitle": {
-    "message": "Визуальные фильтры (YTKit)"
-  },
-  "redditNoVideoId": {
-    "message": "На этой странице нет ID видео."
-  },
-  "redditSearching": {
-    "message": "Поиск на Reddit…"
-  },
-  "redditNoThreads": {
-    "message": "Обсуждений этого видео на Reddit не найдено."
-  },
-  "redditDiscussionsTitle": {
-    "message": "Обсуждения на Reddit"
-  },
-  "redditLoadThreads": {
-    "message": "Загрузить обсуждения"
-  },
-  "copyChapterMarkdownTitle": {
-    "message": "Копировать главы в Markdown (YTKit)"
-  },
-  "playlistQuickRemoveAria": {
-    "message": "Удалить из плейлиста"
-  },
-  "transcriptAiHandoffLabel": {
-    "message": "Отправить транскрипт в ИИ-инструмент"
-  },
-  "volumeWheelHint": {
-    "message": "Прокрутите, чтобы изменить громкость"
-  },
-  "localSummaryButton": {
-    "message": "Локальная сводка"
-  },
-  "transcriptBatchStatePending": {
-    "message": "в очереди"
-  },
-  "transcriptBatchStateRunning": {
-    "message": "выполняется"
-  },
-  "transcriptBatchStateSuccess": {
-    "message": "готово"
-  },
-  "transcriptBatchStateFailed": {
-    "message": "ошибка"
-  },
-  "transcriptBatchCuesTplOne": {
-    "message": "Фрагментов: {count}"
-  },
-  "transcriptBatchCuesTplOther": {
-    "message": "Фрагментов: {count}"
-  },
-  "transcriptBatchSourceCurrent": {
-    "message": "Сейчас играет"
-  },
-  "transcriptBatchSourcePlaylist": {
-    "message": "Плейлист"
-  },
-  "transcriptBatchSourceChannel": {
-    "message": "Канал"
-  },
-  "transcriptBatchSourceRelated": {
-    "message": "Похожее"
-  },
-  "transcriptBatchSourceWatch": {
-    "message": "Страница просмотра"
-  },
-  "transcriptBatchSourceVisible": {
-    "message": "На экране"
-  },
-  "transcriptIndexSearchLocal": {
-    "message": "Поиск по локальному индексу транскриптов"
-  },
-  "transcriptIndexInputAria": {
-    "message": "Поиск по индексу транскриптов"
-  },
-  "transcriptIndexCloseAria": {
-    "message": "Закрыть поиск по транскриптам"
-  },
-  "transcriptIndexClear": {
-    "message": "Очистить локальный индекс"
-  },
-  "transcriptIndexClearAria": {
-    "message": "Очистить локальный индекс транскриптов"
-  },
-  "transcriptIndexClearConfirm": {
-    "message": "Нажмите ещё раз для подтверждения"
-  },
-  "transcriptIndexClearConfirmAria": {
-    "message": "Подтвердить очистку локального индекса транскриптов"
-  },
-  "transcriptIndexClearing": {
-    "message": "Очистка…"
-  },
-  "transcriptIndexSearchButton": {
-    "message": "Поиск по транскриптам"
-  },
-  "selectorHealthHitsTplOne": {
-    "message": "Совпадений: {count}"
-  },
-  "selectorHealthHitsTplOther": {
-    "message": "Совпадений: {count}"
-  },
-  "selectorHealthMissesTplOne": {
-    "message": "Промахов: {count}"
-  },
-  "selectorHealthMissesTplOther": {
-    "message": "Промахов: {count}"
-  },
-  "selectorHealthErrorsTplOne": {
-    "message": "Ошибок: {count}"
-  },
-  "selectorHealthErrorsTplOther": {
-    "message": "Ошибок: {count}"
-  },
-  "selectorHealthCaptureNeeded": {
-    "message": "нужен снимок"
   }
 }

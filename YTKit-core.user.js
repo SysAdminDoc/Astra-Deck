@@ -3358,6 +3358,27 @@ __astraDeckRegistry["core/selector-packs/shortsShelf.js"] = function (globalThis
 				'ytd-reel-video-renderer dislike-button-view-model',
 				'reel-action-bar-view-model dislike-button-view-model'
 			])
+		}),
+		'shorts.activeVideo': Object.freeze({
+			stable: Object.freeze([
+				'ytd-reel-video-renderer[is-active] video',
+				'#shorts-player video'
+			]),
+			fallback: Object.freeze([])
+		}),
+		'shorts.shopStickers': Object.freeze({
+			stable: Object.freeze([
+				'.ytReelMetapanelViewModelMetapanelItem:has(> :is(yt-overlay-product-sticker, yt-shorts-disclosures-view-model))',
+				'ytd-shorts yt-overlay-product-sticker',
+				'ytd-reel-video-renderer yt-overlay-product-sticker',
+				'ytd-shorts yt-shopping-description-shelf-view-model',
+				'ytd-reel-video-renderer yt-shopping-description-shelf-view-model'
+			]),
+			fallback: Object.freeze([
+				'ytd-reel-video-renderer ytd-merch-shelf-renderer',
+				'ytd-reel-video-renderer ytd-product-details-renderer',
+				'ytd-reel-video-renderer yt-product-card-view-model'
+			])
 		})
 	});
 	registry.set('shortsShelf', Object.freeze({
@@ -14242,6 +14263,8 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "persistentQueueAutoAdvance", category: "content-filter", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "shortsSpeedControl", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "shortsAutoAdvance", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
+	Object.freeze({ key: "stopShortsLooping", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.113.0" }),
+	Object.freeze({ key: "hideShortsShopStickers", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.113.0" }),
 	Object.freeze({ key: "fullscreenScroll", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "autoSubtitlesWhenMuted", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "subtitlesOnRewind", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
