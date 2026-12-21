@@ -128,7 +128,7 @@
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
     "web-ext": "10.10.0",
-    "ws": "8.23.1"
+    "ws": "8.23.4"
   },
   "overrides": {
     "@devicefarmer/adbkit": "file:./scripts/npm-stubs/devicefarmer-adbkit",
@@ -140,8 +140,11 @@
     "js-yaml": "^4.3.2",
     "minimatch": "^11.0.7",
     "multimatch": "file:./scripts/npm-stubs/multimatch",
+    "parse5": "^8.1.1",
+    "parse5-htmlparser2-tree-adapter": "^8.0.2",
+    "parse5-parser-stream": "^8.1.1",
     "shell-quote": "^1.12.0",
     "source-map-js": "^1.2.2",
-    "undici": "^7.30.1"
+    "undici": "^7.30.4"
   }
 }

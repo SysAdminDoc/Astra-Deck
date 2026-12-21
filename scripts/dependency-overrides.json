@@ -69,11 +69,11 @@
     },
     {
       "package": "undici",
-      "range": "^7.30.1",
-      "reason": "Transitive development dependency through web-ext -> addons-linter -> cheerio. 7.30.1 stops an unhandled error on a response with too many content encodings from crashing the process.",
-      "answersAdvisory": "GHSA-xjj6-f33q-929c",
-      "advisoryUrl": "https://github.com/advisories/GHSA-xjj6-f33q-929c",
-      "lastCheckedOn": "2026-10-26"
+      "range": "^7.30.4",
+      "reason": "Transitive development dependency through web-ext -> addons-linter -> cheerio. 7.30.1 fixed unhandled content-encoding errors (GHSA-xjj6-f33q-929c), and 7.30.4 fixes CVE-2026-137980 cache-store chunk heap exhaustion across 7.0.0 through 7.30.3.",
+      "answersAdvisory": "CVE-2026-137980",
+      "advisoryUrl": "https://www.cve.org/CVERecord?id=CVE-2026-137980",
+      "lastCheckedOn": "2026-12-21"
     },
     {
       "package": "deepmerge",
@@ -101,6 +101,33 @@
       "advisoryUrl": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
       "lastCheckedOn": "2026-10-31",
       "recheckBecause": "Drop the stand-in with the minimatch pin, once web-ext moves past multimatch 6 and passes Windows patterns correctly itself."
+    },
+    {
+      "package": "parse5",
+      "range": "^8.1.1",
+      "reason": "Transitive development dependency through web-ext -> addons-linter -> cheerio. 8.1.1 fixes denial of service through incorrect low-surrogate pairing (GHSA-wp8c-jm64-5g84, affecting 7.0.0 through 8.1.0). check:firefox gives the same 0 errors and 5 warnings per profile with the pin as without it.",
+      "answersAdvisory": "GHSA-wp8c-jm64-5g84",
+      "advisoryUrl": "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+      "lastCheckedOn": "2026-12-21",
+      "recheckBecause": "Drop the pin once cheerio depends on parse5 8.1.1 or newer."
+    },
+    {
+      "package": "parse5-htmlparser2-tree-adapter",
+      "range": "^8.0.2",
+      "reason": "Companion adapter paired with the parse5 ^8.1.1 override under web-ext -> addons-linter -> cheerio so cheerio does not load the 7.x adapter against parse5 8.",
+      "answersAdvisory": "GHSA-wp8c-jm64-5g84",
+      "advisoryUrl": "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+      "lastCheckedOn": "2026-12-21",
+      "recheckBecause": "Drop together with the parse5 override once cheerio upgrades."
+    },
+    {
+      "package": "parse5-parser-stream",
+      "range": "^8.1.1",
+      "reason": "Companion stream parser paired with the parse5 ^8.1.1 override under web-ext -> addons-linter -> cheerio so cheerio does not load the 7.x parser stream against parse5 8.",
+      "answersAdvisory": "GHSA-wp8c-jm64-5g84",
+      "advisoryUrl": "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+      "lastCheckedOn": "2026-12-21",
+      "recheckBecause": "Drop together with the parse5 override once cheerio upgrades."
     }
   ]
 }

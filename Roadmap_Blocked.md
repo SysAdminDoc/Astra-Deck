@@ -413,3 +413,11 @@ Retested 2026-10-31: the manager smoke passes on Tampermonkey 5.5.0 and Violentm
   section of their PR template, and say the project is yours. Points worth making: no
   telemetry, settings stay in the browser, and release feeds are signed.
   Acceptance: the owner's pull request is open.
+
+## P2: Waiting on owner release decision (2026-12-21)
+
+- [ ] P2: Publish a current `v4.113.0+` GitHub Release to close the gap since `v4.110.1` (`2026-11-23`)
+  Why: Self-hosted CRX/ZIP and userscript installs currently receive `v4.110.1` as Latest and miss three releases of light-theme parity, multi-tab 3-way merge, backup parity, and startup optimizations.
+  Blocker: Publishing a GitHub Release, tagging, or bumping versions requires Matt's explicit go-ahead (and `ytkit.pem` if CRX artifacts are desired; `--no-crx` otherwise).
+  Recommendation: Once the current drain finishes under `## [Unreleased]`, run `npm run release:prepare:no-crx` (or `release:prepare` with `ytkit.pem`), bump, tag, sync userscript commit pins, and publish the GitHub Release so self-hosted users get the accumulated fixes.
+  Acceptance: `npm run release:prepare` passes cleanly, the tagged GitHub Release is marked Latest with verified SHA-256 digests and signatures, and `YTKit.user.js` `@require` pins resolve over jsDelivr.
