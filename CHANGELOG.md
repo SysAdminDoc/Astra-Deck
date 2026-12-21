@@ -13,6 +13,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ### Added
 - SponsorBlock and DeArrow now allowlist `https://api.sponsor.ajay.app` as a selectable primary or fallback API host alongside `sponsor.ajay.app` and `sponsorblock.kavin.rocks`.
+- On-device Chrome Built-in AI panels (Local Summarizer and Transcript Q&A) now surface model download progress via `downloadprogress` inside their accessible live status regions.
 
 ## [4.113.0] (2026-12-18)
 

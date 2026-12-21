@@ -38207,8 +38207,15 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     }
                     const factory = localAi?.getFactory?.('summarizer', window)
                         || window.Summarizer || window.ai?.summarizer;
+                    const onDownloadProgress = (progress) => {
+                        if (controller.signal.aborted) return;
+                        const label = typeof localAi?.formatDownloadProgress === 'function'
+                            ? localAi.formatDownloadProgress(progress)
+                            : 'Downloading on-device AI model…';
+                        this._renderModal('Local Summarizer', label);
+                    };
                     summarizer = localAi?.create
-                        ? await localAi.create('summarizer', { type: 'tldr', length: 'medium', format: 'plain-text' }, window)
+                        ? await localAi.create('summarizer', { type: 'tldr', length: 'medium', format: 'plain-text', onDownloadProgress }, window)
                         : await factory?.create?.({ type: 'tldr', length: 'medium', format: 'plain-text' });
                     assertCurrentTranscriptRequest(videoId, controller.signal);
                     if (!summarizer) throw new Error('Summarizer factory returned no instance');
@@ -38476,12 +38483,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     throw error;
                 }
                 try {
+                    const activeSignal = this._fetchController?.signal || null;
+                    const activeStatus = this._status;
                     const options = {
-                        systemPrompt: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.'
+                        systemPrompt: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.',
+                        onDownloadProgress: (progress) => {
+                            if (activeSignal?.aborted || !activeStatus || this._status !== activeStatus) return;
+                            const label = typeof localAi?.formatDownloadProgress === 'function'
+                                ? localAi.formatDownloadProgress(progress)
+                                : 'Downloading on-device AI model…';
+                            this._setStatus(label, 'busy');
+                        }
                     };
                     this._session = localAi?.create
                         ? await localAi.create('prompt', options, window)
-                        : await (window.LanguageModel || window.ai?.languageModel)?.create?.(options);
+                        : await (window.LanguageModel || window.ai?.languageModel)?.create?.({
+                            systemPrompt: options.systemPrompt
+                        });
                     if (!this._session?.prompt) throw new Error('Prompt API returned no usable session.');
                     this._sessionIdentity = sessionIdentity;
                     return this._session;

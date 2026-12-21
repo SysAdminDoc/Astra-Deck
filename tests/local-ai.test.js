@@ -119,3 +119,54 @@ test('a factory that throws still reads as unavailable and leaves no timer behin
     assert.equal(await localAi.availability('summarizer'), 'unavailable');
     assert.equal(timers.cleared, 1);
 });
+
+test('create() wires monitor downloadprogress events, composes existing monitor, and handles zero or missing total', async () => {
+    let seenOptions = null;
+    let customMonitorCalls = 0;
+    const listeners = [];
+    const localAi = loadIsolated({
+        Summarizer: {
+            create: async (opts) => {
+                seenOptions = opts;
+                opts.monitor({
+                    addEventListener(type, fn) {
+                        if (type === 'downloadprogress') listeners.push(fn);
+                    }
+                });
+                for (const fn of listeners) {
+                    fn({ loaded: 250, total: 1000 });
+                    fn({ loaded: 1200, total: 1000 });
+                    fn({ loaded: 50, total: 0 });
+                    fn({ loaded: 50 });
+                    fn({ loaded: Number.NaN, total: Number.NaN });
+                }
+                return { summarize: async () => 'ok' };
+            }
+        }
+    });
+
+    const events = [];
+    const instance = await localAi.create('summarizer', {
+        type: 'tldr',
+        monitor() { customMonitorCalls += 1; },
+        onDownloadProgress(progress) {
+            events.push(progress);
+            if (events.length === 1) throw new Error('UI callback error must not break create');
+        }
+    });
+
+    assert.equal(typeof instance.summarize, 'function');
+    assert.equal(customMonitorCalls, 1);
+    assert.equal(Object.hasOwn(seenOptions, 'onDownloadProgress'), false,
+        'adapter-only callback must not leak into browser factory options');
+    assert.equal(seenOptions.type, 'tldr');
+    assert.deepEqual(events.map((item) => ({ ...item })), [
+        { loaded: 250, total: 1000, percent: 25, indeterminate: false },
+        { loaded: 1200, total: 1000, percent: 100, indeterminate: false },
+        { loaded: 50, total: 0, percent: null, indeterminate: true },
+        { loaded: 50, total: 0, percent: null, indeterminate: true },
+        { loaded: 0, total: 0, percent: null, indeterminate: true }
+    ]);
+    assert.equal(localAi.formatDownloadProgress(events[0]), 'Downloading on-device AI model (25%)…');
+    assert.equal(localAi.formatDownloadProgress(events[2]), 'Downloading on-device AI model…');
+});

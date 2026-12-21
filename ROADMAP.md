@@ -19,13 +19,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Fallback client versions are updated to current verified versions, repeated mobile 403/empty responses short-circuit rapidly to `_openRenderedTranscript` (`PAmodern_transcript_view`), structured diagnostic codes distinguish PO-token/caption-blocked failures from missing captions, and unit tests verify the fast-fallback path.
   Complexity: M
 
-- [ ] P2: Surface Chrome Built-in AI model download progress via `create({ monitor })` in `local-ai.js`
-  Why: First-time use of Chrome's on-device `Summarizer`, `Translator`, or `LanguageModel` APIs triggers a multi-GB Gemini Nano download with no progress indicator in Astra's current wrapper.
-  Evidence: `extension/core/local-ai.js:67-73`, Chrome Built-in AI Summarizer API documentation (`downloadprogress` event).
-  Touches: `extension/core/local-ai.js`, `extension/ytkit.js`, `tests/local-ai.test.js`.
-  Acceptance: `localAi.create()` supports an `onDownloadProgress` callback wired through `options.monitor` (`downloadprogress` listener), summary and transcript-Q&A panels render percentage progress in an accessible live region while downloading, and unit tests verify progress callbacks and fallback when `total` is 0 or absent.
-  Complexity: S
-
 - [ ] P2: Replace the remaining 15 English-only `aria-label` selectors in `localized-selector-baseline.json`
   Why: Video Hider filters, Subscription Groups filters, and Watch controls break on non-English YouTube interfaces whenever they depend on English `aria-label` substrings, and two `"members only"` entries are already obsolete after `v4.113.0` badge-style matching.
   Evidence: `scripts/localized-selector-baseline.json:4-18`.

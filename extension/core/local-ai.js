@@ -64,12 +64,54 @@
         }
     }
 
+    function normalizeDownloadProgress(event) {
+        const rawLoaded = Number(event?.loaded);
+        const rawTotal = Number(event?.total);
+        const loaded = Number.isFinite(rawLoaded) && rawLoaded >= 0 ? rawLoaded : 0;
+        const total = Number.isFinite(rawTotal) && rawTotal > 0 ? rawTotal : 0;
+        if (total > 0) {
+            const percent = Math.max(0, Math.min(100, Math.round((loaded / total) * 100)));
+            return Object.freeze({ loaded, total, percent, indeterminate: false });
+        }
+        return Object.freeze({ loaded, total: 0, percent: null, indeterminate: true });
+    }
+
+    function formatDownloadProgress(progress, label = 'Downloading on-device AI model') {
+        const prefix = String(label || 'Downloading on-device AI model').trim();
+        if (progress && typeof progress.percent === 'number' && Number.isFinite(progress.percent)) {
+            return `${prefix} (${progress.percent}%)…`;
+        }
+        return `${prefix}…`;
+    }
+
     async function create(kind, options = {}, scope = root) {
         const factory = getFactory(kind, scope);
         if (!factory || typeof factory.create !== 'function') {
             throw new Error(`${kind} API is unavailable.`);
         }
-        return factory.create(options);
+        if (!options || typeof options !== 'object') {
+            return factory.create(options);
+        }
+        const { onDownloadProgress, monitor: existingMonitor, ...rest } = options;
+        if (typeof onDownloadProgress !== 'function') {
+            return factory.create(options);
+        }
+        const createOptions = {
+            ...rest,
+            monitor(target) {
+                if (typeof existingMonitor === 'function') {
+                    existingMonitor(target);
+                }
+                target?.addEventListener?.('downloadprogress', (event) => {
+                    try {
+                        onDownloadProgress(normalizeDownloadProgress(event));
+                    } catch (_) {
+                        // reason: progress UI updates must not abort model creation
+                    }
+                });
+            }
+        };
+        return factory.create(createOptions);
     }
 
     function lane(localAvailable, fallbackLane) {
@@ -128,10 +170,12 @@
         API_DEFINITIONS,
         availability,
         create,
+        formatDownloadProgress,
         getFactory,
         getLaneStatus,
         has,
         normalizeAvailability,
+        normalizeDownloadProgress,
         resolveLaneStatus
     });
     core.localAi = surface;
