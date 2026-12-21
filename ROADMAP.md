@@ -26,13 +26,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Legacy UI literals are migrated to `t()` keys in batches with translations in all 11 locale files, ratcheting `scripts/i18n-ui-copy-baseline.json` count down toward `0` while keeping `npm run i18n:coverage:gate && npm run i18n:copy:gate` green.
   Complexity: L
 
-- [ ] P3: Reclaim jsDelivr tracked-tree headroom by pruning or archiving legacy `archive/` scripts (7.40 MB)
-  Why: Keeps tracked repository size safely under the 45 MB budget required for jsDelivr's 50 MB package ceiling on userscript `@require` installs.
-  Evidence: `tests/userscript-cdn-package-size.test.js:3-19`, `archive/` directory holding superseded `v0.1` to `v2.1` scripts already preserved in Git history.
-  Touches: `archive/`, `tests/userscript-cdn-package-size.test.js`.
-  Acceptance: Legacy `v0.1` to `v2.1` scripts in `archive/` are removed from the tracked working tree (referencing their final Git commit in docs if needed), freeing ~7.4 MB of tracked-tree headroom with `npm test` passing.
-  Complexity: S
-
 - [ ] P3: Upgrade ESLint to `^10.17.0` and enable `no-undef` and `no-unused-vars` on peeled `core/` and `features/` modules
   Why: Catches undeclared-identifier typos, dead variables, and `__proto__` destructuring hazards (`no-proto` in ESLint `10.17.0`) in modern modular code without tripping over legacy monolith globals.
   Evidence: `eslint.config.js:95-97`, `package.json:126`, ESLint `v10.15.0` through `v10.17.0` release notes.

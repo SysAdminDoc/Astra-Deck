@@ -65,3 +65,10 @@ test('every image README and the social preview show is still tracked', () => {
         }
     }
 });
+
+test('superseded v0.1-v2.1 archive userscripts stay out of the tracked tree', () => {
+    const files = trackedFiles();
+    if (!files) return;
+    const legacy = files.filter((file) => file.startsWith('archive/') && file.endsWith('.user.js'));
+    assert.deepEqual(legacy, [], 'legacy userscript snapshots belong in Git history (through 46c0929e), not the tracked tree');
+});
