@@ -1095,6 +1095,7 @@ const ASTRA_DECK_BUILD = {
 		"failureCauseAuth": "The credentials were rejected. Check the key in Settings, then retry.",
 		"failureCauseBadData": "The data could not be read. Check the file, then try again.",
 		"failureCauseCancelled": "The request was cancelled.",
+		"failureCauseCaptionBlocked": "YouTube blocked automated caption requests for this video. Open the YouTube transcript panel or reload the page, then try again.",
 		"failureCauseCredentialMissing": "No key is set for this service. Add one in the Astra Deck toolbar popup or the userscript manager menu, then try again.",
 		"failureCauseNetwork": "The service could not be reached. Check your connection, then try again.",
 		"failureCauseNotFound": "That item was not found. It may have moved or been removed.",

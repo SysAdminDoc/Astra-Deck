@@ -245,3 +245,16 @@ test('the external API error classes map onto a localized cause', () => {
     assert.equal(core.classifyFailureCause({ code: 'permission-denied' }), 'permission');
     assert.equal(core.classifyFailureCause({ code: 'unknown-error' }), 'unknown');
 });
+
+test('PO-token and caption-blocked diagnostic codes map to captionBlocked instead of auth', () => {
+    for (const code of ['po-token-blocked', 'po-token-required', 'caption-blocked', 'mobile-po-token-blocked', 'sabr-limited']) {
+        const err = new Error('HTTP 403');
+        err.status = 403;
+        err.code = code;
+        assert.equal(core.classifyFailureCause(err), 'captionBlocked', `${code} must map to captionBlocked`);
+    }
+    const copy = core.describeFailure({ code: 'po-token-blocked', status: 403 }, translate);
+    assert.equal(copy, enMessages.failureCauseCaptionBlocked.message);
+    assert.match(copy, /transcript panel/i);
+    assert.doesNotMatch(copy, /key in Settings/i);
+});

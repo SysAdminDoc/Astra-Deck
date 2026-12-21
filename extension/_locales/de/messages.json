@@ -1721,6 +1721,9 @@
   "failureCauseCancelled": {
     "message": "Die Anfrage wurde abgebrochen."
   },
+  "failureCauseCaptionBlocked": {
+    "message": "YouTube hat automatisierte Untertitelanfragen für dieses Video blockiert. Öffne das YouTube-Transkriptpanel oder lade die Seite neu und versuche es erneut."
+  },
   "failureCauseCredentialMissing": {
     "message": "Für diesen Dienst ist kein Schlüssel festgelegt. Füge im Popup von Astra Deck in der Symbolleiste oder im Menü des Userscript-Managers einen hinzu und versuche es erneut."
   },

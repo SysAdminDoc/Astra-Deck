@@ -1731,6 +1731,9 @@
   "failureCauseCancelled": {
     "message": "The request was cancelled."
   },
+  "failureCauseCaptionBlocked": {
+    "message": "YouTube blocked automated caption requests for this video. Open the YouTube transcript panel or reload the page, then try again."
+  },
   "failureCauseCredentialMissing": {
     "message": "No key is set for this service. Add one in the Astra Deck toolbar popup or the userscript manager menu, then try again."
   },

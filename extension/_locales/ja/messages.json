@@ -1721,6 +1721,9 @@
   "failureCauseCancelled": {
     "message": "リクエストはキャンセルされました。"
   },
+  "failureCauseCaptionBlocked": {
+    "message": "YouTube がこの動画の自動字幕リクエストをブロックしました。YouTube の文字起こしパネルを開くかページを再読み込みしてから、もう一度お試しください。"
+  },
   "failureCauseCredentialMissing": {
     "message": "このサービスのキーが設定されていません。ツールバーの Astra Deck ポップアップまたはユーザースクリプト マネージャーのメニューで追加してから、もう一度お試しください。"
   },

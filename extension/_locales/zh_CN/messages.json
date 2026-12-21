@@ -1721,6 +1721,9 @@
   "failureCauseCancelled": {
     "message": "请求已取消。"
   },
+  "failureCauseCaptionBlocked": {
+    "message": "YouTube 已拦截此视频的自动字幕请求。请打开 YouTube 字幕转写面板或刷新页面后重试。"
+  },
   "failureCauseCredentialMissing": {
     "message": "尚未为此服务设置密钥。请在工具栏的 Astra Deck 弹出窗口或用户脚本管理器菜单中添加，然后重试。"
   },

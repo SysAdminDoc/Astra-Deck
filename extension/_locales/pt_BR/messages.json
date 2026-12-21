@@ -1721,6 +1721,9 @@
   "failureCauseCancelled": {
     "message": "A solicitação foi cancelada."
   },
+  "failureCauseCaptionBlocked": {
+    "message": "O YouTube bloqueou solicitações automáticas de legendas para este vídeo. Abra o painel de transcrição do YouTube ou recarregue a página e tente novamente."
+  },
   "failureCauseCredentialMissing": {
     "message": "Nenhuma chave foi definida para este serviço. Adicione uma no pop-up do Astra Deck na barra de ferramentas ou no menu do gerenciador de userscripts e tente novamente."
   },

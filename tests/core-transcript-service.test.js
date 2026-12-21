@@ -650,7 +650,7 @@ test('the mobile call is anonymous, keyless and leaves retrying to the next clie
     assert.equal(posts[0].retry, false);
     assert.equal(posts[0].videoId, VIDEO);
     assert.equal(posts[0].url, 'https://www.youtube.com/youtubei/v1/player?prettyPrint=false');
-    assert.equal(posts[0].client.clientVersion, '20.10.38');
+    assert.equal(posts[0].client.clientVersion, '21.26.364');
     const mobileGets = gets.filter((get) => get.url.includes('sig=mobile'));
     assert.ok(mobileGets.length > 0);
     assert.ok(mobileGets.every((get) => get.credentials === 'omit'), 'the caption fetch stays anonymous too');
@@ -665,7 +665,7 @@ test('a refused client hands over to the next one, in order', async () => {
     assert.equal(result.status, 'ready');
     assert.deepEqual(posts.map((post) => post.name), ['ANDROID', 'IOS']);
     assert.equal(posts[1].client.deviceMake, 'Apple', 'IOS answers only with its device fields');
-    assert.equal(posts[1].client.clientVersion, '20.10.4');
+    assert.equal(posts[1].client.clientVersion, '21.26.4');
 });
 
 test('the last client is reached when the first two have nothing', async () => {
@@ -675,7 +675,7 @@ test('the last client is reached when the first two have nothing', async () => {
     const result = await svc.fetchTranscript(VIDEO);
     assert.equal(result.status, 'ready');
     assert.deepEqual(posts.map((post) => post.name), ['ANDROID', 'IOS', 'ANDROID_VR']);
-    assert.equal(posts[2].client.clientVersion, '1.60.19');
+    assert.equal(posts[2].client.clientVersion, '1.65.10');
     assert.equal(posts[2].client.deviceMake, 'Oculus');
 });
 
@@ -1034,4 +1034,280 @@ test('the page language names the tracks, and a strange one is not sent', async 
 test('the viewer labels the mobile route the same as other fresh player data', () => {
     const ytkit = fs.readFileSync(ytkitPath, 'utf8');
     assert.match(ytkit, /case 'innertube-player':\s+case 'innertube-mobile': return t\('transcriptSourceInnertube'/);
+});
+
+test('fallback client versions reflect current verified Innertube clients', () => {
+    loadFactoryIntoFreshGlobal();
+    assert.equal(globalThis.YTKitCore.INNERTUBE_CLIENT_VERSION_FALLBACK, '2.20260708.00.00');
+    const byName = Object.fromEntries(
+        globalThis.YTKitCore.MOBILE_CAPTION_CLIENTS.map((client) => [client.clientName, client])
+    );
+    assert.equal(byName.ANDROID.clientVersion, '21.26.364');
+    assert.equal(byName.IOS.clientVersion, '21.26.4');
+    assert.equal(byName.ANDROID_VR.clientVersion, '1.65.10');
+});
+
+test('repeated mobile HTTP 403 responses short-circuit to _openRenderedTranscript and enter cooldown', async () => {
+    let now = 1_000_000;
+    const { svc, posts } = mobileRouteHarness({
+        nowFn: () => now,
+        extensionFetchJson: async (details) => {
+            const name = JSON.parse(details.data).context.client.clientName;
+            posts.push({ name });
+            const err = new Error(`HTTP 403 ${name}`);
+            err.status = 403;
+            throw err;
+        }
+    });
+    let panelOpens = 0;
+    svc._openRenderedTranscript = async () => {
+        panelOpens += 1;
+        return [{ startMs: 0, endMs: 1000, text: 'From PAmodern_transcript_view' }];
+    };
+
+    const first = await svc.fetchTranscript(VIDEO);
+    assert.equal(first.status, 'ready');
+    assert.equal(first.provenance.source, 'dom-panel');
+    assert.equal(first.provenance.staleReason, 'po-token-blocked');
+    assert.equal(first.provenance.fallbackReason, 'dom-after-po-token-blocked');
+    assert.deepEqual(posts.map((p) => p.name), ['ANDROID', 'IOS'],
+        'two consecutive HTTP 403 refusals must stop before probing ANDROID_VR');
+    assert.equal(panelOpens, 1);
+
+    // Second fetch during cooldown skips all mobile Innertube calls immediately.
+    posts.length = 0;
+    const second = await svc.fetchTranscript(VIDEO);
+    assert.equal(second.status, 'ready');
+    assert.equal(second.provenance.source, 'dom-panel');
+    assert.equal(second.provenance.staleReason, 'po-token-blocked');
+    assert.deepEqual(posts, [], 'active mobile PO-token cooldown must skip mobile client calls');
+    assert.equal(panelOpens, 2);
+
+    // Once cooldown expires, mobile clients are probed again.
+    now += globalThis.YTKitCore.MOBILE_BLOCK_COOLDOWN_MS + 1;
+    const third = await svc.fetchTranscript(VIDEO);
+    assert.equal(third.status, 'ready');
+    assert.deepEqual(posts.map((p) => p.name), ['ANDROID', 'IOS']);
+});
+
+test('repeated empty mobile caption bodies open cooldown and distinguish po-token-blocked from captionless', async () => {
+    let now = 2_000_000;
+    const { svc, posts } = mobileRouteHarness({
+        clients: { ANDROID: androidTracks() },
+        text: () => '',
+        nowFn: () => now
+    });
+
+    const first = await svc.fetchTranscript(VIDEO, { allowDomFallback: false });
+    assert.equal(first.status, 'unavailable');
+    assert.equal(first.provenance.staleReason, 'po-token-blocked');
+    assert.equal(first.provenance.fallbackReason, 'po-token-blocked');
+    assert.deepEqual(posts.map((p) => p.name), ['ANDROID']);
+
+    const second = await svc.fetchTranscript(VIDEO, { allowDomFallback: false });
+    assert.equal(second.status, 'unavailable');
+    assert.equal(second.provenance.fallbackReason, 'po-token-blocked');
+    assert.deepEqual(posts.map((p) => p.name), ['ANDROID', 'ANDROID']);
+
+    // Third fetch is inside cooldown: skips mobile POST and jumps straight to _openRenderedTranscript.
+    posts.length = 0;
+    let opened = false;
+    svc._openRenderedTranscript = async () => {
+        opened = true;
+        return [{ startMs: 0, endMs: 1000, text: 'Rendered fallback words' }];
+    };
+    const third = await svc.fetchTranscript(VIDEO);
+    assert.equal(opened, true);
+    assert.equal(third.status, 'ready');
+    assert.equal(third.provenance.source, 'dom-panel');
+    assert.equal(third.provenance.fallbackReason, 'dom-after-po-token-blocked');
+    assert.deepEqual(posts, []);
+});
+
+test('downloadTranscript surfaces a caption-blocked diagnostic code instead of claiming no captions', async () => {
+    const toasts = [];
+    const { svc } = mobileRouteHarness({
+        clients: { ANDROID: androidTracks() },
+        text: () => '',
+        showToast: (msg, color) => toasts.push({ msg, color })
+    });
+    const result = await svc.downloadTranscript();
+    assert.equal(result.success, false);
+    assert.equal(result.diagnosticCode, 'po-token-blocked');
+    assert.equal(result.provenance.fallbackReason, 'po-token-blocked');
+    assert.ok(toasts.some((entry) => /blocked automated caption requests/i.test(entry.msg)));
+});
+
+test('a forceFresh pass whose mobile clients failed with HTTP 403 does not re-probe mobile in failover', async () => {
+    const { svc, posts } = mobileRouteHarness({
+        extensionFetchJson: async (details) => {
+            const name = JSON.parse(details.data).context.client.clientName;
+            posts.push({ name });
+            if (name === 'WEB') {
+                return { response: { status: 200 }, data: playerResponse([{ baseUrl: WEB_TRACK, languageCode: 'en', vssId: '.en' }]) };
+            }
+            const err = new Error(`HTTP 403 ${name}`);
+            err.status = 403;
+            throw err;
+        }
+    });
+    const realFetch = svc._fetchTranscriptContent.bind(svc);
+    let firstFetch = true;
+    svc._fetchTranscriptContent = async (url, options) => {
+        if (firstFetch) {
+            firstFetch = false;
+            const err = new Error('HTTP 403');
+            err.response = { status: 403 };
+            throw err;
+        }
+        return realFetch(url, options);
+    };
+    let panelOpened = false;
+    svc._openRenderedTranscript = async () => {
+        panelOpened = true;
+        return [{ startMs: 0, endMs: 1000, text: 'Fast panel fallback' }];
+    };
+    const result = await svc.fetchTranscript(VIDEO);
+    assert.equal(result.status, 'ready');
+    assert.equal(panelOpened, true);
+    assert.deepEqual(posts.map((p) => p.name), ['ANDROID', 'IOS', 'WEB'],
+        'mobile failover must not re-run after forceFresh already hit mobile 403 blocks');
+});
+
+test('mixed HTTP 403 and PO-token playability block short-circuits before ANDROID_VR', async () => {
+    const { svc, posts } = mobileRouteHarness({
+        extensionFetchJson: async (details) => {
+            const name = JSON.parse(details.data).context.client.clientName;
+            posts.push({ name });
+            if (name === 'ANDROID') {
+                const err = new Error('HTTP 403 ANDROID');
+                err.status = 403;
+                throw err;
+            }
+            if (name === 'IOS') {
+                return {
+                    response: { status: 200 },
+                    data: {
+                        videoDetails: { videoId: VIDEO },
+                        playabilityStatus: { status: 'LOGIN_REQUIRED', reason: "Sign in to confirm you're not a bot" }
+                    }
+                };
+            }
+            return { response: { status: 200 }, data: androidTracks() };
+        }
+    });
+    let panelOpened = false;
+    svc._openRenderedTranscript = async () => {
+        panelOpened = true;
+        return [{ startMs: 0, endMs: 1000, text: 'Panel after mixed block' }];
+    };
+    const result = await svc.fetchTranscript(VIDEO);
+    assert.equal(result.status, 'ready');
+    assert.equal(panelOpened, true);
+    assert.deepEqual(posts.map((p) => p.name), ['ANDROID', 'IOS']);
+});
+
+test('active cooldown never mislabels unrelated 404, 500, network, or strictTrack errors as po-token-blocked', async () => {
+    const { svc } = mobileRouteHarness({
+        clients: { ANDROID: androidTracks() },
+        text: () => ''
+    });
+    // Open cooldown with two empty mobile runs.
+    await svc.fetchTranscript(VIDEO, { allowDomFallback: false });
+    await svc.fetchTranscript(VIDEO, { allowDomFallback: false });
+
+    // An HTTP 500 caption error during cooldown must not get tagged po-token-blocked.
+    svc._fetchTranscriptContent = async () => {
+        const err = new Error('HTTP 500');
+        err.status = 500;
+        throw err;
+    };
+    await assert.rejects(
+        () => svc.fetchTranscript(VIDEO, { allowDomFallback: false }),
+        (err) => err.status === 500 && !err.code
+    );
+    assert.equal(svc.getDiagnostics().provenance.staleReason, 'fetch-failed');
+});
+
+test('refresh-pass HTTP 403 after an expired URL tags caption-blocked while refresh-pass HTTP 500 does not', async () => {
+    const createTranscriptService = loadFactoryIntoFreshGlobal();
+    const now = 2_000_000_000_000;
+    const svc = createTranscriptService({ getVideoId: () => VIDEO, nowFn: () => now });
+    svc._getCaptionTracks = async (_id, opts) => {
+        if (opts.mobileOnly) throw new Error('no mobile');
+        return {
+            videoId: VIDEO,
+            source: opts.forceFresh ? 'innertube-player' : 'player-global',
+            tracks: [{
+                baseUrl: opts.forceFresh
+                    ? `${WEB_TRACK}&expire=2000003600`
+                    : `${WEB_TRACK}&expire=1999999999`,
+                languageCode: 'en', kind: 'manual'
+            }]
+        };
+    };
+    svc._fetchTranscriptContent = async () => {
+        const err = new Error('HTTP 403');
+        err.status = 403;
+        throw err;
+    };
+    await assert.rejects(
+        () => svc.fetchTranscript(VIDEO, { allowDomFallback: false }),
+        (err) => err.status === 403 && err.code === 'po-token-blocked'
+    );
+
+    // Conversely, an initial 403 followed by a refreshed 500 keeps the 500 un-tagged.
+    const svc2 = createTranscriptService({ getVideoId: () => VIDEO, nowFn: () => now });
+    let attempt = 0;
+    svc2._getCaptionTracks = async (_id, opts) => {
+        if (opts.mobileOnly) throw new Error('no mobile');
+        return {
+            videoId: VIDEO,
+            source: opts.forceFresh ? 'innertube-player' : 'player-global',
+            tracks: [{ baseUrl: `${WEB_TRACK}&expire=2000003600`, languageCode: 'en', kind: 'manual' }]
+        };
+    };
+    svc2._fetchTranscriptContent = async () => {
+        attempt += 1;
+        const err = new Error(attempt === 1 ? 'HTTP 403' : 'HTTP 500');
+        err.status = attempt === 1 ? 403 : 500;
+        throw err;
+    };
+    await assert.rejects(
+        () => svc2.fetchTranscript(VIDEO, { allowDomFallback: false }),
+        (err) => err.status === 500 && !err.code
+    );
+});
+
+test('downloadTranscript catch path surfaces diagnosticCode and captionBlocked toast on throwing 403', async () => {
+    const toasts = [];
+    const createTranscriptService = loadFactoryIntoFreshGlobal();
+    const svc = createTranscriptService({
+        getVideoId: () => VIDEO,
+        showToast: (msg, color) => toasts.push({ msg, color })
+    });
+    svc._getCaptionTracks = async (_id, opts) => {
+        if (opts.mobileOnly) throw new Error('no mobile');
+        return {
+            videoId: VIDEO,
+            source: 'player-global',
+            tracks: [{ baseUrl: WEB_TRACK, languageCode: 'en', kind: 'manual' }]
+        };
+    };
+    svc._fetchTranscriptContent = async () => {
+        const err = new Error('HTTP 403');
+        err.status = 403;
+        throw err;
+    };
+    const origError = console.error;
+    console.error = () => {};
+    let result;
+    try {
+        result = await svc.downloadTranscript();
+    } finally {
+        console.error = origError;
+    }
+    assert.equal(result.success, false);
+    assert.equal(result.diagnosticCode, 'po-token-blocked');
+    assert.ok(toasts.some((entry) => /blocked automated caption requests/i.test(entry.msg)));
 });

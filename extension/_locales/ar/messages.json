@@ -1721,6 +1721,9 @@
   "failureCauseCancelled": {
     "message": "تم إلغاء الطلب."
   },
+  "failureCauseCaptionBlocked": {
+    "message": "حظر YouTube طلبات الترجمة التلقائية لهذا الفيديو. افتح لوحة النص على YouTube أو أعد تحميل الصفحة، ثم حاول مرة أخرى."
+  },
   "failureCauseCredentialMissing": {
     "message": "لم يتم تعيين مفتاح لهذه الخدمة. أضف مفتاحًا من نافذة Astra Deck المنبثقة في شريط الأدوات أو من قائمة مدير السكربتات، ثم حاول مرة أخرى."
   },

@@ -1721,6 +1721,9 @@
   "failureCauseCancelled": {
     "message": "Se canceló la solicitud."
   },
+  "failureCauseCaptionBlocked": {
+    "message": "YouTube bloqueó las solicitudes automáticas de subtítulos para este video. Abre el panel de transcripción de YouTube o recarga la página e inténtalo de nuevo."
+  },
   "failureCauseCredentialMissing": {
     "message": "No hay ninguna clave configurada para este servicio. Añade una en la ventana emergente de Astra Deck de la barra de herramientas o en el menú del gestor de scripts de usuario y vuelve a intentarlo."
   },

@@ -6482,13 +6482,26 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 		includeTimestamps: true,
 		debug: false
 	};
-	const INNERTUBE_CLIENT_VERSION_FALLBACK = '2.20260401.00.00';
+	const INNERTUBE_CLIENT_VERSION_FALLBACK = '2.20260708.00.00';
 	const CAPTION_TRACK_EXPIRY_SKEW_MS = 30 * 1000;
+	const MOBILE_BLOCK_FAILURE_THRESHOLD = 2;
+	const MOBILE_BLOCK_COOLDOWN_MS = 5 * 60 * 1000;
+	const CAPTION_BLOCKED_CODES = Object.freeze(new Set([
+		'po-token-blocked',
+		'caption-blocked',
+		'mobile-po-token-blocked'
+	]));
 	const MOBILE_CAPTION_CLIENTS = Object.freeze([
-		Object.freeze({ clientName: 'ANDROID', clientVersion: '20.10.38' }),
+		Object.freeze({
+			clientName: 'ANDROID',
+			clientVersion: '21.26.364',
+			androidSdkVersion: 30,
+			osName: 'Android',
+			osVersion: '11'
+		}),
 		Object.freeze({
 			clientName: 'IOS',
-			clientVersion: '20.10.4',
+			clientVersion: '21.26.4',
 			deviceMake: 'Apple',
 			deviceModel: 'iPhone16,2',
 			osName: 'iPhone',
@@ -6496,7 +6509,7 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 		}),
 		Object.freeze({
 			clientName: 'ANDROID_VR',
-			clientVersion: '1.60.19',
+			clientVersion: '1.65.10',
 			deviceMake: 'Oculus',
 			deviceModel: 'Quest 3',
 			androidSdkVersion: 32,
@@ -6644,10 +6657,37 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 		return Number.isInteger(status) && status >= 100 && status <= 599 ? status : 0;
 	}
 	function classifyCaptionFailure(error) {
+		if (CAPTION_BLOCKED_CODES.has(error?.code)) return error.code;
 		const status = getTranscriptHttpStatus(error);
 		if (status === 403) return 'http-403';
 		if (status === 404) return 'http-404';
 		return 'fetch-failed';
+	}
+	function isPoTokenCaptionUrl(baseUrl) {
+		if (typeof baseUrl !== 'string' || !baseUrl) return false;
+		try {
+			const params = new URL(baseUrl, 'https://www.youtube.com').searchParams;
+			const exp = String(params.get('exp') || '').toLowerCase();
+			if (exp.split(',').includes('xpe')) return true;
+			return params.has('pot') || params.has('potc');
+		} catch (_) {
+			return /[?&]exp=[^&#]*\bxpe\b/i.test(baseUrl);
+		}
+	}
+	function getCaptionBlockedCode(provenance) {
+		if (!provenance || typeof provenance !== 'object') return '';
+		if (CAPTION_BLOCKED_CODES.has(provenance.fallbackReason)) return provenance.fallbackReason;
+		if (CAPTION_BLOCKED_CODES.has(provenance.staleReason)) return provenance.staleReason;
+		return '';
+	}
+	function isCaptionBlockedProvenance(provenance) {
+		return Boolean(getCaptionBlockedCode(provenance));
+	}
+	function isPoTokenPlayabilityBlock(playerResponse) {
+		const status = String(playerResponse?.playabilityStatus?.status || '');
+		if (status !== 'LOGIN_REQUIRED' && status !== 'UNPLAYABLE' && status !== 'ERROR') return false;
+		const reason = String(playerResponse?.playabilityStatus?.reason || '').toLowerCase();
+		return /confirm you['’]?re not a bot|po.?token|integrity|automated/i.test(reason);
 	}
 	function sanitizeTranscriptProvenance(rawValue) {
 		const value = rawValue && typeof rawValue === 'object' ? rawValue : {};
@@ -6708,12 +6748,20 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 					const transcript = await this.fetchTranscript(videoId);
 					if (transcript.status !== 'ready') {
 						const captionless = transcript.status === 'captionless';
+						const blockedCode = captionless ? '' : getCaptionBlockedCode(transcript.provenance);
 						showToast(captionless
 							? t('transcriptUnavailable', 'No transcript available for this video')
-							: t('transcriptUnavailableNow', 'The transcript could not be fetched from YouTube right now.'), '#ef4444');
+							: blockedCode
+								? t('failureCauseCaptionBlocked', 'YouTube blocked automated caption requests for this video. Open the YouTube transcript panel or reload the page, then try again.')
+								: t('transcriptUnavailableNow', 'The transcript could not be fetched from YouTube right now.'), '#ef4444');
 						return {
 							success: false,
-							error: captionless ? 'No captions available' : 'Transcript unavailable',
+							error: captionless
+								? 'No captions available'
+								: blockedCode
+									? 'Captions blocked by YouTube (PO token required)'
+									: 'Transcript unavailable',
+							...(blockedCode ? { diagnosticCode: blockedCode } : {}),
 							provenance: transcript.provenance
 						};
 					}
@@ -6735,12 +6783,19 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 					if (typeof console !== 'undefined') {
 						console.error('[YTKit TranscriptService] Error:', error);
 					}
-					showToast(t('transcriptDownloadFailed', 'Failed to download transcript'), '#ef4444');
 					const diagnostic = this.getDiagnostics();
+					const provenance = diagnostic?.videoId === videoId ? diagnostic.provenance : null;
+					const blockedCode = CAPTION_BLOCKED_CODES.has(error?.code)
+						? error.code
+						: getCaptionBlockedCode(provenance);
+					showToast(blockedCode
+						? t('failureCauseCaptionBlocked', 'YouTube blocked automated caption requests for this video. Open the YouTube transcript panel or reload the page, then try again.')
+						: t('transcriptDownloadFailed', 'Failed to download transcript'), '#ef4444');
 					return {
 						success: false,
 						error: error.message,
-						provenance: diagnostic?.videoId === videoId ? diagnostic.provenance : null
+						...(blockedCode ? { diagnosticCode: blockedCode } : {}),
+						provenance
 					};
 				}
 			},
@@ -6771,18 +6826,31 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 						fallbackReason
 					});
 				};
+				const mobileState = {
+					attempted: false,
+					skippedByCooldown: false,
+					cooldownReason: '',
+					blockedReason: ''
+				};
 				let trackData;
 				try {
-					trackData = await this._getCaptionTracks(videoId, { signal, allowOffPage });
+					trackData = await this._getCaptionTracks(videoId, { signal, allowOffPage, _mobileState: mobileState });
 				} catch (error) {
 					if (error?.name === 'AbortError') throw error;
 					this._assertVideoCurrent(videoId, signal, allowOffPage);
-					const panelResult = await tryRenderedPanel('discovery-failed');
+					const discoveryBlocked = mobileState.blockedReason
+						|| (CAPTION_BLOCKED_CODES.has(error?.code) ? error.code : '');
+					const panelResult = await tryRenderedPanel(
+						discoveryBlocked ? `dom-after-${discoveryBlocked}` : 'discovery-failed',
+						videoId,
+						discoveryBlocked || ''
+					);
 					if (panelResult) return panelResult;
+					if (discoveryBlocked && !error.code) error.code = discoveryBlocked;
 					this._setTranscriptDiagnostic(videoId, 'error', {
 						source: 'none',
 						fetchedAt: nowFn(),
-						staleReason: 'discovery-failed',
+						staleReason: discoveryBlocked || 'discovery-failed',
 						fallbackReason: allowDomFallback ? 'panel-unavailable' : 'dom-disabled'
 					});
 					throw error;
@@ -6798,14 +6866,18 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 					});
 				}
 				if (!trackData?.tracks?.length) {
-					const panelResult = await tryRenderedPanel('no-fetchable-track', trackData?.videoTitle);
+					const panelResult = await tryRenderedPanel(
+						mobileState.blockedReason ? `dom-after-${mobileState.blockedReason}` : 'no-fetchable-track',
+						trackData?.videoTitle,
+						mobileState.blockedReason || ''
+					);
 					if (panelResult) return panelResult;
 					return this._finalizeTranscriptResult({
 						status: 'unavailable', videoId, title: trackData?.videoTitle || '', segments: []
 					}, {
 						source: trackData?.source || 'none',
 						fetchedAt: nowFn(),
-						staleReason: 'discovery-empty',
+						staleReason: mobileState.blockedReason || 'discovery-empty',
 						fallbackReason: allowDomFallback ? 'panel-unavailable' : 'dom-disabled'
 					});
 				}
@@ -6835,23 +6907,39 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 							signal,
 							...(trackData.source === MOBILE_CAPTION_SOURCE ? { credentials: 'omit' } : {})
 						});
+						if (trackData.source === MOBILE_CAPTION_SOURCE) {
+							if (segments?.length) {
+								this._resetMobileBlockState();
+							} else {
+								this._recordMobileBlockFailure('po-token-blocked');
+								mobileState.attempted = true;
+								mobileState.blockedReason = 'po-token-blocked';
+							}
+						}
 					} catch (error) {
 						if (error?.name === 'AbortError') throw error;
 						fetchError = error;
 						staleReason = classifyCaptionFailure(error);
+						if (trackData.source === MOBILE_CAPTION_SOURCE && staleReason === 'http-403') {
+							this._recordMobileBlockFailure('po-token-blocked');
+							mobileState.attempted = true;
+							mobileState.blockedReason = 'po-token-blocked';
+						}
 					}
 				}
 				this._assertVideoCurrent(videoId, signal, allowOffPage);
-				const refreshable = staleReason === 'expired-url'
+				const refreshable = (staleReason === 'expired-url'
 					|| staleReason === 'http-403'
-					|| staleReason === 'http-404';
+					|| staleReason === 'http-404')
+					&& !(trackData.source === MOBILE_CAPTION_SOURCE && staleReason === 'http-403');
 				if ((!segments || segments.length === 0) && refreshable) {
 					let freshData = null;
 					try {
 						freshData = await this._getCaptionTracks(videoId, {
 							signal,
 							forceFresh: true,
-							allowOffPage
+							allowOffPage,
+							_mobileState: mobileState
 						});
 					} catch (error) {
 						if (error?.name === 'AbortError') throw error;
@@ -6872,12 +6960,29 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 								fetchError = null;
 							} else {
 								try {
-									segments = await this._fetchTranscriptContent(freshTrack.baseUrl, { signal });
+									segments = await this._fetchTranscriptContent(freshTrack.baseUrl, {
+										signal,
+										...(freshData.source === MOBILE_CAPTION_SOURCE ? { credentials: 'omit' } : {})
+									});
+									if (freshData.source === MOBILE_CAPTION_SOURCE) {
+										if (segments?.length) {
+											this._resetMobileBlockState();
+										} else {
+											this._recordMobileBlockFailure('po-token-blocked');
+											mobileState.attempted = true;
+											mobileState.blockedReason = 'po-token-blocked';
+										}
+									}
 									fallbackReason = segments?.length ? 'track-refresh' : 'track-refresh-empty';
 									fetchError = null;
 								} catch (error) {
 									if (error?.name === 'AbortError') throw error;
 									fetchError = error;
+									if (freshData.source === MOBILE_CAPTION_SOURCE && getTranscriptHttpStatus(error) === 403) {
+										this._recordMobileBlockFailure('po-token-blocked');
+										mobileState.attempted = true;
+										mobileState.blockedReason = 'po-token-blocked';
+									}
 									fallbackReason = 'refresh-fetch-failed';
 								}
 							}
@@ -6889,12 +6994,29 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 						fallbackReason = 'refresh-captionless';
 					}
 				}
-				if (!segments?.length && trackData.source !== MOBILE_CAPTION_SOURCE) {
+				const mobileCooldownActive = this._isMobileBlockCooldownActive();
+				if (mobileCooldownActive) {
+					mobileState.skippedByCooldown = true;
+					if (!mobileState.cooldownReason) {
+						mobileState.cooldownReason = this._mobileBlockState.lastReason || 'po-token-blocked';
+					}
+				}
+				const skipMobileFailover = trackData.source === MOBILE_CAPTION_SOURCE
+					|| Boolean(mobileState.blockedReason)
+					|| mobileCooldownActive;
+				if (!segments?.length && !skipMobileFailover) {
 					let mobileData = null;
 					try {
-						mobileData = await this._getCaptionTracks(videoId, { signal, mobileOnly: true });
+						mobileData = await this._getCaptionTracks(videoId, {
+							signal,
+							mobileOnly: true,
+							_mobileState: mobileState
+						});
 					} catch (error) {
 						if (error?.name === 'AbortError') throw error;
+						if (CAPTION_BLOCKED_CODES.has(error?.code)) {
+							mobileState.blockedReason = error.code;
+						}
 						this._log('Mobile caption route found nothing:', error.message);
 					}
 					this._assertVideoCurrent(videoId, signal, allowOffPage);
@@ -6908,33 +7030,67 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 								{ signal, credentials: 'omit' }
 							);
 							if (mobileSegments?.length) {
+								this._resetMobileBlockState();
 								segments = mobileSegments;
 								selectedTrack = mobileTrack;
 								trackData = mobileData;
 								expiresAt = parseCaptionTrackExpiresAt(mobileTrack.baseUrl);
 								fallbackReason = 'mobile-client';
+							} else {
+								this._recordMobileBlockFailure('po-token-blocked');
+								mobileState.blockedReason = 'po-token-blocked';
 							}
 						} catch (error) {
 							if (error?.name === 'AbortError') throw error;
+							if (getTranscriptHttpStatus(error) === 403) {
+								this._recordMobileBlockFailure('po-token-blocked');
+								mobileState.blockedReason = 'po-token-blocked';
+							}
 							this._log('Mobile caption track failed:', error.message);
 						}
 						this._assertVideoCurrent(videoId, signal, allowOffPage);
 					}
 				}
 				if (!segments?.length) {
+					const nonBlockedFallback = fallbackReason === 'strict-track-unavailable'
+						|| fallbackReason === 'refresh-expired-url'
+						|| fallbackReason === 'refresh-captionless';
+					const fetchErrorStatus = fetchError ? getTranscriptHttpStatus(fetchError) : 0;
+					const fetchErrorBlocked = Boolean(fetchError) && (
+						CAPTION_BLOCKED_CODES.has(fetchError.code) || fetchErrorStatus === 403
+					);
+					let captionBlockedReason = '';
+					if (!nonBlockedFallback) {
+						if (fetchError) {
+							if (fetchErrorBlocked) {
+								captionBlockedReason = CAPTION_BLOCKED_CODES.has(fetchError.code)
+									? fetchError.code
+									: (mobileState.blockedReason
+										|| (isPoTokenCaptionUrl(selectedTrack.baseUrl) ? 'po-token-blocked' : 'caption-blocked'));
+							}
+						} else if (mobileState.blockedReason) {
+							captionBlockedReason = mobileState.blockedReason;
+						} else if (mobileState.skippedByCooldown && (!staleReason || staleReason === 'http-403' || isPoTokenCaptionUrl(selectedTrack.baseUrl))) {
+							captionBlockedReason = mobileState.cooldownReason || 'po-token-blocked';
+						}
+					}
+					const panelStaleReason = captionBlockedReason || staleReason;
 					const panelResult = await tryRenderedPanel(
-						staleReason ? `dom-after-${staleReason}` : 'dom-after-empty',
+						panelStaleReason ? `dom-after-${panelStaleReason}` : 'dom-after-empty',
 						trackData.videoTitle,
-						staleReason
+						panelStaleReason
 					);
 					if (panelResult) return panelResult;
 					if (fetchError) {
+						if (fetchErrorBlocked && !fetchError.code) {
+							fetchError.code = captionBlockedReason || 'caption-blocked';
+						}
 						this._setTranscriptDiagnostic(videoId, 'error', {
 							source: trackData.source || 'none',
 							language: selectedTrack.languageCode || '',
 							fetchedAt: nowFn(),
 							expiresAt,
-							staleReason,
+							staleReason: panelStaleReason,
 							fallbackReason: fallbackReason || (allowDomFallback ? 'panel-unavailable' : 'dom-disabled')
 						});
 						throw fetchError;
@@ -6949,8 +7105,9 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 						language: selectedTrack.languageCode || '',
 						fetchedAt: nowFn(),
 						expiresAt,
-						staleReason,
+						staleReason: panelStaleReason,
 						fallbackReason: fallbackReason
+							|| captionBlockedReason
 							|| (refreshable ? 'refresh-empty' : 'empty-caption-track')
 					});
 				}
@@ -6972,6 +7129,12 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 			async _getCaptionTracks(videoId, options = {}) {
 				const signal = options.signal;
 				const allowOffPage = options.allowOffPage === true;
+				const mobileState = options._mobileState || null;
+				const mobileCooldownActive = this._isMobileBlockCooldownActive();
+				if (mobileCooldownActive && mobileState) {
+					mobileState.skippedByCooldown = true;
+					mobileState.cooldownReason = this._mobileBlockState.lastReason || 'po-token-blocked';
+				}
 				const mobileMethod = {
 					name: 'Innertube mobile client',
 					source: MOBILE_CAPTION_SOURCE,
@@ -6983,7 +7146,7 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 						source: 'player-global',
 						fn: () => this._method1_WindowVariable(videoId)
 					}]),
-					mobileMethod,
+					...(mobileCooldownActive ? [] : [mobileMethod]),
 					{ name: 'Innertube API', source: 'innertube-player', fn: () => this._method2_InnertubeAPI(videoId, { signal }) },
 					{ name: 'HTML Page Fetch', source: 'watch-page-player', fn: () => this._method3_HTMLPageFetch(videoId, { signal }) },
 					{ name: 'captionTracks Regex', source: 'watch-page-regex', fn: () => this._method4_CaptionTracksRegex(videoId, { signal }) },
@@ -6996,6 +7159,9 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 					throwIfAborted(signal);
 					try {
 						this._log(`Trying method: ${method.name}`);
+						if (method.source === MOBILE_CAPTION_SOURCE && mobileState) {
+							mobileState.attempted = true;
+						}
 						const result = await method.fn();
 						throwIfAborted(signal);
 						if (result?.captionless === true || result?.tracks?.length > 0) {
@@ -7004,12 +7170,18 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 						}
 					} catch (error) {
 						if (error?.name === 'AbortError') throw error;
+						if (method.source === MOBILE_CAPTION_SOURCE && mobileState && CAPTION_BLOCKED_CODES.has(error?.code)) {
+							mobileState.blockedReason = error.code;
+						}
 						lastError = error;
 						this._log(`Method ${method.name} failed:`, error.message);
 					}
 				}
 				const discoveryError = new Error('Transcript discovery failed for this video');
 				if (lastError) discoveryError.cause = lastError;
+				if (CAPTION_BLOCKED_CODES.has(lastError?.code)) {
+					discoveryError.code = lastError.code;
+				}
 				throw discoveryError;
 			},
 			_assertVideoCurrent(videoId, signal, allowOffPage = false) {
@@ -7139,6 +7311,35 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 				} : null;
 			},
 			lastResultMetadata: null,
+			_mobileBlockState: {
+				consecutiveFailures: 0,
+				blockedUntil: 0,
+				lastReason: ''
+			},
+			_isMobileBlockCooldownActive() {
+				const state = this._mobileBlockState;
+				if (!state || !state.blockedUntil) return false;
+				if (nowFn() >= state.blockedUntil) {
+					state.blockedUntil = 0;
+					state.consecutiveFailures = 0;
+					state.lastReason = '';
+					return false;
+				}
+				return true;
+			},
+			_recordMobileBlockFailure(reason = 'po-token-blocked', weight = 1) {
+				const state = this._mobileBlockState;
+				state.consecutiveFailures += Math.max(1, Number(weight) || 1);
+				state.lastReason = reason;
+				if (state.consecutiveFailures >= MOBILE_BLOCK_FAILURE_THRESHOLD) {
+					state.blockedUntil = nowFn() + MOBILE_BLOCK_COOLDOWN_MS;
+				}
+			},
+			_resetMobileBlockState() {
+				this._mobileBlockState.consecutiveFailures = 0;
+				this._mobileBlockState.blockedUntil = 0;
+				this._mobileBlockState.lastReason = '';
+			},
 			_method1_WindowVariable(videoId) {
 				const playerResponse = getPlayerResponseGlobal();
 				if (!playerResponse?.videoDetails?.videoId) {
@@ -7310,11 +7511,20 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 				return { tracks, videoTitle };
 			},
 			async _method6_MobileClientPlayer(videoId, options = {}) {
+				if (this._isMobileBlockCooldownActive()) {
+					const cooldownError = new Error('Mobile caption clients skipped during PO-token cooldown');
+					cooldownError.code = this._mobileBlockState.lastReason || 'po-token-blocked';
+					throw cooldownError;
+				}
 				let lastError = null;
+				let http403Count = 0;
+				let poTokenBlockCount = 0;
+				let blockSignalCount = 0;
+				let emptyTrackCount = 0;
 				for (const client of MOBILE_CAPTION_CLIENTS) {
 					throwIfAborted(options.signal);
 					try {
-						const { data } = await extensionFetchJson({
+						const { response, data } = await extensionFetchJson({
 							url: 'https://www.youtube.com/youtubei/v1/player?prettyPrint=false',
 							method: 'POST',
 							headers: { 'Content-Type': 'application/json' },
@@ -7327,16 +7537,52 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 							signal: options.signal
 						});
 						throwIfAborted(options.signal);
+						if (response && (response.status < 200 || response.status >= 300)) {
+							const statusError = new Error(`${client.clientName} player call returned HTTP ${response.status}`);
+							statusError.status = response.status;
+							statusError.response = response;
+							throw statusError;
+						}
+						if (isPoTokenPlayabilityBlock(data)) {
+							const blockError = new Error(`${client.clientName} player call blocked by PO-token check`);
+							blockError.code = 'po-token-blocked';
+							throw blockError;
+						}
 						if (data?.videoDetails?.videoId !== videoId) {
 							throw new Error(`${client.clientName} player response is for a different video`);
 						}
 						const { tracks, videoTitle } = this._extractFromPlayerResponse(data);
 						if (tracks.some((track) => track.baseUrl)) return { tracks, videoTitle };
+						const playability = data?.playabilityStatus?.status;
+						if (!playability || playability === 'OK') {
+							emptyTrackCount += 1;
+						}
 					} catch (error) {
 						if (error?.name === 'AbortError') throw error;
+						const is403 = getTranscriptHttpStatus(error) === 403;
+						const isPoTokenCode = CAPTION_BLOCKED_CODES.has(error?.code);
+						if (is403) http403Count += 1;
+						if (isPoTokenCode) poTokenBlockCount += 1;
+						if (is403 || isPoTokenCode) blockSignalCount += 1;
 						lastError = error;
 						this._log(`${client.clientName} player call failed:`, error.message);
+						if (blockSignalCount >= MOBILE_BLOCK_FAILURE_THRESHOLD) {
+							this._recordMobileBlockFailure('po-token-blocked', MOBILE_BLOCK_FAILURE_THRESHOLD);
+							const blockedError = new Error('Mobile caption clients rejected with PO-token/HTTP 403');
+							blockedError.code = 'po-token-blocked';
+							if (http403Count > 0) blockedError.status = 403;
+							blockedError.cause = error;
+							throw blockedError;
+						}
 					}
+				}
+				if (poTokenBlockCount >= 1 || (http403Count >= 1 && emptyTrackCount >= 1)) {
+					this._recordMobileBlockFailure('po-token-blocked');
+					const blockedError = new Error('Mobile caption clients blocked from returning caption tracks');
+					blockedError.code = 'po-token-blocked';
+					if (http403Count > 0) blockedError.status = 403;
+					if (lastError) blockedError.cause = lastError;
+					throw blockedError;
 				}
 				throw lastError || new Error('No mobile client returned caption tracks');
 			},
@@ -7599,9 +7845,14 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 		return service;
 	}
 	Object.assign(core, {
+		CAPTION_BLOCKED_CODES,
 		CAPTION_TRACK_EXPIRY_SKEW_MS,
+		INNERTUBE_CLIENT_VERSION_FALLBACK,
+		MOBILE_BLOCK_COOLDOWN_MS,
+		MOBILE_CAPTION_CLIENTS,
 		createTranscriptService,
 		getTranscriptPanelElement,
+		isCaptionBlockedProvenance,
 		TRANSCRIPT_CLOSE_BUTTON,
 		TRANSCRIPT_OPEN_BUTTON,
 		normalizeTranscriptSegments,
@@ -12216,6 +12467,7 @@ __astraDeckRegistry["core/failure-copy.js"] = function (globalThis, self, window
 		permission: { key: 'failureCausePermission', fallback: 'Access was not granted. Allow it, then retry.' },
 		storage: { key: 'failureCauseStorage', fallback: 'There is not enough storage space. Free some space, then try again.' },
 		auth: { key: 'failureCauseAuth', fallback: 'The credentials were rejected. Check the key in Settings, then retry.' },
+		captionBlocked: { key: 'failureCauseCaptionBlocked', fallback: 'YouTube blocked automated caption requests for this video. Open the YouTube transcript panel or reload the page, then try again.' },
 		credentialMissing: { key: 'failureCauseCredentialMissing', fallback: 'No key is set for this service. Add one in the Astra Deck toolbar popup or the userscript manager menu, then try again.' },
 		rateLimit: { key: 'failureCauseRateLimit', fallback: 'Too many requests were sent. Wait a minute, then try again.' },
 		server: { key: 'failureCauseServer', fallback: 'The service reported an error on its side. Try again later.' },
@@ -12249,7 +12501,12 @@ __astraDeckRegistry["core/failure-copy.js"] = function (globalThis, self, window
 		'unknown-error': 'unknown',
 		CREDENTIAL_MISSING: 'credentialMissing',
 		OPTIONAL_HOST_PERMISSION_DENIED: 'permission',
-		AI_RATE_LIMITED: 'rateLimit'
+		AI_RATE_LIMITED: 'rateLimit',
+		'po-token-blocked': 'captionBlocked',
+		'po-token-required': 'captionBlocked',
+		'caption-blocked': 'captionBlocked',
+		'mobile-po-token-blocked': 'captionBlocked',
+		'sabr-limited': 'captionBlocked'
 	});
 	const NAME_MAP = Object.freeze({
 		AbortError: 'cancelled',

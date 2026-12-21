@@ -1721,6 +1721,9 @@
   "failureCauseCancelled": {
     "message": "La requête a été annulée."
   },
+  "failureCauseCaptionBlocked": {
+    "message": "YouTube a bloqué les requêtes automatiques de sous-titres pour cette vidéo. Ouvrez le panneau de transcription YouTube ou rechargez la page, puis réessayez."
+  },
   "failureCauseCredentialMissing": {
     "message": "Aucune clé n’est définie pour ce service. Ajoutez-en une dans la fenêtre contextuelle d’Astra Deck de la barre d’outils ou dans le menu du gestionnaire de scripts, puis réessayez."
   },

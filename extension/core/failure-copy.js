@@ -16,6 +16,7 @@
         permission: { key: 'failureCausePermission', fallback: 'Access was not granted. Allow it, then retry.' },
         storage: { key: 'failureCauseStorage', fallback: 'There is not enough storage space. Free some space, then try again.' },
         auth: { key: 'failureCauseAuth', fallback: 'The credentials were rejected. Check the key in Settings, then retry.' },
+        captionBlocked: { key: 'failureCauseCaptionBlocked', fallback: 'YouTube blocked automated caption requests for this video. Open the YouTube transcript panel or reload the page, then try again.' },
         credentialMissing: { key: 'failureCauseCredentialMissing', fallback: 'No key is set for this service. Add one in the Astra Deck toolbar popup or the userscript manager menu, then try again.' },
         rateLimit: { key: 'failureCauseRateLimit', fallback: 'Too many requests were sent. Wait a minute, then try again.' },
         server: { key: 'failureCauseServer', fallback: 'The service reported an error on its side. Try again later.' },
@@ -59,7 +60,15 @@
         // so without these a missing key read as "something unexpected".
         CREDENTIAL_MISSING: 'credentialMissing',
         OPTIONAL_HOST_PERMISSION_DENIED: 'permission',
-        AI_RATE_LIMITED: 'rateLimit'
+        AI_RATE_LIMITED: 'rateLimit',
+        // YouTube caption / Innertube PO-token enforcement codes. Without these,
+        // an HTTP 403 caption refusal falls through to "auth" and tells the user
+        // to check an API key in Settings.
+        'po-token-blocked': 'captionBlocked',
+        'po-token-required': 'captionBlocked',
+        'caption-blocked': 'captionBlocked',
+        'mobile-po-token-blocked': 'captionBlocked',
+        'sabr-limited': 'captionBlocked'
     });
 
     const NAME_MAP = Object.freeze({

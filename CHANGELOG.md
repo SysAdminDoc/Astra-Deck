@@ -10,6 +10,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Anti-Translate now restores original titles for channels with non-ASCII `@handle`, `/c/`, and `/user/` URLs (such as Japanese, Korean, Cyrillic, or accented Latin handles) instead of silently dropping their oEmbed responses.
 - Original Audio Track now ignores AI auto-dubbed tracks marked as default, prioritizes explicit original tracks (`.4` / original) ahead of `isDefault`, and targets `#shorts-player` on `/shorts/` pages instead of a hidden `#movie_player`.
 - Cross-device browser settings sync now detects when another device pushed while you made local edits and performs a 3-way merge across settings and blocklists instead of silently overwriting one device's changes.
+- Transcript retrieval now uses refreshed Innertube fallback client versions (`WEB`, `ANDROID`, `IOS`, `ANDROID_VR`), short-circuits repeated mobile HTTP 403 or empty-body blocks rapidly to YouTube's rendered transcript panel (`PAmodern_transcript_view`), and reports structured `po-token-blocked` / `caption-blocked` diagnostics with dedicated localized failure copy instead of mislabeling blocks as missing captions or rejected API keys.
 
 ### Added
 - SponsorBlock and DeArrow now allowlist `https://api.sponsor.ajay.app` as a selectable primary or fallback API host alongside `sponsor.ajay.app` and `sponsorblock.kavin.rocks`.

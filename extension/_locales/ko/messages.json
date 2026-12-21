@@ -1721,6 +1721,9 @@
   "failureCauseCancelled": {
     "message": "요청이 취소되었습니다."
   },
+  "failureCauseCaptionBlocked": {
+    "message": "YouTube에서 이 동영상의 자동 자막 요청을 차단했습니다. YouTube 스크립트 패널을 열거나 페이지를 새로고침한 뒤 다시 시도하세요."
+  },
   "failureCauseCredentialMissing": {
     "message": "이 서비스의 키가 설정되어 있지 않습니다. 도구 모음의 Astra Deck 팝업 또는 사용자 스크립트 관리자 메뉴에서 키를 추가한 후 다시 시도하세요."
   },
