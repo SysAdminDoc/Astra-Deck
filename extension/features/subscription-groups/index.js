@@ -1048,12 +1048,21 @@
             },
 
             _getCardMetaText(card) {
+                const labelledMeta = typeof card.querySelectorAll === 'function'
+                    ? Array.from(card.querySelectorAll(
+                        'yt-content-metadata-view-model [aria-label], ' +
+                        '#metadata-line [aria-label], ' +
+                        'ytd-video-meta-block [aria-label], ' +
+                        '#meta [aria-label], ' +
+                        'a#video-title-link[aria-label], ' +
+                        'a#video-title[aria-label]'
+                    )).map((node) => node.getAttribute?.('aria-label')).filter(Boolean)
+                    : [];
                 const printed = [
                     card.querySelector('#metadata-line')?.textContent,
                     card.querySelector('ytd-video-meta-block')?.textContent,
                     card.querySelector('#meta')?.textContent,
-                    card.querySelector('[aria-label*="ago"]')?.getAttribute?.('aria-label'),
-                    card.querySelector('[aria-label*="view"]')?.getAttribute?.('aria-label'),
+                    ...labelledMeta,
                     card.textContent
                 ].filter(Boolean).join(' ');
                 // Video Age Color Coding prints an absolute date over the
@@ -2179,10 +2188,25 @@
                     }
                     if (mode === 'popular') {
                         // v3.29 deferred: heuristic popularity = view count desc.
-                        // Reads the card's metadata-line text; falls back to 0
-                        // when YouTube hasn't hydrated the count yet.
-                        const meta = card.querySelector('#metadata-line, ytd-video-meta-block, [aria-label*="view"]');
-                        const views = this._parseCompactViewCount(`${meta?.textContent || ''} ${meta?.getAttribute?.('aria-label') || ''}`);
+                        // Reads the card's metadata containers and labelled metadata
+                        // spans; falls back to 0 when YouTube hasn't hydrated yet.
+                        const metaParts = [];
+                        if (typeof card.querySelectorAll === 'function') {
+                            for (const node of card.querySelectorAll(
+                                'yt-content-metadata-view-model [aria-label], ' +
+                                '#metadata-line, ytd-video-meta-block, yt-content-metadata-view-model'
+                            )) {
+                                if (node.textContent) metaParts.push(node.textContent);
+                                const label = node.getAttribute?.('aria-label');
+                                if (label) metaParts.push(label);
+                            }
+                        } else {
+                            const meta = card.querySelector('#metadata-line, ytd-video-meta-block, yt-content-metadata-view-model');
+                            if (meta?.textContent) metaParts.push(meta.textContent);
+                            const label = meta?.getAttribute?.('aria-label');
+                            if (label) metaParts.push(label);
+                        }
+                        const views = this._parseCompactViewCount(metaParts.join(' '));
                         return -views;  // higher view count → lower score → earlier in DOM
                     }
                     return 0;

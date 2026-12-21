@@ -162,14 +162,18 @@
     const FILTER_LIST_MAX_BYTES = 1024 * 1024;
     const FILTER_LIST_SUBSCRIPTION_KEY = 'ytkit-video-filter-list-subscription';
 
-    // Duration badges, most specific first. The bare colon-in-aria-label
-    // fallback also matches titles like "Part 1: ..." so it only runs when
-    // no real badge on the card holds a clock.
+    // Duration badges, most specific first. Structural badge containers come
+    // first, followed by thumbnail/badge aria-label nodes for cards that store
+    // the formatted clock only on an accessible label.
     const CARD_DURATION_SELECTORS = Object.freeze([
         'ytd-thumbnail-overlay-time-status-renderer',
         '.ytd-thumbnail-overlay-time-status-renderer',
         'yt-thumbnail-badge-view-model badge-shape',
-        '[aria-label*=":"]'
+        'yt-thumbnail-overlay-badge-view-model badge-shape',
+        '.ytBadgeShapeThumbnailOverlay',
+        'ytd-thumbnail [aria-label]',
+        'yt-thumbnail-view-model [aria-label]',
+        'badge-shape[aria-label]'
     ]);
     // Titles and channel names sit inside some metadata containers (a search
     // card's #meta holds the title, meta blocks hold the byline, and a
@@ -1946,11 +1950,18 @@
                     if (count !== null) return count;
                 }
                 const candidates = [
-                    ...element.querySelectorAll('#metadata-line, ytd-video-meta-block, .metadata, #meta, [aria-label*="view"], [aria-label*="watching"]')
+                    ...element.querySelectorAll(
+                        '#metadata-line, ytd-video-meta-block, .metadata, #meta, ' +
+                        '#metadata-line [aria-label], ytd-video-meta-block [aria-label]'
+                    )
                 ];
                 for (const candidate of candidates) {
                     const text = `${candidate.textContent || ''} ${candidate.getAttribute('aria-label') || ''}`;
                     const count = this._parseCompactCount(text, { allowBare: true });
+                    if (count !== null) return count;
+                }
+                for (const titleLink of element.querySelectorAll('#video-title[aria-label], #video-title-link[aria-label]')) {
+                    const count = this._parseCompactCount(titleLink.getAttribute('aria-label') || '');
                     if (count !== null) return count;
                 }
                 return this._parseCompactCount(element.textContent || '');
@@ -2218,8 +2229,8 @@
                 const hasDuration = this._extractDuration(element) > 0;
                 const isShort = element.querySelector('ytd-reel-video-renderer, a[href*="/shorts/"], [href*="/shorts/"], [is-shorts]') ? true : null;
                 // The commerce badge style marks members-only in every page
-                // language; the English words are the fallback for older markup.
-                const isMembersOnly = element.querySelector('badge-shape.ytBadgeShapeCommerce, .badge-shape-wiz--commerce, .badge-style-type-members-only, [aria-label="members only" i]') || /\bmembers only\b/.test(rowsText) ? true : null;
+                // language; the badge text fallback handles older markup.
+                const isMembersOnly = element.querySelector('badge-shape.ytBadgeShapeCommerce, .badge-shape-wiz--commerce, .badge-style-type-members-only') || /\bmembers only\b/.test(rowsText) ? true : null;
                 const hasLiveMarker = !!element.querySelector('ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"], .badge-style-type-live-now, yt-icon-badge-shape[overlay-style="LIVE"], .ytBadgeShapeLive, .ytBadgeShapeThumbnailLive');
                 const hasUpcomingMarker = !!element.querySelector('ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"], [overlay-style="UPCOMING"], [data-upcoming], [is-upcoming]');
                 // A 2026-09 lockup has none of those markers. Its premiere or

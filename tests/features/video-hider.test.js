@@ -63,7 +63,7 @@ function predicateVideoCard({ title = 'Example video', rowText = '', short = fal
     };
     const answersMembers = (selector) => (typeof membersOnly === 'string'
         ? selector.split(',').some(part => part.trim() === 'badge-shape.ytBadgeShapeCommerce')
-        : membersOnly && selector.includes('members only'));
+        : membersOnly && selector.split(',').some(part => part.trim() === '.badge-style-type-members-only'));
     return {
         querySelector(selector) {
             if (selector.includes('#video-title') || selector.includes('.title')) return titleNode;
@@ -1956,4 +1956,53 @@ test('a full hidden list drops only its oldest hides and says so once', () => {
     assert.equal(sweptList.length, 50000);
     assert.equal(sweptList[0], 'aaaaa000020', 'Hide All drops the oldest too');
     assert.equal(sweepTimers.length, 1, 'and reports the full list');
+});
+
+test('video-hider extracts durations and view counts from non-English cards without English aria-label selectors', () => {
+    const { mod } = loadModule();
+    const feature = mod.createHideVideosFromHomeFeature({ appState: { settings: {} } });
+    const durationBadge = {
+        textContent: '12:34',
+        getAttribute: () => '12 Minuten, 34 Sekunden'
+    };
+    const viewsNode = {
+        textContent: '42K Aufrufe',
+        getAttribute: () => '42K Aufrufe'
+    };
+    const germanCard = {
+        textContent: 'Beispielvideo 42K Aufrufe vor 3 Tagen',
+        querySelector() { return null; },
+        querySelectorAll(selector) {
+            if (selector === 'yt-thumbnail-badge-view-model badge-shape') return [durationBadge];
+            if (selector === 'yt-content-metadata-view-model [aria-label]') return [viewsNode];
+            return [];
+        }
+    };
+    assert.equal(feature._extractDuration(germanCard), 12 * 60 + 34);
+    assert.equal(feature._extractViewCount(germanCard), 42000);
+
+    const japaneseCard = {
+        textContent: '日本語動画',
+        querySelector() { return null; },
+        querySelectorAll(selector) {
+            if (selector === 'ytd-thumbnail [aria-label]') {
+                return [{ textContent: '', getAttribute: () => '1:05:10' }];
+            }
+            return [];
+        }
+    };
+    assert.equal(feature._extractDuration(japaneseCard), 3600 + 5 * 60 + 10);
+
+    // Numeric titles without view metadata must fail open (null), never fabricate views.
+    const unhydratedNumericTitleCard = {
+        textContent: '2026',
+        querySelector() { return null; },
+        querySelectorAll(selector) {
+            if (selector.includes('#video-title[aria-label]')) {
+                return [{ textContent: '2026', getAttribute: () => '2026 12 minutes' }];
+            }
+            return [];
+        }
+    };
+    assert.equal(feature._extractViewCount(unhydratedNumericTitleCard), null);
 });

@@ -90,6 +90,7 @@ test('repository localized selector baseline has no unreviewed additions', () =>
     const result = selectorGate.checkLocalizedSelectors();
     assert.equal(result.additions.length, 0);
     assert.equal(result.stale.length, 0);
+    assert.equal(result.findings.length, 0, 'all legacy English aria-label selectors outside selector packs are retired');
 });
 
 test('the localized selector baseline ratchets both ways', () => {

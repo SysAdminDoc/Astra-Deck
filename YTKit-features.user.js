@@ -9779,7 +9779,11 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 		'ytd-thumbnail-overlay-time-status-renderer',
 		'.ytd-thumbnail-overlay-time-status-renderer',
 		'yt-thumbnail-badge-view-model badge-shape',
-		'[aria-label*=":"]'
+		'yt-thumbnail-overlay-badge-view-model badge-shape',
+		'.ytBadgeShapeThumbnailOverlay',
+		'ytd-thumbnail [aria-label]',
+		'yt-thumbnail-view-model [aria-label]',
+		'badge-shape[aria-label]'
 	]);
 	const CARD_ROW_SKIP_SELECTOR = '#video-title, #title-wrapper, ytd-channel-name';
 	const LOCKUP_ROW_SELECTOR = '.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row';
@@ -11338,11 +11342,18 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					if (count !== null) return count;
 				}
 				const candidates = [
-					...element.querySelectorAll('#metadata-line, ytd-video-meta-block, .metadata, #meta, [aria-label*="view"], [aria-label*="watching"]')
+					...element.querySelectorAll(
+						'#metadata-line, ytd-video-meta-block, .metadata, #meta, ' +
+						'#metadata-line [aria-label], ytd-video-meta-block [aria-label]'
+					)
 				];
 				for (const candidate of candidates) {
 					const text = `${candidate.textContent || ''} ${candidate.getAttribute('aria-label') || ''}`;
 					const count = this._parseCompactCount(text, { allowBare: true });
+					if (count !== null) return count;
+				}
+				for (const titleLink of element.querySelectorAll('#video-title[aria-label], #video-title-link[aria-label]')) {
+					const count = this._parseCompactCount(titleLink.getAttribute('aria-label') || '');
 					if (count !== null) return count;
 				}
 				return this._parseCompactCount(element.textContent || '');
@@ -11574,7 +11585,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				const heuristicText = `${title} ${descriptionText} ${channelText} ${hrefText}`;
 				const hasDuration = this._extractDuration(element) > 0;
 				const isShort = element.querySelector('ytd-reel-video-renderer, a[href*="/shorts/"], [href*="/shorts/"], [is-shorts]') ? true : null;
-				const isMembersOnly = element.querySelector('badge-shape.ytBadgeShapeCommerce, .badge-shape-wiz--commerce, .badge-style-type-members-only, [aria-label="members only" i]') || /\bmembers only\b/.test(rowsText) ? true : null;
+				const isMembersOnly = element.querySelector('badge-shape.ytBadgeShapeCommerce, .badge-shape-wiz--commerce, .badge-style-type-members-only') || /\bmembers only\b/.test(rowsText) ? true : null;
 				const hasLiveMarker = !!element.querySelector('ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"], .badge-style-type-live-now, yt-icon-badge-shape[overlay-style="LIVE"], .ytBadgeShapeLive, .ytBadgeShapeThumbnailLive');
 				const hasUpcomingMarker = !!element.querySelector('ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"], [overlay-style="UPCOMING"], [data-upcoming], [is-upcoming]');
 				const rowsSayUpcoming = globalThis.YTKitCore?.isUpcomingCardText?.(normalizedRowsText) === true;
@@ -15378,12 +15389,21 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				});
 			},
 			_getCardMetaText(card) {
+				const labelledMeta = typeof card.querySelectorAll === 'function'
+					? Array.from(card.querySelectorAll(
+						'yt-content-metadata-view-model [aria-label], ' +
+						'#metadata-line [aria-label], ' +
+						'ytd-video-meta-block [aria-label], ' +
+						'#meta [aria-label], ' +
+						'a#video-title-link[aria-label], ' +
+						'a#video-title[aria-label]'
+					)).map((node) => node.getAttribute?.('aria-label')).filter(Boolean)
+					: [];
 				const printed = [
 					card.querySelector('#metadata-line')?.textContent,
 					card.querySelector('ytd-video-meta-block')?.textContent,
 					card.querySelector('#meta')?.textContent,
-					card.querySelector('[aria-label*="ago"]')?.getAttribute?.('aria-label'),
-					card.querySelector('[aria-label*="view"]')?.getAttribute?.('aria-label'),
+					...labelledMeta,
 					card.textContent
 				].filter(Boolean).join(' ');
 				return globalThis.YTKitCore?.restoreRelativeDates?.(printed, card) ?? printed;
@@ -16370,8 +16390,23 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						return this._isCardNewSinceLastVisit(card, channelId, lastVisit) ? 0 : 1;
 					}
 					if (mode === 'popular') {
-						const meta = card.querySelector('#metadata-line, ytd-video-meta-block, [aria-label*="view"]');
-						const views = this._parseCompactViewCount(`${meta?.textContent || ''} ${meta?.getAttribute?.('aria-label') || ''}`);
+						const metaParts = [];
+						if (typeof card.querySelectorAll === 'function') {
+							for (const node of card.querySelectorAll(
+								'yt-content-metadata-view-model [aria-label], ' +
+								'#metadata-line, ytd-video-meta-block, yt-content-metadata-view-model'
+							)) {
+								if (node.textContent) metaParts.push(node.textContent);
+								const label = node.getAttribute?.('aria-label');
+								if (label) metaParts.push(label);
+							}
+						} else {
+							const meta = card.querySelector('#metadata-line, ytd-video-meta-block, yt-content-metadata-view-model');
+							if (meta?.textContent) metaParts.push(meta.textContent);
+							const label = meta?.getAttribute?.('aria-label');
+							if (label) metaParts.push(label);
+						}
+						const views = this._parseCompactViewCount(metaParts.join(' '));
 						return -views;
 					}
 					return 0;

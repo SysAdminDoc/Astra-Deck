@@ -239,3 +239,18 @@ test('the Workbench reads a lockup age from its label, since the text is abbrevi
         : []);
     assert.equal(feature._publishedValue(row), '13 years ago');
 });
+
+test('Quick Remove detects owned playlists via structural editable markers on non-English UIs', () => {
+    const ownedHeader = { tagName: 'YTD-PLAYLIST-HEADER-RENDERER', hidden: false, hasAttribute: () => false };
+    const document = fakeDocument([], {
+        querySelector: (selector) => (selector.includes('ytd-playlist-header-renderer[is-editable]:not([hidden])') ? ownedHeader : null)
+    });
+    const feature = loadFeature('playlistQuickRemove', featureGlobals(document));
+    assert.equal(feature._isOwnedPlaylist(), true);
+
+    // Hidden Polymer template nodes on someone else's playlist must not trigger owned detection.
+    const hiddenReorder = { tagName: 'YT-ICON', hidden: true, hasAttribute: (attr) => attr === 'hidden' };
+    const nonOwnedDoc = fakeDocument([], { querySelector: () => hiddenReorder });
+    const nonOwnedFeature = loadFeature('playlistQuickRemove', featureGlobals(nonOwnedDoc));
+    assert.equal(nonOwnedFeature._isOwnedPlaylist(), false);
+});

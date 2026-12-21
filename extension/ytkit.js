@@ -4047,7 +4047,7 @@ const STORAGE_KEYS = Object.freeze({
     // feature goes through these so neither shape goes dark.
     const PLAYLIST_PAGE = 'ytd-browse[page-subtype="playlist"]';
     const PLAYLIST_PAGE_ROW_SELECTOR = `ytd-playlist-video-renderer, ${PLAYLIST_PAGE} yt-lockup-view-model`;
-    const PLAYLIST_ROW_MENU_BUTTON_SELECTOR = '#menu yt-icon-button button, #menu button[aria-label*="Action menu"], .ytLockupMetadataViewModelMenuButton button';
+    const PLAYLIST_ROW_MENU_BUTTON_SELECTOR = '#menu yt-icon-button button, #menu ytd-menu-renderer button, #menu yt-button-shape button, .ytLockupMetadataViewModelMenuButton button';
     const PLAYLIST_MENU_ITEM_SELECTOR = 'ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model';
 
     // A feed card's three-dot menu, in both card shapes (captured signed in,
@@ -12007,17 +12007,17 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return (value || '').replace(/\s+/g, ' ').trim().toLowerCase();
             },
             _badgeHasMembersOnlyText(node) {
-                return this._normalizeText(node?.textContent).includes('members only');
+                const badgeText = `${node?.textContent || ''} ${node?.getAttribute?.('aria-label') || ''}`;
+                return this._normalizeText(badgeText).includes('members only');
             },
             // The badge's words follow the page language ("Nur für
             // Kanalmitglieder" under hl=de, checked live 2026-12-18), so its
             // commerce style is what marks a members-only card in every
-            // language. The English words stay as a fallback for older markup.
+            // language. The badge-node text check stays as a fallback for older markup.
             _membersBadgeSelector: 'badge-shape.ytBadgeShapeCommerce, .badge-shape-wiz--commerce, .badge-style-type-members-only',
             _isMembersOnlyCard(card) {
                 if (!(card instanceof Element)) return false;
                 if (card.querySelector(this._membersBadgeSelector)) return true;
-                if (card.matches('[aria-label*="members only" i]') || card.querySelector('[aria-label*="members only" i]')) return true;
 
                 const badgeNodes = card.querySelectorAll([
                     'badge-shape .ytBadgeShapeText',
@@ -13598,6 +13598,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             _isJumpAheadNode(node) {
                 if (!(node instanceof Element)) return false;
+                if (node.matches?.('.ytp-jump-ahead-button, .ytp-suggested-action-badge--jump-ahead, [class*="jump-ahead" i]')) {
+                    return true;
+                }
                 return this._collectCandidateText(node).some((value) => this._matchesJumpAheadText(value));
             },
             _resolveHideTarget(node) {
@@ -13656,18 +13659,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             init() {
                 const css = `
-                    #movie_player button[aria-label*="Jump ahead" i],
-                    #movie_player [role="button"][aria-label*="Jump ahead" i],
+                    #movie_player .ytp-jump-ahead-button,
+                    #movie_player .ytp-suggested-action-badge--jump-ahead,
+                    #movie_player [class*="jump-ahead" i],
                     #movie_player [title*="Jump ahead" i],
                     #movie_player [data-tooltip-title*="Jump ahead" i],
-                    #movie_player [aria-label*="commonly skipped section" i],
                     #movie_player [title*="commonly skipped section" i],
                     #movie_player [data-tooltip-title*="commonly skipped section" i],
-                    .html5-video-player button[aria-label*="Jump ahead" i],
-                    .html5-video-player [role="button"][aria-label*="Jump ahead" i],
+                    .html5-video-player .ytp-jump-ahead-button,
+                    .html5-video-player .ytp-suggested-action-badge--jump-ahead,
+                    .html5-video-player [class*="jump-ahead" i],
                     .html5-video-player [title*="Jump ahead" i],
                     .html5-video-player [data-tooltip-title*="Jump ahead" i],
-                    .html5-video-player [aria-label*="commonly skipped section" i],
                     .html5-video-player [title*="commonly skipped section" i],
                     .html5-video-player [data-tooltip-title*="commonly skipped section" i] {
                         display: none !important;
@@ -20313,7 +20316,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     '#comments #sort-menu button, ' +
                     '#comments [slot="toolbar"] tp-yt-paper-button, ' +
                     '#comments [slot="toolbar"] button, ' +
-                    '#comments button[aria-label*="Sort comments"]'
+                    '#comments yt-sort-filter-sub-menu-renderer tp-yt-paper-button, ' +
+                    '#comments yt-sort-filter-sub-menu-renderer button'
                 );
                 if (!sortMenu) return;
                 // Never toggle or dismiss a popup the user already has open.
@@ -21124,8 +21128,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const selectors = [
                     'like-button-view-model button',
                     '#segmented-like-button button',
-                    'ytd-toggle-button-renderer.style-scope.ytd-menu-renderer button[aria-label*="like" i]',
-                    'ytd-segmented-like-dislike-button-renderer button[aria-label*="like" i]:not([aria-label*="dislike" i])'
+                    'segmented-like-dislike-button-view-model button:first-child',
+                    'ytd-segmented-like-dislike-button-renderer like-button-view-model button',
+                    'ytd-segmented-like-dislike-button-renderer ytd-toggle-button-renderer:first-child button',
+                    'ytd-watch-metadata #top-level-buttons-computed ytd-toggle-button-renderer:first-child button'
                 ];
                 for (const sel of selectors) {
                     const btn = document.querySelector(sel);
@@ -27306,7 +27312,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     || null;
             },
             _getLikeButton() {
-                return document.querySelector('like-button-view-model button, ytd-toggle-button-renderer:first-child button[aria-label*="like" i]:not([aria-label*="dislike" i]), segmented-like-dislike-button-view-model button:first-child');
+                return document.querySelector(
+                    'like-button-view-model button, ' +
+                    '#segmented-like-button button, ' +
+                    'segmented-like-dislike-button-view-model button:first-child, ' +
+                    'ytd-segmented-like-dislike-button-renderer ytd-toggle-button-renderer:first-child button, ' +
+                    'ytd-watch-metadata #top-level-buttons-computed ytd-toggle-button-renderer:first-child button'
+                );
             },
             _getLikeCount(button) {
                 if (!button) return 0;
@@ -34082,14 +34094,28 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _navRule: null,
             _styleEl: null,
             _isOwnedPlaylist() {
-                // The "playlist actions" menu is only rendered when the
-                // logged-in user owns the playlist — use it as the owner probe.
-                return !!document.querySelector(
-                    'ytd-playlist-header-renderer ytd-button-renderer[aria-label*="Edit"], ' +
-                    'ytd-playlist-header-renderer yt-button-shape button[aria-label*="Remove videos"], ' +
-                    `${PLAYLIST_PAGE} yt-page-header-renderer button[aria-label*="Edit"], ` +
-                    `${PLAYLIST_PAGE} yt-page-header-renderer button[aria-label*="Remove videos"]`
+                // Editable playlist markers (is-editable / can-reorder flags and
+                // visible non-hidden edit/privacy/reorder controls) only render
+                // shown when the signed-in user owns the playlist, in every UI language.
+                const activePage = `${PLAYLIST_PAGE}:not([hidden])`;
+                const marker = document.querySelector(
+                    `${activePage} ytd-playlist-header-renderer[is-editable]:not([hidden]), ` +
+                    `${activePage} ytd-playlist-video-list-renderer[is-editable]:not([hidden]), ` +
+                    `${activePage} ytd-playlist-video-list-renderer[can-reorder]:not([hidden]), ` +
+                    `${activePage} ytd-playlist-header-renderer #edit-button:not([hidden]), ` +
+                    `${activePage} ytd-playlist-header-renderer ytd-inline-form-renderer:not([hidden]), ` +
+                    `${activePage} ytd-playlist-header-renderer #privacy-form:not([hidden]), ` +
+                    `${activePage} ytd-playlist-video-renderer #reorder:not([hidden]), ` +
+                    `${activePage} yt-page-header-renderer [is-editable]:not([hidden]), ` +
+                    `${activePage} yt-page-header-renderer yt-editable-text-view-model:not([hidden]), ` +
+                    `${activePage} yt-page-header-renderer #edit-button:not([hidden]), ` +
+                    'ytd-playlist-header-renderer[is-editable]:not([hidden]), ' +
+                    'ytd-playlist-video-list-renderer[is-editable]:not([hidden]), ' +
+                    'ytd-playlist-video-list-renderer[can-reorder]:not([hidden])'
                 );
+                if (!marker) return false;
+                if (marker.hidden === true || marker.hasAttribute?.('hidden')) return false;
+                return true;
             },
             _attachOverlays() {
                 if (!this._isOwnedPlaylist()) return;
