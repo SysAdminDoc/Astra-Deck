@@ -7202,9 +7202,140 @@ const STORAGE_KEYS = Object.freeze({
     // Returns true once init has started. An init that returns a promise is
     // reported as starting until it settles, and the outcome lands on
     // feature._initSettled ({ ok, error }). A destroy or a newer init bumps
+    let _pageScopedFeatures = null;
+
+    function createLazyFeatureEntry(lazyModules, buildReal, descriptor) {
+        const ready = buildReal();
+        if (ready) return ready;
+        const canLoadOnDemand = typeof globalThis.YTKitCore?.ensureFeatureModule === 'function';
+        return {
+            ...descriptor,
+            _lazyModules: Object.freeze([...lazyModules]),
+            _materialize: buildReal,
+            // Only mark unavailable when the extension lazy loader is absent
+            // (e.g. userscript with a genuinely missing module); deferred
+            // features stay eligible for Theater Split layout holds until load.
+            ...(canLoadOnDemand ? {} : { _moduleUnavailable: true }),
+            init() { DebugManager.log(descriptor.id, 'Feature module unavailable'); },
+            destroy() {}
+        };
+    }
+
+    function swapMaterializedFeature(stub, realFeature) {
+        if (!stub || !realFeature || realFeature._moduleUnavailable) return null;
+        const lists = [
+            typeof features !== 'undefined' ? features : null,
+            typeof liveFeatureList !== 'undefined' ? liveFeatureList : null,
+            typeof toggleFeatureList !== 'undefined' ? toggleFeatureList : null,
+            _pageScopedFeatures
+        ];
+        for (const list of lists) {
+            if (!Array.isArray(list)) continue;
+            const idx = list.indexOf(stub);
+            if (idx !== -1) list[idx] = realFeature;
+        }
+        if (typeof featureIndex !== 'undefined' && featureIndex && realFeature.id) {
+            featureIndex.set(realFeature.id, realFeature);
+        }
+        return realFeature;
+    }
+
+    function materializeLazyFeature(stub) {
+        if (!stub || !Array.isArray(stub._lazyModules) || typeof stub._materialize !== 'function') {
+            return Promise.resolve(stub || null);
+        }
+        const already = typeof featureIndex !== 'undefined' && stub.id ? featureIndex.get(stub.id) : null;
+        if (already && already !== stub && !already._lazyModules) {
+            return Promise.resolve(already);
+        }
+        if (stub._lazyLoadPromise) return stub._lazyLoadPromise;
+        const ensure = globalThis.YTKitCore?.ensureFeatureModule;
+        if (typeof ensure !== 'function') return Promise.resolve(null);
+        stub._lazyLoadPromise = (async () => {
+            for (const modulePath of stub._lazyModules) {
+                const loaded = await ensure(modulePath);
+                if (!loaded) return null;
+            }
+            const loadedSet = new Set(stub._lazyModules);
+            // Also materialize any sibling stubs that share a newly loaded
+            // module (e.g. returnDislike alongside returnDislikeOnCards) so
+            // cross-feature lookups find the real provider immediately.
+            if (typeof features !== 'undefined' && Array.isArray(features)) {
+                for (let i = 0; i < features.length; i += 1) {
+                    const candidate = features[i];
+                    if (!candidate || candidate === stub || !Array.isArray(candidate._lazyModules)) continue;
+                    if (typeof candidate._materialize !== 'function') continue;
+                    if (!candidate._lazyModules.some((m) => loadedSet.has(m))) continue;
+                    if (typeof featureIndex !== 'undefined' && candidate.id && featureIndex.get(candidate.id) !== candidate) {
+                        continue;
+                    }
+                    const siblingReal = candidate._materialize();
+                    if (siblingReal && !siblingReal._moduleUnavailable) {
+                        swapMaterializedFeature(candidate, siblingReal);
+                    }
+                }
+            }
+            // Re-check after await in case a concurrent sibling call already
+            // materialized this stub while ensureFeatureModule was in flight.
+            const liveNow = typeof featureIndex !== 'undefined' && stub.id ? featureIndex.get(stub.id) : null;
+            if (liveNow && liveNow !== stub && !liveNow._lazyModules) {
+                return liveNow;
+            }
+            const realFeature = stub._materialize();
+            return swapMaterializedFeature(stub, realFeature);
+        })().finally(() => { stub._lazyLoadPromise = null; });
+        return stub._lazyLoadPromise;
+    }
+
     // the generation, so old work settling late changes nothing.
     function initFeatureLifecycle(feature, source = 'runtime') {
         if (!feature || feature._arrayKey) return false;
+        const liveFeature = (typeof featureIndex !== 'undefined' && feature.id && featureIndex.get(feature.id)) || feature;
+        feature = liveFeature;
+        if (Array.isArray(feature._lazyModules)
+            && typeof feature._materialize === 'function'
+            && typeof globalThis.YTKitCore?.ensureFeatureModule === 'function') {
+            const generation = feature._lifecycleGeneration = (feature._lifecycleGeneration || 0) + 1;
+            feature._initialized = true;
+            updateFeatureHealth(feature, 'starting', source);
+            feature._initSettled = materializeLazyFeature(feature).then((realFeature) => {
+                if (feature._lifecycleGeneration !== generation || !feature._initialized) {
+                    return { ok: false, error: null };
+                }
+                feature._initialized = false;
+                if (!realFeature) {
+                    feature._moduleUnavailable = true;
+                    if (feature.id === 'stickyVideo' && typeof syncTheaterSplitLayoutHold === 'function') {
+                        syncTheaterSplitLayoutHold();
+                    }
+                    const loadError = new Error(`Lazy feature module failed to load for "${feature.id}"`);
+                    updateFeatureHealth(feature, 'init-error', source, loadError);
+                    return { ok: false, error: loadError };
+                }
+                if (realFeature.id === 'stickyVideo' && typeof syncTheaterSplitLayoutHold === 'function') {
+                    syncTheaterSplitLayoutHold();
+                }
+                if (!shouldFeatureBeActive(realFeature, appState.settings, appState.currentPage)) {
+                    updateFeatureHealth(realFeature, 'destroyed', source);
+                    return { ok: false, error: null };
+                }
+                try {
+                    initFeatureLifecycle(realFeature, source);
+                } catch (initError) {
+                    return { ok: false, error: initError };
+                }
+                if (realFeature._initSettled) return realFeature._initSettled;
+                return { ok: true, error: null };
+            }, (error) => {
+                if (feature._lifecycleGeneration !== generation || !feature._initialized) {
+                    return { ok: false, error: null };
+                }
+                feature._initialized = false;
+                updateFeatureHealth(feature, 'init-error', source, error);
+                return { ok: false, error };
+            });
+            return true;
+        }
         const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
         const generation = feature._lifecycleGeneration = (feature._lifecycleGeneration || 0) + 1;
         feature._initSettled = null;
@@ -7285,20 +7416,26 @@ const STORAGE_KEYS = Object.freeze({
         if (!feature || feature._arrayKey) return false;
         const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
         feature._lifecycleGeneration = (feature._lifecycleGeneration || 0) + 1;
-        try {
-            feature.destroy?.();
+        const live = (typeof featureIndex !== 'undefined' && feature.id && featureIndex.get(feature.id)) || feature;
+        if (live !== feature) {
             feature._initialized = false;
+            live._lifecycleGeneration = (live._lifecycleGeneration || 0) + 1;
+        }
+        try {
+            live.destroy?.();
+            live._initialized = false;
             const elapsed = typeof performance !== 'undefined' ? performance.now() - t0 : 0;
-            updateFeatureHealth(feature, 'destroyed', source, null, elapsed);
+            updateFeatureHealth(live, 'destroyed', source, null, elapsed);
             return true;
         } catch (error) {
-            updateFeatureHealth(feature, 'destroy-error', source, error);
+            updateFeatureHealth(live, 'destroy-error', source, error);
             throw error;
         }
     }
 
     function safeDestroyFeature(feature, source = 'runtime') {
-        if (!feature?._initialized) return;
+        const live = (typeof featureIndex !== 'undefined' && feature?.id && featureIndex.get(feature.id)) || feature;
+        if (!feature?._initialized && !live?._initialized) return;
         try {
             destroyFeatureLifecycle(feature, source);
         } catch (error) {
@@ -7308,12 +7445,13 @@ const STORAGE_KEYS = Object.freeze({
     }
 
     function safeInitFeature(feature, source = 'runtime') {
-        if (!feature || feature._initialized) return;
+        const live = (typeof featureIndex !== 'undefined' && feature?.id && featureIndex.get(feature.id)) || feature;
+        if (!live || live._initialized) return;
         try {
-            initFeatureLifecycle(feature, source);
+            initFeatureLifecycle(live, source);
         } catch (error) {
-            console.warn(`[YTKit] Feature init failed during ${source}:`, feature.id, error);
-            DebugManager.log('Runtime', `Init failed for "${feature.id}" during ${source}: ${error.message}`);
+            console.warn(`[YTKit] Feature init failed during ${source}:`, live.id, error);
+            DebugManager.log('Runtime', `Init failed for "${live.id}" during ${source}: ${error.message}`);
         }
     }
 
@@ -12291,7 +12429,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         }),
         cssFeature('hideDescriptionRow', 'Hide Description', 'Remove the video description panel below the player', 'Watch Page', 'file-minus',
             'ytd-watch-metadata #bottom-row'),
-        (globalThis.YTKitFeatures?.stickyVideo?.createStickyVideoFeature?.({
+        createLazyFeatureEntry([
+            'features/sticky-video-styles/index.js',
+            'features/sticky-video-autoscroll/index.js',
+            'features/sticky-video-chat/index.js',
+            'features/sticky-video-header/index.js',
+            'features/sticky-video/index.js'
+        ], () => globalThis.YTKitFeatures?.stickyVideo?.createStickyVideoFeature?.({
             PageTypes,
             VideoTypeDetector,
             getVideoId,
@@ -12308,27 +12452,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             addNavigateRule,
             removeNavigateRule,
             t
-        }) || {
+        }), {
             // Descriptor only. The behaviour lives in
-            // extension/features/sticky-video/index.js, which is where it was
-            // peeled to - this used to be a second, hand-synchronised copy of
-            // the whole feature (316,911 bytes, 133 behaviour properties) that
-            // every page load parsed and then discarded via the || above.
-            //
-            // If the module genuinely fails to load, Theater Split is inert
-            // and says so in the log. That is the better failure: a stale
-            // divergent copy silently taking over is how a fix applied to one
-            // file and not the other reaches users.
+            // extension/features/sticky-video/index.js and its 4 companion
+            // modules, loaded on demand when Theater Split is enabled.
             id: 'stickyVideo',
-            // An inert split holds no classic layout and keeps no early switch.
-            _moduleUnavailable: true,
             name: t('feature_stickyVideo_name', 'Theater Split'),
             description: t('feature_stickyVideo_desc', 'Fullscreen video on watch pages. Scroll down to reveal comments side-by-side. Scroll back to top to return to fullscreen.'),
             group: 'Watch Page',
             icon: 'picture-in-picture-2',
-            pages: [PageTypes.WATCH],
-            init() { DebugManager.log('StickyVideo', 'Feature module unavailable'); },
-            destroy() {}
+            pages: [PageTypes.WATCH]
         }),
 
         // ─── Quality ───
@@ -17766,7 +17899,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             }
         },
 
-        (globalThis.YTKitFeatures?.createVideoInsightsFeature?.({
+        createLazyFeatureEntry(['features/video-insights/index.js'], () => globalThis.YTKitFeatures?.createVideoInsightsFeature?.({
             PageTypes,
             DiagnosticLog,
             ExternalApiHealth,
@@ -17788,7 +17921,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             isWatchPagePath,
             t,
             documentRef: document
-        }) || {
+        }), {
             id: 'videoInsights',
             // i18n-static: resolved through feature_videoInsights_name at runtime
             name: 'Video Insights',
@@ -17796,9 +17929,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: 'Reveal category, exact upload date, channel ID, and published tags from YouTube page metadata, with a bounded GitHub-full fallback.',
             group: 'Watch Page',
             icon: 'info',
-            pages: [PageTypes.WATCH],
-            init() {},
-            destroy() {}
+            pages: [PageTypes.WATCH]
         }),
 
         // ─── v3.2.0: Medium Effort ───
@@ -19694,27 +19825,32 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() { DebugManager.log('VideoNotes', 'Feature module unavailable'); },
             destroy() {}
         }),
-        ...(globalThis.YTKitFeatures?.replayChatDensity?.createReplayChatDensityFeature
-            ? [globalThis.YTKitFeatures.replayChatDensity.createReplayChatDensityFeature({
-                PageTypes,
-                appState,
-                addNavigateRule,
-                removeNavigateRule,
-                addMutationRule,
-                removeMutationRule,
-                addScopedMutationRule,
-                removeScopedMutationRule,
-                getMainVideoElement,
-                getPlayerProgressBar,
-                getPlayerResponse: () => (typeof _rw !== 'undefined' && _rw ? _rw.ytInitialPlayerResponse : null),
-                getVideoId,
-                injectStyle,
-                isWatchPagePath,
-                t,
-                documentRef: document,
-                windowRef: window
-            })]
-            : []),
+        createLazyFeatureEntry(['features/replay-chat-density/index.js'], () => globalThis.YTKitFeatures?.replayChatDensity?.createReplayChatDensityFeature?.({
+            PageTypes,
+            appState,
+            addNavigateRule,
+            removeNavigateRule,
+            addMutationRule,
+            removeMutationRule,
+            addScopedMutationRule,
+            removeScopedMutationRule,
+            getMainVideoElement,
+            getPlayerProgressBar,
+            getPlayerResponse: () => (typeof _rw !== 'undefined' && _rw ? _rw.ytInitialPlayerResponse : null),
+            getVideoId,
+            injectStyle,
+            isWatchPagePath,
+            t,
+            documentRef: document,
+            windowRef: window
+        }), {
+            id: 'replayChatDensity',
+            name: t('feature_replayChatDensity_name', 'Replay Chat Density'),
+            description: t('feature_replayChatDensity_desc', 'Show an optional activity sparkline above the progress bar for videos with replay chat, with click-to-seek highlights.'),
+            group: 'Video Player',
+            icon: 'activity',
+            pages: [PageTypes.WATCH]
+        }),
         {
             id: 'blueLightFilter',
             name: 'Blue Light Filter',
@@ -22258,21 +22394,19 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._styleEl?.remove(); this._styleEl = null;
             }
         },
-        (globalThis.YTKitFeatures?.stickyChat?.createStickyChatFeature?.({
+        createLazyFeatureEntry(['features/sticky-chat/index.js'], () => globalThis.YTKitFeatures?.stickyChat?.createStickyChatFeature?.({
             storageReadJSON,
             storageWriteJSON,
             injectStyle,
             addNavigateRule,
             removeNavigateRule,
             t
-        }) || {
+        }), {
             id: 'stickyChat',
             name: 'Sticky Live Chat',
             description: 'Keeps the live chat panel pinned at the top of the sidebar when scrolling',
             group: 'Live Chat',
-            icon: 'message-circle',
-            init() { DebugManager.log('StickyChat', 'Feature module unavailable'); },
-            destroy() {}
+            icon: 'message-circle'
         }),
         ...(globalThis.YTKitFeatures?.classicWatchLayout?.createClassicWatchLayoutFeatures?.({
             injectStyle,
@@ -28067,7 +28201,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (this._handler) { document.removeEventListener('click', this._handler, true); this._handler = null; }
             }
         },
-        (globalThis.YTKitFeatures?.createSearchWhileWatchingFeature?.({
+        createLazyFeatureEntry(['features/search-while-watching/index.js'], () => globalThis.YTKitFeatures?.createSearchWhileWatchingFeature?.({
             appState,
             extensionFetchText,
             isWatchPagePath,
@@ -28079,14 +28213,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             documentRef: document,
             windowRef: window,
             t
-        }) || {
+        }), {
             id: 'searchWhileWatching',
             name: t('feature_searchWhileWatching_name', 'Search While Watching'),
             description: t('feature_searchWhileWatching_desc', 'Show YouTube search results in a lightweight watch-page panel without interrupting playback.'),
             group: 'Content',
-            icon: 'search',
-            init() {},
-            destroy() {}
+            icon: 'search'
         }),
 
         // ═══════════════════════════════════════════════════════════════
@@ -29274,7 +29406,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 removeNavigateRule('shortsAutoAdvance');
             }
         },
-        (globalThis.YTKitFeatures?.shortsControls?.createStopShortsLoopingFeature?.({
+        createLazyFeatureEntry(['features/shorts-controls/index.js'], () => globalThis.YTKitFeatures?.shortsControls?.createStopShortsLoopingFeature?.({
             PageTypes,
             appState,
             addMutationRule,
@@ -29282,29 +29414,25 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             addNavigateRule,
             removeNavigateRule,
             t
-        }) || {
+        }), {
             id: 'stopShortsLooping',
             name: t('feature_stopShortsLooping_name', 'Stop Shorts Looping'),
             description: t('feature_stopShortsLooping_desc', 'Pause Shorts on their final frame instead of looping, while keeping manual replay and Shorts Auto-Advance working.'),
             group: 'Content',
             icon: 'pause-circle',
-            pages: [PageTypes.SHORTS],
-            init() { DebugManager.log('StopShortsLooping', 'Feature module unavailable'); },
-            destroy() {}
+            pages: [PageTypes.SHORTS]
         }),
-        (globalThis.YTKitFeatures?.shortsControls?.createHideShortsShopStickersFeature?.({
+        createLazyFeatureEntry(['features/shorts-controls/index.js'], () => globalThis.YTKitFeatures?.shortsControls?.createHideShortsShopStickersFeature?.({
             PageTypes,
             injectStyle,
             t
-        }) || {
+        }), {
             id: 'hideShortsShopStickers',
             name: t('feature_hideShortsShopStickers_name', 'Hide Shorts Shop Stickers'),
             description: t('feature_hideShortsShopStickers_desc', 'Hide Shop stickers, disclosure tags, and product cards overlaid on YouTube Shorts.'),
             group: 'Content',
             icon: 'eye-off',
-            pages: [PageTypes.SHORTS],
-            init() { DebugManager.log('HideShortsShopStickers', 'Feature module unavailable'); },
-            destroy() {}
+            pages: [PageTypes.SHORTS]
         }),
 
         // ── Theme Accent Color ──
@@ -34202,7 +34330,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._navRule = null;
             }
         },
-        (globalThis.YTKitFeatures?.filmotTitleRestore?.createFilmotTitleRestoreFeature?.({
+        createLazyFeatureEntry(['features/filmot-title-restore/index.js'], () => globalThis.YTKitFeatures?.filmotTitleRestore?.createFilmotTitleRestoreFeature?.({
             DiagnosticLog,
             ExternalApiHealth,
             addNavigateRule,
@@ -34218,15 +34346,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             rowSelector: PLAYLIST_PAGE_ROW_SELECTOR,
             PageTypes,
             t
-        }) || {
+        }), {
             id: 'filmotTitleRestore',
             name: t('feature_filmotTitleRestore_name', 'Restore Deleted Video Titles'),
             description: t('feature_filmotTitleRestore_desc', 'Puts titles back on deleted and private videos in a playlist, after you turn on Show unavailable videos in the playlist\'s menu. Sends those video IDs to Filmot using your own API key, set in the toolbar popup. Without a key, each row links to Filmot\'s page for that video.'),
             group: 'Playlists',
             icon: 'history',
-            pages: [PageTypes.PLAYLIST],
-            init() { DebugManager.log('FilmotTitleRestore', 'Feature module unavailable'); },
-            destroy() {}
+            pages: [PageTypes.PLAYLIST]
         }),
         {
             id: 'watchLaterCleanup',
@@ -37284,7 +37410,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         //  RETURN YOUTUBE DISLIKE — Cached, rate-limited
         // ═══════════════════════════════════════════════════════════════════
-        (globalThis.YTKitFeatures?.createReturnDislikeFeature?.({
+        createLazyFeatureEntry(['features/return-dislike/index.js'], () => globalThis.YTKitFeatures?.createReturnDislikeFeature?.({
             appState,
             DebugManager,
             DiagnosticLog,
@@ -37301,25 +37427,20 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             injectStyle,
             PageTypes,
             t
-        }) || {
+        }), {
             // Descriptor only. The behaviour lives in
-            // extension/features/return-dislike/index.js. This used to be a
-            // second, hand-synchronised copy of the whole feature (17,568
-            // bytes, 31 properties) that every page load parsed and then
-            // discarded via the || above.
+            // extension/features/return-dislike/index.js, loaded on demand.
             id: 'returnDislike',
             name: t('feature_returnDislike_name', 'Return YouTube Dislike'),
             description: t('feature_returnDislike_desc', 'Restore an estimated dislike count via the public Return YouTube Dislike API. Cached locally; respects a 100 req/min budget. No cookies sent. Off by default.'),
             group: 'Ratings',
             icon: 'thumbs-down',
-            pages: [PageTypes.WATCH, PageTypes.SHORTS || 'shorts'],
-            init() { DebugManager.log('ReturnDislike', 'Feature module unavailable'); },
-            destroy() {}
+            pages: [PageTypes.WATCH, PageTypes.SHORTS || 'shorts']
         }),
         // ═══════════════════════════════════════════════════════════════════
         //  THUMBNAIL LIKE-RATIO BARS — Visible cards, shared RYD cache
         // ═══════════════════════════════════════════════════════════════════
-        (globalThis.YTKitFeatures?.createReturnDislikeCardsFeature?.({
+        createLazyFeatureEntry(['features/return-dislike/index.js'], () => globalThis.YTKitFeatures?.createReturnDislikeCardsFeature?.({
             ExternalApiHealth,
             DiagnosticLog,
             getProvider: () => features.find((feature) => feature?.id === 'returnDislike'),
@@ -37332,14 +37453,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             documentRef: document,
             IntersectionObserverCtor: globalThis.IntersectionObserver,
             t
-        }) || {
+        }), {
             id: 'returnDislikeOnCards',
             name: t('feature_returnDislikeOnCards_name', 'Thumbnail Like-Ratio Bars'),
             description: t('feature_returnDislikeOnCards_desc', 'Show an estimated like-ratio bar on visible video thumbnails, using the same bounded Return YouTube Dislike cache.'),
             group: 'Ratings',
-            icon: 'thumbs-up',
-            init() {},
-            destroy() {}
+            icon: 'thumbs-up'
         }),
         // ═══════════════════════════════════════════════════════════════════
         //  ANTI-TRANSLATE AUDIO TRACK — Force original-language audio
@@ -38144,7 +38263,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         //  SUBSCRIPTION MANAGER — Local groups + sort + new-since markers
         // ═══════════════════════════════════════════════════════════════════
-        (globalThis.YTKitFeatures?.subscriptionGroups?.createSubscriptionGroupsFeature?.({
+        createLazyFeatureEntry(['features/subscription-groups/index.js'], () => globalThis.YTKitFeatures?.subscriptionGroups?.createSubscriptionGroupsFeature?.({
             PageTypes,
             appState,
             injectStyle,
@@ -38168,18 +38287,15 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             MediaDLManager,
             extensionFetchJson,
             t
-        }) || {
+        }), {
             // Descriptor only. The behaviour lives in
-            // extension/features/subscription-groups/index.js. This used to
-            // duplicate the full runtime, so every fix had to land twice.
+            // extension/features/subscription-groups/index.js, loaded on demand.
             id: 'subscriptionGroups',
             name: t('feature_subscriptionGroups_name', 'Subscription Groups'),
             description: t('feature_subscriptionGroups_desc', 'PocketTube-grade local groups for your subscriptions feed. Create named groups, add channels via the Edit Channels panel, sort by date/duration/unwatched/new-since-last-visit, and back up or migrate groups with JSON, CSV, or OPML. Import also reads the subscriptions you export from Google Takeout or NewPipe.'),
             group: 'Subscriptions',
             icon: 'folder-tree',
-            pages: [PageTypes.SUBSCRIPTIONS],
-            init() { DebugManager.log('SubGroups', 'Feature module unavailable'); },
-            destroy() {}
+            pages: [PageTypes.SUBSCRIPTIONS]
         }),
         // ═══════════════════════════════════════════════════════════════════
         //  LOCAL AI SUMMARY — Chrome built-in ai.summarizer when available
@@ -50320,6 +50436,7 @@ html:not([dark]) .ytkit-sb-channel-chip {
             // navigation (twice per feature) that did nothing on a clean
             // install where every feature is off.
             const pageScopedFeatures = liveFeatureList.filter((f) => !f._arrayKey && f.pages);
+            _pageScopedFeatures = pageScopedFeatures;
             addNavigateRule('_pageChangeTracker', () => {
                 const newPage = getCurrentPage();
                 if (newPage === appState.currentPage) return;

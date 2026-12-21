@@ -204,6 +204,51 @@
         "features/settings-panel/index.js"
     ]
     );
+    const LAZY_SETTINGS_MODULES = Object.freeze(
+    {
+        "features/sticky-video-styles/index.js": [
+            "stickyVideo"
+        ],
+        "features/sticky-video-autoscroll/index.js": [
+            "stickyVideo"
+        ],
+        "features/sticky-video-chat/index.js": [
+            "stickyVideo"
+        ],
+        "features/sticky-video-header/index.js": [
+            "stickyVideo"
+        ],
+        "features/sticky-video/index.js": [
+            "stickyVideo"
+        ],
+        "features/sticky-chat/index.js": [
+            "stickyChat"
+        ],
+        "features/subscription-groups/index.js": [
+            "subscriptionGroups"
+        ],
+        "features/return-dislike/index.js": [
+            "returnDislike",
+            "returnDislikeOnCards"
+        ],
+        "features/replay-chat-density/index.js": [
+            "replayChatDensity"
+        ],
+        "features/search-while-watching/index.js": [
+            "searchWhileWatching"
+        ],
+        "features/video-insights/index.js": [
+            "videoInsights"
+        ],
+        "features/shorts-controls/index.js": [
+            "stopShortsLooping",
+            "hideShortsShopStickers"
+        ],
+        "features/filmot-title-restore/index.js": [
+            "filmotTitleRestore"
+        ]
+    }
+    );
     const extensionRuntime = globalThis.chrome?.runtime || globalThis.browser?.runtime;
     const getURL = extensionRuntime?.getURL;
 
@@ -275,8 +320,16 @@
     // scripts/generate-runtime-bootstrap.js.
     const shouldLoadFeature = (modulePath, settings) => {
         const keys = FEATURE_SETTINGS[modulePath];
-        return !(Array.isArray(keys) && keys.length
-            && keys.every((key) => Object.hasOwn(settings, key) && settings[key] === false));
+        if (Array.isArray(keys) && keys.length
+            && keys.every((key) => Object.hasOwn(settings, key) && settings[key] === false)) {
+            return false;
+        }
+        const lazyKeys = LAZY_SETTINGS_MODULES[modulePath];
+        if (Array.isArray(lazyKeys) && lazyKeys.length
+            && lazyKeys.every((key) => settings[key] !== true)) {
+            return false;
+        }
+        return true;
     };
 
     // Per-stage attribution. loadRuntime is four serial awaits and, until this
@@ -340,7 +393,9 @@
     const lazyFeatureLoads = new Map();
     let lazyFeatureTries = 0;
     const ensureFeatureModule = (modulePath) => {
-        if (!LAZY_FEATURE_MODULES.includes(modulePath)) return Promise.resolve(false);
+        const allowed = LAZY_FEATURE_MODULES.includes(modulePath)
+            || Object.hasOwn(LAZY_SETTINGS_MODULES, modulePath);
+        if (!allowed) return Promise.resolve(false);
         let pending = lazyFeatureLoads.get(modulePath);
         if (!pending) {
             const query = lazyFeatureTries ? '?lazy=' + lazyFeatureTries : '';

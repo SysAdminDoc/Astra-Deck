@@ -13,7 +13,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { loadDeclarations } = require('./helpers/monolith');
-const { LAZY_FEATURE_MODULES } = require('../scripts/generate-runtime-bootstrap.js');
+const { LAZY_FEATURE_MODULES, LAZY_SETTINGS_MODULES } = require('../scripts/generate-runtime-bootstrap.js');
 
 const repoRoot = path.join(__dirname, '..');
 const bootstrapSource = fs.readFileSync(path.join(repoRoot, 'extension', 'runtime-bootstrap.js'), 'utf8');
@@ -23,7 +23,7 @@ const PANEL = 'features/settings-panel/index.js';
  * Runs extension/runtime-bootstrap.js with every module it imports replaced by
  * a file that records its own path. `failing` names modules that throw.
  */
-async function bootRuntime({ failing = new Set() } = {}) {
+async function bootRuntime({ failing = new Set(), settings = {} } = {}) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-lazy-'));
     const stamp = `${Date.now()}${Math.random().toString(16).slice(2)}`;
     const previous = { chrome: globalThis.chrome, core: globalThis.YTKitCore, state: globalThis.__ytkitRuntimeBootstrap };
@@ -49,7 +49,7 @@ async function bootRuntime({ failing = new Set() } = {}) {
         runtime: {
             getURL: (modulePath) => `${pathToFileURL(path.join(dir, 'record.mjs')).href}?m=${encodeURIComponent(modulePath)}&t=${stamp}-${attempt++}`
         },
-        storage: { local: { get: (_key, callback) => callback({ ytSuiteSettings: {} }) } }
+        storage: { local: { get: (_key, callback) => callback({ ytSuiteSettings: settings }) } }
     };
     const errors = [];
     const originalError = console.error;
@@ -244,4 +244,193 @@ test('two quick clicks share one load', async () => {
     release();
     await Promise.all([first, second]);
     assert.equal(asks, 1);
+});
+
+test('default-off LAZY_SETTINGS_MODULES skip startup when off and load eagerly when enabled', async () => {
+    const offRun = await bootRuntime({ settings: {} });
+    try {
+        for (const modulePath of Object.keys(LAZY_SETTINGS_MODULES)) {
+            assert.ok(!offRun.loaded.includes(modulePath), `${modulePath} must be skipped on default startup`);
+        }
+        assert.equal(await offRun.core.ensureFeatureModule('features/sticky-video/index.js'), true,
+            'a skipped LAZY_SETTINGS_MODULES entry must load on demand via ensureFeatureModule');
+        assert.equal(
+            offRun.loaded.filter((m) => m === 'features/sticky-video/index.js').length,
+            1
+        );
+    } finally {
+        offRun.cleanup();
+    }
+
+    const onRun = await bootRuntime({ settings: { stickyVideo: true } });
+    try {
+        for (const modulePath of [
+            'features/sticky-video-styles/index.js',
+            'features/sticky-video-autoscroll/index.js',
+            'features/sticky-video-chat/index.js',
+            'features/sticky-video-header/index.js',
+            'features/sticky-video/index.js'
+        ]) {
+            assert.ok(onRun.loaded.includes(modulePath), `${modulePath} must load eagerly when stickyVideo is true`);
+        }
+        assert.ok(!onRun.loaded.includes('features/subscription-groups/index.js'),
+            'unrelated default-off modules stay skipped when only stickyVideo is enabled');
+    } finally {
+        onRun.cleanup();
+    }
+});
+
+test('lazy feature off-to-on materialization swaps in the real feature, materializes siblings, and honors cancellation', async () => {
+    const loadedModules = [];
+    const initializedIds = [];
+    const destroyedIds = [];
+    let moduleReady = false;
+    const features = [];
+    const liveFeatureList = [];
+    const toggleFeatureList = [];
+    const pageScopedFeatures = [];
+    const featureIndex = new Map();
+    const appState = { settings: { returnDislike: false, returnDislikeOnCards: true }, currentPage: 'watch' };
+    const healthEvents = [];
+
+    const api = loadDeclarations([
+        'createLazyFeatureEntry',
+        'swapMaterializedFeature',
+        'materializeLazyFeature',
+        'initFeatureLifecycle',
+        'destroyFeatureLifecycle',
+        'safeDestroyFeature'
+    ], {
+        Promise,
+        Set,
+        Map,
+        Array,
+        Object,
+        Error,
+        performance: { now: () => 0 },
+        features,
+        liveFeatureList,
+        toggleFeatureList,
+        _pageScopedFeatures: pageScopedFeatures,
+        featureIndex,
+        appState,
+        DebugManager: { log() {} },
+        updateFeatureHealth: (f, status) => healthEvents.push([f.id, status]),
+        shouldFeatureBeActive: (f) => Boolean(appState.settings[f.id]),
+        YTKitCore: {
+            ensureFeatureModule: async (modulePath) => {
+                loadedModules.push(modulePath);
+                moduleReady = true;
+                return true;
+            }
+        }
+    });
+
+    const providerStub = api.createLazyFeatureEntry(
+        ['features/return-dislike/index.js'],
+        () => (moduleReady ? { id: 'returnDislike', isReal: true, init() { initializedIds.push('returnDislike'); }, destroy() { destroyedIds.push('returnDislike'); } } : null),
+        { id: 'returnDislike', name: 'RYD' }
+    );
+    const cardsStub = api.createLazyFeatureEntry(
+        ['features/return-dislike/index.js'],
+        () => (moduleReady ? { id: 'returnDislikeOnCards', isReal: true, init() { initializedIds.push('returnDislikeOnCards'); }, destroy() { destroyedIds.push('returnDislikeOnCards'); } } : null),
+        { id: 'returnDislikeOnCards', name: 'RYD Cards' }
+    );
+    assert.notEqual(providerStub._moduleUnavailable, true, 'deferred stubs with ensureFeatureModule must stay eligible for layout holds');
+    for (const list of [features, liveFeatureList, toggleFeatureList, pageScopedFeatures]) {
+        list.push(providerStub, cardsStub);
+    }
+    featureIndex.set('returnDislike', providerStub);
+    featureIndex.set('returnDislikeOnCards', cardsStub);
+
+    // Concurrent off-to-on materialization on both siblings must produce ONE shared instance per feature across all registries.
+    appState.settings.returnDislike = true;
+    let factoryCalls = 0;
+    const origMat = providerStub._materialize;
+    providerStub._materialize = () => { factoryCalls += 1; return origMat(); };
+    api.initFeatureLifecycle(providerStub, 'settings');
+    api.initFeatureLifecycle(cardsStub, 'settings');
+    await Promise.all([providerStub._initSettled, cardsStub._initSettled]);
+    assert.equal(factoryCalls, 1, 'concurrent sibling materialization must not instantiate duplicate features');
+    assert.equal(featureIndex.get('returnDislikeOnCards').isReal, true);
+    assert.equal(featureIndex.get('returnDislike').isReal, true);
+    assert.equal(features[0], featureIndex.get('returnDislike'));
+    assert.equal(liveFeatureList[1], featureIndex.get('returnDislikeOnCards'));
+    assert.equal(toggleFeatureList[1], featureIndex.get('returnDislikeOnCards'));
+    assert.equal(pageScopedFeatures[1], featureIndex.get('returnDislikeOnCards'));
+    assert.deepEqual(initializedIds.sort(), ['returnDislike', 'returnDislikeOnCards']);
+
+    // Destroying via the stale stub reference tears down the materialized real feature.
+    api.safeDestroyFeature(cardsStub, 'settings');
+    assert.deepEqual(destroyedIds, ['returnDislikeOnCards']);
+    assert.equal(featureIndex.get('returnDislikeOnCards')._initialized, false);
+
+    // Synchronous throw in realFeature.init() settles { ok: false, error } without unhandled rejection.
+    const throwingStub = api.createLazyFeatureEntry(
+        ['features/sticky-chat/index.js'],
+        () => ({ id: 'stickyChat', init() { throw new Error('boom'); }, destroy() {} }),
+        { id: 'stickyChat', name: 'Sticky Chat' }
+    );
+    // Force stub path even though factory is already ready by constructing directly.
+    const deferredThrow = {
+        id: 'stickyChat',
+        _lazyModules: ['features/sticky-chat/index.js'],
+        _materialize: () => ({ id: 'stickyChat', init() { throw new Error('sync init boom'); }, destroy() {} })
+    };
+    appState.settings.stickyChat = true;
+    features.push(deferredThrow);
+    featureIndex.set('stickyChat', deferredThrow);
+    api.initFeatureLifecycle(deferredThrow, 'settings');
+    const syncOutcome = await deferredThrow._initSettled;
+    assert.equal(syncOutcome.ok, false);
+    assert.match(syncOutcome.error.message, /sync init boom/);
+    assert.ok(throwingStub.id === 'stickyChat');
+
+    // Toggling off before the dynamic import settles cancels initialization cleanly.
+    moduleReady = false;
+    let resolveGate;
+    const gate = new Promise((resolve) => { resolveGate = resolve; });
+    const cancelledApi = loadDeclarations([
+        'createLazyFeatureEntry',
+        'swapMaterializedFeature',
+        'materializeLazyFeature',
+        'initFeatureLifecycle',
+        'destroyFeatureLifecycle'
+    ], {
+        Promise,
+        Set,
+        Map,
+        Array,
+        Object,
+        Error,
+        performance: { now: () => 0 },
+        features: [],
+        liveFeatureList: [],
+        toggleFeatureList: [],
+        _pageScopedFeatures: [],
+        featureIndex: new Map(),
+        appState: { settings: { stickyChat: true }, currentPage: 'watch' },
+        DebugManager: { log() {} },
+        updateFeatureHealth() {},
+        shouldFeatureBeActive: () => true,
+        YTKitCore: {
+            ensureFeatureModule: async () => {
+                await gate;
+                moduleReady = true;
+                return true;
+            }
+        }
+    });
+    let lateInitRan = false;
+    const chatStub = cancelledApi.createLazyFeatureEntry(
+        ['features/sticky-chat/index.js'],
+        () => (moduleReady ? { id: 'stickyChat', init() { lateInitRan = true; }, destroy() {} } : null),
+        { id: 'stickyChat', name: 'Sticky Chat' }
+    );
+    cancelledApi.initFeatureLifecycle(chatStub, 'settings');
+    cancelledApi.destroyFeatureLifecycle(chatStub, 'settings');
+    resolveGate();
+    const outcome = await chatStub._initSettled;
+    assert.equal(outcome.ok, false);
+    assert.equal(lateInitRan, false, 'a feature toggled off mid-load must not initialize when the import settles');
 });

@@ -19,6 +19,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Added two opt-in Shorts controls in a new peeled module (`extension/features/shorts-controls/index.js`): **Stop Shorts Looping** (`stopShortsLooping`) pauses active Shorts on their final frame without breaking manual replay or `shortsAutoAdvance`, and **Hide Shorts Shop Stickers** (`hideShortsShopStickers`) hides Shorts-scoped Shop stickers, disclosure tags, and product cards.
 - Added opt-in **Hide Recommendation "New" Badges** (`hideRecommendedNewBadge`) in `extension/features/wave-8-css/index.js` using locale-independent watch-recommendation selectors that preserve LIVE and Members badges, and extended **Disable Ambient Mode** (`noAmbientMode`) to cover YouTube's desktop Shorts Ambient Mode containers (`#cinematic-container`, `#cinematic-shorts-container`).
 
+### Performance
+- Deferred 13 default-off feature modules (~615 KB combined, including `sticky-video*`, `sticky-chat`, `subscription-groups`, `return-dislike`, `replay-chat-density`, `search-while-watching`, `video-insights`, `shorts-controls`, and `filmot-title-restore`) out of initial startup via `LAZY_SETTINGS_MODULES` and an on-demand `YTKitCore.ensureFeatureModule()` materializer that swaps in the real feature before `init()` on off-to-on transitions. Lowered startup feature-module count from 32 to 19, brought captured-MHTML `firstFeaturePaintMs` min to 96.60 ms (below the 118.70 ms reference), and eliminated the 15 ms `acceptedRegression` startup debt from `scripts/startup-performance-baseline.json`.
+
 ## [4.113.0] (2026-12-18)
 
 ### Fixed

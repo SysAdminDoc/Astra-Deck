@@ -48,11 +48,6 @@
       "maxMs": 0.1
     }
   },
-  "acceptedRegression": {
-    "firstFeaturePaintMs": 15,
-    "recordedAt": "2026-11-01",
-    "reason": "Real growth, carried openly and left out of the reference. Measured the same sitting on Chromium 153 with the same watch capture, as first paint min (watch stage min coreLoader / featureModules / monolith): 7f69780d (2026-08-22) 125.70 ms (52.70 / 6.30 / 87.70, 9 modules); 69a67ff6 (2026-09-14) 150.40 ms (60.80 / 12.10 / 91.80, 10 modules); v4.99.2 157.30 ms (68.90 / 11.80 / 92.00, 18 modules); v4.106.0 161.00 ms (78.20 / 14.30 / 81.50, 31 modules). The tree bound for v4.107.0 read 152.90 and 160.20 ms on the 2026-10-31 capture (77.40 / 16.30 / 86.60, 32 modules) and v4.106.0 read 168.70 ms on the same capture, so this release added nothing; the floor rose earlier, in the module-load stages, as code left the monolith. It had used up the whole 25 ms tolerance and read pass or fail on scheduling alone. RATCHET: this number may only decrease, and the 2026-08-22 reference stays the goal. ROADMAP.md carries the work to earn it back."
-  },
   "fallbackMetrics": {
     "parseInitMs": {
       "medianMs": 164.3,
