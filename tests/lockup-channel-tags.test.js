@@ -170,3 +170,38 @@ test('the userscript injects the same tagger, with the describer, after the brid
     });
     assert.equal(tag, `${VIDEO};${CHANNEL}@hallandoates`);
 });
+
+test('lockup channel tags round-trip percent-encoded and Unicode handles while rejecting delimiters', () => {
+    const prefilter = require('../extension/core/feed-prefilter.js');
+    const unicodeModel = {
+        contentId: VIDEO,
+        contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
+        metadata: {
+            lockupMetadataViewModel: {
+                image: {
+                    decoratedAvatarViewModel: {
+                        rendererContext: {
+                            commandContext: {
+                                onTap: {
+                                    innertubeCommand: {
+                                        browseEndpoint: {
+                                            browseId: CHANNEL,
+                                            canonicalBaseUrl: `/@${encodeURIComponent('東京03第2チャンネル')}`
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    };
+    const described = prefilter.describeLockupChannels(unicodeModel);
+    assert.equal(described, `${VIDEO};${CHANNEL}@東京03第2チャンネル`);
+    assert.deepEqual(prefilter.parseLockupChannels(described), {
+        videoId: VIDEO,
+        channels: [{ channelId: CHANNEL, handle: '@東京03第2チャンネル' }]
+    });
+    assert.equal(prefilter.parseLockupChannels(`${VIDEO};${CHANNEL}@bad\nhandle`), null);
+});

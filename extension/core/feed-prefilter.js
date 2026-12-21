@@ -75,17 +75,41 @@
     const MAX_REMOVED_RATIO = 0.5;
     const RATIO_GUARD_MIN_ITEMS = 8;
 
+    const DISALLOWED_HANDLE_CHARS = /[\s/?#@<>"'`\\;]|\p{Cc}/u;
+    const HANDLE_HAS_ALNUM = /[\p{L}\p{N}]/u;
+    const MAX_HANDLE_CHARS = 100;
+
+    function decodePercentStrict(value) {
+        try {
+            return decodeURIComponent(value);
+        } catch {
+            return null;
+        }
+    }
+
+    function normalizeUnicodeHandle(raw, { lowercase = false } = {}) {
+        if (typeof raw !== 'string' || !raw || /\p{Cc}/u.test(raw)) return null;
+        const decoded = decodePercentStrict(raw);
+        if (!decoded || !decoded.startsWith('@')) return null;
+        const body = decoded.slice(1).normalize('NFC');
+        const length = Array.from(body).length;
+        if (length < 1 || length > MAX_HANDLE_CHARS) return null;
+        if (DISALLOWED_HANDLE_CHARS.test(body) || !HANDLE_HAS_ALNUM.test(body)) return null;
+        return `@${lowercase ? body.toLowerCase() : body}`;
+    }
+
     function normalizeChannelId(value) {
         if (typeof value !== 'string') return null;
         const trimmed = value.trim();
-        if (!trimmed) return null;
-        // UC… channel id, @handle, or /c/vanity — normalised to a comparable
-        // lower-case token so a blocklist entry written either way matches.
+        if (!trimmed || /\p{Cc}/u.test(trimmed)) return null;
+        // UC… channel id or @handle — normalised to a comparable
+        // lower-case NFC token so a blocklist entry written either way matches.
         const channelMatch = /(UC[A-Za-z0-9_-]{22})/.exec(trimmed);
         if (channelMatch) return channelMatch[1].toLowerCase();
-        const handleMatch = /@([A-Za-z0-9._-]{1,60})/.exec(trimmed);
-        if (handleMatch) return `@${handleMatch[1].toLowerCase()}`;
-        return null;
+        const atIndex = trimmed.indexOf('@');
+        if (atIndex === -1) return null;
+        const tail = trimmed.slice(atIndex).split(/[/?#&]/, 1)[0];
+        return normalizeUnicodeHandle(tail, { lowercase: true });
     }
 
     function buildBlocklist(entries) {
@@ -249,7 +273,8 @@
     // channels are the avatar's tap targets, one or a collab's whole stack.
     // A Mix or playlist is not one channel's video and gives ''.
     const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
-    const LOCKUP_CHANNEL = /^(UC[A-Za-z0-9_-]{22})(@[A-Za-z0-9._-]{2,100})?$/;
+    const LOCKUP_CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
+    const LOCKUP_PART = /^(UC[A-Za-z0-9_-]{22})(@.+)?$/;
     const MAX_LOCKUP_CHANNELS = 8;
 
     function describeLockupChannels(viewModel) {
@@ -259,9 +284,13 @@
         (function collect(node, depth) {
             if (!node || typeof node !== 'object' || depth > MAX_DEPTH || channels.length >= MAX_LOCKUP_CHANNELS) return;
             const browse = node.browseEndpoint;
-            const handle = /^\/(@[A-Za-z0-9._-]{2,100})$/.exec(String(browse?.canonicalBaseUrl || ''));
-            const entry = `${browse?.browseId}${handle ? handle[1] : ''}`;
-            if (LOCKUP_CHANNEL.test(entry) && !channels.some((known) => known.startsWith(browse.browseId))) channels.push(entry);
+            const browseId = typeof browse?.browseId === 'string' ? browse.browseId : '';
+            const rawUrl = String(browse?.canonicalBaseUrl || '');
+            const rawHandle = rawUrl.startsWith('/@') ? rawUrl.slice(1) : '';
+            const handle = rawHandle ? (normalizeUnicodeHandle(rawHandle) || '') : '';
+            if (LOCKUP_CHANNEL_ID.test(browseId) && !channels.some((known) => known.startsWith(browseId))) {
+                channels.push(`${browseId}${handle}`);
+            }
             for (const value of Object.values(node)) collect(value, depth + 1);
         })(viewModel.metadata?.lockupMetadataViewModel?.image, 0);
         return channels.length ? `${viewModel.contentId};${channels.join(';')}` : '';
@@ -272,8 +301,15 @@
         if (!VIDEO_ID.test(videoId)) return null;
         const channels = [];
         for (const part of parts.slice(0, MAX_LOCKUP_CHANNELS)) {
-            const match = LOCKUP_CHANNEL.exec(part);
-            if (match) channels.push({ channelId: match[1], handle: match[2] || '' });
+            const match = LOCKUP_PART.exec(part);
+            if (!match) continue;
+            if (match[2]) {
+                const normalized = normalizeUnicodeHandle(match[2]);
+                if (!normalized) continue;
+                channels.push({ channelId: match[1], handle: normalized });
+            } else {
+                channels.push({ channelId: match[1], handle: '' });
+            }
         }
         return channels.length ? { videoId, channels } : null;
     }

@@ -54,13 +54,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: An opt-in (`false` by default) toggle hides recommendation "New" badges using locale-independent selectors, `noAmbientMode` covers YouTube's desktop Shorts Ambient Mode variant, `npm run check:settings && npm run i18n:coverage:gate && npm test` passes, and zero startup work runs when off.
   Complexity: S
 
-- [ ] P2: Accept Unicode `@handles` in `feed-prefilter.js` lockup channel tags and blocklist normalization
-  Why: `LOCKUP_CHANNEL` and `normalizeChannelId()` in `extension/core/feed-prefilter.js` still restrict handles to `[A-Za-z0-9._-]`, so watch-sidebar lockup tags and prefilter handle matching drop non-ASCII channel handles.
-  Evidence: `extension/core/feed-prefilter.js:86,252,262` (discovered while fixing `extension/core/original-titles.js` on `2026-12-21`).
-  Touches: `extension/core/feed-prefilter.js`, `tests/feed-prefilter.test.js`, `tests/lockup-channel-tags.test.js`.
-  Acceptance: `normalizeChannelId()`, `describeLockupChannels()`, and `parseLockupChannels()` accept percent-encoded and NFC Unicode `@handles` (rejecting `;` and control/whitespace characters), and unit tests cover non-ASCII lockup tags and prefilter blocklist matches.
-  Complexity: S
-
 ### Later (P3)
 
 - [ ] P3: Continue peeling `ytkit.js` inline-only features (278 remaining) and split `extension/popup.js` (375 KB) and `tests/hardening.test.js` (742 KB)

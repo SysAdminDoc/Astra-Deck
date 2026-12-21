@@ -97,9 +97,45 @@ test('handles match case-insensitively, and an unmatched handle removes nothing'
     const core = loadPrefilter();
     assert.equal(core.normalizeBlockedChannelId('@SomeChannel'), '@somechannel');
     assert.equal(core.normalizeBlockedChannelId('https://www.youtube.com/@SomeChannel'), '@somechannel');
+    assert.equal(core.normalizeBlockedChannelId(`https://www.youtube.com/@${encodeURIComponent('東京03第2チャンネル')}`), '@東京03第2チャンネル');
+    assert.equal(core.normalizeBlockedChannelId('@OfficialPoke\u0301monTV'), '@officialpokémontv');
+    assert.equal(core.normalizeBlockedChannelId('@Кинопоиск'), '@кинопоиск');
+    assert.equal(core.normalizeBlockedChannelId('@bad;handle'), null);
+    assert.equal(core.normalizeBlockedChannelId('@bad handle'), null);
+    assert.equal(core.normalizeBlockedChannelId('@bad\u00A0handle'), null);
+    assert.equal(core.normalizeBlockedChannelId('@bad\u3000handle'), null);
+    assert.equal(core.normalizeBlockedChannelId('https://www.youtube.com/@bad handle'), null);
+    assert.equal(core.normalizeBlockedChannelId('@bad\nhandle'), null);
     assert.equal(core.normalizeBlockedChannelId('not a channel'), null);
     assert.equal(core.normalizeBlockedChannelId(''), null);
     assert.equal(core.normalizeBlockedChannelId(null), null);
+
+    const unicodeItem = {
+        richItemRenderer: {
+            content: {
+                videoRenderer: {
+                    videoId: 'unicode1111',
+                    ownerText: {
+                        runs: [{
+                            text: '東京03第2チャンネル',
+                            navigationEndpoint: {
+                                browseEndpoint: {
+                                    canonicalBaseUrl: `/@${encodeURIComponent('東京03第2チャンネル')}`
+                                }
+                            }
+                        }]
+                    }
+                }
+            }
+        }
+    };
+    const response = browseResponse([videoItem(ALLOWED, 'keep1'), unicodeItem]);
+    const report = core.filterBrowseResponse(response, { blockedChannels: ['@東京03第2チャンネル'] });
+    assert.equal(report.applied, true);
+    assert.equal(report.removed, 1);
+    const kept = response.contents.twoColumnBrowseResultsRenderer.tabs[0]
+        .tabRenderer.content.richGridRenderer.contents;
+    assert.deepEqual(kept.map((item) => item.richItemRenderer.content.videoRenderer.videoId), ['keep1']);
 });
 
 test('a card whose channel cannot be read is never removed', () => {
