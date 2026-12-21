@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "Ocultar \"Adicionar à Fila\" nas Miniaturas"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "Oculta os selos padrão \"Novo\" nos cartões recomendados da página de exibição mantendo visíveis os selos AO VIVO e Membros."
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "Ocultar selos \"Novo\" nas recomendações"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "Remove o painel de vídeos relacionados da página de exibição"
   },

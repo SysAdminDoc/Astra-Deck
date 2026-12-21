@@ -295,6 +295,7 @@
   "notificationHideRead": false,
   "hideLatestPosts": false,
   "hideThumbnailBadges": false,
+  "hideRecommendedNewBadge": false,
   "disableMiniPlayer": false,
   "adaptiveLiveLayout": false,
   "commentNavigator": false,

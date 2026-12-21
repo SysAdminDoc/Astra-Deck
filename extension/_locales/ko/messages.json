@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "썸네일의 \"대기열에 추가\" 숨기기"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "시청 페이지 추천 카드의 기본 \"새 동영상\" 배지를 숨기고 LIVE 및 멤버십 배지는 유지합니다."
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "추천 동영상 \"새 동영상\" 배지 숨기기"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "시청 페이지에서 관련 동영상 패널을 제거합니다"
   },

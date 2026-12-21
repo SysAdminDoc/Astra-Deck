@@ -3544,6 +3544,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "Hide \"Add to Queue\" on Thumbnails"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "Hide default \"New\" badges on watch-page recommendation cards while keeping LIVE and Members badges visible."
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "Hide Recommendation \"New\" Badges"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "Remove the related videos panel on watch pages"
   },

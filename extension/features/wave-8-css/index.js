@@ -11,12 +11,14 @@
     // reusable from any preview surface (future settings overlay,
     // popup live preview, etc.).
     //
-    // Schema keys touched (all default off):
-    //   hideNotificationButton (boolean)
-    //   noFrostedGlass         (boolean)
-    //   hideLatestPosts        (boolean)
-    //   disableMiniPlayer      (boolean)
-    //   nyanCatProgressBar     (boolean)
+    // Schema keys touched:
+    //   hideNotificationButton  (boolean, default off)
+    //   noFrostedGlass          (boolean, default off)
+    //   hideLatestPosts         (boolean, default off)
+    //   hideRecommendedNewBadge (boolean, default off)
+    //   noAmbientMode           (boolean, default on)
+    //   disableMiniPlayer       (boolean, default off)
+    //   nyanCatProgressBar      (boolean, default off)
 
     function buildHideNotificationButtonCss() {
         return 'ytd-notification-topbar-button-renderer, ytd-topbar-menu-button-renderer:has(a[href="/notifications"]) { display: none !important; }';
@@ -38,6 +40,28 @@
 
     function buildHideLatestPostsCss() {
         return 'ytd-rich-section-renderer:has(ytd-post-renderer), ytd-rich-section-renderer:has(ytd-backstage-post-thread-renderer), ytd-post-renderer, ytd-backstage-post-thread-renderer, ytd-reel-shelf-renderer:has(ytd-backstage-post-thread-renderer) { display: none !important; }';
+    }
+
+    function buildHideRecommendedNewBadgeCss() {
+        return '#related ytd-compact-video-renderer ytd-badge-supported-renderer .badge-style-type-simple, '
+            + 'ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer ytd-badge-supported-renderer .badge-style-type-simple, '
+            + '#related yt-lockup-view-model .ytContentMetadataViewModelBadge:has(badge-shape.ytBadgeShapeDefault:not(.ytBadgeShapeCommerce):not(.ytBadgeShapeLive)), '
+            + 'ytd-watch-next-secondary-results-renderer yt-lockup-view-model .ytContentMetadataViewModelBadge:has(badge-shape.ytBadgeShapeDefault:not(.ytBadgeShapeCommerce):not(.ytBadgeShapeLive)), '
+            + '#related yt-lockup-view-model .yt-content-metadata-view-model-wiz__badge:has(badge-shape.badge-shape-wiz--default:not(.badge-shape-wiz--commerce):not(.badge-shape-wiz--live)), '
+            + 'ytd-watch-next-secondary-results-renderer yt-lockup-view-model .yt-content-metadata-view-model-wiz__badge:has(badge-shape.badge-shape-wiz--default:not(.badge-shape-wiz--commerce):not(.badge-shape-wiz--live)), '
+            + '#related yt-lockup-view-model .ytContentMetadataViewModelBadge:has(badge-shape.badge-shape-wiz--default:not(.badge-shape-wiz--commerce):not(.badge-shape-wiz--live)), '
+            + 'ytd-watch-next-secondary-results-renderer yt-lockup-view-model .ytContentMetadataViewModelBadge:has(badge-shape.badge-shape-wiz--default:not(.badge-shape-wiz--commerce):not(.badge-shape-wiz--live)) '
+            + '{ display: none !important; }';
+    }
+
+    function buildNoAmbientModeCss() {
+        return '#cinematics, #cinematics-container, '
+            + '.ytp-autonav-endscreen-upnext-cinematics, '
+            + '#player-container.ytd-watch-flexy::before, '
+            + 'ytd-shorts #cinematic-container, '
+            + '#cinematic-container.ytd-reel-video-renderer, '
+            + '#cinematic-shorts-container '
+            + '{ display: none !important; }';
     }
 
     function buildDisableMiniPlayerCss() {
@@ -83,11 +107,13 @@
     // and body-class teardown via core/styles.js; ytkit.js's cssFeature()
     // is only the compatibility wrapper/fallback.
     const LIFECYCLE_SPECS = Object.freeze([
-        createLifecycleSpec('hideNotificationButton', 'comments',     buildHideNotificationButtonCss, ['all']),
-        createLifecycleSpec('noFrostedGlass',         'shell',        buildNoFrostedGlassCss,         ['all']),
-        createLifecycleSpec('hideLatestPosts',        'feed',         buildHideLatestPostsCss,        ['home', 'subscriptions', 'channel']),
-        createLifecycleSpec('disableMiniPlayer',      'watch-player', buildDisableMiniPlayerCss,      ['all']),
-        createLifecycleSpec('nyanCatProgressBar',     'shell',        buildNyanCatProgressBarCss,     ['watch', 'shorts', 'embed']),
+        createLifecycleSpec('hideNotificationButton',  'comments',     buildHideNotificationButtonCss,  ['all']),
+        createLifecycleSpec('noFrostedGlass',          'shell',        buildNoFrostedGlassCss,          ['all']),
+        createLifecycleSpec('hideLatestPosts',         'feed',         buildHideLatestPostsCss,         ['home', 'subscriptions', 'channel']),
+        createLifecycleSpec('hideRecommendedNewBadge', 'feed',         buildHideRecommendedNewBadgeCss, ['watch']),
+        createLifecycleSpec('noAmbientMode',           'shell',        buildNoAmbientModeCss,           ['watch', 'shorts']),
+        createLifecycleSpec('disableMiniPlayer',       'watch-player', buildDisableMiniPlayerCss,       ['all']),
+        createLifecycleSpec('nyanCatProgressBar',      'shell',        buildNyanCatProgressBarCss,      ['watch', 'shorts', 'embed']),
     ]);
 
     const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
@@ -95,6 +121,8 @@
         buildHideNotificationButtonCss,
         buildNoFrostedGlassCss,
         buildHideLatestPostsCss,
+        buildHideRecommendedNewBadgeCss,
+        buildNoAmbientModeCss,
         buildDisableMiniPlayerCss,
         buildNyanCatProgressBarCss,
         LIFECYCLE_SPECS
@@ -120,6 +148,8 @@
             buildHideNotificationButtonCss,
             buildNoFrostedGlassCss,
             buildHideLatestPostsCss,
+            buildHideRecommendedNewBadgeCss,
+            buildNoAmbientModeCss,
             buildDisableMiniPlayerCss,
             buildNyanCatProgressBarCss,
             LIFECYCLE_SPECS

@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "Masquer \"Ajouter à la file\" sur les miniatures"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "Masque les badges « Nouveau » par défaut sur les cartes recommandées de la page de lecture tout en conservant les badges EN DIRECT et Membres."
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "Masquer les badges « Nouveau » des recommandations"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "Supprime le panneau des vidéos suggérées sur la page de visionnage"
   },

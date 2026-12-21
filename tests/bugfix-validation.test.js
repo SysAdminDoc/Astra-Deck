@@ -318,8 +318,8 @@ test('hideJumpAheadButton defaults on and targets player jump-ahead overlays saf
         'hideJumpAheadButton should also cover the follow-up overlay copy');
     assert.ok(block.includes("'#movie_player, .html5-video-player'"),
         'hideJumpAheadButton should stay scoped to the actual player surface');
-    assert.ok(block.includes('button[aria-label*="Jump ahead" i]'),
-        'hideJumpAheadButton should include an attribute-based CSS fallback');
+    assert.ok(block.includes('.ytp-jump-ahead-button') && block.includes('[title*="Jump ahead" i]'),
+        'hideJumpAheadButton should include structural and attribute-based CSS fallbacks without English aria-label selectors');
     assert.ok(block.includes("style.setProperty('display', 'none', 'important');"),
         'hideJumpAheadButton should hide matched controls directly');
     assert.ok(block.includes('addMutationRule(this.id'),

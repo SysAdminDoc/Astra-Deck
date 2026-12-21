@@ -588,7 +588,10 @@
     "daCasualFormat",
     "daCasualOriginalThumb",
     "presetAstraLook",
-    "presetClassicLook"
+    "presetClassicLook",
+    "stopShortsLooping",
+    "hideShortsShopStickers",
+    "hideRecommendedNewBadge"
   ],
   "expectedAbsent": [
     "preferredQuality",

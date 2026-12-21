@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "隐藏缩略图上的「添加到队列」"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "隐藏观看页面推荐卡片上的默认“新”徽章，同时保留直播和会员专属徽章。"
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "隐藏推荐视频的“新”徽章"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "移除观看页上的相关视频面板"
   },

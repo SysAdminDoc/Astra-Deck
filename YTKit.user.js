@@ -1699,6 +1699,8 @@ const ASTRA_DECK_BUILD = {
 		"feature_hidePlaylistsHome_name": "Hide Playlist Shelves",
 		"feature_hideQueueOnThumbnails_desc": "Remove the \"Add to queue\" overlay button that appears on thumbnail hover",
 		"feature_hideQueueOnThumbnails_name": "Hide \"Add to Queue\" on Thumbnails",
+		"feature_hideRecommendedNewBadge_desc": "Hide default \"New\" badges on watch-page recommendation cards while keeping LIVE and Members badges visible.",
+		"feature_hideRecommendedNewBadge_name": "Hide Recommendation \"New\" Badges",
 		"feature_hideRelatedVideos_desc": "Remove the related videos panel on watch pages",
 		"feature_hideRelatedVideos_name": "Hide Related Videos",
 		"feature_hideSearchSidebar_desc": "Remove the right-hand sidebar on search results pages",

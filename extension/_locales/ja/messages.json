@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "サムネイルの「キューに追加」を非表示"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "視聴ページのおすすめカードに表示される標準の「新着」バッジを非表示にし、ライブやメンバー限定バッジは残します。"
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "おすすめ動画の「新着」バッジを非表示"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "視聴ページの関連動画パネルを非表示にします"
   },

@@ -4782,6 +4782,7 @@ const STORAGE_KEYS = Object.freeze({
             notificationHideRead: false,
             hideLatestPosts: false,
             hideThumbnailBadges: false,
+            hideRecommendedNewBadge: false,
             disableMiniPlayer: false,
             adaptiveLiveLayout: false,
             commentNavigator: false,
@@ -9111,9 +9112,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             destroy() { this._styleElement?.remove(); this._styleElement = null; }
         },
         cssFeature('noAmbientMode', 'Disable Ambient Mode', 'Turn off the glowing background effect that matches video colors', 'Theme', 'sun-dim',
-            `#cinematics, #cinematics-container,
-                    .ytp-autonav-endscreen-upnext-cinematics,
-                    #player-container.ytd-watch-flexy::before { display: none !important; }`),
+            (globalThis.YTKitFeatures && globalThis.YTKitFeatures.wave8Css && globalThis.YTKitFeatures.wave8Css.buildNoAmbientModeCss && globalThis.YTKitFeatures.wave8Css.buildNoAmbientModeCss())
+            || `#cinematics, #cinematics-container, .ytp-autonav-endscreen-upnext-cinematics, #player-container.ytd-watch-flexy::before, ytd-shorts #cinematic-container, #cinematic-container.ytd-reel-video-renderer, #cinematic-shorts-container { display: none !important; }`),
         cssFeature('compactLayout', 'Compact Layout', 'Reduce spacing and padding for a denser interface', 'Theme', 'minimize',
             `ytd-rich-grid-renderer { --ytd-rich-grid-row-padding: 0 !important; }
                     ytd-rich-item-renderer { margin-bottom: 8px !important; }
@@ -28116,6 +28116,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // on the thumbnail itself (yt-thumbnail-badge-view-model) and stay.
         cssFeature('hideThumbnailBadges', 'Hide Thumbnail Badges', 'Hide the "New", "4K" and "CC" badges on video cards. The duration and the watched bar stay.', 'Content', 'eye-off',
             `ytd-video-renderer ytd-badge-supported-renderer#badges, ytd-video-renderer ytd-badge-supported-renderer#video-badges, ytd-grid-video-renderer ytd-badge-supported-renderer#video-badges, ytd-compact-video-renderer ytd-badge-supported-renderer#badges, yt-lockup-view-model .ytContentMetadataViewModelBadge, yt-badge-view-model.shortsLockupViewModelHostBadge { display: none !important; }`),
+
+        cssFeature('hideRecommendedNewBadge', 'Hide Recommendation "New" Badges', 'Hide default "New" badges on watch-page recommendation cards while keeping LIVE and Members badges visible.', 'Content', 'eye-off',
+            (globalThis.YTKitFeatures && globalThis.YTKitFeatures.wave8Css && globalThis.YTKitFeatures.wave8Css.buildHideRecommendedNewBadgeCss && globalThis.YTKitFeatures.wave8Css.buildHideRecommendedNewBadgeCss())
+            || `#related ytd-compact-video-renderer ytd-badge-supported-renderer .badge-style-type-simple, ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer ytd-badge-supported-renderer .badge-style-type-simple, #related yt-lockup-view-model .ytContentMetadataViewModelBadge:has(badge-shape.ytBadgeShapeDefault:not(.ytBadgeShapeCommerce):not(.ytBadgeShapeLive)), ytd-watch-next-secondary-results-renderer yt-lockup-view-model .ytContentMetadataViewModelBadge:has(badge-shape.ytBadgeShapeDefault:not(.ytBadgeShapeCommerce):not(.ytBadgeShapeLive)), #related yt-lockup-view-model .yt-content-metadata-view-model-wiz__badge:has(badge-shape.badge-shape-wiz--default:not(.badge-shape-wiz--commerce):not(.badge-shape-wiz--live)), ytd-watch-next-secondary-results-renderer yt-lockup-view-model .yt-content-metadata-view-model-wiz__badge:has(badge-shape.badge-shape-wiz--default:not(.badge-shape-wiz--commerce):not(.badge-shape-wiz--live)), #related yt-lockup-view-model .ytContentMetadataViewModelBadge:has(badge-shape.badge-shape-wiz--default:not(.badge-shape-wiz--commerce):not(.badge-shape-wiz--live)), ytd-watch-next-secondary-results-renderer yt-lockup-view-model .ytContentMetadataViewModelBadge:has(badge-shape.badge-shape-wiz--default:not(.badge-shape-wiz--commerce):not(.badge-shape-wiz--live)) { display: none !important; }`),
 
         cssFeature('disableMiniPlayer', 'Disable Mini Player', 'Prevent the mini player from appearing when navigating away', 'Video Player', 'minimize-2',
             (globalThis.YTKitFeatures && globalThis.YTKitFeatures.wave8Css && globalThis.YTKitFeatures.wave8Css.buildDisableMiniPlayerCss && globalThis.YTKitFeatures.wave8Css.buildDisableMiniPlayerCss())

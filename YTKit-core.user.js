@@ -1737,6 +1737,8 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 		'disablePlayOnHover',
 		'shortsSpeedControl',
 		'shortsAutoAdvance',
+		'stopShortsLooping',
+		'hideShortsShopStickers',
 		'shortsAsRegularVideo',
 		'shortsDailyLimitMin',
 		'shortsDailyLimitMode',
@@ -1840,7 +1842,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 		],
 		Content: [
 			{ labelKey: 'settingsSectionFeedVisibility', fallback: 'Feed visibility', match: /^(hideWatchedVideos|searchFilterDefaults|searchHide|hideCollaborations|hideVideosFromHome|titleNormalization|watchProgress|antiTranslate|notInterestedButton|thumbnail|watchLaterQuickAdd|grayscaleThumbnails|openInNewTab|hideLatestPosts)$/ },
-			{ labelKey: 'settingsSectionShortsDiscovery', fallback: 'Shorts controls', match: /^(removeAllShorts|redirectShorts|disablePlayOnHover|shortsSpeedControl|shortsAutoAdvance|shortsAsRegularVideo|shortsDailyLimitMin|shortsDailyLimitMode|shortsWatchTimeToday)$/ },
+			{ labelKey: 'settingsSectionShortsDiscovery', fallback: 'Shorts controls', match: /^(removeAllShorts|redirectShorts|disablePlayOnHover|shortsSpeedControl|shortsAutoAdvance|stopShortsLooping|hideShortsShopStickers|shortsAsRegularVideo|shortsDailyLimitMin|shortsDailyLimitMode|shortsWatchTimeToday)$/ },
 			{ labelKey: 'settingsSectionSponsorblockDearrow', fallback: 'SponsorBlock & DeArrow', match: /^(sponsorBlock|sbPerChannelProfiles|deArrow)/ },
 			{ labelKey: 'settingsSectionFeedToolsAutomation', fallback: 'Feed tools & automation', match: /.*/ }
 		],
@@ -14384,6 +14386,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "notificationHideRead", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
 	Object.freeze({ key: "hideLatestPosts", category: "feed", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hideThumbnailBadges", category: "feed", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.97.0" }),
+	Object.freeze({ key: "hideRecommendedNewBadge", category: "feed", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.113.0" }),
 	Object.freeze({ key: "disableMiniPlayer", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "adaptiveLiveLayout", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "commentNavigator", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),

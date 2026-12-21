@@ -34,7 +34,7 @@ const defaultSettings = JSON.parse(
     fs.readFileSync(path.join(repoRoot, 'extension', 'default-settings.json'), 'utf8')
 );
 
-function featureBlock(id, length = 170000) {
+function featureBlock(id, length = 220000) {
     const source = id === 'subscriptionGroups'
         ? subscriptionGroupsSource
         : (['downloadCobaltFallback', 'downloadStreamLinksPanel'].includes(id)

@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "Ocultar \"Agregar a la cola\" en miniaturas"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "Oculta las insignias predeterminadas de \"Nuevo\" en las tarjetas recomendadas de la página de reproducción manteniendo visibles las de EN VIVO y Miembros."
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "Ocultar insignias \"Nuevo\" en recomendaciones"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "Quita el panel de videos relacionados de la página de reproducción"
   },

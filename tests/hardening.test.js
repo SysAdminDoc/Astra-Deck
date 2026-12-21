@@ -5977,11 +5977,11 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // upstream make it 505. Anti-Translate's Keep Translated Titles For
     // makes it 506, the Astra Look and Classic YouTube presets 508, and
     // Restore Deleted Video Titles 509, Stop Shorts Looping and Hide Shorts
-    // Shop Stickers 511.
+    // Shop Stickers 511, and Hide Recommendation "New" Badges 512.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 511,
-        'SETTINGS_SCHEMA must cover all 511 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 512,
+        'SETTINGS_SCHEMA must cover all 512 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

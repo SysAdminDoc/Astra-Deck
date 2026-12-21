@@ -12,6 +12,8 @@
         'disablePlayOnHover',
         'shortsSpeedControl',
         'shortsAutoAdvance',
+        'stopShortsLooping',
+        'hideShortsShopStickers',
         'shortsAsRegularVideo',
         'shortsDailyLimitMin',
         'shortsDailyLimitMode',
@@ -123,7 +125,7 @@
         ],
         Content: [
             { labelKey: 'settingsSectionFeedVisibility', fallback: 'Feed visibility', match: /^(hideWatchedVideos|searchFilterDefaults|searchHide|hideCollaborations|hideVideosFromHome|titleNormalization|watchProgress|antiTranslate|notInterestedButton|thumbnail|watchLaterQuickAdd|grayscaleThumbnails|openInNewTab|hideLatestPosts)$/ },
-            { labelKey: 'settingsSectionShortsDiscovery', fallback: 'Shorts controls', match: /^(removeAllShorts|redirectShorts|disablePlayOnHover|shortsSpeedControl|shortsAutoAdvance|shortsAsRegularVideo|shortsDailyLimitMin|shortsDailyLimitMode|shortsWatchTimeToday)$/ },
+            { labelKey: 'settingsSectionShortsDiscovery', fallback: 'Shorts controls', match: /^(removeAllShorts|redirectShorts|disablePlayOnHover|shortsSpeedControl|shortsAutoAdvance|stopShortsLooping|hideShortsShopStickers|shortsAsRegularVideo|shortsDailyLimitMin|shortsDailyLimitMode|shortsWatchTimeToday)$/ },
             { labelKey: 'settingsSectionSponsorblockDearrow', fallback: 'SponsorBlock & DeArrow', match: /^(sponsorBlock|sbPerChannelProfiles|deArrow)/ },
             { labelKey: 'settingsSectionFeedToolsAutomation', fallback: 'Feed tools & automation', match: /.*/ }
         ],

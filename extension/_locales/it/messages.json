@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "Nascondi \"Aggiungi alla coda\" sulle miniature"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "Nasconde i badge predefiniti \"Nuovo\" sulle schede consigliate nella pagina video mantenendo visibili i badge LIVE e Abbonati."
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "Nascondi badge \"Nuovo\" nei consigliati"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "Rimuove il pannello dei video correlati dalla pagina di visione"
   },

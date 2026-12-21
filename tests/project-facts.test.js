@@ -25,8 +25,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // and Covers Without a Submission makes it 494. Sort by Length makes it 495.
     // The ten DeArrow options ported from upstream make it 505, and the
     // Anti-Translate channel exception list 506, the two look presets 508,
-    // and Restore Deleted Video Titles 509.
-    assert.equal(facts.schemaEntries, 509);
+    // and Restore Deleted Video Titles 509, Stop Shorts Looping + Hide Shorts
+    // Shop Stickers 511, and Hide Recommendation "New" Badges 512.
+    assert.equal(facts.schemaEntries, 512);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -35,14 +36,15 @@ test('project facts are collected from the shipped source surfaces', () => {
     // so does Classic Watch Layout. Hide AI Chapters adds one module (125, 33),
     // and so does Sort by Length (126, 34). Anti-Translate adds its module and
     // the original-title lookup in core/ (128, 35), and the look presets one
-    // module (129, 36), and Restore Deleted Video Titles one (130, 37).
-    assert.equal(facts.runtimeModules, 130);
-    assert.equal(facts.featureModules.length, 37);
+    // module (129, 36), Restore Deleted Video Titles one (130, 37), and
+    // shorts-controls one (131, 38).
+    assert.equal(facts.runtimeModules, 131);
+    assert.equal(facts.featureModules.length, 38);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two
-    // look presets 311, and Restore Deleted Video Titles 312.
-    assert.equal(facts.featureIds.length, 312);
+    // look presets 311, Restore Deleted Video Titles 312, and shorts-controls 314.
+    assert.equal(facts.featureIds.length, 314);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -62,7 +64,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`509` entries', '`508` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`512` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

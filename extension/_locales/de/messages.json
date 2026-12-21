@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "\"Zur Warteschlange\" auf Thumbnails ausblenden"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "Blendet Standard-\"Neu\"-Badges auf Empfehlungskarten der Wiedergabeseite aus, während LIVE- und Mitglieder-Badges sichtbar bleiben."
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "\"Neu\"-Badges in Empfehlungen ausblenden"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "Entfernt die Leiste mit verwandten Videos auf der Wiedergabeseite"
   },

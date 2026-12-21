@@ -12,13 +12,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 - [ ] P2 Earn back the startup debt. `scripts/startup-performance-baseline.json` carries 15 ms of `acceptedRegression` on first feature paint, because the core loader and feature module stages grew from 53 and 6 ms to about 78 and 15 ms as modules went from 9 to 32. v4.113.0 took the first bite: the settings panel (about 300 KB) loads on first open and the 33 selector packs load as one file. Two steps remain. First, bench 7f69780d against v4.113.0 in one sitting on an idle machine (no emulators or Gradle daemons; loaded runs here swung 225 to 1077 ms per sample) and lower the debt by what that shows. Second, skip more feature modules whose features a default profile leaves off. `FEATURE_SETTINGS` in `scripts/generate-runtime-bootstrap.js` can only list modules with an inline fallback in ytkit.js, because the monolith builds its feature array at load. Every other module needs an off-to-on path that calls `YTKitCore.ensureFeatureModule()` and swaps in the real feature before init, the same way the settings panel loads. Then take the debt to zero and delete it. (2026-12-21 research note: top lazy-load candidates are `features/download-ui/index.js` at ~255 KB, still loaded eagerly inside `FOUNDATION_MODULES` in `extension/runtime-core-loader.mjs:70`, and the five default-off `features/sticky-video*` modules at ~233 KB combined.)
 
-- [ ] P2: Add CSS-only toggles to hide recommendation "New" badges and desktop Shorts Ambient Mode variant
-  Why: Provides low-risk distraction controls validated by competitor trackers and `2026-12` YouTube DOM updates without runtime observer overhead when disabled.
-  Evidence: `YouTube-Enhancer/extension#1462` (strip "New" badges on watch recommendations), `insin/control-panel-for-youtube` `v1.40.0` (`2026-12-16`, new desktop Shorts Ambient Mode variant), `extension/default-settings.json:16,295` (absent in `v4.113.0` as of `2026-12-21`).
-  Touches: `extension/core/settings-schema.js`, `extension/default-settings.json`, `extension/features/wave-8-css/index.js`, `extension/_locales/*/messages.json`, `tests/features/wave-8-css.test.js`.
-  Acceptance: An opt-in (`false` by default) toggle hides recommendation "New" badges using locale-independent selectors, `noAmbientMode` covers YouTube's desktop Shorts Ambient Mode variant, `npm run check:settings && npm run i18n:coverage:gate && npm test` passes, and zero startup work runs when off.
-  Complexity: S
-
 ### Later (P3)
 
 - [ ] P3: Continue peeling `ytkit.js` inline-only features (278 remaining) and split `extension/popup.js` (375 KB) and `tests/hardening.test.js` (742 KB)

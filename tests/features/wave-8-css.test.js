@@ -15,6 +15,8 @@ test('every wave-8 feature has a spec and a builder that produces CSS', () => {
         'disableMiniPlayer',
         'hideLatestPosts',
         'hideNotificationButton',
+        'hideRecommendedNewBadge',
+        'noAmbientMode',
         'noFrostedGlass',
         'nyanCatProgressBar',
     ], 'the wave-8 set is fixed; adding or dropping one has to be deliberate');
@@ -60,4 +62,30 @@ test('the nyan progress bar animates a gradient rather than a static fill', () =
     assert.match(css, /animation: ytkit-nyan-rainbow [^;]*infinite !important/);
     assert.match(css, /background-size: 100% 600% !important/,
         'the gradient has to be taller than the bar for the animation to move through it');
+});
+
+test('hideRecommendedNewBadge uses locale-independent watch-recommendation selectors and preserves LIVE/Members badges', () => {
+    const css = wave8.buildHideRecommendedNewBadgeCss();
+    assert.match(css, /#related/);
+    assert.match(css, /ytd-watch-next-secondary-results-renderer/);
+    assert.match(css, /\.badge-style-type-simple/);
+    assert.match(css, /:not\(\.ytBadgeShapeCommerce\):not\(\.ytBadgeShapeLive\)/);
+    assert.match(css, /\.yt-content-metadata-view-model-wiz__badge:has\(badge-shape\.badge-shape-wiz--default:not\(\.badge-shape-wiz--commerce\):not\(\.badge-shape-wiz--live\)\)/);
+    assert.match(css, /display: none !important/);
+    assert.doesNotMatch(css, /aria-label/i, 'must stay locale-independent without aria-label text matching');
+});
+
+test('noAmbientMode covers both Watch page cinematics and desktop Shorts Ambient Mode variants', () => {
+    const css = wave8.buildNoAmbientModeCss();
+    for (const selector of [
+        '#cinematics',
+        '#cinematics-container',
+        '.ytp-autonav-endscreen-upnext-cinematics',
+        'ytd-shorts #cinematic-container',
+        '#cinematic-container.ytd-reel-video-renderer',
+        '#cinematic-shorts-container'
+    ]) {
+        assert.ok(css.includes(selector), `noAmbientMode must include ${selector}`);
+    }
+    assert.match(css, /display: none !important/);
 });

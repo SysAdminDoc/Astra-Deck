@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "إخفاء \"إضافة إلى قائمة الانتظار\" على الصور المصغرة"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "إخفاء شارات \"جديد\" الافتراضية على بطاقات التوصيات في صفحة المشاهدة مع إبقاء شارات البث المباشر والأعضاء ظاهرة."
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "إخفاء شارات \"جديد\" في التوصيات"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "إزالة لوحة الفيديوهات ذات الصلة في صفحات المشاهدة"
   },

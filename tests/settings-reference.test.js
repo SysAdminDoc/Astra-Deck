@@ -31,7 +31,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 501 with Anti-Translate's Keep Translated Titles For.
     // 503 with the Astra Look and Classic YouTube presets.
     // 504 with Restore Deleted Video Titles.
-    assert.equal(entries.length, 504);
+    // 506 with Stop Shorts Looping and Hide Shorts Shop Stickers.
+    // 507 with Hide Recommendation "New" Badges.
+    assert.equal(entries.length, 507);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);
@@ -72,7 +74,7 @@ test('README reference collects every Shorts setting in one named section', () =
     const end = block.indexOf('</details>', start);
     assert.ok(start > -1 && end > start, 'the generated reference needs a named Shorts section');
     const shortsSection = block.slice(start, end);
-    assert.match(shortsSection, /<strong>Shorts controls<\/strong>: 9 settings/);
+    assert.match(shortsSection, /<strong>Shorts controls<\/strong>: 11 settings/);
     for (const key of SHORTS_SETTING_KEYS) {
         assert.match(shortsSection, new RegExp(`id="setting-${key}"`),
             `${key} must be inside the Shorts controls section`);

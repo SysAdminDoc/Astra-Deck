@@ -157,7 +157,9 @@ test('typical local payload is not storage.sync eligible', () => {
     // Anti-Translate's empty channel exception list adds 36.
     // The opt-in look (#52) flips 18 defaults and adds two presets: +66 bytes.
     // Restore Deleted Video Titles adds 27 for its toggle, off by default.
-    assert.equal(assessment.totalBytes, 186998);
+    // Stop Shorts Looping, Hide Shorts Shop Stickers, and Hide Recommendation
+    // "New" Badges add 89 bytes for their three default-off toggles.
+    assert.equal(assessment.totalBytes, 187087);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

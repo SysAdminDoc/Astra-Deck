@@ -3525,6 +3525,12 @@
   "feature_hideQueueOnThumbnails_name": {
     "message": "Скрыть «Добавить в очередь» на миниатюрах"
   },
+  "feature_hideRecommendedNewBadge_desc": {
+    "message": "Скрывает стандартные значки «Новинка» на карточках рекомендаций на странице просмотра, сохраняя значки эфиров и спонсоров."
+  },
+  "feature_hideRecommendedNewBadge_name": {
+    "message": "Скрыть значки «Новинка» в рекомендациях"
+  },
   "feature_hideRelatedVideos_desc": {
     "message": "Убирает панель похожих видео на страницах просмотра"
   },
