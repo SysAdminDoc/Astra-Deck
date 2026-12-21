@@ -4136,6 +4136,9 @@
   "feature_sponsorBlockCanonicalHost_label": {
     "message": "Canonico — sponsor.ajay.app"
   },
+  "feature_sponsorBlockDirectApiHost_label": {
+    "message": "API diretta (api.sponsor.ajay.app)"
+  },
   "feature_sponsorBlockDisabled_label": {
     "message": "Disattivato"
   },

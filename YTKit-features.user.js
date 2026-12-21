@@ -9375,7 +9375,7 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 			},
 			_learnHandle(handle, channelId) {
 				if (!handle || !channelId) return;
-				const key = String(handle).toLowerCase();
+				const key = String(handle).normalize('NFC').toLowerCase();
 				if (this._handles.has(key)) return;
 				if (this._handles.size >= this._MAX_LEARNED_HANDLES) this._handles.delete(this._handles.keys().next().value);
 				this._handles.set(key, channelId);
@@ -24770,6 +24770,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 	'use strict';
 	const SPONSORBLOCK_API_FALLBACK_ORIGINS = Object.freeze([
 		'https://sponsor.ajay.app',
+		'https://api.sponsor.ajay.app',
 		'https://sponsorblock.kavin.rocks'
 	]);
 	const ANTI_ADBLOCK_SIGNAL_RULES = Object.freeze([
@@ -25795,6 +25796,7 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 	'use strict';
 	const SPONSORBLOCK_API_FALLBACK_ORIGINS = Object.freeze([
 		'https://sponsor.ajay.app',
+		'https://api.sponsor.ajay.app',
 		'https://sponsorblock.kavin.rocks'
 	]);
 	const DEARROW_THUMB_API = 'https://dearrow-thumb.ajay.app/api/v1/getThumbnail';

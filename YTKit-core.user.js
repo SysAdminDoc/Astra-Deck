@@ -14107,8 +14107,8 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "daShowOriginalTitle", category: "enrichment", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.57.0" }),
 	Object.freeze({ key: "daCacheTTL", category: "enrichment", type: "string", defaultValue: "4", enum: Object.freeze(["0","1","4","12","24","72"]), risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "sponsorBlock", category: "enrichment", type: "boolean", defaultValue: true, risk: "api", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
-	Object.freeze({ key: "sponsorBlockBaseUrl", category: "enrichment", type: "string", defaultValue: "https://sponsor.ajay.app", enum: Object.freeze(["https://sponsor.ajay.app", "https://sponsorblock.kavin.rocks"]), risk: "api", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.57.0", labelKey: "SponsorBlock API host", descriptionKey: "Primary HTTPS host used by SponsorBlock and DeArrow." }),
-	Object.freeze({ key: "sponsorBlockMirrorUrl", category: "enrichment", type: "string", defaultValue: "https://sponsorblock.kavin.rocks", enum: Object.freeze(["", "https://sponsor.ajay.app", "https://sponsorblock.kavin.rocks"]), risk: "api", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.57.0", labelKey: "SponsorBlock fallback host", descriptionKey: "Approved HTTPS mirror tried once when the primary host fails." }),
+	Object.freeze({ key: "sponsorBlockBaseUrl", category: "enrichment", type: "string", defaultValue: "https://sponsor.ajay.app", enum: Object.freeze(["https://sponsor.ajay.app", "https://api.sponsor.ajay.app", "https://sponsorblock.kavin.rocks"]), risk: "api", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.57.0", labelKey: "SponsorBlock API host", descriptionKey: "Primary HTTPS host used by SponsorBlock and DeArrow." }),
+	Object.freeze({ key: "sponsorBlockMirrorUrl", category: "enrichment", type: "string", defaultValue: "https://sponsorblock.kavin.rocks", enum: Object.freeze(["", "https://sponsor.ajay.app", "https://api.sponsor.ajay.app", "https://sponsorblock.kavin.rocks"]), risk: "api", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.57.0", labelKey: "SponsorBlock fallback host", descriptionKey: "Approved HTTPS mirror tried once when the primary API host fails." }),
 	Object.freeze({ key: "sbCat_sponsor", category: "enrichment", type: "boolean", defaultValue: true, risk: "api", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "sbCat_intro", category: "enrichment", type: "boolean", defaultValue: true, risk: "api", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "sbCat_outro", category: "enrichment", type: "boolean", defaultValue: true, risk: "api", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -18251,7 +18251,10 @@ __astraDeckRegistry["core/original-titles.js"] = function (globalThis, self, win
 	if (core.createOriginalTitleResolver) return;
 	const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 	const CHANNEL_ID_PATTERN = /^UC[A-Za-z0-9_-]{22}$/;
-	const HANDLE_PATTERN = /^@[A-Za-z0-9._-]{3,30}$/;
+	const DISALLOWED_SLUG_CHARS = /[\s/?#@<>"'`\\;]|\p{Cc}/u;
+	const SLUG_HAS_ALNUM = /[\p{L}\p{N}]/u;
+	const MAX_CHANNEL_URL_CHARS = 512;
+	const MAX_CHANNEL_SLUG_CHARS = 100;
 	const YOUTUBE_HOST_PATTERN = /^(?:www\.|m\.)?youtube\.com$/i;
 	const OEMBED_ENDPOINT = 'https://www.youtube.com/oembed';
 	const OEMBED_MAX_BYTES = 8 * 1024;
@@ -18274,8 +18277,23 @@ __astraDeckRegistry["core/original-titles.js"] = function (globalThis, self, win
 		const title = value.replace(/\s+/g, ' ').trim();
 		return title.length > MAX_TITLE_CHARS ? '' : title;
 	}
+	function isValidChannelSlug(value) {
+		if (typeof value !== 'string') return false;
+		const length = Array.from(value).length;
+		if (length < 1 || length > MAX_CHANNEL_SLUG_CHARS) return false;
+		if (DISALLOWED_SLUG_CHARS.test(value)) return false;
+		return SLUG_HAS_ALNUM.test(value);
+	}
+	function normalizeHandleSegment(rawSegment) {
+		const decoded = decodeURIComponentStrict(rawSegment);
+		if (!decoded || !decoded.startsWith('@')) return null;
+		const body = decoded.slice(1).normalize('NFC');
+		if (!isValidChannelSlug(body)) return null;
+		return `@${body.toLowerCase()}`;
+	}
 	function parseChannelUrl(raw) {
-		if (typeof raw !== 'string' || !raw || raw.length > 300) return null;
+		if (typeof raw !== 'string' || !raw || raw.length > MAX_CHANNEL_URL_CHARS) return null;
+		if (/\p{Cc}/u.test(raw)) return null;
 		let url;
 		try {
 			url = new URL(raw);
@@ -18283,26 +18301,32 @@ __astraDeckRegistry["core/original-titles.js"] = function (globalThis, self, win
 			return null;
 		}
 		if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+		if (url.username || url.password) return null;
 		if (!YOUTUBE_HOST_PATTERN.test(url.hostname)) return null;
 		const parts = url.pathname.split('/').filter(Boolean);
 		if (parts.length < 1 || parts.length > 2) return null;
-		const head = decodeURIComponentSafe(parts[0]);
+		const head = decodeURIComponentStrict(parts[0]);
+		if (!head) return null;
 		if (head === 'channel' && parts.length === 2 && isChannelId(parts[1])) {
 			return { url: url.href, channelId: parts[1], handle: null };
 		}
-		if (parts.length === 1 && HANDLE_PATTERN.test(head)) {
-			return { url: url.href, channelId: null, handle: head.toLowerCase() };
+		if (parts.length === 1) {
+			const handle = normalizeHandleSegment(parts[0]);
+			if (handle) return { url: url.href, channelId: null, handle };
 		}
-		if ((head === 'c' || head === 'user') && parts.length === 2 && /^[A-Za-z0-9._-]{1,100}$/.test(parts[1])) {
-			return { url: url.href, channelId: null, handle: null };
+		if ((head === 'c' || head === 'user') && parts.length === 2) {
+			const slug = decodeURIComponentStrict(parts[1]);
+			if (slug && isValidChannelSlug(slug.normalize('NFC'))) {
+				return { url: url.href, channelId: null, handle: null };
+			}
 		}
 		return null;
 	}
-	function decodeURIComponentSafe(value) {
+	function decodeURIComponentStrict(value) {
 		try {
 			return decodeURIComponent(value);
 		} catch {
-			return value;
+			return null;
 		}
 	}
 	function parseJsonBounded(payload, maxBytes) {
@@ -18556,15 +18580,36 @@ __astraDeckRegistry["core/feed-prefilter.js"] = function (globalThis, self, wind
 	const MAX_NODES = 20000;
 	const MAX_REMOVED_RATIO = 0.5;
 	const RATIO_GUARD_MIN_ITEMS = 8;
+	const DISALLOWED_HANDLE_CHARS = /[\s/?#@<>"'`\\;]|\p{Cc}/u;
+	const HANDLE_HAS_ALNUM = /[\p{L}\p{N}]/u;
+	const MAX_HANDLE_CHARS = 100;
+	function decodePercentStrict(value) {
+		try {
+			return decodeURIComponent(value);
+		} catch {
+			return null;
+		}
+	}
+	function normalizeUnicodeHandle(raw, { lowercase = false } = {}) {
+		if (typeof raw !== 'string' || !raw || /\p{Cc}/u.test(raw)) return null;
+		const decoded = decodePercentStrict(raw);
+		if (!decoded || !decoded.startsWith('@')) return null;
+		const body = decoded.slice(1).normalize('NFC');
+		const length = Array.from(body).length;
+		if (length < 1 || length > MAX_HANDLE_CHARS) return null;
+		if (DISALLOWED_HANDLE_CHARS.test(body) || !HANDLE_HAS_ALNUM.test(body)) return null;
+		return `@${lowercase ? body.toLowerCase() : body}`;
+	}
 	function normalizeChannelId(value) {
 		if (typeof value !== 'string') return null;
 		const trimmed = value.trim();
-		if (!trimmed) return null;
+		if (!trimmed || /\p{Cc}/u.test(trimmed)) return null;
 		const channelMatch = /(UC[A-Za-z0-9_-]{22})/.exec(trimmed);
 		if (channelMatch) return channelMatch[1].toLowerCase();
-		const handleMatch = /@([A-Za-z0-9._-]{1,60})/.exec(trimmed);
-		if (handleMatch) return `@${handleMatch[1].toLowerCase()}`;
-		return null;
+		const atIndex = trimmed.indexOf('@');
+		if (atIndex === -1) return null;
+		const tail = trimmed.slice(atIndex).split(/[/?#&]/, 1)[0];
+		return normalizeUnicodeHandle(tail, { lowercase: true });
 	}
 	function buildBlocklist(entries) {
 		const set = new Set();
@@ -18696,7 +18741,8 @@ __astraDeckRegistry["core/feed-prefilter.js"] = function (globalThis, self, wind
 		return report;
 	}
 	const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
-	const LOCKUP_CHANNEL = /^(UC[A-Za-z0-9_-]{22})(@[A-Za-z0-9._-]{2,100})?$/;
+	const LOCKUP_CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
+	const LOCKUP_PART = /^(UC[A-Za-z0-9_-]{22})(@.+)?$/;
 	const MAX_LOCKUP_CHANNELS = 8;
 	function describeLockupChannels(viewModel) {
 		if (!viewModel || typeof viewModel !== 'object') return '';
@@ -18705,9 +18751,13 @@ __astraDeckRegistry["core/feed-prefilter.js"] = function (globalThis, self, wind
 		(function collect(node, depth) {
 			if (!node || typeof node !== 'object' || depth > MAX_DEPTH || channels.length >= MAX_LOCKUP_CHANNELS) return;
 			const browse = node.browseEndpoint;
-			const handle = /^\/(@[A-Za-z0-9._-]{2,100})$/.exec(String(browse?.canonicalBaseUrl || ''));
-			const entry = `${browse?.browseId}${handle ? handle[1] : ''}`;
-			if (LOCKUP_CHANNEL.test(entry) && !channels.some((known) => known.startsWith(browse.browseId))) channels.push(entry);
+			const browseId = typeof browse?.browseId === 'string' ? browse.browseId : '';
+			const rawUrl = String(browse?.canonicalBaseUrl || '');
+			const rawHandle = rawUrl.startsWith('/@') ? rawUrl.slice(1) : '';
+			const handle = rawHandle ? (normalizeUnicodeHandle(rawHandle) || '') : '';
+			if (LOCKUP_CHANNEL_ID.test(browseId) && !channels.some((known) => known.startsWith(browseId))) {
+				channels.push(`${browseId}${handle}`);
+			}
 			for (const value of Object.values(node)) collect(value, depth + 1);
 		})(viewModel.metadata?.lockupMetadataViewModel?.image, 0);
 		return channels.length ? `${viewModel.contentId};${channels.join(';')}` : '';
@@ -18717,8 +18767,15 @@ __astraDeckRegistry["core/feed-prefilter.js"] = function (globalThis, self, wind
 		if (!VIDEO_ID.test(videoId)) return null;
 		const channels = [];
 		for (const part of parts.slice(0, MAX_LOCKUP_CHANNELS)) {
-			const match = LOCKUP_CHANNEL.exec(part);
-			if (match) channels.push({ channelId: match[1], handle: match[2] || '' });
+			const match = LOCKUP_PART.exec(part);
+			if (!match) continue;
+			if (match[2]) {
+				const normalized = normalizeUnicodeHandle(match[2]);
+				if (!normalized) continue;
+				channels.push({ channelId: match[1], handle: normalized });
+			} else {
+				channels.push({ channelId: match[1], handle: '' });
+			}
 		}
 		return channels.length ? { videoId, channels } : null;
 	}
@@ -19378,9 +19435,11 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		});
 	}
 	const SPONSORBLOCK_CANONICAL_ORIGIN = 'https://sponsor.ajay.app';
+	const SPONSORBLOCK_DIRECT_API_ORIGIN = 'https://api.sponsor.ajay.app';
 	const SPONSORBLOCK_MIRROR_ORIGIN = 'https://sponsorblock.kavin.rocks';
 	const SPONSORBLOCK_ALLOWED_ORIGINS = Object.freeze([
 		SPONSORBLOCK_CANONICAL_ORIGIN,
+		SPONSORBLOCK_DIRECT_API_ORIGIN,
 		SPONSORBLOCK_MIRROR_ORIGIN
 	]);
 	function normalizeSponsorBlockOrigin(value) {
@@ -19457,6 +19516,15 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		Object.freeze({
 			origin: SPONSORBLOCK_CANONICAL_ORIGIN,
 			purpose: 'SponsorBlock segments and DeArrow branding API; primary host.',
+			requiredByFeatures: ['sponsorBlock', 'deArrow'],
+			credentialsPolicy: 'no-cookies',
+			profile: 'store-safe',
+			hostGrant: 'runtime-optional',
+			riskBand: 'api'
+		}),
+		Object.freeze({
+			origin: SPONSORBLOCK_DIRECT_API_ORIGIN,
+			purpose: 'SponsorBlock segments and DeArrow branding API; official direct API endpoint.',
 			requiredByFeatures: ['sponsorBlock', 'deArrow'],
 			credentialsPolicy: 'no-cookies',
 			profile: 'store-safe',
@@ -20234,6 +20302,7 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 	const SYNC_CHUNK_PREFIX = 'ytkit-settings-sync-chunk-';
 	const SYNC_UNDO_KEY = 'ytkit-settings-sync-undo';
 	const SYNC_LAST_META_KEY = 'ytkit-settings-sync-last-meta';
+	const SYNC_BASE_KEY = 'ytkit-settings-sync-base';
 	const SYNC_DEVICE_ID_KEY = 'ytkit-settings-sync-device-id';
 	const SYNC_CLOCK_KEY = 'ytkit-settings-sync-clock';
 	const SYNC_MAX_PAYLOAD_BYTES = 90 * 1024;
@@ -20462,6 +20531,141 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 		const carried = new Set(remote.map(keyOf));
 		const merged = [...local.filter((row) => !carried.has(keyOf(row))), ...clone(remote)];
 		return sanitizeDomain(id, merged, options);
+	}
+	function payloadSettingValue(payload, key, defaults) {
+		if (payload?.settings?.values && Object.prototype.hasOwnProperty.call(payload.settings.values, key)) {
+			return payload.settings.values[key];
+		}
+		return defaults[key];
+	}
+	function mergeThreeWaySettings(basePayload, currentSettings, remotePayload, options = {}) {
+		const schema = getSchema(options);
+		const defaults = getDefaults(schema, options);
+		const policy = getPolicy(options, schema);
+		const prefer = options.prefer === 'local' ? 'local' : 'remote';
+		const nextSettings = { ...currentSettings };
+		const baseExists = Boolean(basePayload?.settings);
+		const localDelta = buildSettingsDelta(currentSettings, options);
+		const localSkipped = new Set(localDelta.skippedSettings || []);
+		const localPayload = { settings: { values: localDelta.values, resetSettings: localDelta.resetSettings } };
+		for (const entry of schema) {
+			const key = entry?.key;
+			if (typeof key !== 'string' || entry.internal || NON_SYNC_SETTING_SET.has(key)) continue;
+			if (typeof policy?.shouldScrubKey === 'function' && policy.shouldScrubKey(key)) continue;
+			if (localSkipped.has(key)) continue;
+			const remoteReset = Array.isArray(remotePayload?.settings?.resetSettings)
+				&& remotePayload.settings.resetSettings.includes(key);
+			const remoteHasValue = Boolean(remotePayload?.settings?.values
+				&& Object.prototype.hasOwnProperty.call(remotePayload.settings.values, key));
+			if (!remoteHasValue && !remoteReset) continue;
+			const remoteVal = remoteHasValue ? remotePayload.settings.values[key] : defaults[key];
+			if (!baseExists) {
+				const localVal = payloadSettingValue(localPayload, key, defaults);
+				if (prefer === 'local' && !sameValue(localVal, defaults[key]) && sameValue(remoteVal, defaults[key])) {
+					nextSettings[key] = clone(localVal);
+				} else if (prefer !== 'local' || sameValue(localVal, defaults[key])) {
+					nextSettings[key] = clone(remoteVal);
+				}
+				continue;
+			}
+			const baseVal = payloadSettingValue(basePayload, key, defaults);
+			const localVal = payloadSettingValue(localPayload, key, defaults);
+			const localChanged = !sameValue(localVal, baseVal);
+			const remoteChanged = !sameValue(remoteVal, baseVal);
+			if (localChanged && !remoteChanged) {
+				nextSettings[key] = clone(localVal);
+			} else if (!localChanged && remoteChanged) {
+				nextSettings[key] = clone(remoteVal);
+			} else if (localChanged && remoteChanged) {
+				nextSettings[key] = clone(prefer === 'local' ? localVal : remoteVal);
+			}
+		}
+		nextSettings[SYNC_SETTING_KEY] = currentSettings[SYNC_SETTING_KEY] === true;
+		return nextSettings;
+	}
+	function mergeThreeWayBlocklist(id, baseList, localList, remoteList, options = {}) {
+		const remoteTruncated = options.remoteTruncated === true;
+		if (!Array.isArray(baseList)) {
+			if (options.unionWithoutBase === true) {
+				return mergeTruncatedList(id, remoteList, localList, options);
+			}
+			return remoteTruncated
+				? mergeTruncatedList(id, remoteList, localList, options)
+				: clone(remoteList);
+		}
+		const keyOf = (row) => (typeof row === 'string' ? row : row?.id);
+		const baseByKey = new Map(baseList.map((row) => [keyOf(row), row]));
+		const localByKey = new Map(localList.map((row) => [keyOf(row), row]));
+		const remoteByKey = new Map(remoteList.map((row) => [keyOf(row), row]));
+		const localRemoved = new Set();
+		for (const key of baseByKey.keys()) {
+			if (!localByKey.has(key)) localRemoved.add(key);
+		}
+		const remoteRemoved = new Set();
+		if (!remoteTruncated) {
+			for (const key of baseByKey.keys()) {
+				if (!remoteByKey.has(key)) remoteRemoved.add(key);
+			}
+		}
+		const prefer = options.prefer === 'local' ? 'local' : 'remote';
+		const merged = [];
+		const seen = new Set();
+		for (const row of localList) {
+			const key = keyOf(row);
+			if (!key || remoteRemoved.has(key) || seen.has(key)) continue;
+			seen.add(key);
+			if (remoteByKey.has(key)) {
+				const baseRow = baseByKey.get(key);
+				const remoteRow = remoteByKey.get(key);
+				if (baseRow === undefined) {
+					merged.push(clone(!sameValue(row, remoteRow) && prefer === 'remote' ? remoteRow : row));
+				} else {
+					const localChanged = !sameValue(row, baseRow);
+					const remoteChanged = !sameValue(remoteRow, baseRow);
+					if (!localChanged && remoteChanged) {
+						merged.push(clone(remoteRow));
+					} else if (localChanged && remoteChanged && prefer === 'remote') {
+						merged.push(clone(remoteRow));
+					} else {
+						merged.push(clone(row));
+					}
+				}
+			} else {
+				merged.push(clone(row));
+			}
+		}
+		for (const row of remoteList) {
+			const key = keyOf(row);
+			if (!key || seen.has(key) || localRemoved.has(key)) continue;
+			seen.add(key);
+			merged.push(clone(row));
+		}
+		return sanitizeDomain(id, merged, options);
+	}
+	function normalizeBaseSnapshot(raw, options = {}) {
+		if (!isPlainObject(raw) || raw.schemaVersion !== SYNC_SCHEMA_VERSION) return null;
+		const meta = normalizeMeta(raw.meta);
+		if (!meta) return null;
+		try {
+			const payload = validateSyncPayload(raw.payload, options);
+			return { schemaVersion: SYNC_SCHEMA_VERSION, meta, payload };
+		} catch (_) {
+			return null;
+		}
+	}
+	function createBaseSnapshot(meta, payload) {
+		return {
+			schemaVersion: SYNC_SCHEMA_VERSION,
+			meta: clone(meta),
+			payload: clone(payload)
+		};
+	}
+	function hasRemoteDiverged(remoteMeta, storedLast) {
+		if (!remoteMeta || !storedLast) return false;
+		const order = compareSyncVersions(remoteMeta, storedLast);
+		if (order > 0) return true;
+		if (order < 0) return false;
+		return remoteMeta.checksum !== storedLast.checksum;
 	}
 	function buildSyncPayload(settings, items = {}, options = {}) {
 		const settingsDelta = buildSettingsDelta(settings, options);
@@ -20793,30 +20997,41 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 				settingsOptions
 			);
 		}
-		async function applyRemotePayload(payload, meta, source = 'remote') {
-			const items = await readLocal([settingsKey, ...BLOCKLIST_KEYS]);
+		async function applyRemotePayload(payload, meta, source = 'remote', applyOptions = {}) {
+			const items = await readLocal([settingsKey, ...BLOCKLIST_KEYS, SYNC_BASE_KEY]);
 			const currentState = localStateFromItems(items);
 			const currentPayload = await buildCurrentPayload(items);
+			const baseRecord = applyOptions.ignoreBase
+				? null
+				: normalizeBaseSnapshot(items[SYNC_BASE_KEY], settingsOptions);
+			const basePayload = baseRecord?.payload || null;
+			const localDirty = Boolean(basePayload && !sameValue(currentPayload.payload, basePayload));
+			const nextBase = createBaseSnapshot(meta, payload);
 			if (sameValue(currentPayload.payload, payload)) {
 				lastMeta = meta;
-				await setLocal({ [SYNC_LAST_META_KEY]: meta });
-				return { changed: false, source, meta };
+				await setLocal({ [SYNC_LAST_META_KEY]: meta, [SYNC_BASE_KEY]: nextBase });
+				return { ok: true, changed: false, source, meta };
 			}
-			const nextSettings = { ...currentState.settings };
-			for (const key of payload.settings.resetSettings) {
-				const entry = schema.find((candidate) => candidate.key === key);
-				if (entry) nextSettings[key] = clone(entry.defaultValue);
-			}
-			Object.assign(nextSettings, payload.settings.values);
-			nextSettings[SYNC_SETTING_KEY] = currentState.settings[SYNC_SETTING_KEY] === true;
+			const mergeBase = localDirty ? basePayload : null;
+			const nextSettings = mergeThreeWaySettings(mergeBase, currentState.settings, payload, {
+				...settingsOptions,
+				prefer: applyOptions.prefer || 'remote'
+			});
 			const entries = {
 				[settingsKey]: nextSettings,
 				...Object.fromEntries(BLOCKLIST_DOMAINS.map((domain) => [
 					domain.key,
-					payload.truncatedDomains.includes(domain.id)
-						? mergeTruncatedList(domain.id, payload.blocklists[domain.id],
-							currentState.blocklists[domain.id], settingsOptions)
-						: clone(payload.blocklists[domain.id])
+					mergeThreeWayBlocklist(
+						domain.id,
+						mergeBase ? mergeBase.blocklists[domain.id] : null,
+						currentState.blocklists[domain.id],
+						payload.blocklists[domain.id],
+						{
+							...settingsOptions,
+							prefer: applyOptions.prefer || 'remote',
+							remoteTruncated: payload.truncatedDomains.includes(domain.id)
+						}
+					)
 				]))
 			};
 			const undo = {
@@ -20830,7 +21045,12 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 			}
 			markSuppressed(entries);
 			try {
-				await setLocal({ ...entries, [SYNC_UNDO_KEY]: undo, [SYNC_LAST_META_KEY]: meta });
+				await setLocal({
+					...entries,
+					[SYNC_UNDO_KEY]: undo,
+					[SYNC_LAST_META_KEY]: meta,
+					[SYNC_BASE_KEY]: nextBase
+				});
 			} catch (error) {
 				clearSuppressed(entries);
 				throw error;
@@ -20839,6 +21059,7 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 			lastResult = {
 				ok: true,
 				changed: true,
+				merged: localDirty,
 				source,
 				meta,
 				truncatedDomains: payload.truncatedDomains,
@@ -20846,24 +21067,25 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 			};
 			return lastResult;
 		}
-		async function pullRemote(meta, source = 'remote') {
+		async function pullRemote(meta, source = 'remote', applyOptions = {}) {
 			const payload = await readRemotePayload(meta);
-			return applyRemotePayload(payload, meta, source);
+			return applyRemotePayload(payload, meta, source, applyOptions);
 		}
 		async function disableSync() {
 			await clearRemotePayload();
 			lastMeta = null;
 			lastError = null;
-			await removeLocal([SYNC_LAST_META_KEY, SYNC_UNDO_KEY]);
+			await removeLocal([SYNC_LAST_META_KEY, SYNC_BASE_KEY, SYNC_UNDO_KEY]);
 			return { ok: true, enabled: false, cleared: true };
 		}
-		async function syncNowInternal() {
+		async function syncNowInternal(syncOptions = {}) {
 			const items = await readLocal([
 				settingsKey,
 				...BLOCKLIST_KEYS,
 				SYNC_DEVICE_ID_KEY,
 				SYNC_CLOCK_KEY,
-				SYNC_LAST_META_KEY
+				SYNC_LAST_META_KEY,
+				SYNC_BASE_KEY
 			]);
 			const enabled = items?.[settingsKey]?.[SYNC_SETTING_KEY] === true;
 			if (!enabled) return { ok: true, enabled: false, skipped: true };
@@ -20872,10 +21094,20 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 				error.code = 'SYNC_UNAVAILABLE';
 				throw error;
 			}
-			const payloadInfo = await buildCurrentPayload(items);
+			let payloadInfo = await buildCurrentPayload(items);
 			const remoteMeta = await readRemoteMeta();
+			const storedLast = normalizeMeta(items[SYNC_LAST_META_KEY]) || lastMeta;
 			const clock = await loadDeviceClock(items);
-			const candidate = {
+			const buildCandidate = (info, minMeta = null) => ({
+				schemaVersion: SYNC_SCHEMA_VERSION,
+				updatedAt: Math.max(clock.updatedAt, Number(minMeta?.updatedAt) || 0),
+				sequence: Math.max(clock.sequence, (Number(minMeta?.sequence) || 0) + 1),
+				deviceId: clock.deviceId,
+				chunkCount: info.chunks.length,
+				payloadBytes: info.payloadBytes,
+				checksum: checksum(info.payloadText)
+			});
+			let candidate = {
 				schemaVersion: SYNC_SCHEMA_VERSION,
 				updatedAt: clock.updatedAt,
 				sequence: clock.sequence,
@@ -20884,13 +21116,96 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 				payloadBytes: payloadInfo.payloadBytes,
 				checksum: checksum(payloadInfo.payloadText)
 			};
-			if (remoteMeta && compareSyncVersions(remoteMeta, candidate) > 0) {
+			const diverged = !syncOptions.forceReplace && hasRemoteDiverged(remoteMeta, storedLast);
+			if (diverged) {
+				const remotePayload = await readRemotePayload(remoteMeta);
+				const baseRecord = normalizeBaseSnapshot(items[SYNC_BASE_KEY], settingsOptions);
+				const basePayload = baseRecord?.payload || null;
+				const localDirty = !basePayload || !sameValue(payloadInfo.payload, basePayload);
+				if (!localDirty) {
+					return applyRemotePayload(remotePayload, remoteMeta, 'newest-wins', { ignoreBase: true });
+				}
+				const currentState = localStateFromItems(items);
+				const prefer = compareSyncVersions(remoteMeta, candidate) > 0 ? 'remote' : 'local';
+				const nextSettings = mergeThreeWaySettings(basePayload, currentState.settings, remotePayload, {
+					...settingsOptions,
+					prefer
+				});
+				const mergedEntries = {
+					[settingsKey]: nextSettings,
+					...Object.fromEntries(BLOCKLIST_DOMAINS.map((domain) => [
+						domain.key,
+						mergeThreeWayBlocklist(
+							domain.id,
+							basePayload ? basePayload.blocklists[domain.id] : null,
+							currentState.blocklists[domain.id],
+							remotePayload.blocklists[domain.id],
+							{
+								...settingsOptions,
+								prefer,
+								unionWithoutBase: !basePayload && prefer === 'local',
+								remoteTruncated: remotePayload.truncatedDomains.includes(domain.id)
+							}
+						)
+					]))
+				};
+				const mergedPayloadInfo = await buildCurrentPayload(mergedEntries);
+				if (sameValue(mergedPayloadInfo.payload, remotePayload)) {
+					return applyRemotePayload(remotePayload, remoteMeta, 'three-way-merge', { ignoreBase: true });
+				}
+				const undo = {
+					schemaVersion: SYNC_SCHEMA_VERSION,
+					createdAt: Date.now(),
+					source: 'three-way-merge',
+					state: currentState
+				};
+				if (jsonBytes(undo) > SYNC_MAX_UNDO_BYTES) {
+					throw new Error('Local sync Undo snapshot exceeds its recovery limit');
+				}
+				candidate = buildCandidate(mergedPayloadInfo, remoteMeta);
+				await writeRemotePayload(candidate, mergedPayloadInfo, remoteMeta);
+				markSuppressed(mergedEntries);
+				try {
+					await setLocal({
+						...mergedEntries,
+						[SYNC_UNDO_KEY]: undo,
+						[SYNC_CLOCK_KEY]: candidate.sequence,
+						[SYNC_LAST_META_KEY]: candidate,
+						[SYNC_BASE_KEY]: createBaseSnapshot(candidate, mergedPayloadInfo.payload)
+					});
+				} catch (error) {
+					clearSuppressed(mergedEntries);
+					throw error;
+				}
+				lastMeta = candidate;
+				lastError = null;
+				lastResult = {
+					ok: true,
+					enabled: true,
+					merged: true,
+					source: 'three-way-merge',
+					meta: candidate,
+					payloadBytes: mergedPayloadInfo.payloadBytes,
+					truncatedDomains: mergedPayloadInfo.truncatedDomains,
+					skippedSettings: mergedPayloadInfo.skippedSettings,
+					repairedSettings: mergedPayloadInfo.repairedSettings || []
+				};
+				return lastResult;
+			}
+			if (!syncOptions.forceReplace && remoteMeta && compareSyncVersions(remoteMeta, candidate) > 0) {
 				return pullRemote(remoteMeta, 'newest-wins');
+			}
+			if (syncOptions.forceReplace && remoteMeta && compareSyncVersions(remoteMeta, candidate) >= 0) {
+				candidate = buildCandidate(payloadInfo, remoteMeta);
 			}
 			await writeRemotePayload(candidate, payloadInfo, remoteMeta);
 			lastMeta = candidate;
 			lastError = null;
-			await setLocal({ [SYNC_LAST_META_KEY]: candidate });
+			await setLocal({
+				[SYNC_CLOCK_KEY]: candidate.sequence,
+				[SYNC_LAST_META_KEY]: candidate,
+				[SYNC_BASE_KEY]: createBaseSnapshot(candidate, payloadInfo.payload)
+			});
 			lastResult = {
 				ok: true,
 				enabled: true,
@@ -21080,7 +21395,7 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 				}
 				let syncResult = null;
 				if (state.settings[SYNC_SETTING_KEY] === true) {
-					try { syncResult = await syncNowInternal(); }
+					try { syncResult = await syncNowInternal({ forceReplace: true }); }
 					catch (error) {
 						lastError = error;
 						syncResult = { ok: false, error: { code: error?.code || 'SYNC_FAILED', message: error?.message || 'Undo could not be synced.' } };
@@ -21172,6 +21487,7 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 		BLOCKLIST_KEYS,
 		NON_SYNC_SETTING_KEYS,
 		SETTINGS_STORAGE_KEY,
+		SYNC_BASE_KEY,
 		SYNC_CHUNK_BYTES,
 		SYNC_CHUNK_PREFIX,
 		SYNC_LAST_META_KEY,
@@ -22599,6 +22915,7 @@ const ALLOWED_FETCH_ORIGINS = [
 	'https://www.youtube-nocookie.com',
 	'https://i.ytimg.com',
 	'https://sponsor.ajay.app',
+	'https://api.sponsor.ajay.app',
 	'https://sponsorblock.kavin.rocks',
 	'https://returnyoutubedislikeapi.com',
 	'https://api.openai.com',
@@ -25463,14 +25780,35 @@ void 0;
 			`${traits} ${getTrackLabel(track)}`
 		);
 	}
-	function isOriginalTrack(track) {
+	function isAutoDubbedTrack(track) {
 		if (!track || typeof track !== 'object') return false;
-		if (track.isOriginal === true || track.isDefault === true || track.audioIsDefault === true) {
+		const info = getTrackInfo(track);
+		if (info?.isAutoDubbed === true || track.isAutoDubbed === true) return true;
+		if (typeof track.isAutoDubbed === 'function') {
+			try {
+				if (track.isAutoDubbed() === true) return true;
+			} catch (_) {
+			}
+		}
+		return false;
+	}
+	function isExplicitOriginalTrack(track) {
+		if (!track || typeof track !== 'object') return false;
+		if (track.isOriginal === true || getTrackInfo(track)?.isOriginal === true) {
 			return true;
 		}
-		if (getTrackInfo(track)?.isDefault === true) return true;
 		return /(?:^|\W)original(?:\W|$)/i.test(getTrackLabel(track))
 			|| /\.4(?=\.|$)/.test(getTrackId(track));
+	}
+	function isDefaultTrack(track) {
+		if (!track || typeof track !== 'object') return false;
+		return track.isDefault === true
+			|| track.audioIsDefault === true
+			|| getTrackInfo(track)?.isDefault === true;
+	}
+	function isOriginalTrack(track) {
+		if (!track || typeof track !== 'object' || isAutoDubbedTrack(track)) return false;
+		return isExplicitOriginalTrack(track) || isDefaultTrack(track);
 	}
 	function firstMatching(tracks, predicate) {
 		for (const track of tracks) {
@@ -25507,7 +25845,8 @@ void 0;
 	}
 	function selectOriginalTrack(tracks) {
 		if (!Array.isArray(tracks) || tracks.length === 0) return null;
-		return firstMatching(tracks, isOriginalTrack);
+		return firstMatching(tracks, track => !isAutoDubbedTrack(track) && isExplicitOriginalTrack(track))
+			|| firstMatching(tracks, track => !isAutoDubbedTrack(track) && isDefaultTrack(track));
 	}
 	function sameTrack(left, right) {
 		if (!left || !right) return false;
@@ -25533,15 +25872,32 @@ void 0;
 			preferDescriptive: read(documentRef, ATTRS.descriptive) === 'on'
 		};
 	}
+	function isShortsRoute(documentRef, locationRef = globalThis.location) {
+		const pathname = String(
+			documentRef?.location?.pathname
+			|| locationRef?.pathname
+			|| ''
+		);
+		return pathname === '/shorts' || pathname.startsWith('/shorts/');
+	}
 	function createAudioTrackBridge(options = {}) {
 		const documentRef = options.document || globalThis.document;
+		const locationRef = options.location || globalThis.location;
 		const taskManager = options.taskManager || core.playerTaskManager;
 		const read = typeof options.read === 'function' ? options.read : bridgeRead;
-		const getPlayer = options.getPlayer || (() => (
-			documentRef?.getElementById?.('movie_player')
-			|| documentRef?.querySelector?.('.html5-video-player')
-			|| null
-		));
+		const hasCustomGetPlayer = typeof options.getPlayer === 'function';
+		const getPlayer = hasCustomGetPlayer ? options.getPlayer : (() => {
+			if (isShortsRoute(documentRef, locationRef)) {
+				return documentRef?.getElementById?.('shorts-player')
+					|| documentRef?.querySelector?.('#shorts-player')
+					|| documentRef?.getElementById?.('movie_player')
+					|| documentRef?.querySelector?.('.html5-video-player')
+					|| null;
+			}
+			return documentRef?.getElementById?.('movie_player')
+				|| documentRef?.querySelector?.('.html5-video-player')
+				|| null;
+		});
 		function writeBridgeStatus(status, detail = '') {
 			try {
 				documentRef?.documentElement?.setAttribute?.(
@@ -25554,7 +25910,9 @@ void 0;
 		function apply(context = {}) {
 			const preference = readPreference(documentRef, read);
 			if (!preference) return true;
-			const player = context.player || getPlayer();
+			const player = (!hasCustomGetPlayer && isShortsRoute(documentRef, locationRef))
+				? (getPlayer() || context.player)
+				: (context.player || getPlayer());
 			if (!player || typeof player.getAvailableAudioTracks !== 'function'
 				|| typeof player.setAudioTrack !== 'function') return false;
 			let tracks;
@@ -25608,7 +25966,7 @@ void 0;
 				reason,
 				delay: 0,
 				needsVideo: true,
-				needsPlayer: true,
+				needsPlayer: false,
 				maxAttempts: RETRY_DELAYS.length,
 				retryDelays: RETRY_DELAYS,
 				events: TASK_EVENTS
@@ -25630,8 +25988,10 @@ void 0;
 		normalizeAudioEqGain,
 		getTrackLabel,
 		getTrackLanguage,
+		isAutoDubbedTrack,
 		isDescriptiveTrack,
 		isOriginalTrack,
+		isShortsRoute,
 		selectLanguageTrack,
 		selectOriginalTrack,
 		sameTrack,
@@ -25668,15 +26028,36 @@ void 0;
 	const MAX_NODES = 20000;
 	const MAX_REMOVED_RATIO = 0.5;
 	const RATIO_GUARD_MIN_ITEMS = 8;
+	const DISALLOWED_HANDLE_CHARS = /[\s/?#@<>"'`\\;]|\p{Cc}/u;
+	const HANDLE_HAS_ALNUM = /[\p{L}\p{N}]/u;
+	const MAX_HANDLE_CHARS = 100;
+	function decodePercentStrict(value) {
+		try {
+			return decodeURIComponent(value);
+		} catch {
+			return null;
+		}
+	}
+	function normalizeUnicodeHandle(raw, { lowercase = false } = {}) {
+		if (typeof raw !== 'string' || !raw || /\p{Cc}/u.test(raw)) return null;
+		const decoded = decodePercentStrict(raw);
+		if (!decoded || !decoded.startsWith('@')) return null;
+		const body = decoded.slice(1).normalize('NFC');
+		const length = Array.from(body).length;
+		if (length < 1 || length > MAX_HANDLE_CHARS) return null;
+		if (DISALLOWED_HANDLE_CHARS.test(body) || !HANDLE_HAS_ALNUM.test(body)) return null;
+		return `@${lowercase ? body.toLowerCase() : body}`;
+	}
 	function normalizeChannelId(value) {
 		if (typeof value !== 'string') return null;
 		const trimmed = value.trim();
-		if (!trimmed) return null;
+		if (!trimmed || /\p{Cc}/u.test(trimmed)) return null;
 		const channelMatch = /(UC[A-Za-z0-9_-]{22})/.exec(trimmed);
 		if (channelMatch) return channelMatch[1].toLowerCase();
-		const handleMatch = /@([A-Za-z0-9._-]{1,60})/.exec(trimmed);
-		if (handleMatch) return `@${handleMatch[1].toLowerCase()}`;
-		return null;
+		const atIndex = trimmed.indexOf('@');
+		if (atIndex === -1) return null;
+		const tail = trimmed.slice(atIndex).split(/[/?#&]/, 1)[0];
+		return normalizeUnicodeHandle(tail, { lowercase: true });
 	}
 	function buildBlocklist(entries) {
 		const set = new Set();
@@ -25808,7 +26189,8 @@ void 0;
 		return report;
 	}
 	const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
-	const LOCKUP_CHANNEL = /^(UC[A-Za-z0-9_-]{22})(@[A-Za-z0-9._-]{2,100})?$/;
+	const LOCKUP_CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
+	const LOCKUP_PART = /^(UC[A-Za-z0-9_-]{22})(@.+)?$/;
 	const MAX_LOCKUP_CHANNELS = 8;
 	function describeLockupChannels(viewModel) {
 		if (!viewModel || typeof viewModel !== 'object') return '';
@@ -25817,9 +26199,13 @@ void 0;
 		(function collect(node, depth) {
 			if (!node || typeof node !== 'object' || depth > MAX_DEPTH || channels.length >= MAX_LOCKUP_CHANNELS) return;
 			const browse = node.browseEndpoint;
-			const handle = /^\/(@[A-Za-z0-9._-]{2,100})$/.exec(String(browse?.canonicalBaseUrl || ''));
-			const entry = `${browse?.browseId}${handle ? handle[1] : ''}`;
-			if (LOCKUP_CHANNEL.test(entry) && !channels.some((known) => known.startsWith(browse.browseId))) channels.push(entry);
+			const browseId = typeof browse?.browseId === 'string' ? browse.browseId : '';
+			const rawUrl = String(browse?.canonicalBaseUrl || '');
+			const rawHandle = rawUrl.startsWith('/@') ? rawUrl.slice(1) : '';
+			const handle = rawHandle ? (normalizeUnicodeHandle(rawHandle) || '') : '';
+			if (LOCKUP_CHANNEL_ID.test(browseId) && !channels.some((known) => known.startsWith(browseId))) {
+				channels.push(`${browseId}${handle}`);
+			}
 			for (const value of Object.values(node)) collect(value, depth + 1);
 		})(viewModel.metadata?.lockupMetadataViewModel?.image, 0);
 		return channels.length ? `${viewModel.contentId};${channels.join(';')}` : '';
@@ -25829,8 +26215,15 @@ void 0;
 		if (!VIDEO_ID.test(videoId)) return null;
 		const channels = [];
 		for (const part of parts.slice(0, MAX_LOCKUP_CHANNELS)) {
-			const match = LOCKUP_CHANNEL.exec(part);
-			if (match) channels.push({ channelId: match[1], handle: match[2] || '' });
+			const match = LOCKUP_PART.exec(part);
+			if (!match) continue;
+			if (match[2]) {
+				const normalized = normalizeUnicodeHandle(match[2]);
+				if (!normalized) continue;
+				channels.push({ channelId: match[1], handle: normalized });
+			} else {
+				channels.push({ channelId: match[1], handle: '' });
+			}
 		}
 		return channels.length ? { videoId, channels } : null;
 	}
@@ -27744,6 +28137,7 @@ void 0;
 	if (!selection || typeof selection.createAudioTrackBridge !== 'function') return;
 	var bridge = selection.createAudioTrackBridge({
 		document: document,
+		location: location,
 		taskManager: _mainTasks,
 		read: function(_documentRef, name) { return _bridgeGet(name); }
 	});

@@ -42,6 +42,7 @@
     }
 
     const SPONSORBLOCK_CANONICAL_ORIGIN = 'https://sponsor.ajay.app';
+    const SPONSORBLOCK_DIRECT_API_ORIGIN = 'https://api.sponsor.ajay.app';
     // The maintained TeamPiped mirror implements the hash-prefix endpoint
     // Astra uses, so it is a safe bounded failover for segment lookups. Keep
     // this list explicit: a user-supplied origin must never become a STATIC
@@ -55,6 +56,7 @@
     const SPONSORBLOCK_MIRROR_ORIGIN = 'https://sponsorblock.kavin.rocks';
     const SPONSORBLOCK_ALLOWED_ORIGINS = Object.freeze([
         SPONSORBLOCK_CANONICAL_ORIGIN,
+        SPONSORBLOCK_DIRECT_API_ORIGIN,
         SPONSORBLOCK_MIRROR_ORIGIN
     ]);
 
@@ -156,6 +158,15 @@
         Object.freeze({
             origin: SPONSORBLOCK_CANONICAL_ORIGIN,
             purpose: 'SponsorBlock segments and DeArrow branding API; primary host.',
+            requiredByFeatures: ['sponsorBlock', 'deArrow'],
+            credentialsPolicy: 'no-cookies',
+            profile: 'store-safe',
+            hostGrant: 'runtime-optional',
+            riskBand: 'api'
+        }),
+        Object.freeze({
+            origin: SPONSORBLOCK_DIRECT_API_ORIGIN,
+            purpose: 'SponsorBlock segments and DeArrow branding API; official direct API endpoint.',
             requiredByFeatures: ['sponsorBlock', 'deArrow'],
             credentialsPolicy: 'no-cookies',
             profile: 'store-safe',

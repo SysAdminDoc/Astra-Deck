@@ -212,6 +212,67 @@ test('SponsorBlock rejects unallowlisted API settings and stays on the canonical
     }
 });
 
+test('SponsorBlock allowlists api.sponsor.ajay.app as a primary or fallback origin', async () => {
+    const dataFlow = require('../../extension/core/data-flow');
+    const { createSponsorBlockFeature } = require('../../extension/features/sponsorblock');
+    assert.ok(dataFlow.SPONSORBLOCK_ALLOWED_ORIGINS.includes('https://api.sponsor.ajay.app'));
+    assert.deepEqual(
+        dataFlow.getSponsorBlockApiOrigins({
+            sponsorBlockBaseUrl: 'https://sponsor.ajay.app',
+            sponsorBlockMirrorUrl: 'https://api.sponsor.ajay.app'
+        }),
+        [
+            'https://sponsor.ajay.app',
+            'https://api.sponsor.ajay.app'
+        ]
+    );
+    assert.deepEqual(
+        dataFlow.getSponsorBlockApiOrigins({
+            sponsorBlockBaseUrl: 'https://api.sponsor.ajay.app',
+            sponsorBlockMirrorUrl: ''
+        }),
+        ['https://api.sponsor.ajay.app']
+    );
+
+    const videoId = 'dQw4w9WgXcQ';
+    const calls = [];
+    const originalCrypto = globalThis.crypto;
+    if (!globalThis.crypto) globalThis.crypto = require('node:crypto').webcrypto;
+    try {
+        const feature = createSponsorBlockFeature({
+            appState: {
+                settings: {
+                    sbCat_sponsor: true,
+                    sponsorBlockBaseUrl: 'https://sponsor.ajay.app',
+                    sponsorBlockMirrorUrl: 'https://api.sponsor.ajay.app'
+                }
+            },
+            storageReadJSON: () => ({}),
+            storageWriteJSON() {},
+            extensionFetchJson: async (request) => {
+                calls.push(request);
+                if (calls.length === 1) throw new Error('primary Cloudflare 503');
+                return {
+                    data: [{
+                        videoID: videoId,
+                        segments: [{ segment: [2, 6], category: 'sponsor', actionType: 'skip' }]
+                    }]
+                };
+            },
+            ExternalApiHealth: { recordSuccess() {} },
+            DiagnosticLog: { record() {} }
+        });
+        feature._scheduleCachePersist = () => {};
+        const segments = await feature._fetchSegments(videoId);
+        assert.equal(segments.length, 1);
+        assert.equal(calls.length, 2);
+        assert.match(calls[0].url, /^https:\/\/sponsor\.ajay\.app\/api\/skipSegments\//);
+        assert.match(calls[1].url, /^https:\/\/api\.sponsor\.ajay\.app\/api\/skipSegments\//);
+    } finally {
+        if (!originalCrypto) delete globalThis.crypto;
+    }
+});
+
 test('SponsorBlock renders timeline markers without adding a player-bar label', () => {
     const { createSponsorBlockFeature } = require('../../extension/features/sponsorblock');
     const originalDocument = globalThis.document;

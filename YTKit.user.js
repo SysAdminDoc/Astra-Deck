@@ -39,6 +39,7 @@
 // @connect      youtu.be
 // @connect      i.ytimg.com
 // @connect      sponsor.ajay.app
+// @connect      api.sponsor.ajay.app
 // @connect      sponsorblock.kavin.rocks
 // @connect      returnyoutubedislikeapi.com
 // @connect      www.reddit.com
@@ -117,6 +118,7 @@ const ASTRA_DECK_BUILD = {
 			"https://youtu.be/*",
 			"https://i.ytimg.com/*",
 			"https://sponsor.ajay.app/*",
+			"https://api.sponsor.ajay.app/*",
 			"https://sponsorblock.kavin.rocks/*",
 			"https://returnyoutubedislikeapi.com/*",
 			"https://www.reddit.com/*",
@@ -158,6 +160,7 @@ const ASTRA_DECK_BUILD = {
 		"https://youtu.be/*",
 		"https://i.ytimg.com/*",
 		"https://sponsor.ajay.app/*",
+		"https://api.sponsor.ajay.app/*",
 		"https://sponsorblock.kavin.rocks/*",
 		"https://returnyoutubedislikeapi.com/*",
 		"https://www.reddit.com/*",
@@ -1897,6 +1900,7 @@ const ASTRA_DECK_BUILD = {
 		"feature_sponsorBlockBaseUrl_desc": "Choose the primary HTTPS host used by SponsorBlock and DeArrow.",
 		"feature_sponsorBlockBaseUrl_name": "SponsorBlock API Host",
 		"feature_sponsorBlockCanonicalHost_label": "Canonical (sponsor.ajay.app)",
+		"feature_sponsorBlockDirectApiHost_label": "Direct API (api.sponsor.ajay.app)",
 		"feature_sponsorBlockDisabled_label": "Disabled",
 		"feature_sponsorBlockMirrorHost_label": "Mirror (sponsorblock.kavin.rocks)",
 		"feature_sponsorBlockMirrorUrl_desc": "Try this approved mirror once when the primary API host fails.",

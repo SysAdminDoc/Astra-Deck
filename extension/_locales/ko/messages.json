@@ -4136,6 +4136,9 @@
   "feature_sponsorBlockCanonicalHost_label": {
     "message": "정규 — sponsor.ajay.app"
   },
+  "feature_sponsorBlockDirectApiHost_label": {
+    "message": "직접 API (api.sponsor.ajay.app)"
+  },
   "feature_sponsorBlockDisabled_label": {
     "message": "비활성화됨"
   },
