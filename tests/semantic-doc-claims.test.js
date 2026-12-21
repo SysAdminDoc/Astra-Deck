@@ -141,3 +141,21 @@ test('the release manifest generator is the source for that claim', () => {
     assert.ok(!/attestation|in-toto|slsa/i.test(generator),
         'if an attestation is ever produced, the README claim above should come back with it');
 });
+
+// ── 6. privacy-policy origin disclosure parity ──
+
+test('every fixed origin in core/data-flow.js is disclosed in docs/privacy-policy.md', () => {
+    const dataFlow = require('../extension/core/data-flow.js');
+    const privacyPolicy = read('docs/privacy-policy.md');
+    const catalogue = dataFlow.ORIGIN_CATALOGUE || [];
+    assert.ok(catalogue.length > 0, 'ORIGIN_CATALOGUE must not be empty');
+
+    for (const entry of catalogue) {
+        if (entry.specificOriginRequired || !entry.origin || entry.origin.endsWith('*')) continue;
+        const hostNeedle = entry.origin.replace(/^https?:\/\//, '').replace(/^\*\./, '');
+        assert.ok(
+            privacyPolicy.includes(hostNeedle),
+            `docs/privacy-policy.md must disclose fixed origin "${hostNeedle}" from core/data-flow.js`
+        );
+    }
+});

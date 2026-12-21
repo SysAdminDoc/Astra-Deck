@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Sync `docs/privacy-policy.md` and `docs/architecture.md` with `v4.113.0` origins and enforce origin-disclosure parity
-  Why: `docs/privacy-policy.md` omits `apiv1.filmot.com` and `sponsorblock.kavin.rocks` declared in `extension/core/data-flow.js`, and `docs/architecture.md` still lists stale feature-module counts (`6 modules, 21 ids`) while omitting `core/selector-packs.bundle.js` and lazy settings-panel loading.
-  Evidence: `docs/privacy-policy.md:57-83`, `extension/core/data-flow.js:166-173,245-253`, `docs/architecture.md:132`, Chrome Web Store Limited Use policy, Firefox built-in data consent docs.
-  Touches: `docs/privacy-policy.md`, `docs/architecture.md`, `tests/semantic-doc-claims.test.js`.
-  Acceptance: `docs/privacy-policy.md` discloses `apiv1.filmot.com` and `sponsorblock.kavin.rocks` with `Last updated` bumped, `docs/architecture.md` reflects the current bundle and lazy-loader graph, and `tests/semantic-doc-claims.test.js` fails if any fixed origin in `ORIGIN_CATALOGUE` is absent from `docs/privacy-policy.md`.
-  Complexity: S
-
 ### Next (P2)
 
 - [ ] P2 Earn back the startup debt. `scripts/startup-performance-baseline.json` carries 15 ms of `acceptedRegression` on first feature paint, because the core loader and feature module stages grew from 53 and 6 ms to about 78 and 15 ms as modules went from 9 to 32. v4.113.0 took the first bite: the settings panel (about 300 KB) loads on first open and the 33 selector packs load as one file. Two steps remain. First, bench 7f69780d against v4.113.0 in one sitting on an idle machine (no emulators or Gradle daemons; loaded runs here swung 225 to 1077 ms per sample) and lower the debt by what that shows. Second, skip more feature modules whose features a default profile leaves off. `FEATURE_SETTINGS` in `scripts/generate-runtime-bootstrap.js` can only list modules with an inline fallback in ytkit.js, because the monolith builds its feature array at load. Every other module needs an off-to-on path that calls `YTKitCore.ensureFeatureModule()` and swaps in the real feature before init, the same way the settings panel loads. Then take the debt to zero and delete it. (2026-12-21 research note: top lazy-load candidates are `features/download-ui/index.js` at ~255 KB, still loaded eagerly inside `FOUNDATION_MODULES` in `extension/runtime-core-loader.mjs:70`, and the five default-off `features/sticky-video*` modules at ~233 KB combined.)

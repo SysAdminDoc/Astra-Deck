@@ -44,18 +44,16 @@ document_start
 
 document_idle (ISOLATED world)
     core/*.js                Shared utilities, env, storage, styles,
-                             registry, selector-packs/*, settings-schema,
+                             registry, selector-packs.bundle.js (generated
+                             from 33 selector-packs/* files), settings-schema,
                              feature-lifecycle, policy-profile, data-flow,
                              selector-health, toast, lifecycle-route-bridge.
-    features/*/index.js      CSS-only feature peels, subtitles,
-                             video-filters, blue-light-filter, theme-css,
-                             wave-8-css, home-subs-css. Each calls
-                             getLifecycle().defineFeature(spec).
+    features/*/index.js      Peeled feature modules (37 modules;
+                             features/settings-panel/index.js loads lazily on
+                             first open via YTKitCore.ensureFeatureModule()).
     ytkit.js                 Runtime composition, feature registry,
                              descriptor stubs, init/destroy lifecycle,
                              conflict map, and downloader integration.
-    features/subscription-  Canonical Subscription Groups runtime. The
-      groups/index.js       monolith keeps only its settings descriptor.
 
 background.js (MV3 service worker)
     Fetch proxy              EXT_FETCH messages with origin allowlist.
@@ -129,11 +127,11 @@ User opens the popup:
 |---------|----------|-----|
 | Feature settings (default values) | `extension/core/settings-schema.js` + `extension/default-settings.json` (mirror, parity-gated by `scripts/check-settings.js`) | Single source of truth for the generated schema count + metadata |
 | Feature definitions | `extension/ytkit.js` `features` array (generated feature-ID count below) | Each has `{id, name, description, group, icon, init, destroy, pages?, dependsOn?}` |
-| CSS-only feature helpers | `extension/features/*/index.js` (6 modules, 21 ids) | Pure `buildCss(settings)` helpers; ytkit.js inline blocks delegate to them. Also call `getLifecycle().defineFeature` at module-eval (NF5 wave 1). |
+| Peeled feature modules | `extension/features/*/index.js` (generated feature-module count above) | Feature runtimes and pure CSS helpers peeled out of `ytkit.js`; `features/settings-panel/index.js` loads lazily on first open through `YTKitCore.ensureFeatureModule()`. |
 | MAIN-world bridge | `extension/ytkit-main.js` | `canPlayType` patching for codec/format filtering; the only MAIN-world reach. Talks to ISOLATED via `data-ytkit-codec` attribute. |
 | Background service worker | `extension/background.js` + `extension/core/cookie-handoff.js` | Cross-origin fetch proxy (SSRF-defended allowlist); chrome.downloads bridge; native-proofed, one-use, tab/document-bound minimum-cookie handoff; explicit error on unknown message type. |
 | Toolbar popup UI | `extension/popup.html` + `popup.js` + `popup.css` | Hero card, storage stats, data-flow panel, selector-health dashboard + Copy report button, quick toggles, and schema overview editing. |
-| Selector resolution | `extension/core/selectors.js` + `extension/core/selector-packs/*.js` | Generated surface and alias counts below; each entry has `stable[]` + `fallback[]` + `captureEvidence[]` + `lastVerified` + `highChurn` flag. |
+| Selector resolution | `extension/core/selectors.js` + `extension/core/selector-packs/*.js` (bundled as `extension/core/selector-packs.bundle.js`) | Generated surface and alias counts above; each entry has `stable[]` + `fallback[]` + `captureEvidence[]` + `lastVerified` + `highChurn` flag. |
 | Lifecycle contract | `extension/core/feature-lifecycle.js` | `createLifecycle()` + `defineFeature` + `start` + `apply` + `destroy` + AbortController + monotonic route token. Singleton via `getLifecycle()`. |
 | Policy profile (store-safe vs github-full) | `extension/core/policy-profile.js` | `createPolicyProfile()` resolves the effective profile, partitions schema entries, scrubs api-key-shaped values for export. |
 | Predicate sandbox (BlockTube-DSL parity) | `extension/core/predicate-sandbox.js` | Option-C AST evaluator, no eval / Function / with / arbitrary method calls. ReDoS-guarded. |
