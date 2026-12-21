@@ -9,6 +9,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Fixed
 - Anti-Translate now restores original titles for channels with non-ASCII `@handle`, `/c/`, and `/user/` URLs (such as Japanese, Korean, Cyrillic, or accented Latin handles) instead of silently dropping their oEmbed responses.
 - Original Audio Track now ignores AI auto-dubbed tracks marked as default, prioritizes explicit original tracks (`.4` / original) ahead of `isDefault`, and targets `#shorts-player` on `/shorts/` pages instead of a hidden `#movie_player`.
+- Cross-device browser settings sync now detects when another device pushed while you made local edits and performs a 3-way merge across settings and blocklists instead of silently overwriting one device's changes.
 
 ## [4.113.0] (2026-12-18)
 

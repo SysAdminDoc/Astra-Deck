@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Detect cross-device divergence and 3-way merge settings and blocklists in `settings-sync.js`
-  Why: `syncNowInternal()` ignores `SYNC_LAST_META_KEY` when pushing and `applyRemotePayload()` replaces non-truncated blocklists wholesale, silently overwriting edits made on another device before pulling.
-  Evidence: `extension/core/settings-sync.js:762-780,823-869`, contrasted with `v4.113.0` local 3-way merge in `extension/core/storage-manager.js`.
-  Touches: `extension/core/settings-sync.js`, `tests/settings-sync.test.js`.
-  Acceptance: `settings-sync.js` persists a bounded base snapshot for the last synced revision, detects when `remoteMeta` diverged from `SYNC_LAST_META_KEY`, performs a field-level 3-way merge for settings and set-based 3-way merge for blocklists before pushing, and passes concurrent two-device conflict tests without losing either device's edits.
-  Complexity: M
-
 - [ ] P1: Sync `docs/privacy-policy.md` and `docs/architecture.md` with `v4.113.0` origins and enforce origin-disclosure parity
   Why: `docs/privacy-policy.md` omits `apiv1.filmot.com` and `sponsorblock.kavin.rocks` declared in `extension/core/data-flow.js`, and `docs/architecture.md` still lists stale feature-module counts (`6 modules, 21 ids`) while omitting `core/selector-packs.bundle.js` and lazy settings-panel loading.
   Evidence: `docs/privacy-policy.md:57-83`, `extension/core/data-flow.js:166-173,245-253`, `docs/architecture.md:132`, Chrome Web Store Limited Use policy, Firefox built-in data consent docs.

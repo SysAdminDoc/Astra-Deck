@@ -35,6 +35,7 @@
     const SYNC_CHUNK_PREFIX = 'ytkit-settings-sync-chunk-';
     const SYNC_UNDO_KEY = 'ytkit-settings-sync-undo';
     const SYNC_LAST_META_KEY = 'ytkit-settings-sync-last-meta';
+    const SYNC_BASE_KEY = 'ytkit-settings-sync-base';
     const SYNC_DEVICE_ID_KEY = 'ytkit-settings-sync-device-id';
     const SYNC_CLOCK_KEY = 'ytkit-settings-sync-clock';
 
@@ -323,6 +324,158 @@
         const carried = new Set(remote.map(keyOf));
         const merged = [...local.filter((row) => !carried.has(keyOf(row))), ...clone(remote)];
         return sanitizeDomain(id, merged, options);
+    }
+
+    function payloadSettingValue(payload, key, defaults) {
+        if (payload?.settings?.values && Object.prototype.hasOwnProperty.call(payload.settings.values, key)) {
+            return payload.settings.values[key];
+        }
+        return defaults[key];
+    }
+
+    function mergeThreeWaySettings(basePayload, currentSettings, remotePayload, options = {}) {
+        const schema = getSchema(options);
+        const defaults = getDefaults(schema, options);
+        const policy = getPolicy(options, schema);
+        const prefer = options.prefer === 'local' ? 'local' : 'remote';
+        const nextSettings = { ...currentSettings };
+        const baseExists = Boolean(basePayload?.settings);
+        const localDelta = buildSettingsDelta(currentSettings, options);
+        const localSkipped = new Set(localDelta.skippedSettings || []);
+        const localPayload = { settings: { values: localDelta.values, resetSettings: localDelta.resetSettings } };
+
+        for (const entry of schema) {
+            const key = entry?.key;
+            if (typeof key !== 'string' || entry.internal || NON_SYNC_SETTING_SET.has(key)) continue;
+            if (typeof policy?.shouldScrubKey === 'function' && policy.shouldScrubKey(key)) continue;
+            if (localSkipped.has(key)) continue;
+
+            const remoteReset = Array.isArray(remotePayload?.settings?.resetSettings)
+                && remotePayload.settings.resetSettings.includes(key);
+            const remoteHasValue = Boolean(remotePayload?.settings?.values
+                && Object.prototype.hasOwnProperty.call(remotePayload.settings.values, key));
+            if (!remoteHasValue && !remoteReset) continue;
+
+            const remoteVal = remoteHasValue ? remotePayload.settings.values[key] : defaults[key];
+            if (!baseExists) {
+                const localVal = payloadSettingValue(localPayload, key, defaults);
+                if (prefer === 'local' && !sameValue(localVal, defaults[key]) && sameValue(remoteVal, defaults[key])) {
+                    nextSettings[key] = clone(localVal);
+                } else if (prefer !== 'local' || sameValue(localVal, defaults[key])) {
+                    nextSettings[key] = clone(remoteVal);
+                }
+                continue;
+            }
+
+            const baseVal = payloadSettingValue(basePayload, key, defaults);
+            const localVal = payloadSettingValue(localPayload, key, defaults);
+            const localChanged = !sameValue(localVal, baseVal);
+            const remoteChanged = !sameValue(remoteVal, baseVal);
+
+            if (localChanged && !remoteChanged) {
+                nextSettings[key] = clone(localVal);
+            } else if (!localChanged && remoteChanged) {
+                nextSettings[key] = clone(remoteVal);
+            } else if (localChanged && remoteChanged) {
+                nextSettings[key] = clone(prefer === 'local' ? localVal : remoteVal);
+            }
+        }
+        // Consent is a local decision and must never be activated by a
+        // remote snapshot.
+        nextSettings[SYNC_SETTING_KEY] = currentSettings[SYNC_SETTING_KEY] === true;
+        return nextSettings;
+    }
+
+    function mergeThreeWayBlocklist(id, baseList, localList, remoteList, options = {}) {
+        const remoteTruncated = options.remoteTruncated === true;
+        if (!Array.isArray(baseList)) {
+            if (options.unionWithoutBase === true) {
+                return mergeTruncatedList(id, remoteList, localList, options);
+            }
+            return remoteTruncated
+                ? mergeTruncatedList(id, remoteList, localList, options)
+                : clone(remoteList);
+        }
+
+        const keyOf = (row) => (typeof row === 'string' ? row : row?.id);
+        const baseByKey = new Map(baseList.map((row) => [keyOf(row), row]));
+        const localByKey = new Map(localList.map((row) => [keyOf(row), row]));
+        const remoteByKey = new Map(remoteList.map((row) => [keyOf(row), row]));
+
+        const localRemoved = new Set();
+        for (const key of baseByKey.keys()) {
+            if (!localByKey.has(key)) localRemoved.add(key);
+        }
+        const remoteRemoved = new Set();
+        if (!remoteTruncated) {
+            for (const key of baseByKey.keys()) {
+                if (!remoteByKey.has(key)) remoteRemoved.add(key);
+            }
+        }
+
+        const prefer = options.prefer === 'local' ? 'local' : 'remote';
+        const merged = [];
+        const seen = new Set();
+        for (const row of localList) {
+            const key = keyOf(row);
+            if (!key || remoteRemoved.has(key) || seen.has(key)) continue;
+            seen.add(key);
+            if (remoteByKey.has(key)) {
+                const baseRow = baseByKey.get(key);
+                const remoteRow = remoteByKey.get(key);
+                if (baseRow === undefined) {
+                    merged.push(clone(!sameValue(row, remoteRow) && prefer === 'remote' ? remoteRow : row));
+                } else {
+                    const localChanged = !sameValue(row, baseRow);
+                    const remoteChanged = !sameValue(remoteRow, baseRow);
+                    if (!localChanged && remoteChanged) {
+                        merged.push(clone(remoteRow));
+                    } else if (localChanged && remoteChanged && prefer === 'remote') {
+                        merged.push(clone(remoteRow));
+                    } else {
+                        merged.push(clone(row));
+                    }
+                }
+            } else {
+                merged.push(clone(row));
+            }
+        }
+        for (const row of remoteList) {
+            const key = keyOf(row);
+            if (!key || seen.has(key) || localRemoved.has(key)) continue;
+            seen.add(key);
+            merged.push(clone(row));
+        }
+        return sanitizeDomain(id, merged, options);
+    }
+
+    function normalizeBaseSnapshot(raw, options = {}) {
+        if (!isPlainObject(raw) || raw.schemaVersion !== SYNC_SCHEMA_VERSION) return null;
+        const meta = normalizeMeta(raw.meta);
+        if (!meta) return null;
+        try {
+            const payload = validateSyncPayload(raw.payload, options);
+            return { schemaVersion: SYNC_SCHEMA_VERSION, meta, payload };
+        } catch (_) {
+            // reason: a corrupt or stale local base snapshot falls back cleanly to non-3-way handling
+            return null;
+        }
+    }
+
+    function createBaseSnapshot(meta, payload) {
+        return {
+            schemaVersion: SYNC_SCHEMA_VERSION,
+            meta: clone(meta),
+            payload: clone(payload)
+        };
+    }
+
+    function hasRemoteDiverged(remoteMeta, storedLast) {
+        if (!remoteMeta || !storedLast) return false;
+        const order = compareSyncVersions(remoteMeta, storedLast);
+        if (order > 0) return true;
+        if (order < 0) return false;
+        return remoteMeta.checksum !== storedLast.checksum;
     }
 
     function buildSyncPayload(settings, items = {}, options = {}) {
@@ -749,34 +902,44 @@
             );
         }
 
-        async function applyRemotePayload(payload, meta, source = 'remote') {
-            const items = await readLocal([settingsKey, ...BLOCKLIST_KEYS]);
+        async function applyRemotePayload(payload, meta, source = 'remote', applyOptions = {}) {
+            const items = await readLocal([settingsKey, ...BLOCKLIST_KEYS, SYNC_BASE_KEY]);
             const currentState = localStateFromItems(items);
             const currentPayload = await buildCurrentPayload(items);
+            const baseRecord = applyOptions.ignoreBase
+                ? null
+                : normalizeBaseSnapshot(items[SYNC_BASE_KEY], settingsOptions);
+            const basePayload = baseRecord?.payload || null;
+            const localDirty = Boolean(basePayload && !sameValue(currentPayload.payload, basePayload));
+            const nextBase = createBaseSnapshot(meta, payload);
+
             if (sameValue(currentPayload.payload, payload)) {
                 lastMeta = meta;
-                await setLocal({ [SYNC_LAST_META_KEY]: meta });
-                return { changed: false, source, meta };
+                await setLocal({ [SYNC_LAST_META_KEY]: meta, [SYNC_BASE_KEY]: nextBase });
+                return { ok: true, changed: false, source, meta };
             }
 
-            const nextSettings = { ...currentState.settings };
-            for (const key of payload.settings.resetSettings) {
-                const entry = schema.find((candidate) => candidate.key === key);
-                if (entry) nextSettings[key] = clone(entry.defaultValue);
-            }
-            Object.assign(nextSettings, payload.settings.values);
-            // Consent is a local decision and must never be activated by a
-            // remote snapshot.
-            nextSettings[SYNC_SETTING_KEY] = currentState.settings[SYNC_SETTING_KEY] === true;
+            const mergeBase = localDirty ? basePayload : null;
+            const nextSettings = mergeThreeWaySettings(mergeBase, currentState.settings, payload, {
+                ...settingsOptions,
+                prefer: applyOptions.prefer || 'remote'
+            });
 
             const entries = {
                 [settingsKey]: nextSettings,
                 ...Object.fromEntries(BLOCKLIST_DOMAINS.map((domain) => [
                     domain.key,
-                    payload.truncatedDomains.includes(domain.id)
-                        ? mergeTruncatedList(domain.id, payload.blocklists[domain.id],
-                            currentState.blocklists[domain.id], settingsOptions)
-                        : clone(payload.blocklists[domain.id])
+                    mergeThreeWayBlocklist(
+                        domain.id,
+                        mergeBase ? mergeBase.blocklists[domain.id] : null,
+                        currentState.blocklists[domain.id],
+                        payload.blocklists[domain.id],
+                        {
+                            ...settingsOptions,
+                            prefer: applyOptions.prefer || 'remote',
+                            remoteTruncated: payload.truncatedDomains.includes(domain.id)
+                        }
+                    )
                 ]))
             };
             const undo = {
@@ -790,7 +953,12 @@
             }
             markSuppressed(entries);
             try {
-                await setLocal({ ...entries, [SYNC_UNDO_KEY]: undo, [SYNC_LAST_META_KEY]: meta });
+                await setLocal({
+                    ...entries,
+                    [SYNC_UNDO_KEY]: undo,
+                    [SYNC_LAST_META_KEY]: meta,
+                    [SYNC_BASE_KEY]: nextBase
+                });
             } catch (error) {
                 clearSuppressed(entries);
                 throw error;
@@ -799,6 +967,7 @@
             lastResult = {
                 ok: true,
                 changed: true,
+                merged: localDirty,
                 source,
                 meta,
                 truncatedDomains: payload.truncatedDomains,
@@ -807,26 +976,27 @@
             return lastResult;
         }
 
-        async function pullRemote(meta, source = 'remote') {
+        async function pullRemote(meta, source = 'remote', applyOptions = {}) {
             const payload = await readRemotePayload(meta);
-            return applyRemotePayload(payload, meta, source);
+            return applyRemotePayload(payload, meta, source, applyOptions);
         }
 
         async function disableSync() {
             await clearRemotePayload();
             lastMeta = null;
             lastError = null;
-            await removeLocal([SYNC_LAST_META_KEY, SYNC_UNDO_KEY]);
+            await removeLocal([SYNC_LAST_META_KEY, SYNC_BASE_KEY, SYNC_UNDO_KEY]);
             return { ok: true, enabled: false, cleared: true };
         }
 
-        async function syncNowInternal() {
+        async function syncNowInternal(syncOptions = {}) {
             const items = await readLocal([
                 settingsKey,
                 ...BLOCKLIST_KEYS,
                 SYNC_DEVICE_ID_KEY,
                 SYNC_CLOCK_KEY,
-                SYNC_LAST_META_KEY
+                SYNC_LAST_META_KEY,
+                SYNC_BASE_KEY
             ]);
             const enabled = items?.[settingsKey]?.[SYNC_SETTING_KEY] === true;
             if (!enabled) return { ok: true, enabled: false, skipped: true };
@@ -836,10 +1006,20 @@
                 throw error;
             }
 
-            const payloadInfo = await buildCurrentPayload(items);
+            let payloadInfo = await buildCurrentPayload(items);
             const remoteMeta = await readRemoteMeta();
+            const storedLast = normalizeMeta(items[SYNC_LAST_META_KEY]) || lastMeta;
             const clock = await loadDeviceClock(items);
-            const candidate = {
+            const buildCandidate = (info, minMeta = null) => ({
+                schemaVersion: SYNC_SCHEMA_VERSION,
+                updatedAt: Math.max(clock.updatedAt, Number(minMeta?.updatedAt) || 0),
+                sequence: Math.max(clock.sequence, (Number(minMeta?.sequence) || 0) + 1),
+                deviceId: clock.deviceId,
+                chunkCount: info.chunks.length,
+                payloadBytes: info.payloadBytes,
+                checksum: checksum(info.payloadText)
+            });
+            let candidate = {
                 schemaVersion: SYNC_SCHEMA_VERSION,
                 updatedAt: clock.updatedAt,
                 sequence: clock.sequence,
@@ -848,14 +1028,102 @@
                 payloadBytes: payloadInfo.payloadBytes,
                 checksum: checksum(payloadInfo.payloadText)
             };
-            if (remoteMeta && compareSyncVersions(remoteMeta, candidate) > 0) {
+
+            const diverged = !syncOptions.forceReplace && hasRemoteDiverged(remoteMeta, storedLast);
+            if (diverged) {
+                const remotePayload = await readRemotePayload(remoteMeta);
+                const baseRecord = normalizeBaseSnapshot(items[SYNC_BASE_KEY], settingsOptions);
+                const basePayload = baseRecord?.payload || null;
+                const localDirty = !basePayload || !sameValue(payloadInfo.payload, basePayload);
+                if (!localDirty) {
+                    return applyRemotePayload(remotePayload, remoteMeta, 'newest-wins', { ignoreBase: true });
+                }
+
+                const currentState = localStateFromItems(items);
+                const prefer = compareSyncVersions(remoteMeta, candidate) > 0 ? 'remote' : 'local';
+                const nextSettings = mergeThreeWaySettings(basePayload, currentState.settings, remotePayload, {
+                    ...settingsOptions,
+                    prefer
+                });
+                const mergedEntries = {
+                    [settingsKey]: nextSettings,
+                    ...Object.fromEntries(BLOCKLIST_DOMAINS.map((domain) => [
+                        domain.key,
+                        mergeThreeWayBlocklist(
+                            domain.id,
+                            basePayload ? basePayload.blocklists[domain.id] : null,
+                            currentState.blocklists[domain.id],
+                            remotePayload.blocklists[domain.id],
+                            {
+                                ...settingsOptions,
+                                prefer,
+                                unionWithoutBase: !basePayload && prefer === 'local',
+                                remoteTruncated: remotePayload.truncatedDomains.includes(domain.id)
+                            }
+                        )
+                    ]))
+                };
+                const mergedPayloadInfo = await buildCurrentPayload(mergedEntries);
+                if (sameValue(mergedPayloadInfo.payload, remotePayload)) {
+                    return applyRemotePayload(remotePayload, remoteMeta, 'three-way-merge', { ignoreBase: true });
+                }
+
+                const undo = {
+                    schemaVersion: SYNC_SCHEMA_VERSION,
+                    createdAt: Date.now(),
+                    source: 'three-way-merge',
+                    state: currentState
+                };
+                if (jsonBytes(undo) > SYNC_MAX_UNDO_BYTES) {
+                    throw new Error('Local sync Undo snapshot exceeds its recovery limit');
+                }
+                candidate = buildCandidate(mergedPayloadInfo, remoteMeta);
+                await writeRemotePayload(candidate, mergedPayloadInfo, remoteMeta);
+                markSuppressed(mergedEntries);
+                try {
+                    await setLocal({
+                        ...mergedEntries,
+                        [SYNC_UNDO_KEY]: undo,
+                        [SYNC_CLOCK_KEY]: candidate.sequence,
+                        [SYNC_LAST_META_KEY]: candidate,
+                        [SYNC_BASE_KEY]: createBaseSnapshot(candidate, mergedPayloadInfo.payload)
+                    });
+                } catch (error) {
+                    clearSuppressed(mergedEntries);
+                    throw error;
+                }
+                lastMeta = candidate;
+                lastError = null;
+                lastResult = {
+                    ok: true,
+                    enabled: true,
+                    merged: true,
+                    source: 'three-way-merge',
+                    meta: candidate,
+                    payloadBytes: mergedPayloadInfo.payloadBytes,
+                    truncatedDomains: mergedPayloadInfo.truncatedDomains,
+                    skippedSettings: mergedPayloadInfo.skippedSettings,
+                    repairedSettings: mergedPayloadInfo.repairedSettings || []
+                };
+                return lastResult;
+            }
+
+            if (!syncOptions.forceReplace && remoteMeta && compareSyncVersions(remoteMeta, candidate) > 0) {
                 return pullRemote(remoteMeta, 'newest-wins');
+            }
+
+            if (syncOptions.forceReplace && remoteMeta && compareSyncVersions(remoteMeta, candidate) >= 0) {
+                candidate = buildCandidate(payloadInfo, remoteMeta);
             }
 
             await writeRemotePayload(candidate, payloadInfo, remoteMeta);
             lastMeta = candidate;
             lastError = null;
-            await setLocal({ [SYNC_LAST_META_KEY]: candidate });
+            await setLocal({
+                [SYNC_CLOCK_KEY]: candidate.sequence,
+                [SYNC_LAST_META_KEY]: candidate,
+                [SYNC_BASE_KEY]: createBaseSnapshot(candidate, payloadInfo.payload)
+            });
             lastResult = {
                 ok: true,
                 enabled: true,
@@ -1117,7 +1385,7 @@
                 }
                 let syncResult = null;
                 if (state.settings[SYNC_SETTING_KEY] === true) {
-                    try { syncResult = await syncNowInternal(); }
+                    try { syncResult = await syncNowInternal({ forceReplace: true }); }
                     catch (error) {
                         lastError = error;
                         syncResult = { ok: false, error: { code: error?.code || 'SYNC_FAILED', message: error?.message || 'Undo could not be synced.' } };
@@ -1218,6 +1486,7 @@
         BLOCKLIST_KEYS,
         NON_SYNC_SETTING_KEYS,
         SETTINGS_STORAGE_KEY,
+        SYNC_BASE_KEY,
         SYNC_CHUNK_BYTES,
         SYNC_CHUNK_PREFIX,
         SYNC_LAST_META_KEY,

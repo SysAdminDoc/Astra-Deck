@@ -878,3 +878,215 @@ test('a device at the local list caps keeps every hide through a truncated pull'
     assert.deepEqual(local.snapshot()['ytkit-hidden-videos'], mine, 'Undo restores every entry the device had');
     assert.equal(local.snapshot()['ytkit-blocked-channels'].length, 2000);
 });
+
+test('two devices editing concurrently merge settings and blocklists 3-way instead of losing updates', async () => {
+    const sharedSettings = {
+        syncSettings: true,
+        privacyDataFlowPanel: false,
+        sponsorBlock: false,
+        deArrow: false
+    };
+    const sharedLists = {
+        'ytkit-hidden-videos': ['aaaaaaaaaa0', 'aaaaaaaaaa1'],
+        'ytkit-video-hider-allowed-videos': [],
+        'ytkit-marked-watched-videos': [],
+        'ytkit-blocked-channels': [{ id: 'UC0000000000000000000001', name: 'Base Channel' }],
+        'ytkit-allowed-channels': []
+    };
+    const account = makeStorage({}, 'sync');
+    const localA = makeStorage({ ytSuiteSettings: sharedSettings, ...sharedLists });
+    const localB = makeStorage({ ytSuiteSettings: sharedSettings, ...sharedLists });
+
+    const deviceA = sync.createSettingsSyncController({
+        localStorage: localA,
+        syncStorage: account,
+        localChangeDebounceMs: 0,
+        ...settingsOptions
+    });
+    const deviceB = sync.createSettingsSyncController({
+        localStorage: localB,
+        syncStorage: account,
+        localChangeDebounceMs: 0,
+        ...settingsOptions
+    });
+
+    // Both devices start converged on the same base snapshot.
+    assert.equal((await deviceA.initialize()).ok, true);
+    assert.equal((await deviceB.initialize()).ok, true);
+    assert.ok(localA.snapshot()[sync.SYNC_BASE_KEY], 'device A stores a bounded base snapshot');
+    assert.ok(localB.snapshot()[sync.SYNC_BASE_KEY], 'device B stores a bounded base snapshot');
+
+    // Device A edits privacyDataFlowPanel=true, unhides aaaaaaaaaa0, hides bbbbbbbbbb1, blocks a new channel, and pushes.
+    await localA.set({
+        ytSuiteSettings: { ...localA.snapshot().ytSuiteSettings, privacyDataFlowPanel: true },
+        'ytkit-hidden-videos': ['aaaaaaaaaa1', 'bbbbbbbbbb1'],
+        'ytkit-blocked-channels': [
+            { id: 'UC0000000000000000000001', name: 'Base Channel' },
+            { id: 'UC0000000000000000000002', name: 'Channel A' }
+        ]
+    });
+    assert.equal((await deviceA.syncNow()).ok, true);
+
+    // Before Device B pulls A's push, Device B edits sponsorBlock=true, unhides aaaaaaaaaa1, hides cccccccccc2, and blocks Channel B.
+    await localB.set({
+        ytSuiteSettings: { ...localB.snapshot().ytSuiteSettings, sponsorBlock: true },
+        'ytkit-hidden-videos': ['aaaaaaaaaa0', 'cccccccccc2'],
+        'ytkit-blocked-channels': [
+            { id: 'UC0000000000000000000001', name: 'Base Channel' },
+            { id: 'UC0000000000000000000003', name: 'Channel B' }
+        ]
+    });
+
+    // Device B pushes while diverged: must detect divergence and 3-way merge instead of overwriting A's changes.
+    const mergedPush = await deviceB.syncNow();
+    assert.equal(mergedPush.ok, true);
+    assert.equal(mergedPush.merged, true);
+    assert.equal(localB.snapshot().ytSuiteSettings.privacyDataFlowPanel, true, 'Device A setting survives');
+    assert.equal(localB.snapshot().ytSuiteSettings.sponsorBlock, true, 'Device B setting survives');
+    assert.deepEqual(
+        [...localB.snapshot()['ytkit-hidden-videos']].sort(),
+        ['bbbbbbbbbb1', 'cccccccccc2'],
+        'both hides survive and both unhides are respected'
+    );
+    assert.deepEqual(
+        localB.snapshot()['ytkit-blocked-channels'].map((row) => row.id).sort(),
+        ['UC0000000000000000000001', 'UC0000000000000000000002', 'UC0000000000000000000003']
+    );
+
+    // Device A pulls the merged revision and converges on the exact same state.
+    const mergedMeta = account.snapshot()[sync.SYNC_META_KEY];
+    const pulledA = await deviceA.handleSyncChanges({ [sync.SYNC_META_KEY]: { newValue: mergedMeta } });
+    assert.equal(pulledA.ok, true);
+    assert.equal(localA.snapshot().ytSuiteSettings.privacyDataFlowPanel, true);
+    assert.equal(localA.snapshot().ytSuiteSettings.sponsorBlock, true);
+    assert.deepEqual([...localA.snapshot()['ytkit-hidden-videos']].sort(), ['bbbbbbbbbb1', 'cccccccccc2']);
+});
+
+test('an incoming remote pull merges with unpushed local edits instead of discarding them', async () => {
+    const sharedSettings = {
+        syncSettings: true,
+        privacyDataFlowPanel: false,
+        sponsorBlock: false
+    };
+    const sharedLists = {
+        'ytkit-hidden-videos': ['aaaaaaaaaa0'],
+        'ytkit-video-hider-allowed-videos': [],
+        'ytkit-marked-watched-videos': [],
+        'ytkit-blocked-channels': [],
+        'ytkit-allowed-channels': []
+    };
+    const account = makeStorage({}, 'sync');
+    const localA = makeStorage({ ytSuiteSettings: sharedSettings, ...sharedLists });
+    const localB = makeStorage({ ytSuiteSettings: sharedSettings, ...sharedLists });
+    const deviceA = sync.createSettingsSyncController({ localStorage: localA, syncStorage: account, ...settingsOptions });
+    const deviceB = sync.createSettingsSyncController({ localStorage: localB, syncStorage: account, ...settingsOptions });
+
+    assert.equal((await deviceA.initialize()).ok, true);
+    assert.equal((await deviceB.initialize()).ok, true);
+
+    // Device A pushes privacyDataFlowPanel=true and hides bbbbbbbbbb1.
+    await localA.set({
+        ytSuiteSettings: { ...localA.snapshot().ytSuiteSettings, privacyDataFlowPanel: true },
+        'ytkit-hidden-videos': ['aaaaaaaaaa0', 'bbbbbbbbbb1']
+    });
+    assert.equal((await deviceA.syncNow()).ok, true);
+
+    // Device B has unpushed local edits (sponsorBlock=true, hides cccccccccc2) when A's sync change arrives.
+    localB.setSilently({
+        ytSuiteSettings: { ...localB.snapshot().ytSuiteSettings, sponsorBlock: true },
+        'ytkit-hidden-videos': ['aaaaaaaaaa0', 'cccccccccc2']
+    });
+    const remoteMeta = account.snapshot()[sync.SYNC_META_KEY];
+    const pulledB = await deviceB.handleSyncChanges({ [sync.SYNC_META_KEY]: { newValue: remoteMeta } });
+    assert.equal(pulledB.ok, true);
+    assert.equal(pulledB.merged, true);
+    assert.equal(localB.snapshot().ytSuiteSettings.privacyDataFlowPanel, true);
+    assert.equal(localB.snapshot().ytSuiteSettings.sponsorBlock, true);
+    assert.deepEqual(
+        [...localB.snapshot()['ytkit-hidden-videos']].sort(),
+        ['aaaaaaaaaa0', 'bbbbbbbbbb1', 'cccccccccc2']
+    );
+
+    // Disabling sync removes the local base snapshot along with last-meta and undo.
+    await localB.set({ ytSuiteSettings: { ...localB.snapshot().ytSuiteSettings, syncSettings: false } });
+    const disabled = await deviceB.handleLocalChanges({
+        ytSuiteSettings: {
+            oldValue: { ...localB.snapshot().ytSuiteSettings, syncSettings: true },
+            newValue: localB.snapshot().ytSuiteSettings
+        }
+    });
+    assert.equal(disabled.ok, true);
+    assert.equal(localB.snapshot()[sync.SYNC_BASE_KEY], undefined);
+});
+
+test('3-way merge preserves oversized skipped settings, ignores older remote revisions, and honors prefer on add/add channel conflicts', async () => {
+    const account = makeStorage({}, 'sync');
+    const initialNotes = { dQw4w9WgXcQ: 'initial note' };
+    const localA = makeStorage({
+        ytSuiteSettings: { syncSettings: true, privacyDataFlowPanel: false, videoNotesData: initialNotes },
+        'ytkit-hidden-videos': [],
+        'ytkit-video-hider-allowed-videos': [],
+        'ytkit-marked-watched-videos': [],
+        'ytkit-blocked-channels': [],
+        'ytkit-allowed-channels': []
+    });
+    const localB = makeStorage(localA.snapshot());
+    const deviceA = sync.createSettingsSyncController({ localStorage: localA, syncStorage: account, ...settingsOptions });
+    const deviceB = sync.createSettingsSyncController({ localStorage: localB, syncStorage: account, ...settingsOptions });
+
+    assert.equal((await deviceA.initialize()).ok, true);
+    assert.equal((await deviceB.initialize()).ok, true);
+
+    // 1. Device A toggles privacyDataFlowPanel and adds a channel; Device B grows videoNotesData past 24 KiB and adds the same channel with a different name.
+    const bigNotes = {};
+    for (let i = 0; i < 600; i += 1) {
+        bigNotes[`vid${String(i).padStart(8, '0')}`] = `Note entry ${i} ${'x'.repeat(50)}`;
+    }
+    await localA.set({
+        ytSuiteSettings: { ...localA.snapshot().ytSuiteSettings, privacyDataFlowPanel: true },
+        'ytkit-blocked-channels': [{ id: 'UC0000000000000000000099', name: 'Remote Name' }]
+    });
+    assert.equal((await deviceA.syncNow()).ok, true);
+
+    // Make remote strictly newer than B's next clock so prefer === 'remote' on add/add conflict.
+    const remoteMetaNow = account.snapshot()[sync.SYNC_META_KEY];
+    const futureMeta = { ...remoteMetaNow, updatedAt: Date.now() + 60000 };
+    account.setSilently({ [sync.SYNC_META_KEY]: futureMeta });
+
+    localB.setSilently({
+        ytSuiteSettings: { ...localB.snapshot().ytSuiteSettings, videoNotesData: bigNotes },
+        'ytkit-blocked-channels': [{ id: 'UC0000000000000000000099', name: 'Local Name' }]
+    });
+    const mergedPush = await deviceB.syncNow();
+    assert.equal(mergedPush.ok, true);
+    assert.equal(localB.snapshot().ytSuiteSettings.privacyDataFlowPanel, true);
+    assert.equal(Object.keys(localB.snapshot().ytSuiteSettings.videoNotesData).length, 600,
+        'oversized skipped local setting must survive 3-way merge intact');
+    assert.equal(localB.snapshot()['ytkit-blocked-channels'][0].name, 'Remote Name',
+        'concurrent add/add channel conflict must honor prefer === remote');
+
+    // 2. An older remote snapshot must NOT roll back newer local state during initialize().
+    const olderInfo = sync.buildSyncPayload(
+        { syncSettings: true, privacyDataFlowPanel: false },
+        {},
+        settingsOptions
+    );
+    const currentLast = localB.snapshot()[sync.SYNC_LAST_META_KEY];
+    const olderMeta = makeMeta(olderInfo, {
+        updatedAt: currentLast.updatedAt - 60000,
+        sequence: Math.max(1, currentLast.sequence - 1),
+        deviceId: 'stale-device'
+    });
+    const olderEntries = { [sync.SYNC_META_KEY]: olderMeta };
+    olderInfo.chunks.forEach((chunk, index) => {
+        olderEntries[`${sync.SYNC_CHUNK_PREFIX}${index}`] = chunk;
+    });
+    account.setSilently(olderEntries);
+
+    const reinit = await deviceB.initialize();
+    assert.equal(reinit.ok, true);
+    assert.equal(localB.snapshot().ytSuiteSettings.privacyDataFlowPanel, true,
+        'older remote revision must not revert newer local state');
+    assert.equal(readRemotePayload(account).payload.settings.values.privacyDataFlowPanel, true,
+        'newer local state must replace the stale remote revision');
+});
