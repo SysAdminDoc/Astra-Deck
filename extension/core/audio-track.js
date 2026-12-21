@@ -124,14 +124,39 @@
         );
     }
 
-    function isOriginalTrack(track) {
+    function isAutoDubbedTrack(track) {
         if (!track || typeof track !== 'object') return false;
-        if (track.isOriginal === true || track.isDefault === true || track.audioIsDefault === true) {
+        const info = getTrackInfo(track);
+        if (info?.isAutoDubbed === true || track.isAutoDubbed === true) return true;
+        if (typeof track.isAutoDubbed === 'function') {
+            try {
+                if (track.isAutoDubbed() === true) return true;
+            } catch (_) {
+                // reason: player track accessors can throw on uninitialized objects
+            }
+        }
+        return false;
+    }
+
+    function isExplicitOriginalTrack(track) {
+        if (!track || typeof track !== 'object') return false;
+        if (track.isOriginal === true || getTrackInfo(track)?.isOriginal === true) {
             return true;
         }
-        if (getTrackInfo(track)?.isDefault === true) return true;
         return /(?:^|\W)original(?:\W|$)/i.test(getTrackLabel(track))
             || /\.4(?=\.|$)/.test(getTrackId(track));
+    }
+
+    function isDefaultTrack(track) {
+        if (!track || typeof track !== 'object') return false;
+        return track.isDefault === true
+            || track.audioIsDefault === true
+            || getTrackInfo(track)?.isDefault === true;
+    }
+
+    function isOriginalTrack(track) {
+        if (!track || typeof track !== 'object' || isAutoDubbedTrack(track)) return false;
+        return isExplicitOriginalTrack(track) || isDefaultTrack(track);
     }
 
     function firstMatching(tracks, predicate) {
@@ -172,7 +197,8 @@
 
     function selectOriginalTrack(tracks) {
         if (!Array.isArray(tracks) || tracks.length === 0) return null;
-        return firstMatching(tracks, isOriginalTrack);
+        return firstMatching(tracks, track => !isAutoDubbedTrack(track) && isExplicitOriginalTrack(track))
+            || firstMatching(tracks, track => !isAutoDubbedTrack(track) && isDefaultTrack(track));
     }
 
     function sameTrack(left, right) {
@@ -211,15 +237,33 @@
         };
     }
 
+    function isShortsRoute(documentRef, locationRef = globalThis.location) {
+        const pathname = String(
+            documentRef?.location?.pathname
+            || locationRef?.pathname
+            || ''
+        );
+        return pathname === '/shorts' || pathname.startsWith('/shorts/');
+    }
+
     function createAudioTrackBridge(options = {}) {
         const documentRef = options.document || globalThis.document;
+        const locationRef = options.location || globalThis.location;
         const taskManager = options.taskManager || core.playerTaskManager;
         const read = typeof options.read === 'function' ? options.read : bridgeRead;
-        const getPlayer = options.getPlayer || (() => (
-            documentRef?.getElementById?.('movie_player')
-            || documentRef?.querySelector?.('.html5-video-player')
-            || null
-        ));
+        const hasCustomGetPlayer = typeof options.getPlayer === 'function';
+        const getPlayer = hasCustomGetPlayer ? options.getPlayer : (() => {
+            if (isShortsRoute(documentRef, locationRef)) {
+                return documentRef?.getElementById?.('shorts-player')
+                    || documentRef?.querySelector?.('#shorts-player')
+                    || documentRef?.getElementById?.('movie_player')
+                    || documentRef?.querySelector?.('.html5-video-player')
+                    || null;
+            }
+            return documentRef?.getElementById?.('movie_player')
+                || documentRef?.querySelector?.('.html5-video-player')
+                || null;
+        });
 
         function writeBridgeStatus(status, detail = '') {
             try {
@@ -235,7 +279,9 @@
         function apply(context = {}) {
             const preference = readPreference(documentRef, read);
             if (!preference) return true;
-            const player = context.player || getPlayer();
+            const player = (!hasCustomGetPlayer && isShortsRoute(documentRef, locationRef))
+                ? (getPlayer() || context.player)
+                : (context.player || getPlayer());
             if (!player || typeof player.getAvailableAudioTracks !== 'function'
                 || typeof player.setAudioTrack !== 'function') return false;
 
@@ -299,7 +345,7 @@
                 reason,
                 delay: 0,
                 needsVideo: true,
-                needsPlayer: true,
+                needsPlayer: false,
                 maxAttempts: RETRY_DELAYS.length,
                 retryDelays: RETRY_DELAYS,
                 events: TASK_EVENTS
@@ -324,8 +370,10 @@
         normalizeAudioEqGain,
         getTrackLabel,
         getTrackLanguage,
+        isAutoDubbedTrack,
         isDescriptiveTrack,
         isOriginalTrack,
+        isShortsRoute,
         selectLanguageTrack,
         selectOriginalTrack,
         sameTrack,

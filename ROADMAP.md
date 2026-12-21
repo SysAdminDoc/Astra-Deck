@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Fix Auto-Dubbing original audio track detection and Shorts player selection
-  Why: `isOriginalTrack()` currently matches `isDefault === true` without rejecting `isAutoDubbed === true`, and `getPlayer()` checks `#movie_player` before `#shorts-player`, leaving auto-dubbed desktop Shorts and default-dubbed videos on the AI track.
-  Evidence: `extension/core/audio-track.js:69,127-135,218-222`, `r/youtube` desktop Shorts auto-dubbing reports.
-  Touches: `extension/core/audio-track.js`, `extension/ytkit-main.js`, `tests/audio-track.test.js`.
-  Acceptance: `isOriginalTrack()` rejects tracks where `getLanguageInfo().isAutoDubbed === true` and prioritizes explicit original markers (`isOriginal`, `.4` track id, original label) ahead of `isDefault`; on `/shorts/` routes `getPlayer()` targets the active `#shorts-player` before `#movie_player`; unit tests cover auto-dubbed default tracks and Shorts routing.
-  Complexity: S
-
 - [ ] P1: Detect cross-device divergence and 3-way merge settings and blocklists in `settings-sync.js`
   Why: `syncNowInternal()` ignores `SYNC_LAST_META_KEY` when pushing and `applyRemotePayload()` replaces non-truncated blocklists wholesale, silently overwriting edits made on another device before pulling.
   Evidence: `extension/core/settings-sync.js:762-780,823-869`, contrasted with `v4.113.0` local 3-way merge in `extension/core/storage-manager.js`.

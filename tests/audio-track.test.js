@@ -376,3 +376,80 @@ test('a reader a page script plants on YTKitCore is not consulted', () => {
         else globalThis.YTKitCore.mainBridgeReader = previous;
     }
 });
+
+test('original track selection rejects auto-dubbed default tracks and prefers explicit original markers', () => {
+    const autoDubbedDefault = new LiveAudioTrack('English', 'en.3', true);
+    autoDubbedDefault._info.isAutoDubbed = true;
+    const autoDubbedMethod = {
+        id: 'fr.3',
+        isDefault: true,
+        isAutoDubbed: () => true,
+        getLanguageInfo: () => ({ name: 'French', id: 'fr.3', isDefault: true, isAutoDubbed: false })
+    };
+    const localizedDefault = new LiveAudioTrack('Spanish', 'es.3', true);
+    const original = new LiveAudioTrack('Japanese (original)', 'ja.4', false);
+
+    assert.equal(audio.isAutoDubbedTrack(autoDubbedDefault), true);
+    assert.equal(audio.isOriginalTrack(autoDubbedDefault), false);
+    assert.equal(audio.isOriginalTrack(autoDubbedMethod), false);
+    assert.equal(audio.selectOriginalTrack([autoDubbedDefault, original]), original);
+    assert.equal(audio.selectOriginalTrack([localizedDefault, original]), original,
+        'explicit original (.4 / original label) must beat an earlier non-dubbed isDefault track');
+    assert.equal(audio.selectOriginalTrack([autoDubbedDefault]), null,
+        'an auto-dubbed track must never be picked as original');
+    assert.equal(audio.selectOriginalTrack([localizedDefault]), localizedDefault,
+        'when no explicit original marker exists, a non-auto-dubbed default remains the fallback');
+});
+
+test('on /shorts/ routes the default audio bridge targets #shorts-player ahead of a hidden #movie_player', () => {
+    const original = new LiveAudioTrack('Korean original', 'ko.4', false);
+    const dubbed = new LiveAudioTrack('English', 'en.3', true);
+    dubbed._info.isAutoDubbed = true;
+
+    const watchCalls = [];
+    const shortsCalls = [];
+    const watchPlayer = {
+        getAvailableAudioTracks: () => [dubbed, original],
+        getAudioTrack: () => dubbed,
+        setAudioTrack(track) { watchCalls.push(track); }
+    };
+    const shortsPlayer = {
+        getAvailableAudioTracks: () => [dubbed, original],
+        getAudioTrack: () => dubbed,
+        setAudioTrack(track) { shortsCalls.push(track); }
+    };
+
+    const document = {
+        ...makeDocument(),
+        location: { pathname: '/shorts/dQw4w9WgXcQ' },
+        getElementById(id) {
+            if (id === 'shorts-player') return shortsPlayer;
+            if (id === 'movie_player') return watchPlayer;
+            return null;
+        },
+        querySelector(selector) {
+            if (selector === '#shorts-player') return shortsPlayer;
+            if (selector === '.html5-video-player') return watchPlayer;
+            return null;
+        }
+    };
+    const sealed = sealPreferences(document, { [audio.ATTRS.original]: 'on' });
+    let scheduled = null;
+    const bridge = audio.createAudioTrackBridge({
+        document,
+        taskManager: {
+            schedule(_id, callback, options) { scheduled = { callback, options }; },
+            cancel() {}
+        },
+        read: sealed.read
+    });
+
+    assert.equal(bridge.sync('navigate'), true);
+    assert.equal(scheduled.options.needsPlayer, false,
+        'Shorts routes must not stall waiting for #movie_player in the task manager');
+    // Even if the task manager passed the hidden #movie_player in context.player,
+    // Shorts routing must switch #shorts-player instead.
+    assert.equal(scheduled.callback({ reason: 'navigate', player: watchPlayer }), true);
+    assert.deepEqual(shortsCalls, [original]);
+    assert.deepEqual(watchCalls, []);
+});

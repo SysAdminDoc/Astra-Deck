@@ -1349,6 +1349,7 @@
 
     var bridge = selection.createAudioTrackBridge({
         document: document,
+        location: location,
         taskManager: _mainTasks,
         read: function(_documentRef, name) { return _bridgeGet(name); }
     });
