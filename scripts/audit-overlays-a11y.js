@@ -627,9 +627,13 @@ function audit(sources = readSources(), { quiet = false } = {}) {
         subscriptionGroups.includes("const sortSelect = document.createElement('select')") &&
         subscriptionGroups.includes("sortSelect.addEventListener('change'"),
         'Settings and subscription overlays must use native select controls so browser typeahead works');
+    const subGroupDialogCount = (subscriptionGroups.match(/overlay\.className = 'ytkit-sub-group-dialog';/g) || []).length;
+    const subGroupEnterCount = (subscriptionGroups.match(/if \(e\.key === 'Enter'\) \{ e\.preventDefault\(\); submit\(\); \}/g) || []).length;
+    const subGroupCloseCount = (subscriptionGroups.match(/if \(this\._newGroupDialog === overlay\) dismiss\(\);/g) || []).length;
     add('Subscription group modal covers Enter submit and Escape close',
-        subscriptionGroups.includes("if (e.key === 'Enter') { e.preventDefault(); submit(); }") &&
-        subscriptionGroups.includes('if (this._newGroupDialog === overlay) dismiss();') &&
+        subGroupDialogCount > 0 &&
+        subGroupEnterCount >= subGroupDialogCount &&
+        subGroupCloseCount >= subGroupDialogCount &&
         !subscriptionGroups.includes("if (e.key === 'Escape') { e.preventDefault(); dismiss(); }"),
         'Subscription group modal must cover Enter submit and Escape close keyboard paths');
     add('Subscription membership editor restores focus and closes on Escape',
