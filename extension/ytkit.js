@@ -41396,19 +41396,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // YouTube opens its own menu from this event further down the page.
                 if (player) e.stopPropagation();
                 const items = [];
+                const copyUrl = (text) => {
+                    if (!text || !navigator.clipboard?.writeText) return;
+                    const onOk = () => typeof showToast === 'function' && showToast(t('playlistCopied', 'Copied'), '#22c55e', { duration: 2 });
+                    const onErr = () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 });
+                    try { Promise.resolve(navigator.clipboard.writeText(text)).then(onOk, onErr); } catch (_) { onErr(); }
+                };
                 if (player) {
                     const id = getVideoId?.() || '';
-                    const copyUrl = (text) => {
-                        if (!text || !navigator.clipboard?.writeText) return;
-                        try {
-                            Promise.resolve(navigator.clipboard.writeText(text)).then(
-                                () => typeof showToast === 'function' && showToast(t('playlistCopied', 'Copied'), '#22c55e', { duration: 2 }),
-                                () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
-                            );
-                        } catch (_) {
-                            if (typeof showToast === 'function') showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 });
-                        }
-                    };
                     items.push({ label: t('astraContextCopyVideoUrl', 'Copy video URL'), action: () => copyUrl(`https://youtu.be/${id}`) });
                     items.push({ label: t('astraContextCopyTimestamp', 'Copy timestamp link'), action: () => {
                         const video = document.querySelector('video.html5-main-video');
@@ -41427,16 +41422,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     }});
                     items.push({ label: t('astraContextCopyCardUrl', 'Copy card URL'), action: () => {
                         const link = card.querySelector('a[href*="/watch"]');
-                        if (link && navigator.clipboard?.writeText) {
-                            try {
-                                Promise.resolve(navigator.clipboard.writeText(link.href)).then(
-                                    () => typeof showToast === 'function' && showToast(t('playlistCopied', 'Copied'), '#22c55e', { duration: 2 }),
-                                    () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
-                                );
-                            } catch (_) {
-                                if (typeof showToast === 'function') showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 });
-                            }
-                        }
+                        if (link) copyUrl(link.href);
                     }});
                 }
                 if (items.length) this._showMenu(e.clientX, e.clientY, items);
