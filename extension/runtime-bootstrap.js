@@ -177,6 +177,7 @@
         "features/dearrow/index.js",
         "features/filmot-title-restore/index.js",
         "features/watch-later/index.js",
+        "features/local-summary/index.js",
         "features/download-ui/index.js",
         "ytkit.js"
     ]
@@ -251,6 +252,9 @@
         "features/watch-later/index.js": [
             "watchLaterCleanup",
             "watchLaterWorkbench"
+        ],
+        "features/local-summary/index.js": [
+            "localAiSummary"
         ]
     }
     );

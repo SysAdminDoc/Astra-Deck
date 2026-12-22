@@ -3766,7 +3766,7 @@
     "message": "直播追赶后速度重置"
   },
   "feature_localAiSummary_desc": {
-    "message": "可用时使用 Chrome 内置的 Summarizer API。不可用时显示明确的「不可用」消息 — 绝不静默路由到远程提供商。在现有 AI 摘要按钮旁添加「本地摘要」按钮。"
+    "message": "使用 Chrome 内置模型总结视频。如果没有该模型，Astra 会使用你设置的 AI 提供方；如果你没有设置，则在你的设备上从字幕中挑选关键语句。"
   },
   "feature_localAiSummary_name": {
     "message": "本地 AI 摘要（浏览器内置）"
@@ -5400,8 +5400,26 @@
   "loadingState": {
     "message": "加载中"
   },
+  "localAiModelDownloading": {
+    "message": "正在下载设备端 AI 模型"
+  },
   "localSummaryButton": {
     "message": "本地摘要"
+  },
+  "localSummaryButtonHint": {
+    "message": "根据字幕总结此视频"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "这里没有可以撰写摘要的 AI 模型，因此 Astra 从字幕中挑出了较突出的语句。内容与字幕逐字一致，字幕也没有发送到任何地方。"
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "关键语句"
+  },
+  "localSummaryLoading": {
+    "message": "正在读取字幕…"
+  },
+  "localSummaryTooShort": {
+    "message": "字幕太短，无法挑选关键语句。"
   },
   "maintenanceMenu": {
     "message": "维护"

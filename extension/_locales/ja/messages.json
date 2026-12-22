@@ -3766,7 +3766,7 @@
     "message": "ライブ追いつき後の速度リセット"
   },
   "feature_localAiSummary_desc": {
-    "message": "利用可能な場合に Chrome 内蔵の Summarizer API を使用。利用不可時は明確なメッセージを表示し、リモートプロバイダーに暗黙でルーティングしません。既存の AI 要約ボタンの横に「ローカル要約」ボタンを追加。"
+    "message": "Chrome 内蔵のモデルで動画を要約します。モデルがない場合は、設定済みの AI プロバイダーを使用します。プロバイダーも未設定の場合は、デバイス上で字幕から重要な行を選びます。"
   },
   "feature_localAiSummary_name": {
     "message": "ローカル AI 要約（ブラウザ内蔵）"
@@ -5400,8 +5400,26 @@
   "loadingState": {
     "message": "読み込み中"
   },
+  "localAiModelDownloading": {
+    "message": "デバイス上の AI モデルをダウンロード中"
+  },
   "localSummaryButton": {
     "message": "ローカル要約"
+  },
+  "localSummaryButtonHint": {
+    "message": "字幕からこの動画を要約します"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "ここでは要約を書ける AI モデルがなかったため、Astra が字幕の中から目立つ行を選びました。字幕の文言そのままで、字幕はどこにも送信していません。"
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "重要な行"
+  },
+  "localSummaryLoading": {
+    "message": "字幕を読み込み中…"
+  },
+  "localSummaryTooShort": {
+    "message": "字幕が短すぎるため、重要な行を選べません。"
   },
   "maintenanceMenu": {
     "message": "メンテナンス"

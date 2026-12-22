@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "recordedAt": "2026-12-22",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 276,
-  "featureModuleCount": 39,
+  "inlineOnlyFeatureIdCount": 275,
+  "featureModuleCount": 40,
   "inlineOnlyFeatureIds": [
     "abLoop",
     "actionToasts",
@@ -144,7 +144,6 @@
     "liveLatencyMaxRate",
     "liveLatencyTargetSeconds",
     "liveSpeedReset",
-    "localAiSummary",
     "localAiTranscriptQa",
     "logarithmicVolume",
     "logoToSubscriptions",

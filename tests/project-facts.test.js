@@ -37,9 +37,10 @@ test('project facts are collected from the shipped source surfaces', () => {
     // and so does Sort by Length (126, 34). Anti-Translate adds its module and
     // the original-title lookup in core/ (128, 35), and the look presets one
     // module (129, 36), Restore Deleted Video Titles one (130, 37), and
-    // shorts-controls one (131, 38), and watch-later one (132, 39).
-    assert.equal(facts.runtimeModules, 132);
-    assert.equal(facts.featureModules.length, 39);
+    // shorts-controls one (131, 38), watch-later one (132, 39), and
+    // local-summary one (133, 40).
+    assert.equal(facts.runtimeModules, 133);
+    assert.equal(facts.featureModules.length, 40);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two

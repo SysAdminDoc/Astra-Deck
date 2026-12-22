@@ -1562,14 +1562,14 @@ test('v4.47.0 NF17 — schema exposes CAPABILITIES enum and requires: field is w
         }
     }
     // 4. Seed entries are present. These capability-dependent features remain
-    // hard-gated; Local Summary is intentionally absent because it has an
-    // explicit BYO-key fallback when the browser model is unavailable.
+    // hard-gated; Local Summary is intentionally absent because it still has
+    // a provider and on-device key lines when the browser model is unavailable.
     for (const seededKey of ['subscriptionAiTags', 'downloadHistoryPanel', 'downloadHealthPanel']) {
         assert.ok(entriesWithRequires.includes(seededKey),
             `seed entry "${seededKey}" must declare a requires: field`);
     }
     assert.equal(entriesWithRequires.includes('localAiSummary'), false,
-        'Local Summary must stay usable so it can hand off to the BYO-key lane');
+        'Local Summary must stay usable in browsers without the built-in model');
 });
 
 test('v4.47.0 NF17 — check-settings.js validates the requires: field', () => {

@@ -3766,7 +3766,7 @@
     "message": "Geschwindigkeit nach Live-Aufholen zurücksetzen"
   },
   "feature_localAiSummary_desc": {
-    "message": "Verwendet Chromes integrierte Summarizer-API, wenn verfügbar. Fällt auf eine klare \"nicht verfügbar\"-Meldung zurück — leitet nie stillschweigend an einen entfernten Anbieter weiter. Fügt eine \"Lokale Zusammenfassung\"-Schaltfläche neben der bestehenden AI-Zusammenfassung hinzu."
+    "message": "Fasst das Video mit dem in Chrome integrierten Modell zusammen. Ohne dieses Modell nutzt Astra den von dir eingerichteten KI-Anbieter. Hast du keinen eingerichtet, werden wichtige Zeilen aus den Untertiteln direkt auf deinem Gerät ausgewählt."
   },
   "feature_localAiSummary_name": {
     "message": "Lokale AI-Zusammenfassung (Browser-integriert)"
@@ -5400,8 +5400,26 @@
   "loadingState": {
     "message": "Wird geladen"
   },
+  "localAiModelDownloading": {
+    "message": "KI-Modell wird auf das Gerät geladen"
+  },
   "localSummaryButton": {
     "message": "Lokale Zusammenfassung"
+  },
+  "localSummaryButtonHint": {
+    "message": "Dieses Video anhand der Untertitel zusammenfassen"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "Hier konnte kein KI-Modell eine Zusammenfassung schreiben, deshalb hat Astra die auffälligsten Zeilen aus den Untertiteln herausgesucht. Sie sind wortwörtlich, und die Untertitel wurden nirgendwohin gesendet."
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "Wichtige Zeilen"
+  },
+  "localSummaryLoading": {
+    "message": "Untertitel werden gelesen…"
+  },
+  "localSummaryTooShort": {
+    "message": "Die Untertitel sind zu kurz, um wichtige Zeilen auszuwählen."
   },
   "maintenanceMenu": {
     "message": "Wartung"

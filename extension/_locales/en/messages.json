@@ -3785,7 +3785,7 @@
     "message": "Live Catch-Up Speed Reset"
   },
   "feature_localAiSummary_desc": {
-    "message": "Use Chrome’s built-in Summarizer API when available; use the configured BYO-key lane when it is unavailable."
+    "message": "Summarizes the video with Chrome’s built-in model. Without it, Astra uses the AI provider you set up, or picks key lines from the captions on your device if you haven’t set one up."
   },
   "feature_localAiSummary_name": {
     "message": "Local AI Summary (Browser Built-In)"
@@ -5428,8 +5428,26 @@
   "loadingState": {
     "message": "Loading"
   },
+  "localAiModelDownloading": {
+    "message": "Downloading on-device AI model"
+  },
   "localSummaryButton": {
     "message": "Local Summary"
+  },
+  "localSummaryButtonHint": {
+    "message": "Summarize this video from its captions"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They’re word for word, and the captions weren’t sent anywhere."
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "Key lines"
+  },
+  "localSummaryLoading": {
+    "message": "Reading the captions…"
+  },
+  "localSummaryTooShort": {
+    "message": "The captions are too short to pick key lines from."
   },
   "maintenanceMenu": {
     "message": "Maintenance"

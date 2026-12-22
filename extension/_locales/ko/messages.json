@@ -3766,7 +3766,7 @@
     "message": "라이브 따라잡기 후 속도 초기화"
   },
   "feature_localAiSummary_desc": {
-    "message": "사용 가능한 경우 Chrome 내장 Summarizer API를 사용합니다. \"사용 불가\" 메시지로 명확히 안내하며, 원격 제공자로 자동 전환하지 않습니다. 기존 AI 요약 버튼 옆에 \"로컬 요약\" 버튼을 추가합니다."
+    "message": "Chrome 내장 모델로 동영상을 요약합니다. 모델이 없으면 설정해 둔 AI 공급자를 사용하고, 설정한 공급자도 없으면 기기에서 자막의 핵심 줄을 고릅니다."
   },
   "feature_localAiSummary_name": {
     "message": "로컬 AI 요약 (브라우저 내장)"
@@ -5400,8 +5400,26 @@
   "loadingState": {
     "message": "로드 중"
   },
+  "localAiModelDownloading": {
+    "message": "기기용 AI 모델 다운로드 중"
+  },
   "localSummaryButton": {
     "message": "로컬 요약"
+  },
+  "localSummaryButtonHint": {
+    "message": "자막을 바탕으로 이 동영상 요약"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "여기서는 요약을 작성할 수 있는 AI 모델이 없어 Astra가 자막에서 눈에 띄는 줄을 골랐습니다. 자막 원문 그대로이며, 자막은 어디에도 전송되지 않았습니다."
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "핵심 줄"
+  },
+  "localSummaryLoading": {
+    "message": "자막을 읽는 중…"
+  },
+  "localSummaryTooShort": {
+    "message": "자막이 너무 짧아 핵심 줄을 고를 수 없습니다."
   },
   "maintenanceMenu": {
     "message": "유지보수"

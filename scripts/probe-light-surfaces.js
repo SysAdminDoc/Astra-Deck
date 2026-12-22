@@ -193,6 +193,8 @@ const CASES = [
     ['ytkit-transcript-search-panel', 'ytkit-transcript-search-panel__usage', 'Transcript search storage line', false],
     ['ytkit-transcript-search-panel ytkit-transcript-search-panel__footer', '', 'Transcript search footer button', false, 'button'],
     ['ytkit-local-ai-modal__body', 'ytkit-local-ai-modal__close', 'Local Summary close', false, 'button'],
+    ['ytkit-local-ai-modal__body', 'ytkit-local-ai-time', 'Local Summary timestamp', false, 'a'],
+    ['ytkit-local-ai-modal__body', 'ytkit-local-ai-line-text', 'Local Summary key line', false],
     ['#ytkit-settings-panel', 'ytkit-mediadl-banner__btn ytkit-mediadl-banner__btn--accent', 'Downloads setup button', false, 'button'],
     ['ytkit-wellbeing-card', 'ytkit-wellbeing-title', 'Wellbeing title', true],
     ['ytkit-wellbeing-card', 'ytkit-wellbeing-msg', 'Wellbeing message', false],
@@ -346,6 +348,7 @@ const STYLE_SOURCES = [
     ['extension/features/subscription-view/index.js', null],
     ['extension/features/filmot-title-restore/index.js', null],
     ['extension/features/watch-later/index.js', null],
+    ['extension/features/local-summary/index.js', null],
     ['extension/features/sponsorblock/index.js', null],
     ['extension/ytkit.js', null],
     // The panel's own sheets load with its module on first open and go in just

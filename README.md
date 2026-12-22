@@ -60,7 +60,7 @@ The searchable Command Deck covers playback, themes, comments, feed cleanup, dow
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
 | Settings schema | `512` entries across `18` categories |
-| Runtime graph | `132` modules, including `39` peeled feature modules and `314` declared feature IDs |
+| Runtime graph | `133` modules, including `40` peeled feature modules and `314` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -1073,7 +1073,7 @@ This generated knowledgebase documents all **507 user-facing settings** in the c
 | <a id="setting-dwBreakIntervalMin"></a><strong>DW break interval min</strong><br><code>dwBreakIntervalMin</code> | Sets the continuous-watch interval after which Digital Wellbeing prompts for a break; zero disables break prompts. | Default: <code>30</code><br>Range: <code>0 to 1440</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-dwDailyCapMin"></a><strong>DW daily cap min</strong><br><code>dwDailyCapMin</code> | Sets the daily watch-time cap enforced by Digital Wellbeing; zero disables the cap. | Default: <code>0</code><br>Range: <code>0 to 1440</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-dwWatchTimeToday"></a><strong>DW watch time today</strong><br><code>dwWatchTimeToday</code> | Stores the dated, merge-safe daily watch-time accumulator used by Digital Wellbeing. | Default: <code>{&quot;date&quot;:&quot;&quot;,&quot;seconds&quot;:0}</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v0.1.0</code> |
-| <a id="setting-localAiSummary"></a><strong>Local AI Summary (Browser Built-In)</strong><br><code>localAiSummary</code> | Use Chrome's built-in Summarizer API when available; use the configured BYO-key lane when it is unavailable. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Experimental<br>Since <code>v0.1.0</code> |
+| <a id="setting-localAiSummary"></a><strong>Local AI Summary (Browser Built-In)</strong><br><code>localAiSummary</code> | Summarizes the video with Chrome's built-in model. Without it, Astra uses the AI provider you set up, or picks key lines from the captions on your device if you haven't set one up. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Experimental<br>Since <code>v0.1.0</code> |
 | <a id="setting-localAiTranscriptQa"></a><strong>Transcript Q&amp;A</strong><br><code>localAiTranscriptQa</code> | Ask citation-backed questions with Chrome on-device AI or an explicitly selected configured provider. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v0.1.0</code> |
 | <a id="setting-transcriptQaLane"></a><strong>Transcript Q&amp;A provider</strong><br><code>transcriptQaLane</code> | Choose on-device processing or the configured OpenAI, Anthropic, Gemini, or Ollama provider. | Default: <code>on-device</code><br>Values: <code>on-device</code>, <code>configured-provider</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v4.84.3</code> |
 | <a id="setting-researchSpacedReview"></a><strong>Study / Work Export</strong><br><code>researchSpacedReview</code> | Export study/work-mode data to Markdown or CSV, or build a bounded local transcript study pack from visible videos. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
@@ -1323,7 +1323,7 @@ that path lets Astra remove more compatibility code than it adds.
 
 | Capability | Chromium | Firefox | Fallback when absent |
 |------------|----------|---------|----------------------|
-| Built-in Summarizer | Chrome 138+ when the local model is exposed | Not exposed | Local Summary uses the configured BYO-key lane explicitly |
+| Built-in Summarizer | Chrome 138+ when the local model is exposed | Not exposed | Local Summary uses the AI provider you set up, or picks key lines from the captions on your device |
 | Built-in Translator | Chrome 138+ when the requested language pack is exposed | Not exposed | Transcript translation says so and uses the configured BYO-key lane |
 | Astra Downloader | Companion health endpoint reachable | Same companion contract | User-authorized self-hosted Cobalt path after an exact host grant; companion-only panels stay unavailable |
 | Ollama | Local server at `127.0.0.1:11434` | Same loopback contract | Selected remote/BYO provider, never an implicit provider switch |

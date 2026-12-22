@@ -3766,7 +3766,7 @@
     "message": "Reimposta velocità al recupero della diretta"
   },
   "feature_localAiSummary_desc": {
-    "message": "Usa l'API Summarizer integrata di Chrome quando disponibile. Ritorna un chiaro messaggio \"non disponibile\" -- non instrada mai in silenzio verso un provider remoto. Aggiunge un pulsante \"Riepilogo locale\" accanto al pulsante Riepilogo AI esistente."
+    "message": "Riassume il video con il modello integrato di Chrome. Se manca, Astra usa il provider di IA che hai configurato. Se non ne hai configurato uno, sceglie le righe chiave dai sottotitoli sul tuo dispositivo."
   },
   "feature_localAiSummary_name": {
     "message": "Riepilogo AI locale (integrato nel browser)"
@@ -5400,8 +5400,26 @@
   "loadingState": {
     "message": "Caricamento"
   },
+  "localAiModelDownloading": {
+    "message": "Download del modello di IA sul dispositivo"
+  },
   "localSummaryButton": {
     "message": "Riepilogo locale"
+  },
+  "localSummaryButtonHint": {
+    "message": "Riassumi questo video dai sottotitoli"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "Qui nessun modello di IA ha potuto scrivere un riepilogo, quindi Astra ha scelto le righe che spiccano nei sottotitoli. Sono riportate parola per parola e i sottotitoli non sono stati inviati da nessuna parte."
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "Righe chiave"
+  },
+  "localSummaryLoading": {
+    "message": "Lettura dei sottotitoli…"
+  },
+  "localSummaryTooShort": {
+    "message": "I sottotitoli sono troppo brevi per scegliere delle righe chiave."
   },
   "maintenanceMenu": {
     "message": "Manutenzione"

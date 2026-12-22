@@ -28733,4 +28733,517 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 	}
 })();
 };
+__astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
+'use strict';
+(() => {
+	'use strict';
+	const MODEL_INPUT_CHARS = 4000;
+	const MIN_TRANSCRIPT_CHARS = 50;
+	const MIN_KEY_LINES = 3;
+	const MAX_KEY_LINES = 8;
+	const SECONDS_PER_KEY_LINE = 150;
+	const MAX_LINE_CHARS = 260;
+	const WINDOW_SECONDS = 14;
+	const WINDOW_CHARS = 180;
+	const COMMON_WORD_SHARE = 0.3;
+	const DUPLICATE_OVERLAP = 0.6;
+	const STRETCHES = 8;
+	const WEAKEST_SHARE = 0.2;
+	const COUNT_CAP = 6;
+	const SENTENCE_END = /[.!?\u2026\u3002\uff01\uff1f\u061f\u0964]["'\u201d\u2019)\]]*$/;
+	const NOISE = /\[[^\]]{0,40}\]|\([^)]{0,24}\)|>>+|[\u266a\u266b]+/g;
+	const DENSE_SCRIPT = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0e00-\u0e7f]/;
+	function cleanCueText(value) {
+		return String(value ?? '').replace(NOISE, ' ').replace(/\s+/g, ' ').trim();
+	}
+	function readCues(segments) {
+		const cues = [];
+		for (const segment of Array.isArray(segments) ? segments : []) {
+			const text = cleanCueText(segment?.text);
+			if (!text) continue;
+			const seconds = Number.isFinite(Number(segment.startMs))
+				? Number(segment.startMs) / 1000
+				: Number(segment.startSeconds ?? segment.start ?? 0);
+			cues.push({ startSeconds: Math.max(0, Number.isFinite(seconds) ? seconds : 0), text });
+		}
+		return cues;
+	}
+	function buildPassages(segments) {
+		const cues = readCues(segments);
+		if (!cues.length) return [];
+		const ends = cues.filter((cue) => SENTENCE_END.test(cue.text)).length;
+		const punctuated = ends / cues.length >= 0.12;
+		const passages = [];
+		let open = null;
+		const flush = () => {
+			if (open) passages.push(open);
+			open = null;
+		};
+		for (const cue of cues) {
+			if (open && !punctuated && cue.startSeconds - open.startSeconds >= WINDOW_SECONDS) flush();
+			if (!open) open = { startSeconds: cue.startSeconds, text: cue.text };
+			else open.text += ` ${cue.text}`;
+			const full = open.text.length >= (punctuated ? MAX_LINE_CHARS : WINDOW_CHARS);
+			if (full || (punctuated && SENTENCE_END.test(cue.text))) flush();
+		}
+		flush();
+		return passages;
+	}
+	function createWordReader(locale) {
+		let segmenter = null;
+		try {
+			segmenter = typeof Intl?.Segmenter === 'function'
+				? new Intl.Segmenter(locale || undefined, { granularity: 'word' })
+				: null;
+		} catch (_) {
+		}
+		return (text) => {
+			const lower = String(text ?? '').toLowerCase();
+			const words = segmenter
+				? Array.from(segmenter.segment(lower)).filter((part) => part.isWordLike).map((part) => part.segment)
+				: lower.match(/[\p{L}\p{N}]+/gu) || [];
+			return words.filter((word) => word.length >= (DENSE_SCRIPT.test(word) ? 2 : 4));
+		};
+	}
+	function stretchReader(passages, stretches) {
+		const first = passages[0].startSeconds;
+		const span = Math.max(1, passages.at(-1).startSeconds - first);
+		return (passage) => Math.min(stretches - 1,
+			Math.floor(((passage.startSeconds - first) / span) * stretches));
+	}
+	function countIn(map, key) {
+		map.set(key, (map.get(key) || 0) + 1);
+	}
+	function scorePassages(passages, options = {}) {
+		if (!passages.length) return [];
+		const readWords = createWordReader(options.locale);
+		const stretchOf = stretchReader(passages, STRETCHES);
+		const seenIn = new Map();
+		const counts = new Map();
+		const spread = new Map();
+		const repeats = new Map();
+		const wordSets = passages.map((passage) => {
+			const words = readWords(passage.text);
+			for (const word of words) countIn(counts, word);
+			const unique = new Set(words);
+			for (const word of unique) {
+				countIn(seenIn, word);
+				if (!spread.has(word)) spread.set(word, new Set());
+				spread.get(word).add(stretchOf(passage));
+			}
+			countIn(repeats, passage.text.toLowerCase());
+			return unique;
+		});
+		const commonAbove = Math.max(3, passages.length * COMMON_WORD_SHARE);
+		const titleWords = new Set(readWords(options.title));
+		return passages.map((passage, index) => {
+			const words = wordSets[index];
+			let weight = 0;
+			for (const word of words) {
+				const found = seenIn.get(word);
+				if (found > commonAbove || counts.get(word) < 2) continue;
+				const rarity = Math.log(1 + passages.length / found) * Math.log(1 + STRETCHES / spread.get(word).size);
+				weight += Math.log(1 + Math.min(COUNT_CAP, counts.get(word))) * rarity * (titleWords.has(word) ? 1.5 : 1);
+			}
+			const said = repeats.get(passage.text.toLowerCase());
+			return { ...passage, index, words, score: words.size ? weight / Math.sqrt(words.size + 4) / said : 0 };
+		});
+	}
+	function overlap(left, right) {
+		const [small, large] = left.size <= right.size ? [left, right] : [right, left];
+		if (!small.size) return 0;
+		let shared = 0;
+		for (const word of small) if (large.has(word)) shared += 1;
+		return shared / small.size;
+	}
+	function shorten(text) {
+		if (text.length <= MAX_LINE_CHARS) return text;
+		const cut = text.slice(0, MAX_LINE_CHARS);
+		const space = cut.lastIndexOf(' ');
+		return `${(space > MAX_LINE_CHARS / 2 ? cut.slice(0, space) : cut).trimEnd()}\u2026`;
+	}
+	function pickKeyLines(segments, options = {}) {
+		const scored = scorePassages(buildPassages(segments), options);
+		if (!scored.length) return [];
+		const span = scored.at(-1).startSeconds - scored[0].startSeconds;
+		const wanted = Math.min(scored.length, Math.max(MIN_KEY_LINES,
+			Math.min(MAX_KEY_LINES, Math.round(span / SECONDS_PER_KEY_LINE))));
+		const stretches = Array.from({ length: wanted }, () => []);
+		const stretchOf = stretchReader(scored, wanted);
+		for (const passage of scored) stretches[stretchOf(passage)].push(passage);
+		const floor = scored.reduce((top, passage) => Math.max(top, passage.score), 0) * WEAKEST_SHARE;
+		const picked = [];
+		for (const stretch of stretches) {
+			const best = stretch.sort((a, b) => b.score - a.score || a.index - b.index)
+				.find((passage) => passage.score > 0 && passage.score >= floor
+					&& !picked.some((other) => overlap(other.words, passage.words) >= DUPLICATE_OVERLAP));
+			if (best) picked.push(best);
+		}
+		return picked.map(({ startSeconds, text }) => ({
+			startSeconds: Math.floor(startSeconds),
+			text: shorten(text)
+		}));
+	}
+	function condenseTranscript(segments, options = {}) {
+		const limit = Math.max(200, Number(options.maxChars) || MODEL_INPUT_CHARS);
+		const passages = buildPassages(segments);
+		const whole = passages.map((passage) => passage.text).join(' ');
+		if (whole.length <= limit) return whole;
+		const scored = scorePassages(passages, options);
+		const share = limit / STRETCHES;
+		const stretchOf = stretchReader(scored, STRETCHES);
+		const used = new Array(STRETCHES).fill(0);
+		const kept = new Set();
+		const said = new Set();
+		let total = 0;
+		const take = (passage) => {
+			const cost = passage.text.length + 1;
+			if (total + cost > limit || said.has(passage.text)) return;
+			kept.add(passage.index);
+			said.add(passage.text);
+			used[stretchOf(passage)] += cost;
+			total += cost;
+		};
+		const ranked = [...scored].sort((a, b) => b.score - a.score || a.index - b.index);
+		for (const passage of ranked) {
+			if (used[stretchOf(passage)] + passage.text.length + 1 <= share) take(passage);
+		}
+		for (const passage of ranked) if (!kept.has(passage.index)) take(passage);
+		if (!kept.size) return whole.slice(0, limit);
+		return passages.filter((_passage, index) => kept.has(index)).map((passage) => passage.text).join(' ');
+	}
+	function formatTimestamp(totalSeconds) {
+		const seconds = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+		const hours = Math.floor(seconds / 3600);
+		const minutes = Math.floor((seconds % 3600) / 60);
+		const pad = (value) => String(value).padStart(2, '0');
+		return hours ? `${hours}:${pad(minutes)}:${pad(seconds % 60)}` : `${minutes}:${pad(seconds % 60)}`;
+	}
+	function createLocalSummaryFeature(deps = {}) {
+		const {
+			PageTypes = { WATCH: 'watch' },
+			t = (_key, fallback) => fallback,
+			injectStyle = () => null,
+			addNavigateRule = () => {},
+			removeNavigateRule = () => {},
+			addMutationRule = () => {},
+			removeMutationRule = () => {},
+			getFeatureById = () => null,
+			getVideoId = () => null,
+			isWatchPagePath = () => false,
+			assertCurrentTranscriptRequest = () => {},
+			sendRuntimeMessage = async () => null,
+			getSettings = () => ({}),
+			fetchTranscript = async () => null,
+			showToast = null,
+			debugLog = () => {}
+		} = deps;
+		const doc = deps.document || (typeof document !== 'undefined' ? document : null);
+		const win = deps.window || (typeof window !== 'undefined' ? window : globalThis);
+		const readCore = () => deps.core || globalThis.YTKitCore || {};
+		const schedule = deps.setTimeout || ((fn, ms) => setTimeout(fn, ms));
+		const cancel = deps.clearTimeout || ((handle) => clearTimeout(handle));
+		return {
+			id: 'localAiSummary',
+			name: t('feature_localAiSummary_name', 'Local AI Summary (Browser Built-In)'),
+			description: t('feature_localAiSummary_desc', 'Summarizes the video with Chrome\u2019s built-in model. Without it, Astra uses the AI provider you set up, or picks key lines from the captions on your device if you haven\u2019t set one up.'),
+			group: 'Research',
+			icon: 'sparkles',
+			pages: [PageTypes.WATCH],
+			_styleElement: null,
+			_btn: null,
+			_attachTimer: null,
+			_navRule: null,
+			_runController: null,
+			_modal: null,
+			_modalTitle: null,
+			_modalText: null,
+			_modalLines: null,
+			_ensureStyles() {
+				if (this._styleElement) return;
+				this._styleElement = injectStyle(`.ytkit-local-ai-modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;padding:16px;box-sizing:border-box;z-index:9100;background:rgba(0,0,0,0.5)}.ytkit-local-ai-modal::backdrop{background:transparent}.ytkit-local-ai-modal__body{display:flex;flex-direction:column;box-sizing:border-box;width:min(640px,100%);max-height:80vh;padding:18px;border-radius:12px;background:#0f0f10;color:#e5e7eb;border:1px solid #3f3f46}.ytkit-local-ai-modal__body h4{margin:0 0 12px;font:600 16px/1.3 system-ui}.ytkit-local-ai-modal__body pre{min-height:0;margin:0;overflow:auto;white-space:pre-wrap;font:13px/1.5 system-ui}.ytkit-local-ai-modal__body:has(.ytkit-local-ai-lines) pre{flex:none}.ytkit-local-ai-lines{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;min-height:0;margin:10px -4px 0;padding:4px;overflow:auto;list-style:none;font:14px/1.5 system-ui}.ytkit-local-ai-lines li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start}.ytkit-local-ai-line-text{overflow-wrap:anywhere}.ytkit-local-ai-time{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0 8px;border:1px solid #52525b;border-radius:6px;color:#93c5fd;text-decoration:none;font:700 12px/1.2 system-ui;font-variant-numeric:tabular-nums}.ytkit-local-ai-time:hover{background:rgba(147,197,253,0.14)}.ytkit-local-ai-modal__close{flex:none;align-self:flex-start;min-height:36px;margin-top:14px;padding:6px 14px;border-radius:6px;border:1px solid #52525b;background:#27272a;color:#e5e7eb;cursor:pointer}.ytkit-local-ai-modal__close:hover{background:#3f3f46}html:not([dark]) .ytkit-local-ai-time{color:#1d4ed8;border-color:#94a3b8}html:not([dark]) .ytkit-local-ai-time:hover{background:#eff6ff}`, 'local-ai');
+			},
+			_hasApi() {
+				return Boolean(readCore().localAi?.has?.('summarizer', win))
+					|| typeof win?.Summarizer !== 'undefined'
+					|| typeof win?.ai?.summarizer !== 'undefined';
+			},
+			async _providerReady(remote) {
+				if (typeof remote?._run !== 'function') return false;
+				try {
+					remote._resolveByoHosts?.();
+					const response = await sendRuntimeMessage({
+						type: 'YTKIT_AI_PROVIDER_READY',
+						provider: getSettings()?.aiSummaryProvider || 'openai'
+					});
+					return response?.ok === true && response.ready === true;
+				} catch (error) {
+					debugLog('LocalAI', `Provider check failed: ${error?.message}`);
+					return false;
+				}
+			},
+			async _runWithoutModel(run) {
+				const remote = getFeatureById('aiVideoSummary');
+				const ready = await this._providerReady(remote);
+				assertCurrentTranscriptRequest(run.videoId, run.signal);
+				if (ready) {
+					const message = t('aiSummaryByoFallbackNotice', 'Using your configured BYO-key provider instead.');
+					this._closeModal();
+					if (typeof showToast === 'function') showToast(message, '#f59e0b', { tone: 'warning' });
+					await remote._run({ laneNotice: message });
+					return;
+				}
+				const transcript = await this._loadTranscript(run);
+				if (!transcript) return;
+				const lines = pickKeyLines(transcript.segments, {
+					title: transcript.title,
+					locale: transcript.language
+				});
+				if (!lines.length) {
+					this._renderModal(this._title(), t('localSummaryTooShort', 'The captions are too short to pick key lines from.'));
+					return;
+				}
+				this._renderKeyLines(lines, run.videoId);
+			},
+			_title() {
+				return t('localSummaryButton', 'Local Summary');
+			},
+			async _loadTranscript(run) {
+				if (run.transcript) return run.transcript;
+				const result = await fetchTranscript(run.videoId, { signal: run.signal });
+				assertCurrentTranscriptRequest(run.videoId, run.signal);
+				const segments = result?.status === 'ready' && Array.isArray(result.segments) ? result.segments : [];
+				const length = segments.reduce((total, segment) => total + String(segment?.text || '').length, 0);
+				if (length < MIN_TRANSCRIPT_CHARS) {
+					this._renderModal(this._title(), t('transcriptQaNoTranscript', 'No transcript is available for this video.'));
+					return null;
+				}
+				run.transcript = { segments, title: result.title || '', language: result.language || '' };
+				return run.transcript;
+			},
+			async _summarize() {
+				this._runController?.abort();
+				const controller = new AbortController();
+				const run = { videoId: getVideoId(), signal: controller.signal, transcript: null };
+				this._runController = controller;
+				this._renderModal(this._title(), t('localSummaryLoading', 'Reading the captions\u2026'));
+				try {
+					assertCurrentTranscriptRequest(run.videoId, run.signal);
+					if (!await this._summarizeOnDevice(run)) await this._runWithoutModel(run);
+				} catch (error) {
+					if (error?.name === 'AbortError') return;
+					debugLog('LocalAI', `Local summary failed: ${error?.message}`);
+					const describe = readCore().describeFailure;
+					this._renderModal(this._title(), typeof describe === 'function'
+						? describe(error, t)
+						: t('aiSummaryFailed', 'Summary failed'));
+				} finally {
+					if (this._runController === controller) this._runController = null;
+				}
+			},
+			async _summarizeOnDevice(run) {
+				if (!this._hasApi()) return false;
+				const localAi = readCore().localAi;
+				const availability = localAi?.availability
+					? await localAi.availability('summarizer', {}, win)
+					: 'unknown';
+				assertCurrentTranscriptRequest(run.videoId, run.signal);
+				if (availability === 'unavailable') return false;
+				const transcript = await this._loadTranscript(run);
+				if (!transcript) return true;
+				let summarizer = null;
+				try {
+					const options = { type: 'tldr', length: 'medium', format: 'plain-text' };
+					summarizer = localAi?.create
+						? await localAi.create('summarizer', {
+							...options,
+							onDownloadProgress: (progress) => {
+								if (run.signal.aborted) return;
+								const label = t('localAiModelDownloading', 'Downloading on-device AI model');
+								this._renderModal(this._title(), localAi.formatDownloadProgress?.(progress, label) || `${label}\u2026`);
+							}
+						}, win)
+						: await (win.Summarizer || win.ai?.summarizer)?.create?.(options);
+					assertCurrentTranscriptRequest(run.videoId, run.signal);
+					if (!summarizer) throw new Error('Summarizer factory returned no instance');
+					const result = await summarizer.summarize(condenseTranscript(transcript.segments, {
+						maxChars: MODEL_INPUT_CHARS,
+						title: transcript.title,
+						locale: transcript.language
+					}));
+					assertCurrentTranscriptRequest(run.videoId, run.signal);
+					const text = String(result || '').trim();
+					if (!text) throw new Error('Summarizer returned no text');
+					this._renderModal(this._title(), text);
+					return true;
+				} catch (error) {
+					if (error?.name === 'AbortError' && run.signal.aborted) throw error;
+					assertCurrentTranscriptRequest(run.videoId, run.signal);
+					debugLog('LocalAI', `On-device summarizer failed: ${error?.message}`);
+					return false;
+				} finally {
+					summarizer?.destroy?.();
+				}
+			},
+			_closeModal({ restoreFocus = true } = {}) {
+				const overlay = this._modal;
+				this._modal = null;
+				this._modalTitle = null;
+				this._modalText = null;
+				this._modalLines = null;
+				this._runController?.abort();
+				this._runController = null;
+				if (!overlay) return;
+				if (overlay.open) overlay.close();
+				readCore().toast?.raiseActiveToasts?.();
+				overlay.remove();
+				if (restoreFocus && this._btn?.isConnected !== false) {
+					this._btn?.focus?.({ preventScroll: true });
+				}
+			},
+			_renderKeyLines(lines, videoId) {
+				this._renderModal(
+					t('localSummaryKeyLinesTitle', 'Key lines'),
+					t('localSummaryKeyLinesNote', 'No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They\u2019re word for word, and the captions weren\u2019t sent anywhere.')
+				);
+				const list = doc.createElement('ol');
+				list.className = 'ytkit-local-ai-lines';
+				for (const line of lines) {
+					const item = doc.createElement('li');
+					const link = doc.createElement('a');
+					link.className = 'ytkit-local-ai-time';
+					link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&t=${line.startSeconds}s`;
+					link.textContent = formatTimestamp(line.startSeconds);
+					link.addEventListener('click', (event) => {
+						if (event.ctrlKey || event.metaKey || event.shiftKey || getVideoId() !== videoId) return;
+						const video = doc.querySelector('#movie_player video');
+						if (!video) return;
+						event.preventDefault();
+						video.currentTime = line.startSeconds;
+					});
+					const text = doc.createElement('span');
+					text.className = 'ytkit-local-ai-line-text';
+					text.dir = 'auto';
+					text.textContent = line.text;
+					item.appendChild(link);
+					item.appendChild(text);
+					list.appendChild(item);
+				}
+				const card = this._modal.firstElementChild;
+				card.insertBefore(list, card.lastElementChild);
+				this._modalLines = list;
+			},
+			_renderModal(title, body) {
+				this._modalLines?.remove();
+				this._modalLines = null;
+				if (this._modal) {
+					this._modalTitle.textContent = title;
+					this._modalText.textContent = body;
+					return;
+				}
+				const overlay = doc.createElement('dialog');
+				overlay.className = 'ytkit-local-ai-modal';
+				overlay.setAttribute('aria-labelledby', 'ytkit-local-ai-title');
+				overlay.setAttribute('aria-describedby', 'ytkit-local-ai-text');
+				const inner = doc.createElement('div');
+				inner.className = 'ytkit-local-ai-modal__body';
+				const h = doc.createElement('h4');
+				h.id = 'ytkit-local-ai-title';
+				h.textContent = title;
+				inner.appendChild(h);
+				const pre = doc.createElement('pre');
+				pre.id = 'ytkit-local-ai-text';
+				pre.setAttribute('aria-live', 'polite');
+				pre.textContent = body;
+				inner.appendChild(pre);
+				const close = doc.createElement('button');
+				close.className = 'ytkit-local-ai-modal__close';
+				close.type = 'button';
+				close.textContent = t('commonClose', 'Close');
+				close.addEventListener('click', () => this._closeModal());
+				inner.appendChild(close);
+				overlay.appendChild(inner);
+				let pressedHere = false;
+				overlay.addEventListener('pointerdown', (e) => { pressedHere = e.target === overlay; });
+				overlay.addEventListener('click', (e) => { if (pressedHere && e.target === overlay) this._closeModal(); });
+				overlay.addEventListener('close', () => { if (this._modal === overlay) this._closeModal(); });
+				overlay.addEventListener('keydown', (event) => { if (event.key === 'Escape') event.stopPropagation(); });
+				doc.body.appendChild(overlay);
+				this._modal = overlay;
+				this._modalTitle = h;
+				this._modalText = pre;
+				try {
+					overlay.showModal();
+					readCore().toast?.raiseActiveToasts?.();
+				} catch (_) {
+				}
+				close.focus();
+			},
+			_scheduleAttach() {
+				if (this._attachTimer) return;
+				this._attachTimer = schedule(() => {
+					this._attachTimer = null;
+					this._attach();
+				}, 400);
+			},
+			_attach() {
+				if (!isWatchPagePath()) return;
+				const rawControls = doc.querySelector('#movie_player .ytp-right-controls') || doc.querySelector('.ytp-right-controls');
+				const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
+				if (!controls || controls.querySelector('.ytkit-local-ai-launcher')) return;
+				this._btn = doc.createElement('button');
+				this._btn.type = 'button';
+				this._btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-local-ai-launcher';
+				this._btn.textContent = this._title();
+				this._btn.title = t('localSummaryButtonHint', 'Summarize this video from its captions');
+				this._btn.addEventListener('click', (event) => {
+					event.stopPropagation();
+					this._summarize();
+				});
+				controls.insertBefore(this._btn, controls.firstChild);
+			},
+			init() {
+				this._ensureStyles();
+				this._navRule = () => {
+					this._closeModal({ restoreFocus: false });
+					this._scheduleAttach();
+				};
+				addNavigateRule(this.id, this._navRule);
+				addMutationRule(this.id, () => {
+					if (isWatchPagePath() && !doc.querySelector('.ytkit-local-ai-launcher')) this._scheduleAttach();
+				});
+				this._navRule();
+			},
+			destroy() {
+				removeNavigateRule(this.id);
+				removeMutationRule(this.id);
+				cancel(this._attachTimer);
+				this._attachTimer = null;
+				this._navRule = null;
+				this._closeModal({ restoreFocus: false });
+				this._btn?.remove();
+				this._btn = null;
+				doc.querySelectorAll('.ytkit-local-ai-modal, .ytkit-local-ai-launcher').forEach((el) => el.remove());
+				this._styleElement?.remove();
+				this._styleElement = null;
+			}
+		};
+	}
+	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
+	features.localSummary = Object.freeze({
+		buildPassages,
+		condenseTranscript,
+		createLocalSummaryFeature,
+		pickKeyLines
+	});
+	if (typeof module !== 'undefined' && module.exports) {
+		module.exports = {
+			buildPassages,
+			condenseTranscript,
+			createLocalSummaryFeature,
+			pickKeyLines
+		};
+	}
+})();
+};
 })(globalThis.__astraDeckUserscriptModules || (globalThis.__astraDeckUserscriptModules = Object.create(null)));

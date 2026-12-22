@@ -3766,7 +3766,7 @@
     "message": "Redefinir Velocidade ao Alcançar a Live"
   },
   "feature_localAiSummary_desc": {
-    "message": "Usar a API de Resumo integrada do Chrome quando disponível. Exibe uma mensagem clara de \"não disponível\" como alternativa — nunca encaminha silenciosamente para um provedor remoto. Adiciona um botão \"Resumo Local\" ao lado do botão de Resumo IA existente."
+    "message": "Resume o vídeo com o modelo integrado do Chrome. Sem ele, o Astra usa o provedor de IA que você configurou. Se você não configurou nenhum, escolhe linhas principais das legendas no seu dispositivo."
   },
   "feature_localAiSummary_name": {
     "message": "Resumo IA Local (integrado ao navegador)"
@@ -5400,8 +5400,26 @@
   "loadingState": {
     "message": "Carregando"
   },
+  "localAiModelDownloading": {
+    "message": "Baixando o modelo de IA no dispositivo"
+  },
   "localSummaryButton": {
     "message": "Resumo local"
+  },
+  "localSummaryButtonHint": {
+    "message": "Resumir este vídeo a partir das legendas"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "Nenhum modelo de IA pôde escrever um resumo aqui, então o Astra escolheu as linhas que mais se destacam nas legendas. Elas estão palavra por palavra, e as legendas não foram enviadas a lugar nenhum."
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "Linhas principais"
+  },
+  "localSummaryLoading": {
+    "message": "Lendo as legendas…"
+  },
+  "localSummaryTooShort": {
+    "message": "As legendas são curtas demais para escolher linhas principais."
   },
   "maintenanceMenu": {
     "message": "Manutenção"

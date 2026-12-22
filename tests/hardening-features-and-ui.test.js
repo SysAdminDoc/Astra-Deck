@@ -545,30 +545,6 @@ test('YouTube Takeout watch-history import feeds local analytics with dedupe led
         'Takeout import must stay local-only and never fetch remote metadata');
 });
 
-test('localAiSummary checks for Chrome built-in Summarizer and explicitly falls back to BYO providers', () => {
-    const start = ytkitSource.indexOf("id: 'localAiSummary'");
-    assert.ok(start > -1, 'localAiSummary must exist');
-    const block = ytkitSource.slice(start, start + 12000);
-    assert.match(block, /window\.Summarizer/,
-        'must check for Chrome\'s top-level Summarizer factory');
-    assert.match(block, /window\.ai\?\.summarizer/,
-        'must check for the window.ai.summarizer fallback');
-    assert.match(block, /Local Summarizer not available/,
-        'must surface an explicit "not available" message instead of falling through');
-    assert.match(block, /_runByoFallback/,
-        'the local summary must hand off explicitly when its browser lane is unavailable');
-    assert.match(block, /BYO-key/,
-        'the fallback must tell the user which lane will receive the transcript');
-    // The local model path itself must not make a network request; the remote
-    // feature owns the separate, explicit BYO-key fallback.
-    const summarizeIdx = block.indexOf('async _summarize()');
-    const summarizeBlock = block.slice(summarizeIdx, summarizeIdx + 2500);
-    assert.ok(!/fetch\(/.test(summarizeBlock),
-        '_summarize() must not call fetch() — local-only path');
-    assert.ok(!/XMLHttpRequest/.test(summarizeBlock),
-        '_summarize() must not use XHR');
-});
-
 test('researchSpacedReview exports study/work data to Markdown and CSV', () => {
     const start = ytkitSource.indexOf("id: 'researchSpacedReview'");
     assert.ok(start > -1, 'researchSpacedReview must exist');

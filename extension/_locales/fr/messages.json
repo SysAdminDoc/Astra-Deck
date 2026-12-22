@@ -3766,7 +3766,7 @@
     "message": "Réinitialiser la vitesse après rattrapage du direct"
   },
   "feature_localAiSummary_desc": {
-    "message": "Utiliser l'API Summarizer intégrée de Chrome lorsque disponible. Se rabat sur un message clair \"non disponible\" — ne redirige jamais silencieusement vers un fournisseur distant. Ajoute un bouton \"Résumé local\" à côté du bouton résumé IA existant."
+    "message": "Résume la vidéo avec le modèle intégré à Chrome. Sans lui, Astra utilise le fournisseur d’IA que vous avez configuré. Si vous n’en avez configuré aucun, il choisit des lignes clés dans les sous-titres, sur votre appareil."
   },
   "feature_localAiSummary_name": {
     "message": "Résumé IA local (intégré au navigateur)"
@@ -5400,8 +5400,26 @@
   "loadingState": {
     "message": "Chargement"
   },
+  "localAiModelDownloading": {
+    "message": "Téléchargement du modèle d’IA sur l’appareil"
+  },
   "localSummaryButton": {
     "message": "Résumé local"
+  },
+  "localSummaryButtonHint": {
+    "message": "Résumer cette vidéo à partir de ses sous-titres"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "Aucun modèle d’IA n’a pu rédiger de résumé ici. Astra a donc choisi les lignes qui ressortent dans les sous-titres. Elles sont reprises mot pour mot, et les sous-titres n’ont été envoyés nulle part."
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "Lignes clés"
+  },
+  "localSummaryLoading": {
+    "message": "Lecture des sous-titres…"
+  },
+  "localSummaryTooShort": {
+    "message": "Les sous-titres sont trop courts pour en tirer des lignes clés."
   },
   "maintenanceMenu": {
     "message": "Maintenance"

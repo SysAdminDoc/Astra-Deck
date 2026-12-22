@@ -6,7 +6,14 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+- Local Summary now works with no AI model and no API key. When Chrome's built-in model isn't there and you haven't set up a provider, it picks key lines from the captions on your device, word for word, with timestamps you can click to jump to that moment. That covers Firefox and most userscript installs, where the button used to end in a missing key error.
+
 ### Fixed
+- Local Summary only read the first few minutes of a long video, because the text it gave Chrome's model was cut at 4,000 characters. It now sends the strongest passages from the whole video.
+- Local Summary no longer hands off to an AI provider that has no key saved, or one your privacy profile blocks.
+- The Study / Work Export buttons keep their pill style when Local Summary is turned off.
+- Local Summary's messages and the model download progress are translated in all 11 languages.
 - Routed Auto-Enable Subtitles caption-track selection (`getOption`/`setOption`) and Notify on AI-Dubbed Audio (`getAudioTrack`) through the sealed MAIN-world player bridge so both work reliably on MV3 Watch and Shorts pages instead of silently no-oping in the isolated content-script world.
 - Added an interactive host-permission consent dialog in the userscript host (`userscript/host.js`) so optional host requests list the exact requested origins and require explicit user approval before persisting a grant (falling back to `confirm()` when no DOM is ready, and failing closed when non-interactive).
 - Added full light-theme support for Studio Comments (`chat-style-comments`) so comment containers, headers, sort buttons, comment cards, reply threads, pinned/linked badges, creator-heart tooltips, comment search bars, and the composer placeholder render with light surfaces and readable contrast on Light YouTube even when Watch Restyle is off, while preserving hollow stroke-only SVG icons.

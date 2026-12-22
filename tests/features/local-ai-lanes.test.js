@@ -3,6 +3,25 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadFeature, fakeNode, fakeDocument } = require('../helpers/monolith');
+const { createLocalSummaryFeature } = require('../../extension/features/local-summary/index.js');
+
+const VIDEO_ID = 'abc12345678';
+
+// Captions with a point in each part of the video and filler between.
+function captions(lines, everySeconds = 5) {
+    return lines.map((text, index) => ({ startMs: index * everySeconds * 1000, text }));
+}
+
+const SHORT_CAPTIONS = captions([
+    'The torque wrench has to be set before the wheel goes on.',
+    'Set the torque wrench to eighty pounds for this wheel.',
+    'Then the brake caliper goes back over the rotor.',
+    'A brake caliper that sticks will wear the rotor.'
+]);
+
+function transcriptOf(segments, extra = {}) {
+    return async () => ({ status: 'ready', title: 'Brake job', language: 'en', segments, ...extra });
+}
 
 function documentForFeature() {
     return Object.assign(fakeDocument(() => []), {
@@ -54,20 +73,36 @@ function dialogDocument(options = {}) {
 
 function dialogFeature(options = {}) {
     const doc = dialogDocument(options);
-    const feature = loadFeature('localAiSummary', {
+    const sent = [];
+    const state = { videoId: VIDEO_ID, transcriptReads: 0 };
+    const feature = createLocalSummaryFeature({
         document: doc,
-        window: {},
-        YTKitCore: {
+        window: options.window || {},
+        core: {
             localAi: options.localAi,
             toast: { raiseActiveToasts: () => doc.dialogEvents.push('raise') }
         },
-        getVideoId: () => 'abc12345678',
-        getFeatureById: () => options.remote || null,
-        showToast: () => {}
+        getVideoId: () => state.videoId,
+        getFeatureById: (id) => (id === 'aiVideoSummary' ? options.remote || null : null),
+        assertCurrentTranscriptRequest: (videoId, signal) => {
+            if (signal?.aborted || videoId !== state.videoId) {
+                throw Object.assign(new Error('Operation cancelled'), { name: 'AbortError' });
+            }
+        },
+        sendRuntimeMessage: async (message) => {
+            sent.push(message);
+            return { ok: true, ready: options.providerReady === true };
+        },
+        getSettings: () => ({ aiSummaryProvider: options.provider || 'openai' }),
+        fetchTranscript: (...args) => {
+            state.transcriptReads += 1;
+            return (options.fetchTranscript || transcriptOf(SHORT_CAPTIONS))(...args);
+        },
+        showToast: options.showToast || (() => {})
     });
     const launcher = doc.createElement('button');
     feature._btn = launcher;
-    return { doc, feature, launcher };
+    return { doc, feature, launcher, sent, state };
 }
 
 function closeButton(overlay) {
@@ -210,11 +245,10 @@ test('closing while the model runs cancels it, so the answer never reopens the d
         })
     };
     const { feature } = dialogFeature({ localAi });
-    feature._fetchTranscript = async () => 'A sufficiently long transcript for the local summary lane.';
 
     const run = feature._summarize();
     assert.ok(feature._modal, 'the loading dialog is up');
-    assert.equal(feature._modalText.textContent, 'Loading transcript and running the local model\u2026');
+    assert.equal(feature._modalText.textContent, 'Reading the captions\u2026');
     while (!finishSummary) await new Promise(setImmediate);
 
     feature._closeModal();
@@ -232,7 +266,9 @@ test('closing while the model is checked stops the hand-off to the BYO-key lane'
         has: () => true,
         availability: () => new Promise((resolve) => { finishAvailability = resolve; })
     };
-    const { feature } = dialogFeature({ localAi, remote: { _run: async () => remoteRuns.push(1) } });
+    const { feature } = dialogFeature({
+        localAi, providerReady: true, remote: { _run: async () => remoteRuns.push(1) }
+    });
 
     const run = feature._summarize();
     feature._closeModal();
@@ -247,6 +283,7 @@ test('the hand-off to the BYO-key lane takes the loading dialog down first', asy
     const localAi = { has: () => true, availability: async () => 'unavailable' };
     const { doc, feature, launcher } = dialogFeature({
         localAi,
+        providerReady: true,
         remote: {
             _run: async () => {
                 order.push(feature._modal === null ? 'run with no dialog' : 'run under the dialog');
@@ -264,7 +301,6 @@ test('the hand-off to the BYO-key lane takes the loading dialog down first', asy
 test('Local Summary uses the browser lane without invoking the BYO-key feature', async () => {
     let created = 0;
     let destroyed = 0;
-    const rendered = [];
     const remoteRuns = [];
     const localAi = {
         has: (kind) => kind === 'summarizer',
@@ -272,55 +308,159 @@ test('Local Summary uses the browser lane without invoking the BYO-key feature',
         create: async () => {
             created += 1;
             return {
-                summarize: async (text) => `Local(${text.slice(0, 8)})`,
+                summarize: async (text) => `Local(${text.slice(0, 10)})`,
                 destroy: () => { destroyed += 1; }
             };
         }
     };
-    const feature = loadFeature('localAiSummary', {
-        document: documentForFeature(),
-        window: {},
-        YTKitCore: { localAi },
-        getFeatureById: (id) => id === 'aiVideoSummary'
-            ? { _run: async (options) => remoteRuns.push(options) }
-            : null
+    const { feature, sent } = dialogFeature({
+        localAi, providerReady: true, remote: { _run: async (options) => remoteRuns.push(options) }
     });
-    feature._fetchTranscript = async () => 'A sufficiently long transcript for the local summary lane.';
-    feature._renderModal = (title, body) => rendered.push({ title, body });
 
     await feature._summarize();
 
     assert.equal(created, 1);
     assert.equal(destroyed, 1);
     assert.deepEqual(remoteRuns, []);
-    const result = rendered.at(-1);
-    assert.equal(result.title, 'Local Summary');
-    assert.match(result.body, /^Local\(/);
+    assert.deepEqual(sent, [], 'the provider is never even asked about');
+    assert.equal(feature._modalTitle.textContent, 'Local Summary');
+    assert.equal(feature._modalText.textContent, 'Local(The torque)');
 });
 
 test('Local Summary explicitly hands off to the configured BYO-key lane', async () => {
     const notices = [];
     const remoteRuns = [];
-    const localAi = {
-        has: () => false,
-        availability: async () => 'unavailable'
-    };
-    const feature = loadFeature('localAiSummary', {
-        document: documentForFeature(),
-        window: {},
-        YTKitCore: { localAi },
+    const { feature, sent, state } = dialogFeature({
+        localAi: { has: () => false },
+        providerReady: true,
+        provider: 'gemini',
         showToast: (message) => notices.push(message),
-        getFeatureById: (id) => id === 'aiVideoSummary'
-            ? { _run: async (options) => remoteRuns.push(options) }
-            : null
+        remote: { _run: async (options) => remoteRuns.push(options) }
     });
-    feature._renderModal = () => assert.fail('the configured fallback should be invoked');
 
     await feature._summarize();
 
+    assert.deepEqual(sent, [{ type: 'YTKIT_AI_PROVIDER_READY', provider: 'gemini' }]);
     assert.equal(remoteRuns.length, 1);
     assert.match(remoteRuns[0].laneNotice, /BYO-key/);
     assert.ok(notices.some((message) => /BYO-key/.test(message)));
+    assert.equal(state.transcriptReads, 0, 'the provider feature reads the captions itself');
+});
+
+function keyLines(feature) {
+    return (feature._modalLines?.children || []).map((item) => ({
+        href: item.children[0].href,
+        time: item.children[0].textContent,
+        text: item.children[1].textContent
+    }));
+}
+
+test('with no model and no key, the button shows key lines instead of asking for one', async () => {
+    const remoteRuns = [];
+    const { feature } = dialogFeature({
+        localAi: { has: () => false },
+        remote: { _run: async () => remoteRuns.push(1) }
+    });
+
+    await feature._summarize();
+
+    assert.deepEqual(remoteRuns, [], 'no missing-key error and no permission prompt');
+    assert.equal(feature._modalTitle.textContent, 'Key lines');
+    const lines = keyLines(feature);
+    assert.ok(lines.length >= 1);
+    const spoken = SHORT_CAPTIONS.map((cue) => cue.text);
+    for (const line of lines) {
+        assert.ok(spoken.includes(line.text), `${line.text} is word for word`);
+        assert.match(line.href, /^https:\/\/www\.youtube\.com\/watch\?v=abc12345678&t=\d+s$/);
+    }
+    const card = feature._modal.children[0];
+    assert.equal(card.children.at(-1).tagName, 'BUTTON', 'Close stays last');
+});
+
+test('a provider this build or profile rules out is not handed the captions', async () => {
+    const remoteRuns = [];
+    const { feature, sent } = dialogFeature({
+        localAi: { has: () => false },
+        providerReady: true,
+        remote: {
+            _resolveByoHosts() { throw new Error('PROVIDER_PROFILE_BLOCKED'); },
+            _run: async () => remoteRuns.push(1)
+        }
+    });
+
+    await feature._summarize();
+
+    assert.deepEqual(sent, []);
+    assert.deepEqual(remoteRuns, []);
+    assert.ok(keyLines(feature).length >= 1);
+});
+
+test('a model that fails falls through to key lines on the captions already read', async () => {
+    let destroyed = 0;
+    const { feature, state } = dialogFeature({
+        localAi: {
+            has: () => true,
+            availability: async () => 'available',
+            create: async () => ({
+                summarize: async () => { throw new Error('NotReadableError'); },
+                destroy: () => { destroyed += 1; }
+            })
+        }
+    });
+
+    await feature._summarize();
+
+    assert.equal(destroyed, 1);
+    assert.equal(state.transcriptReads, 1);
+    assert.equal(feature._modalTitle.textContent, 'Key lines');
+});
+
+test('a timestamp seeks this video and leaves a new-tab click to the browser', async () => {
+    const { doc, feature, state } = dialogFeature({ localAi: { has: () => false } });
+    const video = { currentTime: 0 };
+    doc.querySelector = (selector) => (selector === '#movie_player video' ? video : null);
+    await feature._summarize();
+    const link = feature._modalLines.children.at(-1).children[0];
+    const seconds = Number(/t=(\d+)s$/.exec(link.href)[1]);
+    assert.ok(seconds > 0);
+    const click = (extra = {}) => {
+        const event = { prevented: false, preventDefault() { this.prevented = true; }, ...extra };
+        link.dispatch('click', event);
+        return event.prevented;
+    };
+
+    assert.equal(click({ ctrlKey: true }), false);
+    assert.equal(video.currentTime, 0);
+    assert.equal(click(), true);
+    assert.equal(video.currentTime, seconds);
+    state.videoId = 'zzz12345678';
+    assert.equal(click(), false, 'another video is playing by now');
+});
+
+test('a second run clears the old key lines', async () => {
+    const { feature } = dialogFeature({ localAi: { has: () => false } });
+    await feature._summarize();
+    const first = feature._modalLines;
+
+    const again = feature._summarize();
+    assert.equal(feature._modalLines, null, 'the loading text stands alone');
+    await again;
+
+    const lists = feature._modal.children[0].children.filter((child) => child.tagName === 'OL');
+    assert.equal(lists.length, 1);
+    assert.ok(lists[0] !== first);
+});
+
+test('no captions gets a plain answer, not an empty list', async () => {
+    const { feature } = dialogFeature({
+        localAi: { has: () => false },
+        fetchTranscript: async () => ({ status: 'captionless', segments: [] })
+    });
+
+    await feature._summarize();
+
+    assert.equal(feature._modalText.textContent, 'No transcript is available for this video.');
+    assert.equal(feature._modalLines, null);
 });
 
 test('transcript translation reports the local lane and preserves source cues', async () => {

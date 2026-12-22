@@ -3,10 +3,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadFeature, fakeNode, fakeDocument } = require('../helpers/monolith');
+const { createLocalSummaryFeature } = require('../../extension/features/local-summary/index.js');
 
 const LAUNCHERS = [
     { name: 'Transcript Q&A', id: 'localAiTranscriptQa', launcher: 'ytkit-ai-qa-btn', opens: '_openQaPanel' },
-    { name: 'Local Summary', id: 'localAiSummary', launcher: 'ytkit-local-ai-launcher', opens: '_summarize' }
+    { name: 'Local Summary', id: 'localAiSummary', launcher: 'ytkit-local-ai-launcher', opens: '_summarize', create: createLocalSummaryFeature }
 ];
 
 const hasClass = (node, name) => String(node.className || '').split(/\s+/).includes(name);
@@ -35,7 +36,8 @@ function makeLauncher(row, { watch = true, controls = controlBar(), elsewhere = 
         node.addEventListener = (type, handler) => node.handlers.set(type, handler);
         return node;
     };
-    const feature = loadFeature(row.id, {
+    const load = row.create || ((deps) => loadFeature(row.id, deps));
+    const feature = load({
         document: doc,
         window: {},
         YTKitCore: {},

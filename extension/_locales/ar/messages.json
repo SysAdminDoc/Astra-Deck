@@ -3766,7 +3766,7 @@
     "message": "إعادة ضبط السرعة بعد اللحاق بالبث"
   },
   "feature_localAiSummary_desc": {
-    "message": "استخدام واجهة Summarizer المدمجة في Chrome عند توفرها. يعود إلى رسالة \"غير متاح\" واضحة — لا يوجّه بصمت إلى مزود بعيد. يضيف زر \"ملخص محلي\" بجانب زر ملخص الذكاء الاصطناعي الحالي."
+    "message": "يلخّص الفيديو باستخدام النموذج المدمج في Chrome. إذا لم يتوفر، يستخدم Astra مزوّد الذكاء الاصطناعي الذي أعددته. وإذا لم تُعدّ أي مزوّد، يختار أسطرًا رئيسية من الترجمة على جهازك."
   },
   "feature_localAiSummary_name": {
     "message": "ملخص ذكاء اصطناعي محلي (مدمج في المتصفح)"
@@ -5400,8 +5400,26 @@
   "loadingState": {
     "message": "جارٍ التحميل"
   },
+  "localAiModelDownloading": {
+    "message": "جارٍ تنزيل نموذج الذكاء الاصطناعي على الجهاز"
+  },
   "localSummaryButton": {
     "message": "ملخص محلي"
+  },
+  "localSummaryButtonHint": {
+    "message": "تلخيص هذا الفيديو من ترجمته"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "لم يتمكن أي نموذج ذكاء اصطناعي من كتابة ملخص هنا، لذلك اختار Astra الأسطر البارزة من الترجمة. الأسطر منقولة حرفيًا، ولم تُرسل الترجمة إلى أي مكان."
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "أسطر رئيسية"
+  },
+  "localSummaryLoading": {
+    "message": "جارٍ قراءة الترجمة…"
+  },
+  "localSummaryTooShort": {
+    "message": "الترجمة أقصر من أن تُختار منها أسطر رئيسية."
   },
   "maintenanceMenu": {
     "message": "صيانة"

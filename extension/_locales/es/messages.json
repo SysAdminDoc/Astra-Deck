@@ -3766,7 +3766,7 @@
     "message": "Restablecer velocidad al alcanzar el directo"
   },
   "feature_localAiSummary_desc": {
-    "message": "Usa la API de resumen integrada de Chrome cuando esté disponible. Recurre a un mensaje claro de \"no disponible\" — nunca enruta silenciosamente a un proveedor remoto. Agrega un botón \"Resumen local\" junto al botón de resumen AI existente."
+    "message": "Resume el video con el modelo integrado de Chrome. Si no está disponible, Astra usa el proveedor de IA que configuraste. Si no configuraste ninguno, elige líneas clave de los subtítulos en tu dispositivo."
   },
   "feature_localAiSummary_name": {
     "message": "Resumen AI local (integrado en el navegador)"
@@ -5400,8 +5400,26 @@
   "loadingState": {
     "message": "Cargando"
   },
+  "localAiModelDownloading": {
+    "message": "Descargando el modelo de IA en el dispositivo"
+  },
   "localSummaryButton": {
     "message": "Resumen local"
+  },
+  "localSummaryButtonHint": {
+    "message": "Resumir este video a partir de sus subtítulos"
+  },
+  "localSummaryKeyLinesNote": {
+    "message": "Ningún modelo de IA pudo escribir un resumen aquí, así que Astra eligió las líneas que más destacan en los subtítulos. Son textuales y los subtítulos no se enviaron a ningún sitio."
+  },
+  "localSummaryKeyLinesTitle": {
+    "message": "Líneas clave"
+  },
+  "localSummaryLoading": {
+    "message": "Leyendo los subtítulos…"
+  },
+  "localSummaryTooShort": {
+    "message": "Los subtítulos son demasiado cortos para elegir líneas clave."
   },
   "maintenanceMenu": {
     "message": "Mantenimiento"

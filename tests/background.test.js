@@ -1349,6 +1349,25 @@ test('credential management rejects content-script callers and never reveals sto
     assert.equal(JSON.stringify(status).includes('sk-popup-secret'), false);
 });
 
+test('a page can ask whether its provider is ready and learns nothing else', async () => {
+    const { messageListener } = loadBackground();
+    const page = { id: 'astra-test-extension', tab: { id: 7, url: 'https://www.youtube.com/watch?v=abc12345678' } };
+    const ready = (provider) => dispatchMessage(messageListener, { type: 'YTKIT_AI_PROVIDER_READY', provider }, page);
+
+    assert.deepEqual({ ...await ready('openai') }, { ok: true, ready: false });
+
+    await dispatchMessage(messageListener, {
+        type: 'YTKIT_AI_CREDENTIAL_SET', provider: 'openai', credential: 'sk-popup-secret', remember: true
+    }, { id: 'astra-test-extension' });
+
+    assert.deepEqual({ ...await ready('openai') }, { ok: true, ready: true });
+    assert.deepEqual({ ...await ready('anthropic') }, { ok: true, ready: false });
+    assert.deepEqual({ ...await ready('ollama') }, { ok: true, ready: true }, 'a local model needs no key');
+    for (const odd of [undefined, 'constructor', '__proto__', { toString: () => 'openai' }]) {
+        assert.equal((await ready(odd)).ready, false, `${typeof odd} is no provider`);
+    }
+});
+
 test('background EXT_FETCH rejects non-default ports on portless allowlist entries', async () => {
     const { messageListener } = loadBackground({
         fetchImpl: async () => new Response('{}', {

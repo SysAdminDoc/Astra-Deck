@@ -340,7 +340,8 @@ const ASTRA_DECK_BUILD = {
 		"features/sponsorblock/index.js",
 		"features/dearrow/index.js",
 		"features/filmot-title-restore/index.js",
-		"features/watch-later/index.js"
+		"features/watch-later/index.js",
+		"features/local-summary/index.js"
 	],
 	"modules": {
 		"bridgeToken": "core/bridge-token.js",
@@ -481,7 +482,8 @@ const ASTRA_DECK_BUILD = {
 			"features/sponsorblock/index.js",
 			"features/dearrow/index.js",
 			"features/filmot-title-restore/index.js",
-			"features/watch-later/index.js"
+			"features/watch-later/index.js",
+			"features/local-summary/index.js"
 		],
 		"app": "ytkit.js",
 		"background": "background.js",
@@ -1781,7 +1783,7 @@ const ASTRA_DECK_BUILD = {
 		"feature_liveLatencyTargetSeconds_name": "Live Latency Target",
 		"feature_liveSpeedReset_desc": "When a live stream played above 1x catches up to the live edge, reset to 1x; your speed is restored if you seek back behind the edge",
 		"feature_liveSpeedReset_name": "Live Catch-Up Speed Reset",
-		"feature_localAiSummary_desc": "Use Chrome’s built-in Summarizer API when available; use the configured BYO-key lane when it is unavailable.",
+		"feature_localAiSummary_desc": "Summarizes the video with Chrome’s built-in model. Without it, Astra uses the AI provider you set up, or picks key lines from the captions on your device if you haven’t set one up.",
 		"feature_localAiSummary_name": "Local AI Summary (Browser Built-In)",
 		"feature_localAiTranscriptQa_desc": "Ask citation-backed questions with Chrome on-device AI or an explicitly selected configured provider.",
 		"feature_localAiTranscriptQa_name": "Transcript Q&A",
@@ -2324,7 +2326,13 @@ const ASTRA_DECK_BUILD = {
 		"liveLatencyReadout": "Live {latency}s · buffer {buffer}s",
 		"loadMoreButton": "Load More",
 		"loadingState": "Loading",
+		"localAiModelDownloading": "Downloading on-device AI model",
 		"localSummaryButton": "Local Summary",
+		"localSummaryButtonHint": "Summarize this video from its captions",
+		"localSummaryKeyLinesNote": "No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They’re word for word, and the captions weren’t sent anywhere.",
+		"localSummaryKeyLinesTitle": "Key lines",
+		"localSummaryLoading": "Reading the captions…",
+		"localSummaryTooShort": "The captions are too short to pick key lines from.",
 		"maintenanceMenu": "Maintenance",
 		"miniPlayerDismiss": "Dismiss mini player bar",
 		"miniPlayerNowPlaying": "Now Playing",

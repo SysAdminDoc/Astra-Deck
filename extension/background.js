@@ -2425,6 +2425,18 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         return true;
     }
 
+    // A page asks this to choose where a summary runs. It gets yes or no for the
+    // one provider it names, and nothing about the key.
+    if (msg.type === 'YTKIT_AI_PROVIDER_READY') {
+        (async () => {
+            await _credentialMigrationReady;
+            const providers = await _credentialVault?.status() || {};
+            const named = typeof msg.provider === 'string' && Object.hasOwn(providers, msg.provider);
+            sendResponse({ ok: true, ready: named && providers[msg.provider].configured === true });
+        })().catch(() => sendResponse({ ok: false, ready: false }));
+        return true;
+    }
+
     if (msg.type === 'YTKIT_AI_SUMMARY_REQUEST') {
         (async () => {
             await _credentialMigrationReady;

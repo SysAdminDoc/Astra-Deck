@@ -6753,16 +6753,6 @@ const STORAGE_KEYS = Object.freeze({
         }
     }
 
-    async function fetchCurrentTranscriptText(options = {}) {
-        const videoId = options.videoId || getVideoId();
-        if (!videoId) return '';
-        assertCurrentTranscriptRequest(videoId, options.signal);
-        const result = await TranscriptService.fetchTranscript(videoId, { signal: options.signal });
-        assertCurrentTranscriptRequest(videoId, options.signal);
-        if (result?.status !== 'ready' || !result.segments?.length) return '';
-        return TranscriptService.formatTranscript(result.segments);
-    }
-
     // v3.14.0: Selector chain with first-miss diagnostics. Used at the
     // highest-churn YouTube DOM regions so platform drift surfaces in
     // diagnosticLog instead of silent feature no-ops.
@@ -34104,8 +34094,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     : s.aiSummaryEndpoint;
                 return { provider, endpoint: validator(provider, configuredEndpoint).url };
             },
-            async _requestByoHostAccess(featureId = 'aiVideoSummary') {
-                if (typeof hasExtensionContext !== 'function' || !hasExtensionContext()) return true;
+            // The host permissions the configured provider still needs, or none.
+            // Throws when this build or the privacy profile rules it out.
+            _resolveByoHosts(featureId = 'aiVideoSummary') {
+                if (typeof hasExtensionContext !== 'function' || !hasExtensionContext()) return [];
                 const { endpoint } = this._getProviderEndpoint();
                 const manifest = globalThis.YTKitBrowser?.runtime?.getManifest?.();
                 const declared = manifest?.optional_host_permissions;
@@ -34134,7 +34126,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const requiredPermissions = globalThis.YTKitCore?.hostPermissionsForDataFlowOrigin?.(flow.origin)
                         || [`${expectedOrigin}/*`];
                     const requiredSet = new Set(manifest?.host_permissions || []);
-                    if (requiredPermissions.some((permission) => requiredSet.has(permission))) return true;
+                    if (requiredPermissions.some((permission) => requiredSet.has(permission))) return [];
                     const error = new Error('The configured provider is not declared by this build profile.');
                     error.code = 'PROVIDER_PROFILE_BLOCKED';
                     throw error;
@@ -34152,6 +34144,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     error.code = 'PROVIDER_PROFILE_BLOCKED';
                     throw error;
                 }
+                return candidates;
+            },
+            async _requestByoHostAccess(featureId = 'aiVideoSummary') {
+                const candidates = this._resolveByoHosts(featureId);
+                if (!candidates.length) return true;
                 const response = await sendRuntimeMessage({
                     type: 'YTKIT_REQUEST_OPTIONAL_HOSTS',
                     origins: candidates
@@ -37996,242 +37993,31 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         //  LOCAL AI SUMMARY — Chrome built-in ai.summarizer when available
         // ═══════════════════════════════════════════════════════════════════
-        {
+        createLazyFeatureEntry(['features/local-summary/index.js'], () => globalThis.YTKitFeatures?.localSummary?.createLocalSummaryFeature?.({
+            PageTypes,
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            addMutationRule,
+            removeMutationRule,
+            getFeatureById,
+            getVideoId,
+            isWatchPagePath,
+            assertCurrentTranscriptRequest,
+            sendRuntimeMessage,
+            getSettings: () => appState.settings,
+            fetchTranscript: (videoId, options) => TranscriptService.fetchTranscript(videoId, options),
+            showToast,
+            debugLog: (tag, message) => DebugManager.log(tag, message),
+            t
+        }), {
             id: 'localAiSummary',
             name: t('feature_localAiSummary_name', 'Local AI Summary (Browser Built-In)'),
-            description: t('feature_localAiSummary_desc', 'Use Chrome\u2019s built-in Summarizer API when available; use the configured BYO-key lane when it is unavailable.'),
+            description: t('feature_localAiSummary_desc', 'Summarizes the video with Chrome\u2019s built-in model. Without it, Astra uses the AI provider you set up, or picks key lines from the captions on your device if you haven\u2019t set one up.'),
             group: 'Research',
             icon: 'sparkles',
-            pages: [PageTypes.WATCH],
-            _styleElement: null,
-            _btn: null,
-            _attachTimer: null,
-            _navRule: null,
-            _runController: null,
-            _modal: null,
-            _modalTitle: null,
-            _modalText: null,
-
-            _ensureStyles() {
-                if (this._styleElement) return;
-                this._styleElement = injectStyle(`
-                    .ytkit-local-ai-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin-left:6px;border-radius:8px;border:1px solid rgba(124,58,237,0.32);background:rgba(124,58,237,0.12);color:#e9d5ff;font:600 12px/1 'YouTube Sans',system-ui;cursor:pointer;}html:not([dark]) .ytkit-local-ai-btn{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.12);}
-                    .ytkit-local-ai-btn:hover{background:rgba(124,58,237,0.22);}
-                    .ytkit-local-ai-modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;padding:16px;box-sizing:border-box;z-index:9100;background:rgba(0,0,0,0.5);}.ytkit-local-ai-modal::backdrop{background:transparent;}
-                    .ytkit-local-ai-modal__body{max-width:640px;max-height:80vh;overflow:auto;padding:18px;border-radius:12px;background:#0f0f10;color:#e5e7eb;border:1px solid #3f3f46;}
-                    .ytkit-local-ai-modal__body h4{margin:0 0 12px;font:600 16px/1.3 system-ui;}
-                    .ytkit-local-ai-modal__body pre{white-space:pre-wrap;font:13px/1.5 system-ui;}
-                    .ytkit-local-ai-modal__close{margin-top:12px;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#e5e7eb;cursor:pointer;}
-                    .ytkit-local-ai-modal__close:hover{background:rgba(255,255,255,0.12);}
-                `, 'local-ai');
-            },
-
-            _hasApi() {
-                // Chrome built-in Summarizer API (origin trial / 132+):
-                // https://developer.chrome.com/docs/ai/built-in-apis
-                const localAi = globalThis.YTKitCore?.localAi;
-                return Boolean(localAi?.has?.('summarizer', window))
-                    || typeof window.Summarizer !== 'undefined'
-                    || (typeof window.ai !== 'undefined' && typeof window.ai.summarizer !== 'undefined');
-            },
-
-            async _runByoFallback(reason) {
-                const message = t('aiSummaryByoFallbackNotice', 'Using your configured BYO-key provider instead.');
-                const remote = getFeatureById('aiVideoSummary');
-                if (remote?._run) {
-                    // The loading box would otherwise sit over the panel and make it inert.
-                    this._closeModal();
-                    if (typeof showToast === 'function') showToast(message, '#f59e0b', { tone: 'warning' });
-                    await remote._run({ laneNotice: message });
-                    return true;
-                }
-                this._renderModal('Local Summarizer not available', `${reason} ${message}`);
-                return false;
-            },
-
-            async _fetchTranscript(options = {}) {
-                return fetchCurrentTranscriptText(options);
-            },
-
-            async _summarize() {
-                if (!this._hasApi()) {
-                    await this._runByoFallback('Chrome\u2019s built-in Summarizer API isn\u2019t exposed in this browser.');
-                    return;
-                }
-                this._runController?.abort();
-                const controller = new AbortController();
-                const videoId = getVideoId();
-                this._runController = controller;
-                this._renderModal('Local Summarizer', 'Loading transcript and running the local model\u2026');
-                let summarizer = null;
-                try {
-                    assertCurrentTranscriptRequest(videoId, controller.signal);
-                    const localAi = globalThis.YTKitCore?.localAi;
-                    const availability = localAi?.availability
-                        ? await localAi.availability('summarizer', {}, window)
-                        : 'unknown';
-                    assertCurrentTranscriptRequest(videoId, controller.signal);
-                    if (availability === 'unavailable') {
-                        await this._runByoFallback('Chrome\u2019s built-in Summarizer model is unavailable on this device.');
-                        return;
-                    }
-                    const transcript = await this._fetchTranscript({ videoId, signal: controller.signal });
-                    assertCurrentTranscriptRequest(videoId, controller.signal);
-                    if (!transcript || transcript.length < 50) {
-                        this._renderModal('Local Summarizer', 'No transcript available for this video.');
-                        return;
-                    }
-                    const factory = localAi?.getFactory?.('summarizer', window)
-                        || window.Summarizer || window.ai?.summarizer;
-                    const onDownloadProgress = (progress) => {
-                        if (controller.signal.aborted) return;
-                        const label = typeof localAi?.formatDownloadProgress === 'function'
-                            ? localAi.formatDownloadProgress(progress)
-                            : 'Downloading on-device AI model…';
-                        this._renderModal('Local Summarizer', label);
-                    };
-                    summarizer = localAi?.create
-                        ? await localAi.create('summarizer', { type: 'tldr', length: 'medium', format: 'plain-text', onDownloadProgress }, window)
-                        : await factory?.create?.({ type: 'tldr', length: 'medium', format: 'plain-text' });
-                    assertCurrentTranscriptRequest(videoId, controller.signal);
-                    if (!summarizer) throw new Error('Summarizer factory returned no instance');
-                    const result = await summarizer.summarize(transcript.slice(0, 4000));
-                    assertCurrentTranscriptRequest(videoId, controller.signal);
-                    this._renderModal('Local Summary', String(result || '(no output)'));
-                } catch (e) {
-                    if (e?.name === 'AbortError') return;
-                    DebugManager.log('LocalAI', `Summarize failed: ${e.message}`);
-                    await this._runByoFallback(`The browser\u2019s local model returned an error: ${e.message}`);
-                } finally {
-                    summarizer?.destroy?.();
-                    if (this._runController === controller) this._runController = null;
-                }
-            },
-
-            _closeModal({ restoreFocus = true } = {}) {
-                const overlay = this._modal;
-                this._modal = null;
-                this._modalTitle = null;
-                this._modalText = null;
-                // A run left going would come back and open the dialog again with its answer.
-                this._runController?.abort();
-                this._runController = null;
-                if (!overlay) return;
-                if (overlay.open) overlay.close();
-                // Before it leaves the document, or a toast hosted inside goes with it.
-                globalThis.YTKitCore?.toast?.raiseActiveToasts?.();
-                overlay.remove();
-                if (restoreFocus && this._btn?.isConnected !== false) {
-                    this._btn?.focus?.({ preventScroll: true });
-                }
-            },
-
-            // A run renders several times, and each one replaces the words in the open dialog.
-            _renderModal(title, body) {
-                if (this._modal) {
-                    this._modalTitle.textContent = title;
-                    this._modalText.textContent = body;
-                    return;
-                }
-                const overlay = document.createElement('dialog');
-                overlay.className = 'ytkit-local-ai-modal';
-                overlay.setAttribute('aria-labelledby', 'ytkit-local-ai-title');
-                overlay.setAttribute('aria-describedby', 'ytkit-local-ai-text');
-                const inner = document.createElement('div');
-                inner.className = 'ytkit-local-ai-modal__body';
-                const h = document.createElement('h4');
-                h.id = 'ytkit-local-ai-title';
-                h.textContent = title;
-                inner.appendChild(h);
-                const pre = document.createElement('pre');
-                pre.id = 'ytkit-local-ai-text';
-                pre.setAttribute('aria-live', 'polite');
-                pre.textContent = body;
-                inner.appendChild(pre);
-                const close = document.createElement('button');
-                close.className = 'ytkit-local-ai-modal__close';
-                close.type = 'button';
-                close.textContent = t('commonClose', 'Close');
-                close.addEventListener('click', () => this._closeModal());
-                inner.appendChild(close);
-                overlay.appendChild(inner);
-                // A drag that began inside and ended out here lands on the dialog too.
-                let pressedHere = false;
-                overlay.addEventListener('pointerdown', (e) => { pressedHere = e.target === overlay; });
-                overlay.addEventListener('click', (e) => { if (pressedHere && e.target === overlay) this._closeModal(); });
-                // `close` is queued, so a late one mustn't shut a newer dialog.
-                overlay.addEventListener('close', () => { if (this._modal === overlay) this._closeModal(); });
-                // The browser closes on Escape. The page's own key handlers still don't get it.
-                overlay.addEventListener('keydown', (event) => { if (event.key === 'Escape') event.stopPropagation(); });
-                document.body.appendChild(overlay);
-                this._modal = overlay;
-                this._modalTitle = h;
-                this._modalText = pre;
-                try {
-                    overlay.showModal();
-                    // A toast shown before the dialog is now inert outside it, Undo included.
-                    globalThis.YTKitCore?.toast?.raiseActiveToasts?.();
-                } catch (_) {
-                    // reason: the dialog still paints by its z-index if the browser refuses.
-                }
-                close.focus();
-            },
-
-            _scheduleAttach() {
-                // The page mutates constantly while it loads, so a running timer is left alone.
-                if (this._attachTimer) return;
-                this._attachTimer = setTimeout(() => {
-                    this._attachTimer = null;
-                    this._attach();
-                }, 400);
-            },
-
-            _attach() {
-                if (!isWatchPagePath()) return;
-                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
-                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
-                if (!controls || controls.querySelector('.ytkit-local-ai-launcher')) return;
-                this._btn = document.createElement('button');
-                this._btn.type = 'button';
-                this._btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-local-ai-launcher';
-                this._btn.textContent = t('localSummaryButton', 'Local Summary');
-                this._btn.title = this._hasApi()
-                    ? 'Summarize this video using your browser\u2019s built-in AI model.'
-                    : 'Chrome built-in Summarizer not detected. Click to learn how to enable it.';
-                this._btn.addEventListener('click', (event) => {
-                    event.stopPropagation();
-                    this._summarize();
-                });
-                controls.insertBefore(this._btn, controls.firstChild);
-            },
-
-            init() {
-                this._ensureStyles();
-                this._navRule = () => {
-                    this._closeModal({ restoreFocus: false });
-                    this._scheduleAttach();
-                };
-                addNavigateRule(this.id, this._navRule);
-                addMutationRule(this.id, () => {
-                    if (isWatchPagePath() && !document.querySelector('.ytkit-local-ai-launcher')) this._scheduleAttach();
-                });
-                this._navRule();
-            },
-
-            destroy() {
-                removeNavigateRule(this.id);
-                removeMutationRule(this.id);
-                clearTimeout(this._attachTimer);
-                this._attachTimer = null;
-                this._navRule = null;
-                this._closeModal({ restoreFocus: false });
-                this._btn?.remove();
-                this._btn = null;
-                document.querySelectorAll('.ytkit-local-ai-modal, .ytkit-local-ai-launcher').forEach(el => el.remove());
-                this._styleElement?.remove();
-                this._styleElement = null;
-            }
-        },
+            pages: [PageTypes.WATCH]
+        }),
         // ═══════════════════════════════════════════════════════════════════
         //  LOCAL AI TRANSCRIPT Q&A — Chrome Prompt API (Gemini Nano)
         // ═══════════════════════════════════════════════════════════════════
@@ -38366,10 +38152,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         systemPrompt: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.',
                         onDownloadProgress: (progress) => {
                             if (activeSignal?.aborted || !activeStatus || this._status !== activeStatus) return;
-                            const label = typeof localAi?.formatDownloadProgress === 'function'
-                                ? localAi.formatDownloadProgress(progress)
-                                : 'Downloading on-device AI model…';
-                            this._setStatus(label, 'busy');
+                            const label = t('localAiModelDownloading', 'Downloading on-device AI model');
+                            this._setStatus(localAi?.formatDownloadProgress?.(progress, label) || `${label}…`, 'busy');
                         }
                     };
                     const created = localAi?.create
@@ -38846,6 +38630,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (this._styleEl || !document.head) return;
                 this._styleEl = document.createElement('style');
                 this._styleEl.textContent = `
+                    .ytkit-local-ai-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin-left:6px;border-radius:8px;border:1px solid rgba(124,58,237,0.32);background:rgba(124,58,237,0.12);color:#e9d5ff;font:600 12px/1 'YouTube Sans',system-ui;cursor:pointer;}
+                    .ytkit-local-ai-btn:hover{background:rgba(124,58,237,0.22);}
+                    html:not([dark]) .ytkit-local-ai-btn{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.12);}
+                    html:not([dark]) .ytkit-local-ai-btn:hover{background:rgba(0,0,0,0.1);}
                     .ytkit-study-work-export {
                         display: inline-flex !important;
                         gap: 6px !important;
