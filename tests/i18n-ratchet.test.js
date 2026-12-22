@@ -369,7 +369,10 @@ test('dates and numbers follow the popup language, and the browser one when none
     // Every formatter the content scripts build names a locale: a bare
     // Intl.NumberFormat() or toLocaleString() follows the browser, not the pick.
     const page = (name) => fs.readFileSync(path.join(__dirname, '..', 'extension', name), 'utf8');
-    const sources = [ytkit, page('popup.js'), page('sidepanel.js'), ...fs.readdirSync(path.join(__dirname, '..', 'extension', 'features'))
+    const popupParts = fs.readdirSync(path.join(__dirname, '..', 'extension', 'popup'))
+        .filter((file) => file.endsWith('.js'))
+        .map((file) => fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup', file), 'utf8'));
+    const sources = [ytkit, page('popup.js'), ...popupParts, page('sidepanel.js'), ...fs.readdirSync(path.join(__dirname, '..', 'extension', 'features'))
         .map((dir) => path.join(__dirname, '..', 'extension', 'features', dir, 'index.js'))
         .filter((file) => fs.existsSync(file))
         .map((file) => fs.readFileSync(file, 'utf8'))];

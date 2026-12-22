@@ -26,7 +26,8 @@ const CONVERTED_FILES = Object.freeze([
     'extension/ytkit.js',
     'extension/features/download-ui/index.js',
     'extension/features/settings-panel/index.js',
-    'extension/features/subscription-groups/index.js'
+    'extension/features/subscription-groups/index.js',
+    'extension/features/watch-later/index.js'
 ]);
 
 // Sinks that put text in front of a person.

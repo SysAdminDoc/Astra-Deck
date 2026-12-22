@@ -29,7 +29,13 @@ const COVERED_SURFACES = Object.freeze([
     Object.freeze({
         id: 'popup',
         label: 'Toolbar popup',
-        sources: Object.freeze(['extension/popup.js', 'extension/popup.html'])
+        sources: Object.freeze([
+            'extension/popup.js',
+            'extension/popup/diagnostics-health.js',
+            'extension/popup/data-flow-bisect.js',
+            'extension/popup/schema-overview.js',
+            'extension/popup.html'
+        ])
     }),
     Object.freeze({
         id: 'settings-panel',

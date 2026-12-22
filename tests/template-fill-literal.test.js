@@ -54,6 +54,9 @@ function shippedScripts() {
     for (const name of fs.readdirSync(path.join(repoRoot, 'extension/core'))) {
         if (name.endsWith('.js')) files.push(`extension/core/${name}`);
     }
+    for (const name of fs.readdirSync(path.join(repoRoot, 'extension/popup'))) {
+        if (name.endsWith('.js')) files.push(`extension/popup/${name}`);
+    }
     return files;
 }
 
