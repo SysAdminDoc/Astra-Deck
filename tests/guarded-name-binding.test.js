@@ -173,6 +173,7 @@ test('the userscript restores chapter titles through YTKitCore, for the playing 
     const coreSandbox = {};
     coreSandbox.globalThis = coreSandbox;
     vm.runInNewContext(fs.readFileSync(path.join(repoRoot, 'extension/core/chapters.js'), 'utf8'), coreSandbox);
+    vm.runInContext(fs.readFileSync(path.join(repoRoot, 'extension/core/text-metrics.js'), 'utf8'), coreSandbox);
 
     // The userscript runs ytkit.js, which binds its helpers in one destructure
     // of YTKitCore. Run that destructure itself rather than hand the feature
@@ -184,15 +185,15 @@ test('the userscript restores chapter titles through YTKitCore, for the playing 
     const bindEnd = ytkit.indexOf(bindEndNeedle, bindStart);
     assert.ok(bindStart > 0 && bindEnd > bindStart, 'ytkit.js must bind its core helpers in one destructure');
     vm.runInContext(`${ytkit.slice(bindStart, bindEnd + bindEndNeedle.length)}
-        globalThis.__bound = { findChapterTitle, parseChapterTimestamp, parseDescriptionChapters, planChapterRestore };`,
+        globalThis.__bound = { findChapterTitle, parseDescriptionChapters, planChapterRestore };`,
     coreSandbox);
     const playerResponse = { videoDetails: { videoId: 'aaaaaaaaaaa', shortDescription: '0:00 Intro\n1:00 Middle\n2:00 End' } };
 
     const documentRef = fakeTreeDocument();
     const rows = [['0:00', 'Einleitung'], ['1:00', 'Mitte']].map(([time, title]) => {
         const item = documentRef.createElement('ytd-macro-markers-list-item-renderer');
-        const heading = documentRef.createElement('h4');
-        heading.className = 'macro-markers-list-item-text';
+        const heading = documentRef.createElement('h3');
+        heading.className = 'macro-markers';
         heading.textContent = title;
         const stamp = documentRef.createElement('div');
         stamp.id = 'time';
@@ -218,8 +219,14 @@ test('the userscript restores chapter titles through YTKitCore, for the playing 
         location: locationRef,
         getVideoId: () => playing
     });
+    const { readChapterRows } = loadUserscriptDeclarations(['readChapterRows'], {
+        document: documentRef,
+        getVideoId: () => playing,
+        YTKitCore: coreSandbox.YTKitCore
+    });
     const feature = loadUserscriptFeature('antiTranslateChapters', {
         ...coreSandbox.__bound,
+        readChapterRows,
         document: documentRef,
         _rw,
         getVideoId: () => playing

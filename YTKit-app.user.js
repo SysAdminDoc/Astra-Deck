@@ -44,7 +44,6 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 		planScheduleTransitions,
 		csvCell,
 		findChapterTitle,
-		parseChapterTimestamp,
 		parseDescriptionChapters,
 		planChapterRestore,
 		findComplianceDialog,
@@ -2651,10 +2650,36 @@ const STORAGE_KEYS = Object.freeze({
 			|| player.classList.contains('ad-interrupting')
 		);
 	}
+	function readChapterRows() {
+		const videoId = getVideoId();
+		const rows = [];
+		for (const el of document.querySelectorAll('ytd-macro-markers-list-item-renderer')) {
+			const titleEl = el.querySelector('h3.macro-markers:not([hidden]), #details h4');
+			const title = titleEl?.textContent?.trim();
+			const href = el.querySelector('a[href*="/watch"]')?.href || '';
+			if (!title || (href && getVideoId(href) !== videoId)) continue;
+			const time = globalThis.YTKitCore?.readClockText?.(el.querySelector('#time')?.textContent) || '';
+			const linked = /[?&]t=(\d+)s?(?:&|$)/.exec(href);
+			const startSeconds = linked ? Number(linked[1]) : globalThis.YTKitCore?.readClockSeconds?.(time) ?? null;
+			if (time && startSeconds !== null) rows.push({ title, titleEl, time, startSeconds });
+		}
+		return rows;
+	}
+	let chapterMissLogged = false;
+	function readChapters() {
+		const byStart = new Map();
+		for (const row of readChapterRows()) {
+			if (!byStart.has(row.startSeconds)) byStart.set(row.startSeconds, row);
+		}
+		if (!byStart.size && !chapterMissLogged
+			&& document.querySelectorAll('#movie_player .ytp-chapter-hover-container').length > 1) {
+			chapterMissLogged = true;
+			DiagnosticLog?.record?.('chapters', 'The player shows chapters, but none could be read from the page');
+		}
+		return [...byStart.values()].sort((a, b) => a.startSeconds - b.startSeconds);
+	}
 	const PLAYLIST_PAGE = 'ytd-browse[page-subtype="playlist"]';
 	const PLAYLIST_PAGE_ROW_SELECTOR = `ytd-playlist-video-renderer, ${PLAYLIST_PAGE} yt-lockup-view-model`;
-	const PLAYLIST_ROW_MENU_BUTTON_SELECTOR = '#menu yt-icon-button button, #menu ytd-menu-renderer button, #menu yt-button-shape button, .ytLockupMetadataViewModelMenuButton button';
-	const PLAYLIST_MENU_ITEM_SELECTOR = 'ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model';
 	const CardMenus = Object.freeze({
 		BUTTON_SELECTORS: Object.freeze([
 			'.ytLockupMetadataViewModelMenuButton button',
@@ -2680,6 +2705,12 @@ const STORAGE_KEYS = Object.freeze({
 				iconTypes: Object.freeze(['WATCH_LATER', 'ADD_TO_WATCH_LATER']),
 				playlistId: 'WL',
 				english: Object.freeze(['watch later'])
+			}),
+			removeFromPlaylist: Object.freeze({
+				iconPath: 'M19 3h-4V2a1 1 0 00-1-1h-4a1 1 0 00-1 1v1H5',
+				iconTypes: Object.freeze([]),
+				playlistAction: 'ACTION_REMOVE',
+				english: Object.freeze(['remove from'])
 			})
 		}),
 		findButton(card) {
@@ -2705,6 +2736,9 @@ const STORAGE_KEYS = Object.freeze({
 				if (spec.iconTypes.includes(String(data.icon?.iconType || ''))) return true;
 				const playlistId = data.serviceEndpoint?.playlistEditEndpoint?.playlistId;
 				if (spec.playlistId && String(playlistId || '').toUpperCase() === spec.playlistId) return true;
+				const actions = data.serviceEndpoint?.playlistEditEndpoint?.actions;
+				if (spec.playlistAction && Array.isArray(actions)
+					&& actions.some(action => String(action?.action || '').startsWith(spec.playlistAction))) return true;
 			}
 			return Array.from(row.querySelectorAll?.('svg path') || [])
 				.some(path => String(path.getAttribute?.('d') || '').includes(spec.iconPath));
@@ -2730,7 +2764,7 @@ const STORAGE_KEYS = Object.freeze({
 		close() {
 			if (CardMenus.openMenus().length) document.body.click();
 		},
-		async choose(card, action, { tries = 10, stepMs = 250, alive = () => true } = {}) {
+		async choose(card, action, { tries = 10, stepMs = 250, alive = () => true, strict = false, accept = null } = {}) {
 			const button = CardMenus.findButton(card);
 			if (!button) return false;
 			const wait = () => new Promise(resolve => setTimeout(resolve, stepMs));
@@ -2739,6 +2773,7 @@ const STORAGE_KEYS = Object.freeze({
 				await wait();
 			}
 			if (!alive()) return false;
+			if (strict && CardMenus.openMenus().length) return false;
 			button.click();
 			for (let attempt = 0; attempt < tries; attempt++) {
 				await wait();
@@ -2747,7 +2782,7 @@ const STORAGE_KEYS = Object.freeze({
 					return false;
 				}
 				const item = CardMenus.findItem(action);
-				if (item) {
+				if (item && (!accept || accept(item))) {
 					item.click();
 					return true;
 				}
@@ -2756,6 +2791,26 @@ const STORAGE_KEYS = Object.freeze({
 			return false;
 		}
 	});
+	function playlistMenuItemOwnership(item, row, videoId) {
+		const host = item?.matches?.('ytd-menu-service-item-renderer') ? item : item?.closest?.('ytd-menu-service-item-renderer');
+		const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
+		if (!Array.isArray(actions)) return null;
+		const removal = actions.find((action) => String(action?.action || '').startsWith('ACTION_REMOVE'));
+		if (removal?.removedVideoId) return removal.removedVideoId === videoId;
+		const entryId = row?.data?.setVideoId;
+		return removal?.setVideoId && entryId ? removal.setVideoId === entryId : null;
+	}
+	function removePlaylistRow(row, { videoId, alive } = {}) {
+		if (!videoId) return Promise.resolve(false);
+		return CardMenus.choose(row, 'removeFromPlaylist', {
+			tries: 40,
+			stepMs: 60,
+			strict: true,
+			alive,
+			accept: (item) => readPlaylistPageRow(row).videoId === videoId
+				&& playlistMenuItemOwnership(item, row, videoId) !== false
+		});
+	}
 	function firstRenderedIn(selector) {
 		return [...document.querySelectorAll(selector)].find((el) => el.getClientRects?.().length) || null;
 	}
@@ -2769,15 +2824,13 @@ const STORAGE_KEYS = Object.freeze({
 	function readPlaylistPageRow(row) {
 		const titleLink = row.querySelector('a#video-title, a.ytLockupMetadataViewModelTitle');
 		const anyLink = titleLink || row.querySelector('a[href*="/watch"]');
-		const watched = row.querySelector('#progress, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment');
-		const watchedRaw = watched?.style?.width || watched?.getAttribute?.('aria-valuenow') || '0';
 		return {
 			videoId: getVideoId(anyLink?.href || '') || '',
 			titleLink,
 			title: titleLink?.textContent?.trim() || '',
 			channel: row.querySelector('ytd-channel-name a, ytd-channel-name #text, yt-content-metadata-view-model a[href^="/@"], yt-content-metadata-view-model a[href^="/channel/"]')?.textContent?.trim() || '',
-			durationText: row.querySelector('ytd-thumbnail-overlay-time-status-renderer, .badge-shape-wiz__text, .ytBadgeShapeText')?.textContent?.trim() || '',
-			watchedPct: Math.max(0, Math.min(100, parseFloat(watchedRaw) || 0))
+			durationText: globalThis.YTKitCore?.readDurationText?.(row) || '',
+			watchedPct: globalThis.YTKitCore?.readWatchedPercent?.(row) || 0
 		};
 	}
 	function unregisterPersistentButton(id) {
@@ -4924,45 +4977,6 @@ const STORAGE_KEYS = Object.freeze({
 		if (signal?.aborted || getVideoId() !== videoId) {
 			throw Object.assign(new Error('Operation cancelled'), { name: 'AbortError' });
 		}
-	}
-	const _selectorMissLogged = new Set();
-	const _EMPTY_NODE_LIST = Object.freeze([]);
-	function selectorChain(selectors, options = {}) {
-		const root = options.root || document;
-		const label = options.label || '';
-		const wantAll = options.all === true;
-		if (!Array.isArray(selectors) || selectors.length === 0) {
-			return wantAll ? _EMPTY_NODE_LIST : null;
-		}
-		for (let i = 0; i < selectors.length; i++) {
-			const sel = selectors[i];
-			if (typeof sel !== 'string' || !sel) continue;
-			try {
-				if (wantAll) {
-					const nodes = root.querySelectorAll(sel);
-					if (nodes && nodes.length > 0) return nodes;
-				} else {
-					const el = root.querySelector(sel);
-					if (el) return el;
-				}
-			} catch (e) {
-				continue;
-			}
-		}
-		const key = label || selectors.join('|');
-		if (!_selectorMissLogged.has(key)) {
-			_selectorMissLogged.add(key);
-			try {
-				DiagnosticLog?.record?.('selectorChain',
-					`miss: ${label || '(unlabeled)'} | tried: ${selectors.length}`);
-			} catch (e) {
-			}
-		}
-		if (typeof options.onMiss === 'function') {
-			try { options.onMiss(selectors); } catch (e) {
-			}
-		}
-		return wantAll ? _EMPTY_NODE_LIST : null;
 	}
 	function getFeatureSettingKey(feature) {
 		return feature?.settingKey || feature?.id;
@@ -7640,7 +7654,7 @@ const STORAGE_KEYS = Object.freeze({
 		cssFeature('hideMerchShelf', 'Hide Merch Shelf', 'Remove merchandise promotions below videos', 'Watch Page', 'shopping-bag',
 			'ytd-merch-shelf-renderer'),
 		cssFeature('hideAskAi', t('feature_hideAskAi_name', 'Hide Ask AI'), t('feature_hideAskAi_desc', 'Remove Ask AI buttons and conversational sections'), 'Watch Page', 'bot-off',
-			`ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model,ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai]),ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="ask"]),ytd-video-description-youchat-section-view-model,ytd-reel-shelf-renderer:has([is-ask-ai]){display:none!important}`),
+			`ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button),yt-player-quick-action-buttons > .you-chat-entrypoint-button,yt-video-description-youchat-section-view-model,ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"],ytd-popup-container ytd-menu-service-item-renderer:has(path[d^="M12 2a1 1 0 00-1 1 8 8 0 01-8 8 1 1 0 000 2 8 8 0 018 8"]),ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model,ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai]),ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="ask"]),ytd-reel-shelf-renderer:has([is-ask-ai]){display:none!important}`),
 		cssFeature('hideGeminiButtons', t('feature_hideGeminiButtons_name', 'Hide Gemini Buttons'), t('feature_hideGeminiButtons_desc', 'Remove Gemini-branded actions without hiding other AI surfaces'), 'Watch Page', 'sparkles-off',
 			`ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="gemini"]),ytd-watch-metadata #flexible-item-buttons > button-view-model:has([data-action="gemini"]),ytd-engagement-panel-section-list-renderer[target-id*="gemini" i],ytd-engagement-panel-section-list-renderer[panel-target-id*="gemini" i],[data-gemini],[data-ai-type="gemini"]{display:none!important}`),
 		cssFeature('hideAiSummary', t('feature_hideAiSummary_name', 'Hide AI Summary'), t('feature_hideAiSummary_desc', 'Remove AI-generated summary panels and the Summary row on search results'), 'Watch Page', 'bot-off',
@@ -7962,7 +7976,6 @@ const STORAGE_KEYS = Object.freeze({
 			group: 'Live Chat',
 			icon: 'message-circle-off',
 			_styleElement: null,
-			_tooltipDetailsNeedle: 'people will be able to see that you subscribe to this channel',
 			_hideNode(node) {
 				if (!(node instanceof Element) || node.dataset.ytkitLiveChatEngagementHidden === '1') return;
 				if (!node.dataset.ytkitLiveChatEngagementDisplay) node.dataset.ytkitLiveChatEngagementDisplay = node.style.display || '';
@@ -7981,28 +7994,12 @@ const STORAGE_KEYS = Object.freeze({
 					delete node.dataset.ytkitLiveChatEngagementVisibility;
 				});
 			},
-			_shouldHideSubscriberNotice(tooltip) {
-				if (!(tooltip instanceof Element)) return false;
-				const dropdown = tooltip.closest('tp-yt-iron-dropdown');
-				const isLiveChatTooltip = tooltip.classList.contains('yt-live-chat-app')
-					|| dropdown?.classList?.contains('yt-live-chat-app')
-					|| tooltip.closest('.yt-live-chat-app');
-				if (!isLiveChatTooltip) return false;
-				const detailsText = tooltip.querySelector('#details-text')?.textContent?.trim().toLowerCase() || '';
-				return detailsText.includes(this._tooltipDetailsNeedle);
-			},
 			_scan() {
 				document.querySelectorAll('yt-live-chat-viewer-engagement-message-renderer, yt-live-chat-toast-renderer')
 					.forEach((node) => this._hideNode(node));
-				document.querySelectorAll('yt-tooltip-renderer').forEach((tooltip) => {
-					if (!this._shouldHideSubscriberNotice(tooltip)) return;
-					this._hideNode(tooltip);
-					const dropdown = tooltip.closest('tp-yt-iron-dropdown');
-					if (dropdown instanceof Element) this._hideNode(dropdown);
-				});
 			},
 			init() {
-				this._styleElement = injectStyle('yt-live-chat-viewer-engagement-message-renderer,yt-live-chat-toast-renderer', this.id, false);
+				this._styleElement = injectStyle('yt-live-chat-viewer-engagement-message-renderer,yt-live-chat-toast-renderer,yt-tooltip-renderer.yt-live-chat-app', this.id, false);
 				this._scan();
 				addMutationRule(this.id, () => this._scan());
 			},
@@ -8254,14 +8251,14 @@ const STORAGE_KEYS = Object.freeze({
 				ticker: 'yt-live-chat-ticker-renderer',
 				leaderboard: 'yt-live-chat-participant-list-renderer, yt-pdg-buy-flow-renderer, yt-live-chat-header-renderer #viewer-leaderboard-entry-point',
 				modeNotices: 'yt-live-chat-mode-change-message-renderer',
-				support: 'yt-live-chat-message-buy-flow-renderer, #product-picker, .yt-live-chat-message-input-renderer[id="picker-buttons"]',
+				support: 'yt-live-chat-message-buy-flow-renderer, #product-picker, #jewels-gifts-button',
 				banner: 'yt-live-chat-banner-renderer',
-				emoji: '#emoji-picker-button, yt-live-chat-message-input-renderer #picker-buttons yt-icon-button',
+				emoji: '#emoji-picker-button, yt-live-chat-message-input-renderer yt-live-chat-icon-toggle-button-renderer#emoji',
 				topFan: 'yt-live-chat-author-badge-renderer[type="member"], yt-live-chat-author-badge-renderer[type="top-gifter"]',
 				superChats: 'yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer',
 				levelUp: 'yt-live-chat-viewer-engagement-message-renderer[engagement-type="VIEWER_ENGAGEMENT_MESSAGE_TYPE_LEVEL_UP"]'
 			},
-			_reactionSpammerControlKeys: new Set(['reactions', 'support', 'emoji']),
+			_reactionSpammerControlKeys: new Set(['reactions']),
 			init() {
 				const hidden = appState.settings.hiddenChatElements || [];
 				const keepReactionControls = appState.settings.reactionSpammer;
@@ -10766,8 +10763,8 @@ const STORAGE_KEYS = Object.freeze({
 			description: t('feature_showPlaylistDuration_desc', 'Display total playlist runtime and speed-adjusted estimate next to the playlist header'),
 			group: 'Playback',
 			icon: 'list',
-			_observer: null,
 			_calculateTimer: null,
+			_countedKey: '',
 			_scheduleCalculate(delay = 2000) {
 				if (this._calculateTimer) clearTimeout(this._calculateTimer);
 				this._calculateTimer = setTimeout(() => {
@@ -10778,34 +10775,44 @@ const STORAGE_KEYS = Object.freeze({
 			_formatDuration(secs) {
 				return formatDuration(secs, { style: 'narrow', includeSeconds: false });
 			},
+			_rows() {
+				return Array.from(document.querySelectorAll(isWatchPagePath() ? 'ytd-playlist-panel-video-renderer' : PLAYLIST_PAGE_ROW_SELECTOR))
+					.filter(row => !row.closest?.('ytd-miniplayer'));
+			},
+			_rowsKey(rows) {
+				const link = (row) => row?.querySelector('a[href*="/watch"]')?.href || '';
+				return `${rows.length} ${link(rows[0])} ${link(rows[rows.length - 1])}`;
+			},
 			_calculate() {
-				const items = document.querySelectorAll(`ytd-playlist-panel-video-renderer .ytd-thumbnail-overlay-time-status-renderer, ytd-playlist-video-renderer .ytd-thumbnail-overlay-time-status-renderer, ${PLAYLIST_PAGE} yt-lockup-view-model .ytBadgeShapeText`);
-				if (items.length === 0) return;
+				const rows = this._rows();
+				if (rows.length === 0) return;
+				this._countedKey = this._rowsKey(rows);
 				let totalSecs = 0;
-				items.forEach(el => {
-					const text = el.textContent.trim();
-					const parts = text.split(':').map(Number);
-					if (parts.length === 3) totalSecs += parts[0] * 3600 + parts[1] * 60 + parts[2];
-					else if (parts.length === 2) totalSecs += parts[0] * 60 + parts[1];
-				});
+				rows.forEach(row => { totalSecs += globalThis.YTKitCore?.readDurationSeconds?.(row) || 0; });
 				if (totalSecs === 0) return;
 				const target = firstRenderedIn(`#header-description ytd-playlist-panel-renderer, .metadata-stats, ytd-playlist-header-renderer .metadata-action-bar, ytd-playlist-sidebar-primary-info-renderer .stats, #stats.ytd-playlist-sidebar-primary-info-renderer, ${PLAYLIST_PAGE} yt-page-header-renderer yt-content-metadata-view-model`)
 					|| firstRenderedIn('ytd-playlist-panel-renderer #publisher-container, ytd-playlist-panel-renderer #playlist-action-menu');
-				if (!target || target.querySelector('.ytkit-playlist-duration')) return;
-				const badge = document.createElement('span');
-				badge.className = 'ytkit-playlist-duration';
+				if (!target) return;
+				let badge = target.querySelector('.ytkit-playlist-duration');
+				if (!badge) {
+					badge = document.createElement('span');
+					badge.className = 'ytkit-playlist-duration';
+					target.appendChild(badge);
+				}
 				const video = getMainVideoElement();
 				const speed = video?.playbackRate || 1;
 				let text = this._formatDuration(totalSecs);
 				if (speed !== 1) text += ` (${this._formatDuration(Math.round(totalSecs / speed))} at ${speed}x)`;
 				badge.textContent = text;
-				target.appendChild(badge);
 			},
 			init() {
 				this._scheduleCalculate(2000);
 				addNavigateRule('playlistDur', () => this._scheduleCalculate(2000));
 				addMutationRule(this.id, () => {
-					if (!document.querySelector('.ytkit-playlist-duration')) this._calculate();
+					if (this._calculateTimer) return;
+					const rows = this._rows();
+					if (rows.length === 0) return;
+					if (!document.querySelector('.ytkit-playlist-duration') || this._rowsKey(rows) !== this._countedKey) this._scheduleCalculate(800);
 				});
 			},
 			destroy() {
@@ -13406,31 +13413,7 @@ const STORAGE_KEYS = Object.freeze({
 			settingKey: 'autoSkipChapterPatterns',
 			_interval: null,
 			_skippedAt: null,
-			_cachedChapters: null,
-			_cachedVideoId: null,
 			_lastCheckTime: 0,
-			_getChapters() {
-				const vid = getVideoId();
-				if (vid && vid === this._cachedVideoId && this._cachedChapters) return this._cachedChapters;
-				this._cachedVideoId = vid;
-				const byTime = new Map();
-				document.querySelectorAll('ytd-macro-markers-list-item-renderer, .ytp-chapter-hover-container').forEach(el => {
-					const title = el.querySelector('.macro-markers-list-item-text, .ytp-chapter-title-content')?.textContent?.trim();
-					const time = el.querySelector('.macro-markers-list-item-time, .ytp-chapter-timestamp-content')?.textContent?.trim();
-					if (title && time) {
-						const parts = time.split(':').map(Number);
-						let secs = 0;
-						if (parts.length === 3) secs = parts[0] * 3600 + parts[1] * 60 + parts[2];
-						else if (parts.length === 2) secs = parts[0] * 60 + parts[1];
-						if (Number.isFinite(secs) && !byTime.has(secs)) {
-							byTime.set(secs, { title: title.toLowerCase(), time: secs });
-						}
-					}
-				});
-				const sorted = Array.from(byTime.values()).sort((a, b) => a.time - b.time);
-				if (sorted.length > 0) this._cachedChapters = sorted;
-				return sorted;
-			},
 			_check() {
 				const now = performance.now();
 				if (now - this._lastCheckTime < 500) return;
@@ -13440,21 +13423,23 @@ const STORAGE_KEYS = Object.freeze({
 				const patterns = (appState.settings.autoSkipChapterPatterns || 'intro,outro,recap,sponsor')
 					.split(',').map(p => p.trim().toLowerCase()).filter(Boolean);
 				if (patterns.length === 0) return;
-				const chapters = this._getChapters();
-				if (chapters.length === 0) return;
+				if (isAdShowingIn(video)) return;
+				const chapters = readChapters();
+				if (chapters.length === 0 || chapters.length < document.querySelectorAll('#movie_player .ytp-chapter-hover-container').length) return;
 				const currentTime = video.currentTime;
 				for (let i = 0; i < chapters.length; i++) {
 					const ch = chapters[i];
-					const nextTime = chapters[i + 1]?.time ?? video.duration;
-					if (currentTime >= ch.time && currentTime < nextTime - 1) {
-						const shouldSkip = patterns.some(p => ch.title.includes(p));
-						if (shouldSkip && this._skippedAt !== ch.time) {
-							this._skippedAt = ch.time;
+					const nextTime = chapters[i + 1]?.startSeconds ?? video.duration;
+					if (currentTime >= ch.startSeconds && currentTime < nextTime - 1) {
+						const title = ch.title.toLowerCase();
+						const shouldSkip = patterns.some(p => title.includes(p));
+						if (shouldSkip && this._skippedAt !== ch.startSeconds) {
+							this._skippedAt = ch.startSeconds;
 							video.currentTime = nextTime;
-							if (!ch.title.includes('sponsor')) {
+							if (!title.includes('sponsor')) {
 								showToast(t('chapterSkippedToastTpl', 'Skipped: "{title}"').replace('{title}', () => ch.title), '#6b7280', { duration: 3 });
 							}
-							DebugManager.log('AutoSkipChapter', `Skipped "${ch.title}" at ${ch.time}s`);
+							DebugManager.log('AutoSkipChapter', `Skipped "${ch.title}" at ${ch.startSeconds}s`);
 						}
 						break;
 					}
@@ -13463,7 +13448,7 @@ const STORAGE_KEYS = Object.freeze({
 			init() {
 				this._timeupdateHandler = () => this._check();
 				document.addEventListener('timeupdate', this._timeupdateHandler, true);
-				addNavigateRule('autoSkipCh', () => { this._skippedAt = null; this._cachedChapters = null; this._cachedVideoId = null; });
+				addNavigateRule('autoSkipCh', () => { this._skippedAt = null; });
 			},
 			destroy() {
 				if (this._timeupdateHandler) {
@@ -13490,29 +13475,10 @@ const STORAGE_KEYS = Object.freeze({
 					this._inject();
 				}, delay);
 			},
-			_getChapterTimes() {
-				const times = [];
-				document.querySelectorAll('.ytp-chapter-hover-container, ytd-macro-markers-list-item-renderer').forEach(el => {
-					const timeEl = el.querySelector('.ytp-chapter-timestamp-content, .macro-markers-list-item-time');
-					if (timeEl) {
-						const parts = timeEl.textContent.trim().split(':').map(Number);
-						let secs = 0;
-						if (parts.length === 3) secs = parts[0] * 3600 + parts[1] * 60 + parts[2];
-						else if (parts.length === 2) secs = parts[0] * 60 + parts[1];
-						times.push(secs);
-					}
-				});
-				if (times.length === 0) {
-					document.querySelectorAll('.ytp-progress-bar .ytp-chapter-hover-container').forEach(el => {
-						const style = el.style.left;
-					});
-				}
-				return [...new Set(times)].sort((a, b) => a - b);
-			},
 			_navigate(direction) {
 				const video = document.querySelector('video.html5-main-video');
 				if (!video) return;
-				const chapters = this._getChapterTimes();
+				const chapters = readChapters().map(chapter => chapter.startSeconds);
 				if (chapters.length === 0) { showToast(t('chaptersNoneFound', 'No chapters found'), '#f97316'); return; }
 				const current = video.currentTime;
 				if (direction === 'next') {
@@ -17625,7 +17591,7 @@ const STORAGE_KEYS = Object.freeze({
 			_isCollectionCard(card, href) {
 				if (card?.matches?.('ytd-playlist-video-renderer, ytd-playlist-panel-video-renderer')) return false;
 				const badges = card?.querySelectorAll?.('ytd-thumbnail-overlay-time-status-renderer, yt-thumbnail-badge-view-model') || [];
-				if (Array.from(badges).some((badge) => /\d+:\d{2}/.test(badge.textContent || ''))) return false;
+				if (Array.from(badges).some((badge) => globalThis.YTKitCore?.readClockText?.(badge.textContent))) return false;
 				if (card?.querySelector?.('.ytBadgeShapeThumbnailLive, .ytBadgeShapeLive, ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"], ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"]')) return false;
 				const rows = card?.querySelectorAll?.('yt-thumbnail-badge-view-model, yt-content-metadata-view-model, #metadata-line') || [];
 				const rowsText = Array.from(rows, (row) => globalThis.YTKitCore?.cardTextWithoutByline?.(row) ?? (row.textContent || '')).join(' ');
@@ -17891,15 +17857,6 @@ const STORAGE_KEYS = Object.freeze({
 					return copied;
 				})();
 			},
-			_parseDuration(text) {
-				const value = String(text || '').trim().replace(/\s+/g, '');
-				if (!/^\d{1,3}(?::\d{2}){1,2}$/.test(value)) return null;
-				const parts = value.split(':').map((part) => Number(part));
-				if (parts.some((part) => !Number.isFinite(part))) return null;
-				return parts.length === 2
-					? parts[0] * 60 + parts[1]
-					: parts[0] * 3600 + parts[1] * 60 + parts[2];
-			},
 			_getWatchedPercent(item) {
 				const barPercent = globalThis.YTKitCore?.readWatchedPercent?.(item);
 				if (barPercent) return barPercent;
@@ -17929,15 +17886,12 @@ const STORAGE_KEYS = Object.freeze({
 					const link = item.querySelector('a#wc-endpoint, a[href*="/watch"], a[href*="/shorts/"], a[href*="/live/"]');
 					const href = link?.href || '';
 					const videoId = getVideoId(href);
-					const durationText = item.querySelector(
-						'#length, ytd-thumbnail-overlay-time-status-renderer, .badge-shape-wiz__text'
-					)?.textContent || '';
 					return {
 						item,
 						link,
 						href,
 						videoId,
-						durationSec: this._parseDuration(durationText),
+						durationSec: globalThis.YTKitCore?.readDurationSeconds?.(item) ?? null,
 						watchedPct: this._getWatchedPercent(item)
 					};
 				}).filter((entry) => entry.link && entry.href);
@@ -24615,18 +24569,7 @@ const STORAGE_KEYS = Object.freeze({
 				}, delay);
 			},
 			_extract() {
-				const chapters = [];
-				const nodes = selectorChain([
-					'ytd-macro-markers-list-item-renderer',
-					'ytd-macro-markers-list-renderer ytd-macro-markers-list-item-renderer',
-					'[data-testid="chapter-item"]'
-				],
-					{ all: true, label: 'chapters.macroMarkers' });
-				for (const n of nodes) {
-					const time = n.querySelector('#time')?.textContent?.trim();
-					const title = n.querySelector('h4, #details')?.textContent?.trim();
-					if (time && title) chapters.push({ time, title });
-				}
+				const chapters = readChapters();
 				if (chapters.length === 0) {
 					const desc = document.querySelector('ytd-text-inline-expander, #description-inline-expander')?.textContent || '';
 					const re = /(\d{1,2}:\d{2}(?::\d{2})?)\s+[-–—:]*\s*([^\n]+)/g;
@@ -24700,26 +24643,10 @@ const STORAGE_KEYS = Object.freeze({
 					this._inject();
 				}, delay);
 			},
-			_getChapterTimes() {
-				const times = [];
-				const nodes = selectorChain([
-					'ytd-macro-markers-list-item-renderer',
-					'ytd-macro-markers-list-renderer ytd-macro-markers-list-item-renderer',
-					'[data-testid="chapter-item"]'
-				],
-					{ all: true, label: 'chapters.macroMarkers' });
-				for (const n of nodes) {
-					const t = n.querySelector('#time')?.textContent?.trim();
-					if (!t) continue;
-					const secs = t.split(':').reverse().reduce((acc, v, i) => acc + parseInt(v) * [1, 60, 3600][i], 0);
-					if (!isNaN(secs)) times.push(secs);
-				}
-				return times.sort((a, b) => a - b);
-			},
 			_jump(dir) {
 				const v = document.querySelector('video.html5-main-video');
 				if (!v) return;
-				const times = this._getChapterTimes();
+				const times = readChapters().map(chapter => chapter.startSeconds);
 				if (!times.length) { showToast(t('chaptersNoneFound', 'No chapters found'), '#ef4444'); return; }
 				const cur = v.currentTime;
 				if (dir > 0) {
@@ -24965,7 +24892,7 @@ const STORAGE_KEYS = Object.freeze({
 			_styleEl: null,
 			_isOwnedPlaylist() {
 				const activePage = `${PLAYLIST_PAGE}:not([hidden])`;
-				const marker = document.querySelector(
+				return !!firstRenderedIn(
 					`${activePage} ytd-playlist-header-renderer[is-editable]:not([hidden]), ` +
 					`${activePage} ytd-playlist-video-list-renderer[is-editable]:not([hidden]), ` +
 					`${activePage} ytd-playlist-video-list-renderer[can-reorder]:not([hidden]), ` +
@@ -24976,13 +24903,11 @@ const STORAGE_KEYS = Object.freeze({
 					`${activePage} yt-page-header-renderer [is-editable]:not([hidden]), ` +
 					`${activePage} yt-page-header-renderer yt-editable-text-view-model:not([hidden]), ` +
 					`${activePage} yt-page-header-renderer #edit-button:not([hidden]), ` +
+					`${activePage} yt-page-header-renderer button:has(path[d^="M15.293 3.293 4.96 13.626"]), ` +
 					'ytd-playlist-header-renderer[is-editable]:not([hidden]), ' +
 					'ytd-playlist-video-list-renderer[is-editable]:not([hidden]), ' +
 					'ytd-playlist-video-list-renderer[can-reorder]:not([hidden])'
 				);
-				if (!marker) return false;
-				if (marker.hidden === true || marker.hasAttribute?.('hidden')) return false;
-				return true;
 			},
 			_attachOverlays() {
 				if (!this._isOwnedPlaylist()) return;
@@ -24998,18 +24923,10 @@ const STORAGE_KEYS = Object.freeze({
 					btn.addEventListener('click', (e) => {
 						e.preventDefault();
 						e.stopPropagation();
-						const menuBtn = item.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
-						menuBtn?.click();
-						setTimeout(() => {
-							const items = [...document.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)];
-							const removeItem = items.find(n => {
-								const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
-								const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-								return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
-							}) || items.find(n => /remove from/i.test(n.textContent || ''));
-							if (removeItem) removeItem.click();
-							else document.body.click();
-						}, 60);
+						removePlaylistRow(item, {
+							videoId: readPlaylistPageRow(item).videoId,
+							alive: () => btn.isConnected !== false
+						});
 					});
 					item.style.position = 'relative';
 					item.appendChild(btn);
@@ -25069,8 +24986,7 @@ const STORAGE_KEYS = Object.freeze({
 		createLazyFeatureEntry(['features/watch-later/index.js'], () => globalThis.YTKitFeatures?.watchLater?.createWatchLaterCleanupFeature?.({
 			PageTypes,
 			PLAYLIST_PAGE_ROW_SELECTOR,
-			PLAYLIST_ROW_MENU_BUTTON_SELECTOR,
-			PLAYLIST_MENU_ITEM_SELECTOR,
+			removePlaylistRow,
 			readPlaylistPageRow,
 			findPlaylistPageActionsHost,
 			injectStyle,
@@ -25090,8 +25006,7 @@ const STORAGE_KEYS = Object.freeze({
 		createLazyFeatureEntry(['features/watch-later/index.js'], () => globalThis.YTKitFeatures?.watchLater?.createWatchLaterWorkbenchFeature?.({
 			PageTypes,
 			PLAYLIST_PAGE_ROW_SELECTOR,
-			PLAYLIST_ROW_MENU_BUTTON_SELECTOR,
-			PLAYLIST_MENU_ITEM_SELECTOR,
+			removePlaylistRow,
 			readPlaylistPageRow,
 			findPlaylistPageActionsHost,
 			injectStyle,
@@ -27283,6 +27198,7 @@ const STORAGE_KEYS = Object.freeze({
 			_navRule: null,
 			_chapters: null,
 			_chapterVideoId: null,
+			_restored: new Map(),
 			_readOriginalChapters() {
 				const videoId = getVideoId();
 				if (videoId && videoId === this._chapterVideoId && this._chapters) return this._chapters;
@@ -27298,40 +27214,35 @@ const STORAGE_KEYS = Object.freeze({
 				this._chapterVideoId = videoId || null;
 				return this._chapters;
 			},
-			_collectRows() {
-				const rows = [];
-				document.querySelectorAll('ytd-macro-markers-list-item-renderer').forEach(el => {
-					const titleEl = el.querySelector('.macro-markers-list-item-text, #details h4');
-					const timeEl = el.querySelector('.macro-markers-list-item-time, #time');
-					const title = titleEl?.textContent?.trim();
-					const timestampText = timeEl?.textContent?.trim();
-					if (title && timestampText) rows.push({ title, timestampText, titleEl });
-				});
-				return rows;
-			},
 			_process() {
 				const chapters = this._readOriginalChapters();
 				if (!chapters) return;
 				if (typeof planChapterRestore !== 'function') return;
-				const rows = this._collectRows().filter(row => !row.titleEl.hasAttribute('ytkit-antitranslate-chapter'));
-				if (!rows.length) return;
-				const plan = planChapterRestore(rows, chapters);
-				for (const entry of plan) {
-					entry.row.titleEl.textContent = entry.to;
-					entry.row.titleEl.setAttribute('ytkit-antitranslate-chapter', '1');
+				const rows = readChapterRows().filter(row => !row.titleEl.hasAttribute('ytkit-antitranslate-chapter'));
+				for (const entry of planChapterRestore(rows, chapters)) {
+					this._setTitle(entry.row.titleEl, entry.to);
+					this._restored.set(entry.from, entry.to);
 				}
 				for (const row of rows) {
-					if (!row.titleEl.hasAttribute('ytkit-antitranslate-chapter')) {
-						const original = findChapterTitle(chapters, parseChapterTimestamp(row.timestampText));
-						if (original) row.titleEl.setAttribute('ytkit-antitranslate-chapter', '1');
-					}
+					if (findChapterTitle(chapters, row.startSeconds)) row.titleEl.setAttribute('ytkit-antitranslate-chapter', '1');
 				}
+				document.querySelectorAll('#movie_player .ytp-chapter-title-content').forEach(label => {
+					const original = this._restored.get(label.textContent?.trim());
+					if (original) label.textContent = original;
+				});
+			},
+			_setTitle(titleEl, title) {
+				const node = Array.from(titleEl.childNodes || []).find(child => child.nodeType === 3 && child.data.trim());
+				if (node) node.data = title;
+				else titleEl.textContent = title;
+				if (titleEl.hasAttribute('title')) titleEl.setAttribute('title', title);
 			},
 			init() {
 				this._destroyed = false;
 				this._navRule = () => {
 					this._chapters = null;
 					this._chapterVideoId = null;
+					this._restored.clear();
 					document.querySelectorAll('[ytkit-antitranslate-chapter]').forEach(el => el.removeAttribute('ytkit-antitranslate-chapter'));
 					if (this._navTimer) clearTimeout(this._navTimer);
 					this._navTimer = setTimeout(() => {

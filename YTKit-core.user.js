@@ -3140,7 +3140,6 @@ __astraDeckRegistry["core/selector-packs/subscriptions.js"] = function (globalTh
 		surface: 'subscriptions',
 		stable: Object.freeze([
 			'ytd-browse ytd-rich-grid-renderer',
-			'ytd-rich-grid-renderer ytd-rich-item-renderer[lockup]',
 			'ytd-rich-item-renderer yt-lockup-view-model'
 		]),
 		fallback: Object.freeze([
@@ -3148,7 +3147,7 @@ __astraDeckRegistry["core/selector-packs/subscriptions.js"] = function (globalTh
 			'ytd-section-list-renderer ytd-video-renderer'
 		]),
 		captureEvidence: Object.freeze(['Subscriptions - YouTube.mhtml']),
-		lastVerified: '2026-07-14',
+		lastVerified: '2026-12-22',
 		highChurn: true,
 		needsFreshCapture: false,
 		canary: Object.freeze({
@@ -3263,7 +3262,7 @@ __astraDeckRegistry["core/selector-packs/feedExperimentChips.js"] = function (gl
 			'mhtml/YouTube.mhtml',
 			'mhtml/SearchResults.mhtml'
 		]),
-		lastVerified: '2026-06-29',
+		lastVerified: '2026-12-22',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Category chips and prompt-generated feed pivots recycle cards without route events.'
@@ -3302,16 +3301,22 @@ __astraDeckRegistry["core/selector-packs/feedPrompt.js"] = function (globalThis,
 	if (registry.has('feedPrompt')) return;
 	registry.set('feedPrompt', Object.freeze({
 		surface: 'feedPrompt',
-		stable: Object.freeze(['ytd-feedback-survey-renderer', 'ytd-feedback-question-renderer', 'ytd-identity-prompt-footer-renderer']),
-		fallback: Object.freeze(['ytd-feedback-elicitation-single-question-renderer', 'ytd-feedback-option-renderer', 'ytd-feed-nudge-renderer']),
+		stable: Object.freeze([
+			'ytd-identity-prompt-footer-renderer',
+			'ytd-feedback-elicitation-single-question-renderer',
+			'ytd-feed-nudge-renderer',
+			'ytd-inline-survey-renderer',
+			'ytd-single-option-survey-renderer'
+		]),
+		fallback: Object.freeze(['ytd-feedback-survey-renderer', 'ytd-feedback-question-renderer', 'ytd-feedback-option-renderer']),
 		captureEvidence: Object.freeze([
 			'mhtml/YouTube.mhtml',
 			'mhtml/SearchResults.mhtml'
 		]),
-		lastVerified: '2026-06-29',
+		lastVerified: '2026-12-22',
 		highChurn: true,
 		needsFreshCapture: false,
-		notes: 'Prompt, survey, and identity-nudge feed inserts are tracked as their own high-churn surface.'
+		notes: 'Prompt, survey, and identity-nudge feed inserts are tracked as their own high-churn surface. Checked against the elements the signed-in page registers; YouTube served no prompt that day.'
 	}));
 })();
 };
@@ -3466,6 +3471,7 @@ __astraDeckRegistry["core/selector-packs/watch.js"] = function (globalThis, self
 		}),
 		'action.ask': Object.freeze({
 			stable: Object.freeze([
+				'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button)',
 				'ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model',
 				'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai])',
 				'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="ask"])'
@@ -3524,6 +3530,7 @@ __astraDeckRegistry["core/selector-packs/watch.js"] = function (globalThis, self
 		}),
 		'element.askButton': Object.freeze({
 			stable: Object.freeze([
+				'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model .you-chat-entrypoint-button button',
 				'ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model button',
 				'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai]) button'
 			]),
@@ -3534,12 +3541,13 @@ __astraDeckRegistry["core/selector-packs/watch.js"] = function (globalThis, self
 		}),
 		'element.askAiSurface': Object.freeze({
 			stable: Object.freeze([
+				'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button)',
+				'yt-video-description-youchat-section-view-model',
 				'ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model',
 				'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai])',
 				'ytd-reel-shelf-renderer:has([is-ask-ai])'
 			]),
 			fallback: Object.freeze([
-				'ytd-video-description-youchat-section-view-model',
 				'[data-ai-surface="ask"]'
 			])
 		}),
@@ -3886,7 +3894,7 @@ __astraDeckRegistry["core/selector-packs/commentComposer.js"] = function (global
 			'mhtml/WatchPage.mhtml',
 			'Worldwide Societal Collapse... - YouTube.mhtml'
 		]),
-		lastVerified: '2026-05-19',
+		lastVerified: '2026-12-22',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Prefer structural lookup below ytd-comments.'
@@ -4090,7 +4098,7 @@ __astraDeckRegistry["core/selector-packs/notifications.js"] = function (globalTh
 			'mhtml/WatchPage.mhtml',
 			'mhtml/YouTube.mhtml'
 		]),
-		lastVerified: '2026-05-19',
+		lastVerified: '2026-12-22',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Wait for popup menu root before sorting or transforming notifications.'
@@ -7293,14 +7301,7 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 					const row = segment.closest?.('ytd-transcript-segment-renderer, transcript-segment-view-model');
 					const stamp = row?.querySelector?.('.segment-timestamp, .ytd-transcript-segment-renderer[class*="timestamp"], transcript-segment-view-model > [aria-hidden="true"]')
 						?.textContent?.trim() || '';
-					const normalizeDigits = globalThis.YTKitCore?.normalizeDigits;
-					const stampDigits = typeof normalizeDigits === 'function' ? normalizeDigits(stamp) : stamp;
-					const parts = stampDigits.split(':').map((part) => Number(part.trim()));
-					let startSeconds = 0;
-					if (parts.every(Number.isFinite)) {
-						if (parts.length === 2) startSeconds = parts[0] * 60 + parts[1];
-						else if (parts.length === 3) startSeconds = parts[0] * 3600 + parts[1] * 60 + parts[2];
-					}
+					const startSeconds = globalThis.YTKitCore?.readClockSeconds?.(stamp) || 0;
 					cues.push({ startMs: startSeconds * 1000, endMs: startSeconds * 1000, text });
 				}
 				return cues.length ? cues : null;
@@ -12079,7 +12080,7 @@ __astraDeckRegistry["core/text-metrics.js"] = function (globalThis, self, window
 (() => {
 	'use strict';
 	const core = globalThis.YTKitCore || (globalThis.YTKitCore = {});
-	if (core.parseCompactCount && core.escapeRegExp && core.isUpcomingCardText && core.cardTextWithoutByline && core.isWatchedCard && core.readWatchedPercent) return;
+	if (core.parseCompactCount && core.escapeRegExp && core.isUpcomingCardText && core.cardTextWithoutByline && core.isWatchedCard && core.readWatchedPercent && core.readClockText && core.readDurationText) return;
 	function hex(value, width = 2) {
 		return value.toString(16).padStart(width, '0');
 	}
@@ -12309,7 +12310,50 @@ __astraDeckRegistry["core/text-metrics.js"] = function (globalThis, self, window
 		const percent = /(\d+(?:\.\d+)?)\s*%/.exec(String(width));
 		return percent ? Math.min(100, Number(percent[1])) : 0;
 	}
-	Object.assign(core, { escapeRegExp, parseCompactCount, normalizeDigits, isUpcomingCardText, cardTextWithoutByline, isWatchedCard, readWatchedPercent });
+	const BIDI_MARKS = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+	const CLOCK_TEXT = /^\d{1,3}(?:[:.]\d{2}){1,2}$/;
+	function readClockText(value) {
+		const parts = new Set(normalizeDigits(value ?? '').replace(BIDI_MARKS, '').split(/\s+/).filter(Boolean));
+		if (parts.size !== 1) return '';
+		let [text] = parts;
+		const half = text.slice(0, text.length / 2);
+		if (text === half + half) text = half;
+		return CLOCK_TEXT.test(text) ? text.replaceAll('.', ':') : '';
+	}
+	function readClockSeconds(value) {
+		const text = readClockText(value);
+		return text ? text.split(':').reduce((total, part) => total * 60 + Number(part), 0) : null;
+	}
+	const DURATION_SELECTORS = Object.freeze([
+		'.ytBadgeShapeText',
+		'.badge-shape-wiz__text',
+		'.badge-shape__text',
+		'.yt-badge-shape__text',
+		'#length',
+		'ytd-thumbnail-overlay-time-status-renderer #text',
+		'ytd-thumbnail-overlay-time-status-renderer',
+		'.ytd-thumbnail-overlay-time-status-renderer',
+		'yt-thumbnail-badge-view-model',
+		'yt-thumbnail-badge-view-model badge-shape',
+		'yt-thumbnail-overlay-badge-view-model badge-shape',
+		'.ytBadgeShapeThumbnailOverlay',
+		'ytd-thumbnail [aria-label]',
+		'yt-thumbnail-view-model [aria-label]',
+		'badge-shape[aria-label]'
+	]);
+	function readDurationText(card) {
+		for (const selector of DURATION_SELECTORS) {
+			for (const node of card?.querySelectorAll?.(selector) || []) {
+				const text = readClockText(node.textContent) || readClockText(node.getAttribute?.('aria-label'));
+				if (text) return text;
+			}
+		}
+		return '';
+	}
+	function readDurationSeconds(card) {
+		return readClockSeconds(readDurationText(card));
+	}
+	Object.assign(core, { escapeRegExp, parseCompactCount, normalizeDigits, isUpcomingCardText, cardTextWithoutByline, isWatchedCard, readWatchedPercent, readClockText, readClockSeconds, readDurationText, readDurationSeconds });
 })();
 };
 __astraDeckRegistry["core/date-time.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
@@ -21953,15 +21997,15 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		polls: 'yt-live-chat-poll-renderer, yt-live-chat-banner-manager, yt-live-chat-action-panel-renderer:has(yt-live-chat-poll-renderer)',
 		ticker: 'yt-live-chat-ticker-renderer',
 		leaderboard: 'yt-live-chat-participant-list-renderer, yt-pdg-buy-flow-renderer, yt-live-chat-header-renderer #viewer-leaderboard-entry-point',
-		support: 'yt-live-chat-message-buy-flow-renderer, #product-picker, .yt-live-chat-message-input-renderer[id="picker-buttons"]',
+		support: 'yt-live-chat-message-buy-flow-renderer, #product-picker, #jewels-gifts-button',
 		banner: 'yt-live-chat-banner-renderer',
-		emoji: '#emoji-picker-button, yt-live-chat-message-input-renderer #picker-buttons yt-icon-button',
+		emoji: '#emoji-picker-button, yt-live-chat-message-input-renderer yt-live-chat-icon-toggle-button-renderer#emoji',
 		topFan: 'yt-live-chat-author-badge-renderer[type="member"], yt-live-chat-author-badge-renderer[type="top-gifter"]',
 		superChats: 'yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer',
 		levelUp: 'yt-live-chat-viewer-engagement-message-renderer[engagement-type="VIEWER_ENGAGEMENT_MESSAGE_TYPE_LEVEL_UP"]',
 		modeNotices: 'yt-live-chat-mode-change-message-renderer'
 	});
-	const REACTION_DEPENDENT_CONTROLS = new Set(['reactions', 'support', 'emoji']);
+	const REACTION_DEPENDENT_CONTROLS = new Set(['reactions']);
 	const FALLBACK_DEFAULTS = Object.freeze({
 		hideLiveChatEngagement: true,
 		premiumLiveChat: true,
@@ -22049,18 +22093,6 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			if (!settings.hideLiveChatEngagement) return;
 			doc.querySelectorAll('yt-live-chat-viewer-engagement-message-renderer, yt-live-chat-toast-renderer')
 				.forEach(hideEngagementNode);
-			doc.querySelectorAll('yt-tooltip-renderer').forEach((tooltip) => {
-				const details = tooltip.querySelector?.('#details-text')?.textContent?.trim().toLowerCase() || '';
-				const inChat = tooltip.classList?.contains('yt-live-chat-app')
-					|| tooltip.closest?.('.yt-live-chat-app, tp-yt-iron-dropdown.yt-live-chat-app');
-				if (!inChat) return;
-				const engagementAnchored = !!tooltip.closest?.('yt-live-chat-viewer-engagement-message-renderer')
-					|| !!tooltip.parentElement?.querySelector?.('yt-live-chat-viewer-engagement-message-renderer');
-				if (!engagementAnchored
-					&& !details.includes('people will be able to see that you subscribe to this channel')) return;
-				hideEngagementNode(tooltip);
-				hideEngagementNode(tooltip.closest?.('tp-yt-iron-dropdown'));
-			});
 		}
 		function restorePremiumMessages() {
 			doc.querySelectorAll('[data-ytkit-livechat-enhanced]').forEach((message) => {
@@ -22364,7 +22396,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		function applyStyles() {
 			setStyle(
 				'hideLiveChatEngagement',
-				'yt-live-chat-viewer-engagement-message-renderer, yt-live-chat-toast-renderer',
+				'yt-live-chat-viewer-engagement-message-renderer, yt-live-chat-toast-renderer, yt-tooltip-renderer.yt-live-chat-app',
 				settings.hideLiveChatEngagement,
 				false
 			);

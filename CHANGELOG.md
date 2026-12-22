@@ -16,6 +16,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Video lengths are read correctly again. Search results draw the time twice ("7:037:03"), and Danish, Finnish and Indonesian pages write it with dots ("1.04.42"), so the length filter in Video Hider skipped those videos and shortest-first sorting put them last. This also fixes Show Playlist Duration, Playlist Enhancer sorting, DeArrow's cover fallback and the times in the transcript viewer.
 - Show Playlist Duration no longer adds up a playlist left over from the page before, and the total grows as more videos load.
 - Playlist Quick-Remove, Remove Watched and Watch Later Workbench check that the open menu belongs to the video you picked before they remove anything. YouTube reuses rows after a removal, so a slow menu could belong to the next video. Quick-Remove also stopped showing its button on playlists that aren't yours.
+- Auto-Skip Chapters, Chapter Navigation and Anti-Translate Chapters work again. YouTube changed how it draws its chapter list and all three had stopped doing anything. Auto-Skip also waits for ads to finish now, and never acts on the last video's chapters.
+- Chapter Jump Buttons and Copy Chapters as Markdown list each chapter once, with the right start time in every language.
+- Anti-Translate Chapters also restores the chapter name shown in the player.
 - Local Summary only read the first few minutes of a long video, because the text it gave Chrome's model was cut at 4,000 characters. It now sends the strongest passages from the whole video.
 - Local Summary no longer hands off to an AI provider that has no key saved, or one your privacy profile blocks.
 - The Study / Work Export buttons keep their pill style when Local Summary is turned off.

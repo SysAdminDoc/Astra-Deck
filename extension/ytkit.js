@@ -36,7 +36,6 @@
         planScheduleTransitions,
         csvCell,
         findChapterTitle,
-        parseChapterTimestamp,
         parseDescriptionChapters,
         planChapterRestore,
         findComplianceDialog,
@@ -4042,6 +4041,43 @@ const STORAGE_KEYS = Object.freeze({
         );
     }
 
+    // The chapters YouTube lists for the video being watched. Each one is drawn
+    // up to three times (the description's strip, which stops at eight, the
+    // chapters panel and the description panel), and the last video's can still
+    // be there after moving on. A row's link names its video and its start
+    // second, so neither the language nor a leftover row matters.
+    function readChapterRows() {
+        const videoId = getVideoId();
+        const rows = [];
+        for (const el of document.querySelectorAll('ytd-macro-markers-list-item-renderer')) {
+            const titleEl = el.querySelector('h3.macro-markers:not([hidden]), #details h4');
+            const title = titleEl?.textContent?.trim();
+            const href = el.querySelector('a[href*="/watch"]')?.href || '';
+            if (!title || (href && getVideoId(href) !== videoId)) continue;
+            const time = globalThis.YTKitCore?.readClockText?.(el.querySelector('#time')?.textContent) || '';
+            const linked = /[?&]t=(\d+)s?(?:&|$)/.exec(href);
+            const startSeconds = linked ? Number(linked[1]) : globalThis.YTKitCore?.readClockSeconds?.(time) ?? null;
+            if (time && startSeconds !== null) rows.push({ title, titleEl, time, startSeconds });
+        }
+        return rows;
+    }
+
+    let chapterMissLogged = false;
+    function readChapters() {
+        const byStart = new Map();
+        for (const row of readChapterRows()) {
+            if (!byStart.has(row.startSeconds)) byStart.set(row.startSeconds, row);
+        }
+        // The player bar knows the chapters too, so an empty list there means
+        // YouTube changed how it draws them.
+        if (!byStart.size && !chapterMissLogged
+            && document.querySelectorAll('#movie_player .ytp-chapter-hover-container').length > 1) {
+            chapterMissLogged = true;
+            DiagnosticLog?.record?.('chapters', 'The player shows chapters, but none could be read from the page');
+        }
+        return [...byStart.values()].sort((a, b) => a.startSeconds - b.startSeconds);
+    }
+
     // YouTube's playlist page can render its rows as lockups and its header as
     // a page-header view model (signed out on 2026-10-31, with no
     // ytd-playlist-video-renderer anywhere on the page). Every playlist-page
@@ -6793,63 +6829,6 @@ const STORAGE_KEYS = Object.freeze({
             // i18n-static: standard AbortError identifier, not user-facing copy
             throw Object.assign(new Error('Operation cancelled'), { name: 'AbortError' });
         }
-    }
-
-    // v3.14.0: Selector chain with first-miss diagnostics. Used at the
-    // highest-churn YouTube DOM regions so platform drift surfaces in
-    // diagnosticLog instead of silent feature no-ops.
-    //
-    // Usage:
-    // i18n-static: doc example diagnostic labels
-    //   selectorChain(['primary', 'fallback1'], { label: 'chipCloud' })
-    //     → first match (single element) or null
-    // i18n-static: doc example diagnostic labels
-    //   selectorChain(['primary', 'fallback1'], { label: 'chapters', all: true })
-    //     → NodeList from the first selector that matches at least one node,
-    //       or an empty NodeList-like array if all miss
-    const _selectorMissLogged = new Set();
-    const _EMPTY_NODE_LIST = Object.freeze([]);
-    function selectorChain(selectors, options = {}) {
-        const root = options.root || document;
-        const label = options.label || '';
-        const wantAll = options.all === true;
-        if (!Array.isArray(selectors) || selectors.length === 0) {
-            return wantAll ? _EMPTY_NODE_LIST : null;
-        }
-        for (let i = 0; i < selectors.length; i++) {
-            const sel = selectors[i];
-            if (typeof sel !== 'string' || !sel) continue;
-            try {
-                if (wantAll) {
-                    const nodes = root.querySelectorAll(sel);
-                    if (nodes && nodes.length > 0) return nodes;
-                } else {
-                    const el = root.querySelector(sel);
-                    if (el) return el;
-                }
-            } catch (e) {
-                // reason: invalid selector string, keep trying fallbacks
-                continue;
-            }
-        }
-        // All selectors missed. Log once per session per label so the
-        // diagnosticLog ring buffer isn't flooded by a single drift site.
-        const key = label || selectors.join('|');
-        if (!_selectorMissLogged.has(key)) {
-            _selectorMissLogged.add(key);
-            try {
-                DiagnosticLog?.record?.('selectorChain',
-                    `miss: ${label || '(unlabeled)'} | tried: ${selectors.length}`);
-            } catch (e) {
-                // reason: DiagnosticLog may not be initialized yet during early boot
-            }
-        }
-        if (typeof options.onMiss === 'function') {
-            try { options.onMiss(selectors); } catch (e) {
-                // reason: caller-supplied callback should not break chain
-            }
-        }
-        return wantAll ? _EMPTY_NODE_LIST : null;
     }
 
     function getFeatureSettingKey(feature) {
@@ -20847,33 +20826,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             settingKey: 'autoSkipChapterPatterns',
             _interval: null,
             _skippedAt: null,
-            _cachedChapters: null,
-            _cachedVideoId: null,
             _lastCheckTime: 0,
-
-            _getChapters() {
-                // Cache chapters per video to avoid DOM queries on every timeupdate
-                const vid = getVideoId();
-                if (vid && vid === this._cachedVideoId && this._cachedChapters) return this._cachedChapters;
-                this._cachedVideoId = vid;
-                const byTime = new Map();
-                document.querySelectorAll('ytd-macro-markers-list-item-renderer, .ytp-chapter-hover-container').forEach(el => {
-                    const title = el.querySelector('.macro-markers-list-item-text, .ytp-chapter-title-content')?.textContent?.trim();
-                    const time = el.querySelector('.macro-markers-list-item-time, .ytp-chapter-timestamp-content')?.textContent?.trim();
-                    if (title && time) {
-                        const parts = time.split(':').map(Number);
-                        let secs = 0;
-                        if (parts.length === 3) secs = parts[0] * 3600 + parts[1] * 60 + parts[2];
-                        else if (parts.length === 2) secs = parts[0] * 60 + parts[1];
-                        if (Number.isFinite(secs) && !byTime.has(secs)) {
-                            byTime.set(secs, { title: title.toLowerCase(), time: secs });
-                        }
-                    }
-                });
-                const sorted = Array.from(byTime.values()).sort((a, b) => a.time - b.time);
-                if (sorted.length > 0) this._cachedChapters = sorted;
-                return sorted;
-            },
 
             _check() {
                 // Throttle to ~2 checks/sec instead of 4
@@ -20887,24 +20840,28 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .split(',').map(p => p.trim().toLowerCase()).filter(Boolean);
                 if (patterns.length === 0) return;
 
-                const chapters = this._getChapters();
-                if (chapters.length === 0) return;
+                if (isAdShowingIn(video)) return;
+                const chapters = readChapters();
+                // The player bar draws one piece per chapter. A shorter list is
+                // still filling in, and its last chapter would run to the end.
+                if (chapters.length === 0 || chapters.length < document.querySelectorAll('#movie_player .ytp-chapter-hover-container').length) return;
                 const currentTime = video.currentTime;
 
                 for (let i = 0; i < chapters.length; i++) {
                     const ch = chapters[i];
-                    const nextTime = chapters[i + 1]?.time ?? video.duration;
+                    const nextTime = chapters[i + 1]?.startSeconds ?? video.duration;
                     // Is the current time within this chapter?
-                    if (currentTime >= ch.time && currentTime < nextTime - 1) {
+                    if (currentTime >= ch.startSeconds && currentTime < nextTime - 1) {
                         // Does this chapter match a skip pattern?
-                        const shouldSkip = patterns.some(p => ch.title.includes(p));
-                        if (shouldSkip && this._skippedAt !== ch.time) {
-                            this._skippedAt = ch.time;
+                        const title = ch.title.toLowerCase();
+                        const shouldSkip = patterns.some(p => title.includes(p));
+                        if (shouldSkip && this._skippedAt !== ch.startSeconds) {
+                            this._skippedAt = ch.startSeconds;
                             video.currentTime = nextTime;
-                            if (!ch.title.includes('sponsor')) {
+                            if (!title.includes('sponsor')) {
                                 showToast(t('chapterSkippedToastTpl', 'Skipped: "{title}"').replace('{title}', () => ch.title), '#6b7280', { duration: 3 });
                             }
-                            DebugManager.log('AutoSkipChapter', `Skipped "${ch.title}" at ${ch.time}s`);
+                            DebugManager.log('AutoSkipChapter', `Skipped "${ch.title}" at ${ch.startSeconds}s`);
                         }
                         break;
                     }
@@ -20914,7 +20871,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {
                 this._timeupdateHandler = () => this._check();
                 document.addEventListener('timeupdate', this._timeupdateHandler, true);
-                addNavigateRule('autoSkipCh', () => { this._skippedAt = null; this._cachedChapters = null; this._cachedVideoId = null; });
+                addNavigateRule('autoSkipCh', () => { this._skippedAt = null; });
             },
             destroy() {
                 if (this._timeupdateHandler) {
@@ -20942,32 +20899,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }, delay);
             },
 
-            _getChapterTimes() {
-                const times = [];
-                document.querySelectorAll('.ytp-chapter-hover-container, ytd-macro-markers-list-item-renderer').forEach(el => {
-                    const timeEl = el.querySelector('.ytp-chapter-timestamp-content, .macro-markers-list-item-time');
-                    if (timeEl) {
-                        const parts = timeEl.textContent.trim().split(':').map(Number);
-                        let secs = 0;
-                        if (parts.length === 3) secs = parts[0] * 3600 + parts[1] * 60 + parts[2];
-                        else if (parts.length === 2) secs = parts[0] * 60 + parts[1];
-                        times.push(secs);
-                    }
-                });
-                // Also try progress bar markers
-                if (times.length === 0) {
-                    document.querySelectorAll('.ytp-progress-bar .ytp-chapter-hover-container').forEach(el => {
-                        const style = el.style.left;
-                        // Can't reliably get time from left percentage without duration
-                    });
-                }
-                return [...new Set(times)].sort((a, b) => a - b);
-            },
-
             _navigate(direction) {
                 const video = document.querySelector('video.html5-main-video');
                 if (!video) return;
-                const chapters = this._getChapterTimes();
+                const chapters = readChapters().map(chapter => chapter.startSeconds);
                 if (chapters.length === 0) { showToast(t('chaptersNoneFound', 'No chapters found'), '#f97316'); return; }
                 const current = video.currentTime;
                 if (direction === 'next') {
@@ -34358,20 +34293,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }, delay);
             },
             _extract() {
-                // Parse chapters from macro markers
-                const chapters = [];
-                const nodes = selectorChain([
-                    'ytd-macro-markers-list-item-renderer',
-                    'ytd-macro-markers-list-renderer ytd-macro-markers-list-item-renderer',
-                    '[data-testid="chapter-item"]'
-                ],
-                    // i18n-static: selectorChain diagnostic label
-                    { all: true, label: 'chapters.macroMarkers' });
-                for (const n of nodes) {
-                    const time = n.querySelector('#time')?.textContent?.trim();
-                    const title = n.querySelector('h4, #details')?.textContent?.trim();
-                    if (time && title) chapters.push({ time, title });
-                }
+                const chapters = readChapters();
                 // Fallback: parse from description
                 if (chapters.length === 0) {
                     const desc = document.querySelector('ytd-text-inline-expander, #description-inline-expander')?.textContent || '';
@@ -34448,27 +34370,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     this._inject();
                 }, delay);
             },
-            _getChapterTimes() {
-                const times = [];
-                const nodes = selectorChain([
-                    'ytd-macro-markers-list-item-renderer',
-                    'ytd-macro-markers-list-renderer ytd-macro-markers-list-item-renderer',
-                    '[data-testid="chapter-item"]'
-                ],
-                    // i18n-static: selectorChain diagnostic label
-                    { all: true, label: 'chapters.macroMarkers' });
-                for (const n of nodes) {
-                    const t = n.querySelector('#time')?.textContent?.trim();
-                    if (!t) continue;
-                    const secs = t.split(':').reverse().reduce((acc, v, i) => acc + parseInt(v) * [1, 60, 3600][i], 0);
-                    if (!isNaN(secs)) times.push(secs);
-                }
-                return times.sort((a, b) => a - b);
-            },
             _jump(dir) {
                 const v = document.querySelector('video.html5-main-video');
                 if (!v) return;
-                const times = this._getChapterTimes();
+                const times = readChapters().map(chapter => chapter.startSeconds);
                 if (!times.length) { showToast(t('chaptersNoneFound', 'No chapters found'), '#ef4444'); return; }
                 const cur = v.currentTime;
                 if (dir > 0) {
@@ -37514,6 +37419,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _navRule: null,
             _chapters: null,
             _chapterVideoId: null,
+            _restored: new Map(),
 
             // The original chapter titles live in the ORIGINAL description,
             // because that is what YouTube parses to build them. Anything
@@ -37536,39 +37442,34 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return this._chapters;
             },
 
-            // Every rendered chapter row that carries both a timestamp and a
-            // title, from the chapter rail and the description's own list.
-            _collectRows() {
-                const rows = [];
-                document.querySelectorAll('ytd-macro-markers-list-item-renderer').forEach(el => {
-                    const titleEl = el.querySelector('.macro-markers-list-item-text, #details h4');
-                    const timeEl = el.querySelector('.macro-markers-list-item-time, #time');
-                    const title = titleEl?.textContent?.trim();
-                    const timestampText = timeEl?.textContent?.trim();
-                    if (title && timestampText) rows.push({ title, timestampText, titleEl });
-                });
-                return rows;
-            },
-
             _process() {
                 const chapters = this._readOriginalChapters();
                 if (!chapters) return;
                 if (typeof planChapterRestore !== 'function') return;
-                const rows = this._collectRows().filter(row => !row.titleEl.hasAttribute('ytkit-antitranslate-chapter'));
-                if (!rows.length) return;
-                const plan = planChapterRestore(rows, chapters);
-                for (const entry of plan) {
-                    entry.row.titleEl.textContent = entry.to;
-                    entry.row.titleEl.setAttribute('ytkit-antitranslate-chapter', '1');
+                const rows = readChapterRows().filter(row => !row.titleEl.hasAttribute('ytkit-antitranslate-chapter'));
+                for (const entry of planChapterRestore(rows, chapters)) {
+                    this._setTitle(entry.row.titleEl, entry.to);
+                    this._restored.set(entry.from, entry.to);
                 }
                 // Rows that matched a chapter and already read correctly are
                 // stamped too, so a settled list stops being re-examined.
                 for (const row of rows) {
-                    if (!row.titleEl.hasAttribute('ytkit-antitranslate-chapter')) {
-                        const original = findChapterTitle(chapters, parseChapterTimestamp(row.timestampText));
-                        if (original) row.titleEl.setAttribute('ytkit-antitranslate-chapter', '1');
-                    }
+                    if (findChapterTitle(chapters, row.startSeconds)) row.titleEl.setAttribute('ytkit-antitranslate-chapter', '1');
                 }
+                // The player writes the chapter now playing next to its clock.
+                document.querySelectorAll('#movie_player .ytp-chapter-title-content').forEach(label => {
+                    const original = this._restored.get(label.textContent?.trim());
+                    if (original) label.textContent = original;
+                });
+            },
+
+            // YouTube keeps writing to the text node it made, so the node stays:
+            // a new one would leave this title on the next video's chapter.
+            _setTitle(titleEl, title) {
+                const node = Array.from(titleEl.childNodes || []).find(child => child.nodeType === 3 && child.data.trim());
+                if (node) node.data = title;
+                else titleEl.textContent = title;
+                if (titleEl.hasAttribute('title')) titleEl.setAttribute('title', title);
             },
 
             init() {
@@ -37576,6 +37477,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._navRule = () => {
                     this._chapters = null;
                     this._chapterVideoId = null;
+                    this._restored.clear();
                     document.querySelectorAll('[ytkit-antitranslate-chapter]').forEach(el => el.removeAttribute('ytkit-antitranslate-chapter'));
                     if (this._navTimer) clearTimeout(this._navTimer);
                     this._navTimer = setTimeout(() => {

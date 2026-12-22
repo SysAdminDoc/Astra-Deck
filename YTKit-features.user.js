@@ -10328,16 +10328,6 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 	}
 	const FILTER_LIST_MAX_BYTES = 1024 * 1024;
 	const FILTER_LIST_SUBSCRIPTION_KEY = 'ytkit-video-filter-list-subscription';
-	const CARD_DURATION_SELECTORS = Object.freeze([
-		'ytd-thumbnail-overlay-time-status-renderer',
-		'.ytd-thumbnail-overlay-time-status-renderer',
-		'yt-thumbnail-badge-view-model badge-shape',
-		'yt-thumbnail-overlay-badge-view-model badge-shape',
-		'.ytBadgeShapeThumbnailOverlay',
-		'ytd-thumbnail [aria-label]',
-		'yt-thumbnail-view-model [aria-label]',
-		'badge-shape[aria-label]'
-	]);
 	const CARD_ROW_SKIP_SELECTOR = '#video-title, #title-wrapper, ytd-channel-name';
 	const LOCKUP_ROW_SELECTOR = '.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row';
 	const LOCKUP_LABELLED_TEXT_SELECTOR = '.ytContentMetadataViewModelMetadataText[aria-label], .yt-content-metadata-view-model__metadata-text[aria-label]';
@@ -11864,16 +11854,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				return this._extractChannelInfos(element)[0] || null;
 			},
 			_extractDuration(element) {
-				for (const selector of CARD_DURATION_SELECTORS) {
-					for (const badge of element.querySelectorAll(selector)) {
-						const text = badge.textContent?.trim() || badge.getAttribute('aria-label') || '';
-						const match = text.match(/(\d+):(\d+):?(\d+)?/);
-						if (!match) continue;
-						if (match[3]) return parseInt(match[1])*3600 + parseInt(match[2])*60 + parseInt(match[3]);
-						return parseInt(match[1])*60 + parseInt(match[2]);
-					}
-				}
-				return 0;
+				return globalThis.YTKitCore?.readDurationSeconds?.(element) || 0;
 			},
 			_extractTitle(element) {
 				return this._extractDisplayTitle(element).toLowerCase();
@@ -16935,22 +16916,12 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				this._stampNativeOrder(cards);
 				const lastVisit = mode === 'new-since-last-visit' ? this._readLastVisit() : null;
 				const score = (card) => {
-					const text = card.textContent || '';
 					if (mode === 'newest-loaded') {
 						const age = globalThis.YTKitFeatures?.subscriptionView?.extractLoadedAgeMs?.(card);
 						return age == null ? Number.POSITIVE_INFINITY : age;
 					}
 					if (mode === 'duration-asc') {
-						const badge = card.querySelector('ytd-thumbnail-overlay-time-status-renderer #text, ytd-thumbnail-overlay-time-status-renderer, yt-thumbnail-badge-view-model, .badge-shape__text, .yt-badge-shape__text');
-						const source = badge?.textContent || text;
-						const matches = badge?.textContent
-							? [source.match(/(\d+):(\d+)(?::(\d+))?/)].filter(Boolean)
-							: Array.from(source.matchAll(/(\d+):(\d+)(?::(\d+))?/g));
-						const m = matches.length ? matches[matches.length - 1] : null;
-						if (!m) return Number.POSITIVE_INFINITY;
-						return m[3] !== undefined
-							? (Number(m[1]) || 0) * 3600 + (Number(m[2]) || 0) * 60 + (Number(m[3]) || 0)
-							: (Number(m[1]) || 0) * 60 + (Number(m[2]) || 0);
+						return globalThis.YTKitCore?.readDurationSeconds?.(card) ?? Number.POSITIVE_INFINITY;
 					}
 					if (mode === 'unwatched') {
 						return globalThis.YTKitCore?.isWatchedCard?.(card) ? 1 : 0;
@@ -27403,7 +27374,7 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 			},
 			_cardHasDuration(el) {
 				const badges = el.querySelectorAll?.(this._DURATION_BADGE_SELECTORS) || [];
-				return Array.from(badges).some((badge) => /^\d{1,4}(?::\d{2}){1,2}$/.test((badge.textContent || '').trim()));
+				return Array.from(badges).some((badge) => globalThis.YTKitCore?.readClockText?.(badge.textContent));
 			},
 			_isNestedCard(el) {
 				return !!el.parentElement?.closest?.(this._CARD_SELECTORS);
@@ -27764,8 +27735,10 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 (() => {
 	'use strict';
 	const DEFAULT_PLAYLIST_ROW_SELECTOR = 'ytd-playlist-video-renderer, ytd-browse[page-subtype="playlist"] yt-lockup-view-model';
-	const DEFAULT_ROW_MENU_BUTTON_SELECTOR = '#menu button, ytd-menu-renderer button, .ytLockupMetadataViewModelMenuButton button, button-view-model button';
-	const DEFAULT_MENU_ITEM_SELECTOR = 'ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model';
+	function findRowForVideo(doc, selector, readRow, videoId) {
+		if (!videoId) return null;
+		return [...doc.querySelectorAll(selector)].find((row) => readRow(row).videoId === videoId) || null;
+	}
 	function defaultT(_key, fallback) {
 		return fallback;
 	}
@@ -27776,8 +27749,7 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 		const {
 			PageTypes = { PLAYLIST: 'playlist' },
 			PLAYLIST_PAGE_ROW_SELECTOR = DEFAULT_PLAYLIST_ROW_SELECTOR,
-			PLAYLIST_ROW_MENU_BUTTON_SELECTOR = DEFAULT_ROW_MENU_BUTTON_SELECTOR,
-			PLAYLIST_MENU_ITEM_SELECTOR = DEFAULT_MENU_ITEM_SELECTOR,
+			removePlaylistRow = async () => false,
 			readPlaylistPageRow = () => ({ watchedPct: 0 }),
 			findPlaylistPageActionsHost = () => null,
 			injectStyle = () => null,
@@ -27832,7 +27804,8 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 					const THRESHOLD = 0.9;
 					const targets = [];
 					doc.querySelectorAll(PLAYLIST_PAGE_ROW_SELECTOR).forEach((row) => {
-						if (readPlaylistPageRow(row).watchedPct / 100 >= THRESHOLD) targets.push(row);
+						const { videoId, watchedPct } = readPlaylistPageRow(row);
+						if (videoId && watchedPct / 100 >= THRESHOLD) targets.push(videoId);
 					});
 					if (!targets.length) {
 						btn.textContent = t('watchLaterNothingToRemove', 'Nothing to remove');
@@ -27846,25 +27819,12 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 						btn.textContent = t('watchLaterRemovingProgress', 'Removing {current} / {total}…')
 							.replace('{current}', String(i + 1))
 							.replace('{total}', String(targets.length));
-						const row = targets[i];
-						if (row?.isConnected === false) continue;
-						const menuBtn = row.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
-						if (!menuBtn) continue;
-						menuBtn.click();
-						await new Promise(r => setTimeout(r, 120));
-						if (this._destroyed || (startedOnWatchLater && !this._isWatchLater())) break;
-						const items = [...doc.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)];
-						const removeItem = items.find(n => {
-							const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
-							const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-							return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
-						}) || items.find(n => /remove from/i.test(n.textContent || ''));
-						if (removeItem) {
-							removeItem.click();
-							removed++;
-						} else {
-							doc.body.click();
-						}
+						const videoId = targets[i];
+						const row = findRowForVideo(doc, PLAYLIST_PAGE_ROW_SELECTOR, readPlaylistPageRow, videoId);
+						if (!row) continue;
+						const here = () => !this._destroyed && (!startedOnWatchLater || this._isWatchLater());
+						if (await removePlaylistRow(row, { videoId, alive: here })) removed++;
+						else if (!here()) break;
 						await new Promise(r => setTimeout(r, 350));
 					}
 					if (!this._destroyed) {
@@ -27921,8 +27881,7 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 		const {
 			PageTypes = { PLAYLIST: 'playlist' },
 			PLAYLIST_PAGE_ROW_SELECTOR = DEFAULT_PLAYLIST_ROW_SELECTOR,
-			PLAYLIST_ROW_MENU_BUTTON_SELECTOR = DEFAULT_ROW_MENU_BUTTON_SELECTOR,
-			PLAYLIST_MENU_ITEM_SELECTOR = DEFAULT_MENU_ITEM_SELECTOR,
+			removePlaylistRow = async () => false,
 			readPlaylistPageRow = () => ({ videoId: '', title: '', channel: '', durationText: '', watchedPct: 0 }),
 			findPlaylistPageActionsHost = () => null,
 			injectStyle = () => null,
@@ -28347,36 +28306,6 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 					list.appendChild(row);
 				});
 			},
-			_openDropdown() {
-				if (!doc) return null;
-				const dropdown = doc.querySelector('ytd-popup-container tp-yt-iron-dropdown');
-				if (!dropdown) return null;
-				const hidden = dropdown.getAttribute('aria-hidden') === 'true'
-					|| dropdown.style.display === 'none'
-					|| !dropdown.getClientRects().length;
-				return hidden ? null : dropdown;
-			},
-			async _waitFor(predicate, timeoutMs, stepMs = 40) {
-				const deadline = Date.now() + timeoutMs;
-				for (;;) {
-					let ok = false;
-					try { ok = !!predicate(); } catch (_) {
-					}
-					if (ok) return true;
-					if (Date.now() >= deadline) return false;
-					await new Promise(r => setTimeout(r, stepMs));
-				}
-			},
-			_menuItemOwnership(node, videoId) {
-				const host = node.matches?.('ytd-menu-service-item-renderer') ? node : node.closest?.('ytd-menu-service-item-renderer');
-				const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-				if (!Array.isArray(actions)) return null;
-				const removal = actions.find(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
-				if (!removal) return null;
-				const target = removal.removedVideoId || removal.setVideoId || '';
-				if (!target) return null;
-				return target === videoId;
-			},
 			_innertubeConfig() {
 				const apiKey = TranscriptService?._getInnertubeApiKey?.() || '';
 				const clientVersion = TranscriptService?._getClientVersion?.() || '2.20260401.00.00';
@@ -28479,33 +28408,13 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 			},
 			async _removeRow(entry) {
 				if (!doc) return false;
-				const menuBtn = entry.row.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
-				if (!menuBtn) return false;
-				if (this._openDropdown()) {
-					doc.body.click();
-					await this._waitFor(() => !this._openDropdown(), 800);
-				}
-				menuBtn.click();
-				const opened = await this._waitFor(
-					() => this._openDropdown()?.querySelector(PLAYLIST_MENU_ITEM_SELECTOR),
-					1500
-				);
-				if (!opened) { doc.body.click(); return false; }
-				const dropdown = this._openDropdown();
-				const items = [...(dropdown?.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR) || [])];
-				const owned = items.find(n => this._menuItemOwnership(n, entry.videoId) === true);
-				const structural = owned || items.find(n => {
-					const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
-					const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-					return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
+				const row = findRowForVideo(doc, PLAYLIST_PAGE_ROW_SELECTOR, readPlaylistPageRow, entry.videoId);
+				if (!row) return false;
+				const removed = await removePlaylistRow(row, {
+					videoId: entry.videoId,
+					alive: () => this._isWatchLater() && !!this._panel?.isConnected
 				});
-				if (structural && !owned && this._menuItemOwnership(structural, entry.videoId) === false) {
-					doc.body.click();
-					return false;
-				}
-				const removeItem = structural || items.find(n => /remove from/i.test(n.textContent || ''));
-				if (!removeItem) { doc.body.click(); return false; }
-				removeItem.click();
+				if (!removed) return false;
 				await new Promise(r => setTimeout(r, this._PACE_MS));
 				return true;
 			},

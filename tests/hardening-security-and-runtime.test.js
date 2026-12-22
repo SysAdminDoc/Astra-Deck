@@ -60,41 +60,6 @@ test('videoHider compiles filter regexes only through the shared ReDoS guard', (
         'videoHider must not reintroduce a private, weaker guard');
 });
 
-// ── v3.14.0 infrastructure: selectorChain helper ──
-test('selectorChain helper exists with label, all:true, and first-miss logging', () => {
-    assert.match(
-        ytkitSource,
-        /function\s+selectorChain\s*\(\s*selectors\s*,\s*options\s*=\s*\{\}\s*\)/,
-        'selectorChain(selectors, options) must be defined'
-    );
-
-    const start = ytkitSource.indexOf('function selectorChain');
-    // Slice generously — selectorChain is ~40 lines including comments.
-    const body = ytkitSource.slice(start, start + 3500);
-
-    assert.match(body, /options\.all\s*===\s*true/, 'Must support { all: true } mode for NodeList results');
-    assert.match(body, /root\.querySelectorAll/, 'all:true branch must use querySelectorAll');
-    assert.match(body, /root\.querySelector\b/, 'single-match branch must use querySelector');
-    assert.match(body, /_selectorMissLogged/, 'Must deduplicate miss logs per session');
-    assert.match(body, /DiagnosticLog\?\.record\?\.\(/, 'Misses must funnel into diagnosticLog');
-});
-
-test('selectorChain is adopted at macro-markers (chapter extract + chapter-jump)', () => {
-    // Both copyChapterMarkdown._extract and chapterJumpButtons._getChapterTimes
-    // should go through selectorChain with a label so drift surfaces.
-    const extractMatches = ytkitSource.match(/selectorChain\(\s*\[[\s\S]*?'ytd-macro-markers-list-item-renderer'/g) || [];
-    assert.ok(
-        extractMatches.length >= 2,
-        'Expected at least 2 selectorChain adoptions citing macro-markers (chapter + chapter-jump)'
-    );
-
-    const labelCount = (ytkitSource.match(/label:\s*'chapters\.macroMarkers'/g) || []).length;
-    assert.ok(
-        labelCount >= 2,
-        `Expected at least 2 'chapters.macroMarkers' labels, found ${labelCount}`
-    );
-});
-
 test('quality forcer uses MAIN-world setPlaybackQualityRange, not gear-menu DOM clicks (v3.18.0)', () => {
     // ISOLATED side: autoMaxResolution toggles a single attribute. The whole
     // _setQualityViaDOM / _temporarilyHideQualityPopup / settings-menu-click
