@@ -710,6 +710,7 @@ const SETTINGS_SCHEMA = Object.freeze([
     Object.freeze({ key: "advancedLocalPredicateCode", category: "content-filter", type: "string", maxLength: 2000, defaultValue: "", risk: "experimental", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 
     // ─── comments ───
+    Object.freeze({ key: "commentDraft", category: "comments", type: "boolean", defaultValue: false, risk: "api", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
     Object.freeze({ key: "commentTranslate", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.54.0" }),
     Object.freeze({ key: "commentTranslateTarget", category: "comments", type: "string", defaultValue: "auto", enum: COMMENT_TRANSLATE_LANGUAGES, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.54.0" }),
     Object.freeze({ key: "commentFilterManager", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),

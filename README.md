@@ -59,8 +59,8 @@ The searchable Command Deck covers playback, themes, comments, feed cleanup, dow
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `512` entries across `18` categories |
-| Runtime graph | `133` modules, including `40` peeled feature modules and `314` declared feature IDs |
+| Settings schema | `513` entries across `18` categories |
+| Runtime graph | `134` modules, including `41` peeled feature modules and `315` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -483,7 +483,7 @@ The toolbar popup keeps common toggles, backups, diagnostics, and language selec
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ### Complete settings reference
 
-This generated knowledgebase documents all **507 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
+This generated knowledgebase documents all **508 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
 
 > `Extension only` settings are unavailable in the standalone userscript. `GitHub-full only` settings require a compatible GitHub-full build/profile and any permission shown in the UI. `Deferred apply` means the value is consumed on the next relevant render or navigation rather than rebuilding the current surface immediately.
 
@@ -896,7 +896,7 @@ This generated knowledgebase documents all **507 user-facing settings** in the c
 </details>
 
 <details>
-<summary><strong>Comments</strong>: 26 settings</summary>
+<summary><strong>Comments</strong>: 27 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -916,6 +916,7 @@ This generated knowledgebase documents all **507 user-facing settings** in the c
 | <a id="setting-notificationMaxCount"></a><strong>Notification Count</strong><br><code>notificationMaxCount</code> | Limit the number of notifications shown. Set to 0 to show all. | Default: <code>0</code><br>Range: <code>0 to 100</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply<br>Since <code>v4.51.1</code> |
 | <a id="setting-notificationHideRead"></a><strong>Hide Read Notifications</strong><br><code>notificationHideRead</code> | Hide notifications that YouTube marks as already read. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |
 | <a id="setting-commentNavigator"></a><strong>Comment Navigator</strong><br><code>commentNavigator</code> | Floating thread navigator with live counts for visible comments and filtered results | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-commentDraft"></a><strong>Comment Draft Button</strong><br><code>commentDraft</code> | Adds a Draft button to YouTube's comment box. Type a few words and it writes them up as a comment, using Chrome's built-in model on your device or the AI provider you set up. Nothing is posted until you press Comment. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v4.115.0</code> |
 | <a id="setting-commentTranslate"></a><strong>Translate Comments</strong><br><code>commentTranslate</code> | Adds a Translate link under comments that are not already in your language, using Chrome's built-in on-device Translator. Nothing is sent to a server and no API key is needed; when the browser has no Translator the link says so instead of failing quietly. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v4.54.0</code> |
 | <a id="setting-commentTranslateTarget"></a><strong>Translate Comments Into</strong><br><code>commentTranslateTarget</code> | Language to translate comments into. Auto follows your browser language. | Default: <code>auto</code><br>Values: <code>auto</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>de</code>, <code>it</code>, <code>pt</code>, <code>ru</code>, <code>ja</code>, <code>ko</code>, <code>zh</code>, <code>ar</code>, <code>hi</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply<br>Since <code>v4.54.0</code> |
 | <a id="setting-commentFilterManager"></a><strong>Comment Filter</strong><br><code>commentFilterManager</code> | Hide comment threads whose author or text matches a rule. Comma-separated keywords, !word to allowlist, or /pattern/flags for regex (ReDoS-guarded). | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

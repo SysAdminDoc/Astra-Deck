@@ -64,6 +64,7 @@ const LAZY_SETTINGS_MODULES = Object.freeze({
     'features/filmot-title-restore/index.js': ['filmotTitleRestore'],
     'features/watch-later/index.js': ['watchLaterCleanup', 'watchLaterWorkbench'],
     'features/local-summary/index.js': ['localAiSummary'],
+    'features/comment-draft/index.js': ['commentDraft'],
 });
 
 // There is deliberately no route gate here. YouTube is a single-page app: the

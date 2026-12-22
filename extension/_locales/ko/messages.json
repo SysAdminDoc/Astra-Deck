@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "작성자"
   },
+  "commentDraftButton": {
+    "message": "초안"
+  },
+  "commentDraftButtonTitle": {
+    "message": "입력한 내용을 댓글로 정리합니다. 게시는 직접 합니다."
+  },
+  "commentDraftChanged": {
+    "message": "댓글이 바뀌어 초안을 사용하지 않았습니다."
+  },
+  "commentDraftEmpty": {
+    "message": "먼저 몇 단어를 입력한 다음 초안을 누르세요."
+  },
+  "commentDraftFailed": {
+    "message": "초안을 만들지 못했습니다. 입력한 내용은 그대로 있습니다."
+  },
+  "commentDraftReady": {
+    "message": "초안이 준비되었습니다. 게시하기 전에 읽어 보세요."
+  },
+  "commentDraftStop": {
+    "message": "중지"
+  },
+  "commentDraftUnavailable": {
+    "message": "이 브라우저에는 내장 모델이 없고 AI 제공업체도 설정되어 있지 않습니다."
+  },
+  "commentDraftUndo": {
+    "message": "실행 취소"
+  },
+  "commentDraftWorking": {
+    "message": "기기에서 작성하는 중…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "AI 제공업체로 작성하는 중…"
+  },
   "commentDuplicateHide": {
     "message": "비슷한 댓글 숨기기"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "차단된 댓글 작성자"
+  },
+  "feature_commentDraft_desc": {
+    "message": "YouTube 댓글 입력란에 초안 버튼을 추가합니다. 몇 단어만 입력하면 기기에 있는 Chrome 내장 모델이나 설정해 둔 AI 제공업체가 댓글로 정리해 줍니다. 댓글 버튼을 누르기 전에는 아무것도 게시되지 않습니다."
+  },
+  "feature_commentDraft_name": {
+    "message": "댓글 초안 버튼"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "로컬 텍스트 비교만 사용해 거의 동일한 댓글을 접근 가능한 펼치기 컨트롤 아래로 접습니다."

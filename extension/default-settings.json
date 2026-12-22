@@ -489,6 +489,7 @@
   ],
   "advancedLocalPredicate": false,
   "advancedLocalPredicateCode": "",
+  "commentDraft": false,
   "commentTranslate": false,
   "commentTranslateTarget": "auto",
   "commentFilterManager": false,

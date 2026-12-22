@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "投稿者"
   },
+  "commentDraftButton": {
+    "message": "下書き"
+  },
+  "commentDraftButtonTitle": {
+    "message": "入力した言葉をコメントにまとめます。投稿するのはあなたです。"
+  },
+  "commentDraftChanged": {
+    "message": "コメントが変更されたため、下書きは使いませんでした。"
+  },
+  "commentDraftEmpty": {
+    "message": "先にいくつか言葉を入力してから「下書き」を押してください。"
+  },
+  "commentDraftFailed": {
+    "message": "下書きを作成できませんでした。入力した内容は残っています。"
+  },
+  "commentDraftReady": {
+    "message": "下書きができました。投稿する前に読み直してください。"
+  },
+  "commentDraftStop": {
+    "message": "停止"
+  },
+  "commentDraftUnavailable": {
+    "message": "このブラウザには内蔵モデルがなく、AI プロバイダーも設定されていません。"
+  },
+  "commentDraftUndo": {
+    "message": "取り消す"
+  },
+  "commentDraftWorking": {
+    "message": "端末上で作成しています…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "AI プロバイダーで作成しています…"
+  },
   "commentDuplicateHide": {
     "message": "類似コメントを非表示"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "ブロック中のコメント投稿者"
+  },
+  "feature_commentDraft_desc": {
+    "message": "YouTube のコメント欄に「下書き」ボタンを追加します。いくつかの言葉を入力すると、端末上の Chrome 内蔵モデルか、設定済みの AI プロバイダーがコメントの形にまとめます。「コメント」を押すまで投稿されません。"
+  },
+  "feature_commentDraft_name": {
+    "message": "コメント下書きボタン"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "ローカルでのテキスト比較のみを使い、ほぼ重複したコメントをアクセシブルな展開ボタンの下にまとめます。"

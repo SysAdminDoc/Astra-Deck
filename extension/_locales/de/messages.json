@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "OP"
   },
+  "commentDraftButton": {
+    "message": "Entwurf"
+  },
+  "commentDraftButtonTitle": {
+    "message": "Formuliert deine Stichworte aus. Veröffentlichen musst du selbst."
+  },
+  "commentDraftChanged": {
+    "message": "Du hast den Kommentar geändert, deshalb wurde der Entwurf nicht übernommen."
+  },
+  "commentDraftEmpty": {
+    "message": "Gib zuerst ein paar Worte ein und klicke dann auf „Entwurf“."
+  },
+  "commentDraftFailed": {
+    "message": "Der Entwurf hat nicht geklappt. Dein Text ist noch da."
+  },
+  "commentDraftReady": {
+    "message": "Entwurf fertig. Lies ihn durch, bevor du ihn veröffentlichst."
+  },
+  "commentDraftStop": {
+    "message": "Stopp"
+  },
+  "commentDraftUnavailable": {
+    "message": "Dieser Browser hat kein integriertes Modell, und es ist kein KI-Anbieter eingerichtet."
+  },
+  "commentDraftUndo": {
+    "message": "Rückgängig"
+  },
+  "commentDraftWorking": {
+    "message": "Wird auf deinem Gerät geschrieben…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "Wird mit deinem KI-Anbieter geschrieben…"
+  },
   "commentDuplicateHide": {
     "message": "Ähnliche Kommentare ausblenden"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "Blockierte Kommentarautoren"
+  },
+  "feature_commentDraft_desc": {
+    "message": "Fügt dem Kommentarfeld von YouTube eine Entwurf-Schaltfläche hinzu. Gib ein paar Stichworte ein, und daraus wird ein Kommentar, mit dem in Chrome integrierten Modell auf deinem Gerät oder dem von dir eingerichteten KI-Anbieter. Veröffentlicht wird erst, wenn du auf „Kommentieren“ klickst."
+  },
+  "feature_commentDraft_name": {
+    "message": "Entwurf-Schaltfläche für Kommentare"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Klappt nahezu doppelte Kommentare unter einem barrierefreien Aufklapper zusammen, ausschließlich per lokalem Textvergleich."

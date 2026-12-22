@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "OP"
   },
+  "commentDraftButton": {
+    "message": "Rascunho"
+  },
+  "commentDraftButtonTitle": {
+    "message": "Redige o que você digitou. Quem publica é você."
+  },
+  "commentDraftChanged": {
+    "message": "Você mudou o comentário, então o rascunho não foi usado."
+  },
+  "commentDraftEmpty": {
+    "message": "Digite algumas palavras primeiro e depois clique em Rascunho."
+  },
+  "commentDraftFailed": {
+    "message": "O rascunho não funcionou. Seu texto continua aqui."
+  },
+  "commentDraftReady": {
+    "message": "Rascunho pronto. Leia antes de publicar."
+  },
+  "commentDraftStop": {
+    "message": "Parar"
+  },
+  "commentDraftUnavailable": {
+    "message": "Este navegador não tem um modelo integrado e nenhum provedor de IA está configurado."
+  },
+  "commentDraftUndo": {
+    "message": "Desfazer"
+  },
+  "commentDraftWorking": {
+    "message": "Escrevendo no seu dispositivo…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "Escrevendo com o seu provedor de IA…"
+  },
   "commentDuplicateHide": {
     "message": "Ocultar comentários semelhantes"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "Autores de comentários bloqueados"
+  },
+  "feature_commentDraft_desc": {
+    "message": "Adiciona um botão Rascunho à caixa de comentários do YouTube. Digite algumas palavras e ele as transforma em um comentário, usando o modelo integrado do Chrome no seu dispositivo ou o provedor de IA que você configurou. Nada é publicado até você clicar em Comentar."
+  },
+  "feature_commentDraft_name": {
+    "message": "Botão de rascunho de comentário"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Recolhe comentários quase duplicados em um expansor acessível, usando apenas comparação de texto local."

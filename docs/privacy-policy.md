@@ -1,6 +1,6 @@
 # Astra Deck Privacy Policy
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 Astra Deck is a local-first browser extension and companion workflow for
 YouTube. It improves playback, layout, comments, transcripts, notes, exports,
@@ -76,9 +76,9 @@ explicitly chooses the broader profile and enables the relevant feature:
 
 | Destination | Data sent | When |
 | --- | --- | --- |
-| OpenAI (`api.openai.com`), Anthropic (`api.anthropic.com`), Gemini (`generativelanguage.googleapis.com`), or user-configured AI endpoint | User-selected transcript/video context and the user's own API key or configured endpoint. | Only for opt-in BYO-key AI summary or transcript-translation fallback features; Chrome's built-in AI lane does not contact these services. |
+| OpenAI (`api.openai.com`), Anthropic (`api.anthropic.com`), Gemini (`generativelanguage.googleapis.com`), or user-configured AI endpoint | User-selected transcript/video context and the user's own API key or configured endpoint. The Comment Draft button sends the words in the comment box and the video's title instead of a transcript. | Only for opt-in BYO-key AI summary, transcript Q&A, transcript-translation fallback, or comment draft features, and only when you press their button; Chrome's built-in AI lane does not contact these services. |
 | Filmot (`apiv1.filmot.com`) | IDs of deleted or private videos in a playlist you reveal, plus your own Filmot API key. | Only when Filmot Title Restore is enabled in GitHub-full and you have granted access to `apiv1.filmot.com`. |
-| Local Ollama (`127.0.0.1:11434`) | Transcript/video context for local summarization. | Only when the local AI feature is enabled and Ollama is running locally. |
+| Local Ollama (`127.0.0.1:11434`) | Transcript/video context for local summarization and Q&A, or the comment you typed and the video's title for a comment draft. | Only when the local AI feature is enabled and Ollama is running locally. |
 | User-configured Video Hider filter-list host | An anonymous GET for the exact HTTPS URL the user entered. No YouTube page data, cookies, credentials, or local rules are sent. | Only after the user configures a list and grants that exact origin in GitHub-full; checks follow the selected daily, weekly, or manual cadence. |
 | User-configured self-hosted Cobalt | The canonical YouTube watch URL containing only the video ID. Cookies, credentials, playlist context, and the page's other query parameters are omitted. | Only when GitHub-full fallback is enabled, Astra Downloader is offline, and the user has configured and granted one HTTPS instance they operate or are authorized to use. Astra Deck does not use `api.cobalt.tools`. |
 

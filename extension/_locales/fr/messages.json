@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "OP"
   },
+  "commentDraftButton": {
+    "message": "Brouillon"
+  },
+  "commentDraftButtonTitle": {
+    "message": "Rédige ce que vous avez tapé. C’est toujours vous qui publiez."
+  },
+  "commentDraftChanged": {
+    "message": "Vous avez modifié le commentaire, le brouillon n’a donc pas été utilisé."
+  },
+  "commentDraftEmpty": {
+    "message": "Tapez d’abord quelques mots, puis appuyez sur Brouillon."
+  },
+  "commentDraftFailed": {
+    "message": "Le brouillon n’a pas fonctionné. Votre texte est toujours là."
+  },
+  "commentDraftReady": {
+    "message": "Brouillon prêt. Relisez-le avant de le publier."
+  },
+  "commentDraftStop": {
+    "message": "Arrêter"
+  },
+  "commentDraftUnavailable": {
+    "message": "Ce navigateur n’a pas de modèle intégré et aucun fournisseur d’IA n’est configuré."
+  },
+  "commentDraftUndo": {
+    "message": "Annuler"
+  },
+  "commentDraftWorking": {
+    "message": "Rédaction sur votre appareil…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "Rédaction avec votre fournisseur d’IA…"
+  },
   "commentDuplicateHide": {
     "message": "Masquer les commentaires similaires"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "Auteurs de commentaires bloqués"
+  },
+  "feature_commentDraft_desc": {
+    "message": "Ajoute un bouton Brouillon à la zone de commentaire de YouTube. Tapez quelques mots et il en fait un commentaire, avec le modèle intégré de Chrome sur votre appareil ou le fournisseur d’IA que vous avez configuré. Rien n’est publié tant que vous n’appuyez pas sur Commenter."
+  },
+  "feature_commentDraft_name": {
+    "message": "Bouton Brouillon de commentaire"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Replie les commentaires quasi identiques sous un élément développable accessible, avec une comparaison de texte purement locale."

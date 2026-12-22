@@ -8,8 +8,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ### Added
 - Local Summary now works with no AI model and no API key. When Chrome's built-in model isn't there and you haven't set up a provider, it picks key lines from the captions on your device, word for word, with timestamps you can click to jump to that moment. That covers Firefox and most userscript installs, where the button used to end in a missing key error.
+- Comment Draft Button. Type a few words in YouTube's comment or reply box, press Draft, and they come back written up as a comment you can edit or undo. It uses Chrome's built-in model on your device, or the AI provider you set up when there isn't one. It never presses Comment for you. Off by default, under Comments.
 
 ### Fixed
+- Transcript Q&A gives Chrome's built-in model its ground rules again (answer only from the transcript, and say where). Chrome had stopped reading them from where Astra put them.
 - Hide Ask AI works again. YouTube rebuilt the Ask button and its panel, and the setting missed all of it. It now covers the button under the video and in the player, the card in the description, the panel itself, and the row that shows up in the "..." menu on a narrow window.
 - In Hide Chat Elements, Emoji Button took the Super Chat button with it, and Support Buttons took the emoji button and the reactions down with it. Each one hides only its own buttons now. If you had Support Buttons on and miss the old look, Reactions has its own checkbox.
 - Hide Chat Engagement now hides live chat's popup tips in every language. It only recognized one English sentence before.

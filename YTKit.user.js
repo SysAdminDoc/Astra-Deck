@@ -341,7 +341,8 @@ const ASTRA_DECK_BUILD = {
 		"features/dearrow/index.js",
 		"features/filmot-title-restore/index.js",
 		"features/watch-later/index.js",
-		"features/local-summary/index.js"
+		"features/local-summary/index.js",
+		"features/comment-draft/index.js"
 	],
 	"modules": {
 		"bridgeToken": "core/bridge-token.js",
@@ -483,7 +484,8 @@ const ASTRA_DECK_BUILD = {
 			"features/dearrow/index.js",
 			"features/filmot-title-restore/index.js",
 			"features/watch-later/index.js",
-			"features/local-summary/index.js"
+			"features/local-summary/index.js",
+			"features/comment-draft/index.js"
 		],
 		"app": "ytkit.js",
 		"background": "background.js",
@@ -735,6 +737,17 @@ const ASTRA_DECK_BUILD = {
 		"commentBlockToastTpl": "Blocked {author}. Their comments are hidden.",
 		"commentBlockUndoneTpl": "Unblocked {author}",
 		"commentCreatorBadge": "OP",
+		"commentDraftButton": "Draft",
+		"commentDraftButtonTitle": "Write up the words you typed. You still post it yourself.",
+		"commentDraftChanged": "You changed the comment, so the draft wasn’t used.",
+		"commentDraftEmpty": "Type a few words first, then press Draft.",
+		"commentDraftFailed": "The draft didn’t work. Your words are still here.",
+		"commentDraftReady": "Draft ready. Read it over before you post it.",
+		"commentDraftStop": "Stop",
+		"commentDraftUnavailable": "This browser has no built-in model, and no AI provider is set up.",
+		"commentDraftUndo": "Undo",
+		"commentDraftWorking": "Writing on your device…",
+		"commentDraftWorkingProvider": "Writing with your AI provider…",
 		"commentDuplicateHide": "Hide similar comments",
 		"commentDuplicateShowTpl": "Show {count} similar comments",
 		"commentFilterRulesPlaceholder": "@channel-name\nspam phrase\n!keep this",
@@ -1405,6 +1418,8 @@ const ASTRA_DECK_BUILD = {
 		"feature_commentAuthorBlock_name": "Block Comment Authors",
 		"feature_commentBlockedAuthors_desc": "One author per line: an @handle, a channel id, or a channel link. Delete a line to unblock that author.",
 		"feature_commentBlockedAuthors_name": "Blocked Comment Authors",
+		"feature_commentDraft_desc": "Adds a Draft button to YouTube’s comment box. Type a few words and it writes them up as a comment, using Chrome’s built-in model on your device or the AI provider you set up. Nothing is posted until you press Comment.",
+		"feature_commentDraft_name": "Comment Draft Button",
 		"feature_commentDuplicateCollapse_desc": "Collapse near-duplicate comments under an accessible expander using local text comparison only.",
 		"feature_commentDuplicateCollapse_name": "Collapse Similar Comments",
 		"feature_commentEnhancements_desc": "Highlight creator/OP replies, show like heat indicators, and add collapse-all-replies toggle per thread",

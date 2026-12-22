@@ -4993,6 +4993,7 @@ const STORAGE_KEYS = Object.freeze({
             advancedLocalPredicate: false,
             advancedLocalPredicateCode: '',
             // v3.25.0 — Content filtering superset (Phase 2 completion)
+            commentDraft: false,
             commentTranslate: false,
             commentTranslateTarget: 'auto',
             commentFilterManager: false,
@@ -31789,6 +31790,27 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 clearBridgeAttribute('data-ytkit-force-dvr-reason');
             }
         },
+
+        createLazyFeatureEntry(['features/comment-draft/index.js'], () => globalThis.YTKitFeatures?.commentDraft?.createCommentDraftFeature?.({
+            PageTypes,
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            addScopedMutationRule,
+            removeScopedMutationRule,
+            getFeatureById,
+            sendRuntimeMessage,
+            getSettings: () => appState.settings,
+            debugLog: (tag, message) => DebugManager.log(tag, message),
+            t
+        }), {
+            id: 'commentDraft',
+            name: t('feature_commentDraft_name', 'Comment Draft Button'),
+            description: t('feature_commentDraft_desc', 'Adds a Draft button to YouTube\u2019s comment box. Type a few words and it writes them up as a comment, using Chrome\u2019s built-in model on your device or the AI provider you set up. Nothing is posted until you press Comment.'),
+            group: 'Comments',
+            icon: 'message-square',
+            pages: [PageTypes.WATCH]
+        }),
 
         {
             id: 'commentTranslate',

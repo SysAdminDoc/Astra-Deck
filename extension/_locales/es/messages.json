@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "OP"
   },
+  "commentDraftButton": {
+    "message": "Borrador"
+  },
+  "commentDraftButtonTitle": {
+    "message": "Redacta lo que has escrito. Lo publicas tú."
+  },
+  "commentDraftChanged": {
+    "message": "Cambiaste el comentario, así que no se usó el borrador."
+  },
+  "commentDraftEmpty": {
+    "message": "Escribe primero unas palabras y luego pulsa Borrador."
+  },
+  "commentDraftFailed": {
+    "message": "El borrador no funcionó. Tu texto sigue aquí."
+  },
+  "commentDraftReady": {
+    "message": "Borrador listo. Léelo antes de publicarlo."
+  },
+  "commentDraftStop": {
+    "message": "Detener"
+  },
+  "commentDraftUnavailable": {
+    "message": "Este navegador no tiene un modelo integrado y no hay ningún proveedor de IA configurado."
+  },
+  "commentDraftUndo": {
+    "message": "Deshacer"
+  },
+  "commentDraftWorking": {
+    "message": "Escribiendo en tu dispositivo…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "Escribiendo con tu proveedor de IA…"
+  },
   "commentDuplicateHide": {
     "message": "Ocultar comentarios similares"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "Autores de comentarios bloqueados"
+  },
+  "feature_commentDraft_desc": {
+    "message": "Añade un botón Borrador al cuadro de comentarios de YouTube. Escribe unas palabras y las convierte en un comentario, con el modelo integrado de Chrome en tu dispositivo o el proveedor de IA que hayas configurado. No se publica nada hasta que pulses Comentar."
+  },
+  "feature_commentDraft_name": {
+    "message": "Botón de borrador de comentario"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Contrae los comentarios casi duplicados bajo un desplegable accesible, usando solo comparación de texto local."

@@ -105,7 +105,7 @@
             { labelKey: 'settingsSectionRecoveryFullscreen', fallback: 'Recovery & fullscreen', match: /.*/ }
         ],
         Comments: [
-            { labelKey: 'settingsSectionComposition', fallback: 'Composition', match: /^(hideCommentComposer|hideCommentReplyButton|chatStyleComments)$/ },
+            { labelKey: 'settingsSectionComposition', fallback: 'Composition', match: /^(hideCommentComposer|hideCommentReplyButton|chatStyleComments|commentDraft)$/ },
             { labelKey: 'settingsSectionThreadBehavior', fallback: 'Thread behavior', match: /^(hidePinnedComments|hideCommentDislikeButton|autoExpandComments|commentEnhancements|sortCommentsNewest|creatorCommentHighlight)$/ },
             { labelKey: 'settingsSectionDiscoveryTranslation', fallback: 'Discovery & translation', match: /^(commentSearch|commentNavigator|commentTranslate)$/ },
             { labelKey: 'settingsSectionFilters', fallback: 'Filters', match: /.*/ }

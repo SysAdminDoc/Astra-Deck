@@ -3415,6 +3415,7 @@ const STORAGE_KEYS = Object.freeze({
 			],
 			advancedLocalPredicate: false,
 			advancedLocalPredicateCode: '',
+			commentDraft: false,
 			commentTranslate: false,
 			commentTranslateTarget: 'auto',
 			commentFilterManager: false,
@@ -22424,6 +22425,26 @@ const STORAGE_KEYS = Object.freeze({
 				clearBridgeAttribute('data-ytkit-force-dvr-reason');
 			}
 		},
+		createLazyFeatureEntry(['features/comment-draft/index.js'], () => globalThis.YTKitFeatures?.commentDraft?.createCommentDraftFeature?.({
+			PageTypes,
+			injectStyle,
+			addNavigateRule,
+			removeNavigateRule,
+			addScopedMutationRule,
+			removeScopedMutationRule,
+			getFeatureById,
+			sendRuntimeMessage,
+			getSettings: () => appState.settings,
+			debugLog: (tag, message) => DebugManager.log(tag, message),
+			t
+		}), {
+			id: 'commentDraft',
+			name: t('feature_commentDraft_name', 'Comment Draft Button'),
+			description: t('feature_commentDraft_desc', 'Adds a Draft button to YouTube\u2019s comment box. Type a few words and it writes them up as a comment, using Chrome\u2019s built-in model on your device or the AI provider you set up. Nothing is posted until you press Comment.'),
+			group: 'Comments',
+			icon: 'message-square',
+			pages: [PageTypes.WATCH]
+		}),
 		{
 			id: 'commentTranslate',
 			name: t('feature_commentTranslate_name', 'Translate Comments'),
@@ -27727,7 +27748,7 @@ const STORAGE_KEYS = Object.freeze({
 					const activeSignal = this._fetchController?.signal || null;
 					const activeStatus = this._status;
 					const options = {
-						systemPrompt: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.',
+						initialPrompts: [{ role: 'system', content: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.' }],
 						onDownloadProgress: (progress) => {
 							if (activeSignal?.aborted || !activeStatus || this._status !== activeStatus) return;
 							const label = t('localAiModelDownloading', 'Downloading on-device AI model');
@@ -27737,7 +27758,7 @@ const STORAGE_KEYS = Object.freeze({
 					const created = localAi?.create
 						? await localAi.create('prompt', options, window)
 						: await (window.LanguageModel || window.ai?.languageModel)?.create?.({
-							systemPrompt: options.systemPrompt
+							initialPrompts: options.initialPrompts
 						});
 					if (activeSignal?.aborted || this._destroyed || !this._dialog || this._dialog.isConnected === false) {
 						try { created?.destroy?.(); } catch (_) {   }

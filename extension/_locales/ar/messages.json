@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "الناشر"
   },
+  "commentDraftButton": {
+    "message": "مسودة"
+  },
+  "commentDraftButtonTitle": {
+    "message": "يصوغ الكلمات التي كتبتها. النشر يبقى بيدك."
+  },
+  "commentDraftChanged": {
+    "message": "غيّرت التعليق، لذلك لم تُستخدم المسودة."
+  },
+  "commentDraftEmpty": {
+    "message": "اكتب بضع كلمات أولاً، ثم اضغط على «مسودة»."
+  },
+  "commentDraftFailed": {
+    "message": "لم تنجح المسودة. كلماتك ما زالت هنا."
+  },
+  "commentDraftReady": {
+    "message": "المسودة جاهزة. اقرأها قبل نشرها."
+  },
+  "commentDraftStop": {
+    "message": "إيقاف"
+  },
+  "commentDraftUnavailable": {
+    "message": "لا يحتوي هذا المتصفح على نموذج مدمج، ولم يُعدّ أي مزود ذكاء اصطناعي."
+  },
+  "commentDraftUndo": {
+    "message": "تراجع"
+  },
+  "commentDraftWorking": {
+    "message": "جارٍ الكتابة على جهازك…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "جارٍ الكتابة عبر مزود الذكاء الاصطناعي…"
+  },
   "commentDuplicateHide": {
     "message": "إخفاء التعليقات المتشابهة"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "كتّاب التعليقات المحظورون"
+  },
+  "feature_commentDraft_desc": {
+    "message": "يضيف زر «مسودة» إلى مربع التعليق في YouTube. اكتب بضع كلمات فيصوغها تعليقًا باستخدام النموذج المدمج في Chrome على جهازك أو مزود الذكاء الاصطناعي الذي أعددته. لا يُنشر شيء حتى تضغط على «تعليق»."
+  },
+  "feature_commentDraft_name": {
+    "message": "زر مسودة التعليق"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "يطوي التعليقات شبه المكررة تحت عنصر قابل للتوسيع ومتاح لقارئات الشاشة، باستخدام مقارنة نصية محلية فقط."

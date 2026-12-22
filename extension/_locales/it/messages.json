@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "OP"
   },
+  "commentDraftButton": {
+    "message": "Bozza"
+  },
+  "commentDraftButtonTitle": {
+    "message": "Mette in forma quello che hai scritto. Lo pubblichi sempre tu."
+  },
+  "commentDraftChanged": {
+    "message": "Hai modificato il commento, quindi la bozza non è stata usata."
+  },
+  "commentDraftEmpty": {
+    "message": "Scrivi prima qualche parola, poi premi Bozza."
+  },
+  "commentDraftFailed": {
+    "message": "La bozza non è riuscita. Il tuo testo è ancora qui."
+  },
+  "commentDraftReady": {
+    "message": "Bozza pronta. Rileggila prima di pubblicarla."
+  },
+  "commentDraftStop": {
+    "message": "Ferma"
+  },
+  "commentDraftUnavailable": {
+    "message": "Questo browser non ha un modello integrato e non è configurato alcun provider IA."
+  },
+  "commentDraftUndo": {
+    "message": "Annulla"
+  },
+  "commentDraftWorking": {
+    "message": "Scrittura sul tuo dispositivo…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "Scrittura con il tuo provider IA…"
+  },
   "commentDuplicateHide": {
     "message": "Nascondi commenti simili"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "Autori dei commenti bloccati"
+  },
+  "feature_commentDraft_desc": {
+    "message": "Aggiunge un pulsante Bozza alla casella dei commenti di YouTube. Scrivi qualche parola e la trasforma in un commento, con il modello integrato di Chrome sul tuo dispositivo o il provider IA che hai configurato. Non viene pubblicato nulla finché non premi Commenta."
+  },
+  "feature_commentDraft_name": {
+    "message": "Pulsante Bozza per i commenti"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Comprimi i commenti quasi identici sotto un espansore accessibile usando solo un confronto locale del testo."

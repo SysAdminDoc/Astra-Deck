@@ -251,12 +251,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 104 | `true` on every entry |
-| `store-safe` | firefox | A | 104 | omitted |
-| `chromium-store` | chromium | B | 103 | `true` on every entry |
-| `chromium-store` | firefox | B | 103 | omitted |
-| `github-full` | chromium | A | 104 | `true` on every entry |
-| `github-full` | firefox | A | 104 | omitted |
+| `store-safe` | chromium | A | 105 | `true` on every entry |
+| `store-safe` | firefox | A | 105 | omitted |
+| `chromium-store` | chromium | B | 104 | `true` on every entry |
+| `chromium-store` | firefox | B | 104 | omitted |
+| `github-full` | chromium | A | 105 | `true` on every entry |
+| `github-full` | firefox | A | 105 | omitted |
 
 #### Resource set A
 
@@ -383,6 +383,7 @@ Entry 2 resource paths:
 - `features/filmot-title-restore/index.js`
 - `features/watch-later/index.js`
 - `features/local-summary/index.js`
+- `features/comment-draft/index.js`
 - `features/download-ui/index.js`
 - `ytkit.js`
 
@@ -511,6 +512,7 @@ Entry 2 resource paths:
 - `features/filmot-title-restore/index.js`
 - `features/watch-later/index.js`
 - `features/local-summary/index.js`
+- `features/comment-draft/index.js`
 - `ytkit.js`
 
 <!-- END GENERATED REVIEWER RESOURCE INVENTORY -->

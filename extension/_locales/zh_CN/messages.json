@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "作者"
   },
+  "commentDraftButton": {
+    "message": "草稿"
+  },
+  "commentDraftButtonTitle": {
+    "message": "把您输入的内容写成评论，仍由您自己发布。"
+  },
+  "commentDraftChanged": {
+    "message": "您修改了评论，因此未使用草稿。"
+  },
+  "commentDraftEmpty": {
+    "message": "请先输入几个词，然后点击“草稿”。"
+  },
+  "commentDraftFailed": {
+    "message": "草稿未能完成。您输入的内容仍在。"
+  },
+  "commentDraftReady": {
+    "message": "草稿已写好。发布前请先读一遍。"
+  },
+  "commentDraftStop": {
+    "message": "停止"
+  },
+  "commentDraftUnavailable": {
+    "message": "此浏览器没有内置模型，也未设置 AI 提供商。"
+  },
+  "commentDraftUndo": {
+    "message": "撤销"
+  },
+  "commentDraftWorking": {
+    "message": "正在您的设备上撰写…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "正在通过您的 AI 提供商撰写…"
+  },
   "commentDuplicateHide": {
     "message": "隐藏相似评论"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "已屏蔽的评论作者"
+  },
+  "feature_commentDraft_desc": {
+    "message": "在 YouTube 评论框中添加“草稿”按钮。输入几个词，它就会用设备上的 Chrome 内置模型或您设置的 AI 提供商写成一条评论。在您点击“评论”之前，不会发布任何内容。"
+  },
+  "feature_commentDraft_name": {
+    "message": "评论草稿按钮"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "仅通过本地文本比较，将近乎重复的评论折叠到无障碍展开器中。"

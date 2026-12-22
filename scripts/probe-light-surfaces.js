@@ -349,6 +349,7 @@ const STYLE_SOURCES = [
     ['extension/features/filmot-title-restore/index.js', null],
     ['extension/features/watch-later/index.js', null],
     ['extension/features/local-summary/index.js', null],
+    ['extension/features/comment-draft/index.js', null],
     ['extension/features/sponsorblock/index.js', null],
     ['extension/ytkit.js', null],
     // The panel's own sheets load with its module on first open and go in just

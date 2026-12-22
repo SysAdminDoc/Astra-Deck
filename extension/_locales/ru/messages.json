@@ -615,6 +615,39 @@
   "commentCreatorBadge": {
     "message": "Автор"
   },
+  "commentDraftButton": {
+    "message": "Черновик"
+  },
+  "commentDraftButtonTitle": {
+    "message": "Оформляет то, что вы набрали. Публикуете вы сами."
+  },
+  "commentDraftChanged": {
+    "message": "Вы изменили комментарий, поэтому черновик не использован."
+  },
+  "commentDraftEmpty": {
+    "message": "Сначала введите несколько слов, затем нажмите «Черновик»."
+  },
+  "commentDraftFailed": {
+    "message": "Черновик не получился. Ваш текст на месте."
+  },
+  "commentDraftReady": {
+    "message": "Черновик готов. Прочитайте его перед публикацией."
+  },
+  "commentDraftStop": {
+    "message": "Стоп"
+  },
+  "commentDraftUnavailable": {
+    "message": "В этом браузере нет встроенной модели, а поставщик ИИ не настроен."
+  },
+  "commentDraftUndo": {
+    "message": "Отменить"
+  },
+  "commentDraftWorking": {
+    "message": "Пишем на вашем устройстве…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "Пишем с помощью вашего поставщика ИИ…"
+  },
   "commentDuplicateHide": {
     "message": "Скрыть похожие комментарии"
   },
@@ -2628,6 +2661,12 @@
   },
   "feature_commentBlockedAuthors_name": {
     "message": "Заблокированные авторы комментариев"
+  },
+  "feature_commentDraft_desc": {
+    "message": "Добавляет в поле комментария YouTube кнопку «Черновик». Введите несколько слов, и из них получится комментарий: с помощью встроенной модели Chrome на вашем устройстве или настроенного вами поставщика ИИ. Ничего не публикуется, пока вы не нажмёте «Оставить комментарий»."
+  },
+  "feature_commentDraft_name": {
+    "message": "Кнопка черновика комментария"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Сворачивает почти одинаковые комментарии под доступным раскрывающимся блоком, используя только локальное сравнение текста."

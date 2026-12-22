@@ -1847,7 +1847,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 			{ labelKey: 'settingsSectionRecoveryFullscreen', fallback: 'Recovery & fullscreen', match: /.*/ }
 		],
 		Comments: [
-			{ labelKey: 'settingsSectionComposition', fallback: 'Composition', match: /^(hideCommentComposer|hideCommentReplyButton|chatStyleComments)$/ },
+			{ labelKey: 'settingsSectionComposition', fallback: 'Composition', match: /^(hideCommentComposer|hideCommentReplyButton|chatStyleComments|commentDraft)$/ },
 			{ labelKey: 'settingsSectionThreadBehavior', fallback: 'Thread behavior', match: /^(hidePinnedComments|hideCommentDislikeButton|autoExpandComments|commentEnhancements|sortCommentsNewest|creatorCommentHighlight)$/ },
 			{ labelKey: 'settingsSectionDiscoveryTranslation', fallback: 'Discovery & translation', match: /^(commentSearch|commentNavigator|commentTranslate)$/ },
 			{ labelKey: 'settingsSectionFilters', fallback: 'Filters', match: /.*/ }
@@ -14586,6 +14586,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "syncSafePrefsAllowlist", category: "privacy-profiles", type: "array", defaultValue: ["hideCreateButton","hideVoiceSearch","logoToSubscriptions","widenSearchBar","squareSearchBar","squareAvatars","subscriptionsGrid","homepageGridAlign","styledFilterChips","hideSidebar","uiStyle","compactLayout","thinScrollbar","watchPageRestyle","removeAllShorts","redirectShorts","disablePlayOnHover","fullWidthSubscriptions","hideRelatedVideos","expandVideoWidth","hideDescriptionRow","hideVideoEndContent","hideJumpAheadButton","videosPerRow","listFeedLayout","liveLatencyCatchup","liveLatencyTargetSeconds","liveLatencyMaxRate","autoMaxResolution","colorTheme","themeAccentColor","hideVideosFromHome","hideVideosKeywordFilter","hideVideosDurationFilter","hideVideosSubsLoadLimit","hideVideosSubsLoadThreshold","hideVideosRemoveHiddenCards","hideVideosShowFilterReason","hideVideosShowQuickHideButton","markWatchedVideos","hideVideosAllowChannelBlock","hideVideosChannelAllowlist","hideVideosRememberRestoredVideos","hideVideosScopeHome","hideVideosScopeSubscriptions","hideVideosScopeSearch","hideVideosScopeWatch","hideVideosScopeChannels","hideVideosScopeOther","hideVideosLowViewFilter","hideVideosLowViewThreshold","hideVideosSyntheticNarrationFilter","hideVideosLowSignalFilter","hideVideosLowSignalMinViews","hideVideosLowSignalMinAgeDays","hideVideosUploadCadenceFilter","hideVideosUploadCadencePerDay","hideVideosHideLive","hideVideosHideUpcoming","hidePlannedLivestreams","hideVideosHideMixes","hideVideosHidePlaylists","hideVideosHideMovies","hideVideosHideAutoDubbed","hideVideosWatchedRatio","sponsoredContentFilter","hiddenActionButtonsManager","hiddenActionButtons","hiddenPlayerControlsManager","hiddenPlayerControls","hiddenWatchElementsManager","hiddenWatchElements","sponsorBlock","sponsorBlockBaseUrl","sponsorBlockMirrorUrl","sbCat_sponsor","sbCat_intro","sbCat_outro","sbCat_selfpromo","sbCat_interaction","sbCat_music_offtopic","sbCat_preview","sbCat_filler","sbCat_poi_highlight","sbPerChannelProfiles"], risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "advancedLocalPredicate", category: "content-filter", type: "boolean", defaultValue: false, risk: "experimental", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "advancedLocalPredicateCode", category: "content-filter", type: "string", maxLength: 2000, defaultValue: "", risk: "experimental", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "commentDraft", category: "comments", type: "boolean", defaultValue: false, risk: "api", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "commentTranslate", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.54.0" }),
 	Object.freeze({ key: "commentTranslateTarget", category: "comments", type: "string", defaultValue: "auto", enum: COMMENT_TRANSLATE_LANGUAGES, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.54.0" }),
 	Object.freeze({ key: "commentFilterManager", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -20024,8 +20025,8 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: 'https://api.openai.com',
-			purpose: 'BYO-key OpenAI summaries, transcript Q&A, and transcript-translation fallback.',
-			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer'],
+			purpose: 'BYO-key OpenAI summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
+			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
 			credentialsPolicy: 'byo-key',
 			profile: 'github-full',
 			hostGrant: 'runtime-optional',
@@ -20034,8 +20035,8 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: 'https://api.anthropic.com',
-			purpose: 'BYO-key Anthropic summaries, transcript Q&A, and transcript-translation fallback.',
-			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer'],
+			purpose: 'BYO-key Anthropic summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
+			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
 			credentialsPolicy: 'byo-key',
 			profile: 'github-full',
 			hostGrant: 'runtime-optional',
@@ -20044,8 +20045,8 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: 'https://generativelanguage.googleapis.com',
-			purpose: 'BYO-key Gemini summaries, transcript Q&A, and transcript-translation fallback.',
-			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer'],
+			purpose: 'BYO-key Gemini summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
+			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
 			credentialsPolicy: 'byo-key',
 			profile: 'github-full',
 			hostGrant: 'runtime-optional',
@@ -20064,8 +20065,8 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: 'http://127.0.0.1:11434',
-			purpose: 'Local Ollama runtime for offline AI summaries and transcript Q&A.',
-			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa'],
+			purpose: 'Local Ollama runtime for offline AI summaries, transcript Q&A, and comment drafts.',
+			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'commentDraft'],
 			credentialsPolicy: 'local-loopback',
 			profile: 'github-full',
 			hostGrant: 'required',

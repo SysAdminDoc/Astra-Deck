@@ -224,8 +224,8 @@
         }),
         Object.freeze({
             origin: 'https://api.openai.com',
-            purpose: 'BYO-key OpenAI summaries, transcript Q&A, and transcript-translation fallback.',
-            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer'],
+            purpose: 'BYO-key OpenAI summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
+            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
             credentialsPolicy: 'byo-key',
             profile: 'github-full',
             hostGrant: 'runtime-optional',
@@ -234,8 +234,8 @@
         }),
         Object.freeze({
             origin: 'https://api.anthropic.com',
-            purpose: 'BYO-key Anthropic summaries, transcript Q&A, and transcript-translation fallback.',
-            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer'],
+            purpose: 'BYO-key Anthropic summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
+            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
             credentialsPolicy: 'byo-key',
             profile: 'github-full',
             hostGrant: 'runtime-optional',
@@ -244,8 +244,8 @@
         }),
         Object.freeze({
             origin: 'https://generativelanguage.googleapis.com',
-            purpose: 'BYO-key Gemini summaries, transcript Q&A, and transcript-translation fallback.',
-            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer'],
+            purpose: 'BYO-key Gemini summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
+            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
             credentialsPolicy: 'byo-key',
             profile: 'github-full',
             hostGrant: 'runtime-optional',
@@ -264,8 +264,8 @@
         }),
         Object.freeze({
             origin: 'http://127.0.0.1:11434',
-            purpose: 'Local Ollama runtime for offline AI summaries and transcript Q&A.',
-            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa'],
+            purpose: 'Local Ollama runtime for offline AI summaries, transcript Q&A, and comment drafts.',
+            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'commentDraft'],
             credentialsPolicy: 'local-loopback',
             profile: 'github-full',
             hostGrant: 'required',

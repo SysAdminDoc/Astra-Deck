@@ -620,6 +620,39 @@
   "commentCreatorBadge": {
     "message": "OP"
   },
+  "commentDraftButton": {
+    "message": "Draft"
+  },
+  "commentDraftButtonTitle": {
+    "message": "Write up the words you typed. You still post it yourself."
+  },
+  "commentDraftChanged": {
+    "message": "You changed the comment, so the draft wasn’t used."
+  },
+  "commentDraftEmpty": {
+    "message": "Type a few words first, then press Draft."
+  },
+  "commentDraftFailed": {
+    "message": "The draft didn’t work. Your words are still here."
+  },
+  "commentDraftReady": {
+    "message": "Draft ready. Read it over before you post it."
+  },
+  "commentDraftStop": {
+    "message": "Stop"
+  },
+  "commentDraftUnavailable": {
+    "message": "This browser has no built-in model, and no AI provider is set up."
+  },
+  "commentDraftUndo": {
+    "message": "Undo"
+  },
+  "commentDraftWorking": {
+    "message": "Writing on your device…"
+  },
+  "commentDraftWorkingProvider": {
+    "message": "Writing with your AI provider…"
+  },
   "commentDuplicateHide": {
     "message": "Hide similar comments"
   },
@@ -2645,6 +2678,12 @@
   "feature_commentBlockedAuthors_name": {
     "message": "Blocked Comment Authors",
     "description": "Name of the editable list of blocked comment authors."
+  },
+  "feature_commentDraft_desc": {
+    "message": "Adds a Draft button to YouTube’s comment box. Type a few words and it writes them up as a comment, using Chrome’s built-in model on your device or the AI provider you set up. Nothing is posted until you press Comment."
+  },
+  "feature_commentDraft_name": {
+    "message": "Comment Draft Button"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Collapse near-duplicate comments under an accessible expander using local text comparison only."
