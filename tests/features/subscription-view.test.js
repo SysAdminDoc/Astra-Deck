@@ -245,7 +245,7 @@ test('subscriptions selector pack is backed by the captured modern lockup feed',
         'utf8'
     );
     assert.match(source, /Subscriptions - YouTube\.mhtml/);
-    assert.match(source, /ytd-rich-grid-renderer ytd-rich-item-renderer\[lockup\]/);
+    assert.match(source, /ytd-rich-item-renderer yt-lockup-view-model/);
     assert.match(source, /never replace native card semantics or actions/);
 });
 

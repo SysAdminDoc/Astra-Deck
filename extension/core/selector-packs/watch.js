@@ -50,6 +50,7 @@
         }),
         'action.ask': Object.freeze({
             stable: Object.freeze([
+                'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button)',
                 'ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model',
                 'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai])',
                 'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="ask"])'
@@ -108,6 +109,7 @@
         }),
         'element.askButton': Object.freeze({
             stable: Object.freeze([
+                'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model .you-chat-entrypoint-button button',
                 'ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model button',
                 'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai]) button'
             ]),
@@ -118,12 +120,13 @@
         }),
         'element.askAiSurface': Object.freeze({
             stable: Object.freeze([
+                'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button)',
+                'yt-video-description-youchat-section-view-model',
                 'ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model',
                 'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai])',
                 'ytd-reel-shelf-renderer:has([is-ask-ai])'
             ]),
             fallback: Object.freeze([
-                'ytd-video-description-youchat-section-view-model',
                 '[data-ai-surface="ask"]'
             ])
         }),

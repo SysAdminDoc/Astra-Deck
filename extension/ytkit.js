@@ -12750,10 +12750,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         cssFeature('hideMerchShelf', 'Hide Merch Shelf', 'Remove merchandise promotions below videos', 'Watch Page', 'shopping-bag',
             'ytd-merch-shelf-renderer'),
         cssFeature('hideAskAi', t('feature_hideAskAi_name', 'Hide Ask AI'), t('feature_hideAskAi_desc', 'Remove Ask AI buttons and conversational sections'), 'Watch Page', 'bot-off',
-            `ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model,
+            `ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button),
+                    yt-player-quick-action-buttons > .you-chat-entrypoint-button,
+                    yt-video-description-youchat-section-view-model,
+                    ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"],
+                    ytd-popup-container ytd-menu-service-item-renderer:has(path[d^="M12 2a1 1 0 00-1 1 8 8 0 01-8 8 1 1 0 000 2 8 8 0 018 8"]),
+                    ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model,
                     ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai]),
                     ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="ask"]),
-                    ytd-video-description-youchat-section-view-model,
                     ytd-reel-shelf-renderer:has([is-ask-ai]) { display: none !important; }`),
         cssFeature('hideGeminiButtons', t('feature_hideGeminiButtons_name', 'Hide Gemini Buttons'), t('feature_hideGeminiButtons_desc', 'Remove Gemini-branded actions without hiding other AI surfaces'), 'Watch Page', 'sparkles-off',
             `ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="gemini"]),
@@ -13368,8 +13372,6 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'message-circle-off',
             _styleElement: null,
 
-            _tooltipDetailsNeedle: 'people will be able to see that you subscribe to this channel',
-
             _hideNode(node) {
                 if (!(node instanceof Element) || node.dataset.ytkitLiveChatEngagementHidden === '1') return;
                 if (!node.dataset.ytkitLiveChatEngagementDisplay) node.dataset.ytkitLiveChatEngagementDisplay = node.style.display || '';
@@ -13390,32 +13392,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 });
             },
 
-            _shouldHideSubscriberNotice(tooltip) {
-                if (!(tooltip instanceof Element)) return false;
-                const dropdown = tooltip.closest('tp-yt-iron-dropdown');
-                const isLiveChatTooltip = tooltip.classList.contains('yt-live-chat-app')
-                    || dropdown?.classList?.contains('yt-live-chat-app')
-                    || tooltip.closest('.yt-live-chat-app');
-                if (!isLiveChatTooltip) return false;
-
-                const detailsText = tooltip.querySelector('#details-text')?.textContent?.trim().toLowerCase() || '';
-                return detailsText.includes(this._tooltipDetailsNeedle);
-            },
-
             _scan() {
                 document.querySelectorAll('yt-live-chat-viewer-engagement-message-renderer, yt-live-chat-toast-renderer')
                     .forEach((node) => this._hideNode(node));
-
-                document.querySelectorAll('yt-tooltip-renderer').forEach((tooltip) => {
-                    if (!this._shouldHideSubscriberNotice(tooltip)) return;
-                    this._hideNode(tooltip);
-                    const dropdown = tooltip.closest('tp-yt-iron-dropdown');
-                    if (dropdown instanceof Element) this._hideNode(dropdown);
-                });
             },
 
             init() {
-                this._styleElement = injectStyle('yt-live-chat-viewer-engagement-message-renderer,yt-live-chat-toast-renderer', this.id, false);
+                // YouTube's tip bubbles ("people will be able to see that you
+                // subscribe...") are the chat app's own yt-tooltip-renderer in
+                // every language. Hover labels are a different element.
+                this._styleElement = injectStyle('yt-live-chat-viewer-engagement-message-renderer,yt-live-chat-toast-renderer,yt-tooltip-renderer.yt-live-chat-app', this.id, false);
                 this._scan();
                 addMutationRule(this.id, () => this._scan());
             },
@@ -14120,14 +14106,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // "Slow mode is on" and its members-only siblings. The renderer
                 // tag is the only language-independent handle.
                 modeNotices: 'yt-live-chat-mode-change-message-renderer',
-                support: 'yt-live-chat-message-buy-flow-renderer, #product-picker, .yt-live-chat-message-input-renderer[id="picker-buttons"]',
+                support: 'yt-live-chat-message-buy-flow-renderer, #product-picker, #jewels-gifts-button',
                 banner: 'yt-live-chat-banner-renderer',
-                emoji: '#emoji-picker-button, yt-live-chat-message-input-renderer #picker-buttons yt-icon-button',
+                emoji: '#emoji-picker-button, yt-live-chat-message-input-renderer yt-live-chat-icon-toggle-button-renderer#emoji',
                 topFan: 'yt-live-chat-author-badge-renderer[type="member"], yt-live-chat-author-badge-renderer[type="top-gifter"]',
                 superChats: 'yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer',
                 levelUp: 'yt-live-chat-viewer-engagement-message-renderer[engagement-type="VIEWER_ENGAGEMENT_MESSAGE_TYPE_LEVEL_UP"]'
             },
-            _reactionSpammerControlKeys: new Set(['reactions', 'support', 'emoji']),
+            _reactionSpammerControlKeys: new Set(['reactions']),
             init() {
                 const hidden = appState.settings.hiddenChatElements || [];
                 const keepReactionControls = appState.settings.reactionSpammer;

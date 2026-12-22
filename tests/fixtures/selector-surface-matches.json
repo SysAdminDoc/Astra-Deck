@@ -208,6 +208,33 @@
       "elementCount": 3277,
       "stable": [
         {
+          "selector": "ytd-identity-prompt-footer-renderer",
+          "matched": false,
+          "matchCount": 0
+        },
+        {
+          "selector": "ytd-feedback-elicitation-single-question-renderer",
+          "matched": false,
+          "matchCount": 0
+        },
+        {
+          "selector": "ytd-feed-nudge-renderer",
+          "matched": false,
+          "matchCount": 0
+        },
+        {
+          "selector": "ytd-inline-survey-renderer",
+          "matched": false,
+          "matchCount": 0
+        },
+        {
+          "selector": "ytd-single-option-survey-renderer",
+          "matched": false,
+          "matchCount": 0
+        }
+      ],
+      "fallback": [
+        {
           "selector": "ytd-feedback-survey-renderer",
           "matched": false,
           "matchCount": 0
@@ -218,24 +245,7 @@
           "matchCount": 0
         },
         {
-          "selector": "ytd-identity-prompt-footer-renderer",
-          "matched": false,
-          "matchCount": 0
-        }
-      ],
-      "fallback": [
-        {
-          "selector": "ytd-feedback-elicitation-single-question-renderer",
-          "matched": false,
-          "matchCount": 0
-        },
-        {
           "selector": "ytd-feedback-option-renderer",
-          "matched": false,
-          "matchCount": 0
-        },
-        {
-          "selector": "ytd-feed-nudge-renderer",
           "matched": false,
           "matchCount": 0
         }
@@ -1572,6 +1582,33 @@
       "elementCount": 6829,
       "stable": [
         {
+          "selector": "ytd-identity-prompt-footer-renderer",
+          "matched": false,
+          "matchCount": 0
+        },
+        {
+          "selector": "ytd-feedback-elicitation-single-question-renderer",
+          "matched": false,
+          "matchCount": 0
+        },
+        {
+          "selector": "ytd-feed-nudge-renderer",
+          "matched": false,
+          "matchCount": 0
+        },
+        {
+          "selector": "ytd-inline-survey-renderer",
+          "matched": false,
+          "matchCount": 0
+        },
+        {
+          "selector": "ytd-single-option-survey-renderer",
+          "matched": false,
+          "matchCount": 0
+        }
+      ],
+      "fallback": [
+        {
           "selector": "ytd-feedback-survey-renderer",
           "matched": false,
           "matchCount": 0
@@ -1582,24 +1619,7 @@
           "matchCount": 0
         },
         {
-          "selector": "ytd-identity-prompt-footer-renderer",
-          "matched": false,
-          "matchCount": 0
-        }
-      ],
-      "fallback": [
-        {
-          "selector": "ytd-feedback-elicitation-single-question-renderer",
-          "matched": false,
-          "matchCount": 0
-        },
-        {
           "selector": "ytd-feedback-option-renderer",
-          "matched": false,
-          "matchCount": 0
-        },
-        {
-          "selector": "ytd-feed-nudge-renderer",
           "matched": false,
           "matchCount": 0
         }
@@ -1737,11 +1757,6 @@
           "selector": "ytd-browse ytd-rich-grid-renderer",
           "matched": true,
           "matchCount": 1
-        },
-        {
-          "selector": "ytd-rich-grid-renderer ytd-rich-item-renderer[lockup]",
-          "matched": false,
-          "matchCount": 0
         },
         {
           "selector": "ytd-rich-item-renderer yt-lockup-view-model",

@@ -186,7 +186,6 @@
         surface: 'subscriptions',
         stable: Object.freeze([
             'ytd-browse ytd-rich-grid-renderer',
-            'ytd-rich-grid-renderer ytd-rich-item-renderer[lockup]',
             'ytd-rich-item-renderer yt-lockup-view-model'
         ]),
         fallback: Object.freeze([
@@ -194,7 +193,7 @@
             'ytd-section-list-renderer ytd-video-renderer'
         ]),
         captureEvidence: Object.freeze(['Subscriptions - YouTube.mhtml']),
-        lastVerified: '2026-07-14',
+        lastVerified: '2026-12-22',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({
@@ -341,7 +340,7 @@
             'mhtml/YouTube.mhtml',
             'mhtml/SearchResults.mhtml'
         ]),
-        lastVerified: '2026-06-29',
+        lastVerified: '2026-12-22',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Category chips and prompt-generated feed pivots recycle cards without route events.'
@@ -394,16 +393,22 @@
 
     registry.set('feedPrompt', Object.freeze({
         surface: 'feedPrompt',
-        stable: Object.freeze(['ytd-feedback-survey-renderer', 'ytd-feedback-question-renderer', 'ytd-identity-prompt-footer-renderer']),
-        fallback: Object.freeze(['ytd-feedback-elicitation-single-question-renderer', 'ytd-feedback-option-renderer', 'ytd-feed-nudge-renderer']),
+        stable: Object.freeze([
+            'ytd-identity-prompt-footer-renderer',
+            'ytd-feedback-elicitation-single-question-renderer',
+            'ytd-feed-nudge-renderer',
+            'ytd-inline-survey-renderer',
+            'ytd-single-option-survey-renderer'
+        ]),
+        fallback: Object.freeze(['ytd-feedback-survey-renderer', 'ytd-feedback-question-renderer', 'ytd-feedback-option-renderer']),
         captureEvidence: Object.freeze([
             'mhtml/YouTube.mhtml',
             'mhtml/SearchResults.mhtml'
         ]),
-        lastVerified: '2026-06-29',
+        lastVerified: '2026-12-22',
         highChurn: true,
         needsFreshCapture: false,
-        notes: 'Prompt, survey, and identity-nudge feed inserts are tracked as their own high-churn surface.'
+        notes: 'Prompt, survey, and identity-nudge feed inserts are tracked as their own high-churn surface. Checked against the elements the signed-in page registers; YouTube served no prompt that day.'
     }));
 })();
 
@@ -598,6 +603,7 @@
         }),
         'action.ask': Object.freeze({
             stable: Object.freeze([
+                'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button)',
                 'ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model',
                 'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai])',
                 'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="ask"])'
@@ -656,6 +662,7 @@
         }),
         'element.askButton': Object.freeze({
             stable: Object.freeze([
+                'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model .you-chat-entrypoint-button button',
                 'ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model button',
                 'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai]) button'
             ]),
@@ -666,12 +673,13 @@
         }),
         'element.askAiSurface': Object.freeze({
             stable: Object.freeze([
+                'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button)',
+                'yt-video-description-youchat-section-view-model',
                 'ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model',
                 'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai])',
                 'ytd-reel-shelf-renderer:has([is-ask-ai])'
             ]),
             fallback: Object.freeze([
-                'ytd-video-description-youchat-section-view-model',
                 '[data-ai-surface="ask"]'
             ])
         }),
@@ -1105,7 +1113,7 @@
             'mhtml/WatchPage.mhtml',
             'Worldwide Societal Collapse... - YouTube.mhtml'
         ]),
-        lastVerified: '2026-05-19',
+        lastVerified: '2026-12-22',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Prefer structural lookup below ytd-comments.'
@@ -1356,7 +1364,7 @@
             'mhtml/WatchPage.mhtml',
             'mhtml/YouTube.mhtml'
         ]),
-        lastVerified: '2026-05-19',
+        lastVerified: '2026-12-22',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Wait for popup menu root before sorting or transforming notifications.'

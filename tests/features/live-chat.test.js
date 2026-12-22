@@ -55,18 +55,16 @@ test('the module and the monolith agree on every chat element selector they shar
     }
 });
 
-test('live-chat subscribe-tooltip match is not English-only', () => {
-    // The sentence match hid nothing on the ten non-English locales.
-    const source = fs.readFileSync(
-        path.join(__dirname, '..', '..', 'extension', 'features', 'live-chat', 'index.js'), 'utf8');
-
-    const tooltipStart = source.indexOf('const engagementAnchored');
-    assert.ok(tooltipStart > -1, 'the tooltip check must have a structural path');
-    const tooltip = source.slice(tooltipStart - 400, tooltipStart + 700);
-    assert.match(tooltip, /yt-live-chat-viewer-engagement-message-renderer/,
-        'a tooltip anchored to an engagement message must be recognized in any language');
-    assert.match(tooltip, /people will be able to see that you subscribe to this channel/,
-        'the English phrase stays as a fallback for other layouts');
+test('Emoji and Super Chat each name their own control, and neither takes the reactions', () => {
+    for (const [key, table] of Object.entries(readChatSelectorTables())) {
+        // Signed in, 2026-12-22: #product-picker is the Super Chat button and
+        // #jewels-gifts-button the gifts one. The old Emoji rule hid Super Chat.
+        assert.match(table.support, /#product-picker/, key);
+        assert.match(table.support, /#jewels-gifts-button/, key);
+        assert.match(table.emoji, /#emoji-picker-button/, key);
+        assert.doesNotMatch(table.emoji, /product-picker|jewels/, key);
+        assert.doesNotMatch(`${table.support} ${table.emoji}`, /#picker-buttons|#reaction-control-panel/, key);
+    }
 });
 
 test('recycled chat renderers re-evaluate instead of keeping the previous message verdict', () => {

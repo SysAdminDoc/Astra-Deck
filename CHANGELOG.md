@@ -10,6 +10,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Local Summary now works with no AI model and no API key. When Chrome's built-in model isn't there and you haven't set up a provider, it picks key lines from the captions on your device, word for word, with timestamps you can click to jump to that moment. That covers Firefox and most userscript installs, where the button used to end in a missing key error.
 
 ### Fixed
+- Hide Ask AI works again. YouTube rebuilt the Ask button and its panel, and the setting missed all of it. It now covers the button under the video and in the player, the card in the description, the panel itself, and the row that shows up in the "..." menu on a narrow window.
+- In Hide Chat Elements, Emoji Button hid the Super Chat button instead of the emoji one, and Support Buttons took the emoji button and the reactions down with it. Each one hides only its own buttons now. If you had Support Buttons on and miss the old look, Reactions has its own checkbox.
+- Hide Chat Engagement now hides live chat's popup tips in every language. It only recognized one English sentence before.
 - Local Summary only read the first few minutes of a long video, because the text it gave Chrome's model was cut at 4,000 characters. It now sends the strongest passages from the whole video.
 - Local Summary no longer hands off to an AI provider that has no key saved, or one your privacy profile blocks.
 - The Study / Work Export buttons keep their pill style when Local Summary is turned off.

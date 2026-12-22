@@ -46,7 +46,7 @@
             'mhtml/WatchPage.mhtml',
             'mhtml/YouTube.mhtml'
         ]),
-        lastVerified: '2026-05-19',
+        lastVerified: '2026-12-22',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Wait for popup menu root before sorting or transforming notifications.'

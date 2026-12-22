@@ -20,7 +20,7 @@
             'mhtml/YouTube.mhtml',
             'mhtml/SearchResults.mhtml'
         ]),
-        lastVerified: '2026-06-29',
+        lastVerified: '2026-12-22',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Category chips and prompt-generated feed pivots recycle cards without route events.'

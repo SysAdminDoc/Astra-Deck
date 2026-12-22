@@ -37,9 +37,9 @@
         polls: 'yt-live-chat-poll-renderer, yt-live-chat-banner-manager, yt-live-chat-action-panel-renderer:has(yt-live-chat-poll-renderer)',
         ticker: 'yt-live-chat-ticker-renderer',
         leaderboard: 'yt-live-chat-participant-list-renderer, yt-pdg-buy-flow-renderer, yt-live-chat-header-renderer #viewer-leaderboard-entry-point',
-        support: 'yt-live-chat-message-buy-flow-renderer, #product-picker, .yt-live-chat-message-input-renderer[id="picker-buttons"]',
+        support: 'yt-live-chat-message-buy-flow-renderer, #product-picker, #jewels-gifts-button',
         banner: 'yt-live-chat-banner-renderer',
-        emoji: '#emoji-picker-button, yt-live-chat-message-input-renderer #picker-buttons yt-icon-button',
+        emoji: '#emoji-picker-button, yt-live-chat-message-input-renderer yt-live-chat-icon-toggle-button-renderer#emoji',
         topFan: 'yt-live-chat-author-badge-renderer[type="member"], yt-live-chat-author-badge-renderer[type="top-gifter"]',
         superChats: 'yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer',
         levelUp: 'yt-live-chat-viewer-engagement-message-renderer[engagement-type="VIEWER_ENGAGEMENT_MESSAGE_TYPE_LEVEL_UP"]',
@@ -49,7 +49,7 @@
         // in every locale but English.
         modeNotices: 'yt-live-chat-mode-change-message-renderer'
     });
-    const REACTION_DEPENDENT_CONTROLS = new Set(['reactions', 'support', 'emoji']);
+    const REACTION_DEPENDENT_CONTROLS = new Set(['reactions']);
     const FALLBACK_DEFAULTS = Object.freeze({
         hideLiveChatEngagement: true,
         premiumLiveChat: true,
@@ -179,22 +179,6 @@
             if (!settings.hideLiveChatEngagement) return;
             doc.querySelectorAll('yt-live-chat-viewer-engagement-message-renderer, yt-live-chat-toast-renderer')
                 .forEach(hideEngagementNode);
-            doc.querySelectorAll('yt-tooltip-renderer').forEach((tooltip) => {
-                const details = tooltip.querySelector?.('#details-text')?.textContent?.trim().toLowerCase() || '';
-                const inChat = tooltip.classList?.contains('yt-live-chat-app')
-                    || tooltip.closest?.('.yt-live-chat-app, tp-yt-iron-dropdown.yt-live-chat-app');
-                if (!inChat) return;
-                // The sentence match is English-only, so this hid nothing on the
-                // ten other shipped locales. A tooltip anchored to an engagement
-                // message is engagement chrome in any language; the phrase stays
-                // as a fallback for layouts that render the tooltip elsewhere.
-                const engagementAnchored = !!tooltip.closest?.('yt-live-chat-viewer-engagement-message-renderer')
-                    || !!tooltip.parentElement?.querySelector?.('yt-live-chat-viewer-engagement-message-renderer');
-                if (!engagementAnchored
-                    && !details.includes('people will be able to see that you subscribe to this channel')) return;
-                hideEngagementNode(tooltip);
-                hideEngagementNode(tooltip.closest?.('tp-yt-iron-dropdown'));
-            });
         }
 
         function restorePremiumMessages() {
@@ -551,9 +535,12 @@
         }
 
         function applyStyles() {
+            // YouTube's tip bubbles ("people will be able to see that you
+            // subscribe...") are the chat app's own yt-tooltip-renderer in every
+            // language. Hover labels are a different element, tp-yt-paper-tooltip.
             setStyle(
                 'hideLiveChatEngagement',
-                'yt-live-chat-viewer-engagement-message-renderer, yt-live-chat-toast-renderer',
+                'yt-live-chat-viewer-engagement-message-renderer, yt-live-chat-toast-renderer, yt-tooltip-renderer.yt-live-chat-app',
                 settings.hideLiveChatEngagement,
                 false
             );

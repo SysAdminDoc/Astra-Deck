@@ -81,6 +81,24 @@ test('combined AI CSS is split without cross-hiding the independent surfaces', (
     assert.doesNotMatch(context, /conversational-ui-watch-metadata-button-view-model|is-ask-ai|target-id\*="summary"/);
 });
 
+test('Hide Ask AI reaches every place the watch page puts it, by names that are not words', () => {
+    // Read signed in with a Japanese page, 2026-12-22.
+    for (const surface of [
+        'ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button)',
+        'yt-player-quick-action-buttons > .you-chat-entrypoint-button',
+        'yt-video-description-youchat-section-view-model',
+        'ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"]',
+        // On a narrow window the button moves into the "..." menu, where only its icon names it.
+        'ytd-popup-container ytd-menu-service-item-renderer:has(path[d^="M12 2a1 1 0 00-1 1 8 8 0 01-8 8 1 1 0 000 2 8 8 0 018 8"])'
+    ]) {
+        assert.ok(featureBlock('hideAskAi').includes(surface), surface);
+        assert.ok(earlyCss.includes(`body.ytkit-hideAskAi ${surface}`), surface);
+    }
+    const ask = loadSelectorPacks().get('watch').hooks;
+    assert.match(ask['element.askButton'].stable[0], /\.you-chat-entrypoint-button button$/);
+    assert.match(ask['action.ask'].stable[0], /you-chat-entrypoint-button/);
+});
+
 test('Hide AI Summary reaches the Summary row on search results and leaves chapter rows', () => {
     // Captured live 2026-10-31, signed out: both rows are this tag, only the AI
     // one carries the attribute, and it doesn't depend on the page's language.

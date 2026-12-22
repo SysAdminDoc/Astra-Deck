@@ -89,10 +89,14 @@ body.ytkit-hideRelatedVideos ytd-watch-next-secondary-results-renderer {
 /* AI surfaces — each policy has its own body class so users can keep
  * summaries, Ask, Gemini, or context panels independently. The structural
  * tokens mirror the capture-backed selector packs. */
+body.ytkit-hideAskAi ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button),
+body.ytkit-hideAskAi yt-player-quick-action-buttons > .you-chat-entrypoint-button,
+body.ytkit-hideAskAi yt-video-description-youchat-section-view-model,
+body.ytkit-hideAskAi ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"],
+body.ytkit-hideAskAi ytd-popup-container ytd-menu-service-item-renderer:has(path[d^="M12 2a1 1 0 00-1 1 8 8 0 01-8 8 1 1 0 000 2 8 8 0 018 8"]),
 body.ytkit-hideAskAi ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model,
 body.ytkit-hideAskAi ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai]),
 body.ytkit-hideAskAi ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="ask"]),
-body.ytkit-hideAskAi ytd-video-description-youchat-section-view-model,
 body.ytkit-hideAskAi ytd-reel-shelf-renderer:has([is-ask-ai]) {
     display: none !important;
 }

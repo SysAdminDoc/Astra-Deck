@@ -345,10 +345,8 @@ test('hideLiveChatEngagement also suppresses the subscriber-visibility live chat
     const block = source.slice(start, end);
     assert.ok(block.includes('yt-live-chat-viewer-engagement-message-renderer, yt-live-chat-toast-renderer'),
         'hideLiveChatEngagement should still hide the broad live chat engagement surfaces');
-    assert.ok(block.includes('people will be able to see that you subscribe to this channel'),
-        'hideLiveChatEngagement should target the subscriber-visibility tooltip copy');
-    assert.ok(block.includes("tooltip.closest('tp-yt-iron-dropdown')"),
-        'hideLiveChatEngagement should hide the live chat tooltip container, not just the tooltip node');
+    assert.ok(block.includes('yt-tooltip-renderer.yt-live-chat-app'),
+        'hideLiveChatEngagement should hide the chat app\'s own popup tips, whatever language they are in');
     assert.ok(block.includes('addMutationRule(this.id'),
         'hideLiveChatEngagement should rescan for tooltip popups that appear on hover');
 });
@@ -419,8 +417,8 @@ test('reaction spammer restores styled live chat reactions and ports the userscr
         'reaction spammer must initialize in the dedicated live_chat frame bootstrap path');
     assert.match(source, /merged\.hiddenChatElements\s*=\s*merged\.hiddenChatElements\.filter\(key\s*=>\s*key\s*!==\s*'reactions'\)/,
         'settings load should remove stale hidden reaction-panel defaults when reactionSpammer is enabled');
-    assert.ok(source.includes("_reactionSpammerControlKeys: new Set(['reactions', 'support', 'emoji'])"),
-        'hiddenChatElementsManager should keep composer controls visible while reactionSpammer is enabled');
+    assert.ok(source.includes("_reactionSpammerControlKeys: new Set(['reactions'])"),
+        'the reaction control stays while reactionSpammer is on, and Emoji and Support still hide their own');
     assert.match(source, /keepReactionControls\s*&&\s*this\._reactionSpammerControlKeys\.has\(key\)/,
         'hiddenChatElementsManager should not hide reaction-dependent live chat controls while reactionSpammer is enabled');
 });

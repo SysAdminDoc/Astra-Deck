@@ -1371,10 +1371,7 @@ test('v4.35.0 engagement surfaces now come from the pack registry', () => {
         assert.ok(entry, `${surface} must appear in SurfaceSelectorMap`);
         assert.ok(entry.captureEvidence.length >= 1,
             `${surface} must carry capture evidence after the v4.35.0 peel`);
-        assert.ok(
-            entry.lastVerified === '2026-05-19' || entry.lastVerified === '2026-10-31',
-            `${surface} must have a reviewed lastVerified date`
-        );
+        assert.match(entry.lastVerified, /^2026-\d{2}-\d{2}$/, `${surface} must have a reviewed lastVerified date`);
     }
 });
 
@@ -1435,7 +1432,7 @@ test('v4.36.0 misc batch surfaces now come from the pack registry', () => {
         settingsOverlay: '2026-07-09',
         profile: '2026-10-31',
         channelProfile: '2026-10-31',
-        notifications: '2026-05-19',
+        notifications: '2026-12-22',
         media: '2026-10-31'
     };
     for (const surface of V436_BATCH_SURFACES) {

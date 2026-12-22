@@ -23,7 +23,7 @@
             'mhtml/WatchPage.mhtml',
             'Worldwide Societal Collapse... - YouTube.mhtml'
         ]),
-        lastVerified: '2026-05-19',
+        lastVerified: '2026-12-22',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Prefer structural lookup below ytd-comments.'

@@ -9,7 +9,6 @@
         surface: 'subscriptions',
         stable: Object.freeze([
             'ytd-browse ytd-rich-grid-renderer',
-            'ytd-rich-grid-renderer ytd-rich-item-renderer[lockup]',
             'ytd-rich-item-renderer yt-lockup-view-model'
         ]),
         fallback: Object.freeze([
@@ -17,7 +16,7 @@
             'ytd-section-list-renderer ytd-video-renderer'
         ]),
         captureEvidence: Object.freeze(['Subscriptions - YouTube.mhtml']),
-        lastVerified: '2026-07-14',
+        lastVerified: '2026-12-22',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({
