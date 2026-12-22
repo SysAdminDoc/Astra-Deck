@@ -479,24 +479,24 @@ button {
 
 @media (prefers-color-scheme: light) {
   .sp-empty[data-state="error"] {
-    color: #991b1b;
+    color: var(--error);
     border-color: rgba(185, 28, 28, 0.32);
     background:
       linear-gradient(180deg, rgba(185, 28, 28, 0.08), rgba(185, 28, 28, 0.03)),
-      var(--surface-raised, #ffffff);
+      var(--surface-raised);
   }
 
   .sp-empty[data-state="error"] .sp-empty-icon {
     border-color: rgba(185, 28, 28, 0.35);
     background: rgba(185, 28, 28, 0.1);
-    color: #991b1b;
+    color: var(--error);
   }
 
   .sp-setting-row[data-error="true"] {
     border-color: rgba(185, 28, 28, 0.42);
     background:
       linear-gradient(180deg, rgba(185, 28, 28, 0.08), rgba(185, 28, 28, 0.03)),
-      var(--surface-raised, #ffffff);
+      var(--surface-raised);
   }
 }
 

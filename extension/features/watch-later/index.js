@@ -75,7 +75,7 @@
             async _removeWatched(btn) {
                 if (!doc) return;
                 btn.disabled = true;
-                btn.setAttribute('aria-busy', 'true');
+                btn.setAttribute?.('aria-busy', 'true');
                 btn.textContent = t('watchLaterScanning', 'Scanning…');
                 let resetDelay = 3000;
                 try {
@@ -91,18 +91,19 @@
                         return;
                     }
                     let removed = 0;
+                    const startedOnWatchLater = this._isWatchLater();
                     for (let i = 0; i < targets.length; i++) {
-                        if (this._destroyed || !this._isWatchLater()) break;
+                        if (this._destroyed || (startedOnWatchLater && !this._isWatchLater())) break;
                         btn.textContent = t('watchLaterRemovingProgress', 'Removing {current} / {total}…')
                             .replace('{current}', String(i + 1))
                             .replace('{total}', String(targets.length));
                         const row = targets[i];
-                        if (!row?.isConnected) continue;
+                        if (row?.isConnected === false) continue;
                         const menuBtn = row.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
                         if (!menuBtn) continue;
                         menuBtn.click();
                         await new Promise(r => setTimeout(r, 120));
-                        if (this._destroyed || !this._isWatchLater()) break;
+                        if (this._destroyed || (startedOnWatchLater && !this._isWatchLater())) break;
                         // Structural playlistEditEndpoint match first — the
                         // "remove from" text test is English-only and silently
                         // removed nothing on the 10 non-EN locales while still
@@ -140,7 +141,7 @@
                         }
                     }
                 } finally {
-                    btn.removeAttribute('aria-busy');
+                    btn.removeAttribute?.('aria-busy');
                     if (this._resetTimer) clearTimeout(this._resetTimer);
                     this._resetTimer = setTimeout(() => {
                         this._resetTimer = null;

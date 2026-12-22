@@ -1048,13 +1048,13 @@
                         display: none !important;
                     }
 
-                    html {
+                    #comments {
                         --ytkit-reply-bg: rgba(255, 255, 255, 0.04);
                         --ytkit-reply-bg-focus: rgba(255, 255, 255, 0.06);
                         --ytkit-reply-text: rgba(255, 255, 255, 0.85);
                     }
 
-                    html:not([dark]) {
+                    html:not([dark]) #comments {
                         --ytkit-reply-bg: var(--ytkit-premium-panel, #ffffff);
                         --ytkit-reply-bg-focus: var(--ytkit-premium-panel, #ffffff);
                         --ytkit-reply-text: var(--ytkit-premium-text, #0f172a);

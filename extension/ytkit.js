@@ -11169,13 +11169,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         display: none !important;
                     }
 
-                    html {
+                    #comments {
                         --ytkit-reply-bg: rgba(255, 255, 255, 0.04);
                         --ytkit-reply-bg-focus: rgba(255, 255, 255, 0.06);
                         --ytkit-reply-text: rgba(255, 255, 255, 0.85);
                     }
 
-                    html:not([dark]) {
+                    html:not([dark]) #comments {
                         --ytkit-reply-bg: var(--ytkit-premium-panel, #ffffff);
                         --ytkit-reply-bg-focus: var(--ytkit-premium-panel, #ffffff);
                         --ytkit-reply-text: var(--ytkit-premium-text, #0f172a);
@@ -18971,14 +18971,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 chip.className = 'ytkit-sleep-timer-chip';
                 chip.style.cssText = 'position:absolute;right:12px;bottom:64px;background:rgba(20,20,28,0.92);color:#cdd6f4;padding:6px 10px;border-radius:8px;font:12px/1.2 system-ui;display:flex;align-items:center;gap:8px;z-index:2147483640;backdrop-filter: none;';
                 // Lifecycle changes (start, extend, cancel, elapsed) announce
-                // via announceA11y(); omit aria-live on the 1 Hz countdown chip
-                // so screen readers are not interrupted every second.
-                chip.setAttribute('role', 'timer');
+                // via announceA11y(); keep aria-live="off" on the 1 Hz clock
+                // span so screen readers are not interrupted every second.
+                chip.setAttribute('role', 'status');
+                chip.setAttribute('aria-live', 'polite');
 
                 const label = document.createElement('span');
                 label.textContent = t('sleepTimerChipLabel', 'Sleep:');
                 const time = document.createElement('span');
                 time.className = 'sleep-time';
+                time.setAttribute('aria-live', 'off');
                 time.style.cssText = 'font-variant-numeric:tabular-nums;font-weight:600;';
                 time.textContent = this._formatRemaining(this._endsAt - Date.now());
 
@@ -41398,10 +41400,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const id = getVideoId?.() || '';
                     const copyUrl = (text) => {
                         if (!text || !navigator.clipboard?.writeText) return;
-                        Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(
-                            () => typeof showToast === 'function' && showToast(t('playlistCopied', 'Copied'), '#22c55e', { duration: 2 }),
-                            () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
-                        );
+                        try {
+                            Promise.resolve(navigator.clipboard.writeText(text)).then(
+                                () => typeof showToast === 'function' && showToast(t('playlistCopied', 'Copied'), '#22c55e', { duration: 2 }),
+                                () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
+                            );
+                        } catch (_) {
+                            if (typeof showToast === 'function') showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 });
+                        }
                     };
                     items.push({ label: t('astraContextCopyVideoUrl', 'Copy video URL'), action: () => copyUrl(`https://youtu.be/${id}`) });
                     items.push({ label: t('astraContextCopyTimestamp', 'Copy timestamp link'), action: () => {
@@ -41422,10 +41428,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     items.push({ label: t('astraContextCopyCardUrl', 'Copy card URL'), action: () => {
                         const link = card.querySelector('a[href*="/watch"]');
                         if (link && navigator.clipboard?.writeText) {
-                            Promise.resolve().then(() => navigator.clipboard.writeText(link.href)).then(
-                                () => typeof showToast === 'function' && showToast(t('playlistCopied', 'Copied'), '#22c55e', { duration: 2 }),
-                                () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
-                            );
+                            try {
+                                Promise.resolve(navigator.clipboard.writeText(link.href)).then(
+                                    () => typeof showToast === 'function' && showToast(t('playlistCopied', 'Copied'), '#22c55e', { duration: 2 }),
+                                    () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
+                                );
+                            } catch (_) {
+                                if (typeof showToast === 'function') showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 });
+                            }
                         }
                     }});
                 }

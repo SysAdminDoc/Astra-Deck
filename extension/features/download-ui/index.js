@@ -4005,6 +4005,8 @@
             pages: [PageTypes.WATCH],
             _btn: null,
             _panel: null,
+            _returnFocus: null,
+            _escHandler: null,
             _styleElement: null,
             _navTimer: null,
 

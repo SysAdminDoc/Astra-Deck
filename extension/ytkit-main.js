@@ -1883,18 +1883,21 @@
         }
     }
 
+    function onShorts() {
+        return typeof location !== 'undefined' && String(location.pathname || '').indexOf('/shorts/') === 0;
+    }
+
     function player() {
-        if (typeof location !== 'undefined' && typeof location.pathname === 'string' && location.pathname.indexOf('/shorts/') === 0) {
+        if (onShorts()) {
             return document.getElementById('shorts-player')
                 || document.querySelector('ytd-reel-video-renderer[is-active] .html5-video-player')
-                || document.getElementById('movie_player')
-                || document.querySelector('.html5-video-player');
+                || document.getElementById('movie_player') || document.querySelector('.html5-video-player');
         }
         return document.getElementById('movie_player') || document.querySelector('.html5-video-player');
     }
 
     function mainVideo() {
-        if (typeof location !== 'undefined' && typeof location.pathname === 'string' && location.pathname.indexOf('/shorts/') === 0) {
+        if (onShorts()) {
             return document.querySelector('ytd-reel-video-renderer[is-active] video.html5-main-video')
                 || document.querySelector('#shorts-player video.html5-main-video')
                 || document.querySelector('.html5-main-video');

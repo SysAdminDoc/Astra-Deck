@@ -3816,12 +3816,16 @@ test('downloadStreamLinksPanel reads ytInitialPlayerResponse and supports adapti
         'must extract legacy combined formats');
     assert.match(block, /'SABR-only'/,
         'must render a SABR-only label when f.url is missing');
+    const closeIdx = block.indexOf('_closePanel(');
+    assert.ok(closeIdx > -1, '_closePanel helper must exist');
+    assert.match(block.slice(closeIdx, closeIdx + 600), /_panel\?\.remove\(\)/,
+        '_closePanel() must remove the panel');
     const destroyIdx = block.indexOf('destroy()');
     const destroyBlock = block.slice(destroyIdx, destroyIdx + 1500);
     assert.match(destroyBlock, /_btn\?\.remove\(\)/,
         'destroy() must remove the toolbar button');
-    assert.match(destroyBlock, /_panel\?\.remove\(\)/,
-        'destroy() must remove the panel');
+    assert.match(destroyBlock, /_closePanel\(\{\s*restoreFocus:\s*false\s*\}\)/,
+        'destroy() must close and remove the panel');
 });
 
 test('downloadCobaltFallback gates on github-full profile and only fires when downloader is offline', () => {

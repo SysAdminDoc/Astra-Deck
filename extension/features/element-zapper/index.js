@@ -449,10 +449,13 @@
                 picker.highlight.remove();
                 picker.hint.remove();
                 const target = picker.returnFocus;
+                const parentDialog = target?.closest?.('dialog');
+                const insideClosedDialog = Boolean(parentDialog && !parentDialog.open && !parentDialog.hasAttribute?.('open'));
                 const targetUsable = target
                     && target !== documentRef?.body
                     && target.isConnected !== false
-                    && !target.closest?.('dialog:not([open]), [inert]');
+                    && !insideClosedDialog
+                    && !target.closest?.('[inert]');
                 const fallback = targetUsable
                     ? target
                     : documentRef?.querySelector?.('#ytkit-watch-btn, #ytkit-masthead-btn');

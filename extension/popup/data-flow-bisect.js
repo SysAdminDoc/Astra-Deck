@@ -544,11 +544,17 @@ let _bisectBusy = false;
 
 function setBisectControlsBusy(busy) {
     _bisectBusy = Boolean(busy);
-    for (const button of [bisectStart, bisectYes, bisectNo, bisectAbort]) {
+    const controls = [
+        typeof bisectStart !== 'undefined' ? bisectStart : null,
+        typeof bisectYes !== 'undefined' ? bisectYes : null,
+        typeof bisectNo !== 'undefined' ? bisectNo : null,
+        typeof bisectAbort !== 'undefined' ? bisectAbort : null
+    ];
+    for (const button of controls) {
         if (!button) continue;
         button.disabled = _bisectBusy;
-        if (_bisectBusy) button.setAttribute('aria-busy', 'true');
-        else button.removeAttribute('aria-busy');
+        if (_bisectBusy) button.setAttribute?.('aria-busy', 'true');
+        else button.removeAttribute?.('aria-busy');
     }
 }
 

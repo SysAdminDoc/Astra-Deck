@@ -1039,11 +1039,6 @@ function renderConnectivityState() {
         if (host?.removeAttribute) host.removeAttribute('data-offline');
         return false;
     }
-    if (banner) {
-        notice?.remove();
-        if (host?.dataset) host.dataset.offline = 'true';
-        return true;
-    }
     if (!notice && host) {
         notice = document.createElement('p');
         notice.className = 'connectivity-notice';

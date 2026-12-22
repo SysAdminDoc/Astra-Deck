@@ -570,5 +570,5 @@ test('buildPremiumCommentsCss and buildPremiumInteractionCss provide light-theme
     assert.match(interactionCss, /html:not\(\[dark\]\)\s+#comments ytd-comment-simplebox-renderer #placeholder-area/);
     assert.match(interactionCss, /html:not\(\[dark\]\):not\(\.ytkit-watch-restyle\)\s+#comments ytd-comment-engagement-bar #toolbar button:hover/);
     assert.match(interactionCss, /svg\[fill="none"\], svg\[fill="none"\] path, path\[fill="none"\]\)[\s\S]*fill: none !important/);
-    assert.match(interactionCss, /html:not\(\[dark\]\)\s*\{[\s\S]*--ytkit-reply-text:/);
+    assert.match(interactionCss, /html:not\(\[dark\]\)\s+#comments\s*\{[\s\S]*--ytkit-reply-text:/);
 });
