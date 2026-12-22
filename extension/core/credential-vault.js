@@ -187,34 +187,37 @@
                 throw new Error('Credential must be 1-4096 characters without control characters.');
             }
             bumpGeneration(normalized);
-            let previousPersisted = '';
-            let hasPreviousSnapshot = false;
-            try {
-                previousPersisted = await persistentStore.get(normalized);
-                hasPreviousSnapshot = true;
-            } catch (_) {
-                // reason: pre-read is best-effort for rollback only
-            }
             try {
                 if (setOptions.remember === true) {
+                    let previousPersisted = '';
+                    let hasPreviousSnapshot = false;
+                    try {
+                        previousPersisted = await persistentStore.get(normalized);
+                        hasPreviousSnapshot = true;
+                    } catch (_) {
+                        // reason: pre-read is best-effort for rollback only
+                    }
                     // Persistent write first: a failed remember operation must not
                     // delete or supersede the legacy durable copy during migration.
                     await persistentStore.set(normalized, value);
-                } else {
-                    await persistentStore.delete(normalized);
-                }
-                try {
-                    await sessionSet(normalized, value);
-                } catch (sessionError) {
-                    if (hasPreviousSnapshot) {
-                        try {
-                            if (previousPersisted) await persistentStore.set(normalized, previousPersisted);
-                            else await persistentStore.delete(normalized);
-                        } catch (_) {
-                            // reason: best-effort rollback of durable store when session write fails
+                    try {
+                        await sessionSet(normalized, value);
+                    } catch (sessionError) {
+                        if (hasPreviousSnapshot) {
+                            try {
+                                if (previousPersisted) await persistentStore.set(normalized, previousPersisted);
+                                else await persistentStore.delete(normalized);
+                            } catch (_) {
+                                // reason: best-effort rollback of durable store when session write fails
+                            }
                         }
+                        throw sessionError;
                     }
-                    throw sessionError;
+                } else {
+                    // Session write first so a session failure never deletes an
+                    // existing durable credential (and never blocks on persistent reads).
+                    await sessionSet(normalized, value);
+                    await persistentStore.delete(normalized);
                 }
             } finally {
                 bumpGeneration(normalized);

@@ -19350,30 +19350,31 @@ __astraDeckRegistry["core/credential-vault.js"] = function (globalThis, self, wi
 				throw new Error('Credential must be 1-4096 characters without control characters.');
 			}
 			bumpGeneration(normalized);
-			let previousPersisted = '';
-			let hasPreviousSnapshot = false;
-			try {
-				previousPersisted = await persistentStore.get(normalized);
-				hasPreviousSnapshot = true;
-			} catch (_) {
-			}
 			try {
 				if (setOptions.remember === true) {
-					await persistentStore.set(normalized, value);
-				} else {
-					await persistentStore.delete(normalized);
-				}
-				try {
-					await sessionSet(normalized, value);
-				} catch (sessionError) {
-					if (hasPreviousSnapshot) {
-						try {
-							if (previousPersisted) await persistentStore.set(normalized, previousPersisted);
-							else await persistentStore.delete(normalized);
-						} catch (_) {
-						}
+					let previousPersisted = '';
+					let hasPreviousSnapshot = false;
+					try {
+						previousPersisted = await persistentStore.get(normalized);
+						hasPreviousSnapshot = true;
+					} catch (_) {
 					}
-					throw sessionError;
+					await persistentStore.set(normalized, value);
+					try {
+						await sessionSet(normalized, value);
+					} catch (sessionError) {
+						if (hasPreviousSnapshot) {
+							try {
+								if (previousPersisted) await persistentStore.set(normalized, previousPersisted);
+								else await persistentStore.delete(normalized);
+							} catch (_) {
+							}
+						}
+						throw sessionError;
+					}
+				} else {
+					await sessionSet(normalized, value);
+					await persistentStore.delete(normalized);
 				}
 			} finally {
 				bumpGeneration(normalized);
