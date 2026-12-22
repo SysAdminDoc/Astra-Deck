@@ -3033,7 +3033,8 @@
                 rename.textContent = t('subscriptionGroupRename', 'Rename');
                 rename.setAttribute('aria-label', t('subscriptionGroupRenameAriaTpl', 'Rename the group {group}')
                     .replace('{group}', () => group.name || groupId));
-                rename.addEventListener('click', () => this._renameGroup(groupId));
+                rename.setAttribute('aria-haspopup', 'dialog');
+                rename.addEventListener('click', () => this._renameGroup(groupId, rename));
 
                 const remove = document.createElement('button');
                 remove.type = 'button';
@@ -3090,28 +3091,113 @@
                 if (firstFocusable) try { firstFocusable.focus(); } catch { /* reason: focus is best-effort on detached re-renders */ }
             },
 
-            _renameGroup(groupId) {
+            _renameGroup(groupId, anchorEl = null) {
                 const groups = this._readGroups();
                 const group = groups[groupId];
-                if (!group) return;
+                if (!group) return null;
                 const current = group.name || groupId;
-                const raw = typeof prompt === 'function'
-                    ? prompt(t('subscriptionGroupRenamePrompt', 'New name for this group'), current)
-                    : null;
-                if (raw === null) return;
-                // Same shape the import path enforces, so a rename cannot
-                // produce a group an import would have rejected.
-                const name = String(raw).trim().slice(0, 64);
-                if (!name || name === current) return;
-                this._writeGroups({
-                    ...groups,
-                    [groupId]: { ...group, name, updatedAt: Date.now() }
-                });
-                this._renderToolbar();
-                this._renderMembersPanel(groupId);
-                if (typeof showToast === 'function') {
-                    showToast(t('subscriptionGroupRenamed', 'Group renamed'), '#7c3aed', { duration: 2 });
+                this._closeNewGroupDialog();
+                const overlay = document.createElement('dialog');
+                overlay.className = 'ytkit-sub-group-dialog';
+                overlay.dataset.ytkitDialogMode = 'rename';
+                overlay.setAttribute('aria-label', t('subscriptionGroupRenameAriaTpl', 'Rename the group {group}')
+                    .replace('{group}', () => current));
+                const card = document.createElement('div');
+                card.className = 'ytkit-sub-group-dialog__card';
+                const heading = document.createElement('div');
+                heading.className = 'ytkit-sub-group-dialog__title';
+                heading.textContent = t('subscriptionGroupRenamePrompt', 'New name for this group');
+                const input = document.createElement('input');
+                input.className = 'ytkit-sub-group-dialog__input';
+                input.type = 'text';
+                input.maxLength = 64;
+                input.value = current;
+                input.setAttribute('aria-label', t('subscriptionGroupNameAria', 'Group name'));
+                const actions = document.createElement('div');
+                actions.className = 'ytkit-sub-group-dialog__actions';
+                const cancel = document.createElement('button');
+                cancel.className = 'ytkit-sub-group-dialog__button';
+                cancel.type = 'button';
+                cancel.dataset.action = 'cancel';
+                cancel.textContent = t('subscriptionDialogCancel', 'Cancel');
+                const save = document.createElement('button');
+                save.className = 'ytkit-sub-group-dialog__button ytkit-sub-group-dialog__button--primary';
+                save.type = 'button';
+                save.dataset.action = 'rename';
+                save.textContent = t('subscriptionGroupRename', 'Rename');
+                actions.append(cancel, save);
+                card.append(heading, input, actions);
+                overlay.appendChild(card);
+                document.body.appendChild(overlay);
+                this._newGroupDialog = overlay;
+                try {
+                    overlay.showModal();
+                    globalThis.YTKitCore?.toast?.raiseActiveToasts?.();
+                } catch {
+                    // reason: the dialog still paints by its z-index if the browser refuses.
                 }
+                try {
+                    input.focus();
+                    input.select?.();
+                } catch {
+                    // reason: focus/select is best-effort on synthetic DOM hosts
+                }
+
+                const dismiss = (restoreFocus = true) => {
+                    this._closeNewGroupDialog();
+                    if (restoreFocus && anchorEl?.isConnected !== false && anchorEl?.focus) {
+                        try { anchorEl.focus(); } catch { /* reason: focus restore is best-effort */ }
+                    }
+                };
+                const submit = () => {
+                    const latestGroups = this._readGroups();
+                    const latestGroup = latestGroups[groupId];
+                    if (!latestGroup) {
+                        dismiss();
+                        return;
+                    }
+                    // Same shape the import path enforces, so a rename cannot
+                    // produce a group an import would have rejected.
+                    const name = String(input.value || '').trim().slice(0, 64);
+                    if (!name) {
+                        input.setAttribute('aria-invalid', 'true');
+                        try { input.focus(); } catch { /* reason: focus is best-effort */ }
+                        return;
+                    }
+                    if (name === (latestGroup.name || groupId)) {
+                        dismiss();
+                        return;
+                    }
+                    this._writeGroups({
+                        ...latestGroups,
+                        [groupId]: { ...latestGroup, name, updatedAt: Date.now() }
+                    });
+                    dismiss(false);
+                    this._renderToolbar();
+                    this._renderMembersPanel(groupId);
+                    if (typeof showToast === 'function') {
+                        showToast(t('subscriptionGroupRenamed', 'Group renamed'), '#7c3aed', { duration: 2 });
+                    }
+                };
+                input.addEventListener('input', () => {
+                    if (input.getAttribute('aria-invalid') === 'true') {
+                        input.removeAttribute?.('aria-invalid');
+                    }
+                });
+                cancel.addEventListener('click', () => dismiss());
+                save.addEventListener('click', submit);
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); submit(); }
+                });
+                overlay.addEventListener('close', () => {
+                    if (this._newGroupDialog === overlay) dismiss();
+                });
+                let pressedHere = false;
+                overlay.addEventListener('pointerdown', (e) => { pressedHere = e.target === overlay; });
+                overlay.addEventListener('click', (e) => {
+                    if (pressedHere && e.target === overlay) dismiss();
+                });
+                return overlay;
             },
 
             _deleteGroup(groupId) {

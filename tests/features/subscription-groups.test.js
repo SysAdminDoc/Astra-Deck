@@ -69,6 +69,10 @@ class FakeNode {
         this.focused = true;
     }
 
+    removeAttribute(name) {
+        this.attributes.delete(name);
+    }
+
     querySelector(selector) {
         return this.querySelectorAll(selector)[0] || null;
     }
@@ -975,35 +979,78 @@ test('at the cap, removing a channel and re-adding an existing member still work
         'the module must gate the cap refusal on an add, so a removal can never be blocked');
 });
 
-test('a group can be renamed from the editor', () => withStubbedDialogs(
-    { promptWith: '  Renamed Group  ', confirmWith: true },
-    () => {
+test('a group can be renamed from the editor via the modal dialog', () => {
+    const previousDocument = globalThis.document;
+    const previousCore = globalThis.YTKitCore;
+    const doc = new FakeDialogDocument();
+    globalThis.document = doc;
+    globalThis.YTKitCore = { toast: { raiseActiveToasts: () => doc.calls.push('raise') } };
+    try {
         const { appState, feature, toasts } = makeFeature({
             subscriptionGroupData: { g_one: { name: 'Original', channelIds: [] } }
         });
         feature._renderMembersPanel = () => {};
 
-        feature._renameGroup('g_one');
+        const dialog = feature._renameGroup('g_one');
+        assert.ok(dialog, 'rename must open a modal dialog');
+        assert.equal(dialog.tagName, 'DIALOG');
+        assert.equal(dialog.open, true);
+        const input = dialog.querySelector('input');
+        assert.equal(input.value, 'Original', 'dialog input must pre-fill the current group name');
+
+        // Blank submission keeps the dialog open and marks aria-invalid
+        input.value = '   ';
+        const saveBtn = dialog.querySelector('.ytkit-sub-group-dialog__button--primary');
+        saveBtn.dispatchEvent({ type: 'click' });
+        assert.equal(input.getAttribute('aria-invalid'), 'true');
+        assert.equal(dialog.open, true);
+        assert.equal(appState.settings.subscriptionGroupData.g_one.name, 'Original');
+
+        // Valid name trims, saves, closes dialog, and toasts
+        input.value = '  Renamed Group  ';
+        input.dispatchEvent({ type: 'input' });
+        assert.equal(input.getAttribute('aria-invalid'), null);
+        saveBtn.dispatchEvent({ type: 'click' });
         assert.equal(appState.settings.subscriptionGroupData.g_one.name, 'Renamed Group',
             'the new name must be trimmed and stored');
+        assert.equal(dialog.isConnected, false, 'dialog must be removed after saving');
+        assert.equal(doc.querySelector('.ytkit-sub-group-dialog'), null);
         assert.ok(toasts.some(([m]) => /renamed/i.test(m)));
+    } finally {
+        globalThis.document = previousDocument;
+        globalThis.YTKitCore = previousCore;
     }
-));
+});
 
-test('a cancelled rename prompt changes nothing', () => withStubbedDialogs(
-    { promptWith: null, confirmWith: true },
-    () => {
+test('a cancelled rename dialog changes nothing and restores focus', () => {
+    const previousDocument = globalThis.document;
+    const previousCore = globalThis.YTKitCore;
+    const doc = new FakeDialogDocument();
+    globalThis.document = doc;
+    globalThis.YTKitCore = { toast: { raiseActiveToasts: () => doc.calls.push('raise') } };
+    try {
         const { appState, feature, toasts } = makeFeature({
             subscriptionGroupData: { g_one: { name: 'Original', channelIds: [] } }
         });
         feature._renderMembersPanel = () => {};
+        const anchor = new FakeNode('button');
 
-        feature._renameGroup('g_one');
+        const dialog = feature._renameGroup('g_one', anchor);
+        assert.ok(dialog && dialog.open);
+        const input = dialog.querySelector('input');
+        input.value = 'Should Not Save';
+        const cancelBtn = dialog.querySelectorAll('button').find((btn) => btn.dataset.action === 'cancel');
+        cancelBtn.dispatchEvent({ type: 'click' });
         assert.equal(appState.settings.subscriptionGroupData.g_one.name, 'Original',
-            'dismissing the prompt must not blank the name');
+            'dismissing the dialog must not alter the group name');
         assert.equal(toasts.length, 0, 'a no-op must not claim it renamed anything');
+        assert.equal(dialog.isConnected, false);
+        assert.equal(anchor.focused, true, 'dismissing must restore focus to the trigger button');
+    } finally {
+        globalThis.document = previousDocument;
+        globalThis.YTKitCore = previousCore;
     }
-));
+});
 
 test('a group is deleted immediately, and only that group', () => {
     // This half used to also assert that declining a native confirm kept the
