@@ -22003,7 +22003,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             showToast([t('transcriptTranslateUnavailable', 'On-device Translator unavailable'), t('aiSummaryByoFallbackNotice', 'Using your configured BYO-key provider instead.')].join(' '), '#f59e0b', { tone: 'warning' });
                         }
                         translated = await this._translateTranscriptByoKey(sourceLang, targetLang, isStale);
-                        if (isStale() || !translated) return;
+                        if (isStale()) return;
+                        if (!translated) {
+                            if (btn) { btn.textContent = t('transcriptTranslate', 'Translate'); btn.disabled = false; }
+                            return;
+                        }
                     }
                     this._translatedCues = translated;
                     this._showingTranslation = true;

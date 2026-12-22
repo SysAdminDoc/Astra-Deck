@@ -233,10 +233,13 @@ test('videoNotes captures videoId/title at schedule time and flushes before tear
 
 test('downloadCobaltFallback tracks its navigate-rule timer and gates on _hooked', () => {
     const block = featureBlock('downloadCobaltFallback', 9000);
-    const initBlock = methodSlice(block, 'init() {', 1600);
-    assert.match(initBlock, /this\._navTimer\s*=\s*setTimeout/,
-        'navigate rule must store the deferred attach timer');
-    assert.match(initBlock, /if\s*\(!this\._hooked\)\s*return;/,
+    const scheduleBlock = methodSlice(block, '_scheduleAttach() {', 1200);
+    const initBlock = methodSlice(block, 'init() {', 600);
+    assert.match(initBlock, /addNavigateRule\(this\.id,\s*\(\)\s*=>\s*this\._scheduleAttach\(\)\)/,
+        'navigate rule must delegate deferred attach to _scheduleAttach');
+    assert.match(scheduleBlock, /this\._navTimer\s*=\s*setTimeout/,
+        'deferred attach must store its timer in _navTimer');
+    assert.match(scheduleBlock, /if\s*\(!this\._hooked\)\s*return;/,
         'deferred attach must no-op after destroy (hooked flag cleared)');
     const destroyBlock = methodSlice(block, 'destroy() {', 700);
     assert.match(destroyBlock, /clearTimeout\(this\._navTimer\)/, 'destroy must clear the nav timer');
@@ -527,8 +530,11 @@ test('downloadStreamLinksPanel validates player-response videoId and closes the 
         '_extractFormats must reject a player response that belongs to a different (previous) video');
     assert.match(extract, /return\s*\{\s*formats:\s*\[\],\s*adaptive:\s*\[\]\s*\}/,
         'a stale response must surface the empty-state, not expired stream URLs');
+    const closeBlock = methodSlice(block, '_closePanel(', 600);
+    assert.match(closeBlock, /this\._panel\?\.remove\(\)/,
+        '_closePanel must remove the open panel from the DOM');
     const initBlock = methodSlice(block, 'init() {', 900);
-    assert.match(initBlock, /this\._panel\?\.remove\(\)/,
+    assert.match(initBlock, /this\._closePanel\(\{\s*restoreFocus:\s*false\s*\}\)/,
         'navigate rule must close an open panel — its URLs belong to the previous video');
 });
 
