@@ -1577,7 +1577,10 @@
                 // would take the caller's failure path down with it.
                 if (typeof document === 'undefined' || typeof document?.createElement !== 'function') return null;
                 const existing = document.getElementById('ytkit-mediadl-install-prompt');
-                if (existing) existing.remove();
+                if (existing) {
+                    if (typeof existing._ytkitClosePrompt === 'function') existing._ytkitClosePrompt({ restoreFocus: false });
+                    else existing.remove();
+                }
 
                 const isRetryMode = mode === 'retry';
 
@@ -1619,13 +1622,14 @@
                         closePrompt();
                     }
                 };
-                const closePrompt = () => {
+                const closePrompt = ({ restoreFocus = true } = {}) => {
                     document.removeEventListener?.('keydown', onPromptKeydown, true);
                     prompt.remove();
-                    if (returnFocus && returnFocus.isConnected !== false) {
+                    if (restoreFocus && returnFocus && returnFocus.isConnected !== false) {
                         try { returnFocus.focus?.({ preventScroll: true }); } catch (_) { /* reason: focus restore is best-effort */ }
                     }
                 };
+                prompt._ytkitClosePrompt = closePrompt;
                 document.addEventListener?.('keydown', onPromptKeydown, true);
                 closeBtn.onclick = () => closePrompt();
                 heading.appendChild(eyebrow);
@@ -3894,6 +3898,7 @@
                         if (canProvision) {
                             pill.style.cursor = 'pointer';
                             pill.addEventListener('click', async () => {
+                                if (pill.disabled) return;
                                 pill.disabled = true;
                                 pill.setAttribute('aria-busy', 'true');
                                 pill.textContent = t('dlHealthProvisioning', 'Provisioning…');
@@ -3924,7 +3929,7 @@
                                     pill.disabled = false;
                                     pill.setAttribute('aria-busy', 'false');
                                 }
-                            }, { once: true });
+                            });
                         }
                     }
                     this._container.appendChild(pill);

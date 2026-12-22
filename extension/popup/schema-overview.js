@@ -632,11 +632,12 @@ function buildSchemaOverviewKeyRow(entry, settings) {
             }
             const previous = resolveEffectiveSettingValue(entry, popupState.settings);
             if (previous === next) return;
+            const shouldRefocus = document.activeElement === input;
             input.disabled = true;
             try {
                 await writeSetting(entry.key, next);
                 renderSchemaOverview();
-                refocusSchemaOverviewKey(entry);
+                if (shouldRefocus) refocusSchemaOverviewKey(entry);
             } catch (err) {
                 console.warn('[Astra Deck popup] schema-overview number persist failed:', err);
                 input.value = previous !== undefined && previous !== null ? String(previous) : '';

@@ -16652,8 +16652,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         color: #334155 !important;
                     }
 
-                    html:not([dark]) body :is(#ytkit-ql-menu, #ytkit-po-drop) .ytkit-ql-bottom-btn {
+                    html:not([dark]) body #ytkit-ql-menu .ytkit-ql-bottom-btn {
                         color: #334155 !important;
+                    }
+
+                    html:not([dark]) body #ytkit-po-drop .ytkit-ql-bottom-btn {
+                        color: rgba(226, 232, 240, 0.9) !important;
                     }
 
                     .ytkit-ql-bottom-btn span {
@@ -16680,8 +16684,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         color: #86c6ff !important;
                     }
 
-                    html:not([dark]) body :is(.ytkit-ql-drop, #ytkit-ql-menu, #ytkit-po-drop) .ytkit-ql-bottom-btn[aria-pressed="true"] {
+                    html:not([dark]) body :is(.ytkit-ql-drop, #ytkit-ql-menu) .ytkit-ql-bottom-btn[aria-pressed="true"] {
                         color: #065fd4 !important;
+                    }
+
+                    html:not([dark]) body #ytkit-po-drop .ytkit-ql-bottom-btn[aria-pressed="true"] {
+                        color: #86c6ff !important;
                     }
 
                     .ytkit-ql-add-form {
@@ -41046,7 +41054,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const copyUrl = (text) => {
                         if (!text || !navigator.clipboard?.writeText) return;
                         Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(
-                            () => typeof showToast === 'function' && showToast(t('commonCopied', 'Copied'), '#22c55e', { duration: 2 }),
+                            () => typeof showToast === 'function' && showToast(t('playlistCopied', 'Copied'), '#22c55e', { duration: 2 }),
                             () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
                         );
                     };
@@ -41070,7 +41078,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         const link = card.querySelector('a[href*="/watch"]');
                         if (link && navigator.clipboard?.writeText) {
                             Promise.resolve().then(() => navigator.clipboard.writeText(link.href)).then(
-                                () => typeof showToast === 'function' && showToast(t('commonCopied', 'Copied'), '#22c55e', { duration: 2 }),
+                                () => typeof showToast === 'function' && showToast(t('playlistCopied', 'Copied'), '#22c55e', { duration: 2 }),
                                 () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
                             );
                         }

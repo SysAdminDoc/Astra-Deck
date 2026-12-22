@@ -2165,6 +2165,25 @@ function buildSettingsPanel() {
                 || event.clientY < box.top || event.clientY > box.bottom;
         };
         let pressedBackdrop = false;
+        panel.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+            const target = event.target;
+            const tag = target?.tagName;
+            if (tag === 'INPUT' && !['checkbox', 'radio', 'button', 'submit', 'reset', 'range', 'color'].includes(target.type)) {
+                event.preventDefault();
+                event.stopPropagation();
+                if (target.id === 'ytkit-search' && target.value) {
+                    target.value = '';
+                    if (typeof _panelSearchUpdater === 'function') _panelSearchUpdater('');
+                } else {
+                    target.blur?.();
+                }
+            } else if (tag === 'TEXTAREA') {
+                event.preventDefault();
+                event.stopPropagation();
+                target.blur?.();
+            }
+        });
         panel.addEventListener('pointerdown', (event) => { pressedBackdrop = isOnBackdrop(event); });
         panel.addEventListener('click', (event) => {
             if (pressedBackdrop && isOnBackdrop(event)) setSettingsPanelOpen(false);
@@ -2282,14 +2301,6 @@ function buildSettingsPanel() {
         searchInput.spellcheck = false;
         searchInput.setAttribute('enterkeyhint', 'search');
         searchInput.setAttribute('aria-label', t('panelSearchAria', 'Search settings by name, page, category, or control type'));
-        searchInput.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && searchInput.value) {
-                event.preventDefault();
-                event.stopPropagation();
-                searchInput.value = '';
-                if (typeof _panelSearchUpdater === 'function') _panelSearchUpdater('');
-            }
-        });
         const searchIcon = ICONS.search();
         searchIcon.setAttribute('class', 'ytkit-search-icon');
         searchIcon.setAttribute('aria-hidden', 'true');
@@ -6091,6 +6102,8 @@ function attachUIEventListeners() {
             allNavBtns.forEach(btn => btn.classList.remove('ytkit-search-empty-nav'));
 
             if (!query && _changedOnly) {
+                const searchClearBtn = doc.getElementById('ytkit-search-clear');
+                if (searchClearBtn) searchClearBtn.hidden = true;
                 // No query, but the changed-only toggle is on. Same one-pass
                 // rule as the search branch below, minus the highlighting.
                 let changedCount = 0;

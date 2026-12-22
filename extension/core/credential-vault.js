@@ -188,8 +188,10 @@
             }
             bumpGeneration(normalized);
             let previousPersisted = '';
+            let hasPreviousSnapshot = false;
             try {
                 previousPersisted = await persistentStore.get(normalized);
+                hasPreviousSnapshot = true;
             } catch (_) {
                 // reason: pre-read is best-effort for rollback only
             }
@@ -204,11 +206,13 @@
                 try {
                     await sessionSet(normalized, value);
                 } catch (sessionError) {
-                    try {
-                        if (previousPersisted) await persistentStore.set(normalized, previousPersisted);
-                        else await persistentStore.delete(normalized);
-                    } catch (_) {
-                        // reason: best-effort rollback of durable store when session write fails
+                    if (hasPreviousSnapshot) {
+                        try {
+                            if (previousPersisted) await persistentStore.set(normalized, previousPersisted);
+                            else await persistentStore.delete(normalized);
+                        } catch (_) {
+                            // reason: best-effort rollback of durable store when session write fails
+                        }
                     }
                     throw sessionError;
                 }

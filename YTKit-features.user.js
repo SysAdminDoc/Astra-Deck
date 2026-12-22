@@ -1222,7 +1222,10 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			showInstallPrompt(mode) {
 				if (typeof document === 'undefined' || typeof document?.createElement !== 'function') return null;
 				const existing = document.getElementById('ytkit-mediadl-install-prompt');
-				if (existing) existing.remove();
+				if (existing) {
+					if (typeof existing._ytkitClosePrompt === 'function') existing._ytkitClosePrompt({ restoreFocus: false });
+					else existing.remove();
+				}
 				const isRetryMode = mode === 'retry';
 				const prompt = document.createElement('div');
 				prompt.id = 'ytkit-mediadl-install-prompt';
@@ -1260,13 +1263,14 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 						closePrompt();
 					}
 				};
-				const closePrompt = () => {
+				const closePrompt = ({ restoreFocus = true } = {}) => {
 					document.removeEventListener?.('keydown', onPromptKeydown, true);
 					prompt.remove();
-					if (returnFocus && returnFocus.isConnected !== false) {
+					if (restoreFocus && returnFocus && returnFocus.isConnected !== false) {
 						try { returnFocus.focus?.({ preventScroll: true }); } catch (_) {   }
 					}
 				};
+				prompt._ytkitClosePrompt = closePrompt;
 				document.addEventListener?.('keydown', onPromptKeydown, true);
 				closeBtn.onclick = () => closePrompt();
 				heading.appendChild(eyebrow);
@@ -3136,6 +3140,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 						if (canProvision) {
 							pill.style.cursor = 'pointer';
 							pill.addEventListener('click', async () => {
+								if (pill.disabled) return;
 								pill.disabled = true;
 								pill.setAttribute('aria-busy', 'true');
 								pill.textContent = t('dlHealthProvisioning', 'Provisioning…');
@@ -3162,7 +3167,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 									pill.disabled = false;
 									pill.setAttribute('aria-busy', 'false');
 								}
-							}, { once: true });
+							});
 						}
 					}
 					this._container.appendChild(pill);
@@ -4204,8 +4209,16 @@ __astraDeckRegistry["features/element-zapper/index.js"] = function (globalThis, 
 				picker.overlay.remove();
 				picker.highlight.remove();
 				picker.hint.remove();
-				if (picker.returnFocus && picker.returnFocus.isConnected !== false) {
-					try { picker.returnFocus.focus?.({ preventScroll: true }); } catch (_) {   }
+				const target = picker.returnFocus;
+				const targetUsable = target
+					&& target !== documentRef?.body
+					&& target.isConnected !== false
+					&& !target.closest?.('dialog:not([open]), [inert]');
+				const fallback = targetUsable
+					? target
+					: documentRef?.querySelector?.('#ytkit-watch-btn, #ytkit-masthead-btn');
+				if (fallback) {
+					try { fallback.focus?.({ preventScroll: true }); } catch (_) {   }
 				}
 				return true;
 			},
@@ -17432,7 +17445,9 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						const file = inp.files?.[0];
 						if (!file) return;
 						if (Number(file.size) > 5 * 1024 * 1024) {
-							if (typeof showToast === 'function') showToast(t('subscriptionGroupsImportFailed', 'Import failed — invalid file format.'), '#ef4444');
+							if (typeof showToast === 'function') {
+								showToast(t('toastImportTooLargeTpl', 'The import file is over the {size} MB limit.').replace('{size}', '5'), '#ef4444');
+							}
 							return;
 						}
 						file.text().then(text => this._importFile(text, file.name, { mode }));
@@ -17841,20 +17856,19 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					.replace(/'/g, '&apos;');
 			},
 			_xmlUnescape(value) {
-				return String(value ?? '')
-					.replace(/&#x([0-9a-fA-F]+);/g, (full, hex) => {
-						const code = parseInt(hex, 16);
-						return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : full;
-					})
-					.replace(/&#(\d+);/g, (full, dec) => {
-						const code = parseInt(dec, 10);
-						return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : full;
-					})
-					.replace(/&apos;/g, "'")
-					.replace(/&quot;/g, '"')
-					.replace(/&gt;/g, '>')
-					.replace(/&lt;/g, '<')
-					.replace(/&amp;/g, '&');
+				const named = { apos: "'", quot: '"', gt: '>', lt: '<', amp: '&' };
+				return String(value ?? '').replace(
+					/&(?:#x([0-9a-fA-F]+)|#(\d+)|(apos|quot|gt|lt|amp));/g,
+					(full, hex, dec, entity) => {
+						if (entity) return named[entity];
+						const code = hex ? parseInt(hex, 16) : parseInt(dec, 10);
+						if (!Number.isFinite(code) || code <= 0 || code > 0x10ffff
+							|| (code >= 0xd800 && code <= 0xdfff)) {
+							return full;
+						}
+						return String.fromCodePoint(code);
+					}
+				);
 			},
 			_sanitizeOpmlId(value, fallbackPrefix = 'opml') {
 				const cleaned = String(value || '')
@@ -19193,6 +19207,25 @@ function buildSettingsPanel() {
 				|| event.clientY < box.top || event.clientY > box.bottom;
 		};
 		let pressedBackdrop = false;
+		panel.addEventListener('keydown', (event) => {
+			if (event.key !== 'Escape' || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+			const target = event.target;
+			const tag = target?.tagName;
+			if (tag === 'INPUT' && !['checkbox', 'radio', 'button', 'submit', 'reset', 'range', 'color'].includes(target.type)) {
+				event.preventDefault();
+				event.stopPropagation();
+				if (target.id === 'ytkit-search' && target.value) {
+					target.value = '';
+					if (typeof _panelSearchUpdater === 'function') _panelSearchUpdater('');
+				} else {
+					target.blur?.();
+				}
+			} else if (tag === 'TEXTAREA') {
+				event.preventDefault();
+				event.stopPropagation();
+				target.blur?.();
+			}
+		});
 		panel.addEventListener('pointerdown', (event) => { pressedBackdrop = isOnBackdrop(event); });
 		panel.addEventListener('click', (event) => {
 			if (pressedBackdrop && isOnBackdrop(event)) setSettingsPanelOpen(false);
@@ -19283,14 +19316,6 @@ function buildSettingsPanel() {
 		searchInput.spellcheck = false;
 		searchInput.setAttribute('enterkeyhint', 'search');
 		searchInput.setAttribute('aria-label', t('panelSearchAria', 'Search settings by name, page, category, or control type'));
-		searchInput.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape' && searchInput.value) {
-				event.preventDefault();
-				event.stopPropagation();
-				searchInput.value = '';
-				if (typeof _panelSearchUpdater === 'function') _panelSearchUpdater('');
-			}
-		});
 		const searchIcon = ICONS.search();
 		searchIcon.setAttribute('class', 'ytkit-search-icon');
 		searchIcon.setAttribute('aria-hidden', 'true');
@@ -22564,6 +22589,8 @@ function attachUIEventListeners() {
 			allPanes.forEach(pane => pane.classList.remove('ytkit-search-active', 'ytkit-search-empty-pane'));
 			allNavBtns.forEach(btn => btn.classList.remove('ytkit-search-empty-nav'));
 			if (!query && _changedOnly) {
+				const searchClearBtn = doc.getElementById('ytkit-search-clear');
+				if (searchClearBtn) searchClearBtn.hidden = true;
 				let changedCount = 0;
 				allCards.forEach((card) => {
 					const keep = cardDiffersFromDefault(card);

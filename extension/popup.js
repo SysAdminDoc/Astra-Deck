@@ -4011,11 +4011,19 @@ async function importFilterList(file) {
             if (!rollbackFailed) {
                 await clearImportSnapshot();
                 await discardCoordinatedSnapshot(snapshot);
+                throw userFacingError(t('filterListImportRollback', 'Filter-list import failed; previous data was restored.'), error);
             }
-            throw userFacingError(t('filterListImportRollback', 'Filter-list import failed; previous data was restored.'), error);
+            const partialErr = userFacingError(t('bisectRestoreFailed', 'Could not put your settings back. Open Settings and check them.'), error);
+            partialErr._rollbackFailed = true;
+            throw partialErr;
         }
     } catch (error) {
-        setFilterListStatus('filterListStatusFail', 'Something went wrong. Your saved rules were not changed.', 'error');
+        if (error?._rollbackFailed) {
+            setUndoImportVisible(true);
+            setFilterListStatus('bisectRestoreFailed', 'Could not put your settings back. Open Settings and check them.', 'error');
+        } else {
+            setFilterListStatus('filterListStatusFail', 'Something went wrong. Your saved rules were not changed.', 'error');
+        }
         showStatus(failureText('filter-list-import', error, 'filterListImportFail', 'Filter-list import failed'), 'error', 5200);
     } finally {
         importFilterListFileInput.value = '';

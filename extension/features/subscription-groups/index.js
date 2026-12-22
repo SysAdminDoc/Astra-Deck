@@ -2725,7 +2725,9 @@
                         const file = inp.files?.[0];
                         if (!file) return;
                         if (Number(file.size) > 5 * 1024 * 1024) {
-                            if (typeof showToast === 'function') showToast(t('subscriptionGroupsImportFailed', 'Import failed — invalid file format.'), '#ef4444');
+                            if (typeof showToast === 'function') {
+                                showToast(t('toastImportTooLargeTpl', 'The import file is over the {size} MB limit.').replace('{size}', '5'), '#ef4444');
+                            }
                             return;
                         }
                         file.text().then(text => this._importFile(text, file.name, { mode }));
@@ -3224,20 +3226,19 @@
             },
 
             _xmlUnescape(value) {
-                return String(value ?? '')
-                    .replace(/&#x([0-9a-fA-F]+);/g, (full, hex) => {
-                        const code = parseInt(hex, 16);
-                        return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : full;
-                    })
-                    .replace(/&#(\d+);/g, (full, dec) => {
-                        const code = parseInt(dec, 10);
-                        return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : full;
-                    })
-                    .replace(/&apos;/g, "'")
-                    .replace(/&quot;/g, '"')
-                    .replace(/&gt;/g, '>')
-                    .replace(/&lt;/g, '<')
-                    .replace(/&amp;/g, '&');
+                const named = { apos: "'", quot: '"', gt: '>', lt: '<', amp: '&' };
+                return String(value ?? '').replace(
+                    /&(?:#x([0-9a-fA-F]+)|#(\d+)|(apos|quot|gt|lt|amp));/g,
+                    (full, hex, dec, entity) => {
+                        if (entity) return named[entity];
+                        const code = hex ? parseInt(hex, 16) : parseInt(dec, 10);
+                        if (!Number.isFinite(code) || code <= 0 || code > 0x10ffff
+                            || (code >= 0xd800 && code <= 0xdfff)) {
+                            return full;
+                        }
+                        return String.fromCodePoint(code);
+                    }
+                );
             },
 
             _sanitizeOpmlId(value, fallbackPrefix = 'opml') {

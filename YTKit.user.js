@@ -4917,9 +4917,9 @@ const ASTRA_DECK_BUILD = {
                     try {
                         // A redirect under 'manual' is reported as an opaque
                         // redirect for the requested address, matching the Fetch
-                        // spec so background.js's opaqueredirect guards fire.
+                        // spec (only actual 3xx redirect statuses, never 304).
                         const isManualRedirect = redirectMode === 'manual'
-                            && (redirected || (status >= 300 && status < 400));
+                            && (redirected || status === 301 || status === 302 || status === 303 || status === 307 || status === 308);
                         if (isManualRedirect) {
                             response = new Response(null, { status: 200, statusText: '' });
                             Object.defineProperties(response, {

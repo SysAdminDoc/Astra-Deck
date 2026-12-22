@@ -183,6 +183,10 @@ test('subscriptionGroups OPML parser handles XML comments, quoted > attributes, 
     assert.deepEqual(groupValues[0].channelIds, ['UC1234567890123456789012']);
     assert.equal(parsed.importedChannels, 1);
 
+    // Single-pass XML unescape: numeric ampersand must not double-decode, and surrogates must be rejected
+    assert.equal(feat._xmlUnescape('&#38;lt;script&#38;gt;'), '&lt;script&gt;');
+    assert.equal(feat._xmlUnescape('&#xD800;'), '&#xD800;');
+
     // Deeply nested OPML must fail closed with the depth cap instead of overflowing the stack
     const deep = '<opml><body>' + '<outline text="n">'.repeat(200) + '</outline>'.repeat(200) + '</body></opml>';
     assert.throws(() => feat._parseGroupsOpml(deep), /nesting too deep/i);

@@ -448,8 +448,16 @@
                 picker.overlay.remove();
                 picker.highlight.remove();
                 picker.hint.remove();
-                if (picker.returnFocus && picker.returnFocus.isConnected !== false) {
-                    try { picker.returnFocus.focus?.({ preventScroll: true }); } catch (_) { /* reason: focus restore is best-effort */ }
+                const target = picker.returnFocus;
+                const targetUsable = target
+                    && target !== documentRef?.body
+                    && target.isConnected !== false
+                    && !target.closest?.('dialog:not([open]), [inert]');
+                const fallback = targetUsable
+                    ? target
+                    : documentRef?.querySelector?.('#ytkit-watch-btn, #ytkit-masthead-btn');
+                if (fallback) {
+                    try { fallback.focus?.({ preventScroll: true }); } catch (_) { /* reason: focus restore is best-effort */ }
                 }
                 return true;
             },

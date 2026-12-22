@@ -4792,6 +4792,19 @@
             #search-icon-legacy#search-icon-legacy,
             .ytSearchboxComponentSearchButton,
             .ytSearchboxComponentSearchButtonDark
+        ) svg[fill="none"],
+        html.ytkit-watch-restyle.ytkit-watch-restyle ytd-masthead :is(
+            #search-icon-legacy#search-icon-legacy,
+            .ytSearchboxComponentSearchButton,
+            .ytSearchboxComponentSearchButtonDark
+        ) svg[fill="none"] path {
+            fill: none !important;
+        }
+
+        html.ytkit-watch-restyle.ytkit-watch-restyle ytd-masthead :is(
+            #search-icon-legacy#search-icon-legacy,
+            .ytSearchboxComponentSearchButton,
+            .ytSearchboxComponentSearchButtonDark
         ) :is(svg, path)[stroke]:not([stroke="none"]) {
             stroke: currentColor !important;
         }
@@ -4960,6 +4973,17 @@
             ytd-watch-metadata
         ) :is(yt-icon, svg, path):not([fill="none"]) {
             fill: currentColor !important;
+        }
+
+        html.ytkit-split-active:not([dark]) :is(
+            #ytkit-split-right,
+            #ytkit-split-title-bar,
+            .ytkit-split-live-header,
+            .ytkit-split-live-card,
+            .ytkit-split-actions-docked,
+            ytd-watch-metadata
+        ) :is(svg[fill="none"], svg[fill="none"] path) {
+            fill: none !important;
         }
 
         html.ytkit-split-active:not([dark]) :is(
