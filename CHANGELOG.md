@@ -9,6 +9,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Fixed
 - Routed Auto-Enable Subtitles caption-track selection (`getOption`/`setOption`) and Notify on AI-Dubbed Audio (`getAudioTrack`) through the sealed MAIN-world player bridge so both work reliably on MV3 Watch and Shorts pages instead of silently no-oping in the isolated content-script world.
 - Added an interactive host-permission consent dialog in the userscript host (`userscript/host.js`) so optional host requests list the exact requested origins and require explicit user approval before persisting a grant (falling back to `confirm()` when no DOM is ready, and failing closed when non-interactive).
+- Added full light-theme support for Studio Comments (`chat-style-comments`) so comment containers, headers, sort buttons, comment cards, reply threads, pinned/linked badges, creator-heart tooltips, comment search bars, and the composer placeholder render with light surfaces and readable contrast on Light YouTube even when Watch Restyle is off, while preserving hollow stroke-only SVG icons.
 
 ## [4.114.0] (2026-12-21)
 

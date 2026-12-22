@@ -147,6 +147,44 @@
                     #comments ytd-comment-engagement-bar #dislike-button {
                         display: inline-flex !important;
                     }
+
+                    /* Light-theme surfaces for Studio Comments (works with or without watch restyle). */
+                    html:not([dark]) #comments ytd-comments#comments:not([hidden]),
+                    html:not([dark]) ytd-comments#comments:not([hidden]) {
+                        border: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.12)) !important;
+                        background: var(--ytkit-premium-panel, #ffffff) !important;
+                        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comments-header-renderer {
+                        border-bottom: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.12)) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comments-header-renderer #count,
+                    html:not([dark]) #comments yt-formatted-string.count-text.style-scope.ytd-comments-header-renderer {
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comments-header-renderer #sort-menu tp-yt-paper-button,
+                    html:not([dark]) #comments ytd-comments-header-renderer yt-sort-filter-sub-menu-renderer tp-yt-paper-button,
+                    html:not([dark]) #comments ytd-comments-header-renderer #sort-menu button {
+                        border: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.14)) !important;
+                        background: var(--ytkit-premium-raised, #f8fafc) !important;
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-view-model,
+                    html:not([dark]) #comments ytd-comment-renderer {
+                        border: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.1)) !important;
+                        background: var(--ytkit-premium-raised, #f8fafc) !important;
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-view-model:hover,
+                    html:not([dark]) #comments ytd-comment-renderer:hover {
+                        border-color: var(--ytkit-premium-border-strong, rgba(15, 23, 42, 0.2)) !important;
+                        background: var(--ytkit-premium-hover, #f1f5f9) !important;
+                    }
                 `;
     }
 
@@ -1010,6 +1048,184 @@
                         display: none !important;
                     }
 
+                    /* Light-theme interaction, badge, reply, search, and composer tokens. */
+                    html:not([dark]) #comments ytd-comment-view-model #author-text,
+                    html:not([dark]) #comments ytd-comment-renderer #author-text,
+                    html:not([dark]) #comments ytd-comment-view-model #content-text,
+                    html:not([dark]) #comments ytd-comment-renderer #content-text {
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-view-model #published-time-text,
+                    html:not([dark]) #comments ytd-comment-renderer #published-time-text,
+                    html:not([dark]) #comments ytd-comment-view-model .published-time-text,
+                    html:not([dark]) #comments ytd-comment-renderer .published-time-text,
+                    html:not([dark]) #comments ytd-comment-view-model #published-time-text a,
+                    html:not([dark]) #comments ytd-comment-renderer #published-time-text a {
+                        color: var(--ytkit-premium-muted, #475569) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-view-model #action-menu button,
+                    html:not([dark]) #comments ytd-comment-renderer #action-menu button,
+                    html:not([dark]) #comments ytd-comment-view-model #inline-action-menu button,
+                    html:not([dark]) #comments ytd-comment-renderer #inline-action-menu button,
+                    html:not([dark]) #comments ytd-comment-view-model #action-menu tp-yt-paper-icon-button,
+                    html:not([dark]) #comments ytd-comment-renderer #action-menu tp-yt-paper-icon-button,
+                    html:not([dark]) #comments ytd-comment-view-model #inline-action-menu tp-yt-paper-icon-button,
+                    html:not([dark]) #comments ytd-comment-renderer #inline-action-menu tp-yt-paper-icon-button,
+                    html:not([dark]) #comments ytd-comment-engagement-bar #toolbar button,
+                    html:not([dark]) #comments ytd-comment-engagement-bar #toolbar .yt-spec-button-shape-next {
+                        border: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.14)) !important;
+                        background: var(--ytkit-premium-panel, #ffffff) !important;
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-view-model #action-menu button:hover,
+                    html:not([dark]) #comments ytd-comment-renderer #action-menu button:hover,
+                    html:not([dark]) #comments ytd-comment-view-model #inline-action-menu button:hover,
+                    html:not([dark]) #comments ytd-comment-renderer #inline-action-menu button:hover,
+                    html:not([dark]) #comments ytd-comment-view-model #action-menu tp-yt-paper-icon-button:hover,
+                    html:not([dark]) #comments ytd-comment-renderer #action-menu tp-yt-paper-icon-button:hover,
+                    html:not([dark]) #comments ytd-comment-view-model #inline-action-menu tp-yt-paper-icon-button:hover,
+                    html:not([dark]) #comments ytd-comment-renderer #inline-action-menu tp-yt-paper-icon-button:hover {
+                        background: var(--ytkit-premium-hover, #e2e8f0) !important;
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                        border-color: var(--ytkit-premium-border-strong, rgba(15, 23, 42, 0.24)) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-view-model[data-ytkit-pinned="1"],
+                    html:not([dark]) #comments ytd-comment-renderer[data-ytkit-pinned="1"] {
+                        border-color: rgba(var(--ytkit-accent-rgb), 0.36) !important;
+                        background:
+                            linear-gradient(180deg, rgba(var(--ytkit-accent-rgb), 0.08), rgba(var(--ytkit-accent-rgb), 0.02)),
+                            var(--ytkit-premium-panel, #ffffff) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-view-model[data-ytkit-pinned="1"] #pinned-comment-badge,
+                    html:not([dark]) #comments ytd-comment-renderer[data-ytkit-pinned="1"] #pinned-comment-badge {
+                        border-color: rgba(var(--ytkit-accent-rgb), 0.32) !important;
+                        background: rgba(var(--ytkit-accent-rgb), 0.12) !important;
+                        color: #7f1d1d !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-view-model[data-ytkit-linked="1"] #linked-comment-badge,
+                    html:not([dark]) #comments ytd-comment-renderer[data-ytkit-linked="1"] #linked-comment-badge {
+                        border-color: rgba(2, 132, 199, 0.3) !important;
+                        background: rgba(2, 132, 199, 0.1) !important;
+                        color: #0c4a6e !important;
+                    }
+
+                    html:not([dark]) tp-yt-paper-tooltip.ytd-creator-heart-renderer #tooltip,
+                    html:not([dark]) #comments ytd-comment-engagement-bar ytd-creator-heart-renderer tp-yt-paper-tooltip #tooltip {
+                        border: 1px solid rgba(220, 38, 38, 0.24) !important;
+                        background: var(--ytkit-premium-panel, #ffffff) !important;
+                        color: #7f1d1d !important;
+                        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-replies-renderer::before {
+                        background: linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.05)) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-replies-renderer::after {
+                        background: rgba(15, 23, 42, 0.24) !important;
+                        box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.05) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-replies-renderer ytd-comment-view-model,
+                    html:not([dark]) #comments ytd-comment-replies-renderer ytd-comment-renderer {
+                        border: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.1)) !important;
+                        background: var(--ytkit-premium-panel, #ffffff) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-replies-renderer ytd-comment-view-model:hover,
+                    html:not([dark]) #comments ytd-comment-replies-renderer ytd-comment-renderer:hover {
+                        border-color: var(--ytkit-premium-border-strong, rgba(15, 23, 42, 0.2)) !important;
+                        background: var(--ytkit-premium-hover, #f1f5f9) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-view-model #more:hover,
+                    html:not([dark]) #comments ytd-comment-view-model [slot="more"]:hover,
+                    html:not([dark]) #comments ytd-comment-view-model #less:hover,
+                    html:not([dark]) #comments ytd-comment-view-model [slot="less"]:hover,
+                    html:not([dark]) #comments ytd-comment-renderer #more:hover,
+                    html:not([dark]) #comments ytd-comment-renderer [slot="more"]:hover,
+                    html:not([dark]) #comments ytd-comment-renderer #less:hover,
+                    html:not([dark]) #comments ytd-comment-renderer [slot="less"]:hover,
+                    html:not([dark]) #comments ytd-comment-renderer tp-yt-paper-button.ytd-expander:hover,
+                    html:not([dark]) #comments .more-button.ytd-comment-view-model.style-scope:hover,
+                    html:not([dark]) #comments .less-button.ytd-comment-view-model.style-scope:hover {
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search {
+                        border: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.14)) !important;
+                        background: var(--ytkit-premium-raised, #f8fafc) !important;
+                        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search[data-search-empty="1"] {
+                        border-color: rgba(217, 119, 6, 0.34) !important;
+                        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(217, 119, 6, 0.12) !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search-eyebrow,
+                    html:not([dark]) #comments .ytkit-comment-search-hint,
+                    html:not([dark]) #comments .ytkit-comment-search-empty-copy,
+                    html:not([dark]) #comments .ytkit-comment-search-icon {
+                        color: var(--ytkit-premium-muted, #475569) !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search-summary,
+                    html:not([dark]) #comments .ytkit-comment-search-input,
+                    html:not([dark]) #comments .ytkit-comment-search-empty-title {
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search-input::placeholder {
+                        color: #64748b !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search-field {
+                        border: 1px solid var(--ytkit-premium-border-strong, rgba(15, 23, 42, 0.18)) !important;
+                        background: var(--ytkit-premium-panel, #ffffff) !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search-field:focus-within {
+                        border-color: rgba(var(--ytkit-accent-rgb), 0.45) !important;
+                        background: var(--ytkit-premium-panel, #ffffff) !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search-clear,
+                    html:not([dark]) #comments .ytkit-search-count {
+                        border: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.14)) !important;
+                        background: var(--ytkit-premium-panel, #ffffff) !important;
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search-clear:hover:not(:disabled) {
+                        border-color: rgba(var(--ytkit-accent-rgb), 0.34) !important;
+                        background: rgba(var(--ytkit-accent-rgb), 0.12) !important;
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search-empty {
+                        border: 1px solid rgba(217, 119, 6, 0.3) !important;
+                        background: #fffbeb !important;
+                    }
+
+                    html:not([dark]) #comments .ytkit-comment-search-empty-btn {
+                        border: 1px solid rgba(var(--ytkit-accent-rgb), 0.32) !important;
+                        background: rgba(var(--ytkit-accent-rgb), 0.12) !important;
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]) #comments ytd-comment-simplebox-renderer #placeholder-area {
+                        border: 1px solid var(--ytkit-premium-border-strong, rgba(15, 23, 42, 0.18)) !important;
+                        background: var(--ytkit-premium-panel, #ffffff) !important;
+                        color: var(--ytkit-premium-muted, #475569) !important;
+                    }
+
                     /* Final normal-watch theme layer. Shared tokens keep dark and light in lockstep. */
                     html.ytkit-watch-restyle:not(.ytkit-split-active):not(.ytkit-split-open) #comments ytd-comments#comments {
                         border: 1px solid var(--ytkit-premium-border) !important;
@@ -1281,6 +1497,11 @@
                         stroke: currentColor !important;
                     }
 
+                    html.ytkit-watch-restyle.ytkit-watch-restyle:not(.ytkit-split-active):not(.ytkit-split-open) body ytd-comment-engagement-bar :is(svg[fill="none"], path[fill="none"]) {
+                        fill: none !important;
+                        stroke: currentColor !important;
+                    }
+
                     html.ytkit-watch-restyle.ytkit-watch-restyle:not(.ytkit-split-active):not(.ytkit-split-open) body ytd-comment-engagement-bar :is(
                         button,
                         .yt-spec-button-shape-next,
@@ -1372,6 +1593,11 @@
                     html:is(.ytkit-split-active, .ytkit-split-open) #below #comments ytd-comment-simplebox-renderer #placeholder-area {
                         min-height: 46px !important;
                         border-radius: 12px !important;
+                    }
+
+                    html:not([dark]):is(.ytkit-split-active, .ytkit-split-open) #below #comments ytd-comment-view-model,
+                    html:not([dark]):is(.ytkit-split-active, .ytkit-split-open) #below #comments ytd-comment-renderer {
+                        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
                     }
                 `;
     }

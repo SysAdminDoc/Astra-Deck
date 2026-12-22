@@ -554,3 +554,19 @@ test('the restyle hides YouTube\'s own like affordance, so the badge is load-bea
         'the restyle must hide the native vote count');
     assert.match(css, /\.ytkit-vote-badge\{/, 'the replacement badge must be styled');
 });
+
+test('buildPremiumCommentsCss and buildPremiumInteractionCss provide light-theme surfaces without watch-restyle', () => {
+    const { mod } = loadModule();
+    const premiumCss = mod.buildPremiumCommentsCss();
+    const interactionCss = mod.buildPremiumInteractionCss({ tooltipZ: 70002 });
+
+    assert.match(premiumCss, /html:not\(\[dark\]\)\s+#comments ytd-comments#comments:not\(\[hidden\]\)/);
+    assert.match(premiumCss, /html:not\(\[dark\]\)\s+#comments ytd-comments-header-renderer #count/);
+    assert.match(premiumCss, /html:not\(\[dark\]\)\s+#comments ytd-comment-view-model,\s*\n\s*html:not\(\[dark\]\)\s+#comments ytd-comment-renderer/);
+
+    assert.match(interactionCss, /html:not\(\[dark\]\)\s+#comments ytd-comment-view-model #author-text/);
+    assert.match(interactionCss, /html:not\(\[dark\]\)\s+#comments ytd-comment-replies-renderer ytd-comment-view-model/);
+    assert.match(interactionCss, /html:not\(\[dark\]\)\s+#comments \.ytkit-comment-search\s*\{/);
+    assert.match(interactionCss, /html:not\(\[dark\]\)\s+#comments ytd-comment-simplebox-renderer #placeholder-area/);
+    assert.match(interactionCss, /svg\[fill="none"\], path\[fill="none"\]\)[\s\S]*fill: none !important/);
+});
