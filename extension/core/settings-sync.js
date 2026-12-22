@@ -817,7 +817,9 @@
                     for (const key of previousChunkKeys) {
                         if (typeof before?.[key] === 'string') restorePreviousChunks[key] = before[key];
                     }
-                    if (!Object.keys(restorePreviousChunks).length) restorePreviousChunks = null;
+                    if (Object.keys(restorePreviousChunks).length !== previousChunkKeys.length) {
+                        restorePreviousChunks = null;
+                    }
                 } catch (_) {
                     // reason: an unreadable previous payload cannot be restored,
                     // and refusing to push over it would strand the account
@@ -857,7 +859,9 @@
                         }
                     }
                     if (added.length) await removeSync(added);
-                    repaired = Boolean(restorePreviousChunks) || Boolean(knownRemote);
+                    repaired = previousChunkCount === 0
+                        ? Boolean(knownRemote)
+                        : Boolean(restorePreviousChunks);
                 } catch (_) {
                     repaired = false;
                 }
@@ -1117,13 +1121,13 @@
             }
 
             await writeRemotePayload(candidate, payloadInfo, remoteMeta);
-            lastMeta = candidate;
-            lastError = null;
             await setLocal({
                 [SYNC_CLOCK_KEY]: candidate.sequence,
                 [SYNC_LAST_META_KEY]: candidate,
                 [SYNC_BASE_KEY]: createBaseSnapshot(candidate, payloadInfo.payload)
             });
+            lastMeta = candidate;
+            lastError = null;
             lastResult = {
                 ok: true,
                 enabled: true,

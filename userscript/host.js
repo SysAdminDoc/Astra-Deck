@@ -281,9 +281,14 @@
         }, 0);
     }
 
+    function isReservedStorageKey(key) {
+        const name = String(key);
+        return name.startsWith(INTERNAL_PREFIX) || name.startsWith(CREDENTIAL_PREFIX);
+    }
+
     function localKeys() {
         const list = GM_API.listValues ? GM_API.listValues() : [];
-        return (Array.isArray(list) ? list : []).filter((key) => !String(key).startsWith(INTERNAL_PREFIX));
+        return (Array.isArray(list) ? list : []).filter((key) => !isReservedStorageKey(key));
     }
 
     const NO_VALUE = Symbol('no value');
@@ -312,7 +317,9 @@
         onChanged: localChanged,
         get: apiMethod((keys) => {
             const query = normalizeKeyQuery(keys);
-            const names = query.all ? localKeys() : query.names;
+            const names = query.all
+                ? localKeys()
+                : query.names.filter((key) => !isReservedStorageKey(key));
             const out = {};
             for (const key of names) {
                 const value = readLocal(key);
@@ -324,21 +331,50 @@
         getKeys: apiMethod(() => localKeys()),
         set: apiMethod((items) => {
             if (!items || typeof items !== 'object') throw new TypeError('storage.set: items must be an object');
-            const changes = {};
+            const staged = [];
             for (const [key, raw] of Object.entries(items)) {
+                if (isReservedStorageKey(key)) continue;
                 if (raw === undefined || typeof raw === 'function') continue;
                 const next = cloneJson(raw);
                 const previous = readLocal(key);
                 if (previous !== NO_VALUE && sameJson(previous, next)) continue;
-                GM_API.setValue(key, next);
-                lastKnownLocal.set(key, cloneJson(next));
-                changes[key] = previous === NO_VALUE ? { newValue: next } : { oldValue: cloneJson(previous), newValue: next };
+                staged.push({ key, next, previous });
+            }
+            const written = [];
+            const changes = {};
+            try {
+                for (const entry of staged) {
+                    GM_API.setValue(entry.key, entry.next);
+                    written.push(entry);
+                    lastKnownLocal.set(entry.key, cloneJson(entry.next));
+                    changes[entry.key] = entry.previous === NO_VALUE
+                        ? { newValue: entry.next }
+                        : { oldValue: cloneJson(entry.previous), newValue: entry.next };
+                }
+            } catch (error) {
+                for (let i = written.length - 1; i >= 0; i -= 1) {
+                    const entry = written[i];
+                    try {
+                        if (entry.previous === NO_VALUE) {
+                            GM_API.deleteValue(entry.key);
+                            lastKnownLocal.delete(entry.key);
+                        } else {
+                            const restored = cloneJson(entry.previous);
+                            GM_API.setValue(entry.key, restored);
+                            lastKnownLocal.set(entry.key, cloneJson(restored));
+                        }
+                    } catch (_) {
+                        // reason: best-effort rollback of earlier keys after storage write error
+                    }
+                }
+                throw error;
             }
             publishJournal(Object.keys(changes));
             emitStorageChange(changes, 'local');
         }),
         remove: apiMethod((keys) => {
-            const names = typeof keys === 'string' ? [keys] : (Array.isArray(keys) ? keys.map(String) : []);
+            const names = (typeof keys === 'string' ? [keys] : (Array.isArray(keys) ? keys.map(String) : []))
+                .filter((key) => !isReservedStorageKey(key));
             const changes = {};
             for (const key of names) {
                 const previous = readLocal(key);
@@ -363,7 +399,9 @@
         }),
         getBytesInUse: apiMethod((keys) => {
             const query = normalizeKeyQuery(keys);
-            const names = query.all ? localKeys() : query.names;
+            const names = query.all
+                ? localKeys()
+                : query.names.filter((key) => !isReservedStorageKey(key));
             let total = 0;
             for (const key of names) {
                 const value = readLocal(key);
@@ -725,22 +763,36 @@
                     }
                     let response;
                     try {
-                        // A redirect under 'manual' is reported as a 3xx for the
-                        // requested address: the caller refuses it, fail closed.
-                        const reportedStatus = redirected && redirectMode === 'manual' ? 302 : status;
-                        const body = NULL_BODY_STATUSES.has(reportedStatus) || method === 'HEAD' || reportedStatus === 302 && redirected
-                            ? null
-                            : (result.response ?? null);
-                        response = new Response(body, {
-                            status: reportedStatus,
-                            statusText: String(result.statusText || ''),
-                            headers: parseResponseHeaders(result.responseHeaders)
-                        });
-                        Object.defineProperties(response, {
-                            url: { value: redirected && redirectMode === 'manual' ? url : finalUrl },
-                            redirected: { value: redirected && redirectMode === 'follow' },
-                            type: { value: 'basic' }
-                        });
+                        // A redirect under 'manual' is reported as an opaque
+                        // redirect for the requested address, matching the Fetch
+                        // spec so background.js's opaqueredirect guards fire.
+                        const isManualRedirect = redirectMode === 'manual'
+                            && (redirected || (status >= 300 && status < 400));
+                        if (isManualRedirect) {
+                            response = new Response(null, { status: 200, statusText: '' });
+                            Object.defineProperties(response, {
+                                status: { value: 0 },
+                                statusText: { value: '' },
+                                ok: { value: false },
+                                url: { value: url },
+                                redirected: { value: false },
+                                type: { value: 'opaqueredirect' }
+                            });
+                        } else {
+                            const body = NULL_BODY_STATUSES.has(status) || method === 'HEAD'
+                                ? null
+                                : (result.response ?? null);
+                            response = new Response(body, {
+                                status,
+                                statusText: String(result.statusText || ''),
+                                headers: parseResponseHeaders(result.responseHeaders)
+                            });
+                            Object.defineProperties(response, {
+                                url: { value: finalUrl },
+                                redirected: { value: redirected && redirectMode === 'follow' },
+                                type: { value: 'basic' }
+                            });
+                        }
                     } catch (error) {
                         finish(reject, error);
                         return;
@@ -1060,7 +1112,7 @@
         }
         if (!hostOk) return false;
         const pathRe = new RegExp('^' + outer.path.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$');
-        return pathRe.test(inner.path.replace(/\*/g, ''));
+        return pathRe.test(inner.path);
     }
 
     function originGranted(origin) {
@@ -1320,7 +1372,7 @@
     // falls back to IndexedDB, and in a userscript that is the page's. Keys the
     // old userscript saved sit under the same names, so they carry over.
     const CREDENTIAL_PREFIX = 'ytkit:ai-credential:';
-    const CREDENTIAL_PROVIDERS = Object.freeze(['openai', 'anthropic', 'gemini']);
+    const CREDENTIAL_PROVIDERS = Object.freeze(['openai', 'anthropic', 'gemini', 'filmot']);
     const credentialStore = Object.freeze({
         get: async (provider) => {
             const value = GM_API.getValue(CREDENTIAL_PREFIX + provider, '');

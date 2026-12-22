@@ -187,6 +187,12 @@
                 throw new Error('Credential must be 1-4096 characters without control characters.');
             }
             bumpGeneration(normalized);
+            let previousPersisted = '';
+            try {
+                previousPersisted = await persistentStore.get(normalized);
+            } catch (_) {
+                // reason: pre-read is best-effort for rollback only
+            }
             try {
                 if (setOptions.remember === true) {
                     // Persistent write first: a failed remember operation must not
@@ -195,7 +201,17 @@
                 } else {
                     await persistentStore.delete(normalized);
                 }
-                await sessionSet(normalized, value);
+                try {
+                    await sessionSet(normalized, value);
+                } catch (sessionError) {
+                    try {
+                        if (previousPersisted) await persistentStore.set(normalized, previousPersisted);
+                        else await persistentStore.delete(normalized);
+                    } catch (_) {
+                        // reason: best-effort rollback of durable store when session write fails
+                    }
+                    throw sessionError;
+                }
             } finally {
                 bumpGeneration(normalized);
             }
@@ -207,8 +223,18 @@
             if (!normalized || normalized === 'ollama') throw new Error('This provider has no stored credential.');
             bumpGeneration(normalized);
             try {
-                await persistentStore.delete(normalized);
-                await sessionDelete(normalized);
+                let persistError = null;
+                try {
+                    await persistentStore.delete(normalized);
+                } catch (error) {
+                    persistError = error;
+                }
+                try {
+                    await sessionDelete(normalized);
+                } catch (sessionError) {
+                    throw persistError || sessionError;
+                }
+                if (persistError) throw persistError;
             } finally {
                 bumpGeneration(normalized);
             }

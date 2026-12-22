@@ -502,9 +502,10 @@ __astraDeckRegistry["core/bridge-channel.js"] = function (globalThis, self, wind
 		var navigateSeq = Math.floor(Number((opts.now || nativeNow)()) || 0);
 		function publish() {
 			if (!element || typeof element.setAttribute !== 'function') return null;
-			counter += 1;
-			var payload = stringify({ n: counter, v: state });
+			var nextCounter = counter + 1;
+			var payload = stringify({ n: nextCounter, v: state });
 			if (payload.length > MAX_PAYLOAD_BYTES) return null;
+			counter = nextCounter;
 			element.setAttribute(STATE_ATTR, payload);
 			element.setAttribute(SEAL_ATTR, seal(token, payload));
 			return payload;
@@ -513,8 +514,15 @@ __astraDeckRegistry["core/bridge-channel.js"] = function (globalThis, self, wind
 			token: token,
 			set: function (name, value) {
 				if (typeof name !== 'string' || !name) return null;
+				var hadPrev = Object.prototype.hasOwnProperty.call(state, name);
+				var prevValue = hadPrev ? state[name] : undefined;
 				state[name] = String(value);
-				return publish();
+				var result = publish();
+				if (result === null) {
+					if (hadPrev) state[name] = prevValue;
+					else delete state[name];
+				}
+				return result;
 			},
 			clear: function (name) {
 				if (typeof name !== 'string' || !name) return null;
@@ -536,6 +544,10 @@ __astraDeckRegistry["core/bridge-channel.js"] = function (globalThis, self, wind
 				var why = String(reason || 'navigate');
 				var detail = { seq: navigateSeq, reason: why, seal: seal(token, navigateText(navigateSeq, why)) };
 				if (typeof cloneDetail === 'function' && pageWindow) detail = cloneDetail(detail, pageWindow);
+				try {
+					if (typeof Object.freeze === 'function') Object.freeze(detail);
+				} catch (_) {
+				}
 				send.call(target, new CustomEventRef(NAVIGATE_EVENT, {
 					bubbles: true,
 					composed: true,
@@ -607,8 +619,10 @@ __astraDeckRegistry["core/bridge-channel.js"] = function (globalThis, self, wind
 			accepted = next;
 			return true;
 		}
+		var admittedNavigateReason = '';
 		function admitNavigate(event) {
 			admittedNavigate = null;
+			admittedNavigateReason = '';
 			if (!token || !event) return false;
 			var detail = event.detail;
 			if (!detail || typeof detail !== 'object') return false;
@@ -618,6 +632,7 @@ __astraDeckRegistry["core/bridge-channel.js"] = function (globalThis, self, wind
 			if (!sealsMatch(detail.seal, seal(token, navigateText(seq, reason)))) return false;
 			lastNavigateSeq = seq;
 			admittedNavigate = event;
+			admittedNavigateReason = reason;
 			return true;
 		}
 		return {
@@ -632,6 +647,11 @@ __astraDeckRegistry["core/bridge-channel.js"] = function (globalThis, self, wind
 			isOwnNavigate: function (event) {
 				if (event && event === admittedNavigate) return true;
 				return admitNavigate(event);
+			},
+			getAdmittedNavigateReason: function (event) {
+				if (!event) return '';
+				if (event !== admittedNavigate && !admitNavigate(event)) return '';
+				return admittedNavigateReason;
 			}
 		};
 	}
@@ -14819,6 +14839,7 @@ function resolveSettingKey(key) {
 function isRetiredShippedId(id) {
 	return RETIRED_SHIPPED_ID_SET.has(id);
 }
+const UNSAFE_ALIAS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 function applySettingAliases(settings) {
 	if (!settings || typeof settings !== "object" || Array.isArray(settings)) {
 		return { settings: {}, renamed: [] };
@@ -14826,11 +14847,13 @@ function applySettingAliases(settings) {
 	const out = {};
 	const renamed = [];
 	for (const [key, value] of Object.entries(settings)) {
+		if (UNSAFE_ALIAS_KEYS.has(key)) continue;
 		if (resolveSettingKey(key) === key) out[key] = value;
 	}
 	for (const [key, value] of Object.entries(settings)) {
+		if (UNSAFE_ALIAS_KEYS.has(key)) continue;
 		const resolved = resolveSettingKey(key);
-		if (resolved === key) continue;
+		if (UNSAFE_ALIAS_KEYS.has(resolved) || resolved === key) continue;
 		if (Object.prototype.hasOwnProperty.call(out, resolved)) continue;
 		out[resolved] = value;
 		renamed.push({ from: key, to: resolved });
@@ -19327,13 +19350,27 @@ __astraDeckRegistry["core/credential-vault.js"] = function (globalThis, self, wi
 				throw new Error('Credential must be 1-4096 characters without control characters.');
 			}
 			bumpGeneration(normalized);
+			let previousPersisted = '';
+			try {
+				previousPersisted = await persistentStore.get(normalized);
+			} catch (_) {
+			}
 			try {
 				if (setOptions.remember === true) {
 					await persistentStore.set(normalized, value);
 				} else {
 					await persistentStore.delete(normalized);
 				}
-				await sessionSet(normalized, value);
+				try {
+					await sessionSet(normalized, value);
+				} catch (sessionError) {
+					try {
+						if (previousPersisted) await persistentStore.set(normalized, previousPersisted);
+						else await persistentStore.delete(normalized);
+					} catch (_) {
+					}
+					throw sessionError;
+				}
 			} finally {
 				bumpGeneration(normalized);
 			}
@@ -19344,8 +19381,18 @@ __astraDeckRegistry["core/credential-vault.js"] = function (globalThis, self, wi
 			if (!normalized || normalized === 'ollama') throw new Error('This provider has no stored credential.');
 			bumpGeneration(normalized);
 			try {
-				await persistentStore.delete(normalized);
-				await sessionDelete(normalized);
+				let persistError = null;
+				try {
+					await persistentStore.delete(normalized);
+				} catch (error) {
+					persistError = error;
+				}
+				try {
+					await sessionDelete(normalized);
+				} catch (sessionError) {
+					throw persistError || sessionError;
+				}
+				if (persistError) throw persistError;
 			} finally {
 				bumpGeneration(normalized);
 			}
@@ -21300,7 +21347,9 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 					for (const key of previousChunkKeys) {
 						if (typeof before?.[key] === 'string') restorePreviousChunks[key] = before[key];
 					}
-					if (!Object.keys(restorePreviousChunks).length) restorePreviousChunks = null;
+					if (Object.keys(restorePreviousChunks).length !== previousChunkKeys.length) {
+						restorePreviousChunks = null;
+					}
 				} catch (_) {
 					restorePreviousChunks = null;
 				}
@@ -21324,7 +21373,9 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 						}
 					}
 					if (added.length) await removeSync(added);
-					repaired = Boolean(restorePreviousChunks) || Boolean(knownRemote);
+					repaired = previousChunkCount === 0
+						? Boolean(knownRemote)
+						: Boolean(restorePreviousChunks);
 				} catch (_) {
 					repaired = false;
 				}
@@ -21558,13 +21609,13 @@ __astraDeckRegistry["core/settings-sync.js"] = function (globalThis, self, windo
 				candidate = buildCandidate(payloadInfo, remoteMeta);
 			}
 			await writeRemotePayload(candidate, payloadInfo, remoteMeta);
-			lastMeta = candidate;
-			lastError = null;
 			await setLocal({
 				[SYNC_CLOCK_KEY]: candidate.sequence,
 				[SYNC_LAST_META_KEY]: candidate,
 				[SYNC_BASE_KEY]: createBaseSnapshot(candidate, payloadInfo.payload)
 			});
+			lastMeta = candidate;
+			lastError = null;
 			lastResult = {
 				ok: true,
 				enabled: true,
@@ -23244,6 +23295,7 @@ async function _seedLookDefaultsOnUpdate(details) {
 	if (details?.reason !== 'update') return false;
 	const schema = globalThis.__YTKIT_SETTINGS_SCHEMA__;
 	if (!schema?.seedLegacyLookDefaults) return false;
+	await _credentialMigrationReady;
 	const stored = await callExtensionApi(ext.storage.local, 'get', SETTINGS_STORAGE_KEY);
 	const settings = stored?.[SETTINGS_STORAGE_KEY];
 	if (!settings || typeof settings !== 'object' || Array.isArray(settings)) return false;
@@ -23641,6 +23693,9 @@ function describeCobaltInstanceUrl(url) {
 function isStaticAllowlistedUrl(url) {
 	try {
 		const parsed = new URL(url);
+		if (parsed.protocol === 'https:' && parsed.hostname === 'raw.githubusercontent.com' && parsed.port === '') {
+			return parsed.pathname.startsWith('/SysAdminDoc/Astra-Deck/');
+		}
 		return ALLOWED_FETCH_ORIGINS.some(origin => {
 			const allowed = new URL(origin);
 			return parsed.protocol === allowed.protocol
@@ -24002,18 +24057,29 @@ function sanitizeDownloadFilename(filename) {
 		.trim()
 		.replace(/^[. ]+|[. ]+$/g, '');
 	if (!sanitized) return undefined;
+	const prefixWindowsReserved = (name) => {
+		const firstDot = name.indexOf('.');
+		const firstSegment = firstDot > 0 ? name.slice(0, firstDot) : name;
+		return WINDOWS_RESERVED_FILENAME_BASENAMES.has(firstSegment.toLowerCase())
+			? '_' + name
+			: name;
+	};
 	const extensionIndex = sanitized.lastIndexOf('.');
 	const extension = extensionIndex > 0 ? sanitized.slice(extensionIndex) : '';
 	let baseName = extensionIndex > 0 ? sanitized.slice(0, extensionIndex) : sanitized;
-	if (WINDOWS_RESERVED_FILENAME_BASENAMES.has(baseName.toLowerCase())) {
-		baseName = '_' + baseName;
-	}
+	baseName = prefixWindowsReserved(baseName);
 	sanitized = baseName + extension;
 	if (sanitized.length > MAX_DOWNLOAD_FILENAME_LENGTH) {
 		const maxBaseLength = Math.max(0, MAX_DOWNLOAD_FILENAME_LENGTH - extension.length);
 		sanitized = sanitized.slice(0, maxBaseLength) + extension;
 	}
 	sanitized = sanitized.slice(0, MAX_DOWNLOAD_FILENAME_LENGTH).replace(/[. ]+$/g, '');
+	if (sanitized) {
+		const rechecked = prefixWindowsReserved(sanitized);
+		if (rechecked !== sanitized) {
+			sanitized = rechecked.slice(0, MAX_DOWNLOAD_FILENAME_LENGTH).replace(/[. ]+$/g, '');
+		}
+	}
 	return sanitized || undefined;
 }
 if (ext.downloads?.onChanged?.addListener) {
@@ -24350,7 +24416,9 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 				return;
 			}
 			sendResponse({ ok: false, text: '', source: 'unavailable', problem: result?.problem || 'network' });
-		})();
+		})().catch(() => {
+			sendResponse({ ok: false, text: '', source: 'unavailable', problem: 'internal' });
+		});
 		return true;
 	}
 	if (msg.type === 'EXT_FETCH') {
@@ -24472,6 +24540,11 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 					let received = 0;
 					while (true) {
 						const { value, done } = await reader.read();
+						if (responded) {
+							try { reader.cancel(); } catch (_) {
+							}
+							return;
+						}
 						if (done) break;
 						received += value.byteLength;
 						if (received > responseByteLimit) {
@@ -24479,6 +24552,7 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 							}
 							try { controller.abort(); } catch (_) {
 							}
+							if (responded) return;
 							responded = true;
 							if (timer) { clearTimeout(timer); timer = null; }
 							sendResponse({ error: `Response body too large (${received} bytes)` });
@@ -24486,16 +24560,19 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 						}
 						chunks.push(value);
 					}
+					if (responded) return;
 					const merged = new Uint8Array(received);
 					let offset = 0;
 					for (const c of chunks) { merged.set(c, offset); offset += c.byteLength; }
 					text = new TextDecoder('utf-8').decode(merged);
 				} else {
 					text = await resp.text();
+					if (responded) return;
 					const measuredBytes = new TextEncoder().encode(text).byteLength;
 					if (measuredBytes > responseByteLimit) {
 						try { controller.abort(); } catch (_) {
 						}
+						if (responded) return;
 						responded = true;
 						if (timer) { clearTimeout(timer); timer = null; }
 						sendResponse({ error: `Response body too large (${measuredBytes} bytes)` });
@@ -24509,6 +24586,7 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 				sendResponse({ error: readErr.message || 'Failed to read response body' });
 				return;
 			}
+			if (responded) return;
 			responded = true;
 			if (timer) { clearTimeout(timer); timer = null; }
 			const responseHeaders = [...resp.headers.entries()]
@@ -24825,9 +24903,10 @@ void 0;
 		var navigateSeq = Math.floor(Number((opts.now || nativeNow)()) || 0);
 		function publish() {
 			if (!element || typeof element.setAttribute !== 'function') return null;
-			counter += 1;
-			var payload = stringify({ n: counter, v: state });
+			var nextCounter = counter + 1;
+			var payload = stringify({ n: nextCounter, v: state });
 			if (payload.length > MAX_PAYLOAD_BYTES) return null;
+			counter = nextCounter;
 			element.setAttribute(STATE_ATTR, payload);
 			element.setAttribute(SEAL_ATTR, seal(token, payload));
 			return payload;
@@ -24836,8 +24915,15 @@ void 0;
 			token: token,
 			set: function (name, value) {
 				if (typeof name !== 'string' || !name) return null;
+				var hadPrev = Object.prototype.hasOwnProperty.call(state, name);
+				var prevValue = hadPrev ? state[name] : undefined;
 				state[name] = String(value);
-				return publish();
+				var result = publish();
+				if (result === null) {
+					if (hadPrev) state[name] = prevValue;
+					else delete state[name];
+				}
+				return result;
 			},
 			clear: function (name) {
 				if (typeof name !== 'string' || !name) return null;
@@ -24859,6 +24945,10 @@ void 0;
 				var why = String(reason || 'navigate');
 				var detail = { seq: navigateSeq, reason: why, seal: seal(token, navigateText(navigateSeq, why)) };
 				if (typeof cloneDetail === 'function' && pageWindow) detail = cloneDetail(detail, pageWindow);
+				try {
+					if (typeof Object.freeze === 'function') Object.freeze(detail);
+				} catch (_) {
+				}
 				send.call(target, new CustomEventRef(NAVIGATE_EVENT, {
 					bubbles: true,
 					composed: true,
@@ -24930,8 +25020,10 @@ void 0;
 			accepted = next;
 			return true;
 		}
+		var admittedNavigateReason = '';
 		function admitNavigate(event) {
 			admittedNavigate = null;
+			admittedNavigateReason = '';
 			if (!token || !event) return false;
 			var detail = event.detail;
 			if (!detail || typeof detail !== 'object') return false;
@@ -24941,6 +25033,7 @@ void 0;
 			if (!sealsMatch(detail.seal, seal(token, navigateText(seq, reason)))) return false;
 			lastNavigateSeq = seq;
 			admittedNavigate = event;
+			admittedNavigateReason = reason;
 			return true;
 		}
 		return {
@@ -24955,6 +25048,11 @@ void 0;
 			isOwnNavigate: function (event) {
 				if (event && event === admittedNavigate) return true;
 				return admitNavigate(event);
+			},
+			getAdmittedNavigateReason: function (event) {
+				if (!event) return '';
+				if (event !== admittedNavigate && !admitNavigate(event)) return '';
+				return admittedNavigateReason;
 			}
 		};
 	}
@@ -27562,7 +27660,10 @@ void 0;
 	if (_ownTasks) {
 		_NATIVE.addEventListener(NAVIGATE_EVENT, function(event) {
 			if (!_isOwnNavigate(event)) return;
-			if (event.detail.reason === 'page-data') _mainTasks.notify('page-data');
+			var verifiedReason = typeof _bridgeReader.getAdmittedNavigateReason === 'function'
+				? _bridgeReader.getAdmittedNavigateReason(event)
+				: (event && event.detail && typeof event.detail.reason === 'string' ? event.detail.reason : '');
+			if (verifiedReason === 'page-data') _mainTasks.notify('page-data');
 			else _mainTasks.bumpRoute('navigate');
 		});
 	}
@@ -28318,16 +28419,34 @@ void 0;
 		if (!DEBUG) return;
 		try { console.log.apply(console, ['[Astra Deck quality]'].concat([].slice.call(arguments))); } catch (e) {   }
 	}
+	function isShortsPath() {
+		try {
+			return typeof location !== 'undefined' && typeof location.pathname === 'string'
+				&& location.pathname.indexOf('/shorts/') === 0;
+		} catch (e) {
+			return false;
+		}
+	}
 	function getPlayer() {
+		if (isShortsPath()) {
+			return document.getElementById('shorts-player') ||
+				   document.querySelector('ytd-reel-video-renderer[is-active] .html5-video-player') ||
+				   document.getElementById('movie_player') ||
+				   document.querySelector('.html5-video-player');
+		}
 		return document.getElementById('movie_player') ||
 			   document.querySelector('.html5-video-player');
 	}
 	function getVideoId() {
 		try {
 			var u = new URL(location.href);
-			return u.searchParams.get('v') ||
-				   (u.pathname.indexOf('/shorts/') === 0 ? u.pathname.split('/')[2] : '') ||
-				   '';
+			var fromQuery = u.searchParams.get('v');
+			if (fromQuery) return fromQuery;
+			var segs = u.pathname.split('/');
+			if ((segs[1] === 'shorts' || segs[1] === 'embed' || segs[1] === 'live') && segs[2]) {
+				return segs[2];
+			}
+			return '';
 		} catch (e) { return ''; }
 	}
 	function pickBest(data) {
@@ -28355,13 +28474,20 @@ void 0;
 		}
 		var p = getPlayer();
 		if (!p || typeof p.setPlaybackQualityRange !== 'function') return false;
-		var data = (typeof p.getAvailableQualityData === 'function')
-			? p.getAvailableQualityData() : null;
+		var data = null;
+		if (typeof p.getAvailableQualityData === 'function') {
+			try { data = p.getAvailableQualityData(); } catch (e) {
+				data = null;
+			}
+		}
 		var target = null;
 		if (data && data.length) {
 			target = pickBest(data);
 		} else if (typeof p.getAvailableQualityLevels === 'function') {
-			var levels = p.getAvailableQualityLevels();
+			var levels = null;
+			try { levels = p.getAvailableQualityLevels(); } catch (e) {
+				levels = null;
+			}
 			if (levels && levels.length) {
 				for (var i = 0; i < levels.length; i++) {
 					if (levels[i] && levels[i] !== 'auto') { target = { quality: levels[i] }; break; }
@@ -28532,9 +28658,20 @@ void 0;
 		}
 	}
 	function player() {
+		if (typeof location !== 'undefined' && typeof location.pathname === 'string' && location.pathname.indexOf('/shorts/') === 0) {
+			return document.getElementById('shorts-player')
+				|| document.querySelector('ytd-reel-video-renderer[is-active] .html5-video-player')
+				|| document.getElementById('movie_player')
+				|| document.querySelector('.html5-video-player');
+		}
 		return document.getElementById('movie_player') || document.querySelector('.html5-video-player');
 	}
 	function mainVideo() {
+		if (typeof location !== 'undefined' && typeof location.pathname === 'string' && location.pathname.indexOf('/shorts/') === 0) {
+			return document.querySelector('ytd-reel-video-renderer[is-active] video.html5-main-video')
+				|| document.querySelector('#shorts-player video.html5-main-video')
+				|| document.querySelector('.html5-main-video');
+		}
 		return document.querySelector('.html5-main-video');
 	}
 	var LADDER = ['tiny', 'small', 'medium', 'large', 'hd720'];
@@ -28773,6 +28910,11 @@ void 0;
 	var _gainNode = null;
 	var _connectedVideo = null;
 	function getVideo() {
+		if (typeof location !== 'undefined' && typeof location.pathname === 'string' && location.pathname.indexOf('/shorts/') === 0) {
+			return document.querySelector('ytd-reel-video-renderer[is-active] video.html5-main-video')
+				|| document.querySelector('#shorts-player video.html5-main-video')
+				|| document.querySelector('.html5-main-video');
+		}
 		return document.querySelector('.html5-main-video');
 	}
 	function isActive() {
@@ -29153,17 +29295,20 @@ void 0;
 			if (wantOff) driveMenu(player);
 			return;
 		}
-		var on = player.getDrcUserPreference() === 1;
-		if (wantOff) {
-			if (on) {
-				writeRestore(true);
-				player.setDrcUserPreference(0);
+		try {
+			var on = player.getDrcUserPreference() === 1;
+			if (wantOff) {
+				if (on) {
+					player.setDrcUserPreference(0);
+					writeRestore(true);
+				}
+				return;
 			}
-			return;
-		}
-		if (readRestore()) {
-			writeRestore(false);
-			if (!on) player.setDrcUserPreference(1);
+			if (readRestore()) {
+				if (!on) player.setDrcUserPreference(1);
+				writeRestore(false);
+			}
+		} catch (e) {
 		}
 	}
 	_obsRegister([ATTR], apply);

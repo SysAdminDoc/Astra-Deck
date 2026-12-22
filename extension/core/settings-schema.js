@@ -1179,6 +1179,8 @@ function isRetiredShippedId(id) {
 // stored under the current name wins: it is the later, deliberate choice, and
 // an alias must never overwrite one. Returns the rewritten bag plus the list
 // of keys it moved so callers can log the migration.
+const UNSAFE_ALIAS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 function applySettingAliases(settings) {
     if (!settings || typeof settings !== "object" || Array.isArray(settings)) {
         return { settings: {}, renamed: [] };
@@ -1188,11 +1190,13 @@ function applySettingAliases(settings) {
     // Two passes: current-name values are claimed first so a stale aliased
     // value cannot win by iterating earlier.
     for (const [key, value] of Object.entries(settings)) {
+        if (UNSAFE_ALIAS_KEYS.has(key)) continue;
         if (resolveSettingKey(key) === key) out[key] = value;
     }
     for (const [key, value] of Object.entries(settings)) {
+        if (UNSAFE_ALIAS_KEYS.has(key)) continue;
         const resolved = resolveSettingKey(key);
-        if (resolved === key) continue;
+        if (UNSAFE_ALIAS_KEYS.has(resolved) || resolved === key) continue;
         if (Object.prototype.hasOwnProperty.call(out, resolved)) continue;
         out[resolved] = value;
         renamed.push({ from: key, to: resolved });

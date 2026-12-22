@@ -133,7 +133,10 @@
     if (_ownTasks) {
         _NATIVE.addEventListener(NAVIGATE_EVENT, function(event) {
             if (!_isOwnNavigate(event)) return;
-            if (event.detail.reason === 'page-data') _mainTasks.notify('page-data');
+            var verifiedReason = typeof _bridgeReader.getAdmittedNavigateReason === 'function'
+                ? _bridgeReader.getAdmittedNavigateReason(event)
+                : (event && event.detail && typeof event.detail.reason === 'string' ? event.detail.reason : '');
+            if (verifiedReason === 'page-data') _mainTasks.notify('page-data');
             else _mainTasks.bumpRoute('navigate');
         });
     }
@@ -1129,8 +1132,24 @@
         try { console.log.apply(console, ['[Astra Deck quality]'].concat([].slice.call(arguments))); } catch (e) { /* reason: debug logging is best-effort */ }
     }
 
+    function isShortsPath() {
+        try {
+            return typeof location !== 'undefined' && typeof location.pathname === 'string'
+                && location.pathname.indexOf('/shorts/') === 0;
+        } catch (e) {
+            return false;
+        }
+    }
+
     function getPlayer() {
-        // Prefer the watch-page player; fall back to any html5 player
+        // On Shorts, YouTube keeps the hidden watch #movie_player in DOM after a
+        // Watch -> Shorts SPA transition; prefer #shorts-player on Shorts routes.
+        if (isShortsPath()) {
+            return document.getElementById('shorts-player') ||
+                   document.querySelector('ytd-reel-video-renderer[is-active] .html5-video-player') ||
+                   document.getElementById('movie_player') ||
+                   document.querySelector('.html5-video-player');
+        }
         return document.getElementById('movie_player') ||
                document.querySelector('.html5-video-player');
     }
@@ -1138,9 +1157,13 @@
     function getVideoId() {
         try {
             var u = new URL(location.href);
-            return u.searchParams.get('v') ||
-                   (u.pathname.indexOf('/shorts/') === 0 ? u.pathname.split('/')[2] : '') ||
-                   '';
+            var fromQuery = u.searchParams.get('v');
+            if (fromQuery) return fromQuery;
+            var segs = u.pathname.split('/');
+            if ((segs[1] === 'shorts' || segs[1] === 'embed' || segs[1] === 'live') && segs[2]) {
+                return segs[2];
+            }
+            return '';
         } catch (e) { return ''; }
     }
 
@@ -1173,15 +1196,24 @@
         var p = getPlayer();
         if (!p || typeof p.setPlaybackQualityRange !== 'function') return false;
 
-        var data = (typeof p.getAvailableQualityData === 'function')
-            ? p.getAvailableQualityData() : null;
+        var data = null;
+        if (typeof p.getAvailableQualityData === 'function') {
+            try { data = p.getAvailableQualityData(); } catch (e) {
+                // reason: partially initialized player can throw on quality APIs
+                data = null;
+            }
+        }
 
         var target = null;
         if (data && data.length) {
             target = pickBest(data);
         } else if (typeof p.getAvailableQualityLevels === 'function') {
             // Legacy fallback — no Premium awareness possible without labels
-            var levels = p.getAvailableQualityLevels();
+            var levels = null;
+            try { levels = p.getAvailableQualityLevels(); } catch (e) {
+                // reason: partially initialized player can throw on quality APIs
+                levels = null;
+            }
             if (levels && levels.length) {
                 for (var i = 0; i < levels.length; i++) {
                     if (levels[i] && levels[i] !== 'auto') { target = { quality: levels[i] }; break; }
@@ -1399,10 +1431,21 @@
     }
 
     function player() {
+        if (typeof location !== 'undefined' && typeof location.pathname === 'string' && location.pathname.indexOf('/shorts/') === 0) {
+            return document.getElementById('shorts-player')
+                || document.querySelector('ytd-reel-video-renderer[is-active] .html5-video-player')
+                || document.getElementById('movie_player')
+                || document.querySelector('.html5-video-player');
+        }
         return document.getElementById('movie_player') || document.querySelector('.html5-video-player');
     }
 
     function mainVideo() {
+        if (typeof location !== 'undefined' && typeof location.pathname === 'string' && location.pathname.indexOf('/shorts/') === 0) {
+            return document.querySelector('ytd-reel-video-renderer[is-active] video.html5-main-video')
+                || document.querySelector('#shorts-player video.html5-main-video')
+                || document.querySelector('.html5-main-video');
+        }
         return document.querySelector('.html5-main-video');
     }
 
@@ -1686,6 +1729,11 @@
     var _connectedVideo = null;
 
     function getVideo() {
+        if (typeof location !== 'undefined' && typeof location.pathname === 'string' && location.pathname.indexOf('/shorts/') === 0) {
+            return document.querySelector('ytd-reel-video-renderer[is-active] video.html5-main-video')
+                || document.querySelector('#shorts-player video.html5-main-video')
+                || document.querySelector('.html5-main-video');
+        }
         return document.querySelector('.html5-main-video');
     }
 
@@ -2125,17 +2173,21 @@
             if (wantOff) driveMenu(player);
             return;
         }
-        var on = player.getDrcUserPreference() === 1;
-        if (wantOff) {
-            if (on) {
-                writeRestore(true);
-                player.setDrcUserPreference(0);
+        try {
+            var on = player.getDrcUserPreference() === 1;
+            if (wantOff) {
+                if (on) {
+                    player.setDrcUserPreference(0);
+                    writeRestore(true);
+                }
+                return;
             }
-            return;
-        }
-        if (readRestore()) {
-            writeRestore(false);
-            if (!on) player.setDrcUserPreference(1);
+            if (readRestore()) {
+                if (!on) player.setDrcUserPreference(1);
+                writeRestore(false);
+            }
+        } catch (e) {
+            // reason: partially initialized player can throw on DRC APIs
         }
     }
 

@@ -183,9 +183,10 @@
 
         function publish() {
             if (!element || typeof element.setAttribute !== 'function') return null;
-            counter += 1;
-            var payload = stringify({ n: counter, v: state });
+            var nextCounter = counter + 1;
+            var payload = stringify({ n: nextCounter, v: state });
             if (payload.length > MAX_PAYLOAD_BYTES) return null;
+            counter = nextCounter;
             element.setAttribute(STATE_ATTR, payload);
             element.setAttribute(SEAL_ATTR, seal(token, payload));
             return payload;
@@ -195,8 +196,15 @@
             token: token,
             set: function (name, value) {
                 if (typeof name !== 'string' || !name) return null;
+                var hadPrev = Object.prototype.hasOwnProperty.call(state, name);
+                var prevValue = hadPrev ? state[name] : undefined;
                 state[name] = String(value);
-                return publish();
+                var result = publish();
+                if (result === null) {
+                    if (hadPrev) state[name] = prevValue;
+                    else delete state[name];
+                }
+                return result;
             },
             clear: function (name) {
                 if (typeof name !== 'string' || !name) return null;
@@ -234,6 +242,11 @@
                 var why = String(reason || 'navigate');
                 var detail = { seq: navigateSeq, reason: why, seal: seal(token, navigateText(navigateSeq, why)) };
                 if (typeof cloneDetail === 'function' && pageWindow) detail = cloneDetail(detail, pageWindow);
+                try {
+                    if (typeof Object.freeze === 'function') Object.freeze(detail);
+                } catch (_) {
+                    // reason: cross-compartment Firefox Xray wrappers may refuse freeze
+                }
                 send.call(target, new CustomEventRef(NAVIGATE_EVENT, {
                     bubbles: true,
                     composed: true,
@@ -331,8 +344,11 @@
          * that was already admitted is judged again, and refused, before any
          * other listener asks `isOwnNavigate`.
          */
+        var admittedNavigateReason = '';
+
         function admitNavigate(event) {
             admittedNavigate = null;
+            admittedNavigateReason = '';
             if (!token || !event) return false;
             var detail = event.detail;
             if (!detail || typeof detail !== 'object') return false;
@@ -342,6 +358,7 @@
             if (!sealsMatch(detail.seal, seal(token, navigateText(seq, reason)))) return false;
             lastNavigateSeq = seq;
             admittedNavigate = event;
+            admittedNavigateReason = reason;
             return true;
         }
 
@@ -369,6 +386,16 @@
             isOwnNavigate: function (event) {
                 if (event && event === admittedNavigate) return true;
                 return admitNavigate(event);
+            },
+            /**
+             * Returns the sealed reason captured when `admitNavigate` verified
+             * this event, preventing page scripts from mutating `event.detail.reason`
+             * between capture admission and bubble consumption.
+             */
+            getAdmittedNavigateReason: function (event) {
+                if (!event) return '';
+                if (event !== admittedNavigate && !admitNavigate(event)) return '';
+                return admittedNavigateReason;
             }
         };
     }

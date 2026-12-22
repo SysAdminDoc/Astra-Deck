@@ -930,6 +930,18 @@ function isSafeObjectKey(key) {
     return typeof key === 'string' && !UNSAFE_OBJECT_KEYS.has(key);
 }
 
+function stripUnsafeKeysDeep(value, depth = 0) {
+    if (depth > 12 || value === null || typeof value !== 'object') return value;
+    if (Array.isArray(value)) return value.map((item) => stripUnsafeKeysDeep(item, depth + 1));
+    if (!isPlainObject(value)) return value;
+    const out = {};
+    for (const [key, item] of Object.entries(value)) {
+        if (!isSafeObjectKey(key)) continue;
+        out[key] = stripUnsafeKeysDeep(item, depth + 1);
+    }
+    return out;
+}
+
 function sanitizeSettingsObject(settings) {
     if (!isPlainObject(settings)) return {};
     // Resolve renamed keys before anything reads them. A value stored under a
@@ -939,7 +951,9 @@ function sanitizeSettingsObject(settings) {
     const source = isPlainObject(aliased?.settings) ? aliased.settings : settings;
     const sanitized = {};
     for (const [key, value] of Object.entries(source)) {
-        if (isSafeObjectKey(key) && !RETIRED_SETTING_KEYS.has(key)) sanitized[key] = value;
+        if (isSafeObjectKey(key) && !RETIRED_SETTING_KEYS.has(key)) {
+            sanitized[key] = stripUnsafeKeysDeep(value);
+        }
     }
     return sanitized;
 }
@@ -1022,6 +1036,13 @@ async function loadSettingsImportCatalog() {
 }
 
 function mergeImportedSettingsWithDefaults(settings, defaults, settingsVersion, source, options = {}) {
+    if (isPlainObject(settings)) {
+        for (const key of Object.keys(settings)) {
+            if (!isSafeObjectKey(key)) {
+                throw new Error(`Unsafe settings key: ${key}`);
+            }
+        }
+    }
     const migrated = migrateImportedSettings(settings, settingsVersion, source, options);
     // `_settingsVersion` is migration metadata rather than a schema setting.
     // Keep it out of the per-setting validator, then restore the highest stamp
@@ -3970,7 +3991,13 @@ async function importFilterList(file) {
             showStatus(t('filterListImported', 'Video Hider rules imported. Undo Import is available.'), 'success', 5200);
             void result;
         } catch (error) {
-            try { await restoreCoordinatedSnapshot(snapshot); } finally {
+            let rollbackFailed = false;
+            try {
+                await restoreCoordinatedSnapshot(snapshot);
+            } catch (_) {
+                rollbackFailed = true;
+            }
+            if (!rollbackFailed) {
                 await clearImportSnapshot();
                 await discardCoordinatedSnapshot(snapshot);
             }

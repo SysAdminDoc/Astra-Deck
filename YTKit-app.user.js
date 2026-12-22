@@ -4148,6 +4148,19 @@ const STORAGE_KEYS = Object.freeze({
 				if (globalThis.YTKitCore?.persistedDomains?.isBlockTubeBackup?.(importedData)) {
 					return await this._importBlockTubeBackup(importedData, jsonString.length);
 				}
+				const persisted = globalThis.YTKitCore?.persistedDomains;
+				const maxExportVersion = persisted?.BACKUP_EXPORT_VERSION || 5;
+				const maxSchemaVersion = persisted?.BACKUP_SCHEMA_VERSION || 2;
+				const parsedExportVersion = Number(importedData.exportVersion);
+				const parsedSchemaVersion = Number(importedData.backupSchemaVersion);
+				if ((Number.isFinite(parsedExportVersion) && parsedExportVersion > maxExportVersion)
+					|| (Number.isFinite(parsedSchemaVersion) && parsedSchemaVersion > maxSchemaVersion)) {
+					return {
+						ok: false,
+						message: t('statusImportBackupTooNew',
+							'That backup comes from a newer version of Astra Deck. Update Astra Deck, then import it again. Nothing was changed.')
+					};
+				}
 				let settings, hiddenVideos, allowedVideos, markedWatchedVideos, blockedChannels, allowedChannels, bookmarks;
 				let rawHiddenVideos = null;
 				let rawAllowedVideos = null;
@@ -4208,7 +4221,9 @@ const STORAGE_KEYS = Object.freeze({
 					allowedChannels = null;
 					bookmarks = null;
 				}
-				if (!isPlainObject(settings)) return false;
+				if (!isPlainObject(settings)) {
+					return { ok: false, message: t('statusSettingsImportInvalidFormat', 'Invalid file format.') };
+				}
 				const knownKeys = Object.keys(this.defaults);
 				const hasValidKey = Object.keys(settings).some(k => knownKeys.includes(k));
 				const hasImportedData = Object.keys(settings).length > 0
@@ -24506,9 +24521,16 @@ const STORAGE_KEYS = Object.freeze({
 				const chapters = this._extract();
 				if (!chapters.length) { showToast(t('chaptersNoneFound', 'No chapters found'), '#ef4444'); return; }
 				const vid = getVideoId();
+				const escMd = (s) => String(s || '')
+					.replace(/[\r\n]+/g, ' ')
+					.replace(/([\\`*_{}[\]()#+\-.!|<>])/g, '\\$1');
+				const safeVid = VIDEO_ID_PATTERN.test(vid) ? vid : '';
 				const mk = chapters.map(c => {
 					const secs = c.time.split(':').reverse().reduce((acc, v, i) => acc + (parseInt(v, 10) || 0) * ([1, 60, 3600][i] || 0), 0);
-					return `- [${c.time}](https://youtu.be/${vid}?t=${secs}) ${c.title}`;
+					const safeTitle = escMd(c.title);
+					return safeVid
+						? `- [${escMd(c.time)}](https://youtu.be/${safeVid}?t=${secs}) ${safeTitle}`
+						: `- ${escMd(c.time)} ${safeTitle}`;
 				}).join('\n');
 				navigator.clipboard.writeText(mk).then(
 					() => showToast(tCount(chapters.length, 'chaptersCopiedMarkdownTpl', '{count} chapter copied as Markdown', '{count} chapters copied as Markdown')
@@ -28211,7 +28233,7 @@ const STORAGE_KEYS = Object.freeze({
 			_collectBookmarkRows(bookmarkMap = this._readBookmarks()) {
 				const rows = [];
 				for (const [videoId, entries] of Object.entries(bookmarkMap || {})) {
-					if (!Array.isArray(entries)) continue;
+					if (!Array.isArray(entries) || !VIDEO_ID_PATTERN.test(videoId)) continue;
 					for (const entry of entries) {
 						const seconds = Math.max(0, Math.floor(Number(entry?.t ?? entry?.time ?? entry?.seconds) || 0));
 						const note = String(entry?.n ?? entry?.note ?? entry?.text ?? '').trim();
@@ -28271,14 +28293,17 @@ const STORAGE_KEYS = Object.freeze({
 					lines.push('', 'No timestamp bookmarks were saved at export time.');
 					return lines.join('\n');
 				}
+				const escMd = (s) => String(s || '')
+					.replace(/[\r\n]+/g, ' ')
+					.replace(/([\\`*_{}[\]()#+\-.!|<>])/g, '\\$1');
 				let currentVideo = '';
 				for (const row of data.bookmarks) {
 					if (row.videoId !== currentVideo) {
 						currentVideo = row.videoId;
-						lines.push('', `### ${row.title ? `${row.title} (${row.videoId})` : row.videoId}`);
+						lines.push('', `### ${row.title ? `${escMd(row.title)} (${row.videoId})` : row.videoId}`);
 					}
-					const suffix = row.savedAt ? ` - saved ${row.savedAt}` : '';
-					lines.push(`- [${row.timeLabel}](${row.link}) - ${row.note || 'Saved moment'}${suffix}`);
+					const suffix = row.savedAt ? ` - saved ${escMd(row.savedAt)}` : '';
+					lines.push(`- [${row.timeLabel}](${row.link}) - ${row.note ? escMd(row.note) : 'Saved moment'}${suffix}`);
 				}
 				return lines.join('\n');
 			},
@@ -28555,20 +28580,25 @@ const STORAGE_KEYS = Object.freeze({
 					'',
 					'## Videos'
 				];
+				const escMd = (s) => String(s || '')
+					.replace(/[\r\n]+/g, ' ')
+					.replace(/([\\`*_{}[\]()#+\-.!|<>])/g, '\\$1');
 				for (const row of results) {
-					lines.push('', `### ${row.title || row.videoId}`);
-					lines.push(`- Video ID: ${row.videoId}`);
-					lines.push(`- URL: ${row.url || `https://www.youtube.com/watch?v=${row.videoId}`}`);
-					lines.push(`- Source: ${row.source || 'visible'}`);
-					lines.push(`- Status: ${row.status}`);
+					const safeVideoId = VIDEO_ID_PATTERN.test(row.videoId) ? row.videoId : '';
+					const safeUrl = safeVideoId ? `https://www.youtube.com/watch?v=${safeVideoId}` : '';
+					lines.push('', `### ${escMd(row.title || row.videoId)}`);
+					lines.push(`- Video ID: ${escMd(row.videoId)}`);
+					lines.push(`- URL: ${safeUrl || escMd(row.url || '')}`);
+					lines.push(`- Source: ${escMd(row.source || 'visible')}`);
+					lines.push(`- Status: ${escMd(row.status)}`);
 					lines.push(`- Attempts: ${row.attempts}`);
 					if (row.status !== 'success') {
-						lines.push(`- Failure reason: ${row.failureReason || 'Unknown failure'}`);
+						lines.push(`- Failure reason: ${escMd(row.failureReason || 'Unknown failure')}`);
 						continue;
 					}
-					lines.push(`- Transcript language: ${row.language || 'unknown'}`);
-					lines.push(`- Track: ${row.trackName || 'unknown'}${row.autoGenerated ? ' (auto-generated)' : ''}`);
-					lines.push(`- Transcript source: ${row.transcriptProvenance?.source || 'unknown'}`);
+					lines.push(`- Transcript language: ${escMd(row.language || 'unknown')}`);
+					lines.push(`- Track: ${escMd(row.trackName || 'unknown')}${row.autoGenerated ? ' (auto-generated)' : ''}`);
+					lines.push(`- Transcript source: ${escMd(row.transcriptProvenance?.source || 'unknown')}`);
 					lines.push(`- Transcript fetched: ${row.transcriptProvenance?.fetchedAt
 						? new Date(row.transcriptProvenance.fetchedAt).toISOString()
 						: 'unknown'}`);
@@ -28576,16 +28606,21 @@ const STORAGE_KEYS = Object.freeze({
 						lines.push(`- Caption URL expires: ${new Date(row.transcriptProvenance.expiresAt).toISOString()}`);
 					}
 					if (row.transcriptProvenance?.staleReason) {
-						lines.push(`- Refreshed because: ${row.transcriptProvenance.staleReason}`);
+						lines.push(`- Refreshed because: ${escMd(row.transcriptProvenance.staleReason)}`);
 					}
 					if (row.transcriptProvenance?.fallbackReason) {
-						lines.push(`- Fallback: ${row.transcriptProvenance.fallbackReason}`);
+						lines.push(`- Fallback: ${escMd(row.transcriptProvenance.fallbackReason)}`);
 					}
 					lines.push(`- Segments: ${row.segmentCount}`);
 					lines.push('', '#### Transcript');
 					for (const cue of row.transcript) {
-						const link = `${row.url || `https://www.youtube.com/watch?v=${row.videoId}`}&t=${cue.seconds}`;
-						lines.push(`- [${cue.time}](${link}) ${cue.text}`);
+						const cueText = escMd(cue.text);
+						if (safeUrl) {
+							const link = `${safeUrl}&t=${cue.seconds}`;
+							lines.push(`- [${cue.time}](${link}) ${cueText}`);
+						} else {
+							lines.push(`- ${cue.time} ${cueText}`);
+						}
 					}
 				}
 				return lines.join('\n');
