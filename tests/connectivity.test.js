@@ -19,7 +19,8 @@ const path = require('path');
 const vm = require('node:vm');
 
 const repoRoot = path.join(__dirname, '..');
-const popupSource = fs.readFileSync(path.join(repoRoot, 'extension/popup.js'), 'utf8');
+const { readPopupSource } = require('./helpers/source');
+const popupSource = readPopupSource();
 const sidepanelSource = fs.readFileSync(path.join(repoRoot, 'extension/sidepanel.js'), 'utf8');
 
 function fakeElement(tag = 'div') {

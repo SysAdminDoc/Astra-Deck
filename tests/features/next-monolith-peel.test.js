@@ -1075,7 +1075,7 @@ test('subscriptionGroups monolith delegates to the module and keeps only a descr
     const descriptorIndex = sources.ytkit.indexOf("id: 'subscriptionGroups'", factoryIndex);
     assert.ok(descriptorIndex > factoryIndex, 'ytkit.js must retain a descriptor after the factory call');
     const dependencyBag = sources.ytkit.slice(factoryIndex, descriptorIndex);
-    assert.ok(dependencyBag.includes('}) || {'),
+    assert.ok(dependencyBag.includes('}) || {') || dependencyBag.includes('}), {'),
         'module factory path must fall back to the inert descriptor');
 
     for (const dep of [
@@ -1108,8 +1108,12 @@ test('subscriptionGroups monolith delegates to the module and keeps only a descr
     for (const key of ['id', 'name', 'description', 'group', 'icon', 'pages']) {
         assert.match(descriptor, new RegExp(`\\b${key}:`), `descriptor must still declare ${key}`);
     }
-    assert.match(descriptor, /Feature module unavailable/,
-        'descriptor must report a missing Subscription Groups module');
+    const lazyHelperStart = sources.ytkit.indexOf('function createLazyFeatureEntry(');
+    assert.ok(
+        /Feature module unavailable/.test(descriptor)
+        || (lazyHelperStart > -1 && /Feature module unavailable/.test(sources.ytkit.slice(lazyHelperStart, lazyHelperStart + 2500))),
+        'descriptor or shared createLazyFeatureEntry must report a missing Subscription Groups module'
+    );
     assert.doesNotMatch(descriptor, /_renderToolbar|_importGroups|injectStyle\(`/,
         'descriptor must not re-inline the runtime or its stylesheet');
 
@@ -1119,10 +1123,10 @@ test('subscriptionGroups monolith delegates to the module and keeps only a descr
     );
     const settingsGate = bootstrapGenerator.slice(
         bootstrapGenerator.indexOf('const FEATURE_SETTINGS'),
-        bootstrapGenerator.indexOf('function readManifest')
+        bootstrapGenerator.indexOf('const LAZY_FEATURE_MODULES')
     );
     assert.doesNotMatch(settingsGate, /features\/subscription-groups\/index\.js/,
-        'the descriptor-only module must load while off so immediate enable works without a tab reload');
+        'the descriptor-only module must not sit in non-reloadable FEATURE_SETTINGS');
 });
 
 test('subscriptionGroups budgets high-card feed passes and cancels stale work', () => {

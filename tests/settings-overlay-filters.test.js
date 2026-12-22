@@ -977,7 +977,8 @@ test('the popup carries the key on both routes to the panel', () => {
     // Message when the tab already runs the content script, URL fragment when a
     // new tab has to be opened. Dropping it on either route leaves the user on
     // whatever category was last shown, which for 484 settings is not a link.
-    const popup = fs.readFileSync(path.join(REPO_ROOT, 'extension', 'popup.js'), 'utf8');
+    const { readPopupSource } = require('./helpers/source');
+    const popup = readPopupSource();
 
     assert.match(popup, /void openSettingsSurfaceForKey\(entry\.key\)/,
         'the chip has to pass the key it is standing next to');

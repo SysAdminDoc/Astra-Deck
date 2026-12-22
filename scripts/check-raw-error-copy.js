@@ -20,6 +20,9 @@ const REPO_ROOT = path.join(__dirname, '..');
 // Files whose user-facing surfaces have been converted. The list only grows.
 const CONVERTED_FILES = Object.freeze([
     'extension/popup.js',
+    'extension/popup/diagnostics-health.js',
+    'extension/popup/data-flow-bisect.js',
+    'extension/popup/schema-overview.js',
     'extension/ytkit.js',
     'extension/features/download-ui/index.js',
     'extension/features/settings-panel/index.js',

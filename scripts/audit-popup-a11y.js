@@ -12,10 +12,21 @@ const popupHtml = fs.readFileSync(
     process.env.ASTRA_POPUP_HTML_PATH || path.join(__dirname, '../extension/popup.html'),
     'utf8'
 );
-const popupJs = fs.readFileSync(
-    process.env.ASTRA_POPUP_JS_PATH || path.join(__dirname, '../extension/popup.js'),
-    'utf8'
-);
+function readPopupScriptBundle() {
+    if (process.env.ASTRA_POPUP_JS_PATH) {
+        return fs.readFileSync(process.env.ASTRA_POPUP_JS_PATH, 'utf8');
+    }
+    const extDir = path.join(__dirname, '../extension');
+    const parts = [fs.readFileSync(path.join(extDir, 'popup.js'), 'utf8')];
+    const subDir = path.join(extDir, 'popup');
+    if (fs.existsSync(subDir)) {
+        for (const name of fs.readdirSync(subDir).filter((file) => file.endsWith('.js')).sort()) {
+            parts.push(fs.readFileSync(path.join(subDir, name), 'utf8'));
+        }
+    }
+    return parts.join('\n');
+}
+const popupJs = readPopupScriptBundle();
 const popupCss = fs.readFileSync(
     process.env.ASTRA_POPUP_CSS_PATH || path.join(__dirname, '../extension/popup.css'),
     'utf8'

@@ -230,8 +230,8 @@ test('the module is pure: no storage, timers, DOM, or clock of its own', () => {
 // not own. The restore path matters most: a bisect that leaves a user's
 // features switched off is worse than never offering one.
 
-const popupSource = fs.readFileSync(
-    path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8');
+const { readPopupSource } = require('./helpers/source');
+const popupSource = readPopupSource();
 
 // The module attaches itself to globalThis.YTKitCore under one set of names
 // and exports another for CommonJS. The popup reads the YTKitCore names, so

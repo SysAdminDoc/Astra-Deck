@@ -16,7 +16,8 @@ const fs = require('fs');
 const path = require('path');
 
 const repoRoot = path.join(__dirname, '..');
-const popupJs = fs.readFileSync(path.join(repoRoot, 'extension', 'popup.js'), 'utf8');
+const { readPopupSource } = require('./helpers/source');
+const popupJs = readPopupSource();
 
 function rowBuilder() {
     const at = popupJs.indexOf('function buildSchemaOverviewKeyRow(entry, settings) {');

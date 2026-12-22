@@ -173,10 +173,8 @@ test('core, sidepanel, download, video-notes, settings-panel, video-hider, and p
     );
     assert.match(videoHiderSource, /t\('videoHiderSubsPauseReasonTpl'/);
     assert.match(videoHiderSource, /t\('videoHiderQuickActionsAria'/);
-    const popupSource = fs.readFileSync(
-        path.join(repoRoot, 'extension', 'popup.js'),
-        'utf8'
-    );
+    const { readPopupSource } = require('./helpers/source');
+    const popupSource = readPopupSource();
     assert.match(popupSource, /t\('quickToggleAriaTpl'/);
     assert.match(popupSource, /t\('schemaResetTitleTpl'/);
     const popupHtmlSource = fs.readFileSync(

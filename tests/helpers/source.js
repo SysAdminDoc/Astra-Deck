@@ -66,9 +66,20 @@ function userscriptBundles(extensionPath, runtime = sources.userscript) {
     return userscriptModulePaths(runtime).has(extensionPath);
 }
 
+function readPopupSource() {
+    const parts = [readUtf8('extension', 'popup.js')];
+    const subDir = path.join(extensionRoot, 'popup');
+    if (fs.existsSync(subDir)) {
+        for (const name of fs.readdirSync(subDir).filter((file) => file.endsWith('.js')).sort()) {
+            parts.push(readUtf8('extension', 'popup', name));
+        }
+    }
+    return parts.join('\n');
+}
+
 const sources = Object.freeze({
     ytkit: readUtf8('extension', 'ytkit.js'),
-    popup: readUtf8('extension', 'popup.js'),
+    popup: readPopupSource(),
     popupHtml: readUtf8('extension', 'popup.html'),
     background: readUtf8('extension', 'background.js'),
     // Every generated userscript record, libraries first. Size and metadata
@@ -138,6 +149,7 @@ module.exports = {
     runtimeModules,
     findNormalRuntimeEntry,
     extractFeatureBlock,
+    readPopupSource,
     readTheaterSplitSource,
     USERSCRIPT_FILES,
     readUserscriptRuntime,

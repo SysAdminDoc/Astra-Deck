@@ -531,13 +531,24 @@ test('ytkit.js settles the early switches in safe mode and after both init tiers
         'a feature confirms its switch only when it started for real');
     // The stubs ytkit.js uses when a feature module fails to import start
     // without publishing anything, so they must not confirm a switch.
-    for (const id of ['restoreClassicWatchLayout', 'hideAutoChapters', 'stickyVideo']) {
+    for (const id of ['restoreClassicWatchLayout', 'hideAutoChapters']) {
         const at = ytkit.indexOf(`id: '${id}',`);
         assert.ok(at > -1, id);
         const stub = ytkit.slice(at, ytkit.indexOf('destroy() {}', at));
         assert.ok(stub.includes('Feature module unavailable'), `${id}: the slice is the stub`);
         assert.ok(stub.includes('_moduleUnavailable: true'), `${id}: the stub is marked`);
     }
+    // Lazy-loaded features (including stickyVideo) share createLazyFeatureEntry,
+    // which marks unavailable stubs identically when module loading fails.
+    const lazyHelperStart = ytkit.indexOf('function createLazyFeatureEntry(');
+    assert.ok(lazyHelperStart > -1, 'createLazyFeatureEntry helper must exist');
+    const lazyHelperBody = ytkit.slice(lazyHelperStart, lazyHelperStart + 2500);
+    assert.ok(lazyHelperBody.includes('Feature module unavailable'), 'lazy stub reports unavailable module');
+    assert.ok(lazyHelperBody.includes('_moduleUnavailable: true'), 'lazy stub sets _moduleUnavailable');
+    const stickyAt = ytkit.indexOf("id: 'stickyVideo',");
+    assert.ok(stickyAt > -1, 'stickyVideo');
+    assert.ok(ytkit.slice(Math.max(0, stickyAt - 4000), stickyAt).includes('createLazyFeatureEntry('),
+        'stickyVideo delegates through createLazyFeatureEntry');
 });
 
 test('a runtime that fails to load takes the early switches back', () => {

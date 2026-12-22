@@ -19,7 +19,8 @@ const path = require('path');
 const vm = require('node:vm');
 
 const repoRoot = path.join(__dirname, '..');
-const popupJs = fs.readFileSync(path.join(repoRoot, 'extension', 'popup.js'), 'utf8');
+const { readPopupSource } = require('./helpers/source');
+const popupJs = readPopupSource();
 const popupCss = fs.readFileSync(path.join(repoRoot, 'extension', 'popup.css'), 'utf8');
 // The comment above the fix names the class the fix adds, which is enough to
 // satisfy a presence assertion on the raw file. Match against declarations.

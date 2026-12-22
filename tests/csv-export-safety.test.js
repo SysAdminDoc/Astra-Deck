@@ -73,16 +73,18 @@ test('all four shipped exporters route through the shared writer', () => {
     const downloadUi = fs.readFileSync(path.join(repoRoot, 'extension/features/download-ui/index.js'), 'utf8');
     const subscriptionGroups = fs.readFileSync(
         path.join(repoRoot, 'extension/features/subscription-groups/index.js'), 'utf8');
+    const watchLater = fs.readFileSync(
+        path.join(repoRoot, 'extension/features/watch-later/index.js'), 'utf8');
 
     // Download history.
     const cellStart = downloadUi.indexOf('_csvCell(value) {');
     assert.ok(cellStart > 0);
     assert.match(downloadUi.slice(cellStart, cellStart + 700), /YTKitCore\.csvCell/);
 
-    // Two monolith escapers plus the peeled Subscription Groups escaper. Each
-    // must consult the shared writer and carry a safe local fallback.
+    // Monolith escaper plus the peeled Subscription Groups and Watch Later escapers.
+    // Each must consult the shared writer and carry a safe local fallback.
     let found = 0;
-    for (const [label, source] of [['monolith', monolith], ['subscriptionGroups', subscriptionGroups]]) {
+    for (const [label, source] of [['monolith', monolith], ['subscriptionGroups', subscriptionGroups], ['watchLater', watchLater]]) {
         let searchFrom = 0;
         for (;;) {
             const at = source.indexOf('_csvEscape(value) {', searchFrom);

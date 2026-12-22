@@ -25,7 +25,8 @@ const path = require('path');
 const repoRoot = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(repoRoot, p), 'utf8');
 
-const popupJs = read('extension/popup.js');
+const { readPopupSource } = require('./helpers/source');
+const popupJs = readPopupSource();
 const popupHtml = read('extension/popup.html');
 const sidepanelJs = read('extension/sidepanel.js');
 const enMessages = JSON.parse(read('extension/_locales/en/messages.json'));

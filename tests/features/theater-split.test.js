@@ -1096,8 +1096,9 @@ test('stickyVideo monolith prefers the module runtime factory before inline fall
     assert.ok(factoryIndex > -1, 'ytkit.js must construct stickyVideo through the module factory');
     const fallbackIndex = sources.ytkit.indexOf("id: 'stickyVideo'", factoryIndex);
     assert.ok(fallbackIndex > factoryIndex, 'ytkit.js must retain the inline stickyVideo fallback after the factory call');
-    assert.ok(sources.ytkit.slice(factoryIndex, fallbackIndex).includes('}) || {'),
-        'module factory path must fall back to the inline feature object');
+    const factoryWindow = sources.ytkit.slice(factoryIndex, fallbackIndex);
+    assert.ok(factoryWindow.includes('}) || {') || factoryWindow.includes('}), {'),
+        'module factory path must fall back to the inert or lazy feature descriptor');
 
     for (const dep of [
         'PageTypes',

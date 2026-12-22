@@ -11,6 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const repoRoot = path.join(__dirname, '..');
+const { readPopupSource } = require('./helpers/source');
 const read = (relative) => fs.readFileSync(path.join(repoRoot, relative), 'utf8');
 const LOCALES = fs.readdirSync(path.join(repoRoot, 'extension/_locales'));
 
@@ -80,7 +81,7 @@ test('the bisect report reads its labels and counts from the catalogue', () => {
 });
 
 test("the popup's service-health age uses the age templates and a localized never", () => {
-    const source = read('extension/popup.js');
+    const source = readPopupSource();
     const start = source.indexOf('function formatExternalHealthAge(ts) {');
     const body = source.slice(start, source.indexOf('\n}\n', start) + 2);
     const format = new Function('t', `${body}\nreturn formatExternalHealthAge;`)((key, fallback) => (
@@ -112,6 +113,7 @@ test('none of the old English template literals survive at their call sites', ()
         'extension/core/feature-bisect.js': [/enabled feature\(s\)/, /`Page: \$\{/],
         'extension/core/persisted-domains.js': [/items replace, \$\{/],
         'extension/popup.js': [/return `\$\{seconds\}s ago`/, /return 'never';/],
+        'extension/popup/diagnostics-health.js': [/return `\$\{seconds\}s ago`/, /return 'never';/],
         'extension/ytkit.js': [/setting\$\{summary\.settingsUpdated === 1/, /AI summar\$\{/, /Takeout watch entr\$\{/,
             /older entr\$\{/, /`No new watch-history entries imported\./]
     };

@@ -332,7 +332,8 @@ test('the side panel writes its save/retry state through t() into a real element
 });
 
 test('the popup schema switch writes its on/off word through t()', () => {
-    const popupJs = fs.readFileSync(path.join(repoRoot, 'extension', 'popup.js'), 'utf8');
+    const { readPopupSource } = require('./helpers/source');
+    const popupJs = readPopupSource();
     assert.match(popupJs, /t\('switchLabelOn', 'on'\)/);
     assert.match(popupJs, /t\('switchLabelOff', 'off'\)/);
     assert.match(popupJs, /btn\.textContent = stateWord;/,

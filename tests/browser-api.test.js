@@ -170,10 +170,11 @@ test('sidepanel.js is fully migrated off direct chrome.* API calls (first batch)
 });
 
 test('popup.js is fully migrated onto the cross-browser wrapper', () => {
-    const popupSource = fs.readFileSync(path.join(repoRoot, 'extension', 'popup.js'), 'utf8');
+    const { readPopupSource } = require('./helpers/source');
+    const popupSource = readPopupSource();
     const chromeCalls = popupSource.match(/\bchrome\.[a-zA-Z]/g) || [];
     assert.deepEqual(chromeCalls, [],
-        `popup.js must route every extension API call through the wrapper (found: ${chromeCalls.join(', ')})`);
+        `popup scripts must route every extension API call through the wrapper (found: ${chromeCalls.join(', ')})`);
     assert.match(popupSource, /const browserApi = globalThis\.YTKitBrowser;/,
         'popup.js must resolve the shared browser API wrapper');
     assert.match(popupSource, /return browserApi\.call\(target, method, args\);/,

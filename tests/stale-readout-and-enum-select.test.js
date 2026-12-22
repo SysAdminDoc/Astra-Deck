@@ -194,7 +194,8 @@ test('teardown sweeps every readout, not just the tracked one', () => {
 // popup; these guard the branch from being unwound in between.
 
 function enumBranch() {
-    const popup = fs.readFileSync(path.join(repoRoot, 'extension/popup.js'), 'utf8');
+    const { readPopupSource } = require('./helpers/source');
+    const popup = readPopupSource();
     const at = popup.indexOf('const recognized = entry.enum.some');
     assert.ok(at > 0, 'the enum select branch must exist');
     // Comments stripped: this branch documents the wrong-thing-it-replaced,

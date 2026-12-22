@@ -18,10 +18,9 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const popupSource = fs.readFileSync(
-    path.join(__dirname, '..', 'extension', 'popup.js'),
-    'utf8'
-);
+const { readPopupSource } = require('./helpers/source');
+
+const popupSource = readPopupSource();
 const popupHtmlSource = fs.readFileSync(
     path.join(__dirname, '..', 'extension', 'popup.html'),
     'utf8'
@@ -614,7 +613,9 @@ test('schema-overview expand/toggle/reset refocus the rebuilt control after re-r
         'expand/collapse must refocus the disclosure after the re-render destroys it');
 
     // Per-key boolean switch.
-    const switchStart = popupSource.indexOf("btn.addEventListener('click'");
+    const rowBuilderStart = popupSource.indexOf('function buildSchemaOverviewKeyRow(');
+    assert.ok(rowBuilderStart > -1, 'buildSchemaOverviewKeyRow must exist');
+    const switchStart = popupSource.indexOf("btn.addEventListener('click'", rowBuilderStart);
     assert.ok(switchStart > -1, 'schema-overview switch handler must exist');
     const switchBlock = popupSource.slice(switchStart, switchStart + 900);
     const switchRender = switchBlock.indexOf('renderSchemaOverview()');

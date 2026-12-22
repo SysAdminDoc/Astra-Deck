@@ -65,9 +65,10 @@ const SCAN_FILES = [
     // gate's scope must not stop at the flagship one.
     'theater-split.user.js',
     'YT_Reaction_Spammer.user.js',
-    // Glob extension/core/**/*.js and extension/features/**/*.js
+    // Glob extension/core/**/*.js, extension/features/**/*.js, and extension/popup/**/*.js
     ...walk(path.join(REPO_ROOT, 'extension', 'core'), '.js'),
     ...walk(path.join(REPO_ROOT, 'extension', 'features'), '.js'),
+    ...walk(path.join(REPO_ROOT, 'extension', 'popup'), '.js'),
 ];
 
 // A floor on the gate's own scope. A hand-written list silently shrinks when a

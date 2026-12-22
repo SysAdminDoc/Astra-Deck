@@ -250,6 +250,9 @@ const RUNTIME_SKIP = new Set([
     path.join(REPO_ROOT, 'extension', 'core', 'settings-schema.js'),
     path.join(REPO_ROOT, 'extension', 'default-settings.json'),
     path.join(REPO_ROOT, 'extension', 'popup.js'),
+    path.join(REPO_ROOT, 'extension', 'popup', 'diagnostics-health.js'),
+    path.join(REPO_ROOT, 'extension', 'popup', 'data-flow-bisect.js'),
+    path.join(REPO_ROOT, 'extension', 'popup', 'schema-overview.js'),
     path.join(REPO_ROOT, 'extension', 'features', 'settings-panel', 'index.js'),
 ]);
 

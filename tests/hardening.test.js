@@ -17,6 +17,7 @@ const {
     userscriptBundles,
     userscriptModulePaths,
     USERSCRIPT_FILES,
+    readPopupSource,
 } = require('./helpers/source');
 
 const ytkitSource = fs.readFileSync(
@@ -34,10 +35,7 @@ const downloadUiSource = fs.readFileSync(
 // the quick-toggle list. Tests that touched the options page
 // source have been retired in this release.
 
-const popupSource = fs.readFileSync(
-    path.join(__dirname, '..', 'extension', 'popup.js'),
-    'utf8'
-);
+const popupSource = readPopupSource();
 
 const popupHtmlSource = fs.readFileSync(
     path.join(__dirname, '..', 'extension', 'popup.html'),
@@ -1481,7 +1479,7 @@ test('Firefox data consent follows each staged profile capability boundary', () 
 });
 
 test('popup side-panel launcher avoids static unsupported Firefox API references', () => {
-    const src = fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8');
+    const src = readPopupSource();
     assert.doesNotMatch(src, /chrome\.sidePanel/,
         'popup must not contain static chrome.sidePanel references because AMO flags unsupported APIs even behind guards');
     assert.match(src, /ext\?\.\['sidePanel'\]/,
@@ -5613,10 +5611,7 @@ test('sanitizeDownloadFilename blocks Unicode RTL override + zero-width chars', 
 });
 
 test('popup locale override is validated against the bundled allowlist', () => {
-    const popupSource = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'),
-        'utf8'
-    );
+    const popupSource = readPopupSource();
     assert.match(popupSource, /isValidLocaleTag/,
         'popup must declare isValidLocaleTag()');
     assert.match(popupSource, /BUNDLED_LOCALE_SET/,
@@ -7129,9 +7124,7 @@ test('v4.12.0 popup.html bundles the v5.0.0 core modules so the panel can render
 });
 
 test('v4.12.0 popup.js registers data-flow panel refs and uses the live schema setting as the gate', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /const dataFlowSection = \$\('#data-flow'\)/,
         'popup.js must capture the section ref');
     assert.match(src, /function renderDataFlowPanel\(\)/,
@@ -7143,9 +7136,7 @@ test('v4.12.0 popup.js registers data-flow panel refs and uses the live schema s
 });
 
 test('popup enumerates and revokes exact runtime host grants from the Data Flow panel', () => {
-    const popup = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const popup = readPopupSource();
     const html = fs.readFileSync(
         path.join(__dirname, '..', 'extension', 'popup.html'), 'utf8'
     );
@@ -7184,9 +7175,7 @@ test('popup enumerates and revokes exact runtime host grants from the Data Flow 
 });
 
 test('v4.12.0 popup.js wires the renderer into init and into storage.onChanged so it stays reactive', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // Two call sites: initial render, and storage-change re-render.
     const occurrences = src.match(/renderDataFlowPanel\(\)/g) || [];
     assert.ok(occurrences.length >= 3,
@@ -7692,9 +7681,7 @@ test('v4.14.0 manifest content_scripts include core/toast.js before features/sub
 // ── v4.15.0 NX1: privacy quick-toggles in popup ──
 
 test('v4.15.0 popup QUICK_TOGGLES surfaces privacy + profile keys in a Privacy group', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // Find the literal QUICK_TOGGLES array block so we can assert on
     // the new entries without false positives from comments elsewhere.
     const start = src.indexOf('const QUICK_TOGGLES = [');
@@ -7714,9 +7701,7 @@ test('v4.15.0 popup QUICK_TOGGLES surfaces privacy + profile keys in a Privacy g
 });
 
 test('v4.15.0 popup GROUP_ICONS defines a Privacy padlock glyph', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     const start = src.indexOf('const GROUP_ICONS = {');
     const end = src.indexOf('};', start);
     const block = src.slice(start, end);
@@ -7756,9 +7741,7 @@ test('v4.15.0 new popup quick-toggle keys all exist in the v4.6.0 settings schem
 // ── v4.16.0 NX1: schema-driven risk-band badges on popup toggles ──
 
 test('v4.16.0 popup.js defines createSchemaRiskBadge and consults the schema', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /function createSchemaRiskBadge\(key\)/,
         'popup.js must define createSchemaRiskBadge');
     assert.match(src, /window\.YTKitCore && window\.YTKitCore\.findSettingEntry/,
@@ -7770,9 +7753,7 @@ test('v4.16.0 popup.js defines createSchemaRiskBadge and consults the schema', (
 });
 
 test('v4.16.0 popup render() inserts the risk badge into the toggle name row', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // The render() function must call createSchemaRiskBadge per row and
     // append the result into the name-row container only when non-null.
     assert.match(src, /const riskBadge = createSchemaRiskBadge\(item\.key\)/,
@@ -7806,9 +7787,7 @@ test('v4.16.0 the risk-badge surface on quick toggles stays bounded to the schem
     // Adding a new quick toggle with a non-safe risk band will require
     // updating this list — the intended canary so the badge surface
     // stays legible.
-    const popupSrc = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const popupSrc = readPopupSource();
     const { SETTINGS_SCHEMA } = require('../extension/core/settings-schema');
     const schemaByKey = new Map(SETTINGS_SCHEMA.map((e) => [e.key, e]));
 
@@ -8638,9 +8617,7 @@ test('v4.23.0 popup.html declares the schema-overview details surface', () => {
 });
 
 test('v4.23.0 popup.js defines renderSchemaOverview + isToggleEnabled and reads from the schema', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /function renderSchemaOverview\(\)/,
         'popup.js must define renderSchemaOverview');
     assert.match(src, /function isToggleEnabled\(entry, settings\)/,
@@ -8694,17 +8671,13 @@ test('v4.23.0 schemaOverviewCountTpl placeholders cover enabled/total/categories
 // ── v4.24.0 NX1: interactive category expansion in schema overview ──
 
 test('v4.24.0 popup.js declares schemaOverviewState with an expanded Set', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /const schemaOverviewState = \{ expanded: new Set\(\), showChangedOnly: false \};/,
         'popup.js must define schemaOverviewState with an expanded Set');
 });
 
 test('v4.24.0 popup.js builds clickable category disclosure rows via <button> head', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // The head must be a real <button> so accessibility comes for free.
     assert.match(src, /const head = document\.createElement\('button'\)/,
         'category head must be a real button element');
@@ -8715,9 +8688,7 @@ test('v4.24.0 popup.js builds clickable category disclosure rows via <button> he
 });
 
 test('v4.24.0 popup.js defines buildSchemaOverviewKeyRow with boolean switch + writeSetting persist', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /function buildSchemaOverviewKeyRow\(entry, settings\)/,
         'popup.js must define buildSchemaOverviewKeyRow');
     // Boolean path uses a role=switch button and calls writeSetting.
@@ -8758,9 +8729,7 @@ test('v4.24.0 popup quickly persists schema-overview toggle writes via the exist
     // the same write surface (writeSetting → SETTINGS_STORAGE_KEY).
     // This stops a future refactor from accidentally splitting them
     // into divergent persistence paths.
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // Both consumers must use writeSetting — count occurrences to
     // catch a future split.
     const writeCalls = (src.match(/writeSetting\(/g) || []).length;
@@ -8771,9 +8740,7 @@ test('v4.24.0 popup quickly persists schema-overview toggle writes via the exist
 // ── v4.25.0 NX1: schema-overview search integration ──
 
 test('v4.25.0 renderSchemaOverview reads from q.value and filters categories', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // Source-string assertions on the new code paths so a future
     // refactor can't accidentally split the search wiring.
     // v4.47.0: the canonical line was renamed `term` → `rawTerm` and the
@@ -8795,25 +8762,19 @@ test('v4.25.0 renderSchemaOverview reads from q.value and filters categories', (
 });
 
 test('v4.25.0 categories with zero matches are hidden when a search term is active', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /if \(term && bucket\.matches === 0\) continue;/,
         'renderSchemaOverview must skip categories with zero matching keys when a term is active');
 });
 
 test('v4.25.0 a search match force-expands the category row', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /const isExpanded = \(term && bucket\.matches > 0\) \|\| schemaOverviewState\.expanded\.has\(cat\);/,
         'renderSchemaOverview must force-expand on a term match');
 });
 
 test('v4.25.0 the existing q.addEventListener input handler also refreshes the schema overview', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // The debounced search input handler must call BOTH render() and
     // renderSchemaOverview() so the two surfaces stay in sync.
     const blockStart = src.indexOf("q.addEventListener('input'");
@@ -8853,9 +8814,7 @@ test('v4.25.0 matchEntry covers booleans and non-booleans alike (key + category 
 // ── v4.26.0 NX1: number-type inline editor in schema overview ──
 
 test('v4.26.0 buildSchemaOverviewKeyRow renders <input type="number"> for number-typed schema entries', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // The new branch must declare input.type = 'number' and bind to
     // both 'change' and 'blur' so the value persists on every commit
     // surface a user might trigger (tab away, enter key, lose focus).
@@ -8870,9 +8829,7 @@ test('v4.26.0 buildSchemaOverviewKeyRow renders <input type="number"> for number
 });
 
 test('number persist resets empty input, rejects non-finite values, and routes through writeSetting', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // Empty is an explicit reset to the schema default; NaN still
     // short-circuits. Every valid commit routes through writeSetting so
     // the popup's chained-Promise serialisation applies.
@@ -8916,9 +8873,7 @@ test('v4.26.0 the schema has at least 20 number-typed non-internal entries (edit
 // ── v4.27.0 NX1: string-type inline editor in schema overview ──
 
 test('v4.27.0 string-type rows render a real input element with the right pattern', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // Both the colour-picker branch and the text-input branch must
     // be present, and the looksHex selection must be regex-driven.
     assert.match(src, /entry\.type === 'string'/,
@@ -8930,9 +8885,7 @@ test('v4.27.0 string-type rows render a real input element with the right patter
 });
 
 test('v4.27.0 string persist routes through writeSetting with no-op short-circuit', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // Equal-value short-circuit prevents needless writes when the user
     // tabs through an input without changing it. The comparison must run
     // against the EFFECTIVE value: settings persist sparsely, so an untouched
@@ -8945,9 +8898,7 @@ test('v4.27.0 string persist routes through writeSetting with no-op short-circui
 });
 
 test('v4.27.0 color input coerces #RGB short-hex into #RRGGBB before assigning to input.value', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // input[type=color] only accepts the 6-digit form — the popup
     // expands #RGB to #RRGGBB by mirroring each digit. Keep this in
     // sync with theme-css's identical normalisation.
@@ -9080,7 +9031,7 @@ test('settings schema reports only persisted user changes from defaults', () => 
 });
 
 test('popup exposes a redacted changed-settings view and diagnostics field', () => {
-    const popup = fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8');
+    const popup = readPopupSource();
     const html = fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup.html'), 'utf8');
     assert.match(html, /id="schema-overview-diff-toggle"/);
     assert.match(html, /id="schema-overview-diff-copy"/);
@@ -9106,9 +9057,7 @@ test('popup exposes a redacted changed-settings view and diagnostics field', () 
 });
 
 test('v4.28.0 popup schema-overview row labels prefer humanizeSettingKey output', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /const humanizer = window\.__YTKIT_SETTINGS_SCHEMA__\s*\n?\s*&& window\.__YTKIT_SETTINGS_SCHEMA__\.humanizeSettingKey;/,
         'popup must resolve humanizer via the schema namespace');
     // v4.40.0: label resolution gained an entry.labelKey override layer
@@ -9130,17 +9079,13 @@ test('v4.28.0 popup schema-overview row labels prefer humanizeSettingKey output'
 // ── v4.29.0 NX1: popup overview expansion persistence ──
 
 test('v4.29.0 popup.js declares the SCHEMA_OVERVIEW_EXPANDED_KEY storage constant', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /const SCHEMA_OVERVIEW_EXPANDED_KEY = 'ytkit_popup_schema_overview_expanded';/,
         'popup.js must declare the storage key constant');
 });
 
 test('v4.29.0 popup.js defines async persist + restore helpers wired to chrome.storage.local', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     assert.match(src, /async function persistSchemaOverviewExpanded\(\)/,
         'popup.js must define persistSchemaOverviewExpanded');
     assert.match(src, /async function restoreSchemaOverviewExpanded\(\)/,
@@ -9155,9 +9100,7 @@ test('v4.29.0 popup.js defines async persist + restore helpers wired to chrome.s
 });
 
 test('v4.29.0 restore guards against malformed persisted values', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // Anything not a string Array must round-trip into an empty Set.
     assert.match(src, /if \(!Array\.isArray\(raw\)\) return;/,
         'restore must reject non-array stored values');
@@ -9169,9 +9112,7 @@ test('v4.29.0 restore guards against malformed persisted values', () => {
 });
 
 test('v4.29.0 the category-row click handler kicks off the persist promise', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     // The click handler fires-and-forgets the persist call so the UI
     // re-render isn't blocked on storage I/O.
     assert.match(src, /void persistSchemaOverviewExpanded\(\);/,
@@ -9179,9 +9120,7 @@ test('v4.29.0 the category-row click handler kicks off the persist promise', () 
 });
 
 test('v4.29.0 init flow restores the expanded set BEFORE the first renderSchemaOverview', () => {
-    const src = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const src = readPopupSource();
     const restoreIdx = src.indexOf('await restoreSchemaOverviewExpanded()');
     const firstRenderIdx = src.indexOf('renderSchemaOverview();', restoreIdx);
     assert.ok(restoreIdx > -1, 'init must await restoreSchemaOverviewExpanded');
@@ -11500,9 +11439,7 @@ test('v4.47.0 NF14 — confirm-shell modal is retired (immediate-apply + undo pa
     const popupHtml = fs.readFileSync(
         path.join(__dirname, '..', 'extension', 'popup.html'), 'utf8'
     );
-    const popupJs = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const popupJs = readPopupSource();
     const popupCss = fs.readFileSync(
         path.join(__dirname, '..', 'extension', 'popup.css'), 'utf8'
     );
@@ -12088,9 +12025,7 @@ test('v4.47.0 NF25 — SETTINGS_VERSION parity across ytkit.js, popup.js, and se
     const ytkitSrc = fs.readFileSync(
         path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8'
     );
-    const popupSrc = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const popupSrc = readPopupSource();
     const meta = JSON.parse(fs.readFileSync(
         path.join(__dirname, '..', 'extension', 'settings-meta.json'), 'utf8'
     ));
@@ -13141,9 +13076,7 @@ test('v4.49.7 popup residual i18n — AI credential section is data-i18n localiz
     const popupHtml = fs.readFileSync(
         path.join(__dirname, '..', 'extension', 'popup.html'), 'utf8'
     );
-    const popupJs = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'
-    );
+    const popupJs = readPopupSource();
 
     // The AI credential manager was the last major popup section with
     // zero data-i18n coverage. Pin every localized surface so a markup
@@ -13225,7 +13158,7 @@ test('remaining in-page operations route visible copy through the shared locale 
         subscriptions: read('extension/features/subscription-groups/index.js'),
         downloads: read('extension/features/download-ui/index.js'),
         settings: read('extension/features/settings-panel/index.js'),
-        popup: read('extension/popup.js'),
+        popup: readPopupSource(),
         toast: read('extension/core/toast-dom.js'),
         ytkit: read('extension/ytkit.js'),
     };

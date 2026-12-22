@@ -18,7 +18,8 @@ const fs = require('fs');
 const path = require('path');
 
 const REPO_ROOT = path.join(__dirname, '..');
-const popupSource = fs.readFileSync(path.join(REPO_ROOT, 'extension', 'popup.js'), 'utf8');
+const { readPopupSource } = require('./helpers/source');
+const popupSource = readPopupSource();
 const schema = require('../extension/core/settings-schema.js');
 
 // popup.js is not a module. Slice the two functions under test out of it and

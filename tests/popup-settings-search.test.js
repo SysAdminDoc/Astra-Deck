@@ -15,7 +15,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const REPO_ROOT = path.join(__dirname, '..');
-const popupSource = fs.readFileSync(path.join(REPO_ROOT, 'extension', 'popup.js'), 'utf8');
+const { readPopupSource } = require('./helpers/source');
+const popupSource = readPopupSource();
 const panelSource = fs.readFileSync(
     path.join(REPO_ROOT, 'extension', 'features', 'settings-panel', 'index.js'), 'utf8');
 const schema = require('../extension/core/settings-schema.js');
