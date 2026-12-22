@@ -7630,25 +7630,61 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 				};
 			},
 			_selectBestTrack(tracks) {
+				if (!Array.isArray(tracks) || tracks.length === 0) return null;
 				if (tracks.length === 1) return tracks[0];
 				const { preferredLanguages, preferManualCaptions } = this.config;
-				const scored = tracks.map(track => {
-					let score = 0;
-					const langIndex = preferredLanguages.findIndex(lang =>
-						track.languageCode?.toLowerCase().startsWith(lang.toLowerCase())
-					);
-					if (langIndex !== -1) {
-						score += (preferredLanguages.length - langIndex) * 10;
+				const rawPreferred = Array.isArray(preferredLanguages)
+					? preferredLanguages.flatMap((entry) => String(entry || '').split(','))
+					: String(preferredLanguages || '').split(',');
+				const normalizedPrefs = [];
+				const seenPrefs = new Set();
+				for (const item of rawPreferred) {
+					const code = String(item || '').trim().replace(/_/g, '-').toLowerCase();
+					if (!code || code === 'auto' || seenPrefs.has(code)) continue;
+					seenPrefs.add(code);
+					normalizedPrefs.push(code);
+				}
+				const normalizeCode = (code) => String(code || '').trim().replace(/_/g, '-').toLowerCase();
+				const isAsrTrack = (track) => {
+					if (!track || typeof track !== 'object') return false;
+					if (String(track.kind || '').trim().toLowerCase() === 'asr') return true;
+					const vssId = String(track.vssId || track.vss_id || '').trim().toLowerCase();
+					return vssId.startsWith('a.');
+				};
+				const pickFromPool = (pool) => {
+					if (pool.length === 0) return null;
+					for (let i = 0; i < normalizedPrefs.length; i += 1) {
+						const pref = normalizedPrefs[i];
+						const exact = pool.find((track) => normalizeCode(track?.languageCode) === pref);
+						if (exact) return exact;
+						const prefBase = pref.split('-')[0];
+						if (!prefBase) continue;
+						for (let j = i + 1; j < normalizedPrefs.length; j += 1) {
+							const candidate = normalizedPrefs[j];
+							if (candidate.split('-')[0] !== prefBase) continue;
+							const laterExact = pool.find((track) => normalizeCode(track?.languageCode) === candidate);
+							if (laterExact) return laterExact;
+						}
+						const baseMatch = pool.find((track) => {
+							const code = normalizeCode(track?.languageCode);
+							const base = code.split('-')[0];
+							return Boolean(base) && base === prefBase;
+						});
+						if (baseMatch) return baseMatch;
 					}
-					if (preferManualCaptions && track.kind !== 'asr') {
-						score += 5;
-					} else if (!preferManualCaptions && track.kind === 'asr') {
-						score += 5;
-					}
-					return { track, score };
-				});
-				scored.sort((a, b) => b.score - a.score);
-				return scored.length > 0 ? scored[0].track : tracks[0];
+					return null;
+				};
+				const available = tracks.filter((track) => track && typeof track === 'object');
+				const manualTracks = available.filter((track) => !isAsrTrack(track));
+				const asrTracks = available.filter((track) => isAsrTrack(track));
+				const orderedPools = preferManualCaptions
+					? [manualTracks, asrTracks]
+					: [asrTracks, manualTracks];
+				for (const pool of orderedPools) {
+					const match = pickFromPool(pool);
+					if (match) return match;
+				}
+				return orderedPools[0][0] || orderedPools[1][0] || tracks[0];
 			},
 			async _fetchTranscriptContent(baseUrl, options = {}) {
 				if (!baseUrl) throw new Error('No baseUrl provided for transcript');
@@ -14351,7 +14387,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "logarithmicVolume", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.59.1" }),
 	Object.freeze({ key: "pipButton", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "autoSubtitles", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
-	Object.freeze({ key: "autoSubtitleLang", category: "playback-audio", type: "string", maxLength: 35, pattern: "^(?:|[A-Za-z0-9-]{1,35})$", defaultValue: "en", risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "autoSubtitleLang", category: "playback-audio", type: "string", maxLength: 120, pattern: "^(?:| *[A-Za-z]{1,8}(?:-[A-Za-z0-9]{1,8})*(?: *, *[A-Za-z]{1,8}(?:-[A-Za-z0-9]{1,8})*)* *)$", defaultValue: "en", risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "focusedMode", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "zenMode", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.47.0" }),
 	Object.freeze({ key: "playlistSearch", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.47.0" }),

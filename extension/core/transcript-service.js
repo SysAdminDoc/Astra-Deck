@@ -1336,31 +1336,69 @@
             },
 
             _selectBestTrack(tracks) {
+                if (!Array.isArray(tracks) || tracks.length === 0) return null;
                 if (tracks.length === 1) return tracks[0];
 
                 const { preferredLanguages, preferManualCaptions } = this.config;
+                const rawPreferred = Array.isArray(preferredLanguages)
+                    ? preferredLanguages.flatMap((entry) => String(entry || '').split(','))
+                    : String(preferredLanguages || '').split(',');
+                const normalizedPrefs = [];
+                const seenPrefs = new Set();
+                for (const item of rawPreferred) {
+                    const code = String(item || '').trim().replace(/_/g, '-').toLowerCase();
+                    if (!code || code === 'auto' || seenPrefs.has(code)) continue;
+                    seenPrefs.add(code);
+                    normalizedPrefs.push(code);
+                }
 
-                const scored = tracks.map(track => {
-                    let score = 0;
+                const normalizeCode = (code) => String(code || '').trim().replace(/_/g, '-').toLowerCase();
+                const isAsrTrack = (track) => {
+                    if (!track || typeof track !== 'object') return false;
+                    if (String(track.kind || '').trim().toLowerCase() === 'asr') return true;
+                    const vssId = String(track.vssId || track.vss_id || '').trim().toLowerCase();
+                    return vssId.startsWith('a.');
+                };
+                const pickFromPool = (pool) => {
+                    if (pool.length === 0) return null;
+                    for (let i = 0; i < normalizedPrefs.length; i += 1) {
+                        const pref = normalizedPrefs[i];
+                        const exact = pool.find((track) => normalizeCode(track?.languageCode) === pref);
+                        if (exact) return exact;
 
-                    const langIndex = preferredLanguages.findIndex(lang =>
-                        track.languageCode?.toLowerCase().startsWith(lang.toLowerCase())
-                    );
-                    if (langIndex !== -1) {
-                        score += (preferredLanguages.length - langIndex) * 10;
+                        const prefBase = pref.split('-')[0];
+                        if (!prefBase) continue;
+
+                        for (let j = i + 1; j < normalizedPrefs.length; j += 1) {
+                            const candidate = normalizedPrefs[j];
+                            if (candidate.split('-')[0] !== prefBase) continue;
+                            const laterExact = pool.find((track) => normalizeCode(track?.languageCode) === candidate);
+                            if (laterExact) return laterExact;
+                        }
+
+                        const baseMatch = pool.find((track) => {
+                            const code = normalizeCode(track?.languageCode);
+                            const base = code.split('-')[0];
+                            return Boolean(base) && base === prefBase;
+                        });
+                        if (baseMatch) return baseMatch;
                     }
+                    return null;
+                };
 
-                    if (preferManualCaptions && track.kind !== 'asr') {
-                        score += 5;
-                    } else if (!preferManualCaptions && track.kind === 'asr') {
-                        score += 5;
-                    }
+                const available = tracks.filter((track) => track && typeof track === 'object');
+                const manualTracks = available.filter((track) => !isAsrTrack(track));
+                const asrTracks = available.filter((track) => isAsrTrack(track));
+                const orderedPools = preferManualCaptions
+                    ? [manualTracks, asrTracks]
+                    : [asrTracks, manualTracks];
 
-                    return { track, score };
-                });
+                for (const pool of orderedPools) {
+                    const match = pickFromPool(pool);
+                    if (match) return match;
+                }
 
-                scored.sort((a, b) => b.score - a.score);
-                return scored.length > 0 ? scored[0].track : tracks[0];
+                return orderedPools[0][0] || orderedPools[1][0] || tracks[0];
             },
 
             async _fetchTranscriptContent(baseUrl, options = {}) {

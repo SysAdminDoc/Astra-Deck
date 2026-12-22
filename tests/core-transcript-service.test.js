@@ -368,6 +368,54 @@ test('_selectBestTrack scores manual EN above autogen', () => {
     assert.equal(best.languageCode, 'en');
 });
 
+test('_selectBestTrack honors ordered multi-language lists and manual-before-ASR fallback', () => {
+    const createTranscriptService = loadFactoryIntoFreshGlobal();
+    const svc = createTranscriptService({
+        config: { preferredLanguages: 'ja, en', preferManualCaptions: true }
+    });
+    const tracks = [
+        { languageCode: 'eng', kind: 'manual', name: 'Middle English' },
+        { languageCode: 'ja', kind: 'asr', vssId: 'a.ja', name: 'Japanese (auto)' },
+        { languageCode: 'en', kind: 'manual', vssId: '.en', name: 'English' }
+    ];
+    const best = svc._selectBestTrack(tracks);
+    assert.equal(best.languageCode, 'en',
+        'manual fallback language beats earlier ASR preference and avoids prefix collision on eng');
+
+    const asrOnly = [
+        { languageCode: 'en', kind: 'asr', vssId: 'a.en', name: 'English (auto)' },
+        { languageCode: 'ja', kind: 'asr', vssId: 'a.ja', name: 'Japanese (auto)' }
+    ];
+    assert.equal(svc._selectBestTrack(asrOnly).languageCode, 'ja',
+        'when only ASR tracks match, preference order picks first matching ASR language');
+
+    // Empty and single-track edge cases
+    assert.equal(svc._selectBestTrack([]), null);
+    assert.equal(svc._selectBestTrack([tracks[0]]), tracks[0]);
+
+    // Default config ['en', 'en-US', 'en-GB'] must prefer en-US over en-GB when 'en' is absent
+    const defaultSvc = createTranscriptService({});
+    const regionalEn = [
+        { languageCode: 'en-GB', kind: 'manual', name: 'English (UK)' },
+        { languageCode: 'en-US', kind: 'manual', name: 'English (US)' }
+    ];
+    assert.equal(defaultSvc._selectBestTrack(regionalEn).languageCode, 'en-US',
+        'later explicit regional preference en-US must not be preempted by generic en fallback');
+
+    // Unmatched preferences still prefer manual over ASR when preferManualCaptions is true
+    const unmatchedTracks = [
+        { languageCode: 'de', kind: 'asr', vssId: 'a.de' },
+        { languageCode: 'fr', kind: 'manual', vssId: '.fr' }
+    ];
+    assert.equal(svc._selectBestTrack(unmatchedTracks).languageCode, 'fr');
+
+    // preferManualCaptions: false prefers ASR before manual
+    const asrPrefSvc = createTranscriptService({
+        config: { preferredLanguages: 'ja, en', preferManualCaptions: false }
+    });
+    assert.equal(asrPrefSvc._selectBestTrack(tracks).languageCode, 'ja');
+});
+
 test('_formatTimestamp formats hours when ms >= 1h, MM:SS otherwise', () => {
     const createTranscriptService = loadFactoryIntoFreshGlobal();
     const svc = createTranscriptService({});

@@ -16306,6 +16306,7 @@ const STORAGE_KEYS = Object.freeze({
 			icon: 'subtitles',
 			_enableTimer: null,
 			_languageTimer: null,
+			_settingsHandler: null,
 			_scheduleEnable(delay = 3000) {
 				if (this._enableTimer) clearTimeout(this._enableTimer);
 				if (this._languageTimer) clearTimeout(this._languageTimer);
@@ -16317,16 +16318,28 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_selectPreferredLanguage(player) {
 				const preferred = String(appState.settings.autoSubtitleLang || '').trim();
-				if (!preferred || preferred.toLowerCase() === 'auto') return true;
-				const pickTrack = globalThis.YTKitFeatures?.subtitles?.pickPreferredCaptionTrack;
+				const subtitleApi = globalThis.YTKitFeatures?.subtitles;
+				const parseLanguages = subtitleApi?.parsePreferredLanguageList;
+				const preferredList = typeof parseLanguages === 'function'
+					? parseLanguages(preferred)
+					: preferred.split(',')
+						.map((part) => part.trim().replace(/_/g, '-').toLowerCase())
+						.filter((code) => code && code !== 'auto');
+				if (preferredList.length === 0) return true;
+				const pickTrack = subtitleApi?.pickPreferredCaptionTrack;
 				if (typeof pickTrack !== 'function' || typeof player?.getOption !== 'function'
 					|| typeof player?.setOption !== 'function') return false;
 				try {
 					const tracks = player.getOption('captions', 'tracklist');
-					const track = pickTrack(tracks, preferred);
+					const track = pickTrack(tracks, preferredList);
 					if (!track) return false;
 					const active = player.getOption('captions', 'track');
-					if (pickTrack([active], preferred)) return true;
+					const isSameTrack = subtitleApi?.isSameCaptionTrack;
+					if (typeof isSameTrack === 'function'
+						? isSameTrack(active, track)
+						: active === track) {
+						return true;
+					}
 					player.setOption('captions', 'track', track);
 					DebugManager.log('AutoSub', `Selected ${track.languageCode || preferred} captions`);
 					return true;
@@ -16359,6 +16372,18 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			init() {
 				addNavigateRule('autoSubtitles', () => this._scheduleEnable(3000));
+				this._settingsHandler = (ev) => {
+					const changed = ev?.detail?.changedKeys;
+					if (!Array.isArray(changed) || changed.includes('autoSubtitleLang')) {
+						if (!isWatchPagePath()) return;
+						const player = document.querySelector('#movie_player');
+						if (!player) return;
+						if (!this._selectPreferredLanguage(player)) {
+							this._scheduleLanguageRetry(player);
+						}
+					}
+				};
+				window.addEventListener('ytkit-settings-changed', this._settingsHandler);
 				this._scheduleEnable(3000);
 			},
 			destroy() {
@@ -16366,6 +16391,10 @@ const STORAGE_KEYS = Object.freeze({
 				if (this._languageTimer) clearTimeout(this._languageTimer);
 				this._enableTimer = null;
 				this._languageTimer = null;
+				if (this._settingsHandler) {
+					window.removeEventListener('ytkit-settings-changed', this._settingsHandler);
+					this._settingsHandler = null;
+				}
 				removeNavigateRule('autoSubtitles');
 			}
 		},
