@@ -437,7 +437,7 @@ test('companion toasts standardize on "Astra Downloader" (no MediaDL prefix)', (
         'stopped toast must use the standardized name');
     assert.ok(downloadUiSource.includes("t('toastDlRequestFailed', 'Astra Downloader request failed.')"),
         'request-failed toast must use the standardized name');
-    assert.ok(ytkitSource.includes("label: 'Install Astra Downloader'"),
+    assert.ok(ytkitSource.includes("label: t('contextMenuInstallDownloader', 'Install Astra Downloader')"),
         'context-menu installer entry must use the standardized name');
     // Renaming the failure default must not break the repair-button heuristic.
     assert.ok(downloadUiSource.includes('/cookie|yt-dlp|unauthorized|local downloader|astra downloader/i'),

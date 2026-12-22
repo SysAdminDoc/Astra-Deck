@@ -152,7 +152,7 @@ test('the Theme section still places its two foundation features', () => {
     for (const [id, section] of [['uiStyleManager', corners], ['colorThemeManager', foundation]]) {
         assert.equal(section.match.test(id), true,
             `${id} must land in ${section.fallback}: it is a live feature id`);
-        assert.match(monolith, new RegExp(`id: '${id}',[\\s\\S]{0,200}?group: 'Theme'`),
+        assert.match(monolith, new RegExp(`id: '${id}',[\\s\\S]{0,320}?group: 'Theme'`),
             `${id} must still be a Theme feature, or the alternate really is dead`);
     }
 

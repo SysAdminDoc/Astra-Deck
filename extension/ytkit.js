@@ -1534,6 +1534,7 @@ return response;
     // YTKIT_VERSION is declared above SELECTOR_ASSET_STORAGE_KEY: the stored
     // selector asset is checked against it before this section runs.
     const BRAND = Object.freeze({
+        // i18n-static: product brand name
         name: 'Astra Deck',
         short: 'Astra',
         suite: 'Deck',
@@ -6732,6 +6733,7 @@ const STORAGE_KEYS = Object.freeze({
 
     function assertCurrentTranscriptRequest(videoId, signal) {
         if (signal?.aborted || getVideoId() !== videoId) {
+            // i18n-static: standard AbortError identifier, not user-facing copy
             throw Object.assign(new Error('Operation cancelled'), { name: 'AbortError' });
         }
     }
@@ -6751,8 +6753,10 @@ const STORAGE_KEYS = Object.freeze({
     // diagnosticLog instead of silent feature no-ops.
     //
     // Usage:
+    // i18n-static: doc example diagnostic labels
     //   selectorChain(['primary', 'fallback1'], { label: 'chipCloud' })
     //     → first match (single element) or null
+    // i18n-static: doc example diagnostic labels
     //   selectorChain(['primary', 'fallback1'], { label: 'chapters', all: true })
     //     → NodeList from the first selector that matches at least one node,
     //       or an empty NodeList-like array if all miss
@@ -8612,8 +8616,8 @@ const STORAGE_KEYS = Object.freeze({
             || '#voice-search-button'),
         {
             id: 'logoToSubscriptions',
-            name: 'Logo Click → Subscriptions',
-            description: 'Point the native YouTube home mark to your subscriptions feed',
+            name: t('feature_logoToSubscriptions_name', 'Logo Click → Subscriptions'),
+            description: t('feature_logoToSubscriptions_desc', 'Point the native YouTube home mark to your subscriptions feed'),
             group: 'Home / Subscriptions',
             icon: 'home',
             _relinkLogo() {
@@ -8644,8 +8648,8 @@ const STORAGE_KEYS = Object.freeze({
         // (the whole rail is gone) — see CONFLICT_MAP.
         {
             id: 'hiddenGuideElementsManager',
-            name: 'Hide Guide Elements',
-            description: 'Choose individual left-navigation (Guide) entries to hide',
+            name: t('feature_hiddenGuideElementsManager_name', 'Hide Guide Elements'),
+            description: t('feature_hiddenGuideElementsManager_desc', 'Choose individual left-navigation (Guide) entries to hide'),
             group: 'Home / Subscriptions',
             icon: 'sidebar',
             isParent: true,
@@ -8733,8 +8737,8 @@ const STORAGE_KEYS = Object.freeze({
             'ytd-comment-view-model #reply-button-end, ytd-comment-replies-renderer #reply-button-end'),
         {
             id: 'uiFontSize',
-            name: 'UI Font Size',
-            description: 'Override the base interface font size (0 = YouTube default, otherwise 8 to 20px)',
+            name: t('feature_uiFontSize_name', 'UI Font Size'),
+            description: t('feature_uiFontSize_desc', 'Override the base interface font size (0 = YouTube default, otherwise 8 to 20px)'),
             group: 'Theme',
             icon: 'type',
             _styleElement: null,
@@ -8823,8 +8827,8 @@ const STORAGE_KEYS = Object.freeze({
         },
         {
             id: 'subscriptionsGrid',
-            name: 'Subscriptions Grid',
-            description: 'Use a denser grid layout on the subscriptions page',
+            name: t('feature_subscriptionsGrid_name', 'Subscriptions Grid'),
+            description: t('feature_subscriptionsGrid_desc', 'Use a denser grid layout on the subscriptions page'),
             group: 'Home / Subscriptions',
             icon: 'layout-grid',
             pages: [PageTypes.SUBSCRIPTIONS],
@@ -8837,8 +8841,8 @@ const STORAGE_KEYS = Object.freeze({
         },
         {
             id: 'homepageGridAlign',
-            name: 'Homepage Grid Align',
-            description: 'Force a uniform thumbnail grid on the homepage. Prevents misaligned rows caused by variable title and metadata heights.',
+            name: t('feature_homepageGridAlign_name', 'Homepage Grid Align'),
+            description: t('feature_homepageGridAlign_desc', 'Force a uniform thumbnail grid on the homepage. Prevents misaligned rows caused by variable title and metadata heights.'),
             group: 'Home / Subscriptions',
             icon: 'layout-grid',
             pages: [PageTypes.HOME],
@@ -8851,8 +8855,8 @@ const STORAGE_KEYS = Object.freeze({
         },
         {
             id: 'styledFilterChips',
-            name: 'Styled Filter Chips',
-            description: 'Compact, native-feeling filter chips on home and subscriptions',
+            name: t('feature_styledFilterChips_name', 'Styled Filter Chips'),
+            description: t('feature_styledFilterChips_desc', 'Compact, native-feeling filter chips on home and subscriptions'),
             group: 'Theme',
             icon: 'sliders-horizontal',
             pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS],
@@ -8865,8 +8869,8 @@ const STORAGE_KEYS = Object.freeze({
         },
         {
             id: 'hideSidebar',
-            name: 'Hide Sidebar',
-            description: 'Remove the left navigation sidebar completely',
+            name: t('feature_hideSidebar_name', 'Hide Sidebar'),
+            description: t('feature_hideSidebar_desc', 'Remove the left navigation sidebar completely'),
             group: 'Home / Subscriptions',
             icon: 'sidebar',
             _styleElement: null,
@@ -8888,8 +8892,8 @@ const STORAGE_KEYS = Object.freeze({
         // ─── Appearance ───
         {
             id: 'uiStyleManager',
-            name: 'UI Style',
-            description: 'Choose rounded or square UI elements',
+            name: t('feature_uiStyleManager_name', 'UI Style'),
+            description: t('feature_uiStyleManager_desc', 'Choose rounded or square UI elements'),
             group: 'Theme',
             icon: 'square',
             type: 'select',
@@ -8917,8 +8921,8 @@ const STORAGE_KEYS = Object.freeze({
         },
         {
             id: 'colorThemeManager',
-            name: 'Color Theme',
-            description: 'Apply a color palette across YouTube (dark mode only)',
+            name: t('feature_colorThemeManager_name', 'Color Theme'),
+            description: t('feature_colorThemeManager_desc', 'Apply a color palette across YouTube (dark mode only)'),
             group: 'Theme',
             icon: 'palette',
             type: 'select',
@@ -9269,8 +9273,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     html:not([dark]) * { scrollbar-color: rgba(0,0,0,0.26) transparent !important; }`),
         {
             id: 'watchPageRestyle',
-            name: 'Watch Page Restyle',
-            description: 'Premium watch-page layout for title, description, and metadata without hiding native controls',
+            name: t('feature_watchPageRestyle_name', 'Watch Page Restyle'),
+            description: t('feature_watchPageRestyle_desc', 'Premium watch-page layout for title, description, and metadata without hiding native controls'),
             group: 'Theme',
             icon: 'layout',
             pages: [PageTypes.WATCH],
@@ -10069,8 +10073,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'chatStyleComments',
-            name: 'Studio Comments',
-            description: 'Premium comment layout that preserves pinned comments, creator hearts, replies, and native actions',
+            name: t('feature_chatStyleComments_name', 'Studio Comments'),
+            description: t('feature_chatStyleComments_desc', 'Premium comment layout that preserves pinned comments, creator hearts, replies, and native actions'),
             group: 'Comments',
             icon: 'message-square',
             _styleElement: null,
@@ -11802,8 +11806,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ─── Content ───
         {
             id: 'removeAllShorts',
-            name: 'Remove Shorts',
-            description: 'Hide all Shorts videos from feeds and recommendations',
+            name: t('feature_removeAllShorts_name', 'Remove Shorts'),
+            description: t('feature_removeAllShorts_desc', 'Hide all Shorts videos from feeds and recommendations'),
             group: 'Content',
             icon: 'video-off',
             _styleElement: null,
@@ -11908,8 +11912,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'redirectShorts',
-            name: 'Redirect Shorts',
-            description: 'Open Shorts in the standard video player',
+            name: t('feature_redirectShorts_name', 'Redirect Shorts'),
+            description: t('feature_redirectShorts_desc', 'Open Shorts in the standard video player'),
             group: 'Content',
             icon: 'external-link',
             init() {
@@ -11972,8 +11976,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             || `ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-item-renderer .ytContentMetadataViewModelMetadataRow:has(> .ytContentMetadataViewModelDelimiter + .ytContentMetadataViewModelLeadingIcon) { flex-wrap: wrap !important; } ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-item-renderer .ytContentMetadataViewModelMetadataRow:has(> .ytContentMetadataViewModelDelimiter + .ytContentMetadataViewModelLeadingIcon) > .ytContentMetadataViewModelMetadataText:first-child { max-width: calc(100% - 20px) !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; } ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-item-renderer .ytContentMetadataViewModelMetadataRow:has(> .ytContentMetadataViewModelDelimiter + .ytContentMetadataViewModelLeadingIcon) > .ytContentMetadataViewModelDelimiter:has(+ .ytContentMetadataViewModelLeadingIcon) { flex-basis: 100% !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }`),
         {
             id: 'videosPerRow',
-            name: 'Videos Per Row',
-            description: 'Set how many video thumbnails per row (0 = dynamic based on window width)',
+            name: t('feature_videosPerRow_name', 'Videos Per Row'),
+            description: t('feature_videosPerRow_desc', 'Set how many video thumbnails per row (0 = dynamic based on window width)'),
             group: 'Home / Subscriptions',
             icon: 'grid',
             type: 'select',
@@ -12013,8 +12017,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     ytd-watch-flexy ytd-watch-metadata .ytd-watch-metadata.style-scope > .yt-formatted-string.style-scope.yt-simple-endpoint{display:none !important;}`),
         {
             id: 'redirectToVideosTab',
-            name: 'Channels → Videos Tab',
-            description: 'Open channel pages directly on the Videos tab',
+            name: t('feature_redirectToVideosTab_name', 'Channels → Videos Tab'),
+            description: t('feature_redirectToVideosTab_desc', 'Open channel pages directly on the Videos tab'),
             group: 'Home / Subscriptions',
             icon: 'folder-video',
             _mousedownListener: null,
@@ -12130,8 +12134,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             `ytd-rich-section-renderer:has([is-playables]) { display: none !important; }`),
         {
             id: 'hideMembersOnly',
-            name: 'Hide Members Only',
-            description: 'Hide members-only feed cards on Home and Subscriptions',
+            name: t('feature_hideMembersOnly_name', 'Hide Members Only'),
+            description: t('feature_hideMembersOnly_desc', 'Hide members-only feed cards on Home and Subscriptions'),
             group: 'Home / Subscriptions',
             icon: 'lock',
             pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS],
@@ -12225,8 +12229,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     ytd-rich-section-renderer:has([is-mixes]) { display: none !important; }`),
         {
             id: 'hiddenWatchElementsManager',
-            name: 'Hide Watch Page Elements',
-            description: 'Choose which elements to hide below videos',
+            name: t('feature_hiddenWatchElementsManager_name', 'Hide Watch Page Elements'),
+            description: t('feature_hiddenWatchElementsManager_desc', 'Choose which elements to hide below videos'),
             group: 'Watch Page',
             icon: 'eye-off',
             isParent: true,
@@ -12317,8 +12321,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         ...([['joinButton','Join Button','Hide join/membership button'],['askButton','Ask Button','Hide Ask AI button'],['saveButton','Save Button','Hide save to playlist button'],['moreActions','More Actions (...)','Hide more actions menu button'],['askAISection','Ask AI Section','Hide AI section in description'],['podcastSection','Podcast/Course Section','Hide podcast/course section in description'],['transcriptSection','Transcript Section','Hide transcript section in description'],['channelInfoCards','Channel Info Cards','Hide channel info cards in description']].map(([v,n,d])=>({id:'wpHide_'+v,name:n,description:d,group:'Watch Page',icon:'eye-off',isSubFeature:true,parentId:'hiddenWatchElementsManager',_arrayKey:'hiddenWatchElements',_arrayValue:v,init(){},destroy(){}}))),
         {
             id: 'cleanShareUrls',
-            name: 'Clean Share URLs',
-            description: 'Strip tracking params (si, pp, feature) from copied/shared YouTube links',
+            name: t('feature_cleanShareUrls_name', 'Clean Share URLs'),
+            description: t('feature_cleanShareUrls_desc', 'Strip tracking params (si, pp, feature) from copied/shared YouTube links'),
             group: 'Watch Page',
             icon: 'link',
             _observer: null,
@@ -12383,8 +12387,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             `ytd-watch-flexy #related { display: none !important; } ytd-watch-flexy #secondary:not(:has(ytd-live-chat-frame:not([hidden]), .ytkit-bookmarks-container, #ytkit-transcript-panel, ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]:not([target-id="engagement-panel-ads"]))) { display: none !important; } ytd-watch-flexy #primary { max-width: none !important; }`, { isParent: true }),
         {
             id: 'expandVideoWidth',
-            name: 'Expand Video Width',
-            description: 'Stretch the video to fill the space when sidebar is hidden',
+            name: t('feature_expandVideoWidth_name', 'Expand Video Width'),
+            description: t('feature_expandVideoWidth_desc', 'Stretch the video to fill the space when sidebar is hidden'),
             group: 'Watch Page',
             icon: 'arrows-horizontal',
             isSubFeature: true,
@@ -12467,8 +12471,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ─── Quality ───
         {
             id: 'autoMaxResolution',
-            name: 'Always Best Quality',
-            description: 'Force the highest available stream on every video (1080p Premium when offered)',
+            name: t('feature_autoMaxResolution_name', 'Always Best Quality'),
+            description: t('feature_autoMaxResolution_desc', 'Force the highest available stream on every video (1080p Premium when offered)'),
             group: 'Video Player',
             icon: 'sparkles',
             pages: [PageTypes.WATCH],
@@ -12520,8 +12524,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             'ytd-watch-metadata .super-title, ytd-video-primary-info-renderer .super-title'),
         {
             id: 'hidePinnedComments',
-            name: 'Hide Pinned Comments',
-            description: 'Remove pinned comments from the comments section',
+            name: t('feature_hidePinnedComments_name', 'Hide Pinned Comments'),
+            description: t('feature_hidePinnedComments_desc', 'Remove pinned comments from the comments section'),
             group: 'Comments',
             icon: 'pin-off',
             _styleElement: null,
@@ -12620,8 +12624,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             'ytd-comments-entry-point-header-renderer, ytd-comments-entry-point-teaser-renderer'),
         {
             id: 'autoExpandComments',
-            name: 'Auto-Expand Comments',
-            description: 'Automatically expand truncated comments so full text is always visible',
+            name: t('feature_autoExpandComments_name', 'Auto-Expand Comments'),
+            description: t('feature_autoExpandComments_desc', 'Automatically expand truncated comments so full text is always visible'),
             group: 'Comments',
             icon: 'fullscreen',
             pages: [PageTypes.WATCH],
@@ -12739,8 +12743,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'commentEnhancements',
-            name: 'Comment Enhancements',
-            description: 'Highlight creator/OP replies, show like heat indicators, and add collapse-all-replies toggle per thread',
+            name: t('feature_commentEnhancements_name', 'Comment Enhancements'),
+            description: t('feature_commentEnhancements_desc', 'Highlight creator/OP replies, show like heat indicators, and add collapse-all-replies toggle per thread'),
             group: 'Comments',
             icon: 'message-square',
             pages: [PageTypes.WATCH],
@@ -13099,8 +13103,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'hideLiveChatEngagement',
-            name: 'Hide Chat Engagement',
-            description: 'Remove engagement prompts in live chat',
+            name: t('feature_hideLiveChatEngagement_name', 'Hide Chat Engagement'),
+            description: t('feature_hideLiveChatEngagement_desc', 'Remove engagement prompts in live chat'),
             group: 'Live Chat',
             icon: 'message-circle-off',
             _styleElement: null,
@@ -13165,8 +13169,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'premiumLiveChat',
-            name: 'Premium Live Chat',
-            description: 'Refine live chat with a polished header, raised message rows, and a better composer.',
+            name: t('feature_premiumLiveChat_name', 'Premium Live Chat'),
+            description: t('feature_premiumLiveChat_desc', 'Refine live chat with a polished header, raised message rows, and a better composer.'),
             group: 'Live Chat',
             icon: 'livechat',
             _styleElement: null,
@@ -13647,8 +13651,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             '.ytFlexibleActionsViewModelAction:has(#sponsor-button), #sponsor-button'),
         {
             id: 'hideVideoEndContent',
-            name: 'Hide Video End Content',
-            description: 'Remove end cards, end screen, annotations, and video grid when videos finish. Superset of Hide End Screen Cards.',
+            name: t('feature_hideVideoEndContent_name', 'Hide Video End Content'),
+            description: t('feature_hideVideoEndContent_desc', 'Remove end cards, end screen, annotations, and video grid when videos finish. Superset of Hide End Screen Cards.'),
             group: 'Video Player',
             icon: 'square-x',
             _styleElement: null,
@@ -13680,8 +13684,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'hideJumpAheadButton',
-            name: 'Hide Jump Ahead',
-            description: 'Remove the Jump Ahead prompt that appears after skipping on eligible videos.',
+            name: t('feature_hideJumpAheadButton_name', 'Hide Jump Ahead'),
+            description: t('feature_hideJumpAheadButton_desc', 'Remove the Jump Ahead prompt that appears after skipping on eligible videos.'),
             group: 'Video Player',
             icon: 'skip-forward',
             pages: [PageTypes.WATCH],
@@ -13833,8 +13837,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytp-donation-shelf { display: none !important; }`),
         {
             id: 'hiddenChatElementsManager',
-            name: 'Hide Chat Elements',
-            description: 'Choose which live chat elements to hide',
+            name: t('feature_hiddenChatElementsManager_name', 'Hide Chat Elements'),
+            description: t('feature_hiddenChatElementsManager_desc', 'Choose which live chat elements to hide'),
             group: 'Live Chat',
             icon: 'eye-off',
             isParent: true,
@@ -13893,8 +13897,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         ...([['header','Chat Header','Hide the live chat header bar'],['menu','Chat Menu (...)','Hide the chat overflow menu'],['popout','Popout Button','Hide the popout chat button'],['reactions','Reactions','Hide chat reactions panel'],['timestamps','Timestamps','Hide chat timestamps'],['polls','Polls & Poll Banner','Hide polls in live chat'],['ticker','Super Chat Ticker','Hide the super chat ticker'],['leaderboard','Leaderboard','Hide chat leaderboard'],['support','Support Buttons','Hide support/buy buttons in chat'],['banner','Chat Banner','Hide chat banners'],['emoji','Emoji Button','Hide emoji picker button'],['topFan','Fan Badges','Hide fan/member badges'],['superChats','Super Chats','Hide super chat messages'],['levelUp','Level Up Messages','Hide level up messages'],['bots','Bot Messages','Filter out known bot messages'],['modeNotices','Mode Notices','Hide the \"slow mode is on\" notice and its members-only siblings']].map(([v,n,d])=>({id:'chatHide_'+v,name:n,description:d,group:'Live Chat',icon:'eye-off',isSubFeature:true,parentId:'hiddenChatElementsManager',_arrayKey:'hiddenChatElements',_arrayValue:v,init(){},destroy(){}}))),
         {
             id: 'reactionSpammer',
-            name: 'Reaction Spammer',
-            description: 'Select live chat reactions and send them in a randomized loop.',
+            name: t('feature_reactionSpammer_name', 'Reaction Spammer'),
+            description: t('feature_reactionSpammer_desc', 'Select live chat reactions and send them in a randomized loop.'),
             group: 'Live Chat',
             icon: 'sparkles',
             _styleElement: null,
@@ -14833,8 +14837,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'chatKeywordFilter',
-            name: 'Chat Keyword Filter',
-            description: 'Hide chat messages containing these words (comma-separated)',
+            name: t('feature_chatKeywordFilter_name', 'Chat Keyword Filter'),
+            description: t('feature_chatKeywordFilter_desc', 'Hide chat messages containing these words (comma-separated)'),
             group: 'Live Chat',
             icon: 'filter',
             type: 'textarea',
@@ -14844,8 +14848,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'hiddenActionButtonsManager',
-            name: 'Hide Action Buttons',
-            description: 'Choose which action buttons to hide below videos',
+            name: t('feature_hiddenActionButtonsManager_name', 'Hide Action Buttons'),
+            description: t('feature_hiddenActionButtonsManager_desc', 'Choose which action buttons to hide below videos'),
             group: 'Watch Page',
             icon: 'eye-off',
             isParent: true,
@@ -14872,8 +14876,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         ...([['like','Like Button','Hide like button below videos'],['share','Share Button','Hide share button below videos'],['ask','Ask/AI Button','Hide Ask or AI button below videos'],['clip','Clip Button','Hide clip button below videos'],['thanks','Thanks Button','Hide thanks button below videos'],['save','Save Button','Hide save button below videos'],['sponsor','Join/Sponsor Button','Hide join/sponsor button below videos'],['moreActions','More Actions (...)','Hide more actions button below videos']].map(([v,n,d])=>({id:'abHide_'+v,name:n,description:d,group:'Watch Page',icon:'eye-off',isSubFeature:true,parentId:'hiddenActionButtonsManager',_arrayKey:'hiddenActionButtons',_arrayValue:v,init(){},destroy(){}}))),
         {
             id: 'hiddenPlayerControlsManager',
-            name: 'Hide Player Controls',
-            description: 'Choose which player control buttons to hide',
+            name: t('feature_hiddenPlayerControlsManager_name', 'Hide Player Controls'),
+            description: t('feature_hiddenPlayerControlsManager_desc', 'Choose which player control buttons to hide'),
             group: 'Video Player',
             icon: 'eye-off',
             isParent: true,
@@ -14905,8 +14909,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
         {
             id: 'hideCollaborations',
-            name: 'Hide Collaborations',
-            description: 'Hide multi-creator collaboration uploads from your subscriptions feed',
+            name: t('feature_hideCollaborations_name', 'Hide Collaborations'),
+            description: t('feature_hideCollaborations_desc', 'Hide multi-creator collaboration uploads from your subscriptions feed'),
             group: 'Content',
             icon: 'users-x',
             // Without a `pages` constraint the page-change tracker never
@@ -15512,8 +15516,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'showLocalDownloadButton',
-            name: 'Download Button',
-            description: 'Add a yt-dlp download options button on watch pages',
+            name: t('feature_showLocalDownloadButton_name', 'Download Button'),
+            description: t('feature_showLocalDownloadButton_desc', 'Add a yt-dlp download options button on watch pages'),
             group: 'Downloads',
             icon: 'hard-drive-download',
             _createButton(parent) {
@@ -15561,8 +15565,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'videoContextMenu',
-            name: 'Player Download Menu',
-            description: 'Right-click on the video player for yt-dlp download actions',
+            name: t('feature_videoContextMenu_name', 'Player Download Menu'),
+            description: t('feature_videoContextMenu_desc', 'Right-click on the video player for yt-dlp download actions'),
             group: 'Downloads',
             icon: 'menu',
             _menu: null,
@@ -15595,10 +15599,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 menu.appendChild(header);
 
                 const items = [
-                    { id: 'download-video', icon: 'download', label: 'Download Video (MP4)', class: 'ytkit-item-video', action: () => ytKitDownload(window.location.href, false, { format: 'mp4' }) },
-                    { id: 'download-audio', icon: 'download', label: 'Download Audio (MP3)', class: 'ytkit-item-audio', action: () => ytKitDownload(window.location.href, true, { format: 'mp3' }) },
+                    { id: 'download-video', icon: 'download', label: t('contextMenuDownloadVideoMp4', 'Download Video (MP4)'), class: 'ytkit-item-video', action: () => ytKitDownload(window.location.href, false, { format: 'mp4' }) },
+                    { id: 'download-audio', icon: 'download', label: t('contextMenuDownloadAudioMp3', 'Download Audio (MP3)'), class: 'ytkit-item-audio', action: () => ytKitDownload(window.location.href, true, { format: 'mp3' }) },
                     { divider: true },
-                    { id: 'download-options', icon: 'settings', label: 'Download Options\u2026', class: 'ytkit-item-options', action: () => {
+                    { id: 'download-options', icon: 'settings', label: t('contextMenuDownloadOptions', 'Download Options…'), class: 'ytkit-item-options', action: () => {
                         this._hideMenu();
                         const playerBtn = document.querySelector('.ytkit-po-dl');
                         showDownloadPopup(playerBtn || document.querySelector('#movie_player'));
@@ -15611,7 +15615,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     items.push({
                         id: 'setup-mediadl',
                         icon: 'settings',
-                        label: 'Install Astra Downloader',
+                        label: t('contextMenuInstallDownloader', 'Install Astra Downloader'),
                         class: 'ytkit-item-setup',
                         action: () => MediaDLManager.showInstallPrompt('install')
                     });
@@ -15854,8 +15858,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // USERSCRIPT-INSPIRED FEATURES
         {
             id: 'quickLinkMenu',
-            name: 'Quick Links',
-            description: 'Adds a compact quick-links menu in the masthead with customizable links',
+            name: t('feature_quickLinkMenu_name', 'Quick Links'),
+            description: t('feature_quickLinkMenu_desc', 'Adds a compact quick-links menu in the masthead with customizable links'),
             group: 'Home / Subscriptions',
             icon: 'menu',
             // v4.47.0: cap the quick-links list at 10 slots to match
@@ -16764,14 +16768,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'quickLinkEditor',
-            name: 'Edit Launcher Links',
-            description: 'Customize the Astra launcher menu. One link per line: Label | URL.',
+            name: t('feature_quickLinkEditor_name', 'Edit Launcher Links'),
+            description: t('feature_quickLinkEditor_desc', 'Customize the Astra launcher menu. One link per line: Label | URL.'),
             group: 'Home / Subscriptions',
             icon: 'menu',
             isSubFeature: true,
             parentId: 'quickLinkMenu',
             type: 'textarea',
-            placeholder: 'History | /feed/history\nWatch Later | /playlist?list=WL',
+            placeholder: t('quickLinksEditorPlaceholder', 'History | /feed/history\nWatch Later | /playlist?list=WL'),
             settingKey: 'quickLinkItems',
             _settingsHandler: null,
             init() {
@@ -16793,8 +16797,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
         {
             id: 'forceH264',
-            name: 'Force H.264 Codec',
-            description: 'Prefer H.264 (AVC) over VP9/AV1 for lower CPU usage on older hardware. May reduce max quality. Uses MAIN world codec bridge.',
+            name: t('feature_forceH264_name', 'Force H.264 Codec'),
+            description: t('feature_forceH264_desc', 'Prefer H.264 (AVC) over VP9/AV1 for lower CPU usage on older hardware. May reduce max quality. Uses MAIN world codec bridge.'),
             group: 'Video Player',
             icon: 'cpu',
 
@@ -16809,8 +16813,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'titleNormalization',
-            name: 'Normalize Clickbait Titles',
-            description: 'Convert ALL CAPS titles to Title Case. Reduces clickbait without changing meaning.',
+            name: t('feature_titleNormalization_name', 'Normalize Clickbait Titles'),
+            description: t('feature_titleNormalization_desc', 'Convert ALL CAPS titles to Title Case. Reduces clickbait without changing meaning.'),
             group: 'Content',
             icon: 'type',
             _observer: null,
@@ -16893,8 +16897,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'watchProgress',
-            name: 'Watch Progress Indicators',
-            description: 'Show colored progress bars on video thumbnails based on your watch history (saved locally)',
+            name: t('feature_watchProgress_name', 'Watch Progress Indicators'),
+            description: t('feature_watchProgress_desc', 'Show colored progress bars on video thumbnails based on your watch history (saved locally)'),
             group: 'Content',
             icon: 'bar-chart',
             _styleElement: null,
@@ -17009,8 +17013,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
         {
             id: 'autoDismissStillWatching',
-            name: 'Auto-Dismiss "Still Watching?"',
-            description: 'Automatically clicks the "Continue Watching" button when YouTube pauses playback for inactivity',
+            name: t('feature_autoDismissStillWatching_name', 'Auto-Dismiss "Still Watching?"'),
+            description: t('feature_autoDismissStillWatching_desc', 'Automatically clicks the "Continue Watching" button when YouTube pauses playback for inactivity'),
             group: 'Playback',
             icon: 'play',
             _observer: null,
@@ -17151,8 +17155,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'remainingTimeDisplay',
-            name: 'Remaining Time Display',
-            description: 'Show time remaining next to current time in the player, adjusted for playback speed',
+            name: t('feature_remainingTimeDisplay_name', 'Remaining Time Display'),
+            description: t('feature_remainingTimeDisplay_desc', 'Show time remaining next to current time in the player, adjusted for playback speed'),
             group: 'Playback',
             icon: 'clock',
             pages: [PageTypes.WATCH],
@@ -17293,12 +17297,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             }
         },
         // Remaining Time sub-features
-        { id: 'remainingTimeCompact', name: 'Compact Remaining Time', description: 'Show remaining time as minutes (e.g. -1h24m) instead of full h:mm:ss.', group: 'Playback', icon: 'clock', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
-        { id: 'remainingTimeHideFullscreen', name: 'Hide in Fullscreen', description: 'Hide the remaining time readout while the player is fullscreen', group: 'Playback', icon: 'eye-off', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
+        { id: 'remainingTimeCompact', name: t('feature_remainingTimeCompact_name', 'Compact Remaining Time'), description: t('feature_remainingTimeCompact_desc', 'Show remaining time as minutes (e.g. -1h24m) instead of full h:mm:ss.'), group: 'Playback', icon: 'clock', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
+        { id: 'remainingTimeHideFullscreen', name: t('feature_remainingTimeHideFullscreen_name', 'Hide in Fullscreen'), description: t('feature_remainingTimeHideFullscreen_desc', 'Hide the remaining time readout while the player is fullscreen'), group: 'Playback', icon: 'eye-off', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
         {
             id: 'autoExitFullscreen',
-            name: 'Auto-Exit Fullscreen at End',
-            description: 'Leave fullscreen automatically when a video finishes, unless a playlist or queue advances to a next video',
+            name: t('feature_autoExitFullscreen_name', 'Auto-Exit Fullscreen at End'),
+            description: t('feature_autoExitFullscreen_desc', 'Leave fullscreen automatically when a video finishes, unless a playlist or queue advances to a next video'),
             group: 'Playback',
             icon: 'fullscreen',
             pages: [PageTypes.WATCH],
@@ -17346,8 +17350,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'playbackErrorRecovery',
-            name: 'Playback Error Auto-Recovery',
-            description: 'When the player shows an error screen, reload the page and restore position and speed automatically (max 3 attempts per video)',
+            name: t('feature_playbackErrorRecovery_name', 'Playback Error Auto-Recovery'),
+            description: t('feature_playbackErrorRecovery_desc', 'When the player shows an error screen, reload the page and restore position and speed automatically (max 3 attempts per video)'),
             group: 'Playback',
             icon: 'activity',
             pages: [PageTypes.WATCH],
@@ -17466,8 +17470,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'showPlaylistDuration',
-            name: 'Show Playlist Duration',
-            description: 'Display total playlist runtime and speed-adjusted estimate next to the playlist header',
+            name: t('feature_showPlaylistDuration_name', 'Show Playlist Duration'),
+            description: t('feature_showPlaylistDuration_desc', 'Display total playlist runtime and speed-adjusted estimate next to the playlist header'),
             group: 'Playback',
             icon: 'list',
             _observer: null,
@@ -17525,8 +17529,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'showTimeInTabTitle',
-            name: 'Show Time in Tab Title',
-            description: 'Prepend current playback time [5:23] to the browser tab title',
+            name: t('feature_showTimeInTabTitle_name', 'Show Time in Tab Title'),
+            description: t('feature_showTimeInTabTitle_desc', 'Prepend current playback time [5:23] to the browser tab title'),
             group: 'Playback',
             icon: 'type',
             pages: [PageTypes.WATCH],
@@ -17589,8 +17593,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'customProgressBarColor',
-            name: 'Custom Progress Bar Color',
-            description: 'Change the red progress bar to any color',
+            name: t('feature_customProgressBarColor_name', 'Custom Progress Bar Color'),
+            description: t('feature_customProgressBarColor_desc', 'Change the red progress bar to any color'),
             group: 'Theme',
             icon: 'palette',
             type: 'color',
@@ -17621,8 +17625,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'compactUnfixedHeader',
-            name: 'Compact / Unfixed Header',
-            description: 'Reduce header height and let it scroll away instead of staying fixed',
+            name: t('feature_compactUnfixedHeader_name', 'Compact / Unfixed Header'),
+            description: t('feature_compactUnfixedHeader_desc', 'Reduce header height and let it scroll away instead of staying fixed'),
             group: 'Home / Subscriptions',
             icon: 'minimize',
             _styleEl: null,
@@ -17657,8 +17661,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'reversePlaylist',
-            name: 'Reverse Playlist Button',
-            description: 'Adds a "Reverse" button to playlist panels to play oldest first',
+            name: t('feature_reversePlaylist_name', 'Reverse Playlist Button'),
+            description: t('feature_reversePlaylist_desc', 'Adds a "Reverse" button to playlist panels to play oldest first'),
             group: 'Playback',
             icon: 'arrow-down-up',
             _injected: false,
@@ -17706,8 +17710,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'rssFeedLink',
-            name: 'RSS Feed Link',
-            description: 'Show an RSS feed link on channel pages for subscribing via RSS readers',
+            name: t('feature_rssFeedLink_name', 'RSS Feed Link'),
+            description: t('feature_rssFeedLink_desc', 'Show an RSS feed link on channel pages for subscribing via RSS readers'),
             group: 'Home / Subscriptions',
             icon: 'rss',
             pages: [PageTypes.CHANNEL],
@@ -17764,8 +17768,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'preciseViewCounts',
-            name: 'Precise View Counts',
-            description: 'Show full view counts (1,234,567) instead of truncated (1.2M)',
+            name: t('feature_preciseViewCounts_name', 'Precise View Counts'),
+            description: t('feature_preciseViewCounts_desc', 'Show full view counts (1,234,567) instead of truncated (1.2M)'),
             group: 'Watch Page',
             icon: 'hash',
             pages: [PageTypes.WATCH],
@@ -17925,9 +17929,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         }), {
             id: 'videoInsights',
             // i18n-static: resolved through feature_videoInsights_name at runtime
-            name: 'Video Insights',
+            name: t('feature_videoInsights_name', 'Video Insights'),
             // i18n-static: resolved through feature_videoInsights_desc at runtime
-            description: 'Reveal category, exact upload date, channel ID, and published tags from YouTube page metadata, with a bounded GitHub-full fallback.',
+            description: t('feature_videoInsights_desc', 'Reveal category, exact upload date, channel ID, and published tags from YouTube page metadata, with a bounded GitHub-full fallback.'),
             group: 'Watch Page',
             icon: 'info',
             pages: [PageTypes.WATCH]
@@ -17936,8 +17940,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ─── v3.2.0: Medium Effort ───
         {
             id: 'videoScreenshot',
-            name: 'Video Screenshot',
-            description: 'Capture the current video frame as a PNG image. It copies to the clipboard and downloads.',
+            name: t('feature_videoScreenshot_name', 'Video Screenshot'),
+            description: t('feature_videoScreenshot_desc', 'Capture the current video frame as a PNG image. It copies to the clipboard and downloads.'),
             group: 'Video Player',
             icon: 'camera',
             pages: [PageTypes.WATCH],
@@ -18243,8 +18247,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'perChannelSpeed',
-            name: 'Per-Channel Speed Memory',
-            description: 'Remember and auto-apply preferred playback speed for each channel',
+            name: t('feature_perChannelSpeed_name', 'Per-Channel Speed Memory'),
+            description: t('feature_perChannelSpeed_desc', 'Remember and auto-apply preferred playback speed for each channel'),
             group: 'Video Player',
             icon: 'gauge',
             pages: [PageTypes.WATCH],
@@ -18416,8 +18420,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'hideWatchedVideos',
-            name: 'Hide Watched Videos',
-            description: 'Dim or hide videos with a red progress bar (already watched) from feeds',
+            name: t('feature_hideWatchedVideos_name', 'Hide Watched Videos'),
+            description: t('feature_hideWatchedVideos_desc', 'Dim or hide videos with a red progress bar (already watched) from feeds'),
             group: 'Content',
             icon: 'eye-off',
             type: 'select',
@@ -18508,8 +18512,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         }) || [
             {
                 id: 'antiTranslate',
-                name: 'Anti-Translate (Original Titles + Descriptions)',
-                description: 'Prevent YouTube from auto-translating video titles AND descriptions to your locale. Restores the original-language text on grid thumbnails + watch page.',
+                name: t('feature_antiTranslate_name', 'Anti-Translate (Original Titles + Descriptions)'),
+                description: t('feature_antiTranslate_desc', 'Prevent YouTube from auto-translating video titles AND descriptions to your locale. Restores the original-language text on grid thumbnails + watch page.'),
                 group: 'Content',
                 icon: 'languages',
                 init() { DebugManager.log('AntiTranslate', 'Feature module unavailable'); },
@@ -18532,8 +18536,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         ]),
         {
             id: 'pauseOtherTabs',
-            name: 'Pause Other Tabs on Play',
-            description: 'When a video starts playing, pause YouTube in all other tabs',
+            name: t('feature_pauseOtherTabs_name', 'Pause Other Tabs on Play'),
+            description: t('feature_pauseOtherTabs_desc', 'When a video starts playing, pause YouTube in all other tabs'),
             group: 'Playback',
             icon: 'pause-circle',
             // A tab signal (core/storage.js), not a BroadcastChannel: page
@@ -18614,8 +18618,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // and limited to the scoped pause call.
         {
             id: 'sleepTimer',
-            name: 'Sleep Timer',
-            description: 'Pause playback after a chosen number of minutes. The player countdown chip lets you cancel or add 5 minutes.',
+            name: t('feature_sleepTimer_name', 'Sleep Timer'),
+            description: t('feature_sleepTimer_desc', 'Pause playback after a chosen number of minutes. The player countdown chip lets you cancel or add 5 minutes.'),
             group: 'Video Player',
             icon: 'moon',
             pages: [PageTypes.WATCH],
@@ -18882,8 +18886,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
         {
             id: 'abLoop',
-            name: 'A-B Loop',
-            description: 'Set two points on the video timeline and loop between them. Visual markers on the progress bar.',
+            name: t('feature_abLoop_name', 'A-B Loop'),
+            description: t('feature_abLoop_desc', 'Set two points on the video timeline and loop between them. Visual markers on the progress bar.'),
             group: 'Video Player',
             icon: 'repeat',
             pages: [PageTypes.WATCH],
@@ -19032,8 +19036,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'fineSpeedControl',
-            name: 'Fine Speed Control',
-            description: 'Extend speed range to 0.1x-16x with 0.05x increments. Scroll on the speed badge to adjust.',
+            name: t('feature_fineSpeedControl_name', 'Fine Speed Control'),
+            description: t('feature_fineSpeedControl_desc', 'Extend speed range to 0.1x-16x with 0.05x increments. Scroll on the speed badge to adjust.'),
             group: 'Video Player',
             icon: 'gauge',
             pages: [PageTypes.WATCH],
@@ -19106,8 +19110,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'showChannelVideoCount',
-            name: 'Show Channel Video Count',
-            description: 'Display total uploaded video count next to the channel name on watch pages',
+            name: t('feature_showChannelVideoCount_name', 'Show Channel Video Count'),
+            description: t('feature_showChannelVideoCount_desc', 'Display total uploaded video count next to the channel name on watch pages'),
             group: 'Watch Page',
             icon: 'hash',
             pages: [PageTypes.WATCH],
@@ -19215,8 +19219,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'redirectHomeToSubs',
-            name: 'Redirect Home to Subscriptions',
-            description: 'Automatically redirect the YouTube homepage to your subscriptions feed',
+            name: t('feature_redirectHomeToSubs_name', 'Redirect Home to Subscriptions'),
+            description: t('feature_redirectHomeToSubs_desc', 'Automatically redirect the YouTube homepage to your subscriptions feed'),
             group: 'Home / Subscriptions',
             icon: 'arrow-right',
             _navRuleId: 'redirectHomeToSubsNav',
@@ -19247,8 +19251,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'notInterestedButton',
-            name: '"Not Interested" on Thumbnails',
-            description: 'Add an X button on video thumbnails to quickly dismiss videos via YouTube\'s feedback API',
+            name: t('feature_notInterestedButton_name', '"Not Interested" on Thumbnails'),
+            description: t('feature_notInterestedButton_desc', 'Add an X button on video thumbnails to quickly dismiss videos via YouTube’s feedback API'),
             group: 'Content',
             icon: 'x-circle',
             // YouTube's menu offers Not interested on Home (Hide on
@@ -19854,8 +19858,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         }),
         {
             id: 'blueLightFilter',
-            name: 'Blue Light Filter',
-            description: 'Apply a warm tint to reduce blue light emission. Configurable intensity.',
+            name: t('feature_blueLightFilter_name', 'Blue Light Filter'),
+            description: t('feature_blueLightFilter_desc', 'Apply a warm tint to reduce blue light emission. Configurable intensity.'),
             group: 'Theme',
             icon: 'sun',
             _overlay: null,
@@ -19903,8 +19907,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'blueLightIntensity',
-            name: 'Blue Light Intensity',
-            description: 'Set the strength of the warm tint when Blue Light Filter is enabled.',
+            name: t('feature_blueLightIntensity_name', 'Blue Light Intensity'),
+            description: t('feature_blueLightIntensity_desc', 'Set the strength of the warm tint when Blue Light Filter is enabled.'),
             group: 'Theme',
             icon: 'sun',
             type: 'range',
@@ -19919,8 +19923,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'disableInfiniteScroll',
-            name: 'Disable Infinite Scroll',
-            description: 'Replace infinite scroll with a "Load More" button on home, search, and subscriptions pages',
+            name: t('feature_disableInfiniteScroll_name', 'Disable Infinite Scroll'),
+            description: t('feature_disableInfiniteScroll_desc', 'Replace infinite scroll with a "Load More" button on home, search, and subscriptions pages'),
             group: 'Home / Subscriptions',
             icon: 'list-end',
             pages: [PageTypes.HOME, PageTypes.SEARCH, PageTypes.SUBSCRIPTIONS],
@@ -19999,8 +20003,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'popOutPlayer',
-            name: 'Pop-Out Player',
-            description: 'Detach the video into a resizable floating Picture-in-Picture window with transport controls',
+            name: t('feature_popOutPlayer_name', 'Pop-Out Player'),
+            description: t('feature_popOutPlayer_desc', 'Detach the video into a resizable floating Picture-in-Picture window with transport controls'),
             group: 'Video Player',
             icon: 'external-link',
             pages: [PageTypes.WATCH],
@@ -20159,8 +20163,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
         {
             id: 'watchTimeTracker',
-            name: 'Watch Time Tracker',
-            description: 'Track your daily/weekly YouTube watch time with a stats widget in the settings panel',
+            name: t('feature_watchTimeTracker_name', 'Watch Time Tracker'),
+            description: t('feature_watchTimeTracker_desc', 'Track your daily/weekly YouTube watch time with a stats widget in the settings panel'),
             group: 'Watch Page',
             icon: 'timer',
             _storageKey: STORAGE_KEYS.watchTime,
@@ -20336,8 +20340,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             `.ytp-autohide .ytp-chrome-bottom { opacity: 1 !important; visibility: visible !important; } .ytp-autohide .ytp-progress-bar-container { opacity: 1 !important; bottom: 0 !important; }`),
         {
             id: 'sortCommentsNewest',
-            name: 'Sort Comments Newest First',
-            description: 'Automatically switch the comment sort order to "Newest first" on every video',
+            name: t('feature_sortCommentsNewest_name', 'Sort Comments Newest First'),
+            description: t('feature_sortCommentsNewest_desc', 'Automatically switch the comment sort order to "Newest first" on every video'),
             group: 'Comments',
             icon: 'arrow-down',
             pages: [PageTypes.WATCH],
@@ -20490,8 +20494,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'autoSkipChapters',
-            name: 'Auto-Skip Chapters',
-            description: 'Automatically skip chapters matching patterns (intro, outro, recap, sponsor). Comma-separated.',
+            name: t('feature_autoSkipChapters_name', 'Auto-Skip Chapters'),
+            description: t('feature_autoSkipChapters_desc', 'Automatically skip chapters matching patterns (intro, outro, recap, sponsor). Comma-separated.'),
             group: 'Watch Page',
             icon: 'skip-forward',
             pages: [PageTypes.WATCH],
@@ -20576,8 +20580,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'chapterNavButtons',
-            name: 'Chapter Navigation',
-            description: 'Add Previous/Next Chapter buttons to the video player controls',
+            name: t('feature_chapterNavButtons_name', 'Chapter Navigation'),
+            description: t('feature_chapterNavButtons_desc', 'Add Previous/Next Chapter buttons to the video player controls'),
             group: 'Watch Page',
             icon: 'skip-forward',
             pages: [PageTypes.WATCH],
@@ -20672,8 +20676,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'videoLoopButton',
-            name: 'Video Loop Button',
-            description: 'Add a loop toggle button to the player controls for one-click video looping',
+            name: t('feature_videoLoopButton_name', 'Video Loop Button'),
+            description: t('feature_videoLoopButton_desc', 'Add a loop toggle button to the player controls for one-click video looping'),
             group: 'Video Player',
             icon: 'repeat',
             pages: [PageTypes.WATCH],
@@ -20745,8 +20749,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // and threw the "most replayed" curve away; ImprovedTube shipped
             // both of these in 2026 on data we already had in hand.
             id: 'jumpToMostReplayed',
-            name: 'Jump to Most Replayed',
-            description: 'Add a player control that seeks straight to the most-replayed moment. It appears only on videos where YouTube actually provides the heatmap.',
+            name: t('feature_jumpToMostReplayed_name', 'Jump to Most Replayed'),
+            description: t('feature_jumpToMostReplayed_desc', 'Add a player control that seeks straight to the most-replayed moment. It appears only on videos where YouTube actually provides the heatmap.'),
             group: 'Video Player',
             icon: 'gauge',
             pages: [PageTypes.WATCH],
@@ -20865,8 +20869,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'heatmapSmartSpeed',
-            name: 'Heatmap Smart Speed',
-            description: 'Play the parts nobody rewatches faster, and drop back to your own speed through the most-replayed moments. Off by default; needs a video with heatmap data.',
+            name: t('feature_heatmapSmartSpeed_name', 'Heatmap Smart Speed'),
+            description: t('feature_heatmapSmartSpeed_desc', 'Play the parts nobody rewatches faster, and drop back to your own speed through the most-replayed moments. Off by default; needs a video with heatmap data.'),
             group: 'Video Player',
             icon: 'gauge',
             pages: [PageTypes.WATCH],
@@ -20971,8 +20975,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'persistentSpeed',
-            name: 'Persistent Playback Speed',
-            description: 'Remember your preferred playback speed globally and auto-apply it to every video',
+            name: t('feature_persistentSpeed_name', 'Persistent Playback Speed'),
+            description: t('feature_persistentSpeed_desc', 'Remember your preferred playback speed globally and auto-apply it to every video'),
             group: 'Video Player',
             icon: 'gauge',
             pages: [PageTypes.WATCH],
@@ -21064,8 +21068,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'codecSelector',
-            name: 'Codec Selector',
-            description: 'Choose which video codec to prefer: Auto, Power-efficient (ask this device), H.264 (low CPU), VP9, or AV1 (best quality). Shares codec engine with Force H.264.',
+            name: t('feature_codecSelector_name', 'Codec Selector'),
+            description: t('feature_codecSelector_desc', 'Choose which video codec to prefer: Auto, Power-efficient (ask this device), H.264 (low CPU), VP9, or AV1 (best quality). Shares codec engine with Force H.264.'),
             group: 'Video Player',
             icon: 'cpu',
             type: 'select',
@@ -21098,8 +21102,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'ageRestrictionBypass',
-            name: 'Age Restriction Bypass',
-            description: 'Bypass age verification by fetching video data from YouTube\'s embed endpoint. No sign-in required.',
+            name: t('feature_ageRestrictionBypass_name', 'Age Restriction Bypass'),
+            description: t('feature_ageRestrictionBypass_desc', 'Bypass age verification by fetching video data from YouTube’s embed endpoint. No sign-in required.'),
             group: 'Playback',
             icon: 'shield-off',
             pages: [PageTypes.WATCH],
@@ -21232,8 +21236,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'autoLikeSubscribed',
-            name: 'Auto-Like Subscribed Channels',
-            description: 'Automatically like videos from channels you\'re subscribed to after watching for 30 seconds',
+            name: t('feature_autoLikeSubscribed_name', 'Auto-Like Subscribed Channels'),
+            description: t('feature_autoLikeSubscribed_desc', 'Automatically like videos from channels you’re subscribed to after watching for 30 seconds'),
             group: 'Watch Page',
             icon: 'thumbs-up',
             pages: [PageTypes.WATCH],
@@ -21302,8 +21306,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'thumbnailPreviewSize',
-            name: 'Large Thumbnail Previews',
-            description: 'Increase the size of thumbnail hover previews for easier viewing on large screens',
+            name: t('feature_thumbnailPreviewSize_name', 'Large Thumbnail Previews'),
+            description: t('feature_thumbnailPreviewSize_desc', 'Increase the size of thumbnail hover previews for easier viewing on large screens'),
             group: 'Content',
             icon: 'maximize',
             _styleEl: null,
@@ -21334,8 +21338,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
         {
             id: 'cinemaAmbientGlow',
-            name: 'Cinema Ambient Glow',
-            description: 'Projects dominant video colors as a soft glow behind the player for an immersive cinema feel',
+            name: t('feature_cinemaAmbientGlow_name', 'Cinema Ambient Glow'),
+            description: t('feature_cinemaAmbientGlow_desc', 'Projects dominant video colors as a soft glow behind the player for an immersive cinema feel'),
             group: 'Video Player',
             icon: 'monitor',
             _canvas: null,
@@ -21424,8 +21428,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'transcriptViewer',
-            name: 'Transcript Sidebar',
-            description: 'Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)',
+            name: t('feature_transcriptViewer_name', 'Transcript Sidebar'),
+            description: t('feature_transcriptViewer_desc', 'Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt)'),
             group: 'Watch Page',
             icon: 'file-text',
             _panel: null,
@@ -22336,15 +22340,15 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'searchFilterDefaults',
-            name: 'Search Filter Defaults',
-            description: 'Automatically apply a default sort order (upload date, view count, or rating) to YouTube search results',
+            name: t('feature_searchFilterDefaults_name', 'Search Filter Defaults'),
+            description: t('feature_searchFilterDefaults_desc', 'Automatically apply a default sort order (upload date, view count, or rating) to YouTube search results'),
             group: 'Content',
             icon: 'filter',
             type: 'select',
             options: [
-                { value: 'upload_date', label: 'Upload Date' },
-                { value: 'view_count', label: 'View Count' },
-                { value: 'rating', label: 'Rating' }
+                { value: 'upload_date', label: t('searchSortUploadDate', 'Upload Date') },
+                { value: 'view_count', label: t('searchSortViewCount', 'View Count') },
+                { value: 'rating', label: t('searchSortRating', 'Rating') }
             ],
             settingKey: 'searchFilterSort',
 
@@ -22376,8 +22380,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'forceStandardFps',
-            name: 'Force Standard Frame Rate',
-            description: 'Dims HFR entries in the quality menu. For reliable 30fps, enable Force H.264 which caps at 1080p30.',
+            name: t('feature_forceStandardFps_name', 'Force Standard Frame Rate'),
+            description: t('feature_forceStandardFps_desc', 'Dims HFR entries in the quality menu. For reliable 30fps, enable Force H.264 which caps at 1080p30.'),
             group: 'Video Player',
             icon: 'film',
 
@@ -22404,8 +22408,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             t
         }), {
             id: 'stickyChat',
-            name: 'Sticky Live Chat',
-            description: 'Keeps the live chat panel pinned at the top of the sidebar when scrolling',
+            name: t('feature_stickyChat_name', 'Sticky Live Chat'),
+            description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling'),
             group: 'Live Chat',
             icon: 'message-circle'
         }),
@@ -22464,8 +22468,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         }),
         {
             id: 'autoExpandDescription',
-            name: 'Auto-Expand Description',
-            description: 'Automatically expands the video description so you never need to click "Show more"',
+            name: t('feature_autoExpandDescription_name', 'Auto-Expand Description'),
+            description: t('feature_autoExpandDescription_desc', 'Automatically expands the video description so you never need to click "Show more"'),
             group: 'Watch Page',
             icon: 'chevrons-down',
             _expandTimer: null,
@@ -22507,8 +22511,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'scrollToPlayer',
-            name: 'Scroll to Player on Navigate',
-            description: 'Automatically scrolls to the top of the page when navigating to a new video',
+            name: t('feature_scrollToPlayer_name', 'Scroll to Player on Navigate'),
+            description: t('feature_scrollToPlayer_desc', 'Automatically scrolls to the top of the page when navigating to a new video'),
             group: 'Watch Page',
             icon: 'arrow-up',
 
@@ -22540,8 +22544,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         ),
         {
             id: 'keyMoments',
-            name: 'Key Moments Highlights',
-            description: 'Highlights chapter markers on the progress bar with colored segments for quick visual navigation',
+            name: t('feature_keyMoments_name', 'Key Moments Highlights'),
+            description: t('feature_keyMoments_desc', 'Highlights chapter markers on the progress bar with colored segments for quick visual navigation'),
             group: 'Watch Page',
             icon: 'bookmark',
             _styleEl: null,
@@ -22564,8 +22568,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
         {
             id: 'autoTheaterMode',
-            name: 'Auto Theater Mode',
-            description: 'Automatically enter theater (wide) mode when opening a video',
+            name: t('feature_autoTheaterMode_name', 'Auto Theater Mode'),
+            description: t('feature_autoTheaterMode_desc', 'Automatically enter theater (wide) mode when opening a video'),
             group: 'Video Player',
             icon: 'maximize-2',
             _applyTimer: null,
@@ -22621,8 +22625,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'resumePlayback',
-            name: 'Resume Playback Position',
-            description: 'Remember where you stopped watching and automatically resume from that point',
+            name: t('feature_resumePlayback_name', 'Resume Playback Position'),
+            description: t('feature_resumePlayback_desc', 'Remember where you stopped watching and automatically resume from that point'),
             group: 'Playback',
             icon: 'play-circle',
             _saveInterval: null,
@@ -22845,8 +22849,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'miniPlayerBar',
-            name: 'Mini Player Bar',
-            description: 'Shows a floating mini-player bar at the bottom when you scroll past the video',
+            name: t('feature_miniPlayerBar_name', 'Mini Player Bar'),
+            description: t('feature_miniPlayerBar_desc', 'Shows a floating mini-player bar at the bottom when you scroll past the video'),
             group: 'Video Player',
             icon: 'picture-in-picture',
             _bar: null,
@@ -22995,8 +22999,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'playbackStatsOverlay',
-            name: 'Playback Stats Overlay',
-            description: 'Shows video codec, resolution, bitrate, and dropped frame count as a togglable overlay',
+            name: t('feature_playbackStatsOverlay_name', 'Playback Stats Overlay'),
+            description: t('feature_playbackStatsOverlay_desc', 'Shows video codec, resolution, bitrate, and dropped frame count as a togglable overlay'),
             group: 'Video Player',
             icon: 'activity',
             _overlay: null,
@@ -23135,8 +23139,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         ),
         {
             id: 'autoPauseOnSwitch',
-            name: 'Auto-Pause on Tab Switch',
-            description: 'Pauses playback when you switch to another tab, resumes when you return',
+            name: t('feature_autoPauseOnSwitch_name', 'Auto-Pause on Tab Switch'),
+            description: t('feature_autoPauseOnSwitch_desc', 'Pauses playback when you switch to another tab, resumes when you return'),
             group: 'Playback',
             icon: 'pause-circle',
             _handler: null,
@@ -23171,8 +23175,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'creatorCommentHighlight',
-            name: 'Highlight Creator Comments',
-            description: 'Makes creator-badged and creator-hearted comments stand out with a stronger visual treatment',
+            name: t('feature_creatorCommentHighlight_name', 'Highlight Creator Comments'),
+            description: t('feature_creatorCommentHighlight_desc', 'Makes creator-badged and creator-hearted comments stand out with a stronger visual treatment'),
             group: 'Comments',
             icon: 'user-check',
             _styleEl: null,
@@ -23207,8 +23211,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'copyVideoTitle',
-            name: 'Copy Video Title Button',
-            description: 'Adds a copy button next to the video title for one-click title copying',
+            name: t('feature_copyVideoTitle_name', 'Copy Video Title Button'),
+            description: t('feature_copyVideoTitle_desc', 'Adds a copy button next to the video title for one-click title copying'),
             group: 'Watch Page',
             icon: 'clipboard',
             _btn: null,
@@ -23433,8 +23437,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'channelAgeDisplay',
-            name: 'Video Age Display',
-            description: 'Shows how old a video is (e.g. "2 years, 3 months ago") next to the upload date.',
+            name: t('feature_channelAgeDisplay_name', 'Video Age Display'),
+            description: t('feature_channelAgeDisplay_desc', 'Shows how old a video is (e.g. "2 years, 3 months ago") next to the upload date.'),
             group: 'Watch Page',
             icon: 'calendar',
             _el: null,
@@ -23519,9 +23523,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const diffDays = this._daysBetween(target, today);
                 const relativeFormatter = new Intl.RelativeTimeFormat(globalThis.YTKitCore?.formatLocale?.(), { numeric: 'auto' });
 
-                if (diffDays === 0) return { label: 'Today', tone: 'current' };
-                if (diffDays === 1) return { label: 'Yesterday', tone: 'past' };
-                if (diffDays === -1) return { label: 'Tomorrow', tone: 'future' };
+                if (diffDays === 0) return { label: t('relativeAgeToday', 'Today'), tone: 'current' };
+                if (diffDays === 1) return { label: t('relativeAgeYesterday', 'Yesterday'), tone: 'past' };
+                if (diffDays === -1) return { label: t('relativeAgeTomorrow', 'Tomorrow'), tone: 'future' };
 
                 const isFuture = diffDays < 0;
                 const from = isFuture ? today : target;
@@ -23613,8 +23617,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'speedIndicatorOverlay',
-            name: 'Speed Indicator Overlay',
-            description: 'Shows the current playback speed as a small overlay on the video when not at 1x',
+            name: t('feature_speedIndicatorOverlay_name', 'Speed Indicator Overlay'),
+            description: t('feature_speedIndicatorOverlay_desc', 'Shows the current playback speed as a small overlay on the video when not at 1x'),
             group: 'Video Player',
             icon: 'gauge',
             _overlay: null,
@@ -23690,8 +23694,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         ),
         {
             id: 'fullscreenOnDoubleClick',
-            name: 'Double-Click Fullscreen',
-            description: 'Double-click anywhere on the video to toggle fullscreen (replaces default seek behavior)',
+            name: t('feature_fullscreenOnDoubleClick_name', 'Double-Click Fullscreen'),
+            description: t('feature_fullscreenOnDoubleClick_desc', 'Double-click anywhere on the video to toggle fullscreen (replaces default seek behavior)'),
             group: 'Video Player',
             icon: 'maximize',
             _handler: null,
@@ -23781,8 +23785,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'rememberVolume',
-            name: 'Remember Volume',
-            description: 'Persist your volume level across videos and sessions',
+            name: t('feature_rememberVolume_name', 'Remember Volume'),
+            description: t('feature_rememberVolume_desc', 'Persist your volume level across videos and sessions'),
             group: 'Playback',
             icon: 'volume-1',
             _applyTimer: null,
@@ -23841,8 +23845,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'pipButton',
-            name: 'Picture-in-Picture Button',
-            description: 'Adds a one-click PiP button to the player controls for native browser Picture-in-Picture',
+            name: t('feature_pipButton_name', 'Picture-in-Picture Button'),
+            description: t('feature_pipButton_desc', 'Adds a one-click PiP button to the player controls for native browser Picture-in-Picture'),
             group: 'Video Player',
             icon: 'airplay',
             _btn: null,
@@ -23915,8 +23919,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'autoSubtitles',
-            name: 'Auto-Enable Subtitles',
-            description: 'Automatically turns on closed captions when a video starts playing',
+            name: t('feature_autoSubtitles_name', 'Auto-Enable Subtitles'),
+            description: t('feature_autoSubtitles_desc', 'Automatically turns on closed captions when a video starts playing'),
             group: 'Playback',
             icon: 'subtitles',
             _enableTimer: null,
@@ -24024,8 +24028,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'autoSubtitlesWhenMuted',
-            name: 'Subtitles While Muted',
-            description: 'Turn captions on automatically while the video is muted and restore the previous caption state on unmute',
+            name: t('feature_autoSubtitlesWhenMuted_name', 'Subtitles While Muted'),
+            description: t('feature_autoSubtitlesWhenMuted_desc', 'Turn captions on automatically while the video is muted and restore the previous caption state on unmute'),
             group: 'Playback',
             icon: 'subtitles',
             pages: [PageTypes.WATCH],
@@ -24071,8 +24075,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'subtitlesOnRewind',
-            name: 'Subtitles on Rewind',
-            description: 'After seeking backwards, show captions for 10 seconds so you can catch the missed line, then restore the previous caption state',
+            name: t('feature_subtitlesOnRewind_name', 'Subtitles on Rewind'),
+            description: t('feature_subtitlesOnRewind_desc', 'After seeking backwards, show captions for 10 seconds so you can catch the missed line, then restore the previous caption state'),
             group: 'Playback',
             icon: 'subtitles',
             pages: [PageTypes.WATCH],
@@ -24143,8 +24147,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'liveSpeedReset',
-            name: 'Live Catch-Up Speed Reset',
-            description: 'When a live stream played above 1x catches up to the live edge, reset to 1x; your speed is restored if you seek back behind the edge',
+            name: t('feature_liveSpeedReset_name', 'Live Catch-Up Speed Reset'),
+            description: t('feature_liveSpeedReset_desc', 'When a live stream played above 1x catches up to the live edge, reset to 1x; your speed is restored if you seek back behind the edge'),
             group: 'Playback',
             icon: 'gauge',
             pages: [PageTypes.WATCH],
@@ -24441,8 +24445,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'focusedMode',
-            name: 'Focused Mode',
-            description: 'Hides everything except the video player and comments for a distraction-free experience',
+            name: t('feature_focusedMode_name', 'Focused Mode'),
+            description: t('feature_focusedMode_desc', 'Hides everything except the video player and comments for a distraction-free experience'),
             group: 'Watch Page',
             icon: 'eye',
             pages: [PageTypes.WATCH],
@@ -24480,8 +24484,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'zenMode',
-            name: 'Zen Mode',
-            description: 'Dims the page around the video player for a focused viewing experience',
+            name: t('feature_zenMode_name', 'Zen Mode'),
+            description: t('feature_zenMode_desc', 'Dims the page around the video player for a focused viewing experience'),
             group: 'Watch Page',
             icon: 'moon',
             pages: [PageTypes.WATCH],
@@ -24517,8 +24521,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'thumbnailQualityUpgrade',
-            name: 'HD Thumbnails',
-            description: 'Upgrades video thumbnails to maximum resolution where available',
+            name: t('feature_thumbnailQualityUpgrade_name', 'HD Thumbnails'),
+            description: t('feature_thumbnailQualityUpgrade_desc', 'Upgrades video thumbnails to maximum resolution where available'),
             group: 'Content',
             icon: 'image',
             _upgradeTimer: null,
@@ -24575,8 +24579,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'watchLaterQuickAdd',
-            name: 'Watch Later Quick Button',
-            description: 'Adds a clock icon on every thumbnail for one-click Watch Later saving',
+            name: t('feature_watchLaterQuickAdd_name', 'Watch Later Quick Button'),
+            description: t('feature_watchLaterQuickAdd_desc', 'Adds a clock icon on every thumbnail for one-click Watch Later saving'),
             group: 'Content',
             icon: 'clock',
             _addButtonsTimer: null,
@@ -26190,8 +26194,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'playlistSearch',
-            name: 'Playlist Search',
-            description: 'Adds a search input above playlist panels to filter items by title',
+            name: t('feature_playlistSearch_name', 'Playlist Search'),
+            description: t('feature_playlistSearch_desc', 'Adds a search input above playlist panels to filter items by title'),
             group: 'Watch Page',
             icon: 'search',
             pages: [PageTypes.WATCH],
@@ -26235,7 +26239,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 bar.style.cssText = 'display:flex;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid rgba(255,255,255,0.08);';
                 const input = document.createElement('input');
                 input.type = 'search';
-                input.placeholder = 'Search playlist…';
+                input.placeholder = t('playlistSearchPlaceholder', 'Search playlist…');
                 input.className = 'ytkit-playlist-search-input';
                 input.setAttribute('aria-label', t('playlistSearchAria', 'Search playlist items'));
                 input.style.cssText = 'flex:1;min-height:28px;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:inherit;font:inherit;font-size:12px;outline:none;';
@@ -26922,8 +26926,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'videoZoom',
-            name: 'Video Zoom & Pan',
-            description: 'Hold Ctrl and scroll on the video to zoom in, then drag to pan around',
+            name: t('feature_videoZoom_name', 'Video Zoom & Pan'),
+            description: t('feature_videoZoom_desc', 'Hold Ctrl and scroll on the video to zoom in, then drag to pan around'),
             group: 'Video Player',
             icon: 'zoom-in',
             _scale: 1,
@@ -27008,8 +27012,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'restoreNativeYouTubeUi',
-            name: 'Show Avatars and Feed Shelves',
-            description: 'Keep channel and comment avatars and the home feed shelves. Turn this off for a sparser page without them.',
+            name: t('feature_restoreNativeYouTubeUi_name', 'Show Avatars and Feed Shelves'),
+            description: t('feature_restoreNativeYouTubeUi_desc', 'Keep channel and comment avatars and the home feed shelves. Turn this off for a sparser page without them.'),
             group: 'Theme',
             icon: 'eye',
             init() {
@@ -27025,8 +27029,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'cleanUiPreset',
-            name: 'Compact Clean UI',
-            description: 'Owner preset: hides panel branding, search, and category headers, compresses navigation, silences toast notifications, and hides the subscriptions resume banner. Off by default.',
+            name: t('feature_cleanUiPreset_name', 'Compact Clean UI'),
+            description: t('feature_cleanUiPreset_desc', 'Owner preset: hides panel branding, search, and category headers, compresses navigation, silences toast notifications, and hides the subscriptions resume banner. Off by default.'),
             group: 'Theme',
             icon: 'eye-off',
             init() {
@@ -27041,8 +27045,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'forceDarkEverywhere',
-            name: 'Force Dark on All YouTube Pages',
-            description: 'Applies dark theme to YouTube pages that may not respect dark mode (settings, about, etc.)',
+            name: t('feature_forceDarkEverywhere_name', 'Force Dark on All YouTube Pages'),
+            description: t('feature_forceDarkEverywhere_desc', 'Applies dark theme to YouTube pages that may not respect dark mode (settings, about, etc.)'),
             group: 'Theme',
             icon: 'moon',
             _styleEl: null,
@@ -27084,8 +27088,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
         {
             id: 'customCssInjection',
-            name: 'Custom CSS',
-            description: 'Inject your own custom CSS rules into YouTube pages',
+            name: t('feature_customCssInjection_name', 'Custom CSS'),
+            description: t('feature_customCssInjection_desc', 'Inject your own custom CSS rules into YouTube pages'),
             group: 'Theme',
             icon: 'code',
             _styleEl: null,
@@ -27122,22 +27126,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'customCssCode',
-            name: 'Custom CSS Rules',
-            description: 'CSS applied while Custom CSS is enabled',
+            name: t('feature_customCssCode_name', 'Custom CSS Rules'),
+            description: t('feature_customCssCode_desc', 'CSS applied while Custom CSS is enabled'),
             group: 'Theme',
             icon: 'code',
             isSubFeature: true,
             parentId: 'customCssInjection',
             type: 'textarea',
             settingKey: 'customCssCode',
-            placeholder: '/* Add CSS rules here */',
+            placeholder: t('customCssPlaceholder', '/* Add CSS rules here */'),
             init() { getFeatureById('customCssInjection')?._apply?.(); },
             destroy() {}
         },
         {
             id: 'shareMenuCleaner',
-            name: 'Clean Share Menu',
-            description: 'Removes social media buttons from the share dialog, leaving only the URL copy option',
+            name: t('feature_shareMenuCleaner_name', 'Clean Share Menu'),
+            description: t('feature_shareMenuCleaner_desc', 'Removes social media buttons from the share dialog, leaving only the URL copy option'),
             group: 'Watch Page',
             icon: 'share-2',
             _styleEl: null,
@@ -27224,8 +27228,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'autoClosePopups',
-            name: 'Auto-Close Popups',
-            description: 'Automatically dismisses cookie consent, survey prompts, and other YouTube popups',
+            name: t('feature_autoClosePopups_name', 'Auto-Close Popups'),
+            description: t('feature_autoClosePopups_desc', 'Automatically dismisses cookie consent, survey prompts, and other YouTube popups'),
             group: 'Content',
             icon: 'x-circle',
             _dismissTimer: null,
@@ -27275,8 +27279,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'autoDismissContentWarning',
-            name: 'Auto-Dismiss Content Warnings',
-            description: 'Automatically clicks "I understand and wish to proceed" on videos with content warnings',
+            name: t('feature_autoDismissContentWarning_name', 'Auto-Dismiss Content Warnings'),
+            description: t('feature_autoDismissContentWarning_desc', 'Automatically clicks "I understand and wish to proceed" on videos with content warnings'),
             group: 'Playback',
             icon: 'shield-off',
             pages: [PageTypes.WATCH],
@@ -27301,8 +27305,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'videoResolutionBadge',
-            name: 'Resolution Badge on Thumbnails',
-            description: 'Shows a 4K, HD, or SD badge on video thumbnails based on available quality',
+            name: t('feature_videoResolutionBadge_name', 'Resolution Badge on Thumbnails'),
+            description: t('feature_videoResolutionBadge_desc', 'Shows a 4K, HD, or SD badge on video thumbnails based on available quality'),
             group: 'Content',
             icon: 'monitor',
             _addBadgesTimer: null,
@@ -27340,19 +27344,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!content) return null;
 
                 if (/\b(?:8K|4320P?)\b/.test(content)) {
-                    return { label: '8K', tier: '8k', description: '8K video quality' };
+                    // i18n-static: standard video resolution abbreviation
+                    return { label: '8K', tier: '8k', description: t('resBadgeDesc8k', '8K video quality') };
                 }
                 if (/\b(?:4K|UHD|2160P?)\b/.test(content)) {
-                    return { label: '4K', tier: '4k', description: '4K video quality' };
+                    // i18n-static: standard video resolution abbreviation
+                    return { label: '4K', tier: '4k', description: t('resBadgeDesc4k', '4K video quality') };
                 }
                 if (/\b(?:QHD|2K|1440P?)\b/.test(content)) {
-                    return { label: 'QHD', tier: 'qhd', description: 'Quad HD video quality' };
+                    // i18n-static: standard video resolution abbreviation
+                    return { label: 'QHD', tier: 'qhd', description: t('resBadgeDescQhd', 'Quad HD video quality') };
                 }
                 if (/\b(?:FHD|HD|1080P?|720P?)\b/.test(content)) {
-                    return { label: 'HD', tier: 'hd', description: 'HD video quality' };
+                    // i18n-static: standard video resolution abbreviation
+                    return { label: 'HD', tier: 'hd', description: t('resBadgeDescHd', 'HD video quality') };
                 }
                 if (/\b(?:SD|480P?|360P?|240P?|144P?)\b/.test(content)) {
-                    return { label: 'SD', tier: 'sd', description: 'Standard definition video quality' };
+                    // i18n-static: standard video resolution abbreviation
+                    return { label: 'SD', tier: 'sd', description: t('resBadgeDescSd', 'Standard definition video quality') };
                 }
                 return null;
             },
@@ -27429,8 +27438,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'likeViewRatio',
-            name: 'Like-to-View Ratio',
-            description: 'Shows the like-to-view percentage next to the view count on watch pages',
+            name: t('feature_likeViewRatio_name', 'Like-to-View Ratio'),
+            description: t('feature_likeViewRatio_desc', 'Shows the like-to-view percentage next to the view count on watch pages'),
             group: 'Watch Page',
             icon: 'percent',
             _el: null,
@@ -27639,8 +27648,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'downloadThumbnail',
-            name: 'Download Thumbnail Button',
-            description: 'Adds a button below the video to download the current video thumbnail in max resolution',
+            name: t('feature_downloadThumbnail_name', 'Download Thumbnail Button'),
+            description: t('feature_downloadThumbnail_desc', 'Adds a button below the video to download the current video thumbnail in max resolution'),
             group: 'Watch Page',
             icon: 'image',
             _btn: null,
@@ -27905,8 +27914,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'grayscaleThumbnails',
-            name: 'Grayscale Thumbnails',
-            description: 'Shows thumbnails in grayscale to reduce visual distraction. Color comes back on hover.',
+            name: t('feature_grayscaleThumbnails_name', 'Grayscale Thumbnails'),
+            description: t('feature_grayscaleThumbnails_desc', 'Shows thumbnails in grayscale to reduce visual distraction. Color comes back on hover.'),
             group: 'Content',
             icon: 'droplet',
             _styleEl: null,
@@ -27950,8 +27959,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'disableAutoplayNext',
-            name: 'Disable Autoplay Next Video',
-            description: 'Prevents the next video from automatically playing when the current one finishes',
+            name: t('feature_disableAutoplayNext_name', 'Disable Autoplay Next Video'),
+            description: t('feature_disableAutoplayNext_desc', 'Prevents the next video from automatically playing when the current one finishes'),
             group: 'Playback',
             icon: 'skip-forward',
             _disableTimer: null,
@@ -27984,8 +27993,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'channelSubCount',
-            name: 'Enhanced Channel Info',
-            description: 'Shows the channel subscriber count more prominently below videos',
+            name: t('feature_channelSubCount_name', 'Enhanced Channel Info'),
+            description: t('feature_channelSubCount_desc', 'Shows the channel subscriber count more prominently below videos'),
             group: 'Watch Page',
             icon: 'users',
             _el: null,
@@ -28044,8 +28053,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'customSpeedButtons',
-            name: 'Speed Preset Buttons',
-            description: 'Adds quick speed buttons below the video player with presets from 0.5x to 3x',
+            name: t('feature_customSpeedButtons_name', 'Speed Preset Buttons'),
+            description: t('feature_customSpeedButtons_desc', 'Adds quick speed buttons below the video player with presets from 0.5x to 3x'),
             group: 'Video Player',
             icon: 'fast-forward',
             _container: null,
@@ -28199,8 +28208,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'openInNewTab',
-            name: 'Open Videos in New Tab',
-            description: 'Makes video links on the home/subscriptions page open in a new tab instead of navigating away',
+            name: t('feature_openInNewTab_name', 'Open Videos in New Tab'),
+            description: t('feature_openInNewTab_desc', 'Makes video links on the home/subscriptions page open in a new tab instead of navigating away'),
             group: 'Content',
             icon: 'external-link',
             _handler: null,
@@ -28306,8 +28315,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Prevent Autoplay ──
         {
             id: 'preventAutoplay',
-            name: 'Prevent Autoplay',
-            description: 'Stop videos from automatically playing on page load',
+            name: t('feature_preventAutoplay_name', 'Prevent Autoplay'),
+            description: t('feature_preventAutoplay_desc', 'Stop videos from automatically playing on page load'),
             group: 'Playback',
             icon: 'pause-circle',
             _navRuleId: 'preventAutoplayNav',
@@ -28340,8 +28349,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Auto-Open Chapters ──
         {
             id: 'autoOpenChapters',
-            name: 'Auto-Open Chapters',
-            description: 'Automatically open the chapters panel when available',
+            name: t('feature_autoOpenChapters_name', 'Auto-Open Chapters'),
+            description: t('feature_autoOpenChapters_desc', 'Automatically open the chapters panel when available'),
             group: 'Playback',
             icon: 'list-tree',
             _openTimer: null,
@@ -28369,8 +28378,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Auto-Open Transcript ──
         {
             id: 'autoOpenTranscript',
-            name: 'Auto-Open Transcript',
-            description: 'Automatically open the transcript panel when available',
+            name: t('feature_autoOpenTranscript_name', 'Auto-Open Transcript'),
+            description: t('feature_autoOpenTranscript_desc', 'Automatically open the transcript panel when available'),
             group: 'Playback',
             icon: 'scroll-text',
             _openTimer: null,
@@ -28398,8 +28407,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Sort Notifications Chronologically ──
         {
             id: 'chronologicalNotifications',
-            name: 'Sort Notifications',
-            description: 'Sort notifications chronologically (newest first)',
+            name: t('feature_chronologicalNotifications_name', 'Sort Notifications'),
+            description: t('feature_chronologicalNotifications_desc', 'Sort notifications chronologically (newest first)'),
             group: 'Advanced',
             icon: 'bell-ring',
             _sortTimer: null,
@@ -28678,8 +28687,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Preload Comments ──
         {
             id: 'preloadComments',
-            name: 'Preload Comments',
-            description: 'Eagerly load the comment section so it is ready when you scroll down',
+            name: t('feature_preloadComments_name', 'Preload Comments'),
+            description: t('feature_preloadComments_desc', 'Eagerly load the comment section so it is ready when you scroll down'),
             group: 'Playback',
             icon: 'message-square',
             _preloadTimer: null,
@@ -28718,8 +28727,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Adaptive Live Layout ──
         {
             id: 'adaptiveLiveLayout',
-            name: 'Adaptive Live Layout',
-            description: 'Automatically adjust layout for live stream chat side-by-side',
+            name: t('feature_adaptiveLiveLayout_name', 'Adaptive Live Layout'),
+            description: t('feature_adaptiveLiveLayout_desc', 'Automatically adjust layout for live stream chat side-by-side'),
             group: 'Video Player',
             icon: 'cast',
             _styleElement: null,
@@ -28755,8 +28764,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Comment Navigator ──
         {
             id: 'commentNavigator',
-            name: 'Comment Navigator',
-            description: 'Floating thread navigator with live counts for visible comments and filtered results',
+            name: t('feature_commentNavigator_name', 'Comment Navigator'),
+            description: t('feature_commentNavigator_desc', 'Floating thread navigator with live counts for visible comments and filtered results'),
             group: 'Comments',
             icon: 'messages-square',
             _container: null,
@@ -29236,8 +29245,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Shorts Player Controls ──
         {
             id: 'shortsAsRegularVideo',
-            name: 'Shorts Player Controls',
-            description: 'Add native browser playback controls and scrubbing to YouTube Shorts',
+            name: t('feature_shortsAsRegularVideo_name', 'Shorts Player Controls'),
+            description: t('feature_shortsAsRegularVideo_desc', 'Add native browser playback controls and scrubbing to YouTube Shorts'),
             group: 'Content',
             icon: 'film',
             _styleElement: null,
@@ -29283,8 +29292,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'shortsSpeedControl',
-            name: 'Shorts Speed Control',
-            description: 'Adds a click-to-cycle playback speed chip to the Shorts player (0.5x-2x), honoring your persistent speed default',
+            name: t('feature_shortsSpeedControl_name', 'Shorts Speed Control'),
+            description: t('feature_shortsSpeedControl_desc', 'Adds a click-to-cycle playback speed chip to the Shorts player (0.5x-2x), honoring your persistent speed default'),
             group: 'Content',
             icon: 'gauge',
             pages: [PageTypes.SHORTS],
@@ -29378,8 +29387,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'shortsAutoAdvance',
-            name: 'Shorts Auto-Advance',
-            description: 'Stop Shorts from looping and scroll to the next Short automatically when one finishes',
+            name: t('feature_shortsAutoAdvance_name', 'Shorts Auto-Advance'),
+            description: t('feature_shortsAutoAdvance_desc', 'Stop Shorts from looping and scroll to the next Short automatically when one finishes'),
             group: 'Content',
             icon: 'fast-forward',
             pages: [PageTypes.SHORTS],
@@ -29468,8 +29477,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Theme Accent Color ──
         {
             id: 'themeAccentColor',
-            name: 'Accent Color',
-            description: 'Custom accent color for highlights, progress bar, and active UI elements',
+            name: t('feature_themeAccentColor_name', 'Accent Color'),
+            description: t('feature_themeAccentColor_desc', 'Custom accent color for highlights, progress bar, and active UI elements'),
             group: 'Theme',
             icon: 'palette',
             type: 'color',
@@ -29519,8 +29528,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Theater Auto-Scroll ──
         {
             id: 'theaterAutoScroll',
-            name: 'Theater Auto-Scroll',
-            description: 'Scroll video into full view when theater mode activates',
+            name: t('feature_theaterAutoScroll_name', 'Theater Auto-Scroll'),
+            description: t('feature_theaterAutoScroll_desc', 'Scroll video into full view when theater mode activates'),
             group: 'Video Player',
             icon: 'tv',
             isSubFeature: true,
@@ -29577,8 +29586,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Scroll Wheel Speed ──
         {
             id: 'scrollWheelSpeed',
-            name: 'Scroll Wheel Speed',
-            description: 'Adjust playback speed by scrolling the mouse wheel over the video player',
+            name: t('feature_scrollWheelSpeed_name', 'Scroll Wheel Speed'),
+            description: t('feature_scrollWheelSpeed_desc', 'Adjust playback speed by scrolling the mouse wheel over the video player'),
             group: 'Playback',
             icon: 'gauge',
             _wheelHandler: null,
@@ -29607,8 +29616,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'speedStep',
-            name: 'Speed Step Amount',
-            description: 'How much to change speed per scroll tick',
+            name: t('feature_speedStep_name', 'Speed Step Amount'),
+            description: t('feature_speedStep_desc', 'How much to change speed per scroll tick'),
             group: 'Playback',
             icon: 'gauge',
             isSubFeature: true,
@@ -29621,8 +29630,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Playback Speed OSD ──
         {
             id: 'playbackSpeedOSD',
-            name: 'Speed Change OSD',
-            description: 'Show speed overlay on the video player (like VLC) instead of corner toast',
+            name: t('feature_playbackSpeedOSD_name', 'Speed Change OSD'),
+            description: t('feature_playbackSpeedOSD_desc', 'Show speed overlay on the video player (like VLC) instead of corner toast'),
             group: 'Playback',
             icon: 'gauge',
             _rateHandler: null,
@@ -29661,8 +29670,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── CPU Tamer ──
         {
             id: 'enableCPU_Tamer',
-            name: 'CPU Tamer',
-            description: 'Reduce CPU usage by throttling background timers; in hidden tabs it also force-releases YouTube web locks and closes idle database connections',
+            name: t('feature_enableCPU_Tamer_name', 'CPU Tamer'),
+            description: t('feature_enableCPU_Tamer_desc', 'Reduce CPU usage by throttling background timers; in hidden tabs it also force-releases YouTube web locks and closes idle database connections'),
             group: 'Advanced',
             icon: 'cpu',
             _originals: null,
@@ -29763,8 +29772,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Comment Handle Revealer ──
         {
             id: 'enableHandleRevealer',
-            name: 'Comment Handle Revealer',
-            description: 'Show the original channel name next to @handle in comments',
+            name: t('feature_enableHandleRevealer_name', 'Comment Handle Revealer'),
+            description: t('feature_enableHandleRevealer_desc', 'Show the original channel name next to @handle in comments'),
             group: 'Advanced',
             icon: 'at-sign',
             pages: [PageTypes.WATCH, PageTypes.SHORTS],
@@ -29965,8 +29974,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Auto-Download on Visit ──
         {
             id: 'autoDownloadOnVisit',
-            name: 'Auto-Download Videos',
-            description: 'Automatically start download when visiting a video page',
+            name: t('feature_autoDownloadOnVisit_name', 'Auto-Download Videos'),
+            description: t('feature_autoDownloadOnVisit_desc', 'Automatically start download when visiting a video page'),
             group: 'Downloads',
             icon: 'download',
             _lastDownloaded: null,
@@ -29997,17 +30006,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Download Quality Selector ──
         {
             id: 'downloadQuality',
-            name: 'Download Quality',
-            description: 'Preferred video quality for downloads',
+            name: t('feature_downloadQuality_name', 'Download Quality'),
+            description: t('feature_downloadQuality_desc', 'Preferred video quality for downloads'),
             group: 'Downloads',
             icon: 'quality',
             type: 'select',
             options: [
-                { value: 'best', label: 'Best Available' },
+                { value: 'best', label: t('downloadQualityBest', 'Best Available') },
+                // i18n-static: standard video resolution label
                 { value: '2160', label: '4K (2160p)' },
+                // i18n-static: standard video resolution label
                 { value: '1440', label: '2K (1440p)' },
+                // i18n-static: standard video resolution label
                 { value: '1080', label: 'Full HD (1080p)' },
+                // i18n-static: standard video resolution label
                 { value: '720', label: 'HD (720p)' },
+                // i18n-static: standard video resolution label
                 { value: '480', label: 'SD (480p)' }
             ],
             init() {}, destroy() {}
@@ -30016,14 +30030,17 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Download Video Format ──
         {
             id: 'downloadVideoFormat',
-            name: 'Video Format',
-            description: 'Default container format for video downloads',
+            name: t('feature_downloadVideoFormat_name', 'Video Format'),
+            description: t('feature_downloadVideoFormat_desc', 'Default container format for video downloads'),
             group: 'Downloads',
             icon: 'film',
             type: 'select',
             options: [
+                // i18n-static: standard media container formats
                 { value: 'mp4', label: 'MP4' },
+                // i18n-static: standard media container formats
                 { value: 'mkv', label: 'MKV' },
+                // i18n-static: standard media container formats
                 { value: 'webm', label: 'WebM' }
             ],
             init() {}, destroy() {}
@@ -30032,16 +30049,21 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Download Audio Format ──
         {
             id: 'downloadAudioFormat',
-            name: 'Audio Format',
-            description: 'Default format for audio-only downloads',
+            name: t('feature_downloadAudioFormat_name', 'Audio Format'),
+            description: t('feature_downloadAudioFormat_desc', 'Default format for audio-only downloads'),
             group: 'Downloads',
             icon: 'audio-lines',
             type: 'select',
             options: [
+                // i18n-static: standard audio codec formats
                 { value: 'mp3', label: 'MP3' },
+                // i18n-static: standard audio codec formats
                 { value: 'm4a', label: 'M4A (AAC)' },
+                // i18n-static: standard audio codec formats
                 { value: 'opus', label: 'Opus' },
+                // i18n-static: standard audio codec formats
                 { value: 'flac', label: 'FLAC' },
+                // i18n-static: standard audio codec formats
                 { value: 'wav', label: 'WAV' }
             ],
             init() {}, destroy() {}
@@ -30091,21 +30113,21 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // SponsorBlock category sub-features
         { id: 'sponsorBlockBaseUrl', name: t('feature_sponsorBlockBaseUrl_name', 'SponsorBlock API Host'), description: t('feature_sponsorBlockBaseUrl_desc', 'Choose the primary HTTPS host used by SponsorBlock and DeArrow.'), group: 'Content', icon: 'globe', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')}], init(){}, destroy(){} },
         { id: 'sponsorBlockMirrorUrl', name: t('feature_sponsorBlockMirrorUrl_name', 'SponsorBlock Fallback Host'), description: t('feature_sponsorBlockMirrorUrl_desc', 'Try this approved mirror once when the primary API host fails.'), group: 'Content', icon: 'git-branch', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'',label:t('feature_sponsorBlockDisabled_label', 'Disabled')}], init(){}, destroy(){} },
-        { id: 'sbCat_sponsor', name: 'Skip Sponsors', description: 'Paid promotions and sponsorship segments', group: 'Content', icon: 'dollar-sign', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-        { id: 'sbCat_intro', name: 'Skip Intros', description: 'Intro animations and branding', group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-        { id: 'sbCat_outro', name: 'Skip Outros', description: 'Endcards and outro sequences', group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-        { id: 'sbCat_selfpromo', name: 'Skip Self-Promotion', description: 'Creator promoting their own products or channels', group: 'Content', icon: 'megaphone', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-        { id: 'sbCat_interaction', name: 'Skip Interaction Reminders', description: '"Like, subscribe, comment" reminders', group: 'Content', icon: 'bell', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-        { id: 'sbCat_music_offtopic', name: 'Skip Non-Music', description: 'Non-music sections in music videos', group: 'Content', icon: 'music', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-        { id: 'sbCat_preview', name: 'Skip Previews', description: 'Preview or recap of upcoming content', group: 'Content', icon: 'fast-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-        { id: 'sbCat_filler', name: 'Skip Filler', description: 'Tangential or filler content', group: 'Content', icon: 'scissors', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-        { id: 'sbCat_poi_highlight', name: 'Highlight Point of Interest', description: 'Jump to the highlight/point of interest (disabled by default)', group: 'Content', icon: 'star', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbCat_sponsor', name: t('feature_sbCat_sponsor_name', 'Skip Sponsors'), description: t('feature_sbCat_sponsor_desc', 'Paid promotions and sponsorship segments'), group: 'Content', icon: 'dollar-sign', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbCat_intro', name: t('feature_sbCat_intro_name', 'Skip Intros'), description: t('feature_sbCat_intro_desc', 'Intro animations and branding'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbCat_outro', name: t('feature_sbCat_outro_name', 'Skip Outros'), description: t('feature_sbCat_outro_desc', 'Endcards and outro sequences'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbCat_selfpromo', name: t('feature_sbCat_selfpromo_name', 'Skip Self-Promotion'), description: t('feature_sbCat_selfpromo_desc', 'Creator promoting their own products or channels'), group: 'Content', icon: 'megaphone', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbCat_interaction', name: t('feature_sbCat_interaction_name', 'Skip Interaction Reminders'), description: t('feature_sbCat_interaction_desc', '"Like, subscribe, comment" reminders'), group: 'Content', icon: 'bell', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbCat_music_offtopic', name: t('feature_sbCat_music_offtopic_name', 'Skip Non-Music'), description: t('feature_sbCat_music_offtopic_desc', 'Non-music sections in music videos'), group: 'Content', icon: 'music', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbCat_preview', name: t('feature_sbCat_preview_name', 'Skip Previews'), description: t('feature_sbCat_preview_desc', 'Preview or recap of upcoming content'), group: 'Content', icon: 'fast-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbCat_filler', name: t('feature_sbCat_filler_name', 'Skip Filler'), description: t('feature_sbCat_filler_desc', 'Tangential or filler content'), group: 'Content', icon: 'scissors', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbCat_poi_highlight', name: t('feature_sbCat_poi_highlight_name', 'Highlight Point of Interest'), description: t('feature_sbCat_poi_highlight_desc', 'Jump to the highlight/point of interest (disabled by default)'), group: 'Content', icon: 'star', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
 
         // ── SponsorBlock Per-Channel Profiles ──
         {
             id: 'sbPerChannelProfiles',
-            name: 'SponsorBlock Per-Channel Profiles',
-            description: 'Override which SponsorBlock categories are skipped on a per-channel basis. Adds a chip next to the channel name on the watch page to configure overrides. Overrides persist in sbPerChannelProfilesData with a 500-entry cap.',
+            name: t('feature_sbPerChannelProfiles_name', 'SponsorBlock Per-Channel Profiles'),
+            description: t('feature_sbPerChannelProfiles_desc', 'Override which SponsorBlock categories are skipped on a per-channel basis. Adds a chip next to the channel name on the watch page to configure overrides. Overrides persist in sbPerChannelProfilesData with a 500-entry cap.'),
             group: 'Content',
             icon: 'user-cog',
             pages: [PageTypes.WATCH],
@@ -30458,14 +30480,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         { id: 'daSurfaceSearch', name: t('feature_daSurfaceSearch_name', 'Search Results'), description: t('feature_daSurfaceSearch_desc', 'Use DeArrow in YouTube search results'), group: 'Content', icon: 'search', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daSurfaceSubscriptions', name: t('feature_daSurfaceSubscriptions_name', 'Subscriptions Feed'), description: t('feature_daSurfaceSubscriptions_desc', 'Use DeArrow in the subscriptions feed'), group: 'Content', icon: 'bell', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daSurfacePlaylist', name: t('feature_daSurfacePlaylist_name', 'Playlists'), description: t('feature_daSurfacePlaylist_desc', 'Use DeArrow on playlist pages and in the watch-page playlist panel'), group: 'Content', icon: 'list', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-        { id: 'daReplaceTitles', name: 'Replace Titles', description: 'Replace clickbait titles with crowdsourced alternatives', group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-        { id: 'daReplaceThumbs', name: 'Replace Thumbnails', description: 'Replace clickbait thumbnails with video screenshots', group: 'Content', icon: 'image', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+        { id: 'daReplaceTitles', name: t('feature_daReplaceTitles_name', 'Replace Titles'), description: t('feature_daReplaceTitles_desc', 'Replace clickbait titles with crowdsourced alternatives'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+        { id: 'daReplaceThumbs', name: t('feature_daReplaceThumbs_name', 'Replace Thumbnails'), description: t('feature_daReplaceThumbs_desc', 'Replace clickbait thumbnails with video screenshots'), group: 'Content', icon: 'image', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daThumbFallback', name: t('feature_daThumbFallback_name', 'Covers Without a Submission'), description: t('feature_daThumbFallback_desc', 'What replaces a thumbnail nobody has submitted to DeArrow yet. Random frame matches DeArrow itself, and the stills are frames YouTube takes from every upload.'), group: 'Content', icon: 'image', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'random',label:t('deArrowCoverRandom', 'Random frame (DeArrow)')},{value:'start',label:t('deArrowCoverStart', 'Still near the start')},{value:'middle',label:t('deArrowCoverMiddle', 'Still from the middle')},{value:'end',label:t('deArrowCoverEnd', 'Still near the end')},{value:'original',label:t('deArrowCoverOriginal', 'Keep the original')}], init(){}, destroy(){} },
         { id: 'daHideWhileFetching', name: t('feature_daHideWhileFetching_name', 'Hide While Loading'), description: t('feature_daHideWhileFetching_desc', 'Hide a card\'s title and thumbnail until DeArrow answers, so the clickbait never flashes. They come back after 7 seconds if it doesn\'t.'), group: 'Content', icon: 'eye-off', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daThumbSaturation', name: t('feature_daThumbSaturation_name', 'Thumbnail Saturation'), description: t('feature_daThumbSaturation_desc', 'Fades the color out of thumbnails on cards DeArrow handles. 0% is black and white.'), group: 'Content', icon: 'image', type: 'range', min: 0, max: 100, step: 5, formatValue: value => `${Math.round(value)}%`, isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daCleanEmojis', name: t('feature_daCleanEmojis_name', 'Remove Emojis'), description: t('feature_daCleanEmojis_desc', 'Strips emojis and fancy lettering from the titles DeArrow formats.'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-        { id: 'daTitleFormat', name: 'Title Format', description: 'How to format replacement titles', group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'sentence',label:'Sentence case'},{value:'title_case',label:'Title Case'},{value:'original',label:'Original'}], init(){}, destroy(){} },
-        { id: 'deArrowCasualMode', name: 'Casual Mode', description: 'Keep descriptive titles unchanged and only replace titles that have crowd-submitted DeArrow alternatives', group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+        { id: 'daTitleFormat', name: t('feature_daTitleFormat_name', 'Title Format'), description: t('feature_daTitleFormat_desc', 'How to format replacement titles'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'sentence',label:t('deArrowTitleSentenceCase', 'Sentence case')},{value:'title_case',label:t('deArrowTitleTitleCase', 'Title Case')},{value:'original',label:t('deArrowModeOriginal', 'Original')}], init(){}, destroy(){} },
+        { id: 'deArrowCasualMode', name: t('feature_deArrowCasualMode_name', 'Casual Mode'), description: t('feature_deArrowCasualMode_desc', 'Keep descriptive titles unchanged and only replace titles that have crowd-submitted DeArrow alternatives'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daCasualFunny', name: t('feature_daCasualFunny_name', 'Casual Votes: Funny'), description: t('feature_daCasualFunny_desc', 'Votes in the funny category that keep an original title in casual mode. 0 ignores the category.'), group: 'Content', icon: 'thumbs-up', type: 'range', min: 0, max: 10, step: 1, formatValue: value => Math.round(value) === 0 ? t('deArrowCasualIgnored', 'Ignored') : String(Math.round(value)), isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daCasualCreative', name: t('feature_daCasualCreative_name', 'Casual Votes: Creative'), description: t('feature_daCasualCreative_desc', 'Votes in the creative category that keep an original title in casual mode. 0 ignores the category.'), group: 'Content', icon: 'thumbs-up', type: 'range', min: 0, max: 10, step: 1, formatValue: value => Math.round(value) === 0 ? t('deArrowCasualIgnored', 'Ignored') : String(Math.round(value)), isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daCasualClever', name: t('feature_daCasualClever_name', 'Casual Votes: Clever'), description: t('feature_daCasualClever_desc', 'Votes in the clever category that keep an original title in casual mode. 0 ignores the category.'), group: 'Content', icon: 'thumbs-up', type: 'range', min: 0, max: 10, step: 1, formatValue: value => Math.round(value) === 0 ? t('deArrowCasualIgnored', 'Ignored') : String(Math.round(value)), isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
@@ -30473,16 +30495,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         { id: 'daCasualOther', name: t('feature_daCasualOther_name', 'Casual Votes: Other'), description: t('feature_daCasualOther_desc', 'Votes in the other category that keep an original title in casual mode. 0 ignores the category.'), group: 'Content', icon: 'thumbs-up', type: 'range', min: 0, max: 10, step: 1, formatValue: value => Math.round(value) === 0 ? t('deArrowCasualIgnored', 'Ignored') : String(Math.round(value)), isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daCasualFormat', name: t('feature_daCasualFormat_name', 'Format Accepted Originals'), description: t('feature_daCasualFormat_desc', 'In casual mode, still format an original title that voters accepted.'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daCasualOriginalThumb', name: t('feature_daCasualOriginalThumb_name', 'Keep the Thumbnail Too'), description: t('feature_daCasualOriginalThumb_desc', 'In casual mode, also keep the creator\'s thumbnail when voters accepted the original title.'), group: 'Content', icon: 'image', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-        { id: 'daFallbackFormat', name: 'Format Original Titles', description: 'Format the original title when no crowdsourced submission exists', group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-        { id: 'daShowOriginalHover', name: 'Show Original on Hover', description: 'Hover over a replaced title to see the original', group: 'Content', icon: 'eye', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+        { id: 'daFallbackFormat', name: t('feature_daFallbackFormat_name', 'Format Original Titles'), description: t('feature_daFallbackFormat_desc', 'Format the original title when no crowdsourced submission exists'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+        { id: 'daShowOriginalHover', name: t('feature_daShowOriginalHover_name', 'Show Original on Hover'), description: t('feature_daShowOriginalHover_desc', 'Hover over a replaced title to see the original'), group: 'Content', icon: 'eye', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daShowOriginalTitle', name: t('feature_daShowOriginalTitle_name', 'Show Original Title'), description: t('feature_daShowOriginalTitle_desc', 'Show the original title beneath the DeArrow replacement'), group: 'Content', icon: 'layers', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-        { id: 'daCacheTTL', name: 'Cache Duration', description: 'Hours to cache branding data locally before refreshing', group: 'Content', icon: 'clock', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'0',label:'No cache'},{value:'1',label:'1 hour'},{value:'4',label:'4 hours'},{value:'12',label:'12 hours'},{value:'24',label:'24 hours'},{value:'72',label:'3 days'}], init(){}, destroy(){} },
+        { id: 'daCacheTTL', name: t('feature_daCacheTTL_name', 'Cache Duration'), description: t('feature_daCacheTTL_desc', 'Hours to cache branding data locally before refreshing'), group: 'Content', icon: 'clock', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'0',label:t('deArrowCacheNone', 'No cache')},{value:'1',label:t('deArrowCache1h', '1 hour')},{value:'4',label:t('deArrowCache4h', '4 hours')},{value:'12',label:t('deArrowCache12h', '12 hours')},{value:'24',label:t('deArrowCache24h', '24 hours')},{value:'72',label:t('deArrowCache3d', '3 days')}], init(){}, destroy(){} },
 
         // ── Statistics Dashboard ──
         {
             id: 'showStatisticsDashboard',
-            name: 'Statistics Dashboard',
-            description: 'Track videos watched, time on YouTube, and videos hidden',
+            name: t('feature_showStatisticsDashboard_name', 'Statistics Dashboard'),
+            description: t('feature_showStatisticsDashboard_desc', 'Track videos watched, time on YouTube, and videos hidden'),
             group: 'Advanced',
             icon: 'bar-chart-2',
             _timeInterval: null,
@@ -30524,8 +30546,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Settings Profiles ──
         {
             id: 'settingsProfiles',
-            name: 'Settings Profiles',
-            description: 'Save, load, switch, import, and export named setting configurations (e.g. Gaming / Work / Music). Controls appear at the top of the settings panel when enabled.',
+            name: t('feature_settingsProfiles_name', 'Settings Profiles'),
+            description: t('feature_settingsProfiles_desc', 'Save, load, switch, import, and export named setting configurations (e.g. Gaming / Work / Music). Controls appear at the top of the settings panel when enabled.'),
             group: 'Advanced',
             icon: 'list-tree',
             _ui: null,
@@ -30684,8 +30706,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // Read by showToast() at call time; there is nothing to set up.
         {
             id: 'actionToasts',
-            name: 'Action Notices',
-            description: 'Show a short popup after actions like hiding a video, marking one as watched or skipping a chapter. Off by default. Warnings and errors still pop up, screen readers still hear every notice, and the settings panel keeps its own confirmations.',
+            name: t('feature_actionToasts_name', 'Action Notices'),
+            description: t('feature_actionToasts_desc', 'Show a short popup after actions like hiding a video, marking one as watched or skipping a chapter. Off by default. Warnings and errors still pop up, screen readers still hear every notice, and the settings panel keeps its own confirmations.'),
             group: 'Advanced',
             icon: 'bell-ring',
             init() {},
@@ -30695,8 +30717,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Debug Mode ──
         {
             id: 'debugMode',
-            name: 'Debug Mode',
-            description: 'Enable verbose diagnostic logging to the console',
+            name: t('feature_debugMode_name', 'Debug Mode'),
+            description: t('feature_debugMode_desc', 'Enable verbose diagnostic logging to the console'),
             group: 'Advanced',
             icon: 'bug',
             init() {
@@ -30720,8 +30742,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Scroll in Fullscreen ──
         {
             id: 'fullscreenScroll',
-            name: 'Scroll in Fullscreen',
-            description: 'Scroll down while fullscreen to read the description, comments, and related videos; scroll back up to return to the video',
+            name: t('feature_fullscreenScroll_name', 'Scroll in Fullscreen'),
+            description: t('feature_fullscreenScroll_desc', 'Scroll down while fullscreen to read the description, comments, and related videos; scroll back up to return to the video'),
             group: 'Video Player',
             icon: 'arrow-down',
             pages: [PageTypes.WATCH],
@@ -30744,8 +30766,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Fit Player to Window ──
         {
             id: 'fitPlayerToWindow',
-            name: 'Fit Player to Window',
-            description: 'Make the video player fill the entire browser window',
+            name: t('feature_fitPlayerToWindow_name', 'Fit Player to Window'),
+            description: t('feature_fitPlayerToWindow_desc', 'Make the video player fill the entire browser window'),
             group: 'Video Player',
             icon: 'fullscreen',
             _styleElement: null,
@@ -30791,8 +30813,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Disable SPA Navigation ──
         {
             id: 'disableSpaNavigation',
-            name: 'Disable SPA Navigation',
-            description: 'Force full page loads instead of YouTube\'s smooth transitions (fixes player sizing issues)',
+            name: t('feature_disableSpaNavigation_name', 'Disable SPA Navigation'),
+            description: t('feature_disableSpaNavigation_desc', 'Force full page loads instead of YouTube’s smooth transitions (fixes player sizing issues)'),
             group: 'Advanced',
             icon: 'refresh-cw',
             _clickHandler: null,
@@ -30835,16 +30857,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Video Rotation ──
         {
             id: 'videoRotation',
-            name: 'Video Rotation',
-            description: 'Rotate the video 90, 180, or 270 degrees via CSS transform. Useful for sideways phone recordings.',
+            name: t('feature_videoRotation_name', 'Video Rotation'),
+            description: t('feature_videoRotation_desc', 'Rotate the video 90, 180, or 270 degrees via CSS transform. Useful for sideways phone recordings.'),
             group: 'Video Player',
             icon: 'rotate-cw',
             type: 'select',
             options: [
-                { value: 0,   label: '0° (normal)' },
-                { value: 90,  label: '90° clockwise' },
-                { value: 180, label: '180° (flip)' },
-                { value: 270, label: '270° (90° counter-clockwise)' },
+                { value: 0,   label: t('videoRotation0', '0° (normal)') },
+                { value: 90,  label: t('videoRotation90', '90° clockwise') },
+                { value: 180, label: t('videoRotation180', '180° (flip)') },
+                { value: 270, label: t('videoRotation270', '270° (90° counter-clockwise)') },
             ],
             settingKey: 'videoRotationAngle',
             _styleEl: null,
@@ -30874,16 +30896,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Video Flip ──
         {
             id: 'videoFlip',
-            name: 'Video Flip',
-            description: 'Mirror the video horizontally or vertically. Useful for mirrored dance tutorials, text readability, or flipped recordings.',
+            name: t('feature_videoFlip_name', 'Video Flip'),
+            description: t('feature_videoFlip_desc', 'Mirror the video horizontally or vertically. Useful for mirrored dance tutorials, text readability, or flipped recordings.'),
             group: 'Video Player',
             icon: 'flip-horizontal',
             type: 'select',
             options: [
-                { value: 'none',       label: 'None' },
-                { value: 'horizontal', label: 'Horizontal' },
-                { value: 'vertical',   label: 'Vertical' },
-                { value: 'both',       label: 'Both' },
+                { value: 'none',       label: t('videoFlipNone', 'None') },
+                { value: 'horizontal', label: t('videoFlipHorizontal', 'Horizontal') },
+                { value: 'vertical',   label: t('videoFlipVertical', 'Vertical') },
+                { value: 'both',       label: t('videoFlipBoth', 'Both') },
             ],
             settingKey: 'videoFlipMode',
             _styleEl: null,
@@ -30911,8 +30933,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Mono-to-Stereo Audio ──
         {
             id: 'monoToStereo',
-            name: 'Mono to Stereo',
-            description: 'Center mono audio equally in both ears. Fixes one-sided recordings, lectures, and old content that sounds unbalanced on headphones.',
+            name: t('feature_monoToStereo_name', 'Mono to Stereo'),
+            description: t('feature_monoToStereo_desc', 'Center mono audio equally in both ears. Fixes one-sided recordings, lectures, and old content that sounds unbalanced on headphones.'),
             group: 'Video Player',
             icon: 'headphones',
             _apply() {
@@ -30935,8 +30957,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Volume Boost ──
         {
             id: 'volumeBoost',
-            name: 'Volume Boost',
-            description: 'Amplify audio beyond 100% via a Web Audio gain node (up to 10x). Useful for quiet recordings. Adjust intensity with volumeBoostLevel.',
+            name: t('feature_volumeBoost_name', 'Volume Boost'),
+            description: t('feature_volumeBoost_desc', 'Amplify audio beyond 100% via a Web Audio gain node (up to 10x). Useful for quiet recordings. Adjust intensity with volumeBoostLevel.'),
             group: 'Video Player',
             icon: 'volume-2',
             _apply() {
@@ -30958,8 +30980,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'volumeBoostLevel',
-            name: 'Volume Boost Level',
-            description: 'Gain multiplier for Volume Boost (1.0 = unity, max 10.0)',
+            name: t('feature_volumeBoostLevel_name', 'Volume Boost Level'),
+            description: t('feature_volumeBoostLevel_desc', 'Gain multiplier for Volume Boost (1.0 = unity, max 10.0)'),
             group: 'Video Player',
             icon: 'sliders',
             type: 'range',
@@ -30971,8 +30993,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Audio Normalization ──
         {
             id: 'audioNormalization',
-            name: 'Audio Normalization',
-            description: 'Compress dynamic range so quiet and loud passages play at similar volume. Uses a DynamicsCompressorNode in the MAIN world audio graph.',
+            name: t('feature_audioNormalization_name', 'Audio Normalization'),
+            description: t('feature_audioNormalization_desc', 'Compress dynamic range so quiet and loud passages play at similar volume. Uses a DynamicsCompressorNode in the MAIN world audio graph.'),
             group: 'Video Player',
             icon: 'activity',
             _apply() {
@@ -31163,8 +31185,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Audio Pan ──
         {
             id: 'audioPan',
-            name: 'Audio Pan',
-            description: 'Shift audio balance left or right via a StereoPannerNode in the MAIN world audio graph. Range -1 (full left) to 1 (full right), 0 = center.',
+            name: t('feature_audioPan_name', 'Audio Pan'),
+            description: t('feature_audioPan_desc', 'Shift audio balance left or right via a StereoPannerNode in the MAIN world audio graph. Range -1 (full left) to 1 (full right), 0 = center.'),
             group: 'Video Player',
             icon: 'move-horizontal',
             type: 'range',
@@ -31617,8 +31639,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Frame-by-Frame Buttons ──
         {
             id: 'frameByFrameButtons',
-            name: 'Frame-by-Frame Buttons',
-            description: 'Add visible step-back (,) and step-forward (.) buttons to the player controls for precise frame navigation',
+            name: t('feature_frameByFrameButtons_name', 'Frame-by-Frame Buttons'),
+            description: t('feature_frameByFrameButtons_desc', 'Add visible step-back (,) and step-forward (.) buttons to the player controls for precise frame navigation'),
             group: 'Video Player',
             icon: 'skip-forward',
             _buttons: [],
@@ -31746,8 +31768,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Subtitle / Caption Download (SRT) ──
         {
             id: 'subtitleDownload',
-            name: 'Subtitle Download (SRT)',
-            description: 'One-click SRT download of the active caption track. It’s a standalone player button, so no sidebar is required.',
+            name: t('feature_subtitleDownload_name', 'Subtitle Download (SRT)'),
+            description: t('feature_subtitleDownload_desc', 'One-click SRT download of the active caption track. It’s a standalone player button, so no sidebar is required.'),
             group: 'Downloads',
             icon: 'subtitles',
             pages: [PageTypes.WATCH],
@@ -31784,6 +31806,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         videoId,
                         signal: controller.signal
                     });
+                    // i18n-static: standard AbortError identifier, not user-facing copy
                     if (getVideoId() !== videoId) throw Object.assign(new Error('Operation cancelled'), { name: 'AbortError' });
                     if (!result.cues || result.cues.length === 0) {
                         throw new Error(result.error || 'No captions available');
@@ -31849,8 +31872,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Video Visual Filters ──
         {
             id: 'videoVisualFilters',
-            name: 'Video Visual Filters',
-            description: 'Adjust brightness / contrast / saturation / hue / grayscale / sepia via CSS filter on the video element',
+            name: t('feature_videoVisualFilters_name', 'Video Visual Filters'),
+            description: t('feature_videoVisualFilters_desc', 'Adjust brightness / contrast / saturation / hue / grayscale / sepia via CSS filter on the video element'),
             group: 'Video Player',
             icon: 'sliders',
             pages: [PageTypes.WATCH],
@@ -32293,8 +32316,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── DeArrow "Show Original" Peek ──
         {
             id: 'dearrowPeekButton',
-            name: 'DeArrow Peek Button',
-            description: 'Hold Alt to temporarily reveal original YouTube titles (undoes DeArrow/custom titles while pressed)',
+            name: t('feature_dearrowPeekButton_name', 'DeArrow Peek Button'),
+            description: t('feature_dearrowPeekButton_desc', 'Hold Alt to temporarily reveal original YouTube titles (undoes DeArrow/custom titles while pressed)'),
             group: 'Watch Page',
             icon: 'eye',
             _styleEl: null,
@@ -32340,8 +32363,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Video Age Color Coding ──
         {
             id: 'videoAgeColors',
-            name: 'Video Age Color Coding',
-            description: 'Color-coded thumbnail borders by upload age: fresh (green), week (blue), month (yellow), year (orange), ancient (red)',
+            name: t('feature_videoAgeColors_name', 'Video Age Color Coding'),
+            description: t('feature_videoAgeColors_desc', 'Color-coded thumbnail borders by upload age: fresh (green), week (blue), month (yellow), year (orange), ancient (red)'),
             group: 'Home / Subscriptions',
             icon: 'calendar',
             _styleEl: null, _mutRule: null,
@@ -32489,8 +32512,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Watch Page Tabs (Desc / Comments / Chapters / Transcript) ──
         {
             id: 'watchPageTabs',
-            name: 'Watch Page Tabs',
-            description: 'Horizontal tab bar above the comments/description area to quickly switch views on the watch page',
+            name: t('feature_watchPageTabs_name', 'Watch Page Tabs'),
+            description: t('feature_watchPageTabs_desc', 'Horizontal tab bar above the comments/description area to quickly switch views on the watch page'),
             group: 'Watch Page',
             icon: 'layout',
             pages: [PageTypes.WATCH],
@@ -32577,8 +32600,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Reddit Comments Link ──
         {
             id: 'redditComments',
-            name: 'Reddit Comments',
-            description: 'Find Reddit discussions mentioning the current video (button in secondary sidebar)',
+            name: t('feature_redditComments_name', 'Reddit Comments'),
+            description: t('feature_redditComments_desc', 'Find Reddit discussions mentioning the current video (button in secondary sidebar)'),
             group: 'Watch Page',
             icon: 'message-circle',
             pages: [PageTypes.WATCH],
@@ -32690,8 +32713,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Known-breakage notices ──
         {
             id: 'featureDisableFeed',
-            name: 'Known-Breakage Notices',
-            description: 'Pause features the project has confirmed broken by a YouTube change, until a fix ships. Fetches a small text file from the Astra Deck repository; it can only ever pause a feature, never enable one.',
+            name: t('feature_featureDisableFeed_name', 'Known-Breakage Notices'),
+            description: t('feature_featureDisableFeed_desc', 'Pause features the project has confirmed broken by a YouTube change, until a fix ships. Fetches a small text file from the Astra Deck repository; it can only ever pause a feature, never enable one.'),
             group: 'Advanced',
             icon: 'alert-triangle',
             // Both halves go through the same scheduler. Turning the feed OFF
@@ -32704,8 +32727,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Diagnostic Log ──
         {
             id: 'diagnosticLog',
-            name: 'Diagnostic Error Log',
-            description: 'Capture a rolling log of YTKit errors and export as JSON for bug reports',
+            name: t('feature_diagnosticLog_name', 'Diagnostic Error Log'),
+            description: t('feature_diagnosticLog_desc', 'Capture a rolling log of YTKit errors and export as JSON for bug reports'),
             group: 'Advanced',
             icon: 'alert-triangle',
             _origConsoleError: null,
@@ -32755,8 +32778,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
         {
             id: 'selectorHealthPanel',
-            name: 'Selector Health',
-            description: 'Review live selector drift signals and export a JSON health report for fixture refreshes.',
+            name: t('feature_selectorHealthPanel_name', 'Selector Health'),
+            description: t('feature_selectorHealthPanel_desc', 'Review live selector drift signals and export a JSON health report for fixture refreshes.'),
             group: 'Advanced',
             icon: 'monitor',
             type: 'info',
@@ -32766,8 +32789,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Storage Quota / LRU ──
         {
             id: 'storageQuotaLRU',
-            name: 'Storage Quota Management',
-            description: 'LRU-cap growing settings and stores (ytkit-hidden-videos, ytkit-blocked-channels, videoNotesData, ytkit-bookmarks, ytkit-watch-progress, ytkit-watch-time, da_branding_cache, sb_segments_cache) to prevent quota exhaustion',
+            name: t('feature_storageQuotaLRU_name', 'Storage Quota Management'),
+            description: t('feature_storageQuotaLRU_desc', 'LRU-cap growing settings and stores (ytkit-hidden-videos, ytkit-blocked-channels, videoNotesData, ytkit-bookmarks, ytkit-watch-progress, ytkit-watch-time, da_branding_cache, sb_segments_cache) to prevent quota exhaustion'),
             group: 'Advanced',
             icon: 'database',
             _timer: null,
@@ -32914,8 +32937,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Watch History Analytics Dashboard ──
         {
             id: 'watchHistoryAnalytics',
-            name: 'Watch History Analytics',
-            description: 'Modal dashboard visualizing your 30-day YouTube watch time as a CSS bar chart (requires Watch Time Tracker)',
+            name: t('feature_watchHistoryAnalytics_name', 'Watch History Analytics'),
+            description: t('feature_watchHistoryAnalytics_desc', 'Modal dashboard visualizing your 30-day YouTube watch time as a CSS bar chart (requires Watch Time Tracker)'),
             group: 'Watch Page',
             icon: 'bar-chart',
             _modal: null,
@@ -33116,8 +33139,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Subtitle Styling Panel ──
         {
             id: 'subtitleStyling',
-            name: 'Subtitle Styling',
-            description: 'Override YouTube caption appearance: font size, family, and color, plus background, position, and shadow',
+            name: t('feature_subtitleStyling_name', 'Subtitle Styling'),
+            description: t('feature_subtitleStyling_desc', 'Override YouTube caption appearance: font size, family, and color, plus background, position, and shadow'),
             group: 'Video Player',
             icon: 'type',
             _styleEl: null,
@@ -33175,8 +33198,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'subStyleFontSize',
-            name: 'Caption Font Size',
-            description: 'Scale caption text from 50% to 300%',
+            name: t('feature_subStyleFontSize_name', 'Caption Font Size'),
+            description: t('feature_subStyleFontSize_desc', 'Scale caption text from 50% to 300%'),
             group: 'Video Player',
             icon: 'type',
             isSubFeature: true,
@@ -33191,8 +33214,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'subStyleFontFamily',
-            name: 'Caption Font Family',
-            description: 'Choose the typeface used for captions',
+            name: t('feature_subStyleFontFamily_name', 'Caption Font Family'),
+            description: t('feature_subStyleFontFamily_desc', 'Choose the typeface used for captions'),
             group: 'Video Player',
             icon: 'type',
             isSubFeature: true,
@@ -33210,8 +33233,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'subStyleColor',
-            name: 'Caption Text Color',
-            description: 'Choose the caption foreground color',
+            name: t('feature_subStyleColor_name', 'Caption Text Color'),
+            description: t('feature_subStyleColor_desc', 'Choose the caption foreground color'),
             group: 'Video Player',
             icon: 'palette',
             isSubFeature: true,
@@ -33222,8 +33245,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'subStyleBgOpacity',
-            name: 'Caption Background Opacity',
-            description: 'Set the opacity behind caption text',
+            name: t('feature_subStyleBgOpacity_name', 'Caption Background Opacity'),
+            description: t('feature_subStyleBgOpacity_desc', 'Set the opacity behind caption text'),
             group: 'Video Player',
             icon: 'sliders-horizontal',
             isSubFeature: true,
@@ -33238,8 +33261,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'subStyleBgColor',
-            name: 'Caption Background Color',
-            description: 'Choose the color behind caption text',
+            name: t('feature_subStyleBgColor_name', 'Caption Background Color'),
+            description: t('feature_subStyleBgColor_desc', 'Choose the color behind caption text'),
             group: 'Video Player',
             icon: 'palette',
             isSubFeature: true,
@@ -33250,8 +33273,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'subStyleBottomOffset',
-            name: 'Caption Bottom Offset',
-            description: 'Move captions up from the bottom edge of the player',
+            name: t('feature_subStyleBottomOffset_name', 'Caption Bottom Offset'),
+            description: t('feature_subStyleBottomOffset_desc', 'Move captions up from the bottom edge of the player'),
             group: 'Video Player',
             icon: 'move-vertical',
             isSubFeature: true,
@@ -33266,8 +33289,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'subStyleTextShadow',
-            name: 'Caption Text Shadow',
-            description: 'Add a dark shadow so captions stay readable over bright video',
+            name: t('feature_subStyleTextShadow_name', 'Caption Text Shadow'),
+            description: t('feature_subStyleTextShadow_desc', 'Add a dark shadow so captions stay readable over bright video'),
             group: 'Video Player',
             icon: 'sun',
             isSubFeature: true,
@@ -33352,7 +33375,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── AI Video Summary ──
         {
             id: 'aiVideoSummary',
-            name: 'AI Video Summary',
+            name: t('feature_aiVideoSummary_name', 'AI Video Summary'),
             description: t('feature_aiVideoSummary_desc', 'Bring-your-own-key LLM summary of the current video transcript (OpenAI/Anthropic/Gemini/Ollama)'),
             group: 'Watch Page',
             icon: 'sparkles',
@@ -33886,8 +33909,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Copy Chapter Markdown ──
         {
             id: 'copyChapterMarkdown',
-            name: 'Copy Chapters as Markdown',
-            description: 'Copy all video chapters as a markdown timestamp list, from a button in the player controls',
+            name: t('feature_copyChapterMarkdown_name', 'Copy Chapters as Markdown'),
+            description: t('feature_copyChapterMarkdown_desc', 'Copy all video chapters as a markdown timestamp list, from a button in the player controls'),
             group: 'Watch Page',
             icon: 'list',
             pages: [PageTypes.WATCH],
@@ -33906,7 +33929,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     'ytd-macro-markers-list-item-renderer',
                     'ytd-macro-markers-list-renderer ytd-macro-markers-list-item-renderer',
                     '[data-testid="chapter-item"]'
-                ], { all: true, label: 'chapters.macroMarkers' });
+                ],
+                    // i18n-static: selectorChain diagnostic label
+                    { all: true, label: 'chapters.macroMarkers' });
                 for (const n of nodes) {
                     const time = n.querySelector('#time')?.textContent?.trim();
                     const title = n.querySelector('h4, #details')?.textContent?.trim();
@@ -33967,8 +33992,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ── Chapter Jump Buttons ──
         {
             id: 'chapterJumpButtons',
-            name: 'Chapter Jump Buttons',
-            description: 'Prev/Next chapter buttons in the player right-controls, so you can skip to the previous or next chapter',
+            name: t('feature_chapterJumpButtons_name', 'Chapter Jump Buttons'),
+            description: t('feature_chapterJumpButtons_desc', 'Prev/Next chapter buttons in the player right-controls, so you can skip to the previous or next chapter'),
             group: 'Video Player',
             icon: 'skip-forward',
             pages: [PageTypes.WATCH],
@@ -33986,7 +34011,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     'ytd-macro-markers-list-item-renderer',
                     'ytd-macro-markers-list-renderer ytd-macro-markers-list-item-renderer',
                     '[data-testid="chapter-item"]'
-                ], { all: true, label: 'chapters.macroMarkers' });
+                ],
+                    // i18n-static: selectorChain diagnostic label
+                    { all: true, label: 'chapters.macroMarkers' });
                 for (const n of nodes) {
                     const t = n.querySelector('#time')?.textContent?.trim();
                     if (!t) continue;
@@ -34094,8 +34121,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         ),
         {
             id: 'titleCaseTransform',
-            name: 'Transform Video Title Case',
-            description: 'Override YouTube\'s clickbait UPPERCASE titles with a casing style of your choice',
+            name: t('feature_titleCaseTransform_name', 'Transform Video Title Case'),
+            description: t('feature_titleCaseTransform_desc', 'Override YouTube’s clickbait UPPERCASE titles with a casing style of your choice'),
             group: 'Home / Subscriptions',
             icon: 'case-sensitive',
             _styleEl: null,
@@ -34130,8 +34157,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'titleCaseMode',
-            name: 'Title Case Style',
-            description: 'Choose the casing used while title transformation is enabled',
+            name: t('feature_titleCaseMode_name', 'Title Case Style'),
+            description: t('feature_titleCaseMode_desc', 'Choose the casing used while title transformation is enabled'),
             group: 'Home / Subscriptions',
             icon: 'case-sensitive',
             isSubFeature: true,
@@ -34149,8 +34176,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'customSelectionColor',
-            name: 'Custom Text Selection Color',
-            description: 'Override the default text-selection background with your chosen color',
+            name: t('feature_customSelectionColor_name', 'Custom Text Selection Color'),
+            description: t('feature_customSelectionColor_desc', 'Override the default text-selection background with your chosen color'),
             group: 'Theme',
             icon: 'palette',
             _styleEl: null,
@@ -34181,8 +34208,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'selectionColor',
-            name: 'Selection Color',
-            description: 'Choose the highlight color used while custom text selection is enabled',
+            name: t('feature_selectionColor_name', 'Selection Color'),
+            description: t('feature_selectionColor_desc', 'Choose the highlight color used while custom text selection is enabled'),
             group: 'Theme',
             icon: 'palette',
             isSubFeature: true,
@@ -34194,8 +34221,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'bypassPlaylistMode',
-            name: 'Bypass Playlist Mode on Clicks',
-            description: 'Strip the &list= parameter from clicked thumbnails so you don\'t get stuck inside someone\'s playlist',
+            name: t('feature_bypassPlaylistMode_name', 'Bypass Playlist Mode on Clicks'),
+            description: t('feature_bypassPlaylistMode_desc', 'Strip the &list= parameter from clicked thumbnails so you don’t get stuck inside someone’s playlist'),
             group: 'Navigation',
             icon: 'list-x',
             _onClick: null,
@@ -34231,8 +34258,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'musicVideoSpeedLock',
-            name: 'Lock 1x Speed on Music Videos',
-            description: 'When Persistent Playback Speed is enabled, keep music-category videos at 1x so songs aren’t sped up',
+            name: t('feature_musicVideoSpeedLock_name', 'Lock 1x Speed on Music Videos'),
+            description: t('feature_musicVideoSpeedLock_desc', 'When Persistent Playback Speed is enabled, keep music-category videos at 1x so songs aren’t sped up'),
             group: 'Video Player',
             icon: 'music',
             pages: [PageTypes.WATCH],
@@ -34282,8 +34309,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'playlistQuickRemove',
-            name: 'Playlist Quick-Remove Overlay',
-            description: 'Show a trash icon on each item in playlists you own for one-click removal',
+            name: t('feature_playlistQuickRemove_name', 'Playlist Quick-Remove Overlay'),
+            description: t('feature_playlistQuickRemove_desc', 'Show a trash icon on each item in playlists you own for one-click removal'),
             group: 'Playlists',
             icon: 'trash-2',
             pages: [PageTypes.PLAYLIST, PageTypes.WATCH],
@@ -34437,8 +34464,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         }),
         {
             id: 'transcriptAiHandoff',
-            name: 'Transcript → AI One-Click Handoff',
-            description: 'Adds a player-button that copies the transcript and opens your chosen AI tool with a summarization prompt pre-filled',
+            name: t('feature_transcriptAiHandoff_name', 'Transcript → AI One-Click Handoff'),
+            description: t('feature_transcriptAiHandoff_desc', 'Adds a player-button that copies the transcript and opens your chosen AI tool with a summarization prompt pre-filled'),
             group: 'Watch Page',
             icon: 'sparkles',
             pages: [PageTypes.WATCH],
@@ -34485,6 +34512,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const pageTitle = document.title.replace(/\s*-\s*YouTube$/, '');
                     const channel = document.querySelector('ytd-channel-name a')?.textContent?.trim() || 'Unknown';
                     const fetched = await TranscriptService.fetchTranscript(videoId, { signal: controller.signal });
+                    // i18n-static: standard AbortError identifier, not user-facing copy
                     if (getVideoId() !== videoId) throw Object.assign(new Error('Operation cancelled'), { name: 'AbortError' });
                     if (fetched?.status !== 'ready' || !fetched.segments?.length) {
                         showToast(t('transcriptUnavailable', 'No transcript available for this video'), '#ef4444', { duration: 5 });
@@ -34499,6 +34527,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         // reason: clipboard can be blocked by page focus loss;
                         // we still open the target so the user can paste manually.
                     }
+                    // i18n-static: standard AbortError identifier, not user-facing copy
                     if (getVideoId() !== videoId) throw Object.assign(new Error('Operation cancelled'), { name: 'AbortError' });
                     let url = this._targetUrl(target);
                     if (target === 'chatgpt') {
@@ -34581,8 +34610,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // stream goes live YouTube re-renders the card without the notify
             // button, so a fresh scan reveals it automatically. On by default.
             id: 'hidePlannedLivestreams',
-            name: 'Hide Planned Livestreams',
-            description: 'On the Subscriptions page, hide scheduled livestreams and premieres that only show a "Notify me" button. They reappear automatically once they go live.',
+            name: t('feature_hidePlannedLivestreams_name', 'Hide Planned Livestreams'),
+            description: t('feature_hidePlannedLivestreams_desc', 'On the Subscriptions page, hide scheduled livestreams and premieres that only show a "Notify me" button. They reappear automatically once they go live.'),
             group: 'Content',
             icon: 'clock',
             pages: [PageTypes.SUBSCRIPTIONS],
@@ -34673,8 +34702,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // detected, persisted per video so it doesn't re-fire on
             // SPA nav back to the same video.
             id: 'notifyAutoDubbedAudio',
-            name: 'Notify on AI-Dubbed Audio',
-            description: 'Show a one-time toast when YouTube auto-selects an AI-dubbed audio track (e.g. an English-dubbed Korean video). You can manually switch to the original track in the player settings.',
+            name: t('feature_notifyAutoDubbedAudio_name', 'Notify on AI-Dubbed Audio'),
+            description: t('feature_notifyAutoDubbedAudio_desc', 'Show a one-time toast when YouTube auto-selects an AI-dubbed audio track (e.g. an English-dubbed Korean video). You can manually switch to the original track in the player settings.'),
             group: 'Video Player',
             icon: 'volume-2',
             pages: [PageTypes.WATCH],
@@ -34728,7 +34757,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'audioTrackLanguage',
-            name: 'Preferred Audio Track Language',
+            name: t('feature_audioTrackLanguage_name', 'Preferred Audio Track Language'),
             description: t(
                 'feature_audioTrackLanguage_desc',
                 'Select your preferred audio language through the player bridge without opening or clicking YouTube settings.'
@@ -35333,7 +35362,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'filter',
             type: 'textarea',
             settingKey: 'commentFilterRules',
-            placeholder: '@channel-name\nspam phrase\n!keep this',
+            placeholder: t('commentFilterRulesPlaceholder', '@channel-name\nspam phrase\n!keep this'),
             dependsOn: 'commentFilterManager',
             init() {
                 const f = getFeatureById('commentFilterManager');
@@ -35351,6 +35380,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             parentId: 'commentFilterManager',
             type: 'textarea',
             settingKey: 'commentLanguageAllowlist',
+            // i18n-static: ISO 639-1 language code example
             placeholder: 'en, es, fr',
             dependsOn: 'commentFilterManager',
             init() {
@@ -35413,8 +35443,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'bulkCardActions',
-            name: 'Bulk Card Actions',
-            description: 'Toggle select-mode to multi-pick feed cards, then bulk hide, allow, copy URLs, or run a bounded recommendation scrub ("Not interested" / "Don\'t recommend channel") with a local session log and undo.',
+            name: t('feature_bulkCardActions_name', 'Bulk Card Actions'),
+            description: t('feature_bulkCardActions_desc', 'Toggle select-mode to multi-pick feed cards, then bulk hide, allow, copy URLs, or run a bounded recommendation scrub ("Not interested" / "Don\'t recommend channel") with a local session log and undo.'),
             group: 'Content',
             icon: 'check-square',
             pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS, PageTypes.SEARCH, PageTypes.CHANNEL, PageTypes.WATCH],
@@ -35882,8 +35912,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'feedTriageProfile',
-            name: 'Feed Triage Profile',
-            description: 'Flip on a curated focus recipe: hides Shorts, live streams, upcoming premieres, mixes, watched videos, and AI Summary. Toggling off restores prior values.',
+            name: t('feature_feedTriageProfile_name', 'Feed Triage Profile'),
+            description: t('feature_feedTriageProfile_desc', 'Flip on a curated focus recipe: hides Shorts, live streams, upcoming premieres, mixes, watched videos, and AI Summary. Toggling off restores prior values.'),
             group: 'Content',
             icon: 'shield-check',
             _backup: null,
@@ -35960,8 +35990,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'downloadScreenshotFormat',
-            name: 'Screenshot Format',
-            description: 'Output format for the player screenshot button. PNG is lossless and copies to clipboard; JPEG/WebP are smaller files but download-only.',
+            name: t('feature_downloadScreenshotFormat_name', 'Screenshot Format'),
+            description: t('feature_downloadScreenshotFormat_desc', 'Output format for the player screenshot button. PNG is lossless and copies to clipboard; JPEG/WebP are smaller files but download-only.'),
             group: 'Video Player',
             icon: 'image',
             type: 'select',
@@ -35973,8 +36003,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'downloadSubtitlesWithScreenshot',
-            name: 'Include Subtitles In Screenshot',
-            description: 'Bake the currently rendered caption line into the bottom band of the screenshot. Off by default. Requires Video Screenshot.',
+            name: t('feature_downloadSubtitlesWithScreenshot_name', 'Include Subtitles In Screenshot'),
+            description: t('feature_downloadSubtitlesWithScreenshot_desc', 'Bake the currently rendered caption line into the bottom band of the screenshot. Off by default. Requires Video Screenshot.'),
             group: 'Video Player',
             icon: 'subtitles',
             settingKey: 'downloadSubtitlesWithScreenshot',
@@ -35987,8 +36017,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'volumeWheelMode',
-            name: 'Volume Wheel',
-            description: 'Scroll the mouse wheel over the player to change volume in 5% steps. A floating indicator chip surfaces the new level for 1.2 s; no keyboard shortcut is added.',
+            name: t('feature_volumeWheelMode_name', 'Volume Wheel'),
+            description: t('feature_volumeWheelMode_desc', 'Scroll the mouse wheel over the player to change volume in 5% steps. A floating indicator chip surfaces the new level for 1.2 s; no keyboard shortcut is added.'),
             group: 'Video Player',
             icon: 'volume-2',
             pages: [PageTypes.WATCH],
@@ -36142,8 +36172,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // siblings.
         {
             id: 'wheelSeek',
-            name: 'Wheel Seek',
-            description: 'Scroll the mouse wheel over the progress bar to seek. Step defaults to 5 s (configure via wheelSeekStepSec). Scrolling elsewhere over the player still drives Volume Wheel if it is on; the two features do not conflict.',
+            name: t('feature_wheelSeek_name', 'Wheel Seek'),
+            description: t('feature_wheelSeek_desc', 'Scroll the mouse wheel over the progress bar to seek. Step defaults to 5 s (configure via wheelSeekStepSec). Scrolling elsewhere over the player still drives Volume Wheel if it is on; the two features do not conflict.'),
             group: 'Video Player',
             icon: 'rewind',
             pages: [PageTypes.WATCH],
@@ -36334,8 +36364,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'initialPlayerStateForeground',
-            name: 'Initial Player State (Foreground)',
-            description: 'When opening a watch page in the foreground, play or pause regardless of the previous session\u2019s autoplay choice. \u201CInherit\u201D leaves YouTube\u2019s native behavior alone.',
+            name: t('feature_initialPlayerStateForeground_name', 'Initial Player State (Foreground)'),
+            description: t('feature_initialPlayerStateForeground_desc', 'When opening a watch page in the foreground, play or pause regardless of the previous session’s autoplay choice. “Inherit” leaves YouTube’s native behavior alone.'),
             group: 'Video Player',
             icon: 'play-circle',
             type: 'select',
@@ -36374,8 +36404,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'initialPlayerStateBackground',
-            name: 'Initial Player State (Background)',
-            description: 'When opening a watch page in a background tab, play or pause regardless of YouTube\u2019s default. Useful for queueing-up multiple tabs.',
+            name: t('feature_initialPlayerStateBackground_name', 'Initial Player State (Background)'),
+            description: t('feature_initialPlayerStateBackground_desc', 'When opening a watch page in a background tab, play or pause regardless of YouTube’s default. Useful for queueing-up multiple tabs.'),
             group: 'Video Player',
             icon: 'pause-circle',
             type: 'select',
@@ -36417,8 +36447,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'perChannelIntroOutro',
-            name: 'Per-Channel Intro/Outro Skip',
-            description: 'Skip the first N and last M seconds of every video on a given channel. Set offsets per channel from the watch page (Tools \u2192 Set Intro/Outro). Stored under perChannelIntroOutroData.',
+            name: t('feature_perChannelIntroOutro_name', 'Per-Channel Intro/Outro Skip'),
+            description: t('feature_perChannelIntroOutro_desc', 'Skip the first N and last M seconds of every video on a given channel. Set offsets per channel from the watch page (Tools → Set Intro/Outro). Stored under perChannelIntroOutroData.'),
             group: 'Video Player',
             icon: 'skip-forward',
             pages: [PageTypes.WATCH],
@@ -36581,7 +36611,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'antiTranslateAudioTrack',
-            name: 'Anti-Translate Audio Track',
+            name: t('feature_antiTranslateAudioTrack_name', 'Anti-Translate Audio Track'),
             description: t(
                 'feature_antiTranslateAudioTrack_desc',
                 'When YouTube serves an auto-dubbed track, select the original through the reviewed player bridge.'
@@ -36618,8 +36648,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // runs, and still catches everything the response walk does not
             // recognise.
             id: 'feedPrefilter',
-            name: 'Filter Feeds Before Render',
-            description: 'Remove blocked channels from YouTube\'s feed data before the page builds a card from it, instead of hiding the card afterwards. Playlists and the video player are never touched.',
+            name: t('feature_feedPrefilter_name', 'Filter Feeds Before Render'),
+            description: t('feature_feedPrefilter_desc', 'Remove blocked channels from YouTube\'s feed data before the page builds a card from it, instead of hiding the card afterwards. Playlists and the video player are never touched.'),
             group: 'Content',
             icon: 'filter',
             // The bridge attribute is a DOM payload, so it is capped. A blocklist
@@ -36700,8 +36730,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // locale-independent source rather than by pattern-matching the
             // localised URL - see core/youtube-thumbnails.js for why.
             id: 'antiTranslateThumbnails',
-            name: 'Anti-Translate Thumbnails',
-            description: 'Restore the original-language thumbnail image on cards whose text was localised. Uses the player response on the watch page and YouTube\'s own same-origin oEmbed endpoint elsewhere, so it needs no extra site access.',
+            name: t('feature_antiTranslateThumbnails_name', 'Anti-Translate Thumbnails'),
+            description: t('feature_antiTranslateThumbnails_desc', 'Restore the original-language thumbnail image on cards whose text was localised. Uses the player response on the watch page and YouTube\'s own same-origin oEmbed endpoint elsewhere, so it needs no extra site access.'),
             group: 'Content',
             icon: 'image',
             // yt-thumbnail-view-model is the picture of a lockup card (Home,
@@ -36910,8 +36940,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'antiTranslateTranscript',
-            name: 'Anti-Translate Transcript',
-            description: 'Strips translation track parameters from the engagement-panel transcript URL so YouTube serves the original-language captions. Best-effort; works when the original-language track is available.',
+            name: t('feature_antiTranslateTranscript_name', 'Anti-Translate Transcript'),
+            description: t('feature_antiTranslateTranscript_desc', 'Strips translation track parameters from the engagement-panel transcript URL so YouTube serves the original-language captions. Best-effort; works when the original-language track is available.'),
             group: 'Content',
             icon: 'file-text',
             pages: [PageTypes.WATCH],
@@ -36940,8 +36970,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'antiTranslateChapters',
-            name: 'Anti-Translate Chapters',
-            description: 'Restores original-language chapter titles in the chapter list and the player hover label. Reads them from the original description, which is where YouTube builds chapters from in the first place.',
+            name: t('feature_antiTranslateChapters_name', 'Anti-Translate Chapters'),
+            description: t('feature_antiTranslateChapters_desc', 'Restores original-language chapter titles in the chapter list and the player hover label. Reads them from the original description, which is where YouTube builds chapters from in the first place.'),
             group: 'Content',
             icon: 'list',
             pages: [PageTypes.WATCH],
@@ -37031,8 +37061,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'monetizationIndicator',
-            name: 'Monetization Indicator',
-            description: 'Adds a pill under the title showing whether the video is monetized (has ads or a sponsorship overlay) or not. It’s a heuristic built from the paid promotion overlay, the sponsorship card, and SponsorBlock category data when available.',
+            name: t('feature_monetizationIndicator_name', 'Monetization Indicator'),
+            description: t('feature_monetizationIndicator_desc', 'Adds a pill under the title showing whether the video is monetized (has ads or a sponsorship overlay) or not. It’s a heuristic built from the paid promotion overlay, the sponsorship card, and SponsorBlock category data when available.'),
             group: 'Ratings',
             icon: 'circle-dollar-sign',
             pages: [PageTypes.WATCH],
@@ -37111,8 +37141,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'qualityProfileMatrix',
-            name: 'Per-Context Quality',
-            description: 'Set different default qualities for normal / theater / fullscreen / background / embed contexts. ISOLATED-world detects the context and writes data-ytkit-quality-context on <html>; the MAIN-world bridge re-applies the matching quality via movie_player.setPlaybackQualityRange().',
+            name: t('feature_qualityProfileMatrix_name', 'Per-Context Quality'),
+            description: t('feature_qualityProfileMatrix_desc', 'Set different default qualities for normal / theater / fullscreen / background / embed contexts. ISOLATED-world detects the context and writes data-ytkit-quality-context on <html>; the MAIN-world bridge re-applies the matching quality via movie_player.setPlaybackQualityRange().'),
             group: 'Video Player',
             icon: 'monitor',
             pages: [PageTypes.WATCH],
@@ -37241,8 +37271,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'deArrowChannelOverridesPanel',
-            name: 'DeArrow Per-Channel Overrides',
-            description: 'Adds a small DeArrow mode chip next to the channel name on the watch page. Cycles through DeArrow → Original → Off → DeArrow per click. Overrides persist in deArrowChannelOverrides keyed by channel ID.',
+            name: t('feature_deArrowChannelOverridesPanel_name', 'DeArrow Per-Channel Overrides'),
+            description: t('feature_deArrowChannelOverridesPanel_desc', 'Adds a small DeArrow mode chip next to the channel name on the watch page. Cycles through DeArrow → Original → Off → DeArrow per click. Overrides persist in deArrowChannelOverrides keyed by channel ID.'),
             group: 'Content',
             icon: 'user-cog',
             pages: [PageTypes.WATCH],
@@ -37418,7 +37448,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'localAiSummary',
-            name: 'Local AI Summary (Browser Built-In)',
+            name: t('feature_localAiSummary_name', 'Local AI Summary (Browser Built-In)'),
             description: t('feature_localAiSummary_desc', 'Use Chrome\u2019s built-in Summarizer API when available; use the configured BYO-key lane when it is unavailable.'),
             group: 'Research',
             icon: 'sparkles',
@@ -38231,8 +38261,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'researchSpacedReview',
-            name: 'Study / Work Export',
-            description: 'Export study/work-mode data to Markdown or CSV, or build a bounded local transcript study pack from visible videos.',
+            name: t('feature_researchSpacedReview_name', 'Study / Work Export'),
+            description: t('feature_researchSpacedReview_desc', 'Export study/work-mode data to Markdown or CSV, or build a bounded local transcript study pack from visible videos.'),
             group: 'Research',
             icon: 'graduation-cap',
             pages: [PageTypes.WATCH, PageTypes.PLAYLIST, PageTypes.CHANNEL],
@@ -38976,8 +39006,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'researchTranscriptIndex',
-            name: 'Transcript Search Index',
-            description: 'Indexes captions for eligible videos you visit through the shared transcript service, without opening YouTube\'s transcript panel. Search stays local in IndexedDB; no telemetry.',
+            name: t('feature_researchTranscriptIndex_name', 'Transcript Search Index'),
+            description: t('feature_researchTranscriptIndex_desc', 'Indexes captions for eligible videos you visit through the shared transcript service, without opening YouTube’s transcript panel. Search stays local in IndexedDB; no telemetry.'),
             group: 'Research',
             icon: 'search',
             pages: [PageTypes.WATCH],
@@ -39463,8 +39493,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'researchTranscriptSearchPanel',
-            name: 'Transcript Search Panel',
-            description: 'Adds a "Search transcripts" button on the watch page that opens a search UI over the local IndexedDB transcript index. Requires Transcript Search Index to be on. Default off.',
+            name: t('feature_researchTranscriptSearchPanel_name', 'Transcript Search Panel'),
+            description: t('feature_researchTranscriptSearchPanel_desc', 'Adds a "Search transcripts" button on the watch page that opens a search UI over the local IndexedDB transcript index. Requires Transcript Search Index to be on. Default off.'),
             group: 'Research',
             icon: 'search',
             pages: [PageTypes.WATCH],
@@ -39694,7 +39724,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 panel.appendChild(h);
                 const input = document.createElement('input');
                 input.type = 'search';
-                input.placeholder = 'Find phrases across every video you\u2019ve visited\u2026';
+                input.placeholder = t('transcriptSearchIndexPlaceholder', 'Find phrases across every video you’ve visited…');
                 input.setAttribute('aria-label', t('transcriptIndexInputAria', 'Search transcript index'));
                 input.addEventListener('input', () => {
                     if (this._inputTimer) clearTimeout(this._inputTimer);
@@ -39834,8 +39864,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'reducedMotion',
-            name: 'Reduced Motion (strong)',
-            description: 'Forces every Astra-injected animation, transition, and scroll behavior to be near-instant. Respects the OS prefers-reduced-motion setting automatically; this toggle adds an unconditional override on top.',
+            name: t('feature_reducedMotion_name', 'Reduced Motion (strong)'),
+            description: t('feature_reducedMotion_desc', 'Forces every Astra-injected animation, transition, and scroll behavior to be near-instant. Respects the OS prefers-reduced-motion setting automatically; this toggle adds an unconditional override on top.'),
             group: 'Accessibility',
             icon: 'wind',
             _styleElement: null,
@@ -39876,8 +39906,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'forcedColorsSupport',
-            name: 'Forced Colors / High Contrast Support',
-            description: 'Always active: when the OS reports forced-colors (Windows High Contrast, GTK forced colors), Astra-injected controls automatically use system colors so text remains readable and focus rings are visible. The media query itself is the gate; this toggle is retained for settings compatibility and has no additional effect.',
+            name: t('feature_forcedColorsSupport_name', 'Forced Colors / High Contrast Support'),
+            description: t('feature_forcedColorsSupport_desc', 'Always active: when the OS reports forced-colors (Windows High Contrast, GTK forced colors), Astra-injected controls automatically use system colors so text remains readable and focus rings are visible. The media query itself is the gate; this toggle is retained for settings compatibility and has no additional effect.'),
             group: 'Accessibility',
             icon: 'contrast',
             _styleElement: null,
@@ -39944,8 +39974,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'globalAriaLiveRegion',
-            name: 'Live Region For Toasts',
-            description: 'Mounts a single hidden role=status / aria-live=polite container under the document body. Screen readers announce any text Astra writes into it (toast bodies, filter outcomes, download status changes).',
+            name: t('feature_globalAriaLiveRegion_name', 'Live Region For Toasts'),
+            description: t('feature_globalAriaLiveRegion_desc', 'Mounts a single hidden role=status / aria-live=polite container under the document body. Screen readers announce any text Astra writes into it (toast bodies, filter outcomes, download status changes).'),
             group: 'Accessibility',
             icon: 'speaker',
             _region: null,
@@ -39985,8 +40015,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'lowPowerProfile',
-            name: 'Low Power Profile',
-            description: 'When on, disables CPU-heavy features (cinema ambient glow, visual filters, playback stats overlay, monetization indicator, transcript index, transcript viewer, blue light filter) and bumps storage LRU sweep cadence. Toggle off to restore previous values from the backup snapshot.',
+            name: t('feature_lowPowerProfile_name', 'Low Power Profile'),
+            description: t('feature_lowPowerProfile_desc', 'When on, disables CPU-heavy features (cinema ambient glow, visual filters, playback stats overlay, monetization indicator, transcript index, transcript viewer, blue light filter) and bumps storage LRU sweep cadence. Toggle off to restore previous values from the backup snapshot.'),
             group: 'Accessibility',
             icon: 'battery-low',
 
@@ -40055,8 +40085,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'presetPrivacy',
-            name: 'Privacy Preset',
-            description: 'Privacy-focused bundle: clean share URLs, hide tracking chips, block infinite scroll, disable SPA navigation. Toggle off to restore prior values.',
+            name: t('feature_presetPrivacy_name', 'Privacy Preset'),
+            description: t('feature_presetPrivacy_desc', 'Privacy-focused bundle: clean share URLs, hide tracking chips, block infinite scroll, disable SPA navigation. Toggle off to restore prior values.'),
             group: 'Advanced',
             icon: 'shield',
             _RECIPE: {
@@ -40091,8 +40121,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'presetResearcher',
-            name: 'Researcher Preset',
-            description: 'Research/study bundle: transcript viewer, timestamp bookmarks, watch time tracker, AI summary, comment search. Toggle off to restore prior values.',
+            name: t('feature_presetResearcher_name', 'Researcher Preset'),
+            description: t('feature_presetResearcher_desc', 'Research/study bundle: transcript viewer, timestamp bookmarks, watch time tracker, AI summary, comment search. Toggle off to restore prior values.'),
             group: 'Advanced',
             icon: 'book-open',
             _RECIPE: {
@@ -40127,8 +40157,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'presetPowerUser',
-            name: 'Power User Preset',
-            description: 'Maximum feature density: playback stats, persistent speed, fine speed control, resume playback, mini player bar, focused mode, A-B loop. Toggle off to restore prior values.',
+            name: t('feature_presetPowerUser_name', 'Power User Preset'),
+            description: t('feature_presetPowerUser_desc', 'Maximum feature density: playback stats, persistent speed, fine speed control, resume playback, mini player bar, focused mode, A-B loop. Toggle off to restore prior values.'),
             group: 'Advanced',
             icon: 'zap',
             _RECIPE: {
@@ -40165,8 +40195,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'presetFocus',
-            name: 'Focus Preset',
-            description: 'Distraction-free viewing: hide Shorts, related videos, infinite scroll, notifications, and autoplay. Enables Zen Mode and Digital Wellbeing tracking. Toggle off to restore prior values.',
+            name: t('feature_presetFocus_name', 'Focus Preset'),
+            description: t('feature_presetFocus_desc', 'Distraction-free viewing: hide Shorts, related videos, infinite scroll, notifications, and autoplay. Enables Zen Mode and Digital Wellbeing tracking. Toggle off to restore prior values.'),
             group: 'Advanced',
             icon: 'eye-off',
             _RECIPE: {
@@ -40218,8 +40248,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'oledTheme',
-            name: 'OLED Theme',
-            description: 'True OLED black (#000) backgrounds via the --yt-sys-color-baseline tokens. Survives YouTube\'s native theme switches because we hook the tokens themselves, not the surface classes.',
+            name: t('feature_oledTheme_name', 'OLED Theme'),
+            description: t('feature_oledTheme_desc', 'True OLED black (#000) backgrounds via the --yt-sys-color-baseline tokens. Survives YouTube’s native theme switches because we hook the tokens themselves, not the surface classes.'),
             group: 'Theme',
             icon: 'moon',
             _styleElement: null,
@@ -40254,8 +40284,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'denseMode',
-            name: 'Dense Mode',
-            description: 'Tightens row spacing, padding, and font metrics across Astra-injected surfaces. It doesn\'t change YouTube\'s native layout, only our own panels, chips, pills, and toolbars.',
+            name: t('feature_denseMode_name', 'Dense Mode'),
+            description: t('feature_denseMode_desc', 'Tightens row spacing, padding, and font metrics across Astra-injected surfaces. It doesn’t change YouTube’s native layout, only our own panels, chips, pills, and toolbars.'),
             group: 'Theme',
             icon: 'rows-3',
             _styleElement: null,
@@ -40302,8 +40332,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'rectangularizeYouTube',
-            name: 'Rectangularize UI',
-            description: 'Strips YouTube\'s pill / stadium / fully-rounded backdrops. Any backdrop with border-radius > 12px gets clamped to 8px. Avatars and progress rings stay circular.',
+            name: t('feature_rectangularizeYouTube_name', 'Rectangularize UI'),
+            description: t('feature_rectangularizeYouTube_desc', 'Strips YouTube’s pill / stadium / fully-rounded backdrops. Any backdrop with border-radius > 12px gets clamped to 8px. Avatars and progress rings stay circular.'),
             group: 'Theme',
             icon: 'square',
             _styleElement: null,
@@ -40350,8 +40380,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'classicLayoutProfile',
-            name: 'Layout Profile',
-            description: 'Pick a layout profile. Modern keeps YouTube\'s 2025 layout. Classic 2020 restores tighter spacing and the smaller masthead. Classic 2016 restores the older watch page proportions.',
+            name: t('feature_classicLayoutProfile_name', 'Layout Profile'),
+            description: t('feature_classicLayoutProfile_desc', 'Pick a layout profile. Modern keeps YouTube’s 2025 layout. Classic 2020 restores tighter spacing and the smaller masthead. Classic 2016 restores the older watch page proportions.'),
             group: 'Theme',
             icon: 'layout',
             type: 'select',
@@ -40395,8 +40425,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'newPlayerUiRestore',
-            name: 'Restore Classic Player Chrome',
-            description: 'Hides YouTube\'s new-player chrome elements (Delhi modern overflow panel, pill action surfaces). Restores a tighter progress bar and original-style controls.',
+            name: t('feature_newPlayerUiRestore_name', 'Restore Classic Player Chrome'),
+            description: t('feature_newPlayerUiRestore_desc', 'Hides YouTube’s new-player chrome elements (Delhi modern overflow panel, pill action surfaces). Restores a tighter progress bar and original-style controls.'),
             group: 'Theme',
             icon: 'play',
             _styleElement: null,
@@ -40428,8 +40458,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         },
         {
             id: 'classicPlayerChrome',
-            name: 'Classic Player Chrome',
-            description: 'One-toggle restoration of the pre-Delhi/Liquid Glass player look: opaque square controls, classic progress bar, original time display. CSS-only, no DOM rebuild.',
+            name: t('feature_classicPlayerChrome_name', 'Classic Player Chrome'),
+            description: t('feature_classicPlayerChrome_desc', 'One-toggle restoration of the pre-Delhi/Liquid Glass player look: opaque square controls, classic progress bar, original time display. CSS-only, no DOM rebuild.'),
             group: 'Theme',
             icon: 'play',
             _styleElement: null,
@@ -40496,8 +40526,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'tokenThemeBridge',
-            name: 'Native Token Theme Bridge',
-            description: 'Pipes the user\'s themeAccentColor into YouTube\'s native --yt-sys-color-* tokens so native badges, hover states, and primary buttons follow the Astra accent without restyling each surface.',
+            name: t('feature_tokenThemeBridge_name', 'Native Token Theme Bridge'),
+            description: t('feature_tokenThemeBridge_desc', 'Pipes the user’s themeAccentColor into YouTube’s native --yt-sys-color-* tokens so native badges, hover states, and primary buttons follow the Astra accent without restyling each surface.'),
             group: 'Theme',
             icon: 'palette',
             _styleElement: null,
@@ -40522,8 +40552,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'openInAlternativeFrontend',
-            name: 'Open In Alternative Frontend',
-            description: 'Adds a button next to the player to open the current video in your configured alternative frontend (Invidious / Piped / FreeTube). Default instance is yewtu.be; change via alternativeFrontendInstance setting.',
+            name: t('feature_openInAlternativeFrontend_name', 'Open In Alternative Frontend'),
+            description: t('feature_openInAlternativeFrontend_desc', 'Adds a button next to the player to open the current video in your configured alternative frontend (Invidious / Piped / FreeTube). Default instance is yewtu.be; change via alternativeFrontendInstance setting.'),
             group: 'Integrations',
             icon: 'external-link',
             pages: [PageTypes.WATCH],
@@ -40616,8 +40646,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'vlcMpvHandoff',
-            name: 'VLC / MPV Stream Handoff',
-            description: 'GitHub-full profile only. Adds buttons next to the player that fire ytvlc:// or ytmpv:// protocol URLs. The protocol handler must be registered on your OS. Astra Deck never runs binaries directly. Default off.',
+            name: t('feature_vlcMpvHandoff_name', 'VLC / MPV Stream Handoff'),
+            description: t('feature_vlcMpvHandoff_desc', 'GitHub-full profile only. Adds buttons next to the player that fire ytvlc:// or ytmpv:// protocol URLs. The protocol handler must be registered on your OS. Astra Deck never runs binaries directly. Default off.'),
             group: 'Integrations',
             icon: 'cast',
             pages: [PageTypes.WATCH],
@@ -40691,8 +40721,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ═══════════════════════════════════════════════════════════════════
         {
             id: 'astraContextMenu',
-            name: 'Astra Context Menu',
-            description: 'Right-click the player or a feed card to get Astra actions: Hide channel, Copy video URL, Copy timestamp link, Open transcript. Default off. On those two surfaces it replaces the native right-click menu; everywhere else on the page the browser menu is untouched.',
+            name: t('feature_astraContextMenu_name', 'Astra Context Menu'),
+            description: t('feature_astraContextMenu_desc', 'Right-click the player or a feed card to get Astra actions: Hide channel, Copy video URL, Copy timestamp link, Open transcript. Default off. On those two surfaces it replaces the native right-click menu; everywhere else on the page the browser menu is untouched.'),
             group: 'Integrations',
             icon: 'menu',
             _menuEl: null,
@@ -40769,23 +40799,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const items = [];
                 if (player) {
                     const id = getVideoId?.() || '';
-                    items.push({ label: 'Copy video URL', action: () => navigator.clipboard?.writeText(`https://youtu.be/${id}`) });
-                    items.push({ label: 'Copy timestamp link', action: () => {
+                    items.push({ label: t('astraContextCopyVideoUrl', 'Copy video URL'), action: () => navigator.clipboard?.writeText(`https://youtu.be/${id}`) });
+                    items.push({ label: t('astraContextCopyTimestamp', 'Copy timestamp link'), action: () => {
                         const video = document.querySelector('video.html5-main-video');
                         const t = Math.floor(video?.currentTime || 0);
                         navigator.clipboard?.writeText(`https://youtu.be/${id}?t=${t}`);
                     }});
-                    items.push({ label: 'Open transcript', action: () => {
+                    items.push({ label: t('astraContextOpenTranscript', 'Open transcript'), action: () => {
                         document.querySelector(globalThis.YTKitCore?.TRANSCRIPT_OPEN_BUTTON)?.click();
                     }});
                 }
                 if (card) {
-                    items.push({ label: 'Hide this channel', action: () => {
+                    items.push({ label: t('astraContextHideChannel', 'Hide this channel'), action: () => {
                         const vh = getFeatureById('hideVideosFromHome');
                         const info = vh?._extractChannelInfo?.(card);
                         if (info) vh._blockChannel?.(info, card);
                     }});
-                    items.push({ label: 'Copy card URL', action: () => {
+                    items.push({ label: t('astraContextCopyCardUrl', 'Copy card URL'), action: () => {
                         const link = card.querySelector('a[href*="/watch"]');
                         if (link) navigator.clipboard?.writeText(link.href);
                     }});
@@ -42178,30 +42208,30 @@ html:not([dark]) {
     // shares one with a neighbour.
     const PAGE_MODAL_CONFIG = {
         home: [
-            { id: 'videosPerRow',           section: 'layout',   labelKey: 'pageModalLabelVideosPerRow', label: 'Videos per row' },
-            { id: 'hideNewsHome',           section: 'hide',     labelKey: 'feature_guideHide_news_name', label: 'News', icon: 'file-text' },
-            { id: 'hidePlaylistsHome',      section: 'hide',     labelKey: 'feature_guideHide_playlists_name', label: 'Playlists' },
+            { id: 'videosPerRow',           section: 'layout',   labelKey: 'pageModalLabelVideosPerRow', label: t('pageModalLabelVideosPerRow', 'Videos per row') },
+            { id: 'hideNewsHome',           section: 'hide',     labelKey: 'feature_guideHide_news_name', label: t('feature_guideHide_news_name', 'News'), icon: 'file-text' },
+            { id: 'hidePlaylistsHome',      section: 'hide',     labelKey: 'feature_guideHide_playlists_name', label: t('feature_guideHide_playlists_name', 'Playlists') },
         ],
         subs: [
-            { id: 'subscriptionsGrid',      section: 'layout',   labelKey: 'pageModalLabelDenseGrid', label: 'Dense grid' },
-            { id: 'fullWidthSubscriptions', section: 'layout',   labelKey: 'pageModalLabelFullWidth', label: 'Full width' },
+            { id: 'subscriptionsGrid',      section: 'layout',   labelKey: 'pageModalLabelDenseGrid', label: t('pageModalLabelDenseGrid', 'Dense grid') },
+            { id: 'fullWidthSubscriptions', section: 'layout',   labelKey: 'pageModalLabelFullWidth', label: t('pageModalLabelFullWidth', 'Full width') },
             // The master switch, not daSurfaceSubscriptions: a quick row
             // toggles one feature, and with DeArrow off that surface switch
             // does nothing, so "on" here would be a lie.
             { id: 'deArrow',                section: 'titles' },
             { id: 'hideVideosFromHome',     section: 'hide' },
-            { id: 'hidePlannedLivestreams', section: 'hide',     labelKey: 'pageModalLabelScheduled', label: 'Scheduled streams' },
-            { id: 'removeAllShorts',        section: 'hide',     labelKey: 'spCategory_shorts', label: 'Shorts' },
-            { id: 'hideWatchedVideos',      section: 'hide',     labelKey: 'pageModalLabelWatched', label: 'Watched videos', icon: 'history' },
+            { id: 'hidePlannedLivestreams', section: 'hide',     labelKey: 'pageModalLabelScheduled', label: t('pageModalLabelScheduled', 'Scheduled streams') },
+            { id: 'removeAllShorts',        section: 'hide',     labelKey: 'spCategory_shorts', label: t('spCategory_shorts', 'Shorts') },
+            { id: 'hideWatchedVideos',      section: 'hide',     labelKey: 'pageModalLabelWatched', label: t('pageModalLabelWatched', 'Watched videos'), icon: 'history' },
         ],
         watch: [
             { id: 'stickyVideo',            section: 'layout' },
-            { id: 'expandVideoWidth',       section: 'layout',   labelKey: 'pageModalLabelExpandWidth', label: 'Expand width' },
-            { id: 'autoMaxResolution',      section: 'playback', labelKey: 'pageModalLabelMaxResolution', label: 'Max resolution' },
+            { id: 'expandVideoWidth',       section: 'layout',   labelKey: 'pageModalLabelExpandWidth', label: t('pageModalLabelExpandWidth', 'Expand width') },
+            { id: 'autoMaxResolution',      section: 'playback', labelKey: 'pageModalLabelMaxResolution', label: t('pageModalLabelMaxResolution', 'Max resolution') },
         ],
         channel: [
-            { id: 'redirectToVideosTab',    labelKey: 'pageModalLabelVideosTab', label: 'Open on the Videos tab' },
-            { id: 'channelLengthSort',      labelKey: 'pageModalLabelSortByLength', label: 'Sort videos by length' },
+            { id: 'redirectToVideosTab',    labelKey: 'pageModalLabelVideosTab', label: t('pageModalLabelVideosTab', 'Open on the Videos tab') },
+            { id: 'channelLengthSort',      labelKey: 'pageModalLabelSortByLength', label: t('pageModalLabelSortByLength', 'Sort videos by length') },
         ],
     };
 

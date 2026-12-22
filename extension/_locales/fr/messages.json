@@ -194,8 +194,23 @@
   "antiAdblockTitle": {
     "message": "Vérification de la lecture YouTube"
   },
+  "astraContextCopyCardUrl": {
+    "message": "Copier l’URL de la carte"
+  },
+  "astraContextCopyTimestamp": {
+    "message": "Copier le lien avec horodatage"
+  },
+  "astraContextCopyVideoUrl": {
+    "message": "Copier l’URL de la vidéo"
+  },
+  "astraContextHideChannel": {
+    "message": "Masquer cette chaîne"
+  },
   "astraContextMenuAria": {
     "message": "Actions Astra"
+  },
+  "astraContextOpenTranscript": {
+    "message": "Ouvrir la transcription"
   },
   "audioOnlyActive": {
     "message": "Audio seul"
@@ -606,6 +621,9 @@
   "commentDuplicateShowTpl": {
     "message": "Afficher {count} commentaires similaires"
   },
+  "commentFilterRulesPlaceholder": {
+    "message": "@nom-chaine\nphrase de spam\n!garder ceci"
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} j’aime"
   },
@@ -798,6 +816,18 @@
   "commonUntitled": {
     "message": "Sans titre"
   },
+  "contextMenuDownloadAudioMp3": {
+    "message": "Télécharger l’audio (MP3)"
+  },
+  "contextMenuDownloadOptions": {
+    "message": "Options de téléchargement…"
+  },
+  "contextMenuDownloadVideoMp4": {
+    "message": "Télécharger la vidéo (MP4)"
+  },
+  "contextMenuInstallDownloader": {
+    "message": "Installer Astra Downloader"
+  },
   "contextMenuLocalDownloadsTitle": {
     "message": "Téléchargements locaux"
   },
@@ -842,6 +872,9 @@
   },
   "copyVideoTitleIdle": {
     "message": "Copier le titre de la vidéo"
+  },
+  "customCssPlaceholder": {
+    "message": "/* Ajoutez des règles CSS ici */"
   },
   "dataFlowActive": {
     "message": "actif"
@@ -909,6 +942,24 @@
   "dataMgmtAria": {
     "message": "Gestion des données"
   },
+  "deArrowCache12h": {
+    "message": "12 heures"
+  },
+  "deArrowCache1h": {
+    "message": "1 heure"
+  },
+  "deArrowCache24h": {
+    "message": "24 heures"
+  },
+  "deArrowCache3d": {
+    "message": "3 jours"
+  },
+  "deArrowCache4h": {
+    "message": "4 heures"
+  },
+  "deArrowCacheNone": {
+    "message": "Aucun cache"
+  },
   "deArrowCasualIgnored": {
     "message": "Ignoré"
   },
@@ -947,6 +998,12 @@
   },
   "deArrowTitleReplacedTpl": {
     "message": "Titre remplacé par DeArrow : {title}"
+  },
+  "deArrowTitleSentenceCase": {
+    "message": "Casse de phrase"
+  },
+  "deArrowTitleTitleCase": {
+    "message": "Casse de titre"
   },
   "diagnosticsMenuCopyFailed": {
     "message": "Impossible de copier le diagnostic. Ouvrez les paramètres et utilisez le bouton de bug en bas de la barre latérale."
@@ -1764,6 +1821,9 @@
   },
   "dlWatchActionLabel": {
     "message": "Télécharger"
+  },
+  "downloadQualityBest": {
+    "message": "Meilleure disponible"
   },
   "dualSubtitleLanguageAuto": {
     "message": "Autre langue automatique"
@@ -5701,6 +5761,9 @@
   "playlistSearchItemCountTplOther": {
     "message": "{count} éléments"
   },
+  "playlistSearchPlaceholder": {
+    "message": "Rechercher dans la playlist…"
+  },
   "playlistShowDuplicates": {
     "message": "Afficher les doublons"
   },
@@ -5989,6 +6052,9 @@
   "quickLinksEditTitle": {
     "message": "Modifier les liens"
   },
+  "quickLinksEditorPlaceholder": {
+    "message": "Historique | /feed/history\nÀ regarder plus tard | /playlist?list=WL"
+  },
   "quickLinksEmptyCopy": {
     "message": "Ajoutez quelques destinations pour faire de ce lanceur un point de départ plus rapide."
   },
@@ -6163,11 +6229,35 @@
   "refreshFilterListBtn": {
     "message": "Actualiser la liste"
   },
+  "relativeAgeToday": {
+    "message": "Aujourd’hui"
+  },
+  "relativeAgeTomorrow": {
+    "message": "Demain"
+  },
+  "relativeAgeYesterday": {
+    "message": "Hier"
+  },
   "replayChatDensityAria": {
     "message": "Activité du chat sur cette vidéo. Cliquez sur le graphique pour vous y rendre."
   },
   "replayChatDensityTitle": {
     "message": "Activité du chat. Cliquez pour vous y rendre."
+  },
+  "resBadgeDesc4k": {
+    "message": "Qualité vidéo 4K"
+  },
+  "resBadgeDesc8k": {
+    "message": "Qualité vidéo 8K"
+  },
+  "resBadgeDescHd": {
+    "message": "Qualité vidéo HD"
+  },
+  "resBadgeDescQhd": {
+    "message": "Qualité vidéo Quad HD"
+  },
+  "resBadgeDescSd": {
+    "message": "Qualité vidéo standard (SD)"
   },
   "resetBtn": {
     "message": "Réinitialiser"
@@ -6389,6 +6479,15 @@
   },
   "screenshotSaving": {
     "message": "Enregistrement de la capture…"
+  },
+  "searchSortRating": {
+    "message": "Avis"
+  },
+  "searchSortUploadDate": {
+    "message": "Date de mise en ligne"
+  },
+  "searchSortViewCount": {
+    "message": "Nombre de vues"
   },
   "searchWatchClose": {
     "message": "Fermer les résultats de recherche"
@@ -9181,6 +9280,9 @@
   "transcriptRetryableHelp": {
     "message": "YouTube prépare peut-être encore les sous-titres. Réessayez dans un instant."
   },
+  "transcriptSearchIndexPlaceholder": {
+    "message": "Rechercher des phrases dans toutes vos vidéos visitées…"
+  },
   "transcriptSearchNoMatchesTpl": {
     "message": "Aucune transcription ne correspond à « {query} »."
   },
@@ -9381,6 +9483,18 @@
   },
   "updateYtdlpBtn": {
     "message": "Mettre à jour yt-dlp"
+  },
+  "videoFlipBoth": {
+    "message": "Les deux"
+  },
+  "videoFlipHorizontal": {
+    "message": "Miroir horizontal"
+  },
+  "videoFlipNone": {
+    "message": "Aucun"
+  },
+  "videoFlipVertical": {
+    "message": "Miroir vertical"
   },
   "videoHiderAddAllowedChannelCopy": {
     "message": "Collez l’URL, le pseudo ou l’ID d’une chaîne. Seules les chaînes de cette liste sont filtrées par le mode liste d’autorisation ; une liste vide est sans risque et n’applique aucun filtre de chaîne."
@@ -10278,6 +10392,18 @@
   },
   "videoNotesTitle": {
     "message": "Notes vidéo"
+  },
+  "videoRotation0": {
+    "message": "0° (par défaut)"
+  },
+  "videoRotation180": {
+    "message": "180° (inversé)"
+  },
+  "videoRotation270": {
+    "message": "270° (90° sens antihoraire)"
+  },
+  "videoRotation90": {
+    "message": "90° sens horaire"
   },
   "visualFiltersButtonTitle": {
     "message": "Filtres visuels (YTKit)"

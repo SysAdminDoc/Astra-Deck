@@ -17,10 +17,10 @@ test('English feature catalogue matches ytkit.js feature copy', () => {
 });
 
 test('feature catalogue gate catches an edited inline description', () => {
-    const original = "description: 'One-toggle restoration of the pre-Delhi/Liquid Glass player look: opaque square controls, classic progress bar, original time display. CSS-only, no DOM rebuild.'";
+    const original = "description: t('feature_classicPlayerChrome_desc', 'One-toggle restoration of the pre-Delhi/Liquid Glass player look: opaque square controls, classic progress bar, original time display. CSS-only, no DOM rebuild.')";
     assert.ok(source.includes(original), 'fixture description must remain present in ytkit.js');
 
-    const mutated = source.replace(original, "description: 'One-toggle restoration bait drift'");
+    const mutated = source.replace(original, "description: t('feature_classicPlayerChrome_desc', 'One-toggle restoration bait drift')");
     const findings = findFeatureCopyDrifts(messages, mutated);
     assert.ok(findings.some((finding) =>
         finding.type === 'drift' &&

@@ -338,8 +338,8 @@ test('Watch Time Tracker keeps both tabs\' seconds and counts its own once', () 
         days: { ...((value && value.days) || {}) },
         total: Number(value && value.total) || 0
     });
-    const tracker = Function('STORAGE_KEYS', 'sanitizeWatchTimeStats', 'StorageManager',
-        '"use strict"; return (' + objectLiteral + ');')({ watchTime: WATCH }, sanitizeWatchTimeStats, manager);
+    const tracker = Function('STORAGE_KEYS', 'sanitizeWatchTimeStats', 'StorageManager', 't',
+        '"use strict"; return (' + objectLiteral + ');')({ watchTime: WATCH }, sanitizeWatchTimeStats, manager, (_k, fb) => fb);
     const day = tracker._todayKey();
     const tick = (seconds) => {
         const stats = tracker._getStats();

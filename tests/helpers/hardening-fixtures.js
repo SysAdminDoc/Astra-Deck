@@ -106,6 +106,9 @@ function evaluateStringExpression(node, scope = Object.create(null)) {
     if (!node) return null;
     if (node.type === 'Literal' && typeof node.value === 'string') return node.value;
     if (node.type === 'Identifier' && typeof scope[node.name] === 'string') return scope[node.name];
+    if (node.type === 'CallExpression' && node.callee?.type === 'Identifier' && node.callee.name === 't' && node.arguments.length >= 2) {
+        return evaluateStringExpression(node.arguments[1], scope);
+    }
     if (node.type === 'BinaryExpression' && node.operator === '+') {
         const left = evaluateStringExpression(node.left, scope);
         const right = evaluateStringExpression(node.right, scope);

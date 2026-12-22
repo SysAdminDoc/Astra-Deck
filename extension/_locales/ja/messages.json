@@ -194,8 +194,23 @@
   "antiAdblockTitle": {
     "message": "YouTube 再生チェック"
   },
+  "astraContextCopyCardUrl": {
+    "message": "カードの URL をコピー"
+  },
+  "astraContextCopyTimestamp": {
+    "message": "タイムスタンプ付きリンクをコピー"
+  },
+  "astraContextCopyVideoUrl": {
+    "message": "動画の URL をコピー"
+  },
+  "astraContextHideChannel": {
+    "message": "このチャンネルを非表示"
+  },
   "astraContextMenuAria": {
     "message": "Astra アクション"
+  },
+  "astraContextOpenTranscript": {
+    "message": "文字起こしを開く"
   },
   "audioOnlyActive": {
     "message": "音声のみ"
@@ -606,6 +621,9 @@
   "commentDuplicateShowTpl": {
     "message": "類似コメント {count} 件を表示"
   },
+  "commentFilterRulesPlaceholder": {
+    "message": "@チャンネル名\nスパム語句\n!これを残す"
+  },
   "commentHeatLikesTplOne": {
     "message": "高評価 {count} 件"
   },
@@ -798,6 +816,18 @@
   "commonUntitled": {
     "message": "無題"
   },
+  "contextMenuDownloadAudioMp3": {
+    "message": "音声をダウンロード (MP3)"
+  },
+  "contextMenuDownloadOptions": {
+    "message": "ダウンロード設定…"
+  },
+  "contextMenuDownloadVideoMp4": {
+    "message": "動画をダウンロード (MP4)"
+  },
+  "contextMenuInstallDownloader": {
+    "message": "Astra Downloader をインストール"
+  },
   "contextMenuLocalDownloadsTitle": {
     "message": "ローカルダウンロード"
   },
@@ -842,6 +872,9 @@
   },
   "copyVideoTitleIdle": {
     "message": "動画タイトルをコピー"
+  },
+  "customCssPlaceholder": {
+    "message": "/* ここに CSS ルールを追加 */"
   },
   "dataFlowActive": {
     "message": "アクティブ"
@@ -909,6 +942,24 @@
   "dataMgmtAria": {
     "message": "データ管理"
   },
+  "deArrowCache12h": {
+    "message": "12 時間"
+  },
+  "deArrowCache1h": {
+    "message": "1 時間"
+  },
+  "deArrowCache24h": {
+    "message": "24 時間"
+  },
+  "deArrowCache3d": {
+    "message": "3 日間"
+  },
+  "deArrowCache4h": {
+    "message": "4 時間"
+  },
+  "deArrowCacheNone": {
+    "message": "キャッシュなし"
+  },
   "deArrowCasualIgnored": {
     "message": "無視"
   },
@@ -947,6 +998,12 @@
   },
   "deArrowTitleReplacedTpl": {
     "message": "DeArrow がタイトルを置き換えました: {title}"
+  },
+  "deArrowTitleSentenceCase": {
+    "message": "文頭大文字"
+  },
+  "deArrowTitleTitleCase": {
+    "message": "タイトルケース"
   },
   "diagnosticsMenuCopyFailed": {
     "message": "診断をコピーできませんでした。設定パネルを開き、サイドバー下部のバグボタンを使ってください。"
@@ -1764,6 +1821,9 @@
   },
   "dlWatchActionLabel": {
     "message": "ダウンロード"
+  },
+  "downloadQualityBest": {
+    "message": "利用可能な最高画質"
   },
   "dualSubtitleLanguageAuto": {
     "message": "別の言語を自動選択"
@@ -5701,6 +5761,9 @@
   "playlistSearchItemCountTplOther": {
     "message": "{count} 件"
   },
+  "playlistSearchPlaceholder": {
+    "message": "再生リストを検索…"
+  },
   "playlistShowDuplicates": {
     "message": "重複を表示"
   },
@@ -5989,6 +6052,9 @@
   "quickLinksEditTitle": {
     "message": "リンクを編集"
   },
+  "quickLinksEditorPlaceholder": {
+    "message": "履歴 | /feed/history\n後で見る | /playlist?list=WL"
+  },
   "quickLinksEmptyCopy": {
     "message": "よく使う行き先を追加すると、このランチャーがすばやい起点になります。"
   },
@@ -6163,11 +6229,35 @@
   "refreshFilterListBtn": {
     "message": "今すぐリストを更新"
   },
+  "relativeAgeToday": {
+    "message": "今日"
+  },
+  "relativeAgeTomorrow": {
+    "message": "明日"
+  },
+  "relativeAgeYesterday": {
+    "message": "昨日"
+  },
   "replayChatDensityAria": {
     "message": "この動画全体のチャットアクティビティ。グラフをクリックするとシークします。"
   },
   "replayChatDensityTitle": {
     "message": "チャットアクティビティ。クリックでシーク。"
+  },
+  "resBadgeDesc4k": {
+    "message": "4K 動画画質"
+  },
+  "resBadgeDesc8k": {
+    "message": "8K 動画画質"
+  },
+  "resBadgeDescHd": {
+    "message": "HD 動画画質"
+  },
+  "resBadgeDescQhd": {
+    "message": "Quad HD 動画画質"
+  },
+  "resBadgeDescSd": {
+    "message": "標準画質 (SD)"
   },
   "resetBtn": {
     "message": "リセット"
@@ -6389,6 +6479,15 @@
   },
   "screenshotSaving": {
     "message": "スクリーンショットを保存中…"
+  },
+  "searchSortRating": {
+    "message": "評価"
+  },
+  "searchSortUploadDate": {
+    "message": "アップロード日"
+  },
+  "searchSortViewCount": {
+    "message": "視聴回数"
   },
   "searchWatchClose": {
     "message": "検索結果を閉じる"
@@ -9181,6 +9280,9 @@
   "transcriptRetryableHelp": {
     "message": "YouTube がまだ字幕を準備している可能性があります。しばらくしてからもう一度お試しください。"
   },
+  "transcriptSearchIndexPlaceholder": {
+    "message": "視聴したすべての動画からフレーズを検索…"
+  },
   "transcriptSearchNoMatchesTpl": {
     "message": "「{query}」に一致する文字起こしはありません。"
   },
@@ -9381,6 +9483,18 @@
   },
   "updateYtdlpBtn": {
     "message": "yt-dlp を更新"
+  },
+  "videoFlipBoth": {
+    "message": "両方"
+  },
+  "videoFlipHorizontal": {
+    "message": "左右反転"
+  },
+  "videoFlipNone": {
+    "message": "なし"
+  },
+  "videoFlipVertical": {
+    "message": "上下反転"
   },
   "videoHiderAddAllowedChannelCopy": {
     "message": "チャンネルの URL、ハンドル、またはチャンネル ID を貼り付けてください。許可リストモードでフィルタリングされるのは、このリストにあるチャンネルだけです。リストが空でも問題なく、チャンネルのフィルターは適用されません。"
@@ -10278,6 +10392,18 @@
   },
   "videoNotesTitle": {
     "message": "動画メモ"
+  },
+  "videoRotation0": {
+    "message": "0° (通常)"
+  },
+  "videoRotation180": {
+    "message": "180° (上下反転)"
+  },
+  "videoRotation270": {
+    "message": "270° (反時計回りに 90°)"
+  },
+  "videoRotation90": {
+    "message": "時計回りに 90°"
   },
   "visualFiltersButtonTitle": {
     "message": "ビジュアルフィルター (YTKit)"

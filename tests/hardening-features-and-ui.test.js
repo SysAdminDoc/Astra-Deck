@@ -575,7 +575,7 @@ test('researchSpacedReview exports study/work data to Markdown and CSV', () => {
     const end = ytkitSource.indexOf("id: 'researchTranscriptIndex'", start);
     assert.ok(end > start, 'researchSpacedReview block must end before researchTranscriptIndex');
     const block = ytkitSource.slice(start, end);
-    assert.match(block, /name: 'Study \/ Work Export'/,
+    assert.match(block, /name:\s*t\('feature_researchSpacedReview_name',\s*'Study \/ Work Export'\)/,
         'feature label must reflect the broader study/work export surface');
     assert.match(block, /pages: \[PageTypes\.WATCH, PageTypes\.PLAYLIST, PageTypes\.CHANNEL\]/,
         'batch transcript exports must be available on watch, playlist, and channel surfaces');

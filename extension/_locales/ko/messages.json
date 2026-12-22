@@ -194,8 +194,23 @@
   "antiAdblockTitle": {
     "message": "YouTube 재생 확인"
   },
+  "astraContextCopyCardUrl": {
+    "message": "카드 URL 복사"
+  },
+  "astraContextCopyTimestamp": {
+    "message": "타임스탬프 링크 복사"
+  },
+  "astraContextCopyVideoUrl": {
+    "message": "동영상 URL 복사"
+  },
+  "astraContextHideChannel": {
+    "message": "이 채널 숨기기"
+  },
   "astraContextMenuAria": {
     "message": "Astra 작업"
+  },
+  "astraContextOpenTranscript": {
+    "message": "스크립트 열기"
   },
   "audioOnlyActive": {
     "message": "오디오 전용"
@@ -606,6 +621,9 @@
   "commentDuplicateShowTpl": {
     "message": "비슷한 댓글 {count}개 표시"
   },
+  "commentFilterRulesPlaceholder": {
+    "message": "@채널이름\n스팸 문구\n!이 항목 유지"
+  },
   "commentHeatLikesTplOne": {
     "message": "좋아요 {count}개"
   },
@@ -798,6 +816,18 @@
   "commonUntitled": {
     "message": "제목 없음"
   },
+  "contextMenuDownloadAudioMp3": {
+    "message": "오디오 다운로드 (MP3)"
+  },
+  "contextMenuDownloadOptions": {
+    "message": "다운로드 옵션…"
+  },
+  "contextMenuDownloadVideoMp4": {
+    "message": "동영상 다운로드 (MP4)"
+  },
+  "contextMenuInstallDownloader": {
+    "message": "Astra Downloader 설치"
+  },
   "contextMenuLocalDownloadsTitle": {
     "message": "로컬 다운로드"
   },
@@ -842,6 +872,9 @@
   },
   "copyVideoTitleIdle": {
     "message": "동영상 제목 복사"
+  },
+  "customCssPlaceholder": {
+    "message": "/* 여기에 CSS 규칙 추가 */"
   },
   "dataFlowActive": {
     "message": "활성"
@@ -909,6 +942,24 @@
   "dataMgmtAria": {
     "message": "데이터 관리"
   },
+  "deArrowCache12h": {
+    "message": "12시간"
+  },
+  "deArrowCache1h": {
+    "message": "1시간"
+  },
+  "deArrowCache24h": {
+    "message": "24시간"
+  },
+  "deArrowCache3d": {
+    "message": "3일"
+  },
+  "deArrowCache4h": {
+    "message": "4시간"
+  },
+  "deArrowCacheNone": {
+    "message": "캐시 안 함"
+  },
   "deArrowCasualIgnored": {
     "message": "무시됨"
   },
@@ -947,6 +998,12 @@
   },
   "deArrowTitleReplacedTpl": {
     "message": "DeArrow가 제목을 바꿨습니다: {title}"
+  },
+  "deArrowTitleSentenceCase": {
+    "message": "문장 첫 글자 대문자"
+  },
+  "deArrowTitleTitleCase": {
+    "message": "제목 대소문자"
   },
   "diagnosticsMenuCopyFailed": {
     "message": "진단을 복사할 수 없습니다. 설정 패널을 열고 사이드바 아래쪽의 버그 버튼을 사용하세요."
@@ -1764,6 +1821,9 @@
   },
   "dlWatchActionLabel": {
     "message": "다운로드"
+  },
+  "downloadQualityBest": {
+    "message": "사용 가능한 최고 화질"
   },
   "dualSubtitleLanguageAuto": {
     "message": "자동 대체 언어"
@@ -5701,6 +5761,9 @@
   "playlistSearchItemCountTplOther": {
     "message": "{count}개 항목"
   },
+  "playlistSearchPlaceholder": {
+    "message": "재생목록 검색…"
+  },
   "playlistShowDuplicates": {
     "message": "중복 표시"
   },
@@ -5989,6 +6052,9 @@
   "quickLinksEditTitle": {
     "message": "링크 편집"
   },
+  "quickLinksEditorPlaceholder": {
+    "message": "시청 기록 | /feed/history\n나중에 볼 동영상 | /playlist?list=WL"
+  },
   "quickLinksEmptyCopy": {
     "message": "자주 가는 곳을 몇 개 추가하면 이 런처가 더 빠른 시작점이 됩니다."
   },
@@ -6163,11 +6229,35 @@
   "refreshFilterListBtn": {
     "message": "지금 목록 새로 고침"
   },
+  "relativeAgeToday": {
+    "message": "오늘"
+  },
+  "relativeAgeTomorrow": {
+    "message": "내일"
+  },
+  "relativeAgeYesterday": {
+    "message": "어제"
+  },
   "replayChatDensityAria": {
     "message": "이 동영상의 채팅 활동입니다. 차트를 클릭하면 해당 위치로 이동합니다."
   },
   "replayChatDensityTitle": {
     "message": "채팅 활동. 클릭하면 이동합니다."
+  },
+  "resBadgeDesc4k": {
+    "message": "4K 동영상 화질"
+  },
+  "resBadgeDesc8k": {
+    "message": "8K 동영상 화질"
+  },
+  "resBadgeDescHd": {
+    "message": "HD 동영상 화질"
+  },
+  "resBadgeDescQhd": {
+    "message": "Quad HD 동영상 화질"
+  },
+  "resBadgeDescSd": {
+    "message": "표준 화질 (SD)"
   },
   "resetBtn": {
     "message": "재설정"
@@ -6389,6 +6479,15 @@
   },
   "screenshotSaving": {
     "message": "스크린샷 저장 중…"
+  },
+  "searchSortRating": {
+    "message": "평점"
+  },
+  "searchSortUploadDate": {
+    "message": "업로드 날짜"
+  },
+  "searchSortViewCount": {
+    "message": "조회수"
   },
   "searchWatchClose": {
     "message": "검색 결과 닫기"
@@ -9181,6 +9280,9 @@
   "transcriptRetryableHelp": {
     "message": "YouTube에서 아직 자막을 준비 중일 수 있습니다. 잠시 후 다시 시도하세요."
   },
+  "transcriptSearchIndexPlaceholder": {
+    "message": "방문한 모든 동영상에서 문구 검색…"
+  },
   "transcriptSearchNoMatchesTpl": {
     "message": "\"{query}\"와(과) 일치하는 스크립트가 없습니다."
   },
@@ -9381,6 +9483,18 @@
   },
   "updateYtdlpBtn": {
     "message": "yt-dlp 업데이트"
+  },
+  "videoFlipBoth": {
+    "message": "모두"
+  },
+  "videoFlipHorizontal": {
+    "message": "좌우 반전"
+  },
+  "videoFlipNone": {
+    "message": "없음"
+  },
+  "videoFlipVertical": {
+    "message": "상하 반전"
   },
   "videoHiderAddAllowedChannelCopy": {
     "message": "채널 URL, 핸들 또는 채널 ID를 붙여넣으세요. 허용 목록 모드에서는 이 목록에 있는 채널만 필터링됩니다. 목록이 비어 있어도 안전하며 채널 필터가 적용되지 않습니다."
@@ -10278,6 +10392,18 @@
   },
   "videoNotesTitle": {
     "message": "동영상 메모"
+  },
+  "videoRotation0": {
+    "message": "0° (기본)"
+  },
+  "videoRotation180": {
+    "message": "180° (반전)"
+  },
+  "videoRotation270": {
+    "message": "270° (반시계 방향 90°)"
+  },
+  "videoRotation90": {
+    "message": "시계 방향 90°"
   },
   "visualFiltersButtonTitle": {
     "message": "시각 필터 (YTKit)"

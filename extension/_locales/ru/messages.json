@@ -194,8 +194,23 @@
   "antiAdblockTitle": {
     "message": "Проверка воспроизведения YouTube"
   },
+  "astraContextCopyCardUrl": {
+    "message": "Копировать URL карточки"
+  },
+  "astraContextCopyTimestamp": {
+    "message": "Копировать ссылку с меткой времени"
+  },
+  "astraContextCopyVideoUrl": {
+    "message": "Копировать URL видео"
+  },
+  "astraContextHideChannel": {
+    "message": "Скрыть этот канал"
+  },
   "astraContextMenuAria": {
     "message": "Действия Astra"
+  },
+  "astraContextOpenTranscript": {
+    "message": "Открыть расшифровку"
   },
   "audioOnlyActive": {
     "message": "Только звук"
@@ -606,6 +621,9 @@
   "commentDuplicateShowTpl": {
     "message": "Показать похожие комментарии: {count}"
   },
+  "commentFilterRulesPlaceholder": {
+    "message": "@имя-канала\nспам-фраза\n!оставить это"
+  },
   "commentHeatLikesTplOne": {
     "message": "Лайков: {count}"
   },
@@ -798,6 +816,18 @@
   "commonUntitled": {
     "message": "Без названия"
   },
+  "contextMenuDownloadAudioMp3": {
+    "message": "Скачать аудио (MP3)"
+  },
+  "contextMenuDownloadOptions": {
+    "message": "Параметры загрузки…"
+  },
+  "contextMenuDownloadVideoMp4": {
+    "message": "Скачать видео (MP4)"
+  },
+  "contextMenuInstallDownloader": {
+    "message": "Установить Astra Downloader"
+  },
   "contextMenuLocalDownloadsTitle": {
     "message": "Локальные загрузки"
   },
@@ -842,6 +872,9 @@
   },
   "copyVideoTitleIdle": {
     "message": "Копировать название видео"
+  },
+  "customCssPlaceholder": {
+    "message": "/* Добавьте правила CSS здесь */"
   },
   "dataFlowActive": {
     "message": "активен"
@@ -909,6 +942,24 @@
   "dataMgmtAria": {
     "message": "Управление данными"
   },
+  "deArrowCache12h": {
+    "message": "12 часов"
+  },
+  "deArrowCache1h": {
+    "message": "1 час"
+  },
+  "deArrowCache24h": {
+    "message": "24 часа"
+  },
+  "deArrowCache3d": {
+    "message": "3 дня"
+  },
+  "deArrowCache4h": {
+    "message": "4 часа"
+  },
+  "deArrowCacheNone": {
+    "message": "Без кэша"
+  },
   "deArrowCasualIgnored": {
     "message": "Не учитывается"
   },
@@ -947,6 +998,12 @@
   },
   "deArrowTitleReplacedTpl": {
     "message": "Название заменено DeArrow: {title}"
+  },
+  "deArrowTitleSentenceCase": {
+    "message": "Как в предложении"
+  },
+  "deArrowTitleTitleCase": {
+    "message": "Как в заголовке"
   },
   "diagnosticsMenuCopyFailed": {
     "message": "Не удалось скопировать диагностику. Откройте настройки и нажмите кнопку с жуком внизу боковой панели."
@@ -1764,6 +1821,9 @@
   },
   "dlWatchActionLabel": {
     "message": "Скачать"
+  },
+  "downloadQualityBest": {
+    "message": "Лучшее доступное"
   },
   "dualSubtitleLanguageAuto": {
     "message": "Альтернативный язык автоматически"
@@ -5701,6 +5761,9 @@
   "playlistSearchItemCountTplOther": {
     "message": "Элементов: {count}"
   },
+  "playlistSearchPlaceholder": {
+    "message": "Поиск по плейлисту…"
+  },
   "playlistShowDuplicates": {
     "message": "Показать дубликаты"
   },
@@ -5989,6 +6052,9 @@
   "quickLinksEditTitle": {
     "message": "Изменить ссылки"
   },
+  "quickLinksEditorPlaceholder": {
+    "message": "История | /feed/history\nСмотреть позже | /playlist?list=WL"
+  },
   "quickLinksEmptyCopy": {
     "message": "Добавьте несколько адресов, чтобы этот лаунчер стал быстрой отправной точкой."
   },
@@ -6163,11 +6229,35 @@
   "refreshFilterListBtn": {
     "message": "Обновить список"
   },
+  "relativeAgeToday": {
+    "message": "Сегодня"
+  },
+  "relativeAgeTomorrow": {
+    "message": "Завтра"
+  },
+  "relativeAgeYesterday": {
+    "message": "Вчера"
+  },
   "replayChatDensityAria": {
     "message": "Активность чата в этом видео. Нажмите на график, чтобы перемотать."
   },
   "replayChatDensityTitle": {
     "message": "Активность чата. Нажмите для перемотки."
+  },
+  "resBadgeDesc4k": {
+    "message": "Качество видео 4K"
+  },
+  "resBadgeDesc8k": {
+    "message": "Качество видео 8K"
+  },
+  "resBadgeDescHd": {
+    "message": "Качество видео HD"
+  },
+  "resBadgeDescQhd": {
+    "message": "Качество видео Quad HD"
+  },
+  "resBadgeDescSd": {
+    "message": "Стандартное качество видео (SD)"
   },
   "resetBtn": {
     "message": "Сбросить"
@@ -6389,6 +6479,15 @@
   },
   "screenshotSaving": {
     "message": "Сохранение снимка…"
+  },
+  "searchSortRating": {
+    "message": "Рейтинг"
+  },
+  "searchSortUploadDate": {
+    "message": "Дата загрузки"
+  },
+  "searchSortViewCount": {
+    "message": "Число просмотров"
   },
   "searchWatchClose": {
     "message": "Закрыть результаты поиска"
@@ -9181,6 +9280,9 @@
   "transcriptRetryableHelp": {
     "message": "Возможно, YouTube ещё готовит субтитры. Повторите попытку через несколько секунд."
   },
+  "transcriptSearchIndexPlaceholder": {
+    "message": "Найти фразы во всех просмотренных видео…"
+  },
   "transcriptSearchNoMatchesTpl": {
     "message": "Нет расшифровок по запросу «{query}»."
   },
@@ -9381,6 +9483,18 @@
   },
   "updateYtdlpBtn": {
     "message": "Обновить yt-dlp"
+  },
+  "videoFlipBoth": {
+    "message": "Оба"
+  },
+  "videoFlipHorizontal": {
+    "message": "По горизонтали"
+  },
+  "videoFlipNone": {
+    "message": "Нет"
+  },
+  "videoFlipVertical": {
+    "message": "По вертикали"
   },
   "videoHiderAddAllowedChannelCopy": {
     "message": "Вставьте URL канала, имя пользователя (@handle) или ID канала. Режим списка разрешённых фильтрует только каналы из этого списка. Пустой список безопасен и не применяет фильтрацию по каналам."
@@ -10278,6 +10392,18 @@
   },
   "videoNotesTitle": {
     "message": "Заметки видео"
+  },
+  "videoRotation0": {
+    "message": "0° (обычно)"
+  },
+  "videoRotation180": {
+    "message": "180° (перевернуть)"
+  },
+  "videoRotation270": {
+    "message": "270° (90° против часовой стрелки)"
+  },
+  "videoRotation90": {
+    "message": "90° по часовой стрелке"
   },
   "visualFiltersButtonTitle": {
     "message": "Визуальные фильтры (YTKit)"

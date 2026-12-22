@@ -194,8 +194,23 @@
   "antiAdblockTitle": {
     "message": "فحص تشغيل YouTube"
   },
+  "astraContextCopyCardUrl": {
+    "message": "نسخ رابط البطاقة"
+  },
+  "astraContextCopyTimestamp": {
+    "message": "نسخ رابط الطابع الزمني"
+  },
+  "astraContextCopyVideoUrl": {
+    "message": "نسخ رابط الفيديو"
+  },
+  "astraContextHideChannel": {
+    "message": "إخفاء هذه القناة"
+  },
   "astraContextMenuAria": {
     "message": "إجراءات Astra"
+  },
+  "astraContextOpenTranscript": {
+    "message": "فتح النص التفريغي"
   },
   "audioOnlyActive": {
     "message": "الصوت فقط"
@@ -606,6 +621,9 @@
   "commentDuplicateShowTpl": {
     "message": "إظهار {count} من التعليقات المتشابهة"
   },
+  "commentFilterRulesPlaceholder": {
+    "message": "@اسم-القناة\nعبارة مزعجة\n!احتفظ بهذا"
+  },
   "commentHeatLikesTplOne": {
     "message": "إعجاب واحد ({count})"
   },
@@ -798,6 +816,18 @@
   "commonUntitled": {
     "message": "بلا عنوان"
   },
+  "contextMenuDownloadAudioMp3": {
+    "message": "تنزيل الصوت (MP3)"
+  },
+  "contextMenuDownloadOptions": {
+    "message": "خيارات التنزيل…"
+  },
+  "contextMenuDownloadVideoMp4": {
+    "message": "تنزيل الفيديو (MP4)"
+  },
+  "contextMenuInstallDownloader": {
+    "message": "تثبيت Astra Downloader"
+  },
   "contextMenuLocalDownloadsTitle": {
     "message": "التنزيلات المحلية"
   },
@@ -842,6 +872,9 @@
   },
   "copyVideoTitleIdle": {
     "message": "نسخ عنوان الفيديو"
+  },
+  "customCssPlaceholder": {
+    "message": "/* أضف قواعد CSS هنا */"
   },
   "dataFlowActive": {
     "message": "نشط"
@@ -909,6 +942,24 @@
   "dataMgmtAria": {
     "message": "إدارة البيانات"
   },
+  "deArrowCache12h": {
+    "message": "12 ساعة"
+  },
+  "deArrowCache1h": {
+    "message": "ساعة واحدة"
+  },
+  "deArrowCache24h": {
+    "message": "24 ساعة"
+  },
+  "deArrowCache3d": {
+    "message": "3 أيام"
+  },
+  "deArrowCache4h": {
+    "message": "4 ساعات"
+  },
+  "deArrowCacheNone": {
+    "message": "بلا ذاكرة مؤقتة"
+  },
   "deArrowCasualIgnored": {
     "message": "متجاهَل"
   },
@@ -947,6 +998,12 @@
   },
   "deArrowTitleReplacedTpl": {
     "message": "استبدل DeArrow العنوان: {title}"
+  },
+  "deArrowTitleSentenceCase": {
+    "message": "حالة الجملة"
+  },
+  "deArrowTitleTitleCase": {
+    "message": "حالة العنوان"
   },
   "diagnosticsMenuCopyFailed": {
     "message": "تعذّر نسخ التشخيص. افتح لوحة الإعدادات واستخدم زر الخطأ أسفل الشريط الجانبي."
@@ -1764,6 +1821,9 @@
   },
   "dlWatchActionLabel": {
     "message": "تنزيل"
+  },
+  "downloadQualityBest": {
+    "message": "أفضل جودة متاحة"
   },
   "dualSubtitleLanguageAuto": {
     "message": "لغة بديلة تلقائية"
@@ -5701,6 +5761,9 @@
   "playlistSearchItemCountTplOther": {
     "message": "{count} عناصر"
   },
+  "playlistSearchPlaceholder": {
+    "message": "البحث في قائمة التشغيل…"
+  },
   "playlistShowDuplicates": {
     "message": "إظهار المكررات"
   },
@@ -5989,6 +6052,9 @@
   "quickLinksEditTitle": {
     "message": "تحرير الروابط"
   },
+  "quickLinksEditorPlaceholder": {
+    "message": "السجل | /feed/history\nالمشاهدة لاحقاً | /playlist?list=WL"
+  },
   "quickLinksEmptyCopy": {
     "message": "أضف بعض الوجهات ليصبح هذا المشغّل نقطة انطلاق أسرع."
   },
@@ -6163,11 +6229,35 @@
   "refreshFilterListBtn": {
     "message": "تحديث القائمة الآن"
   },
+  "relativeAgeToday": {
+    "message": "اليوم"
+  },
+  "relativeAgeTomorrow": {
+    "message": "غداً"
+  },
+  "relativeAgeYesterday": {
+    "message": "أمس"
+  },
   "replayChatDensityAria": {
     "message": "نشاط الدردشة عبر هذا الفيديو. انقر على المخطط للانتقال."
   },
   "replayChatDensityTitle": {
     "message": "نشاط الدردشة. انقر للانتقال."
+  },
+  "resBadgeDesc4k": {
+    "message": "جودة فيديو 4K"
+  },
+  "resBadgeDesc8k": {
+    "message": "جودة فيديو 8K"
+  },
+  "resBadgeDescHd": {
+    "message": "جودة فيديو HD"
+  },
+  "resBadgeDescQhd": {
+    "message": "جودة فيديو Quad HD"
+  },
+  "resBadgeDescSd": {
+    "message": "جودة فيديو قياسية (SD)"
   },
   "resetBtn": {
     "message": "إعادة تعيين"
@@ -6389,6 +6479,15 @@
   },
   "screenshotSaving": {
     "message": "جارٍ حفظ لقطة الشاشة…"
+  },
+  "searchSortRating": {
+    "message": "التقييم"
+  },
+  "searchSortUploadDate": {
+    "message": "تاريخ التحميل"
+  },
+  "searchSortViewCount": {
+    "message": "عدد المشاهدات"
   },
   "searchWatchClose": {
     "message": "إغلاق نتائج البحث"
@@ -9181,6 +9280,9 @@
   "transcriptRetryableHelp": {
     "message": "ربما لا يزال YouTube يجهّز التسميات التوضيحية. حاول مجددًا بعد لحظات."
   },
+  "transcriptSearchIndexPlaceholder": {
+    "message": "ابحث عن عبارات عبر كل فيديو زرته…"
+  },
   "transcriptSearchNoMatchesTpl": {
     "message": "لا توجد نصوص مطابقة لـ \"{query}\"."
   },
@@ -9381,6 +9483,18 @@
   },
   "updateYtdlpBtn": {
     "message": "تحديث yt-dlp"
+  },
+  "videoFlipBoth": {
+    "message": "كلاهما"
+  },
+  "videoFlipHorizontal": {
+    "message": "أفقي"
+  },
+  "videoFlipNone": {
+    "message": "بلا"
+  },
+  "videoFlipVertical": {
+    "message": "عمودي"
   },
   "videoHiderAddAllowedChannelCopy": {
     "message": "الصق رابط قناة أو معرّفها أو رمزها. وضع القائمة المسموح بها يصفّي القنوات الموجودة في هذه القائمة فقط. القائمة الفارغة آمنة ولا تطبّق أي تصفية للقنوات."
@@ -10278,6 +10392,18 @@
   },
   "videoNotesTitle": {
     "message": "ملاحظات الفيديو"
+  },
+  "videoRotation0": {
+    "message": "0° (عادي)"
+  },
+  "videoRotation180": {
+    "message": "180° (قلب)"
+  },
+  "videoRotation270": {
+    "message": "270° (90° عكس عقارب الساعة)"
+  },
+  "videoRotation90": {
+    "message": "90° باتجاه عقارب الساعة"
   },
   "visualFiltersButtonTitle": {
     "message": "الفلاتر المرئية (YTKit)"

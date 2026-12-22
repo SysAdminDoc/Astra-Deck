@@ -278,8 +278,9 @@ test('watchTimeTracker rebases an external ledger without dropping pending local
         'STORAGE_KEYS',
         'sanitizeWatchTimeStats',
         'StorageManager',
+        't',
         '"use strict"; return (' + objectLiteral + ');'
-    )({ watchTime: storageKey }, sanitizeWatchTimeStats, StorageManager);
+    )({ watchTime: storageKey }, sanitizeWatchTimeStats, StorageManager, (_k, fb) => fb);
 
     const stats = tracker._getStats();
     tracker._lastPersist = Date.now();
@@ -406,6 +407,7 @@ test('perChannelSpeed removes 1x overrides and saves navigation against the outg
         'isProgrammaticPlaybackRateChange',
         'setProgrammaticPlaybackRate',
         'isLiveStreamPlaying',
+        't',
         '"use strict"; return (' + objectLiteral + ');'
     )(
         { WATCH: 'watch' },
@@ -422,7 +424,8 @@ test('perChannelSpeed removes 1x overrides and saves navigation against the outg
         () => {},
         () => false,
         (videoEl, rate) => { videoEl.playbackRate = rate; },
-        () => false
+        () => false,
+        (_k, fb) => fb
     );
 
     feature.init();

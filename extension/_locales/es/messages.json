@@ -194,8 +194,23 @@
   "antiAdblockTitle": {
     "message": "Comprobación de reproducción de YouTube"
   },
+  "astraContextCopyCardUrl": {
+    "message": "Copiar URL de la tarjeta"
+  },
+  "astraContextCopyTimestamp": {
+    "message": "Copiar enlace con marca de tiempo"
+  },
+  "astraContextCopyVideoUrl": {
+    "message": "Copiar URL del video"
+  },
+  "astraContextHideChannel": {
+    "message": "Ocultar este canal"
+  },
   "astraContextMenuAria": {
     "message": "Acciones de Astra"
+  },
+  "astraContextOpenTranscript": {
+    "message": "Abrir transcripción"
   },
   "audioOnlyActive": {
     "message": "Solo audio"
@@ -606,6 +621,9 @@
   "commentDuplicateShowTpl": {
     "message": "Mostrar {count} comentarios similares"
   },
+  "commentFilterRulesPlaceholder": {
+    "message": "@nombre-canal\nfrase de spam\n!conservar esto"
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} Me gusta"
   },
@@ -798,6 +816,18 @@
   "commonUntitled": {
     "message": "Sin título"
   },
+  "contextMenuDownloadAudioMp3": {
+    "message": "Descargar audio (MP3)"
+  },
+  "contextMenuDownloadOptions": {
+    "message": "Opciones de descarga…"
+  },
+  "contextMenuDownloadVideoMp4": {
+    "message": "Descargar video (MP4)"
+  },
+  "contextMenuInstallDownloader": {
+    "message": "Instalar Astra Downloader"
+  },
   "contextMenuLocalDownloadsTitle": {
     "message": "Descargas locales"
   },
@@ -842,6 +872,9 @@
   },
   "copyVideoTitleIdle": {
     "message": "Copiar título del video"
+  },
+  "customCssPlaceholder": {
+    "message": "/* Añade reglas CSS aquí */"
   },
   "dataFlowActive": {
     "message": "activo"
@@ -909,6 +942,24 @@
   "dataMgmtAria": {
     "message": "Gestión de datos"
   },
+  "deArrowCache12h": {
+    "message": "12 horas"
+  },
+  "deArrowCache1h": {
+    "message": "1 hora"
+  },
+  "deArrowCache24h": {
+    "message": "24 horas"
+  },
+  "deArrowCache3d": {
+    "message": "3 días"
+  },
+  "deArrowCache4h": {
+    "message": "4 horas"
+  },
+  "deArrowCacheNone": {
+    "message": "Sin caché"
+  },
   "deArrowCasualIgnored": {
     "message": "Ignorado"
   },
@@ -947,6 +998,12 @@
   },
   "deArrowTitleReplacedTpl": {
     "message": "Título reemplazado por DeArrow: {title}"
+  },
+  "deArrowTitleSentenceCase": {
+    "message": "Tipo oración"
+  },
+  "deArrowTitleTitleCase": {
+    "message": "Tipo título"
   },
   "diagnosticsMenuCopyFailed": {
     "message": "No se pudo copiar el diagnóstico. Abre los ajustes y usa el botón de error al pie de la barra lateral."
@@ -1764,6 +1821,9 @@
   },
   "dlWatchActionLabel": {
     "message": "Descargar"
+  },
+  "downloadQualityBest": {
+    "message": "Mejor disponible"
   },
   "dualSubtitleLanguageAuto": {
     "message": "Idioma alternativo automático"
@@ -5701,6 +5761,9 @@
   "playlistSearchItemCountTplOther": {
     "message": "{count} elementos"
   },
+  "playlistSearchPlaceholder": {
+    "message": "Buscar en la lista…"
+  },
   "playlistShowDuplicates": {
     "message": "Mostrar duplicados"
   },
@@ -5989,6 +6052,9 @@
   "quickLinksEditTitle": {
     "message": "Editar enlaces"
   },
+  "quickLinksEditorPlaceholder": {
+    "message": "Historial | /feed/history\nVer más tarde | /playlist?list=WL"
+  },
   "quickLinksEmptyCopy": {
     "message": "Añade algunos destinos para convertir este lanzador en un punto de partida más rápido."
   },
@@ -6163,11 +6229,35 @@
   "refreshFilterListBtn": {
     "message": "Actualizar lista ahora"
   },
+  "relativeAgeToday": {
+    "message": "Hoy"
+  },
+  "relativeAgeTomorrow": {
+    "message": "Mañana"
+  },
+  "relativeAgeYesterday": {
+    "message": "Ayer"
+  },
   "replayChatDensityAria": {
     "message": "Actividad del chat a lo largo de este video. Haz clic en el gráfico para saltar."
   },
   "replayChatDensityTitle": {
     "message": "Actividad del chat. Haz clic para saltar."
+  },
+  "resBadgeDesc4k": {
+    "message": "Calidad de video 4K"
+  },
+  "resBadgeDesc8k": {
+    "message": "Calidad de video 8K"
+  },
+  "resBadgeDescHd": {
+    "message": "Calidad de video HD"
+  },
+  "resBadgeDescQhd": {
+    "message": "Calidad de video Quad HD"
+  },
+  "resBadgeDescSd": {
+    "message": "Calidad de video estándar (SD)"
   },
   "resetBtn": {
     "message": "Restablecer"
@@ -6389,6 +6479,15 @@
   },
   "screenshotSaving": {
     "message": "Guardando captura…"
+  },
+  "searchSortRating": {
+    "message": "Calificación"
+  },
+  "searchSortUploadDate": {
+    "message": "Fecha de subida"
+  },
+  "searchSortViewCount": {
+    "message": "Número de vistas"
   },
   "searchWatchClose": {
     "message": "Cerrar resultados de búsqueda"
@@ -9181,6 +9280,9 @@
   "transcriptRetryableHelp": {
     "message": "Es posible que YouTube aún esté preparando los subtítulos. Inténtalo de nuevo en un momento."
   },
+  "transcriptSearchIndexPlaceholder": {
+    "message": "Buscar frases en todos los videos que visitaste…"
+  },
   "transcriptSearchNoMatchesTpl": {
     "message": "Ninguna transcripción coincide con «{query}»."
   },
@@ -9381,6 +9483,18 @@
   },
   "updateYtdlpBtn": {
     "message": "Actualizar yt-dlp"
+  },
+  "videoFlipBoth": {
+    "message": "Ambos"
+  },
+  "videoFlipHorizontal": {
+    "message": "Volteo horizontal"
+  },
+  "videoFlipNone": {
+    "message": "Ninguno"
+  },
+  "videoFlipVertical": {
+    "message": "Volteo vertical"
   },
   "videoHiderAddAllowedChannelCopy": {
     "message": "Pega la URL, el handle o el ID de un canal. Solo los canales de esta lista se filtran en modo de lista de permitidos; una lista vacía es segura y no aplica ningún filtro de canal."
@@ -10278,6 +10392,18 @@
   },
   "videoNotesTitle": {
     "message": "Notas de vídeo"
+  },
+  "videoRotation0": {
+    "message": "0° (sin rotación)"
+  },
+  "videoRotation180": {
+    "message": "180° (invertido)"
+  },
+  "videoRotation270": {
+    "message": "270° (90° en sentido antihorario)"
+  },
+  "videoRotation90": {
+    "message": "90° en sentido horario"
   },
   "visualFiltersButtonTitle": {
     "message": "Filtros visuales (YTKit)"

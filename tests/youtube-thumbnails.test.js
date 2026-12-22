@@ -328,6 +328,7 @@ function startFeature(feature) {
 
 function stubDeps(overrides = {}) {
     return {
+        t: (_k, fb) => fb,
         parseThumbnailUrl: () => null,
         buildOEmbedUrl: (videoId) => 'https://www.youtube.com/oembed?id=' + videoId,
         parseOEmbedMetadata: () => ({ title: 'x' }),

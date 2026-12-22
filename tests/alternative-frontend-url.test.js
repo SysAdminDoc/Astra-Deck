@@ -32,9 +32,9 @@ function featureLiteral(featureId) {
 }
 
 function loadFeature(settings) {
-    return Function('appState', 'getVideoId', 'PageTypes', 'addNavigateRule', 'removeNavigateRule',
+    return Function('appState', 'getVideoId', 'PageTypes', 'addNavigateRule', 'removeNavigateRule', 't',
         '"use strict"; return (' + featureLiteral('openInAlternativeFrontend') + ');')(
-        { settings }, () => 'dQw4w9WgXcQ', { WATCH: 'watch' }, () => {}, () => {}
+        { settings }, () => 'dQw4w9WgXcQ', { WATCH: 'watch' }, () => {}, () => {}, (_k, fb) => fb
     );
 }
 

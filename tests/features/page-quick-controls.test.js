@@ -35,7 +35,7 @@ function openModal({ page, pageType, features, settings, save = () => ({ ok: tru
     const appState = { settings: { ...settings } };
     const saved = [];
     const toasts = [];
-    const tables = loadDeclarations(PAGE_MODAL_TABLES);
+    const tables = loadDeclarations(PAGE_MODAL_TABLES, { t: (_k, fb) => fb });
     const api = loadUserscriptDeclarations(MODAL_FUNCTIONS, {
         document: documentRef,
         features,
@@ -80,7 +80,7 @@ const click = (row) => row.listeners.get('click').values().next().value({});
 const change = (select) => select.listeners.get('change').values().next().value({});
 
 test('every Quick Controls row names a real feature it can actually set', () => {
-    const { PAGE_MODAL_CONFIG } = loadDeclarations(['PAGE_MODAL_CONFIG']);
+    const { PAGE_MODAL_CONFIG } = loadDeclarations(['PAGE_MODAL_CONFIG'], { t: (_k, fb) => fb });
     const sources = featureSources();
     const settingTypes = new Map(schema.SETTINGS_SCHEMA.map((entry) => [entry.key, entry.type]));
     const icons = fs.readFileSync(path.join(EXTENSION_DIR, 'core', 'icons.js'), 'utf8');
@@ -106,7 +106,7 @@ test('every Quick Controls row names a real feature it can actually set', () => 
 test('every name the panel shows is a message every catalogue translates', () => {
     // t() falls back to the English in the code, so a key missing from the
     // catalogues would never fail anywhere; it would just stay English.
-    const { PAGE_MODAL_CONFIG, PAGE_MODAL_SECTIONS, PAGE_MODAL_PAGE_NAMES } = loadDeclarations(PAGE_MODAL_TABLES);
+    const { PAGE_MODAL_CONFIG, PAGE_MODAL_SECTIONS, PAGE_MODAL_PAGE_NAMES } = loadDeclarations(PAGE_MODAL_TABLES, { t: (_k, fb) => fb });
     const used = new Map();
     for (const rows of Object.values(PAGE_MODAL_CONFIG)) {
         for (const row of rows) {
@@ -208,7 +208,7 @@ test('arrowing through the dropdown saves every step in order and never disables
 });
 
 test('Subscriptions groups DeArrow, the layout and the feed filters under headings', () => {
-    const { PAGE_MODAL_CONFIG } = loadDeclarations(['PAGE_MODAL_CONFIG']);
+    const { PAGE_MODAL_CONFIG } = loadDeclarations(['PAGE_MODAL_CONFIG'], { t: (_k, fb) => fb });
     const ids = [...PAGE_MODAL_CONFIG.subs].map(({ id }) => id);
     for (const id of ['subscriptionsGrid', 'fullWidthSubscriptions', 'hideVideosFromHome', 'deArrow', 'hidePlannedLivestreams', 'removeAllShorts', 'hideWatchedVideos']) {
         assert.ok(ids.includes(id), `Subscriptions Quick Controls must offer ${id}`);
@@ -231,7 +231,7 @@ test('Subscriptions groups DeArrow, the layout and the feed filters under headin
 });
 
 test('a page with one group shows its rows without a heading', () => {
-    const { PAGE_MODAL_CONFIG } = loadDeclarations(['PAGE_MODAL_CONFIG']);
+    const { PAGE_MODAL_CONFIG } = loadDeclarations(['PAGE_MODAL_CONFIG'], { t: (_k, fb) => fb });
     const features = PAGE_MODAL_CONFIG.channel.map(({ id }) => ({ id, name: id }));
     const { documentRef, rows } = openModal({ page: 'channel', pageType: 'channel', features, settings: {} });
     assert.equal(rows.size, PAGE_MODAL_CONFIG.channel.length);
@@ -241,7 +241,7 @@ test('a page with one group shows its rows without a heading', () => {
 });
 
 test('the scheduled-streams row shows them again and DeArrow switches off from the Subscriptions page', async () => {
-    const { PAGE_MODAL_CONFIG } = loadDeclarations(['PAGE_MODAL_CONFIG']);
+    const { PAGE_MODAL_CONFIG } = loadDeclarations(['PAGE_MODAL_CONFIG'], { t: (_k, fb) => fb });
     const calls = [];
     const features = PAGE_MODAL_CONFIG.subs.map(({ id }) => ({
         id,

@@ -224,6 +224,7 @@ test('autoSubtitles runtime switches from active ASR to preferred manual track a
     };
 
     const sandbox = {
+        t: (_k, fb) => fb,
         appState: { settings: { autoSubtitleLang: 'ja, en' } },
         DebugManager: { log() {} },
         isWatchPagePath: () => true,

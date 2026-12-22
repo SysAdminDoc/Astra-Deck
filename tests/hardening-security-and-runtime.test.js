@@ -1511,17 +1511,17 @@ test('storageQuotaLRU._prune no longer references the dead deArrowCache key', ()
 
 test('storageQuotaLRU description names every top-level cache it prunes', () => {
     const pruneStart = ytkitSource.indexOf("id: 'storageQuotaLRU'");
-    const pruneBlock = ytkitSource.slice(pruneStart, pruneStart + 500);
+    const pruneBlock = ytkitSource.slice(pruneStart, pruneStart + 700);
     // Pre-fix: description claimed to cover 'deArrowCache' (never existed).
-    assert.doesNotMatch(pruneBlock, /description:\s*['"][^'"]*deArrowCache/,
+    assert.doesNotMatch(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*deArrowCache/,
         'Description must not reference the dead deArrowCache key');
-    assert.match(pruneBlock, /description:\s*['"][^'"]*da_branding_cache/,
+    assert.match(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*da_branding_cache/,
         'Description must name the real da_branding_cache top-level key so users can audit what the sweep actually touches');
-    assert.match(pruneBlock, /description:\s*['"][^'"]*sb_segments_cache/,
+    assert.match(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*sb_segments_cache/,
         'Description must name the SponsorBlock segment cache key so users can audit quota pruning');
-    assert.match(pruneBlock, /description:\s*['"][^'"]*ytkit-hidden-videos/,
+    assert.match(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*ytkit-hidden-videos/,
         'Description must name the real hidden-video storage key');
-    assert.match(pruneBlock, /description:\s*['"][^'"]*ytkit-blocked-channels/,
+    assert.match(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*ytkit-blocked-channels/,
         'Description must name the real blocked-channel storage key');
 });
 
@@ -3742,7 +3742,7 @@ test('volumeWheelMode uses passive:false wheel listener with preventDefault and 
 
 test('volumeWheelMode destroy() removes the wheel listener, HUD, hint, and style tag', () => {
     const start = ytkitSource.indexOf("id: 'volumeWheelMode'");
-    const block = ytkitSource.slice(start, start + 8000);
+    const block = ytkitSource.slice(start, start + 9500);
     const destroyIdx = block.indexOf('destroy()');
     const destroyBlock = block.slice(destroyIdx, destroyIdx + 1500);
     assert.match(destroyBlock, /removeEventListener\('wheel'/,

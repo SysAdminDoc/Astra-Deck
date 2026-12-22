@@ -194,8 +194,23 @@
   "antiAdblockTitle": {
     "message": "YouTube 播放检查"
   },
+  "astraContextCopyCardUrl": {
+    "message": "复制卡片链接"
+  },
+  "astraContextCopyTimestamp": {
+    "message": "复制带时间戳的链接"
+  },
+  "astraContextCopyVideoUrl": {
+    "message": "复制视频链接"
+  },
+  "astraContextHideChannel": {
+    "message": "隐藏此频道"
+  },
   "astraContextMenuAria": {
     "message": "Astra 操作"
+  },
+  "astraContextOpenTranscript": {
+    "message": "打开字幕文本"
   },
   "audioOnlyActive": {
     "message": "仅音频"
@@ -606,6 +621,9 @@
   "commentDuplicateShowTpl": {
     "message": "显示 {count} 条相似评论"
   },
+  "commentFilterRulesPlaceholder": {
+    "message": "@频道名称\n垃圾短语\n!保留此项"
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} 个赞"
   },
@@ -798,6 +816,18 @@
   "commonUntitled": {
     "message": "无标题"
   },
+  "contextMenuDownloadAudioMp3": {
+    "message": "下载音频 (MP3)"
+  },
+  "contextMenuDownloadOptions": {
+    "message": "下载选项…"
+  },
+  "contextMenuDownloadVideoMp4": {
+    "message": "下载视频 (MP4)"
+  },
+  "contextMenuInstallDownloader": {
+    "message": "安装 Astra Downloader"
+  },
   "contextMenuLocalDownloadsTitle": {
     "message": "本地下载"
   },
@@ -842,6 +872,9 @@
   },
   "copyVideoTitleIdle": {
     "message": "复制视频标题"
+  },
+  "customCssPlaceholder": {
+    "message": "/* 在此处添加 CSS 规则 */"
   },
   "dataFlowActive": {
     "message": "活跃"
@@ -909,6 +942,24 @@
   "dataMgmtAria": {
     "message": "数据管理"
   },
+  "deArrowCache12h": {
+    "message": "12 小时"
+  },
+  "deArrowCache1h": {
+    "message": "1 小时"
+  },
+  "deArrowCache24h": {
+    "message": "24 小时"
+  },
+  "deArrowCache3d": {
+    "message": "3 天"
+  },
+  "deArrowCache4h": {
+    "message": "4 小时"
+  },
+  "deArrowCacheNone": {
+    "message": "不缓存"
+  },
   "deArrowCasualIgnored": {
     "message": "已忽略"
   },
@@ -947,6 +998,12 @@
   },
   "deArrowTitleReplacedTpl": {
     "message": "标题已由 DeArrow 替换：{title}"
+  },
+  "deArrowTitleSentenceCase": {
+    "message": "句首字母大写"
+  },
+  "deArrowTitleTitleCase": {
+    "message": "标题大小写"
   },
   "diagnosticsMenuCopyFailed": {
     "message": "无法复制诊断信息。请打开设置面板，使用侧边栏底部的错误按钮。"
@@ -1764,6 +1821,9 @@
   },
   "dlWatchActionLabel": {
     "message": "下载"
+  },
+  "downloadQualityBest": {
+    "message": "最佳可用画质"
   },
   "dualSubtitleLanguageAuto": {
     "message": "自动选择备用语言"
@@ -5701,6 +5761,9 @@
   "playlistSearchItemCountTplOther": {
     "message": "{count} 项"
   },
+  "playlistSearchPlaceholder": {
+    "message": "搜索播放列表…"
+  },
   "playlistShowDuplicates": {
     "message": "显示重复项"
   },
@@ -5989,6 +6052,9 @@
   "quickLinksEditTitle": {
     "message": "编辑链接"
   },
+  "quickLinksEditorPlaceholder": {
+    "message": "历史记录 | /feed/history\n稍后观看 | /playlist?list=WL"
+  },
   "quickLinksEmptyCopy": {
     "message": "添加几个常用目的地，让这个启动器成为更快的起点。"
   },
@@ -6163,11 +6229,35 @@
   "refreshFilterListBtn": {
     "message": "立即刷新列表"
   },
+  "relativeAgeToday": {
+    "message": "今天"
+  },
+  "relativeAgeTomorrow": {
+    "message": "明天"
+  },
+  "relativeAgeYesterday": {
+    "message": "昨天"
+  },
   "replayChatDensityAria": {
     "message": "此视频的聊天活跃度。点击图表可跳转。"
   },
   "replayChatDensityTitle": {
     "message": "聊天活跃度。点击可跳转。"
+  },
+  "resBadgeDesc4k": {
+    "message": "4K 视频画质"
+  },
+  "resBadgeDesc8k": {
+    "message": "8K 视频画质"
+  },
+  "resBadgeDescHd": {
+    "message": "HD 视频画质"
+  },
+  "resBadgeDescQhd": {
+    "message": "Quad HD 视频画质"
+  },
+  "resBadgeDescSd": {
+    "message": "标清视频画质 (SD)"
   },
   "resetBtn": {
     "message": "重置"
@@ -6389,6 +6479,15 @@
   },
   "screenshotSaving": {
     "message": "正在保存截图…"
+  },
+  "searchSortRating": {
+    "message": "评分"
+  },
+  "searchSortUploadDate": {
+    "message": "上传日期"
+  },
+  "searchSortViewCount": {
+    "message": "观看次数"
   },
   "searchWatchClose": {
     "message": "关闭搜索结果"
@@ -9181,6 +9280,9 @@
   "transcriptRetryableHelp": {
     "message": "YouTube 可能仍在准备字幕。请稍后再试。"
   },
+  "transcriptSearchIndexPlaceholder": {
+    "message": "在所有访问过的视频中查找短语…"
+  },
   "transcriptSearchNoMatchesTpl": {
     "message": "没有与“{query}”匹配的字幕文本。"
   },
@@ -9381,6 +9483,18 @@
   },
   "updateYtdlpBtn": {
     "message": "更新 yt-dlp"
+  },
+  "videoFlipBoth": {
+    "message": "两者"
+  },
+  "videoFlipHorizontal": {
+    "message": "水平翻转"
+  },
+  "videoFlipNone": {
+    "message": "无"
+  },
+  "videoFlipVertical": {
+    "message": "垂直翻转"
   },
   "videoHiderAddAllowedChannelCopy": {
     "message": "粘贴频道网址、用户名或频道 ID。白名单模式只会过滤此列表中的频道；列表为空是安全的，不会应用任何频道过滤。"
@@ -10278,6 +10392,18 @@
   },
   "videoNotesTitle": {
     "message": "视频笔记"
+  },
+  "videoRotation0": {
+    "message": "0°（正常）"
+  },
+  "videoRotation180": {
+    "message": "180°（翻转）"
+  },
+  "videoRotation270": {
+    "message": "270°（逆时针 90°）"
+  },
+  "videoRotation90": {
+    "message": "顺时针 90°"
   },
   "visualFiltersButtonTitle": {
     "message": "视觉滤镜 (YTKit)"

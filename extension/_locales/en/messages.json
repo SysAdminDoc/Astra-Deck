@@ -194,8 +194,23 @@
   "antiAdblockTitle": {
     "message": "YouTube playback check"
   },
+  "astraContextCopyCardUrl": {
+    "message": "Copy card URL"
+  },
+  "astraContextCopyTimestamp": {
+    "message": "Copy timestamp link"
+  },
+  "astraContextCopyVideoUrl": {
+    "message": "Copy video URL"
+  },
+  "astraContextHideChannel": {
+    "message": "Hide this channel"
+  },
   "astraContextMenuAria": {
     "message": "Astra actions"
+  },
+  "astraContextOpenTranscript": {
+    "message": "Open transcript"
   },
   "audioOnlyActive": {
     "message": "Audio only"
@@ -611,6 +626,9 @@
   "commentDuplicateShowTpl": {
     "message": "Show {count} similar comments"
   },
+  "commentFilterRulesPlaceholder": {
+    "message": "@channel-name\nspam phrase\n!keep this"
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} like",
     "description": "Comment heat indicator tooltip for a comment with one like"
@@ -807,6 +825,18 @@
   "commonUntitled": {
     "message": "Untitled"
   },
+  "contextMenuDownloadAudioMp3": {
+    "message": "Download Audio (MP3)"
+  },
+  "contextMenuDownloadOptions": {
+    "message": "Download Options…"
+  },
+  "contextMenuDownloadVideoMp4": {
+    "message": "Download Video (MP4)"
+  },
+  "contextMenuInstallDownloader": {
+    "message": "Install Astra Downloader"
+  },
   "contextMenuLocalDownloadsTitle": {
     "message": "Local Downloads"
   },
@@ -851,6 +881,9 @@
   },
   "copyVideoTitleIdle": {
     "message": "Copy video title"
+  },
+  "customCssPlaceholder": {
+    "message": "/* Add CSS rules here */"
   },
   "dataFlowActive": {
     "message": "active"
@@ -918,6 +951,24 @@
   "dataMgmtAria": {
     "message": "Data management"
   },
+  "deArrowCache12h": {
+    "message": "12 hours"
+  },
+  "deArrowCache1h": {
+    "message": "1 hour"
+  },
+  "deArrowCache24h": {
+    "message": "24 hours"
+  },
+  "deArrowCache3d": {
+    "message": "3 days"
+  },
+  "deArrowCache4h": {
+    "message": "4 hours"
+  },
+  "deArrowCacheNone": {
+    "message": "No cache"
+  },
   "deArrowCasualIgnored": {
     "message": "Ignored"
   },
@@ -956,6 +1007,12 @@
   },
   "deArrowTitleReplacedTpl": {
     "message": "Title replaced by DeArrow: {title}"
+  },
+  "deArrowTitleSentenceCase": {
+    "message": "Sentence case"
+  },
+  "deArrowTitleTitleCase": {
+    "message": "Title Case"
   },
   "diagnosticsMenuCopyFailed": {
     "message": "Couldn't copy the diagnostics. Open the settings panel and use the bug button under the sidebar."
@@ -1775,6 +1832,9 @@
   },
   "dlWatchActionLabel": {
     "message": "Download"
+  },
+  "downloadQualityBest": {
+    "message": "Best Available"
   },
   "dualSubtitleLanguageAuto": {
     "message": "Automatic alternate language"
@@ -5729,6 +5789,9 @@
   "playlistSearchItemCountTplOther": {
     "message": "{count} items"
   },
+  "playlistSearchPlaceholder": {
+    "message": "Search playlist…"
+  },
   "playlistShowDuplicates": {
     "message": "Show Duplicates"
   },
@@ -6017,6 +6080,9 @@
   "quickLinksEditTitle": {
     "message": "Edit links"
   },
+  "quickLinksEditorPlaceholder": {
+    "message": "History | /feed/history\nWatch Later | /playlist?list=WL"
+  },
   "quickLinksEmptyCopy": {
     "message": "Add a few destinations to turn this launcher into a faster home base."
   },
@@ -6193,11 +6259,35 @@
   "refreshFilterListBtn": {
     "message": "Refresh list now"
   },
+  "relativeAgeToday": {
+    "message": "Today"
+  },
+  "relativeAgeTomorrow": {
+    "message": "Tomorrow"
+  },
+  "relativeAgeYesterday": {
+    "message": "Yesterday"
+  },
   "replayChatDensityAria": {
     "message": "Chat activity across this video. Click the chart to seek."
   },
   "replayChatDensityTitle": {
     "message": "Chat activity. Click to seek."
+  },
+  "resBadgeDesc4k": {
+    "message": "4K video quality"
+  },
+  "resBadgeDesc8k": {
+    "message": "8K video quality"
+  },
+  "resBadgeDescHd": {
+    "message": "HD video quality"
+  },
+  "resBadgeDescQhd": {
+    "message": "Quad HD video quality"
+  },
+  "resBadgeDescSd": {
+    "message": "Standard definition video quality"
   },
   "resetBtn": {
     "message": "Reset"
@@ -6428,6 +6518,15 @@
   },
   "screenshotSaving": {
     "message": "Saving screenshot…"
+  },
+  "searchSortRating": {
+    "message": "Rating"
+  },
+  "searchSortUploadDate": {
+    "message": "Upload Date"
+  },
+  "searchSortViewCount": {
+    "message": "View Count"
   },
   "searchWatchClose": {
     "message": "Close search results"
@@ -9298,6 +9397,9 @@
   "transcriptRetryableHelp": {
     "message": "YouTube may still be preparing the captions. Try again in a moment."
   },
+  "transcriptSearchIndexPlaceholder": {
+    "message": "Find phrases across every video you’ve visited…"
+  },
   "transcriptSearchNoMatchesTpl": {
     "message": "No transcripts matched \"{query}\"."
   },
@@ -9501,6 +9603,18 @@
   },
   "updateYtdlpBtn": {
     "message": "Update yt-dlp"
+  },
+  "videoFlipBoth": {
+    "message": "Both"
+  },
+  "videoFlipHorizontal": {
+    "message": "Horizontal"
+  },
+  "videoFlipNone": {
+    "message": "None"
+  },
+  "videoFlipVertical": {
+    "message": "Vertical"
   },
   "videoHiderAddAllowedChannelCopy": {
     "message": "Paste a channel URL, handle, or channel ID. Only channels in this list are filtered by allowlist mode; an empty list is safe and applies no channel filter."
@@ -10398,6 +10512,18 @@
   },
   "videoNotesTitle": {
     "message": "Video Notes"
+  },
+  "videoRotation0": {
+    "message": "0° (normal)"
+  },
+  "videoRotation180": {
+    "message": "180° (flip)"
+  },
+  "videoRotation270": {
+    "message": "270° (90° counter-clockwise)"
+  },
+  "videoRotation90": {
+    "message": "90° clockwise"
   },
   "visualFiltersButtonTitle": {
     "message": "Visual Filters (YTKit)"
