@@ -5275,6 +5275,155 @@ const ASTRA_DECK_BUILD = {
         return BUILD.optionalHostPermissions.some((declared) => patternCovers(declared, origin));
     }
 
+    let _consentQueue = Promise.resolve();
+    function promptOptionalHostConsent(origins) {
+        const list = Array.isArray(origins) ? origins.filter((origin) => typeof origin === 'string' && origin) : [];
+        if (!list.length) return Promise.resolve(true);
+
+        const runPrompt = () => new Promise((resolve) => {
+            let settled = false;
+            const finish = (approved) => {
+                if (settled) return;
+                settled = true;
+                resolve(Boolean(approved));
+            };
+
+            const doc = HOST_WINDOW?.document;
+            const body = doc?.body;
+            if (doc && body && typeof doc.createElement === 'function' && typeof body.appendChild === 'function') {
+                try {
+                    const prevFocus = doc.activeElement || null;
+                    const isDark = Boolean(doc.documentElement?.hasAttribute?.('dark'));
+                    const dialog = doc.createElement('dialog');
+                    dialog.id = 'ytkit-host-consent-dialog';
+                    dialog.setAttribute('aria-labelledby', 'ytkit-host-consent-title');
+                    dialog.setAttribute('aria-describedby', 'ytkit-host-consent-desc');
+                    dialog.style.cssText = [
+                        'padding:0',
+                        'border-radius:12px',
+                        `border:1px solid ${isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.2)'}`,
+                        `background:${isDark ? '#181a1f' : '#ffffff'}`,
+                        `color:${isDark ? '#f4f6fa' : '#0f172a'}`,
+                        'max-width:min(440px,calc(100vw - 32px))',
+                        'width:100%',
+                        'box-shadow:0 20px 56px rgba(0,0,0,0.45)',
+                        'font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif'
+                    ].join(';');
+
+                    const card = doc.createElement('div');
+                    card.style.cssText = 'padding:18px 20px;display:grid;gap:12px;';
+
+                    const title = doc.createElement('h2');
+                    title.id = 'ytkit-host-consent-title';
+                    title.style.cssText = 'margin:0;font-size:16px;font-weight:700;';
+                    title.textContent = hostText('optionalHostConsentTitle', 'Allow optional site access?');
+
+                    const desc = doc.createElement('p');
+                    desc.id = 'ytkit-host-consent-desc';
+                    desc.style.cssText = `margin:0;font-size:13px;color:${isDark ? 'rgba(244,246,250,0.78)' : '#334155'};`;
+                    desc.textContent = hostText(
+                        'optionalHostConsentDesc',
+                        'Astra Deck needs permission to send requests to the following site(s):'
+                    );
+
+                    const ul = doc.createElement('ul');
+                    ul.style.cssText = [
+                        'margin:0',
+                        'padding:10px 12px 10px 26px',
+                        'border-radius:8px',
+                        `background:${isDark ? 'rgba(255,255,255,0.06)' : '#f1f5f9'}`,
+                        'font:12px/1.6 ui-monospace,Cascadia Mono,Consolas,monospace',
+                        'word-break:break-all'
+                    ].join(';');
+                    for (const origin of list) {
+                        const li = doc.createElement('li');
+                        li.textContent = origin;
+                        ul.appendChild(li);
+                    }
+
+                    const actions = doc.createElement('div');
+                    actions.style.cssText = 'display:flex;justify-content:flex-end;gap:8px;margin-top:4px;';
+
+                    const denyBtn = doc.createElement('button');
+                    denyBtn.type = 'button';
+                    denyBtn.dataset.action = 'deny';
+                    denyBtn.textContent = hostText('commonCancel', 'Cancel');
+                    denyBtn.style.cssText = [
+                        'min-height:34px',
+                        'padding:6px 14px',
+                        'border-radius:8px',
+                        `border:1px solid ${isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.2)'}`,
+                        'background:transparent',
+                        'color:inherit',
+                        'font:600 13px/1 inherit',
+                        'cursor:pointer'
+                    ].join(';');
+
+                    const allowBtn = doc.createElement('button');
+                    allowBtn.type = 'button';
+                    allowBtn.dataset.action = 'allow';
+                    allowBtn.textContent = hostText('optionalHostConsentAllow', 'Allow');
+                    allowBtn.style.cssText = [
+                        'min-height:34px',
+                        'padding:6px 16px',
+                        'border-radius:8px',
+                        'border:1px solid transparent',
+                        'background:#cf352f',
+                        'color:#ffffff',
+                        'font:600 13px/1 inherit',
+                        'cursor:pointer'
+                    ].join(';');
+
+                    const cleanup = (approved) => {
+                        try { if (dialog.open && typeof dialog.close === 'function') dialog.close(); } catch (_) { /* reason: close may fail in minimal DOM mocks */ }
+                        try { dialog.remove?.(); } catch (_) { /* reason: cleanup is best-effort */ }
+                        if (prevFocus && prevFocus.isConnected !== false && typeof prevFocus.focus === 'function') {
+                            try { prevFocus.focus({ preventScroll: true }); } catch (_) { /* reason: focus restore is best-effort */ }
+                        }
+                        finish(approved);
+                    };
+
+                    denyBtn.addEventListener('click', () => cleanup(false));
+                    allowBtn.addEventListener('click', () => cleanup(true));
+                    dialog.addEventListener('cancel', (event) => {
+                        event?.preventDefault?.();
+                        cleanup(false);
+                    });
+                    dialog.addEventListener('click', (event) => {
+                        if (event?.target === dialog) cleanup(false);
+                    });
+
+                    actions.append(denyBtn, allowBtn);
+                    card.append(title, desc, ul, actions);
+                    dialog.appendChild(card);
+                    body.appendChild(dialog);
+                    if (typeof dialog.showModal === 'function') dialog.showModal();
+                    else dialog.setAttribute?.('open', '');
+                    allowBtn.focus?.({ preventScroll: true });
+                    return;
+                } catch (_) {
+                    // reason: fall back to confirm() if dialog mounting fails
+                }
+            }
+
+            if (typeof HOST_WINDOW?.confirm === 'function') {
+                const promptText = `Astra Deck requests permission to access:\n\n${list.join('\n')}\n\nAllow access?`;
+                try {
+                    finish(Boolean(HOST_WINDOW.confirm(promptText)));
+                    return;
+                } catch (_) {
+                    finish(false);
+                    return;
+                }
+            }
+            finish(false);
+        });
+
+        const next = _consentQueue.then(runPrompt, runPrompt);
+        _consentQueue = next.then(() => {}, () => {});
+        return next;
+    }
+
     const permissionsApi = {
         onAdded: permissionsAdded,
         onRemoved: permissionsRemoved,
@@ -5284,16 +5433,20 @@ const ASTRA_DECK_BUILD = {
             return permissions.every((permission) => BUILD.permissions.includes(permission))
                 && origins.every(originGranted);
         }),
-        request: apiMethod((query = {}) => {
+        request: apiMethod(async (query = {}) => {
             const origins = Array.isArray(query.origins) ? query.origins.map(String) : [];
             const permissions = Array.isArray(query.permissions) ? query.permissions : [];
             if (!permissions.every((permission) => BUILD.permissions.includes(permission))) return false;
             if (!origins.every(isDeclaredOptional)) return false;
-            const current = grantedOrigins();
             const added = origins.filter((origin) => !originGranted(origin));
-            if (added.length) {
-                GM_API.setValue(GRANTED_ORIGINS_KEY, [...current, ...added]);
-                permissionsAdded.dispatch({ permissions: [], origins: added });
+            if (!added.length) return true;
+            const approved = await promptOptionalHostConsent(added);
+            if (!approved) return false;
+            const current = grantedOrigins();
+            const stillNeeded = added.filter((origin) => !originGranted(origin));
+            if (stillNeeded.length) {
+                GM_API.setValue(GRANTED_ORIGINS_KEY, [...new Set([...current, ...stillNeeded])]);
+                permissionsAdded.dispatch({ permissions: [], origins: stillNeeded });
             }
             return true;
         }),
@@ -5703,7 +5856,12 @@ const ASTRA_DECK_BUILD = {
     }
 
     function hostText(key, fallback) {
-        return getMessage(key) || fallback;
+        try {
+            return getMessage(key) || fallback;
+        } catch (_) {
+            // reason: missing locale tables must fall back to inline English copy
+            return fallback;
+        }
     }
 
     let hostToast = null;
