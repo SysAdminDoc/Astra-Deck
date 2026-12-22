@@ -1048,6 +1048,18 @@
                         display: none !important;
                     }
 
+                    html {
+                        --ytkit-reply-bg: rgba(255, 255, 255, 0.04);
+                        --ytkit-reply-bg-focus: rgba(255, 255, 255, 0.06);
+                        --ytkit-reply-text: rgba(255, 255, 255, 0.85);
+                    }
+
+                    html:not([dark]) {
+                        --ytkit-reply-bg: var(--ytkit-premium-panel, #ffffff);
+                        --ytkit-reply-bg-focus: var(--ytkit-premium-panel, #ffffff);
+                        --ytkit-reply-text: var(--ytkit-premium-text, #0f172a);
+                    }
+
                     /* Light-theme interaction, badge, reply, search, and composer tokens. */
                     html:not([dark]) #comments ytd-comment-view-model #author-text,
                     html:not([dark]) #comments ytd-comment-renderer #author-text,
@@ -1072,9 +1084,7 @@
                     html:not([dark]) #comments ytd-comment-view-model #action-menu tp-yt-paper-icon-button,
                     html:not([dark]) #comments ytd-comment-renderer #action-menu tp-yt-paper-icon-button,
                     html:not([dark]) #comments ytd-comment-view-model #inline-action-menu tp-yt-paper-icon-button,
-                    html:not([dark]) #comments ytd-comment-renderer #inline-action-menu tp-yt-paper-icon-button,
-                    html:not([dark]) #comments ytd-comment-engagement-bar #toolbar button,
-                    html:not([dark]) #comments ytd-comment-engagement-bar #toolbar .yt-spec-button-shape-next {
+                    html:not([dark]) #comments ytd-comment-renderer #inline-action-menu tp-yt-paper-icon-button {
                         border: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.14)) !important;
                         background: var(--ytkit-premium-panel, #ffffff) !important;
                         color: var(--ytkit-premium-text, #0f172a) !important;
@@ -1091,6 +1101,24 @@
                         background: var(--ytkit-premium-hover, #e2e8f0) !important;
                         color: var(--ytkit-premium-text, #0f172a) !important;
                         border-color: var(--ytkit-premium-border-strong, rgba(15, 23, 42, 0.24)) !important;
+                    }
+
+                    html:not([dark]):not(.ytkit-watch-restyle) #comments ytd-comment-engagement-bar #toolbar button,
+                    html:not([dark]):not(.ytkit-watch-restyle) #comments ytd-comment-engagement-bar #toolbar .yt-spec-button-shape-next,
+                    html:not([dark]):is(.ytkit-split-active, .ytkit-split-open) #comments ytd-comment-engagement-bar #toolbar button,
+                    html:not([dark]):is(.ytkit-split-active, .ytkit-split-open) #comments ytd-comment-engagement-bar #toolbar .yt-spec-button-shape-next {
+                        border: 1px solid var(--ytkit-premium-border, rgba(15, 23, 42, 0.14)) !important;
+                        background: var(--ytkit-premium-panel, #ffffff) !important;
+                        color: var(--ytkit-premium-text, #0f172a) !important;
+                    }
+
+                    html:not([dark]):not(.ytkit-watch-restyle) #comments ytd-comment-engagement-bar #toolbar button:hover,
+                    html:not([dark]):not(.ytkit-watch-restyle) #comments ytd-comment-engagement-bar #toolbar .yt-spec-button-shape-next:hover,
+                    html:not([dark]):is(.ytkit-split-active, .ytkit-split-open) #comments ytd-comment-engagement-bar #toolbar button:hover,
+                    html:not([dark]):is(.ytkit-split-active, .ytkit-split-open) #comments ytd-comment-engagement-bar #toolbar .yt-spec-button-shape-next:hover {
+                        border-color: var(--ytkit-premium-border-strong, rgba(15, 23, 42, 0.24)) !important;
+                        background: var(--ytkit-premium-hover, #e2e8f0) !important;
+                        color: var(--ytkit-premium-text, #0f172a) !important;
                     }
 
                     html:not([dark]) #comments ytd-comment-view-model[data-ytkit-pinned="1"],
@@ -1497,7 +1525,7 @@
                         stroke: currentColor !important;
                     }
 
-                    html.ytkit-watch-restyle.ytkit-watch-restyle:not(.ytkit-split-active):not(.ytkit-split-open) body ytd-comment-engagement-bar :is(svg[fill="none"], path[fill="none"]) {
+                    html.ytkit-watch-restyle.ytkit-watch-restyle:not(.ytkit-split-active):not(.ytkit-split-open) body ytd-comment-engagement-bar :is(svg[fill="none"], svg[fill="none"] path, path[fill="none"]) {
                         fill: none !important;
                         stroke: currentColor !important;
                     }
@@ -1930,15 +1958,15 @@
             cb.querySelectorAll('.underline, .unfocused-line, .focused-line, .add-on-content').forEach(el => S(el, HIDE));
 
             const textarea = cb.querySelector('#contenteditable-textarea');
-            S(textarea, { display: 'block', 'font-size': '13px', padding: '10px 12px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(var(--ytkit-accent-rgb),0.2)', 'border-radius': '8px', 'min-height': '60px', height: 'auto', color: 'rgba(255,255,255,0.85)', 'line-height': '1.5', outline: 'none', width: '100%', 'box-sizing': 'border-box', transition: 'border-color 0.2s, background 0.2s' });
+            S(textarea, { display: 'block', 'font-size': '13px', padding: '10px 12px', background: 'var(--ytkit-reply-bg, rgba(255,255,255,0.04))', border: '1px solid rgba(var(--ytkit-accent-rgb),0.2)', 'border-radius': '8px', 'min-height': '60px', height: 'auto', color: 'var(--ytkit-reply-text, var(--yt-spec-text-primary, inherit))', 'line-height': '1.5', outline: 'none', width: '100%', 'box-sizing': 'border-box', transition: 'border-color 0.2s, background 0.2s' });
 
             const root = cb.querySelector('#contenteditable-root');
-            S(root, { display: 'block', 'font-size': '13px', color: 'rgba(255,255,255,0.85)', 'line-height': '1.5', outline: 'none', border: 'none', background: 'transparent', padding: '0', 'min-height': 'unset', width: '100%' });
+            S(root, { display: 'block', 'font-size': '13px', color: 'var(--ytkit-reply-text, var(--yt-spec-text-primary, inherit))', 'line-height': '1.5', outline: 'none', border: 'none', background: 'transparent', padding: '0', 'min-height': 'unset', width: '100%' });
 
             if (textarea && !textarea.dataset.ytkitFocus) {
                 textarea.dataset.ytkitFocus = '1';
-                textarea.addEventListener('focusin', () => { setManagedStyle(textarea, 'border-color', 'rgba(var(--ytkit-accent-rgb),0.45)'); setManagedStyle(textarea, 'background', 'rgba(255,255,255,0.06)'); });
-                textarea.addEventListener('focusout', () => { setManagedStyle(textarea, 'border-color', 'rgba(var(--ytkit-accent-rgb),0.2)'); setManagedStyle(textarea, 'background', 'rgba(255,255,255,0.04)'); });
+                textarea.addEventListener('focusin', () => { setManagedStyle(textarea, 'border-color', 'rgba(var(--ytkit-accent-rgb),0.45)'); setManagedStyle(textarea, 'background', 'var(--ytkit-reply-bg-focus, rgba(255,255,255,0.06))'); });
+                textarea.addEventListener('focusout', () => { setManagedStyle(textarea, 'border-color', 'rgba(var(--ytkit-accent-rgb),0.2)'); setManagedStyle(textarea, 'background', 'var(--ytkit-reply-bg, rgba(255,255,255,0.04))'); });
             }
 
             const footer = cb.querySelector('#footer');
