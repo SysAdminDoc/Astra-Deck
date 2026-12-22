@@ -900,21 +900,8 @@
                     const stamp = row?.querySelector?.('.segment-timestamp, .ytd-transcript-segment-renderer[class*="timestamp"], transcript-segment-view-model > [aria-hidden="true"]')
                         ?.textContent?.trim() || '';
                     // YouTube renders this timestamp with the viewer's own
-                    // numerals, and `Number('٠:٠٧')` is NaN, so every cue in an
-                    // ar/fa/hi/th session landed at 00:00. The same table
-                    // core/text-metrics.js uses for view counts fixes it.
-                    const normalizeDigits = globalThis.YTKitCore?.normalizeDigits;
-                    const stampDigits = typeof normalizeDigits === 'function' ? normalizeDigits(stamp) : stamp;
-                    const parts = stampDigits.split(':').map((part) => Number(part.trim()));
-                    // `filter(Number.isFinite)` was worse than dropping the
-                    // cue: it changed the array LENGTH, so a 3-part stamp with
-                    // one unreadable component became a 2-part one and the
-                    // hours field was read as minutes. Require every component.
-                    let startSeconds = 0;
-                    if (parts.every(Number.isFinite)) {
-                        if (parts.length === 2) startSeconds = parts[0] * 60 + parts[1];
-                        else if (parts.length === 3) startSeconds = parts[0] * 3600 + parts[1] * 60 + parts[2];
-                    }
+                    // numerals and separator ("٠:٠٧", "1.07").
+                    const startSeconds = globalThis.YTKitCore?.readClockSeconds?.(stamp) || 0;
                     cues.push({ startMs: startSeconds * 1000, endMs: startSeconds * 1000, text });
                 }
                 return cues.length ? cues : null;

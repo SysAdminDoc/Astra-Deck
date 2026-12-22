@@ -13,6 +13,7 @@ const path = require('path');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { sources, extractFeatureBlock, readUserscriptBuild, userscriptBundles } = require('../helpers/source');
+require('../../extension/core/text-metrics.js');
 const { createDeArrowFeature } = require('../../extension/features/dearrow');
 const {
     findSettingEntry,
@@ -831,7 +832,10 @@ test('a cover with no submission falls back the way the setting says', () => {
         assert.equal(make('random')._fallbackThumbnailUrl(lockupCard({ videoId: id, badge }).card, id), null,
             `a card without a running time (${badge}) keeps its cover`);
     }
-    assert.notEqual(make('random')._fallbackThumbnailUrl(lockupCard({ videoId: id, badge: '1:04:42' }).card, id), null);
+    // Danish, Finnish and Indonesian pages write the time with dots.
+    for (const badge of ['1:04:42', '1.04.42']) {
+        assert.notEqual(make('random')._fallbackThumbnailUrl(lockupCard({ videoId: id, badge }).card, id), null, badge);
+    }
 });
 
 test('a submitted thumbnail beats the fallback, and an original vote keeps the cover', () => {

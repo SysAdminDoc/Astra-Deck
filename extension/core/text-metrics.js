@@ -2,7 +2,7 @@
     'use strict';
 
     const core = globalThis.YTKitCore || (globalThis.YTKitCore = {});
-    if (core.parseCompactCount && core.escapeRegExp && core.isUpcomingCardText && core.cardTextWithoutByline && core.isWatchedCard && core.readWatchedPercent) return;
+    if (core.parseCompactCount && core.escapeRegExp && core.isUpcomingCardText && core.cardTextWithoutByline && core.isWatchedCard && core.readWatchedPercent && core.readClockText && core.readDurationText) return;
 
     function hex(value, width = 2) {
         return value.toString(16).padStart(width, '0');
@@ -312,8 +312,61 @@
         return percent ? Math.min(100, Number(percent[1])) : 0;
     }
 
+    // A time YouTube drew: "8:24", "1:02:03", or with dots in Danish, Finnish and
+    // Indonesian ("8.24"). An old-style thumbnail badge holds the same time
+    // twice, so its text runs together as "8:248:24". Returns it with colons, or
+    // '' for anything that isn't only a time.
+    const BIDI_MARKS = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+    const CLOCK_TEXT = /^\d{1,3}(?:[:.]\d{2}){1,2}$/;
+    function readClockText(value) {
+        const parts = new Set(normalizeDigits(value ?? '').replace(BIDI_MARKS, '').split(/\s+/).filter(Boolean));
+        if (parts.size !== 1) return '';
+        let [text] = parts;
+        const half = text.slice(0, text.length / 2);
+        if (text === half + half) text = half;
+        return CLOCK_TEXT.test(text) ? text.replaceAll('.', ':') : '';
+    }
+
+    function readClockSeconds(value) {
+        const text = readClockText(value);
+        return text ? text.split(':').reduce((total, part) => total * 60 + Number(part), 0) : null;
+    }
+
+    // A card's running time. The badge class also carries "LIVE", "4K" and "CC",
+    // so every match is read until one is a time. A label is the last resort.
+    const DURATION_SELECTORS = Object.freeze([
+        '.ytBadgeShapeText',
+        '.badge-shape-wiz__text',
+        '.badge-shape__text',
+        '.yt-badge-shape__text',
+        '#length',
+        'ytd-thumbnail-overlay-time-status-renderer #text',
+        'ytd-thumbnail-overlay-time-status-renderer',
+        '.ytd-thumbnail-overlay-time-status-renderer',
+        'yt-thumbnail-badge-view-model',
+        'yt-thumbnail-badge-view-model badge-shape',
+        'yt-thumbnail-overlay-badge-view-model badge-shape',
+        '.ytBadgeShapeThumbnailOverlay',
+        'ytd-thumbnail [aria-label]',
+        'yt-thumbnail-view-model [aria-label]',
+        'badge-shape[aria-label]'
+    ]);
+    function readDurationText(card) {
+        for (const selector of DURATION_SELECTORS) {
+            for (const node of card?.querySelectorAll?.(selector) || []) {
+                const text = readClockText(node.textContent) || readClockText(node.getAttribute?.('aria-label'));
+                if (text) return text;
+            }
+        }
+        return '';
+    }
+
+    function readDurationSeconds(card) {
+        return readClockSeconds(readDurationText(card));
+    }
+
     // normalizeDigits is shared: the transcript scraper needs the same
     // Arabic-Indic / Devanagari / Thai / fullwidth table when it reads a
     // rendered timestamp out of YouTube's own DOM.
-    Object.assign(core, { escapeRegExp, parseCompactCount, normalizeDigits, isUpcomingCardText, cardTextWithoutByline, isWatchedCard, readWatchedPercent });
+    Object.assign(core, { escapeRegExp, parseCompactCount, normalizeDigits, isUpcomingCardText, cardTextWithoutByline, isWatchedCard, readWatchedPercent, readClockText, readClockSeconds, readDurationText, readDurationSeconds });
 })();

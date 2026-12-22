@@ -59,37 +59,6 @@ test('normalizeDigits is shared, not re-derived', () => {
     assert.equal(core.normalizeDigits('1:02:03'), '1:02:03', 'ASCII passes through untouched');
 });
 
-test('a transcript timestamp survives localized numerals and refuses a broken one', () => {
-    // The scraper is a method on a service object built inside the module, so
-    // exercise the parse the same way the source writes it.
-    const source = fs.readFileSync(
-        path.join(repoRoot, 'extension', 'core', 'transcript-service.js'), 'utf8'
-    );
-    assert.ok(source.includes('globalThis.YTKitCore?.normalizeDigits'),
-        'the DOM-panel scraper must normalize the rendered digits');
-    assert.ok(source.includes('parts.every(Number.isFinite)'),
-        'an unreadable component must not shorten the array and shift the fields');
-    assert.ok(!source.includes(".split(':').map(Number).filter(Number.isFinite)"),
-        'the length-changing filter is the bug and must not come back');
-
-    // The behaviour the two lines above encode, run directly.
-    const core = loadInContext(['text-metrics.js']);
-    const parse = (stamp) => {
-        const digits = core.normalizeDigits(stamp);
-        const parts = digits.split(':').map((part) => Number(part.trim()));
-        if (!parts.every(Number.isFinite)) return 0;
-        if (parts.length === 2) return parts[0] * 60 + parts[1];
-        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-        return 0;
-    };
-    assert.equal(parse('1:02:03'), 3723);
-    assert.equal(parse('١:٠٢:٠٣'), 3723, 'Arabic-Indic numerals must parse, not collapse to zero');
-    assert.equal(parse('٠:٠٧'), 7);
-    assert.equal(parse('０:０７'), 7, 'fullwidth numerals too');
-    // A stamp with an unreadable hour must not be reinterpreted as mm:ss.
-    assert.equal(parse('x:02:03'), 0, 'a broken component yields 0, never a shifted reading');
-});
-
 test('sanitizeTranscriptProvenance survives an explicit null', () => {
     // A default parameter only fires on `undefined`. Callers pass
     // `row.provenance`, which is null when the property exists and holds null.

@@ -11,6 +11,7 @@ const {
 } = require('../scripts/build-selector-fixtures.js');
 
 const ROOT = path.join(__dirname, '..');
+const METRICS_SOURCE = fs.readFileSync(path.join(ROOT, 'extension/core/text-metrics.js'), 'utf8');
 const SERVICE_SOURCE = fs.readFileSync(path.join(ROOT, 'extension/core/transcript-service.js'), 'utf8');
 
 function loadVariant(name) {
@@ -68,6 +69,7 @@ function loadServiceForVariant(name) {
     };
     context.globalThis = context;
     vm.createContext(context);
+    vm.runInContext(METRICS_SOURCE, context, { filename: 'core/text-metrics.js' });
     vm.runInContext(SERVICE_SOURCE, context, { filename: 'core/transcript-service.js' });
     return { core: context.YTKitCore, document, panel, transcriptRenderer };
 }
@@ -98,6 +100,7 @@ test('required transcript panel resolution fails loudly when both rollout select
     };
     context.globalThis = context;
     vm.createContext(context);
+    vm.runInContext(METRICS_SOURCE, context, { filename: 'core/text-metrics.js' });
     vm.runInContext(SERVICE_SOURCE, context, { filename: 'core/transcript-service.js' });
     assert.throws(
         () => context.YTKitCore.getTranscriptPanelElement(context.document, { required: true }),
@@ -190,11 +193,11 @@ test('rendered-panel fallback reports unknown language and current-video provena
 // puts it away with the rows still inside.
 const VIDEO = 'abcdefghijk';
 
-function fakeWatchPage({ startsOpen = false, rowsAfterPolls = 0, rows = true, hasButton = true, onPoll } = {}) {
+function fakeWatchPage({ stamp = ' 0:18 ', startsOpen = false, rowsAfterPolls = 0, rows = true, hasButton = true, onPoll } = {}) {
     const state = { open: startsOpen, opens: 0, closes: 0, polls: 0, videoId: VIDEO };
     const row = {
         querySelector: (selector) => selector.includes('transcript-segment-view-model > [aria-hidden="true"]')
-            ? { textContent: ' 0:18 ' }
+            ? { textContent: stamp }
             : null,
     };
     const cue = {
@@ -255,6 +258,7 @@ function fakeWatchPage({ startsOpen = false, rowsAfterPolls = 0, rows = true, ha
     };
     context.globalThis = context;
     vm.createContext(context);
+    vm.runInContext(METRICS_SOURCE, context, { filename: 'core/text-metrics.js' });
     vm.runInContext(SERVICE_SOURCE, context, { filename: 'core/transcript-service.js' });
     const service = context.YTKitCore.createTranscriptService({
         getVideoId: () => state.videoId,
@@ -291,6 +295,13 @@ test('the newer rows read as cues at their shown time', () => {
         endMs: 18000,
         text: "We're no strangers",
     }]);
+});
+
+test('a shown time is read with the viewer\'s own digits and separator', () => {
+    for (const [stamp, startMs] of [['1.07', 67000], ['1.02.03', 3723000], ['٠:٠٧', 7000], ['١:٠٢:٠٣', 3723000], ['０:０７', 7000], ['x:02:03', 0]]) {
+        const { service } = fakeWatchPage({ stamp, startsOpen: true });
+        assert.equal(service._scrapeRenderedTranscript(VIDEO)[0].startMs, startMs, stamp);
+    }
 });
 
 test('with every route down the panel is opened, read and put away', async () => {

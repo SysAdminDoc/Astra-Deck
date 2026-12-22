@@ -12,6 +12,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { loadFeature, fakeNode, fakeDocument, fakeTreeDocument } = require('../helpers/monolith');
+require('../../extension/core/text-metrics.js');
 
 const ytkitSource = fs.readFileSync(
     path.join(__dirname, '..', '..', 'extension', 'ytkit.js'), 'utf8');
@@ -457,6 +458,7 @@ function treeQueue(store, documentRef = fakeTreeDocument(), extra = {}) {
     const toasts = [];
     const feature = loadFeature('persistentQueue', {
         document: documentRef,
+        YTKitCore: globalThis.YTKitCore,
         appState: { settings: {} },
         location: { href: '' },
         window: { addEventListener() {}, removeEventListener() {} },

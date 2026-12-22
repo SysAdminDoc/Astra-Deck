@@ -19,6 +19,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
+require('../extension/core/text-metrics.js');
 const { createSubscriptionGroupsFeature } = require('../extension/features/subscription-groups');
 const { createDownloadUIFeature } = require('../extension/features/download-ui');
 const {
@@ -147,10 +148,8 @@ test('the duration sort scores HH:MM:SS in seconds, not minutes', () => {
         const badge = fakeNode({ tag: 'span', text: duration });
         // Only the duration badge answers; the video-id lookup finds nothing,
         // which is the same as a card whose link has not rendered yet.
-        node.querySelector = (selector) => (String(selector).includes('time-status') || String(selector).includes('badge')
-            ? badge
-            : null);
-        node.querySelectorAll = () => [];
+        node.querySelector = () => null;
+        node.querySelectorAll = (selector) => (selector === 'ytd-thumbnail-overlay-time-status-renderer' ? [badge] : []);
         node.dataset.label = label;
         contents.appendChild(node);
         cards.push(node);
@@ -160,8 +159,9 @@ test('the duration sort scores HH:MM:SS in seconds, not minutes', () => {
     // A 1h02m video must sort AFTER a 10m30s one. The old formula mixed
     // hours into minutes and put the long video first.
     card('1:02:40', 'long');
-    card('10:30', 'medium');
-    card('0:45', 'short');
+    // YouTube's older badge holds the time twice, and Danish writes it with dots.
+    card('10:3010:30', 'medium');
+    card('0.45', 'short');
     contents.querySelectorAll = () => cards.slice();
 
     const feature = createSubscriptionGroupsFeature({

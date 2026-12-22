@@ -160,19 +160,6 @@
     const FILTER_LIST_MAX_BYTES = 1024 * 1024;
     const FILTER_LIST_SUBSCRIPTION_KEY = 'ytkit-video-filter-list-subscription';
 
-    // Duration badges, most specific first. Structural badge containers come
-    // first, followed by thumbnail/badge aria-label nodes for cards that store
-    // the formatted clock only on an accessible label.
-    const CARD_DURATION_SELECTORS = Object.freeze([
-        'ytd-thumbnail-overlay-time-status-renderer',
-        '.ytd-thumbnail-overlay-time-status-renderer',
-        'yt-thumbnail-badge-view-model badge-shape',
-        'yt-thumbnail-overlay-badge-view-model badge-shape',
-        '.ytBadgeShapeThumbnailOverlay',
-        'ytd-thumbnail [aria-label]',
-        'yt-thumbnail-view-model [aria-label]',
-        'badge-shape[aria-label]'
-    ]);
     // Titles and channel names sit inside some metadata containers (a search
     // card's #meta holds the title, meta blocks hold the byline, and a
     // lockup's first row is the channel when the sidebar, Home and
@@ -1905,16 +1892,7 @@
             },
 
             _extractDuration(element) {
-                for (const selector of CARD_DURATION_SELECTORS) {
-                    for (const badge of element.querySelectorAll(selector)) {
-                        const text = badge.textContent?.trim() || badge.getAttribute('aria-label') || '';
-                        const match = text.match(/(\d+):(\d+):?(\d+)?/);
-                        if (!match) continue;
-                        if (match[3]) return parseInt(match[1])*3600 + parseInt(match[2])*60 + parseInt(match[3]);
-                        return parseInt(match[1])*60 + parseInt(match[2]);
-                    }
-                }
-                return 0;
+                return globalThis.YTKitCore?.readDurationSeconds?.(element) || 0;
             },
 
             // Lockups (Home, Subscriptions, channel pages, the watch sidebar)

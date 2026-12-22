@@ -202,6 +202,14 @@ test('durations read from lockup badges, search overlays and the old layout', ()
     assert.equal(hider._extractDuration(cards.searchVideo()), 3600 + 4 * 60 + 42);
     assert.equal(hider._extractDuration(cards.oldLockup()), 35 * 60 + 41);
     assert.equal(hider._extractDuration(cards.searchLive()), 0);
+
+    // The search overlay holds its time twice, and Danish, Finnish and
+    // Indonesian pages write it with dots (live, 2026-12-22). Neither was read.
+    for (const [drawn, seconds] of [['7:037:03', 423], ['1.04.42', 3882], ['18.4018.40', 1120]]) {
+        const html = CURRENT['search: video'].replace('1:04:42', drawn);
+        assert.notEqual(html, CURRENT['search: video'], 'fixture edit must apply');
+        assert.equal(hider._extractDuration(parseCard(html)), seconds, drawn);
+    }
 });
 
 test('a real duration badge wins over a clock-like title label', () => {

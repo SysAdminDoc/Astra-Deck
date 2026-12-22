@@ -459,3 +459,37 @@ test('a card with no bar reads as unwatched, and only a percent counts', () => {
     assert.equal(readWatchedPercent(barCard(bar('#progress', '', '63'))), 63);
     assert.equal(readWatchedPercent(barCard(bar('#progress', '', '163'))), 100);
 });
+
+test('a time YouTube drew is read whatever the separator, digits or doubling', () => {
+    const { readClockText, readClockSeconds } = loadCore();
+    for (const [drawn, text, seconds] of [
+        ['8:24', '8:24', 504],
+        [' 1:02:03 ', '1:02:03', 3723],
+        ['1.29.19', '1:29:19', 5359],
+        ['8:248:24', '8:24', 504],
+        ['18.4018.40', '18:40', 1120],
+        ['1:00:001:00:00', '1:00:00', 3600],
+        ['8:24\n  8:24', '8:24', 504],
+        ['١:٠٢', '1:02', 62],
+        ['\u200f8:24', '8:24', 504],
+        ['0:00', '0:00', 0]
+    ]) {
+        assert.equal(readClockText(drawn), text, drawn);
+        assert.equal(readClockSeconds(drawn), seconds, drawn);
+    }
+    for (const other of ['LIVE', '4K', '1.5', '12 videos', '1.250 Videos', 'The 10:30 train', '8:24 9:30', 'x:02:03', '', null, undefined]) {
+        assert.equal(readClockText(other), '', String(other));
+        assert.equal(readClockSeconds(other), null, String(other));
+    }
+});
+
+test('a card\'s length is the first badge that is a time, else its label', () => {
+    const { readDurationText, readDurationSeconds } = loadCore();
+    const card = (parts) => ({ querySelectorAll: (selector) => parts[selector] || [] });
+    const node = (textContent, label = null) => ({ textContent, getAttribute: () => label });
+    assert.equal(readDurationSeconds(card({ '.ytBadgeShapeText': [node('4K'), node('CC'), node('7:03')] })), 423);
+    assert.equal(readDurationSeconds(card({ 'ytd-thumbnail-overlay-time-status-renderer': [node('7:037:03')] })), 423);
+    assert.equal(readDurationText(card({ 'ytd-thumbnail [aria-label]': [node('', '1:05:10')] })), '1:05:10');
+    assert.equal(readDurationSeconds(card({ '.ytBadgeShapeText': [node('LIVE')] })), null);
+    assert.equal(readDurationText(null), '');
+});

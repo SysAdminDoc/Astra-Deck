@@ -990,11 +990,10 @@
                 return `${DEARROW_THUMB_API}?videoID=${encodeURIComponent(videoId)}&redirectUrl=${encodeURIComponent(still)}`;
             },
             // Live streams, premieres and upcoming videos carry a badge with
-            // no running time, and keep their cover. Digits and colons read
-            // the same in every interface language.
+            // no running time, and keep their cover.
             _cardHasDuration(el) {
                 const badges = el.querySelectorAll?.(this._DURATION_BADGE_SELECTORS) || [];
-                return Array.from(badges).some((badge) => /^\d{1,4}(?::\d{2}){1,2}$/.test((badge.textContent || '').trim()));
+                return Array.from(badges).some((badge) => globalThis.YTKitCore?.readClockText?.(badge.textContent));
             },
             _isNestedCard(el) {
                 return !!el.parentElement?.closest?.(this._CARD_SELECTORS);

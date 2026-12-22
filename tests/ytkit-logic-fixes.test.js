@@ -597,21 +597,6 @@ test('subscriptionGroups prunes expired staged-unsubscribe records on read', () 
         'the pruned map must be persisted so storage stops growing');
 });
 
-// ── item 9: duration sort handles lockup badge surfaces + last-match fallback ──
-
-test('subscriptionGroups duration sort reads lockup badges and prefers the LAST text match', () => {
-    const block = featureBlock('subscriptionGroups');
-    const durationBlock = methodSlice(block, "mode === 'duration-asc'", 1400);
-    assert.match(durationBlock, /yt-thumbnail-badge-view-model/,
-        'badge selector must include the newer lockup badge element');
-    assert.match(durationBlock, /\.badge-shape__text/,
-        'badge selector must include the badge-shape text surface');
-    assert.match(durationBlock, /matchAll/,
-        'whole-card text fallback must collect every duration-shaped match');
-    assert.match(durationBlock, /matches\[matches\.length - 1\]/,
-        'fallback must use the LAST match — titles precede the thumbnail badge in card text');
-});
-
 // ── item 10: group membership editor + empty-state + honest description ──
 
 test('subscriptionGroups ships a unified health/action center in its canonical module', () => {

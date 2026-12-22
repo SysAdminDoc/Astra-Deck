@@ -9,8 +9,15 @@
     //     session-level Undo recovery panel for /playlist?list=WL.
 
     const DEFAULT_PLAYLIST_ROW_SELECTOR = 'ytd-playlist-video-renderer, ytd-browse[page-subtype="playlist"] yt-lockup-view-model';
-    const DEFAULT_ROW_MENU_BUTTON_SELECTOR = '#menu button, ytd-menu-renderer button, .ytLockupMetadataViewModelMenuButton button, button-view-model button';
-    const DEFAULT_MENU_ITEM_SELECTOR = 'ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model';
+
+    // YouTube rebinds its row elements once one is removed, so an element kept
+    // from an earlier scan can show another video by the time its turn comes.
+    // Every removal looks its row up again by video, and checks once more with
+    // the menu open.
+    function findRowForVideo(doc, selector, readRow, videoId) {
+        if (!videoId) return null;
+        return [...doc.querySelectorAll(selector)].find((row) => readRow(row).videoId === videoId) || null;
+    }
 
     function defaultT(_key, fallback) {
         return fallback;
@@ -24,8 +31,7 @@
         const {
             PageTypes = { PLAYLIST: 'playlist' },
             PLAYLIST_PAGE_ROW_SELECTOR = DEFAULT_PLAYLIST_ROW_SELECTOR,
-            PLAYLIST_ROW_MENU_BUTTON_SELECTOR = DEFAULT_ROW_MENU_BUTTON_SELECTOR,
-            PLAYLIST_MENU_ITEM_SELECTOR = DEFAULT_MENU_ITEM_SELECTOR,
+            removePlaylistRow = async () => false,
             readPlaylistPageRow = () => ({ watchedPct: 0 }),
             findPlaylistPageActionsHost = () => null,
             injectStyle = () => null,
@@ -83,7 +89,8 @@
                     const THRESHOLD = 0.9;
                     const targets = [];
                     doc.querySelectorAll(PLAYLIST_PAGE_ROW_SELECTOR).forEach((row) => {
-                        if (readPlaylistPageRow(row).watchedPct / 100 >= THRESHOLD) targets.push(row);
+                        const { videoId, watchedPct } = readPlaylistPageRow(row);
+                        if (videoId && watchedPct / 100 >= THRESHOLD) targets.push(videoId);
                     });
                     if (!targets.length) {
                         btn.textContent = t('watchLaterNothingToRemove', 'Nothing to remove');
@@ -97,31 +104,12 @@
                         btn.textContent = t('watchLaterRemovingProgress', 'Removing {current} / {total}…')
                             .replace('{current}', String(i + 1))
                             .replace('{total}', String(targets.length));
-                        const row = targets[i];
-                        if (row?.isConnected === false) continue;
-                        const menuBtn = row.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
-                        if (!menuBtn) continue;
-                        menuBtn.click();
-                        await new Promise(r => setTimeout(r, 120));
-                        if (this._destroyed || (startedOnWatchLater && !this._isWatchLater())) break;
-                        // Structural playlistEditEndpoint match first — the
-                        // "remove from" text test is English-only and silently
-                        // removed nothing on the 10 non-EN locales while still
-                        // reporting success.
-                        const items = [...doc.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)];
-                        const removeItem = items.find(n => {
-                            const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
-                            const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-                            return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
-                        }) || items.find(n => /remove from/i.test(n.textContent || ''));
-                        if (removeItem) {
-                            removeItem.click();
-                            removed++;
-                        } else {
-                            // Close the orphaned menu so the page isn't left with a
-                            // dangling dropdown.
-                            doc.body.click();
-                        }
+                        const videoId = targets[i];
+                        const row = findRowForVideo(doc, PLAYLIST_PAGE_ROW_SELECTOR, readPlaylistPageRow, videoId);
+                        if (!row) continue;
+                        const here = () => !this._destroyed && (!startedOnWatchLater || this._isWatchLater());
+                        if (await removePlaylistRow(row, { videoId, alive: here })) removed++;
+                        else if (!here()) break;
                         // Small gap so YouTube's Polymer can process each mutation
                         // before we dispatch the next click. Empirically 350ms
                         // avoids the "ghost row" flicker without being sluggish.
@@ -182,8 +170,7 @@
         const {
             PageTypes = { PLAYLIST: 'playlist' },
             PLAYLIST_PAGE_ROW_SELECTOR = DEFAULT_PLAYLIST_ROW_SELECTOR,
-            PLAYLIST_ROW_MENU_BUTTON_SELECTOR = DEFAULT_ROW_MENU_BUTTON_SELECTOR,
-            PLAYLIST_MENU_ITEM_SELECTOR = DEFAULT_MENU_ITEM_SELECTOR,
+            removePlaylistRow = async () => false,
             readPlaylistPageRow = () => ({ videoId: '', title: '', channel: '', durationText: '', watchedPct: 0 }),
             findPlaylistPageActionsHost = () => null,
             injectStyle = () => null,
@@ -638,42 +625,6 @@
                 });
             },
 
-            _openDropdown() {
-                if (!doc) return null;
-                const dropdown = doc.querySelector('ytd-popup-container tp-yt-iron-dropdown');
-                if (!dropdown) return null;
-                const hidden = dropdown.getAttribute('aria-hidden') === 'true'
-                    || dropdown.style.display === 'none'
-                    || !dropdown.getClientRects().length;
-                return hidden ? null : dropdown;
-            },
-            async _waitFor(predicate, timeoutMs, stepMs = 40) {
-                const deadline = Date.now() + timeoutMs;
-                for (;;) {
-                    let ok = false;
-                    try { ok = !!predicate(); } catch (_) {
-                        // reason: DOM can be swapped mid-poll; retry until the deadline
-                    }
-                    if (ok) return true;
-                    if (Date.now() >= deadline) return false;
-                    await new Promise(r => setTimeout(r, stepMs));
-                }
-            },
-            // Returns true when the item demonstrably removes THIS row's video,
-            // false when it demonstrably removes another one, and null when the
-            // endpoint is unreadable (the isolated world usually cannot read
-            // Polymer .data, which is why the text fallback exists at all).
-            _menuItemOwnership(node, videoId) {
-                const host = node.matches?.('ytd-menu-service-item-renderer') ? node : node.closest?.('ytd-menu-service-item-renderer');
-                const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-                if (!Array.isArray(actions)) return null;
-                const removal = actions.find(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
-                if (!removal) return null;
-                const target = removal.removedVideoId || removal.setVideoId || '';
-                if (!target) return null;
-                return target === videoId;
-            },
-
             _innertubeConfig() {
                 const apiKey = TranscriptService?._getInnertubeApiKey?.() || '';
                 const clientVersion = TranscriptService?._getClientVersion?.() || '2.20260401.00.00';
@@ -780,42 +731,13 @@
 
             async _removeRow(entry) {
                 if (!doc) return false;
-                const menuBtn = entry.row.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
-                if (!menuBtn) return false;
-                // One shared dropdown serves every row. Close whatever is open
-                // before asking for this row's menu, then wait for it to
-                // actually appear instead of guessing at a fixed delay.
-                if (this._openDropdown()) {
-                    doc.body.click();
-                    await this._waitFor(() => !this._openDropdown(), 800);
-                }
-                menuBtn.click();
-                const opened = await this._waitFor(
-                    () => this._openDropdown()?.querySelector(PLAYLIST_MENU_ITEM_SELECTOR),
-                    1500
-                );
-                if (!opened) { doc.body.click(); return false; }
-                const dropdown = this._openDropdown();
-                const items = [...(dropdown?.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR) || [])];
-                // Prefer the structural playlistEditEndpoint match — the
-                // "Remove from" text test is English-only and made removal a
-                // silent no-op on the 10 non-English locales.
-                const owned = items.find(n => this._menuItemOwnership(n, entry.videoId) === true);
-                const structural = owned || items.find(n => {
-                    const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
-                    const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-                    return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
+                const row = findRowForVideo(doc, PLAYLIST_PAGE_ROW_SELECTOR, readPlaylistPageRow, entry.videoId);
+                if (!row) return false;
+                const removed = await removePlaylistRow(row, {
+                    videoId: entry.videoId,
+                    alive: () => this._isWatchLater() && !!this._panel?.isConnected
                 });
-                // A readable endpoint that names a different video means the
-                // dropdown still holds the previous row: bail rather than
-                // remove someone else's entry and count it as a success.
-                if (structural && !owned && this._menuItemOwnership(structural, entry.videoId) === false) {
-                    doc.body.click();
-                    return false;
-                }
-                const removeItem = structural || items.find(n => /remove from/i.test(n.textContent || ''));
-                if (!removeItem) { doc.body.click(); return false; }
-                removeItem.click();
+                if (!removed) return false;
                 await new Promise(r => setTimeout(r, this._PACE_MS));
                 return true;
             },

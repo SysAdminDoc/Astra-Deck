@@ -602,7 +602,7 @@ function matchesCompound(node, selector, classes, attrs) {
     if (/[\s>+~]/.test(selector)) {
         throw new Error(`fakeNode.matches cannot evaluate combinator selector '${selector}'`);
     }
-    const parts = selector.match(/^[a-zA-Z][\w-]*|\.[\w-]+|#[\w-]+|\[[^\]]+\]|:[\w-]+/g);
+    const parts = selector.match(/^[a-zA-Z][\w-]*|\.[\w-]+|#[\w-]+|\[[^\]]+\]|:not\([^()]+\)|:[\w-]+/g);
     if (!parts || parts.join('') !== selector) {
         throw new Error(`fakeNode.matches cannot evaluate selector '${selector}'`);
     }
@@ -613,10 +613,16 @@ function matchesCompound(node, selector, classes, attrs) {
             const body = part.slice(1, -1);
             const eq = body.indexOf('=');
             if (eq === -1) return attrs.has(body);
-            const name = body.slice(0, eq).replace(/[$^*~|]$/, '');
+            const [, name, operator] = /^(.*?)([$^*~|]?)$/.exec(body.slice(0, eq));
             const value = body.slice(eq + 1).replace(/^["']|["']$/g, '');
-            return attrs.has(name) && attrs.get(name) === value;
+            if (!attrs.has(name)) return false;
+            const actual = attrs.get(name);
+            if (operator === '*') return actual.includes(value);
+            if (operator === '^') return actual.startsWith(value);
+            if (operator === '$') return actual.endsWith(value);
+            return actual === value;
         }
+        if (part.startsWith(':not(')) return !matchesCompound(node, part.slice(5, -1).trim(), classes, attrs);
         if (part.startsWith(':')) {
             throw new Error(`fakeNode.matches cannot evaluate pseudo-class '${part}'`);
         }

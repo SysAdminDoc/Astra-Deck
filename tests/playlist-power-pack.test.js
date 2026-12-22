@@ -27,12 +27,8 @@ function playlistFeature() {
     );
 }
 
-test('playlist pack parses durations and keeps unknown durations last', () => {
+test('playlist pack keeps unknown durations last', () => {
     const feature = playlistFeature();
-    assert.equal(feature._parseDuration('1:02'), 62);
-    assert.equal(feature._parseDuration('1:02:03'), 3723);
-    assert.equal(feature._parseDuration('LIVE'), null);
-
     const entries = [
         { item: {}, durationSec: null },
         { item: {}, durationSec: 62 },

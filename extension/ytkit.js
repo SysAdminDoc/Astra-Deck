@@ -4048,8 +4048,6 @@ const STORAGE_KEYS = Object.freeze({
     // feature goes through these so neither shape goes dark.
     const PLAYLIST_PAGE = 'ytd-browse[page-subtype="playlist"]';
     const PLAYLIST_PAGE_ROW_SELECTOR = `ytd-playlist-video-renderer, ${PLAYLIST_PAGE} yt-lockup-view-model`;
-    const PLAYLIST_ROW_MENU_BUTTON_SELECTOR = '#menu yt-icon-button button, #menu ytd-menu-renderer button, #menu yt-button-shape button, .ytLockupMetadataViewModelMenuButton button';
-    const PLAYLIST_MENU_ITEM_SELECTOR = 'ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model';
 
     // A feed card's three-dot menu, in both card shapes (captured signed in,
     // 2026-12-18). A yt-lockup-view-model card (Home, Subscriptions, channel
@@ -4100,6 +4098,16 @@ const STORAGE_KEYS = Object.freeze({
                 iconTypes: Object.freeze(['WATCH_LATER', 'ADD_TO_WATCH_LATER']),
                 playlistId: 'WL',
                 english: Object.freeze(['watch later'])
+            }),
+            // A row of a playlist you own (read signed in, 2026-12-22). The
+            // playlist's own menu can hold a bin for deleting the playlist, so
+            // this is only ever looked up in a row's menu, after `choose` has
+            // seen every other menu close.
+            removeFromPlaylist: Object.freeze({
+                iconPath: 'M19 3h-4V2a1 1 0 00-1-1h-4a1 1 0 00-1 1v1H5',
+                iconTypes: Object.freeze([]),
+                playlistAction: 'ACTION_REMOVE',
+                english: Object.freeze(['remove from'])
             })
         }),
 
@@ -4129,6 +4137,9 @@ const STORAGE_KEYS = Object.freeze({
                 if (spec.iconTypes.includes(String(data.icon?.iconType || ''))) return true;
                 const playlistId = data.serviceEndpoint?.playlistEditEndpoint?.playlistId;
                 if (spec.playlistId && String(playlistId || '').toUpperCase() === spec.playlistId) return true;
+                const actions = data.serviceEndpoint?.playlistEditEndpoint?.actions;
+                if (spec.playlistAction && Array.isArray(actions)
+                    && actions.some(action => String(action?.action || '').startsWith(spec.playlistAction))) return true;
             }
             return Array.from(row.querySelectorAll?.('svg path') || [])
                 .some(path => String(path.getAttribute?.('d') || '').includes(spec.iconPath));
@@ -4165,7 +4176,9 @@ const STORAGE_KEYS = Object.freeze({
         // never showed up (the menu is closed again) or `alive()` turned
         // false meanwhile. One dropdown serves every card, so a menu still
         // open for another card is closed first and given time to go.
-        async choose(card, action, { tries = 10, stepMs = 250, alive = () => true } = {}) {
+        // `strict` gives up instead when it won't go, and `accept` can turn a
+        // row down: both are for clicks that delete something.
+        async choose(card, action, { tries = 10, stepMs = 250, alive = () => true, strict = false, accept = null } = {}) {
             const button = CardMenus.findButton(card);
             if (!button) return false;
             const wait = () => new Promise(resolve => setTimeout(resolve, stepMs));
@@ -4174,6 +4187,7 @@ const STORAGE_KEYS = Object.freeze({
                 await wait();
             }
             if (!alive()) return false;
+            if (strict && CardMenus.openMenus().length) return false;
             button.click();
             for (let attempt = 0; attempt < tries; attempt++) {
                 await wait();
@@ -4182,7 +4196,7 @@ const STORAGE_KEYS = Object.freeze({
                     return false;
                 }
                 const item = CardMenus.findItem(action);
-                if (item) {
+                if (item && (!accept || accept(item))) {
                     item.click();
                     return true;
                 }
@@ -4191,6 +4205,34 @@ const STORAGE_KEYS = Object.freeze({
             return false;
         }
     });
+
+    // Whose row an open menu's "Remove" belongs to: true for this one, false for
+    // another, null when it can't be read. The extension can't see YouTube's data
+    // on an element (the userscript can). YouTube names the row by video or by
+    // its own ID for that entry, which is never the video's.
+    function playlistMenuItemOwnership(item, row, videoId) {
+        const host = item?.matches?.('ytd-menu-service-item-renderer') ? item : item?.closest?.('ytd-menu-service-item-renderer');
+        const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
+        if (!Array.isArray(actions)) return null;
+        const removal = actions.find((action) => String(action?.action || '').startsWith('ACTION_REMOVE'));
+        if (removal?.removedVideoId) return removal.removedVideoId === videoId;
+        const entryId = row?.data?.setVideoId;
+        return removal?.setVideoId && entryId ? removal.setVideoId === entryId : null;
+    }
+
+    // Press "Remove from <playlist>" in one row's own menu. YouTube reuses its row
+    // elements and its one menu, so both are checked again right before the click.
+    function removePlaylistRow(row, { videoId, alive } = {}) {
+        if (!videoId) return Promise.resolve(false);
+        return CardMenus.choose(row, 'removeFromPlaylist', {
+            tries: 40,
+            stepMs: 60,
+            strict: true,
+            alive,
+            accept: (item) => readPlaylistPageRow(row).videoId === videoId
+                && playlistMenuItemOwnership(item, row, videoId) !== false
+        });
+    }
 
     // The old sidebar stays in the DOM, hidden, next to the new header.
     function firstRenderedIn(selector) {
@@ -4208,15 +4250,15 @@ const STORAGE_KEYS = Object.freeze({
     function readPlaylistPageRow(row) {
         const titleLink = row.querySelector('a#video-title, a.ytLockupMetadataViewModelTitle');
         const anyLink = titleLink || row.querySelector('a[href*="/watch"]');
-        const watched = row.querySelector('#progress, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment');
-        const watchedRaw = watched?.style?.width || watched?.getAttribute?.('aria-valuenow') || '0';
         return {
             videoId: getVideoId(anyLink?.href || '') || '',
             titleLink,
             title: titleLink?.textContent?.trim() || '',
             channel: row.querySelector('ytd-channel-name a, ytd-channel-name #text, yt-content-metadata-view-model a[href^="/@"], yt-content-metadata-view-model a[href^="/channel/"]')?.textContent?.trim() || '',
-            durationText: row.querySelector('ytd-thumbnail-overlay-time-status-renderer, .badge-shape-wiz__text, .ytBadgeShapeText')?.textContent?.trim() || '',
-            watchedPct: Math.max(0, Math.min(100, parseFloat(watchedRaw) || 0))
+            durationText: globalThis.YTKitCore?.readDurationText?.(row) || '',
+            // The bar differs by row shape: rows you own carry a resume overlay
+            // with no #progress in it.
+            watchedPct: globalThis.YTKitCore?.readWatchedPercent?.(row) || 0
         };
     }
 
@@ -17727,8 +17769,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: t('feature_showPlaylistDuration_desc', 'Display total playlist runtime and speed-adjusted estimate next to the playlist header'),
             group: 'Playback',
             icon: 'list',
-            _observer: null,
             _calculateTimer: null,
+            _countedKey: '',
             _scheduleCalculate(delay = 2000) {
                 if (this._calculateTimer) clearTimeout(this._calculateTimer);
                 this._calculateTimer = setTimeout(() => {
@@ -17741,35 +17783,50 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return formatDuration(secs, { style: 'narrow', includeSeconds: false });
             },
 
+            // The watch page and the playlist page each keep the other's rows in
+            // the DOM, and the miniplayer has a copy of its own.
+            _rows() {
+                return Array.from(document.querySelectorAll(isWatchPagePath() ? 'ytd-playlist-panel-video-renderer' : PLAYLIST_PAGE_ROW_SELECTOR))
+                    .filter(row => !row.closest?.('ytd-miniplayer'));
+            },
+
+            // Changes when more rows load or another playlist takes the page over.
+            _rowsKey(rows) {
+                const link = (row) => row?.querySelector('a[href*="/watch"]')?.href || '';
+                return `${rows.length} ${link(rows[0])} ${link(rows[rows.length - 1])}`;
+            },
+
             _calculate() {
-                const items = document.querySelectorAll(`ytd-playlist-panel-video-renderer .ytd-thumbnail-overlay-time-status-renderer, ytd-playlist-video-renderer .ytd-thumbnail-overlay-time-status-renderer, ${PLAYLIST_PAGE} yt-lockup-view-model .ytBadgeShapeText`);
-                if (items.length === 0) return;
+                const rows = this._rows();
+                if (rows.length === 0) return;
+                this._countedKey = this._rowsKey(rows);
                 let totalSecs = 0;
-                items.forEach(el => {
-                    const text = el.textContent.trim();
-                    const parts = text.split(':').map(Number);
-                    if (parts.length === 3) totalSecs += parts[0] * 3600 + parts[1] * 60 + parts[2];
-                    else if (parts.length === 2) totalSecs += parts[0] * 60 + parts[1];
-                });
+                rows.forEach(row => { totalSecs += globalThis.YTKitCore?.readDurationSeconds?.(row) || 0; });
                 if (totalSecs === 0) return;
                 const target = firstRenderedIn(`#header-description ytd-playlist-panel-renderer, .metadata-stats, ytd-playlist-header-renderer .metadata-action-bar, ytd-playlist-sidebar-primary-info-renderer .stats, #stats.ytd-playlist-sidebar-primary-info-renderer, ${PLAYLIST_PAGE} yt-page-header-renderer yt-content-metadata-view-model`)
                     || firstRenderedIn('ytd-playlist-panel-renderer #publisher-container, ytd-playlist-panel-renderer #playlist-action-menu');
-                if (!target || target.querySelector('.ytkit-playlist-duration')) return;
-                const badge = document.createElement('span');
-                badge.className = 'ytkit-playlist-duration';
+                if (!target) return;
+                let badge = target.querySelector('.ytkit-playlist-duration');
+                if (!badge) {
+                    badge = document.createElement('span');
+                    badge.className = 'ytkit-playlist-duration';
+                    target.appendChild(badge);
+                }
                 const video = getMainVideoElement();
                 const speed = video?.playbackRate || 1;
                 let text = this._formatDuration(totalSecs);
                 if (speed !== 1) text += ` (${this._formatDuration(Math.round(totalSecs / speed))} at ${speed}x)`;
                 badge.textContent = text;
-                target.appendChild(badge);
             },
 
             init() {
                 this._scheduleCalculate(2000);
                 addNavigateRule('playlistDur', () => this._scheduleCalculate(2000));
                 addMutationRule(this.id, () => {
-                    if (!document.querySelector('.ytkit-playlist-duration')) this._calculate();
+                    if (this._calculateTimer) return;
+                    const rows = this._rows();
+                    if (rows.length === 0) return;
+                    if (!document.querySelector('.ytkit-playlist-duration') || this._rowsKey(rows) !== this._countedKey) this._scheduleCalculate(800);
                 });
             },
             destroy() {
@@ -25667,7 +25724,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // too. A video shows its running time, or a live or upcoming
                 // badge instead; a Mix or playlist shows neither.
                 const badges = card?.querySelectorAll?.('ytd-thumbnail-overlay-time-status-renderer, yt-thumbnail-badge-view-model') || [];
-                if (Array.from(badges).some((badge) => /\d+:\d{2}/.test(badge.textContent || ''))) return false;
+                if (Array.from(badges).some((badge) => globalThis.YTKitCore?.readClockText?.(badge.textContent))) return false;
                 if (card?.querySelector?.('.ytBadgeShapeThumbnailLive, .ytBadgeShapeLive, ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"], ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"]')) return false;
                 // A 2026-09 lockup's premiere has no structural badge, only an
                 // "Upcoming" badge and a "Scheduled for" or "Premieres" row.
@@ -26004,16 +26061,6 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     return copied;
                 })();
             },
-            _parseDuration(text) {
-                const value = String(text || '').trim().replace(/\s+/g, '');
-                if (!/^\d{1,3}(?::\d{2}){1,2}$/.test(value)) return null;
-                const parts = value.split(':').map((part) => Number(part));
-                if (parts.some((part) => !Number.isFinite(part))) return null;
-                return parts.length === 2
-                    ? parts[0] * 60 + parts[1]
-                    : parts[0] * 3600 + parts[1] * 60 + parts[2];
-            },
-
             _getWatchedPercent(item) {
                 const barPercent = globalThis.YTKitCore?.readWatchedPercent?.(item);
                 if (barPercent) return barPercent;
@@ -26050,15 +26097,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const link = item.querySelector('a#wc-endpoint, a[href*="/watch"], a[href*="/shorts/"], a[href*="/live/"]');
                     const href = link?.href || '';
                     const videoId = getVideoId(href);
-                    const durationText = item.querySelector(
-                        '#length, ytd-thumbnail-overlay-time-status-renderer, .badge-shape-wiz__text'
-                    )?.textContent || '';
                     return {
                         item,
                         link,
                         href,
                         videoId,
-                        durationSec: this._parseDuration(durationText),
+                        durationSec: globalThis.YTKitCore?.readDurationSeconds?.(item) ?? null,
                         watchedPct: this._getWatchedPercent(item)
                     };
                 }).filter((entry) => entry.link && entry.href);
@@ -34732,8 +34776,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // Editable playlist markers (is-editable / can-reorder flags and
                 // visible non-hidden edit/privacy/reorder controls) only render
                 // shown when the signed-in user owns the playlist, in every UI language.
+                // YouTube also leaves the old header's edit button on every
+                // playlist, never drawn, so only a drawn one counts.
                 const activePage = `${PLAYLIST_PAGE}:not([hidden])`;
-                const marker = document.querySelector(
+                return !!firstRenderedIn(
                     `${activePage} ytd-playlist-header-renderer[is-editable]:not([hidden]), ` +
                     `${activePage} ytd-playlist-video-list-renderer[is-editable]:not([hidden]), ` +
                     `${activePage} ytd-playlist-video-list-renderer[can-reorder]:not([hidden]), ` +
@@ -34744,13 +34790,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     `${activePage} yt-page-header-renderer [is-editable]:not([hidden]), ` +
                     `${activePage} yt-page-header-renderer yt-editable-text-view-model:not([hidden]), ` +
                     `${activePage} yt-page-header-renderer #edit-button:not([hidden]), ` +
+                    // The header's pencil, for a playlist sorted by date: its rows have no handles.
+                    `${activePage} yt-page-header-renderer button:has(path[d^="M15.293 3.293 4.96 13.626"]), ` +
                     'ytd-playlist-header-renderer[is-editable]:not([hidden]), ' +
                     'ytd-playlist-video-list-renderer[is-editable]:not([hidden]), ' +
                     'ytd-playlist-video-list-renderer[can-reorder]:not([hidden])'
                 );
-                if (!marker) return false;
-                if (marker.hidden === true || marker.hasAttribute?.('hidden')) return false;
-                return true;
             },
             _attachOverlays() {
                 if (!this._isOwnedPlaylist()) return;
@@ -34769,18 +34814,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         // The native "Remove from …" menu item lives under
                         // the three-dot menu on the row. Click-chain it so
                         // we reuse YouTube's own mutation path (no API hack).
-                        const menuBtn = item.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
-                        menuBtn?.click();
-                        setTimeout(() => {
-                            const items = [...document.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)];
-                            const removeItem = items.find(n => {
-                                const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
-                                const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-                                return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
-                            }) || items.find(n => /remove from/i.test(n.textContent || ''));
-                            if (removeItem) removeItem.click();
-                            else document.body.click();
-                        }, 60);
+                        removePlaylistRow(item, {
+                            videoId: readPlaylistPageRow(item).videoId,
+                            alive: () => btn.isConnected !== false
+                        });
                     });
                     item.style.position = 'relative';
                     item.appendChild(btn);
@@ -34841,8 +34878,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         createLazyFeatureEntry(['features/watch-later/index.js'], () => globalThis.YTKitFeatures?.watchLater?.createWatchLaterCleanupFeature?.({
             PageTypes,
             PLAYLIST_PAGE_ROW_SELECTOR,
-            PLAYLIST_ROW_MENU_BUTTON_SELECTOR,
-            PLAYLIST_MENU_ITEM_SELECTOR,
+            removePlaylistRow,
             readPlaylistPageRow,
             findPlaylistPageActionsHost,
             injectStyle,
@@ -34862,8 +34898,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         createLazyFeatureEntry(['features/watch-later/index.js'], () => globalThis.YTKitFeatures?.watchLater?.createWatchLaterWorkbenchFeature?.({
             PageTypes,
             PLAYLIST_PAGE_ROW_SELECTOR,
-            PLAYLIST_ROW_MENU_BUTTON_SELECTOR,
-            PLAYLIST_MENU_ITEM_SELECTOR,
+            removePlaylistRow,
             readPlaylistPageRow,
             findPlaylistPageActionsHost,
             injectStyle,

@@ -2158,29 +2158,15 @@
                 this._stampNativeOrder(cards);
                 const lastVisit = mode === 'new-since-last-visit' ? this._readLastVisit() : null;
                 const score = (card) => {
-                    const text = card.textContent || '';
                     if (mode === 'newest-loaded') {
                         const age = globalThis.YTKitFeatures?.subscriptionView?.extractLoadedAgeMs?.(card);
                         return age == null ? Number.POSITIVE_INFINITY : age;
                     }
                     if (mode === 'duration-asc') {
-                        // Prefer the duration badge (classic renderer + newer
-                        // lockup badge-shape surfaces) so a title timestamp
-                        // ("10:30") can't be mistaken for runtime.
-                        const badge = card.querySelector('ytd-thumbnail-overlay-time-status-renderer #text, ytd-thumbnail-overlay-time-status-renderer, yt-thumbnail-badge-view-model, .badge-shape__text, .yt-badge-shape__text');
-                        const source = badge?.textContent || text;
-                        // Whole-card text fallback: take the LAST duration-shaped
-                        // match — titles precede the badge in text order.
-                        const matches = badge?.textContent
-                            ? [source.match(/(\d+):(\d+)(?::(\d+))?/)].filter(Boolean)
-                            : Array.from(source.matchAll(/(\d+):(\d+)(?::(\d+))?/g));
-                        const m = matches.length ? matches[matches.length - 1] : null;
-                        if (!m) return Number.POSITIVE_INFINITY;
-                        // Score in SECONDS for both MM:SS and HH:MM:SS — the old
-                        // formula mixed units and sorted long videos wrong.
-                        return m[3] !== undefined
-                            ? (Number(m[1]) || 0) * 3600 + (Number(m[2]) || 0) * 60 + (Number(m[3]) || 0)
-                            : (Number(m[1]) || 0) * 60 + (Number(m[2]) || 0);
+                        // Only the badge says how long a video is: a time in
+                        // the title ("The 10:30 train") doesn't. A card with
+                        // none is live, upcoming or not drawn yet.
+                        return globalThis.YTKitCore?.readDurationSeconds?.(card) ?? Number.POSITIVE_INFINITY;
                     }
                     if (mode === 'unwatched') {
                         return globalThis.YTKitCore?.isWatchedCard?.(card) ? 1 : 0;
