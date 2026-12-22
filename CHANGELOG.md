@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.114.0] (2026-12-21)
+
 ### Fixed
 - Hardened cross-boundary storage, bridge, and import safety: userscript storage now keeps AI credentials and internal permission keys out of `storage.local.get(null)` and `storage.local.clear()`, supports Filmot credentials, rolls back partial multi-key writes, and emits `opaqueredirect` for manual redirects; the background proxy scopes `raw.githubusercontent.com` to Astra Deck's own repository paths, guards `EXT_FETCH` body reads against timeout double-responses, waits for legacy AI credential migration before update seeding, and prefixes multi-dot Windows reserved download names (`CON.tar.gz`).
 - Fixed MAIN-world bridge and player reliability: oversized bridge updates now roll back instead of freezing later MAIN-world features, sealed navigate reasons are stored at capture admission so page scripts cannot tamper with them, Quality Forcer / Audio-only / Shared Audio Graph now target `#shorts-player` on Shorts transitions and handle `/embed/` and `/live/` IDs, and Markdown exports escape uploader-controlled titles, chapters, notes, and cues.
