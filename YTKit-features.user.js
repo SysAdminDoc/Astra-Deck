@@ -12665,18 +12665,25 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					for (const filterStr of filterStrings) {
 						if (filterStr.startsWith('/')) {
 							try {
-								const regexMatch = filterStr.match(/^\/(.+)\/([gimsuy]*)$/);
-								if (regexMatch) {
-									const pat = regexMatch[1];
-									const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
-									if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
-										DebugManager.log('VideoHider', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
-									} else {
-										const regexFlags = regexMatch[2].replace(/[gy]/g, '');
-										const regex = new RegExp(regexMatch[1], regexFlags);
-										if (regex.test(title) || regex.test(channelName)) return hideForReason('keyword');
+								const cache = this._regexFilterCache || (this._regexFilterCache = new Map());
+								let compiled = cache.get(filterStr);
+								if (compiled === undefined) {
+									compiled = null;
+									const regexMatch = filterStr.match(/^\/(.+)\/([gimsuy]*)$/);
+									if (regexMatch) {
+										const pat = regexMatch[1];
+										const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
+										if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
+											DebugManager.log('VideoHider', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
+										} else {
+											const regexFlags = regexMatch[2].replace(/[gy]/g, '');
+											compiled = new RegExp(regexMatch[1], regexFlags);
+										}
 									}
+									if (cache.size >= 256) cache.clear();
+									cache.set(filterStr, compiled);
 								}
+								if (compiled && (compiled.test(title) || compiled.test(channelName))) return hideForReason('keyword');
 							} catch (e) {
 								DebugManager.log('VideoHider', 'Invalid regex pattern', e.message);
 							}
@@ -14791,19 +14798,19 @@ __astraDeckRegistry["features/subscription-view/index.js"] = function (globalThi
 			return String(arabicIndex >= 0 ? arabicIndex : easternArabicIndic.indexOf(digit));
 		});
 	}
+	const RELATIVE_AGE_UNITS = Object.freeze([
+		[/(\d+(?:[.,]\d+)?)\s*(?:second|sec\b|sekund|segundo|seconde|secondi|секунд|秒|초|ثاني)/u, 1000],
+		[/(\d+(?:[.,]\d+)?)\s*(?:minute|minut|minuto|minuti|минут|分|분|دقيق)/u, 60_000],
+		[/(\d+(?:[.,]\d+)?)\s*(?:hour|stund|hora|heure|ore\b|час|時間|小时|시간|ساع)/u, 3_600_000],
+		[/(\d+(?:[.,]\d+)?)\s*(?:day|tag\b|tage|día|días|dia|dias|jour|giorn|день|дня|дней|日|天|일|يوم|أيام)/u, 86_400_000],
+		[/(\d+(?:[.,]\d+)?)\s*(?:week|woch|semana|semaine|settiman|недел|週|周|주|أسبوع|أسابيع)/u, 604_800_000],
+		[/(\d+(?:[.,]\d+)?)\s*(?:month|monat|mes\b|mois|mese|mesi|месяц|месяца|месяцев|ヶ月|か月|个月|個月|개월|شهر|أشهر)/u, 2_629_746_000],
+		[/(\d+(?:[.,]\d+)?)\s*(?:year|jahr|año|année|anno|лет|год|года|年前|年|년|سنة|سنوات|عام)/u, 31_556_952_000]
+	]);
 	function parseRelativeAgeMs(value) {
 		const text = normalizeLocalizedDigits(value).toLocaleLowerCase();
-		const units = [
-			[/second|sec\b|sekund|segundo|seconde|secondi|секунд|秒|초|ثاني/, 1000],
-			[/minute|minut|minuto|minuti|минут|分|분|دقيق/, 60_000],
-			[/hour|stund|hora|heure|ore\b|час|時間|小时|시간|ساع/, 3_600_000],
-			[/day|tag\b|tage|día|días|dia|dias|jour|giorn|день|дня|дней|日|天|일|يوم|أيام/, 86_400_000],
-			[/week|woch|semana|semaine|settiman|недел|週|周|주|أسبوع|أسابيع/, 604_800_000],
-			[/month|monat|mes\b|mois|mese|mesi|месяц|месяца|месяцев|ヶ月|か月|个月|個月|개월|شهر|أشهر/, 2_629_746_000],
-			[/year|jahr|año|année|anno|лет|год|года|年前|年|년|سنة|سنوات|عام/, 31_556_952_000]
-		];
-		for (const [pattern, multiplier] of units) {
-			const match = text.match(new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*(?:${pattern.source})`, 'u'));
+		for (const [pattern, multiplier] of RELATIVE_AGE_UNITS) {
+			const match = text.match(pattern);
 			if (!match) continue;
 			const amount = Number(match[1].replace(',', '.'));
 			if (Number.isFinite(amount) && amount >= 0) return amount * multiplier;
@@ -14851,18 +14858,23 @@ __astraDeckRegistry["features/subscription-view/index.js"] = function (globalThi
 		const cards = stampOriginalIndices(container);
 		if (!cards.length) return 0;
 		const currentOrder = [...cards];
-		const originalIndex = (card) => Number(card?.getAttribute?.(ORIGINAL_INDEX_ATTRIBUTE)) || 0;
+		const originalIndices = new Map();
+		for (const card of cards) {
+			originalIndices.set(card, Number(card?.getAttribute?.(ORIGINAL_INDEX_ATTRIBUTE)) || 0);
+		}
 		if (normalizeOrderMode(orderMode) === 'newest-loaded') {
+			const ages = new Map();
+			for (const card of cards) ages.set(card, extractLoadedAgeMs(card, now));
 			cards.sort((left, right) => {
-				const leftAge = extractLoadedAgeMs(left, now);
-				const rightAge = extractLoadedAgeMs(right, now);
+				const leftAge = ages.get(left);
+				const rightAge = ages.get(right);
 				if (leftAge == null && rightAge != null) return 1;
 				if (leftAge != null && rightAge == null) return -1;
 				if (leftAge != null && rightAge != null && leftAge !== rightAge) return leftAge - rightAge;
-				return originalIndex(left) - originalIndex(right);
+				return originalIndices.get(left) - originalIndices.get(right);
 			});
 		} else {
-			cards.sort((left, right) => originalIndex(left) - originalIndex(right));
+			cards.sort((left, right) => originalIndices.get(left) - originalIndices.get(right));
 		}
 		if (cards.every((card, index) => card === currentOrder[index])) return cards.length;
 		const fragment = documentRef?.createDocumentFragment?.();

@@ -15589,12 +15589,10 @@ const STORAGE_KEYS = Object.freeze({
 				const dropped = quality.droppedVideoFrames || 0;
 				const total = quality.totalVideoFrames || 0;
 				const player = document.querySelector('#movie_player');
-				let codecStr = 'unknown';
 				let resolution = `${video.videoWidth}x${video.videoHeight}`;
 				try {
 					const stats = player?.getStatsForNerds?.();
 					if (stats) {
-						codecStr = stats.codecs || codecStr;
 						resolution = stats.resolution || resolution;
 					}
 				} catch(e) {   }

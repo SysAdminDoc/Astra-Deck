@@ -23099,14 +23099,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const dropped = quality.droppedVideoFrames || 0;
                 const total = quality.totalVideoFrames || 0;
 
-                // Try to get codec from player
                 const player = document.querySelector('#movie_player');
-                let codecStr = 'unknown';
                 let resolution = `${video.videoWidth}x${video.videoHeight}`;
                 try {
                     const stats = player?.getStatsForNerds?.();
                     if (stats) {
-                        codecStr = stats.codecs || codecStr;
                         resolution = stats.resolution || resolution;
                     }
                 } catch(e) { /* reason: optional player stats API may not exist */ }

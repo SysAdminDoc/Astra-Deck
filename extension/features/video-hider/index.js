@@ -2866,33 +2866,40 @@
                     for (const filterStr of filterStrings) {
                         if (filterStr.startsWith('/')) {
                             try {
-                                const regexMatch = filterStr.match(/^\/(.+)\/([gimsuy]*)$/);
-                                if (regexMatch) {
-                                    // One shared ReDoS guard, from core/predicate-sandbox.js. The local copy
-                                    // that used to live here carried only the three flat heuristics and missed
-                                    // the polynomial shapes: `.*.*.*.*.*.*z` and `(a+)(a+)(a+)(a+)(a+)(a+)b`
-                                    // both passed it and each burned hundreds of milliseconds of main thread
-                                    // per test, on a pattern that can arrive from a remote filter list or a
-                                    // crafted settings import. The shared guard adds the length cap, the
-                                    // open-ended-quantifier count and the nesting-aware scan.
-                                    const pat = regexMatch[1];
-                                    // Fail closed. A second, weaker copy of the guard is the defect being
-                                    // fixed here: without the full nesting scan it cannot see `((ab)*)*`,
-                                    // and any copy drifts again. predicate-sandbox.js loads before this
-                                    // file in both the manifest and the userscript bundle, so its absence
-                                    // means the runtime is broken, not that a pattern is safe. Plain
-                                    // keyword filters keep working either way.
-                                    const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
-                                    if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
-                                        DebugManager.log('VideoHider', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
-                                    } else {
-                                        // Filtering is boolean and must not carry lastIndex
-                                        // across title/channel tests or repeated scans.
-                                        const regexFlags = regexMatch[2].replace(/[gy]/g, '');
-                                        const regex = new RegExp(regexMatch[1], regexFlags);
-                                        if (regex.test(title) || regex.test(channelName)) return hideForReason('keyword');
+                                const cache = this._regexFilterCache || (this._regexFilterCache = new Map());
+                                let compiled = cache.get(filterStr);
+                                if (compiled === undefined) {
+                                    compiled = null;
+                                    const regexMatch = filterStr.match(/^\/(.+)\/([gimsuy]*)$/);
+                                    if (regexMatch) {
+                                        // One shared ReDoS guard, from core/predicate-sandbox.js. The local copy
+                                        // that used to live here carried only the three flat heuristics and missed
+                                        // the polynomial shapes: `.*.*.*.*.*.*z` and `(a+)(a+)(a+)(a+)(a+)(a+)b`
+                                        // both passed it and each burned hundreds of milliseconds of main thread
+                                        // per test, on a pattern that can arrive from a remote filter list or a
+                                        // crafted settings import. The shared guard adds the length cap, the
+                                        // open-ended-quantifier count and the nesting-aware scan.
+                                        const pat = regexMatch[1];
+                                        // Fail closed. A second, weaker copy of the guard is the defect being
+                                        // fixed here: without the full nesting scan it cannot see `((ab)*)*`,
+                                        // and any copy drifts again. predicate-sandbox.js loads before this
+                                        // file in both the manifest and the userscript bundle, so its absence
+                                        // means the runtime is broken, not that a pattern is safe. Plain
+                                        // keyword filters keep working either way.
+                                        const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
+                                        if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
+                                            DebugManager.log('VideoHider', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
+                                        } else {
+                                            // Filtering is boolean and must not carry lastIndex
+                                            // across title/channel tests or repeated scans.
+                                            const regexFlags = regexMatch[2].replace(/[gy]/g, '');
+                                            compiled = new RegExp(regexMatch[1], regexFlags);
+                                        }
                                     }
+                                    if (cache.size >= 256) cache.clear();
+                                    cache.set(filterStr, compiled);
                                 }
+                                if (compiled && (compiled.test(title) || compiled.test(channelName))) return hideForReason('keyword');
                             } catch (e) {
                                 DebugManager.log('VideoHider', 'Invalid regex pattern', e.message);
                             }
