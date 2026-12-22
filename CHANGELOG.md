@@ -11,7 +11,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ### Fixed
 - Hide Ask AI works again. YouTube rebuilt the Ask button and its panel, and the setting missed all of it. It now covers the button under the video and in the player, the card in the description, the panel itself, and the row that shows up in the "..." menu on a narrow window.
-- In Hide Chat Elements, Emoji Button hid the Super Chat button instead of the emoji one, and Support Buttons took the emoji button and the reactions down with it. Each one hides only its own buttons now. If you had Support Buttons on and miss the old look, Reactions has its own checkbox.
+- In Hide Chat Elements, Emoji Button took the Super Chat button with it, and Support Buttons took the emoji button and the reactions down with it. Each one hides only its own buttons now. If you had Support Buttons on and miss the old look, Reactions has its own checkbox.
 - Hide Chat Engagement now hides live chat's popup tips in every language. It only recognized one English sentence before.
 - Video lengths are read correctly again. Search results draw the time twice ("7:037:03"), and Danish, Finnish and Indonesian pages write it with dots ("1.04.42"), so the length filter in Video Hider skipped those videos and shortest-first sorting put them last. This also fixes Show Playlist Duration, Playlist Enhancer sorting, DeArrow's cover fallback and the times in the transcript viewer.
 - Show Playlist Duration no longer adds up a playlist left over from the page before, and the total grows as more videos load.
