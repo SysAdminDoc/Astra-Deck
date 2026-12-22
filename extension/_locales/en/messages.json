@@ -868,7 +868,7 @@
     "message": "control"
   },
   "copyChapterMarkdownTitle": {
-    "message": "Copy Chapters as Markdown (YTKit)"
+    "message": "Copy Chapters as Markdown (Astra Deck)"
   },
   "copyVideoTitleCopied": {
     "message": "Video title copied"
@@ -2947,7 +2947,7 @@
     "message": "Dense Mode"
   },
   "feature_diagnosticLog_desc": {
-    "message": "Capture a rolling log of YTKit errors and export as JSON for bug reports"
+    "message": "Capture a rolling log of Astra Deck errors and export as JSON for bug reports"
   },
   "feature_diagnosticLog_name": {
     "message": "Diagnostic Error Log"
@@ -5823,7 +5823,7 @@
     "message": "{count} videos"
   },
   "popOutPlayerTitle": {
-    "message": "Pop-out Player (YTKit)"
+    "message": "Pop-out Player (Astra Deck)"
   },
   "popupTitle": {
     "message": "Astra Deck"
@@ -8724,7 +8724,7 @@
     "message": "Subtitle download failed"
   },
   "subtitleDownloadTitle": {
-    "message": "Download SRT (YTKit)"
+    "message": "Download SRT (Astra Deck)"
   },
   "switchLabelOff": {
     "message": "off"
@@ -10526,7 +10526,7 @@
     "message": "90° clockwise"
   },
   "visualFiltersButtonTitle": {
-    "message": "Visual Filters (YTKit)"
+    "message": "Visual Filters (Astra Deck)"
   },
   "visualFiltersTitle": {
     "message": "Visual Filters"

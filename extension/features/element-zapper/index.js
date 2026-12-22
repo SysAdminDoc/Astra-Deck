@@ -288,6 +288,8 @@
                 hint.className = HINT_CLASS;
 
                 const label = documentRef.createElement('span');
+                label.setAttribute('role', 'status');
+                label.setAttribute('aria-live', 'polite');
                 label.textContent = t('zapPickHint', 'Click a shelf, panel, or promo to hide it. Press Escape to cancel.');
                 const keyHint = documentRef.createElement('span');
                 keyHint.className = 'ytkit-zap-hint-keys';
@@ -432,8 +434,9 @@
                 overlay.addEventListener('click', onClick, true);
                 documentRef.addEventListener('keydown', onKey, true);
 
+                const returnFocus = documentRef.activeElement || null;
                 documentRef.body?.append(overlay, highlight, hint);
-                this._picker = { overlay, highlight, hint, onKey };
+                this._picker = { overlay, highlight, hint, onKey, returnFocus };
                 return true;
             },
 
@@ -445,6 +448,9 @@
                 picker.overlay.remove();
                 picker.highlight.remove();
                 picker.hint.remove();
+                if (picker.returnFocus && picker.returnFocus.isConnected !== false) {
+                    try { picker.returnFocus.focus?.({ preventScroll: true }); } catch (_) { /* reason: focus restore is best-effort */ }
+                }
                 return true;
             },
 
@@ -553,8 +559,13 @@
                             // the label that is supposed to identify it.
                             .replace('{selector}', () => rule.selector));
                     remove.addEventListener('click', () => {
+                        const rowsBefore = Array.from(list.querySelectorAll('.ytkit-zap-rule'));
+                        const removedIdx = rowsBefore.indexOf(row);
                         feature.removeRule(rule.selector);
                         renderList();
+                        const remaining = Array.from(list.querySelectorAll('.ytkit-zap-rule button.ytkit-vh-clear-btn'));
+                        const nextFocus = remaining[Math.min(removedIdx, remaining.length - 1)] || pick;
+                        try { nextFocus?.focus?.({ preventScroll: true }); } catch (_) { /* reason: focus restore is best-effort */ }
                     });
 
                     row.append(toggle, body, remove);
@@ -563,6 +574,12 @@
             };
 
             pick.addEventListener('click', () => {
+                // Close any enclosing modal <dialog> (such as the top-layer Settings panel)
+                // so the element picker overlay is not trapped behind the dialog backdrop.
+                const enclosingDialog = pane.closest?.('dialog');
+                if (enclosingDialog?.open) {
+                    try { enclosingDialog.close(); } catch (_) { /* reason: close may fail in minimal DOM mocks */ }
+                }
                 feature.startPicking();
             });
 

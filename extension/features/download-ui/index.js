@@ -1611,7 +1611,23 @@
                 closeBtn.type = 'button';
                 closeBtn.setAttribute('aria-label', t('dlInstallCloseAria', 'Close local downloader prompt'));
                 closeBtn.textContent = '✕';
-                closeBtn.onclick = () => prompt.remove();
+                const returnFocus = document.activeElement || null;
+                const onPromptKeydown = (event) => {
+                    if (event.key === 'Escape') {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        closePrompt();
+                    }
+                };
+                const closePrompt = () => {
+                    document.removeEventListener?.('keydown', onPromptKeydown, true);
+                    prompt.remove();
+                    if (returnFocus && returnFocus.isConnected !== false) {
+                        try { returnFocus.focus?.({ preventScroll: true }); } catch (_) { /* reason: focus restore is best-effort */ }
+                    }
+                };
+                document.addEventListener?.('keydown', onPromptKeydown, true);
+                closeBtn.onclick = () => closePrompt();
                 heading.appendChild(eyebrow);
                 heading.appendChild(titleEl);
                 header.appendChild(heading);
@@ -1763,16 +1779,23 @@
                         setPromptButtonState(retryBtn, t('dlInstallStarting', 'Starting…'));
                         retryBtn.disabled = true;
                         retryBtn.setAttribute('aria-busy', 'true');
-                        this.resetAutoStart();
-                        const result = await this.tryAutoStart(AUTO_START_RETRY_BUDGET);
-                        if (result.ok) {
-                            showToast(t('toastDlRunning', 'Astra Downloader is running!'), '#22c55e', { duration: 3 });
-                            prompt.remove();
-                        } else {
-                            retryBtn.setAttribute('aria-busy', 'false');
+                        try {
+                            this.resetAutoStart();
+                            const result = await this.tryAutoStart(AUTO_START_RETRY_BUDGET);
+                            if (result.ok) {
+                                showToast(t('toastDlRunning', 'Astra Downloader is running!'), '#22c55e', { duration: 3 });
+                                closePrompt();
+                                return;
+                            }
                             renderPromptDesc();
                             setPromptNote(t('dlInstallNoResponse', 'The service did not respond. Run setup below to repair Astra Downloader, then check again.'), 'error');
                             setPromptButtonState(retryBtn, t('commonTryAgain', 'Try again'), 'danger');
+                        } catch (_) {
+                            renderPromptDesc();
+                            setPromptNote(t('dlInstallNoResponse', 'The service did not respond. Run setup below to repair Astra Downloader, then check again.'), 'error');
+                            setPromptButtonState(retryBtn, t('commonTryAgain', 'Try again'), 'danger');
+                        } finally {
+                            retryBtn.setAttribute('aria-busy', 'false');
                             retryBtn.disabled = false;
                         }
                     }, t('dlInstallStartDetail', 'Fastest fix if the downloader is installed but idle.'));
@@ -1785,18 +1808,24 @@
                     setPromptButtonState(copyBtn, t('dlInstallDownloadingSetupShort', 'Downloading setup…'));
                     copyBtn.disabled = true;
                     copyBtn.setAttribute('aria-busy', 'true');
-                    const result = await this.runInstallAssist();
-                    copyBtn.setAttribute('aria-busy', 'false');
-                    setPromptButtonState(copyBtn, result.downloaded
-                        ? t('dlInstallSetupReady', 'Setup ready')
-                        : t('dlInstallOpenSetup', 'Open setup file'), result.downloaded ? 'success' : '');
-                    setPromptNote(
-                        result.downloaded
-                            ? t('dlInstallDownloadedHint', 'Setup downloaded. Open the file, finish installation, then choose Check again.')
-                            : t('dlInstallOpenedHint', 'The setup file should be open. Finish installation, then choose Check again.'),
-                        'success'
-                    );
-                    copyBtn.disabled = false;
+                    try {
+                        const result = await this.runInstallAssist();
+                        setPromptButtonState(copyBtn, result.downloaded
+                            ? t('dlInstallSetupReady', 'Setup ready')
+                            : t('dlInstallOpenSetup', 'Open setup file'), result.downloaded ? 'success' : '');
+                        setPromptNote(
+                            result.downloaded
+                                ? t('dlInstallDownloadedHint', 'Setup downloaded. Open the file, finish installation, then choose Check again.')
+                                : t('dlInstallOpenedHint', 'The setup file should be open. Finish installation, then choose Check again.'),
+                            'success'
+                        );
+                    } catch (_) {
+                        setPromptButtonState(copyBtn, t('dlInstallDownloadSetup', 'Download setup'), 'danger');
+                        setPromptNote(t('dlInstallNoResponse', 'The service did not respond. Run setup below to repair Astra Downloader, then check again.'), 'error');
+                    } finally {
+                        copyBtn.setAttribute('aria-busy', 'false');
+                        copyBtn.disabled = false;
+                    }
                 }, t('dlInstallDownloadDetail', 'Recommended. Installs or repairs Astra Downloader.'));
                 btnCol.appendChild(copyBtn);
 
@@ -1820,13 +1849,14 @@
                     setPromptButtonState(recheckBtn, t('commonChecking', 'Checking…'));
                     recheckBtn.disabled = true;
                     recheckBtn.setAttribute('aria-busy', 'true');
-                    this.resetAutoStart();
-                    const result = await this.tryAutoStart(AUTO_START_RETRY_BUDGET);
-                    if (result.ok) {
-                        showToast(t('toastDlReady', 'Astra Downloader is ready.'), '#22c55e', { duration: 4 });
-                        prompt.remove();
-                    } else {
-                        recheckBtn.setAttribute('aria-busy', 'false');
+                    try {
+                        this.resetAutoStart();
+                        const result = await this.tryAutoStart(AUTO_START_RETRY_BUDGET);
+                        if (result.ok) {
+                            showToast(t('toastDlReady', 'Astra Downloader is ready.'), '#22c55e', { duration: 4 });
+                            closePrompt();
+                            return;
+                        }
                         renderPromptDesc();
                         if (this._needsUserscriptPairing()) {
                             setPromptButtonState(recheckBtn, t('dlInstallNotPaired', 'Not paired yet'), 'danger');
@@ -1838,8 +1868,13 @@
                             setPromptButtonState(recheckBtn, t('dlInstallNotDetected', 'Not detected yet'), 'danger');
                             setPromptNote(t('dlInstallNotDetectedHint', 'Setup was not detected yet. Make sure the installer finished, then check again.'), 'error');
                         }
-                        recheckBtn.disabled = false;
                         setTimeout(() => { setPromptButtonState(recheckBtn, t('dlInstallCheckAgain', 'Check again')); }, 4000);
+                    } catch (_) {
+                        setPromptButtonState(recheckBtn, t('dlInstallNotDetected', 'Not detected yet'), 'danger');
+                        setPromptNote(t('dlInstallNotDetectedHint', 'Setup was not detected yet. Make sure the installer finished, then check again.'), 'error');
+                    } finally {
+                        recheckBtn.setAttribute('aria-busy', 'false');
+                        recheckBtn.disabled = false;
                     }
                 }, t('dlInstallCheckDetail', 'Use this after running the setup file.'));
                 btnCol.appendChild(recheckBtn);
@@ -1847,7 +1882,7 @@
                 // 5. Dismiss
                 if (!isRetryMode) {
                     const dismissBtn = makeBtn(t('dlInstallSkip', 'Skip for now'), 'quiet', () => {
-                        prompt.remove();
+                        closePrompt();
                         storageWrite('ytkit_mediadl_prompt_dismissed', true);
                     });
                     btnCol.appendChild(dismissBtn);
@@ -3306,7 +3341,8 @@
                             showToast(t('dlPopupOutsideRoots', 'That folder is outside the allowed download locations and will be rejected. Add it to ExtraOutputRoots or pick a subfolder of your download path.'), '#f59e0b', { duration: 8 });
                         }
                     } else if (data?.error) {
-                        setDirText(data.error, false);
+                        DiagnosticLog?.record?.('download-picker', String(data.error).slice(0, 180));
+                        setDirText(t('dlPopupPickerUnavailable', 'Folder picker unavailable'), false);
                     }
                 } catch (_) {
                     setDirText(t('dlPopupPickerUnavailable', 'Folder picker unavailable'), false);
@@ -3336,7 +3372,7 @@
             clipWrap.setAttribute('aria-labelledby', clipLabel.id);
             clipStartInput = document.createElement('input');
             clipStartInput.type = 'text';
-            clipStartInput.inputMode = 'decimal';
+            clipStartInput.inputMode = 'text';
             clipStartInput.className = 'ytkit-dl-popup__clip-input';
             clipStartInput.placeholder = t('dlPopupClipStartPlaceholder', 'Start · 0:00');
             clipStartInput.setAttribute('aria-label', t('dlPopupClipStartAria', 'Clip start timestamp'));
@@ -3347,7 +3383,7 @@
             clipSeparator.setAttribute('aria-hidden', 'true');
             clipEndInput = document.createElement('input');
             clipEndInput.type = 'text';
-            clipEndInput.inputMode = 'decimal';
+            clipEndInput.inputMode = 'text';
             clipEndInput.className = 'ytkit-dl-popup__clip-input';
             clipEndInput.placeholder = t('dlPopupClipEndPlaceholder', 'End · 1:30');
             clipEndInput.setAttribute('aria-label', t('dlPopupClipEndAria', 'Clip end timestamp'));
@@ -3738,8 +3774,9 @@
                 }
             },
 
-            _renderPill(label, value, tone) {
-                const pill = document.createElement('span');
+            _renderPill(label, value, tone, { interactive = false } = {}) {
+                const pill = document.createElement(interactive ? 'button' : 'span');
+                if (interactive) pill.type = 'button';
                 pill.className = 'ytkit-download-health__pill';
                 pill.dataset.tone = tone;
                 pill.textContent = t('dlHealthPillTpl', '{label}: {value}')
@@ -3754,6 +3791,20 @@
             async _render() {
                 const data = await this._fetchHealth();
                 if (!this._container?.isConnected) return;
+                const snapshotSig = JSON.stringify(data ? {
+                    clientApiTooOld: Boolean(data.clientApiTooOld),
+                    tokenSource: data.tokenSource || '',
+                    ytDlpVersion: data.ytDlpVersion || '',
+                    ffmpeg: data.ffmpegCapabilities ? `${data.ffmpegCapabilities.version || ''}:${data.ffmpegCapabilities.current}` : '',
+                    po: data.poTokenProvider === null || data.poTokenProvider === undefined ? 'none' : Boolean(data.poTokenProvider?.ok),
+                    sabr: data.sabrSupport || '',
+                    deno: (() => {
+                        const d = data.javascriptRuntime || data.denoRuntime;
+                        return d ? `${d.ytdlpNeedsRuntime}:${d.supported}:${d.ejsReady}:${d.installed}:${d.version || ''}:${d.source || ''}:${d.canProvisionDeno}` : '';
+                    })()
+                } : null);
+                if (this._lastRenderedSig === snapshotSig && this._container.childElementCount > 0) return;
+                this._lastRenderedSig = snapshotSig;
                 this._container.replaceChildren();
                 if (data?.clientApiTooOld) {
                     // The same state a 426 from /download reports, named
@@ -3836,12 +3887,15 @@
                     const pillValue = deno.source === 'bundled'
                         ? t('dlHealthRuntimeBundledTpl', '{status} (bundled)').replace('{status}', () => label)
                         : label;
-                    const pill = this._renderPill(runtimeName, pillValue, tone);
+                    const canProvision = !supported && Boolean(deno.canProvisionDeno);
+                    const pill = this._renderPill(runtimeName, pillValue, tone, { interactive: canProvision });
                     if (!supported) {
                         pill.title = deno.advice || t('dlHealthRuntimeRepairTitleTpl', 'Repair the configured {runtime} runtime').replace('{runtime}', () => runtimeName);
-                        if (deno.canProvisionDeno) {
+                        if (canProvision) {
                             pill.style.cursor = 'pointer';
                             pill.addEventListener('click', async () => {
+                                pill.disabled = true;
+                                pill.setAttribute('aria-busy', 'true');
                                 pill.textContent = t('dlHealthProvisioning', 'Provisioning…');
                                 try {
                                     const { data: resp } = await extensionFetchJson({
@@ -3855,15 +3909,20 @@
                                     });
                                     if (resp?.ok) {
                                         showToast(t('dlHealthDenoProvisioned', 'Deno provisioned successfully'), '#22c55e');
+                                        this._lastRenderedSig = null;
                                         this._render();
                                     } else {
-                                        showToast(resp?.error || t('dlHealthDenoFailed', 'Deno provision failed'), '#ef4444');
+                                        if (resp?.error) DiagnosticLog?.record?.('deno-provision', String(resp.error).slice(0, 180));
+                                        showToast(t('dlHealthDenoFailed', 'Deno provision failed'), '#ef4444');
                                         pill.textContent = t('dlHealthDenoFailedLabel', 'Deno: failed');
                                     }
                                 } catch (e) {
                                     logFailure('deno-provision', e);
                                     showToast(t('dlHealthDenoFailedTpl', 'Deno provision failed: {error}').replace('{error}', () => describeFailureCause(e)), '#ef4444');
                                     pill.textContent = t('dlHealthDenoFailedLabel', 'Deno: failed');
+                                } finally {
+                                    pill.disabled = false;
+                                    pill.setAttribute('aria-busy', 'false');
                                 }
                             }, { once: true });
                         }
@@ -3991,12 +4050,28 @@
                 return mime || 'unknown';
             },
 
+            _closePanel({ restoreFocus = true } = {}) {
+                if (this._escHandler) {
+                    document.removeEventListener?.('keydown', this._escHandler, true);
+                    this._escHandler = null;
+                }
+                this._panel?.remove();
+                this._panel = null;
+                const returnFocus = this._returnFocus;
+                this._returnFocus = null;
+                if (restoreFocus && returnFocus && returnFocus.isConnected !== false) {
+                    try { returnFocus.focus?.({ preventScroll: true }); } catch (_) { /* reason: focus restore is best-effort */ }
+                }
+            },
+
             _renderPanel() {
-                if (this._panel) { this._panel.remove(); this._panel = null; return; }
+                if (this._panel) { this._closePanel(); return; }
+                this._returnFocus = document.activeElement || this._btn || null;
                 const { formats, adaptive } = this._extractFormats();
                 const panel = document.createElement('div');
                 panel.className = 'ytkit-stream-links-panel';
                 panel.setAttribute('role', 'dialog');
+                panel.setAttribute('aria-modal', 'false');
                 panel.setAttribute('aria-label', t('dlStreamLinksTitle', 'Stream Links'));
 
                 const heading = document.createElement('h4');
@@ -4007,13 +4082,16 @@
                 close.className = 'ytkit-stream-links-panel__close';
                 close.type = 'button';
                 close.textContent = t('commonClose', 'Close');
-                close.addEventListener('click', () => {
-                    // No async token and no search timer on this panel -- those
-                    // belong to the History panel this handler was copied from.
-                    panel.remove();
-                    this._panel = null;
-                });
+                close.addEventListener('click', () => this._closePanel());
                 panel.appendChild(close);
+                this._escHandler = (event) => {
+                    if (event.key === 'Escape') {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        this._closePanel();
+                    }
+                };
+                document.addEventListener?.('keydown', this._escHandler, true);
 
                 const renderList = (title, list) => {
                     if (!list?.length) return;
@@ -4080,8 +4158,7 @@
             init() {
                 this._ensureStyles();
                 addNavigateRule(this.id, () => {
-                    this._panel?.remove();
-                    this._panel = null;
+                    this._closePanel({ restoreFocus: false });
                     if (this._navTimer) clearTimeout(this._navTimer);
                     this._navTimer = setTimeout(() => this._attach(), 1500);
                 });
@@ -4094,8 +4171,7 @@
                 this._navTimer = null;
                 this._btn?.remove();
                 this._btn = null;
-                this._panel?.remove();
-                this._panel = null;
+                this._closePanel({ restoreFocus: false });
                 this._styleElement?.remove();
                 this._styleElement = null;
             }
@@ -4589,7 +4665,7 @@
                     this._close();
                     try { this._btn?.focus?.(); } catch (_) { /* reason: focus restore is best-effort */ }
                 };
-                document.addEventListener('keydown', this._escHandler, true);
+                document.addEventListener?.('keydown', this._escHandler, true);
                 try { search.focus(); } catch (_) { /* reason: initial focus is best-effort */ }
                 this._renderHistory();
             },

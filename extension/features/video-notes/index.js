@@ -172,6 +172,7 @@
                 this._setEmptyState(false);
                 // Notes are user-authored data — never claim success when the
                 // storage write failed.
+                if (this._statusEl) this._statusEl.setAttribute?.('aria-live', 'polite');
                 this._updateStatus(this._lastWriteOk !== false
                     ? t('videoNotesSaved', 'Saved locally.')
                     : t('videoNotesSaveFailed', 'Couldn\u2019t save. Storage is full or unavailable.'));
@@ -181,6 +182,7 @@
             _scheduleSave(value) {
                 if (this._saveTimer) clearTimeout(this._saveTimer);
                 this._setEmptyState(false);
+                if (this._statusEl) this._statusEl.setAttribute?.('aria-live', 'off');
                 this._updateStatus(t('videoNotesSaving', 'Saving…'));
                 this._updateCount(value);
                 this._pendingSave = {

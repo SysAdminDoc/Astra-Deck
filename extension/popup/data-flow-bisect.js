@@ -540,42 +540,66 @@ async function endFeatureBisectRun(session) {
     return !failure;
 }
 
-async function answerFeatureBisectRun(stillHappens) {
-    const core = bisectCore();
-    const session = await readBisectSession();
-    if (!session || typeof core.answerFeatureBisect !== 'function') return;
-    const next = core.answerFeatureBisect(session, stillHappens);
+let _bisectBusy = false;
 
-    if (core.isBisectFinished(next)) {
-        // Put the user's world back before showing the answer. A finished run
-        // that leaves features switched off is a worse outcome than not
-        // running one at all.
-        await endFeatureBisectRun(next);
-        renderBisect(next);
-        return;
+function setBisectControlsBusy(busy) {
+    _bisectBusy = Boolean(busy);
+    for (const button of [bisectStart, bisectYes, bisectNo, bisectAbort]) {
+        if (!button) continue;
+        button.disabled = _bisectBusy;
+        if (_bisectBusy) button.setAttribute('aria-busy', 'true');
+        else button.removeAttribute('aria-busy');
     }
-    // Same ordering as the start: a step that cannot be recorded must not be
-    // applied, or the run becomes unanswerable with features off.
+}
+
+async function answerFeatureBisectRun(stillHappens) {
+    if (_bisectBusy) return;
+    setBisectControlsBusy(true);
     try {
-        await writeBisectSession(next);
-    } catch (error) {
-        await endFeatureBisectRun(session);
-        renderBisect(null);
-        showStatus(t('bisectStartFailed',
-            'Could not start: this browser profile will not save the bisect session.'), 'error', 4200);
-        return;
+        const core = bisectCore();
+        const session = await readBisectSession();
+        if (!session || typeof core.answerFeatureBisect !== 'function') return;
+        const next = core.answerFeatureBisect(session, stillHappens);
+
+        if (core.isBisectFinished(next)) {
+            // Put the user's world back before showing the answer. A finished run
+            // that leaves features switched off is a worse outcome than not
+            // running one at all.
+            await endFeatureBisectRun(next);
+            renderBisect(next);
+            return;
+        }
+        // Same ordering as the start: a step that cannot be recorded must not be
+        // applied, or the run becomes unanswerable with features off.
+        try {
+            await writeBisectSession(next);
+        } catch (error) {
+            await endFeatureBisectRun(session);
+            renderBisect(null);
+            showStatus(t('bisectStartFailed',
+                'Could not start: this browser profile will not save the bisect session.'), 'error', 4200);
+            return;
+        }
+        await applyBisectSettings(next, core.disabledForBisectStep(next));
+        renderBisect(next);
+    } finally {
+        setBisectControlsBusy(false);
     }
-    await applyBisectSettings(next, core.disabledForBisectStep(next));
-    renderBisect(next);
 }
 
 async function abortFeatureBisectRun() {
-    const session = await readBisectSession();
-    if (!session) return;
-    const restored = await endFeatureBisectRun(session);
-    renderBisect(null);
-    if (restored) {
-        showStatus(t('bisectAborted', 'Bisect stopped. Your features are back on.'), 'ok', 3000);
+    if (_bisectBusy) return;
+    setBisectControlsBusy(true);
+    try {
+        const session = await readBisectSession();
+        if (!session) return;
+        const restored = await endFeatureBisectRun(session);
+        renderBisect(null);
+        if (restored) {
+            showStatus(t('bisectAborted', 'Bisect stopped. Your features are back on.'), 'ok', 3000);
+        }
+    } finally {
+        setBisectControlsBusy(false);
     }
 }
 

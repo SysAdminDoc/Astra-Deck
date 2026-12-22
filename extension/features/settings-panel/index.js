@@ -1918,6 +1918,8 @@ function countEnabledToggleFeatures(features) {
 function setPanelStatus(message, tone = 'idle') {
         const status = document.getElementById('ytkit-panel-status');
         if (!status) return;
+        status.setAttribute?.('role', tone === 'error' ? 'alert' : 'status');
+        status.setAttribute?.('aria-live', tone === 'error' ? 'assertive' : 'polite');
         status.textContent = message;
         status.dataset.tone = tone;
     }
@@ -2168,7 +2170,8 @@ function buildSettingsPanel() {
             if (pressedBackdrop && isOnBackdrop(event)) setSettingsPanelOpen(false);
         });
         const _rtlLocales = new Set(['ar', 'he', 'fa', 'ur']);
-        const _panelLocale = (_i18n.overrideLocale || (chrome?.i18n?.getUILanguage && chrome.i18n.getUILanguage()) || 'en').split(/[-_]/)[0].toLowerCase();
+        const _extApi = (typeof globalThis !== 'undefined' && globalThis.browser) || (typeof chrome !== 'undefined' ? chrome : null);
+        const _panelLocale = (_i18n.overrideLocale || (_extApi?.i18n?.getUILanguage && _extApi.i18n.getUILanguage()) || 'en').split(/[-_]/)[0].toLowerCase();
         panel.dir = _rtlLocales.has(_panelLocale) ? 'rtl' : 'ltr';
 
         // Header
@@ -2279,6 +2282,14 @@ function buildSettingsPanel() {
         searchInput.spellcheck = false;
         searchInput.setAttribute('enterkeyhint', 'search');
         searchInput.setAttribute('aria-label', t('panelSearchAria', 'Search settings by name, page, category, or control type'));
+        searchInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && searchInput.value) {
+                event.preventDefault();
+                event.stopPropagation();
+                searchInput.value = '';
+                if (typeof _panelSearchUpdater === 'function') _panelSearchUpdater('');
+            }
+        });
         const searchIcon = ICONS.search();
         searchIcon.setAttribute('class', 'ytkit-search-icon');
         searchIcon.setAttribute('aria-hidden', 'true');
@@ -2338,6 +2349,7 @@ function buildSettingsPanel() {
         const navList = document.createElement('div');
         navList.className = 'ytkit-nav-list';
         navList.setAttribute('role', 'tablist');
+        navList.setAttribute('aria-orientation', 'vertical');
         navList.setAttribute('aria-label', t('panelSidebarAria', 'Settings categories'));
         navList.addEventListener('keydown', (event) => {
             const current = event.target.closest('.ytkit-nav-btn');
@@ -3120,9 +3132,19 @@ function buildSettingsPanel() {
                     removeBtn.className = 'ytkit-vh-list-btn';
                     removeBtn.textContent = t('videoHiderImportedRuleRemove', 'Remove');
                     removeBtn.setAttribute('aria-label', t('videoHiderImportedRuleRemoveAriaTpl', 'Remove rule {rule}').replace('{rule}', () => shown));
-                    removeBtn.onclick = () => {
+                    removeBtn.onclick = async () => {
+                        const buttonsBefore = Array.from(list.querySelectorAll('.ytkit-vh-list-btn'));
+                        const removedIdx = buttonsBefore.indexOf(removeBtn);
                         const target = importedFilterRuleKey(rule);
-                        return saveImportedFilterRules(getImportedFilterRules().filter(entry => importedFilterRuleKey(entry) !== target));
+                        const ok = await saveImportedFilterRules(getImportedFilterRules().filter(entry => importedFilterRuleKey(entry) !== target));
+                        if (ok) {
+                            const remaining = Array.from(pane.querySelectorAll('.ytkit-vh-imported-rules .ytkit-vh-list-btn'));
+                            const nextFocus = remaining[Math.min(removedIdx, remaining.length - 1)]
+                                || pane.querySelector('.ytkit-vh-imported-rules .ytkit-vh-clear-btn')
+                                || pane.querySelector('.ytkit-vh-tab.is-active');
+                            try { nextFocus?.focus?.({ preventScroll: true }); } catch (_) { /* reason: focus restore is best-effort */ }
+                        }
+                        return ok;
                     };
                     info.appendChild(label);
                     info.appendChild(pattern);
@@ -3331,6 +3353,7 @@ function buildSettingsPanel() {
                 input.autocomplete = 'off';
                 input.spellcheck = false;
                 input.inputMode = 'url';
+                input.setAttribute('aria-label', title);
                 const button = document.createElement('button');
                 button.type = 'submit';
                 button.className = 'ytkit-vh-list-btn';
@@ -3388,6 +3411,7 @@ function buildSettingsPanel() {
                 input.autocomplete = 'off';
                 input.spellcheck = false;
                 input.inputMode = 'url';
+                input.setAttribute('aria-label', title);
                 const button = document.createElement('button');
                 button.type = 'submit';
                 button.className = 'ytkit-vh-list-btn';
@@ -4809,15 +4833,23 @@ function buildSettingsPanel() {
                         refreshBtn.onclick = async () => {
                             refreshBtn.textContent = t('commonChecking', 'Checking…');
                             refreshBtn.disabled = true;
+                            refreshBtn.setAttribute('aria-busy', 'true');
                             banner.dataset.state = 'checking';
-                            const r = await MediaDLManager.check(true);
-                            banner.dataset.state = r.ok ? 'ready' : 'missing';
-                            text.textContent = r.ok
-                                ? t('settingsDlRunningTpl', 'Running{version}. yt-dlp server ready.')
-                                    .replace('{version}', r.version ? ` (v${r.version})` : '')
-                                : t('settingsDlNotConnected', 'Not connected. Local downloads need the setup helper.');
-                            refreshBtn.textContent = t('commonRefresh', 'Refresh');
-                            refreshBtn.disabled = false;
+                            try {
+                                const r = await MediaDLManager.check(true);
+                                banner.dataset.state = r.ok ? 'ready' : 'missing';
+                                text.textContent = r.ok
+                                    ? t('settingsDlRunningTpl', 'Running{version}. yt-dlp server ready.')
+                                        .replace('{version}', r.version ? ` (v${r.version})` : '')
+                                    : t('settingsDlNotConnected', 'Not connected. Local downloads need the setup helper.');
+                            } catch (_) {
+                                banner.dataset.state = 'missing';
+                                text.textContent = t('settingsDlNotConnected', 'Not connected. Local downloads need the setup helper.');
+                            } finally {
+                                refreshBtn.textContent = t('commonRefresh', 'Refresh');
+                                refreshBtn.disabled = false;
+                                refreshBtn.setAttribute('aria-busy', 'false');
+                            }
                         };
                         actions.appendChild(refreshBtn);
 
@@ -4832,19 +4864,31 @@ function buildSettingsPanel() {
                         updateBtn.onclick = async () => {
                             updateBtn.textContent = t('dlInstallDownloadingSetupShort', 'Downloading setup…');
                             updateBtn.disabled = true;
-                            const assist = await MediaDLManager.runInstallAssist();
-                            updateBtn.textContent = assist.downloaded
-                                ? t('dlInstallSetupReady', 'Setup ready')
-                                : t('dlInstallOpenSetup', 'Open setup file');
-                            updateBtn.classList.toggle('is-success', !!assist.downloaded);
-                            text.textContent = assist.downloaded
-                                ? t('settingsDlSetupDownloaded', 'Setup downloaded. Open the file, finish installation, then refresh.')
-                                : t('settingsDlSetupOpened', 'Setup opened. Finish installation, then refresh.');
-                            setTimeout(() => {
+                            updateBtn.setAttribute('aria-busy', 'true');
+                            let resetScheduled = false;
+                            try {
+                                const assist = await MediaDLManager.runInstallAssist();
+                                updateBtn.textContent = assist.downloaded
+                                    ? t('dlInstallSetupReady', 'Setup ready')
+                                    : t('dlInstallOpenSetup', 'Open setup file');
+                                updateBtn.classList.toggle('is-success', !!assist.downloaded);
+                                text.textContent = assist.downloaded
+                                    ? t('settingsDlSetupDownloaded', 'Setup downloaded. Open the file, finish installation, then refresh.')
+                                    : t('settingsDlSetupOpened', 'Setup opened. Finish installation, then refresh.');
+                                resetScheduled = true;
+                                setTimeout(() => {
+                                    updateBtn.textContent = t('settingsDlGetSetup', 'Get setup file');
+                                    updateBtn.classList.remove('is-success');
+                                    updateBtn.disabled = false;
+                                }, 3500);
+                            } catch (_) {
                                 updateBtn.textContent = t('settingsDlGetSetup', 'Get setup file');
                                 updateBtn.classList.remove('is-success');
                                 updateBtn.disabled = false;
-                            }, 3500);
+                            } finally {
+                                updateBtn.setAttribute('aria-busy', 'false');
+                                if (!resetScheduled && !updateBtn.disabled) updateBtn.disabled = false;
+                            }
                         };
                         actions.appendChild(updateBtn);
                     } else {
@@ -4857,26 +4901,36 @@ function buildSettingsPanel() {
                         startBtn.onclick = async () => {
                             startBtn.textContent = t('dlInstallStarting', 'Starting…');
                             startBtn.disabled = true;
+                            startBtn.setAttribute('aria-busy', 'true');
                             banner.dataset.state = 'checking';
                             text.textContent = t('settingsDlTryingStart', 'Trying to start the Astra Downloader service…');
-                            MediaDLManager.resetAutoStart();
-                            // Omitting the argument uses the manager's own
-                            // documented cold-start budget (8). Passing 5 here
-                            // reinstated the ~7.5s timeout the budget bump
-                            // exists to avoid — a cold one-file exe needs ~12s.
-                            const r = await MediaDLManager.tryAutoStart();
-                            if (r.ok) {
-                                banner.dataset.state = 'ready';
-                                text.textContent = t('settingsDlRunningTpl', 'Running{version}. yt-dlp server ready.')
-                                    .replace('{version}', r.version ? ` (v${r.version})` : '');
-                                startBtn.textContent = t('settingsDlRunning', 'Running');
-                                startBtn.classList.add('is-success');
-                            } else {
+                            try {
+                                MediaDLManager.resetAutoStart();
+                                // Omitting the argument uses the manager's own
+                                // documented cold-start budget (8). Passing 5 here
+                                // reinstated the ~7.5s timeout the budget bump
+                                // exists to avoid — a cold one-file exe needs ~12s.
+                                const r = await MediaDLManager.tryAutoStart();
+                                if (r.ok) {
+                                    banner.dataset.state = 'ready';
+                                    text.textContent = t('settingsDlRunningTpl', 'Running{version}. yt-dlp server ready.')
+                                        .replace('{version}', r.version ? ` (v${r.version})` : '');
+                                    startBtn.textContent = t('settingsDlRunning', 'Running');
+                                    startBtn.classList.add('is-success');
+                                } else {
+                                    banner.dataset.state = 'missing';
+                                    text.textContent = t('settingsDlStartFailed', 'The service did not start. Run setup to repair Astra Downloader.');
+                                    startBtn.textContent = t('dlInstallStartService', 'Start service');
+                                    startBtn.disabled = false;
+                                    showToast(t('settingsDlStartFailedToast', 'Astra Downloader did not start. Run setup to repair it.'), '#f59e0b', { duration: 4 });
+                                }
+                            } catch (_) {
                                 banner.dataset.state = 'missing';
                                 text.textContent = t('settingsDlStartFailed', 'The service did not start. Run setup to repair Astra Downloader.');
                                 startBtn.textContent = t('dlInstallStartService', 'Start service');
                                 startBtn.disabled = false;
-                                showToast(t('settingsDlStartFailedToast', 'Astra Downloader did not start. Run setup to repair it.'), '#f59e0b', { duration: 4 });
+                            } finally {
+                                startBtn.setAttribute('aria-busy', 'false');
                             }
                         };
                         actions.appendChild(startBtn);
@@ -6049,11 +6103,37 @@ function attachUIEventListeners() {
                         .some((card) => !card.hidden);
                     section.hidden = !visible;
                 });
+                allNavBtns.forEach((btn) => {
+                    const pane = doc.getElementById(`ytkit-pane-${btn.dataset.tab}`);
+                    if (!pane) return;
+                    if (typeof btn._ytkitRefreshCount === 'function') {
+                        pane.classList.add('ytkit-search-empty-pane');
+                        btn.classList.add('ytkit-search-empty-nav');
+                        return;
+                    }
+                    const visibleCards = Array.from(pane.querySelectorAll('.ytkit-feature-card')).filter((card) => !card.hidden).length;
+                    pane.classList.toggle('ytkit-search-empty-pane', visibleCards === 0);
+                    btn.classList.toggle('ytkit-search-empty-nav', visibleCards === 0);
+                });
                 const searchMetaEl = doc.getElementById('ytkit-search-count');
                 if (searchMetaEl) {
                     searchMetaEl.textContent = changedCount > 0
                         ? t('settingsChangedCountTpl', '{count} changed').replace('{count}', String(changedCount))
                         : t('settingsChangedNone', 'Nothing changed');
+                }
+                const searchState = doc.getElementById('ytkit-search-state');
+                const searchStateTitle = doc.getElementById('ytkit-search-state-title');
+                const searchStateCopy = doc.getElementById('ytkit-search-state-copy');
+                if (searchState && searchStateTitle && searchStateCopy) {
+                    if (changedCount === 0) {
+                        searchState.hidden = false;
+                        searchState.classList.add('is-empty');
+                        searchStateTitle.textContent = t('settingsChangedNone', 'Nothing changed');
+                        searchStateCopy.textContent = t('schemaOverviewDiffEmpty', 'All settings use their defaults.');
+                    } else {
+                        searchState.hidden = true;
+                        searchState.classList.remove('is-empty');
+                    }
                 }
                 updateAllToggleStates();
                 return;

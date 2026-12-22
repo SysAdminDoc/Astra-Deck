@@ -18706,8 +18706,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const chip = document.createElement('div');
                 chip.className = 'ytkit-sleep-timer-chip';
                 chip.style.cssText = 'position:absolute;right:12px;bottom:64px;background:rgba(20,20,28,0.92);color:#cdd6f4;padding:6px 10px;border-radius:8px;font:12px/1.2 system-ui;display:flex;align-items:center;gap:8px;z-index:2147483640;backdrop-filter: none;';
-                chip.setAttribute('role', 'status');
-                chip.setAttribute('aria-live', 'polite');
+                // Lifecycle changes (start, extend, cancel, elapsed) announce
+                // via announceA11y(); omit aria-live on the 1 Hz countdown chip
+                // so screen readers are not interrupted every second.
+                chip.setAttribute('role', 'timer');
 
                 const label = document.createElement('span');
                 label.textContent = t('sleepTimerChipLabel', 'Sleep:');
@@ -20169,7 +20171,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-popout-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-popout-btn';
-                btn.title = t('popOutPlayerTitle', 'Pop-out Player (YTKit)');
+                btn.title = t('popOutPlayerTitle', 'Pop-out Player (Astra Deck)');
                 TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>');
                 btn.onclick = (e) => { e.stopPropagation(); this._activate(); };
                 controls.insertBefore(btn, controls.firstChild);
@@ -26299,6 +26301,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 });
                 const count = document.createElement('span');
                 count.className = 'ytkit-playlist-search-count';
+                count.setAttribute('role', 'status');
+                count.setAttribute('aria-live', 'polite');
                 count.style.cssText = 'font-size:10px;white-space:nowrap;';
                 bar.appendChild(input);
                 bar.appendChild(count);
@@ -31923,7 +31927,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-subdl-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-subdl-btn';
-                btn.title = t('subtitleDownloadTitle', 'Download SRT (YTKit)');
+                btn.title = t('subtitleDownloadTitle', 'Download SRT (Astra Deck)');
                 TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM6 13h4v2H6v-2zm0-3h10v2H6v-2zm12 5h-4v-2h4v2zm0-3h-2v-2h2v2z"/></svg>');
                 btn.onclick = (e) => { e.stopPropagation(); this._download(); };
                 controls.insertBefore(btn, controls.firstChild);
@@ -32069,7 +32073,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-vvf-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-vvf-btn';
-                btn.title = t('visualFiltersButtonTitle', 'Visual Filters (YTKit)');
+                btn.title = t('visualFiltersButtonTitle', 'Visual Filters (Astra Deck)');
                 TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm2 5h14v2H5v-2zm4 5h6v2H9v-2z"/></svg>');
                 btn.onclick = (e) => { e.stopPropagation(); this._togglePanel(); };
                 controls.insertBefore(btn, controls.firstChild);
@@ -32812,7 +32816,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'diagnosticLog',
             name: t('feature_diagnosticLog_name', 'Diagnostic Error Log'),
-            description: t('feature_diagnosticLog_desc', 'Capture a rolling log of YTKit errors and export as JSON for bug reports'),
+            description: t('feature_diagnosticLog_desc', 'Capture a rolling log of Astra Deck errors and export as JSON for bug reports'),
             group: 'Advanced',
             icon: 'alert-triangle',
             _origConsoleError: null,
@@ -34056,7 +34060,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!controls || controls.querySelector('.ytkit-chaps-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-chaps-btn';
-                btn.title = t('copyChapterMarkdownTitle', 'Copy Chapters as Markdown (YTKit)');
+                btn.title = t('copyChapterMarkdownTitle', 'Copy Chapters as Markdown (Astra Deck)');
                 TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24"><path d="M3 4h18v2H3V4zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/></svg>');
                 btn.onclick = (e) => { e.stopPropagation(); this._copy(); };
                 controls.insertBefore(btn, controls.firstChild);
@@ -41006,10 +41010,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 });
                 document.body.appendChild(menu);
                 this._menuEl = menu;
-                // Reposition if off-screen.
+                // Reposition if off-screen, clamped inside viewport margins.
                 const rect = menu.getBoundingClientRect();
-                if (rect.right > window.innerWidth) menu.style.left = `${window.innerWidth - rect.width - 8}px`;
-                if (rect.bottom > window.innerHeight) menu.style.top = `${window.innerHeight - rect.height - 8}px`;
+                if (rect.right > window.innerWidth) menu.style.left = `${Math.max(8, window.innerWidth - rect.width - 8)}px`;
+                if (rect.bottom > window.innerHeight) menu.style.top = `${Math.max(8, window.innerHeight - rect.height - 8)}px`;
                 // There was no keydown handler on this menu at all: not even
                 // Escape. A right-click menu you cannot dismiss from the
                 // keyboard is a trap for anyone who opened it with the
@@ -41030,11 +41034,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const items = [];
                 if (player) {
                     const id = getVideoId?.() || '';
-                    items.push({ label: t('astraContextCopyVideoUrl', 'Copy video URL'), action: () => navigator.clipboard?.writeText(`https://youtu.be/${id}`) });
+                    const copyUrl = (text) => {
+                        if (!text || !navigator.clipboard?.writeText) return;
+                        Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(
+                            () => typeof showToast === 'function' && showToast(t('commonCopied', 'Copied'), '#22c55e', { duration: 2 }),
+                            () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
+                        );
+                    };
+                    items.push({ label: t('astraContextCopyVideoUrl', 'Copy video URL'), action: () => copyUrl(`https://youtu.be/${id}`) });
                     items.push({ label: t('astraContextCopyTimestamp', 'Copy timestamp link'), action: () => {
                         const video = document.querySelector('video.html5-main-video');
-                        const t = Math.floor(video?.currentTime || 0);
-                        navigator.clipboard?.writeText(`https://youtu.be/${id}?t=${t}`);
+                        const sec = Math.floor(video?.currentTime || 0);
+                        copyUrl(`https://youtu.be/${id}?t=${sec}`);
                     }});
                     items.push({ label: t('astraContextOpenTranscript', 'Open transcript'), action: () => {
                         document.querySelector(globalThis.YTKitCore?.TRANSCRIPT_OPEN_BUTTON)?.click();
@@ -41048,7 +41059,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     }});
                     items.push({ label: t('astraContextCopyCardUrl', 'Copy card URL'), action: () => {
                         const link = card.querySelector('a[href*="/watch"]');
-                        if (link) navigator.clipboard?.writeText(link.href);
+                        if (link && navigator.clipboard?.writeText) {
+                            Promise.resolve().then(() => navigator.clipboard.writeText(link.href)).then(
+                                () => typeof showToast === 'function' && showToast(t('commonCopied', 'Copied'), '#22c55e', { duration: 2 }),
+                                () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444', { duration: 3 })
+                            );
+                        }
                     }});
                 }
                 if (items.length) this._showMenu(e.clientX, e.clientY, items);

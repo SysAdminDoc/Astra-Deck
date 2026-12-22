@@ -169,7 +169,11 @@ function setContextState(label, state = 'idle') {
 
 function setRefreshStatus(label, state = 'idle') {
     setText(refreshStatus, label);
-    if (refreshStatus) refreshStatus.dataset.state = state;
+    if (refreshStatus) {
+        refreshStatus.dataset.state = state;
+        refreshStatus.setAttribute('role', state === 'error' ? 'alert' : 'status');
+        refreshStatus.setAttribute('aria-live', state === 'error' ? 'assertive' : 'polite');
+    }
 }
 
 function emptyTitleForState(state) {
@@ -379,6 +383,7 @@ async function renderPerf(tab) {
         name.title = String(feat.id);
         const bar = document.createElement('span');
         bar.className = 'fp-bar';
+        bar.setAttribute('aria-hidden', 'true');
         bar.style.width = Math.max(3, (feat.initMs / maxMs) * 100) + '%';
         const ms = document.createElement('span');
         ms.className = 'fp-ms';
@@ -665,7 +670,7 @@ async function requestOptionalHostsForToggle(key, value) {
     try {
         const core = globalThis.YTKitCore || {};
         if (typeof core.getOptionalHostPermissionsForFeature !== 'function') return true;
-        const declared = chrome?.runtime?.getManifest?.().optional_host_permissions || [];
+        const declared = ext?.runtime?.getManifest?.().optional_host_permissions || [];
         if (!Array.isArray(declared) || !declared.length) return true;
         const declaredSet = new Set(declared);
         const policy = typeof core.createPolicyProfile === 'function'
@@ -828,6 +833,7 @@ function renderSettings(filter) {
             const humanName = entry.quickLabel || formatHumanName(entry.key);
             const row = document.createElement('div');
             row.className = 'sp-setting-row';
+            row.dataset.key = entry.key;
             row.setAttribute('role', 'switch');
             row.setAttribute('aria-checked', String(on));
             row.setAttribute('aria-label', humanName);
@@ -922,7 +928,7 @@ function renderSettings(filter) {
                 // Restore focus to the same setting row after re-render so
                 // keyboard users don't lose their position.
                 try {
-                    const refocusTarget = settingsList?.querySelector(`[title^="${CSS.escape(entry.key)} "]`);
+                    const refocusTarget = settingsList?.querySelector(`[data-key="${CSS.escape(entry.key)}"]`);
                     if (refocusTarget) refocusTarget.focus();
                 } catch (_) { /* reason: CSS.escape or querySelector may fail */ }
                 const switchedOff = saved.switchedOff || [];
@@ -954,6 +960,15 @@ if (settingsSearch) {
         clearTimeout(_debounce);
         _debounce = setTimeout(() => renderSettings(settingsSearch.value), 120);
     });
+    settingsSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && settingsSearch.value) {
+            e.preventDefault();
+            e.stopPropagation();
+            clearTimeout(_debounce);
+            settingsSearch.value = '';
+            renderSettings('');
+        }
+    });
 }
 
 if (settingsClear) {
@@ -977,15 +992,16 @@ if (ext?.storage?.onChanged) {
             // Preserve focus position across re-renders driven by external
             // storage changes (e.g. popup writes while side panel is open).
             const focused = document.activeElement;
-            const focusKey = focused?.title?.split(' (')?.[0];
+            const focusKey = focused?.dataset?.key || focused?.title?.split(' (')?.[0];
             renderSettings(settingsSearch?.value || '');
             if (focusKey && settingsList) {
                 try {
-                    const target = settingsList.querySelector(`[title^="${CSS.escape(focusKey)} "]`);
+                    const target = settingsList.querySelector(`[data-key="${CSS.escape(focusKey)}"]`);
                     if (target) target.focus();
                 } catch (_) { /* reason: focus restore is best-effort */ }
             }
         }
+        void renderStorage();
     });
 }
 
@@ -1023,6 +1039,11 @@ function renderConnectivityState() {
         if (host?.removeAttribute) host.removeAttribute('data-offline');
         return false;
     }
+    if (banner) {
+        notice?.remove();
+        if (host?.dataset) host.dataset.offline = 'true';
+        return true;
+    }
     if (!notice && host) {
         notice = document.createElement('p');
         notice.className = 'connectivity-notice';
@@ -1053,7 +1074,15 @@ function installConnectivityWatch() {
     };
 }
 
+let _refreshInFlight = false;
+let _refreshQueued = false;
+
 async function refresh() {
+    if (_refreshInFlight) {
+        _refreshQueued = true;
+        return;
+    }
+    _refreshInFlight = true;
     setBusy(true);
     setRefreshStatus(t('spStatusRefreshing', 'Refreshing…'), 'busy');
     try {
@@ -1087,7 +1116,12 @@ async function refresh() {
         // recovery control disabled with a "Refreshing..." status forever.
         setRefreshStatus(t('spStatusRefreshFailed', 'Refresh failed. Try again.'), 'error');
     } finally {
+        _refreshInFlight = false;
         setBusy(false);
+        if (_refreshQueued) {
+            _refreshQueued = false;
+            void refresh();
+        }
     }
 }
 

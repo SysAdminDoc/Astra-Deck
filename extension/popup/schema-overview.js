@@ -630,13 +630,17 @@ function buildSchemaOverviewKeyRow(entry, settings) {
                 next = policy.clampSettingValue(next, entry);
                 if (String(next) !== raw) input.value = String(next);
             }
-            if (resolveEffectiveSettingValue(entry, popupState.settings) === next) return;
+            const previous = resolveEffectiveSettingValue(entry, popupState.settings);
+            if (previous === next) return;
             input.disabled = true;
             try {
                 await writeSetting(entry.key, next);
                 renderSchemaOverview();
+                refocusSchemaOverviewKey(entry);
             } catch (err) {
                 console.warn('[Astra Deck popup] schema-overview number persist failed:', err);
+                input.value = previous !== undefined && previous !== null ? String(previous) : '';
+                showStatus(formatSettingWriteError(visibleLabel, err), 'error', 5200);
             } finally {
                 input.disabled = false;
             }

@@ -1926,6 +1926,17 @@ function handlePopupDialogKeydown(event) {
             openMaintenance.querySelector('summary')?.focus?.();
             return;
         }
+        const tag = event.target?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') {
+            event.preventDefault();
+            if (event.target.value && (event.target.type === 'search' || event.target.id === 'q')) {
+                event.target.value = '';
+                event.target.dispatchEvent(new Event('input', { bubbles: true }));
+            } else {
+                event.target.blur?.();
+            }
+            return;
+        }
         event.preventDefault();
         window.close();
         return;
@@ -5437,6 +5448,12 @@ function installWheelScrolling() {
     if (filterListUrlInput) {
         filterListUrlInput.addEventListener('change', () => {
             if (!filterListUrlInput.value.trim()) void clearConfiguredFilterListUrl();
+        });
+        filterListUrlInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                void refreshFilterList();
+            }
         });
     }
     if (undoImportButton) {
