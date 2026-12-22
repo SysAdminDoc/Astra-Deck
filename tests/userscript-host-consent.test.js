@@ -179,6 +179,94 @@ test('userscript permissions.request persists grant on Allow and skips re-prompt
     assert.equal(body.find((n) => n.id === 'ytkit-host-consent-dialog'), null);
 });
 
+test('userscript permissions.request handles close event, concurrent duplicate requests, untrusted clicks, showModal failure, and missing showModal', async () => {
+    // 1. Force-close (`close` event without `cancel`) settles false and unblocks subsequent requests
+    const envClose = bootUserscriptHost({ withBody: true });
+    const req1 = envClose.chrome.permissions.request({ origins: ['https://api.openai.com/*'] });
+    await new Promise((resolve) => setImmediate(resolve));
+    const dlg1 = envClose.body.find((n) => n.id === 'ytkit-host-consent-dialog');
+    assert.ok(dlg1 && dlg1.open);
+    // Untrusted synthetic click on Allow must be ignored
+    const allow1 = dlg1.find((n) => n.dataset?.action === 'allow');
+    allow1.dispatch('click', { isTrusted: false });
+    assert.equal(dlg1.open, true, 'untrusted synthetic click must not approve');
+    dlg1.open = false;
+    dlg1.dispatch('close');
+    assert.equal(await req1, false);
+    assert.equal(envClose.body.children.length, 0);
+
+    // 2. Concurrent requests for same origin prompt once and both resolve true
+    const reqA = envClose.chrome.permissions.request({ origins: ['https://sponsor.ajay.app/*'] });
+    const reqB = envClose.chrome.permissions.request({ origins: ['https://sponsor.ajay.app/*'] });
+    await new Promise((resolve) => setImmediate(resolve));
+    const dlg2 = envClose.body.find((n) => n.id === 'ytkit-host-consent-dialog');
+    assert.ok(dlg2 && dlg2.open);
+    dlg2.find((n) => n.dataset?.action === 'allow').dispatch('click', { isTrusted: true });
+    assert.deepEqual(await Promise.all([reqA, reqB]), [true, true]);
+    assert.equal(envClose.body.children.length, 0);
+});
+
+test('userscript permissions.request cleans up on showModal throw and fails closed when showModal is absent', async () => {
+    const store = new Map();
+    const body = makeNode('body');
+    const docEl = makeNode('html');
+    const loc = { href: 'https://www.youtube.com/watch?v=test', hostname: 'www.youtube.com', pathname: '/watch', origin: 'https://www.youtube.com' };
+    let throwOnModal = false;
+    let omitShowModal = true;
+    const doc = {
+        readyState: 'complete',
+        documentElement: docEl,
+        head: makeNode('head'),
+        body,
+        activeElement: null,
+        createElement(tag) {
+            const node = makeNode(tag);
+            if (tag === 'dialog') {
+                if (omitShowModal) delete node.showModal;
+                else if (throwOnModal) node.showModal = () => { throw new Error('showModal failed'); };
+            }
+            return node;
+        },
+        addEventListener() {},
+        dispatchEvent() {}
+    };
+    const win = { location: loc, document: doc, addEventListener() {} };
+    let chrome = null;
+    const sandbox = {
+        console: { log() {}, warn() {}, error() {}, info() {} },
+        URL, TextEncoder, TextDecoder, Date, Map, Set, Promise,
+        performance: { now: () => 0 }, setTimeout: () => 0, clearTimeout: () => {},
+        location: loc, document: doc, window: win,
+        __astraDeckUserscriptModules: { 'background.js': (_g, _s, _w, c) => { chrome = c; } },
+        ASTRA_DECK_BUILD: {
+            version: '4.114.0', runtimeId: 't', profile: 'github-full', permissions: ['storage'],
+            hostPermissions: ['https://www.youtube.com/*'], optionalHostPermissions: ['https://api.openai.com/*'],
+            requiredModules: [], entryModules: [], locales: ['en'], defaultLocale: 'en', messages: { en: {} },
+            css: { early: '' }, modules: { backgroundCore: [], background: 'background.js', bridgeToken: '', mainWorld: '', runtime: [], liveChat: [] },
+            manifest: { version: '4.114.0', optional_host_permissions: ['https://api.openai.com/*'] }
+        },
+        GM_getValue: (k, d) => (store.has(k) ? store.get(k) : d),
+        GM_setValue: (k, v) => store.set(k, v),
+        GM_deleteValue: (k) => store.delete(k),
+        GM_listValues: () => Array.from(store.keys()),
+        GM_xmlhttpRequest: () => {},
+        GM_info: { script: { version: '4.114.0', connects: [] } }
+    };
+    sandbox.globalThis = sandbox;
+    sandbox.self = sandbox;
+    vm.runInNewContext(HOST_SOURCE, sandbox, { filename: 'userscript/host.js' });
+
+    // No showModal + no confirm => fails closed immediately (no hang, no orphan)
+    assert.equal(await chrome.permissions.request({ origins: ['https://api.openai.com/*'] }), false);
+    assert.equal(body.children.length, 0);
+
+    // showModal throws => cleans up orphan and fails closed
+    omitShowModal = false;
+    throwOnModal = true;
+    assert.equal(await chrome.permissions.request({ origins: ['https://api.openai.com/*'] }), false);
+    assert.equal(body.children.length, 0);
+});
+
 test('userscript permissions.request falls back to confirm() without body and fails closed when non-interactive', async () => {
     const prompts = [];
     const envConfirm = bootUserscriptHost({
