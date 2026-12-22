@@ -24047,7 +24047,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
             },
 
+            _publishBridge() {
+                if (typeof publishBridgeAttribute !== 'function') return;
+                const preferred = String(appState.settings.autoSubtitleLang || '').trim();
+                const subtitleApi = globalThis.YTKitFeatures?.subtitles;
+                const parseLanguages = subtitleApi?.parsePreferredLanguageList;
+                const preferredList = typeof parseLanguages === 'function'
+                    ? parseLanguages(preferred)
+                    : preferred.split(',')
+                        .map((part) => part.trim().replace(/_/g, '-').toLowerCase())
+                        .filter((code) => code && code !== 'auto');
+                publishBridgeAttribute('data-ytkit-auto-subtitles', 'on');
+                publishBridgeAttribute('data-ytkit-auto-subtitle-lang', preferredList.length ? preferredList.join(',') : 'auto');
+            },
+
             init() {
+                this._publishBridge();
                 addNavigateRule('autoSubtitles', () => this._scheduleEnable(3000));
                 this._settingsHandler = (ev) => {
                     const detail = ev?.detail || {};
@@ -24057,6 +24072,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             ? detail.changedKeys
                             : (detail.key ? [detail.key] : null));
                     if (!changed || changed.includes('autoSubtitleLang')) {
+                        this._publishBridge();
                         if (!isWatchPagePath()) return;
                         const player = document.querySelector('#movie_player');
                         if (!player) return;
@@ -24065,7 +24081,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         }
                     }
                 };
-                document.addEventListener('ytkit-settings-changed', this._settingsHandler);
+                document.addEventListener?.('ytkit-settings-changed', this._settingsHandler);
+                window.addEventListener?.('ytkit-settings-changed', this._settingsHandler);
                 this._scheduleEnable(3000);
             },
             destroy() {
@@ -24074,8 +24091,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._enableTimer = null;
                 this._languageTimer = null;
                 if (this._settingsHandler) {
-                    document.removeEventListener('ytkit-settings-changed', this._settingsHandler);
+                    document.removeEventListener?.('ytkit-settings-changed', this._settingsHandler);
+                    window.removeEventListener?.('ytkit-settings-changed', this._settingsHandler);
                     this._settingsHandler = null;
+                }
+                if (typeof clearBridgeAttribute === 'function') {
+                    clearBridgeAttribute('data-ytkit-auto-subtitles');
+                    clearBridgeAttribute('data-ytkit-auto-subtitle-lang');
                 }
                 removeNavigateRule('autoSubtitles');
             }
@@ -34837,39 +34859,70 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: t('feature_notifyAutoDubbedAudio_desc', 'Show a one-time toast when YouTube auto-selects an AI-dubbed audio track (e.g. an English-dubbed Korean video). You can manually switch to the original track in the player settings.'),
             group: 'Video Player',
             icon: 'volume-2',
-            pages: [PageTypes.WATCH],
+            pages: [PageTypes.WATCH, PageTypes.SHORTS],
             _navRule: null,
             _seenVideos: null,
             _checkTimer: null,
+            _observer: null,
+            _notifyIfDubbed(videoId, id, displayName, isOriginal, autoDubbed) {
+                if (isOriginal || !autoDubbed) return;
+                if (!videoId || !this._seenVideos || this._seenVideos.has(videoId)) return;
+                const currentVideoId = getVideoId();
+                if (currentVideoId && videoId !== currentVideoId) return;
+                this._seenVideos.add(videoId);
+                const label = String(displayName || '').trim().slice(0, 120) || t('autoDubbedTrackFallback', 'an AI-dubbed track');
+                showToast(
+                    t('autoDubbedToastTpl', 'Audio: YouTube selected {track}. Switch to Original in the player settings if preferred.').replace('{track}', () => label),
+                    '#f59e0b',
+                    { duration: 8 },
+                );
+                announceA11y(t('autoDubbedAnnounceTpl', 'Audio track is {track}; the original track may be available in the player settings.').replace('{track}', () => label));
+            },
+            _readBridgeInfo() {
+                try {
+                    const raw = document.documentElement?.getAttribute?.('data-ytkit-autodub-info');
+                    if (!raw) return false;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== 'object') return false;
+                    this._notifyIfDubbed(
+                        String(parsed.videoId || ''),
+                        String(parsed.id || ''),
+                        String(parsed.name || ''),
+                        Boolean(parsed.isOriginal),
+                        Boolean(parsed.autoDubbed)
+                    );
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            },
             _check() {
                 try {
+                    if (this._readBridgeInfo()) return;
                     const player = getMoviePlayerElement();
                     if (!player || typeof player.getAudioTrack !== 'function') return;
                     const track = player.getAudioTrack();
                     if (!track || typeof track !== 'object') return;
                     const id = String(track.id || '');
                     const displayName = String(track.name || track.displayName || '');
-                    // YouTube tags the original track with `.4` or with
-                    // displayName containing "original"; auto-dubbed
-                    // tracks typically include "(dubbed)" or "AI" hints.
-                    const isOriginal = /\.4(?=\.|$)/.test(id) || /original/i.test(displayName);
-                    if (isOriginal) return;
-                    const videoId = getVideoId();
-                    if (!videoId || this._seenVideos.has(videoId)) return;
-                    this._seenVideos.add(videoId);
-                    const label = displayName || t('autoDubbedTrackFallback', 'an AI-dubbed track');
-                    showToast(
-                        t('autoDubbedToastTpl', 'Audio: YouTube selected {track}. Switch to Original in the player settings if preferred.').replace('{track}', () => label),
-                        '#f59e0b',
-                        { duration: 8 },
-                    );
-                    announceA11y(t('autoDubbedAnnounceTpl', 'Audio track is {track}; the original track may be available in the player settings.').replace('{track}', () => label));
+                    const isOriginal = /\.4(?=\.|$)/.test(id) || /(?:^|\W)original(?:\W|$)/i.test(displayName);
+                    this._notifyIfDubbed(getVideoId(), id, displayName, isOriginal, !isOriginal);
                 } catch (e) {
                     DebugManager?.log?.('NotifyAutoDubbed', `check skipped: ${e?.message || e}`);
                 }
             },
             init() {
                 this._seenVideos = new Set();
+                if (typeof publishBridgeAttribute === 'function') {
+                    publishBridgeAttribute('data-ytkit-notify-autodub', 'on');
+                }
+                if (typeof MutationObserver === 'function' && document.documentElement) {
+                    this._observer = new MutationObserver(() => this._readBridgeInfo());
+                    this._observer.observe(document.documentElement, {
+                        attributes: true,
+                        attributeFilter: ['data-ytkit-autodub-info']
+                    });
+                }
                 this._navRule = () => {
                     if (this._checkTimer) clearTimeout(this._checkTimer);
                     // Player API isn't ready until ~2 s after navigate.
@@ -34881,6 +34934,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             destroy() {
                 if (this._checkTimer) clearTimeout(this._checkTimer);
                 this._checkTimer = null;
+                if (this._observer) {
+                    this._observer.disconnect();
+                    this._observer = null;
+                }
+                if (typeof clearBridgeAttribute === 'function') {
+                    clearBridgeAttribute('data-ytkit-notify-autodub');
+                }
+                try { document.documentElement?.removeAttribute?.('data-ytkit-autodub-info'); } catch (_) { /* reason: best-effort cleanup */ }
                 removeNavigateRule('notifyAutoDubbedAudio');
                 this._navRule = null;
                 this._seenVideos = null;

@@ -1393,6 +1393,317 @@
 })();
 
     // ──────────────────────────────────────────────────────────────────
+    // Feature 3.1: Auto-Subtitles caption-track bridge
+    // ──────────────────────────────────────────────────────────────────
+    // `#movie_player.getOption`/`setOption` live on the page-world player
+    // object and are inaccessible from Chromium's ISOLATED content script.
+    // The isolated feature publishes `data-ytkit-auto-subtitles` and
+    // `data-ytkit-auto-subtitle-lang`; this bridge applies the preferred
+    // BCP-47 language list (preferring manual tracks over ASR) in MAIN world.
+(function() {
+    'use strict';
+    if (typeof document === 'undefined' || !document.documentElement) return;
+
+    var ENABLE_ATTR = 'data-ytkit-auto-subtitles';
+    var LANG_ATTR = 'data-ytkit-auto-subtitle-lang';
+    var TASK_ID = 'ytkit-main:autoSubtitles';
+    var TASK_EVENTS = ['loadedmetadata', 'canplay', 'playing', 'player-state', 'navigate', 'page-data'];
+    var RETRY_DELAYS = [0, 250, 600, 1400, 2600];
+    var enabled = false;
+    var appliedKey = '';
+
+    function normalizeLang(value) {
+        return String(value || '').trim().replace(/_/g, '-').toLowerCase();
+    }
+
+    function parsePreferredList(raw) {
+        var parts = String(raw || '').split(',');
+        var out = [];
+        for (var i = 0; i < parts.length; i++) {
+            var code = normalizeLang(parts[i]);
+            if (!code || code === 'auto') continue;
+            if (out.indexOf(code) === -1) out.push(code);
+        }
+        return out;
+    }
+
+    function langMatches(left, right, exactOnly) {
+        var a = normalizeLang(left);
+        var b = normalizeLang(right);
+        if (!a || !b) return false;
+        if (a === b) return true;
+        if (exactOnly) return false;
+        return a.split('-')[0] === b.split('-')[0];
+    }
+
+    function isAsrTrack(track) {
+        return String(track && track.kind || '').toLowerCase() === 'asr';
+    }
+
+    function pickCaptionTrack(tracks, preferredList) {
+        if (!Array.isArray(tracks) || tracks.length === 0 || preferredList.length === 0) return null;
+        for (var i = 0; i < preferredList.length; i++) {
+            var target = preferredList[i];
+            var manualExact = null;
+            var manualBase = null;
+            var asrExact = null;
+            var asrBase = null;
+            for (var j = 0; j < tracks.length; j++) {
+                var tr = tracks[j];
+                if (!tr || typeof tr !== 'object') continue;
+                var code = tr.languageCode || '';
+                var asr = isAsrTrack(tr);
+                if (langMatches(code, target, true)) {
+                    if (!asr && !manualExact) manualExact = tr;
+                    else if (asr && !asrExact) asrExact = tr;
+                } else if (langMatches(code, target, false)) {
+                    if (!asr && !manualBase) manualBase = tr;
+                    else if (asr && !asrBase) asrBase = tr;
+                }
+            }
+            var winner = manualExact || manualBase || asrExact || asrBase;
+            if (winner) return winner;
+        }
+        return null;
+    }
+
+    function isSameCaptionTrack(a, b) {
+        if (a === b) return true;
+        if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+        return normalizeLang(a.languageCode) === normalizeLang(b.languageCode)
+            && String(a.vssId || '') === String(b.vssId || '')
+            && String(a.kind || '') === String(b.kind || '');
+    }
+
+    function getActivePlayer() {
+        var path = (typeof location !== 'undefined' && location.pathname) ? location.pathname : '';
+        if (path.indexOf('/shorts/') === 0) {
+            return document.getElementById('shorts-player') || document.getElementById('movie_player');
+        }
+        return document.getElementById('movie_player');
+    }
+
+    function getCurrentVideoId(player) {
+        try {
+            var data = player && typeof player.getVideoData === 'function' ? player.getVideoData() : null;
+            if (data && data.video_id) return String(data.video_id);
+        } catch (_) { /* reason: player data may be unavailable during transition */ }
+        try {
+            var params = new URLSearchParams(location.search || '');
+            var v = params.get('v');
+            if (v) return v;
+            var m = String(location.pathname || '').match(/^\/(?:shorts|embed|live)\/([^/?#]+)/);
+            return m ? m[1] : '';
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function applySubtitles() {
+        if (!enabled) return true;
+        var rawLang = _bridgeGet(LANG_ATTR) || '';
+        var preferredList = parsePreferredList(rawLang);
+        if (preferredList.length === 0) return true;
+        var player = getActivePlayer();
+        if (!player || typeof player.getOption !== 'function' || typeof player.setOption !== 'function') {
+            return false;
+        }
+        var videoId = getCurrentVideoId(player);
+        var key = videoId + '|' + preferredList.join(',');
+        if (videoId && appliedKey === key) return true;
+        try {
+            var tracks = player.getOption('captions', 'tracklist');
+            if (!Array.isArray(tracks) || tracks.length === 0) {
+                if (typeof player.loadModule === 'function') {
+                    try { player.loadModule('captions'); } catch (_) { /* reason: optional captions module loader */ }
+                }
+                return false;
+            }
+            var chosen = pickCaptionTrack(tracks, preferredList);
+            if (!chosen) return true;
+            var active = player.getOption('captions', 'track');
+            if (!isSameCaptionTrack(active, chosen)) {
+                player.setOption('captions', 'track', chosen);
+            }
+            if (videoId) appliedKey = key;
+            return true;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function schedule(reason) {
+        if (!enabled) return;
+        if (_mainTasks) {
+            _mainTasks.schedule(TASK_ID, applySubtitles, {
+                reason: reason || 'sync',
+                delay: 0,
+                needsVideo: true,
+                events: TASK_EVENTS,
+                retryDelays: RETRY_DELAYS,
+                maxAttempts: RETRY_DELAYS.length
+            });
+        } else {
+            applySubtitles();
+        }
+    }
+
+    function sync() {
+        var next = _bridgeGet(ENABLE_ATTR) === 'on';
+        enabled = next;
+        appliedKey = '';
+        if (!enabled) {
+            if (_mainTasks) _mainTasks.cancel(TASK_ID);
+            return;
+        }
+        schedule('attribute');
+    }
+
+    _obsRegister([ENABLE_ATTR, LANG_ATTR], sync);
+    _NATIVE.addEventListener(NAVIGATE_EVENT, function(event) {
+        if (enabled && _isOwnNavigate(event)) {
+            appliedKey = '';
+            schedule('navigate');
+        }
+    });
+    sync();
+})();
+
+    // ──────────────────────────────────────────────────────────────────
+    // Feature 3.2: Auto-Dubbed Audio detection bridge
+    // ──────────────────────────────────────────────────────────────────
+    // `player.getAudioTrack()` is page-world only in MV3 Chromium. When the
+    // isolated `notifyAutoDubbedAudio` feature is enabled, inspect the active
+    // audio track in MAIN world and publish bounded detection metadata to
+    // `<html data-ytkit-autodub-info="...">` so the content script can toast.
+(function() {
+    'use strict';
+    if (typeof document === 'undefined' || !document.documentElement) return;
+
+    var ENABLE_ATTR = 'data-ytkit-notify-autodub';
+    var INFO_ATTR = 'data-ytkit-autodub-info';
+    var TASK_ID = 'ytkit-main:notifyAutoDubbed';
+    var TASK_EVENTS = ['loadedmetadata', 'canplay', 'playing', 'player-state', 'navigate', 'page-data'];
+    var RETRY_DELAYS = [300, 1000, 2200, 4000];
+    var enabled = false;
+    var reportedKey = '';
+
+    function getActivePlayer() {
+        var path = (typeof location !== 'undefined' && location.pathname) ? location.pathname : '';
+        if (path.indexOf('/shorts/') === 0) {
+            return document.getElementById('shorts-player') || document.getElementById('movie_player');
+        }
+        return document.getElementById('movie_player');
+    }
+
+    function getCurrentVideoId(player) {
+        try {
+            var data = player && typeof player.getVideoData === 'function' ? player.getVideoData() : null;
+            if (data && data.video_id) return String(data.video_id);
+        } catch (_) { /* reason: player data may be unavailable during transition */ }
+        try {
+            var params = new URLSearchParams(location.search || '');
+            var v = params.get('v');
+            if (v) return v;
+            var m = String(location.pathname || '').match(/^\/(?:shorts|embed|live)\/([^/?#]+)/);
+            return m ? m[1] : '';
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function clearInfo() {
+        try { document.documentElement.removeAttribute(INFO_ATTR); } catch (_) { /* reason: best-effort cleanup */ }
+    }
+
+    function inspectAudioTrack() {
+        if (!enabled) return true;
+        var player = getActivePlayer();
+        if (!player || typeof player.getAudioTrack !== 'function') return false;
+        var videoId = getCurrentVideoId(player);
+        if (!videoId) return false;
+        try {
+            var track = player.getAudioTrack();
+            if (!track || typeof track !== 'object') return false;
+            var sel = globalThis.YTKitCore && globalThis.YTKitCore.audioTrackSelection;
+            var id = sel && typeof sel.getTrackId === 'function'
+                ? sel.getTrackId(track)
+                : String(track.id || '');
+            var name = sel && typeof sel.getTrackLabel === 'function'
+                ? sel.getTrackLabel(track)
+                : String(track.name || track.displayName || '');
+            var autoDubbedFlag = sel && typeof sel.isAutoDubbedTrack === 'function'
+                ? sel.isAutoDubbedTrack(track)
+                : Boolean(track.isAutoDubbed);
+            var isOriginal = sel && typeof sel.isOriginalTrack === 'function'
+                ? sel.isOriginalTrack(track)
+                : (/\.4(?=\.|$)/.test(id) || /(?:^|\W)original(?:\W|$)/i.test(name));
+            var availableCount = 0;
+            if (typeof player.getAvailableAudioTracks === 'function') {
+                try {
+                    var list = player.getAvailableAudioTracks();
+                    if (Array.isArray(list)) availableCount = list.length;
+                } catch (_) { /* reason: optional player method */ }
+            }
+            var dubbedHint = autoDubbedFlag
+                || (!isOriginal && (availableCount > 1 || /\.3(?=\.|$)/.test(id) || /dubbed|auto.?dub|\bAI\b/i.test(name)));
+            var key = videoId + '|' + id + '|' + (dubbedHint ? '1' : '0');
+            if (reportedKey === key) return true;
+            reportedKey = key;
+            var payload = JSON.stringify({
+                videoId: videoId,
+                id: String(id || '').slice(0, 64),
+                name: String(name || '').slice(0, 120),
+                isOriginal: Boolean(isOriginal),
+                autoDubbed: Boolean(dubbedHint)
+            });
+            document.documentElement.setAttribute(INFO_ATTR, payload);
+            return true;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function schedule(reason) {
+        if (!enabled) return;
+        if (_mainTasks) {
+            _mainTasks.schedule(TASK_ID, inspectAudioTrack, {
+                reason: reason || 'sync',
+                delay: 0,
+                needsVideo: true,
+                events: TASK_EVENTS,
+                retryDelays: RETRY_DELAYS,
+                maxAttempts: RETRY_DELAYS.length
+            });
+        } else {
+            inspectAudioTrack();
+        }
+    }
+
+    function sync() {
+        var next = _bridgeGet(ENABLE_ATTR) === 'on';
+        enabled = next;
+        reportedKey = '';
+        if (!enabled) {
+            if (_mainTasks) _mainTasks.cancel(TASK_ID);
+            clearInfo();
+            return;
+        }
+        schedule('attribute');
+    }
+
+    _obsRegister([ENABLE_ATTR], sync);
+    _NATIVE.addEventListener(NAVIGATE_EVENT, function(event) {
+        if (enabled && _isOwnNavigate(event)) {
+            reportedKey = '';
+            clearInfo();
+            schedule('navigate');
+        }
+    });
+    sync();
+})();
+
+    // ──────────────────────────────────────────────────────────────────
     // Feature 3.6: Audio-only / bandwidth saver
     // ──────────────────────────────────────────────────────────────────
     // Capability-gated. YouTube's page-owned movie_player does NOT expose
