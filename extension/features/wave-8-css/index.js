@@ -84,7 +84,8 @@
                 width: 16px !important; height: 16px !important;
                 box-shadow: 0 0 8px rgba(255,105,180,0.6) !important;
             }
-            @keyframes ytkit-nyan-rainbow { 0% { background-position: 0% 0%; } 100% { background-position: 0% 100%; } }`;
+            @keyframes ytkit-nyan-rainbow { 0% { background-position: 0% 0%; } 100% { background-position: 0% 100%; } }
+            @media (prefers-reduced-motion: reduce) { .ytp-play-progress { animation: none !important; } }`;
     }
 
     function createLifecycleSpec(id, category, buildCss, pageScopes = ['all']) {

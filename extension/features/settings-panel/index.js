@@ -2403,6 +2403,20 @@ function buildSettingsPanel() {
                 opacity: 0.4;
                 cursor: default;
             }
+            html:not([dark]) #ytkit-settings-panel .ytkit-nav-reorder-btn {
+                color: #334155;
+            }
+            html:not([dark]) #ytkit-settings-panel .ytkit-nav-reorder-btn:hover:not(:disabled) {
+                border-color: rgba(15,23,42,0.18);
+                background: rgba(15,23,42,0.06);
+                color: #0f172a;
+            }
+            @media (forced-colors: active) {
+                #ytkit-settings-panel .ytkit-nav-reorder-btn:focus-visible {
+                    outline: 2px solid Highlight !important;
+                    outline-offset: 2px !important;
+                }
+            }
             /* The changed filter and the per-card reset. Both carry an explicit
                light lane: the surface system repaints these surfaces white, and
                check-light-theme-lane fails a surface that paints text with no

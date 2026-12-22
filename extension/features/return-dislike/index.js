@@ -45,7 +45,7 @@
                 .ytkit-ryd-pill{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.78);font:600 12px/1.2 Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;}
                 .ytkit-ryd-pill[data-tone="cached"]{color:rgba(255,255,255,0.55);}
                 .ytkit-ryd-pill[data-tone="offline"]{color:#f59e0b;}
-                .ytkit-ryd-estimate{margin-inline-start:4px;font:500 10px/1 Roboto,Arial,sans-serif;color:rgba(255,255,255,0.42);letter-spacing:0;text-transform:lowercase;}
+                .ytkit-ryd-estimate{margin-inline-start:4px;font:500 10px/1 Roboto,Arial,sans-serif;color:rgba(255,255,255,0.68);letter-spacing:0;text-transform:lowercase;}
                 /* A thin sample gets a shape change, not only a colour one, so
                    it survives forced-colors and colour-blind viewing. */
                 .ytkit-ryd-estimate[data-confidence="low"]{color:#f59e0b;text-decoration:underline dotted;text-underline-offset:2px;}

@@ -3628,6 +3628,7 @@ textarea:focus-visible {
 
   .toggle.on .switch { background: Highlight; }
   .switch::after { background: CanvasText; }
+  .toggle.on .switch::after { background: HighlightText; }
 
   /* Every focus ring in this popup is drawn with box-shadow after an
      `outline: none`, and forced-colors mode does not paint box-shadow — so

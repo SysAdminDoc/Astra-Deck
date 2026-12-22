@@ -9089,8 +9089,8 @@ button.ytp-play-button.ytp-button { background-color: transparent; }
 
             _buildCSS(t) {
                 return `
-html[dark], [dark], :root[dark], :root,
-html[darker-dark-theme-deprecate], [darker-dark-theme-deprecate] {
+html[dark], html[dark] [dark], :root[dark],
+html[dark][darker-dark-theme-deprecate], html[dark] [darker-dark-theme-deprecate] {
     --ytkit-accent: ${t.accent} !important;
     --ytkit-split-theme-accent: ${t.accent} !important;
     --ytkit-split-theme-canvas: ${t.base} !important;
@@ -25595,6 +25595,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     html:not([dark]) .ytkit-queue-panel { color: #0f0f0f; }
                     html:not([dark]) .ytkit-queue-actions button { color: #0f0f0f; border-color: rgba(15,15,15,.2); }
                     html:not([dark]) .ytkit-queue-title { color: #0f0f0f; }
+                    html:not([dark]) .ytkit-queue-title:hover { color: #5b21b6; }
                     html:not([dark]) .ytkit-queue-channel { color: #5f6368; }
                     html:not([dark]) .ytkit-queue-playing { color: #5b21b6; }
                     html:not([dark]) .ytkit-queue-row-actions button { color: #4b5563; }
@@ -33188,6 +33189,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytkit-wha-empty-copy { color: rgba(244,246,251,0.72); font-size: 12px; line-height: 1.5; max-width: 46ch; }
                     html:not([dark]) .ytkit-wha-empty-title { color: #0f1114; }
                     html:not([dark]) .ytkit-wha-empty-copy { color: rgba(15,17,20,0.72); }
+                    html:not([dark]) .ytkit-wha-stat { background: rgba(15,23,42,0.05); }
+                    html:not([dark]) .ytkit-wha-stat-v { color: #c2410c; }
+                    html:not([dark]) .ytkit-wha-btn { background: rgba(15,23,42,0.05) !important; color: #0f172a !important; border-color: rgba(15,23,42,0.18) !important; }
                     .ytkit-wha-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
                     .ytkit-wha-bar {
                         width: 100%; background: linear-gradient(180deg, rgba(var(--ytkit-accent-rgb,255,122,89),0.95), rgba(var(--ytkit-accent-rgb,255,122,89),0.45));
@@ -35592,11 +35596,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._styleElement = injectStyle(`
                     .ytkit-bulk-toggle{position:fixed;inset-inline-end:16px;bottom:16px;z-index:10000;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:var(--yt-spec-menu-background,#1f1f24);color:var(--yt-spec-text-primary,#f4f4f5);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);}
                     .ytkit-bulk-toggle[data-active="1"]{background:rgba(var(--ytkit-accent-rgb,167,139,250),.32);border-color:var(--ytkit-accent-light,#c4b5fd);}
-                    .ytkit-bulk-bar{position:fixed;inset-inline-end:16px;bottom:16px;z-index:10000;display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:420px;padding:10px 12px;border-radius:10px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#f4f4f5);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:600 12px/1 Roboto,Arial,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5);}
+                    .ytkit-bulk-bar{position:fixed;inset-inline-end:16px;bottom:16px;z-index:10000;display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:min(420px,calc(100vw - 32px));padding:10px 12px;border-radius:10px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#f4f4f5);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:600 12px/1 Roboto,Arial,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5);}
                     .ytkit-bulk-bar button{padding:8px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);background:var(--yt-spec-badge-chip-background,#1f1f24);color:var(--yt-spec-text-primary,#f4f4f5);cursor:pointer;font:inherit;}
                     .ytkit-bulk-bar button:hover{background:var(--yt-spec-10-percent-layer,#27272a);}
                     .ytkit-bulk-bar button:focus-visible,.ytkit-bulk-toggle:focus-visible{outline:2px solid var(--yt-spec-call-to-action,#3ea6ff);outline-offset:2px;}
                     .ytkit-bulk-bar .ytkit-bulk-count{padding:0 6px;color:var(--ytkit-accent-light,#c4b5fd);}
+                    html:not([dark]) .ytkit-bulk-toggle[data-active="1"]{background:rgba(109,40,217,0.12);border-color:#6d28d9;color:#4c1d95;}
+                    html:not([dark]) .ytkit-bulk-bar .ytkit-bulk-count{color:#5b21b6;}
                     body[data-ytkit-bulk-select="1"] ytd-rich-item-renderer,
                     body[data-ytkit-bulk-select="1"] ytd-video-renderer,
                     body[data-ytkit-bulk-select="1"] ytd-grid-video-renderer,
@@ -39727,24 +39733,31 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     /* YouTube light theme: lavender-on-translucent text is unreadable. */
                     html:not([dark]) .ytkit-transcript-search-btn{background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.38);color:#5b21b6;}
                     html:not([dark]) .ytkit-transcript-search-btn:hover{background:rgba(124,58,237,0.16);}
-                    .ytkit-transcript-search-btn:focus-visible,.ytkit-transcript-search-panel input:focus-visible,.ytkit-transcript-search-panel__footer button:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32);outline:none;}
-                    .ytkit-transcript-search-panel{position:fixed;right:24px;top:80px;z-index:9000;width:520px;max-height:65vh;overflow:auto;padding:14px;border-radius:12px;background:#0f0f10;color:#e5e7eb;border:1px solid #3f3f46;font:13px/1.5 system-ui;box-shadow:0 18px 48px rgba(0,0,0,.55);}
+                    .ytkit-transcript-search-btn:focus-visible,.ytkit-transcript-search-panel input:focus-visible,.ytkit-transcript-search-panel__footer button:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.72);outline:none;}
+                    html:not([dark]) .ytkit-transcript-search-btn:focus-visible,html:not([dark]) .ytkit-transcript-search-panel input:focus-visible,html:not([dark]) .ytkit-transcript-search-panel__footer button:focus-visible{box-shadow:0 0 0 2px #ffffff,0 0 0 4px #6d28d9;outline:none;}
+                    .ytkit-transcript-search-panel{position:fixed;right:24px;top:80px;z-index:9000;width:min(520px,calc(100vw - 32px));max-height:65vh;overflow:auto;padding:14px;border-radius:12px;background:#0f0f10;color:#e5e7eb;border:1px solid #3f3f46;font:13px/1.5 system-ui;box-shadow:0 18px 48px rgba(0,0,0,.55);box-sizing:border-box;}
                     .ytkit-transcript-search-panel h4{margin:0 0 8px;font-size:14px;font-weight:700;color:#fafafa;}
-                    .ytkit-transcript-search-panel input{width:100%;min-height:34px;padding:8px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#fff;font:13px system-ui;outline:none;}
+                    .ytkit-transcript-search-panel input{box-sizing:border-box;width:100%;min-height:34px;padding:8px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#fff;font:13px system-ui;outline:none;}
+                    html:not([dark]) .ytkit-transcript-search-panel input{border-color:rgba(15,23,42,0.2);background:rgba(15,23,42,0.04);color:#0f172a;}
                     .ytkit-transcript-search-panel ul{list-style:none;margin:10px 0 0;padding:0;}
                     .ytkit-transcript-search-panel li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
                     .ytkit-transcript-search-panel li a{color:#a78bfa;text-decoration:none;font-weight:600;}
+                    html:not([dark]) .ytkit-transcript-search-panel li a{color:#5b21b6;}
                     .ytkit-transcript-search-panel li a:hover{text-decoration:underline;}
                     .ytkit-transcript-search-panel .meta{display:block;margin-top:3px;font-size:11px;color:rgba(255,255,255,0.55);}
                     .ytkit-transcript-search-panel .state{color:rgba(255,255,255,0.72);}
+                    html:not([dark]) .ytkit-transcript-search-panel .state{color:#334155;}
                     .ytkit-transcript-search-panel .state[data-tone="error"]{color:#fecaca;}
+                    html:not([dark]) .ytkit-transcript-search-panel .state[data-tone="error"]{color:#991b1b;}
                     .ytkit-transcript-search-panel .state button{display:block;margin-top:8px;min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(124,58,237,.45);background:rgba(124,58,237,.16);color:#ddd6fe;font:600 12px system-ui;cursor:pointer;}
+                    html:not([dark]) .ytkit-transcript-search-panel .state button{border-color:rgba(109,40,217,.45);background:rgba(109,40,217,.1);color:#4c1d95;}
                     ::highlight(ytkit-transcript-search-match){background-color:rgba(167,139,250,.3);color:inherit;}
                     .ytkit-transcript-search-mark{background:rgba(167,139,250,.3);color:inherit;border-radius:4px;padding:0 2px;}
                     .ytkit-transcript-search-panel__footer{margin-top:12px;display:flex;justify-content:space-between;gap:8px;}
                     .ytkit-transcript-search-panel__footer button{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#e5e7eb;font:600 12px system-ui;cursor:pointer;outline:none;touch-action:manipulation;}
                     .ytkit-transcript-search-panel__footer button:hover{background:rgba(255,255,255,0.1);}
                     .ytkit-transcript-search-panel__footer button[data-danger="1"]{background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.36);color:#fecaca;}
+                    html:not([dark]) .ytkit-transcript-search-panel__footer button[data-danger="1"]{background:rgba(185,28,28,0.08);border-color:rgba(185,28,28,0.36);color:#991b1b;}
                 `, 'transcript-search-panel');
             },
 
@@ -40156,7 +40169,6 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             background: Canvas !important;
                             color: CanvasText !important;
                             border: 1px solid CanvasText !important;
-                            forced-color-adjust: none;
                         }
                         .ytkit-global-toast a,
                         [class*="ytkit-"] a {
@@ -40470,7 +40482,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _styleElement: null,
             init() {
                 this._styleElement = injectStyle(`
-                    html[dark], html:not([light]), html[system-icons] {
+                    html[dark] {
                         --yt-sys-color-baseline--base-background: #000 !important;
                         --yt-sys-color-baseline--raised-background: #050505 !important;
                         --yt-sys-color-baseline--overlay-background: #0a0a0a !important;
@@ -40486,7 +40498,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         --yt-spec-menu-background: #0a0a0a !important;
                         background: #000 !important;
                     }
-                    ytd-app, ytd-page-manager, body { background: #000 !important; }
+                    html[dark] ytd-app, html[dark] ytd-page-manager, html[dark] body { background: #000 !important; }
                 `, 'oled-theme');
             },
             destroy() {
@@ -48990,7 +49002,6 @@ html:not([dark]) .ytkit-lv-ratio .ytkit-meta-chip__label {
    page and panel chips onto the same pale surfaces as the host UI. */
 html:not([dark]) .ytkit-pc-ghost,
 html:not([dark]) #comments .ytkit-search-count,
-html:not([dark]) .ytkit-remaining-time,
 html:not([dark]) .ytkit-playlist-duration,
 html:not([dark]) .ytkit-channel-vid-count,
 html:not([dark]) .ytkit-sub-count-badge,
@@ -48998,6 +49009,13 @@ html:not([dark]) .ytkit-age-badge {
     color: #334155 !important;
     border-color: #cbd5e1 !important;
     background: #f1f5f9 !important;
+}
+
+/* Remaining time sits inside the dark video player bar in both themes. */
+html:not([dark]) .ytkit-remaining-time {
+    color: rgba(255,255,255,0.9) !important;
+    border-color: rgba(255,255,255,0.22) !important;
+    background: rgba(15,23,42,0.72) !important;
 }
 
 html:not([dark]) .ytkit-playlist-search-count {

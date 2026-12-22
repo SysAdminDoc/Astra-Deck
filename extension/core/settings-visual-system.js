@@ -3393,6 +3393,24 @@
                 outline-offset: -2px !important;
             }
 
+            #ytkit-settings-panel .ytkit-switch-track {
+                border: 1px solid CanvasText !important;
+                background: Canvas !important;
+            }
+
+            #ytkit-settings-panel .ytkit-switch.active .ytkit-switch-track {
+                background: Highlight !important;
+                border-color: Highlight !important;
+            }
+
+            #ytkit-settings-panel .ytkit-switch-thumb {
+                background: CanvasText !important;
+            }
+
+            #ytkit-settings-panel .ytkit-switch.active .ytkit-switch-thumb {
+                background: HighlightText !important;
+            }
+
             #ytkit-settings-panel .ytkit-feature-card {
                 border-bottom-color: CanvasText !important;
             }
@@ -3815,10 +3833,47 @@
             .ytkit-rc-head, .ytkit-stream-links-panel__warn
         ) { color: var(--ytkit-premium-warning) !important; }
         /* The player remains a dark-owned surface when the surrounding YouTube
-           page is light. Do not pour the light-page subtle token into its
-           quick-link popup. */
-        html:not([dark]) #movie_player .ytkit-ql-form-note {
+           page is light. Do not pour light-page tokens into its quick-link drop. */
+        html:not([dark]) #movie_player .ytkit-ql-form-note,
+        html:not([dark]) #ytkit-po-drop .ytkit-ql-form-note {
             color: rgba(255,255,255,0.72) !important;
+        }
+        html:not([dark]) #ytkit-po-drop :is(
+            .ytkit-ql-item, .ytkit-ql-empty-title, .ytkit-ql-input,
+            .ytkit-ql-add-btn, .ytkit-ql-bottom-btn
+        ) {
+            color: #f4f6fa !important;
+        }
+        html:not([dark]) #ytkit-po-drop :is(
+            .ytkit-ql-input, .ytkit-ql-add-btn, .ytkit-ql-bottom-btn
+        ) {
+            background: rgba(255,255,255,0.08) !important;
+            border-color: rgba(255,255,255,0.16) !important;
+        }
+        html:not([dark]) #ytkit-po-drop .ytkit-ql-empty-copy {
+            color: rgba(255,255,255,0.72) !important;
+        }
+        html:not([dark]) :is(
+            .ytkit-blocked-watch-dialog > p,
+            .ytkit-blocked-watch-eyebrow,
+            .ytkit-rc-row,
+            #ytkit-reaction-spammer-panel,
+            #ytkit-reaction-spammer-panel .ytkit-rs-status,
+            #ytkit-reaction-spammer-panel .ytkit-rs-actions button
+        ) {
+            color: var(--ytkit-premium-text) !important;
+        }
+        html:not([dark]) #ytkit-reaction-spammer-panel .ytkit-rs-warning {
+            color: var(--ytkit-premium-warning) !important;
+        }
+        html:not([dark]) .ytkit-rc-load {
+            color: var(--ytkit-premium-accent-fill) !important;
+            background: var(--ytkit-premium-raised) !important;
+            border-color: var(--ytkit-premium-border) !important;
+        }
+        html:not([dark]) .ytkit-blocked-watch-action:hover {
+            background: var(--ytkit-premium-hover) !important;
+            color: var(--ytkit-premium-text) !important;
         }
         html:not([dark]) :is(
             .ytkit-aisum-status--error, .ytkit-dl-progress__action
@@ -3832,7 +3887,7 @@
             .ytkit-speed-popup__item, .ytkit-wellbeing-eyebrow, .ytkit-wellbeing-badge,
             .ytkit-wellbeing-icon-wrap, .ytkit-transcript-search-panel__footer button,
             .ytkit-stream-links-panel button, .ytkit-wha-close,
-            .ytkit-install-prompt__btn, .ytkit-install-prompt__close,
+            .ytkit-install-prompt__btn:not(.ytkit-install-prompt__btn--primary), .ytkit-install-prompt__close,
             .ytkit-install-prompt__note, .ytkit-install-prompt__eyebrow,
             .ytkit-ql-input, .ytkit-ql-add-btn, .ytkit-ql-bottom-btn,
             .ytkit-subs-load-banner__btn, .ytkit-subs-load-banner__btn--quiet,
@@ -3853,6 +3908,17 @@
         html:not([dark]) .ytkit-install-prompt__btn:hover {
             background: var(--ytkit-premium-hover) !important;
             border-color: var(--ytkit-premium-border-strong) !important;
+        }
+
+        /* Keep the primary action visually distinct in light mode too while
+           staying well above WCAG AA contrast (>11:1). */
+        html:not([dark]) .ytkit-install-prompt__btn.ytkit-install-prompt__btn--primary {
+            background: rgba(207, 53, 47, 0.12) !important;
+            border-color: var(--ytkit-premium-accent-fill) !important;
+        }
+        html:not([dark]) .ytkit-install-prompt__btn.ytkit-install-prompt__btn--primary:hover {
+            background: rgba(207, 53, 47, 0.2) !important;
+            border-color: var(--ytkit-premium-accent-fill) !important;
         }
 
         /* Branded pill: takes the accent fill the panel palette relights. */
@@ -4206,7 +4272,7 @@
         }
 
         html .ytkit-ai-qa-ask:hover {
-            filter: brightness(1.08) !important;
+            filter: brightness(0.92) !important;
         }
 
         html .ytkit-ai-qa-ask[aria-disabled="true"] {
@@ -4558,10 +4624,13 @@
             .ytkit-photosensitive-status,
             .ytkit-live-latency-readout
         ) {
-            border: 1px solid var(--ytkit-premium-border-strong) !important;
+            /* Player HUDs sit over the dark video viewport in both page themes;
+               keep light ink on dark ground so light-mode --ytkit-premium-text
+               does not drop contrast to ~1.2:1. */
+            border: 1px solid rgba(255,255,255,0.2) !important;
             border-radius: 8px !important;
             background: rgba(7,16,27,0.96) !important;
-            color: var(--ytkit-premium-text) !important;
+            color: #f4f6fa !important;
             box-shadow: 0 12px 30px rgba(0,0,0,0.34) !important;
             text-shadow: none !important;
         }
@@ -4714,9 +4783,16 @@
             #search-icon-legacy#search-icon-legacy,
             .ytSearchboxComponentSearchButton,
             .ytSearchboxComponentSearchButtonDark
-        ) :is(yt-icon, svg, path) {
+        ) :is(yt-icon, svg, path):not([fill="none"]) {
             color: var(--ytkit-watch-text) !important;
             fill: currentColor !important;
+        }
+
+        html.ytkit-watch-restyle.ytkit-watch-restyle ytd-masthead :is(
+            #search-icon-legacy#search-icon-legacy,
+            .ytSearchboxComponentSearchButton,
+            .ytSearchboxComponentSearchButtonDark
+        ) :is(svg, path)[stroke]:not([stroke="none"]) {
             stroke: currentColor !important;
         }
 
@@ -4882,8 +4958,18 @@
             .ytkit-split-live-card,
             .ytkit-split-actions-docked,
             ytd-watch-metadata
-        ) :is(yt-icon, svg, path) {
+        ) :is(yt-icon, svg, path):not([fill="none"]) {
             fill: currentColor !important;
+        }
+
+        html.ytkit-split-active:not([dark]) :is(
+            #ytkit-split-right,
+            #ytkit-split-title-bar,
+            .ytkit-split-live-header,
+            .ytkit-split-live-card,
+            .ytkit-split-actions-docked,
+            ytd-watch-metadata
+        ) :is(svg, path)[stroke]:not([stroke="none"]) {
             stroke: currentColor !important;
         }
 
@@ -4996,14 +5082,25 @@
                 .ytkit-queue-panel,
                 .ytkit-wlwb-panel,
                 .ytkit-ql-drop,
-            .ytkit-context-menu,
+                #ytkit-po-drop,
+                .ytkit-context-menu,
+                .ytkit-blocked-watch-dialog,
+                .ytkit-wellbeing-card,
+                .ytkit-install-prompt,
+                .ytkit-speed-popup,
+                .ytkit-rc-panel,
+                .ytkit-dl-progress,
+                .ytkit-mini-player-bar,
+                .ytkit-playlist-enhance,
+                #ytkit-reaction-spammer-panel,
                 .ytkit-global-toast
             ) {
                 border-color: CanvasText !important;
                 box-shadow: none !important;
             }
 
-            :is(button, input, select, textarea, a):focus-visible {
+            [class*="ytkit-"] :is(button, input, select, textarea, a):focus-visible,
+            [id^="ytkit-"] :is(button, input, select, textarea, a):focus-visible {
                 outline: 2px solid Highlight !important;
                 outline-offset: 2px !important;
                 box-shadow: none !important;
