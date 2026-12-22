@@ -11382,7 +11382,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_inject() {
 				if (!isWatchPagePath()) return;
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls) return;
 				const existingBtn = controls.querySelector('.ytkit-screenshot-btn');
 				if (existingBtn) {
@@ -11979,7 +11979,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_inject() {
 				if (this._interval) return;
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-sleep-launcher')) return;
 				const btn = document.createElement('button');
 				btn.className = 'ytp-button ytkit-player-btn ytkit-sleep-launcher';
@@ -12102,7 +12102,7 @@ const STORAGE_KEYS = Object.freeze({
 				this._markers?.remove(); this._markers = null;
 			},
 			_inject() {
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-ab-btn')) return;
 				const btn = document.createElement('button');
 				btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-ab-btn';
@@ -13103,7 +13103,7 @@ const STORAGE_KEYS = Object.freeze({
 				}
 			},
 			_inject() {
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-popout-btn')) return;
 				const btn = document.createElement('button');
 				btn.className = 'ytp-button ytkit-player-btn ytkit-popout-btn';
@@ -13587,7 +13587,7 @@ const STORAGE_KEYS = Object.freeze({
 				}, delay);
 			},
 			_inject() {
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-loop-btn')) return;
 				const btn = document.createElement('button');
 				btn.className = 'ytp-button ytkit-player-btn ytkit-loop-btn';
@@ -22654,7 +22654,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_insert() {
 				if (this._injected) return;
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls) return;
 				const video = getMainVideoElement ? getMainVideoElement() : document.querySelector('video');
 				if (!video) return;
@@ -22820,7 +22820,7 @@ const STORAGE_KEYS = Object.freeze({
 				}
 			},
 			_inject() {
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-subdl-btn')) return;
 				const btn = document.createElement('button');
 				btn.className = 'ytp-button ytkit-player-btn ytkit-subdl-btn';
@@ -22951,7 +22951,7 @@ const STORAGE_KEYS = Object.freeze({
 				this._panel = panel;
 			},
 			_inject() {
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-vvf-btn')) return;
 				const btn = document.createElement('button');
 				btn.className = 'ytp-button ytkit-player-btn ytkit-vvf-btn';
@@ -24549,7 +24549,7 @@ const STORAGE_KEYS = Object.freeze({
 				}
 			},
 			_inject() {
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-aisum-btn')) return;
 				const btn = document.createElement('button');
 				btn.className = 'ytp-button ytkit-player-btn ytkit-aisum-btn';
@@ -24640,7 +24640,7 @@ const STORAGE_KEYS = Object.freeze({
 				);
 			},
 			_inject() {
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-chaps-btn')) return;
 				const btn = document.createElement('button');
 				btn.className = 'ytp-button ytkit-player-btn ytkit-chaps-btn';
@@ -24714,7 +24714,7 @@ const STORAGE_KEYS = Object.freeze({
 				}
 			},
 			_inject() {
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-chjump-next')) return;
 				const mk = (title, svg, dir, cls) => {
 					const b = document.createElement('button');
@@ -25176,7 +25176,7 @@ const STORAGE_KEYS = Object.freeze({
 			_injectButton() {
 				if (!isWatchPagePath()) return;
 				if (document.getElementById('ytkit-ai-handoff')) return;
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls) return;
 				const btn = document.createElement('button');
 				btn.id = 'ytkit-ai-handoff';
@@ -27827,7 +27827,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_attach() {
 				if (!isWatchPagePath()) return;
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-local-ai-launcher')) return;
 				this._btn = document.createElement('button');
 				this._btn.type = 'button';
@@ -28333,7 +28333,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_attach() {
 				if (!isWatchPagePath()) return;
-				const controls = document.querySelector('.ytp-right-controls');
+				const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
 				if (!controls || controls.querySelector('.ytkit-ai-qa-btn')) return;
 				this._btn = document.createElement('button');
 				this._btn.type = 'button';

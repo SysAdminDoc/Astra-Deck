@@ -344,3 +344,24 @@ test('Repeat button mirrors the mode and the dock teardown releases the loop', (
         globalThis.window = originalWindow;
     }
 });
+
+test('Player Dock hides native right controls and duplicate loop button while preserving extra Astra right-control buttons', () => {
+    const modSrc = fs.readFileSync(
+        path.join(__dirname, '..', '..', 'extension', 'features', 'player-dock', 'index.js'), 'utf8'
+    );
+    assert.match(
+        modSrc,
+        /\.ytp-right-controls > \*:not\(#ytkit-player-controls\):not\(\[class\*="ytkit-"\]\):not\(\[id\^="ytkit-"\]\),\s*\.ytp-right-controls > \.ytkit-loop-btn\s*\{\s*display:\s*none !important;/,
+        'Player Dock must hide native controls and duplicate .ytkit-loop-btn without hiding Sleep Timer, Local AI, Transcript Q&A, or Chapter buttons'
+    );
+    assert.match(
+        modSrc,
+        /\.ytp-right-controls > :is\(\[class\*="ytkit-"\], \[id\^="ytkit-"\]\):not\(#ytkit-player-controls\):not\(\.ytkit-loop-btn\)\s*\{[\s\S]*display:\s*inline-flex !important;/,
+        'Player Dock must keep sibling Astra right-control buttons visible and aligned beside #ytkit-player-controls'
+    );
+    assert.doesNotMatch(
+        sources.ytkit,
+        /const controls = document\.querySelector\('\.ytp-right-controls'\);/,
+        'Watch player button injectors in ytkit.js must prefer #movie_player .ytp-right-controls over the inline hover-preview player'
+    );
+});

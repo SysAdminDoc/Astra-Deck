@@ -375,9 +375,21 @@
             },
             init() {
                 this._styleEl = appendStyleSheet(`
-                    /* Hide native right controls, keep our injected elements */
-                    .ytp-right-controls > *:not(#ytkit-player-controls) {
+                    /* Hide native right controls and duplicate standalone loop button; keep our other injected controls */
+                    .ytp-right-controls > *:not(#ytkit-player-controls):not([class*="ytkit-"]):not([id^="ytkit-"]),
+                    .ytp-right-controls > .ytkit-loop-btn {
                         display: none !important;
+                    }
+
+                    .ytp-right-controls > :is([class*="ytkit-"], [id^="ytkit-"]):not(#ytkit-player-controls):not(.ytkit-loop-btn) {
+                        display: inline-flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        flex-shrink: 0 !important;
+                        position: relative !important;
+                        bottom: 6px !important;
+                        margin-right: 4px !important;
+                        z-index: 59 !important;
                     }
 
                     .ytp-right-controls {
