@@ -18441,7 +18441,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             _inject() {
                 if (!isWatchPagePath()) return;
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls) return;
                 const existingBtn = controls.querySelector('.ytkit-screenshot-btn');
                 if (existingBtn) {
@@ -18963,7 +18964,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             _renderChip() {
                 if (this._chip) this._chip.remove();
-                const player = document.querySelector('.ytp-chrome-bottom');
+                const rawPlayer = document.querySelector('#movie_player .ytp-chrome-bottom') || document.querySelector('.ytp-chrome-bottom');
+                const player = rawPlayer && !rawPlayer.closest?.('ytd-video-preview, #inline-preview-player') ? rawPlayer : null;
                 if (!player) return;
                 const chip = document.createElement('div');
                 chip.className = 'ytkit-sleep-timer-chip';
@@ -19022,7 +19024,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             _showTimerPopover(anchor) {
                 this._dismissPopover();
-                const player = document.querySelector('.ytp-chrome-bottom');
+                const rawPlayer = anchor?.closest?.('.html5-video-player')?.querySelector?.('.ytp-chrome-bottom')
+                    || document.querySelector('#movie_player .ytp-chrome-bottom')
+                    || document.querySelector('.ytp-chrome-bottom');
+                const player = rawPlayer && !rawPlayer.closest?.('ytd-video-preview, #inline-preview-player') ? rawPlayer : null;
                 if (!player) return;
 
                 const popover = document.createElement('div');
@@ -19138,7 +19143,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // Surface a single launcher in the player controls while no
                 // timer is active. The countdown chip replaces it after start.
                 if (this._interval) return;
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-sleep-launcher')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-sleep-launcher';
@@ -19272,7 +19278,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _inject() {
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-ab-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-ab-btn';
@@ -20429,7 +20436,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _inject() {
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-popout-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-popout-btn';
@@ -21009,7 +21017,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _inject() {
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-loop-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-loop-btn';
@@ -32042,7 +32051,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             _insert() {
                 if (this._injected) return;
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                if (typeof isWatchPagePath === 'function' && !isWatchPagePath()) return;
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls) return;
                 const video = getMainVideoElement ? getMainVideoElement() : document.querySelector('video');
                 if (!video) return;
@@ -32076,6 +32087,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 );
                 this._insert();
                 this._navRule = () => {
+                    this._buttons.forEach(b => b.remove());
                     this._injected = false;
                     this._buttons = [];
                     this._scheduleInject(1500);
@@ -32223,7 +32235,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
             },
             _inject() {
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-subdl-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-subdl-btn';
@@ -32369,7 +32382,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._panel = panel;
             },
             _inject() {
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-vvf-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-vvf-btn';
@@ -34248,7 +34262,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
             },
             _inject() {
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-aisum-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-aisum-btn';
@@ -34359,7 +34374,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 );
             },
             _inject() {
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-chaps-btn')) return;
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-chaps-btn';
@@ -34436,7 +34452,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
             },
             _inject() {
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-chjump-next')) return;
                 const mk = (title, svg, dir, cls) => {
                     const b = document.createElement('button');
@@ -34975,7 +34992,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _injectButton() {
                 if (!isWatchPagePath()) return;
                 if (document.getElementById('ytkit-ai-handoff')) return;
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls) return;
                 const btn = document.createElement('button');
                 btn.id = 'ytkit-ai-handoff';
@@ -38168,7 +38186,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             _attach() {
                 if (!isWatchPagePath()) return;
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-local-ai-launcher')) return;
                 this._btn = document.createElement('button');
                 this._btn.type = 'button';
@@ -38736,7 +38755,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             _attach() {
                 if (!isWatchPagePath()) return;
-                const controls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
                 if (!controls || controls.querySelector('.ytkit-ai-qa-btn')) return;
                 this._btn = document.createElement('button');
                 this._btn.type = 'button';

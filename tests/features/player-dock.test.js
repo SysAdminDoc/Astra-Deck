@@ -364,4 +364,14 @@ test('Player Dock hides native right controls and duplicate loop button while pr
         /const controls = document\.querySelector\('\.ytp-right-controls'\);/,
         'Watch player button injectors in ytkit.js must prefer #movie_player .ytp-right-controls over the inline hover-preview player'
     );
+    assert.match(
+        sources.ytkit,
+        /rawControls && !rawControls\.closest\?\.\('ytd-video-preview, #inline-preview-player'\)/,
+        'Fallback .ytp-right-controls lookup must reject inline hover-preview players'
+    );
+    assert.match(
+        sources.ytkit,
+        /document\.querySelector\('#movie_player \.ytp-chrome-bottom'\)[\s\S]{0,220}ytd-video-preview, #inline-preview-player/,
+        'Sleep Timer popover and countdown chip must mount inside #movie_player .ytp-chrome-bottom, not the inline hover-preview player'
+    );
 });
