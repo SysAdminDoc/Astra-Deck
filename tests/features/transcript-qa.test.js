@@ -332,6 +332,30 @@ test('Transcript Q&A busy state keeps controls and Escape inside the modal', asy
     assert.ok(doc.activeElement === trigger, 'focus is back on the launcher');
 });
 
+test('Transcript Q&A hands the on-device model its rules in the form Chrome reads', async () => {
+    const created = [];
+    const fixture = makeFeature({
+        localAi: {
+            has: (kind) => kind === 'prompt',
+            availability: async () => 'available',
+            create: async (_kind, options) => {
+                created.push(options);
+                return { prompt: async () => '{"notFound":true,"claims":[]}', destroy() {} };
+            }
+        }
+    });
+    fixture.feature._ensureStyles();
+    fixture.feature._openQaPanel();
+    await settle();
+    fixture.feature._input.value = 'What is the central finding?';
+    await fixture.feature._askQuestion();
+
+    assert.equal(created.length, 1, fixture.logs.join('\n'));
+    assert.equal(created[0].systemPrompt, undefined, 'Chrome ignores this option');
+    assert.equal(created[0].initialPrompts[0].role, 'system');
+    assert.match(created[0].initialPrompts[0].content, /only from the supplied cue chunks/);
+});
+
 test('Transcript Q&A uses the configured provider only after its existing grant gate', async () => {
     let localCreateCalls = 0;
     const fixture = makeFeature({

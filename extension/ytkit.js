@@ -38072,7 +38072,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const activeSignal = this._fetchController?.signal || null;
                     const activeStatus = this._status;
                     const options = {
-                        systemPrompt: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.',
+                        // Chrome dropped `systemPrompt` and ignores it without an error.
+                        initialPrompts: [{ role: 'system', content: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.' }],
                         onDownloadProgress: (progress) => {
                             if (activeSignal?.aborted || !activeStatus || this._status !== activeStatus) return;
                             const label = t('localAiModelDownloading', 'Downloading on-device AI model');
@@ -38082,7 +38083,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const created = localAi?.create
                         ? await localAi.create('prompt', options, window)
                         : await (window.LanguageModel || window.ai?.languageModel)?.create?.({
-                            systemPrompt: options.systemPrompt
+                            initialPrompts: options.initialPrompts
                         });
                     if (activeSignal?.aborted || this._destroyed || !this._dialog || this._dialog.isConnected === false) {
                         try { created?.destroy?.(); } catch (_) { /* reason: dispose orphaned session after close/abort */ }
