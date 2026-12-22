@@ -188,7 +188,6 @@
             || (typeof document !== 'undefined' ? document : null);
         const windowRef = deps.windowRef
             || (typeof window !== 'undefined' ? window : globalThis);
-        const appState = deps.appState || { settings: {} };
         const PageTypes = deps.PageTypes || { WATCH: 'watch' };
         const addNavigateRule = typeof deps.addNavigateRule === 'function' ? deps.addNavigateRule : () => {};
         const removeNavigateRule = typeof deps.removeNavigateRule === 'function' ? deps.removeNavigateRule : () => {};

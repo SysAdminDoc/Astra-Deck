@@ -482,20 +482,17 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			appState = { settings: {} },
 			extensionFetchJson = async () => ({ data: null }),
 			cookieHandoff = globalThis.YTKitCore?.cookieHandoff,
-			extensionFetchText = async () => '',
 			showToast = () => {},
 			DebugManager = { log() {} },
 			DiagnosticLog = { record() {} },
 			storageRead = () => null,
 			storageWrite = () => {},
-			storageReadJSON = (_key, fallback) => fallback,
 			storageWriteJSON = () => {},
 			getVideoId = () => null,
 			isWatchPagePath = () => false,
 			addNavigateRule = () => {},
 			removeNavigateRule = () => {},
 			injectStyle = () => null,
-			TrustedHTML = { createHTML: (s) => s },
 			openExternalUrl = async () => {},
 			openProtocol = () => {},
 			triggerDownload = async () => {},
@@ -508,8 +505,6 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			browserCookies = {},
 			getProfileExportMode = () => 'safe-store',
 			PageTypes = { WATCH: 'watch' },
-			ICONS = {},
-			BRAND = {},
 			t = (_key, fallback) => fallback,
 			getPlayerResponseGlobal = () => null,
 			getMainVideoElement = () => null,
@@ -944,7 +939,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				}
 				return false;
 			},
-			async _checkImpl(force) {
+			async _checkImpl(_force) {
 				const now = Date.now();
 				this._pairingClosed = false;
 				let nativeToken = await this._requestNativeToken();
@@ -8724,7 +8719,6 @@ __astraDeckRegistry["features/sticky-video/index.js"] = function (globalThis, se
 				this._playerResizeObs = null;
 				this._restorePlayerGeometry();
 				this._unpositionAll();
-				const below = this._getBelow();
 				const chatEl = VideoTypeDetector.getChatEl();
 				if (chatEl) {
 					this._restoreChatFill(chatEl);
@@ -10173,8 +10167,6 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 	function normalizeHeuristicText(value) {
 		return String(value || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 	}
-	const FILTER_LIST_VERSION = 1;
-	const FILTER_LIST_KIND = 'video-hider-rules';
 	const FILTER_LIST_MAX_BYTES = 1024 * 1024;
 	const FILTER_LIST_SUBSCRIPTION_KEY = 'ytkit-video-filter-list-subscription';
 	const CARD_DURATION_SELECTORS = Object.freeze([
@@ -10248,6 +10240,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 			Z = { BANNER: 10000, HIDE_BTN: 10000 },
 			appState = { settings: {} },
 			DebugManager = { log() {} },
+			DiagnosticLog = { record() {} },
 			setSettingsPanelOpen = () => {},
 			storageRead = (_key, fallbackValue) => fallbackValue,
 			storageReadJSON = (_key, fallbackValue) => fallbackValue,
@@ -12397,7 +12390,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					{ text: t('toastActionManage', 'Manage'), onClick: () => this._showManager() }
 				]);
 			},
-			_blockChannel(channelInfo, element) {
+			_blockChannel(channelInfo, _element) {
 				if (!channelInfo) return;
 				if (appState.settings.hideVideosAllowChannelBlock === false) {
 					showToast(t('videoHiderChannelBlockingDisabled', 'Channel blocking is disabled'), '#6b7280');
@@ -14143,7 +14136,6 @@ __astraDeckRegistry["features/replay-chat-density/index.js"] = function (globalT
 			|| (typeof document !== 'undefined' ? document : null);
 		const windowRef = deps.windowRef
 			|| (typeof window !== 'undefined' ? window : globalThis);
-		const appState = deps.appState || { settings: {} };
 		const PageTypes = deps.PageTypes || { WATCH: 'watch' };
 		const addNavigateRule = typeof deps.addNavigateRule === 'function' ? deps.addNavigateRule : () => {};
 		const removeNavigateRule = typeof deps.removeNavigateRule === 'function' ? deps.removeNavigateRule : () => {};
@@ -15096,14 +15088,10 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			settingsManager = { save() {} },
 			DebugManager = { log() {} },
 			showToast = () => {},
-			getVideoId = () => '',
-			getUrlParam = () => '',
 			storageReadJSON = (_key, fallbackValue) => fallbackValue,
 			storageWriteJSON = () => {},
 			addNavigateRule = () => {},
 			removeNavigateRule = () => {},
-			addMutationRule = () => {},
-			removeMutationRule = () => {},
 			addScopedMutationRule = () => {},
 			removeScopedMutationRule = () => {},
 			runBudgetedElementBatch = (items, callback) => {
@@ -18566,10 +18554,6 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 					!== holds(settingsManager?.defaults?.[feature._arrayKey]);
 			}
 			return settingDiffersFromDefault(card?.dataset?.settingKey);
-		}
-		function countChangedCards(doc) {
-			return Array.from(doc.querySelectorAll('.ytkit-feature-card'))
-				.filter((card) => cardDiffersFromDefault(card)).length;
 		}
 		function settingDisplayName(featureId, key) {
 			const card = Array.from(document.querySelectorAll('.ytkit-feature-card'))
@@ -22732,7 +22716,7 @@ function attachUIEventListeners() {
 				settingsManager.save(appState.settings);
 				if (feature) {
 					if (typeof feature.destroy === 'function') {
-						try { destroyFeatureLifecycle(feature, 'select'); } catch (e) {   }
+						try { destroyFeatureLifecycle(feature, 'select'); } catch (_e) {   }
 					}
 					if (typeof feature.init === 'function') {
 						try { initFeatureLifecycle(feature, 'select'); } catch (e) { console.warn('[YTKit] Feature reinit error:', e); }
@@ -26414,7 +26398,6 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 			injectStyle = () => null,
 			announceA11y = () => {},
 			VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/,
-			PageTypes = { WATCH: 'watch' },
 			sha256Hex = defaultSha256Hex,
 			t = (_key, fallback) => fallback
 		} = deps;

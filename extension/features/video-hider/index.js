@@ -157,8 +157,6 @@
         return String(value || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
     }
 
-    const FILTER_LIST_VERSION = 1;
-    const FILTER_LIST_KIND = 'video-hider-rules';
     const FILTER_LIST_MAX_BYTES = 1024 * 1024;
     const FILTER_LIST_SUBSCRIPTION_KEY = 'ytkit-video-filter-list-subscription';
 
@@ -251,6 +249,7 @@
             Z = { BANNER: 10000, HIDE_BTN: 10000 },
             appState = { settings: {} },
             DebugManager = { log() {} },
+            DiagnosticLog = { record() {} },
             setSettingsPanelOpen = () => {},
             storageRead = (_key, fallbackValue) => fallbackValue,
             storageReadJSON = (_key, fallbackValue) => fallbackValue,
@@ -2715,7 +2714,7 @@
                 ]);
             },
 
-            _blockChannel(channelInfo, element) {
+            _blockChannel(channelInfo, _element) {
                 if (!channelInfo) return;
                 if (appState.settings.hideVideosAllowChannelBlock === false) {
                     showToast(t('videoHiderChannelBlockingDisabled', 'Channel blocking is disabled'), '#6b7280');

@@ -152,7 +152,7 @@
             var keep = false;
             try {
                 keep = typeof isActive === 'function' && isActive(published[i].featureId) === true;
-            } catch (error) {
+            } catch (_error) {
                 keep = false;
             }
             if (keep) kept[published[i].name] = true;
@@ -187,7 +187,7 @@
         var read;
         try {
             read = Promise.resolve(storage.get([SETTINGS_KEY, SAFE_MODE_KEY]));
-        } catch (error) {
+        } catch (_error) {
             return Promise.resolve(0);
         }
         // Every page gets this one, and safe mode too: the class only turns

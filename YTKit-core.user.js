@@ -135,7 +135,7 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 			var keep = false;
 			try {
 				keep = typeof isActive === 'function' && isActive(published[i].featureId) === true;
-			} catch (error) {
+			} catch (_error) {
 				keep = false;
 			}
 			if (keep) kept[published[i].name] = true;
@@ -167,7 +167,7 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 		var read;
 		try {
 			read = Promise.resolve(storage.get([SETTINGS_KEY, SAFE_MODE_KEY]));
-		} catch (error) {
+		} catch (_error) {
 			return Promise.resolve(0);
 		}
 		var nativeUi = read.then(function (stored) {
@@ -250,7 +250,7 @@ __astraDeckRegistry["core/browser-api.js"] = function (globalThis, self, window,
 							(error) => finish(reject, error)
 						);
 					}
-				} catch (callbackError) {
+				} catch (_callbackError) {
 					try {
 						const result = target[method](...args);
 						if (result && typeof result.then === 'function') {
@@ -583,7 +583,7 @@ __astraDeckRegistry["core/bridge-channel.js"] = function (globalThis, self, wind
 			var decoded;
 			try {
 				decoded = parse(payload);
-			} catch (error) {
+			} catch (_error) {
 				rejected += 1;
 				return false;
 			}
@@ -6054,7 +6054,6 @@ __astraDeckRegistry["core/predicate-sandbox.js"] = function (globalThis, self, w
 			: () => {};
 		const ALLOWED_METHODS = new Set(['includes', 'startsWith', 'endsWith', 'match', 'test']);
 		const STRING_METHODS = new Set(['includes', 'startsWith', 'endsWith', 'match']);
-		const REGEX_METHODS = new Set(['test']);
 		function tokenize(src) {
 			const tokens = [];
 			let i = 0;
@@ -6379,7 +6378,7 @@ __astraDeckRegistry["core/video-type.js"] = function (globalThis, self, window, 
 					if (d.isLive) return 'live';
 					if (d.isLiveContent || d.isPostLiveDvr) return 'vod';
 					return 'standard';
-				} catch (e) { return null; }
+				} catch (_e) { return null; }
 			},
 			_fromDOM() {
 				if (typeof document === 'undefined') return 'standard';
@@ -7426,7 +7425,7 @@ __astraDeckRegistry["core/transcript-service.js"] = function (globalThis, self, 
 								throw new Error('Watch-page player response is for a different video');
 							}
 							return this._extractFromPlayerResponse(playerResponse);
-						} catch (parseError) {
+						} catch (_parseError) {
 							this._log('JSON parse failed for pattern, trying next');
 						}
 					}
@@ -13366,7 +13365,7 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 			while (index < list.length && processedInChunk < chunkSize) {
 				try {
 					callback(list[index], index, list);
-				} catch (e) {
+				} catch (_e) {
 				}
 				index += 1;
 				processedInChunk += 1;
@@ -24907,7 +24906,7 @@ void 0;
 			var decoded;
 			try {
 				decoded = parse(payload);
-			} catch (error) {
+			} catch (_error) {
 				rejected += 1;
 				return false;
 			}
@@ -26721,7 +26720,7 @@ void 0;
 		function report(state) {
 			if (state === lastStatus) return;
 			lastStatus = state;
-			try { onStatus(state); } catch (error) {   }
+			try { onStatus(state); } catch (_error) {   }
 		}
 		function flagStores() {
 			const stores = [];
@@ -26732,10 +26731,10 @@ void 0;
 				const cfg = root.ytcfg;
 				if (cfg && typeof cfg.get === 'function') add(cfg.get('EXPERIMENT_FLAGS'));
 				if (cfg && cfg.data_) add(cfg.data_.EXPERIMENT_FLAGS);
-			} catch (error) {   }
+			} catch (_error) {   }
 			try {
 				if (root.yt && root.yt.config_) add(root.yt.config_.EXPERIMENT_FLAGS);
-			} catch (error) {   }
+			} catch (_error) {   }
 			return stores;
 		}
 		function patchFlags() {
@@ -26746,7 +26745,7 @@ void 0;
 				for (const flag of flags) {
 					if (!Object.prototype.hasOwnProperty.call(store, flag)) continue;
 					let value;
-					try { value = store[flag]; } catch (error) { continue; }
+					try { value = store[flag]; } catch (_error) { continue; }
 					if (!value) continue;
 					if (!record) {
 						record = { store, originals: new Map() };
@@ -26756,7 +26755,7 @@ void 0;
 					try {
 						store[flag] = false;
 						changed += 1;
-					} catch (error) {   }
+					} catch (_error) {   }
 				}
 			}
 			return changed;
@@ -26766,14 +26765,14 @@ void 0;
 				for (const [flag, value] of originals) {
 					try {
 						if (store[flag] === false) store[flag] = value;
-					} catch (error) {   }
+					} catch (_error) {   }
 				}
 			}
 			overridden.length = 0;
 		}
 		function wrapConfigSet() {
 			let cfg;
-			try { cfg = root.ytcfg; } catch (error) { return; }
+			try { cfg = root.ytcfg; } catch (_error) { return; }
 			if (!cfg || (typeof cfg !== 'object' && typeof cfg !== 'function') || wrappedConfigs.has(cfg)) return;
 			const original = cfg.set;
 			if (typeof original !== 'function') return;
@@ -26784,11 +26783,11 @@ void 0;
 					return result;
 				};
 				wrappedConfigs.add(cfg);
-			} catch (error) {   }
+			} catch (_error) {   }
 		}
 		function dispatchResize() {
 			if (!EventCtor || typeof root.dispatchEvent !== 'function') return;
-			try { root.dispatchEvent(new EventCtor('resize')); } catch (error) {   }
+			try { root.dispatchEvent(new EventCtor('resize')); } catch (_error) {   }
 		}
 		function showComments(flexy) {
 			const comments = flexy.querySelector?.('ytd-comments#comments');
@@ -26800,8 +26799,8 @@ void 0;
 		function showDescription(flexy) {
 			const metadata = flexy.querySelector?.('ytd-watch-metadata');
 			if (!metadata) return;
-			try { if (metadata.hideDescription) metadata.hideDescription = false; } catch (error) {   }
-			try { metadata.removeAttribute?.('hide-description'); } catch (error) {   }
+			try { if (metadata.hideDescription) metadata.hideDescription = false; } catch (_error) {   }
+			try { metadata.removeAttribute?.('hide-description'); } catch (_error) {   }
 		}
 		function inlineReplacementShown(flexy, targetId) {
 			if (targetId === COMMENTS_PANEL) {
@@ -26870,16 +26869,16 @@ void 0;
 				flexy.fixedSideMenu = null;
 				if (typeof flexy._setProperty === 'function') flexy._setProperty('splitScroll', false);
 				else flexy.splitScroll = false;
-			} catch (error) {   }
+			} catch (_error) {   }
 			try {
 				if (typeof flexy.setPlayerTheaterMode_ === 'function') flexy.setPlayerTheaterMode_();
-			} catch (error) {   }
+			} catch (_error) {   }
 			for (const attribute of LAYOUT_ATTRIBUTES) {
-				try { flexy.removeAttribute(attribute); } catch (error) {   }
+				try { flexy.removeAttribute(attribute); } catch (_error) {   }
 			}
 			try {
 				if (typeof flexy.updateWatchFeedLocation === 'function') flexy.updateWatchFeedLocation(flexy.isTwoColumns_);
-			} catch (error) {   }
+			} catch (_error) {   }
 			const related = flexy.querySelector?.('#related');
 			const secondaryInner = flexy.querySelector?.('#secondary-inner');
 			if (flexy.isTwoColumns_ && related && secondaryInner && !secondaryInner.contains(related)) {
@@ -26920,7 +26919,7 @@ void 0;
 		}
 		function configReady() {
 			let cfg;
-			try { cfg = root.ytcfg; } catch (error) { return false; }
+			try { cfg = root.ytcfg; } catch (_error) { return false; }
 			if (!cfg) return false;
 			stopConfigWatch();
 			if (!enabled) return true;
@@ -26936,7 +26935,7 @@ void 0;
 			const target = documentRef?.documentElement;
 			if (!target) return;
 			let cfg;
-			try { cfg = root.ytcfg; } catch (error) { return; }
+			try { cfg = root.ytcfg; } catch (_error) { return; }
 			if (cfg) return;
 			const readyState = documentRef.readyState;
 			if (readyState && readyState !== 'loading') return;
@@ -27030,7 +27029,7 @@ void 0;
 			const base64 = decodeURIComponent(key).replace(/-/g, '+').replace(/_/g, '/');
 			const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
 			return globalThis.atob(padded);
-		} catch (error) {
+		} catch (_error) {
 			return '';
 		}
 	}
@@ -27226,7 +27225,7 @@ void 0;
 			for (let attempt = 0; attempt <= retries && !response; attempt += 1) {
 				try {
 					response = await fetchPage(token);
-				} catch (error) {
+				} catch (_error) {
 					response = null;
 				}
 				if (cancelled()) return { items, complete: false, cancelled: true };
@@ -27351,7 +27350,7 @@ void 0;
 			const dropdown = list.closest('tp-yt-iron-dropdown');
 			try {
 				if (dropdown && typeof dropdown.refit === 'function') dropdown.refit();
-			} catch (error) {
+			} catch (_error) {
 			}
 			return true;
 		}
@@ -27378,11 +27377,11 @@ void 0;
 					dropdown.close();
 					return;
 				}
-			} catch (error) {
+			} catch (_error) {
 			}
 			try {
 				doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
-			} catch (error) {
+			} catch (_error) {
 			}
 		}
 		async function sortGrid() {
@@ -27405,7 +27404,7 @@ void 0;
 			const sorted = sortByLength(result.items);
 			try {
 				grid.data = Object.assign({}, grid.data, { contents: sorted });
-			} catch (error) {
+			} catch (_error) {
 				restoreChipLabel();
 				report('error');
 				return;

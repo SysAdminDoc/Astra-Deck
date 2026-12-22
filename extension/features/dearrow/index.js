@@ -230,7 +230,6 @@
             injectStyle = () => null,
             announceA11y = () => {},
             VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/,
-            PageTypes = { WATCH: 'watch' },
             sha256Hex = defaultSha256Hex,
             t = (_key, fallback) => fallback
         } = deps;

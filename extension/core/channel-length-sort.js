@@ -150,7 +150,7 @@
             for (let attempt = 0; attempt <= retries && !response; attempt += 1) {
                 try {
                     response = await fetchPage(token);
-                } catch (error) {
+                } catch (_error) {
                     response = null;
                 }
                 if (cancelled()) return { items, complete: false, cancelled: true };
@@ -299,7 +299,7 @@
             const dropdown = list.closest('tp-yt-iron-dropdown');
             try {
                 if (dropdown && typeof dropdown.refit === 'function') dropdown.refit();
-            } catch (error) {
+            } catch (_error) {
                 // reason: a clipped item is still in the list and still works
             }
             return true;
@@ -330,12 +330,12 @@
                     dropdown.close();
                     return;
                 }
-            } catch (error) {
+            } catch (_error) {
                 // reason: Escape below closes it the way a person would
             }
             try {
                 doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
-            } catch (error) {
+            } catch (_error) {
                 // reason: an open menu is cosmetic; the sort still runs
             }
         }
@@ -360,7 +360,7 @@
             const sorted = sortByLength(result.items);
             try {
                 grid.data = Object.assign({}, grid.data, { contents: sorted });
-            } catch (error) {
+            } catch (_error) {
                 restoreChipLabel();
                 report('error');
                 return;

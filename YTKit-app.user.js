@@ -9293,6 +9293,7 @@ const STORAGE_KEYS = Object.freeze({
 			Z,
 			appState,
 			DebugManager,
+			DiagnosticLog,
 			setSettingsPanelOpen,
 			storageRead,
 			storageReadJSON,

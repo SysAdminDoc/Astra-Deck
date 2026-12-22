@@ -55,7 +55,7 @@
                     if (d.isLive) return 'live';
                     if (d.isLiveContent || d.isPostLiveDvr) return 'vod';
                     return 'standard';
-                } catch (e) { return null; }
+                } catch (_e) { return null; }
             },
 
             // Fallback: DOM signals

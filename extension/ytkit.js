@@ -15347,6 +15347,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             Z,
             appState,
             DebugManager,
+            DiagnosticLog,
             setSettingsPanelOpen,
             storageRead,
             storageReadJSON,

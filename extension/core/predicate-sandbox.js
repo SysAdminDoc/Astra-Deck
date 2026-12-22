@@ -60,7 +60,6 @@
 
         const ALLOWED_METHODS = new Set(['includes', 'startsWith', 'endsWith', 'match', 'test']);
         const STRING_METHODS = new Set(['includes', 'startsWith', 'endsWith', 'match']);
-        const REGEX_METHODS = new Set(['test']);
         // ── Tokenizer ──
         function tokenize(src) {
             const tokens = [];

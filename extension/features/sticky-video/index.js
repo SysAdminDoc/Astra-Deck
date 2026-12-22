@@ -1336,7 +1336,6 @@
 
                 // Restore all positioned elements — remove fixed positioning styles
                 this._unpositionAll();
-                const below = this._getBelow();
                 // Raw lookup on purpose: a hidden placeholder frame must still
                 // have our inline pointer-events/chat-fill styles removed or the
                 // next live stream reusing the frame gets an unclickable chat.

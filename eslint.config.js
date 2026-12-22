@@ -92,9 +92,10 @@ const sharedLanguageOptions = {
 // style (a duplicate key, a case that falls through, a finally that swallows a
 // return, NaN compared with ===, a regex that can't match). All of them were
 // clean or fixed when they went on (2026-12-18), so any new finding is a bug.
-// Left off: no-undef and no-unused-vars (hundreds of findings, mostly globals
-// this config doesn't declare), no-control-regex (every match strips control
-// characters on purpose) and no-promise-executor-return (the sleep idiom).
+// Left off globally: no-undef and no-unused-vars on legacy monolith files
+// (enabled below on extension/core/*.js and extension/features/**/*.js),
+// no-control-regex (every match strips control characters on purpose) and
+// no-promise-executor-return (the sleep idiom).
 const correctnessRules = {
     'local/require-catch-reason': 'error',
     'no-constant-binary-expression': ['error', { checkRelationalComparisons: true }],
@@ -184,6 +185,56 @@ module.exports = [
             ...extensionRules,
         },
         languageOptions: sharedLanguageOptions,
+    },
+    {
+        files: [
+            'extension/core/*.js',
+            'extension/features/**/*.js',
+        ],
+        rules: {
+            'no-undef': 'error',
+            'no-unused-vars': ['error', {
+                argsIgnorePattern: '^_',
+                varsIgnorePattern: '^_',
+                caughtErrorsIgnorePattern: '^_',
+            }],
+            'no-proto': 'error',
+        },
+        languageOptions: {
+            ecmaVersion: 2022,
+            sourceType: 'script',
+            globals: {
+                ...sharedBrowserGlobals,
+                // Standard Web / DOM / WebExtension globals used by peeled modules.
+                // Intentionally excludes legacy ytkit.js monolith globals so
+                // undeclared cross-module references fail lint immediately.
+                browser: 'readonly',
+                CSS: 'readonly',
+                CustomEvent: 'readonly',
+                DOMException: 'readonly',
+                DOMParser: 'readonly',
+                Element: 'readonly',
+                Event: 'readonly',
+                HTMLButtonElement: 'readonly',
+                MutationObserver: 'readonly',
+                ResizeObserver: 'readonly',
+                TextEncoder: 'readonly',
+                URLSearchParams: 'readonly',
+                VTTCue: 'readonly',
+                cancelIdleCallback: 'readonly',
+                location: 'readonly',
+                performance: 'readonly',
+                prompt: 'readonly',
+                queueMicrotask: 'readonly',
+                requestIdleCallback: 'readonly',
+                trustedTypes: 'readonly',
+                // Dual-mode Node/CommonJS test export guards (`typeof module !== 'undefined'`).
+                module: 'writable',
+                exports: 'writable',
+                require: 'readonly',
+                process: 'readonly',
+            },
+        },
     },
     {
         // The gates, the build, and the userscript sync. `require-catch-reason`

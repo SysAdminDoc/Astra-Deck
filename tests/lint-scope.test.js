@@ -120,6 +120,22 @@ test('every rule the config enables still reports under the installed ESLint', a
     assert.ok(listener.has('local/no-post-await-addlistener'),
         `no-post-await-addlistener did not report; saw ${JSON.stringify([...listener])}`);
 
+    // no-undef, no-unused-vars, and no-proto (including __proto__ destructuring
+    // added in ESLint 10.17.0) on peeled core/ and features/ modules.
+    for (const targetFile of [
+        path.join(repoRoot, 'extension', 'core', 'csv.js'),
+        path.join(repoRoot, 'extension', 'features', 'subtitles', 'index.js')
+    ]) {
+        const modularRules = await rulesFor(
+            "'use strict';\nconst unusedLocal = missingMonolithGlobal;\nconst { __proto__: leaked } = {};\nvoid leaked;\n",
+            targetFile
+        );
+        for (const rule of ['no-undef', 'no-unused-vars', 'no-proto']) {
+            assert.ok(modularRules.has(rule),
+                `${path.relative(repoRoot, targetFile)} must report ${rule}; saw ${JSON.stringify([...modularRules])}`);
+        }
+    }
+
     // And clean text stays clean, so the assertions above are about the code
     // rather than about the config refusing everything.
     const clean = await rulesFor(

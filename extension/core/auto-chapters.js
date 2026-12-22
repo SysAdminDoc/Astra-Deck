@@ -47,7 +47,7 @@
             const base64 = decodeURIComponent(key).replace(/-/g, '+').replace(/_/g, '/');
             const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
             return globalThis.atob(padded);
-        } catch (error) {
+        } catch (_error) {
             return '';
         }
     }

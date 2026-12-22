@@ -12,6 +12,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Cross-device browser settings sync now detects when another device pushed while you made local edits and performs a 3-way merge across settings and blocklists instead of silently overwriting one device's changes.
 - Transcript retrieval now uses refreshed Innertube fallback client versions (`WEB`, `ANDROID`, `IOS`, `ANDROID_VR`), short-circuits repeated mobile HTTP 403 or empty-body blocks rapidly to YouTube's rendered transcript panel (`PAmodern_transcript_view`), and reports structured `po-token-blocked` / `caption-blocked` diagnostics with dedicated localized failure copy instead of mislabeling blocks as missing captions or rejected API keys.
 - Video Hider, Subscription Groups, Sort Comments, Auto-Like, Hide Jump Ahead, Hide Members Only, and Playlist Quick Remove no longer rely on English-only `aria-label` selectors, ratcheting `scripts/localized-selector-baseline.json` to zero tracked fallback selectors.
+- Video Hider's over-broad rule guard now passes `DiagnosticLog` cleanly into the peeled module instead of throwing a swallowed `ReferenceError`, uncovered after upgrading ESLint to `^10.17.0` and enabling `no-undef`, `no-unused-vars`, and `no-proto` across `extension/core/*.js` and `extension/features/**/*.js`.
 
 ### Added
 - SponsorBlock and DeArrow now allowlist `https://api.sponsor.ajay.app` as a selectable primary or fallback API host alongside `sponsor.ajay.app` and `sponsorblock.kavin.rocks`.

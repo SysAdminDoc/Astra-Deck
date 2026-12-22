@@ -56,7 +56,7 @@
                             (error) => finish(reject, error)
                         );
                     }
-                } catch (callbackError) {
+                } catch (_callbackError) {
                     // Standards-track `browser.*` implementations can reject
                     // callback-shaped overloads synchronously. Retry once with
                     // the Promise-only signature; Chromium stays on the first

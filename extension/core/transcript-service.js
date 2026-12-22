@@ -1089,7 +1089,7 @@
                                 throw new Error('Watch-page player response is for a different video');
                             }
                             return this._extractFromPlayerResponse(playerResponse);
-                        } catch (parseError) {
+                        } catch (_parseError) {
                             this._log('JSON parse failed for pattern, trying next');
                         }
                     }

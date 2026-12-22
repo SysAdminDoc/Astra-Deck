@@ -1584,11 +1584,6 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             return settingDiffersFromDefault(card?.dataset?.settingKey);
         }
 
-        function countChangedCards(doc) {
-            return Array.from(doc.querySelectorAll('.ytkit-feature-card'))
-                .filter((card) => cardDiffersFromDefault(card)).length;
-        }
-
         // What the toast should call this setting. The popup already learned
         // this one: interpolating the storage key means voice-control users hear
         // "customProgressBarColor" for a row that reads "Custom progress bar
@@ -6528,7 +6523,7 @@ function attachUIEventListeners() {
                 // Reinitialize the feature to apply changes immediately
                 if (feature) {
                     if (typeof feature.destroy === 'function') {
-                        try { destroyFeatureLifecycle(feature, 'select'); } catch (e) { /* reason: select reinit should continue even if destroy fails */ }
+                        try { destroyFeatureLifecycle(feature, 'select'); } catch (_e) { /* reason: select reinit should continue even if destroy fails */ }
                     }
                     if (typeof feature.init === 'function') {
                         try { initFeatureLifecycle(feature, 'select'); } catch (e) { console.warn('[YTKit] Feature reinit error:', e); }

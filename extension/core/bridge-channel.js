@@ -293,7 +293,7 @@
             var decoded;
             try {
                 decoded = parse(payload);
-            } catch (error) {
+            } catch (_error) {
                 rejected += 1;
                 return false;
             }

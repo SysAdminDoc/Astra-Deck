@@ -738,7 +738,7 @@
                 // that gate cleanup on it. Skip the bad item and keep going.
                 try {
                     callback(list[index], index, list);
-                } catch (e) {
+                } catch (_e) {
                     // reason: per-item batch failures are isolated so one bad
                     // element cannot stall the scan or leak the pending promise.
                 }

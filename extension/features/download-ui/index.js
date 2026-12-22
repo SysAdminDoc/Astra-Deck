@@ -589,20 +589,17 @@
             // module happens to be loaded, and a missing contract withholds
             // cookies — so a silent absence would look exactly like a squatter.
             cookieHandoff = globalThis.YTKitCore?.cookieHandoff,
-            extensionFetchText = async () => '',
             showToast = () => {},
             DebugManager = { log() {} },
             DiagnosticLog = { record() {} },
             storageRead = () => null,
             storageWrite = () => {},
-            storageReadJSON = (_key, fallback) => fallback,
             storageWriteJSON = () => {},
             getVideoId = () => null,
             isWatchPagePath = () => false,
             addNavigateRule = () => {},
             removeNavigateRule = () => {},
             injectStyle = () => null,
-            TrustedHTML = { createHTML: (s) => s },
             openExternalUrl = async () => {},
             openProtocol = () => {},
             triggerDownload = async () => {},
@@ -615,8 +612,6 @@
             browserCookies = {},
             getProfileExportMode = () => 'safe-store',
             PageTypes = { WATCH: 'watch' },
-            ICONS = {},
-            BRAND = {},
             t = (_key, fallback) => fallback,
             getPlayerResponseGlobal = () => null,
             getMainVideoElement = () => null,
@@ -1213,7 +1208,7 @@
                 return false;
             },
 
-            async _checkImpl(force) {
+            async _checkImpl(_force) {
                 const now = Date.now();
                 // Fresh every check: only a refusal during this one counts.
                 this._pairingClosed = false;

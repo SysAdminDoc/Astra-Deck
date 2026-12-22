@@ -155,7 +155,7 @@
         function report(state) {
             if (state === lastStatus) return;
             lastStatus = state;
-            try { onStatus(state); } catch (error) { /* reason: diagnostics must not break the page */ }
+            try { onStatus(state); } catch (_error) { /* reason: diagnostics must not break the page */ }
         }
 
         function flagStores() {
@@ -167,10 +167,10 @@
                 const cfg = root.ytcfg;
                 if (cfg && typeof cfg.get === 'function') add(cfg.get('EXPERIMENT_FLAGS'));
                 if (cfg && cfg.data_) add(cfg.data_.EXPERIMENT_FLAGS);
-            } catch (error) { /* reason: a page getter can throw; the other stores still apply */ }
+            } catch (_error) { /* reason: a page getter can throw; the other stores still apply */ }
             try {
                 if (root.yt && root.yt.config_) add(root.yt.config_.EXPERIMENT_FLAGS);
-            } catch (error) { /* reason: as above */ }
+            } catch (_error) { /* reason: as above */ }
             return stores;
         }
 
@@ -184,7 +184,7 @@
                     // shadow a method every page call on the store relies on.
                     if (!Object.prototype.hasOwnProperty.call(store, flag)) continue;
                     let value;
-                    try { value = store[flag]; } catch (error) { continue; }
+                    try { value = store[flag]; } catch (_error) { continue; }
                     if (!value) continue;
                     if (!record) {
                         record = { store, originals: new Map() };
@@ -194,7 +194,7 @@
                     try {
                         store[flag] = false;
                         changed += 1;
-                    } catch (error) { /* reason: a frozen store keeps its value; the element fix still runs */ }
+                    } catch (_error) { /* reason: a frozen store keeps its value; the element fix still runs */ }
                 }
             }
             return changed;
@@ -205,7 +205,7 @@
                 for (const [flag, value] of originals) {
                     try {
                         if (store[flag] === false) store[flag] = value;
-                    } catch (error) { /* reason: leave a store the page locked as it is */ }
+                    } catch (_error) { /* reason: leave a store the page locked as it is */ }
                 }
             }
             overridden.length = 0;
@@ -215,7 +215,7 @@
         // straight after it, before anything reads the new object.
         function wrapConfigSet() {
             let cfg;
-            try { cfg = root.ytcfg; } catch (error) { return; }
+            try { cfg = root.ytcfg; } catch (_error) { return; }
             if (!cfg || (typeof cfg !== 'object' && typeof cfg !== 'function') || wrappedConfigs.has(cfg)) return;
             const original = cfg.set;
             if (typeof original !== 'function') return;
@@ -226,12 +226,12 @@
                     return result;
                 };
                 wrappedConfigs.add(cfg);
-            } catch (error) { /* reason: a locked ytcfg still gets the navigation-time re-apply */ }
+            } catch (_error) { /* reason: a locked ytcfg still gets the navigation-time re-apply */ }
         }
 
         function dispatchResize() {
             if (!EventCtor || typeof root.dispatchEvent !== 'function') return;
-            try { root.dispatchEvent(new EventCtor('resize')); } catch (error) { /* reason: cosmetic nudge only */ }
+            try { root.dispatchEvent(new EventCtor('resize')); } catch (_error) { /* reason: cosmetic nudge only */ }
         }
 
         // The side-panel page hides the regular comments section under the
@@ -249,8 +249,8 @@
         function showDescription(flexy) {
             const metadata = flexy.querySelector?.('ytd-watch-metadata');
             if (!metadata) return;
-            try { if (metadata.hideDescription) metadata.hideDescription = false; } catch (error) { /* reason: the attribute strip below still applies */ }
-            try { metadata.removeAttribute?.('hide-description'); } catch (error) { /* reason: keep going */ }
+            try { if (metadata.hideDescription) metadata.hideDescription = false; } catch (_error) { /* reason: the attribute strip below still applies */ }
+            try { metadata.removeAttribute?.('hide-description'); } catch (_error) { /* reason: keep going */ }
         }
 
         // A side panel is closed only once the section that replaces it under
@@ -332,21 +332,21 @@
                 flexy.fixedSideMenu = null;
                 if (typeof flexy._setProperty === 'function') flexy._setProperty('splitScroll', false);
                 else flexy.splitScroll = false;
-            } catch (error) { /* reason: the attribute strip and CSS below still apply */ }
+            } catch (_error) { /* reason: the attribute strip and CSS below still apply */ }
 
             // Re-check whether the player should offer the theater button.
             try {
                 if (typeof flexy.setPlayerTheaterMode_ === 'function') flexy.setPlayerTheaterMode_();
-            } catch (error) { /* reason: the button is cosmetic; the layout fix stands */ }
+            } catch (_error) { /* reason: the button is cosmetic; the layout fix stands */ }
 
             for (const attribute of LAYOUT_ATTRIBUTES) {
-                try { flexy.removeAttribute(attribute); } catch (error) { /* reason: keep going */ }
+                try { flexy.removeAttribute(attribute); } catch (_error) { /* reason: keep going */ }
             }
 
             // Recommendations back in the right-hand column.
             try {
                 if (typeof flexy.updateWatchFeedLocation === 'function') flexy.updateWatchFeedLocation(flexy.isTwoColumns_);
-            } catch (error) { /* reason: the manual move below covers it */ }
+            } catch (_error) { /* reason: the manual move below covers it */ }
             const related = flexy.querySelector?.('#related');
             const secondaryInner = flexy.querySelector?.('#secondary-inner');
             if (flexy.isTwoColumns_ && related && secondaryInner && !secondaryInner.contains(related)) {
@@ -402,7 +402,7 @@
 
         function configReady() {
             let cfg;
-            try { cfg = root.ytcfg; } catch (error) { return false; }
+            try { cfg = root.ytcfg; } catch (_error) { return false; }
             if (!cfg) return false;
             stopConfigWatch();
             if (!enabled) return true;
@@ -420,7 +420,7 @@
             const target = documentRef?.documentElement;
             if (!target) return;
             let cfg;
-            try { cfg = root.ytcfg; } catch (error) { return; }
+            try { cfg = root.ytcfg; } catch (_error) { return; }
             if (cfg) return;
             // Past parsing there are no head scripts left to make ytcfg, and
             // DOMContentLoaded has already fired, so a watch would never end.
