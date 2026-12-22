@@ -19202,34 +19202,49 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             async _inject() {
+                const gen = this._injectGen || 0;
+                const startVid = getVideoId();
                 const ownerEl = document.querySelector('ytd-video-owner-renderer #owner-sub-count, ytd-watch-metadata ytd-channel-name + yt-formatted-string');
                 if (!ownerEl || ownerEl.closest('[ytkit-vid-count]')) return;
                 const channelLink = document.querySelector('ytd-video-owner-renderer a, ytd-watch-metadata ytd-channel-name a');
                 if (!channelLink) return;
                 const count = await this._fetchVideoCount(channelLink.href);
+                if (this._destroyed || gen !== (this._injectGen || 0) || getVideoId() !== startVid) return;
                 this._applyCount(ownerEl, count);
             },
 
+            _clearBadges() {
+                document.querySelectorAll('.ytkit-channel-vid-count').forEach(el => el.remove());
+                document.querySelectorAll('[ytkit-vid-count]').forEach(el => el.removeAttribute('ytkit-vid-count'));
+            },
+
             _scheduleInject() {
+                this._injectGen = (this._injectGen || 0) + 1;
+                this._clearBadges();
                 clearTimeout(this._injectTimer);
                 this._injectTimer = setTimeout(() => {
+                    this._injectTimer = null;
+                    if (this._destroyed) return;
                     void this._inject();
                 }, 3000);
             },
 
             init() {
+                this._destroyed = false;
+                this._injectGen = (this._injectGen || 0) + 1;
                 if (!this._countCache) this._countCache = new Map();
                 if (!this._countRequests) this._countRequests = new Map();
                 this._scheduleInject();
                 addNavigateRule('channelVidCount', () => this._scheduleInject());
             },
             destroy() {
+                this._destroyed = true;
+                this._injectGen = (this._injectGen || 0) + 1;
                 removeNavigateRule('channelVidCount');
                 clearTimeout(this._injectTimer);
                 this._injectTimer = null;
                 this._countRequests?.clear();
-                document.querySelectorAll('.ytkit-channel-vid-count').forEach(el => el.remove());
-                document.querySelectorAll('[ytkit-vid-count]').forEach(el => el.removeAttribute('ytkit-vid-count'));
+                this._clearBadges();
             }
         },
         {
@@ -20098,15 +20113,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         // Previously this was two separate listeners plus an
                         // orphan _timeInterval that only got cleared by destroy().
                         this._pipWindow.addEventListener('pagehide', () => {
-                            if (this._timeInterval) {
-                                clearInterval(this._timeInterval);
-                                this._timeInterval = null;
+                            try {
+                                if (this._timeInterval) {
+                                    clearInterval(this._timeInterval);
+                                    this._timeInterval = null;
+                                }
+                                if (origParent && origParent.isConnected) {
+                                    if (origNext && origNext.parentNode === origParent) origParent.insertBefore(video, origNext);
+                                    else origParent.appendChild(video);
+                                }
+                            } catch (_) {
+                                // reason: YouTube may have torn down or restructured the player container during PiP
+                            } finally {
+                                RuntimeFlags.setVideoPopped(false);
+                                PipOwnership.release();
+                                this._pipWindow = null;
                             }
-                            if (origNext) origParent.insertBefore(video, origNext);
-                            else origParent.appendChild(video);
-                            RuntimeFlags.setVideoPopped(false);
-                            PipOwnership.release();
-                            this._pipWindow = null;
                         });
                         showToast(t('toastVideoPoppedOut', 'Video popped out'), '#22c55e');
                         return;
@@ -20527,7 +20549,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const vid = getVideoId();
                 if (vid && vid === this._cachedVideoId && this._cachedChapters) return this._cachedChapters;
                 this._cachedVideoId = vid;
-                const chapters = [];
+                const byTime = new Map();
                 document.querySelectorAll('ytd-macro-markers-list-item-renderer, .ytp-chapter-hover-container').forEach(el => {
                     const title = el.querySelector('.macro-markers-list-item-text, .ytp-chapter-title-content')?.textContent?.trim();
                     const time = el.querySelector('.macro-markers-list-item-time, .ytp-chapter-timestamp-content')?.textContent?.trim();
@@ -20536,10 +20558,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         let secs = 0;
                         if (parts.length === 3) secs = parts[0] * 3600 + parts[1] * 60 + parts[2];
                         else if (parts.length === 2) secs = parts[0] * 60 + parts[1];
-                        chapters.push({ title: title.toLowerCase(), time: secs });
+                        if (Number.isFinite(secs) && !byTime.has(secs)) {
+                            byTime.set(secs, { title: title.toLowerCase(), time: secs });
+                        }
                     }
                 });
-                const sorted = chapters.sort((a, b) => a.time - b.time);
+                const sorted = Array.from(byTime.values()).sort((a, b) => a.time - b.time);
                 if (sorted.length > 0) this._cachedChapters = sorted;
                 return sorted;
             },
@@ -20562,7 +20586,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 for (let i = 0; i < chapters.length; i++) {
                     const ch = chapters[i];
-                    const nextTime = chapters[i + 1]?.time || video.duration;
+                    const nextTime = chapters[i + 1]?.time ?? video.duration;
                     // Is the current time within this chapter?
                     if (currentTime >= ch.time && currentTime < nextTime - 1) {
                         // Does this chapter match a skip pattern?
@@ -21652,12 +21676,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return values.map((value) => value.trim());
             },
 
-            async _translateTranscriptByoKey(sourceLanguage, targetLanguage) {
+            async _translateTranscriptByoKey(sourceLanguage, targetLanguage, isStale = () => false) {
                 const aiFeature = getFeatureById('aiVideoSummary');
                 if (!aiFeature) throw new Error('The configured BYO-key AI lane is unavailable.');
                 if (typeof aiFeature._requestByoHostAccess === 'function') {
                     await aiFeature._requestByoHostAccess();
                 }
+                if (isStale()) return null;
                 const call = typeof aiFeature._callLLM === 'function'
                     ? aiFeature._callLLM.bind(aiFeature)
                     : typeof aiFeature._call === 'function'
@@ -21668,6 +21693,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const translated = [];
                 const batchSize = 8;
                 for (let offset = 0; offset < this._cues.length; offset += batchSize) {
+                    if (isStale()) return null;
                     const batch = this._cues.slice(offset, offset + batchSize);
                     const numbered = batch.map((cue, index) => `${index + 1}. ${cue.text}`).join('\n');
                     const prompt = [
@@ -21679,6 +21705,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         numbered
                     ].join('\n');
                     const response = await call(prompt);
+                    if (isStale()) return null;
                     const values = this._parseTranslationResponse(response, batch.length);
                     values.forEach((text, index) => translated.push({ ...batch[index], text }));
                 }
@@ -21739,8 +21766,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         if (typeof showToast === 'function') {
                             showToast([t('transcriptTranslateUnavailable', 'On-device Translator unavailable'), t('aiSummaryByoFallbackNotice', 'Using your configured BYO-key provider instead.')].join(' '), '#f59e0b', { tone: 'warning' });
                         }
-                        translated = await this._translateTranscriptByoKey(sourceLang, targetLang);
-                        if (isStale()) return;
+                        translated = await this._translateTranscriptByoKey(sourceLang, targetLang, isStale);
+                        if (isStale() || !translated) return;
                     }
                     this._translatedCues = translated;
                     this._showingTranslation = true;
@@ -24016,8 +24043,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {
                 addNavigateRule('autoSubtitles', () => this._scheduleEnable(3000));
                 this._settingsHandler = (ev) => {
-                    const changed = ev?.detail?.changedKeys;
-                    if (!Array.isArray(changed) || changed.includes('autoSubtitleLang')) {
+                    const detail = ev?.detail || {};
+                    const changed = Array.isArray(detail.keys)
+                        ? detail.keys
+                        : (Array.isArray(detail.changedKeys)
+                            ? detail.changedKeys
+                            : (detail.key ? [detail.key] : null));
+                    if (!changed || changed.includes('autoSubtitleLang')) {
                         if (!isWatchPagePath()) return;
                         const player = document.querySelector('#movie_player');
                         if (!player) return;
@@ -24026,7 +24058,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         }
                     }
                 };
-                window.addEventListener('ytkit-settings-changed', this._settingsHandler);
+                document.addEventListener('ytkit-settings-changed', this._settingsHandler);
                 this._scheduleEnable(3000);
             },
             destroy() {
@@ -24035,7 +24067,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._enableTimer = null;
                 this._languageTimer = null;
                 if (this._settingsHandler) {
-                    window.removeEventListener('ytkit-settings-changed', this._settingsHandler);
+                    document.removeEventListener('ytkit-settings-changed', this._settingsHandler);
                     this._settingsHandler = null;
                 }
                 removeNavigateRule('autoSubtitles');
@@ -26276,16 +26308,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._applyFilter();
             },
             init() {
+                this._destroyed = false;
                 this._create();
                 addNavigateRule(this.id, () => {
                     this._bar?.remove(); this._bar = null; this._input = null;
-                    setTimeout(() => this._create(), 1500);
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._create();
+                    }, 1500);
                 });
                 addMutationRule(this.id, () => {
-                    if (!this._bar?.isConnected) this._create();
+                    if (!this._destroyed && !this._bar?.isConnected) this._create();
                 });
             },
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 removeMutationRule(this.id);
                 if (this._applyTimer) clearTimeout(this._applyTimer);
@@ -28628,7 +28668,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // CSS backstop; this one did not, and its test asserted the IDL
             // property rather than the rendered outcome, so it passed either way.
             _ensureHiddenCss() {
-                injectStyle(
+                this._hiddenStyleEl = injectStyle(
                     'ytd-notification-renderer[data-ytkit-notification-read-hidden],'
                     + 'ytd-notification-renderer[data-ytkit-notification-cap-hidden],'
                     + '[data-ytkit-notification-read-hidden],'
@@ -28661,6 +28701,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     document.removeEventListener('ytkit-settings-changed', this._settingsHandler);
                     this._settingsHandler = null;
                 }
+                this._hiddenStyleEl?.remove();
+                this._hiddenStyleEl = null;
                 this._restoreHiddenItems();
             }
         },
@@ -29654,7 +29696,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {
                 this._rateHandler = (e) => {
                     const video = e.target;
-                    if (video?.tagName === 'VIDEO') this._showOSD(video.playbackRate);
+                    const mainVideo = typeof getMainVideoElement === 'function'
+                        ? getMainVideoElement()
+                        : document.querySelector('video.html5-main-video');
+                    if (video?.tagName === 'VIDEO' && (!mainVideo || video === mainVideo)) {
+                        this._showOSD(video.playbackRate);
+                    }
                 };
                 document.addEventListener('ratechange', this._rateHandler, true);
             },
@@ -29723,24 +29770,32 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 RuntimeFlags.setCpuTamerActive(true);
                 let afHandler = null;
                 const rafPromise = (resolve) => requestAnimationFrame(afHandler = resolve);
-                let p1 = { resolved: true }, p2 = { resolved: true };
+                const makeWaiter = () => {
+                    const slot = { resolve: null, resolved: false, promise: null };
+                    slot.promise = new PromiseCtor((resolve) => { slot.resolve = resolve; });
+                    return slot;
+                };
+                let p1 = { resolved: true, promise: PromiseCtor.resolve() };
+                let p2 = { resolved: true, promise: PromiseCtor.resolve() };
                 const resolveAF = async (pw) => {
                     await new PromiseCtor(rafPromise);
                     pw.resolved = true;
                     if (pw.resolve) pw.resolve();
                 };
                 const executeThrottled = async () => {
-                    if (!p1.resolved && !p2.resolved) await PromiseCtor.race([p1, p2]);
-                    else if (!p1.resolved) await p1;
-                    else if (!p2.resolved) await p2;
-                    p1 = { resolve: null, resolved: false }; resolveAF(p1);
-                    p2 = { resolve: null, resolved: false }; resolveAF(p2);
+                    if (!p1.resolved && !p2.resolved) await PromiseCtor.race([p1.promise, p2.promise]);
+                    else if (!p1.resolved) await p1.promise;
+                    else if (!p2.resolved) await p2.promise;
+                    const nextP1 = makeWaiter();
+                    const nextP2 = makeWaiter();
+                    p1 = nextP1; resolveAF(nextP1);
+                    p2 = nextP2; resolveAF(nextP2);
                 };
                 const throttledWrapper = async (handler, store) => {
                     try {
                         const now = Date.now();
                         if (now - store.lastCall < 800) await executeThrottled();
-                        store.lastCall = now;
+                        store.lastCall = Date.now();
                         handler();
                     } catch(e) { /* reason: timer wrapper must keep throttling pump alive after handler errors */ }
                 };
@@ -30436,13 +30491,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             init() {
+                this._destroyed = false;
                 this._ensureStyles();
-                this._navRule = () => { this._closePanel(); setTimeout(() => this._renderChip(), 1500); };
+                this._navRule = () => {
+                    this._closePanel();
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._renderChip();
+                    }, 1500);
+                };
                 addNavigateRule(this.id, this._navRule);
                 this._navRule();
             },
 
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 this._navRule = null;
                 this._closePanel();
@@ -31550,6 +31616,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (!translator) throw new Error('Translator factory returned no instance');
                     const result = String(await translator.translate(original) || '');
                     if (!result) throw new Error('Empty translation');
+                    if (!comment.isConnected || !node.isConnected) return;
                     // The original is never destroyed — it is restored verbatim
                     // by the toggle above.
                     comment.dataset.ytkitCtOriginal = original;
@@ -31560,7 +31627,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     button.disabled = false;
                 } catch (e) {
                     button.textContent = t('commentTranslateFailed', 'Translation failed');
-                    button.disabled = true;
+                    button.disabled = false;
                     DebugManager.log('CommentTranslate', `translate failed: ${e.message}`);
                 }
             },
@@ -32635,6 +32702,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 try {
                     const url = `https://www.reddit.com/search.json?q=url%3Ayoutube.com%2Fwatch%3Fv%3D${vid}+OR+url%3Ayoutu.be%2F${vid}&sort=top&limit=15`;
                     const { data } = await extensionFetchJson({ url });
+                    if (!container.isConnected || getVideoId() !== vid) return;
                     const posts = data?.data?.children || [];
                     if (!posts.length) { container.textContent = t('redditNoThreads', 'No Reddit threads found for this video.'); return; }
                     container.textContent = '';
@@ -32711,6 +32779,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 `, this.id + '-css', true);
                 this._scheduleInject(2000);
                 this._navRule = () => {
+                    this._panel?.remove();
                     this._panel = null;
                     this._scheduleInject(1500);
                 };
@@ -34079,6 +34148,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {
                 this._scheduleInject(2000);
                 this._navRule = () => {
+                    this._prev?.remove();
+                    this._next?.remove();
                     this._prev = null;
                     this._next = null;
                     this._scheduleInject(2000);
@@ -34317,14 +34388,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
             },
             init() {
+                this._destroyed = false;
                 // Re-check on every nav so a playlist of mixed music/talk
                 // videos flips correctly. 2.5s gives the watch metadata
                 // enough time to hydrate on slow connections.
-                this._navRule = () => setTimeout(() => this._applyLockIfMusic(), 2500);
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._applyLockIfMusic();
+                    }, 2500);
+                };
                 addNavigateRule('musicVideoSpeedLock', this._navRule);
                 this._navRule();
             },
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule('musicVideoSpeedLock');
                 this._navRule = null;
             }
@@ -34382,9 +34463,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         const menuBtn = item.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
                         menuBtn?.click();
                         setTimeout(() => {
-                            const removeItem = [...document.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)]
-                                .find(n => /remove from/i.test(n.textContent || ''));
-                            removeItem?.click();
+                            const items = [...document.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)];
+                            const removeItem = items.find(n => {
+                                const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
+                                const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
+                                return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
+                            }) || items.find(n => /remove from/i.test(n.textContent || ''));
+                            if (removeItem) removeItem.click();
+                            else document.body.click();
                         }, 60);
                     });
                     item.style.position = 'relative';
@@ -34392,14 +34478,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 });
             },
             init() {
+                this._destroyed = false;
                 const css = `.ytkit-playlist-qr{position:absolute;top:6px;right:6px;z-index:20;width:22px;height:22px;border-radius:6px;background:rgba(239,68,68,0.9);color:#fff;border:0;cursor:pointer;font:700 13px/1 system-ui;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}ytd-playlist-video-renderer:hover .ytkit-playlist-qr,yt-lockup-view-model:hover .ytkit-playlist-qr{opacity:1}.ytkit-playlist-qr:focus-visible{opacity:1;outline:2px solid var(--yt-spec-call-to-action,#3ea6ff);outline-offset:2px}.ytkit-playlist-qr:hover{background:#dc2626}`;
                 this._styleEl = injectStyle(css, this.id, true);
-                this._navRule = () => setTimeout(() => this._attachOverlays(), 1500);
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._attachOverlays();
+                    }, 1500);
+                };
                 addNavigateRule('playlistQuickRemove', this._navRule);
                 this._navRule();
                 addScopedMutationRule?.('playlistQuickRemove', PLAYLIST_PAGE_ROW_SELECTOR, () => this._attachOverlays());
             },
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule('playlistQuickRemove');
                 removeScopedMutationRule?.('playlistQuickRemove');
                 document.querySelectorAll('.ytkit-playlist-qr').forEach(b => b.remove());
@@ -36155,11 +36251,21 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._ensureHint();
             },
             init() {
+                this._destroyed = false;
                 this._ensureStyles();
                 this._attach();
-                addNavigateRule(this.id, () => { setTimeout(() => this._attach(), 600); });
+                addNavigateRule(this.id, () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._attach();
+                    }, 600);
+                });
             },
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 if (this._player && this._wheelHandler) {
                     this._player.removeEventListener('wheel', this._wheelHandler);
@@ -36297,12 +36403,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._bar.addEventListener('wheel', this._wheelHandler, { passive: false, capture: true });
             },
             init() {
+                this._destroyed = false;
                 this._ensureStyles();
                 this._attach();
-                this._navRule = () => { setTimeout(() => this._attach(), 600); };
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._attach();
+                    }, 600);
+                };
                 addNavigateRule(this.id, this._navRule);
             },
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 this._navRule = null;
                 if (this._bar && this._wheelHandler) {
@@ -36366,15 +36482,25 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
             },
             init() {
+                this._destroyed = false;
                 // The MAIN world turns YouTube's Stable Volume off (ytkit-main.js,
                 // Feature 6.4). That leaves YouTube's turning down of loud videos
                 // alone, and the clamp above still runs if the switch is gone.
                 publishBridgeAttribute('data-ytkit-stable-volume', 'off');
-                this._navRule = () => { setTimeout(() => this._apply(), 800); };
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._apply();
+                    }, 800);
+                };
                 addNavigateRule(this.id, this._navRule);
                 this._navRule();
             },
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 this._navRule = null;
                 this._detachVideo();
@@ -36978,13 +37104,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             init() {
-                this._navRule = () => { setTimeout(() => this._stripTranslateAttr(), 1500); };
+                this._destroyed = false;
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._stripTranslateAttr();
+                    }, 1500);
+                };
                 addNavigateRule(this.id, this._navRule);
                 addMutationRule(this.id, () => this._stripTranslateAttr());
                 this._navRule();
             },
 
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 removeMutationRule(this.id);
                 this._navRule = null;
@@ -37058,11 +37194,17 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             init() {
+                this._destroyed = false;
                 this._navRule = () => {
                     this._chapters = null;
                     this._chapterVideoId = null;
                     document.querySelectorAll('[ytkit-antitranslate-chapter]').forEach(el => el.removeAttribute('ytkit-antitranslate-chapter'));
-                    setTimeout(() => this._process(), 1200);
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._process();
+                    }, 1200);
                 };
                 addNavigateRule(this.id, this._navRule);
                 addMutationRule(this.id, () => this._process());
@@ -37070,6 +37212,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 removeMutationRule(this.id);
                 this._navRule = null;
@@ -37142,13 +37286,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             init() {
+                this._destroyed = false;
                 this._ensureStyles();
-                this._navRule = () => { setTimeout(() => this._render(), 1800); };
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._render();
+                    }, 1800);
+                };
                 addNavigateRule(this.id, this._navRule);
                 this._navRule();
             },
 
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 this._navRule = null;
                 this._pillEl?.remove();
@@ -37345,10 +37499,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const dearrow = getFeatureById('deArrow');
                 if (dearrow?._initialized) {
                     try {
-                        document.querySelectorAll('[data-da-processed]').forEach(el => {
-                            delete el.dataset.daProcessed;
-                            delete el.dataset.daOverride;
-                        });
+                        if (typeof dearrow._resetCard === 'function') {
+                            dearrow._resetCard(document);
+                        } else {
+                            document.querySelectorAll('[data-da-processed]').forEach(el => {
+                                delete el.dataset.daProcessed;
+                                delete el.dataset.daOverride;
+                            });
+                        }
                         dearrow._processPage?.();
                     } catch (e) { DebugManager.log('DeArrowOverride', `Re-process failed: ${e.message}`); }
                 }
@@ -37412,13 +37570,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             init() {
+                this._destroyed = false;
                 this._ensureStyles();
-                this._navRule = () => { setTimeout(() => this._renderChip(), 1500); };
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._renderChip();
+                    }, 1500);
+                };
                 addNavigateRule(this.id, this._navRule);
                 this._navRule();
             },
 
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 this._navRule = null;
                 this._btn?.remove();
@@ -37843,15 +38011,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             this._setStatus(label, 'busy');
                         }
                     };
-                    this._session = localAi?.create
+                    const created = localAi?.create
                         ? await localAi.create('prompt', options, window)
                         : await (window.LanguageModel || window.ai?.languageModel)?.create?.({
                             systemPrompt: options.systemPrompt
                         });
+                    if (activeSignal?.aborted || this._destroyed || !this._dialog || this._dialog.isConnected === false) {
+                        try { created?.destroy?.(); } catch (_) { /* reason: dispose orphaned session after close/abort */ }
+                        const abortError = new Error('Transcript Q&A closed while starting the local model.');
+                        abortError.name = 'AbortError';
+                        throw abortError;
+                    }
+                    this._session = created;
                     if (!this._session?.prompt) throw new Error('Prompt API returned no usable session.');
                     this._sessionIdentity = sessionIdentity;
                     return this._session;
                 } catch (e) {
+                    if (e?.name === 'AbortError') throw e;
                     DebugManager.log('TranscriptQA', `Session creation failed: ${e.message}`);
                     if (!e.code) e.code = 'LOCAL_AI_UNAVAILABLE';
                     throw e;
@@ -40663,12 +40839,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             init() {
-                this._navRule = () => { setTimeout(() => this._attach(), 1500); };
+                this._destroyed = false;
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._attach();
+                    }, 1500);
+                };
                 addNavigateRule(this.id, this._navRule);
                 this._navRule();
             },
 
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 this._navRule = null;
                 this._btn?.remove();
@@ -40738,12 +40924,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             init() {
-                this._navRule = () => { setTimeout(() => this._attach(), 1500); };
+                this._destroyed = false;
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._attach();
+                    }, 1500);
+                };
                 addNavigateRule(this.id, this._navRule);
                 this._navRule();
             },
 
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 removeNavigateRule(this.id);
                 this._navRule = null;
                 document.querySelectorAll('.ytkit-vlc-btn, .ytkit-mpv-btn').forEach(el => el.remove());

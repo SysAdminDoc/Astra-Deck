@@ -554,18 +554,7 @@
                 // Feature was torn down while this request was in flight —
                 // do not resurrect the freshly-cleared cache or arm a persist
                 // timer that would write after destroy().
-                if (gen !== this._generation) return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
-                if (!data || typeof data !== 'object' || Array.isArray(data)) {
-                    const payloadError = new Error('invalid DeArrow branding payload');
-                    ExternalApiHealth?.recordFailure?.('deArrow', payloadError, {
-                        errorClass: 'invalid-payload',
-                        endpoint: 'branding',
-                        host: answeredHost,
-                        cacheState: 'miss'
-                    });
-                    DiagnosticLog?.record?.('deArrow', `branding payload invalid for ${videoId}`);
-                    return null;
-                }
+                if (gen !== this._generation) return data;
                 data._ts = Date.now();
                 // A slow in-flight response must never clobber a fresher entry
                 // written while it was outstanding.
@@ -757,9 +746,11 @@
 
             _currentPageSurfaces() {
                 if (isWatchPagePath()) return ['watch', 'related', 'playlist'];
-                if (document.querySelector?.('ytd-search')) return ['search'];
+                // Exclude hidden cached SPA pages: YouTube retains prior <ytd-search hidden>
+                // and <ytd-browse hidden> hosts in DOM after route transitions.
+                if (document.querySelector?.('ytd-search:not([hidden])')) return ['search'];
 
-                const browse = document.querySelector?.('ytd-browse[page-subtype], ytd-browse');
+                const browse = document.querySelector?.('ytd-browse[page-subtype]:not([hidden]), ytd-browse:not([hidden])');
                 const subtype = browse?.getAttribute?.('page-subtype') || '';
                 if (subtype === 'home') return ['home'];
                 if (subtype === 'subscriptions') return ['subscriptions'];

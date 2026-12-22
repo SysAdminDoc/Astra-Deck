@@ -186,7 +186,13 @@ async function captureChromium(stageOrigin, options, onShot) {
         if (socket) socket.close();
         browser.kill();
         await sleep(500);
-        fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 4, retryDelay: 300 });
+        try {
+            fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 6, retryDelay: 300 });
+        } catch (cleanupErr) {
+            if (cleanupErr?.code !== 'EPERM' && cleanupErr?.code !== 'EBUSY') {
+                console.warn(`[visual-popup] profile cleanup skipped: ${cleanupErr.message || cleanupErr}`);
+            }
+        }
     }
 }
 

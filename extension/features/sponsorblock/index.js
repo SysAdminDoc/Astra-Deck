@@ -1164,20 +1164,32 @@
                 this._antiAdblockTimer = setInterval(() => self._checkAntiAdblock(), 30000);
                 this._checkAntiAdblock();
                 void this._refreshZeroAdStatus();
-                // Event-driven skip scheduling: reschedule on play/seek/rate changes
-                this._playHandler = () => {
+                // Event-driven skip scheduling: reschedule on play/seek/rate changes.
+                // Capture-phase document listeners hear every <video> and resource on the
+                // page (sidebar hover previews, broken images); only react to the main video.
+                const isMainVideoEvent = (event) => {
+                    const mainVideo = getMainVideoElement();
+                    return Boolean(mainVideo && event?.target === mainVideo);
+                };
+                this._playHandler = (event) => {
+                    if (!isMainVideoEvent(event)) return;
                     self._scheduleNextSkip();
                     self._noteAntiAdblockEvent('playing');
                 };
-                this._seekHandler = () => {
+                this._seekHandler = (event) => {
+                    if (!isMainVideoEvent(event)) return;
                     self._scheduleNextSkip();
                     self._noteAntiAdblockEvent('seeked');
                 };
-                this._pauseHandler = () => {
+                this._pauseHandler = (event) => {
+                    if (!isMainVideoEvent(event)) return;
                     self._clearSchedule();
                     self._noteAntiAdblockEvent('pause');
                 };
-                this._antiAdblockStateHandler = (event) => self._noteAntiAdblockEvent(event.type);
+                this._antiAdblockStateHandler = (event) => {
+                    if (!isMainVideoEvent(event)) return;
+                    self._noteAntiAdblockEvent(event.type);
+                };
                 document.addEventListener('playing', this._playHandler, true);
                 document.addEventListener('seeked', this._seekHandler, true);
                 document.addEventListener('ratechange', this._seekHandler, true);
@@ -1205,7 +1217,8 @@
                 };
                 addNavigateRule(this._navRuleId, reloadSegments);
                 // Re-render bar segments when video duration changes (live streams, late loadedmetadata)
-                this._durationHandler = () => {
+                this._durationHandler = (event) => {
+                    if (!isMainVideoEvent(event)) return;
                     if (this._segments.length) this._renderBarSegments();
                 };
                 document.addEventListener('durationchange', this._durationHandler, true);

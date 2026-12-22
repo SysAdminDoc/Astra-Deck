@@ -3381,25 +3381,27 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 						.replace('{error}', () => describeFailureCause(e)), '#ef4444', { duration: 6 });
 				}
 			},
+			_scheduleAttach() {
+				if (this._navTimer) clearTimeout(this._navTimer);
+				this._navTimer = setTimeout(() => {
+					this._navTimer = null;
+					if (!this._hooked) return;
+					if (!isWatchPagePath()) return;
+					const anchor = document.querySelector('.ytkit-local-dl-btn, .ytkit-download-btn');
+					if (!anchor || anchor.parentElement?.querySelector('.ytkit-cobalt-fallback-btn')) return;
+					const btn = document.createElement('button');
+					btn.type = 'button';
+					btn.className = 'ytkit-cobalt-fallback-btn ytkit-stream-links-btn';
+					btn.textContent = 'Cobalt';
+					btn.title = t('dlCobaltButtonTitle', 'Try your self-hosted Cobalt instance when Astra Downloader is offline');
+					btn.addEventListener('click', () => this._trigger());
+					anchor.insertAdjacentElement('afterend', btn);
+				}, 1500);
+			},
 			init() {
 				this._hooked = true;
-				addNavigateRule(this.id, () => {
-					if (this._navTimer) clearTimeout(this._navTimer);
-					this._navTimer = setTimeout(() => {
-						this._navTimer = null;
-						if (!this._hooked) return;
-						if (!isWatchPagePath()) return;
-						const anchor = document.querySelector('.ytkit-local-dl-btn, .ytkit-download-btn');
-						if (!anchor || anchor.parentElement?.querySelector('.ytkit-cobalt-fallback-btn')) return;
-						const btn = document.createElement('button');
-						btn.type = 'button';
-						btn.className = 'ytkit-cobalt-fallback-btn ytkit-stream-links-btn';
-						btn.textContent = 'Cobalt';
-						btn.title = t('dlCobaltButtonTitle', 'Try your self-hosted Cobalt instance when Astra Downloader is offline');
-						btn.addEventListener('click', () => this._trigger());
-						anchor.insertAdjacentElement('afterend', btn);
-					}, 1500);
-				});
+				addNavigateRule(this.id, () => this._scheduleAttach());
+				this._scheduleAttach();
 			},
 			destroy() {
 				removeNavigateRule(this.id);
@@ -3610,13 +3612,24 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				}
 				body.appendChild(list);
 			},
+			_close() {
+				this._requestToken++;
+				if (this._searchTimer) clearTimeout(this._searchTimer);
+				this._searchTimer = null;
+				if (this._escHandler) {
+					document.removeEventListener('keydown', this._escHandler, true);
+					this._escHandler = null;
+				}
+				const panel = this._panel;
+				this._panel = null;
+				panel?.remove();
+				if (this._btn) {
+					this._btn.setAttribute('aria-expanded', 'false');
+				}
+			},
 			async _open() {
 				if (this._panel) {
-					this._requestToken++;
-					if (this._searchTimer) clearTimeout(this._searchTimer);
-					this._searchTimer = null;
-					this._panel.remove();
-					this._panel = null;
+					this._close();
 					return;
 				}
 				const panel = document.createElement('div');
@@ -3680,7 +3693,10 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				close.className = 'ytkit-dl-history-panel__close';
 				close.textContent = t('commonClose', 'Close');
 				close.setAttribute('aria-label', t('dlHistoryCloseAria', 'Close recent downloads'));
-				close.addEventListener('click', () => { panel.remove(); this._panel = null; });
+				close.addEventListener('click', () => {
+					this._close();
+					try { this._btn?.focus?.(); } catch (_) {   }
+				});
 				panel.appendChild(close);
 				const updateFilter = (key, value) => {
 					this._filters[key] = value;
@@ -3710,6 +3726,15 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				exportButton.addEventListener('click', () => this._exportFiltered(exportButton));
 				document.body.appendChild(panel);
 				this._panel = panel;
+				this._btn?.setAttribute('aria-expanded', 'true');
+				this._escHandler = (event) => {
+					if (event.key !== 'Escape' || !this._panel) return;
+					event.preventDefault();
+					this._close();
+					try { this._btn?.focus?.(); } catch (_) {   }
+				};
+				document.addEventListener('keydown', this._escHandler, true);
+				try { search.focus(); } catch (_) {   }
 				this._renderHistory();
 			},
 			_attach() {
@@ -3722,6 +3747,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				this._btn.textContent = t('dlHistoryButton', 'History');
 				this._btn.title = t('dlHistoryButtonTitle', 'View recent downloads');
 				this._btn.setAttribute('aria-label', t('dlHistoryButtonTitle', 'View recent downloads'));
+				this._btn.setAttribute('aria-expanded', 'false');
 				this._btn.addEventListener('click', () => this._open());
 				anchor.insertAdjacentElement('afterend', this._btn);
 			},
@@ -3729,6 +3755,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				this._destroyed = false;
 				this._ensureStyles();
 				addNavigateRule(this.id, () => {
+					this._close();
 					if (this._navTimer) clearTimeout(this._navTimer);
 					this._navTimer = setTimeout(() => {
 						this._navTimer = null;
@@ -3742,12 +3769,9 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				this._destroyed = true;
 				removeNavigateRule(this.id);
 				if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
-				if (this._searchTimer) { clearTimeout(this._searchTimer); this._searchTimer = null; }
-				this._requestToken++;
+				this._close();
 				this._btn?.remove();
 				this._btn = null;
-				this._panel?.remove();
-				this._panel = null;
 				this._styleElement?.remove();
 				this._styleElement = null;
 			}
@@ -6224,7 +6248,8 @@ __astraDeckRegistry["features/comment-author-block/index.js"] = function (global
 				const comment = event?.target?.closest?.(COMMENT_SELECTOR);
 				if (!comment) return;
 				const author = readCommentAuthor(comment);
-				if (!author || comment.getAttribute?.(CHECKED_ATTR) === author.key) return;
+				if (!author) return;
+				if (comment.getAttribute?.(CHECKED_ATTR) === author.key) return;
 				comment.querySelector?.(`.${INLINE_CLASS}`)?.remove?.();
 				comment.setAttribute?.(CHECKED_ATTR, author.key);
 				if (isMenuUsable(comment, documentRef?.defaultView)) return;
@@ -6262,7 +6287,7 @@ __astraDeckRegistry["features/comment-author-block/index.js"] = function (global
 				if (target?.closest?.(`.${ITEM_CLASS}`)) return;
 				if (this._popupTimer) { clearTimeoutFn(this._popupTimer); this._popupTimer = null; }
 				this._removeMenuItems();
-				const menuButton = target?.closest?.('#action-menu');
+				const menuButton = target?.closest?.('#action-menu') || target?.closest?.('#inline-action-menu');
 				const comment = menuButton?.closest?.(COMMENT_SELECTOR);
 				if (!comment) return;
 				const author = readCommentAuthor(comment);
@@ -6764,6 +6789,11 @@ __astraDeckRegistry["features/sticky-video-header/index.js"] = function (globalT
 				clearTimeout(this._splitActionDockTimer);
 				this._splitActionDockTimer = setTimeout(() => {
 					this._splitActionDockTimer = null;
+					if (!this._isActive || !this._isSplit) return;
+					if (this._videoType === 'live') {
+						this._dockSplitLiveHeaderActions();
+						return;
+					}
 					this._dockSplitHeader();
 					this._dockSplitActions();
 				}, delay);
@@ -7413,14 +7443,25 @@ __astraDeckRegistry["features/sticky-video-header/index.js"] = function (globalT
 			},
 			_polishSplitLiveHeaderAction(control) {
 				if (!control) return;
+				const pinnedState = this._splitLiveActionPinned?.get?.(control);
+				if (pinnedState && !pinnedState.descendantStyles) {
+					pinnedState.descendantStyles = new Map();
+				}
+				const recordStyle = (el) => {
+					if (pinnedState?.descendantStyles && !pinnedState.descendantStyles.has(el)) {
+						pinnedState.descendantStyles.set(el, el.getAttribute('style'));
+					}
+				};
 				control.style.setProperty('display', 'inline-flex', 'important');
 				control.style.setProperty('align-items', 'center', 'important');
 				control.style.setProperty('margin', '0', 'important');
 				control.style.setProperty('overflow', 'visible', 'important');
 				control.querySelectorAll('dislike-button-view-model, #segmented-dislike-button, .ytDislikeButtonViewModelHost').forEach(el => {
+					recordStyle(el);
 					el.style.setProperty('display', 'none', 'important');
 				});
 				control.querySelectorAll('button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost').forEach(button => {
+					recordStyle(button);
 					button.style.setProperty('height', '32px', 'important');
 					button.style.setProperty('min-height', '32px', 'important');
 					button.style.setProperty('border-radius', 'var(--ytkit-split-radius, 8px)', 'important');
@@ -7430,6 +7471,14 @@ __astraDeckRegistry["features/sticky-video-header/index.js"] = function (globalT
 			_restoreSplitLiveHeaderActionPin(control, state) {
 				if (!control) return;
 				delete control.dataset.ytkitSplitLivePinned;
+				if (state?.descendantStyles) {
+					state.descendantStyles.forEach((origStyle, el) => {
+						if (!el) return;
+						if (origStyle == null) el.removeAttribute('style');
+						else el.setAttribute('style', origStyle);
+					});
+					state.descendantStyles.clear();
+				}
 				if (state?.style == null) control.removeAttribute('style');
 				else control.setAttribute('style', state.style);
 			},
@@ -16739,14 +16788,24 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				if (!container) return;
 				const cards = Array.from(container.querySelectorAll(':scope > ytd-rich-item-renderer, :scope > ytd-video-renderer'));
 				if (!cards.length) return;
+				const insertSortedCards = (orderedCards) => {
+					const frag = document.createDocumentFragment();
+					orderedCards.forEach(card => frag.appendChild(card));
+					const continuation = typeof container.querySelector === 'function'
+						? container.querySelector(':scope > ytd-continuation-item-renderer')
+						: null;
+					if (continuation && continuation.parentNode === container && typeof container.insertBefore === 'function') {
+						container.insertBefore(frag, continuation);
+					} else {
+						container.appendChild(frag);
+					}
+				};
 				if (mode === 'default') {
 					if (!cards.some(card => card.dataset.ytkitOrigIdx !== undefined)) return;
 					this._stampNativeOrder(cards);
 					cards.sort((a, b) =>
 						(Number(a.dataset.ytkitOrigIdx) || 0) - (Number(b.dataset.ytkitOrigIdx) || 0));
-					const frag = document.createDocumentFragment();
-					cards.forEach(card => frag.appendChild(card));
-					container.appendChild(frag);
+					insertSortedCards(cards);
 					return;
 				}
 				this._stampNativeOrder(cards);
@@ -16801,9 +16860,11 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					}
 					return 0;
 				};
+				const scores = new Map();
+				for (const card of cards) scores.set(card, score(card));
 				cards.sort((a, b) => {
-					const left = score(a);
-					const right = score(b);
+					const left = scores.get(a);
+					const right = scores.get(b);
 					if (left !== right) {
 						if (!Number.isFinite(left)) return 1;
 						if (!Number.isFinite(right)) return -1;
@@ -16811,9 +16872,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					}
 					return (Number(a.dataset.ytkitOrigIdx) || 0) - (Number(b.dataset.ytkitOrigIdx) || 0);
 				});
-				const sortFrag = document.createDocumentFragment();
-				cards.forEach(card => sortFrag.appendChild(card));
-				container.appendChild(sortFrag);
+				insertSortedCards(cards);
 			},
 			_readAiTagData() {
 				const data = appState?.settings?.subscriptionAiTagData;
@@ -16917,12 +16976,15 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					), '#f59e0b');
 					return;
 				}
+				const lifecycleToken = this._lifecycleToken;
 				const summary = titles.slice(0, 40).join('\n');
 				let tags = [];
+				let summarizer = null;
 				try {
-					const summarizer = await factory.create({ type: 'key-points', length: 'short', format: 'plain-text' });
+					summarizer = await factory.create({ type: 'key-points', length: 'short', format: 'plain-text' });
+					if (lifecycleToken !== this._lifecycleToken) return;
 					const output = await summarizer.summarize(`Suggest 5 single-word topic tags (lowercase, comma-separated) for this list of YouTube titles:\n\n${summary}`);
-					summarizer.destroy?.();
+					if (lifecycleToken !== this._lifecycleToken) return;
 					tags = String(output || '')
 						.replace(/^[\s\S]*?(?=\b)/, '')
 						.split(/[,\n]/)
@@ -16930,13 +16992,17 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						.filter(s => s && s.length <= 24)
 						.slice(0, 8);
 				} catch (e) {
+					if (lifecycleToken !== this._lifecycleToken) return;
 					logFailure('ai-tag-generation', e);
 					if (typeof showToast === 'function') showToast(t(
 						'subscriptionAiTagsGenerationFailedTpl',
 						'Tag generation failed: {error}'
 					).replace('{error}', () => describeFailureCause(e)), '#ef4444');
 					return;
+				} finally {
+					try { summarizer?.destroy?.(); } catch (_) {   }
 				}
+				if (lifecycleToken !== this._lifecycleToken) return;
 				if (!tags.length) {
 					if (typeof showToast === 'function') showToast(t(
 						'subscriptionAiTagsNoUsable',
@@ -17259,6 +17325,10 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					inp.addEventListener('change', () => {
 						const file = inp.files?.[0];
 						if (!file) return;
+						if (Number(file.size) > 5 * 1024 * 1024) {
+							if (typeof showToast === 'function') showToast(t('subscriptionGroupsImportFailed', 'Import failed — invalid file format.'), '#ef4444');
+							return;
+						}
 						file.text().then(text => this._importFile(text, file.name, { mode }));
 					});
 					inp.click();
@@ -17666,6 +17736,14 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			},
 			_xmlUnescape(value) {
 				return String(value ?? '')
+					.replace(/&#x([0-9a-fA-F]+);/g, (full, hex) => {
+						const code = parseInt(hex, 16);
+						return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : full;
+					})
+					.replace(/&#(\d+);/g, (full, dec) => {
+						const code = parseInt(dec, 10);
+						return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : full;
+					})
 					.replace(/&apos;/g, "'")
 					.replace(/&quot;/g, '"')
 					.replace(/&gt;/g, '>')
@@ -17727,11 +17805,16 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				return attrs;
 			},
 			_parseOpmlOutlineTree(opmlText) {
-				const source = String(opmlText || '');
+				const rawSource = String(opmlText || '');
+				if (rawSource.length > 5 * 1024 * 1024) {
+					throw Object.assign(new Error('OPML document exceeds maximum size'), { code: 'bad-format' });
+				}
+				const source = rawSource.replace(/<!--[\s\S]*?-->/g, '');
 				if (!/<\s*opml\b/i.test(source)) throw Object.assign(new Error('Not an OPML document'), { code: 'bad-format' });
 				const root = { attrs: {}, children: [] };
 				const stack = [root];
-				const tokenRe = /<\s*(\/?)\s*outline\b([^>]*?)(\/?)\s*>/gi;
+				const MAX_NESTING = 64;
+				const tokenRe = /<\s*(\/?)\s*outline\b((?:"[^"]*"|'[^']*'|[^>"'])*?)(\/?)\s*>/gi;
 				let match;
 				while ((match = tokenRe.exec(source)) !== null) {
 					const closing = !!match[1];
@@ -17743,7 +17826,12 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					}
 					const node = { attrs: this._parseOpmlAttributes(match[2]), children: [] };
 					stack[stack.length - 1].children.push(node);
-					if (!selfClosing) stack.push(node);
+					if (!selfClosing) {
+						if (stack.length > MAX_NESTING) {
+							throw Object.assign(new Error('OPML outline nesting too deep'), { code: 'bad-format' });
+						}
+						stack.push(node);
+					}
 				}
 				if (stack.length !== 1) throw Object.assign(new Error('Malformed OPML outline nesting'), { code: 'bad-format' });
 				if (!root.children.length) throw Object.assign(new Error('No OPML outline entries found'), { code: 'bad-format' });
@@ -17834,15 +17922,20 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					group.channelIds.push(safeChannelId);
 					importedChannels += 1;
 				};
-				const visit = (node, parentId = '') => {
-					if (Object.keys(groups).length >= GROUP_LIMIT) return;
+				const work = [];
+				for (let i = outlines.length - 1; i >= 0; i -= 1) {
+					work.push({ node: outlines[i], parentId: '' });
+				}
+				while (work.length) {
+					if (Object.keys(groups).length >= GROUP_LIMIT) break;
+					const { node, parentId } = work.pop();
 					const attrs = node.attrs || {};
 					const channelId = this._extractOpmlChannelId(attrs);
 					const hasChildren = node.children?.length > 0;
 					const explicitGroup = attrs['astra:type'] === 'group' || hasChildren;
 					if (channelId && !explicitGroup) {
 						addChannel(parentId || ensureDefaultGroup(), channelId);
-						return;
+						continue;
 					}
 					const name = String(attrs.text || attrs.title || attrs['astra:id'] || 'Imported Group').trim().slice(0, 80) || 'Imported Group';
 					const groupId = makeUniqueGroupId(attrs['astra:id'] || name);
@@ -17857,9 +17950,11 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					};
 					if (attrs['astra:type'] === 'group' && (!(Number(attrs['astra:idFormat']) >= CHANNEL_ID_FORMAT) || attrs['astra:handlePrefixes'] === '1')) savedFormat1.add(groupId);
 					if (channelId) addChannel(groupId, channelId);
-					for (const child of node.children || []) visit(child, groupId);
-				};
-				for (const outline of outlines) visit(outline, '');
+					const children = node.children || [];
+					for (let i = children.length - 1; i >= 0; i -= 1) {
+						work.push({ node: children[i], parentId: groupId });
+					}
+				}
 				for (const groupId of savedFormat1) {
 					if (groups[groupId]?.channelIds.some(channelId => /^@[A-Za-z0-9._-]+$/.test(channelId))) groups[groupId].handlePrefixes = true;
 				}
@@ -18175,9 +18270,20 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 					}
 				}
 			},
+			_activeVideo() {
+				if (this._isShortsRoute()) {
+					return document.querySelector('ytd-reel-video-renderer[is-active] video')
+						|| document.querySelector('#shorts-player video')
+						|| document.querySelector('video.html5-main-video')
+						|| document.querySelector('video');
+				}
+				return document.querySelector('video.html5-main-video')
+					|| document.querySelector('#movie_player video')
+					|| document.querySelector('video');
+			},
 			_showOverlay(kind, options = {}) {
 				this._clearOverlay();
-				const video = document.querySelector('video');
+				const video = this._activeVideo();
 				const locked = options.locked === true;
 				const resumeAfterDismiss = kind === 'break' && video && !video.paused
 					|| (options.resumeAfterDismiss === true && video && !video.paused);
@@ -18287,7 +18393,7 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 					this._flushShortsToday();
 					if (this._overlay?.dataset?.kind === 'shorts-limit') this._clearOverlay();
 				}
-				const video = document.querySelector('video');
+				const video = this._activeVideo();
 				if (!video || document.hidden) return;
 				const currentTodayKey = this._todayKey();
 				if (this._lastTodayKey && this._lastTodayKey !== currentTodayKey) {
@@ -26085,19 +26191,29 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				this._antiAdblockTimer = setInterval(() => self._checkAntiAdblock(), 30000);
 				this._checkAntiAdblock();
 				void this._refreshZeroAdStatus();
-				this._playHandler = () => {
+				const isMainVideoEvent = (event) => {
+					const mainVideo = getMainVideoElement();
+					return Boolean(mainVideo && event?.target === mainVideo);
+				};
+				this._playHandler = (event) => {
+					if (!isMainVideoEvent(event)) return;
 					self._scheduleNextSkip();
 					self._noteAntiAdblockEvent('playing');
 				};
-				this._seekHandler = () => {
+				this._seekHandler = (event) => {
+					if (!isMainVideoEvent(event)) return;
 					self._scheduleNextSkip();
 					self._noteAntiAdblockEvent('seeked');
 				};
-				this._pauseHandler = () => {
+				this._pauseHandler = (event) => {
+					if (!isMainVideoEvent(event)) return;
 					self._clearSchedule();
 					self._noteAntiAdblockEvent('pause');
 				};
-				this._antiAdblockStateHandler = (event) => self._noteAntiAdblockEvent(event.type);
+				this._antiAdblockStateHandler = (event) => {
+					if (!isMainVideoEvent(event)) return;
+					self._noteAntiAdblockEvent(event.type);
+				};
 				document.addEventListener('playing', this._playHandler, true);
 				document.addEventListener('seeked', this._seekHandler, true);
 				document.addEventListener('ratechange', this._seekHandler, true);
@@ -26124,7 +26240,8 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 					}, 800);
 				};
 				addNavigateRule(this._navRuleId, reloadSegments);
-				this._durationHandler = () => {
+				this._durationHandler = (event) => {
+					if (!isMainVideoEvent(event)) return;
 					if (this._segments.length) this._renderBarSegments();
 				};
 				document.addEventListener('durationchange', this._durationHandler, true);
@@ -26642,18 +26759,7 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 					}
 					return null;
 				}
-				if (gen !== this._generation) return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
-				if (!data || typeof data !== 'object' || Array.isArray(data)) {
-					const payloadError = new Error('invalid DeArrow branding payload');
-					ExternalApiHealth?.recordFailure?.('deArrow', payloadError, {
-						errorClass: 'invalid-payload',
-						endpoint: 'branding',
-						host: answeredHost,
-						cacheState: 'miss'
-					});
-					DiagnosticLog?.record?.('deArrow', `branding payload invalid for ${videoId}`);
-					return null;
-				}
+				if (gen !== this._generation) return data;
 				data._ts = Date.now();
 				const existing = this._cache[videoId];
 				if (existing && existing._ts && existing._ts > data._ts) return existing;
@@ -26801,8 +26907,8 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 			},
 			_currentPageSurfaces() {
 				if (isWatchPagePath()) return ['watch', 'related', 'playlist'];
-				if (document.querySelector?.('ytd-search')) return ['search'];
-				const browse = document.querySelector?.('ytd-browse[page-subtype], ytd-browse');
+				if (document.querySelector?.('ytd-search:not([hidden])')) return ['search'];
+				const browse = document.querySelector?.('ytd-browse[page-subtype]:not([hidden]), ytd-browse:not([hidden])');
 				const subtype = browse?.getAttribute?.('page-subtype') || '';
 				if (subtype === 'home') return ['home'];
 				if (subtype === 'subscriptions') return ['subscriptions'];
@@ -27412,62 +27518,90 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 			async _removeWatched(btn) {
 				if (!doc) return;
 				btn.disabled = true;
+				btn.setAttribute('aria-busy', 'true');
 				btn.textContent = t('watchLaterScanning', 'Scanning…');
-				const THRESHOLD = 0.9;
-				const targets = [];
-				doc.querySelectorAll(PLAYLIST_PAGE_ROW_SELECTOR).forEach((row) => {
-					if (readPlaylistPageRow(row).watchedPct / 100 >= THRESHOLD) targets.push(row);
-				});
-				if (!targets.length) {
-					btn.textContent = t('watchLaterNothingToRemove', 'Nothing to remove');
-					setTimeout(() => { btn.textContent = t('watchLaterRemoveWatched', 'Remove Watched'); btn.disabled = false; }, 2500);
-					return;
-				}
-				let removed = 0;
-				for (let i = 0; i < targets.length; i++) {
-					btn.textContent = t('watchLaterRemovingProgress', 'Removing {current} / {total}…')
-						.replace('{current}', String(i + 1))
-						.replace('{total}', String(targets.length));
-					const row = targets[i];
-					const menuBtn = row.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
-					if (!menuBtn) continue;
-					menuBtn.click();
-					await new Promise(r => setTimeout(r, 120));
-					const items = [...doc.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)];
-					const removeItem = items.find(n => {
-						const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
-						const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-						return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
-					}) || items.find(n => /remove from/i.test(n.textContent || ''));
-					if (removeItem) {
-						removeItem.click();
-						removed++;
-					} else {
-						doc.body.click();
+				let resetDelay = 3000;
+				try {
+					const THRESHOLD = 0.9;
+					const targets = [];
+					doc.querySelectorAll(PLAYLIST_PAGE_ROW_SELECTOR).forEach((row) => {
+						if (readPlaylistPageRow(row).watchedPct / 100 >= THRESHOLD) targets.push(row);
+					});
+					if (!targets.length) {
+						btn.textContent = t('watchLaterNothingToRemove', 'Nothing to remove');
+						resetDelay = 2500;
+						return;
 					}
-					await new Promise(r => setTimeout(r, 350));
+					let removed = 0;
+					for (let i = 0; i < targets.length; i++) {
+						if (this._destroyed || !this._isWatchLater()) break;
+						btn.textContent = t('watchLaterRemovingProgress', 'Removing {current} / {total}…')
+							.replace('{current}', String(i + 1))
+							.replace('{total}', String(targets.length));
+						const row = targets[i];
+						if (!row?.isConnected) continue;
+						const menuBtn = row.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
+						if (!menuBtn) continue;
+						menuBtn.click();
+						await new Promise(r => setTimeout(r, 120));
+						if (this._destroyed || !this._isWatchLater()) break;
+						const items = [...doc.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)];
+						const removeItem = items.find(n => {
+							const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
+							const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
+							return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
+						}) || items.find(n => /remove from/i.test(n.textContent || ''));
+						if (removeItem) {
+							removeItem.click();
+							removed++;
+						} else {
+							doc.body.click();
+						}
+						await new Promise(r => setTimeout(r, 350));
+					}
+					if (!this._destroyed) {
+						btn.textContent = removed === targets.length
+							? t('watchLaterRemovedAll', 'Removed {count} ✓').replace('{count}', String(removed))
+							: t('watchLaterRemovedPartial', 'Removed {removed} of {total}')
+								.replace('{removed}', String(removed))
+								.replace('{total}', String(targets.length));
+						if (removed < targets.length && typeof showToast === 'function') {
+							showToast(tCount(targets.length - removed, 'watchLaterRemoveFailed',
+								'Couldn\'t remove {count} video. YouTube\'s menu item wasn\'t found.',
+								'Couldn\'t remove {count} videos. YouTube\'s menu item wasn\'t found.')
+								.replace('{count}', String(targets.length - removed)), '#f59e0b', { duration: 5 });
+						}
+					}
+				} finally {
+					btn.removeAttribute('aria-busy');
+					if (this._resetTimer) clearTimeout(this._resetTimer);
+					this._resetTimer = setTimeout(() => {
+						this._resetTimer = null;
+						if (this._destroyed) return;
+						btn.textContent = t('watchLaterRemoveWatched', 'Remove Watched');
+						btn.disabled = false;
+					}, resetDelay);
 				}
-				btn.textContent = removed === targets.length
-					? t('watchLaterRemovedAll', 'Removed {count} ✓').replace('{count}', String(removed))
-					: t('watchLaterRemovedPartial', 'Removed {removed} of {total}')
-						.replace('{removed}', String(removed))
-						.replace('{total}', String(targets.length));
-				if (removed < targets.length && typeof showToast === 'function') {
-					showToast(tCount(targets.length - removed, 'watchLaterRemoveFailed',
-						'Couldn\'t remove {count} video. YouTube\'s menu item wasn\'t found.',
-						'Couldn\'t remove {count} videos. YouTube\'s menu item wasn\'t found.')
-						.replace('{count}', String(targets.length - removed)), '#f59e0b', { duration: 5 });
-				}
-				setTimeout(() => { btn.textContent = t('watchLaterRemoveWatched', 'Remove Watched'); btn.disabled = false; }, 3000);
 			},
 			init() {
+				this._destroyed = false;
 				const css = `.ytkit-wl-cleanup{margin-inline-start:8px;padding:8px 14px;background:#7f1d1d;color:#fecaca;border:1px solid #991b1b;border-radius:6px;font:600 13px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-wl-cleanup:hover{background:#991b1b;color:#fff}.ytkit-wl-cleanup:disabled{opacity:.7;cursor:progress}.ytkit-wl-cleanup:focus-visible{outline:2px solid var(--yt-spec-call-to-action,#3ea6ff);outline-offset:2px}html:not([dark]) .ytkit-wl-cleanup{background:#fee2e2;color:#991b1b;border-color:rgba(153,27,27,0.4)}html:not([dark]) .ytkit-wl-cleanup:hover{background:#fecaca;color:#7f1d1d}`;
 				this._styleEl = injectStyle(css, this.id, true);
-				this._navRule = () => setTimeout(() => this._injectButton(), 1500);
+				this._navRule = () => {
+					if (this._navTimer) clearTimeout(this._navTimer);
+					this._navTimer = setTimeout(() => {
+						this._navTimer = null;
+						if (this._destroyed) return;
+						this._injectButton();
+					}, 1500);
+				};
 				addNavigateRule('watchLaterCleanup', this._navRule);
 				this._navRule();
 			},
 			destroy() {
+				this._destroyed = true;
+				if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
+				if (this._resetTimer) { clearTimeout(this._resetTimer); this._resetTimer = null; }
 				removeNavigateRule('watchLaterCleanup');
 				this._btn?.remove(); this._btn = null;
 				this._styleEl?.remove(); this._styleEl = null;
@@ -27592,14 +27726,14 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 					return Math.max(0, (now - timestamp) / 86400000);
 				}
 				const normalized = raw.toLowerCase().replace(/[,،]/g, ' ');
-				const match = normalized.match(/(\d+(?:[.,]\d+)?)\s*(seconds?|secs?|segundos?|segundos?|secondes?|sekunden?|секунд(?:а|ы)?|秒|초|ثواني?|minutes?|mins?|minutos?|minutes?|minuten?|минут(?:а|ы)?|分|분|دقائق?|hours?|hrs?|horas?|heures?|stunden?|час(?:а|ов)?|時間|시간|ساعات?|days?|días?|dias?|jours?|tages?|дн(?:ей|я|и)?|日|일|أيام?|weeks?|semanas?|semaines?|wochen?|недел(?:я|и|ь)?|週間|주|أسابيع?|months?|meses?|mois|monate?n?|месяц(?:а|ев)?|か月|개월|أشهر?|years?|años?|anos?|ans?|jahre?n?|год(?:а|ов)?|лет|年|년|سنوات?)/i);
+				const match = normalized.match(/(\d+(?:[.,]\d+)?)\s*(seconds?|secs?|segundos?|secondes?|sekunden?|секунд(?:а|ы)?|秒|초|ثواني?|minutes?|mins?|minutos?|minuten?|минут(?:а|ы)?|分|분|دقائق?|hours?|hrs?|horas?|heures?|stunden?|час(?:а|ов)?|時間|시간|ساعات?|days?|días?|dias?|jours?|tag(?:en|e)?|дн(?:ей|я|и)?|日|일|أيام?|weeks?|semanas?|semaines?|wochen?|недел(?:я|и|ь)?|週間|주|أسابيع?|months?|meses?|mois|monate?n?|месяц(?:а|ев)?|か月|개월|أشهر?|years?|años?|anos?|ans?|jahre?n?|год(?:а|ов)?|лет|年|년|سنوات?)/i);
 				if (!match) return null;
 				const amount = parseFloat(match[1].replace(',', '.'));
 				if (!Number.isFinite(amount)) return null;
 				const unit = match[2].toLowerCase();
-				if (/year|año|ano|ans?|jahr|год|лет|年|년|سنوات/.test(unit)) return amount * 365;
+				if (/year|año|ano|\bans?\b|jahr|год|лет|年|년|سنوات/.test(unit)) return amount * 365;
 				if (/second|sec|segundo|seconde|sekund|секунд|秒|초|ثوان/.test(unit)) return amount / 86400;
-				if (/minute|minuto|minute|минут|分|분|دقائق/.test(unit)) return amount / 1440;
+				if (/minute|minuto|\bmins?\b|минут|分|분|دقائق/.test(unit)) return amount / 1440;
 				if (/hour|hr|hora|heure|stunde|час|時間|시간|ساع/.test(unit)) return amount / 24;
 				if (/day|día|dia|jour|tag|дн|日|일|أيام/.test(unit)) return amount;
 				if (/week|semana|semaine|woche|недел|週間|주|أسابيع/.test(unit)) return amount * 7;
@@ -28078,6 +28212,7 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 				let sessionId = null;
 				try {
 					for (let i = 0; i < batch.length; i++) {
+						if (!this._isWatchLater() || !this._panel?.isConnected) break;
 						runBtn.textContent = t('wlwbRemovingTpl', `Removing ${i + 1} / ${batch.length}…`)
 							.replace('{current}', String(i + 1))
 							.replace('{total}', String(batch.length));

@@ -206,9 +206,21 @@
                 }
             },
 
+            _activeVideo() {
+                if (this._isShortsRoute()) {
+                    return document.querySelector('ytd-reel-video-renderer[is-active] video')
+                        || document.querySelector('#shorts-player video')
+                        || document.querySelector('video.html5-main-video')
+                        || document.querySelector('video');
+                }
+                return document.querySelector('video.html5-main-video')
+                    || document.querySelector('#movie_player video')
+                    || document.querySelector('video');
+            },
+
             _showOverlay(kind, options = {}) {
                 this._clearOverlay();
-                const video = document.querySelector('video');
+                const video = this._activeVideo();
                 const locked = options.locked === true;
                 const resumeAfterDismiss = kind === 'break' && video && !video.paused
                     || (options.resumeAfterDismiss === true && video && !video.paused);
@@ -339,7 +351,7 @@
                     this._flushShortsToday();
                     if (this._overlay?.dataset?.kind === 'shorts-limit') this._clearOverlay();
                 }
-                const video = document.querySelector('video');
+                const video = this._activeVideo();
                 if (!video || document.hidden) return;
                 // v4.47.0 NF34: midnight / DST boundary detection. When
                 // the local day key changes between two ticks we must

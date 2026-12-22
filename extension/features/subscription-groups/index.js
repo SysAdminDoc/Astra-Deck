@@ -2130,6 +2130,19 @@
                 if (!container) return;
                 const cards = Array.from(container.querySelectorAll(':scope > ytd-rich-item-renderer, :scope > ytd-video-renderer'));
                 if (!cards.length) return;
+                const insertSortedCards = (orderedCards) => {
+                    const frag = document.createDocumentFragment();
+                    orderedCards.forEach(card => frag.appendChild(card));
+                    // Insert before any trailing continuation sentinel so infinite scroll stays at the bottom.
+                    const continuation = typeof container.querySelector === 'function'
+                        ? container.querySelector(':scope > ytd-continuation-item-renderer')
+                        : null;
+                    if (continuation && continuation.parentNode === container && typeof container.insertBefore === 'function') {
+                        container.insertBefore(frag, continuation);
+                    } else {
+                        container.appendChild(frag);
+                    }
+                };
                 if (mode === 'default') {
                     // Restore YouTube's native order. Cards carry an original
                     // index stamped before the first re-append; without this,
@@ -2139,9 +2152,7 @@
                     this._stampNativeOrder(cards);
                     cards.sort((a, b) =>
                         (Number(a.dataset.ytkitOrigIdx) || 0) - (Number(b.dataset.ytkitOrigIdx) || 0));
-                    const frag = document.createDocumentFragment();
-                    cards.forEach(card => frag.appendChild(card));
-                    container.appendChild(frag);
+                    insertSortedCards(cards);
                     return;
                 }
                 this._stampNativeOrder(cards);
@@ -2207,9 +2218,11 @@
                     }
                     return 0;
                 };
+                const scores = new Map();
+                for (const card of cards) scores.set(card, score(card));
                 cards.sort((a, b) => {
-                    const left = score(a);
-                    const right = score(b);
+                    const left = scores.get(a);
+                    const right = scores.get(b);
                     if (left !== right) {
                         if (!Number.isFinite(left)) return 1;
                         if (!Number.isFinite(right)) return -1;
@@ -2217,9 +2230,7 @@
                     }
                     return (Number(a.dataset.ytkitOrigIdx) || 0) - (Number(b.dataset.ytkitOrigIdx) || 0);
                 });
-                const sortFrag = document.createDocumentFragment();
-                cards.forEach(card => sortFrag.appendChild(card));
-                container.appendChild(sortFrag);
+                insertSortedCards(cards);
             },
 
             _readAiTagData() {
@@ -2332,12 +2343,15 @@
                     ), '#f59e0b');
                     return;
                 }
+                const lifecycleToken = this._lifecycleToken;
                 const summary = titles.slice(0, 40).join('\n');
                 let tags = [];
+                let summarizer = null;
                 try {
-                    const summarizer = await factory.create({ type: 'key-points', length: 'short', format: 'plain-text' });
+                    summarizer = await factory.create({ type: 'key-points', length: 'short', format: 'plain-text' });
+                    if (lifecycleToken !== this._lifecycleToken) return;
                     const output = await summarizer.summarize(`Suggest 5 single-word topic tags (lowercase, comma-separated) for this list of YouTube titles:\n\n${summary}`);
-                    summarizer.destroy?.();
+                    if (lifecycleToken !== this._lifecycleToken) return;
                     tags = String(output || '')
                         .replace(/^[\s\S]*?(?=\b)/, '')
                         .split(/[,\n]/)
@@ -2345,13 +2359,17 @@
                         .filter(s => s && s.length <= 24)
                         .slice(0, 8);
                 } catch (e) {
+                    if (lifecycleToken !== this._lifecycleToken) return;
                     logFailure('ai-tag-generation', e);
                     if (typeof showToast === 'function') showToast(t(
                         'subscriptionAiTagsGenerationFailedTpl',
                         'Tag generation failed: {error}'
                     ).replace('{error}', () => describeFailureCause(e)), '#ef4444');
                     return;
+                } finally {
+                    try { summarizer?.destroy?.(); } catch (_) { /* reason: summarizer teardown is best-effort */ }
                 }
+                if (lifecycleToken !== this._lifecycleToken) return;
                 if (!tags.length) {
                     if (typeof showToast === 'function') showToast(t(
                         'subscriptionAiTagsNoUsable',
@@ -2706,6 +2724,10 @@
                     inp.addEventListener('change', () => {
                         const file = inp.files?.[0];
                         if (!file) return;
+                        if (Number(file.size) > 5 * 1024 * 1024) {
+                            if (typeof showToast === 'function') showToast(t('subscriptionGroupsImportFailed', 'Import failed — invalid file format.'), '#ef4444');
+                            return;
+                        }
                         file.text().then(text => this._importFile(text, file.name, { mode }));
                     });
                     inp.click();
@@ -3203,6 +3225,14 @@
 
             _xmlUnescape(value) {
                 return String(value ?? '')
+                    .replace(/&#x([0-9a-fA-F]+);/g, (full, hex) => {
+                        const code = parseInt(hex, 16);
+                        return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : full;
+                    })
+                    .replace(/&#(\d+);/g, (full, dec) => {
+                        const code = parseInt(dec, 10);
+                        return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : full;
+                    })
                     .replace(/&apos;/g, "'")
                     .replace(/&quot;/g, '"')
                     .replace(/&gt;/g, '>')
@@ -3269,11 +3299,17 @@
             },
 
             _parseOpmlOutlineTree(opmlText) {
-                const source = String(opmlText || '');
+                const rawSource = String(opmlText || '');
+                if (rawSource.length > 5 * 1024 * 1024) {
+                    throw Object.assign(new Error('OPML document exceeds maximum size'), { code: 'bad-format' });
+                }
+                const source = rawSource.replace(/<!--[\s\S]*?-->/g, '');
                 if (!/<\s*opml\b/i.test(source)) throw Object.assign(new Error('Not an OPML document'), { code: 'bad-format' });
                 const root = { attrs: {}, children: [] };
                 const stack = [root];
-                const tokenRe = /<\s*(\/?)\s*outline\b([^>]*?)(\/?)\s*>/gi;
+                const MAX_NESTING = 64;
+                // Handle '>' safely inside double- or single-quoted attribute values.
+                const tokenRe = /<\s*(\/?)\s*outline\b((?:"[^"]*"|'[^']*'|[^>"'])*?)(\/?)\s*>/gi;
                 let match;
                 while ((match = tokenRe.exec(source)) !== null) {
                     const closing = !!match[1];
@@ -3285,7 +3321,12 @@
                     }
                     const node = { attrs: this._parseOpmlAttributes(match[2]), children: [] };
                     stack[stack.length - 1].children.push(node);
-                    if (!selfClosing) stack.push(node);
+                    if (!selfClosing) {
+                        if (stack.length > MAX_NESTING) {
+                            throw Object.assign(new Error('OPML outline nesting too deep'), { code: 'bad-format' });
+                        }
+                        stack.push(node);
+                    }
                 }
                 if (stack.length !== 1) throw Object.assign(new Error('Malformed OPML outline nesting'), { code: 'bad-format' });
                 if (!root.children.length) throw Object.assign(new Error('No OPML outline entries found'), { code: 'bad-format' });
@@ -3380,8 +3421,14 @@
                     group.channelIds.push(safeChannelId);
                     importedChannels += 1;
                 };
-                const visit = (node, parentId = '') => {
-                    if (Object.keys(groups).length >= GROUP_LIMIT) return;
+                // Iterative pre-order traversal avoids stack overflow on deeply nested OPML outlines.
+                const work = [];
+                for (let i = outlines.length - 1; i >= 0; i -= 1) {
+                    work.push({ node: outlines[i], parentId: '' });
+                }
+                while (work.length) {
+                    if (Object.keys(groups).length >= GROUP_LIMIT) break;
+                    const { node, parentId } = work.pop();
                     const attrs = node.attrs || {};
                     const channelId = this._extractOpmlChannelId(attrs);
                     // A node with children is always a group (its subtree must
@@ -3393,7 +3440,7 @@
                     const explicitGroup = attrs['astra:type'] === 'group' || hasChildren;
                     if (channelId && !explicitGroup) {
                         addChannel(parentId || ensureDefaultGroup(), channelId);
-                        return;
+                        continue;
                     }
                     const name = String(attrs.text || attrs.title || attrs['astra:id'] || 'Imported Group').trim().slice(0, 80) || 'Imported Group';
                     const groupId = makeUniqueGroupId(attrs['astra:id'] || name);
@@ -3411,9 +3458,11 @@
                     // A migrated group exported since says so itself.
                     if (attrs['astra:type'] === 'group' && (!(Number(attrs['astra:idFormat']) >= CHANNEL_ID_FORMAT) || attrs['astra:handlePrefixes'] === '1')) savedFormat1.add(groupId);
                     if (channelId) addChannel(groupId, channelId);
-                    for (const child of node.children || []) visit(child, groupId);
-                };
-                for (const outline of outlines) visit(outline, '');
+                    const children = node.children || [];
+                    for (let i = children.length - 1; i >= 0; i -= 1) {
+                        work.push({ node: children[i], parentId: groupId });
+                    }
+                }
                 for (const groupId of savedFormat1) {
                     if (groups[groupId]?.channelIds.some(channelId => /^@[A-Za-z0-9._-]+$/.test(channelId))) groups[groupId].handlePrefixes = true;
                 }

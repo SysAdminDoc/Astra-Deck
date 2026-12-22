@@ -75,72 +75,100 @@
             async _removeWatched(btn) {
                 if (!doc) return;
                 btn.disabled = true;
+                btn.setAttribute('aria-busy', 'true');
                 btn.textContent = t('watchLaterScanning', 'Scanning…');
-                // Threshold: treat ≥90% watched as "watched" for cleanup.
-                const THRESHOLD = 0.9;
-                const targets = [];
-                doc.querySelectorAll(PLAYLIST_PAGE_ROW_SELECTOR).forEach((row) => {
-                    if (readPlaylistPageRow(row).watchedPct / 100 >= THRESHOLD) targets.push(row);
-                });
-                if (!targets.length) {
-                    btn.textContent = t('watchLaterNothingToRemove', 'Nothing to remove');
-                    setTimeout(() => { btn.textContent = t('watchLaterRemoveWatched', 'Remove Watched'); btn.disabled = false; }, 2500);
-                    return;
-                }
-                let removed = 0;
-                for (let i = 0; i < targets.length; i++) {
-                    btn.textContent = t('watchLaterRemovingProgress', 'Removing {current} / {total}…')
-                        .replace('{current}', String(i + 1))
-                        .replace('{total}', String(targets.length));
-                    const row = targets[i];
-                    const menuBtn = row.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
-                    if (!menuBtn) continue;
-                    menuBtn.click();
-                    await new Promise(r => setTimeout(r, 120));
-                    // Structural playlistEditEndpoint match first — the
-                    // "remove from" text test is English-only and silently
-                    // removed nothing on the 10 non-EN locales while still
-                    // reporting success.
-                    const items = [...doc.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)];
-                    const removeItem = items.find(n => {
-                        const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
-                        const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
-                        return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
-                    }) || items.find(n => /remove from/i.test(n.textContent || ''));
-                    if (removeItem) {
-                        removeItem.click();
-                        removed++;
-                    } else {
-                        // Close the orphaned menu so the page isn't left with a
-                        // dangling dropdown.
-                        doc.body.click();
+                let resetDelay = 3000;
+                try {
+                    // Threshold: treat ≥90% watched as "watched" for cleanup.
+                    const THRESHOLD = 0.9;
+                    const targets = [];
+                    doc.querySelectorAll(PLAYLIST_PAGE_ROW_SELECTOR).forEach((row) => {
+                        if (readPlaylistPageRow(row).watchedPct / 100 >= THRESHOLD) targets.push(row);
+                    });
+                    if (!targets.length) {
+                        btn.textContent = t('watchLaterNothingToRemove', 'Nothing to remove');
+                        resetDelay = 2500;
+                        return;
                     }
-                    // Small gap so YouTube's Polymer can process each mutation
-                    // before we dispatch the next click. Empirically 350ms
-                    // avoids the "ghost row" flicker without being sluggish.
-                    await new Promise(r => setTimeout(r, 350));
+                    let removed = 0;
+                    for (let i = 0; i < targets.length; i++) {
+                        if (this._destroyed || !this._isWatchLater()) break;
+                        btn.textContent = t('watchLaterRemovingProgress', 'Removing {current} / {total}…')
+                            .replace('{current}', String(i + 1))
+                            .replace('{total}', String(targets.length));
+                        const row = targets[i];
+                        if (!row?.isConnected) continue;
+                        const menuBtn = row.querySelector(PLAYLIST_ROW_MENU_BUTTON_SELECTOR);
+                        if (!menuBtn) continue;
+                        menuBtn.click();
+                        await new Promise(r => setTimeout(r, 120));
+                        if (this._destroyed || !this._isWatchLater()) break;
+                        // Structural playlistEditEndpoint match first — the
+                        // "remove from" text test is English-only and silently
+                        // removed nothing on the 10 non-EN locales while still
+                        // reporting success.
+                        const items = [...doc.querySelectorAll(PLAYLIST_MENU_ITEM_SELECTOR)];
+                        const removeItem = items.find(n => {
+                            const host = n.matches?.('ytd-menu-service-item-renderer') ? n : n.closest?.('ytd-menu-service-item-renderer');
+                            const actions = host?.data?.serviceEndpoint?.playlistEditEndpoint?.actions;
+                            return Array.isArray(actions) && actions.some(a => String(a?.action || '').startsWith('ACTION_REMOVE'));
+                        }) || items.find(n => /remove from/i.test(n.textContent || ''));
+                        if (removeItem) {
+                            removeItem.click();
+                            removed++;
+                        } else {
+                            // Close the orphaned menu so the page isn't left with a
+                            // dangling dropdown.
+                            doc.body.click();
+                        }
+                        // Small gap so YouTube's Polymer can process each mutation
+                        // before we dispatch the next click. Empirically 350ms
+                        // avoids the "ghost row" flicker without being sluggish.
+                        await new Promise(r => setTimeout(r, 350));
+                    }
+                    if (!this._destroyed) {
+                        btn.textContent = removed === targets.length
+                            ? t('watchLaterRemovedAll', 'Removed {count} ✓').replace('{count}', String(removed))
+                            : t('watchLaterRemovedPartial', 'Removed {removed} of {total}')
+                                .replace('{removed}', String(removed))
+                                .replace('{total}', String(targets.length));
+                        if (removed < targets.length && typeof showToast === 'function') {
+                            showToast(tCount(targets.length - removed, 'watchLaterRemoveFailed',
+                                'Couldn\'t remove {count} video. YouTube\'s menu item wasn\'t found.',
+                                'Couldn\'t remove {count} videos. YouTube\'s menu item wasn\'t found.')
+                                .replace('{count}', String(targets.length - removed)), '#f59e0b', { duration: 5 });
+                        }
+                    }
+                } finally {
+                    btn.removeAttribute('aria-busy');
+                    if (this._resetTimer) clearTimeout(this._resetTimer);
+                    this._resetTimer = setTimeout(() => {
+                        this._resetTimer = null;
+                        if (this._destroyed) return;
+                        btn.textContent = t('watchLaterRemoveWatched', 'Remove Watched');
+                        btn.disabled = false;
+                    }, resetDelay);
                 }
-                btn.textContent = removed === targets.length
-                    ? t('watchLaterRemovedAll', 'Removed {count} ✓').replace('{count}', String(removed))
-                    : t('watchLaterRemovedPartial', 'Removed {removed} of {total}')
-                        .replace('{removed}', String(removed))
-                        .replace('{total}', String(targets.length));
-                if (removed < targets.length && typeof showToast === 'function') {
-                    showToast(tCount(targets.length - removed, 'watchLaterRemoveFailed',
-                        'Couldn\'t remove {count} video. YouTube\'s menu item wasn\'t found.',
-                        'Couldn\'t remove {count} videos. YouTube\'s menu item wasn\'t found.')
-                        .replace('{count}', String(targets.length - removed)), '#f59e0b', { duration: 5 });
-                }
-                setTimeout(() => { btn.textContent = t('watchLaterRemoveWatched', 'Remove Watched'); btn.disabled = false; }, 3000);
             },
             init() {
+                this._destroyed = false;
                 const css = `.ytkit-wl-cleanup{margin-inline-start:8px;padding:8px 14px;background:#7f1d1d;color:#fecaca;border:1px solid #991b1b;border-radius:6px;font:600 13px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-wl-cleanup:hover{background:#991b1b;color:#fff}.ytkit-wl-cleanup:disabled{opacity:.7;cursor:progress}.ytkit-wl-cleanup:focus-visible{outline:2px solid var(--yt-spec-call-to-action,#3ea6ff);outline-offset:2px}html:not([dark]) .ytkit-wl-cleanup{background:#fee2e2;color:#991b1b;border-color:rgba(153,27,27,0.4)}html:not([dark]) .ytkit-wl-cleanup:hover{background:#fecaca;color:#7f1d1d}`;
                 this._styleEl = injectStyle(css, this.id, true);
-                this._navRule = () => setTimeout(() => this._injectButton(), 1500);
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    this._navTimer = setTimeout(() => {
+                        this._navTimer = null;
+                        if (this._destroyed) return;
+                        this._injectButton();
+                    }, 1500);
+                };
                 addNavigateRule('watchLaterCleanup', this._navRule);
                 this._navRule();
             },
             destroy() {
+                this._destroyed = true;
+                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
+                if (this._resetTimer) { clearTimeout(this._resetTimer); this._resetTimer = null; }
                 removeNavigateRule('watchLaterCleanup');
                 this._btn?.remove(); this._btn = null;
                 this._styleEl?.remove(); this._styleEl = null;
@@ -274,14 +302,14 @@
                     return Math.max(0, (now - timestamp) / 86400000);
                 }
                 const normalized = raw.toLowerCase().replace(/[,،]/g, ' ');
-                const match = normalized.match(/(\d+(?:[.,]\d+)?)\s*(seconds?|secs?|segundos?|segundos?|secondes?|sekunden?|секунд(?:а|ы)?|秒|초|ثواني?|minutes?|mins?|minutos?|minutes?|minuten?|минут(?:а|ы)?|分|분|دقائق?|hours?|hrs?|horas?|heures?|stunden?|час(?:а|ов)?|時間|시간|ساعات?|days?|días?|dias?|jours?|tages?|дн(?:ей|я|и)?|日|일|أيام?|weeks?|semanas?|semaines?|wochen?|недел(?:я|и|ь)?|週間|주|أسابيع?|months?|meses?|mois|monate?n?|месяц(?:а|ев)?|か月|개월|أشهر?|years?|años?|anos?|ans?|jahre?n?|год(?:а|ов)?|лет|年|년|سنوات?)/i);
+                const match = normalized.match(/(\d+(?:[.,]\d+)?)\s*(seconds?|secs?|segundos?|secondes?|sekunden?|секунд(?:а|ы)?|秒|초|ثواني?|minutes?|mins?|minutos?|minuten?|минут(?:а|ы)?|分|분|دقائق?|hours?|hrs?|horas?|heures?|stunden?|час(?:а|ов)?|時間|시간|ساعات?|days?|días?|dias?|jours?|tag(?:en|e)?|дн(?:ей|я|и)?|日|일|أيام?|weeks?|semanas?|semaines?|wochen?|недел(?:я|и|ь)?|週間|주|أسابيع?|months?|meses?|mois|monate?n?|месяц(?:а|ев)?|か月|개월|أشهر?|years?|años?|anos?|ans?|jahre?n?|год(?:а|ов)?|лет|年|년|سنوات?)/i);
                 if (!match) return null;
                 const amount = parseFloat(match[1].replace(',', '.'));
                 if (!Number.isFinite(amount)) return null;
                 const unit = match[2].toLowerCase();
-                if (/year|año|ano|ans?|jahr|год|лет|年|년|سنوات/.test(unit)) return amount * 365;
+                if (/year|año|ano|\bans?\b|jahr|год|лет|年|년|سنوات/.test(unit)) return amount * 365;
                 if (/second|sec|segundo|seconde|sekund|секунд|秒|초|ثوان/.test(unit)) return amount / 86400;
-                if (/minute|minuto|minute|минут|分|분|دقائق/.test(unit)) return amount / 1440;
+                if (/minute|minuto|\bmins?\b|минут|分|분|دقائق/.test(unit)) return amount / 1440;
                 if (/hour|hr|hora|heure|stunde|час|時間|시간|ساع/.test(unit)) return amount / 24;
                 if (/day|día|dia|jour|tag|дн|日|일|أيام/.test(unit)) return amount;
                 if (/week|semana|semaine|woche|недел|週間|주|أسابيع/.test(unit)) return amount * 7;
@@ -801,6 +829,7 @@
                 let sessionId = null;
                 try {
                     for (let i = 0; i < batch.length; i++) {
+                        if (!this._isWatchLater() || !this._panel?.isConnected) break;
                         runBtn.textContent = t('wlwbRemovingTpl', `Removing ${i + 1} / ${batch.length}…`)
                             .replace('{current}', String(i + 1))
                             .replace('{total}', String(batch.length));

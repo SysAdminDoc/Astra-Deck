@@ -22077,6 +22077,8 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 					}
 					message.dataset.ytkitLivechatAuthor = author;
 					message.dataset.ytkitAuthorInitial = Array.from(author)[0]?.toUpperCase() || '?';
+					delete message.dataset.ytkitLivechatAvatarFallback;
+					delete message.dataset.ytkitLivechatAvatarMissing;
 					const photo = message.querySelector?.('#author-photo');
 					const image = photo?.matches?.('img') ? photo : photo?.querySelector?.('img');
 					if (image) {

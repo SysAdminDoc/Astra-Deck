@@ -17,6 +17,11 @@
                 clearTimeout(this._splitActionDockTimer);
                 this._splitActionDockTimer = setTimeout(() => {
                     this._splitActionDockTimer = null;
+                    if (!this._isActive || !this._isSplit) return;
+                    if (this._videoType === 'live') {
+                        this._dockSplitLiveHeaderActions();
+                        return;
+                    }
                     this._dockSplitHeader();
                     this._dockSplitActions();
                 }, delay);
@@ -750,14 +755,25 @@
 
             _polishSplitLiveHeaderAction(control) {
                 if (!control) return;
+                const pinnedState = this._splitLiveActionPinned?.get?.(control);
+                if (pinnedState && !pinnedState.descendantStyles) {
+                    pinnedState.descendantStyles = new Map();
+                }
+                const recordStyle = (el) => {
+                    if (pinnedState?.descendantStyles && !pinnedState.descendantStyles.has(el)) {
+                        pinnedState.descendantStyles.set(el, el.getAttribute('style'));
+                    }
+                };
                 control.style.setProperty('display', 'inline-flex', 'important');
                 control.style.setProperty('align-items', 'center', 'important');
                 control.style.setProperty('margin', '0', 'important');
                 control.style.setProperty('overflow', 'visible', 'important');
                 control.querySelectorAll('dislike-button-view-model, #segmented-dislike-button, .ytDislikeButtonViewModelHost').forEach(el => {
+                    recordStyle(el);
                     el.style.setProperty('display', 'none', 'important');
                 });
                 control.querySelectorAll('button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost').forEach(button => {
+                    recordStyle(button);
                     button.style.setProperty('height', '32px', 'important');
                     button.style.setProperty('min-height', '32px', 'important');
                     button.style.setProperty('border-radius', 'var(--ytkit-split-radius, 8px)', 'important');
@@ -768,6 +784,14 @@
             _restoreSplitLiveHeaderActionPin(control, state) {
                 if (!control) return;
                 delete control.dataset.ytkitSplitLivePinned;
+                if (state?.descendantStyles) {
+                    state.descendantStyles.forEach((origStyle, el) => {
+                        if (!el) return;
+                        if (origStyle == null) el.removeAttribute('style');
+                        else el.setAttribute('style', origStyle);
+                    });
+                    state.descendantStyles.clear();
+                }
                 if (state?.style == null) control.removeAttribute('style');
                 else control.setAttribute('style', state.style);
             },

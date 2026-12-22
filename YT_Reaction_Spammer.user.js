@@ -48,13 +48,32 @@
     return Math.min(MAX_INTERVAL_MS, Math.max(MIN_INTERVAL_MS, n));
   };
 
+  const clampPos = (pos) => {
+    const rawX = Number(pos && typeof pos === 'object' ? pos.x : defaults.pos.x);
+    const rawY = Number(pos && typeof pos === 'object' ? pos.y : defaults.pos.y);
+    const maxX = Math.max(8, (window.innerWidth || 400) - 268);
+    const maxY = Math.max(8, (window.innerHeight || 600) - 80);
+    return {
+      x: Math.min(maxX, Math.max(8, Number.isFinite(rawX) ? rawX : defaults.pos.x)),
+      y: Math.min(maxY, Math.max(8, Number.isFinite(rawY) ? rawY : defaults.pos.y)),
+    };
+  };
+
   const load = () => {
     try {
       const raw = localStorage.getItem(STORAGE);
-      const merged = raw ? { ...defaults, ...JSON.parse(raw) } : { ...defaults };
+      const parsed = raw ? JSON.parse(raw) : null;
+      const merged = (parsed && typeof parsed === 'object' && !Array.isArray(parsed))
+        ? { ...defaults, ...parsed }
+        : { ...defaults };
+      merged.selected = Array.isArray(merged.selected)
+        ? merged.selected.filter(e => typeof e === 'string' && e.length > 0 && e.length <= 32)
+        : [];
       merged.intervalMs = clampInterval(merged.intervalMs);
+      merged.pos = clampPos(merged.pos);
+      merged.collapsed = Boolean(merged.collapsed);
       return merged;
-    } catch { return { ...defaults }; }
+    } catch { return { ...defaults, selected: [], pos: clampPos(defaults.pos) }; }
   };
   const save = () => {
     try { localStorage.setItem(STORAGE, JSON.stringify(state)); } catch {}
@@ -76,9 +95,11 @@
   const findButtons = () => {
     const map = new Map(); // emoji -> { btn, host }
     queryButtons().forEach(btn => {
-      const img = btn.querySelector('img[alt^="Send "]');
+      // Locale-independent: match any reaction button image with alt text rather than English "Send ".
+      const img = btn.querySelector('img[alt]');
       if (!img) return;
-      const emoji = img.alt.replace(/^Send\s+/, '').trim();
+      const rawAlt = String(img.alt || '').trim();
+      const emoji = rawAlt.replace(/^Send\s+/i, '').trim() || rawAlt;
       if (emoji && !map.has(emoji)) {
         map.set(emoji, { btn, host: btn.closest('yt-reaction-control-panel-button-view-model') });
       }
@@ -120,12 +141,10 @@
       el.dispatchEvent(new PointerEvent('pointerup',   { ...base, buttons: 0 }));
       el.dispatchEvent(new MouseEvent('mouseup',       { ...base, buttons: 0 }));
       el.dispatchEvent(new MouseEvent('click',         { ...base, buttons: 0 }));
-    } catch (e) {
+    } catch {
       // Fallback for browsers missing PointerEvent ctor
       try { el.click(); } catch {}
     }
-    // Belt-and-suspenders: also call native click for any handler bound that way.
-    try { el.click(); } catch {}
     return true;
   };
 
@@ -165,7 +184,7 @@
 
   // ---------- spam loop ----------
   const start = () => {
-    if (running) return;
+    if (running || state.selected.length === 0) { paint(); return; }
     running = true;
     paint();
     const tick = () => {
@@ -174,7 +193,7 @@
       const choices = state.selected.filter(e => available.has(e));
       if (choices.length === 0) {
         ensureExpanded();
-        timer = setTimeout(tick, Math.max(200, state.intervalMs));
+        timer = setTimeout(tick, Math.max(MIN_INTERVAL_MS, clampInterval(state.intervalMs)));
         return;
       }
       const pick = choices[Math.floor(Math.random() * choices.length)];
@@ -236,21 +255,25 @@
     collapseBtn = document.createElement('button');
     collapseBtn.type = 'button';
     collapseBtn.title = 'Collapse / expand';
+    collapseBtn.setAttribute('aria-label', 'Collapse or expand reaction spammer');
+    collapseBtn.setAttribute('aria-expanded', String(!state.collapsed));
     css(collapseBtn, 'background:none;border:0;color:#cdd6f4;font-size:14px;cursor:pointer;padding:0 4px;');
     collapseBtn.textContent = state.collapsed ? '\u25B8' : '\u25BE';
     collapseBtn.onclick = () => {
       state.collapsed = !state.collapsed;
       body.style.display = state.collapsed ? 'none' : 'block';
       collapseBtn.textContent = state.collapsed ? '\u25B8' : '\u25BE';
+      collapseBtn.setAttribute('aria-expanded', String(!state.collapsed));
       save();
     };
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.title = 'Hide (refresh chat to bring back)';
+    closeBtn.setAttribute('aria-label', 'Close reaction spammer');
     css(closeBtn, 'background:none;border:0;color:#cdd6f4;font-size:18px;cursor:pointer;padding:0 4px;line-height:1;');
     closeBtn.textContent = '\u00D7';
-    closeBtn.onclick = () => { stop(); panel.remove(); };
+    closeBtn.onclick = () => teardownPanel();
 
     headerBtns.append(collapseBtn, closeBtn);
     header.append(title, headerBtns);
@@ -354,6 +377,7 @@
       const test = document.createElement('button');
       test.type = 'button';
       test.title = `Fire ${emoji} once`;
+      test.setAttribute('aria-label', `Test reaction ${emoji}`);
       test.textContent = '\u2022';
       css(test, `
         background:#45475a;color:#cdd6f4;border:0;border-radius:4px;
@@ -384,33 +408,55 @@
     }
   };
 
+  let dragCleanup = null;
   const enableDrag = (el, handle) => {
+    if (dragCleanup) dragCleanup();
     let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
-    handle.addEventListener('mousedown', e => {
+    const onMouseDown = e => {
       if (e.target.tagName === 'BUTTON') return;
       dragging = true;
       sx = e.clientX; sy = e.clientY;
       sl = el.offsetLeft; st = el.offsetTop;
       e.preventDefault();
-    });
-    document.addEventListener('mousemove', e => {
+    };
+    const onMouseMove = e => {
       if (!dragging) return;
-      el.style.left = (sl + e.clientX - sx) + 'px';
-      el.style.top  = (st + e.clientY - sy) + 'px';
-    });
-    document.addEventListener('mouseup', () => {
+      const next = clampPos({ x: sl + e.clientX - sx, y: st + e.clientY - sy });
+      el.style.left = next.x + 'px';
+      el.style.top  = next.y + 'px';
+    };
+    const onMouseUp = () => {
       if (!dragging) return;
       dragging = false;
-      state.pos = { x: el.offsetLeft, y: el.offsetTop };
+      state.pos = clampPos({ x: el.offsetLeft, y: el.offsetTop });
       save();
-    });
+    };
+    handle.addEventListener('mousedown', onMouseDown);
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+    dragCleanup = () => {
+      handle.removeEventListener('mousedown', onMouseDown);
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseup', onMouseUp);
+      dragCleanup = null;
+    };
+  };
+
+  let moTimer = null;
+  const teardownPanel = () => {
+    stop();
+    if (moTimer) { clearTimeout(moTimer); moTimer = null; }
+    mo.disconnect();
+    if (dragCleanup) dragCleanup();
+    if (panel) { panel.remove(); panel = null; }
+    listEl = null;
   };
 
   // ---------- bootstrap ----------
   const disableForYtkit = () => {
     if (ytkitConflictDisabled) return;
     ytkitConflictDisabled = true;
-    stop();
+    teardownPanel();
     document.getElementById(PANEL_ID)?.remove();
     console.info('[YT Reaction Spammer] YTKit integrated reaction spammer detected — standalone panel is standing down.');
   };
@@ -421,24 +467,26 @@
     if (document.body) buildPanel();
     else setTimeout(ready, 100);
   };
-  ready();
 
-  // Re-scan reactions when chat DOM mutates (panel may load late)
+  // Re-scan reactions when chat DOM mutates (throttled so busy chats don't scan per message)
   const mo = new MutationObserver(() => {
     // Defensive late detection: YTKit's integrated spammer UI may mount
     // after this script boots — stand down as soon as it appears.
     if (ytkitConflictDisabled || ytkitSpammerPresent()) {
       disableForYtkit();
-      mo.disconnect();
       return;
     }
-    if (!listEl) return;
-    const found = findButtons().size;
-    const rendered = listEl.querySelectorAll('button[title^="Fire "]').length;
-    if (found > 0 && rendered === 0) renderList();
-    if (found !== rendered && found > 0) renderList();
+    if (!listEl || !listEl.isConnected || moTimer) return;
+    moTimer = setTimeout(() => {
+      moTimer = null;
+      if (ytkitConflictDisabled || !listEl || !listEl.isConnected) return;
+      const found = findButtons().size;
+      const rendered = listEl.querySelectorAll('button[title^="Fire "]').length;
+      if (found > 0 && found !== rendered) renderList();
+    }, 250);
   });
   mo.observe(document.documentElement, { childList: true, subtree: true });
+  ready();
 
-  window.addEventListener('beforeunload', stop);
+  window.addEventListener('beforeunload', teardownPanel);
 })();

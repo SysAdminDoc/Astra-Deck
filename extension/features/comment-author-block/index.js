@@ -482,7 +482,8 @@
                 const comment = event?.target?.closest?.(COMMENT_SELECTOR);
                 if (!comment) return;
                 const author = readCommentAuthor(comment);
-                if (!author || comment.getAttribute?.(CHECKED_ATTR) === author.key) return;
+                if (!author) return;
+                if (comment.getAttribute?.(CHECKED_ATTR) === author.key) return;
                 comment.querySelector?.(`.${INLINE_CLASS}`)?.remove?.();
                 comment.setAttribute?.(CHECKED_ATTR, author.key);
                 if (isMenuUsable(comment, documentRef?.defaultView)) return;
@@ -526,7 +527,7 @@
                 if (target?.closest?.(`.${ITEM_CLASS}`)) return;
                 if (this._popupTimer) { clearTimeoutFn(this._popupTimer); this._popupTimer = null; }
                 this._removeMenuItems();
-                const menuButton = target?.closest?.('#action-menu');
+                const menuButton = target?.closest?.('#action-menu') || target?.closest?.('#inline-action-menu');
                 const comment = menuButton?.closest?.(COMMENT_SELECTOR);
                 if (!comment) return;
                 const author = readCommentAuthor(comment);

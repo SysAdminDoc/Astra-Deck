@@ -4189,26 +4189,29 @@
                 }
             },
 
+            _scheduleAttach() {
+                if (this._navTimer) clearTimeout(this._navTimer);
+                this._navTimer = setTimeout(() => {
+                    this._navTimer = null;
+                    if (!this._hooked) return;
+                    if (!isWatchPagePath()) return;
+                    const anchor = document.querySelector('.ytkit-local-dl-btn, .ytkit-download-btn');
+                    if (!anchor || anchor.parentElement?.querySelector('.ytkit-cobalt-fallback-btn')) return;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'ytkit-cobalt-fallback-btn ytkit-stream-links-btn';
+                    // i18n-static: Cobalt is a brand/product name.
+                    btn.textContent = 'Cobalt';
+                    btn.title = t('dlCobaltButtonTitle', 'Try your self-hosted Cobalt instance when Astra Downloader is offline');
+                    btn.addEventListener('click', () => this._trigger());
+                    anchor.insertAdjacentElement('afterend', btn);
+                }, 1500);
+            },
+
             init() {
                 this._hooked = true;
-                addNavigateRule(this.id, () => {
-                    if (this._navTimer) clearTimeout(this._navTimer);
-                    this._navTimer = setTimeout(() => {
-                        this._navTimer = null;
-                        if (!this._hooked) return;
-                        if (!isWatchPagePath()) return;
-                        const anchor = document.querySelector('.ytkit-local-dl-btn, .ytkit-download-btn');
-                        if (!anchor || anchor.parentElement?.querySelector('.ytkit-cobalt-fallback-btn')) return;
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        btn.className = 'ytkit-cobalt-fallback-btn ytkit-stream-links-btn';
-                        // i18n-static: Cobalt is a brand/product name.
-                        btn.textContent = 'Cobalt';
-                        btn.title = t('dlCobaltButtonTitle', 'Try your self-hosted Cobalt instance when Astra Downloader is offline');
-                        btn.addEventListener('click', () => this._trigger());
-                        anchor.insertAdjacentElement('afterend', btn);
-                    }, 1500);
-                });
+                addNavigateRule(this.id, () => this._scheduleAttach());
+                this._scheduleAttach();
             },
 
             destroy() {
@@ -4458,13 +4461,25 @@
                 body.appendChild(list);
             },
 
+            _close() {
+                this._requestToken++;
+                if (this._searchTimer) clearTimeout(this._searchTimer);
+                this._searchTimer = null;
+                if (this._escHandler) {
+                    document.removeEventListener('keydown', this._escHandler, true);
+                    this._escHandler = null;
+                }
+                const panel = this._panel;
+                this._panel = null;
+                panel?.remove();
+                if (this._btn) {
+                    this._btn.setAttribute('aria-expanded', 'false');
+                }
+            },
+
             async _open() {
                 if (this._panel) {
-                    this._requestToken++;
-                    if (this._searchTimer) clearTimeout(this._searchTimer);
-                    this._searchTimer = null;
-                    this._panel.remove();
-                    this._panel = null;
+                    this._close();
                     return;
                 }
                 const panel = document.createElement('div');
@@ -4532,7 +4547,10 @@
                 close.className = 'ytkit-dl-history-panel__close';
                 close.textContent = t('commonClose', 'Close');
                 close.setAttribute('aria-label', t('dlHistoryCloseAria', 'Close recent downloads'));
-                close.addEventListener('click', () => { panel.remove(); this._panel = null; });
+                close.addEventListener('click', () => {
+                    this._close();
+                    try { this._btn?.focus?.(); } catch (_) { /* reason: focus restore is best-effort */ }
+                });
                 panel.appendChild(close);
 
                 const updateFilter = (key, value) => {
@@ -4564,6 +4582,15 @@
 
                 document.body.appendChild(panel);
                 this._panel = panel;
+                this._btn?.setAttribute('aria-expanded', 'true');
+                this._escHandler = (event) => {
+                    if (event.key !== 'Escape' || !this._panel) return;
+                    event.preventDefault();
+                    this._close();
+                    try { this._btn?.focus?.(); } catch (_) { /* reason: focus restore is best-effort */ }
+                };
+                document.addEventListener('keydown', this._escHandler, true);
+                try { search.focus(); } catch (_) { /* reason: initial focus is best-effort */ }
                 this._renderHistory();
             },
 
@@ -4577,6 +4604,7 @@
                 this._btn.textContent = t('dlHistoryButton', 'History');
                 this._btn.title = t('dlHistoryButtonTitle', 'View recent downloads');
                 this._btn.setAttribute('aria-label', t('dlHistoryButtonTitle', 'View recent downloads'));
+                this._btn.setAttribute('aria-expanded', 'false');
                 this._btn.addEventListener('click', () => this._open());
                 anchor.insertAdjacentElement('afterend', this._btn);
             },
@@ -4585,6 +4613,7 @@
                 this._destroyed = false;
                 this._ensureStyles();
                 addNavigateRule(this.id, () => {
+                    this._close();
                     if (this._navTimer) clearTimeout(this._navTimer);
                     this._navTimer = setTimeout(() => {
                         this._navTimer = null;
@@ -4599,12 +4628,9 @@
                 this._destroyed = true;
                 removeNavigateRule(this.id);
                 if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
-                if (this._searchTimer) { clearTimeout(this._searchTimer); this._searchTimer = null; }
-                this._requestToken++;
+                this._close();
                 this._btn?.remove();
                 this._btn = null;
-                this._panel?.remove();
-                this._panel = null;
                 this._styleElement?.remove();
                 this._styleElement = null;
             }

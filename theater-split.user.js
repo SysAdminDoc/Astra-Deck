@@ -1573,6 +1573,10 @@
     let dispatchingResize = false;
     let lastVideoId = null;
     let chatObserver = null;
+    let chatWaitTimer = null;
+    let rightWheelHandler = null;
+    let rightWheelEl = null;
+    let expandFallbackTimer = null;
     let actionDock = null;
     let actionDockMoved = null;
     let actionDockObserver = null;
@@ -1915,6 +1919,11 @@
         clearTimeout(actionDockTimer);
         actionDockTimer = setTimeout(() => {
             actionDockTimer = null;
+            if (!isActive || !isSplit) return;
+            if (videoType === 'live') {
+                dockLiveHeaderActions();
+                return;
+            }
             dockSplitHeader();
             dockSplitActions();
         }, delay);
@@ -2618,14 +2627,25 @@
 
     function polishLiveHeaderAction(control) {
         if (!control) return;
+        const pinnedState = splitLiveActionPinned?.get?.(control);
+        if (pinnedState && !pinnedState.descendantStyles) {
+            pinnedState.descendantStyles = new Map();
+        }
+        const recordStyle = (el) => {
+            if (pinnedState?.descendantStyles && !pinnedState.descendantStyles.has(el)) {
+                pinnedState.descendantStyles.set(el, el.getAttribute('style'));
+            }
+        };
         control.style.setProperty('display', 'inline-flex', 'important');
         control.style.setProperty('align-items', 'center', 'important');
         control.style.setProperty('margin', '0', 'important');
         control.style.setProperty('overflow', 'visible', 'important');
         control.querySelectorAll('dislike-button-view-model, #segmented-dislike-button, .ytDislikeButtonViewModelHost').forEach(el => {
+            recordStyle(el);
             el.style.setProperty('display', 'none', 'important');
         });
         control.querySelectorAll('button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost').forEach(button => {
+            recordStyle(button);
             button.style.setProperty('height', '32px', 'important');
             button.style.setProperty('min-height', '32px', 'important');
             button.style.setProperty('border-radius', 'var(--ts-radius, 8px)', 'important');
@@ -2636,6 +2656,14 @@
     function restoreLiveHeaderActionPin(control, state) {
         if (!control) return;
         delete control.dataset.ytkitSplitLivePinned;
+        if (state?.descendantStyles) {
+            state.descendantStyles.forEach((origStyle, el) => {
+                if (!el) return;
+                if (origStyle == null) el.removeAttribute('style');
+                else el.setAttribute('style', origStyle);
+            });
+            state.descendantStyles.clear();
+        }
         if (state?.style == null) control.removeAttribute('style');
         else control.setAttribute('style', state.style);
     }
@@ -2928,12 +2956,20 @@
         };
         const existing = getChatEl();
         if (existing) { onFound(existing); return; }
-        chatObserver = new MutationObserver(() => {
+        if (chatWaitTimer) { clearTimeout(chatWaitTimer); chatWaitTimer = null; }
+        const obs = new MutationObserver(() => {
             const chatEl = getChatEl();
-            if (chatEl) onFound(chatEl);
+            if (chatEl) {
+                if (chatWaitTimer) { clearTimeout(chatWaitTimer); chatWaitTimer = null; }
+                onFound(chatEl);
+            }
         });
-        chatObserver.observe(document.body, { childList: true, subtree: true });
-        setTimeout(() => { if (chatObserver) { chatObserver.disconnect(); chatObserver = null; } }, 15000);
+        chatObserver = obs;
+        obs.observe(document.body, { childList: true, subtree: true });
+        chatWaitTimer = setTimeout(() => {
+            chatWaitTimer = null;
+            if (chatObserver === obs) { obs.disconnect(); chatObserver = null; }
+        }, 15000);
     }
 
     // ── Past live stream: comments or chat replay, one at a time ──────────
@@ -3489,7 +3525,9 @@
         startActionDock();
 
         const onExpanded = () => {
+            if (expandFallbackTimer) { clearTimeout(expandFallbackTimer); expandFallbackTimer = null; }
             if (right) right.removeEventListener('transitionend', onTransEnd);
+            if (!isSplit) { entering = false; return; }
             entering = false;
             triggerPlayerResize();
             scheduleActionDock(0);
@@ -3498,9 +3536,14 @@
             if (e.propertyName === 'flex-basis' || e.propertyName === 'opacity') onExpanded();
         };
         right.addEventListener('transitionend', onTransEnd);
-        setTimeout(() => { if (entering) onExpanded(); }, 300);
+        if (expandFallbackTimer) clearTimeout(expandFallbackTimer);
+        expandFallbackTimer = setTimeout(() => { expandFallbackTimer = null; if (entering && isSplit) onExpanded(); }, 300);
 
-        const rightWheelHandler = (e) => {
+        if (rightWheelEl && rightWheelHandler) {
+            rightWheelEl.removeEventListener('wheel', rightWheelHandler, { passive: true });
+        }
+        rightWheelEl = right;
+        rightWheelHandler = (e) => {
             if (!isSplit) return;
             const sEl = scrollTarget;
             if (!sEl) return;
@@ -3519,6 +3562,14 @@
     function collapseSplit(full, options = {}) {
         if (!isActive) return;
         isSplit = false;
+        entering = false;
+        if (expandFallbackTimer) { clearTimeout(expandFallbackTimer); expandFallbackTimer = null; }
+        if (chatWaitTimer) { clearTimeout(chatWaitTimer); chatWaitTimer = null; }
+        if (rightWheelEl && rightWheelHandler) {
+            rightWheelEl.removeEventListener('wheel', rightWheelHandler, { passive: true });
+            rightWheelEl = null;
+            rightWheelHandler = null;
+        }
         const keepDivider = !full && options.keepDivider === true;
 
         document.body.classList.remove('ts-split', 'ts-live');
@@ -3809,10 +3860,14 @@
 
         if (isWatchPage()) {
             lastVideoId = getVideoId();
+            let attempts = 0;
+            const MAX_PLAYER_POLL_ATTEMPTS = 75;
             const waitForPlayer = () => {
+                if (ytkitConflictDisabled || !isWatchPage()) return;
                 if (getPlayer()) {
                     activate();
-                } else {
+                } else if (attempts < MAX_PLAYER_POLL_ATTEMPTS) {
+                    attempts += 1;
                     setTimeout(waitForPlayer, 200);
                 }
             };
