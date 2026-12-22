@@ -339,7 +339,8 @@ const ASTRA_DECK_BUILD = {
 		"features/return-dislike/index.js",
 		"features/sponsorblock/index.js",
 		"features/dearrow/index.js",
-		"features/filmot-title-restore/index.js"
+		"features/filmot-title-restore/index.js",
+		"features/watch-later/index.js"
 	],
 	"modules": {
 		"bridgeToken": "core/bridge-token.js",
@@ -479,7 +480,8 @@ const ASTRA_DECK_BUILD = {
 			"features/return-dislike/index.js",
 			"features/sponsorblock/index.js",
 			"features/dearrow/index.js",
-			"features/filmot-title-restore/index.js"
+			"features/filmot-title-restore/index.js",
+			"features/watch-later/index.js"
 		],
 		"app": "ytkit.js",
 		"background": "background.js",

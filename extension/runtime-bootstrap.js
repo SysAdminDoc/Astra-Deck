@@ -176,6 +176,7 @@
         "features/sponsorblock/index.js",
         "features/dearrow/index.js",
         "features/filmot-title-restore/index.js",
+        "features/watch-later/index.js",
         "features/download-ui/index.js",
         "ytkit.js"
     ]
@@ -246,6 +247,10 @@
         ],
         "features/filmot-title-restore/index.js": [
             "filmotTitleRestore"
+        ],
+        "features/watch-later/index.js": [
+            "watchLaterCleanup",
+            "watchLaterWorkbench"
         ]
     }
     );

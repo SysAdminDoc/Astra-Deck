@@ -4,17 +4,18 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { loadFeature, fakeNode, fakeDocument, fakeTreeDocument } = require('../helpers/monolith');
+const { fakeNode, fakeDocument, fakeTreeDocument } = require('../helpers/monolith');
+const { createWatchLaterWorkbenchFeature } = require('../../extension/features/watch-later/index.js');
 
-const ytkitSource = fs.readFileSync(
-    path.join(__dirname, '..', '..', 'extension', 'ytkit.js'), 'utf8');
+const watchLaterSource = fs.readFileSync(
+    path.join(__dirname, '..', '..', 'extension', 'features', 'watch-later', 'index.js'), 'utf8');
 
 // Window widened when filters and recovery gained their own UI and native
 // restore path — these slices are length-sensitive.
 function featureSlice(id, span = 60000) {
-    const start = ytkitSource.indexOf(`id: '${id}'`);
-    assert.notEqual(start, -1, `feature ${id} must exist in ytkit.js`);
-    return ytkitSource.slice(start, start + span);
+    const start = watchLaterSource.indexOf(`id: '${id}'`);
+    assert.notEqual(start, -1, `feature ${id} must exist in extension/features/watch-later/index.js`);
+    return watchLaterSource.slice(start, start + span);
 }
 
 test('watchLaterWorkbench only activates on the WL playlist and bounds removal sessions', () => {
@@ -60,7 +61,7 @@ test('watchLaterWorkbench filters, sorts, and exports the loaded scan', () => {
 });
 
 test('watchLaterWorkbench fails closed for unknown age or duration while matching explicit cleanup filters', () => {
-    const feature = loadFeature('watchLaterWorkbench');
+    const feature = createWatchLaterWorkbenchFeature();
     const base = {
         watchedPct: 95,
         watchedState: 'watched',
@@ -93,7 +94,7 @@ test('watchLaterWorkbench fails closed for unknown age or duration while matchin
 test('watchLaterWorkbench appends recoverable sessions and restores one item or the whole bounded session', async () => {
     let log = [];
     const requests = [];
-    const feature = loadFeature('watchLaterWorkbench', {
+    const feature = createWatchLaterWorkbenchFeature({
         storageReadJSON: (_key, fallback) => log.length ? log : fallback,
         storageWriteJSON: (_key, value) => { log = value; },
         hasExtensionContext: () => true,
@@ -160,7 +161,7 @@ test('watchLaterWorkbench cleans up its UI on destroy', () => {
     const style = documentRef.createElement('style');
     expectedHost.append(panel, button, style);
     const removedRules = [];
-    const feature = loadFeature('watchLaterWorkbench', {
+    const feature = createWatchLaterWorkbenchFeature({
         document: documentRef,
         removeNavigateRule: (id) => removedRules.push(id)
     });
@@ -222,7 +223,7 @@ function recoveryHarness(entries) {
     const undoAll = documentRef.createElement('button');
     panel.append(status, list, undoAll);
     documentRef.body.append(wrongTarget, panel);
-    const feature = loadFeature('watchLaterWorkbench', {
+    const feature = createWatchLaterWorkbenchFeature({
         document: documentRef,
         storageReadJSON: (_key, fallback) => (log.length ? log : fallback),
         storageWriteJSON: (_key, value) => { log = value; },
@@ -309,7 +310,7 @@ test('watchLaterWorkbench renders a restorable entry that has no title', () => {
 test('watchLaterWorkbench renders a labelled zero-match state with recovery guidance', () => {
     const list = fakeNode({ tag: 'div', attributes: { class: 'ytkit-wlwb-list' } });
     const status = fakeNode({ tag: 'div', attributes: { class: 'ytkit-wlwb-status' } });
-    const feature = loadFeature('watchLaterWorkbench', {
+    const feature = createWatchLaterWorkbenchFeature({
         document: fakeDocument(() => [])
     });
     feature._panel = fakeNode({ tag: 'div' });

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-10-31",
+  "recordedAt": "2026-12-22",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 278,
-  "featureModuleCount": 36,
+  "inlineOnlyFeatureIdCount": 276,
+  "featureModuleCount": 39,
   "inlineOnlyFeatureIds": [
     "abLoop",
     "actionToasts",
@@ -274,9 +274,7 @@
     "volumeBoostLevel",
     "volumeWheelMode",
     "watchHistoryAnalytics",
-    "watchLaterCleanup",
     "watchLaterQuickAdd",
-    "watchLaterWorkbench",
     "watchPageRestyle",
     "watchPageTabs",
     "watchProgress",

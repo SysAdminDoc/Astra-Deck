@@ -6,6 +6,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadDeclarations, loadFeature } = require('../helpers/monolith');
+const {
+    createWatchLaterCleanupFeature,
+    createWatchLaterWorkbenchFeature
+} = require('../../extension/features/watch-later/index.js');
 
 const getVideoId = (href) => /[?&]v=([\w-]{11})/.exec(href || '')?.[1] || null;
 
@@ -195,7 +199,7 @@ test('Remove Watched takes only watched lockup rows through their own menu', asy
             lockupRow({ menu: unwatched })
         ]]
     ], { body: { click() {} } });
-    const feature = loadFeature('watchLaterCleanup', featureGlobals(document));
+    const feature = createWatchLaterCleanupFeature(featureGlobals(document));
     const btn = { disabled: false, textContent: '' };
     await feature._removeWatched(btn);
     assert.equal(done.clicked, 1);
@@ -208,7 +212,7 @@ test('the Workbench scans lockup rows and removes one through its view-model men
     const menu = clickable();
     const row = lockupRow({ id: 'XDgC4FMftpg', title: 'Mark Kempton', watched: 100, menu });
     const document = fakeDocument([['yt-lockup-view-model', [row]]]);
-    const feature = loadFeature('watchLaterWorkbench', featureGlobals(document));
+    const feature = createWatchLaterWorkbenchFeature(featureGlobals(document));
     feature._ageCacheFor = () => null;
     const rows = feature._scanRows();
     assert.equal(rows.length, 1);
@@ -232,7 +236,7 @@ test('the Workbench scans lockup rows and removes one through its view-model men
 });
 
 test('the Workbench reads a lockup age from its label, since the text is abbreviated', () => {
-    const feature = loadFeature('watchLaterWorkbench', featureGlobals(fakeDocument([])));
+    const feature = createWatchLaterWorkbenchFeature(featureGlobals(fakeDocument([])));
     const row = lockupRow();
     row.querySelectorAll = (selector) => (selector.includes('yt-content-metadata-view-model')
         ? [{ getAttribute: () => '2.6 million views' }, { getAttribute: () => '13 years ago' }]

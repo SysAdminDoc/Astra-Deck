@@ -38,7 +38,7 @@ const RENDER_ASSERTION_INVENTORY = Object.freeze([
     ['videoScreenshot', 'feature-render-surfaces.test.js', 'videoScreenshot builds one announced player button in its idle state', "loadFeature('videoScreenshot'"],
     ['subscriptionGroups', 'subscription-groups.test.js', 'an empty group renders a notice explaining the blank feed', 'createSubscriptionGroupsFeature('],
     ['transcriptViewer', 'transcript-export.test.js', 'a transcript state renders a titled shell into the body', "loadFeature('transcriptViewer'"],
-    ['watchLaterWorkbench', 'watch-later-workbench.test.js', 'watchLaterWorkbench builds one recovery row per restorable entry', "loadFeature('watchLaterWorkbench'"],
+    ['watchLaterWorkbench', 'watch-later-workbench.test.js', 'watchLaterWorkbench builds one recovery row per restorable entry', 'createWatchLaterWorkbenchFeature('],
     ['settingsPanel', 'settings-panel.test.js', 'the settings search count announces itself', 'appendSettingsSearchStatus('],
     ['ageRestrictionBypass', 'age-restriction.test.js', 'ageRestrictionBypass replaces the gated player with one accessible embed', "loadFeature('ageRestrictionBypass'"],
     ['preciseViewCounts', 'absolute-upload-dates.test.js', 'precise watch metadata attaches one accessible exact date beside the native date', "loadFeature('preciseViewCounts'"],

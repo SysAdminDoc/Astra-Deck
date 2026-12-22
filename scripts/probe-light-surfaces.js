@@ -345,6 +345,7 @@ const STYLE_SOURCES = [
     ['extension/features/subscription-groups/index.js', null],
     ['extension/features/subscription-view/index.js', null],
     ['extension/features/filmot-title-restore/index.js', null],
+    ['extension/features/watch-later/index.js', null],
     ['extension/features/sponsorblock/index.js', null],
     ['extension/ytkit.js', null],
     // The panel's own sheets load with its module on first open and go in just
