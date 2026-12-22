@@ -49,6 +49,7 @@ function runMainWorldBridge({ pathname = '/watch', search = '?v=vid12345678', pl
         removeEventListener() {},
         dispatchEvent(ev) {
             for (const fn of docListeners.get(ev.type) || []) fn(ev);
+            if (ev.bubbles) sandbox.dispatchEvent(ev);
             return true;
         }
     };
@@ -86,7 +87,7 @@ function runMainWorldBridge({ pathname = '/watch', search = '?v=vid12345678', pl
         MutationObserver: FakeMutationObserver,
         MediaSource: { isTypeSupported: () => true },
         HTMLVideoElement: function HTMLVideoElement() {},
-        CustomEvent: class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; } },
+        CustomEvent: class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; this.bubbles = Boolean(init.bubbles); } },
         document: doc,
         location: { href: `https://www.youtube.com${pathname}${search}`, pathname, search, origin: 'https://www.youtube.com' },
         navigator: { userAgent: 'Chrome/130' },
@@ -118,14 +119,13 @@ function runMainWorldBridge({ pathname = '/watch', search = '?v=vid12345678', pl
     documentElement.setAttribute(sandbox.YTKitCore.bridgeChannel.TOKEN_ATTR, token);
 
     vm.runInNewContext(read('extension', 'ytkit-main.js'), sandbox, { filename: 'extension/ytkit-main.js' });
-    return { doc, htmlAttrs, writer };
+    return { doc, htmlAttrs, writer, sandbox };
 }
 
-test('MAIN-world autoSubtitles bridge selects preferred manual caption track ahead of ASR', () => {
+test('MAIN-world autoSubtitles bridge prefers manual track across preference list and honors vss_id', () => {
     const tracks = [
-        { languageCode: 'ja', kind: 'asr', vssId: 'a.ja' },
-        { languageCode: 'en', kind: '', vssId: '.en' },
-        { languageCode: 'ja', kind: '', vssId: '.ja' }
+        { languageCode: 'ja', kind: 'asr', vss_id: 'a.ja' },
+        { languageCode: 'en', kind: '', vss_id: '.en' }
     ];
     let activeTrack = tracks[0];
     const setCalls = [];
@@ -141,7 +141,7 @@ test('MAIN-world autoSubtitles bridge selects preferred manual caption track ahe
             if (mod === 'captions' && key === 'track') activeTrack = val;
         }
     };
-    runMainWorldBridge({
+    const { writer } = runMainWorldBridge({
         player,
         attrs: {
             'data-ytkit-auto-subtitles': 'on',
@@ -149,18 +149,94 @@ test('MAIN-world autoSubtitles bridge selects preferred manual caption track ahe
         }
     });
     assert.equal(setCalls.length, 1);
-    assert.equal(activeTrack.vssId, '.ja', 'manual Japanese track must beat ASR Japanese track');
+    assert.equal(activeTrack.vss_id, '.en', 'manual English track must beat earlier ASR Japanese track');
+
+    // Unrelated sealed bridge writes and same-URL page-data must NOT override a user's manual toggle
+    activeTrack = null;
+    writer.set('data-ytkit-codec', 'av1');
+    writer.notifyNavigate('page-data');
+    assert.equal(setCalls.length, 1, 'unrelated bridge updates and same-URL page-data must not re-apply captions');
 });
 
-test('MAIN-world notifyAutoDubbedAudio bridge publishes auto-dubbed track metadata to isolated world', () => {
+test('MAIN-world autoSubtitles bridge honors explicit regional subtag and enables captions on Shorts auto mode', () => {
+    const zhTracks = [
+        { languageCode: 'zh-CN', kind: '', vss_id: '.zh-CN' },
+        { languageCode: 'zh-HK', kind: '', vss_id: '.zh-HK' }
+    ];
+    let activeZh = null;
+    const zhPlayer = {
+        getVideoData: () => ({ video_id: 'zhvid123456' }),
+        getOption: (m, k) => (m === 'captions' && k === 'tracklist' ? zhTracks : activeZh),
+        setOption: (m, k, v) => { if (m === 'captions' && k === 'track') activeZh = v; }
+    };
+    runMainWorldBridge({
+        pathname: '/watch',
+        search: '?v=zhvid123456',
+        player: zhPlayer,
+        attrs: {
+            'data-ytkit-auto-subtitles': 'on',
+            'data-ytkit-auto-subtitle-lang': 'zh-TW, zh-HK'
+        }
+    });
+    assert.equal(activeZh?.languageCode, 'zh-HK', 'later explicit zh-HK must beat zh-CN base fallback');
+
+    const shortTracks = [
+        { languageCode: 'es', kind: 'asr', vss_id: 'a.es' },
+        { languageCode: 'es', kind: '', vss_id: '.es' }
+    ];
+    let activeShort = null;
+    const shortPlayer = {
+        getVideoData: () => ({ video_id: 'short123456' }),
+        getOption: (m, k) => (m === 'captions' && k === 'tracklist' ? shortTracks : activeShort),
+        setOption: (m, k, v) => { if (m === 'captions' && k === 'track') activeShort = v; }
+    };
+    runMainWorldBridge({
+        pathname: '/shorts/short123456',
+        search: '',
+        player: shortPlayer,
+        attrs: {
+            'data-ytkit-auto-subtitles': 'on',
+            'data-ytkit-auto-subtitle-lang': 'auto'
+        }
+    });
+    assert.equal(activeShort?.vss_id, '.es', 'Shorts auto mode must turn on a manual caption track when inactive');
+});
+
+test('MAIN-world autoSubtitles waits when player getVideoData still reports outgoing video across SPA nav', () => {
+    let playerVid = 'oldVid11111';
+    const tracks = [{ languageCode: 'en', kind: '', vss_id: '.en' }];
+    let active = null;
+    const setCalls = [];
+    const player = {
+        getVideoData: () => ({ video_id: playerVid }),
+        getOption: (m, k) => (m === 'captions' && k === 'tracklist' ? tracks : active),
+        setOption: (m, k, v) => { setCalls.push(v); active = v; }
+    };
+    const { writer } = runMainWorldBridge({
+        pathname: '/watch',
+        search: '?v=newVid22222',
+        player,
+        attrs: {
+            'data-ytkit-auto-subtitles': 'on',
+            'data-ytkit-auto-subtitle-lang': 'en'
+        }
+    });
+    assert.equal(setCalls.length, 0, 'must not settle against stale outgoing player video_id');
+    playerVid = 'newVid22222';
+    writer.notifyNavigate('navigate');
+    assert.equal(setCalls.length, 1, 'must apply once player video_id matches URL');
+});
+
+test('MAIN-world notifyAutoDubbedAudio bridge extracts getLanguageInfo().id and detects default dubbed tracks', () => {
     const player = {
         getVideoData: () => ({ video_id: 'dubvid12345' }),
         getAudioTrack: () => ({
-            getLanguageInfo: () => ({ id: 'en.3', name: 'English (auto-dubbed)', isDefault: true, isAutoDubbed: true })
+            id: '251;Cg8Kblob',
+            getLanguageInfo: () => ({ id: 'en.3', name: 'English (dubbed)', isDefault: true })
         }),
         getAvailableAudioTracks: () => [
             { getLanguageInfo: () => ({ id: 'ko.4', name: 'Korean original', isOriginal: true }) },
-            { getLanguageInfo: () => ({ id: 'en.3', name: 'English (auto-dubbed)', isDefault: true, isAutoDubbed: true }) }
+            { getLanguageInfo: () => ({ id: 'en.3', name: 'English (dubbed)', isDefault: true }) }
         ]
     };
     const { htmlAttrs } = runMainWorldBridge({
@@ -173,30 +249,35 @@ test('MAIN-world notifyAutoDubbedAudio bridge publishes auto-dubbed track metada
     assert.ok(raw, 'MAIN bridge must publish data-ytkit-autodub-info');
     const info = JSON.parse(raw);
     assert.equal(info.videoId, 'dubvid12345');
-    assert.equal(info.autoDubbed, true);
+    assert.equal(info.id, 'en.3', 'must extract language info id rather than raw itag blob');
+    assert.equal(info.autoDubbed, true, 'must flag default dubbed track even without isAutoDubbed flag');
     assert.equal(info.isOriginal, false);
-    assert.equal(info.name, 'English (auto-dubbed)');
+    assert.equal(info.name, 'English (dubbed)');
 });
 
-test('MAIN-world notifyAutoDubbedAudio bridge does not flag normal single-track original audio', () => {
+test('MAIN-world notifyAutoDubbedAudio bridge does not settle on empty placeholder track and ignores normal original audio', () => {
+    let trackObj = {};
     const player = {
         getVideoData: () => ({ video_id: 'origvid1234' }),
-        getAudioTrack: () => ({
-            getLanguageInfo: () => ({ id: 'en.4', name: 'English original', isDefault: true, isAutoDubbed: false })
-        }),
-        getAvailableAudioTracks: () => [
-            { getLanguageInfo: () => ({ id: 'en.4', name: 'English original', isDefault: true, isAutoDubbed: false }) }
-        ]
+        getAudioTrack: () => trackObj,
+        getAvailableAudioTracks: () => (trackObj.getLanguageInfo ? [trackObj] : [])
     };
-    const { htmlAttrs } = runMainWorldBridge({
+    const { htmlAttrs, writer } = runMainWorldBridge({
         pathname: '/watch',
         search: '?v=origvid1234',
         player,
         attrs: { 'data-ytkit-notify-autodub': 'on' }
     });
+    assert.equal(htmlAttrs.has('data-ytkit-autodub-info'), false, 'empty placeholder {} must not publish or settle');
+
+    trackObj = {
+        getLanguageInfo: () => ({ id: 'en.4', name: 'English original', isDefault: true, isAutoDubbed: false })
+    };
+    writer.notifyNavigate('navigate');
     const raw = htmlAttrs.get('data-ytkit-autodub-info');
     assert.ok(raw);
     const info = JSON.parse(raw);
+    assert.equal(info.id, 'en.4');
     assert.equal(info.autoDubbed, false);
     assert.equal(info.isOriginal, true);
 });

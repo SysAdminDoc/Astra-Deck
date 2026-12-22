@@ -16394,15 +16394,26 @@ const STORAGE_KEYS = Object.freeze({
 				}, 350);
 			},
 			_enable() {
-				if (!isWatchPagePath()) return;
-				const player = document.querySelector('#movie_player');
+				const onShorts = typeof isShortsPagePath === 'function' && isShortsPagePath();
+				const onWatch = typeof isWatchPagePath === 'function' && isWatchPagePath();
+				if (!onWatch && !onShorts) return;
+				const player = onShorts
+					? (document.querySelector('#shorts-player') || document.querySelector('#movie_player'))
+					: document.querySelector('#movie_player');
 				if (!player) return;
-				const ccBtn = player.querySelector('.ytp-subtitles-button');
-				if (!ccBtn) return;
-				const isOn = ccBtn.getAttribute('aria-pressed') === 'true';
-				if (!isOn) {
-					ccBtn.click();
-					DebugManager.log('AutoSub', 'Enabled subtitles');
+				const ccBtn = typeof player.querySelector === 'function'
+					? player.querySelector('.ytp-subtitles-button')
+					: null;
+				if (ccBtn) {
+					const isOn = ccBtn.getAttribute('aria-pressed') === 'true';
+					if (!isOn) {
+						ccBtn.click();
+						DebugManager.log('AutoSub', 'Enabled subtitles');
+					}
+				}
+				if (typeof publishBridgeAttribute === 'function') {
+					this._publishBridge();
+					return;
 				}
 				if (!this._selectPreferredLanguage(player)) {
 					this._scheduleLanguageRetry(player);
@@ -16432,7 +16443,10 @@ const STORAGE_KEYS = Object.freeze({
 							? detail.changedKeys
 							: (detail.key ? [detail.key] : null));
 					if (!changed || changed.includes('autoSubtitleLang')) {
-						this._publishBridge();
+						if (typeof publishBridgeAttribute === 'function') {
+							this._publishBridge();
+							return;
+						}
 						if (!isWatchPagePath()) return;
 						const player = document.querySelector('#movie_player');
 						if (!player) return;
@@ -25337,15 +25351,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_check() {
 				try {
-					if (this._readBridgeInfo()) return;
-					const player = getMoviePlayerElement();
-					if (!player || typeof player.getAudioTrack !== 'function') return;
-					const track = player.getAudioTrack();
-					if (!track || typeof track !== 'object') return;
-					const id = String(track.id || '');
-					const displayName = String(track.name || track.displayName || '');
-					const isOriginal = /\.4(?=\.|$)/.test(id) || /(?:^|\W)original(?:\W|$)/i.test(displayName);
-					this._notifyIfDubbed(getVideoId(), id, displayName, isOriginal, !isOriginal);
+					this._readBridgeInfo();
 				} catch (e) {
 					DebugManager?.log?.('NotifyAutoDubbed', `check skipped: ${e?.message || e}`);
 				}
