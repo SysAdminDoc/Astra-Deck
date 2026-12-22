@@ -1037,6 +1037,12 @@ test('a cancelled rename dialog changes nothing and restores focus', () => {
 
         const dialog = feature._renameGroup('g_one', anchor);
         assert.ok(dialog && dialog.open);
+        const card = dialog.querySelector('.ytkit-sub-group-dialog__card');
+        // Outside-to-inside drag must NOT dismiss the dialog
+        dialog.dispatchEvent({ type: 'pointerdown', target: dialog });
+        dialog.dispatchEvent({ type: 'pointerup', target: card });
+        dialog.dispatchEvent({ type: 'click', target: dialog });
+        assert.equal(dialog.open, true, 'outside-to-inside drag must keep rename dialog open');
         const input = dialog.querySelector('input');
         input.value = 'Should Not Save';
         const cancelBtn = dialog.querySelectorAll('button').find((btn) => btn.dataset.action === 'cancel');

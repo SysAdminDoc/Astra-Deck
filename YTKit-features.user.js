@@ -17217,8 +17217,11 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				});
 				let pressedHere = false;
 				overlay.addEventListener('pointerdown', (e) => { pressedHere = e.target === overlay; });
+				overlay.addEventListener('pointerup', (e) => { if (e.target !== overlay) pressedHere = false; });
 				overlay.addEventListener('click', (e) => {
-					if (pressedHere && e.target === overlay) dismiss();
+					const shouldDismiss = pressedHere && e.target === overlay;
+					pressedHere = false;
+					if (shouldDismiss) dismiss();
 				});
 			},
 			_renderToolbar() {
@@ -17847,8 +17850,11 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				});
 				let pressedHere = false;
 				overlay.addEventListener('pointerdown', (e) => { pressedHere = e.target === overlay; });
+				overlay.addEventListener('pointerup', (e) => { if (e.target !== overlay) pressedHere = false; });
 				overlay.addEventListener('click', (e) => {
-					if (pressedHere && e.target === overlay) dismiss();
+					const shouldDismiss = pressedHere && e.target === overlay;
+					pressedHere = false;
+					if (shouldDismiss) dismiss();
 				});
 				return overlay;
 			},

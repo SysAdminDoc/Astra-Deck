@@ -2476,8 +2476,11 @@
                 // A drag that began inside and ended out here lands on the dialog too.
                 let pressedHere = false;
                 overlay.addEventListener('pointerdown', (e) => { pressedHere = e.target === overlay; });
+                overlay.addEventListener('pointerup', (e) => { if (e.target !== overlay) pressedHere = false; });
                 overlay.addEventListener('click', (e) => {
-                    if (pressedHere && e.target === overlay) dismiss();
+                    const shouldDismiss = pressedHere && e.target === overlay;
+                    pressedHere = false;
+                    if (shouldDismiss) dismiss();
                 });
             },
 
@@ -3194,8 +3197,11 @@
                 });
                 let pressedHere = false;
                 overlay.addEventListener('pointerdown', (e) => { pressedHere = e.target === overlay; });
+                overlay.addEventListener('pointerup', (e) => { if (e.target !== overlay) pressedHere = false; });
                 overlay.addEventListener('click', (e) => {
-                    if (pressedHere && e.target === overlay) dismiss();
+                    const shouldDismiss = pressedHere && e.target === overlay;
+                    pressedHere = false;
+                    if (shouldDismiss) dismiss();
                 });
                 return overlay;
             },
