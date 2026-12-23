@@ -4585,7 +4585,7 @@
     "message": "Saúde dos Seletores"
   },
   "feature_settingsProfiles_desc": {
-    "message": "Salvar, carregar, alternar, importar e exportar configurações nomeadas (ex.: Jogos / Trabalho / Música). Os controles aparecem no topo do painel de configurações quando ativado."
+    "message": "Salve suas configurações com um nome, como Trabalho ou Música, e alterne entre elas aqui mesmo."
   },
   "feature_settingsProfiles_name": {
     "message": "Perfis de Configuração"
@@ -7183,7 +7183,7 @@
     "message": "O painel de configurações não carregou. Recarregue a página para tentar de novo."
   },
   "settingsProfileAppliedTpl": {
-    "message": "Perfil aplicado: {name}. Recarregando…"
+    "message": "Perfil ativado: {name}"
   },
   "settingsProfileDeletedTpl": {
     "message": "Perfil excluído: {name}"
@@ -7191,14 +7191,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "Perfil não encontrado: {name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "Perfil renomeado: {name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "Perfil salvo: {name}"
+  },
+  "settingsProfileUndone": {
+    "message": "Desfeito"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "Usando {name}."
+  },
+  "settingsProfilesApply": {
+    "message": "Aplicar"
+  },
+  "settingsProfilesCancel": {
+    "message": "Cancelar"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "Usando {name}, com alterações ainda não salvas nele."
+  },
+  "settingsProfilesDelete": {
+    "message": "Excluir"
+  },
+  "settingsProfilesEmpty": {
+    "message": "Ainda não há perfis. Dê um nome às configurações atuais para salvá-las como um."
   },
   "settingsProfilesImportedTplOne": {
     "message": "{count} perfil importado"
   },
   "settingsProfilesImportedTplOther": {
     "message": "{count} perfis importados"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "Digite um nome de até 64 caracteres, sem <, > ou \\."
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "Nome para estas configurações"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "Você já tem um perfil com esse nome."
+  },
+  "settingsProfilesNewName": {
+    "message": "Nome do novo perfil"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "Escolha um perfil e clique em Aplicar para usá-lo."
+  },
+  "settingsProfilesPick": {
+    "message": "Perfis salvos"
+  },
+  "settingsProfilesRename": {
+    "message": "Renomear"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "Novo nome para {name}"
+  },
+  "settingsProfilesSave": {
+    "message": "Salvar"
+  },
+  "settingsProfilesUpdate": {
+    "message": "Salvar alterações"
   },
   "settingsRangeSettingFallback": {
     "message": "Configuração de intervalo"

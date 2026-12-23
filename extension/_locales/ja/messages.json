@@ -4585,7 +4585,7 @@
     "message": "セレクターヘルス"
   },
   "feature_settingsProfiles_desc": {
-    "message": "名前付き設定プロファイルの保存、読み込み、切り替え、インポート、エクスポート（例: ゲーミング / 仕事 / 音楽）。有効にすると設定パネルの上部にコントロールが表示されます。"
+    "message": "設定に「仕事」や「音楽」などの名前を付けて保存し、ここで切り替えられます。"
   },
   "feature_settingsProfiles_name": {
     "message": "設定プロファイル"
@@ -7183,7 +7183,7 @@
     "message": "設定パネルを読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
   },
   "settingsProfileAppliedTpl": {
-    "message": "プロファイルを適用しました: {name}。再読み込みしています…"
+    "message": "{name} に切り替えました"
   },
   "settingsProfileDeletedTpl": {
     "message": "プロファイルを削除しました: {name}"
@@ -7191,14 +7191,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "プロファイルが見つかりません: {name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "プロファイル名を変更しました: {name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "プロファイルを保存しました: {name}"
+  },
+  "settingsProfileUndone": {
+    "message": "元に戻しました"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "{name} を使用中です。"
+  },
+  "settingsProfilesApply": {
+    "message": "適用"
+  },
+  "settingsProfilesCancel": {
+    "message": "キャンセル"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "{name} を使用中です。未保存の変更があります。"
+  },
+  "settingsProfilesDelete": {
+    "message": "削除"
+  },
+  "settingsProfilesEmpty": {
+    "message": "プロファイルはまだありません。今の設定に名前を付けて保存しましょう。"
   },
   "settingsProfilesImportedTplOne": {
     "message": "{count} 件のプロファイルを読み込みました"
   },
   "settingsProfilesImportedTplOther": {
     "message": "{count} 件のプロファイルを読み込みました"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "64 文字以内で入力してください。<、>、\\ は使えません。"
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "この設定の名前"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "同じ名前のプロファイルがすでにあります。"
+  },
+  "settingsProfilesNewName": {
+    "message": "新しいプロファイル名"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "プロファイルを選んで「適用」を押すと切り替わります。"
+  },
+  "settingsProfilesPick": {
+    "message": "保存済みプロファイル"
+  },
+  "settingsProfilesRename": {
+    "message": "名前を変更"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "{name} の新しい名前"
+  },
+  "settingsProfilesSave": {
+    "message": "保存"
+  },
+  "settingsProfilesUpdate": {
+    "message": "変更を保存"
   },
   "settingsRangeSettingFallback": {
     "message": "スライダー設定"

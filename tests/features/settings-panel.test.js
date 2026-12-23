@@ -1582,3 +1582,82 @@ test('an import and its Undo hand every imported list to the page, marked-watche
         }
     });
 });
+
+test('Settings Profiles draws its picker in its own card and keeps a refused name in the box', async (t) => {
+    const settings = { settingsProfiles: true };
+    const saved = new Map();
+    const calls = [];
+    let active = 'default';
+    const profiles = {
+        id: 'settingsProfiles', name: 'Settings Profiles', group: 'Advanced', type: 'checkbox',
+        names: () => [...saved.keys()].sort(),
+        _activeName: () => active,
+        isChanged: () => settings.touched === true,
+        nameProblem: (name, renaming) => (/[<>]/.test(name) ? 'invalid' : renaming !== null && saved.has(name) && name !== renaming ? 'taken' : null),
+        save: async (name) => { calls.push(['save', name]); saved.set(name, 1); active = name; return true; },
+        load: async (name) => { calls.push(['load', name]); active = name; return true; },
+        rename: async (from, to) => { calls.push(['rename', from, to]); saved.delete(from); saved.set(to, 1); active = to; return true; },
+        delete: async (name) => { calls.push(['delete', name]); saved.delete(name); active = 'default'; return true; }
+    };
+    const element = globalThis.Element;
+    globalThis.Element = class { static [Symbol.hasInstance](value) { return !!value?.tagName; } };
+    t.after(() => { if (element === undefined) delete globalThis.Element; else globalThis.Element = element; });
+    await buildRealPanel([profiles], settings, {
+        async act(doc, runtime) {
+            const box = doc.querySelector('.ytkit-profiles');
+            assert.ok(box, 'the card holds the controls its description names');
+            const [form] = box.querySelectorAll('form');
+            const [input] = box.querySelectorAll('input');
+            input.select = () => {};
+            const [select] = box.querySelectorAll('select');
+            const hint = box.querySelector('.ytkit-profiles__hint');
+            const status = box.querySelector('.ytkit-profiles__status');
+            const press = (label) => {
+                const button = box.querySelectorAll('button').find((node) => node.textContent === label && node.type === 'button');
+                return button.onclick();
+            };
+            const submit = async (value) => {
+                input.value = value;
+                for (const handler of form.listeners.get('submit')) await handler({ preventDefault() {} });
+            };
+
+            assert.match(status.textContent, /No profiles yet/);
+            await submit('a<b');
+            assert.equal(calls.length, 0);
+            assert.equal(input.value, 'a<b');
+            assert.equal(hint.hidden, false);
+            assert.match(hint.textContent, /64 characters/);
+
+            await submit('Work');
+            await submit('Music');
+            assert.equal(input.value, '');
+            assert.equal(hint.hidden, true);
+            assert.deepEqual(select.children.map((option) => option.value), ['Music', 'Work']);
+            assert.equal(status.textContent, 'Using Music.');
+
+            select.value = 'Work';
+            await press('Apply');
+            assert.deepEqual(calls.at(-1), ['load', 'Work']);
+            assert.equal(status.textContent, 'Using Work.');
+
+            // A switch flipped elsewhere in the panel reaches the picker.
+            settings.touched = true;
+            runtime.updateAllToggleStates();
+            assert.equal(status.textContent, 'Using Work, with changes not saved to it.');
+            settings.touched = false;
+
+            press('Rename');
+            await submit('Music');
+            assert.match(hint.textContent, /already have a profile/);
+            await submit('Desk');
+            assert.deepEqual(calls.at(-1), ['rename', 'Work', 'Desk']);
+            await press('Delete');
+            assert.deepEqual(calls.at(-1), ['delete', 'Desk']);
+            assert.deepEqual(select.children.map((option) => option.value), ['Music']);
+
+            settings.settingsProfiles = false;
+            runtime.updateAllToggleStates();
+            assert.equal(box.hidden, true, 'turning the setting off puts the controls away');
+        }
+    });
+});

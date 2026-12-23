@@ -4585,7 +4585,7 @@
     "message": "选择器健康度"
   },
   "feature_settingsProfiles_desc": {
-    "message": "保存、加载、切换、导入和导出命名的设置配置（例如游戏/工作/音乐）。启用后控件出现在设置面板顶部。"
+    "message": "用“工作”“音乐”等名称保存设置，并直接在这里切换。"
   },
   "feature_settingsProfiles_name": {
     "message": "设置配置文件"
@@ -7183,7 +7183,7 @@
     "message": "设置面板未能加载。请重新加载页面后重试。"
   },
   "settingsProfileAppliedTpl": {
-    "message": "已应用配置：{name}。正在重新加载…"
+    "message": "已切换到 {name}"
   },
   "settingsProfileDeletedTpl": {
     "message": "已删除配置：{name}"
@@ -7191,14 +7191,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "找不到配置：{name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "配置已重命名：{name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "已保存配置：{name}"
+  },
+  "settingsProfileUndone": {
+    "message": "已撤销"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "正在使用 {name}。"
+  },
+  "settingsProfilesApply": {
+    "message": "应用"
+  },
+  "settingsProfilesCancel": {
+    "message": "取消"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "正在使用 {name}，有更改尚未保存到其中。"
+  },
+  "settingsProfilesDelete": {
+    "message": "删除"
+  },
+  "settingsProfilesEmpty": {
+    "message": "还没有配置。给当前设置起个名字即可保存。"
   },
   "settingsProfilesImportedTplOne": {
     "message": "已导入 {count} 个配置"
   },
   "settingsProfilesImportedTplOther": {
     "message": "已导入 {count} 个配置"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "请输入不超过 64 个字符的名称，不能包含 <、> 或 \\。"
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "为当前设置命名"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "已有同名配置。"
+  },
+  "settingsProfilesNewName": {
+    "message": "新配置名称"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "选择一个配置并点击“应用”即可切换。"
+  },
+  "settingsProfilesPick": {
+    "message": "已保存的配置"
+  },
+  "settingsProfilesRename": {
+    "message": "重命名"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "{name} 的新名称"
+  },
+  "settingsProfilesSave": {
+    "message": "保存"
+  },
+  "settingsProfilesUpdate": {
+    "message": "保存更改"
   },
   "settingsRangeSettingFallback": {
     "message": "范围设置"

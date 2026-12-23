@@ -1051,6 +1051,43 @@ html:not([dark]) .ytkit-feature-card--degraded .ytkit-feature-badge[data-tone="w
     box-shadow: var(--ytkit-focus-ring);
 }
 
+.ytkit-profiles {
+    display: grid;
+    gap: 8px;
+}
+
+.ytkit-profiles__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ytkit-profiles__field {
+    flex: 1 1 150px;
+    min-width: 0;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 6px;
+    background: var(--ytkit-v3-surface);
+    color: var(--ytkit-v3-text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.ytkit-profiles__field[aria-invalid] {
+    border-color: #f87171;
+}
+
+.ytkit-profiles__status,
+.ytkit-profiles__hint {
+    margin: 0;
+    color: var(--ytkit-text-secondary);
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
 .ytkit-textarea-card {
     grid-template-columns: 1fr;
 }
@@ -5601,8 +5638,9 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 
         card.appendChild(featureMain);
 
-        if (typeof f.render === 'function') {
-            const custom = f.render(card);
+        const cardControls = f.id === 'settingsProfiles' ? buildProfileControls : f.render?.bind(f);
+        if (typeof cardControls === 'function') {
+            const custom = cardControls(f.id === 'settingsProfiles' ? f : card);
             if (custom instanceof Element) {
                 custom.classList.add('ytkit-feature-custom');
                 card.appendChild(custom);
@@ -5767,7 +5805,127 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
         return card;
     }
 
+    // Settings Profiles: the picker in the setting's own card, shown while it's
+    // on. The feature in ytkit.js does the work and offers the undo; this only
+    // draws it, and redraws when a setting moves (updateAllToggleStates).
+    function buildProfileControls(profiles) {
+        const make = (tag, className, props = {}) => Object.assign(document.createElement(tag), { className }, props);
+        const button = (text, onClick) => make('button', 'ytkit-selector-health__btn', { type: 'button', textContent: text, onclick: onClick });
+        const box = make('div', 'ytkit-profiles');
+        box.dataset.followsSetting = 'settingsProfiles';
+        box.hidden = appState.settings.settingsProfiles !== true;
+
+        const status = make('p', 'ytkit-profiles__status');
+        status.setAttribute('role', 'status');
+        const select = make('select', 'ytkit-profiles__field');
+        select.setAttribute('aria-label', t('settingsProfilesPick', 'Saved profiles'));
+        const act = (work) => async () => {
+            box.setAttribute('aria-busy', 'true');
+            try {
+                await work(select.value);
+            } finally {
+                box.removeAttribute('aria-busy');
+                refresh();
+                // The button just pressed is now off or gone.
+                (profiles.names().length ? select : input).focus();
+            }
+        };
+        const applyBtn = button(t('settingsProfilesApply', 'Apply'), act((name) => profiles.load(name)));
+        applyBtn.classList.add('ytkit-selector-health__btn--primary');
+        const updateBtn = button(t('settingsProfilesUpdate', 'Save changes'), act((name) => profiles.save(name)));
+        const renameBtn = button(t('settingsProfilesRename', 'Rename'), () => setRenaming(select.value));
+        const deleteBtn = button(t('settingsProfilesDelete', 'Delete'), act((name) => profiles.delete(name)));
+        const pickRow = make('div', 'ytkit-profiles__row');
+        pickRow.append(select, applyBtn);
+        const actions = make('div', 'ytkit-selector-health__actions');
+        actions.append(updateBtn, renameBtn, deleteBtn);
+
+        // One box for both a new name and a rename.
+        const form = make('form', 'ytkit-profiles__row');
+        const input = make('input', 'ytkit-profiles__field', {
+            type: 'text', maxLength: 64, autocomplete: 'off',
+            placeholder: t('settingsProfilesNamePlaceholder', 'Name for these settings')
+        });
+        input.setAttribute('aria-describedby', 'ytkit-profiles-hint');
+        const submit = make('button', 'ytkit-selector-health__btn', { type: 'submit' });
+        const cancelBtn = button(t('settingsProfilesCancel', 'Cancel'), () => { setRenaming(null); renameBtn.focus(); });
+        form.append(input, submit, cancelBtn);
+        const hint = make('p', 'ytkit-profiles__hint', { id: 'ytkit-profiles-hint', hidden: true });
+        hint.setAttribute('role', 'alert');
+        const showProblem = (problem) => {
+            hint.hidden = !problem;
+            input.toggleAttribute('aria-invalid', !!problem);
+            if (problem) input.setAttribute('aria-invalid', 'true');
+            hint.textContent = !problem ? '' : problem === 'taken'
+                ? t('settingsProfilesNameTaken', 'You already have a profile with that name.')
+                : t('settingsProfilesNameInvalid', 'Type a name of up to 64 characters, without <, > or \\.');
+        };
+
+        let renaming = null;
+        function setRenaming(name) {
+            renaming = name;
+            input.value = name || '';
+            showProblem(null);
+            refresh();
+            if (name) { input.focus(); input.select(); }
+        }
+        input.addEventListener('input', () => showProblem(null));
+        input.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || renaming === null) return;
+            event.stopPropagation();
+            cancelBtn.click();
+        });
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const problem = profiles.nameProblem(input.value, renaming);
+            showProblem(problem);
+            if (problem) { input.focus(); return; }
+            const name = input.value.trim();
+            const done = renaming === null ? await profiles.save(name) : await profiles.rename(renaming, name);
+            if (!done) return;
+            setRenaming(null);
+            select.value = name;
+            refresh();
+            select.focus();
+        });
+
+        function refresh() {
+            const names = profiles.names();
+            const active = profiles._activeName();
+            const shown = Array.from(select.children, (option) => option.value);
+            if (shown.join('\n') !== names.join('\n')) {
+                const picked = names.includes(select.value) ? select.value : active;
+                select.replaceChildren(...names.map((name) => make('option', '', { value: name, textContent: name })));
+                if (names.includes(picked)) select.value = picked;
+            }
+            const using = names.includes(active);
+            const changed = using && profiles.isChanged(active);
+            const status_ = !names.length
+                ? t('settingsProfilesEmpty', 'No profiles yet. Name your current settings to save them as one.')
+                : !using ? t('settingsProfilesNoneActive', 'Pick a profile and press Apply to switch to it.')
+                    : (changed ? t('settingsProfilesChangedTpl', 'Using {name}, with changes not saved to it.')
+                        : t('settingsProfilesActiveTpl', 'Using {name}.')).replace('{name}', () => active);
+            if (status.textContent !== status_) status.textContent = status_;
+            pickRow.hidden = actions.hidden = !names.length || renaming !== null;
+            updateBtn.hidden = !(changed && select.value === active);
+            applyBtn.disabled = using && !changed && select.value === active;
+            cancelBtn.hidden = renaming === null;
+            input.setAttribute('aria-label', renaming === null
+                ? t('settingsProfilesNewName', 'New profile name')
+                : t('settingsProfilesRenameTpl', 'New name for {name}').replace('{name}', () => renaming));
+            submit.textContent = renaming === null ? t('settingsProfilesSave', 'Save') : t('settingsProfilesRename', 'Rename');
+        }
+        select.addEventListener('change', refresh);
+        box._ytkitRefresh = refresh;
+        box.append(status, pickRow, actions, form, hint);
+        refresh();
+        return box;
+    }
+
 function updateAllToggleStates() {
+        document.querySelectorAll('.ytkit-feature-custom').forEach((controls) => {
+            if (appState.settings[controls.dataset.followsSetting] !== false) controls._ytkitRefresh?.();
+        });
         globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(document, appState.settings, t);
         // A card note about another setting (Video Loop Button's Player Dock
         // note) shows while that setting is on. Every refresh re-reads it, so

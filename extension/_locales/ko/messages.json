@@ -4585,7 +4585,7 @@
     "message": "셀렉터 상태"
   },
   "feature_settingsProfiles_desc": {
-    "message": "명명된 설정 구성(예: 게임 / 작업 / 음악)을 저장, 로드, 전환, 가져오기, 내보내기합니다. 활성화하면 설정 패널 상단에 컨트롤이 나타납니다."
+    "message": "설정을 업무나 음악 같은 이름으로 저장하고 바로 여기서 전환하세요."
   },
   "feature_settingsProfiles_name": {
     "message": "설정 프로필"
@@ -7183,7 +7183,7 @@
     "message": "설정 패널을 불러오지 못했습니다. 페이지를 새로고침한 후 다시 시도하세요."
   },
   "settingsProfileAppliedTpl": {
-    "message": "프로필 적용됨: {name}. 다시 불러오는 중…"
+    "message": "{name}(으)로 전환했습니다"
   },
   "settingsProfileDeletedTpl": {
     "message": "프로필 삭제됨: {name}"
@@ -7191,14 +7191,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "프로필을 찾을 수 없음: {name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "프로필 이름을 바꿨습니다: {name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "프로필 저장됨: {name}"
+  },
+  "settingsProfileUndone": {
+    "message": "실행 취소했습니다"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "{name} 사용 중입니다."
+  },
+  "settingsProfilesApply": {
+    "message": "적용"
+  },
+  "settingsProfilesCancel": {
+    "message": "취소"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "{name} 사용 중이며, 저장하지 않은 변경사항이 있습니다."
+  },
+  "settingsProfilesDelete": {
+    "message": "삭제"
+  },
+  "settingsProfilesEmpty": {
+    "message": "아직 프로필이 없습니다. 현재 설정에 이름을 붙여 저장하세요."
   },
   "settingsProfilesImportedTplOne": {
     "message": "프로필 {count}개를 가져왔습니다"
   },
   "settingsProfilesImportedTplOther": {
     "message": "프로필 {count}개를 가져왔습니다"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "64자 이내로 입력하세요. <, >, \\ 는 쓸 수 없습니다."
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "이 설정의 이름"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "같은 이름의 프로필이 이미 있습니다."
+  },
+  "settingsProfilesNewName": {
+    "message": "새 프로필 이름"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "프로필을 고르고 적용을 누르면 전환됩니다."
+  },
+  "settingsProfilesPick": {
+    "message": "저장된 프로필"
+  },
+  "settingsProfilesRename": {
+    "message": "이름 변경"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "{name}의 새 이름"
+  },
+  "settingsProfilesSave": {
+    "message": "저장"
+  },
+  "settingsProfilesUpdate": {
+    "message": "변경사항 저장"
   },
   "settingsRangeSettingFallback": {
     "message": "범위 설정"

@@ -4585,7 +4585,7 @@
     "message": "صحة المحدِّدات"
   },
   "feature_settingsProfiles_desc": {
-    "message": "حفظ وتحميل وتبديل واستيراد وتصدير تكوينات إعدادات مسمّاة (مثلاً ألعاب / عمل / موسيقى). تظهر عناصر التحكم في أعلى لوحة الإعدادات عند التفعيل."
+    "message": "احفظ إعداداتك باسم، مثل العمل أو الموسيقى، وبدّل بينها من هنا مباشرة."
   },
   "feature_settingsProfiles_name": {
     "message": "ملفات الإعدادات"
@@ -7183,7 +7183,7 @@
     "message": "لم يتم تحميل لوحة الإعدادات. أعد تحميل الصفحة للمحاولة مرة أخرى."
   },
   "settingsProfileAppliedTpl": {
-    "message": "تم تطبيق الملف: {name}. جارٍ إعادة التحميل…"
+    "message": "تم التبديل إلى {name}"
   },
   "settingsProfileDeletedTpl": {
     "message": "تم حذف الملف: {name}"
@@ -7191,14 +7191,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "لم يُعثر على الملف: {name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "تمت إعادة تسمية الملف: {name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "تم حفظ الملف: {name}"
+  },
+  "settingsProfileUndone": {
+    "message": "تم التراجع"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "قيد الاستخدام: {name}."
+  },
+  "settingsProfilesApply": {
+    "message": "تطبيق"
+  },
+  "settingsProfilesCancel": {
+    "message": "إلغاء"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "قيد الاستخدام: {name}، مع تغييرات لم تُحفظ فيه."
+  },
+  "settingsProfilesDelete": {
+    "message": "حذف"
+  },
+  "settingsProfilesEmpty": {
+    "message": "لا توجد ملفات بعد. سمِّ إعداداتك الحالية لحفظها كملف."
   },
   "settingsProfilesImportedTplOne": {
     "message": "تم استيراد ملف واحد ({count})"
   },
   "settingsProfilesImportedTplOther": {
     "message": "تم استيراد {count} ملفات"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "اكتب اسمًا لا يزيد على 64 حرفًا ومن دون < أو > أو \\."
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "اسم لهذه الإعدادات"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "لديك بالفعل ملف بهذا الاسم."
+  },
+  "settingsProfilesNewName": {
+    "message": "اسم الملف الجديد"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "اختر ملفًا واضغط على تطبيق للتبديل إليه."
+  },
+  "settingsProfilesPick": {
+    "message": "ملفات الإعدادات المحفوظة"
+  },
+  "settingsProfilesRename": {
+    "message": "إعادة تسمية"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "اسم جديد لـ {name}"
+  },
+  "settingsProfilesSave": {
+    "message": "حفظ"
+  },
+  "settingsProfilesUpdate": {
+    "message": "حفظ التغييرات"
   },
   "settingsRangeSettingFallback": {
     "message": "إعداد نطاق"

@@ -1107,7 +1107,7 @@ This generated knowledgebase documents all **508 user-facing settings** in the c
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
 | <a id="setting-sidebarOrder"></a><strong>Sidebar order</strong><br><code>sidebarOrder</code> | Stores the user-defined settings-sidebar category order; null uses the shipped order. | Default: None until customized | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v0.1.0</code> |
-| <a id="setting-settingsProfiles"></a><strong>Settings Profiles</strong><br><code>settingsProfiles</code> | Save, load, switch, import, and export named setting configurations (e.g. Gaming / Work / Music). Controls appear at the top of the settings panel when enabled. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-settingsProfiles"></a><strong>Settings Profiles</strong><br><code>settingsProfiles</code> | Save your settings under a name, like Work or Music, and switch between them right here. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-featureSchedules"></a><strong>Feature schedules</strong><br><code>featureSchedules</code> | Maps a feature id to an optional active window ({ start, end, days, enabled }) evaluated against the local clock, so a toggle can switch itself on during focus hours and hand back your previous value when the window closes. | Default: Empty object | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v4.69.0</code> |
 | <a id="setting-privacyDataFlowPanel"></a><strong>Privacy data flow panel</strong><br><code>privacyDataFlowPanel</code> | Shows the popup data-flow inspector with every API origin and removable runtime host grant. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-syncSettings"></a><strong>Sync settings</strong><br><code>syncSettings</code> | Opts the extension into browser-account sync for the bounded safe preference and Video Hider payload. | Default: Off | Extension only<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.59.1</code> |
@@ -1482,7 +1482,7 @@ Most controls live in the settings panel; a few advanced flows are exposed only 
 | `window.__ytkitSearchTranscripts(query)` | Full-text search over the local IndexedDB transcript index (`researchTranscriptIndex` setting). Returns up to 200 hits. |
 | `window.__ytkitClearTranscriptIndex()` | Wipe the local transcript index. |
 | `window.__ytkitDiagnostics.download()` | Download a JSON bug report containing the diagnostic log ring buffer, selector-health snapshot, and active feature list. |
-| `window.__ytkitProfiles` | Settings profile manager, `.save(name)`, `.load(name)`, `.delete(name)`, `.export()`, `.import(json)`. |
+| `window.__ytkitProfiles` | Settings profile manager, `.save(name)`, `.load(name)`, `.rename(from, to)`, `.delete(name)`, `.exportJson()`, `.importJson(text)`. |
 | `window.__ytkitAnnounce(message)` | Push a string into the polite screen-reader live region (requires `globalAriaLiveRegion`). |
 
 ---

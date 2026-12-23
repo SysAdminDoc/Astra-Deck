@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Give Settings Profiles the controls its description promises
-  Why: Turning it on does nothing a user can see.
-  Evidence: `extension/ytkit.js:30945-31100` publishes an object and draws no controls. README repeats the promise.
-  Touches: `extension/features/settings-panel/index.js`, `extension/ytkit.js`, 11 locales, a new panel test.
-  Acceptance: With the setting on, the panel shows a profile picker with save, apply, rename and delete. Applying one updates live settings, offers undo, and survives a reload.
-  Complexity: M
-
 - [ ] P1: Show the Watch Time totals
   Why: The tracker records time and never displays it.
   Evidence: `getStatsHtml()` at `extension/ytkit.js:20626` has no caller.

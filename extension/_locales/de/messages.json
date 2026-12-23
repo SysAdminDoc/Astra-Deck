@@ -4585,7 +4585,7 @@
     "message": "Selektorzustand"
   },
   "feature_settingsProfiles_desc": {
-    "message": "Benannte Einstellungskonfigurationen speichern, laden, wechseln, importieren und exportieren (z. B. Gaming / Arbeit / Musik). Steuerelemente erscheinen oben im Einstellungspanel, wenn aktiviert."
+    "message": "Speichere deine Einstellungen unter einem Namen wie Arbeit oder Musik und wechsle gleich hier zwischen ihnen."
   },
   "feature_settingsProfiles_name": {
     "message": "Einstellungsprofile"
@@ -7183,7 +7183,7 @@
     "message": "Das Einstellungsfenster wurde nicht geladen. Lade die Seite neu, um es erneut zu versuchen."
   },
   "settingsProfileAppliedTpl": {
-    "message": "Profil angewendet: {name}. Wird neu geladen…"
+    "message": "Zu {name} gewechselt"
   },
   "settingsProfileDeletedTpl": {
     "message": "Profil gelöscht: {name}"
@@ -7191,14 +7191,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "Profil nicht gefunden: {name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "Profil umbenannt: {name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "Profil gespeichert: {name}"
+  },
+  "settingsProfileUndone": {
+    "message": "Rückgängig gemacht"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "{name} ist aktiv."
+  },
+  "settingsProfilesApply": {
+    "message": "Anwenden"
+  },
+  "settingsProfilesCancel": {
+    "message": "Abbrechen"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "{name} ist aktiv, mit Änderungen, die nicht darin gespeichert sind."
+  },
+  "settingsProfilesDelete": {
+    "message": "Löschen"
+  },
+  "settingsProfilesEmpty": {
+    "message": "Noch keine Profile. Gib deinen aktuellen Einstellungen einen Namen, um sie als Profil zu speichern."
   },
   "settingsProfilesImportedTplOne": {
     "message": "{count} Profil importiert"
   },
   "settingsProfilesImportedTplOther": {
     "message": "{count} Profile importiert"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "Gib einen Namen mit höchstens 64 Zeichen ein, ohne <, > oder \\."
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "Name für diese Einstellungen"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "Du hast schon ein Profil mit diesem Namen."
+  },
+  "settingsProfilesNewName": {
+    "message": "Name des neuen Profils"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "Wähle ein Profil und klicke auf „Anwenden“, um dorthin zu wechseln."
+  },
+  "settingsProfilesPick": {
+    "message": "Gespeicherte Profile"
+  },
+  "settingsProfilesRename": {
+    "message": "Umbenennen"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "Neuer Name für {name}"
+  },
+  "settingsProfilesSave": {
+    "message": "Speichern"
+  },
+  "settingsProfilesUpdate": {
+    "message": "Änderungen speichern"
   },
   "settingsRangeSettingFallback": {
     "message": "Schiebereglereinstellung"

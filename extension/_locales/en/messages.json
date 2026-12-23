@@ -4606,7 +4606,7 @@
     "message": "Selector Health"
   },
   "feature_settingsProfiles_desc": {
-    "message": "Save, load, switch, import, and export named setting configurations (e.g. Gaming / Work / Music). Controls appear at the top of the settings panel when enabled."
+    "message": "Save your settings under a name, like Work or Music, and switch between them right here."
   },
   "feature_settingsProfiles_name": {
     "message": "Settings Profiles"
@@ -7229,7 +7229,7 @@
     "message": "The settings panel didn't load. Reload the page to try again."
   },
   "settingsProfileAppliedTpl": {
-    "message": "Applied profile: {name}. Reloading…"
+    "message": "Switched to {name}"
   },
   "settingsProfileDeletedTpl": {
     "message": "Profile deleted: {name}"
@@ -7237,14 +7237,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "Profile not found: {name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "Profile renamed: {name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "Profile saved: {name}"
+  },
+  "settingsProfileUndone": {
+    "message": "Undone"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "Using {name}."
+  },
+  "settingsProfilesApply": {
+    "message": "Apply"
+  },
+  "settingsProfilesCancel": {
+    "message": "Cancel"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "Using {name}, with changes not saved to it."
+  },
+  "settingsProfilesDelete": {
+    "message": "Delete"
+  },
+  "settingsProfilesEmpty": {
+    "message": "No profiles yet. Name your current settings to save them as one."
   },
   "settingsProfilesImportedTplOne": {
     "message": "Imported {count} profile"
   },
   "settingsProfilesImportedTplOther": {
     "message": "Imported {count} profiles"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "Type a name of up to 64 characters, without <, > or \\."
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "Name for these settings"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "You already have a profile with that name."
+  },
+  "settingsProfilesNewName": {
+    "message": "New profile name"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "Pick a profile and press Apply to switch to it."
+  },
+  "settingsProfilesPick": {
+    "message": "Saved profiles"
+  },
+  "settingsProfilesRename": {
+    "message": "Rename"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "New name for {name}"
+  },
+  "settingsProfilesSave": {
+    "message": "Save"
+  },
+  "settingsProfilesUpdate": {
+    "message": "Save changes"
   },
   "settingsRangeSettingFallback": {
     "message": "Range setting",

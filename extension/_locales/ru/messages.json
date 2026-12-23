@@ -4585,7 +4585,7 @@
     "message": "Состояние селекторов"
   },
   "feature_settingsProfiles_desc": {
-    "message": "Сохраняйте, загружайте, переключайте, импортируйте и экспортируйте именованные конфигурации настроек (например, Игры / Работа / Музыка). Элементы управления появляются вверху панели настроек при включении."
+    "message": "Сохраняйте настройки под названием, например «Работа» или «Музыка», и переключайтесь между ними прямо здесь."
   },
   "feature_settingsProfiles_name": {
     "message": "Профили настроек"
@@ -7183,7 +7183,7 @@
     "message": "Панель настроек не загрузилась. Перезагрузите страницу и попробуйте снова."
   },
   "settingsProfileAppliedTpl": {
-    "message": "Профиль применён: {name}. Перезагрузка…"
+    "message": "Включён профиль {name}"
   },
   "settingsProfileDeletedTpl": {
     "message": "Профиль удалён: {name}"
@@ -7191,14 +7191,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "Профиль не найден: {name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "Профиль переименован: {name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "Профиль сохранён: {name}"
+  },
+  "settingsProfileUndone": {
+    "message": "Отменено"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "Используется {name}."
+  },
+  "settingsProfilesApply": {
+    "message": "Применить"
+  },
+  "settingsProfilesCancel": {
+    "message": "Отмена"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "Используется {name}, есть несохранённые изменения."
+  },
+  "settingsProfilesDelete": {
+    "message": "Удалить"
+  },
+  "settingsProfilesEmpty": {
+    "message": "Профилей пока нет. Назовите текущие настройки, чтобы сохранить их как профиль."
   },
   "settingsProfilesImportedTplOne": {
     "message": "Импортирован профиль: {count}"
   },
   "settingsProfilesImportedTplOther": {
     "message": "Импортировано профилей: {count}"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "Введите название до 64 символов без <, > и \\."
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "Название для этих настроек"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "Профиль с таким названием уже есть."
+  },
+  "settingsProfilesNewName": {
+    "message": "Название нового профиля"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "Выберите профиль и нажмите «Применить», чтобы переключиться на него."
+  },
+  "settingsProfilesPick": {
+    "message": "Сохранённые профили"
+  },
+  "settingsProfilesRename": {
+    "message": "Переименовать"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "Новое название для {name}"
+  },
+  "settingsProfilesSave": {
+    "message": "Сохранить"
+  },
+  "settingsProfilesUpdate": {
+    "message": "Сохранить изменения"
   },
   "settingsRangeSettingFallback": {
     "message": "Настройка диапазона"

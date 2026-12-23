@@ -4585,7 +4585,7 @@
     "message": "Salute selettori"
   },
   "feature_settingsProfiles_desc": {
-    "message": "Salva, carica, cambia, importa ed esporta configurazioni di impostazioni con nome (es. Gaming / Lavoro / Musica). I controlli appaiono in cima al pannello impostazioni quando attivato."
+    "message": "Salva le impostazioni con un nome, come Lavoro o Musica, e passa dall'una all'altra proprio qui."
   },
   "feature_settingsProfiles_name": {
     "message": "Profili impostazioni"
@@ -7183,7 +7183,7 @@
     "message": "Il pannello delle impostazioni non è stato caricato. Ricarica la pagina per riprovare."
   },
   "settingsProfileAppliedTpl": {
-    "message": "Profilo applicato: {name}. Ricaricamento…"
+    "message": "Profilo attivo: {name}"
   },
   "settingsProfileDeletedTpl": {
     "message": "Profilo eliminato: {name}"
@@ -7191,14 +7191,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "Profilo non trovato: {name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "Profilo rinominato: {name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "Profilo salvato: {name}"
+  },
+  "settingsProfileUndone": {
+    "message": "Annullato"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "In uso: {name}."
+  },
+  "settingsProfilesApply": {
+    "message": "Applica"
+  },
+  "settingsProfilesCancel": {
+    "message": "Annulla"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "In uso: {name}, con modifiche non ancora salvate."
+  },
+  "settingsProfilesDelete": {
+    "message": "Elimina"
+  },
+  "settingsProfilesEmpty": {
+    "message": "Ancora nessun profilo. Dai un nome alle impostazioni attuali per salvarle come profilo."
   },
   "settingsProfilesImportedTplOne": {
     "message": "{count} profilo importato"
   },
   "settingsProfilesImportedTplOther": {
     "message": "{count} profili importati"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "Scrivi un nome di massimo 64 caratteri, senza <, > o \\."
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "Nome per queste impostazioni"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "Hai già un profilo con questo nome."
+  },
+  "settingsProfilesNewName": {
+    "message": "Nome del nuovo profilo"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "Scegli un profilo e premi Applica per usarlo."
+  },
+  "settingsProfilesPick": {
+    "message": "Profili salvati"
+  },
+  "settingsProfilesRename": {
+    "message": "Rinomina"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "Nuovo nome per {name}"
+  },
+  "settingsProfilesSave": {
+    "message": "Salva"
+  },
+  "settingsProfilesUpdate": {
+    "message": "Salva modifiche"
   },
   "settingsRangeSettingFallback": {
     "message": "Impostazione di intervallo"

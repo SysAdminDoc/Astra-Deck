@@ -4585,7 +4585,7 @@
     "message": "Santé des sélecteurs"
   },
   "feature_settingsProfiles_desc": {
-    "message": "Enregistrer, charger, changer, importer et exporter des configurations de paramètres nommées (ex. Gaming / Travail / Musique). Les contrôles apparaissent en haut du panneau de paramètres lorsqu'activé."
+    "message": "Enregistrez vos réglages sous un nom, comme Travail ou Musique, et passez de l'un à l'autre ici même."
   },
   "feature_settingsProfiles_name": {
     "message": "Profils de paramètres"
@@ -7183,7 +7183,7 @@
     "message": "Le panneau des paramètres ne s'est pas chargé. Rechargez la page pour réessayer."
   },
   "settingsProfileAppliedTpl": {
-    "message": "Profil appliqué : {name}. Rechargement…"
+    "message": "Profil {name} activé"
   },
   "settingsProfileDeletedTpl": {
     "message": "Profil supprimé : {name}"
@@ -7191,14 +7191,68 @@
   "settingsProfileNotFoundTpl": {
     "message": "Profil introuvable : {name}"
   },
+  "settingsProfileRenamedTpl": {
+    "message": "Profil renommé : {name}"
+  },
   "settingsProfileSavedTpl": {
     "message": "Profil enregistré : {name}"
+  },
+  "settingsProfileUndone": {
+    "message": "Annulé"
+  },
+  "settingsProfilesActiveTpl": {
+    "message": "{name} est actif."
+  },
+  "settingsProfilesApply": {
+    "message": "Appliquer"
+  },
+  "settingsProfilesCancel": {
+    "message": "Annuler"
+  },
+  "settingsProfilesChangedTpl": {
+    "message": "{name} est actif, avec des modifications qui n'y sont pas enregistrées."
+  },
+  "settingsProfilesDelete": {
+    "message": "Supprimer"
+  },
+  "settingsProfilesEmpty": {
+    "message": "Aucun profil pour l'instant. Donnez un nom à vos réglages actuels pour les enregistrer."
   },
   "settingsProfilesImportedTplOne": {
     "message": "{count} profil importé"
   },
   "settingsProfilesImportedTplOther": {
     "message": "{count} profils importés"
+  },
+  "settingsProfilesNameInvalid": {
+    "message": "Saisissez un nom de 64 caractères maximum, sans <, > ni \\."
+  },
+  "settingsProfilesNamePlaceholder": {
+    "message": "Nom pour ces réglages"
+  },
+  "settingsProfilesNameTaken": {
+    "message": "Vous avez déjà un profil portant ce nom."
+  },
+  "settingsProfilesNewName": {
+    "message": "Nom du nouveau profil"
+  },
+  "settingsProfilesNoneActive": {
+    "message": "Choisissez un profil et cliquez sur Appliquer pour l'utiliser."
+  },
+  "settingsProfilesPick": {
+    "message": "Profils enregistrés"
+  },
+  "settingsProfilesRename": {
+    "message": "Renommer"
+  },
+  "settingsProfilesRenameTpl": {
+    "message": "Nouveau nom pour {name}"
+  },
+  "settingsProfilesSave": {
+    "message": "Enregistrer"
+  },
+  "settingsProfilesUpdate": {
+    "message": "Enregistrer les modifications"
   },
   "settingsRangeSettingFallback": {
     "message": "Paramètre de plage"

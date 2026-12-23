@@ -7990,6 +7990,25 @@ const STORAGE_KEYS = Object.freeze({
         applyExternalSettingsUpdate({ source: 'preset-recipe', nextSettings });
     }
 
+    // Applying a whole set of settings (a saved profile, or its undo) isn't a
+    // preset being switched. Line the backup records up with it first, so no
+    // preset's init() or destroy() writes its own values over the new ones.
+    // Returns the way back.
+    function alignPresetBackups(nextSettings) {
+        const back = [];
+        if (typeof featureIndex === 'undefined') return () => {};
+        for (const feature of featureIndex.values()) {
+            if (!feature._RECIPE || typeof feature._readBackup !== 'function') continue;
+            const record = feature._readBackup();
+            const on = nextSettings?.[feature.settingKey || feature.id] === true;
+            if (on === !!record) continue;
+            if (on) feature._writeBackup(buildPresetRecipeUpdate(feature._RECIPE, feature.id).backup);
+            else feature._clearBackup();
+            back.push(() => (record ? feature._writeBackup(record) : feature._clearBackup()));
+        }
+        return () => back.forEach((step) => step());
+    }
+
     // The service worker persists an in-page save as {...stored, ...changes},
     // and chrome.storage hands it back with every object's keys sorted, so its
     // echo never matched the page's full snapshot byte for byte. Every echo
@@ -31013,10 +31032,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'settingsProfiles',
             name: t('feature_settingsProfiles_name', 'Settings Profiles'),
-            description: t('feature_settingsProfiles_desc', 'Save, load, switch, import, and export named setting configurations (e.g. Gaming / Work / Music). Controls appear at the top of the settings panel when enabled.'),
+            description: t('feature_settingsProfiles_desc', 'Save your settings under a name, like Work or Music, and switch between them right here.'),
             group: 'Advanced',
             icon: 'list-tree',
-            _ui: null,
 
             _profiles() {
                 return appState.settings._profiles && typeof appState.settings._profiles === 'object'
@@ -31051,58 +31069,128 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return projected;
             },
 
-            save(name) {
-                if (!name || typeof name !== 'string') return false;
-                name = name.trim();
-                if (!name) return false;
-                const profiles = { ...this._profiles() };
-                profiles[name] = this._snapshot('local');
-                appState.settings._profiles = profiles;
-                appState.settings._activeProfile = name;
-                settingsManager.save(appState.settings);
-                if (typeof showToast === 'function') showToast(t('settingsProfileSavedTpl', 'Profile saved: {name}').replace('{name}', () => name), '#22c55e');
+            names() {
+                return Object.keys(this._profiles())
+                    .sort((left, right) => left.localeCompare(right, globalThis.YTKitCore?.formatLocale?.()));
+            },
+
+            // Null when the name can be used, else 'invalid' or 'taken'.
+            nameProblem(name, renaming = null) {
+                const clean = String(name ?? '').trim();
+                const rule = globalThis.__YTKIT_SETTINGS_SCHEMA__?.findSettingEntry?.('_activeProfile')?.pattern;
+                if (!clean || !isSafeObjectKey(clean) || (rule && !new RegExp(rule).test(clean))) return 'invalid';
+                if (renaming !== null && clean !== renaming && Object.hasOwn(this._profiles(), clean)) return 'taken';
+                return null;
+            },
+
+            // A copy saved by an older version, brought up to date once. The
+            // picker compares on every change, and each migration is logged.
+            _migratedCopies: new WeakMap(),
+            _migrated(snapshot) {
+                if (!isPlainObject(snapshot)) return {};
+                if (!this._migratedCopies.has(snapshot)) {
+                    this._migratedCopies.set(snapshot, settingsManager._sanitize(
+                        settingsManager._migrate(settingsManager._sanitize(snapshot), 'settings-profile')));
+                }
+                return this._migratedCopies.get(snapshot);
+            },
+
+            // The settings a saved profile stands for. What isn't part of a
+            // profile (the other profiles, keys, today's watch time) stays as
+            // it is now, and so does this feature: its picker has to outlive
+            // the switch.
+            _settingsFor(name) {
+                const current = appState.settings;
+                const next = { ...settingsManager.defaults, ...this._migrated(this._profiles()[name]) };
+                for (const key of [...getProfileInternalKeys(), ...getProfileSecretKeys()]) {
+                    if (Object.hasOwn(current, key)) next[key] = current[key];
+                }
+                next.settingsProfiles = true;
+                // Never lower a stamp a newer build wrote: that would re-arm
+                // migrations it already ran.
+                next._settingsVersion = Math.max(settingsManager._normalizeVersion(current._settingsVersion), settingsManager.SETTINGS_VERSION);
+                return next;
+            },
+
+            // Whether the settings have moved on since the profile was saved.
+            isChanged(name) {
+                if (!Object.hasOwn(this._profiles(), name)) return false;
+                return getChangedSettingKeys(settingsEchoForm(this._settingsFor(name)), settingsEchoForm(appState.settings))
+                    .some((key) => !key.startsWith('_'));
+            },
+
+            async _commit(next) {
+                const saving = settingsManager.save(next);
+                applyExternalSettingsUpdate({ source: 'settings-profile', nextSettings: next });
+                return (await saving)?.ok !== false;
+            },
+
+            _toastWithUndo(message, undo) {
+                showToast(message, '#22c55e', {
+                    duration: 6,
+                    action: {
+                        text: t('toastActionUndo', 'Undo'),
+                        onClick: async () => {
+                            if (await undo()) showToast(t('settingsProfileUndone', 'Undone'), '#6b7280', { duration: 3, tone: 'neutral' });
+                        }
+                    }
+                });
+            },
+
+            // Save, rename and delete change only the list of profiles.
+            async _commitProfiles(profiles, active, message) {
+                const before = { _profiles: this._profiles(), _activeProfile: this._activeName() };
+                if (!await this._commit({ ...appState.settings, _profiles: profiles, _activeProfile: active })) return false;
+                this._toastWithUndo(message, () => this._commit({ ...appState.settings, ...before }));
                 return true;
             },
 
-            load(name) {
-                const profiles = this._profiles();
-                if (!profiles[name]) {
-                    if (typeof showToast === 'function') showToast(t('settingsProfileNotFoundTpl', 'Profile not found: {name}').replace('{name}', () => name), '#ef4444');
+            async save(name) {
+                if (this.nameProblem(name)) return false;
+                const clean = name.trim();
+                // Stamped, so applying it after an update can migrate it.
+                const snapshot = { ...this._snapshot('local'), _settingsVersion: settingsManager.SETTINGS_VERSION };
+                return this._commitProfiles({ ...this._profiles(), [clean]: snapshot }, clean,
+                    t('settingsProfileSavedTpl', 'Profile saved: {name}').replace('{name}', () => clean));
+            },
+
+            async load(name) {
+                if (!Object.hasOwn(this._profiles(), name)) {
+                    showToast(t('settingsProfileNotFoundTpl', 'Profile not found: {name}').replace('{name}', () => name), '#ef4444');
                     return false;
                 }
-                // Shallow-merge snapshot over defaults so missing keys get default values
-                // A snapshot from before schema v12 never held some of the look
-                // keys, which meant the old default rather than today's (#52).
-                const merged = {
-                    ...settingsManager.defaults,
-                    ...(settingsManager._normalizeVersion(profiles[name]?._settingsVersion) < 12
-                        ? (globalThis.__YTKIT_SETTINGS_SCHEMA__?.seedLegacyLookDefaults?.({ ...profiles[name] }) || profiles[name])
-                        : profiles[name])
-                };
-                merged._profiles = profiles;
-                merged._activeProfile = name;
-                // Mirror load(): preserve the highest known stamp instead of
-                // forcing the running version — applying a profile must not
-                // lower a stamp written by a newer build (that would re-arm
-                // forward migrations it already ran).
-                const snapshotVersion = settingsManager._normalizeVersion(profiles[name]?._settingsVersion);
-                const currentVersion = settingsManager._normalizeVersion(appState?.settings?._settingsVersion);
-                merged._settingsVersion = Math.max(snapshotVersion, currentVersion, settingsManager.SETTINGS_VERSION);
-                settingsManager.save(merged);
-                if (typeof showToast === 'function') showToast(t('settingsProfileAppliedTpl', 'Applied profile: {name}. Reloading…').replace('{name}', () => name), '#22c55e');
-                setTimeout(() => location.reload(), 600);
+                const before = { ...appState.settings };
+                const next = { ...this._settingsFor(name), _activeProfile: name };
+                const restorePresets = alignPresetBackups(next);
+                if (!await this._commit(next)) {
+                    restorePresets();
+                    return false;
+                }
+                this._toastWithUndo(t('settingsProfileAppliedTpl', 'Switched to {name}').replace('{name}', () => name), () => {
+                    restorePresets();
+                    return this._commit({ ...before, _profiles: this._profiles() });
+                });
                 return true;
             },
 
-            delete(name) {
+            async rename(name, nextName) {
+                const profiles = this._profiles();
+                if (!Object.hasOwn(profiles, name) || this.nameProblem(nextName, name)) return false;
+                const clean = nextName.trim();
+                if (clean === name) return true;
+                return this._commitProfiles(
+                    Object.fromEntries(Object.entries(profiles).map(([key, snapshot]) => [key === name ? clean : key, snapshot])),
+                    this._activeName() === name ? clean : this._activeName(),
+                    t('settingsProfileRenamedTpl', 'Profile renamed: {name}').replace('{name}', () => clean)
+                );
+            },
+
+            async delete(name) {
                 const profiles = { ...this._profiles() };
-                if (!profiles[name]) return false;
+                if (!Object.hasOwn(profiles, name)) return false;
                 delete profiles[name];
-                appState.settings._profiles = profiles;
-                if (this._activeName() === name) appState.settings._activeProfile = 'default';
-                settingsManager.save(appState.settings);
-                if (typeof showToast === 'function') showToast(t('settingsProfileDeletedTpl', 'Profile deleted: {name}').replace('{name}', () => name), '#f59e0b');
-                return true;
+                return this._commitProfiles(profiles, this._activeName() === name ? 'default' : this._activeName(),
+                    t('settingsProfileDeletedTpl', 'Profile deleted: {name}').replace('{name}', () => name));
             },
 
             exportJson(mode = this._profileMode()) {

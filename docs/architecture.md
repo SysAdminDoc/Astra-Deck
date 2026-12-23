@@ -27,7 +27,7 @@ This document orients a new contributor to the moving parts. It describes the v4
 
 These pieces communicate exclusively through three trust boundaries:
 
-- **Content script ↔ background service worker**, `chrome.runtime.sendMessage`. The worker handles 26 typed messages, all behind a `sender.id === runtime.id` check: `DOWNLOAD_FILE`, `EXT_COOKIE_LIST`, `EXT_FETCH`, `GET_SW_LIFECYCLE`, `NATIVE_MSG_GET_TOKEN`, `OPEN_URL`, `YTKIT_AI_CREDENTIAL_DELETE`, `YTKIT_AI_CREDENTIAL_SET`, `YTKIT_AI_CREDENTIAL_STATUS`, `YTKIT_AI_PROVIDER_READY`, `YTKIT_AI_SUMMARY_REQUEST`, `YTKIT_COBALT_REQUEST`, `YTKIT_COOKIE_HANDOFF`, `YTKIT_FETCH_FEATURE_DISABLE_FEED`, `YTKIT_FETCH_SELECTOR_ASSET`, `YTKIT_FILMOT_LOOKUP`, `YTKIT_GET_LOCALE_MESSAGES`, `YTKIT_MUTATE_SETTING`, `YTKIT_MUTATE_SETTINGS`, `YTKIT_REPLACE_SETTINGS`, `YTKIT_REQUEST_OPTIONAL_HOSTS`, `YTKIT_SYNC_STATUS`, `YTKIT_SYNC_UNDO`, `YTKIT_ZERO_AD_PAUSE_SESSION`, `YTKIT_ZERO_AD_RESUME_SESSION`, `YTKIT_ZERO_AD_STATUS`. `npm run check` fails if this list drifts from `extension/background.js`. Messages travelling the other way (`chrome.tabs.sendMessage` to a content script, e.g. `YTKIT_GET_SELECTOR_HEALTH`, `YTKIT_OPEN_PANEL`, `YTKIT_SETTING_CHANGED`, `YTKIT_SETTINGS_REPLACED`) are listed further down; they were previously mixed into this list, which made the worker's real surface look four names smaller than it is.
+- **Content script ↔ background service worker**, `chrome.runtime.sendMessage`. The worker handles 27 typed messages, all behind a `sender.id === runtime.id` check: `DOWNLOAD_FILE`, `EXT_COOKIE_LIST`, `EXT_FETCH`, `GET_SW_LIFECYCLE`, `NATIVE_MSG_GET_TOKEN`, `OPEN_URL`, `YTKIT_AI_CREDENTIAL_DELETE`, `YTKIT_AI_CREDENTIAL_SET`, `YTKIT_AI_CREDENTIAL_STATUS`, `YTKIT_AI_PROVIDER_READY`, `YTKIT_AI_SUMMARY_REQUEST`, `YTKIT_COBALT_REQUEST`, `YTKIT_COOKIE_HANDOFF`, `YTKIT_FETCH_FEATURE_DISABLE_FEED`, `YTKIT_FETCH_SELECTOR_ASSET`, `YTKIT_FILMOT_LOOKUP`, `YTKIT_GET_LOCALE_MESSAGES`, `YTKIT_MUTATE_SETTING`, `YTKIT_MUTATE_SETTINGS`, `YTKIT_OPEN_KEY_FORM`, `YTKIT_REPLACE_SETTINGS`, `YTKIT_REQUEST_OPTIONAL_HOSTS`, `YTKIT_SYNC_STATUS`, `YTKIT_SYNC_UNDO`, `YTKIT_ZERO_AD_PAUSE_SESSION`, `YTKIT_ZERO_AD_RESUME_SESSION`, `YTKIT_ZERO_AD_STATUS`. `npm run check` fails if this list drifts from `extension/background.js`. Messages travelling the other way (`chrome.tabs.sendMessage` to a content script, e.g. `YTKIT_GET_SELECTOR_HEALTH`, `YTKIT_OPEN_PANEL`, `YTKIT_SETTING_CHANGED`, `YTKIT_SETTINGS_REPLACED`) are listed further down; they were previously mixed into this list, which made the worker's real surface look four names smaller than it is.
 - **Extension ↔ Astra Downloader**, HTTP on `127.0.0.1:9751` (with five fallback ports 9761/9771/9781/9791/9851), bearer-token authenticated via `X-Auth-Token`, DNS-rebinding-defended via a Host header allowlist.
 - **Extension ↔ YouTube DOM**, selector packs in `extension/core/selector-packs/` (source-derived surface and alias counts below, capture-provenanced from `mhtml/*.mhtml`).
 
@@ -66,7 +66,7 @@ Toolbar popup (on demand)
     popup.html               Hero card + storage stats + data-flow panel
                              + selector-health dashboard + quick toggles
                              + schema overview (all source-derived schema keys editable).
-    Bundles                  16 core modules, listed in popup.html
+    Bundles                  17 core modules, listed in popup.html
                              Communicates with content scripts via
                              chrome.tabs.sendMessage.
 ```
@@ -197,7 +197,7 @@ Same as the CSS-only path through step 2, then:
 - **DevTools console (any YouTube tab):**
   - `ytkit.unsafe()`, exit safe mode (if you got there via `?ytkit=safe`).
   - `window.__ytkitDiagnostics.download()`, emit a JSON bug report with the diagnostic ring buffer, selector-health snapshot, and active feature list.
-  - `window.__ytkitProfiles.export()`, export settings to JSON.
+  - `window.__ytkitProfiles.exportJson()`, export saved profiles to JSON.
   - `window.__ytkitSearchTranscripts("query")`, search the local IndexedDB transcript index (requires `researchTranscriptIndex` setting).
 - **Service worker DevTools (`chrome://extensions` → Astra Deck → "service worker"):**
   - All EXT_FETCH proxy calls log here. Sender validation rejections log explicitly.
