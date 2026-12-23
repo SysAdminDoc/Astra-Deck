@@ -516,3 +516,47 @@ test('Disable Hover Preview runs the pause with its CSS and tears both down toge
         if (saved.location === undefined) delete globalThis.location; else globalThis.location = saved.location;
     }
 });
+
+test('Widen Search Bar grows the search area in the module and the inline fallback alike', () => {
+    const mod = require('../../extension/features/home-subs-css/index.js');
+    const css = mod.buildWidenSearchBarCss();
+    const center = cssRules(css).find((rule) => rule.selectors.includes('ytd-masthead #center'));
+    assert.ok(center, 'the search area itself must grow, YouTube caps it at 732px');
+    // YouTube's own rules use classes, so a plain element selector never wins.
+    assert.match(center.body, /^flex: 1 1 \d+px !important;$/);
+    // Negative margins pull the box under the logo and the header buttons.
+    assert.doesNotMatch(css, /margin[^;]*-\d/);
+
+    const ytkit = fs.readFileSync(path.join(__dirname, '..', '..', 'extension', 'ytkit.js'), 'utf8');
+    assert.ok(ytkit.includes(`|| \`${css}\``), 'the inline fallback must be the same rule');
+});
+
+/** Rules inside every `@media (max-width: Npx)` block that applies at `width`. */
+function narrowRules(css, width) {
+    const out = [];
+    for (const match of css.matchAll(/@media \(max-width: (\d+)px\) \{\n([\s\S]*?)\n {8}\}/g)) {
+        if (width <= Number(match[1])) out.push(...cssRules(match[2]));
+    }
+    return out;
+}
+
+test('header buttons fold on narrow windows so YouTube keeps its search box', () => {
+    const ytkit = fs.readFileSync(path.join(__dirname, '..', '..', 'extension', 'ytkit.js'), 'utf8');
+    const folded = (width) => narrowRules(ytkit, width)
+        .filter((rule) => rule.body.includes('display: none !important'))
+        .flatMap((rule) => rule.selectors)
+        .filter((selector) => selector.includes('.ytkit-hide-all-group'));
+    const label = '.ytkit-hide-all-group .ytkit-watch-action-btn__label';
+    const idle = '.ytkit-hide-all-group .ytkit-watch-action-btn:disabled';
+    const launcher = 'ytd-masthead:has(.ytkit-hide-all-group) .ytkit-ql-launcher';
+    const restore = '.ytkit-hide-all-group .ytkit-hide-all-restore-btn';
+
+    assert.deepEqual(folded(1100), []);
+    assert.deepEqual(folded(1000), [label]);
+    assert.deepEqual(folded(840), [label, idle]);
+    // The YouTube logo beside the launcher opens the same page.
+    assert.deepEqual(folded(760), [label, idle, launcher]);
+    assert.ok(folded(720).includes(restore));
+    // Hide All itself never goes away.
+    assert.ok(!folded(400).some((selector) => /ytkit-hide-all-btn$/.test(selector)));
+});

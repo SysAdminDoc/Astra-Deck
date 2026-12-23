@@ -8647,7 +8647,7 @@ const STORAGE_KEYS = Object.freeze({
         },
         cssFeature('widenSearchBar', 'Widen Search Bar', 'Expand the search bar to use more available space', 'Home / Subscriptions', 'search',
             (globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildWidenSearchBarCss && globalThis.YTKitFeatures.homeSubsCss.buildWidenSearchBarCss())
-            || `ytd-masthead yt-searchbox { margin-left: -180px; margin-right: -300px; }`),
+            || `ytd-masthead #center { flex: 1 1 732px !important; } ytd-masthead yt-searchbox { max-width: none !important; }`),
 
         // ─── v4.49.0 Wave 11 — external-userscript feature ingestion ───
         // Granular Guide (left-nav) item hiding. Mirrors hiddenChatElementsManager:
@@ -44937,6 +44937,50 @@ html:not([dark]) {
         .ytkit-hide-all-restore-btn .ytkit-watch-action-btn__icon {
             width: 16px;
             height: 16px;
+        }
+
+        /* Astra's header buttons take about 280px. On a narrow window that
+           squeezed YouTube's search box shut and put the buttons on top of its
+           search button, so the ones with another way in fold away first. */
+        @media (max-width: 1000px) {
+            .ytkit-hide-all-group .ytkit-watch-action-btn__label {
+                display: none !important;
+            }
+
+            ytd-masthead:has(.ytkit-hide-all-group) yt-searchbox {
+                margin-inline-start: 8px !important;
+            }
+        }
+
+        @media (max-width: 840px) {
+            .ytkit-hide-all-group .ytkit-watch-action-btn:disabled {
+                display: none !important;
+            }
+
+            .ytkit-hide-all-group .ytkit-watch-action-btn:disabled + .ytkit-watch-action-btn {
+                border-left: 0 !important;
+            }
+
+            ytd-masthead:has(.ytkit-hide-all-group) .ytSearchboxComponentInputBox {
+                margin-inline-start: 0 !important;
+            }
+        }
+
+        @media (max-width: 760px) {
+            ytd-masthead:has(.ytkit-hide-all-group) .ytkit-ql-launcher {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .ytkit-hide-all-group .ytkit-hide-all-restore-btn,
+            .ytkit-hide-all-group .ytkit-hide-all-remove-btn {
+                display: none !important;
+            }
+
+            .ytkit-hide-all-group .ytkit-hide-all-btn {
+                border-left: 0 !important;
+            }
         }
 
         .ytkit-watch-action-btn[data-state="busy"] .ytkit-watch-action-btn__icon svg,

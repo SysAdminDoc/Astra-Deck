@@ -29,8 +29,11 @@
         return '#voice-search-button';
     }
 
+    // YouTube caps the search area at 732px. Letting it grow fills the free
+    // space between the logo and the header buttons and can't run under them.
+    // The box's own cap only shows up while it's focused in the newer layout.
     function buildWidenSearchBarCss() {
-        return `ytd-masthead yt-searchbox { margin-left: -180px; margin-right: -300px; }`;
+        return `ytd-masthead #center { flex: 1 1 732px !important; } ytd-masthead yt-searchbox { max-width: none !important; }`;
     }
 
     // Signed in, YouTube's hover preview sits in ytd-app > #video-preview >

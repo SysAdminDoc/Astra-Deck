@@ -1742,7 +1742,7 @@ test('v4.43.0 home-subs-css helpers return CSS that the monolith inline fallback
     const cases = [
         ['buildHideCreateButtonCss', 'path[d^="M12 3a1 1 0 00-1 1v7H4"]'],
         ['buildHideVoiceSearchCss', '#voice-search-button'],
-        ['buildWidenSearchBarCss', 'margin-left: -180px'],
+        ['buildWidenSearchBarCss', 'flex: 1 1 732px !important'],
         ['buildDisablePlayOnHoverCss', 'ytd-moving-thumbnail-renderer'],
         ['buildFullWidthSubscriptionsCss', 'max-width: 100% !important'],
         ['buildHideSubscriptionOptionsCss', '.grid-subheader'],

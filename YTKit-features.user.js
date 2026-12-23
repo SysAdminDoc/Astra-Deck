@@ -5354,7 +5354,7 @@ __astraDeckRegistry["features/home-subs-css/index.js"] = function (globalThis, s
 		return '#voice-search-button';
 	}
 	function buildWidenSearchBarCss() {
-		return `ytd-masthead yt-searchbox{margin-left:-180px;margin-right:-300px}`;
+		return `ytd-masthead #center{flex:1 1 732px!important}ytd-masthead yt-searchbox{max-width:none!important}`;
 	}
 	function buildDisablePlayOnHoverCss() {
 		return `ytd-video-preview,ytd-video-preview-loader,#preview,#mouseover-overlay,ytd-moving-thumbnail-renderer,ytd-thumbnail-overlay-loading-preview-renderer{display:none!important}`;
@@ -23864,6 +23864,7 @@ __astraDeckRegistry["features/search-while-watching/index.js"] = function (globa
 	'use strict';
 	const SEARCH_INPUT_SELECTOR = [
 		'yt-searchbox input:not([type="file"])',
+		'yt-searchbox textarea',
 		'ytd-searchbox input#search',
 		'form[role="search"] input',
 		'input#search'
@@ -24092,6 +24093,7 @@ __astraDeckRegistry["features/search-while-watching/index.js"] = function (globa
 				_close(true);
 				return;
 			}
+			if (event.isComposing || event.keyCode === 229) return;
 			if (event.key !== 'Enter' || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
 			if (_isHeaderSearchInput(event.target)) _intercept(event, event.target);
 		}

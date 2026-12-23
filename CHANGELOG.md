@@ -41,6 +41,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Added full light-theme support for Studio Comments (`chat-style-comments`) so comment containers, headers, sort buttons, comment cards, reply threads, pinned/linked badges, creator-heart tooltips, comment search bars, and the composer placeholder render with light surfaces and readable contrast on Light YouTube even when Watch Restyle is off, while preserving hollow stroke-only SVG icons.
 - Fixed Player Dock hiding sibling Astra player controls in `.ytp-right-controls`: Sleep Timer, Local Summary, Transcript Q&A, Chapter Jump, Copy Chapters, Screenshot, A-B Loop, Pop-out, PiP, Stats, Frame Step, Subtitle Download, Visual Filters, AI Summary, and AI Handoff buttons now stay visible and aligned beside the dock (only the duplicate standalone Loop button stays hidden while the dock's Repeat button is active), and all 14 right-control injectors now prefer `#movie_player .ytp-right-controls` over the Home hover-preview player.
 - Replaced native `window.prompt()` in Subscription Groups rename (`_renameGroup`) with an accessible modal `<dialog>` reusing Astra Deck's dark/light group dialog styling, Enter/Escape/backdrop handling, blank-input validation, and focus restoration.
+- YouTube's search box stays usable in a narrow window. On Home and Subscriptions, Astra's header buttons squeezed it shut below about 820 pixels and then sat on top of the search button. Now the spare buttons fold away first.
+- Widen Search Bar works again. The box fills the free space between the logo and the header buttons.
+- Search While Watching works with the "Search or ask" box YouTube is trying on some accounts. Pressing Enter to pick a word in Japanese, Korean or Chinese no longer starts the search early.
 
 ## [4.114.0] (2026-12-21)
 
