@@ -3517,7 +3517,7 @@
     "message": "Скрыть тематический пункт «Трансляции»"
   },
   "feature_guideHide_live_name": {
-    "message": "Активно"
+    "message": "Трансляции"
   },
   "feature_guideHide_memberships_desc": {
     "message": "Скрыть пункт «Спонсорство»"
@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language} (переведено {percent} %)"
   },
   "languageDe": {
     "message": "Deutsch (Немецкий)"
@@ -7074,7 +7074,7 @@
     "message": "Не удалось скопировать изменённые настройки."
   },
   "schemaOverviewCountTpl": {
-    "message": "{enabled}/{total} настроек включено в {categories} категориях"
+    "message": "Включено переключателей: {enabled} из {total}, категорий: {categories}"
   },
   "schemaOverviewDiffCurrent": {
     "message": "Текущее"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "Профиль"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "Свой"
   },
   "settingsInsightsReadyDesc": {
     "message": "Элементы управления загружены. Состояние служб отображается рядом с затронутыми функциями."

@@ -10927,6 +10927,7 @@ for (const [locale, messages] of Object.entries(DOWNLOAD_OPEN_FOLDER_TRANSLATION
 // names the English it translates and stops applying when that wording changes.
 const PROOFED_KEY_TRANSLATIONS = {
   ar: {
+    feature_guideHide_live_name: { en: "Live", message: "بث مباشر" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} عناصر" },
     settingsSearchSectionMatchesTplOne: { en: "{count} match", message: "تطابق واحد ({count})" },
     videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel أو @handle" },
@@ -10966,6 +10967,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel oder @handle" }
   },
   es: {
+    feature_guideHide_live_name: { en: "Live", message: "En directo" },
     pageLabelSearch: { en: "Search", message: "Búsqueda" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} elementos" },
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Aplica un tinte cálido para reducir la emisión de luz azul. La intensidad es configurable." },
@@ -10987,6 +10989,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel o @handle" }
   },
   fr: {
+    feature_guideHide_live_name: { en: "Live", message: "Direct" },
     pageLabelSearch: { en: "Search", message: "Recherche" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} éléments" },
     dlProgressEtaPrefix: { en: "ETA", message: "Temps restant" },
@@ -11011,6 +11014,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel ou @handle" }
   },
   it: {
+    feature_guideHide_live_name: { en: "Live", message: "Live" },
     pageLabelSearch: { en: "Search", message: "Ricerca" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} elementi" },
     dlProgressEtaPrefix: { en: "ETA", message: "Tempo rimasto" },
@@ -11035,6 +11039,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Ti ricorda di fare una pausa ogni N minuti di riproduzione attiva, con un limite giornaliero di visione facoltativo. I timer continuano quando passi da una pagina di YouTube all’altra." }
   },
   ja: {
+    feature_guideHide_live_name: { en: "Live", message: "ライブ" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} 項目" },
     dlProgressEtaPrefix: { en: "ETA", message: "残り時間" },
     feature_autoTheaterMode_desc: { en: "Automatically enter theater (wide) mode when opening a video", message: "動画を開いたときに、自動的にシアターモード(ワイド表示)にします" },
@@ -11058,6 +11063,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel または @handle" }
   },
   ko: {
+    feature_guideHide_live_name: { en: "Live", message: "라이브" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count}개 항목" },
     dlProgressEtaPrefix: { en: "ETA", message: "예상" },
     feature_autoTheaterMode_desc: { en: "Automatically enter theater (wide) mode when opening a video", message: "동영상을 열 때 자동으로 시어터 모드(와이드 화면)로 전환합니다" },
@@ -11078,6 +11084,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel 또는 @handle" }
   },
   pt_BR: {
+    feature_guideHide_live_name: { en: "Live", message: "Ao vivo" },
     pageLabelSearch: { en: "Search", message: "Pesquisa" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} itens" },
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Aplica um tom quente para reduzir a emissão de luz azul. A intensidade é configurável." },
@@ -11096,6 +11103,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Lembra você de fazer uma pausa a cada N minutos de reprodução ativa, com um limite diário opcional de tempo assistido. Os temporizadores continuam quando você passa de uma página do YouTube para outra." }
   },
   ru: {
+    feature_guideHide_live_name: { en: "Live", message: "Трансляции" },
     pageLabelSearch: { en: "Search", message: "Поиск" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "Элементов: {count}" },
     dlProgressEtaPrefix: { en: "ETA", message: "Осталось" },
@@ -11120,6 +11128,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel или @handle" }
   },
   zh_CN: {
+    feature_guideHide_live_name: { en: "Live", message: "直播" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} 项" },
     settingsSearchSectionMatchesTplOne: { en: "{count} match", message: "{count} 个匹配" },
     settingsSearchSectionMatchesTplOther: { en: "{count} matches", message: "{count} 个匹配" },

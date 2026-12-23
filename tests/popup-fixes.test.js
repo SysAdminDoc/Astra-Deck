@@ -703,8 +703,42 @@ test('schema overview enabled counts include untouched default-on features', () 
     assert.equal(isToggleEnabled({ key: 'oledTheme', type: 'boolean', defaultValue: false }, {}), false);
     assert.equal(isToggleEnabled({ key: 'sponsorBlock', type: 'boolean', defaultValue: true }, { sponsorBlock: false }), false,
         'an explicit opt-out must count as disabled');
-    assert.equal(isToggleEnabled({ key: 'uiFontSize', type: 'number', defaultValue: 14 }, {}), true,
-        'a positive numeric default counts as enabled');
+    for (const [type, value] of [['number', 14], ['string', 'en'], ['array', ['a']], ['object', { a: 1 }]]) {
+        assert.equal(isToggleEnabled({ key: 'uiFontSize', type, defaultValue: value }, { uiFontSize: value }), false,
+            `a ${type} is set, not on`);
+    }
+});
+
+test('the overview counts switches, in the total and in every category', () => {
+    const vm = require('node:vm');
+    const { fakeTreeDocument } = require('./helpers/monolith');
+    const schema = require('../extension/core/settings-schema.js');
+    const document = fakeTreeDocument();
+    const node = () => document.body.appendChild(document.createElement('div'));
+    const sandbox = vm.createContext({
+        document, console, CSS: { escape: String },
+        window: { __YTKIT_SETTINGS_SCHEMA__: schema },
+        t: (_key, fallback) => fallback,
+        q: { value: '' },
+        popupState: { settings: { uiFontSize: 22, commentLanguageAllowlist: 'en, es', sponsorBlock: false } },
+        ensurePolicyProfile: () => null,
+        schemaOverviewSection: node(), schemaOverviewList: node(), schemaOverviewCount: node(),
+        schemaOverviewDiffCount: null, schemaOverviewDiffToggle: null, schemaOverviewDiffList: null,
+        schemaOverviewState: { expanded: new Set(), showChangedOnly: false }
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup', 'schema-overview.js'), 'utf8'), sandbox);
+    sandbox.parseSearchQuery = () => ({ filters: {}, freeText: '' });
+    sandbox.getVisibleSchemaChanges = () => [];
+    sandbox.renderSchemaDiff = () => {};
+    sandbox.renderSchemaOverview();
+
+    const switches = schema.SETTINGS_SCHEMA.filter((entry) => !entry.internal && entry.type === 'boolean');
+    const on = switches.filter((entry) => entry.defaultValue === true && entry.key !== 'sponsorBlock');
+    assert.match(sandbox.schemaOverviewCount.textContent, new RegExp(`^${on.length} of ${switches.length} switches on`));
+    const rows = sandbox.schemaOverviewList.querySelectorAll('.so-counts').map((count) => count.textContent.split('/').map(Number));
+    assert.ok(rows.length >= 18);
+    assert.equal(rows.reduce((sum, [enabled]) => sum + enabled, 0), on.length);
+    assert.equal(rows.reduce((sum, [, total]) => sum + total, 0), switches.length);
 });
 
 test('settings import reports a readable error instead of the raw JSON parser message', () => {

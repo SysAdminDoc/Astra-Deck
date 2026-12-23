@@ -2881,13 +2881,13 @@ button:focus-visible {
 }
 
 /* ── Inline language selector ── */
-/* Sits inside .actions-row's .button-row alongside Export / Import.
-   Keeps the same visual weight as the export/import buttons so the
-   row reads as one tight cluster of data-management controls. */
+/* The last row of .actions-row, all of its width. "Português (Brazilian
+   Portuguese) (98% translated)" needs 250 px, and the space left beside
+   Export, Import and Maintenance was 75. */
 
 .language-inline {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex: 1 1 100%;
   margin: 0;
 }
 
@@ -2912,7 +2912,7 @@ button:focus-visible {
   font-family: inherit;
   cursor: pointer;
   outline: none;
-  max-width: 140px;
+  width: 100%;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
@@ -3650,10 +3650,8 @@ textarea:focus-visible {
     justify-content: flex-end;
   }
 
-  .button-row,
-  #languageSelect {
+  .button-row {
     width: 100%;
-    max-width: none;
   }
 
   .whats-new {
@@ -3853,6 +3851,7 @@ textarea:focus-visible {
 }
 
 .actions-row {
+  flex-wrap: wrap;
   align-items: center;
   padding: 7px;
   background: var(--astra-surface);
@@ -3980,7 +3979,7 @@ textarea:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .button-row .language-inline {
+  .language-inline {
     grid-column: 1 / -1;
   }
 

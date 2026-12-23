@@ -3517,7 +3517,7 @@
     "message": "Oculta la entrada del tema En vivo"
   },
   "feature_guideHide_live_name": {
-    "message": "Activo"
+    "message": "En directo"
   },
   "feature_guideHide_memberships_desc": {
     "message": "Oculta la entrada Miembros del canal"
@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language} ({percent} % traducido)"
   },
   "languageDe": {
     "message": "Deutsch (Alemán)"
@@ -7074,7 +7074,7 @@
     "message": "No se pudieron copiar los ajustes modificados."
   },
   "schemaOverviewCountTpl": {
-    "message": "{enabled}/{total} configuraciones activas en {categories} categorías"
+    "message": "{enabled} de {total} interruptores activados, en {categories} categorías"
   },
   "schemaOverviewDiffCurrent": {
     "message": "Actual"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "Perfil"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "Personalizado"
   },
   "settingsInsightsReadyDesc": {
     "message": "Los controles están cargados. El estado de los servicios aparece junto a las funciones afectadas."

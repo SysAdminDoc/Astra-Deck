@@ -7111,7 +7111,7 @@
     "message": "Could not copy changed settings."
   },
   "schemaOverviewCountTpl": {
-    "message": "{enabled} of {total} settings on, across {categories} categories"
+    "message": "{enabled} of {total} switches on, across {categories} categories"
   },
   "schemaOverviewDiffCurrent": {
     "message": "Current"
@@ -7572,6 +7572,9 @@
   },
   "settingsInsightsProfile": {
     "message": "Profile"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "Custom"
   },
   "settingsInsightsReadyDesc": {
     "message": "Controls are loaded. Service health appears beside affected features."

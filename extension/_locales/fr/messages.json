@@ -3517,7 +3517,7 @@
     "message": "Masque l’entrée thématique En direct"
   },
   "feature_guideHide_live_name": {
-    "message": "Actif"
+    "message": "Direct"
   },
   "feature_guideHide_memberships_desc": {
     "message": "Masque l’entrée Souscriptions"
@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language} (traduit à {percent} %)"
   },
   "languageDe": {
     "message": "Deutsch (Allemand)"
@@ -7074,7 +7074,7 @@
     "message": "Impossible de copier les paramètres modifiés."
   },
   "schemaOverviewCountTpl": {
-    "message": "{enabled}/{total} paramètres activés dans {categories} catégories"
+    "message": "{enabled} interrupteurs activés sur {total}, dans {categories} catégories"
   },
   "schemaOverviewDiffCurrent": {
     "message": "Actuel"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "Profil"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "Personnalisé"
   },
   "settingsInsightsReadyDesc": {
     "message": "Les contrôles sont chargés. L’état des services s’affiche à côté des fonctionnalités concernées."

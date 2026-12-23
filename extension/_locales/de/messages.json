@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language} (zu {percent} % übersetzt)"
   },
   "languageDe": {
     "message": "Deutsch"
@@ -7074,7 +7074,7 @@
     "message": "Geänderte Einstellungen konnten nicht kopiert werden."
   },
   "schemaOverviewCountTpl": {
-    "message": "{enabled}/{total} Einstellungen aktiv in {categories} Kategorien"
+    "message": "{enabled} von {total} Schaltern an, in {categories} Kategorien"
   },
   "schemaOverviewDiffCurrent": {
     "message": "Aktuell"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "Profil"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "Eigene"
   },
   "settingsInsightsReadyDesc": {
     "message": "Die Steuerungen sind geladen. Der Dienstzustand erscheint neben den betroffenen Funktionen."

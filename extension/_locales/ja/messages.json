@@ -3517,7 +3517,7 @@
     "message": "「ライブ」トピックの項目を非表示にします"
   },
   "feature_guideHide_live_name": {
-    "message": "使用中"
+    "message": "ライブ"
   },
   "feature_guideHide_memberships_desc": {
     "message": "「メンバーシップ」の項目を非表示にします"
@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language}（{percent}% 翻訳済み）"
   },
   "languageDe": {
     "message": "Deutsch (ドイツ語)"
@@ -7074,7 +7074,7 @@
     "message": "変更した設定をコピーできませんでした。"
   },
   "schemaOverviewCountTpl": {
-    "message": "{categories} カテゴリで {enabled}/{total} 個の設定がオン"
+    "message": "{categories} カテゴリで {total} 個中 {enabled} 個のスイッチがオン"
   },
   "schemaOverviewDiffCurrent": {
     "message": "現在"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "プロファイル"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "カスタム"
   },
   "settingsInsightsReadyDesc": {
     "message": "コントロールを読み込みました。サービスの状態は該当する機能の横に表示されます。"

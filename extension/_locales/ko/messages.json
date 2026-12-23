@@ -3517,7 +3517,7 @@
     "message": "라이브 주제 항목 숨기기"
   },
   "feature_guideHide_live_name": {
-    "message": "사용 중"
+    "message": "라이브"
   },
   "feature_guideHide_memberships_desc": {
     "message": "멤버십 항목 숨기기"
@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language}({percent}% 번역됨)"
   },
   "languageDe": {
     "message": "Deutsch (독일어)"
@@ -7074,7 +7074,7 @@
     "message": "변경된 설정을 복사하지 못했습니다."
   },
   "schemaOverviewCountTpl": {
-    "message": "{categories}개 카테고리에서 {enabled}/{total}개 설정 활성화"
+    "message": "{categories}개 카테고리에서 스위치 {total}개 중 {enabled}개 켜짐"
   },
   "schemaOverviewDiffCurrent": {
     "message": "현재"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "프로필"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "사용자 지정"
   },
   "settingsInsightsReadyDesc": {
     "message": "컨트롤을 불러왔습니다. 서비스 상태는 영향을 받는 기능 옆에 표시됩니다."

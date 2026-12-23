@@ -2059,16 +2059,11 @@ function setPanelStatus(message, tone = 'idle') {
     }
 
 function getActiveSettingsProfileLabel() {
-        const presets = [
-            ['presetFocus', 'Focus'],
-            ['presetPowerUser', 'Power User'],
-            ['presetResearcher', 'Researcher'],
-            ['presetPrivacy', 'Privacy'],
-            ['presetAstraLook', 'Astra Look'],
-            ['presetClassicLook', 'Classic YouTube']
-        ];
-        const active = presets.find(([key]) => !!appState.settings?.[key]);
-        return active ? active[1] : 'Custom';
+        const presets = ['presetFocus', 'presetPowerUser', 'presetResearcher', 'presetPrivacy', 'presetAstraLook', 'presetClassicLook'];
+        const active = presets.find((key) => !!appState.settings?.[key]);
+        return active
+            ? globalThis.__YTKIT_SETTINGS_SCHEMA__.settingDisplayLabel(active, t)
+            : t('settingsInsightsProfileCustom', 'Custom');
     }
 
 function setSubFeatureAvailability(container, enabled) {

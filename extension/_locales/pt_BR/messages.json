@@ -3517,7 +3517,7 @@
     "message": "Oculta a entrada do tópico Ao vivo"
   },
   "feature_guideHide_live_name": {
-    "message": "Ativo"
+    "message": "Ao vivo"
   },
   "feature_guideHide_memberships_desc": {
     "message": "Oculta a entrada Assinaturas"
@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language} ({percent}% traduzido)"
   },
   "languageDe": {
     "message": "Deutsch (Alemão)"
@@ -7074,7 +7074,7 @@
     "message": "Não foi possível copiar as configurações alteradas."
   },
   "schemaOverviewCountTpl": {
-    "message": "{enabled}/{total} configurações ativas em {categories} categorias"
+    "message": "{enabled} de {total} interruptores ativados, em {categories} categorias"
   },
   "schemaOverviewDiffCurrent": {
     "message": "Atual"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "Perfil"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "Personalizado"
   },
   "settingsInsightsReadyDesc": {
     "message": "Os controles foram carregados. A saúde dos serviços aparece ao lado dos recursos afetados."

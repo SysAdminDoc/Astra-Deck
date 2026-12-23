@@ -3517,7 +3517,7 @@
     "message": "隐藏“直播”主题条目"
   },
   "feature_guideHide_live_name": {
-    "message": "有内容"
+    "message": "直播"
   },
   "feature_guideHide_memberships_desc": {
     "message": "隐藏“会员”条目"
@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language}（已翻译 {percent}%）"
   },
   "languageDe": {
     "message": "Deutsch (德语)"
@@ -7074,7 +7074,7 @@
     "message": "无法复制更改的设置。"
   },
   "schemaOverviewCountTpl": {
-    "message": "{enabled}/{total} 项设置已开启，分布在 {categories} 个分类中"
+    "message": "{categories} 个分类中已打开 {enabled}/{total} 个开关"
   },
   "schemaOverviewDiffCurrent": {
     "message": "当前值"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "配置"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "自定义"
   },
   "settingsInsightsReadyDesc": {
     "message": "控件已加载。服务健康状态会显示在受影响的功能旁边。"

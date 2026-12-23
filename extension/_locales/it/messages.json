@@ -3517,7 +3517,7 @@
     "message": "Nascondi la voce dell'argomento Dal vivo"
   },
   "feature_guideHide_live_name": {
-    "message": "Attivo"
+    "message": "Live"
   },
   "feature_guideHide_memberships_desc": {
     "message": "Nascondi la voce Abbonamenti"
@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language} (tradotto al {percent}%)"
   },
   "languageDe": {
     "message": "Deutsch (Tedesco)"
@@ -7074,7 +7074,7 @@
     "message": "Impossibile copiare le impostazioni modificate."
   },
   "schemaOverviewCountTpl": {
-    "message": "{enabled}/{total} impostazioni attive in {categories} categorie"
+    "message": "{enabled} interruttori attivi su {total}, in {categories} categorie"
   },
   "schemaOverviewDiffCurrent": {
     "message": "Attuale"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "Profilo"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "Personalizzato"
   },
   "settingsInsightsReadyDesc": {
     "message": "I controlli sono caricati. Lo stato dei servizi compare accanto alle funzioni interessate."

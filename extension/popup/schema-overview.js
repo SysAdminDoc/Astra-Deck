@@ -207,27 +207,28 @@ function renderSchemaOverview() {
         ? policy.resolveEffectiveProfile(settings || {})
         : 'store-safe';
     renderSchemaDiff(getVisibleSchemaChanges(scope, settings, effectiveProfile));
-    let nonInternalTotal = 0;
-    let nonInternalEnabled = 0;
+    let switchTotal = 0;
+    let switchesOn = 0;
     for (const entry of scope.SETTINGS_SCHEMA) {
         if (entry.internal) continue;
         if (policy && !policy.isEntryAllowedInProfile(entry, effectiveProfile)) continue;
-        nonInternalTotal += 1;
+        const isSwitch = entry.type === 'boolean';
         const isOn = isToggleEnabled(entry, settings);
-        if (isOn) nonInternalEnabled += 1;
+        if (isSwitch) switchTotal += 1;
+        if (isOn) switchesOn += 1;
         if (!buckets.has(entry.category)) buckets.set(entry.category, { total: 0, enabled: 0, matches: 0 });
         const b = buckets.get(entry.category);
-        b.total += 1;
+        if (isSwitch) b.total += 1;
         if (isOn) b.enabled += 1;
         if (isFound(entry)) b.matches += 1;
     }
     // Render rolled-up counts.
     if (schemaOverviewCount) {
         const tpl = t('schemaOverviewCountTpl',
-            '{enabled} of {total} settings on, across {categories} categories');
+            '{enabled} of {total} switches on, across {categories} categories');
         schemaOverviewCount.textContent = tpl
-            .replace('{enabled}',    String(nonInternalEnabled))
-            .replace('{total}',      String(nonInternalTotal))
+            .replace('{enabled}',    String(switchesOn))
+            .replace('{total}',      String(switchTotal))
             .replace('{categories}', String(buckets.size));
     }
     // Render per-category rows in CATEGORIES order so the layout stays
@@ -999,25 +1000,15 @@ function describeDefaultForTooltip(value) {
     } catch (_) { /* reason: cyclic refs are not expected in settings */ return '<value>'; }
 }
 
-// Decide whether a schema entry counts as "enabled" in the popup
-// roll-up. Mirrors the heuristic used by the data-flow panel's
-// isFeatureCurrentlyActive: booleans use truthiness, non-empty
-// strings count, positive numbers count, objects/arrays count
-// when non-empty, null/undefined → off.
+// Only a switch can be on. A size, a list or a chosen language is set, and
+// counting those claimed 171 settings were on where 89 were.
 function isToggleEnabled(entry, settings) {
     // The stored bag is SPARSE — only changed keys are persisted — so a
     // default-on feature that was never touched has no stored value. Treating
     // that as "off" rendered default-on features as Disabled and undercounted
     // every category roll-up on a fresh install. Same resolution the quick
     // toggles and the sidepanel already use.
-    const value = resolveEffectiveSettingValue(entry, settings);
-    if (value === undefined || value === null) return false;
-    if (entry.type === 'boolean') return value === true;
-    if (entry.type === 'string')  return typeof value === 'string' && value.length > 0;
-    if (entry.type === 'number')  return Number(value) > 0;
-    if (entry.type === 'array')   return Array.isArray(value) && value.length > 0;
-    if (entry.type === 'object')  return value && Object.keys(value).length > 0;
-    return Boolean(value);
+    return entry.type === 'boolean' && resolveEffectiveSettingValue(entry, settings) === true;
 }
 
 function appendDataFlowMeta(container, label, value) {

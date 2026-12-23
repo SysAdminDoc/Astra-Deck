@@ -36,26 +36,12 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Each shows under its parent feature with the right control and range, uses the validation item above, and search finds it.
   Complexity: M
 
-- [ ] P2: Fix the popup's "settings on" count and clipped language picker
-  Why: The popup claims 171 of 490 settings are on when 89 are.
-  Evidence: `isToggleEnabled` at `extension/popup/schema-overview.js:993-1007` counts any non-empty value. `#languageSelect` is 138 pixels wide with 196 pixels of text.
-  Touches: `extension/popup/schema-overview.js`, `extension/popup.css`.
-  Acceptance: Only switches are counted, a fresh profile shows the real number, and the longest language name fits in all 11 locales.
-  Complexity: S
-
 - [ ] P2: Rewrite the developer-worded descriptions
   Why: About 55 descriptions name internals (APIs, selectors, storage) instead of what the user gets.
   Evidence: Read across `extension/_locales/en/messages.json` on 2026-12-22, for example `disableSpaNavigation`, `tokenThemeBridge`, `storageQuotaLRU`, `selectorHealthPanel` and `audioHighPass`.
   Touches: `extension/ytkit.js` fallbacks, 11 locales, `scripts/generate-locales.js`, README reference.
   Acceptance: Each says what changes on screen and when to use it, in two sentences or fewer, in every language. Descriptions of the three half-connected features match what ships.
   Complexity: M
-
-- [ ] P2: Correct the "Live" label and translate preset names
-  Why: The sidebar's Live entry reads "Active" in Spanish, French, Italian, Japanese and others.
-  Evidence: `feature_guideHide_live_name` in those locale files. `getActiveSettingsProfileLabel()` near `extension/features/settings-panel/index.js:1927` returns English.
-  Touches: 11 locales, `scripts/generate-locales.js`, `extension/features/settings-panel/index.js`.
-  Acceptance: Live uses YouTube's own word in each language, and preset names follow the display language.
-  Complexity: S
 
 - [ ] P2: Add a "New since your last version" filter
   Why: Updates add settings nobody hears about.

@@ -3517,7 +3517,7 @@
     "message": "إخفاء إدخال موضوع البث المباشر"
   },
   "feature_guideHide_live_name": {
-    "message": "مباشر"
+    "message": "بث مباشر"
   },
   "feature_guideHide_memberships_desc": {
     "message": "إخفاء إدخال العضويات"
@@ -5847,7 +5847,7 @@
     "message": "{label} ({detected})"
   },
   "languageCoverageTpl": {
-    "message": "{language} — {percent}% translated"
+    "message": "{language} (تُرجم {percent}%)"
   },
   "languageDe": {
     "message": "Deutsch (الألمانية)"
@@ -7074,7 +7074,7 @@
     "message": "تعذّر نسخ الإعدادات المتغيّرة."
   },
   "schemaOverviewCountTpl": {
-    "message": "{enabled}/{total} إعداد مُفعَّل عبر {categories} فئة"
+    "message": "{enabled} من {total} مفتاحًا قيد التشغيل، عبر {categories} فئة"
   },
   "schemaOverviewDiffCurrent": {
     "message": "الحالي"
@@ -7526,6 +7526,9 @@
   },
   "settingsInsightsProfile": {
     "message": "الملف"
+  },
+  "settingsInsightsProfileCustom": {
+    "message": "مخصص"
   },
   "settingsInsightsReadyDesc": {
     "message": "تم تحميل عناصر التحكم. تظهر حالة الخدمة بجانب الميزات المتأثرة."

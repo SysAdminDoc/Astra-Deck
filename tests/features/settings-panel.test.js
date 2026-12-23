@@ -564,6 +564,17 @@ test('Import History sits beside the other file actions, not in the rail the sty
     assert.doesNotMatch(source.slice(railStart, railEnd), /createPanelActionButton\(|createElement\('(button|input|select|a)'\)/);
 });
 
+test('the active preset is named in the reader\'s language', () => {
+    require('../../extension/core/settings-schema');
+    const words = { feature_presetFocus_name: 'Fokus-Voreinstellung', settingsInsightsProfileCustom: 'Eigene' };
+    for (const [settings, name] of [[{ presetFocus: true }, 'Fokus-Voreinstellung'], [{}, 'Eigene']]) {
+        buildRealPanel([{ id: 'returnDislike', name: 'Return YouTube Dislike', group: 'Ratings', type: 'checkbox' }], settings, {
+            deps: { t: (key, fallback) => words[key] || fallback },
+            act: (doc) => assert.equal(doc.getElementById('ytkit-insight-profile-name').textContent, name)
+        });
+    }
+});
+
 test('the built panel draws every feature once, sub-cards under their parent', () => {
     const placed = buildRealPanel([
         { id: 'hideVideoEndContent', name: 'Hide Video End Content', group: 'Video Player', type: 'checkbox' },
