@@ -9613,6 +9613,15 @@
   "updateYtdlpBtn": {
     "message": "yt-dlp を更新"
   },
+  "userscriptMenuAiKey": {
+    "message": "AI プロバイダーのキー"
+  },
+  "userscriptMenuDiagnostics": {
+    "message": "Astra Deck の診断をコピー"
+  },
+  "userscriptMenuSettings": {
+    "message": "Astra Deck の設定を開く"
+  },
   "videoFlipBoth": {
     "message": "両方"
   },

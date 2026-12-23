@@ -9733,6 +9733,15 @@
   "updateYtdlpBtn": {
     "message": "Update yt-dlp"
   },
+  "userscriptMenuAiKey": {
+    "message": "AI provider key"
+  },
+  "userscriptMenuDiagnostics": {
+    "message": "Copy Astra Deck diagnostics"
+  },
+  "userscriptMenuSettings": {
+    "message": "Open Astra Deck settings"
+  },
   "videoFlipBoth": {
     "message": "Both"
   },

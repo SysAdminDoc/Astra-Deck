@@ -2559,6 +2559,9 @@
                 align-items: center !important;
                 column-gap: 16px !important;
                 row-gap: 8px !important;
+                /* The one-row footer relies on its min-height for breathing
+                   room; wrapped, its buttons sat on the panel's edge. */
+                padding-block: 12px !important;
             }
 
             #ytkit-settings-panel .ytkit-footer.ytkit-footer--tools .ytkit-panel-status {

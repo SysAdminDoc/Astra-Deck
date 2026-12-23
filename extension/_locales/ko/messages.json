@@ -9613,6 +9613,15 @@
   "updateYtdlpBtn": {
     "message": "yt-dlp 업데이트"
   },
+  "userscriptMenuAiKey": {
+    "message": "AI 제공업체 키"
+  },
+  "userscriptMenuDiagnostics": {
+    "message": "Astra Deck 진단 복사"
+  },
+  "userscriptMenuSettings": {
+    "message": "Astra Deck 설정 열기"
+  },
   "videoFlipBoth": {
     "message": "모두"
   },

@@ -9613,6 +9613,15 @@
   "updateYtdlpBtn": {
     "message": "تحديث yt-dlp"
   },
+  "userscriptMenuAiKey": {
+    "message": "مفتاح مزوّد الذكاء الاصطناعي"
+  },
+  "userscriptMenuDiagnostics": {
+    "message": "نسخ تشخيص Astra Deck"
+  },
+  "userscriptMenuSettings": {
+    "message": "فتح إعدادات Astra Deck"
+  },
   "videoFlipBoth": {
     "message": "كلاهما"
   },

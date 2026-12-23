@@ -9613,6 +9613,15 @@
   "updateYtdlpBtn": {
     "message": "Mettre à jour yt-dlp"
   },
+  "userscriptMenuAiKey": {
+    "message": "Clé du fournisseur d’IA"
+  },
+  "userscriptMenuDiagnostics": {
+    "message": "Copier le diagnostic d’Astra Deck"
+  },
+  "userscriptMenuSettings": {
+    "message": "Ouvrir les paramètres d’Astra Deck"
+  },
   "videoFlipBoth": {
     "message": "Les deux"
   },

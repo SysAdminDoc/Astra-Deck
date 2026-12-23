@@ -1809,11 +1809,11 @@
     function registerMenu() {
         if (!GM_API.registerMenuCommand) return;
         try {
-            GM_API.registerMenuCommand(BUILD.menuLabel, () => {
+            GM_API.registerMenuCommand(hostText('userscriptMenuSettings', BUILD.menuLabel), () => {
                 deliverMessage(contentOnMessage, { type: 'YTKIT_OPEN_PANEL' }, extensionSender())
                     .catch((error) => recordError('open settings', error));
             });
-            GM_API.registerMenuCommand(BUILD.diagnosticsMenuLabel, () => {
+            GM_API.registerMenuCommand(hostText('userscriptMenuDiagnostics', BUILD.diagnosticsMenuLabel), () => {
                 copyDiagnostics().catch((error) => {
                     recordError('diagnostics', error);
                     notify(hostText(
@@ -1822,7 +1822,7 @@
                     ), true);
                 });
             });
-            GM_API.registerMenuCommand(BUILD.credentialMenuLabel, () => {
+            GM_API.registerMenuCommand(hostText('userscriptMenuAiKey', BUILD.credentialMenuLabel), () => {
                 manageAiCredential().catch((error) => {
                     recordError('ai credential', error);
                     notify(hostText('aiCredentialSaveFailed', 'Credential could not be saved.'), true);

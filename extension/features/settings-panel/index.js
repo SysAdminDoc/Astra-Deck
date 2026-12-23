@@ -2083,6 +2083,8 @@ function updatePanelInsightState() {
         dismiss.addEventListener('click', () => {
             note.remove();
             markSeen();
+            // The button that had focus is gone; stay inside the panel.
+            document.getElementById('ytkit-search')?.focus({ preventScroll: true });
         });
         note.append(copy, open, dismiss);
         return note;

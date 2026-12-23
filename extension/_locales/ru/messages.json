@@ -9613,6 +9613,15 @@
   "updateYtdlpBtn": {
     "message": "Обновить yt-dlp"
   },
+  "userscriptMenuAiKey": {
+    "message": "Ключ поставщика ИИ"
+  },
+  "userscriptMenuDiagnostics": {
+    "message": "Скопировать диагностику Astra Deck"
+  },
+  "userscriptMenuSettings": {
+    "message": "Открыть настройки Astra Deck"
+  },
   "videoFlipBoth": {
     "message": "Оба"
   },

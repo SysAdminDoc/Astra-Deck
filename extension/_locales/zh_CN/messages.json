@@ -9613,6 +9613,15 @@
   "updateYtdlpBtn": {
     "message": "更新 yt-dlp"
   },
+  "userscriptMenuAiKey": {
+    "message": "AI 服务商密钥"
+  },
+  "userscriptMenuDiagnostics": {
+    "message": "复制 Astra Deck 诊断信息"
+  },
+  "userscriptMenuSettings": {
+    "message": "打开 Astra Deck 设置"
+  },
   "videoFlipBoth": {
     "message": "两者"
   },

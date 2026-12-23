@@ -840,6 +840,13 @@ test('the player menu rows beat the Astra menu\'s button rule', () => {
     assert.match(ytkitSource, /\.ytkit-context-menu \.ytkit-context-menu-item:is\(:hover,:focus-visible\)\{background:#2d2d44;\}/);
 });
 
+test('the settings footer keeps its padding when its buttons wrap to a second row', () => {
+    const start = settingsVisualSystemSource.indexOf('#ytkit-settings-panel .ytkit-footer.ytkit-footer--tools {');
+    const rule = settingsVisualSystemSource.slice(start, settingsVisualSystemSource.indexOf('}', start));
+    assert.match(rule, /flex-wrap: wrap !important;/);
+    assert.match(rule, /padding-block: 12px !important;/);
+});
+
 test('the release note link stays readable when hovered, and its text reads as text', () => {
     assert.match(settingsVisualSystemSource,
         /#ytkit-settings-panel \.ytkit-release-note-open:hover \{\s*color: var\(--ytkit-v3-text\) !important;/);

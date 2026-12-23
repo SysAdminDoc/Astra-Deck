@@ -94,6 +94,23 @@ test('AI keys go to the manager storage, not the page IndexedDB, and old userscr
     assert.equal(run.values.has('ytkit:ai-credential:openai'), false);
 });
 
+test("the manager menu speaks the browser's language", () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const german = fs.readFileSync(path.join(__dirname, '..', 'extension', '_locales', 'de', 'messages.json'), 'utf8');
+    const run = captureAdapters(mainSource, build, {}, {
+        grants: {
+            navigator: { language: 'de-DE', languages: ['de-DE'] },
+            GM_getResourceText: (name) => (name === 'astra-locale-de' ? german : null),
+        },
+    });
+    assert.deepEqual(run.menu.map((entry) => entry.label), [
+        'Astra Deck-Einstellungen öffnen',
+        'Astra Deck-Diagnose kopieren',
+        'Schlüssel für den KI-Anbieter',
+    ]);
+});
+
 test('the AI provider key menu command saves through the background as a trusted sender', async () => {
     const received = [];
     const run = captureAdapters(mainSource, build, { ytSuiteSettings: { aiSummaryProvider: 'gemini' } }, {

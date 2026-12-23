@@ -1369,6 +1369,7 @@ function buildReleaseNotePanel({ storage, userscript = true, version = '4.97.0',
     let note = null;
     let afterDismiss = null;
     let hiddenAfterPress = null;
+    let focusedAfterPress = null;
     let builtDoc = null;
     buildRealPanel([
         { id: 'hideVideoEndContent', name: 'Hide Video End Content', group: 'Video Player', type: 'checkbox' }
@@ -1390,20 +1391,22 @@ function buildReleaseNotePanel({ storage, userscript = true, version = '4.97.0',
             found.querySelector(`.ytkit-release-note-${press}`).dispatchEvent({ ...event });
             afterDismiss = !!doc.querySelector('.ytkit-release-note');
             hiddenAfterPress = found.hidden === true;
+            focusedAfterPress = doc.activeElement?.id || null;
         }
     });
-    return { note, afterDismiss, hiddenAfterPress, stillThere: () => !!builtDoc?.querySelector('.ytkit-release-note') };
+    return { note, afterDismiss, hiddenAfterPress, focusedAfterPress, stillThere: () => !!builtDoc?.querySelector('.ytkit-release-note') };
 }
 
 test('a userscript update shows the release note once, and dismissing it records the version', () => {
     const storage = { ytkit_last_seen_version: '4.96.0' };
-    const { note, afterDismiss } = buildReleaseNotePanel({ storage });
+    const { note, afterDismiss, focusedAfterPress } = buildReleaseNotePanel({ storage });
     assert.ok(note, 'the panel must carry the note after an update');
     assert.match(note.text, /Updated to v4\.97\.0 \(from v4\.96\.0\)\. See what changed\./);
     assert.match(note.text, /^Updated to v4/, 'the note says "Updated" once, not "Updated Updated to"');
     assert.equal(note.href, 'https://github.com/SysAdminDoc/Astra-Deck/blob/main/CHANGELOG.md');
     assert.equal(note.beforeBody, true, 'the note sits between the header and the body');
     assert.equal(afterDismiss, false, 'dismissing removes it');
+    assert.equal(focusedAfterPress, 'ytkit-search', 'keyboard focus stays in the panel when the button goes');
     assert.equal(storage.ytkit_last_seen_version, '4.97.0');
 
     const again = buildReleaseNotePanel({ storage });

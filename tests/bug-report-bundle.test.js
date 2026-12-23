@@ -276,7 +276,7 @@ test('the userscript menu reports a clipboard the manager refused', async () => 
 
 test('both routes are wired and named where a userscript user will look', () => {
     // The manager menu command, its label, and the grant it needs.
-    assert.match(hostSource, /registerMenuCommand\(BUILD\.diagnosticsMenuLabel,[\s\S]{0,80}copyDiagnostics\(\)/);
+    assert.match(hostSource, /registerMenuCommand\(hostText\('userscriptMenuDiagnostics', BUILD\.diagnosticsMenuLabel\),[\s\S]{0,80}copyDiagnostics\(\)/);
     const { USERSCRIPT_GRANTS } = require('../sync-userscript');
     assert.ok(USERSCRIPT_GRANTS.includes('GM_setClipboard'),
         'a menu click has no user activation, so the page clipboard refuses it');

@@ -19309,6 +19309,7 @@ function updatePanelInsightState() {
 		dismiss.addEventListener('click', () => {
 			note.remove();
 			markSeen();
+			document.getElementById('ytkit-search')?.focus({ preventScroll: true });
 		});
 		note.append(copy, open, dismiss);
 		return note;

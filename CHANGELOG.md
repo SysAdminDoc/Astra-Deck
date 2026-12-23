@@ -44,6 +44,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - YouTube's search box stays usable in a narrow window. On Home and Subscriptions, Astra's header buttons squeezed it shut below about 820 pixels and then sat on top of the search button. Now the spare buttons fold away first.
 - Widen Search Bar works again. The box fills the free space between the logo and the header buttons.
 - Search While Watching works with the "Search or ask" box YouTube is trying on some accounts. Pressing Enter to pick a word in Japanese, Korean or Chinese no longer starts the search early.
+- The userscript's menu in Tampermonkey and Violentmonkey is in your browser's language. It was always English.
+- The buttons at the bottom of the settings panel keep their spacing in a narrow window, and dismissing the userscript's update note leaves the keyboard in the panel.
 
 ## [4.114.0] (2026-12-21)
 
