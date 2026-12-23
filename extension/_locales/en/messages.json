@@ -3856,6 +3856,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "Hide Channel Join Button"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "Hides the channel's logo in the bottom corner of the video. Captions stay where they are."
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "Hide Channel Watermark"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "channel logo on video, subscribe logo in the corner, branding watermark"
+  },
   "feature_hideCollaborations_desc": {
     "message": "Hide multi-creator collaboration uploads from your subscriptions feed"
   },

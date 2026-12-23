@@ -3837,6 +3837,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "チャンネル参加ボタンを非表示"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "動画の下隅に出るチャンネルのロゴを非表示にします。字幕の位置は変わりません。"
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "チャンネルの透かしを非表示"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "動画のチャンネルロゴ, 隅のロゴ, 登録ロゴ"
+  },
   "feature_hideCollaborations_desc": {
     "message": "登録チャンネルフィードで複数クリエイターのコラボ動画を非表示"
   },

@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Later (P3)
 
-- [ ] P3: Hide the channel watermark without losing captions
-  Why: The logo sits over the picture for the whole video.
-  Evidence: No code targets `.iv-branding`. Control Panel issue 382 shows that removing the element also removes fullscreen captions.
-  Touches: `extension/ytkit.js`, `extension/core/settings-schema.js`, 11 locales.
-  Acceptance: The logo is invisible and can't be clicked, and captions stay put in fullscreen.
-  Complexity: S
-
 - [ ] P3: Let pitch follow playback speed
   Why: Musicians and some listeners dislike stretched audio.
   Evidence: `preservesPitch` appears nowhere in `extension/`. YouTubeTweak v3.2.0 ships it.

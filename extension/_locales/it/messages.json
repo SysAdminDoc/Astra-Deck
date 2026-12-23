@@ -3837,6 +3837,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "Nascondi pulsante iscrizione canale"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "Nasconde il logo del canale nell'angolo in basso del video. I sottotitoli restano al loro posto."
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "Nascondi la filigrana del canale"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "logo del canale sul video, logo nell'angolo, logo iscriviti"
+  },
   "feature_hideCollaborations_desc": {
     "message": "Nascondi i video in collaborazione tra più creator nel feed delle iscrizioni"
   },

@@ -3837,6 +3837,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "채널 가입 버튼 숨기기"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "동영상 아래쪽 모서리에 있는 채널 로고를 숨깁니다. 자막 위치는 그대로입니다."
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "채널 워터마크 숨기기"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "동영상 채널 로고, 모서리 로고, 구독 로고"
+  },
   "feature_hideCollaborations_desc": {
     "message": "구독 피드에서 여러 크리에이터의 합동 동영상 숨기기"
   },

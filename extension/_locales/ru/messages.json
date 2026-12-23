@@ -3837,6 +3837,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "Скрыть кнопку «Вступить в канал»"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "Убирает логотип канала в нижнем углу видео. Субтитры остаются на своем месте."
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "Скрыть логотип канала на видео"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "водяной знак, значок в углу видео, логотип подписки"
+  },
   "feature_hideCollaborations_desc": {
     "message": "Скрывать совместные видео нескольких авторов в ленте подписок"
   },

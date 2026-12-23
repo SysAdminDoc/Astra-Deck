@@ -3837,6 +3837,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "隐藏频道加入按钮"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "隐藏视频下方角落的频道标志。字幕位置不变。"
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "隐藏频道水印"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "视频上的频道标志, 角落标志, 订阅标志"
+  },
   "feature_hideCollaborations_desc": {
     "message": "在订阅信息流中隐藏多位创作者的合作视频"
   },

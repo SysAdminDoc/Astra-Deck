@@ -3837,6 +3837,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "Ocultar Botão Participar do Canal"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "Oculta o logotipo do canal no canto inferior do vídeo. As legendas ficam onde estão."
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "Ocultar marca-d'água do canal"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "logo do canal no vídeo, logo no canto, logo de inscrição"
+  },
   "feature_hideCollaborations_desc": {
     "message": "Ocultar vídeos em colaboração de vários criadores no feed de inscrições"
   },

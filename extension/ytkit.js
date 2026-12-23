@@ -5246,6 +5246,7 @@ const STORAGE_KEYS = Object.freeze({
             softBottomGradient: false,
             hideSeekChip: false,
             keepControlsWhileSeeking: false,
+            hideChannelWatermark: false,
             hideCommentComposer: false,
             hideCommentReplyButton: false,
             hideSearchSidebar: false,
@@ -9046,6 +9047,13 @@ const STORAGE_KEYS = Object.freeze({
         cssFeature('keepControlsWhileSeeking', 'Keep Time While Seeking', 'Keeps the time, the buttons and the full-screen title on the player while you skip with the keyboard. YouTube fades them out until you stop.', 'Watch Page', 'clock',
             `.ytp-unified-seek-hide-controls :is(.ytp-chrome-controls, .ytp-chrome-top, .ytp-chrome-top-buttons, .ytp-fullscreen-metadata, .ytp-fullscreen-quick-actions, .ytp-playlist-menu-button, .ytp-cards-button) { opacity: 1 !important; pointer-events: auto !important; }
             .ytp-unified-seek-hide-controls .ytp-gradient-top { opacity: 1 !important; }`),
+        // Invisible, not removed: taking the element out also took fullscreen
+        // captions with it for users of Control Panel for YouTube (issue 382).
+        // Its box would still swallow clicks, so they go through to the video.
+        cssFeature('hideChannelWatermark', 'Hide Channel Watermark', 'Hides the channel\'s logo in the bottom corner of the video. Captions stay where they are.', 'Watch Page', 'eye-off',
+            `.iv-branding, .iv-branding * { visibility: hidden !important; pointer-events: none !important; }
+            .ytp-overlay-inline-container:has(> .iv-branding) { pointer-events: none !important; }
+            .ytp-overlay-inline-container > :not(.iv-branding) { pointer-events: auto; }`),
         cssFeature('hideCommentComposer', 'Hide Comment Composer', 'Remove the "Add a comment" text field above comments', 'Comments', 'message-square-off',
             'ytd-comments#comments ytd-comment-simplebox-renderer'),
         cssFeature('hideCommentReplyButton', 'Hide Comment Reply Button', 'Remove the Reply button on individual comments', 'Comments', 'reply',

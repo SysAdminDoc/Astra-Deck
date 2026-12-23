@@ -3837,6 +3837,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "إخفاء زر الانضمام للقناة"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "يخفي شعار القناة في الزاوية السفلية من الفيديو. تبقى الترجمة في مكانها."
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "إخفاء علامة القناة المائية"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "شعار القناة على الفيديو، شعار في الزاوية، شعار الاشتراك"
+  },
   "feature_hideCollaborations_desc": {
     "message": "إخفاء مقاطع الفيديو التعاونية متعددة المنشئين من خلاصة الاشتراكات"
   },

@@ -3837,6 +3837,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "Kanal-Beitreten-Schaltfläche ausblenden"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "Blendet das Logo des Kanals unten in der Ecke des Videos aus. Untertitel bleiben an ihrem Platz."
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "Kanal-Wasserzeichen ausblenden"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "Kanallogo im Video, Logo in der Ecke, Abo-Logo"
+  },
   "feature_hideCollaborations_desc": {
     "message": "Videos mit mehreren Creatorn (Kollaborationen) im Abonnement-Feed ausblenden"
   },

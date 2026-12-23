@@ -3837,6 +3837,15 @@
   "feature_hideChannelJoinButton_name": {
     "message": "Masquer le bouton Rejoindre la chaîne"
   },
+  "feature_hideChannelWatermark_desc": {
+    "message": "Masque le logo de la chaîne dans le coin inférieur de la vidéo. Les sous-titres restent à leur place."
+  },
+  "feature_hideChannelWatermark_name": {
+    "message": "Masquer le filigrane de la chaîne"
+  },
+  "feature_hideChannelWatermark_search": {
+    "message": "logo de la chaîne sur la vidéo, logo dans le coin, logo d'abonnement"
+  },
   "feature_hideCollaborations_desc": {
     "message": "Masquer les vidéos en collaboration entre plusieurs créateurs dans votre flux d'abonnements"
   },

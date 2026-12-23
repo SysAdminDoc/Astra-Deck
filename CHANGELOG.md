@@ -33,6 +33,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Skip Auto-Generated Captions keeps machine-made captions from coming on by themselves. You get captions somebody wrote, or none. The CC button, the `c` key and the player's settings menu still turn them on for the video you're watching, and YouTube keeps remembering that you like captions.
 - Caption Timing adds a player button that moves captions up to 10 seconds earlier or later, a tenth of a second at a time, for videos where they don't match the sound. The second subtitle line moves along, and the next video starts back at zero.
 - Preferred Audio Track Language takes a list. Type `ja, en` in the new Audio Languages box and the first one the video has is played.
+- Hide Channel Watermark takes the channel's logo off the corner of the video. Captions stay where they are, and a click on that spot goes to the video.
 
 ### Fixed
 - In a small window, or on a laptop zoomed to 200%, the settings panel gives descriptions the full width again. They were squeezed into a narrow strip beside the switch.

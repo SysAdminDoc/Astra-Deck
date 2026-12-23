@@ -36,8 +36,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Classic Sidebar 528, Sidebar Channels A to Z 529,
     // Profile Switch in the Top Bar 530, the pair it shows 531,
     // Dim YouTube Before a Reminder 532,
-    // Skip Auto-Generated Captions 533, Caption Timing 534.
-    assert.equal(facts.schemaEntries, 534);
+    // Skip Auto-Generated Captions 533, Caption Timing 534,
+    // the channel watermark switch 535.
+    assert.equal(facts.schemaEntries, 535);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -87,7 +88,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`534` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`535` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

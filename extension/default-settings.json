@@ -662,6 +662,7 @@
   "softBottomGradient": false,
   "hideSeekChip": false,
   "keepControlsWhileSeeking": false,
+  "hideChannelWatermark": false,
   "hideCommentComposer": false,
   "hideCommentReplyButton": false,
   "uiFontFamily": "default",

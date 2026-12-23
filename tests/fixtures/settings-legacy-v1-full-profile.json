@@ -502,6 +502,7 @@
     "hideAiContextPanels",
     "hideAskAi",
     "hideAutoChapters",
+    "hideChannelWatermark",
     "hideCommentComposer",
     "hideCommentReplyButton",
     "hideGeminiButtons",

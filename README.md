@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `534` entries across `18` categories |
+| Settings schema | `535` entries across `18` categories |
 | Runtime graph | `145` modules, including `52` peeled feature modules and `344` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -251,7 +251,7 @@ SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.aj
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 528 settings, with its default, the values it takes and which builds have it.
+Every one of the 529 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -395,7 +395,7 @@ Every one of the 528 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Watch page and player controls</strong>: 78 settings</summary>
+<summary><strong>Watch page and player controls</strong>: 79 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -477,6 +477,7 @@ Every one of the 528 settings, with its default, the values it takes and which b
 | <a id="setting-softBottomGradient"></a><strong>Soften Bottom Gradient</strong><br><code>softBottomGradient</code> | Reduce the dark gradient behind the player control bar | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
 | <a id="setting-hideSeekChip"></a><strong>Hide Seek Chip</strong><br><code>hideSeekChip</code> | Hides the small "+5" or "-10" bubble that rides along the progress bar when you skip with the keyboard. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-keepControlsWhileSeeking"></a><strong>Keep Time While Seeking</strong><br><code>keepControlsWhileSeeking</code> | Keeps the time, the buttons and the full-screen title on the player while you skip with the keyboard. YouTube fades them out until you stop. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-hideChannelWatermark"></a><strong>Hide Channel Watermark</strong><br><code>hideChannelWatermark</code> | Hides the channel's logo in the bottom corner of the video. Captions stay where they are. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 
 </details>
 
