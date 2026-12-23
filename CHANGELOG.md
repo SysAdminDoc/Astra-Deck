@@ -95,6 +95,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Thirteen rows in the settings panel, most of them under SponsorBlock and DeArrow, showed the same gear because their icon didn't exist. Each has its own icon now.
 - A slider in the settings panel shows the number that's saved, also when you set a higher one in the popup than the slider reaches.
 - The Reset button on a changed setting no longer covers the end of its description in German, French, Spanish and Russian.
+- German messages now say "du" everywhere instead of switching to "Sie" in 187 places, Italian words got their missing accents back, and Chinese uses one form of address. Long dashes are gone from the ten translations.
 
 ### Changed
 

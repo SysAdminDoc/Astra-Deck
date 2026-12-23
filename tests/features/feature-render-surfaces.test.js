@@ -367,7 +367,7 @@ test('sleepTimer chip, popover and announcements come from the catalogue', () =>
     const error = popover.querySelector('[role="alert"]');
     input.value = '900';
     feature._startFromInput(input, error);
-    assert.equal(error.textContent, 'Geben Sie einen Wert von 1 bis 180 Minuten ein.');
+    assert.equal(error.textContent, catalogueT('de')('sleepTimerRangeError', ''));
 
     feature._start(30);
     const chip = player.children[0];

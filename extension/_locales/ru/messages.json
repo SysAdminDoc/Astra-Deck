@@ -1345,7 +1345,7 @@
     "message": "{label}, {value}"
   },
   "dlHealthPillTpl": {
-    "message": "{label} — {value}"
+    "message": "{label}: {value}"
   },
   "dlHealthProvisioning": {
     "message": "Подготовка…"
@@ -1871,7 +1871,7 @@
     "message": "Готово"
   },
   "dlProgressReconnectingCopy": {
-    "message": "Кратковременный сбой Astra Downloader — повторная попытка автоматически."
+    "message": "Кратковременный сбой Astra Downloader. Повторная попытка автоматически."
   },
   "dlProgressSavedTo": {
     "message": "Сохранено в"
@@ -2729,7 +2729,7 @@
     "message": "Расширенная информация о канале"
   },
   "feature_chapterJumpButtons_desc": {
-    "message": "Кнопки предыдущей/следующей главы в правой части управления плеером — быстрый переход к соседним главам"
+    "message": "Кнопки предыдущей и следующей главы в правой части панели плеера для быстрого перехода между главами"
   },
   "feature_chapterJumpButtons_name": {
     "message": "Кнопки перехода по главам"
@@ -2993,7 +2993,7 @@
     "message": "Сжатые комментарии"
   },
   "feature_copyChapterMarkdown_desc": {
-    "message": "Скопировать все главы видео в виде списка таймкодов Markdown — кнопка в элементах управления плеера"
+    "message": "Копирует все главы видео списком Markdown с таймкодами, по кнопке на панели плеера"
   },
   "feature_copyChapterMarkdown_name": {
     "message": "Копировать главы как Markdown"
@@ -3317,7 +3317,7 @@
     "message": "Качество загрузки"
   },
   "feature_downloadScreenshotFormat_desc": {
-    "message": "Формат вывода для кнопки скриншота плеера. PNG — без потерь и копируется в буфер обмена; JPEG/WebP — файлы меньше, но только загрузка."
+    "message": "Формат файла для кнопки скриншота в плеере. PNG сохраняет качество и копируется в буфер обмена; файлы JPEG и WebP меньше, но их можно только скачать."
   },
   "feature_downloadScreenshotFormat_name": {
     "message": "Формат скриншота"
@@ -3430,7 +3430,7 @@
     "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
   },
   "feature_fineSpeedControl_desc": {
-    "message": "Расширить диапазон скорости до 0.1x–16x с шагом 0.05x. Прокрутка на значке скорости для регулировки."
+    "message": "Расширяет диапазон скорости от 0,1x до 16x с шагом 0,05x. Прокрутите колесо на значке скорости, чтобы изменить её."
   },
   "feature_fineSpeedControl_name": {
     "message": "Точное управление скоростью"
@@ -3529,7 +3529,7 @@
     "message": "Уведомления для экранного диктора"
   },
   "feature_grayscaleThumbnails_desc": {
-    "message": "Показывает миниатюры в оттенках серого для снижения визуального отвлечения — цвет восстанавливается при наведении"
+    "message": "Показывает миниатюры в оттенках серого для снижения визуального отвлечения. Цвет восстанавливается при наведении."
   },
   "feature_grayscaleThumbnails_name": {
     "message": "Серые миниатюры"
@@ -4141,7 +4141,7 @@
     "message": "Выравнивание сетки главной страницы"
   },
   "feature_initialPlayerStateBackground_desc": {
-    "message": "При открытии страницы просмотра в фоновой вкладке — воспроизведение или пауза независимо от настроек YouTube. Полезно для одновременного открытия нескольких вкладок."
+    "message": "Воспроизводить или ставить на паузу видео, открытое в фоновой вкладке, независимо от настроек YouTube. Полезно, когда вы открываете сразу несколько вкладок."
   },
   "feature_initialPlayerStateBackground_name": {
     "message": "Начальное состояние плеера (фон)"
@@ -4246,7 +4246,7 @@
     "message": "Индикатор монетизации"
   },
   "feature_monoToStereo_desc": {
-    "message": "Центрировать монозвук равномерно в обоих ушах — исправляет односторонние записи, лекции и старый контент, который звучит неравномерно в наушниках"
+    "message": "Центрировать монозвук равномерно в обоих ушах. Исправляет односторонние записи, лекции и старый контент, который звучит неравномерно в наушниках."
   },
   "feature_monoToStereo_name": {
     "message": "Моно в стерео"
@@ -4342,7 +4342,7 @@
     "message": "посмотреть миниатюру, полный размер"
   },
   "feature_pauseOtherTabs_desc": {
-    "message": "При начале воспроизведения видео — приостановить YouTube во всех других вкладках"
+    "message": "Когда начинается воспроизведение видео, ставит YouTube на паузу во всех других вкладках"
   },
   "feature_pauseOtherTabs_name": {
     "message": "Пауза в других вкладках при воспроизведении"
@@ -5050,7 +5050,7 @@
     "message": "Хост API SponsorBlock"
   },
   "feature_sponsorBlockCanonicalHost_label": {
-    "message": "Канонический — sponsor.ajay.app"
+    "message": "Канонический (sponsor.ajay.app)"
   },
   "feature_sponsorBlockDirectApiHost_label": {
     "message": "Прямой API (api.sponsor.ajay.app)"
@@ -5059,7 +5059,7 @@
     "message": "Отключено"
   },
   "feature_sponsorBlockMirrorHost_label": {
-    "message": "Зеркало — sponsorblock.kavin.rocks"
+    "message": "Зеркало (sponsorblock.kavin.rocks)"
   },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "Второй сервер, к которому Astra обращается один раз, если основной не отвечает."
@@ -5197,13 +5197,13 @@
     "message": "Сетка подписок"
   },
   "feature_subtitleDownload_desc": {
-    "message": "Загрузка SRT активной дорожки субтитров в один клик — отдельная кнопка плеера, боковая панель не нужна"
+    "message": "Загрузка SRT активной дорожки субтитров в один клик. Отдельная кнопка плеера, боковая панель не нужна."
   },
   "feature_subtitleDownload_name": {
     "message": "Загрузка субтитров (SRT)"
   },
   "feature_subtitleStyling_desc": {
-    "message": "Переопределение внешнего вида субтитров YouTube — размер/шрифт/цвет, фон, положение, тень"
+    "message": "Переопределение внешнего вида субтитров YouTube: размер/шрифт/цвет, фон, положение, тень"
   },
   "feature_subtitleStyling_name": {
     "message": "Стилизация субтитров"
@@ -5323,7 +5323,7 @@
     "message": "Стиль интерфейса"
   },
   "feature_videoAgeColors_desc": {
-    "message": "Цветовая маркировка рамок миниатюр по возрасту загрузки — свежее (зелёный), неделя (синий), месяц (жёлтый), год (оранжевый), старое (красный)"
+    "message": "Цветовая маркировка рамок миниатюр по возрасту загрузки: свежее (зелёный), неделя (синий), месяц (жёлтый), год (оранжевый), старое (красный)"
   },
   "feature_videoAgeColors_name": {
     "message": "Цветовая маркировка возраста видео"
@@ -5335,7 +5335,7 @@
     "message": "Меню загрузки плеера"
   },
   "feature_videoFlip_desc": {
-    "message": "Зеркальное отражение видео по горизонтали или вертикали — полезно для зеркальных уроков танцев, читаемости текста или перевёрнутых записей"
+    "message": "Зеркальное отражение видео по горизонтали или вертикали. Полезно для зеркальных уроков танцев, читаемости текста или перевёрнутых записей."
   },
   "feature_videoFlip_name": {
     "message": "Отражение видео"
@@ -5374,7 +5374,7 @@
     "message": "Поворот видео"
   },
   "feature_videoScreenshot_desc": {
-    "message": "Захват текущего кадра видео как PNG — копируется в буфер обмена и скачивается"
+    "message": "Захват текущего кадра видео как PNG. Копируется в буфер обмена и скачивается."
   },
   "feature_videoScreenshot_name": {
     "message": "Скриншот видео"
@@ -5737,7 +5737,7 @@
     "message": "Фильтр быстрых переключателей"
   },
   "filterTogglesPlaceholder": {
-    "message": "Фильтр — попробуйте risk:api или category:downloads"
+    "message": "Фильтр настроек…"
   },
   "fineSpeedBadgeTitle": {
     "message": "Прокрутите, чтобы изменить скорость (0.1x-16x)"
@@ -6326,7 +6326,7 @@
     "message": "Настройки"
   },
   "photosensitiveFlashDetected": {
-    "message": "Обнаружен мерцающий контент — затемнено"
+    "message": "Обнаружено мерцание. Плеер затемнён."
   },
   "pipFailedReload": {
     "message": "Не удалось включить PiP. Обновите страницу."
@@ -6956,7 +6956,7 @@
     "message": "Откройте выбор реакций YouTube, затем обновите этот список."
   },
   "reactionSenderRateWarning": {
-    "message": "YouTube может ограничивать частые реакции. Минимальный интервал — 500 мс."
+    "message": "YouTube может ограничивать частые реакции. Минимальный интервал: 500 мс."
   },
   "reactionSenderRefresh": {
     "message": "Обновить реакции"
@@ -7360,13 +7360,13 @@
     "message": "Скопировать отчёт"
   },
   "selectorHealthCopyDone": {
-    "message": "Скопировано — вставьте в задачу на GitHub."
+    "message": "Скопировано. Вставьте в задачу на GitHub."
   },
   "selectorHealthCopyNeedYt": {
     "message": "Откройте вкладку YouTube для создания отчёта."
   },
   "selectorHealthCopyNoSnap": {
-    "message": "Снимок недоступен — страница может ещё загружаться."
+    "message": "Снимок недоступен. Страница может ещё загружаться."
   },
   "selectorHealthCopyPending": {
     "message": "Создание отчёта…"
@@ -7462,7 +7462,7 @@
     "message": "Видеопроигрыватель"
   },
   "settingsAutoDisabledConflictTpl": {
-    "message": "Автоматически отключено: {features} — {reason}"
+    "message": "Автоматически отключено: {features}. {reason}"
   },
   "settingsCardReset": {
     "message": "Сбросить"
@@ -8041,10 +8041,10 @@
     "message": "Скорость Shorts {speed}x. Нажмите, чтобы переключить."
   },
   "sidebarDocTitle": {
-    "message": "Astra Deck — боковая панель Firefox"
+    "message": "Astra Deck: боковая панель Firefox"
   },
   "sidepanelDocTitle": {
-    "message": "Astra Deck — панель мониторинга"
+    "message": "Astra Deck: панель мониторинга"
   },
   "sleepTimerAddFiveAria": {
     "message": "Добавить 5 минут к таймеру сна"
@@ -8478,7 +8478,7 @@
     "message": "Откройте YouTube для живой диагностики"
   },
   "spStatusRefreshFailed": {
-    "message": "Не удалось обновить — попробуйте ещё раз"
+    "message": "Не удалось обновить. Попробуйте ещё раз."
   },
   "spStatusRefreshing": {
     "message": "Обновление..."
@@ -8511,7 +8511,7 @@
     "message": "Скорость воспроизведения по умолчанию {speed}. Нажмите, чтобы изменить."
   },
   "speedBtnTitleTpl": {
-    "message": "Скорость воспроизведения по умолчанию: {speed} — применяется ко всем видео"
+    "message": "Скорость воспроизведения по умолчанию: {speed}. Применяется ко всем видео."
   },
   "speedPopupAria": {
     "message": "Скорость воспроизведения по умолчанию"
@@ -8547,10 +8547,10 @@
     "message": "Спонсорское описание"
   },
   "sponsoredFilterHideTpl": {
-    "message": "Скрыть: {label} — {reason}"
+    "message": "Скрыть: {label} ({reason})"
   },
   "sponsoredFilterShowTpl": {
-    "message": "Показать: {label} — {reason}"
+    "message": "Показать: {label} ({reason})"
   },
   "sponsoredFilterSponsorReason": {
     "message": "указание на спонсорство"
@@ -8682,7 +8682,7 @@
     "message": "Ошибка экспорта"
   },
   "statusImportBackupFileFailed": {
-    "message": "Astra Deck не смог заранее сохранить файл резервной копии прежних данных, поэтому «Отменить импорт» — единственный путь назад.",
+    "message": "Astra Deck не смог заранее сохранить файл резервной копии прежних данных, поэтому вернуть их можно только через «Отменить импорт».",
     "description": "Import status fragment shown when the pre-import safety backup file could not be written."
   },
   "statusImportBackupTooNew": {
@@ -8696,7 +8696,7 @@
     "message": "Ошибка импорта"
   },
   "statusImportNotBackup": {
-    "message": "Этот файл не является резервной копией Astra Deck. Выберите файл .json, созданный при экспорте, — в корректной копии есть поле \"exportVersion\"."
+    "message": "Этот файл не является резервной копией Astra Deck. Выберите файл .json, созданный при экспорте. В корректной копии есть поле \"exportVersion\"."
   },
   "statusImportNothingFound": {
     "message": "В этой резервной копии нет ничего, что Astra Deck может импортировать, поэтому ничего не изменено."
@@ -8732,7 +8732,7 @@
     "message": "Не удалось снова включить запросы Astra Downloader. Откройте страницу расширений браузера и перезагрузите её."
   },
   "statusMediadlReenabled": {
-    "message": "Подсказки установки Astra Downloader включены — перезагрузите вкладку YouTube, чтобы увидеть их."
+    "message": "Подсказки установки Astra Downloader включены. Перезагрузите вкладку YouTube, чтобы увидеть их."
   },
   "statusOpenDashboardFail": {
     "message": "Не удалось открыть панель"
@@ -8768,13 +8768,13 @@
     "message": "Сброс остановлен. Astra Deck не смог сохранить точку отмены в хранилище расширения. Сначала экспортируйте резервную копию."
   },
   "statusResetUndoExpired": {
-    "message": "Отмена больше недоступна — точка отмены истекла через 7 дней."
+    "message": "Отмена больше недоступна. Точка отмены истекла через 7 дней."
   },
   "statusResetUndoFail": {
     "message": "Не удалось отменить"
   },
   "statusResetUndone": {
-    "message": "Сброс отменён — все данные восстановлены."
+    "message": "Сброс отменён. Все данные восстановлены."
   },
   "statusSettingsImportFailed": {
     "message": "Не удалось применить данные при импорте, прежнее состояние восстановлено."
@@ -8813,7 +8813,7 @@
     "message": "Не удалось обновить."
   },
   "statusUpdateYtdlpNoTab": {
-    "message": "Сначала откройте вкладку YouTube — попапу она нужна для связи с Astra Downloader."
+    "message": "Сначала откройте вкладку YouTube. Попапу она нужна для связи с Astra Downloader."
   },
   "statusWelcomePresetFail": {
     "message": "Не удалось применить предустановку"
@@ -8930,7 +8930,7 @@
     "message": "Расширить боковую панель"
   },
   "storageBannerCorruptionTpl": {
-    "message": "Данные хранилища повреждены — Сбросьте для восстановления."
+    "message": "Сохранённые данные повреждены. Выберите «Сбросить», чтобы восстановить их."
   },
   "storageBannerHardTpl": {
     "message": "Astra Deck хранит {size}. Сокращение самых больших списков ниже сохранит скорость."
@@ -8948,7 +8948,7 @@
     "message": "Высокий расход хранилища"
   },
   "storagePreloadFailed": {
-    "message": "Astra Deck не смог прочитать сохранённые настройки. Эта страница работает со значениями по умолчанию — перезагрузите её, чтобы повторить попытку."
+    "message": "Astra Deck не смог прочитать сохранённые настройки. Эта страница работает со значениями по умолчанию. Перезагрузите её, чтобы повторить попытку."
   },
   "storageStatsAriaLabel": {
     "message": "Статистика хранилища"
@@ -9029,7 +9029,7 @@
     "message": "Ошибка создания тегов: {error}"
   },
   "subscriptionAiTagsNoCards": {
-    "message": "Подходящие карточки ещё не отображены — прокрутите ленту и повторите попытку."
+    "message": "Подходящие карточки ещё не отображены. Прокрутите ленту и повторите попытку."
   },
   "subscriptionAiTagsNoUsable": {
     "message": "Суммаризатор не вернул подходящих тегов."
@@ -10436,7 +10436,7 @@
     "message": "RYD приостановлен"
   },
   "ui_rydPausedTitleTpl": {
-    "message": "Return YouTube Dislike приостановлен — ограничение запросов ({used}/{limit}/мин). Возобновится через {seconds} с."
+    "message": "Return YouTube Dislike приостановлен. Ограничение запросов ({used}/{limit}/мин). Возобновится через {seconds} с."
   },
   "ui_rydRatioTitleTpl": {
     "message": "Соотношение лайков использует оценочные значения Return YouTube Dislike. {estimate}"
@@ -10448,7 +10448,7 @@
     "message": "Оценка по {sample} учтённым голосам."
   },
   "ui_rydUnavailableTitle": {
-    "message": "Return YouTube Dislike недоступен — API не вернул пригодный ответ. Проверьте сеть или повторите попытку позже."
+    "message": "Return YouTube Dislike недоступен. API не вернул пригодный ответ. Проверьте сеть или повторите попытку позже."
   },
   "undo": {
     "message": "Отменить"
@@ -11402,7 +11402,7 @@
     "message": "Заметка видео восстановлена"
   },
   "videoNotesSaveFailed": {
-    "message": "Не удалось сохранить — хранилище переполнено или недоступно."
+    "message": "Не удалось сохранить. Хранилище переполнено или недоступно."
   },
   "videoNotesSaved": {
     "message": "Сохранено локально."
@@ -11711,7 +11711,7 @@
     "description": "Stat tile label: total watch time over 30 days"
   },
   "whaTitle": {
-    "message": "Время просмотра — последние 30 дней",
+    "message": "Время просмотра, последние 30 дней",
     "description": "Heading of the watch-time dashboard overlay"
   },
   "whatsNewDetailFromTpl": {
@@ -11823,7 +11823,7 @@
     "message": "Удалить совпадения (не более {limit} за запуск)"
   },
   "wlwbRemovedRemainingTpl": {
-    "message": "— ещё {count} совпадают, запустите снова"
+    "message": "Ещё {count} совпадают, запустите снова"
   },
   "wlwbRemovedToastTplOne": {
     "message": "Удалено {count} видео{remaining}. Список для восстановления находится в журнале удалений."
@@ -11850,7 +11850,7 @@
     "message": "{percent}% · {duration} · {age}"
   },
   "wlwbRowTitleTpl": {
-    "message": "{title} — {channel} (просмотрено {percent}%)"
+    "message": "{title}, {channel} (просмотрено {percent}%)"
   },
   "wlwbSortAria": {
     "message": "Порядок сортировки предпросмотра"
@@ -11865,7 +11865,7 @@
     "message": "Сначала короткие"
   },
   "wlwbSortTitle": {
-    "message": "Название А–Я"
+    "message": "Название от А до Я"
   },
   "wlwbStateAny": {
     "message": "Любое состояние"

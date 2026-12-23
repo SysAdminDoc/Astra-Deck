@@ -1871,7 +1871,7 @@
     "message": "Prêt"
   },
   "dlProgressReconnectingCopy": {
-    "message": "Interruption momentanée avec Astra Downloader — nouvelle tentative automatique."
+    "message": "Interruption momentanée avec Astra Downloader. Nouvelle tentative automatique."
   },
   "dlProgressSavedTo": {
     "message": "Enregistré dans"
@@ -2729,7 +2729,7 @@
     "message": "Infos chaîne améliorées"
   },
   "feature_chapterJumpButtons_desc": {
-    "message": "Boutons Précédent/Suivant chapitre dans les commandes du Player — passer au chapitre précédent ou suivant"
+    "message": "Boutons de chapitre précédent et suivant à droite des commandes du lecteur, pour passer d’un chapitre à l’autre"
   },
   "feature_chapterJumpButtons_name": {
     "message": "Boutons de saut de chapitre"
@@ -2993,7 +2993,7 @@
     "message": "Commentaires condensés"
   },
   "feature_copyChapterMarkdown_desc": {
-    "message": "Copier tous les chapitres vidéo sous forme de liste horodatée Markdown — bouton dans les commandes du Player"
+    "message": "Copie tous les chapitres de la vidéo sous forme de liste Markdown horodatée, depuis un bouton dans les commandes du lecteur"
   },
   "feature_copyChapterMarkdown_name": {
     "message": "Copier les chapitres en Markdown"
@@ -3529,7 +3529,7 @@
     "message": "Notifications pour lecteur d'écran"
   },
   "feature_grayscaleThumbnails_desc": {
-    "message": "Affiche les miniatures en niveaux de gris pour réduire la distraction visuelle — les couleurs reviennent au survol"
+    "message": "Affiche les miniatures en niveaux de gris pour réduire la distraction visuelle. Les couleurs reviennent au survol."
   },
   "feature_grayscaleThumbnails_name": {
     "message": "Miniatures en niveaux de gris"
@@ -4246,7 +4246,7 @@
     "message": "Indicateur de monétisation"
   },
   "feature_monoToStereo_desc": {
-    "message": "Centrer l'audio mono dans les deux oreilles — corrige les enregistrements d'un seul côté, conférences et anciens contenus déséquilibrés au casque"
+    "message": "Centrer l'audio mono dans les deux oreilles. Corrige les enregistrements d'un seul côté, conférences et anciens contenus déséquilibrés au casque."
   },
   "feature_monoToStereo_name": {
     "message": "Mono vers stéréo"
@@ -5050,7 +5050,7 @@
     "message": "Hôte de l’API SponsorBlock"
   },
   "feature_sponsorBlockCanonicalHost_label": {
-    "message": "Canonique — sponsor.ajay.app"
+    "message": "Canonique (sponsor.ajay.app)"
   },
   "feature_sponsorBlockDirectApiHost_label": {
     "message": "API directe (api.sponsor.ajay.app)"
@@ -5059,7 +5059,7 @@
     "message": "Désactivé"
   },
   "feature_sponsorBlockMirrorHost_label": {
-    "message": "Miroir — sponsorblock.kavin.rocks"
+    "message": "Miroir (sponsorblock.kavin.rocks)"
   },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "Un second serveur, essayé une fois quand le principal ne répond pas."
@@ -5197,13 +5197,13 @@
     "message": "Grille d'abonnements"
   },
   "feature_subtitleDownload_desc": {
-    "message": "Téléchargement SRT en un clic de la piste de sous-titres active — bouton autonome du Player, sans barre latérale"
+    "message": "Téléchargement SRT en un clic de la piste de sous-titres active. Bouton autonome du Player, sans barre latérale."
   },
   "feature_subtitleDownload_name": {
     "message": "Téléchargement de sous-titres (SRT)"
   },
   "feature_subtitleStyling_desc": {
-    "message": "Personnaliser l'apparence des sous-titres YouTube — taille/famille/couleur de police, fond, position, ombre"
+    "message": "Personnaliser l'apparence des sous-titres YouTube : taille/famille/couleur de police, fond, position, ombre"
   },
   "feature_subtitleStyling_name": {
     "message": "Style des sous-titres"
@@ -5323,7 +5323,7 @@
     "message": "Style d'interface"
   },
   "feature_videoAgeColors_desc": {
-    "message": "Bordures de miniatures colorées selon l'ancienneté — récent (vert), semaine (bleu), mois (jaune), année (orange), ancien (rouge)"
+    "message": "Bordures de miniatures colorées selon l'ancienneté : récent (vert), semaine (bleu), mois (jaune), année (orange), ancien (rouge)"
   },
   "feature_videoAgeColors_name": {
     "message": "Code couleur d'ancienneté des vidéos"
@@ -5335,7 +5335,7 @@
     "message": "Menu de téléchargement du Player"
   },
   "feature_videoFlip_desc": {
-    "message": "Miroir horizontal ou vertical de la vidéo — utile pour les tutoriels de danse en miroir, la lisibilité du texte ou les enregistrements inversés"
+    "message": "Miroir horizontal ou vertical de la vidéo. Utile pour les tutoriels de danse en miroir, la lisibilité du texte ou les enregistrements inversés."
   },
   "feature_videoFlip_name": {
     "message": "Miroir vidéo"
@@ -5374,7 +5374,7 @@
     "message": "Rotation vidéo"
   },
   "feature_videoScreenshot_desc": {
-    "message": "Capturer l'image vidéo actuelle en PNG — copie dans le presse-papiers et télécharge"
+    "message": "Capturer l'image vidéo actuelle en PNG. Copie dans le presse-papiers et télécharge."
   },
   "feature_videoScreenshot_name": {
     "message": "Capture d'écran vidéo"
@@ -5737,7 +5737,7 @@
     "message": "Filtrer les commutateurs rapides"
   },
   "filterTogglesPlaceholder": {
-    "message": "Filtrer — essayez risk:api ou category:downloads"
+    "message": "Filtrer les réglages…"
   },
   "fineSpeedBadgeTitle": {
     "message": "Faites défiler pour régler la vitesse (0.1x-16x)"
@@ -6326,7 +6326,7 @@
     "message": "Paramètres"
   },
   "photosensitiveFlashDetected": {
-    "message": "Contenu clignotant détecté – assombri"
+    "message": "Contenu clignotant détecté. Lecteur assombri."
   },
   "pipFailedReload": {
     "message": "Échec du mode PiP. Essayez de recharger la page."
@@ -7360,13 +7360,13 @@
     "message": "Copier le rapport"
   },
   "selectorHealthCopyDone": {
-    "message": "Copié — collez dans un ticket GitHub."
+    "message": "Copié. Collez dans un ticket GitHub."
   },
   "selectorHealthCopyNeedYt": {
     "message": "Ouvrez un onglet YouTube pour construire le rapport."
   },
   "selectorHealthCopyNoSnap": {
-    "message": "Aucun instantané disponible — la page est peut-être encore en chargement."
+    "message": "Aucun instantané disponible. La page est peut-être encore en chargement."
   },
   "selectorHealthCopyPending": {
     "message": "Construction du rapport..."
@@ -7462,7 +7462,7 @@
     "message": "Lecteur vidéo"
   },
   "settingsAutoDisabledConflictTpl": {
-    "message": "Désactivation automatique : {features} — {reason}"
+    "message": "Désactivation automatique : {features}. {reason}"
   },
   "settingsCardReset": {
     "message": "Réinitialiser"
@@ -8478,7 +8478,7 @@
     "message": "Ouvrez YouTube pour des diagnostics en direct"
   },
   "spStatusRefreshFailed": {
-    "message": "Échec de l'actualisation — réessayez"
+    "message": "Échec de l'actualisation. Réessayez."
   },
   "spStatusRefreshing": {
     "message": "Actualisation..."
@@ -8511,7 +8511,7 @@
     "message": "Vitesse de lecture par défaut {speed}. Cliquez pour modifier."
   },
   "speedBtnTitleTpl": {
-    "message": "Vitesse de lecture par défaut : {speed} — s'applique à toutes les vidéos"
+    "message": "Vitesse de lecture par défaut : {speed}. S'applique à toutes les vidéos."
   },
   "speedPopupAria": {
     "message": "Vitesse de lecture par défaut"
@@ -8547,10 +8547,10 @@
     "message": "Description sponsorisée"
   },
   "sponsoredFilterHideTpl": {
-    "message": "Masquer {label} — {reason}"
+    "message": "Masquer {label} ({reason})"
   },
   "sponsoredFilterShowTpl": {
-    "message": "Afficher {label} — {reason}"
+    "message": "Afficher {label} ({reason})"
   },
   "sponsoredFilterSponsorReason": {
     "message": "mention de parrainage"
@@ -8732,7 +8732,7 @@
     "message": "Impossible de réactiver les invites d’Astra Downloader. Ouvrez la page des extensions de votre navigateur et rechargez."
   },
   "statusMediadlReenabled": {
-    "message": "Invites d'installation d'Astra Downloader réactivées — rechargez un onglet YouTube pour les voir."
+    "message": "Invites d'installation d'Astra Downloader réactivées. Rechargez un onglet YouTube pour les voir."
   },
   "statusOpenDashboardFail": {
     "message": "Impossible d’ouvrir le tableau de bord"
@@ -8768,13 +8768,13 @@
     "message": "Réinitialisation interrompue. Astra Deck n'a pas pu enregistrer un point d'annulation dans le stockage de l'extension. Exportez d'abord une sauvegarde."
   },
   "statusResetUndoExpired": {
-    "message": "Annulation plus disponible — le point d'annulation a expiré au bout de 7 jours."
+    "message": "Annulation plus disponible. Le point d'annulation a expiré au bout de 7 jours."
   },
   "statusResetUndoFail": {
     "message": "Échec de l'annulation"
   },
   "statusResetUndone": {
-    "message": "Réinitialisation annulée — toutes les données restaurées."
+    "message": "Réinitialisation annulée. Toutes les données restaurées."
   },
   "statusSettingsImportFailed": {
     "message": "L’importation a échoué lors de l’application des données ; l’état précédent a été restauré."
@@ -8813,7 +8813,7 @@
     "message": "Échec de la mise à jour."
   },
   "statusUpdateYtdlpNoTab": {
-    "message": "Ouvrez d'abord un onglet YouTube — le popup en a besoin pour joindre l'Astra Downloader."
+    "message": "Ouvrez d'abord un onglet YouTube. Le popup en a besoin pour joindre l'Astra Downloader."
   },
   "statusWelcomePresetFail": {
     "message": "Impossible d’appliquer le préréglage"
@@ -8930,7 +8930,7 @@
     "message": "Élargir le panneau latéral"
   },
   "storageBannerCorruptionTpl": {
-    "message": "Données de stockage corrompues — Réinitialiser pour récupérer."
+    "message": "Les données enregistrées sont endommagées. Choisissez Réinitialiser pour les récupérer."
   },
   "storageBannerHardTpl": {
     "message": "Astra Deck stocke {size}. Réduire les plus grandes listes ci-dessous préserve la rapidité."
@@ -8948,7 +8948,7 @@
     "message": "Stockage saturé"
   },
   "storagePreloadFailed": {
-    "message": "Astra Deck n’a pas pu lire vos paramètres enregistrés. Cette page utilise les valeurs par défaut — rechargez-la pour réessayer."
+    "message": "Astra Deck n’a pas pu lire vos paramètres enregistrés. Cette page utilise les valeurs par défaut. Rechargez-la pour réessayer."
   },
   "storageStatsAriaLabel": {
     "message": "Statistiques de stockage"
@@ -10436,7 +10436,7 @@
     "message": "RYD en pause"
   },
   "ui_rydPausedTitleTpl": {
-    "message": "Return YouTube Dislike en pause — limite de requêtes ({used}/{limit}/min). Reprise dans {seconds} s."
+    "message": "Return YouTube Dislike en pause. Limite de requêtes ({used}/{limit}/min). Reprise dans {seconds} s."
   },
   "ui_rydRatioTitleTpl": {
     "message": "Le ratio de mentions J’aime utilise les nombres estimés de Return YouTube Dislike. {estimate}"
@@ -10448,7 +10448,7 @@
     "message": "Estimé à partir de {sample} votes enregistrés."
   },
   "ui_rydUnavailableTitle": {
-    "message": "Return YouTube Dislike indisponible — l’API n’a pas renvoyé de réponse utilisable. Vérifiez votre réseau ou réessayez plus tard."
+    "message": "Return YouTube Dislike indisponible. L’API n’a pas renvoyé de réponse utilisable. Vérifiez votre réseau ou réessayez plus tard."
   },
   "undo": {
     "message": "Annuler"
@@ -11402,7 +11402,7 @@
     "message": "Note vidéo restaurée"
   },
   "videoNotesSaveFailed": {
-    "message": "Enregistrement impossible — stockage plein ou indisponible."
+    "message": "Enregistrement impossible. Stockage plein ou indisponible."
   },
   "videoNotesSaved": {
     "message": "Enregistré localement."
@@ -11711,7 +11711,7 @@
     "description": "Stat tile label: total watch time over 30 days"
   },
   "whaTitle": {
-    "message": "Temps de visionnage — 30 derniers jours",
+    "message": "Temps de visionnage, 30 derniers jours",
     "description": "Heading of the watch-time dashboard overlay"
   },
   "whatsNewDetailFromTpl": {
@@ -11823,7 +11823,7 @@
     "message": "Supprimer les correspondances (max. {limit}/exécution)"
   },
   "wlwbRemovedRemainingTpl": {
-    "message": "— {count} correspondent encore, relancez"
+    "message": "{count} correspondent encore, relancez"
   },
   "wlwbRemovedToastTplOne": {
     "message": "{count} vidéo retirée{remaining}. La liste de récupération se trouve dans le journal des retraits."
@@ -11850,7 +11850,7 @@
     "message": "{percent}% · {duration} · {age}"
   },
   "wlwbRowTitleTpl": {
-    "message": "{title} — {channel} ({percent} % visionné)"
+    "message": "{title}, de {channel} ({percent} % visionné)"
   },
   "wlwbSortAria": {
     "message": "Ordre de tri de l’aperçu"
@@ -11865,7 +11865,7 @@
     "message": "Plus courts en premier"
   },
   "wlwbSortTitle": {
-    "message": "Titre A–Z"
+    "message": "Titre de A à Z"
   },
   "wlwbStateAny": {
     "message": "Tous les états"

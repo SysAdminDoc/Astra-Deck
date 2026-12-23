@@ -1345,7 +1345,7 @@
     "message": "{label}, {value}"
   },
   "dlHealthPillTpl": {
-    "message": "{label} — {value}"
+    "message": "{label}: {value}"
   },
   "dlHealthProvisioning": {
     "message": "Installazione…"
@@ -1871,7 +1871,7 @@
     "message": "Pronto"
   },
   "dlProgressReconnectingCopy": {
-    "message": "Breve interruzione con Astra Downloader -- nuovo tentativo automatico."
+    "message": "Breve interruzione con Astra Downloader. Nuovo tentativo automatico."
   },
   "dlProgressSavedTo": {
     "message": "Salvato in"
@@ -2411,7 +2411,7 @@
     "message": "Prova a riprodurre i video con limiti di età senza accedere né confermare l'età. Alcuni video continuano a non caricarsi."
   },
   "feature_ageRestrictionBypass_name": {
-    "message": "Bypass restrizione per eta"
+    "message": "Bypass restrizione per età"
   },
   "feature_aiVideoSummary_desc": {
     "message": "Riassume il video dai suoi sottotitoli, con la tua chiave OpenAI, Anthropic o Gemini oppure con Ollama sul tuo computer."
@@ -2429,7 +2429,7 @@
     "message": "Invidious, Piped, istanza, server"
   },
   "feature_alwaysShowProgressBar_desc": {
-    "message": "Mantieni la barra di avanzamento video sempre visibile invece di nasconderla in assenza di attivita"
+    "message": "Mantieni la barra di avanzamento video sempre visibile invece di nasconderla in assenza di attività"
   },
   "feature_alwaysShowProgressBar_name": {
     "message": "Mostra sempre la barra di avanzamento"
@@ -2588,13 +2588,13 @@
     "message": "Esci dallo schermo intero a fine video"
   },
   "feature_autoExpandComments_desc": {
-    "message": "Espandi automaticamente i commenti troncati cosi il testo completo e sempre visibile"
+    "message": "Espandi automaticamente i commenti troncati così il testo completo e sempre visibile"
   },
   "feature_autoExpandComments_name": {
     "message": "Espansione automatica commenti"
   },
   "feature_autoExpandDescription_desc": {
-    "message": "Espandi automaticamente la descrizione del video cosi non devi mai cliccare \"Mostra altro\""
+    "message": "Espandi automaticamente la descrizione del video così non devi mai cliccare \"Mostra altro\""
   },
   "feature_autoExpandDescription_name": {
     "message": "Espansione automatica descrizione"
@@ -2606,10 +2606,10 @@
     "message": "Mi piace automatico canali iscritti"
   },
   "feature_autoMaxResolution_desc": {
-    "message": "Forza lo stream alla massima qualita disponibile su ogni video (1080p Premium quando disponibile)"
+    "message": "Forza lo stream alla massima qualità disponibile su ogni video (1080p Premium quando disponibile)"
   },
   "feature_autoMaxResolution_name": {
-    "message": "Sempre la migliore qualita"
+    "message": "Sempre la migliore qualità"
   },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, risoluzione, qualità video, massima qualità, video sfocato"
@@ -2696,16 +2696,16 @@
     "message": "Azioni in blocco sulle schede"
   },
   "feature_bypassPlaylistMode_desc": {
-    "message": "Rimuovi il parametro &list= dalle miniature cliccate cosi non resti bloccato nella Playlist di qualcun altro"
+    "message": "Rimuovi il parametro &list= dalle miniature cliccate così non resti bloccato nella Playlist di qualcun altro"
   },
   "feature_bypassPlaylistMode_name": {
-    "message": "Ignora modalita Playlist al clic"
+    "message": "Ignora modalità Playlist al clic"
   },
   "feature_channelAgeDisplay_desc": {
-    "message": "Mostra l'eta di un video (es. \"2 anni, 3 mesi fa\") accanto alla data di caricamento"
+    "message": "Mostra l'età di un video (es. \"2 anni, 3 mesi fa\") accanto alla data di caricamento"
   },
   "feature_channelAgeDisplay_name": {
-    "message": "Indicazione eta video"
+    "message": "Indicazione età video"
   },
   "feature_channelLandingTab_desc": {
     "message": "Un canale che non ha questa scheda si apre su Video."
@@ -2723,13 +2723,13 @@
     "message": "Ordina i video del canale per durata"
   },
   "feature_channelSubCount_desc": {
-    "message": "Mostra il conteggio degli iscritti del canale in modo piu evidente sotto i video"
+    "message": "Mostra il conteggio degli iscritti del canale in modo più evidente sotto i video"
   },
   "feature_channelSubCount_name": {
     "message": "Info canale migliorate"
   },
   "feature_chapterJumpButtons_desc": {
-    "message": "Pulsanti capitolo precedente/successivo nei controlli destri del player -- salta al capitolo precedente o successivo"
+    "message": "Pulsanti capitolo precedente/successivo nei controlli a destra del player, per passare al capitolo precedente o successivo"
   },
   "feature_chapterJumpButtons_name": {
     "message": "Pulsanti salto capitolo"
@@ -2849,7 +2849,7 @@
     "message": "Commenti studio"
   },
   "feature_chronologicalNotifications_desc": {
-    "message": "Ordina le notifiche in ordine cronologico (piu recenti prima)"
+    "message": "Ordina le notifiche in ordine cronologico (più recenti prima)"
   },
   "feature_chronologicalNotifications_name": {
     "message": "Ordina notifiche"
@@ -2894,7 +2894,7 @@
     "message": "Selettore codec"
   },
   "feature_colorThemeManager_desc": {
-    "message": "Applica una palette di colori a YouTube (solo modalita scura)"
+    "message": "Applica una palette di colori a YouTube (solo modalità scura)"
   },
   "feature_colorThemeManager_name": {
     "message": "Tema colore"
@@ -2975,7 +2975,7 @@
     "message": "Traduci i commenti"
   },
   "feature_compactLayout_desc": {
-    "message": "Riduci spaziatura e padding per un'interfaccia piu densa"
+    "message": "Riduci spaziatura e padding per un'interfaccia più densa"
   },
   "feature_compactLayout_name": {
     "message": "Layout compatto"
@@ -2987,13 +2987,13 @@
     "message": "Intestazione compatta / non fissa"
   },
   "feature_condenseComments_desc": {
-    "message": "Riduci la spaziatura tra i commenti per un layout piu compatto"
+    "message": "Riduci la spaziatura tra i commenti per un layout più compatto"
   },
   "feature_condenseComments_name": {
     "message": "Commenti condensati"
   },
   "feature_copyChapterMarkdown_desc": {
-    "message": "Copia tutti i capitoli del video come elenco di timestamp in markdown -- pulsante nei controlli del player"
+    "message": "Copia tutti i capitoli del video come elenco Markdown con gli orari, da un pulsante nei controlli del player"
   },
   "feature_copyChapterMarkdown_name": {
     "message": "Copia capitoli come Markdown"
@@ -3005,7 +3005,7 @@
     "message": "Pulsante copia titolo video"
   },
   "feature_creatorCommentHighlight_desc": {
-    "message": "Rende i commenti con Badge creatore e cuori del creatore piu visibili con un trattamento visivo piu forte"
+    "message": "Rende i commenti con Badge creatore e cuori del creatore più visibili con un trattamento visivo più forte"
   },
   "feature_creatorCommentHighlight_name": {
     "message": "Evidenzia commenti del creatore"
@@ -3035,10 +3035,10 @@
     "message": "Colore selezione testo personalizzato"
   },
   "feature_customSpeedButtons_desc": {
-    "message": "Aggiunge pulsanti di velocita rapida sotto il Player video con preset da 0.5x a 3x"
+    "message": "Aggiunge pulsanti di velocità rapida sotto il Player video con preset da 0.5x a 3x"
   },
   "feature_customSpeedButtons_name": {
-    "message": "Pulsanti preset velocita"
+    "message": "Pulsanti preset velocità"
   },
   "feature_customSpeedButtons_search": {
     "message": "velocità di riproduzione, più veloce di 2x, 3x, accelerare"
@@ -3224,7 +3224,7 @@
     "message": "Rende più compatti i pannelli, i pulsanti e le barre di Astra. Il layout di YouTube non cambia."
   },
   "feature_denseMode_name": {
-    "message": "Modalita densa"
+    "message": "Modalità densa"
   },
   "feature_diagnosticLog_desc": {
     "message": "Tiene un elenco degli errori recenti di Astra, che puoi salvare in un file per segnalare un problema."
@@ -3311,13 +3311,13 @@
     "message": "Pannello cronologia Download"
   },
   "feature_downloadQuality_desc": {
-    "message": "Qualita video preferita per i download"
+    "message": "Qualità video preferita per i download"
   },
   "feature_downloadQuality_name": {
-    "message": "Qualita Download"
+    "message": "Qualità Download"
   },
   "feature_downloadScreenshotFormat_desc": {
-    "message": "Formato di output per il pulsante screenshot del player. PNG e senza perdita e copia negli appunti; JPEG/WebP sono file piu piccoli ma solo download."
+    "message": "Formato di output per il pulsante screenshot del player. PNG è senza perdita e si copia negli appunti; i file JPEG e WebP sono più piccoli ma si possono solo scaricare."
   },
   "feature_downloadScreenshotFormat_name": {
     "message": "Formato screenshot"
@@ -3430,10 +3430,10 @@
     "description": "Name of the setting that restores titles of deleted playlist videos through Filmot."
   },
   "feature_fineSpeedControl_desc": {
-    "message": "Estendi l'intervallo di velocita a 0.1x-16x con incrementi di 0.05x. Scorri sul Badge velocita per regolare."
+    "message": "Estendi l'intervallo di velocità a 0.1x-16x con incrementi di 0.05x. Scorri sul Badge velocità per regolare."
   },
   "feature_fineSpeedControl_name": {
-    "message": "Controllo velocita fine"
+    "message": "Controllo velocità fine"
   },
   "feature_fitPlayerToWindow_desc": {
     "message": "Fai in modo che il Player video riempia l'intera finestra del browser"
@@ -3454,13 +3454,13 @@
     "message": "Nasconde tutto tranne il Player video e i commenti per un'esperienza senza distrazioni"
   },
   "feature_focusedMode_name": {
-    "message": "Modalita concentrazione"
+    "message": "Modalità concentrazione"
   },
   "feature_focusedMode_search": {
     "message": "senza distrazioni, solo il video"
   },
   "feature_forceDarkEverywhere_desc": {
-    "message": "Applica il tema scuro alle pagine YouTube che potrebbero non rispettare la modalita scura (impostazioni, informazioni, ecc.)"
+    "message": "Applica il tema scuro alle pagine YouTube che potrebbero non rispettare la modalità scura (impostazioni, informazioni, ecc.)"
   },
   "feature_forceDarkEverywhere_name": {
     "message": "Forza tema scuro su tutte le pagine YouTube"
@@ -3499,7 +3499,7 @@
     "message": "Pulsanti fotogramma per fotogramma"
   },
   "feature_fullTitles_desc": {
-    "message": "Rimuovi il limite a 2 righe sui titoli delle miniature cosi i titoli lunghi sono mostrati per intero"
+    "message": "Rimuovi il limite a 2 righe sui titoli delle miniature così i titoli lunghi sono mostrati per intero"
   },
   "feature_fullTitles_name": {
     "message": "Mostra titoli video completi"
@@ -3529,7 +3529,7 @@
     "message": "Avvisi per screen reader"
   },
   "feature_grayscaleThumbnails_desc": {
-    "message": "Mostra le miniature in scala di grigi per ridurre la distrazione visiva -- il colore si ripristina al passaggio del mouse"
+    "message": "Mostra le miniature in scala di grigi per ridurre la distrazione visiva. Il colore si ripristina al passaggio del mouse."
   },
   "feature_grayscaleThumbnails_name": {
     "message": "Miniature in scala di grigi"
@@ -3817,7 +3817,7 @@
     "message": "Nascondi campo nuovo commento"
   },
   "feature_hideCommentDislikeButton_desc": {
-    "message": "Rimuovi il pulsante non mi piace dalle azioni dei commenti poiche non aggiunge feedback utile"
+    "message": "Rimuovi il pulsante non mi piace dalle azioni dei commenti poiché non aggiunge feedback utile"
   },
   "feature_hideCommentDislikeButton_name": {
     "message": "Nascondi non mi piace commenti"
@@ -4036,7 +4036,7 @@
     "message": "menu a sinistra, barra laterale sinistra, menu di navigazione"
   },
   "feature_hideSubscriptionOptions_desc": {
-    "message": "Rimuovi l'intestazione \"Piu recenti\" e i toggle di visualizzazione nelle iscrizioni"
+    "message": "Rimuovi l'intestazione \"Più recenti\" e i toggle di visualizzazione nelle iscrizioni"
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "Nascondi opzioni layout"
@@ -4126,7 +4126,7 @@
     "message": "Nascondi ricerca vocale"
   },
   "feature_hideWatchedVideos_desc": {
-    "message": "Attenua o nascondi i video con barra di avanzamento rossa (gia visti) dai feed"
+    "message": "Attenua o nascondi i video con barra di avanzamento rossa (già visti) dai feed"
   },
   "feature_hideWatchedVideos_name": {
     "message": "Nascondi video visti"
@@ -4141,7 +4141,7 @@
     "message": "Allineamento griglia homepage"
   },
   "feature_initialPlayerStateBackground_desc": {
-    "message": "Quando apri una pagina di visione in una scheda in background, riproduci o metti in pausa indipendentemente dall'impostazione predefinita di YouTube. Utile per accodare piu schede."
+    "message": "Quando apri una pagina di visione in una scheda in background, riproduci o metti in pausa indipendentemente dall'impostazione predefinita di YouTube. Utile per accodare più schede."
   },
   "feature_initialPlayerStateBackground_name": {
     "message": "Stato iniziale Player (background)"
@@ -4246,16 +4246,16 @@
     "message": "Indicatore di monetizzazione"
   },
   "feature_monoToStereo_desc": {
-    "message": "Centra l'audio mono equamente in entrambe le orecchie -- corregge registrazioni unilaterali, lezioni e contenuti vecchi che suonano sbilanciati in cuffia"
+    "message": "Centra l'audio mono equamente in entrambe le orecchie. Corregge registrazioni unilaterali, lezioni e contenuti vecchi che suonano sbilanciati in cuffia."
   },
   "feature_monoToStereo_name": {
     "message": "Da mono a stereo"
   },
   "feature_musicVideoSpeedLock_desc": {
-    "message": "Quando la velocita di riproduzione persistente e attiva, mantieni i video musicali a 1x cosi le canzoni non vengono accelerate"
+    "message": "Quando la velocità di riproduzione persistente e attiva, mantieni i video musicali a 1x così le canzoni non vengono accelerate"
   },
   "feature_musicVideoSpeedLock_name": {
-    "message": "Blocca velocita 1x sui video musicali"
+    "message": "Blocca velocità 1x sui video musicali"
   },
   "feature_newPlayerUiRestore_desc": {
     "message": "Toglie i pulsanti in più dell'ultimo player di YouTube e rende la barra di avanzamento sottile e dritta. Cambia meno cose di Aspetto Player classico."
@@ -4270,7 +4270,7 @@
     "message": "Disattiva l'effetto di sfondo luminoso che segue i colori del video"
   },
   "feature_noAmbientMode_name": {
-    "message": "Disattiva modalita ambiente"
+    "message": "Disattiva modalità ambiente"
   },
   "feature_noAmbientMode_search": {
     "message": "bagliore, bagliore attorno al video, sfondo colorato"
@@ -4414,10 +4414,10 @@
     "message": "Salto intro/outro per canale"
   },
   "feature_perChannelSpeed_desc": {
-    "message": "Ricorda e applica automaticamente la velocita di riproduzione preferita per ogni canale"
+    "message": "Ricorda e applica automaticamente la velocità di riproduzione preferita per ogni canale"
   },
   "feature_perChannelSpeed_name": {
-    "message": "Memoria velocita per canale"
+    "message": "Memoria velocità per canale"
   },
   "feature_persistentQueueAutoAdvance_desc": {
     "message": "Rimuovi il video terminato e avvia automaticamente la voce successiva del Feed da guardare."
@@ -4474,10 +4474,10 @@
     "message": "Recupero automatico errori di riproduzione"
   },
   "feature_playbackSpeedOSD_desc": {
-    "message": "Mostra la sovrapposizione velocita sul Player video (come VLC) invece del toast nell'angolo"
+    "message": "Mostra la sovrapposizione velocità sul Player video (come VLC) invece del toast nell'angolo"
   },
   "feature_playbackSpeedOSD_name": {
-    "message": "OSD cambio velocita"
+    "message": "OSD cambio velocità"
   },
   "feature_playbackStatsOverlay_desc": {
     "message": "Mostra codec video, risoluzione, bitrate e conteggio frame persi come Overlay attivabile"
@@ -4528,7 +4528,7 @@
     "message": "Preferisci audiodescrizione"
   },
   "feature_preloadComments_desc": {
-    "message": "Carica in anticipo la sezione commenti cosi e pronta quando scorri in basso"
+    "message": "Carica in anticipo la sezione commenti così e pronta quando scorri in basso"
   },
   "feature_preloadComments_name": {
     "message": "Precaricamento commenti"
@@ -4627,7 +4627,7 @@
     "message": "Scegli una qualità diversa per il player normale, la modalità cinema, lo schermo intero e le schede in background."
   },
   "feature_qualityProfileMatrix_name": {
-    "message": "Qualita per contesto"
+    "message": "Qualità per contesto"
   },
   "feature_qualityProfileMatrix_search": {
     "message": "1080p, 720p, 480p, 4K, risoluzione, qualità video, qualità predefinita"
@@ -4702,7 +4702,7 @@
     "message": "Tempo rimanente compatto"
   },
   "feature_remainingTimeDisplay_desc": {
-    "message": "Mostra il tempo rimanente accanto al tempo corrente nel player, regolato per la velocita di riproduzione"
+    "message": "Mostra il tempo rimanente accanto al tempo corrente nel player, regolato per la velocità di riproduzione"
   },
   "feature_remainingTimeDisplay_name": {
     "message": "Visualizzazione tempo rimanente"
@@ -4804,7 +4804,7 @@
     "message": "non mi piace, numero di dislike, pollice in giù"
   },
   "feature_reversePlaylist_desc": {
-    "message": "Aggiunge un pulsante \"Inverti\" ai pannelli Playlist per riprodurre dal piu vecchio"
+    "message": "Aggiunge un pulsante \"Inverti\" ai pannelli Playlist per riprodurre dal più vecchio"
   },
   "feature_reversePlaylist_name": {
     "message": "Pulsante inverti Playlist"
@@ -4882,10 +4882,10 @@
     "message": "Scorri al Player alla navigazione"
   },
   "feature_scrollWheelSpeed_desc": {
-    "message": "Regola la velocita di riproduzione scorrendo la rotellina del mouse sul Player video"
+    "message": "Regola la velocità di riproduzione scorrendo la rotellina del mouse sul Player video"
   },
   "feature_scrollWheelSpeed_name": {
-    "message": "Velocita con rotellina"
+    "message": "Velocità con rotellina"
   },
   "feature_searchFilterDefaults_desc": {
     "message": "Applica automaticamente un ordine predefinito (data di caricamento, numero visualizzazioni o valutazione) ai risultati di ricerca YouTube"
@@ -4990,7 +4990,7 @@
     "message": "salvare il video, scaricare video, scaricare musica, mp4, mp3"
   },
   "feature_showPlaylistDuration_desc": {
-    "message": "Mostra la durata totale della Playlist e la stima regolata per la velocita accanto all'intestazione della Playlist"
+    "message": "Mostra la durata totale della Playlist e la stima regolata per la velocità accanto all'intestazione della Playlist"
   },
   "feature_showPlaylistDuration_name": {
     "message": "Mostra durata Playlist"
@@ -5023,25 +5023,25 @@
     "message": "Attenua sfumatura inferiore"
   },
   "feature_sortCommentsNewest_desc": {
-    "message": "Cambia automaticamente l'ordinamento dei commenti a \"Piu recenti\" su ogni video"
+    "message": "Cambia automaticamente l'ordinamento dei commenti a \"Più recenti\" su ogni video"
   },
   "feature_sortCommentsNewest_name": {
-    "message": "Ordina commenti per piu recenti"
+    "message": "Ordina commenti per più recenti"
   },
   "feature_sortCommentsNewest_search": {
     "message": "commenti più recenti, ultimi commenti, ordine dei commenti"
   },
   "feature_speedIndicatorOverlay_desc": {
-    "message": "Mostra la velocita di riproduzione corrente come piccola sovrapposizione sul video quando non e a 1x"
+    "message": "Mostra la velocità di riproduzione corrente come piccola sovrapposizione sul video quando non e a 1x"
   },
   "feature_speedIndicatorOverlay_name": {
-    "message": "Overlay indicatore velocita"
+    "message": "Overlay indicatore velocità"
   },
   "feature_speedStep_desc": {
-    "message": "Di quanto cambiare la velocita per ogni scatto della rotellina"
+    "message": "Di quanto cambiare la velocità per ogni scatto della rotellina"
   },
   "feature_speedStep_name": {
-    "message": "Incremento velocita"
+    "message": "Incremento velocità"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "Il server da cui SponsorBlock e DeArrow prendono i dati. L'indirizzo deve iniziare con https://."
@@ -5050,7 +5050,7 @@
     "message": "Host API SponsorBlock"
   },
   "feature_sponsorBlockCanonicalHost_label": {
-    "message": "Canonico — sponsor.ajay.app"
+    "message": "Canonico (sponsor.ajay.app)"
   },
   "feature_sponsorBlockDirectApiHost_label": {
     "message": "API diretta (api.sponsor.ajay.app)"
@@ -5191,19 +5191,19 @@
     "message": "Visualizzazione iscrizioni"
   },
   "feature_subscriptionsGrid_desc": {
-    "message": "Usa un layout a griglia piu denso nella pagina iscrizioni"
+    "message": "Usa un layout a griglia più denso nella pagina iscrizioni"
   },
   "feature_subscriptionsGrid_name": {
     "message": "Griglia iscrizioni"
   },
   "feature_subtitleDownload_desc": {
-    "message": "Download SRT con un clic della traccia sottotitoli attiva -- pulsante autonomo nel player, nessuna barra laterale richiesta"
+    "message": "Download SRT con un clic della traccia sottotitoli attiva. Pulsante autonomo nel player, nessuna barra laterale richiesta."
   },
   "feature_subtitleDownload_name": {
     "message": "Download sottotitoli (SRT)"
   },
   "feature_subtitleStyling_desc": {
-    "message": "Sovrascrivi l'aspetto dei sottotitoli YouTube -- dimensione/famiglia/colore font, sfondo, posizione, ombra"
+    "message": "Sovrascrivi l'aspetto dei sottotitoli YouTube: dimensione/famiglia/colore font, sfondo, posizione, ombra"
   },
   "feature_subtitleStyling_name": {
     "message": "Stile sottotitoli"
@@ -5236,7 +5236,7 @@
     "message": "Barra di scorrimento sottile"
   },
   "feature_thumbnailPreviewSize_desc": {
-    "message": "Aumenta la dimensione delle anteprime Thumbnail al passaggio del mouse per una visualizzazione piu facile su schermi grandi"
+    "message": "Aumenta la dimensione delle anteprime Thumbnail al passaggio del mouse per una visualizzazione più facile su schermi grandi"
   },
   "feature_thumbnailPreviewSize_name": {
     "message": "Anteprime Thumbnail grandi"
@@ -5323,10 +5323,10 @@
     "message": "Stile interfaccia"
   },
   "feature_videoAgeColors_desc": {
-    "message": "Bordi Thumbnail con codice colore per eta di caricamento -- fresco (verde), settimana (blu), mese (giallo), anno (arancione), antico (rosso)"
+    "message": "Bordi Thumbnail con codice colore per età di caricamento: fresco (verde), settimana (blu), mese (giallo), anno (arancione), antico (rosso)"
   },
   "feature_videoAgeColors_name": {
-    "message": "Codifica colore eta video"
+    "message": "Codifica colore età video"
   },
   "feature_videoContextMenu_desc": {
     "message": "Clic destro sul Player video per le azioni download yt-dlp"
@@ -5335,7 +5335,7 @@
     "message": "Menu download Player"
   },
   "feature_videoFlip_desc": {
-    "message": "Specchia il video orizzontalmente o verticalmente -- utile per tutorial di danza speculari, leggibilita del testo o registrazioni capovolte"
+    "message": "Specchia il video orizzontalmente o verticalmente. Utile per tutorial di danza speculari, leggibilità del testo o registrazioni capovolte."
   },
   "feature_videoFlip_name": {
     "message": "Capovolgi video"
@@ -5362,7 +5362,7 @@
     "message": "Note per video"
   },
   "feature_videoResolutionBadge_desc": {
-    "message": "Mostra un Badge 4K, HD o SD sulle miniature dei video in base alla qualita disponibile"
+    "message": "Mostra un Badge 4K, HD o SD sulle miniature dei video in base alla qualità disponibile"
   },
   "feature_videoResolutionBadge_name": {
     "message": "Badge risoluzione sulle miniature"
@@ -5374,7 +5374,7 @@
     "message": "Rotazione video"
   },
   "feature_videoScreenshot_desc": {
-    "message": "Cattura il fotogramma video corrente come immagine PNG -- copia negli appunti e scarica"
+    "message": "Cattura il fotogramma video corrente come immagine PNG. Copia negli appunti e scarica."
   },
   "feature_videoScreenshot_name": {
     "message": "Screenshot video"
@@ -5509,7 +5509,7 @@
     "message": "Ricerca con rotellina"
   },
   "feature_widenSearchBar_desc": {
-    "message": "Espandi la barra di ricerca per usare piu spazio disponibile"
+    "message": "Espandi la barra di ricerca per usare più spazio disponibile"
   },
   "feature_widenSearchBar_name": {
     "message": "Allarga barra di ricerca"
@@ -5566,7 +5566,7 @@
     "message": "Attenua la pagina attorno al Player video per un'esperienza di visione concentrata"
   },
   "feature_zenMode_name": {
-    "message": "Modalita Zen"
+    "message": "Modalità Zen"
   },
   "filmotHostNeeded": {
     "message": "Chiave salvata, ma le ricerche su Filmot non funzioneranno finché non consenti ad Astra Deck di accedere a Filmot.",
@@ -5737,7 +5737,7 @@
     "message": "Filtra interruttori rapidi"
   },
   "filterTogglesPlaceholder": {
-    "message": "Filtra -- prova risk:api o category:downloads"
+    "message": "Filtra i controlli…"
   },
   "fineSpeedBadgeTitle": {
     "message": "Scorri per regolare la velocità (0.1x-16x)"
@@ -5850,7 +5850,7 @@
     "message": "{count} domini di cache, runtime, diagnostica o credenziali esclusi di proposito"
   },
   "importPreviewMergeTplOne": {
-    "message": "{count} impostazione verrà unita"
+    "message": "{count} impostazione verrà unità"
   },
   "importPreviewMergeTplOther": {
     "message": "{count} impostazioni verranno unite"
@@ -6326,7 +6326,7 @@
     "message": "Impostazioni"
   },
   "photosensitiveFlashDetected": {
-    "message": "Contenuto lampeggiante rilevato – oscurato"
+    "message": "Contenuto lampeggiante rilevato. Player oscurato."
   },
   "pipFailedReload": {
     "message": "PiP non riuscito. Prova a ricaricare la pagina."
@@ -6758,7 +6758,7 @@
     "message": "Barra mini player"
   },
   "qt_persistentSpeed_desc": {
-    "message": "Mantieni la velocita di riproduzione costante"
+    "message": "Mantieni la velocità di riproduzione costante"
   },
   "qt_persistentSpeed_name": {
     "message": "Velocità persistente"
@@ -7360,13 +7360,13 @@
     "message": "Copia rapporto"
   },
   "selectorHealthCopyDone": {
-    "message": "Copiato -- incolla in un issue GitHub."
+    "message": "Copiato. Incolla in un issue GitHub."
   },
   "selectorHealthCopyNeedYt": {
     "message": "Apri una scheda YouTube per generare il rapporto."
   },
   "selectorHealthCopyNoSnap": {
-    "message": "Nessuno snapshot disponibile -- la pagina potrebbe essere ancora in caricamento."
+    "message": "Nessuno snapshot disponibile. La pagina potrebbe essere ancora in caricamento."
   },
   "selectorHealthCopyPending": {
     "message": "Generazione rapporto..."
@@ -7462,7 +7462,7 @@
     "message": "Lettore video"
   },
   "settingsAutoDisabledConflictTpl": {
-    "message": "Disattivati automaticamente: {features} — {reason}"
+    "message": "Disattivati automaticamente: {features}. {reason}"
   },
   "settingsCardReset": {
     "message": "Reimposta"
@@ -8478,7 +8478,7 @@
     "message": "Apri YouTube per la diagnostica in tempo reale"
   },
   "spStatusRefreshFailed": {
-    "message": "Aggiornamento non riuscito — riprova"
+    "message": "Aggiornamento non riuscito. Riprova."
   },
   "spStatusRefreshing": {
     "message": "Aggiornamento..."
@@ -8508,10 +8508,10 @@
     "message": "Versione dell'estensione"
   },
   "speedBtnAriaTpl": {
-    "message": "Velocita di riproduzione predefinita {speed}. Clicca per cambiare."
+    "message": "Velocità di riproduzione predefinita {speed}. Clicca per cambiare."
   },
   "speedBtnTitleTpl": {
-    "message": "Velocita di riproduzione predefinita: {speed} -- si applica a ogni video"
+    "message": "Velocità di riproduzione predefinita: {speed}. Si applica a ogni video."
   },
   "speedPopupAria": {
     "message": "Velocità di riproduzione predefinita"
@@ -8547,10 +8547,10 @@
     "message": "Descrizione sponsorizzata"
   },
   "sponsoredFilterHideTpl": {
-    "message": "Nascondi {label} — {reason}"
+    "message": "Nascondi {label} ({reason})"
   },
   "sponsoredFilterShowTpl": {
-    "message": "Mostra {label} — {reason}"
+    "message": "Mostra {label} ({reason})"
   },
   "sponsoredFilterSponsorReason": {
     "message": "dichiarazione di sponsorizzazione"
@@ -8732,7 +8732,7 @@
     "message": "Impossibile riattivare gli avvisi di Astra Downloader. Apri la pagina delle estensioni del browser e ricarica."
   },
   "statusMediadlReenabled": {
-    "message": "Richieste di installazione Astra Downloader riattivate -- ricarica una scheda YouTube per vederle."
+    "message": "Richieste di installazione Astra Downloader riattivate. Ricarica una scheda YouTube per vederle."
   },
   "statusOpenDashboardFail": {
     "message": "Impossibile aprire il pannello"
@@ -8768,13 +8768,13 @@
     "message": "Ripristino interrotto. Astra Deck non è riuscito a salvare un punto di annullamento nell'archivio dell'estensione. Esporta prima un backup."
   },
   "statusResetUndoExpired": {
-    "message": "Annulla non è più disponibile — il punto di annullamento è scaduto dopo 7 giorni."
+    "message": "Annulla non è più disponibile. Il punto di annullamento è scaduto dopo 7 giorni."
   },
   "statusResetUndoFail": {
     "message": "Annullamento fallito"
   },
   "statusResetUndone": {
-    "message": "Ripristino annullato -- tutti i dati recuperati."
+    "message": "Ripristino annullato. Tutti i dati recuperati."
   },
   "statusSettingsImportFailed": {
     "message": "Importazione non riuscita durante l'applicazione dei dati; lo stato precedente è stato ripristinato."
@@ -8813,7 +8813,7 @@
     "message": "Aggiornamento non riuscito."
   },
   "statusUpdateYtdlpNoTab": {
-    "message": "Apri prima una scheda YouTube — il popup ne ha bisogno per raggiungere Astra Downloader."
+    "message": "Apri prima una scheda YouTube. Il popup ne ha bisogno per raggiungere Astra Downloader."
   },
   "statusWelcomePresetFail": {
     "message": "Impossibile applicare il preset"
@@ -8930,7 +8930,7 @@
     "message": "Pannello laterale più largo"
   },
   "storageBannerCorruptionTpl": {
-    "message": "Dati di archivio corrotti — Ripristina per recuperare."
+    "message": "I dati salvati sono danneggiati. Scegli Ripristina per recuperarli."
   },
   "storageBannerHardTpl": {
     "message": "Astra Deck memorizza {size}. Ridurre gli elenchi più grandi qui sotto lo mantiene veloce."
@@ -10436,7 +10436,7 @@
     "message": "RYD in pausa"
   },
   "ui_rydPausedTitleTpl": {
-    "message": "Return YouTube Dislike in pausa — limite di richieste ({used}/{limit}/min). Riprende tra {seconds} s."
+    "message": "Return YouTube Dislike in pausa. Limite di richieste ({used}/{limit}/min). Riprende tra {seconds} s."
   },
   "ui_rydRatioTitleTpl": {
     "message": "Il rapporto Mi piace usa i conteggi stimati di Return YouTube Dislike. {estimate}"
@@ -11402,7 +11402,7 @@
     "message": "Nota video ripristinata"
   },
   "videoNotesSaveFailed": {
-    "message": "Salvataggio non riuscito — spazio esaurito o non disponibile."
+    "message": "Salvataggio non riuscito. Spazio esaurito o non disponibile."
   },
   "videoNotesSaved": {
     "message": "Salvato localmente."
@@ -11711,7 +11711,7 @@
     "description": "Stat tile label: total watch time over 30 days"
   },
   "whaTitle": {
-    "message": "Tempo di visione — ultimi 30 giorni",
+    "message": "Tempo di visione, ultimi 30 giorni",
     "description": "Heading of the watch-time dashboard overlay"
   },
   "whatsNewDetailFromTpl": {
@@ -11823,7 +11823,7 @@
     "message": "Rimuovi corrispondenze (max {limit}/esecuzione)"
   },
   "wlwbRemovedRemainingTpl": {
-    "message": "— {count} corrispondono ancora, esegui di nuovo"
+    "message": "{count} corrispondono ancora, esegui di nuovo"
   },
   "wlwbRemovedToastTplOne": {
     "message": "Rimosso {count} video{remaining}. L'elenco di ripristino è nel registro delle rimozioni."
@@ -11850,7 +11850,7 @@
     "message": "{percent}% · {duration} · {age}"
   },
   "wlwbRowTitleTpl": {
-    "message": "{title} — {channel} ({percent}% guardato)"
+    "message": "{title}, di {channel} ({percent}% guardato)"
   },
   "wlwbSortAria": {
     "message": "Ordinamento dell'anteprima"
@@ -11865,7 +11865,7 @@
     "message": "Più corti prima"
   },
   "wlwbSortTitle": {
-    "message": "Titolo A–Z"
+    "message": "Titolo dalla A alla Z"
   },
   "wlwbStateAny": {
     "message": "Qualsiasi stato"

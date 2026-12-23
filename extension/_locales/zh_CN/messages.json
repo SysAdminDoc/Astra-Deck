@@ -721,16 +721,16 @@
     "message": "草稿"
   },
   "commentDraftButtonTitle": {
-    "message": "把您输入的内容写成评论，仍由您自己发布。"
+    "message": "把你输入的内容写成评论，仍由你自己发布。"
   },
   "commentDraftChanged": {
-    "message": "您修改了评论，因此未使用草稿。"
+    "message": "你修改了评论，因此未使用草稿。"
   },
   "commentDraftEmpty": {
     "message": "请先输入几个词，然后点击“草稿”。"
   },
   "commentDraftFailed": {
-    "message": "草稿未能完成。您输入的内容仍在。"
+    "message": "草稿未能完成。你输入的内容仍在。"
   },
   "commentDraftReady": {
     "message": "草稿已写好。发布前请先读一遍。"
@@ -745,10 +745,10 @@
     "message": "撤销"
   },
   "commentDraftWorking": {
-    "message": "正在您的设备上撰写…"
+    "message": "正在你的设备上撰写…"
   },
   "commentDraftWorkingProvider": {
-    "message": "正在通过您的 AI 提供商撰写…"
+    "message": "正在通过你的 AI 提供商撰写…"
   },
   "commentDuplicateHide": {
     "message": "隐藏相似评论"
@@ -1871,7 +1871,7 @@
     "message": "就绪"
   },
   "dlProgressReconnectingCopy": {
-    "message": "本地下载器出现短暂故障 — 正在自动重试。"
+    "message": "本地下载器出现短暂故障。正在自动重试。"
   },
   "dlProgressSavedTo": {
     "message": "已保存到"
@@ -2729,7 +2729,7 @@
     "message": "增强频道信息"
   },
   "feature_chapterJumpButtons_desc": {
-    "message": "播放器右侧控件中的上/下一章节按钮 — 跳转到上一或下一章节"
+    "message": "在播放器右侧控件中添加上一章节和下一章节按钮，方便跳转"
   },
   "feature_chapterJumpButtons_name": {
     "message": "章节跳转按钮"
@@ -2993,7 +2993,7 @@
     "message": "压缩评论"
   },
   "feature_copyChapterMarkdown_desc": {
-    "message": "将所有视频章节复制为 Markdown 时间戳列表 — 播放器控件中的按钮"
+    "message": "通过播放器控件中的按钮，将所有视频章节复制为带时间戳的 Markdown 列表"
   },
   "feature_copyChapterMarkdown_name": {
     "message": "复制章节为 Markdown"
@@ -3529,7 +3529,7 @@
     "message": "屏幕阅读器提示"
   },
   "feature_grayscaleThumbnails_desc": {
-    "message": "以灰度显示缩略图以减少视觉干扰 — 悬停时恢复彩色"
+    "message": "以灰度显示缩略图以减少视觉干扰。悬停时恢复彩色。"
   },
   "feature_grayscaleThumbnails_name": {
     "message": "灰度缩略图"
@@ -4246,7 +4246,7 @@
     "message": "盈利指示器"
   },
   "feature_monoToStereo_desc": {
-    "message": "将单声道音频均匀分配到双耳 — 修复单侧录音、讲座和在耳机上听起来不平衡的旧内容"
+    "message": "将单声道音频均匀分配到双耳。修复单侧录音、讲座和在耳机上听起来不平衡的旧内容。"
   },
   "feature_monoToStereo_name": {
     "message": "单声道转立体声"
@@ -5050,7 +5050,7 @@
     "message": "SponsorBlock API 主机"
   },
   "feature_sponsorBlockCanonicalHost_label": {
-    "message": "正式 — sponsor.ajay.app"
+    "message": "正式（sponsor.ajay.app）"
   },
   "feature_sponsorBlockDirectApiHost_label": {
     "message": "直连 API (api.sponsor.ajay.app)"
@@ -5059,7 +5059,7 @@
     "message": "已禁用"
   },
   "feature_sponsorBlockMirrorHost_label": {
-    "message": "镜像 — sponsorblock.kavin.rocks"
+    "message": "镜像（sponsorblock.kavin.rocks）"
   },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "主服务器没有响应时尝试一次的备用服务器。"
@@ -5197,13 +5197,13 @@
     "message": "订阅网格"
   },
   "feature_subtitleDownload_desc": {
-    "message": "一键下载当前字幕轨道的 SRT 文件 — 独立播放器按钮，无需侧边栏"
+    "message": "一键下载当前字幕轨道的 SRT 文件。独立播放器按钮，无需侧边栏。"
   },
   "feature_subtitleDownload_name": {
     "message": "字幕下载 (SRT)"
   },
   "feature_subtitleStyling_desc": {
-    "message": "覆盖 YouTube 字幕外观 — 字号/字体/颜色、背景、位置、阴影"
+    "message": "覆盖 YouTube 字幕外观：字号/字体/颜色、背景、位置、阴影"
   },
   "feature_subtitleStyling_name": {
     "message": "字幕样式"
@@ -5323,7 +5323,7 @@
     "message": "界面风格"
   },
   "feature_videoAgeColors_desc": {
-    "message": "根据上传时间用颜色编码缩略图边框 — 新鲜（绿）、一周（蓝）、一月（黄）、一年（橙）、久远（红）"
+    "message": "根据上传时间用颜色编码缩略图边框：新鲜（绿）、一周（蓝）、一月（黄）、一年（橙）、久远（红）"
   },
   "feature_videoAgeColors_name": {
     "message": "视频时间颜色编码"
@@ -5335,7 +5335,7 @@
     "message": "播放器下载菜单"
   },
   "feature_videoFlip_desc": {
-    "message": "水平或垂直镜像视频 — 适用于镜像舞蹈教程、文字可读性或翻转的录制"
+    "message": "水平或垂直镜像视频。适用于镜像舞蹈教程、文字可读性或翻转的录制。"
   },
   "feature_videoFlip_name": {
     "message": "视频翻转"
@@ -5374,7 +5374,7 @@
     "message": "视频旋转"
   },
   "feature_videoScreenshot_desc": {
-    "message": "将当前视频帧捕获为 PNG 图片 — 复制到剪贴板并下载"
+    "message": "将当前视频帧捕获为 PNG 图片。复制到剪贴板并下载。"
   },
   "feature_videoScreenshot_name": {
     "message": "视频截图"
@@ -6326,7 +6326,7 @@
     "message": "设置"
   },
   "photosensitiveFlashDetected": {
-    "message": "检测到闪烁内容 — 已调暗"
+    "message": "检测到闪烁内容，已调暗播放器。"
   },
   "pipFailedReload": {
     "message": "画中画启动失败。请重新加载页面。"
@@ -7360,13 +7360,13 @@
     "message": "复制报告"
   },
   "selectorHealthCopyDone": {
-    "message": "已复制 — 粘贴到 GitHub issue 中。"
+    "message": "已复制。粘贴到 GitHub issue 中。"
   },
   "selectorHealthCopyNeedYt": {
     "message": "打开 YouTube 标签页以生成报告。"
   },
   "selectorHealthCopyNoSnap": {
-    "message": "暂无快照 — 页面可能仍在加载。"
+    "message": "暂无快照。页面可能仍在加载。"
   },
   "selectorHealthCopyPending": {
     "message": "正在生成报告…"
@@ -7462,7 +7462,7 @@
     "message": "视频播放器"
   },
   "settingsAutoDisabledConflictTpl": {
-    "message": "已自动停用：{features} — {reason}"
+    "message": "已自动停用：{features}。{reason}"
   },
   "settingsCardReset": {
     "message": "重置"
@@ -8478,7 +8478,7 @@
     "message": "打开 YouTube 获取实时诊断"
   },
   "spStatusRefreshFailed": {
-    "message": "刷新失败 — 请重试"
+    "message": "刷新失败。请重试。"
   },
   "spStatusRefreshing": {
     "message": "正在刷新..."
@@ -8511,7 +8511,7 @@
     "message": "默认播放速度 {speed}。点击更改。"
   },
   "speedBtnTitleTpl": {
-    "message": "默认播放速度：{speed} — 应用于所有视频"
+    "message": "默认播放速度：{speed}。应用于所有视频。"
   },
   "speedPopupAria": {
     "message": "默认播放速度"
@@ -8547,10 +8547,10 @@
     "message": "赞助描述"
   },
   "sponsoredFilterHideTpl": {
-    "message": "隐藏{label} — {reason}"
+    "message": "隐藏{label}（{reason}）"
   },
   "sponsoredFilterShowTpl": {
-    "message": "显示{label} — {reason}"
+    "message": "显示{label}（{reason}）"
   },
   "sponsoredFilterSponsorReason": {
     "message": "赞助披露"
@@ -8696,7 +8696,7 @@
     "message": "导入失败"
   },
   "statusImportNotBackup": {
-    "message": "该文件不是 Astra Deck 备份。请选择由“导出”生成的 .json 文件——有效的备份包含 \"exportVersion\" 字段。"
+    "message": "该文件不是 Astra Deck 备份。请选择由“导出”生成的 .json 文件。有效的备份包含 \"exportVersion\" 字段。"
   },
   "statusImportNothingFound": {
     "message": "该备份中没有 Astra Deck 可以导入的内容，因此未做任何更改。"
@@ -8732,7 +8732,7 @@
     "message": "无法重新启用 Astra Downloader 提示。请打开浏览器的扩展页面并重新加载。"
   },
   "statusMediadlReenabled": {
-    "message": "Astra Downloader 安装提示已重新启用 — 重新加载 YouTube 标签页即可看到。"
+    "message": "Astra Downloader 安装提示已重新启用。重新加载 YouTube 标签页即可看到。"
   },
   "statusOpenDashboardFail": {
     "message": "无法打开仪表盘"
@@ -8768,13 +8768,13 @@
     "message": "已停止重置。Astra Deck 无法在扩展程序存储中保存撤销点。请先导出备份。"
   },
   "statusResetUndoExpired": {
-    "message": "撤销已不可用 — 撤销点已在 7 天后过期。"
+    "message": "撤销已不可用。撤销点已在 7 天后过期。"
   },
   "statusResetUndoFail": {
     "message": "撤销失败"
   },
   "statusResetUndone": {
-    "message": "重置已撤销 — 所有数据已恢复。"
+    "message": "重置已撤销。所有数据已恢复。"
   },
   "statusSettingsImportFailed": {
     "message": "导入时应用数据失败，已恢复之前的状态。"
@@ -8813,7 +8813,7 @@
     "message": "更新失败。"
   },
   "statusUpdateYtdlpNoTab": {
-    "message": "请先打开一个 YouTube 标签页 — 弹窗需要它来连接 Astra Downloader。"
+    "message": "请先打开一个 YouTube 标签页。弹窗需要它来连接 Astra Downloader。"
   },
   "statusWelcomePresetFail": {
     "message": "无法应用预设"
@@ -8930,7 +8930,7 @@
     "message": "加宽侧边面板"
   },
   "storageBannerCorruptionTpl": {
-    "message": "存储数据损坏 — 重置以恢复。"
+    "message": "存储数据已损坏。选择“重置”进行恢复。"
   },
   "storageBannerHardTpl": {
     "message": "Astra Deck 存储了 {size}。精简下方最大的列表可保持流畅。"
@@ -8948,7 +8948,7 @@
     "message": "存储用量较高"
   },
   "storagePreloadFailed": {
-    "message": "Astra Deck 无法读取您保存的设置。此页面正在使用默认值 — 请重新加载后重试。"
+    "message": "Astra Deck 无法读取你保存的设置。此页面正在使用默认值。请重新加载后重试。"
   },
   "storageStatsAriaLabel": {
     "message": "存储统计"
@@ -9029,7 +9029,7 @@
     "message": "标签生成失败：{error}"
   },
   "subscriptionAiTagsNoCards": {
-    "message": "尚未显示匹配的卡片 — 滚动动态后重试。"
+    "message": "尚未显示匹配的卡片。滚动动态后重试。"
   },
   "subscriptionAiTagsNoUsable": {
     "message": "摘要器未返回可用标签。"
@@ -10436,7 +10436,7 @@
     "message": "RYD 已暂停"
   },
   "ui_rydPausedTitleTpl": {
-    "message": "Return YouTube Dislike 已暂停——达到速率限制（{used}/{limit}/分钟）。将在 {seconds} 秒后恢复。"
+    "message": "Return YouTube Dislike 已暂停。达到速率限制（{used}/{limit}/分钟）。将在 {seconds} 秒后恢复。"
   },
   "ui_rydRatioTitleTpl": {
     "message": "喜欢比例使用 Return YouTube Dislike 估算数量。{estimate}"
@@ -10448,7 +10448,7 @@
     "message": "根据 {sample} 条已记录的投票估算。"
   },
   "ui_rydUnavailableTitle": {
-    "message": "Return YouTube Dislike 不可用——API 未返回可用响应。请检查网络后重试。"
+    "message": "Return YouTube Dislike 不可用。API 未返回可用响应。请检查网络后重试。"
   },
   "undo": {
     "message": "撤销"
@@ -11402,7 +11402,7 @@
     "message": "视频笔记已恢复"
   },
   "videoNotesSaveFailed": {
-    "message": "无法保存 — 存储空间已满或不可用。"
+    "message": "无法保存。存储空间已满或不可用。"
   },
   "videoNotesSaved": {
     "message": "已保存到本地。"
@@ -11711,7 +11711,7 @@
     "description": "Stat tile label: total watch time over 30 days"
   },
   "whaTitle": {
-    "message": "观看时长 — 最近 30 天",
+    "message": "观看时长，最近 30 天",
     "description": "Heading of the watch-time dashboard overlay"
   },
   "whatsNewDetailFromTpl": {
@@ -11823,7 +11823,7 @@
     "message": "移除匹配项（每次最多 {limit} 个）"
   },
   "wlwbRemovedRemainingTpl": {
-    "message": "— 仍有 {count} 个匹配，请再次运行"
+    "message": "仍有 {count} 个匹配，请再次运行"
   },
   "wlwbRemovedToastTplOne": {
     "message": "已移除 {count} 个视频{remaining}。恢复列表在移除日志中。"
@@ -11850,7 +11850,7 @@
     "message": "{percent}% · {duration} · {age}"
   },
   "wlwbRowTitleTpl": {
-    "message": "{title} — {channel}（已观看 {percent}%）"
+    "message": "{title}，{channel}（已观看 {percent}%）"
   },
   "wlwbSortAria": {
     "message": "预览排序方式"
@@ -11865,7 +11865,7 @@
     "message": "最短优先"
   },
   "wlwbSortTitle": {
-    "message": "标题 A–Z"
+    "message": "标题 A 到 Z"
   },
   "wlwbStateAny": {
     "message": "任意观看状态"

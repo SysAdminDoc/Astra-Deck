@@ -2993,7 +2993,7 @@
     "message": "コメントの圧縮表示"
   },
   "feature_copyChapterMarkdown_desc": {
-    "message": "すべての動画チャプターを Markdown のタイムスタンプリストとしてコピー — プレーヤーコントロールにボタンを追加"
+    "message": "プレーヤーのコントロールのボタンから、動画のすべてのチャプターを時刻付きの Markdown リストとしてコピーします"
   },
   "feature_copyChapterMarkdown_name": {
     "message": "チャプターを Markdown でコピー"
@@ -3529,7 +3529,7 @@
     "message": "スクリーンリーダー向けの通知"
   },
   "feature_grayscaleThumbnails_desc": {
-    "message": "サムネイルをグレースケール表示して視覚的な気散りを軽減 — ホバーでカラーに戻ります"
+    "message": "サムネイルをグレースケール表示して視覚的な気散りを軽減。ホバーでカラーに戻ります。"
   },
   "feature_grayscaleThumbnails_name": {
     "message": "グレースケールサムネイル"
@@ -4246,7 +4246,7 @@
     "message": "収益化インジケーター"
   },
   "feature_monoToStereo_desc": {
-    "message": "モノラル音声を両耳に均等に配置 — 片側だけの録音、講義、ヘッドホンで偏って聞こえる古いコンテンツを修正"
+    "message": "モノラル音声を両耳に均等に配置。片側だけの録音、講義、ヘッドホンで偏って聞こえる古いコンテンツを修正。"
   },
   "feature_monoToStereo_name": {
     "message": "モノラルからステレオ"
@@ -5050,7 +5050,7 @@
     "message": "SponsorBlock API ホスト"
   },
   "feature_sponsorBlockCanonicalHost_label": {
-    "message": "正規 — sponsor.ajay.app"
+    "message": "正規（sponsor.ajay.app）"
   },
   "feature_sponsorBlockDirectApiHost_label": {
     "message": "ダイレクト API (api.sponsor.ajay.app)"
@@ -5059,7 +5059,7 @@
     "message": "無効"
   },
   "feature_sponsorBlockMirrorHost_label": {
-    "message": "ミラー — sponsorblock.kavin.rocks"
+    "message": "ミラー（sponsorblock.kavin.rocks）"
   },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "メインのサーバーが応答しないときに一度だけ試す、予備のサーバーです。"
@@ -5197,13 +5197,13 @@
     "message": "登録チャンネルグリッド"
   },
   "feature_subtitleDownload_desc": {
-    "message": "アクティブな字幕トラックをワンクリックで SRT ダウンロード — プレーヤーのスタンドアロンボタン、サイドバー不要"
+    "message": "アクティブな字幕トラックをワンクリックで SRT ダウンロード。プレーヤーのスタンドアロンボタン、サイドバー不要。"
   },
   "feature_subtitleDownload_name": {
     "message": "字幕ダウンロード (SRT)"
   },
   "feature_subtitleStyling_desc": {
-    "message": "YouTube の字幕表示をオーバーライド — フォントサイズ/ファミリー/色、背景、位置、影"
+    "message": "YouTube の字幕表示をオーバーライド：フォントサイズ/ファミリー/色、背景、位置、影"
   },
   "feature_subtitleStyling_name": {
     "message": "字幕スタイリング"
@@ -5323,7 +5323,7 @@
     "message": "UI スタイル"
   },
   "feature_videoAgeColors_desc": {
-    "message": "アップロード日からの経過時間でサムネイル枠を色分け — 新着(緑)、1週間(青)、1か月(黄)、1年(橙)、古い(赤)"
+    "message": "アップロード日からの経過時間でサムネイル枠を色分け：新着(緑)、1週間(青)、1か月(黄)、1年(橙)、古い(赤)"
   },
   "feature_videoAgeColors_name": {
     "message": "動画経過年数カラーコーディング"
@@ -5335,7 +5335,7 @@
     "message": "プレーヤーダウンロードメニュー"
   },
   "feature_videoFlip_desc": {
-    "message": "動画を水平または垂直に反転 — 鏡像ダンス動画、テキストの可読性、反転した録画に便利"
+    "message": "動画を水平または垂直に反転。鏡像ダンス動画、テキストの可読性、反転した録画に便利。"
   },
   "feature_videoFlip_name": {
     "message": "動画の反転"
@@ -5374,7 +5374,7 @@
     "message": "動画の回転"
   },
   "feature_videoScreenshot_desc": {
-    "message": "現在の動画フレームを PNG 画像としてキャプチャ — クリップボードにコピーしてダウンロード"
+    "message": "現在の動画フレームを PNG 画像としてキャプチャ。クリップボードにコピーしてダウンロード。"
   },
   "feature_videoScreenshot_name": {
     "message": "動画スクリーンショット"
@@ -5737,7 +5737,7 @@
     "message": "クイックトグルをフィルター"
   },
   "filterTogglesPlaceholder": {
-    "message": "フィルター — risk:api や category:downloads をお試しください"
+    "message": "設定を絞り込む…"
   },
   "fineSpeedBadgeTitle": {
     "message": "スクロールで速度を調整 (0.1x-16x)"
@@ -6326,7 +6326,7 @@
     "message": "設定"
   },
   "photosensitiveFlashDetected": {
-    "message": "点滅するコンテンツを検出 — 暗くしました"
+    "message": "点滅する内容を検出したため、プレーヤーを暗くしました。"
   },
   "pipFailedReload": {
     "message": "PiP を開始できませんでした。ページを再読み込みしてください。"
@@ -7360,13 +7360,13 @@
     "message": "レポートをコピー"
   },
   "selectorHealthCopyDone": {
-    "message": "コピーしました — GitHub Issue に貼り付けてください。"
+    "message": "コピーしました。GitHub Issue に貼り付けてください。"
   },
   "selectorHealthCopyNeedYt": {
     "message": "レポートを作成するには YouTube タブを開いてください。"
   },
   "selectorHealthCopyNoSnap": {
-    "message": "スナップショットがありません — ページがまだ読み込み中の可能性があります。"
+    "message": "スナップショットがありません。ページがまだ読み込み中の可能性があります。"
   },
   "selectorHealthCopyPending": {
     "message": "レポートを作成中…"
@@ -7462,7 +7462,7 @@
     "message": "動画プレーヤー"
   },
   "settingsAutoDisabledConflictTpl": {
-    "message": "自動的に無効化しました: {features} — {reason}"
+    "message": "自動的に無効化しました: {features}。{reason}"
   },
   "settingsCardReset": {
     "message": "リセット"
@@ -8511,7 +8511,7 @@
     "message": "デフォルト再生速度 {speed}。クリックで変更。"
   },
   "speedBtnTitleTpl": {
-    "message": "デフォルト再生速度: {speed} — すべての動画に適用"
+    "message": "デフォルト再生速度: {speed}。すべての動画に適用。"
   },
   "speedPopupAria": {
     "message": "デフォルト再生速度"
@@ -8547,10 +8547,10 @@
     "message": "スポンサー説明"
   },
   "sponsoredFilterHideTpl": {
-    "message": "{label}を非表示 — {reason}"
+    "message": "{label}を非表示（{reason}）"
   },
   "sponsoredFilterShowTpl": {
-    "message": "{label}を表示 — {reason}"
+    "message": "{label}を表示（{reason}）"
   },
   "sponsoredFilterSponsorReason": {
     "message": "スポンサー表記"
@@ -8768,13 +8768,13 @@
     "message": "リセットを中止しました。Astra Deck は拡張機能のストレージに取り消しポイントを保存できませんでした。先にバックアップをエクスポートしてください。"
   },
   "statusResetUndoExpired": {
-    "message": "取り消しは利用できません — 取り消しポイントは 7 日後に期限切れになりました。"
+    "message": "取り消しは利用できません。取り消しポイントは 7 日後に期限切れになりました。"
   },
   "statusResetUndoFail": {
     "message": "元に戻す失敗"
   },
   "statusResetUndone": {
-    "message": "リセットを取り消しました — すべてのデータを復元しました。"
+    "message": "リセットを取り消しました。すべてのデータを復元しました。"
   },
   "statusSettingsImportFailed": {
     "message": "データの適用中にインポートが失敗したため、以前の状態を復元しました。"
@@ -8813,7 +8813,7 @@
     "message": "更新に失敗しました。"
   },
   "statusUpdateYtdlpNoTab": {
-    "message": "先に YouTube タブを開いてください — ポップアップが Astra Downloader に接続するために必要です。"
+    "message": "先に YouTube タブを開いてください。ポップアップが Astra Downloader に接続するために必要です。"
   },
   "statusWelcomePresetFail": {
     "message": "プリセットを適用できませんでした"
@@ -8930,7 +8930,7 @@
     "message": "サイドパネルを広くする"
   },
   "storageBannerCorruptionTpl": {
-    "message": "ストレージデータが破損しています — リセットして復旧してください。"
+    "message": "保存データが破損しています。リセットを選んで復旧してください。"
   },
   "storageBannerHardTpl": {
     "message": "Astra Deck は {size} を保存しています。下の大きなリストを整理すると快適に保てます。"
@@ -11402,7 +11402,7 @@
     "message": "動画メモを復元しました"
   },
   "videoNotesSaveFailed": {
-    "message": "保存できません — ストレージが一杯であるか利用できません。"
+    "message": "保存できません。ストレージが一杯であるか利用できません。"
   },
   "videoNotesSaved": {
     "message": "ローカルに保存しました。"
@@ -11711,7 +11711,7 @@
     "description": "Stat tile label: total watch time over 30 days"
   },
   "whaTitle": {
-    "message": "視聴時間 — 過去30日",
+    "message": "視聴時間、過去30日",
     "description": "Heading of the watch-time dashboard overlay"
   },
   "whatsNewDetailFromTpl": {
@@ -11823,7 +11823,7 @@
     "message": "一致項目を削除（1回あたり最大 {limit} 件）"
   },
   "wlwbRemovedRemainingTpl": {
-    "message": "— まだ {count} 件が一致しています。もう一度実行してください"
+    "message": "まだ {count} 件が一致しています。もう一度実行してください"
   },
   "wlwbRemovedToastTplOne": {
     "message": "{count} 本の動画を削除しました{remaining}。復元リストは削除ログにあります。"
@@ -11850,7 +11850,7 @@
     "message": "{percent}% · {duration} · {age}"
   },
   "wlwbRowTitleTpl": {
-    "message": "{title} — {channel}（{percent}% 視聴済み）"
+    "message": "{title}、{channel}（{percent}% 視聴済み）"
   },
   "wlwbSortAria": {
     "message": "プレビューの並び順"
@@ -11865,7 +11865,7 @@
     "message": "短い順"
   },
   "wlwbSortTitle": {
-    "message": "タイトル順（A–Z）"
+    "message": "タイトル順（A から Z）"
   },
   "wlwbStateAny": {
     "message": "すべての視聴状態"

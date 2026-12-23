@@ -2729,7 +2729,7 @@
     "message": "향상된 채널 정보"
   },
   "feature_chapterJumpButtons_desc": {
-    "message": "플레이어 오른쪽 컨트롤에 이전/다음 챕터 버튼 — 이전 또는 다음 챕터로 이동"
+    "message": "플레이어 오른쪽 컨트롤에 이전/다음 챕터로 이동하는 버튼을 추가합니다"
   },
   "feature_chapterJumpButtons_name": {
     "message": "챕터 이동 버튼"
@@ -2993,7 +2993,7 @@
     "message": "댓글 압축"
   },
   "feature_copyChapterMarkdown_desc": {
-    "message": "모든 동영상 챕터를 마크다운 타임스탬프 목록으로 복사 — 플레이어 컨트롤의 버튼"
+    "message": "플레이어 컨트롤의 버튼으로 동영상의 모든 챕터를 시간이 적힌 마크다운 목록으로 복사합니다"
   },
   "feature_copyChapterMarkdown_name": {
     "message": "챕터를 마크다운으로 복사"
@@ -3529,7 +3529,7 @@
     "message": "스크린 리더 알림"
   },
   "feature_grayscaleThumbnails_desc": {
-    "message": "시각적 산만함을 줄이기 위해 썸네일을 흑백으로 표시 — 마우스를 올리면 색상 복원"
+    "message": "시각적 산만함을 줄이기 위해 썸네일을 흑백으로 표시. 마우스를 올리면 색상 복원."
   },
   "feature_grayscaleThumbnails_name": {
     "message": "흑백 썸네일"
@@ -4246,7 +4246,7 @@
     "message": "수익화 표시기"
   },
   "feature_monoToStereo_desc": {
-    "message": "모노 오디오를 양쪽 귀에 균등하게 배치 — 한쪽만 들리는 녹음, 강의, 헤드폰에서 불균형하게 들리는 오래된 콘텐츠를 수정합니다"
+    "message": "모노 오디오를 양쪽 귀에 균등하게 배치. 한쪽만 들리는 녹음, 강의, 헤드폰에서 불균형하게 들리는 오래된 콘텐츠를 수정합니다."
   },
   "feature_monoToStereo_name": {
     "message": "모노를 스테레오로"
@@ -5050,7 +5050,7 @@
     "message": "SponsorBlock API 호스트"
   },
   "feature_sponsorBlockCanonicalHost_label": {
-    "message": "정규 — sponsor.ajay.app"
+    "message": "정규 (sponsor.ajay.app)"
   },
   "feature_sponsorBlockDirectApiHost_label": {
     "message": "직접 API (api.sponsor.ajay.app)"
@@ -5059,7 +5059,7 @@
     "message": "비활성화됨"
   },
   "feature_sponsorBlockMirrorHost_label": {
-    "message": "미러 — sponsorblock.kavin.rocks"
+    "message": "미러 (sponsorblock.kavin.rocks)"
   },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "기본 서버가 응답하지 않을 때 한 번 시도할 두 번째 서버입니다."
@@ -5197,13 +5197,13 @@
     "message": "구독 그리드"
   },
   "feature_subtitleDownload_desc": {
-    "message": "활성 자막 트랙의 원클릭 SRT 다운로드 — 독립 실행형 플레이어 버튼, 사이드바 불필요"
+    "message": "활성 자막 트랙의 원클릭 SRT 다운로드. 독립 실행형 플레이어 버튼, 사이드바 불필요."
   },
   "feature_subtitleDownload_name": {
     "message": "자막 다운로드 (SRT)"
   },
   "feature_subtitleStyling_desc": {
-    "message": "YouTube 자막 모양 변경 — 글꼴 크기/종류/색상, 배경, 위치, 그림자"
+    "message": "YouTube 자막 모양 변경: 글꼴 크기/종류/색상, 배경, 위치, 그림자"
   },
   "feature_subtitleStyling_name": {
     "message": "자막 스타일링"
@@ -5323,7 +5323,7 @@
     "message": "UI 스타일"
   },
   "feature_videoAgeColors_desc": {
-    "message": "업로드 날짜별 색상 코딩 썸네일 테두리 — 신규(녹색), 일주일(파랑), 한 달(노랑), 일 년(주황), 오래된(빨강)"
+    "message": "업로드 날짜별 색상 코딩 썸네일 테두리: 신규(녹색), 일주일(파랑), 한 달(노랑), 일 년(주황), 오래된(빨강)"
   },
   "feature_videoAgeColors_name": {
     "message": "동영상 날짜별 색상 코딩"
@@ -5335,7 +5335,7 @@
     "message": "플레이어 다운로드 메뉴"
   },
   "feature_videoFlip_desc": {
-    "message": "동영상을 가로 또는 세로로 반전 — 거울 댄스 튜토리얼, 텍스트 가독성, 뒤집힌 녹화에 유용"
+    "message": "동영상을 가로 또는 세로로 반전. 거울 댄스 튜토리얼, 텍스트 가독성, 뒤집힌 녹화에 유용."
   },
   "feature_videoFlip_name": {
     "message": "동영상 반전"
@@ -5374,7 +5374,7 @@
     "message": "동영상 회전"
   },
   "feature_videoScreenshot_desc": {
-    "message": "현재 동영상 프레임을 PNG 이미지로 캡처 — 클립보드에 복사 및 다운로드"
+    "message": "현재 동영상 프레임을 PNG 이미지로 캡처. 클립보드에 복사 및 다운로드."
   },
   "feature_videoScreenshot_name": {
     "message": "동영상 스크린샷"
@@ -5737,7 +5737,7 @@
     "message": "빠른 토글 필터"
   },
   "filterTogglesPlaceholder": {
-    "message": "필터 — risk:api 또는 category:downloads 시도"
+    "message": "설정 필터…"
   },
   "fineSpeedBadgeTitle": {
     "message": "스크롤하여 속도 조절 (0.1x-16x)"
@@ -6326,7 +6326,7 @@
     "message": "설정"
   },
   "photosensitiveFlashDetected": {
-    "message": "깜박이는 콘텐츠 감지됨 — 어둡게 처리"
+    "message": "깜박이는 콘텐츠가 감지되어 플레이어를 어둡게 했습니다."
   },
   "pipFailedReload": {
     "message": "PiP를 시작하지 못했습니다. 페이지를 새로고침해 보세요."
@@ -7360,13 +7360,13 @@
     "message": "보고서 복사"
   },
   "selectorHealthCopyDone": {
-    "message": "복사됨 — GitHub 이슈에 붙여넣기하세요."
+    "message": "복사됨. GitHub 이슈에 붙여넣기하세요."
   },
   "selectorHealthCopyNeedYt": {
     "message": "보고서를 생성하려면 YouTube 탭을 여세요."
   },
   "selectorHealthCopyNoSnap": {
-    "message": "스냅샷을 사용할 수 없습니다 — 페이지가 아직 로드 중일 수 있습니다."
+    "message": "스냅샷을 사용할 수 없습니다. 페이지가 아직 로드 중일 수 있습니다."
   },
   "selectorHealthCopyPending": {
     "message": "보고서 작성 중…"
@@ -7462,7 +7462,7 @@
     "message": "동영상 플레이어"
   },
   "settingsAutoDisabledConflictTpl": {
-    "message": "자동으로 사용 중지됨: {features} — {reason}"
+    "message": "자동으로 사용 중지됨: {features}. {reason}"
   },
   "settingsCardReset": {
     "message": "재설정"
@@ -8478,7 +8478,7 @@
     "message": "실시간 진단을 보려면 YouTube를 여세요"
   },
   "spStatusRefreshFailed": {
-    "message": "새로고침 실패 — 다시 시도하세요"
+    "message": "새로고침 실패. 다시 시도하세요."
   },
   "spStatusRefreshing": {
     "message": "새로고침 중..."
@@ -8511,7 +8511,7 @@
     "message": "기본 재생 속도 {speed}. 클릭하여 변경."
   },
   "speedBtnTitleTpl": {
-    "message": "기본 재생 속도: {speed} — 모든 동영상에 적용"
+    "message": "기본 재생 속도: {speed}. 모든 동영상에 적용."
   },
   "speedPopupAria": {
     "message": "기본 재생 속도"
@@ -8547,10 +8547,10 @@
     "message": "스폰서 설명"
   },
   "sponsoredFilterHideTpl": {
-    "message": "{label} 숨기기 — {reason}"
+    "message": "{label} 숨기기 ({reason})"
   },
   "sponsoredFilterShowTpl": {
-    "message": "{label} 표시 — {reason}"
+    "message": "{label} 표시 ({reason})"
   },
   "sponsoredFilterSponsorReason": {
     "message": "스폰서 표시"
@@ -8732,7 +8732,7 @@
     "message": "Astra Downloader 알림을 다시 활성화하지 못했습니다. 브라우저의 확장 프로그램 페이지를 열고 새로 고치세요."
   },
   "statusMediadlReenabled": {
-    "message": "Astra Downloader 설치 프롬프트가 다시 활성화되었습니다 — YouTube 탭을 새로고침하면 표시됩니다."
+    "message": "Astra Downloader 설치 프롬프트가 다시 활성화되었습니다. YouTube 탭을 새로고침하면 표시됩니다."
   },
   "statusOpenDashboardFail": {
     "message": "대시보드를 열 수 없습니다"
@@ -8768,13 +8768,13 @@
     "message": "초기화를 중단했습니다. Astra Deck이 확장 프로그램 저장소에 실행 취소 지점을 저장하지 못했습니다. 먼저 백업을 내보내세요."
   },
   "statusResetUndoExpired": {
-    "message": "실행 취소를 더 이상 사용할 수 없습니다 — 실행 취소 지점이 7일 후 만료되었습니다."
+    "message": "실행 취소를 더 이상 사용할 수 없습니다. 실행 취소 지점이 7일 후 만료되었습니다."
   },
   "statusResetUndoFail": {
     "message": "실행 취소 실패"
   },
   "statusResetUndone": {
-    "message": "재설정 취소됨 — 모든 데이터가 복원되었습니다."
+    "message": "재설정 취소됨. 모든 데이터가 복원되었습니다."
   },
   "statusSettingsImportFailed": {
     "message": "데이터를 적용하는 중 가져오기에 실패했습니다. 이전 상태를 복원했습니다."
@@ -8813,7 +8813,7 @@
     "message": "업데이트에 실패했습니다."
   },
   "statusUpdateYtdlpNoTab": {
-    "message": "먼저 YouTube 탭을 여세요 — 팝업이 Astra Downloader에 연결하려면 필요합니다."
+    "message": "먼저 YouTube 탭을 여세요. 팝업이 Astra Downloader에 연결하려면 필요합니다."
   },
   "statusWelcomePresetFail": {
     "message": "프리셋을 적용할 수 없습니다"
@@ -8930,7 +8930,7 @@
     "message": "사이드 패널 넓히기"
   },
   "storageBannerCorruptionTpl": {
-    "message": "저장 공간 데이터가 손상됨 — 초기화하여 복구하세요."
+    "message": "저장된 데이터가 손상되었습니다. 초기화를 선택해 복구하세요."
   },
   "storageBannerHardTpl": {
     "message": "Astra Deck가 {size}를 저장하고 있습니다. 아래의 큰 목록을 정리하면 빠르게 유지됩니다."
@@ -10436,7 +10436,7 @@
     "message": "RYD 일시중지"
   },
   "ui_rydPausedTitleTpl": {
-    "message": "Return YouTube Dislike 일시중지 — 요청 제한됨({used}/{limit}/분). {seconds}초 후 재개됩니다."
+    "message": "Return YouTube Dislike 일시중지. 요청 제한됨({used}/{limit}/분). {seconds}초 후 재개됩니다."
   },
   "ui_rydRatioTitleTpl": {
     "message": "좋아요 비율은 Return YouTube Dislike 추정 수치를 사용합니다. {estimate}"
@@ -11402,7 +11402,7 @@
     "message": "동영상 메모 복원됨"
   },
   "videoNotesSaveFailed": {
-    "message": "저장하지 못했습니다 — 저장공간이 가득 차거나 사용할 수 없습니다."
+    "message": "저장하지 못했습니다. 저장공간이 가득 차거나 사용할 수 없습니다."
   },
   "videoNotesSaved": {
     "message": "로컬에 저장됨."
@@ -11711,7 +11711,7 @@
     "description": "Stat tile label: total watch time over 30 days"
   },
   "whaTitle": {
-    "message": "시청 시간 — 최근 30일",
+    "message": "시청 시간, 최근 30일",
     "description": "Heading of the watch-time dashboard overlay"
   },
   "whatsNewDetailFromTpl": {
@@ -11823,7 +11823,7 @@
     "message": "일치 항목 제거(실행당 최대 {limit}개)"
   },
   "wlwbRemovedRemainingTpl": {
-    "message": "— {count}개가 아직 일치합니다. 다시 실행하세요"
+    "message": "{count}개가 아직 일치합니다. 다시 실행하세요"
   },
   "wlwbRemovedToastTplOne": {
     "message": "동영상 {count}개{remaining}를 제거했습니다. 복구 목록은 제거 로그에 있습니다."
@@ -11850,7 +11850,7 @@
     "message": "{percent}% · {duration} · {age}"
   },
   "wlwbRowTitleTpl": {
-    "message": "{title} — {channel}({percent}% 시청함)"
+    "message": "{title}, {channel}({percent}% 시청함)"
   },
   "wlwbSortAria": {
     "message": "미리보기 정렬 순서"
@@ -11865,7 +11865,7 @@
     "message": "짧은 영상 먼저"
   },
   "wlwbSortTitle": {
-    "message": "제목 A–Z"
+    "message": "제목 A~Z"
   },
   "wlwbStateAny": {
     "message": "모든 시청 상태"

@@ -80,8 +80,8 @@ T.de = {
   "Paste your API key": "API-Schlüssel einfügen",
   "Download the Astra Downloader setup file and reveal it in Downloads": "Astra Downloader-Installationsdatei herunterladen und in Downloads anzeigen",
   "Video Hider filters matched {count} of {total} cards, so they were left visible.": "Video-Ausblender-Filter trafen {count} von {total} Karten und wurden daher sichtbar gelassen.",
-  "Canonical — sponsor.ajay.app": "Kanonisch — sponsor.ajay.app",
-  "Mirror — sponsorblock.kavin.rocks": "Spiegel — sponsorblock.kavin.rocks",
+  "Canonical — sponsor.ajay.app": "Kanonisch (sponsor.ajay.app)",
+  "Mirror — sponsorblock.kavin.rocks": "Spiegel (sponsorblock.kavin.rocks)",
   "Dim Strength": "Abdunklungsstärke",
   "How strongly to dim the player while flashing content is detected.": "Wie stark der Player abgedunkelt wird, während blinkende Inhalte erkannt werden.",
   "Photosensitive Flash Protection": "Schutz vor Lichtblitzen",
@@ -94,14 +94,14 @@ T.de = {
   "Choose the primary HTTPS host used by SponsorBlock and DeArrow.": "Wählt den primären HTTPS-Host für SponsorBlock und DeArrow.",
   "SponsorBlock Fallback Host": "SponsorBlock-Ausweichhost",
   "Try this approved mirror once when the primary API host fails.": "Versucht diesen freigegebenen Spiegel einmal, wenn der primäre API-Host ausfällt.",
-  "Flashing content detected — dimmed": "Blinkende Inhalte erkannt – abgedunkelt",
+  "Flashing content detected — dimmed": "Blinkende Inhalte erkannt. Player abgedunkelt.",
   "host {host}": "Host {host}",
-  "Couldn’t save — storage full or unavailable.": "Speichern fehlgeschlagen — Speicher voll oder nicht verfügbar.",
+  "Couldn’t save — storage full or unavailable.": "Speichern fehlgeschlagen. Speicher voll oder nicht verfügbar.",
   "No watch time tracked yet": "Noch keine Wiedergabezeit erfasst",
-  "Turn on Watch Time Tracker in Astra Deck settings, then watch a video. Your last 30 days appear here, and the data never leaves this device.": "Aktivieren Sie den Wiedergabezeit-Tracker in den Astra Deck-Einstellungen und sehen Sie sich ein Video an. Ihre letzten 30 Tage erscheinen hier, und die Daten verlassen dieses Gerät nie.",
-  "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "Diese Datei ist kein Astra Deck-Backup. Wählen Sie die von „Exportieren“ erzeugte .json-Datei — ein gültiges Backup enthält ein Feld \"exportVersion\".",
-  'Choose Grid, List, or Compact subscriptions layouts and optionally sort the currently loaded cards newest first.': 'Wählen Sie Raster-, Listen- oder Kompaktansicht für Abonnements und sortieren Sie optional die aktuell geladenen Karten nach den neuesten.',
-  'Subscription View Controls': 'Ansicht für Abonnements', 'Newest first sorts only videos loaded on this page. Scroll to load more.': 'Neueste zuerst sortiert nur die auf dieser Seite geladenen Videos. Scrollen Sie, um weitere zu laden.',
+  "Turn on Watch Time Tracker in Astra Deck settings, then watch a video. Your last 30 days appear here, and the data never leaves this device.": "Aktiviere den Wiedergabezeit-Tracker in den Astra Deck-Einstellungen und sieh dir ein Video an. Deine letzten 30 Tage erscheinen hier, und die Daten verlassen dieses Gerät nie.",
+  "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "Diese Datei ist kein Astra Deck-Backup. Wähle die von „Exportieren“ erzeugte .json-Datei. Ein gültiges Backup enthält ein Feld \"exportVersion\".",
+  'Choose Grid, List, or Compact subscriptions layouts and optionally sort the currently loaded cards newest first.': 'Wähle Raster-, Listen- oder Kompaktansicht für Abonnements und sortiere optional die aktuell geladenen Karten nach den neuesten.',
+  'Subscription View Controls': 'Ansicht für Abonnements', 'Newest first sorts only videos loaded on this page. Scroll to load more.': 'Neueste zuerst sortiert nur die auf dieser Seite geladenen Videos. Scrolle, um weitere zu laden.',
   'Order': 'Reihenfolge', 'YouTube order': 'YouTube-Reihenfolge', 'Newest first (loaded only)': 'Neueste zuerst (nur geladen)',
   'Compact': 'Kompakt', 'Grid': 'Raster', 'View': 'Ansicht', 'List': 'Liste', 'Subscription view controls': 'Ansichtssteuerung für Abonnements',
   'Hide related-search chip blocks without removing filters, corrections, or direct results.': 'Blendet Blöcke mit verwandten Suchanfragen aus, ohne Filter, Korrekturen oder direkte Ergebnisse zu entfernen.',
@@ -190,7 +190,7 @@ T.de = {
   'Storage usage high': 'Speicher-Nutzung hoch',
   'Storage at {size} — heading toward the ceiling.': 'Speicher bei {size} — bewegt sich Richtung Grenze.',
   'Storage at {size} — consider Reset.': 'Speicher bei {size} — Zurücksetzen erwägen.',
-  'Storage data malformed — Reset to recover.': 'Speicherdaten beschädigt — Zurücksetzen zur Wiederherstellung.',
+  'Storage data malformed — Reset to recover.': 'Speicherdaten beschädigt. Wähle „Zurücksetzen“, um sie wiederherzustellen.',
   'Reset all local data': 'Alle lokalen Daten zurücksetzen',
   'Selector health': 'Selektorzustand',
   '{count} surfaces tracked': '{count} Oberflächen verfolgt',
@@ -201,14 +201,14 @@ T.de = {
   'Extension data cleared with Undo available. Transcript data was left unchanged because no responsive YouTube tab was available. Stored AI credentials were retained.': 'Erweiterungsdaten wurden mit verfügbarer Rückgängig-Funktion gelöscht. Transkriptdaten blieben unverändert, da kein antwortender YouTube-Tab verfügbar war. Gespeicherte KI-Zugangsdaten wurden beibehalten.',
   'Export failed': 'Export fehlgeschlagen',
   'Backup imported.': 'Backup importiert.',
-  'Ask Astra Downloader which resolutions this video actually has.': 'Fragen Sie Astra Downloader, welche Auflösungen dieses Video tatsächlich bietet.',
+  'Ask Astra Downloader which resolutions this video actually has.': 'Frage Astra Downloader, welche Auflösungen dieses Video tatsächlich bietet.',
   'Astra Downloader reported no video streams for this URL.': 'Astra Downloader hat für diese URL keine Videostreams gemeldet.',
   'GitHub-Full profile enabled. Astra Downloader and AI providers are now available.': 'GitHub-Full-Profil aktiviert. Astra Downloader und KI-Anbieter sind jetzt verfügbar.',
   'Import failed': 'Import fehlgeschlagen',
   'All data cleared.': 'Alle Daten gelöscht.',
   'Reset failed': 'Zurücksetzen fehlgeschlagen',
-  'Quick controls could not be loaded. Try reopening the popup.': 'Schnellsteuerungen konnten nicht geladen werden. Versuchen Sie, das Popup erneut zu öffnen.',
-  'Could not open the full workspace. Try again.': 'Vollständiger Arbeitsbereich konnte nicht geöffnet werden. Versuchen Sie es erneut.',
+  'Quick controls could not be loaded. Try reopening the popup.': 'Schnellsteuerungen konnten nicht geladen werden. Versuche, das Popup erneut zu öffnen.',
+  'Could not open the full workspace. Try again.': 'Vollständiger Arbeitsbereich konnte nicht geöffnet werden. Versuche es erneut.',
   'Storage read failed': 'Speicherlesevorgang fehlgeschlagen',
   'Enabled': 'Aktiviert', 'Disabled': 'Deaktiviert', 'disabled': 'deaktiviert',
   // In-page panel
@@ -269,7 +269,7 @@ T.de = {
   'Install the local downloader to enable downloads.': 'Lokalen Downloader installieren, um Downloads zu aktivieren.',
   'Local downloader stopped. Starting it again…': 'Lokaler Downloader gestoppt. Wird neu gestartet…',
   'Local downloader request failed.': 'Anfrage an lokalen Downloader fehlgeschlagen.',
-  'Fallback install command copied. Use it only if you cannot run the downloaded setup file.': 'Fallback-Installationsbefehl kopiert. Verwenden Sie ihn nur, wenn Sie die heruntergeladene Setup-Datei nicht ausführen können.',
+  'Fallback install command copied. Use it only if you cannot run the downloaded setup file.': 'Fallback-Installationsbefehl kopiert. Verwende ihn nur, wenn du die heruntergeladene Setup-Datei nicht ausführen kannst.',
   // Quick toggles (names + descriptions)
   'Hide Shorts': 'Shorts ausblenden', 'Remove Shorts from feeds': 'Shorts aus Feeds entfernen',
   'Hide Related': 'Verwandte ausblenden', 'No related panel on watch': 'Kein Panel für verwandte Videos',
@@ -324,8 +324,8 @@ T.es = {
   "Paste your API key": "Pega tu clave de API",
   "Download the Astra Downloader setup file and reveal it in Downloads": "Descargar el instalador de Astra Downloader y mostrarlo en Descargas",
   "Video Hider filters matched {count} of {total} cards, so they were left visible.": "Los filtros del ocultador de vídeos coincidieron con {count} de {total} tarjetas, por lo que se dejaron visibles.",
-  "Canonical — sponsor.ajay.app": "Canónico — sponsor.ajay.app",
-  "Mirror — sponsorblock.kavin.rocks": "Espejo — sponsorblock.kavin.rocks",
+  "Canonical — sponsor.ajay.app": "Canónico (sponsor.ajay.app)",
+  "Mirror — sponsorblock.kavin.rocks": "Espejo (sponsorblock.kavin.rocks)",
   "Dim Strength": "Intensidad de atenuación",
   "How strongly to dim the player while flashing content is detected.": "Cuánto se atenúa el reproductor mientras se detecta contenido con destellos.",
   "Photosensitive Flash Protection": "Protección contra destellos",
@@ -338,7 +338,7 @@ T.es = {
   "Choose the primary HTTPS host used by SponsorBlock and DeArrow.": "Elige el host HTTPS principal que usan SponsorBlock y DeArrow.",
   "SponsorBlock Fallback Host": "Host alternativo de SponsorBlock",
   "Try this approved mirror once when the primary API host fails.": "Prueba este espejo aprobado una vez cuando falla el host principal.",
-  "Flashing content detected — dimmed": "Contenido con destellos detectado: atenuado",
+  "Flashing content detected — dimmed": "Contenido con destellos detectado. Reproductor atenuado.",
   "host {host}": "host {host}",
   "Couldn’t save — storage full or unavailable.": "No se pudo guardar: almacenamiento lleno o no disponible.",
   "No watch time tracked yet": "Aún no hay tiempo de reproducción registrado",
@@ -429,7 +429,7 @@ T.es = {
   'Storage usage high': 'Uso de almacenamiento elevado',
   'Storage at {size} — heading toward the ceiling.': 'Almacenamiento en {size} — acercándose al límite.',
   'Storage at {size} — consider Reset.': 'Almacenamiento en {size} — considera Restablecer.',
-  'Storage data malformed — Reset to recover.': 'Datos de almacenamiento corruptos — Restablecer para recuperar.',
+  'Storage data malformed — Reset to recover.': 'Los datos guardados están dañados. Elige Restablecer para recuperarlos.',
   'Reset all local data': 'Restablecer todos los datos locales',
   'Selector health': 'Salud de selectores',
   '{count} surfaces tracked': '{count} superficies rastreadas',
@@ -556,8 +556,8 @@ T.ru = {
   "Paste your API key": "Вставьте свой ключ API",
   "Download the Astra Downloader setup file and reveal it in Downloads": "Скачать установщик Astra Downloader и показать его в Загрузках",
   "Video Hider filters matched {count} of {total} cards, so they were left visible.": "Фильтры скрытия видео совпали с {count} из {total} карточек, поэтому они остались видимыми.",
-  "Canonical — sponsor.ajay.app": "Канонический — sponsor.ajay.app",
-  "Mirror — sponsorblock.kavin.rocks": "Зеркало — sponsorblock.kavin.rocks",
+  "Canonical — sponsor.ajay.app": "Канонический (sponsor.ajay.app)",
+  "Mirror — sponsorblock.kavin.rocks": "Зеркало (sponsorblock.kavin.rocks)",
   "Dim Strength": "Сила затемнения",
   "How strongly to dim the player while flashing content is detected.": "Насколько сильно затемнять плеер при обнаружении мерцающего контента.",
   "Photosensitive Flash Protection": "Защита от вспышек",
@@ -570,12 +570,12 @@ T.ru = {
   "Choose the primary HTTPS host used by SponsorBlock and DeArrow.": "Выбирает основной HTTPS-хост для SponsorBlock и DeArrow.",
   "SponsorBlock Fallback Host": "Резервный хост SponsorBlock",
   "Try this approved mirror once when the primary API host fails.": "Однократно пробует это одобренное зеркало, если основной хост недоступен.",
-  "Flashing content detected — dimmed": "Обнаружен мерцающий контент — затемнено",
+  "Flashing content detected — dimmed": "Обнаружено мерцание. Плеер затемнён.",
   "host {host}": "хост {host}",
-  "Couldn’t save — storage full or unavailable.": "Не удалось сохранить — хранилище переполнено или недоступно.",
+  "Couldn’t save — storage full or unavailable.": "Не удалось сохранить. Хранилище переполнено или недоступно.",
   "No watch time tracked yet": "Время просмотра ещё не отслеживается",
   "Turn on Watch Time Tracker in Astra Deck settings, then watch a video. Your last 30 days appear here, and the data never leaves this device.": "Включите отслеживание времени просмотра в настройках Astra Deck и посмотрите видео. Последние 30 дней появятся здесь, а данные никогда не покидают это устройство.",
-  "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "Этот файл не является резервной копией Astra Deck. Выберите файл .json, созданный при экспорте, — в корректной копии есть поле \"exportVersion\".",
+  "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "Этот файл не является резервной копией Astra Deck. Выберите файл .json, созданный при экспорте. В корректной копии есть поле \"exportVersion\".",
   'Choose Grid, List, or Compact subscriptions layouts and optionally sort the currently loaded cards newest first.': 'Выберите сетку, список или компактный вид подписок и при необходимости отсортируйте загруженные карточки от новых к старым.',
   'Subscription View Controls': 'Вид подписок', 'Newest first sorts only videos loaded on this page. Scroll to load more.': 'Сортировка по новизне применяется только к видео, загруженным на этой странице. Прокрутите, чтобы загрузить ещё.',
   'Order': 'Порядок', 'YouTube order': 'Порядок YouTube', 'Newest first (loaded only)': 'Сначала новые (только загруженные)',
@@ -661,7 +661,7 @@ T.ru = {
   'Storage usage high': 'Высокий расход хранилища',
   'Storage at {size} — heading toward the ceiling.': 'Хранилище: {size} — приближается к пределу.',
   'Storage at {size} — consider Reset.': 'Хранилище: {size} — рассмотрите Сброс.',
-  'Storage data malformed — Reset to recover.': 'Данные хранилища повреждены — Сбросьте для восстановления.',
+  'Storage data malformed — Reset to recover.': 'Сохранённые данные повреждены. Выберите «Сбросить», чтобы восстановить их.',
   'Reset all local data': 'Сбросить все локальные данные',
   'Selector health': 'Состояние селекторов',
   '{count} surfaces tracked': 'Отслеживается поверхностей: {count}',
@@ -788,8 +788,8 @@ T.fr = {
   "Paste your API key": "Collez votre clé d’API",
   "Download the Astra Downloader setup file and reveal it in Downloads": "Télécharger le fichier d’installation d’Astra Downloader et l’afficher dans Téléchargements",
   "Video Hider filters matched {count} of {total} cards, so they were left visible.": "Les filtres du masqueur de vidéos ont ciblé {count} cartes sur {total} : elles restent visibles.",
-  "Canonical — sponsor.ajay.app": "Canonique — sponsor.ajay.app",
-  "Mirror — sponsorblock.kavin.rocks": "Miroir — sponsorblock.kavin.rocks",
+  "Canonical — sponsor.ajay.app": "Canonique (sponsor.ajay.app)",
+  "Mirror — sponsorblock.kavin.rocks": "Miroir (sponsorblock.kavin.rocks)",
   "Dim Strength": "Intensité d’assombrissement",
   "How strongly to dim the player while flashing content is detected.": "Intensité d’assombrissement du lecteur pendant la détection de contenu clignotant.",
   "Photosensitive Flash Protection": "Protection contre les flashs",
@@ -802,9 +802,9 @@ T.fr = {
   "Choose the primary HTTPS host used by SponsorBlock and DeArrow.": "Choisit l’hôte HTTPS principal utilisé par SponsorBlock et DeArrow.",
   "SponsorBlock Fallback Host": "Hôte de secours SponsorBlock",
   "Try this approved mirror once when the primary API host fails.": "Essaie ce miroir approuvé une fois si l’hôte principal échoue.",
-  "Flashing content detected — dimmed": "Contenu clignotant détecté – assombri",
+  "Flashing content detected — dimmed": "Contenu clignotant détecté. Lecteur assombri.",
   "host {host}": "hôte {host}",
-  "Couldn’t save — storage full or unavailable.": "Enregistrement impossible — stockage plein ou indisponible.",
+  "Couldn’t save — storage full or unavailable.": "Enregistrement impossible. Stockage plein ou indisponible.",
   "No watch time tracked yet": "Aucun temps de visionnage enregistré",
   "Turn on Watch Time Tracker in Astra Deck settings, then watch a video. Your last 30 days appear here, and the data never leaves this device.": "Activez le suivi du temps de visionnage dans les paramètres Astra Deck, puis regardez une vidéo. Vos 30 derniers jours apparaîtront ici et les données ne quittent jamais cet appareil.",
   "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "Ce fichier n'est pas une sauvegarde Astra Deck. Choisissez le fichier .json généré par Exporter : une sauvegarde valide contient un champ \"exportVersion\".",
@@ -891,7 +891,7 @@ T.fr = {
   'Storage usage high': 'Stockage saturé',
   'Storage at {size} — heading toward the ceiling.': 'Stockage à {size} — vous approchez du plafond.',
   'Storage at {size} — consider Reset.': 'Stockage à {size} — envisagez Réinitialiser.',
-  'Storage data malformed — Reset to recover.': 'Données de stockage corrompues — Réinitialiser pour récupérer.',
+  'Storage data malformed — Reset to recover.': 'Les données enregistrées sont endommagées. Choisissez Réinitialiser pour les récupérer.',
   'Reset all local data': 'Réinitialiser toutes les données locales',
   'Selector health': 'Santé des sélecteurs',
   '{count} surfaces tracked': '{count} surfaces suivies',
@@ -1018,7 +1018,7 @@ T.it = {
   "Paste your API key": "Incolla la tua chiave API",
   "Download the Astra Downloader setup file and reveal it in Downloads": "Scarica il file di installazione di Astra Downloader e mostralo in Download",
   "Video Hider filters matched {count} of {total} cards, so they were left visible.": "I filtri di Video Hider hanno coinciso con {count} schede su {total}, quindi sono rimaste visibili.",
-  "Canonical — sponsor.ajay.app": "Canonico — sponsor.ajay.app",
+  "Canonical — sponsor.ajay.app": "Canonico (sponsor.ajay.app)",
   "Mirror — sponsorblock.kavin.rocks": "Mirror — sponsorblock.kavin.rocks",
   "Dim Strength": "Intensità oscuramento",
   "How strongly to dim the player while flashing content is detected.": "Quanto oscurare il player mentre viene rilevato contenuto lampeggiante.",
@@ -1032,9 +1032,9 @@ T.it = {
   "Choose the primary HTTPS host used by SponsorBlock and DeArrow.": "Sceglie l’host HTTPS principale usato da SponsorBlock e DeArrow.",
   "SponsorBlock Fallback Host": "Host di riserva SponsorBlock",
   "Try this approved mirror once when the primary API host fails.": "Prova questo mirror approvato una volta se l’host principale non risponde.",
-  "Flashing content detected — dimmed": "Contenuto lampeggiante rilevato – oscurato",
+  "Flashing content detected — dimmed": "Contenuto lampeggiante rilevato. Player oscurato.",
   "host {host}": "host {host}",
-  "Couldn’t save — storage full or unavailable.": "Salvataggio non riuscito — spazio esaurito o non disponibile.",
+  "Couldn’t save — storage full or unavailable.": "Salvataggio non riuscito. Spazio esaurito o non disponibile.",
   "No watch time tracked yet": "Nessun tempo di visione registrato",
   "Turn on Watch Time Tracker in Astra Deck settings, then watch a video. Your last 30 days appear here, and the data never leaves this device.": "Attiva il monitoraggio del tempo di visione nelle impostazioni di Astra Deck, poi guarda un video. Gli ultimi 30 giorni compariranno qui e i dati non lasciano mai questo dispositivo.",
   "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "Questo file non è un backup di Astra Deck. Scegli il file .json prodotto da Esporta: un backup valido contiene un campo \"exportVersion\".",
@@ -1117,7 +1117,7 @@ T.it = {
   'Storage usage high': 'Utilizzo archivio elevato',
   'Storage at {size} — heading toward the ceiling.': 'Archivio a {size} — ti avvicini al limite.',
   'Storage at {size} — consider Reset.': 'Archivio a {size} — considera Ripristina.',
-  'Storage data malformed — Reset to recover.': 'Dati di archivio corrotti — Ripristina per recuperare.',
+  'Storage data malformed — Reset to recover.': 'I dati salvati sono danneggiati. Scegli Ripristina per recuperarli.',
   'Reset all local data': 'Ripristina tutti i dati locali',
   'Selector health': 'Salute selettori',
   '{count} surfaces tracked': '{count} superfici monitorate',
@@ -1241,8 +1241,8 @@ T.pt_BR = {
   "Paste your API key": "Cole sua chave de API",
   "Download the Astra Downloader setup file and reveal it in Downloads": "Baixar o instalador do Astra Downloader e mostrá-lo em Downloads",
   "Video Hider filters matched {count} of {total} cards, so they were left visible.": "Os filtros do ocultador de vídeos corresponderam a {count} de {total} cards, então eles foram mantidos visíveis.",
-  "Canonical — sponsor.ajay.app": "Canônico — sponsor.ajay.app",
-  "Mirror — sponsorblock.kavin.rocks": "Espelho — sponsorblock.kavin.rocks",
+  "Canonical — sponsor.ajay.app": "Canônico (sponsor.ajay.app)",
+  "Mirror — sponsorblock.kavin.rocks": "Espelho (sponsorblock.kavin.rocks)",
   "Dim Strength": "Intensidade do escurecimento",
   "How strongly to dim the player while flashing content is detected.": "O quanto escurecer o player enquanto conteúdo piscante é detectado.",
   "Photosensitive Flash Protection": "Proteção contra flashes",
@@ -1255,12 +1255,12 @@ T.pt_BR = {
   "Choose the primary HTTPS host used by SponsorBlock and DeArrow.": "Escolhe o host HTTPS principal usado pelo SponsorBlock e pelo DeArrow.",
   "SponsorBlock Fallback Host": "Host alternativo do SponsorBlock",
   "Try this approved mirror once when the primary API host fails.": "Tenta este espelho aprovado uma vez quando o host principal falha.",
-  "Flashing content detected — dimmed": "Conteúdo piscante detectado – escurecido",
+  "Flashing content detected — dimmed": "Conteúdo piscante detectado. Player escurecido.",
   "host {host}": "host {host}",
-  "Couldn’t save — storage full or unavailable.": "Não foi possível salvar — armazenamento cheio ou indisponível.",
+  "Couldn’t save — storage full or unavailable.": "Não foi possível salvar. Armazenamento cheio ou indisponível.",
   "No watch time tracked yet": "Nenhum tempo de exibição registrado ainda",
   "Turn on Watch Time Tracker in Astra Deck settings, then watch a video. Your last 30 days appear here, and the data never leaves this device.": "Ative o rastreador de tempo de exibição nas configurações do Astra Deck e assista a um vídeo. Seus últimos 30 dias aparecerão aqui, e os dados nunca saem deste dispositivo.",
-  "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "Esse arquivo não é um backup do Astra Deck. Escolha o arquivo .json gerado por Exportar — um backup válido contém um campo \"exportVersion\".",
+  "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "Esse arquivo não é um backup do Astra Deck. Escolha o arquivo .json gerado por Exportar. Um backup válido contém um campo \"exportVersion\".",
   'Choose Grid, List, or Compact subscriptions layouts and optionally sort the currently loaded cards newest first.': 'Escolha a visualização Grade, Lista ou Compacta das inscrições e, opcionalmente, ordene primeiro os cartões carregados mais recentes.',
   'Subscription View Controls': 'Visualização de inscrições', 'Newest first sorts only videos loaded on this page. Scroll to load more.': 'Mais recentes primeiro ordena apenas os vídeos carregados nesta página. Role para carregar mais.',
   'Order': 'Ordem', 'YouTube order': 'Ordem do YouTube', 'Newest first (loaded only)': 'Mais recentes primeiro (somente carregados)',
@@ -1340,7 +1340,7 @@ T.pt_BR = {
   'Storage usage high': 'Uso de armazenamento alto',
   'Storage at {size} — heading toward the ceiling.': 'Armazenamento em {size} — aproximando-se do limite.',
   'Storage at {size} — consider Reset.': 'Armazenamento em {size} — considere Redefinir.',
-  'Storage data malformed — Reset to recover.': 'Dados de armazenamento corrompidos — Redefina para recuperar.',
+  'Storage data malformed — Reset to recover.': 'Os dados salvos estão corrompidos. Escolha Redefinir para recuperá-los.',
   'Reset all local data': 'Redefinir todos os dados locais',
   'Selector health': 'Saúde dos seletores',
   '{count} surfaces tracked': '{count} superfícies rastreadas',
@@ -1464,8 +1464,8 @@ T.ja = {
   "Paste your API key": "API キーを貼り付け",
   "Download the Astra Downloader setup file and reveal it in Downloads": "Astra Downloader のセットアップファイルをダウンロードし、ダウンロードで表示",
   "Video Hider filters matched {count} of {total} cards, so they were left visible.": "動画非表示のフィルターが {total} 件中 {count} 件に一致したため、表示を維持しました。",
-  "Canonical — sponsor.ajay.app": "正規 — sponsor.ajay.app",
-  "Mirror — sponsorblock.kavin.rocks": "ミラー — sponsorblock.kavin.rocks",
+  "Canonical — sponsor.ajay.app": "正規（sponsor.ajay.app）",
+  "Mirror — sponsorblock.kavin.rocks": "ミラー（sponsorblock.kavin.rocks）",
   "Dim Strength": "暗くする強さ",
   "How strongly to dim the player while flashing content is detected.": "点滅するコンテンツを検出している間、プレーヤーをどの程度暗くするか。",
   "Photosensitive Flash Protection": "光過敏性フラッシュ保護",
@@ -1478,9 +1478,9 @@ T.ja = {
   "Choose the primary HTTPS host used by SponsorBlock and DeArrow.": "SponsorBlock と DeArrow が使用する主要な HTTPS ホストを選択します。",
   "SponsorBlock Fallback Host": "SponsorBlock 予備ホスト",
   "Try this approved mirror once when the primary API host fails.": "主要 API ホストが失敗したとき、この承認済みミラーを一度試します。",
-  "Flashing content detected — dimmed": "点滅するコンテンツを検出 — 暗くしました",
+  "Flashing content detected — dimmed": "点滅する内容を検出したため、プレーヤーを暗くしました。",
   "host {host}": "ホスト {host}",
-  "Couldn’t save — storage full or unavailable.": "保存できません — ストレージが一杯であるか利用できません。",
+  "Couldn’t save — storage full or unavailable.": "保存できません。ストレージが一杯であるか利用できません。",
   "No watch time tracked yet": "視聴時間はまだ記録されていません",
   "Turn on Watch Time Tracker in Astra Deck settings, then watch a video. Your last 30 days appear here, and the data never leaves this device.": "Astra Deck の設定で視聴時間トラッカーを有効にして動画を再生してください。直近 30 日間がここに表示され、データがこの端末から出ることはありません。",
   "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "このファイルは Astra Deck のバックアップではありません。エクスポートで作成された .json ファイルを選択してください。有効なバックアップには \"exportVersion\" フィールドがあります。",
@@ -1563,7 +1563,7 @@ T.ja = {
   'Storage usage high': 'ストレージ使用量が多い',
   'Storage at {size} — heading toward the ceiling.': 'ストレージは {size} です — 上限に近づいています。',
   'Storage at {size} — consider Reset.': 'ストレージは {size} です — リセットを検討してください。',
-  'Storage data malformed — Reset to recover.': 'ストレージデータが破損しています — リセットして復旧してください。',
+  'Storage data malformed — Reset to recover.': '保存データが破損しています。リセットを選んで復旧してください。',
   'Reset all local data': 'すべてのローカルデータをリセット',
   'Selector health': 'セレクター状態',
   '{count} surfaces tracked': '{count} 個のサーフェスを追跡中',
@@ -1690,8 +1690,8 @@ T.ko = {
   "Paste your API key": "API 키를 붙여넣으세요",
   "Download the Astra Downloader setup file and reveal it in Downloads": "Astra Downloader 설치 파일을 다운로드하고 다운로드에서 표시",
   "Video Hider filters matched {count} of {total} cards, so they were left visible.": "동영상 숨기기 필터가 {total}개 중 {count}개에 일치하여 그대로 표시했습니다.",
-  "Canonical — sponsor.ajay.app": "정규 — sponsor.ajay.app",
-  "Mirror — sponsorblock.kavin.rocks": "미러 — sponsorblock.kavin.rocks",
+  "Canonical — sponsor.ajay.app": "정규 (sponsor.ajay.app)",
+  "Mirror — sponsorblock.kavin.rocks": "미러 (sponsorblock.kavin.rocks)",
   "Dim Strength": "어둡게 하기 강도",
   "How strongly to dim the player while flashing content is detected.": "깜박이는 콘텐츠가 감지되는 동안 플레이어를 얼마나 어둡게 할지 설정합니다.",
   "Photosensitive Flash Protection": "광과민성 섬광 보호",
@@ -1704,9 +1704,9 @@ T.ko = {
   "Choose the primary HTTPS host used by SponsorBlock and DeArrow.": "SponsorBlock과 DeArrow가 사용하는 기본 HTTPS 호스트를 선택합니다.",
   "SponsorBlock Fallback Host": "SponsorBlock 대체 호스트",
   "Try this approved mirror once when the primary API host fails.": "기본 API 호스트가 실패하면 승인된 이 미러를 한 번 시도합니다.",
-  "Flashing content detected — dimmed": "깜박이는 콘텐츠 감지됨 — 어둡게 처리",
+  "Flashing content detected — dimmed": "깜박이는 콘텐츠가 감지되어 플레이어를 어둡게 했습니다.",
   "host {host}": "호스트 {host}",
-  "Couldn’t save — storage full or unavailable.": "저장하지 못했습니다 — 저장공간이 가득 차거나 사용할 수 없습니다.",
+  "Couldn’t save — storage full or unavailable.": "저장하지 못했습니다. 저장공간이 가득 차거나 사용할 수 없습니다.",
   "No watch time tracked yet": "아직 기록된 시청 시간이 없습니다",
   "Turn on Watch Time Tracker in Astra Deck settings, then watch a video. Your last 30 days appear here, and the data never leaves this device.": "Astra Deck 설정에서 시청 시간 트래커를 켜고 동영상을 시청하세요. 최근 30일이 여기에 표시되며 데이터는 이 기기를 벗어나지 않습니다.",
   "That file is not an Astra Deck backup. Choose the .json file produced by Export — a valid backup contains an \"exportVersion\" field.": "이 파일은 Astra Deck 백업이 아닙니다. 내보내기로 만든 .json 파일을 선택하세요. 올바른 백업에는 \"exportVersion\" 필드가 있습니다.",
@@ -1789,7 +1789,7 @@ T.ko = {
   'Storage usage high': '저장 공간 사용량이 많음',
   'Storage at {size} — heading toward the ceiling.': '저장 공간 {size} — 한도에 가까워지고 있습니다.',
   'Storage at {size} — consider Reset.': '저장 공간 {size} — 초기화를 고려하세요.',
-  'Storage data malformed — Reset to recover.': '저장 공간 데이터가 손상됨 — 초기화하여 복구하세요.',
+  'Storage data malformed — Reset to recover.': '저장된 데이터가 손상되었습니다. 초기화를 선택해 복구하세요.',
   'Reset all local data': '모든 로컬 데이터 초기화',
   'Selector health': '셀렉터 상태',
   '{count} surfaces tracked': '{count}개 표면 추적 중',
@@ -1972,8 +1972,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': 'طي كتل التعليقات والوصف التي تبدو كرعاية أو ترويج تابع. يوضح كل عنصر سبب المطابقة ويمكن استعادته.',
     'Sponsored comment': 'تعليق مدعوم',
     'Sponsored description': 'وصف مدعوم',
-    'Hide {label} — {reason}': 'إخفاء {label} — {reason}',
-    'Show {label} — {reason}': 'إظهار {label} — {reason}',
+    'Hide {label} — {reason}': 'إخفاء {label} ({reason})',
+    'Show {label} — {reason}': 'إظهار {label} ({reason})',
     'affiliate promotion': 'ترويج تابع',
     'sponsor disclosure': 'إفصاح عن رعاية'
   },
@@ -1982,8 +1982,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': 'Blendet Kommentar- und Beschreibungselemente aus, die wie Sponsoring oder Affiliate-Werbung wirken. Jedes Element erklärt den Treffer und kann wiederhergestellt werden.',
     'Sponsored comment': 'Gesponserter Kommentar',
     'Sponsored description': 'Gesponserte Beschreibung',
-    'Hide {label} — {reason}': '{label} ausblenden — {reason}',
-    'Show {label} — {reason}': '{label} anzeigen — {reason}',
+    'Hide {label} — {reason}': '{label} ausblenden ({reason})',
+    'Show {label} — {reason}': '{label} anzeigen ({reason})',
     'affiliate promotion': 'Affiliate-Werbung',
     'sponsor disclosure': 'Sponsoring-Hinweis'
   },
@@ -1992,8 +1992,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': 'Contrae bloques de comentarios y descripciones que parezcan patrocinios o promociones de afiliados. Cada elemento explica la coincidencia y se puede restaurar.',
     'Sponsored comment': 'Comentario patrocinado',
     'Sponsored description': 'Descripción patrocinada',
-    'Hide {label} — {reason}': 'Ocultar {label} — {reason}',
-    'Show {label} — {reason}': 'Mostrar {label} — {reason}',
+    'Hide {label} — {reason}': 'Ocultar {label} ({reason})',
+    'Show {label} — {reason}': 'Mostrar {label} ({reason})',
     'affiliate promotion': 'promoción de afiliado',
     'sponsor disclosure': 'declaración de patrocinio'
   },
@@ -2002,8 +2002,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': 'Réduit les blocs de commentaires et de descriptions qui ressemblent à des parrainages ou à des promotions d’affiliation. Chaque élément explique la correspondance et peut être restauré.',
     'Sponsored comment': 'Commentaire sponsorisé',
     'Sponsored description': 'Description sponsorisée',
-    'Hide {label} — {reason}': 'Masquer {label} — {reason}',
-    'Show {label} — {reason}': 'Afficher {label} — {reason}',
+    'Hide {label} — {reason}': 'Masquer {label} ({reason})',
+    'Show {label} — {reason}': 'Afficher {label} ({reason})',
     'affiliate promotion': 'promotion d’affiliation',
     'sponsor disclosure': 'mention de parrainage'
   },
@@ -2012,8 +2012,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': 'Comprime i blocchi di commenti e descrizioni che sembrano sponsorizzazioni o promozioni di affiliazione. Ogni elemento spiega la corrispondenza e può essere ripristinato.',
     'Sponsored comment': 'Commento sponsorizzato',
     'Sponsored description': 'Descrizione sponsorizzata',
-    'Hide {label} — {reason}': 'Nascondi {label} — {reason}',
-    'Show {label} — {reason}': 'Mostra {label} — {reason}',
+    'Hide {label} — {reason}': 'Nascondi {label} ({reason})',
+    'Show {label} — {reason}': 'Mostra {label} ({reason})',
     'affiliate promotion': 'promozione di affiliazione',
     'sponsor disclosure': 'dichiarazione di sponsorizzazione'
   },
@@ -2022,8 +2022,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': 'スポンサーやアフィリエイト宣伝と思われるコメントと説明ブロックを折りたたみます。一致理由を表示し、項目ごとに復元できます。',
     'Sponsored comment': 'スポンサーコメント',
     'Sponsored description': 'スポンサー説明',
-    'Hide {label} — {reason}': '{label}を非表示 — {reason}',
-    'Show {label} — {reason}': '{label}を表示 — {reason}',
+    'Hide {label} — {reason}': '{label}を非表示（{reason}）',
+    'Show {label} — {reason}': '{label}を表示（{reason}）',
     'affiliate promotion': 'アフィリエイト宣伝',
     'sponsor disclosure': 'スポンサー表記'
   },
@@ -2032,8 +2032,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': '스폰서 또는 제휴 홍보로 보이는 댓글과 설명 블록을 접습니다. 각 항목에 일치 이유가 표시되며 항목별로 복원할 수 있습니다.',
     'Sponsored comment': '스폰서 댓글',
     'Sponsored description': '스폰서 설명',
-    'Hide {label} — {reason}': '{label} 숨기기 — {reason}',
-    'Show {label} — {reason}': '{label} 표시 — {reason}',
+    'Hide {label} — {reason}': '{label} 숨기기 ({reason})',
+    'Show {label} — {reason}': '{label} 표시 ({reason})',
     'affiliate promotion': '제휴 홍보',
     'sponsor disclosure': '스폰서 표시'
   },
@@ -2042,8 +2042,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': 'Recolhe blocos de comentários e descrições que parecem patrocínios ou promoções de afiliados. Cada item explica a correspondência e pode ser restaurado.',
     'Sponsored comment': 'Comentário patrocinado',
     'Sponsored description': 'Descrição patrocinada',
-    'Hide {label} — {reason}': 'Ocultar {label} — {reason}',
-    'Show {label} — {reason}': 'Mostrar {label} — {reason}',
+    'Hide {label} — {reason}': 'Ocultar {label} ({reason})',
+    'Show {label} — {reason}': 'Mostrar {label} ({reason})',
     'affiliate promotion': 'promoção de afiliado',
     'sponsor disclosure': 'aviso de patrocínio'
   },
@@ -2052,8 +2052,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': 'Сворачивает блоки комментариев и описаний, похожие на спонсорские или партнёрские предложения. Для каждого элемента показывается причина, его можно восстановить.',
     'Sponsored comment': 'Спонсорский комментарий',
     'Sponsored description': 'Спонсорское описание',
-    'Hide {label} — {reason}': 'Скрыть: {label} — {reason}',
-    'Show {label} — {reason}': 'Показать: {label} — {reason}',
+    'Hide {label} — {reason}': 'Скрыть: {label} ({reason})',
+    'Show {label} — {reason}': 'Показать: {label} ({reason})',
     'affiliate promotion': 'партнёрское продвижение',
     'sponsor disclosure': 'указание на спонсорство'
   },
@@ -2062,8 +2062,8 @@ const SPONSORED_FILTER_TRANSLATIONS = {
     'Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored.': '折叠看起来像赞助或联盟推广的评论和描述区块。每项都会说明匹配原因，并可单独恢复。',
     'Sponsored comment': '赞助评论',
     'Sponsored description': '赞助描述',
-    'Hide {label} — {reason}': '隐藏{label} — {reason}',
-    'Show {label} — {reason}': '显示{label} — {reason}',
+    'Hide {label} — {reason}': '隐藏{label}（{reason}）',
+    'Show {label} — {reason}': '显示{label}（{reason}）',
     'affiliate promotion': '联盟推广',
     'sponsor disclosure': '赞助披露'
   }
@@ -2127,8 +2127,8 @@ const UNACTIONABLE_ERROR_COPY_TRANSLATIONS = {
     'Could not re-enable Astra Downloader prompts. Open your browser\'s extensions page and reload.': 'تعذّرت إعادة تفعيل إشعارات Astra Downloader. افتح صفحة الإضافات في متصفحك وأعد التحميل.'
   },
   de: {
-    'Couldn’t copy to the clipboard. Try again, or use the Diagnostics Save button to download the report instead.': 'Kopieren in die Zwischenablage fehlgeschlagen. Versuchen Sie es erneut oder laden Sie den Bericht über die Schaltfläche „Speichern“ in der Diagnose herunter.',
-    'Could not re-enable Astra Downloader prompts. Open your browser\'s extensions page and reload.': 'Astra Downloader Aufforderungen konnten nicht erneut aktiviert werden. Öffnen Sie die Erweiterungsseite Ihres Browsers und laden Sie neu.'
+    'Couldn’t copy to the clipboard. Try again, or use the Diagnostics Save button to download the report instead.': 'Kopieren in die Zwischenablage fehlgeschlagen. Versuche es erneut oder lade den Bericht über die Schaltfläche „Speichern“ in der Diagnose herunter.',
+    'Could not re-enable Astra Downloader prompts. Open your browser\'s extensions page and reload.': 'Astra Downloader Aufforderungen konnten nicht erneut aktiviert werden. Öffne die Erweiterungsseite deines Browsers und lade sie neu.'
   },
   es: {
     'Couldn’t copy to the clipboard. Try again, or use the Diagnostics Save button to download the report instead.': 'No se pudo copiar al portapapeles. Inténtalo de nuevo o usa el botón Guardar del diagnóstico para descargar el informe.',
@@ -2177,7 +2177,7 @@ const STALE_AFTER_ENGLISH_REWRITE_TRANSLATIONS = {
     'Copying isn’t available here. Select the text and copy it yourself instead.': 'النسخ غير متاح هنا. حدّد النص وانسخه بنفسك بدلاً من ذلك.'
   },
   de: {
-    'Copying isn’t available here. Select the text and copy it yourself instead.': 'Kopieren ist hier nicht möglich. Markieren Sie den Text und kopieren Sie ihn selbst.'
+    'Copying isn’t available here. Select the text and copy it yourself instead.': 'Kopieren ist hier nicht möglich. Markiere den Text und kopiere ihn selbst.'
   },
   es: {
     'Copying isn’t available here. Select the text and copy it yourself instead.': 'Copiar no está disponible aquí. Selecciona el texto y cópialo tú mismo.'
@@ -3110,7 +3110,7 @@ const DOWNLOAD_UI_COPY_TRANSLATIONS = {
     'Lossless container': 'Verlustfreier Container',
     'Universal, best compat': 'Universell, beste Kompatibilität',
     'Web-optimized': 'Für Web optimiert',
-    '{label}: {value}': '{label} – {value}',
+    '{label}: {value}': '{label}: {value}',
     '{label} {value}': '{label}, {value}'
   },
   es: {
@@ -3127,7 +3127,7 @@ const DOWNLOAD_UI_COPY_TRANSLATIONS = {
     'Lossless container': 'Contenedor sin pérdida',
     'Universal, best compat': 'Universal, máxima compatibilidad',
     'Web-optimized': 'Optimizado para la web',
-    '{label}: {value}': '{label} — {value}',
+    '{label}: {value}': '{label}: {value}',
     '{label} {value}': '{label}, {value}'
   },
   fr: {
@@ -3161,7 +3161,7 @@ const DOWNLOAD_UI_COPY_TRANSLATIONS = {
     'Lossless container': 'Contenitore senza perdita',
     'Universal, best compat': 'Universale, massima compatibilità',
     'Web-optimized': 'Ottimizzato per il web',
-    '{label}: {value}': '{label} — {value}',
+    '{label}: {value}': '{label}: {value}',
     '{label} {value}': '{label}, {value}'
   },
   pt_BR: {
@@ -3178,7 +3178,7 @@ const DOWNLOAD_UI_COPY_TRANSLATIONS = {
     'Lossless container': 'Contêiner sem perdas',
     'Universal, best compat': 'Universal, melhor compatibilidade',
     'Web-optimized': 'Otimizado para a web',
-    '{label}: {value}': '{label} — {value}',
+    '{label}: {value}': '{label}: {value}',
     '{label} {value}': '{label}, {value}'
   },
   ru: {
@@ -3195,7 +3195,7 @@ const DOWNLOAD_UI_COPY_TRANSLATIONS = {
     'Lossless container': 'Контейнер без потерь',
     'Universal, best compat': 'Универсальный, лучшая совместимость',
     'Web-optimized': 'Оптимизировано для веба',
-    '{label}: {value}': '{label} — {value}',
+    '{label}: {value}': '{label}: {value}',
     '{label} {value}': '{label}, {value}'
   },
   ja: {
@@ -3246,7 +3246,7 @@ const DOWNLOAD_UI_COPY_TRANSLATIONS = {
     'Lossless container': 'حاوية بلا فقد',
     'Universal, best compat': 'عام، أفضل توافق',
     'Web-optimized': 'مُحسّن للويب',
-    '{label}: {value}': '{label} — {value}',
+    '{label}: {value}': '{label}: {value}',
     '{label} {value}': '{label}، {value}'
   },
   zh_CN: {
@@ -3274,7 +3274,7 @@ const SELF_HOSTED_COBALT_TRANSLATIONS = {
     'Try your self-hosted Cobalt instance when Astra Downloader is offline': 'Eigene Cobalt-Instanz verwenden, wenn Astra Downloader offline ist',
     'Self-hosted Cobalt fallback': 'Fallback mit eigener Cobalt-Instanz',
     'When Astra Downloader is unreachable, use a self-hosted Cobalt HTTPS instance after setting its origin in the toolbar popup and granting access to that one site. No public Cobalt instance is included.': 'Wenn Astra Downloader nicht erreichbar ist, eine eigene Cobalt-HTTPS-Instanz verwenden, nachdem ihr Ursprung im Toolbar-Popup festgelegt und der Zugriff auf diese eine Website gewährt wurde. Es ist keine öffentliche Cobalt-Instanz enthalten.',
-    'Configure a self-hosted Cobalt HTTPS origin in the toolbar popup Settings Overview, then grant access to that site.': 'Konfigurieren Sie im Einstellungsüberblick des Toolbar-Popups den HTTPS-Ursprung einer eigenen Cobalt-Instanz und gewähren Sie dann Zugriff auf diese Website.',
+    'Configure a self-hosted Cobalt HTTPS origin in the toolbar popup Settings Overview, then grant access to that site.': 'Konfiguriere im Einstellungsüberblick des Toolbar-Popups den HTTPS-Ursprung einer eigenen Cobalt-Instanz und gewähre dann Zugriff auf diese Website.',
     'Self-hosted Cobalt can process this video through this site until access is removed.': 'Die eigene Cobalt-Instanz kann dieses Video über diese Website verarbeiten, bis der Zugriff entfernt wird.',
     'Video Hider and self-hosted Cobalt can use this site until access is removed.': 'Video Hider und die eigene Cobalt-Instanz können diese Website verwenden, bis der Zugriff entfernt wird.'
   },
@@ -3472,7 +3472,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': '{count} erlaubte Videos geleert',
     'Allowed videos restored': 'Erlaubte Videos wiederhergestellt',
     'conflicts with {featureName}': 'Konflikt mit {featureName}',
-    'Auto-disabled {features} — {reason}': 'Automatisch deaktiviert: {features} — {reason}'
+    'Auto-disabled {features} — {reason}': 'Automatisch deaktiviert: {features}. {reason}'
   },
   es: {
     'Content Controls': 'Controles de contenido',
@@ -3592,7 +3592,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': 'Se borraron {count} videos permitidos',
     'Allowed videos restored': 'Videos permitidos restaurados',
     'conflicts with {featureName}': 'entra en conflicto con {featureName}',
-    'Auto-disabled {features} — {reason}': 'Desactivado automáticamente: {features} — {reason}'
+    'Auto-disabled {features} — {reason}': 'Desactivado automáticamente: {features}. {reason}'
   },
   fr: {
     'Content Controls': 'Contrôles du contenu',
@@ -3712,7 +3712,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': '{count} vidéos autorisées supprimées',
     'Allowed videos restored': 'Vidéos autorisées restaurées',
     'conflicts with {featureName}': 'entre en conflit avec {featureName}',
-    'Auto-disabled {features} — {reason}': 'Désactivation automatique : {features} — {reason}'
+    'Auto-disabled {features} — {reason}': 'Désactivation automatique : {features}. {reason}'
   },
   it: {
     'Content Controls': 'Controlli dei contenuti',
@@ -3832,7 +3832,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': 'Cancellati {count} video consentiti',
     'Allowed videos restored': 'Video consentiti ripristinati',
     'conflicts with {featureName}': 'è in conflitto con {featureName}',
-    'Auto-disabled {features} — {reason}': 'Disattivati automaticamente: {features} — {reason}'
+    'Auto-disabled {features} — {reason}': 'Disattivati automaticamente: {features}. {reason}'
   },
   pt_BR: {
     'Content Controls': 'Controles de conteúdo',
@@ -3952,7 +3952,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': '{count} vídeos permitidos limpos',
     'Allowed videos restored': 'Vídeos permitidos restaurados',
     'conflicts with {featureName}': 'entra em conflito com {featureName}',
-    'Auto-disabled {features} — {reason}': 'Desativado automaticamente: {features} — {reason}'
+    'Auto-disabled {features} — {reason}': 'Desativado automaticamente: {features}. {reason}'
   },
   ru: {
     'Content Controls': 'Управление контентом',
@@ -4072,7 +4072,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': 'Очищено разрешённых видео: {count}',
     'Allowed videos restored': 'Разрешённые видео восстановлены',
     'conflicts with {featureName}': 'конфликтует с {featureName}',
-    'Auto-disabled {features} — {reason}': 'Автоматически отключено: {features} — {reason}'
+    'Auto-disabled {features} — {reason}': 'Автоматически отключено: {features}. {reason}'
   },
   ja: {
     'Content Controls': 'コンテンツ管理',
@@ -4192,7 +4192,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': '許可した動画 {count} 本を消去しました',
     'Allowed videos restored': '許可した動画を復元しました',
     'conflicts with {featureName}': '{featureName} と競合します',
-    'Auto-disabled {features} — {reason}': '自動的に無効化しました: {features} — {reason}'
+    'Auto-disabled {features} — {reason}': '自動的に無効化しました: {features}。{reason}'
   },
   ko: {
     'Content Controls': '콘텐츠 제어',
@@ -4312,7 +4312,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': '허용한 동영상 {count}개 지움',
     'Allowed videos restored': '허용한 동영상 복원됨',
     'conflicts with {featureName}': '{featureName}과(와) 충돌함',
-    'Auto-disabled {features} — {reason}': '자동으로 사용 중지됨: {features} — {reason}'
+    'Auto-disabled {features} — {reason}': '자동으로 사용 중지됨: {features}. {reason}'
   },
   ar: {
     'Content Controls': 'عناصر التحكم بالمحتوى',
@@ -4432,7 +4432,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': 'تم مسح {count} من الفيديوهات المسموح بها',
     'Allowed videos restored': 'تمت استعادة الفيديوهات المسموح بها',
     'conflicts with {featureName}': 'يتعارض مع {featureName}',
-    'Auto-disabled {features} — {reason}': 'تم التعطيل تلقائيًا: {features} — {reason}'
+    'Auto-disabled {features} — {reason}': 'تم التعطيل تلقائيًا: {features}. {reason}'
   },
   zh_CN: {
     'Content Controls': '内容控制',
@@ -4552,7 +4552,7 @@ const SETTINGS_PANEL_TRANSLATIONS = {
     'Cleared {count} allowed videos': '已清除 {count} 个允许的视频',
     'Allowed videos restored': '允许的视频已恢复',
     'conflicts with {featureName}': '与 {featureName} 冲突',
-    'Auto-disabled {features} — {reason}': '已自动停用：{features} — {reason}'
+    'Auto-disabled {features} — {reason}': '已自动停用：{features}。{reason}'
   }
 };
 for (const [locale, messages] of Object.entries(SETTINGS_PANEL_TRANSLATIONS)) Object.assign(T[locale], messages);
@@ -4600,7 +4600,7 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Enable "AI Tags For Subscription Groups" first.': 'Aktiviere zuerst „KI-Tags für Abogruppen“.',
     'Local Summarizer not available; enable the Chrome AI origin trial.': 'Lokale Zusammenfassung nicht verfügbar; aktiviere den Chrome-AI-Origin-Test.',
     'Generating tags for "{group}"…': 'Tags für „{group}“ werden erzeugt…',
-    'No matching cards rendered yet — scroll the feed and try again.': 'Noch keine passenden Karten gerendert — scrolle im Feed und versuche es erneut.',
+    'No matching cards rendered yet — scroll the feed and try again.': 'Noch keine passenden Karten gerendert. Scrolle im Feed und versuche es erneut.',
     'Tag generation failed: {error}': 'Tag-Erstellung fehlgeschlagen: {error}',
     'Summarizer returned no usable tags.': 'Die Zusammenfassung lieferte keine verwendbaren Tags.',
     'Tagged "{group}": {tags}': '„{group}“ getaggt: {tags}',
@@ -4870,7 +4870,7 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Enable "AI Tags For Subscription Groups" first.': 'Сначала включите теги ИИ для групп подписок.',
     'Local Summarizer not available; enable the Chrome AI origin trial.': 'Локальный суммаризатор недоступен; включите пробную функцию Chrome AI.',
     'Generating tags for "{group}"…': 'Создание тегов для «{group}»…',
-    'No matching cards rendered yet — scroll the feed and try again.': 'Подходящие карточки ещё не отображены — прокрутите ленту и повторите попытку.',
+    'No matching cards rendered yet — scroll the feed and try again.': 'Подходящие карточки ещё не отображены. Прокрутите ленту и повторите попытку.',
     'Tag generation failed: {error}': 'Ошибка создания тегов: {error}',
     'Summarizer returned no usable tags.': 'Суммаризатор не вернул подходящих тегов.',
     'Tagged "{group}": {tags}': 'Теги добавлены к «{group}»: {tags}',
@@ -5032,7 +5032,7 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Enable "AI Tags For Subscription Groups" first.': 'فعّل علامات الذكاء الاصطناعي لمجموعات الاشتراكات أولًا.',
     'Local Summarizer not available; enable the Chrome AI origin trial.': 'الملخّص المحلي غير متاح؛ فعّل الإصدار التجريبي لذكاء Chrome الاصطناعي.',
     'Generating tags for "{group}"…': 'جارٍ إنشاء العلامات لـ "{group}"…',
-    'No matching cards rendered yet — scroll the feed and try again.': 'لم تُعرض بطاقات مطابقة بعد — مرّر الخلاصة وحاول مجددًا.',
+    'No matching cards rendered yet — scroll the feed and try again.': 'لم تُعرض بطاقات مطابقة بعد. مرّر الخلاصة وحاول مجددًا.',
     'Tag generation failed: {error}': 'فشل إنشاء العلامات: {error}',
     'Summarizer returned no usable tags.': 'لم يُرجع الملخّص أي علامات قابلة للاستخدام.',
     'Tagged "{group}": {tags}': 'تم وضع علامات على "{group}": {tags}',
@@ -5086,7 +5086,7 @@ const SUBSCRIPTION_GROUPS_TRANSLATIONS = {
     'Enable "AI Tags For Subscription Groups" first.': '请先启用订阅组的 AI 标签。',
     'Local Summarizer not available; enable the Chrome AI origin trial.': '本地摘要器不可用；请启用 Chrome AI 来源试用功能。',
     'Generating tags for "{group}"…': '正在为“{group}”生成标签…',
-    'No matching cards rendered yet — scroll the feed and try again.': '尚未显示匹配的卡片 — 滚动动态后重试。',
+    'No matching cards rendered yet — scroll the feed and try again.': '尚未显示匹配的卡片。滚动动态后重试。',
     'Tag generation failed: {error}': '标签生成失败：{error}',
     'Summarizer returned no usable tags.': '摘要器未返回可用标签。',
     'Tagged "{group}": {tags}': '已为“{group}”添加标签：{tags}',
@@ -5179,7 +5179,7 @@ const RUNTIME_COPY_TRANSLATIONS = {
     'Measuring local index…': 'Lokalen Index wird gemessen…',
     '{count} of {maxCount} videos indexed, {size} of {budget}. Oldest entries are removed first.': '{count} von {maxCount} Videos indexiert, {size} von {budget}. Die ältesten Einträge werden zuerst entfernt.',
     'Could not measure the local index.': 'Der lokale Index konnte nicht gemessen werden.',
-    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'Astra Deck konnte Ihre gespeicherten Einstellungen nicht lesen. Diese Seite läuft mit Standardwerten – laden Sie sie neu, um es erneut zu versuchen.'
+    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'Astra Deck konnte deine gespeicherten Einstellungen nicht lesen. Diese Seite läuft mit Standardwerten. Lade sie neu, um es erneut zu versuchen.'
   },
   es: {
     'A credential is configured. Enter a new value to replace it; the stored value is never shown.': 'Se ha configurado una credencial. Introduce un valor nuevo para reemplazarla; el valor guardado nunca se muestra.',
@@ -5201,7 +5201,7 @@ const RUNTIME_COPY_TRANSLATIONS = {
     'Measuring local index…': 'Mesure de l’index local…',
     '{count} of {maxCount} videos indexed, {size} of {budget}. Oldest entries are removed first.': '{count} vidéos sur {maxCount} indexées, {size} sur {budget}. Les entrées les plus anciennes sont supprimées en premier.',
     'Could not measure the local index.': 'Impossible de mesurer l’index local.',
-    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'Astra Deck n’a pas pu lire vos paramètres enregistrés. Cette page utilise les valeurs par défaut — rechargez-la pour réessayer.'
+    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'Astra Deck n’a pas pu lire vos paramètres enregistrés. Cette page utilise les valeurs par défaut. Rechargez-la pour réessayer.'
   },
   it: {
     'A credential is configured. Enter a new value to replace it; the stored value is never shown.': 'Una credenziale è configurata. Inserisci un nuovo valore per sostituirla; il valore salvato non viene mai mostrato.',
@@ -5223,7 +5223,7 @@ const RUNTIME_COPY_TRANSLATIONS = {
     'Measuring local index…': 'Medindo o índice local…',
     '{count} of {maxCount} videos indexed, {size} of {budget}. Oldest entries are removed first.': '{count} de {maxCount} vídeos indexados, {size} de {budget}. As entradas mais antigas são removidas primeiro.',
     'Could not measure the local index.': 'Não foi possível medir o índice local.',
-    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'O Astra Deck não conseguiu ler suas configurações salvas. Esta página está usando os padrões — recarregue para tentar de novo.'
+    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'O Astra Deck não conseguiu ler suas configurações salvas. Esta página está usando os padrões. Recarregue para tentar de novo.'
   },
   ru: {
     'A credential is configured. Enter a new value to replace it; the stored value is never shown.': 'Учетные данные настроены. Введите новое значение для замены; сохраненное значение никогда не показывается.',
@@ -5234,7 +5234,7 @@ const RUNTIME_COPY_TRANSLATIONS = {
     'Measuring local index…': 'Измерение локального индекса…',
     '{count} of {maxCount} videos indexed, {size} of {budget}. Oldest entries are removed first.': 'Проиндексировано {count} из {maxCount} видео, {size} из {budget}. Самые старые записи удаляются первыми.',
     'Could not measure the local index.': 'Не удалось измерить локальный индекс.',
-    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'Astra Deck не смог прочитать сохранённые настройки. Эта страница работает со значениями по умолчанию — перезагрузите её, чтобы повторить попытку.'
+    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'Astra Deck не смог прочитать сохранённые настройки. Эта страница работает со значениями по умолчанию. Перезагрузите её, чтобы повторить попытку.'
   },
   ja: {
     'A credential is configured. Enter a new value to replace it; the stored value is never shown.': '認証情報が設定されています。置き換える新しい値を入力してください。保存値は表示されません。',
@@ -5268,7 +5268,7 @@ const RUNTIME_COPY_TRANSLATIONS = {
     'Measuring local index…': 'جارٍ قياس الفهرس المحلي…',
     '{count} of {maxCount} videos indexed, {size} of {budget}. Oldest entries are removed first.': 'تمت فهرسة {count} من {maxCount} فيديو، {size} من {budget}. تُحذف أقدم الإدخالات أولاً.',
     'Could not measure the local index.': 'تعذّر قياس الفهرس المحلي.',
-    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'تعذّر على Astra Deck قراءة إعداداتك المحفوظة. تعمل هذه الصفحة بالإعدادات الافتراضية — أعد تحميلها للمحاولة مرة أخرى.'
+    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'تعذّر على Astra Deck قراءة إعداداتك المحفوظة. تعمل هذه الصفحة بالإعدادات الافتراضية. أعد تحميلها للمحاولة مرة أخرى.'
   },
   zh_CN: {
     'A credential is configured. Enter a new value to replace it; the stored value is never shown.': '凭据已配置。输入新值即可替换；不会显示已存储的值。',
@@ -5280,7 +5280,7 @@ const RUNTIME_COPY_TRANSLATIONS = {
     'Measuring local index…': '正在测量本地索引…',
     '{count} of {maxCount} videos indexed, {size} of {budget}. Oldest entries are removed first.': '已索引 {maxCount} 个视频中的 {count} 个，{budget} 中已用 {size}。最早的条目会被优先删除。',
     'Could not measure the local index.': '无法测量本地索引。',
-    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'Astra Deck 无法读取您保存的设置。此页面正在使用默认值 — 请重新加载后重试。'
+    'Astra Deck could not read your saved settings. This page is running on defaults — reload to try again.': 'Astra Deck 无法读取你保存的设置。此页面正在使用默认值。请重新加载后重试。'
   }
 };
 for (const [locale, messages] of Object.entries(RUNTIME_COPY_TRANSLATIONS)) Object.assign(T[locale], messages);
@@ -5418,9 +5418,9 @@ const RETURN_DISLIKE_RUNTIME_TRANSLATIONS = {
     'Return YouTube Dislike counts are estimates after YouTube removed public dislike totals; low-traffic videos can be less accurate.': 'Die Return YouTube Dislike-Zahlen sind Schätzungen, nachdem YouTube öffentliche Dislike-Summen entfernt hat; Videos mit wenig Traffic können ungenauer sein.',
     'Estimated from {sample} recorded votes.': 'Geschätzt aus {sample} erfassten Stimmen.',
     'RYD paused': 'RYD pausiert',
-    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike pausiert — Rate-Limit ({used}/{limit}/Min.). Fortsetzung in {seconds} s.',
+    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike pausiert. Rate-Limit ({used}/{limit}/Min.). Fortsetzung in {seconds} s.',
     'RYD off': 'RYD aus',
-    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike nicht verfügbar — die API lieferte keine verwendbare Antwort. Prüfen Sie Ihr Netzwerk oder versuchen Sie es später erneut.',
+    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike nicht verfügbar. Die API lieferte keine verwendbare Antwort. Prüfe dein Netzwerk oder versuche es später erneut.',
     'Cached dislike count from Return YouTube Dislike ({hours}h old).': 'Geschätzte Dislike-Zahl aus Return YouTube Dislike (vor {hours} Std. zwischengespeichert).',
     'Cached dislike count from Return YouTube Dislike (<1h old).': 'Geschätzte Dislike-Zahl aus Return YouTube Dislike (weniger als 1 Std. alt).',
     'Live dislike count from Return YouTube Dislike ({used}/{limit}/min used). {estimate}': 'Live-Dislike-Zahl aus Return YouTube Dislike ({used}/{limit}/Min. verwendet). {estimate}',
@@ -5433,7 +5433,7 @@ const RETURN_DISLIKE_RUNTIME_TRANSLATIONS = {
     'Return YouTube Dislike counts are estimates after YouTube removed public dislike totals; low-traffic videos can be less accurate.': 'Los recuentos de Return YouTube Dislike son estimaciones desde que YouTube retiró los totales públicos de dislikes; los videos con poco tráfico pueden ser menos precisos.',
     'Estimated from {sample} recorded votes.': 'Estimado a partir de {sample} votos registrados.',
     'RYD paused': 'RYD pausado',
-    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike pausado — límite de solicitudes ({used}/{limit}/min). Se reanuda en {seconds} s.',
+    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike pausado. Límite de solicitudes ({used}/{limit}/min). Se reanuda en {seconds} s.',
     'RYD off': 'RYD desactivado',
     'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike no está disponible; la API no devolvió una respuesta utilizable. Comprueba la red o inténtalo más tarde.',
     'Cached dislike count from Return YouTube Dislike ({hours}h old).': 'Recuento de dislikes en caché de Return YouTube Dislike (hace {hours} h).',
@@ -5448,9 +5448,9 @@ const RETURN_DISLIKE_RUNTIME_TRANSLATIONS = {
     'Return YouTube Dislike counts are estimates after YouTube removed public dislike totals; low-traffic videos can be less accurate.': 'Les nombres de Return YouTube Dislike sont des estimations depuis que YouTube a supprimé les totaux publics de dislikes ; les vidéos peu vues peuvent être moins précises.',
     'Estimated from {sample} recorded votes.': 'Estimé à partir de {sample} votes enregistrés.',
     'RYD paused': 'RYD en pause',
-    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike en pause — limite de requêtes ({used}/{limit}/min). Reprise dans {seconds} s.',
+    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike en pause. Limite de requêtes ({used}/{limit}/min). Reprise dans {seconds} s.',
     'RYD off': 'RYD désactivé',
-    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike indisponible — l’API n’a pas renvoyé de réponse utilisable. Vérifiez votre réseau ou réessayez plus tard.',
+    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike indisponible. L’API n’a pas renvoyé de réponse utilisable. Vérifiez votre réseau ou réessayez plus tard.',
     'Cached dislike count from Return YouTube Dislike ({hours}h old).': 'Nombre de dislikes en cache de Return YouTube Dislike (il y a {hours} h).',
     'Cached dislike count from Return YouTube Dislike (<1h old).': 'Nombre de dislikes en cache de Return YouTube Dislike (moins d’1 h).',
     'Live dislike count from Return YouTube Dislike ({used}/{limit}/min used). {estimate}': 'Nombre de dislikes en direct de Return YouTube Dislike ({used}/{limit}/min utilisés). {estimate}',
@@ -5463,7 +5463,7 @@ const RETURN_DISLIKE_RUNTIME_TRANSLATIONS = {
     'Return YouTube Dislike counts are estimates after YouTube removed public dislike totals; low-traffic videos can be less accurate.': 'I conteggi di Return YouTube Dislike sono stime dopo che YouTube ha rimosso i totali pubblici dei dislike; i video con poco traffico possono essere meno accurati.',
     'Estimated from {sample} recorded votes.': 'Stimato su {sample} voti registrati.',
     'RYD paused': 'RYD in pausa',
-    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike in pausa — limite di richieste ({used}/{limit}/min). Riprende tra {seconds} s.',
+    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike in pausa. Limite di richieste ({used}/{limit}/min). Riprende tra {seconds} s.',
     'RYD off': 'RYD disattivato',
     'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike non disponibile: l’API non ha restituito una risposta utilizzabile. Controlla la rete o riprova più tardi.',
     'Cached dislike count from Return YouTube Dislike ({hours}h old).': 'Conteggio dislike in cache da Return YouTube Dislike ({hours} ore fa).',
@@ -5478,9 +5478,9 @@ const RETURN_DISLIKE_RUNTIME_TRANSLATIONS = {
     'Return YouTube Dislike counts are estimates after YouTube removed public dislike totals; low-traffic videos can be less accurate.': 'As contagens do Return YouTube Dislike são estimativas depois que o YouTube removeu os totais públicos de dislikes; vídeos com pouco tráfego podem ser menos precisos.',
     'Estimated from {sample} recorded votes.': 'Estimado a partir de {sample} votos registrados.',
     'RYD paused': 'RYD pausado',
-    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike pausado — limite de requisições ({used}/{limit}/min). Retoma em {seconds}s.',
+    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike pausado. Limite de requisições ({used}/{limit}/min). Retoma em {seconds}s.',
     'RYD off': 'RYD desativado',
-    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike indisponível — a API não retornou uma resposta utilizável. Verifique sua rede ou tente novamente mais tarde.',
+    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike indisponível. A API não retornou uma resposta utilizável. Verifique sua rede ou tente novamente mais tarde.',
     'Cached dislike count from Return YouTube Dislike ({hours}h old).': 'Contagem de dislikes em cache do Return YouTube Dislike (há {hours} h).',
     'Cached dislike count from Return YouTube Dislike (<1h old).': 'Contagem de dislikes em cache do Return YouTube Dislike (há menos de 1 h).',
     'Live dislike count from Return YouTube Dislike ({used}/{limit}/min used). {estimate}': 'Contagem de dislikes ao vivo do Return YouTube Dislike ({used}/{limit}/min usados). {estimate}',
@@ -5493,9 +5493,9 @@ const RETURN_DISLIKE_RUNTIME_TRANSLATIONS = {
     'Return YouTube Dislike counts are estimates after YouTube removed public dislike totals; low-traffic videos can be less accurate.': 'Счетчики Return YouTube Dislike являются оценочными после того, как YouTube убрал общедоступные значения дизлайков; для видео с низким трафиком точность может быть ниже.',
     'Estimated from {sample} recorded votes.': 'Оценка по {sample} учтённым голосам.',
     'RYD paused': 'RYD приостановлен',
-    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike приостановлен — ограничение запросов ({used}/{limit}/мин). Возобновится через {seconds} с.',
+    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike приостановлен. Ограничение запросов ({used}/{limit}/мин). Возобновится через {seconds} с.',
     'RYD off': 'RYD выключен',
-    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike недоступен — API не вернул пригодный ответ. Проверьте сеть или повторите попытку позже.',
+    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike недоступен. API не вернул пригодный ответ. Проверьте сеть или повторите попытку позже.',
     'Cached dislike count from Return YouTube Dislike ({hours}h old).': 'Кэшированное число дизлайков Return YouTube Dislike (возраст {hours} ч).',
     'Cached dislike count from Return YouTube Dislike (<1h old).': 'Кэшированное число дизлайков Return YouTube Dislike (меньше часа).',
     'Live dislike count from Return YouTube Dislike ({used}/{limit}/min used). {estimate}': 'Текущее число дизлайков Return YouTube Dislike ({used}/{limit}/мин использовано). {estimate}',
@@ -5523,7 +5523,7 @@ const RETURN_DISLIKE_RUNTIME_TRANSLATIONS = {
     'Return YouTube Dislike counts are estimates after YouTube removed public dislike totals; low-traffic videos can be less accurate.': 'Return YouTube Dislike 수치는 YouTube가 공개 싫어요 총계를 제거한 후의 추정치이며, 조회수가 적은 동영상에서는 정확도가 낮을 수 있습니다.',
     'Estimated from {sample} recorded votes.': '기록된 투표 {sample}개를 기준으로 추정했습니다.',
     'RYD paused': 'RYD 일시중지',
-    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike 일시중지 — 요청 제한됨({used}/{limit}/분). {seconds}초 후 재개됩니다.',
+    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike 일시중지. 요청 제한됨({used}/{limit}/분). {seconds}초 후 재개됩니다.',
     'RYD off': 'RYD 꺼짐',
     'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike를 사용할 수 없습니다. API가 유효한 응답을 반환하지 않았습니다. 네트워크를 확인하거나 나중에 다시 시도하세요.',
     'Cached dislike count from Return YouTube Dislike ({hours}h old).': 'Return YouTube Dislike 싫어요 수 캐시됨({hours}시간 전).',
@@ -5538,9 +5538,9 @@ const RETURN_DISLIKE_RUNTIME_TRANSLATIONS = {
     'Return YouTube Dislike counts are estimates after YouTube removed public dislike totals; low-traffic videos can be less accurate.': 'أعداد Return YouTube Dislike تقديرية بعد أن أزالت YouTube إجمالي عدم الإعجاب العام؛ قد تكون أقل دقة للفيديوهات منخفضة التفاعل.',
     'Estimated from {sample} recorded votes.': 'تقدير استنادًا إلى {sample} صوت مسجل.',
     'RYD paused': 'تم إيقاف RYD مؤقتًا',
-    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'تم إيقاف Return YouTube Dislike مؤقتًا — تم بلوغ حد الطلبات ({used}/{limit}/دقيقة). يُستأنف خلال {seconds} ث.',
+    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'تم إيقاف Return YouTube Dislike مؤقتًا. تم بلوغ حد الطلبات ({used}/{limit}/دقيقة). يُستأنف خلال {seconds} ث.',
     'RYD off': 'RYD متوقف',
-    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike غير متاح — لم تُرجع الواجهة استجابة قابلة للاستخدام. تحقق من الشبكة وحاول لاحقًا.',
+    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike غير متاح. لم تُرجع الواجهة استجابة قابلة للاستخدام. تحقق من الشبكة وحاول لاحقًا.',
     'Cached dislike count from Return YouTube Dislike ({hours}h old).': 'عدد عدم الإعجاب المخزن من Return YouTube Dislike (منذ {hours} ساعة).',
     'Cached dislike count from Return YouTube Dislike (<1h old).': 'عدد عدم الإعجاب المخزن من Return YouTube Dislike (أقل من ساعة).',
     'Live dislike count from Return YouTube Dislike ({used}/{limit}/min used). {estimate}': 'عدد عدم الإعجاب المباشر من Return YouTube Dislike (استخدم {used}/{limit} في الدقيقة). {estimate}',
@@ -5553,9 +5553,9 @@ const RETURN_DISLIKE_RUNTIME_TRANSLATIONS = {
     'Return YouTube Dislike counts are estimates after YouTube removed public dislike totals; low-traffic videos can be less accurate.': 'Return YouTube Dislike 数量是估算值，因为 YouTube 已移除公开的点踩总数；低流量视频的准确度可能较低。',
     'Estimated from {sample} recorded votes.': '根据 {sample} 条已记录的投票估算。',
     'RYD paused': 'RYD 已暂停',
-    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike 已暂停——达到速率限制（{used}/{limit}/分钟）。将在 {seconds} 秒后恢复。',
+    'Return YouTube Dislike paused — rate-limited ({used}/{limit}/min). Resumes in {seconds}s.': 'Return YouTube Dislike 已暂停。达到速率限制（{used}/{limit}/分钟）。将在 {seconds} 秒后恢复。',
     'RYD off': 'RYD 已关闭',
-    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike 不可用——API 未返回可用响应。请检查网络后重试。',
+    'Return YouTube Dislike unavailable — the API did not return a usable response. Check your network or try again later.': 'Return YouTube Dislike 不可用。API 未返回可用响应。请检查网络后重试。',
     'Cached dislike count from Return YouTube Dislike ({hours}h old).': 'Return YouTube Dislike 点踩数已缓存（{hours} 小时前）。',
     'Cached dislike count from Return YouTube Dislike (<1h old).': 'Return YouTube Dislike 点踩数已缓存（不到 1 小时前）。',
     'Live dislike count from Return YouTube Dislike ({used}/{limit}/min used). {estimate}': 'Return YouTube Dislike 实时点踩数（已使用 {used}/{limit} 次/分钟）。{estimate}',
@@ -6367,7 +6367,7 @@ const VIDEO_HIDER_FALLBACK_RUNTIME_TRANSLATIONS = {
     'Video added to allowed list': 'Video zur Liste erlaubter Videos hinzugefügt',
     'Video moved from hidden to allowed': 'Video von ausgeblendet zu erlaubt verschoben',
     'Video is already allowed': 'Video ist bereits erlaubt',
-    'Hide videos by title or channel text. Add comma-separated keywords, use ! to always allow a match, or start with / for regex.': 'Videos nach Titel- oder Kanaltext ausblenden. Fügen Sie durch Kommas getrennte Schlüsselwörter hinzu, verwenden Sie !, um eine Übereinstimmung immer zu erlauben, oder beginnen Sie mit / für Regex.',
+    'Hide videos by title or channel text. Add comma-separated keywords, use ! to always allow a match, or start with / for regex.': 'Videos nach Titel- oder Kanaltext ausblenden. Füge durch Kommas getrennte Schlüsselwörter hinzu, verwende !, um eine Übereinstimmung immer zu erlauben, oder beginne mit / für Regex.',
     'keyword hides matches': 'Schlüsselwort blendet Übereinstimmungen aus',
     '!keyword always allows matches': '!Schlüsselwort erlaubt Übereinstimmungen immer',
     '/pattern/i runs a regex rule': '/pattern/i führt eine Regex-Regel aus',
@@ -6630,7 +6630,7 @@ const AUDIO_TRACK_TRANSLATIONS = {
     'Select your preferred audio language through the player bridge without opening or clicking YouTube settings.': 'Wählen Sie Ihre bevorzugte Audiosprache über die Player-Brücke aus, ohne die YouTube-Einstellungen zu öffnen oder anzuklicken.',
     'When YouTube serves an auto-dubbed track, select the original through the reviewed player bridge.': 'Wenn YouTube eine automatisch synchronisierte Audiospur bereitstellt, wählen Sie über die geprüfte Player-Brücke das Original aus.',
     'Prefer Descriptive Audio': 'Audiodeskription bevorzugen',
-    'When the preferred language offers an audio-description track, select it before the standard track.': 'Wenn für die bevorzugte Sprache eine Audiodeskriptionsspur verfügbar ist, wählen Sie sie vor der Standardspur aus.'
+    'When the preferred language offers an audio-description track, select it before the standard track.': 'Wenn für die bevorzugte Sprache eine Audiodeskriptionsspur verfügbar ist, wähle sie vor der Standardspur aus.'
   },
   es: {
     'Select your preferred audio language through the player bridge without opening or clicking YouTube settings.': 'Selecciona tu idioma de audio preferido mediante el puente del reproductor sin abrir ni pulsar la configuración de YouTube.',
@@ -6695,7 +6695,7 @@ const AUDIO_SYNC_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': 'تم إيقاف إعداد التركيز. تمت استعادة القيم السابقة.',
     'Low Power on. Toggle off to restore your previous feature flags.': 'تم تفعيل توفير الطاقة. أوقفه لاستعادة إعدادات الميزات السابقة.',
     'Low Power off. Previous feature flags restored.': 'تم إيقاف توفير الطاقة. تمت استعادة إعدادات الميزات السابقة.',
-    'Watch Time — Last 30 Days': 'وقت المشاهدة — آخر 30 يومًا',
+    'Watch Time — Last 30 Days': 'وقت المشاهدة، آخر 30 يومًا',
     'Close watch time dashboard': 'إغلاق لوحة وقت المشاهدة',
     'Total (30d)': 'الإجمالي (30 يومًا)',
     'Daily avg': 'المتوسط اليومي',
@@ -6754,7 +6754,7 @@ const AUDIO_SYNC_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': '已关闭专注预设，此前的设置已还原。',
     'Low Power on. Toggle off to restore your previous feature flags.': '已开启低功耗模式。关闭即可还原此前的功能开关。',
     'Low Power off. Previous feature flags restored.': '已关闭低功耗模式，此前的功能开关已还原。',
-    'Watch Time — Last 30 Days': '观看时长 — 最近 30 天',
+    'Watch Time — Last 30 Days': '观看时长，最近 30 天',
     'Close watch time dashboard': '关闭观看时长面板',
     'Total (30d)': '总计（30 天）',
     'Daily avg': '日均',
@@ -6785,7 +6785,7 @@ const WATCH_LATER_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': 'Fokus-Voreinstellung aus. Vorherige Werte wiederhergestellt.',
     'Low Power on. Toggle off to restore your previous feature flags.': 'Energiesparen aktiv. Zum Wiederherstellen der bisherigen Funktionen ausschalten.',
     'Low Power off. Previous feature flags restored.': 'Energiesparen aus. Bisherige Funktionen wiederhergestellt.',
-    'Watch Time — Last 30 Days': 'Wiedergabezeit — letzte 30 Tage',
+    'Watch Time — Last 30 Days': 'Wiedergabezeit, letzte 30 Tage',
     'Close watch time dashboard': 'Wiedergabezeit-Übersicht schließen',
     'Total (30d)': 'Gesamt (30 T.)',
     'Daily avg': 'Ø pro Tag',
@@ -6821,7 +6821,7 @@ const WATCH_LATER_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': 'Preajuste Enfoque desactivado. Valores anteriores restaurados.',
     'Low Power on. Toggle off to restore your previous feature flags.': 'Bajo consumo activado. Desactívalo para restaurar tus funciones anteriores.',
     'Low Power off. Previous feature flags restored.': 'Bajo consumo desactivado. Funciones anteriores restauradas.',
-    'Watch Time — Last 30 Days': 'Tiempo de visualización — últimos 30 días',
+    'Watch Time — Last 30 Days': 'Tiempo de visualización, últimos 30 días',
     'Close watch time dashboard': 'Cerrar panel de tiempo de visualización',
     'Total (30d)': 'Total (30 d)',
     'Daily avg': 'Media diaria',
@@ -6857,7 +6857,7 @@ const WATCH_LATER_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': 'Préréglage Concentration désactivé. Valeurs précédentes restaurées.',
     'Low Power on. Toggle off to restore your previous feature flags.': 'Mode économie activé. Désactivez-le pour restaurer vos fonctions précédentes.',
     'Low Power off. Previous feature flags restored.': 'Mode économie désactivé. Fonctions précédentes restaurées.',
-    'Watch Time — Last 30 Days': 'Temps de visionnage — 30 derniers jours',
+    'Watch Time — Last 30 Days': 'Temps de visionnage, 30 derniers jours',
     'Close watch time dashboard': 'Fermer le tableau de bord du temps de visionnage',
     'Total (30d)': 'Total (30 j)',
     'Daily avg': 'Moyenne par jour',
@@ -6893,7 +6893,7 @@ const WATCH_LATER_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': 'Preset Concentrazione disattivato. Valori precedenti ripristinati.',
     'Low Power on. Toggle off to restore your previous feature flags.': 'Risparmio energetico attivo. Disattivalo per ripristinare le funzioni precedenti.',
     'Low Power off. Previous feature flags restored.': 'Risparmio energetico disattivato. Funzioni precedenti ripristinate.',
-    'Watch Time — Last 30 Days': 'Tempo di visione — ultimi 30 giorni',
+    'Watch Time — Last 30 Days': 'Tempo di visione, ultimi 30 giorni',
     'Close watch time dashboard': 'Chiudi il pannello del tempo di visione',
     'Total (30d)': 'Totale (30 gg)',
     'Daily avg': 'Media giornaliera',
@@ -6929,7 +6929,7 @@ const WATCH_LATER_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': 'Predefinição Foco desativada. Valores anteriores restaurados.',
     'Low Power on. Toggle off to restore your previous feature flags.': 'Baixo consumo ativado. Desative para restaurar seus recursos anteriores.',
     'Low Power off. Previous feature flags restored.': 'Baixo consumo desativado. Recursos anteriores restaurados.',
-    'Watch Time — Last 30 Days': 'Tempo de exibição — últimos 30 dias',
+    'Watch Time — Last 30 Days': 'Tempo de exibição, últimos 30 dias',
     'Close watch time dashboard': 'Fechar painel de tempo de exibição',
     'Total (30d)': 'Total (30 d)',
     'Daily avg': 'Média diária',
@@ -6965,7 +6965,7 @@ const WATCH_LATER_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': 'Пресет «Фокус» выключен. Прежние значения восстановлены.',
     'Low Power on. Toggle off to restore your previous feature flags.': 'Энергосбережение включено. Выключите, чтобы восстановить прежние функции.',
     'Low Power off. Previous feature flags restored.': 'Энергосбережение выключено. Прежние функции восстановлены.',
-    'Watch Time — Last 30 Days': 'Время просмотра — последние 30 дней',
+    'Watch Time — Last 30 Days': 'Время просмотра, последние 30 дней',
     'Close watch time dashboard': 'Закрыть панель времени просмотра',
     'Total (30d)': 'Всего (30 дн.)',
     'Daily avg': 'В среднем за день',
@@ -7001,7 +7001,7 @@ const WATCH_LATER_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': '集中プリセットをオフにしました。以前の値を復元しました。',
     'Low Power on. Toggle off to restore your previous feature flags.': '低電力モードをオンにしました。オフにすると以前の機能設定に戻ります。',
     'Low Power off. Previous feature flags restored.': '低電力モードをオフにしました。以前の機能設定を復元しました。',
-    'Watch Time — Last 30 Days': '視聴時間 — 過去30日',
+    'Watch Time — Last 30 Days': '視聴時間、過去30日',
     'Close watch time dashboard': '視聴時間ダッシュボードを閉じる',
     'Total (30d)': '合計（30日）',
     'Daily avg': '1日平均',
@@ -7037,7 +7037,7 @@ const WATCH_LATER_TRANSLATIONS = {
     'Focus preset off. Previous values restored.': '집중 프리셋을 껐습니다. 이전 값을 복원했습니다.',
     'Low Power on. Toggle off to restore your previous feature flags.': '절전 모드를 켰습니다. 끄면 이전 기능 설정으로 돌아갑니다.',
     'Low Power off. Previous feature flags restored.': '절전 모드를 껐습니다. 이전 기능 설정을 복원했습니다.',
-    'Watch Time — Last 30 Days': '시청 시간 — 최근 30일',
+    'Watch Time — Last 30 Days': '시청 시간, 최근 30일',
     'Close watch time dashboard': '시청 시간 대시보드 닫기',
     'Total (30d)': '합계(30일)',
     'Daily avg': '일 평균',
@@ -7888,9 +7888,9 @@ const VIDEO_HIDER_TRANSLATIONS = {
     'Hidden by Video Hider: {reason}': 'Vom Video Hider ausgeblendet: {reason}',
     'Explain hidden cards': 'Ausgeblendete Karten erklären',
     'Show a small note beside each hidden card explaining which local rule matched.': 'Eine kurze Notiz neben jeder ausgeblendeten Karte anzeigen, die erklärt, welche lokale Regel zutraf.',
-    'your saved hidden list': 'Ihre gespeicherte Ausblendliste',
+    'your saved hidden list': 'Deine gespeicherte Ausblendliste',
     'a blocked channel rule': 'eine Regel für blockierte Kanäle',
-    'your channel allowlist': 'Ihre Kanalliste',
+    'your channel allowlist': 'Deine Kanalliste',
     'a keyword rule': 'eine Schlüsselwortregel',
     'the minimum-duration rule': 'die Mindestlängenregel',
     'the live-stream filter': 'der Livestream-Filter',
@@ -7901,8 +7901,8 @@ const VIDEO_HIDER_TRANSLATIONS = {
     'the auto-dubbed filter': 'der Filter für automatisch synchronisierte Videos',
     'the low-view filter': 'der Filter für Videos mit wenigen Aufrufen',
     'the watched-ratio filter': 'der Filter für das Wiedergabeverhältnis',
-    'your local watched marker': 'Ihre lokale Gesehen-Markierung',
-    'your advanced local rule': 'Ihre erweiterte lokale Regel'
+    'your local watched marker': 'Deine lokale Gesehen-Markierung',
+    'your advanced local rule': 'Deine erweiterte lokale Regel'
   },
   es: {
     'Hidden by Video Hider: {reason}': 'Oculto por Video Hider: {reason}',
@@ -8690,7 +8690,7 @@ const FILTER_LIST_TRANSLATIONS = {
     "Import rules": "Regeln importieren",
     "Refresh list now": "Liste jetzt aktualisieren",
     "Filter lists": "Filterlisten",
-    "Back up your Video Hider rules, restore them from a file, or follow a filter list published on a site you trust.": "Sichern Sie Ihre Video-Hider-Regeln, stellen Sie sie aus einer Datei wieder her oder folgen Sie einer Filterliste von einer Website, der Sie vertrauen.",
+    "Back up your Video Hider rules, restore them from a file, or follow a filter list published on a site you trust.": "Sichere deine Video-Hider-Regeln, stelle sie aus einer Datei wieder her oder folge einer Filterliste von einer Website, der du vertraust.",
     "Filter list URL (optional)": "URL der Filterliste (optional)",
     "Filter-list export failed": "Export der Filterliste fehlgeschlagen",
     "Video Hider rules exported.": "Video-Hider-Regeln exportiert.",
@@ -8701,14 +8701,14 @@ const FILTER_LIST_TRANSLATIONS = {
     "Local filter rules exported.": "Lokale Filterregeln exportiert.",
     "Filter-list operation failed.": "Filterlisten-Vorgang fehlgeschlagen.",
     "Filter rules imported. Undo Import is available.": "Filterregeln importiert. Import rückgängig machen ist verfügbar.",
-    "Enter a full HTTPS address, with no username, password, or # fragment.": "Geben Sie eine vollständige HTTPS-Adresse ohne Benutzername, Passwort oder #-Fragment ein.",
-    "Open a YouTube tab to refresh the remote list.": "Öffnen Sie einen YouTube-Tab, um die entfernte Liste zu aktualisieren.",
+    "Enter a full HTTPS address, with no username, password, or # fragment.": "Gib eine vollständige HTTPS-Adresse ohne Benutzername, Passwort oder #-Fragment ein.",
+    "Open a YouTube tab to refresh the remote list.": "Öffne einen YouTube-Tab, um die entfernte Liste zu aktualisieren.",
     "No filter list is being followed.": "Es wird keiner Filterliste gefolgt.",
     "Remote filter list refreshed.": "Entfernte Filterliste aktualisiert.",
     "Filter-list refresh failed": "Aktualisierung der Filterliste fehlgeschlagen",
     "Video Hider filter list refreshed.": "Video-Hider-Filterliste aktualisiert.",
     "That address is on a private or local network. Filter lists must be served from a public HTTPS site.": "Diese Adresse liegt in einem privaten oder lokalen Netzwerk. Filterlisten müssen von einer öffentlichen HTTPS-Website bereitgestellt werden.",
-    "Astra Deck needs your permission to read from that site. Choose Allow when your browser asks.": "Astra Deck benötigt Ihre Erlaubnis, um von dieser Website zu lesen. Wählen Sie Zulassen, wenn Ihr Browser fragt."
+    "Astra Deck needs your permission to read from that site. Choose Allow when your browser asks.": "Astra Deck benötigt deine Erlaubnis, um von dieser Website zu lesen. Wähle Zulassen, wenn dein Browser fragt."
   },
   es: {
     "Export rules": "Exportar reglas",
@@ -8890,10 +8890,10 @@ for (const [locale, messages] of Object.entries(FILTER_LIST_TRANSLATIONS)) Objec
 
 const FILTER_LIST_STATE_TRANSLATIONS = {
   de: {
-    "Something went wrong. Your saved rules were not changed.": "Etwas ist schiefgelaufen. Ihre gespeicherten Regeln wurden nicht geändert.",
-    "Could not refresh the list. Check the address, then try again.": "Die Liste konnte nicht aktualisiert werden. Prüfen Sie die Adresse und versuchen Sie es erneut.",
+    "Something went wrong. Your saved rules were not changed.": "Etwas ist schiefgelaufen. Deine gespeicherten Regeln wurden nicht geändert.",
+    "Could not refresh the list. Check the address, then try again.": "Die Liste konnte nicht aktualisiert werden. Prüfe die Adresse und versuche es erneut.",
     "Following the filter list at {host}.": "Die Filterliste unter {host} wird verwendet.",
-    "Not fetched yet. Choose Refresh list now to follow {host}.": "Noch nicht abgerufen. Wählen Sie „Liste jetzt aktualisieren“, um {host} zu folgen.",
+    "Not fetched yet. Choose Refresh list now to follow {host}.": "Noch nicht abgerufen. Wähle „Liste jetzt aktualisieren“, um {host} zu folgen.",
     "The last refresh of {host} did not succeed. Cached rules are still in use.": "Die letzte Aktualisierung von {host} war nicht erfolgreich. Die zwischengespeicherten Regeln werden weiter verwendet."
   },
   es: {
@@ -9321,10 +9321,10 @@ for (const [locale, messages] of Object.entries(SNAPSHOT_FAILURE_TRANSLATIONS)) 
 const MICROCOPY_BATCH_TRANSLATIONS = {
   de: {
     "Open Workspace": "Arbeitsbereich öffnen",
-    "Open the settings workspace on this tab. Quick toggles apply immediately.": "Öffnen Sie den Einstellungs-Arbeitsbereich in diesem Tab. Schnellschalter wirken sofort.",
-    "Could not read the filter-list state. Reload the extension, then open the popup again.": "Der Filterlisten-Status konnte nicht gelesen werden. Laden Sie die Erweiterung neu und öffnen Sie das Popup erneut.",
+    "Open the settings workspace on this tab. Quick toggles apply immediately.": "Öffne den Einstellungs-Arbeitsbereich in diesem Tab. Schnellschalter wirken sofort.",
+    "Could not read the filter-list state. Reload the extension, then open the popup again.": "Der Filterlisten-Status konnte nicht gelesen werden. Lade die Erweiterung neu und öffne das Popup erneut.",
     "Skip and configure manually": "Überspringen und manuell einrichten",
-    "Configure a self-hosted Cobalt HTTPS origin in the toolbar popup Settings overview, then grant access to that site.": "Konfigurieren Sie im Einstellungsüberblick des Toolbar-Popups den HTTPS-Ursprung einer eigenen Cobalt-Instanz und gewähren Sie dann Zugriff auf diese Website."
+    "Configure a self-hosted Cobalt HTTPS origin in the toolbar popup Settings overview, then grant access to that site.": "Konfiguriere im Einstellungsüberblick des Toolbar-Popups den HTTPS-Ursprung einer eigenen Cobalt-Instanz und gewähre dann Zugriff auf diese Website."
   },
   es: {
     "Open Workspace": "Abrir el espacio de trabajo",
@@ -9398,14 +9398,14 @@ for (const [locale, messages] of Object.entries(MICROCOPY_BATCH_TRANSLATIONS)) O
 // promised the undo died with the session had to change with it.
 const UNDO_RETENTION_TRANSLATIONS = {
   de: {
-    "Reset stopped. Astra Deck could not save an undo point to extension storage, so export a backup first.": "Zurücksetzen gestoppt. Astra Deck konnte keinen Wiederherstellungspunkt im Erweiterungsspeicher sichern. Exportieren Sie zuerst eine Sicherung.",
-    "Import stopped. Astra Deck could not save an undo point to extension storage, so export a backup first.": "Import gestoppt. Astra Deck konnte keinen Wiederherstellungspunkt im Erweiterungsspeicher sichern. Exportieren Sie zuerst eine Sicherung.",
-    "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "Portable Einstellungen, Verläufe, Warteschlangen und Transkriptdaten gelöscht. Gespeicherte KI-Zugangsdaten bleiben erhalten; verwenden Sie „Zugangsdaten löschen“, um sie zu entfernen. Klicken Sie auf „Zurücksetzen rückgängig“, um sie wiederherzustellen. Der Wiederherstellungspunkt bleibt 7 Tage lang erhalten, auch nach dem Schließen des Browsers.",
-    "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "Sicherung importiert. Klicken Sie auf „Import rückgängig“, um den vorherigen Zustand wiederherzustellen. Der Wiederherstellungspunkt bleibt 7 Tage lang erhalten, auch nach dem Schließen des Browsers.",
-    "Undo Import is no longer available - the undo point expired after 7 days.": "„Import rückgängig“ ist nicht mehr verfügbar – der Wiederherstellungspunkt ist nach 7 Tagen abgelaufen.",
-    "Undo no longer available — the undo point expired after 7 days.": "Rückgängig nicht mehr verfügbar — der Wiederherstellungspunkt ist nach 7 Tagen abgelaufen.",
-    "Your previous data was saved to {file} first.": "Ihre vorherigen Daten wurden zuvor in {file} gesichert.",
-    "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck konnte zuvor keine Sicherungsdatei Ihrer vorherigen Daten speichern; „Import rückgängig“ ist daher der einzige Weg zurück.",
+    "Reset stopped. Astra Deck could not save an undo point to extension storage, so export a backup first.": "Zurücksetzen gestoppt. Astra Deck konnte keinen Wiederherstellungspunkt im Erweiterungsspeicher sichern. Exportiere zuerst eine Sicherung.",
+    "Import stopped. Astra Deck could not save an undo point to extension storage, so export a backup first.": "Import gestoppt. Astra Deck konnte keinen Wiederherstellungspunkt im Erweiterungsspeicher sichern. Exportiere zuerst eine Sicherung.",
+    "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "Portable Einstellungen, Verläufe, Warteschlangen und Transkriptdaten gelöscht. Gespeicherte KI-Zugangsdaten bleiben erhalten; verwende „Zugangsdaten löschen“, um sie zu entfernen. Klicke auf „Zurücksetzen rückgängig“, um sie wiederherzustellen. Der Wiederherstellungspunkt bleibt 7 Tage lang erhalten, auch nach dem Schließen des Browsers.",
+    "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "Sicherung importiert. Klicke auf „Import rückgängig“, um den vorherigen Zustand wiederherzustellen. Der Wiederherstellungspunkt bleibt 7 Tage lang erhalten, auch nach dem Schließen des Browsers.",
+    "Undo Import is no longer available - the undo point expired after 7 days.": "„Import rückgängig“ ist nicht mehr verfügbar. Der Wiederherstellungspunkt ist nach 7 Tagen abgelaufen.",
+    "Undo no longer available — the undo point expired after 7 days.": "Rückgängig nicht mehr verfügbar. Der Wiederherstellungspunkt ist nach 7 Tagen abgelaufen.",
+    "Your previous data was saved to {file} first.": "Deine vorherigen Daten wurden zuvor in {file} gesichert.",
+    "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck konnte zuvor keine Sicherungsdatei deiner vorherigen Daten speichern; „Import rückgängig“ ist daher der einzige Weg zurück.",
   },
   es: {
     "Reset stopped. Astra Deck could not save an undo point to extension storage, so export a backup first.": "Restablecimiento detenido. Astra Deck no pudo guardar un punto de deshacer en el almacenamiento de la extensión. Exporta una copia de seguridad primero.",
@@ -9413,7 +9413,7 @@ const UNDO_RETENTION_TRANSLATIONS = {
     "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "Se borraron los ajustes portátiles, los historiales, las colas y los datos de transcripción. Las credenciales de IA guardadas se conservan; usa «Eliminar credencial» para quitarlas. Haz clic en «Deshacer restablecimiento» para recuperarlos. El punto de deshacer dura 7 días y sigue disponible aunque cierres el navegador.",
     "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "Copia de seguridad importada. Haz clic en «Deshacer importación» para restaurar el estado anterior. El punto de deshacer dura 7 días y sigue disponible aunque cierres el navegador.",
     "Undo Import is no longer available - the undo point expired after 7 days.": "«Deshacer importación» ya no está disponible: el punto de deshacer caducó a los 7 días.",
-    "Undo no longer available — the undo point expired after 7 days.": "Deshacer ya no está disponible — el punto de deshacer caducó a los 7 días.",
+    "Undo no longer available — the undo point expired after 7 days.": "Deshacer ya no está disponible. El punto de deshacer caducó a los 7 días.",
     "Your previous data was saved to {file} first.": "Tus datos anteriores se guardaron primero en {file}.",
     "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck no pudo guardar antes un archivo de copia de seguridad de tus datos anteriores, así que «Deshacer importación» es la única vuelta atrás.",
   },
@@ -9423,7 +9423,7 @@ const UNDO_RETENTION_TRANSLATIONS = {
     "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "Paramètres portables, historiques, files d'attente et données de transcription effacés. Les identifiants d'IA enregistrés sont conservés ; utilisez « Supprimer l'identifiant » pour les retirer. Cliquez sur « Annuler la réinitialisation » pour les restaurer. Le point d'annulation reste valable 7 jours et survit à la fermeture du navigateur.",
     "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "Sauvegarde importée. Cliquez sur « Annuler l'import » pour restaurer l'état précédent. Le point d'annulation reste valable 7 jours et survit à la fermeture du navigateur.",
     "Undo Import is no longer available - the undo point expired after 7 days.": "« Annuler l'import » n'est plus disponible : le point d'annulation a expiré au bout de 7 jours.",
-    "Undo no longer available — the undo point expired after 7 days.": "Annulation plus disponible — le point d'annulation a expiré au bout de 7 jours.",
+    "Undo no longer available — the undo point expired after 7 days.": "Annulation plus disponible. Le point d'annulation a expiré au bout de 7 jours.",
     "Your previous data was saved to {file} first.": "Vos données précédentes ont d'abord été enregistrées dans {file}.",
     "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck n'a pas pu enregistrer au préalable un fichier de sauvegarde de vos données précédentes ; « Annuler l'import » est donc le seul retour possible.",
   },
@@ -9433,7 +9433,7 @@ const UNDO_RETENTION_TRANSLATIONS = {
     "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "Impostazioni portabili, cronologie, code e dati delle trascrizioni cancellati. Le credenziali IA salvate vengono mantenute; usa «Elimina credenziale» per rimuoverle. Fai clic su «Annulla ripristino» per recuperarli. Il punto di annullamento dura 7 giorni e resta disponibile anche dopo la chiusura del browser.",
     "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "Backup importato. Fai clic su «Annulla importazione» per ripristinare lo stato precedente. Il punto di annullamento dura 7 giorni e resta disponibile anche dopo la chiusura del browser.",
     "Undo Import is no longer available - the undo point expired after 7 days.": "«Annulla importazione» non è più disponibile: il punto di annullamento è scaduto dopo 7 giorni.",
-    "Undo no longer available — the undo point expired after 7 days.": "Annulla non è più disponibile — il punto di annullamento è scaduto dopo 7 giorni.",
+    "Undo no longer available — the undo point expired after 7 days.": "Annulla non è più disponibile. Il punto di annullamento è scaduto dopo 7 giorni.",
     "Your previous data was saved to {file} first.": "I tuoi dati precedenti sono stati salvati prima in {file}.",
     "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck non è riuscito a salvare prima un file di backup dei tuoi dati precedenti, quindi «Annulla importazione» è l'unica via di ritorno.",
   },
@@ -9443,7 +9443,7 @@ const UNDO_RETENTION_TRANSLATIONS = {
     "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "ポータブル設定、履歴、キュー、文字起こしデータを消去しました。保存済みの AI 認証情報は保持されます。削除するには「認証情報を削除」を使用してください。「リセットを取り消す」をクリックすると復元できます。取り消しポイントは 7 日間有効で、ブラウザーを閉じても失われません。",
     "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "バックアップをインポートしました。「インポートを取り消す」をクリックすると以前の状態に戻せます。取り消しポイントは 7 日間有効で、ブラウザーを閉じても失われません。",
     "Undo Import is no longer available - the undo point expired after 7 days.": "「インポートを取り消す」は利用できません。取り消しポイントは 7 日後に期限切れになりました。",
-    "Undo no longer available — the undo point expired after 7 days.": "取り消しは利用できません — 取り消しポイントは 7 日後に期限切れになりました。",
+    "Undo no longer available — the undo point expired after 7 days.": "取り消しは利用できません。取り消しポイントは 7 日後に期限切れになりました。",
     "Your previous data was saved to {file} first.": "以前のデータは先に {file} に保存されました。",
     "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck は以前のデータのバックアップファイルを先に保存できませんでした。「インポートを取り消す」が唯一の復元手段です。",
   },
@@ -9453,7 +9453,7 @@ const UNDO_RETENTION_TRANSLATIONS = {
     "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "이동 가능한 설정, 기록, 대기열, 자막 데이터를 지웠습니다. 저장된 AI 자격 증명은 유지됩니다. 제거하려면 ‘자격 증명 삭제’를 사용하세요. ‘초기화 실행 취소’를 클릭하면 복원됩니다. 실행 취소 지점은 7일 동안 유지되며 브라우저를 닫아도 사라지지 않습니다.",
     "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "백업을 가져왔습니다. ‘가져오기 실행 취소’를 클릭하면 이전 상태로 복원됩니다. 실행 취소 지점은 7일 동안 유지되며 브라우저를 닫아도 사라지지 않습니다.",
     "Undo Import is no longer available - the undo point expired after 7 days.": "‘가져오기 실행 취소’를 더 이상 사용할 수 없습니다. 실행 취소 지점이 7일 후 만료되었습니다.",
-    "Undo no longer available — the undo point expired after 7 days.": "실행 취소를 더 이상 사용할 수 없습니다 — 실행 취소 지점이 7일 후 만료되었습니다.",
+    "Undo no longer available — the undo point expired after 7 days.": "실행 취소를 더 이상 사용할 수 없습니다. 실행 취소 지점이 7일 후 만료되었습니다.",
     "Your previous data was saved to {file} first.": "이전 데이터는 먼저 {file}에 저장되었습니다.",
     "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck이 이전 데이터의 백업 파일을 먼저 저장하지 못했으므로 ‘가져오기 실행 취소’가 유일한 복구 방법입니다.",
   },
@@ -9463,7 +9463,7 @@ const UNDO_RETENTION_TRANSLATIONS = {
     "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "Configurações portáteis, históricos, filas e dados de transcrição apagados. As credenciais de IA salvas são mantidas; use «Excluir credencial» para removê-las. Clique em «Desfazer redefinição» para restaurá-los. O ponto de desfazer dura 7 dias e continua disponível mesmo se você fechar o navegador.",
     "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "Backup importado. Clique em «Desfazer importação» para restaurar o estado anterior. O ponto de desfazer dura 7 dias e continua disponível mesmo se você fechar o navegador.",
     "Undo Import is no longer available - the undo point expired after 7 days.": "«Desfazer importação» não está mais disponível: o ponto de desfazer expirou após 7 dias.",
-    "Undo no longer available — the undo point expired after 7 days.": "Desfazer não está mais disponível — o ponto de desfazer expirou após 7 dias.",
+    "Undo no longer available — the undo point expired after 7 days.": "Desfazer não está mais disponível. O ponto de desfazer expirou após 7 dias.",
     "Your previous data was saved to {file} first.": "Seus dados anteriores foram salvos primeiro em {file}.",
     "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "O Astra Deck não conseguiu salvar antes um arquivo de backup dos seus dados anteriores, então «Desfazer importação» é o único caminho de volta.",
   },
@@ -9473,9 +9473,9 @@ const UNDO_RETENTION_TRANSLATIONS = {
     "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "Переносимые настройки, истории, очереди и данные расшифровок очищены. Сохранённые учётные данные ИИ сохраняются; используйте «Удалить учётные данные», чтобы убрать их. Нажмите «Отменить сброс», чтобы восстановить их. Точка отмены действует 7 дней и сохраняется после закрытия браузера.",
     "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "Резервная копия импортирована. Нажмите «Отменить импорт», чтобы восстановить прежнее состояние. Точка отмены действует 7 дней и сохраняется после закрытия браузера.",
     "Undo Import is no longer available - the undo point expired after 7 days.": "«Отменить импорт» больше недоступно: точка отмены истекла через 7 дней.",
-    "Undo no longer available — the undo point expired after 7 days.": "Отмена больше недоступна — точка отмены истекла через 7 дней.",
+    "Undo no longer available — the undo point expired after 7 days.": "Отмена больше недоступна. Точка отмены истекла через 7 дней.",
     "Your previous data was saved to {file} first.": "Ваши прежние данные сначала сохранены в {file}.",
-    "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck не смог заранее сохранить файл резервной копии прежних данных, поэтому «Отменить импорт» — единственный путь назад.",
+    "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck не смог заранее сохранить файл резервной копии прежних данных, поэтому вернуть их можно только через «Отменить импорт».",
   },
   ar: {
     "Reset stopped. Astra Deck could not save an undo point to extension storage, so export a backup first.": "تم إيقاف إعادة الضبط. تعذّر على Astra Deck حفظ نقطة تراجع في تخزين الإضافة. صدّر نسخة احتياطية أولاً.",
@@ -9483,7 +9483,7 @@ const UNDO_RETENTION_TRANSLATIONS = {
     "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "تم مسح الإعدادات المحمولة والسجلات وقوائم الانتظار وبيانات النصوص. تُحفظ بيانات اعتماد الذكاء الاصطناعي المخزّنة؛ استخدم «حذف بيانات الاعتماد» لإزالتها. انقر على «تراجع عن إعادة الضبط» لاستعادتها. تبقى نقطة التراجع صالحة 7 أيام وتظل متاحة بعد إغلاق المتصفح.",
     "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "تم استيراد النسخة الاحتياطية. انقر على «تراجع عن الاستيراد» لاستعادة الحالة السابقة. تبقى نقطة التراجع صالحة 7 أيام وتظل متاحة بعد إغلاق المتصفح.",
     "Undo Import is no longer available - the undo point expired after 7 days.": "لم يعد «تراجع عن الاستيراد» متاحًا: انتهت صلاحية نقطة التراجع بعد 7 أيام.",
-    "Undo no longer available — the undo point expired after 7 days.": "لم يعد التراجع متاحًا — انتهت صلاحية نقطة التراجع بعد 7 أيام.",
+    "Undo no longer available — the undo point expired after 7 days.": "لم يعد التراجع متاحًا. انتهت صلاحية نقطة التراجع بعد 7 أيام.",
     "Your previous data was saved to {file} first.": "تم حفظ بياناتك السابقة في {file} أولاً.",
     "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "تعذّر على Astra Deck حفظ ملف نسخة احتياطية من بياناتك السابقة أولاً، لذا «تراجع عن الاستيراد» هو السبيل الوحيد للعودة.",
   },
@@ -9493,7 +9493,7 @@ const UNDO_RETENTION_TRANSLATIONS = {
     "Portable settings, histories, queues, and transcript data cleared. Stored AI credentials are retained; use Delete credential to remove them. Click Undo Reset to restore them. The undo point lasts 7 days and survives closing the browser.": "已清除可迁移设置、历史记录、队列和字幕数据。已保存的 AI 凭据会保留；如需删除，请使用“删除凭据”。点击“撤销重置”即可恢复。撤销点可保留 7 天，关闭浏览器后依然有效。",
     "Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.": "已导入备份。点击“撤销导入”可恢复到先前状态。撤销点可保留 7 天，关闭浏览器后依然有效。",
     "Undo Import is no longer available - the undo point expired after 7 days.": "“撤销导入”已不可用：撤销点已在 7 天后过期。",
-    "Undo no longer available — the undo point expired after 7 days.": "撤销已不可用 — 撤销点已在 7 天后过期。",
+    "Undo no longer available — the undo point expired after 7 days.": "撤销已不可用。撤销点已在 7 天后过期。",
     "Your previous data was saved to {file} first.": "你之前的数据已先保存到 {file}。",
     "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.": "Astra Deck 未能先保存你之前数据的备份文件，因此“撤销导入”是唯一的回退方式。",
   },

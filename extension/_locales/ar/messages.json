@@ -1345,7 +1345,7 @@
     "message": "{label}، {value}"
   },
   "dlHealthPillTpl": {
-    "message": "{label} — {value}"
+    "message": "{label}: {value}"
   },
   "dlHealthProvisioning": {
     "message": "جارٍ التجهيز…"
@@ -1871,7 +1871,7 @@
     "message": "جاهز"
   },
   "dlProgressReconnectingCopy": {
-    "message": "انقطاع مؤقت مع Astra Downloader — جارٍ إعادة المحاولة تلقائياً."
+    "message": "انقطاع مؤقت مع Astra Downloader. جارٍ إعادة المحاولة تلقائياً."
   },
   "dlProgressSavedTo": {
     "message": "تم الحفظ في"
@@ -2729,7 +2729,7 @@
     "message": "معلومات القناة المحسّنة"
   },
   "feature_chapterJumpButtons_desc": {
-    "message": "أزرار الفصل السابق/التالي في عناصر تحكم المشغّل اليمنى — للانتقال إلى الفصل السابق أو التالي"
+    "message": "زرّا الفصل السابق والتالي في عناصر تحكم المشغّل اليمنى للانتقال بين الفصول"
   },
   "feature_chapterJumpButtons_name": {
     "message": "أزرار الانتقال بين الفصول"
@@ -2993,7 +2993,7 @@
     "message": "ضغط التعليقات"
   },
   "feature_copyChapterMarkdown_desc": {
-    "message": "نسخ جميع فصول الفيديو كقائمة طوابع زمنية بتنسيق Markdown — زر في عناصر تحكم المشغّل"
+    "message": "ينسخ جميع فصول الفيديو كقائمة Markdown بالطوابع الزمنية، من زر في عناصر تحكم المشغّل"
   },
   "feature_copyChapterMarkdown_name": {
     "message": "نسخ الفصول بتنسيق Markdown"
@@ -3529,7 +3529,7 @@
     "message": "إشعارات قارئ الشاشة"
   },
   "feature_grayscaleThumbnails_desc": {
-    "message": "عرض الصور المصغرة بتدرج رمادي لتقليل التشتيت البصري — تعود الألوان عند التمرير"
+    "message": "عرض الصور المصغرة بتدرج رمادي لتقليل التشتيت البصري. تعود الألوان عند التمرير."
   },
   "feature_grayscaleThumbnails_name": {
     "message": "صور مصغرة بتدرج رمادي"
@@ -4246,7 +4246,7 @@
     "message": "مؤشر تحقيق الأرباح"
   },
   "feature_monoToStereo_desc": {
-    "message": "توسيط الصوت الأحادي بالتساوي في كلتا الأذنين — يصلح التسجيلات أحادية الجانب والمحاضرات والمحتوى القديم الذي يبدو غير متوازن على سماعات الرأس"
+    "message": "توسيط الصوت الأحادي بالتساوي في كلتا الأذنين. يصلح التسجيلات أحادية الجانب والمحاضرات والمحتوى القديم الذي يبدو غير متوازن على سماعات الرأس."
   },
   "feature_monoToStereo_name": {
     "message": "أحادي إلى ستيريو"
@@ -5050,7 +5050,7 @@
     "message": "مضيف واجهة SponsorBlock"
   },
   "feature_sponsorBlockCanonicalHost_label": {
-    "message": "الأساسي — sponsor.ajay.app"
+    "message": "الأساسي (sponsor.ajay.app)"
   },
   "feature_sponsorBlockDirectApiHost_label": {
     "message": "واجهة برمجة مباشرة (api.sponsor.ajay.app)"
@@ -5059,7 +5059,7 @@
     "message": "معطَّل"
   },
   "feature_sponsorBlockMirrorHost_label": {
-    "message": "مرآة — sponsorblock.kavin.rocks"
+    "message": "مرآة (sponsorblock.kavin.rocks)"
   },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "خادم ثانٍ يُجرَّب مرة واحدة عندما لا يستجيب الخادم الرئيسي."
@@ -5197,13 +5197,13 @@
     "message": "شبكة الاشتراكات"
   },
   "feature_subtitleDownload_desc": {
-    "message": "تنزيل SRT بنقرة واحدة لمسار الترجمة النشط — زر مستقل في المشغّل، لا يحتاج شريطاً جانبياً"
+    "message": "تنزيل SRT بنقرة واحدة لمسار الترجمة النشط. زر مستقل في المشغّل، لا يحتاج شريطاً جانبياً."
   },
   "feature_subtitleDownload_name": {
     "message": "تنزيل الترجمة (SRT)"
   },
   "feature_subtitleStyling_desc": {
-    "message": "تجاوز مظهر ترجمة YouTube — حجم/عائلة/لون الخط، الخلفية، الموضع، الظل"
+    "message": "تجاوز مظهر ترجمة YouTube: حجم/عائلة/لون الخط، الخلفية، الموضع، الظل"
   },
   "feature_subtitleStyling_name": {
     "message": "تنسيق الترجمة"
@@ -5323,7 +5323,7 @@
     "message": "نمط الواجهة"
   },
   "feature_videoAgeColors_desc": {
-    "message": "حدود صور مصغرة ملونة حسب عمر الرفع — جديد (أخضر)، أسبوع (أزرق)، شهر (أصفر)، سنة (برتقالي)، قديم جداً (أحمر)"
+    "message": "حدود صور مصغرة ملونة حسب عمر الرفع: جديد (أخضر)، أسبوع (أزرق)، شهر (أصفر)، سنة (برتقالي)، قديم جداً (أحمر)"
   },
   "feature_videoAgeColors_name": {
     "message": "ترميز ألوان عمر الفيديو"
@@ -5335,7 +5335,7 @@
     "message": "قائمة تنزيل المشغّل"
   },
   "feature_videoFlip_desc": {
-    "message": "قلب الفيديو أفقياً أو رأسياً — مفيد لدروس الرقص المعكوسة وقراءة النصوص أو التسجيلات المقلوبة"
+    "message": "قلب الفيديو أفقياً أو رأسياً. مفيد لدروس الرقص المعكوسة وقراءة النصوص أو التسجيلات المقلوبة."
   },
   "feature_videoFlip_name": {
     "message": "قلب الفيديو"
@@ -5374,7 +5374,7 @@
     "message": "تدوير الفيديو"
   },
   "feature_videoScreenshot_desc": {
-    "message": "التقاط الإطار الحالي للفيديو كصورة PNG — ينسخ إلى الحافظة ويُنزّل"
+    "message": "التقاط الإطار الحالي للفيديو كصورة PNG. ينسخ إلى الحافظة ويُنزّل."
   },
   "feature_videoScreenshot_name": {
     "message": "لقطة شاشة الفيديو"
@@ -5737,7 +5737,7 @@
     "message": "فلترة التبديلات السريعة"
   },
   "filterTogglesPlaceholder": {
-    "message": "فلتر — جرّب risk:api أو category:downloads"
+    "message": "تصفية الإعدادات…"
   },
   "fineSpeedBadgeTitle": {
     "message": "مرّر لضبط السرعة (0.1x-16x)"
@@ -6326,7 +6326,7 @@
     "message": "الإعدادات"
   },
   "photosensitiveFlashDetected": {
-    "message": "تم اكتشاف محتوى وامض — تم التعتيم"
+    "message": "اكتُشف محتوى وامض، لذا أُعتم المشغّل."
   },
   "pipFailedReload": {
     "message": "تعذّر تشغيل صورة داخل صورة. جرّب إعادة تحميل الصفحة."
@@ -7360,13 +7360,13 @@
     "message": "نسخ التقرير"
   },
   "selectorHealthCopyDone": {
-    "message": "تم النسخ — الصقه في مشكلة GitHub."
+    "message": "تم النسخ. الصقه في مشكلة GitHub."
   },
   "selectorHealthCopyNeedYt": {
     "message": "افتح تبويبة YouTube لإنشاء التقرير."
   },
   "selectorHealthCopyNoSnap": {
-    "message": "لا لقطة متاحة — قد تكون الصفحة لا تزال تحمّل."
+    "message": "لا لقطة متاحة. قد تكون الصفحة لا تزال تحمّل."
   },
   "selectorHealthCopyPending": {
     "message": "جارٍ إنشاء التقرير…"
@@ -7462,7 +7462,7 @@
     "message": "مشغّل الفيديو"
   },
   "settingsAutoDisabledConflictTpl": {
-    "message": "تم التعطيل تلقائيًا: {features} — {reason}"
+    "message": "تم التعطيل تلقائيًا: {features}. {reason}"
   },
   "settingsCardReset": {
     "message": "إعادة تعيين"
@@ -8478,7 +8478,7 @@
     "message": "افتح YouTube للتشخيصات المباشرة"
   },
   "spStatusRefreshFailed": {
-    "message": "فشل التحديث — حاول مرة أخرى"
+    "message": "فشل التحديث. حاول مرة أخرى."
   },
   "spStatusRefreshing": {
     "message": "جارٍ التحديث..."
@@ -8511,7 +8511,7 @@
     "message": "سرعة التشغيل الافتراضية {speed}. انقر للتغيير."
   },
   "speedBtnTitleTpl": {
-    "message": "سرعة التشغيل الافتراضية: {speed} — تُطبَّق على كل فيديو"
+    "message": "سرعة التشغيل الافتراضية: {speed}. تُطبَّق على كل فيديو."
   },
   "speedPopupAria": {
     "message": "سرعة التشغيل الافتراضية"
@@ -8547,10 +8547,10 @@
     "message": "وصف مدعوم"
   },
   "sponsoredFilterHideTpl": {
-    "message": "إخفاء {label} — {reason}"
+    "message": "إخفاء {label} ({reason})"
   },
   "sponsoredFilterShowTpl": {
-    "message": "إظهار {label} — {reason}"
+    "message": "إظهار {label} ({reason})"
   },
   "sponsoredFilterSponsorReason": {
     "message": "إفصاح عن رعاية"
@@ -8696,7 +8696,7 @@
     "message": "فشل الاستيراد"
   },
   "statusImportNotBackup": {
-    "message": "هذا الملف ليس نسخة احتياطية من Astra Deck. اختر ملف .json الذي أنشأه التصدير — النسخة الصحيحة تحتوي على حقل \"exportVersion\"."
+    "message": "هذا الملف ليس نسخة احتياطية من Astra Deck. اختر ملف .json الذي أنشأه التصدير. النسخة الصحيحة تحتوي على حقل \"exportVersion\"."
   },
   "statusImportNothingFound": {
     "message": "لا تحتوي هذه النسخة الاحتياطية على أي شيء يمكن لـ Astra Deck استيراده، لذلك لم يتغير شيء."
@@ -8732,7 +8732,7 @@
     "message": "تعذّرت إعادة تفعيل إشعارات Astra Downloader. افتح صفحة الإضافات في متصفحك وأعد التحميل."
   },
   "statusMediadlReenabled": {
-    "message": "تم إعادة تفعيل مطالبات تثبيت Astra Downloader — أعِد تحميل تبويبة YouTube لرؤيتها."
+    "message": "تم إعادة تفعيل مطالبات تثبيت Astra Downloader. أعِد تحميل تبويبة YouTube لرؤيتها."
   },
   "statusOpenDashboardFail": {
     "message": "تعذّر فتح لوحة المعلومات"
@@ -8768,13 +8768,13 @@
     "message": "تم إيقاف إعادة الضبط. تعذّر على Astra Deck حفظ نقطة تراجع في تخزين الإضافة. صدّر نسخة احتياطية أولاً."
   },
   "statusResetUndoExpired": {
-    "message": "لم يعد التراجع متاحًا — انتهت صلاحية نقطة التراجع بعد 7 أيام."
+    "message": "لم يعد التراجع متاحًا. انتهت صلاحية نقطة التراجع بعد 7 أيام."
   },
   "statusResetUndoFail": {
     "message": "فشل التراجع"
   },
   "statusResetUndone": {
-    "message": "تم التراجع عن إعادة التعيين — تم استعادة جميع البيانات."
+    "message": "تم التراجع عن إعادة التعيين. تم استعادة جميع البيانات."
   },
   "statusSettingsImportFailed": {
     "message": "فشل الاستيراد أثناء تطبيق البيانات؛ تمت استعادة الحالة السابقة."
@@ -8813,7 +8813,7 @@
     "message": "فشل التحديث."
   },
   "statusUpdateYtdlpNoTab": {
-    "message": "افتح علامة تبويب YouTube أولًا — تحتاج النافذة المنبثقة إليها للوصول إلى Astra Downloader."
+    "message": "افتح علامة تبويب YouTube أولًا. تحتاج النافذة المنبثقة إليها للوصول إلى Astra Downloader."
   },
   "statusWelcomePresetFail": {
     "message": "تعذّر تطبيق الإعداد المسبق"
@@ -8930,7 +8930,7 @@
     "message": "توسيع اللوحة الجانبية"
   },
   "storageBannerCorruptionTpl": {
-    "message": "بيانات التخزين تالفة — أعِد التعيين للاسترداد."
+    "message": "البيانات المحفوظة تالفة. اختر إعادة التعيين للاسترداد."
   },
   "storageBannerHardTpl": {
     "message": "يخزّن Astra Deck {size}. تقليص أكبر القوائم أدناه يحافظ على السرعة."
@@ -8948,7 +8948,7 @@
     "message": "استخدام التخزين مرتفع"
   },
   "storagePreloadFailed": {
-    "message": "تعذّر على Astra Deck قراءة إعداداتك المحفوظة. تعمل هذه الصفحة بالإعدادات الافتراضية — أعد تحميلها للمحاولة مرة أخرى."
+    "message": "تعذّر على Astra Deck قراءة إعداداتك المحفوظة. تعمل هذه الصفحة بالإعدادات الافتراضية. أعد تحميلها للمحاولة مرة أخرى."
   },
   "storageStatsAriaLabel": {
     "message": "إحصائيات التخزين"
@@ -9029,7 +9029,7 @@
     "message": "فشل إنشاء العلامات: {error}"
   },
   "subscriptionAiTagsNoCards": {
-    "message": "لم تُعرض بطاقات مطابقة بعد — مرّر الخلاصة وحاول مجددًا."
+    "message": "لم تُعرض بطاقات مطابقة بعد. مرّر الخلاصة وحاول مجددًا."
   },
   "subscriptionAiTagsNoUsable": {
     "message": "لم يُرجع الملخّص أي علامات قابلة للاستخدام."
@@ -10436,7 +10436,7 @@
     "message": "تم إيقاف RYD مؤقتًا"
   },
   "ui_rydPausedTitleTpl": {
-    "message": "تم إيقاف Return YouTube Dislike مؤقتًا — تم بلوغ حد الطلبات ({used}/{limit}/دقيقة). يُستأنف خلال {seconds} ث."
+    "message": "تم إيقاف Return YouTube Dislike مؤقتًا. تم بلوغ حد الطلبات ({used}/{limit}/دقيقة). يُستأنف خلال {seconds} ث."
   },
   "ui_rydRatioTitleTpl": {
     "message": "تستخدم نسبة الإعجاب أعداد Return YouTube Dislike التقديرية. {estimate}"
@@ -10448,7 +10448,7 @@
     "message": "تقدير استنادًا إلى {sample} صوت مسجل."
   },
   "ui_rydUnavailableTitle": {
-    "message": "Return YouTube Dislike غير متاح — لم تُرجع الواجهة استجابة قابلة للاستخدام. تحقق من الشبكة وحاول لاحقًا."
+    "message": "Return YouTube Dislike غير متاح. لم تُرجع الواجهة استجابة قابلة للاستخدام. تحقق من الشبكة وحاول لاحقًا."
   },
   "undo": {
     "message": "تراجع"
@@ -11402,7 +11402,7 @@
     "message": "تمت استعادة ملاحظة الفيديو"
   },
   "videoNotesSaveFailed": {
-    "message": "تعذر الحفظ — التخزين ممتلئ أو غير متاح."
+    "message": "تعذر الحفظ. التخزين ممتلئ أو غير متاح."
   },
   "videoNotesSaved": {
     "message": "تم الحفظ محليًا."
@@ -11711,7 +11711,7 @@
     "description": "Stat tile label: total watch time over 30 days"
   },
   "whaTitle": {
-    "message": "وقت المشاهدة — آخر 30 يومًا",
+    "message": "وقت المشاهدة، آخر 30 يومًا",
     "description": "Heading of the watch-time dashboard overlay"
   },
   "whatsNewDetailFromTpl": {
@@ -11823,7 +11823,7 @@
     "message": "إزالة المطابقات (بحد أقصى {limit} لكل تشغيل)"
   },
   "wlwbRemovedRemainingTpl": {
-    "message": "— لا يزال {count} مطابقًا، أعد التشغيل"
+    "message": "لا يزال {count} مطابقًا، أعد التشغيل"
   },
   "wlwbRemovedToastTplOne": {
     "message": "تمت إزالة {count} فيديو{remaining}. قائمة الاسترداد في سجل الإزالة."
@@ -11850,7 +11850,7 @@
     "message": "{percent}% · {duration} · {age}"
   },
   "wlwbRowTitleTpl": {
-    "message": "{title} — {channel} (تمت مشاهدة {percent}%)"
+    "message": "{title}، {channel} (تمت مشاهدة {percent}%)"
   },
   "wlwbSortAria": {
     "message": "ترتيب فرز المعاينة"
