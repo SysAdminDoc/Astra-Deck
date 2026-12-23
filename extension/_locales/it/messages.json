@@ -4950,11 +4950,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "Salta sponsor"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "Riproduce l'ultimo istante di ogni segmento saltato, così la prima parola che segue non viene tagliata."
+  },
+  "feature_sbLandEarly_name": {
+    "message": "Riprendi un attimo prima"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "margine dopo il salto, atterra prima, prima parola tagliata"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "Aggiunge accanto al nome del canale un pulsante per scegliere quali parti SponsorBlock salta su quel canale. SponsorBlock deve essere attivo."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "Profili SponsorBlock per canale"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "Se torni dentro un segmento già saltato, viene riprodotto. Se il video ci arriva da un punto precedente, viene comunque saltato."
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "Riproduci i segmenti in cui torni indietro"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "salta una volta, riavvolgi sponsor, rivedi parte saltata"
   },
   "feature_scrollToPlayer_desc": {
     "message": "Scorri automaticamente all'inizio della pagina quando navighi verso un nuovo video"

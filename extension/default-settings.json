@@ -360,6 +360,8 @@
   "sbCat_preview": true,
   "sbCat_filler": true,
   "sbCat_poi_highlight": false,
+  "sbReplayRewound": false,
+  "sbLandEarly": 0,
   "sbPerChannelProfiles": false,
   "sbPerChannelProfilesData": {},
   "showStatisticsDashboard": false,

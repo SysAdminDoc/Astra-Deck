@@ -26499,6 +26499,9 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 			_barSegments: [],
 			_barSegmentOf: new WeakMap(),
 			_keptSegments: new Set(),
+			_skippedSegments: new Set(),
+			_rewoundInto: new Set(),
+			_landedAt: null,
 			_barPointerDownX: null,
 			_barObserver: null,
 			_reloadTimer: null,
@@ -26771,7 +26774,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				if (!videoId || videoId === this._videoId) return;
 				this._videoId = videoId;
 				this._segments = [];
-				this._keptSegments.clear();
+				this._forgetPlayback();
 				this._clearBarSegments();
 				const gen = this._generation;
 				const fetched = await this._fetchSegments(videoId);
@@ -26794,12 +26797,16 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				if (!video || video.paused) return;
 				const currentTime = video.currentTime;
 				const enabledCats = this._getEnabledCategories();
+				const landing = this._landingPoints(enabledCats, video);
 				for (const seg of this._segments) {
 					if (!enabledCats.includes(seg.category)) continue;
 					if (seg.category === 'poi_highlight') continue;
-					if (this._isKeptSegment(seg)) continue;
-					const [start, end] = seg.segment;
+					if (this._isKeptSegment(seg) || this._isReplaying(seg, video)) continue;
+					const [start] = seg.segment;
+					const end = landing(seg);
 					if (currentTime >= start && currentTime < end - 0.3) {
+						this._skippedSegments.add(this._segmentKey(seg));
+						this._landedAt = end;
 						video.currentTime = end;
 						DebugManager.log('SponsorBlock', `Skipped ${seg.category}: ${start.toFixed(1)}s -> ${end.toFixed(1)}s`);
 						try {
@@ -26830,6 +26837,45 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 			},
 			_isKeptSegment(seg) {
 				return this._keptSegments.has(this._segmentKey(seg));
+			},
+			_landingPoints(enabledCats, video) {
+				const wanted = Number(appState.settings.sbLandEarly) || 0;
+				if (!(wanted > 0)) return (seg) => seg.segment[1];
+				const skipped = this._segments.filter((seg) => enabledCats.includes(seg.category)
+					&& !this._isPointSegment(seg) && !this._isKeptSegment(seg));
+				return (seg) => {
+					const [start, end] = seg.segment;
+					const early = Math.min(wanted, (end - start) / 2);
+					const goesOn = skipped.some(({ segment }) => segment[0] <= end + 1 && segment[1] > end + early);
+					return goesOn || end >= video.duration - 0.5 ? end : end - early;
+				};
+			},
+			_isReplaying(seg, video) {
+				return appState.settings.sbReplayRewound === true
+					&& (video.seeking === true || this._rewoundInto.has(this._segmentKey(seg)));
+			},
+			_noteSeek(video) {
+				if (this._isAdPlaying()) return;
+				const time = video.currentTime;
+				const ownSkip = this._landedAt !== null && Math.abs(time - this._landedAt) < 0.5;
+				this._landedAt = null;
+				this._rewoundInto.clear();
+				if (ownSkip) return;
+				const enabledCats = this._getEnabledCategories();
+				const ahead = this._segments.filter((seg) => enabledCats.includes(seg.category) && seg.segment[1] > time);
+				const inside = ahead.filter((seg) => seg.segment[0] <= time && this._skippedSegments.has(this._segmentKey(seg)));
+				let until = Math.max(...inside.map(({ segment }) => segment[1]));
+				for (const seg of ahead.sort((a, b) => a.segment[0] - b.segment[0])) {
+					if (seg.segment[0] >= until) break;
+					this._rewoundInto.add(this._segmentKey(seg));
+					until = Math.max(until, seg.segment[1]);
+				}
+			},
+			_forgetPlayback() {
+				this._keptSegments.clear();
+				this._skippedSegments.clear();
+				this._rewoundInto.clear();
+				this._landedAt = null;
 			},
 			_keepSegment(seg) {
 				if (this._isKeptSegment(seg)) return;
@@ -26873,13 +26919,14 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				const currentTime = video.currentTime;
 				const rate = video.playbackRate || 1;
 				const enabledCats = this._getEnabledCategories();
+				const landing = this._landingPoints(enabledCats, video);
 				let minDelay = Infinity;
 				for (const seg of this._segments) {
 					if (!enabledCats.includes(seg.category)) continue;
 					if (seg.category === 'poi_highlight') continue;
-					if (this._isKeptSegment(seg)) continue;
-					const [start, end] = seg.segment;
-					if (currentTime >= start && currentTime < end - 0.3) {
+					if (this._isKeptSegment(seg) || this._isReplaying(seg, video)) continue;
+					const [start] = seg.segment;
+					if (currentTime >= start && currentTime < landing(seg) - 0.3) {
 						minDelay = 0;
 						break;
 					}
@@ -27240,6 +27287,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				};
 				this._seekHandler = (event) => {
 					if (!isMainVideoEvent(event)) return;
+					if (event.type === 'seeked') self._noteSeek(event.target);
 					self._scheduleNextSkip();
 					self._noteAntiAdblockEvent('seeked');
 				};
@@ -27347,7 +27395,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				this._styleEl?.remove();
 				this._cache = null;
 				this._segments = [];
-				this._keptSegments.clear();
+				this._forgetPlayback();
 				this._barPointerDownX = null;
 				this._videoId = null;
 			}

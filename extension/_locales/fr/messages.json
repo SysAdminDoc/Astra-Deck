@@ -4950,11 +4950,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "Passer les sponsors"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "Lit le dernier instant de chaque segment ignoré pour que le premier mot qui suit ne soit pas coupé."
+  },
+  "feature_sbLandEarly_name": {
+    "message": "Reprendre un instant plus tôt"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "marge après le saut, atterrir plus tôt, premier mot coupé"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "Ajoute à côté du nom de la chaîne un bouton pour choisir ce que SponsorBlock passe sur cette chaîne. SponsorBlock doit être activé."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "Profils SponsorBlock par chaîne"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "Si vous revenez dans un segment déjà ignoré, il est lu. Si la vidéo l'atteint depuis un moment antérieur, il est toujours ignoré."
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "Lire les segments où vous revenez"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "passer une seule fois, revenir en arrière sponsor, revoir passage ignoré"
   },
   "feature_scrollToPlayer_desc": {
     "message": "Défiler automatiquement vers le haut de la page lors de la navigation vers une nouvelle vidéo"

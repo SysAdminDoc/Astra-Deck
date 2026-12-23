@@ -25,6 +25,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - If SponsorBlock, DeArrow or Return YouTube Dislike is installed as its own extension, Astra's version now steps aside on that page instead of doing the same job twice. The setting's row says so, with a button to use Astra's anyway.
 - Hide Videos You Pass Over, under Video Hider, keeps a video off Home once it has been on screen in several separate visits and you never opened it. You pick how many visits it gets, from 2 to 20. The counts stay on your device, drop off after 30 days or when you open the video, and Forget counts clears them. It's off by default, and it leaves Subscriptions and search alone.
 - Remove Shorts has a switch for each place: Home, Subscriptions, search, beside videos and channel pages. They start out the way it worked before, so search still shows Shorts until you turn that one on.
+- SponsorBlock can play a skipped segment when you rewind into it (Play Segments You Rewind Into). Playing up to it from earlier still skips it.
+- SponsorBlock can stop a skip up to 3 seconds early, so the first word after a segment isn't cut off (Resume a Moment Early).
 
 ### Fixed
 - Undoing a reset brings back a number set beyond the end of its slider, such as a 300 minute break interval, instead of the slider's highest value.

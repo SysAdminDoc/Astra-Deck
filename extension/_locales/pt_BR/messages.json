@@ -4950,11 +4950,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "Pular Patrocínios"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "Reproduz o último instante de cada segmento pulado, para que a primeira palavra depois dele não seja cortada."
+  },
+  "feature_sbLandEarly_name": {
+    "message": "Retomar um instante antes"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "margem ao pular, parar antes, primeira palavra cortada"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "Adiciona ao lado do nome do canal um botão para escolher o que o SponsorBlock pula nesse canal. O SponsorBlock precisa estar ativado."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "Perfis SponsorBlock por Canal"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "Se você voltar para dentro de um segmento já pulado, ele é reproduzido. Se o vídeo chegar a ele vindo de antes, ele continua sendo pulado."
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "Reproduzir segmentos ao voltar para eles"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "pular uma vez, voltar patrocínio, rever trecho pulado"
   },
   "feature_scrollToPlayer_desc": {
     "message": "Rolar automaticamente para o topo da página ao navegar para um novo vídeo"

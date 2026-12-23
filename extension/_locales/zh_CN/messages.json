@@ -4950,11 +4950,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "跳过赞助商"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "播放每个被跳过片段的最后一刻，避免后面的第一个字被截断。"
+  },
+  "feature_sbLandEarly_name": {
+    "message": "提前一点恢复播放"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "跳过缓冲, 提前落点, 第一个字被截断"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "在频道名称旁添加按钮，用来选择 SponsorBlock 在该频道跳过哪些部分。需要开启 SponsorBlock。"
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "SponsorBlock 按频道配置"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "回到已跳过的片段内时会播放该片段。从前面播放到该片段时仍会跳过。"
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "播放倒回的片段"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "只跳过一次, 倒回赞助, 重看跳过的部分"
   },
   "feature_scrollToPlayer_desc": {
     "message": "导航到新视频时自动滚动到页面顶部"

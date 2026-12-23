@@ -4950,11 +4950,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "Пропуск спонсоров"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "Воспроизводит последний момент каждого пропущенного сегмента, чтобы первое слово после него не обрезалось."
+  },
+  "feature_sbLandEarly_name": {
+    "message": "Продолжать чуть раньше"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "запас при пропуске, остановиться раньше, обрезано первое слово"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "Добавляет рядом с названием канала кнопку, где выбирается, что SponsorBlock пропускает на этом канале. SponsorBlock должен быть включён."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "Профили SponsorBlock по каналам"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "Если вернуться внутрь уже пропущенного сегмента, он воспроизведётся. Если видео дойдёт до него с более раннего места, он снова будет пропущен."
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "Показывать сегменты при перемотке назад"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "пропустить один раз, перемотать спонсора назад, посмотреть пропущенное"
   },
   "feature_scrollToPlayer_desc": {
     "message": "Автоматическая прокрутка к верху страницы при переходе к новому видео"

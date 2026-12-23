@@ -31,8 +31,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Hide Seek Chip 516, Keep Time While Seeking 517,
     // Title Font 518,
     // Hide Videos You Pass Over 519, Visits Before Hiding 520,
-    // Hide Shorts on Home 521, Hide Shorts in Subscriptions 522, Hide Shorts in Search 523, Hide Shorts Beside Videos 524, Hide Shorts on Channel Pages 525.
-    assert.equal(facts.schemaEntries, 525);
+    // Hide Shorts on Home 521, Hide Shorts in Subscriptions 522, Hide Shorts in Search 523, Hide Shorts Beside Videos 524, Hide Shorts on Channel Pages 525,
+    // Play Segments You Rewind Into 526, Resume a Moment Early 527.
+    assert.equal(facts.schemaEntries, 527);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -78,7 +79,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`525` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`527` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

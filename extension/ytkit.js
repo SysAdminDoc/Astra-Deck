@@ -5012,6 +5012,8 @@ const STORAGE_KEYS = Object.freeze({
             sbCat_preview: true,
             sbCat_filler: true,
             sbCat_poi_highlight: false,
+            sbReplayRewound: false,
+            sbLandEarly: 0,
             sbPerChannelProfiles: false,       // Per-channel SponsorBlock skip category overrides
             sbPerChannelProfilesData: {},      // { channelId: { categories: { sponsor: true, intro: false, ... }, updatedAt: ts } }
             showStatisticsDashboard: false,
@@ -26449,6 +26451,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         { id: 'sbCat_preview', name: t('feature_sbCat_preview_name', 'Skip Previews'), description: t('feature_sbCat_preview_desc', 'Preview or recap of upcoming content'), group: 'Content', icon: 'fast-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
         { id: 'sbCat_filler', name: t('feature_sbCat_filler_name', 'Skip Filler'), description: t('feature_sbCat_filler_desc', 'Tangential or filler content'), group: 'Content', icon: 'wind', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
         { id: 'sbCat_poi_highlight', name: t('feature_sbCat_poi_highlight_name', 'Highlight Point of Interest'), description: t('feature_sbCat_poi_highlight_desc', 'Jump to the highlight/point of interest (disabled by default)'), group: 'Content', icon: 'bookmark', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        // SponsorBlock reads both as it plays, so neither has anything to start.
+        { id: 'sbReplayRewound', name: t('feature_sbReplayRewound_name', 'Play Segments You Rewind Into'), description: t('feature_sbReplayRewound_desc', 'Once a segment was skipped, going back into it plays it. Playing up to it from earlier still skips it.'), group: 'Content', icon: 'rewind', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+        { id: 'sbLandEarly', name: t('feature_sbLandEarly_name', 'Resume a Moment Early'), description: t('feature_sbLandEarly_desc', 'Plays the last moment of each skipped segment, so the first word after it isn\'t cut off.'), group: 'Content', icon: 'timer', isSubFeature: true, parentId: 'sponsorBlock', type: 'range', min: 0, max: 3, step: 0.5, formatValue: value => (Number(value) > 0 ? t('bufferTargetSecondsTpl', '{count}s').replace('{count}', () => Number(value).toLocaleString(globalThis.YTKitCore?.formatLocale?.())) : t('toggleStateOff', 'Off')), init(){}, destroy(){} },
 
         // ── SponsorBlock Per-Channel Profiles ──
         {

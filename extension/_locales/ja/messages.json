@@ -4950,11 +4950,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "スポンサーをスキップ"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "スキップした区間の最後の一瞬を再生し、直後の最初の言葉が途切れないようにします。"
+  },
+  "feature_sbLandEarly_name": {
+    "message": "少し手前から再開する"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "スキップの余裕, 手前で止める, 最初の言葉が切れる"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "チャンネル名の横にボタンを追加し、そのチャンネルで SponsorBlock がスキップする部分を選べるようにします。SponsorBlock をオンにしておく必要があります。"
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "SponsorBlock チャンネル別プロファイル"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "一度スキップした区間に戻ると、その区間を再生します。手前から再生して差しかかった場合は、これまでどおりスキップします。"
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "巻き戻した区間を再生する"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "一度だけスキップ, スポンサー 巻き戻し, スキップした部分を見る"
   },
   "feature_scrollToPlayer_desc": {
     "message": "新しい動画に移動したとき自動的にページ上部にスクロール"

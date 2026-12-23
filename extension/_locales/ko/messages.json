@@ -4950,11 +4950,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "스폰서 건너뛰기"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "건너뛴 각 구간의 마지막 순간을 재생해 바로 뒤의 첫 단어가 잘리지 않게 합니다."
+  },
+  "feature_sbLandEarly_name": {
+    "message": "조금 일찍 이어서 재생"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "건너뛰기 여유, 일찍 멈추기, 첫 단어 잘림"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "채널 이름 옆에 버튼을 추가해 그 채널에서 SponsorBlock이 건너뛸 부분을 고를 수 있습니다. SponsorBlock이 켜져 있어야 합니다."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "SponsorBlock 채널별 프로필"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "이미 건너뛴 구간으로 되돌아가면 그 구간을 재생합니다. 앞에서부터 재생해 도달하면 그대로 건너뜁니다."
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "되감아 들어간 구간 재생"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "한 번만 건너뛰기, 스폰서 되감기, 건너뛴 부분 다시 보기"
   },
   "feature_scrollToPlayer_desc": {
     "message": "새 동영상으로 이동할 때 자동으로 페이지 상단으로 스크롤"

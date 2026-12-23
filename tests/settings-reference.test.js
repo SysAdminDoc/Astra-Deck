@@ -37,8 +37,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 511 with Hide Seek Chip, 512 with Keep Time While Seeking,
     // 513 with Title Font,
     // 514 with Hide Videos You Pass Over, 515 with Visits Before Hiding,
-    // 516 with Hide Shorts on Home, 517 with Hide Shorts in Subscriptions, 518 with Hide Shorts in Search, 519 with Hide Shorts Beside Videos, 520 with Hide Shorts on Channel Pages.
-    assert.equal(entries.length, 520);
+    // 516 with Hide Shorts on Home, 517 with Hide Shorts in Subscriptions, 518 with Hide Shorts in Search, 519 with Hide Shorts Beside Videos, 520 with Hide Shorts on Channel Pages,
+    // 521 with Play Segments You Rewind Into, 522 with Resume a Moment Early.
+    assert.equal(entries.length, 522);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

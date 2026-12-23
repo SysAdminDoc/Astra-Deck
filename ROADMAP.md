@@ -15,13 +15,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Two off-by-default switches. One keeps sections open in the old order, one sorts subscribed channels by name. Both work after navigation and leave keyboard focus order intact.
   Complexity: M
 
-- [ ] P2: SponsorBlock: skip once, and land a moment early
-  Why: Rewinding into a segment throws you out again, and the first word after a skip gets cut.
-  Evidence: `ajayyy/SponsorBlock` issues 1997 (+13) and 543 (+12), both open. Neither exists in `extension/features/sponsorblock/index.js`.
-  Touches: `extension/features/sponsorblock/index.js`, `extension/core/settings-schema.js`, 11 locales.
-  Acceptance: A segment skipped once plays if the user seeks back into it. A buffer from 0 to 3 seconds moves the landing point. Defaults keep today's behavior.
-  Complexity: M
-
 - [ ] P2: Cut the README down to what a visitor needs
   Why: Install steps sit inside 1,514 lines, 662 of them generated settings tables.
   Evidence: `README.md:484-1145`.

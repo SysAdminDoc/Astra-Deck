@@ -4950,11 +4950,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "تخطي الرعاة"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "يشغّل اللحظة الأخيرة من كل مقطع يتم تخطيه حتى لا تُقطع الكلمة الأولى بعده."
+  },
+  "feature_sbLandEarly_name": {
+    "message": "الاستئناف قبل النهاية بلحظة"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "هامش التخطي, التوقف قبل النهاية, قطع الكلمة الأولى"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "يضيف زراً بجانب اسم القناة لاختيار الأجزاء التي يتخطاها SponsorBlock في تلك القناة. يجب أن يكون SponsorBlock مفعّلاً."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "ملفات SponsorBlock لكل قناة"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "عند الرجوع إلى داخل مقطع سبق تخطيه يتم تشغيله. وإذا وصل الفيديو إليه من موضع أسبق فسيظل يتخطاه."
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "تشغيل المقاطع عند الرجوع إليها"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "التخطي مرة واحدة, إرجاع الرعاية, مشاهدة الجزء المتخطى"
   },
   "feature_scrollToPlayer_desc": {
     "message": "التمرير تلقائياً إلى أعلى الصفحة عند الانتقال إلى فيديو جديد"

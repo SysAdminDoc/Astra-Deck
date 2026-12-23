@@ -183,6 +183,9 @@
             _barSegments: [],
             _barSegmentOf: new WeakMap(),
             _keptSegments: new Set(),
+            _skippedSegments: new Set(),
+            _rewoundInto: new Set(),
+            _landedAt: null,
             _barPointerDownX: null,
             _barObserver: null,
             _reloadTimer: null,
@@ -501,7 +504,7 @@
                 if (!videoId || videoId === this._videoId) return;
                 this._videoId = videoId;
                 this._segments = [];
-                this._keptSegments.clear();
+                this._forgetPlayback();
                 this._clearBarSegments();
                 const gen = this._generation;
                 const fetched = await this._fetchSegments(videoId);
@@ -536,6 +539,7 @@
                 if (!video || video.paused) return;
                 const currentTime = video.currentTime;
                 const enabledCats = this._getEnabledCategories();
+                const landing = this._landingPoints(enabledCats, video);
                 for (const seg of this._segments) {
                     if (!enabledCats.includes(seg.category)) continue;
                     // v3.20.1: poi_highlight is a jump-to marker per the
@@ -543,9 +547,12 @@
                     // on the progress bar (handled by _renderBarSegments),
                     // but never auto-advance past it.
                     if (seg.category === 'poi_highlight') continue;
-                    if (this._isKeptSegment(seg)) continue;
-                    const [start, end] = seg.segment;
+                    if (this._isKeptSegment(seg) || this._isReplaying(seg, video)) continue;
+                    const [start] = seg.segment;
+                    const end = landing(seg);
                     if (currentTime >= start && currentTime < end - 0.3) {
+                        this._skippedSegments.add(this._segmentKey(seg));
+                        this._landedAt = end;
                         video.currentTime = end;
                         DebugManager.log('SponsorBlock', `Skipped ${seg.category}: ${start.toFixed(1)}s -> ${end.toFixed(1)}s`);
                         // Skip notification removed — toasts over the video are distracting.
@@ -588,6 +595,59 @@
 
             _isKeptSegment(seg) {
                 return this._keptSegments.has(this._segmentKey(seg));
+            },
+
+            // Where the skip out of a segment lands: its end, or a moment before
+            // it so the first word that follows isn't cut off. Half of a short
+            // segment is the most that gets played. There's no word to catch when
+            // another skipped segment follows right away or the video is over.
+            _landingPoints(enabledCats, video) {
+                const wanted = Number(appState.settings.sbLandEarly) || 0;
+                if (!(wanted > 0)) return (seg) => seg.segment[1];
+                const skipped = this._segments.filter((seg) => enabledCats.includes(seg.category)
+                    && !this._isPointSegment(seg) && !this._isKeptSegment(seg));
+                return (seg) => {
+                    const [start, end] = seg.segment;
+                    const early = Math.min(wanted, (end - start) / 2);
+                    const goesOn = skipped.some(({ segment }) => segment[0] <= end + 1 && segment[1] > end + early);
+                    return goesOn || end >= video.duration - 0.5 ? end : end - early;
+                };
+            },
+
+            // With "Play Segments You Rewind Into" on, a segment that was skipped
+            // once plays when someone seeks into it. Until a seek has settled
+            // there's no telling where it went, so nothing is skipped.
+            _isReplaying(seg, video) {
+                return appState.settings.sbReplayRewound === true
+                    && (video.seeking === true || this._rewoundInto.has(this._segmentKey(seg)));
+            },
+
+            // Only the last seek counts: stepping back through a segment to
+            // something before it isn't asking to see it. Segments that overlap
+            // play as one, or a self promotion inside a sponsor read would cut in.
+            _noteSeek(video) {
+                if (this._isAdPlaying()) return;
+                const time = video.currentTime;
+                const ownSkip = this._landedAt !== null && Math.abs(time - this._landedAt) < 0.5;
+                this._landedAt = null;
+                this._rewoundInto.clear();
+                if (ownSkip) return;
+                const enabledCats = this._getEnabledCategories();
+                const ahead = this._segments.filter((seg) => enabledCats.includes(seg.category) && seg.segment[1] > time);
+                const inside = ahead.filter((seg) => seg.segment[0] <= time && this._skippedSegments.has(this._segmentKey(seg)));
+                let until = Math.max(...inside.map(({ segment }) => segment[1]));
+                for (const seg of ahead.sort((a, b) => a.segment[0] - b.segment[0])) {
+                    if (seg.segment[0] >= until) break;
+                    this._rewoundInto.add(this._segmentKey(seg));
+                    until = Math.max(until, seg.segment[1]);
+                }
+            },
+
+            _forgetPlayback() {
+                this._keptSegments.clear();
+                this._skippedSegments.clear();
+                this._rewoundInto.clear();
+                this._landedAt = null;
             },
 
             // Clicking a segment on the progress bar means "show me this": YouTube
@@ -651,6 +711,7 @@
                 const currentTime = video.currentTime;
                 const rate = video.playbackRate || 1;
                 const enabledCats = this._getEnabledCategories();
+                const landing = this._landingPoints(enabledCats, video);
                 let minDelay = Infinity;
                 for (const seg of this._segments) {
                     if (!enabledCats.includes(seg.category)) continue;
@@ -658,9 +719,9 @@
                     // target. Excluding here mirrors _checkSkip so we don't
                     // schedule timers that get immediately rejected.
                     if (seg.category === 'poi_highlight') continue;
-                    if (this._isKeptSegment(seg)) continue;
-                    const [start, end] = seg.segment;
-                    if (currentTime >= start && currentTime < end - 0.3) {
+                    if (this._isKeptSegment(seg) || this._isReplaying(seg, video)) continue;
+                    const [start] = seg.segment;
+                    if (currentTime >= start && currentTime < landing(seg) - 0.3) {
                         // Already inside a segment — skip immediately
                         minDelay = 0;
                         break;
@@ -1183,6 +1244,7 @@
                 };
                 this._seekHandler = (event) => {
                     if (!isMainVideoEvent(event)) return;
+                    if (event.type === 'seeked') self._noteSeek(event.target);
                     self._scheduleNextSkip();
                     self._noteAntiAdblockEvent('seeked');
                 };
@@ -1300,7 +1362,7 @@
                 this._styleEl?.remove();
                 this._cache = null;
                 this._segments = [];
-                this._keptSegments.clear();
+                this._forgetPlayback();
                 this._barPointerDownX = null;
                 this._videoId = null;
             }

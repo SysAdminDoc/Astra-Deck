@@ -4950,11 +4950,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "Sponsoren überspringen"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "Spielt den letzten Moment jedes übersprungenen Abschnitts ab, damit das erste Wort danach nicht abgeschnitten wird."
+  },
+  "feature_sbLandEarly_name": {
+    "message": "Etwas früher weiterspielen"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "Puffer beim Überspringen, früher landen, erstes Wort abgeschnitten"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "Fügt neben dem Kanalnamen eine Schaltfläche hinzu, mit der du festlegst, welche Teile SponsorBlock bei diesem Kanal überspringt. SponsorBlock muss eingeschaltet sein."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "SponsorBlock Pro-Kanal-Profile"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "Springst du in einen bereits übersprungenen Abschnitt zurück, wird er abgespielt. Läuft das Video von früher darauf zu, wird er weiterhin übersprungen."
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "Beim Zurückspulen Abschnitte abspielen"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "nur einmal überspringen, Sponsor zurückspulen, übersprungene Stelle ansehen"
   },
   "feature_scrollToPlayer_desc": {
     "message": "Scrollt automatisch zum Seitenanfang, wenn zu einem neuen Video navigiert wird"

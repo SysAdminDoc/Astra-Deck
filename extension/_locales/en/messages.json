@@ -4971,11 +4971,29 @@
   "feature_sbCat_sponsor_name": {
     "message": "Skip Sponsors"
   },
+  "feature_sbLandEarly_desc": {
+    "message": "Plays the last moment of each skipped segment, so the first word after it isn't cut off."
+  },
+  "feature_sbLandEarly_name": {
+    "message": "Resume a Moment Early"
+  },
+  "feature_sbLandEarly_search": {
+    "message": "skip buffer, land early, sponsor cuts first word"
+  },
   "feature_sbPerChannelProfiles_desc": {
     "message": "Adds a button next to the channel name where you pick which parts SponsorBlock skips on that channel. SponsorBlock has to be on."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "SponsorBlock Per-Channel Profiles"
+  },
+  "feature_sbReplayRewound_desc": {
+    "message": "Once a segment was skipped, going back into it plays it. Playing up to it from earlier still skips it."
+  },
+  "feature_sbReplayRewound_name": {
+    "message": "Play Segments You Rewind Into"
+  },
+  "feature_sbReplayRewound_search": {
+    "message": "skip once, rewind sponsor, watch skipped part again"
   },
   "feature_scrollToPlayer_desc": {
     "message": "Automatically scrolls to the top of the page when navigating to a new video"
