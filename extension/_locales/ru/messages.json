@@ -158,6 +158,9 @@
   "altFrontendOpenBtn": {
     "message": "Открыть во внешнем сервисе"
   },
+  "alternativeFrontendTextFormat": {
+    "message": "Укажите один полный адрес, который начинается с https://."
+  },
   "antiAdblockEvidenceTpl": {
     "message": "Селектор: {selector} · Воспроизведение: {state}"
   },
@@ -635,6 +638,21 @@
   },
   "channelSubCountTitleTpl": {
     "message": "Подписчики канала: {count}"
+  },
+  "channelTabLive": {
+    "message": "Трансляции"
+  },
+  "channelTabPlaylists": {
+    "message": "Плейлисты"
+  },
+  "channelTabPodcasts": {
+    "message": "Подкасты"
+  },
+  "channelTabPosts": {
+    "message": "Записи"
+  },
+  "channelTabVideos": {
+    "message": "Видео"
   },
   "chapterNavLastChapter": {
     "message": "Последняя глава"
@@ -2401,6 +2419,15 @@
   "feature_aiVideoSummary_name": {
     "message": "AI-резюме видео"
   },
+  "feature_alternativeFrontendInstance_desc": {
+    "message": "Сайт, на котором кнопка открывает видео. Оставьте пустым, чтобы использовать yewtu.be."
+  },
+  "feature_alternativeFrontendInstance_name": {
+    "message": "Адрес альтернативного фронтенда"
+  },
+  "feature_alternativeFrontendInstance_search": {
+    "message": "Invidious, Piped, экземпляр, сервер"
+  },
   "feature_alwaysShowProgressBar_desc": {
     "message": "Полоса прогресса видео всегда видна, а не скрывается при бездействии"
   },
@@ -2614,6 +2641,15 @@
   "feature_autoSkipChapters_name": {
     "message": "Автопропуск глав"
   },
+  "feature_autoSubtitleLang_desc": {
+    "message": "Коды языков субтитров, которые нужно включать, начиная с самого желаемого. Оставьте пустым, чтобы сохранить выбор YouTube."
+  },
+  "feature_autoSubtitleLang_name": {
+    "message": "Языки субтитров"
+  },
+  "feature_autoSubtitleLang_search": {
+    "message": "язык субтитров, предпочитаемые субтитры"
+  },
   "feature_autoSubtitlesWhenMuted_desc": {
     "message": "Автоматически включать субтитры, пока звук видео отключён, и возвращать прежнее состояние при включении звука"
   },
@@ -2670,6 +2706,15 @@
   },
   "feature_channelAgeDisplay_name": {
     "message": "Отображение возраста видео"
+  },
+  "feature_channelLandingTab_desc": {
+    "message": "Канал без такой вкладки откроется на вкладке «Видео»."
+  },
+  "feature_channelLandingTab_name": {
+    "message": "Вкладка при открытии канала"
+  },
+  "feature_channelLandingTab_search": {
+    "message": "вкладка канала, вкладка по умолчанию"
   },
   "feature_channelLengthSort_desc": {
     "message": "Добавляет пункт «Длительность» в меню сортировки на вкладке «Видео» канала. При выборе загружаются все видео, и самые длинные идут первыми."
@@ -3188,7 +3233,7 @@
     "message": "Журнал диагностических ошибок"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "Напоминания о перерывах через каждые N минут воспроизведения и дополнительный дневной лимит времени просмотра. Таймеры сохраняются при переходах внутри SPA."
+    "message": "Напоминает о перерывах во время просмотра и сообщает, когда дневной лимит исчерпан."
   },
   "feature_digitalWellbeing_name": {
     "message": "Цифровое благополучие"
@@ -3312,6 +3357,24 @@
   },
   "feature_dualSubtitleLanguage_name": {
     "message": "Язык вторых субтитров"
+  },
+  "feature_dwBreakIntervalMin_desc": {
+    "message": "Сколько минут просмотра проходит до следующего напоминания о перерыве. 0 отключает напоминания."
+  },
+  "feature_dwBreakIntervalMin_name": {
+    "message": "Интервал напоминаний о перерыве"
+  },
+  "feature_dwBreakIntervalMin_search": {
+    "message": "сделать перерыв, напоминание, отдых"
+  },
+  "feature_dwDailyCapMin_desc": {
+    "message": "Сколько минут в день вы хотите смотреть. Astra Deck сообщит, когда вы их наберёте. 0 снимает лимит."
+  },
+  "feature_dwDailyCapMin_name": {
+    "message": "Дневной лимит просмотра"
+  },
+  "feature_dwDailyCapMin_search": {
+    "message": "экранное время, ограничение времени, лимит в день"
   },
   "feature_elementZapper_desc": {
     "message": "Нажмите на полку, панель или рекламный блок, чтобы скрыть его и не показывать в дальнейшем."
@@ -4258,7 +4321,7 @@
     "message": "чёрный фон, чисто чёрный, AMOLED, тёмный режим"
   },
   "feature_openInAlternativeFrontend_desc": {
-    "message": "Добавляет кнопку рядом с плеером для открытия текущего видео в настроенном альтернативном фронтенде (Invidious / Piped / FreeTube). Экземпляр по умолчанию — yewtu.be; изменяется через настройку alternativeFrontendInstance."
+    "message": "Добавляет рядом с плеером кнопку, которая открывает видео на другом сайте, например на сервере Invidious или Piped."
   },
   "feature_openInAlternativeFrontend_name": {
     "message": "Открыть в альтернативном фронтенде"
@@ -4268,6 +4331,15 @@
   },
   "feature_openInNewTab_name": {
     "message": "Открывать видео в новой вкладке"
+  },
+  "feature_openThumbnailButton_desc": {
+    "message": "Добавляет рядом кнопку, которая открывает миниатюру в полном размере."
+  },
+  "feature_openThumbnailButton_name": {
+    "message": "Кнопка открытия миниатюры"
+  },
+  "feature_openThumbnailButton_search": {
+    "message": "посмотреть миниатюру, полный размер"
   },
   "feature_pauseOtherTabs_desc": {
     "message": "При начале воспроизведения видео — приостановить YouTube во всех других вкладках"
@@ -4515,8 +4587,44 @@
   "feature_preventAutoplay_search": {
     "message": "автовоспроизведение, автоплей, запуск на паузе, видео запускается само"
   },
+  "feature_qualityDefaultBackground_desc": {
+    "message": "Качество, пока открыта другая вкладка. Низкое экономит трафик, если вы только слушаете."
+  },
+  "feature_qualityDefaultBackground_name": {
+    "message": "Качество в фоновой вкладке"
+  },
+  "feature_qualityDefaultBackground_search": {
+    "message": "скрытая вкладка, экономия трафика, только слушать"
+  },
+  "feature_qualityDefaultEmbed_desc": {
+    "message": "Качество встроенного плеера YouTube, когда он открыт в отдельной вкладке."
+  },
+  "feature_qualityDefaultEmbed_name": {
+    "message": "Качество во встроенном плеере"
+  },
+  "feature_qualityDefaultFullscreen_desc": {
+    "message": "Качество, пока видео занимает весь экран."
+  },
+  "feature_qualityDefaultFullscreen_name": {
+    "message": "Качество в полноэкранном режиме"
+  },
+  "feature_qualityDefaultNormal_desc": {
+    "message": "Качество для обычного плеера. Если у видео такого нет, оно идёт в лучшем из доступных."
+  },
+  "feature_qualityDefaultNormal_name": {
+    "message": "Качество в обычном режиме"
+  },
+  "feature_qualityDefaultNormal_search": {
+    "message": "разрешение, качество видео, 1080p, 4K"
+  },
+  "feature_qualityDefaultTheater_desc": {
+    "message": "Качество, пока включён режим кинотеатра."
+  },
+  "feature_qualityDefaultTheater_name": {
+    "message": "Качество в режиме кинотеатра"
+  },
   "feature_qualityProfileMatrix_desc": {
-    "message": "Задайте разное качество по умолчанию для обычного режима / режима кинотеатра / полноэкранного режима / фонового режима / встроенного плеера. Мир ISOLATED определяет контекст и записывает data-ytkit-quality-context в <html>; мост мира MAIN повторно применяет подходящее качество через movie_player.setPlaybackQualityRange()."
+    "message": "Выберите своё качество для обычного плеера, режима кинотеатра, полноэкранного режима и фоновых вкладок."
   },
   "feature_qualityProfileMatrix_name": {
     "message": "Качество по контексту"
@@ -5064,6 +5172,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "Тень текста субтитров"
   },
+  "feature_subscriptionAiTags_desc": {
+    "message": "Щёлкните группу, удерживая Shift, чтобы получить теги от встроенного в Chrome ИИ. Названия видео не покидают ваш компьютер."
+  },
+  "feature_subscriptionAiTags_name": {
+    "message": "Теги ИИ для групп подписок"
+  },
   "feature_subscriptionGroups_desc": {
     "message": "Локальные группы уровня PocketTube для ленты подписок. Создавайте именованные группы, перетаскивайте каналы, сортируйте по дате/длительности/непросмотренным/новым с последнего визита. Данные групп хранятся в subscriptionGroupData (только локально); используйте Экспорт для резервного копирования. Импорт также читает подписки, экспортированные из Google Takeout или NewPipe."
   },
@@ -5379,8 +5493,17 @@
   "feature_watchTimeTracker_search": {
     "message": "экранное время, часы просмотра, сколько я смотрю"
   },
+  "feature_wheelSeekStepSec_desc": {
+    "message": "На сколько секунд сдвигает видео один щелчок колеса."
+  },
+  "feature_wheelSeekStepSec_name": {
+    "message": "Шаг перемотки колесом"
+  },
+  "feature_wheelSeekStepSec_search": {
+    "message": "секунд за щелчок, перемотка прокруткой"
+  },
   "feature_wheelSeek_desc": {
-    "message": "Прокручивайте колесо мыши над полосой прогресса для перемотки. Шаг по умолчанию 5 с (настраивается через wheelSeekStepSec). Прокрутка в других местах плеера по-прежнему управляет громкостью при включённой «Громкости колесом мыши»; функции не конфликтуют."
+    "message": "Крутите колесо мыши над полосой прогресса, чтобы перематывать видео. В остальных местах плеера громкость колесом мыши работает как прежде, если она включена."
   },
   "feature_wheelSeek_name": {
     "message": "Перемотка колесом"
@@ -6675,6 +6798,9 @@
   },
   "qt_transcriptViewer_name": {
     "message": "Боковая панель транскрипта"
+  },
+  "qualityProfileKeep": {
+    "message": "Не менять"
   },
   "queueClear": {
     "message": "Очистить"

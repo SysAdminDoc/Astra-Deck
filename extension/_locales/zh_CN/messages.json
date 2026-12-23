@@ -158,6 +158,9 @@
   "altFrontendOpenBtn": {
     "message": "在外部打开"
   },
+  "alternativeFrontendTextFormat": {
+    "message": "请填写一个以 https:// 开头的完整地址。"
+  },
   "antiAdblockEvidenceTpl": {
     "message": "选择器：{selector} · 播放：{state}"
   },
@@ -635,6 +638,21 @@
   },
   "channelSubCountTitleTpl": {
     "message": "频道订阅者：{count}"
+  },
+  "channelTabLive": {
+    "message": "直播"
+  },
+  "channelTabPlaylists": {
+    "message": "播放列表"
+  },
+  "channelTabPodcasts": {
+    "message": "播客"
+  },
+  "channelTabPosts": {
+    "message": "帖子"
+  },
+  "channelTabVideos": {
+    "message": "视频"
   },
   "chapterNavLastChapter": {
     "message": "已是最后一章"
@@ -2401,6 +2419,15 @@
   "feature_aiVideoSummary_name": {
     "message": "AI 视频摘要"
   },
+  "feature_alternativeFrontendInstance_desc": {
+    "message": "按钮打开视频时使用的网站。留空则使用 yewtu.be。"
+  },
+  "feature_alternativeFrontendInstance_name": {
+    "message": "替代前端地址"
+  },
+  "feature_alternativeFrontendInstance_search": {
+    "message": "Invidious, Piped, 实例, 服务器"
+  },
   "feature_alwaysShowProgressBar_desc": {
     "message": "始终显示视频进度条，而非闲置时自动隐藏"
   },
@@ -2614,6 +2641,15 @@
   "feature_autoSkipChapters_name": {
     "message": "自动跳过章节"
   },
+  "feature_autoSubtitleLang_desc": {
+    "message": "要开启的字幕的语言代码，最想要的放在最前面。留空则保留 YouTube 的选择。"
+  },
+  "feature_autoSubtitleLang_name": {
+    "message": "字幕语言"
+  },
+  "feature_autoSubtitleLang_search": {
+    "message": "字幕的语言, 首选字幕"
+  },
   "feature_autoSubtitlesWhenMuted_desc": {
     "message": "视频静音时自动开启字幕，取消静音后恢复之前的字幕状态"
   },
@@ -2670,6 +2706,15 @@
   },
   "feature_channelAgeDisplay_name": {
     "message": "视频时间显示"
+  },
+  "feature_channelLandingTab_desc": {
+    "message": "没有此标签页的频道会打开“视频”。"
+  },
+  "feature_channelLandingTab_name": {
+    "message": "打开频道时显示的标签页"
+  },
+  "feature_channelLandingTab_search": {
+    "message": "频道页标签页, 默认标签页"
   },
   "feature_channelLengthSort_desc": {
     "message": "在频道“视频”标签页的排序菜单中添加“时长”。选择后会加载全部视频，并把最长的排在最前面。"
@@ -3188,7 +3233,7 @@
     "message": "诊断错误日志"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "每 N 分钟播放期间的休息提醒 + 可选的每日观看时间上限。计时器在 SPA 导航间保持。"
+    "message": "观看时提醒你休息，并在达到当天上限时告诉你。"
   },
   "feature_digitalWellbeing_name": {
     "message": "数字健康"
@@ -3312,6 +3357,24 @@
   },
   "feature_dualSubtitleLanguage_name": {
     "message": "第二字幕语言"
+  },
+  "feature_dwBreakIntervalMin_desc": {
+    "message": "观看多少分钟后再次提醒休息。设为 0 则不提醒。"
+  },
+  "feature_dwBreakIntervalMin_name": {
+    "message": "休息提醒间隔"
+  },
+  "feature_dwBreakIntervalMin_search": {
+    "message": "休息一下, 提醒, 暂停"
+  },
+  "feature_dwDailyCapMin_desc": {
+    "message": "你每天想看多少分钟。看满时 Astra Deck 会提醒你。设为 0 则没有上限。"
+  },
+  "feature_dwDailyCapMin_name": {
+    "message": "每日观看时长上限"
+  },
+  "feature_dwDailyCapMin_search": {
+    "message": "屏幕使用时间, 时间限制, 每日上限"
   },
   "feature_elementZapper_desc": {
     "message": "点击某个分区、面板或推广内容即可隐藏，并持续隐藏。"
@@ -4258,7 +4321,7 @@
     "message": "纯黑背景, 纯黑, AMOLED, 深色模式"
   },
   "feature_openInAlternativeFrontend_desc": {
-    "message": "在播放器旁添加按钮，在配置的替代前端（Invidious / Piped / FreeTube）中打开当前视频。默认实例为 yewtu.be；可通过 alternativeFrontendInstance 设置更改。"
+    "message": "在播放器旁添加一个按钮，用其他网站（例如 Invidious 或 Piped 服务器）打开视频。"
   },
   "feature_openInAlternativeFrontend_name": {
     "message": "在替代前端中打开"
@@ -4268,6 +4331,15 @@
   },
   "feature_openInNewTab_name": {
     "message": "在新标签页中打开视频"
+  },
+  "feature_openThumbnailButton_desc": {
+    "message": "在旁边添加一个按钮，以完整尺寸打开缩略图。"
+  },
+  "feature_openThumbnailButton_name": {
+    "message": "打开缩略图按钮"
+  },
+  "feature_openThumbnailButton_search": {
+    "message": "查看缩略图, 原图"
   },
   "feature_pauseOtherTabs_desc": {
     "message": "当视频开始播放时，暂停所有其他标签页中的 YouTube"
@@ -4515,8 +4587,44 @@
   "feature_preventAutoplay_search": {
     "message": "自动播放, 暂停启动, 视频自己播放"
   },
+  "feature_qualityDefaultBackground_desc": {
+    "message": "你在看其他标签页时使用的画质。只听声音时，低画质可以节省流量。"
+  },
+  "feature_qualityDefaultBackground_name": {
+    "message": "后台标签页画质"
+  },
+  "feature_qualityDefaultBackground_search": {
+    "message": "隐藏的标签页, 节省流量, 只听"
+  },
+  "feature_qualityDefaultEmbed_desc": {
+    "message": "YouTube 嵌入式播放器单独在一个标签页中打开时使用的画质。"
+  },
+  "feature_qualityDefaultEmbed_name": {
+    "message": "嵌入式播放器画质"
+  },
+  "feature_qualityDefaultFullscreen_desc": {
+    "message": "视频占满屏幕时使用的画质。"
+  },
+  "feature_qualityDefaultFullscreen_name": {
+    "message": "全屏画质"
+  },
+  "feature_qualityDefaultNormal_desc": {
+    "message": "普通播放器使用的画质。如果视频没有这么高的画质，就用它最好的画质播放。"
+  },
+  "feature_qualityDefaultNormal_name": {
+    "message": "默认视图画质"
+  },
+  "feature_qualityDefaultNormal_search": {
+    "message": "分辨率, 视频画质, 1080p, 4K"
+  },
+  "feature_qualityDefaultTheater_desc": {
+    "message": "影院模式开启时使用的画质。"
+  },
+  "feature_qualityDefaultTheater_name": {
+    "message": "影院模式画质"
+  },
   "feature_qualityProfileMatrix_desc": {
-    "message": "为普通 / 影院模式 / 全屏 / 后台 / 嵌入这几种情境分别设置不同的默认画质。ISOLATED 环境检测情境并在 <html> 上写入 data-ytkit-quality-context；MAIN 环境的桥接再通过 movie_player.setPlaybackQualityRange() 重新应用对应的画质。"
+    "message": "为普通播放器、影院模式、全屏和后台标签页分别选择画质。"
   },
   "feature_qualityProfileMatrix_name": {
     "message": "按场景画质"
@@ -5064,6 +5172,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "字幕文字阴影"
   },
+  "feature_subscriptionAiTags_desc": {
+    "message": "按住 Shift 点击某个组，即可让 Chrome 内置的 AI 为它生成标签。视频标题不会离开你的电脑。"
+  },
+  "feature_subscriptionAiTags_name": {
+    "message": "订阅组的 AI 标签"
+  },
   "feature_subscriptionGroups_desc": {
     "message": "PocketTube 级别的本地订阅分组。创建命名分组、拖入频道、按日期/时长/未观看/上次访问以来的新内容排序。分组数据存储在 subscriptionGroupData 中（仅本地）；使用导出进行备份。导入也能读取从 Google Takeout 或 NewPipe 导出的订阅。"
   },
@@ -5379,8 +5493,17 @@
   "feature_watchTimeTracker_search": {
     "message": "屏幕时间, 观看时长, 看了多久"
   },
+  "feature_wheelSeekStepSec_desc": {
+    "message": "滚轮每滚动一格，视频移动多少秒。"
+  },
+  "feature_wheelSeekStepSec_name": {
+    "message": "滚轮快进步长"
+  },
+  "feature_wheelSeekStepSec_search": {
+    "message": "每格秒数, 滚动快进"
+  },
   "feature_wheelSeek_desc": {
-    "message": "在进度条上滚动鼠标滚轮以快进/快退。步进默认 5 秒（可通过 wheelSeekStepSec 配置）。在播放器其他位置滚动仍然驱动滚轮音量（如已开启）；两个功能互不冲突。"
+    "message": "在进度条上滚动鼠标滚轮即可前进或后退。在播放器的其他位置，如果滚轮音量已开启，它仍然有效。"
   },
   "feature_wheelSeek_name": {
     "message": "滚轮快进"
@@ -6675,6 +6798,9 @@
   },
   "qt_transcriptViewer_name": {
     "message": "字幕侧边栏"
+  },
+  "qualityProfileKeep": {
+    "message": "不更改"
   },
   "queueClear": {
     "message": "清除"

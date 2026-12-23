@@ -2596,7 +2596,7 @@ function buildSettingsPanel() {
                 justify-self: end;
                 align-self: start;
                 top: 8px;
-                inset-inline-end: 8px;
+                inset-inline-end: 0;
                 min-height: 22px;
                 padding: 0 8px;
                 border-radius: 6px;
@@ -2608,7 +2608,8 @@ function buildSettingsPanel() {
             }
             #ytkit-settings-panel .ytkit-feature-card[data-changed="1"] { position: relative; }
             #ytkit-settings-panel .ytkit-feature-card[data-changed="1"] .ytkit-card-reset { display: inline-flex; align-items: center; }
-            #ytkit-settings-panel .ytkit-feature-card[data-changed="1"] > .ytkit-feature-main { padding-inline-end: 56px; }
+            /* Room for the longest translated word, "Zurücksetzen" at 84px. */
+            #ytkit-settings-panel .ytkit-feature-card[data-changed="1"] > .ytkit-feature-main { padding-inline-end: 94px; }
             html:not([dark]) #ytkit-settings-panel .ytkit-card-reset {
                 border-color: rgba(15,23,42,0.18);
                 background: rgba(15,23,42,0.04);

@@ -49,7 +49,7 @@ test('every icon a feature or category names exists in ICONS', () => {
     const missing = [];
     for (const file of sourceFiles()) {
         const source = fs.readFileSync(file, 'utf8');
-        for (const match of source.matchAll(/^\s+icon: '([^']+)'/gm)) {
+        for (const match of source.matchAll(/\bicon:\s*'([^']+)'/g)) {
             if (typeof icons[match[1]] !== 'function') {
                 missing.push(`${path.relative(EXTENSION, file)}: ${match[1]}`);
             }

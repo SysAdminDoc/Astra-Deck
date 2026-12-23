@@ -1829,6 +1829,132 @@ test('a text box refuses what its setting would ignore, says why, and puts the l
     });
 });
 
+// Settings only the popup could change, each now under the feature that reads it.
+const POPUP_ONLY_ROWS = {
+    qualityDefaultNormal: 'qualityProfileMatrix',
+    qualityDefaultTheater: 'qualityProfileMatrix',
+    qualityDefaultFullscreen: 'qualityProfileMatrix',
+    qualityDefaultBackground: 'qualityProfileMatrix',
+    qualityDefaultEmbed: 'qualityProfileMatrix',
+    dwBreakIntervalMin: 'digitalWellbeing',
+    dwDailyCapMin: 'digitalWellbeing',
+    wheelSeekStepSec: 'wheelSeek',
+    alternativeFrontendInstance: 'openInAlternativeFrontend',
+    autoSubtitleLang: 'autoSubtitles',
+    channelLandingTab: 'redirectToVideosTab',
+    openThumbnailButton: 'downloadThumbnail',
+    subscriptionAiTags: 'subscriptionGroups'
+};
+
+function popupOnlyRows(globals = {}) {
+    const { loadFeature, loadDeclarations } = require('../helpers/monolith');
+    const { qualityProfileChoices } = loadDeclarations(['qualityProfileChoices'], { t: (_key, fallback) => fallback });
+    return Object.keys(POPUP_ONLY_ROWS).map((id) => loadFeature(id, { qualityProfileChoices, getFeatureById: () => null, ...globals }));
+}
+
+test('each setting that was popup only has its row, control and limits under its feature', async () => {
+    const { findSettingEntry } = require('../../extension/core/settings-schema');
+    const { createPolicyProfile } = require('../../extension/core/policy-profile');
+    const messages = require('../../extension/_locales/en/messages.json');
+    const rows = popupOnlyRows();
+    const parents = [...new Set(Object.values(POPUP_ONLY_ROWS))]
+        .map((id) => ({ id, name: id, description: '', group: rows.find((row) => row.parentId === id).group, type: 'checkbox' }));
+    const settings = { ...require('../../extension/default-settings.json') };
+    for (const { id } of parents) settings[id] = true;
+    const defaults = { ...settings };
+    const placed = await buildRealPanel([...parents, ...rows], settings, {
+        core: { createPolicyProfile },
+        deps: {
+            _i18n: { overrideLocale: 'de' },
+            getFeatureDescription: (feature) => feature?.description || '',
+            settingsManager: { defaults, save: async () => ({ ok: true }) }
+        },
+        async act(doc, runtime) {
+            runtime.attachUIEventListeners();
+            doc.body.classList.add(PANEL_OPEN_CLASS);
+            doc.dispatchEvent = () => true;
+            const card = (id) => doc.querySelectorAll('.ytkit-feature-card').find((node) => node.dataset.featureId === id);
+            for (const row of rows) {
+                const entry = findSettingEntry(row.id);
+                assert.equal(row.name, messages[`feature_${row.id}_name`].message, row.id);
+                assert.equal(row.description, messages[`feature_${row.id}_desc`].message, row.id);
+                if (entry.enum) {
+                    const select = card(row.id).querySelector('.ytkit-select');
+                    assert.deepEqual(select.children.map((option) => option.value).sort(), [...entry.enum].sort(), row.id);
+                } else if (entry.type === 'number') {
+                    const slider = card(row.id).querySelector('.ytkit-range');
+                    assert.ok(slider.min >= entry.min && slider.max <= entry.max, `${row.id} stays inside what the setting takes`);
+                    assert.ok(slider.value >= slider.min && slider.value <= slider.max);
+                    assert.equal((slider.value - slider.min) % slider.step, 0, `${row.id} can be put back on its default`);
+                } else if (entry.type === 'boolean') {
+                    assert.ok(card(row.id).querySelector('.ytkit-feature-cb'), row.id);
+                } else {
+                    const box = card(row.id).querySelector('.ytkit-input');
+                    assert.equal(box.value, entry.defaultValue);
+                    assert.equal(box.maxLength, entry.maxLength);
+                }
+            }
+
+            const type = (id, value) => {
+                const box = doc.getElementById(`ytkit-input-${id}`);
+                box.value = value;
+                for (const handler of doc.listeners.get('input')) handler({ type: 'input', target: box });
+                return box;
+            };
+            const leave = (box) => {
+                doc.activeElement = null;
+                box.dispatchEvent({ type: 'blur' });
+                return doc.getElementById(box.getAttribute('aria-describedby')).textContent;
+            };
+            type('autoSubtitleLang', 'es, pt-BR');
+            assert.equal(settings.autoSubtitleLang, 'es, pt-BR');
+            assert.equal(leave(type('autoSubtitleLang', 'es, pt-BR, my language')),
+                '“my language” wasn\'t saved. Use language codes like en, es or pt-BR.');
+            assert.equal(settings.autoSubtitleLang, 'es, pt-BR');
+            assert.equal(leave(type('alternativeFrontendInstance', 'https://invidious.example')), '');
+            for (const bad of ['http://invidious.example', 'javascript:alert(1)', 'https://a.example\nhttps://b.example']) {
+                assert.match(leave(type('alternativeFrontendInstance', bad)), /wasn't saved\. Use one full address/);
+                assert.equal(settings.alternativeFrontendInstance, 'https://invidious.example');
+            }
+
+            const search = async (value) => {
+                const box = doc.getElementById('ytkit-search');
+                box.value = value;
+                for (const handler of doc.listeners.get('input')) handler({ type: 'input', target: box });
+                await new Promise((resolve) => setTimeout(resolve, 260));
+                return doc.querySelectorAll('.ytkit-feature-card').filter((node) => !node.hidden).map((node) => node.dataset.featureId);
+            };
+            for (const row of rows) assert.ok((await search(row.name)).includes(row.id), `"${row.name}" finds its row`);
+        }
+    });
+    for (const [id, parent] of Object.entries(POPUP_ONLY_ROWS)) {
+        assert.equal(placed[id]?.length, 1, id);
+        assert.equal(placed[id][0].under, parent, id);
+    }
+});
+
+test('changing one of those rows reaches a feature that is already running', () => {
+    const calls = [];
+    const parents = {
+        qualityProfileMatrix: { _initialized: true, _publishContext: () => calls.push('quality') },
+        downloadThumbnail: { _initialized: true, _syncOpenButton: () => calls.push('thumbnail') },
+        openInAlternativeFrontend: { _initialized: true, _refreshButton: () => calls.push('frontend') },
+        subscriptionGroups: { _initialized: true, _toolbar: { isConnected: true }, _renderToolbar: () => calls.push('groups') }
+    };
+    const rows = popupOnlyRows({ getFeatureById: (id) => parents[id] || null });
+    const row = (id) => rows.find((entry) => entry.id === id);
+    row('qualityDefaultNormal').init();
+    row('alternativeFrontendInstance').init();
+    // A switch is told both ways, a choice only when it's set.
+    for (const id of ['openThumbnailButton', 'subscriptionAiTags']) { row(id).init(); row(id).destroy(); }
+    assert.deepEqual(calls, ['quality', 'frontend', 'thumbnail', 'thumbnail', 'groups', 'groups']);
+
+    calls.length = 0;
+    for (const parent of Object.values(parents)) { parent._initialized = false; delete parent._toolbar; }
+    for (const entry of rows) { entry.init(); entry.destroy(); }
+    assert.deepEqual(calls, [], 'a feature that is off stays off');
+});
+
 test('a wide search names its best matches, and each one leads to its card', async () => {
     require('../../extension/core/settings-schema');
     const features = Array.from({ length: 7 }, (_unused, index) => ({

@@ -158,6 +158,9 @@
   "altFrontendOpenBtn": {
     "message": "Abrir fuera"
   },
+  "alternativeFrontendTextFormat": {
+    "message": "Usa una sola dirección completa que empiece por https://."
+  },
   "antiAdblockEvidenceTpl": {
     "message": "Selector: {selector} · Reproducción: {state}"
   },
@@ -635,6 +638,21 @@
   },
   "channelSubCountTitleTpl": {
     "message": "Suscriptores del canal: {count}"
+  },
+  "channelTabLive": {
+    "message": "En directo"
+  },
+  "channelTabPlaylists": {
+    "message": "Listas de reproducción"
+  },
+  "channelTabPodcasts": {
+    "message": "Pódcasts"
+  },
+  "channelTabPosts": {
+    "message": "Publicaciones"
+  },
+  "channelTabVideos": {
+    "message": "Videos"
   },
   "chapterNavLastChapter": {
     "message": "Último capítulo"
@@ -2401,6 +2419,15 @@
   "feature_aiVideoSummary_name": {
     "message": "Resumen AI del video"
   },
+  "feature_alternativeFrontendInstance_desc": {
+    "message": "El sitio donde el botón abre los videos. Déjalo vacío para usar yewtu.be."
+  },
+  "feature_alternativeFrontendInstance_name": {
+    "message": "Dirección del frontend alternativo"
+  },
+  "feature_alternativeFrontendInstance_search": {
+    "message": "Invidious, Piped, instancia, servidor"
+  },
   "feature_alwaysShowProgressBar_desc": {
     "message": "Mantener la barra de progreso del video visible en todo momento en lugar de ocultarla al estar inactivo"
   },
@@ -2614,6 +2641,15 @@
   "feature_autoSkipChapters_name": {
     "message": "Saltar capítulos automáticamente"
   },
+  "feature_autoSubtitleLang_desc": {
+    "message": "Códigos de idioma de los subtítulos que se activan, con tu primera opción delante. Déjalo vacío para mantener la elección de YouTube."
+  },
+  "feature_autoSubtitleLang_name": {
+    "message": "Idiomas de los subtítulos"
+  },
+  "feature_autoSubtitleLang_search": {
+    "message": "idioma de subtítulos, subtítulos preferidos"
+  },
   "feature_autoSubtitlesWhenMuted_desc": {
     "message": "Activa los subtítulos automáticamente mientras el video está silenciado y restaura el estado anterior al reactivar el sonido"
   },
@@ -2670,6 +2706,15 @@
   },
   "feature_channelAgeDisplay_name": {
     "message": "Mostrar antigüedad del video"
+  },
+  "feature_channelLandingTab_desc": {
+    "message": "Un canal que no tenga esta pestaña se abre en Videos."
+  },
+  "feature_channelLandingTab_name": {
+    "message": "Pestaña con la que se abren los canales"
+  },
+  "feature_channelLandingTab_search": {
+    "message": "pestaña del canal, pestaña predeterminada"
   },
   "feature_channelLengthSort_desc": {
     "message": "Añade Duración al menú de orden de la pestaña Vídeos de un canal. Al elegirla se cargan todos los vídeos y los más largos van primero."
@@ -3188,7 +3233,7 @@
     "message": "Registro de errores de diagnóstico"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "Te recuerda tomar un descanso cada N minutos de reproducción activa, con un límite diario opcional de tiempo de visualización. Los temporizadores siguen corriendo al pasar de una página de YouTube a otra."
+    "message": "Te recuerda tomar descansos mientras ves videos y te avisa cuando llegas a tu límite del día."
   },
   "feature_digitalWellbeing_name": {
     "message": "Bienestar digital"
@@ -3312,6 +3357,24 @@
   },
   "feature_dualSubtitleLanguage_name": {
     "message": "Idioma del segundo subtítulo"
+  },
+  "feature_dwBreakIntervalMin_desc": {
+    "message": "Cuántos minutos ves antes del siguiente aviso de descanso. Ponlo en 0 para no recibir avisos."
+  },
+  "feature_dwBreakIntervalMin_name": {
+    "message": "Intervalo entre descansos"
+  },
+  "feature_dwBreakIntervalMin_search": {
+    "message": "tomar un descanso, recordatorio, pausa"
+  },
+  "feature_dwDailyCapMin_desc": {
+    "message": "Cuántos minutos al día quieres ver. Astra Deck te avisa cuando llegas. Ponlo en 0 para no tener límite."
+  },
+  "feature_dwDailyCapMin_name": {
+    "message": "Límite diario de visionado"
+  },
+  "feature_dwDailyCapMin_search": {
+    "message": "tiempo de pantalla, límite de tiempo, tope diario"
   },
   "feature_elementZapper_desc": {
     "message": "Haz clic en un estante, panel o promoción para ocultarlo y que siga oculto."
@@ -4258,7 +4321,7 @@
     "message": "fondo negro, negro puro, AMOLED, modo oscuro"
   },
   "feature_openInAlternativeFrontend_desc": {
-    "message": "Agrega un botón junto al reproductor para abrir el video actual en tu frontend alternativo configurado (Invidious / Piped / FreeTube). La instancia predeterminada es yewtu.be; cámbiala en la configuración alternativeFrontendInstance."
+    "message": "Añade junto al reproductor un botón que abre el video en otro sitio, como un servidor de Invidious o Piped."
   },
   "feature_openInAlternativeFrontend_name": {
     "message": "Abrir en frontend alternativo"
@@ -4268,6 +4331,15 @@
   },
   "feature_openInNewTab_name": {
     "message": "Abrir videos en nueva pestaña"
+  },
+  "feature_openThumbnailButton_desc": {
+    "message": "Añade al lado un botón que abre la miniatura a tamaño completo."
+  },
+  "feature_openThumbnailButton_name": {
+    "message": "Botón para abrir la miniatura"
+  },
+  "feature_openThumbnailButton_search": {
+    "message": "ver miniatura, imagen a tamaño completo"
   },
   "feature_pauseOtherTabs_desc": {
     "message": "Cuando un video comienza a reproducirse, pausar YouTube en todas las demás pestañas"
@@ -4515,8 +4587,44 @@
   "feature_preventAutoplay_search": {
     "message": "reproducción automática, autoplay, empezar en pausa, vídeos que empiezan solos"
   },
+  "feature_qualityDefaultBackground_desc": {
+    "message": "Calidad mientras estás en otra pestaña. Una baja ahorra datos cuando solo escuchas."
+  },
+  "feature_qualityDefaultBackground_name": {
+    "message": "Calidad en segundo plano"
+  },
+  "feature_qualityDefaultBackground_search": {
+    "message": "pestaña oculta, ahorrar datos, solo audio"
+  },
+  "feature_qualityDefaultEmbed_desc": {
+    "message": "Calidad para el reproductor insertado de YouTube cuando está abierto en su propia pestaña."
+  },
+  "feature_qualityDefaultEmbed_name": {
+    "message": "Calidad en el reproductor insertado"
+  },
+  "feature_qualityDefaultFullscreen_desc": {
+    "message": "Calidad mientras el video ocupa toda la pantalla."
+  },
+  "feature_qualityDefaultFullscreen_name": {
+    "message": "Calidad en pantalla completa"
+  },
+  "feature_qualityDefaultNormal_desc": {
+    "message": "Calidad para el reproductor normal. Si un video no llega tan alto, se reproduce con la mejor que tenga."
+  },
+  "feature_qualityDefaultNormal_name": {
+    "message": "Calidad en la vista normal"
+  },
+  "feature_qualityDefaultNormal_search": {
+    "message": "resolución, calidad de video, 1080p, 4K"
+  },
+  "feature_qualityDefaultTheater_desc": {
+    "message": "Calidad mientras el modo cine está activado."
+  },
+  "feature_qualityDefaultTheater_name": {
+    "message": "Calidad en modo cine"
+  },
   "feature_qualityProfileMatrix_desc": {
-    "message": "Establece calidades predeterminadas distintas para los contextos normal / modo cine / pantalla completa / segundo plano / incrustado. El mundo ISOLATED detecta el contexto y escribe data-ytkit-quality-context en <html>; el puente del mundo MAIN vuelve a aplicar la calidad correspondiente mediante movie_player.setPlaybackQualityRange()."
+    "message": "Elige una calidad distinta para el reproductor normal, el modo cine, la pantalla completa y las pestañas en segundo plano."
   },
   "feature_qualityProfileMatrix_name": {
     "message": "Calidad por contexto"
@@ -5064,6 +5172,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "Sombra del texto de los subtítulos"
   },
+  "feature_subscriptionAiTags_desc": {
+    "message": "Haz clic en un grupo con Mayús pulsada para obtener etiquetas de la IA integrada de Chrome. Los títulos de los videos no salen de tu equipo."
+  },
+  "feature_subscriptionAiTags_name": {
+    "message": "Etiquetas de IA para grupos de suscripciones"
+  },
   "feature_subscriptionGroups_desc": {
     "message": "Grupos locales de nivel PocketTube para tu feed de suscripciones. Crea grupos con nombre, arrastra canales, ordena por fecha/duración/no vistos/nuevos desde la última visita. Los datos de grupos viven en subscriptionGroupData (solo local); usa Exportar para respaldarlo. La importación también lee las suscripciones que exportas desde Google Takeout o NewPipe."
   },
@@ -5379,8 +5493,17 @@
   "feature_watchTimeTracker_search": {
     "message": "tiempo de pantalla, horas vistas, cuánto tiempo veo"
   },
+  "feature_wheelSeekStepSec_desc": {
+    "message": "Cuántos segundos mueve el video cada paso de la rueda."
+  },
+  "feature_wheelSeekStepSec_name": {
+    "message": "Paso de la búsqueda con rueda"
+  },
+  "feature_wheelSeekStepSec_search": {
+    "message": "segundos por paso, avance con la rueda"
+  },
   "feature_wheelSeek_desc": {
-    "message": "Desplaza la rueda del mouse sobre la barra de progreso para avanzar/retroceder. El paso predeterminado es 5 s (configura mediante wheelSeekStepSec). Desplazar en otro lugar del reproductor sigue usando Volumen con rueda si está activado; las dos funciones no entran en conflicto."
+    "message": "Gira la rueda del mouse sobre la barra de progreso para moverte por el video. En el resto del reproductor, Volumen con rueda sigue funcionando si está activado."
   },
   "feature_wheelSeek_name": {
     "message": "Búsqueda con rueda"
@@ -6675,6 +6798,9 @@
   },
   "qt_transcriptViewer_name": {
     "message": "Barra lateral de transcripción"
+  },
+  "qualityProfileKeep": {
+    "message": "No cambiarla"
   },
   "queueClear": {
     "message": "Limpiar"

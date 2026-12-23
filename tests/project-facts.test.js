@@ -47,8 +47,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two
     // look presets 311, Restore Deleted Video Titles 312, shorts-controls 314,
-    // Comment Draft 315, and Hide Home Feed 316.
-    assert.equal(facts.featureIds.length, 316);
+    // Comment Draft 315, Hide Home Feed 316, and the 13 rows for settings
+    // only the popup used to show 329.
+    assert.equal(facts.featureIds.length, 329);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);

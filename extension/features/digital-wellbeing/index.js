@@ -27,7 +27,7 @@
         return {
             id: 'digitalWellbeing',
             name: t('feature_digitalWellbeing_name', 'Digital Wellbeing'),
-            description: t('feature_digitalWellbeing_desc', 'Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.'),
+            description: t('feature_digitalWellbeing_desc', 'Reminds you to take breaks while you watch, and tells you when you\'ve reached your limit for the day.'),
             group: 'Advanced',
             icon: 'clock',
             _timer: null,

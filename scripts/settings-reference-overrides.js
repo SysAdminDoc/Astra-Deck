@@ -5,14 +5,11 @@
 // reference uses canonical feature descriptions wherever they exist and falls
 // back to these source-audited explanations for the remaining entries.
 const PURPOSE_OVERRIDES = Object.freeze({
-    openThumbnailButton: 'Adds a View button beside the thumbnail download button that opens the full-size thumbnail in a new tab. It shares the download resolver, so a video with no max-res thumbnail opens the best one it has. Needs the Download Thumbnail Button feature on, since it sits beside it.',
-    channelLandingTab: 'Which channel tab "Channels to Videos Tab" opens. Applies only while that feature is on, and falls back to Videos when the channel does not carry the chosen tab.',
     selectorAutoRefresh: 'Checks once a day for an updated page-matching rule set, through the same signed fetch, digest verification and rollback the manual Refresh button uses. Off by default, and no request is made while it is off.',
     uiStyle: 'Selects the global corner treatment: square applies Astra\'s squaring rules, while rounded preserves rounded surfaces.',
     colorTheme: 'Applies a built-in dark-mode color palette across YouTube; none leaves the native palette unchanged.',
 
     quickLinkItems: 'Defines up to ten masthead quick links, one Label and YouTube path per line; unsafe schemes and non-YouTube destinations are rejected.',
-    alternativeFrontendInstance: 'Sets the HTTPS frontend origin used when Open in Alternative Frontend builds an external video link.',
     hiddenGuideElements: 'Lists the individual Guide and mini-Guide destinations hidden by Hide Guide Elements.',
 
     hiddenActionButtons: 'Lists watch-page action buttons hidden while the Action Buttons manager is enabled.',
@@ -27,10 +24,8 @@ const PURPOSE_OVERRIDES = Object.freeze({
     heatmapSmartSpeedColdRate: 'Sets the playback rate Heatmap Smart Speed uses through the parts of a video nobody rewatches. Never slows playback below your own speed.',
     searchFilterSort: 'Chooses the sort filter automatically added to search URLs that do not already contain a YouTube filter.',
     rememberVolumeLevel: 'Stores the logical volume percentage restored by Remember Volume.',
-    autoSubtitleLang: 'Chooses the preferred BCP-47 caption track after Auto Subtitles enables captions; exact matches win before primary-language matches.',
     videoRotationAngle: 'Sets the clockwise rotation applied by Video Rotation.',
     videoFlipMode: 'Chooses the horizontal or vertical transform applied by Video Flip.',
-    wheelSeekStepSec: 'Sets how many seconds Wheel Seek moves for each wheel step over the progress bar.',
     perChannelIntroOutroData: 'Stores per-channel intro and outro offsets used by Per-Channel Intro/Outro skipping.',
     vvfBrightness: 'Sets Video Visual Filters brightness as a percentage of the original image.',
     vvfContrast: 'Sets Video Visual Filters contrast as a percentage of the original image.',
@@ -39,12 +34,6 @@ const PURPOSE_OVERRIDES = Object.freeze({
     vvfGrayscale: 'Sets the grayscale percentage applied by Video Visual Filters.',
     vvfSepia: 'Sets the sepia percentage applied by Video Visual Filters.',
     preferredAudioLang: 'Sets the preferred BCP-47 primary language used by Audio Track Language selection.',
-
-    qualityDefaultNormal: 'Sets the quality target used by Per-Context Quality in the normal watch-page layout.',
-    qualityDefaultTheater: 'Sets the quality target used by Per-Context Quality in theater mode.',
-    qualityDefaultFullscreen: 'Sets the quality target used by Per-Context Quality in fullscreen.',
-    qualityDefaultBackground: 'Sets the quality target used by Per-Context Quality while the tab is in the background.',
-    qualityDefaultEmbed: 'Sets the quality target used by Per-Context Quality on embedded players.',
 
     hideVideosKeywordFilter: 'Provides comma-separated title or channel terms that Video Hider matches locally.',
     hideVideosFilterListUrl: 'Sets the exact HTTPS URL for the optional remote Video Hider rule subscription; the host requires an explicit browser grant.',
@@ -88,7 +77,6 @@ const PURPOSE_OVERRIDES = Object.freeze({
     subscriptionShowNewSinceLastVisit: 'Shows per-channel new-since-last-visit badges in Subscription Groups.',
     subscriptionLastVisitData: 'Stores bounded per-channel visit timestamps used to calculate new-since-last-visit counts.',
     subscriptionUnsubscribeStagingData: 'Stores stale-channel unsubscribe candidates during their 30-day review and recovery window.',
-    subscriptionAiTags: 'Generates local group tags with the browser built-in Summarizer when that capability is available.',
     subscriptionAiTagData: 'Stores generated subscription-group tags and generation timestamps locally.',
     subscriptionFilterLive: 'Filters currently live cards from the extension subscription view controls.',
     subscriptionFilterStreamed: 'Filters completed livestream recordings from the extension subscription view controls.',
@@ -98,8 +86,6 @@ const PURPOSE_OVERRIDES = Object.freeze({
     returnDislikeShowRatio: 'Shows the estimated like-to-dislike ratio alongside Return YouTube Dislike counts.',
     deArrowChannelOverrides: 'Stores per-channel DeArrow modes so a channel can use replacements, originals, or disable processing.',
 
-    dwBreakIntervalMin: 'Sets the continuous-watch interval after which Digital Wellbeing prompts for a break; zero disables break prompts.',
-    dwDailyCapMin: 'Sets the daily watch-time cap enforced by Digital Wellbeing; zero disables the cap.',
     dwWatchTimeToday: 'Stores the dated, merge-safe daily watch-time accumulator used by Digital Wellbeing.',
     shortsWatchTimeToday: 'Stores the dated Shorts budget ledger and any active snooze deadline. Settings shows the current-day value as read-only status.',
     transcriptAiTarget: 'Chooses the external AI workspace opened by Transcript to AI Handoff after copying the prepared transcript.',

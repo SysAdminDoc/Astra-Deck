@@ -158,6 +158,9 @@
   "altFrontendOpenBtn": {
     "message": "外部で開く"
   },
+  "alternativeFrontendTextFormat": {
+    "message": "https:// で始まる完全なアドレスを 1 つ入力してください。"
+  },
   "antiAdblockEvidenceTpl": {
     "message": "セレクター: {selector} · 再生: {state}"
   },
@@ -635,6 +638,21 @@
   },
   "channelSubCountTitleTpl": {
     "message": "チャンネル登録者: {count}"
+  },
+  "channelTabLive": {
+    "message": "ライブ"
+  },
+  "channelTabPlaylists": {
+    "message": "再生リスト"
+  },
+  "channelTabPodcasts": {
+    "message": "ポッドキャスト"
+  },
+  "channelTabPosts": {
+    "message": "投稿"
+  },
+  "channelTabVideos": {
+    "message": "動画"
   },
   "chapterNavLastChapter": {
     "message": "最後のチャプターです"
@@ -2401,6 +2419,15 @@
   "feature_aiVideoSummary_name": {
     "message": "AI 動画要約"
   },
+  "feature_alternativeFrontendInstance_desc": {
+    "message": "ボタンで動画を開くサイトです。空欄なら yewtu.be を使います。"
+  },
+  "feature_alternativeFrontendInstance_name": {
+    "message": "代替フロントエンドのアドレス"
+  },
+  "feature_alternativeFrontendInstance_search": {
+    "message": "Invidious, Piped, インスタンス, サーバー"
+  },
   "feature_alwaysShowProgressBar_desc": {
     "message": "操作がないときも動画のプログレスバーを常に表示し続ける"
   },
@@ -2614,6 +2641,15 @@
   "feature_autoSkipChapters_name": {
     "message": "チャプター自動スキップ"
   },
+  "feature_autoSubtitleLang_desc": {
+    "message": "オンにする字幕の言語コードです。優先したい順に並べます。空欄なら YouTube の選択のままです。"
+  },
+  "feature_autoSubtitleLang_name": {
+    "message": "字幕の言語"
+  },
+  "feature_autoSubtitleLang_search": {
+    "message": "字幕の言語設定, 優先する字幕"
+  },
   "feature_autoSubtitlesWhenMuted_desc": {
     "message": "動画がミュート中は字幕を自動でオンにし、ミュート解除で以前の字幕の状態に戻します"
   },
@@ -2670,6 +2706,15 @@
   },
   "feature_channelAgeDisplay_name": {
     "message": "動画の経過年数表示"
+  },
+  "feature_channelLandingTab_desc": {
+    "message": "このタブがないチャンネルは「動画」で開きます。"
+  },
+  "feature_channelLandingTab_name": {
+    "message": "チャンネルを開くタブ"
+  },
+  "feature_channelLandingTab_search": {
+    "message": "チャンネルページのタブ, 既定のタブ"
   },
   "feature_channelLengthSort_desc": {
     "message": "チャンネルの「動画」タブの並べ替えメニューに「長さ」を追加します。選ぶとすべての動画を読み込み、長いものから順に表示します。"
@@ -3188,7 +3233,7 @@
     "message": "診断エラーログ"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "再生時間が N 分たつごとに休憩を知らせ、1 日の視聴時間の上限も設定できます(任意)。タイマーは SPA 内の移動をまたいで保持されます。"
+    "message": "視聴中に休憩をうながし、その日の上限に達したら知らせます。"
   },
   "feature_digitalWellbeing_name": {
     "message": "デジタルウェルビーイング"
@@ -3312,6 +3357,24 @@
   },
   "feature_dualSubtitleLanguage_name": {
     "message": "2 つ目の字幕の言語"
+  },
+  "feature_dwBreakIntervalMin_desc": {
+    "message": "次の休憩リマインダーまでの視聴時間（分）です。0 にすると表示しません。"
+  },
+  "feature_dwBreakIntervalMin_name": {
+    "message": "休憩リマインダーの間隔"
+  },
+  "feature_dwBreakIntervalMin_search": {
+    "message": "休憩, 休む, 通知"
+  },
+  "feature_dwDailyCapMin_desc": {
+    "message": "1 日に見たい時間（分）です。そこまで見ると Astra Deck が知らせます。0 にすると上限なしになります。"
+  },
+  "feature_dwDailyCapMin_name": {
+    "message": "1 日の視聴時間の上限"
+  },
+  "feature_dwDailyCapMin_search": {
+    "message": "スクリーンタイム, 時間制限, 1日の制限"
   },
   "feature_elementZapper_desc": {
     "message": "棚、パネル、プロモーションをクリックして非表示にし、以後も非表示のままにします。"
@@ -4258,7 +4321,7 @@
     "message": "黒い背景, 真っ黒, 有機EL, ダークモード"
   },
   "feature_openInAlternativeFrontend_desc": {
-    "message": "プレーヤーの横に、設定済みの代替フロントエンド (Invidious / Piped / FreeTube) で現在の動画を開くボタンを追加。デフォルトインスタンスは yewtu.be。alternativeFrontendInstance 設定で変更可能。"
+    "message": "Invidious や Piped のサーバーなど、別のサイトで動画を開くボタンをプレーヤーの横に追加します。"
   },
   "feature_openInAlternativeFrontend_name": {
     "message": "代替フロントエンドで開く"
@@ -4268,6 +4331,15 @@
   },
   "feature_openInNewTab_name": {
     "message": "新しいタブで動画を開く"
+  },
+  "feature_openThumbnailButton_desc": {
+    "message": "その横に、サムネイルを原寸で開くボタンを追加します。"
+  },
+  "feature_openThumbnailButton_name": {
+    "message": "サムネイルを開くボタン"
+  },
+  "feature_openThumbnailButton_search": {
+    "message": "サムネイルを見る, 原寸画像"
   },
   "feature_pauseOtherTabs_desc": {
     "message": "動画の再生を開始したとき、他の全タブの YouTube を一時停止"
@@ -4515,8 +4587,44 @@
   "feature_preventAutoplay_search": {
     "message": "自動再生, 一時停止で開始, 勝手に再生"
   },
+  "feature_qualityDefaultBackground_desc": {
+    "message": "別のタブを見ているときの画質です。聴くだけなら、低くするとデータを節約できます。"
+  },
+  "feature_qualityDefaultBackground_name": {
+    "message": "バックグラウンドタブの画質"
+  },
+  "feature_qualityDefaultBackground_search": {
+    "message": "隠れたタブ, データ節約, 聴くだけ"
+  },
+  "feature_qualityDefaultEmbed_desc": {
+    "message": "YouTube の埋め込みプレーヤーを単独のタブで開いたときの画質です。"
+  },
+  "feature_qualityDefaultEmbed_name": {
+    "message": "埋め込みプレーヤーの画質"
+  },
+  "feature_qualityDefaultFullscreen_desc": {
+    "message": "動画をフルスクリーンで表示しているときの画質です。"
+  },
+  "feature_qualityDefaultFullscreen_name": {
+    "message": "フルスクリーンの画質"
+  },
+  "feature_qualityDefaultNormal_desc": {
+    "message": "通常のプレーヤーの画質です。その画質がない動画は、用意されている最高の画質で再生します。"
+  },
+  "feature_qualityDefaultNormal_name": {
+    "message": "通常表示の画質"
+  },
+  "feature_qualityDefaultNormal_search": {
+    "message": "解像度, 動画の画質, 1080p, 4K"
+  },
+  "feature_qualityDefaultTheater_desc": {
+    "message": "シアターモードがオンのときの画質です。"
+  },
+  "feature_qualityDefaultTheater_name": {
+    "message": "シアターモードの画質"
+  },
   "feature_qualityProfileMatrix_desc": {
-    "message": "通常 / シアターモード / フルスクリーン / バックグラウンド / 埋め込みの各状況ごとに、既定の画質を個別に設定します。ISOLATED ワールドが状況を検出して <html> に data-ytkit-quality-context を書き込み、MAIN ワールドのブリッジが movie_player.setPlaybackQualityRange() で対応する画質を再適用します。"
+    "message": "通常のプレーヤー、シアターモード、フルスクリーン、バックグラウンドのタブで、それぞれ別の画質を選べます。"
   },
   "feature_qualityProfileMatrix_name": {
     "message": "コンテキスト別画質"
@@ -5064,6 +5172,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "字幕テキストの影"
   },
+  "feature_subscriptionAiTags_desc": {
+    "message": "グループを Shift キーを押しながらクリックすると、Chrome 内蔵の AI がタグを付けます。動画のタイトルがパソコンの外に出ることはありません。"
+  },
+  "feature_subscriptionAiTags_name": {
+    "message": "登録チャンネルのグループの AI タグ"
+  },
   "feature_subscriptionGroups_desc": {
     "message": "PocketTube クラスのローカルグループで登録チャンネルフィードを整理。名前付きグループを作成し、チャンネルをドラッグ、日付/長さ/未視聴/前回訪問からの新着でソート。グループデータは subscriptionGroupData にローカル保存。エクスポートでバックアップ。Google Takeout や NewPipe からエクスポートした登録チャンネルも読み込めます。"
   },
@@ -5379,8 +5493,17 @@
   "feature_watchTimeTracker_search": {
     "message": "利用時間, 視聴時間, どれだけ見たか"
   },
+  "feature_wheelSeekStepSec_desc": {
+    "message": "ホイールを 1 目盛り回したときに動く秒数です。"
+  },
+  "feature_wheelSeekStepSec_name": {
+    "message": "ホイールシークの移動幅"
+  },
+  "feature_wheelSeekStepSec_search": {
+    "message": "1目盛りの秒数, スクロールでシーク"
+  },
   "feature_wheelSeek_desc": {
-    "message": "プログレスバー上でマウスホイールをスクロールしてシーク。デフォルトは 5 秒刻み（wheelSeekStepSec で設定可能）。プレーヤー上の他の場所でのスクロールはボリュームホイールが有効ならそちらが動作。両機能は競合しません。"
+    "message": "プログレスバーの上でマウスホイールを回すと、動画を前後に移動できます。プレーヤーのほかの場所では、ボリュームホイールがオンならそのまま使えます。"
   },
   "feature_wheelSeek_name": {
     "message": "ホイールシーク"
@@ -6675,6 +6798,9 @@
   },
   "qt_transcriptViewer_name": {
     "message": "トランスクリプトサイドバー"
+  },
+  "qualityProfileKeep": {
+    "message": "変更しない"
   },
   "queueClear": {
     "message": "クリア"

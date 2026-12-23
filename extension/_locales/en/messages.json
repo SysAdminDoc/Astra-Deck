@@ -158,6 +158,9 @@
   "altFrontendOpenBtn": {
     "message": "Open externally"
   },
+  "alternativeFrontendTextFormat": {
+    "message": "Use one full address that starts with https://."
+  },
   "antiAdblockEvidenceTpl": {
     "message": "Selector: {selector} · Playback: {state}"
   },
@@ -636,6 +639,21 @@
   },
   "channelSubCountTitleTpl": {
     "message": "Channel subscribers: {count}"
+  },
+  "channelTabLive": {
+    "message": "Live"
+  },
+  "channelTabPlaylists": {
+    "message": "Playlists"
+  },
+  "channelTabPodcasts": {
+    "message": "Podcasts"
+  },
+  "channelTabPosts": {
+    "message": "Posts"
+  },
+  "channelTabVideos": {
+    "message": "Videos"
   },
   "chapterNavLastChapter": {
     "message": "Last chapter"
@@ -2412,6 +2430,15 @@
   "feature_aiVideoSummary_name": {
     "message": "AI Video Summary"
   },
+  "feature_alternativeFrontendInstance_desc": {
+    "message": "The site the button opens videos on. Leave it empty for yewtu.be."
+  },
+  "feature_alternativeFrontendInstance_name": {
+    "message": "Alternative Frontend Address"
+  },
+  "feature_alternativeFrontendInstance_search": {
+    "message": "Invidious, Piped, instance, server"
+  },
   "feature_alwaysShowProgressBar_desc": {
     "message": "Keep the video progress bar visible at all times instead of hiding on idle"
   },
@@ -2625,6 +2652,15 @@
   "feature_autoSkipChapters_name": {
     "message": "Auto-Skip Chapters"
   },
+  "feature_autoSubtitleLang_desc": {
+    "message": "Language codes for the captions to turn on, your first choice first. Leave it empty to keep YouTube's pick."
+  },
+  "feature_autoSubtitleLang_name": {
+    "message": "Caption Languages"
+  },
+  "feature_autoSubtitleLang_search": {
+    "message": "subtitle language, preferred captions"
+  },
   "feature_autoSubtitlesWhenMuted_desc": {
     "message": "Turn captions on automatically while the video is muted and restore the previous caption state on unmute"
   },
@@ -2681,6 +2717,15 @@
   },
   "feature_channelAgeDisplay_name": {
     "message": "Video Age Display"
+  },
+  "feature_channelLandingTab_desc": {
+    "message": "A channel that doesn't have this tab opens on Videos."
+  },
+  "feature_channelLandingTab_name": {
+    "message": "Tab Channels Open On"
+  },
+  "feature_channelLandingTab_search": {
+    "message": "channel page tab, default channel tab"
   },
   "feature_channelLengthSort_desc": {
     "message": "Adds Length to the sort menu on a channel's Videos tab. Picking it loads every video and puts the longest first.",
@@ -3205,7 +3250,7 @@
     "message": "Diagnostic Error Log"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation."
+    "message": "Reminds you to take breaks while you watch, and tells you when you've reached your limit for the day."
   },
   "feature_digitalWellbeing_name": {
     "message": "Digital Wellbeing"
@@ -3329,6 +3374,24 @@
   },
   "feature_dualSubtitleLanguage_name": {
     "message": "Second Subtitle Language"
+  },
+  "feature_dwBreakIntervalMin_desc": {
+    "message": "How many minutes you watch before the next break reminder. Set it to 0 for no reminders."
+  },
+  "feature_dwBreakIntervalMin_name": {
+    "message": "Break Reminder Interval"
+  },
+  "feature_dwBreakIntervalMin_search": {
+    "message": "take a break, pause reminder, rest"
+  },
+  "feature_dwDailyCapMin_desc": {
+    "message": "How many minutes a day you want to watch. Astra Deck tells you when you get there. Set it to 0 for no limit."
+  },
+  "feature_dwDailyCapMin_name": {
+    "message": "Daily Watch Limit"
+  },
+  "feature_dwDailyCapMin_search": {
+    "message": "screen time, time limit, daily cap"
   },
   "feature_elementZapper_desc": {
     "message": "Click a shelf, panel, or promo to hide it, and keep hiding it."
@@ -4277,7 +4340,7 @@
     "message": "black background, pure black, AMOLED, dark mode"
   },
   "feature_openInAlternativeFrontend_desc": {
-    "message": "Adds a button next to the player to open the current video in your configured alternative frontend (Invidious / Piped / FreeTube). Default instance is yewtu.be; change via alternativeFrontendInstance setting."
+    "message": "Adds a button next to the player that opens the video on another site, such as an Invidious or Piped server."
   },
   "feature_openInAlternativeFrontend_name": {
     "message": "Open In Alternative Frontend"
@@ -4287,6 +4350,15 @@
   },
   "feature_openInNewTab_name": {
     "message": "Open Videos in New Tab"
+  },
+  "feature_openThumbnailButton_desc": {
+    "message": "Adds a View button next to it that opens the thumbnail at full size."
+  },
+  "feature_openThumbnailButton_name": {
+    "message": "Open Thumbnail Button"
+  },
+  "feature_openThumbnailButton_search": {
+    "message": "view thumbnail, full size image"
   },
   "feature_pauseOtherTabs_desc": {
     "message": "When a video starts playing, pause YouTube in all other tabs"
@@ -4534,8 +4606,44 @@
   "feature_preventAutoplay_search": {
     "message": "autoplay, start paused, videos starting on their own"
   },
+  "feature_qualityDefaultBackground_desc": {
+    "message": "Quality while you're on another tab. A low one saves data when you only listen."
+  },
+  "feature_qualityDefaultBackground_name": {
+    "message": "Background Tab Quality"
+  },
+  "feature_qualityDefaultBackground_search": {
+    "message": "hidden tab, save data, listen only"
+  },
+  "feature_qualityDefaultEmbed_desc": {
+    "message": "Quality for YouTube's embedded player when it's open in a tab of its own."
+  },
+  "feature_qualityDefaultEmbed_name": {
+    "message": "Embedded Player Quality"
+  },
+  "feature_qualityDefaultFullscreen_desc": {
+    "message": "Quality while the video fills the screen."
+  },
+  "feature_qualityDefaultFullscreen_name": {
+    "message": "Fullscreen Quality"
+  },
+  "feature_qualityDefaultNormal_desc": {
+    "message": "Quality for the normal player. If a video doesn't go that high, it plays at the best it has."
+  },
+  "feature_qualityDefaultNormal_name": {
+    "message": "Default View Quality"
+  },
+  "feature_qualityDefaultNormal_search": {
+    "message": "resolution, video quality, 1080p, 4K"
+  },
+  "feature_qualityDefaultTheater_desc": {
+    "message": "Quality while theater mode is on."
+  },
+  "feature_qualityDefaultTheater_name": {
+    "message": "Theater Quality"
+  },
   "feature_qualityProfileMatrix_desc": {
-    "message": "Set different default qualities for normal / theater / fullscreen / background / embed contexts. ISOLATED-world detects the context and writes data-ytkit-quality-context on <html>; the MAIN-world bridge re-applies the matching quality via movie_player.setPlaybackQualityRange()."
+    "message": "Pick a different quality for the normal player, theater mode, fullscreen and background tabs."
   },
   "feature_qualityProfileMatrix_name": {
     "message": "Per-Context Quality"
@@ -5085,6 +5193,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "Caption Text Shadow"
   },
+  "feature_subscriptionAiTags_desc": {
+    "message": "Shift+click a group to get tags for it from Chrome's built-in AI. The video titles stay on your computer."
+  },
+  "feature_subscriptionAiTags_name": {
+    "message": "AI Tags For Subscription Groups"
+  },
   "feature_subscriptionGroups_desc": {
     "message": "PocketTube-grade local groups for your subscriptions feed. Create named groups, add channels via the Edit Channels panel, sort by date/duration/unwatched/new-since-last-visit, and back up or migrate groups with JSON, CSV, or OPML. Import also reads the subscriptions you export from Google Takeout or NewPipe."
   },
@@ -5404,8 +5518,17 @@
   "feature_watchTimeTracker_search": {
     "message": "screen time, hours watched, how long I watch"
   },
+  "feature_wheelSeekStepSec_desc": {
+    "message": "How many seconds one notch of the wheel moves the video."
+  },
+  "feature_wheelSeekStepSec_name": {
+    "message": "Wheel Seek Step"
+  },
+  "feature_wheelSeekStepSec_search": {
+    "message": "seconds per notch, scroll seek amount"
+  },
   "feature_wheelSeek_desc": {
-    "message": "Scroll the mouse wheel over the progress bar to seek. Step defaults to 5 s (configure via wheelSeekStepSec). Scrolling elsewhere over the player still drives Volume Wheel if it is on; the two features do not conflict."
+    "message": "Scroll the mouse wheel over the progress bar to move through the video. Anywhere else on the player, Volume Wheel still works if it's on."
   },
   "feature_wheelSeek_name": {
     "message": "Wheel Seek"
@@ -6703,6 +6826,9 @@
   },
   "qt_transcriptViewer_name": {
     "message": "Transcript Sidebar"
+  },
+  "qualityProfileKeep": {
+    "message": "Don't change it"
   },
   "queueClear": {
     "message": "Clear"

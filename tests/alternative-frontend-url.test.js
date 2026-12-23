@@ -102,3 +102,21 @@ test('the button names the host it will open', () => {
     assert.ok(attach.slice(0, 900).includes('this._btn.title = host;'),
         'the destination host must be visible on the control');
 });
+
+test('a new address redraws the button so its label is not the old site', () => {
+    const settings = { alternativeFrontendInstance: 'https://old.example' };
+    const feature = loadFeature(settings);
+    const shown = [];
+    feature._attach = function attach() {
+        const button = { isConnected: true, title: this._instanceHost(), remove() { shown.splice(shown.indexOf(button), 1); } };
+        shown.push(button);
+        this._btn = button;
+    };
+    feature._refreshButton();
+    assert.equal(shown.length, 0, 'no button on the page, nothing to redraw');
+
+    feature._attach();
+    settings.alternativeFrontendInstance = 'https://new.example';
+    feature._refreshButton();
+    assert.deepEqual(shown.map((button) => button.title), ['new.example']);
+});

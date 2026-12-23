@@ -18,6 +18,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Settings search understands how people ask. Type "old layout", "right sidebar" or "how do I turn off autoplay" and the right setting comes up, with the closest five as buttons at the top. Words can be in any order, English names work in every language, and the popup finds the same settings.
 - The Transcript Sidebar follows the video. The line being spoken stays in view, a seek moves the list right away, and scrolling the list yourself stops it until you press "Back to current line". With reduced motion it jumps instead of gliding.
 - A feature marked Failed or Degraded in Feature Health now has a "Check for a fix" button. It fetches the latest signed page rules once. If the feature is still broken, "Report this" shows you everything a bug report would say (the feature, what went wrong, the kind of page, your Astra Deck version and your browser) and then opens the GitHub form with it filled in. Nothing is sent for you, and video links, channel names and private settings are never part of it. The feature bisect offers the same report for the feature it blames.
+- Settings that only the popup could change now have rows in the settings panel, each under the feature it belongs to: the five Per-Context Quality values, the break interval and daily limit, the wheel seek step, the alternative frontend address, your caption languages, the tab channels open on, the open thumbnail button and AI tags for subscription groups.
 
 ### Fixed
 - The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.
@@ -88,6 +89,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Hiding the player's autoplay switch left an empty spot beside the gear that still turned autoplay on when clicked.
 - Transcript Q&A tells you when a chat has grown too long for the on-device AI model and offers a fresh one. Answers now come in your language, or say why they can't, and closing the panel stops the model.
 - Transcript Q&A no longer blames storage space when a long video is too much for the on-device model. It asks again with fewer passages, and Local Summary moves on to key lines for a video whose language the model can't read.
+- The quality you pick for embedded players under Per-Context Quality is applied now. The feature only ran on watch pages, so that choice never did anything.
+- Thirteen rows in the settings panel, most of them under SponsorBlock and DeArrow, showed the same gear because their icon didn't exist. Each has its own icon now.
+- A slider in the settings panel shows the number that's saved, also when you set a higher one in the popup than the slider reaches.
+- The Reset button on a changed setting no longer covers the end of its description in German, French, Spanish and Russian.
 
 ### Changed
 

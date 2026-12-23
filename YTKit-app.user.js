@@ -5574,10 +5574,7 @@ const STORAGE_KEYS = Object.freeze({
 				const nextValue = String(appState.settings[getFeatureSettingKey(feature)] ?? range.value);
 				if (range.value !== nextValue) range.value = nextValue;
 				const rangeValue = card.querySelector('.ytkit-range-value');
-				if (rangeValue) {
-					const parsedValue = Number(range.value);
-					rangeValue.textContent = feature.formatValue ? feature.formatValue(parsedValue) : range.value;
-				}
+				if (rangeValue) rangeValue.textContent = feature.formatValue ? feature.formatValue(Number(nextValue)) : nextValue;
 			}
 			const color = card.querySelector('[id^="ytkit-color-"]');
 			if (color) {
@@ -6554,13 +6551,13 @@ const STORAGE_KEYS = Object.freeze({
 				id: 'searchHideUnrelatedShelves',
 				name: t('feature_searchHideUnrelatedShelves_name', 'Hide Unrelated Search Shelves'),
 				description: t('feature_searchHideUnrelatedShelves_desc', 'Keep direct video, channel, and playlist results while hiding unrelated search-page shelves.'),
-				group: 'Content', icon: 'layout-list', init() {}, destroy() {}
+				group: 'Content', icon: 'list', init() {}, destroy() {}
 			},
 			{
 				id: 'searchHideRelatedSearches',
 				name: t('feature_searchHideRelatedSearches_name', 'Hide Related Search Blocks'),
 				description: t('feature_searchHideRelatedSearches_desc', 'Hide related-search chip blocks without removing filters, corrections, or direct results.'),
-				group: 'Content', icon: 'search-x', init() {}, destroy() {}
+				group: 'Content', icon: 'search', init() {}, destroy() {}
 			},
 			{
 				id: 'searchHideWatchedRecommended',
@@ -7463,6 +7460,26 @@ const STORAGE_KEYS = Object.freeze({
 				removeNavigateRule('channelRedirectorNav');
 				this._clearTabListWait();
 			}
+		},
+		{
+			id: 'channelLandingTab',
+			name: t('feature_channelLandingTab_name', 'Tab Channels Open On'),
+			description: t('feature_channelLandingTab_desc', 'A channel that doesn\'t have this tab opens on Videos.'),
+			group: 'Home / Subscriptions',
+			icon: 'folder-video',
+			isSubFeature: true,
+			parentId: 'redirectToVideosTab',
+			type: 'select',
+			options: [
+				{ value: 'videos', label: t('channelTabVideos', 'Videos') },
+				{ value: 'shorts', label: 'Shorts' },
+				{ value: 'streams', label: t('channelTabLive', 'Live') },
+				{ value: 'podcasts', label: t('channelTabPodcasts', 'Podcasts') },
+				{ value: 'playlists', label: t('channelTabPlaylists', 'Playlists') },
+				{ value: 'posts', label: t('channelTabPosts', 'Posts') }
+			],
+			init() {},
+			destroy() {}
 		},
 		(globalThis.YTKitFeatures?.channelLengthSort?.createChannelLengthSortFeature?.({
 			publishBridgeAttribute,
@@ -16682,6 +16699,22 @@ const STORAGE_KEYS = Object.freeze({
 			}
 		},
 		{
+			id: 'autoSubtitleLang',
+			name: t('feature_autoSubtitleLang_name', 'Caption Languages'),
+			description: t('feature_autoSubtitleLang_desc', 'Language codes for the captions to turn on, your first choice first. Leave it empty to keep YouTube\'s pick.'),
+			group: 'Playback',
+			icon: 'languages',
+			isSubFeature: true,
+			parentId: 'autoSubtitles',
+			type: 'textarea',
+			placeholder: 'en, es, pt-BR',
+			textFormat: t('commentLanguageAllowlistTextFormat', 'Use language codes like en, es or pt-BR.'),
+			unusableEntries: (text) => text.split(',').map((code) => code.trim())
+				.filter((code) => code && !/^[a-z]{1,8}(?:-[a-z0-9]{1,8})*$/i.test(code)),
+			init() {},
+			destroy() {}
+		},
+		{
 			id: 'subtitlesOnRewind',
 			name: t('feature_subtitlesOnRewind_name', 'Subtitles on Rewind'),
 			description: t('feature_subtitlesOnRewind_desc', 'After seeking backwards, show captions for 10 seconds so you can catch the missed line, then restore the previous caption state'),
@@ -19763,6 +19796,20 @@ const STORAGE_KEYS = Object.freeze({
 			}
 		},
 		{
+			id: 'openThumbnailButton',
+			name: t('feature_openThumbnailButton_name', 'Open Thumbnail Button'),
+			description: t('feature_openThumbnailButton_desc', 'Adds a View button next to it that opens the thumbnail at full size.'),
+			group: 'Watch Page',
+			icon: 'external-link',
+			isSubFeature: true,
+			parentId: 'downloadThumbnail',
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._syncOpenButton();
+			},
+			destroy() { this.init(); }
+		},
+		{
 			id: 'grayscaleThumbnails',
 			name: t('feature_grayscaleThumbnails_name', 'Grayscale Thumbnails'),
 			description: t('feature_grayscaleThumbnails_desc', 'Shows thumbnails in grayscale to reduce visual distraction. Color comes back on hover.'),
@@ -21474,17 +21521,17 @@ const STORAGE_KEYS = Object.freeze({
 			init() { DebugManager.log('SponsorBlock', 'Feature module unavailable'); },
 			destroy() {}
 		}),
-		{ id: 'sponsorBlockBaseUrl', name: t('feature_sponsorBlockBaseUrl_name', 'SponsorBlock API Host'), description: t('feature_sponsorBlockBaseUrl_desc', 'Choose the primary HTTPS host used by SponsorBlock and DeArrow.'), group: 'Content', icon: 'globe', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')}], init(){}, destroy(){} },
-		{ id: 'sponsorBlockMirrorUrl', name: t('feature_sponsorBlockMirrorUrl_name', 'SponsorBlock Fallback Host'), description: t('feature_sponsorBlockMirrorUrl_desc', 'Try this approved mirror once when the primary API host fails.'), group: 'Content', icon: 'git-branch', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')},{value:'',label:t('feature_sponsorBlockDisabled_label', 'Disabled')}], init(){}, destroy(){} },
-		{ id: 'sbCat_sponsor', name: t('feature_sbCat_sponsor_name', 'Skip Sponsors'), description: t('feature_sbCat_sponsor_desc', 'Paid promotions and sponsorship segments'), group: 'Content', icon: 'dollar-sign', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+		{ id: 'sponsorBlockBaseUrl', name: t('feature_sponsorBlockBaseUrl_name', 'SponsorBlock API Host'), description: t('feature_sponsorBlockBaseUrl_desc', 'Choose the primary HTTPS host used by SponsorBlock and DeArrow.'), group: 'Content', icon: 'link', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')}], init(){}, destroy(){} },
+		{ id: 'sponsorBlockMirrorUrl', name: t('feature_sponsorBlockMirrorUrl_name', 'SponsorBlock Fallback Host'), description: t('feature_sponsorBlockMirrorUrl_desc', 'Try this approved mirror once when the primary API host fails.'), group: 'Content', icon: 'route', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')},{value:'',label:t('feature_sponsorBlockDisabled_label', 'Disabled')}], init(){}, destroy(){} },
+		{ id: 'sbCat_sponsor', name: t('feature_sbCat_sponsor_name', 'Skip Sponsors'), description: t('feature_sbCat_sponsor_desc', 'Paid promotions and sponsorship segments'), group: 'Content', icon: 'circle-dollar-sign', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
 		{ id: 'sbCat_intro', name: t('feature_sbCat_intro_name', 'Skip Intros'), description: t('feature_sbCat_intro_desc', 'Intro animations and branding'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
 		{ id: 'sbCat_outro', name: t('feature_sbCat_outro_name', 'Skip Outros'), description: t('feature_sbCat_outro_desc', 'Endcards and outro sequences'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-		{ id: 'sbCat_selfpromo', name: t('feature_sbCat_selfpromo_name', 'Skip Self-Promotion'), description: t('feature_sbCat_selfpromo_desc', 'Creator promoting their own products or channels'), group: 'Content', icon: 'megaphone', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-		{ id: 'sbCat_interaction', name: t('feature_sbCat_interaction_name', 'Skip Interaction Reminders'), description: t('feature_sbCat_interaction_desc', '"Like, subscribe, comment" reminders'), group: 'Content', icon: 'bell', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+		{ id: 'sbCat_selfpromo', name: t('feature_sbCat_selfpromo_name', 'Skip Self-Promotion'), description: t('feature_sbCat_selfpromo_desc', 'Creator promoting their own products or channels'), group: 'Content', icon: 'share-2', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+		{ id: 'sbCat_interaction', name: t('feature_sbCat_interaction_name', 'Skip Interaction Reminders'), description: t('feature_sbCat_interaction_desc', '"Like, subscribe, comment" reminders'), group: 'Content', icon: 'bell-ring', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
 		{ id: 'sbCat_music_offtopic', name: t('feature_sbCat_music_offtopic_name', 'Skip Non-Music'), description: t('feature_sbCat_music_offtopic_desc', 'Non-music sections in music videos'), group: 'Content', icon: 'music', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
 		{ id: 'sbCat_preview', name: t('feature_sbCat_preview_name', 'Skip Previews'), description: t('feature_sbCat_preview_desc', 'Preview or recap of upcoming content'), group: 'Content', icon: 'fast-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-		{ id: 'sbCat_filler', name: t('feature_sbCat_filler_name', 'Skip Filler'), description: t('feature_sbCat_filler_desc', 'Tangential or filler content'), group: 'Content', icon: 'scissors', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
-		{ id: 'sbCat_poi_highlight', name: t('feature_sbCat_poi_highlight_name', 'Highlight Point of Interest'), description: t('feature_sbCat_poi_highlight_desc', 'Jump to the highlight/point of interest (disabled by default)'), group: 'Content', icon: 'star', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+		{ id: 'sbCat_filler', name: t('feature_sbCat_filler_name', 'Skip Filler'), description: t('feature_sbCat_filler_desc', 'Tangential or filler content'), group: 'Content', icon: 'wind', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
+		{ id: 'sbCat_poi_highlight', name: t('feature_sbCat_poi_highlight_name', 'Highlight Point of Interest'), description: t('feature_sbCat_poi_highlight_desc', 'Jump to the highlight/point of interest (disabled by default)'), group: 'Content', icon: 'bookmark', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
 		{
 			id: 'sbPerChannelProfiles',
 			name: t('feature_sbPerChannelProfiles_name', 'SponsorBlock Per-Channel Profiles'),
@@ -21820,10 +21867,10 @@ const STORAGE_KEYS = Object.freeze({
 			destroy() {}
 		}),
 		{ id: 'daSurfaceWatch', name: t('feature_daSurfaceWatch_name', 'Watch Page'), description: t('feature_daSurfaceWatch_desc', 'Use DeArrow on the primary video and its metadata'), group: 'Content', icon: 'play-circle', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-		{ id: 'daSurfaceRelated', name: t('feature_daSurfaceRelated_name', 'Related Videos'), description: t('feature_daSurfaceRelated_desc', 'Use DeArrow in the recommendations beside a video'), group: 'Content', icon: 'list-video', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+		{ id: 'daSurfaceRelated', name: t('feature_daSurfaceRelated_name', 'Related Videos'), description: t('feature_daSurfaceRelated_desc', 'Use DeArrow in the recommendations beside a video'), group: 'Content', icon: 'list', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daSurfaceHome', name: t('feature_daSurfaceHome_name', 'Home Feed'), description: t('feature_daSurfaceHome_desc', 'Use DeArrow on the YouTube home feed'), group: 'Content', icon: 'home', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daSurfaceSearch', name: t('feature_daSurfaceSearch_name', 'Search Results'), description: t('feature_daSurfaceSearch_desc', 'Use DeArrow in YouTube search results'), group: 'Content', icon: 'search', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-		{ id: 'daSurfaceSubscriptions', name: t('feature_daSurfaceSubscriptions_name', 'Subscriptions Feed'), description: t('feature_daSurfaceSubscriptions_desc', 'Use DeArrow in the subscriptions feed'), group: 'Content', icon: 'bell', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+		{ id: 'daSurfaceSubscriptions', name: t('feature_daSurfaceSubscriptions_name', 'Subscriptions Feed'), description: t('feature_daSurfaceSubscriptions_desc', 'Use DeArrow in the subscriptions feed'), group: 'Content', icon: 'bell-ring', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daSurfacePlaylist', name: t('feature_daSurfacePlaylist_name', 'Playlists'), description: t('feature_daSurfacePlaylist_desc', 'Use DeArrow on playlist pages and in the watch-page playlist panel'), group: 'Content', icon: 'list', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daReplaceTitles', name: t('feature_daReplaceTitles_name', 'Replace Titles'), description: t('feature_daReplaceTitles_desc', 'Replace clickbait titles with crowdsourced alternatives'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daReplaceThumbs', name: t('feature_daReplaceThumbs_name', 'Replace Thumbnails'), description: t('feature_daReplaceThumbs_desc', 'Replace clickbait thumbnails with video screenshots'), group: 'Content', icon: 'image', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
@@ -21842,7 +21889,7 @@ const STORAGE_KEYS = Object.freeze({
 		{ id: 'daCasualOriginalThumb', name: t('feature_daCasualOriginalThumb_name', 'Keep the Thumbnail Too'), description: t('feature_daCasualOriginalThumb_desc', 'In casual mode, also keep the creator\'s thumbnail when voters accepted the original title.'), group: 'Content', icon: 'image', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daFallbackFormat', name: t('feature_daFallbackFormat_name', 'Format Original Titles'), description: t('feature_daFallbackFormat_desc', 'Format the original title when no crowdsourced submission exists'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daShowOriginalHover', name: t('feature_daShowOriginalHover_name', 'Show Original on Hover'), description: t('feature_daShowOriginalHover_desc', 'Hover over a replaced title to see the original'), group: 'Content', icon: 'eye', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-		{ id: 'daShowOriginalTitle', name: t('feature_daShowOriginalTitle_name', 'Show Original Title'), description: t('feature_daShowOriginalTitle_desc', 'Show the original title beneath the DeArrow replacement'), group: 'Content', icon: 'layers', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+		{ id: 'daShowOriginalTitle', name: t('feature_daShowOriginalTitle_name', 'Show Original Title'), description: t('feature_daShowOriginalTitle_desc', 'Show the original title beneath the DeArrow replacement'), group: 'Content', icon: 'rows-3', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daCacheTTL', name: t('feature_daCacheTTL_name', 'Cache Duration'), description: t('feature_daCacheTTL_desc', 'Hours to cache branding data locally before refreshing'), group: 'Content', icon: 'clock', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'0',label:t('deArrowCacheNone', 'No cache')},{value:'1',label:t('deArrowCache1h', '1 hour')},{value:'4',label:t('deArrowCache4h', '4 hours')},{value:'12',label:t('deArrowCache12h', '12 hours')},{value:'24',label:t('deArrowCache24h', '24 hours')},{value:'72',label:t('deArrowCache3d', '3 days')}], init(){}, destroy(){} },
 		{
 			id: 'showStatisticsDashboard',
@@ -22999,12 +23046,48 @@ const STORAGE_KEYS = Object.freeze({
 		}) || {
 			id: 'digitalWellbeing',
 			name: t('feature_digitalWellbeing_name', 'Digital Wellbeing'),
-			description: t('feature_digitalWellbeing_desc', 'Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.'),
+			description: t('feature_digitalWellbeing_desc', 'Reminds you to take breaks while you watch, and tells you when you\'ve reached your limit for the day.'),
 			group: 'Advanced',
 			icon: 'clock',
 			init() { DebugManager.log('DigitalWellbeing', 'Feature module unavailable'); },
 			destroy() {}
 		}),
+		{
+			id: 'dwBreakIntervalMin',
+			name: t('feature_dwBreakIntervalMin_name', 'Break Reminder Interval'),
+			description: t('feature_dwBreakIntervalMin_desc', 'How many minutes you watch before the next break reminder. Set it to 0 for no reminders.'),
+			group: 'Advanced',
+			icon: 'clock',
+			isSubFeature: true,
+			parentId: 'digitalWellbeing',
+			type: 'range',
+			min: 0,
+			max: 240,
+			step: 5,
+			formatValue: (value) => (Number(value) > 0
+				? t('rangeMinutesTpl', '{count} min').replace('{count}', String(value))
+				: t('toggleStateOff', 'Off')),
+			init() {},
+			destroy() {}
+		},
+		{
+			id: 'dwDailyCapMin',
+			name: t('feature_dwDailyCapMin_name', 'Daily Watch Limit'),
+			description: t('feature_dwDailyCapMin_desc', 'How many minutes a day you want to watch. Astra Deck tells you when you get there. Set it to 0 for no limit.'),
+			group: 'Advanced',
+			icon: 'timer',
+			isSubFeature: true,
+			parentId: 'digitalWellbeing',
+			type: 'range',
+			min: 0,
+			max: 720,
+			step: 15,
+			formatValue: (value) => (Number(value) > 0
+				? t('rangeMinutesTpl', '{count} min').replace('{count}', String(value))
+				: t('toggleStateOff', 'Off')),
+			init() {},
+			destroy() {}
+		},
 		{
 			id: 'shortsDailyLimitMin',
 			name: t('feature_shortsDailyLimitMin_name', 'Shorts Daily Limit'),
@@ -26818,7 +26901,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'wheelSeek',
 			name: t('feature_wheelSeek_name', 'Wheel Seek'),
-			description: t('feature_wheelSeek_desc', 'Scroll the mouse wheel over the progress bar to seek. Step defaults to 5 s (configure via wheelSeekStepSec). Scrolling elsewhere over the player still drives Volume Wheel if it is on; the two features do not conflict.'),
+			description: t('feature_wheelSeek_desc', 'Scroll the mouse wheel over the progress bar to move through the video. Anywhere else on the player, Volume Wheel still works if it\'s on.'),
 			group: 'Video Player',
 			icon: 'rewind',
 			pages: [PageTypes.WATCH],
@@ -26930,6 +27013,22 @@ const STORAGE_KEYS = Object.freeze({
 				this._styleElement?.remove();
 				this._styleElement = null;
 			}
+		},
+		{
+			id: 'wheelSeekStepSec',
+			name: t('feature_wheelSeekStepSec_name', 'Wheel Seek Step'),
+			description: t('feature_wheelSeekStepSec_desc', 'How many seconds one notch of the wheel moves the video.'),
+			group: 'Video Player',
+			icon: 'rewind',
+			isSubFeature: true,
+			parentId: 'wheelSeek',
+			type: 'range',
+			min: 1,
+			max: 60,
+			step: 1,
+			formatValue: (value) => t('bufferTargetSecondsTpl', '{count}s').replace('{count}', String(value)),
+			init() {},
+			destroy() {}
 		},
 		{
 			id: 'disableLoudnessNormalization',
@@ -27604,10 +27703,10 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'qualityProfileMatrix',
 			name: t('feature_qualityProfileMatrix_name', 'Per-Context Quality'),
-			description: t('feature_qualityProfileMatrix_desc', 'Set different default qualities for normal / theater / fullscreen / background / embed contexts. ISOLATED-world detects the context and writes data-ytkit-quality-context on <html>; the MAIN-world bridge re-applies the matching quality via movie_player.setPlaybackQualityRange().'),
+			description: t('feature_qualityProfileMatrix_desc', 'Pick a different quality for the normal player, theater mode, fullscreen and background tabs.'),
 			group: 'Video Player',
 			icon: 'monitor',
-			pages: [PageTypes.WATCH],
+			pages: [PageTypes.WATCH, PageTypes.EMBED],
 			_fsHandler: null,
 			_visHandler: null,
 			_navRule: null,
@@ -27707,6 +27806,86 @@ const STORAGE_KEYS = Object.freeze({
 				clearBridgeAttribute('data-ytkit-quality-target');
 				this._lastPublished = '';
 			}
+		},
+		{
+			id: 'qualityDefaultNormal',
+			name: t('feature_qualityDefaultNormal_name', 'Default View Quality'),
+			description: t('feature_qualityDefaultNormal_desc', 'Quality for the normal player. If a video doesn\'t go that high, it plays at the best it has.'),
+			group: 'Video Player',
+			icon: 'monitor',
+			isSubFeature: true,
+			parentId: 'qualityProfileMatrix',
+			type: 'select',
+			options: qualityProfileChoices(),
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._publishContext();
+			},
+			destroy() {}
+		},
+		{
+			id: 'qualityDefaultTheater',
+			name: t('feature_qualityDefaultTheater_name', 'Theater Quality'),
+			description: t('feature_qualityDefaultTheater_desc', 'Quality while theater mode is on.'),
+			group: 'Video Player',
+			icon: 'monitor',
+			isSubFeature: true,
+			parentId: 'qualityProfileMatrix',
+			type: 'select',
+			options: qualityProfileChoices(),
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._publishContext();
+			},
+			destroy() {}
+		},
+		{
+			id: 'qualityDefaultFullscreen',
+			name: t('feature_qualityDefaultFullscreen_name', 'Fullscreen Quality'),
+			description: t('feature_qualityDefaultFullscreen_desc', 'Quality while the video fills the screen.'),
+			group: 'Video Player',
+			icon: 'monitor',
+			isSubFeature: true,
+			parentId: 'qualityProfileMatrix',
+			type: 'select',
+			options: qualityProfileChoices(),
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._publishContext();
+			},
+			destroy() {}
+		},
+		{
+			id: 'qualityDefaultBackground',
+			name: t('feature_qualityDefaultBackground_name', 'Background Tab Quality'),
+			description: t('feature_qualityDefaultBackground_desc', 'Quality while you\'re on another tab. A low one saves data when you only listen.'),
+			group: 'Video Player',
+			icon: 'monitor',
+			isSubFeature: true,
+			parentId: 'qualityProfileMatrix',
+			type: 'select',
+			options: qualityProfileChoices(),
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._publishContext();
+			},
+			destroy() {}
+		},
+		{
+			id: 'qualityDefaultEmbed',
+			name: t('feature_qualityDefaultEmbed_name', 'Embedded Player Quality'),
+			description: t('feature_qualityDefaultEmbed_desc', 'Quality for YouTube\'s embedded player when it\'s open in a tab of its own.'),
+			group: 'Video Player',
+			icon: 'monitor',
+			isSubFeature: true,
+			parentId: 'qualityProfileMatrix',
+			type: 'select',
+			options: qualityProfileChoices(),
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._publishContext();
+			},
+			destroy() {}
 		},
 		{
 			id: 'deArrowChannelOverridesPanel',
@@ -27867,6 +28046,20 @@ const STORAGE_KEYS = Object.freeze({
 			icon: 'folder-tree',
 			pages: [PageTypes.SUBSCRIPTIONS]
 		}),
+		{
+			id: 'subscriptionAiTags',
+			name: t('feature_subscriptionAiTags_name', 'AI Tags For Subscription Groups'),
+			description: t('feature_subscriptionAiTags_desc', 'Shift+click a group to get tags for it from Chrome\'s built-in AI. The video titles stay on your computer.'),
+			group: 'Subscriptions',
+			icon: 'sparkles',
+			isSubFeature: true,
+			parentId: 'subscriptionGroups',
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._toolbar?.isConnected) parent._renderToolbar();
+			},
+			destroy() { this.init(); }
+		},
 		createLazyFeatureEntry(['features/local-summary/index.js'], () => globalThis.YTKitFeatures?.localSummary?.createLocalSummaryFeature?.({
 			PageTypes,
 			injectStyle,
@@ -30224,7 +30417,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'openInAlternativeFrontend',
 			name: t('feature_openInAlternativeFrontend_name', 'Open In Alternative Frontend'),
-			description: t('feature_openInAlternativeFrontend_desc', 'Adds a button next to the player to open the current video in your configured alternative frontend (Invidious / Piped / FreeTube). Default instance is yewtu.be; change via alternativeFrontendInstance setting.'),
+			description: t('feature_openInAlternativeFrontend_desc', 'Adds a button next to the player that opens the video on another site, such as an Invidious or Piped server.'),
 			group: 'Integrations',
 			icon: 'external-link',
 			pages: [PageTypes.WATCH],
@@ -30278,6 +30471,11 @@ const STORAGE_KEYS = Object.freeze({
 				});
 				anchor.insertAdjacentElement('afterend', this._btn);
 			},
+			_refreshButton() {
+				if (!this._btn?.isConnected) return;
+				this._btn.remove();
+				this._attach();
+			},
 			init() {
 				this._destroyed = false;
 				this._navRule = () => {
@@ -30300,6 +30498,23 @@ const STORAGE_KEYS = Object.freeze({
 				this._btn = null;
 				document.querySelectorAll('.ytkit-alt-frontend-btn').forEach(el => el.remove());
 			}
+		},
+		{
+			id: 'alternativeFrontendInstance',
+			name: t('feature_alternativeFrontendInstance_name', 'Alternative Frontend Address'),
+			description: t('feature_alternativeFrontendInstance_desc', 'The site the button opens videos on. Leave it empty for yewtu.be.'),
+			group: 'Integrations',
+			icon: 'link',
+			isSubFeature: true,
+			parentId: 'openInAlternativeFrontend',
+			type: 'textarea',
+			placeholder: 'https://yewtu.be',
+			textFormat: t('alternativeFrontendTextFormat', 'Use one full address that starts with https://.'),
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._refreshButton();
+			},
+			destroy() {}
 		},
 		{
 			id: 'vlcMpvHandoff',
@@ -31114,6 +31329,15 @@ const STORAGE_KEYS = Object.freeze({
 			}
 		};
 		addNavigateRule("settingsButtonRule", handleDisplay);
+	}
+	function qualityProfileChoices() {
+		return [
+			{ value: 'inherit', label: t('qualityProfileKeep', 'Don\'t change it') },
+			{ value: 'auto', label: t('codecAuto', 'Auto (YouTube decides)') },
+			...[['highres', '4320p (8K)'], ['hd2880', '2880p (5K)'], ['hd2160', '2160p (4K)'], ['hd1440', '1440p (2K)'],
+				['hd1080', '1080p'], ['hd720', '720p'], ['large', '480p'], ['medium', '360p'], ['small', '240p'], ['tiny', '144p']]
+				.map(([value, label]) => ({ value, label }))
+		];
 	}
 	function normalizeSelectOptions(options) {
 		if (Array.isArray(options)) {

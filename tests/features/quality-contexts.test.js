@@ -6,14 +6,14 @@ const assert = require('node:assert/strict');
 const { loadFeature } = require('../helpers/monolith');
 
 /** Per-Context Quality with a watch page whose view and settings can change. */
-function buildFeature(settings) {
+function buildFeature(settings, pathname = '/watch') {
     const events = new EventTarget();
     const state = { theater: false };
     const targets = [];
     const attrs = new Map();
     const feature = loadFeature('qualityProfileMatrix', {
         appState: { settings },
-        location: { pathname: '/watch' },
+        location: { pathname },
         MutationObserver: class { observe() {} disconnect() {} },
         CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail; } },
         window: { dispatchEvent() {} },
@@ -74,4 +74,11 @@ test('switching the feature off withdraws the quality and stops listening', () =
     settings.qualityDefaultNormal = 'hd720';
     world.settingsChanged();
     assert.equal(world.target(), null);
+});
+
+test('an embedded player opened in its own tab gets the quality picked for it', () => {
+    const world = buildFeature({ qualityDefaultNormal: 'hd1080', qualityDefaultEmbed: 'small' }, '/embed/abc12345678');
+    assert.ok([...world.feature.pages].includes('EMBED'), 'a feature kept to watch pages never starts there');
+    world.feature.init();
+    assert.equal(world.target(), 'small');
 });

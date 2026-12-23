@@ -599,6 +599,33 @@ test('an outside settings change draws "no override" as the default swatch, not 
     assert.equal(color.value, '#00ff00', 'a real colour still lands');
 });
 
+test('a slider says the saved number even when it lies past the end of the slider', () => {
+    const { loadDeclarations } = require('./helpers/monolith');
+    const range = {
+        current: '45',
+        get value() { return this.current; },
+        set value(next) { this.current = String(Math.min(240, Number(next))); }
+    };
+    const label = { textContent: '45 min' };
+    const card = {
+        dataset: { featureId: 'dwBreakIntervalMin' },
+        classList: { toggle() {}, contains: () => false },
+        querySelector: (selector) => ({ '.ytkit-range': range, '.ytkit-range-value': label })[selector] || null
+    };
+    const { syncSettingsPanelControls } = loadDeclarations(['syncSettingsPanelControls'], {
+        document: {
+            querySelectorAll: (selector) => (selector === '.ytkit-feature-card[data-feature-id]' ? [card] : []),
+            querySelector: () => null
+        },
+        getFeatureById: (id) => ({ id, formatValue: (value) => `${value} min` }),
+        getFeatureSettingKey: (feature) => feature.settingKey || feature.id,
+        appState: { settings: { dwBreakIntervalMin: 300 } }
+    });
+    syncSettingsPanelControls();
+    assert.equal(range.value, '240');
+    assert.equal(label.textContent, '300 min');
+});
+
 test('a settings echo leaves a text box alone while it is being typed in', () => {
     const { loadDeclarations } = require('./helpers/monolith');
     const input = { value: 'en, es, spanish', _ytkitGoodTexts: ['en', 'en, es, sp'] };

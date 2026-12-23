@@ -10927,6 +10927,7 @@ for (const [locale, messages] of Object.entries(DOWNLOAD_OPEN_FOLDER_TRANSLATION
 // names the English it translates and stops applying when that wording changes.
 const PROOFED_KEY_TRANSLATIONS = {
   ar: {
+    channelTabLive: { en: "Live", message: "البث المباشر" },
     feature_guideHide_live_name: { en: "Live", message: "بث مباشر" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} عناصر" },
     settingsSearchSectionMatchesTplOne: { en: "{count} match", message: "تطابق واحد ({count})" },
@@ -10962,11 +10963,12 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Zeigt unten eine schwebende Mini-Player-Leiste, wenn du über das Video hinaus scrollst" },
     feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Fügt über den Kommentaren eine Suchleiste hinzu, mit der du bestimmte Kommentare filtern und finden kannst" },
     feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Schreibt ausführliche Diagnoseprotokolle in die Konsole" },
-    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Erinnert alle N Minuten aktiver Wiedergabe an eine Pause, dazu ein optionales Tageslimit für die Wiedergabezeit. Die Timer laufen beim Wechsel zwischen YouTube-Seiten weiter." },
+    feature_digitalWellbeing_desc: { en: "Reminds you to take breaks while you watch, and tells you when you've reached your limit for the day.", message: "Erinnert dich beim Schauen an Pausen und sagt dir, wenn dein Limit für den Tag erreicht ist." },
     videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel oder @handle" },
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel oder @handle" }
   },
   es: {
+    channelTabLive: { en: "Live", message: "En directo" },
     feature_guideHide_live_name: { en: "Live", message: "En directo" },
     pageLabelSearch: { en: "Search", message: "Búsqueda" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} elementos" },
@@ -10984,11 +10986,12 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Muestra una barra flotante de reproductor mini en la parte inferior cuando te desplazas más allá del video" },
     feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Agrega una barra de búsqueda sobre los comentarios para filtrarlos y encontrar los que buscas" },
     feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Activa registros de diagnóstico detallados en la consola" },
-    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Te recuerda tomar un descanso cada N minutos de reproducción activa, con un límite diario opcional de tiempo de visualización. Los temporizadores siguen corriendo al pasar de una página de YouTube a otra." },
+    feature_digitalWellbeing_desc: { en: "Reminds you to take breaks while you watch, and tells you when you've reached your limit for the day.", message: "Te recuerda tomar descansos mientras ves videos y te avisa cuando llegas a tu límite del día." },
     videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel o @handle" },
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel o @handle" }
   },
   fr: {
+    channelTabLive: { en: "Live", message: "En direct" },
     feature_guideHide_live_name: { en: "Live", message: "Direct" },
     pageLabelSearch: { en: "Search", message: "Recherche" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} éléments" },
@@ -11009,11 +11012,12 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Affiche en bas de l’écran une barre de mini-lecteur flottante lorsque vous faites défiler la page au-delà de la vidéo" },
     feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Ajoute une barre de recherche au-dessus des commentaires pour les filtrer et retrouver ceux qui vous intéressent" },
     feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Active une journalisation de diagnostic détaillée dans la console" },
-    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Vous rappelle de faire une pause toutes les N minutes de lecture active, avec une limite quotidienne de visionnage facultative. Les minuteurs continuent quand vous passez d’une page YouTube à l’autre." },
+    feature_digitalWellbeing_desc: { en: "Reminds you to take breaks while you watch, and tells you when you've reached your limit for the day.", message: "Vous rappelle de faire des pauses pendant que vous regardez et vous prévient quand vous atteignez votre limite du jour." },
     videoHiderChannelAllowlistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel ou @handle" },
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel ou @handle" }
   },
   it: {
+    channelTabLive: { en: "Live", message: "Live" },
     feature_guideHide_live_name: { en: "Live", message: "Live" },
     pageLabelSearch: { en: "Search", message: "Ricerca" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} elementi" },
@@ -11036,9 +11040,10 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Mostra in basso una barra mini player fluttuante quando scorri oltre il video" },
     feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Aggiunge una barra di ricerca sopra i commenti per filtrarli e trovare quelli che cerchi" },
     feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Attiva un log diagnostico dettagliato nella console" },
-    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Ti ricorda di fare una pausa ogni N minuti di riproduzione attiva, con un limite giornaliero di visione facoltativo. I timer continuano quando passi da una pagina di YouTube all’altra." }
+    feature_digitalWellbeing_desc: { en: "Reminds you to take breaks while you watch, and tells you when you've reached your limit for the day.", message: "Ti ricorda di fare delle pause mentre guardi e ti avvisa quando raggiungi il limite della giornata." }
   },
   ja: {
+    channelTabLive: { en: "Live", message: "ライブ" },
     feature_guideHide_live_name: { en: "Live", message: "ライブ" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} 項目" },
     dlProgressEtaPrefix: { en: "ETA", message: "残り時間" },
@@ -11047,7 +11052,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_cleanShareUrls_desc: { en: "Strip tracking params (si, pp, feature) from copied/shared YouTube links", message: "コピーまたは共有した YouTube リンクから、トラッキング用パラメータ(si、pp、feature)を取り除きます" },
     feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "コメント欄の上に検索バーを追加し、特定のコメントを絞り込んで探せるようにします" },
     feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "詳細な診断ログをコンソールに出力します" },
-    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "再生時間が N 分たつごとに休憩を知らせ、1 日の視聴時間の上限も設定できます(任意)。タイマーは SPA 内の移動をまたいで保持されます。" },
+    feature_digitalWellbeing_desc: { en: "Reminds you to take breaks while you watch, and tells you when you've reached your limit for the day.", message: "視聴中に休憩をうながし、その日の上限に達したら知らせます。" },
     feature_disableAutoplayNext_desc: { en: "Prevents the next video from automatically playing when the current one finishes", message: "現在の動画が終わっても、次の動画が自動で再生されないようにします" },
     feature_disableInfiniteScroll_desc: { en: "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages", message: "ホーム、検索、登録チャンネルのページで、無限スクロールを「もっと読み込む」ボタンに置き換えます" },
     feature_hideRelatedVideos_desc: { en: "Remove the related videos panel on watch pages", message: "視聴ページの関連動画パネルを非表示にします" },
@@ -11063,6 +11068,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel または @handle" }
   },
   ko: {
+    channelTabLive: { en: "Live", message: "라이브" },
     feature_guideHide_live_name: { en: "Live", message: "라이브" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count}개 항목" },
     dlProgressEtaPrefix: { en: "ETA", message: "예상" },
@@ -11071,7 +11077,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_cleanShareUrls_desc: { en: "Strip tracking params (si, pp, feature) from copied/shared YouTube links", message: "복사하거나 공유한 YouTube 링크에서 추적 매개변수(si, pp, feature)를 제거합니다" },
     feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "댓글 위에 검색창을 추가해 원하는 댓글을 걸러 내고 찾을 수 있습니다" },
     feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "콘솔에 자세한 진단 로그를 출력합니다" },
-    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "재생 시간이 N분 지날 때마다 휴식 알림을 보내고, 선택적으로 하루 시청 시간 한도를 설정할 수 있어요. 타이머는 SPA 이동 중에도 유지됩니다." },
+    feature_digitalWellbeing_desc: { en: "Reminds you to take breaks while you watch, and tells you when you've reached your limit for the day.", message: "보는 동안 쉬라고 알려 주고, 그날의 한도를 채우면 알려 줘요." },
     feature_disableAutoplayNext_desc: { en: "Prevents the next video from automatically playing when the current one finishes", message: "현재 동영상이 끝나도 다음 동영상이 자동으로 재생되지 않게 합니다" },
     feature_disableInfiniteScroll_desc: { en: "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages", message: "홈, 검색, 구독 페이지에서 무한 스크롤을 “더보기” 버튼으로 바꿉니다" },
     feature_hideRelatedVideos_desc: { en: "Remove the related videos panel on watch pages", message: "시청 페이지에서 관련 동영상 패널을 제거합니다" },
@@ -11084,6 +11090,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel 또는 @handle" }
   },
   pt_BR: {
+    channelTabLive: { en: "Live", message: "Ao vivo" },
     feature_guideHide_live_name: { en: "Live", message: "Ao vivo" },
     pageLabelSearch: { en: "Search", message: "Pesquisa" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} itens" },
@@ -11100,9 +11107,10 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_miniPlayerBar_desc: { en: "Shows a floating mini-player bar at the bottom when you scroll past the video", message: "Mostra uma barra flutuante de mini player na parte inferior quando você rola a página além do vídeo" },
     feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Adiciona uma barra de pesquisa acima dos comentários para filtrá-los e encontrar os que você procura" },
     feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Ativa registros de diagnóstico detalhados no console" },
-    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Lembra você de fazer uma pausa a cada N minutos de reprodução ativa, com um limite diário opcional de tempo assistido. Os temporizadores continuam quando você passa de uma página do YouTube para outra." }
+    feature_digitalWellbeing_desc: { en: "Reminds you to take breaks while you watch, and tells you when you've reached your limit for the day.", message: "Lembra você de fazer pausas enquanto assiste e avisa quando você chega ao limite do dia." }
   },
   ru: {
+    channelTabLive: { en: "Live", message: "Трансляции" },
     feature_guideHide_live_name: { en: "Live", message: "Трансляции" },
     pageLabelSearch: { en: "Search", message: "Поиск" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "Элементов: {count}" },
@@ -11112,7 +11120,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_cleanShareUrls_desc: { en: "Strip tracking params (si, pp, feature) from copied/shared YouTube links", message: "Удаляет параметры отслеживания (si, pp, feature) из скопированных и общих ссылок YouTube" },
     feature_commentSearch_desc: { en: "Adds a search bar above comments to filter and find specific comments", message: "Добавляет над комментариями строку поиска для фильтрации и поиска нужных комментариев" },
     feature_debugMode_desc: { en: "Enable verbose diagnostic logging to the console", message: "Включает подробный диагностический вывод в консоль" },
-    feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Напоминания о перерывах через каждые N минут воспроизведения и дополнительный дневной лимит времени просмотра. Таймеры сохраняются при переходах внутри SPA." },
+    feature_digitalWellbeing_desc: { en: "Reminds you to take breaks while you watch, and tells you when you've reached your limit for the day.", message: "Напоминает о перерывах во время просмотра и сообщает, когда дневной лимит исчерпан." },
     feature_disableAutoplayNext_desc: { en: "Prevents the next video from automatically playing when the current one finishes", message: "Не позволяет следующему видео запускаться автоматически, когда текущее заканчивается" },
     feature_disableInfiniteScroll_desc: { en: "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages", message: "Заменяет бесконечную прокрутку кнопкой «Загрузить ещё» на главной, в поиске и на страницах подписок" },
     feature_hideRelatedVideos_desc: { en: "Remove the related videos panel on watch pages", message: "Убирает панель похожих видео на страницах просмотра" },
@@ -11128,6 +11136,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel или @handle" }
   },
   zh_CN: {
+    channelTabLive: { en: "Live", message: "直播" },
     feature_guideHide_live_name: { en: "Live", message: "直播" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} 项" },
     settingsSearchSectionMatchesTplOne: { en: "{count} match", message: "{count} 个匹配" },

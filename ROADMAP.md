@@ -29,13 +29,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: One switch hides the chip, one keeps the time and title on screen during a seek. Both work in fullscreen.
   Complexity: S
 
-- [ ] P2: Put popup-only settings in the panel
-  Why: Twelve settings have no row in the main panel.
-  Evidence: The four Per-Context Quality values, the Wellbeing break and daily cap, `wheelSeekStepSec`, `alternativeFrontendInstance`, `autoSubtitleLang`, `channelLandingTab`, `openThumbnailButton` and `subscriptionAiTags` have no entry in `extension/ytkit.js`.
-  Touches: `extension/ytkit.js`, `extension/features/settings-panel/index.js`, 11 locales.
-  Acceptance: Each shows under its parent feature with the right control and range, uses the validation item above, and search finds it.
-  Complexity: M
-
 - [ ] P2: Rewrite the developer-worded descriptions
   Why: About 55 descriptions name internals (APIs, selectors, storage) instead of what the user gets.
   Evidence: Read across `extension/_locales/en/messages.json` on 2026-12-22, for example `disableSpaNavigation`, `tokenThemeBridge`, `storageQuotaLRU`, `selectorHealthPanel` and `audioHighPass`.

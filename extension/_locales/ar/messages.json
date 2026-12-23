@@ -158,6 +158,9 @@
   "altFrontendOpenBtn": {
     "message": "فتح خارجيًا"
   },
+  "alternativeFrontendTextFormat": {
+    "message": "استخدم عنوانًا كاملًا واحدًا يبدأ بـ https://."
+  },
   "antiAdblockEvidenceTpl": {
     "message": "المحدد: {selector} · التشغيل: {state}"
   },
@@ -635,6 +638,21 @@
   },
   "channelSubCountTitleTpl": {
     "message": "مشتركو القناة: {count}"
+  },
+  "channelTabLive": {
+    "message": "البث المباشر"
+  },
+  "channelTabPlaylists": {
+    "message": "قوائم التشغيل"
+  },
+  "channelTabPodcasts": {
+    "message": "بودكاست"
+  },
+  "channelTabPosts": {
+    "message": "المشاركات"
+  },
+  "channelTabVideos": {
+    "message": "الفيديوهات"
   },
   "chapterNavLastChapter": {
     "message": "الفصل الأخير"
@@ -2401,6 +2419,15 @@
   "feature_aiVideoSummary_name": {
     "message": "ملخص الفيديو بالذكاء الاصطناعي"
   },
+  "feature_alternativeFrontendInstance_desc": {
+    "message": "الموقع الذي يفتح الزر الفيديوهات عليه. اتركه فارغًا لاستخدام yewtu.be."
+  },
+  "feature_alternativeFrontendInstance_name": {
+    "message": "عنوان الواجهة البديلة"
+  },
+  "feature_alternativeFrontendInstance_search": {
+    "message": "Invidious، Piped، مثيل، خادم"
+  },
   "feature_alwaysShowProgressBar_desc": {
     "message": "إبقاء شريط تقدم الفيديو مرئياً في جميع الأوقات بدلاً من إخفائه عند عدم النشاط"
   },
@@ -2614,6 +2641,15 @@
   "feature_autoSkipChapters_name": {
     "message": "تخطي الفصول تلقائياً"
   },
+  "feature_autoSubtitleLang_desc": {
+    "message": "رموز لغات الترجمة المطلوب تشغيلها، مع وضع خيارك الأول أولًا. اتركه فارغًا للإبقاء على اختيار YouTube."
+  },
+  "feature_autoSubtitleLang_name": {
+    "message": "لغات الترجمة"
+  },
+  "feature_autoSubtitleLang_search": {
+    "message": "لغة الترجمة، الترجمة المفضّلة"
+  },
   "feature_autoSubtitlesWhenMuted_desc": {
     "message": "تشغيل التسميات التوضيحية تلقائياً أثناء كتم الفيديو واستعادة حالتها السابقة عند إلغاء الكتم"
   },
@@ -2670,6 +2706,15 @@
   },
   "feature_channelAgeDisplay_name": {
     "message": "عرض عمر الفيديو"
+  },
+  "feature_channelLandingTab_desc": {
+    "message": "القناة التي لا تحتوي على علامة التبويب هذه تُفتح على الفيديوهات."
+  },
+  "feature_channelLandingTab_name": {
+    "message": "علامة التبويب التي تُفتح عليها القنوات"
+  },
+  "feature_channelLandingTab_search": {
+    "message": "علامة تبويب القناة، علامة التبويب الافتراضية"
   },
   "feature_channelLengthSort_desc": {
     "message": "يضيف خيار المدة إلى قائمة الترتيب في تبويب الفيديوهات بالقناة. عند اختياره تُحمَّل كل الفيديوهات وتظهر الأطول أولًا."
@@ -3188,7 +3233,7 @@
     "message": "سجل الأخطاء التشخيصي"
   },
   "feature_digitalWellbeing_desc": {
-    "message": "تذكيرات بالاستراحة كل N دقيقة من التشغيل النشط + حد مشاهدة يومي اختياري. المؤقتات تستمر عبر التنقل SPA."
+    "message": "يذكّرك بأخذ استراحات أثناء المشاهدة، ويخبرك عند بلوغ حدّك لليوم."
   },
   "feature_digitalWellbeing_name": {
     "message": "الصحة الرقمية"
@@ -3312,6 +3357,24 @@
   },
   "feature_dualSubtitleLanguage_name": {
     "message": "لغة الترجمة الثانية"
+  },
+  "feature_dwBreakIntervalMin_desc": {
+    "message": "عدد دقائق المشاهدة قبل تذكير الاستراحة التالي. اضبطه على 0 لإيقاف التذكيرات."
+  },
+  "feature_dwBreakIntervalMin_name": {
+    "message": "الفاصل بين تذكيرات الاستراحة"
+  },
+  "feature_dwBreakIntervalMin_search": {
+    "message": "خذ استراحة، تذكير، راحة"
+  },
+  "feature_dwDailyCapMin_desc": {
+    "message": "عدد الدقائق التي تريد مشاهدتها يوميًا. ينبّهك Astra Deck عند بلوغها. اضبطه على 0 لإلغاء الحد."
+  },
+  "feature_dwDailyCapMin_name": {
+    "message": "حد المشاهدة اليومي"
+  },
+  "feature_dwDailyCapMin_search": {
+    "message": "وقت الشاشة، حد زمني، حد يومي"
   },
   "feature_elementZapper_desc": {
     "message": "انقر على رف أو لوحة أو إعلان لإخفائه، ويبقى مخفياً."
@@ -4258,7 +4321,7 @@
     "message": "خلفية سوداء, أسود خالص, AMOLED, الوضع الداكن"
   },
   "feature_openInAlternativeFrontend_desc": {
-    "message": "يضيف زراً بجانب المشغّل لفتح الفيديو الحالي في واجهتك الأمامية البديلة المكوّنة (Invidious / Piped / FreeTube). المثيل الافتراضي هو yewtu.be؛ غيّره عبر إعداد alternativeFrontendInstance."
+    "message": "يضيف بجانب المشغّل زرًا يفتح الفيديو على موقع آخر، مثل خادم Invidious أو Piped."
   },
   "feature_openInAlternativeFrontend_name": {
     "message": "فتح في واجهة أمامية بديلة"
@@ -4268,6 +4331,15 @@
   },
   "feature_openInNewTab_name": {
     "message": "فتح الفيديوهات في تبويبة جديدة"
+  },
+  "feature_openThumbnailButton_desc": {
+    "message": "يضيف بجانبه زرًا يفتح الصورة المصغّرة بالحجم الكامل."
+  },
+  "feature_openThumbnailButton_name": {
+    "message": "زر فتح الصورة المصغّرة"
+  },
+  "feature_openThumbnailButton_search": {
+    "message": "عرض الصورة المصغّرة، صورة بالحجم الكامل"
   },
   "feature_pauseOtherTabs_desc": {
     "message": "عند بدء تشغيل فيديو، إيقاف YouTube مؤقتاً في جميع التبويبات الأخرى"
@@ -4515,8 +4587,44 @@
   "feature_preventAutoplay_search": {
     "message": "التشغيل التلقائي, تشغيل تلقائي, البدء متوقفًا, الفيديو يعمل وحده"
   },
+  "feature_qualityDefaultBackground_desc": {
+    "message": "الجودة أثناء وجودك في علامة تبويب أخرى. الجودة المنخفضة توفّر البيانات عندما تستمع فقط."
+  },
+  "feature_qualityDefaultBackground_name": {
+    "message": "جودة علامة التبويب في الخلفية"
+  },
+  "feature_qualityDefaultBackground_search": {
+    "message": "علامة تبويب مخفية، توفير البيانات، استماع فقط"
+  },
+  "feature_qualityDefaultEmbed_desc": {
+    "message": "جودة مشغّل YouTube المضمّن عندما يكون مفتوحًا في علامة تبويب خاصة به."
+  },
+  "feature_qualityDefaultEmbed_name": {
+    "message": "جودة المشغّل المضمّن"
+  },
+  "feature_qualityDefaultFullscreen_desc": {
+    "message": "الجودة أثناء ملء الفيديو للشاشة."
+  },
+  "feature_qualityDefaultFullscreen_name": {
+    "message": "جودة ملء الشاشة"
+  },
+  "feature_qualityDefaultNormal_desc": {
+    "message": "جودة المشغّل العادي. إن لم يصل الفيديو إلى هذه الجودة، يُشغَّل بأفضل ما لديه."
+  },
+  "feature_qualityDefaultNormal_name": {
+    "message": "جودة العرض العادي"
+  },
+  "feature_qualityDefaultNormal_search": {
+    "message": "الدقة، جودة الفيديو، 1080p، 4K"
+  },
+  "feature_qualityDefaultTheater_desc": {
+    "message": "الجودة أثناء تشغيل وضع المسرح."
+  },
+  "feature_qualityDefaultTheater_name": {
+    "message": "جودة وضع المسرح"
+  },
   "feature_qualityProfileMatrix_desc": {
-    "message": "عيّن جودات افتراضية مختلفة لسياقات العرض العادي / وضع المسرح / ملء الشاشة / الخلفية / التضمين. يكتشف عالم ISOLATED السياق ويكتب data-ytkit-quality-context على <html>، ثم يعيد جسر عالم MAIN تطبيق الجودة المطابقة عبر movie_player.setPlaybackQualityRange()."
+    "message": "اختر جودة مختلفة للمشغّل العادي ووضع المسرح وملء الشاشة وعلامات التبويب في الخلفية."
   },
   "feature_qualityProfileMatrix_name": {
     "message": "جودة لكل سياق"
@@ -5064,6 +5172,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "ظل نص التسميات التوضيحية"
   },
+  "feature_subscriptionAiTags_desc": {
+    "message": "انقر على مجموعة مع الضغط على Shift للحصول على علامات لها من الذكاء الاصطناعي المدمج في Chrome. تبقى عناوين الفيديوهات على جهازك."
+  },
+  "feature_subscriptionAiTags_name": {
+    "message": "علامات الذكاء الاصطناعي لمجموعات الاشتراكات"
+  },
   "feature_subscriptionGroups_desc": {
     "message": "مجموعات محلية بمستوى PocketTube لخلاصة الاشتراكات. أنشئ مجموعات مسمّاة، اسحب القنوات إليها، رتّب حسب التاريخ/المدة/غير المشاهد/الجديد منذ آخر زيارة. بيانات المجموعات في subscriptionGroupData (محلي فقط)؛ استخدم التصدير لنسخها احتياطياً. ويقرأ الاستيراد أيضًا الاشتراكات التي تصدّرها من Google Takeout أو NewPipe."
   },
@@ -5379,8 +5493,17 @@
   "feature_watchTimeTracker_search": {
     "message": "وقت الشاشة, ساعات المشاهدة, مدة المشاهدة"
   },
+  "feature_wheelSeekStepSec_desc": {
+    "message": "عدد الثواني التي يتحركها الفيديو مع كل نقرة للعجلة."
+  },
+  "feature_wheelSeekStepSec_name": {
+    "message": "خطوة التقديم بالعجلة"
+  },
+  "feature_wheelSeekStepSec_search": {
+    "message": "ثوانٍ لكل نقرة، التقديم بالتمرير"
+  },
   "feature_wheelSeek_desc": {
-    "message": "تمرير عجلة الماوس فوق شريط التقدم للتقديم/الترجيع. الخطوة الافتراضية 5 ثوانٍ (تكوين عبر wheelSeekStepSec). التمرير في مكان آخر فوق المشغّل يقود عجلة الصوت إن كانت مفعّلة؛ الميزتان لا تتعارضان."
+    "message": "مرّر عجلة الماوس فوق شريط التقدّم للتنقل في الفيديو. في بقية المشغّل تظل عجلة الصوت تعمل إن كانت مفعّلة."
   },
   "feature_wheelSeek_name": {
     "message": "التقديم بالعجلة"
@@ -6675,6 +6798,9 @@
   },
   "qt_transcriptViewer_name": {
     "message": "الشريط الجانبي للنص"
+  },
+  "qualityProfileKeep": {
+    "message": "بدون تغيير"
   },
   "queueClear": {
     "message": "مسح"
