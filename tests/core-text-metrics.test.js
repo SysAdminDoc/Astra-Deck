@@ -229,14 +229,6 @@ test('peeled feature runtimes delegate compact-count parsing to the shared core 
         'the monolith must not retain the peeled Subscription Groups parser');
 });
 
-test('settings search escapes literal filter text', () => {
-    for (const rel of ['extension/features/settings-panel/index.js']) {
-        const src = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
-        assert.match(src, /new RegExp\(escapeRegExp\(q\), 'u'\)/,
-            `${rel} must escape the user-supplied search query before matching`);
-    }
-});
-
 // Shared by Video Hider and Watch Feed: a 2026-09 lockup says it is upcoming
 // only in words. Accents and Hangul survive the fold.
 test('isUpcomingCardText reads upcoming wording in every shipped language', () => {

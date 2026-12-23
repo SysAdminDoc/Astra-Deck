@@ -44,16 +44,8 @@ function renderSchemaDiff(changes) {
         const head = document.createElement('div');
         head.className = 'schema-overview-diff-head';
         const label = document.createElement('strong');
-        // Same name the all-settings list gives this row: the schema's own
-        // label when it has one ("GitHub-Full Profile"), the humaniser's
-        // guess ("Github full profile") only when it doesn't.
-        const scope = window.__YTKIT_SETTINGS_SCHEMA__;
-        const entry = typeof scope?.findSettingEntry === 'function'
-            ? scope.findSettingEntry(change.key)
-            : scope?.SETTINGS_SCHEMA?.find?.((candidate) => candidate.key === change.key);
-        const overrideLabel = typeof entry?.labelKey === 'string' && entry.labelKey.trim();
-        label.textContent = overrideLabel
-            || (typeof scope?.humanizeSettingKey === 'function' ? scope.humanizeSettingKey(change.key) : change.key);
+        // Same name the all-settings list and the in-page panel give it.
+        label.textContent = window.__YTKIT_SETTINGS_SCHEMA__?.settingDisplayLabel?.(change.key, t) || change.key;
         label.title = change.key;
         const category = document.createElement('span');
         category.textContent = localizeSchemaCategory(change.category);
@@ -104,6 +96,43 @@ async function copySchemaOverviewDiff() {
     } finally {
         schemaOverviewDiffCopy.disabled = false;
     }
+}
+
+// ── Finding a setting by what people call it ──
+// The same ranking as the in-page panel, so both boxes find the same settings.
+let settingSearchEntries = null;
+let englishMessages = null;
+let englishAsked = false;
+
+// For someone who knows a setting by its English name.
+function loadEnglishMessages() {
+    if (englishAsked || /^en\b/.test(document.documentElement.lang)) return;
+    englishAsked = true;
+    window.YTKitBrowser?.readLocaleMessages?.('en').then((messages) => {
+        englishMessages = messages;
+        settingSearchEntries = null;
+        render(popupState.settings, q.value);
+        renderSchemaOverview();
+    }).catch((error) => {
+        englishAsked = false;
+        console.warn('[Astra Deck] English setting names could not be read', error);
+    });
+}
+
+function findSettingsByWords(term) {
+    const schema = window.__YTKIT_SETTINGS_SCHEMA__;
+    if (!term || !schema?.rankSettingSearch) return new Set();
+    loadEnglishMessages();
+    const english = (key, fallback) => englishMessages?.[key] || fallback;
+    settingSearchEntries ||= schema.SETTINGS_SCHEMA.filter((entry) => !entry.internal).map((entry) => (
+        schema.settingSearchEntry(entry.key, {
+            names: [t, english].map((read) => schema.settingDisplayLabel(entry.key, read)),
+            phrases: [t, english].map((read) => read(`feature_${entry.key}_search`, '')),
+            rest: [entry.key, t(`feature_${entry.key}_desc`, entry.description || ''),
+                localizeSchemaCategory(entry.category), entry.scope, entry.type].join(' ')
+        })
+    ));
+    return new Set(schema.rankSettingSearch(settingSearchEntries, term).map((match) => match.item));
 }
 
 // v4.23.0: schema-driven category overview. Reads SETTINGS_SCHEMA
@@ -168,6 +197,9 @@ function renderSchemaOverview() {
         if (entry.type && String(entry.type).toLowerCase().includes(freeTerm)) return true;
         return false;
     };
+    const foundByWords = findSettingsByWords(freeTerm);
+    const isFound = (entry) => matchEntry(entry)
+        || (foundByWords.has(entry.key) && (!hasFilters || entryPassesFilters(entry, parsed.filters)));
 
     const buckets = new Map();
     const policy = ensurePolicyProfile();
@@ -187,7 +219,7 @@ function renderSchemaOverview() {
         const b = buckets.get(entry.category);
         b.total += 1;
         if (isOn) b.enabled += 1;
-        if (matchEntry(entry)) b.matches += 1;
+        if (isFound(entry)) b.matches += 1;
     }
     // Render rolled-up counts.
     if (schemaOverviewCount) {
@@ -272,7 +304,7 @@ function renderSchemaOverview() {
                 .filter((entry) => entry.category === cat
                     && !entry.internal
                     && (!policy || policy.isEntryAllowedInProfile(entry, effectiveProfile))
-                    && matchEntry(entry));
+                    && isFound(entry));
             for (const entry of entriesInCat) {
                 subList.appendChild(buildSchemaOverviewKeyRow(entry, settings));
             }
@@ -389,28 +421,10 @@ function buildSchemaOverviewKeyRow(entry, settings) {
 
     const label = document.createElement('span');
     label.className = 'so-key-name';
-    // v4.28.0: prefer the schema's humanised label so users see
-    // "Custom progress bar color" instead of "customProgressBarColor".
-    // The raw storage key is still surfaced via the tooltip so power
-    // users can identify the underlying setting for support tickets.
-    //
-    // v4.40.0: a schema entry may carry an explicit `labelKey` /
-    // `descriptionKey` override for brand-name / domain-specific
-    // strings where the deterministic humaniser is imprecise
-    // (e.g. "Self-hosted Cobalt origin" beats "Download cobalt instance").
-    // The raw storage key still goes in the tooltip so power users
-    // can identify the underlying setting.
-    const humanizer = window.__YTKIT_SETTINGS_SCHEMA__
-        && window.__YTKIT_SETTINGS_SCHEMA__.humanizeSettingKey;
-    const overrideLabel = typeof entry.labelKey === 'string' && entry.labelKey.trim();
-    // One resolved name for every place this row speaks. The reset button's
-    // accessible name, its tooltip, the reset toast and the write-failure
-    // status used to interpolate entry.key directly, so voice-control users
-    // heard "customProgressBarColor" for a row reading "Custom progress bar
-    // colour" — and three call sites disagreed on which name to use. The raw
-    // key stays reachable on the row label's own tooltip below.
-    const visibleLabel = overrideLabel
-        || (typeof humanizer === 'function' ? humanizer(entry.key) : entry.key);
+    // The name this setting has on its card in the panel, in the user's
+    // language, used everywhere the row speaks. The storage key stays in the
+    // tooltip for support.
+    const visibleLabel = window.__YTKIT_SETTINGS_SCHEMA__?.settingDisplayLabel?.(entry.key, t) || entry.key;
     label.textContent = visibleLabel;
     const overrideDesc = typeof entry.descriptionKey === 'string' && entry.descriptionKey.trim();
     label.title = overrideDesc

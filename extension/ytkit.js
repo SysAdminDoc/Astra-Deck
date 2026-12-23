@@ -153,14 +153,6 @@
         ? globalThis.YTKitCore.findCommentsRoot
         : (doc = document) => doc.querySelector('ytd-comments#comments');
 
-    // Literal settings search uses the platform escape when available and the
-    // shared compatibility implementation on older hosts.
-    const escapeRegExp = typeof globalThis.YTKitCore?.escapeRegExp === 'function'
-        ? globalThis.YTKitCore.escapeRegExp
-        : value => String(value ?? '')
-            .replace(/[|\\{}()[\]^$+*?.]/g, '\\$&')
-            .replace(/-/g, '\\x2d');
-
     const setCustomHighlight = typeof globalThis.YTKitCore?.setCustomHighlight === 'function'
         ? globalThis.YTKitCore.setCustomHighlight
         : () => false;
@@ -7770,7 +7762,6 @@ const STORAGE_KEYS = Object.freeze({
                 storageReadJSON,
                 storageWrite,
                 t,
-                escapeRegExp,
                 getPinSessionUnlocked: () => _pinSessionUnlocked,
                 getFeatureCrashCounts: () => _featureCrashCounts,
                 getFeatureDisableNotice,

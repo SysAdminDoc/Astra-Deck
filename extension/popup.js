@@ -1692,10 +1692,7 @@ function formatPermissionCleanupFailure(cleanup) {
 // turned off, with the same wording the in-page panel uses.
 function conflictNoticeText(key, switchedOff) {
     const schema = globalThis.__YTKIT_SETTINGS_SCHEMA__;
-    const nameOf = (other) => {
-        const label = schema?.findSettingEntry?.(other)?.labelKey;
-        return (typeof label === 'string' && label.trim()) || schema?.humanizeSettingKey?.(other) || other;
-    };
+    const nameOf = (other) => schema?.settingDisplayLabel?.(other, t) || other;
     return t('settingsAutoDisabledConflictTpl', 'Auto-disabled {features}. {reason}')
         .replace('{features}', () => switchedOff.map(nameOf).join(', '))
         .replace('{reason}', () => schema?.SETTING_CONFLICTS?.[key]?.reason || '');
@@ -2374,6 +2371,7 @@ function render(settings, filter) {
         ? policy.resolveEffectiveProfile(settings || {})
         : 'store-safe';
     const totalCount = QUICK_TOGGLES.length;
+    const foundByWords = findSettingsByWords(freeTerm);
     const items = QUICK_TOGGLES.filter((item) => {
         const entry = schemaIdx?.get(item.key)
             || window.__YTKIT_SETTINGS_SCHEMA__?.findSettingEntry?.(item.key)
@@ -2397,7 +2395,8 @@ function render(settings, filter) {
             || item.group.toLowerCase().includes(freeTerm)
             || tName.toLowerCase().includes(freeTerm)
             || tDesc.toLowerCase().includes(freeTerm)
-            || tGroup.toLowerCase().includes(freeTerm);
+            || tGroup.toLowerCase().includes(freeTerm)
+            || foundByWords.has(item.key);
     });
     const term = rawTerm; // keep below-the-loop callers stable
     list.textContent = '';

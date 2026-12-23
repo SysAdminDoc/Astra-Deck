@@ -15,6 +15,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Hide Home Feed leaves Home empty except for the search bar and the sidebar. A "Show feed this time" button brings the feed back until you leave the page. It is off by default.
 - Added Hide "Most Relevant" in Subscriptions, off by default. It removes the shelf YouTube puts above your newest uploads and leaves Shorts and everything else.
 - Hide Guide Elements can now hide YouTube TV, YouTube Music, YouTube Kids, YouTube Labs, Podcasts, Playables, Memberships and Charts. Entries YouTube has dropped from the sidebar say so in the panel.
+- Settings search understands how people ask. Type "old layout", "right sidebar" or "how do I turn off autoplay" and the right setting comes up, with the closest five as buttons at the top. Words can be in any order, English names work in every language, and the popup finds the same settings.
 
 ### Fixed
 - The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.
@@ -72,6 +73,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Hide Ask AI now also removes the Ask button, image button, and Ask suggestions in the search box, and the Ask button on Shorts. Your past searches and normal suggestions stay.
 - Hide AI Summary now also removes the AI summary in the description and the chat summary at the top of live chat. Pinned messages stay.
 - On the welcome card, the Recommended badge no longer covers the title in German, and Arabic text lines up on the right.
+- The popup and side panel show settings by the same translated names as the main panel. They used to make a name up from the English storage key.
+- In a narrow window, the settings search box no longer covers the panel's title, and sidebar names no longer split in the middle of a word.
 
 ### Changed
 

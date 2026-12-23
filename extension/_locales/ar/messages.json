@@ -2392,6 +2392,9 @@
   "feature_antiTranslateAudioTrack_name": {
     "message": "منع ترجمة المسار الصوتي"
   },
+  "feature_antiTranslateAudioTrack_search": {
+    "message": "الدبلجة, صوت مدبلج, دبلجة بالذكاء الاصطناعي, الصوت الأصلي, اللغة الأصلية"
+  },
   "feature_antiTranslateChannelExceptions_desc": {
     "message": "القنوات التي تبقى عناوينها المترجمة كما يعرضها YouTube. معرّف قناة واحد (UC...) أو رابط /channel/ في كل سطر. لا تُستخدم المعرّفات (@) لأنها قد تنتقل إلى مالك آخر."
   },
@@ -2421,6 +2424,9 @@
   },
   "feature_antiTranslate_name": {
     "message": "منع الترجمة (العناوين + الأوصاف الأصلية)"
+  },
+  "feature_antiTranslate_search": {
+    "message": "العناوين الأصلية, العناوين المترجمة تلقائيًا, عناوين بلغة خاطئة"
   },
   "feature_astraContextMenu_desc": {
     "message": "انقر بزر الماوس الأيمن على المشغّل أو بطاقة خلاصة للحصول على إجراءات Astra: إخفاء القناة، نسخ عنوان الفيديو، نسخ رابط الطابع الزمني، فتح النص. معطَّل افتراضياً — يضيف مستمع قائمة سياق؛ لا يحجب قائمة YouTube الأصلية."
@@ -2464,11 +2470,17 @@
   "feature_audioNormalization_name": {
     "message": "تطبيع الصوت"
   },
+  "feature_audioNormalization_search": {
+    "message": "أصوات خافتة, صوت متساو, أصوات عالية مفاجئة"
+  },
   "feature_audioOnlyPlayback_desc": {
     "message": "يطوي الفيديو ويطلب من المشغّل أرخص دفق متاح، لتصبح صفحة المشاهدة بتكلفة قريبة من البودكاست. لا يتيح YouTube للإضافات دفقًا صوتيًا خالصًا، لذلك توضح الشارة ما حصلت عليه فعلًا. يعمل أيضًا مع البث المباشر، حيث تحقق الجلسات الطويلة أكبر توفير."
   },
   "feature_audioOnlyPlayback_name": {
     "message": "وضع الصوت فقط"
+  },
+  "feature_audioOnlyPlayback_search": {
+    "message": "الاستماع فقط, موسيقى, توفير البيانات, صوت بدون صورة"
   },
   "feature_audioPan_desc": {
     "message": "إزاحة توازن الصوت يساراً أو يميناً. النطاق من -1 (يسار بالكامل) إلى 1 (يمين بالكامل)، 0 هو المركز."
@@ -2512,6 +2524,9 @@
   "feature_autoDismissStillWatching_name": {
     "message": "تجاوز \"هل ما زلت تشاهد؟\" تلقائياً"
   },
+  "feature_autoDismissStillWatching_search": {
+    "message": "تم إيقاف الفيديو, هل ما زلت هنا, يتوقف وحده"
+  },
   "feature_autoDownloadOnVisit_desc": {
     "message": "بدء التنزيل تلقائياً عند زيارة صفحة فيديو"
   },
@@ -2548,6 +2563,9 @@
   "feature_autoMaxResolution_name": {
     "message": "أفضل جودة دائماً"
   },
+  "feature_autoMaxResolution_search": {
+    "message": "1080p, 1440p, 4K, HD, الدقة, جودة الفيديو, أعلى جودة, فيديو غير واضح"
+  },
   "feature_autoOpenChapters_desc": {
     "message": "فتح لوحة الفصول تلقائياً عند توفرها"
   },
@@ -2565,6 +2583,9 @@
   },
   "feature_autoPauseOnSwitch_name": {
     "message": "إيقاف مؤقت تلقائي عند تبديل التبويبة"
+  },
+  "feature_autoPauseOnSwitch_search": {
+    "message": "إيقاف مؤقت عند المغادرة, تبديل علامات التبويب, الخلفية"
   },
   "feature_autoSkipChapters_desc": {
     "message": "تخطي الفصول المطابقة لأنماط (مقدمة، خاتمة، ملخص، راعٍ) تلقائياً. مفصولة بفواصل."
@@ -2584,17 +2605,26 @@
   "feature_autoSubtitles_name": {
     "message": "تفعيل الترجمة تلقائياً"
   },
+  "feature_autoSubtitles_search": {
+    "message": "الترجمة دائمًا, تشغيل الترجمة, CC"
+  },
   "feature_autoTheaterMode_desc": {
     "message": "الدخول تلقائياً إلى وضع المسرح (العرض الواسع) عند فتح فيديو"
   },
   "feature_autoTheaterMode_name": {
     "message": "وضع المسرح التلقائي"
   },
+  "feature_autoTheaterMode_search": {
+    "message": "وضع السينما, مشغل عريض, مشغل أكبر"
+  },
   "feature_blueLightFilter_desc": {
     "message": "تطبيق صبغة دافئة لتقليل انبعاث الضوء الأزرق. شدة قابلة للتعديل."
   },
   "feature_blueLightFilter_name": {
     "message": "فلتر الضوء الأزرق"
+  },
+  "feature_blueLightFilter_search": {
+    "message": "الإضاءة الليلية, ألوان دافئة, إجهاد العين"
   },
   "feature_blueLightIntensity_desc": {
     "message": "اضبط قوة اللون الدافئ عند تفعيل فلتر الضوء الأزرق."
@@ -2776,6 +2806,9 @@
   "feature_classicPlayerChrome_name": {
     "message": "مظهر المشغّل الكلاسيكي"
   },
+  "feature_classicPlayerChrome_search": {
+    "message": "المشغل القديم, شريط التقدم القديم, أزرار شفافة"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "إزالة معلمات التتبع (si، pp، feature) من روابط YouTube المنسوخة/المشاركة"
   },
@@ -2799,6 +2832,9 @@
   },
   "feature_colorThemeManager_name": {
     "message": "سمة الألوان"
+  },
+  "feature_colorThemeManager_search": {
+    "message": "الألوان, تغيير الألوان, السمات, المظهر"
   },
   "feature_commentAuthorBlock_desc": {
     "message": "يضيف خيار الحظر إلى قائمة كل تعليق. تبقى تعليقات الكاتب المحظور وردوده مخفية في كل الفيديوهات."
@@ -2937,6 +2973,9 @@
   },
   "feature_customSpeedButtons_name": {
     "message": "أزرار السرعة المسبقة"
+  },
+  "feature_customSpeedButtons_search": {
+    "message": "سرعة التشغيل, أسرع من 2x, 3x, تسريع"
   },
   "feature_daCacheTTL_desc": {
     "message": "عدد الساعات لتخزين بيانات العلامة التجارية محلياً قبل التحديث"
@@ -3100,6 +3139,9 @@
   "feature_deArrow_name": {
     "message": "DeArrow"
   },
+  "feature_deArrow_search": {
+    "message": "عناوين مضللة, طعم النقرات, عناوين أفضل, صور مصغرة أفضل"
+  },
   "feature_dearrowPeekButton_desc": {
     "message": "اضغط مع الاستمرار على Alt لإظهار عناوين YouTube الأصلية مؤقتاً (يلغي عناوين DeArrow/المخصصة أثناء الضغط)"
   },
@@ -3130,11 +3172,17 @@
   "feature_digitalWellbeing_name": {
     "message": "الصحة الرقمية"
   },
+  "feature_digitalWellbeing_search": {
+    "message": "وقت الشاشة, حد زمني, أخذ استراحة, الحد اليومي"
+  },
   "feature_disableAutoplayNext_desc": {
     "message": "يمنع الفيديو التالي من التشغيل تلقائياً عند انتهاء الحالي"
   },
   "feature_disableAutoplayNext_name": {
     "message": "تعطيل التشغيل التلقائي للفيديو التالي"
+  },
+  "feature_disableAutoplayNext_search": {
+    "message": "التشغيل التلقائي, الفيديو التالي, تشغيل تلقائي"
   },
   "feature_disableInfiniteScroll_desc": {
     "message": "استبدال التمرير اللانهائي بزر \"تحميل المزيد\" في صفحات الرئيسية والبحث والاشتراكات"
@@ -3154,11 +3202,17 @@
   "feature_disableMiniPlayer_name": {
     "message": "تعطيل المشغّل المصغّر"
   },
+  "feature_disableMiniPlayer_search": {
+    "message": "مشغل في الزاوية, مشغل صغير, فيديو في الزاوية"
+  },
   "feature_disablePlayOnHover_desc": {
     "message": "إيقاف تشغيل الفيديوهات عند تمرير الماوس فوق الصور المصغرة"
   },
   "feature_disablePlayOnHover_name": {
     "message": "تعطيل المعاينة عند التمرير"
+  },
+  "feature_disablePlayOnHover_search": {
+    "message": "معاينة عند التمرير, صور مصغرة متحركة, تشغيل عند التمرير"
   },
   "feature_disableSpaNavigation_desc": {
     "message": "فرض تحميل الصفحة بالكامل بدلاً من الانتقالات السلسة في YouTube (يصلح مشاكل حجم المشغّل)"
@@ -3250,6 +3304,9 @@
   "feature_enableCPU_Tamer_name": {
     "message": "مُروِّض CPU"
   },
+  "feature_enableCPU_Tamer_search": {
+    "message": "بطيء, تقطيع, استهلاك المعالج, الأداء"
+  },
   "feature_enableHandleRevealer_desc": {
     "message": "إظهار اسم القناة الأصلي بجانب @المعرّف في التعليقات"
   },
@@ -3300,6 +3357,9 @@
   "feature_fitPlayerToWindow_name": {
     "message": "ملاءمة المشغّل للنافذة"
   },
+  "feature_fitPlayerToWindow_search": {
+    "message": "ملء النافذة, النافذة كاملة, مشغل أكبر"
+  },
   "feature_floatingLogoOnWatch_desc": {
     "message": "استبدال عناصر التحكم اليمنى الأصلية للمشغّل بروابط Astra السريعة والأدوات المحلية والإعدادات"
   },
@@ -3312,11 +3372,17 @@
   "feature_focusedMode_name": {
     "message": "وضع التركيز"
   },
+  "feature_focusedMode_search": {
+    "message": "بدون تشتيت, الفيديو فقط"
+  },
   "feature_forceDarkEverywhere_desc": {
     "message": "تطبيق السمة الداكنة على صفحات YouTube التي قد لا تلتزم بالوضع الداكن (الإعدادات، حول، إلخ.)"
   },
   "feature_forceDarkEverywhere_name": {
     "message": "فرض الوضع الداكن على جميع صفحات YouTube"
+  },
+  "feature_forceDarkEverywhere_search": {
+    "message": "الوضع الداكن, الوضع الليلي, السمة الداكنة"
   },
   "feature_forceDvr_desc": {
     "message": "يطلب من YouTube إتاحة الترجيع للبث المباشر الذي يعلن تعطيل DVR. تجريبي ومتوقف افتراضياً. إذا تغيّر شكل استجابة المشغّل، يتركها Astra Deck كما هي ويبلغ عن التدهور."
@@ -3570,6 +3636,9 @@
   "feature_hiddenActionButtonsManager_name": {
     "message": "إخفاء أزرار الإجراءات"
   },
+  "feature_hiddenActionButtonsManager_search": {
+    "message": "أزرار أسفل الفيديو, زر المشاركة, زر الشكر"
+  },
   "feature_hiddenChatElementsManager_desc": {
     "message": "اختر عناصر الدردشة المباشرة المراد إخفاؤها"
   },
@@ -3582,11 +3651,17 @@
   "feature_hiddenGuideElementsManager_name": {
     "message": "إخفاء عناصر القائمة الجانبية"
   },
+  "feature_hiddenGuideElementsManager_search": {
+    "message": "القائمة اليسرى, الشريط الجانبي الأيسر, عناصر الشريط الجانبي"
+  },
   "feature_hiddenPlayerControlsManager_desc": {
     "message": "اختر أزرار تحكم المشغّل المراد إخفاؤها"
   },
   "feature_hiddenPlayerControlsManager_name": {
     "message": "إخفاء عناصر تحكم المشغّل"
+  },
+  "feature_hiddenPlayerControlsManager_search": {
+    "message": "أزرار المشغل, أزرار على الفيديو, شريط التحكم"
   },
   "feature_hiddenWatchElementsManager_desc": {
     "message": "اختر العناصر المراد إخفاؤها أسفل الفيديوهات"
@@ -3617,6 +3692,9 @@
   },
   "feature_hideAskAi_name": {
     "message": "إخفاء اسأل الذكاء الاصطناعي"
+  },
+  "feature_hideAskAi_search": {
+    "message": "إزالة الذكاء الاصطناعي, بدون ذكاء اصطناعي, زر اسأل, Gemini"
   },
   "feature_hideAutoChapters_desc": {
     "message": "يزيل الفصول التي ينشئها YouTube تلقائيًا من شريط التقدم ولوحة الفصول. تبقى الفصول التي كتبها صاحب القناة في الوصف."
@@ -3696,6 +3774,9 @@
   "feature_hideEndCards_name": {
     "message": "إخفاء بطاقات شاشة النهاية"
   },
+  "feature_hideEndCards_search": {
+    "message": "شاشة النهاية, فيديوهات تغطي النهاية, بطاقات النهاية"
+  },
   "feature_hideFundraiser_desc": {
     "message": "إزالة شارات جمع التبرعات والهبات"
   },
@@ -3720,11 +3801,17 @@
   "feature_hideHomeFeed_name": {
     "message": "إخفاء خلاصة الرئيسية"
   },
+  "feature_hideHomeFeed_search": {
+    "message": "صفحة رئيسية فارغة, اقتراحات الصفحة الرئيسية, بدون تشتيت"
+  },
   "feature_hideInfoCards_desc": {
     "message": "إزالة إعلانات بطاقات المعلومات \"i\" والنوافذ المنبثقة التي تظهر أثناء تشغيل الفيديو"
   },
   "feature_hideInfoCards_name": {
     "message": "إخفاء بطاقات المعلومات"
+  },
+  "feature_hideInfoCards_search": {
+    "message": "بطاقات في الزاوية, بطاقات منبثقة, زر المعلومات"
   },
   "feature_hideInfoPanels_desc": {
     "message": "إزالة صناديق معلومات ويكيبيديا/السياق التي تظهر أسفل الفيديوهات (FEMA، COVID، إلخ.)"
@@ -3840,6 +3927,9 @@
   "feature_hideRelatedVideos_name": {
     "message": "إخفاء الفيديوهات ذات الصلة"
   },
+  "feature_hideRelatedVideos_search": {
+    "message": "الشريط الجانبي الأيمن, الفيديوهات المقترحة, الفيديوهات الموصى بها, الاقتراحات, التالي"
+  },
   "feature_hideSearchSidebar_desc": {
     "message": "إزالة الشريط الجانبي الأيمن في صفحات نتائج البحث"
   },
@@ -3857,6 +3947,9 @@
   },
   "feature_hideSidebar_name": {
     "message": "إخفاء الشريط الجانبي"
+  },
+  "feature_hideSidebar_search": {
+    "message": "القائمة اليسرى, الشريط الجانبي الأيسر, قائمة التنقل"
   },
   "feature_hideSubscriptionOptions_desc": {
     "message": "إزالة رأس \"الأحدث\" ومفاتيح تبديل العرض في الاشتراكات"
@@ -3888,6 +3981,9 @@
   "feature_hideVideosFromHome_name": {
     "message": "إخفاء الفيديوهات"
   },
+  "feature_hideVideosFromHome_search": {
+    "message": "حظر قناة, حظر القنوات, كتم الكلمات, تصفية الكلمات, القائمة السوداء"
+  },
   "feature_hideVideosLowSignalFilter_desc": {
     "message": "إخفاء الفيديوهات التي تبقى دون حد المشاهدات بعد تجاوز حد العمر. تُعرض البطاقات التي تفتقد بيانات وصفية."
   },
@@ -3911,6 +4007,9 @@
   },
   "feature_hideVideosMadeWithAiFilter_name": {
     "message": "تصنيف \"مصنوع بالذكاء الاصطناعي\""
+  },
+  "feature_hideVideosMadeWithAiFilter_search": {
+    "message": "فيديوهات الذكاء الاصطناعي, مولدة بالذكاء الاصطناعي, فيديوهات مزيفة"
   },
   "feature_hideVideosMadeWithAiLookups_desc": {
     "message": "يعمل مع تصنيف \"مصنوع بالذكاء الاصطناعي\". يسأل YouTube عن تصنيف كل بطاقة لتختفي الفيديوهات المصنفة قبل فتحها: طلب صغير لكل بطاقة، أربعة في كل مرة، دون ملفات تعريف الارتباط الخاصة بك."
@@ -3947,6 +4046,9 @@
   },
   "feature_hideWatchedVideos_name": {
     "message": "إخفاء الفيديوهات المشاهدة"
+  },
+  "feature_hideWatchedVideos_search": {
+    "message": "شوهدت من قبل, الفيديوهات المشاهدة"
   },
   "feature_homepageGridAlign_desc": {
     "message": "فرض شبكة صور مصغرة موحدة على الصفحة الرئيسية — يمنع الصفوف غير المحاذاة الناتجة عن ارتفاعات العنوان/البيانات الوصفية المتغيرة"
@@ -4044,6 +4146,9 @@
   "feature_lowPowerProfile_name": {
     "message": "ملف الطاقة المنخفضة"
   },
+  "feature_lowPowerProfile_search": {
+    "message": "بطيء, تقطيع, البطارية, المروحة, الأداء"
+  },
   "feature_miniPlayerBar_desc": {
     "message": "يعرض شريط مشغّل مصغّر عائم في الأسفل عند التمرير بعد الفيديو"
   },
@@ -4074,11 +4179,17 @@
   "feature_newPlayerUiRestore_name": {
     "message": "استعادة مظهر المشغّل الكلاسيكي"
   },
+  "feature_newPlayerUiRestore_search": {
+    "message": "المشغل القديم, أزرار التحكم القديمة, الأزرار المستديرة"
+  },
   "feature_noAmbientMode_desc": {
     "message": "إيقاف تأثير الخلفية المتوهجة المطابقة لألوان الفيديو"
   },
   "feature_noAmbientMode_name": {
     "message": "تعطيل الوضع المحيط"
+  },
+  "feature_noAmbientMode_search": {
+    "message": "توهج, توهج حول الفيديو, خلفية ملونة"
   },
   "feature_noFrostedGlass_desc": {
     "message": "إزالة تأثيرات التمويه من عناصر الواجهة"
@@ -4121,6 +4232,9 @@
   },
   "feature_oledTheme_name": {
     "message": "سمة OLED"
+  },
+  "feature_oledTheme_search": {
+    "message": "خلفية سوداء, أسود خالص, AMOLED, الوضع الداكن"
   },
   "feature_openInAlternativeFrontend_desc": {
     "message": "يضيف زراً بجانب المشغّل لفتح الفيديو الحالي في واجهتك الأمامية البديلة المكوّنة (Invidious / Piped / FreeTube). المثيل الافتراضي هو yewtu.be؛ غيّره عبر إعداد alternativeFrontendInstance."
@@ -4230,6 +4344,9 @@
   "feature_persistentSpeed_name": {
     "message": "سرعة التشغيل الثابتة"
   },
+  "feature_persistentSpeed_search": {
+    "message": "السرعة الافتراضية, تذكر السرعة, سرعة التشغيل, دائمًا 2x"
+  },
   "feature_photosensitiveDimPercent_desc": {
     "message": "مدى تعتيم المشغل أثناء اكتشاف محتوى وامض."
   },
@@ -4253,6 +4370,9 @@
   },
   "feature_pipButton_name": {
     "message": "زر صورة داخل صورة"
+  },
+  "feature_pipButton_search": {
+    "message": "PiP, صورة داخل صورة, نافذة عائمة, نافذة صغيرة"
   },
   "feature_playbackErrorRecovery_desc": {
     "message": "عندما يعرض المشغّل شاشة خطأ، يعيد تحميل الصفحة ويستعيد الموضع والسرعة تلقائياً (3 محاولات كحد أقصى لكل فيديو)"
@@ -4338,6 +4458,9 @@
   "feature_presetClassicLook_name": {
     "message": "YouTube الكلاسيكي"
   },
+  "feature_presetClassicLook_search": {
+    "message": "التصميم القديم, يوتيوب القديم, يوتيوب العادي, الشكل الأصلي"
+  },
   "feature_presetFocus_desc": {
     "message": "مشاهدة بدون إلهاء: إخفاء Shorts والفيديوهات ذات الصلة والتمرير اللانهائي والإشعارات والتشغيل التلقائي. تفعيل وضع Zen وتتبع الرفاهية الرقمية."
   },
@@ -4368,11 +4491,17 @@
   "feature_preventAutoplay_name": {
     "message": "منع التشغيل التلقائي"
   },
+  "feature_preventAutoplay_search": {
+    "message": "التشغيل التلقائي, تشغيل تلقائي, البدء متوقفًا, الفيديو يعمل وحده"
+  },
   "feature_qualityProfileMatrix_desc": {
     "message": "عيّن جودات افتراضية مختلفة لسياقات العرض العادي / وضع المسرح / ملء الشاشة / الخلفية / التضمين. يكتشف عالم ISOLATED السياق ويكتب data-ytkit-quality-context على <html>، ثم يعيد جسر عالم MAIN تطبيق الجودة المطابقة عبر movie_player.setPlaybackQualityRange()."
   },
   "feature_qualityProfileMatrix_name": {
     "message": "جودة لكل سياق"
+  },
+  "feature_qualityProfileMatrix_search": {
+    "message": "1080p, 720p, 480p, 4K, الدقة, جودة الفيديو, الجودة الافتراضية"
   },
   "feature_quickLinkEditor_desc": {
     "message": "تخصيص قائمة مُشغّل Astra. رابط واحد لكل سطر: التسمية | العنوان"
@@ -4398,6 +4527,9 @@
   "feature_rectangularizeYouTube_name": {
     "message": "تربيع الواجهة"
   },
+  "feature_rectangularizeYouTube_search": {
+    "message": "الزوايا المستديرة, زوايا مربعة, صور مصغرة مربعة"
+  },
   "feature_redditComments_desc": {
     "message": "يضيف رابطًا فوق التعليقات يبحث في Reddit عن الفيديو الحالي في علامة تبويب جديدة."
   },
@@ -4410,11 +4542,17 @@
   "feature_redirectHomeToSubs_name": {
     "message": "إعادة توجيه الرئيسية إلى الاشتراكات"
   },
+  "feature_redirectHomeToSubs_search": {
+    "message": "البدء بالاشتراكات, تخطي الصفحة الرئيسية, صفحة البداية"
+  },
   "feature_redirectShorts_desc": {
     "message": "فتح Shorts في مشغّل الفيديو القياسي"
   },
   "feature_redirectShorts_name": {
     "message": "إعادة توجيه Shorts"
+  },
+  "feature_redirectShorts_search": {
+    "message": "شورتس في المشغل العادي, شورتس كفيديو عادي"
   },
   "feature_redirectToVideosTab_desc": {
     "message": "فتح صفحات القنوات مباشرة في تبويبة الفيديوهات"
@@ -4452,11 +4590,17 @@
   "feature_rememberVolume_name": {
     "message": "تذكّر مستوى الصوت"
   },
+  "feature_rememberVolume_search": {
+    "message": "مستوى الصوت الافتراضي, حفظ الصوت, تذكر الصوت"
+  },
   "feature_removeAllShorts_desc": {
     "message": "إخفاء جميع فيديوهات Shorts من الخلاصات والتوصيات"
   },
   "feature_removeAllShorts_name": {
     "message": "إزالة Shorts"
+  },
+  "feature_removeAllShorts_search": {
+    "message": "شورتس الصفحة الرئيسية, حظر شورتس, فيديوهات قصيرة, فيديوهات عمودية"
   },
   "feature_removeScrubber_desc": {
     "message": "إزالة مقبض التمرير الدائري من شريط تقدم الفيديو"
@@ -4494,17 +4638,26 @@
   "feature_restoreClassicWatchLayout_name": {
     "message": "تخطيط المشاهدة الكلاسيكي"
   },
+  "feature_restoreClassicWatchLayout_search": {
+    "message": "التصميم القديم, يوتيوب القديم, الشكل السابق, الشريط الجانبي الأيمن, الفيديوهات على اليمين, التعليقات أسفل الفيديو"
+  },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "إبقاء الصور الرمزية للقنوات والتعليقات ورفوف الخلاصة الرئيسية. أوقفه للحصول على صفحة أبسط بدونها."
   },
   "feature_restoreNativeYouTubeUi_name": {
     "message": "إظهار الصور الرمزية ورفوف الخلاصة"
   },
+  "feature_restoreNativeYouTubeUi_search": {
+    "message": "صور القنوات, الصور الرمزية مفقودة, صور الملف الشخصي"
+  },
   "feature_resumePlayback_desc": {
     "message": "تذكّر أين توقفت عن المشاهدة واستئناف التشغيل تلقائياً من تلك النقطة"
   },
   "feature_resumePlayback_name": {
     "message": "استئناف موضع التشغيل"
+  },
+  "feature_resumePlayback_search": {
+    "message": "متابعة المشاهدة, من حيث توقفت, تذكر الموضع"
   },
   "feature_returnDislikeOnCards_desc": {
     "message": "عرض شريط تقديري لنسبة الإعجاب على الصور المصغّرة المرئية باستخدام ذاكرة التخزين المؤقت المحدودة نفسها من Return YouTube Dislike."
@@ -4517,6 +4670,9 @@
   },
   "feature_returnDislike_name": {
     "message": "استعادة عدم الإعجاب في YouTube"
+  },
+  "feature_returnDislike_search": {
+    "message": "عدم الإعجاب, عدد عدم الإعجاب, ديسلايك"
   },
   "feature_reversePlaylist_desc": {
     "message": "يضيف زر \"عكس\" إلى لوحات قوائم التشغيل لتشغيل الأقدم أولاً"
@@ -4650,6 +4806,9 @@
   "feature_settingsProfiles_name": {
     "message": "ملفات الإعدادات"
   },
+  "feature_settingsProfiles_search": {
+    "message": "حفظ الإعدادات, تبديل الإعدادات, عدة إعدادات"
+  },
   "feature_shareMenuCleaner_desc": {
     "message": "إزالة أزرار وسائل التواصل الاجتماعي من نافذة المشاركة، مع ترك خيار نسخ العنوان فقط"
   },
@@ -4698,6 +4857,9 @@
   "feature_showLocalDownloadButton_name": {
     "message": "زر التنزيل"
   },
+  "feature_showLocalDownloadButton_search": {
+    "message": "حفظ الفيديو, تنزيل الفيديو, تحميل الموسيقى, mp4, mp3"
+  },
   "feature_showPlaylistDuration_desc": {
     "message": "عرض مدة قائمة التشغيل الإجمالية والتقدير المعدّل حسب السرعة بجانب رأس قائمة التشغيل"
   },
@@ -4722,6 +4884,9 @@
   "feature_sleepTimer_name": {
     "message": "مؤقت النوم"
   },
+  "feature_sleepTimer_search": {
+    "message": "مؤقت النوم, وقت النوم, إيقاف بعد مدة"
+  },
   "feature_softBottomGradient_desc": {
     "message": "تقليل التدرج الداكن خلف شريط تحكم المشغّل"
   },
@@ -4733,6 +4898,9 @@
   },
   "feature_sortCommentsNewest_name": {
     "message": "ترتيب التعليقات الأحدث أولاً"
+  },
+  "feature_sortCommentsNewest_search": {
+    "message": "أحدث التعليقات, آخر التعليقات, ترتيب التعليقات"
   },
   "feature_speedIndicatorOverlay_desc": {
     "message": "يعرض سرعة التشغيل الحالية كتراكب صغير على الفيديو عندما لا تكون عند 1x"
@@ -4776,11 +4944,17 @@
   "feature_sponsorBlock_name": {
     "message": "SponsorBlock"
   },
+  "feature_sponsorBlock_search": {
+    "message": "تخطي الرعاية, تخطي الإعلانات داخل الفيديو, المقاطع المدعومة"
+  },
   "feature_sponsoredContentFilter_desc": {
     "message": "طي كتل التعليقات والوصف التي تبدو كرعاية أو ترويج تابع. يوضح كل عنصر سبب المطابقة ويمكن استعادته."
   },
   "feature_sponsoredContentFilter_name": {
     "message": "فلتر المحتوى المدعوم"
+  },
+  "feature_sponsoredContentFilter_search": {
+    "message": "إعلانات, ترويج, روابط الشركاء, محتوى مدعوم"
   },
   "feature_squareAvatars_desc": {
     "message": "جعل الصور الرمزية للقنوات مربعة بدلاً من دائرية"
@@ -4805,6 +4979,9 @@
   },
   "feature_stickyVideo_name": {
     "message": "تقسيم وضع المسرح"
+  },
+  "feature_stickyVideo_search": {
+    "message": "التعليقات بجانب الفيديو, جنبًا إلى جنب, شاشة مقسمة"
   },
   "feature_stopShortsLooping_desc": {
     "message": "إيقاف Shorts مؤقتًا عند الإطار الأخير بدلًا من التكرار، مع إبقاء إعادة التشغيل اليدوية والتقدم التلقائي في Shorts قيد العمل."
@@ -4896,6 +5073,9 @@
   "feature_subtitleStyling_name": {
     "message": "تنسيق الترجمة"
   },
+  "feature_subtitleStyling_search": {
+    "message": "ترجمة أكبر, حجم الترجمة, لون الترجمة"
+  },
   "feature_subtitlesOnRewind_desc": {
     "message": "بعد الرجوع للخلف في الفيديو، تظهر التسميات التوضيحية لمدة 10 ثوانٍ لتلتقط السطر الفائت، ثم تُستعاد حالتها السابقة"
   },
@@ -4980,17 +5160,26 @@
   "feature_transcriptViewer_name": {
     "message": "الشريط الجانبي للنص"
   },
+  "feature_transcriptViewer_search": {
+    "message": "النص المكتوب, نص الفيديو, قراءة الفيديو, الترجمة كنص"
+  },
   "feature_uiFontFamily_desc": {
     "message": "يغيّر خط الواجهة. قائمة قصيرة منتقاة بدل حقل نص حر: أي قيمة font-family عشوائية تمثل سطح حقن CSS، ولهذا الغرض يوجد CSS مخصص بالفعل."
   },
   "feature_uiFontFamily_name": {
     "message": "خط الواجهة"
   },
+  "feature_uiFontFamily_search": {
+    "message": "خط الشريط الجانبي, خط العناوين, تغيير الخط, نوع الخط"
+  },
   "feature_uiFontSize_desc": {
     "message": "تجاوز حجم خط الواجهة الأساسي (0 = الافتراضي في YouTube، وإلا من 8 إلى 20px)"
   },
   "feature_uiFontSize_name": {
     "message": "حجم خط الواجهة"
+  },
+  "feature_uiFontSize_search": {
+    "message": "حجم النص, نص أكبر, تكبير الخط"
   },
   "feature_uiStyleManager_desc": {
     "message": "اختيار عناصر واجهة مستديرة أو مربعة"
@@ -5028,6 +5217,9 @@
   "feature_videoLoopButton_name": {
     "message": "زر تكرار الفيديو"
   },
+  "feature_videoLoopButton_search": {
+    "message": "تكرار, إعادة التشغيل, تشغيل متكرر"
+  },
   "feature_videoNotes_desc": {
     "message": "احتفظ بملاحظة محلية للفيديو الحالي، وصدّر أرشيف الملاحظات، وحدد التخزين بـ1000 فيديو من الأحدث تعديلًا."
   },
@@ -5052,6 +5244,9 @@
   "feature_videoScreenshot_name": {
     "message": "لقطة شاشة الفيديو"
   },
+  "feature_videoScreenshot_search": {
+    "message": "التقاط صورة, لقطة شاشة, حفظ إطار"
+  },
   "feature_videoVisualFilters_desc": {
     "message": "ضبط السطوع / التباين / التشبع / درجة اللون / التدرج الرمادي / البني الداكن عبر فلتر CSS على عنصر الفيديو"
   },
@@ -5069,6 +5264,9 @@
   },
   "feature_videosPerRow_name": {
     "message": "فيديوهات لكل صف"
+  },
+  "feature_videosPerRow_search": {
+    "message": "الأعمدة, حجم الشبكة, صور مصغرة أصغر, صور مصغرة أكبر"
   },
   "feature_viewsOnSeparateLine_desc": {
     "message": "في الرئيسية والاشتراكات، يعيد عدد المشاهدات ووقت الرفع إلى سطر مستقل تحت اسم القناة، حتى لا يقطعها اسم قناة طويل."
@@ -5093,6 +5291,9 @@
   },
   "feature_volumeBoost_name": {
     "message": "تعزيز الصوت"
+  },
+  "feature_volumeBoost_search": {
+    "message": "صوت أعلى, الصوت منخفض, تضخيم, أكثر من 100%"
   },
   "feature_volumeWheelMode_desc": {
     "message": "تمرير عجلة الماوس فوق المشغّل لتغيير مستوى الصوت بخطوات 5%. تظهر شريحة مؤشر عائمة بالمستوى الجديد لمدة 1.2 ثانية؛ لا تُضاف اختصارات لوحة مفاتيح."
@@ -5153,6 +5354,9 @@
   },
   "feature_watchTimeTracker_name": {
     "message": "متتبع وقت المشاهدة"
+  },
+  "feature_watchTimeTracker_search": {
+    "message": "وقت الشاشة, ساعات المشاهدة, مدة المشاهدة"
   },
   "feature_wheelSeek_desc": {
     "message": "تمرير عجلة الماوس فوق شريط التقدم للتقديم/الترجيع. الخطوة الافتراضية 5 ثوانٍ (تكوين عبر wheelSeekStepSec). التمرير في مكان آخر فوق المشغّل يقود عجلة الصوت إن كانت مفعّلة؛ الميزتان لا تتعارضان."
@@ -5940,6 +6144,9 @@
   },
   "panelSearchAria": {
     "message": "البحث في الإعدادات بالاسم أو الصفحة أو الفئة أو نوع عنصر التحكم"
+  },
+  "panelSearchBest": {
+    "message": "أفضل النتائج"
   },
   "panelSearchClearAria": {
     "message": "مسح البحث في الإعدادات"
@@ -7389,11 +7596,11 @@
   "settingsSearchHint": {
     "message": "جرّب اسم ميزة أو صفحة، أو كلمات مثل التعليقات أو النص أو التنزيل أو السمة."
   },
-  "settingsSearchMatchesTpl": {
-    "message": "{count} تطابقات"
+  "settingsSearchMatchingTplOne": {
+    "message": "إعداد مطابق واحد ({count})"
   },
-  "settingsSearchMatchingTpl": {
-    "message": "{count} إعداد مطابق"
+  "settingsSearchMatchingTplOther": {
+    "message": "{count} إعدادات مطابقة"
   },
   "settingsSearchNoMatches": {
     "message": "لا توجد تطابقات"
@@ -7401,14 +7608,14 @@
   "settingsSearchNoneTpl": {
     "message": "لم يُعثر على إعدادات لـ «{query}»"
   },
+  "settingsSearchResultsTpl": {
+    "message": "نتائج «{query}». تُحفظ التغييرات فور إجرائها."
+  },
   "settingsSearchSectionMatchesTplOne": {
     "message": "تطابق واحد ({count})"
   },
   "settingsSearchSectionMatchesTplOther": {
     "message": "{count} تطابقات"
-  },
-  "settingsSearchShowingTpl": {
-    "message": "عرض النتائج في {sections} أقسام لـ «{query}». تُحفظ التغييرات تلقائياً عند تبديل نتيجة أو تعديلها."
   },
   "settingsSectionAiContent": {
     "message": "محتوى الذكاء الاصطناعي"

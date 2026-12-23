@@ -71,13 +71,16 @@ test('the worker\'s single-key write switches the other side of a pair off', asy
     assert.equal(Object.prototype.hasOwnProperty.call(plain.stored, 'autoMaxResolution'), false);
 });
 
+const messages = require('../extension/_locales/en/messages.json');
+const english = (key, fallback) => messages[key]?.message || fallback;
+
 test('the popup names what a conflict switched off', async () => {
     const statuses = [];
     const popupState = { settings: {} };
     const api = loadDeclarationsFrom(sources.popup, ['conflictNoticeText', 'writeSetting'], {
         __YTKIT_SETTINGS_SCHEMA__: schema,
         popupState,
-        t: (_key, fallback) => fallback,
+        t: english,
         showStatus: (message, type) => statuses.push({ message, type }),
         requestOptionalHostsForSetting: async () => {},
         getSettingsMutationController: () => workerHarness({}).controller,
@@ -88,7 +91,7 @@ test('the popup names what a conflict switched off', async () => {
     const result = await api.writeSetting('audioOnlyPlayback', true);
     assert.deepEqual(result.switchedOff, ['autoMaxResolution']);
     assert.equal(statuses.length, 1);
-    assert.match(statuses[0].message, /^Auto-disabled Auto max resolution\. Audio-only pins the lowest quality/);
+    assert.match(statuses[0].message, /^Auto-disabled Always Best Quality\. Audio-only pins the lowest quality/);
 
     statuses.length = 0;
     await api.writeSetting('volumeBoost', true);
@@ -107,10 +110,10 @@ test('the side panel hands the switched-off keys to its row and names them', asy
     const api = loadDeclarationsFrom(sidepanel, ['formatHumanName', 'conflictNoticeText', 'writeSetting'], {
         __YTKIT_SETTINGS_SCHEMA__: schema,
         _settingsMutationController: workerHarness({}).controller,
-        t: (_key, fallback) => fallback
+        t: english
     });
     const saved = await api.writeSetting('audioOnlyPlayback', true);
     assert.deepEqual(saved.switchedOff, ['autoMaxResolution']);
-    assert.match(api.conflictNoticeText('audioOnlyPlayback', saved.switchedOff), /^Auto-disabled Auto Max Resolution\. Audio-only pins/);
+    assert.match(api.conflictNoticeText('audioOnlyPlayback', saved.switchedOff), /^Auto-disabled Always Best Quality\. Audio-only pins/);
     assert.match(sidepanel, /const switchedOff = saved\.switchedOff \|\| \[\];\s*if \(switchedOff\.length\) \{\s*setRefreshStatus\(conflictNoticeText\(entry\.key, switchedOff\), 'warn'\);/);
 });

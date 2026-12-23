@@ -294,11 +294,7 @@ function formatBytes(bytes) {
 }
 
 function formatHumanName(key) {
-    return String(key || '')
-        .replace(/([A-Z])/g, ' $1')
-        .replace(/[-_]+/g, ' ')
-        .replace(/^./, c => c.toUpperCase())
-        .trim();
+    return globalThis.__YTKIT_SETTINGS_SCHEMA__?.settingDisplayLabel?.(key, t) || String(key);
 }
 
 function formatCategory(category) {

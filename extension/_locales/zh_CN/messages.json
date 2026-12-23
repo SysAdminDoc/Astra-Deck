@@ -2392,6 +2392,9 @@
   "feature_antiTranslateAudioTrack_name": {
     "message": "反翻译音轨"
   },
+  "feature_antiTranslateAudioTrack_search": {
+    "message": "配音, 自动配音, AI配音, 原声, 原语言"
+  },
   "feature_antiTranslateChannelExceptions_desc": {
     "message": "这些频道的翻译标题保持 YouTube 显示的样子。每行一个频道 ID (UC...) 或 /channel/ 链接。不使用 @ 用户名，因为它可能易主。"
   },
@@ -2421,6 +2424,9 @@
   },
   "feature_antiTranslate_name": {
     "message": "反翻译（原始标题 + 描述）"
+  },
+  "feature_antiTranslate_search": {
+    "message": "原标题, 自动翻译的标题, 标题被翻译"
   },
   "feature_astraContextMenu_desc": {
     "message": "右键播放器或信息流卡片可获取 Astra 操作：隐藏频道、复制视频 URL、复制时间戳链接、打开字幕。默认关闭 — 添加右键菜单监听器；不会阻止 YouTube 原生右键菜单。"
@@ -2464,11 +2470,17 @@
   "feature_audioNormalization_name": {
     "message": "音频标准化"
   },
+  "feature_audioNormalization_search": {
+    "message": "人声太小, 音量均衡, 声音忽大忽小"
+  },
   "feature_audioOnlyPlayback_desc": {
     "message": "收起画面并向播放器请求最便宜的流，使观看页面的流量开销接近播客。YouTube 未向扩展程序开放真正的纯音频流，因此标签会说明你实际获得的是哪一种。直播同样适用，长达数小时的观看节省最多。"
   },
   "feature_audioOnlyPlayback_name": {
     "message": "仅音频模式"
+  },
+  "feature_audioOnlyPlayback_search": {
+    "message": "只听声音, 音乐, 省流量, 纯音频"
   },
   "feature_audioPan_desc": {
     "message": "向左或向右移动音频平衡。范围：-1（全左）到 1（全右），0 为居中。"
@@ -2512,6 +2524,9 @@
   "feature_autoDismissStillWatching_name": {
     "message": "自动忽略「仍在观看？」"
   },
+  "feature_autoDismissStillWatching_search": {
+    "message": "视频已暂停, 是否继续观看, 总是暂停"
+  },
   "feature_autoDownloadOnVisit_desc": {
     "message": "访问视频页面时自动开始下载"
   },
@@ -2548,6 +2563,9 @@
   "feature_autoMaxResolution_name": {
     "message": "始终最佳画质"
   },
+  "feature_autoMaxResolution_search": {
+    "message": "1080p, 1440p, 4K, 高清, 分辨率, 画质, 清晰度, 最高画质"
+  },
   "feature_autoOpenChapters_desc": {
     "message": "可用时自动打开章节面板"
   },
@@ -2565,6 +2583,9 @@
   },
   "feature_autoPauseOnSwitch_name": {
     "message": "切换标签页时自动暂停"
+  },
+  "feature_autoPauseOnSwitch_search": {
+    "message": "离开时暂停, 切换标签页, 后台"
   },
   "feature_autoSkipChapters_desc": {
     "message": "自动跳过匹配模式的章节（片头、片尾、回顾、赞助）。逗号分隔。"
@@ -2584,17 +2605,26 @@
   "feature_autoSubtitles_name": {
     "message": "自动启用字幕"
   },
+  "feature_autoSubtitles_search": {
+    "message": "始终显示字幕, 自动开启字幕, CC"
+  },
   "feature_autoTheaterMode_desc": {
     "message": "打开视频时自动进入影院（宽屏）模式"
   },
   "feature_autoTheaterMode_name": {
     "message": "自动影院模式"
   },
+  "feature_autoTheaterMode_search": {
+    "message": "影院模式, 宽屏播放器, 更大的播放器"
+  },
   "feature_blueLightFilter_desc": {
     "message": "应用暖色调以减少蓝光。可配置强度。"
   },
   "feature_blueLightFilter_name": {
     "message": "蓝光过滤"
+  },
+  "feature_blueLightFilter_search": {
+    "message": "夜灯, 暖色, 护眼, 眼睛疲劳"
   },
   "feature_blueLightIntensity_desc": {
     "message": "设置启用蓝光过滤后暖色调的强度。"
@@ -2776,6 +2806,9 @@
   "feature_classicPlayerChrome_name": {
     "message": "经典播放器外观"
   },
+  "feature_classicPlayerChrome_search": {
+    "message": "旧版播放器, 旧进度条, 透明按钮"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "从复制/分享的 YouTube 链接中去除跟踪参数（si、pp、feature）"
   },
@@ -2799,6 +2832,9 @@
   },
   "feature_colorThemeManager_name": {
     "message": "颜色主题"
+  },
+  "feature_colorThemeManager_search": {
+    "message": "颜色, 更换颜色, 主题, 皮肤, 配色"
   },
   "feature_commentAuthorBlock_desc": {
     "message": "在每条评论的菜单中添加“屏蔽”。被屏蔽作者的评论和回复在所有视频中都会隐藏。"
@@ -2937,6 +2973,9 @@
   },
   "feature_customSpeedButtons_name": {
     "message": "速度预设按钮"
+  },
+  "feature_customSpeedButtons_search": {
+    "message": "播放速度, 超过2倍速, 3倍速, 加速"
   },
   "feature_daCacheTTL_desc": {
     "message": "在刷新之前将品牌数据缓存在本地的时间（小时）"
@@ -3100,6 +3139,9 @@
   "feature_deArrow_name": {
     "message": "DeArrow"
   },
+  "feature_deArrow_search": {
+    "message": "标题党, 骗点击, 更好的标题, 更好的封面"
+  },
   "feature_dearrowPeekButton_desc": {
     "message": "按住 Alt 临时显示原始 YouTube 标题（按下期间撤销 DeArrow/自定义标题）"
   },
@@ -3130,11 +3172,17 @@
   "feature_digitalWellbeing_name": {
     "message": "数字健康"
   },
+  "feature_digitalWellbeing_search": {
+    "message": "屏幕时间, 时间限制, 休息提醒, 每日上限"
+  },
   "feature_disableAutoplayNext_desc": {
     "message": "当前视频结束时阻止自动播放下一个视频"
   },
   "feature_disableAutoplayNext_name": {
     "message": "禁用自动播放下一个视频"
+  },
+  "feature_disableAutoplayNext_search": {
+    "message": "自动播放, 下一个视频, 连播, 自动连播"
   },
   "feature_disableInfiniteScroll_desc": {
     "message": "在首页、搜索和订阅页面用「加载更多」按钮替代无限滚动"
@@ -3154,11 +3202,17 @@
   "feature_disableMiniPlayer_name": {
     "message": "禁用迷你播放器"
   },
+  "feature_disableMiniPlayer_search": {
+    "message": "角落播放器, 小播放器, 右下角视频"
+  },
   "feature_disablePlayOnHover_desc": {
     "message": "阻止鼠标悬停在缩略图上时自动播放视频"
   },
   "feature_disablePlayOnHover_name": {
     "message": "禁用悬停预览"
+  },
+  "feature_disablePlayOnHover_search": {
+    "message": "悬停播放, 缩略图预览, 会动的缩略图"
   },
   "feature_disableSpaNavigation_desc": {
     "message": "强制整页加载而非 YouTube 的平滑过渡（修复播放器尺寸问题）"
@@ -3250,6 +3304,9 @@
   "feature_enableCPU_Tamer_name": {
     "message": "CPU 调节器"
   },
+  "feature_enableCPU_Tamer_search": {
+    "message": "卡顿, 很慢, CPU占用高, 性能"
+  },
   "feature_enableHandleRevealer_desc": {
     "message": "在评论中的 @用户名旁显示原始频道名称"
   },
@@ -3300,6 +3357,9 @@
   "feature_fitPlayerToWindow_name": {
     "message": "播放器适应窗口"
   },
+  "feature_fitPlayerToWindow_search": {
+    "message": "铺满窗口, 网页全屏, 更大的播放器"
+  },
   "feature_floatingLogoOnWatch_desc": {
     "message": "用 Astra 快捷链接、本地工具和设置替换播放器原生右侧控件"
   },
@@ -3312,11 +3372,17 @@
   "feature_focusedMode_name": {
     "message": "专注模式"
   },
+  "feature_focusedMode_search": {
+    "message": "无干扰, 只看视频"
+  },
   "feature_forceDarkEverywhere_desc": {
     "message": "对可能不支持深色模式的 YouTube 页面（设置、关于等）强制应用深色主题"
   },
   "feature_forceDarkEverywhere_name": {
     "message": "所有 YouTube 页面强制深色"
+  },
+  "feature_forceDarkEverywhere_search": {
+    "message": "深色模式, 夜间模式, 暗黑模式"
   },
   "feature_forceDvr_desc": {
     "message": "对声明禁用 DVR 的直播，请求 YouTube 开放回看功能。属于实验功能，默认关闭；如果播放器响应的结构发生变化，Astra Deck 不会改动它，并会报告降级。"
@@ -3570,6 +3636,9 @@
   "feature_hiddenActionButtonsManager_name": {
     "message": "隐藏操作按钮"
   },
+  "feature_hiddenActionButtonsManager_search": {
+    "message": "视频下方按钮, 分享按钮, 感谢按钮"
+  },
   "feature_hiddenChatElementsManager_desc": {
     "message": "选择隐藏直播聊天的哪些元素"
   },
@@ -3582,11 +3651,17 @@
   "feature_hiddenGuideElementsManager_name": {
     "message": "隐藏导览栏元素"
   },
+  "feature_hiddenGuideElementsManager_search": {
+    "message": "左侧菜单, 左侧边栏, 侧边栏项目"
+  },
   "feature_hiddenPlayerControlsManager_desc": {
     "message": "选择隐藏播放器的哪些控制按钮"
   },
   "feature_hiddenPlayerControlsManager_name": {
     "message": "隐藏播放器控件"
+  },
+  "feature_hiddenPlayerControlsManager_search": {
+    "message": "播放器按钮, 视频上的按钮, 控制栏"
   },
   "feature_hiddenWatchElementsManager_desc": {
     "message": "选择隐藏视频下方的哪些元素"
@@ -3617,6 +3692,9 @@
   },
   "feature_hideAskAi_name": {
     "message": "隐藏向 AI 提问"
+  },
+  "feature_hideAskAi_search": {
+    "message": "去除AI, 不要AI, 提问按钮, Gemini"
   },
   "feature_hideAutoChapters_desc": {
     "message": "从进度条和章节面板中移除 YouTube 自动生成的章节。创作者在说明中写的章节会保留。"
@@ -3696,6 +3774,9 @@
   "feature_hideEndCards_name": {
     "message": "隐藏片尾卡片"
   },
+  "feature_hideEndCards_search": {
+    "message": "片尾画面, 片尾推荐, 结尾遮挡"
+  },
   "feature_hideFundraiser_desc": {
     "message": "移除募款和捐赠徽章"
   },
@@ -3720,11 +3801,17 @@
   "feature_hideHomeFeed_name": {
     "message": "隐藏首页推荐"
   },
+  "feature_hideHomeFeed_search": {
+    "message": "空白首页, 首页推荐, 无干扰"
+  },
   "feature_hideInfoCards_desc": {
     "message": "移除视频播放期间出现的「i」信息卡片提示和弹窗"
   },
   "feature_hideInfoCards_name": {
     "message": "隐藏信息卡片"
+  },
+  "feature_hideInfoCards_search": {
+    "message": "角落卡片, 弹出卡片, 信息按钮"
   },
   "feature_hideInfoPanels_desc": {
     "message": "移除视频下方的维基百科/背景信息框（FEMA、COVID 等）"
@@ -3840,6 +3927,9 @@
   "feature_hideRelatedVideos_name": {
     "message": "隐藏相关视频"
   },
+  "feature_hideRelatedVideos_search": {
+    "message": "右侧边栏, 推荐视频, 推荐, 接下来播放"
+  },
   "feature_hideSearchSidebar_desc": {
     "message": "移除搜索结果页右侧的侧边栏"
   },
@@ -3857,6 +3947,9 @@
   },
   "feature_hideSidebar_name": {
     "message": "隐藏侧边栏"
+  },
+  "feature_hideSidebar_search": {
+    "message": "左侧菜单, 左侧边栏, 导航菜单"
   },
   "feature_hideSubscriptionOptions_desc": {
     "message": "移除订阅页上的「最新」标题和视图切换"
@@ -3888,6 +3981,9 @@
   "feature_hideVideosFromHome_name": {
     "message": "视频隐藏器"
   },
+  "feature_hideVideosFromHome_search": {
+    "message": "屏蔽频道, 拉黑频道, 屏蔽词, 关键词过滤, 黑名单"
+  },
   "feature_hideVideosLowSignalFilter_desc": {
     "message": "隐藏超过时间阈值后播放次数仍低于阈值的视频。缺少卡片元数据时默认放行。"
   },
@@ -3911,6 +4007,9 @@
   },
   "feature_hideVideosMadeWithAiFilter_name": {
     "message": "“AI 制作”标签"
+  },
+  "feature_hideVideosMadeWithAiFilter_search": {
+    "message": "AI视频, AI生成, 假视频"
   },
   "feature_hideVideosMadeWithAiLookups_desc": {
     "message": "配合“AI 制作”标签使用。向 YouTube 查询每张卡片的标签，让带标签的视频在打开前就隐藏：每张卡片一个小请求，最多同时四个，不带你的 Cookie。"
@@ -3947,6 +4046,9 @@
   },
   "feature_hideWatchedVideos_name": {
     "message": "隐藏已观看视频"
+  },
+  "feature_hideWatchedVideos_search": {
+    "message": "看过的视频, 已观看"
   },
   "feature_homepageGridAlign_desc": {
     "message": "在首页强制统一缩略图网格 — 防止因标题/元数据高度不一导致的行错位"
@@ -4044,6 +4146,9 @@
   "feature_lowPowerProfile_name": {
     "message": "低功耗配置"
   },
+  "feature_lowPowerProfile_search": {
+    "message": "卡顿, 很慢, 电池, 风扇, 性能"
+  },
   "feature_miniPlayerBar_desc": {
     "message": "滚动过视频时在底部显示悬浮迷你播放器栏"
   },
@@ -4074,11 +4179,17 @@
   "feature_newPlayerUiRestore_name": {
     "message": "恢复经典播放器外观"
   },
+  "feature_newPlayerUiRestore_search": {
+    "message": "旧版播放器, 旧控件, 圆形按钮"
+  },
   "feature_noAmbientMode_desc": {
     "message": "关闭与视频颜色匹配的发光背景效果"
   },
   "feature_noAmbientMode_name": {
     "message": "禁用氛围模式"
+  },
+  "feature_noAmbientMode_search": {
+    "message": "氛围模式, 视频周围的光, 背景光"
   },
   "feature_noFrostedGlass_desc": {
     "message": "移除界面元素上的模糊效果"
@@ -4121,6 +4232,9 @@
   },
   "feature_oledTheme_name": {
     "message": "OLED 主题"
+  },
+  "feature_oledTheme_search": {
+    "message": "纯黑背景, 纯黑, AMOLED, 深色模式"
   },
   "feature_openInAlternativeFrontend_desc": {
     "message": "在播放器旁添加按钮，在配置的替代前端（Invidious / Piped / FreeTube）中打开当前视频。默认实例为 yewtu.be；可通过 alternativeFrontendInstance 设置更改。"
@@ -4230,6 +4344,9 @@
   "feature_persistentSpeed_name": {
     "message": "持久播放速度"
   },
+  "feature_persistentSpeed_search": {
+    "message": "默认速度, 记住速度, 播放速度, 倍速"
+  },
   "feature_photosensitiveDimPercent_desc": {
     "message": "检测到闪烁内容时播放器变暗的程度。"
   },
@@ -4253,6 +4370,9 @@
   },
   "feature_pipButton_name": {
     "message": "画中画按钮"
+  },
+  "feature_pipButton_search": {
+    "message": "画中画, 小窗播放, 悬浮窗口"
   },
   "feature_playbackErrorRecovery_desc": {
     "message": "播放器显示错误画面时，自动重新加载页面并恢复位置和速度（每个视频最多尝试 3 次）"
@@ -4338,6 +4458,9 @@
   "feature_presetClassicLook_name": {
     "message": "经典 YouTube"
   },
+  "feature_presetClassicLook_search": {
+    "message": "旧版布局, 旧版界面, 普通YouTube, 原始外观"
+  },
   "feature_presetFocus_desc": {
     "message": "无干扰观看：隐藏 Shorts、相关视频、无限滚动、通知和自动播放。启用禅模式和数字健康追踪。"
   },
@@ -4368,11 +4491,17 @@
   "feature_preventAutoplay_name": {
     "message": "阻止自动播放"
   },
+  "feature_preventAutoplay_search": {
+    "message": "自动播放, 暂停启动, 视频自己播放"
+  },
   "feature_qualityProfileMatrix_desc": {
     "message": "为普通 / 影院模式 / 全屏 / 后台 / 嵌入这几种情境分别设置不同的默认画质。ISOLATED 环境检测情境并在 <html> 上写入 data-ytkit-quality-context；MAIN 环境的桥接再通过 movie_player.setPlaybackQualityRange() 重新应用对应的画质。"
   },
   "feature_qualityProfileMatrix_name": {
     "message": "按场景画质"
+  },
+  "feature_qualityProfileMatrix_search": {
+    "message": "1080p, 720p, 480p, 4K, 分辨率, 画质, 清晰度, 默认画质"
   },
   "feature_quickLinkEditor_desc": {
     "message": "自定义 Astra 启动器菜单。每行一个链接：标签 | URL"
@@ -4398,6 +4527,9 @@
   "feature_rectangularizeYouTube_name": {
     "message": "矩形化界面"
   },
+  "feature_rectangularizeYouTube_search": {
+    "message": "圆角, 直角, 方形缩略图"
+  },
   "feature_redditComments_desc": {
     "message": "在评论上方添加一个链接，在新标签页中到 Reddit 搜索当前视频。"
   },
@@ -4410,11 +4542,17 @@
   "feature_redirectHomeToSubs_name": {
     "message": "首页重定向到订阅"
   },
+  "feature_redirectHomeToSubs_search": {
+    "message": "先打开订阅, 跳过首页, 起始页"
+  },
   "feature_redirectShorts_desc": {
     "message": "在标准视频播放器中打开 Shorts"
   },
   "feature_redirectShorts_name": {
     "message": "重定向 Shorts"
+  },
+  "feature_redirectShorts_search": {
+    "message": "用普通播放器看短视频, 短视频当普通视频"
   },
   "feature_redirectToVideosTab_desc": {
     "message": "直接在视频标签页打开频道页面"
@@ -4452,11 +4590,17 @@
   "feature_rememberVolume_name": {
     "message": "记住音量"
   },
+  "feature_rememberVolume_search": {
+    "message": "默认音量, 保存音量, 音量重置"
+  },
   "feature_removeAllShorts_desc": {
     "message": "从信息流和推荐中隐藏所有 Shorts 视频"
   },
   "feature_removeAllShorts_name": {
     "message": "隐藏 Shorts"
+  },
+  "feature_removeAllShorts_search": {
+    "message": "首页短视频, 屏蔽短视频, 短视频, 竖屏视频"
   },
   "feature_removeScrubber_desc": {
     "message": "移除视频进度条上的圆形拖动手柄"
@@ -4494,17 +4638,26 @@
   "feature_restoreClassicWatchLayout_name": {
     "message": "经典观看布局"
   },
+  "feature_restoreClassicWatchLayout_search": {
+    "message": "旧版布局, 旧版界面, 老界面, 右侧边栏, 右侧视频, 视频下方评论"
+  },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "保留频道和评论头像以及首页信息流栏目。关闭后页面会更简洁。"
   },
   "feature_restoreNativeYouTubeUi_name": {
     "message": "显示头像和信息流栏目"
   },
+  "feature_restoreNativeYouTubeUi_search": {
+    "message": "频道头像, 头像不见了, 个人资料图片"
+  },
   "feature_resumePlayback_desc": {
     "message": "记住上次停止观看的位置并自动从该处恢复播放"
   },
   "feature_resumePlayback_name": {
     "message": "恢复播放位置"
+  },
+  "feature_resumePlayback_search": {
+    "message": "继续观看, 接着看, 记住播放位置"
   },
   "feature_returnDislikeOnCards_desc": {
     "message": "使用同一个受限的 Return YouTube Dislike 缓存，在可见视频缩略图上显示预估点赞比例条。"
@@ -4517,6 +4670,9 @@
   },
   "feature_returnDislike_name": {
     "message": "Return YouTube Dislike"
+  },
+  "feature_returnDislike_search": {
+    "message": "踩, 点踩数, 不喜欢数"
   },
   "feature_reversePlaylist_desc": {
     "message": "在播放列表面板中添加「反转」按钮，从最旧的开始播放"
@@ -4650,6 +4806,9 @@
   "feature_settingsProfiles_name": {
     "message": "设置配置文件"
   },
+  "feature_settingsProfiles_search": {
+    "message": "保存设置, 切换设置, 多套设置"
+  },
   "feature_shareMenuCleaner_desc": {
     "message": "从分享对话框中移除社交媒体按钮，只保留 URL 复制选项"
   },
@@ -4698,6 +4857,9 @@
   "feature_showLocalDownloadButton_name": {
     "message": "下载按钮"
   },
+  "feature_showLocalDownloadButton_search": {
+    "message": "保存视频, 下载视频, 下载音乐, mp4, mp3"
+  },
   "feature_showPlaylistDuration_desc": {
     "message": "在播放列表标题旁显示总时长和按速度调整后的估计时长"
   },
@@ -4722,6 +4884,9 @@
   "feature_sleepTimer_name": {
     "message": "睡眠定时器"
   },
+  "feature_sleepTimer_search": {
+    "message": "睡眠定时, 定时关闭, 睡前"
+  },
   "feature_softBottomGradient_desc": {
     "message": "减弱播放器控制栏背后的深色渐变"
   },
@@ -4733,6 +4898,9 @@
   },
   "feature_sortCommentsNewest_name": {
     "message": "评论按最新排序"
+  },
+  "feature_sortCommentsNewest_search": {
+    "message": "最新评论, 评论排序, 按时间排序"
   },
   "feature_speedIndicatorOverlay_desc": {
     "message": "当播放速度不是 1x 时，在视频上以小覆盖层显示当前播放速度"
@@ -4776,11 +4944,17 @@
   "feature_sponsorBlock_name": {
     "message": "SponsorBlock"
   },
+  "feature_sponsorBlock_search": {
+    "message": "跳过赞助, 跳过视频内广告, 恰饭片段"
+  },
   "feature_sponsoredContentFilter_desc": {
     "message": "折叠看起来像赞助或联盟推广的评论和描述区块。每项都会说明匹配原因，并可单独恢复。"
   },
   "feature_sponsoredContentFilter_name": {
     "message": "赞助内容过滤器"
+  },
+  "feature_sponsoredContentFilter_search": {
+    "message": "广告, 推广, 联盟链接, 赞助内容"
   },
   "feature_squareAvatars_desc": {
     "message": "将频道头像从圆形改为方形"
@@ -4805,6 +4979,9 @@
   },
   "feature_stickyVideo_name": {
     "message": "影院模式分屏"
+  },
+  "feature_stickyVideo_search": {
+    "message": "评论在视频旁边, 并排显示, 分屏"
   },
   "feature_stopShortsLooping_desc": {
     "message": "在 Shorts 播放到最后一帧时暂停而不是循环播放，同时保持手动重播和 Shorts 自动切换正常工作。"
@@ -4896,6 +5073,9 @@
   "feature_subtitleStyling_name": {
     "message": "字幕样式"
   },
+  "feature_subtitleStyling_search": {
+    "message": "字幕大小, 字幕颜色, 大字幕"
+  },
   "feature_subtitlesOnRewind_desc": {
     "message": "向后拖动后显示 10 秒字幕，方便你看清错过的那一句，然后恢复之前的字幕状态"
   },
@@ -4980,17 +5160,26 @@
   "feature_transcriptViewer_name": {
     "message": "字幕侧边栏"
   },
+  "feature_transcriptViewer_search": {
+    "message": "文字稿, 视频文字, 阅读字幕"
+  },
   "feature_uiFontFamily_desc": {
     "message": "覆盖界面字体。这里是一份精选的短列表而非自由输入框：任意 font-family 是 CSS 注入面，而自定义 CSS 已经提供了这种能力。"
   },
   "feature_uiFontFamily_name": {
     "message": "界面字体"
   },
+  "feature_uiFontFamily_search": {
+    "message": "侧边栏字体, 标题字体, 更换字体"
+  },
   "feature_uiFontSize_desc": {
     "message": "覆盖界面基础字号（0 = YouTube 默认值，否则为 8 到 20px）"
   },
   "feature_uiFontSize_name": {
     "message": "界面字号"
+  },
+  "feature_uiFontSize_search": {
+    "message": "文字大小, 字号, 大字体"
   },
   "feature_uiStyleManager_desc": {
     "message": "选择圆角或方角界面元素"
@@ -5028,6 +5217,9 @@
   "feature_videoLoopButton_name": {
     "message": "视频循环按钮"
   },
+  "feature_videoLoopButton_search": {
+    "message": "循环播放, 重复播放, 单曲循环"
+  },
   "feature_videoNotes_desc": {
     "message": "为当前视频保存本地笔记，导出笔记存档，并将存储限制为最近编辑的 1000 个视频。"
   },
@@ -5052,6 +5244,9 @@
   "feature_videoScreenshot_name": {
     "message": "视频截图"
   },
+  "feature_videoScreenshot_search": {
+    "message": "截图, 截屏, 保存画面"
+  },
   "feature_videoVisualFilters_desc": {
     "message": "通过 CSS 滤镜调整视频元素的亮度/对比度/饱和度/色相/灰度/复古"
   },
@@ -5069,6 +5264,9 @@
   },
   "feature_videosPerRow_name": {
     "message": "每行视频数"
+  },
+  "feature_videosPerRow_search": {
+    "message": "列数, 网格大小, 缩略图大小, 小缩略图"
   },
   "feature_viewsOnSeparateLine_desc": {
     "message": "在首页和订阅中，把观看次数和上传时间重新放到频道名称下方的单独一行，长频道名称不会再把它们截掉。"
@@ -5093,6 +5291,9 @@
   },
   "feature_volumeBoost_name": {
     "message": "音量增强"
+  },
+  "feature_volumeBoost_search": {
+    "message": "更大声, 声音太小, 放大音量, 超过100%"
   },
   "feature_volumeWheelMode_desc": {
     "message": "在播放器上滚动鼠标滚轮以 5% 步进调整音量。浮动指示标签显示新音量级别 1.2 秒；不添加键盘快捷键。"
@@ -5153,6 +5354,9 @@
   },
   "feature_watchTimeTracker_name": {
     "message": "观看时间跟踪器"
+  },
+  "feature_watchTimeTracker_search": {
+    "message": "屏幕时间, 观看时长, 看了多久"
   },
   "feature_wheelSeek_desc": {
     "message": "在进度条上滚动鼠标滚轮以快进/快退。步进默认 5 秒（可通过 wheelSeekStepSec 配置）。在播放器其他位置滚动仍然驱动滚轮音量（如已开启）；两个功能互不冲突。"
@@ -5940,6 +6144,9 @@
   },
   "panelSearchAria": {
     "message": "按名称、页面、类别或控件类型搜索设置"
+  },
+  "panelSearchBest": {
+    "message": "最佳匹配"
   },
   "panelSearchClearAria": {
     "message": "清除设置搜索"
@@ -7389,10 +7596,10 @@
   "settingsSearchHint": {
     "message": "试试功能名称、页面，或评论、字幕、下载、主题等词语。"
   },
-  "settingsSearchMatchesTpl": {
-    "message": "{count} 个匹配项"
+  "settingsSearchMatchingTplOne": {
+    "message": "{count} 项匹配的设置"
   },
-  "settingsSearchMatchingTpl": {
+  "settingsSearchMatchingTplOther": {
     "message": "{count} 项匹配的设置"
   },
   "settingsSearchNoMatches": {
@@ -7401,14 +7608,14 @@
   "settingsSearchNoneTpl": {
     "message": "未找到与“{query}”相关的设置"
   },
+  "settingsSearchResultsTpl": {
+    "message": "“{query}”的搜索结果。更改会立即保存。"
+  },
   "settingsSearchSectionMatchesTplOne": {
     "message": "{count} 个匹配"
   },
   "settingsSearchSectionMatchesTplOther": {
     "message": "{count} 个匹配"
-  },
-  "settingsSearchShowingTpl": {
-    "message": "正在显示“{query}”在 {sections} 个分区中的结果。切换或编辑结果时，更改会自动保存。"
   },
   "settingsSectionAiContent": {
     "message": "AI 内容"

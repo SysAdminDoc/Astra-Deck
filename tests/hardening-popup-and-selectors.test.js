@@ -925,18 +925,8 @@ test('popup exposes a redacted changed-settings view and diagnostics field', () 
         'the popup Save must build its bundle, diff included, with the shared builder');
 });
 
-test('v4.28.0 popup schema-overview row labels prefer humanizeSettingKey output', () => {
+test('v4.28.0 popup schema-overview rows keep the raw key in the tooltip', () => {
     const src = readPopupSource();
-    assert.match(src, /const humanizer = window\.__YTKIT_SETTINGS_SCHEMA__\s*\n?\s*&& window\.__YTKIT_SETTINGS_SCHEMA__\.humanizeSettingKey;/,
-        'popup must resolve humanizer via the schema namespace');
-    // v4.40.0: label resolution gained an entry.labelKey override layer
-    // on top of the humaniser. The original v4.28.0 invariant — prefer
-    // the humanised label, fall back to the raw key — still holds for
-    // entries with no override. The assertion pattern is rewritten as
-    // a fragment match so both v4.28.0 and v4.40.0 implementations
-    // satisfy it.
-    assert.match(src, /typeof humanizer === 'function' \? humanizer\(entry\.key\) : entry\.key/,
-        'popup must prefer the humanised label, falling back to the raw key');
     // Raw key still surfaces via the tooltip so power users can identify
     // the underlying setting — match either the original v4.28.0 form or
     // the v4.40.0 override-aware form (which keeps the raw key as the
@@ -1794,16 +1784,9 @@ test('v4.43.0 userscript ships features/home-subs-css', () => {
         'the userscript must ship features/home-subs-css/index.js');
 });
 
-test('v4.40.0 popup honours entry.labelKey + entry.descriptionKey when present', () => {
-    assert.match(popupSource, /entry\.labelKey/,
-        'buildSchemaOverviewKeyRow must consult entry.labelKey');
+test('v4.40.0 popup honours entry.descriptionKey when present', () => {
     assert.match(popupSource, /entry\.descriptionKey/,
         'buildSchemaOverviewKeyRow must consult entry.descriptionKey');
-    // Override path must short-circuit the humaniser fallback only when
-    // the labelKey is a non-empty string — guards against schema rows
-    // that ship `labelKey: ""` from an editor accident.
-    assert.match(popupSource, /typeof entry\.labelKey === 'string' && entry\.labelKey\.trim\(\)/,
-        'labelKey override must trim + reject empty strings');
 });
 
 test('v4.40.0 settings-schema brand-name entries carry labelKey overrides', () => {

@@ -168,8 +168,6 @@ test('settings panel search indexes metadata beyond visible name and description
             `${label} settings panel search must include category/group terms`);
         assert.ok(source.includes('f.type'),
             `${label} settings panel search must include control type terms`);
-        assert.match(source, /const haystack = card\.dataset\.searchText \|\| `\$\{name\} \$\{desc\}`/,
-            `${label} settings search must filter against the metadata index`);
     }
     assertUserscriptRunsSettingsPanel();
 });

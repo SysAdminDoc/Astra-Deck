@@ -31,7 +31,7 @@ function rowBuilder() {
 
 // ── the humaniser, run over the whole schema ────────────────────────────────
 
-const { humanizeSettingKey, SETTINGS_SCHEMA } = require('../extension/core/settings-schema.js');
+const { humanizeSettingKey, settingDisplayLabel, SETTINGS_SCHEMA } = require('../extension/core/settings-schema.js');
 
 test('the humaniser turns every storage key in the schema into something readable', () => {
     // The source assertions below prove the row USES one name everywhere.
@@ -63,10 +63,21 @@ test('the humaniser splits camelCase and keeps the initialisms readable', () => 
     assert.equal(humanizeSettingKey(''), '', 'and an empty key is not decorated into something');
 });
 
+test('a setting is named in the reader\'s language, then by its schema label, then readably', () => {
+    const german = require('../extension/_locales/de/messages.json');
+    const t = (key, fallback) => german[key]?.message || fallback;
+    assert.equal(settingDisplayLabel('presetClassicLook', t), german.feature_presetClassicLook_name.message);
+    assert.notEqual(german.feature_presetClassicLook_name.message, 'Preset classic look');
+    const untranslated = (_key, fallback) => fallback;
+    assert.equal(settingDisplayLabel('downloadCobaltInstance', untranslated), 'Self-hosted Cobalt origin',
+        'a schema label beats the name guessed from the key');
+    assert.equal(settingDisplayLabel('wheelSeekStepSec', untranslated), humanizeSettingKey('wheelSeekStepSec'));
+});
+
 test('the row resolves one visible name and renders it', () => {
     const body = rowBuilder();
-    assert.match(body, /const visibleLabel = overrideLabel\s*\|\|\s*\(typeof humanizer === 'function' \? humanizer\(entry\.key\) : entry\.key\);/,
-        'the humaniser and the labelKey override must resolve to one value');
+    assert.match(body, /const visibleLabel = window\.__YTKIT_SETTINGS_SCHEMA__\?\.settingDisplayLabel\?\.\(entry\.key, t\) \|\| entry\.key;/,
+        'the shared schema name must be the one value the row speaks');
     assert.match(body, /label\.textContent = visibleLabel;/,
         'the on-screen label must be that value');
 });

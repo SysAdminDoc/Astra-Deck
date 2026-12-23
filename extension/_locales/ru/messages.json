@@ -2392,6 +2392,9 @@
   "feature_antiTranslateAudioTrack_name": {
     "message": "Антиперевод аудиодорожки"
   },
+  "feature_antiTranslateAudioTrack_search": {
+    "message": "дубляж, автоматический дубляж, оригинальный голос, язык оригинала"
+  },
   "feature_antiTranslateChannelExceptions_desc": {
     "message": "Каналы, у которых переведённые названия остаются такими, как их показывает YouTube. По одному ID канала (UC...) или ссылке /channel/ в строке. Хэндлы (@) не используются, потому что могут сменить владельца."
   },
@@ -2421,6 +2424,9 @@
   },
   "feature_antiTranslate_name": {
     "message": "Антиперевод (оригинальные заголовки + описания)"
+  },
+  "feature_antiTranslate_search": {
+    "message": "оригинальные названия, автоперевод названий, названия на чужом языке"
   },
   "feature_astraContextMenu_desc": {
     "message": "Правый клик по плееру или карточке ленты открывает действия Astra: скрыть канал, копировать URL видео, копировать ссылку с таймкодом, открыть транскрипт. По умолчанию выключено — добавляет обработчик контекстного меню; не блокирует стандартное меню YouTube."
@@ -2464,11 +2470,17 @@
   "feature_audioNormalization_name": {
     "message": "Нормализация звука"
   },
+  "feature_audioNormalization_search": {
+    "message": "тихие голоса, ровная громкость, резкие громкие звуки"
+  },
   "feature_audioOnlyPlayback_desc": {
     "message": "Сворачивает видео и запрашивает у плеера самый дешёвый доступный поток, чтобы страница просмотра стоила примерно как подкаст. YouTube не предоставляет расширениям настоящий аудиопоток, поэтому плашка показывает, получили ли вы его или только минимальное качество. Работает и на прямых трансляциях, где многочасовой сеанс даёт наибольшую экономию."
   },
   "feature_audioOnlyPlayback_name": {
     "message": "Режим только звук"
+  },
+  "feature_audioOnlyPlayback_search": {
+    "message": "только звук, музыка, экономия трафика, звук без видео"
   },
   "feature_audioPan_desc": {
     "message": "Сместить баланс звука влево или вправо. Диапазон: от -1 (полностью влево) до 1 (полностью вправо), 0 — центр."
@@ -2512,6 +2524,9 @@
   "feature_autoDismissStillWatching_name": {
     "message": "Автоскрытие «Вы ещё смотрите?»"
   },
+  "feature_autoDismissStillWatching_search": {
+    "message": "видео приостановлено, вы ещё здесь, само ставится на паузу"
+  },
   "feature_autoDownloadOnVisit_desc": {
     "message": "Автоматически начинать загрузку при посещении страницы видео"
   },
@@ -2548,6 +2563,9 @@
   "feature_autoMaxResolution_name": {
     "message": "Всегда лучшее качество"
   },
+  "feature_autoMaxResolution_search": {
+    "message": "1080p, 1440p, 4K, HD, разрешение, качество видео, максимальное качество, мутное видео"
+  },
   "feature_autoOpenChapters_desc": {
     "message": "Автоматически открывать панель глав при наличии"
   },
@@ -2565,6 +2583,9 @@
   },
   "feature_autoPauseOnSwitch_name": {
     "message": "Автопауза при смене вкладки"
+  },
+  "feature_autoPauseOnSwitch_search": {
+    "message": "пауза при уходе, переключение вкладок, в фоне"
   },
   "feature_autoSkipChapters_desc": {
     "message": "Автоматически пропускать главы, соответствующие шаблонам (intro, outro, recap, sponsor). Через запятую."
@@ -2584,17 +2605,26 @@
   "feature_autoSubtitles_name": {
     "message": "Автовключение субтитров"
   },
+  "feature_autoSubtitles_search": {
+    "message": "субтитры всегда включены, включить субтитры, CC"
+  },
   "feature_autoTheaterMode_desc": {
     "message": "Автоматически включает режим кинотеатра (широкий режим) при открытии видео"
   },
   "feature_autoTheaterMode_name": {
     "message": "Авто-театр"
   },
+  "feature_autoTheaterMode_search": {
+    "message": "режим кинотеатра, широкий плеер, большой плеер"
+  },
   "feature_blueLightFilter_desc": {
     "message": "Накладывает тёплый оттенок, чтобы уменьшить излучение синего света. Интенсивность настраивается."
   },
   "feature_blueLightFilter_name": {
     "message": "Фильтр синего света"
+  },
+  "feature_blueLightFilter_search": {
+    "message": "ночной свет, тёплые цвета, усталость глаз"
   },
   "feature_blueLightIntensity_desc": {
     "message": "Задайте силу тёплого оттенка при включённом фильтре синего света."
@@ -2776,6 +2806,9 @@
   "feature_classicPlayerChrome_name": {
     "message": "Классический интерфейс плеера"
   },
+  "feature_classicPlayerChrome_search": {
+    "message": "старый плеер, старая полоса прокрутки, прозрачные кнопки"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "Удаляет параметры отслеживания (si, pp, feature) из скопированных и общих ссылок YouTube"
   },
@@ -2799,6 +2832,9 @@
   },
   "feature_colorThemeManager_name": {
     "message": "Цветовая тема"
+  },
+  "feature_colorThemeManager_search": {
+    "message": "цвета, сменить цвета, темы, оформление"
   },
   "feature_commentAuthorBlock_desc": {
     "message": "Добавляет пункт «Заблокировать» в меню каждого комментария. Комментарии и ответы заблокированного автора скрываются во всех видео."
@@ -2937,6 +2973,9 @@
   },
   "feature_customSpeedButtons_name": {
     "message": "Кнопки предустановок скорости"
+  },
+  "feature_customSpeedButtons_search": {
+    "message": "скорость воспроизведения, быстрее 2x, 3x, ускорить"
   },
   "feature_daCacheTTL_desc": {
     "message": "Сколько часов кешировать данные брендинга локально до обновления"
@@ -3100,6 +3139,9 @@
   "feature_deArrow_name": {
     "message": "DeArrow"
   },
+  "feature_deArrow_search": {
+    "message": "кликбейт, кликбейтные заголовки, нормальные заголовки"
+  },
   "feature_dearrowPeekButton_desc": {
     "message": "Удерживайте Alt, чтобы временно показать оригинальные заголовки YouTube (отменяет DeArrow/пользовательские заголовки, пока нажата)"
   },
@@ -3130,11 +3172,17 @@
   "feature_digitalWellbeing_name": {
     "message": "Цифровое благополучие"
   },
+  "feature_digitalWellbeing_search": {
+    "message": "экранное время, лимит времени, сделать перерыв, дневной лимит"
+  },
   "feature_disableAutoplayNext_desc": {
     "message": "Не позволяет следующему видео запускаться автоматически, когда текущее заканчивается"
   },
   "feature_disableAutoplayNext_name": {
     "message": "Без автовоспроизведения"
+  },
+  "feature_disableAutoplayNext_search": {
+    "message": "автовоспроизведение, автоплей, следующее видео"
   },
   "feature_disableInfiniteScroll_desc": {
     "message": "Заменяет бесконечную прокрутку кнопкой «Загрузить ещё» на главной, в поиске и на страницах подписок"
@@ -3154,11 +3202,17 @@
   "feature_disableMiniPlayer_name": {
     "message": "Отключить мини-плеер"
   },
+  "feature_disableMiniPlayer_search": {
+    "message": "плеер в углу, маленький плеер, видео в углу"
+  },
   "feature_disablePlayOnHover_desc": {
     "message": "Запретить автовоспроизведение видео при наведении на миниатюры"
   },
   "feature_disablePlayOnHover_name": {
     "message": "Отключить превью при наведении"
+  },
+  "feature_disablePlayOnHover_search": {
+    "message": "предпросмотр при наведении, движущиеся превью, воспроизведение при наведении"
   },
   "feature_disableSpaNavigation_desc": {
     "message": "Принудительная полная перезагрузка страницы вместо плавных переходов YouTube (исправляет проблемы с размером плеера)"
@@ -3250,6 +3304,9 @@
   "feature_enableCPU_Tamer_name": {
     "message": "CPU Tamer"
   },
+  "feature_enableCPU_Tamer_search": {
+    "message": "медленно, тормозит, лагает, загрузка процессора"
+  },
   "feature_enableHandleRevealer_desc": {
     "message": "Показать оригинальное имя канала рядом с @handle в комментариях"
   },
@@ -3300,6 +3357,9 @@
   "feature_fitPlayerToWindow_name": {
     "message": "Подогнать плеер под окно"
   },
+  "feature_fitPlayerToWindow_search": {
+    "message": "на всё окно, заполнить окно, большой плеер"
+  },
   "feature_floatingLogoOnWatch_desc": {
     "message": "Заменить стандартные правые элементы управления плеера на быстрые ссылки Astra, локальные инструменты и настройки"
   },
@@ -3312,11 +3372,17 @@
   "feature_focusedMode_name": {
     "message": "Режим фокуса"
   },
+  "feature_focusedMode_search": {
+    "message": "без отвлечений, только видео"
+  },
   "feature_forceDarkEverywhere_desc": {
     "message": "Применяет тёмную тему к страницам YouTube, которые могут не поддерживать тёмный режим (настройки, информация и т. д.)"
   },
   "feature_forceDarkEverywhere_name": {
     "message": "Принудительная тёмная тема на всех страницах YouTube"
+  },
+  "feature_forceDarkEverywhere_search": {
+    "message": "тёмный режим, ночной режим, тёмная тема"
   },
   "feature_forceDvr_desc": {
     "message": "Просит YouTube включить перемотку назад для трансляций, у которых DVR объявлен отключённым. Экспериментально и по умолчанию выключено. Если формат ответа плеера изменится, Astra Deck ничего не тронет и сообщит о сбое."
@@ -3570,6 +3636,9 @@
   "feature_hiddenActionButtonsManager_name": {
     "message": "Скрытие кнопок действий"
   },
+  "feature_hiddenActionButtonsManager_search": {
+    "message": "кнопки под видео, кнопка поделиться, кнопка спасибо"
+  },
   "feature_hiddenChatElementsManager_desc": {
     "message": "Выберите, какие элементы чата прямого эфира скрыть"
   },
@@ -3582,11 +3651,17 @@
   "feature_hiddenGuideElementsManager_name": {
     "message": "Скрытие элементов меню навигации"
   },
+  "feature_hiddenGuideElementsManager_search": {
+    "message": "левое меню, левая панель, пункты боковой панели"
+  },
   "feature_hiddenPlayerControlsManager_desc": {
     "message": "Выберите, какие кнопки управления плеером скрыть"
   },
   "feature_hiddenPlayerControlsManager_name": {
     "message": "Скрытие элементов управления плеера"
+  },
+  "feature_hiddenPlayerControlsManager_search": {
+    "message": "кнопки плеера, кнопки на видео, панель управления"
   },
   "feature_hiddenWatchElementsManager_desc": {
     "message": "Выберите, какие элементы скрыть под видео"
@@ -3617,6 +3692,9 @@
   },
   "feature_hideAskAi_name": {
     "message": "Скрыть «Спросить ИИ»"
+  },
+  "feature_hideAskAi_search": {
+    "message": "убрать ИИ, без ИИ, кнопка спросить, Gemini"
   },
   "feature_hideAutoChapters_desc": {
     "message": "Убирает главы, которые YouTube создаёт сам, с полосы прокрутки и из панели глав. Главы, которые автор указал в описании, остаются."
@@ -3696,6 +3774,9 @@
   "feature_hideEndCards_name": {
     "message": "Скрыть конечные заставки"
   },
+  "feature_hideEndCards_search": {
+    "message": "конечная заставка, видео в конце, подсказки в конце"
+  },
   "feature_hideFundraiser_desc": {
     "message": "Убрать значки сборов средств и пожертвований"
   },
@@ -3720,11 +3801,17 @@
   "feature_hideHomeFeed_name": {
     "message": "Скрыть ленту на главной"
   },
+  "feature_hideHomeFeed_search": {
+    "message": "пустая главная, главная без видео, рекомендации на главной, без отвлечений"
+  },
   "feature_hideInfoCards_desc": {
     "message": "Убирает тизеры и всплывающие окна информационных карточек «i», появляющихся во время воспроизведения видео"
   },
   "feature_hideInfoCards_name": {
     "message": "Скрыть информационные карточки"
+  },
+  "feature_hideInfoCards_search": {
+    "message": "подсказки в углу, всплывающие карточки, кнопка i"
   },
   "feature_hideInfoPanels_desc": {
     "message": "Убрать информационные блоки Wikipedia/контекста, появляющиеся под видео (FEMA, COVID и т. д.)"
@@ -3840,6 +3927,9 @@
   "feature_hideRelatedVideos_name": {
     "message": "Скрыть похожие"
   },
+  "feature_hideRelatedVideos_search": {
+    "message": "правая панель, рекомендованные видео, рекомендации, предложенные видео, следующее видео"
+  },
   "feature_hideSearchSidebar_desc": {
     "message": "Убрать правую боковую панель на страницах результатов поиска"
   },
@@ -3857,6 +3947,9 @@
   },
   "feature_hideSidebar_name": {
     "message": "Скрыть боковую панель"
+  },
+  "feature_hideSidebar_search": {
+    "message": "левое меню, левая панель, меню навигации"
   },
   "feature_hideSubscriptionOptions_desc": {
     "message": "Убрать заголовок «Последнее» и переключатели вида в подписках"
@@ -3888,6 +3981,9 @@
   "feature_hideVideosFromHome_name": {
     "message": "Скрытие видео"
   },
+  "feature_hideVideosFromHome_search": {
+    "message": "заблокировать канал, скрыть канал, фильтр слов, чёрный список"
+  },
   "feature_hideVideosLowSignalFilter_desc": {
     "message": "Скрывать видео, у которых после порога возраста просмотров меньше порога. Если метаданных карточки нет, видео остаётся видимым."
   },
@@ -3911,6 +4007,9 @@
   },
   "feature_hideVideosMadeWithAiFilter_name": {
     "message": "Метка «Создано с помощью ИИ»"
+  },
+  "feature_hideVideosMadeWithAiFilter_search": {
+    "message": "видео от ИИ, сгенерировано ИИ, нейросети, фейковые видео"
   },
   "feature_hideVideosMadeWithAiLookups_desc": {
     "message": "Работает вместе с меткой «Создано с помощью ИИ». Запрашивает у YouTube метку каждой карточки, чтобы помеченные видео скрывались до открытия: один небольшой запрос на карточку, по четыре одновременно, без ваших cookie."
@@ -3947,6 +4046,9 @@
   },
   "feature_hideWatchedVideos_name": {
     "message": "Скрыть просмотренные видео"
+  },
+  "feature_hideWatchedVideos_search": {
+    "message": "уже просмотренные, просмотренные видео"
   },
   "feature_homepageGridAlign_desc": {
     "message": "Принудительная равномерная сетка миниатюр на главной странице — предотвращает смещение строк из-за разной высоты заголовков/метаданных"
@@ -4044,6 +4146,9 @@
   "feature_lowPowerProfile_name": {
     "message": "Профиль низкого энергопотребления"
   },
+  "feature_lowPowerProfile_search": {
+    "message": "медленно, тормозит, лагает, батарея, производительность"
+  },
   "feature_miniPlayerBar_desc": {
     "message": "Показывает плавающую панель мини-плеера внизу, когда вы прокручиваете страницу ниже видео"
   },
@@ -4074,11 +4179,17 @@
   "feature_newPlayerUiRestore_name": {
     "message": "Восстановить классический интерфейс плеера"
   },
+  "feature_newPlayerUiRestore_search": {
+    "message": "старый плеер, старые кнопки, круглые кнопки"
+  },
   "feature_noAmbientMode_desc": {
     "message": "Отключить эффект свечения фона, соответствующий цветам видео"
   },
   "feature_noAmbientMode_name": {
     "message": "Отключить режим окружения"
+  },
+  "feature_noAmbientMode_search": {
+    "message": "свечение, свечение вокруг видео, подсветка фона"
   },
   "feature_noFrostedGlass_desc": {
     "message": "Убрать эффекты размытия с элементов интерфейса"
@@ -4121,6 +4232,9 @@
   },
   "feature_oledTheme_name": {
     "message": "Тема OLED"
+  },
+  "feature_oledTheme_search": {
+    "message": "чёрный фон, чисто чёрный, AMOLED, тёмный режим"
   },
   "feature_openInAlternativeFrontend_desc": {
     "message": "Добавляет кнопку рядом с плеером для открытия текущего видео в настроенном альтернативном фронтенде (Invidious / Piped / FreeTube). Экземпляр по умолчанию — yewtu.be; изменяется через настройку alternativeFrontendInstance."
@@ -4230,6 +4344,9 @@
   "feature_persistentSpeed_name": {
     "message": "Постоянная скорость"
   },
+  "feature_persistentSpeed_search": {
+    "message": "скорость по умолчанию, запомнить скорость, скорость воспроизведения, всегда 2x"
+  },
   "feature_photosensitiveDimPercent_desc": {
     "message": "Насколько сильно затемнять плеер при обнаружении мерцающего контента."
   },
@@ -4253,6 +4370,9 @@
   },
   "feature_pipButton_name": {
     "message": "Кнопка «Картинка в картинке»"
+  },
+  "feature_pipButton_search": {
+    "message": "PiP, картинка в картинке, плавающее окно, маленькое окно"
   },
   "feature_playbackErrorRecovery_desc": {
     "message": "Если плеер показывает экран ошибки, страница перезагружается, а позиция и скорость восстанавливаются автоматически (не более 3 попыток на видео)"
@@ -4338,6 +4458,9 @@
   "feature_presetClassicLook_name": {
     "message": "Классический YouTube"
   },
+  "feature_presetClassicLook_search": {
+    "message": "старый дизайн, старый ютуб, обычный ютуб, исходный вид"
+  },
   "feature_presetFocus_desc": {
     "message": "Просмотр без отвлечений: скрыть Shorts, похожие видео, бесконечную прокрутку, уведомления и автовоспроизведение. Включает режим Дзен и отслеживание цифрового самочувствия."
   },
@@ -4368,11 +4491,17 @@
   "feature_preventAutoplay_name": {
     "message": "Запретить автовоспроизведение"
   },
+  "feature_preventAutoplay_search": {
+    "message": "автовоспроизведение, автоплей, запуск на паузе, видео запускается само"
+  },
   "feature_qualityProfileMatrix_desc": {
     "message": "Задайте разное качество по умолчанию для обычного режима / режима кинотеатра / полноэкранного режима / фонового режима / встроенного плеера. Мир ISOLATED определяет контекст и записывает data-ytkit-quality-context в <html>; мост мира MAIN повторно применяет подходящее качество через movie_player.setPlaybackQualityRange()."
   },
   "feature_qualityProfileMatrix_name": {
     "message": "Качество по контексту"
+  },
+  "feature_qualityProfileMatrix_search": {
+    "message": "1080p, 720p, 480p, 4K, разрешение, качество видео, качество по умолчанию"
   },
   "feature_quickLinkEditor_desc": {
     "message": "Настройте меню запуска Astra. Одна ссылка в строке: Название | URL"
@@ -4398,6 +4527,9 @@
   "feature_rectangularizeYouTube_name": {
     "message": "Прямоугольный интерфейс"
   },
+  "feature_rectangularizeYouTube_search": {
+    "message": "скруглённые углы, прямые углы, квадратные превью"
+  },
   "feature_redditComments_desc": {
     "message": "Добавляет над комментариями ссылку, которая ищет текущее видео на Reddit в новой вкладке."
   },
@@ -4410,11 +4542,17 @@
   "feature_redirectHomeToSubs_name": {
     "message": "Перенаправить главную на подписки"
   },
+  "feature_redirectHomeToSubs_search": {
+    "message": "открывать подписки сразу, пропустить главную, стартовая страница"
+  },
   "feature_redirectShorts_desc": {
     "message": "Открывать Shorts в стандартном видеоплеере"
   },
   "feature_redirectShorts_name": {
     "message": "Перенаправить Shorts"
+  },
+  "feature_redirectShorts_search": {
+    "message": "шортсы в обычном плеере, шортсы как обычные видео"
   },
   "feature_redirectToVideosTab_desc": {
     "message": "Открывать страницы каналов сразу на вкладке «Видео»"
@@ -4452,11 +4590,17 @@
   "feature_rememberVolume_name": {
     "message": "Запоминание громкости"
   },
+  "feature_rememberVolume_search": {
+    "message": "громкость по умолчанию, сохранить громкость"
+  },
   "feature_removeAllShorts_desc": {
     "message": "Скрывает все видео Shorts в лентах и рекомендациях"
   },
   "feature_removeAllShorts_name": {
     "message": "Скрыть Shorts"
+  },
+  "feature_removeAllShorts_search": {
+    "message": "шортсы на главной, убрать шортсы, короткие видео, вертикальные видео"
   },
   "feature_removeScrubber_desc": {
     "message": "Убрать круглый ползунок с полосы прогресса видео"
@@ -4494,17 +4638,26 @@
   "feature_restoreClassicWatchLayout_name": {
     "message": "Классический макет просмотра"
   },
+  "feature_restoreClassicWatchLayout_search": {
+    "message": "старый дизайн, старый ютуб, старый вид, правая панель, видео справа, комментарии под видео"
+  },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "Оставляет аватары каналов и комментариев и разделы главной ленты. Выключите, чтобы страница стала проще."
   },
   "feature_restoreNativeYouTubeUi_name": {
     "message": "Показывать аватары и разделы ленты"
   },
+  "feature_restoreNativeYouTubeUi_search": {
+    "message": "картинки каналов, нет аватарок, фото профиля"
+  },
   "feature_resumePlayback_desc": {
     "message": "Запоминать место остановки и автоматически продолжать просмотр с этой точки"
   },
   "feature_resumePlayback_name": {
     "message": "Возобновление воспроизведения"
+  },
+  "feature_resumePlayback_search": {
+    "message": "продолжить просмотр, с места остановки, запомнить место"
   },
   "feature_returnDislikeOnCards_desc": {
     "message": "Показывать на видимых миниатюрах видео полосу с оценкой доли лайков, используя тот же ограниченный кеш Return YouTube Dislike."
@@ -4517,6 +4670,9 @@
   },
   "feature_returnDislike_name": {
     "message": "Вернуть дизлайки YouTube"
+  },
+  "feature_returnDislike_search": {
+    "message": "дизлайки, количество дизлайков, не нравится"
   },
   "feature_reversePlaylist_desc": {
     "message": "Добавляет кнопку «Реверс» в панели плейлистов для воспроизведения сначала самых старых"
@@ -4650,6 +4806,9 @@
   "feature_settingsProfiles_name": {
     "message": "Профили настроек"
   },
+  "feature_settingsProfiles_search": {
+    "message": "сохранить настройки, переключить настройки, несколько наборов"
+  },
   "feature_shareMenuCleaner_desc": {
     "message": "Убирает кнопки социальных сетей из диалога «Поделиться», оставляя только опцию копирования URL"
   },
@@ -4698,6 +4857,9 @@
   "feature_showLocalDownloadButton_name": {
     "message": "Кнопка загрузки"
   },
+  "feature_showLocalDownloadButton_search": {
+    "message": "сохранить видео, скачать видео, скачать музыку, mp4, mp3"
+  },
   "feature_showPlaylistDuration_desc": {
     "message": "Показать общую длительность плейлиста и оценку с учётом скорости рядом с заголовком плейлиста"
   },
@@ -4722,6 +4884,9 @@
   "feature_sleepTimer_name": {
     "message": "Таймер сна"
   },
+  "feature_sleepTimer_search": {
+    "message": "таймер сна, перед сном, остановить через час"
+  },
   "feature_softBottomGradient_desc": {
     "message": "Уменьшить тёмный градиент под панелью управления плеера"
   },
@@ -4733,6 +4898,9 @@
   },
   "feature_sortCommentsNewest_name": {
     "message": "Сортировка комментариев: сначала новые"
+  },
+  "feature_sortCommentsNewest_search": {
+    "message": "новые комментарии, последние комментарии, порядок комментариев"
   },
   "feature_speedIndicatorOverlay_desc": {
     "message": "Показывает текущую скорость воспроизведения небольшим наложением на видео, когда скорость не 1x"
@@ -4776,11 +4944,17 @@
   "feature_sponsorBlock_name": {
     "message": "SponsorBlock"
   },
+  "feature_sponsorBlock_search": {
+    "message": "пропуск рекламы в видео, пропуск спонсоров, рекламные вставки"
+  },
   "feature_sponsoredContentFilter_desc": {
     "message": "Сворачивает блоки комментариев и описаний, похожие на спонсорские или партнёрские предложения. Для каждого элемента показывается причина, его можно восстановить."
   },
   "feature_sponsoredContentFilter_name": {
     "message": "Фильтр спонсорского контента"
+  },
+  "feature_sponsoredContentFilter_search": {
+    "message": "реклама, партнёрские ссылки, продвижение"
   },
   "feature_squareAvatars_desc": {
     "message": "Сделать аватары каналов квадратными вместо круглых"
@@ -4805,6 +4979,9 @@
   },
   "feature_stickyVideo_name": {
     "message": "Разделённый режим кинотеатра"
+  },
+  "feature_stickyVideo_search": {
+    "message": "комментарии рядом с видео, рядом, разделённый экран"
   },
   "feature_stopShortsLooping_desc": {
     "message": "Ставит Shorts на паузу на последнем кадре вместо повтора, не мешая ручному повтору и автопереходу Shorts."
@@ -4896,6 +5073,9 @@
   "feature_subtitleStyling_name": {
     "message": "Стилизация субтитров"
   },
+  "feature_subtitleStyling_search": {
+    "message": "крупные субтитры, размер субтитров, цвет субтитров"
+  },
   "feature_subtitlesOnRewind_desc": {
     "message": "После перемотки назад показывать субтитры 10 секунд, чтобы вы успели прочитать пропущенную реплику, а затем возвращать прежнее состояние субтитров"
   },
@@ -4980,17 +5160,26 @@
   "feature_transcriptViewer_name": {
     "message": "Боковая панель транскрипта"
   },
+  "feature_transcriptViewer_search": {
+    "message": "расшифровка, текст видео, читать видео, субтитры текстом"
+  },
   "feature_uiFontFamily_desc": {
     "message": "Заменяет шрифт интерфейса. Короткий подобранный список вместо свободного поля: произвольная font-family — это поверхность для CSS-инъекции, а для таких случаев уже есть пользовательский CSS."
   },
   "feature_uiFontFamily_name": {
     "message": "Шрифт интерфейса"
   },
+  "feature_uiFontFamily_search": {
+    "message": "шрифт боковой панели, шрифт заголовков, сменить шрифт"
+  },
   "feature_uiFontSize_desc": {
     "message": "Переопределить базовый размер шрифта интерфейса (0 = по умолчанию в YouTube, иначе от 8 до 20px)"
   },
   "feature_uiFontSize_name": {
     "message": "Размер шрифта интерфейса"
+  },
+  "feature_uiFontSize_search": {
+    "message": "размер текста, крупный текст, мелкий текст"
   },
   "feature_uiStyleManager_desc": {
     "message": "Выберите скруглённые или квадратные элементы интерфейса"
@@ -5028,6 +5217,9 @@
   "feature_videoLoopButton_name": {
     "message": "Кнопка зацикливания видео"
   },
+  "feature_videoLoopButton_search": {
+    "message": "повтор, повторять, по кругу"
+  },
   "feature_videoNotes_desc": {
     "message": "Хранит локальную заметку для текущего видео, экспортирует архив заметок и ограничивает хранилище 1000 недавно изменённых видео."
   },
@@ -5052,6 +5244,9 @@
   "feature_videoScreenshot_name": {
     "message": "Скриншот видео"
   },
+  "feature_videoScreenshot_search": {
+    "message": "сохранить кадр, скриншот, снимок экрана"
+  },
   "feature_videoVisualFilters_desc": {
     "message": "Настроить яркость / контраст / насыщенность / оттенок / серый тон / сепию через CSS-фильтр на элементе видео"
   },
@@ -5069,6 +5264,9 @@
   },
   "feature_videosPerRow_name": {
     "message": "Видео в ряду"
+  },
+  "feature_videosPerRow_search": {
+    "message": "столбцы, размер сетки, маленькие превью, большие превью"
   },
   "feature_viewsOnSeparateLine_desc": {
     "message": "На главной и в подписках снова показывает число просмотров и давность загрузки на отдельной строке под названием канала, чтобы длинное название их больше не обрезало."
@@ -5093,6 +5291,9 @@
   },
   "feature_volumeBoost_name": {
     "message": "Усиление громкости"
+  },
+  "feature_volumeBoost_search": {
+    "message": "громче, слишком тихо, усилить, больше 100%, звук"
   },
   "feature_volumeWheelMode_desc": {
     "message": "Прокручивайте колесо мыши над плеером для изменения громкости с шагом 5%. Плавающий индикатор показывает новый уровень 1,2 с; горячие клавиши не добавляются."
@@ -5153,6 +5354,9 @@
   },
   "feature_watchTimeTracker_name": {
     "message": "Трекер времени просмотра"
+  },
+  "feature_watchTimeTracker_search": {
+    "message": "экранное время, часы просмотра, сколько я смотрю"
   },
   "feature_wheelSeek_desc": {
     "message": "Прокручивайте колесо мыши над полосой прогресса для перемотки. Шаг по умолчанию 5 с (настраивается через wheelSeekStepSec). Прокрутка в других местах плеера по-прежнему управляет громкостью при включённой «Громкости колесом мыши»; функции не конфликтуют."
@@ -5940,6 +6144,9 @@
   },
   "panelSearchAria": {
     "message": "Поиск настроек по названию, странице, категории или типу элемента управления"
+  },
+  "panelSearchBest": {
+    "message": "Лучшие совпадения"
   },
   "panelSearchClearAria": {
     "message": "Очистить поиск настроек"
@@ -7389,10 +7596,10 @@
   "settingsSearchHint": {
     "message": "Введите название функции, страницу или слова вроде «комментарии», «транскрипт», «загрузка» или «тема»."
   },
-  "settingsSearchMatchesTpl": {
-    "message": "{count} совпадений"
+  "settingsSearchMatchingTplOne": {
+    "message": "Подходящих настроек: {count}"
   },
-  "settingsSearchMatchingTpl": {
+  "settingsSearchMatchingTplOther": {
     "message": "Подходящих настроек: {count}"
   },
   "settingsSearchNoMatches": {
@@ -7401,14 +7608,14 @@
   "settingsSearchNoneTpl": {
     "message": "По запросу «{query}» настроек не найдено"
   },
+  "settingsSearchResultsTpl": {
+    "message": "Результаты по запросу «{query}». Изменения сохраняются сразу."
+  },
   "settingsSearchSectionMatchesTplOne": {
     "message": "Совпадений: {count}"
   },
   "settingsSearchSectionMatchesTplOther": {
     "message": "Совпадений: {count}"
-  },
-  "settingsSearchShowingTpl": {
-    "message": "Результаты по запросу «{query}» в разделах: {sections}. Изменения сохраняются автоматически при переключении или правке результата."
   },
   "settingsSectionAiContent": {
     "message": "ИИ-контент"

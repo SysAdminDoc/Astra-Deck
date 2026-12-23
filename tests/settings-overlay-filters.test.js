@@ -138,14 +138,6 @@ test('the deep-linked key is matched against the card, never interpolated into a
         'the key must never be interpolated into a query');
 });
 
-test('the changed filter and the search compose in one pass', () => {
-    // Two filters each setting style.display independently means whichever runs
-    // last wins and the other silently does nothing.
-    assert.match(source,
-        /const matches = haystack\.includes\(query\) && \(!_changedOnly \|\| cardDiffersFromDefault\(card\)\);/,
-        'the search decision must include the changed-only state');
-});
-
 test('the Changed button is painted from the live filter state', () => {
     // _changedOnly outlives the panel: it is module state, the panel is rebuilt
     // whenever it has been torn down. Hardcoding 'false' at build time shows an
@@ -671,7 +663,7 @@ function fakePanel(cards) {
 
 const DEEP_LINK_NAMES = [
     'DEEP_LINK_PREFIX', 'SETTING_KEY_SHAPE', '_requestedSettingKey', 'SETTING_KEY_HOMES', '_deepLinkFocus',
-    '_changedOnly', 'deepLinkedSettingKey', 'requestSettingFocus', 'openPanelToDeepLinkedSetting',
+    '_changedOnly', 'deepLinkedSettingKey', 'requestSettingFocus', 'openPanelToDeepLinkedSetting', 'landOnCard',
     'focusDeepLinkTarget'
 ];
 
@@ -1169,7 +1161,7 @@ test('the settings search hides what does not match, with the hidden property', 
             'a section with no visible card goes too');
         assert.ok(harness.cards.every((card) => card.style.display === undefined),
             'no inline display, since it loses to the card rule and its !important');
-        assert.equal(harness.navs[0].count.textContent, '1 match');
+        assert.equal(harness.navs[0].count.textContent, '1');
         assert.ok(harness.navs[0].count.classList.contains('is-match'),
             'a matching category marks its count with a class the theme colours');
         assert.ok(!harness.navs[1].count.classList.contains('is-match'));

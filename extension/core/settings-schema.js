@@ -1464,7 +1464,7 @@ function settingNameKey(key) {
 }
 
 function settingDisplayLabel(key, t) {
-    return t(settingNameKey(key), humanizeSettingKey(key));
+    return t(settingNameKey(key), findSettingEntry(key)?.labelKey || humanizeSettingKey(key));
 }
 
 function joinNames(names, locale) {
@@ -1495,6 +1495,124 @@ function describePresetChanges(id, t, locale) {
     };
 }
 
+// ── Settings search ──
+// Every settings search ranks through here: the panel and the popup.
+
+// "How do I turn off autoplay" is about autoplay.
+const SEARCH_FILLER = new Set(("a an and any can change disable do does enable for from get hide how i in is it its make "
+    + "me my of off on or out please remove rid show stop the to turn want when with youtube").split(" "));
+const WORD_START = "(?<![\\p{L}\\p{N}])";
+const WORD_END = "(?![\\p{L}\\p{N}])";
+// Written without spaces between words, so a word can start anywhere.
+const UNSPACED_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+
+// Accents, case and apostrophes don't matter to a search.
+function foldSearchText(value) {
+    return String(value ?? "").toLowerCase().normalize("NFD").replace(/[\p{M}'’]+/gu, "").replaceAll("ß", "ss");
+}
+
+// Words between single spaces.
+function searchText(value) {
+    return ` ${foldSearchText(value).replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+}
+
+function searchWords(query) {
+    const words = [...new Set(searchText(query).trim().split(" ").filter(Boolean))];
+    const telling = words.filter((word) => !SEARCH_FILLER.has(word));
+    return telling.length ? telling : words;
+}
+
+// A word matches part of a longer one, except that "ai" isn't in "trail".
+// "fonts" finds "Font". With whole, only the word itself counts.
+function searchPattern(word, whole = false) {
+    const singular = word.length > 3 && word.endsWith("s") ? word.slice(0, -1) : word;
+    if (whole && !UNSPACED_SCRIPT.test(word)) return `${WORD_START}${singular}s?${WORD_END}`;
+    const inside = word.length < 3 && /^[a-z0-9]+$/.test(word) ? WORD_START + word : word;
+    return singular === word ? inside : `${inside}|${WORD_START}${singular}${WORD_END}`;
+}
+
+// `names` in each language on hand, `phrases` as comma-separated lists of what
+// people call the setting, and `rest` for anything else on its card.
+function settingSearchEntry(item, { names = [], phrases = [], rest = "" }) {
+    const named = names.filter(Boolean).map(searchText);
+    const called = phrases.flatMap((list) => String(list || "").split(/[,،、，]/))
+        .filter((phrase) => phrase.trim()).map(searchText);
+    return {
+        item, names: named, phrases: called,
+        all: named.join("") + called.join("") + searchText(rest),
+        joined: named.map((name) => name.replaceAll(" ", "")).join(" ")
+    };
+}
+
+// The entries that match, best first. Every word has to match, in any order.
+// When nothing has them all, the entries whose name comes closest.
+function rankSettingSearch(entries, query) {
+    const words = searchWords(query);
+    if (!words.length) return [];
+    const typed = searchText(query);
+    const wanted = ` ${words.join(" ")} `;
+    const isPhrase = (text) => text === wanted || text === typed;
+    const tests = words.map((word) => new RegExp(searchPattern(word), "u"));
+    const joined = words.join("");
+    const ranked = [];
+    for (const entry of entries) {
+        const { names, phrases } = entry;
+        const hasAll = tests.every((one) => one.test(entry.all));
+        // "miniplayer" and "mini player" are the same thing.
+        const inName = joined.length > 3 && entry.joined.includes(joined);
+        if (!hasAll && !inName) continue;
+        const points = tests.map((one) => (inName || names.some((name) => one.test(name)) ? 40
+            : phrases.some((phrase) => one.test(phrase)) ? 30 : 10));
+        let score = points.reduce((sum, one) => sum + one, 0) / points.length;
+        if (names.some(isPhrase) || phrases.some(isPhrase)) score += 40;
+        else if (names.some((name) => name.includes(wanted))) score += 20;
+        else if (phrases.some((phrase) => phrase.includes(wanted))) score += 15;
+        // Of two names with the same words, the shorter says less besides them.
+        ranked.push({ item: entry.item, score: score - (names[0]?.length || 0) / 20 });
+    }
+    return ranked.length ? ranked.sort((a, b) => b.score - a.score) : closestSettings(entries, words, typed);
+}
+
+function closestSettings(entries, words, typed) {
+    const scores = new Map();
+    const add = (entry, points) => scores.set(entry, (scores.get(entry) || 0) + points);
+    for (const word of words) {
+        const test = new RegExp(searchPattern(word, true), "u");
+        const having = entries.filter(({ names, phrases }) => [...names, ...phrases].some((text) => test.test(text)));
+        // A word few settings share says more than one that many do.
+        for (const entry of having) add(entry, Math.log(1 + entries.length / having.length));
+    }
+    // A whole name or phrase inside what was typed.
+    for (const entry of entries) {
+        const said = [...entry.names, ...entry.phrases].filter((text) => (UNSPACED_SCRIPT.test(text)
+            ? text.trim().length > 1 && typed.includes(text.trim()) : typed.includes(text)));
+        if (said.length) add(entry, 3);
+    }
+    const best = Math.max(0, ...scores.values());
+    return [...scores].filter(([, score]) => score >= best * 0.6).sort((a, b) => b[1] - a[1])
+        .map(([entry, score]) => ({ item: entry.item, score }));
+}
+
+// Where the searched words sit in a text, as [start, end) pairs.
+function findSearchMarks(text, query) {
+    const words = searchWords(query);
+    if (!words.length) return [];
+    let folded = "";
+    const at = [];
+    let index = 0;
+    for (const character of String(text ?? "")) {
+        const plain = foldSearchText(character);
+        folded += plain;
+        for (let unit = 0; unit < plain.length; unit += 1) at.push(index);
+        index += character.length;
+    }
+    at.push(index);
+    const pattern = new RegExp(words.map((word) => searchPattern(word)).join("|"), "gu");
+    return [...folded.matchAll(pattern)].map((match) => [at[match.index], at[match.index + match[0].length]])
+        // One character can fold to several, and a match can end inside it.
+        .filter(([start, end]) => end > start);
+}
+
 function seedLegacyLookDefaults(settings) {
     if (!settings || typeof settings !== "object" || Array.isArray(settings)) return settings;
     for (const [key, value] of Object.entries(LEGACY_LOOK_DEFAULTS)) {
@@ -1515,7 +1633,8 @@ if (typeof module !== "undefined" && module.exports) {
         isRetiredShippedId,
         SETTING_CONFLICTS, settingConflictOffValue, isSettingConflictOn, resolveSettingConflicts,
         LOOK_DEFAULTS_SCHEMA_VERSION, LEGACY_LOOK_DEFAULTS, CURRENT_LOOK_DEFAULTS, seedLegacyLookDefaults,
-        PRESET_RECIPES, settingDisplayLabel, joinNames, describePresetChanges
+        PRESET_RECIPES, settingDisplayLabel, joinNames, describePresetChanges,
+        settingSearchEntry, rankSettingSearch, findSearchMarks
     };
 }
 if (typeof globalThis !== "undefined") {
@@ -1530,6 +1649,7 @@ if (typeof globalThis !== "undefined") {
         isRetiredShippedId,
         SETTING_CONFLICTS, settingConflictOffValue, isSettingConflictOn, resolveSettingConflicts,
         LOOK_DEFAULTS_SCHEMA_VERSION, LEGACY_LOOK_DEFAULTS, CURRENT_LOOK_DEFAULTS, seedLegacyLookDefaults,
-        PRESET_RECIPES, settingDisplayLabel, joinNames, describePresetChanges
+        PRESET_RECIPES, settingDisplayLabel, joinNames, describePresetChanges,
+        settingSearchEntry, rankSettingSearch, findSearchMarks
     };
 }

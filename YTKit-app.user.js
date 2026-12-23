@@ -141,11 +141,6 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 	const findCommentsRoot = typeof globalThis.YTKitCore?.findCommentsRoot === 'function'
 		? globalThis.YTKitCore.findCommentsRoot
 		: (doc = document) => doc.querySelector('ytd-comments#comments');
-	const escapeRegExp = typeof globalThis.YTKitCore?.escapeRegExp === 'function'
-		? globalThis.YTKitCore.escapeRegExp
-		: value => String(value ?? '')
-			.replace(/[|\\{}()[\]^$+*?.]/g, '\\$&')
-			.replace(/-/g, '\\x2d');
 	const setCustomHighlight = typeof globalThis.YTKitCore?.setCustomHighlight === 'function'
 		? globalThis.YTKitCore.setCustomHighlight
 		: () => false;
@@ -5694,7 +5689,6 @@ const STORAGE_KEYS = Object.freeze({
 				storageReadJSON,
 				storageWrite,
 				t,
-				escapeRegExp,
 				getPinSessionUnlocked: () => _pinSessionUnlocked,
 				getFeatureCrashCounts: () => _featureCrashCounts,
 				getFeatureDisableNotice,

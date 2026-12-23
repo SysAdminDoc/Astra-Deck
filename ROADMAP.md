@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Let panel search understand how people ask
-  Why: With 513 settings, search is the main way in. "hide home shorts" finds nothing unless that exact run of text exists.
-  Evidence: One substring test at `extension/features/settings-panel/index.js:6235`. The popup already splits words (`extension/popup.js:97-129`). A 908-point thread complains about the layout Classic Watch Layout undoes, in words its name doesn't contain.
-  Touches: `extension/features/settings-panel/index.js`, a synonym list in the schema, 11 locales, a new test.
-  Acceptance: Words match in any order. English names match in every language. "old layout", "right sidebar", "autoplay", "sidebar font" and "1080p" each find the right setting in the first five results.
-  Complexity: M
-
 - [ ] P1: Make panel text boxes refuse bad values out loud
   Why: A mistyped value is saved and then silently ignored.
   Evidence: `extension/features/settings-panel/index.js:5614-5640` skips `isSettingValueValid` (`extension/core/policy-profile.js:258`).

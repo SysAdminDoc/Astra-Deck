@@ -1741,3 +1741,68 @@ test('a preset names every setting it flips on its own card', async (t) => {
         }
     });
 });
+
+// Results stay in their categories, so with many of them the likeliest five
+// are named above the list and take you there.
+test('a wide search names its best matches, and each one leads to its card', async () => {
+    require('../../extension/core/settings-schema');
+    const features = Array.from({ length: 7 }, (_unused, index) => ({
+        id: `sound${index}`, name: `Sound Option ${index}`, description: '', group: 'Video Player', type: 'checkbox'
+    }));
+    features.push({ id: 'theVolume', name: 'Lautstärke', description: '', group: 'Video Player', type: 'checkbox' });
+    const english = { feature_theVolume_name: 'Volume', feature_theVolume_search: 'loudness' };
+    const savedBrowser = globalThis.YTKitBrowser;
+    let asked = 0;
+    globalThis.YTKitBrowser = { readLocaleMessages: async (locale) => { asked += 1; assert.equal(locale, 'en'); return english; } };
+    try {
+        await buildRealPanel(features, { sound1: true, sound2: false }, {
+            deps: {
+                _i18n: { overrideLocale: 'de' },
+                settingsManager: { defaults: { sound1: false, sound2: false }, save: async () => ({ ok: true }) }
+            },
+            async act(doc, runtime) {
+                runtime.attachUIEventListeners();
+                doc.body.classList.add(PANEL_OPEN_CLASS);
+                const box = doc.getElementById('ytkit-search');
+                const best = doc.getElementById('ytkit-search-best');
+                const cards = () => doc.querySelectorAll('.ytkit-feature-card').filter((card) => !card.hidden)
+                    .map((card) => card.dataset.featureId);
+                const type = async (value) => {
+                    box.value = value;
+                    for (const handler of doc.listeners.get('input')) handler({ type: 'input', target: box });
+                    await new Promise((resolve) => setTimeout(resolve, 260));
+                };
+
+                await type('option sound');
+                assert.equal(cards().length, 7);
+                assert.equal(best.hidden, false);
+                const names = best.querySelectorAll('button').map((button) => button.textContent);
+                assert.equal(names.length, 5);
+                best.querySelectorAll('button')[2].dispatchEvent({ type: 'click' });
+                const landed = doc.querySelectorAll('.ytkit-deep-linked').map((card) => card.dataset.featureId);
+                assert.deepEqual(landed, [`sound${names[2].slice(-1)}`]);
+                const home = doc.activeElement.closest('.ytkit-feature-card');
+                assert.equal(home?.dataset.featureId, landed[0], 'focus is on that card\'s switch');
+
+                await type('loudness');
+                assert.deepEqual(cards(), ['theVolume'], 'an English word finds the German card');
+                assert.equal(best.hidden, true, 'a short list needs no summary');
+                await type('thevolume');
+                assert.deepEqual(cards(), ['theVolume'], 'the setting id is searched, not just what the card shows');
+                await type('');
+                assert.equal(cards().length, 8);
+
+                doc.getElementById('ytkit-search-changed').dispatchEvent({ type: 'click' });
+                await type('sound');
+                assert.deepEqual(cards(), ['sound1'], 'with Changed on, a result has to be changed too');
+                doc.getElementById('ytkit-search-changed').dispatchEvent({ type: 'click' });
+                await type('');
+                assert.equal(best.querySelectorAll('button').length, 0);
+            }
+        });
+        assert.equal(asked, 1, 'the English names are read once');
+    } finally {
+        if (savedBrowser === undefined) delete globalThis.YTKitBrowser;
+        else globalThis.YTKitBrowser = savedBrowser;
+    }
+});

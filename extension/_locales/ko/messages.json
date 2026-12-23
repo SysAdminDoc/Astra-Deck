@@ -2392,6 +2392,9 @@
   "feature_antiTranslateAudioTrack_name": {
     "message": "오디오 트랙 자동 번역 방지"
   },
+  "feature_antiTranslateAudioTrack_search": {
+    "message": "더빙, 자동 더빙, 원래 음성, 원어"
+  },
   "feature_antiTranslateChannelExceptions_desc": {
     "message": "번역된 제목을 YouTube에 표시된 그대로 둘 채널입니다. 한 줄에 채널 ID(UC...) 또는 /channel/ 링크를 하나씩 입력하세요. 핸들(@)은 소유자가 바뀔 수 있어 사용하지 않습니다."
   },
@@ -2421,6 +2424,9 @@
   },
   "feature_antiTranslate_name": {
     "message": "자동 번역 방지 (원본 제목 + 설명)"
+  },
+  "feature_antiTranslate_search": {
+    "message": "원래 제목, 자동 번역된 제목, 제목 번역 끄기"
   },
   "feature_astraContextMenu_desc": {
     "message": "플레이어나 피드 카드를 마우스 오른쪽 클릭하면 Astra 기능을 사용할 수 있습니다: 채널 숨기기, 동영상 URL 복사, 타임스탬프 링크 복사, 대본 열기. 기본 꺼짐 — 컨텍스트 메뉴 리스너를 추가하며, YouTube 기본 오른쪽 클릭을 차단하지 않습니다."
@@ -2464,11 +2470,17 @@
   "feature_audioNormalization_name": {
     "message": "오디오 정규화"
   },
+  "feature_audioNormalization_search": {
+    "message": "작은 목소리, 균일한 볼륨, 갑자기 큰 소리"
+  },
   "feature_audioOnlyPlayback_desc": {
     "message": "영상을 접고 플레이어에 가장 저렴한 스트림을 요청해 시청 페이지 비용을 팟캐스트 수준으로 낮춥니다. YouTube는 확장 프로그램에 진짜 오디오 전용 스트림을 제공하지 않으므로, 배지가 실제로 무엇을 받았는지 알려줍니다. 실시간 스트림에서도 작동하며, 몇 시간짜리 시청에서 절약 효과가 가장 큽니다."
   },
   "feature_audioOnlyPlayback_name": {
     "message": "오디오 전용 모드"
+  },
+  "feature_audioOnlyPlayback_search": {
+    "message": "소리만, 듣기만, 음악, 데이터 절약"
   },
   "feature_audioPan_desc": {
     "message": "오디오 밸런스를 좌우로 조절합니다. 범위: -1(왼쪽)~1(오른쪽), 0이 중앙."
@@ -2512,6 +2524,9 @@
   "feature_autoDismissStillWatching_name": {
     "message": "\"아직 시청 중?\" 자동 해제"
   },
+  "feature_autoDismissStillWatching_search": {
+    "message": "동영상이 일시중지됨, 계속 시청, 저절로 멈춤"
+  },
   "feature_autoDownloadOnVisit_desc": {
     "message": "동영상 페이지를 방문하면 자동으로 다운로드 시작"
   },
@@ -2548,6 +2563,9 @@
   "feature_autoMaxResolution_name": {
     "message": "항상 최고 화질"
   },
+  "feature_autoMaxResolution_search": {
+    "message": "1080p, 1440p, 4K, HD, 해상도, 화질, 최고 화질, 고화질"
+  },
   "feature_autoOpenChapters_desc": {
     "message": "사용 가능할 때 챕터 패널을 자동으로 열기"
   },
@@ -2565,6 +2583,9 @@
   },
   "feature_autoPauseOnSwitch_name": {
     "message": "탭 전환 시 자동 일시 중지"
+  },
+  "feature_autoPauseOnSwitch_search": {
+    "message": "나가면 일시정지, 탭 전환, 백그라운드"
   },
   "feature_autoSkipChapters_desc": {
     "message": "패턴과 일치하는 챕터를 자동 건너뛰기 (인트로, 아웃트로, 요약, 스폰서). 쉼표로 구분."
@@ -2584,17 +2605,26 @@
   "feature_autoSubtitles_name": {
     "message": "자막 자동 활성화"
   },
+  "feature_autoSubtitles_search": {
+    "message": "자막 항상 켜기, 자막 자동, CC"
+  },
   "feature_autoTheaterMode_desc": {
     "message": "동영상을 열 때 자동으로 시어터 모드(와이드 화면)로 전환합니다"
   },
   "feature_autoTheaterMode_name": {
     "message": "자동 시어터"
   },
+  "feature_autoTheaterMode_search": {
+    "message": "영화관 모드, 넓은 플레이어, 큰 플레이어"
+  },
   "feature_blueLightFilter_desc": {
     "message": "따뜻한 색조를 입혀 블루라이트 방출을 줄여요. 강도를 조절할 수 있어요."
   },
   "feature_blueLightFilter_name": {
     "message": "블루라이트 필터"
+  },
+  "feature_blueLightFilter_search": {
+    "message": "야간 조명, 따뜻한 색, 눈의 피로"
   },
   "feature_blueLightIntensity_desc": {
     "message": "블루라이트 필터를 켰을 때 따뜻한 색조의 강도를 설정합니다."
@@ -2776,6 +2806,9 @@
   "feature_classicPlayerChrome_name": {
     "message": "클래식 플레이어 크롬"
   },
+  "feature_classicPlayerChrome_search": {
+    "message": "이전 플레이어, 예전 진행 바, 투명한 버튼"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "복사하거나 공유한 YouTube 링크에서 추적 매개변수(si, pp, feature)를 제거합니다"
   },
@@ -2799,6 +2832,9 @@
   },
   "feature_colorThemeManager_name": {
     "message": "색상 테마"
+  },
+  "feature_colorThemeManager_search": {
+    "message": "색상, 색 변경, 테마, 스킨"
   },
   "feature_commentAuthorBlock_desc": {
     "message": "모든 댓글 메뉴에 차단을 추가합니다. 차단한 작성자의 댓글과 답글은 모든 동영상에서 숨겨집니다."
@@ -2937,6 +2973,9 @@
   },
   "feature_customSpeedButtons_name": {
     "message": "속도 프리셋 버튼"
+  },
+  "feature_customSpeedButtons_search": {
+    "message": "재생 속도, 2배속 이상, 3배속, 빠르게"
   },
   "feature_daCacheTTL_desc": {
     "message": "브랜딩 데이터를 새로고침하기 전까지 로컬에 캐시하는 시간"
@@ -3100,6 +3139,9 @@
   "feature_deArrow_name": {
     "message": "DeArrow"
   },
+  "feature_deArrow_search": {
+    "message": "낚시성 제목, 어그로 제목, 더 나은 썸네일"
+  },
   "feature_dearrowPeekButton_desc": {
     "message": "Alt 키를 누르고 있으면 원본 YouTube 제목을 일시적으로 표시 (DeArrow/사용자 정의 제목을 누르는 동안 해제)"
   },
@@ -3130,11 +3172,17 @@
   "feature_digitalWellbeing_name": {
     "message": "디지털 웰빙"
   },
+  "feature_digitalWellbeing_search": {
+    "message": "사용 시간, 시간 제한, 휴식, 하루 한도"
+  },
   "feature_disableAutoplayNext_desc": {
     "message": "현재 동영상이 끝나도 다음 동영상이 자동으로 재생되지 않게 합니다"
   },
   "feature_disableAutoplayNext_name": {
     "message": "자동재생 없음"
+  },
+  "feature_disableAutoplayNext_search": {
+    "message": "자동재생, 자동 재생, 다음 동영상, 연속 재생"
   },
   "feature_disableInfiniteScroll_desc": {
     "message": "홈, 검색, 구독 페이지에서 무한 스크롤을 “더보기” 버튼으로 바꿉니다"
@@ -3154,11 +3202,17 @@
   "feature_disableMiniPlayer_name": {
     "message": "미니 플레이어 비활성화"
   },
+  "feature_disableMiniPlayer_search": {
+    "message": "모서리 플레이어, 작은 플레이어, 구석 영상"
+  },
   "feature_disablePlayOnHover_desc": {
     "message": "썸네일 위에 마우스를 올릴 때 동영상이 재생되지 않도록 방지"
   },
   "feature_disablePlayOnHover_name": {
     "message": "호버 미리보기 비활성화"
+  },
+  "feature_disablePlayOnHover_search": {
+    "message": "마우스 올리면 재생, 썸네일 미리보기, 움직이는 썸네일"
   },
   "feature_disableSpaNavigation_desc": {
     "message": "YouTube의 부드러운 전환 대신 전체 페이지 로드 강제 (플레이어 크기 문제 수정)"
@@ -3250,6 +3304,9 @@
   "feature_enableCPU_Tamer_name": {
     "message": "CPU Tamer"
   },
+  "feature_enableCPU_Tamer_search": {
+    "message": "느림, 버벅임, 렉, CPU 사용량, 성능"
+  },
   "feature_enableHandleRevealer_desc": {
     "message": "댓글에서 @핸들 옆에 원래 채널 이름 표시"
   },
@@ -3300,6 +3357,9 @@
   "feature_fitPlayerToWindow_name": {
     "message": "플레이어를 창에 맞추기"
   },
+  "feature_fitPlayerToWindow_search": {
+    "message": "창 전체, 창에 맞추기, 큰 플레이어"
+  },
   "feature_floatingLogoOnWatch_desc": {
     "message": "기본 플레이어 오른쪽 컨트롤을 Astra 빠른 링크, 로컬 도구 및 설정으로 교체"
   },
@@ -3312,11 +3372,17 @@
   "feature_focusedMode_name": {
     "message": "집중 모드"
   },
+  "feature_focusedMode_search": {
+    "message": "방해 없이, 영상만 보기"
+  },
   "feature_forceDarkEverywhere_desc": {
     "message": "다크 모드를 따르지 않을 수 있는 YouTube 페이지(설정, 정보 등)에 다크 테마 적용"
   },
   "feature_forceDarkEverywhere_name": {
     "message": "모든 YouTube 페이지에 다크 모드 강제 적용"
+  },
+  "feature_forceDarkEverywhere_search": {
+    "message": "다크 모드, 야간 모드, 어두운 테마"
   },
   "feature_forceDvr_desc": {
     "message": "DVR을 사용 안 함으로 표시한 라이브 스트림에서도 되감기를 지원하도록 YouTube에 요청합니다. 실험적 기능이며 기본적으로 꺼져 있습니다. 플레이어 응답 구조가 바뀌면 Astra Deck는 아무것도 변경하지 않고 성능 저하를 알립니다."
@@ -3570,6 +3636,9 @@
   "feature_hiddenActionButtonsManager_name": {
     "message": "액션 버튼 숨기기"
   },
+  "feature_hiddenActionButtonsManager_search": {
+    "message": "영상 아래 버튼, 공유 버튼, 땡스 버튼"
+  },
   "feature_hiddenChatElementsManager_desc": {
     "message": "숨길 실시간 채팅 요소 선택"
   },
@@ -3582,11 +3651,17 @@
   "feature_hiddenGuideElementsManager_name": {
     "message": "가이드 요소 숨기기"
   },
+  "feature_hiddenGuideElementsManager_search": {
+    "message": "왼쪽 메뉴, 왼쪽 사이드바, 사이드바 항목"
+  },
   "feature_hiddenPlayerControlsManager_desc": {
     "message": "숨길 플레이어 컨트롤 버튼 선택"
   },
   "feature_hiddenPlayerControlsManager_name": {
     "message": "플레이어 컨트롤 숨기기"
+  },
+  "feature_hiddenPlayerControlsManager_search": {
+    "message": "플레이어 버튼, 영상 위 버튼, 컨트롤 바"
   },
   "feature_hiddenWatchElementsManager_desc": {
     "message": "동영상 아래에서 숨길 요소 선택"
@@ -3617,6 +3692,9 @@
   },
   "feature_hideAskAi_name": {
     "message": "AI에게 질문 숨기기"
+  },
+  "feature_hideAskAi_search": {
+    "message": "AI 제거, AI 없애기, 질문 버튼, Gemini"
   },
   "feature_hideAutoChapters_desc": {
     "message": "YouTube가 자동으로 만든 챕터를 진행 표시줄과 챕터 패널에서 없앱니다. 크리에이터가 설명란에 작성한 챕터는 그대로 남습니다."
@@ -3696,6 +3774,9 @@
   "feature_hideEndCards_name": {
     "message": "최종 화면 카드 숨기기"
   },
+  "feature_hideEndCards_search": {
+    "message": "최종 화면, 끝에 나오는 영상, 엔딩 카드"
+  },
   "feature_hideFundraiser_desc": {
     "message": "모금 활동 및 기부 배지 제거"
   },
@@ -3720,11 +3801,17 @@
   "feature_hideHomeFeed_name": {
     "message": "홈 피드 숨기기"
   },
+  "feature_hideHomeFeed_search": {
+    "message": "빈 홈 화면, 홈 추천 영상, 방해 없는 홈"
+  },
   "feature_hideInfoCards_desc": {
     "message": "동영상 재생 중 나타나는 \"i\" 정보 카드 티저와 팝업 제거"
   },
   "feature_hideInfoCards_name": {
     "message": "정보 카드 숨기기"
+  },
+  "feature_hideInfoCards_search": {
+    "message": "모서리 카드, 정보 카드, i 버튼"
   },
   "feature_hideInfoPanels_desc": {
     "message": "동영상 아래에 나타나는 위키백과/맥락 정보 상자 제거 (FEMA, COVID 등)"
@@ -3840,6 +3927,9 @@
   "feature_hideRelatedVideos_name": {
     "message": "관련 동영상 숨기기"
   },
+  "feature_hideRelatedVideos_search": {
+    "message": "오른쪽 사이드바, 추천 동영상, 추천 영상, 다음 동영상"
+  },
   "feature_hideSearchSidebar_desc": {
     "message": "검색 결과 페이지의 오른쪽 사이드바를 제거합니다"
   },
@@ -3857,6 +3947,9 @@
   },
   "feature_hideSidebar_name": {
     "message": "사이드바 숨기기"
+  },
+  "feature_hideSidebar_search": {
+    "message": "왼쪽 메뉴, 왼쪽 사이드바, 탐색 메뉴"
   },
   "feature_hideSubscriptionOptions_desc": {
     "message": "구독에서 \"최신\" 헤더 및 보기 토글 제거"
@@ -3888,6 +3981,9 @@
   "feature_hideVideosFromHome_name": {
     "message": "동영상 숨기기 도구"
   },
+  "feature_hideVideosFromHome_search": {
+    "message": "채널 차단, 단어 차단, 키워드 필터, 블랙리스트"
+  },
   "feature_hideVideosLowSignalFilter_desc": {
     "message": "기준 기간이 지난 뒤에도 조회수 기준에 못 미치는 동영상을 숨깁니다. 카드 메타데이터가 없으면 숨기지 않습니다."
   },
@@ -3911,6 +4007,9 @@
   },
   "feature_hideVideosMadeWithAiFilter_name": {
     "message": "'AI로 제작' 라벨"
+  },
+  "feature_hideVideosMadeWithAiFilter_search": {
+    "message": "AI 영상, AI 생성, 가짜 영상"
   },
   "feature_hideVideosMadeWithAiLookups_desc": {
     "message": "'AI로 제작' 라벨과 함께 작동합니다. 각 카드의 라벨을 YouTube에 물어 라벨이 붙은 동영상을 열기 전에 숨깁니다. 카드당 작은 요청 하나, 한 번에 네 개까지, 쿠키 없이 보냅니다."
@@ -3947,6 +4046,9 @@
   },
   "feature_hideWatchedVideos_name": {
     "message": "시청한 동영상 숨기기"
+  },
+  "feature_hideWatchedVideos_search": {
+    "message": "이미 본 동영상, 시청한 영상"
   },
   "feature_homepageGridAlign_desc": {
     "message": "홈페이지에서 균일한 썸네일 그리드 강제 적용 — 가변 제목/메타데이터 높이로 인한 행 정렬 불일치 방지"
@@ -4044,6 +4146,9 @@
   "feature_lowPowerProfile_name": {
     "message": "저전력 프로필"
   },
+  "feature_lowPowerProfile_search": {
+    "message": "느림, 버벅임, 렉, 배터리, 성능"
+  },
   "feature_miniPlayerBar_desc": {
     "message": "동영상을 지나 스크롤하면 화면 하단에 떠 있는 미니 플레이어 바를 표시합니다"
   },
@@ -4074,11 +4179,17 @@
   "feature_newPlayerUiRestore_name": {
     "message": "클래식 플레이어 크롬 복원"
   },
+  "feature_newPlayerUiRestore_search": {
+    "message": "이전 플레이어, 예전 컨트롤, 둥근 버튼"
+  },
   "feature_noAmbientMode_desc": {
     "message": "동영상 색상과 어울리는 배경 글로우 효과 끄기"
   },
   "feature_noAmbientMode_name": {
     "message": "앰비언트 모드 비활성화"
+  },
+  "feature_noAmbientMode_search": {
+    "message": "주변광, 동영상 주위 빛, 배경 빛"
   },
   "feature_noFrostedGlass_desc": {
     "message": "UI 요소에서 블러 효과 제거"
@@ -4121,6 +4232,9 @@
   },
   "feature_oledTheme_name": {
     "message": "OLED 테마"
+  },
+  "feature_oledTheme_search": {
+    "message": "검은 배경, 완전 검정, 아몰레드, 다크 모드"
   },
   "feature_openInAlternativeFrontend_desc": {
     "message": "현재 동영상을 설정된 대체 프론트엔드(Invidious / Piped / FreeTube)에서 여는 버튼을 플레이어 옆에 추가합니다. 기본 인스턴스는 yewtu.be이며 alternativeFrontendInstance 설정에서 변경 가능합니다."
@@ -4230,6 +4344,9 @@
   "feature_persistentSpeed_name": {
     "message": "지속적인 속도"
   },
+  "feature_persistentSpeed_search": {
+    "message": "기본 속도, 속도 기억, 재생 속도, 항상 2배속"
+  },
   "feature_photosensitiveDimPercent_desc": {
     "message": "깜박이는 콘텐츠가 감지되는 동안 플레이어를 얼마나 어둡게 할지 설정합니다."
   },
@@ -4253,6 +4370,9 @@
   },
   "feature_pipButton_name": {
     "message": "PiP 버튼"
+  },
+  "feature_pipButton_search": {
+    "message": "PIP, 작은 창, 떠 있는 플레이어, 화면 속 화면"
   },
   "feature_playbackErrorRecovery_desc": {
     "message": "플레이어에 오류 화면이 표시되면 페이지를 새로고침하고 위치와 속도를 자동으로 복원합니다 (동영상당 최대 3회)"
@@ -4338,6 +4458,9 @@
   "feature_presetClassicLook_name": {
     "message": "클래식 YouTube"
   },
+  "feature_presetClassicLook_search": {
+    "message": "이전 레이아웃, 예전 유튜브, 일반 유튜브, 원래 모습"
+  },
   "feature_presetFocus_desc": {
     "message": "방해 없는 시청: Shorts, 관련 동영상, 무한 스크롤, 알림, 자동 재생 숨김. 젠 모드와 디지털 웰빙 추적 활성화."
   },
@@ -4368,11 +4491,17 @@
   "feature_preventAutoplay_name": {
     "message": "자동 재생 방지"
   },
+  "feature_preventAutoplay_search": {
+    "message": "자동재생, 자동 재생, 일시정지로 시작, 저절로 재생"
+  },
   "feature_qualityProfileMatrix_desc": {
     "message": "일반 / 시어터 모드 / 전체 화면 / 백그라운드 / 임베드 상황마다 기본 화질을 다르게 설정합니다. ISOLATED 월드가 상황을 감지해 <html>에 data-ytkit-quality-context를 기록하고, MAIN 월드 브리지가 movie_player.setPlaybackQualityRange()로 해당 화질을 다시 적용합니다."
   },
   "feature_qualityProfileMatrix_name": {
     "message": "컨텍스트별 화질"
+  },
+  "feature_qualityProfileMatrix_search": {
+    "message": "1080p, 720p, 480p, 4K, 해상도, 화질, 기본 화질"
   },
   "feature_quickLinkEditor_desc": {
     "message": "Astra 런처 메뉴를 사용자 지정합니다. 줄당 하나의 링크: 라벨 | URL"
@@ -4398,6 +4527,9 @@
   "feature_rectangularizeYouTube_name": {
     "message": "UI 각진 모양으로"
   },
+  "feature_rectangularizeYouTube_search": {
+    "message": "둥근 모서리, 각진 모서리, 각진 썸네일"
+  },
   "feature_redditComments_desc": {
     "message": "댓글 위에 현재 동영상을 Reddit에서 검색하는 링크를 추가합니다. 새 탭에서 열립니다."
   },
@@ -4410,11 +4542,17 @@
   "feature_redirectHomeToSubs_name": {
     "message": "홈을 구독으로 리디렉션"
   },
+  "feature_redirectHomeToSubs_search": {
+    "message": "구독으로 시작, 홈 건너뛰기, 시작 페이지"
+  },
   "feature_redirectShorts_desc": {
     "message": "Shorts를 일반 동영상 플레이어에서 열기"
   },
   "feature_redirectShorts_name": {
     "message": "Shorts 리디렉션"
+  },
+  "feature_redirectShorts_search": {
+    "message": "쇼츠를 일반 플레이어로, 일반 동영상처럼 보기"
   },
   "feature_redirectToVideosTab_desc": {
     "message": "채널 페이지를 동영상 탭에서 바로 열기"
@@ -4452,11 +4590,17 @@
   "feature_rememberVolume_name": {
     "message": "볼륨 기억"
   },
+  "feature_rememberVolume_search": {
+    "message": "기본 볼륨, 볼륨 저장, 볼륨 기억"
+  },
   "feature_removeAllShorts_desc": {
     "message": "피드와 추천에서 모든 Shorts 동영상을 숨깁니다"
   },
   "feature_removeAllShorts_name": {
     "message": "Shorts 숨기기"
+  },
+  "feature_removeAllShorts_search": {
+    "message": "홈 쇼츠, 쇼츠 차단, 쇼츠 제거, 짧은 영상, 세로 영상"
   },
   "feature_removeScrubber_desc": {
     "message": "동영상 진행 표시줄의 둥근 스크러버 핸들을 제거합니다"
@@ -4494,17 +4638,26 @@
   "feature_restoreClassicWatchLayout_name": {
     "message": "클래식 시청 레이아웃"
   },
+  "feature_restoreClassicWatchLayout_search": {
+    "message": "이전 레이아웃, 예전 유튜브, 옛날 디자인, 오른쪽 사이드바, 오른쪽 동영상, 동영상 아래 댓글"
+  },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "채널과 댓글 아바타, 홈 피드 섹션을 유지합니다. 끄면 더 간결한 페이지가 됩니다."
   },
   "feature_restoreNativeYouTubeUi_name": {
     "message": "아바타와 피드 섹션 표시"
   },
+  "feature_restoreNativeYouTubeUi_search": {
+    "message": "채널 사진, 아바타가 안 보임, 프로필 사진"
+  },
   "feature_resumePlayback_desc": {
     "message": "시청을 멈춘 위치를 기억하고 해당 지점에서 자동으로 재개"
   },
   "feature_resumePlayback_name": {
     "message": "재생 위치 복원"
+  },
+  "feature_resumePlayback_search": {
+    "message": "이어보기, 보던 곳부터, 재생 위치 기억"
   },
   "feature_returnDislikeOnCards_desc": {
     "message": "동일한 제한형 Return YouTube Dislike 캐시를 사용해 보이는 동영상 썸네일에 예상 좋아요 비율 막대를 표시합니다."
@@ -4517,6 +4670,9 @@
   },
   "feature_returnDislike_name": {
     "message": "YouTube 싫어요 복원"
+  },
+  "feature_returnDislike_search": {
+    "message": "싫어요, 싫어요 수, 싫어요 개수"
   },
   "feature_reversePlaylist_desc": {
     "message": "오래된 순으로 재생하기 위해 재생목록 패널에 \"역순\" 버튼 추가"
@@ -4650,6 +4806,9 @@
   "feature_settingsProfiles_name": {
     "message": "설정 프로필"
   },
+  "feature_settingsProfiles_search": {
+    "message": "설정 저장, 설정 전환, 여러 설정"
+  },
   "feature_shareMenuCleaner_desc": {
     "message": "공유 대화 상자에서 소셜 미디어 버튼을 제거하고 URL 복사 옵션만 남김"
   },
@@ -4698,6 +4857,9 @@
   "feature_showLocalDownloadButton_name": {
     "message": "다운로드 버튼"
   },
+  "feature_showLocalDownloadButton_search": {
+    "message": "동영상 저장, 영상 다운로드, 음악 다운로드, mp4, mp3"
+  },
   "feature_showPlaylistDuration_desc": {
     "message": "재생목록 헤더 옆에 총 재생 시간과 속도 조정 예상 시간 표시"
   },
@@ -4722,6 +4884,9 @@
   "feature_sleepTimer_name": {
     "message": "수면 타이머"
   },
+  "feature_sleepTimer_search": {
+    "message": "취침 타이머, 자기 전, 일정 시간 후 정지"
+  },
   "feature_softBottomGradient_desc": {
     "message": "플레이어 컨트롤 바 뒤의 어두운 그라데이션을 줄입니다"
   },
@@ -4733,6 +4898,9 @@
   },
   "feature_sortCommentsNewest_name": {
     "message": "댓글 최신순 정렬"
+  },
+  "feature_sortCommentsNewest_search": {
+    "message": "최신 댓글, 최신순, 댓글 정렬"
   },
   "feature_speedIndicatorOverlay_desc": {
     "message": "1x가 아닐 때 동영상에 현재 재생 속도를 작은 오버레이로 표시"
@@ -4776,11 +4944,17 @@
   "feature_sponsorBlock_name": {
     "message": "SponsorBlock"
   },
+  "feature_sponsorBlock_search": {
+    "message": "스폰서 건너뛰기, 영상 속 광고 건너뛰기, 협찬 구간"
+  },
   "feature_sponsoredContentFilter_desc": {
     "message": "스폰서 또는 제휴 홍보로 보이는 댓글과 설명 블록을 접습니다. 각 항목에 일치 이유가 표시되며 항목별로 복원할 수 있습니다."
   },
   "feature_sponsoredContentFilter_name": {
     "message": "스폰서 콘텐츠 필터"
+  },
+  "feature_sponsoredContentFilter_search": {
+    "message": "광고, 홍보, 제휴 링크, 협찬"
   },
   "feature_squareAvatars_desc": {
     "message": "채널 아바타를 원형 대신 사각형으로 표시"
@@ -4805,6 +4979,9 @@
   },
   "feature_stickyVideo_name": {
     "message": "시어터 분할"
+  },
+  "feature_stickyVideo_search": {
+    "message": "영상 옆 댓글, 나란히 보기, 화면 분할"
   },
   "feature_stopShortsLooping_desc": {
     "message": "Shorts를 반복하지 않고 마지막 프레임에서 일시정지하며, 수동 다시 재생과 Shorts 자동 넘기기는 그대로 유지합니다."
@@ -4896,6 +5073,9 @@
   "feature_subtitleStyling_name": {
     "message": "자막 스타일링"
   },
+  "feature_subtitleStyling_search": {
+    "message": "큰 자막, 자막 크기, 자막 색상"
+  },
   "feature_subtitlesOnRewind_desc": {
     "message": "뒤로 이동한 후 10초 동안 자막을 표시해 놓친 대사를 확인할 수 있게 하고, 이후 이전 자막 상태를 복원합니다"
   },
@@ -4980,17 +5160,26 @@
   "feature_transcriptViewer_name": {
     "message": "대본 사이드바"
   },
+  "feature_transcriptViewer_search": {
+    "message": "스크립트, 영상 텍스트, 자막 읽기, 대본"
+  },
   "feature_uiFontFamily_desc": {
     "message": "인터페이스 글꼴을 바꿉니다. 자유 입력 대신 짧은 선별 목록입니다. 임의의 font-family는 CSS 주입 표면이며, 그런 용도로는 이미 사용자 CSS가 있습니다."
   },
   "feature_uiFontFamily_name": {
     "message": "UI 글꼴"
   },
+  "feature_uiFontFamily_search": {
+    "message": "사이드바 글꼴, 제목 글꼴, 폰트, 글꼴 변경"
+  },
   "feature_uiFontSize_desc": {
     "message": "기본 인터페이스 글꼴 크기를 재정의합니다 (0 = YouTube 기본값, 그 외에는 8~20px)"
   },
   "feature_uiFontSize_name": {
     "message": "UI 글꼴 크기"
+  },
+  "feature_uiFontSize_search": {
+    "message": "글자 크기, 큰 글씨, 작은 글씨, 텍스트 크기"
   },
   "feature_uiStyleManager_desc": {
     "message": "둥근 또는 사각형 UI 요소 선택"
@@ -5028,6 +5217,9 @@
   "feature_videoLoopButton_name": {
     "message": "동영상 반복 버튼"
   },
+  "feature_videoLoopButton_search": {
+    "message": "반복, 반복 재생, 다시 재생"
+  },
   "feature_videoNotes_desc": {
     "message": "현재 동영상의 로컬 메모를 보관하고 메모 보관함을 내보내며 저장 공간을 최근 편집한 동영상 1,000개로 제한합니다."
   },
@@ -5052,6 +5244,9 @@
   "feature_videoScreenshot_name": {
     "message": "동영상 스크린샷"
   },
+  "feature_videoScreenshot_search": {
+    "message": "장면 저장, 스크린샷, 캡처, 화면 캡처"
+  },
   "feature_videoVisualFilters_desc": {
     "message": "동영상 요소에 CSS 필터로 밝기/대비/채도/색조/흑백/세피아 조정"
   },
@@ -5069,6 +5264,9 @@
   },
   "feature_videosPerRow_name": {
     "message": "행당 동영상 수"
+  },
+  "feature_videosPerRow_search": {
+    "message": "열 개수, 그리드 크기, 작은 썸네일, 큰 썸네일"
   },
   "feature_viewsOnSeparateLine_desc": {
     "message": "홈과 구독에서 조회수와 업로드 경과 시간을 채널 이름 아래 별도 줄로 다시 표시해, 긴 채널 이름 때문에 잘리지 않게 합니다."
@@ -5093,6 +5291,9 @@
   },
   "feature_volumeBoost_name": {
     "message": "볼륨 부스트"
+  },
+  "feature_volumeBoost_search": {
+    "message": "더 크게, 소리가 작음, 볼륨 증폭, 100% 이상"
   },
   "feature_volumeWheelMode_desc": {
     "message": "플레이어 위에서 마우스 휠을 스크롤하여 5% 단위로 볼륨을 변경합니다. 플로팅 표시 칩이 새 수준을 1.2초간 표시하며, 키보드 단축키는 추가되지 않습니다."
@@ -5153,6 +5354,9 @@
   },
   "feature_watchTimeTracker_name": {
     "message": "시청 시간 추적기"
+  },
+  "feature_watchTimeTracker_search": {
+    "message": "사용 시간, 시청 시간, 얼마나 봤는지"
   },
   "feature_wheelSeek_desc": {
     "message": "진행 표시줄 위에서 마우스 휠을 스크롤하여 탐색합니다. 기본 단계는 5초입니다(wheelSeekStepSec으로 설정 가능). 플레이어의 다른 곳에서 스크롤하면 볼륨 휠이 켜져 있을 경우 볼륨이 조절됩니다. 두 기능은 충돌하지 않습니다."
@@ -5940,6 +6144,9 @@
   },
   "panelSearchAria": {
     "message": "이름, 페이지, 카테고리 또는 컨트롤 유형으로 설정 검색"
+  },
+  "panelSearchBest": {
+    "message": "가장 비슷한 설정"
   },
   "panelSearchClearAria": {
     "message": "설정 검색 지우기"
@@ -7389,10 +7596,10 @@
   "settingsSearchHint": {
     "message": "기능 이름, 페이지, 또는 댓글, 대본, 다운로드, 테마 같은 단어로 검색해 보세요."
   },
-  "settingsSearchMatchesTpl": {
-    "message": "{count}개 일치"
+  "settingsSearchMatchingTplOne": {
+    "message": "일치하는 설정 {count}개"
   },
-  "settingsSearchMatchingTpl": {
+  "settingsSearchMatchingTplOther": {
     "message": "일치하는 설정 {count}개"
   },
   "settingsSearchNoMatches": {
@@ -7401,14 +7608,14 @@
   "settingsSearchNoneTpl": {
     "message": "“{query}”에 대한 설정을 찾을 수 없습니다"
   },
+  "settingsSearchResultsTpl": {
+    "message": "“{query}” 검색 결과입니다. 변경하면 바로 저장됩니다."
+  },
   "settingsSearchSectionMatchesTplOne": {
     "message": "{count}개 일치"
   },
   "settingsSearchSectionMatchesTplOther": {
     "message": "{count}개 일치"
-  },
-  "settingsSearchShowingTpl": {
-    "message": "“{query}”에 대한 {sections}개 섹션의 결과를 표시합니다. 결과를 켜거나 수정하면 변경 사항이 자동으로 저장됩니다."
   },
   "settingsSectionAiContent": {
     "message": "AI 콘텐츠"

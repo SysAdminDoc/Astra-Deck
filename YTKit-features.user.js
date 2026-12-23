@@ -18883,8 +18883,7 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 			storageRead,
 			storageReadJSON,
 			storageWrite,
-			t,
-			escapeRegExp: escapeRegExpDependency = null
+			t
 		} = deps;
 		const getFeatureCrashCounts = typeof deps.getFeatureCrashCounts === 'function'
 			? deps.getFeatureCrashCounts
@@ -18895,13 +18894,6 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 		const requestFeatureOptionalHosts = typeof deps.requestFeatureOptionalHosts === 'function'
 			? deps.requestFeatureOptionalHosts
 			: async () => true;
-		const escapeRegExp = typeof escapeRegExpDependency === 'function'
-			? escapeRegExpDependency
-			: typeof globalThis.YTKitCore?.escapeRegExp === 'function'
-				? globalThis.YTKitCore.escapeRegExp
-				: value => String(value ?? '')
-					.replace(/[|\\{}()[\]^$+*?.]/g, '\\$&')
-					.replace(/-/g, '\\x2d');
 		const tCount = (count, key, one, other) => (
 			Math.abs(Number(count)) === 1 ? t(key + 'One', one) : t(key + 'Other', other)
 		).replace('{count}', () => String(count));
@@ -19068,8 +19060,6 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 			const key = _requestedSettingKey || deepLinkedSettingKey(globalThis.location?.hash);
 			_requestedSettingKey = '';
 			if (!key) return false;
-			panel.querySelectorAll('.ytkit-deep-linked')
-				.forEach((stale) => stale.classList.remove('ytkit-deep-linked'));
 			const cards = Array.from(panel.querySelectorAll('.ytkit-feature-card'));
 			const cardFor = (featureId) => (featureId ? cards.find((entry) => entry.dataset.featureId === featureId) : null);
 			const listSwitch = () => cards.find((entry) => getFeatureById(entry.dataset.featureId)?._arrayKey === key);
@@ -19088,13 +19078,18 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 			const pane = card.closest('.ytkit-pane');
 			const navBtn = pane && panel.querySelector(`.ytkit-nav-btn[data-tab="${CSS.escape(pane.id.replace('ytkit-pane-', ''))}"]`);
 			if (navBtn) selectPanelCategory(navBtn);
+			landOnCard(panel, card);
+			return true;
+		}
+		function landOnCard(panel, card) {
+			panel.querySelectorAll('.ytkit-deep-linked')
+				.forEach((stale) => stale.classList.remove('ytkit-deep-linked'));
 			card.classList.add('ytkit-deep-linked');
 			card.scrollIntoView?.({ block: 'center' });
 			const unlock = card.closest('.ytkit-sub-features[inert]')?.previousElementSibling;
 			_deepLinkFocus = unlock?.querySelector('input, select, textarea, button')
 				|| card.querySelector('input, select, textarea, button') || card;
 			focusDeepLinkTarget();
-			return true;
 		}
 		function focusDeepLinkTarget() {
 			if (!_deepLinkFocus) return false;
@@ -19112,6 +19107,10 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 				_panelSearchUpdater(activeSearch?.value || '', { preserveScroll: true });
 			}
 		}
+function panelLanguage() {
+		const extApi = globalThis.browser || (typeof chrome !== 'undefined' ? chrome : null);
+		return (_i18n?.overrideLocale || extApi?.i18n?.getUILanguage?.() || 'en').split(/[-_]/)[0].toLowerCase();
+	}
 function isSettingsPanelOpen() {
 		return !!document.body?.classList.contains(PANEL_OPEN_CLASS);
 	}
@@ -19393,9 +19392,7 @@ function buildSettingsPanel() {
 			if (pressedBackdrop && isOnBackdrop(event)) setSettingsPanelOpen(false);
 		});
 		const _rtlLocales = new Set(['ar', 'he', 'fa', 'ur']);
-		const _extApi = (typeof globalThis !== 'undefined' && globalThis.browser) || (typeof chrome !== 'undefined' ? chrome : null);
-		const _panelLocale = (_i18n.overrideLocale || (_extApi?.i18n?.getUILanguage && _extApi.i18n.getUILanguage()) || 'en').split(/[-_]/)[0].toLowerCase();
-		panel.dir = _rtlLocales.has(_panelLocale) ? 'rtl' : 'ltr';
+		panel.dir = _rtlLocales.has(panelLanguage()) ? 'rtl' : 'ltr';
 		const header = document.createElement('header');
 		header.className = 'ytkit-header';
 		const brand = document.createElement('div');
@@ -19801,6 +19798,18 @@ function buildSettingsPanel() {
 		searchState.appendChild(searchStateCopy);
 		searchState.appendChild(searchStateActions);
 		content.appendChild(searchState);
+		const searchBest = document.createElement('div');
+		searchBest.className = 'ytkit-search-best';
+		searchBest.id = 'ytkit-search-best';
+		searchBest.hidden = true;
+		searchBest.setAttribute('role', 'group');
+		searchBest.setAttribute('aria-labelledby', 'ytkit-search-best-label');
+		const searchBestLabel = document.createElement('span');
+		searchBestLabel.className = 'ytkit-search-best-label';
+		searchBestLabel.id = 'ytkit-search-best-label';
+		searchBestLabel.textContent = t('panelSearchBest', 'Best matches');
+		searchBest.appendChild(searchBestLabel);
+		content.appendChild(searchBest);
 		function buildVideoHiderPane(config) {
 			const videoHiderFeature = getFeatureById('hideVideosFromHome');
 			const pane = document.createElement('section');
@@ -22231,6 +22240,7 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 			CATEGORY_META[f.group]?.name,
 			f.type,
 			f.parentId,
+			...(f.type === 'select' ? normalizeSelectOptions(f.options).map((option) => option.label) : []),
 			...(Array.isArray(f.pages) ? f.pages.map(formatPageLabel) : [])
 		].filter(Boolean).join(' ').toLowerCase();
 		card.setAttribute('role', 'group');
@@ -22853,7 +22863,53 @@ function attachUIEventListeners() {
 			}
 		});
 		let _searchDebounce = null;
-		function updateSearchState(rawLabel, query, matchCount, visibleSectionCount) {
+		const BEST_MATCHES = 5;
+		const _searchEntries = new WeakMap();
+		let _englishMessages = null;
+		let _englishAsked = false;
+		function loadEnglishMessages() {
+			if (_englishAsked || panelLanguage() === 'en') return;
+			_englishAsked = true;
+			globalThis.YTKitBrowser?.readLocaleMessages?.('en').then((messages) => {
+				_englishMessages = messages;
+				refreshChangedFilterView();
+			}).catch((error) => {
+				_englishAsked = false;
+				DebugManager.log('Settings search', 'English names could not be read', error?.message);
+			});
+		}
+		function searchEntryFor(card) {
+			const rest = card.dataset.searchText
+				|| card.querySelector('.ytkit-feature-desc')?.textContent || '';
+			const known = _searchEntries.get(card);
+			if (known && known.rest === rest && known.english === _englishMessages) return known.entry;
+			const key = `feature_${String(card.dataset.featureId || '').replace(/[^A-Za-z0-9]/g, '_')}`;
+			const entry = globalThis.__YTKIT_SETTINGS_SCHEMA__.settingSearchEntry(card, {
+				names: [card.querySelector('.ytkit-feature-name')?.textContent, _englishMessages?.[`${key}_name`]],
+				phrases: [t(`${key}_search`, ''), _englishMessages?.[`${key}_search`]],
+				rest
+			});
+			_searchEntries.set(card, { entry, rest, english: _englishMessages });
+			return entry;
+		}
+		function showBestMatches(cards) {
+			const best = doc.getElementById('ytkit-search-best');
+			if (!best) return;
+			best.querySelectorAll('button').forEach((button) => button.remove());
+			best.hidden = cards.length === 0;
+			for (const card of cards) {
+				const button = document.createElement('button');
+				button.type = 'button';
+				button.className = 'ytkit-search-best-match';
+				button.textContent = card.querySelector('.ytkit-feature-name')?.textContent || card.dataset.featureId;
+				button.addEventListener('click', () => {
+					landOnCard(doc.getElementById('ytkit-settings-panel'), card);
+					_deepLinkFocus = null;
+				});
+				best.appendChild(button);
+			}
+		}
+		function updateSearchState(rawLabel, query, matchCount) {
 			const searchMeta = doc.getElementById('ytkit-search-count');
 			const searchClearBtn = doc.getElementById('ytkit-search-clear');
 			const searchState = doc.getElementById('ytkit-search-state');
@@ -22870,17 +22926,16 @@ function attachUIEventListeners() {
 			}
 			if (searchMeta) {
 				searchMeta.textContent = matchCount > 0
-					? t('settingsSearchMatchesTpl', '{count} matches').replace('{count}', String(matchCount))
+					? tCount(matchCount, 'settingsSearchSectionMatchesTpl', '{count} match', '{count} matches')
 					: t('settingsSearchNoMatches', 'No matches');
 			}
 			if (!searchState || !searchStateTitle || !searchStateCopy) return;
 			searchState.hidden = false;
 			searchState.classList.toggle('is-empty', matchCount === 0);
 			if (matchCount > 0) {
-				searchStateTitle.textContent = t('settingsSearchMatchingTpl', '{count} matching settings')
-					.replace('{count}', String(matchCount));
-				searchStateCopy.textContent = t('settingsSearchShowingTpl', 'Showing results across {sections} sections for “{query}”. Changes save automatically as you toggle or edit a result.')
-					.replace('{sections}', String(visibleSectionCount))
+				searchStateTitle.textContent = tCount(matchCount, 'settingsSearchMatchingTpl',
+					'{count} matching setting', '{count} matching settings');
+				searchStateCopy.textContent = t('settingsSearchResultsTpl', 'Results for “{query}”. Changes save as you make them.')
 					.replace('{query}', () => rawLabel);
 			} else {
 				searchStateTitle.textContent = t('settingsSearchNoneTpl', 'No settings found for “{query}”')
@@ -22918,6 +22973,7 @@ function attachUIEventListeners() {
 			});
 			allPanes.forEach(pane => pane.classList.remove('ytkit-search-active', 'ytkit-search-empty-pane'));
 			allNavBtns.forEach(btn => btn.classList.remove('ytkit-search-empty-nav'));
+			showBestMatches([]);
 			if (!query && _changedOnly) {
 				const searchClearBtn = doc.getElementById('ytkit-search-clear');
 				if (searchClearBtn) searchClearBtn.hidden = true;
@@ -22992,7 +23048,7 @@ function attachUIEventListeners() {
 					allNavBtns[0]?.classList.add('active');
 				}
 				syncPanelCategorySelection(doc.querySelector('.ytkit-nav-btn.active') || allNavBtns[0]);
-				updateSearchState('', '', 0, 0);
+				updateSearchState('', '', 0);
 				updateAllToggleStates();
 				return;
 			}
@@ -23003,37 +23059,36 @@ function attachUIEventListeners() {
 			doc.querySelectorAll('.ytkit-sub-features').forEach(sub => {
 				setSubFeatureAvailability(sub, !!appState.settings[sub.dataset.parentId]);
 			});
-			const highlightText = (el, q) => {
+			const { findSearchMarks, rankSettingSearch } = globalThis.__YTKIT_SETTINGS_SCHEMA__;
+			const highlightText = (el) => {
 				if (!el) return;
 				if (el._originalText === undefined) el._originalText = el.textContent;
 				const text = el._originalText;
-				const match = new RegExp(escapeRegExp(q), 'u').exec(text.toLowerCase());
-				const idx = match?.index ?? -1;
-				if (idx === -1) { el.textContent = text; return; }
 				el.textContent = '';
-				el.appendChild(document.createTextNode(text.substring(0, idx)));
-				const mark = document.createElement('mark');
-				mark.className = 'ytkit-search-mark';
-				mark.textContent = text.substring(idx, idx + match[0].length);
-				el.appendChild(mark);
-				el.appendChild(document.createTextNode(text.substring(idx + match[0].length)));
-			};
-			let matchCount = 0;
-			allCards.forEach(card => {
-				const nameEl = card.querySelector('.ytkit-feature-name');
-				const descEl = card.querySelector('.ytkit-feature-desc');
-				const name = (nameEl?._originalText || nameEl?.textContent || '').toLowerCase();
-				const desc = (descEl?._originalText || descEl?.textContent || '').toLowerCase();
-				const haystack = card.dataset.searchText || `${name} ${desc}`;
-				const matches = haystack.includes(query) && (!_changedOnly || cardDiffersFromDefault(card));
-				card.hidden = !matches;
-				if (matches) {
-					matchCount++;
-					card.dataset.searchMatched = 'true';
-					highlightText(nameEl, query);
-					highlightText(descEl, query);
+				let done = 0;
+				for (const [start, end] of findSearchMarks(text, rawQuery)) {
+					el.appendChild(document.createTextNode(text.slice(done, start)));
+					const mark = document.createElement('mark');
+					mark.className = 'ytkit-search-mark';
+					mark.textContent = text.slice(start, end);
+					el.appendChild(mark);
+					done = end;
 				}
-			});
+				el.appendChild(document.createTextNode(text.slice(done)));
+			};
+			loadEnglishMessages();
+			const found = rankSettingSearch(Array.from(allCards, searchEntryFor), rawQuery)
+				.map((match) => match.item)
+				.filter((card) => !_changedOnly || cardDiffersFromDefault(card));
+			const matchCount = found.length;
+			showBestMatches(matchCount > BEST_MATCHES ? found.slice(0, BEST_MATCHES) : []);
+			allCards.forEach((card) => { card.hidden = true; });
+			for (const card of found) {
+				card.hidden = false;
+				card.dataset.searchMatched = 'true';
+				highlightText(card.querySelector('.ytkit-feature-name'));
+				highlightText(card.querySelector('.ytkit-feature-desc'));
+			}
 			doc.querySelectorAll('.ytkit-sub-features').forEach(sub => {
 				const parentId = sub.dataset.parentId;
 				const visibleChildren = Array.from(sub.querySelectorAll('.ytkit-feature-card')).filter(card => !card.hidden);
@@ -23051,7 +23106,6 @@ function attachUIEventListeners() {
 					.some((card) => !card.hidden);
 				section.hidden = !visibleCards;
 			});
-			let visibleSectionCount = 0;
 			allNavBtns.forEach(btn => {
 				const catId = btn.dataset.tab;
 				const pane = doc.getElementById(`ytkit-pane-${catId}`);
@@ -23066,17 +23120,14 @@ function attachUIEventListeners() {
 					const countEl = btn.querySelector('.ytkit-nav-count');
 					pane.classList.toggle('ytkit-search-empty-pane', visibleCards === 0);
 					btn.classList.toggle('ytkit-search-empty-nav', directMatches === 0);
-					if (visibleCards > 0) visibleSectionCount++;
 					if (countEl) {
-						countEl.textContent = directMatches > 0
-							? tCount(directMatches, 'settingsSearchSectionMatchesTpl', '{count} match', '{count} matches')
-							: '0';
+						countEl.textContent = String(directMatches);
 						countEl.classList.toggle('is-match', directMatches > 0);
 					}
 				}
 			});
 			if (contentArea && !preserveScroll) contentArea.scrollTop = 0;
-			updateSearchState(rawLabel, query, matchCount, visibleSectionCount);
+			updateSearchState(rawLabel, query, matchCount);
 		}
 		_panelSearchUpdater = _handleSearch;
 		doc.addEventListener('change', async (e) => {

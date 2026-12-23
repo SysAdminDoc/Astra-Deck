@@ -2403,6 +2403,9 @@
   "feature_antiTranslateAudioTrack_name": {
     "message": "Anti-Translate Audio Track"
   },
+  "feature_antiTranslateAudioTrack_search": {
+    "message": "dubbing, dubbed audio, AI dubbing, original voice, original language"
+  },
   "feature_antiTranslateChannelExceptions_desc": {
     "message": "Channels whose translated titles stay as YouTube shows them. One channel ID (UC...) or /channel/ link per line. Handles aren't used, since one can change hands."
   },
@@ -2432,6 +2435,9 @@
   },
   "feature_antiTranslate_name": {
     "message": "Anti-Translate (Original Titles + Descriptions)"
+  },
+  "feature_antiTranslate_search": {
+    "message": "original titles, auto-translated titles, titles in the wrong language, stop translating titles"
   },
   "feature_astraContextMenu_desc": {
     "message": "Right-click the player or a feed card to get Astra actions: Hide channel, Copy video URL, Copy timestamp link, Open transcript. Default off. On those two surfaces it replaces the native right-click menu; everywhere else on the page the browser menu is untouched."
@@ -2475,11 +2481,17 @@
   "feature_audioNormalization_name": {
     "message": "Audio Normalization"
   },
+  "feature_audioNormalization_search": {
+    "message": "quiet voices, even volume, sudden loud sounds, compressor"
+  },
   "feature_audioOnlyPlayback_desc": {
     "message": "Collapse the video and ask the player for the cheapest stream it has, so a watch page costs roughly what a podcast does. YouTube exposes no true audio-only stream to extensions, so the pill reports whether you got one or just the lowest quality. Works on live streams too, where a multi-hour session makes the saving largest."
   },
   "feature_audioOnlyPlayback_name": {
     "message": "Audio-Only Mode"
+  },
+  "feature_audioOnlyPlayback_search": {
+    "message": "listen only, music, save data, podcast, sound without picture"
   },
   "feature_audioPan_desc": {
     "message": "Shift audio balance left or right via a StereoPannerNode in the MAIN world audio graph. Range -1 (full left) to 1 (full right), 0 = center."
@@ -2523,6 +2535,9 @@
   "feature_autoDismissStillWatching_name": {
     "message": "Auto-Dismiss \"Still Watching?\""
   },
+  "feature_autoDismissStillWatching_search": {
+    "message": "video paused continue watching, are you still there, keeps pausing"
+  },
   "feature_autoDownloadOnVisit_desc": {
     "message": "Automatically start download when visiting a video page"
   },
@@ -2559,6 +2574,9 @@
   "feature_autoMaxResolution_name": {
     "message": "Always Best Quality"
   },
+  "feature_autoMaxResolution_search": {
+    "message": "1080p, 1440p, 4K, HD, resolution, video quality, highest quality, blurry video"
+  },
   "feature_autoOpenChapters_desc": {
     "message": "Automatically open the chapters panel when available"
   },
@@ -2576,6 +2594,9 @@
   },
   "feature_autoPauseOnSwitch_name": {
     "message": "Auto-Pause on Tab Switch"
+  },
+  "feature_autoPauseOnSwitch_search": {
+    "message": "pause when I leave, switching tabs, background"
   },
   "feature_autoSkipChapters_desc": {
     "message": "Automatically skip chapters matching patterns (intro, outro, recap, sponsor). Comma-separated."
@@ -2595,17 +2616,26 @@
   "feature_autoSubtitles_name": {
     "message": "Auto-Enable Subtitles"
   },
+  "feature_autoSubtitles_search": {
+    "message": "captions, always show captions, turn on captions, CC"
+  },
   "feature_autoTheaterMode_desc": {
     "message": "Automatically enter theater (wide) mode when opening a video"
   },
   "feature_autoTheaterMode_name": {
     "message": "Auto Theater Mode"
   },
+  "feature_autoTheaterMode_search": {
+    "message": "cinema mode, wide player, bigger player, theatre"
+  },
   "feature_blueLightFilter_desc": {
     "message": "Apply a warm tint to reduce blue light emission. Configurable intensity."
   },
   "feature_blueLightFilter_name": {
     "message": "Blue Light Filter"
+  },
+  "feature_blueLightFilter_search": {
+    "message": "night light, warm colors, eye strain, evening"
   },
   "feature_blueLightIntensity_desc": {
     "message": "Set the strength of the warm tint when Blue Light Filter is enabled."
@@ -2789,6 +2819,9 @@
   "feature_classicPlayerChrome_name": {
     "message": "Classic Player Chrome"
   },
+  "feature_classicPlayerChrome_search": {
+    "message": "old player, old progress bar, glass buttons, see-through controls"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "Strip tracking params (si, pp, feature) from copied/shared YouTube links"
   },
@@ -2812,6 +2845,9 @@
   },
   "feature_colorThemeManager_name": {
     "message": "Color Theme"
+  },
+  "feature_colorThemeManager_search": {
+    "message": "colors, change colors, skin, themes, purple, blue"
   },
   "feature_commentAuthorBlock_desc": {
     "message": "Adds Block to the menu on every comment. Comments and replies from a blocked author stay hidden on every video.",
@@ -2954,6 +2990,9 @@
   },
   "feature_customSpeedButtons_name": {
     "message": "Speed Preset Buttons"
+  },
+  "feature_customSpeedButtons_search": {
+    "message": "playback speed, faster than 2x, 3x, speed up"
   },
   "feature_daCacheTTL_desc": {
     "message": "Hours to cache branding data locally before refreshing"
@@ -3117,6 +3156,9 @@
   "feature_deArrow_name": {
     "message": "DeArrow"
   },
+  "feature_deArrow_search": {
+    "message": "clickbait, clickbait titles, better titles, better thumbnails, honest titles"
+  },
   "feature_dearrowPeekButton_desc": {
     "message": "Hold Alt to temporarily reveal original YouTube titles (undoes DeArrow/custom titles while pressed)"
   },
@@ -3147,11 +3189,17 @@
   "feature_digitalWellbeing_name": {
     "message": "Digital Wellbeing"
   },
+  "feature_digitalWellbeing_search": {
+    "message": "screen time, time limit, take a break, daily limit, watching too much"
+  },
   "feature_disableAutoplayNext_desc": {
     "message": "Prevents the next video from automatically playing when the current one finishes"
   },
   "feature_disableAutoplayNext_name": {
     "message": "Disable Autoplay Next Video"
+  },
+  "feature_disableAutoplayNext_search": {
+    "message": "autoplay, stop autoplay, next video, play next automatically"
   },
   "feature_disableInfiniteScroll_desc": {
     "message": "Replace infinite scroll with a \"Load More\" button on home, search, and subscriptions pages"
@@ -3171,11 +3219,17 @@
   "feature_disableMiniPlayer_name": {
     "message": "Disable Mini Player"
   },
+  "feature_disableMiniPlayer_search": {
+    "message": "corner player, small player, video in the corner"
+  },
   "feature_disablePlayOnHover_desc": {
     "message": "Stop videos from playing when hovering over thumbnails"
   },
   "feature_disablePlayOnHover_name": {
     "message": "Disable Hover Preview"
+  },
+  "feature_disablePlayOnHover_search": {
+    "message": "thumbnail preview, hover autoplay, inline playback, moving thumbnails"
   },
   "feature_disableSpaNavigation_desc": {
     "message": "Force full page loads instead of YouTube’s smooth transitions (fixes player sizing issues)"
@@ -3267,6 +3321,9 @@
   "feature_enableCPU_Tamer_name": {
     "message": "CPU Tamer"
   },
+  "feature_enableCPU_Tamer_search": {
+    "message": "slow, laggy, lag, high CPU, performance"
+  },
   "feature_enableHandleRevealer_desc": {
     "message": "Show the original channel name next to @handle in comments"
   },
@@ -3317,6 +3374,9 @@
   "feature_fitPlayerToWindow_name": {
     "message": "Fit Player to Window"
   },
+  "feature_fitPlayerToWindow_search": {
+    "message": "full window, fill the window, bigger player, wide player"
+  },
   "feature_floatingLogoOnWatch_desc": {
     "message": "Replace native player right-controls with Astra quick links, local tools, and settings"
   },
@@ -3329,11 +3389,17 @@
   "feature_focusedMode_name": {
     "message": "Focused Mode"
   },
+  "feature_focusedMode_search": {
+    "message": "distraction free, only the video, no distractions"
+  },
   "feature_forceDarkEverywhere_desc": {
     "message": "Applies dark theme to YouTube pages that may not respect dark mode (settings, about, etc.)"
   },
   "feature_forceDarkEverywhere_name": {
     "message": "Force Dark on All YouTube Pages"
+  },
+  "feature_forceDarkEverywhere_search": {
+    "message": "dark mode, night mode, dark theme"
   },
   "feature_forceDvr_desc": {
     "message": "Ask YouTube to expose rewind for live streams that advertise DVR as disabled. Experimental and off by default; if the player response changes shape, Astra Deck leaves it untouched and reports the degradation."
@@ -3587,6 +3653,9 @@
   "feature_hiddenActionButtonsManager_name": {
     "message": "Hide Action Buttons"
   },
+  "feature_hiddenActionButtonsManager_search": {
+    "message": "buttons under the video, like and share buttons, thanks button, clip button"
+  },
   "feature_hiddenChatElementsManager_desc": {
     "message": "Choose which live chat elements to hide"
   },
@@ -3599,11 +3668,17 @@
   "feature_hiddenGuideElementsManager_name": {
     "message": "Hide Guide Elements"
   },
+  "feature_hiddenGuideElementsManager_search": {
+    "message": "left menu, left sidebar, sidebar links, sidebar items, menu entries"
+  },
   "feature_hiddenPlayerControlsManager_desc": {
     "message": "Choose which player control buttons to hide"
   },
   "feature_hiddenPlayerControlsManager_name": {
     "message": "Hide Player Controls"
+  },
+  "feature_hiddenPlayerControlsManager_search": {
+    "message": "player buttons, buttons on the video, control bar"
   },
   "feature_hiddenWatchElementsManager_desc": {
     "message": "Choose which elements to hide below videos"
@@ -3634,6 +3709,9 @@
   },
   "feature_hideAskAi_name": {
     "message": "Hide Ask AI"
+  },
+  "feature_hideAskAi_search": {
+    "message": "remove AI, no AI, ask button, Gemini"
   },
   "feature_hideAutoChapters_desc": {
     "message": "Removes the chapters YouTube generates on its own, from the progress bar and the chapters panel. Chapters the creator wrote in the description stay.",
@@ -3715,6 +3793,9 @@
   "feature_hideEndCards_name": {
     "message": "Hide End Screen Cards"
   },
+  "feature_hideEndCards_search": {
+    "message": "end screen, end screen suggestions, videos covering the end"
+  },
   "feature_hideFundraiser_desc": {
     "message": "Remove fundraiser and donation badges"
   },
@@ -3739,11 +3820,17 @@
   "feature_hideHomeFeed_name": {
     "message": "Hide Home Feed"
   },
+  "feature_hideHomeFeed_search": {
+    "message": "empty home page, blank home, home recommendations, distraction free"
+  },
   "feature_hideInfoCards_desc": {
     "message": "Removes the \"i\" info card teasers and popups that appear during video playback"
   },
   "feature_hideInfoCards_name": {
     "message": "Hide Info Cards"
+  },
+  "feature_hideInfoCards_search": {
+    "message": "cards in the corner, popup cards, i button"
   },
   "feature_hideInfoPanels_desc": {
     "message": "Remove Wikipedia/context info boxes that appear below videos (FEMA, COVID, etc.)"
@@ -3859,6 +3946,9 @@
   "feature_hideRelatedVideos_name": {
     "message": "Hide Related Videos"
   },
+  "feature_hideRelatedVideos_search": {
+    "message": "right sidebar, suggested videos, recommended videos, recommendations, up next"
+  },
   "feature_hideSearchSidebar_desc": {
     "message": "Remove the right-hand sidebar on search results pages"
   },
@@ -3876,6 +3966,9 @@
   },
   "feature_hideSidebar_name": {
     "message": "Hide Sidebar"
+  },
+  "feature_hideSidebar_search": {
+    "message": "left menu, left sidebar, navigation menu"
   },
   "feature_hideSubscriptionOptions_desc": {
     "message": "Remove the \"Latest\" header and view toggles on subscriptions"
@@ -3907,6 +4000,9 @@
   "feature_hideVideosFromHome_name": {
     "message": "Video Hider"
   },
+  "feature_hideVideosFromHome_search": {
+    "message": "block a channel, block channels, mute words, keyword filter, blacklist, hide videos longer than"
+  },
   "feature_hideVideosLowSignalFilter_desc": {
     "message": "Hide videos that remain below the view threshold after the age threshold. Missing card metadata fails open."
   },
@@ -3930,6 +4026,9 @@
   },
   "feature_hideVideosMadeWithAiFilter_name": {
     "message": "Made With AI Label"
+  },
+  "feature_hideVideosMadeWithAiFilter_search": {
+    "message": "AI slop, AI videos, AI generated, fake videos"
   },
   "feature_hideVideosMadeWithAiLookups_desc": {
     "message": "Works with Made With AI Label. Asks YouTube for each card's label so labeled videos hide before you open them: one small request per card, four at a time, without your cookies."
@@ -3966,6 +4065,9 @@
   },
   "feature_hideWatchedVideos_name": {
     "message": "Hide Watched Videos"
+  },
+  "feature_hideWatchedVideos_search": {
+    "message": "already watched, seen videos, videos I've seen"
   },
   "feature_homepageGridAlign_desc": {
     "message": "Force a uniform thumbnail grid on the homepage. Prevents misaligned rows caused by variable title and metadata heights."
@@ -4063,6 +4165,9 @@
   "feature_lowPowerProfile_name": {
     "message": "Low Power Profile"
   },
+  "feature_lowPowerProfile_search": {
+    "message": "slow, laggy, lag, battery, fan noise, performance"
+  },
   "feature_miniPlayerBar_desc": {
     "message": "Shows a floating mini-player bar at the bottom when you scroll past the video"
   },
@@ -4093,11 +4198,17 @@
   "feature_newPlayerUiRestore_name": {
     "message": "Restore Classic Player Chrome"
   },
+  "feature_newPlayerUiRestore_search": {
+    "message": "old player, old controls, previous player, pill buttons"
+  },
   "feature_noAmbientMode_desc": {
     "message": "Turn off the glowing background effect that matches video colors"
   },
   "feature_noAmbientMode_name": {
     "message": "Disable Ambient Mode"
+  },
+  "feature_noAmbientMode_search": {
+    "message": "glow, glow around the video, colored background"
   },
   "feature_noFrostedGlass_desc": {
     "message": "Remove blur effects from UI elements"
@@ -4140,6 +4251,9 @@
   },
   "feature_oledTheme_name": {
     "message": "OLED Theme"
+  },
+  "feature_oledTheme_search": {
+    "message": "black background, pure black, AMOLED, dark mode"
   },
   "feature_openInAlternativeFrontend_desc": {
     "message": "Adds a button next to the player to open the current video in your configured alternative frontend (Invidious / Piped / FreeTube). Default instance is yewtu.be; change via alternativeFrontendInstance setting."
@@ -4249,6 +4363,9 @@
   "feature_persistentSpeed_name": {
     "message": "Persistent Playback Speed"
   },
+  "feature_persistentSpeed_search": {
+    "message": "default speed, remember speed, playback speed, always 2x"
+  },
   "feature_photosensitiveDimPercent_desc": {
     "message": "How strongly to dim the player while flashing content is detected."
   },
@@ -4272,6 +4389,9 @@
   },
   "feature_pipButton_name": {
     "message": "Picture-in-Picture Button"
+  },
+  "feature_pipButton_search": {
+    "message": "PiP, floating player, floating window, small window, watch while browsing"
   },
   "feature_playbackErrorRecovery_desc": {
     "message": "When the player shows an error screen, reload the page and restore position and speed automatically (max 3 attempts per video)"
@@ -4357,6 +4477,9 @@
   "feature_presetClassicLook_name": {
     "message": "Classic YouTube"
   },
+  "feature_presetClassicLook_search": {
+    "message": "old layout, old YouTube, normal YouTube, original look"
+  },
   "feature_presetFocus_desc": {
     "message": "Distraction-free viewing: hide Shorts, related videos, infinite scroll, notifications, and autoplay. Enables Zen Mode and Digital Wellbeing tracking. Toggle off to restore prior values."
   },
@@ -4387,11 +4510,17 @@
   "feature_preventAutoplay_name": {
     "message": "Prevent Autoplay"
   },
+  "feature_preventAutoplay_search": {
+    "message": "autoplay, start paused, videos starting on their own"
+  },
   "feature_qualityProfileMatrix_desc": {
     "message": "Set different default qualities for normal / theater / fullscreen / background / embed contexts. ISOLATED-world detects the context and writes data-ytkit-quality-context on <html>; the MAIN-world bridge re-applies the matching quality via movie_player.setPlaybackQualityRange()."
   },
   "feature_qualityProfileMatrix_name": {
     "message": "Per-Context Quality"
+  },
+  "feature_qualityProfileMatrix_search": {
+    "message": "1080p, 720p, 480p, 4K, resolution, video quality, default quality"
   },
   "feature_quickLinkEditor_desc": {
     "message": "Customize the Astra launcher menu. One link per line: Label | URL."
@@ -4417,6 +4546,9 @@
   "feature_rectangularizeYouTube_name": {
     "message": "Rectangularize UI"
   },
+  "feature_rectangularizeYouTube_search": {
+    "message": "rounded corners, square corners, square thumbnails"
+  },
   "feature_redditComments_desc": {
     "message": "Adds a link above the comments that searches Reddit for the current video in a new tab."
   },
@@ -4429,11 +4561,17 @@
   "feature_redirectHomeToSubs_name": {
     "message": "Redirect Home to Subscriptions"
   },
+  "feature_redirectHomeToSubs_search": {
+    "message": "start on subscriptions, open subscriptions first, skip the home page, start page"
+  },
   "feature_redirectShorts_desc": {
     "message": "Open Shorts in the standard video player"
   },
   "feature_redirectShorts_name": {
     "message": "Redirect Shorts"
+  },
+  "feature_redirectShorts_search": {
+    "message": "shorts in the normal player, shorts as normal videos, rewind shorts"
   },
   "feature_redirectToVideosTab_desc": {
     "message": "Open channel pages directly on the Videos tab"
@@ -4471,11 +4609,17 @@
   "feature_rememberVolume_name": {
     "message": "Remember Volume"
   },
+  "feature_rememberVolume_search": {
+    "message": "default volume, save volume, volume resets"
+  },
   "feature_removeAllShorts_desc": {
     "message": "Hide all Shorts videos from feeds and recommendations"
   },
   "feature_removeAllShorts_name": {
     "message": "Remove Shorts"
+  },
+  "feature_removeAllShorts_search": {
+    "message": "home shorts, block shorts, shorts shelf, short videos, vertical videos"
   },
   "feature_removeScrubber_desc": {
     "message": "Remove the round scrubber handle from the video progress bar"
@@ -4515,17 +4659,26 @@
     "message": "Classic Watch Layout",
     "description": "Name of the setting that undoes YouTube's side-panel watch page."
   },
+  "feature_restoreClassicWatchLayout_search": {
+    "message": "old layout, old YouTube, old design, previous layout, right sidebar, videos on the right, comments below the video"
+  },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "Keep channel and comment avatars and the home feed shelves. Turn this off for a sparser page without them."
   },
   "feature_restoreNativeYouTubeUi_name": {
     "message": "Show Avatars and Feed Shelves"
   },
+  "feature_restoreNativeYouTubeUi_search": {
+    "message": "channel pictures, missing avatars, profile pictures, icons gone"
+  },
   "feature_resumePlayback_desc": {
     "message": "Remember where you stopped watching and automatically resume from that point"
   },
   "feature_resumePlayback_name": {
     "message": "Resume Playback Position"
+  },
+  "feature_resumePlayback_search": {
+    "message": "continue watching, where I left off, remember position, start over"
   },
   "feature_returnDislikeOnCards_desc": {
     "message": "Show an estimated like-ratio bar on visible video thumbnails, using the same bounded Return YouTube Dislike cache."
@@ -4538,6 +4691,9 @@
   },
   "feature_returnDislike_name": {
     "message": "Return YouTube Dislike"
+  },
+  "feature_returnDislike_search": {
+    "message": "dislikes, dislike count, number of dislikes, thumbs down"
   },
   "feature_reversePlaylist_desc": {
     "message": "Adds a \"Reverse\" button to playlist panels to play oldest first"
@@ -4671,6 +4827,9 @@
   "feature_settingsProfiles_name": {
     "message": "Settings Profiles"
   },
+  "feature_settingsProfiles_search": {
+    "message": "save my settings, switch settings, several setups, backup"
+  },
   "feature_shareMenuCleaner_desc": {
     "message": "Removes social media buttons from the share dialog, leaving only the URL copy option"
   },
@@ -4719,6 +4878,9 @@
   "feature_showLocalDownloadButton_name": {
     "message": "Download Button"
   },
+  "feature_showLocalDownloadButton_search": {
+    "message": "save video, download video, download music, mp4, mp3, save offline"
+  },
   "feature_showPlaylistDuration_desc": {
     "message": "Display total playlist runtime and speed-adjusted estimate next to the playlist header"
   },
@@ -4743,6 +4905,9 @@
   "feature_sleepTimer_name": {
     "message": "Sleep Timer"
   },
+  "feature_sleepTimer_search": {
+    "message": "bedtime, stop after a while, pause after an hour, fall asleep"
+  },
   "feature_softBottomGradient_desc": {
     "message": "Reduce the dark gradient behind the player control bar"
   },
@@ -4754,6 +4919,9 @@
   },
   "feature_sortCommentsNewest_name": {
     "message": "Sort Comments Newest First"
+  },
+  "feature_sortCommentsNewest_search": {
+    "message": "newest comments, latest comments, comment order, top comments"
   },
   "feature_speedIndicatorOverlay_desc": {
     "message": "Shows the current playback speed as a small overlay on the video when not at 1x"
@@ -4797,11 +4965,17 @@
   "feature_sponsorBlock_name": {
     "message": "SponsorBlock"
   },
+  "feature_sponsorBlock_search": {
+    "message": "skip sponsors, skip ads inside videos, sponsored segments, skip intros"
+  },
   "feature_sponsoredContentFilter_desc": {
     "message": "Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored."
   },
   "feature_sponsoredContentFilter_name": {
     "message": "Sponsored Content Filter"
+  },
+  "feature_sponsoredContentFilter_search": {
+    "message": "ads, promoted, affiliate links, sponsored"
   },
   "feature_squareAvatars_desc": {
     "message": "Make channel avatars square instead of round"
@@ -4826,6 +5000,9 @@
   },
   "feature_stickyVideo_name": {
     "message": "Theater Split"
+  },
+  "feature_stickyVideo_search": {
+    "message": "comments beside the video, side by side, split screen, scroll comments while watching"
   },
   "feature_stopShortsLooping_desc": {
     "message": "Pause Shorts on their final frame instead of looping, while keeping manual replay and Shorts Auto-Advance working."
@@ -4917,6 +5094,9 @@
   "feature_subtitleStyling_name": {
     "message": "Subtitle Styling"
   },
+  "feature_subtitleStyling_search": {
+    "message": "caption size, caption color, bigger captions, caption font, caption style"
+  },
   "feature_subtitlesOnRewind_desc": {
     "message": "After seeking backwards, show captions for 10 seconds so you can catch the missed line, then restore the previous caption state"
   },
@@ -5001,17 +5181,26 @@
   "feature_transcriptViewer_name": {
     "message": "Transcript Sidebar"
   },
+  "feature_transcriptViewer_search": {
+    "message": "transcript, video text, read the video, captions as text"
+  },
   "feature_uiFontFamily_desc": {
     "message": "Override the interface typeface. A short curated list rather than a free-text field, because an arbitrary font-family string is a CSS injection surface, and Custom CSS already exists for that."
   },
   "feature_uiFontFamily_name": {
     "message": "UI Font"
   },
+  "feature_uiFontFamily_search": {
+    "message": "sidebar font, menu font, title font, typeface, change font"
+  },
   "feature_uiFontSize_desc": {
     "message": "Override the base interface font size (0 = YouTube default, otherwise 8 to 20px)"
   },
   "feature_uiFontSize_name": {
     "message": "UI Font Size"
+  },
+  "feature_uiFontSize_search": {
+    "message": "text size, bigger text, smaller text, letters too small"
   },
   "feature_uiStyleManager_desc": {
     "message": "Choose rounded or square UI elements"
@@ -5049,6 +5238,9 @@
   "feature_videoLoopButton_name": {
     "message": "Video Loop Button"
   },
+  "feature_videoLoopButton_search": {
+    "message": "repeat, replay, play again, on repeat"
+  },
   "feature_videoNotes_desc": {
     "message": "Keep a local note for the current video, export the notes archive, and cap the store at the 1000 most recently edited videos."
   },
@@ -5073,6 +5265,9 @@
   "feature_videoScreenshot_name": {
     "message": "Video Screenshot"
   },
+  "feature_videoScreenshot_search": {
+    "message": "capture a frame, snapshot, save a picture, screen grab"
+  },
   "feature_videoVisualFilters_desc": {
     "message": "Adjust brightness / contrast / saturation / hue / grayscale / sepia via CSS filter on the video element"
   },
@@ -5090,6 +5285,9 @@
   },
   "feature_videosPerRow_name": {
     "message": "Videos Per Row"
+  },
+  "feature_videosPerRow_search": {
+    "message": "columns, grid size, smaller thumbnails, bigger thumbnails, thumbnail size, too few videos"
   },
   "feature_viewsOnSeparateLine_desc": {
     "message": "On Home and Subscriptions, put the views and the upload age back on their own line under the channel name, so a long channel name no longer cuts them off.",
@@ -5116,6 +5314,9 @@
   },
   "feature_volumeBoost_name": {
     "message": "Volume Boost"
+  },
+  "feature_volumeBoost_search": {
+    "message": "louder, too quiet, amplify, over 100%, sound"
   },
   "feature_volumeWheelMode_desc": {
     "message": "Scroll the mouse wheel over the player to change volume in 5% steps. A floating indicator chip surfaces the new level for 1.2 s; no keyboard shortcut is added."
@@ -5178,6 +5379,9 @@
   },
   "feature_watchTimeTracker_name": {
     "message": "Watch Time Tracker"
+  },
+  "feature_watchTimeTracker_search": {
+    "message": "screen time, hours watched, how long I watch"
   },
   "feature_wheelSeek_desc": {
     "message": "Scroll the mouse wheel over the progress bar to seek. Step defaults to 5 s (configure via wheelSeekStepSec). Scrolling elsewhere over the player still drives Volume Wheel if it is on; the two features do not conflict."
@@ -5968,6 +6172,9 @@
   },
   "panelSearchAria": {
     "message": "Search settings by name, page, category, or control type"
+  },
+  "panelSearchBest": {
+    "message": "Best matches"
   },
   "panelSearchClearAria": {
     "message": "Clear settings search"
@@ -7436,10 +7643,10 @@
   "settingsSearchHint": {
     "message": "Try a feature name, page, or words like comments, transcript, download, or theme."
   },
-  "settingsSearchMatchesTpl": {
-    "message": "{count} matches"
+  "settingsSearchMatchingTplOne": {
+    "message": "{count} matching setting"
   },
-  "settingsSearchMatchingTpl": {
+  "settingsSearchMatchingTplOther": {
     "message": "{count} matching settings"
   },
   "settingsSearchNoMatches": {
@@ -7448,14 +7655,14 @@
   "settingsSearchNoneTpl": {
     "message": "No settings found for “{query}”"
   },
+  "settingsSearchResultsTpl": {
+    "message": "Results for “{query}”. Changes save as you make them."
+  },
   "settingsSearchSectionMatchesTplOne": {
     "message": "{count} match"
   },
   "settingsSearchSectionMatchesTplOther": {
     "message": "{count} matches"
-  },
-  "settingsSearchShowingTpl": {
-    "message": "Showing results across {sections} sections for “{query}”. Changes save automatically as you toggle or edit a result."
   },
   "settingsSectionAiContent": {
     "message": "AI content"

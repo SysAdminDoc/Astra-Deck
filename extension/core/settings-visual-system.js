@@ -2086,7 +2086,7 @@
 
         /* Reset and Clear search were bare words that only turned into
            buttons on hover. Same outline button as the footer, one size down. */
-        #ytkit-settings-panel .ytkit-reset-group-btn {
+        #ytkit-settings-panel :is(.ytkit-reset-group-btn, .ytkit-search-best-match) {
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
@@ -2103,7 +2103,7 @@
             cursor: pointer !important;
         }
 
-        #ytkit-settings-panel .ytkit-reset-group-btn:hover {
+        #ytkit-settings-panel :is(.ytkit-reset-group-btn, .ytkit-search-best-match):hover {
             border-color: var(--ytkit-v3-border-strong) !important;
             background: var(--ytkit-v3-hover) !important;
         }
@@ -2409,13 +2409,24 @@
             background: transparent !important;
         }
 
+        /* The brand column takes the width its title needs. At a fixed 220px
+           the search box covered the end of "Einstellungen". */
         @media (max-width: 1180px) and (min-width: 901px) {
             #ytkit-settings-panel .ytkit-header {
-                grid-template-columns: 220px minmax(280px, 1fr) auto !important;
+                grid-template-columns: auto minmax(240px, 1fr) auto !important;
             }
 
             #ytkit-settings-panel .ytkit-body {
-                grid-template-columns: 220px minmax(0, 1fr) !important;
+                grid-template-columns: fit-content(300px) minmax(0, 1fr) !important;
+            }
+
+            #ytkit-settings-panel .ytkit-sidebar {
+                min-width: 220px !important;
+            }
+
+            #ytkit-settings-panel .ytkit-nav-btn {
+                gap: 8px !important;
+                padding: 0 8px !important;
             }
 
             #ytkit-settings-panel .ytkit-content {
@@ -3185,6 +3196,23 @@
         #ytkit-settings-panel .ytkit-search-state-actions {
             grid-area: actions !important;
             display: flex !important;
+        }
+
+        #ytkit-settings-panel .ytkit-search-best {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            gap: 8px !important;
+            margin: -8px 0 20px !important;
+        }
+
+        #ytkit-settings-panel .ytkit-search-best-label {
+            color: var(--ytkit-v3-muted) !important;
+            font-size: 13px !important;
+        }
+
+        #ytkit-settings-panel .ytkit-search-best-match {
+            min-height: 32px !important;
         }
 
         /* Matched text. Unstyled it fell back to the browser's #ffff00 <mark>

@@ -2392,6 +2392,9 @@
   "feature_antiTranslateAudioTrack_name": {
     "message": "音声トラック翻訳防止"
   },
+  "feature_antiTranslateAudioTrack_search": {
+    "message": "吹き替え, 自動吹き替え, 元の音声, 元の言語"
+  },
   "feature_antiTranslateChannelExceptions_desc": {
     "message": "翻訳されたタイトルを YouTube の表示のまま残すチャンネルです。1 行に 1 つ、チャンネル ID (UC...) または /channel/ リンクを入力します。ハンドル (@) は持ち主が変わることがあるため使用しません。"
   },
@@ -2421,6 +2424,9 @@
   },
   "feature_antiTranslate_name": {
     "message": "翻訳防止（原語タイトル＋説明文）"
+  },
+  "feature_antiTranslate_search": {
+    "message": "元のタイトル, 自動翻訳されたタイトル, タイトルの翻訳をやめる"
   },
   "feature_astraContextMenu_desc": {
     "message": "プレーヤーやフィードカードを右クリックして Astra アクションを利用: チャンネル非表示、動画 URL コピー、タイムスタンプリンクコピー、文字起こしを開く。デフォルトオフ — contextmenu リスナーを追加しますが、YouTube のネイティブ右クリックをブロックしません。"
@@ -2464,11 +2470,17 @@
   "feature_audioNormalization_name": {
     "message": "オーディオ正規化"
   },
+  "feature_audioNormalization_search": {
+    "message": "声が小さい, 音量を均一に, 急に大きい音"
+  },
   "feature_audioOnlyPlayback_desc": {
     "message": "映像を折りたたみ、プレーヤーに最も安いストリームを要求します。YouTube は拡張機能に真の音声のみストリームを公開していないため、バッジには実際に取得できたか、単に最低画質なのかを表示します。ライブ配信でも動作し、数時間に及ぶ視聴では節約効果が最も大きくなります。"
   },
   "feature_audioOnlyPlayback_name": {
     "message": "音声のみモード"
+  },
+  "feature_audioOnlyPlayback_search": {
+    "message": "音だけ, 聴くだけ, 音楽, 通信量節約"
   },
   "feature_audioPan_desc": {
     "message": "オーディオバランスを左右に調整。範囲：-1（左）から1（右）、0が中央。"
@@ -2512,6 +2524,9 @@
   "feature_autoDismissStillWatching_name": {
     "message": "「まだ視聴中？」の自動非表示"
   },
+  "feature_autoDismissStillWatching_search": {
+    "message": "動画が一時停止されました, 続きを視聴しますか, 勝手に止まる"
+  },
   "feature_autoDownloadOnVisit_desc": {
     "message": "動画ページにアクセスしたとき自動的にダウンロードを開始"
   },
@@ -2548,6 +2563,9 @@
   "feature_autoMaxResolution_name": {
     "message": "常に最高画質"
   },
+  "feature_autoMaxResolution_search": {
+    "message": "1080p, 1440p, 4K, HD, 解像度, 画質, 最高画質, 高画質"
+  },
   "feature_autoOpenChapters_desc": {
     "message": "チャプターパネルが利用可能なとき自動的に開く"
   },
@@ -2565,6 +2583,9 @@
   },
   "feature_autoPauseOnSwitch_name": {
     "message": "タブ切り替え時の自動一時停止"
+  },
+  "feature_autoPauseOnSwitch_search": {
+    "message": "離れたら一時停止, タブを切り替え, バックグラウンド"
   },
   "feature_autoSkipChapters_desc": {
     "message": "パターンに一致するチャプターを自動スキップ (イントロ、アウトロ、まとめ、スポンサー)。カンマ区切り。"
@@ -2584,17 +2605,26 @@
   "feature_autoSubtitles_name": {
     "message": "字幕の自動有効化"
   },
+  "feature_autoSubtitles_search": {
+    "message": "字幕を常に表示, 字幕オン, CC"
+  },
   "feature_autoTheaterMode_desc": {
     "message": "動画を開いたときに、自動的にシアターモード(ワイド表示)にします"
   },
   "feature_autoTheaterMode_name": {
     "message": "自動シアター"
   },
+  "feature_autoTheaterMode_search": {
+    "message": "シアターモード, ワイド表示, プレーヤーを大きく"
+  },
   "feature_blueLightFilter_desc": {
     "message": "暖色系の色合いを重ねて、ブルーライトの放出を抑えます。強さは調整できます。"
   },
   "feature_blueLightFilter_name": {
     "message": "ブルーライトフィルター"
+  },
+  "feature_blueLightFilter_search": {
+    "message": "夜間モード, 暖かい色, 目の疲れ"
   },
   "feature_blueLightIntensity_desc": {
     "message": "ブルーライトフィルターが有効なときの暖色の強さを設定します。"
@@ -2776,6 +2806,9 @@
   "feature_classicPlayerChrome_name": {
     "message": "クラシックプレーヤークローム"
   },
+  "feature_classicPlayerChrome_search": {
+    "message": "古いプレーヤー, 以前の再生バー, 透明なボタン"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "コピーまたは共有した YouTube リンクから、トラッキング用パラメータ(si、pp、feature)を取り除きます"
   },
@@ -2799,6 +2832,9 @@
   },
   "feature_colorThemeManager_name": {
     "message": "カラーテーマ"
+  },
+  "feature_colorThemeManager_search": {
+    "message": "色, 色を変える, 配色, テーマ"
   },
   "feature_commentAuthorBlock_desc": {
     "message": "各コメントのメニューに「ブロック」を追加します。ブロックした投稿者のコメントと返信は、どの動画でも非表示のままになります。"
@@ -2937,6 +2973,9 @@
   },
   "feature_customSpeedButtons_name": {
     "message": "速度プリセットボタン"
+  },
+  "feature_customSpeedButtons_search": {
+    "message": "再生速度, 2倍速以上, 3倍速, 速くする"
   },
   "feature_daCacheTTL_desc": {
     "message": "ブランディングデータをローカルにキャッシュしてから更新するまでの時間数"
@@ -3100,6 +3139,9 @@
   "feature_deArrow_name": {
     "message": "DeArrow"
   },
+  "feature_deArrow_search": {
+    "message": "釣りタイトル, 釣りサムネ, 煽りタイトル"
+  },
   "feature_dearrowPeekButton_desc": {
     "message": "Alt キーを押している間、元の YouTube タイトルを一時的に表示 (DeArrow/カスタムタイトルを一時解除)"
   },
@@ -3130,11 +3172,17 @@
   "feature_digitalWellbeing_name": {
     "message": "デジタルウェルビーイング"
   },
+  "feature_digitalWellbeing_search": {
+    "message": "利用時間, 時間制限, 休憩, 1日の上限, 見すぎ"
+  },
   "feature_disableAutoplayNext_desc": {
     "message": "現在の動画が終わっても、次の動画が自動で再生されないようにします"
   },
   "feature_disableAutoplayNext_name": {
     "message": "自動再生なし"
+  },
+  "feature_disableAutoplayNext_search": {
+    "message": "自動再生, 次の動画, 連続再生"
   },
   "feature_disableInfiniteScroll_desc": {
     "message": "ホーム、検索、登録チャンネルのページで、無限スクロールを「もっと読み込む」ボタンに置き換えます"
@@ -3154,11 +3202,17 @@
   "feature_disableMiniPlayer_name": {
     "message": "ミニプレーヤーを無効化"
   },
+  "feature_disableMiniPlayer_search": {
+    "message": "隅のプレーヤー, 小さいプレーヤー, 右下の動画"
+  },
   "feature_disablePlayOnHover_desc": {
     "message": "サムネイルにカーソルを合わせたときの動画再生を停止"
   },
   "feature_disablePlayOnHover_name": {
     "message": "ホバープレビューを無効化"
+  },
+  "feature_disablePlayOnHover_search": {
+    "message": "ホバー再生, サムネイルのプレビュー, 動くサムネイル, インライン再生"
   },
   "feature_disableSpaNavigation_desc": {
     "message": "YouTube のスムーズ遷移の代わりにフルページ読み込みを強制 (プレーヤーサイズの問題を修正)"
@@ -3250,6 +3304,9 @@
   "feature_enableCPU_Tamer_name": {
     "message": "CPU テイマー"
   },
+  "feature_enableCPU_Tamer_search": {
+    "message": "重い, 遅い, CPU使用率, 軽くする"
+  },
   "feature_enableHandleRevealer_desc": {
     "message": "コメント内の @ハンドル横に元のチャンネル名を表示"
   },
@@ -3300,6 +3357,9 @@
   "feature_fitPlayerToWindow_name": {
     "message": "プレーヤーをウィンドウにフィット"
   },
+  "feature_fitPlayerToWindow_search": {
+    "message": "ウィンドウ全体, プレーヤーを大きく, 画面いっぱい"
+  },
   "feature_floatingLogoOnWatch_desc": {
     "message": "ネイティブのプレーヤー右コントロールを Astra のクイックリンク、ローカルツール、設定に置換"
   },
@@ -3312,11 +3372,17 @@
   "feature_focusedMode_name": {
     "message": "集中モード"
   },
+  "feature_focusedMode_search": {
+    "message": "気が散らない, 動画だけ"
+  },
   "feature_forceDarkEverywhere_desc": {
     "message": "ダークモードに対応しない YouTube ページ（設定、概要など）にもダークテーマを適用"
   },
   "feature_forceDarkEverywhere_name": {
     "message": "全 YouTube ページでダーク強制"
+  },
+  "feature_forceDarkEverywhere_search": {
+    "message": "ダークモード, 夜間モード, 暗いテーマ"
   },
   "feature_forceDvr_desc": {
     "message": "DVR が無効と宣言されているライブ配信でも、巻き戻しを使えるよう YouTube に要求します。試験的な機能で、初期設定ではオフです。プレーヤーレスポンスの形式が変わった場合、Astra Deck は何も変更せず、低下として報告します。"
@@ -3570,6 +3636,9 @@
   "feature_hiddenActionButtonsManager_name": {
     "message": "アクションボタンを非表示"
   },
+  "feature_hiddenActionButtonsManager_search": {
+    "message": "動画の下のボタン, 共有ボタン, Thanksボタン"
+  },
   "feature_hiddenChatElementsManager_desc": {
     "message": "ライブチャットの要素のうち、非表示にするものを選択"
   },
@@ -3582,11 +3651,17 @@
   "feature_hiddenGuideElementsManager_name": {
     "message": "ガイドの要素を非表示"
   },
+  "feature_hiddenGuideElementsManager_search": {
+    "message": "左メニュー, 左サイドバー, サイドバーの項目"
+  },
   "feature_hiddenPlayerControlsManager_desc": {
     "message": "プレーヤーコントロールボタンのうち、非表示にするものを選択"
   },
   "feature_hiddenPlayerControlsManager_name": {
     "message": "プレーヤーコントロールを非表示"
+  },
+  "feature_hiddenPlayerControlsManager_search": {
+    "message": "プレーヤーのボタン, 動画上のボタン, 操作バー"
   },
   "feature_hiddenWatchElementsManager_desc": {
     "message": "動画の下に表示される要素のうち、非表示にするものを選択"
@@ -3617,6 +3692,9 @@
   },
   "feature_hideAskAi_name": {
     "message": "「AI に聞く」を非表示"
+  },
+  "feature_hideAskAi_search": {
+    "message": "AIを消す, AIなし, 質問ボタン, Gemini"
   },
   "feature_hideAutoChapters_desc": {
     "message": "YouTube が自動で生成したチャプターを、シークバーとチャプターパネルから取り除きます。クリエイターが概要欄に書いたチャプターはそのまま残ります。"
@@ -3696,6 +3774,9 @@
   "feature_hideEndCards_name": {
     "message": "エンドスクリーンカードを非表示"
   },
+  "feature_hideEndCards_search": {
+    "message": "終了画面, 最後に出る動画, 終わりのカード"
+  },
   "feature_hideFundraiser_desc": {
     "message": "募金活動と寄付バッジを削除"
   },
@@ -3720,11 +3801,17 @@
   "feature_hideHomeFeed_name": {
     "message": "ホームのフィードを非表示"
   },
+  "feature_hideHomeFeed_search": {
+    "message": "空のホーム, ホームのおすすめ, 気が散らない"
+  },
   "feature_hideInfoCards_desc": {
     "message": "動画再生中に表示される「i」情報カードのティーザーとポップアップを削除"
   },
   "feature_hideInfoCards_name": {
     "message": "情報カードを非表示"
+  },
+  "feature_hideInfoCards_search": {
+    "message": "右上のカード, 情報カード, iボタン"
   },
   "feature_hideInfoPanels_desc": {
     "message": "動画の下に表示される Wikipedia/コンテキスト情報ボックスを削除（FEMA、COVID など）"
@@ -3840,6 +3927,9 @@
   "feature_hideRelatedVideos_name": {
     "message": "関連を非表示"
   },
+  "feature_hideRelatedVideos_search": {
+    "message": "右サイドバー, おすすめ動画, 次の動画, 関連動画"
+  },
   "feature_hideSearchSidebar_desc": {
     "message": "検索結果ページの右側のサイドバーを削除します"
   },
@@ -3857,6 +3947,9 @@
   },
   "feature_hideSidebar_name": {
     "message": "サイドバーを非表示"
+  },
+  "feature_hideSidebar_search": {
+    "message": "左メニュー, 左サイドバー, ナビゲーション"
   },
   "feature_hideSubscriptionOptions_desc": {
     "message": "登録チャンネルページの「最新」ヘッダーと表示切り替えを削除"
@@ -3888,6 +3981,9 @@
   "feature_hideVideosFromHome_name": {
     "message": "動画フィルター"
   },
+  "feature_hideVideosFromHome_search": {
+    "message": "チャンネルをブロック, チャンネル非表示, ワードフィルター, NGワード, ブラックリスト"
+  },
   "feature_hideVideosLowSignalFilter_desc": {
     "message": "経過日数のしきい値を過ぎても再生回数がしきい値に届かない動画を非表示にします。カードのメタデータがない場合は表示されます。"
   },
@@ -3911,6 +4007,9 @@
   },
   "feature_hideVideosMadeWithAiFilter_name": {
     "message": "「AI で作成」ラベル"
+  },
+  "feature_hideVideosMadeWithAiFilter_search": {
+    "message": "AI動画, 生成AI, AIで作られた動画"
   },
   "feature_hideVideosMadeWithAiLookups_desc": {
     "message": "「AI で作成」ラベルと併用します。各カードのラベルを YouTube に問い合わせ、ラベル付きの動画を開く前に隠します。カードごとに小さなリクエストを 1 件、同時に 4 件まで、Cookie なしで送信します。"
@@ -3947,6 +4046,9 @@
   },
   "feature_hideWatchedVideos_name": {
     "message": "視聴済み動画を非表示"
+  },
+  "feature_hideWatchedVideos_search": {
+    "message": "視聴済み, 見た動画, 再生済み"
   },
   "feature_homepageGridAlign_desc": {
     "message": "ホームページでサムネイルグリッドを均一化 — タイトル/メタデータの高さの違いによる行のずれを防止"
@@ -4044,6 +4146,9 @@
   "feature_lowPowerProfile_name": {
     "message": "省電力プロファイル"
   },
+  "feature_lowPowerProfile_search": {
+    "message": "重い, 遅い, カクつく, バッテリー, 軽くする"
+  },
   "feature_miniPlayerBar_desc": {
     "message": "動画より下にスクロールしたとき、画面下部にフローティングのミニプレーヤーバーを表示します"
   },
@@ -4074,11 +4179,17 @@
   "feature_newPlayerUiRestore_name": {
     "message": "クラシックプレーヤークロームを復元"
   },
+  "feature_newPlayerUiRestore_search": {
+    "message": "古いプレーヤー, 以前の操作ボタン, 丸いボタン"
+  },
   "feature_noAmbientMode_desc": {
     "message": "動画の色に合わせた発光背景エフェクトをオフ"
   },
   "feature_noAmbientMode_name": {
     "message": "アンビエントモードを無効化"
+  },
+  "feature_noAmbientMode_search": {
+    "message": "アンビエントモード, 動画の周りの光, 背景の光"
   },
   "feature_noFrostedGlass_desc": {
     "message": "UI 要素からブラーエフェクトを削除"
@@ -4121,6 +4232,9 @@
   },
   "feature_oledTheme_name": {
     "message": "OLED テーマ"
+  },
+  "feature_oledTheme_search": {
+    "message": "黒い背景, 真っ黒, 有機EL, ダークモード"
   },
   "feature_openInAlternativeFrontend_desc": {
     "message": "プレーヤーの横に、設定済みの代替フロントエンド (Invidious / Piped / FreeTube) で現在の動画を開くボタンを追加。デフォルトインスタンスは yewtu.be。alternativeFrontendInstance 設定で変更可能。"
@@ -4230,6 +4344,9 @@
   "feature_persistentSpeed_name": {
     "message": "持続的な速度"
   },
+  "feature_persistentSpeed_search": {
+    "message": "既定の速度, 速度を記憶, 再生速度, いつも2倍速"
+  },
   "feature_photosensitiveDimPercent_desc": {
     "message": "点滅するコンテンツを検出している間、プレーヤーをどの程度暗くするか。"
   },
@@ -4253,6 +4370,9 @@
   },
   "feature_pipButton_name": {
     "message": "ピクチャーインピクチャーボタン"
+  },
+  "feature_pipButton_search": {
+    "message": "ピクチャーインピクチャー, 小窓, フローティング再生"
   },
   "feature_playbackErrorRecovery_desc": {
     "message": "プレーヤーにエラー画面が表示されたら、ページを再読み込みして再生位置と速度を自動的に復元します（1 本の動画につき最大 3 回）"
@@ -4338,6 +4458,9 @@
   "feature_presetClassicLook_name": {
     "message": "クラシック YouTube"
   },
+  "feature_presetClassicLook_search": {
+    "message": "古いレイアウト, 昔のYouTube, 普通のYouTube, 元の見た目"
+  },
   "feature_presetFocus_desc": {
     "message": "気が散らない視聴：Shorts、関連動画、無限スクロール、通知、自動再生を非表示。Zenモードとデジタルウェルビーイングトラッキングを有効化。"
   },
@@ -4368,11 +4491,17 @@
   "feature_preventAutoplay_name": {
     "message": "自動再生の防止"
   },
+  "feature_preventAutoplay_search": {
+    "message": "自動再生, 一時停止で開始, 勝手に再生"
+  },
   "feature_qualityProfileMatrix_desc": {
     "message": "通常 / シアターモード / フルスクリーン / バックグラウンド / 埋め込みの各状況ごとに、既定の画質を個別に設定します。ISOLATED ワールドが状況を検出して <html> に data-ytkit-quality-context を書き込み、MAIN ワールドのブリッジが movie_player.setPlaybackQualityRange() で対応する画質を再適用します。"
   },
   "feature_qualityProfileMatrix_name": {
     "message": "コンテキスト別画質"
+  },
+  "feature_qualityProfileMatrix_search": {
+    "message": "1080p, 720p, 480p, 4K, 解像度, 画質, 既定の画質"
   },
   "feature_quickLinkEditor_desc": {
     "message": "Astra ランチャーメニューをカスタマイズ。1行に1リンク: ラベル | URL"
@@ -4398,6 +4527,9 @@
   "feature_rectangularizeYouTube_name": {
     "message": "UI の角丸除去"
   },
+  "feature_rectangularizeYouTube_search": {
+    "message": "角丸, 四角い角, 四角いサムネイル"
+  },
   "feature_redditComments_desc": {
     "message": "コメントの上に、現在の動画を Reddit で検索するリンクを追加します。新しいタブで開きます。"
   },
@@ -4410,11 +4542,17 @@
   "feature_redirectHomeToSubs_name": {
     "message": "ホームを登録チャンネルにリダイレクト"
   },
+  "feature_redirectHomeToSubs_search": {
+    "message": "登録チャンネルから開始, ホームを飛ばす, 最初のページ"
+  },
   "feature_redirectShorts_desc": {
     "message": "Shorts を通常の動画プレーヤーで開く"
   },
   "feature_redirectShorts_name": {
     "message": "Shorts リダイレクト"
+  },
+  "feature_redirectShorts_search": {
+    "message": "ショートを通常プレーヤーで, 普通の動画として開く"
   },
   "feature_redirectToVideosTab_desc": {
     "message": "チャンネルページを直接「動画」タブで開く"
@@ -4452,11 +4590,17 @@
   "feature_rememberVolume_name": {
     "message": "音量を記憶"
   },
+  "feature_rememberVolume_search": {
+    "message": "既定の音量, 音量を保存, 音量が戻る"
+  },
   "feature_removeAllShorts_desc": {
     "message": "フィードとおすすめから、すべての Shorts 動画を非表示にします"
   },
   "feature_removeAllShorts_name": {
     "message": "Shorts を非表示"
+  },
+  "feature_removeAllShorts_search": {
+    "message": "ホームのショート, ショートを消す, ショート動画, 縦動画"
   },
   "feature_removeScrubber_desc": {
     "message": "動画のプログレスバーから丸いスクラバーのハンドルを削除します"
@@ -4494,17 +4638,26 @@
   "feature_restoreClassicWatchLayout_name": {
     "message": "クラシック再生レイアウト"
   },
+  "feature_restoreClassicWatchLayout_search": {
+    "message": "古いレイアウト, 昔のYouTube, 以前のデザイン, 旧デザイン, 右サイドバー, 右の動画, 動画の下のコメント"
+  },
   "feature_restoreNativeYouTubeUi_desc": {
     "message": "チャンネルとコメントのアバター、ホームフィードの棚を残します。オフにすると、それらがないすっきりしたページになります。"
   },
   "feature_restoreNativeYouTubeUi_name": {
     "message": "アバターとフィードの棚を表示"
   },
+  "feature_restoreNativeYouTubeUi_search": {
+    "message": "チャンネルのアイコン, アイコンがない, プロフィール画像"
+  },
   "feature_resumePlayback_desc": {
     "message": "前回の視聴停止位置を記憶し、自動的にその地点から再開"
   },
   "feature_resumePlayback_name": {
     "message": "再生位置の再開"
+  },
+  "feature_resumePlayback_search": {
+    "message": "続きから再生, 途中から, 再生位置を記憶"
   },
   "feature_returnDislikeOnCards_desc": {
     "message": "同じ上限付き Return YouTube Dislike キャッシュを使用して、表示中の動画サムネイルに推定高評価比率バーを表示します。"
@@ -4517,6 +4670,9 @@
   },
   "feature_returnDislike_name": {
     "message": "Return YouTube Dislike"
+  },
+  "feature_returnDislike_search": {
+    "message": "低評価, 低評価数, 低評価の数"
   },
   "feature_reversePlaylist_desc": {
     "message": "プレイリストパネルに「逆順」ボタンを追加し、古い順から再生"
@@ -4650,6 +4806,9 @@
   "feature_settingsProfiles_name": {
     "message": "設定プロファイル"
   },
+  "feature_settingsProfiles_search": {
+    "message": "設定を保存, 設定を切り替え, 複数の設定"
+  },
   "feature_shareMenuCleaner_desc": {
     "message": "共有ダイアログからソーシャルメディアボタンを削除し、URL コピーオプションのみを残す"
   },
@@ -4698,6 +4857,9 @@
   "feature_showLocalDownloadButton_name": {
     "message": "ダウンロードボタン"
   },
+  "feature_showLocalDownloadButton_search": {
+    "message": "動画を保存, 動画をダウンロード, 音楽を保存, mp4, mp3"
+  },
   "feature_showPlaylistDuration_desc": {
     "message": "プレイリストヘッダーの横に合計再生時間と速度調整後の見積もりを表示"
   },
@@ -4722,6 +4884,9 @@
   "feature_sleepTimer_name": {
     "message": "スリープタイマー"
   },
+  "feature_sleepTimer_search": {
+    "message": "おやすみタイマー, 寝る前, 一定時間後に停止"
+  },
   "feature_softBottomGradient_desc": {
     "message": "プレーヤーのコントロールバーの背後にある暗いグラデーションを弱めます"
   },
@@ -4733,6 +4898,9 @@
   },
   "feature_sortCommentsNewest_name": {
     "message": "コメントを新しい順に並べ替え"
+  },
+  "feature_sortCommentsNewest_search": {
+    "message": "新しいコメント順, 最新のコメント, コメントの並び順"
   },
   "feature_speedIndicatorOverlay_desc": {
     "message": "1x 以外のとき、現在の再生速度を小さなオーバーレイとして動画上に表示"
@@ -4776,11 +4944,17 @@
   "feature_sponsorBlock_name": {
     "message": "SponsorBlock"
   },
+  "feature_sponsorBlock_search": {
+    "message": "スポンサーをスキップ, 動画内の広告, 企業案件をスキップ"
+  },
   "feature_sponsoredContentFilter_desc": {
     "message": "スポンサーやアフィリエイト宣伝と思われるコメントと説明ブロックを折りたたみます。一致理由を表示し、項目ごとに復元できます。"
   },
   "feature_sponsoredContentFilter_name": {
     "message": "スポンサーコンテンツフィルター"
+  },
+  "feature_sponsoredContentFilter_search": {
+    "message": "広告, 宣伝, アフィリエイト, 案件"
   },
   "feature_squareAvatars_desc": {
     "message": "チャンネルアバターを丸形から四角形に変更"
@@ -4805,6 +4979,9 @@
   },
   "feature_stickyVideo_name": {
     "message": "シアタースプリット"
+  },
+  "feature_stickyVideo_search": {
+    "message": "動画の横にコメント, 並べて表示, 画面分割"
   },
   "feature_stopShortsLooping_desc": {
     "message": "ショート動画をループ再生せず最後のフレームで一時停止します。手動での再再生や自動送りはそのまま使えます。"
@@ -4896,6 +5073,9 @@
   "feature_subtitleStyling_name": {
     "message": "字幕スタイリング"
   },
+  "feature_subtitleStyling_search": {
+    "message": "字幕を大きく, 字幕の色, 字幕のサイズ"
+  },
   "feature_subtitlesOnRewind_desc": {
     "message": "後ろへシークしたあとの 10 秒間は字幕を表示して聞き逃したセリフを確認でき、その後は以前の字幕の状態に戻ります"
   },
@@ -4980,17 +5160,26 @@
   "feature_transcriptViewer_name": {
     "message": "トランスクリプトサイドバー"
   },
+  "feature_transcriptViewer_search": {
+    "message": "文字起こし, 動画のテキスト, 字幕を読む"
+  },
   "feature_uiFontFamily_desc": {
     "message": "インターフェースの書体を変更します。自由入力ではなく短い厳選リストです。任意の font-family は CSS インジェクションの入口になり、その用途にはカスタム CSS がすでにあります。"
   },
   "feature_uiFontFamily_name": {
     "message": "UI フォント"
   },
+  "feature_uiFontFamily_search": {
+    "message": "サイドバーのフォント, タイトルのフォント, 書体, フォント変更"
+  },
   "feature_uiFontSize_desc": {
     "message": "基本のインターフェースのフォントサイズを上書きします（0 = YouTube の初期設定、それ以外は 8 から 20px）"
   },
   "feature_uiFontSize_name": {
     "message": "UI フォントサイズ"
+  },
+  "feature_uiFontSize_search": {
+    "message": "文字サイズ, 文字を大きく, 文字を小さく"
   },
   "feature_uiStyleManager_desc": {
     "message": "UI 要素を角丸または四角形から選択"
@@ -5028,6 +5217,9 @@
   "feature_videoLoopButton_name": {
     "message": "動画ループボタン"
   },
+  "feature_videoLoopButton_search": {
+    "message": "リピート, 繰り返し再生, もう一度再生"
+  },
   "feature_videoNotes_desc": {
     "message": "現在の動画のローカルメモを保存し、メモのアーカイブをエクスポートし、保存領域を最近編集した動画1,000件に制限します。"
   },
@@ -5052,6 +5244,9 @@
   "feature_videoScreenshot_name": {
     "message": "動画スクリーンショット"
   },
+  "feature_videoScreenshot_search": {
+    "message": "静止画を保存, スクショ, 画面キャプチャ"
+  },
   "feature_videoVisualFilters_desc": {
     "message": "動画要素に CSS フィルターで明るさ / コントラスト / 彩度 / 色相 / グレースケール / セピアを調整"
   },
@@ -5069,6 +5264,9 @@
   },
   "feature_videosPerRow_name": {
     "message": "1行あたりの動画数"
+  },
+  "feature_videosPerRow_search": {
+    "message": "列数, グリッド, サムネイルを小さく, サムネイルの大きさ"
   },
   "feature_viewsOnSeparateLine_desc": {
     "message": "ホームと登録チャンネルで、視聴回数と投稿からの経過時間をチャンネル名の下の別の行に戻し、長いチャンネル名で切れないようにします。"
@@ -5093,6 +5291,9 @@
   },
   "feature_volumeBoost_name": {
     "message": "ボリュームブースト"
+  },
+  "feature_volumeBoost_search": {
+    "message": "音を大きく, 音が小さい, 音量増幅, 100%以上"
   },
   "feature_volumeWheelMode_desc": {
     "message": "プレーヤー上でマウスホイールをスクロールして 5% 刻みで音量を変更。フローティングインジケーターチップが 1.2 秒間新しいレベルを表示。キーボードショートカットは追加されません。"
@@ -5153,6 +5354,9 @@
   },
   "feature_watchTimeTracker_name": {
     "message": "視聴時間トラッカー"
+  },
+  "feature_watchTimeTracker_search": {
+    "message": "利用時間, 視聴時間, どれだけ見たか"
   },
   "feature_wheelSeek_desc": {
     "message": "プログレスバー上でマウスホイールをスクロールしてシーク。デフォルトは 5 秒刻み（wheelSeekStepSec で設定可能）。プレーヤー上の他の場所でのスクロールはボリュームホイールが有効ならそちらが動作。両機能は競合しません。"
@@ -5940,6 +6144,9 @@
   },
   "panelSearchAria": {
     "message": "名前、ページ、カテゴリ、コントロールの種類で設定を検索"
+  },
+  "panelSearchBest": {
+    "message": "最も近い設定"
   },
   "panelSearchClearAria": {
     "message": "設定検索をクリア"
@@ -7389,10 +7596,10 @@
   "settingsSearchHint": {
     "message": "機能名やページ名、または「コメント」「文字起こし」「ダウンロード」「テーマ」などの言葉で試してみてください。"
   },
-  "settingsSearchMatchesTpl": {
-    "message": "{count} 件の一致"
+  "settingsSearchMatchingTplOne": {
+    "message": "一致する設定 {count} 件"
   },
-  "settingsSearchMatchingTpl": {
+  "settingsSearchMatchingTplOther": {
     "message": "一致する設定 {count} 件"
   },
   "settingsSearchNoMatches": {
@@ -7401,14 +7608,14 @@
   "settingsSearchNoneTpl": {
     "message": "「{query}」に一致する設定は見つかりませんでした"
   },
+  "settingsSearchResultsTpl": {
+    "message": "「{query}」の結果です。変更はその場で保存されます。"
+  },
   "settingsSearchSectionMatchesTplOne": {
     "message": "{count} 件一致"
   },
   "settingsSearchSectionMatchesTplOther": {
     "message": "{count} 件一致"
-  },
-  "settingsSearchShowingTpl": {
-    "message": "「{query}」の結果を {sections} 個のセクションにわたって表示中です。結果の切り替えや編集は自動的に保存されます。"
   },
   "settingsSectionAiContent": {
     "message": "AI コンテンツ"
