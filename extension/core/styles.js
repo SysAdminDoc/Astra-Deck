@@ -310,6 +310,14 @@
         return classic;
     }
 
+    // Which comment an element is showing. YouTube puts other comments in the
+    // same elements when the sort changes, so whatever Astra marks belongs to
+    // this and not to the element.
+    function shownCommentKey(comment) {
+        const hrefOf = (selector) => comment?.querySelector?.(selector)?.getAttribute?.('href') || '';
+        return hrefOf('#published-time-text a') || hrefOf('#author-text') || '-';
+    }
+
     Object.assign(core, {
         appendStyleSheet,
         canScopeCss,
@@ -322,6 +330,7 @@
         scopeCommentsCss,
         scopeCss,
         setCustomHighlight,
+        shownCommentKey,
         stripCommentRestyleCss,
         supportsCustomHighlight,
         supportsCssScope
@@ -340,6 +349,7 @@
             scopeCommentsCss,
             scopeCss,
             setCustomHighlight,
+            shownCommentKey,
             stripCommentRestyleCss,
             supportsCustomHighlight,
             supportsCssScope

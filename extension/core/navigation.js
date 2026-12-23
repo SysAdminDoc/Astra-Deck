@@ -352,6 +352,9 @@
     // the page is open.
     function changesNothing(record) {
         if (record.type === 'attributes') {
+            // Links are watched for one thing only: which comment an element shows.
+            if (record.attributeName === 'href'
+                && record.target?.parentElement?.id !== 'published-time-text') return true;
             return record.oldValue !== undefined
                 && record.target?.getAttribute?.(record.attributeName) === record.oldValue;
         }
@@ -375,6 +378,15 @@
     function collectAddedElements(records) {
         const added = [];
         for (const record of records) {
+            // YouTube puts other comments in the same elements when the sort
+            // changes. Nothing is added then, only the comment's link changes.
+            if (record.attributeName === 'href') {
+                const comment = record.target.closest('ytd-comment-view-model, ytd-comment-renderer');
+                const thread = comment?.closest('ytd-comment-thread-renderer');
+                const leads = thread?.querySelector('ytd-comment-view-model, ytd-comment-renderer') === comment;
+                if (comment) added.push(leads ? thread : comment);
+                continue;
+            }
             if (record.type !== 'childList') continue;
             for (const node of record.addedNodes) {
                 if (node && node.nodeType === 1) added.push(node);
@@ -587,7 +599,7 @@
             subtree: true,
             attributes: true,
             attributeOldValue: true,
-            attributeFilter: ['theater', 'fullscreen', 'hidden', 'video-id', 'page-subtype']
+            attributeFilter: ['theater', 'fullscreen', 'hidden', 'video-id', 'page-subtype', 'href']
         });
     }
 

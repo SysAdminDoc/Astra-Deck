@@ -1799,6 +1799,10 @@ __astraDeckRegistry["core/styles.js"] = function (globalThis, self, window, chro
 		if (panel.querySelector('ytd-comment-thread-renderer') || classic.hasAttribute('hidden')) return panel;
 		return classic;
 	}
+	function shownCommentKey(comment) {
+		const hrefOf = (selector) => comment?.querySelector?.(selector)?.getAttribute?.('href') || '';
+		return hrefOf('#published-time-text a') || hrefOf('#author-text') || '-';
+	}
 	Object.assign(core, {
 		appendStyleSheet,
 		canScopeCss,
@@ -1811,6 +1815,7 @@ __astraDeckRegistry["core/styles.js"] = function (globalThis, self, window, chro
 		scopeCommentsCss,
 		scopeCss,
 		setCustomHighlight,
+		shownCommentKey,
 		stripCommentRestyleCss,
 		supportsCustomHighlight,
 		supportsCssScope
@@ -1828,6 +1833,7 @@ __astraDeckRegistry["core/styles.js"] = function (globalThis, self, window, chro
 			scopeCommentsCss,
 			scopeCss,
 			setCustomHighlight,
+			shownCommentKey,
 			stripCommentRestyleCss,
 			supportsCustomHighlight,
 			supportsCssScope
@@ -13301,6 +13307,8 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 	}
 	function changesNothing(record) {
 		if (record.type === 'attributes') {
+			if (record.attributeName === 'href'
+				&& record.target?.parentElement?.id !== 'published-time-text') return true;
 			return record.oldValue !== undefined
 				&& record.target?.getAttribute?.(record.attributeName) === record.oldValue;
 		}
@@ -13321,6 +13329,13 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 	function collectAddedElements(records) {
 		const added = [];
 		for (const record of records) {
+			if (record.attributeName === 'href') {
+				const comment = record.target.closest('ytd-comment-view-model, ytd-comment-renderer');
+				const thread = comment?.closest('ytd-comment-thread-renderer');
+				const leads = thread?.querySelector('ytd-comment-view-model, ytd-comment-renderer') === comment;
+				if (comment) added.push(leads ? thread : comment);
+				continue;
+			}
 			if (record.type !== 'childList') continue;
 			for (const node of record.addedNodes) {
 				if (node && node.nodeType === 1) added.push(node);
@@ -13497,7 +13512,7 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 			subtree: true,
 			attributes: true,
 			attributeOldValue: true,
-			attributeFilter: ['theater', 'fullscreen', 'hidden', 'video-id', 'page-subtype']
+			attributeFilter: ['theater', 'fullscreen', 'hidden', 'video-id', 'page-subtype', 'href']
 		});
 	}
 	function stopObserver() {

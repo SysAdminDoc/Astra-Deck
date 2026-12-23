@@ -30,7 +30,12 @@ function openWatchPage({ drawnAt = 0, listensAt = 0, buttonClass = 'ytp-button y
     const feature = loadFeature('disableAutoplayNext', {
         document,
         Date: { now: () => now },
-        setTimeout: (fn, delay) => { const timer = { fn, at: now + delay }; timers.push(timer); return timer; },
+        // Chrome runs a hidden tab's timers about once a minute.
+        setTimeout: (fn, delay) => {
+            const timer = { fn, at: document.hidden ? Math.ceil((now + delay) / 60000) * 60000 : now + delay };
+            timers.push(timer);
+            return timer;
+        },
         clearTimeout: (timer) => { timers = timers.filter((entry) => entry !== timer); },
         isWatchPagePath: () => page.path === '/watch',
         getVideoId: () => page.videoId,
@@ -94,6 +99,24 @@ test('a tab opened in the background is still handled once it is looked at', () 
     page.document.hidden = false;
     page.wait(21000);
     assert.equal(page.isOn(), false);
+});
+
+test('looking at the tab between two of its once-a-minute checks does not end them', () => {
+    const page = openWatchPage({ drawnAt: 125000 });
+    page.document.hidden = true;
+    page.feature.init();
+    page.wait(70000);
+    page.document.hidden = false;
+    page.wait(56000);
+    assert.equal(page.isOn(), false);
+
+    const never = openWatchPage({ drawnAt: Infinity });
+    never.document.hidden = true;
+    never.feature.init();
+    never.wait(70000);
+    never.document.hidden = false;
+    never.wait(100000);
+    assert.equal(never.pending(), 0, 'a page with no switch still ends the checking');
 });
 
 test('turning autoplay back on by hand holds in the older button too', () => {

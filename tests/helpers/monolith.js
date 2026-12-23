@@ -20,8 +20,8 @@ const commentsRoot = (() => {
     const box = { module: { exports: {} } };
     box.globalThis = box;
     vm.runInNewContext(fs.readFileSync(path.join(config.extensionRoot, 'core', 'styles.js'), 'utf8'), box);
-    const { findCommentsRoot, scopeCommentsCss } = box.module.exports;
-    return Object.freeze({ findCommentsRoot, scopeCommentsCss });
+    const { findCommentsRoot, scopeCommentsCss, shownCommentKey } = box.module.exports;
+    return Object.freeze({ findCommentsRoot, scopeCommentsCss, shownCommentKey });
 })();
 
 // A feature literal closes at the array indent and is followed by a comma or

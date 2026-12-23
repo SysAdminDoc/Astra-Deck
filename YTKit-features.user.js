@@ -19019,6 +19019,16 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 			const visible = (nameEl?._originalText || nameEl?.textContent || '').trim();
 			return visible || key;
 		}
+		function showSelectValue(select, value) {
+			const wanted = String(value ?? '');
+			select.value = wanted;
+			if (select.value === wanted || wanted === '') return;
+			const option = document.createElement('option');
+			option.value = wanted;
+			option.textContent = wanted;
+			select.appendChild(option);
+			select.value = wanted;
+		}
 		function driveCardControl(featureId, value) {
 			const byId = (prefix) => document.getElementById(`${prefix}${featureId}`);
 			const fire = (control, type) => {
@@ -19037,7 +19047,7 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 			}
 			const select = byId('ytkit-select-');
 			if (select) {
-				select.value = String(value ?? '');
+				showSelectValue(select, value);
 				return fire(select, 'input');
 			}
 			const fireExact = (control, shown) => {
@@ -21728,7 +21738,7 @@ function buildSettingsPanel() {
 					if (switchEl) switchEl.classList.toggle('active', toggle.checked);
 				}
 				const select = document.getElementById(`ytkit-select-${feature.id}`);
-				if (select) select.value = String(value ?? '');
+				if (select) showSelectValue(select, value);
 				const range = document.getElementById(`ytkit-range-${feature.id}`);
 				if (range) {
 					const shown = value ?? range.min;
@@ -22544,6 +22554,7 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 				option.selected = optionDef.value === currentValue;
 				select.appendChild(option);
 			}
+			showSelectValue(select, currentValue);
 			const chrome = document.createElement('span');
 			chrome.className = 'ytkit-select-shell-chrome';
 			chrome.setAttribute('aria-hidden', 'true');
@@ -23569,7 +23580,7 @@ function attachUIEventListeners() {
 						try { initFeatureLifecycle(feature, 'select'); } catch (e) { console.warn('[YTKit] Feature reinit error:', e); }
 					}
 				}
-				const selectedText = e.target.options[e.target.selectedIndex].text;
+				const selectedText = e.target.options[e.target.selectedIndex]?.text ?? rawValue;
 				const contextValue = doc.querySelector(
 					`.ytkit-pane-context-value[data-feature-id="${featureId}"]`
 				);
@@ -23650,6 +23661,7 @@ function attachUIEventListeners() {
 			buildSettingsPanel,
 			buildFeatureCard,
 			updateAllToggleStates,
+			showSelectValue,
 			attachUIEventListeners
 		};
 	}

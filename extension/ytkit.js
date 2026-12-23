@@ -152,6 +152,9 @@
     const findCommentsRoot = typeof globalThis.YTKitCore?.findCommentsRoot === 'function'
         ? globalThis.YTKitCore.findCommentsRoot
         : (doc = document) => doc.querySelector('ytd-comments#comments');
+    const shownCommentKey = typeof globalThis.YTKitCore?.shownCommentKey === 'function'
+        ? globalThis.YTKitCore.shownCommentKey
+        : (comment) => comment.querySelector('#published-time-text a')?.getAttribute('href') || '-';
 
     const setCustomHighlight = typeof globalThis.YTKitCore?.setCustomHighlight === 'function'
         ? globalThis.YTKitCore.setCustomHighlight
@@ -7624,16 +7627,16 @@ const STORAGE_KEYS = Object.freeze({
             }
 
             // Not a box with typing in progress: it can hold text that isn't
-            // saved yet, and this runs on the echo of its own last save. A
-            // value it never held was set elsewhere, and is what a refused
-            // entry has to go back to.
+            // saved yet, and this runs on the echo of its own last save. Any
+            // other value was set elsewhere, and is what a refused entry has
+            // to go back to, even one the box held a moment ago.
             const input = card.querySelector('.ytkit-input');
             if (input) {
                 const nextValue = String(appState.settings[getFeatureSettingKey(feature)] ?? '');
                 const typed = input._ytkitGoodTexts;
                 if (!typed) {
                     if (input.value !== nextValue) input.value = nextValue;
-                } else if (!typed.some((text) => text === nextValue || text.replace(/^[\s,]+|[\s,]+$/g, '') === nextValue)) {
+                } else if (![typed.at(-1), typed.at(-1).replace(/^[\s,]+|[\s,]+$/g, '')].includes(nextValue)) {
                     input._ytkitGoodTexts = [nextValue];
                 }
             }
@@ -7641,7 +7644,7 @@ const STORAGE_KEYS = Object.freeze({
             const select = card.querySelector('.ytkit-select');
             if (select) {
                 const nextValue = String(appState.settings[getFeatureSettingKey(feature)] ?? select.value);
-                if (select.value !== nextValue) select.value = nextValue;
+                if (select.value !== nextValue) getSettingsPanelRuntime()?.showSelectValue(select, nextValue);
             }
 
             const range = card.querySelector('.ytkit-range');
@@ -10770,20 +10773,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._styleElement = injectStyle(css, this.id, true);
 
                 const processCommentEnhancements = () => {
-                    // Detect channel name for OP detection
-                    const channelEl = document.querySelector('#owner ytd-video-owner-renderer #channel-name a, ytd-video-owner-renderer #channel-name yt-formatted-string a');
-                    const channelName = channelEl?.textContent?.trim() || '';
+                    const hrefOf = (link) => (link?.getAttribute('href') || '').toLowerCase();
+                    const owner = Array.from(document.querySelectorAll('ytd-video-owner-renderer a[href]'), hrefOf);
 
-                    document.querySelectorAll('ytd-comment-view-model:not([data-ytkit-enhanced]), ytd-comment-renderer:not([data-ytkit-enhanced])').forEach(comment => {
-                        comment.dataset.ytkitEnhanced = '1';
-
-                        // Creator/OP detection
+                    document.querySelectorAll('ytd-comment-view-model, ytd-comment-renderer').forEach(comment => {
                         const authorEl = comment.querySelector('#author-text');
-                        const authorName = authorEl?.textContent?.trim().replace(/^@/, '') || '';
-                        const hasBadge = comment.querySelector('ytd-author-comment-badge-renderer');
-                        if (hasBadge || (channelName && authorName && channelName.includes(authorName))) {
+                        const author = hrefOf(authorEl);
+                        const shown = shownCommentKey(comment);
+                        if (comment.dataset.ytkitEnhanced === shown) return;
+                        comment.dataset.ytkitEnhanced = shown;
+                        delete comment.dataset.ytkitCreator;
+                        comment.querySelectorAll('.ytkit-comment-role-badge, .ytkit-heat-indicator').forEach(el => el.remove());
+
+                        // Verified commenters get the same badge element. Only
+                        // the channel the video belongs to has it marked.
+                        const hasBadge = comment.querySelector('ytd-author-comment-badge-renderer[creator]');
+                        if (hasBadge || (author && owner.includes(author))) {
                             comment.dataset.ytkitCreator = '1';
-                            if (!hasBadge && authorEl && !authorEl.parentElement?.querySelector('.ytkit-comment-role-badge')) {
+                            if (!hasBadge) {
                                 const roleBadge = document.createElement('span');
                                 roleBadge.className = 'ytkit-comment-role-badge';
                                 roleBadge.textContent = t('commentCreatorBadge', 'OP');
@@ -10798,7 +10805,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         const count = this._parseVoteCount(voteText);
                         if (count >= 1000) {
                             const timeEl = comment.querySelector('#published-time-text, .published-time-text');
-                            if (timeEl && !comment.querySelector('.ytkit-heat-indicator')) {
+                            if (timeEl) {
                                 const heat = document.createElement('span');
                                 heat.className = 'ytkit-heat-indicator';
                                 heat.setAttribute('translate', 'no');
@@ -22431,6 +22438,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 const query = this._getDisplayQuery();
                 const loweredQuery = query.toLowerCase();
+                // The comments can be re-sorted before the next search.
+                if (!loweredQuery) this._textCache = null;
                 const threads = this._getThreads();
                 let visible = 0;
 
@@ -23982,16 +23991,21 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const videoId = getVideoId();
                 let giveUpAt = Date.now() + 30000;
                 let until = 0;
+                let wasHidden = false;
                 const check = () => {
                     if (this._keptOnFor === videoId) return;
                     const toggle = document.querySelector('.ytp-autonav-toggle-button');
                     if (toggle) {
                         until ||= Date.now() + 10000;
                         if (toggle.getAttribute('aria-checked') === 'true') toggle.click();
-                    } else if (document.hidden) {
-                        // YouTube may not draw the player until the tab is looked at.
+                    } else if (document.hidden || wasHidden) {
+                        // YouTube may not draw the player until the tab is looked
+                        // at, and the browser runs a hidden tab's timers about
+                        // once a minute. The 30 seconds count from the first
+                        // check with the tab in view.
                         giveUpAt = Date.now() + 30000;
                     }
+                    wasHidden = document.hidden;
                     if (Date.now() < (until || giveUpAt)) this._checkTimer = setTimeout(check, 500);
                 };
                 check();
@@ -25855,9 +25869,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _appendName(author, name) {
-                if (!author || !author.isConnected || !name) return;
+                if (!author?.isConnected) return;
                 const target = author.querySelector('#author-text') || author;
                 let span = target.querySelector('span[data-ytkit-name]');
+                if (!name) {
+                    span?.remove();
+                    return;
+                }
                 if (!span) {
                     span = document.createElement('span');
                     span.style.cssText = 'margin-left:4px;color:var(--yt-sys-color-baseline--text-secondary,var(--yt-spec-text-secondary));font-size:0.9em;';
@@ -25874,7 +25892,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!waiters) return;
                 this._pendingAuthors.delete(authorKey);
                 if (!name) return;
-                waiters.forEach((author) => this._appendName(author, name));
+                waiters.forEach((author) => {
+                    // The link can be another commenter's by now.
+                    if (this._normalizeAuthorKey(author) === authorKey) this._appendName(author, name);
+                });
             },
 
             _processAuthor(author, decode) {
@@ -25883,10 +25904,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!authorKey) return;
 
                 const cachedName = this._nameMap?.get(authorKey);
-                if (cachedName) {
-                    this._appendName(author, cachedName);
-                    return;
-                }
+                this._appendName(author, cachedName);
+                if (cachedName) return;
 
                 const pending = this._pendingAuthors?.get(authorKey);
                 if (pending) {
@@ -27662,6 +27681,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _scopedRuleActive: false,
             _translator: null,
             _translatorKey: '',
+            _translations: new WeakMap(),
             _COMMENT_SELECTOR: 'ytd-comment-view-model, ytd-comment-renderer',
 
             _hasTranslatorApi() {
@@ -27683,6 +27703,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     html:not([dark]) .ytkit-ct-btn{color:var(--yt-spec-text-secondary,#606060);}
                     html:not([dark]) .ytkit-ct-btn:hover{color:var(--yt-spec-text-primary,#0f0f0f);}
                     .ytkit-ct-btn[disabled]{opacity:0.6;cursor:default;text-decoration:none;}
+                    .ytkit-ct-text{display:block;overflow-wrap:anywhere;}
+                    .ytkit-ct-text[hidden]{display:none;}
+                    #content-text[data-ytkit-ct-off][data-ytkit-ct-off]{display:none !important;}
                 `, this.id, true);
             },
 
@@ -27716,19 +27739,36 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return instance;
             },
 
+            // The translation gets an element of its own. Once anything else
+            // writes into YouTube's text element, YouTube stops updating it:
+            // after a new sort it kept showing the old comment's translation,
+            // and its links and emoji were gone for good.
+            _showTranslation(node, view, button, shown) {
+                if (shown) {
+                    const own = getComputedStyle(node);
+                    for (const name of ['color', 'font', 'letterSpacing', 'whiteSpace']) view.style[name] = own[name];
+                }
+                node.toggleAttribute('data-ytkit-ct-off', shown);
+                view.hidden = !shown;
+                button.textContent = shown
+                    ? t('commentTranslateShowOriginal', 'Show original')
+                    : t('commentTranslateAction', 'Translate');
+            },
+
+            // Back to the comment as YouTube drew it.
+            _release(comment) {
+                comment.querySelectorAll('.ytkit-ct-btn, .ytkit-ct-text').forEach((el) => el.remove());
+                this._contentNode(comment)?.removeAttribute('data-ytkit-ct-off');
+                this._translations.delete(comment);
+                delete comment.dataset.ytkitCtReady;
+            },
+
             async _toggle(comment, button) {
                 const node = this._contentNode(comment);
                 if (!node) return;
-                if (comment.dataset.ytkitCtShowing === '1') {
-                    node.textContent = comment.dataset.ytkitCtOriginal || node.textContent;
-                    comment.dataset.ytkitCtShowing = '0';
-                    button.textContent = t('commentTranslateAction', 'Translate');
-                    return;
-                }
-                if (comment.dataset.ytkitCtTranslated) {
-                    comment.dataset.ytkitCtShowing = '1';
-                    node.textContent = comment.dataset.ytkitCtTranslated;
-                    button.textContent = t('commentTranslateShowOriginal', 'Show original');
+                const made = this._translations.get(comment);
+                if (made) {
+                    this._showTranslation(node, made, button, made.hidden);
                     return;
                 }
                 if (!this._hasTranslatorApi()) {
@@ -27740,6 +27780,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!original.trim()) return;
                 button.textContent = t('commentTranslating', 'Translating…');
                 button.disabled = true;
+                const asked = shownCommentKey(comment);
                 try {
                     const target = this._targetLanguage();
                     const source = this._detectLanguage(original) || 'auto';
@@ -27747,14 +27788,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (!translator) throw new Error('Translator factory returned no instance');
                     const result = String(await translator.translate(original) || '');
                     if (!result) throw new Error('Empty translation');
-                    if (!comment.isConnected || !node.isConnected) return;
-                    // The original is never destroyed — it is restored verbatim
-                    // by the toggle above.
-                    comment.dataset.ytkitCtOriginal = original;
-                    comment.dataset.ytkitCtTranslated = result;
-                    comment.dataset.ytkitCtShowing = '1';
-                    node.textContent = result;
-                    button.textContent = t('commentTranslateShowOriginal', 'Show original');
+                    if (!comment.isConnected || !node.isConnected || !button.isConnected) return;
+                    // Another comment may have taken this one's place.
+                    if (shownCommentKey(comment) !== asked) return;
+                    const view = document.createElement('span');
+                    view.className = 'ytkit-ct-text';
+                    view.dir = 'auto';
+                    view.textContent = result;
+                    node.parentElement?.insertBefore(view, node.nextSibling);
+                    this._translations.set(comment, view);
+                    this._showTranslation(node, view, button, true);
                     button.disabled = false;
                 } catch (e) {
                     button.textContent = t('commentTranslateFailed', 'Translation failed');
@@ -27765,12 +27808,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             _decorate(comment) {
                 if (!(comment instanceof HTMLElement)) return;
-                if (comment.dataset.ytkitCtReady === '1') return;
+                const shown = shownCommentKey(comment);
+                if (comment.dataset.ytkitCtReady === shown) return;
+                if (comment.dataset.ytkitCtReady) this._release(comment);
                 const node = this._contentNode(comment);
                 if (!node) return;
                 const text = (node.textContent || '').trim();
                 if (text.length < 12) return;               // too short to detect reliably
-                comment.dataset.ytkitCtReady = '1';
+                comment.dataset.ytkitCtReady = shown;
                 // Only offer the link where it would do something: a comment
                 // already in the target language does not need translating.
                 const detected = this._detectLanguage(text);
@@ -27815,18 +27860,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._translator?.destroy?.();
                 this._translator = null;
                 this._translatorKey = '';
-                document.querySelectorAll('.ytkit-ct-btn').forEach((el) => el.remove());
-                document.querySelectorAll('[data-ytkit-ct-ready]').forEach((comment) => {
-                    // Put every translated comment back before letting go.
-                    if (comment.dataset.ytkitCtShowing === '1' && comment.dataset.ytkitCtOriginal) {
-                        const node = this._contentNode(comment);
-                        if (node) node.textContent = comment.dataset.ytkitCtOriginal;
-                    }
-                    delete comment.dataset.ytkitCtReady;
-                    delete comment.dataset.ytkitCtShowing;
-                    delete comment.dataset.ytkitCtOriginal;
-                    delete comment.dataset.ytkitCtTranslated;
-                });
+                document.querySelectorAll('[data-ytkit-ct-ready]').forEach((comment) => this._release(comment));
                 this._styleElement?.remove();
                 this._styleElement = null;
             }

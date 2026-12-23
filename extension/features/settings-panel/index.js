@@ -1657,6 +1657,19 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             return visible || key;
         }
 
+        // A dropdown goes blank on a value it has no entry for, such as a speed
+        // of 1.35 set in the popup. That value gets an entry of its own.
+        function showSelectValue(select, value) {
+            const wanted = String(value ?? '');
+            select.value = wanted;
+            if (select.value === wanted || wanted === '') return;
+            const option = document.createElement('option');
+            option.value = wanted;
+            option.textContent = wanted;
+            select.appendChild(option);
+            select.value = wanted;
+        }
+
         // Put `value` on a card's own control and fire the event a person's edit
         // fires, so the control's handler below does what an edit does:
         // conflicts, parent re-init, save, repaint. Returns the control, or null
@@ -1682,7 +1695,7 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             }
             const select = byId('ytkit-select-');
             if (select) {
-                select.value = String(value ?? '');
+                showSelectValue(select, value);
                 return fire(select, 'input');
             }
             // A slider stops at its ends and a color input can't hold "" (no
@@ -4885,7 +4898,7 @@ function buildSettingsPanel() {
                     if (switchEl) switchEl.classList.toggle('active', toggle.checked);
                 }
                 const select = document.getElementById(`ytkit-select-${feature.id}`);
-                if (select) select.value = String(value ?? '');
+                if (select) showSelectValue(select, value);
                 const range = document.getElementById(`ytkit-range-${feature.id}`);
                 if (range) {
                     const shown = value ?? range.min;
@@ -5834,6 +5847,7 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
                 option.selected = optionDef.value === currentValue;
                 select.appendChild(option);
             }
+            showSelectValue(select, currentValue);
 
             const chrome = document.createElement('span');
             chrome.className = 'ytkit-select-shell-chrome';
@@ -7045,7 +7059,7 @@ function attachUIEventListeners() {
                     }
                 }
 
-                const selectedText = e.target.options[e.target.selectedIndex].text;
+                const selectedText = e.target.options[e.target.selectedIndex]?.text ?? rawValue;
                 const contextValue = doc.querySelector(
                     `.ytkit-pane-context-value[data-feature-id="${featureId}"]`
                 );
@@ -7139,6 +7153,7 @@ function attachUIEventListeners() {
             buildSettingsPanel,
             buildFeatureCard,
             updateAllToggleStates,
+            showSelectValue,
             attachUIEventListeners
         };
     }

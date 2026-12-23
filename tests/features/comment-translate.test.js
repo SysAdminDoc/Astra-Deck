@@ -27,6 +27,7 @@ function asElement(node) {
 
 function commentNode(text) {
     const content = fakeNode({ tag: 'yt-attributed-string', text });
+    content.toggleAttribute = (name, on) => (on ? content.setAttribute(name, '') : content.removeAttribute(name));
     const parent = fakeNode({ tag: 'div' });
     let inserted = null;
     parent.insertBefore = (node) => { inserted = node; return node; };
@@ -47,6 +48,7 @@ function build(extra = {}) {
             }
         }),
         injectStyle: () => fakeNode({ tag: 'style' }),
+        getComputedStyle: () => ({}),
         navigator: { language: 'en-GB' },
         getFeatureById: () => null,
         DebugManager: { log() {} },
@@ -119,23 +121,28 @@ test('translating preserves the original and toggles back to it', async () => {
     feature._hasTranslatorApi = () => true;
     feature._translator_ = async () => ({ translate: async (s) => `EN(${s})` });
 
-    const { comment, content } = commentNode('Ceci est un commentaire.');
+    const parts = commentNode('Ceci est un commentaire.');
+    const { comment, content } = parts;
     const button = fakeNode({ tag: 'button' });
 
     await feature._toggle(comment, button);
-    assert.equal(content.textContent, 'EN(Ceci est un commentaire.)');
-    assert.equal(comment.dataset.ytkitCtOriginal, 'Ceci est un commentaire.');
+    const view = parts.inserted;
+    assert.equal(view.textContent, 'EN(Ceci est un commentaire.)');
+    assert.equal(view.hidden, false);
+    assert.equal(content.textContent, 'Ceci est un commentaire.', 'YouTube\'s own text is never written to');
+    assert.equal(content.hasAttribute('data-ytkit-ct-off'), true);
     assert.equal(button.textContent, 'Show original');
 
     await feature._toggle(comment, button);
-    assert.equal(content.textContent, 'Ceci est un commentaire.', 'the original must come back verbatim');
+    assert.equal(view.hidden, true);
+    assert.equal(content.hasAttribute('data-ytkit-ct-off'), false, 'the original must come back');
     assert.equal(button.textContent, 'Translate');
 
     // Second translation is served from the cache, not re-translated.
     let calls = 0;
     feature._translator_ = async () => { calls += 1; return { translate: async () => 'x' }; };
     await feature._toggle(comment, button);
-    assert.equal(content.textContent, 'EN(Ceci est un commentaire.)');
+    assert.equal(view.hidden, false);
     assert.equal(calls, 0, 'a re-toggle must not spend another translation');
 });
 
@@ -163,7 +170,7 @@ test('a failed translation leaves the comment readable', async () => {
 
     assert.equal(button.textContent, 'Translation failed');
     assert.equal(content.textContent, 'Questo è un commento.');
-    assert.equal(comment.dataset.ytkitCtTranslated, undefined);
+    assert.equal(content.hasAttribute('data-ytkit-ct-off'), false);
 });
 
 test('one translator instance is reused across comments per language pair', () => {
@@ -175,13 +182,11 @@ test('one translator instance is reused across comments per language pair', () =
         'switching language pairs must release the previous model');
 });
 
-test('teardown restores every comment it rewrote', () => {
-    const start = sources.ytkit.indexOf("id: 'commentTranslate'");
-    const block = sources.ytkit.slice(start, start + 11000);
-    const destroyAt = block.indexOf('destroy() {');
-    const destroy = block.slice(destroyAt, destroyAt + 1800);
-    assert.match(destroy, /node\.textContent = comment\.dataset\.ytkitCtOriginal/,
-        'disabling the feature must not leave translated text on the page');
-    assert.match(destroy, /this\._translator\?\.destroy\?\.\(\)/);
-    assert.match(destroy, /delete comment\.dataset\.ytkitCtTranslated/);
+test('teardown lets go of the translator', () => {
+    let released = 0;
+    const feature = build({ appState: { settings: {} }, removeNavigateRule() {} });
+    feature._translator = { destroy() { released += 1; } };
+    feature.destroy();
+    assert.equal(released, 1);
+    assert.equal(feature._translator, null);
 });

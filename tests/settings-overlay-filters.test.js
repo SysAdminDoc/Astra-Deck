@@ -301,7 +301,7 @@ function resetHarness({ settings, defaults, features, controls, shareDefaults = 
     runtime.attachUIEventListeners();
 
     const { resetSingleSetting } = loadPanelDeclarations([
-        'settingDisplayName', 'driveCardControl', 'resetSingleSetting'
+        'settingDisplayName', 'showSelectValue', 'driveCardControl', 'resetSingleSetting'
     ], {
         appState,
         settingsManager,
@@ -651,6 +651,17 @@ test('a settings echo leaves a text box alone while it is being typed in', () =>
     syncSettingsPanelControls();
     assert.equal(input.value, 'en, es, spanish');
     assert.deepEqual([...input._ytkitGoodTexts], ['de'], 'leaving the box goes back to what was set elsewhere');
+
+    // The popup can pick a value the box went through on its way here.
+    input._ytkitGoodTexts = ['en', 'en, es'];
+    settings.commentLanguageAllowlist = 'en';
+    syncSettingsPanelControls();
+    assert.deepEqual([...input._ytkitGoodTexts], ['en'], 'what the popup set wins over what was typed before it');
+
+    input._ytkitGoodTexts = ['en', 'en, es, '];
+    settings.commentLanguageAllowlist = 'en, es';
+    syncSettingsPanelControls();
+    assert.deepEqual([...input._ytkitGoodTexts], ['en', 'en, es, '], 'its own save, trimmed, is not a change from elsewhere');
     delete input._ytkitGoodTexts;
     settings.commentLanguageAllowlist = 'fr';
     syncSettingsPanelControls();

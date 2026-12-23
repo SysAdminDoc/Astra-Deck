@@ -2003,6 +2003,69 @@ test('undoing a reset brings back a number past the end of its slider, and says 
     });
 });
 
+// A real dropdown holds only values it has an entry for, and goes blank on others.
+function realSelect(select) {
+    let shown = String(select.children.find((option) => option.selected)?.value ?? select.value ?? '');
+    const has = (value) => select.children.some((option) => option.value === value);
+    Object.defineProperty(select, 'value', {
+        configurable: true, get: () => (has(shown) ? shown : ''), set: (next) => { shown = String(next); if (!has(shown)) shown = '\0'; }
+    });
+    Object.defineProperty(select, 'options', { configurable: true, get: () => select.children });
+    Object.defineProperty(select, 'selectedIndex', {
+        configurable: true, get: () => select.children.findIndex((option) => option.value === shown)
+    });
+}
+
+test('undoing a reset brings back a dropdown value that is not in its list', async () => {
+    const { loadFeature, loadDeclarations } = require('../helpers/monolith');
+    const { normalizeSelectOptions } = loadDeclarations(['normalizeSelectOptions'], {});
+    const speed = loadFeature('persistentSpeed');
+    const perRow = loadFeature('videosPerRow');
+    for (const feature of [speed, perRow]) { feature.init = () => {}; feature.destroy = () => {}; }
+    const saved = { persistentSpeedValue: 1.35, videosPerRow: 2 };
+    const defaults = { ...require('../../extension/default-settings.json') };
+    const settings = { ...defaults, ...saved };
+    const toasts = [];
+    await buildRealPanel([speed, perRow], settings, {
+        deps: {
+            normalizeSelectOptions,
+            settingsManager: { defaults, save: async () => ({ ok: true }) },
+            showToast: (_message, _color, options) => toasts.push(options)
+        },
+        async act(doc, runtime) {
+            runtime.attachUIEventListeners();
+            doc.body.classList.add(PANEL_OPEN_CLASS);
+            const card = (id) => doc.querySelectorAll('.ytkit-feature-card').find((node) => node.dataset.featureId === id);
+            for (const [id, key] of [['persistentSpeed', 'persistentSpeedValue'], ['videosPerRow', 'videosPerRow']]) {
+                const select = card(id).querySelector('.ytkit-select');
+                realSelect(select);
+                select.dispatchEvent = (event) => {
+                    for (const handler of doc.listeners.get('input')) handler({ type: event.type, target: select });
+                    return true;
+                };
+                runtime.showSelectValue(select, saved[key]);
+                assert.equal(select.value, String(saved[key]), `${key} shows what is saved`);
+
+                const chip = card(id).querySelector('.ytkit-card-reset');
+                for (const handler of doc.getElementById('ytkit-settings-panel').listeners.get('click')) {
+                    handler({ type: 'click', target: chip, preventDefault() {}, stopPropagation() {} });
+                }
+                assert.equal(settings[key], defaults[key], key);
+                await new Promise((resolve) => setTimeout(resolve));
+                // A panel opened after the reset has no entry for the old value.
+                const own = select.children.findIndex((option) => option.value === String(saved[key]));
+                select.children.splice(own, 1);
+                toasts.at(-1).action.onClick();
+                assert.strictEqual(settings[key], saved[key], `${key} comes back as the number it was`);
+                assert.equal(select.value, String(saved[key]));
+                const entries = select.children.length;
+                runtime.showSelectValue(select, saved[key]);
+                assert.equal(select.children.length, entries, 'the extra entry is added once');
+            }
+        }
+    });
+});
+
 test('changing one of those rows reaches a feature that is already running', () => {
     const calls = [];
     const parents = {

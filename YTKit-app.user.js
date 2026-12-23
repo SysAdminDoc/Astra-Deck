@@ -141,6 +141,9 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 	const findCommentsRoot = typeof globalThis.YTKitCore?.findCommentsRoot === 'function'
 		? globalThis.YTKitCore.findCommentsRoot
 		: (doc = document) => doc.querySelector('ytd-comments#comments');
+	const shownCommentKey = typeof globalThis.YTKitCore?.shownCommentKey === 'function'
+		? globalThis.YTKitCore.shownCommentKey
+		: (comment) => comment.querySelector('#published-time-text a')?.getAttribute('href') || '-';
 	const setCustomHighlight = typeof globalThis.YTKitCore?.setCustomHighlight === 'function'
 		? globalThis.YTKitCore.setCustomHighlight
 		: () => false;
@@ -5565,14 +5568,14 @@ const STORAGE_KEYS = Object.freeze({
 				const typed = input._ytkitGoodTexts;
 				if (!typed) {
 					if (input.value !== nextValue) input.value = nextValue;
-				} else if (!typed.some((text) => text === nextValue || text.replace(/^[\s,]+|[\s,]+$/g, '') === nextValue)) {
+				} else if (![typed.at(-1), typed.at(-1).replace(/^[\s,]+|[\s,]+$/g, '')].includes(nextValue)) {
 					input._ytkitGoodTexts = [nextValue];
 				}
 			}
 			const select = card.querySelector('.ytkit-select');
 			if (select) {
 				const nextValue = String(appState.settings[getFeatureSettingKey(feature)] ?? select.value);
-				if (select.value !== nextValue) select.value = nextValue;
+				if (select.value !== nextValue) getSettingsPanelRuntime()?.showSelectValue(select, nextValue);
 			}
 			const range = card.querySelector('.ytkit-range');
 			if (range) {
@@ -7688,16 +7691,20 @@ const STORAGE_KEYS = Object.freeze({
 				const css = `ytd-comment-view-model[data-ytkit-creator],ytd-comment-renderer[data-ytkit-creator]{border-left:3px solid rgba(245,158,11,0.52)!important;background:linear-gradient(90deg,rgba(245,158,11,0.1),rgba(245,158,11,0.02) 26%,transparent 56%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.03)!important}ytd-comment-view-model[data-ytkit-creator] #author-text,ytd-comment-renderer[data-ytkit-creator] #author-text{color:rgba(255,244,219,0.98)!important}.ytkit-comment-role-badge{display:inline-flex;align-items:center;justify-content:center;min-height:18px;padding:0 7px;margin-left:6px;border-radius:10px;border:1px solid rgba(245,158,11,0.18);background:rgba(245,158,11,0.12);color:rgba(255,239,204,0.96);font-size:9px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;vertical-align:middle}.ytkit-heat-indicator{display:inline-flex;align-items:center;gap:6px;min-height:22px;padding:0 8px;border-radius:10px;margin-left:8px;vertical-align:middle;font-size:10px;font-weight:700;letter-spacing:0.02em;line-height:1;border:1px solid rgba(255,255,255,0.08);font-variant-numeric:tabular-nums}.ytkit-heat-indicator::before{content:'';width:6px;height:6px;border-radius:10px;background:currentColor;box-shadow:0 0 10px currentColor;opacity:0.88}.ytkit-heat-hot{color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.18)}.ytkit-heat-fire{color:#fda4af;background:linear-gradient(180deg,rgba(251,113,133,0.18),rgba(244,63,94,0.1));border-color:rgba(244,63,94,0.22);box-shadow:0 0 0 1px rgba(244,63,94,0.05)}.ytkit-comment-replies-tools{display:flex;justify-content:flex-end;margin:4px 0 8px;padding-left:12px}.ytkit-comment-replies-toggle{display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.035);color:rgba(255,255,255,0.86);cursor:pointer;touch-action:manipulation;transition:border-color 160ms ease,background 160ms ease,color 160ms ease,transform 160ms ease}.ytkit-comment-replies-toggle:hover{border-color:rgba(var(--ytkit-accent-rgb),0.18);background:rgba(var(--ytkit-accent-rgb),0.1);color:rgba(255,255,255,0.96);transform:translateY(-1px)}.ytkit-comment-replies-toggle:focus-visible{outline:2px solid rgba(var(--ytkit-accent-rgb),0.4);outline-offset:2px}.ytkit-comment-replies-toggle-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:10px;background:rgba(255,255,255,0.06);flex-shrink:0}.ytkit-comment-replies-toggle-icon svg{width:14px;height:14px;transition:transform 160ms ease}.ytkit-comment-replies-toggle[data-state="expanded"] .ytkit-comment-replies-toggle-icon svg{transform:rotate(90deg)}.ytkit-comment-replies-toggle[data-state="collapsed"] .ytkit-comment-replies-toggle-icon svg{transform:rotate(0deg)}.ytkit-comment-replies-toggle-copy{display:grid;gap:2px;min-width:0;text-align:left}.ytkit-comment-replies-toggle-label{font-size:11px;font-weight:700;line-height:1}.ytkit-comment-replies-toggle-meta{color:rgba(255,255,255,0.58);font-size:10px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}html:not([dark]) .ytkit-comment-replies-toggle{border-color:rgba(15,23,42,0.14);background:rgba(15,23,42,0.04);color:#17202b}html:not([dark]) .ytkit-comment-replies-toggle:hover{border-color:rgba(15,23,42,0.24);background:rgba(15,23,42,0.08);color:#0f172a}html:not([dark]) .ytkit-comment-replies-toggle-icon{background:rgba(15,23,42,0.06)}html:not([dark]) .ytkit-comment-replies-toggle-meta{color:#566170}ytd-comment-replies-renderer[data-ytkit-replies-collapsed="1"] #expanded-threads,ytd-comment-replies-renderer[data-ytkit-replies-collapsed="1"] #expander-contents{display:none!important}@media (max-width:720px){.ytkit-comment-replies-tools{justify-content:stretch;padding-left:0}.ytkit-comment-replies-toggle{width:100%;justify-content:space-between}}`;
 				this._styleElement = injectStyle(css, this.id, true);
 				const processCommentEnhancements = () => {
-					const channelEl = document.querySelector('#owner ytd-video-owner-renderer #channel-name a, ytd-video-owner-renderer #channel-name yt-formatted-string a');
-					const channelName = channelEl?.textContent?.trim() || '';
-					document.querySelectorAll('ytd-comment-view-model:not([data-ytkit-enhanced]), ytd-comment-renderer:not([data-ytkit-enhanced])').forEach(comment => {
-						comment.dataset.ytkitEnhanced = '1';
+					const hrefOf = (link) => (link?.getAttribute('href') || '').toLowerCase();
+					const owner = Array.from(document.querySelectorAll('ytd-video-owner-renderer a[href]'), hrefOf);
+					document.querySelectorAll('ytd-comment-view-model, ytd-comment-renderer').forEach(comment => {
 						const authorEl = comment.querySelector('#author-text');
-						const authorName = authorEl?.textContent?.trim().replace(/^@/, '') || '';
-						const hasBadge = comment.querySelector('ytd-author-comment-badge-renderer');
-						if (hasBadge || (channelName && authorName && channelName.includes(authorName))) {
+						const author = hrefOf(authorEl);
+						const shown = shownCommentKey(comment);
+						if (comment.dataset.ytkitEnhanced === shown) return;
+						comment.dataset.ytkitEnhanced = shown;
+						delete comment.dataset.ytkitCreator;
+						comment.querySelectorAll('.ytkit-comment-role-badge, .ytkit-heat-indicator').forEach(el => el.remove());
+						const hasBadge = comment.querySelector('ytd-author-comment-badge-renderer[creator]');
+						if (hasBadge || (author && owner.includes(author))) {
 							comment.dataset.ytkitCreator = '1';
-							if (!hasBadge && authorEl && !authorEl.parentElement?.querySelector('.ytkit-comment-role-badge')) {
+							if (!hasBadge) {
 								const roleBadge = document.createElement('span');
 								roleBadge.className = 'ytkit-comment-role-badge';
 								roleBadge.textContent = t('commentCreatorBadge', 'OP');
@@ -7710,7 +7717,7 @@ const STORAGE_KEYS = Object.freeze({
 						const count = this._parseVoteCount(voteText);
 						if (count >= 1000) {
 							const timeEl = comment.querySelector('#published-time-text, .published-time-text');
-							if (timeEl && !comment.querySelector('.ytkit-heat-indicator')) {
+							if (timeEl) {
 								const heat = document.createElement('span');
 								heat.className = 'ytkit-heat-indicator';
 								heat.setAttribute('translate', 'no');
@@ -17029,6 +17036,7 @@ const STORAGE_KEYS = Object.freeze({
 				if (!this._input) return;
 				const query = this._getDisplayQuery();
 				const loweredQuery = query.toLowerCase();
+				if (!loweredQuery) this._textCache = null;
 				const threads = this._getThreads();
 				let visible = 0;
 				threads.forEach(thread => {
@@ -18097,15 +18105,17 @@ const STORAGE_KEYS = Object.freeze({
 				const videoId = getVideoId();
 				let giveUpAt = Date.now() + 30000;
 				let until = 0;
+				let wasHidden = false;
 				const check = () => {
 					if (this._keptOnFor === videoId) return;
 					const toggle = document.querySelector('.ytp-autonav-toggle-button');
 					if (toggle) {
 						until ||= Date.now() + 10000;
 						if (toggle.getAttribute('aria-checked') === 'true') toggle.click();
-					} else if (document.hidden) {
+					} else if (document.hidden || wasHidden) {
 						giveUpAt = Date.now() + 30000;
 					}
+					wasHidden = document.hidden;
 					if (Date.now() < (until || giveUpAt)) this._checkTimer = setTimeout(check, 500);
 				};
 				check();
@@ -19530,9 +19540,13 @@ const STORAGE_KEYS = Object.freeze({
 				}
 			},
 			_appendName(author, name) {
-				if (!author || !author.isConnected || !name) return;
+				if (!author?.isConnected) return;
 				const target = author.querySelector('#author-text') || author;
 				let span = target.querySelector('span[data-ytkit-name]');
+				if (!name) {
+					span?.remove();
+					return;
+				}
 				if (!span) {
 					span = document.createElement('span');
 					span.style.cssText = 'margin-left:4px;color:var(--yt-sys-color-baseline--text-secondary,var(--yt-spec-text-secondary));font-size:0.9em;';
@@ -19547,17 +19561,17 @@ const STORAGE_KEYS = Object.freeze({
 				if (!waiters) return;
 				this._pendingAuthors.delete(authorKey);
 				if (!name) return;
-				waiters.forEach((author) => this._appendName(author, name));
+				waiters.forEach((author) => {
+					if (this._normalizeAuthorKey(author) === authorKey) this._appendName(author, name);
+				});
 			},
 			_processAuthor(author, decode) {
 				if (!(author instanceof HTMLAnchorElement) || !author.href) return;
 				const authorKey = this._normalizeAuthorKey(author);
 				if (!authorKey) return;
 				const cachedName = this._nameMap?.get(authorKey);
-				if (cachedName) {
-					this._appendName(author, cachedName);
-					return;
-				}
+				this._appendName(author, cachedName);
+				if (cachedName) return;
 				const pending = this._pendingAuthors?.get(authorKey);
 				if (pending) {
 					pending.add(author);
@@ -21065,6 +21079,7 @@ const STORAGE_KEYS = Object.freeze({
 			_scopedRuleActive: false,
 			_translator: null,
 			_translatorKey: '',
+			_translations: new WeakMap(),
 			_COMMENT_SELECTOR: 'ytd-comment-view-model, ytd-comment-renderer',
 			_hasTranslatorApi() {
 				return typeof window.Translator !== 'undefined'
@@ -21077,7 +21092,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_ensureStyles() {
 				if (this._styleElement) return;
-				this._styleElement = injectStyle(`.ytkit-ct-btn{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:0;border:0;background:none;color:var(--yt-spec-text-secondary,#aaa);font:600 12px/1.4 'Roboto',system-ui;cursor:pointer;text-transform:none}.ytkit-ct-btn:hover{color:var(--yt-spec-text-primary,#fff);text-decoration:underline}html:not([dark]) .ytkit-ct-btn{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-ct-btn:hover{color:var(--yt-spec-text-primary,#0f0f0f)}.ytkit-ct-btn[disabled]{opacity:0.6;cursor:default;text-decoration:none}`, this.id, true);
+				this._styleElement = injectStyle(`.ytkit-ct-btn{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:0;border:0;background:none;color:var(--yt-spec-text-secondary,#aaa);font:600 12px/1.4 'Roboto',system-ui;cursor:pointer;text-transform:none}.ytkit-ct-btn:hover{color:var(--yt-spec-text-primary,#fff);text-decoration:underline}html:not([dark]) .ytkit-ct-btn{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-ct-btn:hover{color:var(--yt-spec-text-primary,#0f0f0f)}.ytkit-ct-btn[disabled]{opacity:0.6;cursor:default;text-decoration:none}.ytkit-ct-text{display:block;overflow-wrap:anywhere}.ytkit-ct-text[hidden]{display:none}#content-text[data-ytkit-ct-off][data-ytkit-ct-off]{display:none!important}`, this.id, true);
 			},
 			_detectLanguage(text) {
 				const filter = getFeatureById('commentFilterManager');
@@ -21102,19 +21117,29 @@ const STORAGE_KEYS = Object.freeze({
 				this._translatorKey = key;
 				return instance;
 			},
+			_showTranslation(node, view, button, shown) {
+				if (shown) {
+					const own = getComputedStyle(node);
+					for (const name of ['color', 'font', 'letterSpacing', 'whiteSpace']) view.style[name] = own[name];
+				}
+				node.toggleAttribute('data-ytkit-ct-off', shown);
+				view.hidden = !shown;
+				button.textContent = shown
+					? t('commentTranslateShowOriginal', 'Show original')
+					: t('commentTranslateAction', 'Translate');
+			},
+			_release(comment) {
+				comment.querySelectorAll('.ytkit-ct-btn, .ytkit-ct-text').forEach((el) => el.remove());
+				this._contentNode(comment)?.removeAttribute('data-ytkit-ct-off');
+				this._translations.delete(comment);
+				delete comment.dataset.ytkitCtReady;
+			},
 			async _toggle(comment, button) {
 				const node = this._contentNode(comment);
 				if (!node) return;
-				if (comment.dataset.ytkitCtShowing === '1') {
-					node.textContent = comment.dataset.ytkitCtOriginal || node.textContent;
-					comment.dataset.ytkitCtShowing = '0';
-					button.textContent = t('commentTranslateAction', 'Translate');
-					return;
-				}
-				if (comment.dataset.ytkitCtTranslated) {
-					comment.dataset.ytkitCtShowing = '1';
-					node.textContent = comment.dataset.ytkitCtTranslated;
-					button.textContent = t('commentTranslateShowOriginal', 'Show original');
+				const made = this._translations.get(comment);
+				if (made) {
+					this._showTranslation(node, made, button, made.hidden);
 					return;
 				}
 				if (!this._hasTranslatorApi()) {
@@ -21126,6 +21151,7 @@ const STORAGE_KEYS = Object.freeze({
 				if (!original.trim()) return;
 				button.textContent = t('commentTranslating', 'Translating…');
 				button.disabled = true;
+				const asked = shownCommentKey(comment);
 				try {
 					const target = this._targetLanguage();
 					const source = this._detectLanguage(original) || 'auto';
@@ -21133,12 +21159,15 @@ const STORAGE_KEYS = Object.freeze({
 					if (!translator) throw new Error('Translator factory returned no instance');
 					const result = String(await translator.translate(original) || '');
 					if (!result) throw new Error('Empty translation');
-					if (!comment.isConnected || !node.isConnected) return;
-					comment.dataset.ytkitCtOriginal = original;
-					comment.dataset.ytkitCtTranslated = result;
-					comment.dataset.ytkitCtShowing = '1';
-					node.textContent = result;
-					button.textContent = t('commentTranslateShowOriginal', 'Show original');
+					if (!comment.isConnected || !node.isConnected || !button.isConnected) return;
+					if (shownCommentKey(comment) !== asked) return;
+					const view = document.createElement('span');
+					view.className = 'ytkit-ct-text';
+					view.dir = 'auto';
+					view.textContent = result;
+					node.parentElement?.insertBefore(view, node.nextSibling);
+					this._translations.set(comment, view);
+					this._showTranslation(node, view, button, true);
 					button.disabled = false;
 				} catch (e) {
 					button.textContent = t('commentTranslateFailed', 'Translation failed');
@@ -21148,12 +21177,14 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_decorate(comment) {
 				if (!(comment instanceof HTMLElement)) return;
-				if (comment.dataset.ytkitCtReady === '1') return;
+				const shown = shownCommentKey(comment);
+				if (comment.dataset.ytkitCtReady === shown) return;
+				if (comment.dataset.ytkitCtReady) this._release(comment);
 				const node = this._contentNode(comment);
 				if (!node) return;
 				const text = (node.textContent || '').trim();
 				if (text.length < 12) return;
-				comment.dataset.ytkitCtReady = '1';
+				comment.dataset.ytkitCtReady = shown;
 				const detected = this._detectLanguage(text);
 				if (detected && detected === this._targetLanguage()) return;
 				const button = document.createElement('button');
@@ -21193,17 +21224,7 @@ const STORAGE_KEYS = Object.freeze({
 				this._translator?.destroy?.();
 				this._translator = null;
 				this._translatorKey = '';
-				document.querySelectorAll('.ytkit-ct-btn').forEach((el) => el.remove());
-				document.querySelectorAll('[data-ytkit-ct-ready]').forEach((comment) => {
-					if (comment.dataset.ytkitCtShowing === '1' && comment.dataset.ytkitCtOriginal) {
-						const node = this._contentNode(comment);
-						if (node) node.textContent = comment.dataset.ytkitCtOriginal;
-					}
-					delete comment.dataset.ytkitCtReady;
-					delete comment.dataset.ytkitCtShowing;
-					delete comment.dataset.ytkitCtOriginal;
-					delete comment.dataset.ytkitCtTranslated;
-				});
+				document.querySelectorAll('[data-ytkit-ct-ready]').forEach((comment) => this._release(comment));
 				this._styleElement?.remove();
 				this._styleElement = null;
 			}

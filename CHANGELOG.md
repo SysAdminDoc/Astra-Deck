@@ -98,6 +98,14 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - German messages now say "du" everywhere instead of switching to "Sie" in 187 places, Italian words got their missing accents back, and Chinese uses one form of address. Long dashes are gone from the ten translations.
 - Studio Comments no longer redraws every like button about 28 times a second. That kept the browser working for as long as comments were on the page, and the keyboard lost its place on the button.
 - With a lot of features on, a few that kept redrawing themselves could get a dozen others paused until you opened another video. Live Latency Catch-up, Comment Navigator, Playlist Enhancer and Enhanced Channel Info now leave the page alone when nothing changed, and only the feature causing the trouble gets paused.
+- After sorting the comments differently, Comment Handle Revealer no longer leaves the previous commenter's name beside someone else's handle. YouTube reuses the same places in the list for other comments, and Astra now notices.
+- Translated comments keep their links and emoji when you go back to the original, and a translation no longer stays on another person's comment after a new sort.
+- Comment Enhancements marks only the video's own channel as the creator. It used to mark every verified commenter, and also anyone whose handle was part of the channel's name.
+- Highlighted like counts in Comment Enhancements follow their comment when the sort changes.
+- Comment Search no longer searches the comments that were there before a new sort.
+- Disable Autoplay Next Video keeps trying to switch autoplay off in a tab you opened in the background, even after a long while there.
+- Undoing a reset brings back a dropdown value that isn't in its list, instead of leaving the dropdown empty.
+- A setting you change in the toolbar popup is no longer replaced by older text still sitting in the settings panel.
 
 ### Changed
 
