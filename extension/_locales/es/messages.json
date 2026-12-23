@@ -3410,7 +3410,7 @@
     "message": "Avisos de fallos conocidos"
   },
   "feature_feedPrefilter_desc": {
-    "message": "Quita los canales bloqueados antes de que la página los dibuje, así sus tarjetas casi nunca aparecen ni un instante. No afecta a las playlists ni al reproductor."
+    "message": "Quita los canales bloqueados de lo que YouTube carga al desplazarte y al cambiar de página, para que sus tarjetas no aparezcan ni un instante. La primera página que abres se limpia justo después de cargar. No afecta a las playlists ni al reproductor."
   },
   "feature_feedPrefilter_name": {
     "message": "Filtrar feeds antes de mostrarlos"
@@ -5125,7 +5125,7 @@
     "message": "Gestión de cuota de almacenamiento"
   },
   "feature_styledFilterChips_desc": {
-    "message": "Hace más pequeños y ordenados los botones de temas encima de Inicio y Suscripciones."
+    "message": "Da a los botones de temas encima de Inicio y Suscripciones esquinas más rectas, un borde fino y colores más suaves."
   },
   "feature_styledFilterChips_name": {
     "message": "Chips de filtro estilizados"

@@ -3410,7 +3410,7 @@
     "message": "Avisos de falhas conhecidas"
   },
   "feature_feedPrefilter_desc": {
-    "message": "Remove os canais bloqueados antes de a página mostrá-los, então os cards quase nunca aparecem, nem por um instante. Playlists e o player não são afetados."
+    "message": "Remove os canais bloqueados do que o YouTube carrega quando você rola e muda de página, para que os cards não apareçam nem por um instante. A primeira página que você abre é limpa logo depois de carregar. Playlists e o player não são afetados."
   },
   "feature_feedPrefilter_name": {
     "message": "Filtrar Feeds Antes da Renderização"
@@ -5125,7 +5125,7 @@
     "message": "Gerenciamento de Cota de Armazenamento"
   },
   "feature_styledFilterChips_desc": {
-    "message": "Deixa menores e mais organizados os botões de assuntos acima da página inicial e de Inscrições."
+    "message": "Dá aos botões de assuntos acima da página inicial e de Inscrições cantos mais retos, um contorno fino e cores mais suaves."
   },
   "feature_styledFilterChips_name": {
     "message": "Chips de Filtro Estilizados"

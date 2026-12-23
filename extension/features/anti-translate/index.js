@@ -311,7 +311,9 @@
                 // is free, so it goes first.
                 const target = this._textTarget(el);
                 const displayed = String(target.textContent || '').trim();
-                const attribute = el.getAttribute?.('title') || '';
+                // Normalize Clickbait Titles keeps the shouted title there,
+                // which can still be the last video's on a reused row.
+                const attribute = el.hasAttribute?.('data-ytkit-normalized') ? '' : el.getAttribute?.('title') || '';
                 if (attribute && titlesDiffer?.(displayed, attribute)) {
                     this._writeTitle(el, videoId, attribute);
                     return;

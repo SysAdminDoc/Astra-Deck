@@ -21,17 +21,18 @@ const TONE_OF = {
     '#22c55e': 'success',
 };
 
-function harness({ actionToasts, panelOpen = false, onScreen = null, screenReaderNotices } = {}) {
+function harness({ actionToasts, panelOpen = false, onScreen = null, screenReaderNotices, cleanUi = false } = {}) {
     const shown = [];
     const drawnWith = [];
     const announced = [];
     const dismissed = [];
     const settings = actionToasts === undefined ? {} : { actionToasts };
     if (screenReaderNotices !== undefined) settings.globalAriaLiveRegion = screenReaderNotices;
-    const api = loadDeclarations(['isQuietToast', 'showQuietToast', 'showToast'], {
+    const api = loadDeclarations(['isQuietToast', 'showQuietToast', 'announceToast', 'showToast'], {
         appState: { settings },
         document: {
             body: { classList: { contains: (name) => panelOpen && name === 'ytkit-panel-open' } },
+            documentElement: { classList: { contains: (name) => cleanUi && name === 'ytkit-clean-ui' } },
             querySelector: (selector) => (selector === '.ytkit-global-toast' ? onScreen : null),
         },
         inferToastTone: (color) => TONE_OF[String(color).toLowerCase()] || 'neutral',
@@ -132,6 +133,53 @@ test('Screen Reader Notices reads a drawn notice through the standing region, on
     off.showToast('Video hidden', '#6b7280');
     assert.deepEqual(off.announced, []);
     assert.equal(off.drawnWith[0].ariaLive, undefined);
+});
+
+test('a pop-up Compact Clean UI hides is still read out, errors too', () => {
+    const h = harness({ actionToasts: true, cleanUi: true });
+    h.showToast('Video hidden', '#6b7280');
+    h.showToast('Download failed', '#ef4444');
+    assert.deepEqual(h.announced, ['Video hidden', 'Download failed']);
+    assert.deepEqual(h.drawnWith.map((options) => options.ariaLive), ['off', 'off']);
+});
+
+test('an announcement made over an open modal goes inside it', () => {
+    const container = () => ({
+        nodes: [],
+        contains(node) { return this.nodes.includes(node); },
+        appendChild(node) { this.nodes.push(node); node.remove = () => { this.nodes = this.nodes.filter((kid) => kid !== node); }; }
+    });
+    const body = container();
+    const panel = container();
+    const over = container();
+    const open = [];
+    const standing = { id: 'ytkit-aria-live', textContent: '' };
+    body.nodes.push(standing);
+    const { announceA11y } = loadDeclarations(['_a11yLiveRegion', '_a11yClearTimer', 'announceA11y'], {
+        setTimeout: (fn) => { fn(); return 1; },
+        clearTimeout: () => {},
+        document: {
+            createElement: () => ({ style: {}, setAttribute() {}, textContent: '' }),
+            getElementById: () => standing,
+            querySelectorAll: (selector) => (selector === 'dialog:modal' ? open : []),
+            body
+        },
+        DebugManager: { log() {} }
+    });
+    open.push(panel, over);
+    announceA11y('Settings copied');
+    assert.equal(over.nodes[0]?.textContent, 'Settings copied', 'the one on top');
+    assert.equal(standing.textContent, '');
+
+    open.pop();
+    announceA11y('Settings pasted');
+    assert.equal(panel.nodes[0]?.textContent, 'Settings pasted');
+    assert.equal(over.nodes.length, 0);
+
+    open.pop();
+    announceA11y('Panel closed');
+    assert.equal(standing.textContent, 'Panel closed');
+    assert.equal(panel.nodes.length, 0);
 });
 
 test('announcements use the standing region while Screen Reader Notices has one on the page', async () => {

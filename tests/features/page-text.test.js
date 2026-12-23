@@ -105,6 +105,34 @@ test('a shouted title on a current video card is calmed down, and comes back whe
     assert.equal(shouted.link.title, 'from YouTube');
 });
 
+test('turning off the lower of two rewrites hands the words back for the upper one to look at', () => {
+    const run = text('Un titulo');
+    const title = el('yt-formatted-string', {}, run);
+    const undoOriginal = writePageText(title, 'THE TITLE');
+    const undoCalm = writePageText(title, 'The Title');
+    undoOriginal();
+    assert.equal(run.data, 'Un titulo', 'the shouted title it was made from is gone too');
+    undoCalm();
+    assert.equal(run.data, 'Un titulo');
+
+    const undoFirst = writePageText(title, 'THE TITLE');
+    writePageText(title, 'The Title')();
+    assert.equal(run.data, 'THE TITLE', 'the upper one off leaves the lower one alone');
+    undoFirst();
+    assert.equal(run.data, 'Un titulo');
+});
+
+test('a reused row keeps the hover text YouTube gave its new video', () => {
+    const { run, link } = card('INSANE CAR CRASH', { title: 'INSANE CAR CRASH' });
+    const feature = normalizer(link);
+    run.data = 'How to bake bread';
+    link.setAttribute('title', 'How to bake bread');
+    feature._processAll();
+    assert.equal(link.getAttribute('title'), 'How to bake bread');
+    feature.destroy();
+    assert.equal(link.getAttribute('title'), 'How to bake bread');
+});
+
 test('a card reused for another video drops the first one\'s title', () => {
     const { run, link } = card('THE FIRST VIDEO');
     const feature = normalizer(link);
@@ -229,6 +257,25 @@ test('the next video in the tab gets its own count, not the first one\'s', () =>
     page.rules.get('change:preciseViews')();
     page.settle();
     assert.equal(page.run.data, '1,100,042 views');
+});
+
+test('a count that lands after the line does is still picked up, and a missing one isn\'t chased for good', () => {
+    const page = watchPage('1.2M views', 1234567);
+    page.videoId = NEXT;
+    page.rules.get('navigate:preciseViews')();
+    page.run.data = '1.1M views';
+    page.timers.shift()();
+    assert.equal(page.run.data, '1.1M views');
+    page.blocks = [dataBlock(NEXT, 1100042)];
+    page.settle();
+    assert.equal(page.run.data, '1,100,042 views');
+
+    page.videoId = 'bbbbbbbbbbb';
+    page.rules.get('navigate:preciseViews')();
+    page.run.data = '3K views';
+    let looks = 0;
+    while (page.timers.length && looks < 50) { page.timers.shift()(); looks += 1; }
+    assert.equal(looks <= 6, true, `${looks} looks`);
 });
 
 test('a stream\'s watching count is not replaced by its total views', () => {

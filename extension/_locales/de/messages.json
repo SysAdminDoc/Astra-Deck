@@ -3410,7 +3410,7 @@
     "message": "Hinweise zu bekannten Fehlern"
   },
   "feature_feedPrefilter_desc": {
-    "message": "Entfernt blockierte Kanäle, bevor die Seite sie anzeigt, sodass ihre Karten nur selten kurz aufblitzen. Playlists und der Player bleiben unberührt."
+    "message": "Entfernt blockierte Kanäle aus dem, was YouTube beim Scrollen und beim Wechseln der Seite nachlädt, damit ihre Karten nicht erst kurz aufblitzen. Die erste Seite, die du öffnest, wird direkt nach dem Laden bereinigt. Playlists und der Player bleiben unberührt."
   },
   "feature_feedPrefilter_name": {
     "message": "Feeds vor dem Rendern filtern"
@@ -5125,7 +5125,7 @@
     "message": "Speicherkontingent-Verwaltung"
   },
   "feature_styledFilterChips_desc": {
-    "message": "Macht die Themen-Schaltflächen über der Startseite und den Abos kleiner und aufgeräumter."
+    "message": "Gibt den Themen-Schaltflächen über der Startseite und den Abos eckigere Kanten, einen dünnen Rahmen und ruhigere Farben."
   },
   "feature_styledFilterChips_name": {
     "message": "Gestaltete Filter-Chips"

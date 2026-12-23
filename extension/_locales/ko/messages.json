@@ -3410,7 +3410,7 @@
     "message": "알려진 오류 알림"
   },
   "feature_feedPrefilter_desc": {
-    "message": "차단한 채널을 페이지에 그려지기 전에 빼서 카드가 잠깐 보이는 일이 거의 없습니다. 재생목록과 플레이어에는 영향이 없습니다."
+    "message": "스크롤하거나 페이지를 옮길 때 YouTube가 불러오는 내용에서 차단한 채널을 빼서 카드가 잠깐 보이지 않게 합니다. 처음 연 페이지는 불러온 직후에 정리됩니다. 재생목록과 플레이어에는 영향이 없습니다."
   },
   "feature_feedPrefilter_name": {
     "message": "렌더링 전에 피드 필터링"
@@ -5125,7 +5125,7 @@
     "message": "스토리지 할당량 관리"
   },
   "feature_styledFilterChips_desc": {
-    "message": "홈과 구독 위에 있는 주제 버튼을 더 작고 깔끔하게 만듭니다."
+    "message": "홈과 구독 위에 있는 주제 버튼의 모서리를 덜 둥글게 하고, 얇은 테두리와 차분한 색을 입힙니다."
   },
   "feature_styledFilterChips_name": {
     "message": "스타일 필터 칩"

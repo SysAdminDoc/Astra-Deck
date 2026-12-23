@@ -10149,7 +10149,7 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 				}
 				const target = this._textTarget(el);
 				const displayed = String(target.textContent || '').trim();
-				const attribute = el.getAttribute?.('title') || '';
+				const attribute = el.hasAttribute?.('data-ytkit-normalized') ? '' : el.getAttribute?.('title') || '';
 				if (attribute && titlesDiffer?.(displayed, attribute)) {
 					this._writeTitle(el, videoId, attribute);
 					return;

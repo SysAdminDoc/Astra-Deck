@@ -256,6 +256,14 @@ test('Force Standard Frame Rate refuses every format over 30 fps, in each way th
     assert.equal((await askInfo(bridge, { contentType: vp9, width: 1280, height: 720, framerate: 30 })).supported, true);
 });
 
+test('the frame rate limit doesn\'t wait for the device\'s answer about codecs', () => {
+    const bridge = bootstrapBridge({ decodingInfo: () => new Promise(() => {}), codec: 'efficient', maxFps: '30' });
+    const supported = (type) => bridge.context.MediaSource.isTypeSupported(type);
+    assert.equal(supported('video/webm; codecs="vp9"; framerate=60'), false);
+    assert.equal(supported('video/webm; codecs="vp9"; framerate=30'), true, 'no codec is refused yet');
+    assert.equal(supported('video/mp4; codecs="av01.0.04M.08"; framerate=30'), true);
+});
+
 test('the frame rate limit and a forced codec work together and come off separately', async () => {
     const bridge = bootstrapBridge({ decodingInfo: allSupported, codec: 'vp9', maxFps: '30' });
     const supported = (type) => bridge.context.MediaSource.isTypeSupported(type);

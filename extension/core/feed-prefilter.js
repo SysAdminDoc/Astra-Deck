@@ -52,7 +52,8 @@
         'compactVideoRenderer',
         'gridVideoRenderer',
         'reelItemRenderer',
-        'videoWithContextRenderer'
+        'videoWithContextRenderer',
+        'lockupViewModel'
     ]);
 
     // Renderers that must survive even when their channel is blocked, because
@@ -67,6 +68,8 @@
     // that every JSON.parse on the page now goes through.
     const MAX_DEPTH = 24;
     const MAX_NODES = 20000;
+    // A lockup names its channel nine levels in, eleven inside a grid item.
+    const MAX_CARD_DEPTH = 14;
 
     // Same shape of guard as the post-render path, for the same reason: a rule
     // that suddenly matches most of a feed is misfiring, and the safe direction
@@ -130,7 +133,7 @@
     // several places depending on surface, and a card whose identity cannot be
     // read is never removed — an unidentified card is not a match.
     function collectRendererChannelIds(renderer, out, depth = 0) {
-        if (!renderer || typeof renderer !== 'object' || depth > 8) return out;
+        if (!renderer || typeof renderer !== 'object' || depth > MAX_CARD_DEPTH) return out;
         const browseId = renderer.browseId;
         if (typeof browseId === 'string') {
             const normalized = normalizeChannelId(browseId);
@@ -157,7 +160,10 @@
     function itemRenderer(item) {
         if (!item || typeof item !== 'object') return null;
         for (const key of REMOVABLE_RENDERERS) {
-            if (item[key] && typeof item[key] === 'object') return item[key];
+            if (!item[key] || typeof item[key] !== 'object') continue;
+            // A lockup can also be a Mix, a playlist or a course.
+            const lockup = key === 'lockupViewModel' ? item[key] : item[key].content?.lockupViewModel;
+            return lockup && lockup.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO' ? null : item[key];
         }
         return null;
     }

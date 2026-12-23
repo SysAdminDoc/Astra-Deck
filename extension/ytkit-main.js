@@ -1165,8 +1165,10 @@
 
     function sync() {
         if (_codec === 'efficient') {
-            // Stay unpatched until the device answers; a rejected or absent
-            // API resolves to null and keeps current behavior.
+            // No codec is refused until the device answers; a rejected or
+            // absent API resolves to null and keeps current behavior. The
+            // frame rate limit needs no answer, so it doesn't wait.
+            if (_maxFps) applyPatch();
             probeEfficientCodec().then(function(family) {
                 if (_codec !== 'efficient') return;
                 _effective = family || 'auto';

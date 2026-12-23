@@ -120,7 +120,12 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Anti-Translate Chapters and the chapter list in a transcript export keep working after you click through to another video.
 - More than 20 settings say what they do more accurately, in all 11 languages. Among them are UI Font Size (YouTube's own size is 10), Layout Profile, Comment Enhancements and the ones that ask YouTube for extra data.
 - A space typed before or after a value in the popup's settings list is dropped when it's saved.
-- - Anti-Translate Transcript works again. YouTube's new transcript panel ignored it and showed a translation. It now opens in the video's own language, and a language you pick in the panel's menu still wins.
+- Anti-Translate Transcript works again. YouTube's new transcript panel ignored it and showed a translation. It now opens in the video's own language, and a language you pick in the panel's menu still wins.
+- Selected text is no longer green with black letters, and YouTube's captions keep their own look, unless you turn on Custom Text Selection Color or Subtitle Styling. The colors and sizes under those switches were used even with the switch off. Custom CSS had the same fault and kept restyling the page after you turned it off.
+- With Logo Click → Subscriptions on, clicking the YouTube logo opens Subscriptions. The address was right but the click still went to Home.
+- Filter Feeds Before Render also removes a blocked channel's videos beside the player and in YouTube's newer feed cards. Mixes, playlists and courses stay.
+- Screen readers hear Astra's notices while the settings panel or another Astra window is open, and with Compact Clean UI on, which hides the pop-ups themselves.
+- The privacy policy and the popup's list of outside services now name `dearrow-thumb.ajay.app`, the host DeArrow's cover images come from.
 
 ### Changed
 

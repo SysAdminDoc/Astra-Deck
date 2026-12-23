@@ -3410,7 +3410,7 @@
     "message": "Avvisi di guasti noti"
   },
   "feature_feedPrefilter_desc": {
-    "message": "Toglie i canali bloccati prima che la pagina li mostri, così le loro schede compaiono di rado, anche solo per un attimo. Playlist e player non vengono toccati."
+    "message": "Toglie i canali bloccati da ciò che YouTube carica mentre scorri e cambi pagina, così le loro schede non compaiono prima per un attimo. La prima pagina che apri viene ripulita subito dopo il caricamento. Playlist e player non vengono toccati."
   },
   "feature_feedPrefilter_name": {
     "message": "Filtra i feed prima del rendering"
@@ -5125,7 +5125,7 @@
     "message": "Gestione quota archiviazione"
   },
   "feature_styledFilterChips_desc": {
-    "message": "Rende più piccoli e ordinati i pulsanti degli argomenti sopra Home e Iscrizioni."
+    "message": "Dà ai pulsanti degli argomenti sopra Home e Iscrizioni angoli più squadrati, un bordo sottile e colori più tenui."
   },
   "feature_styledFilterChips_name": {
     "message": "Chip filtro stilizzati"

@@ -107,12 +107,17 @@
         return found;
     }
 
+    // The latest write to each text node. Two features can change the same
+    // words, one on top of the other, and either can be switched off first.
+    const latestWrite = new WeakMap();
+
     // Changes what one of YouTube's own text elements says. YouTube goes on
     // writing to the text nodes it made, so they stay: swapping them out
     // through textContent leaves the old words on the next video, or puts the
     // new ones behind them. Text of the same length goes back into the same
     // runs, which keeps a link in the middle a link. Returns a function that
-    // puts the old text back, unless YouTube has written there since.
+    // puts the old text back, unless YouTube has written there since. Whatever
+    // was written on top comes off with it, for its feature to look at again.
     function writePageText(element, text) {
         const value = String(text);
         const nodes = pageTextNodes(element);
@@ -134,11 +139,19 @@
             }) || readable[0] || nodes[0];
             written = nodes.map((node) => (node === main ? value : ''));
         }
-        nodes.forEach((node, index) => { if (node.data !== written[index]) node.data = written[index]; });
-        return () => {
-            if (nodes.some((node, index) => node.data !== written[index])) return;
-            nodes.forEach((node, index) => { node.data = before[index]; });
+        const write = {
+            above: null,
+            shown: () => nodes.every((node, index) => node.data === written[index]),
+            undo() {
+                write.above?.undo();
+                if (write.shown()) nodes.forEach((node, index) => { node.data = before[index]; });
+            }
         };
+        const below = latestWrite.get(nodes[0]);
+        if (below?.shown()) below.above = write;
+        latestWrite.set(nodes[0], write);
+        nodes.forEach((node, index) => { if (node.data !== written[index]) node.data = written[index]; });
+        return write.undo;
     }
 
     Object.assign(core, {

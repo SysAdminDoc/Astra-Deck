@@ -266,6 +266,18 @@ test('an older card with the original in its title attribute costs no request, t
     env.feature.destroy();
 });
 
+test('the hover text Normalize Clickbait Titles keeps isn\'t taken for YouTube\'s original', async () => {
+    const env = setup();
+    const card = new El('a', {
+        id: 'video-title', href: `/watch?v=${VIDEO}`, title: 'LAST VIDEO', 'data-ytkit-normalized': '1'
+    }, [], 'Traducido');
+    env.body.append(new El('ytd-video-renderer', {}, [card]));
+    await env.pass();
+    assert.equal(card.textContent, 'Original');
+    assert.equal(env.calls.length, 1);
+    env.feature.destroy();
+});
+
 test('the watch title takes the player response only when it describes this video', async () => {
     const env = setup({ page: '/watch', player: { videoDetails: { videoId: VIDEO, title: 'Player original', channelId: CHANNEL } } });
     const heading = new El('yt-formatted-string', {}, [], 'Traducido');

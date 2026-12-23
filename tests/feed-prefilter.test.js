@@ -248,6 +248,53 @@ test('non-objects are handled without throwing', () => {
     }
 });
 
+// The shape YouTube served beside a video and on Home on 2026-12-23: the channel
+// sits nine levels inside the card.
+function lockup(channelId, contentId, contentType = 'LOCKUP_CONTENT_TYPE_VIDEO') {
+    return {
+        lockupViewModel: {
+            contentId,
+            contentType,
+            metadata: { lockupMetadataViewModel: { image: { decoratedAvatarViewModel: { rendererContext: { commandContext: {
+                onTap: { innertubeCommand: { browseEndpoint: { browseId: channelId } } }
+            } } } } } }
+        }
+    };
+}
+
+test('a blocked channel goes in YouTube\'s newer cards too, beside a video and on Home', () => {
+    const core = loadPrefilter();
+    const sidebar = { contents: { twoColumnWatchNextResults: { secondaryResults: { secondaryResults: { results: [
+        lockup(ALLOWED, 'keep1'), lockup(BLOCKED, 'drop1'), lockup(ALLOWED, 'keep2')
+    ] } } } } };
+    core.filterBrowseResponse(sidebar, { blockedChannels: [BLOCKED] });
+    assert.deepEqual(
+        sidebar.contents.twoColumnWatchNextResults.secondaryResults.secondaryResults.results
+            .map((item) => item.lockupViewModel.contentId),
+        ['keep1', 'keep2']
+    );
+
+    const inGrid = (item) => ({ richItemRenderer: { content: item } });
+    const home = browseResponse([
+        inGrid(lockup(ALLOWED, 'keep1')), inGrid(lockup(BLOCKED, 'drop1')), inGrid(lockup(ALLOWED, 'keep2'))
+    ]);
+    core.filterBrowseResponse(home, { blockedChannels: [BLOCKED] });
+    assert.deepEqual(
+        home.contents.twoColumnBrowseResultsRenderer.tabs[0].tabRenderer.content.richGridRenderer.contents
+            .map((item) => item.richItemRenderer.content.lockupViewModel.contentId),
+        ['keep1', 'keep2']
+    );
+});
+
+test('a playlist, Mix or course card is not dropped for the channel it names', () => {
+    const core = loadPrefilter();
+    const items = ['PLAYLIST', 'PODCAST', 'COURSE'].map((kind) => lockup(BLOCKED, kind, `LOCKUP_CONTENT_TYPE_${kind}`));
+    const response = browseResponse([...items, { richItemRenderer: { content: items[0] } }, videoItem(ALLOWED)]);
+    core.filterBrowseResponse(response, { blockedChannels: [BLOCKED] });
+    assert.equal(response.contents.twoColumnBrowseResultsRenderer.tabs[0]
+        .tabRenderer.content.richGridRenderer.contents.length, 5);
+});
+
 // ── the real interception, not a stub ──
 
 test('the real JSON.parse hook filters a real browse payload end to end', () => {

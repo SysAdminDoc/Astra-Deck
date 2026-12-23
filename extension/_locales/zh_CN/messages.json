@@ -3410,7 +3410,7 @@
     "message": "已知故障通知"
   },
   "feature_feedPrefilter_desc": {
-    "message": "在页面绘制之前就移除已屏蔽的频道，卡片很少会一闪而过。播放列表和播放器不受影响。"
+    "message": "从 YouTube 在滚动和切换页面时加载的内容中移除已屏蔽的频道，卡片不会先闪一下。你打开的第一个页面会在加载后立即清理。播放列表和播放器不受影响。"
   },
   "feature_feedPrefilter_name": {
     "message": "渲染前过滤信息流"
@@ -5125,7 +5125,7 @@
     "message": "存储配额管理"
   },
   "feature_styledFilterChips_desc": {
-    "message": "让首页和订阅页面上方的主题按钮更小、更整洁。"
+    "message": "让首页和订阅页面上方的主题按钮边角更方正，并带有细边框和更柔和的颜色。"
   },
   "feature_styledFilterChips_name": {
     "message": "样式化筛选标签"

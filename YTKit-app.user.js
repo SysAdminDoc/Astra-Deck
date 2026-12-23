@@ -2208,9 +2208,13 @@ const STORAGE_KEYS = Object.freeze({
 	function announceA11y(message) {
 		if (!message || typeof message !== 'string') return;
 		try {
+			const host = [...(document.querySelectorAll?.('dialog:modal') || [])].pop() || document.body;
 			const standing = document.getElementById?.('ytkit-aria-live');
-			if (standing) _a11yLiveRegion = standing;
-			if (!_a11yLiveRegion || !document.body.contains(_a11yLiveRegion)) {
+			const usable = standing && host.contains(standing) ? standing : _a11yLiveRegion;
+			if (_a11yLiveRegion?.className === 'ytkit-a11y-live-region'
+				&& (usable !== _a11yLiveRegion || !host.contains(_a11yLiveRegion))) _a11yLiveRegion.remove();
+			_a11yLiveRegion = usable;
+			if (!_a11yLiveRegion || !host.contains(_a11yLiveRegion)) {
 				_a11yLiveRegion = document.createElement('div');
 				_a11yLiveRegion.setAttribute('role', 'status');
 				_a11yLiveRegion.setAttribute('aria-live', 'polite');
@@ -2227,7 +2231,7 @@ const STORAGE_KEYS = Object.freeze({
 					'white-space:nowrap',
 					'border:0',
 				].join(';');
-				document.body.appendChild(_a11yLiveRegion);
+				host.appendChild(_a11yLiveRegion);
 			}
 			_a11yLiveRegion.textContent = '';
 			if (_a11yClearTimer) clearTimeout(_a11yClearTimer);
@@ -2250,13 +2254,16 @@ const STORAGE_KEYS = Object.freeze({
 		if (current) dismissToast(current, true);
 		return null;
 	}
+	function announceToast(message, color, options) {
+		const hidden = document.documentElement?.classList?.contains('ytkit-clean-ui');
+		if (!hidden && (appState?.settings?.globalAriaLiveRegion !== true
+			|| normalizeToastTone(options.tone || inferToastTone(color)) === 'error')) return options;
+		announceA11y(String(message ?? ''));
+		return { ...options, role: 'group', ariaLive: 'off' };
+	}
 	function showToast(message, color = '#22c55e', options = {}) {
 		if (isQuietToast(color, options)) return showQuietToast(message);
-		if (appState?.settings?.globalAriaLiveRegion === true
-			&& normalizeToastTone(options.tone || inferToastTone(color)) !== 'error') {
-			announceA11y(String(message ?? ''));
-			options = { ...options, role: 'group', ariaLive: 'off' };
-		}
+		options = announceToast(message, color, options);
 		const sys = _getToastSystem();
 		if (sys) return sys.showToast(message, color, options);
 		const existingToast = document.querySelector('.ytkit-global-toast');
@@ -6487,10 +6494,26 @@ const STORAGE_KEYS = Object.freeze({
 				const link = logoRenderer.querySelector('a#logo');
 				if (link) link.href = '/feed/subscriptions';
 			},
+			_onClick(event) {
+				if (event.defaultPrevented || event.button !== 0
+					|| event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+				if (!event.target?.closest?.('ytd-topbar-logo-renderer a#logo')) return;
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				const entry = document.querySelector(
+					'ytd-guide-entry-renderer a[href="/feed/subscriptions"], ytd-mini-guide-entry-renderer a[href="/feed/subscriptions"]'
+				);
+				if (entry) entry.click();
+				else window.location.assign('/feed/subscriptions');
+			},
 			init() {
 				addNavigateRule('relinkLogoRule', () => this._relinkLogo());
+				this._clickHandler = (event) => this._onClick(event);
+				document.addEventListener('click', this._clickHandler, true);
 			},
 			destroy() {
+				document.removeEventListener('click', this._clickHandler, true);
+				this._clickHandler = null;
 				removeNavigateRule('relinkLogoRule');
 				const logoLink = document.querySelector('ytd-topbar-logo-renderer a#logo');
 				if (logoLink) logoLink.href = '/';
@@ -6707,7 +6730,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'styledFilterChips',
 			name: t('feature_styledFilterChips_name', 'Styled Filter Chips'),
-			description: t('feature_styledFilterChips_desc', 'Makes the topic buttons above Home and Subscriptions smaller and tidier.'),
+			description: t('feature_styledFilterChips_desc', 'Gives the topic buttons above Home and Subscriptions squarer corners, a thin outline and calmer colors.'),
 			group: 'Theme',
 			icon: 'sliders-horizontal',
 			pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS],
@@ -9528,18 +9551,19 @@ const STORAGE_KEYS = Object.freeze({
 				if (seen?.text === text || !text.trim()) return;
 				if (seen) this._forget(el, seen);
 				const normalized = this._toTitleCase(text);
-				const entry = { text: normalized, hover: el.getAttribute('title'), undo: null };
+				const entry = { text: normalized, hover: el.getAttribute('title'), original: text.trim(), undo: null };
 				this._seen.set(el, entry);
 				if (normalized === text) return;
 				entry.undo = writePageText(el, normalized);
 				el.setAttribute('data-ytkit-normalized', '1');
-				el.title = text.trim();
+				el.title = entry.original;
 			},
 			_forget(el, seen) {
 				this._seen.delete(el);
 				if (!seen.undo) return;
 				seen.undo();
 				el.removeAttribute('data-ytkit-normalized');
+				if (el.getAttribute('title') !== seen.original) return;
 				if (seen.hover === null) el.removeAttribute('title');
 				else el.setAttribute('title', seen.hover);
 			},
@@ -10286,6 +10310,7 @@ const STORAGE_KEYS = Object.freeze({
 			_dateEl: null,
 			_styleEl: null,
 			_settledText: null,
+			_lateLooks: 0,
 			_scheduleProcess(delay = 1500) {
 				if (this._processTimer) clearTimeout(this._processTimer);
 				this._processTimer = setTimeout(() => {
@@ -10330,6 +10355,10 @@ const STORAGE_KEYS = Object.freeze({
 						writePageText(countEl, t('preciseViewCountTpl', '{count} views').replace('{count}', () => formatted));
 					}
 					this._settledText = countEl?.textContent || null;
+					if (shown && !count && this._lateLooks < 4) {
+						this._lateLooks += 1;
+						this._scheduleProcess(1500);
+					}
 				} catch(e) {   }
 				this._renderExactUploadDate();
 			},
@@ -10383,6 +10412,7 @@ const STORAGE_KEYS = Object.freeze({
 					this._dateEl?.remove();
 					this._dateEl = null;
 					this._settledText = null;
+					this._lateLooks = 0;
 					document.querySelectorAll('[data-ytkit-precise]').forEach((el) => {
 						delete el.dataset.ytkitPrecise;
 						delete el.dataset.ytkitPreciseOriginal;
@@ -17459,7 +17489,10 @@ const STORAGE_KEYS = Object.freeze({
 			type: 'textarea',
 			settingKey: 'customCssCode',
 			placeholder: t('customCssPlaceholder', '/* Add CSS rules here */'),
-			init() { getFeatureById('customCssInjection')?._apply?.(); },
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._apply();
+			},
 			destroy() {}
 		},
 		{
@@ -22594,7 +22627,10 @@ const STORAGE_KEYS = Object.freeze({
 			max: 300,
 			step: 10,
 			formatValue: value => `${value}%`,
-			init() { getFeatureById('subtitleStyling')?._apply?.(); },
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._apply();
+			},
 			destroy() {}
 		},
 		{
@@ -22613,7 +22649,10 @@ const STORAGE_KEYS = Object.freeze({
 				mono: t('uiFontMono', 'Monospace'),
 				'YouTube Sans': 'YouTube Sans'
 			},
-			init() { getFeatureById('subtitleStyling')?._apply?.(); },
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._apply();
+			},
 			destroy() {}
 		},
 		{
@@ -22625,7 +22664,10 @@ const STORAGE_KEYS = Object.freeze({
 			isSubFeature: true,
 			parentId: 'subtitleStyling',
 			type: 'color',
-			init() { getFeatureById('subtitleStyling')?._apply?.(); },
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._apply();
+			},
 			destroy() {}
 		},
 		{
@@ -22641,7 +22683,10 @@ const STORAGE_KEYS = Object.freeze({
 			max: 100,
 			step: 5,
 			formatValue: value => `${value}%`,
-			init() { getFeatureById('subtitleStyling')?._apply?.(); },
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._apply();
+			},
 			destroy() {}
 		},
 		{
@@ -22653,7 +22698,10 @@ const STORAGE_KEYS = Object.freeze({
 			isSubFeature: true,
 			parentId: 'subtitleStyling',
 			type: 'color',
-			init() { getFeatureById('subtitleStyling')?._apply?.(); },
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._apply();
+			},
 			destroy() {}
 		},
 		{
@@ -22669,7 +22717,10 @@ const STORAGE_KEYS = Object.freeze({
 			max: 90,
 			step: 1,
 			formatValue: value => `${value}%`,
-			init() { getFeatureById('subtitleStyling')?._apply?.(); },
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._apply();
+			},
 			destroy() {}
 		},
 		{
@@ -23444,7 +23495,10 @@ const STORAGE_KEYS = Object.freeze({
 				'lowercase': t('titleCaseLower', 'lowercase'),
 				'capitalize': t('titleCaseWords', 'Capitalize Each Word')
 			},
-			init() { getFeatureById('titleCaseTransform')?._apply?.(); },
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._apply();
+			},
 			destroy() {}
 		},
 		{
@@ -23482,7 +23536,10 @@ const STORAGE_KEYS = Object.freeze({
 			parentId: 'customSelectionColor',
 			type: 'color',
 			settingKey: 'selectionColor',
-			init() { getFeatureById('customSelectionColor')?._apply?.(); },
+			init() {
+				const parent = getFeatureById(this.parentId);
+				if (parent?._initialized) parent._apply();
+			},
 			destroy() {}
 		},
 		{
@@ -25610,7 +25667,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'feedPrefilter',
 			name: t('feature_feedPrefilter_name', 'Filter Feeds Before Render'),
-			description: t('feature_feedPrefilter_desc', 'Removes blocked channels before the page draws, so their cards rarely flash up. Playlists and the player aren\'t touched.'),
+			description: t('feature_feedPrefilter_desc', 'Takes blocked channels out of what YouTube loads as you scroll and move between pages, so their cards don\'t flash up first. The first page you open is cleaned right after it loads. Playlists and the player aren\'t touched.'),
 			group: 'Content',
 			icon: 'filter',
 			_MAX_BRIDGED_IDS: 500,
@@ -25841,6 +25898,7 @@ const STORAGE_KEYS = Object.freeze({
 			_chapters: null,
 			_chapterVideoId: null,
 			_restored: new Map(),
+			_settled: new WeakMap(),
 			_readOriginalChapters() {
 				const videoId = getVideoId();
 				if (videoId && videoId === this._chapterVideoId) return this._chapters;
@@ -25861,13 +25919,13 @@ const STORAGE_KEYS = Object.freeze({
 				const chapters = this._readOriginalChapters();
 				if (!chapters) return;
 				if (typeof planChapterRestore !== 'function') return;
-				const rows = readChapterRows().filter(row => !row.titleEl.hasAttribute('ytkit-antitranslate-chapter'));
+				const rows = readChapterRows().filter(row => this._settled.get(row.titleEl) !== row.titleEl.textContent);
 				for (const entry of planChapterRestore(rows, chapters)) {
 					this._setTitle(entry.row.titleEl, entry.to);
 					this._restored.set(entry.from, entry.to);
 				}
 				for (const row of rows) {
-					if (findChapterTitle(chapters, row.startSeconds)) row.titleEl.setAttribute('ytkit-antitranslate-chapter', '1');
+					if (findChapterTitle(chapters, row.startSeconds)) this._settled.set(row.titleEl, row.titleEl.textContent);
 				}
 				document.querySelectorAll('#movie_player .ytp-chapter-title-content').forEach(label => {
 					const original = this._restored.get(label.textContent?.trim());
@@ -25884,7 +25942,7 @@ const STORAGE_KEYS = Object.freeze({
 					this._chapters = null;
 					this._chapterVideoId = null;
 					this._restored.clear();
-					document.querySelectorAll('[ytkit-antitranslate-chapter]').forEach(el => el.removeAttribute('ytkit-antitranslate-chapter'));
+					this._settled = new WeakMap();
 					if (this._navTimer) clearTimeout(this._navTimer);
 					this._navTimer = setTimeout(() => {
 						this._navTimer = null;
@@ -25904,7 +25962,7 @@ const STORAGE_KEYS = Object.freeze({
 				this._navRule = null;
 				this._chapters = null;
 				this._chapterVideoId = null;
-				document.querySelectorAll('[ytkit-antitranslate-chapter]').forEach(el => el.removeAttribute('ytkit-antitranslate-chapter'));
+				this._settled = new WeakMap();
 			}
 		},
 		{

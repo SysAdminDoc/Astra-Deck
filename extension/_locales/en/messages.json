@@ -3427,7 +3427,7 @@
     "message": "Known-Breakage Notices"
   },
   "feature_feedPrefilter_desc": {
-    "message": "Removes blocked channels before the page draws, so their cards rarely flash up. Playlists and the player aren't touched."
+    "message": "Takes blocked channels out of what YouTube loads as you scroll and move between pages, so their cards don't flash up first. The first page you open is cleaned right after it loads. Playlists and the player aren't touched."
   },
   "feature_feedPrefilter_name": {
     "message": "Filter Feeds Before Render"
@@ -5146,7 +5146,7 @@
     "message": "Storage Quota Management"
   },
   "feature_styledFilterChips_desc": {
-    "message": "Makes the topic buttons above Home and Subscriptions smaller and tidier."
+    "message": "Gives the topic buttons above Home and Subscriptions squarer corners, a thin outline and calmer colors."
   },
   "feature_styledFilterChips_name": {
     "message": "Styled Filter Chips"

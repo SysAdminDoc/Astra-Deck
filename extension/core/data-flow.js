@@ -181,7 +181,9 @@
         }),
         Object.freeze({
             origin: SPONSORBLOCK_CANONICAL_ORIGIN,
-            purpose: 'SponsorBlock segments and DeArrow branding API; primary host.',
+            // The covers are pictures the page loads itself, so that host has
+            // no entry of its own: there is no permission to ask for.
+            purpose: 'SponsorBlock segments and DeArrow branding API; primary host. DeArrow cover images load from dearrow-thumb.ajay.app.',
             requiredByFeatures: ['sponsorBlock', 'deArrow'],
             credentialsPolicy: 'no-cookies',
             profile: 'store-safe',

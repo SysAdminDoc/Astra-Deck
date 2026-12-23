@@ -206,6 +206,30 @@ test('Anti-Translate Chapters keeps working after moving to another video in the
     assert.equal(parsed, 0, 'one description is parsed once');
 });
 
+test('a chapter row YouTube reuses late for the next video is put right again', () => {
+    const translated = [
+        { title: 'Einleitung', time: '0:00', seconds: 0 },
+        { title: 'Mitte', time: '1:00', seconds: 60 },
+        { title: 'Ende', time: '2:00', seconds: 120 }
+    ];
+    const world = page({ chapters: translated });
+    let planned = 0;
+    const feature = loadFeature('antiTranslateChapters', {
+        ...world.globals,
+        ...YTKitCore,
+        planChapterRestore: (rows, chapters) => { planned += rows.length; return YTKitCore.planChapterRestore(rows, chapters); },
+        _rw: { ytInitialPlayerResponse: { videoDetails: { shortDescription: '0:00 Intro\n1:00 Middle\n2:00 End' } } }
+    });
+    feature._process();
+    planned = 0;
+    feature._process();
+    assert.equal(planned, 0, 'rows that read right are left alone');
+
+    world.globals.readChapterRows()[1].titleEl.textContent = 'Mitte';
+    feature._process();
+    assert.deepEqual(plain(world.globals.readChapters()), [['Intro', 0], ['Middle', 60], ['End', 120]]);
+});
+
 test('a video without chapters is not parsed again on every page change', () => {
     let parsed = 0;
     const feature = loadFeature('antiTranslateChapters', {

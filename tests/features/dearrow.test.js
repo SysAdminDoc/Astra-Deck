@@ -838,6 +838,14 @@ test('a cover with no submission falls back the way the setting says', () => {
     }
 });
 
+test('the list of places Astra Deck talks to names the host the covers come from', () => {
+    const { ORIGIN_CATALOGUE } = require('../../extension/core/data-flow');
+    const feature = createDeArrowFeature({ appState: { settings: surfaceSettings({ daThumbFallback: 'random' }) } });
+    const url = new URL(feature._fallbackThumbnailUrl(lockupCard({ videoId: 'abc123DEF45' }).card, 'abc123DEF45'));
+    const named = ORIGIN_CATALOGUE.filter((item) => item.requiredByFeatures.includes('deArrow') && item.purpose.includes(url.host));
+    assert.equal(named.length, 1);
+});
+
 test('a submitted thumbnail beats the fallback, and an original vote keeps the cover', () => {
     const feature = createDeArrowFeature({ appState: { settings: surfaceSettings({ daThumbFallback: 'middle' }) } });
     const id = 'abc123DEF45';

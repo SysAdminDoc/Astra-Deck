@@ -13084,6 +13084,7 @@ __astraDeckRegistry["core/page.js"] = function (globalThis, self, window, chrome
 		}
 		return found;
 	}
+	const latestWrite = new WeakMap();
 	function writePageText(element, text) {
 		const value = String(text);
 		const nodes = pageTextNodes(element);
@@ -13105,11 +13106,19 @@ __astraDeckRegistry["core/page.js"] = function (globalThis, self, window, chrome
 			}) || readable[0] || nodes[0];
 			written = nodes.map((node) => (node === main ? value : ''));
 		}
-		nodes.forEach((node, index) => { if (node.data !== written[index]) node.data = written[index]; });
-		return () => {
-			if (nodes.some((node, index) => node.data !== written[index])) return;
-			nodes.forEach((node, index) => { node.data = before[index]; });
+		const write = {
+			above: null,
+			shown: () => nodes.every((node, index) => node.data === written[index]),
+			undo() {
+				write.above?.undo();
+				if (write.shown()) nodes.forEach((node, index) => { node.data = before[index]; });
+			}
 		};
+		const below = latestWrite.get(nodes[0]);
+		if (below?.shown()) below.above = write;
+		latestWrite.set(nodes[0], write);
+		nodes.forEach((node, index) => { if (node.data !== written[index]) node.data = written[index]; });
+		return write.undo;
 	}
 	Object.assign(core, {
 		PageTypes,
@@ -19593,7 +19602,8 @@ __astraDeckRegistry["core/feed-prefilter.js"] = function (globalThis, self, wind
 		'compactVideoRenderer',
 		'gridVideoRenderer',
 		'reelItemRenderer',
-		'videoWithContextRenderer'
+		'videoWithContextRenderer',
+		'lockupViewModel'
 	]);
 	const PROTECTED_RENDERERS = Object.freeze([
 		'playlistVideoRenderer',
@@ -19601,6 +19611,7 @@ __astraDeckRegistry["core/feed-prefilter.js"] = function (globalThis, self, wind
 	]);
 	const MAX_DEPTH = 24;
 	const MAX_NODES = 20000;
+	const MAX_CARD_DEPTH = 14;
 	const MAX_REMOVED_RATIO = 0.5;
 	const RATIO_GUARD_MIN_ITEMS = 8;
 	const DISALLOWED_HANDLE_CHARS = /[\s/?#@<>"'`\\;]|\p{Cc}/u;
@@ -19648,7 +19659,7 @@ __astraDeckRegistry["core/feed-prefilter.js"] = function (globalThis, self, wind
 		return set;
 	}
 	function collectRendererChannelIds(renderer, out, depth = 0) {
-		if (!renderer || typeof renderer !== 'object' || depth > 8) return out;
+		if (!renderer || typeof renderer !== 'object' || depth > MAX_CARD_DEPTH) return out;
 		const browseId = renderer.browseId;
 		if (typeof browseId === 'string') {
 			const normalized = normalizeChannelId(browseId);
@@ -19673,7 +19684,9 @@ __astraDeckRegistry["core/feed-prefilter.js"] = function (globalThis, self, wind
 	function itemRenderer(item) {
 		if (!item || typeof item !== 'object') return null;
 		for (const key of REMOVABLE_RENDERERS) {
-			if (item[key] && typeof item[key] === 'object') return item[key];
+			if (!item[key] || typeof item[key] !== 'object') continue;
+			const lockup = key === 'lockupViewModel' ? item[key] : item[key].content?.lockupViewModel;
+			return lockup && lockup.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO' ? null : item[key];
 		}
 		return null;
 	}
@@ -20671,7 +20684,7 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: SPONSORBLOCK_CANONICAL_ORIGIN,
-			purpose: 'SponsorBlock segments and DeArrow branding API; primary host.',
+			purpose: 'SponsorBlock segments and DeArrow branding API; primary host. DeArrow cover images load from dearrow-thumb.ajay.app.',
 			requiredByFeatures: ['sponsorBlock', 'deArrow'],
 			credentialsPolicy: 'no-cookies',
 			profile: 'store-safe',
@@ -27324,7 +27337,8 @@ void 0;
 		'compactVideoRenderer',
 		'gridVideoRenderer',
 		'reelItemRenderer',
-		'videoWithContextRenderer'
+		'videoWithContextRenderer',
+		'lockupViewModel'
 	]);
 	const PROTECTED_RENDERERS = Object.freeze([
 		'playlistVideoRenderer',
@@ -27332,6 +27346,7 @@ void 0;
 	]);
 	const MAX_DEPTH = 24;
 	const MAX_NODES = 20000;
+	const MAX_CARD_DEPTH = 14;
 	const MAX_REMOVED_RATIO = 0.5;
 	const RATIO_GUARD_MIN_ITEMS = 8;
 	const DISALLOWED_HANDLE_CHARS = /[\s/?#@<>"'`\\;]|\p{Cc}/u;
@@ -27379,7 +27394,7 @@ void 0;
 		return set;
 	}
 	function collectRendererChannelIds(renderer, out, depth = 0) {
-		if (!renderer || typeof renderer !== 'object' || depth > 8) return out;
+		if (!renderer || typeof renderer !== 'object' || depth > MAX_CARD_DEPTH) return out;
 		const browseId = renderer.browseId;
 		if (typeof browseId === 'string') {
 			const normalized = normalizeChannelId(browseId);
@@ -27404,7 +27419,9 @@ void 0;
 	function itemRenderer(item) {
 		if (!item || typeof item !== 'object') return null;
 		for (const key of REMOVABLE_RENDERERS) {
-			if (item[key] && typeof item[key] === 'object') return item[key];
+			if (!item[key] || typeof item[key] !== 'object') continue;
+			const lockup = key === 'lockupViewModel' ? item[key] : item[key].content?.lockupViewModel;
+			return lockup && lockup.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO' ? null : item[key];
 		}
 		return null;
 	}
@@ -29291,6 +29308,7 @@ void 0;
 	}
 	function sync() {
 		if (_codec === 'efficient') {
+			if (_maxFps) applyPatch();
 			probeEfficientCodec().then(function(family) {
 				if (_codec !== 'efficient') return;
 				_effective = family || 'auto';

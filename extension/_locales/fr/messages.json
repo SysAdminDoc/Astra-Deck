@@ -3410,7 +3410,7 @@
     "message": "Avis de pannes connues"
   },
   "feature_feedPrefilter_desc": {
-    "message": "Retire les chaînes bloquées avant l'affichage de la page, pour que leurs vignettes n'apparaissent que rarement, même brièvement. Les playlists et le lecteur ne sont pas touchés."
+    "message": "Retire les chaînes bloquées de ce que YouTube charge quand vous faites défiler ou changez de page, pour que leurs vignettes n'apparaissent pas d'abord. La première page ouverte est nettoyée juste après son chargement. Les playlists et le lecteur ne sont pas touchés."
   },
   "feature_feedPrefilter_name": {
     "message": "Filtrer les fils avant l’affichage"
@@ -5125,7 +5125,7 @@
     "message": "Gestion du quota de stockage"
   },
   "feature_styledFilterChips_desc": {
-    "message": "Rend plus petits et plus nets les boutons de thèmes au-dessus de l'accueil et des abonnements."
+    "message": "Donne aux boutons de thèmes au-dessus de l'accueil et des abonnements des coins plus droits, un contour fin et des couleurs plus calmes."
   },
   "feature_styledFilterChips_name": {
     "message": "Puces de filtrage stylisées"
