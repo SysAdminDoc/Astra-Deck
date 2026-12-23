@@ -4596,6 +4596,15 @@
   "feature_pipButton_search": {
     "message": "画中画, 小窗播放, 悬浮窗口"
   },
+  "feature_pitchFollowsSpeed_desc": {
+    "message": "加快视频时声音变高，放慢时声音变低，就像唱片机一样。YouTube 平时会保持音高不变。"
+  },
+  "feature_pitchFollowsSpeed_name": {
+    "message": "音高随速度变化"
+  },
+  "feature_pitchFollowsSpeed_search": {
+    "message": "变声, 唱片效果, 保持音高, 音调"
+  },
   "feature_playbackErrorRecovery_desc": {
     "message": "播放器显示错误画面时，自动重新加载页面并恢复位置和速度（每个视频最多尝试 3 次）"
   },

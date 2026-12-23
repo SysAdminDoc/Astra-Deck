@@ -639,6 +639,7 @@
   "selectionColor": "#2dd36f",
   "bypassPlaylistMode": false,
   "musicVideoSpeedLock": false,
+  "pitchFollowsSpeed": false,
   "playlistQuickRemove": false,
   "watchLaterCleanup": false,
   "watchLaterWorkbench": false,

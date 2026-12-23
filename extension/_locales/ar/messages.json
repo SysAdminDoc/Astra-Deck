@@ -4596,6 +4596,15 @@
   "feature_pipButton_search": {
     "message": "PiP, صورة داخل صورة, نافذة عائمة, نافذة صغيرة"
   },
+  "feature_pitchFollowsSpeed_desc": {
+    "message": "يعلو الصوت عند تسريع الفيديو وينخفض عند إبطائه، كما في مشغل الأسطوانات. يحافظ YouTube عادةً على طبقة الصوت نفسها."
+  },
+  "feature_pitchFollowsSpeed_name": {
+    "message": "طبقة الصوت تتبع السرعة"
+  },
+  "feature_pitchFollowsSpeed_search": {
+    "message": "صوت السنجاب، تأثير الأسطوانة، الحفاظ على الطبقة، درجة الصوت"
+  },
   "feature_playbackErrorRecovery_desc": {
     "message": "عندما يعرض المشغّل شاشة خطأ، يعيد تحميل الصفحة ويستعيد الموضع والسرعة تلقائياً (3 محاولات كحد أقصى لكل فيديو)"
   },

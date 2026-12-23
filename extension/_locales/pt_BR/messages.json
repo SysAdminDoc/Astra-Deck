@@ -4596,6 +4596,15 @@
   "feature_pipButton_search": {
     "message": "PiP, player flutuante, janela flutuante, janela pequena"
   },
+  "feature_pitchFollowsSpeed_desc": {
+    "message": "O som fica mais agudo quando você acelera um vídeo e mais grave quando desacelera, como em um toca-discos. Normalmente o YouTube mantém o tom igual."
+  },
+  "feature_pitchFollowsSpeed_name": {
+    "message": "O tom acompanha a velocidade"
+  },
+  "feature_pitchFollowsSpeed_search": {
+    "message": "voz de esquilo, efeito vinil, preservar tom, esticar áudio"
+  },
   "feature_playbackErrorRecovery_desc": {
     "message": "Quando o player mostra uma tela de erro, recarrega a página e restaura a posição e a velocidade automaticamente (máx. 3 tentativas por vídeo)"
   },

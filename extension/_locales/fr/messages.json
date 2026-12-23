@@ -4596,6 +4596,15 @@
   "feature_pipButton_search": {
     "message": "PiP, lecteur flottant, fenêtre flottante, petite fenêtre"
   },
+  "feature_pitchFollowsSpeed_desc": {
+    "message": "Le son devient plus aigu quand vous accélérez une vidéo et plus grave quand vous la ralentissez, comme sur un tourne-disque. Normalement, YouTube garde la même hauteur."
+  },
+  "feature_pitchFollowsSpeed_name": {
+    "message": "La hauteur du son suit la vitesse"
+  },
+  "feature_pitchFollowsSpeed_search": {
+    "message": "voix de souris, effet vinyle, conserver la tonalité, étirement du son"
+  },
   "feature_playbackErrorRecovery_desc": {
     "message": "Quand le lecteur affiche un écran d’erreur, recharge la page et rétablit automatiquement la position et la vitesse (3 tentatives maximum par vidéo)"
   },

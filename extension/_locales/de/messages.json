@@ -4596,6 +4596,15 @@
   "feature_pipButton_search": {
     "message": "PiP, schwebender Player, schwebendes Fenster, kleines Fenster"
   },
+  "feature_pitchFollowsSpeed_desc": {
+    "message": "Der Ton wird höher, wenn du ein Video beschleunigst, und tiefer, wenn du es verlangsamst, wie bei einem Plattenspieler. YouTube hält die Tonhöhe sonst gleich."
+  },
+  "feature_pitchFollowsSpeed_name": {
+    "message": "Tonhöhe folgt dem Tempo"
+  },
+  "feature_pitchFollowsSpeed_search": {
+    "message": "Mickymaus-Stimme, Plattenspieler-Effekt, Tonhöhe beibehalten, Zeitstreckung"
+  },
   "feature_playbackErrorRecovery_desc": {
     "message": "Zeigt der Player einen Fehlerbildschirm, wird die Seite neu geladen und Position sowie Geschwindigkeit werden automatisch wiederhergestellt (höchstens 3 Versuche pro Video)"
   },

@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `535` entries across `18` categories |
-| Runtime graph | `145` modules, including `52` peeled feature modules and `344` declared feature IDs |
+| Settings schema | `536` entries across `18` categories |
+| Runtime graph | `145` modules, including `52` peeled feature modules and `345` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -251,7 +251,7 @@ SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.aj
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 529 settings, with its default, the values it takes and which builds have it.
+Every one of the 530 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -482,7 +482,7 @@ Every one of the 529 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Playback, audio, and utilities</strong>: 110 settings</summary>
+<summary><strong>Playback, audio, and utilities</strong>: 111 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -588,6 +588,7 @@ Every one of the 529 settings, with its default, the values it takes and which b
 | <a id="setting-vvfGrayscale"></a><strong>VVF grayscale</strong><br><code>vvfGrayscale</code> | Sets the grayscale percentage applied by Video Visual Filters. | Default: <code>0</code><br>Range: <code>0 to 100</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-vvfSepia"></a><strong>VVF sepia</strong><br><code>vvfSepia</code> | Sets the sepia percentage applied by Video Visual Filters. | Default: <code>0</code><br>Range: <code>0 to 100</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-musicVideoSpeedLock"></a><strong>Lock 1x Speed on Music Videos</strong><br><code>musicVideoSpeedLock</code> | When Persistent Playback Speed is enabled, keep music-category videos at 1x so songs aren't sped up | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-pitchFollowsSpeed"></a><strong>Let Pitch Follow Speed</strong><br><code>pitchFollowsSpeed</code> | Sound gets higher when you speed a video up and lower when you slow it down, like a record player. YouTube normally keeps the pitch the same. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-playlistQuickRemove"></a><strong>Playlist Quick-Remove Overlay</strong><br><code>playlistQuickRemove</code> | Show a trash icon on each item in playlists you own for one-click removal | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-watchLaterCleanup"></a><strong>Watch Later Cleanup Button</strong><br><code>watchLaterCleanup</code> | Adds a "Remove Watched" button to the Watch Later playlist header for batch cleanup | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-watchLaterWorkbench"></a><strong>Watch Later Workbench</strong><br><code>watchLaterWorkbench</code> | Filters and sorts your Watch Later list by age, length, channel, title or whether you've watched it. You can export the matches, or remove them and put them back if you change your mind. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |

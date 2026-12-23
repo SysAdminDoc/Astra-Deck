@@ -138,11 +138,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Profile Switch in the Top Bar 530, the pair it shows 531,
     // Dim YouTube Before a Reminder 532,
     // Skip Auto-Generated Captions 533, Caption Timing 534,
-    // the channel watermark switch 535.
+    // the channel watermark switch 535,
+    // pitch that follows speed 536.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 535,
-        'SETTINGS_SCHEMA must cover all 535 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 536,
+        'SETTINGS_SCHEMA must cover all 536 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

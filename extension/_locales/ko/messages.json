@@ -4596,6 +4596,15 @@
   "feature_pipButton_search": {
     "message": "PIP, 작은 창, 떠 있는 플레이어, 화면 속 화면"
   },
+  "feature_pitchFollowsSpeed_desc": {
+    "message": "동영상을 빠르게 하면 소리가 높아지고 느리게 하면 낮아집니다. 레코드플레이어와 같습니다. YouTube는 보통 음높이를 그대로 유지합니다."
+  },
+  "feature_pitchFollowsSpeed_name": {
+    "message": "음높이를 속도에 맞추기"
+  },
+  "feature_pitchFollowsSpeed_search": {
+    "message": "다람쥐 목소리, 레코드 효과, 피치 유지, 음정"
+  },
   "feature_playbackErrorRecovery_desc": {
     "message": "플레이어에 오류 화면이 표시되면 페이지를 새로고침하고 위치와 속도를 자동으로 복원합니다 (동영상당 최대 3회)"
   },

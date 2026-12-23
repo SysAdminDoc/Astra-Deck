@@ -43,8 +43,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 525 with Profile Switch in the Top Bar,
     // 526 with Dim YouTube Before a Reminder,
     // 527 with Skip Auto-Generated Captions, 528 with Caption Timing,
-    // 529 with the channel watermark switch.
-    assert.equal(entries.length, 529);
+    // 529 with the channel watermark switch,
+    // 530 with pitch that follows speed.
+    assert.equal(entries.length, 530);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

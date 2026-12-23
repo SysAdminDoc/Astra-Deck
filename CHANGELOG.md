@@ -34,6 +34,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Caption Timing adds a player button that moves captions up to 10 seconds earlier or later, a tenth of a second at a time, for videos where they don't match the sound. The second subtitle line moves along, and the next video starts back at zero.
 - Preferred Audio Track Language takes a list. Type `ja, en` in the new Audio Languages box and the first one the video has is played.
 - Hide Channel Watermark takes the channel's logo off the corner of the video. Captions stay where they are, and a click on that spot goes to the video.
+- Let Pitch Follow Speed makes the sound higher when you speed a video up and lower when you slow it down, like a record player.
 
 ### Fixed
 - In a small window, or on a laptop zoomed to 200%, the settings panel gives descriptions the full width again. They were squeezed into a narrow strip beside the switch.

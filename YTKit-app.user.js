@@ -3647,6 +3647,7 @@ const STORAGE_KEYS = Object.freeze({
 			selectionColor: '#2dd36f',
 			bypassPlaylistMode: false,
 			musicVideoSpeedLock: false,
+			pitchFollowsSpeed: false,
 			playlistQuickRemove: false,
 			filmotTitleRestore: false,
 			watchLaterCleanup: false,
@@ -13284,6 +13285,34 @@ const STORAGE_KEYS = Object.freeze({
 				this._handler = null;
 				this._markers = [];
 				this._baseRate = null;
+			}
+		},
+		{
+			id: 'pitchFollowsSpeed',
+			name: t('feature_pitchFollowsSpeed_name', 'Let Pitch Follow Speed'),
+			description: t('feature_pitchFollowsSpeed_desc', 'Sound gets higher when you speed a video up and lower when you slow it down, like a record player. YouTube normally keeps the pitch the same.'),
+			group: 'Video Player',
+			icon: 'gauge',
+			_handler: null,
+			_set(video, keep) {
+				if (video && video.preservesPitch !== keep) video.preservesPitch = keep;
+			},
+			_setAll(keep) {
+				for (const video of document.querySelectorAll('video')) this._set(video, keep);
+			},
+			init() {
+				this._handler = (event) => {
+					if (event.target?.tagName === 'VIDEO') this._set(event.target, false);
+				};
+				for (const type of ['loadstart', 'play', 'ratechange']) document.addEventListener(type, this._handler, true);
+				this._setAll(false);
+			},
+			destroy() {
+				if (this._handler) {
+					for (const type of ['loadstart', 'play', 'ratechange']) document.removeEventListener(type, this._handler, true);
+				}
+				this._handler = null;
+				this._setAll(true);
 			}
 		},
 		{

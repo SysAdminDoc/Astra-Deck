@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "recordedAt": "2026-12-23",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 290,
+  "inlineOnlyFeatureIdCount": 291,
   "featureModuleCount": 52,
   "inlineOnlyFeatureIds": [
     "abLoop",
@@ -180,6 +180,7 @@
     "photosensitiveFlashProtection",
     "photosensitiveFlashThreshold",
     "pipButton",
+    "pitchFollowsSpeed",
     "playbackErrorRecovery",
     "playbackSpeedOSD",
     "playbackStatsOverlay",

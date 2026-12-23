@@ -4596,6 +4596,15 @@
   "feature_pipButton_search": {
     "message": "PiP, player flottante, finestra mobile, finestra piccola"
   },
+  "feature_pitchFollowsSpeed_desc": {
+    "message": "Il suono diventa più acuto quando acceleri un video e più grave quando lo rallenti, come su un giradischi. Di solito YouTube mantiene il tono invariato."
+  },
+  "feature_pitchFollowsSpeed_name": {
+    "message": "Il tono segue la velocità"
+  },
+  "feature_pitchFollowsSpeed_search": {
+    "message": "voce da scoiattolo, effetto vinile, mantieni intonazione, stiramento audio"
+  },
   "feature_playbackErrorRecovery_desc": {
     "message": "Quando il player mostra una schermata di errore, ricarica la pagina e ripristina posizione e velocità automaticamente (massimo 3 tentativi per video)"
   },

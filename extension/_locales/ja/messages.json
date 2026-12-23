@@ -4596,6 +4596,15 @@
   "feature_pipButton_search": {
     "message": "ピクチャーインピクチャー, 小窓, フローティング再生"
   },
+  "feature_pitchFollowsSpeed_desc": {
+    "message": "動画を速くすると音が高く、遅くすると低くなります。レコードプレーヤーと同じです。通常の YouTube は音の高さを一定に保ちます。"
+  },
+  "feature_pitchFollowsSpeed_name": {
+    "message": "音の高さを速度に合わせる"
+  },
+  "feature_pitchFollowsSpeed_search": {
+    "message": "声が高くなる, レコード効果, ピッチ維持, 音程"
+  },
   "feature_playbackErrorRecovery_desc": {
     "message": "プレーヤーにエラー画面が表示されたら、ページを再読み込みして再生位置と速度を自動的に復元します（1 本の動画につき最大 3 回）"
   },

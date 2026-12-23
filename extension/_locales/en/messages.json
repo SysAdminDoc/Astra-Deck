@@ -4615,6 +4615,15 @@
   "feature_pipButton_search": {
     "message": "PiP, floating player, floating window, small window, watch while browsing"
   },
+  "feature_pitchFollowsSpeed_desc": {
+    "message": "Sound gets higher when you speed a video up and lower when you slow it down, like a record player. YouTube normally keeps the pitch the same."
+  },
+  "feature_pitchFollowsSpeed_name": {
+    "message": "Let Pitch Follow Speed"
+  },
+  "feature_pitchFollowsSpeed_search": {
+    "message": "chipmunk voice, tape speed, vinyl effect, preserve pitch, time stretch"
+  },
   "feature_playbackErrorRecovery_desc": {
     "message": "When the player shows an error screen, reload the page and restore position and speed automatically (max 3 attempts per video)"
   },

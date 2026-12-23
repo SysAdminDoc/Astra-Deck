@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Later (P3)
 
-- [ ] P3: Let pitch follow playback speed
-  Why: Musicians and some listeners dislike stretched audio.
-  Evidence: `preservesPitch` appears nowhere in `extension/`. YouTubeTweak v3.2.0 ships it.
-  Touches: `extension/ytkit.js` speed features, `extension/core/settings-schema.js`, 11 locales.
-  Acceptance: One switch, applied to every video element including after navigation, off by default.
-  Complexity: S
-
 - [ ] P3: Keep channels you already follow off Home
   Why: Home then becomes a place to find something new.
   Evidence: No setting does this. Subscription Groups already reads the channel list.

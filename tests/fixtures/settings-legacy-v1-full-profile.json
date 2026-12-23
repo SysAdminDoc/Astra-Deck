@@ -548,6 +548,7 @@
     "photosensitiveDimPercent",
     "photosensitiveFlashProtection",
     "photosensitiveFlashThreshold",
+    "pitchFollowsSpeed",
     "playbackErrorRecovery",
     "playlistAutoSkipWatched",
     "playlistSearch",
