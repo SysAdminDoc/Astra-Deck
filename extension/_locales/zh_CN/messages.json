@@ -8266,7 +8266,10 @@
   "subscriptionDigestMarkReadAriaTpl": {
     "message": "将 {group} 的摘要标为已读"
   },
-  "subscriptionDigestMetaTpl": {
+  "subscriptionDigestMetaTplOne": {
+    "message": "已显示的 {renderedCount} 个视频中有 {newCount} 个新视频"
+  },
+  "subscriptionDigestMetaTplOther": {
     "message": "已显示的 {renderedCount} 个视频中有 {newCount} 个新视频"
   },
   "subscriptionDigestNewTpl": {
@@ -8281,7 +8284,10 @@
   "subscriptionDigestRegionAria": {
     "message": "分组通知摘要"
   },
-  "subscriptionDigestRenderedTpl": {
+  "subscriptionDigestRenderedTplOne": {
+    "message": "显示 {shown} 个 / {channels} 个频道"
+  },
+  "subscriptionDigestRenderedTplOther": {
     "message": "显示 {shown} 个 / {channels} 个频道"
   },
   "subscriptionDigestTitle": {
@@ -8326,7 +8332,10 @@
   "subscriptionGroupDeleted": {
     "message": "分组已删除"
   },
-  "subscriptionGroupDeletedTpl": {
+  "subscriptionGroupDeletedTplOne": {
+    "message": "已删除“{group}”及其中的 {count} 个频道。你的订阅不受影响。"
+  },
+  "subscriptionGroupDeletedTplOther": {
     "message": "已删除“{group}”及其中的 {count} 个频道。你的订阅不受影响。"
   },
   "subscriptionGroupDialogTitle": {
@@ -8344,7 +8353,10 @@
   "subscriptionGroupPlaceholder": {
     "message": "例如：编程、音乐、新闻"
   },
-  "subscriptionGroupPlayingTpl": {
+  "subscriptionGroupPlayingTplOne": {
+    "message": "正在播放 {group} 中的 {count} 个视频{truncated}"
+  },
+  "subscriptionGroupPlayingTplOther": {
     "message": "正在播放 {group} 中的 {count} 个视频{truncated}"
   },
   "subscriptionGroupRename": {
@@ -8389,14 +8401,23 @@
   "subscriptionGroupsRestored": {
     "message": "已恢复之前的订阅组"
   },
+  "subscriptionHealthChannelsTplOne": {
+    "message": "{count} 个已显示的频道"
+  },
+  "subscriptionHealthChannelsTplOther": {
+    "message": "{count} 个已显示的频道"
+  },
   "subscriptionHealthCloseAria": {
     "message": "关闭订阅健康中心"
   },
   "subscriptionHealthFailedTpl": {
     "message": "健康扫描失败：{error} 订阅内容可能仍在加载，重新扫描或许有帮助。"
   },
-  "subscriptionHealthMetaTpl": {
-    "message": "{channels} 个已显示的频道 · {groups} 个分组"
+  "subscriptionHealthGroupsTplOne": {
+    "message": "{count} 个分组"
+  },
+  "subscriptionHealthGroupsTplOther": {
+    "message": "{count} 个分组"
   },
   "subscriptionHealthMoreTpl": {
     "message": "另有 {count} 个。使用工具栏中的“暂存久未更新”可一次暂存所有候选项。"
@@ -8407,8 +8428,11 @@
   "subscriptionHealthNewHeading": {
     "message": "上次访问后新增"
   },
-  "subscriptionHealthNewSummaryTpl": {
-    "message": "自你上次访问以来，{channels} 个频道共有 {videos} 个新视频。"
+  "subscriptionHealthNewSummaryTplOne": {
+    "message": "自你上次访问以来有 {count} 个新视频。"
+  },
+  "subscriptionHealthNewSummaryTplOther": {
+    "message": "自你上次访问以来有 {count} 个新视频。"
   },
   "subscriptionHealthNoStaleCards": {
     "message": "在已显示的信息流中没有发现久未更新的订阅卡片。"
@@ -8419,7 +8443,10 @@
   "subscriptionHealthRegionAria": {
     "message": "订阅健康中心"
   },
-  "subscriptionHealthRemovedStagedTpl": {
+  "subscriptionHealthRemovedStagedTplOne": {
+    "message": "已移除 {count} 个暂存的取消订阅"
+  },
+  "subscriptionHealthRemovedStagedTplOther": {
     "message": "已移除 {count} 个暂存的取消订阅"
   },
   "subscriptionHealthRescan": {
@@ -8437,7 +8464,10 @@
   "subscriptionHealthStaged": {
     "message": "已暂存"
   },
-  "subscriptionHealthStagedCountTpl": {
+  "subscriptionHealthStagedCountTplOne": {
+    "message": "已暂存 {count} 个久未更新的频道以供取消订阅审核"
+  },
+  "subscriptionHealthStagedCountTplOther": {
     "message": "已暂存 {count} 个久未更新的频道以供取消订阅审核"
   },
   "subscriptionHealthStagedEmpty": {
@@ -8452,16 +8482,25 @@
   "subscriptionHealthStaleHeadingTpl": {
     "message": "久未更新的频道（≥{days} 天，已显示的信息流）"
   },
-  "subscriptionHealthStatNewChannels": {
+  "subscriptionHealthStatNewChannelsOne": {
     "message": "新频道"
   },
-  "subscriptionHealthStatNewVideos": {
+  "subscriptionHealthStatNewChannelsOther": {
+    "message": "新频道"
+  },
+  "subscriptionHealthStatNewVideosOne": {
+    "message": "新视频"
+  },
+  "subscriptionHealthStatNewVideosOther": {
     "message": "新视频"
   },
   "subscriptionHealthStatStaged": {
     "message": "已暂存待审核"
   },
-  "subscriptionHealthStatStale": {
+  "subscriptionHealthStatStaleOne": {
+    "message": "久未更新的候选项"
+  },
+  "subscriptionHealthStatStaleOther": {
     "message": "久未更新的候选项"
   },
   "subscriptionHealthTitle": {
@@ -8668,16 +8707,25 @@
   "subscriptionToolbarStale": {
     "message": "久未更新"
   },
-  "subscriptionToolbarStaleFlaggedTpl": {
+  "subscriptionToolbarStaleFlaggedTplOne": {
     "message": "已标记 {count} 个久未更新的频道"
   },
-  "subscriptionToolbarUndoStagedAriaTpl": {
+  "subscriptionToolbarStaleFlaggedTplOther": {
+    "message": "已标记 {count} 个久未更新的频道"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOne": {
+    "message": "撤销 {count} 个暂存的取消订阅项目"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOther": {
     "message": "撤销 {count} 个暂存的取消订阅项目"
   },
   "subscriptionToolbarUndoStagedTpl": {
     "message": "撤销暂存（{count}）"
   },
-  "subscriptionUnsubscribeCapTpl": {
+  "subscriptionUnsubscribeCapTplOne": {
+    "message": "超出每次 {cap} 个的上限，还有 {count} 个保持暂存。"
+  },
+  "subscriptionUnsubscribeCapTplOther": {
     "message": "超出每次 {cap} 个的上限，还有 {count} 个保持暂存。"
   },
   "subscriptionUnsubscribeEmpty": {
@@ -8692,7 +8740,10 @@
   "subscriptionUnsubscribeLogEmpty": {
     "message": "尚无取消订阅会话记录。"
   },
-  "subscriptionUnsubscribeLogExportedTpl": {
+  "subscriptionUnsubscribeLogExportedTplOne": {
+    "message": "已导出 {count} 个取消订阅会话"
+  },
+  "subscriptionUnsubscribeLogExportedTplOther": {
     "message": "已导出 {count} 个取消订阅会话"
   },
   "subscriptionUnsubscribeRunAriaTpl": {

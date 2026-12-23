@@ -8266,7 +8266,10 @@
   "subscriptionDigestMarkReadAriaTpl": {
     "message": "Marquer le récapitulatif de {group} comme lu"
   },
-  "subscriptionDigestMetaTpl": {
+  "subscriptionDigestMetaTplOne": {
+    "message": "{newCount} nouvelles sur {renderedCount} vidéo affichée"
+  },
+  "subscriptionDigestMetaTplOther": {
     "message": "{newCount} nouvelles sur {renderedCount} vidéos affichées"
   },
   "subscriptionDigestNewTpl": {
@@ -8281,7 +8284,10 @@
   "subscriptionDigestRegionAria": {
     "message": "Récapitulatif des notifications du groupe"
   },
-  "subscriptionDigestRenderedTpl": {
+  "subscriptionDigestRenderedTplOne": {
+    "message": "{shown} affichées / {channels} chaîne"
+  },
+  "subscriptionDigestRenderedTplOther": {
     "message": "{shown} affichées / {channels} chaînes"
   },
   "subscriptionDigestTitle": {
@@ -8326,7 +8332,10 @@
   "subscriptionGroupDeleted": {
     "message": "Groupe supprimé"
   },
-  "subscriptionGroupDeletedTpl": {
+  "subscriptionGroupDeletedTplOne": {
+    "message": "« {group} » et {count} chaîne ont été supprimés. Vos abonnements ne sont pas touchés."
+  },
+  "subscriptionGroupDeletedTplOther": {
     "message": "« {group} » et ses {count} chaînes ont été supprimés. Vos abonnements ne sont pas touchés."
   },
   "subscriptionGroupDialogTitle": {
@@ -8344,7 +8353,10 @@
   "subscriptionGroupPlaceholder": {
     "message": "p. ex. Programmation, Musique, Actualités"
   },
-  "subscriptionGroupPlayingTpl": {
+  "subscriptionGroupPlayingTplOne": {
+    "message": "Lecture de {count} vidéo de {group}{truncated}"
+  },
+  "subscriptionGroupPlayingTplOther": {
     "message": "Lecture de {count} vidéos de {group}{truncated}"
   },
   "subscriptionGroupRename": {
@@ -8389,14 +8401,23 @@
   "subscriptionGroupsRestored": {
     "message": "Groupes d’abonnements précédents restaurés"
   },
+  "subscriptionHealthChannelsTplOne": {
+    "message": "{count} chaîne affichée"
+  },
+  "subscriptionHealthChannelsTplOther": {
+    "message": "{count} chaînes affichées"
+  },
   "subscriptionHealthCloseAria": {
     "message": "Fermer le centre d’état des abonnements"
   },
   "subscriptionHealthFailedTpl": {
     "message": "Échec de l’analyse : {error} Le fil est peut-être encore en cours de chargement, une nouvelle analyse peut aider."
   },
-  "subscriptionHealthMetaTpl": {
-    "message": "{channels} chaînes affichées · {groups} groupes"
+  "subscriptionHealthGroupsTplOne": {
+    "message": "{count} groupe"
+  },
+  "subscriptionHealthGroupsTplOther": {
+    "message": "{count} groupes"
   },
   "subscriptionHealthMoreTpl": {
     "message": "+{count} autres. Utilisez Préparer les inactives dans la barre d’outils pour préparer tous les candidats d’un coup."
@@ -8407,8 +8428,11 @@
   "subscriptionHealthNewHeading": {
     "message": "Nouveautés depuis la dernière visite"
   },
-  "subscriptionHealthNewSummaryTpl": {
-    "message": "{videos} nouvelles vidéos de {channels} chaînes depuis votre dernière visite."
+  "subscriptionHealthNewSummaryTplOne": {
+    "message": "{count} nouvelle vidéo depuis votre dernière visite."
+  },
+  "subscriptionHealthNewSummaryTplOther": {
+    "message": "{count} nouvelles vidéos depuis votre dernière visite."
   },
   "subscriptionHealthNoStaleCards": {
     "message": "Aucune carte d’abonnement inactive trouvée dans le fil affiché."
@@ -8419,7 +8443,10 @@
   "subscriptionHealthRegionAria": {
     "message": "Centre d’état des abonnements"
   },
-  "subscriptionHealthRemovedStagedTpl": {
+  "subscriptionHealthRemovedStagedTplOne": {
+    "message": "{count} désabonnement préparé retiré"
+  },
+  "subscriptionHealthRemovedStagedTplOther": {
     "message": "{count} désabonnements préparés retirés"
   },
   "subscriptionHealthRescan": {
@@ -8437,7 +8464,10 @@
   "subscriptionHealthStaged": {
     "message": "préparée"
   },
-  "subscriptionHealthStagedCountTpl": {
+  "subscriptionHealthStagedCountTplOne": {
+    "message": "{count} chaîne inactive préparée pour vérification avant désabonnement"
+  },
+  "subscriptionHealthStagedCountTplOther": {
     "message": "{count} chaînes inactives préparées pour vérification avant désabonnement"
   },
   "subscriptionHealthStagedEmpty": {
@@ -8452,16 +8482,25 @@
   "subscriptionHealthStaleHeadingTpl": {
     "message": "Chaînes inactives (≥{days} jours, fil affiché)"
   },
-  "subscriptionHealthStatNewChannels": {
+  "subscriptionHealthStatNewChannelsOne": {
+    "message": "nouvelle chaîne"
+  },
+  "subscriptionHealthStatNewChannelsOther": {
     "message": "nouvelles chaînes"
   },
-  "subscriptionHealthStatNewVideos": {
+  "subscriptionHealthStatNewVideosOne": {
+    "message": "nouvelle vidéo"
+  },
+  "subscriptionHealthStatNewVideosOther": {
     "message": "nouvelles vidéos"
   },
   "subscriptionHealthStatStaged": {
     "message": "préparées pour vérification"
   },
-  "subscriptionHealthStatStale": {
+  "subscriptionHealthStatStaleOne": {
+    "message": "candidate inactive"
+  },
+  "subscriptionHealthStatStaleOther": {
     "message": "candidates inactives"
   },
   "subscriptionHealthTitle": {
@@ -8668,16 +8707,25 @@
   "subscriptionToolbarStale": {
     "message": "Inactives"
   },
-  "subscriptionToolbarStaleFlaggedTpl": {
+  "subscriptionToolbarStaleFlaggedTplOne": {
+    "message": "{count} chaîne inactive signalée"
+  },
+  "subscriptionToolbarStaleFlaggedTplOther": {
     "message": "{count} chaînes inactives signalées"
   },
-  "subscriptionToolbarUndoStagedAriaTpl": {
+  "subscriptionToolbarUndoStagedAriaTplOne": {
+    "message": "Annuler {count} désabonnement préparé"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOther": {
     "message": "Annuler {count} désabonnements préparés"
   },
   "subscriptionToolbarUndoStagedTpl": {
     "message": "Annuler les préparés ({count})"
   },
-  "subscriptionUnsubscribeCapTpl": {
+  "subscriptionUnsubscribeCapTplOne": {
+    "message": "{count} reste préparé au-delà de la limite de {cap} par passage."
+  },
+  "subscriptionUnsubscribeCapTplOther": {
     "message": "{count} restent préparés au-delà de la limite de {cap} par passage."
   },
   "subscriptionUnsubscribeEmpty": {
@@ -8692,7 +8740,10 @@
   "subscriptionUnsubscribeLogEmpty": {
     "message": "Aucune session de désabonnement enregistrée pour l’instant."
   },
-  "subscriptionUnsubscribeLogExportedTpl": {
+  "subscriptionUnsubscribeLogExportedTplOne": {
+    "message": "{count} session de désabonnement exportée"
+  },
+  "subscriptionUnsubscribeLogExportedTplOther": {
     "message": "{count} sessions de désabonnement exportées"
   },
   "subscriptionUnsubscribeRunAriaTpl": {

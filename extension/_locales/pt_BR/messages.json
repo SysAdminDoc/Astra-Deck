@@ -8266,7 +8266,10 @@
   "subscriptionDigestMarkReadAriaTpl": {
     "message": "Marcar o resumo de {group} como lido"
   },
-  "subscriptionDigestMetaTpl": {
+  "subscriptionDigestMetaTplOne": {
+    "message": "{newCount} novos de {renderedCount} vídeo exibido"
+  },
+  "subscriptionDigestMetaTplOther": {
     "message": "{newCount} novos de {renderedCount} vídeos exibidos"
   },
   "subscriptionDigestNewTpl": {
@@ -8281,7 +8284,10 @@
   "subscriptionDigestRegionAria": {
     "message": "Resumo de notificações dos grupos"
   },
-  "subscriptionDigestRenderedTpl": {
+  "subscriptionDigestRenderedTplOne": {
+    "message": "{shown} exibidos / {channels} canal"
+  },
+  "subscriptionDigestRenderedTplOther": {
     "message": "{shown} exibidos / {channels} canais"
   },
   "subscriptionDigestTitle": {
@@ -8326,7 +8332,10 @@
   "subscriptionGroupDeleted": {
     "message": "Grupo excluído"
   },
-  "subscriptionGroupDeletedTpl": {
+  "subscriptionGroupDeletedTplOne": {
+    "message": "“{group}” e {count} canal foram excluídos. Suas inscrições não são afetadas."
+  },
+  "subscriptionGroupDeletedTplOther": {
     "message": "“{group}” e seus {count} canais foram excluídos. Suas inscrições não são afetadas."
   },
   "subscriptionGroupDialogTitle": {
@@ -8344,7 +8353,10 @@
   "subscriptionGroupPlaceholder": {
     "message": "ex.: Programação, Música, Notícias"
   },
-  "subscriptionGroupPlayingTpl": {
+  "subscriptionGroupPlayingTplOne": {
+    "message": "Reproduzindo {count} vídeo de {group}{truncated}"
+  },
+  "subscriptionGroupPlayingTplOther": {
     "message": "Reproduzindo {count} vídeos de {group}{truncated}"
   },
   "subscriptionGroupRename": {
@@ -8389,14 +8401,23 @@
   "subscriptionGroupsRestored": {
     "message": "Grupos de inscrições anteriores restaurados"
   },
+  "subscriptionHealthChannelsTplOne": {
+    "message": "{count} canal exibido"
+  },
+  "subscriptionHealthChannelsTplOther": {
+    "message": "{count} canais exibidos"
+  },
   "subscriptionHealthCloseAria": {
     "message": "Fechar a central de saúde das inscrições"
   },
   "subscriptionHealthFailedTpl": {
     "message": "Falha na verificação: {error} O feed ainda pode estar carregando, então uma nova verificação pode ajudar."
   },
-  "subscriptionHealthMetaTpl": {
-    "message": "{channels} canais exibidos · {groups} grupos"
+  "subscriptionHealthGroupsTplOne": {
+    "message": "{count} grupo"
+  },
+  "subscriptionHealthGroupsTplOther": {
+    "message": "{count} grupos"
   },
   "subscriptionHealthMoreTpl": {
     "message": "+{count} a mais. Use Preparar inativos na barra de ferramentas para preparar todos os candidatos de uma vez."
@@ -8407,8 +8428,11 @@
   "subscriptionHealthNewHeading": {
     "message": "Novos desde a última visita"
   },
-  "subscriptionHealthNewSummaryTpl": {
-    "message": "{videos} vídeos novos de {channels} canais desde a sua última visita."
+  "subscriptionHealthNewSummaryTplOne": {
+    "message": "{count} vídeo novo desde a sua última visita."
+  },
+  "subscriptionHealthNewSummaryTplOther": {
+    "message": "{count} vídeos novos desde a sua última visita."
   },
   "subscriptionHealthNoStaleCards": {
     "message": "Nenhum card de inscrição inativa encontrado no feed exibido."
@@ -8419,7 +8443,10 @@
   "subscriptionHealthRegionAria": {
     "message": "Central de saúde das inscrições"
   },
-  "subscriptionHealthRemovedStagedTpl": {
+  "subscriptionHealthRemovedStagedTplOne": {
+    "message": "{count} cancelamento preparado removido"
+  },
+  "subscriptionHealthRemovedStagedTplOther": {
     "message": "{count} cancelamentos preparados removidos"
   },
   "subscriptionHealthRescan": {
@@ -8437,7 +8464,10 @@
   "subscriptionHealthStaged": {
     "message": "preparado"
   },
-  "subscriptionHealthStagedCountTpl": {
+  "subscriptionHealthStagedCountTplOne": {
+    "message": "{count} canal inativo preparado para revisão de cancelamento"
+  },
+  "subscriptionHealthStagedCountTplOther": {
     "message": "{count} canais inativos preparados para revisão de cancelamento"
   },
   "subscriptionHealthStagedEmpty": {
@@ -8452,16 +8482,25 @@
   "subscriptionHealthStaleHeadingTpl": {
     "message": "Canais inativos (≥{days} dias, feed exibido)"
   },
-  "subscriptionHealthStatNewChannels": {
+  "subscriptionHealthStatNewChannelsOne": {
+    "message": "canal novo"
+  },
+  "subscriptionHealthStatNewChannelsOther": {
     "message": "canais novos"
   },
-  "subscriptionHealthStatNewVideos": {
+  "subscriptionHealthStatNewVideosOne": {
+    "message": "vídeo novo"
+  },
+  "subscriptionHealthStatNewVideosOther": {
     "message": "vídeos novos"
   },
   "subscriptionHealthStatStaged": {
     "message": "preparados para revisão"
   },
-  "subscriptionHealthStatStale": {
+  "subscriptionHealthStatStaleOne": {
+    "message": "candidato inativo"
+  },
+  "subscriptionHealthStatStaleOther": {
     "message": "candidatos inativos"
   },
   "subscriptionHealthTitle": {
@@ -8668,16 +8707,25 @@
   "subscriptionToolbarStale": {
     "message": "Inativos"
   },
-  "subscriptionToolbarStaleFlaggedTpl": {
+  "subscriptionToolbarStaleFlaggedTplOne": {
+    "message": "{count} canal inativo sinalizado"
+  },
+  "subscriptionToolbarStaleFlaggedTplOther": {
     "message": "{count} canais inativos sinalizados"
   },
-  "subscriptionToolbarUndoStagedAriaTpl": {
+  "subscriptionToolbarUndoStagedAriaTplOne": {
+    "message": "Desfazer {count} item de cancelamento preparado"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOther": {
     "message": "Desfazer {count} itens de cancelamento preparados"
   },
   "subscriptionToolbarUndoStagedTpl": {
     "message": "Desfazer preparados ({count})"
   },
-  "subscriptionUnsubscribeCapTpl": {
+  "subscriptionUnsubscribeCapTplOne": {
+    "message": "{count} continua preparado além do limite de {cap} por execução."
+  },
+  "subscriptionUnsubscribeCapTplOther": {
     "message": "{count} continuam preparados além do limite de {cap} por execução."
   },
   "subscriptionUnsubscribeEmpty": {
@@ -8692,7 +8740,10 @@
   "subscriptionUnsubscribeLogEmpty": {
     "message": "Nenhuma sessão de cancelamento registrada ainda."
   },
-  "subscriptionUnsubscribeLogExportedTpl": {
+  "subscriptionUnsubscribeLogExportedTplOne": {
+    "message": "{count} sessão de cancelamento exportada"
+  },
+  "subscriptionUnsubscribeLogExportedTplOther": {
     "message": "{count} sessões de cancelamento exportadas"
   },
   "subscriptionUnsubscribeRunAriaTpl": {

@@ -272,6 +272,7 @@
                 this._styleElement = injectStyle(`
                     .ytkit-sub-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);}
                     .ytkit-sub-toolbar__label{font:600 11px/1 Roboto,Arial,sans-serif;color:rgba(255,255,255,0.55);letter-spacing:.04em;text-transform:uppercase;}
+                    .ytkit-sub-toolbar__pair{display:inline-flex;align-items:center;gap:8px;max-width:100%;}
                     .ytkit-sub-toolbar select,.ytkit-sub-toolbar button{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e5e7eb;font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation;}
                     .ytkit-sub-toolbar button:hover{background:rgba(255,255,255,0.1);}
                     .ytkit-sub-toolbar select:focus-visible,.ytkit-sub-toolbar button:focus-visible,.ytkit-sub-group-chip:focus-visible,.ytkit-sub-digest-close:focus-visible,.ytkit-sub-digest-row button:focus-visible,.ytkit-sub-group-dialog__card button:focus-visible,.ytkit-sub-group-dialog__card input:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(124,58,237,0.32);outline:none;}
@@ -299,6 +300,8 @@
                     .ytkit-sub-digest-list{display:flex;flex-direction:column;gap:6px;}
                     .ytkit-sub-digest-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto auto;align-items:center;gap:8px;padding:8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055);}
                     .ytkit-sub-digest-row[data-depth="1"]{margin-inline-start:16px;}
+                    .ytkit-sub-digest-actions{display:flex;gap:6px;}
+                    .ytkit-sub-digest-row button[disabled],.ytkit-sub-health-actions button[disabled]{opacity:.45;cursor:not-allowed;}
                     .ytkit-sub-digest-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:700;}
                     .ytkit-sub-digest-count{font-variant-numeric:tabular-nums;color:#bae6fd;font-weight:700;}
                     .ytkit-sub-digest-muted{color:rgba(226,232,240,0.58);font-variant-numeric:tabular-nums;}
@@ -576,8 +579,10 @@
                 const truncated = ids.length >= MAX_IDS
                     ? t('subscriptionQueueCappedTpl', ' (capped at {count})').replace('{count}', MAX_IDS)
                     : '';
-                if (typeof showToast === 'function') showToast(t(
+                if (typeof showToast === 'function') showToast(tCount(
+                    ids.length,
                     'subscriptionGroupPlayingTpl',
+                    'Playing {count} video from {group}{truncated}',
                     'Playing {count} videos from {group}{truncated}'
                 ).replace('{count}', ids.length).replace('{group}', () => groupName).replace('{truncated}', truncated), '#22c55e');
             },
@@ -1154,7 +1159,7 @@
                         depth,
                         renderedVideos: matches.length,
                         newVideos: newMatches.length,
-                        newChannels: new Set(newMatches.map(item => item.channelId)).size
+                        renderedChannels: new Set(matches.map(item => item.channelId)).size
                     };
                 };
                 const entries = [];
@@ -1167,9 +1172,73 @@
                 return entries;
             },
 
-            _closeDigestPanel() {
+            _closeDigestPanel(restoreFocus = false) {
                 this._digestPanel?.remove();
                 this._digestPanel = null;
+                this._syncPanelButtons();
+                if (restoreFocus) this._focusToolbarAction('digest');
+            },
+
+            _focusToolbarAction(action) {
+                const btn = this._toolbar?.querySelector(`button[data-action="${action}"]`);
+                if (btn) try { btn.focus(); } catch { /* reason: focus restore is best-effort */ }
+            },
+
+            _syncPanelButtons() {
+                for (const [action, panel] of [
+                    ['health', this._healthPanel], ['digest', this._digestPanel], ['edit-channels', this._membersPanel]
+                ]) {
+                    this._toolbar?.querySelector(`button[data-action="${action}"]`)
+                        ?.setAttribute('aria-expanded', String(Boolean(panel)));
+                }
+            },
+
+            // Escape closes the panel the focus is in, or the first open one
+            // when it's pressed on the toolbar button that opened it.
+            _onSurfaceKeydown(e) {
+                if (e.key !== 'Escape') return;
+                const open = [
+                    [this._membersPanel, () => this._closeMembersPanel(true)],
+                    [this._digestPanel, () => this._closeDigestPanel(true)],
+                    [this._healthPanel, () => this._closeHealthPanel(true)]
+                ].filter(([panel]) => panel);
+                const [, close] = open.find(([panel]) => panel.contains?.(e.target)) || open[0] || [];
+                if (!close) return;
+                e.preventDefault();
+                e.stopPropagation();
+                close();
+            },
+
+            // The toolbar and both panels rebuild themselves after most
+            // actions, and a control that goes takes keyboard focus with it.
+            // Remember where it was, and put it on the same control after.
+            _captureFocus() {
+                const active = document.activeElement;
+                if (!active) return null;
+                for (const slot of ['_toolbar', '_membersPanel', '_digestPanel', '_healthPanel']) {
+                    const host = this[slot];
+                    if (!host?.contains?.(active)) continue;
+                    const controls = Array.from(host.querySelectorAll('button, select, input'));
+                    return { slot, label: this._controlLabel(active), index: controls.indexOf(active) };
+                }
+                return null;
+            },
+
+            _controlLabel(control) {
+                return control.getAttribute?.('aria-label') || control.textContent || '';
+            },
+
+            _restoreFocus(mark) {
+                const host = mark && this[mark.slot];
+                if (!host || host.contains?.(document.activeElement)) return;
+                const controls = Array.from(host.querySelectorAll('button, select, input'));
+                // Not there anymore (undone, deleted): the next one in a panel,
+                // the first group on the toolbar.
+                const next = mark.slot === '_toolbar' ? controls : controls.slice(Math.max(0, mark.index));
+                const target = controls.find(control => !control.disabled && this._controlLabel(control) === mark.label)
+                    || next.find(control => !control.disabled)
+                    || controls.find(control => !control.disabled);
+                try { target?.focus({ preventScroll: true }); } catch { /* reason: focus restore is best-effort */ }
             },
 
             _markGroupDigestRead(groupId = '') {
@@ -1203,7 +1272,7 @@
                 this._writeLastVisit(this._capLastVisitMap(next));
                 this._applyNewSinceMarkers();
                 this._applySort();
-                this._renderDigestPanel();
+                if (this._digestPanel) this._renderDigestPanel();
                 if (typeof showToast === 'function') {
                     const label = safeGroupId
                         ? (groups[safeGroupId]?.name || safeGroupId)
@@ -1226,9 +1295,11 @@
                 this._renderDigestPanel();
             },
 
-            _closeHealthPanel() {
+            _closeHealthPanel(restoreFocus = false) {
                 this._healthPanel?.remove();
                 this._healthPanel = null;
+                this._syncPanelButtons();
+                if (restoreFocus) this._focusToolbarAction('health');
             },
 
             _toggleHealthPanel() {
@@ -1246,10 +1317,12 @@
             _renderHealthPanel() {
                 if (!this._toolbar?.isConnected) this._renderToolbar();
                 if (!this._toolbar?.isConnected) return;
+                const focusMark = this._captureFocus();
                 this._closeHealthPanel();
 
                 const panel = document.createElement('section');
                 panel.className = 'ytkit-sub-digest-panel';
+                panel.addEventListener('keydown', (e) => this._onSurfaceKeydown(e));
                 panel.setAttribute('role', 'region');
                 panel.setAttribute('aria-label', t('subscriptionHealthRegionAria', 'Subscription health center'));
 
@@ -1274,23 +1347,28 @@
                 close.className = 'ytkit-sub-digest-close';
                 close.textContent = t('commonClose', 'Close');
                 close.setAttribute('aria-label', t('subscriptionHealthCloseAria', 'Close subscription health center'));
-                close.addEventListener('click', () => this._closeHealthPanel());
+                close.addEventListener('click', () => this._closeHealthPanel(true));
                 headActions.append(rescan, ' ', close);
                 head.append(titleWrap, headActions);
                 panel.appendChild(head);
 
                 try {
-                    const lastVisit = this._readLastVisit();
-                    const summaries = this._collectRenderedCardSummaries(lastVisit);
+                    // Same map the badges and Digest use: the stored one is
+                    // stamped 8 seconds in, and read from there "new" was 0.
+                    const summaries = this._collectRenderedCardSummaries();
                     const groups = this._readGroups();
                     const candidates = this._renderDeadChannelMarkers();
                     const staged = this._readUnsubscribeStaging();
                     const stagedEntries = Object.values(staged);
                     const newVideos = summaries.filter(item => item.isNew);
                     const renderedChannels = new Set(summaries.map(item => item.channelId)).size;
-                    meta.textContent = t('subscriptionHealthMetaTpl', '{channels} rendered channels · {groups} groups')
-                        .replace('{channels}', () => String(renderedChannels))
-                        .replace('{groups}', String(Object.keys(groups).length));
+                    const groupCount = Object.keys(groups).length;
+                    meta.textContent = [
+                        tCount(renderedChannels, 'subscriptionHealthChannelsTpl', '{count} rendered channel', '{count} rendered channels')
+                            .replace('{count}', String(renderedChannels)),
+                        tCount(groupCount, 'subscriptionHealthGroupsTpl', '{count} group', '{count} groups')
+                            .replace('{count}', String(groupCount))
+                    ].join(' · ');
 
                     const stats = document.createElement('div');
                     stats.className = 'ytkit-sub-health-stats';
@@ -1303,10 +1381,11 @@
                         chip.append(strong, ` ${label}`);
                         stats.appendChild(chip);
                     };
-                    addStat(t('subscriptionHealthStatStale', 'stale candidates'), candidates.length, candidates.length ? 'warn' : '');
+                    addStat(tCount(candidates.length, 'subscriptionHealthStatStale', 'stale candidate', 'stale candidates'), candidates.length, candidates.length ? 'warn' : '');
                     addStat(t('subscriptionHealthStatStaged', 'staged for review'), stagedEntries.length, stagedEntries.length ? 'staged' : '');
-                    addStat(t('subscriptionHealthStatNewVideos', 'new videos'), newVideos.length);
-                    addStat(t('subscriptionHealthStatNewChannels', 'new channels'), new Set(newVideos.map(item => item.channelId)).size);
+                    addStat(tCount(newVideos.length, 'subscriptionHealthStatNewVideos', 'new video', 'new videos'), newVideos.length);
+                    const newChannels = new Set(newVideos.map(item => item.channelId)).size;
+                    addStat(tCount(newChannels, 'subscriptionHealthStatNewChannels', 'new channel', 'new channels'), newChannels);
                     panel.appendChild(stats);
 
                     // ── Stale / dead-channel candidates ──
@@ -1425,8 +1504,8 @@
                             row.append(name, until, undo);
                             stagedList.appendChild(row);
                         }
-                        const undoAllWrap = document.createElement('div');
-                        undoAllWrap.className = 'ytkit-sub-health-actions';
+                        const stagedActions = document.createElement('div');
+                        stagedActions.className = 'ytkit-sub-health-actions';
                         const undoAll = document.createElement('button');
                         undoAll.type = 'button';
                         undoAll.textContent = t('subscriptionHealthUndoAllTpl', 'Undo all staged ({count})')
@@ -1436,10 +1515,7 @@
                             this._undoStagedUnsubscribes(Object.keys(this._readUnsubscribeStaging()));
                             this._renderHealthPanel();
                         });
-                        undoAllWrap.appendChild(undoAll);
-                        stagedList.appendChild(undoAllWrap);
-                        const stagedActions = document.createElement('div');
-                        stagedActions.className = 'ytkit-sub-health-actions';
+                        stagedActions.appendChild(undoAll);
                         const unsubscribe = document.createElement('button');
                         unsubscribe.type = 'button';
                         unsubscribe.textContent = t('subscriptionUnsubscribeRunTpl', 'Unsubscribe staged ({count})')
@@ -1465,9 +1541,9 @@
                     const newSummary = document.createElement('div');
                     newSummary.className = 'ytkit-sub-digest-empty';
                     newSummary.textContent = newVideos.length
-                        ? t('subscriptionHealthNewSummaryTpl', '{videos} new videos from {channels} channels since your last visit.')
-                            .replace('{videos}', String(newVideos.length))
-                            .replace('{channels}', () => String(new Set(newVideos.map(item => item.channelId)).size))
+                        ? tCount(newVideos.length, 'subscriptionHealthNewSummaryTpl',
+                            '{count} new video since your last visit.', '{count} new videos since your last visit.')
+                            .replace('{count}', String(newVideos.length))
                         : t('subscriptionHealthNewEmpty', 'Nothing new since your last visit stamp.');
                     const openDigest = document.createElement('button');
                     openDigest.type = 'button';
@@ -1527,6 +1603,8 @@
 
                 this._toolbar.insertAdjacentElement('afterend', panel);
                 this._healthPanel = panel;
+                this._syncPanelButtons();
+                this._restoreFocus(focusMark);
             },
 
             _renderDigestPanel() {
@@ -1536,10 +1614,12 @@
                 const summaries = this._collectRenderedCardSummaries(lastVisit);
                 const entries = this._buildGroupDigestEntries(this._readGroups(), lastVisit);
                 const allNew = summaries.filter(item => item.isNew);
+                const focusMark = this._captureFocus();
                 this._closeDigestPanel();
 
                 const panel = document.createElement('section');
                 panel.className = 'ytkit-sub-digest-panel';
+                panel.addEventListener('keydown', (e) => this._onSurfaceKeydown(e));
                 panel.setAttribute('role', 'region');
                 panel.setAttribute('aria-label', t('subscriptionDigestRegionAria', 'Group notifications digest'));
 
@@ -1551,7 +1631,8 @@
                 title.textContent = t('subscriptionDigestTitle', 'Group Digest');
                 const meta = document.createElement('div');
                 meta.className = 'ytkit-sub-digest-meta';
-                meta.textContent = t('subscriptionDigestMetaTpl', '{newCount} new of {renderedCount} rendered videos')
+                meta.textContent = tCount(summaries.length, 'subscriptionDigestMetaTpl',
+                    '{newCount} new of {renderedCount} rendered video', '{newCount} new of {renderedCount} rendered videos')
                     .replace('{newCount}', String(allNew.length))
                     .replace('{renderedCount}', String(summaries.length));
                 titleWrap.append(title, meta);
@@ -1560,7 +1641,7 @@
                 close.className = 'ytkit-sub-digest-close';
                 close.textContent = t('commonClose', 'Close');
                 close.setAttribute('aria-label', t('subscriptionDigestCloseAria', 'Close group notifications digest'));
-                close.addEventListener('click', () => this._closeDigestPanel());
+                close.addEventListener('click', () => this._closeDigestPanel(true));
                 head.append(titleWrap, close);
 
                 const list = document.createElement('div');
@@ -1578,10 +1659,12 @@
                     count.textContent = t('subscriptionDigestNewTpl', '{count} new').replace('{count}', String(entry.newVideos));
                     const rendered = document.createElement('div');
                     rendered.className = 'ytkit-sub-digest-muted';
-                    rendered.textContent = t('subscriptionDigestRenderedTpl', '{shown} shown / {channels} channels')
+                    rendered.textContent = tCount(entry.renderedChannels, 'subscriptionDigestRenderedTpl',
+                        '{shown} shown / {channels} channel', '{shown} shown / {channels} channels')
                         .replace('{shown}', String(entry.renderedVideos))
-                        .replace('{channels}', () => String(entry.newChannels));
+                        .replace('{channels}', String(entry.renderedChannels));
                     const actions = document.createElement('div');
+                    actions.className = 'ytkit-sub-digest-actions';
                     const mark = document.createElement('button');
                     mark.type = 'button';
                     mark.textContent = t('subscriptionDigestMarkRead', 'Mark read');
@@ -1613,7 +1696,7 @@
                     depth: 0,
                     renderedVideos: summaries.length,
                     newVideos: allNew.length,
-                    newChannels: new Set(allNew.map(item => item.channelId)).size
+                    renderedChannels: new Set(summaries.map(item => item.channelId)).size
                 });
                 entries.forEach(appendRow);
                 if (!entries.length) {
@@ -1626,6 +1709,8 @@
                 panel.append(head, list);
                 this._toolbar.insertAdjacentElement('afterend', panel);
                 this._digestPanel = panel;
+                this._syncPanelButtons();
+                this._restoreFocus(focusMark);
             },
 
             _collectDeadChannelCandidates() {
@@ -1731,12 +1816,13 @@
                 this._renderDeadChannelMarkers(candidates);
                 this._renderToolbar();
                 if (typeof showToast === 'function') {
-                    showToast(t('subscriptionHealthStagedCountTpl', 'Staged {count} stale channels for unsubscribe review')
+                    showToast(tCount(stagedIds.length, 'subscriptionHealthStagedCountTpl',
+                        'Staged {count} stale channel for unsubscribe review', 'Staged {count} stale channels for unsubscribe review')
                         .replace('{count}', String(stagedIds.length)), '#f59e0b', {
                         duration: 8,
                         tone: 'warning',
                         action: {
-                            text: 'Undo',
+                            text: t('toastActionUndo', 'Undo'),
                             onClick: () => this._undoStagedUnsubscribes(stagedIds)
                         }
                     });
@@ -1759,7 +1845,7 @@
                 this._renderDeadChannelMarkers();
                 this._renderToolbar();
                 if (typeof showToast === 'function') {
-                    showToast(t('subscriptionHealthRemovedStagedTpl', 'Removed {count} staged unsubscribes')
+                    showToast(tCount(removed, 'subscriptionHealthRemovedStagedTpl', 'Removed {count} staged unsubscribe', 'Removed {count} staged unsubscribes')
                         .replace('{count}', String(removed)), '#22c55e', { duration: 4 });
                 }
             },
@@ -1805,7 +1891,7 @@
                     JSON.stringify({ schemaVersion: 1, exportedAt: new Date().toISOString(), sessions: log }, null, 2)
                 );
                 if (typeof showToast === 'function') {
-                    showToast(t('subscriptionUnsubscribeLogExportedTpl', 'Exported {count} unsubscribe sessions')
+                    showToast(tCount(log.length, 'subscriptionUnsubscribeLogExportedTpl', 'Exported {count} unsubscribe session', 'Exported {count} unsubscribe sessions')
                         .replace('{count}', String(log.length)), '#22c55e');
                 }
             },
@@ -2066,7 +2152,8 @@
                 this._renderToolbar();
                 const remaining = Object.keys(this._readUnsubscribeStaging()).length;
                 const capNote = skippedOverCap > 0
-                    ? ` ${t('subscriptionUnsubscribeCapTpl', '{count} remain staged beyond the {cap}-per-run cap.')
+                    ? ` ${tCount(skippedOverCap, 'subscriptionUnsubscribeCapTpl',
+                        '{count} remains staged beyond the {cap}-per-run cap.', '{count} remain staged beyond the {cap}-per-run cap.')
                         .replace('{count}', String(skippedOverCap)).replace('{cap}', String(this._UNSUBSCRIBE_BATCH_CAP))}`
                     : '';
                 if (typeof showToast === 'function') {
@@ -2470,11 +2557,36 @@
                 });
             },
 
+            _labelGroupChip(chip, id, groups = this._readGroups(), aiTagData = this._readAiTagData()) {
+                const group = groups[id];
+                if (!chip || !group) return;
+                const depth = this._getGroupParentId(id, groups) ? 1 : 0;
+                const groupName = group.name || id;
+                const tagSuffix = aiTagData[id]?.tags?.length ? ` · ${aiTagData[id].tags.slice(0, 3).join(' ')}` : '';
+                const prefix = depth ? '- ' : '';
+                const channelCount = group.channelIds?.length || 0;
+                chip.textContent = t(
+                    'subscriptionGroupChipTpl',
+                    '{prefix}{name} ({count}){tags}'
+                ).replace('{prefix}', prefix).replace('{name}', () => groupName)
+                    .replace('{count}', channelCount).replace('{tags}', () => tagSuffix);
+                const channelLabel = channelCount === 1
+                    ? t('subscriptionChannelSingular', 'channel')
+                    : t('subscriptionChannelPlural', 'channels');
+                const subgroupSuffix = depth ? t('subscriptionSubgroupSuffix', '. Subgroup') : '';
+                chip.setAttribute('aria-label', t(
+                    'subscriptionGroupChipAriaTpl',
+                    '{name}. {count} {channels}{subgroup}'
+                ).replace('{name}', () => groupName).replace('{count}', channelCount)
+                    .replace('{channels}', () => channelLabel).replace('{subgroup}', subgroupSuffix));
+            },
+
             _renderToolbar() {
                 const target = this._feedRoot()?.querySelector('ytd-rich-grid-renderer, ytd-section-list-renderer');
                 if (!target || !target.parentElement) return;
                 const hadDigestPanel = Boolean(this._digestPanel);
                 const hadHealthPanel = Boolean(this._healthPanel);
+                const focusMark = this._captureFocus();
                 this._closeDigestPanel();
                 this._closeHealthPanel();
                 this._closeMembersPanel();
@@ -2515,28 +2627,12 @@
                     const chip = document.createElement('button');
                     chip.type = 'button';
                     chip.className = 'ytkit-sub-group-chip';
+                    chip.dataset.groupId = id;
                     chip.dataset.active = this._activeGroupId === id ? '1' : '0';
                     chip.setAttribute('aria-pressed', String(this._activeGroupId === id));
                     chip.dataset.depth = String(depth);
                     chip.style.borderColor = group.color || '#7c3aed';
-                    const groupName = group.name || id;
-                    const tagSuffix = aiTagData[id]?.tags?.length ? ` · ${aiTagData[id].tags.slice(0, 3).join(' ')}` : '';
-                    const prefix = depth ? '- ' : '';
-                    const channelCount = group.channelIds?.length || 0;
-                    chip.textContent = t(
-                        'subscriptionGroupChipTpl',
-                        '{prefix}{name} ({count}){tags}'
-                    ).replace('{prefix}', prefix).replace('{name}', () => groupName)
-                        .replace('{count}', channelCount).replace('{tags}', () => tagSuffix);
-                    const channelLabel = channelCount === 1
-                        ? t('subscriptionChannelSingular', 'channel')
-                        : t('subscriptionChannelPlural', 'channels');
-                    const subgroupSuffix = depth ? t('subscriptionSubgroupSuffix', '. Subgroup') : '';
-                    chip.setAttribute('aria-label', t(
-                        'subscriptionGroupChipAriaTpl',
-                        '{name}. {count} {channels}{subgroup}'
-                    ).replace('{name}', () => groupName).replace('{count}', channelCount)
-                        .replace('{channels}', () => channelLabel).replace('{subgroup}', subgroupSuffix));
+                    this._labelGroupChip(chip, id, groups, aiTagData);
                     if (aiTagData[id]?.tags?.length) {
                         chip.title = t(
                             'subscriptionAiTagsRegenerateTitleTpl',
@@ -2621,7 +2717,6 @@
                 const sortLabel = document.createElement('span');
                 sortLabel.className = 'ytkit-sub-toolbar__label';
                 sortLabel.textContent = t('subscriptionToolbarSort', 'Sort');
-                bar.appendChild(sortLabel);
 
                 const sortSelect = document.createElement('select');
                 sortSelect.setAttribute('aria-label', t('subscriptionToolbarSortAria', 'Sort subscriptions'));
@@ -2649,7 +2744,13 @@
                     this._applySort(mode);
                     this._renderDeadChannelMarkers();
                 });
-                bar.appendChild(sortSelect);
+                const pairLabel = (label, control) => {
+                    const pair = document.createElement('span');
+                    pair.className = 'ytkit-sub-toolbar__pair';
+                    pair.append(label, control);
+                    bar.appendChild(pair);
+                };
+                pairLabel(sortLabel, sortSelect);
 
                 const healthBtn = document.createElement('button');
                 healthBtn.type = 'button';
@@ -2728,7 +2829,6 @@
                 const staleLabel = document.createElement('span');
                 staleLabel.className = 'ytkit-sub-toolbar__label';
                 staleLabel.textContent = t('subscriptionToolbarStale', 'Stale');
-                bar.appendChild(staleLabel);
 
                 const scanBtn = document.createElement('button');
                 scanBtn.type = 'button';
@@ -2738,14 +2838,14 @@
                 scanBtn.addEventListener('click', () => {
                     const candidates = this._renderDeadChannelMarkers();
                     if (typeof showToast === 'function') {
-                        showToast(t('subscriptionToolbarStaleFlaggedTpl', '{count} stale channels flagged')
+                        showToast(tCount(candidates.length, 'subscriptionToolbarStaleFlaggedTpl', '{count} stale channel flagged', '{count} stale channels flagged')
                             .replace('{count}', String(candidates.length)), candidates.length ? '#f59e0b' : '#6b7280', {
                             duration: 5,
                             tone: candidates.length ? 'warn' : 'neutral'
                         });
                     }
                 });
-                bar.appendChild(scanBtn);
+                pairLabel(staleLabel, scanBtn);
 
                 const stageBtn = document.createElement('button');
                 stageBtn.type = 'button';
@@ -2763,7 +2863,7 @@
                     undoStageBtn.dataset.action = 'undo-staged-unsubscribe';
                     undoStageBtn.textContent = t('subscriptionToolbarUndoStagedTpl', 'Undo Staged ({count})')
                         .replace('{count}', String(stagedCount));
-                    undoStageBtn.setAttribute('aria-label', t('subscriptionToolbarUndoStagedAriaTpl', 'Undo {count} staged unsubscribe items')
+                    undoStageBtn.setAttribute('aria-label', tCount(stagedCount, 'subscriptionToolbarUndoStagedAriaTpl', 'Undo {count} staged unsubscribe item', 'Undo {count} staged unsubscribe items')
                         .replace('{count}', String(stagedCount)));
                     undoStageBtn.addEventListener('click', () => this._undoStagedUnsubscribes(Object.keys(this._readUnsubscribeStaging())));
                     bar.appendChild(undoStageBtn);
@@ -2794,8 +2894,11 @@
 
                 target.parentElement.insertBefore(bar, target);
                 this._toolbar = bar;
+                bar.addEventListener('keydown', (e) => this._onSurfaceKeydown(e));
                 if (hadDigestPanel) this._renderDigestPanel();
                 if (hadHealthPanel) this._renderHealthPanel();
+                this._syncPanelButtons();
+                this._restoreFocus(focusMark);
             },
 
             init() {
@@ -2945,10 +3048,8 @@
                 if (!this._membersPanel) return;
                 this._membersPanel.remove();
                 this._membersPanel = null;
-                if (restoreFocus) {
-                    const btn = this._toolbar?.querySelector('button[data-action="edit-channels"]');
-                    if (btn) try { btn.focus(); } catch { /* reason: focus restore is best-effort */ }
-                }
+                this._syncPanelButtons();
+                if (restoreFocus) this._focusToolbarAction('edit-channels');
             },
 
             _toggleMembersPanel(groupId) {
@@ -2983,13 +3084,7 @@
                 panel.setAttribute('role', 'dialog');
                 panel.setAttribute('aria-label', t('subscriptionMembersRegionAriaTpl', 'Edit channels in {group}')
                     .replace('{group}', () => group.name || groupId));
-                panel.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape') {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        this._closeMembersPanel(true);
-                    }
-                });
+                panel.addEventListener('keydown', (e) => this._onSurfaceKeydown(e));
 
                 const head = document.createElement('div');
                 head.className = 'ytkit-sub-members-head';
@@ -3076,6 +3171,7 @@
                 panel.append(head, list);
                 this._toolbar.insertAdjacentElement('afterend', panel);
                 this._membersPanel = panel;
+                this._syncPanelButtons();
                 const firstFocusable = panel.querySelector('input, button');
                 if (firstFocusable) try { firstFocusable.focus(); } catch { /* reason: focus is best-effort on detached re-renders */ }
             },
@@ -3221,7 +3317,9 @@
                 this._applyGroupFilter();
                 if (typeof showToast === 'function') {
                     showToast(
-                        t('subscriptionGroupDeletedTpl', 'Deleted "{group}" and its {count} channels. Your subscriptions are not affected.')
+                        tCount(count, 'subscriptionGroupDeletedTpl',
+                            'Deleted "{group}" and its {count} channel. Your subscriptions are not affected.',
+                            'Deleted "{group}" and its {count} channels. Your subscriptions are not affected.')
                             .replace('{group}', () => label)
                             .replace('{count}', String(count)),
                         '#7c3aed',
@@ -3285,6 +3383,8 @@
                     }
                 };
                 this._writeGroups(next);
+                this._labelGroupChip(Array.from(this._toolbar?.querySelectorAll('.ytkit-sub-group-chip') || [])
+                    .find(chip => chip.dataset.groupId === groupId), groupId);
                 this._applyGroupFilter();
                 this._applyNewSinceMarkers();
                 if (typeof showToast === 'function') {

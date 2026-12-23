@@ -3170,7 +3170,7 @@ test('remaining in-page operations route visible copy through the shared locale 
             'feature_videoNotes_name', 'feature_videoNotes_desc',
             'videoNotesTitle', 'videoNotesPlaceholder', 'videoNotesExportedTpl'
         ],
-        subscriptions: ['subscriptionDigestTitle', 'subscriptionHealthTitle', 'subscriptionHealthStagedCountTpl'],
+        subscriptions: ['subscriptionDigestTitle', 'subscriptionHealthTitle', 'subscriptionHealthStagedEmpty'],
         downloads: ['dlInstallSetupTitle', 'dlHealthRegionAria', 'dlHistoryTitle', 'dlStreamLinksTitle'],
         settings: ['settingsResetGroupTitle', 'settingsSearchNoMatches', 'settingsInsightsAria', 'settingsDlActionsAria'],
         popup: ['statusYtdlpUpdatedTpl', 'statusYtdlpRollbackTpl', 'statusCompanionUpdateFailedTpl'],

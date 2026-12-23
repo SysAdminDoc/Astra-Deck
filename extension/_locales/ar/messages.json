@@ -8266,7 +8266,10 @@
   "subscriptionDigestMarkReadAriaTpl": {
     "message": "تعليم ملخص {group} كمقروء"
   },
-  "subscriptionDigestMetaTpl": {
+  "subscriptionDigestMetaTplOne": {
+    "message": "{newCount} جديد من أصل {renderedCount} فيديو معروض"
+  },
+  "subscriptionDigestMetaTplOther": {
     "message": "{newCount} جديد من أصل {renderedCount} فيديو معروض"
   },
   "subscriptionDigestNewTpl": {
@@ -8281,7 +8284,10 @@
   "subscriptionDigestRegionAria": {
     "message": "ملخص إشعارات المجموعات"
   },
-  "subscriptionDigestRenderedTpl": {
+  "subscriptionDigestRenderedTplOne": {
+    "message": "{shown} معروض / {channels} قناة"
+  },
+  "subscriptionDigestRenderedTplOther": {
     "message": "{shown} معروض / {channels} قناة"
   },
   "subscriptionDigestTitle": {
@@ -8326,7 +8332,10 @@
   "subscriptionGroupDeleted": {
     "message": "تم حذف المجموعة"
   },
-  "subscriptionGroupDeletedTpl": {
+  "subscriptionGroupDeletedTplOne": {
+    "message": "تم حذف «{group}» و{count} قناة فيها. اشتراكاتك لم تتأثر."
+  },
+  "subscriptionGroupDeletedTplOther": {
     "message": "تم حذف «{group}» و{count} قناة فيها. اشتراكاتك لم تتأثر."
   },
   "subscriptionGroupDialogTitle": {
@@ -8344,7 +8353,10 @@
   "subscriptionGroupPlaceholder": {
     "message": "مثل: البرمجة والموسيقى والأخبار"
   },
-  "subscriptionGroupPlayingTpl": {
+  "subscriptionGroupPlayingTplOne": {
+    "message": "تشغيل {count} من الفيديوهات من {group}{truncated}"
+  },
+  "subscriptionGroupPlayingTplOther": {
     "message": "تشغيل {count} من الفيديوهات من {group}{truncated}"
   },
   "subscriptionGroupRename": {
@@ -8389,14 +8401,23 @@
   "subscriptionGroupsRestored": {
     "message": "تمت استعادة مجموعات الاشتراكات السابقة"
   },
+  "subscriptionHealthChannelsTplOne": {
+    "message": "{count} قناة معروضة"
+  },
+  "subscriptionHealthChannelsTplOther": {
+    "message": "{count} قناة معروضة"
+  },
   "subscriptionHealthCloseAria": {
     "message": "إغلاق مركز صحة الاشتراكات"
   },
   "subscriptionHealthFailedTpl": {
     "message": "تعذّر فحص الحالة: {error} قد يكون الموجز لا يزال قيد التحميل، لذا قد تساعد إعادة الفحص."
   },
-  "subscriptionHealthMetaTpl": {
-    "message": "{channels} قناة معروضة · {groups} مجموعة"
+  "subscriptionHealthGroupsTplOne": {
+    "message": "{count} مجموعة"
+  },
+  "subscriptionHealthGroupsTplOther": {
+    "message": "{count} مجموعة"
   },
   "subscriptionHealthMoreTpl": {
     "message": "+{count} أخرى. استخدم «تجهيز الراكدة» في شريط الأدوات لتجهيز كل المرشحة دفعة واحدة."
@@ -8407,8 +8428,11 @@
   "subscriptionHealthNewHeading": {
     "message": "الجديد منذ آخر زيارة"
   },
-  "subscriptionHealthNewSummaryTpl": {
-    "message": "{videos} فيديو جديد من {channels} قناة منذ زيارتك الأخيرة."
+  "subscriptionHealthNewSummaryTplOne": {
+    "message": "{count} فيديو جديد منذ زيارتك الأخيرة."
+  },
+  "subscriptionHealthNewSummaryTplOther": {
+    "message": "{count} فيديو جديد منذ زيارتك الأخيرة."
   },
   "subscriptionHealthNoStaleCards": {
     "message": "لم يُعثر على بطاقات اشتراك راكدة في الخلاصة المعروضة."
@@ -8419,7 +8443,10 @@
   "subscriptionHealthRegionAria": {
     "message": "مركز صحة الاشتراكات"
   },
-  "subscriptionHealthRemovedStagedTpl": {
+  "subscriptionHealthRemovedStagedTplOne": {
+    "message": "تمت إزالة {count} من عمليات إلغاء الاشتراك المجهّزة"
+  },
+  "subscriptionHealthRemovedStagedTplOther": {
     "message": "تمت إزالة {count} من عمليات إلغاء الاشتراك المجهّزة"
   },
   "subscriptionHealthRescan": {
@@ -8437,7 +8464,10 @@
   "subscriptionHealthStaged": {
     "message": "مجهّزة"
   },
-  "subscriptionHealthStagedCountTpl": {
+  "subscriptionHealthStagedCountTplOne": {
+    "message": "تم تجهيز {count} من القنوات الراكدة لمراجعة إلغاء الاشتراك"
+  },
+  "subscriptionHealthStagedCountTplOther": {
     "message": "تم تجهيز {count} من القنوات الراكدة لمراجعة إلغاء الاشتراك"
   },
   "subscriptionHealthStagedEmpty": {
@@ -8452,16 +8482,25 @@
   "subscriptionHealthStaleHeadingTpl": {
     "message": "القنوات الراكدة (≥{days} يوماً، الخلاصة المعروضة)"
   },
-  "subscriptionHealthStatNewChannels": {
+  "subscriptionHealthStatNewChannelsOne": {
+    "message": "قناة جديدة"
+  },
+  "subscriptionHealthStatNewChannelsOther": {
     "message": "قنوات جديدة"
   },
-  "subscriptionHealthStatNewVideos": {
+  "subscriptionHealthStatNewVideosOne": {
+    "message": "فيديو جديد"
+  },
+  "subscriptionHealthStatNewVideosOther": {
     "message": "فيديوهات جديدة"
   },
   "subscriptionHealthStatStaged": {
     "message": "مجهّزة للمراجعة"
   },
-  "subscriptionHealthStatStale": {
+  "subscriptionHealthStatStaleOne": {
+    "message": "مرشحة للركود"
+  },
+  "subscriptionHealthStatStaleOther": {
     "message": "مرشحة للركود"
   },
   "subscriptionHealthTitle": {
@@ -8668,16 +8707,25 @@
   "subscriptionToolbarStale": {
     "message": "راكدة"
   },
-  "subscriptionToolbarStaleFlaggedTpl": {
+  "subscriptionToolbarStaleFlaggedTplOne": {
     "message": "تم وسم {count} من القنوات الراكدة"
   },
-  "subscriptionToolbarUndoStagedAriaTpl": {
+  "subscriptionToolbarStaleFlaggedTplOther": {
+    "message": "تم وسم {count} من القنوات الراكدة"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOne": {
+    "message": "التراجع عن {count} من عناصر إلغاء الاشتراك المجهّزة"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOther": {
     "message": "التراجع عن {count} من عناصر إلغاء الاشتراك المجهّزة"
   },
   "subscriptionToolbarUndoStagedTpl": {
     "message": "التراجع عن المجهّز ({count})"
   },
-  "subscriptionUnsubscribeCapTpl": {
+  "subscriptionUnsubscribeCapTplOne": {
+    "message": "يبقى {count} مجهّزاً بعد تجاوز حد {cap} لكل تشغيل."
+  },
+  "subscriptionUnsubscribeCapTplOther": {
     "message": "يبقى {count} مجهّزاً بعد تجاوز حد {cap} لكل تشغيل."
   },
   "subscriptionUnsubscribeEmpty": {
@@ -8692,7 +8740,10 @@
   "subscriptionUnsubscribeLogEmpty": {
     "message": "لم تُسجَّل أي جلسات إلغاء اشتراك بعد."
   },
-  "subscriptionUnsubscribeLogExportedTpl": {
+  "subscriptionUnsubscribeLogExportedTplOne": {
+    "message": "تم تصدير {count} من جلسات إلغاء الاشتراك"
+  },
+  "subscriptionUnsubscribeLogExportedTplOther": {
     "message": "تم تصدير {count} من جلسات إلغاء الاشتراك"
   },
   "subscriptionUnsubscribeRunAriaTpl": {

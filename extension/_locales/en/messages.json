@@ -8336,7 +8336,10 @@
   "subscriptionDigestMarkReadAriaTpl": {
     "message": "Mark {group} digest as read"
   },
-  "subscriptionDigestMetaTpl": {
+  "subscriptionDigestMetaTplOne": {
+    "message": "{newCount} new of {renderedCount} rendered video"
+  },
+  "subscriptionDigestMetaTplOther": {
     "message": "{newCount} new of {renderedCount} rendered videos"
   },
   "subscriptionDigestNewTpl": {
@@ -8351,7 +8354,10 @@
   "subscriptionDigestRegionAria": {
     "message": "Group notifications digest"
   },
-  "subscriptionDigestRenderedTpl": {
+  "subscriptionDigestRenderedTplOne": {
+    "message": "{shown} shown / {channels} channel"
+  },
+  "subscriptionDigestRenderedTplOther": {
     "message": "{shown} shown / {channels} channels"
   },
   "subscriptionDigestTitle": {
@@ -8396,7 +8402,10 @@
   "subscriptionGroupDeleted": {
     "message": "Group deleted"
   },
-  "subscriptionGroupDeletedTpl": {
+  "subscriptionGroupDeletedTplOne": {
+    "message": "Deleted \"{group}\" and its {count} channel. Your subscriptions are not affected."
+  },
+  "subscriptionGroupDeletedTplOther": {
     "message": "Deleted \"{group}\" and its {count} channels. Your subscriptions are not affected."
   },
   "subscriptionGroupDialogTitle": {
@@ -8414,7 +8423,10 @@
   "subscriptionGroupPlaceholder": {
     "message": "e.g. Coding, Music, News"
   },
-  "subscriptionGroupPlayingTpl": {
+  "subscriptionGroupPlayingTplOne": {
+    "message": "Playing {count} video from {group}{truncated}"
+  },
+  "subscriptionGroupPlayingTplOther": {
     "message": "Playing {count} videos from {group}{truncated}"
   },
   "subscriptionGroupRename": {
@@ -8459,14 +8471,23 @@
   "subscriptionGroupsRestored": {
     "message": "Restored previous subscription groups"
   },
+  "subscriptionHealthChannelsTplOne": {
+    "message": "{count} rendered channel"
+  },
+  "subscriptionHealthChannelsTplOther": {
+    "message": "{count} rendered channels"
+  },
   "subscriptionHealthCloseAria": {
     "message": "Close subscription health center"
   },
   "subscriptionHealthFailedTpl": {
     "message": "Health scan failed: {error} The feed may still be loading, so Rescan may help."
   },
-  "subscriptionHealthMetaTpl": {
-    "message": "{channels} rendered channels · {groups} groups"
+  "subscriptionHealthGroupsTplOne": {
+    "message": "{count} group"
+  },
+  "subscriptionHealthGroupsTplOther": {
+    "message": "{count} groups"
   },
   "subscriptionHealthMoreTpl": {
     "message": "+{count} more. Use Stage Stale in the toolbar to stage every candidate at once."
@@ -8477,8 +8498,11 @@
   "subscriptionHealthNewHeading": {
     "message": "New since last visit"
   },
-  "subscriptionHealthNewSummaryTpl": {
-    "message": "{videos} new videos from {channels} channels since your last visit."
+  "subscriptionHealthNewSummaryTplOne": {
+    "message": "{count} new video since your last visit."
+  },
+  "subscriptionHealthNewSummaryTplOther": {
+    "message": "{count} new videos since your last visit."
   },
   "subscriptionHealthNoStaleCards": {
     "message": "No stale subscription cards found in the rendered feed."
@@ -8489,7 +8513,10 @@
   "subscriptionHealthRegionAria": {
     "message": "Subscription health center"
   },
-  "subscriptionHealthRemovedStagedTpl": {
+  "subscriptionHealthRemovedStagedTplOne": {
+    "message": "Removed {count} staged unsubscribe"
+  },
+  "subscriptionHealthRemovedStagedTplOther": {
     "message": "Removed {count} staged unsubscribes"
   },
   "subscriptionHealthRescan": {
@@ -8507,7 +8534,10 @@
   "subscriptionHealthStaged": {
     "message": "staged"
   },
-  "subscriptionHealthStagedCountTpl": {
+  "subscriptionHealthStagedCountTplOne": {
+    "message": "Staged {count} stale channel for unsubscribe review"
+  },
+  "subscriptionHealthStagedCountTplOther": {
     "message": "Staged {count} stale channels for unsubscribe review"
   },
   "subscriptionHealthStagedEmpty": {
@@ -8522,16 +8552,25 @@
   "subscriptionHealthStaleHeadingTpl": {
     "message": "Stale channels (≥{days} days, rendered feed)"
   },
-  "subscriptionHealthStatNewChannels": {
+  "subscriptionHealthStatNewChannelsOne": {
+    "message": "new channel"
+  },
+  "subscriptionHealthStatNewChannelsOther": {
     "message": "new channels"
   },
-  "subscriptionHealthStatNewVideos": {
+  "subscriptionHealthStatNewVideosOne": {
+    "message": "new video"
+  },
+  "subscriptionHealthStatNewVideosOther": {
     "message": "new videos"
   },
   "subscriptionHealthStatStaged": {
     "message": "staged for review"
   },
-  "subscriptionHealthStatStale": {
+  "subscriptionHealthStatStaleOne": {
+    "message": "stale candidate"
+  },
+  "subscriptionHealthStatStaleOther": {
     "message": "stale candidates"
   },
   "subscriptionHealthTitle": {
@@ -8738,16 +8777,25 @@
   "subscriptionToolbarStale": {
     "message": "Stale"
   },
-  "subscriptionToolbarStaleFlaggedTpl": {
+  "subscriptionToolbarStaleFlaggedTplOne": {
+    "message": "{count} stale channel flagged"
+  },
+  "subscriptionToolbarStaleFlaggedTplOther": {
     "message": "{count} stale channels flagged"
   },
-  "subscriptionToolbarUndoStagedAriaTpl": {
+  "subscriptionToolbarUndoStagedAriaTplOne": {
+    "message": "Undo {count} staged unsubscribe item"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOther": {
     "message": "Undo {count} staged unsubscribe items"
   },
   "subscriptionToolbarUndoStagedTpl": {
     "message": "Undo Staged ({count})"
   },
-  "subscriptionUnsubscribeCapTpl": {
+  "subscriptionUnsubscribeCapTplOne": {
+    "message": "{count} remains staged beyond the {cap}-per-run cap."
+  },
+  "subscriptionUnsubscribeCapTplOther": {
     "message": "{count} remain staged beyond the {cap}-per-run cap."
   },
   "subscriptionUnsubscribeEmpty": {
@@ -8762,7 +8810,10 @@
   "subscriptionUnsubscribeLogEmpty": {
     "message": "No unsubscribe sessions recorded yet."
   },
-  "subscriptionUnsubscribeLogExportedTpl": {
+  "subscriptionUnsubscribeLogExportedTplOne": {
+    "message": "Exported {count} unsubscribe session"
+  },
+  "subscriptionUnsubscribeLogExportedTplOther": {
     "message": "Exported {count} unsubscribe sessions"
   },
   "subscriptionUnsubscribeRunAriaTpl": {

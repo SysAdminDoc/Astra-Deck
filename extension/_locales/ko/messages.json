@@ -8266,7 +8266,10 @@
   "subscriptionDigestMarkReadAriaTpl": {
     "message": "{group} 요약을 읽음으로 표시"
   },
-  "subscriptionDigestMetaTpl": {
+  "subscriptionDigestMetaTplOne": {
+    "message": "표시된 동영상 {renderedCount}개 중 새 동영상 {newCount}개"
+  },
+  "subscriptionDigestMetaTplOther": {
     "message": "표시된 동영상 {renderedCount}개 중 새 동영상 {newCount}개"
   },
   "subscriptionDigestNewTpl": {
@@ -8281,7 +8284,10 @@
   "subscriptionDigestRegionAria": {
     "message": "그룹 알림 요약"
   },
-  "subscriptionDigestRenderedTpl": {
+  "subscriptionDigestRenderedTplOne": {
+    "message": "{shown}개 표시 / 채널 {channels}개"
+  },
+  "subscriptionDigestRenderedTplOther": {
     "message": "{shown}개 표시 / 채널 {channels}개"
   },
   "subscriptionDigestTitle": {
@@ -8326,7 +8332,10 @@
   "subscriptionGroupDeleted": {
     "message": "그룹을 삭제했습니다"
   },
-  "subscriptionGroupDeletedTpl": {
+  "subscriptionGroupDeletedTplOne": {
+    "message": "“{group}”과(와) 여기에 속한 채널 {count}개를 삭제했습니다. 구독에는 영향이 없습니다."
+  },
+  "subscriptionGroupDeletedTplOther": {
     "message": "“{group}”과(와) 여기에 속한 채널 {count}개를 삭제했습니다. 구독에는 영향이 없습니다."
   },
   "subscriptionGroupDialogTitle": {
@@ -8344,7 +8353,10 @@
   "subscriptionGroupPlaceholder": {
     "message": "예: 코딩, 음악, 뉴스"
   },
-  "subscriptionGroupPlayingTpl": {
+  "subscriptionGroupPlayingTplOne": {
+    "message": "{group}에서 동영상 {count}개 재생 중{truncated}"
+  },
+  "subscriptionGroupPlayingTplOther": {
     "message": "{group}에서 동영상 {count}개 재생 중{truncated}"
   },
   "subscriptionGroupRename": {
@@ -8389,14 +8401,23 @@
   "subscriptionGroupsRestored": {
     "message": "이전 구독 그룹 복원됨"
   },
+  "subscriptionHealthChannelsTplOne": {
+    "message": "표시된 채널 {count}개"
+  },
+  "subscriptionHealthChannelsTplOther": {
+    "message": "표시된 채널 {count}개"
+  },
   "subscriptionHealthCloseAria": {
     "message": "구독 상태 센터 닫기"
   },
   "subscriptionHealthFailedTpl": {
     "message": "상태 검사에 실패했습니다: {error} 피드가 아직 로딩 중일 수 있으므로 다시 검사하면 해결될 수 있습니다."
   },
-  "subscriptionHealthMetaTpl": {
-    "message": "표시된 채널 {channels}개 · 그룹 {groups}개"
+  "subscriptionHealthGroupsTplOne": {
+    "message": "그룹 {count}개"
+  },
+  "subscriptionHealthGroupsTplOther": {
+    "message": "그룹 {count}개"
   },
   "subscriptionHealthMoreTpl": {
     "message": "+{count}개 더. 툴바의 오래된 채널 대기를 사용하면 모든 후보를 한 번에 대기시킬 수 있습니다."
@@ -8407,8 +8428,11 @@
   "subscriptionHealthNewHeading": {
     "message": "마지막 방문 이후 새 동영상"
   },
-  "subscriptionHealthNewSummaryTpl": {
-    "message": "마지막 방문 이후 채널 {channels}개에서 새 동영상 {videos}개가 올라왔습니다."
+  "subscriptionHealthNewSummaryTplOne": {
+    "message": "마지막 방문 이후 새 동영상 {count}개가 올라왔습니다."
+  },
+  "subscriptionHealthNewSummaryTplOther": {
+    "message": "마지막 방문 이후 새 동영상 {count}개가 올라왔습니다."
   },
   "subscriptionHealthNoStaleCards": {
     "message": "표시된 피드에서 오래된 구독 카드를 찾을 수 없습니다."
@@ -8419,7 +8443,10 @@
   "subscriptionHealthRegionAria": {
     "message": "구독 상태 센터"
   },
-  "subscriptionHealthRemovedStagedTpl": {
+  "subscriptionHealthRemovedStagedTplOne": {
+    "message": "대기 중인 구독 취소 {count}개를 제거했습니다"
+  },
+  "subscriptionHealthRemovedStagedTplOther": {
     "message": "대기 중인 구독 취소 {count}개를 제거했습니다"
   },
   "subscriptionHealthRescan": {
@@ -8437,7 +8464,10 @@
   "subscriptionHealthStaged": {
     "message": "대기 중"
   },
-  "subscriptionHealthStagedCountTpl": {
+  "subscriptionHealthStagedCountTplOne": {
+    "message": "오래된 채널 {count}개를 구독 취소 검토 대기열에 추가했습니다"
+  },
+  "subscriptionHealthStagedCountTplOther": {
     "message": "오래된 채널 {count}개를 구독 취소 검토 대기열에 추가했습니다"
   },
   "subscriptionHealthStagedEmpty": {
@@ -8452,16 +8482,25 @@
   "subscriptionHealthStaleHeadingTpl": {
     "message": "오래된 채널 ({days}일 이상, 표시된 피드)"
   },
-  "subscriptionHealthStatNewChannels": {
+  "subscriptionHealthStatNewChannelsOne": {
     "message": "새 채널"
   },
-  "subscriptionHealthStatNewVideos": {
+  "subscriptionHealthStatNewChannelsOther": {
+    "message": "새 채널"
+  },
+  "subscriptionHealthStatNewVideosOne": {
+    "message": "새 동영상"
+  },
+  "subscriptionHealthStatNewVideosOther": {
     "message": "새 동영상"
   },
   "subscriptionHealthStatStaged": {
     "message": "검토 대기"
   },
-  "subscriptionHealthStatStale": {
+  "subscriptionHealthStatStaleOne": {
+    "message": "오래된 후보"
+  },
+  "subscriptionHealthStatStaleOther": {
     "message": "오래된 후보"
   },
   "subscriptionHealthTitle": {
@@ -8668,16 +8707,25 @@
   "subscriptionToolbarStale": {
     "message": "오래됨"
   },
-  "subscriptionToolbarStaleFlaggedTpl": {
+  "subscriptionToolbarStaleFlaggedTplOne": {
     "message": "오래된 채널 {count}개 표시됨"
   },
-  "subscriptionToolbarUndoStagedAriaTpl": {
+  "subscriptionToolbarStaleFlaggedTplOther": {
+    "message": "오래된 채널 {count}개 표시됨"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOne": {
+    "message": "대기 중인 구독 취소 항목 {count}개 실행 취소"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOther": {
     "message": "대기 중인 구독 취소 항목 {count}개 실행 취소"
   },
   "subscriptionToolbarUndoStagedTpl": {
     "message": "대기 취소 ({count})"
   },
-  "subscriptionUnsubscribeCapTpl": {
+  "subscriptionUnsubscribeCapTplOne": {
+    "message": "1회 최대 {cap}개 제한을 넘은 {count}개가 대기 상태로 남아 있습니다."
+  },
+  "subscriptionUnsubscribeCapTplOther": {
     "message": "1회 최대 {cap}개 제한을 넘은 {count}개가 대기 상태로 남아 있습니다."
   },
   "subscriptionUnsubscribeEmpty": {
@@ -8692,7 +8740,10 @@
   "subscriptionUnsubscribeLogEmpty": {
     "message": "아직 기록된 구독 취소 세션이 없습니다."
   },
-  "subscriptionUnsubscribeLogExportedTpl": {
+  "subscriptionUnsubscribeLogExportedTplOne": {
+    "message": "구독 취소 세션 {count}개를 내보냈습니다"
+  },
+  "subscriptionUnsubscribeLogExportedTplOther": {
     "message": "구독 취소 세션 {count}개를 내보냈습니다"
   },
   "subscriptionUnsubscribeRunAriaTpl": {

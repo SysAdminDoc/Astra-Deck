@@ -8266,7 +8266,10 @@
   "subscriptionDigestMarkReadAriaTpl": {
     "message": "Отметить сводку группы {group} прочитанной"
   },
-  "subscriptionDigestMetaTpl": {
+  "subscriptionDigestMetaTplOne": {
+    "message": "Новых: {newCount} из показанных видео: {renderedCount}"
+  },
+  "subscriptionDigestMetaTplOther": {
     "message": "Новых: {newCount} из показанных видео: {renderedCount}"
   },
   "subscriptionDigestNewTpl": {
@@ -8281,7 +8284,10 @@
   "subscriptionDigestRegionAria": {
     "message": "Сводка уведомлений групп"
   },
-  "subscriptionDigestRenderedTpl": {
+  "subscriptionDigestRenderedTplOne": {
+    "message": "Показано: {shown} / каналов: {channels}"
+  },
+  "subscriptionDigestRenderedTplOther": {
     "message": "Показано: {shown} / каналов: {channels}"
   },
   "subscriptionDigestTitle": {
@@ -8326,7 +8332,10 @@
   "subscriptionGroupDeleted": {
     "message": "Группа удалена"
   },
-  "subscriptionGroupDeletedTpl": {
+  "subscriptionGroupDeletedTplOne": {
+    "message": "«{group}» и его каналы ({count}) удалены. На ваши подписки это не влияет."
+  },
+  "subscriptionGroupDeletedTplOther": {
     "message": "«{group}» и его каналы ({count}) удалены. На ваши подписки это не влияет."
   },
   "subscriptionGroupDialogTitle": {
@@ -8344,7 +8353,10 @@
   "subscriptionGroupPlaceholder": {
     "message": "например, Программирование, Музыка, Новости"
   },
-  "subscriptionGroupPlayingTpl": {
+  "subscriptionGroupPlayingTplOne": {
+    "message": "Воспроизведение видео из {group}: {count}{truncated}"
+  },
+  "subscriptionGroupPlayingTplOther": {
     "message": "Воспроизведение видео из {group}: {count}{truncated}"
   },
   "subscriptionGroupRename": {
@@ -8389,14 +8401,23 @@
   "subscriptionGroupsRestored": {
     "message": "Предыдущие группы подписок восстановлены"
   },
+  "subscriptionHealthChannelsTplOne": {
+    "message": "Показано каналов: {count}"
+  },
+  "subscriptionHealthChannelsTplOther": {
+    "message": "Показано каналов: {count}"
+  },
   "subscriptionHealthCloseAria": {
     "message": "Закрыть центр состояния подписок"
   },
   "subscriptionHealthFailedTpl": {
     "message": "Проверка не удалась: {error} Лента, возможно, ещё загружается, поэтому повторная проверка может помочь."
   },
-  "subscriptionHealthMetaTpl": {
-    "message": "Показано каналов: {channels} · групп: {groups}"
+  "subscriptionHealthGroupsTplOne": {
+    "message": "групп: {count}"
+  },
+  "subscriptionHealthGroupsTplOther": {
+    "message": "групп: {count}"
   },
   "subscriptionHealthMoreTpl": {
     "message": "+ ещё {count}. Нажмите «Отобрать неактивные» на панели, чтобы отобрать всех кандидатов сразу."
@@ -8407,8 +8428,11 @@
   "subscriptionHealthNewHeading": {
     "message": "Новые с последнего посещения"
   },
-  "subscriptionHealthNewSummaryTpl": {
-    "message": "Новых видео: {videos} с каналов: {channels} с момента вашего последнего посещения."
+  "subscriptionHealthNewSummaryTplOne": {
+    "message": "Новых видео с момента вашего последнего посещения: {count}."
+  },
+  "subscriptionHealthNewSummaryTplOther": {
+    "message": "Новых видео с момента вашего последнего посещения: {count}."
   },
   "subscriptionHealthNoStaleCards": {
     "message": "В показанной ленте неактивных карточек подписок не найдено."
@@ -8419,7 +8443,10 @@
   "subscriptionHealthRegionAria": {
     "message": "Центр состояния подписок"
   },
-  "subscriptionHealthRemovedStagedTpl": {
+  "subscriptionHealthRemovedStagedTplOne": {
+    "message": "Удалено отобранных отписок: {count}"
+  },
+  "subscriptionHealthRemovedStagedTplOther": {
     "message": "Удалено отобранных отписок: {count}"
   },
   "subscriptionHealthRescan": {
@@ -8437,7 +8464,10 @@
   "subscriptionHealthStaged": {
     "message": "отобрано"
   },
-  "subscriptionHealthStagedCountTpl": {
+  "subscriptionHealthStagedCountTplOne": {
+    "message": "Отобрано неактивных каналов для проверки перед отпиской: {count}"
+  },
+  "subscriptionHealthStagedCountTplOther": {
     "message": "Отобрано неактивных каналов для проверки перед отпиской: {count}"
   },
   "subscriptionHealthStagedEmpty": {
@@ -8452,16 +8482,25 @@
   "subscriptionHealthStaleHeadingTpl": {
     "message": "Неактивные каналы (≥{days} дн., показанная лента)"
   },
-  "subscriptionHealthStatNewChannels": {
+  "subscriptionHealthStatNewChannelsOne": {
+    "message": "новый канал"
+  },
+  "subscriptionHealthStatNewChannelsOther": {
     "message": "новых каналов"
   },
-  "subscriptionHealthStatNewVideos": {
+  "subscriptionHealthStatNewVideosOne": {
+    "message": "новое видео"
+  },
+  "subscriptionHealthStatNewVideosOther": {
     "message": "новых видео"
   },
   "subscriptionHealthStatStaged": {
     "message": "отобрано для проверки"
   },
-  "subscriptionHealthStatStale": {
+  "subscriptionHealthStatStaleOne": {
+    "message": "кандидат на отписку"
+  },
+  "subscriptionHealthStatStaleOther": {
     "message": "кандидатов на отписку"
   },
   "subscriptionHealthTitle": {
@@ -8668,16 +8707,25 @@
   "subscriptionToolbarStale": {
     "message": "Неактивные"
   },
-  "subscriptionToolbarStaleFlaggedTpl": {
+  "subscriptionToolbarStaleFlaggedTplOne": {
     "message": "Помечено неактивных каналов: {count}"
   },
-  "subscriptionToolbarUndoStagedAriaTpl": {
+  "subscriptionToolbarStaleFlaggedTplOther": {
+    "message": "Помечено неактивных каналов: {count}"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOne": {
+    "message": "Отменить отобранные отписки: {count}"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOther": {
     "message": "Отменить отобранные отписки: {count}"
   },
   "subscriptionToolbarUndoStagedTpl": {
     "message": "Отменить отобранные ({count})"
   },
-  "subscriptionUnsubscribeCapTpl": {
+  "subscriptionUnsubscribeCapTplOne": {
+    "message": "Ещё {count} остаётся отобранной сверх лимита {cap} за запуск."
+  },
+  "subscriptionUnsubscribeCapTplOther": {
     "message": "Ещё {count} остаются отобранными сверх лимита {cap} за запуск."
   },
   "subscriptionUnsubscribeEmpty": {
@@ -8692,7 +8740,10 @@
   "subscriptionUnsubscribeLogEmpty": {
     "message": "Сеансов отписки пока не записано."
   },
-  "subscriptionUnsubscribeLogExportedTpl": {
+  "subscriptionUnsubscribeLogExportedTplOne": {
+    "message": "Экспортировано сеансов отписки: {count}"
+  },
+  "subscriptionUnsubscribeLogExportedTplOther": {
     "message": "Экспортировано сеансов отписки: {count}"
   },
   "subscriptionUnsubscribeRunAriaTpl": {

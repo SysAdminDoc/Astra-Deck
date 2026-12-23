@@ -18,6 +18,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Reaction Sender follows YouTube's light and dark chat again, its reactions are big enough to tell apart, and the buttons no longer touch.
 - SponsorBlock's per-channel panel opens in full and stays open while you choose. YouTube's channel row was cutting it down to a sliver, and each choice closed it. The button beside the channel name is in your language too.
 - SponsorBlock marks stay on the progress bar when a video was trimmed after someone submitted them.
+- Subscription Groups' Health panel keeps its count of new videos. It dropped to zero a few seconds after the page opened, while Digest still listed them. Marking everything read from Health also stays in Health now.
+- Digest counts every channel a group is showing. After you marked a group read it said "3 shown / 0 channels".
+- In Subscription Groups, a group's channel count updates as you check channels on or off, Escape closes Health and Digest, and the keyboard keeps its place when the toolbar redraws. One of something reads as one ("1 channel") in every language that has a singular.
 - When YouTube shows a plain notice where live chat should be (like "please update your browser"), you can read it. Astra's dark chat background used to hide the text.
 - Transcript Q&A gives Chrome's built-in model its ground rules again (answer only from the transcript, and say where). Chrome had stopped reading them from where Astra put them.
 - Hide Ask AI works again. YouTube rebuilt the Ask button and its panel, and the setting missed all of it. It now covers the button under the video and in the player, the card in the description, the panel itself, and the row that shows up in the "..." menu on a narrow window.

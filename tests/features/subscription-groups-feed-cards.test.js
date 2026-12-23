@@ -130,7 +130,25 @@ class FakeElement {
         return found;
     }
     querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
-    addEventListener() {}
+    append(...nodes) { nodes.forEach((node) => this.appendChild(typeof node === 'string' ? new FakeElement('#text', {}, node) : node)); }
+    insertAdjacentElement(_position, node) {
+        const siblings = this.parentElement.children;
+        return this.parentElement.insertBefore(node, siblings[siblings.indexOf(this) + 1] || null);
+    }
+    contains(node) { return node === this || Boolean(node?.ancestors?.includes(this)); }
+    focus() { document.activeElement = this; }
+    addEventListener(type, listener) { (this.listeners ??= []).push([type, listener]); }
+    /** Bubbles, like the page's own: true when somebody called preventDefault. */
+    fire(type, init = {}) {
+        let stopped = false;
+        const event = { type, target: this, defaultPrevented: false, ...init };
+        event.preventDefault = () => { event.defaultPrevented = true; };
+        event.stopPropagation = () => { stopped = true; };
+        for (let node = this; node && !stopped; node = node.parentElement) {
+            (node.listeners || []).filter(([name]) => name === type).forEach(([, listener]) => listener(event));
+        }
+        return event.defaultPrevented;
+    }
 }
 
 function el(tag, attrs = {}, ...children) {
@@ -181,7 +199,7 @@ function refill(card, videoId, options) {
  * Home -> Subscriptions: Home's browse page kept in the document ahead of
  * it, hidden. `layout: 'plain'` is a page with no browse pages.
  */
-function setup({ settings = {}, home = [], layout = 'browse' } = {}) {
+function setup({ settings = {}, home = [], layout = 'browse', toolbar = false, deps = {} } = {}) {
     const saved = new Map(['document', 'window'].map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
     const html = el('html');
     const body = html.appendChild(el('body'));
@@ -201,6 +219,7 @@ function setup({ settings = {}, home = [], layout = 'browse' } = {}) {
     const define = (key, value) => Object.defineProperty(globalThis, key, { configurable: true, writable: true, value });
     define('document', {
         body,
+        activeElement: body,
         documentElement: html,
         createElement: (tag) => el(tag),
         createDocumentFragment: () => el('#fragment'),
@@ -212,9 +231,10 @@ function setup({ settings = {}, home = [], layout = 'browse' } = {}) {
     const saves = [];
     const feature = createSubscriptionGroupsFeature({
         appState,
-        settingsManager: { save: (value) => saves.push(JSON.parse(JSON.stringify(value))) }
+        settingsManager: { save: (value) => saves.push(JSON.parse(JSON.stringify(value))) },
+        ...deps
     });
-    feature._renderToolbar = () => {};
+    if (!toolbar) feature._renderToolbar = () => {};
     const restore = () => {
         for (const [key, descriptor] of saved) {
             if (descriptor) Object.defineProperty(globalThis, key, descriptor);
@@ -560,6 +580,153 @@ test('OPML carries a non-ASCII handle and the cut-short marker through a round t
         const older = opml.replace(/ astra:idFormat="2"/g, '').replace(/ astra:handlePrefixes="1"/g, '');
         assert.equal(feature._parseGroupsOpml(older).groups.b.handlePrefixes, true, 'an export from before the move');
     } finally {
+        restore();
+    }
+});
+
+// ── The toolbar and its panels, built for real ──
+
+const DAY = 86400000;
+const button = (root, label) => root.querySelectorAll('button')
+    .find((node) => (node.getAttribute('aria-label') || node.textContent).includes(label) || node.textContent.includes(label));
+const focusLabel = () => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent;
+
+function openGroups(options = {}) {
+    const page = setup({
+        toolbar: true,
+        ...options,
+        settings: {
+            subscriptionGroupData: {
+                science: { name: 'Science', channelIds: ['@sciencelab', '@gamingzone'], idFormat: 2 },
+                quiet: { name: 'Quiet', channelIds: ['@quietone'], idFormat: 2 }
+            },
+            subscriptionLastVisitData: { '@sciencelab': Date.now() - 10 * DAY, '@gamingzone': Date.now() - 10 * DAY, '@quietone': Date.now() - 10 * DAY },
+            ...options.settings
+        }
+    });
+    page.subsGrid.appendChild(slot('AAAAAAAAAAA', { href: '/@sciencelab', age: '2 days ago' }));
+    page.subsGrid.appendChild(slot('BBBBBBBBBBB', { href: '/@gamingzone', age: '2 days ago' }));
+    page.subsGrid.appendChild(slot('CCCCCCCCCCC', { href: '/@quietone', age: '3 years ago' }));
+    page.feature._sessionLastVisit = page.feature._readLastVisit();
+    page.feature._renderToolbar();
+    return page;
+}
+
+test('Health still counts the new videos after the visit is stamped, and marking them read leaves Digest closed', async () => {
+    const { feature, restore } = openGroups();
+    try {
+        feature._stampLastVisit();
+        await flush();
+        feature._toggleHealthPanel();
+        assert.match(feature._healthPanel.textContent, /2 new videos/, 'the stamp only counts from the next visit on');
+
+        button(feature._healthPanel, 'Mark all read').fire('click');
+        assert.equal(feature._digestPanel, null, 'the button is in Health, so Health is what updates');
+        assert.match(feature._healthPanel.textContent, /0 new videos/);
+    } finally {
+        await flush();
+        restore();
+    }
+});
+
+test('Digest counts the channels it shows, and one of something reads as one', async () => {
+    const { feature, restore } = openGroups();
+    try {
+        feature._toggleDigestPanel();
+        const rows = () => feature._digestPanel.querySelectorAll('.ytkit-sub-digest-row').map((row) => row.textContent);
+        assert.match(rows()[1], /Science2 new2 shown \/ 2 channels/);
+        assert.match(rows()[2], /Quiet0 new1 shown \/ 1 channelM/);
+
+        button(feature._digestPanel, 'Mark Science digest as read').fire('click');
+        assert.match(rows()[1], /Science0 new2 shown \/ 2 channels/, 'read channels are still on the page');
+    } finally {
+        await flush();
+        restore();
+    }
+});
+
+for (const [name, action, slotName, open] of [
+    ['Health', 'health', '_healthPanel', (feature) => feature._toggleHealthPanel()],
+    ['Digest', 'digest', '_digestPanel', (feature) => feature._toggleDigestPanel()],
+    ['Edit Channels', 'edit-channels', '_membersPanel', (feature) => feature._toggleMembersPanel('science')]
+]) {
+    test(`Escape closes ${name} from inside it or from its button, and the button says which it is`, async () => {
+        const { feature, restore } = openGroups();
+        try {
+            feature._activeGroupId = 'science';
+            feature._renderToolbar();
+            const opener = () => feature._toolbar.querySelector(`button[data-action="${action}"]`);
+            assert.equal(opener().getAttribute('aria-expanded'), 'false');
+            for (const from of [() => feature[slotName].querySelector('button'), opener]) {
+                opener().focus();
+                open(feature);
+                assert.equal(opener().getAttribute('aria-expanded'), 'true');
+                from().focus();
+                assert.equal(document.activeElement.fire('keydown', { key: 'Escape' }), true);
+                assert.equal(feature[slotName], null);
+                assert.equal(document.activeElement, opener(), 'focus goes back to what opened it');
+                assert.equal(opener().getAttribute('aria-expanded'), 'false');
+            }
+            assert.equal(opener().fire('keydown', { key: 'Escape' }), false, 'with nothing open, Escape stays YouTube\'s');
+        } finally {
+            await flush();
+            restore();
+        }
+    });
+}
+
+test('rebuilding the toolbar or a panel keeps keyboard focus on the control that was pressed', async () => {
+    const { feature, restore } = openGroups();
+    const press = (node) => { node.focus(); node.fire('click'); };
+    try {
+        press(button(feature._toolbar, 'Science. 2 channels'));
+        assert.ok(feature._toolbar.contains(document.activeElement));
+        assert.match(focusLabel(), /^Science\./);
+        press(button(feature._toolbar, 'Show all subscriptions'));
+        await flush();
+
+        feature._toggleHealthPanel();
+        press(feature._healthPanel.querySelector('.ytkit-sub-health-row').querySelector('button'));
+        assert.ok(feature._healthPanel.contains(document.activeElement), 'staging a channel redraws the bar and the panel');
+
+        feature._closeHealthPanel();
+        press(button(feature._toolbar, 'Science. 2 channels'));
+        feature._toggleMembersPanel('science');
+        press(button(feature._membersPanel, 'Close the channel membership editor'));
+        assert.equal(document.activeElement, feature._toolbar.querySelector('button[data-action="edit-channels"]'));
+    } finally {
+        await flush();
+        restore();
+    }
+});
+
+test('a channel checked off the group shows on its chip before the editor closes', async () => {
+    const { feature, restore } = openGroups();
+    try {
+        feature._toggleMembersPanel('science');
+        feature._setGroupMembership('science', '@gamingzone', false);
+        assert.ok(feature._membersPanel, 'the editor stays open');
+        const chip = feature._toolbar.querySelectorAll('.ytkit-sub-group-chip').find((node) => node.dataset.groupId === 'science');
+        assert.equal(chip.textContent, 'Science (1)');
+        assert.equal(chip.getAttribute('aria-label'), 'Science. 1 channel');
+    } finally {
+        await flush();
+        restore();
+    }
+});
+
+test('the undo on a staging toast is in the reader\'s language', async () => {
+    const toasts = [];
+    const { feature, restore } = openGroups({
+        deps: { showToast: (...args) => toasts.push(args), t: (key, fallback) => (key === 'toastActionUndo' ? 'Annuler' : fallback) }
+    });
+    try {
+        feature._stageDeadChannelUnsubscribes();
+        const [text, , options] = toasts.at(-1);
+        assert.equal(text, 'Staged 1 stale channel for unsubscribe review');
+        assert.equal(options.action.text, 'Annuler');
+    } finally {
+        await flush();
         restore();
     }
 });

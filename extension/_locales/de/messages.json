@@ -8266,7 +8266,10 @@
   "subscriptionDigestMarkReadAriaTpl": {
     "message": "Übersicht von {group} als gelesen markieren"
   },
-  "subscriptionDigestMetaTpl": {
+  "subscriptionDigestMetaTplOne": {
+    "message": "{newCount} neu von {renderedCount} dargestellten Video"
+  },
+  "subscriptionDigestMetaTplOther": {
     "message": "{newCount} neu von {renderedCount} dargestellten Videos"
   },
   "subscriptionDigestNewTpl": {
@@ -8281,7 +8284,10 @@
   "subscriptionDigestRegionAria": {
     "message": "Benachrichtigungsübersicht der Gruppen"
   },
-  "subscriptionDigestRenderedTpl": {
+  "subscriptionDigestRenderedTplOne": {
+    "message": "{shown} angezeigt / {channels} Kanal"
+  },
+  "subscriptionDigestRenderedTplOther": {
     "message": "{shown} angezeigt / {channels} Kanäle"
   },
   "subscriptionDigestTitle": {
@@ -8326,7 +8332,10 @@
   "subscriptionGroupDeleted": {
     "message": "Gruppe gelöscht"
   },
-  "subscriptionGroupDeletedTpl": {
+  "subscriptionGroupDeletedTplOne": {
+    "message": "„{group}“ und {count} zugehöriger Kanal gelöscht. Deine Abos sind nicht betroffen."
+  },
+  "subscriptionGroupDeletedTplOther": {
     "message": "„{group}“ und die {count} zugehörigen Kanäle gelöscht. Deine Abos sind nicht betroffen."
   },
   "subscriptionGroupDialogTitle": {
@@ -8344,7 +8353,10 @@
   "subscriptionGroupPlaceholder": {
     "message": "z. B. Programmieren, Musik, Nachrichten"
   },
-  "subscriptionGroupPlayingTpl": {
+  "subscriptionGroupPlayingTplOne": {
+    "message": "{count} Video aus {group} wird abgespielt{truncated}"
+  },
+  "subscriptionGroupPlayingTplOther": {
     "message": "{count} Videos aus {group} werden abgespielt{truncated}"
   },
   "subscriptionGroupRename": {
@@ -8389,14 +8401,23 @@
   "subscriptionGroupsRestored": {
     "message": "Vorherige Abogruppen wiederhergestellt"
   },
+  "subscriptionHealthChannelsTplOne": {
+    "message": "{count} dargestellter Kanal"
+  },
+  "subscriptionHealthChannelsTplOther": {
+    "message": "{count} dargestellte Kanäle"
+  },
   "subscriptionHealthCloseAria": {
     "message": "Abo-Zustandscenter schließen"
   },
   "subscriptionHealthFailedTpl": {
     "message": "Zustandsprüfung fehlgeschlagen: {error} Der Feed lädt möglicherweise noch, ein erneuter Scan kann helfen."
   },
-  "subscriptionHealthMetaTpl": {
-    "message": "{channels} dargestellte Kanäle · {groups} Gruppen"
+  "subscriptionHealthGroupsTplOne": {
+    "message": "{count} Gruppe"
+  },
+  "subscriptionHealthGroupsTplOther": {
+    "message": "{count} Gruppen"
   },
   "subscriptionHealthMoreTpl": {
     "message": "+{count} weitere. Mit „Inaktive vormerken“ in der Symbolleiste merken Sie alle Kandidaten auf einmal vor."
@@ -8407,8 +8428,11 @@
   "subscriptionHealthNewHeading": {
     "message": "Neu seit dem letzten Besuch"
   },
-  "subscriptionHealthNewSummaryTpl": {
-    "message": "{videos} neue Videos von {channels} Kanälen seit Ihrem letzten Besuch."
+  "subscriptionHealthNewSummaryTplOne": {
+    "message": "{count} neues Video seit Ihrem letzten Besuch."
+  },
+  "subscriptionHealthNewSummaryTplOther": {
+    "message": "{count} neue Videos seit Ihrem letzten Besuch."
   },
   "subscriptionHealthNoStaleCards": {
     "message": "Im dargestellten Feed wurden keine inaktiven Abo-Karten gefunden."
@@ -8419,7 +8443,10 @@
   "subscriptionHealthRegionAria": {
     "message": "Abo-Zustandscenter"
   },
-  "subscriptionHealthRemovedStagedTpl": {
+  "subscriptionHealthRemovedStagedTplOne": {
+    "message": "{count} vorgemerkte Abmeldung entfernt"
+  },
+  "subscriptionHealthRemovedStagedTplOther": {
     "message": "{count} vorgemerkte Abmeldungen entfernt"
   },
   "subscriptionHealthRescan": {
@@ -8437,7 +8464,10 @@
   "subscriptionHealthStaged": {
     "message": "vorgemerkt"
   },
-  "subscriptionHealthStagedCountTpl": {
+  "subscriptionHealthStagedCountTplOne": {
+    "message": "{count} inaktiver Kanal zur Prüfung der Abmeldung vorgemerkt"
+  },
+  "subscriptionHealthStagedCountTplOther": {
     "message": "{count} inaktive Kanäle zur Prüfung der Abmeldung vorgemerkt"
   },
   "subscriptionHealthStagedEmpty": {
@@ -8452,16 +8482,25 @@
   "subscriptionHealthStaleHeadingTpl": {
     "message": "Inaktive Kanäle (≥{days} Tage, dargestellter Feed)"
   },
-  "subscriptionHealthStatNewChannels": {
+  "subscriptionHealthStatNewChannelsOne": {
+    "message": "neuer Kanal"
+  },
+  "subscriptionHealthStatNewChannelsOther": {
     "message": "neue Kanäle"
   },
-  "subscriptionHealthStatNewVideos": {
+  "subscriptionHealthStatNewVideosOne": {
+    "message": "neues Video"
+  },
+  "subscriptionHealthStatNewVideosOther": {
     "message": "neue Videos"
   },
   "subscriptionHealthStatStaged": {
     "message": "zur Prüfung vorgemerkt"
   },
-  "subscriptionHealthStatStale": {
+  "subscriptionHealthStatStaleOne": {
+    "message": "inaktiver Kandidat"
+  },
+  "subscriptionHealthStatStaleOther": {
     "message": "inaktive Kandidaten"
   },
   "subscriptionHealthTitle": {
@@ -8668,16 +8707,25 @@
   "subscriptionToolbarStale": {
     "message": "Inaktiv"
   },
-  "subscriptionToolbarStaleFlaggedTpl": {
+  "subscriptionToolbarStaleFlaggedTplOne": {
+    "message": "{count} inaktiver Kanal markiert"
+  },
+  "subscriptionToolbarStaleFlaggedTplOther": {
     "message": "{count} inaktive Kanäle markiert"
   },
-  "subscriptionToolbarUndoStagedAriaTpl": {
+  "subscriptionToolbarUndoStagedAriaTplOne": {
+    "message": "{count} vorgemerkte Abmeldung rückgängig machen"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOther": {
     "message": "{count} vorgemerkte Abmeldungen rückgängig machen"
   },
   "subscriptionToolbarUndoStagedTpl": {
     "message": "Vorgemerkte rückgängig ({count})"
   },
-  "subscriptionUnsubscribeCapTpl": {
+  "subscriptionUnsubscribeCapTplOne": {
+    "message": "{count} bleibt über dem Limit von {cap} pro Durchlauf vorgemerkt."
+  },
+  "subscriptionUnsubscribeCapTplOther": {
     "message": "{count} bleiben über dem Limit von {cap} pro Durchlauf vorgemerkt."
   },
   "subscriptionUnsubscribeEmpty": {
@@ -8692,7 +8740,10 @@
   "subscriptionUnsubscribeLogEmpty": {
     "message": "Noch keine Abmeldesitzungen aufgezeichnet."
   },
-  "subscriptionUnsubscribeLogExportedTpl": {
+  "subscriptionUnsubscribeLogExportedTplOne": {
+    "message": "{count} Abmeldesitzung exportiert"
+  },
+  "subscriptionUnsubscribeLogExportedTplOther": {
     "message": "{count} Abmeldesitzungen exportiert"
   },
   "subscriptionUnsubscribeRunAriaTpl": {

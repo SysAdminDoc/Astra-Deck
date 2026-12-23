@@ -8266,7 +8266,10 @@
   "subscriptionDigestMarkReadAriaTpl": {
     "message": "{group} のダイジェストを既読にする"
   },
-  "subscriptionDigestMetaTpl": {
+  "subscriptionDigestMetaTplOne": {
+    "message": "表示中の {renderedCount} 本の動画のうち新着 {newCount} 本"
+  },
+  "subscriptionDigestMetaTplOther": {
     "message": "表示中の {renderedCount} 本の動画のうち新着 {newCount} 本"
   },
   "subscriptionDigestNewTpl": {
@@ -8281,7 +8284,10 @@
   "subscriptionDigestRegionAria": {
     "message": "グループ通知のダイジェスト"
   },
-  "subscriptionDigestRenderedTpl": {
+  "subscriptionDigestRenderedTplOne": {
+    "message": "{shown} 件表示 / {channels} チャンネル"
+  },
+  "subscriptionDigestRenderedTplOther": {
     "message": "{shown} 件表示 / {channels} チャンネル"
   },
   "subscriptionDigestTitle": {
@@ -8326,7 +8332,10 @@
   "subscriptionGroupDeleted": {
     "message": "グループを削除しました"
   },
-  "subscriptionGroupDeletedTpl": {
+  "subscriptionGroupDeletedTplOne": {
+    "message": "「{group}」とその {count} 件のチャンネルを削除しました。登録チャンネルには影響しません。"
+  },
+  "subscriptionGroupDeletedTplOther": {
     "message": "「{group}」とその {count} 件のチャンネルを削除しました。登録チャンネルには影響しません。"
   },
   "subscriptionGroupDialogTitle": {
@@ -8344,7 +8353,10 @@
   "subscriptionGroupPlaceholder": {
     "message": "例: プログラミング、音楽、ニュース"
   },
-  "subscriptionGroupPlayingTpl": {
+  "subscriptionGroupPlayingTplOne": {
+    "message": "{group} の {count} 本の動画を再生中{truncated}"
+  },
+  "subscriptionGroupPlayingTplOther": {
     "message": "{group} の {count} 本の動画を再生中{truncated}"
   },
   "subscriptionGroupRename": {
@@ -8389,14 +8401,23 @@
   "subscriptionGroupsRestored": {
     "message": "以前の登録チャンネルのグループを復元しました"
   },
+  "subscriptionHealthChannelsTplOne": {
+    "message": "表示中のチャンネル {count} 件"
+  },
+  "subscriptionHealthChannelsTplOther": {
+    "message": "表示中のチャンネル {count} 件"
+  },
   "subscriptionHealthCloseAria": {
     "message": "登録チャンネルのヘルスセンターを閉じる"
   },
   "subscriptionHealthFailedTpl": {
     "message": "診断に失敗しました: {error} フィードがまだ読み込み中の可能性があるため、再スキャンで解決することがあります。"
   },
-  "subscriptionHealthMetaTpl": {
-    "message": "表示中のチャンネル {channels} 件 · グループ {groups} 件"
+  "subscriptionHealthGroupsTplOne": {
+    "message": "グループ {count} 件"
+  },
+  "subscriptionHealthGroupsTplOther": {
+    "message": "グループ {count} 件"
   },
   "subscriptionHealthMoreTpl": {
     "message": "ほか {count} 件。ツールバーの「停滞を登録解除候補に」を使うと、すべての候補をまとめて候補に追加できます。"
@@ -8407,8 +8428,11 @@
   "subscriptionHealthNewHeading": {
     "message": "前回の訪問後に新しいもの"
   },
-  "subscriptionHealthNewSummaryTpl": {
-    "message": "前回の訪問以降、{channels} チャンネルから新着動画が {videos} 本あります。"
+  "subscriptionHealthNewSummaryTplOne": {
+    "message": "前回の訪問以降、新着動画が {count} 本あります。"
+  },
+  "subscriptionHealthNewSummaryTplOther": {
+    "message": "前回の訪問以降、新着動画が {count} 本あります。"
   },
   "subscriptionHealthNoStaleCards": {
     "message": "表示中のフィードに、更新が止まった登録チャンネルのカードは見つかりませんでした。"
@@ -8419,7 +8443,10 @@
   "subscriptionHealthRegionAria": {
     "message": "登録チャンネルのヘルスセンター"
   },
-  "subscriptionHealthRemovedStagedTpl": {
+  "subscriptionHealthRemovedStagedTplOne": {
+    "message": "登録解除の候補を {count} 件削除しました"
+  },
+  "subscriptionHealthRemovedStagedTplOther": {
     "message": "登録解除の候補を {count} 件削除しました"
   },
   "subscriptionHealthRescan": {
@@ -8437,7 +8464,10 @@
   "subscriptionHealthStaged": {
     "message": "候補に追加済み"
   },
-  "subscriptionHealthStagedCountTpl": {
+  "subscriptionHealthStagedCountTplOne": {
+    "message": "更新が止まったチャンネル {count} 件を登録解除の確認候補に追加しました"
+  },
+  "subscriptionHealthStagedCountTplOther": {
     "message": "更新が止まったチャンネル {count} 件を登録解除の確認候補に追加しました"
   },
   "subscriptionHealthStagedEmpty": {
@@ -8452,16 +8482,25 @@
   "subscriptionHealthStaleHeadingTpl": {
     "message": "更新が止まったチャンネル（{days} 日以上、表示中のフィード）"
   },
-  "subscriptionHealthStatNewChannels": {
+  "subscriptionHealthStatNewChannelsOne": {
     "message": "新規チャンネル"
   },
-  "subscriptionHealthStatNewVideos": {
+  "subscriptionHealthStatNewChannelsOther": {
+    "message": "新規チャンネル"
+  },
+  "subscriptionHealthStatNewVideosOne": {
+    "message": "新着動画"
+  },
+  "subscriptionHealthStatNewVideosOther": {
     "message": "新着動画"
   },
   "subscriptionHealthStatStaged": {
     "message": "確認待ち"
   },
-  "subscriptionHealthStatStale": {
+  "subscriptionHealthStatStaleOne": {
+    "message": "停滞の候補"
+  },
+  "subscriptionHealthStatStaleOther": {
     "message": "停滞の候補"
   },
   "subscriptionHealthTitle": {
@@ -8668,16 +8707,25 @@
   "subscriptionToolbarStale": {
     "message": "停滞"
   },
-  "subscriptionToolbarStaleFlaggedTpl": {
+  "subscriptionToolbarStaleFlaggedTplOne": {
     "message": "更新が止まったチャンネル {count} 件にフラグを付けました"
   },
-  "subscriptionToolbarUndoStagedAriaTpl": {
+  "subscriptionToolbarStaleFlaggedTplOther": {
+    "message": "更新が止まったチャンネル {count} 件にフラグを付けました"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOne": {
+    "message": "登録解除の候補 {count} 件を元に戻す"
+  },
+  "subscriptionToolbarUndoStagedAriaTplOther": {
     "message": "登録解除の候補 {count} 件を元に戻す"
   },
   "subscriptionToolbarUndoStagedTpl": {
     "message": "候補を元に戻す（{count}）"
   },
-  "subscriptionUnsubscribeCapTpl": {
+  "subscriptionUnsubscribeCapTplOne": {
+    "message": "1 回の上限 {cap} 件を超えた {count} 件は候補のまま残ります。"
+  },
+  "subscriptionUnsubscribeCapTplOther": {
     "message": "1 回の上限 {cap} 件を超えた {count} 件は候補のまま残ります。"
   },
   "subscriptionUnsubscribeEmpty": {
@@ -8692,7 +8740,10 @@
   "subscriptionUnsubscribeLogEmpty": {
     "message": "登録解除セッションはまだ記録されていません。"
   },
-  "subscriptionUnsubscribeLogExportedTpl": {
+  "subscriptionUnsubscribeLogExportedTplOne": {
+    "message": "{count} 件の登録解除セッションをエクスポートしました"
+  },
+  "subscriptionUnsubscribeLogExportedTplOther": {
     "message": "{count} 件の登録解除セッションをエクスポートしました"
   },
   "subscriptionUnsubscribeRunAriaTpl": {
