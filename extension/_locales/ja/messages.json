@@ -2146,11 +2146,17 @@
   "failureCauseAiEmpty": {
     "message": "AI モデルから空の回答が返されました。もう一度試すか、別のモデルを選んでください。"
   },
+  "failureCauseAiLanguage": {
+    "message": "デバイス上の AI モデルはまだこの言語を読めません。この動画には自分の AI プロバイダーを使ってください。"
+  },
   "failureCauseAiModel": {
     "message": "その AI モデルは利用できません。設定で AI 要約モデルを空欄にして既定のモデルを使うか、別の名前を入力してください。"
   },
   "failureCauseAiRefused": {
     "message": "AI モデルが回答を断りました。別のモデルかプロバイダーを試してください。"
+  },
+  "failureCauseAiTooLong": {
+    "message": "デバイス上の AI モデルが一度に扱える量を超えています。この動画には自分の AI プロバイダーを使ってください。"
   },
   "failureCauseBadData": {
     "message": "データを読み取れませんでした。ファイルを確認してからもう一度お試しください。"
@@ -5912,6 +5918,9 @@
   },
   "localAiModelDownloading": {
     "message": "デバイス上の AI モデルをダウンロード中"
+  },
+  "localAiOtherLanguage": {
+    "message": "デバイス上の AI モデルはまだあなたの言語で書けないため、動画の言語か英語で表示しています。"
   },
   "localSummaryButton": {
     "message": "ローカル要約"
@@ -10051,6 +10060,9 @@
   "transcriptQaButtonTitle": {
     "message": "この動画について引用付きで質問します。"
   },
+  "transcriptQaChatFull": {
+    "message": "チャットが長くなりすぎて、デバイス上の AI モデルは最初のほうの質問を忘れました。"
+  },
   "transcriptQaCitationLabel": {
     "message": "文字起こしの引用"
   },
@@ -10068,6 +10080,12 @@
   },
   "transcriptQaFailed": {
     "message": "文字起こしに関する質問に回答できませんでした。"
+  },
+  "transcriptQaFreshChat": {
+    "message": "新しいチャットを始める"
+  },
+  "transcriptQaFreshReady": {
+    "message": "新しいチャットを始めました。保存した回答は下に残っています。"
   },
   "transcriptQaLoadFailed": {
     "message": "文字起こしを読み込めませんでした。"
@@ -10088,7 +10106,7 @@
     "message": "文字起こしの根拠を読み込んでいます…"
   },
   "transcriptQaLocalUnavailable": {
-    "message": "オンデバイスの Prompt API を利用できません。設定済みプロバイダーを選択すると、許可されたリモートサービスまたは Ollama を使用できます。"
+    "message": "このブラウザーにはデバイス上の AI モデルがありません。「文字起こし Q&A プロバイダー」で自分の AI プロバイダーを選ぶと質問できます。"
   },
   "transcriptQaNoAnswer": {
     "message": "選択された文字起こし箇所には、回答を裏付ける根拠がありません。"

@@ -2157,11 +2157,17 @@
   "failureCauseAiEmpty": {
     "message": "The AI model sent back an empty answer. Try again, or pick a different model."
   },
+  "failureCauseAiLanguage": {
+    "message": "The on-device AI model can’t read this language yet. Use your own AI provider for this video."
+  },
   "failureCauseAiModel": {
     "message": "That AI model is not available. Clear the AI summary model in Settings to use the default, or type another name."
   },
   "failureCauseAiRefused": {
     "message": "The AI model declined to answer. Try a different model or provider."
+  },
+  "failureCauseAiTooLong": {
+    "message": "That’s more text than the on-device AI model can hold. Use your own AI provider for this video."
   },
   "failureCauseBadData": {
     "message": "The data could not be read. Check the file, then try again."
@@ -5940,6 +5946,9 @@
   },
   "localAiModelDownloading": {
     "message": "Downloading on-device AI model"
+  },
+  "localAiOtherLanguage": {
+    "message": "The on-device AI model can’t write in your language yet, so this is in the video’s language or English."
   },
   "localSummaryButton": {
     "message": "Local Summary"
@@ -10166,6 +10175,9 @@
   "transcriptQaButtonTitle": {
     "message": "Ask citation-backed questions about this video."
   },
+  "transcriptQaChatFull": {
+    "message": "This chat got too long for the on-device AI model, so it has forgotten your first questions."
+  },
   "transcriptQaCitationLabel": {
     "message": "Transcript citation"
   },
@@ -10183,6 +10195,12 @@
   },
   "transcriptQaFailed": {
     "message": "The transcript question could not be answered."
+  },
+  "transcriptQaFreshChat": {
+    "message": "Start a fresh chat"
+  },
+  "transcriptQaFreshReady": {
+    "message": "Fresh chat started. Your saved answers are still below."
   },
   "transcriptQaLoadFailed": {
     "message": "The transcript could not be loaded."
@@ -10203,7 +10221,7 @@
     "message": "Loading transcript evidence…"
   },
   "transcriptQaLocalUnavailable": {
-    "message": "The on-device Prompt API is unavailable. Select a configured provider to use a permitted remote or Ollama lane."
+    "message": "This browser has no on-device AI model. To ask anyway, set Transcript Q&A Provider to your own AI provider."
   },
   "transcriptQaNoAnswer": {
     "message": "The selected transcript passages do not support an answer."

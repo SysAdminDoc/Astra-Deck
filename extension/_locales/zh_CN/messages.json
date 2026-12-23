@@ -2146,11 +2146,17 @@
   "failureCauseAiEmpty": {
     "message": "AI 模型返回了空白回答。请重试，或选择其他模型。"
   },
+  "failureCauseAiLanguage": {
+    "message": "设备端 AI 模型暂时还读不懂这种语言。请为这个视频使用你自己的 AI 提供商。"
+  },
   "failureCauseAiModel": {
     "message": "该 AI 模型不可用。请在设置中清空 AI 摘要模型以使用默认模型，或输入其他名称。"
   },
   "failureCauseAiRefused": {
     "message": "AI 模型拒绝回答。请尝试其他模型或提供商。"
+  },
+  "failureCauseAiTooLong": {
+    "message": "文本量超出了设备端 AI 模型的容量。请为这个视频使用你自己的 AI 提供商。"
   },
   "failureCauseBadData": {
     "message": "无法读取数据。请检查文件后再试。"
@@ -5912,6 +5918,9 @@
   },
   "localAiModelDownloading": {
     "message": "正在下载设备端 AI 模型"
+  },
+  "localAiOtherLanguage": {
+    "message": "设备端 AI 模型还不能用你的语言写作，所以这里用的是视频的语言或英语。"
   },
   "localSummaryButton": {
     "message": "本地摘要"
@@ -10051,6 +10060,9 @@
   "transcriptQaButtonTitle": {
     "message": "针对该视频提出带引用的问题。"
   },
+  "transcriptQaChatFull": {
+    "message": "对话太长，设备端 AI 模型已经忘记了你最初的问题。"
+  },
   "transcriptQaCitationLabel": {
     "message": "转录引用"
   },
@@ -10068,6 +10080,12 @@
   },
   "transcriptQaFailed": {
     "message": "无法回答该转录问题。"
+  },
+  "transcriptQaFreshChat": {
+    "message": "开始新对话"
+  },
+  "transcriptQaFreshReady": {
+    "message": "已开始新对话。已保存的回答仍在下方。"
   },
   "transcriptQaLoadFailed": {
     "message": "无法加载转录。"
@@ -10088,7 +10106,7 @@
     "message": "正在加载转录依据…"
   },
   "transcriptQaLocalUnavailable": {
-    "message": "设备端 Prompt API 不可用。请选择已配置的提供商，以使用获准的远程服务或 Ollama。"
+    "message": "此浏览器没有设备端 AI 模型。要继续提问，请在“转录问答提供商”中选择你自己的 AI 提供商。"
   },
   "transcriptQaNoAnswer": {
     "message": "选定的转录片段无法支持答案。"

@@ -33,6 +33,9 @@
         aiEmpty: { key: 'failureCauseAiEmpty', fallback: 'The AI model sent back an empty answer. Try again, or pick a different model.' },
         aiCutOff: { key: 'failureCauseAiCutOff', fallback: 'The AI answer was cut off before it finished. Try a shorter video, or pick a different model.' },
         aiRefused: { key: 'failureCauseAiRefused', fallback: 'The AI model declined to answer. Try a different model or provider.' },
+        // Chrome's own model, which reads few languages and holds little text.
+        aiLanguage: { key: 'failureCauseAiLanguage', fallback: 'The on-device AI model can’t read this language yet. Use your own AI provider for this video.' },
+        aiTooLong: { key: 'failureCauseAiTooLong', fallback: 'That’s more text than the on-device AI model can hold. Use your own AI provider for this video.' },
         noLocalModel: { key: 'failureCauseNoLocalModel', fallback: 'Ollama is running but has no models. Install one in Ollama, then try again.' },
         // {value} is what this browser has to be called in Ollama's own setting.
         ollamaOrigin: { key: 'failureCauseOllamaOrigin', fallback: 'Ollama does not accept this browser yet. Set OLLAMA_ORIGINS to {value}, restart Ollama, then try again.' },
@@ -83,6 +86,8 @@
         AI_ANSWER_EMPTY: 'aiEmpty',
         AI_ANSWER_CUT_OFF: 'aiCutOff',
         AI_ANSWER_REFUSED: 'aiRefused',
+        LOCAL_AI_LANGUAGE: 'aiLanguage',
+        LOCAL_AI_TOO_LONG: 'aiTooLong',
         AI_NO_LOCAL_MODEL: 'noLocalModel',
         AI_ORIGIN_REFUSED: 'ollamaOrigin',
         TRANSCRIPT_MISSING: 'noTranscript',

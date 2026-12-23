@@ -141,10 +141,11 @@ function makeFeature(options = {}) {
     };
     const feature = loadFeature('localAiTranscriptQa', {
         document: doc,
-        window: {},
+        window: options.window || {},
         appState,
         YTKitCore: {
             aiSummaryArtifacts: artifacts,
+            displayLanguage: () => options.displayLanguage || 'en',
             resolveAiModel: vault.resolveAiModel,
             localAi,
             toast: { raiseActiveToasts: () => doc.dialogEvents.push('raise') }
@@ -538,4 +539,186 @@ test('Transcript Q&A durable domain sanitizes backup writes through the citation
     }), {});
     const writes = persisted.domainsToExtensionWrites({ aiTranscriptQa: {} });
     assert.deepEqual(writes['ytkit-ai-transcript-qa'], {});
+});
+
+// Chrome's model as its Prompt API page describes it: it takes five languages,
+// holds `room` characters, and drops the oldest questions to fit a new one.
+function chromeModel({ room = Infinity, languages = ['en', 'ja', 'es', 'de', 'fr'], answer, refuse } = {}) {
+    const model = { created: [], prompts: [], sessions: [] };
+    const fail = (name, message = name) => Object.defineProperties(new Error(message), {
+        name: { value: name },
+        // A DOMException's code is a number nobody can write to.
+        code: { get: () => 0 }
+    });
+    const speaks = (options) => [...options.expectedInputs || [], ...options.expectedOutputs || []]
+        .every((entry) => (entry.languages || []).every((language) => languages.includes(language)));
+    model.window = {
+        LanguageModel: {
+            availability: async (options = {}) => (speaks(options) ? 'available' : 'unavailable'),
+            create: async (options = {}) => {
+                if (refuse) throw fail(refuse);
+                if (!speaks(options)) throw fail('NotSupportedError');
+                const listeners = [];
+                const held = [];
+                const session = {
+                    destroyed: false,
+                    addEventListener: (type, fn) => { if (type === 'contextoverflow') listeners.push(fn); },
+                    destroy() { session.destroyed = true; },
+                    prompt: (text, { signal } = {}) => new Promise((resolve, reject) => {
+                        model.prompts.push(text);
+                        if (text.length > room) { reject(fail('QuotaExceededError')); return; }
+                        let dropped = false;
+                        while (held.reduce((sum, size) => sum + size, 0) + text.length > room) {
+                            held.shift();
+                            dropped = true;
+                        }
+                        held.push(text.length);
+                        if (dropped) listeners.forEach((fn) => fn({}));
+                        signal?.addEventListener('abort', () => reject(fail('AbortError')));
+                        if (answer) { answer(resolve); return; }
+                        const cue = /\[?(C\d{4})/.exec(text.split('Transcript chunk')[1])[1];
+                        resolve(JSON.stringify({ notFound: false, claims: [{ text: 'A claim.', citations: [cue] }] }));
+                    })
+                };
+                model.created.push(options);
+                model.sessions.push(session);
+                return session;
+            }
+        }
+    };
+    return model;
+}
+
+async function openWithModel(model, options = {}) {
+    const fixture = makeFeature({
+        window: model.window,
+        localAi: require('../../extension/core/local-ai'),
+        failureText: (_context, error) => core.classifyFailureCause(error),
+        ...options
+    });
+    if (options.transcript) fixture.feature._fetchTranscript = async () => options.transcript;
+    fixture.feature._openQaPanel();
+    await settle();
+    fixture.ask = async (question) => {
+        fixture.feature._input.value = question;
+        await fixture.feature._askQuestion();
+        return fixture.feature._status.textContent;
+    };
+    return fixture;
+}
+
+require('../../extension/core/failure-copy');
+const core = globalThis.YTKitCore;
+
+function longTranscript(language = 'en') {
+    const segments = Array.from({ length: 600 }, (_, index) => ({
+        startMs: index * 4000,
+        endMs: index * 4000 + 3900,
+        text: `Line ${index} goes over the same finding in a few more words than it needs.`
+    }));
+    return { videoId: 'abc12345678', title: 'Long talk', language, prepared: artifacts.prepareQaTranscript(segments) };
+}
+
+test('the on-device model is told the video\'s language and asked to answer in the reader\'s', async () => {
+    const model = chromeModel();
+    const { ask } = await openWithModel(model, {
+        displayLanguage: 'de-AT',
+        transcript: { ...makeTranscript(), language: 'es-419' }
+    });
+    assert.equal(await ask('What is the central finding?'), 'Ready for a transcript question.');
+
+    assert.deepEqual(model.created[0].expectedInputs, [{ type: 'text', languages: ['en', 'es'] }]);
+    assert.deepEqual(model.created[0].expectedOutputs, [{ type: 'text', languages: ['de'] }]);
+    assert.match(model.prompts[0], /every claim in German/);
+});
+
+test('a configured provider is asked to answer in the reader\'s language too', async () => {
+    const fixture = makeFeature({ lane: 'configured-provider', displayLanguage: 'pt-BR' });
+    fixture.feature._openQaPanel();
+    await settle();
+    fixture.feature._input.value = 'What is supported?';
+    await fixture.feature._askQuestion();
+    assert.match(fixture.prompts[0], /every claim in Brazilian Portuguese/);
+});
+
+test('a reader whose language the model can\'t write still gets an answer, and is told why it isn\'t in theirs', async () => {
+    const model = chromeModel();
+    const { ask, feature } = await openWithModel(model, { displayLanguage: 'it' });
+    assert.match(await ask('What is the central finding?'), /can’t write in your language yet/);
+
+    assert.deepEqual(model.created[0].expectedOutputs, [{ type: 'text', languages: ['en'] }]);
+    assert.match(model.prompts[0], /every claim in English/);
+    assert.equal(byClass(feature._dialog, 'ytkit-ai-qa-turn').length, 1);
+});
+
+test('a video in a language the model can\'t read says so and never starts the model', async () => {
+    const model = chromeModel();
+    const { ask } = await openWithModel(model, { transcript: { ...makeTranscript(), language: 'ko' } });
+    assert.equal(await ask('What is the central finding?'), 'aiLanguage');
+    assert.equal(model.created.length, 0);
+});
+
+test('a model that fails to start says it isn\'t available, not that something odd happened', async () => {
+    const { ask } = await openWithModel(chromeModel({ refuse: 'OperationError' }));
+    assert.match(await ask('What is the central finding?'), /has no on-device AI model/);
+});
+
+test('a chat too long for the model says it forgot the start and offers a fresh one', async () => {
+    const model = chromeModel({ room: 1800 });
+    const { ask, doc, feature } = await openWithModel(model);
+    assert.equal(await ask('What is the central finding?'), 'Ready for a transcript question.');
+    assert.match(await ask('What is the closing recommendation?'), /forgotten your first questions/);
+    assert.equal(model.sessions.length, 1, 'Chrome made the room, so the chat carries on');
+
+    const fresh = byClass(feature._status, 'ytkit-ai-fix')[0];
+    assert.equal(fresh.textContent, 'Start a fresh chat');
+    fresh.click();
+    assert.equal(model.sessions[0].destroyed, true);
+    assert.match(feature._status.textContent, /Fresh chat started/);
+    assert.equal(byClass(feature._dialog, 'ytkit-ai-qa-turn').length, 2, 'the saved answers stay');
+    assert.ok(doc.activeElement === feature._input, 'the button is gone, so focus goes to the question box');
+
+    assert.equal(await ask('What was the opening?'), 'Ready for a transcript question.');
+    assert.equal(model.sessions.length, 2);
+});
+
+test('a long video is asked about again with fewer passages when they don\'t all fit', async () => {
+    const model = chromeModel({ room: 20000 });
+    const { ask, feature } = await openWithModel(model, { transcript: longTranscript() });
+    assert.equal(await ask('What is the finding?'), 'Ready for a transcript question.');
+    assert.equal(model.prompts.length, 2);
+    assert.ok(model.prompts[0].length > 20000 && model.prompts[1].length <= 20000);
+    assert.equal(byClass(feature._dialog, 'ytkit-ai-qa-citation').length, 1, 'the citation is one the model was shown');
+});
+
+test('a question that never fits says the text is too long, not that storage is full', async () => {
+    const { ask } = await openWithModel(chromeModel({ room: 500 }), { transcript: longTranscript() });
+    assert.equal(await ask('What is the finding?'), 'aiTooLong');
+});
+
+test('closing the panel stops the model mid-answer and leaves a reopened panel alone', async () => {
+    let started = 0;
+    const model = chromeModel({ answer: () => { started += 1; } });
+    const { doc, feature } = await openWithModel(model);
+    feature._input.value = 'What is the central finding?';
+    const asked = feature._askQuestion();
+    while (!started) await settle();
+    const { signal } = model.created[0];
+    assert.equal(signal.aborted, false);
+
+    feature._closePanel();
+    assert.equal(signal.aborted, true);
+    assert.equal(model.sessions[0].destroyed, true);
+
+    let finishLoad;
+    feature._fetchTranscript = () => new Promise((resolve) => { finishLoad = resolve; });
+    feature._openQaPanel();
+    await asked;
+    await settle();
+    assert.equal(feature._dialog.getAttribute('aria-busy'), 'true', 'the new panel is still loading');
+    assert.equal(feature._status.textContent, 'Loading transcript evidence…');
+    finishLoad(makeTranscript());
+    await settle();
+    assert.equal(feature._dialog.getAttribute('aria-busy'), 'false');
+    assert.ok(doc.activeElement === feature._input);
 });

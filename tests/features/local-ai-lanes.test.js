@@ -80,6 +80,7 @@ function dialogFeature(options = {}) {
         window: options.window || {},
         core: {
             localAi: options.localAi,
+            displayLanguage: () => options.displayLanguage || 'en',
             toast: { raiseActiveToasts: () => doc.dialogEvents.push('raise') }
         },
         getVideoId: () => state.videoId,
@@ -572,4 +573,69 @@ test('transcript translation started on one video never writes into the next', (
         assert.notEqual(button.textContent, 'Show Original',
             'a stale translation must not relabel the new video\'s button');
     });
+});
+
+// Chrome's Summarizer takes five languages and says no to the rest.
+function chromeSummarizer(summarize = async () => 'A short summary.') {
+    const speaks = (options) => [...options.expectedInputLanguages || [], options.outputLanguage || 'en']
+        .every((language) => ['en', 'ja', 'es', 'de', 'fr'].includes(language));
+    const created = [];
+    return {
+        created,
+        window: {
+            Summarizer: {
+                availability: async (options = {}) => (speaks(options) ? 'available' : 'unavailable'),
+                create: async (options) => {
+                    created.push(options);
+                    return { summarize, destroy() {} };
+                }
+            }
+        },
+        localAi: require('../../extension/core/local-ai')
+    };
+}
+
+test('Local Summary declares the video\'s language and writes in the reader\'s', async () => {
+    const chrome = chromeSummarizer();
+    const { feature } = dialogFeature({
+        ...chrome, displayLanguage: 'de', fetchTranscript: transcriptOf(SHORT_CAPTIONS, { language: 'fr' })
+    });
+    await feature._summarize();
+    assert.deepEqual(chrome.created[0].expectedInputLanguages, ['fr']);
+    assert.equal(chrome.created[0].outputLanguage, 'de');
+    assert.equal(feature._modalText.textContent, 'A short summary.');
+});
+
+test('Local Summary says so when the model can\'t write in the reader\'s language', async () => {
+    const chrome = chromeSummarizer();
+    const { feature } = dialogFeature({ ...chrome, displayLanguage: 'ru' });
+    await feature._summarize();
+    assert.equal(chrome.created[0].outputLanguage, 'en');
+    assert.match(feature._modalText.textContent, /^A short summary\.\n\n.*can\u2019t write in your language yet/);
+});
+
+test('Local Summary goes on to the key lines for a video the model can\'t read', async () => {
+    const chrome = chromeSummarizer();
+    const { feature } = dialogFeature({
+        ...chrome, fetchTranscript: transcriptOf(SHORT_CAPTIONS, { language: 'ko' })
+    });
+    await feature._summarize();
+    assert.equal(chrome.created.length, 0);
+    assert.equal(feature._modalTitle.textContent, 'Key lines');
+});
+
+test('closing the summary stops the model itself', async () => {
+    let given = null;
+    const chrome = chromeSummarizer((_text, options) => new Promise((_resolve, reject) => {
+        given = options.signal;
+        given.addEventListener('abort', () => reject(Object.assign(new Error('stopped'), { name: 'AbortError' })));
+    }));
+    const { feature } = dialogFeature(chrome);
+    const run = feature._summarize();
+    while (!given) await new Promise(setImmediate);
+    feature._closeModal();
+    await run;
+    assert.equal(given.aborted, true);
+    assert.equal(chrome.created[0].signal.aborted, true);
+    assert.ok(feature._modal === null, 'the key lines didn\'t open in its place');
 });

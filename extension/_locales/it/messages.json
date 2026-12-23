@@ -2146,11 +2146,17 @@
   "failureCauseAiEmpty": {
     "message": "Il modello di IA ha restituito una risposta vuota. Riprova o scegli un altro modello."
   },
+  "failureCauseAiLanguage": {
+    "message": "Il modello di IA sul dispositivo non legge ancora questa lingua. Per questo video usa il tuo provider di IA."
+  },
   "failureCauseAiModel": {
     "message": "Questo modello di IA non è disponibile. Svuota il campo del modello per i riassunti IA nelle impostazioni per usare quello predefinito, oppure scrivi un altro nome."
   },
   "failureCauseAiRefused": {
     "message": "Il modello di IA si è rifiutato di rispondere. Prova un altro modello o un altro fornitore."
+  },
+  "failureCauseAiTooLong": {
+    "message": "È più testo di quanto il modello di IA sul dispositivo possa contenere. Per questo video usa il tuo provider di IA."
   },
   "failureCauseBadData": {
     "message": "Non è stato possibile leggere i dati. Controlla il file e riprova."
@@ -5912,6 +5918,9 @@
   },
   "localAiModelDownloading": {
     "message": "Download del modello di IA sul dispositivo"
+  },
+  "localAiOtherLanguage": {
+    "message": "Il modello di IA sul dispositivo non scrive ancora nella tua lingua, quindi questo testo è nella lingua del video o in inglese."
   },
   "localSummaryButton": {
     "message": "Riepilogo locale"
@@ -10051,6 +10060,9 @@
   "transcriptQaButtonTitle": {
     "message": "Fai domande su questo video supportate da citazioni."
   },
+  "transcriptQaChatFull": {
+    "message": "Questa chat è diventata troppo lunga per il modello di IA sul dispositivo, che ha dimenticato le tue prime domande."
+  },
   "transcriptQaCitationLabel": {
     "message": "Citazione della trascrizione"
   },
@@ -10068,6 +10080,12 @@
   },
   "transcriptQaFailed": {
     "message": "Non è stato possibile rispondere alla domanda sulla trascrizione."
+  },
+  "transcriptQaFreshChat": {
+    "message": "Inizia una nuova chat"
+  },
+  "transcriptQaFreshReady": {
+    "message": "Nuova chat avviata. Le risposte salvate sono ancora qui sotto."
   },
   "transcriptQaLoadFailed": {
     "message": "Non è stato possibile caricare la trascrizione."
@@ -10088,7 +10106,7 @@
     "message": "Caricamento delle prove dalla trascrizione…"
   },
   "transcriptQaLocalUnavailable": {
-    "message": "La Prompt API sul dispositivo non è disponibile. Seleziona un provider configurato per usare un servizio remoto consentito oppure Ollama."
+    "message": "Questo browser non ha un modello di IA sul dispositivo. Per fare comunque domande, scegli il tuo provider di IA in «Provider per le domande sulla trascrizione»."
   },
   "transcriptQaNoAnswer": {
     "message": "I passaggi selezionati della trascrizione non supportano una risposta."

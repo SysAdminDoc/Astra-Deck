@@ -64,6 +64,60 @@
         }
     }
 
+    // 'pt-BR' and 'pt_BR' give 'pt'. '' for anything the browser would refuse as a tag.
+    function baseLanguage(tag) {
+        try {
+            const { language } = new Intl.Locale(String(tag || '').replace(/_/g, '-'));
+            return language === 'und' ? '' : language;
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function languageOptions(kind, { input = '', output = '' } = {}) {
+        if (kind === 'summarizer') {
+            return {
+                ...(input ? { expectedInputLanguages: [input] } : {}),
+                ...(output ? { outputLanguage: output } : {})
+            };
+        }
+        if (kind !== 'prompt') return {};
+        return {
+            // The instructions are always in English, whatever the video speaks.
+            expectedInputs: [{ type: 'text', languages: [...new Set(['en', input].filter(Boolean))] }],
+            expectedOutputs: [{ type: 'text', languages: [output || 'en'] }]
+        };
+    }
+
+    // The model writes a handful of languages. Asks for the reader's own, then the
+    // video's, then English. 'language' means it runs here but takes none of them.
+    async function pickLanguages(kind, { input = '', output = '' } = {}, scope = root) {
+        const read = baseLanguage(input);
+        const wanted = baseLanguage(output) || 'en';
+        const choices = [...new Set([wanted, read, 'en'].filter(Boolean))]
+            .map((choice) => ({ output: choice, options: languageOptions(kind, { input: read, output: choice }) }));
+        // Together, because a browser with no model can leave each one unanswered.
+        const [any, ...answers] = await Promise.all([
+            availability(kind, {}, scope),
+            ...choices.map((choice) => availability(kind, choice.options, scope))
+        ]);
+        const index = answers.findIndex((answer) => answer !== 'unavailable');
+        if (index < 0) {
+            return Object.freeze({
+                availability: any === 'unavailable' ? 'unavailable' : 'language',
+                output: '',
+                fellBack: false,
+                options: {}
+            });
+        }
+        return Object.freeze({
+            availability: answers[index],
+            output: choices[index].output,
+            fellBack: index > 0,
+            options: choices[index].options
+        });
+    }
+
     function normalizeDownloadProgress(event) {
         const rawLoaded = Number(event?.loaded);
         const rawTotal = Number(event?.total);
@@ -176,6 +230,7 @@
         has,
         normalizeAvailability,
         normalizeDownloadProgress,
+        pickLanguages,
         resolveLaneStatus
     });
     core.localAi = surface;

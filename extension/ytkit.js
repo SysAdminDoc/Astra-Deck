@@ -323,6 +323,12 @@
     }
     if (globalThis.YTKitCore) globalThis.YTKitCore.formatLocale = formatLocale;
 
+    // Always a tag, for asking an AI model to answer in the reader's language.
+    function displayLanguage() {
+        return formatLocale() || globalThis.chrome?.i18n?.getUILanguage?.() || navigator.language || 'en';
+    }
+    if (globalThis.YTKitCore) globalThis.YTKitCore.displayLanguage = displayLanguage;
+
     // A language's name in the reader's own language, for pickers. Several
     // languages write these in lowercase, which reads as a slip in a menu.
     function languageName(code, fallback) {
@@ -38424,24 +38430,32 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return clean;
             },
 
-            async _getSession(identity) {
+            _localAiError(code, cause) {
+                // Chrome's own errors carry a read-only code, so theirs can't be set.
+                return Object.assign(new Error(cause?.message || code), { code });
+            },
+
+            async _getSession(identity, signal = null) {
                 const service = globalThis.YTKitCore?.aiSummaryArtifacts;
                 const sessionIdentity = service?.qaConversationId?.(identity) || '';
                 if (this._session && this._sessionIdentity === sessionIdentity) return this._session;
                 this._destroySession();
                 const localAi = globalThis.YTKitCore?.localAi;
-                const availability = localAi?.availability
-                    ? await localAi.availability('prompt', {}, window)
-                    : (this._hasPromptApi() ? 'unknown' : 'unavailable');
-                if (availability === 'unavailable') {
-                    const error = new Error('The on-device Prompt API is unavailable.');
-                    error.code = 'LOCAL_AI_UNAVAILABLE';
-                    throw error;
-                }
+                const languages = await localAi?.pickLanguages?.('prompt', {
+                    input: identity.language,
+                    output: globalThis.YTKitCore?.displayLanguage?.()
+                }, window) || {
+                    availability: await localAi?.availability?.('prompt', {}, window)
+                        ?? (this._hasPromptApi() ? 'unknown' : 'unavailable')
+                };
+                if (languages.availability === 'unavailable') throw this._localAiError('LOCAL_AI_UNAVAILABLE');
+                if (languages.availability === 'language') throw this._localAiError('LOCAL_AI_LANGUAGE');
                 try {
-                    const activeSignal = this._fetchController?.signal || null;
+                    const activeSignal = signal;
                     const activeStatus = this._status;
                     const options = {
+                        ...languages.options,
+                        ...(signal ? { signal } : {}),
                         // Chrome dropped `systemPrompt` and ignores it without an error.
                         initialPrompts: [{ role: 'system', content: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.' }],
                         onDownloadProgress: (progress) => {
@@ -38453,7 +38467,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const created = localAi?.create
                         ? await localAi.create('prompt', options, window)
                         : await (window.LanguageModel || window.ai?.languageModel)?.create?.({
-                            initialPrompts: options.initialPrompts
+                            initialPrompts: options.initialPrompts,
+                            ...(signal ? { signal } : {})
                         });
                     if (activeSignal?.aborted || this._destroyed || !this._dialog || this._dialog.isConnected === false) {
                         try { created?.destroy?.(); } catch (_) { /* reason: dispose orphaned session after close/abort */ }
@@ -38461,15 +38476,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         abortError.name = 'AbortError';
                         throw abortError;
                     }
+                    if (!created?.prompt) throw new Error('Prompt API returned no usable session.');
                     this._session = created;
-                    if (!this._session?.prompt) throw new Error('Prompt API returned no usable session.');
                     this._sessionIdentity = sessionIdentity;
-                    return this._session;
+                    this._answerLanguage = languages.output || '';
+                    this._otherLanguage = languages.fellBack === true;
+                    // Chrome drops the oldest questions to make room and says so only here.
+                    // The second name is what it was called before Chrome 148.
+                    for (const type of ['contextoverflow', 'quotaoverflow']) {
+                        created.addEventListener?.(type, () => {
+                            if (this._session === created) this._chatFull = true;
+                        });
+                    }
+                    return created;
                 } catch (e) {
                     if (e?.name === 'AbortError') throw e;
                     DebugManager.log('TranscriptQA', `Session creation failed: ${e.message}`);
-                    if (!e.code) e.code = 'LOCAL_AI_UNAVAILABLE';
-                    throw e;
+                    throw this._localAiError(e?.name === 'NotSupportedError' ? 'LOCAL_AI_LANGUAGE' : 'LOCAL_AI_UNAVAILABLE', e);
                 }
             },
 
@@ -38477,6 +38500,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 try { this._session?.destroy?.(); } catch (_) { /* reason: session cleanup is best-effort */ }
                 this._session = null;
                 this._sessionIdentity = null;
+                this._sessionQuestions = 0;
+                this._chatFull = false;
+                this._answerLanguage = '';
+                this._otherLanguage = false;
             },
 
             _citationLink(conversation, citationId) {
@@ -38563,6 +38590,31 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (fix) this._status.appendChild(fix);
             },
 
+            // What to say once an answer is up: usually just that it's ready for more.
+            _setReadyStatus() {
+                if (this._chatFull) {
+                    this._setStatus(t('transcriptQaChatFull', 'This chat got too long for the on-device AI model, so it has forgotten your first questions.'));
+                    const fresh = document.createElement('button');
+                    fresh.type = 'button';
+                    fresh.className = 'ytkit-ai-fix';
+                    fresh.textContent = t('transcriptQaFreshChat', 'Start a fresh chat');
+                    fresh.addEventListener('click', () => this._startFreshChat());
+                    this._status?.appendChild(fresh);
+                    return;
+                }
+                this._setStatus(this._otherLanguage
+                    ? t('localAiOtherLanguage', 'The on-device AI model can’t write in your language yet, so this is in the video’s language or English.')
+                    : t('transcriptQaReady', 'Ready for a transcript question.'));
+            },
+
+            _startFreshChat() {
+                if (this._busy) return;
+                this._destroySession();
+                this._setStatus(t('transcriptQaFreshReady', 'Fresh chat started. Your saved answers are still below.'));
+                // The button went with the old message.
+                this._input?.focus?.();
+            },
+
             _setBusy(busy, message = '', lockInput = false) {
                 this._busy = Boolean(busy);
                 this._dialog?.setAttribute('aria-busy', String(this._busy));
@@ -38594,11 +38646,56 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return this._conversation;
             },
 
-            async _callProvider(prompt, identity) {
-                if (identity.provider === 'chrome-on-device') {
-                    const session = await this._getSession(identity);
-                    return session.prompt(prompt);
+            // Gives back the reply with the passages it was shown, since its citations
+            // are checked against those.
+            async _answer(transcript, identity, question, signal) {
+                const service = globalThis.YTKitCore?.aiSummaryArtifacts;
+                const build = (answerLanguage, maxChars) => {
+                    const context = service.selectQaContext(transcript.prepared, question, { maxChars });
+                    return {
+                        context,
+                        prompt: service.buildQaPrompt({
+                            title: transcript.title,
+                            videoId: transcript.videoId,
+                            language: transcript.language,
+                            answerLanguage,
+                            question,
+                            context
+                        })
+                    };
+                };
+                if (identity.provider !== 'chrome-on-device') {
+                    this._destroySession();
+                    const { context, prompt } = build(globalThis.YTKitCore?.displayLanguage?.());
+                    return { context, response: await this._callProvider(prompt) };
                 }
+                // A long video's passages can be more than the model holds on their own.
+                const sizes = [32000, 16000, 8000];
+                let forgot = false;
+                let refusal = null;
+                while (sizes.length) {
+                    const session = await this._getSession(identity, signal);
+                    if (forgot) this._chatFull = true;
+                    const { context, prompt } = build(this._answerLanguage, sizes[0]);
+                    try {
+                        const response = await session.prompt(prompt, { signal });
+                        this._sessionQuestions += 1;
+                        return { context, response };
+                    } catch (error) {
+                        if (signal.aborted) throw error;
+                        if (error?.name === 'NotSupportedError') throw this._localAiError('LOCAL_AI_LANGUAGE', error);
+                        if (error?.name !== 'QuotaExceededError') throw error;
+                        refusal = error;
+                        // Earlier questions go first, then some of the passages.
+                        if (this._sessionQuestions) forgot = true;
+                        else sizes.shift();
+                        this._destroySession();
+                    }
+                }
+                throw this._localAiError('LOCAL_AI_TOO_LONG', refusal);
+            },
+
+            async _callProvider(prompt) {
                 const remote = getFeatureById('aiVideoSummary');
                 if (!remote?._requestByoHostAccess || !remote?._callLLM) {
                     const error = new Error('The configured provider lane is unavailable in this build.');
@@ -38631,15 +38728,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                             || service.createQaConversation(identity);
                         this._renderConversation();
                     }
-                    const context = service.selectQaContext(this._transcript.prepared, question);
-                    const prompt = service.buildQaPrompt({
-                        title: this._transcript.title,
-                        videoId,
-                        language: this._transcript.language,
-                        question,
-                        context
-                    });
-                    const response = await this._callProvider(prompt, identity);
+                    const { context, response } = await this._answer(this._transcript, identity, question, controller.signal);
                     assertCurrentTranscriptRequest(videoId, controller.signal);
                     const result = service.parseQaResponse(response, context.cues);
                     this._conversation = service.appendQaTurn(this._conversation, {
@@ -38650,29 +38739,33 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     this._writeConversations(service.mergeQaConversation(this._readConversations(), this._conversation));
                     this._renderConversation();
                     this._input.value = '';
-                    this._setStatus(t('transcriptQaReady', 'Ready for a transcript question.'));
+                    this._setReadyStatus();
                     if (result.invalidCitationCount || result.uncitedClaimCount) {
                         DiagnosticLog?.record('transcriptQa.citations',
                             `${result.invalidCitationCount} invented citation(s), ${result.uncitedClaimCount} uncited claim(s) removed`);
                     }
                 } catch (e) {
-                    if (e?.name === 'AbortError') return;
+                    if (e?.name === 'AbortError' || controller.signal.aborted) return;
                     DebugManager.log('TranscriptQA', `Question failed: ${e.message}`);
                     const message = e?.code === 'LOCAL_AI_UNAVAILABLE'
-                        ? t('transcriptQaLocalUnavailable', 'The on-device Prompt API is unavailable. Select a configured provider to use a permitted remote or Ollama lane.')
+                        ? t('transcriptQaLocalUnavailable', 'This browser has no on-device AI model. To ask anyway, set Transcript Q&A Provider to your own AI provider.')
                         : (e?.code === 'CONFIGURED_PROVIDER_UNAVAILABLE' || e?.code === 'PROVIDER_PROFILE_BLOCKED'
                             ? t('transcriptQaConfiguredUnavailable', 'The configured provider lane is unavailable in this build or profile.')
                             : failureText('transcript-qa', e, 'transcriptQaFailed', 'The transcript question could not be answered.'));
                     this._setStatus(message, 'error', e);
                 } finally {
-                    if (this._fetchController === controller) this._fetchController = null;
-                    this._setBusy(false, '', false);
+                    // Closed and opened again, the panel is busy with its own work now.
+                    if (this._fetchController === controller) {
+                        this._fetchController = null;
+                        this._setBusy(false, '', false);
+                    }
                 }
             },
 
             _closePanel({ restoreFocus = true } = {}) {
                 this._fetchController?.abort();
                 this._fetchController = null;
+                this._busy = false;
                 this._destroySession();
                 const returnFocus = this._returnFocus;
                 const overlay = this._overlay;
@@ -38816,11 +38909,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._fetchController = controller;
                 this._setBusy(true, t('transcriptQaLoading', 'Loading transcript evidence…'));
                 this._loadConversation(panelVideoId, controller).catch((error) => {
-                    if (error?.name === 'AbortError') return;
+                    if (error?.name === 'AbortError' || controller.signal.aborted) return;
                     DebugManager.log('TranscriptQA', `Transcript load failed: ${error.message}`);
                     this._setStatus(failureText('transcript-qa', error, 'transcriptQaLoadFailed', 'The transcript could not be loaded.'), 'error');
                 }).finally(() => {
-                    if (this._fetchController === controller) this._fetchController = null;
+                    if (this._fetchController !== controller) return;
+                    this._fetchController = null;
                     this._setBusy(false);
                 });
             },

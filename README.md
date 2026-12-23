@@ -1347,7 +1347,7 @@ that path lets Astra remove more compatibility code than it adds.
 | Ollama | Local server at `127.0.0.1:11434` | Same loopback contract | Selected remote/BYO provider, never an implicit provider switch |
 | Document PiP | Chrome 116+ | Firefox 151+ | Standard video PiP |
 | Language Detector | Chrome 138+ when the local model is exposed | Not exposed | Conservative text comparison |
-| Prompt API | Chrome 138+ when Gemini Nano is ready | Not exposed | Transcript viewing/export remain available; no implicit remote Q&A |
+| Prompt API | Chrome 138+ when Gemini Nano is ready, in English, German, Spanish, French and Japanese | Not exposed | Transcript viewing/export remain available; no implicit remote Q&A |
 
 ---
 

@@ -170,3 +170,30 @@ test('create() wires monitor downloadprogress events, composes existing monitor,
     assert.equal(localAi.formatDownloadProgress(events[0]), 'Downloading on-device AI model (25%)…');
     assert.equal(localAi.formatDownloadProgress(events[2]), 'Downloading on-device AI model…');
 });
+
+test('picking languages tries the reader\'s, then the video\'s, then English', async () => {
+    const pick = (languages, wanted) => {
+        const localAi = loadIsolated({
+            Summarizer: {
+                availability: async (options) => (
+                    [...options.expectedInputLanguages || [], options.outputLanguage || 'en'].every((tag) => languages.includes(tag))
+                        ? 'downloadable' : 'unavailable')
+            }
+        });
+        return localAi.pickLanguages('summarizer', wanted).then(({ availability, output, fellBack }) => (
+            { availability, output, fellBack }));
+    };
+    assert.deepEqual(await pick(['en', 'de', 'fr'], { input: 'fr-CA', output: 'de_AT' }),
+        { availability: 'downloadable', output: 'de', fellBack: false });
+    assert.deepEqual(await pick(['en', 'fr'], { input: 'fr', output: 'it' }),
+        { availability: 'downloadable', output: 'fr', fellBack: true });
+    assert.deepEqual(await pick(['en'], { input: 'en', output: 'it' }),
+        { availability: 'downloadable', output: 'en', fellBack: true });
+    assert.deepEqual(await pick(['en'], { input: 'ko', output: 'en' }),
+        { availability: 'language', output: '', fellBack: false });
+    assert.deepEqual(await pick([], { input: 'en', output: 'en' }),
+        { availability: 'unavailable', output: '', fellBack: false });
+    assert.deepEqual(await pick(['en'], { input: 'und', output: 'not a tag' }),
+        { availability: 'downloadable', output: 'en', fellBack: false },
+        'a language nobody can name is left for the model to work out');
+});

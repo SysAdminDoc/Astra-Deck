@@ -86,6 +86,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - The sidebar switch for YouTube's Live page was labeled "Active" in nine languages. It now uses the word YouTube itself uses there.
 - Disable Autoplay Next Video could leave autoplay on. YouTube ignores its own switch for the first moments of a page, and the one click could fall in that window. The switch is now checked for ten seconds after it appears, and turning autoplay back on yourself holds for that video.
 - Hiding the player's autoplay switch left an empty spot beside the gear that still turned autoplay on when clicked.
+- Transcript Q&A tells you when a chat has grown too long for the on-device AI model and offers a fresh one. Answers now come in your language, or say why they can't, and closing the panel stops the model.
+- Transcript Q&A no longer blames storage space when a long video is too much for the on-device model. It asks again with fewer passages, and Local Summary moves on to key lines for a video whose language the model can't read.
 
 ### Changed
 

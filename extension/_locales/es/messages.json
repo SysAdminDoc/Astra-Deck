@@ -2146,11 +2146,17 @@
   "failureCauseAiEmpty": {
     "message": "El modelo de IA devolvió una respuesta vacía. Inténtalo de nuevo o elige otro modelo."
   },
+  "failureCauseAiLanguage": {
+    "message": "El modelo de IA del dispositivo aún no entiende este idioma. Usa tu propio proveedor de IA para este video."
+  },
   "failureCauseAiModel": {
     "message": "Ese modelo de IA no está disponible. Borra el modelo de resumen con IA en Ajustes para usar el predeterminado o escribe otro nombre."
   },
   "failureCauseAiRefused": {
     "message": "El modelo de IA se negó a responder. Prueba con otro modelo o proveedor."
+  },
+  "failureCauseAiTooLong": {
+    "message": "Es más texto del que cabe en el modelo de IA del dispositivo. Usa tu propio proveedor de IA para este video."
   },
   "failureCauseBadData": {
     "message": "No se pudieron leer los datos. Revisa el archivo e inténtalo de nuevo."
@@ -5912,6 +5918,9 @@
   },
   "localAiModelDownloading": {
     "message": "Descargando el modelo de IA en el dispositivo"
+  },
+  "localAiOtherLanguage": {
+    "message": "El modelo de IA del dispositivo aún no escribe en tu idioma, así que esto está en el idioma del video o en inglés."
   },
   "localSummaryButton": {
     "message": "Resumen local"
@@ -10051,6 +10060,9 @@
   "transcriptQaButtonTitle": {
     "message": "Haz preguntas sobre este video respaldadas por citas."
   },
+  "transcriptQaChatFull": {
+    "message": "Este chat ya es demasiado largo para el modelo de IA del dispositivo, así que ha olvidado tus primeras preguntas."
+  },
   "transcriptQaCitationLabel": {
     "message": "Cita de la transcripción"
   },
@@ -10068,6 +10080,12 @@
   },
   "transcriptQaFailed": {
     "message": "No se pudo responder la pregunta sobre la transcripción."
+  },
+  "transcriptQaFreshChat": {
+    "message": "Empezar un chat nuevo"
+  },
+  "transcriptQaFreshReady": {
+    "message": "Chat nuevo iniciado. Tus respuestas guardadas siguen abajo."
   },
   "transcriptQaLoadFailed": {
     "message": "No se pudo cargar la transcripción."
@@ -10088,7 +10106,7 @@
     "message": "Cargando pruebas de la transcripción…"
   },
   "transcriptQaLocalUnavailable": {
-    "message": "La Prompt API del dispositivo no está disponible. Selecciona un proveedor configurado para usar un servicio remoto permitido u Ollama."
+    "message": "Este navegador no tiene un modelo de IA en el dispositivo. Para preguntar de todos modos, elige tu propio proveedor de IA en «Proveedor para preguntas sobre la transcripción»."
   },
   "transcriptQaNoAnswer": {
     "message": "Los fragmentos seleccionados de la transcripción no respaldan una respuesta."

@@ -2146,11 +2146,17 @@
   "failureCauseAiEmpty": {
     "message": "Das KI-Modell hat eine leere Antwort geschickt. Versuche es erneut oder wähle ein anderes Modell."
   },
+  "failureCauseAiLanguage": {
+    "message": "Das KI-Modell auf deinem Gerät kann diese Sprache noch nicht lesen. Nutze für dieses Video deinen eigenen KI-Anbieter."
+  },
   "failureCauseAiModel": {
     "message": "Dieses KI-Modell ist nicht verfügbar. Leere das Feld für das KI-Zusammenfassungsmodell in den Einstellungen, um das Standardmodell zu nutzen, oder gib einen anderen Namen ein."
   },
   "failureCauseAiRefused": {
     "message": "Das KI-Modell hat die Antwort abgelehnt. Versuche ein anderes Modell oder einen anderen Anbieter."
+  },
+  "failureCauseAiTooLong": {
+    "message": "Das ist mehr Text, als das KI-Modell auf deinem Gerät fassen kann. Nutze für dieses Video deinen eigenen KI-Anbieter."
   },
   "failureCauseBadData": {
     "message": "Die Daten konnten nicht gelesen werden. Prüfe die Datei und versuche es erneut."
@@ -5912,6 +5918,9 @@
   },
   "localAiModelDownloading": {
     "message": "KI-Modell wird auf das Gerät geladen"
+  },
+  "localAiOtherLanguage": {
+    "message": "Das KI-Modell auf deinem Gerät kann deine Sprache noch nicht schreiben, darum ist dies in der Sprache des Videos oder auf Englisch."
   },
   "localSummaryButton": {
     "message": "Lokale Zusammenfassung"
@@ -10051,6 +10060,9 @@
   "transcriptQaButtonTitle": {
     "message": "Belegte Fragen zu diesem Video stellen."
   },
+  "transcriptQaChatFull": {
+    "message": "Dieser Chat ist zu lang für das KI-Modell auf deinem Gerät geworden. Es hat deine ersten Fragen vergessen."
+  },
   "transcriptQaCitationLabel": {
     "message": "Transkriptbeleg"
   },
@@ -10068,6 +10080,12 @@
   },
   "transcriptQaFailed": {
     "message": "Die Frage zum Transkript konnte nicht beantwortet werden."
+  },
+  "transcriptQaFreshChat": {
+    "message": "Neuen Chat starten"
+  },
+  "transcriptQaFreshReady": {
+    "message": "Neuer Chat gestartet. Deine gespeicherten Antworten stehen weiterhin unten."
   },
   "transcriptQaLoadFailed": {
     "message": "Das Transkript konnte nicht geladen werden."
@@ -10088,7 +10106,7 @@
     "message": "Transkriptbelege werden geladen…"
   },
   "transcriptQaLocalUnavailable": {
-    "message": "Die geräteinterne Prompt API ist nicht verfügbar. Wählen Sie einen konfigurierten Anbieter, um einen zulässigen Remote-Dienst oder Ollama zu verwenden."
+    "message": "Dieser Browser hat kein KI-Modell auf dem Gerät. Wähle unter „Anbieter für Transkript-Fragen“ deinen eigenen KI-Anbieter, um trotzdem zu fragen."
   },
   "transcriptQaNoAnswer": {
     "message": "Die ausgewählten Transkriptstellen stützen keine Antwort."

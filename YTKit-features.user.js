@@ -29350,9 +29350,21 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 				if (availability === 'unavailable') return false;
 				const transcript = await this._loadTranscript(run);
 				if (!transcript) return true;
+				const languages = await localAi?.pickLanguages?.('summarizer', {
+					input: transcript.language,
+					output: readCore().displayLanguage?.()
+				}, win);
+				assertCurrentTranscriptRequest(run.videoId, run.signal);
+				if (['unavailable', 'language'].includes(languages?.availability)) return false;
 				let summarizer = null;
 				try {
-					const options = { type: 'tldr', length: 'medium', format: 'plain-text' };
+					const options = {
+						type: 'tldr',
+						length: 'medium',
+						format: 'plain-text',
+						...languages?.options,
+						signal: run.signal
+					};
 					summarizer = localAi?.create
 						? await localAi.create('summarizer', {
 							...options,
@@ -29369,11 +29381,13 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 						maxChars: MODEL_INPUT_CHARS,
 						title: transcript.title,
 						locale: transcript.language
-					}));
+					}), { signal: run.signal });
 					assertCurrentTranscriptRequest(run.videoId, run.signal);
 					const text = String(result || '').trim();
 					if (!text) throw new Error('Summarizer returned no text');
-					this._renderModal(this._title(), text);
+					this._renderModal(this._title(), languages?.fellBack
+						? `${text}\n\n${t('localAiOtherLanguage', 'The on-device AI model can\u2019t write in your language yet, so this is in the video\u2019s language or English.')}`
+						: text);
 					return true;
 				} catch (error) {
 					if (error?.name === 'AbortError' && run.signal.aborted) throw error;

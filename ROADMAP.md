@@ -78,13 +78,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: A segment skipped once plays if the user seeks back into it. A buffer from 0 to 3 seconds moves the landing point. Defaults keep today's behavior.
   Complexity: M
 
-- [ ] P2: On-device Q&A: notice a full context, stop on close, answer in the user's language
-  Why: Long chats lose earlier answers without notice, a closed panel keeps the model running, and a German user can get English.
-  Evidence: `extension/ytkit.js:38200-38242` and `:38375`, `extension/features/local-summary/index.js:391`, Chrome's Prompt API page.
-  Touches: those files, `extension/core/local-ai.js`, `extension/core/failure-copy.js`, 11 locales.
-  Acceptance: Overflow shows a note and offers a fresh chat. Closing the panel aborts the prompt. Input and output languages are declared, with a plain message when the model doesn't support one.
-  Complexity: M
-
 - [ ] P2: Stop loading code for features that are off
   Why: Every YouTube page parses 1.5 MB of features that are off by default.
   Evidence: Default-off features are 1,500,822 of 2,588,236 bytes in `extension/ytkit.js`. 275 features are still inline (`scripts/monolith-peel-baseline.json`).
