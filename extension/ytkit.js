@@ -31108,7 +31108,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 next.settingsProfiles = true;
                 // Never lower a stamp a newer build wrote: that would re-arm
                 // migrations it already ran.
-                next._settingsVersion = Math.max(settingsManager._normalizeVersion(current._settingsVersion), settingsManager.SETTINGS_VERSION);
+                next._settingsVersion = Math.max(
+                    settingsManager._normalizeVersion(this._profiles()[name]?._settingsVersion),
+                    settingsManager._normalizeVersion(current._settingsVersion),
+                    settingsManager.SETTINGS_VERSION
+                );
                 return next;
             },
 
@@ -31149,7 +31153,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (this.nameProblem(name)) return false;
                 const clean = name.trim();
                 // Stamped, so applying it after an update can migrate it.
-                const snapshot = { ...this._snapshot('local'), _settingsVersion: settingsManager.SETTINGS_VERSION };
+                const snapshot = {
+                    ...this._snapshot('local'),
+                    _settingsVersion: Math.max(settingsManager._normalizeVersion(appState.settings._settingsVersion), settingsManager.SETTINGS_VERSION)
+                };
                 return this._commitProfiles({ ...this._profiles(), [clean]: snapshot }, clean,
                     t('settingsProfileSavedTpl', 'Profile saved: {name}').replace('{name}', () => clean));
             },

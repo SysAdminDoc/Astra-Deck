@@ -172,3 +172,19 @@ test('a profile from an older version is migrated when it is applied', async () 
     assert.equal(appState.settings._settingsVersion, 13);
     assert.equal(profiles.isChanged('Old'), false);
 });
+
+test('a stamp from a newer version is never lowered, whether it is on the profile or on the settings', async () => {
+    const { profiles, appState, set, settingsManager } = world();
+    const newer = settingsManager.SETTINGS_VERSION + 2;
+    await profiles.save('Work');
+    set({ _profiles: { Work: { ...appState.settings._profiles.Work, _settingsVersion: newer } } });
+    await profiles.load('Work');
+    assert.equal(appState.settings._settingsVersion, newer, 'the profile came from a newer version');
+
+    await profiles.save('Plain');
+    set({ _settingsVersion: newer + 1, _profiles: { Plain: { ...appState.settings._profiles.Plain, _settingsVersion: 13 } } });
+    await profiles.load('Plain');
+    assert.equal(appState.settings._settingsVersion, newer + 1, 'the settings did');
+    await profiles.save('Later');
+    assert.equal(appState.settings._profiles.Later._settingsVersion, newer + 1, 'and a copy of them says so');
+});

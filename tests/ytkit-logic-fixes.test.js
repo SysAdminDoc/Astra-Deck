@@ -659,7 +659,7 @@ test('subscriptionGroups ships an Edit Channels membership editor with empty-sta
 
 // ── item 11: never lower a newer settings-version stamp ──
 
-test('external settings updates and profile loads preserve a newer settings stamp', () => {
+test('external settings updates preserve a newer settings stamp', () => {
     const applyStart = ytkitSource.indexOf('function applyExternalSettingsUpdate');
     assert.ok(applyStart > -1, 'applyExternalSettingsUpdate must exist');
     const applyBlock = ytkitSource.slice(applyStart, applyStart + 1700);
@@ -667,12 +667,6 @@ test('external settings updates and profile loads preserve a newer settings stam
         'external updates must keep max(incoming stamp, running version) — mirrors load()');
     assert.ok(!/nextSettings\),\s*_settingsVersion:\s*settingsManager\.SETTINGS_VERSION\s*\}/.test(applyBlock),
         'external updates must not unconditionally force the running version onto the stamp');
-
-    const loadStart = ytkitSource.indexOf('// Shallow-merge snapshot over defaults');
-    assert.ok(loadStart > -1, 'profile load merge must exist');
-    const loadBlock = ytkitSource.slice(loadStart, loadStart + 1600);
-    assert.match(loadBlock, /Math\.max\(snapshotVersion,\s*currentVersion,\s*settingsManager\.SETTINGS_VERSION\)/,
-        'profile load must keep the highest known stamp instead of forcing the running version');
 });
 
 // ── item 12: sticky-video must not zombie-mount after destroy ──
