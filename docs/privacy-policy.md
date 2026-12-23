@@ -23,6 +23,8 @@ companion, on the user's machine:
 - How many visits each video was on screen on Home without being opened, only
   while Hide Videos You Pass Over is on. A count goes away after 30 days or
   once you open the video.
+- The channels you're subscribed to, only while Hide Subscribed Channels on Home
+  is on. The list goes away when you switch it off.
 - Local diagnostic ring-buffer entries and selector-health snapshots used for
   user-downloaded support bundles.
 - Astra Downloader local configuration, download history, logs, and temporary
@@ -34,7 +36,8 @@ external service.
 
 In a private window, or anywhere Astra can't tell whether the window is
 private, watch progress, watch time, resume points, the Watch Feed, bookmarks,
-usage stats, the counts of videos you passed over, the SponsorBlock/DeArrow/RYD/AI
+usage stats, the counts of videos you passed over, the list of channels you're
+subscribed to, the SponsorBlock/DeArrow/RYD/AI
 caches and diagnostic entries are kept in that tab's memory only. They never reach the regular profile's storage
 or its backups, and they're gone when the tab closes. Settings changes still
 save normally, and Copy, Export and Download keep working.

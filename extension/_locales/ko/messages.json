@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "같은 동영상, 반복 추천, 무시한 동영상, 이미 본 추천"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "구독 중인 채널의 동영상을 홈에서 빼서 새로운 채널이 보일 자리를 만듭니다. 구독, 검색, 동영상 옆 목록에는 그대로 나옵니다. 채널 목록은 YouTube 사이드바에서 가져오며 이 기기에만 저장됩니다."
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "홈에서 구독 채널 숨기기"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "새 채널 찾기, 새로운 채널만, 이미 구독, 팔로우한 채널"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "제목, 설명 또는 채널 텍스트에 합성 내레이션을 나타내는 명확한 표시가 있는 카드를 숨깁니다. 네트워크나 크라우드 데이터베이스 없이 로컬에서 실행됩니다."
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "고급 로컬 규칙"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "구독 채널을 홈에서 빼는 규칙"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "YouTube의 변경 또는 합성 콘텐츠 고지"

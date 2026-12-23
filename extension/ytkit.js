@@ -4784,6 +4784,7 @@ const STORAGE_KEYS = Object.freeze({
             hideVideosUploadCadencePerDay: 5,
             hideVideosPassedOver: false,
             hideVideosPassedOverVisits: 5,
+            hideVideosSubscribedOnHome: false,
             hideVideosHideLive: false,
             hideVideosHideUpcoming: false,
             hidePlannedLivestreams: true,
@@ -7109,6 +7110,13 @@ const STORAGE_KEYS = Object.freeze({
         const oldest = Math.floor(Date.now() / 60000) - 30 * 24 * 60;
         const kept = Object.entries(counts).filter(([, entry]) => entry?.[1] >= oldest);
         if (kept.length < Object.keys(counts).length) storageWriteJSON('ytkit-passed-over', Object.fromEntries(kept));
+    }
+
+    // Switched off in the popup with no YouTube tab open, the list of
+    // subscribed channels is dropped on the next visit.
+    function dropUnusedFollowedChannels() {
+        if (appState.settings.hideVideosSubscribedOnHome === true) return;
+        if (storageReadJSON('ytkit-followed-channels', []).length) storageWriteJSON('ytkit-followed-channels', []);
     }
 
     // Always deferred, never called straight from a feature lifecycle hook.
@@ -12580,6 +12588,30 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {},
             destroy() { getFeatureById('hideVideosFromHome')?._refilterSoon?.(); }
         },
+        createLazyFeatureEntry(['features/followed-channels/index.js'], () => globalThis.YTKitFeatures?.followedChannels?.createFollowedChannelsFeature?.({
+            appState,
+            storageReadJSON,
+            storageWriteJSON,
+            getFeatureById,
+            addNavigateRule,
+            removeNavigateRule,
+            addScopedMutationRule,
+            removeScopedMutationRule,
+            publishBridgeAttribute,
+            clearBridgeAttribute,
+            getChannelIdentityKeys: getBlockedChannelIdentityKeys,
+            t
+        }), {
+            id: 'hideVideosSubscribedOnHome',
+            name: t('feature_hideVideosSubscribedOnHome_name', 'Hide Subscribed Channels on Home'),
+            description: t('feature_hideVideosSubscribedOnHome_desc', 'Keeps videos from channels you\'re subscribed to off Home, so it has room for new ones. They stay in Subscriptions, in search and beside videos. The list of your channels comes from YouTube\'s sidebar and stays on this device.'),
+            nameKey: 'feature_hideVideosSubscribedOnHome_name',
+            descriptionKey: 'feature_hideVideosSubscribedOnHome_desc',
+            group: 'Content',
+            icon: 'eye-off',
+            isSubFeature: true,
+            parentId: 'hideVideosFromHome'
+        }),
         {
             id: 'showLocalDownloadButton',
             name: t('feature_showLocalDownloadButton_name', 'Download Button'),
@@ -45690,6 +45722,7 @@ html:not([dark]) .ytkit-sb-channel-chip {
             syncTheaterSplitLayoutHold();
             startOtherCopiesWatch();
             expirePassedOverCounts();
+            dropUnusedFollowedChannels();
 
             // TIER 0: Critical — CSS-only, Theater Split.
             //         Must run synchronously before any page content paints.

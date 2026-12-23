@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "同じ動画, 何度も出るおすすめ, 無視した動画, 見飽きた"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "登録しているチャンネルの動画をホームに出さず、新しいチャンネルのための場所を空けます。登録チャンネル、検索、動画の横には今までどおり表示されます。チャンネルの一覧は YouTube のサイドバーから読み取り、このデバイスにだけ保存します。"
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "ホームで登録チャンネルを隠す"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "新しいチャンネルを見つける, 登録済み, フォロー中のチャンネル"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "タイトル、説明文、チャンネルのテキストに合成ナレーションを示す明確な表記があるカードを非表示にします。ネットワークやクラウドのデータベースを使わず、ローカルで実行されます。"
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "高度なローカルルール"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "登録チャンネルをホームに出さないルール"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "YouTube による改変・合成コンテンツの開示"

@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "重复推荐, 老是同样的视频, 忽略的视频, 看过的推荐"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "让已订阅频道的视频不再出现在首页，为新频道腾出位置。它们仍会出现在订阅内容、搜索结果和视频旁边。频道列表来自 YouTube 的侧边栏，只保存在此设备上。"
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "在首页隐藏已订阅的频道"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "发现新频道, 只看新频道, 已订阅, 关注的频道"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "隐藏标题、描述或频道文字中含有明确合成旁白标记的卡片。在本地运行，不使用网络或众包数据库。"
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "你的高级本地规则"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "让已订阅频道不出现在首页的规则"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "YouTube 自带的经改动或合成内容标示"

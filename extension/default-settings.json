@@ -157,6 +157,7 @@
   "hideVideosUploadCadencePerDay": 5,
   "hideVideosPassedOver": false,
   "hideVideosPassedOverVisits": 5,
+  "hideVideosSubscribedOnHome": false,
   "hideVideosHideLive": false,
   "hideVideosHideUpcoming": false,
   "hidePlannedLivestreams": true,

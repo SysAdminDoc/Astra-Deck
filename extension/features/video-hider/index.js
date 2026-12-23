@@ -151,7 +151,8 @@
         watchedRatio: ['videoHiderReasonWatchedRatio', 'the watched-ratio filter'],
         markedWatched: ['videoHiderReasonMarkedWatched', 'your local watched marker'],
         predicate: ['videoHiderReasonPredicate', 'your advanced local rule'],
-        'passed-over': ['videoHiderReasonPassedOver', 'you passed it over on earlier visits']
+        'passed-over': ['videoHiderReasonPassedOver', 'you passed it over on earlier visits'],
+        subscribed: ['videoHiderReasonSubscribed', 'the rule that keeps your subscribed channels off Home']
     });
 
     function normalizeHeuristicText(value) {
@@ -1875,9 +1876,11 @@
                 }
             },
 
-            // The MAIN world reads lockups only while there's a channel rule.
+            // The MAIN world reads lockups only while there's a channel rule. A
+            // card shared by several channels links none of them.
             _syncLockupChannelTags() {
                 const state = this._getBlockedChannelKeys().size > 0
+                    || appState.settings.hideVideosSubscribedOnHome === true
                     || (this._isChannelAllowlistMode() && this._getAllowedChannelKeys().size > 0) ? 'on' : 'off';
                 if (this._lockupTagState === state) return;
                 this._lockupTagState = state;
@@ -2925,6 +2928,7 @@
                     const duration = this._extractDuration(element);
                     if (duration > 0 && duration < minDuration) return hideForReason('duration');
                 }
+                if (globalThis.YTKitFeatures?.followedChannels?.current?.hides(channelInfos)) return hideForReason('subscribed');
                 if (globalThis.YTKitFeatures?.passedOver?.current?.hides(videoId)) return hideForReason('passed-over');
                 return false;
             },
@@ -3178,8 +3182,9 @@
             // say so. Only the HEURISTIC reasons are guarded - keyword,
             // duration and predicate rules are the ones that silently empty a
             // feed when a rule over-matches. Deliberate choices are exempt:
-            // manual hides, blocked channels, marked-watched, and allowlist
-            // mode, where hiding everything unlisted is the entire point.
+            // manual hides, blocked channels, subscribed channels on Home,
+            // marked-watched, and allowlist mode, where hiding everything
+            // unlisted is the entire point.
             // YouTube's Made with AI label is exempt too: it's YouTube's own
             // verdict, not a guess, and a search for AI videos can be mostly
             // labeled for real.
@@ -3850,6 +3855,12 @@
                         color: var(--ytkit-card-text, #aeb6c3);
                         background: var(--ytkit-card-bg, rgba(255, 255, 255, 0.04));
                         font: 500 12px/1.4 system-ui, sans-serif;
+                    }
+                    /* In a grid the note takes the slot of the card it stands for. */
+                    ytd-rich-item-renderer + .ytkit-video-hidden-placeholder {
+                        align-self: flex-start;
+                        width: calc(100% / var(--ytd-rich-grid-items-per-row) - var(--ytd-rich-grid-item-margin) - 0.01px);
+                        margin: 0 calc(var(--ytd-rich-grid-item-margin) / 2) var(--ytd-rich-grid-row-margin);
                     }
                     html:not([dark]) .ytkit-video-hidden-placeholder {
                         color: var(--ytkit-card-text, #5f6875);

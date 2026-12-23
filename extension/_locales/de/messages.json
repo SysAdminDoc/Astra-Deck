@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "immer dieselben Videos, schon gesehen, wiederholte Empfehlungen, ignorierte Videos"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "Hält Videos von Kanälen, die du abonniert hast, von der Startseite fern, damit dort Platz für neue ist. In Abos, in der Suche und neben Videos bleiben sie. Die Liste deiner Kanäle kommt aus der Seitenleiste von YouTube und bleibt auf diesem Gerät."
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "Abonnierte Kanäle auf der Startseite ausblenden"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "neue Kanäle entdecken, nur neue Kanäle, schon abonniert, gefolgte Kanäle"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Blendet Karten aus, deren Titel, Beschreibung oder Kanaltext eindeutige Marker für synthetische Sprecherstimmen enthält. Läuft lokal, ohne Netzwerk und ohne Community-Datenbank."
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "Deine erweiterte lokale Regel"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "die Regel, die abonnierte Kanäle von der Startseite fernhält"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "die Kennzeichnung von YouTube für veränderte oder synthetische Inhalte"

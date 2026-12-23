@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "siempre los mismos vídeos, recomendaciones repetidas, vídeos ignorados, ya vistos"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "Quita de Inicio los vídeos de los canales a los que estás suscrito, para dejar sitio a otros nuevos. Siguen en Suscripciones, en la búsqueda y junto a los vídeos. La lista de tus canales sale de la barra lateral de YouTube y se queda en este dispositivo."
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "Ocultar canales suscritos en Inicio"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "descubrir canales nuevos, solo canales nuevos, ya suscrito, canales que sigo"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Oculta las tarjetas cuyo título, descripción o texto del canal contienen marcadores explícitos de narración sintética. Se ejecuta en local, sin red ni base de datos colectiva."
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "tu regla local avanzada"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "la regla que quita de Inicio tus canales suscritos"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "la declaración de YouTube sobre contenido alterado o sintético"

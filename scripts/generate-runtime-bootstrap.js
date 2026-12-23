@@ -69,6 +69,7 @@ const LAZY_SETTINGS_MODULES = Object.freeze({
     'features/profile-switch/index.js': ['profileSwitchButton'],
     'features/caption-timing/index.js': ['skipAutoCaptions', 'captionTiming'],
     'features/passed-over/index.js': ['hideVideosPassedOver'],
+    'features/followed-channels/index.js': ['hideVideosSubscribedOnHome'],
     'features/chat-style-comments/index.js': ['chatStyleComments'],
     'features/watch-page-restyle/index.js': ['watchPageRestyle'],
     'features/transcript-viewer/index.js': ['transcriptViewer'],

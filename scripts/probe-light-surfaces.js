@@ -356,6 +356,7 @@ const STYLE_SOURCES = [
     ['extension/features/profile-switch/index.js', null],
     ['extension/features/caption-timing/index.js', null],
     ['extension/features/passed-over/index.js', null],
+    ['extension/features/followed-channels/index.js', null],
     ['extension/features/other-copies/index.js', null],
     ['extension/features/watch-page-restyle/index.js', null],
     ['extension/features/transcript-viewer/index.js', null],

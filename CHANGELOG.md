@@ -35,6 +35,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Preferred Audio Track Language takes a list. Type `ja, en` in the new Audio Languages box and the first one the video has is played.
 - Hide Channel Watermark takes the channel's logo off the corner of the video. Captions stay where they are, and a click on that spot goes to the video.
 - Let Pitch Follow Speed makes the sound higher when you speed a video up and lower when you slow it down, like a record player.
+- Hide Subscribed Channels on Home, under Video Hider, keeps channels you already follow off Home so it has room for new ones. They stay in Subscriptions, in search and beside videos. The list of your channels is read from YouTube's sidebar, stays on your device and goes away when you switch it off.
 
 ### Fixed
 - In a small window, or on a laptop zoomed to 200%, the settings panel gives descriptions the full width again. They were squeezed into a narrow strip beside the switch.
@@ -154,6 +155,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Four settings ran for everybody even though they start switched off. Search results came sorted by upload date (Search Filter Defaults), watched videos were dimmed (Hide Watched Videos), every player had an AI handoff button, and English audio was picked whenever a video offered it (Preferred Audio Track Language). They now stay off until you switch them on, and the three dropdowns have an Off choice. If you had picked something other than the preset choice, it stays on. If you liked how it was, pick your choice in the dropdown again, or turn on the audio language switch.
 - The playback speed switch in the popup and side panel works again. It did nothing, because the speed set in the panel counted as on either way.
 - The small label on a message (Done, Heads Up, Issue) follows your language, and so does the userscript's question about access to another site. Both were English whatever you picked.
+- With Explain hidden cards on, the "Hidden by Video Hider" notes on Home take exactly one card's place. Longer ones used to push the other videos out of line.
 
 ### Changed
 

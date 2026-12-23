@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `536` entries across `18` categories |
-| Runtime graph | `145` modules, including `52` peeled feature modules and `345` declared feature IDs |
+| Settings schema | `537` entries across `18` categories |
+| Runtime graph | `146` modules, including `53` peeled feature modules and `346` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -251,7 +251,7 @@ SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.aj
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 530 settings, with its default, the values it takes and which builds have it.
+Every one of the 531 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -621,7 +621,7 @@ Every one of the 530 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Video Hider and content filtering</strong>: 51 settings</summary>
+<summary><strong>Video Hider and content filtering</strong>: 52 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -658,6 +658,7 @@ Every one of the 530 settings, with its default, the values it takes and which b
 | <a id="setting-hideVideosUploadCadencePerDay"></a><strong>Upload Cadence Threshold</strong><br><code>hideVideosUploadCadencePerDay</code> | The most videos a channel can upload in a day before its cards are hidden. | Default: <code>5</code><br>Range: <code>1 to 100</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Since <code>v4.59.1</code> |
 | <a id="setting-hideVideosPassedOver"></a><strong>Hide Videos You Pass Over</strong><br><code>hideVideosPassedOver</code> | Hides a video from Home once you've passed it over in several separate visits. Opening it starts the count again. The counts stay on this device for 30 days. Subscriptions and search aren't touched. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-hideVideosPassedOverVisits"></a><strong>Visits Before Hiding</strong><br><code>hideVideosPassedOverVisits</code> | How many visits a video gets to catch your eye before Home stops showing it. Looks less than 30 minutes apart count as one visit. | Default: <code>5</code><br>Range: <code>2 to 20</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-hideVideosSubscribedOnHome"></a><strong>Hide Subscribed Channels on Home</strong><br><code>hideVideosSubscribedOnHome</code> | Keeps videos from channels you're subscribed to off Home, so it has room for new ones. They stay in Subscriptions, in search and beside videos. The list of your channels comes from YouTube's sidebar and stays on this device. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-hideVideosHideLive"></a><strong>Hide videos hide live</strong><br><code>hideVideosHideLive</code> | Hides cards identified as currently live streams. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideVideosHideUpcoming"></a><strong>Hide videos hide upcoming</strong><br><code>hideVideosHideUpcoming</code> | Hides scheduled, upcoming, and reminder-driven cards. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hidePlannedLivestreams"></a><strong>Hide Planned Livestreams</strong><br><code>hidePlannedLivestreams</code> | On the Subscriptions page, hide scheduled livestreams and premieres that only show a "Notify me" button. They reappear automatically once they go live. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.50.0</code> |

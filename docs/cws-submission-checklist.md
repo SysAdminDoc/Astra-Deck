@@ -48,12 +48,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 116 | `true` on every entry |
-| `store-safe` | firefox | A | 116 | omitted |
-| `chromium-store` | chromium | B | 115 | `true` on every entry |
-| `chromium-store` | firefox | B | 115 | omitted |
-| `github-full` | chromium | A | 116 | `true` on every entry |
-| `github-full` | firefox | A | 116 | omitted |
+| `store-safe` | chromium | A | 117 | `true` on every entry |
+| `store-safe` | firefox | A | 117 | omitted |
+| `chromium-store` | chromium | B | 116 | `true` on every entry |
+| `chromium-store` | firefox | B | 116 | omitted |
+| `github-full` | chromium | A | 117 | `true` on every entry |
+| `github-full` | firefox | A | 117 | omitted |
 
 #### Resource set A
 
@@ -187,6 +187,7 @@ Entry 2 resource paths:
 - `features/profile-switch/index.js`
 - `features/caption-timing/index.js`
 - `features/passed-over/index.js`
+- `features/followed-channels/index.js`
 - `features/other-copies/index.js`
 - `features/watch-page-restyle/index.js`
 - `features/transcript-viewer/index.js`
@@ -327,6 +328,7 @@ Entry 2 resource paths:
 - `features/profile-switch/index.js`
 - `features/caption-timing/index.js`
 - `features/passed-over/index.js`
+- `features/followed-channels/index.js`
 - `features/other-copies/index.js`
 - `features/watch-page-restyle/index.js`
 - `features/transcript-viewer/index.js`

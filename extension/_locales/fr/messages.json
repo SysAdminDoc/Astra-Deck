@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "toujours les mêmes vidéos, recommandations répétées, vidéos ignorées, déjà vues"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "Retire de l'accueil les vidéos des chaînes auxquelles vous êtes abonné, pour laisser la place à de nouvelles. Elles restent dans Abonnements, dans la recherche et à côté des vidéos. La liste de vos chaînes vient de la barre latérale de YouTube et reste sur cet appareil."
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "Masquer les chaînes abonnées sur l'accueil"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "découvrir de nouvelles chaînes, seulement de nouvelles chaînes, déjà abonné, chaînes suivies"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Masque les cartes dont le titre, la description ou le texte de la chaîne contient des marqueurs explicites de narration synthétique. Fonctionne en local, sans réseau ni base de données collaborative."
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "votre règle locale avancée"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "la règle qui retire vos chaînes abonnées de l'accueil"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "la mention YouTube de contenu modifié ou synthétique"

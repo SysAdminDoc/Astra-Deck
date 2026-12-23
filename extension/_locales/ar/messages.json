@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "نفس الفيديوهات, اقتراحات مكررة, فيديوهات متجاهلة, شوهدت من قبل"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "يبعد فيديوهات القنوات التي تشترك فيها عن الصفحة الرئيسية ليفسح المجال لقنوات جديدة. وتبقى في الاشتراكات وفي البحث وبجانب الفيديوهات. تأتي قائمة قنواتك من الشريط الجانبي في YouTube وتبقى على هذا الجهاز."
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "إخفاء القنوات المشترك بها من الصفحة الرئيسية"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "اكتشاف قنوات جديدة، قنوات جديدة فقط، مشترك بالفعل، القنوات التي أتابعها"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "إخفاء البطاقات التي يحتوي عنوانها أو وصفها أو نص قناتها على علامات صريحة للتعليق الصوتي الاصطناعي. يعمل محلياً بدون شبكة أو قاعدة بيانات مجتمعية."
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "قاعدتك المحلية المتقدمة"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "القاعدة التي تبعد قنواتك المشترك بها عن الصفحة الرئيسية"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "إفصاح YouTube عن المحتوى المعدَّل أو المُصطنع"

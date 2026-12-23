@@ -10517,7 +10517,8 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 		watchedRatio: ['videoHiderReasonWatchedRatio', 'the watched-ratio filter'],
 		markedWatched: ['videoHiderReasonMarkedWatched', 'your local watched marker'],
 		predicate: ['videoHiderReasonPredicate', 'your advanced local rule'],
-		'passed-over': ['videoHiderReasonPassedOver', 'you passed it over on earlier visits']
+		'passed-over': ['videoHiderReasonPassedOver', 'you passed it over on earlier visits'],
+		subscribed: ['videoHiderReasonSubscribed', 'the rule that keeps your subscribed channels off Home']
 	});
 	function normalizeHeuristicText(value) {
 		return String(value || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -12037,6 +12038,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 			},
 			_syncLockupChannelTags() {
 				const state = this._getBlockedChannelKeys().size > 0
+					|| appState.settings.hideVideosSubscribedOnHome === true
 					|| (this._isChannelAllowlistMode() && this._getAllowedChannelKeys().size > 0) ? 'on' : 'off';
 				if (this._lockupTagState === state) return;
 				this._lockupTagState = state;
@@ -12918,6 +12920,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					const duration = this._extractDuration(element);
 					if (duration > 0 && duration < minDuration) return hideForReason('duration');
 				}
+				if (globalThis.YTKitFeatures?.followedChannels?.current?.hides(channelInfos)) return hideForReason('subscribed');
 				if (globalThis.YTKitFeatures?.passedOver?.current?.hides(videoId)) return hideForReason('passed-over');
 				return false;
 			},
@@ -13687,6 +13690,12 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
                         color: var(--ytkit-card-text, #aeb6c3);
                         background: var(--ytkit-card-bg, rgba(255, 255, 255, 0.04));
                         font: 500 12px/1.4 system-ui, sans-serif;
+                    }
+                    /* In a grid the note takes the slot of the card it stands for. */
+                    ytd-rich-item-renderer + .ytkit-video-hidden-placeholder {
+                        align-self: flex-start;
+                        width: calc(100% / var(--ytd-rich-grid-items-per-row) - var(--ytd-rich-grid-item-margin) - 0.01px);
+                        margin: 0 calc(var(--ytd-rich-grid-item-margin) / 2) var(--ytd-rich-grid-row-margin);
                     }
                     html:not([dark]) .ytkit-video-hidden-placeholder {
                         color: var(--ytkit-card-text, #5f6875);
@@ -31365,6 +31374,128 @@ __astraDeckRegistry["features/passed-over/index.js"] = function (globalThis, sel
 	});
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = { createPassedOverFeature };
+	}
+})();
+};
+__astraDeckRegistry["features/followed-channels/index.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
+'use strict';
+(() => {
+	'use strict';
+	const STORAGE_KEY = 'ytkit-followed-channels';
+	const SWITCH_ATTR = 'data-ytkit-followed';
+	const LIST_ATTR = 'data-ytkit-followed-list';
+	const RULE = 'hideVideosSubscribedOnHome';
+	const ROWS = [
+		'yt-guide-manager',
+		'ytd-guide-section-renderer',
+		'ytd-guide-section-renderer > #items > ytd-guide-entry-renderer',
+		'#section-items > ytd-guide-entry-renderer'
+	].join(', ');
+	const MAX_CHANNELS = 5000;
+	const CHANNEL_ID = /^UC[\w-]{10,}$/;
+	const CHANNEL_PATH = /^\/\S{1,200}$/;
+	let current = null;
+	let looks = 0;
+	const cleanList = (value) => (Array.isArray(value) ? value : [])
+		.slice(0, MAX_CHANNELS)
+		.filter((entry) => Array.isArray(entry) && CHANNEL_ID.test(entry[0]))
+		.map(([id, path]) => [id, CHANNEL_PATH.test(path) ? path : '']);
+	function createFollowedChannelsFeature({
+		appState = { settings: {} },
+		storageReadJSON = (_key, fallback) => fallback,
+		storageWriteJSON = () => {},
+		getFeatureById = () => null,
+		addNavigateRule = () => {},
+		removeNavigateRule = () => {},
+		addScopedMutationRule = () => {},
+		removeScopedMutationRule = () => {},
+		publishBridgeAttribute = () => {},
+		clearBridgeAttribute = () => {},
+		getChannelIdentityKeys = () => [],
+		getPath = () => globalThis.location?.pathname || '',
+		t = (_key, fallback) => fallback
+	} = {}) {
+		let lastRaw = null;
+		let keys = new Set();
+		function followed() {
+			const raw = storageReadJSON(STORAGE_KEY, null);
+			if (raw === lastRaw) return keys;
+			lastRaw = raw;
+			keys = new Set(cleanList(raw).flatMap(([channelId, path]) => getChannelIdentityKeys({
+				channelId,
+				url: path && `https://www.youtube.com${path}`
+			})));
+			return keys;
+		}
+		const refilter = () => getFeatureById('hideVideosFromHome')?._refilterSoon?.();
+		const verdicts = Object.freeze({
+			hides(channels) {
+				if (getPath() !== '/') return false;
+				const known = followed();
+				return known.size > 0
+					&& channels.some((channel) => getChannelIdentityKeys(channel).some((key) => known.has(key)));
+			}
+		});
+		return {
+			id: 'hideVideosSubscribedOnHome',
+			name: t('feature_hideVideosSubscribedOnHome_name', 'Hide Subscribed Channels on Home'),
+			description: t('feature_hideVideosSubscribedOnHome_desc', 'Keeps videos from channels you\'re subscribed to off Home, so it has room for new ones. They stay in Subscriptions, in search and beside videos. The list of your channels comes from YouTube\'s sidebar and stays on this device.'),
+			nameKey: 'feature_hideVideosSubscribedOnHome_name',
+			descriptionKey: 'feature_hideVideosSubscribedOnHome_desc',
+			group: 'Content',
+			icon: 'eye-off',
+			isSubFeature: true,
+			parentId: 'hideVideosFromHome',
+			_observer: null,
+			_look() {
+				looks += 1;
+				publishBridgeAttribute(SWITCH_ATTR, `on:${looks}`);
+			},
+			_takeList() {
+				const root = document.documentElement;
+				const text = root.getAttribute(LIST_ATTR);
+				if (text === null) return;
+				root.removeAttribute(LIST_ATTR);
+				let list;
+				try {
+					list = cleanList(JSON.parse(text));
+				} catch {
+					return;
+				}
+				if (JSON.stringify(list) === JSON.stringify(storageReadJSON(STORAGE_KEY, []))) return;
+				storageWriteJSON(STORAGE_KEY, list);
+				refilter();
+			},
+			init() {
+				current = verdicts;
+				this._observer = new MutationObserver(() => this._takeList());
+				this._observer.observe(document.documentElement, { attributes: true, attributeFilter: [LIST_ATTR] });
+				addScopedMutationRule(RULE, ROWS, () => this._look());
+				addNavigateRule(RULE, () => this._look());
+				refilter();
+			},
+			destroy() {
+				if (current === verdicts) current = null;
+				removeScopedMutationRule(RULE);
+				removeNavigateRule(RULE);
+				clearBridgeAttribute(SWITCH_ATTR);
+				this._observer?.disconnect();
+				this._observer = null;
+				document.documentElement.removeAttribute(LIST_ATTR);
+				if (appState.settings.hideVideosSubscribedOnHome !== true && storageReadJSON(STORAGE_KEY, []).length) {
+					storageWriteJSON(STORAGE_KEY, []);
+				}
+				refilter();
+			}
+		};
+	}
+	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
+	features.followedChannels = Object.freeze({
+		createFollowedChannelsFeature,
+		get current() { return current; }
+	});
+	if (typeof module !== 'undefined' && module.exports) {
+		module.exports = { createFollowedChannelsFeature };
 	}
 })();
 };

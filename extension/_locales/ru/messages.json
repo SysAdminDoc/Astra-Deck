@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "одни и те же видео, повторные рекомендации, пропущенные видео, уже видел"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "Убирает с главной видео каналов, на которые вы подписаны, чтобы осталось место для новых. В подписках, в поиске и рядом с видео они остаются. Список ваших каналов берётся из боковой панели YouTube и хранится только на этом устройстве."
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "Скрывать каналы из подписок на главной"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "новые каналы, только новые каналы, уже подписан, мои каналы"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Скрывать карточки, в названии, описании или тексте канала которых есть явные признаки синтетической озвучки. Работает локально, без сети и общей базы."
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "ваше расширенное локальное правило"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "правило, которое убирает с главной каналы из подписок"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "собственная пометка YouTube об изменённом или синтетическом содержании"

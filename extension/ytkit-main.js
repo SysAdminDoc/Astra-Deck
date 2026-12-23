@@ -3114,7 +3114,8 @@
 })();
 
     // ──────────────────────────────────────────────────────────────────
-    // Feature 6.6: Classic Sidebar and Sidebar Channels A to Z
+    // Feature 6.6: Classic Sidebar, Sidebar Channels A to Z, and the list of
+    // channels you're subscribed to
     // ──────────────────────────────────────────────────────────────────
     // YouTube's sidebar draws itself from the `data` object on its section
     // element. Handing that element a rearranged copy leaves the drawing to
@@ -3315,8 +3316,73 @@
         });
     }
 
+    // Hide Subscribed Channels on Home asks which channels those are. YouTube
+    // adds and removes rows in a drawn sidebar's own data, so that is asked
+    // first. A narrow window draws none, and then the list is with the element
+    // that fetched it.
+    var FOLLOWED_ATTR = 'data-ytkit-followed';
+    var FOLLOWED_LIST_ATTR = 'data-ytkit-followed-list';
+    var FOLLOWED_TASK_ID = 'sidebar:followed-channels';
+    var FOLLOWED_RETRY_DELAYS = [250, 500, 1000, 2000, 4000, 8000];
+    var MOST_CHANNELS = 5000;
+    var lookedFor = null;
+    var told = null;
+
+    /** Every section behind the sidebar, or null while YouTube still fetches them. */
+    function sidebarSections() {
+        var usable = function(data) { return data && Array.isArray(data.items); };
+        var drawn = Array.from(document.querySelectorAll('ytd-guide-section-renderer'), function(section) {
+            return section.data;
+        }).filter(usable);
+        if (drawn.some(subscriptionList)) return drawn;
+        var manager = document.querySelector('yt-guide-manager');
+        var guide = manager && (manager.polymerController || manager).data;
+        if (!usable(guide)) return drawn.length ? drawn : null;
+        return guide.items.map(function(item) { return item && item.guideSectionRenderer; }).filter(usable);
+    }
+
+    function tellFollowed() {
+        if (!lookedFor) return true;
+        var sections = sidebarSections();
+        if (!sections) return false;
+        var list = _NATIVE.jsonStringify(sections.reduce(function(all, data) {
+            return all.concat(subscriptionsIn(subscriptionList(data) || []));
+        }, []).slice(0, MOST_CHANNELS).map(function(item) {
+            var entry = entryOf(item);
+            var endpoint = entry.navigationEndpoint && entry.navigationEndpoint.browseEndpoint;
+            return [entry.entryData.guideEntryData.guideEntryId, (endpoint && endpoint.canonicalBaseUrl) || ''];
+        }));
+        if (list !== told) {
+            told = list;
+            _NATIVE.setAttribute(FOLLOWED_LIST_ATTR, list);
+        }
+        return true;
+    }
+
+    function syncFollowed() {
+        var wanted = _bridgeGet(FOLLOWED_ATTR) || null;
+        if (wanted === lookedFor) return;
+        lookedFor = wanted;
+        if (!wanted) {
+            told = null;
+            if (_mainTasks) _mainTasks.cancel(FOLLOWED_TASK_ID);
+            return;
+        }
+        if (tellFollowed() || !_mainTasks) return;
+        _mainTasks.schedule(FOLLOWED_TASK_ID, tellFollowed, {
+            reason: 'sync',
+            delay: FOLLOWED_RETRY_DELAYS[0],
+            needsVideo: false,
+            events: ['navigate', 'page-data'],
+            retryDelays: FOLLOWED_RETRY_DELAYS,
+            maxAttempts: FOLLOWED_RETRY_DELAYS.length
+        });
+    }
+
     _obsRegister([ATTR], sync);
+    _obsRegister([FOLLOWED_ATTR], syncFollowed);
     sync();
+    syncFollowed();
 })();
 
     // ──────────────────────────────────────────────────────────────────

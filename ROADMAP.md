@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Later (P3)
 
-- [ ] P3: Keep channels you already follow off Home
-  Why: Home then becomes a place to find something new.
-  Evidence: No setting does this. Subscription Groups already reads the channel list.
-  Touches: `extension/features/video-hider/index.js`, `extension/features/subscription-groups/index.js`, 11 locales.
-  Acceptance: Off by default, Home only, and the hide reason names the rule.
-  Complexity: S
-
 - [ ] P3: Add Play All to a channel's Videos, Shorts and Live tabs
   Why: YouTube removed the easy way to play a channel through.
   Evidence: `RobertWesner/YouTube-Play-All` exists for this alone. Astra has Play All only for groups (`extension/features/subscription-groups/index.js:2699`).

@@ -185,6 +185,7 @@
         "features/profile-switch/index.js",
         "features/caption-timing/index.js",
         "features/passed-over/index.js",
+        "features/followed-channels/index.js",
         "features/other-copies/index.js",
         "features/watch-page-restyle/index.js",
         "features/transcript-viewer/index.js",
@@ -282,6 +283,9 @@
         ],
         "features/passed-over/index.js": [
             "hideVideosPassedOver"
+        ],
+        "features/followed-channels/index.js": [
+            "hideVideosSubscribedOnHome"
         ],
         "features/chat-style-comments/index.js": [
             "chatStyleComments"

@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "sempre os mesmos vídeos, recomendações repetidas, vídeos ignorados, já vistos"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "Tira do Início os vídeos dos canais em que você está inscrito, para abrir espaço para novos. Eles continuam em Inscrições, na pesquisa e ao lado dos vídeos. A lista dos seus canais vem da barra lateral do YouTube e fica neste dispositivo."
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "Ocultar canais inscritos no Início"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "descobrir canais novos, só canais novos, já inscrito, canais que sigo"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Oculta cards cujo título, descrição ou texto do canal contém marcadores explícitos de narração sintética. Funciona localmente, sem rede nem banco de dados coletivo."
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "sua regra local avançada"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "a regra que tira do Início os seus canais inscritos"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "o aviso do YouTube sobre conteúdo alterado ou sintético"

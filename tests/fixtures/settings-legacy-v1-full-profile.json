@@ -527,6 +527,7 @@
     "hideVideosPassedOver",
     "hideVideosPassedOverVisits",
     "hideVideosShowFilterReason",
+    "hideVideosSubscribedOnHome",
     "hideVideosSyntheticNarrationFilter",
     "hideVideosUploadCadenceFilter",
     "hideVideosUploadCadencePerDay",

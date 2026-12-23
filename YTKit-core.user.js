@@ -9544,6 +9544,7 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		{ id: 'filmotTitleCache', location: 'extension-local', privateContext: 'memory', key: 'ytkit-filmot-cache', backup: 'exclude', reason: 'Rebuildable network cache.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'returnDislikeCache', location: 'extension-local', privateContext: 'memory', key: 'ytkit-ryd-cache', backup: 'exclude', reason: 'Rebuildable network cache.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'passedOverVideos', location: 'extension-local', privateContext: 'memory', key: 'ytkit-passed-over', backup: 'exclude', reason: 'How often each video was on screen on Home in this browser. The counts expire within a month.', credentialScrub: 'not-applicable', migration: 'none' },
+		{ id: 'followedChannels', location: 'extension-local', privateContext: 'memory', key: 'ytkit-followed-channels', backup: 'exclude', reason: 'Read again from YouTube\'s sidebar on every visit.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'aiLabelVerdicts', location: 'extension-local', privateContext: 'memory', key: 'ytkit-ai-label-verdicts', backup: 'exclude', reason: 'Rebuildable cache of YouTube\'s own AI labels.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'featureCrashCounts', location: 'extension-local', key: 'ytkit_crash_counts', backup: 'exclude', reason: 'Installation-specific diagnostics.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'safeModeState', location: 'extension-local', key: 'ytkit_safe_mode', backup: 'exclude', reason: 'Installation-specific crash recovery state.', credentialScrub: 'not-applicable', migration: 'none' },
@@ -14684,6 +14685,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "hideVideosUploadCadencePerDay", category: "content-filter", type: "number", defaultValue: 5, min: 1, max: 100, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.59.1" }),
 	Object.freeze({ key: "hideVideosPassedOver", category: "content-filter", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "hideVideosPassedOverVisits", category: "content-filter", type: "number", defaultValue: 5, min: 2, max: 20, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
+	Object.freeze({ key: "hideVideosSubscribedOnHome", category: "content-filter", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "hideVideosHideLive", category: "content-filter", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hideVideosHideUpcoming", category: "content-filter", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hidePlannedLivestreams", category: "content-filter", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.50.0" }),
@@ -31164,8 +31166,64 @@ void 0;
 			if (shown !== data) section.data = shown;
 		});
 	}
+	var FOLLOWED_ATTR = 'data-ytkit-followed';
+	var FOLLOWED_LIST_ATTR = 'data-ytkit-followed-list';
+	var FOLLOWED_TASK_ID = 'sidebar:followed-channels';
+	var FOLLOWED_RETRY_DELAYS = [250, 500, 1000, 2000, 4000, 8000];
+	var MOST_CHANNELS = 5000;
+	var lookedFor = null;
+	var told = null;
+	function sidebarSections() {
+		var usable = function(data) { return data && Array.isArray(data.items); };
+		var drawn = Array.from(document.querySelectorAll('ytd-guide-section-renderer'), function(section) {
+			return section.data;
+		}).filter(usable);
+		if (drawn.some(subscriptionList)) return drawn;
+		var manager = document.querySelector('yt-guide-manager');
+		var guide = manager && (manager.polymerController || manager).data;
+		if (!usable(guide)) return drawn.length ? drawn : null;
+		return guide.items.map(function(item) { return item && item.guideSectionRenderer; }).filter(usable);
+	}
+	function tellFollowed() {
+		if (!lookedFor) return true;
+		var sections = sidebarSections();
+		if (!sections) return false;
+		var list = _NATIVE.jsonStringify(sections.reduce(function(all, data) {
+			return all.concat(subscriptionsIn(subscriptionList(data) || []));
+		}, []).slice(0, MOST_CHANNELS).map(function(item) {
+			var entry = entryOf(item);
+			var endpoint = entry.navigationEndpoint && entry.navigationEndpoint.browseEndpoint;
+			return [entry.entryData.guideEntryData.guideEntryId, (endpoint && endpoint.canonicalBaseUrl) || ''];
+		}));
+		if (list !== told) {
+			told = list;
+			_NATIVE.setAttribute(FOLLOWED_LIST_ATTR, list);
+		}
+		return true;
+	}
+	function syncFollowed() {
+		var wanted = _bridgeGet(FOLLOWED_ATTR) || null;
+		if (wanted === lookedFor) return;
+		lookedFor = wanted;
+		if (!wanted) {
+			told = null;
+			if (_mainTasks) _mainTasks.cancel(FOLLOWED_TASK_ID);
+			return;
+		}
+		if (tellFollowed() || !_mainTasks) return;
+		_mainTasks.schedule(FOLLOWED_TASK_ID, tellFollowed, {
+			reason: 'sync',
+			delay: FOLLOWED_RETRY_DELAYS[0],
+			needsVideo: false,
+			events: ['navigate', 'page-data'],
+			retryDelays: FOLLOWED_RETRY_DELAYS,
+			maxAttempts: FOLLOWED_RETRY_DELAYS.length
+		});
+	}
 	_obsRegister([ATTR], sync);
+	_obsRegister([FOLLOWED_ATTR], syncFollowed);
 	sync();
+	syncFollowed();
 })();
 (function() {
 	'use strict';

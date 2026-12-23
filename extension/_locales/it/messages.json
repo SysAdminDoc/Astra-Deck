@@ -4221,6 +4221,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "sempre gli stessi video, consigli ripetuti, video ignorati, già visti"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "Toglie dalla home i video dei canali a cui sei iscritto, così c'è spazio per quelli nuovi. Restano in Iscrizioni, nella ricerca e accanto ai video. L'elenco dei tuoi canali viene dalla barra laterale di YouTube e resta su questo dispositivo."
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "Nascondi i canali a cui sei iscritto nella home"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "scoprire canali nuovi, solo canali nuovi, già iscritto, canali che seguo"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Nascondi le schede il cui titolo, descrizione o testo del canale contiene indicatori espliciti di narrazione sintetica. Funziona in locale, senza rete né database collettivo."
   },
@@ -11355,6 +11364,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "la tua regola locale avanzata"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "la regola che toglie dalla home i canali a cui sei iscritto"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "l'informativa di YouTube sui contenuti alterati o sintetici"

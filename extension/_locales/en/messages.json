@@ -4240,6 +4240,15 @@
   "feature_hideVideosPassedOver_search": {
     "message": "seen before, same videos again, repeated recommendations, ignored videos, stale home feed"
   },
+  "feature_hideVideosSubscribedOnHome_desc": {
+    "message": "Keeps videos from channels you're subscribed to off Home, so it has room for new ones. They stay in Subscriptions, in search and beside videos. The list of your channels comes from YouTube's sidebar and stays on this device."
+  },
+  "feature_hideVideosSubscribedOnHome_name": {
+    "message": "Hide Subscribed Channels on Home"
+  },
+  "feature_hideVideosSubscribedOnHome_search": {
+    "message": "discover new channels, only new channels, already subscribed, followed channels, channels I follow"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Hide cards whose title, description, or channel text contains explicit synthetic-narration markers. Runs locally with no network or crowd database."
   },
@@ -11473,6 +11482,9 @@
   },
   "videoHiderReasonPredicate": {
     "message": "your advanced local rule"
+  },
+  "videoHiderReasonSubscribed": {
+    "message": "the rule that keeps your subscribed channels off Home"
   },
   "videoHiderReasonSyntheticDisclosed": {
     "message": "YouTube's own altered-or-synthetic disclosure"
