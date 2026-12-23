@@ -94,11 +94,11 @@ These are the ones people ask about most. The [settings reference](#settings-ref
 
 ### Layout
 
-Miss the old YouTube? [Layout Profile](#setting-classicLayoutProfile) brings back the spacing of 2020 or 2016, and [Classic Player Chrome](#setting-classicPlayerChrome) restores the square controls and plain progress bar. Both restyle what YouTube sends, so they last as long as YouTube keeps sending it.
+Miss the old YouTube? [Layout Profile](#user-content-setting-classiclayoutprofile) brings back the spacing of 2020 or 2016, and [Classic Player Chrome](#user-content-setting-classicplayerchrome) restores the square controls and plain progress bar. Both restyle what YouTube sends, so they last as long as YouTube keeps sending it.
 
-[Theater Split](#setting-stickyVideo) fills the window with the video and puts the comments beside it when you scroll down. Drag the divider to change the width, or click it to fold the comments away. During a live stream, chat takes that side.
+[Theater Split](#user-content-setting-stickyvideo) fills the window with the video and puts the comments beside it when you scroll down. Drag the divider to change the width, or click it to fold the comments away. During a live stream, chat takes that side.
 
-[Astra Look](#setting-presetAstraLook) turns on Theater Split, square corners and denser grids in one go. Switching it off puts back what you had. There are also seven color themes, an OLED black, and separate fonts for titles and the rest of the page.
+[Astra Look](#user-content-setting-presetastralook) turns on Theater Split, square corners and denser grids in one go. Switching it off puts back what you had. There are also seven color themes, an OLED black, and separate fonts for titles and the rest of the page.
 
 <p align="center">
   <img src="outputs/astra-deck-theater-split-dark-v10.png" alt="Astra Deck Theater Split with video and comments in dark mode" width="440">
@@ -107,11 +107,11 @@ Miss the old YouTube? [Layout Profile](#setting-classicLayoutProfile) brings bac
 
 ### Feeds
 
-- [Video Hider](#setting-hideVideosFromHome) hides videos by channel, keyword, regular expression, length or view count. Hover over a thumbnail and press the X to hide one video.
-- [Remove Shorts](#setting-removeAllShorts) works on Home, Subscriptions, search, channel pages and beside videos, and you pick which.
+- [Video Hider](#user-content-setting-hidevideosfromhome) hides videos by channel, keyword, regular expression, length or view count. Hover over a thumbnail and press the X to hide one video.
+- [Remove Shorts](#user-content-setting-removeallshorts) works on Home, Subscriptions, search, channel pages and beside videos, and you pick which.
 - Watched videos can dim or disappear, and so can ones you keep scrolling past.
-- [Subscription Groups](#setting-subscriptionGroups) sorts your channels into named groups. It can import from Google Takeout or NewPipe.
-- [Watch Feed](#setting-persistentQueue) lines up videos while you browse. Press the button in a thumbnail's corner, then **Start watching**, and each video leaves the list once it's played.
+- [Subscription Groups](#user-content-setting-subscriptiongroups) sorts your channels into named groups. It can import from Google Takeout or NewPipe.
+- [Watch Feed](#user-content-setting-persistentqueue) lines up videos while you browse. Press the button in a thumbnail's corner, then **Start watching**, and each video leaves the list once it's played.
 
 ![Watch Feed with thumbnail controls and a three-video lineup](outputs/astra-deck-watch-feed-dark-v2.png)
 
@@ -119,7 +119,7 @@ Miss the old YouTube? [Layout Profile](#setting-classicLayoutProfile) brings bac
 
 - YouTube's ads are blocked by rules built into the extension. The userscript can only hide them.
 - Every video starts at its best quality, or at the one you choose for normal, theater, full screen and background tabs.
-- [SponsorBlock](#setting-sponsorBlock) skips sponsors, intros and other filler that viewers have marked. [DeArrow](#setting-deArrow) swaps clickbait titles and thumbnails for ones viewers wrote.
+- [SponsorBlock](#user-content-setting-sponsorblock) skips sponsors, intros and other filler that viewers have marked. [DeArrow](#user-content-setting-dearrow) swaps clickbait titles and thumbnails for ones viewers wrote.
 - Speed can be remembered for each channel. There's an A-B loop, frame stepping, zoom, screenshots and a pop-out player.
 - Volume boost, an equalizer and audio leveling help with quiet or uneven videos.
 - Resume picks up a video where you left it, and a sleep timer stops it when you've had enough.
@@ -152,7 +152,7 @@ Click the gear in YouTube's top bar (on a video page it's beside the channel nam
 
 If a setting ever makes YouTube unusable, add `?ytkit=safe` to the address and Astra loads with everything off. Then **Find the feature that broke it** in the popup narrows it down to one.
 
-YouTube changes often, and a change can break a feature before a fix is out. [Known-Breakage Notices](#setting-featureDisableFeed) checks a short list in this repository and pauses the features named on it until they're fixed. It can't turn anything on or change your settings, and you can switch it off.
+YouTube changes often, and a change can break a feature before a fix is out. [Known-Breakage Notices](#user-content-setting-featuredisablefeed) checks a short list in this repository and pauses the features named on it until they're fixed. It can't turn anything on or change your settings, and you can switch it off.
 
 ## Privacy and security
 
