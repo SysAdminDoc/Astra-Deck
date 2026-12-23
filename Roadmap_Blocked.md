@@ -421,3 +421,17 @@ Retested 2026-10-31: the manager smoke passes on Tampermonkey 5.5.0 and Violentm
   Blocker: Publishing a GitHub Release, tagging, or bumping versions requires Matt's explicit go-ahead (and `ytkit.pem` if CRX artifacts are desired; `--no-crx` otherwise).
   Recommendation: Once the current drain finishes under `## [Unreleased]`, run `npm run release:prepare:no-crx` (or `release:prepare` with `ytkit.pem`), bump, tag, sync userscript commit pins, and publish the GitHub Release so self-hosted users get the accumulated fixes.
   Acceptance: `npm run release:prepare` passes cleanly, the tagged GitHub Release is marked Latest with verified SHA-256 digests and signatures, and `YTKit.user.js` `@require` pins resolve over jsDelivr.
+
+- [ ] P2: Verify signed-in-only YouTube surfaces and live NVDA screen-reader output (2026-12-22)
+  Why: Automated headless smokes run signed out and do not exercise authenticated YouTube surfaces (account switcher, History, Studio-adjacent links, Membership/Super Chat badges) or live NVDA speech output.
+  Where: `extension/early.css`, `extension/features/live-chat/index.js`, `extension/features/watch-later/index.js`, `scripts/`
+  Blocker: `.auth/` has zero cookies and the hard rule keeps automated account-touching tests off Matt's personal profile; live NVDA speech verification requires a human at a screen reader.
+  Recommendation: Sign a throwaway Google test account into `.auth/` once to verify all signed-in items in one session, and run the NVDA checklist in `docs/screen-reader-evidence.json` during the next release readiness pass.
+  Acceptance: Signed-in surfaces render cleanly in dark and light themes without unintended avatar/badge hiding, and `docs/screen-reader-evidence.json` passes `npm run release:readiness`.
+
+- [ ] P3: Drop the old SponsorBlock mirror's permission if it stays down (2026-12-23)
+  Why: `sponsorblock.kavin.rocks` is no longer anyone's default, but it's still a choice in settings and a host in the manifest.
+  Where: `extension/manifest.json` (host list and CSP), `extension/background.js`, `extension/core/data-flow.js`, `extension/core/settings-schema.js`, both host lists in `extension/ytkit.js`, `docs/privacy-policy.md`, `docs/store-permission-rationale.md`
+  Blocker: It has to fail on three separate days first. It timed out on 2026-12-22 and on 2026-12-23 (12 seconds, no answer), while `api.sponsor.ajay.app` answered in under a second both times.
+  Recommendation: Try it once more on 2026-12-24 or later. If it times out again, remove the choice and the host together. If it answers, leave both and delete this item.
+  Acceptance: No build asks for the host, and settings that still name it load with an official host in its place.
