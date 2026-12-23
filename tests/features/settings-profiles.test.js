@@ -53,11 +53,13 @@ function world(start = {}) {
         __YTKIT_SETTINGS_SCHEMA__: globalThis.__YTKIT_SETTINGS_SCHEMA__,
         showToast: (message, _color, options = {}) => toasts.push({ message, undo: options.action?.onClick })
     };
+    const commitPresetSettings = (nextSettings) => applyExternalSettingsUpdate({ nextSettings });
     const focus = loadFeature('presetFocus', {
         ...globals,
+        ...loadDeclarations(['presetUndo'], { appState, commitPresetSettings, t: (_key, fallback) => fallback }),
         storageReadJSON: (key, fallback) => (storage.has(key) ? JSON.parse(storage.get(key)) : fallback),
         storageWriteJSON: (key, value) => storage.set(key, JSON.stringify(value)),
-        commitPresetSettings: (nextSettings) => applyExternalSettingsUpdate({ nextSettings })
+        commitPresetSettings
     });
     featureIndex.set('presetFocus', focus);
     const profiles = loadFeature('settingsProfiles', globals);
@@ -158,6 +160,16 @@ test('switching away from a preset and back leaves the preset\'s own backup in s
     assert.equal(appState.settings.hideRelatedVideos, true);
     set({ presetFocus: false });
     assert.equal(appState.settings.hideRelatedVideos, false);
+});
+
+test('Undo on a preset puts back every setting it changed', () => {
+    const { appState, toasts, set } = world({ hideRelatedVideos: false, removeAllShorts: false, colorTheme: 'nord' });
+    const before = { ...appState.settings, presetFocus: false };
+    set({ presetFocus: true });
+    assert.equal(appState.settings.hideRelatedVideos, true);
+    assert.equal(toasts.length, 1);
+    toasts[0].undo();
+    assert.deepEqual({ ...appState.settings }, before);
 });
 
 test('applying a profile keeps the profile list, the picker and any key saved outside it', async () => {

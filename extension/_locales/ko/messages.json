@@ -4039,7 +4039,7 @@
     "message": "로고 클릭 → 구독"
   },
   "feature_lowPowerProfile_desc": {
-    "message": "켜면 CPU 부하가 높은 기능(시네마 앰비언트 글로우, 시각 필터, 재생 통계 오버레이, 수익화 표시기, 대본 인덱스, 대본 뷰어, 블루라이트 필터)을 비활성화하고 스토리지 LRU 정리 주기를 높입니다. 끄면 백업 스냅샷에서 이전 값을 복원합니다."
+    "message": "컴퓨터에 부담이 큰 기능을 끕니다. 끄면 이전 설정으로 돌아갑니다."
   },
   "feature_lowPowerProfile_name": {
     "message": "저전력 프로필"
@@ -4351,7 +4351,7 @@
     "message": "파워 유저 프리셋"
   },
   "feature_presetPrivacy_desc": {
-    "message": "개인정보 보호 번들: 깨끗한 공유 URL, 추적 칩 숨기기, 무한 스크롤 차단, SPA 탐색 비활성화. 끄면 이전 값이 복원됩니다."
+    "message": "공유하는 링크에서 추적 정보를 빼고 불필요한 요소를 더 숨깁니다. 끄면 이전 설정으로 돌아갑니다."
   },
   "feature_presetPrivacy_name": {
     "message": "개인정보 프리셋"
@@ -6196,6 +6196,9 @@
     "message": "Astra Look을 적용했습니다. 끄면 되돌아갑니다.",
     "description": "Toast when the Astra Look preset is enabled"
   },
+  "presetChangesTpl": {
+    "message": "바뀌는 설정({count})"
+  },
   "presetClassicLookOff": {
     "message": "클래식 YouTube 모양을 껐습니다. 이전 값을 복원했습니다.",
     "description": "Toast when the Classic YouTube preset is disabled"
@@ -6243,6 +6246,15 @@
   "presetResearcherOn": {
     "message": "리서치 프리셋을 적용했습니다. 끄면 되돌아갑니다.",
     "description": "Toast when the Researcher preset is enabled"
+  },
+  "presetSetsTpl": {
+    "message": "설정: {names}"
+  },
+  "presetTurnsOffTpl": {
+    "message": "꺼짐: {names}"
+  },
+  "presetTurnsOnTpl": {
+    "message": "켜짐: {names}"
   },
   "privateImportHeldNotice": {
     "message": "비공개 창이므로 가져온 기록, Watch Feed, 북마크는 창을 닫을 때까지만 유지됩니다."
@@ -8323,6 +8335,12 @@
   "statusPerKeyResetTpl": {
     "message": "{key}을(를) 기본값으로 재설정했습니다."
   },
+  "statusPresetOffTpl": {
+    "message": "{name} 꺼짐. 설정이 이전 상태로 돌아왔습니다."
+  },
+  "statusPresetOnTpl": {
+    "message": "{name} 켜짐. 다시 누르면 되돌립니다."
+  },
   "statusQuickCtrlLoadFail": {
     "message": "빠른 컨트롤을 로드할 수 없습니다. 팝업을 다시 열어보세요."
   },
@@ -8393,10 +8411,10 @@
     "message": "프로필을 적용할 수 없습니다"
   },
   "statusWelcomeProfileFull": {
-    "message": "GitHub-Full 프로필이 활성화되었습니다. Astra Downloader와 AI 제공업체를 이제 사용할 수 있습니다."
+    "message": "준비가 끝났고 추가 도구도 켜졌습니다. 전체 설정을 열어 설정하세요."
   },
   "statusWelcomeProfileSafe": {
-    "message": "스토어 안전 프로필이 활성화되었습니다. 전체 설정을 열어 기능을 살펴보세요."
+    "message": "준비가 끝났습니다. 나머지는 전체 설정에서 볼 수 있습니다."
   },
   "statusYoutubeStateChanged": {
     "message": "재설정 전에 YouTube가 페이지 상태를 변경해 아무것도 지우지 않았습니다."
@@ -11129,13 +11147,55 @@
     "message": "완전히 숨기기"
   },
   "welcomeBody": {
-    "message": "시작할 프로필을 선택하세요. 설정에서 언제든지 바꿀 수 있습니다."
+    "message": "이 버전에는 브라우저 스토어에서 허용하지 않는 도구가 몇 가지 있습니다. 나중에 설정 개요의 'GitHub-Full 프로필'에서 바꿀 수 있습니다."
+  },
+  "welcomeDefaultsBody": {
+    "message": "Astra Deck가 이미 작동 중입니다. 지금 켜져 있는 기능은 아래와 같고, 모두 설정에서 끌 수 있습니다."
   },
   "welcomeDismiss": {
-    "message": "건너뛰기"
+    "message": "닫기"
   },
   "welcomeDismissAria": {
-    "message": "환영 카드 닫기"
+    "message": "닫기: 환영 카드"
+  },
+  "welcomeNext": {
+    "message": "다음"
+  },
+  "welcomeOnAi": {
+    "message": "YouTube의 AI 버튼, 요약, 패널을 숨깁니다."
+  },
+  "welcomeOnComments": {
+    "message": "긴 댓글을 펼치고, 고정된 댓글을 숨기고, 실시간 채팅을 정돈합니다."
+  },
+  "welcomeOnDownloads": {
+    "message": "다운로드 버튼과 마우스 오른쪽 버튼 다운로드 메뉴를 더합니다."
+  },
+  "welcomeOnFeeds": {
+    "message": "게임, 뉴스, 재생목록, 상점, 회원 전용 동영상을 피드에서 뺍니다."
+  },
+  "welcomeOnFixes": {
+    "message": "YouTube 변경으로 고장 난 기능 목록을 GitHub에서 확인하고 해당 기능을 일시 중지합니다."
+  },
+  "welcomeOnLayout": {
+    "message": "레이아웃을 정돈합니다. 채널은 동영상 탭으로 열리고, 제목은 전체가 보이며, 공유 링크에서는 추적 정보가 빠집니다."
+  },
+  "welcomeOnQuality": {
+    "message": "모든 동영상을 최고 화질로 재생합니다."
+  },
+  "welcomeOnShorts": {
+    "message": "Shorts를 숨기고 Shorts 링크는 일반 플레이어에서 엽니다."
+  },
+  "welcomeOnSkips": {
+    "message": "시청자가 표시한 스폰서 광고, 인트로와 그 밖의 불필요한 부분을 건너뜁니다."
+  },
+  "welcomeOnTitles": {
+    "message": "낚시성 제목과 썸네일을 시청자가 만든 것으로 바꿉니다."
+  },
+  "welcomeOnTools": {
+    "message": "동영상이나 채널 숨기기, 동영상 대기열, 채널을 길이순으로 정렬하는 기능을 더합니다."
+  },
+  "welcomeOnWatch": {
+    "message": "동영상 페이지에서 프로모션, 최종 화면, 해시태그, 불필요한 버튼을 치웁니다."
   },
   "welcomePresetAstraLookDesc": {
     "message": "각진 모서리, 사이드바 없음, 더 촘촘한 그리드, 새로 디자인한 시청 페이지, Theater Split."
@@ -11144,7 +11204,7 @@
     "message": "Astra Look"
   },
   "welcomePresetBody": {
-    "message": "YouTube를 어떻게 사용하시나요? 프리셋을 선택하거나 건너뛰고 직접 설정하세요."
+    "message": "YouTube를 어떻게 사용하시나요? 프리셋은 바로 켜지고, 다시 누르면 설정이 되돌아갑니다."
   },
   "welcomePresetFocusDesc": {
     "message": "Shorts, 관련 동영상, 무한 스크롤, 자동재생, 시청 흐트러짐을 줄입니다."
@@ -11177,22 +11237,25 @@
     "message": "건너뛰고 직접 설정"
   },
   "welcomeProfileFullDesc": {
-    "message": "로컬 다운로더, Cobalt 대체 기능, 사용자 지정 CSS, AI 요약 제공업체를 추가합니다."
+    "message": "Cobalt 다운로드, 나만의 CSS, VLC나 mpv로 동영상 열기, 내 키를 쓰는 AI 요약을 더합니다."
   },
   "welcomeProfileFullTitle": {
-    "message": "GitHub-Full"
+    "message": "추가 도구 포함"
   },
   "welcomeProfileGroupAria": {
-    "message": "시작 프로필 선택"
+    "message": "추가 도구를 켤지 선택"
   },
   "welcomeProfileRecommended": {
     "message": "권장"
   },
   "welcomeProfileSafeDesc": {
-    "message": "확장 프로그램 스토어에 배포되는 모든 기능입니다. 다운로드 동반 서비스와 직접 입력하는 AI 키는 없습니다."
+    "message": "추가 도구를 꺼 둡니다."
   },
   "welcomeProfileSafeTitle": {
-    "message": "스토어 안전"
+    "message": "기본"
+  },
+  "welcomeProfileSkip": {
+    "message": "이 단계 건너뛰기"
   },
   "welcomeTitle": {
     "message": "Astra Deck에 오신 것을 환영합니다"

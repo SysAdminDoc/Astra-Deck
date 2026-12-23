@@ -696,7 +696,10 @@ test('lowPowerProfile backs up flags before applying, restores on destroy', () =
         'must snapshot current settings through the shared helper');
     assert.match(block, /this\._writeBackup\(backup\)/,
         'must persist the snapshot before applying the recipe');
-    assert.match(block, /enableCPU_Tamer:\s*true/,
+    const { PRESET_RECIPES } = require('../extension/core/settings-schema.js');
+    assert.match(block, /_RECIPE: \{ \.\.\.globalThis\.__YTKIT_SETTINGS_SCHEMA__\?\.PRESET_RECIPES\?\.lowPowerProfile \}/,
+        'the page must apply the recipe the popup and the card describe');
+    assert.equal(PRESET_RECIPES.lowPowerProfile.enableCPU_Tamer, true,
         'must explicitly enable CPU Tamer when entering low power');
     const destroyIdx = block.indexOf('destroy()');
     const destroyBlock = block.slice(destroyIdx, destroyIdx + 1000);

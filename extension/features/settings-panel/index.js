@@ -1088,6 +1088,28 @@ html:not([dark]) .ytkit-feature-card--degraded .ytkit-feature-badge[data-tone="w
     overflow-wrap: anywhere;
 }
 
+.ytkit-preset-changes {
+    color: var(--ytkit-text-secondary);
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.ytkit-preset-changes summary {
+    width: fit-content;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.ytkit-preset-changes summary:focus-visible {
+    outline: none;
+    box-shadow: var(--ytkit-focus-ring);
+}
+
+.ytkit-preset-changes p {
+    margin: 6px 0 0;
+}
+
 .ytkit-textarea-card {
     grid-template-columns: 1fr;
 }
@@ -5638,7 +5660,8 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 
         card.appendChild(featureMain);
 
-        const buildControls = { settingsProfiles: buildProfileControls, watchTimeTracker: buildWatchTimeTotals }[f.id];
+        const buildControls = { settingsProfiles: buildProfileControls, watchTimeTracker: buildWatchTimeTotals }[f.id]
+            || (f._RECIPE ? buildPresetChanges : null);
         if (buildControls || typeof f.render === 'function') {
             const custom = buildControls ? buildControls(f) : f.render(card);
             if (custom instanceof Element) {
@@ -5810,6 +5833,16 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
     // draws it, and redraws when a setting moves (updateAllToggleStates).
     const make = (tag, className, props = {}) => Object.assign(document.createElement(tag), { className }, props);
     const button = (text, onClick) => make('button', 'ytkit-selector-health__btn', { type: 'button', textContent: text, onclick: onClick });
+
+    // A preset flips a dozen settings at once, so its card names them.
+    function buildPresetChanges(preset) {
+        const changes = globalThis.__YTKIT_SETTINGS_SCHEMA__?.describePresetChanges?.(preset.id, t, globalThis.YTKitCore?.formatLocale?.());
+        if (!changes) return null;
+        const box = make('details', 'ytkit-preset-changes');
+        box.append(make('summary', '', { textContent: changes.summary }),
+            ...changes.lines.map((text) => make('p', '', { textContent: text })));
+        return box;
+    }
 
     function buildWatchTimeTotals(tracker) {
         const box = make('div', 'ytkit-profiles');

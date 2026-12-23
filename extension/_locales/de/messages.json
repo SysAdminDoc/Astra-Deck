@@ -4039,7 +4039,7 @@
     "message": "Logo-Klick → Abonnements"
   },
   "feature_lowPowerProfile_desc": {
-    "message": "Deaktiviert bei Aktivierung CPU-intensive Funktionen (Kino-Umgebungsleuchten, visuelle Filter, Wiedergabestatistik-Overlay, Monetarisierungsanzeige, Transkript-Index, Transkript-Anzeige, Blaulichtfilter) und erhöht die Speicher-LRU-Bereinigungsfrequenz. Ausschalten stellt vorherige Werte aus dem Backup wieder her."
+    "message": "Schaltet die Funktionen aus, die deinen Computer am meisten belasten. Schalte es aus, um deine alten Einstellungen zurückzubekommen."
   },
   "feature_lowPowerProfile_name": {
     "message": "Energiesparprofil"
@@ -4351,7 +4351,7 @@
     "message": "Power-User-Voreinstellung"
   },
   "feature_presetPrivacy_desc": {
-    "message": "Datenschutzpaket: saubere Teilen-URLs, Tracking-Chips ausblenden, endloses Scrollen blockieren, SPA-Navigation deaktivieren. Ausschalten stellt vorherige Werte wieder her."
+    "message": "Entfernt Tracking aus Links, die du teilst, und blendet mehr Ablenkung aus. Schalte es aus, um deine alten Einstellungen zurückzubekommen."
   },
   "feature_presetPrivacy_name": {
     "message": "Datenschutz-Voreinstellung"
@@ -6196,6 +6196,9 @@
     "message": "Astra Look aktiv. Zum Zurücksetzen ausschalten.",
     "description": "Toast when the Astra Look preset is enabled"
   },
+  "presetChangesTpl": {
+    "message": "Was sie ändert ({count})"
+  },
   "presetClassicLookOff": {
     "message": "Klassisches YouTube-Layout aus. Vorherige Werte wiederhergestellt.",
     "description": "Toast when the Classic YouTube preset is disabled"
@@ -6243,6 +6246,15 @@
   "presetResearcherOn": {
     "message": "Recherche-Voreinstellung aktiv. Zum Zurücksetzen ausschalten.",
     "description": "Toast when the Researcher preset is enabled"
+  },
+  "presetSetsTpl": {
+    "message": "Stellt ein: {names}"
+  },
+  "presetTurnsOffTpl": {
+    "message": "Schaltet aus: {names}"
+  },
+  "presetTurnsOnTpl": {
+    "message": "Schaltet ein: {names}"
   },
   "privateImportHeldNotice": {
     "message": "Das ist ein privates Fenster. Importierter Verlauf, Watch Feed und Lesezeichen bleiben daher nur erhalten, bis du es schließt."
@@ -8323,6 +8335,12 @@
   "statusPerKeyResetTpl": {
     "message": "{key} auf Standard zurückgesetzt."
   },
+  "statusPresetOffTpl": {
+    "message": "{name} ist aus, und deine Einstellungen sind wieder wie vorher."
+  },
+  "statusPresetOnTpl": {
+    "message": "{name} ist an. Drücke noch einmal darauf, um es rückgängig zu machen."
+  },
   "statusQuickCtrlLoadFail": {
     "message": "Schnellsteuerungen konnten nicht geladen werden. Versuchen Sie, das Popup erneut zu öffnen."
   },
@@ -8393,10 +8411,10 @@
     "message": "Profil konnte nicht angewendet werden"
   },
   "statusWelcomeProfileFull": {
-    "message": "GitHub-Full-Profil aktiviert. Astra Downloader und KI-Anbieter sind jetzt verfügbar."
+    "message": "Alles bereit, und die Zusatzwerkzeuge sind an. Richte sie in den vollständigen Einstellungen ein."
   },
   "statusWelcomeProfileSafe": {
-    "message": "Store-sicheres Profil aktiv. Öffnen Sie die vollständigen Einstellungen, um Funktionen zu entdecken."
+    "message": "Alles bereit. In den vollständigen Einstellungen findest du alles Weitere."
   },
   "statusYoutubeStateChanged": {
     "message": "YouTube hat seinen Seitenzustand vor dem Zurücksetzen geändert, daher wurde nichts gelöscht."
@@ -11129,13 +11147,55 @@
     "message": "Ganz ausblenden"
   },
   "welcomeBody": {
-    "message": "Wählen Sie ein Profil, um zu starten. Sie können es jederzeit in den Einstellungen ändern."
+    "message": "Diese Version hat einige Werkzeuge, die die Browser-Stores nicht erlauben. Das lässt sich später mit „GitHub-Full-Profil“ in der Einstellungsübersicht ändern."
+  },
+  "welcomeDefaultsBody": {
+    "message": "Astra Deck läuft schon. Das ist gerade an, und du kannst alles davon in den Einstellungen ausschalten."
   },
   "welcomeDismiss": {
-    "message": "Überspringen"
+    "message": "Schließen"
   },
   "welcomeDismissAria": {
-    "message": "Willkommenskarte schließen"
+    "message": "Schließen: Willkommenskarte"
+  },
+  "welcomeNext": {
+    "message": "Weiter"
+  },
+  "welcomeOnAi": {
+    "message": "Blendet die KI-Schaltflächen, Zusammenfassungen und Bereiche von YouTube aus."
+  },
+  "welcomeOnComments": {
+    "message": "Klappt lange Kommentare auf, blendet angepinnte aus und räumt den Livechat auf."
+  },
+  "welcomeOnDownloads": {
+    "message": "Ergänzt eine Download-Schaltfläche und ein Download-Menü per Rechtsklick."
+  },
+  "welcomeOnFeeds": {
+    "message": "Hält Spiele, Nachrichten, Playlists, Shops und Videos nur für Mitglieder aus deinen Feeds heraus."
+  },
+  "welcomeOnFixes": {
+    "message": "Prüft eine Liste auf GitHub auf Funktionen, die eine YouTube-Änderung kaputt gemacht hat, und pausiert sie."
+  },
+  "welcomeOnLayout": {
+    "message": "Räumt das Layout auf: Kanäle öffnen sich bei Videos, Titel stehen vollständig da, und geteilte Links verlieren ihr Tracking."
+  },
+  "welcomeOnQuality": {
+    "message": "Spielt jedes Video in der besten Qualität ab."
+  },
+  "welcomeOnShorts": {
+    "message": "Blendet Shorts aus und öffnet Shorts-Links im normalen Player."
+  },
+  "welcomeOnSkips": {
+    "message": "Überspringt Werbung im Video, Intros und anderes Füllmaterial, das Zuschauer markiert haben."
+  },
+  "welcomeOnTitles": {
+    "message": "Ersetzt reißerische Titel und Vorschaubilder durch solche von Zuschauern."
+  },
+  "welcomeOnTools": {
+    "message": "Ergänzt Wege, ein Video oder einen Kanal auszublenden, Videos einzureihen und einen Kanal nach Länge zu sortieren."
+  },
+  "welcomeOnWatch": {
+    "message": "Entfernt Werbehinweise, Endcards, Hashtags und überflüssige Schaltflächen von der Videoseite."
   },
   "welcomePresetAstraLookDesc": {
     "message": "Eckige Kanten, keine Seitenleiste, dichtere Raster, eine neu gestaltete Wiedergabeseite und Theater Split."
@@ -11144,7 +11204,7 @@
     "message": "Astra Look"
   },
   "welcomePresetBody": {
-    "message": "Wie nutzen Sie YouTube? Wählen Sie eine Voreinstellung oder überspringen Sie dies, um manuell zu konfigurieren."
+    "message": "Wie nutzt du YouTube? Eine Voreinstellung gilt sofort, und ein zweiter Druck stellt deine Einstellungen wieder her."
   },
   "welcomePresetFocusDesc": {
     "message": "Reduziert Shorts, ähnliche Videos, unendliches Scrollen, Autoplay und Abschweifen in der Sitzung."
@@ -11177,22 +11237,25 @@
     "message": "Überspringen und manuell einrichten"
   },
   "welcomeProfileFullDesc": {
-    "message": "Fügt den lokalen Downloader, den Cobalt-Fallback, eigenes CSS und AI-Zusammenfassungsanbieter hinzu."
+    "message": "Ergänzt Downloads über Cobalt, eigenes CSS, das Öffnen von Videos in VLC oder mpv und KI-Zusammenfassungen mit deinem eigenen Schlüssel."
   },
   "welcomeProfileFullTitle": {
-    "message": "GitHub-Full"
+    "message": "Mit Zusatzwerkzeugen"
   },
   "welcomeProfileGroupAria": {
-    "message": "Startprofil wählen"
+    "message": "Wählen, ob die Zusatzwerkzeuge an sein sollen"
   },
   "welcomeProfileRecommended": {
     "message": "Empfohlen"
   },
   "welcomeProfileSafeDesc": {
-    "message": "Alles, was in den Erweiterungs-Stores ausgeliefert wird. Kein Download-Begleiter, keine eigenen AI-Schlüssel."
+    "message": "Lässt die Zusatzwerkzeuge aus."
   },
   "welcomeProfileSafeTitle": {
-    "message": "Store-sicher"
+    "message": "Ohne Zusatzwerkzeuge"
+  },
+  "welcomeProfileSkip": {
+    "message": "Diesen Schritt überspringen"
   },
   "welcomeTitle": {
     "message": "Willkommen bei Astra Deck"

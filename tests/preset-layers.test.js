@@ -8,6 +8,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadDeclarations, loadFeature } = require('./helpers/monolith');
+const schema = require('../extension/core/settings-schema.js');
 
 const BASELINE = Object.freeze({
     removeAllShorts: false,
@@ -38,6 +39,8 @@ function world() {
                 storage.set(key, JSON.stringify(value));
             },
             commitPresetSettings: (next) => { appState.settings = next; },
+            presetUndo: () => undefined,
+            __YTKIT_SETTINGS_SCHEMA__: schema,
             buildPresetRecipeUpdate: helpers.buildPresetRecipeUpdate,
             buildPresetRestoreUpdate: helpers.buildPresetRestoreUpdate,
             t: (_key, fallback) => fallback,

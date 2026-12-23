@@ -4058,7 +4058,7 @@
     "message": "Logo Click → Subscriptions"
   },
   "feature_lowPowerProfile_desc": {
-    "message": "When on, disables CPU-heavy features (cinema ambient glow, visual filters, playback stats overlay, monetization indicator, transcript index, transcript viewer, blue light filter) and bumps storage LRU sweep cadence. Toggle off to restore previous values from the backup snapshot."
+    "message": "Turns off the features that work your computer hardest. Turn it off to get your old settings back."
   },
   "feature_lowPowerProfile_name": {
     "message": "Low Power Profile"
@@ -4370,7 +4370,7 @@
     "message": "Power User Preset"
   },
   "feature_presetPrivacy_desc": {
-    "message": "Privacy-focused bundle: clean share URLs, hide tracking chips, block infinite scroll, disable SPA navigation. Toggle off to restore prior values."
+    "message": "Cleans tracking out of the links you share and hides more of the clutter. Turn it off to get your old settings back."
   },
   "feature_presetPrivacy_name": {
     "message": "Privacy Preset"
@@ -6224,6 +6224,9 @@
     "message": "Astra Look applied. Toggle off to restore.",
     "description": "Toast when the Astra Look preset is enabled"
   },
+  "presetChangesTpl": {
+    "message": "What it changes ({count})"
+  },
   "presetClassicLookOff": {
     "message": "Classic YouTube look off. Previous values restored.",
     "description": "Toast when the Classic YouTube preset is disabled"
@@ -6271,6 +6274,15 @@
   "presetResearcherOn": {
     "message": "Researcher preset applied. Toggle off to restore.",
     "description": "Toast when the Researcher preset is enabled"
+  },
+  "presetSetsTpl": {
+    "message": "Sets: {names}"
+  },
+  "presetTurnsOffTpl": {
+    "message": "Turns off: {names}"
+  },
+  "presetTurnsOnTpl": {
+    "message": "Turns on: {names}"
   },
   "privateImportHeldNotice": {
     "message": "This is a private window, so imported history, Watch Feed and bookmarks last only until you close it."
@@ -8388,6 +8400,12 @@
   "statusPerKeyResetTpl": {
     "message": "{key} reset to default."
   },
+  "statusPresetOffTpl": {
+    "message": "{name} is off, and your settings are back as they were."
+  },
+  "statusPresetOnTpl": {
+    "message": "{name} is on. Press it again to undo."
+  },
   "statusQuickCtrlLoadFail": {
     "message": "Quick controls could not be loaded. Try reopening the popup."
   },
@@ -8458,10 +8476,10 @@
     "message": "Could not apply profile"
   },
   "statusWelcomeProfileFull": {
-    "message": "GitHub-Full profile enabled. Astra Downloader and AI providers are now available."
+    "message": "You're set, and the extra tools are on. Open Full Settings to set them up."
   },
   "statusWelcomeProfileSafe": {
-    "message": "Store-safe profile active. Open Full Settings to explore features."
+    "message": "You're set. Open Full Settings to see everything else."
   },
   "statusYoutubeStateChanged": {
     "message": "YouTube changed its page state before reset, so nothing was cleared."
@@ -11249,13 +11267,55 @@
     "message": "Fully Hidden"
   },
   "welcomeBody": {
-    "message": "Pick a profile to start. You can change it any time in Settings."
+    "message": "This version has a few tools the browser stores don't allow. You can change this later with GitHub-Full Profile in the Settings overview."
+  },
+  "welcomeDefaultsBody": {
+    "message": "Astra Deck is already working. Here's what's on, and you can turn any of it off in Settings."
   },
   "welcomeDismiss": {
-    "message": "Skip"
+    "message": "Close"
   },
   "welcomeDismissAria": {
-    "message": "Dismiss welcome card"
+    "message": "Close the welcome card"
+  },
+  "welcomeNext": {
+    "message": "Next"
+  },
+  "welcomeOnAi": {
+    "message": "Hides YouTube's AI buttons, summaries and panels."
+  },
+  "welcomeOnComments": {
+    "message": "Opens long comments, hides pinned ones and tidies live chat."
+  },
+  "welcomeOnDownloads": {
+    "message": "Adds a download button and a right-click download menu."
+  },
+  "welcomeOnFeeds": {
+    "message": "Keeps games, news, playlists, shops and members-only videos out of your feeds."
+  },
+  "welcomeOnFixes": {
+    "message": "Checks a list on GitHub for features a YouTube change has broken, and pauses them."
+  },
+  "welcomeOnLayout": {
+    "message": "Tidies the layout: channels open on Videos, titles show in full, and shared links lose their tracking."
+  },
+  "welcomeOnQuality": {
+    "message": "Plays every video at its best quality."
+  },
+  "welcomeOnShorts": {
+    "message": "Hides Shorts, and opens Shorts links in the normal player."
+  },
+  "welcomeOnSkips": {
+    "message": "Skips sponsors, intros and other filler that viewers have marked in a video."
+  },
+  "welcomeOnTitles": {
+    "message": "Swaps clickbait titles and thumbnails for ones viewers wrote."
+  },
+  "welcomeOnTools": {
+    "message": "Adds ways to hide a video or channel, queue videos and sort a channel by length."
+  },
+  "welcomeOnWatch": {
+    "message": "Clears promotions, end screens, hashtags and spare buttons off the watch page."
   },
   "welcomePresetAstraLookDesc": {
     "message": "Square corners, no sidebar, denser grids, a restyled watch page, and Theater Split."
@@ -11264,7 +11324,7 @@
     "message": "Astra Look"
   },
   "welcomePresetBody": {
-    "message": "How will you use YouTube? Pick a preset or skip to configure manually."
+    "message": "How do you use YouTube? A preset turns on at once, and pressing it again puts your settings back."
   },
   "welcomePresetFocusDesc": {
     "message": "Reduce Shorts, related videos, infinite scroll, autoplay, and session drift."
@@ -11297,22 +11357,25 @@
     "message": "Skip and configure manually"
   },
   "welcomeProfileFullDesc": {
-    "message": "Adds the local downloader, Cobalt fallback, custom CSS, and AI summary providers."
+    "message": "Adds Cobalt downloads, your own CSS, opening videos in VLC or mpv, and AI summaries with your own key."
   },
   "welcomeProfileFullTitle": {
-    "message": "GitHub-Full"
+    "message": "With extra tools"
   },
   "welcomeProfileGroupAria": {
-    "message": "Pick a starting profile"
+    "message": "Choose whether to turn on the extra tools"
   },
   "welcomeProfileRecommended": {
     "message": "Recommended"
   },
   "welcomeProfileSafeDesc": {
-    "message": "Everything that ships on extension stores. No download companion, no BYO AI keys."
+    "message": "Leaves the extra tools off."
   },
   "welcomeProfileSafeTitle": {
-    "message": "Store-Safe"
+    "message": "Standard"
+  },
+  "welcomeProfileSkip": {
+    "message": "Skip this step"
   },
   "welcomeTitle": {
     "message": "Welcome to Astra Deck"

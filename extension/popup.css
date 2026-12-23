@@ -712,7 +712,7 @@ body {
   flex-direction: column;
   gap: 4px;
   align-items: flex-start;
-  text-align: left;
+  text-align: start;
   padding: 9px 11px;
   border-radius: var(--radius-sm, 6px);
   border: 1px solid rgba(255, 217, 168, 0.18);
@@ -748,9 +748,8 @@ body {
 }
 
 .welcome-profile-rec {
-  position: absolute;
-  top: 6px;
-  right: 8px;
+  order: 1;
+  margin-top: 2px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 9px;
   font-weight: 800;
@@ -777,6 +776,56 @@ body {
 }
 
 .welcome-step[hidden] { display: none; }
+.welcome-step:focus { outline: none; }
+
+.welcome-starting {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.welcome-details {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.welcome-details summary {
+  margin-inline-start: 14px;
+  border-radius: var(--radius-xs, 4px);
+  list-style-position: outside;
+  cursor: pointer;
+}
+.welcome-details summary:focus-visible {
+  outline: 2px solid rgba(255, 184, 77, 0.75);
+  outline-offset: 1px;
+}
+.welcome-details p {
+  margin: 4px 0 0;
+  margin-inline-start: 14px;
+  font-size: 11px;
+  color: var(--text-muted, #909baa);
+  overflow-wrap: anywhere;
+}
+
+.welcome-next {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid rgba(255, 184, 77, 0.45);
+  background: rgba(255, 184, 77, 0.1);
+  color: var(--astra-amber-100);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.welcome-next:hover { background: rgba(255, 184, 77, 0.18); }
+.welcome-next:focus-visible {
+  outline: 2px solid rgba(255, 184, 77, 0.75);
+  outline-offset: 1px;
+}
 
 .welcome-preset-row {
   display: grid;
@@ -785,12 +834,22 @@ body {
   margin-top: 2px;
 }
 
+.welcome-preset { min-width: 0; }
+.welcome-preset .welcome-details {
+  margin: 4px 2px 0;
+  font-size: 11px;
+}
+.welcome-preset-btn[aria-pressed="true"] {
+  background: rgba(255, 184, 77, 0.2);
+  border-color: rgba(255, 184, 77, 0.8);
+}
 .welcome-preset-btn {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 3px;
   align-items: flex-start;
-  text-align: left;
+  text-align: start;
   padding: 8px 10px;
   border-radius: var(--radius-sm, 6px);
   border: 1px solid rgba(255, 217, 168, 0.18);
@@ -3586,11 +3645,7 @@ textarea:focus-visible {
 [dir="rtl"] .search-row input { padding: 0 32px 0 30px; }
 
 [dir="rtl"] .toggle,
-[dir="rtl"] .so-row-head,
-[dir="rtl"] .welcome-profile-btn { text-align: right; }
-
-[dir="rtl"] .welcome-profile-btn { align-items: flex-end; }
-[dir="rtl"] .welcome-profile-rec { right: auto; left: 8px; }
+[dir="rtl"] .so-row-head { text-align: right; }
 
 [dir="rtl"] .actions-end { margin-left: 0; margin-right: auto; }
 

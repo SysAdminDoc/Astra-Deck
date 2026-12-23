@@ -71,6 +71,13 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - The `?ytkit=safe` link turns every feature off again on a watch page. YouTube was removing it from the address before Astra started.
 - Hide Ask AI now also removes the Ask button, image button, and Ask suggestions in the search box, and the Ask button on Shorts. Your past searches and normal suggestions stay.
 - Hide AI Summary now also removes the AI summary in the description and the chat summary at the top of live chat. Pinned messages stay.
+- On the welcome card, the Recommended badge no longer covers the title in German, and Arabic text lines up on the right.
+
+### Changed
+
+- The welcome card starts with what's already on, in plain words. Presets come next, and skipping a step no longer skips the rest.
+- The build choice on the welcome card shows up only in the version that has extra tools to turn on.
+- Every preset lists the settings it changes, on the welcome card and on its own card in Settings. Pressing it again, or Undo, puts your settings back.
 
 ## [4.114.0] (2026-12-21)
 

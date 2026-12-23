@@ -4039,7 +4039,7 @@
     "message": "点击 Logo → 订阅页"
   },
   "feature_lowPowerProfile_desc": {
-    "message": "开启后禁用 CPU 密集型功能（影院氛围光效、视觉滤镜、播放统计覆盖层、盈利指示器、字幕索引、字幕查看器、蓝光过滤）并提高存储 LRU 清理频率。关闭后从备份快照恢复之前的值。"
+    "message": "关闭最耗费电脑性能的功能。关闭此项后会恢复原来的设置。"
   },
   "feature_lowPowerProfile_name": {
     "message": "低功耗配置"
@@ -4351,7 +4351,7 @@
     "message": "高级用户预设"
   },
   "feature_presetPrivacy_desc": {
-    "message": "隐私优先套件：清理分享链接、隐藏追踪标签、阻止无限滚动、禁用 SPA 导航。关闭后恢复之前的值。"
+    "message": "清除你分享的链接中的跟踪信息，并隐藏更多杂乱内容。关闭后会恢复原来的设置。"
   },
   "feature_presetPrivacy_name": {
     "message": "隐私预设"
@@ -6196,6 +6196,9 @@
     "message": "已应用 Astra Look。关闭即可还原。",
     "description": "Toast when the Astra Look preset is enabled"
   },
+  "presetChangesTpl": {
+    "message": "会更改的设置（{count}）"
+  },
   "presetClassicLookOff": {
     "message": "经典 YouTube 外观已关闭。已恢复之前的值。",
     "description": "Toast when the Classic YouTube preset is disabled"
@@ -6243,6 +6246,15 @@
   "presetResearcherOn": {
     "message": "已应用研究预设。关闭即可还原。",
     "description": "Toast when the Researcher preset is enabled"
+  },
+  "presetSetsTpl": {
+    "message": "设置：{names}"
+  },
+  "presetTurnsOffTpl": {
+    "message": "关闭：{names}"
+  },
+  "presetTurnsOnTpl": {
+    "message": "开启：{names}"
   },
   "privateImportHeldNotice": {
     "message": "这是隐私窗口，因此导入的历史记录、Watch Feed 和书签只保留到关闭窗口为止。"
@@ -8323,6 +8335,12 @@
   "statusPerKeyResetTpl": {
     "message": "{key} 已重置为默认值。"
   },
+  "statusPresetOffTpl": {
+    "message": "{name} 已关闭，你的设置已恢复原样。"
+  },
+  "statusPresetOnTpl": {
+    "message": "{name} 已开启。再按一次即可撤销。"
+  },
   "statusQuickCtrlLoadFail": {
     "message": "无法加载快捷控件。请重新打开弹窗。"
   },
@@ -8393,10 +8411,10 @@
     "message": "无法应用配置"
   },
   "statusWelcomeProfileFull": {
-    "message": "GitHub-Full 配置文件已启用。现在可以使用 Astra Downloader 和 AI 提供商。"
+    "message": "一切就绪，额外工具也已开启。打开完整设置进行配置。"
   },
   "statusWelcomeProfileSafe": {
-    "message": "商店安全配置已启用。打开完整设置即可探索各项功能。"
+    "message": "一切就绪。打开完整设置查看其他功能。"
   },
   "statusYoutubeStateChanged": {
     "message": "重置前 YouTube 更改了页面状态，因此没有清除任何内容。"
@@ -11129,13 +11147,55 @@
     "message": "完全隐藏"
   },
   "welcomeBody": {
-    "message": "选择一个配置即可开始。你随时可以在“设置”中更改。"
+    "message": "此版本带有一些浏览器商店不允许的工具。以后可以在“设置概览”中通过“GitHub-Full 配置”更改。"
+  },
+  "welcomeDefaultsBody": {
+    "message": "Astra Deck 已经在运行。下面是当前已开启的功能，你可以在“设置”中关闭任何一项。"
   },
   "welcomeDismiss": {
-    "message": "跳过"
+    "message": "关闭"
   },
   "welcomeDismissAria": {
     "message": "关闭欢迎卡片"
+  },
+  "welcomeNext": {
+    "message": "下一步"
+  },
+  "welcomeOnAi": {
+    "message": "隐藏 YouTube 的 AI 按钮、摘要和面板。"
+  },
+  "welcomeOnComments": {
+    "message": "展开长评论，隐藏置顶评论，并精简直播聊天。"
+  },
+  "welcomeOnDownloads": {
+    "message": "新增下载按钮和右键下载菜单。"
+  },
+  "welcomeOnFeeds": {
+    "message": "让游戏、新闻、播放列表、商店和会员专享视频不再出现在你的信息流中。"
+  },
+  "welcomeOnFixes": {
+    "message": "检查 GitHub 上的列表，找出因 YouTube 改版而失效的功能并将其暂停。"
+  },
+  "welcomeOnLayout": {
+    "message": "整理布局：频道默认打开“视频”，标题完整显示，分享链接会去除跟踪信息。"
+  },
+  "welcomeOnQuality": {
+    "message": "以最佳画质播放每个视频。"
+  },
+  "welcomeOnShorts": {
+    "message": "隐藏 Shorts，并在普通播放器中打开 Shorts 链接。"
+  },
+  "welcomeOnSkips": {
+    "message": "跳过观众在视频中标记的赞助、片头和其他填充内容。"
+  },
+  "welcomeOnTitles": {
+    "message": "把标题党标题和缩略图换成观众提交的版本。"
+  },
+  "welcomeOnTools": {
+    "message": "新增隐藏视频或频道、将视频加入队列以及按时长排序频道的功能。"
+  },
+  "welcomeOnWatch": {
+    "message": "清除观看页面上的推广、片尾画面、话题标签和多余按钮。"
   },
   "welcomePresetAstraLookDesc": {
     "message": "方形边角、无侧边栏、更紧凑的网格、重新设计的观看页面和 Theater Split。"
@@ -11144,7 +11204,7 @@
     "message": "Astra Look"
   },
   "welcomePresetBody": {
-    "message": "你打算怎样使用 YouTube？选择一个预设，或跳过并手动配置。"
+    "message": "你怎样使用 YouTube？预设会立即开启，再按一次即可恢复你的设置。"
   },
   "welcomePresetFocusDesc": {
     "message": "减少 Shorts、相关视频、无限滚动、自动播放和注意力分散。"
@@ -11177,22 +11237,25 @@
     "message": "跳过并手动配置"
   },
   "welcomeProfileFullDesc": {
-    "message": "增加本地下载器、Cobalt 备用功能、自定义 CSS 和 AI 摘要提供商。"
+    "message": "增加 Cobalt 下载、自定义 CSS、在 VLC 或 mpv 中打开视频，以及使用你自己密钥的 AI 摘要。"
   },
   "welcomeProfileFullTitle": {
-    "message": "GitHub-Full"
+    "message": "带额外工具"
   },
   "welcomeProfileGroupAria": {
-    "message": "选择初始配置"
+    "message": "选择是否开启额外工具"
   },
   "welcomeProfileRecommended": {
     "message": "推荐"
   },
   "welcomeProfileSafeDesc": {
-    "message": "包含所有在扩展商店上架的功能。没有下载配套程序，也不支持自带 AI 密钥。"
+    "message": "保持额外工具关闭。"
   },
   "welcomeProfileSafeTitle": {
-    "message": "商店安全"
+    "message": "标准"
+  },
+  "welcomeProfileSkip": {
+    "message": "跳过这一步"
   },
   "welcomeTitle": {
     "message": "欢迎使用 Astra Deck"

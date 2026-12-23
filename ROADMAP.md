@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Make first run and presets say what they change
-  Why: New users pick between two build names, one of which may do nothing, and 89 settings are already on without a word.
-  Evidence: `extension/popup.js:3204-3440`, `extension/popup.html:41-105`, `extension/core/policy-profile.js:104-111`.
-  Touches: those files, `extension/ytkit.js` preset apply, 11 locales.
-  Acceptance: First run lists what's already on in plain words, then offers presets. A build choice appears only where it changes something. Skipping one step doesn't skip the rest. Every preset lists the settings it flips on its own card, applies at once, and can be undone.
-  Complexity: M
-
 - [ ] P1: Let panel search understand how people ask
   Why: With 513 settings, search is the main way in. "hide home shorts" finds nothing unless that exact run of text exists.
   Evidence: One substring test at `extension/features/settings-panel/index.js:6235`. The popup already splits words (`extension/popup.js:97-129`). A 908-point thread complains about the layout Classic Watch Layout undoes, in words its name doesn't contain.

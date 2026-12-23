@@ -4039,7 +4039,7 @@
     "message": "نقرة الشعار ← الاشتراكات"
   },
   "feature_lowPowerProfile_desc": {
-    "message": "عند التفعيل، يعطّل الميزات كثيفة CPU (التوهج السينمائي المحيط، الفلاتر المرئية، تراكب إحصائيات التشغيل، مؤشر التحقيق المالي، فهرس النص، عارض النص، فلتر الضوء الأزرق) ويزيد وتيرة مسح LRU للتخزين. التعطيل يستعيد القيم السابقة من اللقطة الاحتياطية."
+    "message": "يوقف الميزات الأكثر إجهاداً لجهازك. أوقفه لاستعادة إعداداتك السابقة."
   },
   "feature_lowPowerProfile_name": {
     "message": "ملف الطاقة المنخفضة"
@@ -4351,7 +4351,7 @@
     "message": "إعداد المستخدم المتقدم"
   },
   "feature_presetPrivacy_desc": {
-    "message": "حزمة الخصوصية: تنظيف روابط المشاركة، إخفاء شرائح التتبع، حظر التمرير اللانهائي، تعطيل التنقل SPA. التعطيل يستعيد القيم السابقة."
+    "message": "يزيل التتبع من الروابط التي تشاركها ويخفي المزيد من الفوضى. أوقفه لاستعادة إعداداتك السابقة."
   },
   "feature_presetPrivacy_name": {
     "message": "إعداد الخصوصية"
@@ -6196,6 +6196,9 @@
     "message": "تم تطبيق Astra Look. أوقفه للاستعادة.",
     "description": "Toast when the Astra Look preset is enabled"
   },
+  "presetChangesTpl": {
+    "message": "ما الذي يغيّره ({count})"
+  },
   "presetClassicLookOff": {
     "message": "تم إيقاف مظهر YouTube الكلاسيكي. تمت استعادة القيم السابقة.",
     "description": "Toast when the Classic YouTube preset is disabled"
@@ -6243,6 +6246,15 @@
   "presetResearcherOn": {
     "message": "تم تطبيق إعداد البحث. أوقفه للاستعادة.",
     "description": "Toast when the Researcher preset is enabled"
+  },
+  "presetSetsTpl": {
+    "message": "يضبط: {names}"
+  },
+  "presetTurnsOffTpl": {
+    "message": "يوقف: {names}"
+  },
+  "presetTurnsOnTpl": {
+    "message": "يفعّل: {names}"
   },
   "privateImportHeldNotice": {
     "message": "هذه نافذة خاصة، لذا يبقى السجل وWatch Feed والإشارات المرجعية المستوردة فقط حتى تغلقها."
@@ -8323,6 +8335,12 @@
   "statusPerKeyResetTpl": {
     "message": "تمت إعادة تعيين {key} إلى الافتراضي."
   },
+  "statusPresetOffTpl": {
+    "message": "تم إيقاف {name} وعادت إعداداتك كما كانت."
+  },
+  "statusPresetOnTpl": {
+    "message": "تم تفعيل {name}. اضغط عليه مرة أخرى للتراجع."
+  },
   "statusQuickCtrlLoadFail": {
     "message": "تعذّر تحميل عناصر التحكم السريعة. حاول إعادة فتح النافذة المنبثقة."
   },
@@ -8393,10 +8411,10 @@
     "message": "تعذّر تطبيق الملف"
   },
   "statusWelcomeProfileFull": {
-    "message": "تم تفعيل ملف GitHub-Full. يتوفر الآن Astra Downloader وموفرو الذكاء الاصطناعي."
+    "message": "كل شيء جاهز، والأدوات الإضافية مفعّلة. افتح الإعدادات الكاملة لضبطها."
   },
   "statusWelcomeProfileSafe": {
-    "message": "ملف المتجر الآمن نشط. افتح الإعدادات الكاملة لاستكشاف الميزات."
+    "message": "كل شيء جاهز. افتح الإعدادات الكاملة لرؤية الباقي."
   },
   "statusYoutubeStateChanged": {
     "message": "غيّر YouTube حالة صفحته قبل إعادة التعيين، لذا لم يُمسح شيء."
@@ -11129,13 +11147,55 @@
     "message": "إخفاء تام"
   },
   "welcomeBody": {
-    "message": "اختر ملفاً للبدء. يمكنك تغييره في أي وقت من الإعدادات."
+    "message": "تتضمن هذه النسخة بعض الأدوات التي لا تسمح بها متاجر المتصفحات. يمكنك تغيير ذلك لاحقاً من «ملف GitHub-Full» في نظرة عامة على الإعدادات."
+  },
+  "welcomeDefaultsBody": {
+    "message": "يعمل Astra Deck بالفعل. هذا ما هو مفعّل الآن، ويمكنك إيقاف أي شيء منه من الإعدادات."
   },
   "welcomeDismiss": {
-    "message": "تخطي"
+    "message": "إغلاق"
   },
   "welcomeDismissAria": {
     "message": "إغلاق بطاقة الترحيب"
+  },
+  "welcomeNext": {
+    "message": "التالي"
+  },
+  "welcomeOnAi": {
+    "message": "يخفي أزرار الذكاء الاصطناعي وملخصاته ولوحاته في YouTube."
+  },
+  "welcomeOnComments": {
+    "message": "يوسّع التعليقات الطويلة ويخفي المثبّتة ويرتّب الدردشة المباشرة."
+  },
+  "welcomeOnDownloads": {
+    "message": "يضيف زر تنزيل وقائمة تنزيل بالنقر بالزر الأيمن."
+  },
+  "welcomeOnFeeds": {
+    "message": "يُبعد الألعاب والأخبار وقوائم التشغيل والمتاجر وفيديوهات الأعضاء عن خلاصاتك."
+  },
+  "welcomeOnFixes": {
+    "message": "يفحص قائمة على GitHub بالميزات التي عطّلها تغيير في YouTube ويوقفها مؤقتاً."
+  },
+  "welcomeOnLayout": {
+    "message": "يرتّب التخطيط: تُفتح القنوات على الفيديوهات، وتظهر العناوين كاملة، وتفقد الروابط المشتركة وسوم التتبع."
+  },
+  "welcomeOnQuality": {
+    "message": "يشغّل كل فيديو بأفضل جودة له."
+  },
+  "welcomeOnShorts": {
+    "message": "يخفي Shorts ويفتح روابطها في المشغّل العادي."
+  },
+  "welcomeOnSkips": {
+    "message": "يتخطى الرعايات والمقدمات وغيرها من الحشو الذي حدده المشاهدون في الفيديو."
+  },
+  "welcomeOnTitles": {
+    "message": "يستبدل العناوين والصور المصغرة المضللة بأخرى كتبها المشاهدون."
+  },
+  "welcomeOnTools": {
+    "message": "يضيف طرقاً لإخفاء فيديو أو قناة ووضع الفيديوهات في قائمة انتظار وترتيب القناة حسب المدة."
+  },
+  "welcomeOnWatch": {
+    "message": "يزيل العروض الترويجية وشاشات النهاية والوسوم والأزرار الزائدة من صفحة المشاهدة."
   },
   "welcomePresetAstraLookDesc": {
     "message": "زوايا مربعة، بلا شريط جانبي، شبكات أكثر كثافة، صفحة مشاهدة معاد تصميمها، وTheater Split."
@@ -11144,7 +11204,7 @@
     "message": "Astra Look"
   },
   "welcomePresetBody": {
-    "message": "كيف ستستخدم YouTube؟ اختر إعداداً مسبقاً أو تخطَّ للضبط يدوياً."
+    "message": "كيف تستخدم YouTube؟ يعمل الإعداد المسبق فوراً، والضغط عليه مرة أخرى يعيد إعداداتك."
   },
   "welcomePresetFocusDesc": {
     "message": "تقليل Shorts والفيديوهات ذات الصلة والتمرير اللانهائي والتشغيل التلقائي والانجراف أثناء الجلسة."
@@ -11177,22 +11237,25 @@
     "message": "تخطَّ واضبط يدويًا"
   },
   "welcomeProfileFullDesc": {
-    "message": "يضيف المُنزِّل المحلي وبديل Cobalt وCSS مخصصاً ومزودي ملخصات الذكاء الاصطناعي."
+    "message": "يضيف التنزيل عبر Cobalt وCSS خاصاً بك وفتح الفيديوهات في VLC أو mpv وملخصات الذكاء الاصطناعي بمفتاحك."
   },
   "welcomeProfileFullTitle": {
-    "message": "GitHub-Full"
+    "message": "مع الأدوات الإضافية"
   },
   "welcomeProfileGroupAria": {
-    "message": "اختر ملف البداية"
+    "message": "اختر ما إذا كنت تريد تفعيل الأدوات الإضافية"
   },
   "welcomeProfileRecommended": {
     "message": "موصى به"
   },
   "welcomeProfileSafeDesc": {
-    "message": "كل ما يُشحن عبر متاجر الإضافات. بدون تطبيق تنزيل مساند، وبدون مفاتيح ذكاء اصطناعي خاصة بك."
+    "message": "يترك الأدوات الإضافية متوقفة."
   },
   "welcomeProfileSafeTitle": {
-    "message": "آمن للمتاجر"
+    "message": "قياسي"
+  },
+  "welcomeProfileSkip": {
+    "message": "تخطَّ هذه الخطوة"
   },
   "welcomeTitle": {
     "message": "مرحباً بك في Astra Deck"

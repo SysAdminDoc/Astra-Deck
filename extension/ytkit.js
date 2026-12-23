@@ -8010,6 +8010,14 @@ const STORAGE_KEYS = Object.freeze({
         applyExternalSettingsUpdate({ source: 'preset-recipe', nextSettings });
     }
 
+    // Turning a preset off is its undo: the backup puts every value back.
+    function presetUndo(id) {
+        return {
+            text: t('toastActionUndo', 'Undo'),
+            onClick: () => commitPresetSettings({ ...appState.settings, [id]: false })
+        };
+    }
+
     // Applying a whole set of settings (a saved profile, or its undo) isn't a
     // preset being switched. Line the backup records up with it first, so no
     // preset's init() or destroy() writes its own values over the new ones.
@@ -8806,7 +8814,7 @@ const STORAGE_KEYS = Object.freeze({
             }
         },
         // Auto-generated Guide sub-features (parent toggles array membership)
-        ...([['home','Home','Hide the Home entry in the Guide'],['subscriptions','Subscriptions','Hide the Subscriptions entry'],['history','History','Hide the History entry'],['playlists','Playlists','Hide the Playlists entry'],['yourVideos','Your Videos','Hide the Your Videos / Studio entry'],['watchLater','Watch Later','Hide the Watch Later entry'],['likedVideos','Liked Videos','Hide the Liked Videos entry'],['trending','Trending',GUIDE_ENTRY_GONE],['music','Music','Hide the Music topic entry'],['movies','Movies & TV','Hide the Movies & TV entry'],['live','Live','Hide the Live topic entry'],['gaming','Gaming','Hide the Gaming entry'],['news','News',GUIDE_ENTRY_GONE],['sports','Sports',GUIDE_ENTRY_GONE],['learning','Learning',GUIDE_ENTRY_GONE],['charts','Charts','Hide the Charts entry'],['podcasts','Podcasts','Hide the Podcasts entry'],['playables','Playables','Hide the Playables entry'],['memberships','Memberships','Hide the Memberships entry'],['youtubeTv','YouTube TV','Hide the YouTube TV entry'],['youtubeMusic','YouTube Music','Hide the YouTube Music entry'],['youtubeKids','YouTube Kids','Hide the YouTube Kids entry'],['youtubeLabs','YouTube Labs','Hide the YouTube Labs entry'],['premium','YouTube Premium','Hide the YouTube Premium entry'],['studio','YouTube Studio','Hide the YouTube Studio entry'],['settings','Settings',GUIDE_ENTRY_GONE],['reportHistory','Report History','Hide the Report History entry'],['help','Help',GUIDE_ENTRY_GONE],['footer','Footer','Hide the Guide footer links']].map(([v,n,d])=>({id:'guideHide_'+v,name:n,description:d,group:'Home / Subscriptions',icon:'sidebar',isSubFeature:true,parentId:'hiddenGuideElementsManager',_arrayKey:'hiddenGuideElements',_arrayValue:v,init(){},destroy(){}}))),
+        ...([['home','Home','Hide the Home entry in the Guide'],['subscriptions','Subscriptions','Hide the Subscriptions entry'],['history','History','Hide the History entry'],['playlists','Playlists','Hide the Playlists entry'],['yourVideos','Your Videos','Hide the Your Videos / Studio entry'],['watchLater','Watch Later','Hide the Watch Later entry'],['likedVideos','Liked Videos','Hide the Liked Videos entry'],['trending','Trending'],['music','Music','Hide the Music topic entry'],['movies','Movies & TV','Hide the Movies & TV entry'],['live','Live','Hide the Live topic entry'],['gaming','Gaming','Hide the Gaming entry'],['news','News'],['sports','Sports'],['learning','Learning'],['charts','Charts','Hide the Charts entry'],['podcasts','Podcasts','Hide the Podcasts entry'],['playables','Playables','Hide the Playables entry'],['memberships','Memberships','Hide the Memberships entry'],['youtubeTv','YouTube TV','Hide the YouTube TV entry'],['youtubeMusic','YouTube Music','Hide the YouTube Music entry'],['youtubeKids','YouTube Kids','Hide the YouTube Kids entry'],['youtubeLabs','YouTube Labs','Hide the YouTube Labs entry'],['premium','YouTube Premium','Hide the YouTube Premium entry'],['studio','YouTube Studio','Hide the YouTube Studio entry'],['settings','Settings'],['reportHistory','Report History','Hide the Report History entry'],['help','Help'],['footer','Footer','Hide the Guide footer links']].map(([v,n,d=GUIDE_ENTRY_GONE])=>({id:'guideHide_'+v,name:n,description:d,group:'Home / Subscriptions',icon:'sidebar',isSubFeature:true,parentId:'hiddenGuideElementsManager',_arrayKey:'hiddenGuideElements',_arrayValue:v,init(){},destroy(){}}))),
         cssFeature('hideOwnAvatar', 'Hide Own Avatar', 'Remove your account avatar button from the header', 'Home / Subscriptions', 'user-x',
             'ytd-masthead #avatar-btn, ytd-masthead #buttons #avatar-btn'),
         cssFeature('hideSearchSidebar', 'Hide Search Sidebar', 'Remove the right-hand sidebar on search results pages', 'Home / Subscriptions', 'panel-right-close',
@@ -36573,23 +36581,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'shield-check',
             _backup: null,
 
-            _RECIPE: {
-                removeAllShorts: true,
-                redirectShorts: true,
-                hideVideosHideLive: true,
-                hideVideosHideUpcoming: true,
-                hideVideosHideMixes: true,
-                hideVideosHideMovies: true,
-                hideVideosHideAutoDubbed: true,
-                hideWatchedVideos: true,
-                hideAiSummary: true,
-                hideJumpAheadButton: true,
-                hideMerchShelf: true,
-                hideRelatedVideos: false,
-                disableInfiniteScroll: true,
-                autoDismissStillWatching: true,
-                hideNotificationBadge: false
-            },
+            _RECIPE: { ...globalThis.__YTKIT_SETTINGS_SCHEMA__?.PRESET_RECIPES?.feedTriageProfile },
 
             _BACKUP_KEY: 'ytkit-feed-triage-backup',
 
@@ -36615,7 +36607,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._writeBackup(backup);
                 commitPresetSettings(next);
                 if (typeof showToast === 'function') {
-                    showToast(t('toastFeedTriageApplied', 'Feed Triage applied. Turn it off to restore your previous filter settings.'), '#22c55e', { duration: 6 });
+                    showToast(t('toastFeedTriageApplied', 'Feed Triage applied. Turn it off to restore your previous filter settings.'), '#22c55e', { duration: 6, action: presetUndo(this.id) });
                 }
             },
 
@@ -40567,21 +40559,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'lowPowerProfile',
             name: t('feature_lowPowerProfile_name', 'Low Power Profile'),
-            description: t('feature_lowPowerProfile_desc', 'When on, disables CPU-heavy features (cinema ambient glow, visual filters, playback stats overlay, monetization indicator, transcript index, transcript viewer, blue light filter) and bumps storage LRU sweep cadence. Toggle off to restore previous values from the backup snapshot.'),
+            description: t('feature_lowPowerProfile_desc', 'Turns off the features that work your computer hardest. Turn it off to get your old settings back.'),
             group: 'Accessibility',
             icon: 'battery-low',
 
-            _RECIPE: {
-                cinemaAmbientGlow: false,
-                videoVisualFilters: false,
-                playbackStatsOverlay: false,
-                monetizationIndicator: false,
-                researchTranscriptIndex: false,
-                transcriptViewer: false,
-                blueLightFilter: false,
-                speedIndicatorOverlay: false,
-                enableCPU_Tamer: true   // *enable* CPU tamer when entering low power
-            },
+            _RECIPE: { ...globalThis.__YTKIT_SETTINGS_SCHEMA__?.PRESET_RECIPES?.lowPowerProfile },
 
             _BACKUP_KEY: 'ytkit-low-power-backup',
 
@@ -40606,7 +40588,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._writeBackup(backup);
                 commitPresetSettings(next);
                 if (typeof showToast === 'function') {
-                    showToast(t('presetLowPowerOn', 'Low Power on. Toggle off to restore your previous feature flags.'), '#22c55e', { duration: 6 });
+                    showToast(t('presetLowPowerOn', 'Low Power on. Toggle off to restore your previous feature flags.'), '#22c55e', { duration: 6, action: presetUndo(this.id) });
                 }
             },
 
@@ -40637,21 +40619,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'presetPrivacy',
             name: t('feature_presetPrivacy_name', 'Privacy Preset'),
-            description: t('feature_presetPrivacy_desc', 'Privacy-focused bundle: clean share URLs, hide tracking chips, block infinite scroll, disable SPA navigation. Toggle off to restore prior values.'),
+            description: t('feature_presetPrivacy_desc', 'Cleans tracking out of the links you share and hides more of the clutter. Turn it off to get your old settings back.'),
             group: 'Advanced',
             icon: 'shield',
-            _RECIPE: {
-                cleanShareUrls: true,
-                removeAllShorts: true,
-                redirectShorts: true,
-                disableInfiniteScroll: true,
-                hideNotificationBadge: true,
-                autoClosePopups: true,
-                hideAiSummary: true,
-                hideJumpAheadButton: true,
-                antiTranslate: true,
-                forceDarkEverywhere: true
-            },
+            _RECIPE: { ...globalThis.__YTKIT_SETTINGS_SCHEMA__?.PRESET_RECIPES?.presetPrivacy },
             _BACKUP_KEY: 'ytkit-preset-privacy-backup',
             _readBackup() { try { return storageReadJSON?.(this._BACKUP_KEY, null) ?? null; } catch { return null; } },
             _writeBackup(snapshot) { try { storageWriteJSON?.(this._BACKUP_KEY, snapshot, { immediate: true }); } catch (e) { DebugManager.log('PresetPrivacy', `Backup write failed: ${e.message}`); } },
@@ -40659,7 +40630,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _apply() {
                 const { backup, next } = buildPresetRecipeUpdate(this._RECIPE, this.id);
                 this._writeBackup(backup); commitPresetSettings(next);
-                if (typeof showToast === 'function') showToast(t('presetPrivacyOn', 'Privacy preset applied. Toggle off to restore.'), '#22c55e', { duration: 5 });
+                if (typeof showToast === 'function') showToast(t('presetPrivacyOn', 'Privacy preset applied. Toggle off to restore.'), '#22c55e', { duration: 5, action: presetUndo(this.id) });
             },
             _restore() {
                 const backup = this._readBackup(); if (!backup || typeof backup !== 'object') return;
@@ -40676,18 +40647,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: t('feature_presetResearcher_desc', 'Research/study bundle: transcript viewer, timestamp bookmarks, watch time tracker, AI summary, comment search. Toggle off to restore prior values.'),
             group: 'Advanced',
             icon: 'book-open',
-            _RECIPE: {
-                transcriptViewer: true,
-                timestampBookmarks: true,
-                watchTimeTracker: true,
-                localAiSummary: true,
-                commentSearch: true,
-                copyVideoTitle: true,
-                autoExpandDescription: true,
-                showPlaylistDuration: true,
-                remainingTimeDisplay: true,
-                researchTranscriptIndex: true
-            },
+            _RECIPE: { ...globalThis.__YTKIT_SETTINGS_SCHEMA__?.PRESET_RECIPES?.presetResearcher },
             _BACKUP_KEY: 'ytkit-preset-researcher-backup',
             _readBackup() { try { return storageReadJSON?.(this._BACKUP_KEY, null) ?? null; } catch { return null; } },
             _writeBackup(snapshot) { try { storageWriteJSON?.(this._BACKUP_KEY, snapshot, { immediate: true }); } catch (e) { DebugManager.log('PresetResearcher', `Backup write failed: ${e.message}`); } },
@@ -40695,7 +40655,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _apply() {
                 const { backup, next } = buildPresetRecipeUpdate(this._RECIPE, this.id);
                 this._writeBackup(backup); commitPresetSettings(next);
-                if (typeof showToast === 'function') showToast(t('presetResearcherOn', 'Researcher preset applied. Toggle off to restore.'), '#22c55e', { duration: 5 });
+                if (typeof showToast === 'function') showToast(t('presetResearcherOn', 'Researcher preset applied. Toggle off to restore.'), '#22c55e', { duration: 5, action: presetUndo(this.id) });
             },
             _restore() {
                 const backup = this._readBackup(); if (!backup || typeof backup !== 'object') return;
@@ -40712,20 +40672,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: t('feature_presetPowerUser_desc', 'Maximum feature density: playback stats, persistent speed, fine speed control, resume playback, mini player bar, focused mode, A-B loop. Toggle off to restore prior values.'),
             group: 'Advanced',
             icon: 'zap',
-            _RECIPE: {
-                persistentSpeed: true,
-                fineSpeedControl: true,
-                resumePlayback: true,
-                miniPlayerBar: true,
-                playbackStatsOverlay: true,
-                abLoop: true,
-                focusedMode: true,
-                showTimeInTabTitle: true,
-                chapterNavButtons: true,
-                videoLoopButton: true,
-                alwaysShowProgressBar: true,
-                pipButton: true
-            },
+            _RECIPE: { ...globalThis.__YTKIT_SETTINGS_SCHEMA__?.PRESET_RECIPES?.presetPowerUser },
             _BACKUP_KEY: 'ytkit-preset-power-backup',
             _readBackup() { try { return storageReadJSON?.(this._BACKUP_KEY, null) ?? null; } catch { return null; } },
             _writeBackup(snapshot) { try { storageWriteJSON?.(this._BACKUP_KEY, snapshot, { immediate: true }); } catch (e) { DebugManager.log('PresetPower', `Backup write failed: ${e.message}`); } },
@@ -40733,7 +40680,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _apply() {
                 const { backup, next } = buildPresetRecipeUpdate(this._RECIPE, this.id);
                 this._writeBackup(backup); commitPresetSettings(next);
-                if (typeof showToast === 'function') showToast(t('presetPowerUserOn', 'Power User preset applied. Toggle off to restore.'), '#22c55e', { duration: 5 });
+                if (typeof showToast === 'function') showToast(t('presetPowerUserOn', 'Power User preset applied. Toggle off to restore.'), '#22c55e', { duration: 5, action: presetUndo(this.id) });
             },
             _restore() {
                 const backup = this._readBackup(); if (!backup || typeof backup !== 'object') return;
@@ -40750,20 +40697,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: t('feature_presetFocus_desc', 'Distraction-free viewing: hide Shorts, related videos, infinite scroll, notifications, and autoplay. Enables Zen Mode and Digital Wellbeing tracking. Toggle off to restore prior values.'),
             group: 'Advanced',
             icon: 'eye-off',
-            _RECIPE: {
-                removeAllShorts: true,
-                redirectShorts: true,
-                hideRelatedVideos: true,
-                disableInfiniteScroll: true,
-                disableAutoplayNext: true,
-                hideNotificationBadge: true,
-                hideNotificationButton: true,
-                zenMode: true,
-                digitalWellbeing: true,
-                autoClosePopups: true,
-                focusedMode: true,
-                hideAiSummary: true,
-            },
+            _RECIPE: { ...globalThis.__YTKIT_SETTINGS_SCHEMA__?.PRESET_RECIPES?.presetFocus },
             _BACKUP_KEY: 'ytkit-preset-focus-backup',
             _readBackup() { try { return storageReadJSON?.(this._BACKUP_KEY, null) ?? null; } catch { return null; } },
             _writeBackup(snapshot) { try { storageWriteJSON?.(this._BACKUP_KEY, snapshot, { immediate: true }); } catch (e) { DebugManager.log('PresetFocus', `Backup write failed: ${e.message}`); } },
@@ -40771,7 +40705,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _apply() {
                 const { backup, next } = buildPresetRecipeUpdate(this._RECIPE, this.id);
                 this._writeBackup(backup); commitPresetSettings(next);
-                if (typeof showToast === 'function') showToast(t('presetFocusOn', 'Focus preset applied. Toggle off to restore.'), '#22c55e', { duration: 5 });
+                if (typeof showToast === 'function') showToast(t('presetFocusOn', 'Focus preset applied. Toggle off to restore.'), '#22c55e', { duration: 5, action: presetUndo(this.id) });
             },
             _restore() {
                 const backup = this._readBackup(); if (!backup || typeof backup !== 'object') return;
@@ -40788,6 +40722,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             buildPresetRecipeUpdate,
             buildPresetRestoreUpdate,
             commitPresetSettings,
+            presetUndo,
             showToast,
             t,
             logFailure: (message) => DebugManager.log('LookPreset', message),

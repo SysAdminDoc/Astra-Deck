@@ -4039,7 +4039,7 @@
     "message": "ロゴクリック → 登録チャンネル"
   },
   "feature_lowPowerProfile_desc": {
-    "message": "有効にすると、CPU 負荷の高い機能（シネマアンビエントグロー、ビジュアルフィルター、再生統計オーバーレイ、収益化インジケーター、文字起こしインデックス、文字起こしビューアー、ブルーライトフィルター）を無効化し、ストレージ LRU スイープの頻度を上げます。オフにするとバックアップスナップショットから以前の値を復元。"
+    "message": "パソコンに最も負担をかける機能をオフにします。オフにすると元の設定に戻ります。"
   },
   "feature_lowPowerProfile_name": {
     "message": "省電力プロファイル"
@@ -4351,7 +4351,7 @@
     "message": "パワーユーザープリセット"
   },
   "feature_presetPrivacy_desc": {
-    "message": "プライバシー重視バンドル: クリーンな共有 URL、トラッキングチップ非表示、無限スクロールブロック、SPA ナビゲーション無効化。オフにすると以前の値を復元。"
+    "message": "共有するリンクから追跡情報を外し、余分な表示をさらに隠します。オフにすると元の設定に戻ります。"
   },
   "feature_presetPrivacy_name": {
     "message": "プライバシープリセット"
@@ -6196,6 +6196,9 @@
     "message": "Astra Look を適用しました。オフにすると元に戻ります。",
     "description": "Toast when the Astra Look preset is enabled"
   },
+  "presetChangesTpl": {
+    "message": "変更される設定（{count}）"
+  },
   "presetClassicLookOff": {
     "message": "クラシック YouTube の外観をオフにしました。以前の値に戻しました。",
     "description": "Toast when the Classic YouTube preset is disabled"
@@ -6243,6 +6246,15 @@
   "presetResearcherOn": {
     "message": "リサーチプリセットを適用しました。オフにすると元に戻ります。",
     "description": "Toast when the Researcher preset is enabled"
+  },
+  "presetSetsTpl": {
+    "message": "設定する: {names}"
+  },
+  "presetTurnsOffTpl": {
+    "message": "オフにする: {names}"
+  },
+  "presetTurnsOnTpl": {
+    "message": "オンにする: {names}"
   },
   "privateImportHeldNotice": {
     "message": "これはプライベートウィンドウのため、インポートした履歴、Watch Feed、ブックマークは閉じるまでしか保持されません。"
@@ -8323,6 +8335,12 @@
   "statusPerKeyResetTpl": {
     "message": "{key} を既定値にリセットしました。"
   },
+  "statusPresetOffTpl": {
+    "message": "{name} をオフにし、設定を元に戻しました。"
+  },
+  "statusPresetOnTpl": {
+    "message": "{name} をオンにしました。もう一度押すと元に戻ります。"
+  },
   "statusQuickCtrlLoadFail": {
     "message": "クイックコントロールを読み込めませんでした。ポップアップを再度開いてください。"
   },
@@ -8393,10 +8411,10 @@
     "message": "プロファイルを適用できませんでした"
   },
   "statusWelcomeProfileFull": {
-    "message": "GitHub-Full プロファイルを有効にしました。Astra Downloader と AI プロバイダーを利用できます。"
+    "message": "準備ができました。追加ツールもオンです。すべての設定を開いて設定してください。"
   },
   "statusWelcomeProfileSafe": {
-    "message": "ストア向けの安全なプロファイルが有効です。「すべての設定」を開いて機能を確認してください。"
+    "message": "準備ができました。ほかの機能はすべての設定を開くと見られます。"
   },
   "statusYoutubeStateChanged": {
     "message": "リセットの前に YouTube がページの状態を変更したため、何もクリアしていません。"
@@ -11129,13 +11147,55 @@
     "message": "完全に非表示"
   },
   "welcomeBody": {
-    "message": "開始するプロファイルを選んでください。設定からいつでも変更できます。"
+    "message": "この版には、ブラウザのストアでは認められていないツールがいくつかあります。あとで「設定の概要」の「GitHub-Full プロファイル」から変更できます。"
+  },
+  "welcomeDefaultsBody": {
+    "message": "Astra Deck はもう動いています。今オンになっているのは次のとおりで、どれも設定でオフにできます。"
   },
   "welcomeDismiss": {
-    "message": "スキップ"
+    "message": "閉じる"
   },
   "welcomeDismissAria": {
-    "message": "ウェルカムカードを閉じる"
+    "message": "閉じる: ようこそカード"
+  },
+  "welcomeNext": {
+    "message": "次へ"
+  },
+  "welcomeOnAi": {
+    "message": "YouTube の AI ボタン、要約、パネルを隠します。"
+  },
+  "welcomeOnComments": {
+    "message": "長いコメントを開き、固定コメントを隠し、ライブチャットを見やすくします。"
+  },
+  "welcomeOnDownloads": {
+    "message": "ダウンロードボタンと右クリックのダウンロードメニューを加えます。"
+  },
+  "welcomeOnFeeds": {
+    "message": "ゲーム、ニュース、再生リスト、ショップ、メンバー限定動画をフィードから外します。"
+  },
+  "welcomeOnFixes": {
+    "message": "YouTube の変更で動かなくなった機能の一覧を GitHub で確認し、該当する機能を一時停止します。"
+  },
+  "welcomeOnLayout": {
+    "message": "レイアウトを整えます。チャンネルは「動画」タブで開き、タイトルは全文表示、共有リンクからは追跡情報を外します。"
+  },
+  "welcomeOnQuality": {
+    "message": "どの動画も最高画質で再生します。"
+  },
+  "welcomeOnShorts": {
+    "message": "ショート動画を隠し、ショートのリンクは通常のプレーヤーで開きます。"
+  },
+  "welcomeOnSkips": {
+    "message": "視聴者が印を付けたスポンサー紹介、イントロ、余談などを飛ばします。"
+  },
+  "welcomeOnTitles": {
+    "message": "釣りタイトルやサムネイルを、視聴者が付けたものに差し替えます。"
+  },
+  "welcomeOnTools": {
+    "message": "動画やチャンネルを隠す、動画をキューに入れる、チャンネルを長さで並べ替える機能を加えます。"
+  },
+  "welcomeOnWatch": {
+    "message": "動画ページからプロモーション、終了画面、ハッシュタグ、余分なボタンを取り除きます。"
   },
   "welcomePresetAstraLookDesc": {
     "message": "角を四角に、サイドバーなし、より密なグリッド、再設計された視聴ページ、Theater Split。"
@@ -11144,7 +11204,7 @@
     "message": "Astra Look"
   },
   "welcomePresetBody": {
-    "message": "YouTube をどのように使いますか？ プリセットを選ぶか、スキップして手動で設定してください。"
+    "message": "YouTube をどのように使いますか？ プリセットはすぐにオンになり、もう一度押すと設定が元に戻ります。"
   },
   "welcomePresetFocusDesc": {
     "message": "Shorts、関連動画、無限スクロール、自動再生、セッションのだらだら視聴を抑えます。"
@@ -11177,22 +11237,25 @@
     "message": "スキップして手動で設定"
   },
   "welcomeProfileFullDesc": {
-    "message": "ローカルダウンローダー、Cobalt フォールバック、カスタム CSS、AI 要約プロバイダーを追加します。"
+    "message": "Cobalt でのダウンロード、独自の CSS、VLC や mpv で動画を開く機能、自分のキーを使う AI 要約を加えます。"
   },
   "welcomeProfileFullTitle": {
-    "message": "GitHub-Full"
+    "message": "追加ツールあり"
   },
   "welcomeProfileGroupAria": {
-    "message": "開始プロファイルを選択"
+    "message": "追加ツールをオンにするか選ぶ"
   },
   "welcomeProfileRecommended": {
     "message": "おすすめ"
   },
   "welcomeProfileSafeDesc": {
-    "message": "拡張機能ストアで配布されるものすべてを含みます。ダウンロード連携アプリや、自分の AI キーの持ち込みは含まれません。"
+    "message": "追加ツールはオフのままにします。"
   },
   "welcomeProfileSafeTitle": {
-    "message": "ストア向けセーフ"
+    "message": "標準"
+  },
+  "welcomeProfileSkip": {
+    "message": "この手順をスキップ"
   },
   "welcomeTitle": {
     "message": "Astra Deck へようこそ"

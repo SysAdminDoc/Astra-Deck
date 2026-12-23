@@ -40,55 +40,70 @@
 
     <!-- v4.47.0 NF21: first-run welcome card. Rendered on first popup
          open after install (detected via the absence of the
-         _firstRunSeen sentinel in chrome.storage.local). The profile
-         picker writes githubFullProfile and sets the sentinel; the
-         "Skip" link sets the sentinel without changing settings. All
-         three paths apply with an undo-toast — no confirmation dialog
-         per house style. -->
+         _firstRunSeen sentinel in chrome.storage.local). Three steps, each
+         with its own way past it: what's already on, the build choice
+         (only in a build where it changes anything), and the presets.
+         A preset applies at once and a second press undoes it. -->
     <section class="welcome-card" id="welcome-card" hidden aria-labelledby="welcome-title">
       <header class="welcome-head">
         <strong class="welcome-title" id="welcome-title" data-i18n="welcomeTitle">Welcome to Astra Deck</strong>
         <button type="button" class="welcome-dismiss" id="welcome-dismiss-btn"
-                data-i18n-attr-aria-label="welcomeDismissAria" aria-label="Dismiss welcome card"
-                data-i18n="welcomeDismiss">Skip</button>
+                data-i18n-attr-aria-label="welcomeDismissAria" aria-label="Close the welcome card"
+                data-i18n="welcomeDismiss">Close</button>
       </header>
-      <div class="welcome-step" id="welcome-step-profile">
-        <p class="welcome-body" data-i18n="welcomeBody">Pick a profile to start. You can change it any time in Settings.</p>
-        <div class="welcome-profile-row" role="group" data-i18n-attr-aria-label="welcomeProfileGroupAria" aria-label="Pick a starting profile">
+      <div class="welcome-step" id="welcome-step-defaults">
+        <p class="welcome-body" data-i18n="welcomeDefaultsBody">Astra Deck is already working. Here's what's on, and you can turn any of it off in Settings.</p>
+        <ul class="welcome-starting" id="welcome-starting" role="list"></ul>
+        <button type="button" class="welcome-next" id="welcome-defaults-next" data-i18n="welcomeNext">Next</button>
+      </div>
+      <div class="welcome-step" id="welcome-step-profile" hidden>
+        <p class="welcome-body" data-i18n="welcomeBody">This version has a few tools the browser stores don't allow. You can change this later with GitHub-Full Profile in the Settings overview.</p>
+        <div class="welcome-profile-row" role="group" data-i18n-attr-aria-label="welcomeProfileGroupAria" aria-label="Choose whether to turn on the extra tools">
           <button type="button" class="welcome-profile-btn is-recommended" id="welcome-profile-safe" data-profile="store-safe" aria-describedby="welcome-profile-safe-rec">
             <span class="welcome-profile-rec" id="welcome-profile-safe-rec" data-i18n="welcomeProfileRecommended">Recommended</span>
-            <strong class="welcome-profile-title" data-i18n="welcomeProfileSafeTitle">Store-Safe</strong>
-            <span class="welcome-profile-desc" data-i18n="welcomeProfileSafeDesc">Everything that ships on extension stores. No download companion, no BYO AI keys.</span>
+            <strong class="welcome-profile-title" data-i18n="welcomeProfileSafeTitle">Standard</strong>
+            <span class="welcome-profile-desc" data-i18n="welcomeProfileSafeDesc">Leaves the extra tools off.</span>
           </button>
           <button type="button" class="welcome-profile-btn" id="welcome-profile-full" data-profile="github-full">
-            <strong class="welcome-profile-title" data-i18n="welcomeProfileFullTitle">GitHub-Full</strong>
-            <span class="welcome-profile-desc" data-i18n="welcomeProfileFullDesc">Adds the local downloader, Cobalt fallback, custom CSS, and AI summary providers.</span>
+            <strong class="welcome-profile-title" data-i18n="welcomeProfileFullTitle">With extra tools</strong>
+            <span class="welcome-profile-desc" data-i18n="welcomeProfileFullDesc">Adds Cobalt downloads, your own CSS, opening videos in VLC or mpv, and AI summaries with your own key.</span>
           </button>
         </div>
+        <button type="button" class="welcome-preset-skip" id="welcome-profile-skip" data-i18n="welcomeProfileSkip">Skip this step</button>
       </div>
       <div class="welcome-step" id="welcome-step-preset" hidden>
-        <p class="welcome-body" data-i18n="welcomePresetBody">How will you use YouTube? Pick a preset or skip to configure manually.</p>
+        <p class="welcome-body" data-i18n="welcomePresetBody">How do you use YouTube? A preset turns on at once, and pressing it again puts your settings back.</p>
         <div class="welcome-preset-row" role="group" data-i18n-attr-aria-label="welcomePresetGroupAria" aria-label="Pick a usage preset">
-          <button type="button" class="welcome-preset-btn" id="welcome-preset-privacy" data-preset="presetPrivacy">
-            <strong class="welcome-preset-title" data-i18n="welcomePresetPrivacyTitle">Privacy</strong>
-            <span class="welcome-preset-desc" data-i18n="welcomePresetPrivacyDesc">Clean URLs, hide Shorts, block infinite scroll, and keep AI summaries off.</span>
-          </button>
-          <button type="button" class="welcome-preset-btn" id="welcome-preset-researcher" data-preset="presetResearcher">
-            <strong class="welcome-preset-title" data-i18n="welcomePresetResearcherTitle">Researcher</strong>
-            <span class="welcome-preset-desc" data-i18n="welcomePresetResearcherDesc">Transcripts, bookmarks, watch time, summaries, and comment search.</span>
-          </button>
-          <button type="button" class="welcome-preset-btn" id="welcome-preset-power" data-preset="presetPowerUser">
-            <strong class="welcome-preset-title" data-i18n="welcomePresetPowerTitle">Power User</strong>
-            <span class="welcome-preset-desc" data-i18n="welcomePresetPowerDesc">Persistent speed, A-B loop, stats overlay, PiP, and focused mode.</span>
-          </button>
-          <button type="button" class="welcome-preset-btn" id="welcome-preset-focus" data-preset="presetFocus">
-            <strong class="welcome-preset-title" data-i18n="welcomePresetFocusTitle">Focus</strong>
-            <span class="welcome-preset-desc" data-i18n="welcomePresetFocusDesc">Reduce Shorts, related videos, infinite scroll, autoplay, and session drift.</span>
-          </button>
-          <button type="button" class="welcome-preset-btn" id="welcome-preset-astra-look" data-preset="presetAstraLook">
-            <strong class="welcome-preset-title" data-i18n="welcomePresetAstraLookTitle">Astra Look</strong>
-            <span class="welcome-preset-desc" data-i18n="welcomePresetAstraLookDesc">Square corners, no sidebar, denser grids, a restyled watch page, and Theater Split.</span>
-          </button>
+          <div class="welcome-preset">
+            <button type="button" class="welcome-preset-btn" id="welcome-preset-privacy" data-preset="presetPrivacy" aria-pressed="false">
+              <strong class="welcome-preset-title" data-i18n="welcomePresetPrivacyTitle">Privacy</strong>
+              <span class="welcome-preset-desc" data-i18n="welcomePresetPrivacyDesc">Clean URLs, hide Shorts, block infinite scroll, and keep AI summaries off.</span>
+            </button>
+          </div>
+          <div class="welcome-preset">
+            <button type="button" class="welcome-preset-btn" id="welcome-preset-researcher" data-preset="presetResearcher" aria-pressed="false">
+              <strong class="welcome-preset-title" data-i18n="welcomePresetResearcherTitle">Researcher</strong>
+              <span class="welcome-preset-desc" data-i18n="welcomePresetResearcherDesc">Transcripts, bookmarks, watch time, summaries, and comment search.</span>
+            </button>
+          </div>
+          <div class="welcome-preset">
+            <button type="button" class="welcome-preset-btn" id="welcome-preset-power" data-preset="presetPowerUser" aria-pressed="false">
+              <strong class="welcome-preset-title" data-i18n="welcomePresetPowerTitle">Power User</strong>
+              <span class="welcome-preset-desc" data-i18n="welcomePresetPowerDesc">Persistent speed, A-B loop, stats overlay, PiP, and focused mode.</span>
+            </button>
+          </div>
+          <div class="welcome-preset">
+            <button type="button" class="welcome-preset-btn" id="welcome-preset-focus" data-preset="presetFocus" aria-pressed="false">
+              <strong class="welcome-preset-title" data-i18n="welcomePresetFocusTitle">Focus</strong>
+              <span class="welcome-preset-desc" data-i18n="welcomePresetFocusDesc">Reduce Shorts, related videos, infinite scroll, autoplay, and session drift.</span>
+            </button>
+          </div>
+          <div class="welcome-preset">
+            <button type="button" class="welcome-preset-btn" id="welcome-preset-astra-look" data-preset="presetAstraLook" aria-pressed="false">
+              <strong class="welcome-preset-title" data-i18n="welcomePresetAstraLookTitle">Astra Look</strong>
+              <span class="welcome-preset-desc" data-i18n="welcomePresetAstraLookDesc">Square corners, no sidebar, denser grids, a restyled watch page, and Theater Split.</span>
+            </button>
+          </div>
         </div>
         <button type="button" class="welcome-preset-skip" id="welcome-preset-skip" data-i18n="welcomePresetSkip">Skip and configure manually</button>
       </div>
@@ -535,6 +550,7 @@
 <script src="popup/diagnostics-health.js"></script>
 <script src="popup/data-flow-bisect.js"></script>
 <script src="popup/schema-overview.js"></script>
+<script src="popup/first-run.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>

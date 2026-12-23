@@ -3345,8 +3345,48 @@ async function clearFirstRunPending() {
     }
 }
 
+const WELCOME_STEPS = ['defaults', 'profile', 'preset'];
+
+// Going past one step leads to the next, so nobody who skips the build choice
+// misses the presets.
+function showWelcomeStep(name, { focus = true } = {}) {
+    for (const step of WELCOME_STEPS) {
+        const section = document.getElementById(`welcome-step-${step}`);
+        if (!section) continue;
+        section.hidden = step !== name;
+        if (step === name && focus) {
+            // The button just pressed is gone with its step.
+            section.tabIndex = -1;
+            section.focus({ preventScroll: true });
+            const scroller = document.querySelector('.options-workspace');
+            if (scroller) scroller.scrollTop = 0;
+        }
+    }
+}
+
+// A store build can't turn the extra tools on, so asking would be a question
+// with one answer.
+function buildChoiceMatters() {
+    return ensurePolicyProfile()?.resolveEffectiveProfile?.({ githubFullProfile: true }) === 'github-full';
+}
+
+function leaveDefaultsStep() {
+    showWelcomeStep(buildChoiceMatters() ? 'profile' : 'preset');
+}
+
 function showWelcomeCard() {
     if (!welcomeCard) return;
+    const policy = ensurePolicyProfile();
+    const settings = popupState.settings || {};
+    const effective = policy?.resolveEffectiveProfile?.(settings);
+    const copy = { t, locale: document.documentElement.lang };
+    renderStartingSettings(document.getElementById('welcome-starting'), {
+        ...copy, settings, offers: (key) => policy?.isKeyAllowedInProfile?.(key, effective) !== false
+    });
+    const presets = document.querySelectorAll('.welcome-preset-btn');
+    renderPresetChanges(presets, copy);
+    for (const button of presets) button.setAttribute('aria-pressed', String(settings[button.dataset.preset] === true));
+    showWelcomeStep('defaults', { focus: false });
     welcomeCard.hidden = false;
 }
 
@@ -3356,6 +3396,13 @@ function hideWelcomeCard() {
 
 async function dismissWelcomeCard(reason) {
     hideWelcomeCard();
+    await markWelcomeSeen();
+    // No profile-* reason reaches here: the profile step hands over to the
+    // preset step, which fires the confirmation once onboarding completes.
+    void reason;
+}
+
+async function markWelcomeSeen() {
     try {
         await storageSet({ [FIRST_RUN_SEEN_KEY]: true });
         // Also stamp the current version so the user doesn't get a
@@ -3367,9 +3414,6 @@ async function dismissWelcomeCard(reason) {
     } catch (err) {
         console.warn('[Astra Deck popup] welcome dismiss persist failed:', err);
     }
-    // No profile-* reason reaches here: the profile step hands over to the
-    // preset step, which fires the confirmation once onboarding completes.
-    void reason;
 }
 
 // Audit pass: serialize welcome-button clicks so a double-tap can't
@@ -3406,11 +3450,28 @@ async function pickWelcomeProfile(profile) {
 }
 
 function transitionToPresetStep() {
-    const step1 = document.getElementById('welcome-step-profile');
-    const step2 = document.getElementById('welcome-step-preset');
-    if (step1) step1.hidden = true;
-    if (step2) step2.hidden = false;
-    if (welcomeDismissBtn) welcomeDismissBtn.hidden = true;
+    if (welcomeDismissBtn) welcomeDismissBtn.disabled = false;
+    showWelcomeStep('preset');
+}
+
+// Pressed is on. The tab applies the preset and keeps the way back, so a second
+// press puts every setting where it was.
+async function toggleWelcomePreset(presetKey) {
+    const button = document.querySelector(`.welcome-preset-btn[data-preset="${presetKey}"]`);
+    const on = popupState.settings?.[presetKey] !== true;
+    await writeSetting(presetKey, on);
+    button?.setAttribute('aria-pressed', String(on));
+    // Someone who picks a preset and clicks away has finished; the card stays
+    // only while this popup is open.
+    await markWelcomeSeen();
+    const done = document.getElementById('welcome-preset-skip');
+    if (done) done.textContent = t('commonDone', 'Done');
+    renderSchemaOverview();
+    const name = button?.querySelector('.welcome-preset-title')?.textContent || presetKey;
+    showStatus((on
+        ? t('statusPresetOnTpl', '{name} is on. Press it again to undo.')
+        : t('statusPresetOffTpl', '{name} is off, and your settings are back as they were.'))
+        .replace('{name}', () => name), 'ok', 4200);
 }
 
 async function pickWelcomePreset(presetKey) {
@@ -3419,9 +3480,10 @@ async function pickWelcomePreset(presetKey) {
     document.querySelectorAll('.welcome-preset-btn, .welcome-preset-skip').forEach(b => { b.disabled = true; });
     try {
         if (presetKey) {
-            await writeSetting(presetKey, true);
+            await toggleWelcomePreset(presetKey);
+            return;
         }
-        await dismissWelcomeCard(presetKey ? `preset-${presetKey}` : 'preset-skip');
+        await dismissWelcomeCard('preset-skip');
         renderSchemaOverview();
         // Onboarding used to end in silence: the card simply vanished. The two
         // profile-confirmation messages existed and were translated into every
@@ -3435,14 +3497,16 @@ async function pickWelcomePreset(presetKey) {
         const fullProfile = popupState.settings?.githubFullProfile === true;
         showStatus(fullProfile
             ? t('statusWelcomeProfileFull',
-                'GitHub-Full profile enabled. Astra Downloader and AI providers are now available.')
+                'You\'re set, and the extra tools are on. Open Full Settings to set them up.')
             : t('statusWelcomeProfileSafe',
-                'Store-safe profile active. Open Full Settings to explore features.'),
+                'You\'re set. Open Full Settings to see everything else.'),
         'ok', 4200);
     } catch (err) {
         showStatus(failureText('welcome-preset', err, 'statusWelcomePresetFail', 'Could not apply preset'), 'error', 4200);
-        document.querySelectorAll('.welcome-preset-btn, .welcome-preset-skip').forEach(b => { b.disabled = false; });
     } finally {
+        document.querySelectorAll('.welcome-preset-btn, .welcome-preset-skip').forEach(b => { b.disabled = false; });
+        // Disabling it dropped the focus, and undoing is a second press.
+        if (presetKey) document.querySelector(`.welcome-preset-btn[data-preset="${presetKey}"]`)?.focus();
         _welcomePickInFlight = false;
     }
 }
@@ -3473,6 +3537,8 @@ async function dismissWhatsNew() {
 if (welcomeDismissBtn) {
     welcomeDismissBtn.addEventListener('click', () => { void dismissWelcomeCard('skip'); });
 }
+document.getElementById('welcome-defaults-next')?.addEventListener('click', leaveDefaultsStep);
+document.getElementById('welcome-profile-skip')?.addEventListener('click', transitionToPresetStep);
 if (welcomeProfileSafeBtn) {
     welcomeProfileSafeBtn.addEventListener('click', () => { void pickWelcomeProfile('store-safe'); });
 }

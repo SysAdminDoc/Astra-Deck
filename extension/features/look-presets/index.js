@@ -47,6 +47,7 @@
             buildPresetRecipeUpdate,
             buildPresetRestoreUpdate,
             commitPresetSettings,
+            presetUndo = () => undefined,
             showToast = () => {},
             t = (_key, fallback) => fallback,
             logFailure = () => {}
@@ -89,7 +90,7 @@
                 const { backup, next } = buildPresetRecipeUpdate(this._RECIPE, this.id);
                 this._writeBackup(backup);
                 commitPresetSettings(next);
-                showToast(t(look.onKey, look.onFallback), '#22c55e', { duration: 5 });
+                showToast(t(look.onKey, look.onFallback), '#22c55e', { duration: 5, action: presetUndo(this.id) });
             },
             _restore() {
                 const backup = this._readBackup();

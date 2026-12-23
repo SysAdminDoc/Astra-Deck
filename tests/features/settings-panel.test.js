@@ -1720,3 +1720,24 @@ test('Settings Profiles draws its picker in its own card and keeps a refused nam
         }
     });
 });
+
+test('a preset names every setting it flips on its own card', async (t) => {
+    const schema = require('../../extension/core/settings-schema.js');
+    const element = globalThis.Element;
+    globalThis.Element = class { static [Symbol.hasInstance](value) { return !!value?.tagName; } };
+    t.after(() => { if (element === undefined) delete globalThis.Element; else globalThis.Element = element; });
+    const cards = [
+        { id: 'presetFocus', name: 'Focus Preset', group: 'Advanced', type: 'checkbox', _RECIPE: schema.PRESET_RECIPES.presetFocus },
+        { id: 'abLoop', name: 'A-B Loop', group: 'Advanced', type: 'checkbox' }
+    ];
+    await buildRealPanel(cards, { presetFocus: false, abLoop: false }, {
+        act(doc) {
+            const lists = doc.querySelectorAll('.ytkit-preset-changes');
+            assert.equal(lists.length, 1, 'only a preset has one');
+            assert.equal(lists[0].querySelector('summary').textContent, 'What it changes (12)');
+            for (const key of Object.keys(schema.PRESET_RECIPES.presetFocus)) {
+                assert.ok(lists[0].textContent.includes(schema.settingDisplayLabel(key, (_key, fallback) => fallback)), key);
+            }
+        }
+    });
+});

@@ -15136,6 +15136,122 @@ const LEGACY_LOOK_DEFAULTS = Object.freeze({
 const CURRENT_LOOK_DEFAULTS = Object.freeze(Object.fromEntries(
 	Object.keys(LEGACY_LOOK_DEFAULTS).map((key) => [key, findSettingEntry(key)?.defaultValue])
 ));
+const PRESET_RECIPES = Object.freeze({
+	feedTriageProfile: Object.freeze({
+		removeAllShorts: true,
+		redirectShorts: true,
+		hideVideosHideLive: true,
+		hideVideosHideUpcoming: true,
+		hideVideosHideMixes: true,
+		hideVideosHideMovies: true,
+		hideVideosHideAutoDubbed: true,
+		hideWatchedVideos: true,
+		hideAiSummary: true,
+		hideJumpAheadButton: true,
+		hideMerchShelf: true,
+		hideRelatedVideos: false,
+		disableInfiniteScroll: true,
+		autoDismissStillWatching: true,
+		hideNotificationBadge: false
+	}),
+	lowPowerProfile: Object.freeze({
+		cinemaAmbientGlow: false,
+		videoVisualFilters: false,
+		playbackStatsOverlay: false,
+		monetizationIndicator: false,
+		researchTranscriptIndex: false,
+		transcriptViewer: false,
+		blueLightFilter: false,
+		speedIndicatorOverlay: false,
+		enableCPU_Tamer: true
+	}),
+	presetPrivacy: Object.freeze({
+		cleanShareUrls: true,
+		removeAllShorts: true,
+		redirectShorts: true,
+		disableInfiniteScroll: true,
+		hideNotificationBadge: true,
+		autoClosePopups: true,
+		hideAiSummary: true,
+		hideJumpAheadButton: true,
+		antiTranslate: true,
+		forceDarkEverywhere: true
+	}),
+	presetResearcher: Object.freeze({
+		transcriptViewer: true,
+		timestampBookmarks: true,
+		watchTimeTracker: true,
+		localAiSummary: true,
+		commentSearch: true,
+		copyVideoTitle: true,
+		autoExpandDescription: true,
+		showPlaylistDuration: true,
+		remainingTimeDisplay: true,
+		researchTranscriptIndex: true
+	}),
+	presetPowerUser: Object.freeze({
+		persistentSpeed: true,
+		fineSpeedControl: true,
+		resumePlayback: true,
+		miniPlayerBar: true,
+		playbackStatsOverlay: true,
+		abLoop: true,
+		focusedMode: true,
+		showTimeInTabTitle: true,
+		chapterNavButtons: true,
+		videoLoopButton: true,
+		alwaysShowProgressBar: true,
+		pipButton: true
+	}),
+	presetFocus: Object.freeze({
+		removeAllShorts: true,
+		redirectShorts: true,
+		hideRelatedVideos: true,
+		disableInfiniteScroll: true,
+		disableAutoplayNext: true,
+		hideNotificationBadge: true,
+		hideNotificationButton: true,
+		zenMode: true,
+		digitalWellbeing: true,
+		autoClosePopups: true,
+		focusedMode: true,
+		hideAiSummary: true
+	}),
+	presetAstraLook: LEGACY_LOOK_DEFAULTS,
+	presetClassicLook: CURRENT_LOOK_DEFAULTS
+});
+function settingNameKey(key) {
+	if (key === "uiStyle") return "feature_uiStyleManager_name";
+	const hider = /^hideVideos((?:Hide|Scope)\w+)$/.exec(key);
+	return hider ? `videoHider${hider[1]}Title` : `feature_${key}_name`;
+}
+function settingDisplayLabel(key, t) {
+	return t(settingNameKey(key), humanizeSettingKey(key));
+}
+function joinNames(names, locale) {
+	const language = String(locale || "").slice(0, 2).toLowerCase();
+	return names.join({ ja: "、", zh: "、", ar: "، " }[language] || ", ");
+}
+function describePresetChanges(id, t, locale) {
+	if (!Object.hasOwn(PRESET_RECIPES, id)) return null;
+	const entries = Object.entries(PRESET_RECIPES[id]);
+	const names = (wanted) => joinNames(entries.filter(([, value]) => value === wanted)
+		.map(([key]) => settingDisplayLabel(key, t)), locale);
+	const set = joinNames(entries.filter(([, value]) => typeof value !== "boolean").map(([key, value]) => {
+		const word = String(value).charAt(0).toUpperCase() + String(value).slice(1);
+		return `${settingDisplayLabel(key, t)}: ${t(`${key}${word}`, word)}`;
+	}), locale);
+	const lines = [
+		["presetTurnsOnTpl", "Turns on: {names}", names(true)],
+		["presetTurnsOffTpl", "Turns off: {names}", names(false)],
+		["presetSetsTpl", "Sets: {names}", set]
+	].filter(([, , list]) => list).map(([key, fallback, list]) => t(key, fallback).replace("{names}", () => list));
+	return {
+		count: entries.length,
+		summary: t("presetChangesTpl", "What it changes ({count})").replace("{count}", () => String(entries.length)),
+		lines
+	};
+}
 function seedLegacyLookDefaults(settings) {
 	if (!settings || typeof settings !== "object" || Array.isArray(settings)) return settings;
 	for (const [key, value] of Object.entries(LEGACY_LOOK_DEFAULTS)) {
@@ -15154,7 +15270,8 @@ if (typeof module !== "undefined" && module.exports) {
 		humanizeSettingKey, resolveSettingKey, applySettingAliases,
 		isRetiredShippedId,
 		SETTING_CONFLICTS, settingConflictOffValue, isSettingConflictOn, resolveSettingConflicts,
-		LOOK_DEFAULTS_SCHEMA_VERSION, LEGACY_LOOK_DEFAULTS, CURRENT_LOOK_DEFAULTS, seedLegacyLookDefaults
+		LOOK_DEFAULTS_SCHEMA_VERSION, LEGACY_LOOK_DEFAULTS, CURRENT_LOOK_DEFAULTS, seedLegacyLookDefaults,
+		PRESET_RECIPES, settingDisplayLabel, joinNames, describePresetChanges
 	};
 }
 if (typeof globalThis !== "undefined") {
@@ -15168,7 +15285,8 @@ if (typeof globalThis !== "undefined") {
 		humanizeSettingKey, resolveSettingKey, applySettingAliases,
 		isRetiredShippedId,
 		SETTING_CONFLICTS, settingConflictOffValue, isSettingConflictOn, resolveSettingConflicts,
-		LOOK_DEFAULTS_SCHEMA_VERSION, LEGACY_LOOK_DEFAULTS, CURRENT_LOOK_DEFAULTS, seedLegacyLookDefaults
+		LOOK_DEFAULTS_SCHEMA_VERSION, LEGACY_LOOK_DEFAULTS, CURRENT_LOOK_DEFAULTS, seedLegacyLookDefaults,
+		PRESET_RECIPES, settingDisplayLabel, joinNames, describePresetChanges
 	};
 }
 };

@@ -292,7 +292,6 @@ test('companion-facing copy names Astra Downloader consistently', () => {
         dlProgressLostTitle: 'Connection to Astra Downloader lost',
         dlPopupFormatsHint: 'Ask Astra Downloader which resolutions this video actually has.',
         dlPopupFormatsNone: 'Astra Downloader reported no video streams for this URL.',
-        statusWelcomeProfileFull: 'GitHub-Full profile enabled. Astra Downloader and AI providers are now available.',
     };
     const localeRoot = path.join(__dirname, '..', 'extension', '_locales');
     for (const locale of fs.readdirSync(localeRoot)) {
