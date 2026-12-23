@@ -7713,6 +7713,15 @@
   "settingsInsightsUndoToasts": {
     "message": "元に戻す通知"
   },
+  "settingsNewCountTpl": {
+    "message": "新着 {count} 件"
+  },
+  "settingsNewFilter": {
+    "message": "新着"
+  },
+  "settingsNewFilterTitle": {
+    "message": "前回確認してから追加された設定のみを表示"
+  },
   "settingsPaneDescriptionFallback": {
     "message": "YouTube のこの部分の動作を調整します。"
   },

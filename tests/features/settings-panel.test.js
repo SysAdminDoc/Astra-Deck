@@ -1400,6 +1400,104 @@ test('a card Reset chip anchors to the text column so it cannot sit on the switc
     assert.match(source, /\.ytkit-feature-card\[data-changed="1"\] > \.ytkit-feature-main \{ padding-inline-end: \d+px; \}/);
 });
 
+// ── New since you last looked ──
+
+// Three real settings: one that has been there for years and two that arrived
+// in 4.115.0, one of them under a feature that is off.
+function newSettingsPanel(storage, act, { version = '4.115.0', lang } = {}) {
+    require('../../extension/core/settings-schema.js');
+    return buildRealPanel([
+        { id: 'hideVideoEndContent', name: 'Hide Video End Content', group: 'Video Player', type: 'checkbox' },
+        { id: 'hideSeekChip', name: 'Hide Seek Chip', group: 'Video Player', type: 'checkbox' },
+        { id: 'commentEnhancements', name: 'Comment Enhancements', group: 'Comments', type: 'checkbox' },
+        { id: 'commentDraft', name: 'Comment Draft', group: 'Comments', type: 'checkbox', isSubFeature: true, parentId: 'commentEnhancements' }
+    ], { hideVideoEndContent: true, hideSeekChip: false, commentEnhancements: false, commentDraft: false }, {
+        core: { persistedDomains: require('../../extension/core/persisted-domains.js') },
+        storage,
+        version,
+        deps: { settingsManager: { defaults: { hideVideoEndContent: false, hideSeekChip: false, commentEnhancements: false, commentDraft: false }, save: async () => ({ ok: true }) } },
+        act: (doc, runtime) => {
+            runtime.attachUIEventListeners();
+            doc.body.classList.add(PANEL_OPEN_CLASS);
+            return act({
+                doc,
+                runtime,
+                button: doc.getElementById('ytkit-search-new'),
+                press: (id) => doc.getElementById(id).dispatchEvent({ type: 'click' }),
+                shown: () => doc.querySelectorAll('.ytkit-feature-card').filter((card) => !card.hidden)
+                    .map((card) => card.dataset.featureId)
+            });
+        }
+    });
+}
+
+test('after an update the panel counts the new settings, and looking at them clears the count', () => {
+    const storage = { ytkit_settings_seen_version: '4.114.0' };
+    newSettingsPanel(storage, ({ button, press, shown, doc }) => {
+        assert.equal(button.hidden, false);
+        assert.equal(button.textContent, 'New 2');
+        assert.equal(button.getAttribute('aria-pressed'), 'false');
+        assert.equal(storage.ytkit_settings_seen_version, '4.114.0', 'opening the panel is not looking at them');
+
+        press('ytkit-search-new');
+        assert.deepEqual(shown(), ['hideSeekChip', 'commentEnhancements', 'commentDraft'],
+            'an option under a feature that is off comes with that feature');
+        assert.equal(doc.getElementById('ytkit-search-count').textContent, '2 new');
+        assert.equal(button.textContent, 'New', 'the count is gone');
+        assert.equal(button.getAttribute('aria-pressed'), 'true');
+        assert.equal(storage.ytkit_settings_seen_version, '4.115.0');
+
+        press('ytkit-search-new');
+        assert.equal(shown().length, 4, 'pressed again, everything is back');
+        assert.equal(button.hidden, false, 'and the list can be opened again on this page');
+    });
+    newSettingsPanel(storage, ({ button }) => {
+        assert.equal(button.hidden, true, 'the next page has nothing new to say');
+    });
+});
+
+test('a new install sees no new settings, and an older one is measured from its last known version', () => {
+    const fresh = {};
+    newSettingsPanel(fresh, ({ button }) => assert.equal(button.hidden, true));
+    assert.equal(fresh.ytkit_settings_seen_version, '4.115.0', 'the next update has something to count from');
+
+    const older = { ytkit_last_seen_version: '4.110.1' };
+    newSettingsPanel(older, ({ button }) => assert.equal(button.textContent, 'New 2'));
+
+    const ahead = { ytkit_settings_seen_version: '4.110.1' };
+    newSettingsPanel(ahead, ({ button }) => {
+        assert.equal(button.hidden, true, 'settings meant for the next version are not announced early');
+    }, { version: '4.114.0' });
+});
+
+test('New and Changed take turns, and both narrow a search', async () => {
+    const storage = { ytkit_settings_seen_version: '4.114.0' };
+    await newSettingsPanel(storage, async ({ doc, runtime, button, press, shown }) => {
+        const changed = doc.getElementById('ytkit-search-changed');
+        press('ytkit-search-changed');
+        assert.deepEqual(shown(), ['hideVideoEndContent']);
+        press('ytkit-search-new');
+        assert.equal(changed.getAttribute('aria-pressed'), 'false');
+        assert.equal(shown().includes('hideVideoEndContent'), false);
+
+        const box = doc.getElementById('ytkit-search');
+        box.value = 'hide';
+        for (const handler of doc.listeners.get('input')) handler({ type: 'input', target: box });
+        await new Promise((resolve) => setTimeout(resolve, 260));
+        assert.deepEqual(shown(), ['hideSeekChip'], 'the older "hide" setting stays out while New is on');
+
+        press('ytkit-search-changed');
+        assert.equal(button.getAttribute('aria-pressed'), 'false');
+        assert.deepEqual(shown(), ['hideVideoEndContent']);
+
+        press('ytkit-search-new');
+        button.click = () => press('ytkit-search-new');
+        assert.equal(runtime.requestSettingFocus('hideVideoEndContent'), true);
+        assert.equal(button.getAttribute('aria-pressed'), 'false', 'a link to an older setting turns the filter off');
+        assert.equal(shown().length, 4);
+    });
+});
+
 // ── What's New for userscript installs ──
 // The userscript has no popup, so its "Updated to vX" note sits under the
 // panel header. It shares the popup's rule from core/persisted-domains.js.

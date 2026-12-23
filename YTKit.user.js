@@ -182,11 +182,6 @@ const ASTRA_DECK_BUILD = {
 		],
 		"features/blue-light-filter/index.js": [
 			"blueLightFilter"
-		],
-		"features/theme-css/index.js": [
-			"colorTheme",
-			"oledTheme",
-			"themeAccentColor"
 		]
 	},
 	"mainWorldModule": "@main-world",
@@ -3096,6 +3091,9 @@ const ASTRA_DECK_BUILD = {
 		"settingsInsightsSections": "Sections",
 		"settingsInsightsStatus": "Status",
 		"settingsInsightsUndoToasts": "Undo toasts",
+		"settingsNewCountTpl": "{count} new",
+		"settingsNewFilter": "New",
+		"settingsNewFilterTitle": "Show only settings added since you last looked",
 		"settingsPaneDescriptionFallback": "Adjust how this part of YouTube behaves.",
 		"settingsPanelContentControls": "Content Controls",
 		"settingsPanelUnavailable": "The settings panel didn't load. Reload the page to try again.",

@@ -355,7 +355,8 @@
         #ytkit-settings-panel .ytkit-command-search .ytkit-search-input {
             height: 100% !important;
             min-height: 0 !important;
-            padding: 0 50px 0 44px !important;
+            padding: 0 var(--ytkit-search-room, 50px) 0 44px !important;
+            text-overflow: ellipsis !important;
             border: 0 !important;
             border-radius: 0 !important;
             background: transparent !important;

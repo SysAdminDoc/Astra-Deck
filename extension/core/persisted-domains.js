@@ -153,6 +153,7 @@
         { id: 'firstRunState', location: 'extension-local', key: 'ytSuiteHasRun', backup: 'exclude', reason: 'Installation lifecycle flag.', credentialScrub: 'not-applicable', migration: 'none' },
         { id: 'popupOnboardingState', location: 'extension-local', key: 'ytkit_first_run_seen', backup: 'exclude', reason: 'Installation lifecycle flag.', credentialScrub: 'not-applicable', migration: 'none' },
         { id: 'popupReleaseState', location: 'extension-local', key: 'ytkit_last_seen_version', backup: 'exclude', reason: 'Installation lifecycle flag.', credentialScrub: 'not-applicable', migration: 'none' },
+        { id: 'settingsNewsState', location: 'extension-local', key: 'ytkit_settings_seen_version', backup: 'exclude', reason: 'Installation lifecycle flag.', credentialScrub: 'not-applicable', migration: 'none' },
         { id: 'popupDisclosureState', location: 'extension-local', key: 'ytkit_popup_schema_overview_expanded', backup: 'exclude', reason: 'Ephemeral popup presentation state.', credentialScrub: 'not-applicable', migration: 'none' },
         { id: 'stickyChatLayout', location: 'extension-local', key: 'ytkit-sticky-chat-layout', backup: 'exclude', reason: 'Device-specific floating-panel position and opacity.', credentialScrub: 'not-applicable', migration: 'none' },
         { id: 'companionPromptState', location: 'extension-local', key: 'ytkit_mediadl_prompt_dismissed', backup: 'exclude', reason: 'Installation-specific companion availability state.', credentialScrub: 'not-applicable', migration: 'none' },
@@ -1557,6 +1558,9 @@
     // through first run never sees it; one that last saw another version does,
     // until the note is dismissed or opened. Nothing here touches the network.
     const LAST_SEEN_VERSION_KEY = 'ytkit_last_seen_version';
+    // The version whose settings this person has been shown. Separate from the
+    // key above, which the release note stamps as soon as it's dismissed.
+    const SETTINGS_SEEN_VERSION_KEY = 'ytkit_settings_seen_version';
     const RELEASE_NOTES_URL = 'https://github.com/SysAdminDoc/Astra-Deck/blob/main/CHANGELOG.md';
 
     function resolveReleaseNoteState({ version, lastSeen, firstRunSeen } = {}) {
@@ -1579,6 +1583,7 @@
 
     return Object.freeze({
         LAST_SEEN_VERSION_KEY,
+        SETTINGS_SEEN_VERSION_KEY,
         RELEASE_NOTES_URL,
         resolveReleaseNoteState,
         formatReleaseNoteDetail,

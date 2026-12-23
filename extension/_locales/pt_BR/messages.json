@@ -7713,6 +7713,15 @@
   "settingsInsightsUndoToasts": {
     "message": "Avisos de desfazer"
   },
+  "settingsNewCountTpl": {
+    "message": "{count} novas"
+  },
+  "settingsNewFilter": {
+    "message": "Novas"
+  },
+  "settingsNewFilterTitle": {
+    "message": "Mostrar apenas as configurações adicionadas desde a última vez que você olhou"
+  },
   "settingsPaneDescriptionFallback": {
     "message": "Ajuste como esta parte do YouTube funciona."
   },

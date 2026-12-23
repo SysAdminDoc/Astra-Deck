@@ -7713,6 +7713,15 @@
   "settingsInsightsUndoToasts": {
     "message": "Уведомления об отмене"
   },
+  "settingsNewCountTpl": {
+    "message": "Новых: {count}"
+  },
+  "settingsNewFilter": {
+    "message": "Новые"
+  },
+  "settingsNewFilterTitle": {
+    "message": "Показать только настройки, добавленные с тех пор, как вы смотрели в последний раз"
+  },
   "settingsPaneDescriptionFallback": {
     "message": "Настройте поведение этой части YouTube."
   },

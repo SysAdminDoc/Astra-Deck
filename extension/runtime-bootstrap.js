@@ -197,11 +197,6 @@
         ],
         "features/blue-light-filter/index.js": [
             "blueLightFilter"
-        ],
-        "features/theme-css/index.js": [
-            "colorTheme",
-            "oledTheme",
-            "themeAccentColor"
         ]
     }
     );

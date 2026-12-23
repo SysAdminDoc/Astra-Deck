@@ -1035,6 +1035,22 @@ function getChangedSettings(settings, schema) {
         }));
 }
 
+// The settings that arrived after `seen` and are in the `running` version, so a
+// checkout holding settings for the next version doesn't announce them early.
+function getSettingsAddedAfter(seen, running, schema) {
+    const parse = (value) => (/^\d+\.\d+\.\d+/.exec(String(value || ""))?.[0] || "").split(".").map(Number);
+    const from = parse(seen);
+    const to = parse(running);
+    if (from.length !== 3 || to.length !== 3) return [];
+    const isNewer = (left, right) => {
+        const at = left.findIndex((part, index) => part !== right[index]);
+        return at !== -1 && left[at] > right[at];
+    };
+    return (schema || SETTINGS_SCHEMA)
+        .filter((entry) => !entry.internal && isNewer(parse(entry.since), from) && !isNewer(parse(entry.since), to))
+        .map((entry) => entry.key);
+}
+
 // Internal storage-only keys (prefix `_`). Excluded from the popup
 // toggle surface and from data-flow advertising; still imported/exported.
 function isInternalSettingKey(key) {
@@ -1630,7 +1646,7 @@ if (typeof module !== "undefined" && module.exports) {
         CAPABILITIES,
         SETTING_ALIASES, RETIRED_SHIPPED_IDS,
         buildDefaultsFromSchema, getKeysByCategory, findSettingEntry,
-        settingsValuesEqual, getChangedSettings,
+        settingsValuesEqual, getChangedSettings, getSettingsAddedAfter,
         isInternalSettingKey, getStoreSafeKeys, getGithubFullKeys,
         humanizeSettingKey, resolveSettingKey, applySettingAliases,
         isRetiredShippedId,
@@ -1646,7 +1662,7 @@ if (typeof globalThis !== "undefined") {
         CAPABILITIES,
         SETTING_ALIASES, RETIRED_SHIPPED_IDS,
         buildDefaultsFromSchema, getKeysByCategory, findSettingEntry,
-        settingsValuesEqual, getChangedSettings,
+        settingsValuesEqual, getChangedSettings, getSettingsAddedAfter,
         isInternalSettingKey, getStoreSafeKeys, getGithubFullKeys,
         humanizeSettingKey, resolveSettingKey, applySettingAliases,
         isRetiredShippedId,

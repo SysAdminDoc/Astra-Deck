@@ -1470,6 +1470,22 @@ test('the update seed leaves everything that is not an upgrading profile alone',
     }
 });
 
+test('an update remembers the version it replaced, so the panel can count what is new', async () => {
+    const { SETTINGS_SEEN_VERSION_KEY } = require('../extension/core/persisted-domains.js');
+    const run = async (details, stored) => {
+        const bg = loadBackground();
+        if (stored) bg.getLocal()[SETTINGS_SEEN_VERSION_KEY] = stored;
+        bg.installedListener(details);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        return bg.getLocal()[SETTINGS_SEEN_VERSION_KEY];
+    };
+    assert.equal(await run({ reason: 'update', previousVersion: '4.114.0' }), '4.114.0');
+    assert.equal(await run({ reason: 'update', previousVersion: '4.114.0' }, '4.110.1'), '4.110.1',
+        'someone who never looked keeps the older version');
+    assert.equal(await run({ reason: 'install' }), undefined);
+    assert.equal(await run({ reason: 'chrome_update', previousVersion: '160.0' }), undefined);
+});
+
 test('the onboarding sentinel key names match between background and popup', () => {
     // A mismatch makes onboarding fire twice or never, and neither side would
     // fail on its own.

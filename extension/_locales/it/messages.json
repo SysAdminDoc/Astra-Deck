@@ -7713,6 +7713,15 @@
   "settingsInsightsUndoToasts": {
     "message": "Toast di annullamento"
   },
+  "settingsNewCountTpl": {
+    "message": "{count} nuove"
+  },
+  "settingsNewFilter": {
+    "message": "Nuove"
+  },
+  "settingsNewFilterTitle": {
+    "message": "Mostra solo le impostazioni aggiunte dall'ultima volta che hai guardato"
+  },
   "settingsPaneDescriptionFallback": {
     "message": "Regola il comportamento di questa parte di YouTube."
   },

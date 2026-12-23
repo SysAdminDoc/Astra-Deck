@@ -7759,6 +7759,15 @@
   "settingsInsightsUndoToasts": {
     "message": "Undo toasts"
   },
+  "settingsNewCountTpl": {
+    "message": "{count} new"
+  },
+  "settingsNewFilter": {
+    "message": "New"
+  },
+  "settingsNewFilterTitle": {
+    "message": "Show only settings added since you last looked"
+  },
   "settingsPaneDescriptionFallback": {
     "message": "Adjust how this part of YouTube behaves."
   },

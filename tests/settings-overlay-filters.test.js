@@ -732,7 +732,7 @@ function fakePanel(cards) {
 
 const DEEP_LINK_NAMES = [
     'DEEP_LINK_PREFIX', 'SETTING_KEY_SHAPE', '_requestedSettingKey', 'SETTING_KEY_HOMES', '_deepLinkFocus',
-    '_changedOnly', 'deepLinkedSettingKey', 'requestSettingFocus', 'openPanelToDeepLinkedSetting', 'landOnCard',
+    '_changedOnly', '_newOnly', 'deepLinkedSettingKey', 'requestSettingFocus', 'openPanelToDeepLinkedSetting', 'landOnCard',
     'focusDeepLinkTarget'
 ];
 

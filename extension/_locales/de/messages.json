@@ -7713,6 +7713,15 @@
   "settingsInsightsUndoToasts": {
     "message": "Rückgängig-Toasts"
   },
+  "settingsNewCountTpl": {
+    "message": "{count} neu"
+  },
+  "settingsNewFilter": {
+    "message": "Neu"
+  },
+  "settingsNewFilterTitle": {
+    "message": "Nur Einstellungen anzeigen, die seit deinem letzten Blick dazugekommen sind"
+  },
   "settingsPaneDescriptionFallback": {
     "message": "Passe an, wie dieser Teil von YouTube funktioniert."
   },

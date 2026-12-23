@@ -7713,6 +7713,15 @@
   "settingsInsightsUndoToasts": {
     "message": "실행 취소 알림"
   },
+  "settingsNewCountTpl": {
+    "message": "새 설정 {count}개"
+  },
+  "settingsNewFilter": {
+    "message": "새 설정"
+  },
+  "settingsNewFilterTitle": {
+    "message": "마지막으로 확인한 뒤 추가된 설정만 표시"
+  },
   "settingsPaneDescriptionFallback": {
     "message": "YouTube의 이 부분이 작동하는 방식을 조정합니다."
   },

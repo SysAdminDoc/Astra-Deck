@@ -1148,8 +1148,24 @@ async function _seedLookDefaultsOnUpdate(details) {
     return true;
 }
 
+// The settings panel counts the settings added since the version in this key and
+// moves it when the user looks at them. The version being replaced is only known
+// here, so a panel that was never opened before the update still has a start.
+const SETTINGS_SEEN_VERSION_KEY = 'ytkit_settings_seen_version';
+
+async function _rememberVersionBeforeUpdate(details) {
+    if (details?.reason !== 'update' || typeof details.previousVersion !== 'string') return false;
+    const stored = await callExtensionApi(ext.storage.local, 'get', [SETTINGS_SEEN_VERSION_KEY]);
+    if (typeof stored?.[SETTINGS_SEEN_VERSION_KEY] === 'string') return false;
+    await callExtensionApi(ext.storage.local, 'set', { [SETTINGS_SEEN_VERSION_KEY]: details.previousVersion });
+    return true;
+}
+
 if (ext.runtime?.onInstalled?.addListener) {
     ext.runtime.onInstalled.addListener((details) => {
+        void _rememberVersionBeforeUpdate(details).catch(() => {
+            void _recordSwLifecycle('settings-seen-version-failed');
+        });
         void _seedLookDefaultsOnUpdate(details).catch(() => {
             void _recordSwLifecycle('look-defaults-seed-failed');
         });

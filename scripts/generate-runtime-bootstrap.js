@@ -26,7 +26,6 @@ const SELECTOR_PACK_BUNDLE_PATH = path.join(ROOT, 'extension', SELECTOR_PACK_BUN
 const FEATURE_SETTINGS = Object.freeze({
     'features/video-filters/index.js': ['videoVisualFilters', 'photosensitiveFlashProtection'],
     'features/blue-light-filter/index.js': ['blueLightFilter'],
-    'features/theme-css/index.js': ['colorTheme', 'oledTheme', 'themeAccentColor'],
 });
 
 // Modules nothing needs until the user asks for them. They never load at

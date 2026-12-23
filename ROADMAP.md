@@ -15,13 +15,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Two off-by-default switches. One keeps sections open in the old order, one sorts subscribed channels by name. Both work after navigation and leave keyboard focus order intact.
   Complexity: M
 
-- [ ] P2: Add a "New since your last version" filter
-  Why: Updates add settings nobody hears about.
-  Evidence: All 513 settings carry a `since` version that no screen reads. FrankerFaceZ marks unseen settings the same way.
-  Touches: `extension/features/settings-panel/index.js`, `extension/core/persisted-domains.js`, 11 locales.
-  Acceptance: After an update the panel shows a count and a filter for settings newer than the last version seen. Opening the filter clears the count. New installs see none.
-  Complexity: S
-
 - [ ] P2: Notice when SponsorBlock, DeArrow or Return YouTube Dislike is also installed
   Why: Two copies skip, retitle and count on the same page, and nobody is told.
   Evidence: No detection exists in `extension/features/sponsorblock/`, `dearrow/` or `return-dislike/`. Dark Reader marks the page and checks for another copy's mark before it starts (`src/inject/dynamic-theme/index.ts`).

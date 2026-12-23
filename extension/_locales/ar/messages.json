@@ -7713,6 +7713,15 @@
   "settingsInsightsUndoToasts": {
     "message": "إشعارات التراجع"
   },
+  "settingsNewCountTpl": {
+    "message": "{count} جديدة"
+  },
+  "settingsNewFilter": {
+    "message": "الجديدة"
+  },
+  "settingsNewFilterTitle": {
+    "message": "إظهار الإعدادات المضافة منذ آخر مرة اطّلعت فيها فقط"
+  },
   "settingsPaneDescriptionFallback": {
     "message": "اضبط طريقة عمل هذا الجزء من YouTube."
   },

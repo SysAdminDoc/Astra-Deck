@@ -7713,6 +7713,15 @@
   "settingsInsightsUndoToasts": {
     "message": "撤销提示"
   },
+  "settingsNewCountTpl": {
+    "message": "新增 {count} 项"
+  },
+  "settingsNewFilter": {
+    "message": "新增"
+  },
+  "settingsNewFilterTitle": {
+    "message": "仅显示你上次查看之后新增的设置"
+  },
   "settingsPaneDescriptionFallback": {
     "message": "调整 YouTube 此部分的行为方式。"
   },

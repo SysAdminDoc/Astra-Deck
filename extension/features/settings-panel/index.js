@@ -1609,6 +1609,66 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
         // did I actually change", which is the question people ask before they
         // export a profile or report a bug.
         let _changedOnly = false;
+        // "New since you last looked". Updates add settings nobody hears about,
+        // so the ones newer than the version this person last looked at get a
+        // count and the same kind of filter. Opening it records the version;
+        // the list itself stays for as long as the page is open.
+        let _newOnly = false;
+        let _newSettingKeys = null;
+        let _newSettingsSeen = false;
+
+        function newSettingKeys() {
+            if (_newSettingKeys) return _newSettingKeys;
+            const domains = globalThis.YTKitCore?.persistedDomains;
+            const addedAfter = globalThis.__YTKIT_SETTINGS_SCHEMA__?.getSettingsAddedAfter;
+            if (!domains?.SETTINGS_SEEN_VERSION_KEY || !addedAfter) return new Set();
+            let seen = storageRead(domains.SETTINGS_SEEN_VERSION_KEY, null);
+            if (typeof seen !== 'string') {
+                // Nothing recorded the version before this one. The release note's
+                // key says how far back an older install goes; without that
+                // either, this is a new install and nothing is news to it.
+                const lastSeen = storageRead(domains.LAST_SEEN_VERSION_KEY, null);
+                seen = typeof lastSeen === 'string' ? lastSeen : YTKIT_VERSION;
+                storageWrite(domains.SETTINGS_SEEN_VERSION_KEY, seen);
+            }
+            _newSettingKeys = new Set(addedAfter(seen, YTKIT_VERSION));
+            return _newSettingKeys;
+        }
+
+        function cardIsNew(card) {
+            const listKey = getFeatureById(card?.dataset?.featureId)?._arrayKey;
+            return newSettingKeys().has(listKey || card?.dataset?.settingKey);
+        }
+
+        // The button is only there while the panel holds something new to show.
+        function paintNewFilter(panel) {
+            const button = panel?.querySelector('#ytkit-search-new');
+            if (!button) return;
+            const count = Array.from(panel.querySelectorAll('.ytkit-feature-card')).filter(cardIsNew).length;
+            if (count === 0) _newOnly = false;
+            button.hidden = count === 0;
+            button.setAttribute('aria-pressed', _newOnly ? 'true' : 'false');
+            button.classList.toggle('is-active', _newOnly);
+            const label = t('settingsNewFilter', 'New');
+            button.textContent = _newSettingsSeen ? label : `${label} ${count.toLocaleString(globalThis.YTKitCore?.formatLocale?.())}`;
+        }
+
+        function setChangedOnly(on, panel) {
+            _changedOnly = on;
+            const button = panel?.querySelector('#ytkit-search-changed');
+            button?.setAttribute('aria-pressed', on ? 'true' : 'false');
+            button?.classList.toggle('is-active', on);
+        }
+
+        // The two filters take turns: each click handler turns the other off.
+        function setNewOnly(on, panel) {
+            _newOnly = on;
+            if (on && !_newSettingsSeen) {
+                _newSettingsSeen = true;
+                storageWrite(globalThis.YTKitCore.persistedDomains.SETTINGS_SEEN_VERSION_KEY, YTKIT_VERSION);
+            }
+            paintNewFilter(panel);
+        }
 
         // A setting differs from what it shipped with. Compared by value first
         // because most settings are primitives, then structurally, because a
@@ -1854,11 +1914,11 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
                 || cardFor(getFeatureById(listSwitch()?.dataset.featureId)?.parentId);
             if (!card) return false;
 
-            // A search or the Changed filter can be hiding the card.
+            // A search or a filter can be hiding the card.
             const search = document.getElementById('ytkit-search');
-            if (_changedOnly) {
+            if (_changedOnly || _newOnly) {
                 if (search) search.value = '';
-                document.getElementById('ytkit-search-changed')?.click();
+                document.getElementById(_changedOnly ? 'ytkit-search-changed' : 'ytkit-search-new')?.click();
             } else if (search?.value) {
                 search.value = '';
                 if (typeof _panelSearchUpdater === 'function') _panelSearchUpdater('');
@@ -2489,18 +2549,35 @@ function buildSettingsPanel() {
         changedBtn.setAttribute('aria-pressed', _changedOnly ? 'true' : 'false');
         changedBtn.classList.toggle('is-active', _changedOnly);
         changedBtn.addEventListener('click', () => {
-            _changedOnly = !_changedOnly;
-            changedBtn.setAttribute('aria-pressed', _changedOnly ? 'true' : 'false');
-            changedBtn.classList.toggle('is-active', _changedOnly);
-            const activeSearch = document.getElementById('ytkit-search');
-            if (typeof _panelSearchUpdater === 'function') {
-                _panelSearchUpdater(activeSearch?.value || '', { preserveScroll: true });
-            }
+            setChangedOnly(!_changedOnly, panel);
+            if (_changedOnly && _newOnly) setNewOnly(false, panel);
+            refreshChangedFilterView();
         });
+        const newBtn = document.createElement('button');
+        newBtn.type = 'button';
+        newBtn.className = 'ytkit-search-changed';
+        newBtn.id = 'ytkit-search-new';
+        newBtn.title = t('settingsNewFilterTitle', 'Show only settings added since you last looked');
+        newBtn.hidden = true;
+        newBtn.addEventListener('click', () => {
+            setNewOnly(!_newOnly, panel);
+            if (_newOnly && _changedOnly) setChangedOnly(false, panel);
+            refreshChangedFilterView();
+        });
+        searchActions.appendChild(newBtn);
         searchActions.appendChild(changedBtn);
         searchActions.appendChild(searchClearBtn);
         appendSettingsSearchStatus(document, searchActions, t);
         searchContainer.appendChild(searchActions);
+        // The filters sit on top of the box, and how much of it they take
+        // depends on the language and on which of them are showing. Typed text
+        // stops short of them instead of running underneath.
+        if (typeof ResizeObserver === 'function') {
+            new ResizeObserver(([entry]) => {
+                const width = Math.ceil(entry.contentRect.width);
+                if (width) searchContainer.style.setProperty('--ytkit-search-room', `${width + 16}px`);
+            }).observe(searchActions);
+        }
         searchContainer.classList.add('ytkit-command-search');
         header.insertBefore(searchContainer, headerActions);
 
@@ -5568,10 +5645,13 @@ function buildSettingsPanel() {
         narrowPanelQuery?.addEventListener?.('change', placeSidebarTools);
 
         panel.appendChild(header);
+        // Before the release note, which stamps the version it falls back on.
+        newSettingKeys();
         const releaseNote = buildReleaseNote();
         if (releaseNote) panel.appendChild(releaseNote);
         panel.appendChild(body);
         panel.appendChild(footer);
+        paintNewFilter(panel);
 
         document.body.appendChild(overlay);
         document.body.appendChild(panel);
@@ -5600,6 +5680,7 @@ function buildSettingsPanel() {
                 #ytkit-settings-panel[dir="rtl"] .ytkit-command-search .ytkit-search-actions { right: auto !important; left: 8px !important; }
                 #ytkit-settings-panel[dir="rtl"] .ytkit-command-search .ytkit-search-meta { right: auto !important; left: auto !important; }
                 #ytkit-settings-panel[dir="rtl"] .ytkit-command-search .ytkit-search-input { padding: 0 44px 0 78px !important; }
+                #ytkit-settings-panel[dir="rtl"] .ytkit-command-search .ytkit-search-input { padding-left: var(--ytkit-search-room, 78px) !important; }
                 #ytkit-settings-panel[dir="rtl"] .ytkit-feature-card { text-align: right; }
             `, 'ytkit-rtl-panel', true);
         }
@@ -6527,17 +6608,18 @@ function attachUIEventListeners() {
             allNavBtns.forEach(btn => btn.classList.remove('ytkit-search-empty-nav'));
             showBestMatches([]);
 
-            if (!query && _changedOnly) {
+            const keepCard = _changedOnly ? cardDiffersFromDefault : _newOnly ? cardIsNew : null;
+            if (!query && keepCard) {
                 const searchClearBtn = doc.getElementById('ytkit-search-clear');
                 if (searchClearBtn) searchClearBtn.hidden = true;
-                // No query, but the changed-only toggle is on. Same one-pass
+                // No query, but one of the two filters is on. Same one-pass
                 // rule as the search branch below, minus the highlighting.
-                let changedCount = 0;
+                let keptCount = 0;
                 allCards.forEach((card) => {
-                    const keep = cardDiffersFromDefault(card);
+                    const keep = keepCard(card);
                     card.hidden = !keep;
                     if (keep) {
-                        changedCount += 1;
+                        keptCount += 1;
                         card.dataset.searchMatched = 'true';
                     }
                 });
@@ -6549,6 +6631,14 @@ function attachUIEventListeners() {
                     const visible = Array.from(sub.querySelectorAll('.ytkit-feature-card'))
                         .some((card) => !card.hidden);
                     sub.hidden = !visible;
+                    // A new option under a feature that's off can't be used
+                    // yet, so the feature it belongs to is shown with it.
+                    const parentCard = _newOnly && visible
+                        && doc.querySelector(`.ytkit-feature-card[data-feature-id="${sub.dataset.parentId}"]`);
+                    if (parentCard?.hidden) {
+                        parentCard.hidden = false;
+                        parentCard.classList.add('ytkit-search-context-card');
+                    }
                     setSubFeatureAvailability(sub, !!appState.settings[sub.dataset.parentId]);
                 });
                 doc.querySelectorAll('.ytkit-feature-section').forEach((section) => {
@@ -6570,15 +6660,19 @@ function attachUIEventListeners() {
                 });
                 const searchMetaEl = doc.getElementById('ytkit-search-count');
                 if (searchMetaEl) {
-                    searchMetaEl.textContent = changedCount > 0
-                        ? t('settingsChangedCountTpl', '{count} changed').replace('{count}', String(changedCount))
-                        : t('settingsChangedNone', 'Nothing changed');
+                    if (_newOnly) {
+                        searchMetaEl.textContent = t('settingsNewCountTpl', '{count} new').replace('{count}', String(keptCount));
+                    } else {
+                        searchMetaEl.textContent = keptCount > 0
+                            ? t('settingsChangedCountTpl', '{count} changed').replace('{count}', String(keptCount))
+                            : t('settingsChangedNone', 'Nothing changed');
+                    }
                 }
                 const searchState = doc.getElementById('ytkit-search-state');
                 const searchStateTitle = doc.getElementById('ytkit-search-state-title');
                 const searchStateCopy = doc.getElementById('ytkit-search-state-copy');
                 if (searchState && searchStateTitle && searchStateCopy) {
-                    if (changedCount === 0) {
+                    if (keptCount === 0) {
                         searchState.hidden = false;
                         searchState.classList.add('is-empty');
                         searchStateTitle.textContent = t('settingsChangedNone', 'Nothing changed');
@@ -6645,11 +6739,11 @@ function attachUIEventListeners() {
 
             loadEnglishMessages();
             // Both filters, one pass. A card has to satisfy the query AND the
-            // changed-only toggle, or the two disagree about display and
+            // Changed or New toggle, or the two disagree about display and
             // whichever ran last wins.
             const found = rankSettingSearch(Array.from(allCards, searchEntryFor), rawQuery)
                 .map((match) => match.item)
-                .filter((card) => !_changedOnly || cardDiffersFromDefault(card));
+                .filter((card) => !keepCard || keepCard(card));
             const matchCount = found.length;
             showBestMatches(matchCount > BEST_MATCHES ? found.slice(0, BEST_MATCHES) : []);
             allCards.forEach((card) => { card.hidden = true; });
