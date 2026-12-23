@@ -1876,6 +1876,9 @@
   "dwBreakMessageTplOther": {
     "message": "Llevas {minutes} minutos viendo vídeos. Descansa la vista, estírate o aparta la mirada de la pantalla un momento antes de continuar."
   },
+  "dwBreakResumeButton": {
+    "message": "Reanudar video"
+  },
   "dwBreakTitle": {
     "message": "Tómate un descanso"
   },
@@ -1896,6 +1899,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "Límite diario alcanzado"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "{minutes} min de Shorts"
   },
   "dwShortsHardBlockHint": {
     "message": "Este bloqueo total se restablece en tu próxima medianoche local."
@@ -1918,7 +1924,10 @@
   "dwShortsSnoozeButton": {
     "message": "Posponer 5 minutos"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "Hoy viste {minutes} minuto de Shorts. Tómate un descanso o pospón el guardián cinco minutos más."
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "Hoy viste {minutes} minutos de Shorts. Tómate un descanso o pospón el guardián cinco minutos más."
   },
   "emptyNoMatch": {
@@ -2002,6 +2011,12 @@
   "failureCauseAuth": {
     "message": "Se rechazaron las credenciales. Revisa la clave en Ajustes y vuelve a intentarlo."
   },
+  "failureCauseAiRequest": {
+    "message": "El servicio de IA rechazó la solicitud. Revisa el nombre del modelo y la dirección en Ajustes e inténtalo de nuevo."
+  },
+  "failureCauseAiAnswer": {
+    "message": "El modelo de IA envió una respuesta que no se pudo usar. Inténtalo de nuevo o elige otro modelo."
+  },
   "failureCauseBadData": {
     "message": "No se pudieron leer los datos. Revisa el archivo e inténtalo de nuevo."
   },
@@ -2019,6 +2034,9 @@
   },
   "failureCauseNotFound": {
     "message": "No se encontró ese elemento. Puede que se haya movido o eliminado."
+  },
+  "failureCauseNoTranscript": {
+    "message": "No se encontró ninguna transcripción para este video. Prueba un video con subtítulos o recarga la página."
   },
   "failureCauseOffline": {
     "message": "Tu dispositivo parece estar sin conexión. Vuelve a conectarte e inténtalo de nuevo."
@@ -9282,6 +9300,9 @@
   },
   "transcriptQaFailed": {
     "message": "No se pudo responder la pregunta sobre la transcripción."
+  },
+  "transcriptQaLoadFailed": {
+    "message": "No se pudo cargar la transcripción."
   },
   "transcriptQaHistory": {
     "message": "Historial de preguntas sobre la transcripción"

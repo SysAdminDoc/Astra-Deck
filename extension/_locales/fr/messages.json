@@ -1876,6 +1876,9 @@
   "dwBreakMessageTplOther": {
     "message": "Vous regardez depuis {minutes} minutes. Reposez vos yeux, étirez-vous ou détournez le regard de l’écran un instant avant de continuer."
   },
+  "dwBreakResumeButton": {
+    "message": "Reprendre la vidéo"
+  },
   "dwBreakTitle": {
     "message": "Faites une pause"
   },
@@ -1896,6 +1899,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "Limite quotidien atteint"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "{minutes} min de Shorts"
   },
   "dwShortsHardBlockHint": {
     "message": "Ce blocage se réinitialise à votre prochain minuit local."
@@ -1918,7 +1924,10 @@
   "dwShortsSnoozeButton": {
     "message": "Reporter de 5 minutes"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "Vous avez regardé {minutes} minute de Shorts aujourd’hui. Faites une pause, ou reportez la garde de cinq minutes supplémentaires."
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "Vous avez regardé {minutes} minutes de Shorts aujourd’hui. Faites une pause, ou reportez la garde de cinq minutes supplémentaires."
   },
   "emptyNoMatch": {
@@ -2002,6 +2011,12 @@
   "failureCauseAuth": {
     "message": "Les identifiants ont été refusés. Vérifiez la clé dans les Paramètres, puis réessayez."
   },
+  "failureCauseAiRequest": {
+    "message": "Le service d’IA a refusé la demande. Vérifiez le nom du modèle et l’adresse dans les Paramètres, puis réessayez."
+  },
+  "failureCauseAiAnswer": {
+    "message": "Le modèle d’IA a envoyé une réponse inutilisable. Réessayez ou choisissez un autre modèle."
+  },
   "failureCauseBadData": {
     "message": "Les données n’ont pas pu être lues. Vérifiez le fichier, puis réessayez."
   },
@@ -2019,6 +2034,9 @@
   },
   "failureCauseNotFound": {
     "message": "Cet élément est introuvable. Il a peut-être été déplacé ou supprimé."
+  },
+  "failureCauseNoTranscript": {
+    "message": "Aucune transcription n’a été trouvée pour cette vidéo. Essayez une vidéo avec des sous-titres ou rechargez la page."
   },
   "failureCauseOffline": {
     "message": "Votre appareil semble hors ligne. Reconnectez-vous, puis réessayez."
@@ -9282,6 +9300,9 @@
   },
   "transcriptQaFailed": {
     "message": "La question sur la transcription n’a pas pu être traitée."
+  },
+  "transcriptQaLoadFailed": {
+    "message": "La transcription n’a pas pu être chargée."
   },
   "transcriptQaHistory": {
     "message": "Historique des questions sur la transcription"

@@ -1876,6 +1876,9 @@
   "dwBreakMessageTplOther": {
     "message": "تشاهد منذ {minutes} دقيقة. أرح عينيك وتمدد أو انظر بعيدًا عن الشاشة قليلًا قبل المتابعة."
   },
+  "dwBreakResumeButton": {
+    "message": "متابعة الفيديو"
+  },
   "dwBreakTitle": {
     "message": "خذ استراحة"
   },
@@ -1896,6 +1899,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "تم بلوغ الحد اليومي"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "{minutes} دقيقة من Shorts"
   },
   "dwShortsHardBlockHint": {
     "message": "يُعاد ضبط هذا الحظر عند منتصف الليل التالي بتوقيتك المحلي."
@@ -1918,7 +1924,10 @@
   "dwShortsSnoozeButton": {
     "message": "غفوة 5 دقائق"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "لقد شاهدت {minutes} دقيقة من Shorts اليوم. خذ استراحة، أو أوقف الحارس مؤقتاً لخمس دقائق أخرى."
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "لقد شاهدت {minutes} دقيقة من Shorts اليوم. خذ استراحة، أو أوقف الحارس مؤقتاً لخمس دقائق أخرى."
   },
   "emptyNoMatch": {
@@ -2002,6 +2011,12 @@
   "failureCauseAuth": {
     "message": "تم رفض بيانات الاعتماد. تحقّق من المفتاح في الإعدادات ثم حاول مرة أخرى."
   },
+  "failureCauseAiRequest": {
+    "message": "رفضت خدمة الذكاء الاصطناعي الطلب. تحقّق من اسم النموذج والعنوان في الإعدادات ثم حاول مرة أخرى."
+  },
+  "failureCauseAiAnswer": {
+    "message": "أرسل نموذج الذكاء الاصطناعي إجابة لا يمكن استخدامها. حاول مرة أخرى أو اختر نموذجًا آخر."
+  },
   "failureCauseBadData": {
     "message": "تعذّرت قراءة البيانات. تحقّق من الملف ثم حاول مرة أخرى."
   },
@@ -2019,6 +2034,9 @@
   },
   "failureCauseNotFound": {
     "message": "لم يتم العثور على هذا العنصر. ربما تم نقله أو حذفه."
+  },
+  "failureCauseNoTranscript": {
+    "message": "لم يتم العثور على نص لهذا الفيديو. جرّب فيديو به ترجمة أو أعد تحميل الصفحة."
   },
   "failureCauseOffline": {
     "message": "يبدو أن جهازك غير متصل. أعد الاتصال ثم حاول مرة أخرى."
@@ -9282,6 +9300,9 @@
   },
   "transcriptQaFailed": {
     "message": "تعذر الرد على السؤال المتعلق بالنص."
+  },
+  "transcriptQaLoadFailed": {
+    "message": "تعذر تحميل النص."
   },
   "transcriptQaHistory": {
     "message": "سجل أسئلة وأجوبة النص"

@@ -1887,6 +1887,9 @@
   "dwBreakMessageTplOther": {
     "message": "You have been watching for {minutes} minutes. Rest your eyes, stretch, or look away from the screen for a moment before continuing."
   },
+  "dwBreakResumeButton": {
+    "message": "Resume Video"
+  },
   "dwBreakTitle": {
     "message": "Take a Break"
   },
@@ -1907,6 +1910,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "Daily Limit Reached"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "{minutes} Min Shorts"
   },
   "dwShortsHardBlockHint": {
     "message": "This hard block resets at your next local midnight."
@@ -1929,7 +1935,10 @@
   "dwShortsSnoozeButton": {
     "message": "Snooze 5 Minutes"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "You have watched {minutes} minute of Shorts today. Take a break, or snooze the guard for five more minutes."
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "You have watched {minutes} minutes of Shorts today. Take a break, or snooze the guard for five more minutes."
   },
   "emptyNoMatch": {
@@ -2013,6 +2022,12 @@
   "failureCauseAuth": {
     "message": "The credentials were rejected. Check the key in Settings, then retry."
   },
+  "failureCauseAiRequest": {
+    "message": "The AI service turned the request down. Check the model name and address in Settings, then try again."
+  },
+  "failureCauseAiAnswer": {
+    "message": "The AI model sent an answer that could not be used. Try again, or pick a different model."
+  },
   "failureCauseBadData": {
     "message": "The data could not be read. Check the file, then try again."
   },
@@ -2030,6 +2045,9 @@
   },
   "failureCauseNotFound": {
     "message": "That item was not found. It may have moved or been removed."
+  },
+  "failureCauseNoTranscript": {
+    "message": "No transcript was found for this video. Try a video with captions, or reload the page."
   },
   "failureCauseOffline": {
     "message": "Your device looks offline. Reconnect, then try again."
@@ -9399,6 +9417,9 @@
   },
   "transcriptQaFailed": {
     "message": "The transcript question could not be answered."
+  },
+  "transcriptQaLoadFailed": {
+    "message": "The transcript could not be loaded."
   },
   "transcriptQaHistory": {
     "message": "Transcript Q&A history"

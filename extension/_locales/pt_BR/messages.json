@@ -1876,6 +1876,9 @@
   "dwBreakMessageTplOther": {
     "message": "Você está assistindo há {minutes} minutos. Descanse os olhos, alongue-se ou desvie o olhar da tela por um momento antes de continuar."
   },
+  "dwBreakResumeButton": {
+    "message": "Retomar vídeo"
+  },
   "dwBreakTitle": {
     "message": "Faça uma pausa"
   },
@@ -1896,6 +1899,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "Limite diário atingido"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "{minutes} min de Shorts"
   },
   "dwShortsHardBlockHint": {
     "message": "Este bloqueio total é redefinido na sua próxima meia-noite local."
@@ -1918,7 +1924,10 @@
   "dwShortsSnoozeButton": {
     "message": "Adiar 5 minutos"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "Você assistiu a {minutes} minuto de Shorts hoje. Faça uma pausa ou adie a proteção por mais cinco minutos."
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "Você assistiu a {minutes} minutos de Shorts hoje. Faça uma pausa ou adie a proteção por mais cinco minutos."
   },
   "emptyNoMatch": {
@@ -2002,6 +2011,12 @@
   "failureCauseAuth": {
     "message": "As credenciais foram recusadas. Verifique a chave nas Configurações e tente novamente."
   },
+  "failureCauseAiRequest": {
+    "message": "O serviço de IA recusou a solicitação. Verifique o nome do modelo e o endereço nas Configurações e tente novamente."
+  },
+  "failureCauseAiAnswer": {
+    "message": "O modelo de IA enviou uma resposta que não pôde ser usada. Tente novamente ou escolha outro modelo."
+  },
   "failureCauseBadData": {
     "message": "Não foi possível ler os dados. Verifique o arquivo e tente novamente."
   },
@@ -2019,6 +2034,9 @@
   },
   "failureCauseNotFound": {
     "message": "Esse item não foi encontrado. Ele pode ter sido movido ou removido."
+  },
+  "failureCauseNoTranscript": {
+    "message": "Nenhuma transcrição foi encontrada para este vídeo. Tente um vídeo com legendas ou recarregue a página."
   },
   "failureCauseOffline": {
     "message": "Seu dispositivo parece estar off-line. Reconecte e tente novamente."
@@ -9282,6 +9300,9 @@
   },
   "transcriptQaFailed": {
     "message": "Não foi possível responder à pergunta sobre a transcrição."
+  },
+  "transcriptQaLoadFailed": {
+    "message": "Não foi possível carregar a transcrição."
   },
   "transcriptQaHistory": {
     "message": "Histórico de perguntas sobre a transcrição"

@@ -157,7 +157,7 @@ function makeFeature(options = {}) {
         },
         STORAGE_KEYS: { aiTranscriptQa: 'ytkit-ai-transcript-qa' },
         DiagnosticLog: { record() {} },
-        failureText: (_context, _error, _key, fallback) => fallback,
+        failureText: options.failureText || ((_context, _error, _key, fallback) => fallback),
         injectStyle: (css) => { styles.push(css); return fakeNode(); },
         getFeatureById: (id) => (id === 'aiVideoSummary' ? remote : null)
     });
@@ -184,6 +184,8 @@ test('Transcript Q&A renders a localized modal with live status and citation lin
     assert.equal(fixture.feature._history.getAttribute('role'), 'log');
     assert.equal(fixture.feature._history.getAttribute('aria-live'), 'polite');
     assert.equal(byClass(dialog, 'ytkit-ai-qa-empty').length, 1);
+    assert.equal(byClass(dialog, 'ytkit-ai-qa-meta')[0].textContent, 'en · chrome-on-device/prompt-api',
+        'the line names the language and the model, not our prompt version');
 
     fixture.feature._input.value = 'What is the central finding?';
     await fixture.feature._askQuestion();
@@ -308,6 +310,16 @@ test('a refused modal still leaves a working panel', async () => {
     feature._closePanel();
     assert.ok(!doc.dialogEvents.includes('close'), 'a dialog that never opened is not closed');
     assert.ok(doc.dialogEvents.includes('remove'), 'it still leaves the document');
+});
+
+test('a transcript that won\'t load isn\'t reported as a question that failed', async () => {
+    const { feature } = makeFeature({
+        failureText: (_context, _error, key) => require('../../extension/_locales/en/messages.json')[key].message
+    });
+    feature._fetchTranscript = async () => { throw new Error('no captions'); };
+    feature._openQaPanel();
+    await settle();
+    assert.equal(feature._status.textContent, 'The transcript could not be loaded.');
 });
 
 test('Transcript Q&A busy state keeps controls and Escape inside the modal', async () => {

@@ -102,21 +102,29 @@
         ].join('\n');
     }
 
+    // The model answered, just not in a shape the summary or Q&A can use. The
+    // code is what names that to the reader (core/failure-copy.js).
+    function unusableAnswer(message) {
+        const error = new Error(message);
+        error.code = 'AI_ANSWER_UNUSABLE';
+        return error;
+    }
+
     function extractJsonObject(value) {
         const text = String(value || '').trim().slice(0, 2_000_000);
         const unfenced = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
         const start = unfenced.indexOf('{');
         const end = unfenced.lastIndexOf('}');
-        if (start < 0 || end <= start) throw new Error('AI provider returned no summary JSON object.');
+        if (start < 0 || end <= start) throw unusableAnswer('AI provider returned no summary JSON object.');
         return JSON.parse(unfenced.slice(start, end + 1));
     }
 
     function parseSummaryResponse(value, cues) {
         let payload;
         try { payload = extractJsonObject(value); }
-        catch (error) { throw new Error(`AI summary validation failed: ${error.message}`); }
+        catch (error) { throw unusableAnswer(`AI summary validation failed: ${error.message}`); }
         if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-            throw new Error('AI summary validation failed: the response must be an object.');
+            throw unusableAnswer('AI summary validation failed: the response must be an object.');
         }
         const validIds = new Set((Array.isArray(cues) ? cues : []).map((cue) => cue?.id).filter(Boolean));
         let invalidCitationCount = 0;
@@ -151,8 +159,8 @@
             citations: tldrCitations
         };
         const citationCount = bullets.reduce((sum, item) => sum + item.citations.length, 0) + tldr.citations.length;
-        if (!summary || !bullets.length) throw new Error('AI summary validation failed: summary and bullet content are required.');
-        if (!citationCount) throw new Error('AI summary validation failed: no citation mapped to a real transcript cue.');
+        if (!summary || !bullets.length) throw unusableAnswer('AI summary validation failed: summary and bullet content are required.');
+        if (!citationCount) throw unusableAnswer('AI summary validation failed: no citation mapped to a real transcript cue.');
         return Object.freeze({ summary, bullets: Object.freeze(bullets), tldr: Object.freeze(tldr), invalidCitationCount });
     }
 
@@ -458,9 +466,9 @@
     function parseQaResponse(value, cues) {
         let payload;
         try { payload = extractJsonObject(value); }
-        catch (error) { throw new Error(`Transcript Q&A validation failed: ${error.message}`); }
+        catch (error) { throw unusableAnswer(`Transcript Q&A validation failed: ${error.message}`); }
         if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-            throw new Error('Transcript Q&A validation failed: the response must be an object.');
+            throw unusableAnswer('Transcript Q&A validation failed: the response must be an object.');
         }
         const validIds = new Set((Array.isArray(cues) ? cues : []).map((cue) => cue?.id).filter(Boolean));
         let invalidCitationCount = 0;
@@ -486,7 +494,7 @@
             .filter((claim) => claim.text && claim.citations.length);
         const notFound = payload.notFound === true && claims.length === 0;
         if (!claims.length && !notFound) {
-            throw new Error('Transcript Q&A validation failed: no claim cited a real transcript cue.');
+            throw unusableAnswer('Transcript Q&A validation failed: no claim cited a real transcript cue.');
         }
         return Object.freeze({
             claims: Object.freeze(claims),

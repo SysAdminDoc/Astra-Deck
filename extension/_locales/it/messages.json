@@ -1876,6 +1876,9 @@
   "dwBreakMessageTplOther": {
     "message": "Stai guardando da {minutes} minuti. Riposa gli occhi, fai stretching o distogli lo sguardo dallo schermo per un momento prima di continuare."
   },
+  "dwBreakResumeButton": {
+    "message": "Riprendi il video"
+  },
   "dwBreakTitle": {
     "message": "Fai una pausa"
   },
@@ -1896,6 +1899,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "Limite giornaliero raggiunto"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "{minutes} min di Shorts"
   },
   "dwShortsHardBlockHint": {
     "message": "Questo blocco totale si azzera alla prossima mezzanotte locale."
@@ -1918,7 +1924,10 @@
   "dwShortsSnoozeButton": {
     "message": "Posticipa di 5 minuti"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "Oggi hai guardato {minutes} minuto di Shorts. Fai una pausa, oppure posticipa la guardia di altri cinque minuti."
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "Oggi hai guardato {minutes} minuti di Shorts. Fai una pausa, oppure posticipa la guardia di altri cinque minuti."
   },
   "emptyNoMatch": {
@@ -2002,6 +2011,12 @@
   "failureCauseAuth": {
     "message": "Le credenziali sono state rifiutate. Controlla la chiave nelle Impostazioni e riprova."
   },
+  "failureCauseAiRequest": {
+    "message": "Il servizio di IA ha rifiutato la richiesta. Controlla il nome del modello e l’indirizzo nelle Impostazioni e riprova."
+  },
+  "failureCauseAiAnswer": {
+    "message": "Il modello di IA ha inviato una risposta inutilizzabile. Riprova o scegli un altro modello."
+  },
   "failureCauseBadData": {
     "message": "Non è stato possibile leggere i dati. Controlla il file e riprova."
   },
@@ -2019,6 +2034,9 @@
   },
   "failureCauseNotFound": {
     "message": "Elemento non trovato. Potrebbe essere stato spostato o rimosso."
+  },
+  "failureCauseNoTranscript": {
+    "message": "Nessuna trascrizione trovata per questo video. Prova un video con i sottotitoli o ricarica la pagina."
   },
   "failureCauseOffline": {
     "message": "Il dispositivo sembra offline. Riconnettiti e riprova."
@@ -9282,6 +9300,9 @@
   },
   "transcriptQaFailed": {
     "message": "Non è stato possibile rispondere alla domanda sulla trascrizione."
+  },
+  "transcriptQaLoadFailed": {
+    "message": "Non è stato possibile caricare la trascrizione."
   },
   "transcriptQaHistory": {
     "message": "Cronologia delle domande sulla trascrizione"

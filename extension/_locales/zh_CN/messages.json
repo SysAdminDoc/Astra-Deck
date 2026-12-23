@@ -1876,6 +1876,9 @@
   "dwBreakMessageTplOther": {
     "message": "你已连续观看 {minutes} 分钟。继续之前，让眼睛休息一下，活动活动身体，或暂时看向屏幕之外。"
   },
+  "dwBreakResumeButton": {
+    "message": "继续播放视频"
+  },
   "dwBreakTitle": {
     "message": "休息一下"
   },
@@ -1896,6 +1899,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "已达到每日上限"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "Shorts {minutes} 分钟"
   },
   "dwShortsHardBlockHint": {
     "message": "此强制屏蔽将在你本地时间的下一个午夜重置。"
@@ -1918,7 +1924,10 @@
   "dwShortsSnoozeButton": {
     "message": "暂停 5 分钟"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "你今天已观看 {minutes} 分钟的 Shorts。休息一下，或将守卫再暂停五分钟。"
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "你今天已观看 {minutes} 分钟的 Shorts。休息一下，或将守卫再暂停五分钟。"
   },
   "emptyNoMatch": {
@@ -2002,6 +2011,12 @@
   "failureCauseAuth": {
     "message": "凭据被拒绝。请在设置中检查密钥后再试。"
   },
+  "failureCauseAiRequest": {
+    "message": "AI 服务拒绝了请求。请在设置中检查模型名称和地址后再试。"
+  },
+  "failureCauseAiAnswer": {
+    "message": "AI 模型返回的回答无法使用。请重试或选择其他模型。"
+  },
   "failureCauseBadData": {
     "message": "无法读取数据。请检查文件后再试。"
   },
@@ -2019,6 +2034,9 @@
   },
   "failureCauseNotFound": {
     "message": "未找到该项目。它可能已被移动或删除。"
+  },
+  "failureCauseNoTranscript": {
+    "message": "未找到此视频的转录。请尝试有字幕的视频或重新加载页面。"
   },
   "failureCauseOffline": {
     "message": "设备似乎已离线。请重新连接后再试。"
@@ -9282,6 +9300,9 @@
   },
   "transcriptQaFailed": {
     "message": "无法回答该转录问题。"
+  },
+  "transcriptQaLoadFailed": {
+    "message": "无法加载转录。"
   },
   "transcriptQaHistory": {
     "message": "转录问答历史记录"

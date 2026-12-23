@@ -33761,7 +33761,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             async _fetchTranscript(videoId, options = {}) {
                 const result = await TranscriptService.fetchTranscript(videoId, { signal: options.signal });
                 if (result?.status !== 'ready' || !result.segments?.length) {
-                    throw new Error('No captions are available for this video.');
+                    const error = new Error('No captions are available for this video.');
+                    error.code = 'TRANSCRIPT_MISSING';
+                    throw error;
                 }
                 const artifactService = globalThis.YTKitCore?.aiSummaryArtifacts;
                 if (!artifactService) throw new Error('AI summary artifact service is unavailable. Reload Astra Deck.');
@@ -33948,8 +33950,17 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         open.type = 'button';
                         open.className = 'ytkit-aisum-library-open';
                         const date = new Intl.DateTimeFormat(globalThis.YTKitCore?.formatLocale?.(), { dateStyle: 'medium' }).format(new Date(artifact.generatedAt));
-                        // i18n-static: artifact title and a date
-                        open.textContent = `${artifact.title} · ${date}`;
+                        // The title is the half that gives way. Cutting the line as
+                        // one string took the date first, and the date is what tells
+                        // two saves of one video apart.
+                        const openTitle = document.createElement('span');
+                        openTitle.className = 'ytkit-aisum-library-title';
+                        openTitle.textContent = artifact.title;
+                        const openDate = document.createElement('span');
+                        openDate.className = 'ytkit-aisum-library-date';
+                        // i18n-static: a separator and a date
+                        openDate.textContent = ` · ${date}`;
+                        open.append(openTitle, openDate);
                         open.addEventListener('click', () => this._renderArtifact(artifact));
                         const remove = document.createElement('button');
                         remove.type = 'button';
@@ -34253,11 +34264,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         box-shadow: 0 10px 40px rgba(0,0,0,0.6);
                     }
                     .ytkit-aisum-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-                    .ytkit-aisum-head h3 { margin: 0; color: #f5c2e7; font-size: 16px; }
+                    .ytkit-aisum-head h3 { margin: 0; color: #f8fafc; font-size: 16px; }
                     .ytkit-aisum-close { min-width:36px; min-height:36px; background: transparent; border: none; color: #cdd6f4; font-size: 20px; cursor: pointer; }
                     .ytkit-aisum-content h4{margin:0 0 4px;color:#fff;font-size:15px}.ytkit-aisum-meta{margin:0 0 12px;color:#bac2de;font-size:11px}.ytkit-aisum-overview{margin:0 0 12px}.ytkit-aisum-bullets{display:grid;gap:8px;margin:0 0 12px;padding-left:20px}.ytkit-aisum-bullets li{padding-left:2px}.ytkit-aisum-citations{display:inline-flex;gap:5px;margin-left:7px;vertical-align:baseline}.ytkit-aisum-citation{display:inline-flex;padding:2px 6px;border:1px solid #585b70;border-radius:6px;color:#89b4fa;text-decoration:none;font:700 11px/1.3 system-ui}.ytkit-aisum-tldr{margin:12px 0;padding:10px;border-left:3px solid #cba6f7;background:rgba(203,166,247,.08)}
-                    .ytkit-aisum-actions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.ytkit-aisum-actions button,.ytkit-aisum-library-row button{min-height:36px;padding:7px 10px;border:1px solid #585b70;border-radius:6px;background:#313244;color:#cdd6f4;font-weight:700;cursor:pointer}.ytkit-aisum-actions .ytkit-aisum-delete,.ytkit-aisum-library-row .ytkit-aisum-delete{color:#fecaca;border-color:#7f1d1d}.ytkit-aisum-library{margin-top:12px;border-top:1px solid #45475a;padding-top:10px}.ytkit-aisum-library summary{min-height:36px;cursor:pointer;font-weight:700}.ytkit-aisum-search{box-sizing:border-box;width:100%;min-height:40px;margin:8px 0;padding:8px 10px;border:1px solid #585b70;border-radius:6px;background:#11111b;color:#cdd6f4}.ytkit-aisum-library-results{display:grid;gap:6px}.ytkit-aisum-library-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.ytkit-aisum-library-open{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ytkit-aisum-empty,.ytkit-aisum-status{color:#bac2de}.ytkit-aisum-status--error{color:#fca5a5}.ytkit-aisum-actions button:hover,.ytkit-aisum-library-row button:hover{background:#45475a}.ytkit-aisum-citation:hover{background:rgba(137,180,250,.14)}
-                    .ytkit-aisum-panel :focus-visible{outline:3px solid #89b4fa;outline-offset:2px}html:not([dark]) .ytkit-aisum-panel{background:#fff;color:#1f2937;border-color:#cbd5e1}html:not([dark]) .ytkit-aisum-content h4{color:#111827}html:not([dark]) .ytkit-aisum-meta,html:not([dark]) .ytkit-aisum-empty,html:not([dark]) .ytkit-aisum-status{color:#4b5563}html:not([dark]) .ytkit-aisum-actions button,html:not([dark]) .ytkit-aisum-library-row button,html:not([dark]) .ytkit-aisum-search{background:#f8fafc;color:#1f2937;border-color:#94a3b8}html:not([dark]) .ytkit-aisum-actions button:hover,html:not([dark]) .ytkit-aisum-library-row button:hover{background:#e2e8f0}html:not([dark]) .ytkit-aisum-citation{color:#1d4ed8;border-color:#94a3b8}html:not([dark]) .ytkit-aisum-library{border-top-color:#cbd5e1}
+                    .ytkit-aisum-actions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.ytkit-aisum-actions button,.ytkit-aisum-library-row button{min-height:36px;padding:7px 10px;border:1px solid #585b70;border-radius:6px;background:#313244;color:#cdd6f4;font-weight:700;cursor:pointer}.ytkit-aisum-actions .ytkit-aisum-delete,.ytkit-aisum-library-row .ytkit-aisum-delete{color:#fecaca;border-color:#7f1d1d}.ytkit-aisum-library{margin-top:12px;border-top:1px solid #45475a;padding-top:10px}.ytkit-aisum-library summary{min-height:36px;cursor:pointer;font-weight:700}.ytkit-aisum-search{box-sizing:border-box;width:100%;min-height:40px;margin:8px 0;padding:8px 10px;border:1px solid #585b70;border-radius:6px;background:#11111b;color:#cdd6f4}.ytkit-aisum-library-results{display:grid;gap:6px}.ytkit-aisum-library-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.ytkit-aisum-library-open{display:flex;align-items:center;text-align:start;white-space:pre}.ytkit-aisum-library-title{min-width:0;overflow:hidden;text-overflow:ellipsis}.ytkit-aisum-library-date{flex:none;font-weight:500}.ytkit-aisum-search::placeholder{color:#a6adc8;opacity:1}.ytkit-aisum-empty,.ytkit-aisum-status{color:#bac2de}.ytkit-aisum-status--error{color:#fca5a5}.ytkit-aisum-actions button:hover,.ytkit-aisum-library-row button:hover{background:#45475a}.ytkit-aisum-citation:hover{background:rgba(137,180,250,.14)}
+                    .ytkit-aisum-panel :focus-visible{outline:3px solid #89b4fa;outline-offset:2px}html:not([dark]) .ytkit-aisum-panel{background:#fff;color:#1f2937;border-color:#cbd5e1}html:not([dark]) .ytkit-aisum-content h4{color:#111827}html:not([dark]) .ytkit-aisum-meta,html:not([dark]) .ytkit-aisum-empty,html:not([dark]) .ytkit-aisum-status{color:#4b5563}html:not([dark]) .ytkit-aisum-actions button,html:not([dark]) .ytkit-aisum-library-row button,html:not([dark]) .ytkit-aisum-search{background:#f8fafc;color:#1f2937;border-color:#94a3b8}html:not([dark]) .ytkit-aisum-actions button:hover,html:not([dark]) .ytkit-aisum-library-row button:hover{background:#e2e8f0}html:not([dark]) .ytkit-aisum-search::placeholder{color:#4b5563}html:not([dark]) .ytkit-aisum-citation{color:#1d4ed8;border-color:#94a3b8}html:not([dark]) .ytkit-aisum-library{border-top-color:#cbd5e1}
                     @media(max-width:600px){.ytkit-aisum-panel{top:64px;inset-inline-end:8px;width:calc(100vw - 16px);max-height:calc(100vh - 72px)}}@media(forced-colors:active){.ytkit-aisum-panel,.ytkit-aisum-actions button,.ytkit-aisum-library-row button,.ytkit-aisum-search,.ytkit-aisum-citation{border:1px solid CanvasText;color:CanvasText;background:Canvas}}@media(prefers-reduced-motion:reduce){.ytkit-aisum-panel *{transition:none!important;scroll-behavior:auto!important}}
                 `, this.id, true);
                 this._scheduleInject(2000);
@@ -38008,7 +38019,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             async _fetchTranscript(videoId, options = {}) {
                 const result = await TranscriptService.fetchTranscript(videoId, { signal: options.signal });
                 if (result?.status !== 'ready' || !result.segments?.length) {
-                    throw new Error(t('transcriptQaNoTranscript', 'No transcript is available for this video.'));
+                    const error = new Error('No transcript is available for this video.');
+                    error.code = 'TRANSCRIPT_MISSING';
+                    throw error;
                 }
                 const service = globalThis.YTKitCore?.aiSummaryArtifacts;
                 if (!service) throw new Error('Transcript Q&A artifact service is unavailable.');
@@ -38145,8 +38158,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
                 this._meta.textContent = [
                     conversation.transcriptLanguage || t('unknown', 'Unknown'),
-                    `${conversation.provider}/${conversation.model}`,
-                    conversation.promptVersion
+                    `${conversation.provider}/${conversation.model}`
                 ].join(' · ');
                 if (!conversation.turns.length) {
                     const empty = document.createElement('p');
@@ -38452,7 +38464,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._loadConversation(panelVideoId, controller).catch((error) => {
                     if (error?.name === 'AbortError') return;
                     DebugManager.log('TranscriptQA', `Transcript load failed: ${error.message}`);
-                    this._setStatus(failureText('transcript-qa', error, 'transcriptQaFailed', 'The transcript could not be loaded.'), 'error');
+                    this._setStatus(failureText('transcript-qa', error, 'transcriptQaLoadFailed', 'The transcript could not be loaded.'), 'error');
                 }).finally(() => {
                     if (this._fetchController === controller) this._fetchController = null;
                     this._setBusy(false);

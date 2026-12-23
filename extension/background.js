@@ -492,15 +492,23 @@ async function performAiSummaryRequest(details) {
         if (credential && text.includes(credential)) {
             throw new Error('AI provider response contained credential material and was blocked.');
         }
-        let data = null;
-        try { data = text ? JSON.parse(text) : null; } catch (_) {
-            // reason: surface a stable invalid-response error without logging provider output
-            throw new Error('AI provider returned invalid JSON.');
-        }
         if (!response.ok) {
             // Provider error bodies are untrusted and may echo headers or
             // account metadata. Keep the worker-to-content response generic.
-            throw new Error(`AI provider rejected the request (HTTP ${response.status}).`);
+            // Read before the body is parsed: a refusal is often plain text.
+            const error = new Error(`AI provider rejected the request (HTTP ${response.status}).`);
+            // Gemini answers a bad key with 400, and only the body's reason says so.
+            if (response.status === 400 && text.includes('"API_KEY_INVALID"')) error.code = 'AI_KEY_REJECTED';
+            // A wrong model name, path or parameter.
+            else if ([400, 404, 405, 422].includes(response.status)) error.code = 'AI_REQUEST_REJECTED';
+            throw error;
+        }
+        let data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (_) {
+            // reason: surface a stable invalid-response error without logging provider output
+            const error = new Error('AI provider returned invalid JSON.');
+            error.code = 'AI_ANSWER_UNUSABLE';
+            throw error;
         }
         return { ok: true, status: response.status, provider: validated.provider, data };
     } catch (error) {

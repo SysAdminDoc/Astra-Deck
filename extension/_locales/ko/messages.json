@@ -1876,6 +1876,9 @@
   "dwBreakMessageTplOther": {
     "message": "{minutes}분째 시청 중입니다. 계속하기 전에 눈을 쉬게 하고, 스트레칭을 하거나 잠시 화면에서 눈을 떼 보세요."
   },
+  "dwBreakResumeButton": {
+    "message": "동영상 다시 시작"
+  },
   "dwBreakTitle": {
     "message": "잠시 쉬세요"
   },
@@ -1896,6 +1899,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "일일 한도에 도달했습니다"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "Shorts {minutes}분"
   },
   "dwShortsHardBlockHint": {
     "message": "이 강제 차단은 다음 로컬 자정에 초기화됩니다."
@@ -1918,7 +1924,10 @@
   "dwShortsSnoozeButton": {
     "message": "5분 미루기"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "오늘 Shorts를 {minutes}분 시청했습니다. 잠시 쉬거나 가드를 5분 더 미룰 수 있습니다."
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "오늘 Shorts를 {minutes}분 시청했습니다. 잠시 쉬거나 가드를 5분 더 미룰 수 있습니다."
   },
   "emptyNoMatch": {
@@ -2002,6 +2011,12 @@
   "failureCauseAuth": {
     "message": "자격 증명이 거부되었습니다. 설정에서 키를 확인한 후 다시 시도하세요."
   },
+  "failureCauseAiRequest": {
+    "message": "AI 서비스가 요청을 거부했습니다. 설정에서 모델 이름과 주소를 확인한 후 다시 시도하세요."
+  },
+  "failureCauseAiAnswer": {
+    "message": "AI 모델의 답변을 사용할 수 없습니다. 다시 시도하거나 다른 모델을 선택하세요."
+  },
   "failureCauseBadData": {
     "message": "데이터를 읽을 수 없습니다. 파일을 확인한 후 다시 시도하세요."
   },
@@ -2019,6 +2034,9 @@
   },
   "failureCauseNotFound": {
     "message": "해당 항목을 찾을 수 없습니다. 이동되었거나 삭제되었을 수 있습니다."
+  },
+  "failureCauseNoTranscript": {
+    "message": "이 동영상의 대본을 찾을 수 없습니다. 자막이 있는 동영상으로 시도하거나 페이지를 새로고침하세요."
   },
   "failureCauseOffline": {
     "message": "기기가 오프라인 상태인 것 같습니다. 다시 연결한 후 시도하세요."
@@ -9282,6 +9300,9 @@
   },
   "transcriptQaFailed": {
     "message": "대본 질문에 답할 수 없습니다."
+  },
+  "transcriptQaLoadFailed": {
+    "message": "대본을 불러올 수 없습니다."
   },
   "transcriptQaHistory": {
     "message": "대본 Q&A 기록"

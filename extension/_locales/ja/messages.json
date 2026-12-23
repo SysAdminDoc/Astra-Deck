@@ -1876,6 +1876,9 @@
   "dwBreakMessageTplOther": {
     "message": "{minutes} 分間視聴し続けています。続ける前に、目を休めたりストレッチをしたり、少し画面から目を離しましょう。"
   },
+  "dwBreakResumeButton": {
+    "message": "動画を再開"
+  },
   "dwBreakTitle": {
     "message": "休憩しましょう"
   },
@@ -1896,6 +1899,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "1日の上限に達しました"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "Shorts {minutes} 分"
   },
   "dwShortsHardBlockHint": {
     "message": "このブロックは、次のローカル時間の午前 0 時に解除されます。"
@@ -1918,7 +1924,10 @@
   "dwShortsSnoozeButton": {
     "message": "5 分スヌーズ"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "今日は Shorts を {minutes} 分視聴しました。休憩するか、ガードをあと 5 分スヌーズしてください。"
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "今日は Shorts を {minutes} 分視聴しました。休憩するか、ガードをあと 5 分スヌーズしてください。"
   },
   "emptyNoMatch": {
@@ -2002,6 +2011,12 @@
   "failureCauseAuth": {
     "message": "認証情報が拒否されました。設定でキーを確認してからもう一度お試しください。"
   },
+  "failureCauseAiRequest": {
+    "message": "AI サービスがリクエストを拒否しました。設定でモデル名とアドレスを確認してからもう一度お試しください。"
+  },
+  "failureCauseAiAnswer": {
+    "message": "AI モデルの回答を使用できませんでした。もう一度試すか、別のモデルを選んでください。"
+  },
   "failureCauseBadData": {
     "message": "データを読み取れませんでした。ファイルを確認してからもう一度お試しください。"
   },
@@ -2019,6 +2034,9 @@
   },
   "failureCauseNotFound": {
     "message": "その項目は見つかりませんでした。移動または削除された可能性があります。"
+  },
+  "failureCauseNoTranscript": {
+    "message": "この動画の文字起こしが見つかりませんでした。字幕のある動画で試すか、ページを再読み込みしてください。"
   },
   "failureCauseOffline": {
     "message": "デバイスがオフラインのようです。接続し直してからもう一度お試しください。"
@@ -9282,6 +9300,9 @@
   },
   "transcriptQaFailed": {
     "message": "文字起こしに関する質問に回答できませんでした。"
+  },
+  "transcriptQaLoadFailed": {
+    "message": "文字起こしを読み込めませんでした。"
   },
   "transcriptQaHistory": {
     "message": "文字起こし Q&A の履歴"

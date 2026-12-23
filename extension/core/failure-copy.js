@@ -24,6 +24,12 @@
         badData: { key: 'failureCauseBadData', fallback: 'The data could not be read. Check the file, then try again.' },
         tooLarge: { key: 'failureCauseTooLarge', fallback: 'The data is too large to handle. Use a smaller file.' },
         unsupported: { key: 'failureCauseUnsupported', fallback: 'This browser cannot run that feature. Update it, then retry.' },
+        // An answer the model wrote but the feature can't use, and a request the
+        // provider refused. Both used to read as badData, which sends the reader
+        // to check a file that doesn't exist.
+        aiAnswer: { key: 'failureCauseAiAnswer', fallback: 'The AI model sent an answer that could not be used. Try again, or pick a different model.' },
+        aiRequest: { key: 'failureCauseAiRequest', fallback: 'The AI service turned the request down. Check the model name and address in Settings, then try again.' },
+        noTranscript: { key: 'failureCauseNoTranscript', fallback: 'No transcript was found for this video. Try a video with captions, or reload the page.' },
         cancelled: { key: 'failureCauseCancelled', fallback: 'The request was cancelled.' },
         unknown: { key: 'failureCauseUnknown', fallback: 'Something unexpected went wrong. The diagnostic log has the details.' }
     });
@@ -61,6 +67,10 @@
         CREDENTIAL_MISSING: 'credentialMissing',
         OPTIONAL_HOST_PERMISSION_DENIED: 'permission',
         AI_RATE_LIMITED: 'rateLimit',
+        AI_ANSWER_UNUSABLE: 'aiAnswer',
+        AI_KEY_REJECTED: 'auth',
+        AI_REQUEST_REJECTED: 'aiRequest',
+        TRANSCRIPT_MISSING: 'noTranscript',
         // YouTube caption / Innertube PO-token enforcement codes. Without these,
         // an HTTP 403 caption refusal falls through to "auth" and tells the user
         // to check an API key in Settings.

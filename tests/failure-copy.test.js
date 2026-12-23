@@ -258,3 +258,60 @@ test('PO-token and caption-blocked diagnostic codes map to captionBlocked instea
     assert.match(copy, /transcript panel/i);
     assert.doesNotMatch(copy, /key in Settings/i);
 });
+
+// A model that answers in prose, a model name the provider doesn't have, and a
+// video with no captions are the ordinary ways the AI lanes fail. They read
+// "Check the file", "That item was not found" and "Something unexpected".
+test('the AI lanes name a refused request, a rejected key and an unusable answer', async () => {
+    const { loadDeclarationsFrom } = require('./helpers/monolith');
+    const { sources } = require('./helpers/source');
+    const causeOf = async (status, body) => {
+        const { performAiSummaryRequest } = loadDeclarationsFrom(sources.background, ['performAiSummaryRequest'], {
+            YTKitCore: {
+                validateAiProviderEndpoint: () => ({ url: 'https://ai.example/v1', provider: 'x', policy: { origin: 'https://ai.example' } })
+            },
+            _credentialVault: {},
+            MAX_AI_REQUEST_BYTES: 1e6,
+            MAX_AI_RESPONSE_BYTES: 1e6,
+            MAX_FETCH_TIMEOUT_MS: 1000,
+            TextEncoder, AbortController, URL, setTimeout, clearTimeout,
+            requireRuntimeOptionalHostGrant: async () => {},
+            readTextBounded: async (response) => ({ text: await response.text() }),
+            fetch: async () => new Response(body, { status })
+        });
+        try {
+            await performAiSummaryRequest({ payload: {} });
+            return 'ok';
+        } catch (error) {
+            // The worker sends only the code and message across.
+            return core.classifyFailureCause({ code: error.code || 'AI_REQUEST_FAILED', message: error.message });
+        }
+    };
+    assert.equal(await causeOf(200, '{}'), 'ok');
+    assert.equal(await causeOf(404, '{"error":"model \\"llama9\\" not found"}'), 'aiRequest');
+    assert.equal(await causeOf(404, '404 page not found'), 'aiRequest', 'a plain-text refusal is still a refusal');
+    assert.equal(await causeOf(400, '{"error":{"status":"INVALID_ARGUMENT"}}'), 'aiRequest');
+    assert.equal(await causeOf(400, '{"error":{"details":[{"reason": "API_KEY_INVALID"}]}}'), 'auth');
+    assert.equal(await causeOf(401, '{}'), 'auth');
+    assert.equal(await causeOf(502, '<html>Bad gateway</html>'), 'server');
+    assert.equal(await causeOf(200, 'plain words'), 'aiAnswer');
+
+    const artifacts = require('../extension/core/ai-summary-artifacts');
+    const answers = ['Sure! The video is about digits.', '{"summary":"cut off', '{"summary": oops}', '[no content]', '{}'];
+    for (const answer of answers) {
+        for (const parse of [artifacts.parseSummaryResponse, artifacts.parseQaResponse]) {
+            assert.throws(() => parse(answer, []), (error) => core.classifyFailureCause(error) === 'aiAnswer', answer);
+        }
+    }
+});
+
+test('a video with no captions is named as one on both transcript lanes', async () => {
+    const { loadFeature } = require('./helpers/monolith');
+    for (const id of ['aiVideoSummary', 'localAiTranscriptQa']) {
+        const feature = loadFeature(id, {
+            TranscriptService: { fetchTranscript: async () => ({ status: 'captionless', segments: [] }) }
+        });
+        await assert.rejects(() => feature._fetchTranscript('abc12345678'),
+            (error) => core.classifyFailureCause(error) === 'noTranscript', id);
+    }
+});

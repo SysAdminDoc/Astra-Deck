@@ -1876,6 +1876,9 @@
   "dwBreakMessageTplOther": {
     "message": "Вы смотрите уже {minutes} минут. Дайте глазам отдохнуть, разомнитесь или ненадолго отвлекитесь от экрана, прежде чем продолжить."
   },
+  "dwBreakResumeButton": {
+    "message": "Продолжить видео"
+  },
   "dwBreakTitle": {
     "message": "Сделайте перерыв"
   },
@@ -1896,6 +1899,9 @@
   },
   "dwDailyLimitTitle": {
     "message": "Достигнут дневной лимит"
+  },
+  "dwShortsBadgeTpl": {
+    "message": "Shorts: {minutes} мин"
   },
   "dwShortsHardBlockHint": {
     "message": "Эта блокировка сбрасывается в ближайшую локальную полночь."
@@ -1918,7 +1924,10 @@
   "dwShortsSnoozeButton": {
     "message": "Отложить на 5 минут"
   },
-  "dwShortsSnoozeMessage": {
+  "dwShortsSnoozeMessageOne": {
+    "message": "Сегодня вы смотрели Shorts {minutes} мин. Сделайте перерыв или отложите защиту ещё на пять минут."
+  },
+  "dwShortsSnoozeMessageOther": {
     "message": "Сегодня вы смотрели Shorts {minutes} мин. Сделайте перерыв или отложите защиту ещё на пять минут."
   },
   "emptyNoMatch": {
@@ -2002,6 +2011,12 @@
   "failureCauseAuth": {
     "message": "Учётные данные отклонены. Проверьте ключ в настройках и повторите попытку."
   },
+  "failureCauseAiRequest": {
+    "message": "Сервис ИИ отклонил запрос. Проверьте название модели и адрес в настройках и повторите попытку."
+  },
+  "failureCauseAiAnswer": {
+    "message": "Ответ модели ИИ не удалось использовать. Повторите попытку или выберите другую модель."
+  },
   "failureCauseBadData": {
     "message": "Не удалось прочитать данные. Проверьте файл и повторите попытку."
   },
@@ -2019,6 +2034,9 @@
   },
   "failureCauseNotFound": {
     "message": "Этот элемент не найден. Возможно, он перемещён или удалён."
+  },
+  "failureCauseNoTranscript": {
+    "message": "Для этого видео не найдена расшифровка. Попробуйте видео с субтитрами или обновите страницу."
   },
   "failureCauseOffline": {
     "message": "Устройство, похоже, не в сети. Восстановите подключение и повторите попытку."
@@ -9282,6 +9300,9 @@
   },
   "transcriptQaFailed": {
     "message": "Не удалось ответить на вопрос по расшифровке."
+  },
+  "transcriptQaLoadFailed": {
+    "message": "Не удалось загрузить расшифровку."
   },
   "transcriptQaHistory": {
     "message": "История вопросов по расшифровке"
