@@ -249,13 +249,11 @@ function renderEntry(entry) {
 function renderSettingsReference(entries = collectReferenceEntries()) {
     const lines = [
         BEGIN_MARKER,
-        '### Complete settings reference',
+        '## Settings reference',
         '',
-        `This generated knowledgebase documents all **${entries.length} user-facing settings** in the canonical schema. `
-            + `The remaining ${SETTINGS_SCHEMA.length - entries.length} schema entries are internal migration/profile metadata, not user controls. `
-            + 'Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.',
+        `Every one of the ${entries.length} settings, with its default, the values it takes and which builds have it.`,
         '',
-        '> `Extension only` settings are unavailable in the standalone userscript. `GitHub-full only` settings require a compatible GitHub-full build/profile and any permission shown in the UI. `Deferred apply` means the value is consumed on the next relevant render or navigation rather than rebuilding the current surface immediately.',
+        '`Extension only` settings aren\'t in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.',
         ''
     ];
 
@@ -290,10 +288,8 @@ function replaceReference(content, block) {
     const matches = String(content).match(new RegExp(`${BEGIN_MARKER}[\\s\\S]*?${END_MARKER}`, 'g')) || [];
     if (matches.length > 1) throw new Error(`README contains ${matches.length} settings-reference blocks`);
     if (matches.length === 1) return String(content).replace(matches[0], block);
-    const architectureMarker = '\n---\n\n## Architecture';
-    const index = String(content).indexOf(architectureMarker);
-    if (index === -1) throw new Error('README insertion point before Architecture was not found');
-    return String(content).slice(0, index) + `\n\n${block}\n` + String(content).slice(index);
+    // The reference is the last thing in the README.
+    return `${String(content).trimEnd()}\n\n${block}\n`;
 }
 
 function run(mode = 'write') {

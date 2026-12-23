@@ -36,17 +36,188 @@
 </p>
 
 <p align="center">
-  <img src=".github/social-preview.png" alt="Astra Deck Command Deck and Theater Split on desktop YouTube" width="100%">
+  <img src=".github/social-preview.png" alt="Astra Deck settings and Theater Split on desktop YouTube" width="100%">
 </p>
 
-## Make YouTube fit the way you watch
+Astra Deck is a browser extension and a userscript for YouTube on a computer. It's free, with no paid tier and no account to make, and it collects nothing about you. There's no Astra server for your data to go to.
 
-- **Restore what changed.** Switch to a 2020 or 2016 style page, bring back classic player controls, or tighten the current interface.
-- **Use the whole screen.** Theater Split keeps the video playing beside a live, scrollable comments column.
-- **Cut the clutter.** Hide channels, keywords, Shorts, watched videos, sponsored requests, and the page elements you never use.
-- **Keep control local.** Settings stay in the browser. AI summaries use your own provider or Ollama, and Astra never sees the request.
+A new install looks like YouTube with the clutter gone. Shorts, AI buttons and promotions go away, and the layout stays the one you know. Everything else is a switch, so change only what bothers you.
 
-The searchable Command Deck covers playback, themes, comments, feed cleanup, downloads, transcripts, and hundreds of smaller choices. A new install looks like YouTube with the clutter gone, so start there and change only what bothers you. If you'd rather have Astra's square, sidebar-free layout with Theater Split, **Astra Look** under Theme turns it all on at once, and turning it off puts back what you had.
+## Installation
+
+### Chrome / Edge / Brave
+
+1. Download a Chrome `.zip` from the [latest release](https://github.com/SysAdminDoc/Astra-Deck/releases/latest). If you aren't sure which, take `github-full`.
+2. Unzip it into a folder you'll keep. The extension runs from there.
+3. Open `chrome://extensions` and turn on **Developer mode**.
+4. Click **Load unpacked** and pick the unzipped folder.
+
+| Build | What's in it |
+| --- | --- |
+| `github-full` | Everything, including AI with your own key or Ollama |
+| `store-safe` | Downloads through Astra Downloader, without the features that need access to more sites |
+| `chromium-store` | The same as `store-safe`, with no downloads |
+
+To update, unzip the new version over the old folder and press the reload icon on Astra's card. [INSTALL.md](INSTALL.md) has more detail, along with help moving over from BlockTube, Iridium or Enhancer for YouTube.
+
+### Firefox
+
+Regular Firefox only keeps add-ons that Mozilla has signed, and this one isn't yet. The userscript below is the way to go there. It works in every Firefox edition and updates itself.
+
+You can still try the extension until Firefox restarts. Download a Firefox `.xpi`, open `about:debugging#/runtime/this-firefox`, press **Load Temporary Add-on…** and pick the file. It needs Firefox 142+. Developer Edition, Nightly and ESR can [keep it for good](INSTALL.md#firefox).
+
+### Userscript (Tampermonkey / Violentmonkey)
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
+2. Open [`YTKit.user.js`](https://raw.githubusercontent.com/SysAdminDoc/Astra-Deck/main/YTKit.user.js) and confirm the install.
+3. In Chrome, Edge or Brave, open `chrome://extensions`, press **Details** on your manager and turn on **Allow User Scripts**. It starts out off, and until it's on no userscript runs and nothing tells you why. Browsers older than version 138 use the **Developer mode** switch instead, and Firefox needs neither.
+4. Reload YouTube. If the page still looks plain, reload it once more.
+
+<img src="outputs/allow-user-scripts-off.png" alt="A userscript manager's Details page in Chrome with the Allow User Scripts switch off" width="680">
+
+The userscript runs the extension's own files, so the features and settings are the same. It can hide ads but can't block the requests behind them, and it can't sync settings or download members-only videos. [INSTALL.md](INSTALL.md#what-works-differently-in-the-userscript) lists the rest.
+
+### Astra Downloader Companion Setup
+
+Downloads need **[Astra Downloader](https://github.com/SysAdminDoc/AstraDownloader)**, a free Windows program that runs beside your browser. Everything else in Astra works without it.
+
+1. Get `AstraDownloader.exe` from its [latest release](https://github.com/SysAdminDoc/AstraDownloader/releases/latest) and run it. Releases here never carry `AstraDownloader.exe`, so that page is the only place to get it.
+2. Go back to YouTube, press the download button and choose **Check again**.
+
+Files land in your Videos folder unless you pick another one in Astra Downloader's settings. They won't show up in the browser's own download list, but **Open folder** on a finished download takes you to the file.
+
+YouTube downloads also need a JavaScript runtime. Leave that setting on Auto and Astra Downloader uses Deno or Node if you have one, or fetches QuickJS if you don't. Deno's team plans to end support around October 2027, and yt-dlp will keep supporting Node and QuickJS after that.
+
+## Features
+
+These are the ones people ask about most. The [settings reference](#settings-reference) at the bottom of this page has every switch, its default and which builds have it.
+
+### Layout
+
+Miss the old YouTube? [Layout Profile](#setting-classicLayoutProfile) brings back the spacing of 2020 or 2016, and [Classic Player Chrome](#setting-classicPlayerChrome) restores the square controls and plain progress bar. Both restyle what YouTube sends, so they last as long as YouTube keeps sending it.
+
+[Theater Split](#setting-stickyVideo) fills the window with the video and puts the comments beside it when you scroll down. Drag the divider to change the width, or click it to fold the comments away. During a live stream, chat takes that side.
+
+[Astra Look](#setting-presetAstraLook) turns on Theater Split, square corners and denser grids in one go. Switching it off puts back what you had. There are also seven color themes, an OLED black, and separate fonts for titles and the rest of the page.
+
+<p align="center">
+  <img src="outputs/astra-deck-theater-split-dark-v10.png" alt="Astra Deck Theater Split with video and comments in dark mode" width="440">
+  <img src="outputs/astra-deck-theater-split-light-v10.png" alt="Astra Deck Theater Split with video and comments in light mode" width="440">
+</p>
+
+### Feeds
+
+- [Video Hider](#setting-hideVideosFromHome) hides videos by channel, keyword, regular expression, length or view count. Hover over a thumbnail and press the X to hide one video.
+- [Remove Shorts](#setting-removeAllShorts) works on Home, Subscriptions, search, channel pages and beside videos, and you pick which.
+- Watched videos can dim or disappear, and so can ones you keep scrolling past.
+- [Subscription Groups](#setting-subscriptionGroups) sorts your channels into named groups. It can import from Google Takeout or NewPipe.
+- [Watch Feed](#setting-persistentQueue) lines up videos while you browse. Press the button in a thumbnail's corner, then **Start watching**, and each video leaves the list once it's played.
+
+![Watch Feed with thumbnail controls and a three-video lineup](outputs/astra-deck-watch-feed-dark-v2.png)
+
+### Watching
+
+- YouTube's ads are blocked by rules built into the extension. The userscript can only hide them.
+- Every video starts at its best quality, or at the one you choose for normal, theater, full screen and background tabs.
+- [SponsorBlock](#setting-sponsorBlock) skips sponsors, intros and other filler that viewers have marked. [DeArrow](#setting-deArrow) swaps clickbait titles and thumbnails for ones viewers wrote.
+- Speed can be remembered for each channel. There's an A-B loop, frame stepping, zoom, screenshots and a pop-out player.
+- Volume boost, an equalizer and audio leveling help with quiet or uneven videos.
+- Resume picks up a video where you left it, and a sleep timer stops it when you've had enough.
+
+### Comments and live chat
+
+Search the comments on a video, put the newest first, translate them, or hide the ones from people you've blocked. Live chat gets a cleaner look, a keyword filter, and a switch for each part of it, from polls to Super Chats.
+
+Reaction Spammer sends live chat reactions in a loop, no faster than two a second. It's off by default and meant to stay that way for most people, because YouTube may limit or flag an account that uses it. It's also a [separate userscript](YT_Reaction_Spammer.user.js).
+
+### Transcripts and AI
+
+The transcript sidebar follows the video, jumps to any line you click, and captions can be saved as SRT. Local AI Summary uses the model built into Chrome. Without it, Astra uses the AI service you've set up, or picks out key lines on your own computer.
+
+For longer summaries and questions about a video, bring your own OpenAI, Anthropic or Gemini key. In the `github-full` build, turn on **GitHub-Full Profile** in the toolbar popup and add the key there. In the userscript it goes in your manager's menu. Requests go straight from your browser to the service you picked. You can also run a model on your own computer with Ollama, which turns browser extensions away until you set this and restart it:
+
+```
+OLLAMA_ORIGINS=chrome-extension://*,moz-extension://*
+```
+
+On Windows that's a user environment variable. If Ollama still refuses, Astra's error message shows the exact value for your browser with a button to copy it.
+
+## Settings
+
+Click the gear in YouTube's top bar (on a video page it's beside the channel name), or use **Open Full Settings** in the toolbar popup. Search finds a setting by what it does as well as by its name, and changes apply right away. You can save sets of settings as profiles, export them, and undo a reset or an import.
+
+<p align="center">
+  <img src="outputs/astra-deck-command-deck-dark-v9.png" alt="Astra Deck settings with grouped playback controls in a charcoal workspace" width="900">
+</p>
+
+If a setting ever makes YouTube unusable, add `?ytkit=safe` to the address and Astra loads with everything off. Then **Find the feature that broke it** in the popup narrows it down to one.
+
+YouTube changes often, and a change can break a feature before a fix is out. [Known-Breakage Notices](#setting-featureDisableFeed) checks a short list in this repository and pauses the features named on it until they're fixed. It can't turn anything on or change your settings, and you can switch it off.
+
+## Privacy and security
+
+- No telemetry, no analytics and no account. Settings, notes and history stay in your browser.
+- SponsorBlock and DeArrow ask their own server about the videos you see. They start out on, but nothing is sent until you allow access to that server.
+- A few other features contact a service, such as Return YouTube Dislike. They're off until you turn them on, and the popup lists every one.
+- In a private window, watch history, bookmarks and caches stay in that tab's memory and are gone when it closes.
+- Your YouTube sign-in is only ever handed to Astra Downloader on your own computer, when you start a download that needs it.
+- API keys are left out of exported settings and bug reports.
+
+The [privacy policy](docs/privacy-policy.md) names every address Astra can contact and what it sends. Please report security problems [privately](SECURITY.md).
+
+### Verifying a download
+
+Each release has an SBOM + checksummed manifest (`release-manifest.json`) and a `SHA256SUMS` file covering everything in it. In the folder with your download, run this in Git Bash or on Linux:
+
+```bash
+sha256sum -c --ignore-missing SHA256SUMS
+```
+
+That tells you the files arrived intact. It doesn't prove who built them, because no signing key is published yet. Once `allowed-signers` lists one, this checks that too:
+
+```bash
+ssh-keygen -Y verify -f allowed-signers -I releases@astra-deck -n astra-deck-release -s SHA256SUMS.sig < SHA256SUMS
+```
+
+## Languages
+
+Astra Deck ships in 11 languages, and the userscript loads the same catalogues through `@resource`. Change the language in the toolbar popup, or in your userscript manager's menu. Corrections are welcome as a pull request against `extension/_locales`.
+
+| Code | Language |
+|------|----------|
+| `en` | English (default) |
+| `ar` | العربية |
+| `de` | Deutsch |
+| `es` | Español |
+| `fr` | Français |
+| `it` | Italiano |
+| `ja` | 日本語 |
+| `ko` | 한국어 |
+| `pt_BR` | Português (Brasil) |
+| `ru` | Русский |
+| `zh_CN` | 简体中文 |
+
+## Compatibility
+
+| Browser | How | Status |
+|---------|--------|--------|
+| Chrome, Edge, Brave (version 120 or newer) | Extension or userscript | Supported |
+| Firefox 142+ | Userscript, or the extension loaded by hand | Supported |
+| Safari | Userscripts app | Limited |
+
+Phones, YouTube Music and YouTube Studio aren't supported. Embedded videos opened on their own page get the player and quality settings only. Chrome's built-in summary, translation and question answering need Chrome 138 or newer on a computer that can run its model.
+
+## Building
+
+You need Node 24+.
+
+```bash
+npm ci
+npm test
+npm run build
+```
+
+The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other commands, the live browser checks and how to add a feature. [docs/architecture.md](docs/architecture.md) explains how the parts fit together. What's planned is in the [roadmap](ROADMAP.md), and what's changed is in the [changelog](CHANGELOG.md).
 
 <details>
 <summary><strong>Current build facts</strong></summary>
@@ -69,438 +240,20 @@ The searchable Command Deck covers playback, themes, comments, feed cleanup, dow
 
 </details>
 
----
+## Credits
 
-## Installation
+SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Astra may reformat titles and draw the segments on the progress bar. Those changes are Astra's own, and SponsorBlock doesn't endorse them. Dislike estimates come from [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
-### Chrome / Edge / Brave
+## License
 
-**Option A, Load unpacked from ZIP:**
-1. Download `astra-deck-chromium-store-chrome-v*.zip` for a download-free Chrome Web Store/Edge-compatible package, or choose `astra-deck-store-safe-chrome-v*.zip` / `astra-deck-github-full-chrome-v*.zip` for companion-capable self-hosted installs, from the [latest release](https://github.com/SysAdminDoc/Astra-Deck/releases/latest)
-2. Extract it to a permanent folder
-3. Open `chrome://extensions/`, enable **Developer mode**
-4. Click **Load unpacked** and select the extracted folder
-
-**Option B, Local folder:**
-1. Download or clone the `extension/` folder
-2. Open `chrome://extensions/`, enable **Developer mode**
-3. Click **Load unpacked** and select the `extension/` folder
-
-Releases ship the ZIP, not a CRX. Self-hosted CRX installs are Linux-only on modern Chrome, so the ZIP + **Load unpacked** is the supported Chromium path.
-
-### Firefox
-
-**The released `.xpi` is unsigned.** Firefox Release and Beta install only
-add-ons signed by Mozilla, and they reject an unsigned XPI with "This add-on
-could not be installed because it appears to be corrupt", so `about:addons` →
-**Install Add-on From File** does not work on the Firefox most people run. Pick
-one of these instead:
-
-Release builds also emit `updates.json`, and the companion-capable `store-safe`
-Firefox manifest points at the stable latest-release update feed. That feed is
-effective only after the XPI is signed; the currently released unsigned XPI
-still requires one of the manual installation paths below.
-
-**Easiest, the userscript.** Works on every Firefox edition, installs in one
-click, and auto-updates. See [Userscript](#userscript-tampermonkey--violentmonkey)
-below.
-
-**Temporary, any Firefox edition.** The add-on is removed when Firefox restarts.
-
-1. Download `astra-deck-chromium-store-firefox-v*.xpi` for the download-free package, or `astra-deck-store-safe-firefox-v*.xpi` / `astra-deck-github-full-firefox-v*.xpi` for companion-capable installs, from the [latest release](https://github.com/SysAdminDoc/Astra-Deck/releases/latest)
-2. Open `about:debugging#/runtime/this-firefox`
-3. Click **Load Temporary Add-on…** and select the `.xpi`
-
-**Permanent, Developer Edition, Nightly, or ESR only.** These builds can be
-told to accept unsigned add-ons; Release and Beta cannot.
-
-1. Open `about:config` and set `xpinstall.signatures.required` to `false`
-2. Open `about:addons` → gear icon → **Install Add-on From File**
-3. Select the `.xpi`
-
-Requires Firefox 142+ (set by `strict_min_version` in
-[`scripts/manifest-patch.js`](scripts/manifest-patch.js), so Firefox's built-in
-data-consent permissions cover the documented collection categories).
-
-### Userscript (Tampermonkey / Violentmonkey)
-
-Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/), then open [`YTKit.user.js`](https://raw.githubusercontent.com/SysAdminDoc/Astra-Deck/main/YTKit.user.js) and confirm the install. It updates itself.
-
-Chrome, Edge, Brave and other Chromium browsers have one more switch, and it starts out off. Open `chrome://extensions` (`edge://extensions` or `brave://extensions`), press **Details** on your manager and turn on **Allow User Scripts**. Until it's on, no userscript runs and nothing tells you why. Then reload YouTube, and reload it once more if the page still looks plain. Browsers older than version 138 use the **Developer mode** switch at the top of that page instead. Firefox doesn't need any of this.
-
-<img src="outputs/allow-user-scripts-off.png" alt="A userscript manager's Details page in Chrome with the Allow User Scripts switch off" width="680">
-
-**Tested with:** Firefox with Violentmonkey 2.47.0, and Firefox with Tampermonkey 5.5.0. The release smoke (`npm run smoke:userscript-managers`) installs the userscript in each one and checks it on live YouTube. Chrome, Edge and other Chromium browsers run the same build, but the smoke doesn't drive a manager there yet.
-
-The userscript is the extension. It runs the same files, so you get the same features, settings panel, themes and Theater Split, and a fix to one is a fix to both. `YTKit.user.js` is a small host that stands in for the browser's extension APIs using your manager's `GM_*` grants. It loads three libraries (`YTKit-core`, `YTKit-features` and `YTKit-app`) with `@require` from jsDelivr's mirror of this repository, pinned to the exact commit of the release that matches its version, and `node sync-userscript.js` builds all four files from `extension/`. A commit pin can't be moved later, the way a tag or a branch can. Each `@require` and translation `@resource` also ends in `#sha256=` and the hash of the exact file it should get. Tampermonkey checks it and won't run a file that doesn't match. Violentmonkey doesn't check these hashes yet.
-
-A few things work differently because a userscript manager isn't a browser extension:
-
-- **Ads.** The userscript hides ad shells from `document-start`, but it can't block the ad requests themselves. Use the extension if you want that.
-- **Settings Sync** needs the browser's sync storage, so it's extension-only. It's the one setting the userscript doesn't have.
-- **New sites ask first.** The first time a feature reaches a new host (Return YouTube Dislike, SponsorBlock, or Astra Downloader on `127.0.0.1`), your manager asks you to allow the connection.
-- **Settings live in your manager's storage.** Settings saved by the older userscript carry over the first time the new one runs.
-- **AI provider keys** go in through your manager's menu (**AI provider key** under Astra Deck), since there's no toolbar popup. They're kept in the manager's storage, where YouTube's own scripts can't read them. Keys you saved in the older userscript still work.
-- **Bug reports.** There's no popup to save a diagnostics file from, so pick **Copy Astra Deck diagnostics** in your manager's menu, or click the bug button at the bottom of the settings sidebar, then paste the result into your issue. API keys and other secrets are redacted the same way the extension's file does it.
-- **Pair Astra Downloader once.** The extension gets the companion's token through native messaging, and a userscript can't. In Astra Downloader 2.16.0 or newer, open Browser extension and choose Pair userscript, then press a download button on YouTube within two minutes. The token stays in your manager's storage. Regenerating it in Astra Downloader's Settings unpairs the userscript.
-- **Signed-in downloads need the extension.** The extension hands your YouTube sign-in to Astra Downloader only after the companion proves itself through native messaging, and a userscript can't do that. Members-only and age-restricted videos won't download from the userscript.
-
-Downloads go through the optional Astra Downloader companion, the same as the `github-full` extension, and a Cobalt instance you run or are allowed to use works after you grant its exact origin. Neither build calls public Cobalt or community downloader APIs. The old userscript's own MP3, VLC, MPV and web-page download buttons are gone. The download panel covers them, and VLC / MPV handoff is a setting there.
-
-> The `store-safe` and `github-full` extension profiles can use Astra Downloader, and the `chromium-store` artifact is download-free. Astra Deck doesn't include Cobalt's public service.
-
-### Astra Downloader Companion Setup
-
-Video and audio downloads are handled by **[Astra Downloader](https://github.com/SysAdminDoc/AstraDownloader)**,
-a separate program with its own repository, releases, and documentation. Astra
-Deck and Astra Downloader are separate installs: the extension above works on
-its own, and downloads need the companion running on this device.
-
-Download `AstraDownloader.exe` from the
-[latest Astra Downloader release](https://github.com/SysAdminDoc/AstraDownloader/releases/latest)
-and run it, or use the in-page **Download setup** prompt, which points at the
-same place. Then return to YouTube and choose **Check again**. The toolbar
-popup also has recovery actions to re-enable the setup prompt and request an
-on-demand companion update from a running service.
-
-Everything about the companion, installing from source, building the
-executable, the per-site sign-in store, subscriptions, the URL policy, and its
-security model, is documented in
-[its README](https://github.com/SysAdminDoc/AstraDownloader#readme). It
-downloads from any site yt-dlp supports, not only YouTube.
-
-Downloads don't show up in your browser's download list. Astra Downloader saves them to its own folder, your Videos folder unless you change it in its settings. Audio can go to a separate folder. The Save to line in the download options shows where the next file will go. When a download finishes, the progress panel shows the file's full path. **Open folder** opens File Explorer with the file selected, and **Recent Downloads** has the same button under every file it saved. Astra Downloader 2.18.1 and older can't open folders, so with those the button copies the path instead.
-
-Two details matter on this side of the boundary:
-
-- **Discovery is by port, not configuration.** The extension probes
-  `127.0.0.1` across the ports in `scripts/companion-port-catalogue.json`.
-  That file is duplicated byte-for-byte in the Astra Downloader repository and
-  checked in both, so changing the ports is a two-repository change.
-- **Releases here never carry `AstraDownloader.exe`.** Publishing a second,
-  independently versioned copy behind the same update check is how installs
-  previously ended up four versions stale, so `npm run release:readiness`
-  fails if the executable is staged in `build/` or listed in the release
-  manifest.
-
-The PO-token provider and Deno sections below are companion prerequisites. They
-improve downloader reliability after Astra Downloader itself is running; they
-are not browser extension install steps.
-
-## Features
-
-### Undo YouTube's redesign
-
-YouTube has no setting that gives you the old player or the old page back. Astra has three,
-and they are CSS only, so nothing is rebuilt and nothing is left behind when you turn them off.
-
-| What you want back | Setting |
-|---|---|
-| The pre-2025 page: tighter spacing, smaller masthead, older watch-page proportions | [`classicLayoutProfile`](#setting-classicLayoutProfile), set to `classic-2020` or `classic-2016` |
-| The old player controls: opaque square buttons, the classic progress bar, the original time display | [`classicPlayerChrome`](#setting-classicPlayerChrome) |
-| The new player's overflow panel and pill actions hidden, with a tighter progress bar | [`newPlayerUiRestore`](#setting-newPlayerUiRestore) |
-
-A caveat worth stating plainly. These work by restyling what YouTube ships, so they last only
-as long as YouTube keeps shipping something to restyle. If it removes the underlying markup,
-they stop, and no extension can prevent that.
-
-### What other tools charge for
-
-Two things in this space are usually paid, and Astra gives both away.
-
-| | Elsewhere | Astra |
-|---|---|---|
-| Nested subscription groups, feed sorting, unlimited mark-as-watched | PocketTube, $3.99/mo | Built in, no account |
-| AI video summaries | Glasp meters free users at 3 a day; NoteGPT and Harpa meter tokens | Bring your own key, or run a local model through Ollama. No metering, because Astra never sees the request |
-
-There is no Astra account, no server, and no telemetry. Summaries go straight from your
-browser to whichever provider you configured, or to your own machine.
-
-### Core
-
-| Feature | Default |
-|---------|---------|
-| Zero-Ad Desktop Surface, static MV3 request blocking plus document-start ad-shell collapse; userscript provides shell collapse only | Built in |
-| Theater Split, responsive video and comments panes with a click-or-drag divider, compact live header, matching themes, and exact inline-style restoration on exit | Off (Astra Look) |
-| Video Hider, hide videos/channels from feeds with X buttons, keyword filter, regex, duration filter | On |
-| Watch Feed, queue videos from thumbnails or watch pages and play them in order | On |
-| Video Context Menu, right-click player for downloads, VLC/MPV streaming, transcript, screenshot | On |
-| Settings Panel, searchable, categorized, instant-apply, export/import/reset | On |
-| Known-Breakage Notices, pause features YouTube has broken until a fix ships | On |
-| Comment Search, filter watch-page comments inline | Off |
-| DeArrow, replace clickbait titles/thumbnails via crowdsourced database | On |
-
-YouTube changes its layout without warning, and when it does, some features
-stop working. Cutting a release is a slow answer to that, so Known-Breakage
-Notices reads a short list from this repository at most once every six hours
-(or when you press **Check for a fix** on a broken feature in the popup)
-and pauses the features that list names for the versions they are broken in.
-The card in Settings says so and links the issue. The list can pause a feature
-and nothing else: it cannot switch anything on, cannot read or change a
-setting, carries no code and no links, and cannot name anything the extension
-does not already ship. Your own toggle is left exactly as you set it. It is on
-by default, under Advanced, and with it off no request is made.
-
-GitHub-full builds can optionally follow one user-selected HTTPS Video Hider
-filter list after an exact-origin browser prompt. Remote lists are anonymous,
-data-only requests capped at 1 MiB: unknown fields and malformed payloads are
-rejected, publisher predicate code is discarded, and the exact response is
-recorded with SHA-256 plus ETag/Last-Modified validators. The popup shows the
-source host, format, verification age, and active/stale state; users can choose
-daily, weekly, or manual checks and pause last-known-good rules whenever a
-refresh fails or the last verification becomes older than seven days.
-
-### Watch Feed
-
-Build a lineup while you browse. A large button in the upper-left corner of
-each thumbnail adds or removes that video across Home, Subscriptions, search
-results, channel pages, related videos, Shorts, and playlists. The same control
-sits with the actions on every watch page.
-
-Open the floating Watch Feed control, reorder the list if needed, then choose
-**Start watching**. The current video stays in the feed until it finishes.
-Astra removes it at the handoff and opens the next one. When the final video
-ends, the feed is empty. If auto-advance is off, a finished queued video is
-still cleared and the next one waits for you.
-
-![Watch Feed with thumbnail controls and a three-video lineup](outputs/astra-deck-watch-feed-dark-v2.png)
-
-### Interface
-
-| Feature | Default |
-|---------|---------|
-| Logo Quick Links, hover dropdown with History, Watch Later, Playlists, Liked, Subs | On |
-| Hide Shorts / Thin Scrollbar | On |
-| Hide Sidebar / Hide Related / Hide Description | Off (Astra Look) |
-| Subscriptions Grid / Homepage Grid Align | Off (Astra Look) |
-| Styled Filter Chips / Compact Layout | Off (Astra Look) |
-| Square Search Bar / Square Avatars | Off (Astra Look) |
-| Compact Unfixed Header / Force Dark Everywhere | Off |
-
-### Watch Page
-
-| Feature | Default |
-|---------|---------|
-| Watch Page Restyle, matched dark and light canvas, search, metadata, actions, and comments | Off (Astra Look) |
-| Native Comments Layout, keep YouTube comments clean without extension restyling | On |
-| Disable Ambient Mode | On |
-| Expand Video Width | Off (Astra Look) |
-| Hide Merch, AI Summary, Hashtags, Pinned Comments, Info Panels | On |
-| Clean Share URLs, strip tracking params | On |
-| Return YouTube Dislike, estimated dislike count with `est.` disclosure + ratio | Off |
-| Auto-Expand Description / Sticky Chat / Scroll to Player | Off |
-
-### Video Player
-
-| Feature | Default |
-|---------|---------|
-| Always Best Quality, picks highest available stream, prefers 1080p Premium when offered | On |
-| Auto-Resume Position (configurable threshold) | On |
-| Custom Progress Bar Color (color picker) | Off |
-| Remaining Time Display / Time in Tab Title | Off |
-| A-B Loop / Fine Speed Control / Persistent Speed / Per-Channel Speed | Off |
-| Speed Control Chip (in-chrome popup: 0.25× → 3×, 10 presets) | On |
-| Codec Selector (H.264/VP9/AV1) / Force Standard FPS | Off |
-| Video Screenshot / Video Zoom (Ctrl+scroll, up to 5x) | Off |
-| Cinema Ambient Glow / Nyan Cat Progress Bar | Off |
-| Speed Indicator Overlay / Custom Speed Buttons (0.5x-3x) | Off |
-| Pop-Out Player (Document PiP) / PiP Button / Fullscreen on Double-Click | Off |
-
-### Content Filtering
-
-| Feature | Default |
-|---------|---------|
-| Remove Shorts / Redirect Shorts to Regular Player | On |
-| Channels open on Videos Tab | On |
-| Length in a channel's Videos sort menu (longest first) | On |
-| Hide Collaborations / News / Playlists / Playables / Members Only | On |
-| Hide Watched Videos (dim or hide) / Grayscale Thumbnails | Off |
-| Anti-Translate / Not Interested Button / Open in New Tab | Off |
-| Disable Infinite Scroll / Disable SPA Navigation | Off |
-
-### Downloads
-
-| Feature | Default |
-|---------|---------|
-| Download Options Popup, format, quality, and save directory per download | On |
-| Video Formats, MP4, MKV, WebM | MP4 |
-| Audio Formats, MP3, M4A, Opus, FLAC, WAV | MP3 |
-| Quality Selector, Best, 4K, 1440p, 1080p, 720p, 480p | Best |
-| Custom Save Directory, override per download or set globally | Downloads |
-| Context Menu, quick "Download Video" and "Download Audio" on right-click | On |
-| Auto-Download on Visit | Off |
-| Download Thumbnail (maxres) | Off |
-
-> Downloads use Astra Downloader, the bundled local yt-dlp + ffmpeg companion. Both profiles probe `9751` plus fallback ports (`9761`, `9771`, `9781`, `9791`, `9851`) and only accept health responses that identify as the Astra downloader service. The store-safe ceiling keeps the companion handoff but excludes AI, Ollama, and Cobalt. GitHub-full can show the fallback after the user enters the root HTTPS origin of a self-hosted Cobalt instance and grants access to that one host; `api.cobalt.tools` is deliberately unavailable. See [Astra Downloader Companion Setup](#astra-downloader-companion-setup) for the current install and release-asset state.
-
-The GitHub-full popup maintenance actions are recoverable. yt-dlp updates run
-against a staged sibling executable; companion updates must pass checksum and
-hidden startup checks. Each path retains one verified last-known-good binary,
-activates atomically, and restores that backup automatically when the new
-binary fails its post-update check. The popup and `/health.updateRecovery`
-identify the active and rollback versions without exposing local paths or
-digests.
-
-### PO Token provider (optional but recommended)
-
-YouTube binds PO tokens to video IDs in 2026; without a provider, the `web` client increasingly fails with "Sign in to confirm you're not a bot" on a subset of videos. Astra Downloader auto-detects a [bgutil-ytdlp-pot-provider](https://github.com/Brainicism/bgutil-ytdlp-pot-provider) HTTP server on `127.0.0.1:4416` and routes yt-dlp through it when available.
-
-Quickest setup (Docker):
-
-```bash
-docker run --name bgutil-provider -d --restart unless-stopped -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider
-```
-
-Then install the yt-dlp plugin so `yt-dlp.exe` knows to consult the provider:
-
-```bash
-pip install bgutil-ytdlp-pot-provider
-```
-
-Astra Downloader's `/health` endpoint will surface `poTokenProvider: { ok, port, version }` once the server is reachable. If absent, downloads still work on most videos, the provider is opt-in hardening, not a hard requirement.
-
-### External JavaScript runtime (yt-dlp 2026+)
-
-yt-dlp `>= 2026.04` uses external EJS challenge solvers for YouTube. Astra
-Downloader defaults to Deno `>=2.3` and can fall back to Node `>=22`; choose
-Auto, Deno, or Node in companion Settings. Runtime presence alone is not
-enough: the companion verifies the version and executes a bounded JavaScript
-capability probe before allowing a runtime-required download.
-
-Install Deno once:
-
-```bash
-# Windows
-winget install DenoLand.Deno
-
-# macOS / Linux
-curl -fsSL https://deno.land/install.sh | sh
-```
-
-(Or grab the installer from `https://deno.com/`. To use Node instead, install
-Node 24 or newer and select **Node 24+** in companion Settings.)
-
-Astra Downloader's `/health` endpoint surfaces `javascriptRuntime: { runtime, version, supported, ejsReady, reason }` while retaining `denoRuntime` as a compatibility alias. The download health panel names the selected runtime and offers one-click Deno provisioning only when Deno is an eligible choice. Unknown versions, probe failures, and unsupported runtimes stop with actionable errors; older pre-runtime yt-dlp builds remain allowed.
-
-yt-dlp and its pins live in the
-[Astra Downloader repository](https://github.com/SysAdminDoc/AstraDownloader), which runs the bounded media smoke against a
-stable public fixture before accepting extractor dependency bumps.
-
-### Comments
-
-| Feature | Default |
-|---------|---------|
-| Sort Comments Newest First | Off |
-| Block Comment Authors, a Block item in each comment's menu that hides that person's comments and replies everywhere (signed out, or with the menu hidden, the comment gets its own Block button) | On |
-| Creator Comment Highlight | Off |
-| Comment Handle Revealer, show original channel name next to @handle | Off |
-| Preload Comments | Off |
-
-### Live Chat
-
-| Feature | Default |
-|---------|---------|
-| Premium Live Chat styling | On |
-| Configurable element hiding (header, emoji, super chats, polls, etc.) | On |
-| Chat Keyword Filter | Off |
-| Adaptive Live Layout | Off |
-| Reaction Spammer, opt-in floating panel, randomized emoji loop (500 ms floor) | Off |
-
-### Automation & Behavior
-
-| Feature | Default |
-|---------|---------|
-| Auto-Dismiss "Still Watching?" | Off |
-| Auto Theater Mode / Auto Subtitles / Auto-Like Subscribed | Off |
-| Auto-Pause on Tab Switch / Pause Other Tabs | Off |
-| Auto-Open Chapters / Auto-Open Transcript | Off |
-| Auto-Close Popups (cookie/survey/premium) | Off |
-| Prevent Autoplay / Disable Autoplay Next | Off |
-| Redirect Home to Subscriptions | Off |
-| Remember Volume / Persistent Speed | Off |
-
-### Power User
-
-| Feature | Default |
-|---------|---------|
-| Resume Playback (500-entry cap, 15s save interval) | Off |
-| Mini Player Bar (floating progress/play/pause on scroll-past) | Off |
-| Playback Stats Overlay (codec, resolution, dropped frames, bandwidth) | Off |
-| Watch Time Tracker (90-day retention) + Analytics Dashboard | Off |
-| Timestamp Bookmarks (inline notes, persistent storage) | Off |
-| Transcript Viewer (sidebar with clickable timestamps) + Export | Off |
-| AI Video Summary (OpenAI / Anthropic / Gemini / Ollama, BYO key) | Off |
-| Subtitle Styling (font, size, color, background, position) | Off |
-| Blue Light Filter (adjustable 10-80%) | Off |
-| Focused Mode (hide everything except video + comments) | Off |
-| Custom CSS Injection | Off |
-| CPU Tamer (background tab timer throttling) | Off |
-| Settings Profiles / Statistics Dashboard / Debug Mode | Off |
-| Fit Player to Window | Off |
-
-#### Using Ollama
-
-Ollama turns browser extensions away until you list them, so set this once and restart it:
-
-```
-OLLAMA_ORIGINS=chrome-extension://*,moz-extension://*
-```
-
-On Windows it's a user environment variable. If Ollama still refuses, Astra's error message shows the exact value for your browser with a button to copy it. Leave `AI summary model` empty to use the first model you've installed.
-
-### Configurable Element Managers
-
-Toggle individual elements on/off through the settings panel:
-
-- **Action Buttons**, Like, Dislike, Share, Ask/AI, Clip, Thanks, Save, Sponsor, More Actions
-- **Player Controls**, Next, Autoplay, Subtitles, Captions, Miniplayer, PiP, Theater, Fullscreen
-- **Watch Elements**, Join Button, Ask Button, Save Button, Ask AI Section, Podcast Section, Transcript Section
-- **Chat Elements**, Header, Menu, Popout, Reactions, Timestamps, Polls, Ticker, Leaderboard, Super Chats, Emoji, Bots
-
----
-
-## Settings Panel
-
-Click the gear icon in the YouTube masthead or player controls, or use the toolbar popup's **Open Full Settings** action.
-
-<p align="center">
-  <img src="outputs/astra-deck-command-deck-dark-v9.png" alt="Astra Deck settings with grouped playback controls in a charcoal workspace" width="900">
-</p>
-
-### Theater Split
-
-Keep the video visible while you read or write comments. It's off on a new install, so turn it on under Watch Page or with Astra Look. Click the divider to collapse comments, then click the visible rail to bring them back. Drag it to change the width. Narrow panes stack the metadata so the title and channel controls stay readable. On a past live stream, the pane opens on comments and the tabs switch to live chat replay.
-
-Home and Subscriptions use the same charcoal surfaces and restrained accents. Their grid settings keep titles aligned, while List and Compact views remain available in Subscription View Controls. Existing layout preferences stay saved. Each surface also follows YouTube's light mode.
-
-<p align="center">
-  <img src="outputs/astra-deck-theater-split-dark-v10.png" alt="Astra Deck Theater Split with video and comments in dark mode" width="440">
-  <img src="outputs/astra-deck-theater-split-light-v10.png" alt="Astra Deck Theater Split with video and comments in light mode" width="440">
-</p>
-
-<p align="center"><sub>Captured on YouTube in an offscreen browser session running this version's Theater Split.</sub></p>
-
-Run `node scripts/smoke-experience-live.js --browser <chromium-path>` for an isolated live interaction check. It covers sidebar toggles, feed navigation, comments menus, divider drags and responsive layouts in both themes. Personal subscriptions require sign-in; the signed-out check uses public video cards to verify populated subscription layouts.
-
-- Charcoal settings workspace with clear section headings and grouped controls across eleven pages
-- Searchable sidebar spanning eleven destinations, including the dedicated Video Hider workflow
-- Full-width semantic control sections with dependency rails for nested settings
-- Toggle switches with instant apply
-- Sub-feature controls for granular element hiding
-- Textarea editors for keyword filters, quick links, custom CSS
-- Schema-validated Export / Import / Reset with credential scrub. Import also takes BlockTube and ChannelSieve backups
-- Conflict detection (auto-disables conflicting features with toast notification)
-- Verified dark/light and RTL layouts at supported desktop viewports, including normal YouTube, native Theater, and Theater Split. The live browser check measures metadata, comments, related videos or chat, scrolling, and player geometry across repeated mode changes. The mobile light state is exercised in the settings fixture; mobile browser support remains host-dependent.
-
-The toolbar popup keeps common toggles, backups, diagnostics, and language selection close at hand. Selector drift and external service failures stay in the health panels and export bundle. They don't open automatic overlays on YouTube.
-
+[MIT](LICENSE), Matthew Parker
 
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
-### Complete settings reference
+## Settings reference
 
-This generated knowledgebase documents all **522 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
+Every one of the 522 settings, with its default, the values it takes and which builds have it.
 
-> `Extension only` settings are unavailable in the standalone userscript. `GitHub-full only` settings require a compatible GitHub-full build/profile and any permission shown in the UI. `Deferred apply` means the value is consumed on the next relevant render or navigation rather than rebuilding the current surface immediately.
+`Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
 <details>
 <summary><strong>Shell and appearance</strong>: 53 settings</summary>
@@ -1169,375 +922,3 @@ This generated knowledgebase documents all **522 user-facing settings** in the c
 </details>
 
 <!-- END GENERATED SETTINGS REFERENCE -->
-
----
-
-## Architecture
-
-```
-network boundary
-  rules/zero-ads.json Static MV3 rules, blocks known YouTube ad request surfaces
-
-document_start
-  early.css          Zero-ad shell collapse plus feature-scoped anti-FOUC CSS
-  ytkit-main.js      MAIN world, canPlayType patching for codec/format filtering
-
-document_idle
-  runtime-bootstrap.js  ISOLATED world, reads settings and starts the guarded loader (<150 KB)
-  runtime-core-loader.mjs  dynamic module graph, core + download bootstrap + ytkit
-  features/*           dynamic, settings-gated feature modules
-  background.js      Service worker, fetch proxy, downloads, gated cookie handoff
-```
-
-- **Split-context model**, MAIN world for page API interception, ISOLATED world for extension APIs and DOM
-- **Lazy runtime graph**, normal YouTube pages inject only the small bootstrap; the module catalogue is exposed through a per-session dynamic URL and loaded idempotently after the bootstrap turn
-- **Settings gate**, a deferred feature module is skipped only when every feature it owns is switched off. Route gating is deliberately absent: a module is not withheld because of the page you happen to be on, since an SPA navigation would then have to fetch it mid-flight. Inline fallbacks preserve startup and userscript parity
-- **SPA-aware**, hooks `yt-navigate-finish`, `yt-page-data-updated`, `popstate`, and `video-id` attribute changes
-- **Tiered feature init**, critical features load synchronously, normal features in `requestAnimationFrame`, lazy features in `requestIdleCallback`
-- **Crash recovery**, features that crash 3 times auto-disable with console warning
-- **Conflict map**, 6 conflict pairs enforced at both toggle and init time
-- **Trusted Types compliant**, all innerHTML via `TrustedHTML` policy wrapper
-- **Safe mode**, append `?ytkit=safe` to any YouTube URL, or `ytkit.unsafe()` in console to exit
-
----
-
-## Security
-
-- Report sensitive security issues through [private vulnerability reporting](SECURITY.md), not public issues.
-- **Zero-ad request rules** use the static MV3 `declarativeNetRequest` API, are restricted to YouTube initiators and known advertising endpoints, and do not inspect or transmit request contents
-- **Reversible anti-adblock recovery** reports the visible YouTube enforcement selector and sampled playback state without touching the native dialog. Pausing Astra's own rules takes an explicit click, shows a 15-minute deadline, and restores them through a browser alarm even after the page closes
-- **EXT_FETCH proxy** uses domain allowlist, blocks SSRF to private networks
-- Request/response headers filtered (`Cookie`, `Set-Cookie`, etc. stripped globally; `Authorization` only forwarded to explicit BYO-key/local service origins such as OpenAI/Anthropic/Ollama/MediaDL)
-- Response body capped at 10 MB, fetch timeout capped at 60s
-- HTTP methods validated, download URLs protocol-checked (HTTP/S only)
-- **Authenticated downloads** expose only four required secure YouTube cookie
-  names behind a 20-second, one-use capability bound to the requesting tab and
-  document after Astra Downloader proves native API v2 identity; legacy health
-  tokens cannot release cookies
-- **Private windows** keep watch history, the Watch Feed, bookmarks, caches and
-  diagnostics in the tab's memory, never in the regular profile. Their background
-  requests go out without cookies, and the download handoff reads only the private
-  tab's own cookie store or stops
-- Quick Links blocks `javascript:`, `data:`, and `vbscript:` URIs and accepts
-  only YouTube-owned destinations
-- Explicit CSP: `script-src 'self'; object-src 'self'; connect-src` allowlists documented provider origins. GitHub-full alone carries a scheme-scoped `https://*` connection lane because CSP cannot know a user-selected host in advance; browser permissions still require one exact host and never grant all sites.
-
-### Verifying a download
-
-Releases carry `SHA256SUMS` and the `allowed-signers` file from this
-repository, and once a signing key is published (see below) a detached
-`SHA256SUMS.sig` alongside them. Two commands, and both have to pass. The
-first says who produced the list of hashes:
-
-```bash
-ssh-keygen -Y verify -f allowed-signers -I releases@astra-deck   -n astra-deck-release -s SHA256SUMS.sig < SHA256SUMS
-```
-
-The second says your downloads match it:
-
-```bash
-sha256sum -c SHA256SUMS
-```
-
-`ssh-keygen` ships with Git for Windows, macOS, and every Linux, so there is
-nothing to install. On Windows use Git Bash; PowerShell users can substitute
-`Get-FileHash` for the second command.
-
-Why both. Releases are built on one machine with no CI, so the artifacts and
-their checksum file come from the same place. Anyone who can forge one can
-forge the other, which makes an unsigned checksum file a corruption check and
-not a provenance claim. The signature is what makes it a claim about origin.
-
-No signing key is published yet, so `allowed-signers` currently lists none and
-the first command has nothing to check against. Until it does, treat releases
-as unsigned and prefer the source tree.
-
-### Trust & Transparency
-
-- **Fully open-source**, every line of extension, companion, and build tooling is auditable
-- **No telemetry, no analytics, no tracking**, zero data leaves the browser except to APIs you explicitly enable
-- **SBOM + checksummed manifest** on every release build: a CycloneDX bill of materials for the npm build and packaging tooling (the extension itself bundles no npm packages), plus `release-manifest.json` and `SHA256SUMS` covering every artifact and the manifest itself. Those let you confirm a download is intact. They do **not** prove who built it (signing-claim: unverified): no release signing key is published yet, so `SHA256SUMS.sig` is absent and the hashes travel from the same place as the files. Treat provenance as unverified until `allowed-signers` carries a key
-- **External CRX signing key**, maintainer-only, never in the repo or CI
-- **Credential scrub** on settings export, API keys, tokens, and secrets are automatically stripped
-- **Profile-split permissions**, store-safe builds retain the authenticated companion handoff but strip AI, Ollama, and user-selected remote origins; GitHub-full keeps those capabilities behind runtime prompts, with Cobalt limited to an authorized self-hosted instance
-- **Inspectable remote rules**, optional Video Hider subscriptions preserve a
-  hashed last-known-good payload with HTTP validators and visible freshness;
-  stale rules are explicit and user-disableable, never silently replaced by a
-  malformed response
-- **A repair channel that can only ever pause**, the known-breakage feed names a
-  shipped feature, an issue, and a version range; it cannot enable anything,
-  write a setting, or supply copy, code, or links, and it is switchable off
-- **26+ hardening passes** documented in CHANGELOG with per-fix CVE/audit traceability
-- **Privacy policy** covers data handling for every API origin the extension contacts
-- **SponsorBlock data attribution**, the SponsorBlock and DeArrow features use
-  [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under
-  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-  Astra Deck may reformat titles and visualize segments; those presentation
-  changes are made by Astra Deck and are not endorsed by SponsorBlock.
-
----
-
-## Reaction Spammer
-
-The optional Reaction Spammer feature lets you pick a set of YouTube
-live-chat reactions and fire them in a randomized loop at a chosen
-interval. It ships in two forms:
-
-- **Bundled** in the MV3 extension as a Live Chat feature toggle, surfaces a floating launcher on `live_chat` pages.
-- **Standalone** as `YT_Reaction_Spammer.user.js`, a Tampermonkey /
-  Violentmonkey userscript with no extension dependency.
-
-**Default: OFF, opt-in only.** Rapid synthetic reactions could trigger
-YouTube's automated-behavior heuristics and result in account rate-
-limiting or flagging. The first time you open the launcher per profile,
-an amber toast surfaces this warning. The minimum interval is clamped
-to 500 ms in both the extension and the standalone userscript, faster
-than ~2 Hz is unsafe.
-
-Use at your own risk.
-
----
-
-## Languages
-
-Astra Deck ships in 11 languages. The extension bundles them, and the userscript loads the same catalogues through `@resource` lines (each pinned by its SHA-256), so both show the same translations. Every language is translated apart from brand names and a few code terms; `docs/i18n-coverage.md` has the figures for each one.
-
-| Code | Language |
-|------|----------|
-| `en` | English (default) |
-| `ar` | العربية |
-| `de` | Deutsch |
-| `es` | Español |
-| `fr` | Français |
-| `it` | Italiano |
-| `ja` | 日本語 |
-| `ko` | 한국어 |
-| `pt_BR` | Português (Brasil) |
-| `ru` | Русский |
-| `zh_CN` | 简体中文 |
-
-The popup language dropdown's "Auto (browser default)" option shows the
-detected language inline. The selection writes
-`chrome.storage.local._localeOverride`; the in-page YouTube workspace
-picks up the override on next page navigation. Feature-definition entries
-inside `ytkit.js` resolve through generated locale keys with English fallbacks;
-community translations welcome via PR against `extension/_locales/<lang>/messages.json`.
-
----
-
-## Compatibility
-
-| Browser | Method | Status |
-|---------|--------|--------|
-| Chrome / Edge / Brave | Extension (MV3) | Fully supported |
-| Firefox 142+ | Extension (MV3) | Supported, but the XPI is unsigned, so a permanent install needs Developer Edition / Nightly / ESR; Release and Beta can only load it temporarily (see [Firefox](#firefox)) |
-| Chrome / Firefox | Tampermonkey / Violentmonkey | Supported (userscript) |
-| Safari | Userscripts app | Limited |
-
-**Not supported:** Mobile browsers, YouTube Music, and YouTube Studio. Embedded
-`/embed/:id` pages have bounded player/quality support, not full watch-page
-parity.
-
-### Optional browser capabilities
-
-Astra Deck probes optional APIs before using them. The diagnostics bundle (the
-popup's Save, the settings panel's bug button, or the userscript menu) includes
-the same generated matrix used by the runtime at
-`build/browser-capability-matrix.json`, so support reports identify both the
-available capability and the promised fallback.
-
-The [platform API adoption policy](docs/platform-api-adoption.md) also records
-why six newer extension and web APIs are retained or deferred at the Chrome 120
-and Firefox 142 floors. A capability doesn't get a second runtime path unless
-that path lets Astra remove more compatibility code than it adds.
-
-| Capability | Chromium | Firefox | Fallback when absent |
-|------------|----------|---------|----------------------|
-| Built-in Summarizer | Chrome 138+ when the local model is exposed | Not exposed | Local Summary uses the AI provider you set up, or picks key lines from the captions on your device |
-| Built-in Translator | Chrome 138+ when the requested language pack is exposed | Not exposed | Transcript translation says so and uses the configured BYO-key lane |
-| Astra Downloader | Companion health endpoint reachable | Same companion contract | User-authorized self-hosted Cobalt path after an exact host grant; companion-only panels stay unavailable |
-| Ollama | Local server at `127.0.0.1:11434` | Same loopback contract | Selected remote/BYO provider, never an implicit provider switch |
-| Document PiP | Chrome 116+ | Firefox 151+ | Standard video PiP |
-| Language Detector | Chrome 138+ when the local model is exposed | Not exposed | Conservative text comparison |
-| Prompt API | Chrome 138+ when Gemini Nano is ready, in English, German, Spanish, French and Japanese | Not exposed | Transcript viewing/export remain available; no implicit remote Q&A |
-
----
-
-## Building
-
-```bash
-npm ci
-npm test
-npm run check
-# Python dependency auditing lives in the Astra Downloader repository
-npm run build                             # Build store-safe + Chromium-store + GitHub-full artifacts
-npm run build:userscript                  # Include userscript, SBOM, manifest, and SHA256SUMS
-npm run check:zero-ads                    # Validate the static rule contract and packaged manifest
-npm run smoke:zero-ads:live               # Cold-load desktop YouTube and verify blocked requests + collapsed shells
-npm run smoke:main-bridge:live            # Check on live YouTube that page-context features get their settings and a page can't forge them
-npm run smoke:a11y                        # Check real extension pages plus controlled locale and accessibility states
-npm run visual:popup                      # Compare the real popup against saved baselines in Chromium and Firefox, light and dark
-npm run smoke:live-chat                   # Open a current YouTube live-chat frame and verify Astra attached
-npm run smoke:firefox                     # Prove Firefox DNR, shell collapse, search, and SPA player behavior
-npm run smoke:userscript-managers         # Install and exercise YTKit in real Tampermonkey + Violentmonkey builds
-npm run smoke:private-window              # Use Watch Feed and bookmarks in real private windows and check regular storage and cookies stay untouched
-npm run smoke:companion:live              # Press Download on a short video against the Astra Downloader installed here and follow it to Complete
-npm run release:browser-smokes            # Run Chromium, live-chat, Firefox, and userscript-manager release gates
-npm run smoke:settings-overlay -- --desktop-only # Verify every extension settings destination at desktop sizes
-npm run smoke:settings-userscript         # Verify every userscript settings destination at desktop sizes
-npm run release:prepare                   # Check + desktop browser gates + build + readiness
-npm run release:prepare:no-crx            # Same release gates, without any CRX or maintainer key
-npm run release:sbom                      # Regenerate build/astra-deck-npm-sbom.cdx.json
-npm run release:manifest                  # Regenerate release-manifest.json + SHA256SUMS
-npm run release:readiness -- --require-pass # Generate release readiness JSON/Markdown
-npm run release:health                    # Gate manifest, selectors, startup, and real-DOM smoke
-npm run release:channels                  # Validate the checked-in channel ledger
-npm run release:promote -- --channel userscript # Promote only after release:health passes
-npm run release:rollback -- --channel userscript # Restore the recorded artifact without rebuilding
-npm run release:verify-digests -- --tag vX.Y.Z # Compare uploaded asset digests after release upload
-node build-extension.js --profile store-safe
-node build-extension.js --profile chromium-store
-node build-extension.js --profile github-full
-node build-extension.js --bump patch      # Bump and build
-node build-extension.js --bump minor --with-userscript
-```
-
-The UI test inventory drives 44 live builders against connected DOM fixtures.
-It catches wrong-parent mounts, duplicate children, missing state, and teardown
-that leaves controls behind.
-
-The live browser gates are desktop-only and require network access, Firefox,
-and `geckodriver` on `PATH` (or `FIREFOX_PATH` / `GECKODRIVER_PATH`). They use
-throwaway Firefox profiles and never touch the normal browser profile. The
-real-manager lane downloads only the versioned AMO XPI URLs pinned in
-`scripts/userscript-manager-fixtures.json` and verifies each size and SHA-256
-before temporary installation.
-
-The live Firefox zero-ad smoke also records the home page, search, SPA player,
-blocked probe, and collapsed ad-shell states. Disposable profile cleanup is
-bounded to the profile path used by that run.
-
-The pinned manager smoke passes with Violentmonkey 2.47.0 and Tampermonkey
-5.5.0. It verifies the install flow and the shell-only userscript contract in
-fresh Firefox profiles.
-
-The extension loads Player Dock from its preloaded feature module and keeps
-only a descriptor in the large content-script bundle. The generated userscript
-core uses the same module source, so runtime checks exercise the code that
-ships rather than a discarded fallback copy.
-
-Video Hider follows the same layout. Its feed, filter-list, and direct-watch
-runtime lives in the preloaded feature module, while `ytkit.js` keeps only the
-settings descriptor needed if that module cannot load.
-
-The Chromium zero-ad smoke tries the installed browser candidates in order. A
-candidate without MV3 `declarativeNetRequest` support is reported and skipped,
-so a local Chrome policy block does not prevent the Edge proof from running.
-
-`npm run build` is safe for validation builds: if no maintainer key is
-configured, CRX files are signed with ephemeral key material that is not
-retained. Public release builds that include the userscript or bump a version
-must use the external maintainer key via `ASTRA_CRX_KEY_PATH`, the default
-`%LOCALAPPDATA%\Astra-Deck\keys\ytkit.pem` location, or
-`node build-extension.js --crx-key <path>`.
-
-**Or skip the CRX entirely.** `--no-crx` (equivalently `ASTRA_SKIP_CRX=1`)
-produces the ZIP / XPI / userscript / SBOM / manifest / `SHA256SUMS` set with no
-CRX at all, and therefore needs no key, without it a release build with no key
-aborts before producing anything:
-
-```bash
-npm run release:prepare:no-crx            # one command: build + SBOM + manifest + readiness
-node build-extension.js --with-userscript --no-crx   # or just the build
-```
-
-This is the normal path for this project. Self-hosted CRX installs are
-Linux-only on modern Chrome, and the last two published releases (v4.50.2,
-v4.50.7) shipped no CRX at all, so the maintainer key does not gate a release.
-Release readiness records the build as `crxSigningMode: "none"` and verifies
-that `build/` really contains no CRX before accepting it.
-
-Outputs in `build/` (the `.crx` files only when the build was not run with `--no-crx`):
-- `astra-deck-chromium-store-chrome-v*.zip` (download-free Chrome Web Store / Edge posture)
-- `astra-deck-chromium-store-firefox-v*.zip` + `.xpi`
-- `astra-deck-store-safe-chrome-v*.zip` + `.crx` (companion-capable self-hosted posture)
-- `astra-deck-store-safe-firefox-v*.zip` + `.xpi`
-- `astra-deck-github-full-chrome-v*.zip` + `.crx` (AI, local companion, optional self-hosted Cobalt)
-- `astra-deck-github-full-firefox-v*.zip` + `.xpi`
-- `ytkit-v*.user.js` (with `--with-userscript` / `npm run build:userscript`)
-- `astra-deck-npm-sbom.cdx.json`, `release-manifest.json`, and `SHA256SUMS`
-- `release-readiness/release-readiness.json` and
-  `release-readiness/release-readiness.md` after `npm run release:readiness`
-- `release-health.json` after `npm run release:health`; promotion refuses a
-  failed or stale health report
-
-`release-channels.json` records the active, last-known-good, and rollback
-artifact for every extension profile/browser channel plus the userscript. A
-promotion checks the exact manifest hash and candidate asset digest before
-moving those pointers. If a release fails after publication, run
-`npm run release:rollback -- --channel <id>` (or omit `--channel` for all
-channels); rollback points the channel back to the stored artifact reference
-and does not rebuild or mutate the failed artifact.
-
-Companion release assets are intentionally separate from the default extension
-build output. Only a companion release/staging pass should add
-`AstraDownloader.exe` and `AstraDownloader.exe.sha256` to `build/`. No
-published release attaches the companion asset pair yet; verify the live
-release asset list before promising the one-click setup path.
-
-Requires Node 24+ (`package.json` engines and `.nvmrc` both pin it).
-
----
-
-## Power-User Console Helpers
-
-Most controls live in the settings panel; a few advanced flows are exposed only on `window.*` for power users:
-
-| Entry point | What it does |
-|-------------|--------------|
-| `?ytkit=safe` URL parameter | Append to any YouTube URL to load with all features disabled (recovery mode). |
-| `ytkit.unsafe()` | Exit safe mode from the DevTools console. |
-| `window.__ytkitOpenAnalytics()` | Open the Watch History Analytics modal (30-day bar chart of `watchTimeTracker` data). |
-| `window.__ytkitSearchTranscripts(query)` | Full-text search over the local IndexedDB transcript index (`researchTranscriptIndex` setting). Returns up to 200 hits. |
-| `window.__ytkitClearTranscriptIndex()` | Wipe the local transcript index. |
-| `window.__ytkitDiagnostics.download()` | Download a JSON bug report containing the diagnostic log ring buffer, selector-health snapshot, and active feature list. |
-| `window.__ytkitProfiles` | Settings profile manager, `.save(name)`, `.load(name)`, `.rename(from, to)`, `.delete(name)`, `.exportJson()`, `.importJson(text)`. |
-| `window.__ytkitAnnounce(message)` | Push a string into the polite screen-reader live region (requires `globalAriaLiveRegion`). |
-
----
-
-## Documentation
-
-| Doc | Audience |
-|-----|----------|
-| [ROADMAP.md](ROADMAP.md) | Single source of truth for planned work, existing plans plus research-driven additions. |
-| [CHANGELOG.md](CHANGELOG.md) | Per-version release notes |
-| [INSTALL.md](INSTALL.md) | How to install on Chrome, Edge, Firefox, or as a userscript, and how to move over from BlockTube, Iridium or Enhancer |
-| [HARDENING.md](HARDENING.md) | Cumulative hardening / audit log (H1 → H25) |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Repo layout, build / test commands, "Adding a Feature" guide |
-| [SECURITY.md](SECURITY.md) | Supported versions, what you can check about a release yourself, and private vulnerability reporting |
-| [docs/architecture.md](docs/architecture.md) | Trust boundaries, data flow, where things live, conventions a new contributor needs |
-| [docs/cws-submission-checklist.md](docs/cws-submission-checklist.md) | Chrome Web Store submission preflight (manifest, privacy policy, screenshots) |
-| [docs/store-permission-rationale.md](docs/store-permission-rationale.md) | Copy-paste store-review permission, host, and single-purpose rationale |
-| [docs/privacy-policy.md](docs/privacy-policy.md) | Stable privacy policy source for README, homepage, CWS, and AMO listing links |
-| [docs/selector-fixture-workflow.md](docs/selector-fixture-workflow.md) | How to refresh MHTML captures when YouTube DOM changes |
-| [docs/screen-reader-smoke.md](docs/screen-reader-smoke.md) | NVDA / JAWS / VoiceOver release-gate checklist |
-| [docs/predicate-sandbox-investigation.md](docs/predicate-sandbox-investigation.md) | Threat model and design of the safe expression DSL for `advancedLocalPredicate` |
-| [Astra Downloader cookie threat model](https://github.com/SysAdminDoc/AstraDownloader/blob/main/docs/yt-dlp-cookie-threat-model.md) | Cookie flow and redirect-leak mitigations for Astra Downloader / yt-dlp |
-| [docs/signing-keys.md](docs/signing-keys.md) | CRX3 packaging key management |
-
----
-
-## Related
-
-| Project | Description |
-|---------|-------------|
-| [MediaDL](https://github.com/SysAdminDoc/MediaDL) | Local download server (yt-dlp + ffmpeg) with one-click installer |
-| [YoutubeAdblock](https://github.com/SysAdminDoc/YoutubeAdblock) | Standalone aggressive ad blocker with deeper proxy hooks |
-| [Chapterizer](https://github.com/SysAdminDoc/Chapterizer) | Offline AI chapter generation via NLP |
-
----
-
-## License
-
-[MIT](LICENSE), Matthew Parker

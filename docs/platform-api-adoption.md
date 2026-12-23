@@ -24,6 +24,20 @@ No new runtime branch was added in this pass. The retained paths were already
 paying for themselves and now have explicit policy coverage. The four deferred
 paths stay absent from startup code and the Firefox manifest.
 
+## Optional capabilities and their fallbacks
+
+Astra checks for an optional API before using it. The diagnostics file includes the same generated table the runtime uses (`build/browser-capability-matrix.json`), so a bug report shows what the browser had and what Astra did instead.
+
+| Capability | Chromium | Firefox | Fallback when absent |
+|------------|----------|---------|----------------------|
+| Built-in Summarizer | Chrome 138+ when the local model is exposed | Not exposed | Local Summary uses the AI provider you set up, or picks key lines from the captions on your device |
+| Built-in Translator | Chrome 138+ when the requested language pack is exposed | Not exposed | Transcript translation says so and uses the configured BYO-key lane |
+| Astra Downloader | Companion health endpoint reachable | Same companion contract | User-authorized self-hosted Cobalt path after an exact host grant; companion-only panels stay unavailable |
+| Ollama | Local server at `127.0.0.1:11434` | Same loopback contract | Selected remote/BYO provider, never an implicit provider switch |
+| Document PiP | Chrome 116+ | Firefox 151+ | Standard video PiP |
+| Language Detector | Chrome 138+ when the local model is exposed | Not exposed | Conservative text comparison |
+| Prompt API | Chrome 138+ when Gemini Nano is ready, in English, German, Spanish, French and Japanese | Not exposed | Transcript viewing/export remain available; no implicit remote Q&A |
+
 ## Local Network Access, measured 2026-10-31
 
 On Chromium 156 the service worker's fetch to the companion on `127.0.0.1` got a 200 with no prompt, while a page on `https://example.com` was blocked with the same request. The `host_permissions` exemption holds, so there's no native-messaging fallback for download commands: the companion's native host still serves only ping and get-token. Build that fallback if a real user ever hits an LNA failure. The popup can't fetch loopback itself (its CSP doesn't allow it), which is why those calls go through the background.

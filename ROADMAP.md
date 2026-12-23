@@ -15,13 +15,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Two off-by-default switches. One keeps sections open in the old order, one sorts subscribed channels by name. Both work after navigation and leave keyboard focus order intact.
   Complexity: M
 
-- [ ] P2: Cut the README down to what a visitor needs
-  Why: Install steps sit inside 1,514 lines, 662 of them generated settings tables.
-  Evidence: `README.md:484-1145`.
-  Touches: `README.md`, `scripts/generate-settings-reference.js`, links that point at README anchors.
-  Acceptance: What a visitor needs fits in the first 250 lines, which say plainly that Astra is free, has no account and collects nothing. The settings reference is generated into collapsed sections at the end, and every in-app link still lands on the right setting.
-  Complexity: S
-
 ### Later (P3)
 
 - [ ] P3: Add a Focus and Explore switch to the page

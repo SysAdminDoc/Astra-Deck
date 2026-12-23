@@ -2004,8 +2004,10 @@ test('README points at the Astra Downloader repository rather than a copy here',
         'the pinned-tag caveat is obsolete now that the companion has its own releases');
     assert.match(readme, /Releases here never carry `AstraDownloader\.exe`/,
         'README must state that this repository does not republish the companion');
-    assert.match(readme, /PO-token provider and Deno sections below are companion prerequisites/,
-        'README must frame Deno and PO-token setup as companion prerequisites');
+    // Astra Downloader runs yt-dlp without plugins, so a PO-token provider set
+    // up by hand does nothing and the README must not send anyone to one.
+    assert.doesNotMatch(readme, /bgutil|127\.0\.0\.1:4416/,
+        'README must not give setup steps for a provider the companion ignores');
     assert.match(signingDocs, /Astra Downloader builds and releases from its own repository/,
         'release checklist must route companion packaging to the companion repository');
     assert.match(signingDocs, /signed installer\/MSI roadmap item remains separate/,

@@ -144,6 +144,16 @@ User opens the popup:
 | Test suites | `tests/*.test.js` + `tests/features/*.test.js` (4533 JS tests, `node --test`) | Hardening regressions, parity gates, selector regression, settings migration round-trip. The companion's Python suite runs in its own repository. |
 | Local release gates | `package.json` scripts + `build-extension.js` + release scripts | `npm test` -> `npm run check` -> `ASTRA_CRX_KEY_MODE=ephemeral node build-extension.js --bump patch --with-userscript` for validation artifacts -> optional maintainer-key rebuild for public CRX artifacts -> `npm sbom`, `npm run release:manifest`, and `npm run release:readiness`. GitHub Actions workflows are intentionally absent; public release publication stays maintainer-local per [signing-keys.md](signing-keys.md). |
 
+## How the page loads and stays alive
+
+- **Small start.** YouTube pages get only the bootstrap (`runtime-bootstrap.js`, under 150 KB). `runtime-core-loader.mjs` loads the module graph after the bootstrap turn, through a per-session dynamic URL.
+- **Settings gate.** A deferred feature module is skipped only when every feature it owns is switched off. Route gating is deliberately absent. A module is never held back because of the page you're on, since an in-page navigation would then have to fetch it mid-flight. Inline fallbacks keep startup and the userscript the same.
+- **In-page navigation.** The core listens for `navigatesuccess` where the browser has the Navigation API and `yt-navigate-finish` where it doesn't, plus `yt-page-data-updated` and `popstate`.
+- **Start order.** Critical features start synchronously, normal ones in `requestAnimationFrame`, lazy ones in `requestIdleCallback`.
+- **Crash recovery.** A feature that crashes three times is switched off with a console warning.
+- **Conflicts.** Conflicting pairs are enforced when a setting is switched and again at startup.
+- **Safe mode.** `?ytkit=safe` on any YouTube address loads with every feature off.
+
 ## Trust boundaries (and what each is allowed to touch)
 
 1. **MAIN world** (`ytkit-main.js`), sees page globals (`movie_player`, `ytcfg`, `ytInitialPlayerResponse`). Cannot use `chrome.*` APIs. Communicates with ISOLATED via DOM attributes (`data-ytkit-codec`) and CustomEvent.
@@ -151,6 +161,17 @@ User opens the popup:
 3. **Service worker** (`background.js`), does the cross-origin fetches the content script can't (due to YouTube's strict CSP). EXT_FETCH origin allowlist; request credentials only for YouTube-family + 127.0.0.1 origins; Authorization only to OpenAI/Anthropic/Ollama/127.0.0.1 origins. Authenticated-download cookies use a separate one-use capability after exact native API proof and are reduced to the versioned four-name `.youtube.com` contract before crossing the message boundary.
 4. **Popup**, `chrome.storage.local` direct read/write; communicates with content scripts via `chrome.tabs.sendMessage`; never fetches external origins (SponsorBlock / AI / etc. all route through background proxy). Bundles `core/settings-schema.js`, `core/policy-profile.js`, `core/data-flow.js`, `core/selector-health.js`.
 5. **Astra Downloader**, `127.0.0.1` loopback only (literal IP, not `localhost`, DNS rebinding defense). Bearer-token auth (X-Auth-Token). Path-confined output directories (allowlist via DownloadPath / AudioDownloadPath / ExtraOutputRoots). Cookie jar files are per-download, mode 0o600, deleted on download exit. Request body ≤1 MB; response body ≤10 MB.
+
+### Rules the code enforces
+
+- The ad rules use static MV3 `declarativeNetRequest`. They apply only to requests YouTube starts, to known ad endpoints, and they never read a request's contents.
+- When YouTube shows its ad blocker notice, Astra reports what it saw and leaves the dialog alone. Pausing Astra's own rules takes a click, shows a 15 minute deadline, and a browser alarm restores them even after the page closes.
+- `EXT_FETCH` answers only listed origins and blocks private networks. It strips `Cookie` and `Set-Cookie` from every request, caps a response at 10 MB and a request at 60 seconds, and accepts only `http` and `https` addresses.
+- Quick Links refuses `javascript:`, `data:` and `vbscript:` addresses and takes only YouTube's own pages.
+- Extension pages run with `script-src 'self'; object-src 'self'` and a `connect-src` list. GitHub-full also needs `https://*` there, because the list can't know a host you'll type in later. The browser still asks for each host separately.
+- A Video Hider filter list you subscribe to (GitHub-full only) is fetched anonymously, capped at 1 MiB and read as data. Unknown fields and malformed files are rejected and code in it is thrown away. The last good copy stays in use, with its SHA-256 and age shown in the popup, and you can have it pause when a refresh fails or the copy is more than seven days old.
+- The known-breakage feed can name a shipped feature, an issue and a version range. It can't switch anything on, change a setting, or carry text, code or links.
+- Updates to yt-dlp and Astra Downloader from the popup keep one checked earlier copy and go back to it when the new one fails its check.
 
 ## Conventions a contributor should know
 
@@ -199,6 +220,19 @@ Same as the CSS-only path through step 2, then:
   - `window.__ytkitDiagnostics.download()`, emit a JSON bug report with the diagnostic ring buffer, selector-health snapshot, and active feature list.
   - `window.__ytkitProfiles.exportJson()`, export saved profiles to JSON.
   - `window.__ytkitSearchTranscripts("query")`, search the local IndexedDB transcript index (requires `researchTranscriptIndex` setting).
+  - The other console entry points:
+
+    | Entry point | What it does |
+    |-------------|--------------|
+    | `?ytkit=safe` URL parameter | Append to any YouTube URL to load with all features disabled (recovery mode). |
+    | `ytkit.unsafe()` | Exit safe mode from the DevTools console. |
+    | `window.__ytkitOpenAnalytics()` | Open the Watch History Analytics modal (30-day bar chart of `watchTimeTracker` data). |
+    | `window.__ytkitSearchTranscripts(query)` | Full-text search over the local IndexedDB transcript index (`researchTranscriptIndex` setting). Returns up to 200 hits. |
+    | `window.__ytkitClearTranscriptIndex()` | Wipe the local transcript index. |
+    | `window.__ytkitDiagnostics.download()` | Download a JSON bug report containing the diagnostic log ring buffer, selector-health snapshot, and active feature list. |
+    | `window.__ytkitProfiles` | Settings profile manager, `.save(name)`, `.load(name)`, `.rename(from, to)`, `.delete(name)`, `.exportJson()`, `.importJson(text)`. |
+    | `window.__ytkitAnnounce(message)` | Push a string into the polite screen-reader live region (requires `globalAriaLiveRegion`). |
+
 - **Service worker DevTools (`chrome://extensions` → Astra Deck → "service worker"):**
   - All EXT_FETCH proxy calls log here. Sender validation rejections log explicitly.
 - **Popup DevTools:**

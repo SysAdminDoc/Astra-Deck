@@ -152,6 +152,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - About 130 setting descriptions now say what you'll see and when to use them, in two sentences or fewer and in all 11 languages. A few settings got plainer names to match: Full Page Loads, Screen Reader Notices and Accent Color on YouTube. The VLC, MPV and Cobalt settings say they need GitHub-Full Profile switched on in the toolbar popup first, and Storage Quota Management lists everything it clears.
 - The messages from the bulk selection bar say in plain words what YouTube was told and what Astra hid.
 - Studio Comments, Watch Page Restyle, the Transcript Sidebar, Reaction Spammer and Study / Work Export load only when you turn them on. YouTube pages no longer read 335 KB of code for features you don't use.
+- The README covers installing and using Astra in about 250 lines, with the settings reference at the end. Build and release notes are in CONTRIBUTING.md, and the userscript's differences are in INSTALL.md.
 
 ## [4.114.0] (2026-12-21)
 

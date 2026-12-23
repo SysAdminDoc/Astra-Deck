@@ -27,6 +27,23 @@ Best if you just want it working in under a minute.
 
 ---
 
+### What works differently in the userscript
+
+It runs the extension's own files, so the features and settings match. A userscript manager isn't a browser extension though, and a few things follow from that:
+
+- **Ads.** The userscript hides ads but can't block the requests behind them.
+- **Settings Sync** needs the browser's own sync storage, so only the extension has it.
+- **New sites ask first.** The first time a feature reaches a new address (SponsorBlock, Return YouTube Dislike, or Astra Downloader on `127.0.0.1`), your manager asks you to allow it.
+- **Settings live in your manager's storage.** Settings saved by the older userscript carry over the first time the new one runs.
+- **AI keys** go in through your manager's menu, under **AI provider key**. YouTube's own scripts can't read them there.
+- **Bug reports.** Pick **Copy Astra Deck diagnostics** in your manager's menu, or click the bug button at the bottom of the settings sidebar, then paste the result into your issue. Keys and other secrets are taken out first.
+- **Astra Downloader pairs once.** In Astra Downloader 2.16.0 or newer, open Browser extension and choose Pair userscript, then press a download button on YouTube within two minutes. Regenerating the token in its settings unpairs the userscript.
+- **Members-only and age-restricted videos** won't download, because only the extension can hand your YouTube sign-in to Astra Downloader.
+
+The three libraries it loads are pinned to the exact commit of the release and carry the hash of the file they should be. Tampermonkey refuses a file that doesn't match. Violentmonkey doesn't check yet.
+
+---
+
 ## Full extension on Chrome / Edge / Brave / Opera (Load unpacked)
 
 Gives you the toolbar popup and every feature.
@@ -60,6 +77,14 @@ temporarily (it stays until you restart Firefox):
    [latest release](https://github.com/SysAdminDoc/Astra-Deck/releases/latest).
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on…** and select the `.xpi`.
+
+Firefox Developer Edition, Nightly and ESR can keep it for good. Regular Firefox and Beta can't.
+
+1. Open `about:config` and set `xpinstall.signatures.required` to `false`.
+2. Open `about:addons`, press the gear and choose **Install Add-on From File**.
+3. Select the `.xpi`.
+
+It needs Firefox 142 or newer.
 
 ---
 

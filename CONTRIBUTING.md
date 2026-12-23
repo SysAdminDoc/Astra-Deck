@@ -141,6 +141,100 @@ path, and it affects every npm script, not just one. Two workarounds:
 Do not commit an `.npmrc` `script-shell` override to "fix" this. It would
 force a shell that does not exist on other contributors' machines.
 
+## Build and check commands
+
+```bash
+npm run build                             # Build store-safe + Chromium-store + GitHub-full artifacts
+npm run build:userscript                  # Include userscript, SBOM, manifest, and SHA256SUMS
+npm run check:zero-ads                    # Validate the static rule contract and packaged manifest
+npm run smoke:zero-ads:live               # Cold-load desktop YouTube and verify blocked requests + collapsed shells
+npm run smoke:main-bridge:live            # Check on live YouTube that page-context features get their settings and a page can't forge them
+npm run smoke:a11y                        # Check real extension pages plus controlled locale and accessibility states
+npm run visual:popup                      # Compare the real popup against saved baselines in Chromium and Firefox, light and dark
+npm run smoke:live-chat                   # Open a current YouTube live-chat frame and verify Astra attached
+npm run smoke:firefox                     # Prove Firefox DNR, shell collapse, search, and SPA player behavior
+npm run smoke:userscript-managers         # Install and exercise YTKit in real Tampermonkey + Violentmonkey builds
+npm run smoke:private-window              # Use Watch Feed and bookmarks in real private windows and check regular storage and cookies stay untouched
+npm run smoke:companion:live              # Press Download on a short video against the Astra Downloader installed here and follow it to Complete
+npm run release:browser-smokes            # Run Chromium, live-chat, Firefox, and userscript-manager release gates
+npm run smoke:settings-overlay -- --desktop-only # Verify every extension settings destination at desktop sizes
+npm run smoke:settings-userscript         # Verify every userscript settings destination at desktop sizes
+npm run release:prepare                   # Check + desktop browser gates + build + readiness
+npm run release:prepare:no-crx            # Same release gates, without any CRX or maintainer key
+npm run release:sbom                      # Regenerate build/astra-deck-npm-sbom.cdx.json
+npm run release:manifest                  # Regenerate release-manifest.json + SHA256SUMS
+npm run release:readiness -- --require-pass # Generate release readiness JSON/Markdown
+npm run release:health                    # Gate manifest, selectors, startup, and real-DOM smoke
+npm run release:channels                  # Validate the checked-in channel ledger
+npm run release:promote -- --channel userscript # Promote only after release:health passes
+npm run release:rollback -- --channel userscript # Restore the recorded artifact without rebuilding
+npm run release:verify-digests -- --tag vX.Y.Z # Compare uploaded asset digests after release upload
+node build-extension.js --profile store-safe
+node build-extension.js --profile chromium-store
+node build-extension.js --profile github-full
+node build-extension.js --bump patch      # Bump and build
+node build-extension.js --bump minor --with-userscript
+```
+
+The live browser checks run at desktop sizes and need network access, Firefox and
+`geckodriver` on `PATH` (or `FIREFOX_PATH` / `GECKODRIVER_PATH`). They use
+throwaway profiles and never touch your own. The userscript manager check
+downloads only the add-ons pinned in `scripts/userscript-manager-fixtures.json`
+and compares each one's size and SHA-256 before it installs anything. It
+currently passes with Violentmonkey 2.47.0 and Tampermonkey 5.5.0 in Firefox.
+The Chromium ad check tries each installed browser in turn and reports the ones
+it had to skip.
+
+`node scripts/smoke-experience-live.js --browser <chromium-path>` drives the
+sidebar, feeds, comment menus, divider drags and narrow layouts in both themes.
+The subscriptions page needs a sign-in, so the signed-out run checks those
+layouts with public videos.
+
+### CRX files and the signing key
+
+`npm run build` is safe to run without a key. It signs the CRX files with a
+temporary one that isn't kept. A build that bumps the version or includes the
+userscript needs the maintainer's key, from `ASTRA_CRX_KEY_PATH`, the default
+`%LOCALAPPDATA%\Astra-Deck\keys\ytkit.pem` or
+`node build-extension.js --crx-key <path>`.
+
+Releases normally skip the CRX, because installing one yourself only works on
+Linux. `--no-crx` (or `ASTRA_SKIP_CRX=1`) builds everything else and needs no key:
+
+```bash
+npm run release:prepare:no-crx                       # Build, SBOM, manifest and readiness
+node build-extension.js --with-userscript --no-crx   # The build on its own
+```
+
+### What a build leaves behind
+
+`build/` ends up with these. The `.crx` files are only there when the build ran without `--no-crx`.
+
+- `astra-deck-chromium-store-chrome-v*.zip` (download-free Chrome Web Store / Edge posture)
+- `astra-deck-chromium-store-firefox-v*.zip` + `.xpi`
+- `astra-deck-store-safe-chrome-v*.zip` + `.crx` (companion-capable self-hosted posture)
+- `astra-deck-store-safe-firefox-v*.zip` + `.xpi`
+- `astra-deck-github-full-chrome-v*.zip` + `.crx` (AI, local companion, optional self-hosted Cobalt)
+- `astra-deck-github-full-firefox-v*.zip` + `.xpi`
+- `ytkit-v*.user.js` (with `--with-userscript` / `npm run build:userscript`)
+- `astra-deck-npm-sbom.cdx.json`, `release-manifest.json`, and `SHA256SUMS`
+- `release-readiness/release-readiness.json` and
+  `release-readiness/release-readiness.md` after `npm run release:readiness`
+- `release-health.json` after `npm run release:health`. Promotion refuses a
+  failed or stale one
+
+`release-channels.json` records the current, last good and rollback file for
+every extension build plus the userscript. A promotion checks the manifest hash
+and the file's digest before it moves anything. If a release goes wrong after
+it's published, `npm run release:rollback -- --channel <id>` points the channel
+back at the stored file without rebuilding it. Leave out `--channel` to roll
+back all of them.
+
+Astra Downloader is built and released from
+[its own repository](https://github.com/SysAdminDoc/AstraDownloader).
+`npm run release:readiness` fails if `AstraDownloader.exe` is in `build/` or in
+the release manifest.
+
 ## Dev Scripts (Manual, Not in `npm run check`)
 
 The `scripts/` directory holds two manual generators that are

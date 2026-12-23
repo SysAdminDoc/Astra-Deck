@@ -97,7 +97,8 @@ test('the documented module gates are the gates the bootstrap implements', () =>
     assert.ok(!/settings- and route-gated feature modules/.test(README),
         'the README diagram must not claim a route gate that does not exist');
     assert.ok(!/\*\*Settings and route gates\*\*/.test(README));
-    assert.match(README, /Route gating is deliberately absent/,
+    // Said in the architecture map since the README became a visitor's page.
+    assert.match(ARCHITECTURE, /Route gating is deliberately absent/,
         'and the absence should be stated, since it is a deliberate choice rather than an oversight');
 
     // The source side of the same claim.
