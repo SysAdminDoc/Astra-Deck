@@ -21,6 +21,7 @@ const YTKIT = 'extension/ytkit.js';
 const PANEL = 'extension/features/settings-panel/index.js';
 const HIDER = 'extension/features/video-hider/index.js';
 const DOWNLOAD = 'extension/features/download-ui/index.js';
+const REVIEW = 'extension/features/spaced-review/index.js';
 
 // The comment navigator and the Quick Links menu kept English beside the
 // strings above until a second 2026-10-09 review.
@@ -45,7 +46,7 @@ const MOVED = [
     [YTKIT, 'settingsProfileDeletedTpl'], [YTKIT, 'settingsProfilesImportedTpl', true],
     [YTKIT, 'chaptersCopiedMarkdownTpl', true], [YTKIT, 'autoDubbedToastTpl'], [YTKIT, 'autoDubbedAnnounceTpl'],
     [YTKIT, 'deArrowChannelChipTpl'], [YTKIT, 'deArrowChannelOverrideToastTpl'],
-    [YTKIT, 'transcriptBatchQueuedTpl'], [YTKIT, 'transcriptBatchFetchingTpl'],
+    [REVIEW, 'transcriptBatchQueuedTpl'], [REVIEW, 'transcriptBatchFetchingTpl'],
     [YTKIT, 'transcriptSearchNoMatchesTpl'], [YTKIT, 'protocolHandoffToastTpl'],
     [YTKIT, 'quickLinksInvalidUrlNote'], [YTKIT, 'commentNavNoMatches'], [YTKIT, 'commentNavThreadsReady'],
     [YTKIT, 'commentNavFilterTitleTpl'], [YTKIT, 'chaptersNoneFound'], [YTKIT, 'clipboardWriteFailed'],

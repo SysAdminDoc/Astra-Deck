@@ -69,7 +69,7 @@ test('csvRow neutralizes every cell, not just the first', () => {
 });
 
 test('all four shipped exporters route through the shared writer', () => {
-    const monolith = fs.readFileSync(path.join(repoRoot, 'extension/ytkit.js'), 'utf8');
+    const studyExport = fs.readFileSync(path.join(repoRoot, 'extension/features/spaced-review/index.js'), 'utf8');
     const downloadUi = fs.readFileSync(path.join(repoRoot, 'extension/features/download-ui/index.js'), 'utf8');
     const subscriptionGroups = fs.readFileSync(
         path.join(repoRoot, 'extension/features/subscription-groups/index.js'), 'utf8');
@@ -81,10 +81,10 @@ test('all four shipped exporters route through the shared writer', () => {
     assert.ok(cellStart > 0);
     assert.match(downloadUi.slice(cellStart, cellStart + 700), /YTKitCore\.csvCell/);
 
-    // Monolith escaper plus the peeled Subscription Groups and Watch Later escapers.
+    // The Study Export, Subscription Groups and Watch Later escapers.
     // Each must consult the shared writer and carry a safe local fallback.
     let found = 0;
-    for (const [label, source] of [['monolith', monolith], ['subscriptionGroups', subscriptionGroups], ['watchLater', watchLater]]) {
+    for (const [label, source] of [['studyExport', studyExport], ['subscriptionGroups', subscriptionGroups], ['watchLater', watchLater]]) {
         let searchFrom = 0;
         for (;;) {
             const at = source.indexOf('_csvEscape(value) {', searchFrom);
