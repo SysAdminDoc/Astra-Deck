@@ -67,6 +67,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Color themes and OLED Black color the restyled watch page too: the video details, buttons, description and comment box. With no theme picked, the frame around live chat is YouTube's own dark gray instead of a bluish black.
 - With Watch Page Restyle on, the "...more" under a description is easy to read. It was a faint purple.
 - The `?ytkit=safe` link turns every feature off again on a watch page. YouTube was removing it from the address before Astra started.
+- Hide Ask AI now also removes the Ask button, image button, and Ask suggestions in the search box, and the Ask button on Shorts. Your past searches and normal suggestions stay.
+- Hide AI Summary now also removes the AI summary in the description and the chat summary at the top of live chat. Pinned messages stay.
 
 ## [4.114.0] (2026-12-21)
 

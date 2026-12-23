@@ -113,6 +113,41 @@ test('Hide AI Summary reaches the Summary row on search results and leaves chapt
     }
 });
 
+test('Hide Ask AI reaches the search box and Shorts, and only by what marks a row as Ask', () => {
+    // From YouTube's own component templates, 2026-12-23. The Search button
+    // beside the Ask one shares its class, and ordinary rows share theirs, so
+    // each rule names the button's own id or the spark icon.
+    for (const surface of [
+        'yt-searchbox [client-ve-type="307188"]',
+        'yt-searchbox .ytSearchboxComponentAddMultimodalContextButtonContainer',
+        'yt-searchbox .ytSearchboxComponentAiSuggestionsContainer',
+        'yt-searchbox div:has(> .ytSearchboxComponentSuggestionsHeader)',
+        'yt-searchbox .ytSuggestionComponentSuggestion:has(path[d^="M19 0a5 5 0 01-5 5"])',
+        'yt-searchbox .ytSuggestionComponentSuggestion:has(.ytSuggestionComponentAskHistorySubtitle)',
+        'ytd-shorts button-view-model:has(path[d^="M12 2a1 1 0 00-1 1 8 8 0 01-8 8 1 1 0 000 2 8 8 0 018 8"])'
+    ]) {
+        assert.ok(featureBlock('hideAskAi').includes(surface), surface);
+        assert.ok(earlyCss.includes(`body.ytkit-hideAskAi ${surface}`), surface);
+    }
+    for (const source of [featureBlock('hideAskAi'), earlyCss]) {
+        assert.doesNotMatch(source, /ytSearchboxComponentActionsButton(?!Multimodal)/, 'the Search button shares this class');
+        assert.doesNotMatch(source, /ytSuggestionComponentSuggestion(?!:has\()/, 'every suggestion row has this class');
+    }
+});
+
+test('Hide AI Summary reaches the description and the live chat banner, never the pinned message', () => {
+    for (const surface of [
+        'ytd-structured-description-content-renderer > #video-summary',
+        'yt-live-chat-banner-renderer:has(yt-live-chat-banner-chat-summary-renderer)'
+    ]) {
+        assert.ok(featureBlock('hideAiSummary').includes(surface), surface);
+        assert.ok(earlyCss.includes(`body.ytkit-hideAiSummary ${surface}`), surface);
+    }
+    for (const source of [featureBlock('hideAiSummary'), earlyCss]) {
+        assert.doesNotMatch(source, /yt-live-chat-banner-renderer(?!:has\()/, 'a pinned message uses the same banner');
+    }
+});
+
 test('AI early-hide rules are body-scoped for every independent toggle', () => {
     for (const id of ['hideAskAi', 'hideGeminiButtons', 'hideAiSummary', 'hideAiContextPanels']) {
         assert.match(

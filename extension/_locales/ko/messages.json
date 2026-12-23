@@ -3553,7 +3553,7 @@
     "message": "AI 맥락 패널 숨기기"
   },
   "feature_hideAiSummary_desc": {
-    "message": "AI 생성 요약 패널과 검색 결과의 요약 행 제거"
+    "message": "동영상, 검색결과, 실시간 채팅에서 AI 요약 제거"
   },
   "feature_hideAiSummary_name": {
     "message": "AI 요약 숨기기"
@@ -3565,7 +3565,7 @@
     "message": "Airplay 버튼 숨기기"
   },
   "feature_hideAskAi_desc": {
-    "message": "AI에게 질문 버튼과 대화형 섹션을 제거합니다"
+    "message": "Shorts를 포함해 질문하기 버튼, 패널, 검색 제안을 제거합니다"
   },
   "feature_hideAskAi_name": {
     "message": "AI에게 질문 숨기기"

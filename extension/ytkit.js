@@ -12860,11 +12860,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // ─── Clutter ───
         cssFeature('hideMerchShelf', 'Hide Merch Shelf', 'Remove merchandise promotions below videos', 'Watch Page', 'shopping-bag',
             'ytd-merch-shelf-renderer'),
-        cssFeature('hideAskAi', t('feature_hideAskAi_name', 'Hide Ask AI'), t('feature_hideAskAi_desc', 'Remove Ask AI buttons and conversational sections'), 'Watch Page', 'bot-off',
+        cssFeature('hideAskAi', t('feature_hideAskAi_name', 'Hide Ask AI'), t('feature_hideAskAi_desc', 'Remove Ask buttons, panels, and search suggestions, on Shorts too'), 'Watch Page', 'bot-off',
             `ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button),
                     yt-player-quick-action-buttons > .you-chat-entrypoint-button,
                     yt-video-description-youchat-section-view-model,
                     ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"],
+                    yt-searchbox [client-ve-type="307188"],
+                    yt-searchbox .ytSearchboxComponentAddMultimodalContextButtonContainer,
+                    yt-searchbox .ytSearchboxComponentAiSuggestionsContainer,
+                    yt-searchbox div:has(> .ytSearchboxComponentSuggestionsHeader),
+                    yt-searchbox .ytSuggestionComponentSuggestion:has(path[d^="M19 0a5 5 0 01-5 5"]),
+                    yt-searchbox .ytSuggestionComponentSuggestion:has(.ytSuggestionComponentAskHistorySubtitle),
+                    ytd-shorts button-view-model:has(path[d^="M12 2a1 1 0 00-1 1 8 8 0 01-8 8 1 1 0 000 2 8 8 0 018 8"]),
                     ytd-popup-container ytd-menu-service-item-renderer:has(path[d^="M12 2a1 1 0 00-1 1 8 8 0 01-8 8 1 1 0 000 2 8 8 0 018 8"]),
                     ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model,
                     ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai]),
@@ -12877,12 +12884,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     ytd-engagement-panel-section-list-renderer[panel-target-id*="gemini" i],
                     [data-gemini],
                     [data-ai-type="gemini"] { display: none !important; }`),
-        cssFeature('hideAiSummary', t('feature_hideAiSummary_name', 'Hide AI Summary'), t('feature_hideAiSummary_desc', 'Remove AI-generated summary panels and the Summary row on search results'), 'Watch Page', 'bot-off',
+        cssFeature('hideAiSummary', t('feature_hideAiSummary_name', 'Hide AI Summary'), t('feature_hideAiSummary_desc', 'Remove AI summaries from videos, search results, and live chat'), 'Watch Page', 'bot-off',
             `ytd-engagement-panel-section-list-renderer[target-id*="ai-summary" i],
                     ytd-engagement-panel-section-list-renderer[target-id*="summary" i],
                     ytd-engagement-panel-section-list-renderer[panel-target-id*="summary" i],
                     ytd-ai-summary-renderer,
                     ytd-expandable-metadata-renderer[has-video-summary],
+                    ytd-structured-description-content-renderer > #video-summary,
+                    yt-live-chat-banner-renderer:has(yt-live-chat-banner-chat-summary-renderer),
                     [class*="ai-summary" i],
                     [class*="aiSummary"] { display: none !important; }`),
         cssFeature('hideAiContextPanels', t('feature_hideAiContextPanels_name', 'Hide AI Context Panels'), t('feature_hideAiContextPanels_desc', 'Remove fact-checking and contextual information panels'), 'Watch Page', 'info-off',
@@ -42701,7 +42710,7 @@ html:not([dark]) {
         if (isLiveChatFrame()) {
             const CHAT_FEATURE_IDS = new Set([
                 'hideLiveChatEngagement', 'premiumLiveChat', 'hiddenChatElementsManager', 'reactionSpammer',
-                'chatKeywordFilter'
+                'chatKeywordFilter', 'hideAiSummary'
             ]);
             const chatFeatures = features.filter(f =>
                 CHAT_FEATURE_IDS.has(f.id) || CHAT_FEATURE_IDS.has(f.parentId)

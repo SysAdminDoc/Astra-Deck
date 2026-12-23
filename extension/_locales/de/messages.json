@@ -3553,7 +3553,7 @@
     "message": "AI-Kontext-Panels ausblenden"
   },
   "feature_hideAiSummary_desc": {
-    "message": "KI-generierte Zusammenfassungsbereiche und die Zeile „Zusammenfassung“ in den Suchergebnissen entfernen"
+    "message": "KI-Zusammenfassungen bei Videos, in Suchergebnissen und im Livechat entfernen"
   },
   "feature_hideAiSummary_name": {
     "message": "AI-Zusammenfassung ausblenden"
@@ -3565,7 +3565,7 @@
     "message": "Airplay-Schaltfläche ausblenden"
   },
   "feature_hideAskAi_desc": {
-    "message": "Entfernt Schaltflächen und Dialogbereiche von „Ask AI“"
+    "message": "Entfernt „Fragen“-Schaltflächen, -Bereiche und -Suchvorschläge, auch bei Shorts"
   },
   "feature_hideAskAi_name": {
     "message": "Ask AI ausblenden"

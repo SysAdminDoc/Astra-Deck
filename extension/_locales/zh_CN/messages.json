@@ -3553,7 +3553,7 @@
     "message": "隐藏 AI 背景面板"
   },
   "feature_hideAiSummary_desc": {
-    "message": "移除 AI 生成的摘要面板和搜索结果中的摘要行"
+    "message": "移除视频、搜索结果和实时聊天中的 AI 摘要"
   },
   "feature_hideAiSummary_name": {
     "message": "隐藏 AI 摘要"
@@ -3565,7 +3565,7 @@
     "message": "隐藏 Airplay 按钮"
   },
   "feature_hideAskAi_desc": {
-    "message": "移除“向 AI 提问”按钮和对话式板块"
+    "message": "移除“提问”按钮、面板和搜索建议，Shorts 中也一样"
   },
   "feature_hideAskAi_name": {
     "message": "隐藏向 AI 提问"

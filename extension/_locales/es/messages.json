@@ -3553,7 +3553,7 @@
     "message": "Ocultar paneles de contexto de AI"
   },
   "feature_hideAiSummary_desc": {
-    "message": "Eliminar los paneles de resumen generados por IA y la fila de resumen en los resultados de búsqueda"
+    "message": "Eliminar los resúmenes de IA de los vídeos, los resultados de búsqueda y el chat en directo"
   },
   "feature_hideAiSummary_name": {
     "message": "Ocultar resumen AI"
@@ -3565,7 +3565,7 @@
     "message": "Ocultar botón Airplay"
   },
   "feature_hideAskAi_desc": {
-    "message": "Quita los botones de Preguntar a la AI y las secciones conversacionales"
+    "message": "Quita los botones, paneles y sugerencias de búsqueda de Preguntar, también en Shorts"
   },
   "feature_hideAskAi_name": {
     "message": "Ocultar Preguntar a la AI"

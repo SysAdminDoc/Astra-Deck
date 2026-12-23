@@ -3553,7 +3553,7 @@
     "message": "Nascondi pannelli di contesto AI"
   },
   "feature_hideAiSummary_desc": {
-    "message": "Rimuovi i pannelli di riepilogo generati dall'IA e la riga del riepilogo nei risultati di ricerca"
+    "message": "Rimuovi i riepiloghi dell'IA da video, risultati di ricerca e chat dal vivo"
   },
   "feature_hideAiSummary_name": {
     "message": "Nascondi riepilogo AI"
@@ -3565,7 +3565,7 @@
     "message": "Nascondi pulsante Airplay"
   },
   "feature_hideAskAi_desc": {
-    "message": "Rimuovi i pulsanti Chiedi all'AI e le sezioni conversazionali"
+    "message": "Rimuovi pulsanti, riquadri e suggerimenti di ricerca di Chiedi, anche negli Shorts"
   },
   "feature_hideAskAi_name": {
     "message": "Nascondi Chiedi all'AI"

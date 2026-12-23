@@ -3553,7 +3553,7 @@
     "message": "AI コンテキストパネルを非表示"
   },
   "feature_hideAiSummary_desc": {
-    "message": "AI 生成の要約パネルと検索結果の要約行を削除"
+    "message": "動画、検索結果、ライブチャットの AI 要約を削除"
   },
   "feature_hideAiSummary_name": {
     "message": "AI 要約を非表示"
@@ -3565,7 +3565,7 @@
     "message": "Airplay ボタンを非表示"
   },
   "feature_hideAskAi_desc": {
-    "message": "「AI に聞く」ボタンと会話形式のセクションを削除します"
+    "message": "「質問する」のボタン、パネル、検索候補を削除します（ショートも対象）"
   },
   "feature_hideAskAi_name": {
     "message": "「AI に聞く」を非表示"

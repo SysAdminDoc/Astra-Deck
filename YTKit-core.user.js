@@ -22233,6 +22233,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 	const REACTION_DEPENDENT_CONTROLS = new Set(['reactions']);
 	const FALLBACK_DEFAULTS = Object.freeze({
 		hideLiveChatEngagement: true,
+		hideAiSummary: true,
 		premiumLiveChat: true,
 		hiddenChatElementsManager: true,
 		hiddenChatElements: Object.freeze([
@@ -22629,6 +22630,12 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 				settings.hideLiveChatEngagement,
 				false
 			);
+			setStyle(
+				'hideAiSummary',
+				'yt-live-chat-banner-renderer:has(yt-live-chat-banner-chat-summary-renderer)',
+				settings.hideAiSummary,
+				false
+			);
 			syncPremiumRoot();
 			const hidden = settings.hiddenChatElementsManager && Array.isArray(settings.hiddenChatElements)
 				? settings.hiddenChatElements
@@ -22721,7 +22728,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			restoreEngagementNodes();
 			restorePremiumMessages();
 			restoreFilteredMessages();
-			['hideLiveChatEngagement', 'hiddenChatElementsManager', 'reactionSpammer']
+			['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer']
 				.forEach((id) => setStyle(id, '', false));
 			doc.documentElement?.removeAttribute?.(PREMIUM_ATTRIBUTE);
 			doc.documentElement?.removeAttribute?.(RUNTIME_ATTRIBUTE);

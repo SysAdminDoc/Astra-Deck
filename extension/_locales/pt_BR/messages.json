@@ -3553,7 +3553,7 @@
     "message": "Ocultar Painéis de Contexto de IA"
   },
   "feature_hideAiSummary_desc": {
-    "message": "Remover os painéis de resumo gerados por IA e a linha de resumo nos resultados da pesquisa"
+    "message": "Remover os resumos de IA dos vídeos, dos resultados da pesquisa e do chat ao vivo"
   },
   "feature_hideAiSummary_name": {
     "message": "Ocultar Resumo IA"
@@ -3565,7 +3565,7 @@
     "message": "Ocultar Botão Airplay"
   },
   "feature_hideAskAi_desc": {
-    "message": "Remove botões e seções conversacionais de Perguntar à IA"
+    "message": "Remove botões, painéis e sugestões de pesquisa de Perguntar, também nos Shorts"
   },
   "feature_hideAskAi_name": {
     "message": "Ocultar Perguntar à IA"

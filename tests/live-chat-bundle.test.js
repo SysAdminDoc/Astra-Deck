@@ -362,6 +362,46 @@ test('live-chat runtime applies settings, profile gates reactions, and tears dow
     }
 });
 
+test('Hide AI Summary takes YouTube\'s chat summary out of the banner and follows its switch', async () => {
+    const document = new FakeDocument();
+    const window = {
+        location: { pathname: '/live_chat' },
+        MutationObserver: class { observe() {} disconnect() {} },
+        addEventListener() {},
+        removeEventListener() {},
+        requestAnimationFrame: (callback) => callback(),
+        setTimeout,
+        clearTimeout
+    };
+    const runtime = liveChatModule.createLiveChatRuntime({
+        browser: { storage: { local: { get: async () => ({}) } } },
+        document,
+        injectStyle: (css, id) => {
+            const style = document.createElement('style');
+            style.id = `yt-suite-style-${id}`;
+            style.textContent = css;
+            document.body.append(style);
+            return style;
+        },
+        policy: { resolveEffectiveProfile: () => 'store-safe' },
+        scope: { document, window },
+        window
+    });
+    const rule = () => document.getElementById('yt-suite-style-hideAiSummary')?.textContent ?? null;
+
+    await runtime.start();
+    // On by default, and a pinned message shares the banner, so the rule needs the summary inside it.
+    assert.equal(rule(), 'yt-live-chat-banner-renderer:has(yt-live-chat-banner-chat-summary-renderer)');
+
+    await runtime.applySettings({ hideAiSummary: false });
+    assert.equal(rule(), null);
+
+    await runtime.applySettings({ hideAiSummary: true });
+    assert.ok(rule());
+    runtime.destroy();
+    assert.equal(rule(), null);
+});
+
 test('the dark chat background waits for a chat, so a plain YouTube notice stays readable', async () => {
     // "Oh no! It looks like you're using an older version of your browser."
     const document = new FakeDocument();

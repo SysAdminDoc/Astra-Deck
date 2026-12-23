@@ -3570,7 +3570,7 @@
     "message": "Hide AI Context Panels"
   },
   "feature_hideAiSummary_desc": {
-    "message": "Remove AI-generated summary panels and the Summary row on search results"
+    "message": "Remove AI summaries from videos, search results, and live chat"
   },
   "feature_hideAiSummary_name": {
     "message": "Hide AI Summary"
@@ -3582,7 +3582,7 @@
     "message": "Hide Airplay Button"
   },
   "feature_hideAskAi_desc": {
-    "message": "Remove Ask AI buttons and conversational sections"
+    "message": "Remove Ask buttons, panels, and search suggestions, on Shorts too"
   },
   "feature_hideAskAi_name": {
     "message": "Hide Ask AI"

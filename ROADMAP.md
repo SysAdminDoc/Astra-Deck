@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Cover the AI entry points the two AI switches miss
-  Why: Hide Ask AI and Hide AI Summary are on by default, so anything they miss reads as broken.
-  Evidence: `extension/ytkit.js:12770-12793` covers only the watch page and search summary rows. Control Panel issues 369 and 394 report the live chat summary and the new search entry.
-  Touches: `extension/ytkit.js`, `extension/features/live-chat/index.js`, `extension/core/selectors.js`, `tests/ai-surfaces.test.js`.
-  Acceptance: The search box entry, its suggestion rows, the live chat summary banner, the Shorts player's Ask button and the description summary are hidden. Pinned chat messages, past searches and normal suggestions stay. Each selector comes from a captured page.
-  Complexity: M
-
 - [ ] P1: Hide the "Most relevant" shelf in Subscriptions
   Why: It pushes the newest uploads down a feed people open for newest first.
   Evidence: Seen on a signed-in page. ImprovedTube issues 3658 (+12) and 3668 (+9). `extension/features/home-subs-css/index.js:206-208` doesn't match it.
