@@ -2080,6 +2080,26 @@ test('feature disable feed keeps a stale cache when a tampered refresh is refuse
         'the refused refresh must leave the last-known-good entry in place');
 });
 
+test('a forced feed check goes to the network and keeps the cached copy as its fallback', async () => {
+    const cached = () => ({
+        text: envelopedFeed('astraDeck,4.0.0,4.99.0,known-good', { sequence: 1 }),
+        cachedAt: Date.now() - 60000
+    });
+    const online = loadBackground({ fetchImpl: signedFeedFetch('feature-disable-feed.csv') });
+    online.getLocal()['ytkit-feature-disable-feed-v2'] = cached();
+    const plain = await dispatchMessage(online.messageListener, { type: 'YTKIT_FETCH_FEATURE_DISABLE_FEED' });
+    assert.equal(plain.source, 'cache', 'an ordinary read of a fresh list costs no request');
+    const forced = await dispatchMessage(online.messageListener, { type: 'YTKIT_FETCH_FEATURE_DISABLE_FEED', force: true });
+    assert.equal(forced.source, 'network');
+
+    const offline = loadBackground({ fetchImpl: async () => { throw new Error('offline'); } });
+    offline.getLocal()['ytkit-feature-disable-feed-v2'] = cached();
+    const kept = await dispatchMessage(offline.messageListener, { type: 'YTKIT_FETCH_FEATURE_DISABLE_FEED', force: true });
+    assert.equal(kept.ok, true);
+    assert.equal(kept.source, 'cache');
+    assert.match(kept.text, /known-good/, 'a failed check must not switch a broken feature back on');
+});
+
 test('selector asset accepts its real signature and refuses a substituted body', async () => {
     const good = loadBackground({ fetchImpl: signedFeedFetch('selector-packs.json') });
     const accepted = await dispatchMessage(good.messageListener, { type: 'YTKIT_FETCH_SELECTOR_ASSET' });

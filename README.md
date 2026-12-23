@@ -229,6 +229,7 @@ browser to whichever provider you configured, or to your own machine.
 YouTube changes its layout without warning, and when it does, some features
 stop working. Cutting a release is a slow answer to that, so Known-Breakage
 Notices reads a short list from this repository at most once every six hours
+(or when you press **Check for a fix** on a broken feature in the popup)
 and pauses the features that list names for the versions they are broken in.
 The card in Settings says so and links the issue. The list can pause a feature
 and nothing else: it cannot switch anything on, cannot read or change a

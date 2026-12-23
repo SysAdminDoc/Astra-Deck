@@ -2687,18 +2687,25 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
                 return envelope ? { sequence: envelope.sequence, expiresAt: envelope.expiresAt } : {};
             };
 
-            if (freshness === 'fresh') {
-                sendResponse({ ok: true, text: cached.text, cachedAt: cached.cachedAt, source: 'cache', ...signed(cached.text) });
-                return;
-            }
-            if (freshness === 'stale') {
-                sendResponse({ ok: true, text: cached.text, cachedAt: cached.cachedAt, source: 'stale', ...signed(cached.text) });
-                void fetchFeatureDisableFeed();
+            const usable = { fresh: 'cache', stale: 'stale' }[freshness];
+            const answerFromCache = () => sendResponse({
+                ok: true, text: cached.text, cachedAt: cached.cachedAt, source: usable, ...signed(cached.text)
+            });
+            // "Check for a fix" asks for the list as it is now.
+            const force = msg.force === true;
+
+            if (usable && !force) {
+                answerFromCache();
+                if (usable === 'stale') void fetchFeatureDisableFeed();
                 return;
             }
             const result = await fetchFeatureDisableFeed();
             if (typeof result?.text === 'string') {
                 sendResponse({ ok: true, text: result.text, cachedAt: Date.now(), source: 'network', ...signed(result.text) });
+                return;
+            }
+            if (usable) {
+                answerFromCache();
                 return;
             }
             // No usable cache and no usable feed. The feed contributing

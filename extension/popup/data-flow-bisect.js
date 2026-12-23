@@ -692,10 +692,15 @@ function renderBisect(session) {
     }
     if (finished && bisectResult) {
         bisectResult.textContent = session.phase === core.BISECT_PHASES?.CULPRIT
-            ? t('bisectCulpritTpl', 'It is {feature}.').replace('{feature}', () => session.candidates[0])
+            ? t('bisectCulpritTpl', 'It is {feature}.').replace('{feature}',
+                () => window.__YTKIT_SETTINGS_SCHEMA__?.settingDisplayLabel?.(session.candidates[0], t) || session.candidates[0])
             : t('bisectNoCulprit',
                 'No single feature is responsible. Something outside Astra Deck, or a combination of features, is causing it.');
         _bisectFinishedSession = session;
     }
+    const culprit = finished && session.phase === core.BISECT_PHASES?.CULPRIT ? session.candidates[0] : null;
+    document.getElementById('bisect-problem')?.replaceChildren(...(culprit
+        ? [createProblemControls({ id: culprit, reasons: [], source: 'bisect', describedBy: 'bisect-result' })]
+        : []));
     if (!session) _bisectFinishedSession = null;
 }

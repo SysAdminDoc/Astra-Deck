@@ -226,6 +226,10 @@ disclosure.
 
 ## Reporting Bugs
 
+If one feature broke, open the toolbar popup, find it under **Feature health**
+and pick **Check for a fix**, then **Report this**. It shows you the report
+first and opens a GitHub form with it filled in.
+
 Use the [Bug Report template](https://github.com/SysAdminDoc/Astra-Deck/issues/new?template=bug_report.md)
 for non-sensitive bugs and include:
 - Browser + version

@@ -865,6 +865,27 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 		}
 		return result;
 	}
+	async function checkForFix() {
+		const rulesInUse = () => JSON.stringify(Object.entries(globalThis.YTKitCore?.SurfaceSelectors || {}).sort());
+		const before = rulesInUse();
+		const [rules] = await Promise.all([
+			refreshSelectorAsset().catch((error) => ({ ok: false, error: String(error?.message || error) })),
+			refreshFeatureDisableNotices(true).catch(() => null)
+		]);
+		if (rules?.ok) {
+			const now = Date.now();
+			try {
+				await storageWriteJSON(SELECTOR_ASSET_SCHEDULE_KEY,
+					{ lastCheckedAt: now, lastSuccessAt: now, lastError: null }, { immediate: true });
+			} catch (_) {
+			}
+		}
+		return {
+			ok: rules?.ok === true,
+			error: rules?.error || null,
+			updated: rulesInUse() !== before
+		};
+	}
 	async function hydrateStoredSelectorAsset() {
 		const selectorCore = globalThis.YTKitCore || {};
 		if (typeof selectorCore.applySelectorAsset !== 'function') return null;
@@ -5070,7 +5091,7 @@ const STORAGE_KEYS = Object.freeze({
 			});
 		}, 0);
 	}
-	async function refreshFeatureDisableNotices() {
+	async function refreshFeatureDisableNotices(force = false) {
 		const feedCore = globalThis.YTKitCore || {};
 		if (typeof feedCore.parseFeatureDisableFeed !== 'function') return null;
 		if (!appState.settings?.featureDisableFeed) {
@@ -5083,7 +5104,7 @@ const STORAGE_KEYS = Object.freeze({
 		}
 		let text = null;
 		try {
-			const response = await sendRuntimeMessage({ type: 'YTKIT_FETCH_FEATURE_DISABLE_FEED' });
+			const response = await sendRuntimeMessage({ type: 'YTKIT_FETCH_FEATURE_DISABLE_FEED', force });
 			if (response?.ok && typeof response.text === 'string') text = response.text;
 			_featureDisableFeedStatus = response?.source === 'stale'
 				&& Number.isFinite(response.cachedAt) && Number.isFinite(response.expiresAt)
@@ -6177,6 +6198,7 @@ const STORAGE_KEYS = Object.freeze({
 						const mutationRules = globalThis.YTKitCore?.getMutationRuleHealthSnapshot?.() || [];
 						const selectorAsset = globalThis.YTKitCore?.getSelectorAssetState?.() || null;
 						const youtubeClientVersion = getActiveYouTubeClientVersion({ document });
+						CriticalSelectorCanary.recheck();
 						const criticalCanary = globalThis.YTKitCore?.getCriticalSelectorCanarySnapshot?.() || null;
 						sendResponse?.({
 							ok: true,
@@ -6221,6 +6243,13 @@ const STORAGE_KEYS = Object.freeze({
 							error: String(error?.message || error),
 							selectorAsset: globalThis.YTKitCore?.getSelectorAssetState?.() || null
 						})
+					);
+					return true;
+				}
+				if (message.type === 'YTKIT_CHECK_FOR_FIX') {
+					checkForFix().then(
+						(result) => sendResponse?.({ ...result, report: buildFeatureHealthPayload() }),
+						(error) => sendResponse?.({ ok: false, error: String(error?.message || error) })
 					);
 					return true;
 				}
@@ -7558,7 +7587,7 @@ const STORAGE_KEYS = Object.freeze({
 					if (hidden.includes(key)) {
 						try {
 							const btn = globalThis.YTKitCore?.findSurfaceHookElements?.(
-								'watch', hook, { root: metadata }
+								'watch', hook, { root: metadata, optional: true }
 							)?.[0];
 							if (btn) {
 								const parent = btn.closest('yt-button-view-model') || btn.closest('yt-button-shape');
@@ -8978,7 +9007,7 @@ const STORAGE_KEYS = Object.freeze({
 					const hook = `action.${key}`;
 					const chain = globalThis.YTKitCore?.getSurfaceHookSelectorChain?.('watch', hook) || [];
 					if (chain.length) {
-						globalThis.YTKitCore?.findSurfaceHookElements?.('watch', hook, { root: document });
+						globalThis.YTKitCore?.findSurfaceHookElements?.('watch', hook, { root: document, optional: true });
 					}
 					return chain;
 				}).join(', ');
@@ -30407,8 +30436,10 @@ const STORAGE_KEYS = Object.freeze({
 				id: feature.id,
 				name: getFeatureName(feature) || feature.id,
 				category: feature.group || null,
+				knownIssue: getFeatureDisableNotice(feature.id)?.issue || null,
 				enabled: true
 			}));
+		CriticalSelectorCanary.recheck();
 		const report = buildFeatureHealthReport({
 			features: reportable,
 			registryHealth: typeof getFeatureHealthSnapshot === 'function' ? getFeatureHealthSnapshot() : [],
@@ -30425,6 +30456,12 @@ const STORAGE_KEYS = Object.freeze({
 		report.hiddenCards = typeof getHideAttributionCounts === 'function'
 			? getHideAttributionCounts()
 			: [];
+		report.rulesCheckedAt = readSelectorAssetSchedule().lastSuccessAt;
+		report.names = {
+			surfaces: Object.entries(globalThis.YTKitCore?.SurfaceSelectorMap || {}).flatMap(([surface, entry]) => (
+				[surface, ...Object.keys(entry.hooks || {}).map((hook) => `${surface}.${hook}`)])),
+			services: Object.values(globalThis.YTKitCore?.EXTERNAL_API_HEALTH_SERVICES || {}).map((service) => service.label)
+		};
 		return report;
 	}
 	async function buildBugReportBundle() {
@@ -30562,6 +30599,12 @@ const STORAGE_KEYS = Object.freeze({
 			if (timer) clearTimeout(timer);
 			timer = setTimeout(() => run(expectedGeneration), SETTLE_DELAY_MS);
 		}
+		function recheck() {
+			if (!started) return;
+			const last = globalThis.YTKitCore?.getCriticalSelectorCanarySnapshot?.();
+			if (last?.status !== 'degraded') return;
+			publish(buildReport(), (last.attempts || 0) + 1);
+		}
 		function start() {
 			if (started) return;
 			started = true;
@@ -30576,7 +30619,7 @@ const STORAGE_KEYS = Object.freeze({
 			removeNavigateRule(RULE_ID);
 			setCriticalSelectorCanarySnapshot(null);
 		}
-		return { start, stop, schedule };
+		return { start, stop, schedule, recheck };
 	})();
 	function registerRuntimeFeature(feature) {
 		if (!feature?.id || feature._arrayKey || isRetiredCommentFeature(feature)) return;
@@ -31007,6 +31050,7 @@ const STORAGE_KEYS = Object.freeze({
 	}
 	function summarizeSelectorHealth() {
 		const surfaces = getSelectorHealthSnapshot();
+		CriticalSelectorCanary.recheck();
 		const criticalCanary = globalThis.YTKitCore?.getCriticalSelectorCanarySnapshot?.() || null;
 		const attempted = surfaces.filter(surface => surface.selectors.some(selector => selector.attempts > 0)).length;
 		const totals = surfaces.reduce((acc, surface) => {

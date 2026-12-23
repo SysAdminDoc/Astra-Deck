@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Put "Check for a fix" and "Report this" on the broken row
-  Why: Astra knows when a feature broke and leaves the user there. The tracker has 0 open issues while several features are broken.
-  Evidence: `extension/popup/diagnostics-health.js:636-670` has no action. Bisect ends with "Nothing was sent anywhere" (`extension/popup/data-flow-bisect.js:640-656`). No report link exists in `extension/`. uBlock Origin checks for updated lists before letting a user file a report.
-  Touches: those files, `.github/ISSUE_TEMPLATE/`, 11 locales.
-  Acceptance: A broken row offers a one-time signed list refresh, then opens a GitHub form with the feature, version and browser filled in. The user sees all of it first and nothing is sent by the extension. Private settings and video IDs never appear.
-  Complexity: M
-
 - [ ] P1: Clear the 2026-12-22 `domutils` advisories and retire two old stand-ins
   Why: Two high advisories will stop the release gate, and two local stubs answer problems that no longer exist.
   Evidence: `npm audit` reports 7 high on 2026-12-22, all in the `web-ext` chain, from GHSA-67qx-9g9r-35qr and GHSA-42h4-gpjh-8xhf (fixed in 4.1.0). `node-forge` 1.4.1 fixed the advisory behind the `adbkit` stub. The `deepmerge` advisory was withdrawn 2026-11-16.

@@ -2269,6 +2269,9 @@
   "featureHealthStatusIdle": {
     "message": "Здесь не активно"
   },
+  "featureHealthStatusPaused": {
+    "message": "Приостановлено"
+  },
   "featureHealthStatusStarting": {
     "message": "Запускается"
   },
@@ -6483,6 +6486,48 @@
   },
   "privateMemoryUnknownNotice": {
     "message": "Astra не может определить, приватное ли это окно, поэтому прогресс просмотра, история, изменения Watch Feed и закладки сохраняются только до закрытия этой вкладки."
+  },
+  "problemCheck": {
+    "message": "Проверить исправление"
+  },
+  "problemCheckCurrent": {
+    "message": "Исправления пока нет. Ваше сообщение поможет его сделать."
+  },
+  "problemCheckFailed": {
+    "message": "Не удалось проверить исправление."
+  },
+  "problemCheckNeedsTab": {
+    "message": "Сначала откройте вкладку YouTube и проверьте оттуда."
+  },
+  "problemCheckUpdated": {
+    "message": "Astra получила новые правила. Перезагрузите YouTube, чтобы они заработали, а если не поможет, сообщите о проблеме."
+  },
+  "problemChecking": {
+    "message": "Проверяем…"
+  },
+  "problemFieldBrowser": {
+    "message": "Браузер"
+  },
+  "problemFieldFeature": {
+    "message": "Функция"
+  },
+  "problemFieldNoticed": {
+    "message": "Что заметила Astra"
+  },
+  "problemFieldPage": {
+    "message": "Страница YouTube"
+  },
+  "problemFieldVersion": {
+    "message": "Версия Astra Deck"
+  },
+  "problemReport": {
+    "message": "Сообщить о проблеме"
+  },
+  "problemReportIntro": {
+    "message": "Форма GitHub откроется уже заполненной этими данными на английском. Сама Astra ничего не отправляет, и перед публикацией всё можно изменить. Нужен аккаунт GitHub."
+  },
+  "problemReportOpen": {
+    "message": "Открыть форму на GitHub"
   },
   "profileImportFailed": {
     "message": "Не удалось импортировать профиль"

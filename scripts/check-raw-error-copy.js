@@ -24,6 +24,7 @@ const CONVERTED_FILES = Object.freeze([
     'extension/popup/data-flow-bisect.js',
     'extension/popup/schema-overview.js',
     'extension/popup/first-run.js',
+    'extension/popup/problem-report.js',
     'extension/ytkit.js',
     'extension/features/download-ui/index.js',
     'extension/features/settings-panel/index.js',

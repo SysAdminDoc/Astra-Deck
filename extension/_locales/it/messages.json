@@ -2269,6 +2269,9 @@
   "featureHealthStatusIdle": {
     "message": "Non attiva qui"
   },
+  "featureHealthStatusPaused": {
+    "message": "In pausa"
+  },
   "featureHealthStatusStarting": {
     "message": "Avvio in corso"
   },
@@ -6483,6 +6486,48 @@
   },
   "privateMemoryUnknownNotice": {
     "message": "Astra non riesce a capire se questa è una finestra privata, quindi avanzamento, cronologia, modifiche al Watch Feed e segnalibri restano solo finché non chiudi questa scheda."
+  },
+  "problemCheck": {
+    "message": "Cerca una correzione"
+  },
+  "problemCheckCurrent": {
+    "message": "Ancora nessuna correzione. Una segnalazione aiuta a ottenerla."
+  },
+  "problemCheckFailed": {
+    "message": "Impossibile cercare una correzione."
+  },
+  "problemCheckNeedsTab": {
+    "message": "Apri prima una scheda YouTube, poi cerca da lì."
+  },
+  "problemCheckUpdated": {
+    "message": "Ora Astra ha regole più recenti. Ricarica YouTube per usarle e segnala il problema se continua."
+  },
+  "problemChecking": {
+    "message": "Ricerca in corso…"
+  },
+  "problemFieldBrowser": {
+    "message": "Browser"
+  },
+  "problemFieldFeature": {
+    "message": "Funzione"
+  },
+  "problemFieldNoticed": {
+    "message": "Cosa ha notato Astra"
+  },
+  "problemFieldPage": {
+    "message": "Pagina di YouTube"
+  },
+  "problemFieldVersion": {
+    "message": "Versione di Astra Deck"
+  },
+  "problemReport": {
+    "message": "Segnala il problema"
+  },
+  "problemReportIntro": {
+    "message": "Il modulo di GitHub si apre con questi dati già inseriti, in inglese. Astra non invia nulla e puoi modificare tutto prima di pubblicare. Serve un account GitHub."
+  },
+  "problemReportOpen": {
+    "message": "Apri il modulo su GitHub"
   },
   "profileImportFailed": {
     "message": "Importazione del profilo non riuscita"

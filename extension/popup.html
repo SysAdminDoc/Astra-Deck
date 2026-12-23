@@ -242,6 +242,7 @@
         <p class="bisect-result" id="bisect-result" aria-live="polite" hidden></p>
         <button id="bisect-copy" type="button" class="schema-overview-tool" data-i18n="bisectCopy" hidden>Copy result</button>
         <button id="bisect-abort" type="button" class="schema-overview-tool" data-i18n="bisectAbort" hidden>Stop and restore</button>
+        <div id="bisect-problem"></div>
       </section>
       <section class="schema-overview-diff" id="schema-overview-diff" aria-labelledby="schema-overview-diff-title" hidden>
         <h2 id="schema-overview-diff-title" class="schema-overview-diff-title" data-i18n="schemaOverviewChangedView">Changed from defaults</h2>
@@ -551,6 +552,7 @@
 <script src="popup/data-flow-bisect.js"></script>
 <script src="popup/schema-overview.js"></script>
 <script src="popup/first-run.js"></script>
+<script src="popup/problem-report.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>

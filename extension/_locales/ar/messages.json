@@ -2269,6 +2269,9 @@
   "featureHealthStatusIdle": {
     "message": "غير نشطة هنا"
   },
+  "featureHealthStatusPaused": {
+    "message": "متوقفة مؤقتًا"
+  },
   "featureHealthStatusStarting": {
     "message": "قيد التشغيل"
   },
@@ -6483,6 +6486,48 @@
   },
   "privateMemoryUnknownNotice": {
     "message": "لا يستطيع Astra معرفة ما إذا كانت هذه نافذة خاصة، لذا يبقى تقدم المشاهدة والسجل وتغييرات Watch Feed والإشارات المرجعية فقط حتى تغلق علامة التبويب هذه."
+  },
+  "problemCheck": {
+    "message": "البحث عن إصلاح"
+  },
+  "problemCheckCurrent": {
+    "message": "لا يوجد إصلاح بعد. بلاغك يساعد في إعداده."
+  },
+  "problemCheckFailed": {
+    "message": "تعذّر البحث عن إصلاح."
+  },
+  "problemCheckNeedsTab": {
+    "message": "افتح تبويبة YouTube أولًا، ثم ابحث من هناك."
+  },
+  "problemCheckUpdated": {
+    "message": "لدى Astra الآن قواعد أحدث. أعد تحميل YouTube لاستخدامها، وأبلغ عن المشكلة إن استمرت."
+  },
+  "problemChecking": {
+    "message": "جارٍ البحث…"
+  },
+  "problemFieldBrowser": {
+    "message": "المتصفح"
+  },
+  "problemFieldFeature": {
+    "message": "الميزة"
+  },
+  "problemFieldNoticed": {
+    "message": "ما لاحظته Astra"
+  },
+  "problemFieldPage": {
+    "message": "صفحة YouTube"
+  },
+  "problemFieldVersion": {
+    "message": "إصدار Astra Deck"
+  },
+  "problemReport": {
+    "message": "الإبلاغ عن المشكلة"
+  },
+  "problemReportIntro": {
+    "message": "يُفتح نموذج GitHub وقد مُلئ بهذه البيانات بالإنجليزية. لا ترسل Astra شيئًا بنفسها، ويمكنك تغيير أي منها قبل النشر. ستحتاج إلى حساب GitHub."
+  },
+  "problemReportOpen": {
+    "message": "فتح النموذج على GitHub"
   },
   "profileImportFailed": {
     "message": "تعذّر استيراد الملف الشخصي"

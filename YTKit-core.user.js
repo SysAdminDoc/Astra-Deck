@@ -5053,15 +5053,19 @@ __astraDeckRegistry["core/selectors.js"] = function (globalThis, self, window, c
 			return null;
 		}
 	}
+	function outcomeRecorder(options) {
+		return options.optional ? () => null : recordSurfaceOutcome;
+	}
 	function findSurfaceElement(surfaceOrSelectors, selectorsOrOptions, maybeOptions) {
 		const { surface, selectors, options } = normalizeArgs(surfaceOrSelectors, selectorsOrOptions, maybeOptions);
 		const root = getQueryRoot(options);
+		const recordOutcome = outcomeRecorder(options);
 		for (const selector of selectors) {
 			try {
 				const match = root.querySelector?.(selector);
 				if (match) {
 					recordHit(surface, selector);
-					recordSurfaceOutcome(surface, selector, 'hit');
+					recordOutcome(surface, selector, 'hit');
 					const sample = typeof options.shapeKey === 'function'
 						? (function () { try { return options.shapeKey(match); } catch (_) { return null; } })()
 						: _defaultShapeKey(match);
@@ -5073,7 +5077,7 @@ __astraDeckRegistry["core/selectors.js"] = function (globalThis, self, window, c
 				recordMiss(surface, selector, error, options);
 			}
 		}
-		if (selectors.length) recordSurfaceOutcome(surface, selectors[selectors.length - 1], 'miss');
+		if (selectors.length) recordOutcome(surface, selectors[selectors.length - 1], 'miss');
 		if (options.required) {
 			throw new Error(`Required selector surface "${surface}" was not found.`);
 		}
@@ -5082,12 +5086,13 @@ __astraDeckRegistry["core/selectors.js"] = function (globalThis, self, window, c
 	function findSurfaceElements(surfaceOrSelectors, selectorsOrOptions, maybeOptions) {
 		const { surface, selectors, options } = normalizeArgs(surfaceOrSelectors, selectorsOrOptions, maybeOptions);
 		const root = getQueryRoot(options);
+		const recordOutcome = outcomeRecorder(options);
 		for (const selector of selectors) {
 			try {
 				const matches = Array.from(root.querySelectorAll?.(selector) || []);
 				if (matches.length) {
 					recordHit(surface, selector);
-					recordSurfaceOutcome(surface, selector, 'hit');
+					recordOutcome(surface, selector, 'hit');
 					const head = matches[0];
 					const sample = typeof options.shapeKey === 'function'
 						? (function () { try { return options.shapeKey(head, matches); } catch (_) { return null; } })()
@@ -5103,7 +5108,7 @@ __astraDeckRegistry["core/selectors.js"] = function (globalThis, self, window, c
 				recordMiss(surface, selector, error, options);
 			}
 		}
-		if (selectors.length) recordSurfaceOutcome(surface, selectors[selectors.length - 1], 'miss');
+		if (selectors.length) recordOutcome(surface, selectors[selectors.length - 1], 'miss');
 		return [];
 	}
 	function waitForSurfaceElement(surfaceOrSelectors, selectorsOrOptions, maybeOptions) {
@@ -16416,6 +16421,10 @@ __astraDeckRegistry["core/selector-health.js"] = function (globalThis, self, win
 		const seen = new Set();
 		while (current && !seen.has(current)) {
 			seen.add(current);
+			if (Number.isInteger(current.nodeType) && current.nodeType !== 1) {
+				current = current.host || null;
+				continue;
+			}
 			const tag = String(current.tagName || current.nodeName || '').toLowerCase();
 			if (tag === 'template') return true;
 			if (current.hidden === true || current.inert === true) return true;
@@ -17124,6 +17133,13 @@ __astraDeckRegistry["core/feature-health.js"] = function (globalThis, self, wind
 					at: parseTimestamp(service.lastErrorTs)
 				});
 			}
+			const knownIssue = Number.isInteger(feature.knownIssue) && feature.knownIssue > 0
+				? feature.knownIssue
+				: null;
+			if (knownIssue) {
+				status = worse(status, STATUS_DEGRADED);
+				reasons.push({ kind: 'known-issue', detail: `#${knownIssue}`, at: null });
+			}
 			if (reasons.length === 0 && !initialized) status = STATUS_IDLE;
 			reasons.sort((a, b) => (b.at || 0) - (a.at || 0));
 			const reasonCount = reasons.length;
@@ -17136,6 +17152,7 @@ __astraDeckRegistry["core/feature-health.js"] = function (globalThis, self, wind
 				status,
 				lifecycleStatus,
 				initialized,
+				knownIssue,
 				reasonCount,
 				reasons
 			});
@@ -17181,7 +17198,53 @@ __astraDeckRegistry["core/feature-health.js"] = function (globalThis, self, wind
 		parts.push(t('featureHealthHealthyTpl', '{count} working').replace('{count}', String(healthy)));
 		return parts.join(' · ');
 	}
+	const PROBLEM_REPORT_URL = 'https://github.com/SysAdminDoc/Astra-Deck/issues/new';
+	const PROBLEM_REPORT_FORM = 'broken_feature.yml';
+	const YOUTUBE_VERSION = /^\d{1,2}\.\d{8}(?:\.\d{1,3}){1,2}$/;
+	const PAGE_KINDS = new Set(['home', 'watch', 'shorts', 'search', 'subscriptions', 'playlist', 'channel', 'other']);
+	const only = (pattern, value, otherwise) => (pattern.test(String(value ?? '')) ? String(value) : otherwise);
+	function describeProblem(reason, names) {
+		const surfaces = (Array.isArray(reason?.surfaces) ? reason.surfaces : [reason?.surface])
+			.map((name) => (names?.surfaces?.includes(name) ? name : 'a page element')).join(', ');
+		switch (reason?.kind) {
+			case 'runtime': {
+				const type = /^[A-Z][A-Za-z]{0,30}Error\b/.exec(String(reason.detail || ''))?.[0];
+				return type ? `Stopped with a ${type}` : 'Stopped with an error';
+			}
+			case 'budget': return 'Paused for using too much time on the page';
+			case 'selector': return `Not found on the page: ${surfaces}`;
+			case 'selector-fallback': return `Found only by a backup rule: ${surfaces}`;
+			case 'selector-canary':
+				return `Changed in YouTube ${only(YOUTUBE_VERSION, reason.youtubeClientVersion, '(version unknown)')}: ${surfaces}`;
+			case 'anti-adblock':
+				return `YouTube showed its ad blocker warning, playback ${only(/^(?:advancing|stalled|blocked)$/, reason.playbackState, 'unknown')}`;
+			case 'api': return `Not answering: ${names?.services?.includes(reason.service) ? reason.service : 'an outside service'}`;
+			default: return null;
+		}
+	}
+	function buildProblemReport(problem = {}) {
+		const id = only(/^[A-Za-z_][A-Za-z0-9_]{0,63}$/, problem.id, 'unknown');
+		const name = text(problem.name, 80);
+		const noticed = [...new Set((problem.reasons || []).map((reason) => describeProblem(reason, problem.names)).filter(Boolean))];
+		if (problem.source === 'bisect') noticed.push('The feature bisect blamed it: the problem stopped with this one off');
+		return [
+			['feature', name && name !== id ? `${name} (${id})` : id],
+			['noticed', noticed.join('\n') || 'Nothing specific'],
+			['page', PAGE_KINDS.has(problem.pageType) ? problem.pageType : 'unknown'],
+			['version', only(/^\d+\.\d+\.\d+$/, problem.version, 'unknown')],
+			['browser', only(/^[A-Z][a-z]+ \d{1,4}$/, problem.browser, 'unknown')]
+		];
+	}
+	function problemReportUrl(report) {
+		const url = new URL(PROBLEM_REPORT_URL);
+		url.searchParams.set('template', PROBLEM_REPORT_FORM);
+		url.searchParams.set('title', `[Bug] ${report[0][1]}`);
+		for (const [field, value] of report) url.searchParams.set(field, value);
+		return url.href;
+	}
 	core.buildFeatureHealthReport = buildFeatureHealthReport;
+	core.buildProblemReport = buildProblemReport;
+	core.problemReportUrl = problemReportUrl;
 	core.formatFeatureHealthLine = formatFeatureHealthLine;
 	core.FEATURE_HEALTH_STATUSES = Object.freeze({
 		FAILED: STATUS_FAILED,
@@ -17192,6 +17255,8 @@ __astraDeckRegistry["core/feature-health.js"] = function (globalThis, self, wind
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
 			buildFeatureHealthReport,
+			buildProblemReport,
+			problemReportUrl,
 			formatFeatureHealthLine,
 			summarizeSurfaceVariants,
 			FEATURE_HEALTH_STATUSES: core.FEATURE_HEALTH_STATUSES
@@ -20453,7 +20518,7 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: 'https://raw.githubusercontent.com',
-			purpose: 'Repair paths, both anonymous and data-only: refreshing the YouTube selector packs when a layout change breaks a feature (when you run a selector refresh, or about once a day while selector auto-refresh is on, which is off by default), and reading the list of features the project has confirmed broken by a YouTube change (at most once every six hours, and only while Known-Breakage Notices is on).',
+			purpose: 'Repair paths, both anonymous and data-only: refreshing the YouTube selector packs when a layout change breaks a feature (when you run a selector refresh or press Check for a fix, or about once a day while selector auto-refresh is on, which is off by default), and reading the list of features the project has confirmed broken by a YouTube change (at most once every six hours while Known-Breakage Notices is on, plus when you press Check for a fix on a broken feature).',
 			requiredByFeatures: ['featureDisableFeed'],
 			credentialsPolicy: 'no-cookies',
 			profile: 'store-safe',
@@ -24970,18 +25035,23 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 				const envelope = featureDisableFeedEnvelope(text);
 				return envelope ? { sequence: envelope.sequence, expiresAt: envelope.expiresAt } : {};
 			};
-			if (freshness === 'fresh') {
-				sendResponse({ ok: true, text: cached.text, cachedAt: cached.cachedAt, source: 'cache', ...signed(cached.text) });
-				return;
-			}
-			if (freshness === 'stale') {
-				sendResponse({ ok: true, text: cached.text, cachedAt: cached.cachedAt, source: 'stale', ...signed(cached.text) });
-				void fetchFeatureDisableFeed();
+			const usable = { fresh: 'cache', stale: 'stale' }[freshness];
+			const answerFromCache = () => sendResponse({
+				ok: true, text: cached.text, cachedAt: cached.cachedAt, source: usable, ...signed(cached.text)
+			});
+			const force = msg.force === true;
+			if (usable && !force) {
+				answerFromCache();
+				if (usable === 'stale') void fetchFeatureDisableFeed();
 				return;
 			}
 			const result = await fetchFeatureDisableFeed();
 			if (typeof result?.text === 'string') {
 				sendResponse({ ok: true, text: result.text, cachedAt: Date.now(), source: 'network', ...signed(result.text) });
+				return;
+			}
+			if (usable) {
+				answerFromCache();
 				return;
 			}
 			sendResponse({ ok: false, text: '', source: 'unavailable', problem: result?.problem || 'network' });

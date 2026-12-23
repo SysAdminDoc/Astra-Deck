@@ -2269,6 +2269,9 @@
   "featureHealthStatusIdle": {
     "message": "在此处未启用"
   },
+  "featureHealthStatusPaused": {
+    "message": "已暂停"
+  },
   "featureHealthStatusStarting": {
     "message": "正在启动"
   },
@@ -6483,6 +6486,48 @@
   },
   "privateMemoryUnknownNotice": {
     "message": "Astra 无法判断这是否为隐私窗口，因此观看进度、历史记录、Watch Feed 更改和书签只保留到关闭此标签页为止。"
+  },
+  "problemCheck": {
+    "message": "检查是否有修复"
+  },
+  "problemCheckCurrent": {
+    "message": "目前还没有修复。提交报告有助于尽快修复。"
+  },
+  "problemCheckFailed": {
+    "message": "无法检查是否有修复。"
+  },
+  "problemCheckNeedsTab": {
+    "message": "请先打开 YouTube 标签页，再从那里检查。"
+  },
+  "problemCheckUpdated": {
+    "message": "Astra 已获取更新的规则。重新加载 YouTube 即可生效，如果仍有问题请报告。"
+  },
+  "problemChecking": {
+    "message": "正在检查…"
+  },
+  "problemFieldBrowser": {
+    "message": "浏览器"
+  },
+  "problemFieldFeature": {
+    "message": "功能"
+  },
+  "problemFieldNoticed": {
+    "message": "Astra 发现的问题"
+  },
+  "problemFieldPage": {
+    "message": "YouTube 页面"
+  },
+  "problemFieldVersion": {
+    "message": "Astra Deck 版本"
+  },
+  "problemReport": {
+    "message": "报告此问题"
+  },
+  "problemReportIntro": {
+    "message": "GitHub 表单打开时会用英文填好以下内容。Astra 本身不会发送任何内容，发布前你可以修改任何一项。需要 GitHub 账号。"
+  },
+  "problemReportOpen": {
+    "message": "在 GitHub 上打开表单"
   },
   "profileImportFailed": {
     "message": "配置文件导入失败"

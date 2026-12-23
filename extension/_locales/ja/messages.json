@@ -2269,6 +2269,9 @@
   "featureHealthStatusIdle": {
     "message": "ここでは非アクティブ"
   },
+  "featureHealthStatusPaused": {
+    "message": "一時停止中"
+  },
   "featureHealthStatusStarting": {
     "message": "起動中"
   },
@@ -6483,6 +6486,48 @@
   },
   "privateMemoryUnknownNotice": {
     "message": "Astra はこれがプライベートウィンドウかどうか判断できないため、再生位置、履歴、Watch Feed の変更、ブックマークはこのタブを閉じるまでしか保持されません。"
+  },
+  "problemCheck": {
+    "message": "修正を確認"
+  },
+  "problemCheckCurrent": {
+    "message": "修正はまだありません。報告していただくと対応の助けになります。"
+  },
+  "problemCheckFailed": {
+    "message": "修正を確認できませんでした。"
+  },
+  "problemCheckNeedsTab": {
+    "message": "先に YouTube タブを開き、そこから確認してください。"
+  },
+  "problemCheckUpdated": {
+    "message": "新しいルールを取得しました。YouTube を再読み込みすると使われます。直らない場合は報告してください。"
+  },
+  "problemChecking": {
+    "message": "確認中…"
+  },
+  "problemFieldBrowser": {
+    "message": "ブラウザ"
+  },
+  "problemFieldFeature": {
+    "message": "機能"
+  },
+  "problemFieldNoticed": {
+    "message": "Astra が検出した内容"
+  },
+  "problemFieldPage": {
+    "message": "YouTube のページ"
+  },
+  "problemFieldVersion": {
+    "message": "Astra Deck のバージョン"
+  },
+  "problemReport": {
+    "message": "この問題を報告"
+  },
+  "problemReportIntro": {
+    "message": "この内容が英語で入力された状態で GitHub のフォームが開きます。Astra 自体は何も送信せず、投稿前にすべて編集できます。GitHub アカウントが必要です。"
+  },
+  "problemReportOpen": {
+    "message": "GitHub のフォームを開く"
   },
   "profileImportFailed": {
     "message": "プロファイルのインポートに失敗しました"

@@ -592,7 +592,8 @@ function formatFeatureHealthAge(at, now) {
     return t('featureHealthAgeDaysTpl', '{count}d ago').replace('{count}', String(Math.round(ms / 86400000)));
 }
 
-function featureHealthStatusLabel(status, lifecycleStatus) {
+function featureHealthStatusLabel(status, lifecycleStatus, knownIssue) {
+    if (knownIssue) return t('featureHealthStatusPaused', 'Paused');
     if (status === 'failed') return t('featureHealthStatusFailed', 'Failed');
     if (status === 'degraded') return t('featureHealthStatusDegraded', 'Degraded');
     // An async init that hasn't settled yet is on its way, not missing.
@@ -624,18 +625,20 @@ function renderFeatureHealthRows(report) {
 
         const name = document.createElement('span');
         name.className = 'fh-name';
+        name.id = `fh-name-${row.id}`;
         name.textContent = row.name;
 
         const badge = document.createElement('span');
         badge.className = 'fh-status';
         badge.dataset.status = row.status;
-        badge.textContent = featureHealthStatusLabel(row.status, row.lifecycleStatus);
+        badge.textContent = featureHealthStatusLabel(row.status, row.lifecycleStatus, row.knownIssue);
 
         li.appendChild(name);
         li.appendChild(badge);
 
         const reason = Array.isArray(row.reasons) ? row.reasons[0] : null;
-        if (reason) {
+        // A paused row explains itself in its controls below.
+        if (reason && !row.knownIssue) {
             const detail = document.createElement('span');
             detail.className = 'fh-reason';
             const age = formatFeatureHealthAge(reason.at, now);
@@ -670,6 +673,11 @@ function renderFeatureHealthRows(report) {
                     : reason.detail || '';
             detail.textContent = age ? `${what} · ${age}` : what;
             li.appendChild(detail);
+        }
+        if (row.status === 'failed' || row.status === 'degraded') {
+            li.appendChild(createProblemControls({
+                id: row.id, reasons: row.reasons, source: 'health', describedBy: name.id
+            }));
         }
         featureHealthList.appendChild(li);
     }
@@ -712,6 +720,7 @@ async function renderFeatureHealthPanel() {
                 : String(report.counts?.healthy || 0);
             featureHealthLine.dataset.status = report.worstStatus || 'healthy';
         }
+        noteFeatureHealthReport(report);
         renderFeatureHealthRows(report);
         featureHealthSection.hidden = false;
         // Open on arrival when something is wrong. A healthy install keeps

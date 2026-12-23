@@ -1054,6 +1054,31 @@
         return result;
     }
 
+    // "Check for a fix" on a broken row in the popup. Asks for both signed
+    // lists now and says whether the rules in use changed.
+    async function checkForFix() {
+        const rulesInUse = () => JSON.stringify(Object.entries(globalThis.YTKitCore?.SurfaceSelectors || {}).sort());
+        const before = rulesInUse();
+        const [rules] = await Promise.all([
+            refreshSelectorAsset().catch((error) => ({ ok: false, error: String(error?.message || error) })),
+            refreshFeatureDisableNotices(true).catch(() => null)
+        ]);
+        if (rules?.ok) {
+            const now = Date.now();
+            try {
+                await storageWriteJSON(SELECTOR_ASSET_SCHEDULE_KEY,
+                    { lastCheckedAt: now, lastSuccessAt: now, lastError: null }, { immediate: true });
+            } catch (_) {
+                // reason: losing the time only means the row offers the check again
+            }
+        }
+        return {
+            ok: rules?.ok === true,
+            error: rules?.error || null,
+            updated: rulesInUse() !== before
+        };
+    }
+
     async function hydrateStoredSelectorAsset() {
         const selectorCore = globalThis.YTKitCore || {};
         if (typeof selectorCore.applySelectorAsset !== 'function') return null;
@@ -6976,7 +7001,7 @@ const STORAGE_KEYS = Object.freeze({
     // network round trip that usually returns the list it returned six hours
     // ago. The worker answers from cache, so this is a message round trip on
     // almost every pageview and a real fetch on very few.
-    async function refreshFeatureDisableNotices() {
+    async function refreshFeatureDisableNotices(force = false) {
         const feedCore = globalThis.YTKitCore || {};
         if (typeof feedCore.parseFeatureDisableFeed !== 'function') return null;
         if (!appState.settings?.featureDisableFeed) {
@@ -6998,7 +7023,7 @@ const STORAGE_KEYS = Object.freeze({
         // the store rationale both quote to the user.
         let text = null;
         try {
-            const response = await sendRuntimeMessage({ type: 'YTKIT_FETCH_FEATURE_DISABLE_FEED' });
+            const response = await sendRuntimeMessage({ type: 'YTKIT_FETCH_FEATURE_DISABLE_FEED', force });
             if (response?.ok && typeof response.text === 'string') text = response.text;
             // A stale answer is still used, and the feed's own card says so:
             // when it was last checked and when its signed copy runs out.
@@ -8401,6 +8426,7 @@ const STORAGE_KEYS = Object.freeze({
                         const mutationRules = globalThis.YTKitCore?.getMutationRuleHealthSnapshot?.() || [];
                         const selectorAsset = globalThis.YTKitCore?.getSelectorAssetState?.() || null;
                         const youtubeClientVersion = getActiveYouTubeClientVersion({ document });
+                        CriticalSelectorCanary.recheck();
                         const criticalCanary = globalThis.YTKitCore?.getCriticalSelectorCanarySnapshot?.() || null;
                         sendResponse?.({
                             ok: true,
@@ -8458,6 +8484,14 @@ const STORAGE_KEYS = Object.freeze({
                             error: String(error?.message || error),
                             selectorAsset: globalThis.YTKitCore?.getSelectorAssetState?.() || null
                         })
+                    );
+                    return true;
+                }
+
+                if (message.type === 'YTKIT_CHECK_FOR_FIX') {
+                    checkForFix().then(
+                        (result) => sendResponse?.({ ...result, report: buildFeatureHealthPayload() }),
+                        (error) => sendResponse?.({ ok: false, error: String(error?.message || error) })
                     );
                     return true;
                 }
@@ -12669,7 +12703,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (hidden.includes(key)) {
                         try {
                             const btn = globalThis.YTKitCore?.findSurfaceHookElements?.(
-                                'watch', hook, { root: metadata }
+                                'watch', hook, { root: metadata, optional: true }
                             )?.[0];
                             if (btn) {
                                 const parent = btn.closest('yt-button-view-model') || btn.closest('yt-button-shape');
@@ -15263,7 +15297,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (chain.length) {
                         // Resolve once so structural misses and any final
                         // label fallback are visible in selector health.
-                        globalThis.YTKitCore?.findSurfaceHookElements?.('watch', hook, { root: document });
+                        globalThis.YTKitCore?.findSurfaceHookElements?.('watch', hook, { root: document, optional: true });
                     }
                     return chain;
                 }).join(', ');
@@ -41494,8 +41528,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 id: feature.id,
                 name: getFeatureName(feature) || feature.id,
                 category: feature.group || null,
+                knownIssue: getFeatureDisableNotice(feature.id)?.issue || null,
                 enabled: true
             }));
+        CriticalSelectorCanary.recheck();
         const report = buildFeatureHealthReport({
             features: reportable,
             registryHealth: typeof getFeatureHealthSnapshot === 'function' ? getFeatureHealthSnapshot() : [],
@@ -41515,6 +41551,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         report.hiddenCards = typeof getHideAttributionCounts === 'function'
             ? getHideAttributionCounts()
             : [];
+        report.rulesCheckedAt = readSelectorAssetSchedule().lastSuccessAt;
+        // The only names "Report this" may write into a public issue.
+        report.names = {
+            surfaces: Object.entries(globalThis.YTKitCore?.SurfaceSelectorMap || {}).flatMap(([surface, entry]) => (
+                [surface, ...Object.keys(entry.hooks || {}).map((hook) => `${surface}.${hook}`)])),
+            services: Object.values(globalThis.YTKitCore?.EXTERNAL_API_HEALTH_SERVICES || {}).map((service) => service.label)
+        };
         return report;
     }
 
@@ -41685,6 +41728,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             timer = setTimeout(() => run(expectedGeneration), SETTLE_DELAY_MS);
         }
 
+        // A slow page can still be loading when the last check runs, and the
+        // next one waits for a navigation. Look again before telling anyone
+        // that something is broken.
+        function recheck() {
+            if (!started) return;
+            const last = globalThis.YTKitCore?.getCriticalSelectorCanarySnapshot?.();
+            if (last?.status !== 'degraded') return;
+            publish(buildReport(), (last.attempts || 0) + 1);
+        }
+
         function start() {
             if (started) return;
             started = true;
@@ -41701,7 +41754,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             setCriticalSelectorCanarySnapshot(null);
         }
 
-        return { start, stop, schedule };
+        return { start, stop, schedule, recheck };
     })();
 
     function registerRuntimeFeature(feature) {
@@ -42333,6 +42386,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
     function summarizeSelectorHealth() {
         const surfaces = getSelectorHealthSnapshot();
+        CriticalSelectorCanary.recheck();
         const criticalCanary = globalThis.YTKitCore?.getCriticalSelectorCanarySnapshot?.() || null;
         const attempted = surfaces.filter(surface => surface.selectors.some(selector => selector.attempts > 0)).length;
         const totals = surfaces.reduce((acc, surface) => {

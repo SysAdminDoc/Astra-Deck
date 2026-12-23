@@ -2269,6 +2269,9 @@
   "featureHealthStatusIdle": {
     "message": "Inactive ici"
   },
+  "featureHealthStatusPaused": {
+    "message": "En pause"
+  },
   "featureHealthStatusStarting": {
     "message": "Démarrage"
   },
@@ -6483,6 +6486,48 @@
   },
   "privateMemoryUnknownNotice": {
     "message": "Astra ne peut pas savoir s'il s'agit d'une fenêtre privée : la progression, l'historique, les changements du Watch Feed et les signets ne sont donc gardés que jusqu'à la fermeture de cet onglet."
+  },
+  "problemCheck": {
+    "message": "Chercher un correctif"
+  },
+  "problemCheckCurrent": {
+    "message": "Pas encore de correctif. Un signalement aide à en obtenir un."
+  },
+  "problemCheckFailed": {
+    "message": "Impossible de chercher un correctif."
+  },
+  "problemCheckNeedsTab": {
+    "message": "Ouvrez d’abord un onglet YouTube, puis lancez la recherche depuis celui-ci."
+  },
+  "problemCheckUpdated": {
+    "message": "Astra a maintenant des règles plus récentes. Rechargez YouTube pour les utiliser, et signalez le problème s’il persiste."
+  },
+  "problemChecking": {
+    "message": "Recherche…"
+  },
+  "problemFieldBrowser": {
+    "message": "Navigateur"
+  },
+  "problemFieldFeature": {
+    "message": "Fonction"
+  },
+  "problemFieldNoticed": {
+    "message": "Ce qu’Astra a remarqué"
+  },
+  "problemFieldPage": {
+    "message": "Page YouTube"
+  },
+  "problemFieldVersion": {
+    "message": "Version d’Astra Deck"
+  },
+  "problemReport": {
+    "message": "Signaler ce problème"
+  },
+  "problemReportIntro": {
+    "message": "Le formulaire GitHub s’ouvre avec ces informations, en anglais. Astra n’envoie rien et vous pouvez tout modifier avant de publier. Il vous faut un compte GitHub."
+  },
+  "problemReportOpen": {
+    "message": "Ouvrir le formulaire sur GitHub"
   },
   "profileImportFailed": {
     "message": "Échec de l’import du profil"

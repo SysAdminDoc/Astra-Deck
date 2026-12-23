@@ -1006,16 +1006,26 @@
         }
     }
 
+    // An `optional` element says nothing about the feature that looked for it.
+    // A video without a Thanks button doesn't mean the switch that hides that
+    // button is broken, and one found by its label a moment before YouTube
+    // draws its icon isn't on its last rule. Each selector still keeps its own
+    // counts either way.
+    function outcomeRecorder(options) {
+        return options.optional ? () => null : recordSurfaceOutcome;
+    }
+
     function findSurfaceElement(surfaceOrSelectors, selectorsOrOptions, maybeOptions) {
         const { surface, selectors, options } = normalizeArgs(surfaceOrSelectors, selectorsOrOptions, maybeOptions);
         const root = getQueryRoot(options);
+        const recordOutcome = outcomeRecorder(options);
 
         for (const selector of selectors) {
             try {
                 const match = root.querySelector?.(selector);
                 if (match) {
                     recordHit(surface, selector);
-                    recordSurfaceOutcome(surface, selector, 'hit');
+                    recordOutcome(surface, selector, 'hit');
                     // v4.5+: live shape sampling. Custom shapeKey takes
                     // precedence so callers can pass surface-specific
                     // fingerprints; otherwise the default signature.
@@ -1034,7 +1044,7 @@
         // Every selector in the chain — stable and fallback — failed, so the
         // surface itself is unresolved for whichever feature is running. An
         // empty chain attempted nothing and is not evidence of breakage.
-        if (selectors.length) recordSurfaceOutcome(surface, selectors[selectors.length - 1], 'miss');
+        if (selectors.length) recordOutcome(surface, selectors[selectors.length - 1], 'miss');
 
         if (options.required) {
             throw new Error(`Required selector surface "${surface}" was not found.`);
@@ -1045,13 +1055,14 @@
     function findSurfaceElements(surfaceOrSelectors, selectorsOrOptions, maybeOptions) {
         const { surface, selectors, options } = normalizeArgs(surfaceOrSelectors, selectorsOrOptions, maybeOptions);
         const root = getQueryRoot(options);
+        const recordOutcome = outcomeRecorder(options);
 
         for (const selector of selectors) {
             try {
                 const matches = Array.from(root.querySelectorAll?.(selector) || []);
                 if (matches.length) {
                     recordHit(surface, selector);
-                    recordSurfaceOutcome(surface, selector, 'hit');
+                    recordOutcome(surface, selector, 'hit');
                     // v4.5+: sample shape of the first match. Multi-match
                     // surfaces (feed cards, comment threads) have collection
                     // drift too — node count changes can be a drift signal
@@ -1072,7 +1083,7 @@
                 recordMiss(surface, selector, error, options);
             }
         }
-        if (selectors.length) recordSurfaceOutcome(surface, selectors[selectors.length - 1], 'miss');
+        if (selectors.length) recordOutcome(surface, selectors[selectors.length - 1], 'miss');
         return [];
     }
 

@@ -2269,6 +2269,9 @@
   "featureHealthStatusIdle": {
     "message": "Hier nicht aktiv"
   },
+  "featureHealthStatusPaused": {
+    "message": "Pausiert"
+  },
   "featureHealthStatusStarting": {
     "message": "Wird gestartet"
   },
@@ -6483,6 +6486,48 @@
   },
   "privateMemoryUnknownNotice": {
     "message": "Astra kann nicht erkennen, ob dies ein privates Fenster ist. Wiedergabefortschritt, Verlauf, Änderungen am Watch Feed und Lesezeichen bleiben daher nur erhalten, bis du diesen Tab schließt."
+  },
+  "problemCheck": {
+    "message": "Nach einer Korrektur suchen"
+  },
+  "problemCheckCurrent": {
+    "message": "Noch keine Korrektur. Eine Meldung hilft dabei."
+  },
+  "problemCheckFailed": {
+    "message": "Die Suche nach einer Korrektur ist fehlgeschlagen."
+  },
+  "problemCheckNeedsTab": {
+    "message": "Öffne zuerst einen YouTube-Tab und suche dann von dort aus."
+  },
+  "problemCheckUpdated": {
+    "message": "Astra hat jetzt neuere Regeln. Lade YouTube neu, um sie zu nutzen, und melde das Problem, wenn es weiter besteht."
+  },
+  "problemChecking": {
+    "message": "Wird gesucht…"
+  },
+  "problemFieldBrowser": {
+    "message": "Browser"
+  },
+  "problemFieldFeature": {
+    "message": "Funktion"
+  },
+  "problemFieldNoticed": {
+    "message": "Was Astra bemerkt hat"
+  },
+  "problemFieldPage": {
+    "message": "YouTube-Seite"
+  },
+  "problemFieldVersion": {
+    "message": "Astra-Deck-Version"
+  },
+  "problemReport": {
+    "message": "Problem melden"
+  },
+  "problemReportIntro": {
+    "message": "Das GitHub-Formular öffnet sich mit diesen Angaben auf Englisch. Astra selbst sendet nichts, und du kannst vor dem Absenden alles ändern. Du brauchst ein GitHub-Konto."
+  },
+  "problemReportOpen": {
+    "message": "Formular auf GitHub öffnen"
   },
   "profileImportFailed": {
     "message": "Profilimport fehlgeschlagen"

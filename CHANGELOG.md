@@ -17,6 +17,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Hide Guide Elements can now hide YouTube TV, YouTube Music, YouTube Kids, YouTube Labs, Podcasts, Playables, Memberships and Charts. Entries YouTube has dropped from the sidebar say so in the panel.
 - Settings search understands how people ask. Type "old layout", "right sidebar" or "how do I turn off autoplay" and the right setting comes up, with the closest five as buttons at the top. Words can be in any order, English names work in every language, and the popup finds the same settings.
 - The Transcript Sidebar follows the video. The line being spoken stays in view, a seek moves the list right away, and scrolling the list yourself stops it until you press "Back to current line". With reduced motion it jumps instead of gliding.
+- A feature marked Failed or Degraded in Feature Health now has a "Check for a fix" button. It fetches the latest signed page rules once. If the feature is still broken, "Report this" shows you everything a bug report would say (the feature, what went wrong, the kind of page, your Astra Deck version and your browser) and then opens the GitHub form with it filled in. Nothing is sent for you, and video links, channel names and private settings are never part of it. The feature bisect offers the same report for the feature it blames.
 
 ### Fixed
 - The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.
@@ -78,6 +79,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - In a narrow window, the settings search box no longer covers the panel's title, and sidebar names no longer split in the middle of a word.
 - Text boxes in the settings panel (quick links, comment filter rules, comment languages, channel lists and the watch page layout list) used to accept a line they couldn't use, say it was saved, and then ignore it. Now the box turns red, says what it expects, and goes back to your last good text when you leave it.
 - The Transcript Sidebar's status line is no longer cut off, and it doesn't mention link expiry dates any more.
+- Feature Health marked DeArrow, SponsorBlock and other working features as Degraded on every page, because the check for missing page elements always came back empty. Switches that hide a button are no longer called broken on videos that never had that button.
 
 ### Changed
 

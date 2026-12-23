@@ -75,6 +75,14 @@
         const seen = new Set();
         while (current && !seen.has(current)) {
             seen.add(current);
+            // The walk ends above <html> at the document, which has no style.
+            // getComputedStyle throws on it, and reading that as "hidden" made
+            // every element on a real page count as missing. A shadow root has
+            // no style either, so step over it to the element that hosts it.
+            if (Number.isInteger(current.nodeType) && current.nodeType !== 1) {
+                current = current.host || null;
+                continue;
+            }
             const tag = String(current.tagName || current.nodeName || '').toLowerCase();
             if (tag === 'template') return true;
             if (current.hidden === true || current.inert === true) return true;

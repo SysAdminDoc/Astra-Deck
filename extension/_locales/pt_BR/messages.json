@@ -2269,6 +2269,9 @@
   "featureHealthStatusIdle": {
     "message": "Inativo aqui"
   },
+  "featureHealthStatusPaused": {
+    "message": "Pausado"
+  },
   "featureHealthStatusStarting": {
     "message": "Iniciando"
   },
@@ -6483,6 +6486,48 @@
   },
   "privateMemoryUnknownNotice": {
     "message": "O Astra não consegue saber se esta é uma janela privada, então progresso, histórico, mudanças no Watch Feed e favoritos ficam guardados só até você fechar esta aba."
+  },
+  "problemCheck": {
+    "message": "Procurar uma correção"
+  },
+  "problemCheckCurrent": {
+    "message": "Ainda não há correção. Um relato ajuda a criá-la."
+  },
+  "problemCheckFailed": {
+    "message": "Não foi possível procurar uma correção."
+  },
+  "problemCheckNeedsTab": {
+    "message": "Abra primeiro uma aba do YouTube e procure a partir dela."
+  },
+  "problemCheckUpdated": {
+    "message": "O Astra já tem regras mais novas. Recarregue o YouTube para usá-las e informe o problema se ele continuar."
+  },
+  "problemChecking": {
+    "message": "Procurando…"
+  },
+  "problemFieldBrowser": {
+    "message": "Navegador"
+  },
+  "problemFieldFeature": {
+    "message": "Recurso"
+  },
+  "problemFieldNoticed": {
+    "message": "O que o Astra notou"
+  },
+  "problemFieldPage": {
+    "message": "Página do YouTube"
+  },
+  "problemFieldVersion": {
+    "message": "Versão do Astra Deck"
+  },
+  "problemReport": {
+    "message": "Informar o problema"
+  },
+  "problemReportIntro": {
+    "message": "O formulário do GitHub abre com estes dados preenchidos, em inglês. O Astra não envia nada, e você pode mudar tudo antes de publicar. É preciso ter uma conta no GitHub."
+  },
+  "problemReportOpen": {
+    "message": "Abrir o formulário no GitHub"
   },
   "profileImportFailed": {
     "message": "Falha ao importar o perfil"

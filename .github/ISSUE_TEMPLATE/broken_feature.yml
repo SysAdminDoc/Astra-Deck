@@ -1,0 +1,46 @@
+name: Broken feature
+description: A feature that stopped working on YouTube. "Report this" in the toolbar popup fills in most of it.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you came here from **Report this** in the Astra Deck popup, only the last box is left to fill in. Change or remove anything you'd rather not share.
+  - type: input
+    id: feature
+    attributes:
+      label: Feature
+      description: The name on its row in Astra Deck's settings.
+    validations:
+      required: true
+  - type: textarea
+    id: noticed
+    attributes:
+      label: What Astra noticed
+      description: Leave this empty if you're filling the form in by hand.
+  - type: input
+    id: page
+    attributes:
+      label: YouTube page
+      placeholder: home, watch, shorts, search, subscriptions, playlist or channel
+  - type: input
+    id: version
+    attributes:
+      label: Astra Deck version
+      description: Next to the name in the toolbar popup.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What goes wrong
+      description: What you see, and what you expected instead. A screenshot helps.
+    validations:
+      required: true

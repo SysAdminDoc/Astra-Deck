@@ -2280,6 +2280,9 @@
   "featureHealthStatusIdle": {
     "message": "Not active here"
   },
+  "featureHealthStatusPaused": {
+    "message": "Paused"
+  },
   "featureHealthStatusStarting": {
     "message": "Starting"
   },
@@ -6511,6 +6514,48 @@
   },
   "privateMemoryUnknownNotice": {
     "message": "Astra can't tell whether this is a private window, so watch progress, history, Watch Feed changes and bookmarks are kept only until you close this tab."
+  },
+  "problemCheck": {
+    "message": "Check for a fix"
+  },
+  "problemCheckCurrent": {
+    "message": "No fix yet. A report helps get one made."
+  },
+  "problemCheckFailed": {
+    "message": "Couldn't check for a fix."
+  },
+  "problemCheckNeedsTab": {
+    "message": "Open a YouTube tab first, then check from there."
+  },
+  "problemCheckUpdated": {
+    "message": "Astra has newer rules now. Reload YouTube to use them, and report this if it's still broken."
+  },
+  "problemChecking": {
+    "message": "Checking…"
+  },
+  "problemFieldBrowser": {
+    "message": "Browser"
+  },
+  "problemFieldFeature": {
+    "message": "Feature"
+  },
+  "problemFieldNoticed": {
+    "message": "What Astra noticed"
+  },
+  "problemFieldPage": {
+    "message": "YouTube page"
+  },
+  "problemFieldVersion": {
+    "message": "Astra Deck version"
+  },
+  "problemReport": {
+    "message": "Report this"
+  },
+  "problemReportIntro": {
+    "message": "GitHub's form opens with this filled in, in English. Astra sends nothing itself, and you can change any of it before you post. You'll need a GitHub account."
+  },
+  "problemReportOpen": {
+    "message": "Open the form on GitHub"
   },
   "profileImportFailed": {
     "message": "Profile import failed"

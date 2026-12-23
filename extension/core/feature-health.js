@@ -332,6 +332,16 @@
                 });
             }
 
+            // Paused by a known-breakage notice: its code never ran, so
+            // nothing above can have noticed.
+            const knownIssue = Number.isInteger(feature.knownIssue) && feature.knownIssue > 0
+                ? feature.knownIssue
+                : null;
+            if (knownIssue) {
+                status = worse(status, STATUS_DEGRADED);
+                reasons.push({ kind: 'known-issue', detail: `#${knownIssue}`, at: null });
+            }
+
             // A feature can only be idle when nothing is wrong with it; the
             // reason loops above never downgrade, so this only catches the
             // uninitialised-and-clean case.
@@ -353,6 +363,7 @@
                 status,
                 lifecycleStatus,
                 initialized,
+                knownIssue,
                 reasonCount,
                 reasons
             });
@@ -405,7 +416,66 @@
         return parts.join(' · ');
     }
 
+    // ── Problem report ──
+    // What "Report this" writes into the GitHub form. The issue is public, so
+    // only Astra's own names go in: a page element or service that isn't on the
+    // page's own list of them is left unnamed. A reason's `detail` is thrown
+    // text that can quote an address, so it's never copied. English, because
+    // the maintainer reads it.
+
+    const PROBLEM_REPORT_URL = 'https://github.com/SysAdminDoc/Astra-Deck/issues/new';
+    const PROBLEM_REPORT_FORM = 'broken_feature.yml';
+    const YOUTUBE_VERSION = /^\d{1,2}\.\d{8}(?:\.\d{1,3}){1,2}$/;
+    const PAGE_KINDS = new Set(['home', 'watch', 'shorts', 'search', 'subscriptions', 'playlist', 'channel', 'other']);
+
+    const only = (pattern, value, otherwise) => (pattern.test(String(value ?? '')) ? String(value) : otherwise);
+
+    function describeProblem(reason, names) {
+        const surfaces = (Array.isArray(reason?.surfaces) ? reason.surfaces : [reason?.surface])
+            .map((name) => (names?.surfaces?.includes(name) ? name : 'a page element')).join(', ');
+        switch (reason?.kind) {
+            case 'runtime': {
+                const type = /^[A-Z][A-Za-z]{0,30}Error\b/.exec(String(reason.detail || ''))?.[0];
+                return type ? `Stopped with a ${type}` : 'Stopped with an error';
+            }
+            case 'budget': return 'Paused for using too much time on the page';
+            case 'selector': return `Not found on the page: ${surfaces}`;
+            case 'selector-fallback': return `Found only by a backup rule: ${surfaces}`;
+            case 'selector-canary':
+                return `Changed in YouTube ${only(YOUTUBE_VERSION, reason.youtubeClientVersion, '(version unknown)')}: ${surfaces}`;
+            case 'anti-adblock':
+                return `YouTube showed its ad blocker warning, playback ${only(/^(?:advancing|stalled|blocked)$/, reason.playbackState, 'unknown')}`;
+            case 'api': return `Not answering: ${names?.services?.includes(reason.service) ? reason.service : 'an outside service'}`;
+            default: return null;
+        }
+    }
+
+    // [[form field id, text], …] in the form's own order.
+    function buildProblemReport(problem = {}) {
+        const id = only(/^[A-Za-z_][A-Za-z0-9_]{0,63}$/, problem.id, 'unknown');
+        const name = text(problem.name, 80);
+        const noticed = [...new Set((problem.reasons || []).map((reason) => describeProblem(reason, problem.names)).filter(Boolean))];
+        if (problem.source === 'bisect') noticed.push('The feature bisect blamed it: the problem stopped with this one off');
+        return [
+            ['feature', name && name !== id ? `${name} (${id})` : id],
+            ['noticed', noticed.join('\n') || 'Nothing specific'],
+            ['page', PAGE_KINDS.has(problem.pageType) ? problem.pageType : 'unknown'],
+            ['version', only(/^\d+\.\d+\.\d+$/, problem.version, 'unknown')],
+            ['browser', only(/^[A-Z][a-z]+ \d{1,4}$/, problem.browser, 'unknown')]
+        ];
+    }
+
+    function problemReportUrl(report) {
+        const url = new URL(PROBLEM_REPORT_URL);
+        url.searchParams.set('template', PROBLEM_REPORT_FORM);
+        url.searchParams.set('title', `[Bug] ${report[0][1]}`);
+        for (const [field, value] of report) url.searchParams.set(field, value);
+        return url.href;
+    }
+
     core.buildFeatureHealthReport = buildFeatureHealthReport;
+    core.buildProblemReport = buildProblemReport;
+    core.problemReportUrl = problemReportUrl;
     core.formatFeatureHealthLine = formatFeatureHealthLine;
     core.FEATURE_HEALTH_STATUSES = Object.freeze({
         FAILED: STATUS_FAILED,
@@ -417,6 +487,8 @@
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = {
             buildFeatureHealthReport,
+            buildProblemReport,
+            problemReportUrl,
             formatFeatureHealthLine,
             summarizeSurfaceVariants,
             FEATURE_HEALTH_STATUSES: core.FEATURE_HEALTH_STATUSES

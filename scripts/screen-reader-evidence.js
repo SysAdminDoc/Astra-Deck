@@ -35,6 +35,7 @@ const COVERED_SURFACES = Object.freeze([
             'extension/popup/data-flow-bisect.js',
             'extension/popup/schema-overview.js',
             'extension/popup/first-run.js',
+            'extension/popup/problem-report.js',
             'extension/popup.html'
         ])
     }),

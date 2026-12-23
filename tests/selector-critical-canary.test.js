@@ -4,6 +4,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
+
+const { loadFeature } = require('./helpers/monolith.js');
 
 const fixture = JSON.parse(fs.readFileSync(
     path.join(__dirname, 'fixtures', 'critical-selector-canary.json'),
@@ -306,4 +309,155 @@ test('runtime schedules one silent aggregate canary after route settlement', () 
     assert.match(panel, /selectorCanaryNoticeTpl/,
         'the selector-health panel must retain the detailed drift message');
     assert.match(panel, /new Set\(/, 'affected feature names must be deduplicated');
+});
+
+// A real page ends in a document, and getComputedStyle throws on anything that
+// isn't an element. The fixtures above stop at <html>, which is how a check
+// that called every element on every page hidden went unnoticed.
+function pageNode(id, parent, extra = {}) {
+    return {
+        id,
+        nodeType: 1,
+        isConnected: true,
+        hidden: false,
+        inert: false,
+        style: {},
+        computedStyle: { display: 'block', visibility: 'visible', contentVisibility: 'visible' },
+        ownerDocument: { defaultView: { getComputedStyle: elementsOnly } },
+        parentElement: parent?.nodeType === 1 ? parent : null,
+        parentNode: parent || null,
+        hasAttribute: () => false,
+        getAttribute: () => null,
+        ...extra
+    };
+}
+
+function elementsOnly(node) {
+    if (node.nodeType !== 1) throw new TypeError('parameter 1 is not of type \'Element\'.');
+    return node.computedStyle;
+}
+
+test('an element on a real page counts as visible, up to and past the document', (t) => {
+    const api = loadModule();
+    // The document has no ownerDocument, so the check falls back to the page's
+    // own getComputedStyle, as it does in a browser.
+    const had = globalThis.getComputedStyle;
+    globalThis.getComputedStyle = elementsOnly;
+    t.after(() => { if (had) globalThis.getComputedStyle = had; else delete globalThis.getComputedStyle; });
+    const page = { nodeName: '#document', nodeType: 9, ownerDocument: null, parentNode: null };
+    const html = pageNode('html', page);
+    const app = pageNode('app', html);
+    assert.equal(api.findActiveSelectorMatch({ querySelectorAll: () => [app] }, ['ytd-app'])?.node?.id, 'app');
+
+    const hiddenApp = pageNode('hidden-app', html, { computedStyle: { display: 'none', visibility: 'visible' } });
+    const inHidden = pageNode('player', hiddenApp);
+    assert.ok(!api.findActiveSelectorMatch({ querySelectorAll: () => [inHidden] }, ['#movie_player']),
+        'an element inside a hidden one is still hidden');
+});
+
+test('an element in a shadow root takes its visibility from the element that hosts it', () => {
+    const api = loadModule();
+    const page = { nodeName: '#document', nodeType: 9, ownerDocument: null, parentNode: null };
+    const inShadowOf = (host) => pageNode('inside', { nodeName: '#document-fragment', nodeType: 11, parentNode: null, host });
+    const shown = inShadowOf(pageNode('host', page));
+    const hidden = inShadowOf(pageNode('host', page, { hidden: true }));
+    assert.equal(api.findActiveSelectorMatch({ querySelectorAll: () => [shown] }, ['.x'])?.node?.id, 'inside');
+    assert.ok(!api.findActiveSelectorMatch({ querySelectorAll: () => [hidden] }, ['.x']));
+});
+
+function loadCanary(outcomes) {
+    const timers = [];
+    let snapshot = null;
+    let probes = 0;
+    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
+    const start = source.indexOf('const CriticalSelectorCanary = (function ()');
+    const block = source.slice(start, source.indexOf('function registerRuntimeFeature', start));
+    const canary = vm.runInNewContext(`(() => { ${block}; return CriticalSelectorCanary; })()`, {
+        document: {},
+        appState: { settings: {} },
+        getCurrentPage: () => 'watch',
+        getActiveYouTubeClientVersion: () => null,
+        TranscriptService: null,
+        getFeatureById: () => null,
+        probeCriticalSelectorSurfaces: () => {
+            const status = outcomes[Math.min(probes, outcomes.length - 1)];
+            probes += 1;
+            return { status, route: 'watch', fingerprint: status, failedSurfaces: [], affectedFeatures: [] };
+        },
+        setCriticalSelectorCanarySnapshot: (report) => { snapshot = report; },
+        YTKitCore: { getCriticalSelectorCanarySnapshot: () => snapshot },
+        DiagnosticLog: { record() {} },
+        addNavigateRule: (_id, fn) => fn(),
+        removeNavigateRule() {},
+        setTimeout: (fn) => timers.push(fn),
+        clearTimeout() {}
+    });
+    return {
+        canary,
+        settle() { while (timers.length) timers.shift()(); },
+        get snapshot() { return snapshot; },
+        get probes() { return probes; }
+    };
+}
+
+test('a page that was still loading is looked at again before it is reported as changed', () => {
+    const slow = loadCanary(['degraded', 'degraded', 'healthy']);
+    slow.canary.start();
+    slow.settle();
+    assert.equal(slow.snapshot.status, 'degraded');
+    slow.canary.recheck();
+    assert.equal(slow.snapshot.status, 'healthy');
+
+    const probes = slow.probes;
+    slow.canary.recheck();
+    assert.equal(slow.probes, probes, 'a healthy page is not probed again');
+
+    const broken = loadCanary(['degraded']);
+    broken.canary.start();
+    broken.settle();
+    broken.canary.recheck();
+    assert.equal(broken.snapshot.status, 'degraded', 'a real change stays reported');
+
+    const off = loadCanary(['degraded']);
+    off.canary.recheck();
+    assert.equal(off.probes, 0, 'nothing runs before the check has started');
+});
+
+test('hiding a button that this video does not have is not a broken feature', () => {
+    const core = loadRuntimeSelectorCore();
+    const empty = { querySelector: () => null, querySelectorAll: () => [] };
+    // YouTube adds a button's label before its icon, so an early look only
+    // matches the backup rule that reads the label.
+    const labelOnly = {
+        querySelector: () => null,
+        querySelectorAll: (selector) => (/aria-label="Save to playlist"/.test(selector) ? [{ nodeName: 'BUTTON', closest: () => null }] : [])
+    };
+    const run = (id, settings, page) => {
+        const feature = loadFeature(id, {
+            YTKitCore: core,
+            appState: { settings },
+            document: { ...page, querySelector: (selector) => (selector === 'ytd-watch-metadata' ? page : null) },
+            injectStyle: () => ({ remove() {} }),
+            addMutationRule() {},
+            removeMutationRule() {}
+        });
+        core.withSelectorAttribution(id, () => feature.init());
+        return core.getSelectorAttributionSnapshot().find((row) => row.featureId === id);
+    };
+    for (const page of [empty, labelOnly]) {
+        for (const [id, settings] of [
+            ['hiddenActionButtonsManager', { hiddenActionButtons: ['ask', 'clip', 'thanks', 'save'] }],
+            ['hiddenWatchElementsManager', { hiddenWatchElements: ['askButton', 'saveButton'] }]
+        ]) {
+            const bad = (run(id, settings, page)?.surfaces || [])
+                .filter((row) => row.lastOutcome === 'miss' || row.lastTier === 'fallback');
+            assert.deepEqual(bad.map((row) => row.surface), [], `${id} reported a missing button as broken`);
+        }
+    }
+    assert.ok(core.getSelectorHealthSnapshot().find((row) => row.surface === 'watch.action.clip')?.missCount > 0,
+        'the selectors themselves still count their misses');
+
+    core.withSelectorAttribution('needsIt', () => core.findSurfaceHookElements('watch', 'action.clip', { root: empty }));
+    assert.ok(core.getSelectorAttributionSnapshot().find((row) => row.featureId === 'needsIt'),
+        'a lookup that needs its element still reports the miss');
 });
