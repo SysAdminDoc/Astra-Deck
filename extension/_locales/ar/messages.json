@@ -4141,7 +4141,7 @@
     "message": "زر العلامة التجارية الأصلية"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "تخطي أول N وآخر M ثانية من كل فيديو في قناة معيّنة. حدّد الإزاحات لكل قناة من صفحة المشاهدة (الأدوات ← تعيين المقدمة/الخاتمة). محفوظة تحت perChannelIntroOutroData."
+    "message": "يتخطى بداية ونهاية كل فيديو في القنوات التي تختارها. اضبط عدد الثواني من الزر بجانب اسم القناة."
   },
   "feature_perChannelIntroOutro_name": {
     "message": "تخطي المقدمة/الخاتمة لكل قناة"
@@ -5521,6 +5521,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "{count} فيديوهات معلَّمة كمشاهَدة"
+  },
+  "introOutroChipBothTpl": {
+    "message": "يتخطى أول {intro} ث وآخر {outro} ث"
+  },
+  "introOutroChipEmpty": {
+    "message": "تخطي المقدمة/الخاتمة"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "يتخطى أول {intro} ث"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "يتخطى آخر {outro} ث"
+  },
+  "introOutroChipTitle": {
+    "message": "تخطي بداية أو نهاية كل فيديو في هذه القناة"
+  },
+  "introOutroEndLabel": {
+    "message": "عدد الثواني المتخطاة في النهاية"
+  },
+  "introOutroPanelTitle": {
+    "message": "التخطي في هذه القناة"
+  },
+  "introOutroStartLabel": {
+    "message": "عدد الثواني المتخطاة في البداية"
+  },
+  "introOutroUseEnd": {
+    "message": "التخطي من هنا"
+  },
+  "introOutroUseStart": {
+    "message": "التخطي حتى هنا"
   },
   "languageAr": {
     "message": "العربية"

@@ -4141,7 +4141,7 @@
     "message": "ネイティブブランドボタン"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "指定チャンネルのすべての動画で最初の N 秒と最後の M 秒をスキップ。視聴ページから「ツール → イントロ/アウトロを設定」でチャンネルごとにオフセットを設定。perChannelIntroOutroData に保存。"
+    "message": "選んだチャンネルのすべての動画で、冒頭と末尾をスキップします。秒数はチャンネル名の横のボタンで設定します。"
   },
   "feature_perChannelIntroOutro_name": {
     "message": "チャンネル別イントロ/アウトロスキップ"
@@ -5521,6 +5521,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "視聴済みにした動画 {count} 件"
+  },
+  "introOutroChipBothTpl": {
+    "message": "最初の {intro} 秒と最後の {outro} 秒をスキップ"
+  },
+  "introOutroChipEmpty": {
+    "message": "オープニング・エンディングをスキップ"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "最初の {intro} 秒をスキップ"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "最後の {outro} 秒をスキップ"
+  },
+  "introOutroChipTitle": {
+    "message": "このチャンネルのすべての動画で冒頭や末尾をスキップします"
+  },
+  "introOutroEndLabel": {
+    "message": "末尾でスキップする秒数"
+  },
+  "introOutroPanelTitle": {
+    "message": "このチャンネルでスキップ"
+  },
+  "introOutroStartLabel": {
+    "message": "冒頭でスキップする秒数"
+  },
+  "introOutroUseEnd": {
+    "message": "ここから先をスキップ"
+  },
+  "introOutroUseStart": {
+    "message": "ここまでスキップ"
   },
   "languageAr": {
     "message": "العربية (アラビア語)"

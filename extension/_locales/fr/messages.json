@@ -4141,7 +4141,7 @@
     "message": "Bouton de marque natif"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "Sauter les N premières et M dernières secondes de chaque vidéo d'une chaîne donnée. Définir les décalages par chaîne depuis la page de visionnage (Outils, Définir Intro/Outro). Stocké dans perChannelIntroOutroData."
+    "message": "Passe le début et la fin de chaque vidéo sur les chaînes de votre choix. Réglez les secondes avec le bouton à côté du nom de la chaîne."
   },
   "feature_perChannelIntroOutro_name": {
     "message": "Saut intro/outro par chaîne"
@@ -5521,6 +5521,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "{count} vidéos marquées comme vues"
+  },
+  "introOutroChipBothTpl": {
+    "message": "Passe les {intro} premières s et les {outro} dernières s"
+  },
+  "introOutroChipEmpty": {
+    "message": "Passer l'intro/la fin"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "Passe les {intro} premières s"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "Passe les {outro} dernières s"
+  },
+  "introOutroChipTitle": {
+    "message": "Passer le début ou la fin de chaque vidéo de cette chaîne"
+  },
+  "introOutroEndLabel": {
+    "message": "Secondes à passer à la fin"
+  },
+  "introOutroPanelTitle": {
+    "message": "Passer sur cette chaîne"
+  },
+  "introOutroStartLabel": {
+    "message": "Secondes à passer au début"
+  },
+  "introOutroUseEnd": {
+    "message": "Passer à partir d'ici"
+  },
+  "introOutroUseStart": {
+    "message": "Passer jusqu'ici"
   },
   "languageAr": {
     "message": "العربية (Arabe)"

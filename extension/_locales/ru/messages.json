@@ -4141,7 +4141,7 @@
     "message": "Кнопка бренда"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "Пропускать первые N и последние M секунд каждого видео на заданном канале. Настройте смещения для каждого канала со страницы просмотра (Инструменты → Установить вступление/концовку). Сохраняется в perChannelIntroOutroData."
+    "message": "Пропускает начало и конец каждого видео на выбранных каналах. Сколько секунд, задаётся кнопкой рядом с названием канала."
   },
   "feature_perChannelIntroOutro_name": {
     "message": "Пропуск вступления/концовки по каналам"
@@ -5521,6 +5521,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "видео, отмеченных как просмотренные: {count}"
+  },
+  "introOutroChipBothTpl": {
+    "message": "Пропуск: первые {intro} с, последние {outro} с"
+  },
+  "introOutroChipEmpty": {
+    "message": "Пропуск заставки и концовки"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "Пропуск: первые {intro} с"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "Пропуск: последние {outro} с"
+  },
+  "introOutroChipTitle": {
+    "message": "Пропускать начало или конец каждого видео этого канала"
+  },
+  "introOutroEndLabel": {
+    "message": "Сколько секунд пропускать в конце"
+  },
+  "introOutroPanelTitle": {
+    "message": "Пропуск на этом канале"
+  },
+  "introOutroStartLabel": {
+    "message": "Сколько секунд пропускать в начале"
+  },
+  "introOutroUseEnd": {
+    "message": "Пропускать отсюда"
+  },
+  "introOutroUseStart": {
+    "message": "Пропускать до этого места"
   },
   "languageAr": {
     "message": "العربية (Арабский)"

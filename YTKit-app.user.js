@@ -5846,6 +5846,20 @@ const STORAGE_KEYS = Object.freeze({
 		settingsManager.save(nextSettings);
 		applyExternalSettingsUpdate({ source: 'preset-recipe', nextSettings });
 	}
+	function alignPresetBackups(nextSettings) {
+		const back = [];
+		if (typeof featureIndex === 'undefined') return () => {};
+		for (const feature of featureIndex.values()) {
+			if (!feature._RECIPE || typeof feature._readBackup !== 'function') continue;
+			const record = feature._readBackup();
+			const on = nextSettings?.[feature.settingKey || feature.id] === true;
+			if (on === !!record) continue;
+			if (on) feature._writeBackup(buildPresetRecipeUpdate(feature._RECIPE, feature.id).backup);
+			else feature._clearBackup();
+			back.push(() => (record ? feature._writeBackup(record) : feature._clearBackup()));
+		}
+		return () => back.forEach((step) => step());
+	}
 	function settingsEchoForm(value) {
 		const sortKeys = (item) => {
 			if (Array.isArray(item)) return item.map(sortKeys);
@@ -6712,7 +6726,7 @@ const STORAGE_KEYS = Object.freeze({
 				'nyan-cat': `:root,html[dark]{--ytkit-accent:#bd93f9;--ytkit-accent-rgb:189,147,249;--ytkit-accent-light:#d4b5fb}.html5-play-progress,.ytp-play-progress{background:linear-gradient(to bottom,#FF0000 0%,#FF0000 16.5%,#FF9900 16.5%,#FF9900 33%,#FFFF00 33%,#FFFF00 50%,#33FF00 50%,#33FF00 66%,#0099FF 66%,#0099FF 83.5%,#6633ff 83.5%,#6633ff 100%)!important}.html5-load-progress,.ytp-load-progress{background:rgba(255,255,255,0.15)!important}.html5-scrubber-button,.ytp-scrubber-button{background:url("${getRepoAssetUrl('cat.gif')}") no-repeat center / contain!important;border:none!important}.ytp-volume-slider-track{background:#0C4177!important}ytd-comments{display:block;background-color:rgba(var(--ytkit-accent-rgb),0.06);background-image:linear-gradient(180deg,rgba(var(--ytkit-accent-rgb),0.08) 0%,rgba(var(--ytkit-accent-rgb),0.02) 100%)}span.yt-core-attributed-string.yt-core-attributed-string--white-space-pre-wrap{margin-bottom:0px;padding-bottom:9px;padding-top:0px;margin-top:0px}ytd-comment-view-model.style-scope.ytd-comment-thread-renderer{padding-top:0px;margin-bottom:-7px}yt-comment-filter-context-view-model.ytCommentFilterContextHost{display:none}yt-sub-thread.ytSubThreadHost.ytSubThreadHasButton.ytSubThreadTopLevelThread{padding-top:0px;padding-bottom:0px;margin-top:0px;margin-bottom:-19px;border-style:none}div.yt-spec-button-shape-next__button-text-content{padding:0;margin:0}.yt-spec-button-shape-next--enable-backdrop-filter-experiment.yt-spec-button-shape-next--icon-trailing.yt-spec-button-shape-next--size-m.yt-spec-button-shape-next--mono.yt-spec-button-shape-next--text.yt-spec-button-shape-next{padding:0;margin:0}.style-scope.ytd-commentbox{border:none;margin:0;padding:0}div.unfocused-line.style-scope.tp-yt-paper-input-container,.tp-yt-paper-input-container.style-scope.underline{display:none}yt-formatted-string.style-scope.ytd-commentbox{padding:0;margin:0}ytd-miniplayer.ytdMiniplayerComponentHost.ytdMiniplayerComponentVisible{display:none}#ytkit-po-drop{padding:0!important;margin:0!important;display:flex;flex-direction:column;min-width:fit-content;background:#0f0f0f;border:1px solid rgba(255,255,255,0.1)}.ytkit-ql-item{display:flex;align-items:center;padding:2px 4px!important;margin:0!important;min-height:0!important;line-height:1!important;text-decoration:none;color:#f1f1f1}.ytkit-ql-icon{width:16px!important;height:16px!important;margin:0!important;flex-shrink:0}.ytkit-ql-item span{font-size:11px!important;margin-left:4px!important;padding:0!important}.ytkit-ql-settings{justify-content:center;padding:4px 0!important}.ytkit-ql-settings span{display:none!important}#ytkit-po-drop div[style*="height: 1px"],#ytkit-po-drop hr{height:1px!important;border:0!important;background:rgba(255,255,255,0.1)!important;margin:0!important;padding:0!important;width:100%!important;display:block!important}.ytkit-ql-item:hover{background:rgba(255,255,255,0.1)}div.ytp-right-controls{background-color:transparent}button.ytp-button.ytkit-po-gear{background-color:transparent}div.ytp-time-wrapper.ytp-time-wrapper-delhi{background-color:transparent}button.ytp-volume-icon.ytp-button{background-color:transparent}button.ytp-play-button.ytp-button{background-color:transparent}`
 			},
 			_buildCSS(t) {
-				return `html[dark],html[dark] [dark],:root[dark],html[dark][darker-dark-theme-deprecate],html[dark] [darker-dark-theme-deprecate]{--ytkit-accent:${t.accent}!important;--ytkit-split-theme-accent:${t.accent}!important;--ytkit-split-theme-canvas:${t.base}!important;--ytkit-split-theme-panel:${t.mantle}!important;--ytkit-split-theme-text:${t.text}!important;--ytkit-split-theme-muted:${t.subtext0}!important;--ytkit-accent-rgb:${this._hexToRgb(t.accent)}!important;--ytkit-accent-light:${this._lightenHex(t.accent)}!important;--yt-spec-base-background:${t.base}!important;--yt-spec-raised-background:${t.base}!important;--yt-spec-menu-background:${t.mantle}!important;--yt-spec-inverted-background:${t.text}!important;--yt-spec-additive-background:${t.surface0}!important;--yt-spec-outline:${t.surface0}!important;--yt-spec-text-primary:${t.text}!important;--yt-spec-text-secondary:${t.subtext0}!important;--yt-spec-text-disabled:${t.overlay1}!important;--yt-spec-text-primary-inverse:${t.crust}!important;--yt-spec-icon-inactive:${t.text}!important;--yt-spec-icon-disabled:${t.overlay1}!important;--yt-spec-call-to-action:${t.accent}!important;--yt-spec-call-to-action-inverse:${t.accent}!important;--yt-spec-brand-icon-active:${t.accent}!important;--yt-spec-brand-button-background:${t.accent}!important;--yt-spec-brand-link-text:${t.sapphire}!important;--yt-spec-badge-chip-background:${t.surface0}!important;--yt-spec-button-chip-background-hover:${t.surface1}!important;--yt-spec-touch-response:${t.surface0}!important;--yt-spec-general-background-a:${t.base}!important;--yt-spec-general-background-b:${t.base}!important;--yt-spec-general-background-c:${t.crust}!important;--yt-spec-brand-background-solid:${t.base}!important;--yt-spec-brand-background-primary:${t.base}!important;--yt-spec-brand-background-secondary:${t.mantle}!important;--yt-spec-snackbar-background:${t.mantle}!important;--yt-spec-10-percent-layer:${t.surface1}!important;--yt-spec-mono-tonal-hover:${t.surface1}!important;--yt-spec-mono-filled-hover:${t.subtext1}!important;--yt-spec-static-brand-red:${t.accent}!important;--yt-spec-static-overlay-background-solid:${t.crust}!important;--yt-spec-static-overlay-background-heavy:${t.crust}!important;--yt-spec-static-overlay-text-primary:${t.text}!important;--yt-spec-error-indicator:${t.red}!important;--yt-spec-themed-blue:${t.accent}!important;--yt-spec-themed-green:${t.green}!important;--yt-spec-verified-badge-background:${t.overlay0}!important;--yt-spec-wordmark-text:${t.text}!important;--yt-spec-filled-button-text:${t.text}!important;--yt-spec-selected-nav-text:${t.text}!important;--yt-spec-suggested-action:${t.accent}33!important;--yt-spec-brand-button-background-hover:${t.accent}!important;--yt-spec-call-to-action-hover:${t.accent}!important;--yt-spec-shadow:${t.crust}bf!important;--yt-spec-white-1:${t.text}!important;--yt-spec-grey-1:${t.text}!important;--yt-spec-grey-2:${t.subtext0}!important;--yt-lightsource-section1-color:${t.base}!important;--yt-lightsource-section2-color:${t.surface0}!important;--yt-lightsource-section3-color:${t.surface1}!important;--yt-lightsource-section4-color:${t.surface2}!important;--yt-lightsource-primary-title-color:${t.text}!important;--yt-lightsource-secondary-title-color:${t.subtext0}!important;--yt-brand-youtube-red:${t.accent}!important;--yt-brand-medium-red:${t.accent}!important;--yt-spec-red-indicator:${t.accent}!important;--yt-spec-red-70:${t.red}!important;--yt-spec-light-green:${t.green}!important;--yt-spec-dark-green:${t.green}!important;--yt-spec-light-blue:${t.blue}!important;--yt-spec-dark-blue:${t.sapphire}!important;--yt-spec-yellow:${t.peach}!important;--yt-endpoint-color:${t.accent}!important;--yt-endpoint-visited-color:${t.accent}!important;--yt-endpoint-hover-color:${t.accent}!important;--paper-dialog-background-color:${t.mantle}!important;--iron-icon-fill-color:${t.text}!important;--ytd-searchbox-background:${t.base}!important;--ytd-searchbox-border-color:${t.surface0}!important;--ytd-searchbox-legacy-border-color:${t.surface0}!important;--ytd-searchbox-legacy-button-color:${t.mantle}!important;--ytd-searchbox-legacy-button-border-color:${t.surface0}!important;--ytd-searchbox-text-color:${t.text}!important;--yt-live-chat-background-color:${t.base}!important;--yt-live-chat-secondary-background-color:${t.surface1}!important;--yt-live-chat-secondary-text-color:${t.subtext0}!important;--yt-live-chat-vem-background-color:${t.mantle}!important;--yt-spec-frosted-glass-desktop:${t.base}!important;--yt-frosted-glass-desktop:${t.base}!important;--yt-spec-static-ad-yellow:${t.peach}!important;--yt-spec-static-grey:${t.subtext0}!important;--yt-sys-color-baseline--inverted-background-hover:${t.subtext1}!important;--yt-sys-color-baseline--tonal-background:${t.surface0}!important;--yt-sys-color-baseline--suggested-action-hover:${t.accent}4d!important;--paper-tooltip-background:${t.overlay0}!important;--paper-tooltip-text-color:${t.text}!important}html[dark]:not(.ytkit-watch-restyle){background:${t.base}!important}html[dark] .ytp-play-progress.ytp-swatch-background-color,html[dark] .ytp-swatch-background-color{background:${t.accent}!important}html[dark] #background.ytd-masthead,html[dark] #frosted-glass{background:${t.base}!important}html[dark] .ytChipShapeActive,html[dark] yt-chip-cloud-chip-renderer[selected]{background:${t.accent}!important;color:${t.crust}!important}html[dark] .ytChipShapeInactive{background:${t.surface0}!important;color:${t.text}!important}html[dark] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--tonal{background-color:${t.surface0}!important;color:${t.text}!important}html[dark] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--filled{background-color:${t.accent}!important;color:${t.crust}!important}html[dark] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--outline{border-color:${t.surface2}!important;color:${t.text}!important}html[dark] #guide-inner-content{background:${t.mantle}!important}html[dark] ytd-mini-guide-renderer{background:${t.mantle}!important}html[dark] .badge-shape-wiz--thumbnail-default{color:${t.text}!important;background:${t.crust}cc!important}html[dark] ytd-expandable-metadata-renderer{--yt-lightsource-section1-color:${t.base}!important;--yt-lightsource-section2-color:${t.surface0}!important}html[dark] .yt-tab-shape-wiz__tab{color:${t.subtext1}!important}html[dark] .yt-tab-shape-wiz__tab--tab-selected{color:${t.text}!important}html[dark] .yt-tab-group-shape-wiz__slider{background-color:${t.text}!important}html[dark] yt-chip-cloud-chip-renderer[selected] #chip-container{background:initial!important}html[dark] .ytp-live-badge[disabled]::before{background:${t.accent}!important}html[dark] .ytp-sb-subscribe,html[dark] ytd-subscribe-button-renderer:not([subscribed]) button,html[dark] yt-subscribe-button-view-model:not([subscribed]) button{background:${t.accent}4d!important;color:${t.text}!important}html[dark] ytd-subscribe-button-renderer[subscribed] button{background:${t.surface1}!important;color:${t.text}!important}html[dark] ytd-author-comment-badge-renderer:not([style*="transparent"]){--ytd-author-comment-badge-background-color:${t.surface0}!important;--ytd-author-comment-badge-icon-color:${t.text}!important}html[dark] ytd-playlist-panel-renderer[collapsible][collapsed][use-color-palette] .header.ytd-playlist-panel-renderer{background-color:${t.base}!important}html[dark] ytd-playlist-panel-video-renderer{--yt-lightsource-section2-color:${t.surface1}!important;--yt-active-playlist-panel-background-color:${t.surface0}!important}html[dark] .yt-spec-dialog-layout{background-color:${t.mantle}!important}html[dark] .ytp-popup{background:${t.surface0}e6!important}html[dark] .ytp-panel-menu,html[dark] .ytp-menuitem-label,html[dark] .ytp-menuitem-content,html[dark] .ytp-panel-header{color:${t.text}!important}html[dark] .ytp-panel-header{border-bottom-color:${t.surface2}!important}html[dark] ytd-searchbox[has-focus] #container.ytd-searchbox{border-color:${t.accent}!important}html[dark] .ytSearchboxComponentInputBoxDark{background:${t.mantle}!important;border-color:${t.surface0}!important}html[dark] .ytSearchboxComponentInputBoxHasFocusDark{border-color:${t.accent}!important}html[dark] .ytSearchboxComponentSuggestionsContainerDark{background:${t.base}!important;border-color:${t.base}!important}html[dark] .ytSearchboxComponentSearchButtonDark{background:${t.surface0}!important;border-color:${t.surface0}!important}html[dark] .ytListViewModelHost{background-color:${t.mantle}!important;color:${t.text}!important}html[dark] [fill="red"],html[dark] [fill="#FF0000"],html[dark] [fill="#F00"]{fill:${t.accent}!important}`;
+				return `html[dark],html[dark] [dark],:root[dark],html[dark][darker-dark-theme-deprecate],html[dark] [darker-dark-theme-deprecate]{--ytkit-accent:${t.accent}!important;--ytkit-split-theme-accent:${t.accent}!important;--ytkit-split-theme-canvas:${t.base}!important;--ytkit-split-theme-panel:${t.mantle}!important;--ytkit-split-theme-raised:${t.surface0}!important;--ytkit-split-theme-hover:${t.surface1}!important;--ytkit-split-theme-text:${t.text}!important;--ytkit-split-theme-muted:${t.subtext0}!important;--ytkit-accent-rgb:${this._hexToRgb(t.accent)}!important;--ytkit-accent-light:${this._lightenHex(t.accent)}!important;--yt-spec-base-background:${t.base}!important;--yt-spec-raised-background:${t.base}!important;--yt-spec-menu-background:${t.mantle}!important;--yt-spec-inverted-background:${t.text}!important;--yt-spec-additive-background:${t.surface0}!important;--yt-spec-outline:${t.surface0}!important;--yt-spec-text-primary:${t.text}!important;--yt-spec-text-secondary:${t.subtext0}!important;--yt-spec-text-disabled:${t.overlay1}!important;--yt-spec-text-primary-inverse:${t.crust}!important;--yt-spec-icon-inactive:${t.text}!important;--yt-spec-icon-disabled:${t.overlay1}!important;--yt-spec-call-to-action:${t.accent}!important;--yt-spec-call-to-action-inverse:${t.accent}!important;--yt-spec-brand-icon-active:${t.accent}!important;--yt-spec-brand-button-background:${t.accent}!important;--yt-spec-brand-link-text:${t.sapphire}!important;--yt-spec-badge-chip-background:${t.surface0}!important;--yt-spec-button-chip-background-hover:${t.surface1}!important;--yt-spec-touch-response:${t.surface0}!important;--yt-spec-general-background-a:${t.base}!important;--yt-spec-general-background-b:${t.base}!important;--yt-spec-general-background-c:${t.crust}!important;--yt-spec-brand-background-solid:${t.base}!important;--yt-spec-brand-background-primary:${t.base}!important;--yt-spec-brand-background-secondary:${t.mantle}!important;--yt-spec-snackbar-background:${t.mantle}!important;--yt-spec-10-percent-layer:${t.surface1}!important;--yt-spec-mono-tonal-hover:${t.surface1}!important;--yt-spec-mono-filled-hover:${t.subtext1}!important;--yt-spec-static-brand-red:${t.accent}!important;--yt-spec-static-overlay-background-solid:${t.crust}!important;--yt-spec-static-overlay-background-heavy:${t.crust}!important;--yt-spec-static-overlay-text-primary:${t.text}!important;--yt-spec-error-indicator:${t.red}!important;--yt-spec-themed-blue:${t.accent}!important;--yt-spec-themed-green:${t.green}!important;--yt-spec-verified-badge-background:${t.overlay0}!important;--yt-spec-wordmark-text:${t.text}!important;--yt-spec-filled-button-text:${t.text}!important;--yt-spec-selected-nav-text:${t.text}!important;--yt-spec-suggested-action:${t.accent}33!important;--yt-spec-brand-button-background-hover:${t.accent}!important;--yt-spec-call-to-action-hover:${t.accent}!important;--yt-spec-shadow:${t.crust}bf!important;--yt-spec-white-1:${t.text}!important;--yt-spec-grey-1:${t.text}!important;--yt-spec-grey-2:${t.subtext0}!important;--yt-lightsource-section1-color:${t.base}!important;--yt-lightsource-section2-color:${t.surface0}!important;--yt-lightsource-section3-color:${t.surface1}!important;--yt-lightsource-section4-color:${t.surface2}!important;--yt-lightsource-primary-title-color:${t.text}!important;--yt-lightsource-secondary-title-color:${t.subtext0}!important;--yt-brand-youtube-red:${t.accent}!important;--yt-brand-medium-red:${t.accent}!important;--yt-spec-red-indicator:${t.accent}!important;--yt-spec-red-70:${t.red}!important;--yt-spec-light-green:${t.green}!important;--yt-spec-dark-green:${t.green}!important;--yt-spec-light-blue:${t.blue}!important;--yt-spec-dark-blue:${t.sapphire}!important;--yt-spec-yellow:${t.peach}!important;--yt-endpoint-color:${t.accent}!important;--yt-endpoint-visited-color:${t.accent}!important;--yt-endpoint-hover-color:${t.accent}!important;--paper-dialog-background-color:${t.mantle}!important;--iron-icon-fill-color:${t.text}!important;--ytd-searchbox-background:${t.base}!important;--ytd-searchbox-border-color:${t.surface0}!important;--ytd-searchbox-legacy-border-color:${t.surface0}!important;--ytd-searchbox-legacy-button-color:${t.mantle}!important;--ytd-searchbox-legacy-button-border-color:${t.surface0}!important;--ytd-searchbox-text-color:${t.text}!important;--yt-live-chat-background-color:${t.base}!important;--yt-live-chat-secondary-background-color:${t.surface1}!important;--yt-live-chat-secondary-text-color:${t.subtext0}!important;--yt-live-chat-vem-background-color:${t.mantle}!important;--yt-spec-frosted-glass-desktop:${t.base}!important;--yt-frosted-glass-desktop:${t.base}!important;--yt-spec-static-ad-yellow:${t.peach}!important;--yt-spec-static-grey:${t.subtext0}!important;--yt-sys-color-baseline--inverted-background-hover:${t.subtext1}!important;--yt-sys-color-baseline--tonal-background:${t.surface0}!important;--yt-sys-color-baseline--suggested-action-hover:${t.accent}4d!important;--paper-tooltip-background:${t.overlay0}!important;--paper-tooltip-text-color:${t.text}!important}html[dark]:not(.ytkit-watch-restyle){background:${t.base}!important}html[dark] .ytp-play-progress.ytp-swatch-background-color,html[dark] .ytp-swatch-background-color{background:${t.accent}!important}html[dark] #background.ytd-masthead,html[dark] #frosted-glass{background:${t.base}!important}html[dark] .ytChipShapeActive,html[dark] yt-chip-cloud-chip-renderer[selected]{background:${t.accent}!important;color:${t.crust}!important}html[dark] .ytChipShapeInactive{background:${t.surface0}!important;color:${t.text}!important}html[dark] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--tonal{background-color:${t.surface0}!important;color:${t.text}!important}html[dark] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--filled{background-color:${t.accent}!important;color:${t.crust}!important}html[dark] .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--outline{border-color:${t.surface2}!important;color:${t.text}!important}html[dark] #guide-inner-content{background:${t.mantle}!important}html[dark] ytd-mini-guide-renderer{background:${t.mantle}!important}html[dark] .badge-shape-wiz--thumbnail-default{color:${t.text}!important;background:${t.crust}cc!important}html[dark] ytd-expandable-metadata-renderer{--yt-lightsource-section1-color:${t.base}!important;--yt-lightsource-section2-color:${t.surface0}!important}html[dark] .yt-tab-shape-wiz__tab{color:${t.subtext1}!important}html[dark] .yt-tab-shape-wiz__tab--tab-selected{color:${t.text}!important}html[dark] .yt-tab-group-shape-wiz__slider{background-color:${t.text}!important}html[dark] yt-chip-cloud-chip-renderer[selected] #chip-container{background:initial!important}html[dark] .ytp-live-badge[disabled]::before{background:${t.accent}!important}html[dark] .ytp-sb-subscribe,html[dark] ytd-subscribe-button-renderer:not([subscribed]) button,html[dark] yt-subscribe-button-view-model:not([subscribed]) button{background:${t.accent}4d!important;color:${t.text}!important}html[dark] ytd-subscribe-button-renderer[subscribed] button{background:${t.surface1}!important;color:${t.text}!important}html[dark] ytd-author-comment-badge-renderer:not([style*="transparent"]){--ytd-author-comment-badge-background-color:${t.surface0}!important;--ytd-author-comment-badge-icon-color:${t.text}!important}html[dark] ytd-playlist-panel-renderer[collapsible][collapsed][use-color-palette] .header.ytd-playlist-panel-renderer{background-color:${t.base}!important}html[dark] ytd-playlist-panel-video-renderer{--yt-lightsource-section2-color:${t.surface1}!important;--yt-active-playlist-panel-background-color:${t.surface0}!important}html[dark] .yt-spec-dialog-layout{background-color:${t.mantle}!important}html[dark] .ytp-popup{background:${t.surface0}e6!important}html[dark] .ytp-panel-menu,html[dark] .ytp-menuitem-label,html[dark] .ytp-menuitem-content,html[dark] .ytp-panel-header{color:${t.text}!important}html[dark] .ytp-panel-header{border-bottom-color:${t.surface2}!important}html[dark] ytd-searchbox[has-focus] #container.ytd-searchbox{border-color:${t.accent}!important}html[dark] .ytSearchboxComponentInputBoxDark{background:${t.mantle}!important;border-color:${t.surface0}!important}html[dark] .ytSearchboxComponentInputBoxHasFocusDark{border-color:${t.accent}!important}html[dark] .ytSearchboxComponentSuggestionsContainerDark{background:${t.base}!important;border-color:${t.base}!important}html[dark] .ytSearchboxComponentSearchButtonDark{background:${t.surface0}!important;border-color:${t.surface0}!important}html[dark] .ytListViewModelHost{background-color:${t.mantle}!important;color:${t.text}!important}html[dark] [fill="red"],html[dark] [fill="#FF0000"],html[dark] [fill="#F00"]{fill:${t.accent}!important}`;
 			},
 			init() {
 				const theme = appState.settings.colorTheme || 'none';
@@ -6746,7 +6760,7 @@ const STORAGE_KEYS = Object.freeze({
 			_commentHeaderStyleElement: null,
 			_popupStyleElement: null,
 			init() {
-				const css = `ytd-watch-metadata[style*="--yt-saturated"]{--yt-saturated-base-background:transparent!important;--yt-saturated-raised-background:transparent!important;--yt-saturated-additive-background:transparent!important;--yt-saturated-text-primary:rgba(255,255,255,0.95)!important;--yt-saturated-text-secondary:rgba(255,255,255,0.6)!important;--yt-saturated-overlay-background:transparent!important}ytd-watch-metadata h1.ytd-watch-metadata yt-formatted-string{font-size:1.55rem!important;line-height:2rem!important;font-weight:700!important;letter-spacing:0!important;color:rgba(255,255,255,0.97)!important;text-shadow:0 1px 2px rgba(0,0,0,0.2)!important}ytd-watch-metadata #title.ytd-watch-metadata{margin-bottom:2px!important}ytd-watch-metadata #top-row{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:0!important;margin-bottom:6px!important;padding:10px 0 8px!important}ytd-watch-metadata[actions-on-separate-line] #top-row{flex-wrap:wrap!important}#owner.ytd-watch-metadata{display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:0!important;padding:0!important;flex-shrink:0!important;margin-right:auto!important}#owner.ytd-watch-metadata>#ytkit-watch-btn,#owner.ytd-watch-metadata>#ytkit-page-btn-watch{order:99!important}#owner.ytd-watch-metadata ytd-video-owner-renderer #avatar{width:32px!important;height:32px!important;margin-right:0!important}#owner.ytd-watch-metadata ytd-video-owner-renderer #avatar img{width:32px!important;height:32px!important;border-radius:50%!important;border:1.5px solid rgba(var(--ytkit-accent-rgb),0.2)!important}#owner.ytd-watch-metadata ytd-video-owner-renderer{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}ytd-video-owner-renderer #upload-info{gap:0!important}ytd-video-owner-renderer #channel-name{font-size:13px!important;font-weight:600!important}ytd-video-owner-renderer #owner-sub-count{font-size:11px!important;opacity:0.4!important;line-height:1.2!important}ytd-watch-metadata #subscribe-button{margin:0!important}ytd-watch-metadata #subscribe-button .yt-spec-button-shape-next,#notification-preference-button .yt-spec-button-shape-next{height:28px!important;font-size:11px!important;padding:0 12px!important;border-radius:12px!important;min-height:unset!important}#notification-preference-button .yt-spec-button-shape-next{padding:0 6px!important}yt-animated-action .ytAnimatedActionLottie,yt-animated-action .ytAnimatedActionContentWithBackground .ytAnimatedActionLottie{display:none!important}ytd-watch-metadata #actions.ytd-watch-metadata,#actions.item.style-scope.ytd-watch-metadata{flex:0 0 auto!important;min-width:0!important;margin-left:auto!important}ytd-watch-metadata #actions-inner{display:flex!important;flex-wrap:wrap!important;gap:5px!important;align-items:center!important;justify-content:flex-end!important}#menu.ytd-watch-metadata{margin:0!important}#top-level-buttons-computed.style-scope.ytd-menu-renderer{display:flex!important;flex-wrap:wrap!important;gap:5px!important;align-items:center!important}ytd-watch-metadata #actions ytd-menu-renderer>yt-icon-button,ytd-watch-metadata #actions ytd-menu-renderer>yt-button-shape:last-child{display:none!important}ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next{height:30px!important;min-height:unset!important;min-width:unset!important;padding:0 12px!important;font-size:12px!important;border-radius:6px!important;background:rgba(255,255,255,0.05)!important;border:1px solid rgba(255,255,255,0.07)!important;color:rgba(255,255,255,0.7)!important;font-weight:500!important;transition:all 0.2s ease!important}ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next:hover{background:rgba(var(--ytkit-accent-rgb),0.1)!important;border-color:rgba(var(--ytkit-accent-rgb),0.2)!important;color:rgba(255,255,255,0.95)!important}segmented-like-dislike-button-view-model .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper{gap:5px!important}ytd-watch-metadata .yt-spec-button-shape-next--segmented-start,ytd-watch-metadata .yt-spec-button-shape-next--segmented-end{border-radius:6px!important}ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next__icon{margin-right:3px!important}ytd-watch-metadata #top-level-buttons-computed yt-icon,ytd-watch-metadata #top-level-buttons-computed .ytIconWrapperHost{width:16px!important;height:16px!important}dislike-button-view-model .yt-spec-button-shape-next{padding:0 8px!important}.ytkit-local-dl-btn{height:30px!important;min-height:unset!important;padding:0 10px!important;font-size:12px!important;border-radius:6px!important;margin-left:0!important;background:rgba(255,255,255,0.05)!important;border:1px solid rgba(255,255,255,0.07)!important;color:rgba(255,255,255,0.7)!important;font-weight:500!important;font-family:"Roboto","Arial",sans-serif!important;gap:4px!important;transition:all 0.2s ease!important}.ytkit-local-dl-btn:hover{background:rgba(var(--ytkit-accent-rgb),0.1)!important;border-color:rgba(var(--ytkit-accent-rgb),0.2)!important;color:rgba(255,255,255,0.95)!important}.ytkit-local-dl-btn svg{width:14px!important;height:14px!important}.ytkit-local-dl-btn svg path{fill:currentColor!important}.ytkit-pc-wrap{margin-left:0!important}.ytkit-pc-wrap .ytkit-pc-x{top:-4px!important;right:-4px!important;width:14px!important;height:14px!important;font-size:9px!important}ytd-watch-flexy .ytkit-trigger-btn{width:26px!important;height:26px!important;padding:4px!important;background:transparent!important;border:1px solid rgba(255,255,255,0.06)!important;border-radius:6px!important;opacity:0.35!important;transition:opacity 0.15s,background 0.15s!important}ytd-watch-flexy .ytkit-trigger-btn:hover{opacity:0.9!important;background:rgba(255,255,255,0.08)!important;border-color:rgba(255,255,255,0.12)!important}ytd-watch-metadata #description.ytd-watch-metadata,ytd-watch-metadata ytd-text-inline-expander{background:rgba(255,255,255,0.02)!important;border:1px solid rgba(255,255,255,0.04)!important;border-left:2px solid rgba(var(--ytkit-accent-rgb),0.25)!important;border-radius:6px!important;padding:10px 14px!important;margin-top:6px!important;transition:border-color 0.2s ease,background 0.2s ease!important}ytd-watch-metadata #description.ytd-watch-metadata:hover,ytd-watch-metadata ytd-text-inline-expander:hover{background:rgba(255,255,255,0.035)!important;border-color:rgba(255,255,255,0.06)!important;border-left-color:rgba(var(--ytkit-accent-rgb),0.4)!important}ytd-watch-metadata #description-inner{margin:0!important}ytd-watch-metadata #description tp-yt-paper-button#expand,ytd-watch-metadata #description tp-yt-paper-button#collapse,ytd-text-inline-expander #expand,ytd-text-inline-expander #collapse{font-size:12px!important;color:rgba(var(--ytkit-accent-rgb),0.5)!important;text-transform:none!important;margin-top:6px!important;padding:2px 0!important}ytd-watch-metadata #description-inline-expander #snippet{font-size:13px!important;line-height:1.6!important;color:rgba(255,255,255,0.55)!important}ytd-watch-metadata #info-container{font-size:12px!important;color:rgba(255,255,255,0.35)!important}ytd-watch-metadata #info span,ytd-watch-metadata #info-text{font-size:12px!important}#bottom-row.ytd-watch-metadata{margin-top:0!important;margin-right:0!important;gap:4px!important;padding:4px 0!important}ytd-engagement-panel-title-header-renderer{padding:8px 16px!important}#below.ytd-watch-flexy{padding-bottom:12px!important}ytd-watch-metadata{min-height:unset!important}ytd-video-description-infocards-section-renderer{padding:8px 0!important;margin-top:8px!important}ytd-video-description-music-section-renderer,ytd-video-description-transcript-section-renderer{padding:6px 0!important}ytd-comments-header-renderer{min-height:0!important;padding:12px 0 8px!important;margin:8px 0 4px 0!important;border-top:1px solid rgba(255,255,255,0.05)!important}ytd-comments-header-renderer #count{font-size:13px!important;font-weight:600!important;color:rgba(255,255,255,0.5)!important;letter-spacing:0!important}ytd-comments-header-renderer #sort-menu{opacity:0.5!important;transition:opacity 0.2s!important}ytd-comments-header-renderer #sort-menu:hover{opacity:1!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer{margin:0 0 8px 0!important;padding:0!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer #placeholder-area{background:rgba(255,255,255,0.03)!important;border:1px solid rgba(255,255,255,0.06)!important;border-radius:8px!important;padding:10px 14px!important;font-size:13px!important;color:rgba(255,255,255,0.3)!important;transition:border-color 0.2s!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer #placeholder-area:hover{border-color:rgba(var(--ytkit-accent-rgb),0.25)!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer #avatar{width:28px!important;height:28px!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer #avatar img{width:28px!important;height:28px!important;border-radius:50%!important}h1.style-scope.ytd-watch-metadata{margin-top:20px!important;font-weight:900!important;font-style:normal!important;text-align:center!important;text-transform:capitalize!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important}yt-formatted-string.style-scope.ytd-watch-metadata{margin-bottom:0!important;word-break:break-word!important;overflow-wrap:break-word!important}#primary.ytd-watch-flexy{max-width:100%!important}ytd-watch-metadata{max-width:100%!important;overflow:hidden!important}#title.ytd-watch-metadata{max-width:100%!important;overflow:hidden!important}div.yt-spec-touch-feedback-shape__fill{display:none!important}div.yt-spec-touch-feedback-shape__stroke{display:none!important}yt-touch-feedback-shape.yt-spec-touch-feedback-shape.yt-spec-touch-feedback-shape--touch-response{display:none!important}yt-formatted-string.count-text.style-scope.ytd-comments-header-renderer{display:inline!important}yt-formatted-string.style-scope.ytd-video-owner-renderer{display:inline!important}ytd-watch-flexy button.ytkit-trigger-btn{display:inline-flex!important}ytd-watch-flexy yt-icon.style-scope.ytd-logo{display:inline-flex!important}div.item.style-scope.ytd-watch-metadata{display:flex!important}ytd-watch-metadata #info-container span.style-scope.yt-formatted-string{display:inline!important}#actions.ytd-watch-metadata button.yt-spec-button-shape-next.yt-spec-button-shape-next--tonal.yt-spec-button-shape-next--mono.yt-spec-button-shape-next--size-m.yt-spec-button-shape-next--icon-leading.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--enable-backdrop-filter-experiment{text-align:right!important}ytd-comment-view-model span.style-scope.yt-formatted-string,ytd-comment-renderer span.style-scope.yt-formatted-string,ytd-comment-thread-renderer span.style-scope.yt-formatted-string,ytd-comments-header-renderer span.style-scope.yt-formatted-string,ytd-comment-simplebox-renderer span.style-scope.yt-formatted-string{display:inline!important}ytd-comment-view-model yt-formatted-string,ytd-comment-renderer yt-formatted-string{display:inline!important}ytd-comments#comments{display:block!important;visibility:visible!important}ytd-comments#comments ytd-item-section-renderer{display:block!important}div.thread-hitbox.style-scope.ytd-comment-thread-renderer{display:none!important}html:not([dark]) ytd-watch-metadata[style*="--yt-saturated"]{--yt-saturated-text-primary:var(--yt-spec-text-primary,#0f0f0f)!important;--yt-saturated-text-secondary:var(--yt-spec-text-secondary,#606060)!important}html:not([dark]) ytd-watch-metadata h1.ytd-watch-metadata yt-formatted-string{color:var(--yt-spec-text-primary,#0f0f0f)!important;text-shadow:none!important}html:not([dark]) ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next,html:not([dark]) .ytkit-local-dl-btn{background:rgba(0,0,0,0.05)!important;border-color:rgba(0,0,0,0.1)!important;color:var(--yt-spec-text-primary,#0f0f0f)!important}html:not([dark]) ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next:hover,html:not([dark]) .ytkit-local-dl-btn:hover{background:rgba(var(--ytkit-accent-rgb),0.12)!important;border-color:rgba(var(--ytkit-accent-rgb),0.38)!important;color:var(--yt-spec-text-primary,#0f0f0f)!important}html:not([dark]) ytd-watch-flexy .ytkit-trigger-btn{border-color:rgba(0,0,0,0.12)!important}html:not([dark]) ytd-watch-flexy .ytkit-trigger-btn:hover{background:rgba(0,0,0,0.06)!important;border-color:rgba(0,0,0,0.2)!important}html:not([dark]) ytd-watch-metadata #description.ytd-watch-metadata,html:not([dark]) ytd-watch-metadata ytd-text-inline-expander{background:rgba(0,0,0,0.03)!important;border-color:rgba(0,0,0,0.08)!important}html:not([dark]) ytd-watch-metadata #description.ytd-watch-metadata:hover,html:not([dark]) ytd-watch-metadata ytd-text-inline-expander:hover{background:rgba(0,0,0,0.05)!important;border-color:rgba(0,0,0,0.12)!important}html:not([dark]) ytd-watch-metadata #description-inline-expander #snippet{color:var(--yt-spec-text-secondary,#606060)!important}html:not([dark]) ytd-watch-metadata #info-container{color:var(--yt-spec-text-secondary,#606060)!important}html:not([dark]) ytd-comments-header-renderer{border-top-color:rgba(0,0,0,0.1)!important}html:not([dark]) ytd-comments-header-renderer #count{color:var(--yt-spec-text-primary,#0f0f0f)!important}html:not([dark]) ytd-comments-header-renderer ytd-comment-simplebox-renderer #placeholder-area{background:rgba(0,0,0,0.03)!important;border-color:rgba(0,0,0,0.1)!important;color:var(--yt-spec-text-secondary,#606060)!important}`;
+				const css = `ytd-watch-metadata[style*="--yt-saturated"]{--yt-saturated-base-background:transparent!important;--yt-saturated-raised-background:transparent!important;--yt-saturated-additive-background:transparent!important;--yt-saturated-text-primary:rgba(255,255,255,0.95)!important;--yt-saturated-text-secondary:rgba(255,255,255,0.6)!important;--yt-saturated-overlay-background:transparent!important}ytd-watch-metadata h1.ytd-watch-metadata yt-formatted-string{font-size:1.55rem!important;line-height:2rem!important;font-weight:700!important;letter-spacing:0!important;color:rgba(255,255,255,0.97)!important;text-shadow:0 1px 2px rgba(0,0,0,0.2)!important}ytd-watch-metadata #title.ytd-watch-metadata{margin-bottom:2px!important}ytd-watch-metadata #top-row{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:0!important;margin-bottom:6px!important;padding:10px 0 8px!important}ytd-watch-metadata[actions-on-separate-line] #top-row{flex-wrap:wrap!important}#owner.ytd-watch-metadata{display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:0!important;padding:0!important;flex-shrink:0!important;margin-right:auto!important}#owner.ytd-watch-metadata>#ytkit-watch-btn,#owner.ytd-watch-metadata>#ytkit-page-btn-watch{order:99!important}#owner.ytd-watch-metadata ytd-video-owner-renderer #avatar{width:32px!important;height:32px!important;margin-right:0!important}#owner.ytd-watch-metadata ytd-video-owner-renderer #avatar img{width:32px!important;height:32px!important;border-radius:50%!important;border:1.5px solid rgba(var(--ytkit-accent-rgb),0.2)!important}#owner.ytd-watch-metadata ytd-video-owner-renderer{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}ytd-video-owner-renderer #upload-info{gap:0!important}ytd-video-owner-renderer #channel-name{font-size:13px!important;font-weight:600!important}ytd-video-owner-renderer #owner-sub-count{font-size:11px!important;opacity:0.4!important;line-height:1.2!important}ytd-watch-metadata #subscribe-button{margin:0!important}ytd-watch-metadata #subscribe-button .yt-spec-button-shape-next,#notification-preference-button .yt-spec-button-shape-next{height:28px!important;font-size:11px!important;padding:0 12px!important;border-radius:12px!important;min-height:unset!important}#notification-preference-button .yt-spec-button-shape-next{padding:0 6px!important}yt-animated-action .ytAnimatedActionLottie,yt-animated-action .ytAnimatedActionContentWithBackground .ytAnimatedActionLottie{display:none!important}ytd-watch-metadata #actions.ytd-watch-metadata,#actions.item.style-scope.ytd-watch-metadata{flex:0 0 auto!important;min-width:0!important;margin-left:auto!important}ytd-watch-metadata #actions-inner{display:flex!important;flex-wrap:wrap!important;gap:5px!important;align-items:center!important;justify-content:flex-end!important}#menu.ytd-watch-metadata{margin:0!important}#top-level-buttons-computed.style-scope.ytd-menu-renderer{display:flex!important;flex-wrap:wrap!important;gap:5px!important;align-items:center!important}ytd-watch-metadata #actions ytd-menu-renderer>yt-icon-button,ytd-watch-metadata #actions ytd-menu-renderer>yt-button-shape:last-child{display:none!important}ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next{height:30px!important;min-height:unset!important;min-width:unset!important;padding:0 12px!important;font-size:12px!important;border-radius:6px!important;background:rgba(255,255,255,0.05)!important;border:1px solid rgba(255,255,255,0.07)!important;color:rgba(255,255,255,0.7)!important;font-weight:500!important;transition:all 0.2s ease!important}ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next:hover{background:rgba(var(--ytkit-accent-rgb),0.1)!important;border-color:rgba(var(--ytkit-accent-rgb),0.2)!important;color:rgba(255,255,255,0.95)!important}segmented-like-dislike-button-view-model .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper{gap:5px!important}ytd-watch-metadata .yt-spec-button-shape-next--segmented-start,ytd-watch-metadata .yt-spec-button-shape-next--segmented-end{border-radius:6px!important}ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next__icon{margin-right:3px!important}ytd-watch-metadata #top-level-buttons-computed yt-icon,ytd-watch-metadata #top-level-buttons-computed .ytIconWrapperHost{width:16px!important;height:16px!important}dislike-button-view-model .yt-spec-button-shape-next{padding:0 8px!important}.ytkit-local-dl-btn{height:30px!important;min-height:unset!important;padding:0 10px!important;font-size:12px!important;border-radius:6px!important;margin-left:0!important;background:rgba(255,255,255,0.05)!important;border:1px solid rgba(255,255,255,0.07)!important;color:rgba(255,255,255,0.7)!important;font-weight:500!important;font-family:"Roboto","Arial",sans-serif!important;gap:4px!important;transition:all 0.2s ease!important}.ytkit-local-dl-btn:hover{background:rgba(var(--ytkit-accent-rgb),0.1)!important;border-color:rgba(var(--ytkit-accent-rgb),0.2)!important;color:rgba(255,255,255,0.95)!important}.ytkit-local-dl-btn svg{width:14px!important;height:14px!important}.ytkit-local-dl-btn svg path{fill:currentColor!important}.ytkit-pc-wrap{margin-left:0!important}.ytkit-pc-wrap .ytkit-pc-x{top:-4px!important;right:-4px!important;width:14px!important;height:14px!important;font-size:9px!important}ytd-watch-flexy .ytkit-trigger-btn{width:26px!important;height:26px!important;padding:4px!important;background:transparent!important;border:1px solid rgba(255,255,255,0.06)!important;border-radius:6px!important;opacity:0.35!important;transition:opacity 0.15s,background 0.15s!important}ytd-watch-flexy .ytkit-trigger-btn:hover{opacity:0.9!important;background:rgba(255,255,255,0.08)!important;border-color:rgba(255,255,255,0.12)!important}ytd-watch-metadata #description.ytd-watch-metadata,ytd-watch-metadata ytd-text-inline-expander{background:rgba(255,255,255,0.02)!important;border:1px solid rgba(255,255,255,0.04)!important;border-left:2px solid rgba(var(--ytkit-accent-rgb),0.25)!important;border-radius:6px!important;padding:10px 14px!important;margin-top:6px!important;transition:border-color 0.2s ease,background 0.2s ease!important}ytd-watch-metadata #description.ytd-watch-metadata:hover,ytd-watch-metadata ytd-text-inline-expander:hover{background:rgba(255,255,255,0.035)!important;border-color:rgba(255,255,255,0.06)!important;border-left-color:rgba(var(--ytkit-accent-rgb),0.4)!important}ytd-watch-metadata #description-inner{margin:0!important}ytd-watch-metadata #description tp-yt-paper-button#expand,ytd-watch-metadata #description tp-yt-paper-button#collapse,ytd-text-inline-expander #expand,ytd-text-inline-expander #collapse{font-size:12px!important;font-weight:500!important;color:inherit!important;text-transform:none!important;margin-top:6px!important;padding:2px 0!important}ytd-watch-metadata #description-inline-expander #snippet{font-size:13px!important;line-height:1.6!important;color:rgba(255,255,255,0.55)!important}ytd-watch-metadata #info-container{font-size:12px!important;color:rgba(255,255,255,0.35)!important}ytd-watch-metadata #info span,ytd-watch-metadata #info-text{font-size:12px!important}#bottom-row.ytd-watch-metadata{margin-top:0!important;margin-right:0!important;gap:4px!important;padding:4px 0!important}ytd-engagement-panel-title-header-renderer{padding:8px 16px!important}#below.ytd-watch-flexy{padding-bottom:12px!important}ytd-watch-metadata{min-height:unset!important}ytd-video-description-infocards-section-renderer{padding:8px 0!important;margin-top:8px!important}ytd-video-description-music-section-renderer,ytd-video-description-transcript-section-renderer{padding:6px 0!important}ytd-comments-header-renderer{min-height:0!important;padding:12px 0 8px!important;margin:8px 0 4px 0!important;border-top:1px solid rgba(255,255,255,0.05)!important}ytd-comments-header-renderer #count{font-size:13px!important;font-weight:600!important;color:rgba(255,255,255,0.5)!important;letter-spacing:0!important}ytd-comments-header-renderer #sort-menu{opacity:0.5!important;transition:opacity 0.2s!important}ytd-comments-header-renderer #sort-menu:hover{opacity:1!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer{margin:0 0 8px 0!important;padding:0!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer #placeholder-area{background:rgba(255,255,255,0.03)!important;border:1px solid rgba(255,255,255,0.06)!important;border-radius:8px!important;padding:10px 14px!important;font-size:13px!important;color:rgba(255,255,255,0.3)!important;transition:border-color 0.2s!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer #placeholder-area:hover{border-color:rgba(var(--ytkit-accent-rgb),0.25)!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer #avatar{width:28px!important;height:28px!important}ytd-comments-header-renderer ytd-comment-simplebox-renderer #avatar img{width:28px!important;height:28px!important;border-radius:50%!important}h1.style-scope.ytd-watch-metadata{margin-top:20px!important;font-weight:900!important;font-style:normal!important;text-align:center!important;text-transform:capitalize!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important}yt-formatted-string.style-scope.ytd-watch-metadata{margin-bottom:0!important;word-break:break-word!important;overflow-wrap:break-word!important}#primary.ytd-watch-flexy{max-width:100%!important}ytd-watch-metadata{max-width:100%!important;overflow:hidden!important}#title.ytd-watch-metadata{max-width:100%!important;overflow:hidden!important}div.yt-spec-touch-feedback-shape__fill{display:none!important}div.yt-spec-touch-feedback-shape__stroke{display:none!important}yt-touch-feedback-shape.yt-spec-touch-feedback-shape.yt-spec-touch-feedback-shape--touch-response{display:none!important}yt-formatted-string.count-text.style-scope.ytd-comments-header-renderer{display:inline!important}yt-formatted-string.style-scope.ytd-video-owner-renderer{display:inline!important}ytd-watch-flexy button.ytkit-trigger-btn{display:inline-flex!important}ytd-watch-flexy yt-icon.style-scope.ytd-logo{display:inline-flex!important}div.item.style-scope.ytd-watch-metadata{display:flex!important}ytd-watch-metadata #info-container span.style-scope.yt-formatted-string{display:inline!important}#actions.ytd-watch-metadata button.yt-spec-button-shape-next.yt-spec-button-shape-next--tonal.yt-spec-button-shape-next--mono.yt-spec-button-shape-next--size-m.yt-spec-button-shape-next--icon-leading.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--enable-backdrop-filter-experiment{text-align:right!important}ytd-comment-view-model span.style-scope.yt-formatted-string,ytd-comment-renderer span.style-scope.yt-formatted-string,ytd-comment-thread-renderer span.style-scope.yt-formatted-string,ytd-comments-header-renderer span.style-scope.yt-formatted-string,ytd-comment-simplebox-renderer span.style-scope.yt-formatted-string{display:inline!important}ytd-comment-view-model yt-formatted-string,ytd-comment-renderer yt-formatted-string{display:inline!important}ytd-comments#comments{display:block!important;visibility:visible!important}ytd-comments#comments ytd-item-section-renderer{display:block!important}div.thread-hitbox.style-scope.ytd-comment-thread-renderer{display:none!important}html:not([dark]) ytd-watch-metadata[style*="--yt-saturated"]{--yt-saturated-text-primary:var(--yt-spec-text-primary,#0f0f0f)!important;--yt-saturated-text-secondary:var(--yt-spec-text-secondary,#606060)!important}html:not([dark]) ytd-watch-metadata h1.ytd-watch-metadata yt-formatted-string{color:var(--yt-spec-text-primary,#0f0f0f)!important;text-shadow:none!important}html:not([dark]) ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next,html:not([dark]) .ytkit-local-dl-btn{background:rgba(0,0,0,0.05)!important;border-color:rgba(0,0,0,0.1)!important;color:var(--yt-spec-text-primary,#0f0f0f)!important}html:not([dark]) ytd-watch-metadata #top-level-buttons-computed .yt-spec-button-shape-next:hover,html:not([dark]) .ytkit-local-dl-btn:hover{background:rgba(var(--ytkit-accent-rgb),0.12)!important;border-color:rgba(var(--ytkit-accent-rgb),0.38)!important;color:var(--yt-spec-text-primary,#0f0f0f)!important}html:not([dark]) ytd-watch-flexy .ytkit-trigger-btn{border-color:rgba(0,0,0,0.12)!important}html:not([dark]) ytd-watch-flexy .ytkit-trigger-btn:hover{background:rgba(0,0,0,0.06)!important;border-color:rgba(0,0,0,0.2)!important}html:not([dark]) ytd-watch-metadata #description.ytd-watch-metadata,html:not([dark]) ytd-watch-metadata ytd-text-inline-expander{background:rgba(0,0,0,0.03)!important;border-color:rgba(0,0,0,0.08)!important}html:not([dark]) ytd-watch-metadata #description.ytd-watch-metadata:hover,html:not([dark]) ytd-watch-metadata ytd-text-inline-expander:hover{background:rgba(0,0,0,0.05)!important;border-color:rgba(0,0,0,0.12)!important}html:not([dark]) ytd-watch-metadata #description-inline-expander #snippet{color:var(--yt-spec-text-secondary,#606060)!important}html:not([dark]) ytd-watch-metadata #info-container{color:var(--yt-spec-text-secondary,#606060)!important}html:not([dark]) ytd-comments-header-renderer{border-top-color:rgba(0,0,0,0.1)!important}html:not([dark]) ytd-comments-header-renderer #count{color:var(--yt-spec-text-primary,#0f0f0f)!important}html:not([dark]) ytd-comments-header-renderer ytd-comment-simplebox-renderer #placeholder-area{background:rgba(0,0,0,0.03)!important;border-color:rgba(0,0,0,0.1)!important;color:var(--yt-spec-text-secondary,#606060)!important}`;
 				const saferCssTransforms = [
 					[
 						'ytd-watch-metadata #actions ytd-menu-renderer>yt-icon-button,ytd-watch-metadata #actions ytd-menu-renderer>yt-button-shape:last-child{display:none !important}',
@@ -11513,7 +11527,7 @@ const STORAGE_KEYS = Object.freeze({
 			_lastInputAt: 0,
 			_inputHandler: null,
 			_getChannelId() {
-				return document.querySelector('ytd-watch-metadata ytd-channel-name a, #owner a, ytd-video-owner-renderer a')?.href?.match(/@[\w.-]+|channel\/[\w-]+/)?.[0] || null;
+				return document.querySelector('ytd-watch-metadata ytd-channel-name a, #owner a, ytd-video-owner-renderer a')?.href?.match(/@[^/?#]+|channel\/[\w-]+/)?.[0] || null;
 			},
 			_getSpeeds() { return StorageManager.get(this._storageKey, {}); },
 			_applySpeed() {
@@ -13185,7 +13199,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'watchTimeTracker',
 			name: t('feature_watchTimeTracker_name', 'Watch Time Tracker'),
-			description: t('feature_watchTimeTracker_desc', 'Track your daily/weekly YouTube watch time with a stats widget in the settings panel'),
+			description: t('feature_watchTimeTracker_desc', 'Add up how long you watch videos. Today, the last 7 days and all time show right here, and you can reset them'),
 			group: 'Watch Page',
 			icon: 'timer',
 			_storageKey: STORAGE_KEYS.watchTime,
@@ -13196,12 +13210,12 @@ const STORAGE_KEYS = Object.freeze({
 			_lastPersist: 0,
 			_dirty: false,
 			_flushHandler: null,
+			_onTotals: null,
 			_pendingDelta: { days: {}, total: 0 },
 			_emptyPendingDelta() {
 				return { days: {}, total: 0 };
 			},
-			_applyPendingDelta(stats) {
-				const pending = this._pendingDelta;
+			_applyPendingDelta(stats, pending = this._pendingDelta) {
 				if (!pending.total) return stats;
 				const merged = {
 					...stats,
@@ -13254,11 +13268,13 @@ const STORAGE_KEYS = Object.freeze({
 					this._pendingDelta = this._emptyPendingDelta();
 					this._statsCache = null;
 					this._dirty = false;
+					this._onTotals?.();
 					return;
 				}
 				const sanitized = sanitizeWatchTimeStats(externalStats || { days: {}, total: 0 });
 				this._statsCache = this._applyPendingDelta(sanitized);
 				this._dirty = this._pendingDelta.total > 0;
+				this._onTotals?.();
 			},
 			_todayKey() {
 				const d = new Date();
@@ -13269,6 +13285,7 @@ const STORAGE_KEYS = Object.freeze({
 				if (!video || video.paused || video.ended) {
 					this._lastTick = null;
 					this._flushStats();
+					this._onTotals?.();
 					return;
 				}
 				const now = Date.now();
@@ -13283,23 +13300,34 @@ const STORAGE_KEYS = Object.freeze({
 					this._writeStats(stats);
 				}
 				this._lastTick = now;
+				this._onTotals?.();
 			},
 			_formatDuration(secs) {
 				return formatDuration(secs, { style: 'narrow', includeSeconds: false });
 			},
-			getStatsHtml() {
+			totals() {
 				const stats = this._getStats();
-				const today = stats.days[this._todayKey()] || 0;
-				const weekKeys = [];
+				let week = 0;
 				for (let i = 0; i < 7; i++) {
-					const d = new Date(); d.setDate(d.getDate() - i);
-					weekKeys.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+					const day = new Date();
+					day.setDate(day.getDate() - i);
+					week += stats.days[formatLocalDateKey(day)] || 0;
 				}
-				const weekTotal = weekKeys.reduce((sum, k) => sum + (stats.days[k] || 0), 0);
-				return t('watchTimeStatsTpl', 'Today: {today} | This week: {week} | All time: {total}')
-					.replace('{today}', () => this._formatDuration(today))
-					.replace('{week}', () => this._formatDuration(weekTotal))
-					.replace('{total}', () => this._formatDuration(stats.total || 0));
+				return { today: stats.days[this._todayKey()] || 0, week, total: stats.total || 0 };
+			},
+			_replaceStats(stats) {
+				const saved = StorageManager.setSync(this._storageKey, stats);
+				this._invalidateStatsCache(null, { discardPending: true });
+				return saved;
+			},
+			async reset() {
+				const before = this._snapshotForSave(this._getStats());
+				const saved = await this._replaceStats({ days: {}, total: 0 });
+				if (saved?.ok === false) {
+					this._replaceStats(before);
+					return null;
+				}
+				return () => this._replaceStats(this._applyPendingDelta(before, this._getStats()));
 			},
 			init() {
 				if (this._interval) clearInterval(this._interval);
@@ -21730,10 +21758,9 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'settingsProfiles',
 			name: t('feature_settingsProfiles_name', 'Settings Profiles'),
-			description: t('feature_settingsProfiles_desc', 'Save, load, switch, import, and export named setting configurations (e.g. Gaming / Work / Music). Controls appear at the top of the settings panel when enabled.'),
+			description: t('feature_settingsProfiles_desc', 'Save your settings under a name, like Work or Music, and switch between them right here.'),
 			group: 'Advanced',
 			icon: 'list-tree',
-			_ui: null,
 			_profiles() {
 				return appState.settings._profiles && typeof appState.settings._profiles === 'object'
 					? appState.settings._profiles : {};
@@ -21762,49 +21789,112 @@ const STORAGE_KEYS = Object.freeze({
 				}
 				return projected;
 			},
-			save(name) {
-				if (!name || typeof name !== 'string') return false;
-				name = name.trim();
-				if (!name) return false;
-				const profiles = { ...this._profiles() };
-				profiles[name] = this._snapshot('local');
-				appState.settings._profiles = profiles;
-				appState.settings._activeProfile = name;
-				settingsManager.save(appState.settings);
-				if (typeof showToast === 'function') showToast(t('settingsProfileSavedTpl', 'Profile saved: {name}').replace('{name}', () => name), '#22c55e');
+			names() {
+				return Object.keys(this._profiles())
+					.sort((left, right) => left.localeCompare(right, globalThis.YTKitCore?.formatLocale?.()));
+			},
+			nameProblem(name, renaming = null) {
+				const clean = String(name ?? '').trim();
+				const rule = globalThis.__YTKIT_SETTINGS_SCHEMA__?.findSettingEntry?.('_activeProfile')?.pattern;
+				if (!clean || !isSafeObjectKey(clean) || (rule && !new RegExp(rule).test(clean))) return 'invalid';
+				if (renaming !== null && clean !== renaming && Object.hasOwn(this._profiles(), clean)) return 'taken';
+				return null;
+			},
+			_migratedCopies: new WeakMap(),
+			_migrated(snapshot) {
+				if (!isPlainObject(snapshot)) return {};
+				if (!this._migratedCopies.has(snapshot)) {
+					this._migratedCopies.set(snapshot, settingsManager._sanitize(
+						settingsManager._migrate(settingsManager._sanitize(snapshot), 'settings-profile')));
+				}
+				return this._migratedCopies.get(snapshot);
+			},
+			_settingsFor(name) {
+				const current = appState.settings;
+				const next = { ...settingsManager.defaults, ...this._migrated(this._profiles()[name]) };
+				for (const key of [...getProfileInternalKeys(), ...getProfileSecretKeys()]) {
+					if (Object.hasOwn(current, key)) next[key] = current[key];
+				}
+				next.settingsProfiles = true;
+				next._settingsVersion = Math.max(
+					settingsManager._normalizeVersion(this._profiles()[name]?._settingsVersion),
+					settingsManager._normalizeVersion(current._settingsVersion),
+					settingsManager.SETTINGS_VERSION
+				);
+				return next;
+			},
+			isChanged(name) {
+				if (!Object.hasOwn(this._profiles(), name)) return false;
+				return getChangedSettingKeys(settingsEchoForm(this._settingsFor(name)), settingsEchoForm(appState.settings))
+					.some((key) => !key.startsWith('_'));
+			},
+			async _commit(next) {
+				const saving = settingsManager.save(next);
+				applyExternalSettingsUpdate({ source: 'settings-profile', nextSettings: next });
+				return (await saving)?.ok !== false;
+			},
+			_toastWithUndo(message, undo) {
+				showToast(message, '#22c55e', {
+					duration: 6,
+					action: {
+						text: t('toastActionUndo', 'Undo'),
+						onClick: async () => {
+							if (await undo()) showToast(t('settingsProfileUndone', 'Undone'), '#6b7280', { duration: 3, tone: 'neutral' });
+						}
+					}
+				});
+			},
+			async _commitProfiles(profiles, active, message) {
+				const before = { _profiles: this._profiles(), _activeProfile: this._activeName() };
+				if (!await this._commit({ ...appState.settings, _profiles: profiles, _activeProfile: active })) return false;
+				this._toastWithUndo(message, () => this._commit({ ...appState.settings, ...before }));
 				return true;
 			},
-			load(name) {
-				const profiles = this._profiles();
-				if (!profiles[name]) {
-					if (typeof showToast === 'function') showToast(t('settingsProfileNotFoundTpl', 'Profile not found: {name}').replace('{name}', () => name), '#ef4444');
+			async save(name) {
+				if (this.nameProblem(name)) return false;
+				const clean = name.trim();
+				const snapshot = {
+					...this._snapshot('local'),
+					_settingsVersion: Math.max(settingsManager._normalizeVersion(appState.settings._settingsVersion), settingsManager.SETTINGS_VERSION)
+				};
+				return this._commitProfiles({ ...this._profiles(), [clean]: snapshot }, clean,
+					t('settingsProfileSavedTpl', 'Profile saved: {name}').replace('{name}', () => clean));
+			},
+			async load(name) {
+				if (!Object.hasOwn(this._profiles(), name)) {
+					showToast(t('settingsProfileNotFoundTpl', 'Profile not found: {name}').replace('{name}', () => name), '#ef4444');
 					return false;
 				}
-				const merged = {
-					...settingsManager.defaults,
-					...(settingsManager._normalizeVersion(profiles[name]?._settingsVersion) < 12
-						? (globalThis.__YTKIT_SETTINGS_SCHEMA__?.seedLegacyLookDefaults?.({ ...profiles[name] }) || profiles[name])
-						: profiles[name])
-				};
-				merged._profiles = profiles;
-				merged._activeProfile = name;
-				const snapshotVersion = settingsManager._normalizeVersion(profiles[name]?._settingsVersion);
-				const currentVersion = settingsManager._normalizeVersion(appState?.settings?._settingsVersion);
-				merged._settingsVersion = Math.max(snapshotVersion, currentVersion, settingsManager.SETTINGS_VERSION);
-				settingsManager.save(merged);
-				if (typeof showToast === 'function') showToast(t('settingsProfileAppliedTpl', 'Applied profile: {name}. Reloading…').replace('{name}', () => name), '#22c55e');
-				setTimeout(() => location.reload(), 600);
+				const before = { ...appState.settings };
+				const next = { ...this._settingsFor(name), _activeProfile: name };
+				const restorePresets = alignPresetBackups(next);
+				if (!await this._commit(next)) {
+					restorePresets();
+					return false;
+				}
+				this._toastWithUndo(t('settingsProfileAppliedTpl', 'Switched to {name}').replace('{name}', () => name), () => {
+					restorePresets();
+					return this._commit({ ...before, _profiles: this._profiles() });
+				});
 				return true;
 			},
-			delete(name) {
+			async rename(name, nextName) {
+				const profiles = this._profiles();
+				if (!Object.hasOwn(profiles, name) || this.nameProblem(nextName, name)) return false;
+				const clean = nextName.trim();
+				if (clean === name) return true;
+				return this._commitProfiles(
+					Object.fromEntries(Object.entries(profiles).map(([key, snapshot]) => [key === name ? clean : key, snapshot])),
+					this._activeName() === name ? clean : this._activeName(),
+					t('settingsProfileRenamedTpl', 'Profile renamed: {name}').replace('{name}', () => clean)
+				);
+			},
+			async delete(name) {
 				const profiles = { ...this._profiles() };
-				if (!profiles[name]) return false;
+				if (!Object.hasOwn(profiles, name)) return false;
 				delete profiles[name];
-				appState.settings._profiles = profiles;
-				if (this._activeName() === name) appState.settings._activeProfile = 'default';
-				settingsManager.save(appState.settings);
-				if (typeof showToast === 'function') showToast(t('settingsProfileDeletedTpl', 'Profile deleted: {name}').replace('{name}', () => name), '#f59e0b');
-				return true;
+				return this._commitProfiles(profiles, this._activeName() === name ? 'default' : this._activeName(),
+					t('settingsProfileDeletedTpl', 'Profile deleted: {name}').replace('{name}', () => name));
 			},
 			exportJson(mode = this._profileMode()) {
 				const resolvedMode = this._profileMode(mode);
@@ -23560,7 +23650,11 @@ const STORAGE_KEYS = Object.freeze({
 			init() {
 				this._styleEl = injectStyle(`.ytkit-reddit-link{display:inline-flex;align-items:center;box-sizing:border-box;min-height:36px;margin:16px 0 0;padding:0 16px;border-radius:12px;background:var(--yt-spec-badge-chip-background,rgba(0,0,0,.05));color:var(--yt-spec-text-primary,#0f0f0f);font:500 14px/20px Roboto,Arial,sans-serif;text-decoration:none}.ytkit-reddit-link:hover{background:var(--yt-spec-button-chip-background-hover,rgba(0,0,0,.1))}.ytkit-reddit-link:focus-visible{outline:2px solid var(--yt-spec-text-primary,#0f0f0f);outline-offset:2px}@media (forced-colors:active){.ytkit-reddit-link{border:1px solid LinkText}}`, this.id + '-css', true);
 				this._scheduleInject(1000);
-				this._navRule = () => this._scheduleInject(1000);
+				this._navRule = () => {
+					const videoId = getVideoId();
+					if (this._link && videoId) this._link.href = this._searchUrl(videoId);
+					this._scheduleInject(1000);
+				};
 				addNavigateRule('redditComments', this._navRule);
 			},
 			destroy() {
@@ -26843,97 +26937,26 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			destroy() { cancelPlayerTask(this._taskId); removeNavigateRule(this.id); this._navRule = null; }
 		},
-		{
+		createLazyFeatureEntry(['features/channel-intro-outro/index.js'], () => globalThis.YTKitFeatures?.channelIntroOutro?.createChannelIntroOutroFeature?.({
+			PageTypes,
+			injectStyle,
+			addNavigateRule,
+			removeNavigateRule,
+			isWatchPagePath,
+			getVideoId,
+			getMainVideoElement,
+			channelSettingsKey: (href) => globalThis.YTKitCore?.channelSettingsKey?.(href) || '',
+			getSettings: () => appState.settings,
+			saveSettings: (settings) => settingsManager.save(settings),
+			t
+		}), {
 			id: 'perChannelIntroOutro',
 			name: t('feature_perChannelIntroOutro_name', 'Per-Channel Intro/Outro Skip'),
-			description: t('feature_perChannelIntroOutro_desc', 'Skip the first N and last M seconds of every video on a given channel. Set offsets per channel from the watch page (Tools → Set Intro/Outro). Stored under perChannelIntroOutroData.'),
+			description: t('feature_perChannelIntroOutro_desc', 'Skips the start and end of every video on the channels you choose. Set the seconds with the button beside the channel name.'),
 			group: 'Video Player',
 			icon: 'skip-forward',
-			pages: [PageTypes.WATCH],
-			_navRule: null,
-			_video: null,
-			_timeListener: null,
-			_outroSkipped: false,
-			_currentChannelId: '',
-			_STORAGE_KEY: 'perChannelIntroOutroData',
-			_getOffsets(channelId) {
-				const data = appState?.settings?.[this._STORAGE_KEY] || {};
-				const entry = data[channelId];
-				if (!entry || typeof entry !== 'object') return null;
-				const intro = Math.max(0, Number(entry.introSec) || 0);
-				const outro = Math.max(0, Number(entry.outroSec) || 0);
-				if (intro === 0 && outro === 0) return null;
-				return { intro, outro };
-			},
-			_setOffsets(channelId, introSec, outroSec) {
-				if (!channelId) return;
-				const data = { ...(appState?.settings?.[this._STORAGE_KEY] || {}) };
-				const intro = Math.max(0, Number(introSec) || 0);
-				const outro = Math.max(0, Number(outroSec) || 0);
-				if (intro === 0 && outro === 0) { delete data[channelId]; }
-				else { data[channelId] = { introSec: intro, outroSec: outro, updatedAt: Date.now() }; }
-				appState.settings[this._STORAGE_KEY] = data;
-				try { settingsManager.save(appState.settings); }
-				catch (e) { DebugManager.log('IntroOutro', `Save failed: ${e.message}`); }
-			},
-			_getCurrentChannelId() {
-				const a = document.querySelector('ytd-video-owner-renderer a[href*="/channel/"], #channel-name a[href*="/channel/"]');
-				if (a) {
-					const m = a.getAttribute('href')?.match(/\/channel\/([A-Za-z0-9_-]+)/);
-					if (m) return m[1];
-				}
-				const handleLink = document.querySelector('ytd-video-owner-renderer a[href^="/@"], #channel-name a[href^="/@"]');
-				if (handleLink) return handleLink.getAttribute('href') || '';
-				return '';
-			},
-			_onTimeUpdate() {
-				if (!this._video) return;
-				const offsets = this._getOffsets(this._currentChannelId);
-				if (!offsets) return;
-				if (offsets.intro > 0 && this._video.currentTime < offsets.intro && this._video.currentTime > 0.2) {
-					this._video.currentTime = offsets.intro;
-				}
-				if (offsets.outro > 0 && this._video.duration > 0 && !this._outroSkipped) {
-					const cutoff = this._video.duration - offsets.outro;
-					if (this._video.currentTime >= cutoff) {
-						this._outroSkipped = true;
-						try { this._video.currentTime = this._video.duration; } catch {   }
-					}
-				}
-			},
-			_attach() {
-				this._video = document.querySelector('video.html5-main-video');
-				this._currentChannelId = this._getCurrentChannelId();
-				this._outroSkipped = false;
-				if (!this._video || !this._currentChannelId) return;
-				if (!this._timeListener) {
-					this._timeListener = () => this._onTimeUpdate();
-				}
-				this._video.addEventListener('timeupdate', this._timeListener);
-			},
-			_detach() {
-				if (this._video && this._timeListener) {
-					this._video.removeEventListener('timeupdate', this._timeListener);
-				}
-				this._video = null;
-				this._currentChannelId = '';
-				this._outroSkipped = false;
-			},
-			init() {
-				this._navRule = () => {
-					this._detach();
-					setTimeout(() => this._attach(), 1200);
-				};
-				addNavigateRule(this.id, this._navRule);
-				this._navRule();
-			},
-			destroy() {
-				removeNavigateRule(this.id);
-				this._navRule = null;
-				this._detach();
-				this._timeListener = null;
-			}
-		},
+			pages: [PageTypes.WATCH]
+		}),
 		_downloadUI.downloadHealthPanel,
 		_downloadUI.downloadStreamLinksPanel,
 		_downloadUI.downloadCobaltFallback,
@@ -29918,7 +29941,7 @@ const STORAGE_KEYS = Object.freeze({
 			icon: 'moon',
 			_styleElement: null,
 			init() {
-				this._styleElement = injectStyle(`html[dark]{--yt-sys-color-baseline--base-background:#000!important;--yt-sys-color-baseline--raised-background:#050505!important;--yt-sys-color-baseline--surface-container:#050505!important;--yt-sys-color-baseline--overlay-background:#0a0a0a!important;--yt-sys-color-baseline--overlay-background-heavy:#050505!important;--yt-saturated-base-background:#000!important;--yt-saturated-raised-background:#050505!important;--yt-saturated-overlay-background:#0a0a0a!important;--ytd-searchbox-legacy-button-color:#0d0d0d!important;--yt-spec-base-background:#000!important;--ytkit-split-theme-canvas:#000!important;--ytkit-split-theme-panel:#000!important;--yt-spec-raised-background:#050505!important;--yt-spec-menu-background:#0a0a0a!important;background:#000!important}html[dark] ytd-app,html[dark] ytd-page-manager,html[dark] body,html[dark] #background.ytd-masthead,html[dark] #frosted-glass{background:#000!important}`, 'oled-theme');
+				this._styleElement = injectStyle(`html[dark]{--yt-sys-color-baseline--base-background:#000!important;--yt-sys-color-baseline--raised-background:#050505!important;--yt-sys-color-baseline--surface-container:#050505!important;--yt-sys-color-baseline--overlay-background:#0a0a0a!important;--yt-sys-color-baseline--overlay-background-heavy:#050505!important;--yt-saturated-base-background:#000!important;--yt-saturated-raised-background:#050505!important;--yt-saturated-overlay-background:#0a0a0a!important;--ytd-searchbox-legacy-button-color:#0d0d0d!important;--yt-spec-base-background:#000!important;--ytkit-split-theme-canvas:#000!important;--ytkit-split-theme-panel:#000!important;--ytkit-split-theme-raised:#121212!important;--ytkit-split-theme-hover:#1c1c1c!important;--yt-spec-raised-background:#050505!important;--yt-spec-menu-background:#0a0a0a!important;background:#000!important}html[dark] ytd-app,html[dark] ytd-page-manager,html[dark] body,html[dark] #background.ytd-masthead,html[dark] #frosted-glass{background:#000!important}`, 'oled-theme');
 			},
 			destroy() {
 				this._styleElement?.remove();

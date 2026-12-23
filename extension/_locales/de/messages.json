@@ -4141,7 +4141,7 @@
     "message": "Native Marken-Schaltfläche"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "Die ersten N und letzten M Sekunden jedes Videos eines bestimmten Kanals überspringen. Offsets pro Kanal von der Wiedergabeseite setzen (Werkzeuge → Intro/Outro festlegen). Gespeichert unter perChannelIntroOutroData."
+    "message": "Überspringt Anfang und Ende jedes Videos auf den Kanälen, die du auswählst. Die Sekunden stellst du mit der Schaltfläche neben dem Kanalnamen ein."
   },
   "feature_perChannelIntroOutro_name": {
     "message": "Pro-Kanal-Intro/Outro-Überspringen"
@@ -5521,6 +5521,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "{count} als gesehen markierte Videos"
+  },
+  "introOutroChipBothTpl": {
+    "message": "Überspringt erste {intro} s, letzte {outro} s"
+  },
+  "introOutroChipEmpty": {
+    "message": "Intro/Outro überspringen"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "Überspringt erste {intro} s"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "Überspringt letzte {outro} s"
+  },
+  "introOutroChipTitle": {
+    "message": "Anfang oder Ende jedes Videos dieses Kanals überspringen"
+  },
+  "introOutroEndLabel": {
+    "message": "Sekunden am Ende überspringen"
+  },
+  "introOutroPanelTitle": {
+    "message": "Auf diesem Kanal überspringen"
+  },
+  "introOutroStartLabel": {
+    "message": "Sekunden am Anfang überspringen"
+  },
+  "introOutroUseEnd": {
+    "message": "Ab hier überspringen"
+  },
+  "introOutroUseStart": {
+    "message": "Bis hier überspringen"
   },
   "languageAr": {
     "message": "العربية (Arabisch)"

@@ -4141,7 +4141,7 @@
     "message": "Botão Nativo da Marca"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "Pular os primeiros N e últimos M segundos de cada vídeo em um determinado canal. Defina os intervalos por canal na página de exibição (Ferramentas → Definir Intro/Outro). Armazenado em perChannelIntroOutroData."
+    "message": "Pula o início e o fim de cada vídeo nos canais que você escolher. Defina os segundos no botão ao lado do nome do canal."
   },
   "feature_perChannelIntroOutro_name": {
     "message": "Pular Intro/Outro por Canal"
@@ -5521,6 +5521,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "{count} vídeos marcados como assistidos"
+  },
+  "introOutroChipBothTpl": {
+    "message": "Pula os primeiros {intro} s e os últimos {outro} s"
+  },
+  "introOutroChipEmpty": {
+    "message": "Pular abertura/final"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "Pula os primeiros {intro} s"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "Pula os últimos {outro} s"
+  },
+  "introOutroChipTitle": {
+    "message": "Pular o início ou o fim de cada vídeo deste canal"
+  },
+  "introOutroEndLabel": {
+    "message": "Segundos para pular no fim"
+  },
+  "introOutroPanelTitle": {
+    "message": "Pular neste canal"
+  },
+  "introOutroStartLabel": {
+    "message": "Segundos para pular no início"
+  },
+  "introOutroUseEnd": {
+    "message": "Pular daqui em diante"
+  },
+  "introOutroUseStart": {
+    "message": "Pular até aqui"
   },
   "languageAr": {
     "message": "العربية (Árabe)"

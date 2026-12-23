@@ -38,9 +38,10 @@ test('project facts are collected from the shipped source surfaces', () => {
     // the original-title lookup in core/ (128, 35), and the look presets one
     // module (129, 36), Restore Deleted Video Titles one (130, 37), and
     // shorts-controls one (131, 38), watch-later one (132, 39),
-    // local-summary one (133, 40), and comment-draft one (134, 41).
-    assert.equal(facts.runtimeModules, 134);
-    assert.equal(facts.featureModules.length, 41);
+    // local-summary one (133, 40), comment-draft one (134, 41), and
+    // channel-intro-outro one (135, 42).
+    assert.equal(facts.runtimeModules, 135);
+    assert.equal(facts.featureModules.length, 42);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two

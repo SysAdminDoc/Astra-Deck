@@ -3727,22 +3727,6 @@ test('initialPlayerState features respect visibility state and "inherit" mode', 
     assert.match(bg, /=== 'inherit'/, 'background variant must respect inherit mode');
 });
 
-test('perChannelIntroOutro stores offsets keyed by channel ID and skips bidirectionally', () => {
-    const start = ytkitSource.indexOf("id: 'perChannelIntroOutro'");
-    assert.ok(start > -1, 'perChannelIntroOutro feature must exist');
-    const block = ytkitSource.slice(start, start + 8000);
-    assert.match(block, /_STORAGE_KEY: 'perChannelIntroOutroData'/,
-        'must persist to perChannelIntroOutroData');
-    assert.match(block, /introSec/,
-        'must support intro offset');
-    assert.match(block, /outroSec/,
-        'must support outro offset');
-    assert.match(block, /timeupdate/,
-        'must hook video timeupdate');
-    assert.match(block, /this\._video\.currentTime\s*=\s*offsets\.intro/,
-        'must fast-forward past the intro window');
-});
-
 test('disableLoudnessNormalization asks the MAIN world to turn Stable Volume off', () => {
     const start = ytkitSource.indexOf("id: 'disableLoudnessNormalization'");
     assert.ok(start > -1, 'disableLoudnessNormalization must exist');

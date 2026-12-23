@@ -4141,7 +4141,7 @@
     "message": "Botón de marca nativo"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "Saltar los primeros N y últimos M segundos de cada video en un canal dado. Establece offsets por canal desde la página de visualización (Herramientas → Establecer Intro/Outro). Almacenado en perChannelIntroOutroData."
+    "message": "Salta el inicio y el final de cada video en los canales que elijas. Define los segundos con el botón junto al nombre del canal."
   },
   "feature_perChannelIntroOutro_name": {
     "message": "Salto de intro/outro por canal"
@@ -5521,6 +5521,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "{count} vídeos marcados como vistos"
+  },
+  "introOutroChipBothTpl": {
+    "message": "Salta los primeros {intro} s y los últimos {outro} s"
+  },
+  "introOutroChipEmpty": {
+    "message": "Saltar intro/final"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "Salta los primeros {intro} s"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "Salta los últimos {outro} s"
+  },
+  "introOutroChipTitle": {
+    "message": "Saltar el inicio o el final de cada video de este canal"
+  },
+  "introOutroEndLabel": {
+    "message": "Segundos que saltar al final"
+  },
+  "introOutroPanelTitle": {
+    "message": "Saltar en este canal"
+  },
+  "introOutroStartLabel": {
+    "message": "Segundos que saltar al inicio"
+  },
+  "introOutroUseEnd": {
+    "message": "Saltar desde aquí"
+  },
+  "introOutroUseStart": {
+    "message": "Saltar hasta aquí"
   },
   "languageAr": {
     "message": "العربية (árabe)"

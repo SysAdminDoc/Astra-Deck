@@ -37085,100 +37085,26 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             destroy() { cancelPlayerTask(this._taskId); removeNavigateRule(this.id); this._navRule = null; }
         },
-        // ═══════════════════════════════════════════════════════════════════
-        //  PER-CHANNEL INTRO/OUTRO OFFSETS — Auto-skip intros/outros per channel
-        // ═══════════════════════════════════════════════════════════════════
-        {
+        createLazyFeatureEntry(['features/channel-intro-outro/index.js'], () => globalThis.YTKitFeatures?.channelIntroOutro?.createChannelIntroOutroFeature?.({
+            PageTypes,
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            isWatchPagePath,
+            getVideoId,
+            getMainVideoElement,
+            channelSettingsKey: (href) => globalThis.YTKitCore?.channelSettingsKey?.(href) || '',
+            getSettings: () => appState.settings,
+            saveSettings: (settings) => settingsManager.save(settings),
+            t
+        }), {
             id: 'perChannelIntroOutro',
             name: t('feature_perChannelIntroOutro_name', 'Per-Channel Intro/Outro Skip'),
-            description: t('feature_perChannelIntroOutro_desc', 'Skip the first N and last M seconds of every video on a given channel. Set offsets per channel from the watch page (Tools → Set Intro/Outro). Stored under perChannelIntroOutroData.'),
+            description: t('feature_perChannelIntroOutro_desc', 'Skips the start and end of every video on the channels you choose. Set the seconds with the button beside the channel name.'),
             group: 'Video Player',
             icon: 'skip-forward',
-            pages: [PageTypes.WATCH],
-            _navRule: null,
-            _video: null,
-            _timeListener: null,
-            _outroSkipped: false,
-            _currentChannelId: '',
-            _STORAGE_KEY: 'perChannelIntroOutroData',
-            _getOffsets(channelId) {
-                const data = appState?.settings?.[this._STORAGE_KEY] || {};
-                const entry = data[channelId];
-                if (!entry || typeof entry !== 'object') return null;
-                const intro = Math.max(0, Number(entry.introSec) || 0);
-                const outro = Math.max(0, Number(entry.outroSec) || 0);
-                if (intro === 0 && outro === 0) return null;
-                return { intro, outro };
-            },
-            _setOffsets(channelId, introSec, outroSec) {
-                if (!channelId) return;
-                const data = { ...(appState?.settings?.[this._STORAGE_KEY] || {}) };
-                const intro = Math.max(0, Number(introSec) || 0);
-                const outro = Math.max(0, Number(outroSec) || 0);
-                if (intro === 0 && outro === 0) { delete data[channelId]; }
-                else { data[channelId] = { introSec: intro, outroSec: outro, updatedAt: Date.now() }; }
-                appState.settings[this._STORAGE_KEY] = data;
-                try { settingsManager.save(appState.settings); }
-                catch (e) { DebugManager.log('IntroOutro', `Save failed: ${e.message}`); }
-            },
-            _getCurrentChannelId() {
-                const a = document.querySelector('ytd-video-owner-renderer a[href*="/channel/"], #channel-name a[href*="/channel/"]');
-                if (a) {
-                    const m = a.getAttribute('href')?.match(/\/channel\/([A-Za-z0-9_-]+)/);
-                    if (m) return m[1];
-                }
-                const handleLink = document.querySelector('ytd-video-owner-renderer a[href^="/@"], #channel-name a[href^="/@"]');
-                if (handleLink) return handleLink.getAttribute('href') || '';
-                return '';
-            },
-            _onTimeUpdate() {
-                if (!this._video) return;
-                const offsets = this._getOffsets(this._currentChannelId);
-                if (!offsets) return;
-                if (offsets.intro > 0 && this._video.currentTime < offsets.intro && this._video.currentTime > 0.2) {
-                    this._video.currentTime = offsets.intro;
-                }
-                if (offsets.outro > 0 && this._video.duration > 0 && !this._outroSkipped) {
-                    const cutoff = this._video.duration - offsets.outro;
-                    if (this._video.currentTime >= cutoff) {
-                        this._outroSkipped = true;
-                        try { this._video.currentTime = this._video.duration; } catch { /* reason: end-of-stream seek can fail on some videos */ }
-                    }
-                }
-            },
-            _attach() {
-                this._video = document.querySelector('video.html5-main-video');
-                this._currentChannelId = this._getCurrentChannelId();
-                this._outroSkipped = false;
-                if (!this._video || !this._currentChannelId) return;
-                if (!this._timeListener) {
-                    this._timeListener = () => this._onTimeUpdate();
-                }
-                this._video.addEventListener('timeupdate', this._timeListener);
-            },
-            _detach() {
-                if (this._video && this._timeListener) {
-                    this._video.removeEventListener('timeupdate', this._timeListener);
-                }
-                this._video = null;
-                this._currentChannelId = '';
-                this._outroSkipped = false;
-            },
-            init() {
-                this._navRule = () => {
-                    this._detach();
-                    setTimeout(() => this._attach(), 1200);
-                };
-                addNavigateRule(this.id, this._navRule);
-                this._navRule();
-            },
-            destroy() {
-                removeNavigateRule(this.id);
-                this._navRule = null;
-                this._detach();
-                this._timeListener = null;
-            }
-        },
+            pages: [PageTypes.WATCH]
+        }),
         // ═══════════════════════════════════════════════════════════════════
         //  OPTIONAL COMPANION FEATURES — delegated to the peeled module
         // ═══════════════════════════════════════════════════════════════════

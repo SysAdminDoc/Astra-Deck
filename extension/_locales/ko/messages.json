@@ -4141,7 +4141,7 @@
     "message": "기본 브랜드 버튼"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "특정 채널의 모든 동영상에서 처음 N초와 마지막 M초를 건너뜁니다. 시청 페이지에서 채널별 오프셋을 설정합니다 (도구 → 인트로/아웃트로 설정). perChannelIntroOutroData에 저장됩니다."
+    "message": "선택한 채널의 모든 동영상에서 시작과 끝을 건너뜁니다. 채널 이름 옆 버튼에서 시간을 초 단위로 설정하세요."
   },
   "feature_perChannelIntroOutro_name": {
     "message": "채널별 인트로/아웃트로 건너뛰기"
@@ -5521,6 +5521,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "시청 완료로 표시한 동영상 {count}개"
+  },
+  "introOutroChipBothTpl": {
+    "message": "처음 {intro}초, 마지막 {outro}초 건너뜀"
+  },
+  "introOutroChipEmpty": {
+    "message": "인트로/아웃트로 건너뛰기"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "처음 {intro}초 건너뜀"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "마지막 {outro}초 건너뜀"
+  },
+  "introOutroChipTitle": {
+    "message": "이 채널의 모든 동영상에서 시작이나 끝을 건너뜁니다"
+  },
+  "introOutroEndLabel": {
+    "message": "끝에서 건너뛸 시간(초)"
+  },
+  "introOutroPanelTitle": {
+    "message": "이 채널에서 건너뛰기"
+  },
+  "introOutroStartLabel": {
+    "message": "시작에서 건너뛸 시간(초)"
+  },
+  "introOutroUseEnd": {
+    "message": "여기부터 건너뛰기"
+  },
+  "introOutroUseStart": {
+    "message": "여기까지 건너뛰기"
   },
   "languageAr": {
     "message": "العربية (아랍어)"

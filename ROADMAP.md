@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Let people set Per-Channel Intro/Outro times on the watch page
-  Why: The feature skips saved times, but nothing can save one.
-  Evidence: `_setOffsets` at `extension/ytkit.js:36978-37070` has no caller, and the description names a menu that doesn't exist.
-  Touches: `extension/features/channel-intro-outro/index.js` (new), `extension/ytkit.js`, module registration, 11 locales, a new test.
-  Acceptance: A button by the channel name opens a small form with intro and outro times, each with "use current time" and clear. Saved times skip on that channel's next video and nowhere else.
-  Complexity: S
-
 - [ ] P1: Cover the AI entry points the two AI switches miss
   Why: Hide Ask AI and Hide AI Summary are on by default, so anything they miss reads as broken.
   Evidence: `extension/ytkit.js:12770-12793` covers only the watch page and search summary rows. Control Panel issues 369 and 394 report the live chat summary and the new search entry.

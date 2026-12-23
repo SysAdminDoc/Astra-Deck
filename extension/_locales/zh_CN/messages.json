@@ -4141,7 +4141,7 @@
     "message": "原生品牌按钮"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "跳过指定频道每个视频的前 N 秒和后 M 秒。在观看页设置每个频道的偏移（工具 → 设置片头/片尾）。存储在 perChannelIntroOutroData 中。"
+    "message": "在你选择的频道上跳过每个视频的开头和结尾。用频道名称旁边的按钮设置秒数。"
   },
   "feature_perChannelIntroOutro_name": {
     "message": "按频道跳过片头/片尾"
@@ -5521,6 +5521,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "{count} 个标记为已观看的视频"
+  },
+  "introOutroChipBothTpl": {
+    "message": "跳过前 {intro} 秒和后 {outro} 秒"
+  },
+  "introOutroChipEmpty": {
+    "message": "跳过片头/片尾"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "跳过前 {intro} 秒"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "跳过后 {outro} 秒"
+  },
+  "introOutroChipTitle": {
+    "message": "跳过此频道每个视频的开头或结尾"
+  },
+  "introOutroEndLabel": {
+    "message": "结尾要跳过的秒数"
+  },
+  "introOutroPanelTitle": {
+    "message": "在此频道跳过"
+  },
+  "introOutroStartLabel": {
+    "message": "开头要跳过的秒数"
+  },
+  "introOutroUseEnd": {
+    "message": "从这里开始跳过"
+  },
+  "introOutroUseStart": {
+    "message": "跳到这里"
   },
   "languageAr": {
     "message": "العربية (阿拉伯语)"

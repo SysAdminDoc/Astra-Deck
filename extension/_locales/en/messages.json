@@ -4160,7 +4160,7 @@
     "message": "Native Brand Button"
   },
   "feature_perChannelIntroOutro_desc": {
-    "message": "Skip the first N and last M seconds of every video on a given channel. Set offsets per channel from the watch page (Tools → Set Intro/Outro). Stored under perChannelIntroOutroData."
+    "message": "Skips the start and end of every video on the channels you choose. Set the seconds with the button beside the channel name."
   },
   "feature_perChannelIntroOutro_name": {
     "message": "Per-Channel Intro/Outro Skip"
@@ -5546,6 +5546,36 @@
   },
   "importSummaryWatchedVideosTplOther": {
     "message": "{count} marked-watched videos"
+  },
+  "introOutroChipBothTpl": {
+    "message": "Skips first {intro} s, last {outro} s"
+  },
+  "introOutroChipEmpty": {
+    "message": "Skip intro/outro"
+  },
+  "introOutroChipIntroTpl": {
+    "message": "Skips first {intro} s"
+  },
+  "introOutroChipOutroTpl": {
+    "message": "Skips last {outro} s"
+  },
+  "introOutroChipTitle": {
+    "message": "Skip the start or end of every video on this channel"
+  },
+  "introOutroEndLabel": {
+    "message": "Seconds to skip at the end"
+  },
+  "introOutroPanelTitle": {
+    "message": "Skip on this channel"
+  },
+  "introOutroStartLabel": {
+    "message": "Seconds to skip at the start"
+  },
+  "introOutroUseEnd": {
+    "message": "Skip from here on"
+  },
+  "introOutroUseStart": {
+    "message": "Skip up to here"
   },
   "languageAr": {
     "message": "العربية (Arabic)"

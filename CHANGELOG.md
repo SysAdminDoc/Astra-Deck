@@ -11,6 +11,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Comment Draft Button. Type a few words in YouTube's comment or reply box, press Draft, and they come back written up as a comment you can edit or undo. It uses Chrome's built-in model on your device, or the AI provider you set up when there isn't one. It never presses Comment for you. Off by default, under Comments.
 - Settings Profiles has its controls now. Turn it on and its card lets you save your settings under a name, switch between saved ones, rename or delete them, and undo any of that. Switching takes effect right away with no reload. The description used to promise all this and there was nothing to click.
 - Watch Time Tracker shows what it counts. Its card in the settings panel lists today, the last 7 days and all time, moves while a video plays, and has a Reset you can undo. Until now it kept count and never showed you the number.
+- Per-Channel Intro/Outro Skip can be set now. A button beside the channel name opens a small form for the seconds to skip at the start and the end, typed in or taken from where the video is. It skips on that channel's videos and leaves ads and live streams alone. Until now there was no way to save a time.
 
 ### Fixed
 - The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.
