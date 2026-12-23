@@ -11,6 +11,12 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Comment Draft Button. Type a few words in YouTube's comment or reply box, press Draft, and they come back written up as a comment you can edit or undo. It uses Chrome's built-in model on your device, or the AI provider you set up when there isn't one. It never presses Comment for you. Off by default, under Comments.
 
 ### Fixed
+- The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.
+- AI Summary and Transcript Q&A say what went wrong. A rejected key, a model name the service doesn't know, an answer that couldn't be used and a video with no captions each get their own message with the next step. Most of them used to end in the same generic failure.
+- Saved summaries always show their date. A long video title used to push it off the end of the row.
+- Digital Wellbeing's break, daily limit and Shorts cards are fully translated. Parts of them were still in English.
+- Reaction Sender follows YouTube's light and dark chat again, its reactions are big enough to tell apart, and the buttons no longer touch.
+- When YouTube shows a plain notice where live chat should be (like "please update your browser"), you can read it. Astra's dark chat background used to hide the text.
 - Transcript Q&A gives Chrome's built-in model its ground rules again (answer only from the transcript, and say where). Chrome had stopped reading them from where Astra put them.
 - Hide Ask AI works again. YouTube rebuilt the Ask button and its panel, and the setting missed all of it. It now covers the button under the video and in the player, the card in the description, the panel itself, and the row that shows up in the "..." menu on a narrow window.
 - In Hide Chat Elements, Emoji Button took the Super Chat button with it, and Support Buttons took the emoji button and the reactions down with it. Each one hides only its own buttons now. If you had Support Buttons on and miss the old look, Reactions has its own checkbox.

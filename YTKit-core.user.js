@@ -213,6 +213,12 @@ __astraDeckRegistry["core/browser-api.js"] = function (globalThis, self, window,
 'use strict';
 (() => {
 	'use strict';
+	const BUNDLED_LOCALES = new Set([
+		'ar', 'en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pt_BR', 'ru', 'zh_CN'
+	]);
+	function isBundledLocale(locale) {
+		return typeof locale === 'string' && BUNDLED_LOCALES.has(locale);
+	}
 	function resolveBrowserNamespace(scope = globalThis) {
 		const standard = scope.browser;
 		if (standard && standard.runtime) return standard;
@@ -267,6 +273,21 @@ __astraDeckRegistry["core/browser-api.js"] = function (globalThis, self, window,
 				}
 			});
 		}
+		async function readLocaleMessages(locale) {
+			if (!isBundledLocale(locale)) throw new Error('That language is not bundled.');
+			if (!scope.__astraDeckUserscript) {
+				const answer = await call(ns?.runtime, 'sendMessage', [{ type: 'YTKIT_GET_LOCALE_MESSAGES', locale }]);
+				if (!answer?.ok || !answer.messages) throw new Error(answer?.error || 'The language file could not be read.');
+				return answer.messages;
+			}
+			const response = await fetch(ns.runtime.getURL(`_locales/${locale}/messages.json`));
+			if (!response.ok) throw new Error(`Language file returned HTTP ${response.status}.`);
+			const messages = {};
+			for (const [key, entry] of Object.entries(await response.json())) {
+				if (typeof entry?.message === 'string') messages[key] = entry.message;
+			}
+			return messages;
+		}
 		async function sendTabMessage(tabId, message, options = {}) {
 			if (!ns?.tabs?.sendMessage || !tabId) return null;
 			const timeoutMs = Math.max(250, Number(options.timeoutMs) || 2000);
@@ -294,6 +315,8 @@ __astraDeckRegistry["core/browser-api.js"] = function (globalThis, self, window,
 			downloads: ns?.downloads ?? null,
 			i18n: ns?.i18n ?? null,
 			call,
+			isBundledLocale,
+			readLocaleMessages,
 			sendTabMessage
 		});
 	}
@@ -8249,20 +8272,25 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 			prepared.transcript
 		].join('\n');
 	}
+	function unusableAnswer(message) {
+		const error = new Error(message);
+		error.code = 'AI_ANSWER_UNUSABLE';
+		return error;
+	}
 	function extractJsonObject(value) {
 		const text = String(value || '').trim().slice(0, 2_000_000);
 		const unfenced = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
 		const start = unfenced.indexOf('{');
 		const end = unfenced.lastIndexOf('}');
-		if (start < 0 || end <= start) throw new Error('AI provider returned no summary JSON object.');
+		if (start < 0 || end <= start) throw unusableAnswer('AI provider returned no summary JSON object.');
 		return JSON.parse(unfenced.slice(start, end + 1));
 	}
 	function parseSummaryResponse(value, cues) {
 		let payload;
 		try { payload = extractJsonObject(value); }
-		catch (error) { throw new Error(`AI summary validation failed: ${error.message}`); }
+		catch (error) { throw unusableAnswer(`AI summary validation failed: ${error.message}`); }
 		if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-			throw new Error('AI summary validation failed: the response must be an object.');
+			throw unusableAnswer('AI summary validation failed: the response must be an object.');
 		}
 		const validIds = new Set((Array.isArray(cues) ? cues : []).map((cue) => cue?.id).filter(Boolean));
 		let invalidCitationCount = 0;
@@ -8297,8 +8325,8 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 			citations: tldrCitations
 		};
 		const citationCount = bullets.reduce((sum, item) => sum + item.citations.length, 0) + tldr.citations.length;
-		if (!summary || !bullets.length) throw new Error('AI summary validation failed: summary and bullet content are required.');
-		if (!citationCount) throw new Error('AI summary validation failed: no citation mapped to a real transcript cue.');
+		if (!summary || !bullets.length) throw unusableAnswer('AI summary validation failed: summary and bullet content are required.');
+		if (!citationCount) throw unusableAnswer('AI summary validation failed: no citation mapped to a real transcript cue.');
 		return Object.freeze({ summary, bullets: Object.freeze(bullets), tldr: Object.freeze(tldr), invalidCitationCount });
 	}
 	function citationSnapshot(cue) {
@@ -8587,9 +8615,9 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 	function parseQaResponse(value, cues) {
 		let payload;
 		try { payload = extractJsonObject(value); }
-		catch (error) { throw new Error(`Transcript Q&A validation failed: ${error.message}`); }
+		catch (error) { throw unusableAnswer(`Transcript Q&A validation failed: ${error.message}`); }
 		if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-			throw new Error('Transcript Q&A validation failed: the response must be an object.');
+			throw unusableAnswer('Transcript Q&A validation failed: the response must be an object.');
 		}
 		const validIds = new Set((Array.isArray(cues) ? cues : []).map((cue) => cue?.id).filter(Boolean));
 		let invalidCitationCount = 0;
@@ -8615,7 +8643,7 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 			.filter((claim) => claim.text && claim.citations.length);
 		const notFound = payload.notFound === true && claims.length === 0;
 		if (!claims.length && !notFound) {
-			throw new Error('Transcript Q&A validation failed: no claim cited a real transcript cue.');
+			throw unusableAnswer('Transcript Q&A validation failed: no claim cited a real transcript cue.');
 		}
 		return Object.freeze({
 			claims: Object.freeze(claims),
@@ -12597,6 +12625,9 @@ __astraDeckRegistry["core/failure-copy.js"] = function (globalThis, self, window
 		badData: { key: 'failureCauseBadData', fallback: 'The data could not be read. Check the file, then try again.' },
 		tooLarge: { key: 'failureCauseTooLarge', fallback: 'The data is too large to handle. Use a smaller file.' },
 		unsupported: { key: 'failureCauseUnsupported', fallback: 'This browser cannot run that feature. Update it, then retry.' },
+		aiAnswer: { key: 'failureCauseAiAnswer', fallback: 'The AI model sent an answer that could not be used. Try again, or pick a different model.' },
+		aiRequest: { key: 'failureCauseAiRequest', fallback: 'The AI service turned the request down. Check the model name and address in Settings, then try again.' },
+		noTranscript: { key: 'failureCauseNoTranscript', fallback: 'No transcript was found for this video. Try a video with captions, or reload the page.' },
 		cancelled: { key: 'failureCauseCancelled', fallback: 'The request was cancelled.' },
 		unknown: { key: 'failureCauseUnknown', fallback: 'Something unexpected went wrong. The diagnostic log has the details.' }
 	});
@@ -12624,6 +12655,10 @@ __astraDeckRegistry["core/failure-copy.js"] = function (globalThis, self, window
 		CREDENTIAL_MISSING: 'credentialMissing',
 		OPTIONAL_HOST_PERMISSION_DENIED: 'permission',
 		AI_RATE_LIMITED: 'rateLimit',
+		AI_ANSWER_UNUSABLE: 'aiAnswer',
+		AI_KEY_REJECTED: 'auth',
+		AI_REQUEST_REJECTED: 'aiRequest',
+		TRANSCRIPT_MISSING: 'noTranscript',
 		'po-token-blocked': 'captionBlocked',
 		'po-token-required': 'captionBlocked',
 		'caption-blocked': 'captionBlocked',
@@ -22022,7 +22057,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		safeStoreProfile: true,
 		githubFullProfile: false
 	});
-	const REACTION_CSS = `#ytkit-reaction-spammer-launcher{position:fixed;inset-inline-end:12px;bottom:12px;z-index:2147483645;min-width:44px;min-height:44px;border:1px solid rgba(var(--ytkit-accent-rgb,167,139,250),.45);border-radius:12px;background:var(--yt-spec-badge-chip-background,#171c26);color:var(--ytkit-accent,#a78bfa);cursor:pointer;font:700 16px/1 Roboto,Arial,sans-serif}#ytkit-reaction-spammer-panel{position:fixed;inset-inline-end:12px;bottom:64px;z-index:2147483646;width:min(280px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 80px));box-sizing:border-box;overflow:auto;padding:12px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.14));border-radius:12px;background:var(--yt-spec-menu-background,#111720);color:var(--yt-spec-text-primary,#f8fafc);box-shadow:0 20px 60px rgba(0,0,0,.5);font:12px/1.4 Roboto,Arial,sans-serif}#ytkit-reaction-spammer-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px}#ytkit-reaction-spammer-panel h2{margin:0;font-size:14px}#ytkit-reaction-spammer-panel button,#ytkit-reaction-spammer-panel input{min-height:32px;box-sizing:border-box}#ytkit-reaction-spammer-panel button{border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,.14));border-radius:8px;background:var(--yt-spec-badge-chip-background,#202938);color:inherit;cursor:pointer}#ytkit-reaction-spammer-panel button:focus-visible,#ytkit-reaction-spammer-panel input:focus-visible{outline:2px solid var(--ytkit-accent,#a78bfa);outline-offset:2px}.ytkit-rs-options{display:grid;gap:6px;margin:10px 0}.ytkit-rs-options label{display:flex;align-items:center;gap:8px}.ytkit-rs-controls{display:grid;grid-template-columns:1fr auto;gap:8px}.ytkit-rs-warning{margin:8px 0;color:var(--yt-spec-text-secondary,#fde68a)}.ytkit-rs-status{min-height:18px;margin-top:8px;color:var(--yt-spec-text-secondary,#cbd5e1)}@media (forced-colors:active){#ytkit-reaction-spammer-launcher,#ytkit-reaction-spammer-panel{border:1px solid ButtonText}}`;
+	const REACTION_CSS = `#ytkit-reaction-spammer-launcher,#ytkit-reaction-spammer-panel{--rs-bg:var(--yt-sys-color-baseline--menu-background,var(--yt-spec-menu-background,#111720));--rs-chip:var(--yt-sys-color-baseline--additive-background,var(--yt-spec-badge-chip-background,#202938));--rs-line:var(--yt-sys-color-baseline--outline,var(--yt-spec-10-percent-layer,rgba(255,255,255,.14)));--rs-text:var(--yt-sys-color-baseline--text-primary,var(--yt-spec-text-primary,#f8fafc));--rs-dim:var(--yt-sys-color-baseline--text-secondary,var(--yt-spec-text-secondary,#cbd5e1));--rs-warn:var(--rs-dim);--rs-heart:var(--rs-text)}html[${PREMIUM_ATTRIBUTE}] #ytkit-reaction-spammer-launcher,html[${PREMIUM_ATTRIBUTE}] #ytkit-reaction-spammer-panel{--rs-bg:#111720;--rs-chip:#202938;--rs-line:rgba(255,255,255,.14);--rs-text:#f8fafc;--rs-dim:#cbd5e1;--rs-warn:#fde68a;--rs-heart:var(--ytkit-accent,#a78bfa)}#ytkit-reaction-spammer-launcher{position:fixed;inset-inline-end:12px;bottom:12px;z-index:2147483645;min-width:44px;min-height:44px;border:1px solid rgba(var(--ytkit-accent-rgb,167,139,250),.45);border-radius:12px;background:var(--rs-bg);color:var(--rs-heart);cursor:pointer;font:700 16px/1 Roboto,Arial,sans-serif}#ytkit-reaction-spammer-panel{position:fixed;inset-inline-end:12px;bottom:64px;z-index:2147483646;width:min(280px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 80px));box-sizing:border-box;overflow:auto;padding:12px;border:1px solid var(--rs-line);border-radius:12px;background:var(--rs-bg);color:var(--rs-text);box-shadow:0 20px 60px rgba(0,0,0,.5);font:12px/1.4 Roboto,Arial,sans-serif}#ytkit-reaction-spammer-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px}#ytkit-reaction-spammer-panel h2{margin:0;font-size:14px}#ytkit-reaction-spammer-panel button,#ytkit-reaction-spammer-panel input{min-height:32px;box-sizing:border-box}#ytkit-reaction-spammer-panel button,#ytkit-reaction-spammer-panel input[type="number"]{border:1px solid var(--rs-line);border-radius:8px;background:var(--rs-chip);color:inherit}#ytkit-reaction-spammer-panel button{padding:0 10px;cursor:pointer}#ytkit-reaction-spammer-panel input[type="number"]{min-width:0;padding:0 8px;font:inherit}#ytkit-reaction-spammer-panel input[type="checkbox"]{width:16px;height:16px;min-height:16px;margin:0;accent-color:var(--ytkit-accent,#a78bfa)}#ytkit-reaction-spammer-panel button:focus-visible,#ytkit-reaction-spammer-panel input:focus-visible{outline:2px solid var(--ytkit-accent,#a78bfa);outline-offset:2px}.ytkit-rs-options{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.ytkit-rs-options p{margin:0}.ytkit-rs-options label{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:1px solid var(--rs-line);border-radius:8px;font-size:18px;cursor:pointer}.ytkit-rs-controls{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px}.ytkit-rs-warning{margin:8px 0;color:var(--rs-warn)}.ytkit-rs-status{min-height:18px;margin-top:8px;color:var(--rs-dim)}@media (forced-colors:active){#ytkit-reaction-spammer-launcher,#ytkit-reaction-spammer-panel{border:1px solid ButtonText}}`;
 	function createLiveChatRuntime(options = {}) {
 		const scope = options.scope || globalThis;
 		const doc = options.document || scope.document;
@@ -22394,6 +22429,10 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			const effective = policy?.resolveEffectiveProfile?.(settings) || 'store-safe';
 			return settings.reactionSpammer === true && effective === 'github-full';
 		}
+		function syncPremiumRoot() {
+			const hasChat = Boolean(doc.querySelector?.('yt-live-chat-app'));
+			doc.documentElement?.toggleAttribute?.(PREMIUM_ATTRIBUTE, settings.premiumLiveChat === true && hasChat);
+		}
 		function applyStyles() {
 			setStyle(
 				'hideLiveChatEngagement',
@@ -22401,7 +22440,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 				settings.hideLiveChatEngagement,
 				false
 			);
-			doc.documentElement?.toggleAttribute?.(PREMIUM_ATTRIBUTE, settings.premiumLiveChat === true);
+			syncPremiumRoot();
 			const hidden = settings.hiddenChatElementsManager && Array.isArray(settings.hiddenChatElements)
 				? settings.hiddenChatElements
 				: [];
@@ -22433,6 +22472,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		function scan() {
 			scanQueued = false;
 			if (destroyed) return;
+			syncPremiumRoot();
 			scanEngagement();
 			scanPremiumMessages();
 			scanMessageFilters();
@@ -22522,12 +22562,24 @@ __astraDeckRegistry["live-chat.js"] = function (globalThis, self, window, chrome
 	'use strict';
 	const factory = globalThis.YTKitFeatures?.liveChat?.createLiveChatRuntime;
 	const core = globalThis.YTKitCore;
-	const browser = globalThis.YTKitBrowser?.ns;
+	const api = globalThis.YTKitBrowser;
+	const browser = api?.ns;
 	if (typeof factory !== 'function' || !core?.isLiveChatFrame?.() || !browser) return;
-	const runtime = factory({ browser, core });
+	let picked = null;
+	const t = (key) => picked?.[key] || browser.i18n?.getMessage?.(key) || '';
+	async function readPickedLanguage() {
+		try {
+			const stored = (await browser.storage?.local?.get?.('_localeOverride'))?._localeOverride;
+			const locale = typeof stored === 'string' ? stored.trim() : '';
+			if (api.isBundledLocale(locale)) picked = await api.readLocaleMessages(locale);
+		} catch (error) {
+			console.warn('[Astra Deck] Live chat could not load the picked language:', error);
+		}
+	}
+	const runtime = factory({ browser, core, t });
 	globalThis.__YTKIT_LIVE_CHAT_RUNTIME__?.destroy?.();
 	globalThis.__YTKIT_LIVE_CHAT_RUNTIME__ = runtime;
-	void runtime.start().catch((error) => {
+	void readPickedLanguage().then(() => runtime.start()).catch((error) => {
 		console.warn('[Astra Deck] Live-chat runtime failed to start:', error);
 		runtime.destroy();
 	});
@@ -22928,12 +22980,17 @@ async function performAiSummaryRequest(details) {
 		if (credential && text.includes(credential)) {
 			throw new Error('AI provider response contained credential material and was blocked.');
 		}
+		if (!response.ok) {
+			const error = new Error(`AI provider rejected the request (HTTP ${response.status}).`);
+			if (response.status === 400 && text.includes('"API_KEY_INVALID"')) error.code = 'AI_KEY_REJECTED';
+			else if ([400, 404, 405, 422].includes(response.status)) error.code = 'AI_REQUEST_REJECTED';
+			throw error;
+		}
 		let data = null;
 		try { data = text ? JSON.parse(text) : null; } catch (_) {
-			throw new Error('AI provider returned invalid JSON.');
-		}
-		if (!response.ok) {
-			throw new Error(`AI provider rejected the request (HTTP ${response.status}).`);
+			const error = new Error('AI provider returned invalid JSON.');
+			error.code = 'AI_ANSWER_UNUSABLE';
+			throw error;
 		}
 		return { ok: true, status: response.status, provider: validated.provider, data };
 	} catch (error) {
@@ -24183,6 +24240,7 @@ function isYouTubeSenderOrigin(sender) {
 		|| hostname.endsWith('.youtube-nocookie.com')
 		|| hostname === 'youtu.be';
 }
+const BUNDLED_LOCALES = new Set(['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'pt_BR', 'ru', 'zh_CN']);
 function senderOriginAllowed(type, sender) {
 	if (!PRIVILEGED_SENDER_ORIGINS[type]) return true;
 	return isYouTubeSenderOrigin(sender);
@@ -24290,6 +24348,22 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 				ok: false,
 				error: { code: 'CREDENTIAL_OPERATION_FAILED', message: error?.message || 'Credential operation failed.' }
 			});
+		});
+		return true;
+	}
+	if (msg.type === 'YTKIT_GET_LOCALE_MESSAGES') {
+		(async () => {
+			const locale = typeof msg.locale === 'string' ? msg.locale : '';
+			if (!BUNDLED_LOCALES.has(locale)) throw new Error('That language is not bundled.');
+			const response = await fetch(ext.runtime.getURL(`_locales/${locale}/messages.json`));
+			if (!response.ok) throw new Error(`Language file returned HTTP ${response.status}.`);
+			const messages = {};
+			for (const [key, entry] of Object.entries(await response.json())) {
+				if (typeof entry?.message === 'string') messages[key] = entry.message;
+			}
+			sendResponse({ ok: true, messages });
+		})().catch((error) => {
+			sendResponse({ ok: false, error: error?.message || 'The language file could not be read.' });
 		});
 		return true;
 	}
