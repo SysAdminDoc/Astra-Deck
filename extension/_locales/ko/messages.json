@@ -11017,6 +11017,9 @@
   "watchLaterScanning": {
     "message": "검색 중…"
   },
+  "watchTimeReset": {
+    "message": "합계 초기화"
+  },
   "watchTimeResetDone": {
     "message": "시청 시간을 초기화했습니다"
   },

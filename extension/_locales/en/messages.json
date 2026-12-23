@@ -11137,6 +11137,9 @@
   "watchLaterScanning": {
     "message": "Scanning…"
   },
+  "watchTimeReset": {
+    "message": "Reset totals"
+  },
   "watchTimeResetDone": {
     "message": "Watch time reset"
   },

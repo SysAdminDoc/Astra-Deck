@@ -11017,6 +11017,9 @@
   "watchLaterScanning": {
     "message": "正在扫描…"
   },
+  "watchTimeReset": {
+    "message": "重置统计"
+  },
   "watchTimeResetDone": {
     "message": "观看时长已重置"
   },

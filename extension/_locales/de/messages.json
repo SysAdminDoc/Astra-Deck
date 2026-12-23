@@ -11017,6 +11017,9 @@
   "watchLaterScanning": {
     "message": "Wird gescannt…"
   },
+  "watchTimeReset": {
+    "message": "Zeiten zurücksetzen"
+  },
   "watchTimeResetDone": {
     "message": "Wiedergabezeit zurückgesetzt"
   },

@@ -11017,6 +11017,9 @@
   "watchLaterScanning": {
     "message": "Scansione…"
   },
+  "watchTimeReset": {
+    "message": "Azzera i totali"
+  },
   "watchTimeResetDone": {
     "message": "Tempo di visione azzerato"
   },

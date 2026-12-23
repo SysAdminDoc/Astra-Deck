@@ -11017,6 +11017,9 @@
   "watchLaterScanning": {
     "message": "スキャン中…"
   },
+  "watchTimeReset": {
+    "message": "合計をリセット"
+  },
   "watchTimeResetDone": {
     "message": "視聴時間をリセットしました"
   },

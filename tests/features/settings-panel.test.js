@@ -1613,7 +1613,7 @@ test('Watch Time Tracker shows its totals in its own card, live, with a reset th
             tracker._onTotals();
             assert.deepEqual(shown(), ['2m', '11m', '101m'], 'a tick moves the open card');
 
-            await box.querySelectorAll('button').find((node) => node.textContent === 'Reset').onclick();
+            await box.querySelectorAll('button').find((node) => node.textContent === 'Reset totals').onclick();
             assert.deepEqual(shown(), ['0m', '0m', '0m']);
             assert.equal(toasts.at(-1).text, 'Watch time reset');
             toasts.at(-1).options.action.onClick();

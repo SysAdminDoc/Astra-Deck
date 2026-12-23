@@ -11017,6 +11017,9 @@
   "watchLaterScanning": {
     "message": "Analyse…"
   },
+  "watchTimeReset": {
+    "message": "Remettre à zéro"
+  },
   "watchTimeResetDone": {
     "message": "Temps de visionnage réinitialisé"
   },

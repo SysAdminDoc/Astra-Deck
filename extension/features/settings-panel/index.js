@@ -5836,7 +5836,8 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
             }
         };
         const actions = make('div', 'ytkit-selector-health__actions');
-        actions.append(button(t('commonReset', 'Reset'), async () => {
+        // Not just "Reset": the card has one of those, for the switch.
+        actions.append(button(t('watchTimeReset', 'Reset totals'), async () => {
             const undo = await tracker.reset();
             if (!undo) {
                 showToast(t('videoHiderImportedRulesSaveFailed', "That change wasn't saved. Try again."), '#ef4444');

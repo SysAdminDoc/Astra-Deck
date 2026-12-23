@@ -11017,6 +11017,9 @@
   "watchLaterScanning": {
     "message": "Сканирование…"
   },
+  "watchTimeReset": {
+    "message": "Сбросить счёт"
+  },
   "watchTimeResetDone": {
     "message": "Время просмотра сброшено"
   },

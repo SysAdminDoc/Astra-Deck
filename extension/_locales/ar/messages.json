@@ -11017,6 +11017,9 @@
   "watchLaterScanning": {
     "message": "جارٍ الفحص…"
   },
+  "watchTimeReset": {
+    "message": "إعادة ضبط المجاميع"
+  },
   "watchTimeResetDone": {
     "message": "تمت إعادة ضبط وقت المشاهدة"
   },

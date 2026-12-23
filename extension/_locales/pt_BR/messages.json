@@ -11017,6 +11017,9 @@
   "watchLaterScanning": {
     "message": "Verificando…"
   },
+  "watchTimeReset": {
+    "message": "Zerar totais"
+  },
   "watchTimeResetDone": {
     "message": "Tempo assistido zerado"
   },
