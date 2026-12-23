@@ -560,3 +560,28 @@ test('header buttons fold on narrow windows so YouTube keeps its search box', ()
     // Hide All itself never goes away.
     assert.ok(!folded(400).some((selector) => /ytkit-hide-all-btn$/.test(selector)));
 });
+
+test('Hide "Most Relevant" takes the first plain video shelf and leaves the heading, Shorts and later shelves', () => {
+    const { buildHideSubscriptionsRelevantShelfCss, LIFECYCLE_SPECS } = require('../../extension/features/home-subs-css/index.js');
+    const shelf = '> #content > ytd-rich-shelf-renderer:not([is-shorts])';
+    const rule = 'ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > '
+        + `ytd-rich-section-renderer:has(${shelf} #rich-shelf-header #icon[hidden])`
+        + `:not(ytd-rich-section-renderer:has(${shelf}) ~ *)`;
+    assert.equal(buildHideSubscriptionsRelevantShelfCss(), rule);
+    assert.ok(LIFECYCLE_SPECS.some((spec) => spec.id === 'hideSubscriptionsRelevantShelf'));
+    const ytkit = fs.readFileSync(path.join(__dirname, '..', '..', 'extension', 'ytkit.js'), 'utf8');
+    assert.ok(ytkit.includes(`|| '${rule}'`), 'the inline fallback must be the same rule');
+
+    // What the rule asks of each section, put to the captured feed.
+    const html = fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'subs-feed-sections-2026-12.html'), 'utf8');
+    const sections = [...html.matchAll(/<ytd-rich-section-renderer data-t="(\w+)"[\s\S]*?<\/ytd-rich-section-renderer>/g)]
+        .map(([markup, name]) => {
+            const open = markup.match(/<div id="content"><ytd-rich-shelf-renderer([^>]*)>/);
+            const plain = !!open && !/\bis-shorts\b/.test(open[1]);
+            return { name, plain, emptyIcon: /<div id="rich-shelf-header">.*?<yt-icon id="icon" hidden/.test(markup) };
+        });
+    assert.deepEqual(sections.map((section) => section.name), ['heading', 'relevant', 'shorts', 'later']);
+    const hidden = sections.filter((section, at) =>
+        section.plain && section.emptyIcon && !sections.slice(0, at).some((earlier) => earlier.plain));
+    assert.deepEqual(hidden.map((section) => section.name), ['relevant']);
+});

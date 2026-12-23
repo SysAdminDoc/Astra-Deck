@@ -159,7 +159,7 @@ test('typical local payload is not storage.sync eligible', () => {
     // Restore Deleted Video Titles adds 27 for its toggle, off by default.
     // Stop Shorts Looping, Hide Shorts Shop Stickers, and Hide Recommendation
     // "New" Badges add 89 bytes for their three default-off toggles.
-    assert.equal(assessment.totalBytes, 187114);
+    assert.equal(assessment.totalBytes, 187153);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);
@@ -188,7 +188,7 @@ test('storage audit report records the sync decision', () => {
     const report = formatReport(buildAuditPayloads());
 
     assert.match(report, /Safe-store profile sync candidate: viable \(6\.\d KB/);
-    assert.match(report, /Full UI preferences payload: not viable for sync \(15\.\d KB/);
+    assert.match(report, /Full UI preferences payload: not viable for sync \(16\.\d KB/);
     assert.match(report, /Whole chrome\.storage\.local payload: not viable for sync \(18[0-9]\.\d KB/);
     assert.match(report, /Keep histories, caches, diagnostics, watch progress, and downloaded-state data local-only/);
 });

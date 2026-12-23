@@ -3062,6 +3062,7 @@ const STORAGE_KEYS = Object.freeze({
 			disablePlayOnHover: true,
 			fullWidthSubscriptions: false,
 			hideSubscriptionOptions: true,
+			hideSubscriptionsRelevantShelf: false,
 			hidePaidContentOverlay: true,
 			redirectToVideosTab: true,
 			channelLengthSort: true,
@@ -6401,6 +6402,7 @@ const STORAGE_KEYS = Object.freeze({
 		if (!response?.ok) throw new Error(response?.error || 'Zero-ad recovery is unavailable.');
 		return response;
 	}
+	const GUIDE_ENTRY_GONE = 'YouTube no longer shows this entry in its sidebar';
 	const features = [
 		cssFeature('hideCreateButton', 'Hide Create Button', 'Remove the "Create" button from the header toolbar', 'Home / Subscriptions', 'plus-circle',
 			(globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildHideCreateButtonCss && globalThis.YTKitFeatures.homeSubsCss.buildHideCreateButtonCss())
@@ -6456,6 +6458,14 @@ const STORAGE_KEYS = Object.freeze({
 				news: 'ytd-guide-entry-renderer:has(a[href^="/channel/UCYfdidRxbB8Qhf0Nx7ioOYw"])',
 				sports: 'ytd-guide-entry-renderer:has(a[href^="/channel/UCEgdi0XIXXZ-qJOFPf4JSKw"])',
 				learning: 'ytd-guide-entry-renderer:has(a[href^="/channel/UCtFRv9O2AHqOZjjynzrv-xg"])',
+				charts: 'ytd-guide-entry-renderer:has(a[href^="/feed/charts"])',
+				podcasts: 'ytd-guide-entry-renderer:has(a[href^="/podcasts"])',
+				playables: 'ytd-guide-entry-renderer:has(a[href^="/playables"])',
+				memberships: 'ytd-guide-entry-renderer:has(a[href^="/channel_memberships"])',
+				youtubeTv: 'ytd-guide-entry-renderer:has(a[href^="https://tv.youtube.com"])',
+				youtubeMusic: 'ytd-guide-entry-renderer:has(a[href^="https://music.youtube.com"])',
+				youtubeKids: 'ytd-guide-entry-renderer:has(a[href^="https://www.youtubekids.com"])',
+				youtubeLabs: 'ytd-guide-entry-renderer:has(a[href^="/labs"])',
 				premium: 'ytd-guide-entry-renderer:has(a[href^="/premium"])',
 				studio: 'ytd-guide-entry-renderer:has(a[href^="https://studio.youtube.com"])',
 				settings: 'ytd-guide-entry-renderer:has(a[href^="/account"])',
@@ -6478,7 +6488,7 @@ const STORAGE_KEYS = Object.freeze({
 				this._styleElement = null;
 			}
 		},
-		...([['home','Home','Hide the Home entry in the Guide'],['subscriptions','Subscriptions','Hide the Subscriptions entry'],['history','History','Hide the History entry'],['playlists','Playlists','Hide the Playlists entry'],['yourVideos','Your Videos','Hide the Your Videos / Studio entry'],['watchLater','Watch Later','Hide the Watch Later entry'],['likedVideos','Liked Videos','Hide the Liked Videos entry'],['trending','Trending','Hide the Trending entry'],['music','Music','Hide the Music topic entry'],['movies','Movies & TV','Hide the Movies & TV entry'],['live','Live','Hide the Live topic entry'],['gaming','Gaming','Hide the Gaming entry'],['news','News','Hide the News topic entry'],['sports','Sports','Hide the Sports topic entry'],['learning','Learning','Hide the Learning topic entry'],['premium','YouTube Premium','Hide the YouTube Premium entry'],['studio','YouTube Studio','Hide the YouTube Studio entry'],['settings','Settings','Hide the Settings entry'],['reportHistory','Report History','Hide the Report History entry'],['help','Help','Hide the Help entry'],['footer','Footer','Hide the Guide footer links']].map(([v,n,d])=>({id:'guideHide_'+v,name:n,description:d,group:'Home / Subscriptions',icon:'sidebar',isSubFeature:true,parentId:'hiddenGuideElementsManager',_arrayKey:'hiddenGuideElements',_arrayValue:v,init(){},destroy(){}}))),
+		...([['home','Home','Hide the Home entry in the Guide'],['subscriptions','Subscriptions','Hide the Subscriptions entry'],['history','History','Hide the History entry'],['playlists','Playlists','Hide the Playlists entry'],['yourVideos','Your Videos','Hide the Your Videos / Studio entry'],['watchLater','Watch Later','Hide the Watch Later entry'],['likedVideos','Liked Videos','Hide the Liked Videos entry'],['trending','Trending',GUIDE_ENTRY_GONE],['music','Music','Hide the Music topic entry'],['movies','Movies & TV','Hide the Movies & TV entry'],['live','Live','Hide the Live topic entry'],['gaming','Gaming','Hide the Gaming entry'],['news','News',GUIDE_ENTRY_GONE],['sports','Sports',GUIDE_ENTRY_GONE],['learning','Learning',GUIDE_ENTRY_GONE],['charts','Charts','Hide the Charts entry'],['podcasts','Podcasts','Hide the Podcasts entry'],['playables','Playables','Hide the Playables entry'],['memberships','Memberships','Hide the Memberships entry'],['youtubeTv','YouTube TV','Hide the YouTube TV entry'],['youtubeMusic','YouTube Music','Hide the YouTube Music entry'],['youtubeKids','YouTube Kids','Hide the YouTube Kids entry'],['youtubeLabs','YouTube Labs','Hide the YouTube Labs entry'],['premium','YouTube Premium','Hide the YouTube Premium entry'],['studio','YouTube Studio','Hide the YouTube Studio entry'],['settings','Settings',GUIDE_ENTRY_GONE],['reportHistory','Report History','Hide the Report History entry'],['help','Help',GUIDE_ENTRY_GONE],['footer','Footer','Hide the Guide footer links']].map(([v,n,d])=>({id:'guideHide_'+v,name:n,description:d,group:'Home / Subscriptions',icon:'sidebar',isSubFeature:true,parentId:'hiddenGuideElementsManager',_arrayKey:'hiddenGuideElements',_arrayValue:v,init(){},destroy(){}}))),
 		cssFeature('hideOwnAvatar', 'Hide Own Avatar', 'Remove your account avatar button from the header', 'Home / Subscriptions', 'user-x',
 			'ytd-masthead #avatar-btn, ytd-masthead #buttons #avatar-btn'),
 		cssFeature('hideSearchSidebar', 'Hide Search Sidebar', 'Remove the right-hand sidebar on search results pages', 'Home / Subscriptions', 'panel-right-close',
@@ -7284,6 +7294,13 @@ const STORAGE_KEYS = Object.freeze({
 		cssFeature('hideSubscriptionOptions', 'Hide Layout Options', 'Remove the "Latest" header and view toggles on subscriptions', 'Home / Subscriptions', 'layout',
 			(globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildHideSubscriptionOptionsCss && globalThis.YTKitFeatures.homeSubsCss.buildHideSubscriptionOptionsCss())
 			|| 'ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(.grid-subheader)'),
+		cssFeature('hideSubscriptionsRelevantShelf',
+			t('feature_hideSubscriptionsRelevantShelf_name', 'Hide "Most Relevant" in Subscriptions'),
+			t('feature_hideSubscriptionsRelevantShelf_desc', 'Remove the shelf YouTube puts above your newest uploads. Shorts and the rest of the feed stay'),
+			'Home / Subscriptions',
+			'layout',
+			(globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildHideSubscriptionsRelevantShelfCss && globalThis.YTKitFeatures.homeSubsCss.buildHideSubscriptionsRelevantShelfCss())
+			|| 'ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > ytd-rich-section-renderer:has(> #content > ytd-rich-shelf-renderer:not([is-shorts]) #rich-shelf-header #icon[hidden]):not(ytd-rich-section-renderer:has(> #content > ytd-rich-shelf-renderer:not([is-shorts])) ~ *)'),
 		cssFeature('listFeedLayout',
 			t('feature_listFeedLayout_name', 'List Feed Layout'),
 			t('feature_listFeedLayout_desc', 'Show Home, Subscriptions, Search and channel video cards as rows with thumbnails on the left and metadata on the right. On Subscriptions the View switcher takes over when it\'s on. Off by default and mutually exclusive with Videos Per Row.'),

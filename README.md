@@ -59,7 +59,7 @@ The searchable Command Deck covers playback, themes, comments, feed cleanup, dow
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `514` entries across `18` categories |
+| Settings schema | `515` entries across `18` categories |
 | Runtime graph | `136` modules, including `43` peeled feature modules and `316` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -493,7 +493,7 @@ The toolbar popup keeps common toggles, backups, diagnostics, and language selec
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ### Complete settings reference
 
-This generated knowledgebase documents all **509 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
+This generated knowledgebase documents all **510 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
 
 > `Extension only` settings are unavailable in the standalone userscript. `GitHub-full only` settings require a compatible GitHub-full build/profile and any permission shown in the UI. `Deferred apply` means the value is consumed on the next relevant render or navigation rather than rebuilding the current surface immediately.
 
@@ -579,7 +579,7 @@ This generated knowledgebase documents all **509 user-facing settings** in the c
 | <a id="setting-channelLandingTab"></a><strong>Channel landing tab</strong><br><code>channelLandingTab</code> | Which channel tab "Channels to Videos Tab" opens. Applies only while that feature is on, and falls back to Videos when the channel does not carry the chosen tab. | Default: <code>videos</code><br>Values: <code>videos</code>, <code>shorts</code>, <code>streams</code>, <code>podcasts</code>, <code>playlists</code>, <code>posts</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v4.89.0</code> |
 | <a id="setting-bypassPlaylistMode"></a><strong>Bypass Playlist Mode on Clicks</strong><br><code>bypassPlaylistMode</code> | Strip the &list= parameter from clicked thumbnails so you don't get stuck inside someone's playlist | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hiddenGuideElementsManager"></a><strong>Hide Guide Elements</strong><br><code>hiddenGuideElementsManager</code> | Choose individual left-navigation (Guide) entries to hide | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
-| <a id="setting-hiddenGuideElements"></a><strong>Hidden guide elements</strong><br><code>hiddenGuideElements</code> | Lists the individual Guide and mini-Guide destinations hidden by Hide Guide Elements. | Default: Empty list<br>Choices: <code>home</code>, <code>subscriptions</code>, <code>history</code>, <code>playlists</code>, <code>yourVideos</code>, <code>watchLater</code>, <code>likedVideos</code>, <code>trending</code>, <code>music</code>, <code>movies</code>, <code>live</code>, <code>gaming</code>, <code>news</code>, <code>sports</code>, <code>learning</code>, <code>premium</code>, <code>studio</code>, <code>settings</code>, <code>reportHistory</code>, <code>help</code>, <code>footer</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v4.49.0</code> |
+| <a id="setting-hiddenGuideElements"></a><strong>Hidden guide elements</strong><br><code>hiddenGuideElements</code> | Lists the individual Guide and mini-Guide destinations hidden by Hide Guide Elements. | Default: Empty list<br>Choices: <code>home</code>, <code>subscriptions</code>, <code>history</code>, <code>playlists</code>, <code>yourVideos</code>, <code>watchLater</code>, <code>likedVideos</code>, <code>trending</code>, <code>music</code>, <code>movies</code>, <code>live</code>, <code>gaming</code>, <code>news</code>, <code>sports</code>, <code>learning</code>, <code>charts</code>, <code>podcasts</code>, <code>playables</code>, <code>memberships</code>, <code>youtubeTv</code>, <code>youtubeMusic</code>, <code>youtubeKids</code>, <code>youtubeLabs</code>, <code>premium</code>, <code>studio</code>, <code>settings</code>, <code>reportHistory</code>, <code>help</code>, <code>footer</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v4.49.0</code> |
 | <a id="setting-hideOwnAvatar"></a><strong>Hide Own Avatar</strong><br><code>hideOwnAvatar</code> | Remove your account avatar button from the header | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
 
 </details>
@@ -604,10 +604,11 @@ This generated knowledgebase documents all **509 user-facing settings** in the c
 </details>
 
 <details>
-<summary><strong>Feeds and layout</strong>: 16 settings</summary>
+<summary><strong>Feeds and layout</strong>: 17 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
+| <a id="setting-hideSubscriptionsRelevantShelf"></a><strong>Hide &quot;Most Relevant&quot; in Subscriptions</strong><br><code>hideSubscriptionsRelevantShelf</code> | Remove the shelf YouTube puts above your newest uploads. Shorts and the rest of the feed stay | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-hidePlayables"></a><strong>Hide Playables</strong><br><code>hidePlayables</code> | Hide YouTube Playables gaming content from feeds | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideMembersOnly"></a><strong>Hide Members Only</strong><br><code>hideMembersOnly</code> | Hide members-only feed cards on Home and Subscriptions | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideNewsHome"></a><strong>Hide News Section</strong><br><code>hideNewsHome</code> | Hide news sections from the homepage | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

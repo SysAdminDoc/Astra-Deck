@@ -3384,6 +3384,12 @@
   "feature_grayscaleThumbnails_name": {
     "message": "Graustufen-Thumbnails"
   },
+  "feature_guideHide_charts_desc": {
+    "message": "Den Eintrag „Charts“ ausblenden"
+  },
+  "feature_guideHide_charts_name": {
+    "message": "Charts"
+  },
   "feature_guideHide_footer_desc": {
     "message": "Die Fußzeilen-Links der Seitenleiste ausblenden"
   },
@@ -3397,7 +3403,7 @@
     "message": "Gaming"
   },
   "feature_guideHide_help_desc": {
-    "message": "Den Eintrag „Hilfe“ ausblenden"
+    "message": "YouTube zeigt diesen Eintrag nicht mehr in der Seitenleiste"
   },
   "feature_guideHide_help_name": {
     "message": "Hilfe"
@@ -3415,7 +3421,7 @@
     "message": "Startseite"
   },
   "feature_guideHide_learning_desc": {
-    "message": "Den Themeneintrag „Lernen“ ausblenden"
+    "message": "YouTube zeigt diesen Eintrag nicht mehr in der Seitenleiste"
   },
   "feature_guideHide_learning_name": {
     "message": "Lernen"
@@ -3432,6 +3438,12 @@
   "feature_guideHide_live_name": {
     "message": "Live"
   },
+  "feature_guideHide_memberships_desc": {
+    "message": "Den Eintrag „Mitgliedschaften“ ausblenden"
+  },
+  "feature_guideHide_memberships_name": {
+    "message": "Mitgliedschaften"
+  },
   "feature_guideHide_movies_desc": {
     "message": "Den Eintrag „Filme & Serien“ ausblenden"
   },
@@ -3445,16 +3457,28 @@
     "message": "Musik"
   },
   "feature_guideHide_news_desc": {
-    "message": "Den Themeneintrag „Nachrichten“ ausblenden"
+    "message": "YouTube zeigt diesen Eintrag nicht mehr in der Seitenleiste"
   },
   "feature_guideHide_news_name": {
     "message": "Nachrichten"
+  },
+  "feature_guideHide_playables_desc": {
+    "message": "Den Eintrag „Playables“ ausblenden"
+  },
+  "feature_guideHide_playables_name": {
+    "message": "Playables"
   },
   "feature_guideHide_playlists_desc": {
     "message": "Den Eintrag „Playlists“ ausblenden"
   },
   "feature_guideHide_playlists_name": {
     "message": "Playlists"
+  },
+  "feature_guideHide_podcasts_desc": {
+    "message": "Den Eintrag „Podcasts“ ausblenden"
+  },
+  "feature_guideHide_podcasts_name": {
+    "message": "Podcasts"
   },
   "feature_guideHide_premium_desc": {
     "message": "Den Eintrag „YouTube Premium“ ausblenden"
@@ -3469,13 +3493,13 @@
     "message": "Meldeverlauf"
   },
   "feature_guideHide_settings_desc": {
-    "message": "Den Eintrag „Einstellungen“ ausblenden"
+    "message": "YouTube zeigt diesen Eintrag nicht mehr in der Seitenleiste"
   },
   "feature_guideHide_settings_name": {
     "message": "Einstellungen"
   },
   "feature_guideHide_sports_desc": {
-    "message": "Den Themeneintrag „Sport“ ausblenden"
+    "message": "YouTube zeigt diesen Eintrag nicht mehr in der Seitenleiste"
   },
   "feature_guideHide_sports_name": {
     "message": "Sport"
@@ -3493,7 +3517,7 @@
     "message": "Abos"
   },
   "feature_guideHide_trending_desc": {
-    "message": "Den Eintrag „Trends“ ausblenden"
+    "message": "YouTube zeigt diesen Eintrag nicht mehr in der Seitenleiste"
   },
   "feature_guideHide_trending_name": {
     "message": "Trends"
@@ -3509,6 +3533,30 @@
   },
   "feature_guideHide_yourVideos_name": {
     "message": "Deine Videos"
+  },
+  "feature_guideHide_youtubeKids_desc": {
+    "message": "Den Eintrag „YouTube Kids“ ausblenden"
+  },
+  "feature_guideHide_youtubeKids_name": {
+    "message": "YouTube Kids"
+  },
+  "feature_guideHide_youtubeLabs_desc": {
+    "message": "Den Eintrag „YouTube Labs“ ausblenden"
+  },
+  "feature_guideHide_youtubeLabs_name": {
+    "message": "YouTube Labs"
+  },
+  "feature_guideHide_youtubeMusic_desc": {
+    "message": "Den Eintrag „YouTube Music“ ausblenden"
+  },
+  "feature_guideHide_youtubeMusic_name": {
+    "message": "YouTube Music"
+  },
+  "feature_guideHide_youtubeTv_desc": {
+    "message": "Den Eintrag „YouTube TV“ ausblenden"
+  },
+  "feature_guideHide_youtubeTv_name": {
+    "message": "YouTube TV"
   },
   "feature_heatmapSmartSpeed_desc": {
     "message": "Spielt die Abschnitte, die niemand erneut ansieht, schneller ab und kehrt bei den meistwiederholten Momenten zu Ihrer eigenen Geschwindigkeit zurück. Standardmäßig aus; erfordert ein Video mit Heatmap-Daten."
@@ -3815,6 +3863,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "Layout-Optionen ausblenden"
+  },
+  "feature_hideSubscriptionsRelevantShelf_desc": {
+    "message": "Entfernt die Reihe, die YouTube über deine neuesten Uploads setzt. Shorts und der restliche Feed bleiben"
+  },
+  "feature_hideSubscriptionsRelevantShelf_name": {
+    "message": "„Relevanteste“ in Abos ausblenden"
   },
   "feature_hideThumbnailBadges_desc": {
     "message": "Blendet die Abzeichen „Neu“, „4K“ und „CC“ auf Videokarten aus. Dauer und Gesehen-Balken bleiben."

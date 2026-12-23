@@ -32,8 +32,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 503 with the Astra Look and Classic YouTube presets.
     // 504 with Restore Deleted Video Titles.
     // 506 with Stop Shorts Looping and Hide Shorts Shop Stickers.
-    // 507 with Hide Recommendation "New" Badges, 508 with Comment Draft, 509 with Hide Home Feed.
-    assert.equal(entries.length, 509);
+    // 507 with Hide Recommendation "New" Badges, 508 with Comment Draft, 509 with Hide Home Feed,
+    // 510 with Hide "Most Relevant" in Subscriptions.
+    assert.equal(entries.length, 510);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

@@ -13,6 +13,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Watch Time Tracker shows what it counts. Its card in the settings panel lists today, the last 7 days and all time, moves while a video plays, and has a Reset you can undo. Until now it kept count and never showed you the number.
 - Per-Channel Intro/Outro Skip can be set now. A button beside the channel name opens a small form for the seconds to skip at the start and the end, typed in or taken from where the video is. It skips on that channel's videos and leaves ads and live streams alone. Until now there was no way to save a time.
 - Hide Home Feed leaves Home empty except for the search bar and the sidebar. A "Show feed this time" button brings the feed back until you leave the page. It is off by default.
+- Added Hide "Most Relevant" in Subscriptions, off by default. It removes the shelf YouTube puts above your newest uploads and leaves Shorts and everything else.
+- Hide Guide Elements can now hide YouTube TV, YouTube Music, YouTube Kids, YouTube Labs, Podcasts, Playables, Memberships and Charts. Entries YouTube has dropped from the sidebar say so in the panel.
 
 ### Fixed
 - The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.

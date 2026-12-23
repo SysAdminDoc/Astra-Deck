@@ -23,6 +23,7 @@
   "disablePlayOnHover": true,
   "fullWidthSubscriptions": false,
   "hideSubscriptionOptions": true,
+  "hideSubscriptionsRelevantShelf": false,
   "hidePaidContentOverlay": true,
   "redirectToVideosTab": true,
   "channelLengthSort": true,

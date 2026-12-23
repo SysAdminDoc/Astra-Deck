@@ -3384,6 +3384,12 @@
   "feature_grayscaleThumbnails_name": {
     "message": "흑백 썸네일"
   },
+  "feature_guideHide_charts_desc": {
+    "message": "차트 항목 숨기기"
+  },
+  "feature_guideHide_charts_name": {
+    "message": "차트"
+  },
   "feature_guideHide_footer_desc": {
     "message": "가이드 하단 링크 숨기기"
   },
@@ -3397,7 +3403,7 @@
     "message": "게임"
   },
   "feature_guideHide_help_desc": {
-    "message": "고객센터 항목 숨기기"
+    "message": "YouTube 사이드바에 더 이상 표시되지 않는 항목입니다"
   },
   "feature_guideHide_help_name": {
     "message": "고객센터"
@@ -3415,7 +3421,7 @@
     "message": "홈"
   },
   "feature_guideHide_learning_desc": {
-    "message": "학습 주제 항목 숨기기"
+    "message": "YouTube 사이드바에 더 이상 표시되지 않는 항목입니다"
   },
   "feature_guideHide_learning_name": {
     "message": "학습"
@@ -3432,6 +3438,12 @@
   "feature_guideHide_live_name": {
     "message": "사용 중"
   },
+  "feature_guideHide_memberships_desc": {
+    "message": "멤버십 항목 숨기기"
+  },
+  "feature_guideHide_memberships_name": {
+    "message": "멤버십"
+  },
   "feature_guideHide_movies_desc": {
     "message": "영화 및 TV 항목 숨기기"
   },
@@ -3445,16 +3457,28 @@
     "message": "음악"
   },
   "feature_guideHide_news_desc": {
-    "message": "뉴스 주제 항목 숨기기"
+    "message": "YouTube 사이드바에 더 이상 표시되지 않는 항목입니다"
   },
   "feature_guideHide_news_name": {
     "message": "뉴스"
+  },
+  "feature_guideHide_playables_desc": {
+    "message": "게임 룸 항목 숨기기"
+  },
+  "feature_guideHide_playables_name": {
+    "message": "게임 룸"
   },
   "feature_guideHide_playlists_desc": {
     "message": "재생목록 항목 숨기기"
   },
   "feature_guideHide_playlists_name": {
     "message": "재생목록"
+  },
+  "feature_guideHide_podcasts_desc": {
+    "message": "팟캐스트 항목 숨기기"
+  },
+  "feature_guideHide_podcasts_name": {
+    "message": "팟캐스트"
   },
   "feature_guideHide_premium_desc": {
     "message": "YouTube Premium 항목 숨기기"
@@ -3469,13 +3493,13 @@
     "message": "신고 기록"
   },
   "feature_guideHide_settings_desc": {
-    "message": "설정 항목 숨기기"
+    "message": "YouTube 사이드바에 더 이상 표시되지 않는 항목입니다"
   },
   "feature_guideHide_settings_name": {
     "message": "설정"
   },
   "feature_guideHide_sports_desc": {
-    "message": "스포츠 주제 항목 숨기기"
+    "message": "YouTube 사이드바에 더 이상 표시되지 않는 항목입니다"
   },
   "feature_guideHide_sports_name": {
     "message": "스포츠"
@@ -3493,7 +3517,7 @@
     "message": "구독"
   },
   "feature_guideHide_trending_desc": {
-    "message": "인기 항목 숨기기"
+    "message": "YouTube 사이드바에 더 이상 표시되지 않는 항목입니다"
   },
   "feature_guideHide_trending_name": {
     "message": "인기"
@@ -3509,6 +3533,30 @@
   },
   "feature_guideHide_yourVideos_name": {
     "message": "내 동영상"
+  },
+  "feature_guideHide_youtubeKids_desc": {
+    "message": "YouTube Kids 항목 숨기기"
+  },
+  "feature_guideHide_youtubeKids_name": {
+    "message": "YouTube Kids"
+  },
+  "feature_guideHide_youtubeLabs_desc": {
+    "message": "YouTube Labs 항목 숨기기"
+  },
+  "feature_guideHide_youtubeLabs_name": {
+    "message": "YouTube Labs"
+  },
+  "feature_guideHide_youtubeMusic_desc": {
+    "message": "YouTube Music 항목 숨기기"
+  },
+  "feature_guideHide_youtubeMusic_name": {
+    "message": "YouTube Music"
+  },
+  "feature_guideHide_youtubeTv_desc": {
+    "message": "YouTube TV 항목 숨기기"
+  },
+  "feature_guideHide_youtubeTv_name": {
+    "message": "YouTube TV"
   },
   "feature_heatmapSmartSpeed_desc": {
     "message": "아무도 다시 보지 않는 구간은 더 빠르게 재생하고, 가장 많이 다시 본 구간에서는 내 속도로 돌아옵니다. 기본적으로 꺼져 있으며 히트맵 데이터가 있는 동영상이 필요합니다."
@@ -3815,6 +3863,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "레이아웃 옵션 숨기기"
+  },
+  "feature_hideSubscriptionsRelevantShelf_desc": {
+    "message": "YouTube가 최신 동영상 위에 넣는 줄을 제거합니다. Shorts와 나머지 피드는 그대로 유지됩니다"
+  },
+  "feature_hideSubscriptionsRelevantShelf_name": {
+    "message": "구독에서 '관련성' 숨기기"
   },
   "feature_hideThumbnailBadges_desc": {
     "message": "동영상 카드의 \"새 동영상\", \"4K\", \"CC\" 배지를 숨깁니다. 재생 시간과 시청 표시줄은 유지됩니다."

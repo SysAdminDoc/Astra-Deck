@@ -65,8 +65,12 @@ const REVIEWED_EXACT_MESSAGES = Object.freeze([
     'Astra Downloader: {error} {advice}',
     // YouTube's own product names, which YouTube leaves in English in every
     // language this extension ships (Japanese included, for Shorts).
+    'YouTube Kids',
+    'YouTube Labs',
+    'YouTube Music',
     'YouTube Premium',
     'YouTube Studio',
+    'YouTube TV',
     'Shorts',
     // The build name on the welcome screen, a brand and a colon, file format
     // acronyms, the version prefix, and the millisecond symbol.

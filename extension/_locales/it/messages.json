@@ -3384,6 +3384,12 @@
   "feature_grayscaleThumbnails_name": {
     "message": "Miniature in scala di grigi"
   },
+  "feature_guideHide_charts_desc": {
+    "message": "Nascondi la voce Classifiche"
+  },
+  "feature_guideHide_charts_name": {
+    "message": "Classifiche"
+  },
   "feature_guideHide_footer_desc": {
     "message": "Nascondi i link a piè di pagina della Guida"
   },
@@ -3397,7 +3403,7 @@
     "message": "Gaming"
   },
   "feature_guideHide_help_desc": {
-    "message": "Nascondi la voce Guida"
+    "message": "YouTube non mostra più questa voce nella barra laterale"
   },
   "feature_guideHide_help_name": {
     "message": "Guida"
@@ -3415,7 +3421,7 @@
     "message": "Home"
   },
   "feature_guideHide_learning_desc": {
-    "message": "Nascondi la voce dell'argomento Apprendimento"
+    "message": "YouTube non mostra più questa voce nella barra laterale"
   },
   "feature_guideHide_learning_name": {
     "message": "Apprendimento"
@@ -3432,6 +3438,12 @@
   "feature_guideHide_live_name": {
     "message": "Attivo"
   },
+  "feature_guideHide_memberships_desc": {
+    "message": "Nascondi la voce Abbonamenti"
+  },
+  "feature_guideHide_memberships_name": {
+    "message": "Abbonamenti"
+  },
   "feature_guideHide_movies_desc": {
     "message": "Nascondi la voce Film e TV"
   },
@@ -3445,16 +3457,28 @@
     "message": "Musica"
   },
   "feature_guideHide_news_desc": {
-    "message": "Nascondi la voce dell'argomento Notizie"
+    "message": "YouTube non mostra più questa voce nella barra laterale"
   },
   "feature_guideHide_news_name": {
     "message": "Notizie"
+  },
+  "feature_guideHide_playables_desc": {
+    "message": "Nascondi la voce Sala giochi"
+  },
+  "feature_guideHide_playables_name": {
+    "message": "Sala giochi"
   },
   "feature_guideHide_playlists_desc": {
     "message": "Nascondi la voce Playlist"
   },
   "feature_guideHide_playlists_name": {
     "message": "Playlist"
+  },
+  "feature_guideHide_podcasts_desc": {
+    "message": "Nascondi la voce Podcast"
+  },
+  "feature_guideHide_podcasts_name": {
+    "message": "Podcast"
   },
   "feature_guideHide_premium_desc": {
     "message": "Nascondi la voce YouTube Premium"
@@ -3469,13 +3493,13 @@
     "message": "Cronologia segnalazioni"
   },
   "feature_guideHide_settings_desc": {
-    "message": "Nascondi la voce Impostazioni"
+    "message": "YouTube non mostra più questa voce nella barra laterale"
   },
   "feature_guideHide_settings_name": {
     "message": "Impostazioni"
   },
   "feature_guideHide_sports_desc": {
-    "message": "Nascondi la voce dell'argomento Sport"
+    "message": "YouTube non mostra più questa voce nella barra laterale"
   },
   "feature_guideHide_sports_name": {
     "message": "Sport"
@@ -3493,7 +3517,7 @@
     "message": "Iscrizioni"
   },
   "feature_guideHide_trending_desc": {
-    "message": "Nascondi la voce Di tendenza"
+    "message": "YouTube non mostra più questa voce nella barra laterale"
   },
   "feature_guideHide_trending_name": {
     "message": "Di tendenza"
@@ -3509,6 +3533,30 @@
   },
   "feature_guideHide_yourVideos_name": {
     "message": "I tuoi video"
+  },
+  "feature_guideHide_youtubeKids_desc": {
+    "message": "Nascondi la voce YouTube Kids"
+  },
+  "feature_guideHide_youtubeKids_name": {
+    "message": "YouTube Kids"
+  },
+  "feature_guideHide_youtubeLabs_desc": {
+    "message": "Nascondi la voce YouTube Labs"
+  },
+  "feature_guideHide_youtubeLabs_name": {
+    "message": "YouTube Labs"
+  },
+  "feature_guideHide_youtubeMusic_desc": {
+    "message": "Nascondi la voce YouTube Music"
+  },
+  "feature_guideHide_youtubeMusic_name": {
+    "message": "YouTube Music"
+  },
+  "feature_guideHide_youtubeTv_desc": {
+    "message": "Nascondi la voce YouTube TV"
+  },
+  "feature_guideHide_youtubeTv_name": {
+    "message": "YouTube TV"
   },
   "feature_heatmapSmartSpeed_desc": {
     "message": "Riproduci più velocemente le parti che nessuno rivede e torna alla tua velocità nei momenti più rivisti. Disattivato per impostazione predefinita; serve un video con dati della mappa di calore."
@@ -3815,6 +3863,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "Nascondi opzioni layout"
+  },
+  "feature_hideSubscriptionsRelevantShelf_desc": {
+    "message": "Rimuove la riga che YouTube mette sopra i video più recenti. Gli Shorts e il resto del feed restano"
+  },
+  "feature_hideSubscriptionsRelevantShelf_name": {
+    "message": "Nascondi \"Più pertinenti\" in Iscrizioni"
   },
   "feature_hideThumbnailBadges_desc": {
     "message": "Nasconde i badge \"Nuovo\", \"4K\" e \"CC\" sulle schede video. La durata e la barra di visione restano."

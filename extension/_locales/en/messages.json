@@ -3401,6 +3401,12 @@
   "feature_grayscaleThumbnails_name": {
     "message": "Grayscale Thumbnails"
   },
+  "feature_guideHide_charts_desc": {
+    "message": "Hide the Charts entry"
+  },
+  "feature_guideHide_charts_name": {
+    "message": "Charts"
+  },
   "feature_guideHide_footer_desc": {
     "message": "Hide the Guide footer links"
   },
@@ -3414,7 +3420,7 @@
     "message": "Gaming"
   },
   "feature_guideHide_help_desc": {
-    "message": "Hide the Help entry"
+    "message": "YouTube no longer shows this entry in its sidebar"
   },
   "feature_guideHide_help_name": {
     "message": "Help"
@@ -3432,7 +3438,7 @@
     "message": "Home"
   },
   "feature_guideHide_learning_desc": {
-    "message": "Hide the Learning topic entry"
+    "message": "YouTube no longer shows this entry in its sidebar"
   },
   "feature_guideHide_learning_name": {
     "message": "Learning"
@@ -3449,6 +3455,12 @@
   "feature_guideHide_live_name": {
     "message": "Live"
   },
+  "feature_guideHide_memberships_desc": {
+    "message": "Hide the Memberships entry"
+  },
+  "feature_guideHide_memberships_name": {
+    "message": "Memberships"
+  },
   "feature_guideHide_movies_desc": {
     "message": "Hide the Movies & TV entry"
   },
@@ -3462,16 +3474,28 @@
     "message": "Music"
   },
   "feature_guideHide_news_desc": {
-    "message": "Hide the News topic entry"
+    "message": "YouTube no longer shows this entry in its sidebar"
   },
   "feature_guideHide_news_name": {
     "message": "News"
+  },
+  "feature_guideHide_playables_desc": {
+    "message": "Hide the Playables entry"
+  },
+  "feature_guideHide_playables_name": {
+    "message": "Playables"
   },
   "feature_guideHide_playlists_desc": {
     "message": "Hide the Playlists entry"
   },
   "feature_guideHide_playlists_name": {
     "message": "Playlists"
+  },
+  "feature_guideHide_podcasts_desc": {
+    "message": "Hide the Podcasts entry"
+  },
+  "feature_guideHide_podcasts_name": {
+    "message": "Podcasts"
   },
   "feature_guideHide_premium_desc": {
     "message": "Hide the YouTube Premium entry"
@@ -3486,13 +3510,13 @@
     "message": "Report History"
   },
   "feature_guideHide_settings_desc": {
-    "message": "Hide the Settings entry"
+    "message": "YouTube no longer shows this entry in its sidebar"
   },
   "feature_guideHide_settings_name": {
     "message": "Settings"
   },
   "feature_guideHide_sports_desc": {
-    "message": "Hide the Sports topic entry"
+    "message": "YouTube no longer shows this entry in its sidebar"
   },
   "feature_guideHide_sports_name": {
     "message": "Sports"
@@ -3510,7 +3534,7 @@
     "message": "Subscriptions"
   },
   "feature_guideHide_trending_desc": {
-    "message": "Hide the Trending entry"
+    "message": "YouTube no longer shows this entry in its sidebar"
   },
   "feature_guideHide_trending_name": {
     "message": "Trending"
@@ -3526,6 +3550,30 @@
   },
   "feature_guideHide_yourVideos_name": {
     "message": "Your Videos"
+  },
+  "feature_guideHide_youtubeKids_desc": {
+    "message": "Hide the YouTube Kids entry"
+  },
+  "feature_guideHide_youtubeKids_name": {
+    "message": "YouTube Kids"
+  },
+  "feature_guideHide_youtubeLabs_desc": {
+    "message": "Hide the YouTube Labs entry"
+  },
+  "feature_guideHide_youtubeLabs_name": {
+    "message": "YouTube Labs"
+  },
+  "feature_guideHide_youtubeMusic_desc": {
+    "message": "Hide the YouTube Music entry"
+  },
+  "feature_guideHide_youtubeMusic_name": {
+    "message": "YouTube Music"
+  },
+  "feature_guideHide_youtubeTv_desc": {
+    "message": "Hide the YouTube TV entry"
+  },
+  "feature_guideHide_youtubeTv_name": {
+    "message": "YouTube TV"
   },
   "feature_heatmapSmartSpeed_desc": {
     "message": "Play the parts nobody rewatches faster, and drop back to your own speed through the most-replayed moments. Off by default; needs a video with heatmap data."
@@ -3834,6 +3882,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "Hide Layout Options"
+  },
+  "feature_hideSubscriptionsRelevantShelf_desc": {
+    "message": "Remove the shelf YouTube puts above your newest uploads. Shorts and the rest of the feed stay"
+  },
+  "feature_hideSubscriptionsRelevantShelf_name": {
+    "message": "Hide \"Most Relevant\" in Subscriptions"
   },
   "feature_hideThumbnailBadges_desc": {
     "message": "Hide the \"New\", \"4K\" and \"CC\" badges on video cards. The duration and the watched bar stay."

@@ -207,6 +207,17 @@
         return 'ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(.grid-subheader)';
     }
 
+    // Subscriptions, signed in, 2026-12-23: "Most relevant" is the first shelf
+    // after the first row of videos. It's an ordinary video shelf whose header
+    // icon is empty, where the Shorts shelf has its own flag and icon. A later
+    // shelf keeps its place, and so do the older date headings (.grid-subheader).
+    function buildHideSubscriptionsRelevantShelfCss() {
+        const shelf = '> #content > ytd-rich-shelf-renderer:not([is-shorts])';
+        return 'ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > '
+            + `ytd-rich-section-renderer:has(${shelf} #rich-shelf-header #icon[hidden])`
+            + `:not(ytd-rich-section-renderer:has(${shelf}) ~ *)`;
+    }
+
     // The existing grid toggles own the feed workspace. The active-page guard
     // matters because YouTube retains hidden browse pages during SPA navigation.
     function buildFeedGridCss(page = 'home') {
@@ -676,6 +687,7 @@ yt-chip-cloud-chip-renderer .ytChipShapeTextContent { font-size: 13px !important
             createLifecycleSpec('disablePlayOnHover',  'shorts',       buildDisablePlayOnHoverCss,      ['home', 'subscriptions', 'search', 'channel'])),
         createLifecycleSpec('fullWidthSubscriptions',  'shell',        buildFullWidthSubscriptionsCss,  ['subscriptions']),
         createLifecycleSpec('hideSubscriptionOptions', 'watch-player', buildHideSubscriptionOptionsCss, ['subscriptions']),
+        createLifecycleSpec('hideSubscriptionsRelevantShelf', 'feed', buildHideSubscriptionsRelevantShelfCss, ['subscriptions']),
         createLifecycleSpec('listFeedLayout',           'feed',         buildListFeedLayoutCss,          ['home', 'subscriptions', 'search', 'channel']),
         createLifecycleSpec('fullTitles',              'feed',         buildFullTitlesCss,              ['all']),
         createLifecycleSpec('viewsOnSeparateLine',     'feed',         buildViewsOnSeparateLineCss,     ['home', 'subscriptions']),
@@ -693,6 +705,7 @@ yt-chip-cloud-chip-renderer .ytChipShapeTextContent { font-size: 13px !important
         isHoverPreviewVideo,
         buildFullWidthSubscriptionsCss,
         buildHideSubscriptionOptionsCss,
+        buildHideSubscriptionsRelevantShelfCss,
         buildListFeedLayoutCss,
         buildFullTitlesCss,
         buildViewsOnSeparateLineCss,
@@ -727,6 +740,7 @@ yt-chip-cloud-chip-renderer .ytChipShapeTextContent { font-size: 13px !important
             withHoverPreviewPause,
             buildFullWidthSubscriptionsCss,
             buildHideSubscriptionOptionsCss,
+            buildHideSubscriptionsRelevantShelfCss,
             buildListFeedLayoutCss,
             buildFullTitlesCss,
             buildViewsOnSeparateLineCss,

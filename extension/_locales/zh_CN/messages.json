@@ -3384,6 +3384,12 @@
   "feature_grayscaleThumbnails_name": {
     "message": "灰度缩略图"
   },
+  "feature_guideHide_charts_desc": {
+    "message": "隐藏“排行榜”条目"
+  },
+  "feature_guideHide_charts_name": {
+    "message": "排行榜"
+  },
   "feature_guideHide_footer_desc": {
     "message": "隐藏导览栏页脚链接"
   },
@@ -3397,7 +3403,7 @@
     "message": "游戏"
   },
   "feature_guideHide_help_desc": {
-    "message": "隐藏“帮助”条目"
+    "message": "YouTube 已不在侧边栏中显示此条目"
   },
   "feature_guideHide_help_name": {
     "message": "帮助"
@@ -3415,7 +3421,7 @@
     "message": "首页"
   },
   "feature_guideHide_learning_desc": {
-    "message": "隐藏“学习”主题条目"
+    "message": "YouTube 已不在侧边栏中显示此条目"
   },
   "feature_guideHide_learning_name": {
     "message": "学习"
@@ -3432,6 +3438,12 @@
   "feature_guideHide_live_name": {
     "message": "有内容"
   },
+  "feature_guideHide_memberships_desc": {
+    "message": "隐藏“会员”条目"
+  },
+  "feature_guideHide_memberships_name": {
+    "message": "会员"
+  },
   "feature_guideHide_movies_desc": {
     "message": "隐藏“电影和电视”条目"
   },
@@ -3445,16 +3457,28 @@
     "message": "音乐"
   },
   "feature_guideHide_news_desc": {
-    "message": "隐藏“新闻”主题条目"
+    "message": "YouTube 已不在侧边栏中显示此条目"
   },
   "feature_guideHide_news_name": {
     "message": "新闻"
+  },
+  "feature_guideHide_playables_desc": {
+    "message": "隐藏“游戏大本营”条目"
+  },
+  "feature_guideHide_playables_name": {
+    "message": "游戏大本营"
   },
   "feature_guideHide_playlists_desc": {
     "message": "隐藏“播放列表”条目"
   },
   "feature_guideHide_playlists_name": {
     "message": "播放列表"
+  },
+  "feature_guideHide_podcasts_desc": {
+    "message": "隐藏“播客”条目"
+  },
+  "feature_guideHide_podcasts_name": {
+    "message": "播客"
   },
   "feature_guideHide_premium_desc": {
     "message": "隐藏 YouTube Premium 条目"
@@ -3469,13 +3493,13 @@
     "message": "举报记录"
   },
   "feature_guideHide_settings_desc": {
-    "message": "隐藏“设置”条目"
+    "message": "YouTube 已不在侧边栏中显示此条目"
   },
   "feature_guideHide_settings_name": {
     "message": "设置"
   },
   "feature_guideHide_sports_desc": {
-    "message": "隐藏“体育”主题条目"
+    "message": "YouTube 已不在侧边栏中显示此条目"
   },
   "feature_guideHide_sports_name": {
     "message": "体育"
@@ -3493,7 +3517,7 @@
     "message": "订阅"
   },
   "feature_guideHide_trending_desc": {
-    "message": "隐藏“热门”条目"
+    "message": "YouTube 已不在侧边栏中显示此条目"
   },
   "feature_guideHide_trending_name": {
     "message": "热门"
@@ -3509,6 +3533,30 @@
   },
   "feature_guideHide_yourVideos_name": {
     "message": "你的视频"
+  },
+  "feature_guideHide_youtubeKids_desc": {
+    "message": "隐藏“YouTube Kids”条目"
+  },
+  "feature_guideHide_youtubeKids_name": {
+    "message": "YouTube Kids"
+  },
+  "feature_guideHide_youtubeLabs_desc": {
+    "message": "隐藏“YouTube Labs”条目"
+  },
+  "feature_guideHide_youtubeLabs_name": {
+    "message": "YouTube Labs"
+  },
+  "feature_guideHide_youtubeMusic_desc": {
+    "message": "隐藏“YouTube Music”条目"
+  },
+  "feature_guideHide_youtubeMusic_name": {
+    "message": "YouTube Music"
+  },
+  "feature_guideHide_youtubeTv_desc": {
+    "message": "隐藏“YouTube TV”条目"
+  },
+  "feature_guideHide_youtubeTv_name": {
+    "message": "YouTube TV"
   },
   "feature_heatmapSmartSpeed_desc": {
     "message": "加快播放没人重看的部分，在最多重播的片段恢复为你自己设定的速度。默认关闭；需要视频带有热度图数据。"
@@ -3815,6 +3863,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "隐藏布局选项"
+  },
+  "feature_hideSubscriptionsRelevantShelf_desc": {
+    "message": "移除 YouTube 放在最新视频上方的那一行。Shorts 和其余内容保持不变"
+  },
+  "feature_hideSubscriptionsRelevantShelf_name": {
+    "message": "隐藏订阅页中的“最相关”"
   },
   "feature_hideThumbnailBadges_desc": {
     "message": "隐藏视频卡片上的“新”“4K”和“CC”标记。时长和已观看进度条保留。"

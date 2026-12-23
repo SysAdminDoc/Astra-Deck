@@ -8,20 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Hide the "Most relevant" shelf in Subscriptions
-  Why: It pushes the newest uploads down a feed people open for newest first.
-  Evidence: Seen on a signed-in page. ImprovedTube issues 3658 (+12) and 3668 (+9). `extension/features/home-subs-css/index.js:206-208` doesn't match it.
-  Touches: `extension/features/home-subs-css/index.js`, `extension/core/settings-schema.js`, 11 locales, a fixture.
-  Acceptance: A named, off-by-default switch removes the shelf by its position and shape, not its English title. The Shorts shelf and date groups stay.
-  Complexity: S
-
-- [ ] P1: Add switches for the new sidebar's missing entries
-  Why: Seven entries can't be hidden: YouTube TV, YouTube Music, YouTube Kids, YouTube Labs, Podcasts, Playables and Memberships.
-  Evidence: Compared live with the list at `extension/ytkit.js:8719`. All existing entries still work on the new sidebar.
-  Touches: `extension/ytkit.js:8673-8719`, `extension/core/settings-schema.js`, 11 locales, a sidebar fixture.
-  Acceptance: Each entry hides on both sidebars, matched by link and not by label. An entry YouTube no longer shows is marked as such in the panel.
-  Complexity: S
-
 - [ ] P1: Make first run and presets say what they change
   Why: New users pick between two build names, one of which may do nothing, and 89 settings are already on without a word.
   Evidence: `extension/popup.js:3204-3440`, `extension/popup.html:41-105`, `extension/core/policy-profile.js:104-111`.

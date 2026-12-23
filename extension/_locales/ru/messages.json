@@ -3384,6 +3384,12 @@
   "feature_grayscaleThumbnails_name": {
     "message": "Серые миниатюры"
   },
+  "feature_guideHide_charts_desc": {
+    "message": "Скрыть пункт «Хит-парады»"
+  },
+  "feature_guideHide_charts_name": {
+    "message": "Хит-парады"
+  },
   "feature_guideHide_footer_desc": {
     "message": "Скрыть ссылки внизу меню навигации"
   },
@@ -3397,7 +3403,7 @@
     "message": "Игры"
   },
   "feature_guideHide_help_desc": {
-    "message": "Скрыть пункт «Справка»"
+    "message": "YouTube больше не показывает этот пункт в боковой панели"
   },
   "feature_guideHide_help_name": {
     "message": "Справка"
@@ -3415,7 +3421,7 @@
     "message": "Главная"
   },
   "feature_guideHide_learning_desc": {
-    "message": "Скрыть тематический пункт «Обучение»"
+    "message": "YouTube больше не показывает этот пункт в боковой панели"
   },
   "feature_guideHide_learning_name": {
     "message": "Обучение"
@@ -3432,6 +3438,12 @@
   "feature_guideHide_live_name": {
     "message": "Активно"
   },
+  "feature_guideHide_memberships_desc": {
+    "message": "Скрыть пункт «Спонсорство»"
+  },
+  "feature_guideHide_memberships_name": {
+    "message": "Спонсорство"
+  },
   "feature_guideHide_movies_desc": {
     "message": "Скрыть пункт «Фильмы и ТВ»"
   },
@@ -3445,16 +3457,28 @@
     "message": "Музыка"
   },
   "feature_guideHide_news_desc": {
-    "message": "Скрыть тематический пункт «Новости»"
+    "message": "YouTube больше не показывает этот пункт в боковой панели"
   },
   "feature_guideHide_news_name": {
     "message": "Новости"
+  },
+  "feature_guideHide_playables_desc": {
+    "message": "Скрыть пункт «Игротека»"
+  },
+  "feature_guideHide_playables_name": {
+    "message": "Игротека"
   },
   "feature_guideHide_playlists_desc": {
     "message": "Скрыть пункт «Плейлисты»"
   },
   "feature_guideHide_playlists_name": {
     "message": "Плейлисты"
+  },
+  "feature_guideHide_podcasts_desc": {
+    "message": "Скрыть пункт «Подкасты»"
+  },
+  "feature_guideHide_podcasts_name": {
+    "message": "Подкасты"
   },
   "feature_guideHide_premium_desc": {
     "message": "Скрыть пункт YouTube Premium"
@@ -3469,13 +3493,13 @@
     "message": "История жалоб"
   },
   "feature_guideHide_settings_desc": {
-    "message": "Скрыть пункт «Настройки»"
+    "message": "YouTube больше не показывает этот пункт в боковой панели"
   },
   "feature_guideHide_settings_name": {
     "message": "Настройки"
   },
   "feature_guideHide_sports_desc": {
-    "message": "Скрыть тематический пункт «Спорт»"
+    "message": "YouTube больше не показывает этот пункт в боковой панели"
   },
   "feature_guideHide_sports_name": {
     "message": "Спорт"
@@ -3493,7 +3517,7 @@
     "message": "Подписки"
   },
   "feature_guideHide_trending_desc": {
-    "message": "Скрыть пункт «В тренде»"
+    "message": "YouTube больше не показывает этот пункт в боковой панели"
   },
   "feature_guideHide_trending_name": {
     "message": "В тренде"
@@ -3509,6 +3533,30 @@
   },
   "feature_guideHide_yourVideos_name": {
     "message": "Ваши видео"
+  },
+  "feature_guideHide_youtubeKids_desc": {
+    "message": "Скрыть пункт «YouTube Детям»"
+  },
+  "feature_guideHide_youtubeKids_name": {
+    "message": "YouTube Детям"
+  },
+  "feature_guideHide_youtubeLabs_desc": {
+    "message": "Скрыть пункт «YouTube Labs»"
+  },
+  "feature_guideHide_youtubeLabs_name": {
+    "message": "YouTube Labs"
+  },
+  "feature_guideHide_youtubeMusic_desc": {
+    "message": "Скрыть пункт «YouTube Music»"
+  },
+  "feature_guideHide_youtubeMusic_name": {
+    "message": "YouTube Music"
+  },
+  "feature_guideHide_youtubeTv_desc": {
+    "message": "Скрыть пункт «YouTube TV»"
+  },
+  "feature_guideHide_youtubeTv_name": {
+    "message": "YouTube TV"
   },
   "feature_heatmapSmartSpeed_desc": {
     "message": "Ускоряет фрагменты, которые никто не пересматривает, и возвращает вашу скорость на самых часто повторяемых моментах. По умолчанию выключено. Нужно видео с данными тепловой карты."
@@ -3815,6 +3863,12 @@
   },
   "feature_hideSubscriptionOptions_name": {
     "message": "Скрыть параметры макета"
+  },
+  "feature_hideSubscriptionsRelevantShelf_desc": {
+    "message": "Убирает ряд, который YouTube ставит над новыми видео. Shorts и остальная лента остаются"
+  },
+  "feature_hideSubscriptionsRelevantShelf_name": {
+    "message": "Скрыть «Самые актуальные» в подписках"
   },
   "feature_hideThumbnailBadges_desc": {
     "message": "Скрывает значки «Новое», «4K» и «CC» на карточках видео. Длительность и полоса просмотра остаются."
