@@ -8,6 +8,13 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Next (P2)
 
+- [ ] P2: Make Anti-Translate Transcript show the original transcript
+  Why: The setting does nothing. It strips `[tlang]` attributes that YouTube's page no longer has, so a viewer with a German YouTube still gets German for an English video.
+  Evidence: Live on 2026-12-23 with hl=de and video aircAruvnKk, YouTube's new transcript panel (`transcript-segment-view-model` rows) was German. The panel loads through `POST /youtubei/v1/get_panel` with a gzipped body whose `panelId` is `PAmodern_transcript_view`, and only `context.client.hl` in that body decides the language.
+  Touches: `extension/ytkit-main.js`, `extension/ytkit.js` (`antiTranslateTranscript`), 11 locales, tests.
+  Acceptance: With the setting on, the transcript panel of an auto-translated video opens in the video's original language, a video already in the viewer's language is unchanged, and other requests are not touched. With it off, YouTube's own request goes out unchanged.
+  Complexity: M
+
 - [ ] P2: Offer the classic sidebar and an A to Z channel list
   Why: The December sidebar folds everything into menus, and people with hundreds of channels can't find one.
   Evidence: r/youtube thread 1ynlbkj. YouTubeTweak v3.2.0 ships the old sidebar. Control Panel issue 386.

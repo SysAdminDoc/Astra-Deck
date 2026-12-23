@@ -3438,6 +3438,10 @@ const STORAGE_KEYS = Object.freeze({
     function announceA11y(message) {
         if (!message || typeof message !== 'string') return;
         try {
+            // Screen Reader Notices keeps a region on the page from the start;
+            // some screen readers skip one that was only just added.
+            const standing = document.getElementById?.('ytkit-aria-live');
+            if (standing) _a11yLiveRegion = standing;
             if (!_a11yLiveRegion || !document.body.contains(_a11yLiveRegion)) {
                 _a11yLiveRegion = document.createElement('div');
                 _a11yLiveRegion.setAttribute('role', 'status');
@@ -3498,11 +3502,18 @@ const STORAGE_KEYS = Object.freeze({
         return null;
     }
 
+    // A pop-up arrives with its text already in it, which many screen readers
+    // don't read out unless it's an alert. With Screen Reader Notices on, the
+    // text goes through the standing region instead, and the pop-up stops being
+    // a live region so nothing is read twice.
     function showToast(message, color = '#22c55e', options = {}) {
         if (isQuietToast(color, options)) return showQuietToast(message);
-        // v4.42.0: delegate to core/toast-dom.js when available; the
-        // inline body below is the byte-identical fallback for the
-        // userscript / module-unavailable path.
+        if (appState?.settings?.globalAriaLiveRegion === true
+            && normalizeToastTone(options.tone || inferToastTone(color)) !== 'error') {
+            announceA11y(String(message ?? ''));
+            options = { ...options, role: 'group', ariaLive: 'off' };
+        }
+        // core/toast-dom.js when available; the body below is the fallback.
         const sys = _getToastSystem();
         if (sys) return sys.showToast(message, color, options);
 
@@ -8907,7 +8918,7 @@ const STORAGE_KEYS = Object.freeze({
         {
             id: 'uiFontSize',
             name: t('feature_uiFontSize_name', 'UI Font Size'),
-            description: t('feature_uiFontSize_desc', 'Changes YouTube\'s text size, from 8 to 20 px. 0 keeps YouTube\'s own size.'),
+            description: t('feature_uiFontSize_desc', 'Makes YouTube\'s text larger or smaller, from 8 to 20. YouTube\'s own size is 10, so 12 makes everything a fifth larger. 0 leaves it alone.'),
             group: 'Theme',
             icon: 'type',
             _styleElement: null,
@@ -8929,7 +8940,7 @@ const STORAGE_KEYS = Object.freeze({
         {
             id: 'uiFontFamily',
             name: t('feature_uiFontFamily_name', 'UI Font'),
-            description: t('feature_uiFontFamily_desc', 'Changes the font across all of YouTube. Pick one from the list.'),
+            description: t('feature_uiFontFamily_desc', 'Changes the font on YouTube\'s pages and Astra\'s panels, but not in the player. Pick one from the list.'),
             group: 'Theme',
             icon: 'type',
             type: 'select',
@@ -9664,7 +9675,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             || 'ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > ytd-rich-section-renderer:has(> #content > ytd-rich-shelf-renderer:not([is-shorts]) #rich-shelf-header #icon[hidden]):not(ytd-rich-section-renderer:has(> #content > ytd-rich-shelf-renderer:not([is-shorts])) ~ *)'),
         cssFeature('listFeedLayout',
             t('feature_listFeedLayout_name', 'List Feed Layout'),
-            t('feature_listFeedLayout_desc', 'Shows videos on Home, Subscriptions, Search and channel pages as rows, with the thumbnail on the left. It can\'t be used together with Videos Per Row.'),
+            t('feature_listFeedLayout_desc', 'Shows videos on Home, Subscriptions, Search and channel pages as rows, with the thumbnail on the left. It can\'t be used with Videos Per Row, and Subscription View Controls takes over on Subscriptions when it\'s on.'),
             'Home / Subscriptions',
             'rows-3',
             (globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildListFeedLayoutCss && globalThis.YTKitFeatures.homeSubsCss.buildListFeedLayoutCss())
@@ -10483,7 +10494,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'commentEnhancements',
             name: t('feature_commentEnhancements_name', 'Comment Enhancements'),
-            description: t('feature_commentEnhancements_desc', 'Marks the creator\'s replies and the original commenter\'s, colors like counts by how popular a comment is, and adds a button that folds a thread\'s replies.'),
+            description: t('feature_commentEnhancements_desc', 'Marks the video creator\'s comments, highlights like counts of 1,000 or more, and adds a button that folds a thread\'s replies.'),
             group: 'Comments',
             icon: 'message-square',
             pages: [PageTypes.WATCH],
@@ -14617,7 +14628,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'preciseViewCounts',
             name: t('feature_preciseViewCounts_name', 'Precise View Counts'),
-            description: t('feature_preciseViewCounts_desc', 'Show full view counts (1,234,567) instead of truncated (1.2M)'),
+            description: t('feature_preciseViewCounts_desc', 'Shows the full view count and the exact upload date under a video, such as 1,234,567 views instead of 1.2M.'),
             group: 'Watch Page',
             icon: 'hash',
             pages: [PageTypes.WATCH],
@@ -14812,7 +14823,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // i18n-static: resolved through feature_videoInsights_name at runtime
             name: t('feature_videoInsights_name', 'Video Insights'),
             // i18n-static: resolved through feature_videoInsights_desc at runtime
-            description: t('feature_videoInsights_desc', 'Shows the video\'s category, exact upload date, channel ID and tags.'),
+            description: t('feature_videoInsights_desc', 'Shows the video\'s category, exact upload date, channel ID and tags. When the page is missing some of them, it asks YouTube once, without your cookies.'),
             group: 'Watch Page',
             icon: 'info',
             pages: [PageTypes.WATCH]
@@ -18384,22 +18395,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'forceStandardFps',
             name: t('feature_forceStandardFps_name', 'Force Standard Frame Rate'),
-            description: t('feature_forceStandardFps_desc', 'Grays out the 60 fps choices in the quality menu. To make sure you get 30 fps, turn on Force H.264 Codec, which tops out at 1080p30.'),
+            description: t('feature_forceStandardFps_desc', 'Plays videos at up to 30 frames per second instead of 60, which is easier on older computers. If a video has a quality only at 60 fps, that quality is left out. Starts with the next video.'),
             group: 'Video Player',
             icon: 'film',
 
             init() {
-                // CSS dims HFR quality entries in the settings menu.
-                // setPlaybackQualityRange picks a height, not a frame rate.
-                // True FPS filtering requires MAIN world format interception — fragile.
-                // For reliable FPS reduction, use Force H.264 which caps at 1080p30.
-                const css = `
-                    .ytp-quality-menu .ytp-menuitem[data-quality*="hfr"] { opacity: 0.5; }
-                `;
-                this._styleEl = injectStyle(css, this.id, true);
+                // ytkit-main.js refuses the faster formats when the player
+                // asks the browser what it can play. setPlaybackQualityRange
+                // can't do this: it picks a height, not a frame rate.
+                publishBridgeAttribute('data-ytkit-max-fps', '30');
             },
             destroy() {
-                this._styleEl?.remove(); this._styleEl = null;
+                clearBridgeAttribute('data-ytkit-max-fps');
             }
         },
         createLazyFeatureEntry(['features/sticky-chat/index.js'], () => globalThis.YTKitFeatures?.stickyChat?.createStickyChatFeature?.({
@@ -20398,14 +20405,15 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const maxRate = this._maxRate();
                 // At the head there is nothing left to catch up. Playing faster
                 // there drains the buffer, and on 2026-10-26 a 1.5x run into the
-                // head froze the stream for good.
+                // head froze the stream for good. The boost shrinks with the gap,
+                // so the last seconds are always taken slowly.
                 if (metrics.atHead || latency <= target) {
                     this._releaseRate();
                     return;
                 }
                 if (this._baseRate == null) this._baseRate = Number(video.playbackRate) || 1;
                 const excess = Math.max(0, latency - target);
-                const boost = Math.min(maxRate - 1, Math.max(0.05, Math.min(0.5, excess / 20)));
+                const boost = Math.min(maxRate - 1, Math.max(0.05, excess / 20));
                 const desired = Math.max(this._baseRate, Math.min(maxRate, 1 + boost));
                 if (Math.abs(Number(video.playbackRate) - desired) > 0.01) {
                     setProgrammaticPlaybackRate(video, desired);
@@ -25348,7 +25356,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'shortsAsRegularVideo',
             name: t('feature_shortsAsRegularVideo_name', 'Shorts Player Controls'),
-            description: t('feature_shortsAsRegularVideo_desc', 'Adds normal playback controls and a seek bar to Shorts.'),
+            description: t('feature_shortsAsRegularVideo_desc', 'Adds normal playback controls and a seek bar to Shorts, and stops them from looping.'),
             group: 'Content',
             icon: 'film',
             _styleElement: null,
@@ -26231,7 +26239,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             destroy() {}
         }),
         // SponsorBlock category sub-features
-        { id: 'sponsorBlockBaseUrl', name: t('feature_sponsorBlockBaseUrl_name', 'SponsorBlock API Host'), description: t('feature_sponsorBlockBaseUrl_desc', 'The server SponsorBlock and DeArrow get their data from. Its address has to start with https://.'), group: 'Content', icon: 'link', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')}], init(){}, destroy(){} },
+        { id: 'sponsorBlockBaseUrl', name: t('feature_sponsorBlockBaseUrl_name', 'SponsorBlock API Host'), description: t('feature_sponsorBlockBaseUrl_desc', 'The server SponsorBlock and DeArrow get their data from. Pick another one from the list if the first is slow or down.'), group: 'Content', icon: 'link', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')}], init(){}, destroy(){} },
         { id: 'sponsorBlockMirrorUrl', name: t('feature_sponsorBlockMirrorUrl_name', 'SponsorBlock Fallback Host'), description: t('feature_sponsorBlockMirrorUrl_desc', 'A second server to try once when the main one doesn\'t answer.'), group: 'Content', icon: 'route', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')},{value:'',label:t('feature_sponsorBlockDisabled_label', 'Disabled')}], init(){}, destroy(){} },
         { id: 'sbCat_sponsor', name: t('feature_sbCat_sponsor_name', 'Skip Sponsors'), description: t('feature_sbCat_sponsor_desc', 'Paid promotions and sponsorship segments'), group: 'Content', icon: 'circle-dollar-sign', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
         { id: 'sbCat_intro', name: t('feature_sbCat_intro_name', 'Skip Intros'), description: t('feature_sbCat_intro_desc', 'Intro animations and branding'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
@@ -26247,7 +26255,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'sbPerChannelProfiles',
             name: t('feature_sbPerChannelProfiles_name', 'SponsorBlock Per-Channel Profiles'),
-            description: t('feature_sbPerChannelProfiles_desc', 'Adds a button next to the channel name where you pick which parts SponsorBlock skips on that channel.'),
+            description: t('feature_sbPerChannelProfiles_desc', 'Adds a button next to the channel name where you pick which parts SponsorBlock skips on that channel. SponsorBlock has to be on.'),
             group: 'Content',
             icon: 'user-cog',
             pages: [PageTypes.WATCH],
@@ -26655,7 +26663,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             destroy() {}
         }),
         // DeArrow sub-features
-        { id: 'daSurfaceWatch', name: t('feature_daSurfaceWatch_name', 'Watch Page'), description: t('feature_daSurfaceWatch_desc', 'Use DeArrow\'s title and thumbnail for the video you\'re watching.'), group: 'Content', icon: 'play-circle', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+        { id: 'daSurfaceWatch', name: t('feature_daSurfaceWatch_name', 'Watch Page'), description: t('feature_daSurfaceWatch_desc', 'Use DeArrow\'s title for the video you\'re watching.'), group: 'Content', icon: 'play-circle', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daSurfaceRelated', name: t('feature_daSurfaceRelated_name', 'Related Videos'), description: t('feature_daSurfaceRelated_desc', 'Use DeArrow in the recommendations beside a video'), group: 'Content', icon: 'list', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daSurfaceHome', name: t('feature_daSurfaceHome_name', 'Home Feed'), description: t('feature_daSurfaceHome_desc', 'Use DeArrow on the YouTube home feed'), group: 'Content', icon: 'home', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daSurfaceSearch', name: t('feature_daSurfaceSearch_name', 'Search Results'), description: t('feature_daSurfaceSearch_desc', 'Use DeArrow in YouTube search results'), group: 'Content', icon: 'search', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
@@ -26676,7 +26684,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         { id: 'daCasualOther', name: t('feature_daCasualOther_name', 'Casual Votes: Other'), description: t('feature_daCasualOther_desc', 'Votes in the other category that keep an original title in casual mode. 0 ignores the category.'), group: 'Content', icon: 'thumbs-up', type: 'range', min: 0, max: 10, step: 1, formatValue: value => Math.round(value) === 0 ? t('deArrowCasualIgnored', 'Ignored') : String(Math.round(value)), isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daCasualFormat', name: t('feature_daCasualFormat_name', 'Format Accepted Originals'), description: t('feature_daCasualFormat_desc', 'In casual mode, still format an original title that voters accepted.'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daCasualOriginalThumb', name: t('feature_daCasualOriginalThumb_name', 'Keep the Thumbnail Too'), description: t('feature_daCasualOriginalThumb_desc', 'In casual mode, also keep the creator\'s thumbnail when voters accepted the original title.'), group: 'Content', icon: 'image', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-        { id: 'daFallbackFormat', name: t('feature_daFallbackFormat_name', 'Format Original Titles'), description: t('feature_daFallbackFormat_desc', 'How to tidy the original title when nobody has suggested a better one on DeArrow.'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+        { id: 'daFallbackFormat', name: t('feature_daFallbackFormat_name', 'Format Original Titles'), description: t('feature_daFallbackFormat_desc', 'Tidies the original title with your Title Format when nobody has suggested a better one on DeArrow. Casual Mode turns this off.'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daShowOriginalHover', name: t('feature_daShowOriginalHover_name', 'Show Original on Hover'), description: t('feature_daShowOriginalHover_desc', 'Hover over a replaced title to see the original'), group: 'Content', icon: 'eye', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daShowOriginalTitle', name: t('feature_daShowOriginalTitle_name', 'Show Original Title'), description: t('feature_daShowOriginalTitle_desc', 'Show the original title beneath the DeArrow replacement'), group: 'Content', icon: 'rows-3', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
         { id: 'daCacheTTL', name: t('feature_daCacheTTL_name', 'Cache Duration'), description: t('feature_daCacheTTL_desc', 'How many hours to keep DeArrow\'s titles and thumbnails before checking for newer ones.'), group: 'Content', icon: 'clock', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'0',label:t('deArrowCacheNone', 'No cache')},{value:'1',label:t('deArrowCache1h', '1 hour')},{value:'4',label:t('deArrowCache4h', '4 hours')},{value:'12',label:t('deArrowCache12h', '12 hours')},{value:'24',label:t('deArrowCache24h', '24 hours')},{value:'72',label:t('deArrowCache3d', '3 days')}], init(){}, destroy(){} },
@@ -26971,7 +26979,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'actionToasts',
             name: t('feature_actionToasts_name', 'Action Notices'),
-            description: t('feature_actionToasts_desc', 'Shows a short notice after actions like hiding a video or skipping a chapter. Warnings always show, and screen readers hear every notice either way.'),
+            description: t('feature_actionToasts_desc', 'Shows a short notice after actions like hiding a video or skipping a chapter. Warnings show even when this is off, unless Compact Clean UI is on, and screen readers hear every notice either way.'),
             group: 'Advanced',
             icon: 'bell-ring',
             init() {},
@@ -27480,7 +27488,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'audioSyncOffsetMs',
             name: t('feature_audioSyncOffsetMs_name', 'Audio Sync Offset'),
-            description: t('feature_audioSyncOffsetMs_desc', 'Delays the sound when it runs ahead of the picture, by up to 500 ms. A negative number can only bring it forward a little.'),
+            description: t('feature_audioSyncOffsetMs_desc', 'Delays the sound when it runs ahead of the picture, by up to 500 ms. Negative numbers have no effect.'),
             group: 'Video Player',
             icon: 'timer-reset',
             type: 'range',
@@ -32984,7 +32992,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // recognise.
             id: 'feedPrefilter',
             name: t('feature_feedPrefilter_name', 'Filter Feeds Before Render'),
-            description: t('feature_feedPrefilter_desc', 'Takes blocked channels out before the page draws them, so their cards never flash up. Playlists and the player aren\'t touched.'),
+            description: t('feature_feedPrefilter_desc', 'Removes blocked channels before the page draws, so their cards rarely flash up. Playlists and the player aren\'t touched.'),
             group: 'Content',
             icon: 'filter',
             // The bridge attribute is a DOM payload, so it is capped. A blocklist
@@ -33066,7 +33074,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // localised URL - see core/youtube-thumbnails.js for why.
             id: 'antiTranslateThumbnails',
             name: t('feature_antiTranslateThumbnails_name', 'Anti-Translate Thumbnails'),
-            description: t('feature_antiTranslateThumbnails_desc', 'Shows the original thumbnail when YouTube swaps in a translated one.'),
+            description: t('feature_antiTranslateThumbnails_desc', 'Shows the original thumbnail when YouTube swaps in a translated one. It asks YouTube about each video, without your cookies.'),
             group: 'Content',
             icon: 'image',
             // yt-thumbnail-view-model is the picture of a lockup card (Home,
@@ -33316,7 +33324,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'antiTranslateChapters',
             name: t('feature_antiTranslateChapters_name', 'Anti-Translate Chapters'),
-            description: t('feature_antiTranslateChapters_desc', 'Shows chapter titles in their original language, in the chapter list and when you point at the progress bar.'),
+            description: t('feature_antiTranslateChapters_desc', 'Shows chapter titles in their original language, in the chapter list and beside the player\'s clock.'),
             group: 'Content',
             icon: 'list',
             pages: [PageTypes.WATCH],
@@ -33330,19 +33338,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // rendered on the page has already been through translation.
             _readOriginalChapters() {
                 const videoId = getVideoId();
-                if (videoId && videoId === this._chapterVideoId && this._chapters) return this._chapters;
+                if (videoId && videoId === this._chapterVideoId) return this._chapters;
                 if (typeof parseDescriptionChapters !== 'function') return null;
                 let description = '';
                 try {
                     description = _rw.ytInitialPlayerResponse?.videoDetails?.shortDescription || '';
                 } catch {
                     // reason: the page world can withhold the player response;
-                    // without it there is no original text to restore from.
+                    // the page's own data block below has the text too.
                     description = '';
                 }
+                // The player response only ever covers the first video of a
+                // tab. The data block follows in-app navigation, a moment
+                // late, so an empty answer is asked for again.
+                description ||= globalThis.YTKitCore?.readWatchDescription?.(document, videoId) || '';
                 const chapters = parseDescriptionChapters(description);
                 this._chapters = chapters.length ? chapters : null;
-                this._chapterVideoId = videoId || null;
+                this._chapterVideoId = (description && videoId) || null;
                 return this._chapters;
             },
 
@@ -33755,7 +33767,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'deArrowChannelOverridesPanel',
             name: t('feature_deArrowChannelOverridesPanel_name', 'DeArrow Per-Channel Overrides'),
-            description: t('feature_deArrowChannelOverridesPanel_desc', 'Adds a small DeArrow button next to the channel name. Each click switches that channel between DeArrow, the original titles, and off.'),
+            description: t('feature_deArrowChannelOverridesPanel_desc', 'Adds a small DeArrow button next to the channel name. With DeArrow on, each click switches that channel between DeArrow, the original titles, and off.'),
             group: 'Content',
             icon: 'user-cog',
             pages: [PageTypes.WATCH],
@@ -34648,7 +34660,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'transcriptQaLane',
             name: t('feature_transcriptQaLane_name', 'Transcript Q&A Provider'),
-            description: t('feature_transcriptQaLane_desc', 'Answer your questions with Chrome\'s built-in AI on this device or with the AI service you set up.'),
+            description: t('feature_transcriptQaLane_desc', 'Choose whether Chrome\'s built-in AI on this device or the AI service you set up answers your questions.'),
             group: 'Research',
             icon: 'route',
             type: 'select',
@@ -35671,7 +35683,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'globalAriaLiveRegion',
             name: t('feature_globalAriaLiveRegion_name', 'Screen Reader Notices'),
-            description: t('feature_globalAriaLiveRegion_desc', 'Lets screen readers read Astra\'s notices aloud, such as download updates and filter results.'),
+            description: t('feature_globalAriaLiveRegion_desc', 'Turn this on if your screen reader skips Astra\'s pop-up notices. They\'re then read out in a way more screen readers support.'),
             group: 'Accessibility',
             icon: 'speaker',
             _region: null,
@@ -36024,7 +36036,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'classicLayoutProfile',
             name: t('feature_classicLayoutProfile_name', 'Layout Profile'),
-            description: t('feature_classicLayoutProfile_desc', 'Modern keeps YouTube\'s current layout. Classic 2020 brings back tighter spacing and a smaller top bar, and Classic 2016 the older watch page.'),
+            description: t('feature_classicLayoutProfile_desc', 'Modern keeps YouTube\'s current layout. Classic 2020 closes up the gaps between videos and narrows the column beside the player. Classic 2016 closes them up further and keeps the player small, at 854 px wide.'),
             group: 'Theme',
             icon: 'layout',
             type: 'select',
@@ -36174,7 +36186,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'tokenThemeBridge',
             name: t('feature_tokenThemeBridge_name', 'Accent Color on YouTube'),
-            description: t('feature_tokenThemeBridge_desc', 'Colors YouTube\'s own red buttons and badges with your accent color.'),
+            description: t('feature_tokenThemeBridge_desc', 'Uses your accent color in place of YouTube\'s red and the blue of its links and buttons.'),
             group: 'Theme',
             icon: 'palette',
             _styleElement: null,

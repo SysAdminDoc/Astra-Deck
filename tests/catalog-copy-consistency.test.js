@@ -137,6 +137,21 @@ test('the bisect copy takes its feature count from the registry', () => {
         'and it has to actually run during the i18n pass');
 });
 
+test('without a feature count the bisect copy is still a whole sentence', () => {
+    const popup = fs.readFileSync(path.join(repoRoot, 'extension', 'popup.js'), 'utf8');
+    const start = popup.indexOf('function applyBisectFeatureCount(');
+    const source = popup.slice(start, popup.indexOf('\n}\n', start) + 2);
+    const render = (count) => {
+        const el = { textContent: en.bisectIntro.message };
+        new Function('bisectFeatureCount', 't', 'formatCount', 'document', `${source}; applyBisectFeatureCount();`)(
+            () => count, (key) => en[key].message, String, { querySelectorAll: () => [el] });
+        return el.textContent;
+    };
+    assert.match(render(329), /narrow 329 of them down to one/);
+    assert.equal(render(null), en.bisectIntroCountUnknown.message);
+    assert.match(render(null), /^Switches your features .*\.$/);
+});
+
 test('the derived count is a real number for this build', () => {
     const { SETTINGS_SCHEMA } = require('../extension/core/settings-schema.js');
     const count = SETTINGS_SCHEMA.filter((entry) => entry.internal !== true && entry.type === 'boolean').length;

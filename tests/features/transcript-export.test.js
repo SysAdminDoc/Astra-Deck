@@ -26,10 +26,11 @@ function realChapterParser() {
     return core.parseDescriptionChapters;
 }
 
-function buildViewer({ videoId = 'abc12345678', description = '', provenance = null } = {}) {
+function buildViewer({ videoId = 'abc12345678', description = '', pageDescription = '', provenance = null } = {}) {
     const feature = loadFeature('transcriptViewer', {
         getVideoId: () => videoId,
         parseDescriptionChapters: realChapterParser(),
+        YTKitCore: { readWatchDescription: (_document, id) => (id === videoId ? pageDescription : '') },
         _rw: { ytInitialPlayerResponse: { videoDetails: { shortDescription: description } } },
         document: {
             querySelector: () => null,
@@ -68,6 +69,15 @@ test('chapters reach the export with their real timestamps', () => {
     // Guards the field-name mismatch this was first written with: the parser
     // returns `startSeconds`, and reading `start` renders every chapter NaN.
     assert.doesNotMatch(prompt, /NaN/, 'chapter timestamps must be real numbers');
+});
+
+test('chapters still reach the export after moving to another video in the same tab', () => {
+    // The inline player response only covers the tab's first video, so it
+    // answers nothing here and the page's data block has the description.
+    const prompt = buildViewer({
+        pageDescription: 'Notes\n0:00 Intro\n3:12 Setup the rig\n10:45 Results\n'
+    })._buildLlmPrompt();
+    assert.match(prompt, /\[3:12\] Setup the rig/);
 });
 
 test('a video without chapters gets no empty chapter section', () => {

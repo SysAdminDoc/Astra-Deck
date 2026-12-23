@@ -400,6 +400,8 @@
                     // an export without chapters is still a good export.
                     description = '';
                 }
+                // The player response only covers the first video of a tab.
+                description ||= globalThis.YTKitCore?.readWatchDescription?.(document, getVideoId()) || '';
                 try {
                     return parseDescriptionChapters(description) || [];
                 } catch {

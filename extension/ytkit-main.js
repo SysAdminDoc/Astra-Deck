@@ -974,7 +974,7 @@
     })();
 
     // ──────────────────────────────────────────────────────────────────
-    // Feature 1: codec blocker (data-ytkit-codec)
+    // Feature 1: codec blocker (data-ytkit-codec, data-ytkit-max-fps)
     // ──────────────────────────────────────────────────────────────────
 (function() {
     'use strict';
@@ -990,6 +990,11 @@
     // The codec family actually enforced. With the 'efficient' mode this is
     // resolved asynchronously from MediaCapabilities and can stay 'auto'.
     var _effective = 'auto';
+    // Force Standard Frame Rate: the fastest frame rate YouTube may pick, or
+    // 0 for no limit. YouTube first asks about an impossible frame rate
+    // (framerate=9999) to learn whether the browser reads that part at all, so
+    // refusing it here is also what makes YouTube ask per format.
+    var _maxFps = 0;
     var _patched = false;
     var _efficientProbe = null;
 
@@ -1047,7 +1052,15 @@
         return _efficientProbe;
     }
 
+    function isTooFast(framerate) {
+        return _maxFps > 0 && Number(framerate) > _maxFps;
+    }
+
     function shouldBlock(type) {
+        if (_maxFps > 0) {
+            var framerate = /framerate\s*=\s*"?(\d+(?:\.\d+)?)/i.exec(type);
+            if (framerate && isTooFast(framerate[1])) return true;
+        }
         if (_effective === 'h264' && /vp0?9|av01/i.test(type)) return true;
         if (_effective === 'vp9') {
             if (/av01/i.test(type)) return true;
@@ -1075,7 +1088,7 @@
     }
 
     function applyPatch() {
-        if (_effective === 'auto') {
+        if (_effective === 'auto' && !_maxFps) {
             if (_patched) {
                 HTMLVideoElement.prototype.canPlayType = _origCanPlay;
                 if (_origIsTypeSupported) MediaSource.isTypeSupported = _origIsTypeSupported;
@@ -1098,8 +1111,9 @@
         // Without this override, YouTube can bypass canPlayType/isTypeSupported.
         if (_origDecodingInfo) {
             MediaCapabilities.prototype.decodingInfo = function(config) {
-                var contentType = config && config.video && config.video.contentType;
-                if (contentType && shouldBlock(contentType)) {
+                var video = config && config.video;
+                var contentType = video && video.contentType;
+                if (contentType && (shouldBlock(contentType) || isTooFast(video.framerate))) {
                     return Promise.resolve({ supported: false, smooth: false, powerEfficient: false });
                 }
                 return _origDecodingInfo.call(this, config);
@@ -1108,12 +1122,20 @@
         _patched = true;
     }
 
-    _obsRegister(['data-ytkit-codec'], function() {
-        var val = _bridgeGet('data-ytkit-codec');
-        if (val !== null && val !== _codec) {
-            _codec = val || 'auto';
-            sync();
-        }
+    function readMaxFps() {
+        var limit = Number(_bridgeGet('data-ytkit-max-fps'));
+        return limit > 0 ? limit : 0;
+    }
+
+    _obsRegister(['data-ytkit-codec', 'data-ytkit-max-fps'], function() {
+        // A cleared switch reads as null, which is "auto" and "no limit":
+        // core/early-switches.js takes one back when its feature didn't start.
+        var codec = _bridgeGet('data-ytkit-codec') || 'auto';
+        var maxFps = readMaxFps();
+        if (codec === _codec && maxFps === _maxFps) return;
+        _codec = codec;
+        _maxFps = maxFps;
+        sync();
     });
 
     // Exposed for the codec-bridge tests; the page never calls these.
@@ -1129,7 +1151,9 @@
     }
 
     var initial = _bridgeGet('data-ytkit-codec');
-    if (initial) { _codec = initial; sync(); }
+    _maxFps = readMaxFps();
+    if (initial) _codec = initial;
+    if (initial || _maxFps) sync();
 })();
 
     // ──────────────────────────────────────────────────────────────────

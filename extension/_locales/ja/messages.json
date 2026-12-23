@@ -276,7 +276,7 @@
     "message": "機能を半分ずつオフにして戻すことで、{count} 個の機能を約 10 回の再読み込みで 1 つに絞り込めます。設定は終了時、中止時、そして放置した場合も自動的に元へ戻ります。"
   },
   "bisectIntroCountUnknown": {
-    "message": "お使いの機能"
+    "message": "機能を半分ずつオフにして戻し、約 10 回の再読み込みで 1 つに絞り込みます。設定は終了時、中止時、そして放置した場合も自動的に元へ戻ります。"
   },
   "bisectNo": {
     "message": "直った"
@@ -2396,7 +2396,7 @@
     "message": "A-B ループ"
   },
   "feature_actionToasts_desc": {
-    "message": "動画を隠す、チャプターをスキップするなどの操作のあとに短い通知を表示します。警告は常に表示され、スクリーンリーダーはどちらの設定でもすべての通知を読み上げます。"
+    "message": "動画を隠す、チャプターをスキップするなどの操作のあとに短い通知を表示します。警告はオフでも表示されますが、「コンパクトクリーン UI」がオンのときは出ません。スクリーンリーダーはどちらの設定でもすべての通知を読み上げます。"
   },
   "feature_actionToasts_name": {
     "message": "操作の通知"
@@ -2450,13 +2450,13 @@
     "message": "翻訳タイトルを維持するチャンネル"
   },
   "feature_antiTranslateChapters_desc": {
-    "message": "チャプター一覧と、シークバーにカーソルを合わせたときのチャプター名を元の言語で表示します。"
+    "message": "チャプター一覧と、プレーヤーの時間表示の横に出るチャプター名を元の言語で表示します。"
   },
   "feature_antiTranslateChapters_name": {
     "message": "チャプター翻訳防止"
   },
   "feature_antiTranslateThumbnails_desc": {
-    "message": "YouTube が翻訳版のサムネイルに差し替えたとき、元のサムネイルを表示します。"
+    "message": "YouTube が翻訳版のサムネイルに差し替えたとき、元のサムネイルを表示します。動画ごとに、Cookie なしで YouTube に問い合わせます。"
   },
   "feature_antiTranslateThumbnails_name": {
     "message": "サムネイル翻訳防止"
@@ -2543,7 +2543,7 @@
     "message": "パラメトリック EQ"
   },
   "feature_audioSyncOffsetMs_desc": {
-    "message": "音が映像より早いとき、最大 500 ms 遅らせます。マイナスの値で早められるのはわずかです。"
+    "message": "音が映像より早いとき、最大 500 ms 遅らせます。マイナスの値は効果がありません。"
   },
   "feature_audioSyncOffsetMs_name": {
     "message": "音声同期オフセット"
@@ -2861,7 +2861,7 @@
     "message": "シネマアンビエントグロー"
   },
   "feature_classicLayoutProfile_desc": {
-    "message": "Modern は YouTube の今のレイアウトのままです。Classic 2020 は間隔が狭く上部バーが小さい表示に、Classic 2016 は昔の視聴ページに戻します。"
+    "message": "モダンは YouTube の今のレイアウトのままです。クラシック 2020 は動画の間隔を詰め、プレーヤー横の列を狭くします。クラシック 2016 はさらに間隔を詰め、プレーヤーを幅 854 px の小さい表示にします。"
   },
   "feature_classicLayoutProfile_name": {
     "message": "レイアウトプロファイル"
@@ -2927,7 +2927,7 @@
     "message": "類似コメントをまとめる"
   },
   "feature_commentEnhancements_desc": {
-    "message": "投稿者と元のコメント主の返信に印を付け、高評価の数を人気度で色分けし、スレッドの返信をまとめて閉じるボタンを追加します。"
+    "message": "動画の投稿者のコメントに印を付け、1,000 件以上の高評価の数を目立たせ、スレッドの返信をまとめて閉じるボタンを追加します。"
   },
   "feature_commentEnhancements_name": {
     "message": "コメント機能の強化"
@@ -3098,7 +3098,7 @@
     "message": "絵文字を取り除く"
   },
   "feature_daFallbackFormat_desc": {
-    "message": "DeArrow にもっと良いタイトルの提案がないとき、元のタイトルをどう整えるかを決めます。"
+    "message": "DeArrow にもっと良いタイトルの提案がないとき、「タイトルフォーマット」の設定で元のタイトルを整えます。「カジュアルモード」がオンのときは働きません。"
   },
   "feature_daFallbackFormat_name": {
     "message": "元タイトルのフォーマット"
@@ -3164,7 +3164,7 @@
     "message": "登録チャンネルフィード"
   },
   "feature_daSurfaceWatch_desc": {
-    "message": "視聴中の動画に DeArrow のタイトルとサムネイルを使います。"
+    "message": "視聴中の動画に DeArrow のタイトルを使います。"
   },
   "feature_daSurfaceWatch_name": {
     "message": "視聴ページ"
@@ -3194,7 +3194,7 @@
     "message": "カジュアルモード"
   },
   "feature_deArrowChannelOverridesPanel_desc": {
-    "message": "チャンネル名の横に小さな DeArrow ボタンを追加します。クリックするたびに、そのチャンネルが DeArrow、元のタイトル、オフの順に切り替わります。"
+    "message": "チャンネル名の横に小さな DeArrow ボタンを追加します。DeArrow がオンのとき、クリックするたびにそのチャンネルが DeArrow、元のタイトル、オフの順に切り替わります。"
   },
   "feature_deArrowChannelOverridesPanel_name": {
     "message": "DeArrow チャンネル別オーバーライド"
@@ -3299,13 +3299,13 @@
     "message": "自己ホスト Cobalt フォールバック"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "Astra Downloader の構成要素（yt-dlp、ffmpeg、PO Token プロバイダー）が使えて最新かどうかを、ダウンロードボタンの横に表示します。"
+    "message": "Astra Downloader の yt-dlp のバージョン、ffmpeg が最新かどうか、PO Token プロバイダーが動いているかどうかを、ダウンロードボタンの横に表示します。"
   },
   "feature_downloadHealthPanel_name": {
     "message": "ダウンローダーヘルスピル"
   },
   "feature_downloadHistoryPanel_desc": {
-    "message": "ダウンロードボタンの横に履歴ボタンを追加し、Astra Downloader での直近 50 件のダウンロードを一覧表示します。"
+    "message": "ダウンロードボタンの横に履歴ボタンを追加し、Astra Downloader でのダウンロードを 50 件ずつ一覧表示します。"
   },
   "feature_downloadHistoryPanel_name": {
     "message": "ダウンロード履歴パネル"
@@ -3410,7 +3410,7 @@
     "message": "既知の不具合通知"
   },
   "feature_feedPrefilter_desc": {
-    "message": "ブロックしたチャンネルをページに表示される前に取り除くので、カードが一瞬見えることもありません。再生リストとプレーヤーには影響しません。"
+    "message": "ブロックしたチャンネルをページに表示される前に取り除くので、カードが一瞬見えることはほとんどありません。再生リストとプレーヤーには影響しません。"
   },
   "feature_feedPrefilter_name": {
     "message": "表示前にフィードをフィルター"
@@ -3481,7 +3481,7 @@
     "message": "H.264 コーデック強制"
   },
   "feature_forceStandardFps_desc": {
-    "message": "画質メニューの 60 fps の項目を薄く表示します。確実に 30 fps にするには、1080p30 が上限の「H.264 コーデック強制」をオンにしてください。"
+    "message": "動画を 60 fps ではなく最大 30 fps で再生し、古いパソコンの負担を減らします。60 fps でしか用意されていない画質は選べなくなります。次の動画から有効です。"
   },
   "feature_forceStandardFps_name": {
     "message": "標準フレームレート強制"
@@ -3523,7 +3523,7 @@
     "message": "フルスクリーンでスクロール"
   },
   "feature_globalAriaLiveRegion_desc": {
-    "message": "ダウンロードの状況やフィルターの結果など、Astra の通知をスクリーンリーダーが読み上げられるようにします。"
+    "message": "スクリーンリーダーが Astra の通知を読み飛ばすときにオンにしてください。より多くのスクリーンリーダーが対応する方法で読み上げられます。"
   },
   "feature_globalAriaLiveRegion_name": {
     "message": "スクリーンリーダー向けの通知"
@@ -4069,7 +4069,7 @@
     "message": "チャンネルをブロック, チャンネル非表示, ワードフィルター, NGワード, ブラックリスト"
   },
   "feature_hideVideosLowSignalFilter_desc": {
-    "message": "公開から時間がたっても再生回数が少ない動画を隠します。日数と再生回数は下で決め、YouTube が表示していない動画は残ります。"
+    "message": "公開から時間がたっても再生回数が少ない動画を隠します。日数と再生回数は下で決め、YouTube が公開時期や再生回数を表示していない動画は残ります。"
   },
   "feature_hideVideosLowSignalFilter_name": {
     "message": "反応の少ない動画を非表示"
@@ -4147,7 +4147,7 @@
     "message": "初期プレーヤー状態（バックグラウンド）"
   },
   "feature_initialPlayerStateForeground_desc": {
-    "message": "表示中のタブで動画を開いたときの動きを決めます。「継承」なら YouTube に任せます。"
+    "message": "表示中のタブで動画を開いたときの動きを決めます。「引き継ぐ」なら YouTube に任せます。"
   },
   "feature_initialPlayerStateForeground_name": {
     "message": "初期プレーヤー状態（フォアグラウンド）"
@@ -4171,7 +4171,7 @@
     "message": "高評価/再生回数比"
   },
   "feature_listFeedLayout_desc": {
-    "message": "ホーム、登録チャンネル、検索、チャンネルページの動画を、サムネイルを左に置いた行で表示します。「1行あたりの動画数」とは同時に使えません。"
+    "message": "ホーム、登録チャンネル、検索、チャンネルページの動画を、サムネイルを左に置いた行で表示します。「1行あたりの動画数」とは同時に使えず、「登録チャンネルの表示設定」がオンのときは登録チャンネルのページではそちらが優先されます。"
   },
   "feature_listFeedLayout_name": {
     "message": "リスト形式のフィード"
@@ -4516,7 +4516,7 @@
     "message": "ポップアウトプレーヤー"
   },
   "feature_preciseViewCounts_desc": {
-    "message": "省略された再生回数（1.2M）の代わりに完全な数値（1,234,567）を表示"
+    "message": "動画の下に、省略しない再生回数と正確な投稿日を表示します。たとえば「123万」ではなく「1,234,567」と出ます。"
   },
   "feature_preciseViewCounts_name": {
     "message": "正確な再生回数"
@@ -4870,7 +4870,7 @@
     "message": "スポンサーをスキップ"
   },
   "feature_sbPerChannelProfiles_desc": {
-    "message": "チャンネル名の横にボタンを追加し、そのチャンネルで SponsorBlock がスキップする部分を選べるようにします。"
+    "message": "チャンネル名の横にボタンを追加し、そのチャンネルで SponsorBlock がスキップする部分を選べるようにします。SponsorBlock をオンにしておく必要があります。"
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "SponsorBlock チャンネル別プロファイル"
@@ -4945,7 +4945,7 @@
     "message": "クリーンな共有メニュー"
   },
   "feature_shortsAsRegularVideo_desc": {
-    "message": "ショート動画に通常の再生コントロールとシークバーを追加します。"
+    "message": "ショート動画に通常の再生コントロールとシークバーを追加し、繰り返し再生を止めます。"
   },
   "feature_shortsAsRegularVideo_name": {
     "message": "Shorts プレーヤーコントロール"
@@ -5044,7 +5044,7 @@
     "message": "速度ステップ量"
   },
   "feature_sponsorBlockBaseUrl_desc": {
-    "message": "SponsorBlock と DeArrow がデータを取得するサーバーです。アドレスは https:// で始めてください。"
+    "message": "SponsorBlock と DeArrow がデータを取得するサーバーです。最初のサーバーが遅い、または止まっているときは、リストから別のものを選んでください。"
   },
   "feature_sponsorBlockBaseUrl_name": {
     "message": "SponsorBlock API ホスト"
@@ -5272,7 +5272,7 @@
     "message": "煽りタイトルの正規化"
   },
   "feature_tokenThemeBridge_desc": {
-    "message": "YouTube の赤いボタンやバッジを、選んだアクセントカラーにします。"
+    "message": "YouTube の赤と、リンクやボタンの青を、選んだアクセントカラーに置き換えます。"
   },
   "feature_tokenThemeBridge_name": {
     "message": "YouTube にもアクセントカラー"
@@ -5299,7 +5299,7 @@
     "message": "文字起こし, 動画のテキスト, 字幕を読む"
   },
   "feature_uiFontFamily_desc": {
-    "message": "YouTube 全体のフォントを変えます。リストから選んでください。"
+    "message": "YouTube のページと Astra のパネルのフォントを変えます。プレーヤーは変わりません。リストから選んでください。"
   },
   "feature_uiFontFamily_name": {
     "message": "UI フォント"
@@ -5308,7 +5308,7 @@
     "message": "サイドバーのフォント, タイトルのフォント, 書体, フォント変更"
   },
   "feature_uiFontSize_desc": {
-    "message": "YouTube の文字サイズを 8 から 20 px の範囲で変えます。0 なら YouTube のサイズのままです。"
+    "message": "YouTube の文字を 8 から 20 の範囲で大きくしたり小さくしたりします。YouTube の標準は 10 なので、12 にすると全体が 2 割大きくなります。0 なら変えません。"
   },
   "feature_uiFontSize_name": {
     "message": "UI フォントサイズ"
@@ -5341,7 +5341,7 @@
     "message": "動画の反転"
   },
   "feature_videoInsights_desc": {
-    "message": "動画のカテゴリ、正確な投稿日時、チャンネル ID、タグを表示します。"
+    "message": "動画のカテゴリ、正確な投稿日時、チャンネル ID、タグを表示します。ページに足りない情報があるときは、Cookie なしで YouTube に 1 回問い合わせます。"
   },
   "feature_videoInsights_name": {
     "message": "動画の詳細情報"

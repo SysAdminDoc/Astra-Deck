@@ -2995,7 +2995,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		const downloadHealthPanel = {
 			id: 'downloadHealthPanel',
 			name: t('feature_downloadHealthPanel_name', 'Downloader Health Pills'),
-			description: t('feature_downloadHealthPanel_desc', 'Shows next to the download button whether the parts of Astra Downloader (yt-dlp, ffmpeg and the PO Token provider) are ready and up to date.'),
+			description: t('feature_downloadHealthPanel_desc', 'Shows next to the download button which yt-dlp version Astra Downloader has, whether ffmpeg is current and whether the PO Token provider is running.'),
 			group: 'Downloads',
 			icon: 'activity',
 			pages: [PageTypes.WATCH],
@@ -3498,7 +3498,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		const downloadHistoryPanel = {
 			id: 'downloadHistoryPanel',
 			name: t('feature_downloadHistoryPanel_name', 'Download History Panel'),
-			description: t('feature_downloadHistoryPanel_desc', 'Adds a History button next to the download button that lists your last 50 downloads from Astra Downloader.'),
+			description: t('feature_downloadHistoryPanel_desc', 'Adds a History button next to the download button that lists your Astra Downloader downloads, 50 at a time.'),
 			group: 'Downloads',
 			icon: 'history',
 			pages: [PageTypes.WATCH],
@@ -30869,6 +30869,7 @@ __astraDeckRegistry["features/transcript-viewer/index.js"] = function (globalThi
 				} catch {
 					description = '';
 				}
+				description ||= globalThis.YTKitCore?.readWatchDescription?.(document, getVideoId()) || '';
 				try {
 					return parseDescriptionChapters(description) || [];
 				} catch {

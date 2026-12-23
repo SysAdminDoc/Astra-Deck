@@ -174,3 +174,47 @@ test('Anti-Translate Chapters restores the list and the player label, in the tex
     assert.equal(heading.title, 'Middle');
     assert.equal(heading.textContent, undefined);
 });
+
+test('Anti-Translate Chapters keeps working after moving to another video in the same tab', () => {
+    const translated = [
+        { title: 'Einleitung', time: '0:00', seconds: 0 },
+        { title: 'Mitte', time: '1:00', seconds: 60 },
+        { title: 'Ende', time: '2:00', seconds: 120 }
+    ];
+    const world = page({ chapters: translated });
+    let block = '';
+    const asked = [];
+    let parsed = 0;
+    const feature = loadFeature('antiTranslateChapters', {
+        ...world.globals,
+        ...YTKitCore,
+        parseDescriptionChapters: (text) => { parsed += 1; return YTKitCore.parseDescriptionChapters(text); },
+        YTKitCore: { ...YTKitCore, readWatchDescription: (_document, id) => { asked.push(id); return block; } },
+        // What the page's inline player response answers after an in-app move.
+        _rw: { ytInitialPlayerResponse: null }
+    });
+    feature._process();
+    assert.deepEqual(plain(world.globals.readChapters()), [['Einleitung', 0], ['Mitte', 60], ['Ende', 120]],
+        'the data block still names the last video');
+    block = '0:00 Intro\n1:00 Middle\n2:00 End';
+    feature._process();
+    assert.deepEqual(plain(world.globals.readChapters()), [['Intro', 0], ['Middle', 60], ['End', 120]]);
+    assert.deepEqual([...new Set(asked)], ['aircAruvnKk']);
+
+    parsed = 0;
+    feature._process();
+    assert.equal(parsed, 0, 'one description is parsed once');
+});
+
+test('a video without chapters is not parsed again on every page change', () => {
+    let parsed = 0;
+    const feature = loadFeature('antiTranslateChapters', {
+        ...page().globals,
+        ...YTKitCore,
+        parseDescriptionChapters: () => { parsed += 1; return []; },
+        _rw: { ytInitialPlayerResponse: { videoDetails: { shortDescription: 'No times in here' } } }
+    });
+    assert.equal(feature._readOriginalChapters(), null);
+    assert.equal(feature._readOriginalChapters(), null);
+    assert.equal(parsed, 1);
+});

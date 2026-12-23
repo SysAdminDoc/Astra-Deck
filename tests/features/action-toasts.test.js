@@ -21,11 +21,13 @@ const TONE_OF = {
     '#22c55e': 'success',
 };
 
-function harness({ actionToasts, panelOpen = false, onScreen = null } = {}) {
+function harness({ actionToasts, panelOpen = false, onScreen = null, screenReaderNotices } = {}) {
     const shown = [];
+    const drawnWith = [];
     const announced = [];
     const dismissed = [];
     const settings = actionToasts === undefined ? {} : { actionToasts };
+    if (screenReaderNotices !== undefined) settings.globalAriaLiveRegion = screenReaderNotices;
     const api = loadDeclarations(['isQuietToast', 'showQuietToast', 'showToast'], {
         appState: { settings },
         document: {
@@ -36,14 +38,15 @@ function harness({ actionToasts, panelOpen = false, onScreen = null } = {}) {
         normalizeToastTone: (tone) => tone || 'neutral',
         announceA11y: (message) => announced.push(message),
         _getToastSystem: () => ({
-            showToast(message) {
+            showToast(message, _color, options) {
                 shown.push(message);
+                drawnWith.push(options);
                 return { message };
             },
         }),
         dismissToast: (toast, immediate) => { dismissed.push([toast, immediate]); },
     });
-    return { showToast: api.showToast, shown, announced, dismissed };
+    return { showToast: api.showToast, shown, announced, dismissed, drawnWith };
 }
 
 test('action notices default to off in the schema and the shipped defaults', () => {
@@ -105,4 +108,54 @@ test('a quiet notice still clears the toast it would have replaced', () => {
     const empty = harness({ actionToasts: false });
     empty.showToast('Video hidden', '#6b7280');
     assert.deepEqual(empty.dismissed, [], 'nothing on screen, nothing to clear');
+});
+
+test('Screen Reader Notices reads a drawn notice through the standing region, once', () => {
+    const h = harness({ actionToasts: true, screenReaderNotices: true });
+    const undo = { text: 'Undo', onClick() {} };
+    h.showToast('Video hidden', '#6b7280', { action: undo, duration: 5 });
+    h.showToast('No chapters found', '#f59e0b');
+    assert.deepEqual(h.shown, ['Video hidden', 'No chapters found']);
+    assert.deepEqual(h.announced, ['Video hidden', 'No chapters found']);
+    for (const options of h.drawnWith) {
+        assert.equal(options.ariaLive, 'off', 'the pop-up itself is no longer read');
+        assert.equal(options.role, 'group');
+    }
+    assert.equal(h.drawnWith[0].action, undo, 'the rest of the options go through');
+    assert.equal(h.drawnWith[0].duration, 5);
+
+    h.showToast('Download failed', '#ef4444');
+    assert.equal(h.announced.length, 2, 'an error stays an alert, which screen readers do read');
+    assert.equal(h.drawnWith[2].role, undefined);
+
+    const off = harness({ actionToasts: true, screenReaderNotices: false });
+    off.showToast('Video hidden', '#6b7280');
+    assert.deepEqual(off.announced, []);
+    assert.equal(off.drawnWith[0].ariaLive, undefined);
+});
+
+test('announcements use the standing region while Screen Reader Notices has one on the page', async () => {
+    const page = [];
+    const make = () => ({ style: {}, attributes: {}, setAttribute(name, value) { this.attributes[name] = value; }, textContent: '' });
+    const { announceA11y } = loadDeclarations(['_a11yLiveRegion', '_a11yClearTimer', 'announceA11y'], {
+        setTimeout: (fn) => { fn(); return 1; },
+        clearTimeout: () => {},
+        document: {
+            createElement: make,
+            getElementById: (id) => page.find((node) => node.id === id) || null,
+            body: { contains: (node) => page.includes(node), appendChild: (node) => { page.push(node); } },
+        },
+        DebugManager: { log() {} },
+    });
+    const standing = Object.assign(make(), { id: 'ytkit-aria-live' });
+    page.push(standing);
+    announceA11y('Filter applied');
+    assert.equal(standing.textContent, 'Filter applied');
+    assert.equal(page.length, 1, 'no second region');
+
+    page.length = 0;
+    announceA11y('Speed 1.5x');
+    assert.equal(page.length, 1, 'with the feature off again it makes its own');
+    assert.equal(page[0].textContent, 'Speed 1.5x');
+    assert.equal(page[0].attributes['aria-live'], 'polite');
 });

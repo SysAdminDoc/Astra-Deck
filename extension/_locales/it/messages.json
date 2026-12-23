@@ -276,7 +276,7 @@
     "message": "Spegne e riaccende le tue funzioni a metà per volta, così puoi restringere {count} funzioni a una sola in una decina di ricaricamenti. Le tue impostazioni vengono ripristinate alla fine, se interrompi e automaticamente se ti allontani."
   },
   "bisectIntroCountUnknown": {
-    "message": "le tue funzioni"
+    "message": "Spegne e riaccende le tue funzioni a metà per volta finché ne resta una, in una decina di ricaricamenti. Le tue impostazioni vengono ripristinate alla fine, se interrompi e automaticamente se ti allontani."
   },
   "bisectNo": {
     "message": "Sparito"
@@ -2396,7 +2396,7 @@
     "message": "Ciclo A-B"
   },
   "feature_actionToasts_desc": {
-    "message": "Mostra un breve avviso dopo azioni come nascondere un video o saltare un capitolo. Gli avvertimenti compaiono sempre e gli screen reader annunciano comunque ogni avviso."
+    "message": "Mostra un breve avviso dopo azioni come nascondere un video o saltare un capitolo. Gli avvertimenti compaiono anche se è disattivato, tranne con UI compatta e pulita, e gli screen reader annunciano comunque ogni avviso."
   },
   "feature_actionToasts_name": {
     "message": "Avvisi sulle azioni"
@@ -2450,13 +2450,13 @@
     "message": "Mantieni i titoli tradotti per"
   },
   "feature_antiTranslateChapters_desc": {
-    "message": "Mostra i titoli dei capitoli nella lingua originale, nell'elenco dei capitoli e quando punti la barra di avanzamento."
+    "message": "Mostra i titoli dei capitoli nella lingua originale, nell'elenco dei capitoli e accanto al tempo del player."
   },
   "feature_antiTranslateChapters_name": {
     "message": "Anti-traduzione capitoli"
   },
   "feature_antiTranslateThumbnails_desc": {
-    "message": "Mostra la miniatura originale quando YouTube ne mette una tradotta."
+    "message": "Mostra la miniatura originale quando YouTube ne mette una tradotta. Per farlo chiede a YouTube di ogni video, senza i tuoi cookie."
   },
   "feature_antiTranslateThumbnails_name": {
     "message": "Anti-traduzione miniature"
@@ -2543,7 +2543,7 @@
     "message": "EQ parametrico"
   },
   "feature_audioSyncOffsetMs_desc": {
-    "message": "Ritarda l'audio fino a 500 ms quando è in anticipo sull'immagine. Un numero negativo può anticiparlo solo di poco."
+    "message": "Ritarda l'audio fino a 500 ms quando è in anticipo sull'immagine. I numeri negativi non hanno effetto."
   },
   "feature_audioSyncOffsetMs_name": {
     "message": "Offset di sincronizzazione audio"
@@ -2861,7 +2861,7 @@
     "message": "Bagliore ambientale cinema"
   },
   "feature_classicLayoutProfile_desc": {
-    "message": "Moderno mantiene il layout attuale di YouTube. Classico 2020 riporta spazi più stretti e una barra superiore più piccola, Classico 2016 la vecchia pagina di visione."
+    "message": "Moderno mantiene il layout attuale di YouTube. Classico 2020 riduce gli spazi tra i video e restringe la colonna accanto al player. Classico 2016 li riduce ancora e tiene il player piccolo, largo 854 px."
   },
   "feature_classicLayoutProfile_name": {
     "message": "Profilo layout"
@@ -2888,7 +2888,7 @@
     "message": "UI compatta e pulita"
   },
   "feature_codecSelector_desc": {
-    "message": "Sceglie il formato video che YouTube riproduce. H.264 è leggero per i computer più vecchi, AV1 offre la qualità migliore e l'opzione a basso consumo usa quello che il tuo dispositivo gestisce meglio."
+    "message": "Sceglie il formato video che YouTube riproduce. H.264 è leggero per i computer più vecchi, AV1 offre la qualità migliore e A basso consumo usa quello che il tuo dispositivo gestisce meglio."
   },
   "feature_codecSelector_name": {
     "message": "Selettore codec"
@@ -2927,7 +2927,7 @@
     "message": "Comprimi commenti simili"
   },
   "feature_commentEnhancements_desc": {
-    "message": "Evidenzia le risposte del creator e di chi ha scritto il commento, colora i Mi piace in base alla popolarità e aggiunge un pulsante che comprime le risposte di una discussione."
+    "message": "Contrassegna i commenti del creator del video, evidenzia i commenti con almeno 1.000 Mi piace e aggiunge un pulsante che comprime le risposte di una discussione."
   },
   "feature_commentEnhancements_name": {
     "message": "Miglioramenti commenti"
@@ -3098,7 +3098,7 @@
     "message": "Rimuovi emoji"
   },
   "feature_daFallbackFormat_desc": {
-    "message": "Come sistemare il titolo originale quando nessuno ne ha proposto uno migliore su DeArrow."
+    "message": "Sistema il titolo originale con il tuo Formato titolo quando nessuno ne ha proposto uno migliore su DeArrow. La Modalità casual lo disattiva."
   },
   "feature_daFallbackFormat_name": {
     "message": "Formatta titoli originali"
@@ -3164,7 +3164,7 @@
     "message": "Feed Iscrizioni"
   },
   "feature_daSurfaceWatch_desc": {
-    "message": "Usa titolo e miniatura di DeArrow per il video che stai guardando."
+    "message": "Usa il titolo di DeArrow per il video che stai guardando."
   },
   "feature_daSurfaceWatch_name": {
     "message": "Pagina di visualizzazione"
@@ -3194,7 +3194,7 @@
     "message": "Modalità casual"
   },
   "feature_deArrowChannelOverridesPanel_desc": {
-    "message": "Aggiunge un piccolo pulsante DeArrow accanto al nome del canale. Ogni clic passa quel canale da DeArrow ai titoli originali e poi a disattivato."
+    "message": "Aggiunge un piccolo pulsante DeArrow accanto al nome del canale. Con DeArrow attivo, ogni clic passa quel canale da DeArrow ai titoli originali e poi a disattivato."
   },
   "feature_deArrowChannelOverridesPanel_name": {
     "message": "Override DeArrow per canale"
@@ -3299,13 +3299,13 @@
     "message": "Fallback Cobalt self-hosted"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "Mostra accanto al pulsante di download se le parti di Astra Downloader (yt-dlp, ffmpeg e il provider PO Token) sono pronte e aggiornate."
+    "message": "Mostra accanto al pulsante di download quale versione di yt-dlp ha Astra Downloader, se ffmpeg è aggiornato e se il provider PO Token è in funzione."
   },
   "feature_downloadHealthPanel_name": {
     "message": "Indicatori salute Downloader"
   },
   "feature_downloadHistoryPanel_desc": {
-    "message": "Aggiunge accanto al pulsante di download un pulsante Cronologia con gli ultimi 50 download di Astra Downloader."
+    "message": "Aggiunge accanto al pulsante di download un pulsante Cronologia con i tuoi download di Astra Downloader, 50 alla volta."
   },
   "feature_downloadHistoryPanel_name": {
     "message": "Pannello cronologia Download"
@@ -3410,7 +3410,7 @@
     "message": "Avvisi di guasti noti"
   },
   "feature_feedPrefilter_desc": {
-    "message": "Toglie i canali bloccati prima che la pagina li mostri, così le loro schede non compaiono nemmeno per un attimo. Playlist e player non vengono toccati."
+    "message": "Toglie i canali bloccati prima che la pagina li mostri, così le loro schede compaiono di rado, anche solo per un attimo. Playlist e player non vengono toccati."
   },
   "feature_feedPrefilter_name": {
     "message": "Filtra i feed prima del rendering"
@@ -3481,7 +3481,7 @@
     "message": "Forza codec H.264"
   },
   "feature_forceStandardFps_desc": {
-    "message": "Attenua le scelte a 60 fps nel menu della qualità. Per avere sempre 30 fps, attiva Forza codec H.264, che arriva a 1080p30."
+    "message": "Riproduce i video a un massimo di 30 fotogrammi al secondo invece di 60, più leggero per i computer vecchi. Se una qualità esiste solo a 60 fps, viene tolta. Vale dal video successivo."
   },
   "feature_forceStandardFps_name": {
     "message": "Forza frame rate standard"
@@ -3523,7 +3523,7 @@
     "message": "Scorri a schermo intero"
   },
   "feature_globalAriaLiveRegion_desc": {
-    "message": "Permette agli screen reader di leggere ad alta voce gli avvisi di Astra, come lo stato dei download e i risultati dei filtri."
+    "message": "Attivalo se il tuo screen reader salta gli avvisi di Astra. Verranno letti in un modo supportato da più screen reader."
   },
   "feature_globalAriaLiveRegion_name": {
     "message": "Avvisi per screen reader"
@@ -4171,7 +4171,7 @@
     "message": "Rapporto mi piace/visualizzazioni"
   },
   "feature_listFeedLayout_desc": {
-    "message": "Mostra i video di Home, Iscrizioni, Ricerca e canali in righe, con la miniatura a sinistra. Non si può usare insieme a Video per riga."
+    "message": "Mostra i video di Home, Iscrizioni, Ricerca e canali in righe, con la miniatura a sinistra. Non si può usare con Video per riga, e nelle Iscrizioni prevale Visualizzazione iscrizioni quando è attiva."
   },
   "feature_listFeedLayout_name": {
     "message": "Layout feed a elenco"
@@ -4516,7 +4516,7 @@
     "message": "Player esterno"
   },
   "feature_preciseViewCounts_desc": {
-    "message": "Mostra i conteggi visualizzazioni completi (1.234.567) invece di troncati (1,2 Mln)"
+    "message": "Mostra sotto il video il numero completo di visualizzazioni e la data esatta di caricamento, per esempio 1.234.567 invece di 1,2 Mln."
   },
   "feature_preciseViewCounts_name": {
     "message": "Conteggi visualizzazioni precisi"
@@ -4870,7 +4870,7 @@
     "message": "Salta sponsor"
   },
   "feature_sbPerChannelProfiles_desc": {
-    "message": "Aggiunge accanto al nome del canale un pulsante per scegliere quali parti SponsorBlock salta su quel canale."
+    "message": "Aggiunge accanto al nome del canale un pulsante per scegliere quali parti SponsorBlock salta su quel canale. SponsorBlock deve essere attivo."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "Profili SponsorBlock per canale"
@@ -4945,7 +4945,7 @@
     "message": "Menu condivisione pulito"
   },
   "feature_shortsAsRegularVideo_desc": {
-    "message": "Aggiunge agli Shorts i normali comandi di riproduzione e una barra di avanzamento."
+    "message": "Aggiunge agli Shorts i normali comandi di riproduzione e una barra di avanzamento, e ne evita la ripetizione continua."
   },
   "feature_shortsAsRegularVideo_name": {
     "message": "Controlli Player Shorts"
@@ -5044,7 +5044,7 @@
     "message": "Incremento velocità"
   },
   "feature_sponsorBlockBaseUrl_desc": {
-    "message": "Il server da cui SponsorBlock e DeArrow prendono i dati. L'indirizzo deve iniziare con https://."
+    "message": "Il server da cui SponsorBlock e DeArrow prendono i dati. Scegline un altro dall'elenco se il primo è lento o non risponde."
   },
   "feature_sponsorBlockBaseUrl_name": {
     "message": "Host API SponsorBlock"
@@ -5272,7 +5272,7 @@
     "message": "Normalizza titoli clickbait"
   },
   "feature_tokenThemeBridge_desc": {
-    "message": "Colora i pulsanti e i badge rossi di YouTube con il tuo colore di accento."
+    "message": "Usa il tuo colore di accento al posto del rosso di YouTube e del blu di link e pulsanti."
   },
   "feature_tokenThemeBridge_name": {
     "message": "Colore di accento su YouTube"
@@ -5284,7 +5284,7 @@
     "message": "Trascrizione -> AI con un clic"
   },
   "feature_transcriptQaLane_desc": {
-    "message": "Risponde alle domande con l'IA integrata di Chrome su questo dispositivo o con il servizio di IA che hai configurato."
+    "message": "Scegli se a rispondere alle domande è l'IA integrata di Chrome su questo dispositivo o il servizio di IA che hai configurato."
   },
   "feature_transcriptQaLane_name": {
     "message": "Provider per le domande sulla trascrizione"
@@ -5299,7 +5299,7 @@
     "message": "trascrizione, testo del video, leggere il video, sottotitoli come testo"
   },
   "feature_uiFontFamily_desc": {
-    "message": "Cambia il carattere in tutto YouTube. Scegline uno dall'elenco."
+    "message": "Cambia il carattere nelle pagine di YouTube e nei pannelli di Astra, ma non nel player. Scegline uno dall'elenco."
   },
   "feature_uiFontFamily_name": {
     "message": "Carattere dell’interfaccia"
@@ -5308,7 +5308,7 @@
     "message": "font della barra laterale, font dei titoli, carattere, cambiare font"
   },
   "feature_uiFontSize_desc": {
-    "message": "Cambia la dimensione del testo di YouTube, da 8 a 20 px. Con 0 resta quella di YouTube."
+    "message": "Ingrandisce o riduce il testo di YouTube, da 8 a 20. YouTube usa 10, quindi 12 ingrandisce tutto di un quinto. Con 0 non cambia nulla."
   },
   "feature_uiFontSize_name": {
     "message": "Dimensione carattere interfaccia"
@@ -5341,7 +5341,7 @@
     "message": "Capovolgi video"
   },
   "feature_videoInsights_desc": {
-    "message": "Mostra la categoria, la data esatta di caricamento, l'ID del canale e i tag del video."
+    "message": "Mostra la categoria, la data esatta di caricamento, l'ID del canale e i tag del video. Se nella pagina ne manca qualcuno, lo chiede a YouTube una volta, senza i tuoi cookie."
   },
   "feature_videoInsights_name": {
     "message": "Informazioni sul video"

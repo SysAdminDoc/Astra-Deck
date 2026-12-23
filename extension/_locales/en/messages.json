@@ -276,7 +276,7 @@
     "message": "Switches your features off and back on in halves so you can narrow {count} of them down to one in about ten reloads. Your settings are restored when it finishes, when you stop it, and automatically if you walk away."
   },
   "bisectIntroCountUnknown": {
-    "message": "your features"
+    "message": "Switches your features off and back on in halves until one is left, in about ten reloads. Your settings are restored when it finishes, when you stop it, and automatically if you walk away."
   },
   "bisectNo": {
     "message": "Gone"
@@ -2407,7 +2407,7 @@
     "message": "A-B Loop"
   },
   "feature_actionToasts_desc": {
-    "message": "Shows a short notice after actions like hiding a video or skipping a chapter. Warnings always show, and screen readers hear every notice either way."
+    "message": "Shows a short notice after actions like hiding a video or skipping a chapter. Warnings show even when this is off, unless Compact Clean UI is on, and screen readers hear every notice either way."
   },
   "feature_actionToasts_name": {
     "message": "Action Notices"
@@ -2461,13 +2461,13 @@
     "message": "Keep Translated Titles For"
   },
   "feature_antiTranslateChapters_desc": {
-    "message": "Shows chapter titles in their original language, in the chapter list and when you point at the progress bar."
+    "message": "Shows chapter titles in their original language, in the chapter list and beside the player's clock."
   },
   "feature_antiTranslateChapters_name": {
     "message": "Anti-Translate Chapters"
   },
   "feature_antiTranslateThumbnails_desc": {
-    "message": "Shows the original thumbnail when YouTube swaps in a translated one."
+    "message": "Shows the original thumbnail when YouTube swaps in a translated one. It asks YouTube about each video, without your cookies."
   },
   "feature_antiTranslateThumbnails_name": {
     "message": "Anti-Translate Thumbnails"
@@ -2554,7 +2554,7 @@
     "message": "Parametric EQ"
   },
   "feature_audioSyncOffsetMs_desc": {
-    "message": "Delays the sound when it runs ahead of the picture, by up to 500 ms. A negative number can only bring it forward a little."
+    "message": "Delays the sound when it runs ahead of the picture, by up to 500 ms. Negative numbers have no effect."
   },
   "feature_audioSyncOffsetMs_name": {
     "message": "Audio Sync Offset"
@@ -2874,7 +2874,7 @@
     "message": "Cinema Ambient Glow"
   },
   "feature_classicLayoutProfile_desc": {
-    "message": "Modern keeps YouTube's current layout. Classic 2020 brings back tighter spacing and a smaller top bar, and Classic 2016 the older watch page."
+    "message": "Modern keeps YouTube's current layout. Classic 2020 closes up the gaps between videos and narrows the column beside the player. Classic 2016 closes them up further and keeps the player small, at 854 px wide."
   },
   "feature_classicLayoutProfile_name": {
     "message": "Layout Profile"
@@ -2944,7 +2944,7 @@
     "message": "Collapse Similar Comments"
   },
   "feature_commentEnhancements_desc": {
-    "message": "Marks the creator's replies and the original commenter's, colors like counts by how popular a comment is, and adds a button that folds a thread's replies."
+    "message": "Marks the video creator's comments, highlights like counts of 1,000 or more, and adds a button that folds a thread's replies."
   },
   "feature_commentEnhancements_name": {
     "message": "Comment Enhancements"
@@ -3115,7 +3115,7 @@
     "message": "Remove Emojis"
   },
   "feature_daFallbackFormat_desc": {
-    "message": "How to tidy the original title when nobody has suggested a better one on DeArrow."
+    "message": "Tidies the original title with your Title Format when nobody has suggested a better one on DeArrow. Casual Mode turns this off."
   },
   "feature_daFallbackFormat_name": {
     "message": "Format Original Titles"
@@ -3181,7 +3181,7 @@
     "message": "Subscriptions Feed"
   },
   "feature_daSurfaceWatch_desc": {
-    "message": "Use DeArrow's title and thumbnail for the video you're watching."
+    "message": "Use DeArrow's title for the video you're watching."
   },
   "feature_daSurfaceWatch_name": {
     "message": "Watch Page"
@@ -3211,7 +3211,7 @@
     "message": "Casual Mode"
   },
   "feature_deArrowChannelOverridesPanel_desc": {
-    "message": "Adds a small DeArrow button next to the channel name. Each click switches that channel between DeArrow, the original titles, and off."
+    "message": "Adds a small DeArrow button next to the channel name. With DeArrow on, each click switches that channel between DeArrow, the original titles, and off."
   },
   "feature_deArrowChannelOverridesPanel_name": {
     "message": "DeArrow Per-Channel Overrides"
@@ -3316,13 +3316,13 @@
     "message": "Self-Hosted Cobalt Fallback"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "Shows next to the download button whether the parts of Astra Downloader (yt-dlp, ffmpeg and the PO Token provider) are ready and up to date."
+    "message": "Shows next to the download button which yt-dlp version Astra Downloader has, whether ffmpeg is current and whether the PO Token provider is running."
   },
   "feature_downloadHealthPanel_name": {
     "message": "Downloader Health Pills"
   },
   "feature_downloadHistoryPanel_desc": {
-    "message": "Adds a History button next to the download button that lists your last 50 downloads from Astra Downloader."
+    "message": "Adds a History button next to the download button that lists your Astra Downloader downloads, 50 at a time."
   },
   "feature_downloadHistoryPanel_name": {
     "message": "Download History Panel"
@@ -3427,7 +3427,7 @@
     "message": "Known-Breakage Notices"
   },
   "feature_feedPrefilter_desc": {
-    "message": "Takes blocked channels out before the page draws them, so their cards never flash up. Playlists and the player aren't touched."
+    "message": "Removes blocked channels before the page draws, so their cards rarely flash up. Playlists and the player aren't touched."
   },
   "feature_feedPrefilter_name": {
     "message": "Filter Feeds Before Render"
@@ -3498,7 +3498,7 @@
     "message": "Force H.264 Codec"
   },
   "feature_forceStandardFps_desc": {
-    "message": "Grays out the 60 fps choices in the quality menu. To make sure you get 30 fps, turn on Force H.264 Codec, which tops out at 1080p30."
+    "message": "Plays videos at up to 30 frames per second instead of 60, which is easier on older computers. If a video has a quality only at 60 fps, that quality is left out. Starts with the next video."
   },
   "feature_forceStandardFps_name": {
     "message": "Force Standard Frame Rate"
@@ -3540,7 +3540,7 @@
     "message": "Scroll in Fullscreen"
   },
   "feature_globalAriaLiveRegion_desc": {
-    "message": "Lets screen readers read Astra's notices aloud, such as download updates and filter results."
+    "message": "Turn this on if your screen reader skips Astra's pop-up notices. They're then read out in a way more screen readers support."
   },
   "feature_globalAriaLiveRegion_name": {
     "message": "Screen Reader Notices"
@@ -4190,7 +4190,7 @@
     "message": "Like-to-View Ratio"
   },
   "feature_listFeedLayout_desc": {
-    "message": "Shows videos on Home, Subscriptions, Search and channel pages as rows, with the thumbnail on the left. It can't be used together with Videos Per Row."
+    "message": "Shows videos on Home, Subscriptions, Search and channel pages as rows, with the thumbnail on the left. It can't be used with Videos Per Row, and Subscription View Controls takes over on Subscriptions when it's on."
   },
   "feature_listFeedLayout_name": {
     "message": "List Feed Layout"
@@ -4535,7 +4535,7 @@
     "message": "Pop-Out Player"
   },
   "feature_preciseViewCounts_desc": {
-    "message": "Show full view counts (1,234,567) instead of truncated (1.2M)"
+    "message": "Shows the full view count and the exact upload date under a video, such as 1,234,567 views instead of 1.2M."
   },
   "feature_preciseViewCounts_name": {
     "message": "Precise View Counts"
@@ -4891,7 +4891,7 @@
     "message": "Skip Sponsors"
   },
   "feature_sbPerChannelProfiles_desc": {
-    "message": "Adds a button next to the channel name where you pick which parts SponsorBlock skips on that channel."
+    "message": "Adds a button next to the channel name where you pick which parts SponsorBlock skips on that channel. SponsorBlock has to be on."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "SponsorBlock Per-Channel Profiles"
@@ -4966,7 +4966,7 @@
     "message": "Clean Share Menu"
   },
   "feature_shortsAsRegularVideo_desc": {
-    "message": "Adds normal playback controls and a seek bar to Shorts."
+    "message": "Adds normal playback controls and a seek bar to Shorts, and stops them from looping."
   },
   "feature_shortsAsRegularVideo_name": {
     "message": "Shorts Player Controls"
@@ -5065,7 +5065,7 @@
     "message": "Speed Step Amount"
   },
   "feature_sponsorBlockBaseUrl_desc": {
-    "message": "The server SponsorBlock and DeArrow get their data from. Its address has to start with https://."
+    "message": "The server SponsorBlock and DeArrow get their data from. Pick another one from the list if the first is slow or down."
   },
   "feature_sponsorBlockBaseUrl_name": {
     "message": "SponsorBlock API Host"
@@ -5293,7 +5293,7 @@
     "message": "Normalize Clickbait Titles"
   },
   "feature_tokenThemeBridge_desc": {
-    "message": "Colors YouTube's own red buttons and badges with your accent color."
+    "message": "Uses your accent color in place of YouTube's red and the blue of its links and buttons."
   },
   "feature_tokenThemeBridge_name": {
     "message": "Accent Color on YouTube"
@@ -5305,7 +5305,7 @@
     "message": "Transcript → AI One-Click Handoff"
   },
   "feature_transcriptQaLane_desc": {
-    "message": "Answer your questions with Chrome's built-in AI on this device or with the AI service you set up."
+    "message": "Choose whether Chrome's built-in AI on this device or the AI service you set up answers your questions."
   },
   "feature_transcriptQaLane_name": {
     "message": "Transcript Q&A Provider"
@@ -5320,7 +5320,7 @@
     "message": "transcript, video text, read the video, captions as text"
   },
   "feature_uiFontFamily_desc": {
-    "message": "Changes the font across all of YouTube. Pick one from the list."
+    "message": "Changes the font on YouTube's pages and Astra's panels, but not in the player. Pick one from the list."
   },
   "feature_uiFontFamily_name": {
     "message": "UI Font"
@@ -5329,7 +5329,7 @@
     "message": "sidebar font, menu font, title font, typeface, change font"
   },
   "feature_uiFontSize_desc": {
-    "message": "Changes YouTube's text size, from 8 to 20 px. 0 keeps YouTube's own size."
+    "message": "Makes YouTube's text larger or smaller, from 8 to 20. YouTube's own size is 10, so 12 makes everything a fifth larger. 0 leaves it alone."
   },
   "feature_uiFontSize_name": {
     "message": "UI Font Size"
@@ -5362,7 +5362,7 @@
     "message": "Video Flip"
   },
   "feature_videoInsights_desc": {
-    "message": "Shows the video's category, exact upload date, channel ID and tags."
+    "message": "Shows the video's category, exact upload date, channel ID and tags. When the page is missing some of them, it asks YouTube once, without your cookies."
   },
   "feature_videoInsights_name": {
     "message": "Video Insights"

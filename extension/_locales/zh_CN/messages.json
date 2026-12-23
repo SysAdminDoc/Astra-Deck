@@ -276,7 +276,7 @@
     "message": "按一半一半地关闭并重新开启你的功能，让你在大约十次刷新内把 {count} 个功能缩小到一个。设置会在结束时、你停止时以及你离开后自动恢复。"
   },
   "bisectIntroCountUnknown": {
-    "message": "你的功能"
+    "message": "按一半一半地关闭并重新开启你的功能，大约十次刷新后只剩一个。设置会在结束时、你停止时以及你离开后自动恢复。"
   },
   "bisectNo": {
     "message": "不再发生"
@@ -2396,7 +2396,7 @@
     "message": "A-B 循环"
   },
   "feature_actionToasts_desc": {
-    "message": "在隐藏视频或跳过章节等操作后显示简短提示。警告始终会显示，屏幕阅读器无论如何都会朗读每条提示。"
+    "message": "在隐藏视频或跳过章节等操作后显示简短提示。即使关闭此项，警告仍会显示，除非开启了“紧凑清爽界面”；屏幕阅读器无论如何都会朗读每条提示。"
   },
   "feature_actionToasts_name": {
     "message": "操作提示"
@@ -2450,13 +2450,13 @@
     "message": "保留以下频道的翻译标题"
   },
   "feature_antiTranslateChapters_desc": {
-    "message": "在章节列表中以及指向进度条时，以原始语言显示章节标题。"
+    "message": "在章节列表中以及播放器时间旁边，以原始语言显示章节标题。"
   },
   "feature_antiTranslateChapters_name": {
     "message": "反翻译章节"
   },
   "feature_antiTranslateThumbnails_desc": {
-    "message": "当 YouTube 换成翻译版缩略图时，显示原始缩略图。"
+    "message": "当 YouTube 换成翻译版缩略图时，显示原始缩略图。它会就每个视频向 YouTube 查询，不附带你的 Cookie。"
   },
   "feature_antiTranslateThumbnails_name": {
     "message": "反翻译缩略图"
@@ -2543,7 +2543,7 @@
     "message": "参数均衡器"
   },
   "feature_audioSyncOffsetMs_desc": {
-    "message": "当声音比画面快时，最多延迟 500 毫秒。负数只能稍微提前一点。"
+    "message": "当声音比画面快时，最多延迟 500 毫秒。负数不起作用。"
   },
   "feature_audioSyncOffsetMs_name": {
     "message": "音频同步偏移"
@@ -2861,7 +2861,7 @@
     "message": "影院氛围光效"
   },
   "feature_classicLayoutProfile_desc": {
-    "message": "现代模式保持 YouTube 目前的布局。经典 2020 恢复更紧凑的间距和更小的顶栏，经典 2016 恢复旧版观看页面。"
+    "message": "现代保持 YouTube 目前的布局。经典 2020 缩小视频之间的间距，并收窄播放器旁边的栏。经典 2016 间距更小，播放器也保持较小，宽 854 px。"
   },
   "feature_classicLayoutProfile_name": {
     "message": "布局配置"
@@ -2927,7 +2927,7 @@
     "message": "折叠相似评论"
   },
   "feature_commentEnhancements_desc": {
-    "message": "标记创作者和原评论者的回复，按热度为点赞数上色，并添加一个可折叠整个讨论串回复的按钮。"
+    "message": "标记视频创作者的评论，突出显示 1,000 个以上的点赞数，并添加一个可折叠整个讨论串回复的按钮。"
   },
   "feature_commentEnhancements_name": {
     "message": "评论增强"
@@ -3098,7 +3098,7 @@
     "message": "移除表情符号"
   },
   "feature_daFallbackFormat_desc": {
-    "message": "当 DeArrow 上没有人提出更好的标题时，如何整理原标题。"
+    "message": "当 DeArrow 上没有人提出更好的标题时，按你的“标题格式”整理原标题。“休闲模式”会关闭此功能。"
   },
   "feature_daFallbackFormat_name": {
     "message": "格式化原始标题"
@@ -3164,7 +3164,7 @@
     "message": "订阅信息流"
   },
   "feature_daSurfaceWatch_desc": {
-    "message": "为你正在观看的视频使用 DeArrow 的标题和缩略图。"
+    "message": "为你正在观看的视频使用 DeArrow 的标题。"
   },
   "feature_daSurfaceWatch_name": {
     "message": "观看页面"
@@ -3194,7 +3194,7 @@
     "message": "休闲模式"
   },
   "feature_deArrowChannelOverridesPanel_desc": {
-    "message": "在频道名称旁添加一个小的 DeArrow 按钮。每点一次，该频道就在 DeArrow、原始标题和关闭之间切换。"
+    "message": "在频道名称旁添加一个小的 DeArrow 按钮。开启 DeArrow 后，每点一次，该频道就在 DeArrow、原始标题和关闭之间切换。"
   },
   "feature_deArrowChannelOverridesPanel_name": {
     "message": "DeArrow 按频道覆盖"
@@ -3299,13 +3299,13 @@
     "message": "自托管 Cobalt 备用功能"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "在下载按钮旁显示 Astra Downloader 的各个组件（yt-dlp、ffmpeg 和 PO Token 提供程序）是否就绪且为最新。"
+    "message": "在下载按钮旁显示 Astra Downloader 的 yt-dlp 版本、ffmpeg 是否为最新，以及 PO Token 提供程序是否正在运行。"
   },
   "feature_downloadHealthPanel_name": {
     "message": "下载器健康状态"
   },
   "feature_downloadHistoryPanel_desc": {
-    "message": "在下载按钮旁添加历史记录按钮，列出你最近用 Astra Downloader 下载的 50 项。"
+    "message": "在下载按钮旁添加历史记录按钮，列出你用 Astra Downloader 下载的内容，每次显示 50 项。"
   },
   "feature_downloadHistoryPanel_name": {
     "message": "下载历史面板"
@@ -3410,7 +3410,7 @@
     "message": "已知故障通知"
   },
   "feature_feedPrefilter_desc": {
-    "message": "在页面绘制之前就移除已屏蔽的频道，卡片不会一闪而过。播放列表和播放器不受影响。"
+    "message": "在页面绘制之前就移除已屏蔽的频道，卡片很少会一闪而过。播放列表和播放器不受影响。"
   },
   "feature_feedPrefilter_name": {
     "message": "渲染前过滤信息流"
@@ -3481,7 +3481,7 @@
     "message": "强制 H.264 编解码器"
   },
   "feature_forceStandardFps_desc": {
-    "message": "将画质菜单中的 60 fps 选项变灰。若要确保 30 fps，请开启“强制 H.264 编解码器”，其上限为 1080p30。"
+    "message": "以最高每秒 30 帧而不是 60 帧播放视频，减轻旧电脑的负担。只有 60 fps 版本的画质将不再提供。从下一个视频开始生效。"
   },
   "feature_forceStandardFps_name": {
     "message": "强制标准帧率"
@@ -3523,7 +3523,7 @@
     "message": "全屏滚动"
   },
   "feature_globalAriaLiveRegion_desc": {
-    "message": "让屏幕阅读器朗读 Astra 的提示，例如下载进度和过滤结果。"
+    "message": "如果你的屏幕阅读器会跳过 Astra 的提示，请开启此项。提示会改用更多屏幕阅读器支持的方式朗读。"
   },
   "feature_globalAriaLiveRegion_name": {
     "message": "屏幕阅读器提示"
@@ -4147,7 +4147,7 @@
     "message": "初始播放器状态（后台）"
   },
   "feature_initialPlayerStateForeground_desc": {
-    "message": "在你正在看的标签页中打开视频时的行为。“继承”表示由 YouTube 决定。"
+    "message": "在你正在看的标签页中打开视频时的行为。“沿用”表示由 YouTube 决定。"
   },
   "feature_initialPlayerStateForeground_name": {
     "message": "初始播放器状态（前台）"
@@ -4171,7 +4171,7 @@
     "message": "点赞播放比"
   },
   "feature_listFeedLayout_desc": {
-    "message": "将首页、订阅、搜索和频道页面的视频以行的形式显示，缩略图在左侧。不能与“每行视频数”同时使用。"
+    "message": "将首页、订阅、搜索和频道页面的视频以行的形式显示，缩略图在左侧。不能与“每行视频数”同时使用；开启“订阅视图控制”时，订阅页面以它为准。"
   },
   "feature_listFeedLayout_name": {
     "message": "列表式信息流布局"
@@ -4516,7 +4516,7 @@
     "message": "弹出播放器"
   },
   "feature_preciseViewCounts_desc": {
-    "message": "显示完整播放次数（1,234,567）而非截断的（120 万）"
+    "message": "在视频下方显示完整播放次数和确切上传日期，例如显示 1,234,567 而不是 123万。"
   },
   "feature_preciseViewCounts_name": {
     "message": "精确播放次数"
@@ -4870,7 +4870,7 @@
     "message": "跳过赞助商"
   },
   "feature_sbPerChannelProfiles_desc": {
-    "message": "在频道名称旁添加按钮，用来选择 SponsorBlock 在该频道跳过哪些部分。"
+    "message": "在频道名称旁添加按钮，用来选择 SponsorBlock 在该频道跳过哪些部分。需要开启 SponsorBlock。"
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "SponsorBlock 按频道配置"
@@ -4945,7 +4945,7 @@
     "message": "清理分享菜单"
   },
   "feature_shortsAsRegularVideo_desc": {
-    "message": "为 Shorts 添加常规播放控件和进度条。"
+    "message": "为 Shorts 添加常规播放控件和进度条，并停止循环播放。"
   },
   "feature_shortsAsRegularVideo_name": {
     "message": "Shorts 播放器控件"
@@ -5044,7 +5044,7 @@
     "message": "速度步进量"
   },
   "feature_sponsorBlockBaseUrl_desc": {
-    "message": "SponsorBlock 和 DeArrow 获取数据的服务器。地址必须以 https:// 开头。"
+    "message": "SponsorBlock 和 DeArrow 获取数据的服务器。如果第一个很慢或无法访问，请从列表中选择另一个。"
   },
   "feature_sponsorBlockBaseUrl_name": {
     "message": "SponsorBlock API 主机"
@@ -5272,7 +5272,7 @@
     "message": "规范化标题党标题"
   },
   "feature_tokenThemeBridge_desc": {
-    "message": "将 YouTube 自带的红色按钮和徽章改为你的强调色。"
+    "message": "用你的强调色替换 YouTube 的红色，以及其链接和按钮的蓝色。"
   },
   "feature_tokenThemeBridge_name": {
     "message": "将强调色用于 YouTube"
@@ -5299,7 +5299,7 @@
     "message": "文字稿, 视频文字, 阅读字幕"
   },
   "feature_uiFontFamily_desc": {
-    "message": "更改整个 YouTube 的字体。请从列表中选择。"
+    "message": "更改 YouTube 页面和 Astra 面板的字体，播放器不受影响。请从列表中选择。"
   },
   "feature_uiFontFamily_name": {
     "message": "界面字体"
@@ -5308,7 +5308,7 @@
     "message": "侧边栏字体, 标题字体, 更换字体"
   },
   "feature_uiFontSize_desc": {
-    "message": "更改 YouTube 的文字大小，范围为 8 到 20 px。0 表示保持 YouTube 原来的大小。"
+    "message": "放大或缩小 YouTube 的文字，范围为 8 到 20。YouTube 自己的大小是 10，因此设为 12 会让所有文字大五分之一。0 表示不改变。"
   },
   "feature_uiFontSize_name": {
     "message": "界面字号"
@@ -5341,7 +5341,7 @@
     "message": "视频翻转"
   },
   "feature_videoInsights_desc": {
-    "message": "显示视频的类别、确切上传日期、频道 ID 和标签。"
+    "message": "显示视频的类别、确切上传日期、频道 ID 和标签。如果页面缺少其中某项，会向 YouTube 查询一次，不附带你的 Cookie。"
   },
   "feature_videoInsights_name": {
     "message": "视频详细信息"

@@ -55,7 +55,7 @@ function publish(document, player, nowMs = Date.now()) {
     else document.documentElement.removeAttribute(STATE_ATTR);
 }
 
-function loadLiveFeature(video, writes, { ad = false } = {}) {
+function loadLiveFeature(video, writes, { ad = false, maxRate = 1.25 } = {}) {
     const document = fakeDocument(() => []);
     const timers = [];
     const feature = loadFeature('liveLatencyCatchup', {
@@ -65,7 +65,7 @@ function loadLiveFeature(video, writes, { ad = false } = {}) {
         appState: {
             settings: {
                 liveLatencyTargetSeconds: 8,
-                liveLatencyMaxRate: 1.25
+                liveLatencyMaxRate: maxRate
             }
         },
         getMainVideoElement: () => video,
@@ -230,6 +230,18 @@ test('a paused or stalled stream hides the readout and hands the rate back', () 
 
     feature.destroy();
     assert.equal(pending().length, 0, 'teardown leaves no re-check behind');
+});
+
+test('catch-up reaches the speed that was picked, and eases off near the edge', () => {
+    const writes = [];
+    const video = liveVideo();
+    const { feature, document } = loadLiveFeature(video, writes, { maxRate: 2 });
+    publish(document, livePlayer({ current: 565640, seekableEnd: 565700 }));
+    feature._tick();
+    assert.equal(video.playbackRate, 2, 'a minute behind, the 2x limit is used');
+    publish(document, livePlayer({ current: 565688, seekableEnd: 565700 }));
+    feature._tick();
+    assert.ok(video.playbackRate > 1 && video.playbackRate <= 1.25, `close to the edge: ${video.playbackRate}`);
 });
 
 test('an ad starting mid-boost takes the rate back to normal', () => {

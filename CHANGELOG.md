@@ -113,6 +113,13 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Normalize Clickbait Titles changes every shouted word. Short ones such as "THIS" and "BEST" used to stay in capitals, "DON'T" became "DON't", and mixed-case names such as "iPhone" lost their capitals.
 - A title changed by Anti-Translate or Normalize Clickbait Titles no longer stays on the page after you move to another video.
 - Clicking into Quick Links, Custom CSS or a filter list in the popup's settings list and out again no longer joins all its lines into one and saves that. Settings with several lines now get a box that shows them.
+- Codec Selector and Force H.264 Codec apply to the first video you open in a tab. They only took effect from the second one on.
+- Force Standard Frame Rate now really keeps videos at 30 frames per second. It used to gray out the 60 fps choices in the quality menu and leave the video at 60.
+- Live Catch-up Max Rate goes as high as you set it. It stopped at 1.5x even with 2x picked, and it still slows down near the live edge.
+- With Screen Reader Notices on, Astra's pop-up notices are read out from one fixed place on the page, which more screen readers pick up.
+- Anti-Translate Chapters and the chapter list in a transcript export keep working after you click through to another video.
+- More than 20 settings say what they do more accurately, in all 11 languages. Among them are UI Font Size (YouTube's own size is 10), Layout Profile, Comment Enhancements and the ones that ask YouTube for extra data.
+- A space typed before or after a value in the popup's settings list is dropped when it's saved.
 
 ### Changed
 

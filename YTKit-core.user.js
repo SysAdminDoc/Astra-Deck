@@ -58,6 +58,7 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 	var CHANNEL_MODULE = 'core/bridge-channel.js';
 	var FLAG_PATTERN = /^[A-Za-z0-9_,\s-]*$/;
 	var MAX_FLAG_TEXT = 4000;
+	var CODECS = Object.freeze(['efficient', 'h264', 'vp9', 'av1']);
 	var SWITCHES = Object.freeze([
 		Object.freeze({ featureId: 'forceDvr', attribute: 'data-ytkit-force-dvr' }),
 		Object.freeze({ featureId: 'hideAutoChapters', attribute: 'data-ytkit-hide-auto-chapters' }),
@@ -70,6 +71,27 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 		Object.freeze({
 			featureId: 'stickyVideo',
 			attribute: 'data-ytkit-classic-watch-layout'
+		}),
+		Object.freeze({
+			featureId: 'forceH264',
+			attribute: 'data-ytkit-codec',
+			everyPage: true,
+			value: 'h264'
+		}),
+		Object.freeze({
+			featureId: 'codecSelector',
+			attribute: 'data-ytkit-codec',
+			everyPage: true,
+			valueFrom: function (settings) {
+				if (CODECS.indexOf(settings.codecSelector) === -1) return '';
+				return settings.forceH264 === true ? 'h264' : settings.codecSelector;
+			}
+		}),
+		Object.freeze({
+			featureId: 'forceStandardFps',
+			attribute: 'data-ytkit-max-fps',
+			everyPage: true,
+			value: '30'
 		})
 	]);
 	var NATIVE_UI_CLASS = 'ytkit-restore-native-ui';
@@ -88,17 +110,19 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 		if (typeof value !== 'string' || value.length > MAX_FLAG_TEXT || !FLAG_PATTERN.test(value)) return '';
 		return value.trim();
 	}
-	function planEarlySwitches(settings) {
+	function planEarlySwitches(settings, onWatchPage) {
 		var plan = [];
 		if (!settings || typeof settings !== 'object' || Array.isArray(settings)) return plan;
 		for (var i = 0; i < SWITCHES.length; i += 1) {
 			var entry = SWITCHES[i];
-			if (settings[entry.featureId] !== true) continue;
+			if (onWatchPage === false && !entry.everyPage) continue;
+			if (!entry.valueFrom && settings[entry.featureId] !== true) continue;
 			if (entry.flagsAttribute) {
 				var text = normalizeFlagText(settings[entry.flagsKey]);
 				if (text) plan.push({ name: entry.flagsAttribute, value: text, featureId: entry.featureId });
 			}
-			plan.push({ name: entry.attribute, value: 'on', featureId: entry.featureId });
+			var value = entry.valueFrom ? entry.valueFrom(settings) : (entry.value || 'on');
+			if (value) plan.push({ name: entry.attribute, value: value, featureId: entry.featureId });
 		}
 		return plan;
 	}
@@ -192,14 +216,20 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 			}
 		}).catch(function () {
 		});
-		if (!location || !isWatchPath(location.pathname) || isSafeModeUrl(location.search)) {
+		if (!location || isSafeModeUrl(location.search)) {
 			return nativeUi.then(function () { return 0; });
 		}
-		return Promise.all([read, loadChannel(api), nativeUi]).then(function (results) {
-			if (settled || root.__ytkitRuntimeBootstrap) return 0;
+		var onWatchPage = isWatchPath(location.pathname);
+		var channel = onWatchPage ? loadChannel(api) : null;
+		return Promise.all([read, channel, nativeUi]).then(function (results) {
 			var stored = results[0] || {};
 			if (stored[SAFE_MODE_KEY] === true) return 0;
-			return publish(planEarlySwitches(stored[SETTINGS_KEY]));
+			var plan = planEarlySwitches(stored[SETTINGS_KEY], onWatchPage);
+			if (!plan.length) return 0;
+			return (channel || loadChannel(api)).then(function () {
+				if (settled || root.__ytkitRuntimeBootstrap) return 0;
+				return publish(plan);
+			});
 		}).catch(function () {
 			return 0;
 		});
@@ -29107,6 +29137,7 @@ void 0;
 		? MediaCapabilities.prototype.decodingInfo : null;
 	var _codec = 'auto';
 	var _effective = 'auto';
+	var _maxFps = 0;
 	var _patched = false;
 	var _efficientProbe = null;
 	var EFFICIENT_CANDIDATES = [
@@ -29155,7 +29186,14 @@ void 0;
 		});
 		return _efficientProbe;
 	}
+	function isTooFast(framerate) {
+		return _maxFps > 0 && Number(framerate) > _maxFps;
+	}
 	function shouldBlock(type) {
+		if (_maxFps > 0) {
+			var framerate = /framerate\s*=\s*"?(\d+(?:\.\d+)?)/i.exec(type);
+			if (framerate && isTooFast(framerate[1])) return true;
+		}
 		if (_effective === 'h264' && /vp0?9|av01/i.test(type)) return true;
 		if (_effective === 'vp9') {
 			if (/av01/i.test(type)) return true;
@@ -29179,7 +29217,7 @@ void 0;
 		applyPatch();
 	}
 	function applyPatch() {
-		if (_effective === 'auto') {
+		if (_effective === 'auto' && !_maxFps) {
 			if (_patched) {
 				HTMLVideoElement.prototype.canPlayType = _origCanPlay;
 				if (_origIsTypeSupported) MediaSource.isTypeSupported = _origIsTypeSupported;
@@ -29200,8 +29238,9 @@ void 0;
 		}
 		if (_origDecodingInfo) {
 			MediaCapabilities.prototype.decodingInfo = function(config) {
-				var contentType = config && config.video && config.video.contentType;
-				if (contentType && shouldBlock(contentType)) {
+				var video = config && config.video;
+				var contentType = video && video.contentType;
+				if (contentType && (shouldBlock(contentType) || isTooFast(video.framerate))) {
 					return Promise.resolve({ supported: false, smooth: false, powerEfficient: false });
 				}
 				return _origDecodingInfo.call(this, config);
@@ -29209,12 +29248,17 @@ void 0;
 		}
 		_patched = true;
 	}
-	_obsRegister(['data-ytkit-codec'], function() {
-		var val = _bridgeGet('data-ytkit-codec');
-		if (val !== null && val !== _codec) {
-			_codec = val || 'auto';
-			sync();
-		}
+	function readMaxFps() {
+		var limit = Number(_bridgeGet('data-ytkit-max-fps'));
+		return limit > 0 ? limit : 0;
+	}
+	_obsRegister(['data-ytkit-codec', 'data-ytkit-max-fps'], function() {
+		var codec = _bridgeGet('data-ytkit-codec') || 'auto';
+		var maxFps = readMaxFps();
+		if (codec === _codec && maxFps === _maxFps) return;
+		_codec = codec;
+		_maxFps = maxFps;
+		sync();
 	});
 	const inNodeTests = typeof process !== 'undefined'
 		&& !!process.versions
@@ -29223,7 +29267,9 @@ void 0;
 		module.exports = { probeEfficientCodec: probeEfficientCodec, EFFICIENT_CANDIDATES: EFFICIENT_CANDIDATES };
 	}
 	var initial = _bridgeGet('data-ytkit-codec');
-	if (initial) { _codec = initial; sync(); }
+	_maxFps = readMaxFps();
+	if (initial) _codec = initial;
+	if (initial || _maxFps) sync();
 })();
 (function() {
 	'use strict';

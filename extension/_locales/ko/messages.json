@@ -276,7 +276,7 @@
     "message": "기능을 절반씩 껐다 켜서 {count}개를 약 10번의 새로고침으로 하나까지 좁힙니다. 설정은 완료할 때, 중단할 때, 그리고 그냥 자리를 떠도 자동으로 복원됩니다."
   },
   "bisectIntroCountUnknown": {
-    "message": "기능"
+    "message": "기능을 절반씩 껐다 켜서 약 10번의 새로고침으로 하나까지 좁힙니다. 설정은 완료할 때, 중단할 때, 그리고 그냥 자리를 떠도 자동으로 복원됩니다."
   },
   "bisectNo": {
     "message": "사라짐"
@@ -418,7 +418,7 @@
     "message": "추천 안함"
   },
   "bulkDontRecommendTitleTpl": {
-    "message": "이 채널들을 추천하지 말라고 YouTube에 알립니다. 한 번에 최대 {count}개입니다. Astra도 동영상을 숨깁니다."
+    "message": "이 채널들을 추천하지 말라고 YouTube에 알립니다(한 번에 최대 {count}개). Astra도 동영상을 숨깁니다."
   },
   "bulkExportLog": {
     "message": "로그 내보내기"
@@ -442,7 +442,7 @@
     "message": "관심 없음"
   },
   "bulkNotInterestedTitleTpl": {
-    "message": "관심이 없다고 YouTube에 알립니다. 한 번에 최대 {count}개입니다. Astra도 동영상을 숨깁니다."
+    "message": "관심이 없다고 YouTube에 알립니다(한 번에 최대 {count}개). Astra도 동영상을 숨깁니다."
   },
   "bulkRestoredTpl": {
     "message": "다시 표시한 동영상: {count}개. YouTube에 알린 내용은 그대로 남습니다."
@@ -2396,7 +2396,7 @@
     "message": "A-B 반복"
   },
   "feature_actionToasts_desc": {
-    "message": "동영상 숨기기나 챕터 건너뛰기 같은 동작 뒤에 짧은 알림을 보여 줍니다. 경고는 항상 표시되고, 스크린 리더는 이 설정과 상관없이 모든 알림을 읽어 줍니다."
+    "message": "동영상 숨기기나 챕터 건너뛰기 같은 동작 뒤에 짧은 알림을 보여 줍니다. 경고는 꺼져 있어도 표시되지만 '컴팩트 클린 UI'가 켜져 있으면 나오지 않으며, 스크린 리더는 이 설정과 상관없이 모든 알림을 읽어 줍니다."
   },
   "feature_actionToasts_name": {
     "message": "작업 알림"
@@ -2450,13 +2450,13 @@
     "message": "번역된 제목 유지 채널"
   },
   "feature_antiTranslateChapters_desc": {
-    "message": "챕터 목록과 진행 막대에 마우스를 올렸을 때의 챕터 제목을 원래 언어로 표시합니다."
+    "message": "챕터 목록과 플레이어의 시간 표시 옆에 나오는 챕터 제목을 원래 언어로 표시합니다."
   },
   "feature_antiTranslateChapters_name": {
     "message": "챕터 자동 번역 방지"
   },
   "feature_antiTranslateThumbnails_desc": {
-    "message": "YouTube가 번역된 썸네일로 바꾸면 원래 썸네일을 표시합니다."
+    "message": "YouTube가 번역된 썸네일로 바꾸면 원래 썸네일을 표시합니다. 동영상마다 쿠키 없이 YouTube에 확인합니다."
   },
   "feature_antiTranslateThumbnails_name": {
     "message": "썸네일 자동 번역 방지"
@@ -2543,7 +2543,7 @@
     "message": "파라메트릭 EQ"
   },
   "feature_audioSyncOffsetMs_desc": {
-    "message": "소리가 화면보다 빠를 때 최대 500 ms까지 늦춥니다. 음수로는 조금만 앞당길 수 있습니다."
+    "message": "소리가 화면보다 빠를 때 최대 500 ms까지 늦춥니다. 음수는 효과가 없습니다."
   },
   "feature_audioSyncOffsetMs_name": {
     "message": "오디오 동기화 오프셋"
@@ -2861,7 +2861,7 @@
     "message": "시네마 앰비언트 글로우"
   },
   "feature_classicLayoutProfile_desc": {
-    "message": "모던은 YouTube의 현재 레이아웃을 유지합니다. 클래식 2020은 좁은 간격과 작은 상단 바를, 클래식 2016은 예전 시청 페이지를 되살립니다."
+    "message": "모던은 YouTube의 현재 레이아웃을 유지합니다. 클래식 2020은 동영상 사이 간격을 좁히고 플레이어 옆 열을 줄입니다. 클래식 2016은 간격을 더 좁히고 플레이어를 너비 854px로 작게 유지합니다."
   },
   "feature_classicLayoutProfile_name": {
     "message": "레이아웃 프로필"
@@ -2888,7 +2888,7 @@
     "message": "컴팩트 클린 UI"
   },
   "feature_codecSelector_desc": {
-    "message": "YouTube가 재생할 동영상 형식을 고릅니다. H.264는 오래된 컴퓨터에 부담이 적고, AV1은 화질이 가장 좋으며, 절전은 기기에 가장 잘 맞는 형식을 씁니다."
+    "message": "YouTube가 재생할 동영상 형식을 고릅니다. H.264는 오래된 컴퓨터에 부담이 적고, AV1은 화질이 가장 좋으며, 저전력은 기기에 가장 잘 맞는 형식을 씁니다."
   },
   "feature_codecSelector_name": {
     "message": "코덱 선택기"
@@ -2927,7 +2927,7 @@
     "message": "비슷한 댓글 접기"
   },
   "feature_commentEnhancements_desc": {
-    "message": "크리에이터와 원래 댓글 작성자의 답글을 표시하고, 좋아요 수를 인기도에 따라 색칠하며, 스레드의 답글을 접는 버튼을 추가합니다."
+    "message": "동영상 크리에이터의 댓글을 표시하고, 1,000개 이상의 좋아요 수를 강조하며, 스레드의 답글을 접는 버튼을 추가합니다."
   },
   "feature_commentEnhancements_name": {
     "message": "댓글 기능 향상"
@@ -3098,7 +3098,7 @@
     "message": "이모지 제거"
   },
   "feature_daFallbackFormat_desc": {
-    "message": "DeArrow에 더 나은 제목을 제안한 사람이 없을 때 원래 제목을 어떻게 다듬을지 정합니다."
+    "message": "DeArrow에 더 나은 제목을 제안한 사람이 없을 때 '제목 형식'에 맞춰 원래 제목을 다듬습니다. '캐주얼 모드'에서는 작동하지 않습니다."
   },
   "feature_daFallbackFormat_name": {
     "message": "원본 제목 형식"
@@ -3164,7 +3164,7 @@
     "message": "구독 피드"
   },
   "feature_daSurfaceWatch_desc": {
-    "message": "지금 보는 동영상에 DeArrow의 제목과 썸네일을 사용합니다."
+    "message": "지금 보는 동영상에 DeArrow의 제목을 사용합니다."
   },
   "feature_daSurfaceWatch_name": {
     "message": "시청 페이지"
@@ -3194,7 +3194,7 @@
     "message": "캐주얼 모드"
   },
   "feature_deArrowChannelOverridesPanel_desc": {
-    "message": "채널 이름 옆에 작은 DeArrow 버튼을 추가합니다. 클릭할 때마다 그 채널이 DeArrow, 원래 제목, 끄기 순으로 바뀝니다."
+    "message": "채널 이름 옆에 작은 DeArrow 버튼을 추가합니다. DeArrow가 켜져 있으면 클릭할 때마다 그 채널이 DeArrow, 원래 제목, 끄기 순으로 바뀝니다."
   },
   "feature_deArrowChannelOverridesPanel_name": {
     "message": "DeArrow 채널별 설정"
@@ -3299,13 +3299,13 @@
     "message": "자체 호스팅 Cobalt 대체 기능"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "Astra Downloader의 구성 요소(yt-dlp, ffmpeg, PO Token 제공자)가 준비되어 최신 상태인지 다운로드 버튼 옆에 표시합니다."
+    "message": "Astra Downloader의 yt-dlp 버전, ffmpeg가 최신인지, PO Token 제공자가 실행 중인지 다운로드 버튼 옆에 표시합니다."
   },
   "feature_downloadHealthPanel_name": {
     "message": "다운로더 상태 필"
   },
   "feature_downloadHistoryPanel_desc": {
-    "message": "다운로드 버튼 옆에 기록 버튼을 추가해 Astra Downloader로 받은 최근 50개를 보여 줍니다."
+    "message": "다운로드 버튼 옆에 기록 버튼을 추가해 Astra Downloader로 받은 항목을 50개씩 보여 줍니다."
   },
   "feature_downloadHistoryPanel_name": {
     "message": "다운로드 기록 패널"
@@ -3410,7 +3410,7 @@
     "message": "알려진 오류 알림"
   },
   "feature_feedPrefilter_desc": {
-    "message": "차단한 채널을 페이지에 그려지기 전에 빼서 카드가 잠깐도 보이지 않습니다. 재생목록과 플레이어에는 영향이 없습니다."
+    "message": "차단한 채널을 페이지에 그려지기 전에 빼서 카드가 잠깐 보이는 일이 거의 없습니다. 재생목록과 플레이어에는 영향이 없습니다."
   },
   "feature_feedPrefilter_name": {
     "message": "렌더링 전에 피드 필터링"
@@ -3481,7 +3481,7 @@
     "message": "H.264 코덱 강제"
   },
   "feature_forceStandardFps_desc": {
-    "message": "화질 메뉴에서 60fps 항목을 흐리게 표시합니다. 확실히 30fps로 보려면 1080p30까지인 'H.264 코덱 강제'를 켜세요."
+    "message": "동영상을 60fps 대신 최대 30fps로 재생해 오래된 컴퓨터의 부담을 줄입니다. 60fps로만 제공되는 화질은 목록에서 빠집니다. 다음 동영상부터 적용됩니다."
   },
   "feature_forceStandardFps_name": {
     "message": "표준 프레임 레이트 강제"
@@ -3523,7 +3523,7 @@
     "message": "전체 화면에서 스크롤"
   },
   "feature_globalAriaLiveRegion_desc": {
-    "message": "다운로드 상태나 필터 결과 같은 Astra 알림을 스크린 리더가 읽어 줄 수 있게 합니다."
+    "message": "스크린 리더가 Astra 알림을 건너뛰면 켜세요. 더 많은 스크린 리더가 지원하는 방식으로 읽어 줍니다."
   },
   "feature_globalAriaLiveRegion_name": {
     "message": "스크린 리더 알림"
@@ -4147,7 +4147,7 @@
     "message": "초기 플레이어 상태 (백그라운드)"
   },
   "feature_initialPlayerStateForeground_desc": {
-    "message": "보고 있는 탭에서 동영상을 열 때의 동작을 정합니다. '상속'은 YouTube에 맡깁니다."
+    "message": "보고 있는 탭에서 동영상을 열 때의 동작을 정합니다. 'YouTube 기본값 따르기'는 YouTube에 맡깁니다."
   },
   "feature_initialPlayerStateForeground_name": {
     "message": "초기 플레이어 상태 (포그라운드)"
@@ -4171,7 +4171,7 @@
     "message": "좋아요/조회수 비율"
   },
   "feature_listFeedLayout_desc": {
-    "message": "홈, 구독, 검색, 채널 페이지의 동영상을 썸네일이 왼쪽에 있는 줄로 보여 줍니다. '행당 동영상 수'와 함께 쓸 수 없습니다."
+    "message": "홈, 구독, 검색, 채널 페이지의 동영상을 썸네일이 왼쪽에 있는 줄로 보여 줍니다. '행당 동영상 수'와 함께 쓸 수 없고, '구독 보기 설정'이 켜져 있으면 구독 페이지에서는 그 설정이 우선합니다."
   },
   "feature_listFeedLayout_name": {
     "message": "목록형 피드 레이아웃"
@@ -4516,7 +4516,7 @@
     "message": "팝아웃 플레이어"
   },
   "feature_preciseViewCounts_desc": {
-    "message": "축약(1.2M) 대신 전체 조회수(1,234,567) 표시"
+    "message": "동영상 아래에 전체 조회수와 정확한 업로드 날짜를 표시합니다. 예를 들어 123만 대신 1,234,567로 나옵니다."
   },
   "feature_preciseViewCounts_name": {
     "message": "정확한 조회수"
@@ -4573,7 +4573,7 @@
     "message": "개인정보 프리셋"
   },
   "feature_presetResearcher_desc": {
-    "message": "스크립트 보기, 시간 북마크, 시청 시간 기록, AI 요약, 댓글 검색을 켭니다. 끄면 이전 설정으로 돌아갑니다."
+    "message": "대본 사이드바, 시간 북마크, 시청 시간 기록, AI 요약, 댓글 검색을 켭니다. 끄면 이전 설정으로 돌아갑니다."
   },
   "feature_presetResearcher_name": {
     "message": "연구자 프리셋"
@@ -4870,7 +4870,7 @@
     "message": "스폰서 건너뛰기"
   },
   "feature_sbPerChannelProfiles_desc": {
-    "message": "채널 이름 옆에 버튼을 추가해 그 채널에서 SponsorBlock이 건너뛸 부분을 고를 수 있습니다."
+    "message": "채널 이름 옆에 버튼을 추가해 그 채널에서 SponsorBlock이 건너뛸 부분을 고를 수 있습니다. SponsorBlock이 켜져 있어야 합니다."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "SponsorBlock 채널별 프로필"
@@ -4945,7 +4945,7 @@
     "message": "깨끗한 공유 메뉴"
   },
   "feature_shortsAsRegularVideo_desc": {
-    "message": "Shorts에 일반 재생 컨트롤과 탐색 막대를 추가합니다."
+    "message": "Shorts에 일반 재생 컨트롤과 탐색 막대를 추가하고, 반복 재생을 멈춥니다."
   },
   "feature_shortsAsRegularVideo_name": {
     "message": "Shorts 플레이어 컨트롤"
@@ -5044,7 +5044,7 @@
     "message": "속도 단계"
   },
   "feature_sponsorBlockBaseUrl_desc": {
-    "message": "SponsorBlock과 DeArrow가 데이터를 가져오는 서버입니다. 주소는 https://로 시작해야 합니다."
+    "message": "SponsorBlock과 DeArrow가 데이터를 가져오는 서버입니다. 첫 번째 서버가 느리거나 멈췄으면 목록에서 다른 서버를 고르세요."
   },
   "feature_sponsorBlockBaseUrl_name": {
     "message": "SponsorBlock API 호스트"
@@ -5272,7 +5272,7 @@
     "message": "어그로 제목 정규화"
   },
   "feature_tokenThemeBridge_desc": {
-    "message": "YouTube의 빨간 버튼과 배지를 내가 고른 강조 색상으로 바꿉니다."
+    "message": "YouTube의 빨간색과 링크, 버튼의 파란색을 내가 고른 강조 색상으로 바꿉니다."
   },
   "feature_tokenThemeBridge_name": {
     "message": "YouTube에도 강조 색상 적용"
@@ -5299,7 +5299,7 @@
     "message": "스크립트, 영상 텍스트, 자막 읽기, 대본"
   },
   "feature_uiFontFamily_desc": {
-    "message": "YouTube 전체의 글꼴을 바꿉니다. 목록에서 고르세요."
+    "message": "YouTube 페이지와 Astra 패널의 글꼴을 바꿉니다. 플레이어는 바뀌지 않습니다. 목록에서 고르세요."
   },
   "feature_uiFontFamily_name": {
     "message": "UI 글꼴"
@@ -5308,7 +5308,7 @@
     "message": "사이드바 글꼴, 제목 글꼴, 폰트, 글꼴 변경"
   },
   "feature_uiFontSize_desc": {
-    "message": "YouTube의 글자 크기를 8~20px로 바꿉니다. 0이면 YouTube의 원래 크기를 씁니다."
+    "message": "YouTube의 글자를 8에서 20 사이로 키우거나 줄입니다. YouTube의 기본값은 10이라 12로 하면 전체가 5분의 1만큼 커집니다. 0이면 바꾸지 않습니다."
   },
   "feature_uiFontSize_name": {
     "message": "UI 글꼴 크기"
@@ -5341,7 +5341,7 @@
     "message": "동영상 반전"
   },
   "feature_videoInsights_desc": {
-    "message": "동영상의 카테고리, 정확한 업로드 날짜, 채널 ID, 태그를 보여 줍니다."
+    "message": "동영상의 카테고리, 정확한 업로드 날짜, 채널 ID, 태그를 보여 줍니다. 페이지에 없는 정보가 있으면 쿠키 없이 YouTube에 한 번 요청합니다."
   },
   "feature_videoInsights_name": {
     "message": "동영상 세부정보"

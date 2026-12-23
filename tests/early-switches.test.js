@@ -307,6 +307,64 @@ test('settle keeps a shared switch while either owner started, and clears it onc
     assert.deepEqual(names(neither.writes), ['clear data-ytkit-classic-watch-layout']);
 });
 
+test('the player switches go out on every page, and the watch page ones only there', async () => {
+    const stored = { ytSuiteSettings: { ...ALL_ON, codecSelector: 'vp9', forceStandardFps: true } };
+    for (const pathname of ['/', '/shorts/dQw4w9WgXcQ', '/embed/dQw4w9WgXcQ', '/results']) {
+        const run = loadEarly({ stored, pathname });
+        assert.equal(await run.ready, 2, pathname);
+        assert.deepEqual(names(run.writes), ['publish data-ytkit-codec=vp9', 'publish data-ytkit-max-fps=30'], pathname);
+    }
+    const watch = loadEarly({ stored });
+    assert.equal(await watch.ready, 6);
+    assert.deepEqual(names(watch.writes).slice(-2), ['publish data-ytkit-codec=vp9', 'publish data-ytkit-max-fps=30']);
+
+    for (const off of [{ pathname: '/', search: '?ytkit=safe' }, { pathname: '/', runtimeStarted: true }, { pathname: '/', token: null }]) {
+        const run = loadEarly({ stored, ...off });
+        assert.equal(await run.ready, 0, JSON.stringify(off));
+        assert.deepEqual(run.writes, []);
+    }
+});
+
+test('the early codec is the one ytkit.js will publish', async () => {
+    const { early } = loadEarly({ pathname: '/' });
+    const plan = (settings) => plain(early.planEarlySwitches(settings)).map((entry) => [entry.value, entry.featureId]);
+    assert.deepEqual(plan({ codecSelector: 'efficient' }), [['efficient', 'codecSelector']]);
+    assert.deepEqual(plan({ forceH264: true, codecSelector: 'auto' }), [['h264', 'forceH264']]);
+    assert.deepEqual(plan({ forceH264: true, codecSelector: 'av1' }), [['h264', 'forceH264'], ['h264', 'codecSelector']],
+        'Force H.264 wins, and either one starting keeps it');
+    for (const value of ['auto', '', 'toString', true, null, undefined, 7]) {
+        assert.deepEqual(plan({ codecSelector: value }), [], String(value));
+    }
+    const both = loadEarly({ stored: { ytSuiteSettings: { forceH264: true, codecSelector: 'av1' } } });
+    assert.equal(await both.ready, 1, 'written once');
+    both.writes.length = 0;
+    assert.equal(both.early.settle((featureId) => featureId === 'codecSelector'), 0);
+});
+
+test('off a watch page the channel loads only for someone with a player switch on', async () => {
+    let asked = 0;
+    const load = async (settings, pathname) => {
+        asked = 0;
+        const context = {
+            YTKitCore: {},
+            location: { pathname, search: '' },
+            document: { documentElement: { classList: { add() {} } } },
+            chrome: {
+                runtime: { get getURL() { asked += 1; return undefined; } },
+                storage: { local: { get: () => Promise.resolve({ ytSuiteSettings: settings }) } },
+            },
+        };
+        context.globalThis = context;
+        vm.createContext(context);
+        vm.runInContext(earlySource, context, { filename: EARLY });
+        assert.equal(await context.YTKitCore.earlyBridgeSwitches.ready, 0, 'no channel, nothing published, no throw');
+        return asked;
+    };
+    assert.equal(await load(ALL_ON, '/'), 0);
+    assert.equal(await load({ forceH264: true }, '/'), 1);
+    assert.equal(await load({}, '/watch'), 1, 'a watch page starts it beside the storage read');
+});
+
 // ── both worlds over one page, in manifest order ────────────────────
 
 function sharedPage() {
@@ -567,8 +625,12 @@ test('every switch the early pass knows is one its feature publishes', () => {
         forceDvr: read('extension/ytkit.js'),
         hideAutoChapters: read('extension/features/hide-auto-chapters/index.js'),
         restoreClassicWatchLayout: read('extension/features/classic-watch-layout/index.js'),
-        // Theater Split's hold goes through ytkit.js holdClassicWatchLayout.
+        // Theater Split's hold goes through ytkit.js holdClassicWatchLayout,
+        // both codec settings through _syncMainWorldCodec.
         stickyVideo: read('extension/ytkit.js'),
+        forceH264: read('extension/ytkit.js'),
+        codecSelector: read('extension/ytkit.js'),
+        forceStandardFps: read('extension/ytkit.js'),
     };
     for (const entry of early.SWITCHES) {
         assert.ok(sources[entry.featureId].includes(`'${entry.attribute}'`), `${entry.featureId} publishes ${entry.attribute}`);

@@ -23,7 +23,7 @@ const injectionGuardSource = fs.readFileSync(
  * codec bridge: the html element's attribute, the patched canPlayType, and the
  * decodingInfo the page would see.
  */
-function bootstrapBridge({ decodingInfo, codec = 'auto', hasMediaCapabilities = true } = {}) {
+function bootstrapBridge({ decodingInfo, codec = 'auto', hasMediaCapabilities = true, maxFps } = {}) {
     const attributes = new Map();
     const attributeListeners = [];
     const observers = [];
@@ -104,6 +104,7 @@ function bootstrapBridge({ decodingInfo, codec = 'auto', hasMediaCapabilities = 
     // out of the DOM as it starts, the way it does at document_start.
     const channel = installBridgeChannel(documentElement, context.YTKitCore);
     if (initialCodec) channel.publish('data-ytkit-codec', initialCodec);
+    if (maxFps) channel.publish('data-ytkit-max-fps', maxFps);
     vm.runInContext(source, context, { filename: 'extension/ytkit-main.js' });
 
     return {
@@ -231,4 +232,52 @@ test('an explicit codec choice still wins over the efficient probe', async () =>
     bridge.setCodec('auto');
     await flush();
     assert.equal(bridge.isPatched(), false, 'auto must restore the original implementations');
+});
+
+// Force Standard Frame Rate. The type strings and the decodingInfo shape are
+// the ones YouTube's player sent for a 2160p60 video on 2026-12-23.
+const allSupported = () => Promise.resolve({ supported: true, smooth: true, powerEfficient: true });
+const askInfo = (bridge, video) => bridge.context.MediaCapabilities.prototype.decodingInfo.call({}, { type: 'media-source', video });
+
+test('Force Standard Frame Rate refuses every format over 30 fps, in each way the player asks', async () => {
+    const bridge = bootstrapBridge({ decodingInfo: allSupported, maxFps: '30' });
+    const supported = (type) => bridge.context.MediaSource.isTypeSupported(type);
+    assert.equal(supported('video/webm; codecs="vp9"; framerate=9999'), false,
+        'YouTube only asks per format when this impossible rate is refused');
+    assert.equal(supported('video/mp4; codecs="av01.0.13M.08"; framerate=60'), false);
+    assert.equal(supported('video/mp4; codecs="avc1.4D4020"; framerate=50'), false);
+    assert.equal(supported('video/webm; codecs="vp9"; framerate=30'), true);
+    assert.equal(supported('video/mp4; codecs="av01.0.04M.08"; framerate=24'), true);
+    assert.equal(supported('audio/webm; codecs="opus"'), true, 'a type with no frame rate is left alone');
+    assert.equal(bridge.canPlayType('video/mp4; codecs="avc1.4D4020"; framerate=60'), '');
+
+    const vp9 = 'video/webm; codecs="vp09.00.51.08.01.01.01.01.00"';
+    assert.equal((await askInfo(bridge, { contentType: vp9, width: 1920, height: 1080, framerate: 60 })).supported, false);
+    assert.equal((await askInfo(bridge, { contentType: vp9, width: 1280, height: 720, framerate: 30 })).supported, true);
+});
+
+test('the frame rate limit and a forced codec work together and come off separately', async () => {
+    const bridge = bootstrapBridge({ decodingInfo: allSupported, codec: 'vp9', maxFps: '30' });
+    const supported = (type) => bridge.context.MediaSource.isTypeSupported(type);
+    assert.equal(supported('video/mp4; codecs="av01.0.04M.08"; framerate=30'), false, 'wrong codec');
+    assert.equal(supported('video/webm; codecs="vp9"; framerate=60'), false, 'too fast');
+    assert.equal(supported('video/webm; codecs="vp9"; framerate=30'), true);
+
+    bridge.channel.clear('data-ytkit-max-fps');
+    assert.equal(supported('video/webm; codecs="vp9"; framerate=60'), true);
+    assert.equal(supported('video/mp4; codecs="av01.0.04M.08"; framerate=30'), false, 'the codec stays forced');
+
+    bridge.channel.publish('data-ytkit-max-fps', '30');
+    bridge.channel.clear('data-ytkit-codec');
+    assert.equal(supported('video/mp4; codecs="av01.0.04M.08"; framerate=30'), true, 'a cleared codec is automatic again');
+    assert.equal(supported('video/webm; codecs="vp9"; framerate=60'), false);
+
+    bridge.channel.clear('data-ytkit-max-fps');
+    assert.equal(bridge.isPatched(), false, 'with neither on, the browser answers for itself');
+});
+
+test('a page script cannot set the frame rate limit', () => {
+    const bridge = bootstrapBridge({ decodingInfo: allSupported });
+    bridge.channel.forge('data-ytkit-max-fps', '1');
+    assert.equal(bridge.isPatched(), false);
 });

@@ -396,10 +396,13 @@ function bisectFeatureCount() {
 function applyBisectFeatureCount(root = document) {
     const count = bisectFeatureCount();
     root.querySelectorAll('[data-i18n="bisectIntro"]').forEach((el) => {
-        // No registry, no number: say "your features" rather than a wrong count
-        // or a raw placeholder.
-        el.textContent = String(el.textContent || '')
-            .replace('{count}', count === null ? t('bisectIntroCountUnknown', 'your features') : formatCount(count));
+        if (count !== null) {
+            el.textContent = String(el.textContent || '').replace('{count}', formatCount(count));
+            return;
+        }
+        // No registry, no number: use the sentence without one rather than a
+        // wrong count or a raw placeholder.
+        el.textContent = t('bisectIntroCountUnknown', 'Switches your features off and back on in halves until one is left, in about ten reloads. Your settings are restored when it finishes, when you stop it, and automatically if you walk away.');
     });
 }
 

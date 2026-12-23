@@ -5,9 +5,11 @@
 // ytInitialPlayerResponse and ytcfg have been read, so three page-world
 // features lost the first page: Hide AI Chapters (the AI markers stayed on
 // the bar), Force DVR (the first live stream got no DVR) and Classic Watch
-// Layout (the experiment flags were already read). This script publishes
-// those three switches as soon as storage answers, through the same sealed
-// channel, so ytkit-main.js has them before the page data lands.
+// Layout (the experiment flags were already read). The player has also asked
+// the browser which formats it can play by then, so Codec Selector, Force
+// H.264 Codec and Force Standard Frame Rate lost the first video. This script
+// publishes those switches as soon as storage answers, through the same
+// sealed channel, so ytkit-main.js has them before the page data lands.
 //
 // It runs in its own content_scripts entry after the MAIN one. The token
 // entry stays the token file alone (tests/build-fixes.test.js), and nothing
@@ -37,6 +39,9 @@
     var FLAG_PATTERN = /^[A-Za-z0-9_,\s-]*$/;
     var MAX_FLAG_TEXT = 4000;
 
+    // Codec Selector's choices, minus "auto", which is its off.
+    var CODECS = Object.freeze(['efficient', 'h264', 'vp9', 'av1']);
+
     // Exactly what each feature publishes from its init(), in that order.
     var SWITCHES = Object.freeze([
         Object.freeze({ featureId: 'forceDvr', attribute: 'data-ytkit-force-dvr' }),
@@ -53,6 +58,30 @@
         Object.freeze({
             featureId: 'stickyVideo',
             attribute: 'data-ytkit-classic-watch-layout'
+        }),
+        // Every page, not just the watch page: Shorts, embeds and the feed
+        // previews have a player too. Force H.264 wins over the selector
+        // (ytkit.js _syncMainWorldCodec), and with both on they share a value.
+        Object.freeze({
+            featureId: 'forceH264',
+            attribute: 'data-ytkit-codec',
+            everyPage: true,
+            value: 'h264'
+        }),
+        Object.freeze({
+            featureId: 'codecSelector',
+            attribute: 'data-ytkit-codec',
+            everyPage: true,
+            valueFrom: function (settings) {
+                if (CODECS.indexOf(settings.codecSelector) === -1) return '';
+                return settings.forceH264 === true ? 'h264' : settings.codecSelector;
+            }
+        }),
+        Object.freeze({
+            featureId: 'forceStandardFps',
+            attribute: 'data-ytkit-max-fps',
+            everyPage: true,
+            value: '30'
         })
     ]);
 
@@ -73,8 +102,8 @@
     var HOME_FEED_CLASS = 'ytkit-hide-home-feed';
     var HOME_FEED_KEY = 'hideHomeFeed';
 
-    // Only a watch page carries the inline data these features act on. This
-    // matches core/page.js, which decides whether the features start at all:
+    // Only a watch page carries the inline data the layout, chapter and DVR
+    // switches act on. This matches core/page.js, which decides whether the features start at all:
     // /watch, and /live/<id>, which renders the watch page under its own path.
     function isWatchPath(pathname) {
         var path = String(pathname || '');
@@ -93,21 +122,24 @@
     /**
      * The {name, value, featureId} writes for a stored settings object, in
      * publish order. Every switch is off by default, so only a stored `true`
-     * counts: anything else is not the user turning it on.
+     * (or a codec the selector offers) counts: anything else is not the user
+     * turning it on. Off a watch page only the player's own switches go out.
      */
-    function planEarlySwitches(settings) {
+    function planEarlySwitches(settings, onWatchPage) {
         var plan = [];
         if (!settings || typeof settings !== 'object' || Array.isArray(settings)) return plan;
         for (var i = 0; i < SWITCHES.length; i += 1) {
             var entry = SWITCHES[i];
-            if (settings[entry.featureId] !== true) continue;
+            if (onWatchPage === false && !entry.everyPage) continue;
+            if (!entry.valueFrom && settings[entry.featureId] !== true) continue;
             if (entry.flagsAttribute) {
                 // The list goes first so the page world's first look at the
                 // switch already has it (same order as the feature's init).
                 var text = normalizeFlagText(settings[entry.flagsKey]);
                 if (text) plan.push({ name: entry.flagsAttribute, value: text, featureId: entry.featureId });
             }
-            plan.push({ name: entry.attribute, value: 'on', featureId: entry.featureId });
+            var value = entry.valueFrom ? entry.valueFrom(settings) : (entry.value || 'on');
+            if (value) plan.push({ name: entry.attribute, value: value, featureId: entry.featureId });
         }
         return plan;
     }
@@ -221,16 +253,25 @@
         }).catch(function () {
             // reason: both features still add their class at document_idle
         });
-        if (!location || !isWatchPath(location.pathname) || isSafeModeUrl(location.search)) {
+        if (!location || isSafeModeUrl(location.search)) {
             return nativeUi.then(function () { return 0; });
         }
-        return Promise.all([read, loadChannel(api), nativeUi]).then(function (results) {
-            // Once the runtime has started it owns every switch; publishing
-            // from here could only race it.
-            if (settled || root.__ytkitRuntimeBootstrap) return 0;
+        var onWatchPage = isWatchPath(location.pathname);
+        // A watch page needs its switches before the inline data, so the
+        // channel loads beside the storage read. Elsewhere it loads only for
+        // someone with a player switch on.
+        var channel = onWatchPage ? loadChannel(api) : null;
+        return Promise.all([read, channel, nativeUi]).then(function (results) {
             var stored = results[0] || {};
             if (stored[SAFE_MODE_KEY] === true) return 0;
-            return publish(planEarlySwitches(stored[SETTINGS_KEY]));
+            var plan = planEarlySwitches(stored[SETTINGS_KEY], onWatchPage);
+            if (!plan.length) return 0;
+            return (channel || loadChannel(api)).then(function () {
+                // Once the runtime has started it owns every switch;
+                // publishing from here could only race it.
+                if (settled || root.__ytkitRuntimeBootstrap) return 0;
+                return publish(plan);
+            });
         }).catch(function () {
             // reason: the runtime still publishes every switch at document_idle,
             // which is how a hard load behaved before this script existed
