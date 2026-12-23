@@ -83,6 +83,26 @@ function makeBridgeFixture(attributes, tracks, current = null) {
     };
 }
 
+test('a list of languages picks the first one the video has', () => {
+    const track = (id) => ({ id, languageCode: id, displayName: id });
+    const [ja, en, es] = ['ja', 'en', 'es'].map(track);
+    const described = { id: 'en-ad', languageCode: 'en', displayName: 'English descriptive' };
+    const picked = (list, tracks, attributes = {}) => {
+        const fixture = makeBridgeFixture({ [audio.ATTRS.language]: list, ...attributes }, tracks);
+        fixture.bridge.sync('init');
+        assert.equal(fixture.scheduled.callback({ player: fixture.player }), true);
+        return { id: fixture.calls[0]?.id, status: fixture.document.documentElement.getAttribute(audio.ATTRS.status) };
+    };
+    assert.equal(picked('ja,en', [en, es, ja]).id, 'ja');
+    assert.equal(picked('ja, en', [es, en]).id, 'en');
+    assert.equal(picked('nope!,en', [es, en]).id, 'en', 'an entry that is no language is passed over');
+    assert.equal(picked('en', [es, en]).id, 'en', 'one code works as it did');
+    assert.deepEqual(picked('ja,fr', [es, en]), { id: undefined, status: 'no-match:ja,fr' });
+    assert.equal(picked('ja,en', [en, described, ja], { [audio.ATTRS.descriptive]: 'on' }).id, 'ja',
+        'your first language wins over a description in your second');
+    assert.equal(picked('en,ja', [en, described, ja], { [audio.ATTRS.descriptive]: 'on' }).id, 'en-ad');
+});
+
 test('language selection prefers an exact BCP-47 match before a primary-subtag match', () => {
     const primary = { id: 'fr-primary', languageCode: 'fr', displayName: 'Français' };
     const exact = { id: 'fr-ca', languageCode: 'fr-CA', displayName: 'Français (Canada)' };

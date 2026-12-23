@@ -32,6 +32,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Digital Wellbeing can now build up to a reminder instead of springing it on you. Turn on Dim YouTube Before a Reminder and the video, the thumbnails and the page darken in five small steps over the last five minutes before a break or a limit. Text stays easy to read. The daily limit also has a Snooze 5 Minutes button. The slow build-up follows a study called "Can't Stop", where it held up better than pop-ups.
 - Skip Auto-Generated Captions keeps machine-made captions from coming on by themselves. You get captions somebody wrote, or none. The CC button, the `c` key and the player's settings menu still turn them on for the video you're watching, and YouTube keeps remembering that you like captions.
 - Caption Timing adds a player button that moves captions up to 10 seconds earlier or later, a tenth of a second at a time, for videos where they don't match the sound. The second subtitle line moves along, and the next video starts back at zero.
+- Preferred Audio Track Language takes a list. Type `ja, en` in the new Audio Languages box and the first one the video has is played.
 
 ### Fixed
 - In a small window, or on a laptop zoomed to 200%, the settings panel gives descriptions the full width again. They were squeezed into a narrow strip beside the switch.
@@ -148,6 +149,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - With Remove Shorts on, a video whose description links to a Short no longer loses its whole description.
 - Remove Shorts keeps the Shorts link out of the sidebar on every page. It used to come back on search and channel pages.
 - Download errors give steps that work. A PO token error used to tell you to start a separate program that Astra Downloader never uses, and the downloader's status row warned that it wasn't running. A missing JavaScript runtime now points to the setting in Astra Downloader that fetches one for you.
+- Four settings ran for everybody even though they start switched off. Search results came sorted by upload date (Search Filter Defaults), watched videos were dimmed (Hide Watched Videos), every player had an AI handoff button, and English audio was picked whenever a video offered it (Preferred Audio Track Language). They now stay off until you switch them on, and the three dropdowns have an Off choice. If you had picked something other than the preset choice, it stays on. If you liked how it was, pick your choice in the dropdown again, or turn on the audio language switch.
+- The playback speed switch in the popup and side panel works again. It did nothing, because the speed set in the panel counted as on either way.
+- The small label on a message (Done, Heads Up, Issue) follows your language, and so does the userscript's question about access to another site. Both were English whatever you picked.
 
 ### Changed
 

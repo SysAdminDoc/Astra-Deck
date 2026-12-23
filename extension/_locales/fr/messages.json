@@ -4647,6 +4647,12 @@
   "feature_preferDescriptiveAudio_name": {
     "message": "Préférer l’audiodescription"
   },
+  "feature_preferredAudioLang_desc": {
+    "message": "Codes de langue pour le son, votre premier choix en premier. La première langue disponible dans la vidéo est jouée."
+  },
+  "feature_preferredAudioLang_name": {
+    "message": "Langues audio"
+  },
   "feature_preloadComments_desc": {
     "message": "Charger la section commentaires en avance pour qu'elle soit prête quand vous défilez vers le bas"
   },
@@ -6317,6 +6323,15 @@
   },
   "optionalHostBannerTitle": {
     "message": "Accès externe requis"
+  },
+  "optionalHostConsentAllow": {
+    "message": "Autoriser"
+  },
+  "optionalHostConsentDesc": {
+    "message": "Astra Deck a besoin de votre autorisation pour envoyer des requêtes à ces sites :"
+  },
+  "optionalHostConsentTitle": {
+    "message": "Autoriser l’accès facultatif à des sites ?"
   },
   "optionalHostGrantAria": {
     "message": "Accorder l’accès facultatif à l’hôte"
@@ -10011,6 +10026,21 @@
   },
   "toastAutoDownloadStarted": {
     "message": "Téléchargement automatique lancé"
+  },
+  "toastBadgeError": {
+    "message": "Problème"
+  },
+  "toastBadgeInfo": {
+    "message": "Info"
+  },
+  "toastBadgeNeutral": {
+    "message": "Avis"
+  },
+  "toastBadgeSuccess": {
+    "message": "Terminé"
+  },
+  "toastBadgeWarning": {
+    "message": "Attention"
   },
   "toastCaughtUpToLive": {
     "message": "Retour au direct. Vitesse remise à 1x."

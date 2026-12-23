@@ -4647,6 +4647,12 @@
   "feature_preferDescriptiveAudio_name": {
     "message": "Preferir audiodescripción"
   },
+  "feature_preferredAudioLang_desc": {
+    "message": "Códigos de idioma del audio, con tu primera opción delante. Se reproduce el primero que tenga el video."
+  },
+  "feature_preferredAudioLang_name": {
+    "message": "Idiomas del audio"
+  },
   "feature_preloadComments_desc": {
     "message": "Cargar anticipadamente la sección de comentarios para que esté lista cuando te desplaces hacia abajo"
   },
@@ -6317,6 +6323,15 @@
   },
   "optionalHostBannerTitle": {
     "message": "Se necesita acceso externo"
+  },
+  "optionalHostConsentAllow": {
+    "message": "Permitir"
+  },
+  "optionalHostConsentDesc": {
+    "message": "Astra Deck necesita permiso para enviar solicitudes a estos sitios:"
+  },
+  "optionalHostConsentTitle": {
+    "message": "¿Permitir el acceso opcional a sitios?"
   },
   "optionalHostGrantAria": {
     "message": "Conceder acceso opcional al host"
@@ -10011,6 +10026,21 @@
   },
   "toastAutoDownloadStarted": {
     "message": "Descarga automática iniciada"
+  },
+  "toastBadgeError": {
+    "message": "Problema"
+  },
+  "toastBadgeInfo": {
+    "message": "Información"
+  },
+  "toastBadgeNeutral": {
+    "message": "Aviso"
+  },
+  "toastBadgeSuccess": {
+    "message": "Listo"
+  },
+  "toastBadgeWarning": {
+    "message": "Atención"
   },
   "toastCaughtUpToLive": {
     "message": "Al día con el directo. La velocidad vuelve a 1x."

@@ -4647,6 +4647,12 @@
   "feature_preferDescriptiveAudio_name": {
     "message": "تفضيل الوصف الصوتي"
   },
+  "feature_preferredAudioLang_desc": {
+    "message": "رموز لغات الصوت، مع وضع خيارك الأول أولًا. تُشغَّل أول لغة متوفرة في الفيديو."
+  },
+  "feature_preferredAudioLang_name": {
+    "message": "لغات الصوت"
+  },
   "feature_preloadComments_desc": {
     "message": "تحميل قسم التعليقات مسبقاً ليكون جاهزاً عند التمرير للأسفل"
   },
@@ -6317,6 +6323,15 @@
   },
   "optionalHostBannerTitle": {
     "message": "الوصول الخارجي مطلوب"
+  },
+  "optionalHostConsentAllow": {
+    "message": "السماح"
+  },
+  "optionalHostConsentDesc": {
+    "message": "يحتاج Astra Deck إلى إذن لإرسال طلبات إلى هذه المواقع:"
+  },
+  "optionalHostConsentTitle": {
+    "message": "هل تسمح بالوصول إلى مواقع إضافية؟"
   },
   "optionalHostGrantAria": {
     "message": "منح صلاحية الوصول الاختيارية للمضيف"
@@ -10011,6 +10026,21 @@
   },
   "toastAutoDownloadStarted": {
     "message": "بدأ التنزيل التلقائي"
+  },
+  "toastBadgeError": {
+    "message": "مشكلة"
+  },
+  "toastBadgeInfo": {
+    "message": "معلومات"
+  },
+  "toastBadgeNeutral": {
+    "message": "إشعار"
+  },
+  "toastBadgeSuccess": {
+    "message": "تم"
+  },
+  "toastBadgeWarning": {
+    "message": "تنبيه"
   },
   "toastCaughtUpToLive": {
     "message": "تم اللحاق بالبث المباشر. عادت السرعة إلى 1x."

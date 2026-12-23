@@ -1701,7 +1701,17 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
                 return holds(appState?.settings?.[feature._arrayKey])
                     !== holds(settingsManager?.defaults?.[feature._arrayKey]);
             }
+            if (feature?.offValue !== undefined) {
+                return String(choiceOf(feature)) !== String(choiceOf(feature, settingsManager?.defaults));
+            }
             return settingDiffersFromDefault(card?.dataset?.settingKey);
+        }
+
+        // What a row's control shows. A dropdown whose feature is off by its own
+        // on/off setting shows the choice that stands for off.
+        function choiceOf(feature, settings = appState.settings) {
+            if (feature.offValue !== undefined && !settings?.[feature.id]) return feature.offValue;
+            return settings?.[feature.settingKey || feature.id];
         }
 
         // What the toast should call this setting. The popup already learned
@@ -1798,10 +1808,10 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
             const shipped = settingsManager?.defaults?.[key];
             if (shipped === undefined) return false;
             // A list card's control is a switch for one member of the list.
-            const asControlValue = (value) => (listKey
-                ? Array.isArray(value) && value.includes(feature._arrayValue)
-                : value);
-            const previous = asControlValue(appState.settings[key]);
+            const shownIn = (settings) => (listKey
+                ? Array.isArray(settings[key]) && settings[key].includes(feature._arrayValue)
+                : feature?.offValue !== undefined ? choiceOf(feature, settings) : settings[key]);
+            const previous = shownIn(appState.settings);
 
             // `then` hears whether the value landed once the control's handler
             // is done. A switch turned on waits on a host-permission prompt
@@ -1822,14 +1832,16 @@ html:not([dark]) #ytkit-settings-panel :is(.ytkit-feature-desc, .ytkit-search-cl
                 };
                 Promise.resolve(edit).then(() => {
                     settle();
-                    then?.(String(asControlValue(appState.settings[key])) === String(value));
+                    then?.(String(shownIn(appState.settings)) === String(value));
                 });
                 return true;
             };
 
+            // Going back to off keeps the choice for later. A reset drops it too.
+            if (feature?.offValue !== undefined) appState.settings[key] = shipped;
             // No toast for a reset that didn't happen: the switch's handler has
             // already said why host access was needed.
-            return apply(asControlValue(shipped), (landed) => {
+            return apply(shownIn(settingsManager.defaults), (landed) => {
                 if (!landed) return;
                 showToast(
                     t('settingsSingleResetToastTpl', '“{name}” reset to default')
@@ -4876,7 +4888,7 @@ function buildSettingsPanel() {
 
             const getPaneContextValue = (feature) => {
                 const settingKey = feature.settingKey || feature.id;
-                const currentValue = appState.settings[settingKey] ?? settingsManager.defaults[settingKey];
+                const currentValue = choiceOf(feature) ?? settingsManager.defaults[settingKey];
                 if (feature.type === 'select') {
                     const options = normalizeSelectOptions(feature.options);
                     const normalizedValue = String(currentValue ?? options[0]?.value ?? '');
@@ -4968,7 +4980,7 @@ function buildSettingsPanel() {
             // silently skipped every one of them.
             const settingKeyOf = (feature) => feature.settingKey || feature.id;
             const syncFeatureControl = (feature) => {
-                const value = appState.settings[settingKeyOf(feature)];
+                const value = choiceOf(feature);
                 const toggle = document.getElementById(`ytkit-toggle-${feature.id}`);
                 if (toggle) {
                     toggle.checked = Boolean(value);
@@ -4995,12 +5007,13 @@ function buildSettingsPanel() {
                     contextValue.title = contextValue.textContent;
                 }
             };
-            const applyFeatureValue = (feature, value, reason) => {
+            const applyFeatureValue = (feature, value, reason, on = value) => {
                 appState.settings[settingKeyOf(feature)] = value;
+                if (feature.offValue !== undefined) appState.settings[feature.id] = on;
                 try { destroyFeatureLifecycle(feature, reason); } catch (err) {
                     DebugManager.log('Reset', `Destroy failed for "${feature.id}": ${err.message}`);
                 }
-                if (value) {
+                if (on) {
                     try { initFeatureLifecycle(feature, reason); } catch (err) {
                         DebugManager.log('Reset', `Init failed for "${feature.id}": ${err.message}`);
                     }
@@ -5009,10 +5022,12 @@ function buildSettingsPanel() {
             resetBtn.onclick = () => {
                 const categoryFeatures = featuresByCategory[cat];
                 const backup = {};
+                const switchedOn = {};
                 categoryFeatures.forEach(f => { backup[settingKeyOf(f)] = appState.settings[settingKeyOf(f)]; });
+                categoryFeatures.filter(f => f.offValue !== undefined).forEach(f => { switchedOn[f.id] = !!appState.settings[f.id]; });
                 categoryFeatures.forEach(f => {
                     const defaultValue = settingsManager.defaults[settingKeyOf(f)];
-                    if (defaultValue !== undefined) applyFeatureValue(f, defaultValue, 'group-reset');
+                    if (defaultValue !== undefined) applyFeatureValue(f, defaultValue, 'group-reset', f.offValue === undefined ? defaultValue : settingsManager.defaults[f.id]);
                 });
                 settingsManager.save(appState.settings);
                 updateAllToggleStates();
@@ -5024,7 +5039,7 @@ function buildSettingsPanel() {
                     action: { text: t('toastActionUndo', 'Undo'), onClick: async () => {
                     categoryFeatures.forEach(f => {
                         const previous = backup[settingKeyOf(f)];
-                        if (previous !== undefined) applyFeatureValue(f, previous, 'group-reset-undo');
+                        if (previous !== undefined) applyFeatureValue(f, previous, 'group-reset-undo', switchedOn[f.id]);
                     });
                     settingsManager.save(appState.settings);
                     updateAllToggleStates();
@@ -5926,8 +5941,7 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
             select.setAttribute('aria-label', featureName);
             select.name = f.settingKey || f.id;
             const options = normalizeSelectOptions(f.options);
-            const settingKey = f.settingKey || f.id;
-            const currentValue = String(appState.settings[settingKey] ?? options[0]?.value ?? '');
+            const currentValue = String(choiceOf(f) ?? options[0]?.value ?? '');
             for (const optionDef of options) {
                 const option = document.createElement('option');
                 option.value = optionDef.value;
@@ -7070,7 +7084,7 @@ function attachUIEventListeners() {
                                     if (switchEl) switchEl.classList.remove('active');
                                 }
                                 const select = document.getElementById(`ytkit-select-${cid}`);
-                                if (select) select.value = String(appState.settings[cid]);
+                                if (select) showSelectValue(select, choiceOf(cf));
                             });
                             const conflictNames = activeConflicts.map(cid => {
                                 const cf = getFeatureById(cid);
@@ -7233,10 +7247,15 @@ function attachUIEventListeners() {
                     ? Number(rawValue)
                     : rawValue;
 
-                appState.settings[settingKey] = newValue;
+                // Off leaves the last choice stored, for the popup's switch.
+                const hasOff = feature?.offValue !== undefined;
+                const isOn = !hasOff || rawValue !== feature.offValue;
+                if (hasOff) appState.settings[featureId] = isOn;
+                if (isOn) appState.settings[settingKey] = newValue;
                 // Naming a codec switches Force H.264 off, like a toggle's conflict pair.
+                const conflictKey = hasOff ? featureId : settingKey;
                 const conflictRules = globalThis.__YTKIT_SETTINGS_SCHEMA__;
-                const selectConflicts = conflictRules?.resolveSettingConflicts?.(appState.settings, settingKey)?.switchedOff || [];
+                const selectConflicts = conflictRules?.resolveSettingConflicts?.(appState.settings, conflictKey)?.switchedOff || [];
                 for (const cid of selectConflicts) {
                     appState.settings[cid] = conflictRules.settingConflictOffValue(cid);
                     const cf = getFeatureById(cid);
@@ -7254,7 +7273,7 @@ function attachUIEventListeners() {
                 if (selectConflicts.length) {
                     showToast(t('settingsAutoDisabledConflictTpl', 'Auto-disabled {features}. {reason}')
                         .replace('{features}', () => selectConflicts.map((cid) => getFeatureName(getFeatureById(cid)) || cid).join(', '))
-                        .replace('{reason}', () => CONFLICT_MAP[settingKey]?.reason || ''), '#f59e0b', { duration: 5 });
+                        .replace('{reason}', () => CONFLICT_MAP[conflictKey]?.reason || ''), '#f59e0b', { duration: 5 });
                 }
                 settingsManager.save(appState.settings);
 
@@ -7263,7 +7282,7 @@ function attachUIEventListeners() {
                     if (typeof feature.destroy === 'function') {
                         try { destroyFeatureLifecycle(feature, 'select'); } catch (_e) { /* reason: select reinit should continue even if destroy fails */ }
                     }
-                    if (typeof feature.init === 'function') {
+                    if (isOn && typeof feature.init === 'function') {
                         try { initFeatureLifecycle(feature, 'select'); } catch (e) { console.warn('[YTKit] Feature reinit error:', e); }
                     }
                 }

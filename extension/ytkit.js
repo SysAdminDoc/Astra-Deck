@@ -3872,7 +3872,7 @@ const STORAGE_KEYS = Object.freeze({
 
     function showSpeedPopup(anchorEl, onChange) {
         _closeSpeedPopup();
-        const current = parseFloat(appState?.settings?.persistentSpeedValue) || 1;
+        const current = (appState?.settings?.persistentSpeed && parseFloat(appState.settings.persistentSpeedValue)) || 1;
 
         const popup = document.createElement('div');
         popup.className = 'ytkit-speed-popup';
@@ -3917,6 +3917,7 @@ const STORAGE_KEYS = Object.freeze({
                     // SPA edge cases where playbackRate gets reset).
                     const f = getFeatureById?.('persistentSpeed');
                     if (f) {
+                        if (!f._initialized) safeInitFeature(f, 'player-dock');
                         f._applied = false;
                         f._scheduleApply?.(0, 'player-dock');
                     }
@@ -5292,7 +5293,7 @@ const STORAGE_KEYS = Object.freeze({
         },
 
         // Settings versioning and migration
-        SETTINGS_VERSION: 13,
+        SETTINGS_VERSION: 14,
 
         _migrations: {
             // v1 -> v2: Renamed/restructured settings in 2.1.2
@@ -5428,6 +5429,27 @@ const STORAGE_KEYS = Object.freeze({
             13: (s) => {
                 globalThis.YTKitCore?.retireDefaultAiModel?.(s);
                 globalThis.YTKitCore?.retireSponsorBlockMirror?.(s);
+                return s;
+            },
+            // v13 -> v14: seven dropdowns ran even while their own on/off
+            // setting was off. Off now means off, so a choice somebody made
+            // switches its feature on. A value that's still the default can't
+            // be told from an untouched one and stays off, as documented.
+            14: (s) => {
+                const shipped = {
+                    searchFilterDefaults: ['searchFilterSort', 'upload_date'],
+                    hideWatchedVideos: ['hideWatchedMode', 'dim'],
+                    transcriptAiHandoff: ['transcriptAiTarget', 'notebooklm'],
+                    audioTrackLanguage: ['preferredAudioLang', 'en'],
+                    persistentSpeed: ['persistentSpeedValue', 1],
+                    videoRotation: ['videoRotationAngle', 0],
+                    videoFlip: ['videoFlipMode', 'none']
+                };
+                for (const [id, [key, value]] of Object.entries(shipped)) {
+                    if (id === 'persistentSpeed' && s.perChannelSpeed) continue;
+                    if (String(s[key] ?? '') !== '' && String(s[key]) !== String(value)) s[id] = true;
+                }
+                if (s.preferDescriptiveAudio) s.audioTrackLanguage = true;
                 return s;
             },
         },
@@ -6985,7 +7007,9 @@ const STORAGE_KEYS = Object.freeze({
         if (!feature) return false;
         if (isRetiredCommentFeature(feature)) return false;
         if (feature._arrayKey) return isArrayFeatureEnabled(feature, settings);
-        if (isConfigFeature(feature)) return true;
+        // A dropdown whose feature also has an on/off setting names the choice
+        // that means off, and runs only while that setting is on.
+        if (isConfigFeature(feature) && feature.offValue === undefined) return true;
         return !!settings[feature.id];
     }
 
@@ -7741,7 +7765,8 @@ const STORAGE_KEYS = Object.freeze({
 
             const select = card.querySelector('.ytkit-select');
             if (select) {
-                const nextValue = String(appState.settings[getFeatureSettingKey(feature)] ?? select.value);
+                const off = feature.offValue !== undefined && !appState.settings[feature.id];
+                const nextValue = String((off ? feature.offValue : appState.settings[getFeatureSettingKey(feature)]) ?? select.value);
                 if (select.value !== nextValue) getSettingsPanelRuntime()?.showSelectValue(select, nextValue);
             }
 
@@ -15541,10 +15566,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'eye-off',
             type: 'select',
             options: {
+                'off': t('deArrowModeOff', 'Off'),
                 'dim': t('watchedVideosDim', 'Dim (50% opacity)'),
                 'hide': t('watchedVideosHide', 'Fully Hidden')
             },
             settingKey: 'hideWatchedMode',
+            offValue: 'off',
             _styleEl: null,
             _processTimer: null,
             _scheduleProcess(delay = 1500) {
@@ -18116,6 +18143,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 '2': '2x', '2.5': '2.5x', '3': '3x'
             },
             settingKey: 'persistentSpeedValue',
+            offValue: '1',
             _applied: false,
             _applyTimer: null,
             _carriedVideo: null,
@@ -18586,11 +18614,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'filter',
             type: 'select',
             options: [
+                { value: 'off', label: t('deArrowModeOff', 'Off') },
                 { value: 'upload_date', label: t('searchSortUploadDate', 'Upload Date') },
                 { value: 'view_count', label: t('searchSortViewCount', 'View Count') },
                 { value: 'rating', label: t('searchSortRating', 'Rating') }
             ],
             settingKey: 'searchFilterSort',
+            offValue: 'off',
 
             _appliedUrl: null,
 
@@ -27460,6 +27490,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 { value: 270, label: t('videoRotation270', '270° (90° counter-clockwise)') },
             ],
             settingKey: 'videoRotationAngle',
+            offValue: '0',
             _styleEl: null,
             _apply() {
                 const raw = parseInt(appState.settings.videoRotationAngle) || 0;
@@ -27499,6 +27530,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 { value: 'both',       label: t('videoFlipBoth', 'Both') },
             ],
             settingKey: 'videoFlipMode',
+            offValue: 'none',
             _styleEl: null,
             _apply() {
                 const mode = appState.settings.videoFlipMode || 'none';
@@ -31131,6 +31163,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             pages: [PageTypes.WATCH],
             type: 'select',
             options: {
+                'off': t('deArrowModeOff', 'Off'),
                 'notebooklm': 'Google NotebookLM',
                 'chatgpt': 'ChatGPT',
                 'claude': 'Claude',
@@ -31138,6 +31171,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 'perplexity': 'Perplexity'
             },
             settingKey: 'transcriptAiTarget',
+            offValue: 'off',
             _btn: null,
             _navRule: null,
             _injectTimer: null,
@@ -31457,29 +31491,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Video Player',
             icon: 'languages',
             pages: [PageTypes.WATCH],
-            type: 'select',
-            options: {
-                'en': languageName('en', 'English'), 'es': languageName('es', 'Spanish'),
-                'pt': languageName('pt', 'Portuguese'), 'hi': languageName('hi', 'Hindi'),
-                'fr': languageName('fr', 'French'), 'de': languageName('de', 'German'),
-                'it': languageName('it', 'Italian'), 'ja': languageName('ja', 'Japanese'),
-                'ko': languageName('ko', 'Korean'), 'zh': languageName('zh', 'Chinese'),
-                'ru': languageName('ru', 'Russian'), 'ar': languageName('ar', 'Arabic'),
-                'id': languageName('id', 'Indonesian'), 'tr': languageName('tr', 'Turkish'),
-                'pl': languageName('pl', 'Polish'), 'nl': languageName('nl', 'Dutch'),
-                'sv': languageName('sv', 'Swedish'), 'no': languageName('no', 'Norwegian'),
-                'da': languageName('da', 'Danish'), 'fi': languageName('fi', 'Finnish'),
-                'he': languageName('he', 'Hebrew'), 'cs': languageName('cs', 'Czech'),
-                'el': languageName('el', 'Greek'), 'vi': languageName('vi', 'Vietnamese')
-            },
-            settingKey: 'preferredAudioLang',
             _navRule: null,
             _syncBridge() {
-                const target = String(getSetting('preferredAudioLang', 'en') || 'en')
-                    .trim()
-                    .replace(/_/g, '-')
-                    .toLowerCase();
-                publishBridgeAttribute('data-ytkit-audio-language', target);
+                const languages = String(getSetting('preferredAudioLang', 'en') || '')
+                    .split(',')
+                    .map((code) => code.trim().replace(/_/g, '-').toLowerCase())
+                    .filter(Boolean);
+                publishBridgeAttribute('data-ytkit-audio-language', languages.join(','));
                 publishBridgeAttribute('data-ytkit-audio-description',
                     getSetting('preferDescriptiveAudio', false) ? 'on' : 'off'
                 );
@@ -31497,6 +31515,28 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             }
         },
         {
+            id: 'preferredAudioLang',
+            name: t('feature_preferredAudioLang_name', 'Audio Languages'),
+            description: t('feature_preferredAudioLang_desc', 'Language codes for the audio, your first choice first. The first one the video has is played.'),
+            group: 'Video Player',
+            icon: 'languages',
+            isSubFeature: true,
+            parentId: 'audioTrackLanguage',
+            type: 'textarea',
+            // i18n-static: ISO 639-1 language code example
+            placeholder: 'en, es, pt-BR',
+            textFormat: t('commentLanguageAllowlistTextFormat', 'Use language codes like en, es or pt-BR.'),
+            unusableEntries: (text) => text.split(',').map((code) => code.trim())
+                .filter((code) => code && !/^[a-z]{2,3}(?:-[a-z0-9]{1,8})*$/i.test(code)),
+            // An emptied box only runs destroy().
+            init() { this._tellParent(); },
+            destroy() { this._tellParent(); },
+            _tellParent() {
+                const parent = getFeatureById('audioTrackLanguage');
+                if (parent?._initialized) parent._syncBridge();
+            }
+        },
+        {
             id: 'preferDescriptiveAudio',
             name: t('feature_preferDescriptiveAudio_name', 'Prefer Descriptive Audio'),
             description: t(
@@ -31505,6 +31545,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             ),
             group: 'Video Player',
             icon: 'audio-lines',
+            isSubFeature: true,
+            parentId: 'audioTrackLanguage',
             pages: [PageTypes.WATCH],
             init() {
                 publishBridgeAttribute('data-ytkit-audio-description', 'on');

@@ -4666,6 +4666,12 @@
   "feature_preferDescriptiveAudio_name": {
     "message": "Prefer Descriptive Audio"
   },
+  "feature_preferredAudioLang_desc": {
+    "message": "Language codes for the audio, your first choice first. The first one the video has is played."
+  },
+  "feature_preferredAudioLang_name": {
+    "message": "Audio Languages"
+  },
   "feature_preloadComments_desc": {
     "message": "Eagerly load the comment section so it is ready when you scroll down"
   },
@@ -6345,6 +6351,15 @@
   },
   "optionalHostBannerTitle": {
     "message": "External access needed"
+  },
+  "optionalHostConsentAllow": {
+    "message": "Allow"
+  },
+  "optionalHostConsentDesc": {
+    "message": "Astra Deck needs permission to send requests to these sites:"
+  },
+  "optionalHostConsentTitle": {
+    "message": "Allow optional site access?"
   },
   "optionalHostGrantAria": {
     "message": "Grant optional host access"
@@ -10091,6 +10106,21 @@
   "toastAutoDownloadStarted": {
     "message": "Auto-download started",
     "description": "Toast message."
+  },
+  "toastBadgeError": {
+    "message": "Issue"
+  },
+  "toastBadgeInfo": {
+    "message": "Update"
+  },
+  "toastBadgeNeutral": {
+    "message": "Notice"
+  },
+  "toastBadgeSuccess": {
+    "message": "Done"
+  },
+  "toastBadgeWarning": {
+    "message": "Heads Up"
   },
   "toastCaughtUpToLive": {
     "message": "Caught up to live. Speed is back to 1x.",

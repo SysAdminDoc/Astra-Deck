@@ -65,8 +65,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // and Hide Videos You Pass Over with its Visits Before Hiding 332,
     // the five places under Remove Shorts 337, the two sidebar switches 339,
     // the profile switch 340, the dimming before a reminder 341,
-    // skipping auto-generated captions 342, and caption timing 343.
-    assert.equal(facts.featureIds.length, 343);
+    // skipping auto-generated captions 342, caption timing 343, and the
+    // audio language list 344.
+    assert.equal(facts.featureIds.length, 344);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);

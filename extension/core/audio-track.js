@@ -251,13 +251,14 @@
 
     function readPreference(documentRef, read = bridgeRead) {
         if (read(documentRef, ATTRS.original) === 'on') {
-            return { mode: 'original', language: '', preferDescriptive: false };
+            return { mode: 'original', languages: [], preferDescriptive: false };
         }
-        const language = normalizeLanguageTag(read(documentRef, ATTRS.language));
-        if (!language) return null;
+        const languages = String(read(documentRef, ATTRS.language) || '')
+            .split(',').map(normalizeLanguageTag).filter(Boolean);
+        if (!languages.length) return null;
         return {
             mode: 'language',
-            language,
+            languages,
             preferDescriptive: read(documentRef, ATTRS.descriptive) === 'on'
         };
     }
@@ -329,13 +330,11 @@
 
             const target = preference.mode === 'original'
                 ? selectOriginalTrack(tracks)
-                : selectLanguageTrack(
-                    tracks,
-                    preference.language,
-                    preference.preferDescriptive
-                );
+                // The first language in the list that the video has.
+                : preference.languages.reduce((found, language) => found
+                    || selectLanguageTrack(tracks, language, preference.preferDescriptive), null);
             if (!target) {
-                writeBridgeStatus('no-match', preference.mode === 'original' ? 'original' : preference.language);
+                writeBridgeStatus('no-match', preference.mode === 'original' ? 'original' : preference.languages.join(','));
                 return true;
             }
 

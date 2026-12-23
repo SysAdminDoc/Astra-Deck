@@ -33,7 +33,6 @@ const PURPOSE_OVERRIDES = Object.freeze({
     vvfHue: 'Sets Video Visual Filters hue rotation in degrees.',
     vvfGrayscale: 'Sets the grayscale percentage applied by Video Visual Filters.',
     vvfSepia: 'Sets the sepia percentage applied by Video Visual Filters.',
-    preferredAudioLang: 'Sets the preferred BCP-47 primary language used by Audio Track Language selection.',
 
     hideVideosKeywordFilter: 'Provides comma-separated title or channel terms that Video Hider matches locally.',
     hideVideosFilterListUrl: 'Sets the exact HTTPS URL for the optional remote Video Hider rule subscription; the host requires an explicit browser grant.',

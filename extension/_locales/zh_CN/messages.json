@@ -4647,6 +4647,12 @@
   "feature_preferDescriptiveAudio_name": {
     "message": "优先选择音频描述"
   },
+  "feature_preferredAudioLang_desc": {
+    "message": "音频的语言代码，最想要的放在最前面。播放视频提供的第一个语言。"
+  },
+  "feature_preferredAudioLang_name": {
+    "message": "音频语言"
+  },
   "feature_preloadComments_desc": {
     "message": "预先加载评论区，使其在向下滚动时即可查看"
   },
@@ -6317,6 +6323,15 @@
   },
   "optionalHostBannerTitle": {
     "message": "需要外部访问权限"
+  },
+  "optionalHostConsentAllow": {
+    "message": "允许"
+  },
+  "optionalHostConsentDesc": {
+    "message": "Astra Deck 需要权限才能向以下网站发送请求："
+  },
+  "optionalHostConsentTitle": {
+    "message": "允许访问可选网站吗？"
   },
   "optionalHostGrantAria": {
     "message": "授予可选的主机访问权限"
@@ -10011,6 +10026,21 @@
   },
   "toastAutoDownloadStarted": {
     "message": "已开始自动下载"
+  },
+  "toastBadgeError": {
+    "message": "问题"
+  },
+  "toastBadgeInfo": {
+    "message": "提示"
+  },
+  "toastBadgeNeutral": {
+    "message": "通知"
+  },
+  "toastBadgeSuccess": {
+    "message": "完成"
+  },
+  "toastBadgeWarning": {
+    "message": "注意"
   },
   "toastCaughtUpToLive": {
     "message": "已追上直播，速度已恢复为 1x。"

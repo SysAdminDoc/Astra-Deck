@@ -9,6 +9,10 @@ const vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const HOST_SOURCE = fs.readFileSync(path.join(ROOT, 'userscript', 'host.js'), 'utf8');
 
+const localeFile = (locale) => path.join(ROOT, 'extension', '_locales', locale, 'messages.json');
+const flatMessages = (locale) => Object.fromEntries(
+    Object.entries(JSON.parse(fs.readFileSync(localeFile(locale), 'utf8'))).map(([key, entry]) => [key, entry.message]));
+
 function makeNode(tag) {
     const listeners = new Map();
     const attrs = new Map();
@@ -62,7 +66,7 @@ function makeNode(tag) {
     return node;
 }
 
-function bootUserscriptHost({ withBody = true, confirmFn = undefined, initialGrants = [] } = {}) {
+function bootUserscriptHost({ withBody = true, confirmFn = undefined, initialGrants = [], language = 'en' } = {}) {
     const store = new Map();
     if (initialGrants.length) store.set('__astraDeck.grantedOrigins', [...initialGrants]);
     const body = withBody ? makeNode('body') : null;
@@ -118,9 +122,10 @@ function bootUserscriptHost({ withBody = true, confirmFn = undefined, initialGra
             optionalHostPermissions: ['https://api.openai.com/*', 'https://sponsor.ajay.app/*'],
             requiredModules: [],
             entryModules: [],
-            locales: ['en'],
+            locales: ['en', 'de'],
+            localeResourcePrefix: 'locale-',
             defaultLocale: 'en',
-            messages: { en: {} },
+            messages: flatMessages('en'),
             css: { early: '' },
             modules: { backgroundCore: [], background: 'background.js', bridgeToken: '', mainWorld: '', runtime: [], liveChat: [] },
             manifest: { version: '4.114.0', optional_host_permissions: ['https://api.openai.com/*', 'https://sponsor.ajay.app/*'] }
@@ -130,6 +135,8 @@ function bootUserscriptHost({ withBody = true, confirmFn = undefined, initialGra
         GM_deleteValue: (k) => { store.delete(k); },
         GM_listValues: () => Array.from(store.keys()),
         GM_xmlhttpRequest: () => {},
+        GM_getResourceText: (name) => fs.readFileSync(localeFile(name.replace('locale-', '')), 'utf8'),
+        navigator: { language },
         GM_info: { script: { version: '4.114.0', connects: [] } }
     };
     sandbox.globalThis = sandbox;
@@ -280,4 +287,21 @@ test('userscript permissions.request falls back to confirm() without body and fa
     const envHeadless = bootUserscriptHost({ withBody: false, confirmFn: undefined });
     assert.equal(await envHeadless.chrome.permissions.request({ origins: ['https://api.openai.com/*'] }), false);
     assert.equal(envHeadless.store.has('__astraDeck.grantedOrigins'), false);
+});
+
+test('the site-access question is asked in the reader\'s language, in the dialog and in confirm()', async () => {
+    const german = flatMessages('de');
+    const { chrome, body } = bootUserscriptHost({ language: 'de-DE' });
+    chrome.permissions.request({ origins: ['https://api.openai.com/*'] });
+    await new Promise((resolve) => setImmediate(resolve));
+    const dialog = body.find((n) => n.id === 'ytkit-host-consent-dialog');
+    const texts = dialog.findAll((n) => ['H2', 'P', 'BUTTON'].includes(n.tagName)).map((n) => n.textContent);
+    assert.equal(german.optionalHostConsentAllow, 'Erlauben');
+    assert.deepEqual([...texts], [german.optionalHostConsentTitle, german.optionalHostConsentDesc,
+        german.subscriptionDialogCancel, german.optionalHostConsentAllow]);
+
+    const asked = [];
+    const plain = bootUserscriptHost({ withBody: false, language: 'de-DE', confirmFn: (msg) => { asked.push(msg); return false; } });
+    await plain.chrome.permissions.request({ origins: ['https://api.openai.com/*'] });
+    assert.equal(asked[0], [german.optionalHostConsentDesc, 'https://api.openai.com/*', german.optionalHostConsentTitle].join('\n\n'));
 });

@@ -35,7 +35,7 @@ test('Player Dock peeled module exports a factory function', () => {
 
 function playerDock() {
     return require('../../extension/features/player-dock/index.js').createFloatingLogoOnWatchFeature({
-        appState: { settings: { showLocalDownloadButton: true, persistentSpeedValue: 1.5 } },
+        appState: { settings: { showLocalDownloadButton: true, persistentSpeed: true, persistentSpeedValue: 1.5 } },
         getFeatureById: () => null,
         ICONS: new Proxy({}, { get: () => () => fakeNode({ tag: 'svg' }) }),
         t: (_key, fallback) => fallback,

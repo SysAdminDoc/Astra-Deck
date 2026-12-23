@@ -2246,7 +2246,7 @@ test('undoing a reset brings back a dropdown value that is not in its list', asy
     const speed = loadFeature('persistentSpeed');
     const perRow = loadFeature('videosPerRow');
     for (const feature of [speed, perRow]) { feature.init = () => {}; feature.destroy = () => {}; }
-    const saved = { persistentSpeedValue: 1.35, videosPerRow: 2 };
+    const saved = { persistentSpeed: true, persistentSpeedValue: 1.35, videosPerRow: 2 };
     const defaults = { ...require('../../extension/default-settings.json') };
     const settings = { ...defaults, ...saved };
     const toasts = [];
@@ -2286,6 +2286,94 @@ test('undoing a reset brings back a dropdown value that is not in its list', asy
                 runtime.showSelectValue(select, saved[key]);
                 assert.equal(select.children.length, entries, 'the extra entry is added once');
             }
+        }
+    });
+});
+
+// These dropdowns ran with their own on/off setting off, and had no choice for off.
+test('a dropdown with its own on/off setting shows Off, and picking a value switches it on', async () => {
+    const { loadFeature, loadDeclarations } = require('../helpers/monolith');
+    const { normalizeSelectOptions } = loadDeclarations(['normalizeSelectOptions'], {});
+    const ran = [];
+    const rows = ['hideWatchedVideos', 'persistentSpeed'].map((id) => {
+        const feature = loadFeature(id);
+        feature.init = () => ran.push(`+${id}`);
+        feature.destroy = () => ran.push(`-${id}`);
+        return feature;
+    });
+    const defaults = { ...require('../../extension/default-settings.json') };
+    const settings = { ...defaults };
+    const toasts = [];
+    await buildRealPanel(rows, settings, {
+        deps: {
+            normalizeSelectOptions,
+            settingsManager: { defaults, save: async () => ({ ok: true }) },
+            initFeatureLifecycle: (feature) => feature.init(),
+            destroyFeatureLifecycle: (feature) => feature.destroy(),
+            showToast: (_message, _color, options) => toasts.push(options)
+        },
+        async act(doc, runtime) {
+            runtime.attachUIEventListeners();
+            doc.body.classList.add(PANEL_OPEN_CLASS);
+            const card = (id) => doc.querySelectorAll('.ytkit-feature-card').find((node) => node.dataset.featureId === id);
+            const select = (id) => card(id).querySelector('.ytkit-select');
+            for (const { id } of rows) {
+                realSelect(select(id));
+                select(id).dispatchEvent = (event) => {
+                    for (const handler of doc.listeners.get('input')) handler({ type: event.type, target: select(id) });
+                    return true;
+                };
+            }
+            const pick = (id, value) => {
+                ran.length = 0;
+                select(id).value = value;
+                select(id).dispatchEvent({ type: 'input' });
+            };
+            const mark = (id) => { runtime.updateAllToggleStates(); return card(id).dataset.changed; };
+
+            assert.equal(select('hideWatchedVideos').value, 'off', 'a fresh install');
+            assert.equal(select('persistentSpeed').value, '1');
+            assert.equal(mark('hideWatchedVideos'), '');
+
+            pick('hideWatchedVideos', 'hide');
+            assert.equal(settings.hideWatchedVideos, true);
+            assert.equal(settings.hideWatchedMode, 'hide');
+            assert.deepEqual(ran, ['-hideWatchedVideos', '+hideWatchedVideos']);
+            assert.equal(mark('hideWatchedVideos'), '1');
+
+            pick('hideWatchedVideos', 'off');
+            assert.equal(settings.hideWatchedVideos, false);
+            assert.equal(settings.hideWatchedMode, 'hide', 'kept for the next time it is switched on');
+            assert.deepEqual(ran, ['-hideWatchedVideos']);
+            assert.equal(mark('hideWatchedVideos'), '');
+
+            pick('persistentSpeed', '1.5');
+            assert.equal(settings.persistentSpeed, true);
+            assert.strictEqual(settings.persistentSpeedValue, 1.5);
+            pick('persistentSpeed', '1');
+            assert.equal(settings.persistentSpeed, false, '1x is this row\'s off');
+
+            // The single reset, the group reset and both of their undos.
+            pick('hideWatchedVideos', 'hide');
+            const chip = card('hideWatchedVideos').querySelector('.ytkit-card-reset');
+            for (const handler of doc.getElementById('ytkit-settings-panel').listeners.get('click')) {
+                handler({ type: 'click', target: chip, preventDefault() {}, stopPropagation() {} });
+            }
+            await new Promise((resolve) => setTimeout(resolve));
+            assert.deepEqual([settings.hideWatchedVideos, settings.hideWatchedMode], [false, 'dim']);
+            assert.equal(select('hideWatchedVideos').value, 'off');
+            toasts.at(-1).action.onClick();
+            assert.deepEqual([settings.hideWatchedVideos, settings.hideWatchedMode], [true, 'hide']);
+
+            ran.length = 0;
+            card('hideWatchedVideos').closest('.ytkit-pane').querySelector('.ytkit-reset-group-btn').onclick();
+            assert.deepEqual([settings.hideWatchedVideos, settings.hideWatchedMode], [false, 'dim']);
+            assert.equal(select('hideWatchedVideos').value, 'off');
+            assert.ok(!ran.includes('+hideWatchedVideos'), 'a reset to off starts nothing');
+            await toasts.at(-1).action.onClick();
+            assert.deepEqual([settings.hideWatchedVideos, settings.hideWatchedMode], [true, 'hide']);
+            assert.equal(select('hideWatchedVideos').value, 'hide');
+            assert.equal(ran.at(-1), '+hideWatchedVideos');
         }
     });
 });

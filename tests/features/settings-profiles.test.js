@@ -227,7 +227,7 @@ test('a profile from an older version is migrated when it is applied', async () 
     appState.settings._profiles = { Old: old };
     await profiles.load('Old');
     assert.equal(appState.settings.sponsorBlockMirrorUrl, settingsManager.defaults.sponsorBlockMirrorUrl);
-    assert.equal(appState.settings._settingsVersion, 13);
+    assert.equal(appState.settings._settingsVersion, settingsManager.SETTINGS_VERSION);
     assert.equal(profiles.isChanged('Old'), false);
 });
 

@@ -4647,6 +4647,12 @@
   "feature_preferDescriptiveAudio_name": {
     "message": "音声解説を優先"
   },
+  "feature_preferredAudioLang_desc": {
+    "message": "音声の言語コードです。優先したい順に並べます。動画にある最初の言語で再生します。"
+  },
+  "feature_preferredAudioLang_name": {
+    "message": "音声の言語"
+  },
   "feature_preloadComments_desc": {
     "message": "スクロールしたときにすぐ表示できるよう、コメントセクションを先読み"
   },
@@ -6317,6 +6323,15 @@
   },
   "optionalHostBannerTitle": {
     "message": "外部アクセスが必要です"
+  },
+  "optionalHostConsentAllow": {
+    "message": "許可"
+  },
+  "optionalHostConsentDesc": {
+    "message": "Astra Deck が次のサイトにリクエストを送るには許可が必要です:"
+  },
+  "optionalHostConsentTitle": {
+    "message": "追加サイトへのアクセスを許可しますか?"
   },
   "optionalHostGrantAria": {
     "message": "任意のホストアクセスを許可"
@@ -10011,6 +10026,21 @@
   },
   "toastAutoDownloadStarted": {
     "message": "自動ダウンロードを開始しました"
+  },
+  "toastBadgeError": {
+    "message": "問題"
+  },
+  "toastBadgeInfo": {
+    "message": "お知らせ"
+  },
+  "toastBadgeNeutral": {
+    "message": "通知"
+  },
+  "toastBadgeSuccess": {
+    "message": "完了"
+  },
+  "toastBadgeWarning": {
+    "message": "注意"
   },
   "toastCaughtUpToLive": {
     "message": "ライブに追いつきました。速度を 1x に戻しました。"

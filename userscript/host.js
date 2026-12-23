@@ -1174,7 +1174,7 @@
                         desc.style.cssText = `margin:0;font-size:13px;color:${isDark ? 'rgba(244,246,250,0.78)' : '#334155'};`;
                         desc.textContent = hostText(
                             'optionalHostConsentDesc',
-                            'Astra Deck needs permission to send requests to the following site(s):'
+                            'Astra Deck needs permission to send requests to these sites:'
                         );
 
                         const ul = doc.createElement('ul');
@@ -1198,7 +1198,7 @@
                         const denyBtn = doc.createElement('button');
                         denyBtn.type = 'button';
                         denyBtn.dataset.action = 'deny';
-                        denyBtn.textContent = hostText('commonCancel', 'Cancel');
+                        denyBtn.textContent = hostText('subscriptionDialogCancel', 'Cancel');
                         denyBtn.style.cssText = [
                             'min-height:34px',
                             'padding:6px 14px',
@@ -1277,7 +1277,11 @@
             }
 
             if (typeof HOST_WINDOW?.confirm === 'function') {
-                const promptText = `Astra Deck requests permission to access:\n\n${list.join('\n')}\n\nAllow access?`;
+                const promptText = [
+                    hostText('optionalHostConsentDesc', 'Astra Deck needs permission to send requests to these sites:'),
+                    list.join('\n'),
+                    hostText('optionalHostConsentTitle', 'Allow optional site access?')
+                ].join('\n\n');
                 try {
                     finish(Boolean(HOST_WINDOW.confirm(promptText)));
                     return;

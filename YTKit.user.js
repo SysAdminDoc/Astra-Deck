@@ -2087,6 +2087,8 @@ const ASTRA_DECK_BUILD = {
 		"feature_preciseViewCounts_name": "Precise View Counts",
 		"feature_preferDescriptiveAudio_desc": "When the preferred language offers an audio-description track, select it before the standard track.",
 		"feature_preferDescriptiveAudio_name": "Prefer Descriptive Audio",
+		"feature_preferredAudioLang_desc": "Language codes for the audio, your first choice first. The first one the video has is played.",
+		"feature_preferredAudioLang_name": "Audio Languages",
 		"feature_preloadComments_desc": "Eagerly load the comment section so it is ready when you scroll down",
 		"feature_preloadComments_name": "Preload Comments",
 		"feature_premiumLiveChat_desc": "Refine live chat with a polished header, raised message rows, and a better composer.",
@@ -2642,6 +2644,9 @@ const ASTRA_DECK_BUILD = {
 		"optionalHostBannerDetailMany": "{count} enabled enrichment features need host access: {origins}.",
 		"optionalHostBannerDetailOne": "1 enabled enrichment feature needs host access: {origins}.",
 		"optionalHostBannerTitle": "External access needed",
+		"optionalHostConsentAllow": "Allow",
+		"optionalHostConsentDesc": "Astra Deck needs permission to send requests to these sites:",
+		"optionalHostConsentTitle": "Allow optional site access?",
 		"optionalHostGrantAria": "Grant optional host access",
 		"optionalHostGrantBtn": "Grant access",
 		"optionalHostGrantName": "optional host access",
@@ -3866,6 +3871,11 @@ const ASTRA_DECK_BUILD = {
 		"toastAgeBypassed": "Age restriction bypassed",
 		"toastAlreadyPoppedOut": "The video is already popped out",
 		"toastAutoDownloadStarted": "Auto-download started",
+		"toastBadgeError": "Issue",
+		"toastBadgeInfo": "Update",
+		"toastBadgeNeutral": "Notice",
+		"toastBadgeSuccess": "Done",
+		"toastBadgeWarning": "Heads Up",
 		"toastCaughtUpToLive": "Caught up to live. Speed is back to 1x.",
 		"toastCookieHandoffDisclosure": "Authenticated download: only the required YouTube sign-in cookies are being sent to Astra Downloader on this device.",
 		"toastCrashSafeMode": "Astra Deck crashed several times in a row and switched to safe mode. Check your settings or reset them.",
@@ -5777,7 +5787,7 @@ const ASTRA_DECK_BUILD = {
                         desc.style.cssText = `margin:0;font-size:13px;color:${isDark ? 'rgba(244,246,250,0.78)' : '#334155'};`;
                         desc.textContent = hostText(
                             'optionalHostConsentDesc',
-                            'Astra Deck needs permission to send requests to the following site(s):'
+                            'Astra Deck needs permission to send requests to these sites:'
                         );
 
                         const ul = doc.createElement('ul');
@@ -5801,7 +5811,7 @@ const ASTRA_DECK_BUILD = {
                         const denyBtn = doc.createElement('button');
                         denyBtn.type = 'button';
                         denyBtn.dataset.action = 'deny';
-                        denyBtn.textContent = hostText('commonCancel', 'Cancel');
+                        denyBtn.textContent = hostText('subscriptionDialogCancel', 'Cancel');
                         denyBtn.style.cssText = [
                             'min-height:34px',
                             'padding:6px 14px',
@@ -5880,7 +5890,11 @@ const ASTRA_DECK_BUILD = {
             }
 
             if (typeof HOST_WINDOW?.confirm === 'function') {
-                const promptText = `Astra Deck requests permission to access:\n\n${list.join('\n')}\n\nAllow access?`;
+                const promptText = [
+                    hostText('optionalHostConsentDesc', 'Astra Deck needs permission to send requests to these sites:'),
+                    list.join('\n'),
+                    hostText('optionalHostConsentTitle', 'Allow optional site access?')
+                ].join('\n\n');
                 try {
                     finish(Boolean(HOST_WINDOW.confirm(promptText)));
                     return;

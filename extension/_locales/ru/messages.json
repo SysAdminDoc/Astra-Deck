@@ -4647,6 +4647,12 @@
   "feature_preferDescriptiveAudio_name": {
     "message": "Предпочитать аудиодескрипцию"
   },
+  "feature_preferredAudioLang_desc": {
+    "message": "Коды языков озвучки, начиная с самого желаемого. Включается первый, который есть у видео."
+  },
+  "feature_preferredAudioLang_name": {
+    "message": "Языки озвучки"
+  },
   "feature_preloadComments_desc": {
     "message": "Предварительная загрузка раздела комментариев, чтобы он был готов при прокрутке вниз"
   },
@@ -6317,6 +6323,15 @@
   },
   "optionalHostBannerTitle": {
     "message": "Нужен внешний доступ"
+  },
+  "optionalHostConsentAllow": {
+    "message": "Разрешить"
+  },
+  "optionalHostConsentDesc": {
+    "message": "Astra Deck нужно разрешение, чтобы отправлять запросы на эти сайты:"
+  },
+  "optionalHostConsentTitle": {
+    "message": "Разрешить доступ к дополнительным сайтам?"
   },
   "optionalHostGrantAria": {
     "message": "Предоставить дополнительный доступ к хостам"
@@ -10011,6 +10026,21 @@
   },
   "toastAutoDownloadStarted": {
     "message": "Автоматическая загрузка началась"
+  },
+  "toastBadgeError": {
+    "message": "Проблема"
+  },
+  "toastBadgeInfo": {
+    "message": "Инфо"
+  },
+  "toastBadgeNeutral": {
+    "message": "Уведомление"
+  },
+  "toastBadgeSuccess": {
+    "message": "Готово"
+  },
+  "toastBadgeWarning": {
+    "message": "Внимание"
   },
   "toastCaughtUpToLive": {
     "message": "Вы догнали эфир. Скорость снова 1x."

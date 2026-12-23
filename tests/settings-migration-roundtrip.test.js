@@ -73,10 +73,10 @@ function createSettingsManagerFromSource(source) {
 
 test('settings import fixtures round-trip every prior schema version into the current schema', () => {
     const currentVersion = settingsMeta.settingsVersion;
-    assert.equal(currentVersion, 13, 'fixture suite is pinned to the current v13 schema');
+    assert.equal(currentVersion, 14, 'fixture suite is pinned to the current v14 schema');
     assert.deepEqual(
         fixture.profiles.map((profile) => profile.schemaVersion),
-        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
         'fixtures must cover every prior SETTINGS_VERSION'
     );
 

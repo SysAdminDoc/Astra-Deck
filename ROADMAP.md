@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Later (P3)
 
-- [ ] P3: Accept a ranked list of audio languages
-  Why: Caption language takes an ordered list, audio takes one.
-  Evidence: `preferredAudioLang` at `extension/core/settings-schema.js:922`.
-  Touches: `extension/core/settings-schema.js`, `extension/core/audio-track.js`, 11 locales.
-  Acceptance: `ja, en` picks the first available track in order. A single stored code works as before.
-  Complexity: S
-
 - [ ] P3: Hide the channel watermark without losing captions
   Why: The logo sits over the picture for the whole video.
   Evidence: No code targets `.iv-branding`. Control Panel issue 382 shows that removing the element also removes fullscreen captions.

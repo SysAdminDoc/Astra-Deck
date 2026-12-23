@@ -4647,6 +4647,12 @@
   "feature_preferDescriptiveAudio_name": {
     "message": "Preferisci audiodescrizione"
   },
+  "feature_preferredAudioLang_desc": {
+    "message": "Codici lingua dell'audio, con la prima scelta all'inizio. Viene riprodotta la prima che il video ha."
+  },
+  "feature_preferredAudioLang_name": {
+    "message": "Lingue dell'audio"
+  },
   "feature_preloadComments_desc": {
     "message": "Carica in anticipo la sezione commenti così e pronta quando scorri in basso"
   },
@@ -6317,6 +6323,15 @@
   },
   "optionalHostBannerTitle": {
     "message": "Serve un accesso esterno"
+  },
+  "optionalHostConsentAllow": {
+    "message": "Consenti"
+  },
+  "optionalHostConsentDesc": {
+    "message": "Astra Deck ha bisogno del permesso per inviare richieste a questi siti:"
+  },
+  "optionalHostConsentTitle": {
+    "message": "Consentire l'accesso facoltativo ai siti?"
   },
   "optionalHostGrantAria": {
     "message": "Concedi l'accesso facoltativo all'host"
@@ -10011,6 +10026,21 @@
   },
   "toastAutoDownloadStarted": {
     "message": "Download automatico avviato"
+  },
+  "toastBadgeError": {
+    "message": "Problema"
+  },
+  "toastBadgeInfo": {
+    "message": "Info"
+  },
+  "toastBadgeNeutral": {
+    "message": "Avviso"
+  },
+  "toastBadgeSuccess": {
+    "message": "Fatto"
+  },
+  "toastBadgeWarning": {
+    "message": "Attenzione"
   },
   "toastCaughtUpToLive": {
     "message": "Raggiunta la diretta. Velocità di nuovo a 1x."

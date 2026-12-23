@@ -4647,6 +4647,12 @@
   "feature_preferDescriptiveAudio_name": {
     "message": "화면 해설 오디오 우선"
   },
+  "feature_preferredAudioLang_desc": {
+    "message": "오디오의 언어 코드예요. 가장 원하는 언어를 먼저 쓰세요. 동영상에 있는 첫 번째 언어로 재생해요."
+  },
+  "feature_preferredAudioLang_name": {
+    "message": "오디오 언어"
+  },
   "feature_preloadComments_desc": {
     "message": "스크롤 시 바로 볼 수 있도록 댓글 섹션을 미리 로드"
   },
@@ -6317,6 +6323,15 @@
   },
   "optionalHostBannerTitle": {
     "message": "외부 접근 권한 필요"
+  },
+  "optionalHostConsentAllow": {
+    "message": "허용"
+  },
+  "optionalHostConsentDesc": {
+    "message": "Astra Deck이 다음 사이트에 요청을 보내려면 권한이 필요합니다:"
+  },
+  "optionalHostConsentTitle": {
+    "message": "선택적 사이트 접근을 허용할까요?"
   },
   "optionalHostGrantAria": {
     "message": "선택적 호스트 접근 권한 허용"
@@ -10011,6 +10026,21 @@
   },
   "toastAutoDownloadStarted": {
     "message": "자동 다운로드를 시작했습니다"
+  },
+  "toastBadgeError": {
+    "message": "문제"
+  },
+  "toastBadgeInfo": {
+    "message": "업데이트"
+  },
+  "toastBadgeNeutral": {
+    "message": "알림"
+  },
+  "toastBadgeSuccess": {
+    "message": "완료"
+  },
+  "toastBadgeWarning": {
+    "message": "주의"
   },
   "toastCaughtUpToLive": {
     "message": "실시간에 도달했습니다. 속도를 1x로 되돌렸습니다."

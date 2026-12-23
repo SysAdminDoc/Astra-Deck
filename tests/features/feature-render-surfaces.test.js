@@ -3279,7 +3279,7 @@ test('player and picker labels come from the catalogue', () => {
     const t = catalogueT('de');
     const languageName = (_code, fallback) => fallback;
     const options = (id) => Object.values(loadFeature(id, { t, languageName }).options);
-    assert.deepEqual(options('hideWatchedVideos'), ['Abdunkeln (50 % Deckkraft)', 'Ganz ausblenden']);
+    assert.deepEqual(options('hideWatchedVideos'), ['Aus', 'Abdunkeln (50 % Deckkraft)', 'Ganz ausblenden']);
     assert.deepEqual(options('codecSelector').slice(2), ['H.264 (AVC) erzwingen', 'VP9 erzwingen', 'AV1 erzwingen']);
     assert.deepEqual(options('initialPlayerStateForeground'), ['Übernehmen (YouTube-Standard)', 'Immer abspielen', 'Immer pausieren']);
     assert.deepEqual(options('downloadScreenshotFormat'), ['PNG (verlustfrei)', 'JPEG (90 % Qualität)', 'WebP (90 % Qualität)']);

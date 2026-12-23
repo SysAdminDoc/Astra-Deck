@@ -470,7 +470,7 @@ const RETIRED_SETTING_KEYS = new Set([
 // v4.47.0 NF25: must match ytkit.js#SETTINGS_VERSION and
 // settings-meta.json#settingsVersion. The check-versions.js gate
 // enforces parity across all three sources; bump in lockstep.
-const SETTINGS_VERSION_FALLBACK = 13;
+const SETTINGS_VERSION_FALLBACK = 14;
 const SETTINGS_IMPORT_MIGRATIONS = Object.freeze({
     2(settings) {
         return settings;
@@ -538,6 +538,25 @@ const SETTINGS_IMPORT_MIGRATIONS = Object.freeze({
     13(settings) {
         globalThis.YTKitCore?.retireDefaultAiModel?.(settings);
         globalThis.YTKitCore?.retireSponsorBlockMirror?.(settings);
+        return settings;
+    },
+    // Mirrors ytkit.js _migrations[14]: a choice made in one of these dropdowns
+    // switches its feature on, now that the feature's own setting counts.
+    14(settings) {
+        const shipped = {
+            searchFilterDefaults: ['searchFilterSort', 'upload_date'],
+            hideWatchedVideos: ['hideWatchedMode', 'dim'],
+            transcriptAiHandoff: ['transcriptAiTarget', 'notebooklm'],
+            audioTrackLanguage: ['preferredAudioLang', 'en'],
+            persistentSpeed: ['persistentSpeedValue', 1],
+            videoRotation: ['videoRotationAngle', 0],
+            videoFlip: ['videoFlipMode', 'none']
+        };
+        for (const [id, [key, value]] of Object.entries(shipped)) {
+            if (id === 'persistentSpeed' && settings.perChannelSpeed) continue;
+            if (String(settings[key] ?? '') !== '' && String(settings[key]) !== String(value)) settings[id] = true;
+        }
+        if (settings.preferDescriptiveAudio) settings.audioTrackLanguage = true;
         return settings;
     },
 });

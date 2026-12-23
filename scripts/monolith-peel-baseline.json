@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "recordedAt": "2026-12-23",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 289,
+  "inlineOnlyFeatureIdCount": 290,
   "featureModuleCount": 52,
   "inlineOnlyFeatureIds": [
     "abLoop",
@@ -190,6 +190,7 @@
     "popOutPlayer",
     "preciseViewCounts",
     "preferDescriptiveAudio",
+    "preferredAudioLang",
     "preloadComments",
     "premiumLiveChat",
     "presetFocus",

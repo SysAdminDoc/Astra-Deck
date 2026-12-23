@@ -258,6 +258,27 @@
         "safeUnknownKey": "custom-v12"
       },
       "absent": []
+    },
+    {
+      "schemaVersion": 13,
+      "settings": {
+        "_settingsVersion": 13,
+        "hideWatchedVideos": false,
+        "hideWatchedMode": "hide",
+        "searchFilterDefaults": false,
+        "searchFilterSort": "upload_date",
+        "preferredAudioLang": "ja",
+        "safeUnknownKey": "custom-v13"
+      },
+      "expected": {
+        "hideWatchedVideos": true,
+        "hideWatchedMode": "hide",
+        "searchFilterDefaults": false,
+        "audioTrackLanguage": true,
+        "preferredAudioLang": "ja",
+        "safeUnknownKey": "custom-v13"
+      },
+      "absent": []
     }
   ]
 }

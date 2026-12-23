@@ -15079,7 +15079,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "transcriptAiHandoff", category: "research-ai", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "transcriptAiTarget", category: "research-ai", type: "string", defaultValue: "notebooklm", enum: Object.freeze(["notebooklm","chatgpt","claude","gemini","perplexity"]), risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "audioTrackLanguage", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
-	Object.freeze({ key: "preferredAudioLang", category: "playback-audio", type: "string", maxLength: 35, pattern: "^(?:|[A-Za-z0-9-]{1,35})$", defaultValue: "en", risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "preferredAudioLang", category: "playback-audio", type: "string", maxLength: 120, pattern: "^(?:| *[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*(?: *, *[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*)* *)$", defaultValue: "en", risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "preferDescriptiveAudio", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.50.8" }),
 	Object.freeze({ key: "notifyAutoDubbedAudio", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "sleepTimer", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -27232,13 +27232,14 @@ void 0;
 	}
 	function readPreference(documentRef, read = bridgeRead) {
 		if (read(documentRef, ATTRS.original) === 'on') {
-			return { mode: 'original', language: '', preferDescriptive: false };
+			return { mode: 'original', languages: [], preferDescriptive: false };
 		}
-		const language = normalizeLanguageTag(read(documentRef, ATTRS.language));
-		if (!language) return null;
+		const languages = String(read(documentRef, ATTRS.language) || '')
+			.split(',').map(normalizeLanguageTag).filter(Boolean);
+		if (!languages.length) return null;
 		return {
 			mode: 'language',
-			language,
+			languages,
 			preferDescriptive: read(documentRef, ATTRS.descriptive) === 'on'
 		};
 	}
@@ -27298,13 +27299,10 @@ void 0;
 			}
 			const target = preference.mode === 'original'
 				? selectOriginalTrack(tracks)
-				: selectLanguageTrack(
-					tracks,
-					preference.language,
-					preference.preferDescriptive
-				);
+				: preference.languages.reduce((found, language) => found
+					|| selectLanguageTrack(tracks, language, preference.preferDescriptive), null);
 			if (!target) {
-				writeBridgeStatus('no-match', preference.mode === 'original' ? 'original' : preference.language);
+				writeBridgeStatus('no-match', preference.mode === 'original' ? 'original' : preference.languages.join(','));
 				return true;
 			}
 			const current = typeof player.getAudioTrack === 'function'

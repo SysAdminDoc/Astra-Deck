@@ -340,7 +340,7 @@
                     return (Number.isInteger(n) ? n.toString() : n.toString().replace(/0+$/, '').replace(/\.$/, '')) + '×';
                 };
                 const _syncSpeedBtnLabel = () => {
-                    const v = parseFloat(appState?.settings?.persistentSpeedValue) || 1;
+                    const v = (appState?.settings?.persistentSpeed && parseFloat(appState.settings.persistentSpeedValue)) || 1;
                     const lbl = _formatSpeedLabel(v);
                     speedBtn.textContent = lbl;
                     speedBtn.title = t('speedBtnTitleTpl', `Default playback speed: ${lbl}. Applies to every video.`).replace('{speed}', lbl);
