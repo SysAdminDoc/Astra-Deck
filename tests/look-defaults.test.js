@@ -107,7 +107,7 @@ test('importing a backup keeps the look it was exported with', () => {
 });
 
 test('the popup import path applies the same migration, with its version in lockstep', () => {
-    assert.match(popupSource, /const SETTINGS_VERSION_FALLBACK = 12;/);
+    assert.match(popupSource, /const SETTINGS_VERSION_FALLBACK = 13;/);
     const literal = findBalancedObjectLiteral(popupSource, 'const SETTINGS_IMPORT_MIGRATIONS =');
     assert.ok(literal, 'SETTINGS_IMPORT_MIGRATIONS must be extractable from popup.js');
     const migrations = Function('RETIRED_SETTING_KEYS', `"use strict"; return (${literal});`)(new Set());

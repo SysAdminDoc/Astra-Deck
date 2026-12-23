@@ -7,6 +7,7 @@ const path = require('path');
 const { findBalancedObjectLiteral } = require('../scripts/catalog-utils');
 require('../extension/core/remote-list-scope');
 require('../extension/core/settings-schema');
+require('../extension/core/credential-vault');
 
 const repoRoot = path.join(__dirname, '..');
 const ytkitSource = fs.readFileSync(path.join(repoRoot, 'extension', 'ytkit.js'), 'utf8');
@@ -71,10 +72,10 @@ function createSettingsManagerFromSource(source) {
 
 test('settings import fixtures round-trip every prior schema version into the current schema', () => {
     const currentVersion = settingsMeta.settingsVersion;
-    assert.equal(currentVersion, 12, 'fixture suite is pinned to the current v12 schema');
+    assert.equal(currentVersion, 13, 'fixture suite is pinned to the current v13 schema');
     assert.deepEqual(
         fixture.profiles.map((profile) => profile.schemaVersion),
-        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         'fixtures must cover every prior SETTINGS_VERSION'
     );
 

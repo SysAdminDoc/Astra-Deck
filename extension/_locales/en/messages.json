@@ -11,6 +11,15 @@
   "ageRestrictedIframeTitle": {
     "message": "Age-restricted YouTube video"
   },
+  "aiAddKey": {
+    "message": "Add a key"
+  },
+  "aiAddKeyByHand": {
+    "message": "Open Astra Deck from the browser toolbar to add the key."
+  },
+  "aiCopyOllamaOrigin": {
+    "message": "Copy the setting"
+  },
   "aiCredentialDeleteFailed": {
     "message": "Credential could not be deleted."
   },
@@ -64,6 +73,9 @@
   },
   "aiCredentialTitle": {
     "message": "Provider credential"
+  },
+  "aiOllamaOriginCopied": {
+    "message": "Copied. Restart Ollama after you set it."
   },
   "aiSummaryButtonTitle": {
     "message": "AI Summary (set the provider key in the Astra Deck toolbar popup, or the userscript manager menu)"
@@ -2127,6 +2139,18 @@
   "failureCauseAiAnswer": {
     "message": "The AI model sent an answer that could not be used. Try again, or pick a different model."
   },
+  "failureCauseAiCutOff": {
+    "message": "The AI answer was cut off before it finished. Try a shorter video, or pick a different model."
+  },
+  "failureCauseAiEmpty": {
+    "message": "The AI model sent back an empty answer. Try again, or pick a different model."
+  },
+  "failureCauseAiModel": {
+    "message": "That AI model is not available. Clear the AI summary model in Settings to use the default, or type another name."
+  },
+  "failureCauseAiRefused": {
+    "message": "The AI model declined to answer. Try a different model or provider."
+  },
   "failureCauseBadData": {
     "message": "The data could not be read. Check the file, then try again."
   },
@@ -2142,6 +2166,9 @@
   "failureCauseNetwork": {
     "message": "The service could not be reached. Check your connection, then try again."
   },
+  "failureCauseNoLocalModel": {
+    "message": "Ollama is running but has no models. Install one in Ollama, then try again."
+  },
   "failureCauseNotFound": {
     "message": "That item was not found. It may have moved or been removed."
   },
@@ -2151,11 +2178,17 @@
   "failureCauseOffline": {
     "message": "Your device looks offline. Reconnect, then try again."
   },
+  "failureCauseOllamaOrigin": {
+    "message": "Ollama does not accept this browser yet. Set OLLAMA_ORIGINS to {value}, restart Ollama, then try again."
+  },
   "failureCausePermission": {
     "message": "Access was not granted. Allow it, then retry."
   },
   "failureCauseRateLimit": {
     "message": "Too many requests were sent. Wait a minute, then try again."
+  },
+  "failureCauseRefused": {
+    "message": "The service refused the request. Try again later."
   },
   "failureCauseServer": {
     "message": "The service reported an error on its side. Try again later."

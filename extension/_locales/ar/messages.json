@@ -11,6 +11,15 @@
   "ageRestrictedIframeTitle": {
     "message": "فيديو YouTube مقيّد بالعمر"
   },
+  "aiAddKey": {
+    "message": "إضافة مفتاح"
+  },
+  "aiAddKeyByHand": {
+    "message": "افتح Astra Deck من شريط أدوات المتصفح لإضافة المفتاح."
+  },
+  "aiCopyOllamaOrigin": {
+    "message": "نسخ الإعداد"
+  },
   "aiCredentialDeleteFailed": {
     "message": "تعذّر حذف بيانات الاعتماد."
   },
@@ -64,6 +73,9 @@
   },
   "aiCredentialTitle": {
     "message": "بيانات اعتماد المزوّد"
+  },
+  "aiOllamaOriginCopied": {
+    "message": "تم النسخ. أعد تشغيل Ollama بعد ضبطه."
   },
   "aiSummaryButtonTitle": {
     "message": "ملخص بالذكاء الاصطناعي (عيّن مفتاح المزوّد من نافذة شريط أدوات Astra Deck أو من قائمة مدير السكربتات)"
@@ -2116,6 +2128,18 @@
   "failureCauseAiAnswer": {
     "message": "أرسل نموذج الذكاء الاصطناعي إجابة لا يمكن استخدامها. حاول مرة أخرى أو اختر نموذجًا آخر."
   },
+  "failureCauseAiCutOff": {
+    "message": "انقطعت إجابة الذكاء الاصطناعي قبل أن تكتمل. جرّب فيديو أقصر أو اختر نموذجًا آخر."
+  },
+  "failureCauseAiEmpty": {
+    "message": "أرسل نموذج الذكاء الاصطناعي إجابة فارغة. حاول مرة أخرى أو اختر نموذجًا آخر."
+  },
+  "failureCauseAiModel": {
+    "message": "نموذج الذكاء الاصطناعي هذا غير متاح. امسح حقل نموذج التلخيص في الإعدادات لاستخدام النموذج الافتراضي، أو اكتب اسمًا آخر."
+  },
+  "failureCauseAiRefused": {
+    "message": "رفض نموذج الذكاء الاصطناعي الإجابة. جرّب نموذجًا أو مزوّدًا آخر."
+  },
   "failureCauseBadData": {
     "message": "تعذّرت قراءة البيانات. تحقّق من الملف ثم حاول مرة أخرى."
   },
@@ -2131,6 +2155,9 @@
   "failureCauseNetwork": {
     "message": "تعذّر الوصول إلى الخدمة. تحقّق من اتصالك ثم حاول مرة أخرى."
   },
+  "failureCauseNoLocalModel": {
+    "message": "يعمل Ollama لكن لا توجد فيه نماذج. ثبّت نموذجًا في Ollama ثم حاول مرة أخرى."
+  },
   "failureCauseNotFound": {
     "message": "لم يتم العثور على هذا العنصر. ربما تم نقله أو حذفه."
   },
@@ -2140,11 +2167,17 @@
   "failureCauseOffline": {
     "message": "يبدو أن جهازك غير متصل. أعد الاتصال ثم حاول مرة أخرى."
   },
+  "failureCauseOllamaOrigin": {
+    "message": "لا يقبل Ollama هذا المتصفح بعد. اضبط OLLAMA_ORIGINS على {value}، ثم أعد تشغيل Ollama وحاول مرة أخرى."
+  },
   "failureCausePermission": {
     "message": "لم يُمنح الإذن بالوصول. اسمح به ثم حاول مرة أخرى."
   },
   "failureCauseRateLimit": {
     "message": "تم إرسال طلبات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى."
+  },
+  "failureCauseRefused": {
+    "message": "رفضت الخدمة الطلب. حاول مرة أخرى لاحقًا."
   },
   "failureCauseServer": {
     "message": "أبلغت الخدمة عن خطأ لديها. حاول مرة أخرى لاحقًا."

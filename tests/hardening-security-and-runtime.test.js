@@ -3277,11 +3277,11 @@ test('reactionSpammer defaults to false in both ytkit.js source and the generate
     );
 });
 
-test('SETTINGS_VERSION is 12 and migrations preserve safe AI and Cobalt defaults', () => {
+test('SETTINGS_VERSION is 13 and migrations preserve safe AI and Cobalt defaults', () => {
     assert.match(
         ytkitSource,
-        /SETTINGS_VERSION:\s*12,/,
-        'ytkit.js settingsManager must declare SETTINGS_VERSION: 12',
+        /SETTINGS_VERSION:\s*13,/,
+        'ytkit.js settingsManager must declare SETTINGS_VERSION: 13',
     );
     // The v7 migration must reset reactionSpammer to false and reset the
     // ack flag so the warning toast re-fires on the next opt-in.

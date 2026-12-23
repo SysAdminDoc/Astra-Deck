@@ -102,7 +102,6 @@ const PURPOSE_OVERRIDES = Object.freeze({
     dwDailyCapMin: 'Sets the daily watch-time cap enforced by Digital Wellbeing; zero disables the cap.',
     dwWatchTimeToday: 'Stores the dated, merge-safe daily watch-time accumulator used by Digital Wellbeing.',
     shortsWatchTimeToday: 'Stores the dated Shorts budget ledger and any active snooze deadline. Settings shows the current-day value as read-only status.',
-    aiSummaryModel: 'Sets the provider-specific model identifier sent with AI video-summary requests.',
     transcriptAiTarget: 'Chooses the external AI workspace opened by Transcript to AI Handoff after copying the prepared transcript.',
 
     sidebarOrder: 'Stores the user-defined settings-sidebar category order; null uses the shipped order.',

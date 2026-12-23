@@ -433,6 +433,16 @@ stable public fixture before accepting extractor dependency bumps.
 | Settings Profiles / Statistics Dashboard / Debug Mode | Off |
 | Fit Player to Window | Off |
 
+#### Using Ollama
+
+Ollama turns browser extensions away until you list them, so set this once and restart it:
+
+```
+OLLAMA_ORIGINS=chrome-extension://*,moz-extension://*
+```
+
+On Windows it's a user environment variable. If Ollama still refuses, Astra's error message shows the exact value for your browser with a button to copy it. Leave `AI summary model` empty to use the first model you've installed.
+
 ### Configurable Element Managers
 
 Toggle individual elements on/off through the settings panel:
@@ -1084,7 +1094,7 @@ This generated knowledgebase documents all **508 user-facing settings** in the c
 | <a id="setting-watchHistoryAnalytics"></a><strong>Watch History Analytics</strong><br><code>watchHistoryAnalytics</code> | Modal dashboard visualizing your 30-day YouTube watch time as a CSS bar chart (requires Watch Time Tracker) | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-aiVideoSummary"></a><strong>AI Video Summary</strong><br><code>aiVideoSummary</code> | Bring-your-own-key LLM summary of the current video transcript (OpenAI/Anthropic/Gemini/Ollama) | Default: Off | Extension + userscript<br>GitHub-full only<br>Watch page<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v0.1.0</code> |
 | <a id="setting-aiSummaryEndpoint"></a><strong>AI summary endpoint URL</strong><br><code>aiSummaryEndpoint</code> | Chat-completions endpoint for OpenAI, Anthropic, Gemini, or a local Ollama. | Default: <code>https://api.openai.com/v1/chat/completions</code> | Extension + userscript<br>GitHub-full only<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v0.1.0</code> |
-| <a id="setting-aiSummaryModel"></a><strong>AI summary model</strong><br><code>aiSummaryModel</code> | Sets the provider-specific model identifier sent with AI video-summary requests. | Default: <code>gpt-4o-mini</code> | Extension + userscript<br>GitHub-full only<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v0.1.0</code> |
+| <a id="setting-aiSummaryModel"></a><strong>AI summary model</strong><br><code>aiSummaryModel</code> | Leave empty to use your provider's current model. With Ollama, empty means the first model you've installed. | Default: Empty | Extension + userscript<br>GitHub-full only<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v0.1.0</code> |
 | <a id="setting-aiSummaryProvider"></a><strong>AI summary provider</strong><br><code>aiSummaryProvider</code> | Provider id: openai, anthropic, gemini, or ollama (local). | Default: <code>openai</code><br>Values: <code>openai</code>, <code>anthropic</code>, <code>gemini</code>, <code>ollama</code> | Extension + userscript<br>GitHub-full only<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v0.1.0</code> |
 | <a id="setting-transcriptAiHandoff"></a><strong>Transcript → AI One-Click Handoff</strong><br><code>transcriptAiHandoff</code> | Adds a player-button that copies the transcript and opens your chosen AI tool with a summarization prompt pre-filled | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-transcriptAiTarget"></a><strong>Transcript AI target</strong><br><code>transcriptAiTarget</code> | Chooses the external AI workspace opened by Transcript to AI Handoff after copying the prepared transcript. | Default: <code>notebooklm</code><br>Values: <code>notebooklm</code>, <code>chatgpt</code>, <code>claude</code>, <code>gemini</code>, <code>perplexity</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v0.1.0</code> |

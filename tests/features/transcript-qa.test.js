@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const artifacts = require('../../extension/core/ai-summary-artifacts');
+const vault = require('../../extension/core/credential-vault');
 const { loadFeature, fakeNode, fakeDocument } = require('../helpers/monolith');
 
 function collect(root, predicate) {
@@ -125,7 +126,7 @@ function makeFeature(options = {}) {
         settings: {
             transcriptQaLane: options.lane || 'on-device',
             aiSummaryProvider: options.provider || 'ollama',
-            aiSummaryModel: options.model || 'fixture-model'
+            aiSummaryModel: options.model ?? 'fixture-model'
         }
     };
     const remote = options.remote || {
@@ -144,6 +145,7 @@ function makeFeature(options = {}) {
         appState,
         YTKitCore: {
             aiSummaryArtifacts: artifacts,
+            resolveAiModel: vault.resolveAiModel,
             localAi,
             toast: { raiseActiveToasts: () => doc.dialogEvents.push('raise') }
         },
@@ -157,6 +159,7 @@ function makeFeature(options = {}) {
         },
         STORAGE_KEYS: { aiTranscriptQa: 'ytkit-ai-transcript-qa' },
         DiagnosticLog: { record() {} },
+        aiFailureAction: options.aiFailureAction || (() => null),
         failureText: options.failureText || ((_context, _error, _key, fallback) => fallback),
         injectStyle: (css) => { styles.push(css); return fakeNode(); },
         getFeatureById: (id) => (id === 'aiVideoSummary' ? remote : null)
@@ -395,6 +398,44 @@ test('Transcript Q&A uses the configured provider only after its existing grant 
     assert.equal(saved.turns[0].claims[0].text, 'The configured provider found evidence.');
 });
 
+test('Transcript Q&A answers through Ollama with the model box left empty', async () => {
+    const fixture = makeFeature({ lane: 'configured-provider', provider: 'ollama', model: '' });
+    fixture.feature._openQaPanel();
+    await settle();
+    fixture.feature._input.value = 'What is supported?';
+
+    await fixture.feature._askQuestion();
+
+    const saved = Object.values(fixture.store.get('ytkit-ai-transcript-qa'))[0];
+    assert.equal(saved?.turns[0].claims[0].text, 'The configured provider found evidence.');
+    assert.equal(saved.model, 'default');
+});
+
+test('Transcript Q&A puts the fix next to a failure that has one', async () => {
+    const seen = [];
+    const refusal = Object.assign(new Error('refused'), { code: 'AI_ORIGIN_REFUSED', detail: 'chrome-extension://abc' });
+    const fixture = makeFeature({
+        lane: 'configured-provider',
+        provider: 'ollama',
+        remote: { async _requestByoHostAccess() {}, async _callLLM() { throw refusal; } },
+        aiFailureAction: (error) => {
+            if (!error) return null;
+            seen.push(error.code);
+            const button = fixture.doc.createElement('button');
+            button.className = 'ytkit-ai-fix';
+            return button;
+        }
+    });
+    fixture.feature._openQaPanel();
+    await settle();
+    fixture.feature._input.value = 'What is supported?';
+
+    await fixture.feature._askQuestion();
+
+    assert.deepEqual(seen, ['AI_ORIGIN_REFUSED']);
+    assert.equal(byClass(fixture.feature._overlay, 'ytkit-ai-fix').length, 1);
+});
+
 test('Transcript Q&A cannot reuse remote provider access after the effective profile becomes store-safe', async () => {
     const dataFlow = require('../../extension/core/data-flow');
     let providerCalls = 0;
@@ -432,6 +473,8 @@ test('Transcript Q&A cannot reuse remote provider access after the effective pro
             ORIGIN_CATALOGUE: dataFlow.ORIGIN_CATALOGUE,
             getOptionalHostPermissionsForFeature: dataFlow.getOptionalHostPermissionsForFeature,
             isOriginAvailableForProfile: dataFlow.isOriginAvailableForProfile,
+            resolveAiModel: vault.resolveAiModel,
+            resolveAiEndpoint: vault.resolveAiEndpoint,
             validateAiProviderEndpoint: () => ({ url: 'http://127.0.0.1:11434/api/chat' })
         }
     });

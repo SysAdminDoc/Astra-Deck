@@ -19,8 +19,6 @@
     const EDITOR_SELECTOR = '#contenteditable-root';
     const MAX_NOTE_CHARS = 2000;
     const MAX_DRAFT_CHARS = 2000;
-    // What the provider lane returns when the answer held no text.
-    const EMPTY_ANSWER = '[no content]';
 
     const INSTRUCTIONS = [
         'You turn a viewer\'s rough notes into one YouTube comment.',
@@ -39,7 +37,6 @@
     // Models like to wrap an answer in quotes or a code fence.
     function cleanDraft(value) {
         let text = String(value ?? '').trim();
-        if (text === EMPTY_ANSWER) return '';
         text = text.replace(/^```[^\n]*\n([\s\S]*?)\n?```$/, '$1').trim();
         const quoted = /^(["\u201c\u00ab\u300c])([\s\S]+)(["\u201d\u00bb\u300d])$/.exec(text);
         if (quoted && !/["\u201c\u201d\u00ab\u00bb\u300c\u300d]/.test(quoted[2])) text = quoted[2].trim();

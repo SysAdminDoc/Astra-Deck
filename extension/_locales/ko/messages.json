@@ -11,6 +11,15 @@
   "ageRestrictedIframeTitle": {
     "message": "연령 제한 YouTube 동영상"
   },
+  "aiAddKey": {
+    "message": "키 추가"
+  },
+  "aiAddKeyByHand": {
+    "message": "브라우저 도구 모음에서 Astra Deck을 열어 키를 추가하세요."
+  },
+  "aiCopyOllamaOrigin": {
+    "message": "설정 복사"
+  },
   "aiCredentialDeleteFailed": {
     "message": "자격 증명을 삭제하지 못했습니다."
   },
@@ -64,6 +73,9 @@
   },
   "aiCredentialTitle": {
     "message": "제공업체 자격 증명"
+  },
+  "aiOllamaOriginCopied": {
+    "message": "복사했습니다. 설정한 후 Ollama를 다시 시작하세요."
   },
   "aiSummaryButtonTitle": {
     "message": "AI 요약 (Astra Deck 툴바 팝업 또는 유저스크립트 관리자 메뉴에서 제공업체 키를 설정하세요)"
@@ -2116,6 +2128,18 @@
   "failureCauseAiAnswer": {
     "message": "AI 모델의 답변을 사용할 수 없습니다. 다시 시도하거나 다른 모델을 선택하세요."
   },
+  "failureCauseAiCutOff": {
+    "message": "AI 답변이 끝나기 전에 잘렸습니다. 더 짧은 동영상으로 시도하거나 다른 모델을 선택하세요."
+  },
+  "failureCauseAiEmpty": {
+    "message": "AI 모델이 빈 답변을 보냈습니다. 다시 시도하거나 다른 모델을 선택하세요."
+  },
+  "failureCauseAiModel": {
+    "message": "해당 AI 모델을 사용할 수 없습니다. 설정에서 AI 요약 모델을 비워 기본 모델을 사용하거나 다른 이름을 입력하세요."
+  },
+  "failureCauseAiRefused": {
+    "message": "AI 모델이 답변을 거부했습니다. 다른 모델이나 제공업체를 사용해 보세요."
+  },
   "failureCauseBadData": {
     "message": "데이터를 읽을 수 없습니다. 파일을 확인한 후 다시 시도하세요."
   },
@@ -2131,6 +2155,9 @@
   "failureCauseNetwork": {
     "message": "서비스에 연결하지 못했습니다. 연결을 확인한 후 다시 시도하세요."
   },
+  "failureCauseNoLocalModel": {
+    "message": "Ollama가 실행 중이지만 모델이 없습니다. Ollama에서 모델을 설치한 후 다시 시도하세요."
+  },
   "failureCauseNotFound": {
     "message": "해당 항목을 찾을 수 없습니다. 이동되었거나 삭제되었을 수 있습니다."
   },
@@ -2140,11 +2167,17 @@
   "failureCauseOffline": {
     "message": "기기가 오프라인 상태인 것 같습니다. 다시 연결한 후 시도하세요."
   },
+  "failureCauseOllamaOrigin": {
+    "message": "Ollama가 아직 이 브라우저를 허용하지 않습니다. OLLAMA_ORIGINS를 {value}(으)로 설정하고 Ollama를 다시 시작한 후 다시 시도하세요."
+  },
   "failureCausePermission": {
     "message": "액세스가 허용되지 않았습니다. 허용한 후 다시 시도하세요."
   },
   "failureCauseRateLimit": {
     "message": "요청을 너무 많이 보냈습니다. 1분 후에 다시 시도하세요."
+  },
+  "failureCauseRefused": {
+    "message": "서비스가 요청을 거부했습니다. 나중에 다시 시도하세요."
   },
   "failureCauseServer": {
     "message": "서비스 쪽에서 오류가 발생했습니다. 나중에 다시 시도하세요."

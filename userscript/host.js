@@ -1362,6 +1362,8 @@
         setTitle: noop,
         setIcon: noop,
         getBadgeText: apiMethod(() => ''),
+        // A userscript has no toolbar popup, so its key box is the menu's.
+        openPopup: apiMethod(() => manageAiCredential()),
         onClicked: createEvent('action.onClicked')
     };
 

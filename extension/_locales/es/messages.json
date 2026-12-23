@@ -11,6 +11,15 @@
   "ageRestrictedIframeTitle": {
     "message": "Video de YouTube con restricción de edad"
   },
+  "aiAddKey": {
+    "message": "Añadir una clave"
+  },
+  "aiAddKeyByHand": {
+    "message": "Abre Astra Deck desde la barra de herramientas del navegador para añadir la clave."
+  },
+  "aiCopyOllamaOrigin": {
+    "message": "Copiar el ajuste"
+  },
   "aiCredentialDeleteFailed": {
     "message": "No se pudo eliminar la credencial."
   },
@@ -64,6 +73,9 @@
   },
   "aiCredentialTitle": {
     "message": "Credencial del proveedor"
+  },
+  "aiOllamaOriginCopied": {
+    "message": "Copiado. Reinicia Ollama después de definirlo."
   },
   "aiSummaryButtonTitle": {
     "message": "Resumen AI (configura la clave del proveedor en la ventana de la barra de herramientas de Astra Deck o en el menú del gestor de userscripts)"
@@ -2116,6 +2128,18 @@
   "failureCauseAiAnswer": {
     "message": "El modelo de IA envió una respuesta que no se pudo usar. Inténtalo de nuevo o elige otro modelo."
   },
+  "failureCauseAiCutOff": {
+    "message": "La respuesta de la IA se cortó antes de terminar. Prueba con un video más corto o elige otro modelo."
+  },
+  "failureCauseAiEmpty": {
+    "message": "El modelo de IA devolvió una respuesta vacía. Inténtalo de nuevo o elige otro modelo."
+  },
+  "failureCauseAiModel": {
+    "message": "Ese modelo de IA no está disponible. Borra el modelo de resumen con IA en Ajustes para usar el predeterminado o escribe otro nombre."
+  },
+  "failureCauseAiRefused": {
+    "message": "El modelo de IA se negó a responder. Prueba con otro modelo o proveedor."
+  },
   "failureCauseBadData": {
     "message": "No se pudieron leer los datos. Revisa el archivo e inténtalo de nuevo."
   },
@@ -2131,6 +2155,9 @@
   "failureCauseNetwork": {
     "message": "No se pudo contactar con el servicio. Comprueba tu conexión e inténtalo de nuevo."
   },
+  "failureCauseNoLocalModel": {
+    "message": "Ollama está en marcha, pero no tiene modelos. Instala uno en Ollama e inténtalo de nuevo."
+  },
   "failureCauseNotFound": {
     "message": "No se encontró ese elemento. Puede que se haya movido o eliminado."
   },
@@ -2140,11 +2167,17 @@
   "failureCauseOffline": {
     "message": "Tu dispositivo parece estar sin conexión. Vuelve a conectarte e inténtalo de nuevo."
   },
+  "failureCauseOllamaOrigin": {
+    "message": "Ollama aún no acepta este navegador. Define OLLAMA_ORIGINS como {value}, reinicia Ollama e inténtalo de nuevo."
+  },
   "failureCausePermission": {
     "message": "No se concedió el acceso. Permítelo y vuelve a intentarlo."
   },
   "failureCauseRateLimit": {
     "message": "Se enviaron demasiadas solicitudes. Espera un minuto e inténtalo de nuevo."
+  },
+  "failureCauseRefused": {
+    "message": "El servicio rechazó la solicitud. Inténtalo más tarde."
   },
   "failureCauseServer": {
     "message": "El servicio informó de un error por su parte. Inténtalo más tarde."

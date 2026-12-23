@@ -467,7 +467,7 @@ const RETIRED_SETTING_KEYS = new Set([
 // v4.47.0 NF25: must match ytkit.js#SETTINGS_VERSION and
 // settings-meta.json#settingsVersion. The check-versions.js gate
 // enforces parity across all three sources; bump in lockstep.
-const SETTINGS_VERSION_FALLBACK = 12;
+const SETTINGS_VERSION_FALLBACK = 13;
 const SETTINGS_IMPORT_MIGRATIONS = Object.freeze({
     2(settings) {
         return settings;
@@ -530,6 +530,10 @@ const SETTINGS_IMPORT_MIGRATIONS = Object.freeze({
     // exported with (#52), including a backup with no version at all.
     12(settings) {
         return globalThis.__YTKIT_SETTINGS_SCHEMA__?.seedLegacyLookDefaults?.(settings) || settings;
+    },
+    // Mirrors ytkit.js _migrations[13].
+    13(settings) {
+        return globalThis.YTKitCore?.retireDefaultAiModel?.(settings) || settings;
     },
 });
 
@@ -2201,6 +2205,26 @@ async function refreshAiCredentialManager() {
         aiCredentialDelete.disabled = true;
         showStatus(failureText('ai-credential-status', error, 'aiCredentialStatusError', 'Credential status unavailable.'), 'error', 3600);
     }
+}
+
+// A page that has no key asks the worker to open this popup on the key box.
+const KEY_FORM_ASK_MS = 2 * 60 * 1000;
+async function openKeyFormIfAsked() {
+    if (!ext?.storage?.session || !aiCredentialSection) return false;
+    let askedAt = 0;
+    try {
+        const items = await callExtensionApi(ext.storage.session, 'get', 'ytkitKeyFormAskedAt');
+        askedAt = Number(items?.ytkitKeyFormAskedAt) || 0;
+        if (!askedAt) return false;
+        await callExtensionApi(ext.storage.session, 'remove', 'ytkitKeyFormAskedAt');
+    } catch (error) {
+        logFailure('ai-credential-open', error);
+        return false;
+    }
+    if (Date.now() - askedAt > KEY_FORM_ASK_MS || aiCredentialSection.hidden) return false;
+    aiCredentialSection.scrollIntoView({ block: 'center' });
+    aiCredentialInput?.focus({ preventScroll: true });
+    return true;
 }
 
 async function saveAiCredential() {
@@ -5255,7 +5279,7 @@ function installWheelScrolling() {
         renderSchemaOverview();
         // Companion update buttons only make sense under github-full.
         refreshCompanionUpdateVisibility();
-        void refreshAiCredentialManager();
+        void refreshAiCredentialManager().then(openKeyFormIfAsked);
         registerOptionalHostPermissionListeners();
         void refreshOptionalHostGrantState();
     } catch (error) {

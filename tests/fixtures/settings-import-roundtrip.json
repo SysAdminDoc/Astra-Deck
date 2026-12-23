@@ -1,5 +1,5 @@
 {
-  "description": "Known-shape settings profile imports for every schema before SETTINGS_VERSION 12.",
+  "description": "Known-shape settings profile imports for every schema before SETTINGS_VERSION 13.",
   "profiles": [
     {
       "schemaVersion": 1,
@@ -13,7 +13,9 @@
         "useEnhancedBitrate": true,
         "hideQualityPopup": true,
         "safeUnknownKey": "custom-v1",
-        "__proto__": { "polluted": true },
+        "__proto__": {
+          "polluted": true
+        },
         "constructor": "blocked"
       },
       "expected": {
@@ -23,7 +25,13 @@
         "autoExpandComments": false,
         "safeUnknownKey": "custom-v1"
       },
-      "absent": ["preferredQuality", "useEnhancedBitrate", "hideQualityPopup", "__proto__", "constructor"]
+      "absent": [
+        "preferredQuality",
+        "useEnhancedBitrate",
+        "hideQualityPopup",
+        "__proto__",
+        "constructor"
+      ]
     },
     {
       "schemaVersion": 2,
@@ -44,7 +52,12 @@
         "autoExpandComments": true,
         "safeUnknownKey": "custom-v2"
       },
-      "absent": ["preferredQuality", "useEnhancedBitrate", "hideQualityPopup", "prototype"]
+      "absent": [
+        "preferredQuality",
+        "useEnhancedBitrate",
+        "hideQualityPopup",
+        "prototype"
+      ]
     },
     {
       "schemaVersion": 3,
@@ -63,7 +76,11 @@
         "autoExpandComments": true,
         "safeUnknownKey": "custom-v3"
       },
-      "absent": ["preferredQuality", "useEnhancedBitrate", "hideQualityPopup"]
+      "absent": [
+        "preferredQuality",
+        "useEnhancedBitrate",
+        "hideQualityPopup"
+      ]
     },
     {
       "schemaVersion": 4,
@@ -83,7 +100,11 @@
         "removeAllShorts": false,
         "safeUnknownKey": "custom-v4"
       },
-      "absent": ["preferredQuality", "useEnhancedBitrate", "hideQualityPopup"]
+      "absent": [
+        "preferredQuality",
+        "useEnhancedBitrate",
+        "hideQualityPopup"
+      ]
     },
     {
       "schemaVersion": 5,
@@ -103,7 +124,11 @@
         "downloadOptionsPopup": false,
         "safeUnknownKey": "custom-v5"
       },
-      "absent": ["preferredQuality", "useEnhancedBitrate", "hideQualityPopup"]
+      "absent": [
+        "preferredQuality",
+        "useEnhancedBitrate",
+        "hideQualityPopup"
+      ]
     },
     {
       "schemaVersion": 6,
@@ -143,7 +168,9 @@
         "aiSummaryProvider": "gemini",
         "safeUnknownKey": "custom-v7"
       },
-      "absent": ["aiSummaryApiKey"]
+      "absent": [
+        "aiSummaryApiKey"
+      ]
     },
     {
       "schemaVersion": 8,
@@ -188,14 +215,17 @@
         "fullTitles": true,
         "safeUnknownKey": "custom-v10"
       },
-      "absent": ["deArrowVoting"]
+      "absent": [
+        "deArrowVoting"
+      ]
     },
     {
       "schemaVersion": 11,
       "settings": {
         "_settingsVersion": 11,
         "hideSidebar": false,
-        "safeUnknownKey": "custom-v11"
+        "safeUnknownKey": "custom-v11",
+        "aiSummaryModel": "gemini-2.5-pro"
       },
       "expected": {
         "hideSidebar": false,
@@ -203,7 +233,27 @@
         "uiStyle": "square",
         "stickyVideo": true,
         "restoreNativeYouTubeUi": false,
-        "safeUnknownKey": "custom-v11"
+        "safeUnknownKey": "custom-v11",
+        "aiSummaryModel": "gemini-2.5-pro"
+      },
+      "absent": []
+    },
+    {
+      "schemaVersion": 12,
+      "settings": {
+        "_settingsVersion": 12,
+        "hideSidebar": false,
+        "squareAvatars": false,
+        "aiSummaryProvider": "anthropic",
+        "aiSummaryModel": "gpt-4o-mini",
+        "safeUnknownKey": "custom-v12"
+      },
+      "expected": {
+        "hideSidebar": false,
+        "squareAvatars": false,
+        "aiSummaryProvider": "anthropic",
+        "aiSummaryModel": "",
+        "safeUnknownKey": "custom-v12"
       },
       "absent": []
     }

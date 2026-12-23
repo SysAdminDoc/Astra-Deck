@@ -6,15 +6,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ## Research-Driven Additions
 
-### Now (P0)
-
-- [ ] P0: Replace dead AI defaults and send each provider its own model
-  Why: Gemini can't work on defaults today, OpenAI's default stops on 2027-01-14, and picking Anthropic or Ollama sends them an OpenAI model name.
-  Evidence: Google shut `gemini-2.0-flash` down on 2026-06-01 (replacement `gemini-3.6-flash`). OpenAI retires `gpt-4o-mini` in favor of `gpt-6-luna`, which refuses `max_tokens`. `extension/core/credential-vault.js:24`, `extension/ytkit.js:34129-34142` and `:34207-34247`.
-  Touches: `extension/core/credential-vault.js`, `extension/ytkit.js`, `extension/background.js:503`, `extension/core/settings-schema.js:891`, `extension/default-settings.json:611`, settings migration, 11 locales, README reference, `tests/ai-credential-custody.test.js`, `tests/ai-summary-integration.test.js`.
-  Acceptance: One table holds each provider's default model and known retirement date. Switching provider switches the model unless the user typed their own. Stored copies of the exact old defaults migrate, custom names don't. GPT-6 gets `max_completion_tokens`, Ollama keeps `max_tokens`. The first text block is read, wherever it sits. An empty or cut-off reply shows a failure with its cause, and an unknown model says so.
-  Complexity: M
-
 ### Now (P1)
 
 - [ ] P1: Replace the Reddit panel with a link that works
@@ -29,13 +20,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Evidence: `https://sponsorblock.kavin.rocks` timed out on every try on 2026-12-22, `https://api.sponsor.ajay.app` answered every time. `extension/core/settings-schema.js:634`, `extension/features/sponsorblock/index.js:13`, `extension/features/dearrow/index.js:13`.
   Touches: those files, `extension/default-settings.json:344`, `extension/ytkit.js:4907`, `extension/core/data-flow.js:56`, settings migration, locales, README reference, `docs/privacy-policy.md`.
   Acceptance: `api.sponsor.ajay.app` is the default second host, stored copies of the old default migrate, and a test with the main host down gets segments from the new one. Retest the old mirror on three separate days. Drop its host permission if it stays down.
-  Complexity: S
-
-- [ ] P1: Say what a 403 means when there's no key, starting with Ollama
-  Why: The free, private AI option looks broken on first use because Ollama refuses browser extensions until one variable is set.
-  Evidence: `AllowedOrigins()` in Ollama's `envconfig/config.go` lists no extension origin. `OLLAMA_ORIGINS` appears nowhere in this repo. `extension/core/failure-copy.js:112` turns every 401 and 403 into "check the key".
-  Touches: `extension/core/failure-copy.js`, `extension/ytkit.js`, `extension/popup.html` provider form, 11 locales, `README.md`.
-  Acceptance: A 403 from the local provider names `OLLAMA_ORIGINS` and the exact value for this browser, with a copy button. Features without a key never mention one. A missing key links to the form that sets it.
   Complexity: S
 
 - [ ] P1: Give Settings Profiles the controls its description promises

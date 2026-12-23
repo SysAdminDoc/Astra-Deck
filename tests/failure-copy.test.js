@@ -48,8 +48,10 @@ test('every cause in the closed set has an EN locale entry that names a next act
 
 test('an HTTP status maps to a cause instead of reaching the reader', () => {
     assert.equal(core.classifyFailureCause({ status: 404 }), 'notFound');
-    assert.equal(core.classifyFailureCause({ status: 401 }), 'auth');
-    assert.equal(core.classifyFailureCause({ status: 403 }), 'auth');
+    // Only a caller that sent a key can blame the key, and it says so by code.
+    assert.equal(core.classifyFailureCause({ status: 401 }), 'refused');
+    assert.equal(core.classifyFailureCause({ status: 403 }), 'refused');
+    assert.equal(core.classifyFailureCause({ status: 403, code: 'AI_KEY_REJECTED' }), 'auth');
     assert.equal(core.classifyFailureCause({ status: 429 }), 'rateLimit');
     assert.equal(core.classifyFailureCause({ status: 503 }), 'server');
     assert.equal(core.classifyFailureCause({ response: { status: 500 } }), 'server');
@@ -131,6 +133,7 @@ test('a missing key says where a key goes, and doesn\'t claim one was rejected',
 test('the described copy never carries the thrown text', () => {
     const leaky = new Error('{"error":{"message":"sk-live-abcdef rejected by provider"}}');
     leaky.status = 401;
+    leaky.code = 'AI_KEY_REJECTED';
     const copy = core.describeFailure(leaky, translate);
     assert.equal(copy, enMessages.failureCauseAuth.message);
     assert.ok(!copy.includes('sk-live'), 'the provider body must not reach the UI');
@@ -265,12 +268,13 @@ test('PO-token and caption-blocked diagnostic codes map to captionBlocked instea
 test('the AI lanes name a refused request, a rejected key and an unusable answer', async () => {
     const { loadDeclarationsFrom } = require('./helpers/monolith');
     const { sources } = require('./helpers/source');
-    const causeOf = async (status, body) => {
+    const causeOf = async (status, body, { keyless = false } = {}) => {
+        const policy = { origin: 'https://ai.example', credentialHeader: keyless ? '' : 'x-key', credentialPrefix: '' };
         const { performAiSummaryRequest } = loadDeclarationsFrom(sources.background, ['performAiSummaryRequest'], {
             YTKitCore: {
-                validateAiProviderEndpoint: () => ({ url: 'https://ai.example/v1', provider: 'x', policy: { origin: 'https://ai.example' } })
+                validateAiProviderEndpoint: () => ({ url: 'https://ai.example/v1', provider: 'x', policy })
             },
-            _credentialVault: {},
+            _credentialVault: { get: async () => 'fixture-key' },
             MAX_AI_REQUEST_BYTES: 1e6,
             MAX_AI_RESPONSE_BYTES: 1e6,
             MAX_FETCH_TIMEOUT_MS: 1000,
@@ -288,11 +292,13 @@ test('the AI lanes name a refused request, a rejected key and an unusable answer
         }
     };
     assert.equal(await causeOf(200, '{}'), 'ok');
-    assert.equal(await causeOf(404, '{"error":"model \\"llama9\\" not found"}'), 'aiRequest');
+    assert.equal(await causeOf(404, '{"error":"model \\"llama9\\" not found"}'), 'aiModel');
     assert.equal(await causeOf(404, '404 page not found'), 'aiRequest', 'a plain-text refusal is still a refusal');
     assert.equal(await causeOf(400, '{"error":{"status":"INVALID_ARGUMENT"}}'), 'aiRequest');
     assert.equal(await causeOf(400, '{"error":{"details":[{"reason": "API_KEY_INVALID"}]}}'), 'auth');
     assert.equal(await causeOf(401, '{}'), 'auth');
+    assert.equal(await causeOf(403, '{}'), 'auth');
+    assert.equal(await causeOf(403, '{}', { keyless: true }), 'refused', 'nothing was sent that could be a bad key');
     assert.equal(await causeOf(502, '<html>Bad gateway</html>'), 'server');
     assert.equal(await causeOf(200, 'plain words'), 'aiAnswer');
 

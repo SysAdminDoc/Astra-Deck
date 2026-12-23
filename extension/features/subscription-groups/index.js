@@ -1662,7 +1662,7 @@
                     rendered.textContent = tCount(entry.renderedChannels, 'subscriptionDigestRenderedTpl',
                         '{shown} shown / {channels} channel', '{shown} shown / {channels} channels')
                         .replace('{shown}', String(entry.renderedVideos))
-                        .replace('{channels}', String(entry.renderedChannels));
+                        .replace('{channels}', () => String(entry.renderedChannels));
                     const actions = document.createElement('div');
                     actions.className = 'ytkit-sub-digest-actions';
                     const mark = document.createElement('button');

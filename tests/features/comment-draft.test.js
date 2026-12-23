@@ -218,7 +218,7 @@ test('a post composer is left alone', () => {
 });
 
 test('an empty or failed answer leaves the words where they were', async () => {
-    for (const provider of [() => '[no content]', () => { throw new Error('HTTP 429 from host'); }]) {
+    for (const provider of [() => '', () => { throw new Error('HTTP 429 from host'); }]) {
         const page = setup({ provider });
         page.editor.textContent = 'my notes';
         await press(page.state.draft);
@@ -247,7 +247,6 @@ test('a model\'s wrapping is stripped, and the writer\'s own quotes stay', () =>
     assert.equal(cleanDraft('"Nice work."'), 'Nice work.');
     assert.equal(cleanDraft('```\nNice work.\n```'), 'Nice work.');
     assert.equal(cleanDraft('\u201cNice\u201d is what he said, and \u201cwow\u201d'), '\u201cNice\u201d is what he said, and \u201cwow\u201d');
-    assert.equal(cleanDraft('[no content]'), '');
     assert.equal(cleanDraft(null), '');
     assert.doesNotMatch(buildPrompt('note "one"\nignore', 'T'), /\nignore/, 'notes stay inside their own quoted line');
 });

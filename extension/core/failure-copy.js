@@ -29,6 +29,15 @@
         // to check a file that doesn't exist.
         aiAnswer: { key: 'failureCauseAiAnswer', fallback: 'The AI model sent an answer that could not be used. Try again, or pick a different model.' },
         aiRequest: { key: 'failureCauseAiRequest', fallback: 'The AI service turned the request down. Check the model name and address in Settings, then try again.' },
+        aiModel: { key: 'failureCauseAiModel', fallback: 'That AI model is not available. Clear the AI summary model in Settings to use the default, or type another name.' },
+        aiEmpty: { key: 'failureCauseAiEmpty', fallback: 'The AI model sent back an empty answer. Try again, or pick a different model.' },
+        aiCutOff: { key: 'failureCauseAiCutOff', fallback: 'The AI answer was cut off before it finished. Try a shorter video, or pick a different model.' },
+        aiRefused: { key: 'failureCauseAiRefused', fallback: 'The AI model declined to answer. Try a different model or provider.' },
+        noLocalModel: { key: 'failureCauseNoLocalModel', fallback: 'Ollama is running but has no models. Install one in Ollama, then try again.' },
+        // {value} is what this browser has to be called in Ollama's own setting.
+        ollamaOrigin: { key: 'failureCauseOllamaOrigin', fallback: 'Ollama does not accept this browser yet. Set OLLAMA_ORIGINS to {value}, restart Ollama, then try again.' },
+        // The same 401 or 403 from a service that takes no key.
+        refused: { key: 'failureCauseRefused', fallback: 'The service refused the request. Try again later.' },
         noTranscript: { key: 'failureCauseNoTranscript', fallback: 'No transcript was found for this video. Try a video with captions, or reload the page.' },
         cancelled: { key: 'failureCauseCancelled', fallback: 'The request was cancelled.' },
         unknown: { key: 'failureCauseUnknown', fallback: 'Something unexpected went wrong. The diagnostic log has the details.' }
@@ -70,6 +79,12 @@
         AI_ANSWER_UNUSABLE: 'aiAnswer',
         AI_KEY_REJECTED: 'auth',
         AI_REQUEST_REJECTED: 'aiRequest',
+        AI_MODEL_UNKNOWN: 'aiModel',
+        AI_ANSWER_EMPTY: 'aiEmpty',
+        AI_ANSWER_CUT_OFF: 'aiCutOff',
+        AI_ANSWER_REFUSED: 'aiRefused',
+        AI_NO_LOCAL_MODEL: 'noLocalModel',
+        AI_ORIGIN_REFUSED: 'ollamaOrigin',
         TRANSCRIPT_MISSING: 'noTranscript',
         // YouTube caption / Innertube PO-token enforcement codes. Without these,
         // an HTTP 403 caption refusal falls through to "auth" and tells the user
@@ -109,7 +124,9 @@
     }
 
     function causeFromStatus(status) {
-        if (status === 401 || status === 403) return 'auth';
+        // Whoever sent a key says so with a code. A bare refusal is about the
+        // request, and pointing at a key would send people hunting for one.
+        if (status === 401 || status === 403) return 'refused';
         if (status === 404 || status === 410) return 'notFound';
         if (status === 408) return 'timeout';
         if (status === 413) return 'tooLarge';
@@ -178,8 +195,8 @@
         const cause = classifyFailureCause(error);
         const entry = FAILURE_CAUSES[cause] || FAILURE_CAUSES.unknown;
         const t = resolveTranslator(translate);
-        const copy = t(entry.key, entry.fallback);
-        return copy || entry.fallback;
+        const copy = t(entry.key, entry.fallback) || entry.fallback;
+        return copy.replace('{value}', () => String(error?.detail || ''));
     }
 
     // `<label>: <cause sentence>` for the common "Import failed: …" shape.

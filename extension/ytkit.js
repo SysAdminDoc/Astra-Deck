@@ -370,6 +370,37 @@
         return label ? `${label.replace(/[.:]\s*$/, '')}: ${cause}` : cause;
     }
 
+    // The one step that fixes an AI failure, as a button beside its message.
+    function aiFailureAction(error) {
+        const isOrigin = error?.code === 'AI_ORIGIN_REFUSED' && !!error.detail;
+        if (!isOrigin && error?.code !== 'CREDENTIAL_MISSING') return null;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'ytkit-ai-fix';
+        button.textContent = isOrigin
+            ? t('aiCopyOllamaOrigin', 'Copy the setting')
+            : t('aiAddKey', 'Add a key');
+        button.addEventListener('click', async () => {
+            if (!isOrigin) {
+                const opened = await sendRuntimeMessage({ type: 'YTKIT_OPEN_KEY_FORM' }).catch(() => null);
+                if (!opened?.ok) {
+                    showToast(t('aiAddKeyByHand', 'Open Astra Deck from the browser toolbar to add the key.'), '#f97316', { tone: 'warning' });
+                }
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(`OLLAMA_ORIGINS=${error.detail}`);
+                // Said on the button: success toasts are off unless asked for.
+                button.textContent = t('aiOllamaOriginCopied', 'Copied. Restart Ollama after you set it.');
+                announceA11y(button.textContent);
+            } catch (reason) {
+                DiagnosticLog?.record('aiFailureAction.copy', reason.message);
+                showToast(t('clipboardWriteFailed', 'Clipboard write failed'), '#ef4444');
+            }
+        });
+        return button;
+    }
+
     function getFeatureI18nKey(featureOrId, field) {
         const featureId = typeof featureOrId === 'string'
             ? featureOrId
@@ -5122,7 +5153,7 @@ const STORAGE_KEYS = Object.freeze({
             subStyleTextShadow: true,
             aiVideoSummary: false,
             aiSummaryEndpoint: 'https://api.openai.com/v1/chat/completions',
-            aiSummaryModel: 'gpt-4o-mini',
+            aiSummaryModel: '',              // empty = the provider's own default
             aiSummaryProvider: 'openai',     // openai | anthropic | gemini | ollama
             copyChapterMarkdown: false,
             chapterJumpButtons: false,
@@ -5182,7 +5213,7 @@ const STORAGE_KEYS = Object.freeze({
         },
 
         // Settings versioning and migration
-        SETTINGS_VERSION: 12,
+        SETTINGS_VERSION: 13,
 
         _migrations: {
             // v1 -> v2: Renamed/restructured settings in 2.1.2
@@ -5311,6 +5342,11 @@ const STORAGE_KEYS = Object.freeze({
                 if (freshProfile) return s;
                 return globalThis.__YTKIT_SETTINGS_SCHEMA__?.seedLegacyLookDefaults?.(s) || s;
             },
+            // v12 -> v13: every profile held one provider's model name as its
+            // default, so switching provider sent it to the wrong service, and
+            // the model itself is being switched off. Empty now means "this
+            // provider's current model". A name the user typed is kept.
+            13: (s) => globalThis.YTKitCore?.retireDefaultAiModel?.(s) || s,
         },
 
         _normalizeVersion(value) {
@@ -23386,9 +23422,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     t('playbackStatsResolutionTpl', 'Resolution: {value}').replace('{value}', () => resolution),
                     t('playbackStatsDroppedTpl', 'Dropped: {dropped}/{total} frames')
                         .replace('{dropped}', String(dropped)).replace('{total}', String(total)),
-                    t('playbackStatsBandwidthTpl', 'Bandwidth: {value}').replace('{value}', bandwidth),
-                    t('playbackStatsSpeedTpl', 'Playback: {value}').replace('{value}', `${video.playbackRate}x`),
-                    t('playbackStatsBufferedTpl', 'Buffered: {value}').replace('{value}', buffered)
+                    t('playbackStatsBandwidthTpl', 'Bandwidth: {value}').replace('{value}', () => bandwidth),
+                    t('playbackStatsSpeedTpl', 'Playback: {value}').replace('{value}', () => `${video.playbackRate}x`),
+                    t('playbackStatsBufferedTpl', 'Buffered: {value}').replace('{value}', () => buffered)
                 ];
                 const estimateLabel = t('playbackStatsDataUsage', 'Download size estimates');
                 const unavailable = t('playbackStatsDataUnavailable', 'Unavailable');
@@ -33951,7 +33987,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 });
                 return panel;
             },
-            _showStatus(message, tone = 'normal') {
+            _showStatus(message, tone = 'normal', error = null) {
                 const content = this._ensurePanel().querySelector('.ytkit-aisum-content');
                 content.textContent = '';
                 const status = document.createElement('p');
@@ -33959,6 +33995,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 status.setAttribute('role', tone === 'error' ? 'alert' : 'status');
                 status.textContent = message;
                 content.appendChild(status);
+                const fix = aiFailureAction(error);
+                if (!fix) return;
+                const actions = document.createElement('div');
+                actions.className = 'ytkit-aisum-actions';
+                actions.appendChild(fix);
+                content.appendChild(actions);
             },
             _citationLink(artifact, citationId) {
                 const service = globalThis.YTKitCore?.aiSummaryArtifacts;
@@ -34152,15 +34194,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _getProviderEndpoint() {
                 const s = appState.settings || {};
                 const provider = s.aiSummaryProvider || 'openai';
-                const validator = globalThis.YTKitCore?.validateAiProviderEndpoint;
-                if (typeof validator !== 'function') throw new Error('AI provider policy is unavailable. Reload Astra Deck.');
-                const providerPolicies = globalThis.YTKitCore?.AI_PROVIDER_POLICIES || {};
-                const knownDefaults = new Set(Object.values(providerPolicies)
-                    .map((policy) => policy?.defaultEndpoint).filter(Boolean));
-                const configuredEndpoint = knownDefaults.has(s.aiSummaryEndpoint)
-                    ? providerPolicies[provider]?.defaultEndpoint
-                    : s.aiSummaryEndpoint;
-                return { provider, endpoint: validator(provider, configuredEndpoint).url };
+                const core = globalThis.YTKitCore;
+                if (typeof core?.validateAiProviderEndpoint !== 'function') throw new Error('AI provider policy is unavailable. Reload Astra Deck.');
+                const model = core.resolveAiModel(provider, s.aiSummaryModel);
+                const address = core.resolveAiEndpoint(provider, s.aiSummaryEndpoint, model);
+                return { provider, model, endpoint: core.validateAiProviderEndpoint(provider, address).url };
             },
             // The host permissions the configured provider still needs, or none.
             // Throws when this build or the privacy profile rules it out.
@@ -34228,46 +34266,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 throw error;
             },
             async _callLLM(prompt) {
-                const s = appState.settings;
-                const { provider, endpoint } = this._getProviderEndpoint();
-                const payload = provider === 'gemini'
-                    ? { contents: [{ parts: [{ text: prompt }] }] }
-                    : provider === 'anthropic'
-                        ? {
-                            model: s.aiSummaryModel || 'claude-haiku-4-5-20251001',
-                            max_tokens: 1400,
-                            messages: [{ role: 'user', content: prompt }],
-                        }
-                        : {
-                            model: s.aiSummaryModel,
-                            messages: [{ role: 'user', content: prompt }],
-                            max_tokens: 1400,
-                        };
-
+                const core = globalThis.YTKitCore;
+                const { provider, model, endpoint } = this._getProviderEndpoint();
                 const result = await sendRuntimeMessage({
                     type: 'YTKIT_AI_SUMMARY_REQUEST',
                     provider,
                     endpoint,
-                    payload,
+                    payload: core.buildAiPayload(provider, model, prompt),
                     timeout: provider === 'ollama' ? 300000 : 120000
                 });
                 if (!result?.ok) {
                     const error = new Error(result?.error?.message || 'AI request failed.');
                     if (result?.error?.code) error.code = result.error.code;
+                    if (result?.error?.detail) error.detail = result.error.detail;
                     throw error;
                 }
-                const data = result.data;
-
-                if (provider === 'openai' || provider === 'ollama') {
-                    return data.choices?.[0]?.message?.content || '[no content]';
-                }
-                if (provider === 'anthropic') {
-                    return data.content?.[0]?.text || '[no content]';
-                }
-                if (provider === 'gemini') {
-                    return data.candidates?.[0]?.content?.parts?.[0]?.text || '[no content]';
-                }
-                throw new Error('Unknown provider: ' + provider);
+                // What really answered: Ollama picks when the box is empty.
+                this._answeredBy = model || String(result.data?.model || '');
+                return core.readAiAnswer(provider, result.data);
             },
             async _run(options = {}) {
                 if (this._panel) {
@@ -34308,7 +34324,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         title: transcript.title,
                         language: transcript.language,
                         provider: settings.aiSummaryProvider || 'openai',
-                        model: settings.aiSummaryModel || '',
+                        model: this._answeredBy || '',
                         result: parsed,
                         cues: transcript.prepared.cues
                     });
@@ -34323,7 +34339,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const message = e?.code === 'PROVIDER_PROFILE_BLOCKED'
                         ? t('transcriptQaConfiguredUnavailable', 'The configured provider lane is unavailable in this build or profile.')
                         : failureText('aiVideoSummary', e, 'aiSummaryFailed', 'Summary failed');
-                    this._showStatus(message, 'error');
+                    this._showStatus(message, 'error', e);
                 } finally {
                     if (this._runController === controller) this._runController = null;
                 }
@@ -38150,6 +38166,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytkit-ai-qa-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.ytkit-ai-qa-head h3{margin:0;color:#f8fafc;font-size:18px;line-height:1.35}.ytkit-ai-qa-description,.ytkit-ai-qa-meta,.ytkit-ai-qa-status,.ytkit-ai-qa-empty{margin:0;color:#b8c4d6}.ytkit-ai-qa-meta{font-size:12px;overflow-wrap:anywhere}
                     .ytkit-ai-qa-close{display:inline-grid;place-items:center;flex:0 0 auto;min-width:36px;min-height:36px;padding:0;border-radius:8px;border:1px solid #475569;background:#172033;color:#f8fafc;cursor:pointer;font:700 20px/1 system-ui}
                     .ytkit-ai-qa-question-label{font-weight:700;color:#f8fafc}.ytkit-ai-qa-input{box-sizing:border-box;width:100%;min-height:76px;padding:10px 12px;border-radius:8px;border:1px solid #52617a;background:#111827;color:#f8fafc;font:14px/1.5 system-ui;resize:vertical}.ytkit-ai-qa-input::placeholder{color:#94a3b8}.ytkit-ai-qa-input[readonly]{opacity:.72}
+                    .ytkit-ai-qa-status .ytkit-ai-fix{min-height:36px;margin-inline-start:10px;padding:7px 10px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
                     .ytkit-ai-qa-status{min-height:24px;padding:8px 10px;border-radius:8px;background:#121c30;border:1px solid #263650}.ytkit-ai-qa-status--error{color:#fecaca;border-color:#7f1d1d;background:#2a1015}.ytkit-ai-qa-status--busy{color:#bfdbfe;border-color:#1d4ed8}
                     .ytkit-ai-qa-history{display:grid;gap:10px}.ytkit-ai-qa-turn{padding:12px;border-radius:10px;background:#111827;border:1px solid #334155}.ytkit-ai-qa-turn h4{margin:0 0 8px;color:#f8fafc;font-size:14px}.ytkit-ai-qa-claims{display:grid;gap:8px;margin:0;padding-inline-start:20px}.ytkit-ai-qa-claim{padding-inline-start:2px}.ytkit-ai-qa-citations{display:inline-flex;flex-wrap:wrap;gap:5px;margin-inline-start:7px}.ytkit-ai-qa-citation{display:inline-flex;align-items:center;min-height:24px;padding:2px 7px;border:1px solid #52617a;border-radius:6px;color:#93c5fd;text-decoration:none;font:700 12px/1.2 system-ui}.ytkit-ai-qa-no-answer{margin:0;color:#cbd5e1}
                     .ytkit-ai-qa-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end}.ytkit-ai-qa-ask{min-height:36px;padding:7px 16px;border-radius:8px;border:1px solid #2563eb;background:#2563eb;color:#fff;cursor:pointer;font:700 13px/1 system-ui}.ytkit-ai-qa-ask:hover{background:#1d4ed8}.ytkit-ai-qa-ask[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
@@ -38192,7 +38209,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     title: transcript.title,
                     language: transcript.language,
                     provider: configured ? (appState.settings?.aiSummaryProvider || 'openai') : 'chrome-on-device',
-                    model: configured ? (appState.settings?.aiSummaryModel || '') : 'prompt-api',
+                    // Ollama picks the model when the box is empty, and the
+                    // conversation still needs a name to be filed under.
+                    model: configured
+                        ? globalThis.YTKitCore?.resolveAiModel?.(appState.settings?.aiSummaryProvider || 'openai', appState.settings?.aiSummaryModel) || 'default'
+                        : 'prompt-api',
                     promptVersion: globalThis.YTKitCore?.aiSummaryArtifacts?.QA_PROMPT_VERSION || 'transcript-qa-citation-v1'
                 };
             },
@@ -38353,12 +38374,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
             },
 
-            _setStatus(message, tone = 'normal') {
+            _setStatus(message, tone = 'normal', error = null) {
                 if (!this._status) return;
                 this._status.className = `ytkit-ai-qa-status ytkit-ai-qa-status--${tone}`;
                 this._status.setAttribute('role', tone === 'error' ? 'alert' : 'status');
                 this._status.setAttribute('aria-live', tone === 'error' ? 'assertive' : 'polite');
                 this._status.textContent = message;
+                const fix = aiFailureAction(error);
+                if (fix) this._status.appendChild(fix);
             },
 
             _setBusy(busy, message = '', lockInput = false) {
@@ -38461,7 +38484,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         : (e?.code === 'CONFIGURED_PROVIDER_UNAVAILABLE' || e?.code === 'PROVIDER_PROFILE_BLOCKED'
                             ? t('transcriptQaConfiguredUnavailable', 'The configured provider lane is unavailable in this build or profile.')
                             : failureText('transcript-qa', e, 'transcriptQaFailed', 'The transcript question could not be answered.'));
-                    this._setStatus(message, 'error');
+                    this._setStatus(message, 'error', e);
                 } finally {
                     if (this._fetchController === controller) this._fetchController = null;
                     this._setBusy(false, '', false);

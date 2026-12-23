@@ -11,6 +11,15 @@
   "ageRestrictedIframeTitle": {
     "message": "Altersbeschränktes YouTube-Video"
   },
+  "aiAddKey": {
+    "message": "Schlüssel hinzufügen"
+  },
+  "aiAddKeyByHand": {
+    "message": "Öffne Astra Deck über die Browser-Symbolleiste, um den Schlüssel hinzuzufügen."
+  },
+  "aiCopyOllamaOrigin": {
+    "message": "Einstellung kopieren"
+  },
   "aiCredentialDeleteFailed": {
     "message": "Anmeldedaten konnten nicht gelöscht werden."
   },
@@ -64,6 +73,9 @@
   },
   "aiCredentialTitle": {
     "message": "Anbieter-Zugangsdaten"
+  },
+  "aiOllamaOriginCopied": {
+    "message": "Kopiert. Starte Ollama neu, nachdem du die Einstellung gesetzt hast."
   },
   "aiSummaryButtonTitle": {
     "message": "AI-Zusammenfassung (den Anbieterschlüssel im Astra Deck-Toolbar-Popup oder im Menü des Userscript-Managers festlegen)"
@@ -2116,6 +2128,18 @@
   "failureCauseAiAnswer": {
     "message": "Die Antwort des KI-Modells war nicht verwendbar. Versuche es erneut oder wähle ein anderes Modell."
   },
+  "failureCauseAiCutOff": {
+    "message": "Die KI-Antwort wurde abgeschnitten, bevor sie fertig war. Versuche es mit einem kürzeren Video oder wähle ein anderes Modell."
+  },
+  "failureCauseAiEmpty": {
+    "message": "Das KI-Modell hat eine leere Antwort geschickt. Versuche es erneut oder wähle ein anderes Modell."
+  },
+  "failureCauseAiModel": {
+    "message": "Dieses KI-Modell ist nicht verfügbar. Leere das Feld für das KI-Zusammenfassungsmodell in den Einstellungen, um das Standardmodell zu nutzen, oder gib einen anderen Namen ein."
+  },
+  "failureCauseAiRefused": {
+    "message": "Das KI-Modell hat die Antwort abgelehnt. Versuche ein anderes Modell oder einen anderen Anbieter."
+  },
   "failureCauseBadData": {
     "message": "Die Daten konnten nicht gelesen werden. Prüfe die Datei und versuche es erneut."
   },
@@ -2131,6 +2155,9 @@
   "failureCauseNetwork": {
     "message": "Der Dienst war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
   },
+  "failureCauseNoLocalModel": {
+    "message": "Ollama läuft, hat aber keine Modelle. Installiere eines in Ollama und versuche es erneut."
+  },
   "failureCauseNotFound": {
     "message": "Dieser Eintrag wurde nicht gefunden. Möglicherweise wurde er verschoben oder entfernt."
   },
@@ -2140,11 +2167,17 @@
   "failureCauseOffline": {
     "message": "Dein Gerät scheint offline zu sein. Stelle die Verbindung wieder her und versuche es erneut."
   },
+  "failureCauseOllamaOrigin": {
+    "message": "Ollama akzeptiert diesen Browser noch nicht. Setze OLLAMA_ORIGINS auf {value}, starte Ollama neu und versuche es erneut."
+  },
   "failureCausePermission": {
     "message": "Der Zugriff wurde nicht erteilt. Erlaube ihn und versuche es erneut."
   },
   "failureCauseRateLimit": {
     "message": "Es wurden zu viele Anfragen gesendet. Warte eine Minute und versuche es erneut."
+  },
+  "failureCauseRefused": {
+    "message": "Der Dienst hat die Anfrage abgelehnt. Versuche es später erneut."
   },
   "failureCauseServer": {
     "message": "Der Dienst meldet einen Fehler auf seiner Seite. Versuche es später noch einmal."

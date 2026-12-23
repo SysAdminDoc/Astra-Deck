@@ -423,6 +423,36 @@ function acquireAiRequestSlot(sender) {
     };
 }
 
+// Ollama refuses a browser extension until its address is on OLLAMA_ORIGINS. The
+// userscript sends whatever its manager sends, which nothing here can read.
+function ollamaOriginValue() {
+    // Read as text: engines disagree on the origin of an extension address.
+    const own = /^[a-z]+-extension:\/\/[\w-]+/i.exec(ext?.runtime?.getURL?.('') || '');
+    return own ? own[0] : 'chrome-extension://*,moz-extension://*';
+}
+
+function ollamaRefusal() {
+    const error = new Error('Ollama refused this browser (HTTP 403).');
+    error.code = 'AI_ORIGIN_REFUSED';
+    error.detail = ollamaOriginValue();
+    return error;
+}
+
+async function firstOllamaModel(origin, signal) {
+    const response = await fetch(`${origin}/api/tags`, { credentials: 'omit', signal });
+    if (response.status === 403) throw ollamaRefusal();
+    if (!response.ok) throw new Error(`Ollama did not list its models (HTTP ${response.status}).`);
+    const { text } = await readTextBounded(response, MAX_AI_RESPONSE_BYTES, 'Ollama model list');
+    let models = [];
+    try { models = JSON.parse(text)?.models || []; } catch (_) { /* reason: an unreadable list is the same as none */ }
+    // An embedding model can't chat, and Ollama lists those too.
+    const model = models.find((entry) => typeof entry?.name === 'string' && !/embed/i.test(entry.name))?.name;
+    if (model) return model;
+    const error = new Error('Ollama has no models installed.');
+    error.code = 'AI_NO_LOCAL_MODEL';
+    throw error;
+}
+
 async function performAiSummaryRequest(details) {
     if (!_credentialVault) throw new Error('AI credential vault is unavailable.');
     const validator = globalThis.YTKitCore?.validateAiProviderEndpoint;
@@ -432,7 +462,7 @@ async function performAiSummaryRequest(details) {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
         throw new Error('AI request payload must be a plain object.');
     }
-    const requestBody = JSON.stringify(payload);
+    let requestBody = JSON.stringify(payload);
     if (new TextEncoder().encode(requestBody).byteLength > MAX_AI_REQUEST_BYTES) {
         throw new Error('AI request payload is too large.');
     }
@@ -464,6 +494,9 @@ async function performAiSummaryRequest(details) {
 
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
+        if (validated.provider === 'ollama' && !payload.model) {
+            requestBody = JSON.stringify({ ...payload, model: await firstOllamaModel(validated.policy.origin, controller.signal) });
+        }
         const response = await fetch(validated.url, {
             method: 'POST',
             headers,
@@ -496,10 +529,14 @@ async function performAiSummaryRequest(details) {
             // Provider error bodies are untrusted and may echo headers or
             // account metadata. Keep the worker-to-content response generic.
             // Read before the body is parsed: a refusal is often plain text.
+            if (validated.provider === 'ollama' && response.status === 403) throw ollamaRefusal();
             const error = new Error(`AI provider rejected the request (HTTP ${response.status}).`);
             // Gemini answers a bad key with 400, and only the body's reason says so.
             if (response.status === 400 && text.includes('"API_KEY_INVALID"')) error.code = 'AI_KEY_REJECTED';
-            // A wrong model name, path or parameter.
+            else if (credential && [401, 403].includes(response.status)) error.code = 'AI_KEY_REJECTED';
+            // Every provider answers an unknown model with a 404 that names it.
+            else if (response.status === 404 && /model/i.test(text)) error.code = 'AI_MODEL_UNKNOWN';
+            // A wrong path or parameter.
             else if ([400, 404, 405, 422].includes(response.status)) error.code = 'AI_REQUEST_REJECTED';
             throw error;
         }
@@ -2467,6 +2504,21 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         return true;
     }
 
+    // A page can't show the toolbar popup itself, and the key box lives there.
+    // The note is dated so a popup opened by hand right after lands on the box
+    // too, and one opened tomorrow doesn't.
+    if (msg.type === 'YTKIT_OPEN_KEY_FORM') {
+        (async () => {
+            const noted = ext.storage.session
+                ? callExtensionApi(ext.storage.session, 'set', { ytkitKeyFormAskedAt: Date.now() })
+                : null;
+            await ext.action.openPopup();
+            await noted;
+            sendResponse({ ok: true });
+        })().catch(() => sendResponse({ ok: false }));
+        return true;
+    }
+
     if (msg.type === 'YTKIT_AI_SUMMARY_REQUEST') {
         (async () => {
             await _credentialMigrationReady;
@@ -2481,7 +2533,8 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
                 ok: false,
                 error: {
                     code: error?.code || 'AI_REQUEST_FAILED',
-                    message: error?.message || 'AI request failed.'
+                    message: error?.message || 'AI request failed.',
+                    ...(error?.detail && { detail: error.detail })
                 }
             });
         });

@@ -318,7 +318,7 @@ test('the content script sends the request, never the credential', () => {
     const block = ytkit.slice(callStart, callEnd);
 
     assert.match(block, /type:\s*'YTKIT_AI_SUMMARY_REQUEST'/);
-    assert.match(block, /provider,\s*\n\s*endpoint,\s*\n\s*payload,/);
+    assert.match(block, /provider,\s*\n\s*endpoint,\s*\n\s*payload:/);
     assert.doesNotMatch(block, /aiSummaryApiKey/);
     assert.doesNotMatch(block, /\?key=/);
     assert.doesNotMatch(block, /encodeURIComponent\([^)]*credential/);

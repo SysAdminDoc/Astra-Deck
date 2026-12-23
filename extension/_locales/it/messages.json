@@ -11,6 +11,15 @@
   "ageRestrictedIframeTitle": {
     "message": "Video YouTube con limiti di età"
   },
+  "aiAddKey": {
+    "message": "Aggiungi una chiave"
+  },
+  "aiAddKeyByHand": {
+    "message": "Apri Astra Deck dalla barra degli strumenti del browser per aggiungere la chiave."
+  },
+  "aiCopyOllamaOrigin": {
+    "message": "Copia l’impostazione"
+  },
   "aiCredentialDeleteFailed": {
     "message": "Impossibile eliminare la credenziale."
   },
@@ -64,6 +73,9 @@
   },
   "aiCredentialTitle": {
     "message": "Credenziale del fornitore"
+  },
+  "aiOllamaOriginCopied": {
+    "message": "Copiato. Riavvia Ollama dopo averla impostata."
   },
   "aiSummaryButtonTitle": {
     "message": "Riepilogo AI (imposta la chiave del provider nel popup della barra degli strumenti di Astra Deck o nel menu del gestore di userscript)"
@@ -2116,6 +2128,18 @@
   "failureCauseAiAnswer": {
     "message": "Il modello di IA ha inviato una risposta inutilizzabile. Riprova o scegli un altro modello."
   },
+  "failureCauseAiCutOff": {
+    "message": "La risposta dell’IA si è interrotta prima della fine. Prova con un video più breve o scegli un altro modello."
+  },
+  "failureCauseAiEmpty": {
+    "message": "Il modello di IA ha restituito una risposta vuota. Riprova o scegli un altro modello."
+  },
+  "failureCauseAiModel": {
+    "message": "Questo modello di IA non è disponibile. Svuota il campo del modello per i riassunti IA nelle impostazioni per usare quello predefinito, oppure scrivi un altro nome."
+  },
+  "failureCauseAiRefused": {
+    "message": "Il modello di IA si è rifiutato di rispondere. Prova un altro modello o un altro fornitore."
+  },
   "failureCauseBadData": {
     "message": "Non è stato possibile leggere i dati. Controlla il file e riprova."
   },
@@ -2131,6 +2155,9 @@
   "failureCauseNetwork": {
     "message": "Non è stato possibile raggiungere il servizio. Controlla la connessione e riprova."
   },
+  "failureCauseNoLocalModel": {
+    "message": "Ollama è in esecuzione ma non ha modelli. Installane uno in Ollama, poi riprova."
+  },
   "failureCauseNotFound": {
     "message": "Elemento non trovato. Potrebbe essere stato spostato o rimosso."
   },
@@ -2140,11 +2167,17 @@
   "failureCauseOffline": {
     "message": "Il dispositivo sembra offline. Riconnettiti e riprova."
   },
+  "failureCauseOllamaOrigin": {
+    "message": "Ollama non accetta ancora questo browser. Imposta OLLAMA_ORIGINS su {value}, riavvia Ollama, poi riprova."
+  },
   "failureCausePermission": {
     "message": "L’accesso non è stato concesso. Consentilo e riprova."
   },
   "failureCauseRateLimit": {
     "message": "Sono state inviate troppe richieste. Attendi un minuto e riprova."
+  },
+  "failureCauseRefused": {
+    "message": "Il servizio ha rifiutato la richiesta. Riprova più tardi."
   },
   "failureCauseServer": {
     "message": "Il servizio ha segnalato un errore dalla sua parte. Riprova più tardi."

@@ -16482,7 +16482,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 					rendered.textContent = tCount(entry.renderedChannels, 'subscriptionDigestRenderedTpl',
 						'{shown} shown / {channels} channel', '{shown} shown / {channels} channels')
 						.replace('{shown}', String(entry.renderedVideos))
-						.replace('{channels}', String(entry.renderedChannels));
+						.replace('{channels}', () => String(entry.renderedChannels));
 					const actions = document.createElement('div');
 					actions.className = 'ytkit-sub-digest-actions';
 					const mark = document.createElement('button');
@@ -29262,7 +29262,6 @@ __astraDeckRegistry["features/comment-draft/index.js"] = function (globalThis, s
 	const EDITOR_SELECTOR = '#contenteditable-root';
 	const MAX_NOTE_CHARS = 2000;
 	const MAX_DRAFT_CHARS = 2000;
-	const EMPTY_ANSWER = '[no content]';
 	const INSTRUCTIONS = [
 		'You turn a viewer\'s rough notes into one YouTube comment.',
 		'Write in the language of the notes, in the first person, the way people talk.',
@@ -29277,7 +29276,6 @@ __astraDeckRegistry["features/comment-draft/index.js"] = function (globalThis, s
 	}
 	function cleanDraft(value) {
 		let text = String(value ?? '').trim();
-		if (text === EMPTY_ANSWER) return '';
 		text = text.replace(/^```[^\n]*\n([\s\S]*?)\n?```$/, '$1').trim();
 		const quoted = /^(["\u201c\u00ab\u300c])([\s\S]+)(["\u201d\u00bb\u300d])$/.exec(text);
 		if (quoted && !/["\u201c\u201d\u00ab\u00bb\u300c\u300d]/.test(quoted[2])) text = quoted[2].trim();

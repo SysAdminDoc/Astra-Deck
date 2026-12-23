@@ -608,7 +608,7 @@
   "filmotTitleRestore": false,
   "aiVideoSummary": false,
   "aiSummaryEndpoint": "https://api.openai.com/v1/chat/completions",
-  "aiSummaryModel": "gpt-4o-mini",
+  "aiSummaryModel": "",
   "aiSummaryProvider": "openai",
   "copyChapterMarkdown": false,
   "chapterJumpButtons": false,

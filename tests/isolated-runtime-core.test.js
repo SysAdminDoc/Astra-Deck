@@ -100,7 +100,7 @@ test('every YTKitCore helper the isolated runtime reads is loaded into the isola
     // The bootstrap itself publishes what only it can do (ensureFeatureModule
     // imports through its own allowlist and retry path) before ytkit.js runs.
     for (const [, name] of read('runtime-bootstrap.js').matchAll(CORE_WRITE)) publishedAtRuntime.add(name);
-    assert.ok(wanted.has('normalizeBlockedChannelId') && wanted.has('validateAiProviderEndpoint'),
+    assert.ok(wanted.has('normalizeBlockedChannelId') && wanted.has('retireDefaultAiModel'),
         'the scan must see the reads this test was written for');
     assert.ok(earlierIsolatedScripts.includes('core/early-switches.js'),
         'the earlier isolated entries must be in the scan, or earlyBridgeSwitches reads as missing');
@@ -151,5 +151,5 @@ test('AI Summary resolves its provider endpoint in the content script', () => {
         appState: { settings: { aiSummaryProvider: 'anthropic', aiSummaryEndpoint: 'https://api.openai.com/v1/chat/completions' } }
     });
     assert.deepEqual({ ...feature._getProviderEndpoint() },
-        { provider: 'anthropic', endpoint: 'https://api.anthropic.com/v1/messages' });
+        { provider: 'anthropic', model: 'claude-haiku-5-5', endpoint: 'https://api.anthropic.com/v1/messages' });
 });

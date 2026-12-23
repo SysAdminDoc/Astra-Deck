@@ -11,6 +11,15 @@
   "ageRestrictedIframeTitle": {
     "message": "年齢制限のある YouTube 動画"
   },
+  "aiAddKey": {
+    "message": "キーを追加"
+  },
+  "aiAddKeyByHand": {
+    "message": "ブラウザーのツールバーから Astra Deck を開いて、キーを追加してください。"
+  },
+  "aiCopyOllamaOrigin": {
+    "message": "設定をコピー"
+  },
   "aiCredentialDeleteFailed": {
     "message": "資格情報を削除できませんでした。"
   },
@@ -64,6 +73,9 @@
   },
   "aiCredentialTitle": {
     "message": "プロバイダーの資格情報"
+  },
+  "aiOllamaOriginCopied": {
+    "message": "コピーしました。設定したら Ollama を再起動してください。"
   },
   "aiSummaryButtonTitle": {
     "message": "AI 要約（プロバイダーキーは Astra Deck のツールバーポップアップ、またはユーザースクリプトマネージャーのメニューで設定します）"
@@ -2116,6 +2128,18 @@
   "failureCauseAiAnswer": {
     "message": "AI モデルの回答を使用できませんでした。もう一度試すか、別のモデルを選んでください。"
   },
+  "failureCauseAiCutOff": {
+    "message": "AI の回答が途中で切れました。もっと短い動画で試すか、別のモデルを選んでください。"
+  },
+  "failureCauseAiEmpty": {
+    "message": "AI モデルから空の回答が返されました。もう一度試すか、別のモデルを選んでください。"
+  },
+  "failureCauseAiModel": {
+    "message": "その AI モデルは利用できません。設定で AI 要約モデルを空欄にして既定のモデルを使うか、別の名前を入力してください。"
+  },
+  "failureCauseAiRefused": {
+    "message": "AI モデルが回答を断りました。別のモデルかプロバイダーを試してください。"
+  },
   "failureCauseBadData": {
     "message": "データを読み取れませんでした。ファイルを確認してからもう一度お試しください。"
   },
@@ -2131,6 +2155,9 @@
   "failureCauseNetwork": {
     "message": "サービスに接続できませんでした。接続を確認してからもう一度お試しください。"
   },
+  "failureCauseNoLocalModel": {
+    "message": "Ollama は動作していますが、モデルがありません。Ollama でモデルをインストールしてから、もう一度お試しください。"
+  },
   "failureCauseNotFound": {
     "message": "その項目は見つかりませんでした。移動または削除された可能性があります。"
   },
@@ -2140,11 +2167,17 @@
   "failureCauseOffline": {
     "message": "デバイスがオフラインのようです。接続し直してからもう一度お試しください。"
   },
+  "failureCauseOllamaOrigin": {
+    "message": "Ollama はまだこのブラウザーを許可していません。OLLAMA_ORIGINS を {value} に設定し、Ollama を再起動してから、もう一度お試しください。"
+  },
   "failureCausePermission": {
     "message": "アクセスが許可されていません。許可してからもう一度お試しください。"
   },
   "failureCauseRateLimit": {
     "message": "リクエストが多すぎます。1 分ほど待ってからもう一度お試しください。"
+  },
+  "failureCauseRefused": {
+    "message": "サービスがリクエストを拒否しました。しばらくしてからもう一度お試しください。"
   },
   "failureCauseServer": {
     "message": "サービス側でエラーが発生しました。しばらくしてからもう一度お試しください。"

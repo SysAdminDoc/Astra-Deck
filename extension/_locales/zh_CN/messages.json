@@ -11,6 +11,15 @@
   "ageRestrictedIframeTitle": {
     "message": "有年龄限制的 YouTube 视频"
   },
+  "aiAddKey": {
+    "message": "添加密钥"
+  },
+  "aiAddKeyByHand": {
+    "message": "从浏览器工具栏打开 Astra Deck 来添加密钥。"
+  },
+  "aiCopyOllamaOrigin": {
+    "message": "复制该设置"
+  },
   "aiCredentialDeleteFailed": {
     "message": "无法删除凭据。"
   },
@@ -64,6 +73,9 @@
   },
   "aiCredentialTitle": {
     "message": "服务商凭据"
+  },
+  "aiOllamaOriginCopied": {
+    "message": "已复制。设置后请重启 Ollama。"
   },
   "aiSummaryButtonTitle": {
     "message": "AI 摘要（在 Astra Deck 工具栏弹窗或用户脚本管理器菜单中设置提供商密钥）"
@@ -2116,6 +2128,18 @@
   "failureCauseAiAnswer": {
     "message": "AI 模型返回的回答无法使用。请重试或选择其他模型。"
   },
+  "failureCauseAiCutOff": {
+    "message": "AI 回答在完成前被截断。请换一个较短的视频，或选择其他模型。"
+  },
+  "failureCauseAiEmpty": {
+    "message": "AI 模型返回了空白回答。请重试，或选择其他模型。"
+  },
+  "failureCauseAiModel": {
+    "message": "该 AI 模型不可用。请在设置中清空 AI 摘要模型以使用默认模型，或输入其他名称。"
+  },
+  "failureCauseAiRefused": {
+    "message": "AI 模型拒绝回答。请尝试其他模型或提供商。"
+  },
   "failureCauseBadData": {
     "message": "无法读取数据。请检查文件后再试。"
   },
@@ -2131,6 +2155,9 @@
   "failureCauseNetwork": {
     "message": "无法连接到该服务。请检查网络连接后再试。"
   },
+  "failureCauseNoLocalModel": {
+    "message": "Ollama 正在运行，但没有模型。请先在 Ollama 中安装一个模型，然后重试。"
+  },
   "failureCauseNotFound": {
     "message": "未找到该项目。它可能已被移动或删除。"
   },
@@ -2140,11 +2167,17 @@
   "failureCauseOffline": {
     "message": "设备似乎已离线。请重新连接后再试。"
   },
+  "failureCauseOllamaOrigin": {
+    "message": "Ollama 尚未接受此浏览器。请将 OLLAMA_ORIGINS 设为 {value}，重启 Ollama 后重试。"
+  },
   "failureCausePermission": {
     "message": "未获得访问权限。请授予权限后再试。"
   },
   "failureCauseRateLimit": {
     "message": "发送的请求过多。请等待一分钟后再试。"
+  },
+  "failureCauseRefused": {
+    "message": "服务拒绝了该请求。请稍后重试。"
   },
   "failureCauseServer": {
     "message": "该服务报告了自身的错误。请稍后再试。"

@@ -12627,6 +12627,13 @@ __astraDeckRegistry["core/failure-copy.js"] = function (globalThis, self, window
 		unsupported: { key: 'failureCauseUnsupported', fallback: 'This browser cannot run that feature. Update it, then retry.' },
 		aiAnswer: { key: 'failureCauseAiAnswer', fallback: 'The AI model sent an answer that could not be used. Try again, or pick a different model.' },
 		aiRequest: { key: 'failureCauseAiRequest', fallback: 'The AI service turned the request down. Check the model name and address in Settings, then try again.' },
+		aiModel: { key: 'failureCauseAiModel', fallback: 'That AI model is not available. Clear the AI summary model in Settings to use the default, or type another name.' },
+		aiEmpty: { key: 'failureCauseAiEmpty', fallback: 'The AI model sent back an empty answer. Try again, or pick a different model.' },
+		aiCutOff: { key: 'failureCauseAiCutOff', fallback: 'The AI answer was cut off before it finished. Try a shorter video, or pick a different model.' },
+		aiRefused: { key: 'failureCauseAiRefused', fallback: 'The AI model declined to answer. Try a different model or provider.' },
+		noLocalModel: { key: 'failureCauseNoLocalModel', fallback: 'Ollama is running but has no models. Install one in Ollama, then try again.' },
+		ollamaOrigin: { key: 'failureCauseOllamaOrigin', fallback: 'Ollama does not accept this browser yet. Set OLLAMA_ORIGINS to {value}, restart Ollama, then try again.' },
+		refused: { key: 'failureCauseRefused', fallback: 'The service refused the request. Try again later.' },
 		noTranscript: { key: 'failureCauseNoTranscript', fallback: 'No transcript was found for this video. Try a video with captions, or reload the page.' },
 		cancelled: { key: 'failureCauseCancelled', fallback: 'The request was cancelled.' },
 		unknown: { key: 'failureCauseUnknown', fallback: 'Something unexpected went wrong. The diagnostic log has the details.' }
@@ -12658,6 +12665,12 @@ __astraDeckRegistry["core/failure-copy.js"] = function (globalThis, self, window
 		AI_ANSWER_UNUSABLE: 'aiAnswer',
 		AI_KEY_REJECTED: 'auth',
 		AI_REQUEST_REJECTED: 'aiRequest',
+		AI_MODEL_UNKNOWN: 'aiModel',
+		AI_ANSWER_EMPTY: 'aiEmpty',
+		AI_ANSWER_CUT_OFF: 'aiCutOff',
+		AI_ANSWER_REFUSED: 'aiRefused',
+		AI_NO_LOCAL_MODEL: 'noLocalModel',
+		AI_ORIGIN_REFUSED: 'ollamaOrigin',
 		TRANSCRIPT_MISSING: 'noTranscript',
 		'po-token-blocked': 'captionBlocked',
 		'po-token-required': 'captionBlocked',
@@ -12691,7 +12704,7 @@ __astraDeckRegistry["core/failure-copy.js"] = function (globalThis, self, window
 		return Number.isFinite(parsed) && parsed >= 100 && parsed <= 599 ? parsed : 0;
 	}
 	function causeFromStatus(status) {
-		if (status === 401 || status === 403) return 'auth';
+		if (status === 401 || status === 403) return 'refused';
 		if (status === 404 || status === 410) return 'notFound';
 		if (status === 408) return 'timeout';
 		if (status === 413) return 'tooLarge';
@@ -12745,8 +12758,8 @@ __astraDeckRegistry["core/failure-copy.js"] = function (globalThis, self, window
 		const cause = classifyFailureCause(error);
 		const entry = FAILURE_CAUSES[cause] || FAILURE_CAUSES.unknown;
 		const t = resolveTranslator(translate);
-		const copy = t(entry.key, entry.fallback);
-		return copy || entry.fallback;
+		const copy = t(entry.key, entry.fallback) || entry.fallback;
+		return copy.replace('{value}', () => String(error?.detail || ''));
 	}
 	function describeFailureWithLabel(label, error, translate) {
 		const sentence = describeFailure(error, translate);
@@ -14740,7 +14753,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "filmotTitleRestore", category: "enrichment", type: "boolean", defaultValue: false, risk: "api", profile: "github-full", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.107.0" }),
 	Object.freeze({ key: "aiVideoSummary", category: "research-ai", type: "boolean", defaultValue: false, risk: "api", profile: "github-full", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "aiSummaryEndpoint", category: "research-ai", type: "string", maxLength: 2048, pattern: "^(?:|https?://[^\\s<>]{1,2040})$", defaultValue: "https://api.openai.com/v1/chat/completions", risk: "api", profile: "github-full", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0", labelKey: "AI summary endpoint URL", descriptionKey: "Chat-completions endpoint for OpenAI, Anthropic, Gemini, or a local Ollama." }),
-	Object.freeze({ key: "aiSummaryModel", category: "research-ai", type: "string", maxLength: 120, pattern: "^[A-Za-z0-9._:/-]{0,120}$", defaultValue: "gpt-4o-mini", risk: "api", profile: "github-full", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "aiSummaryModel", category: "research-ai", type: "string", maxLength: 120, pattern: "^[A-Za-z0-9._:/-]{0,120}$", defaultValue: "", risk: "api", profile: "github-full", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0", labelKey: "AI summary model", descriptionKey: "Leave empty to use your provider's current model. With Ollama, empty means the first model you've installed." }),
 	Object.freeze({ key: "aiSummaryProvider", category: "research-ai", type: "string", defaultValue: "openai", enum: Object.freeze(["openai","anthropic","gemini","ollama"]), risk: "api", profile: "github-full", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0", labelKey: "AI summary provider", descriptionKey: "Provider id: openai, anthropic, gemini, or ollama (local)." }),
 	Object.freeze({ key: "copyChapterMarkdown", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "chapterJumpButtons", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -19274,24 +19287,28 @@ __astraDeckRegistry["core/credential-vault.js"] = function (globalThis, self, wi
 	const PROVIDER_POLICIES = Object.freeze({
 		openai: Object.freeze({
 			origin: 'https://api.openai.com',
+			defaultModel: 'gpt-6-luna',
 			defaultEndpoint: 'https://api.openai.com/v1/chat/completions',
 			credentialHeader: 'Authorization',
 			credentialPrefix: 'Bearer '
 		}),
 		anthropic: Object.freeze({
 			origin: 'https://api.anthropic.com',
+			defaultModel: 'claude-haiku-5-5',
 			defaultEndpoint: 'https://api.anthropic.com/v1/messages',
 			credentialHeader: 'x-api-key',
 			credentialPrefix: ''
 		}),
 		gemini: Object.freeze({
 			origin: 'https://generativelanguage.googleapis.com',
-			defaultEndpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
+			defaultModel: 'gemini-3.6-flash',
+			defaultEndpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent',
 			credentialHeader: 'x-goog-api-key',
 			credentialPrefix: ''
 		}),
 		ollama: Object.freeze({
 			origin: 'http://127.0.0.1:11434',
+			defaultModel: '',
 			defaultEndpoint: 'http://127.0.0.1:11434/v1/chat/completions',
 			credentialHeader: '',
 			credentialPrefix: ''
@@ -19306,6 +19323,15 @@ __astraDeckRegistry["core/credential-vault.js"] = function (globalThis, self, wi
 		})
 	});
 	const STORED_POLICIES = Object.freeze({ ...PROVIDER_POLICIES, ...SERVICE_POLICIES });
+	const RETIRED_DEFAULT_MODELS = Object.freeze({
+		'gpt-4o-mini': '2027-01-14',
+		'gemini-2.0-flash': '2026-06-01'
+	});
+	const RETIRED_DEFAULT_ENDPOINTS = Object.freeze([
+		'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent'
+	]);
+	const ANSWER_TOKENS = 4000;
+	const THINKING_ANSWER_TOKENS = 12000;
 	const SENSITIVE_QUERY_KEYS = /^(?:key|api[-_]?key|token|access[-_]?token|client[-_]?secret|credential|auth|authorization)$/i;
 	function normalizeProvider(provider) {
 		const normalized = String(provider || '').trim().toLowerCase();
@@ -19333,6 +19359,69 @@ __astraDeckRegistry["core/credential-vault.js"] = function (globalThis, self, wi
 			}
 		}
 		return { provider: normalizedProvider, policy, url: parsed.toString() };
+	}
+	function retireDefaultAiModel(settings) {
+		if (Object.hasOwn(RETIRED_DEFAULT_MODELS, settings?.aiSummaryModel)) settings.aiSummaryModel = '';
+		if (RETIRED_DEFAULT_ENDPOINTS.includes(settings?.aiSummaryEndpoint)) {
+			settings.aiSummaryEndpoint = PROVIDER_POLICIES.openai.defaultEndpoint;
+		}
+		return settings;
+	}
+	function resolveAiModel(provider, typed) {
+		const model = String(typed || '').trim();
+		return model || PROVIDER_POLICIES[normalizeProvider(provider)]?.defaultModel || '';
+	}
+	function resolveAiEndpoint(provider, typed, model) {
+		const policy = PROVIDER_POLICIES[normalizeProvider(provider)];
+		const address = String(typed || '').trim();
+		const isDefault = !address || RETIRED_DEFAULT_ENDPOINTS.includes(address)
+			|| Object.values(PROVIDER_POLICIES).some((entry) => entry.defaultEndpoint === address);
+		if (!isDefault || !policy) return address;
+		if (policy !== PROVIDER_POLICIES.gemini) return policy.defaultEndpoint;
+		const name = String(model || policy.defaultModel).replace(/^models\//, '');
+		return `${policy.origin}/v1beta/models/${encodeURIComponent(name)}:generateContent`;
+	}
+	function buildAiPayload(provider, model, prompt) {
+		const usesDefault = model === PROVIDER_POLICIES[provider]?.defaultModel;
+		const messages = [{ role: 'user', content: prompt }];
+		const limit = usesDefault ? ANSWER_TOKENS : THINKING_ANSWER_TOKENS;
+		if (provider === 'gemini') return { contents: [{ parts: [{ text: prompt }] }] };
+		if (provider === 'anthropic') {
+			return { model, max_tokens: limit, messages, ...(usesDefault && { thinking: { type: 'disabled' } }) };
+		}
+		if (provider === 'openai') {
+			return { model, messages, max_completion_tokens: limit, ...(usesDefault && { reasoning_effort: 'none' }) };
+		}
+		return { model, messages, max_tokens: ANSWER_TOKENS };
+	}
+	function answerError(code, message) {
+		const error = new Error(message);
+		error.code = code;
+		return error;
+	}
+	function readAiAnswer(provider, data) {
+		let text = '';
+		let ending = '';
+		if (provider === 'anthropic') {
+			text = (data?.content || []).filter((block) => block?.type === 'text').map((block) => block.text).join('');
+			ending = data?.stop_reason;
+		} else if (provider === 'gemini') {
+			const candidate = data?.candidates?.[0];
+			text = (candidate?.content?.parts || []).filter((part) => part?.text && !part.thought).map((part) => part.text).join('');
+			ending = data?.promptFeedback?.blockReason ? 'SAFETY' : candidate?.finishReason;
+		} else {
+			const choice = data?.choices?.[0];
+			text = typeof choice?.message?.content === 'string' ? choice.message.content : '';
+			ending = choice?.message?.refusal ? 'refusal' : choice?.finish_reason;
+		}
+		if (['refusal', 'content_filter', 'SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'RECITATION'].includes(ending)) {
+			throw answerError('AI_ANSWER_REFUSED', `The model declined to answer (${ending}).`);
+		}
+		if (['length', 'max_tokens', 'MAX_TOKENS'].includes(ending)) {
+			throw answerError('AI_ANSWER_CUT_OFF', `The answer hit its length limit (${ending}).`);
+		}
+		if (!text.trim()) throw answerError('AI_ANSWER_EMPTY', 'The model sent no text.');
+		return text;
 	}
 	function createIndexedDbCredentialStore(options = {}) {
 		const indexedDb = options.indexedDB || root.indexedDB;
@@ -19528,7 +19617,12 @@ __astraDeckRegistry["core/credential-vault.js"] = function (globalThis, self, wi
 		createCredentialVault,
 		createIndexedDbCredentialStore,
 		normalizeAiProvider: normalizeProvider,
-		validateAiProviderEndpoint: validateProviderEndpoint
+		validateAiProviderEndpoint: validateProviderEndpoint,
+		retireDefaultAiModel,
+		resolveAiModel,
+		resolveAiEndpoint,
+		buildAiPayload,
+		readAiAnswer
 	});
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
@@ -19537,7 +19631,12 @@ __astraDeckRegistry["core/credential-vault.js"] = function (globalThis, self, wi
 			createCredentialVault,
 			createIndexedDbCredentialStore,
 			normalizeProvider,
-			validateProviderEndpoint
+			validateProviderEndpoint,
+			retireDefaultAiModel,
+			resolveAiModel,
+			resolveAiEndpoint,
+			buildAiPayload,
+			readAiAnswer
 		};
 	}
 })();
@@ -22920,6 +23019,29 @@ function acquireAiRequestSlot(sender) {
 		if (current) current.inFlight = Math.max(0, current.inFlight - 1);
 	};
 }
+function ollamaOriginValue() {
+	const own = /^[a-z]+-extension:\/\/[\w-]+/i.exec(ext?.runtime?.getURL?.('') || '');
+	return own ? own[0] : 'chrome-extension://*,moz-extension://*';
+}
+function ollamaRefusal() {
+	const error = new Error('Ollama refused this browser (HTTP 403).');
+	error.code = 'AI_ORIGIN_REFUSED';
+	error.detail = ollamaOriginValue();
+	return error;
+}
+async function firstOllamaModel(origin, signal) {
+	const response = await fetch(`${origin}/api/tags`, { credentials: 'omit', signal });
+	if (response.status === 403) throw ollamaRefusal();
+	if (!response.ok) throw new Error(`Ollama did not list its models (HTTP ${response.status}).`);
+	const { text } = await readTextBounded(response, MAX_AI_RESPONSE_BYTES, 'Ollama model list');
+	let models = [];
+	try { models = JSON.parse(text)?.models || []; } catch (_) {   }
+	const model = models.find((entry) => typeof entry?.name === 'string' && !/embed/i.test(entry.name))?.name;
+	if (model) return model;
+	const error = new Error('Ollama has no models installed.');
+	error.code = 'AI_NO_LOCAL_MODEL';
+	throw error;
+}
 async function performAiSummaryRequest(details) {
 	if (!_credentialVault) throw new Error('AI credential vault is unavailable.');
 	const validator = globalThis.YTKitCore?.validateAiProviderEndpoint;
@@ -22929,7 +23051,7 @@ async function performAiSummaryRequest(details) {
 	if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
 		throw new Error('AI request payload must be a plain object.');
 	}
-	const requestBody = JSON.stringify(payload);
+	let requestBody = JSON.stringify(payload);
 	if (new TextEncoder().encode(requestBody).byteLength > MAX_AI_REQUEST_BYTES) {
 		throw new Error('AI request payload is too large.');
 	}
@@ -22955,6 +23077,9 @@ async function performAiSummaryRequest(details) {
 	await requireRuntimeOptionalHostGrant(validated.url);
 	const timer = setTimeout(() => controller.abort(), timeoutMs);
 	try {
+		if (validated.provider === 'ollama' && !payload.model) {
+			requestBody = JSON.stringify({ ...payload, model: await firstOllamaModel(validated.policy.origin, controller.signal) });
+		}
 		const response = await fetch(validated.url, {
 			method: 'POST',
 			headers,
@@ -22981,8 +23106,11 @@ async function performAiSummaryRequest(details) {
 			throw new Error('AI provider response contained credential material and was blocked.');
 		}
 		if (!response.ok) {
+			if (validated.provider === 'ollama' && response.status === 403) throw ollamaRefusal();
 			const error = new Error(`AI provider rejected the request (HTTP ${response.status}).`);
 			if (response.status === 400 && text.includes('"API_KEY_INVALID"')) error.code = 'AI_KEY_REJECTED';
+			else if (credential && [401, 403].includes(response.status)) error.code = 'AI_KEY_REJECTED';
+			else if (response.status === 404 && /model/i.test(text)) error.code = 'AI_MODEL_UNKNOWN';
 			else if ([400, 404, 405, 422].includes(response.status)) error.code = 'AI_REQUEST_REJECTED';
 			throw error;
 		}
@@ -24376,6 +24504,17 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 		})().catch(() => sendResponse({ ok: false, ready: false }));
 		return true;
 	}
+	if (msg.type === 'YTKIT_OPEN_KEY_FORM') {
+		(async () => {
+			const noted = ext.storage.session
+				? callExtensionApi(ext.storage.session, 'set', { ytkitKeyFormAskedAt: Date.now() })
+				: null;
+			await ext.action.openPopup();
+			await noted;
+			sendResponse({ ok: true });
+		})().catch(() => sendResponse({ ok: false }));
+		return true;
+	}
 	if (msg.type === 'YTKIT_AI_SUMMARY_REQUEST') {
 		(async () => {
 			await _credentialMigrationReady;
@@ -24390,7 +24529,8 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 				ok: false,
 				error: {
 					code: error?.code || 'AI_REQUEST_FAILED',
-					message: error?.message || 'AI request failed.'
+					message: error?.message || 'AI request failed.',
+					...(error?.detail && { detail: error.detail })
 				}
 			});
 		});

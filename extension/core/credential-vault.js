@@ -6,27 +6,33 @@
     if (core.createCredentialVault) return;
 
     const SESSION_PREFIX = 'ytkitAiCredential:';
+    // defaultModel answers when the model box is empty. Ollama has none: it can
+    // only run what's installed, so the worker asks it for the first one.
     const PROVIDER_POLICIES = Object.freeze({
         openai: Object.freeze({
             origin: 'https://api.openai.com',
+            defaultModel: 'gpt-6-luna',
             defaultEndpoint: 'https://api.openai.com/v1/chat/completions',
             credentialHeader: 'Authorization',
             credentialPrefix: 'Bearer '
         }),
         anthropic: Object.freeze({
             origin: 'https://api.anthropic.com',
+            defaultModel: 'claude-haiku-5-5',
             defaultEndpoint: 'https://api.anthropic.com/v1/messages',
             credentialHeader: 'x-api-key',
             credentialPrefix: ''
         }),
         gemini: Object.freeze({
             origin: 'https://generativelanguage.googleapis.com',
-            defaultEndpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
+            defaultModel: 'gemini-3.6-flash',
+            defaultEndpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent',
             credentialHeader: 'x-goog-api-key',
             credentialPrefix: ''
         }),
         ollama: Object.freeze({
             origin: 'http://127.0.0.1:11434',
+            defaultModel: '',
             defaultEndpoint: 'http://127.0.0.1:11434/v1/chat/completions',
             credentialHeader: '',
             credentialPrefix: ''
@@ -43,6 +49,19 @@
         })
     });
     const STORED_POLICIES = Object.freeze({ ...PROVIDER_POLICIES, ...SERVICE_POLICIES });
+    // Defaults Astra shipped before, with the day each provider switches the
+    // model off. A profile still holding one never chose it.
+    const RETIRED_DEFAULT_MODELS = Object.freeze({
+        'gpt-4o-mini': '2027-01-14',
+        'gemini-2.0-flash': '2026-06-01'
+    });
+    const RETIRED_DEFAULT_ENDPOINTS = Object.freeze([
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent'
+    ]);
+    // Room for the longest summary. A model the user typed may think first, and
+    // that counts against the same limit.
+    const ANSWER_TOKENS = 4000;
+    const THINKING_ANSWER_TOKENS = 12000;
     const SENSITIVE_QUERY_KEYS = /^(?:key|api[-_]?key|token|access[-_]?token|client[-_]?secret|credential|auth|authorization)$/i;
 
     function normalizeProvider(provider) {
@@ -73,6 +92,81 @@
             }
         }
         return { provider: normalizedProvider, policy, url: parsed.toString() };
+    }
+
+    function retireDefaultAiModel(settings) {
+        if (Object.hasOwn(RETIRED_DEFAULT_MODELS, settings?.aiSummaryModel)) settings.aiSummaryModel = '';
+        if (RETIRED_DEFAULT_ENDPOINTS.includes(settings?.aiSummaryEndpoint)) {
+            settings.aiSummaryEndpoint = PROVIDER_POLICIES.openai.defaultEndpoint;
+        }
+        return settings;
+    }
+
+    function resolveAiModel(provider, typed) {
+        const model = String(typed || '').trim();
+        return model || PROVIDER_POLICIES[normalizeProvider(provider)]?.defaultModel || '';
+    }
+
+    // An address the user never typed follows the provider. Gemini names the
+    // model in the path, so there it follows the model too.
+    function resolveAiEndpoint(provider, typed, model) {
+        const policy = PROVIDER_POLICIES[normalizeProvider(provider)];
+        const address = String(typed || '').trim();
+        const isDefault = !address || RETIRED_DEFAULT_ENDPOINTS.includes(address)
+            || Object.values(PROVIDER_POLICIES).some((entry) => entry.defaultEndpoint === address);
+        if (!isDefault || !policy) return address;
+        if (policy !== PROVIDER_POLICIES.gemini) return policy.defaultEndpoint;
+        const name = String(model || policy.defaultModel).replace(/^models\//, '');
+        return `${policy.origin}/v1beta/models/${encodeURIComponent(name)}:generateContent`;
+    }
+
+    // The fields differ by provider: GPT-6 refuses max_tokens, Ollama knows
+    // nothing else. Only our own default is known to accept thinking off.
+    function buildAiPayload(provider, model, prompt) {
+        const usesDefault = model === PROVIDER_POLICIES[provider]?.defaultModel;
+        const messages = [{ role: 'user', content: prompt }];
+        const limit = usesDefault ? ANSWER_TOKENS : THINKING_ANSWER_TOKENS;
+        if (provider === 'gemini') return { contents: [{ parts: [{ text: prompt }] }] };
+        if (provider === 'anthropic') {
+            return { model, max_tokens: limit, messages, ...(usesDefault && { thinking: { type: 'disabled' } }) };
+        }
+        if (provider === 'openai') {
+            return { model, messages, max_completion_tokens: limit, ...(usesDefault && { reasoning_effort: 'none' }) };
+        }
+        return { model, messages, max_tokens: ANSWER_TOKENS };
+    }
+
+    function answerError(code, message) {
+        const error = new Error(message);
+        error.code = code;
+        return error;
+    }
+
+    // The answer's text, or an error that says why there isn't one. A thinking
+    // block can come first, so the text is found by its type, not its place.
+    function readAiAnswer(provider, data) {
+        let text = '';
+        let ending = '';
+        if (provider === 'anthropic') {
+            text = (data?.content || []).filter((block) => block?.type === 'text').map((block) => block.text).join('');
+            ending = data?.stop_reason;
+        } else if (provider === 'gemini') {
+            const candidate = data?.candidates?.[0];
+            text = (candidate?.content?.parts || []).filter((part) => part?.text && !part.thought).map((part) => part.text).join('');
+            ending = data?.promptFeedback?.blockReason ? 'SAFETY' : candidate?.finishReason;
+        } else {
+            const choice = data?.choices?.[0];
+            text = typeof choice?.message?.content === 'string' ? choice.message.content : '';
+            ending = choice?.message?.refusal ? 'refusal' : choice?.finish_reason;
+        }
+        if (['refusal', 'content_filter', 'SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'RECITATION'].includes(ending)) {
+            throw answerError('AI_ANSWER_REFUSED', `The model declined to answer (${ending}).`);
+        }
+        if (['length', 'max_tokens', 'MAX_TOKENS'].includes(ending)) {
+            throw answerError('AI_ANSWER_CUT_OFF', `The answer hit its length limit (${ending}).`);
+        }
+        if (!text.trim()) throw answerError('AI_ANSWER_EMPTY', 'The model sent no text.');
+        return text;
     }
 
     function createIndexedDbCredentialStore(options = {}) {
@@ -296,7 +390,12 @@
         createCredentialVault,
         createIndexedDbCredentialStore,
         normalizeAiProvider: normalizeProvider,
-        validateAiProviderEndpoint: validateProviderEndpoint
+        validateAiProviderEndpoint: validateProviderEndpoint,
+        retireDefaultAiModel,
+        resolveAiModel,
+        resolveAiEndpoint,
+        buildAiPayload,
+        readAiAnswer
     });
 
     if (typeof module !== 'undefined' && module.exports) {
@@ -306,7 +405,12 @@
             createCredentialVault,
             createIndexedDbCredentialStore,
             normalizeProvider,
-            validateProviderEndpoint
+            validateProviderEndpoint,
+            retireDefaultAiModel,
+            resolveAiModel,
+            resolveAiEndpoint,
+            buildAiPayload,
+            readAiAnswer
         };
     }
 })();
