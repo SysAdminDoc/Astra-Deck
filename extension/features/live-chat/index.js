@@ -69,32 +69,54 @@
     // Theme-var driven (dark fallbacks) so the panel follows light YouTube
     // like its native siblings, with logical inline properties so the
     // launcher/panel mirror correctly in RTL locales.
+    // YouTube's chat dropped its --yt-spec-* names, so the panel reads today's.
+    // With Astra's dark chat style on, the page's own theme no longer describes
+    // what is behind the panel, and it stays dark.
     const REACTION_CSS = `
+        #ytkit-reaction-spammer-launcher, #ytkit-reaction-spammer-panel {
+            --rs-bg: var(--yt-sys-color-baseline--menu-background, var(--yt-spec-menu-background, #111720));
+            --rs-chip: var(--yt-sys-color-baseline--additive-background, var(--yt-spec-badge-chip-background, #202938));
+            --rs-line: var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer, rgba(255,255,255,.14)));
+            --rs-text: var(--yt-sys-color-baseline--text-primary, var(--yt-spec-text-primary, #f8fafc));
+            --rs-dim: var(--yt-sys-color-baseline--text-secondary, var(--yt-spec-text-secondary, #cbd5e1));
+            --rs-warn: var(--rs-dim);
+            --rs-heart: var(--rs-text);
+        }
+        html[${PREMIUM_ATTRIBUTE}] #ytkit-reaction-spammer-launcher, html[${PREMIUM_ATTRIBUTE}] #ytkit-reaction-spammer-panel {
+            --rs-bg: #111720; --rs-chip: #202938; --rs-line: rgba(255,255,255,.14);
+            --rs-text: #f8fafc; --rs-dim: #cbd5e1; --rs-warn: #fde68a;
+            --rs-heart: var(--ytkit-accent, #a78bfa);
+        }
         #ytkit-reaction-spammer-launcher {
             position: fixed; inset-inline-end: 12px; bottom: 12px; z-index: 2147483645;
             min-width: 44px; min-height: 44px; border: 1px solid rgba(var(--ytkit-accent-rgb,167,139,250),.45);
-            border-radius: 12px; background: var(--yt-spec-badge-chip-background, #171c26); color: var(--ytkit-accent, #a78bfa); cursor: pointer;
+            border-radius: 12px; background: var(--rs-bg); color: var(--rs-heart); cursor: pointer;
             font: 700 16px/1 Roboto,Arial,sans-serif;
         }
         #ytkit-reaction-spammer-panel {
             position: fixed; inset-inline-end: 12px; bottom: 64px; z-index: 2147483646;
             width: min(280px, calc(100vw - 24px)); max-height: min(520px, calc(100vh - 80px));
-            box-sizing: border-box; overflow: auto; padding: 12px; border: 1px solid var(--yt-spec-10-percent-layer, rgba(255,255,255,.14));
-            border-radius: 12px; background: var(--yt-spec-menu-background, #111720); color: var(--yt-spec-text-primary, #f8fafc); box-shadow: 0 20px 60px rgba(0,0,0,.5);
+            box-sizing: border-box; overflow: auto; padding: 12px; border: 1px solid var(--rs-line);
+            border-radius: 12px; background: var(--rs-bg); color: var(--rs-text); box-shadow: 0 20px 60px rgba(0,0,0,.5);
             font: 12px/1.4 Roboto,Arial,sans-serif;
         }
         #ytkit-reaction-spammer-panel header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         #ytkit-reaction-spammer-panel h2 { margin: 0; font-size: 14px; }
         #ytkit-reaction-spammer-panel button,
         #ytkit-reaction-spammer-panel input { min-height: 32px; box-sizing: border-box; }
-        #ytkit-reaction-spammer-panel button { border: 1px solid var(--yt-spec-10-percent-layer, rgba(255,255,255,.14)); border-radius: 8px; background: var(--yt-spec-badge-chip-background, #202938); color: inherit; cursor: pointer; }
+        #ytkit-reaction-spammer-panel button,
+        #ytkit-reaction-spammer-panel input[type="number"] { border: 1px solid var(--rs-line); border-radius: 8px; background: var(--rs-chip); color: inherit; }
+        #ytkit-reaction-spammer-panel button { padding: 0 10px; cursor: pointer; }
+        #ytkit-reaction-spammer-panel input[type="number"] { min-width: 0; padding: 0 8px; font: inherit; }
+        #ytkit-reaction-spammer-panel input[type="checkbox"] { width: 16px; height: 16px; min-height: 16px; margin: 0; accent-color: var(--ytkit-accent, #a78bfa); }
         #ytkit-reaction-spammer-panel button:focus-visible,
         #ytkit-reaction-spammer-panel input:focus-visible { outline: 2px solid var(--ytkit-accent, #a78bfa); outline-offset: 2px; }
-        .ytkit-rs-options { display: grid; gap: 6px; margin: 10px 0; }
-        .ytkit-rs-options label { display: flex; align-items: center; gap: 8px; }
-        .ytkit-rs-controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-        .ytkit-rs-warning { margin: 8px 0; color: var(--yt-spec-text-secondary, #fde68a); }
-        .ytkit-rs-status { min-height: 18px; margin-top: 8px; color: var(--yt-spec-text-secondary, #cbd5e1); }
+        .ytkit-rs-options { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+        .ytkit-rs-options p { margin: 0; }
+        .ytkit-rs-options label { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border: 1px solid var(--rs-line); border-radius: 8px; font-size: 18px; cursor: pointer; }
+        .ytkit-rs-controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 8px; }
+        .ytkit-rs-warning { margin: 8px 0; color: var(--rs-warn); }
+        .ytkit-rs-status { min-height: 18px; margin-top: 8px; color: var(--rs-dim); }
         @media (forced-colors: active) {
             #ytkit-reaction-spammer-launcher,
             #ytkit-reaction-spammer-panel { border: 1px solid ButtonText; }
@@ -534,6 +556,14 @@
             return settings.reactionSpammer === true && effective === 'github-full';
         }
 
+        // YouTube also answers this address with a plain notice ("Oh no!", update
+        // your browser). It has no chat app and near-black text, which the dark
+        // chat background would hide.
+        function syncPremiumRoot() {
+            const hasChat = Boolean(doc.querySelector?.('yt-live-chat-app'));
+            doc.documentElement?.toggleAttribute?.(PREMIUM_ATTRIBUTE, settings.premiumLiveChat === true && hasChat);
+        }
+
         function applyStyles() {
             // YouTube's tip bubbles ("people will be able to see that you
             // subscribe...") are the chat app's own yt-tooltip-renderer in every
@@ -544,7 +574,7 @@
                 settings.hideLiveChatEngagement,
                 false
             );
-            doc.documentElement?.toggleAttribute?.(PREMIUM_ATTRIBUTE, settings.premiumLiveChat === true);
+            syncPremiumRoot();
 
             const hidden = settings.hiddenChatElementsManager && Array.isArray(settings.hiddenChatElements)
                 ? settings.hiddenChatElements
@@ -582,6 +612,7 @@
         function scan() {
             scanQueued = false;
             if (destroyed) return;
+            syncPremiumRoot();
             scanEngagement();
             scanPremiumMessages();
             scanMessageFilters();

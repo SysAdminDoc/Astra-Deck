@@ -192,6 +192,11 @@ class FakeDocument {
         this.messages = [];
         this.engagement = [];
         this.tooltips = [];
+        this.chatApp = true;
+    }
+
+    querySelector(selector) {
+        return selector === 'yt-live-chat-app' && this.chatApp ? this.body : null;
     }
 
     _register(node) {
@@ -355,6 +360,39 @@ test('live-chat runtime applies settings, profile gates reactions, and tears dow
     for (const id of ['hideLiveChatEngagement', 'premiumLiveChat', 'hiddenChatElementsManager', 'reactionSpammer']) {
         assert.equal(document.getElementById(`yt-suite-style-${id}`), null, `${id} style must be removed`);
     }
+});
+
+test('the dark chat background waits for a chat, so a plain YouTube notice stays readable', async () => {
+    // "Oh no! It looks like you're using an older version of your browser."
+    const document = new FakeDocument();
+    document.chatApp = false;
+    let pageChanged = null;
+    const window = {
+        location: { pathname: '/live_chat' },
+        MutationObserver: class { constructor(callback) { pageChanged = callback; } observe() {} disconnect() {} },
+        addEventListener() {},
+        removeEventListener() {},
+        requestAnimationFrame: (callback) => callback(),
+        setTimeout,
+        clearTimeout
+    };
+    const runtime = liveChatModule.createLiveChatRuntime({
+        browser: { storage: { local: { get: async () => ({ ytSuiteSettings: { premiumLiveChat: true } }) } } },
+        document,
+        injectStyle: () => null,
+        policy: { resolveEffectiveProfile: () => 'store-safe' },
+        scope: { document, window },
+        window
+    });
+    const painted = () => document.documentElement.attributes.has('data-ytkit-livechat-premium');
+
+    await runtime.start();
+    assert.equal(painted(), false);
+
+    document.chatApp = true;
+    pageChanged();
+    assert.equal(painted(), true, 'a chat that arrives later still gets the style');
+    runtime.destroy();
 });
 
 test('reaction sender copy routes through the injected t() helper in both twins', () => {
