@@ -12069,6 +12069,16 @@ __astraDeckRegistry["core/url.js"] = function (globalThis, self, window, chrome,
 	function getUrlParam(name) {
 		return getCachedSearchParams().get(name);
 	}
+	function getLoadUrlParam(name) {
+		const current = getUrlParam(name);
+		if (current !== null) return current;
+		try {
+			const entry = window.performance?.getEntriesByType?.('navigation')?.[0];
+			return entry?.name ? new URL(entry.name).searchParams.get(name) : null;
+		} catch {
+			return null;
+		}
+	}
 	function isValidVideoId(value) {
 		return typeof value === 'string' && VIDEO_ID_PATTERN.test(value);
 	}
@@ -12163,6 +12173,7 @@ __astraDeckRegistry["core/url.js"] = function (globalThis, self, window, chrome,
 		channelSettingsKey,
 		cleanYouTubeShareUrl,
 		extractVideoIdFromUrl,
+		getLoadUrlParam,
 		getUrlParam,
 		getUrlSearchParams,
 		getVideoId,

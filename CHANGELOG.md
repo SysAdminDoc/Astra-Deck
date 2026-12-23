@@ -66,6 +66,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Per-channel settings work on channels whose handle isn't written in Latin letters. Speed Memory, SponsorBlock's channel choices, DeArrow's and the rest couldn't tell which channel you were on, so nothing saved.
 - Color themes and OLED Black color the restyled watch page too: the video details, buttons, description and comment box. With no theme picked, the frame around live chat is YouTube's own dark gray instead of a bluish black.
 - With Watch Page Restyle on, the "...more" under a description is easy to read. It was a faint purple.
+- The `?ytkit=safe` link turns every feature off again on a watch page. YouTube was removing it from the address before Astra started.
 
 ## [4.114.0] (2026-12-21)
 

@@ -40,6 +40,23 @@
         return getCachedSearchParams().get(name);
     }
 
+    /**
+     * A parameter from the address this page was loaded with. YouTube drops
+     * the ones it doesn't know from the address bar before document_idle, so
+     * by then only the navigation entry still has `?ytkit=safe`. A reload
+     * loads the cleaned address and gets a new entry.
+     */
+    function getLoadUrlParam(name) {
+        const current = getUrlParam(name);
+        if (current !== null) return current;
+        try {
+            const entry = window.performance?.getEntriesByType?.('navigation')?.[0];
+            return entry?.name ? new URL(entry.name).searchParams.get(name) : null;
+        } catch {
+            return null;
+        }
+    }
+
     function isValidVideoId(value) {
         return typeof value === 'string' && VIDEO_ID_PATTERN.test(value);
     }
@@ -156,6 +173,7 @@
         channelSettingsKey,
         cleanYouTubeShareUrl,
         extractVideoIdFromUrl,
+        getLoadUrlParam,
         getUrlParam,
         getUrlSearchParams,
         getVideoId,

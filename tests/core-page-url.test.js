@@ -10,7 +10,7 @@ const repoRoot = path.join(__dirname, '..');
 const pageSource = fs.readFileSync(path.join(repoRoot, 'extension', 'core', 'page.js'), 'utf8');
 const urlSource = fs.readFileSync(path.join(repoRoot, 'extension', 'core', 'url.js'), 'utf8');
 
-function loadCoreAtUrl(href) {
+function loadCoreAtUrl(href, loadedFrom = href) {
     const parsed = new URL(href);
     const location = {
         href: parsed.href,
@@ -25,7 +25,10 @@ function loadCoreAtUrl(href) {
         URLSearchParams,
         globalThis: null,
         location,
-        window: { location }
+        window: {
+            location,
+            performance: { getEntriesByType: (type) => (type === 'navigation' && loadedFrom ? [{ name: loadedFrom }] : []) }
+        }
     };
     context.globalThis = context;
     vm.createContext(context);
@@ -99,6 +102,22 @@ test('cleanYouTubeShareUrl strips trackers while preserving playback state', () 
         core.cleanYouTubeShareUrl('https://example.com/watch?si=must-stay'),
         'https://example.com/watch?si=must-stay'
     );
+});
+
+test('the safe mode link still counts after YouTube cleans the address bar', () => {
+    // Seen live 2026-12-23: by document_idle /watch?v=...&ytkit=safe reads
+    // /watch?v=..., and every feature started as usual.
+    const watch = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+    assert.equal(loadCoreAtUrl(watch, `${watch}&ytkit=safe`).getLoadUrlParam('ytkit'), 'safe');
+    assert.equal(loadCoreAtUrl('https://www.youtube.com/', 'https://www.youtube.com/?ytkit=safe').getLoadUrlParam('ytkit'), 'safe');
+    assert.equal(loadCoreAtUrl(`${watch}&ytkit=safe`).getLoadUrlParam('ytkit'), 'safe');
+    assert.equal(loadCoreAtUrl(watch).getLoadUrlParam('ytkit'), null, 'a reload loads the cleaned address');
+    assert.equal(loadCoreAtUrl(watch, '').getLoadUrlParam('ytkit'), null, 'no navigation entry');
+    assert.equal(loadCoreAtUrl(watch, 'not a url').getLoadUrlParam('ytkit'), null);
+
+    const ytkit = fs.readFileSync(path.join(repoRoot, 'extension', 'ytkit.js'), 'utf8');
+    const start = ytkit.indexOf('const isSafeMode = ');
+    assert.match(ytkit.slice(start, start + 220), /getLoadUrlParam\('ytkit'\) === 'safe'/);
 });
 
 test('unwrapYouTubeRedirectUrl accepts only HTTP(S) targets from YouTube wrappers', () => {

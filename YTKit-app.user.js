@@ -75,6 +75,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 		getRegisteredFeature,
 		getActiveYouTubeClientVersion,
 		getFeatureHealthSnapshot,
+		getLoadUrlParam,
 		getSelectorHealthSnapshot,
 		getStoragePreloadError,
 		getUrlParam,
@@ -179,6 +180,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 		!getActiveYouTubeClientVersion ||
 		!getFeatureHealthSnapshot ||
 		!getSelectorHealthSnapshot ||
+		!getLoadUrlParam ||
 		!getUrlParam ||
 		!getUrlSearchParams ||
 		!getVideoId ||
@@ -31822,7 +31824,7 @@ const STORAGE_KEYS = Object.freeze({
 			_recordCrashGuardStorageDegraded('evaluate', error);
 		}
 		const isSafeMode = _crashGuardTriggered ||
-						   getUrlParam('ytkit') === 'safe' ||
+						   getLoadUrlParam('ytkit') === 'safe' ||
 						   storageRead('ytkit_safe_mode', false);
 		window.ytkit = {
 			safe() { storageWrite('ytkit_safe_mode', true, { immediate: true }); location.reload(); },

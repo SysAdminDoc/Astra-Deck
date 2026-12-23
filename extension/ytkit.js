@@ -67,6 +67,7 @@
         getRegisteredFeature,
         getActiveYouTubeClientVersion,
         getFeatureHealthSnapshot,
+        getLoadUrlParam,
         getSelectorHealthSnapshot,
         getStoragePreloadError,
         getUrlParam,
@@ -203,6 +204,7 @@
         !getActiveYouTubeClientVersion ||
         !getFeatureHealthSnapshot ||
         !getSelectorHealthSnapshot ||
+        !getLoadUrlParam ||
         !getUrlParam ||
         !getUrlSearchParams ||
         !getVideoId ||
@@ -49927,7 +49929,7 @@ html:not([dark]) .ytkit-sb-channel-chip {
 
         // ── Safe Mode + Diagnostics ──
         const isSafeMode = _crashGuardTriggered ||
-                           getUrlParam('ytkit') === 'safe' ||
+                           getLoadUrlParam('ytkit') === 'safe' ||
                            storageRead('ytkit_safe_mode', false);
 
         window.ytkit = {
