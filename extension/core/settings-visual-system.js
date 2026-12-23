@@ -4678,14 +4678,15 @@
         }
 
         html.ytkit-watch-restyle {
-            --ytkit-watch-canvas: var(--ytkit-premium-canvas);
-            --ytkit-watch-panel: var(--ytkit-premium-panel);
-            --ytkit-watch-raised: var(--ytkit-premium-raised);
-            --ytkit-watch-hover: var(--ytkit-premium-hover);
+            /* A color theme or OLED lends its own ground, panel and text. */
+            --ytkit-watch-canvas: var(--ytkit-split-theme-canvas, var(--ytkit-premium-canvas));
+            --ytkit-watch-panel: var(--ytkit-split-theme-panel, var(--ytkit-premium-panel));
+            --ytkit-watch-raised: var(--ytkit-split-theme-raised, var(--ytkit-premium-raised));
+            --ytkit-watch-hover: var(--ytkit-split-theme-hover, var(--ytkit-premium-hover));
             --ytkit-watch-border: var(--ytkit-premium-border);
             --ytkit-watch-border-strong: var(--ytkit-premium-border-strong);
-            --ytkit-watch-text: var(--ytkit-premium-text);
-            --ytkit-watch-muted: var(--ytkit-premium-muted);
+            --ytkit-watch-text: var(--ytkit-split-theme-text, var(--ytkit-premium-text));
+            --ytkit-watch-muted: var(--ytkit-split-theme-muted, var(--ytkit-premium-muted));
             --ytkit-watch-player-canvas: #000000;
             --yt-spec-base-background: var(--ytkit-watch-canvas) !important;
             --yt-spec-general-background-a: var(--ytkit-watch-panel) !important;
@@ -4852,10 +4853,10 @@
             min-height: 36px !important;
             height: 36px !important;
             padding-inline: 12px !important;
-            border: 1px solid var(--ytkit-premium-border) !important;
+            border: 1px solid var(--ytkit-watch-border) !important;
             border-radius: 6px !important;
-            background: var(--ytkit-premium-raised) !important;
-            color: var(--yt-spec-text-primary, var(--ytkit-premium-text)) !important;
+            background: var(--ytkit-watch-raised) !important;
+            color: var(--ytkit-watch-text) !important;
             box-shadow: none !important;
         }
 
@@ -4863,8 +4864,8 @@
         html.ytkit-watch-restyle .ytkit-local-dl-btn:hover,
         html.ytkit-watch-restyle ytd-watch-metadata #subscribe-button .yt-spec-button-shape-next:hover,
         html.ytkit-watch-restyle #notification-preference-button .yt-spec-button-shape-next:hover {
-            border-color: var(--ytkit-premium-border-strong) !important;
-            background: var(--ytkit-premium-hover) !important;
+            border-color: var(--ytkit-watch-border-strong) !important;
+            background: var(--ytkit-watch-hover) !important;
         }
 
         html.ytkit-watch-restyle ytd-watch-metadata :is(button, .yt-spec-button-shape-next):active,
@@ -4889,9 +4890,9 @@
         html.ytkit-watch-restyle ytd-watch-metadata ytd-text-inline-expander {
             margin-top: 10px !important;
             padding: 12px 14px !important;
-            border: 1px solid var(--ytkit-premium-border) !important;
+            border: 1px solid var(--ytkit-watch-border) !important;
             border-radius: 8px !important;
-            background: var(--ytkit-premium-raised) !important;
+            background: var(--ytkit-watch-raised) !important;
         }
 
         html.ytkit-watch-restyle ytd-comments#comments {
@@ -4904,16 +4905,18 @@
 
         html.ytkit-watch-restyle :is(ytd-comment-view-model, ytd-comment-renderer) {
             padding-block: 12px !important;
-            border-bottom: 1px solid var(--ytkit-premium-border) !important;
+            border-bottom: 1px solid var(--ytkit-watch-border) !important;
             background: transparent !important;
         }
 
         html.ytkit-watch-restyle ytd-commentbox #contenteditable-textarea,
         html.ytkit-watch-restyle ytd-comments-header-renderer ytd-comment-simplebox-renderer #placeholder-area {
+            box-sizing: border-box !important;
             min-height: 44px !important;
-            border: 1px solid var(--ytkit-premium-border) !important;
+            padding: 11px 12px !important;
+            border: 1px solid var(--ytkit-watch-border) !important;
             border-radius: 8px !important;
-            background: var(--ytkit-premium-raised) !important;
+            background: var(--ytkit-watch-raised) !important;
         }
 
         @media (max-width: 900px) {

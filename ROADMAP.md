@@ -94,13 +94,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Next (P2)
 
-- [ ] P2: Let color themes and OLED reach the Watch Page Restyle
-  Why: With the restyle on, a color theme changes the masthead and sidebar while the watch page keeps its own colors, so the two halves don't match.
-  Evidence: Seen live on 2026-12-23 with the restyle and Nord. The restyle paints from `--ytkit-premium-*` (`extension/core/settings-visual-system.js:4674-4690`), which no theme sets. The feed grid already follows the theme through `--ytkit-split-theme-*`.
-  Touches: `extension/ytkit.js` (theme sheet), `extension/core/settings-visual-system.js`, a new test.
-  Acceptance: With the restyle on, each named theme and OLED color the watch page, comments and related list, and text keeps at least 4.5:1 contrast. With no theme picked, the restyle looks as it does today.
-  Complexity: S
-
 - [ ] P2: Offer the classic sidebar and an A to Z channel list
   Why: The December sidebar folds everything into menus, and people with hundreds of channels can't find one.
   Evidence: r/youtube thread 1ynlbkj. YouTubeTweak v3.2.0 ships the old sidebar. Control Panel issue 386.

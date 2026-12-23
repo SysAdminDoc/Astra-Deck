@@ -62,6 +62,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - SponsorBlock and DeArrow recover when their main server is down. The backup they tried had stopped answering, so skips and titles waited out a second timeout for nothing. The backup is now SponsorBlock's own second server, and saved settings that named the old one switch over.
 - A length of zero reads as 0m or 0s again. On current Chrome it came out as an empty space.
 - Per-channel settings work on channels whose handle isn't written in Latin letters. Speed Memory, SponsorBlock's channel choices, DeArrow's and the rest couldn't tell which channel you were on, so nothing saved.
+- Color themes and OLED Black color the restyled watch page too: the video details, buttons, description and comment box. With no theme picked, the frame around live chat is YouTube's own dark gray instead of a bluish black.
+- With Watch Page Restyle on, the "...more" under a description is easy to read. It was a faint purple.
 
 ## [4.114.0] (2026-12-21)
 

@@ -11,6 +11,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const { followYouTubeColors } = require('../extension/core/styles.js');
+const { loadFeature } = require('./helpers/monolith');
 const TEXT = '--tffc2fd3a644f6275';
 const PAGE = '--t3e41d7b17b187f69';
 
@@ -58,6 +59,40 @@ test('reading a color is left alone, and an alias never points at itself', () =>
     const alias = 'html { --yt-spec-text-primary: var(--yt-sys-color-baseline--text-primary, #f1f1f1); }';
     assert.equal(followYouTubeColors(alias), alias);
     assert.equal(followYouTubeColors(''), '');
+});
+
+test('the player reads its reds by a readable name that has no compiled twin', () => {
+    const css = followYouTubeColors('html[dark]{--yt-spec-static-brand-red:#cba6f7 !important;--yt-spec-red-indicator:#cba6f7}');
+    assert.deepEqual(values(css, '--yt-sys-color-baseline--static-brand-red'), ['#cba6f7 !important']);
+    assert.deepEqual(values(css, '--yt-sys-color-baseline--red-indicator'), ['#cba6f7']);
+});
+
+test('comments, strings and data addresses in a sheet come through whole', () => {
+    // Custom CSS goes through the same rewrite.
+    for (const sheet of [
+        'html[dark]{ /* --yt-spec-text-primary: #fff */ color:#eee; }',
+        'a::before{ content: "--yt-spec-text-primary: red;"; }',
+        "a{ background:url(data:image/svg+xml;utf8,--yt-spec-text-primary:red;x) }"
+    ]) assert.equal(followYouTubeColors(sheet), sheet);
+    const noted = followYouTubeColors('a{--yt-spec-text-primary: #fff /* a; b */ !important;color:red}');
+    assert.deepEqual(noted.match(/--tffc2fd3a644f6275: #fff \/\* a; b \*\/ !important;color:red}$/)?.length, 1);
+    const image = followYouTubeColors('a{--yt-spec-base-background: url("data:image/png;base64,AA");color:red}');
+    assert.ok(image.endsWith(`;${PAGE}: url("data:image/png;base64,AA");color:red}`), image);
+    const bare = followYouTubeColors('a{--yt-spec-base-background: url(data:image/png;base64,AA)}');
+    assert.ok(bare.endsWith(`;${PAGE}: url(data:image/png;base64,AA)}`), bare);
+});
+
+test('every color theme reaches the names YouTube paints with', () => {
+    const theme = loadFeature('colorThemeManager', { getRepoAssetUrl: (name) => name });
+    const names = Object.keys(theme._themeData);
+    assert.ok(names.length >= 6);
+    for (const name of names) {
+        const palette = theme._getTheme(name);
+        const css = followYouTubeColors(theme._buildCSS(palette));
+        assert.ok(values(css, TEXT).includes(`${palette.text} !important`), `${name} text`);
+        assert.ok(values(css, PAGE).includes(`${palette.base} !important`), `${name} page`);
+        assert.equal((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).length, `${name} still parses`);
+    }
 });
 
 test('a whole sheet passed without the raw flag is still a sheet', () => {

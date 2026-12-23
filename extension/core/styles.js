@@ -76,6 +76,8 @@
     // set is gone, --yt-sys-color-baseline--* is still defined but hardly
     // read, and about 5,000 of its rules use the names below. They are the
     // same in this repo's page captures from April to December 2026.
+    // call-to-action-inverse (tb628117fc164ad87) is left out on purpose: it is
+    // text on the light inverted ground, where a theme's accent can't be read.
     const YOUTUBE_COLOR_NAMES = Object.freeze({
         'base-background': 't3e41d7b17b187f69',
         'raised-background': 't518e925f61bdcb91',
@@ -107,20 +109,29 @@
         'badge-chip-background': 'additive-background',
         'general-background-a': 'surface-container'
     });
-    const COLOR_OVERRIDE = /--yt-(spec-|sys-color-baseline--)([\w-]+)\s*:([^;{}]+)(?=[;}])/g;
+    // A comment, a quoted string or url(...) is one unit, so a color named in
+    // a comment stays a comment and a data address keeps its semicolons.
+    const CSS_UNIT = String.raw`\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|url\([^)"']*\)`;
+    const COLOR_OVERRIDE = new RegExp(
+        `${CSS_UNIT}|--yt-(spec-|sys-color-baseline--)([\\w-]+)\\s*:((?:${CSS_UNIT}|[^;{}"'/]|\\/(?!\\*))+)(?=[;}])`,
+        'g'
+    );
 
     // Every color override a sheet makes is repeated under the names YouTube
-    // reads, so a theme writes --yt-spec-* and native surfaces follow it.
+    // reads, so a theme writes --yt-spec-* and native surfaces follow it. The
+    // player still reads its reds by the readable name, which has no compiled
+    // twin, so that one is written for every color.
     function followYouTubeColors(css) {
         const text = String(css || '');
         if (!text.includes('--yt-spec-') && !text.includes('--yt-sys-color-baseline--')) return text;
         return text.replace(COLOR_OVERRIDE, (declaration, family, name, value) => {
+            if (!family) return declaration;
             const token = family === 'spec-' ? (RENAMED_COLORS[name] || name) : name;
             const compiled = YOUTUBE_COLOR_NAMES[token];
             // A value that reads YouTube's own token would point at itself.
-            if (!compiled || value.includes('--yt-sys-color-baseline--')) return declaration;
+            if (value.includes('--yt-sys-color-baseline--')) return declaration;
             const readable = family === 'spec-' ? `;--yt-sys-color-baseline--${token}:${value}` : '';
-            return `${declaration}${readable};--${compiled}:${value}`;
+            return `${declaration}${readable}${compiled ? `;--${compiled}:${value}` : ''}`;
         });
     }
 
