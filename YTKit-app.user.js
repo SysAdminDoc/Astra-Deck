@@ -18143,22 +18143,21 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_show() {
 				if (!isWatchPagePath()) return;
+				const ownerEl = document.querySelector('#owner #channel-name a, ytd-watch-metadata #owner ytd-channel-name a');
+				const nameContainer = ownerEl?.closest('#channel-name, ytd-channel-name');
+				const subText = document.querySelector('#owner #owner-sub-count, ytd-watch-metadata #owner-sub-count');
+				const count = subText?.textContent?.trim();
+				if (count && this._el?.textContent === count && this._el.parentNode === nameContainer) return;
 				this._el?.remove();
 				this._el = null;
-				const ownerEl = document.querySelector('#owner #channel-name a, ytd-watch-metadata #owner ytd-channel-name a');
-				if (!ownerEl) return;
-				const subText = document.querySelector('#owner #owner-sub-count, ytd-watch-metadata #owner-sub-count');
-				if (!subText) return;
-				const count = subText.textContent?.trim();
-				if (!count) return;
+				if (!nameContainer || !count) return;
 				const badge = document.createElement('span');
 				badge.className = 'ytkit-sub-count-badge';
 				badge.setAttribute('translate', 'no');
 				badge.title = t('channelSubCountTitleTpl', 'Channel subscribers: {count}').replace('{count}', () => String(count));
 				badge.setAttribute('aria-label', badge.title);
 				badge.textContent = count;
-				const nameContainer = ownerEl.closest('#channel-name, ytd-channel-name');
-				if (nameContainer) nameContainer.appendChild(badge);
+				nameContainer.appendChild(badge);
 				this._el = badge;
 			},
 			init() {
@@ -18772,6 +18771,7 @@ const STORAGE_KEYS = Object.freeze({
 			group: 'Video Player',
 			icon: 'cast',
 			_styleElement: null,
+			_checkTimer: null,
 			init() {
 				const css = `body.ytkit-adaptive-live ytd-watch-flexy[theater] #columns.ytd-watch-flexy{flex-direction:row!important;max-width:none!important}body.ytkit-adaptive-live ytd-watch-flexy[theater] #primary.ytd-watch-flexy{flex:1 1 auto!important;max-width:none!important}body.ytkit-adaptive-live ytd-watch-flexy[theater] #secondary.ytd-watch-flexy{display:block!important;flex:0 0 400px!important;max-width:400px!important}body.ytkit-adaptive-live ytd-live-chat-frame{min-height:500px!important}`;
 				this._styleElement = injectStyle(css, this.id, true);
@@ -18779,11 +18779,17 @@ const STORAGE_KEYS = Object.freeze({
 					const isWatch = isWatchPagePath();
 					const liveBadge = document.querySelector('.ytp-live-badge');
 					const isLive = isWatch && liveBadge && window.getComputedStyle(liveBadge).display !== 'none';
-					document.body.classList.toggle('ytkit-adaptive-live', isLive);
+					document.body.classList.toggle('ytkit-adaptive-live', !!isLive);
 				};
-				addMutationRule(this.id, checkLive);
+				addMutationRule(this.id, () => {
+					this._checkTimer ||= setTimeout(() => {
+						this._checkTimer = null;
+						checkLive();
+					}, 250);
+				});
 			},
 			destroy() {
+				clearTimeout(this._checkTimer); this._checkTimer = null;
 				removeMutationRule(this.id);
 				this._styleElement?.remove(); this._styleElement = null;
 				document.body.classList.remove('ytkit-adaptive-live');

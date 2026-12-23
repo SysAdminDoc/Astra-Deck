@@ -24031,16 +24031,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             _show() {
                 if (!isWatchPagePath()) return;
+                const ownerEl = document.querySelector('#owner #channel-name a, ytd-watch-metadata #owner ytd-channel-name a');
+                const nameContainer = ownerEl?.closest('#channel-name, ytd-channel-name');
+                const subText = document.querySelector('#owner #owner-sub-count, ytd-watch-metadata #owner-sub-count');
+                const count = subText?.textContent?.trim();
+                // This runs after every page change, so redrawing a badge that's
+                // already right would set off the next run.
+                if (count && this._el?.textContent === count && this._el.parentNode === nameContainer) return;
                 this._el?.remove();
                 this._el = null;
-
-                const ownerEl = document.querySelector('#owner #channel-name a, ytd-watch-metadata #owner ytd-channel-name a');
-                if (!ownerEl) return;
-
-                const subText = document.querySelector('#owner #owner-sub-count, ytd-watch-metadata #owner-sub-count');
-                if (!subText) return;
-                const count = subText.textContent?.trim();
-                if (!count) return;
+                if (!nameContainer || !count) return;
 
                 const badge = document.createElement('span');
                 badge.className = 'ytkit-sub-count-badge';
@@ -24049,8 +24049,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 badge.setAttribute('aria-label', badge.title);
                 badge.textContent = count;
 
-                const nameContainer = ownerEl.closest('#channel-name, ytd-channel-name');
-                if (nameContainer) nameContainer.appendChild(badge);
+                nameContainer.appendChild(badge);
                 this._el = badge;
             },
 
@@ -24758,6 +24757,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Video Player',
             icon: 'cast',
             _styleElement: null,
+            _checkTimer: null,
             init() {
                 const css = `
                     body.ytkit-adaptive-live ytd-watch-flexy[theater] #columns.ytd-watch-flexy {
@@ -24776,11 +24776,19 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const isWatch = isWatchPagePath();
                     const liveBadge = document.querySelector('.ytp-live-badge');
                     const isLive = isWatch && liveBadge && window.getComputedStyle(liveBadge).display !== 'none';
-                    document.body.classList.toggle('ytkit-adaptive-live', isLive);
+                    document.body.classList.toggle('ytkit-adaptive-live', !!isLive);
                 };
-                addMutationRule(this.id, checkLive);
+                // Asking for the badge's style makes the browser work out the
+                // whole page's, too much to do on every change while it loads.
+                addMutationRule(this.id, () => {
+                    this._checkTimer ||= setTimeout(() => {
+                        this._checkTimer = null;
+                        checkLive();
+                    }, 250);
+                });
             },
             destroy() {
+                clearTimeout(this._checkTimer); this._checkTimer = null;
                 removeMutationRule(this.id);
                 this._styleElement?.remove(); this._styleElement = null;
                 document.body.classList.remove('ytkit-adaptive-live');

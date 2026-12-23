@@ -27,7 +27,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - AI Summary and Transcript Q&A say what went wrong. A rejected key, a model name the service doesn't know, an answer that couldn't be used and a video with no captions each get their own message with the next step. Most of them used to end in the same generic failure.
 - Saved summaries always show their date. A long video title used to push it off the end of the row.
 - Digital Wellbeing's break, daily limit and Shorts cards are fully translated. Parts of them were still in English.
-- Reaction Sender follows YouTube's light and dark chat again, its reactions are big enough to tell apart, and the buttons no longer touch.
+- Reaction Spammer follows YouTube's light and dark chat again, its reactions are big enough to tell apart, and the buttons no longer touch.
 - SponsorBlock's per-channel panel opens in full and stays open while you choose. YouTube's channel row was cutting it down to a sliver, and each choice closed it. The button beside the channel name is in your language too.
 - SponsorBlock marks stay on the progress bar when a video was trimmed after someone submitted them.
 - Subscription Groups' Health panel keeps its count of new videos. It dropped to zero a few seconds after the page opened, while Digest still listed them. Marking everything read from Health also stays in Health now.
@@ -96,6 +96,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - A slider in the settings panel shows the number that's saved, also when you set a higher one in the popup than the slider reaches.
 - The Reset button on a changed setting no longer covers the end of its description in German, French, Spanish and Russian.
 - German messages now say "du" everywhere instead of switching to "Sie" in 187 places, Italian words got their missing accents back, and Chinese uses one form of address. Long dashes are gone from the ten translations.
+- Studio Comments no longer redraws every like button about 28 times a second. That kept the browser working for as long as comments were on the page, and the keyboard lost its place on the button.
+- With a lot of features on, a few that kept redrawing themselves could get a dozen others paused until you opened another video. Live Latency Catch-up, Comment Navigator, Playlist Enhancer and Enhanced Channel Info now leave the page alone when nothing changed, and only the feature causing the trouble gets paused.
 
 ### Changed
 
@@ -104,7 +106,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Every preset lists the settings it changes, on the welcome card and on its own card in Settings. Pressing it again, or Undo, puts your settings back.
 - About 130 setting descriptions now say what you'll see and when to use them, in two sentences or fewer and in all 11 languages. A few settings got plainer names to match: Full Page Loads, Screen Reader Notices and Accent Color on YouTube. The VLC, MPV and Cobalt settings say they need GitHub-Full Profile switched on in the toolbar popup first, and Storage Quota Management lists everything it clears.
 - The messages from the bulk selection bar say in plain words what YouTube was told and what Astra hid.
-- Studio Comments, Watch Page Restyle, the Transcript Sidebar, Reaction Sender and Study/Work Export load only when you turn them on. YouTube pages no longer read 335 KB of code for features you don't use.
+- Studio Comments, Watch Page Restyle, the Transcript Sidebar, Reaction Spammer and Study / Work Export load only when you turn them on. YouTube pages no longer read 335 KB of code for features you don't use.
 
 ## [4.114.0] (2026-12-21)
 

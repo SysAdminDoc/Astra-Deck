@@ -5707,13 +5707,39 @@ __astraDeckRegistry["features/chat-style-comments/index.js"] = function (globalT
 	}
 	const THUMB_ICON_PATH = 'M18.77 11h-4.23l1.52-4.94C16.38 5.03 15.54 4 14.38 4c-.58 0-1.14.24-1.52.65L7.87 10H4v10h2.5S11 21 13.21 21h3.04c1.37 0 2.57-.93 2.88-2.27l1.23-5.35c.4-1.73-.7-3.38-2.59-3.38z';
 	const SVG_NS = 'http://www.w3.org/2000/svg';
+	function paintVoteBadge(badge, comment, translate) {
+		const voteText = comment.querySelector('#vote-count-middle')?.textContent?.trim() || '';
+		const shown = voteText && voteText !== '0' ? voteText : '';
+		const likeLabel = translate('ui_commentLikeBadge', 'Like');
+		const label = shown
+			? translate('ui_commentLikeBadgeCountAriaTpl', '{label}. {count} likes')
+				.replace('{label}', () => likeLabel).replace('{count}', () => shown)
+			: likeLabel;
+		const liked = !!comment.querySelector('#like-button button[aria-pressed="true"]');
+		const count = badge.children[badge.children.length - 1];
+		if (count.textContent !== shown) count.textContent = shown;
+		if (badge.title !== likeLabel) badge.title = likeLabel;
+		if (badge.getAttribute('aria-label') !== label) badge.setAttribute('aria-label', label);
+		if (badge.getAttribute('aria-pressed') !== String(liked)) {
+			badge.classList.toggle('ytkit-liked', liked);
+			badge.setAttribute('aria-pressed', String(liked));
+		}
+	}
+	function syncVoteBadge(comment, translate) {
+		const badge = comment.querySelector('.ytkit-vote-badge');
+		const authorText = badge && comment.querySelector('#author-text');
+		if (authorText && badge.parentNode === authorText.parentNode) {
+			paintVoteBadge(badge, comment, translate);
+			return;
+		}
+		badge?.remove();
+		buildVoteBadge(comment, translate);
+	}
 	function buildVoteBadge(comment, translate) {
 		const doc = comment.ownerDocument;
 		if (!doc) return null;
 		const authorText = comment.querySelector('#author-text');
 		if (!authorText) return null;
-		const voteText = comment.querySelector('#vote-count-middle')?.textContent?.trim() || '';
-		const likeLabel = translate('ui_commentLikeBadge', 'Like');
 		const badge = doc.createElement('span');
 		badge.className = 'ytkit-vote-badge';
 		badge.setAttribute('role', 'button');
@@ -5726,17 +5752,8 @@ __astraDeckRegistry["features/chat-style-comments/index.js"] = function (globalT
 		path.setAttribute('d', THUMB_ICON_PATH);
 		svg.appendChild(path);
 		badge.appendChild(svg);
-		const count = doc.createElement('span');
-		count.textContent = voteText && voteText !== '0' ? voteText : '';
-		badge.appendChild(count);
-		badge.title = likeLabel;
-		badge.setAttribute('aria-label', voteText && voteText !== '0'
-			? translate('ui_commentLikeBadgeCountAriaTpl', '{label}. {count} likes')
-				.replace('{label}', () => likeLabel).replace('{count}', voteText)
-			: likeLabel);
-		const liked = !!comment.querySelector('#like-button button[aria-pressed="true"]');
-		badge.classList.toggle('ytkit-liked', liked);
-		badge.setAttribute('aria-pressed', String(liked));
+		badge.appendChild(doc.createElement('span'));
+		paintVoteBadge(badge, comment, translate);
 		const activate = (event) => {
 			event.stopPropagation();
 			const likeBtn = comment.querySelector('#like-button button, #like-button yt-button-shape button');
@@ -5872,8 +5889,7 @@ __astraDeckRegistry["features/chat-style-comments/index.js"] = function (globalT
 		setDataFlag(comment, 'ytkitPinned', comment.matches?.('[pinned]') || !!comment.querySelector('ytw-pinned-comment-badge-renderer:not([hidden]), ytd-pinned-comment-badge-renderer:not([hidden])'));
 		setDataFlag(comment, 'ytkitHeart', !!comment.querySelector('#creator-heart-button[is-hearted]:not([hidden])'));
 		setDataFlag(comment, 'ytkitLinked', comment.matches?.('[linked]') || !!comment.querySelector('#linked-comment-badge:not([hidden])'));
-		comment.querySelector('.ytkit-vote-badge')?.remove();
-		buildVoteBadge(comment, translate);
+		syncVoteBadge(comment, translate);
 		if (wasStyled && isCommentSurfaceNormalized(comment)) return;
 		normalizeCommentLayoutSurface(comment);
 		normalizeCommentInteractionSurface(comment);
@@ -5973,6 +5989,7 @@ __astraDeckRegistry["features/chat-style-comments/index.js"] = function (globalT
 		const runtime = {
 			_commentSelectionSelectStartHandler: null,
 			_mutationHandler: null,
+			_likeObserver: null,
 			init() {
 				if (!doc || !win || !addRule) return;
 				destroyed = false;
@@ -5993,10 +6010,22 @@ __astraDeckRegistry["features/chat-style-comments/index.js"] = function (globalT
 					});
 				};
 				addRule(featureId, this._mutationHandler);
+				if (typeof win.MutationObserver === 'function' && doc.documentElement) {
+					this._likeObserver = new win.MutationObserver((records) => {
+						if (records.some((record) => record.target.closest?.('#like-button'))) this._mutationHandler?.();
+					});
+					this._likeObserver.observe(doc.documentElement, {
+						attributes: true,
+						attributeFilter: ['aria-pressed'],
+						subtree: true
+					});
+				}
 			},
 			destroy() {
 				destroyed = true;
 				processScheduled = false;
+				this._likeObserver?.disconnect();
+				this._likeObserver = null;
 				if (this._commentSelectionSelectStartHandler && win) {
 					win.removeEventListener('selectstart', this._commentSelectionSelectStartHandler, true);
 					this._commentSelectionSelectStartHandler = null;

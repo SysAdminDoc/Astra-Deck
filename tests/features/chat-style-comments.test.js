@@ -172,6 +172,51 @@ test('chatStyleComments runtime registers and tears down mutation + selection ha
     ]);
 });
 
+test('chatStyleComments follows a like that changes nothing but the button state', () => {
+    // The shared page observer doesn't report aria-pressed, so a like whose
+    // count stays "1.2K" would leave the badge showing the old state.
+    const { mod } = loadModule();
+    const observers = [];
+    let passes = 0;
+    const win = {
+        addEventListener() {},
+        removeEventListener() {},
+        MutationObserver: class {
+            constructor(fn) { this.fn = fn; this.live = false; observers.push(this); }
+            observe(_node, options) { this.live = true; this.options = options; }
+            disconnect() { this.live = false; }
+        }
+    };
+    const frames = [];
+    const runtime = mod.createChatStyleCommentsRuntime({
+        document: {
+            documentElement: {},
+            querySelectorAll(selector) {
+                if (selector === 'ytd-comment-view-model, ytd-comment-renderer') passes += 1;
+                return [];
+            }
+        },
+        window: win,
+        requestAnimationFrame: (fn) => frames.push(fn),
+        addMutationRule() {},
+        removeMutationRule() {}
+    });
+    runtime.init();
+    assert.equal(observers.length, 1);
+    assert.deepEqual(observers[0].options, { attributes: true, attributeFilter: ['aria-pressed'], subtree: true });
+    assert.equal(passes, 1);
+
+    observers[0].fn([{ target: { closest: () => null } }]);
+    assert.equal(frames.length, 0, 'some other toggle on the page must not run a pass');
+
+    observers[0].fn([{ target: { closest: (selector) => (selector === '#like-button' ? {} : null) } }]);
+    frames.splice(0).forEach((fn) => fn());
+    assert.equal(passes, 2, 'a like must repaint the badges');
+
+    runtime.destroy();
+    assert.equal(observers[0].live, false, 'switching the feature off must stop watching');
+});
+
 test('premium interaction CSS targets the kebab-case attributes the dataset flags create', () => {
     const { mod } = loadModule();
     const css = mod.buildPremiumInteractionCss();
@@ -423,7 +468,8 @@ function fakeComment({ vote = '', liked = false, hasLikeButton = true } = {}) {
         if (selector === '.ytkit-vote-badge') return host.children.find(c => c.classList.contains('ytkit-vote-badge')) || null;
         return null;
     };
-    return { host, authorText, likeButton, doc };
+    const recycle = (next) => { vote = next.vote; liked = next.liked; voteEl.textContent = vote; };
+    return { host, authorText, likeButton, doc, recycle };
 }
 
 test('the vote badge is actually built, next to the author name', () => {
@@ -495,17 +541,20 @@ test('a comment with no author anchor yields no badge instead of throwing', () =
     assert.equal(mod.buildVoteBadge(host, (_k, f) => f), null);
 });
 
-test('processComment rebuilds the badge on a recycled comment host', () => {
+test('processComment leaves an unchanged badge alone and repaints it on a recycled comment host', () => {
     const { mod } = loadModule();
-    // YouTube reuses comment hosts as you scroll. A badge left in place would
-    // keep the previous comment's count and its click handler.
+    // Adding or removing a node is a page change, and every page change runs
+    // this pass again: a badge rebuilt each time rebuilt itself forever.
+    // YouTube also reuses comment hosts as you scroll, so a kept badge must
+    // still pick up the new comment's count and liked state.
     const first = fakeComment({ vote: '100' });
     // processComment also runs the two normalize passes, which walk a much
     // wider slice of the comment subtree than the badge does. Hand those a
     // throwaway element so this test stays about the badge; the strict
     // fixture above is what pins the constructor's own selector list.
     const strict = first.host.querySelector;
-    first.host.querySelector = (selector) => strict(selector) || fakeElement(first.doc, 'div');
+    first.host.querySelector = (selector) => strict(selector)
+        || (selector.startsWith('#like-button') ? null : fakeElement(first.doc, 'div'));
     const priorElement = globalThis.Element;
     globalThis.Element = function Element() {};
     Object.defineProperty(globalThis.Element, Symbol.hasInstance, { value: () => true });
@@ -515,11 +564,38 @@ test('processComment rebuilds the badge on a recycled comment host', () => {
         assert.equal(badges.length, 1, 'the first pass must leave exactly one badge');
         assert.equal(badges[0].children.map(c => c.textContent).join(''), '100');
 
+        const count = badges[0].children[badges[0].children.length - 1];
+        let writes = 0;
+        let text = count.textContent;
+        Object.defineProperty(count, 'textContent', { get: () => text, set: (v) => { writes += 1; text = String(v); } });
+        const badgeNow = () => first.host.children.filter(c => c.classList.contains('ytkit-vote-badge'));
         mod.processComment(first.host, { t: (_k, f) => f });
-        const after = first.host.children.filter(c => c.classList.contains('ytkit-vote-badge'));
-        assert.equal(after.length, 1, 'a second pass must not stack a second badge');
-        assert.notEqual(after[0], badges[0],
-            'the badge must be rebuilt, not reused, so a recycled host cannot keep a stale count');
+        assert.equal(badgeNow().length, 1, 'a second pass must not stack a second badge');
+        assert.ok(badgeNow()[0] === badges[0], 'an unchanged comment must keep the badge it has');
+        assert.equal(writes, 0, 'an unchanged count must not be written again');
+
+        first.recycle({ vote: '7', liked: true });
+        mod.processComment(first.host, { t: (_k, f) => f });
+        assert.equal(badgeNow().length, 1);
+        assert.equal(text, '7', 'a recycled host must show the new comment\'s count');
+        assert.equal(badgeNow()[0].getAttribute('aria-pressed'), 'true');
+        assert.equal(badgeNow()[0].classList.contains('ytkit-liked'), true);
+        assert.match(badgeNow()[0].getAttribute('aria-label'), /7/);
+
+        first.recycle({ vote: '0', liked: false });
+        mod.processComment(first.host, { t: (_k, f) => f });
+        assert.equal(text, '', 'a comment nobody liked shows no number');
+        assert.equal(badgeNow()[0].getAttribute('aria-pressed'), 'false');
+        assert.equal(badgeNow()[0].classList.contains('ytkit-liked'), false);
+
+        // YouTube redrew the author row: the badge that sat in it is gone from
+        // that row, so the comment gets a new one beside the new name.
+        const stray = badgeNow()[0];
+        first.authorText.parentNode = fakeElement(first.doc, 'div');
+        first.authorText.parentNode.children.push(first.authorText);
+        mod.processComment(first.host, { t: (_k, f) => f });
+        assert.equal(first.host.children.includes(stray), false, 'the stray badge must go');
+        assert.equal(first.authorText.parentNode.children[1].className, 'ytkit-vote-badge');
     } finally {
         if (priorElement === undefined) delete globalThis.Element;
         else globalThis.Element = priorElement;

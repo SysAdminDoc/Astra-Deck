@@ -13299,6 +13299,25 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 			stopNavigateListener();
 		}
 	}
+	function changesNothing(record) {
+		if (record.type === 'attributes') {
+			return record.oldValue !== undefined
+				&& record.target?.getAttribute?.(record.attributeName) === record.oldValue;
+		}
+		const added = record.addedNodes;
+		const removed = record.removedNodes;
+		if (record.type !== 'childList' || !added?.length || !removed?.length) return false;
+		const textOf = (nodes) => {
+			let text = '';
+			for (const node of nodes) {
+				if (node.nodeType !== 3) return null;
+				text += node.data;
+			}
+			return text;
+		};
+		const before = textOf(removed);
+		return before !== null && before === textOf(added);
+	}
 	function collectAddedElements(records) {
 		const added = [];
 		for (const record of records) {
@@ -13333,7 +13352,7 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 			windowInvocations: 0,
 			windowDurationMs: 0,
 			ownedMutations: 0,
-			windowOwnedMutations: 0,
+			windowOwningInvocations: 0,
 			circuitOpen: false,
 			reason: null,
 			openedAt: null
@@ -13384,7 +13403,8 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 			return;
 		}
 		if (health.windowInvocations >= runtime.mutationRuleMaxInvocations
-			&& (health.kind === 'scoped' || health.windowOwnedMutations > 0)) {
+			&& (health.kind === 'scoped'
+				|| health.windowOwningInvocations * 4 >= runtime.mutationRuleMaxInvocations)) {
 			openMutationRuleCircuit(health, 'window-invocations');
 		}
 	}
@@ -13396,7 +13416,7 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 			health.windowStartedAt = startedAt;
 			health.windowInvocations = 0;
 			health.windowDurationMs = 0;
-			health.windowOwnedMutations = 0;
+			health.windowOwningInvocations = 0;
 		}
 		let error = null;
 		try {
@@ -13406,17 +13426,15 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 		} catch (caught) {
 			error = caught;
 		}
-		const ownedRecords = typeof mutationObserver?.takeRecords === 'function'
-			? mutationObserver.takeRecords()
-			: [];
-		const ownedMutationCount = Array.isArray(ownedRecords) ? ownedRecords.length : 0;
+		const ownedRecords = (mutationObserver?.takeRecords?.() || []).filter((record) => !changesNothing(record));
+		const ownedMutationCount = ownedRecords.length;
 		const elapsedMs = Math.max(0, nowMs() - startedAt);
 		health.invocations += 1;
 		health.durationMs += elapsedMs;
 		health.windowInvocations += 1;
 		health.windowDurationMs += elapsedMs;
 		health.ownedMutations += ownedMutationCount;
-		health.windowOwnedMutations += ownedMutationCount;
+		if (ownedMutationCount > 0) health.windowOwningInvocations += 1;
 		evaluateMutationRuleBudget(health, elapsedMs);
 		if (ownedMutationCount > 0) observerCallback(ownedRecords);
 		if (error) {
@@ -13454,7 +13472,9 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 	}
 	function observerCallback(records) {
 		if (records && records.length) {
-			for (const record of records) pendingMutationRecords.push(record);
+			const changes = records.filter((record) => !changesNothing(record));
+			if (!changes.length) return;
+			for (const record of changes) pendingMutationRecords.push(record);
 			if (pendingMutationRecords.length > PENDING_MUTATION_CAP) {
 				pendingMutationRecords = pendingMutationRecords.slice(-PENDING_MUTATION_CAP);
 			}
@@ -13476,6 +13496,7 @@ __astraDeckRegistry["core/navigation.js"] = function (globalThis, self, window, 
 			childList: true,
 			subtree: true,
 			attributes: true,
+			attributeOldValue: true,
 			attributeFilter: ['theater', 'fullscreen', 'hidden', 'video-id', 'page-subtype']
 		});
 	}

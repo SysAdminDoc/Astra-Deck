@@ -346,6 +346,30 @@
         }
     }
 
+    // The browser reports a write even when it puts back what was already there.
+    // A rule that sets the same label or hidden state on every pass would then
+    // set off its own next pass, and with it every other rule, for as long as
+    // the page is open.
+    function changesNothing(record) {
+        if (record.type === 'attributes') {
+            return record.oldValue !== undefined
+                && record.target?.getAttribute?.(record.attributeName) === record.oldValue;
+        }
+        const added = record.addedNodes;
+        const removed = record.removedNodes;
+        if (record.type !== 'childList' || !added?.length || !removed?.length) return false;
+        const textOf = (nodes) => {
+            let text = '';
+            for (const node of nodes) {
+                if (node.nodeType !== 3) return null;
+                text += node.data;
+            }
+            return text;
+        };
+        const before = textOf(removed);
+        return before !== null && before === textOf(added);
+    }
+
     // Collect newly-added Element nodes from a mutation record batch so scoped
     // rules can selector-match once without each rule walking the tree again.
     function collectAddedElements(records) {
@@ -385,7 +409,7 @@
             windowInvocations: 0,
             windowDurationMs: 0,
             ownedMutations: 0,
-            windowOwnedMutations: 0,
+            windowOwningInvocations: 0,
             circuitOpen: false,
             reason: null,
             openedAt: null
@@ -444,9 +468,12 @@
         // Scoped rules are invoked only for their own selector. Broad rules
         // share every observer batch, so an invocation-only breaker would
         // disable innocent peers during a DOM storm. For broad rules, require
-        // direct synchronous mutation evidence captured via takeRecords().
+        // direct synchronous mutation evidence captured via takeRecords(), and
+        // on a good share of the passes: a rule that added its one button
+        // during the storm didn't cause it.
         if (health.windowInvocations >= runtime.mutationRuleMaxInvocations
-            && (health.kind === 'scoped' || health.windowOwnedMutations > 0)) {
+            && (health.kind === 'scoped'
+                || health.windowOwningInvocations * 4 >= runtime.mutationRuleMaxInvocations)) {
             openMutationRuleCircuit(health, 'window-invocations');
         }
     }
@@ -459,7 +486,7 @@
             health.windowStartedAt = startedAt;
             health.windowInvocations = 0;
             health.windowDurationMs = 0;
-            health.windowOwnedMutations = 0;
+            health.windowOwningInvocations = 0;
         }
         let error = null;
         try {
@@ -474,17 +501,15 @@
         } catch (caught) {
             error = caught;
         }
-        const ownedRecords = typeof mutationObserver?.takeRecords === 'function'
-            ? mutationObserver.takeRecords()
-            : [];
-        const ownedMutationCount = Array.isArray(ownedRecords) ? ownedRecords.length : 0;
+        const ownedRecords = (mutationObserver?.takeRecords?.() || []).filter((record) => !changesNothing(record));
+        const ownedMutationCount = ownedRecords.length;
         const elapsedMs = Math.max(0, nowMs() - startedAt);
         health.invocations += 1;
         health.durationMs += elapsedMs;
         health.windowInvocations += 1;
         health.windowDurationMs += elapsedMs;
         health.ownedMutations += ownedMutationCount;
-        health.windowOwnedMutations += ownedMutationCount;
+        if (ownedMutationCount > 0) health.windowOwningInvocations += 1;
         evaluateMutationRuleBudget(health, elapsedMs);
         if (ownedMutationCount > 0) observerCallback(ownedRecords);
         if (error) {
@@ -531,7 +556,9 @@
 
     function observerCallback(records) {
         if (records && records.length) {
-            for (const record of records) pendingMutationRecords.push(record);
+            const changes = records.filter((record) => !changesNothing(record));
+            if (!changes.length) return;
+            for (const record of changes) pendingMutationRecords.push(record);
             // Drop oldest records when the cap is exceeded — the alternative
             // (unbounded growth) pins detached DOM subtrees for the entire
             // background-tab lifetime and drains in one giant pass on refocus.
@@ -559,6 +586,7 @@
             childList: true,
             subtree: true,
             attributes: true,
+            attributeOldValue: true,
             attributeFilter: ['theater', 'fullscreen', 'hidden', 'video-id', 'page-subtype']
         });
     }

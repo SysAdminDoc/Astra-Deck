@@ -471,6 +471,73 @@ test('mutation-rule circuit isolates a self-triggering rule and resets on naviga
     );
 });
 
+test('writing back what was already there does not count as a page change', () => {
+    const harness = createLongSessionHarness();
+    const { core } = harness;
+    let runs = 0;
+    core.addMutationRule('label-writer', () => { runs += 1; });
+    const observer = harness.sharedMutationObserver();
+    const text = (data) => ({ nodeType: 3, data });
+    const button = { nodeType: 1, getAttribute: (name) => (name === 'hidden' ? '' : null) };
+    const pass = (record) => {
+        const before = runs;
+        observer.emit([record]);
+        harness.flushRaf();
+        return runs - before;
+    };
+    const atStart = runs;
+
+    assert.equal(pass({ type: 'attributes', target: button, attributeName: 'hidden', oldValue: '' }), 0,
+        'hiding a hidden element');
+    assert.equal(pass({ type: 'childList', target: button, addedNodes: [text('20')], removedNodes: [text('20')] }), 0,
+        'setting the same text');
+    assert.equal(runs, atStart);
+
+    assert.equal(pass({ type: 'attributes', target: button, attributeName: 'hidden', oldValue: null }), 1,
+        'hiding a visible element');
+    assert.equal(pass({ type: 'attributes', target: button, attributeName: 'theater', oldValue: '' }), 1,
+        'dropping an attribute');
+    assert.equal(pass({ type: 'childList', target: button, addedNodes: [text('21')], removedNodes: [text('20')] }), 1,
+        'a new count');
+    assert.equal(pass({ type: 'childList', target: button, addedNodes: [text('20')], removedNodes: [] }), 1,
+        'text in an empty element');
+    assert.equal(pass({ type: 'childList', target: button, addedNodes: [], removedNodes: [text('20')] }), 1,
+        'emptying an element');
+    assert.equal(pass({ type: 'childList', target: button, addedNodes: [button], removedNodes: [button] }), 1,
+        'swapping elements');
+});
+
+test('a storm pauses the broad rule that feeds it, not one that changed the page once', () => {
+    const harness = createLongSessionHarness();
+    const { core } = harness;
+    core.configureNavigationRuntime({
+        mutationRuleMaxInvocations: 20,
+        mutationRuleMaxDurationMs: 1000,
+        mutationRuleMaxSingleDurationMs: 1000
+    });
+    const node = () => ({ type: 'childList', addedNodes: [{ nodeType: 1 }], removedNodes: [] });
+    const queue = [];
+    let once = 0;
+    let loops = 0;
+    core.addMutationRule('adds-one-button', () => { once += 1; if (once === 2) queue.push(node()); });
+    core.addMutationRule('redraws-every-pass', () => { loops += 1; queue.push(node()); });
+    const shared = harness.sharedMutationObserver();
+    shared.takeRecords = () => queue.splice(0);
+
+    for (let i = 0; i < 40; i += 1) {
+        shared.emit([node()]);
+        harness.flushRaf();
+    }
+    const open = () => core.getMutationRuleHealthSnapshot().filter((rule) => rule.circuitOpen).map((rule) => rule.featureId);
+    assert.deepEqual(Array.from(open()), ['redraws-every-pass']);
+    const paused = loops;
+    const seen = once;
+    shared.emit([node()]);
+    harness.flushRaf();
+    assert.equal(loops, paused, 'the paused rule must stay quiet');
+    assert.ok(once > seen, 'the other one must keep running');
+});
+
 test('mutation-rule circuit diagnostics stay capped across repeated degraded routes', () => {
     const harness = createLongSessionHarness();
     const { core } = harness;
