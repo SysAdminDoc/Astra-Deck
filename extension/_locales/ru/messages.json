@@ -4110,6 +4110,24 @@
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "Проверять метки ИИ"
   },
+  "feature_hideVideosPassedOverVisits_desc": {
+    "message": "Сколько посещений даётся видео, чтобы привлечь ваше внимание, прежде чем главная перестанет его показывать. Перерыв меньше 30 минут считается одним посещением."
+  },
+  "feature_hideVideosPassedOverVisits_name": {
+    "message": "Посещений до скрытия"
+  },
+  "feature_hideVideosPassedOverVisits_search": {
+    "message": "сколько раз, предел повторов"
+  },
+  "feature_hideVideosPassedOver_desc": {
+    "message": "Скрывает на главной видео, которое было на экране в нескольких разных посещениях, но вы его так и не открыли. Подсчёт хранится на этом устройстве 30 дней. Подписки и поиск не меняются."
+  },
+  "feature_hideVideosPassedOver_name": {
+    "message": "Скрывать пропущенные вами видео"
+  },
+  "feature_hideVideosPassedOver_search": {
+    "message": "одни и те же видео, повторные рекомендации, пропущенные видео, уже видел"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Скрывать карточки, в названии, описании или тексте канала которых есть явные признаки синтетической озвучки. Работает локально, без сети и общей базы."
   },
@@ -6366,6 +6384,18 @@
   },
   "panelTitle": {
     "message": "Настройки"
+  },
+  "passedOverClear": {
+    "message": "Стереть подсчёт"
+  },
+  "passedOverCleared": {
+    "message": "Подсчёт стёрт"
+  },
+  "passedOverCounted": {
+    "message": "Учтено видео"
+  },
+  "passedOverHidden": {
+    "message": "Скрыто на главной"
   },
   "photosensitiveFlashDetected": {
     "message": "Обнаружено мерцание. Плеер затемнён."
@@ -11121,6 +11151,9 @@
   },
   "videoHiderReasonMovie": {
     "message": "фильтр фильмов"
+  },
+  "videoHiderReasonPassedOver": {
+    "message": "вы пропускали его в прошлые посещения"
   },
   "videoHiderReasonPlaylist": {
     "message": "фильтр плейлистов"

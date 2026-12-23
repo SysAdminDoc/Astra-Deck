@@ -31,6 +31,7 @@ const CONVERTED_FILES = Object.freeze([
     'extension/features/subscription-groups/index.js',
     'extension/features/watch-later/index.js',
     'extension/features/other-copies/index.js',
+    'extension/features/passed-over/index.js',
     'extension/features/local-summary/index.js',
     'extension/features/comment-draft/index.js',
     'extension/features/watch-page-restyle/index.js',

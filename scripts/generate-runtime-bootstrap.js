@@ -65,6 +65,7 @@ const LAZY_SETTINGS_MODULES = Object.freeze({
     'features/comment-draft/index.js': ['commentDraft'],
     'features/channel-intro-outro/index.js': ['perChannelIntroOutro'],
     'features/home-feed/index.js': ['hideHomeFeed'],
+    'features/passed-over/index.js': ['hideVideosPassedOver'],
     'features/chat-style-comments/index.js': ['chatStyleComments'],
     'features/watch-page-restyle/index.js': ['watchPageRestyle'],
     'features/transcript-viewer/index.js': ['transcriptViewer'],

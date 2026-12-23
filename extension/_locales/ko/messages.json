@@ -4110,6 +4110,24 @@
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "AI 라벨 조회"
   },
+  "feature_hideVideosPassedOverVisits_desc": {
+    "message": "홈에서 더 이상 보이지 않게 되기 전까지 동영상에 줄 방문 횟수입니다. 30분 안에 다시 보면 한 번의 방문으로 셉니다."
+  },
+  "feature_hideVideosPassedOverVisits_name": {
+    "message": "숨기기까지의 방문 횟수"
+  },
+  "feature_hideVideosPassedOverVisits_search": {
+    "message": "몇 번, 표시 횟수, 반복 한도"
+  },
+  "feature_hideVideosPassedOver_desc": {
+    "message": "서로 다른 방문에서 여러 번 화면에 나왔는데도 열지 않은 동영상을 홈에서 숨깁니다. 횟수는 이 기기에 30일 동안만 저장됩니다. 구독과 검색에는 영향을 주지 않습니다."
+  },
+  "feature_hideVideosPassedOver_name": {
+    "message": "지나친 동영상 숨기기"
+  },
+  "feature_hideVideosPassedOver_search": {
+    "message": "같은 동영상, 반복 추천, 무시한 동영상, 이미 본 추천"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "제목, 설명 또는 채널 텍스트에 합성 내레이션을 나타내는 명확한 표시가 있는 카드를 숨깁니다. 네트워크나 크라우드 데이터베이스 없이 로컬에서 실행됩니다."
   },
@@ -6366,6 +6384,18 @@
   },
   "panelTitle": {
     "message": "설정"
+  },
+  "passedOverClear": {
+    "message": "횟수 지우기"
+  },
+  "passedOverCleared": {
+    "message": "횟수를 지웠습니다"
+  },
+  "passedOverCounted": {
+    "message": "집계된 동영상"
+  },
+  "passedOverHidden": {
+    "message": "홈에서 숨김"
   },
   "photosensitiveFlashDetected": {
     "message": "깜박이는 콘텐츠가 감지되어 플레이어를 어둡게 했습니다."
@@ -11121,6 +11151,9 @@
   },
   "videoHiderReasonMovie": {
     "message": "영화 필터"
+  },
+  "videoHiderReasonPassedOver": {
+    "message": "이전 방문에서 지나친 동영상"
   },
   "videoHiderReasonPlaylist": {
     "message": "재생목록 필터"

@@ -5854,7 +5854,11 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 
         card.appendChild(featureMain);
 
-        const buildControls = { settingsProfiles: buildProfileControls, watchTimeTracker: buildWatchTimeTotals }[f.id]
+        const buildControls = {
+            settingsProfiles: buildProfileControls,
+            watchTimeTracker: buildWatchTimeTotals,
+            hideVideosPassedOver: buildPassedOverTotals
+        }[f.id]
             || (f._RECIPE ? buildPresetChanges : null);
         if (buildControls || typeof f.render === 'function') {
             const custom = buildControls ? buildControls(f) : f.render(card);
@@ -6055,23 +6059,73 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
         return box;
     }
 
+    // Number tiles; each named value is the element to write its text into.
+    function metricTiles(labels) {
+        const tiles = make('div', 'ytkit-selector-health__metrics');
+        const values = {};
+        for (const [name, label] of Object.entries(labels)) {
+            values[name] = make('strong', '');
+            const node = make('div', 'ytkit-selector-health__metric');
+            node.append(values[name], make('span', '', { textContent: label }));
+            tiles.append(node);
+        }
+        return { tiles, values };
+    }
+
+    // Shown as long as there are counts, so they can still be cleared after
+    // the switch is off.
+    function buildPassedOverTotals() {
+        const KEY = 'ytkit-passed-over';
+        const box = make('div', 'ytkit-profiles');
+        const { tiles, values } = metricTiles({
+            counted: t('passedOverCounted', 'Videos counted'),
+            hidden: t('passedOverHidden', 'Kept off Home')
+        });
+        const refresh = () => {
+            const entries = Object.values(storageReadJSON(KEY, {}));
+            const limit = Number(appState.settings.hideVideosPassedOverVisits) || 5;
+            const totals = { counted: entries.length, hidden: entries.filter((entry) => entry?.[0] >= limit).length };
+            box.hidden = appState.settings.hideVideosPassedOver !== true && !entries.length;
+            for (const [name, node] of Object.entries(values)) {
+                const text = totals[name].toLocaleString(globalThis.YTKitCore?.formatLocale?.());
+                if (node.textContent !== text) node.textContent = text;
+            }
+            clear.disabled = !entries.length;
+        };
+        const store = async (counts) => {
+            const result = await storageWrite(KEY, counts, { immediate: true });
+            refresh();
+            globalThis.YTKitFeatures?.passedOver?.current?.refilter();
+            return result?.ok !== false;
+        };
+        const clear = button(t('passedOverClear', 'Forget counts'), async () => {
+            const before = storageReadJSON(KEY, {});
+            if (!await store({})) {
+                showToast(t('videoHiderImportedRulesSaveFailed', "That change wasn't saved. Try again."), '#ef4444');
+                return;
+            }
+            showToast(t('passedOverCleared', 'Counts cleared'), '#22c55e', {
+                duration: 8,
+                action: { text: t('toastActionUndo', 'Undo'), onClick: () => store(before) }
+            });
+        });
+        const actions = make('div', 'ytkit-selector-health__actions');
+        actions.append(clear);
+        box.append(tiles, actions);
+        box._ytkitRefresh = refresh;
+        refresh();
+        return box;
+    }
+
     function buildWatchTimeTotals(tracker) {
         const box = make('div', 'ytkit-profiles');
         box.dataset.followsSetting = 'watchTimeTracker';
         box.hidden = appState.settings.watchTimeTracker !== true;
-        const tiles = make('div', 'ytkit-selector-health__metrics');
-        const tile = (label) => {
-            const value = make('strong', '');
-            const node = make('div', 'ytkit-selector-health__metric');
-            node.append(value, make('span', '', { textContent: label }));
-            tiles.append(node);
-            return value;
-        };
-        const values = {
-            today: tile(t('relativeAgeToday', 'Today')),
-            week: tile(t('watchTimeWeek', 'Last 7 days')),
-            total: tile(t('whaStatAllTime', 'All time'))
-        };
+        const { tiles, values } = metricTiles({
+            today: t('relativeAgeToday', 'Today'),
+            week: t('watchTimeWeek', 'Last 7 days'),
+            total: t('whaStatAllTime', 'All time')
+        });
         const refresh = () => {
             const totals = tracker.totals();
             for (const [span, node] of Object.entries(values)) {

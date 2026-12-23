@@ -514,6 +514,8 @@
     "hideVideosLowSignalMinViews",
     "hideVideosMadeWithAiFilter",
     "hideVideosMadeWithAiLookups",
+    "hideVideosPassedOver",
+    "hideVideosPassedOverVisits",
     "hideVideosShowFilterReason",
     "hideVideosSyntheticNarrationFilter",
     "hideVideosUploadCadenceFilter",

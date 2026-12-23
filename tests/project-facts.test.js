@@ -29,8 +29,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Shop Stickers 511, Hide Recommendation "New" Badges 512, Comment Draft 513, Hide Home Feed 514,
     // and Hide "Most Relevant" in Subscriptions 515,
     // Hide Seek Chip 516, Keep Time While Seeking 517,
-    // Title Font 518.
-    assert.equal(facts.schemaEntries, 518);
+    // Title Font 518,
+    // Hide Videos You Pass Over 519, Visits Before Hiding 520.
+    assert.equal(facts.schemaEntries, 520);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -45,15 +46,17 @@ test('project facts are collected from the shipped source surfaces', () => {
     // channel-intro-outro one (135, 42) and the home-feed one (136, 43). Watch
     // Page Restyle, the transcript sidebar, the reaction sender and the study
     // export moved out of ytkit.js into their own four, and the check for other installed copies is one more (141, 48).
-    assert.equal(facts.runtimeModules, 141);
-    assert.equal(facts.featureModules.length, 48);
+    // The one that counts passed-over videos makes 142, 49.
+    assert.equal(facts.runtimeModules, 142);
+    assert.equal(facts.featureModules.length, 49);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two
     // look presets 311, Restore Deleted Video Titles 312, shorts-controls 314,
     // Comment Draft 315, Hide Home Feed 316, and the 13 rows for settings
-    // only the popup used to show 329, and Title Font 330.
-    assert.equal(facts.featureIds.length, 330);
+    // only the popup used to show 329, Title Font 330,
+    // and Hide Videos You Pass Over with its Visits Before Hiding 332.
+    assert.equal(facts.featureIds.length, 332);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -73,7 +76,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`518` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`520` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

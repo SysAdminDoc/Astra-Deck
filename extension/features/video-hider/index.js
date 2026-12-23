@@ -150,7 +150,8 @@
         'upload-cadence': ['videoHiderReasonUploadCadence', 'the upload-cadence filter'],
         watchedRatio: ['videoHiderReasonWatchedRatio', 'the watched-ratio filter'],
         markedWatched: ['videoHiderReasonMarkedWatched', 'your local watched marker'],
-        predicate: ['videoHiderReasonPredicate', 'your advanced local rule']
+        predicate: ['videoHiderReasonPredicate', 'your advanced local rule'],
+        'passed-over': ['videoHiderReasonPassedOver', 'you passed it over on earlier visits']
     });
 
     function normalizeHeuristicText(value) {
@@ -2924,6 +2925,7 @@
                     const duration = this._extractDuration(element);
                     if (duration > 0 && duration < minDuration) return hideForReason('duration');
                 }
+                if (globalThis.YTKitFeatures?.passedOver?.current?.hides(videoId)) return hideForReason('passed-over');
                 return false;
             },
 
@@ -3113,7 +3115,9 @@
                     this._syncMarkWatchedButton(element, videoId);
                     return;
                 }
-                this._applyVideoHiddenState(element, this._shouldHide(element));
+                const shouldHide = this._shouldHide(element);
+                globalThis.YTKitFeatures?.passedOver?.current?.watch(element, shouldHide ? null : videoId);
+                this._applyVideoHiddenState(element, shouldHide);
                 this._applyMarkedWatchedState(element, appState.settings.markWatchedVideos === true && this._isVideoMarkedWatched(videoId));
                 this._syncQuickHideButton(element, videoId);
                 this._syncMarkWatchedButton(element, videoId);
@@ -3135,6 +3139,7 @@
                     return false;
                 }
                 const shouldHide = this._shouldHide(element);
+                globalThis.YTKitFeatures?.passedOver?.current?.watch(element, shouldHide ? null : videoId);
                 this._applyVideoHiddenState(element, shouldHide);
                 this._applyMarkedWatchedState(element, appState.settings.markWatchedVideos === true && this._isVideoMarkedWatched(videoId));
                 this._syncQuickHideButton(element, videoId);
@@ -3287,6 +3292,12 @@
                 if (!this._settingsChangeRefilters(keys)) return;
                 this._restoreRemovedVideoNodes();
                 this._processAllVideos();
+            },
+            // For the rows of this feature that only hold a number: a slider
+            // moves many times before it settles.
+            _refilterSoon() {
+                clearTimeout(this._refilterTimer);
+                this._refilterTimer = setTimeout(() => this._onSettingsChanged({ key: 'hideVideosThreshold' }), 300);
             },
             _attachSettingsListener() {
                 // A second init without a destroy must not orphan the first handler.

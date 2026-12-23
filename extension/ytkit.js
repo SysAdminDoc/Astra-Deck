@@ -4776,6 +4776,8 @@ const STORAGE_KEYS = Object.freeze({
             hideVideosLowSignalMinAgeDays: 30,
             hideVideosUploadCadenceFilter: false,
             hideVideosUploadCadencePerDay: 5,
+            hideVideosPassedOver: false,
+            hideVideosPassedOverVisits: 5,
             hideVideosHideLive: false,
             hideVideosHideUpcoming: false,
             hidePlannedLivestreams: true,
@@ -12366,7 +12368,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             isSubFeature: true,
             parentId: 'hideVideosFromHome',
             init() {},
-            destroy() {}
+            destroy() { getFeatureById('hideVideosFromHome')?._refilterSoon?.(); }
         },
         {
             id: 'hideVideosLowSignalMinAgeDays',
@@ -12383,7 +12385,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             isSubFeature: true,
             parentId: 'hideVideosFromHome',
             init() {},
-            destroy() {}
+            destroy() { getFeatureById('hideVideosFromHome')?._refilterSoon?.(); }
         },
         {
             id: 'hideVideosUploadCadenceFilter',
@@ -12413,7 +12415,44 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             isSubFeature: true,
             parentId: 'hideVideosFromHome',
             init() {},
-            destroy() {}
+            destroy() { getFeatureById('hideVideosFromHome')?._refilterSoon?.(); }
+        },
+        createLazyFeatureEntry(['features/passed-over/index.js'], () => globalThis.YTKitFeatures?.passedOver?.createPassedOverFeature?.({
+            appState,
+            storageReadJSON,
+            storageWriteJSON,
+            getFeatureById,
+            addNavigateRule,
+            removeNavigateRule,
+            getVideoId,
+            t
+        }), {
+            id: 'hideVideosPassedOver',
+            name: t('feature_hideVideosPassedOver_name', 'Hide Videos You Pass Over'),
+            description: t('feature_hideVideosPassedOver_desc', 'Hides a video from Home after it has been on screen in several separate visits and you never opened it. The counts stay on this device for 30 days. Subscriptions and search aren\'t touched.'),
+            nameKey: 'feature_hideVideosPassedOver_name',
+            descriptionKey: 'feature_hideVideosPassedOver_desc',
+            group: 'Content',
+            icon: 'eye-off',
+            isSubFeature: true,
+            parentId: 'hideVideosFromHome'
+        }),
+        {
+            id: 'hideVideosPassedOverVisits',
+            name: t('feature_hideVideosPassedOverVisits_name', 'Visits Before Hiding'),
+            description: t('feature_hideVideosPassedOverVisits_desc', 'How many visits a video gets to catch your eye before Home stops showing it. Looks less than 30 minutes apart count as one visit.'),
+            nameKey: 'feature_hideVideosPassedOverVisits_name',
+            descriptionKey: 'feature_hideVideosPassedOverVisits_desc',
+            group: 'Content',
+            icon: 'eye-off',
+            type: 'range',
+            min: 2,
+            max: 20,
+            step: 1,
+            isSubFeature: true,
+            parentId: 'hideVideosFromHome',
+            init() {},
+            destroy() { getFeatureById('hideVideosFromHome')?._refilterSoon?.(); }
         },
         {
             id: 'showLocalDownloadButton',
@@ -44728,6 +44767,19 @@ html:not([dark]) #ytkit-settings-panel .ytkit-selector-health__metric span,
 html:not([dark]) #ytkit-settings-panel .ytkit-selector-health__row strong,
 html:not([dark]) #ytkit-settings-panel .ytkit-selector-health__row span {
     color: #334155 !important;
+}
+
+/* The tiles, rows and buttons in a card draw their edges in white. */
+html:not([dark]) #ytkit-settings-panel .ytkit-selector-health__metric,
+html:not([dark]) #ytkit-settings-panel .ytkit-selector-health__row:not([data-state="warn"], [data-state="bad"]),
+html:not([dark]) #ytkit-settings-panel .ytkit-selector-health__btn:not(.ytkit-selector-health__btn--primary) {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+html:not([dark]) #ytkit-settings-panel .ytkit-selector-health__btn:not(.ytkit-selector-health__btn--primary):hover {
+    border-color: #94a3b8;
+    background: #e2e8f0;
 }
 
 html:not([dark]) .ytkit-sb-channel-chip {

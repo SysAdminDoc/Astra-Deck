@@ -15,13 +15,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Two off-by-default switches. One keeps sections open in the old order, one sorts subscribed channels by name. Both work after navigation and leave keyboard focus order intact.
   Complexity: M
 
-- [ ] P2: Hide recommendations you've already passed over
-  Why: Home repeating the same videos drew 2,082 and 733 points in two December threads.
-  Evidence: r/youtube threads 1yka3tj and 1ygkj0p. No code counts how often a card was shown.
-  Touches: `extension/features/video-hider/index.js`, `extension/core/storage.js`, `extension/core/settings-schema.js`, 11 locales.
-  Acceptance: Off by default. A video on screen in a set number of separate visits without a click is hidden from Home. Counts stay local, expire, are capped, and can be cleared. Subscriptions and search aren't touched.
-  Complexity: M
-
 - [ ] P2: Choose where Shorts are hidden
   Why: One switch covers feeds and always exempts search, channels and playlists.
   Evidence: `removeAllShorts` at `extension/ytkit.js:12085`. Control Panel issue 187 (+4).

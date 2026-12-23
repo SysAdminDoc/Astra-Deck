@@ -4110,6 +4110,24 @@
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "Consultar etiquetas de IA"
   },
+  "feature_hideVideosPassedOverVisits_desc": {
+    "message": "Cuántas visitas tiene un vídeo para llamar tu atención antes de que Inicio deje de mostrarlo. Si pasan menos de 30 minutos, cuenta como una sola visita."
+  },
+  "feature_hideVideosPassedOverVisits_name": {
+    "message": "Visitas antes de ocultar"
+  },
+  "feature_hideVideosPassedOverVisits_search": {
+    "message": "cuántas veces, límite de repeticiones"
+  },
+  "feature_hideVideosPassedOver_desc": {
+    "message": "Oculta un vídeo de Inicio cuando ya ha aparecido en pantalla en varias visitas distintas y nunca lo has abierto. Los recuentos se quedan 30 días en este dispositivo. Suscripciones y la búsqueda no cambian."
+  },
+  "feature_hideVideosPassedOver_name": {
+    "message": "Ocultar vídeos que pasas de largo"
+  },
+  "feature_hideVideosPassedOver_search": {
+    "message": "siempre los mismos vídeos, recomendaciones repetidas, vídeos ignorados, ya vistos"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Oculta las tarjetas cuyo título, descripción o texto del canal contienen marcadores explícitos de narración sintética. Se ejecuta en local, sin red ni base de datos colectiva."
   },
@@ -6366,6 +6384,18 @@
   },
   "panelTitle": {
     "message": "Configuración"
+  },
+  "passedOverClear": {
+    "message": "Borrar recuentos"
+  },
+  "passedOverCleared": {
+    "message": "Recuentos borrados"
+  },
+  "passedOverCounted": {
+    "message": "Vídeos contados"
+  },
+  "passedOverHidden": {
+    "message": "Fuera de Inicio"
   },
   "photosensitiveFlashDetected": {
     "message": "Contenido con destellos detectado. Reproductor atenuado."
@@ -11121,6 +11151,9 @@
   },
   "videoHiderReasonMovie": {
     "message": "el filtro de películas"
+  },
+  "videoHiderReasonPassedOver": {
+    "message": "lo pasaste de largo en visitas anteriores"
   },
   "videoHiderReasonPlaylist": {
     "message": "el filtro de listas de reproducción"

@@ -1776,6 +1776,66 @@ test('Watch Time Tracker shows its totals in its own card, live, with a reset th
     });
 });
 
+test('Hide Videos You Pass Over shows its counts in its own card and clears them with an undo', async (t) => {
+    const settings = { hideVideosPassedOver: true, hideVideosPassedOverVisits: 5 };
+    let stored = { aaaaaaaaaaa: [7, 1], bbbbbbbbbbb: [5, 1], ccccccccccc: [4, 1] };
+    const kept = stored;
+    let saves = true;
+    let refilters = 0;
+    const toasts = [];
+    const element = globalThis.Element;
+    const loaded = globalThis.YTKitFeatures;
+    globalThis.Element = class { static [Symbol.hasInstance](value) { return !!value?.tagName; } };
+    globalThis.YTKitFeatures = { ...loaded, passedOver: { current: { refilter: () => { refilters += 1; } } } };
+    t.after(() => {
+        if (element === undefined) delete globalThis.Element; else globalThis.Element = element;
+        if (loaded === undefined) delete globalThis.YTKitFeatures; else globalThis.YTKitFeatures = loaded;
+    });
+    const row = { id: 'hideVideosPassedOver', name: 'Hide Videos You Pass Over', group: 'Content', type: 'checkbox' };
+    await buildRealPanel([row], settings, {
+        deps: {
+            showToast: (text, _color, options) => toasts.push({ text, options }),
+            storageReadJSON: (key, fallback) => (key === 'ytkit-passed-over' ? stored : fallback),
+            storageWrite: async (key, value) => {
+                if (key === 'ytkit-passed-over' && saves) stored = value;
+                return { ok: saves };
+            }
+        },
+        async act(doc, runtime) {
+            const box = doc.querySelectorAll('.ytkit-feature-custom')[0];
+            const shown = () => box.querySelectorAll('strong').map((node) => node.textContent);
+            const clear = box.querySelectorAll('button').find((node) => node.textContent === 'Forget counts');
+            assert.deepEqual(shown(), ['3', '2']);
+
+            settings.hideVideosPassedOverVisits = 4;
+            runtime.updateAllToggleStates();
+            assert.deepEqual(shown(), ['3', '3'], 'the slider moves the second number');
+
+            settings.hideVideosPassedOver = false;
+            runtime.updateAllToggleStates();
+            assert.equal(box.hidden, false, 'counts left behind can still be cleared');
+
+            saves = false;
+            await clear.onclick();
+            assert.deepEqual(shown(), ['3', '3']);
+            assert.match(toasts.at(-1).text, /wasn't saved/);
+            saves = true;
+
+            await clear.onclick();
+            assert.deepEqual(stored, {});
+            assert.equal(box.hidden, true);
+            assert.equal(toasts.at(-1).text, 'Counts cleared');
+            assert.ok(refilters > 0, 'the open feed shows those videos again');
+
+            settings.hideVideosPassedOver = true;
+            await toasts.at(-1).options.action.onClick();
+            assert.equal(stored === kept, true);
+            assert.deepEqual(shown(), ['3', '3']);
+            assert.equal(clear.disabled, false);
+        }
+    });
+});
+
 test('Settings Profiles draws its picker in its own card and keeps a refused name in the box', async (t) => {
     const settings = { settingsProfiles: true };
     const saved = new Map();

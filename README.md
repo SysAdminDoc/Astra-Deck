@@ -59,8 +59,8 @@ The searchable Command Deck covers playback, themes, comments, feed cleanup, dow
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `518` entries across `18` categories |
-| Runtime graph | `141` modules, including `48` peeled feature modules and `330` declared feature IDs |
+| Settings schema | `520` entries across `18` categories |
+| Runtime graph | `142` modules, including `49` peeled feature modules and `332` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -498,7 +498,7 @@ The toolbar popup keeps common toggles, backups, diagnostics, and language selec
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ### Complete settings reference
 
-This generated knowledgebase documents all **513 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
+This generated knowledgebase documents all **515 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
 
 > `Extension only` settings are unavailable in the standalone userscript. `GitHub-full only` settings require a compatible GitHub-full build/profile and any permission shown in the UI. `Deferred apply` means the value is consumed on the next relevant render or navigation rather than rebuilding the current surface immediately.
 
@@ -859,7 +859,7 @@ This generated knowledgebase documents all **513 user-facing settings** in the c
 </details>
 
 <details>
-<summary><strong>Video Hider and content filtering</strong>: 49 settings</summary>
+<summary><strong>Video Hider and content filtering</strong>: 51 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -894,6 +894,8 @@ This generated knowledgebase documents all **513 user-facing settings** in the c
 | <a id="setting-hideVideosLowSignalMinAgeDays"></a><strong>Low-Signal Age Threshold</strong><br><code>hideVideosLowSignalMinAgeDays</code> | How many days a video gets to find viewers before it can be hidden. | Default: <code>30</code><br>Range: <code>0 to 3650</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Since <code>v4.59.1</code> |
 | <a id="setting-hideVideosUploadCadenceFilter"></a><strong>Upload Cadence Filter</strong><br><code>hideVideosUploadCadenceFilter</code> | Hides videos from channels that upload more often than the limit below. It only works on cards that say how often a channel posts. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.59.1</code> |
 | <a id="setting-hideVideosUploadCadencePerDay"></a><strong>Upload Cadence Threshold</strong><br><code>hideVideosUploadCadencePerDay</code> | The most videos a channel can upload in a day before its cards are hidden. | Default: <code>5</code><br>Range: <code>1 to 100</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Since <code>v4.59.1</code> |
+| <a id="setting-hideVideosPassedOver"></a><strong>Hide Videos You Pass Over</strong><br><code>hideVideosPassedOver</code> | Hides a video from Home after it has been on screen in several separate visits and you never opened it. The counts stay on this device for 30 days. Subscriptions and search aren't touched. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-hideVideosPassedOverVisits"></a><strong>Visits Before Hiding</strong><br><code>hideVideosPassedOverVisits</code> | How many visits a video gets to catch your eye before Home stops showing it. Looks less than 30 minutes apart count as one visit. | Default: <code>5</code><br>Range: <code>2 to 20</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-hideVideosHideLive"></a><strong>Hide videos hide live</strong><br><code>hideVideosHideLive</code> | Hides cards identified as currently live streams. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideVideosHideUpcoming"></a><strong>Hide videos hide upcoming</strong><br><code>hideVideosHideUpcoming</code> | Hides scheduled, upcoming, and reminder-driven cards. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hidePlannedLivestreams"></a><strong>Hide Planned Livestreams</strong><br><code>hidePlannedLivestreams</code> | On the Subscriptions page, hide scheduled livestreams and premieres that only show a "Notify me" button. They reappear automatically once they go live. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.50.0</code> |

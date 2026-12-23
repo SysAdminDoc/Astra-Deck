@@ -350,6 +350,7 @@ const STYLE_SOURCES = [
     ['extension/features/comment-draft/index.js', null],
     ['extension/features/channel-intro-outro/index.js', null],
     ['extension/features/home-feed/index.js', null],
+    ['extension/features/passed-over/index.js', null],
     ['extension/features/other-copies/index.js', null],
     ['extension/features/watch-page-restyle/index.js', null],
     ['extension/features/transcript-viewer/index.js', null],

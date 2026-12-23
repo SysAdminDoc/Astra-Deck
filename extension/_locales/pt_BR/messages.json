@@ -4110,6 +4110,24 @@
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "Consultar rótulos de IA"
   },
+  "feature_hideVideosPassedOverVisits_desc": {
+    "message": "Quantas visitas um vídeo tem para chamar sua atenção antes de sumir do Início. Com menos de 30 minutos de intervalo, conta como uma só visita."
+  },
+  "feature_hideVideosPassedOverVisits_name": {
+    "message": "Visitas antes de ocultar"
+  },
+  "feature_hideVideosPassedOverVisits_search": {
+    "message": "quantas vezes, limite de repetições"
+  },
+  "feature_hideVideosPassedOver_desc": {
+    "message": "Oculta do Início um vídeo que já apareceu na tela em várias visitas separadas e que você nunca abriu. As contagens ficam neste dispositivo por 30 dias. Inscrições e pesquisa não mudam."
+  },
+  "feature_hideVideosPassedOver_name": {
+    "message": "Ocultar vídeos que você ignora"
+  },
+  "feature_hideVideosPassedOver_search": {
+    "message": "sempre os mesmos vídeos, recomendações repetidas, vídeos ignorados, já vistos"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Oculta cards cujo título, descrição ou texto do canal contém marcadores explícitos de narração sintética. Funciona localmente, sem rede nem banco de dados coletivo."
   },
@@ -6366,6 +6384,18 @@
   },
   "panelTitle": {
     "message": "Configurações"
+  },
+  "passedOverClear": {
+    "message": "Apagar contagens"
+  },
+  "passedOverCleared": {
+    "message": "Contagens apagadas"
+  },
+  "passedOverCounted": {
+    "message": "Vídeos contados"
+  },
+  "passedOverHidden": {
+    "message": "Fora do Início"
   },
   "photosensitiveFlashDetected": {
     "message": "Conteúdo piscante detectado. Player escurecido."
@@ -11121,6 +11151,9 @@
   },
   "videoHiderReasonMovie": {
     "message": "o filtro de filmes"
+  },
+  "videoHiderReasonPassedOver": {
+    "message": "você o ignorou em visitas anteriores"
   },
   "videoHiderReasonPlaylist": {
     "message": "o filtro de playlists"

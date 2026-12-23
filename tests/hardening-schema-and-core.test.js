@@ -130,11 +130,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Shop Stickers 511, Hide Recommendation "New" Badges 512, Comment Draft 513, Hide Home Feed 514,
     // and Hide "Most Relevant" in Subscriptions 515,
     // Hide Seek Chip 516, Keep Time While Seeking 517,
-    // Title Font 518.
+    // Title Font 518,
+    // Hide Videos You Pass Over 519, Visits Before Hiding 520.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 518,
-        'SETTINGS_SCHEMA must cover all 518 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 520,
+        'SETTINGS_SCHEMA must cover all 520 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

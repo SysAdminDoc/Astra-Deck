@@ -10526,7 +10526,8 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 		'upload-cadence': ['videoHiderReasonUploadCadence', 'the upload-cadence filter'],
 		watchedRatio: ['videoHiderReasonWatchedRatio', 'the watched-ratio filter'],
 		markedWatched: ['videoHiderReasonMarkedWatched', 'your local watched marker'],
-		predicate: ['videoHiderReasonPredicate', 'your advanced local rule']
+		predicate: ['videoHiderReasonPredicate', 'your advanced local rule'],
+		'passed-over': ['videoHiderReasonPassedOver', 'you passed it over on earlier visits']
 	});
 	function normalizeHeuristicText(value) {
 		return String(value || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -12927,6 +12928,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					const duration = this._extractDuration(element);
 					if (duration > 0 && duration < minDuration) return hideForReason('duration');
 				}
+				if (globalThis.YTKitFeatures?.passedOver?.current?.hides(videoId)) return hideForReason('passed-over');
 				return false;
 			},
 			_getPredicateEvaluator() {
@@ -13051,7 +13053,9 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					this._syncMarkWatchedButton(element, videoId);
 					return;
 				}
-				this._applyVideoHiddenState(element, this._shouldHide(element));
+				const shouldHide = this._shouldHide(element);
+				globalThis.YTKitFeatures?.passedOver?.current?.watch(element, shouldHide ? null : videoId);
+				this._applyVideoHiddenState(element, shouldHide);
 				this._applyMarkedWatchedState(element, appState.settings.markWatchedVideos === true && this._isVideoMarkedWatched(videoId));
 				this._syncQuickHideButton(element, videoId);
 				this._syncMarkWatchedButton(element, videoId);
@@ -13070,6 +13074,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					return false;
 				}
 				const shouldHide = this._shouldHide(element);
+				globalThis.YTKitFeatures?.passedOver?.current?.watch(element, shouldHide ? null : videoId);
 				this._applyVideoHiddenState(element, shouldHide);
 				this._applyMarkedWatchedState(element, appState.settings.markWatchedVideos === true && this._isVideoMarkedWatched(videoId));
 				this._syncQuickHideButton(element, videoId);
@@ -13187,6 +13192,10 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				if (!this._settingsChangeRefilters(keys)) return;
 				this._restoreRemovedVideoNodes();
 				this._processAllVideos();
+			},
+			_refilterSoon() {
+				clearTimeout(this._refilterTimer);
+				this._refilterTimer = setTimeout(() => this._onSettingsChanged({ key: 'hideVideosThreshold' }), 300);
 			},
 			_attachSettingsListener() {
 				this._detachSettingsListener();
@@ -22669,7 +22678,11 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 			card.classList.add('ytkit-has-preview');
 		}
 		card.appendChild(featureMain);
-		const buildControls = { settingsProfiles: buildProfileControls, watchTimeTracker: buildWatchTimeTotals }[f.id]
+		const buildControls = {
+			settingsProfiles: buildProfileControls,
+			watchTimeTracker: buildWatchTimeTotals,
+			hideVideosPassedOver: buildPassedOverTotals
+		}[f.id]
 			|| (f._RECIPE ? buildPresetChanges : null);
 		if (buildControls || typeof f.render === 'function') {
 			const custom = buildControls ? buildControls(f) : f.render(card);
@@ -22834,23 +22847,68 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 			...changes.lines.map((text) => make('p', '', { textContent: text })));
 		return box;
 	}
+	function metricTiles(labels) {
+		const tiles = make('div', 'ytkit-selector-health__metrics');
+		const values = {};
+		for (const [name, label] of Object.entries(labels)) {
+			values[name] = make('strong', '');
+			const node = make('div', 'ytkit-selector-health__metric');
+			node.append(values[name], make('span', '', { textContent: label }));
+			tiles.append(node);
+		}
+		return { tiles, values };
+	}
+	function buildPassedOverTotals() {
+		const KEY = 'ytkit-passed-over';
+		const box = make('div', 'ytkit-profiles');
+		const { tiles, values } = metricTiles({
+			counted: t('passedOverCounted', 'Videos counted'),
+			hidden: t('passedOverHidden', 'Kept off Home')
+		});
+		const refresh = () => {
+			const entries = Object.values(storageReadJSON(KEY, {}));
+			const limit = Number(appState.settings.hideVideosPassedOverVisits) || 5;
+			const totals = { counted: entries.length, hidden: entries.filter((entry) => entry?.[0] >= limit).length };
+			box.hidden = appState.settings.hideVideosPassedOver !== true && !entries.length;
+			for (const [name, node] of Object.entries(values)) {
+				const text = totals[name].toLocaleString(globalThis.YTKitCore?.formatLocale?.());
+				if (node.textContent !== text) node.textContent = text;
+			}
+			clear.disabled = !entries.length;
+		};
+		const store = async (counts) => {
+			const result = await storageWrite(KEY, counts, { immediate: true });
+			refresh();
+			globalThis.YTKitFeatures?.passedOver?.current?.refilter();
+			return result?.ok !== false;
+		};
+		const clear = button(t('passedOverClear', 'Forget counts'), async () => {
+			const before = storageReadJSON(KEY, {});
+			if (!await store({})) {
+				showToast(t('videoHiderImportedRulesSaveFailed', "That change wasn't saved. Try again."), '#ef4444');
+				return;
+			}
+			showToast(t('passedOverCleared', 'Counts cleared'), '#22c55e', {
+				duration: 8,
+				action: { text: t('toastActionUndo', 'Undo'), onClick: () => store(before) }
+			});
+		});
+		const actions = make('div', 'ytkit-selector-health__actions');
+		actions.append(clear);
+		box.append(tiles, actions);
+		box._ytkitRefresh = refresh;
+		refresh();
+		return box;
+	}
 	function buildWatchTimeTotals(tracker) {
 		const box = make('div', 'ytkit-profiles');
 		box.dataset.followsSetting = 'watchTimeTracker';
 		box.hidden = appState.settings.watchTimeTracker !== true;
-		const tiles = make('div', 'ytkit-selector-health__metrics');
-		const tile = (label) => {
-			const value = make('strong', '');
-			const node = make('div', 'ytkit-selector-health__metric');
-			node.append(value, make('span', '', { textContent: label }));
-			tiles.append(node);
-			return value;
-		};
-		const values = {
-			today: tile(t('relativeAgeToday', 'Today')),
-			week: tile(t('watchTimeWeek', 'Last 7 days')),
-			total: tile(t('whaStatAllTime', 'All time'))
-		};
+		const { tiles, values } = metricTiles({
+			today: t('relativeAgeToday', 'Today'),
+			week: t('watchTimeWeek', 'Last 7 days'),
+			total: t('whaStatAllTime', 'All time')
+		});
 		const refresh = () => {
 			const totals = tracker.totals();
 			for (const [span, node] of Object.entries(values)) {
@@ -30557,6 +30615,159 @@ __astraDeckRegistry["features/home-feed/index.js"] = function (globalThis, self,
 	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
 	features.homeFeed = surface;
 	if (typeof module !== 'undefined' && module.exports) module.exports = surface;
+})();
+};
+__astraDeckRegistry["features/passed-over/index.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
+'use strict';
+(() => {
+	'use strict';
+	const STORAGE_KEY = 'ytkit-passed-over';
+	const MAX_VIDEOS = 3000;
+	const KEEP_MINUTES = 30 * 24 * 60;
+	const VISIT_GAP_MINUTES = 30;
+	const LOOK_MS = 1000;
+	const VIDEO_ID = /^[\w-]{11}$/;
+	let current = null;
+	function createPassedOverFeature({
+		appState = { settings: {} },
+		storageReadJSON = (_key, fallback) => fallback,
+		storageWriteJSON = () => {},
+		getFeatureById = () => null,
+		addNavigateRule = () => {},
+		removeNavigateRule = () => {},
+		getVideoId = () => null,
+		getPath = () => globalThis.location?.pathname || '',
+		now = () => Date.now(),
+		isPageVisible = () => document.visibilityState === 'visible',
+		IntersectionObserverCtor = globalThis.IntersectionObserver,
+		t = (_key, fallback) => fallback
+	} = {}) {
+		const minuteNow = () => Math.floor(now() / 60000);
+		let lastRaw = null;
+		let counts = new Map();
+		let onHome = false;
+		let seen = new Set();
+		let cards = new WeakMap();
+		let observer = null;
+		function read() {
+			const raw = storageReadJSON(STORAGE_KEY, null);
+			if (raw === lastRaw) return counts;
+			lastRaw = raw;
+			const oldest = minuteNow() - KEEP_MINUTES;
+			counts = new Map(Object.entries(raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {})
+				.filter(([id, entry]) => VIDEO_ID.test(id) && Array.isArray(entry)
+					&& Number.isInteger(entry[0]) && entry[0] > 0
+					&& Number.isInteger(entry[1]) && entry[1] >= oldest));
+			return counts;
+		}
+		function write() {
+			if (counts.size > MAX_VIDEOS) {
+				counts = new Map([...counts].sort((a, b) => b[1][1] - a[1][1]).slice(0, MAX_VIDEOS));
+			}
+			lastRaw = Object.fromEntries(counts);
+			storageWriteJSON(STORAGE_KEY, lastRaw);
+		}
+		function noteLook(id) {
+			if (seen.has(id)) return;
+			seen.add(id);
+			const entry = read().get(id);
+			const minute = minuteNow();
+			if (entry && minute - entry[1] < VISIT_GAP_MINUTES) return;
+			counts.set(id, [(entry?.[0] || 0) + 1, minute]);
+			write();
+		}
+		function noteOpened(id) {
+			if (read().delete(id)) write();
+		}
+		function onLook(entries) {
+			for (const { target, isIntersecting } of entries) {
+				const card = cards.get(target);
+				if (!card) continue;
+				clearTimeout(card.timer);
+				if (!isIntersecting) continue;
+				card.timer = setTimeout(() => {
+					if (onHome && cards.get(target) === card && isPageVisible()) noteLook(card.id);
+				}, LOOK_MS);
+			}
+		}
+		function stopLooking() {
+			observer?.disconnect();
+			observer = null;
+			cards = new WeakMap();
+		}
+		function onNavigate() {
+			const opened = getVideoId();
+			if (opened) noteOpened(opened);
+			onHome = getPath() === '/';
+			seen = new Set();
+			stopLooking();
+			if (onHome && typeof IntersectionObserverCtor === 'function') {
+				observer = new IntersectionObserverCtor(onLook, { threshold: 0.5 });
+			}
+		}
+		const refilter = () => getFeatureById('hideVideosFromHome')?._refilterSoon?.();
+		function catchUp() {
+			if ((getPath() === '/') !== onHome) onNavigate();
+		}
+		const verdicts = Object.freeze({
+			refilter,
+			hides(id) {
+				catchUp();
+				if (!onHome || !id || seen.has(id)) return false;
+				const entry = read().get(id);
+				return !!entry && entry[0] >= Math.max(2, Number(appState.settings.hideVideosPassedOverVisits) || 5)
+					&& minuteNow() - entry[1] >= VISIT_GAP_MINUTES;
+			},
+			watch(element, id) {
+				catchUp();
+				if (!observer) return;
+				const card = cards.get(element);
+				if ((card?.id || '') === (id || '')) return;
+				if (card) {
+					clearTimeout(card.timer);
+					observer.unobserve(element);
+					cards.delete(element);
+				}
+				if (!id) return;
+				cards.set(element, { id, timer: null });
+				observer.observe(element);
+			}
+		});
+		return {
+			id: 'hideVideosPassedOver',
+			name: t('feature_hideVideosPassedOver_name', 'Hide Videos You Pass Over'),
+			description: t('feature_hideVideosPassedOver_desc', 'Hides a video from Home after it has been on screen in several separate visits and you never opened it. The counts stay on this device for 30 days. Subscriptions and search aren\'t touched.'),
+			nameKey: 'feature_hideVideosPassedOver_name',
+			descriptionKey: 'feature_hideVideosPassedOver_desc',
+			group: 'Content',
+			icon: 'eye-off',
+			isSubFeature: true,
+			parentId: 'hideVideosFromHome',
+			init() {
+				current = verdicts;
+				onHome = false;
+				read();
+				if (lastRaw && counts.size < Object.keys(lastRaw).length) write();
+				addNavigateRule('hideVideosPassedOver', onNavigate);
+				refilter();
+			},
+			destroy() {
+				if (current === verdicts) current = null;
+				removeNavigateRule('hideVideosPassedOver');
+				stopLooking();
+				onHome = false;
+				refilter();
+			}
+		};
+	}
+	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
+	features.passedOver = Object.freeze({
+		createPassedOverFeature,
+		get current() { return current; }
+	});
+	if (typeof module !== 'undefined' && module.exports) {
+		module.exports = { createPassedOverFeature };
+	}
 })();
 };
 __astraDeckRegistry["features/other-copies/index.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {

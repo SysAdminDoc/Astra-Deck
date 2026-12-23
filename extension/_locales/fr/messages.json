@@ -4110,6 +4110,24 @@
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "Rechercher les labels IA"
   },
+  "feature_hideVideosPassedOverVisits_desc": {
+    "message": "Le nombre de visites laissées à une vidéo pour attirer votre attention avant que l'accueil cesse de la montrer. À moins de 30 minutes d'écart, c'est une seule visite."
+  },
+  "feature_hideVideosPassedOverVisits_name": {
+    "message": "Visites avant de masquer"
+  },
+  "feature_hideVideosPassedOverVisits_search": {
+    "message": "combien de fois, limite de répétitions"
+  },
+  "feature_hideVideosPassedOver_desc": {
+    "message": "Masque une vidéo de l'accueil quand elle est apparue à l'écran lors de plusieurs visites distinctes sans que vous l'ouvriez. Les décomptes restent 30 jours sur cet appareil. Les abonnements et la recherche ne changent pas."
+  },
+  "feature_hideVideosPassedOver_name": {
+    "message": "Masquer les vidéos que vous ignorez"
+  },
+  "feature_hideVideosPassedOver_search": {
+    "message": "toujours les mêmes vidéos, recommandations répétées, vidéos ignorées, déjà vues"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Masque les cartes dont le titre, la description ou le texte de la chaîne contient des marqueurs explicites de narration synthétique. Fonctionne en local, sans réseau ni base de données collaborative."
   },
@@ -6366,6 +6384,18 @@
   },
   "panelTitle": {
     "message": "Paramètres"
+  },
+  "passedOverClear": {
+    "message": "Effacer les décomptes"
+  },
+  "passedOverCleared": {
+    "message": "Décomptes effacés"
+  },
+  "passedOverCounted": {
+    "message": "Vidéos comptées"
+  },
+  "passedOverHidden": {
+    "message": "Absentes de l'accueil"
   },
   "photosensitiveFlashDetected": {
     "message": "Contenu clignotant détecté. Lecteur assombri."
@@ -11121,6 +11151,9 @@
   },
   "videoHiderReasonMovie": {
     "message": "le filtre des films"
+  },
+  "videoHiderReasonPassedOver": {
+    "message": "vous l'avez ignorée lors de visites précédentes"
   },
   "videoHiderReasonPlaylist": {
     "message": "le filtre des playlists"

@@ -4110,6 +4110,24 @@
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "AI ラベルを照会"
   },
+  "feature_hideVideosPassedOverVisits_desc": {
+    "message": "ホームに表示されなくなるまでに、動画が目に留まる機会を何回の訪問まで与えるかを決めます。30分以内にもう一度見た場合は同じ訪問として数えます。"
+  },
+  "feature_hideVideosPassedOverVisits_name": {
+    "message": "隠すまでの訪問回数"
+  },
+  "feature_hideVideosPassedOverVisits_search": {
+    "message": "何回, 表示回数, 繰り返しの上限"
+  },
+  "feature_hideVideosPassedOver_desc": {
+    "message": "別々の訪問で何度か画面に表示されても開かなかった動画を、ホームで隠します。回数はこのデバイスに30日間だけ保存されます。登録チャンネルと検索には影響しません。"
+  },
+  "feature_hideVideosPassedOver_name": {
+    "message": "見送った動画を隠す"
+  },
+  "feature_hideVideosPassedOver_search": {
+    "message": "同じ動画, 何度も出るおすすめ, 無視した動画, 見飽きた"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "タイトル、説明文、チャンネルのテキストに合成ナレーションを示す明確な表記があるカードを非表示にします。ネットワークやクラウドのデータベースを使わず、ローカルで実行されます。"
   },
@@ -6366,6 +6384,18 @@
   },
   "panelTitle": {
     "message": "設定"
+  },
+  "passedOverClear": {
+    "message": "回数を消去"
+  },
+  "passedOverCleared": {
+    "message": "回数を消去しました"
+  },
+  "passedOverCounted": {
+    "message": "数えた動画"
+  },
+  "passedOverHidden": {
+    "message": "ホームで非表示"
   },
   "photosensitiveFlashDetected": {
     "message": "点滅する内容を検出したため、プレーヤーを暗くしました。"
@@ -11121,6 +11151,9 @@
   },
   "videoHiderReasonMovie": {
     "message": "映画フィルター"
+  },
+  "videoHiderReasonPassedOver": {
+    "message": "以前の訪問で見送った動画"
   },
   "videoHiderReasonPlaylist": {
     "message": "プレイリストフィルター"

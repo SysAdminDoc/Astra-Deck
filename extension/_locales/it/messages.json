@@ -4110,6 +4110,24 @@
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "Cerca etichette IA"
   },
+  "feature_hideVideosPassedOverVisits_desc": {
+    "message": "Quante visite ha un video per attirare la tua attenzione prima che la home smetta di mostrarlo. A meno di 30 minuti di distanza conta come una sola visita."
+  },
+  "feature_hideVideosPassedOverVisits_name": {
+    "message": "Visite prima di nascondere"
+  },
+  "feature_hideVideosPassedOverVisits_search": {
+    "message": "quante volte, limite di ripetizioni"
+  },
+  "feature_hideVideosPassedOver_desc": {
+    "message": "Nasconde un video dalla home quando è già apparso sullo schermo in più visite diverse e non l'hai mai aperto. I conteggi restano su questo dispositivo per 30 giorni. Iscrizioni e ricerca non cambiano."
+  },
+  "feature_hideVideosPassedOver_name": {
+    "message": "Nascondi i video che ignori"
+  },
+  "feature_hideVideosPassedOver_search": {
+    "message": "sempre gli stessi video, consigli ripetuti, video ignorati, già visti"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Nascondi le schede il cui titolo, descrizione o testo del canale contiene indicatori espliciti di narrazione sintetica. Funziona in locale, senza rete né database collettivo."
   },
@@ -6366,6 +6384,18 @@
   },
   "panelTitle": {
     "message": "Impostazioni"
+  },
+  "passedOverClear": {
+    "message": "Cancella i conteggi"
+  },
+  "passedOverCleared": {
+    "message": "Conteggi cancellati"
+  },
+  "passedOverCounted": {
+    "message": "Video contati"
+  },
+  "passedOverHidden": {
+    "message": "Esclusi dalla home"
   },
   "photosensitiveFlashDetected": {
     "message": "Contenuto lampeggiante rilevato. Player oscurato."
@@ -11121,6 +11151,9 @@
   },
   "videoHiderReasonMovie": {
     "message": "il filtro dei film"
+  },
+  "videoHiderReasonPassedOver": {
+    "message": "l'hai ignorato nelle visite precedenti"
   },
   "videoHiderReasonPlaylist": {
     "message": "il filtro delle playlist"

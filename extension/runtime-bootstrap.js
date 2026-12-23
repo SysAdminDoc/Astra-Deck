@@ -181,6 +181,7 @@
         "features/comment-draft/index.js",
         "features/channel-intro-outro/index.js",
         "features/home-feed/index.js",
+        "features/passed-over/index.js",
         "features/other-copies/index.js",
         "features/watch-page-restyle/index.js",
         "features/transcript-viewer/index.js",
@@ -264,6 +265,9 @@
         ],
         "features/home-feed/index.js": [
             "hideHomeFeed"
+        ],
+        "features/passed-over/index.js": [
+            "hideVideosPassedOver"
         ],
         "features/chat-style-comments/index.js": [
             "chatStyleComments"

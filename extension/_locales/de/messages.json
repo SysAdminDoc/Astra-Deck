@@ -4110,6 +4110,24 @@
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "KI-Labels nachschlagen"
   },
+  "feature_hideVideosPassedOverVisits_desc": {
+    "message": "Wie viele Besuche ein Video bekommt, um dir aufzufallen, bevor die Startseite es nicht mehr zeigt. Weniger als 30 Minuten Abstand zählen als ein Besuch."
+  },
+  "feature_hideVideosPassedOverVisits_name": {
+    "message": "Besuche bis zum Ausblenden"
+  },
+  "feature_hideVideosPassedOverVisits_search": {
+    "message": "wie oft, Anzahl, Limit für Wiederholungen"
+  },
+  "feature_hideVideosPassedOver_desc": {
+    "message": "Blendet ein Video auf der Startseite aus, wenn es bei mehreren getrennten Besuchen zu sehen war und du es nie geöffnet hast. Die Zählung bleibt 30 Tage auf diesem Gerät. Abos und Suche bleiben unberührt."
+  },
+  "feature_hideVideosPassedOver_name": {
+    "message": "Übergangene Videos ausblenden"
+  },
+  "feature_hideVideosPassedOver_search": {
+    "message": "immer dieselben Videos, schon gesehen, wiederholte Empfehlungen, ignorierte Videos"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "Blendet Karten aus, deren Titel, Beschreibung oder Kanaltext eindeutige Marker für synthetische Sprecherstimmen enthält. Läuft lokal, ohne Netzwerk und ohne Community-Datenbank."
   },
@@ -6366,6 +6384,18 @@
   },
   "panelTitle": {
     "message": "Einstellungen"
+  },
+  "passedOverClear": {
+    "message": "Zählung löschen"
+  },
+  "passedOverCleared": {
+    "message": "Zählung gelöscht"
+  },
+  "passedOverCounted": {
+    "message": "Gezählte Videos"
+  },
+  "passedOverHidden": {
+    "message": "Auf der Startseite ausgeblendet"
   },
   "photosensitiveFlashDetected": {
     "message": "Blinkende Inhalte erkannt. Player abgedunkelt."
@@ -11121,6 +11151,9 @@
   },
   "videoHiderReasonMovie": {
     "message": "der Filmfilter"
+  },
+  "videoHiderReasonPassedOver": {
+    "message": "du hast es bei früheren Besuchen übergangen"
   },
   "videoHiderReasonPlaylist": {
     "message": "der Playlist-Filter"

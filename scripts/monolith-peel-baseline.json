@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "recordedAt": "2026-12-23",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 282,
-  "featureModuleCount": 48,
+  "inlineOnlyFeatureIdCount": 283,
+  "featureModuleCount": 49,
   "inlineOnlyFeatureIds": [
     "abLoop",
     "actionToasts",
@@ -134,6 +134,7 @@
     "hideVideosLowSignalMinViews",
     "hideVideosMadeWithAiFilter",
     "hideVideosMadeWithAiLookups",
+    "hideVideosPassedOverVisits",
     "hideVideosSyntheticNarrationFilter",
     "hideVideosUploadCadenceFilter",
     "hideVideosUploadCadencePerDay",

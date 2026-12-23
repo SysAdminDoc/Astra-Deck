@@ -4110,6 +4110,24 @@
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "查询 AI 标签"
   },
+  "feature_hideVideosPassedOverVisits_desc": {
+    "message": "一个视频有多少次访问的机会引起你的注意，之后首页就不再显示它。间隔不到 30 分钟算同一次访问。"
+  },
+  "feature_hideVideosPassedOverVisits_name": {
+    "message": "隐藏前的访问次数"
+  },
+  "feature_hideVideosPassedOverVisits_search": {
+    "message": "多少次, 出现次数, 重复上限"
+  },
+  "feature_hideVideosPassedOver_desc": {
+    "message": "某个视频在多次不同的访问中都出现在屏幕上而你从未打开，首页就不再显示它。计数只在此设备上保留 30 天。订阅内容和搜索不受影响。"
+  },
+  "feature_hideVideosPassedOver_name": {
+    "message": "隐藏你一再略过的视频"
+  },
+  "feature_hideVideosPassedOver_search": {
+    "message": "重复推荐, 老是同样的视频, 忽略的视频, 看过的推荐"
+  },
   "feature_hideVideosSyntheticNarrationFilter_desc": {
     "message": "隐藏标题、描述或频道文字中含有明确合成旁白标记的卡片。在本地运行，不使用网络或众包数据库。"
   },
@@ -6366,6 +6384,18 @@
   },
   "panelTitle": {
     "message": "设置"
+  },
+  "passedOverClear": {
+    "message": "清除计数"
+  },
+  "passedOverCleared": {
+    "message": "计数已清除"
+  },
+  "passedOverCounted": {
+    "message": "已计数的视频"
+  },
+  "passedOverHidden": {
+    "message": "不在首页显示"
   },
   "photosensitiveFlashDetected": {
     "message": "检测到闪烁内容，已调暗播放器。"
@@ -11121,6 +11151,9 @@
   },
   "videoHiderReasonMovie": {
     "message": "电影过滤器"
+  },
+  "videoHiderReasonPassedOver": {
+    "message": "你在之前的访问中略过了它"
   },
   "videoHiderReasonPlaylist": {
     "message": "播放列表过滤器"
