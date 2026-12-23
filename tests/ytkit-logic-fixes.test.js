@@ -819,6 +819,8 @@ test('perChannelSpeed keys dotted handles separately and retries a slow apply', 
     assert.equal('https://www.youtube.com/@alpha/featured'.match(pattern)[0], '@alpha',
         'a suffixed owner link must still resolve to the bare handle');
     assert.equal('https://www.youtube.com/channel/UCabc-123'.match(pattern)[0], 'channel/UCabc-123');
+    assert.equal('https://www.youtube.com/@%E6%97%A5%E6%9C%AC?x=1'.match(pattern)[0], '@%E6%97%A5%E6%9C%AC',
+        'a handle in another script has a key too');
 
     // A single unvalidated read three seconds in gave up silently on slow
     // metadata; the apply now uses the retry ladder persistentSpeed uses.

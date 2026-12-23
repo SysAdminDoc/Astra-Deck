@@ -29,6 +29,10 @@ test('channelSettingsKey normalises every owner-link shape to one key', () => {
     assert.equal(channelSettingsKey('/channel/UC123abc'), 'UC123abc');
     assert.equal(channelSettingsKey('/channel/UC123abc/videos'), 'UC123abc');
     assert.equal(channelSettingsKey('/watch?v=abc12345678'), '');
+    // A handle in another script, as the link spells it and as it reads.
+    assert.equal(channelSettingsKey('/@%E6%97%A5%E6%9C%AC%E8%AA%9E'), '/@日本語');
+    assert.equal(channelSettingsKey('/@日本語/videos'), '/@日本語');
+    assert.equal(channelSettingsKey('/@100%'), '/@100%', 'a stray percent sign is kept as it is');
     assert.equal(channelSettingsKey(''), '');
     assert.equal(channelSettingsKey(null), '');
 });

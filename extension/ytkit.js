@@ -18645,7 +18645,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // owns its own `ytkit-channel-speeds` store rather than sharing
                 // a key with another surface, so adopting that format would
                 // silently orphan every speed users have already saved.
-                return document.querySelector('ytd-watch-metadata ytd-channel-name a, #owner a, ytd-video-owner-renderer a')?.href?.match(/@[\w.-]+|channel\/[\w-]+/)?.[0] || null;
+                return document.querySelector('ytd-watch-metadata ytd-channel-name a, #owner a, ytd-video-owner-renderer a')?.href?.match(/@[^/?#]+|channel\/[\w-]+/)?.[0] || null;
             },
 
             _getSpeeds() { return StorageManager.get(this._storageKey, {}); },

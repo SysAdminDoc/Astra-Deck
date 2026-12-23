@@ -146,8 +146,10 @@
         if (!href) return '';
         const byId = href.match(/\/channel\/([A-Za-z0-9_-]+)/);
         if (byId) return byId[1];
-        const byHandle = href.match(/\/(@[A-Za-z0-9._-]+)/);
-        return byHandle ? '/' + byHandle[1] : '';
+        // A handle can be in any script, and a link spells those as %E3%83...,
+        // so matching Latin letters alone left those channels without a key.
+        const byHandle = href.match(/\/@[^/?#\s]+/)?.[0] || '';
+        try { return decodeURIComponent(byHandle); } catch { return byHandle; }
     }
 
     Object.assign(core, {
