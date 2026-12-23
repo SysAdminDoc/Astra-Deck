@@ -27,8 +27,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Anti-Translate channel exception list 506, the two look presets 508,
     // and Restore Deleted Video Titles 509, Stop Shorts Looping + Hide Shorts
     // Shop Stickers 511, Hide Recommendation "New" Badges 512, Comment Draft 513, Hide Home Feed 514,
-    // and Hide "Most Relevant" in Subscriptions 515.
-    assert.equal(facts.schemaEntries, 515);
+    // and Hide "Most Relevant" in Subscriptions 515,
+    // Hide Seek Chip 516, Keep Time While Seeking 517.
+    assert.equal(facts.schemaEntries, 517);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -71,7 +72,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`515` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`517` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

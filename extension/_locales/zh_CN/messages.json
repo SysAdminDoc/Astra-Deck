@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "隐藏搜索侧边栏"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "隐藏用键盘快进或快退时在进度条上出现的“+5”或“-10”小气泡。"
+  },
+  "feature_hideSeekChip_name": {
+    "message": "隐藏跳转气泡"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "+5 气泡, 快进提示, 方向键, 跳转提示"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "隐藏覆盖在 YouTube Shorts 上的商店贴纸、推广披露标签和商品卡片。"
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "跳到最多重播"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "用键盘快进或快退时，让时间、按钮和全屏标题继续显示在播放器上。YouTube 会把它们隐藏到你停下为止。"
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "跳转时保留时间"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "时间消失, 快进时控件隐藏, 方向键"
   },
   "feature_keyMoments_desc": {
     "message": "在进度条上以彩色段落高亮章节标记，方便快速视觉导航"

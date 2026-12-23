@@ -22,13 +22,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: A title-only font choice with Roboto, system and the existing readable stack, applied to feed cards, the watch title and the sidebar.
   Complexity: S
 
-- [ ] P2: Hide the seek chip and keep the time visible while seeking
-  Why: The new chip covers the picture, and the clock disappears just when it's needed.
-  Evidence: `.ytp-unified-seek-wrapper` was on every watch page checked. Control Panel issue 392.
-  Touches: `extension/ytkit.js`, `extension/core/settings-schema.js`, 11 locales, a player fixture.
-  Acceptance: One switch hides the chip, one keeps the time and title on screen during a seek. Both work in fullscreen.
-  Complexity: S
-
 - [ ] P2: Add a "New since your last version" filter
   Why: Updates add settings nobody hears about.
   Evidence: All 513 settings carry a `since` version that no screen reads. FrankerFaceZ marks unseen settings the same way.

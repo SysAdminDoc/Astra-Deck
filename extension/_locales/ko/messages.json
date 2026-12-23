@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "검색 사이드바 숨기기"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "키보드로 앞뒤로 건너뛸 때 진행 표시줄을 따라 나오는 \"+5\"나 \"-10\" 말풍선을 숨깁니다."
+  },
+  "feature_hideSeekChip_name": {
+    "message": "건너뛰기 말풍선 숨기기"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "+5 말풍선, 탐색 표시, 화살표 키, 빨리 감기 표시"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "YouTube Shorts 위에 표시되는 쇼핑 스티커, 광고 표시 태그 및 제품 카드를 숨깁니다."
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "가장 많이 다시 본 구간으로 이동"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "키보드로 건너뛰는 동안에도 시간, 버튼, 전체 화면 제목을 플레이어에 그대로 둡니다. YouTube는 멈출 때까지 이를 숨깁니다."
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "건너뛸 때 시간 계속 표시"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "시간이 사라짐, 탐색 중 컨트롤 숨김, 화살표 키"
   },
   "feature_keyMoments_desc": {
     "message": "빠른 시각적 탐색을 위해 진행 표시줄에 챕터 마커를 색상 세그먼트로 강조 표시"

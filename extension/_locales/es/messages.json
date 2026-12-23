@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "Ocultar barra lateral de búsqueda"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "Oculta la burbuja pequeña con «+5» o «-10» que se mueve por la barra de progreso cuando saltas con el teclado."
+  },
+  "feature_hideSeekChip_name": {
+    "message": "Ocultar la burbuja de salto"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "burbuja +5, indicador de salto, flechas del teclado"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Oculta los stickers de Shop, avisos comerciales y tarjetas de productos superpuestas en YouTube Shorts."
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "Saltar al momento más repetido"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "Mantiene en el reproductor el tiempo, los botones y el título de pantalla completa mientras saltas con el teclado. YouTube los oculta hasta que paras."
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "Mantener el tiempo al saltar"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "desaparece el tiempo, controles ocultos al adelantar, flechas del teclado"
   },
   "feature_keyMoments_desc": {
     "message": "Resalta marcadores de capítulos en la barra de progreso con segmentos de color para navegación visual rápida"

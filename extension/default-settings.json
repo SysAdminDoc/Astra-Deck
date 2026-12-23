@@ -644,6 +644,8 @@
   "searchHideWatchedRecommended": false,
   "removeScrubber": false,
   "softBottomGradient": false,
+  "hideSeekChip": false,
+  "keepControlsWhileSeeking": false,
   "hideCommentComposer": false,
   "hideCommentReplyButton": false,
   "uiFontFamily": "default",

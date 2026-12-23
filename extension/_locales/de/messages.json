@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "Such-Seitenleiste ausblenden"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "Blendet die kleine Blase mit „+5“ oder „-10“ aus, die beim Springen per Tastatur auf der Fortschrittsleiste mitläuft."
+  },
+  "feature_hideSeekChip_name": {
+    "message": "Sprung-Anzeige ausblenden"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "+5-Blase, Anzeige beim Spulen, Pfeiltasten-Einblendung"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Blendet Shop-Sticker, Hinweistags und Produktkarten aus, die über YouTube Shorts eingeblendet werden."
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "Zum meistwiederholten Moment springen"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "Lässt Zeit, Schaltflächen und den Titel im Vollbild im Player stehen, während du per Tastatur springst. YouTube blendet sie sonst aus, bis du aufhörst."
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "Zeit beim Springen anzeigen"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "Uhrzeit verschwindet, Zeit beim Spulen weg, Steuerung verschwindet"
   },
   "feature_keyMoments_desc": {
     "message": "Hebt Kapitelmarkierungen auf dem Fortschrittsbalken mit farbigen Segmenten für schnelle visuelle Navigation hervor"

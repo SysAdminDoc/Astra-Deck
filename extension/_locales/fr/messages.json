@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "Masquer la barre latérale de recherche"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "Masque la petite bulle « +5 » ou « -10 » qui suit la barre de progression quand vous avancez ou reculez au clavier."
+  },
+  "feature_hideSeekChip_name": {
+    "message": "Masquer la bulle de saut"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "bulle +5, indicateur de saut, flèches du clavier"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Masque les stickers Shop, mentions commerciales et fiches produits superposées sur YouTube Shorts."
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "Aller au moment le plus revu"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "Garde le temps, les boutons et le titre en plein écran sur le lecteur pendant que vous avancez ou reculez au clavier. YouTube les efface jusqu'à ce que vous arrêtiez."
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "Garder le temps pendant les sauts"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "le temps disparaît, commandes masquées en avançant, flèches du clavier"
   },
   "feature_keyMoments_desc": {
     "message": "Met en surbrillance les marqueurs de chapitres sur la barre de progression avec des segments colorés pour une navigation visuelle rapide"

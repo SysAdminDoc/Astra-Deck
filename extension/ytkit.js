@@ -5225,6 +5225,8 @@ const STORAGE_KEYS = Object.freeze({
             hideOwnAvatar: false,
             removeScrubber: false,
             softBottomGradient: false,
+            hideSeekChip: false,
+            keepControlsWhileSeeking: false,
             hideCommentComposer: false,
             hideCommentReplyButton: false,
             hideSearchSidebar: false,
@@ -8941,6 +8943,16 @@ const STORAGE_KEYS = Object.freeze({
             '.ytp-scrubber-container { display: none !important; }'),
         cssFeature('softBottomGradient', 'Soften Bottom Gradient', 'Reduce the dark gradient behind the player control bar', 'Watch Page', 'gauge',
             '.ytp-gradient-bottom { opacity: 0.45 !important; }'),
+        // The chip rides on the scrubber and YouTube clears the round handle
+        // while it's up, so the handle has to come back with the chip gone.
+        cssFeature('hideSeekChip', 'Hide Seek Chip', 'Hides the small "+5" or "-10" bubble that rides along the progress bar when you skip with the keyboard.', 'Watch Page', 'circle-off',
+            `.ytp-unified-seek-wrapper { display: none !important; }
+            #movie_player.ytp-unified-seek-active .ytp-scrubber-button:not(.ytp-decorated-scrubber-container *) { background-color: var(--yt-sys-color-baseline--static-brand-red, #f03); }`),
+        // YouTube fades everything but the progress bar for the length of a
+        // keyboard skip. .ytp-gradient-top takes no clicks even when it shows.
+        cssFeature('keepControlsWhileSeeking', 'Keep Time While Seeking', 'Keeps the time, the buttons and the full-screen title on the player while you skip with the keyboard. YouTube fades them out until you stop.', 'Watch Page', 'clock',
+            `.ytp-unified-seek-hide-controls :is(.ytp-chrome-controls, .ytp-chrome-top, .ytp-chrome-top-buttons, .ytp-fullscreen-metadata, .ytp-fullscreen-quick-actions, .ytp-playlist-menu-button, .ytp-cards-button) { opacity: 1 !important; pointer-events: auto !important; }
+            .ytp-unified-seek-hide-controls .ytp-gradient-top { opacity: 1 !important; }`),
         cssFeature('hideCommentComposer', 'Hide Comment Composer', 'Remove the "Add a comment" text field above comments', 'Comments', 'message-square-off',
             'ytd-comments#comments ytd-comment-simplebox-renderer'),
         cssFeature('hideCommentReplyButton', 'Hide Comment Reply Button', 'Remove the Reply button on individual comments', 'Comments', 'reply',

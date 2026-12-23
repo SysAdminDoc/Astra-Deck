@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "إخفاء الشريط الجانبي للبحث"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "يخفي الفقاعة الصغيرة \"+5\" أو \"-10\" التي تتحرك على شريط التقدم عند التخطي بلوحة المفاتيح."
+  },
+  "feature_hideSeekChip_name": {
+    "message": "إخفاء فقاعة التخطي"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "فقاعة +5، مؤشر التخطي، مفاتيح الأسهم"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "إخفاء ملصقات المتجر وعلامات الإفصاح وبطاقات المنتجات المعروضة فوق YouTube Shorts."
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "الانتقال إلى الأكثر إعادة للتشغيل"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "يُبقي الوقت والأزرار وعنوان ملء الشاشة ظاهرة في المشغّل أثناء التخطي بلوحة المفاتيح. يخفيها YouTube حتى تتوقف."
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "إبقاء الوقت ظاهراً عند التخطي"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "اختفاء الوقت، اختفاء عناصر التحكم عند التقديم، مفاتيح الأسهم"
   },
   "feature_keyMoments_desc": {
     "message": "تمييز علامات الفصول على شريط التقدم بشرائح ملونة للتنقل البصري السريع"

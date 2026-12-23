@@ -128,11 +128,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // makes it 506, the Astra Look and Classic YouTube presets 508, and
     // Restore Deleted Video Titles 509, Stop Shorts Looping and Hide Shorts
     // Shop Stickers 511, Hide Recommendation "New" Badges 512, Comment Draft 513, Hide Home Feed 514,
-    // and Hide "Most Relevant" in Subscriptions 515.
+    // and Hide "Most Relevant" in Subscriptions 515,
+    // Hide Seek Chip 516, Keep Time While Seeking 517.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 515,
-        'SETTINGS_SCHEMA must cover all 515 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 517,
+        'SETTINGS_SCHEMA must cover all 517 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

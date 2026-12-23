@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "Nascondi barra laterale della ricerca"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "Nasconde il piccolo fumetto con \"+5\" o \"-10\" che scorre sulla barra di avanzamento quando salti con la tastiera."
+  },
+  "feature_hideSeekChip_name": {
+    "message": "Nascondi il fumetto del salto"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "fumetto +5, indicatore di salto, tasti freccia"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Nasconde adesivi Shop, etichette promozionali e schede prodotto sovrapposte agli YouTube Shorts."
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "Vai al momento più rivisto"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "Lascia nel player il tempo, i pulsanti e il titolo a schermo intero mentre salti con la tastiera. YouTube li fa sparire finché non ti fermi."
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "Mantieni il tempo durante i salti"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "il tempo sparisce, controlli nascosti andando avanti, tasti freccia"
   },
   "feature_keyMoments_desc": {
     "message": "Evidenzia i marcatori dei capitoli sulla barra di avanzamento con segmenti colorati per una navigazione visiva rapida"

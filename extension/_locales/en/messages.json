@@ -4039,6 +4039,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "Hide Search Sidebar"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "Hides the small \"+5\" or \"-10\" bubble that rides along the progress bar when you skip with the keyboard."
+  },
+  "feature_hideSeekChip_name": {
+    "message": "Hide Seek Chip"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "+5 bubble, skip bubble, arrow key overlay, seek indicator"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Hide Shop stickers, disclosure tags, and product cards overlaid on YouTube Shorts."
   },
@@ -4176,6 +4185,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "Jump to Most Replayed"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "Keeps the time, the buttons and the full-screen title on the player while you skip with the keyboard. YouTube fades them out until you stop."
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "Keep Time While Seeking"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "clock disappears, time hidden while seeking, controls vanish on arrow key"
   },
   "feature_keyMoments_desc": {
     "message": "Highlights chapter markers on the progress bar with colored segments for quick visual navigation"

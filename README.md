@@ -59,7 +59,7 @@ The searchable Command Deck covers playback, themes, comments, feed cleanup, dow
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `515` entries across `18` categories |
+| Settings schema | `517` entries across `18` categories |
 | Runtime graph | `140` modules, including `47` peeled feature modules and `329` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -498,7 +498,7 @@ The toolbar popup keeps common toggles, backups, diagnostics, and language selec
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ### Complete settings reference
 
-This generated knowledgebase documents all **510 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
+This generated knowledgebase documents all **512 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
 
 > `Extension only` settings are unavailable in the standalone userscript. `GitHub-full only` settings require a compatible GitHub-full build/profile and any permission shown in the UI. `Deferred apply` means the value is consumed on the next relevant render or navigation rather than rebuilding the current surface immediately.
 
@@ -634,7 +634,7 @@ This generated knowledgebase documents all **510 user-facing settings** in the c
 </details>
 
 <details>
-<summary><strong>Watch page and player controls</strong>: 76 settings</summary>
+<summary><strong>Watch page and player controls</strong>: 78 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -714,6 +714,8 @@ This generated knowledgebase documents all **510 user-facing settings** in the c
 | <a id="setting-chapterJumpButtons"></a><strong>Chapter Jump Buttons</strong><br><code>chapterJumpButtons</code> | Prev/Next chapter buttons in the player right-controls, so you can skip to the previous or next chapter | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-removeScrubber"></a><strong>Hide Scrubber Handle</strong><br><code>removeScrubber</code> | Remove the round scrubber handle from the video progress bar | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
 | <a id="setting-softBottomGradient"></a><strong>Soften Bottom Gradient</strong><br><code>softBottomGradient</code> | Reduce the dark gradient behind the player control bar | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
+| <a id="setting-hideSeekChip"></a><strong>Hide Seek Chip</strong><br><code>hideSeekChip</code> | Hides the small "+5" or "-10" bubble that rides along the progress bar when you skip with the keyboard. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-keepControlsWhileSeeking"></a><strong>Keep Time While Seeking</strong><br><code>keepControlsWhileSeeking</code> | Keeps the time, the buttons and the full-screen title on the player while you skip with the keyboard. YouTube fades them out until you stop. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 
 </details>
 

@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "Скрыть боковую панель поиска"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "Скрывает маленькую метку «+5» или «-10», которая движется по полосе прогресса при перемотке с клавиатуры."
+  },
+  "feature_hideSeekChip_name": {
+    "message": "Скрыть метку перемотки"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "метка +5, индикатор перемотки, клавиши со стрелками"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Скрывает стикеры Shop, рекламные метки и карточки товаров поверх YouTube Shorts."
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "Перейти к самому повторяемому моменту"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "Оставляет в плеере время, кнопки и название в полноэкранном режиме, пока вы перематываете с клавиатуры. YouTube прячет их, пока вы не остановитесь."
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "Показывать время при перемотке"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "время пропадает, кнопки исчезают при перемотке, клавиши со стрелками"
   },
   "feature_keyMoments_desc": {
     "message": "Подсвечивает маркеры глав на полосе прогресса цветными сегментами для быстрой визуальной навигации"

@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "検索サイドバーを非表示"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "キーボードで早送りや巻き戻しをしたときに、プログレスバー上に出る「+5」や「-10」の小さな吹き出しを非表示にします。"
+  },
+  "feature_hideSeekChip_name": {
+    "message": "シーク時の吹き出しを非表示"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "+5の表示, シーク表示, 矢印キー, 早送り表示"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "YouTube ショート上に重ねて表示されるショップステッカーや商品カードを非表示にします。"
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "最も再生された場面へジャンプ"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "キーボードで早送りや巻き戻しをしている間も、時間、ボタン、全画面のタイトルをプレーヤーに残します。YouTubeでは操作をやめるまで消えてしまいます。"
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "シーク中も時間を表示"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "時間が消える, シーク中に操作が消える, 矢印キー"
   },
   "feature_keyMoments_desc": {
     "message": "プログレスバー上のチャプターマーカーを色分けしたセグメントでハイライトし、素早い視覚ナビゲーションを実現"

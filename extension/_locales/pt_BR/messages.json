@@ -4020,6 +4020,15 @@
   "feature_hideSearchSidebar_name": {
     "message": "Ocultar Barra Lateral da Pesquisa"
   },
+  "feature_hideSeekChip_desc": {
+    "message": "Oculta o balãozinho com \"+5\" ou \"-10\" que acompanha a barra de progresso quando você pula com o teclado."
+  },
+  "feature_hideSeekChip_name": {
+    "message": "Ocultar balão de salto"
+  },
+  "feature_hideSeekChip_search": {
+    "message": "balão +5, indicador de salto, setas do teclado"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Oculta adesivos Shop, avisos comerciais e cartões de produtos sobrepostos aos YouTube Shorts."
   },
@@ -4157,6 +4166,15 @@
   },
   "feature_jumpToMostReplayed_name": {
     "message": "Ir para o Mais Reassistido"
+  },
+  "feature_keepControlsWhileSeeking_desc": {
+    "message": "Mantém o tempo, os botões e o título em tela cheia no player enquanto você pula com o teclado. O YouTube os esconde até você parar."
+  },
+  "feature_keepControlsWhileSeeking_name": {
+    "message": "Manter o tempo ao pular"
+  },
+  "feature_keepControlsWhileSeeking_search": {
+    "message": "o tempo some, controles somem ao avançar, setas do teclado"
   },
   "feature_keyMoments_desc": {
     "message": "Destaca marcadores de capítulos na barra de progresso com segmentos coloridos para navegação visual rápida"
