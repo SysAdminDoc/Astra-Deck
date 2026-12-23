@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
+const { featureFileSource } = require('./helpers/source');
 
 const repoRoot = path.join(__dirname, '..');
 const corePath = path.join(repoRoot, 'extension', 'core', 'transcript-index.js');
@@ -106,9 +107,7 @@ test('search panel tokens prevent older queries from replacing newer results', (
 
 test('transcript and local-search marking use CSS Custom Highlight with DOM fallbacks', () => {
     const source = fs.readFileSync(ytkitPath, 'utf8');
-    const viewerStart = source.indexOf("id: 'transcriptViewer'");
-    const viewerEnd = source.indexOf("id: 'searchFilterDefaults'", viewerStart);
-    const viewer = source.slice(viewerStart, viewerEnd);
+    const viewer = featureFileSource('transcriptViewer');
     assert.match(viewer, /document\.createRange\(\)/,
         'transcript segment marking must build text ranges');
     assert.match(viewer, /setCustomHighlight\(this\._activeHighlightName/,

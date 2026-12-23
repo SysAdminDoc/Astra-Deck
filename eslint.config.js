@@ -217,6 +217,7 @@ module.exports = [
                 Element: 'readonly',
                 Event: 'readonly',
                 HTMLButtonElement: 'readonly',
+                MouseEvent: 'readonly',
                 MutationObserver: 'readonly',
                 ResizeObserver: 'readonly',
                 TextEncoder: 'readonly',

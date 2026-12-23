@@ -40,9 +40,11 @@ test('project facts are collected from the shipped source surfaces', () => {
     // module (129, 36), Restore Deleted Video Titles one (130, 37), and
     // shorts-controls one (131, 38), watch-later one (132, 39),
     // local-summary one (133, 40), comment-draft one (134, 41),
-    // channel-intro-outro one (135, 42) and the home-feed one (136, 43).
-    assert.equal(facts.runtimeModules, 136);
-    assert.equal(facts.featureModules.length, 43);
+    // channel-intro-outro one (135, 42) and the home-feed one (136, 43). Watch
+    // Page Restyle, the transcript sidebar, the reaction sender and the study
+    // export moved out of ytkit.js into their own four (140, 47).
+    assert.equal(facts.runtimeModules, 140);
+    assert.equal(facts.featureModules.length, 47);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two

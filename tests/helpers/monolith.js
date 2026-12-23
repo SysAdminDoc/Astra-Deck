@@ -10,7 +10,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { sources, config, userscriptBundles } = require('./source');
+const { sources, config, userscriptBundles, lazyFeatureEntry } = require('./source');
 
 // Comment features find their root through core/styles.js, the same way
 // ytkit.js does when the core module loaded. Run that file in its own
@@ -318,6 +318,21 @@ function overlayKeyboardHelpersSource() {
     return _overlayHelpersCache;
 }
 
+/**
+ * Build a feature that lives in its own module, from the names ytkit.js passes
+ * and nothing else, so a name the module needs and ytkit.js forgot is missing
+ * here too.
+ */
+function buildModuleFeature(entry, sandbox) {
+    sandbox.YTKitFeatures = { ...sandbox.YTKitFeatures };
+    for (const file of entry.modules) {
+        vm.runInNewContext(fs.readFileSync(path.join(config.extensionRoot, file), 'utf8'), sandbox);
+    }
+    const factory = sandbox.YTKitFeatures[entry.namespace]?.[entry.factory];
+    assert.equal(typeof factory, 'function', `${entry.modules} must register ${entry.namespace}.${entry.factory}`);
+    return factory(Object.fromEntries(entry.passes.map((name) => [name, sandbox[name]])));
+}
+
 function loadFeatureFromSource(source, id, extraGlobals = {}) {
     const sandbox = {
         console,
@@ -408,7 +423,10 @@ function loadFeatureFromSource(source, id, extraGlobals = {}) {
             sandbox
         );
     }
-    const feature = vm.runInNewContext(`(${featureSourceFrom(source, id)})`, sandbox);
+    const entry = lazyFeatureEntry(id, source);
+    const feature = entry
+        ? buildModuleFeature(entry, sandbox)
+        : vm.runInNewContext(`(${featureSourceFrom(source, id)})`, sandbox);
     feature._testHideAttributionCalls = sandbox.hideAttributionCalls;
     return feature;
 }

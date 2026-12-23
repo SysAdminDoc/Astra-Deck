@@ -248,12 +248,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 107 | `true` on every entry |
-| `store-safe` | firefox | A | 107 | omitted |
-| `chromium-store` | chromium | B | 106 | `true` on every entry |
-| `chromium-store` | firefox | B | 106 | omitted |
-| `github-full` | chromium | A | 107 | `true` on every entry |
-| `github-full` | firefox | A | 107 | omitted |
+| `store-safe` | chromium | A | 111 | `true` on every entry |
+| `store-safe` | firefox | A | 111 | omitted |
+| `chromium-store` | chromium | B | 110 | `true` on every entry |
+| `chromium-store` | firefox | B | 110 | omitted |
+| `github-full` | chromium | A | 111 | `true` on every entry |
+| `github-full` | firefox | A | 111 | omitted |
 
 #### Resource set A
 
@@ -383,6 +383,10 @@ Entry 2 resource paths:
 - `features/comment-draft/index.js`
 - `features/channel-intro-outro/index.js`
 - `features/home-feed/index.js`
+- `features/watch-page-restyle/index.js`
+- `features/transcript-viewer/index.js`
+- `features/reaction-spammer/index.js`
+- `features/spaced-review/index.js`
 - `features/download-ui/index.js`
 - `ytkit.js`
 
@@ -514,6 +518,10 @@ Entry 2 resource paths:
 - `features/comment-draft/index.js`
 - `features/channel-intro-outro/index.js`
 - `features/home-feed/index.js`
+- `features/watch-page-restyle/index.js`
+- `features/transcript-viewer/index.js`
+- `features/reaction-spammer/index.js`
+- `features/spaced-review/index.js`
 - `ytkit.js`
 
 <!-- END GENERATED REVIEWER RESOURCE INVENTORY -->

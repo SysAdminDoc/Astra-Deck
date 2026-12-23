@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { findBalancedObjectLiteral } = require('../scripts/catalog-utils');
-const { readTheaterSplitSource } = require('./helpers/source');
+const { featureFileSource, readTheaterSplitSource } = require('./helpers/source');
 
 // The Theater Split sheets as the page receives them. The source builds them
 // from scoped template fragments, so rule text is asserted on the output.
@@ -382,11 +382,7 @@ test('reaction spammer restores styled live chat reactions and ports the userscr
     assert.ok(!defaults.hiddenChatElements.includes('reactions'),
         'default live chat cleanup should not hide the native reactions control');
 
-    const start = source.indexOf("id: 'reactionSpammer'");
-    const end = source.indexOf("id: 'chatKeywordFilter'", start);
-    assert.ok(start > -1 && end > start, 'reactionSpammer block should exist before the chat keyword filter');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('reactionSpammer');
     assert.ok(block.includes('_restoreReactionButton()'),
         'reaction spammer should actively restore the native reaction control');
     assert.ok(block.includes('_restoreReactionPopup()'),
@@ -565,18 +561,10 @@ test('video hider exposes split hide-all and restore-page controls', () => {
 });
 
 test('studio comments preserve native text selection on watch pages', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    const start = source.indexOf("id: 'chatStyleComments'");
-    const end = source.indexOf("id: 'removeAllShorts'", start);
-    assert.ok(start > -1 && end > start, 'chatStyleComments block should exist');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('chatStyleComments');
     assert.ok(block.includes('_commentSelectionSelectStartHandler'),
         'studio comments should track a watch-page comment selection selectstart guard');
-    assert.ok(block.includes('_isCommentTextSelectionTarget(target)'),
+    assert.ok(block.includes('isCommentTextSelectionTarget(target)'),
         'studio comments should detect when the user is targeting selectable comment text');
     assert.ok(block.includes('.thread-hitbox.style-scope.ytd-comment-thread-renderer'),
         'studio comments should disable the invisible comment hitbox overlay');
@@ -590,11 +578,11 @@ test('studio comments preserve native text selection on watch pages', () => {
         'studio comments should keep timestamp links in the interactive foreground');
     assert.ok(block.includes("setManagedStyle(hitbox, 'display', 'none')"),
         'studio comments should inline-hide legacy comment hitboxes when they appear');
-    assert.ok(block.includes("window.addEventListener('selectstart', this._commentSelectionSelectStartHandler, true);"),
+    assert.ok(block.includes("win.addEventListener('selectstart', this._commentSelectionSelectStartHandler, true);"),
         'studio comments should protect selection before downstream handlers can cancel it');
-    assert.ok(!block.includes("window.addEventListener('mousedown', this._commentSelectionMouseDownHandler, true);"),
+    assert.ok(!block.includes("addEventListener('mousedown'"),
         'studio comments should avoid a global mousedown capture guard that starves native text and link interactions');
-    assert.ok(block.includes("window.removeEventListener('selectstart', this._commentSelectionSelectStartHandler, true);"),
+    assert.ok(block.includes("win.removeEventListener('selectstart', this._commentSelectionSelectStartHandler, true);"),
         'studio comments should clean up the watch-page selection guard on destroy');
 });
 
@@ -1124,15 +1112,7 @@ test('split theater supports middle-mouse autoscroll in the right column', () =>
 });
 
 test('watchPageRestyle gives native service popups the premium comment-card treatment', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    const start = source.indexOf("id: 'watchPageRestyle'");
-    const end = source.indexOf("id: 'chatStyleComments'");
-    assert.ok(start > -1 && end > start, 'watchPageRestyle block should exist');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('watchPageRestyle');
     assert.ok(block.includes("document.documentElement.classList.add('ytkit-watch-restyle')"),
         'watchPageRestyle should arm the shared normal YouTube surface theme');
     assert.ok(block.includes("document.documentElement.classList.remove('ytkit-watch-restyle')"),
@@ -1194,15 +1174,7 @@ test('watchPageRestyle gives native service popups the premium comment-card trea
 });
 
 test('chatStyleComments gives creator hearts a dedicated compact badge treatment', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    const start = source.indexOf("id: 'chatStyleComments'");
-    const end = source.indexOf("id: 'sponsorBlock'"); 
-    assert.ok(start > -1 && end > start, 'chatStyleComments block should exist');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('chatStyleComments');
     assert.ok(block.includes('ytd-comment-engagement-bar #creator-heart-button #hearted-thumbnail'),
         'chatStyleComments should hide the creator avatar thumbnail inside the compact heart control');
     assert.ok(block.includes('ytd-comment-engagement-bar #creator-heart-button #hearted-border'),
@@ -1214,15 +1186,7 @@ test('chatStyleComments gives creator hearts a dedicated compact badge treatment
 });
 
 test('chatStyleComments styles creator-heart tooltips to match the premium comment UI', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    const start = source.indexOf("id: 'chatStyleComments'");
-    const end = source.indexOf("id: 'sponsorBlock'");
-    assert.ok(start > -1 && end > start, 'chatStyleComments block should exist');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('chatStyleComments');
     assert.ok(block.includes('tp-yt-paper-tooltip.ytd-creator-heart-renderer #tooltip'),
         'chatStyleComments should target the creator-heart tooltip body');
     assert.ok(block.includes('backdrop-filter: none;'),
@@ -1252,15 +1216,7 @@ test('live split engagement smoke scopes creator-heart checks to the active tool
 });
 
 test('chatStyleComments removes reply-composer underline chrome', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    const start = source.indexOf("id: 'chatStyleComments'");
-    const end = source.indexOf("id: 'sponsorBlock'");
-    assert.ok(start > -1 && end > start, 'chatStyleComments block should exist');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('chatStyleComments');
     assert.ok(block.includes('#reply-dialog ytd-commentbox tp-yt-paper-input-container[use-v2-underline]::before'),
         'chatStyleComments should disable the reply composer underline pseudo-element');
     assert.ok(block.includes('#reply-dialog ytd-commentbox .add-on-content'),
@@ -1270,15 +1226,7 @@ test('chatStyleComments removes reply-composer underline chrome', () => {
 });
 
 test('chatStyleComments fences :has reply-dialog selector with fallback CSS (EI-NEW1)', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    const start = source.indexOf("id: 'chatStyleComments'");
-    const end = source.indexOf("id: 'sponsorBlock'");
-    assert.ok(start > -1 && end > start, 'chatStyleComments block should exist');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('chatStyleComments');
     assert.ok(block.includes('@supports selector(:has(*))'),
         'chatStyleComments should fence the :has reply-dialog selector behind @supports selector');
     assert.ok(block.includes('#reply-dialog:not(:has(ytd-commentbox:not([hidden])))'),
@@ -1290,15 +1238,7 @@ test('chatStyleComments fences :has reply-dialog selector with fallback CSS (EI-
 });
 
 test('chatStyleComments keeps comment action controls on a single row', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    const start = source.indexOf("id: 'chatStyleComments'");
-    const end = source.indexOf("id: 'sponsorBlock'");
-    assert.ok(start > -1 && end > start, 'chatStyleComments block should exist');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('chatStyleComments');
     assert.ok(block.includes('flex-wrap: nowrap !important;'),
         'chatStyleComments should keep comment action rows from wrapping onto a second line');
     assert.ok(block.includes('#comments ytd-comment-engagement-bar #toolbar > *'),
@@ -1308,15 +1248,7 @@ test('chatStyleComments keeps comment action controls on a single row', () => {
 });
 
 test('chatStyleComments hides dislike buttons in compact comment actions', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    const start = source.indexOf("id: 'chatStyleComments'");
-    const end = source.indexOf("id: 'sponsorBlock'");
-    assert.ok(start > -1 && end > start, 'chatStyleComments block should exist');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('chatStyleComments');
     assert.ok(block.includes('#comments ytd-comment-engagement-bar #dislike-button'),
         'chatStyleComments should target the comment dislike control directly');
     assert.ok(block.includes('display: none !important;'),
@@ -1324,15 +1256,7 @@ test('chatStyleComments hides dislike buttons in compact comment actions', () =>
 });
 
 test('chatStyleComments lets comment text use nearly the full card width', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    const start = source.indexOf("id: 'chatStyleComments'");
-    const end = source.indexOf("id: 'sponsorBlock'");
-    assert.ok(start > -1 && end > start, 'chatStyleComments block should exist');
-
-    const block = source.slice(start, end);
+    const block = featureFileSource('chatStyleComments');
     assert.ok(block.includes('padding: 6px 6px 6px !important;'),
         'chatStyleComments should slim the comment card padding so text can use more of the card width');
     assert.ok(block.includes('gap: 6px !important;'),

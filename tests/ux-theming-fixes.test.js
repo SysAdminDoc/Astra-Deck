@@ -35,7 +35,7 @@ const settingsOverlaySmokeSource = read('scripts', 'smoke-settings-overlay.js');
 const sponsorBlockSource = read('extension', 'features', 'sponsorblock', 'index.js');
 const defaultSettings = JSON.parse(read('extension', 'default-settings.json'));
 const schemaModule = require('../extension/core/settings-schema.js');
-const { readUserscriptBuild, userscriptBundles } = require('./helpers/source');
+const { featureFileSource, readUserscriptBuild, userscriptBundles } = require('./helpers/source');
 
 // The userscript used to carry its own settings panel copy, and ytkit.js had
 // an inline one too. Both are gone: the settings-panel module builds the panel
@@ -560,20 +560,28 @@ test('Takeout import offers a localized Undo toast from the one panel that has i
 // injected CSS against a light fixture.
 
 test('default-ON injected surfaces carry html:not([dark]) light-theme lanes', () => {
+    const restyle = featureFileSource('watchPageRestyle');
     const required = [
-        // watchPageRestyle
         ['ytd-watch-metadata h1.ytd-watch-metadata yt-formatted-string', 'watch-page title'],
         ['ytd-watch-metadata #description-inline-expander #snippet', 'description snippet'],
         ['ytd-watch-metadata #info-container', 'watch-page info row'],
         ['ytd-comments-header-renderer #count', 'comments header count'],
         ['ytd-comments-header-renderer ytd-comment-simplebox-renderer #placeholder-area', 'comment compose placeholder'],
+    ];
+    for (const [selector, label] of required) {
+        assert.ok(
+            restyle.includes(`html:not([dark]) ${selector}`),
+            `${label} must have an html:not([dark]) light-theme override (selector: ${selector})`
+        );
+    }
+    const inMonolith = [
         // thinScrollbar
         ['*::-webkit-scrollbar-thumb', 'scrollbar thumb'],
         // injected action buttons + masthead launcher
         ['.ytkit-watch-action-btn', 'watch action button'],
         ['.ytkit-ql-launcher', 'quick-link launcher'],
     ];
-    for (const [selector, label] of required) {
+    for (const [selector, label] of inMonolith) {
         assert.ok(
             ytkitSource.includes(`html:not([dark]) ${selector}`),
             `${label} must have an html:not([dark]) light-theme override (selector: ${selector})`
@@ -961,9 +969,10 @@ test('the sleep timer names its parts, and the light theme reaches past their in
 });
 
 test('every transcript batch state has a light color', () => {
-    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-transcript-batch-status\[data-state="success"\] \{ color: #166534 !important; \}/);
-    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-transcript-batch-status\[data-state="failed"\] \{ color: #b3261e !important; \}/);
-    assert.match(ytkitSource, /html:not\(\[dark\]\) \.ytkit-transcript-batch-status\[data-state="running"\] \{ color: #1d4ed8 !important; \}/);
+    const source = featureFileSource('researchSpacedReview');
+    assert.match(source, /html:not\(\[dark\]\) \.ytkit-transcript-batch-status\[data-state="success"\] \{ color: #166534 !important; \}/);
+    assert.match(source, /html:not\(\[dark\]\) \.ytkit-transcript-batch-status\[data-state="failed"\] \{ color: #b3261e !important; \}/);
+    assert.match(source, /html:not\(\[dark\]\) \.ytkit-transcript-batch-status\[data-state="running"\] \{ color: #1d4ed8 !important; \}/);
 });
 
 test('transcript search keeps its error, its results and its danger button readable on white', () => {
@@ -981,9 +990,10 @@ test('the anti-adblock button darkens under the pointer, since a brightness filt
 });
 
 test('the reaction spammer main button keeps a gradient under the pointer, running or not', () => {
-    assert.match(ytkitSource, /\.ytkit-rs-button-primary:hover \{[^}]*background: linear-gradient\(135deg, #fcd34d, #fbbf24\);/);
-    assert.match(ytkitSource, /\.ytkit-rs-button-primary\.ytkit-rs-running \{[^}]*background: linear-gradient\(135deg, #e11d48, #b91c1c\);/);
-    assert.match(ytkitSource, /\.ytkit-rs-button-primary\.ytkit-rs-running:hover \{[^}]*background: linear-gradient\(135deg, #be123c, #991b1b\);/);
+    const source = featureFileSource('reactionSpammer');
+    assert.match(source, /\.ytkit-rs-button-primary:hover \{[^}]*background: linear-gradient\(135deg, #fcd34d, #fbbf24\);/);
+    assert.match(source, /\.ytkit-rs-button-primary\.ytkit-rs-running \{[^}]*background: linear-gradient\(135deg, #e11d48, #b91c1c\);/);
+    assert.match(source, /\.ytkit-rs-button-primary\.ytkit-rs-running:hover \{[^}]*background: linear-gradient\(135deg, #be123c, #991b1b\);/);
 });
 
 test('YouTube\'s retired tokens get light values on the surfaces that read them, and never at the root', () => {

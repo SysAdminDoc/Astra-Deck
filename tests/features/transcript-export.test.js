@@ -14,6 +14,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const { loadFeature } = require('../helpers/monolith');
+const { featureFileSource } = require('../helpers/source');
 
 /** The real chapter parser, so the test cannot drift from its output shape. */
 function realChapterParser() {
@@ -103,8 +104,7 @@ test('an unknown provenance is omitted rather than guessed', () => {
 test('provenance is cleared when a new video starts loading', () => {
     // Reused panels are the standing hazard on this page: without the reset,
     // the previous video's source line rides along with the next transcript.
-    const source = fs.readFileSync(
-        path.join(__dirname, '..', '..', 'extension', 'ytkit.js'), 'utf8');
+    const source = featureFileSource('transcriptViewer');
     const at = source.indexOf("this._setTranscriptMeta(t('commonLoading', 'Loading…')");
     assert.ok(at > -1, 'the transcript load should still reset its panel state');
     const window = source.slice(at, at + 400);

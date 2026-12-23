@@ -187,9 +187,6 @@ const ASTRA_DECK_BUILD = {
 			"colorTheme",
 			"oledTheme",
 			"themeAccentColor"
-		],
-		"features/chat-style-comments/index.js": [
-			"chatStyleComments"
 		]
 	},
 	"mainWorldModule": "@main-world",
@@ -338,7 +335,11 @@ const ASTRA_DECK_BUILD = {
 		"features/local-summary/index.js",
 		"features/comment-draft/index.js",
 		"features/channel-intro-outro/index.js",
-		"features/home-feed/index.js"
+		"features/home-feed/index.js",
+		"features/watch-page-restyle/index.js",
+		"features/transcript-viewer/index.js",
+		"features/reaction-spammer/index.js",
+		"features/spaced-review/index.js"
 	],
 	"modules": {
 		"bridgeToken": "core/bridge-token.js",
@@ -483,7 +484,11 @@ const ASTRA_DECK_BUILD = {
 			"features/local-summary/index.js",
 			"features/comment-draft/index.js",
 			"features/channel-intro-outro/index.js",
-			"features/home-feed/index.js"
+			"features/home-feed/index.js",
+			"features/watch-page-restyle/index.js",
+			"features/transcript-viewer/index.js",
+			"features/reaction-spammer/index.js",
+			"features/spaced-review/index.js"
 		],
 		"app": "ytkit.js",
 		"background": "background.js",

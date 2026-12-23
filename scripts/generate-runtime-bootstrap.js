@@ -27,7 +27,6 @@ const FEATURE_SETTINGS = Object.freeze({
     'features/video-filters/index.js': ['videoVisualFilters', 'photosensitiveFlashProtection'],
     'features/blue-light-filter/index.js': ['blueLightFilter'],
     'features/theme-css/index.js': ['colorTheme', 'oledTheme', 'themeAccentColor'],
-    'features/chat-style-comments/index.js': ['chatStyleComments'],
 });
 
 // Modules nothing needs until the user asks for them. They never load at
@@ -67,6 +66,11 @@ const LAZY_SETTINGS_MODULES = Object.freeze({
     'features/comment-draft/index.js': ['commentDraft'],
     'features/channel-intro-outro/index.js': ['perChannelIntroOutro'],
     'features/home-feed/index.js': ['hideHomeFeed'],
+    'features/chat-style-comments/index.js': ['chatStyleComments'],
+    'features/watch-page-restyle/index.js': ['watchPageRestyle'],
+    'features/transcript-viewer/index.js': ['transcriptViewer'],
+    'features/reaction-spammer/index.js': ['reactionSpammer'],
+    'features/spaced-review/index.js': ['researchSpacedReview'],
 });
 
 // There is deliberately no route gate here. YouTube is a single-page app: the

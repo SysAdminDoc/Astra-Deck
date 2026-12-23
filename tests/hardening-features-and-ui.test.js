@@ -8,6 +8,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { loadDeclarations } = require('./helpers/monolith');
+const { featureFileSource } = require('./helpers/source');
 const {
     findBalancedObjectLiteral,
     extractFeatureBlock,
@@ -548,11 +549,7 @@ test('YouTube Takeout watch-history import feeds local analytics with dedupe led
 });
 
 test('researchSpacedReview exports study/work data to Markdown and CSV', () => {
-    const start = ytkitSource.indexOf("id: 'researchSpacedReview'");
-    assert.ok(start > -1, 'researchSpacedReview must exist');
-    const end = ytkitSource.indexOf("id: 'researchTranscriptIndex'", start);
-    assert.ok(end > start, 'researchSpacedReview block must end before researchTranscriptIndex');
-    const block = ytkitSource.slice(start, end);
+    const block = featureFileSource('researchSpacedReview');
     assert.match(block, /name:\s*t\('feature_researchSpacedReview_name',\s*'Study \/ Work Export'\)/,
         'feature label must reflect the broader study/work export surface');
     assert.match(block, /pages: \[PageTypes\.WATCH, PageTypes\.PLAYLIST, PageTypes\.CHANNEL\]/,
@@ -1573,7 +1570,8 @@ test('fixed utility surfaces share a measured bottom-right corner stack', () => 
         'fixed utility surfaces must have a named corner-stack registry');
     for (const id of ['bulkToggle', 'bulkBar', 'reactionLauncher', 'shortsSpeed', 'queuePill', 'queuePanel']) {
         assert.match(ytkitSource, new RegExp(`${id}:\\s*\\d+`), `${id} must have a deterministic stack order`);
-        assert.match(ytkitSource, new RegExp(`registerCornerStackElement\\('${id}'`), `${id} must register its live element`);
+        const source = id === 'reactionLauncher' ? featureFileSource('reactionSpammer') : ytkitSource;
+        assert.match(source, new RegExp(`registerCornerStackElement\\('${id}'`), `${id} must register its live element`);
     }
     assert.match(ytkitSource, /getBoundingClientRect\?\.\(\)\.height/,
         'corner offsets must account for actual rendered surface height');

@@ -31,7 +31,11 @@ const CONVERTED_FILES = Object.freeze([
     'extension/features/subscription-groups/index.js',
     'extension/features/watch-later/index.js',
     'extension/features/local-summary/index.js',
-    'extension/features/comment-draft/index.js'
+    'extension/features/comment-draft/index.js',
+    'extension/features/watch-page-restyle/index.js',
+    'extension/features/transcript-viewer/index.js',
+    'extension/features/reaction-spammer/index.js',
+    'extension/features/spaced-review/index.js'
 ]);
 
 // Sinks that put text in front of a person.

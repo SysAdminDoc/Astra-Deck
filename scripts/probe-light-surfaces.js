@@ -350,6 +350,10 @@ const STYLE_SOURCES = [
     ['extension/features/comment-draft/index.js', null],
     ['extension/features/channel-intro-outro/index.js', null],
     ['extension/features/home-feed/index.js', null],
+    ['extension/features/watch-page-restyle/index.js', null],
+    ['extension/features/transcript-viewer/index.js', null],
+    ['extension/features/reaction-spammer/index.js', null],
+    ['extension/features/spaced-review/index.js', null],
     ['extension/features/sponsorblock/index.js', null],
     ['extension/ytkit.js', null],
     // The panel's own sheets load with its module on first open and go in just

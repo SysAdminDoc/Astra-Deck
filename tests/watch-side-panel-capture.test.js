@@ -284,16 +284,9 @@ test('Studio Comments styles the panel thread with every rule it gives a classic
         chatStyle.buildPremiumInteractionCss(),
         chatStyle.buildSelectorSupportFallbackCss()
     ].join('\n');
+    // features/chat-style-comments.test.js holds the feature to injecting these
+    // four through scopeCommentsCss.
     assert.ok(assertRulesFollowThePanel(css, 'Studio Comments') >= 15);
-
-    const start = ytkit.indexOf("id: 'chatStyleComments'");
-    const block = ytkit.slice(start, ytkit.indexOf("this.id + '-premium-2', true)", start));
-    assert.ok(block.includes('this._styleElement = injectStyle(scopeCommentsCss(css), this.id, true);'));
-    assert.ok(block.includes("injectStyle(scopeCommentsCss(premiumCss), this.id + '-premium', true)"));
-    assert.ok(block.includes('injectStyle(scopeCommentsCss(premiumInteractionCss + selectorSupportFallbackCss)'));
-    // The monolith's own fallback copies go through the same calls.
-    const fallbackCss = [...block.matchAll(/`([^`]*)`/g)].map(([, text]) => text).join('\n');
-    assert.ok(assertRulesFollowThePanel(fallbackCss, 'Studio Comments fallback') >= 15);
 });
 
 test('Studio Comments keeps text selection working inside the panel', () => {
@@ -317,7 +310,6 @@ test('Studio Comments keeps text selection working inside the panel', () => {
         if (previous === undefined) delete globalThis.YTKitCore;
         else globalThis.YTKitCore = previous;
     }
-    assert.ok(ytkit.includes("node.closest(scopeCommentsCss('#comments ytd-comment-view-model, #comments ytd-comment-renderer'))"));
 });
 
 test('Comment Search builds its bar in the panel and styles it there', () => {

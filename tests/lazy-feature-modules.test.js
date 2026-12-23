@@ -13,6 +13,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { loadDeclarations } = require('./helpers/monolith');
+const { lazyFeatureEntry } = require('./helpers/source');
 const { LAZY_FEATURE_MODULES, LAZY_SETTINGS_MODULES } = require('../scripts/generate-runtime-bootstrap.js');
 
 const repoRoot = path.join(__dirname, '..');
@@ -109,6 +110,39 @@ test('a page loads without the settings panel module, and the first ask loads it
         run.cleanup();
     }
 });
+
+// A name the factory takes and ytkit.js doesn't pass is undefined, and nothing
+// says so until the line that needs it runs.
+for (const [featureId, modulePath] of [
+    ['watchPageRestyle', 'features/watch-page-restyle/index.js'],
+    ['chatStyleComments', 'features/chat-style-comments/index.js'],
+    ['transcriptViewer', 'features/transcript-viewer/index.js'],
+    ['reactionSpammer', 'features/reaction-spammer/index.js'],
+    ['researchSpacedReview', 'features/spaced-review/index.js']
+]) {
+    test(`${featureId} stays out of a page until it is on, and gets every name it takes`, async () => {
+        const off = await bootRuntime({ settings: { [featureId]: false } });
+        try {
+            assert.ok(!off.loaded.includes(modulePath), 'off: the page never parses it');
+            assert.equal(await off.core.ensureFeatureModule(modulePath), true, 'switching it on can load it');
+        } finally {
+            off.cleanup();
+        }
+        const on = await bootRuntime({ settings: { [featureId]: true } });
+        try {
+            assert.ok(on.loaded.indexOf(modulePath) > -1, 'on: it loads with the page');
+            assert.ok(on.loaded.indexOf(modulePath) < on.loaded.indexOf('ytkit.js'), 'and before ytkit.js asks for it');
+        } finally {
+            on.cleanup();
+        }
+
+        const entry = lazyFeatureEntry(featureId);
+        assert.deepEqual(entry.modules, [modulePath]);
+        const factory = require(path.join(repoRoot, 'extension', modulePath))[entry.factory];
+        const takes = String(factory).match(/^function \w+\(\{([\w$,\s]*)\}\)/)[1].split(',').map((name) => name.trim());
+        assert.deepEqual([...entry.passes].sort(), takes.sort());
+    });
+}
 
 test('ensureFeatureModule loads nothing outside its list', async () => {
     const run = await bootRuntime();

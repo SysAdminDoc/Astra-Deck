@@ -143,8 +143,36 @@ function extractFeatureBlock(source, featureId) {
     return [source.slice(start, end), start, end];
 }
 
+/**
+ * How ytkit.js builds a feature that lives in its own module: the files it
+ * loads, the factory it calls and the names it passes. Null when the feature's
+ * code is still in ytkit.js, or when the call passes more than plain names.
+ */
+function lazyFeatureEntry(featureId, source = sources.ytkit) {
+    const descriptor = source.indexOf(`}), {\n            id: '${featureId}'`);
+    if (descriptor === -1) return null;
+    const call = source.slice(source.lastIndexOf('createLazyFeatureEntry([', descriptor), descriptor + 1);
+    const parts = call.match(/^createLazyFeatureEntry\(\[([^\]]+)\], \(\) => globalThis\.YTKitFeatures\?\.(\w+)\?\.(\w+)\?\.\(\{([\w$,\s]*)\}$/);
+    if (!parts) return null;
+    return {
+        modules: parts[1].split(',').map((name) => name.trim().slice(1, -1)),
+        namespace: parts[2],
+        factory: parts[3],
+        passes: parts[4].split(',').map((name) => name.trim()).filter(Boolean)
+    };
+}
+
+/** The source file that holds a feature's code, for tests that read it as text. */
+function featureFileSource(featureId) {
+    const entry = lazyFeatureEntry(featureId);
+    if (!entry) return sources.ytkit;
+    return entry.modules.map((file) => readUtf8('extension', ...file.split('/'))).join('\n');
+}
+
 module.exports = {
     sources,
+    lazyFeatureEntry,
+    featureFileSource,
     config,
     runtimeModules,
     findNormalRuntimeEntry,

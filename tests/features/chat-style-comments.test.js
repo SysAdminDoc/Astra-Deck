@@ -2,7 +2,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { sources, config, extractFeatureBlock } = require('../helpers/source');
+const { sources, config } = require('../helpers/source');
+const { loadFeature } = require('../helpers/monolith');
+const { scopeCommentsCss } = require('../../extension/core/styles.js');
 
 const MODULE_PATH = '../../extension/features/chat-style-comments/index.js';
 
@@ -14,19 +16,6 @@ function loadModule() {
     const exported = globalThis.YTKitFeatures.chatStyleComments;
     globalThis.YTKitFeatures = originalFeatures;
     return { mod, exported };
-}
-
-function extractTemplate(block, name) {
-    const tick = String.fromCharCode(96);
-    const needle = 'const ' + name + ' = ';
-    const start = block.indexOf(needle);
-    assert.ok(start > -1, 'chatStyleComments block must declare ' + name);
-    const open = block.indexOf(tick, start + needle.length);
-    assert.ok(open > -1, name + ' must be a template literal');
-    for (let i = open + 1; i < block.length; i++) {
-        if (block[i] === tick && block[i - 1] !== '\\') return block.slice(open + 1, i);
-    }
-    throw new Error('unterminated template literal: ' + name);
 }
 
 test('chatStyleComments module exports the style builder surface', () => {
@@ -58,24 +47,9 @@ test('chatStyleComments lets YouTube hide the placeholder when the composer open
         'the forced display:flex must not keep the placeholder up over the open editor');
 });
 
-test('chatStyleComments style builders preserve the monolith fallback CSS', () => {
-    const { mod } = loadModule();
-    const [block] = extractFeatureBlock(sources.ytkit, 'chatStyleComments');
-    const interpolation = String.fromCharCode(36, 123) + 'Z.TOAST + 2}';
-
-    assert.equal(mod.buildCommentRestyleCss(), extractTemplate(block, 'css'));
-    assert.equal(mod.buildPremiumCommentsCss(), extractTemplate(block, 'premiumCss'));
-    assert.equal(
-        mod.buildPremiumInteractionCss({ tooltipZ: 70002 }),
-        extractTemplate(block, 'premiumInteractionCss').replace(interpolation, '70002')
-    );
-    assert.equal(mod.buildSelectorSupportFallbackCss(), extractTemplate(block, 'selectorSupportFallbackCss'));
-});
-
 test('chatStyleComments preserves the YouTube split-thread line', () => {
     const { mod } = loadModule();
     const css = mod.buildCommentRestyleCss();
-    const [block] = extractFeatureBlock(sources.ytkit, 'chatStyleComments');
 
     assert.doesNotMatch(css, /\.ytSubThreadThreadline/);
     assert.match(
@@ -83,8 +57,6 @@ test('chatStyleComments preserves the YouTube split-thread line', () => {
         /\.ytSubThreadConnection,\.ytSubThreadContinuation,\.ytSubThreadShadow\{display:none !important\}/,
         'the other decorative sub-thread elements should remain hidden'
     );
-    assert.doesNotMatch(block, /\.ytSubThreadThreadline/,
-        'the monolith fallback must preserve the thread line too');
     const marker = '__astraDeckRegistry["features/chat-style-comments/index.js"]';
     const start = sources.userscript.indexOf(marker);
     assert.ok(start > -1, 'the userscript registers the chat-style comments module');
@@ -107,27 +79,43 @@ test('chatStyleComments hides the current YouTube paper-input underline', () => 
     );
 });
 
-test('chatStyleComments monolith delegates CSS payloads through the feature module', () => {
-    const [block] = extractFeatureBlock(sources.ytkit, 'chatStyleComments');
-    assert.match(block, /globalThis\.YTKitFeatures && globalThis\.YTKitFeatures\.chatStyleComments/,
-        'ytkit.js must read the chatStyleComments feature namespace');
-    for (const builder of [
-        'buildCommentRestyleCss',
-        'buildPremiumCommentsCss',
-        'buildPremiumInteractionCss',
-        'buildSelectorSupportFallbackCss'
-    ]) {
-        assert.match(block, new RegExp('chatStyleFeatures\\.' + builder),
-            'ytkit.js must delegate to ' + builder + ' when the module is loaded');
-    }
-    assert.match(block, /buildPremiumInteractionCss\(\{ tooltipZ: Z\.TOAST \+ 2 \}\)/,
-        'tooltip z-index must remain tied to the monolith Z table');
-    assert.match(block, /createChatStyleCommentsRuntime/,
-        'ytkit.js must delegate comment runtime ownership to the feature module');
-    assert.match(block, /this\._runtime\.init\(\);[\s\S]*?return;/,
-        'ytkit.js must skip inline observer/listener setup after module runtime init');
-    assert.match(block, /this\._runtime\.destroy\(\);/,
-        'ytkit.js destroy must delegate runtime teardown when the module owns it');
+test('Studio Comments puts in its three style sheets and takes all of them out again', () => {
+    const { mod } = loadModule();
+    const sheets = new Map();
+    const rules = new Map();
+    const listeners = new Map();
+    const feature = loadFeature('chatStyleComments', {
+        Z: { TOAST: 70000 },
+        document: { querySelectorAll: () => [] },
+        window: {
+            addEventListener: (type, handler) => listeners.set(type, handler),
+            removeEventListener: (type, handler) => { if (listeners.get(type) === handler) listeners.delete(type); }
+        },
+        requestAnimationFrame: (callback) => callback(),
+        injectStyle(css, id) {
+            sheets.set(id, css);
+            return { remove: () => sheets.delete(id) };
+        },
+        addMutationRule: (id, handler) => rules.set(id, handler),
+        removeMutationRule: (id) => rules.delete(id)
+    });
+
+    feature.init();
+    assert.deepEqual([...sheets.keys()], [mod.STYLE_IDS.base, mod.STYLE_IDS.premium, mod.STYLE_IDS.interaction]);
+    assert.equal(sheets.get(mod.STYLE_IDS.base), scopeCommentsCss(mod.buildCommentRestyleCss()));
+    assert.equal(sheets.get(mod.STYLE_IDS.premium), scopeCommentsCss(mod.buildPremiumCommentsCss()));
+    assert.equal(
+        sheets.get(mod.STYLE_IDS.interaction),
+        scopeCommentsCss(mod.buildPremiumInteractionCss({ tooltipZ: 70002 }) + mod.buildSelectorSupportFallbackCss()),
+        'the heart tooltip sits two above the toasts'
+    );
+    assert.deepEqual([...rules.keys()], ['chatStyleComments']);
+    assert.deepEqual([...listeners.keys()], ['selectstart']);
+
+    feature.destroy();
+    assert.equal(sheets.size, 0);
+    assert.equal(rules.size, 0);
+    assert.equal(listeners.size, 0);
 });
 
 test('chatStyleComments module loads before ytkit.js in content scripts', () => {
@@ -306,7 +294,7 @@ test('processComment skips restyling a comment that is already normalized', () =
 
 test('teardown removes the inline styles the normalize passes wrote', () => {
     // The normalize passes write ~30 !important inline properties per comment.
-    // Neither cleanupRuntimeDom nor the monolith destroy removed them, so
+    // cleanupRuntimeDom didn't remove them, so
     // toggling the feature off left native comments with 24px avatars and
     // forced flex layout until Polymer re-rendered or the page reloaded.
     const src = require('node:fs').readFileSync(
@@ -323,13 +311,6 @@ test('teardown removes the inline styles the normalize passes wrote', () => {
         'exactly the recorded properties must be removed');
     assert.ok(!/\bcomment\.style\.setProperty\(/.test(src),
         'no normalize write may bypass the recorder');
-
-    // The monolith twin must strip them too, from a destroy() that cannot see
-    // init()'s locals.
-    const mono = require('node:fs').readFileSync(
-        require('node:path').join(__dirname, '..', '..', 'extension', 'ytkit.js'), 'utf8');
-    assert.match(mono, /document\.querySelectorAll\('\[data-ytkit-chat-styled\]'\)[\s\S]{0,260}?removeProperty\(key\)/,
-        'the monolith destroy must remove the recorded inline properties');
 });
 
 test('chat-style comments are legible on YouTube light theme', () => {

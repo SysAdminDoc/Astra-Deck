@@ -29,7 +29,7 @@ const {
     fakeNode,
     fakeTreeDocument,
 } = require('./helpers/monolith');
-const { sources } = require('./helpers/source');
+const { featureFileSource, sources } = require('./helpers/source');
 
 const repoRoot = path.join(__dirname, '..');
 
@@ -229,7 +229,7 @@ test('the transcript timestamp grows an hours field past one hour', () => {
     // Absence, so a scan is the only form: proving the helper is correct says
     // nothing about whether the render path still formats inline. The old
     // hour-less expression is what produced 62:40 for a 1h02m cue.
-    assert.doesNotMatch(sources.ytkit, /const mins = Math\.floor\(startSec \/ 60\)/,
+    assert.doesNotMatch(featureFileSource('transcriptViewer'), /const mins = Math\.floor\(startSec \/ 60\)/,
         'the render path must call _fmtTimestamp, not format minutes inline');
 });
 

@@ -11,6 +11,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { findBalancedObjectLiteral } = require('../scripts/catalog-utils');
+const { featureFileSource } = require('./helpers/source');
 
 const repoRoot = path.join(__dirname, '..');
 const ytkitSource = fs.readFileSync(path.join(repoRoot, 'extension', 'ytkit.js'), 'utf8');
@@ -39,7 +40,7 @@ function featureBlock(id, length = 220000) {
         ? subscriptionGroupsSource
         : (['downloadCobaltFallback', 'downloadStreamLinksPanel'].includes(id)
             ? downloadUiSource
-            : ytkitSource);
+            : featureFileSource(id));
     const start = source.indexOf(`id: '${id}'`);
     assert.ok(start > -1, `feature '${id}' must exist in its canonical source`);
     return source.slice(start, start + length);

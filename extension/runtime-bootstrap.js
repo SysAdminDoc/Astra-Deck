@@ -181,6 +181,10 @@
         "features/comment-draft/index.js",
         "features/channel-intro-outro/index.js",
         "features/home-feed/index.js",
+        "features/watch-page-restyle/index.js",
+        "features/transcript-viewer/index.js",
+        "features/reaction-spammer/index.js",
+        "features/spaced-review/index.js",
         "features/download-ui/index.js",
         "ytkit.js"
     ]
@@ -198,9 +202,6 @@
             "colorTheme",
             "oledTheme",
             "themeAccentColor"
-        ],
-        "features/chat-style-comments/index.js": [
-            "chatStyleComments"
         ]
     }
     );
@@ -267,6 +268,21 @@
         ],
         "features/home-feed/index.js": [
             "hideHomeFeed"
+        ],
+        "features/chat-style-comments/index.js": [
+            "chatStyleComments"
+        ],
+        "features/watch-page-restyle/index.js": [
+            "watchPageRestyle"
+        ],
+        "features/transcript-viewer/index.js": [
+            "transcriptViewer"
+        ],
+        "features/reaction-spammer/index.js": [
+            "reactionSpammer"
+        ],
+        "features/spaced-review/index.js": [
+            "researchSpacedReview"
         ]
     }
     );

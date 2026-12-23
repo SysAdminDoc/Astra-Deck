@@ -214,18 +214,11 @@ test('every feature and runtime factory loads even when its settings start off',
     const match = bootstrapSource.match(/const FEATURE_SETTINGS = Object\.freeze\(\s*(\{[\s\S]*?\})\s*\);/);
     assert.ok(match, 'runtime bootstrap must contain its generated settings gate');
     const gated = Object.keys(JSON.parse(match[1]));
-    const inlineFallbackFactories = new Map([
-        ['features/chat-style-comments/index.js', new Set(['createChatStyleCommentsRuntime'])]
-    ]);
-    const ytkitSource = fs.readFileSync(path.join(repoRoot, 'extension', 'ytkit.js'), 'utf8');
     for (const modulePath of gated) {
         const source = fs.readFileSync(path.join(repoRoot, 'extension', modulePath), 'utf8');
         const factories = new Set(source.match(/\bcreate[A-Z]\w*(?:Features?|Runtime)\b/g) || []);
-        const allowed = inlineFallbackFactories.get(modulePath) || new Set();
-        for (const name of factories) {
-            assert.ok(allowed.has(name),
-                `${modulePath} registers ${name}, so it must load while its settings are off`);
-        }
+        assert.deepEqual([...factories], [],
+            `${modulePath} registers a factory, so it must load while its settings are off`);
     }
 
     const offSettings = Object.fromEntries(Object.values(JSON.parse(match[1])).flat().map((key) => [key, false]));
@@ -243,8 +236,6 @@ test('every feature and runtime factory loads even when its settings start off',
         assert.ok(readGeneratedModules().includes(modulePath), `${modulePath} must stay a runtime module`);
         assert.ok(!skipped.includes(modulePath), `${modulePath} must load with every setting off`);
     }
-    assert.ok(ytkitSource.includes('createChatStyleCommentsRuntime'),
-        'the chat-style allowance names a consumer that still exists');
 });
 
 // A dynamic import can reject with no value (seen on Firefox's first page after a

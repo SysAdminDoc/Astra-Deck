@@ -42,6 +42,7 @@ const {
     loadSelectorPackContext,
     loadTakeoutMerge,
 } = require('./helpers/hardening-fixtures');
+const { featureFileSource } = require('./helpers/source');
 
 test('v4.41.0 popup JSON editor enforces type shape (array stays array, object stays object)', () => {
     // Without these guards a user pasting {} into an array-typed entry
@@ -1677,16 +1678,14 @@ test('transcriptAiHandoff tracks and clears its delayed navigation injection', (
 });
 
 test('v4.47.0 polish batch EI-NEW3 and EI-NEW4 invariants stay pinned', () => {
-    const ytkitSrc = fs.readFileSync(
-        path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8'
-    );
+    const spammerSrc = featureFileSource('reactionSpammer');
 
     // EI-NEW3: reactionSpammer floor reads from settings with hard-floor clamp.
-    assert.match(ytkitSrc, /_INTERVAL_MIN_MS_FLOOR:\s*500/,
+    assert.match(spammerSrc, /_INTERVAL_MIN_MS_FLOOR:\s*500/,
         'reactionSpammer must declare _INTERVAL_MIN_MS_FLOOR: 500 as the hard safety floor');
-    assert.match(ytkitSrc, /get _INTERVAL_MIN_MS\(\)/,
+    assert.match(spammerSrc, /get _INTERVAL_MIN_MS\(\)/,
         'reactionSpammer must expose _INTERVAL_MIN_MS as a getter that reads the setting');
-    assert.match(ytkitSrc, /raw < this\._INTERVAL_MIN_MS_FLOOR/,
+    assert.match(spammerSrc, /raw < this\._INTERVAL_MIN_MS_FLOOR/,
         'reactionSpammer getter must clamp to the floor — never let the user lower it');
 
     // EI-NEW4: DeArrow TTL=0 warning + fallback opacity rule + fallback marker.
@@ -3163,6 +3162,7 @@ test('remaining in-page operations route visible copy through the shared locale 
         popup: readPopupSource(),
         toast: read('extension/core/toast-dom.js'),
         ytkit: read('extension/ytkit.js'),
+        transcriptViewer: featureFileSource('transcriptViewer'),
     };
 
     const requiredKeys = {
@@ -3175,7 +3175,8 @@ test('remaining in-page operations route visible copy through the shared locale 
         settings: ['settingsResetGroupTitle', 'settingsSearchNoMatches', 'settingsInsightsAria', 'settingsDlActionsAria'],
         popup: ['statusYtdlpUpdatedTpl', 'statusYtdlpRollbackTpl', 'statusCompanionUpdateFailedTpl'],
         toast: ['toastActionUndo', 'toastDismissAria'],
-        ytkit: ['bulkActionsAria', 'bulkScrubRunning', 'transcriptExportActionsAria', 'transcriptJumpAriaTpl', 'transcriptTranslationFailedTpl'],
+        ytkit: ['bulkActionsAria', 'bulkScrubRunning'],
+        transcriptViewer: ['transcriptExportActionsAria', 'transcriptJumpAriaTpl', 'transcriptTranslationFailedTpl'],
     };
     for (const [surface, keys] of Object.entries(requiredKeys)) {
         for (const key of keys) {

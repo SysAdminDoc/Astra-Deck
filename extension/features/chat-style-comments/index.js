@@ -3,10 +3,8 @@
 
     // extension/features/chat-style-comments/index.js
     //
-    // Top-3 monolith peel seed for the Studio Comments feature. The monolith
-    // still owns DOM observers and event listeners; this module owns the
-    // style payload builders so tests can pin them independently and ytkit.js
-    // can delegate to a feature namespace when the module is loaded.
+    // Studio Comments: the compact comment layout, its styles and the pass that
+    // keeps new comments in it.
 
     const STYLE_IDS = Object.freeze({
         base: 'chatStyleComments',
@@ -2055,6 +2053,47 @@
         return runtime;
     }
 
+    function createChatStyleCommentsFeature({
+        t, PageTypes, scopeCommentsCss, injectStyle, Z, addMutationRule, removeMutationRule
+    }) {
+        return {
+            id: 'chatStyleComments',
+            name: t('feature_chatStyleComments_name', 'Studio Comments'),
+            description: t('feature_chatStyleComments_desc', 'Gives comments a cleaner layout. Pinned comments, creator hearts, replies and YouTube\'s own buttons all stay.'),
+            group: 'Comments',
+            icon: 'message-square',
+            pages: [PageTypes.WATCH],
+            _styleElement: null,
+            _premiumStyleElement: null,
+            _premiumInteractionStyleElement: null,
+            _runtime: null,
+            init() {
+                // The selectors only match comments, so the sheets go in on any
+                // page and survive YouTube's in-page navigation.
+                this._styleElement = injectStyle(scopeCommentsCss(buildCommentRestyleCss()), this.id, true);
+                this._premiumStyleElement = injectStyle(scopeCommentsCss(buildPremiumCommentsCss()), STYLE_IDS.premium, true);
+                const interactionCss = buildPremiumInteractionCss({ tooltipZ: Z.TOAST + 2 }) + buildSelectorSupportFallbackCss();
+                this._premiumInteractionStyleElement = injectStyle(scopeCommentsCss(interactionCss), STYLE_IDS.interaction, true);
+                this._runtime = createChatStyleCommentsRuntime({
+                    document,
+                    window,
+                    requestAnimationFrame,
+                    addMutationRule,
+                    removeMutationRule,
+                    featureId: this.id,
+                    t
+                });
+                this._runtime.init();
+            },
+            destroy() {
+                this._styleElement?.remove(); this._styleElement = null;
+                this._premiumStyleElement?.remove(); this._premiumStyleElement = null;
+                this._premiumInteractionStyleElement?.remove(); this._premiumInteractionStyleElement = null;
+                this._runtime?.destroy(); this._runtime = null;
+            }
+        };
+    }
+
     const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
     features.chatStyleComments = Object.freeze({
         STYLE_IDS,
@@ -2066,7 +2105,8 @@
         buildVoteBadge,
         processComment,
         processAllComments,
-        createChatStyleCommentsRuntime
+        createChatStyleCommentsRuntime,
+        createChatStyleCommentsFeature
     });
 
     if (typeof module !== 'undefined' && module.exports) {
@@ -2080,7 +2120,8 @@
             buildVoteBadge,
             processComment,
             processAllComments,
-            createChatStyleCommentsRuntime
+            createChatStyleCommentsRuntime,
+            createChatStyleCommentsFeature
         };
     }
 })();

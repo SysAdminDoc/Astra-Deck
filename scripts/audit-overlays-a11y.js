@@ -23,6 +23,7 @@ function readSources(overrides = {}) {
         subscriptionGroups: overrides.subscriptionGroups ?? fs.readFileSync(path.join(ROOT, 'extension', 'features', 'subscription-groups', 'index.js'), 'utf8'),
         downloadUi: overrides.downloadUi ?? fs.readFileSync(path.join(ROOT, 'extension', 'features', 'download-ui', 'index.js'), 'utf8'),
         liveChat: overrides.liveChat ?? fs.readFileSync(path.join(ROOT, 'extension', 'features', 'live-chat', 'index.js'), 'utf8'),
+        transcriptViewer: overrides.transcriptViewer ?? fs.readFileSync(path.join(ROOT, 'extension', 'features', 'transcript-viewer', 'index.js'), 'utf8'),
         videoNotes: overrides.videoNotes ?? fs.readFileSync(path.join(ROOT, 'extension', 'features', 'video-notes', 'index.js'), 'utf8'),
         digitalWellbeing: overrides.digitalWellbeing ?? fs.readFileSync(path.join(ROOT, 'extension', 'features', 'digital-wellbeing', 'index.js'), 'utf8'),
         elementZapper: overrides.elementZapper ?? fs.readFileSync(path.join(ROOT, 'extension', 'features', 'element-zapper', 'index.js'), 'utf8'),
@@ -287,7 +288,7 @@ function audit(sources = readSources(), { quiet = false } = {}) {
     const checks = [];
     const add = (name, ok, failure) => checks.push({ name, ok: Boolean(ok), failure });
 
-    const { ytkit, toastDom, settingsPanel, subscriptionGroups, downloadUi, liveChat, videoNotes, digitalWellbeing, elementZapper, stickyChat, smoke , popupHtml, sidepanelHtml} = sources;
+    const { ytkit, toastDom, settingsPanel, subscriptionGroups, downloadUi, liveChat, transcriptViewer, videoNotes, digitalWellbeing, elementZapper, stickyChat, smoke , popupHtml, sidepanelHtml} = sources;
     const featureModuleCount = Object.keys(sources.allFeatureModules || {}).length;
     add('Overlay audit still covers the feature modules',
         featureModuleCount >= MIN_FEATURE_MODULES,
@@ -421,15 +422,15 @@ function audit(sources = readSources(), { quiet = false } = {}) {
 
     // Transcript viewer and transcript search.
     add('Transcript viewer is a labelled region',
-        ytkit.includes("panel.setAttribute('role', 'region')") &&
-        ytkit.includes("panel.setAttribute('aria-labelledby', 'ytkit-transcript-title')") &&
-        ytkit.includes("title.id = 'ytkit-transcript-title'"),
+        transcriptViewer.includes("panel.setAttribute('role', 'region')") &&
+        transcriptViewer.includes("panel.setAttribute('aria-labelledby', 'ytkit-transcript-title')") &&
+        transcriptViewer.includes("title.id = 'ytkit-transcript-title'"),
         'Transcript viewer must be a region labelled by its title');
     add('Transcript viewer status/export/body announce changes',
-        ytkit.includes("meta.setAttribute('aria-live', 'polite')") &&
-        ytkit.includes("exportBar.setAttribute('aria-label', t('transcriptExportActionsAria', 'Transcript export actions'))") &&
-        ytkit.includes("b.setAttribute('aria-label', title)") &&
-        ytkit.includes("body.setAttribute('aria-live', 'polite')"),
+        transcriptViewer.includes("meta.setAttribute('aria-live', 'polite')") &&
+        transcriptViewer.includes("exportBar.setAttribute('aria-label', t('transcriptExportActionsAria', 'Transcript export actions'))") &&
+        transcriptViewer.includes("b.setAttribute('aria-label', title)") &&
+        transcriptViewer.includes("body.setAttribute('aria-live', 'polite')"),
         'Transcript viewer must expose polite state updates and named export actions');
     // This used to require an aria-label ON the line, which is what broke it:
     // the label won the accessible-name computation over the button's own
@@ -437,9 +438,9 @@ function audit(sources = readSources(), { quiet = false } = {}) {
     // transcript read back as a list of "Jump to 0:05" with no words in it.
     // The words are the name now; the jump hint is the title/description.
     add('Transcript lines and toggle are labelled',
-        ytkit.includes("closeBtn.setAttribute('aria-label', t('transcriptCollapseAria', 'Collapse transcript'))") &&
-        ytkit.includes("line.title = t('transcriptJumpAriaTpl', 'Jump to {time} in the transcript')") &&
-        !ytkit.includes("line.setAttribute('aria-label'"),
+        transcriptViewer.includes("closeBtn.setAttribute('aria-label', t('transcriptCollapseAria', 'Collapse transcript'))") &&
+        transcriptViewer.includes("line.title = t('transcriptJumpAriaTpl', 'Jump to {time} in the transcript')") &&
+        !transcriptViewer.includes("line.setAttribute('aria-label'"),
         'Transcript lines must keep their own words as the accessible name');
     add('Transcript viewer controls have focus-visible and target size',
         ytkit.includes('.ytkit-transcript-toggle:focus-visible') &&

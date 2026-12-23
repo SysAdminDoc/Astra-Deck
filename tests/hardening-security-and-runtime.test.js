@@ -41,6 +41,7 @@ const {
     loadPolicyProfileModule,
     loadSelectorPackContext,
 } = require('./helpers/hardening-fixtures');
+const { featureFileSource } = require('./helpers/source');
 
 // ── v3.14.0 C1: ReDoS guard in videoHider ──
 test('videoHider compiles filter regexes only through the shared ReDoS guard', () => {
@@ -3341,9 +3342,9 @@ test('reaction spammer panel interval is clamped to a 500 ms minimum floor', () 
     // to `_INTERVAL_MIN_MS_FLOOR` (the runtime min is now read via a
     // settings-aware getter). The 500ms safety floor is preserved.
     assert.match(
-        ytkitSource,
+        featureFileSource('reactionSpammer'),
         /_INTERVAL_MIN_MS_FLOOR:\s*500,/,
-        'ytkit.js reaction-spammer feature must declare _INTERVAL_MIN_MS_FLOOR: 500',
+        'the reaction-spammer feature must declare _INTERVAL_MIN_MS_FLOOR: 500',
     );
     // The userscript companion clamps the same floor — pin its constant too.
     const userscriptSource = fs.readFileSync(
@@ -3360,9 +3361,10 @@ test('reaction spammer panel interval is clamped to a 500 ms minimum floor', () 
 test('reaction spammer panel surfaces a one-shot rate-limit warning toast on first open', () => {
     // First-time launcher click warns the user about YouTube's heuristics;
     // _reactionSpammerAck is persisted so the toast doesn't re-fire forever.
-    const toastStart = ytkitSource.indexOf('_maybeShowFirstUseWarning');
+    const source = featureFileSource('reactionSpammer');
+    const toastStart = source.indexOf('_maybeShowFirstUseWarning');
     assert.ok(toastStart > -1, 'reaction spammer must expose _maybeShowFirstUseWarning');
-    const block = ytkitSource.slice(toastStart, toastStart + 1500);
+    const block = source.slice(toastStart, toastStart + 1500);
     assert.match(block, /_reactionSpammerAck/,
         'first-use warning must read appState.settings._reactionSpammerAck');
     assert.match(block, /showToast\(/,

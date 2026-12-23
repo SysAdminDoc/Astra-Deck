@@ -64,13 +64,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: A segment skipped once plays if the user seeks back into it. A buffer from 0 to 3 seconds moves the landing point. Defaults keep today's behavior.
   Complexity: M
 
-- [ ] P2: Stop loading code for features that are off
-  Why: Every YouTube page parses 1.5 MB of features that are off by default.
-  Evidence: Default-off features are 1,500,822 of 2,588,236 bytes in `extension/ytkit.js`. 275 features are still inline (`scripts/monolith-peel-baseline.json`).
-  Touches: `extension/ytkit.js`, new `extension/features/*/index.js` modules, `scripts/generate-runtime-bootstrap.js`, manifest lists, `YTKit.user.js` sync.
-  Acceptance: Chat comment styling, the watch page restyle, the transcript viewer, Reaction Sender and Spaced Review load only when on. `ytkit.js` drops by at least 300 KB and the startup benchmark's parse time doesn't rise.
-  Complexity: L
-
 - [ ] P2: Cut the README down to what a visitor needs
   Why: Install steps sit inside 1,514 lines, 662 of them generated settings tables.
   Evidence: `README.md:484-1145`.

@@ -16,7 +16,7 @@ const repoRoot = path.join(__dirname, '..');
 const corePath = path.join(repoRoot, 'extension', 'core', 'transcript-service.js');
 const ytkitPath = path.join(repoRoot, 'extension', 'ytkit.js');
 const manifestPath = path.join(repoRoot, 'extension', 'manifest.json');
-const { runtimeModules } = require('./helpers/source');
+const { featureFileSource, runtimeModules } = require('./helpers/source');
 
 function loadFactoryIntoFreshGlobal() {
     // Pretend we're at content-script load time: YTKitCore namespace exists,
@@ -1080,8 +1080,7 @@ test('the page language names the tracks, and a strange one is not sent', async 
 });
 
 test('the viewer labels the mobile route the same as other fresh player data', () => {
-    const ytkit = fs.readFileSync(ytkitPath, 'utf8');
-    assert.match(ytkit, /case 'innertube-player':\s+case 'innertube-mobile': return t\('transcriptSourceInnertube'/);
+    assert.match(featureFileSource('transcriptViewer'), /case 'innertube-player':\s+case 'innertube-mobile': return t\('transcriptSourceInnertube'/);
 });
 
 test('fallback client versions reflect current verified Innertube clients', () => {

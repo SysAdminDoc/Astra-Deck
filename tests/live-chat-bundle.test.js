@@ -9,7 +9,7 @@ const REPO_ROOT = path.join(__dirname, '..');
 const EXTENSION_ROOT = path.join(REPO_ROOT, 'extension');
 const manifest = JSON.parse(fs.readFileSync(path.join(EXTENSION_ROOT, 'manifest.json'), 'utf8'));
 const liveChatModule = require('../extension/features/live-chat/index.js');
-const { runtimeModules } = require('./helpers/source');
+const { featureFileSource, runtimeModules } = require('./helpers/source');
 
 function getScriptGroups() {
     const groups = manifest.content_scripts.filter((entry) => entry.world === 'ISOLATED' && entry.js);
@@ -447,11 +447,11 @@ test('reaction sender copy routes through the injected t() helper in both twins'
     assert.match(moduleSource, /t\('reactionSenderSentTpl', /,
         'sent status must route through the {emoji} template key');
 
-    const monolith = fs.readFileSync(path.join(EXTENSION_ROOT, 'ytkit.js'), 'utf8');
-    assert.match(monolith, /title\.textContent = t\('feature_reactionSpammer_name', 'Reaction Spammer'\)/,
-        'ytkit.js reaction spammer twin must route its panel title through t()');
-    assert.match(monolith, /t\('reactionSenderRefresh', 'Refresh reactions'\)/,
-        'ytkit.js twin must share the reactionSender* keys');
+    const watchPageTwin = featureFileSource('reactionSpammer');
+    assert.match(watchPageTwin, /title\.textContent = t\('feature_reactionSpammer_name', 'Reaction Spammer'\)/,
+        'the watch page reaction spammer twin must route its panel title through t()');
+    assert.match(watchPageTwin, /t\('reactionSenderRefresh', 'Refresh reactions'\)/,
+        'the watch page twin must share the reactionSender* keys');
 
     const en = JSON.parse(fs.readFileSync(
         path.join(EXTENSION_ROOT, '_locales', 'en', 'messages.json'), 'utf8'));
