@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "alter Player, alte Fortschrittsleiste, durchsichtige Schaltflächen"
   },
+  "feature_classicSidebar_desc": {
+    "message": "Hält die Menüs der linken Seitenleiste unter ihren alten Überschriften offen. „Abos“ steht wieder unter „Shorts“, und „Mein YouTube“ zeigt alle Links."
+  },
+  "feature_classicSidebar_name": {
+    "message": "Klassische Seitenleiste"
+  },
+  "feature_classicSidebar_search": {
+    "message": "alte Seitenleiste, altes Layout, Menüs aufklappen, Abos-Link, positiv bewertete Videos"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "Entfernt Tracking-Parameter (si, pp, feature) aus kopierten und geteilten YouTube-Links"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "Zeit im Tab-Titel anzeigen"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "Listet deine Abos in der linken Seitenleiste nach Namen auf, auch die hinter „Mehr anzeigen“"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "Kanäle in der Seitenleiste von A bis Z"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "Abos sortieren, alphabetisch, Kanal finden, Aboliste"
   },
   "feature_sleepTimer_desc": {
     "message": "Wiedergabe nach einer gewählten Minutenzahl pausieren. Der Player-Countdown-Chip ermöglicht Abbrechen oder 5 Minuten hinzufügen."

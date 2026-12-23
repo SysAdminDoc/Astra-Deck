@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "vecchio player, vecchia barra di avanzamento, pulsanti trasparenti"
   },
+  "feature_classicSidebar_desc": {
+    "message": "Tiene aperti i menu della barra laterale sinistra sotto i vecchi titoli. Iscrizioni torna sotto Shorts e «Tu» mostra tutti i suoi link."
+  },
+  "feature_classicSidebar_name": {
+    "message": "Barra laterale classica"
+  },
+  "feature_classicSidebar_search": {
+    "message": "vecchia barra laterale, vecchio layout, menu aperti, link iscrizioni, video piaciuti"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "Rimuove i parametri di tracciamento (si, pp, feature) dai link di YouTube che copi o condividi"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "Mostra tempo nel titolo scheda"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "Elenca per nome le tue iscrizioni nella barra laterale sinistra, comprese quelle dietro «Mostra altro»"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "Canali della barra laterale dalla A alla Z"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "ordinare iscrizioni, ordine alfabetico, trovare un canale, elenco iscrizioni"
   },
   "feature_sleepTimer_desc": {
     "message": "Metti in pausa la riproduzione dopo un numero scelto di minuti. Il chip conto alla rovescia del player ti permette di annullare o aggiungere 5 minuti."

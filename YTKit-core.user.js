@@ -2000,7 +2000,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 		'Home / Subscriptions': [
 			{ labelKey: 'settingsSectionFeedLayout', fallback: 'Feed layout', match: /^(hideHomeFeed|videosPerRow|titleCaseTransform|subscriptionsGrid|homepageGridAlign|fullWidthSubscriptions|listFeedLayout|viewsOnSeparateLine|fullTitles|videoAgeColors|disableInfiniteScroll|hideQueueOnThumbnails)$/ },
 			{ labelKey: 'settingsSectionHeader', fallback: 'Header', match: /^(hideCreateButton|hideVoiceSearch|logoToSubscriptions|widenSearchBar|hideOwnAvatar|compactUnfixedHeader|hideNotificationBadge)$/ },
-			{ labelKey: 'settingsSectionNavigation', fallback: 'Navigation', match: /^(hiddenGuideElementsManager|hideSidebar|quickLinkMenu|rssFeedLink|redirectHomeToSubs|redirectToVideosTab)$/ },
+			{ labelKey: 'settingsSectionNavigation', fallback: 'Navigation', match: /^(hiddenGuideElementsManager|classicSidebar|sidebarChannelsByName|hideSidebar|quickLinkMenu|rssFeedLink|redirectHomeToSubs|redirectToVideosTab)$/ },
 			{ labelKey: 'settingsSectionDiscovery', fallback: 'Discovery', match: /.*/ }
 		],
 		Theme: [
@@ -14739,6 +14739,8 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "fineSpeedControl", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "showChannelVideoCount", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hideHomeFeed", category: "nav", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
+	Object.freeze({ key: "classicSidebar", category: "nav", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
+	Object.freeze({ key: "sidebarChannelsByName", category: "nav", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "redirectHomeToSubs", category: "nav", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "notInterestedButton", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "timestampBookmarks", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -30786,6 +30788,168 @@ void 0;
 		else _NATIVE.removeAttribute(STATE_ATTR);
 	}
 	_obsRegister([ENABLE_ATTR], sync);
+	sync();
+})();
+(function() {
+	'use strict';
+	if (typeof document === 'undefined' || typeof WeakMap !== 'function') return;
+	var ATTR = 'data-ytkit-sidebar';
+	var MENU = 'guideCollapsibleSectionEntryRenderer';
+	var MORE = 'guideCollapsibleEntryRenderer';
+	var HOLDS_SUBSCRIPTIONS = 'GUIDE_ACTION_ADD_TO_SUBSCRIPTIONS';
+	var arranged = new WeakMap();
+	var subscriptionEntries = new WeakMap();
+	function copyWith(object, changes) {
+		return Object.assign({}, object, changes);
+	}
+	function wrap(key, value) {
+		var item = {};
+		item[key] = value;
+		return item;
+	}
+	function entryOf(item) {
+		return (item && item.guideEntryRenderer) || null;
+	}
+	function browseIdOf(item) {
+		var entry = entryOf(item);
+		var endpoint = entry && entry.navigationEndpoint && entry.navigationEndpoint.browseEndpoint;
+		return (endpoint && endpoint.browseId) || '';
+	}
+	function isSubscription(item) {
+		var entry = entryOf(item);
+		var own = entry && entry.entryData && entry.entryData.guideEntryData;
+		return Boolean(own && /^UC/.test(own.guideEntryId || ''));
+	}
+	function nameOf(item) {
+		var title = entryOf(item).formattedTitle || {};
+		if (typeof title.simpleText === 'string') return title.simpleText;
+		return Array.isArray(title.runs) ? title.runs.map(function(run) { return run.text; }).join('') : '';
+	}
+	function hiddenRows(item) {
+		var more = item && item[MORE];
+		return more && Array.isArray(more.expandableItems) ? more.expandableItems : null;
+	}
+	function subscriptionsIn(list) {
+		return list.reduce(function(all, item) {
+			return all.concat((hiddenRows(item) || [item]).filter(isSubscription));
+		}, []);
+	}
+	function changeRows(list, change) {
+		return change(list).map(function(item) {
+			var hidden = hiddenRows(item);
+			return hidden ? wrap(MORE, copyWith(item[MORE], { expandableItems: change(hidden) })) : item;
+		});
+	}
+	function holdsSubscriptions(holder) {
+		return Array.isArray(holder.handlerDatas) && holder.handlerDatas.indexOf(HOLDS_SUBSCRIPTIONS) > -1;
+	}
+	function subscriptionMenu(data) {
+		return data.items.find(function(item) {
+			var menu = item && item[MENU];
+			return menu && holdsSubscriptions(menu) && Array.isArray(menu.sectionItems);
+		}) || null;
+	}
+	function subscriptionList(data) {
+		var item = subscriptionMenu(data);
+		if (item) return item[MENU].sectionItems;
+		return holdsSubscriptions(data) ? data.items : null;
+	}
+	function withSubscriptionList(data, list) {
+		var from = subscriptionMenu(data);
+		if (!from) return copyWith(data, { items: list });
+		return copyWith(data, {
+			items: data.items.map(function(item) {
+				return item === from ? wrap(MENU, copyWith(item[MENU], { sectionItems: list })) : item;
+			})
+		});
+	}
+	function byName(list) {
+		var collator = new Intl.Collator(document.documentElement.lang || undefined, { numeric: true, sensitivity: 'base' });
+		var sorted = subscriptionsIn(list).sort(function(a, b) {
+			return collator.compare(nameOf(a), nameOf(b));
+		});
+		return changeRows(list, function(rows) {
+			return rows.map(function(item) { return isSubscription(item) ? sorted.shift() : item; });
+		});
+	}
+	function splitSubscriptionsEntry(header) {
+		var known = subscriptionEntries.get(header);
+		if (known) return known;
+		var entry = header.guideEntryRenderer;
+		var endpoint = entry.navigationEndpoint;
+		var metadata = endpoint.commandMetadata || {};
+		known = {
+			link: wrap('guideEntryRenderer', copyWith(entry, { entryData: undefined })),
+			heading: wrap('guideEntryRenderer', copyWith(entry, {
+				navigationEndpoint: copyWith(endpoint, {
+					commandMetadata: copyWith(metadata, {
+						webCommandMetadata: copyWith(metadata.webCommandMetadata, { url: '/feed/channels' })
+					}),
+					browseEndpoint: { browseId: 'FEchannels' }
+				})
+			}))
+		};
+		subscriptionEntries.set(header, known);
+		return known;
+	}
+	function classicOrder(items) {
+		var top = [], you = [], subscriptions = [], rest = [];
+		items.forEach(function(item) {
+			var menu = item && item[MENU];
+			if (!menu) {
+				(you.length || subscriptions.length || rest.length ? rest : top).push(item);
+				return;
+			}
+			var id = browseIdOf(menu.headerEntry);
+			var open = copyWith(menu, { isCollapsed: false, expanderIcon: undefined, collapserIcon: undefined });
+			if (id === 'FEsubscriptions' && !items.some(function(other) { return browseIdOf(other) === id; })) {
+				var split = splitSubscriptionsEntry(menu.headerEntry);
+				top.push(split.link);
+				open.headerEntry = split.heading;
+			}
+			(id === 'FElibrary' ? you : id === 'FEsubscriptions' ? subscriptions : rest).push(wrap(MENU, open));
+		});
+		return top.concat(you, subscriptions, rest);
+	}
+	function arrange(data, classic, sorted) {
+		var list = sorted && subscriptionList(data);
+		var next = list ? withSubscriptionList(data, byName(list)) : data;
+		if (!classic || !next.items.some(function(item) { return item && item[MENU]; })) return next;
+		return copyWith(next, { items: classicOrder(next.items) });
+	}
+	function carryOver(record) {
+		var list = subscriptionList(record.shown);
+		var before = new Set(record.subscriptions);
+		var now = new Set(list ? subscriptionsIn(list) : []);
+		var added = Array.from(now).filter(function(item) { return !before.has(item); });
+		var gone = new Set(record.subscriptions.filter(function(item) { return !now.has(item); }));
+		if (!added.length && !gone.size) return false;
+		record.own = withSubscriptionList(record.own, added.concat(changeRows(subscriptionList(record.own), function(rows) {
+			return rows.filter(function(item) { return !gone.has(item); });
+		})));
+		return true;
+	}
+	function sync() {
+		var wanted = String(_bridgeGet(ATTR) || '').split(':')[0];
+		var classic = wanted.indexOf('classic') > -1;
+		var sorted = wanted.indexOf('names') > -1;
+		document.querySelectorAll('ytd-guide-section-renderer').forEach(function(section) {
+			var data = section.data;
+			if (!data || !Array.isArray(data.items)) return;
+			var record = arranged.get(section);
+			if (record && record.shown !== data) record = null;
+			if (record && !carryOver(record) && record.wanted === wanted) return;
+			var own = record ? record.own : data;
+			var shown = arrange(own, classic, sorted);
+			if (shown === own) arranged.delete(section);
+			else {
+				var list = subscriptionList(shown);
+				arranged.set(section, { own: own, shown: shown, wanted: wanted, subscriptions: list ? subscriptionsIn(list) : [] });
+			}
+			if (shown !== data) section.data = shown;
+		});
+	}
+	_obsRegister([ATTR], sync);
 	sync();
 })();
 (function() {

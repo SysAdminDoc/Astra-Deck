@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "古いプレーヤー, 以前の再生バー, 透明なボタン"
   },
+  "feature_classicSidebar_desc": {
+    "message": "左サイドバーのメニューを、以前の見出しのまま開いておきます。「登録チャンネル」はショートの下に戻り、「マイページ」にはすべてのリンクが表示されます。"
+  },
+  "feature_classicSidebar_name": {
+    "message": "クラシックサイドバー"
+  },
+  "feature_classicSidebar_search": {
+    "message": "以前のサイドバー, 旧レイアウト, メニューを開いたまま, 登録チャンネルのリンク, 高く評価した動画"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "コピーまたは共有した YouTube リンクから、トラッキング用パラメータ(si、pp、feature)を取り除きます"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "タブタイトルに時刻を表示"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "左サイドバーの登録チャンネルを名前順に並べます（「もっと見る」の中も含む）"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "サイドバーのチャンネルを名前順に"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "登録チャンネルを並べ替え, 名前順, 五十音順, チャンネルを探す"
   },
   "feature_sleepTimer_desc": {
     "message": "指定した分数後に再生を一時停止。プレーヤーのカウントダウンチップでキャンセルまたは 5 分追加が可能。"

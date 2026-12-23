@@ -212,6 +212,8 @@
   "fineSpeedControl": false,
   "showChannelVideoCount": false,
   "hideHomeFeed": false,
+  "classicSidebar": false,
+  "sidebarChannelsByName": false,
   "redirectHomeToSubs": false,
   "notInterestedButton": false,
   "timestampBookmarks": false,

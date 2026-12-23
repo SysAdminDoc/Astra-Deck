@@ -6,15 +6,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ## Research-Driven Additions
 
-### Next (P2)
-
-- [ ] P2: Offer the classic sidebar and an A to Z channel list
-  Why: The December sidebar folds everything into menus, and people with hundreds of channels can't find one.
-  Evidence: r/youtube thread 1ynlbkj. YouTubeTweak v3.2.0 ships the old sidebar. Control Panel issue 386.
-  Touches: a new `extension/features/` module, `extension/core/settings-schema.js`, 11 locales, a sidebar fixture.
-  Acceptance: Two off-by-default switches. One keeps sections open in the old order, one sorts subscribed channels by name. Both work after navigation and leave keyboard focus order intact.
-  Complexity: M
-
 ### Later (P3)
 
 - [ ] P3: Add a Focus and Explore switch to the page

@@ -2879,6 +2879,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "old player, old progress bar, glass buttons, see-through controls"
   },
+  "feature_classicSidebar_desc": {
+    "message": "Keeps the menus in the left sidebar open under their old headings. Subscriptions goes back under Shorts, and You shows all its links."
+  },
+  "feature_classicSidebar_name": {
+    "message": "Classic Sidebar"
+  },
+  "feature_classicSidebar_search": {
+    "message": "old sidebar, old layout, expand menus, keep sections open, subscriptions link, liked videos, your videos"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "Strip tracking params (si, pp, feature) from copied/shared YouTube links"
   },
@@ -5117,6 +5126,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "Show Time in Tab Title"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "Lists your subscriptions in the left sidebar by name, including the ones behind Show more"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "Sidebar Channels A to Z"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "sort subscriptions, alphabetical order, find a channel, subscription list"
   },
   "feature_sleepTimer_desc": {
     "message": "Pause playback after a chosen number of minutes. The player countdown chip lets you cancel or add 5 minutes."

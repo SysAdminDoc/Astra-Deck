@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "이전 플레이어, 예전 진행 바, 투명한 버튼"
   },
+  "feature_classicSidebar_desc": {
+    "message": "왼쪽 사이드바의 메뉴를 예전 제목 아래에 펼쳐 둡니다. ‘구독’은 Shorts 아래로 돌아가고 ‘내 페이지’에는 모든 링크가 표시됩니다."
+  },
+  "feature_classicSidebar_name": {
+    "message": "클래식 사이드바"
+  },
+  "feature_classicSidebar_search": {
+    "message": "예전 사이드바, 예전 레이아웃, 메뉴 펼치기, 구독 링크, 좋아요 표시한 동영상"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "복사하거나 공유한 YouTube 링크에서 추적 매개변수(si, pp, feature)를 제거합니다"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "탭 제목에 시간 표시"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "왼쪽 사이드바의 구독 채널을 이름순으로 정렬합니다(‘더보기’에 숨은 채널 포함)"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "사이드바 채널 이름순 정렬"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "구독 정렬, 가나다순, 채널 찾기, 구독 목록"
   },
   "feature_sleepTimer_desc": {
     "message": "설정한 시간(분) 후 재생을 일시 중지합니다. 플레이어 카운트다운 칩으로 취소하거나 5분을 추가할 수 있습니다."

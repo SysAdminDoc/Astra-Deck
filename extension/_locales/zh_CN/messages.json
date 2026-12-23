@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "旧版播放器, 旧进度条, 透明按钮"
   },
+  "feature_classicSidebar_desc": {
+    "message": "让左侧边栏的菜单保持展开，并恢复原来的标题。“订阅”回到 Shorts 下方，“我”会显示全部链接。"
+  },
+  "feature_classicSidebar_name": {
+    "message": "经典侧边栏"
+  },
+  "feature_classicSidebar_search": {
+    "message": "旧侧边栏, 旧版布局, 展开菜单, 订阅链接, 赞过的视频"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "从复制/分享的 YouTube 链接中去除跟踪参数（si、pp、feature）"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "标签标题中显示时间"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "按名称排列左侧边栏中的订阅频道，包括“展开”后面的频道"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "侧边栏频道按名称排序"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "订阅排序, 字母顺序, 查找频道, 订阅列表"
   },
   "feature_sleepTimer_desc": {
     "message": "在设定的分钟数后暂停播放。播放器倒计时标签可取消或增加 5 分钟。"

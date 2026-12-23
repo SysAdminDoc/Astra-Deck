@@ -32,8 +32,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Title Font 518,
     // Hide Videos You Pass Over 519, Visits Before Hiding 520,
     // Hide Shorts on Home 521, Hide Shorts in Subscriptions 522, Hide Shorts in Search 523, Hide Shorts Beside Videos 524, Hide Shorts on Channel Pages 525,
-    // Play Segments You Rewind Into 526, Resume a Moment Early 527.
-    assert.equal(facts.schemaEntries, 527);
+    // Play Segments You Rewind Into 526, Resume a Moment Early 527,
+    // Classic Sidebar 528, Sidebar Channels A to Z 529.
+    assert.equal(facts.schemaEntries, 529);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -48,9 +49,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // channel-intro-outro one (135, 42) and the home-feed one (136, 43). Watch
     // Page Restyle, the transcript sidebar, the reaction sender and the study
     // export moved out of ytkit.js into their own four, and the check for other installed copies is one more (141, 48).
-    // The one that counts passed-over videos makes 142, 49.
-    assert.equal(facts.runtimeModules, 142);
-    assert.equal(facts.featureModules.length, 49);
+    // The one that counts passed-over videos makes 142, 49, and sidebar-order 143, 50.
+    assert.equal(facts.runtimeModules, 143);
+    assert.equal(facts.featureModules.length, 50);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two
@@ -58,8 +59,8 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Comment Draft 315, Hide Home Feed 316, and the 13 rows for settings
     // only the popup used to show 329, Title Font 330,
     // and Hide Videos You Pass Over with its Visits Before Hiding 332,
-    // and the five places under Remove Shorts 337.
-    assert.equal(facts.featureIds.length, 337);
+    // the five places under Remove Shorts 337, and the two sidebar switches 339.
+    assert.equal(facts.featureIds.length, 339);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -79,7 +80,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`527` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`529` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

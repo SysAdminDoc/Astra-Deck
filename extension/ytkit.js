@@ -4845,6 +4845,8 @@ const STORAGE_KEYS = Object.freeze({
             fineSpeedControl: false,
             showChannelVideoCount: false,
             hideHomeFeed: false,
+            classicSidebar: false,
+            sidebarChannelsByName: false,
             redirectHomeToSubs: false,
             notInterestedButton: false,
             timestampBookmarks: false,
@@ -33124,6 +33126,38 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: t('feature_hideHomeFeed_desc', 'Leaves Home empty except for the search bar and the sidebar. A button brings the feed back until you leave the page.'),
             group: 'Home / Subscriptions',
             icon: 'eye-off'
+        }),
+        createLazyFeatureEntry(['features/sidebar-order/index.js'], () => globalThis.YTKitFeatures?.sidebarOrder?.createClassicSidebarFeature?.({
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            addScopedMutationRule,
+            removeScopedMutationRule,
+            publishBridgeAttribute,
+            clearBridgeAttribute,
+            t
+        }), {
+            id: 'classicSidebar',
+            name: t('feature_classicSidebar_name', 'Classic Sidebar'),
+            description: t('feature_classicSidebar_desc', 'Keeps the menus in the left sidebar open under their old headings. Subscriptions goes back under Shorts, and You shows all its links.'),
+            group: 'Home / Subscriptions',
+            icon: 'sidebar'
+        }),
+        createLazyFeatureEntry(['features/sidebar-order/index.js'], () => globalThis.YTKitFeatures?.sidebarOrder?.createSidebarChannelsByNameFeature?.({
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            addScopedMutationRule,
+            removeScopedMutationRule,
+            publishBridgeAttribute,
+            clearBridgeAttribute,
+            t
+        }), {
+            id: 'sidebarChannelsByName',
+            name: t('feature_sidebarChannelsByName_name', 'Sidebar Channels A to Z'),
+            description: t('feature_sidebarChannelsByName_desc', 'Lists your subscriptions in the left sidebar by name, including the ones behind Show more'),
+            group: 'Home / Subscriptions',
+            icon: 'list'
         }),
         // ═══════════════════════════════════════════════════════════════════
         //  OPTIONAL COMPANION FEATURES — delegated to the peeled module

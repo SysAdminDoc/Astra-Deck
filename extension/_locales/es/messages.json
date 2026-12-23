@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "reproductor antiguo, barra de progreso antigua, botones transparentes"
   },
+  "feature_classicSidebar_desc": {
+    "message": "Mantiene abiertos los menús de la barra lateral izquierda bajo sus antiguos títulos. Suscripciones vuelve debajo de Shorts y «Tú» muestra todos sus enlaces."
+  },
+  "feature_classicSidebar_name": {
+    "message": "Barra lateral clásica"
+  },
+  "feature_classicSidebar_search": {
+    "message": "barra lateral antigua, diseño antiguo, menús abiertos, enlace a suscripciones, vídeos que me gustan"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "Quita los parámetros de seguimiento (si, pp, feature) de los enlaces de YouTube que copias o compartes"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "Mostrar tiempo en el título de la pestaña"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "Ordena por nombre tus suscripciones en la barra lateral izquierda, incluidas las que están tras «Mostrar más»"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "Canales de la barra lateral de la A a la Z"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "ordenar suscripciones, orden alfabético, encontrar un canal, lista de suscripciones"
   },
   "feature_sleepTimer_desc": {
     "message": "Pausar la reproducción después de un número elegido de minutos. El chip de cuenta regresiva del reproductor te permite cancelar o agregar 5 minutos."

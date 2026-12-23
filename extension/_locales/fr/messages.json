@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "ancien lecteur, ancienne barre de progression, boutons transparents"
   },
+  "feature_classicSidebar_desc": {
+    "message": "Garde ouverts les menus de la barre latérale gauche, sous leurs anciens titres. Abonnements revient sous Shorts et « Vous » affiche tous ses liens."
+  },
+  "feature_classicSidebar_name": {
+    "message": "Barre latérale classique"
+  },
+  "feature_classicSidebar_search": {
+    "message": "ancienne barre latérale, ancienne présentation, menus ouverts, lien abonnements, vidéos j'aime"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "Supprime les paramètres de suivi (si, pp, feature) des liens YouTube que vous copiez ou partagez"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "Afficher le temps dans le titre de l'onglet"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "Classe vos abonnements par nom dans la barre latérale gauche, y compris ceux cachés derrière « Plus »"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "Chaînes de la barre latérale de A à Z"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "trier les abonnements, ordre alphabétique, trouver une chaîne, liste des abonnements"
   },
   "feature_sleepTimer_desc": {
     "message": "Mettre en pause la lecture après un nombre de minutes choisi. La puce de compte à rebours du Player permet d'annuler ou d'ajouter 5 minutes."

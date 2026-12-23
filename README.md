@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `527` entries across `18` categories |
-| Runtime graph | `142` modules, including `49` peeled feature modules and `337` declared feature IDs |
+| Settings schema | `529` entries across `18` categories |
+| Runtime graph | `143` modules, including `50` peeled feature modules and `339` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -251,7 +251,7 @@ SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.aj
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 522 settings, with its default, the values it takes and which builds have it.
+Every one of the 524 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -317,7 +317,7 @@ Every one of the 522 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Navigation and Guide</strong>: 19 settings</summary>
+<summary><strong>Navigation and Guide</strong>: 21 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -329,6 +329,8 @@ Every one of the 522 settings, with its default, the values it takes and which b
 | <a id="setting-quickLinkItems"></a><strong>Quick link items</strong><br><code>quickLinkItems</code> | Defines up to ten masthead quick links, one Label and YouTube path per line; unsafe schemes and non-YouTube destinations are rejected. | Default: 6 preset lines | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-titleNormalization"></a><strong>Normalize Clickbait Titles</strong><br><code>titleNormalization</code> | Convert ALL CAPS titles to Title Case. Reduces clickbait without changing meaning. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideHomeFeed"></a><strong>Hide Home Feed</strong><br><code>hideHomeFeed</code> | Leaves Home empty except for the search bar and the sidebar. A button brings the feed back until you leave the page. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-classicSidebar"></a><strong>Classic Sidebar</strong><br><code>classicSidebar</code> | Keeps the menus in the left sidebar open under their old headings. Subscriptions goes back under Shorts, and You shows all its links. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-sidebarChannelsByName"></a><strong>Sidebar Channels A to Z</strong><br><code>sidebarChannelsByName</code> | Lists your subscriptions in the left sidebar by name, including the ones behind Show more | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-redirectHomeToSubs"></a><strong>Redirect Home to Subscriptions</strong><br><code>redirectHomeToSubs</code> | Automatically redirect the YouTube homepage to your subscriptions feed | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-shareMenuCleaner"></a><strong>Clean Share Menu</strong><br><code>shareMenuCleaner</code> | Removes social media buttons from the share dialog, leaving only the URL copy option | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-openInNewTab"></a><strong>Open Videos in New Tab</strong><br><code>openInNewTab</code> | Makes video links on the home/subscriptions page open in a new tab instead of navigating away | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

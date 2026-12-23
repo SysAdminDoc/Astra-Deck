@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "старый плеер, старая полоса прокрутки, прозрачные кнопки"
   },
+  "feature_classicSidebar_desc": {
+    "message": "Меню левой боковой панели остаются открытыми под прежними заголовками. «Подписки» возвращаются под Shorts, а в разделе «Вы» видны все ссылки."
+  },
+  "feature_classicSidebar_name": {
+    "message": "Классическая боковая панель"
+  },
+  "feature_classicSidebar_search": {
+    "message": "старая боковая панель, старый вид, раскрыть меню, ссылка на подписки, понравившиеся"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "Удаляет параметры отслеживания (si, pp, feature) из скопированных и общих ссылок YouTube"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "Время в заголовке вкладки"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "Сортирует подписки в левой боковой панели по названию, включая скрытые под кнопкой «Развернуть»"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "Каналы боковой панели по алфавиту"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "сортировка подписок, алфавитный порядок, найти канал, список подписок"
   },
   "feature_sleepTimer_desc": {
     "message": "Приостановить воспроизведение через выбранное количество минут. Чип обратного отсчёта на плеере позволяет отменить или добавить 5 минут."

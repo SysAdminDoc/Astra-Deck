@@ -27,6 +27,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Remove Shorts has a switch for each place: Home, Subscriptions, search, beside videos and channel pages. They start out the way it worked before, so search still shows Shorts until you turn that one on.
 - SponsorBlock can play a skipped segment when you rewind into it (Play Segments You Rewind Into). Playing up to it from earlier still skips it.
 - SponsorBlock can stop a skip up to 3 seconds early, so the first word after a segment isn't cut off (Resume a Moment Early).
+- Classic Sidebar keeps the menus in YouTube's new left sidebar open under their old headings, puts the Subscriptions link back under Shorts, and shows the links the new You menu leaves out, such as Liked videos. Sidebar Channels A to Z lists your subscriptions there by name, including the ones behind Show more. Both are off by default. The idea comes from Control Panel for YouTube and YouTubeTweak.
 
 ### Fixed
 - In a small window, or on a laptop zoomed to 200%, the settings panel gives descriptions the full width again. They were squeezed into a narrow strip beside the switch.

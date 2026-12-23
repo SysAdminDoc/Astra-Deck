@@ -1,0 +1,53 @@
+{
+  "note": "Signed-in desktop sidebar, 2026-12-23: the one section element's data, cut to the fields its rows are drawn from. Channels are invented.",
+  "items": [
+    { "guideEntryRenderer": { "icon": { "iconType": "WHAT_TO_WATCH" }, "formattedTitle": { "simpleText": "Home" }, "navigationEndpoint": { "commandMetadata": { "webCommandMetadata": { "url": "/" } }, "browseEndpoint": { "browseId": "FEwhat_to_watch" } }, "isPrimary": true } },
+    { "guideEntryRenderer": { "icon": { "iconType": "TAB_SHORTS" }, "formattedTitle": { "simpleText": "Shorts" }, "serviceEndpoint": { "reelWatchEndpoint": {} }, "isPrimary": true } },
+    { "guideCollapsibleSectionEntryRenderer": {
+      "headerEntry": { "guideEntryRenderer": { "icon": { "iconType": "ACCOUNT_CIRCLE" }, "formattedTitle": { "simpleText": "You" }, "navigationEndpoint": { "commandMetadata": { "webCommandMetadata": { "url": "/feed/you" } }, "browseEndpoint": { "browseId": "FElibrary" } }, "targetId": "library-guide-item" } },
+      "expanderIcon": { "iconType": "EXPAND_MORE" },
+      "collapserIcon": { "iconType": "EXPAND_LESS" },
+      "expandedItemCount": 4,
+      "isCollapsed": false,
+      "sectionItems": [
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "History" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "FEhistory" } } } },
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Playlists" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "FEplaylist_aggregation" } } } },
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Watch later" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "VLWL" } } } },
+        { "guideDownloadsEntryRenderer": { "alwaysShow": false } },
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Liked videos" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "VLLL" } } } },
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Your videos" }, "navigationEndpoint": { "urlEndpoint": { "url": "https://studio.youtube.com/channel/UCexample/content" } } } }
+      ]
+    } },
+    { "guideCollapsibleSectionEntryRenderer": {
+      "headerEntry": { "guideEntryRenderer": { "icon": { "iconType": "SUBSCRIPTIONS" }, "formattedTitle": { "simpleText": "Subscriptions" }, "navigationEndpoint": { "clickTrackingParams": "c", "commandMetadata": { "webCommandMetadata": { "url": "/feed/subscriptions", "webPageType": "WEB_PAGE_TYPE_BROWSE" } }, "browseEndpoint": { "browseId": "FEsubscriptions" } }, "entryData": { "guideEntryData": { "guideEntryId": "subscriptions-channels-header" } }, "targetId": "subscriptions-guide-item" } },
+      "expanderIcon": { "iconType": "EXPAND_MORE" },
+      "collapserIcon": { "iconType": "EXPAND_LESS" },
+      "isCollapsed": true,
+      "handlerDatas": ["GUIDE_ACTION_ADD_TO_SUBSCRIPTIONS", "GUIDE_ACTION_REMOVE_FROM_SUBSCRIPTIONS"],
+      "sectionItems": [
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Quiet Woodshop" }, "presentationStyle": "GUIDE_ENTRY_PRESENTATION_STYLE_NEW_CONTENT", "navigationEndpoint": { "browseEndpoint": { "browseId": "UC0000000000000000000001" } }, "entryData": { "guideEntryData": { "guideEntryId": "UC0000000000000000000001" } } } },
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Channel 10" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "UC0000000000000000000002" } }, "entryData": { "guideEntryData": { "guideEntryId": "UC0000000000000000000002" } } } },
+        { "guideCollapsibleEntryRenderer": {
+          "expanderItem": { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Show more" } } },
+          "expandableItems": [
+            { "guideEntryRenderer": { "formattedTitle": { "simpleText": "élan Cycling" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "UC0000000000000000000003" } }, "entryData": { "guideEntryData": { "guideEntryId": "UC0000000000000000000003" } } } },
+            { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Channel 9" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "UC0000000000000000000004" } }, "entryData": { "guideEntryData": { "guideEntryId": "UC0000000000000000000004" } } } },
+            { "guideEntryRenderer": { "formattedTitle": { "simpleText": "aquarium diaries" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "UC0000000000000000000005" } }, "entryData": { "guideEntryData": { "guideEntryId": "UC0000000000000000000005" } } } }
+          ],
+          "collapserItem": { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Show fewer" } } }
+        } }
+      ]
+    } },
+    { "guideCollapsibleSectionEntryRenderer": {
+      "headerEntry": { "guideEntryRenderer": { "icon": { "iconType": "MORE_HORIZ" }, "formattedTitle": { "simpleText": "More" } } },
+      "expanderIcon": { "iconType": "EXPAND_MORE" },
+      "collapserIcon": { "iconType": "EXPAND_LESS" },
+      "isCollapsed": true,
+      "sectionItems": [
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "YouTube Music" }, "navigationEndpoint": { "urlEndpoint": { "url": "https://music.youtube.com" } } } },
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Music" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "UC-9-kyTW8ZkZNDHQJ6FgpwQ" } } } },
+        { "guideEntryRenderer": { "formattedTitle": { "simpleText": "Live" }, "navigationEndpoint": { "browseEndpoint": { "browseId": "UC4R8DWoMoI7CAwX8_LjQHig" } } } }
+      ]
+    } }
+  ]
+}

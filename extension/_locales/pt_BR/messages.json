@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "player antigo, barra de progresso antiga, botões transparentes"
   },
+  "feature_classicSidebar_desc": {
+    "message": "Mantém abertos os menus da barra lateral esquerda, com os títulos antigos. Inscrições volta para baixo de Shorts, e \"Você\" mostra todos os links."
+  },
+  "feature_classicSidebar_name": {
+    "message": "Barra Lateral Clássica"
+  },
+  "feature_classicSidebar_search": {
+    "message": "barra lateral antiga, layout antigo, menus abertos, link de inscrições, vídeos marcados com gostei"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "Remove os parâmetros de rastreamento (si, pp, feature) dos links do YouTube que você copia ou compartilha"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "Mostrar Tempo no Título da Aba"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "Lista suas inscrições por nome na barra lateral esquerda, incluindo as que ficam em \"Mostrar mais\""
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "Canais da Barra Lateral de A a Z"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "ordenar inscrições, ordem alfabética, encontrar um canal, lista de inscrições"
   },
   "feature_sleepTimer_desc": {
     "message": "Pausar a reprodução após um número escolhido de minutos. O chip de contagem regressiva no player permite cancelar ou adicionar 5 minutos."

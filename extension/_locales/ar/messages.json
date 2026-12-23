@@ -2866,6 +2866,15 @@
   "feature_classicPlayerChrome_search": {
     "message": "المشغل القديم, شريط التقدم القديم, أزرار شفافة"
   },
+  "feature_classicSidebar_desc": {
+    "message": "يُبقي قوائم الشريط الجانبي الأيسر مفتوحة تحت عناوينها القديمة. يعود «الاشتراكات» أسفل Shorts، ويعرض «أنت» جميع روابطه."
+  },
+  "feature_classicSidebar_name": {
+    "message": "الشريط الجانبي الكلاسيكي"
+  },
+  "feature_classicSidebar_search": {
+    "message": "الشريط الجانبي القديم, التصميم القديم, القوائم مفتوحة, رابط الاشتراكات, فيديوهات أعجبتني"
+  },
   "feature_cleanShareUrls_desc": {
     "message": "إزالة معلمات التتبع (si، pp، feature) من روابط YouTube المنسوخة/المشاركة"
   },
@@ -5096,6 +5105,15 @@
   },
   "feature_showTimeInTabTitle_name": {
     "message": "عرض الوقت في عنوان التبويبة"
+  },
+  "feature_sidebarChannelsByName_desc": {
+    "message": "يرتّب اشتراكاتك في الشريط الجانبي الأيسر حسب الاسم، بما فيها المخفية خلف «إظهار المزيد»"
+  },
+  "feature_sidebarChannelsByName_name": {
+    "message": "قنوات الشريط الجانبي أبجديًا"
+  },
+  "feature_sidebarChannelsByName_search": {
+    "message": "ترتيب الاشتراكات, ترتيب أبجدي, العثور على قناة, قائمة الاشتراكات"
   },
   "feature_sleepTimer_desc": {
     "message": "إيقاف التشغيل مؤقتاً بعد عدد محدد من الدقائق. شريحة العد التنازلي في المشغّل تتيح الإلغاء أو إضافة 5 دقائق."

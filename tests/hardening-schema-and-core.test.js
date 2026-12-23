@@ -133,11 +133,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Title Font 518,
     // Hide Videos You Pass Over 519, Visits Before Hiding 520,
     // Hide Shorts on Home 521, Hide Shorts in Subscriptions 522, Hide Shorts in Search 523, Hide Shorts Beside Videos 524, Hide Shorts on Channel Pages 525,
-    // Play Segments You Rewind Into 526, Resume a Moment Early 527.
+    // Play Segments You Rewind Into 526, Resume a Moment Early 527,
+    // Classic Sidebar 528, Sidebar Channels A to Z 529.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 527,
-        'SETTINGS_SCHEMA must cover all 527 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 529,
+        'SETTINGS_SCHEMA must cover all 529 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {
