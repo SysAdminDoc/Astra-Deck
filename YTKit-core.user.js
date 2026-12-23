@@ -27133,6 +27133,24 @@ void 0;
 		return firstMatching(tracks, track => !isAutoDubbedTrack(track) && isExplicitOriginalTrack(track))
 			|| firstMatching(tracks, track => !isAutoDubbedTrack(track) && isDefaultTrack(track));
 	}
+	function selectOriginalCaptionTrack(response) {
+		const renderer = response?.captions?.playerCaptionsTracklistRenderer;
+		const tracks = (Array.isArray(renderer?.captionTracks) ? renderer.captionTracks : [])
+			.filter(track => track && typeof track.vssId === 'string' && track.vssId);
+		if (!tracks.length) return null;
+		const formats = Array.isArray(response.streamingData?.adaptiveFormats)
+			? response.streamingData.adaptiveFormats.map(format => format?.audioTrack) : [];
+		const listed = Array.isArray(renderer.audioTracks)
+			? renderer.audioTracks.map(track => ({ id: track?.audioTrackId || '' })) : [];
+		const audio = firstMatching(formats.concat(listed),
+			track => !isAutoDubbedTrack(track) && isExplicitOriginalTrack(track));
+		const automatic = tracks.filter(track => track.kind === 'asr');
+		const spoken = new Set(automatic.map(track => normalizeLanguageTag(track.languageCode)));
+		const language = getTrackLanguage(audio) || (spoken.size === 1 ? [...spoken][0] : '');
+		if (!language) return null;
+		const written = tracks.filter(track => track.kind !== 'asr');
+		return selectLanguageTrack(written, language) || selectLanguageTrack(automatic, language);
+	}
 	function sameTrack(left, right) {
 		if (!left || !right) return false;
 		if (left === right) return true;
@@ -27281,6 +27299,7 @@ void 0;
 		isShortsRoute,
 		selectLanguageTrack,
 		selectOriginalTrack,
+		selectOriginalCaptionTrack,
 		sameTrack,
 		readPreference,
 		createAudioTrackBridge
@@ -29068,6 +29087,72 @@ void 0;
 				else installInitialDataSetter();
 			}
 			writeStatus();
+		}
+		_obsRegister([ENABLE_ATTR], syncFromAttributes);
+		syncFromAttributes();
+	})();
+	(function installOriginalTranscript() {
+		var select = globalThis.YTKitCore && globalThis.YTKitCore.audioTrackSelection;
+		if (!select || typeof document === 'undefined' || !document.documentElement
+			|| typeof globalThis.fetch !== 'function') return;
+		var ENABLE_ATTR = 'data-ytkit-original-transcript';
+		var PANEL_ID = 'PAmodern_transcript_view';
+		var enabled = false;
+		var original = null;
+		function withCaptionTrack(params, videoId, trackId) {
+			var raw = atob(decodeURIComponent(params).replace(/-/g, '+').replace(/_/g, '/'));
+			if (raw.charCodeAt(0) !== 0xaa || raw.charCodeAt(1) !== 0x09
+				|| raw.charCodeAt(2) !== raw.length - 3) return '';
+			var inner = raw.slice(3);
+			if (inner !== '\x0a\x0b' + videoId + '\x18' + inner.slice(-1) || inner.length !== 15) return '';
+			var next = inner + '\x32' + String.fromCharCode(trackId.length) + trackId;
+			if (next.length > 127) return '';
+			return encodeURIComponent(btoa(raw.slice(0, 2) + String.fromCharCode(next.length) + next));
+		}
+		function originalTrackId(videoId) {
+			var player = document.getElementById('movie_player');
+			var response = player && typeof player.getPlayerResponse === 'function' ? player.getPlayerResponse() : null;
+			if (!response || !response.videoDetails || response.videoDetails.videoId !== videoId) return '';
+			var track = select.selectOriginalCaptionTrack(response);
+			var id = track ? track.vssId : '';
+			return /^[\x21-\x7e]{2,80}$/.test(id) ? id : '';
+		}
+		async function readBody(request) {
+			var bytes = new Uint8Array(await request.arrayBuffer());
+			var zipped = bytes[0] === 0x1f && bytes[1] === 0x8b;
+			if (!zipped) return new TextDecoder().decode(bytes);
+			return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+		}
+		async function rewrite(request) {
+			var body = _NATIVE.jsonParse(await readBody(request.clone()));
+			if (!body || body.panelId !== PANEL_ID || typeof body.params !== 'string' || body.continuation) return null;
+			var videoId = (/[?&]v=([\w-]{11})/.exec(location.search) || [])[1]
+				|| (/^\/live\/([\w-]{11})/.exec(location.pathname) || [])[1];
+			var trackId = videoId ? originalTrackId(videoId) : '';
+			var params = trackId ? withCaptionTrack(body.params, videoId, trackId) : '';
+			if (!params) return null;
+			body.params = params;
+			var headers = new Headers(request.headers);
+			headers.delete('content-encoding');
+			return new Request(request.clone(), { body: _NATIVE.jsonStringify(body), headers: headers });
+		}
+		function patchedFetch(input, init) {
+			var self = this;
+			if (!enabled || init !== undefined || !(input instanceof Request)
+				|| input.url.indexOf('/youtubei/v1/get_panel') === -1) return original.apply(self, arguments);
+			return rewrite(input).catch(function() {
+				return null;
+			}).then(function(next) { return original.call(self, next || input); });
+		}
+		function syncFromAttributes() {
+			enabled = _bridgeGet(ENABLE_ATTR) === 'on';
+			if (enabled && !original) {
+				original = globalThis.fetch;
+				globalThis.fetch = patchedFetch;
+			} else if (!enabled && original && globalThis.fetch === patchedFetch) {
+				globalThis.fetch = original;
+				original = null;
+			}
 		}
 		_obsRegister([ENABLE_ATTR], syncFromAttributes);
 		syncFromAttributes();

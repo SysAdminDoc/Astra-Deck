@@ -33288,37 +33288,15 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Content',
             icon: 'file-text',
             pages: [PageTypes.WATCH],
-            _navRule: null,
 
-            _stripTranslateAttr() {
-                // Remove tlang from any open transcript panel API request that
-                // YouTube has stamped into the engagement panel renderer.
-                document.querySelectorAll('ytd-transcript-segment-list-renderer[tlang], ytd-engagement-panel-section-list-renderer[panel-target-id*="transcript" i] [tlang]').forEach(el => {
-                    el.removeAttribute('tlang');
-                });
-            },
-
+            // YouTube decides the language when the panel loads, so the page
+            // world names the original caption track in that one request.
             init() {
-                this._destroyed = false;
-                this._navRule = () => {
-                    if (this._navTimer) clearTimeout(this._navTimer);
-                    this._navTimer = setTimeout(() => {
-                        this._navTimer = null;
-                        if (this._destroyed) return;
-                        this._stripTranslateAttr();
-                    }, 1500);
-                };
-                addNavigateRule(this.id, this._navRule);
-                addMutationRule(this.id, () => this._stripTranslateAttr());
-                this._navRule();
+                publishBridgeAttribute('data-ytkit-original-transcript', 'on');
             },
 
             destroy() {
-                this._destroyed = true;
-                if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
-                removeNavigateRule(this.id);
-                removeMutationRule(this.id);
-                this._navRule = null;
+                clearBridgeAttribute('data-ytkit-original-transcript');
             }
         },
         {

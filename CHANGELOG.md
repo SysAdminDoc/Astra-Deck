@@ -120,6 +120,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Anti-Translate Chapters and the chapter list in a transcript export keep working after you click through to another video.
 - More than 20 settings say what they do more accurately, in all 11 languages. Among them are UI Font Size (YouTube's own size is 10), Layout Profile, Comment Enhancements and the ones that ask YouTube for extra data.
 - A space typed before or after a value in the popup's settings list is dropped when it's saved.
+- - Anti-Translate Transcript works again. YouTube's new transcript panel ignored it and showed a translation. It now opens in the video's own language, and a language you pick in the panel's menu still wins.
 
 ### Changed
 

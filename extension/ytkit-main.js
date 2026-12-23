@@ -904,6 +904,97 @@
     })();
 
     // ──────────────────────────────────────────────────────────────────
+    // Anti-Translate Transcript (data-ytkit-original-transcript)
+    // ──────────────────────────────────────────────────────────────────
+    // YouTube picks the transcript's language on its server, from the page
+    // language. The panel's own language menu asks for another one by naming a
+    // caption track in the request, so this names the original track the first
+    // time the panel loads. Only that one request is touched: a language picked
+    // from the menu and a search in the transcript carry a continuation
+    // instead of these params and go out as they are.
+    (function installOriginalTranscript() {
+        var select = globalThis.YTKitCore && globalThis.YTKitCore.audioTrackSelection;
+        if (!select || typeof document === 'undefined' || !document.documentElement
+            || typeof globalThis.fetch !== 'function') return;
+
+        var ENABLE_ATTR = 'data-ytkit-original-transcript';
+        var PANEL_ID = 'PAmodern_transcript_view';
+        var enabled = false;
+        var original = null;
+
+        // The params are a small protobuf message: field 149 holding the video
+        // id (1), a view flag (3) and, once a language is picked, the caption
+        // track (6). Anything that doesn't read exactly like that is left alone.
+        function withCaptionTrack(params, videoId, trackId) {
+            var raw = atob(decodeURIComponent(params).replace(/-/g, '+').replace(/_/g, '/'));
+            if (raw.charCodeAt(0) !== 0xaa || raw.charCodeAt(1) !== 0x09
+                || raw.charCodeAt(2) !== raw.length - 3) return '';
+            var inner = raw.slice(3);
+            if (inner !== '\x0a\x0b' + videoId + '\x18' + inner.slice(-1) || inner.length !== 15) return '';
+            var next = inner + '\x32' + String.fromCharCode(trackId.length) + trackId;
+            if (next.length > 127) return '';
+            return encodeURIComponent(btoa(raw.slice(0, 2) + String.fromCharCode(next.length) + next));
+        }
+
+        function originalTrackId(videoId) {
+            var player = document.getElementById('movie_player');
+            var response = player && typeof player.getPlayerResponse === 'function' ? player.getPlayerResponse() : null;
+            if (!response || !response.videoDetails || response.videoDetails.videoId !== videoId) return '';
+            var track = select.selectOriginalCaptionTrack(response);
+            var id = track ? track.vssId : '';
+            return /^[\x21-\x7e]{2,80}$/.test(id) ? id : '';
+        }
+
+        async function readBody(request) {
+            var bytes = new Uint8Array(await request.arrayBuffer());
+            var zipped = bytes[0] === 0x1f && bytes[1] === 0x8b;
+            if (!zipped) return new TextDecoder().decode(bytes);
+            return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+        }
+
+        // The request to send instead, or null to send YouTube's own.
+        async function rewrite(request) {
+            var body = _NATIVE.jsonParse(await readBody(request.clone()));
+            if (!body || body.panelId !== PANEL_ID || typeof body.params !== 'string' || body.continuation) return null;
+            var videoId = (/[?&]v=([\w-]{11})/.exec(location.search) || [])[1]
+                || (/^\/live\/([\w-]{11})/.exec(location.pathname) || [])[1];
+            var trackId = videoId ? originalTrackId(videoId) : '';
+            var params = trackId ? withCaptionTrack(body.params, videoId, trackId) : '';
+            if (!params) return null;
+            body.params = params;
+            var headers = new Headers(request.headers);
+            headers.delete('content-encoding');
+            return new Request(request.clone(), { body: _NATIVE.jsonStringify(body), headers: headers });
+        }
+
+        function patchedFetch(input, init) {
+            var self = this;
+            if (!enabled || init !== undefined || !(input instanceof Request)
+                || input.url.indexOf('/youtubei/v1/get_panel') === -1) return original.apply(self, arguments);
+            return rewrite(input).catch(function() {
+                // reason: a request that can't be read goes out as YouTube made it
+                return null;
+            }).then(function(next) { return original.call(self, next || input); });
+        }
+
+        function syncFromAttributes() {
+            enabled = _bridgeGet(ENABLE_ATTR) === 'on';
+            if (enabled && !original) {
+                original = globalThis.fetch;
+                globalThis.fetch = patchedFetch;
+            } else if (!enabled && original && globalThis.fetch === patchedFetch) {
+                // Something that wrapped fetch after us still calls this one, so
+                // it is only taken off when it is the outermost.
+                globalThis.fetch = original;
+                original = null;
+            }
+        }
+
+        _obsRegister([ENABLE_ATTR], syncFromAttributes);
+        syncFromAttributes();
+    })();
+
+    // ──────────────────────────────────────────────────────────────────
     // Sort by Length on a channel's Videos tab. The grid's data and its
     // continuation pages are only reachable from this world, so
     // core/channel-length-sort.js runs here; this wrapper hands it the page

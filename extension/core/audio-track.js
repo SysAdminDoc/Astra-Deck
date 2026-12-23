@@ -201,6 +201,31 @@
             || firstMatching(tracks, track => !isAutoDubbedTrack(track) && isDefaultTrack(track));
     }
 
+    /**
+     * The caption track in the language the video is spoken in, preferring one
+     * a person wrote over the automatic one. The language comes from the audio
+     * track marked as the original, else from the automatic captions, which
+     * YouTube makes from the sound. Null when neither says.
+     */
+    function selectOriginalCaptionTrack(response) {
+        const renderer = response?.captions?.playerCaptionsTracklistRenderer;
+        const tracks = (Array.isArray(renderer?.captionTracks) ? renderer.captionTracks : [])
+            .filter(track => track && typeof track.vssId === 'string' && track.vssId);
+        if (!tracks.length) return null;
+        const formats = Array.isArray(response.streamingData?.adaptiveFormats)
+            ? response.streamingData.adaptiveFormats.map(format => format?.audioTrack) : [];
+        const listed = Array.isArray(renderer.audioTracks)
+            ? renderer.audioTracks.map(track => ({ id: track?.audioTrackId || '' })) : [];
+        const audio = firstMatching(formats.concat(listed),
+            track => !isAutoDubbedTrack(track) && isExplicitOriginalTrack(track));
+        const automatic = tracks.filter(track => track.kind === 'asr');
+        const spoken = new Set(automatic.map(track => normalizeLanguageTag(track.languageCode)));
+        const language = getTrackLanguage(audio) || (spoken.size === 1 ? [...spoken][0] : '');
+        if (!language) return null;
+        const written = tracks.filter(track => track.kind !== 'asr');
+        return selectLanguageTrack(written, language) || selectLanguageTrack(automatic, language);
+    }
+
     function sameTrack(left, right) {
         if (!left || !right) return false;
         if (left === right) return true;
@@ -378,6 +403,7 @@
         isShortsRoute,
         selectLanguageTrack,
         selectOriginalTrack,
+        selectOriginalCaptionTrack,
         sameTrack,
         readPreference,
         createAudioTrackBridge
