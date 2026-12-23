@@ -348,28 +348,32 @@ ${active} :is(ytd-guide-entry-renderer #endpoint, yt-chip-cloud-chip-renderer, y
 
     function buildStyledFilterChipsCss() {
         return `
-ytd-feed-filter-chip-bar-renderer #chips-wrapper { background: var(--yt-spec-base-background, #111214) !important; }
+ytd-feed-filter-chip-bar-renderer, yt-chip-cloud-chip-renderer {
+    --ytkit-chip-ink: var(--yt-sys-color-baseline--text-primary, var(--yt-spec-text-primary, currentColor));
+    --ytkit-chip-ground: var(--yt-sys-color-baseline--base-background, var(--yt-spec-base-background, #111214));
+}
+ytd-feed-filter-chip-bar-renderer #chips-wrapper { background: var(--ytkit-chip-ground) !important; }
 ytd-feed-filter-chip-bar-renderer #scroll-container { padding-block: 8px !important; }
-ytd-feed-filter-chip-bar-renderer :is(#left-arrow, #right-arrow) { background: var(--yt-spec-base-background, #111214) !important; }
+ytd-feed-filter-chip-bar-renderer :is(#left-arrow, #right-arrow) { background: var(--ytkit-chip-ground) !important; }
 yt-chip-cloud-chip-renderer :is(.ytChipShapeChip, #chip-container) {
     height: 34px !important;
     padding-inline: 14px !important;
-    border: 1px solid color-mix(in srgb, var(--yt-spec-text-primary) 10%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--ytkit-chip-ink) 10%, transparent) !important;
     border-radius: 6px !important;
     box-shadow: none !important;
     transition: background-color 140ms ease, color 140ms ease !important;
 }
 yt-chip-cloud-chip-renderer :is(.ytChipShapeInactive, #chip-container) {
-    background: color-mix(in srgb, var(--yt-spec-text-primary) 6%, var(--yt-spec-base-background)) !important;
-    color: var(--yt-spec-text-primary) !important;
+    background: color-mix(in srgb, var(--ytkit-chip-ink) 6%, var(--ytkit-chip-ground)) !important;
+    color: var(--ytkit-chip-ink) !important;
 }
 yt-chip-cloud-chip-renderer :is(.ytChipShapeInactive, #chip-container):hover {
-    background: color-mix(in srgb, var(--yt-spec-text-primary) 12%, var(--yt-spec-base-background)) !important;
+    background: color-mix(in srgb, var(--ytkit-chip-ink) 12%, var(--ytkit-chip-ground)) !important;
 }
 yt-chip-cloud-chip-renderer .ytChipShapeActive,
 yt-chip-cloud-chip-renderer[selected] #chip-container {
-    background: var(--yt-spec-text-primary) !important;
-    color: var(--yt-spec-base-background) !important;
+    background: var(--ytkit-chip-ink) !important;
+    color: var(--ytkit-chip-ground) !important;
     font-weight: 600 !important;
 }
 yt-chip-cloud-chip-renderer .ytChipShapeTextContent { font-size: 13px !important; line-height: 1.2 !important; }

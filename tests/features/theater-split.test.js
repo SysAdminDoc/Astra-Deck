@@ -653,9 +653,9 @@ test('the standalone Theater Split keeps its divider contract and follows the Yo
     assert.match(standalone, /setAttribute\('aria-label', 'Close side panel'\)/,
         'the standalone userscript close button must keep its accessible name');
 
-    assert.match(standalone, /--ts-panel: var\(--yt-spec-base-background,/,
+    assert.match(standalone, /--ts-panel: var\(--yt-sys-color-baseline--base-background, var\(--yt-spec-base-background,/,
         'the standalone pane takes its surface from the YouTube theme');
-    assert.match(standalone, /--ts-accent: var\(--yt-spec-call-to-action,/,
+    assert.match(standalone, /--ts-accent: var\(--yt-sys-color-baseline--call-to-action, var\(--yt-spec-call-to-action,/,
         'without Astra Deck there is no user accent, so YouTube\'s own link color is used');
     assert.match(standalone, /html:not\(\[dark\]\) body\.ts-active \{/,
         'the standalone split must define a light token lane');
@@ -738,8 +738,8 @@ test('the extension split derives every color from the page theme and the Astra 
 
     // YouTube's own tokens are what the OLED theme and the color themes
     // override, so deriving from them is what makes the split follow those.
-    assert.match(shell, /--ytkit-split-text: var\(--yt-spec-text-primary,/);
-    assert.match(shell, /--ytkit-split-panel: var\(--yt-spec-base-background,/);
+    assert.match(shell, /--ytkit-split-text: var\(--yt-sys-color-baseline--text-primary, var\(--yt-spec-text-primary,/);
+    assert.match(shell, /--ytkit-split-panel: var\(--yt-sys-color-baseline--base-background, var\(--yt-spec-base-background,/);
     assert.match(shell, /--ytkit-split-accent: var\(--ytkit-split-theme-accent,/,
         'a chosen accent can override the default coral');
     assert.match(shell, /html:not\(\[dark\]\)\.ytkit-split-active \{/,

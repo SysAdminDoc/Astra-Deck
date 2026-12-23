@@ -54,6 +54,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Redirect Shorts can't get stuck reloading anymore. YouTube sometimes sends a Short straight back to the Shorts player. Astra now tries once more, then lets it play there.
 - AI summaries, transcript answers and comment drafts work again with Gemini, whose old default model Google shut down in June. Each provider now gets its own current model when the model box is empty, and Ollama uses the first one you've installed. If you typed a model yourself, it stays. An empty, cut-off or declined answer says which it was, and so does a model name the provider doesn't know.
 - When Ollama refuses the browser, the message names the setting that fixes it (`OLLAMA_ORIGINS`) with the exact value for your browser and a button to copy it. A missing key gets an Add a key button that opens the right box, and services that don't use a key no longer tell you to check one.
+- Color themes and OLED Black reach the whole page again: the background, video titles, descriptions, links and buttons. YouTube renamed its colors, so a theme only reached the masthead and sidebar.
+- Astra's text on YouTube's dark pages is light again where that same rename had turned it nearly black, such as the live delay readout and channel handles.
 
 ## [4.114.0] (2026-12-21)
 

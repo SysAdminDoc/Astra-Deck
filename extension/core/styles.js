@@ -72,9 +72,61 @@
         }
     }
 
+    // YouTube paints from compiled color names now. The readable --yt-spec-*
+    // set is gone, --yt-sys-color-baseline--* is still defined but hardly
+    // read, and about 5,000 of its rules use the names below. They are the
+    // same in this repo's page captures from April to December 2026.
+    const YOUTUBE_COLOR_NAMES = Object.freeze({
+        'base-background': 't3e41d7b17b187f69',
+        'raised-background': 't518e925f61bdcb91',
+        'menu-background': 't08a7c6c176cbc5c2',
+        'surface-container': 'tbdeaf5bc17152abc',
+        'inverted-background': 't1405e70a39276293',
+        'additive-background': 't7f4f2c6d54836ce0',
+        'tonal-background': 'tc87f6a7f05e65fc4',
+        outline: 'tf3fc855af2285f5f',
+        'outline-opaque': 'td8562cdc203bc683',
+        'text-primary': 'tffc2fd3a644f6275',
+        'text-secondary': 't4a6da19e16bf221a',
+        'text-disabled': 't7e34d5baa4ea6277',
+        'text-primary-inverse': 't6216186c28b3834b',
+        'call-to-action': 't2d807bb79e75606d',
+        'call-to-action-hover': 't617db776af0de196',
+        'button-chip-background-hover': 't20480717de80f555',
+        'mono-tonal-hover': 't416e5931fc464589',
+        'mono-filled-hover': 't8cdc9846a76caf1f',
+        'error-indicator': 'td545df04e2c659d7',
+        'themed-green': 't904a88c623ca27ab',
+        'suggested-action': 'tfa3475c508f5dfef',
+        'suggested-action-hover': 't9bc0b740242da017',
+        'frosted-glass-desktop': 'ta889dfda9605a358',
+        'wordmark-text': 't7f9b7e1603e20b94'
+    });
+    const RENAMED_COLORS = Object.freeze({
+        '10-percent-layer': 'outline',
+        'badge-chip-background': 'additive-background',
+        'general-background-a': 'surface-container'
+    });
+    const COLOR_OVERRIDE = /--yt-(spec-|sys-color-baseline--)([\w-]+)\s*:([^;{}]+)(?=[;}])/g;
+
+    // Every color override a sheet makes is repeated under the names YouTube
+    // reads, so a theme writes --yt-spec-* and native surfaces follow it.
+    function followYouTubeColors(css) {
+        const text = String(css || '');
+        if (!text.includes('--yt-spec-') && !text.includes('--yt-sys-color-baseline--')) return text;
+        return text.replace(COLOR_OVERRIDE, (declaration, family, name, value) => {
+            const token = family === 'spec-' ? (RENAMED_COLORS[name] || name) : name;
+            const compiled = YOUTUBE_COLOR_NAMES[token];
+            // A value that reads YouTube's own token would point at itself.
+            if (!compiled || value.includes('--yt-sys-color-baseline--')) return declaration;
+            const readable = family === 'spec-' ? `;--yt-sys-color-baseline--${token}:${value}` : '';
+            return `${declaration}${readable};--${compiled}:${value}`;
+        });
+    }
+
     function appendStyleSheet(css) {
         const style = document.createElement('style');
-        style.textContent = css;
+        style.textContent = followYouTubeColors(css);
         (document.head || document.documentElement).appendChild(style);
         return style;
     }
@@ -84,8 +136,9 @@
         document.getElementById(id)?.remove();
         const style = document.createElement('style');
         style.id = id;
-        style.textContent = isRawCss
-            ? scopeCss(selector, options)
+        // About twenty callers pass a whole sheet without the flag.
+        style.textContent = isRawCss || String(selector).includes('{')
+            ? scopeCss(followYouTubeColors(selector), options)
             : `${selector} { display: none !important; }`;
         (document.head || document.documentElement).appendChild(style);
         return style;
@@ -193,7 +246,7 @@
                     return;
                 }
                 record.style.textContent = raw
-                    ? scopeCss(css, { scope: record.scope, scopeRoot: record.scopeRoot })
+                    ? scopeCss(followYouTubeColors(css), { scope: record.scope, scopeRoot: record.scopeRoot })
                     : `${css} { display: none !important; }`;
                 record.raw = raw;
             },
@@ -252,6 +305,7 @@
         COMMENTS_PANEL_ROOT,
         createCssLifecycleSpec,
         findCommentsRoot,
+        followYouTubeColors,
         injectStyle,
         clearCustomHighlight,
         scopeCommentsCss,
@@ -269,6 +323,7 @@
             COMMENTS_PANEL_ROOT,
             createCssLifecycleSpec,
             findCommentsRoot,
+            followYouTubeColors,
             injectStyle,
             clearCustomHighlight,
             scopeCommentsCss,

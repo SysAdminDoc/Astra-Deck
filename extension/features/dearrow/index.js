@@ -311,8 +311,8 @@
                         display: block !important;
                         margin-top: 2px !important;
                         padding-inline-start: 6px !important;
-                        border-inline-start: 2px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.2)) !important;
-                        color: var(--yt-spec-text-secondary, #aaa) !important;
+                        border-inline-start: 2px solid var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.2))) !important;
+                        color: var(--yt-sys-color-baseline--text-secondary, var(--yt-spec-text-secondary, #aaa)) !important;
                         font-size: 0.86em !important;
                         font-weight: 400 !important;
                         opacity: 0.74 !important;

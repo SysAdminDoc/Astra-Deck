@@ -43,8 +43,8 @@
     function buildSplitShellCss() {
         return `
 ${ROOT} {
-    --ytkit-split-text: var(--yt-spec-text-primary, #f1f1f1);
-    --ytkit-split-muted: var(--yt-spec-text-secondary, #aaaaaa);
+    --ytkit-split-text: var(--yt-sys-color-baseline--text-primary, var(--yt-spec-text-primary, #f1f1f1));
+    --ytkit-split-muted: var(--yt-sys-color-baseline--text-secondary, var(--yt-spec-text-secondary, #aaaaaa));
     --ytkit-split-canvas: var(--ytkit-split-theme-canvas, var(--yt-spec-static-black, #0f0f0f));
     --ytkit-split-panel: var(--ytkit-split-theme-panel, color-mix(in srgb, var(--yt-spec-static-brand-black, #212121) 45%, var(--yt-spec-static-black, #0f0f0f)));
     --ytkit-split-raised: color-mix(in srgb, var(--ytkit-split-text) 7%, var(--ytkit-split-panel));
@@ -71,8 +71,8 @@ ${ROOT} {
 html:not([dark]).ytkit-split-active {
     --ytkit-split-text: var(--ytkit-premium-text, #0f0f0f);
     --ytkit-split-muted: var(--ytkit-premium-muted, #606060);
-    --ytkit-split-canvas: var(--yt-spec-base-background, #ffffff);
-    --ytkit-split-panel: var(--yt-spec-base-background, #ffffff);
+    --ytkit-split-canvas: var(--yt-sys-color-baseline--base-background, var(--yt-spec-base-background, #ffffff));
+    --ytkit-split-panel: var(--yt-sys-color-baseline--base-background, var(--yt-spec-base-background, #ffffff));
     --ytkit-split-raised: color-mix(in srgb, var(--ytkit-split-text) 5%, var(--ytkit-split-panel));
     --ytkit-split-hover: color-mix(in srgb, var(--ytkit-split-text) 9%, var(--ytkit-split-panel));
     --ytkit-split-pressed: color-mix(in srgb, var(--ytkit-split-text) 14%, var(--ytkit-split-panel));

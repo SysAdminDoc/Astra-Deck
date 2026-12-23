@@ -125,8 +125,8 @@
         body.ts-active #ts-left { background: var(--ts-player) !important; }
 
         body.ts-active {
-            --ts-text: var(--yt-spec-text-primary, #f1f1f1);
-            --ts-muted: var(--yt-spec-text-secondary, #aaaaaa);
+            --ts-text: var(--yt-sys-color-baseline--text-primary, var(--yt-spec-text-primary, #f1f1f1));
+            --ts-muted: var(--yt-sys-color-baseline--text-secondary, var(--yt-spec-text-secondary, #aaaaaa));
             --ts-canvas: var(--ts-theme-canvas, var(--yt-spec-static-black, #0f0f0f));
             --ts-panel: var(--ts-theme-panel, color-mix(in srgb, var(--yt-spec-static-brand-black, #212121) 45%, var(--yt-spec-static-black, #0f0f0f)));
             --ts-raised: color-mix(in srgb, var(--ts-text) 7%, var(--ts-panel));
@@ -135,7 +135,7 @@
             --ts-border: color-mix(in srgb, var(--ts-text) 14%, transparent);
             --ts-border-strong: color-mix(in srgb, var(--ts-text) 26%, transparent);
             --ts-hairline: color-mix(in srgb, var(--ts-text) 9%, transparent);
-            --ts-accent: var(--yt-spec-call-to-action, #ff6259);
+            --ts-accent: var(--yt-sys-color-baseline--call-to-action, var(--yt-spec-call-to-action, #ff6259));
             --ts-accent-ink: color-mix(in srgb, var(--ts-accent) 82%, var(--ts-text));
             --ts-accent-soft: color-mix(in srgb, var(--ts-accent) 16%, transparent);
             --ts-control: var(--ts-raised);
@@ -154,8 +154,8 @@
         html:not([dark]) body.ts-active {
             --ts-text: var(--ytkit-premium-text, #0f0f0f);
             --ts-muted: var(--ytkit-premium-muted, #606060);
-            --ts-canvas: var(--yt-spec-base-background, #ffffff);
-            --ts-panel: var(--yt-spec-base-background, #ffffff);
+            --ts-canvas: var(--yt-sys-color-baseline--base-background, var(--yt-spec-base-background, #ffffff));
+            --ts-panel: var(--yt-sys-color-baseline--base-background, var(--yt-spec-base-background, #ffffff));
             --ts-raised: color-mix(in srgb, var(--ts-text) 5%, var(--ts-panel));
             --ts-hover: color-mix(in srgb, var(--ts-text) 9%, var(--ts-panel));
             --ts-pressed: color-mix(in srgb, var(--ts-text) 14%, var(--ts-panel));
@@ -396,11 +396,11 @@
                ancestor can scope them to another value than <html> holds (the watch
                restyle does; OLED sets them on <html>). Inside the pane they follow the
                split, so no native band ever differs from the panel. */
-            --yt-spec-base-background: var(--ts-panel);
-            --yt-spec-general-background-a: var(--ts-panel);
-            --yt-spec-raised-background: var(--ts-raised);
-            --yt-spec-text-primary: var(--ts-text);
-            --yt-spec-text-secondary: var(--ts-muted);
+            --yt-spec-base-background: var(--ts-panel);--yt-sys-color-baseline--base-background: var(--ts-panel);--t3e41d7b17b187f69: var(--ts-panel);
+            --yt-spec-general-background-a: var(--ts-panel);--yt-sys-color-baseline--surface-container: var(--ts-panel);--tbdeaf5bc17152abc: var(--ts-panel);
+            --yt-spec-raised-background: var(--ts-raised);--yt-sys-color-baseline--raised-background: var(--ts-raised);--t518e925f61bdcb91: var(--ts-raised);
+            --yt-spec-text-primary: var(--ts-text);--yt-sys-color-baseline--text-primary: var(--ts-text);--tffc2fd3a644f6275: var(--ts-text);
+            --yt-spec-text-secondary: var(--ts-muted);--yt-sys-color-baseline--text-secondary: var(--ts-muted);--t4a6da19e16bf221a: var(--ts-muted);
             border-inline-start: 1px solid var(--ts-hairline) !important;
             background: var(--ts-panel) !important;
             color: var(--ts-text) !important;

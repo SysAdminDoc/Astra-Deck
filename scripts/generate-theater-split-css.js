@@ -20,6 +20,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { followYouTubeColors } = require('../extension/core/styles.js');
+
 const REPO_ROOT = path.join(__dirname, '..');
 const STYLES_PATH = path.join(REPO_ROOT, 'extension', 'features', 'sticky-video-styles', 'index.js');
 const OUTPUT_PATH = path.join(REPO_ROOT, 'theater-split.user.js');
@@ -39,7 +41,7 @@ const DROPPED_SELECTORS = Object.freeze([
 ]);
 
 const RENAMES = Object.freeze([
-    ['--ytkit-split-accent: var(--ytkit-split-theme-accent, #ff6259);', '--ytkit-split-accent: var(--yt-spec-call-to-action, #ff6259);'],
+    ['--ytkit-split-accent: var(--ytkit-split-theme-accent, #ff6259);', '--ytkit-split-accent: var(--yt-sys-color-baseline--call-to-action, var(--yt-spec-call-to-action, #ff6259));'],
     ['html:not([dark]).ytkit-split-active', 'html:not([dark]) body.ts-active'],
     ['html.ytkit-split-active', 'body.ts-active'],
     ['#ytkit-split-wrapper', '#ts-wrapper'],
@@ -148,7 +150,8 @@ function loadStyles() {
 }
 
 function generateCss(styles = loadStyles()) {
-    const sheets = [styles.buildSplitShellCss(), styles.buildSplitMetaCss(), styles.buildSplitCommentsCss()];
+    const sheets = [styles.buildSplitShellCss(), styles.buildSplitMetaCss(), styles.buildSplitCommentsCss()]
+        .map(followYouTubeColors);
     const kept = [];
     for (const sheet of sheets) {
         for (const block of topLevelBlocks(sheet)) {

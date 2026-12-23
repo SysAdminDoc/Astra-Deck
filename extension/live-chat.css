@@ -9,8 +9,8 @@ html:not(.ytkit-split-active) #chat.ytd-live-chat-frame {
     position: relative;
     border-radius: 12px !important;
     overflow: hidden !important;
-    border: 1px solid var(--yt-spec-10-percent-layer, rgba(255,255,255,0.08)) !important;
-    background: var(--yt-spec-menu-background, #0d1119) !important;
+    border: 1px solid var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer, rgba(255,255,255,0.08))) !important;
+    background: var(--yt-sys-color-baseline--menu-background, var(--yt-spec-menu-background, #0d1119)) !important;
     box-shadow: 0 28px 80px rgba(2,6,12,0.42) !important;
     isolation: isolate;
 }
@@ -23,8 +23,8 @@ html:not(.ytkit-split-active) #chat.ytd-live-chat-frame > iframe {
 }
 html:not(.ytkit-split-active) ytd-live-chat-frame #show-hide-button,
 html:not(.ytkit-split-active) #chat #show-hide-button {
-    border-top: 1px solid var(--yt-spec-10-percent-layer, rgba(255,255,255,0.08)) !important;
-    background: var(--yt-spec-menu-background, #0d1119) !important;
+    border-top: 1px solid var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer, rgba(255,255,255,0.08))) !important;
+    background: var(--yt-sys-color-baseline--menu-background, var(--yt-spec-menu-background, #0d1119)) !important;
     backdrop-filter: none;
 }
 

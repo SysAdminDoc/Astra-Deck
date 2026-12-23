@@ -9151,7 +9151,7 @@ html[dark][darker-dark-theme-deprecate], html[dark] [darker-dark-theme-deprecate
     --yt-spec-outline: ${t.surface0} !important;
     --yt-spec-text-primary: ${t.text} !important;
     --yt-spec-text-secondary: ${t.subtext0} !important;
-    --yt-spec-text-disabled: ${t.subtext1} !important;
+    --yt-spec-text-disabled: ${t.overlay1} !important;
     --yt-spec-text-primary-inverse: ${t.crust} !important;
     --yt-spec-icon-inactive: ${t.text} !important;
     --yt-spec-icon-disabled: ${t.overlay1} !important;
@@ -9172,7 +9172,7 @@ html[dark][darker-dark-theme-deprecate], html[dark] [darker-dark-theme-deprecate
     --yt-spec-snackbar-background: ${t.mantle} !important;
     --yt-spec-10-percent-layer: ${t.surface1} !important;
     --yt-spec-mono-tonal-hover: ${t.surface1} !important;
-    --yt-spec-mono-filled-hover: ${t.surface1} !important;
+    --yt-spec-mono-filled-hover: ${t.subtext1} !important;
     --yt-spec-static-brand-red: ${t.accent} !important;
     --yt-spec-static-overlay-background-solid: ${t.crust} !important;
     --yt-spec-static-overlay-background-heavy: ${t.crust} !important;
@@ -9225,9 +9225,14 @@ html[dark][darker-dark-theme-deprecate], html[dark] [darker-dark-theme-deprecate
     --yt-frosted-glass-desktop: ${t.base} !important;
     --yt-spec-static-ad-yellow: ${t.peach} !important;
     --yt-spec-static-grey: ${t.subtext0} !important;
+    /* No --yt-spec-* name ever covered these. */
+    --yt-sys-color-baseline--inverted-background-hover: ${t.subtext1} !important;
+    --yt-sys-color-baseline--tonal-background: ${t.surface0} !important;
+    --yt-sys-color-baseline--suggested-action-hover: ${t.accent}4d !important;
     --paper-tooltip-background: ${t.overlay0} !important;
     --paper-tooltip-text-color: ${t.text} !important;
 }
+html[dark]:not(.ytkit-watch-restyle) { background: ${t.base} !important; }
 /* Progress bar keeps red for visibility */
 html[dark] .ytp-play-progress.ytp-swatch-background-color,
 html[dark] .ytp-swatch-background-color { background: ${t.accent} !important; }
@@ -9285,6 +9290,7 @@ html[dark] .ytp-menuitem-content, html[dark] .ytp-panel-header { color: ${t.text
 html[dark] .ytp-panel-header { border-bottom-color: ${t.surface2} !important; }
 /* Searchbox focus */
 html[dark] ytd-searchbox[has-focus] #container.ytd-searchbox { border-color: ${t.accent} !important; }
+html[dark] .ytSearchboxComponentInputBoxDark { background: ${t.mantle} !important; border-color: ${t.surface0} !important; }
 html[dark] .ytSearchboxComponentInputBoxHasFocusDark { border-color: ${t.accent} !important; }
 html[dark] .ytSearchboxComponentSuggestionsContainerDark { background: ${t.base} !important; border-color: ${t.base} !important; }
 html[dark] .ytSearchboxComponentSearchButtonDark { background: ${t.surface0} !important; border-color: ${t.surface0} !important; }
@@ -13549,8 +13555,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         position: relative;
                         border-radius: 12px !important;
                         overflow: hidden !important;
-                        border: 1px solid var(--yt-spec-10-percent-layer, rgba(255,255,255,0.08)) !important;
-                        background: var(--yt-spec-menu-background, #0d1119) !important;
+                        border: 1px solid var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer, rgba(255,255,255,0.08))) !important;
+                        background: var(--yt-sys-color-baseline--menu-background, var(--yt-spec-menu-background, #0d1119)) !important;
                         box-shadow: 0 28px 80px rgba(2,6,12,0.42) !important;
                         isolation: isolate;
                     }
@@ -13563,8 +13569,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     }
                     html:not(.ytkit-split-active) ytd-live-chat-frame #show-hide-button,
                     html:not(.ytkit-split-active) #chat #show-hide-button {
-                        border-top: 1px solid var(--yt-spec-10-percent-layer, rgba(255,255,255,0.08)) !important;
-                        background: var(--yt-spec-menu-background, #0d1119) !important;
+                        border-top: 1px solid var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer, rgba(255,255,255,0.08))) !important;
+                        background: var(--yt-sys-color-baseline--menu-background, var(--yt-spec-menu-background, #0d1119)) !important;
                         backdrop-filter: none;
                     }
 
@@ -24670,7 +24676,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     this._readout.className = 'ytkit-live-latency-readout';
                     this._readout.setAttribute('role', 'status');
                     this._readout.setAttribute('aria-live', 'polite');
-                    this._readout.style.cssText = 'display:inline-flex;align-items:center;margin-inline-start:8px;padding:2px 5px;border-radius:4px;background:var(--yt-spec-badge-chip-background,rgba(0,0,0,.55));color:var(--yt-spec-text-primary,#fff);font:500 11px/1.2 Roboto,Arial,sans-serif;white-space:nowrap;pointer-events:none;';
+                    this._readout.style.cssText = 'display:inline-flex;align-items:center;margin-inline-start:8px;padding:2px 5px;border-radius:4px;background:rgba(0,0,0,.55);color:#fff;font:500 11px/1.2 Roboto,Arial,sans-serif;white-space:nowrap;pointer-events:none;';
                 }
                 if (this._readout.parentElement !== parent) {
                     if (timeDisplay?.parentElement === parent && typeof parent.insertBefore === 'function') {
@@ -30208,7 +30214,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 let span = target.querySelector('span[data-ytkit-name]');
                 if (!span) {
                     span = document.createElement('span');
-                    span.style.cssText = 'margin-left:4px;color:var(--yt-spec-text-secondary);font-size:0.9em;';
+                    span.style.cssText = 'margin-left:4px;color:var(--yt-sys-color-baseline--text-secondary,var(--yt-spec-text-secondary));font-size:0.9em;';
                     span.dataset.ytkitName = '1';
                     target.appendChild(span);
                 }
@@ -31211,7 +31217,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // both re-enables the pre-2024 native fullscreen-scroll layout.
                 this._styleEl = injectStyle(`
                     html:fullscreen body { overflow-y: auto !important; }
-                    ytd-app[fullscreen] ytd-watch-flexy[fullscreen] #columns { display: flex !important; background: var(--yt-spec-base-background, #0f0f0f); }
+                    ytd-app[fullscreen] ytd-watch-flexy[fullscreen] #columns { display: flex !important; background: var(--yt-sys-color-baseline--base-background, var(--yt-spec-base-background, #0f0f0f)); }
                 `, this.id, true);
             },
             destroy() {
@@ -40741,6 +40747,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     html[dark] {
                         --yt-sys-color-baseline--base-background: #000 !important;
                         --yt-sys-color-baseline--raised-background: #050505 !important;
+                        --yt-sys-color-baseline--surface-container: #050505 !important;
                         --yt-sys-color-baseline--overlay-background: #0a0a0a !important;
                         --yt-sys-color-baseline--overlay-background-heavy: #050505 !important;
                         --yt-saturated-base-background: #000 !important;
@@ -40754,7 +40761,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         --yt-spec-menu-background: #0a0a0a !important;
                         background: #000 !important;
                     }
-                    html[dark] ytd-app, html[dark] ytd-page-manager, html[dark] body { background: #000 !important; }
+                    html[dark] ytd-app, html[dark] ytd-page-manager, html[dark] body,
+                    html[dark] #background.ytd-masthead, html[dark] #frosted-glass { background: #000 !important; }
                 `, 'oled-theme');
             },
             destroy() {
