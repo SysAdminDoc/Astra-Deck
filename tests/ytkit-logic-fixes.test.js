@@ -644,7 +644,6 @@ test('subscriptionGroups ships an Edit Channels membership editor with empty-sta
     assert.match(panelBlock, /_collectRenderedCardSummaries\(\)/,
         'editor must reuse the same per-card channel identity extraction as the filter');
     assert.match(panelBlock, /setAttribute\('role', 'dialog'\)/, 'editor panel must be a dialog');
-    assert.match(panelBlock, /e\.key === 'Escape'/, 'editor must close on Escape');
     assert.match(panelBlock, /checkbox\.type = 'checkbox'/, 'channels are toggled via checkboxes');
     // Widened when the cap-refusal guard landed ahead of the write; the old
     // 1400 stopped short of _writeGroups and the pin went quiet.

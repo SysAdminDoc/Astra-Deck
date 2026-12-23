@@ -84,7 +84,7 @@ for (const pathname of ['/', '/feed/subscriptions', '/playlists', '/showcase', '
 
 // ── Redirect Shorts ─────────────────────────────────────────────────────────
 
-function redirectShortsSession() {
+function redirectShortsSession({ storage = new Map(), openedAt = Date.now() } = {}) {
     const replaced = [];
     const location = {
         href: 'https://www.youtube.com/',
@@ -97,6 +97,11 @@ function redirectShortsSession() {
         location,
         URL,
         URLSearchParams,
+        performance: { timeOrigin: openedAt },
+        sessionStorage: storage && {
+            getItem: (key) => storage.get(key) ?? null,
+            setItem: (key, value) => storage.set(key, value),
+        },
         addNavigateRule: (id, rule) => navigateRules.set(id, rule),
         removeNavigateRule: (id) => navigateRules.delete(id),
     });
@@ -160,6 +165,53 @@ test('a Shorts path with no id stays where it is', () => {
     const session = redirectShortsSession();
     session.go('/shorts/');
     assert.equal(session.replaced.length, 0);
+});
+
+// YouTube answered 13 of 129 signed-out /watch requests for Shorts with a 303
+// back to /shorts/ on 2026-12-22. Every landing is a new page in the same tab.
+test('a Short YouTube keeps sending back is retried once, then left to play', () => {
+    const storage = new Map();
+    const landings = [1, 2, 3, 4].map(() => {
+        const page = redirectShortsSession({ storage });
+        page.go('/shorts/XGK5rHmUVi0');
+        return page.replaced.length;
+    });
+    assert.deepEqual(landings, [1, 1, 0, 0]);
+});
+
+test('a slow page load still counts as a bounce', () => {
+    const storage = new Map([['ytkit-shorts-redirect', JSON.stringify({ id: 'XGK5rHmUVi0', at: Date.now() - 40000, tries: 2 })]]);
+    const page = redirectShortsSession({ storage, openedAt: Date.now() - 39500 });
+    page.go('/shorts/XGK5rHmUVi0');
+    assert.equal(page.replaced.length, 0);
+});
+
+test('one Short that bounces leaves the next one, and a later visit, alone', () => {
+    const storage = new Map();
+    for (let i = 0; i < 3; i++) redirectShortsSession({ storage }).go('/shorts/XGK5rHmUVi0');
+    const stuck = redirectShortsSession({ storage });
+    stuck.go('/shorts/XGK5rHmUVi0');
+    assert.equal(stuck.replaced.length, 0);
+    stuck.go('/shorts/aaaaaaaaaaa');
+    assert.equal(stuck.replaced.length, 1, 'the next Short in the same page still redirects');
+    storage.set('ytkit-shorts-redirect', JSON.stringify({ id: 'XGK5rHmUVi0', at: Date.now() - 60000, tries: 2 }));
+    const later = redirectShortsSession({ storage });
+    later.go('/shorts/XGK5rHmUVi0');
+    assert.equal(later.replaced.length, 1);
+});
+
+test('opening the same Short again by hand is not a bounce', () => {
+    const storage = new Map();
+    const page = redirectShortsSession({ storage });
+    page.go('/');
+    for (let i = 0; i < 4; i++) { page.go('/shorts/XGK5rHmUVi0'); page.go('/'); }
+    assert.equal(page.replaced.length, 4);
+});
+
+test('a browser with session storage turned off still redirects', () => {
+    const page = redirectShortsSession({ storage: null });
+    page.go('/shorts/XGK5rHmUVi0');
+    assert.equal(page.replaced.length, 1);
 });
 
 test('Redirect Shorts releases its rule on teardown', () => {

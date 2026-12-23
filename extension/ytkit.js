@@ -12193,18 +12193,41 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: t('feature_redirectShorts_desc', 'Open Shorts in the standard video player'),
             group: 'Content',
             icon: 'external-link',
+            _landing: true,
+            // YouTube answers some /watch requests for a Short by sending it
+            // back to /shorts/. The tab remembers the last redirect, so a Short
+            // that lands right back gets one more try and then stays put.
+            // Counted from when this page started loading, not from when it
+            // finished, so a slow load can't hide the bounce.
+            _sentBackTwice(videoId, landing) {
+                const now = Date.now();
+                let last = null;
+                try { last = JSON.parse(sessionStorage.getItem('ytkit-shorts-redirect')); }
+                catch (_) { /* reason: blocked or damaged storage reads as no memory */ }
+                const startedAt = performance.timeOrigin || now;
+                const bounced = landing && last?.id === videoId && startedAt - last.at < 10000;
+                if (bounced && last.tries >= 2) return true;
+                try {
+                    sessionStorage.setItem('ytkit-shorts-redirect', JSON.stringify({
+                        id: videoId, at: now, tries: bounced ? last.tries + 1 : 1,
+                    }));
+                } catch (_) { /* reason: without storage the redirect still works, it just can't count */ }
+                return false;
+            },
             init() {
                 // A series plays in order through its list, and an episode's own
                 // link doesn't name it. The series page it was opened from does.
                 let seriesList = '';
                 const redirectRule = () => {
+                    const landing = this._landing;
+                    this._landing = false;
                     const { pathname } = window.location;
                     if (!pathname.startsWith('/shorts/')) {
                         seriesList = /^\/show\/VL([\w-]+)/.exec(pathname)?.[1] || '';
                         return;
                     }
                     const videoId = pathname.split('/')[2];
-                    if (!videoId) return;
+                    if (!videoId || this._sentBackTwice(videoId, landing)) return;
                     const url = new URL(window.location.href);
                     const params = new URLSearchParams({ v: videoId });
                     if (seriesList) params.set('list', seriesList);
@@ -35966,10 +35989,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     body[data-ytkit-bulk-select="1"] ytd-video-renderer,
                     body[data-ytkit-bulk-select="1"] ytd-grid-video-renderer,
                     body[data-ytkit-bulk-select="1"] ytd-compact-video-renderer,
-                    body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(.ytd-rich-item-renderer){outline:2px dashed transparent;outline-offset:-4px;cursor:pointer;}
+                    body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(ytd-rich-item-renderer *){outline:2px dashed transparent;outline-offset:-4px;cursor:pointer;}
                     body[data-ytkit-bulk-select="1"] ytd-rich-item-renderer:hover,
                     body[data-ytkit-bulk-select="1"] ytd-video-renderer:hover,
-                    body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(.ytd-rich-item-renderer):hover{outline-color:var(--ytkit-accent-light,#c4b5fd);}
+                    body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(ytd-rich-item-renderer *):hover{outline-color:var(--ytkit-accent-light,#c4b5fd);}
                     body[data-ytkit-bulk-select="1"] [data-ytkit-bulk-selected="1"]{outline-color:var(--ytkit-accent,#a78bfa)!important;background:rgba(var(--ytkit-accent-rgb,167,139,250),.12);}
                     ytd-rich-item-renderer.ytkit-video-hidden,
                     ytd-video-renderer.ytkit-video-hidden,

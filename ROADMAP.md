@@ -8,20 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P0)
 
-- [ ] P0: Close the empty cells ads leave on YouTube's new feed grid
-  Why: Zero-Ad hides the ad but not its card, so Home shows blank cells, often in the first spot.
-  Evidence: Seen live on 2026-12-22 (four empty 390 by 297 cells). `extension/early.css:15` expects `#content`, which the new cards don't have. Every card on a signed-in Home and Subscriptions page used the new markup. `OsaSoft/youtube-better-subscriptions` PR 320 fixed the same change.
-  Touches: `extension/early.css`, `extension/core/zero-ad-dom.js`, `extension/ytkit.js:35969` and `:35972` (bulk select outlines the nested card twice), a new fixture beside `tests/fixtures/feed-card-layouts-2026-10.html`, `YTKit.user.js` sync.
-  Acceptance: With a real or injected ad slot as a direct child of `ytd-rich-item-renderer`, the card takes no space in both markups. Bulk select draws one outline per card. A test against the new fixture fails on today's rule and passes after.
-  Complexity: S
-
-- [ ] P0: Stop Redirect Shorts looping when YouTube sends the Short back
-  Why: The switch is on by default, and a bounced Short reloads forever.
-  Evidence: YouTube returned 13 of 129 `/watch` requests for Shorts to `/shorts/`. Forcing every request to bounce looped the page for a full 35-second test. `redirectShorts` at `extension/ytkit.js:12191-12225` keeps no memory. `lawrencehook/remove-youtube-suggestions` PR 284 solved it with a 10-second memory.
-  Touches: `extension/ytkit.js`, a new redirect test, `YTKit.user.js` sync.
-  Acceptance: A Short that comes back within 10 seconds of its redirect is retried once, then left to play in the Shorts player. Other Shorts still redirect. The forced-bounce run settles in two tries.
-  Complexity: S
-
 - [ ] P0: Replace dead AI defaults and send each provider its own model
   Why: Gemini can't work on defaults today, OpenAI's default stops on 2027-01-14, and picking Anthropic or Ollama sends them an OpenAI model name.
   Evidence: Google shut `gemini-2.0-flash` down on 2026-06-01 (replacement `gemini-3.6-flash`). OpenAI retires `gpt-4o-mini` in favor of `gpt-6-luna`, which refuses `max_tokens`. `extension/core/credential-vault.js:24`, `extension/ytkit.js:34129-34142` and `:34207-34247`.

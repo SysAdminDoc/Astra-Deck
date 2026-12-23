@@ -7183,16 +7183,34 @@ const STORAGE_KEYS = Object.freeze({
 			description: t('feature_redirectShorts_desc', 'Open Shorts in the standard video player'),
 			group: 'Content',
 			icon: 'external-link',
+			_landing: true,
+			_sentBackTwice(videoId, landing) {
+				const now = Date.now();
+				let last = null;
+				try { last = JSON.parse(sessionStorage.getItem('ytkit-shorts-redirect')); }
+				catch (_) {   }
+				const startedAt = performance.timeOrigin || now;
+				const bounced = landing && last?.id === videoId && startedAt - last.at < 10000;
+				if (bounced && last.tries >= 2) return true;
+				try {
+					sessionStorage.setItem('ytkit-shorts-redirect', JSON.stringify({
+						id: videoId, at: now, tries: bounced ? last.tries + 1 : 1,
+					}));
+				} catch (_) {   }
+				return false;
+			},
 			init() {
 				let seriesList = '';
 				const redirectRule = () => {
+					const landing = this._landing;
+					this._landing = false;
 					const { pathname } = window.location;
 					if (!pathname.startsWith('/shorts/')) {
 						seriesList = /^\/show\/VL([\w-]+)/.exec(pathname)?.[1] || '';
 						return;
 					}
 					const videoId = pathname.split('/')[2];
-					if (!videoId) return;
+					if (!videoId || this._sentBackTwice(videoId, landing)) return;
 					const url = new URL(window.location.href);
 					const params = new URLSearchParams({ v: videoId });
 					if (seriesList) params.set('list', seriesList);
@@ -26011,7 +26029,7 @@ const STORAGE_KEYS = Object.freeze({
 			_lifecycleToken: 0,
 			_injectStyles() {
 				if (this._styleElement) return;
-				this._styleElement = injectStyle(`.ytkit-bulk-toggle{position:fixed;inset-inline-end:16px;bottom:16px;z-index:10000;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:var(--yt-spec-menu-background,#1f1f24);color:var(--yt-spec-text-primary,#f4f4f5);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}.ytkit-bulk-toggle[data-active="1"]{background:rgba(var(--ytkit-accent-rgb,167,139,250),.32);border-color:var(--ytkit-accent-light,#c4b5fd)}.ytkit-bulk-bar{position:fixed;inset-inline-end:16px;bottom:16px;z-index:10000;display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:min(420px,calc(100vw - 32px));padding:10px 12px;border-radius:10px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#f4f4f5);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:600 12px/1 Roboto,Arial,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5)}.ytkit-bulk-bar button{padding:8px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);background:var(--yt-spec-badge-chip-background,#1f1f24);color:var(--yt-spec-text-primary,#f4f4f5);cursor:pointer;font:inherit}.ytkit-bulk-bar button:hover{background:var(--yt-spec-10-percent-layer,#27272a)}.ytkit-bulk-bar button:focus-visible,.ytkit-bulk-toggle:focus-visible{outline:2px solid var(--yt-spec-call-to-action,#3ea6ff);outline-offset:2px}.ytkit-bulk-bar .ytkit-bulk-count{padding:0 6px;color:var(--ytkit-accent-light,#c4b5fd)}html:not([dark]) .ytkit-bulk-toggle[data-active="1"]{background:rgba(109,40,217,0.12);border-color:#6d28d9;color:#4c1d95}html:not([dark]) .ytkit-bulk-bar .ytkit-bulk-count{color:#5b21b6}body[data-ytkit-bulk-select="1"] ytd-rich-item-renderer,body[data-ytkit-bulk-select="1"] ytd-video-renderer,body[data-ytkit-bulk-select="1"] ytd-grid-video-renderer,body[data-ytkit-bulk-select="1"] ytd-compact-video-renderer,body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(.ytd-rich-item-renderer){outline:2px dashed transparent;outline-offset:-4px;cursor:pointer}body[data-ytkit-bulk-select="1"] ytd-rich-item-renderer:hover,body[data-ytkit-bulk-select="1"] ytd-video-renderer:hover,body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(.ytd-rich-item-renderer):hover{outline-color:var(--ytkit-accent-light,#c4b5fd)}body[data-ytkit-bulk-select="1"] [data-ytkit-bulk-selected="1"]{outline-color:var(--ytkit-accent,#a78bfa)!important;background:rgba(var(--ytkit-accent-rgb,167,139,250),.12)}ytd-rich-item-renderer.ytkit-video-hidden,ytd-video-renderer.ytkit-video-hidden,ytd-grid-video-renderer.ytkit-video-hidden,ytd-compact-video-renderer.ytkit-video-hidden,yt-lockup-view-model.ytkit-video-hidden{display:none!important}`, 'bulk-card-actions', true);
+				this._styleElement = injectStyle(`.ytkit-bulk-toggle{position:fixed;inset-inline-end:16px;bottom:16px;z-index:10000;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:var(--yt-spec-menu-background,#1f1f24);color:var(--yt-spec-text-primary,#f4f4f5);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}.ytkit-bulk-toggle[data-active="1"]{background:rgba(var(--ytkit-accent-rgb,167,139,250),.32);border-color:var(--ytkit-accent-light,#c4b5fd)}.ytkit-bulk-bar{position:fixed;inset-inline-end:16px;bottom:16px;z-index:10000;display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:min(420px,calc(100vw - 32px));padding:10px 12px;border-radius:10px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#f4f4f5);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:600 12px/1 Roboto,Arial,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5)}.ytkit-bulk-bar button{padding:8px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);background:var(--yt-spec-badge-chip-background,#1f1f24);color:var(--yt-spec-text-primary,#f4f4f5);cursor:pointer;font:inherit}.ytkit-bulk-bar button:hover{background:var(--yt-spec-10-percent-layer,#27272a)}.ytkit-bulk-bar button:focus-visible,.ytkit-bulk-toggle:focus-visible{outline:2px solid var(--yt-spec-call-to-action,#3ea6ff);outline-offset:2px}.ytkit-bulk-bar .ytkit-bulk-count{padding:0 6px;color:var(--ytkit-accent-light,#c4b5fd)}html:not([dark]) .ytkit-bulk-toggle[data-active="1"]{background:rgba(109,40,217,0.12);border-color:#6d28d9;color:#4c1d95}html:not([dark]) .ytkit-bulk-bar .ytkit-bulk-count{color:#5b21b6}body[data-ytkit-bulk-select="1"] ytd-rich-item-renderer,body[data-ytkit-bulk-select="1"] ytd-video-renderer,body[data-ytkit-bulk-select="1"] ytd-grid-video-renderer,body[data-ytkit-bulk-select="1"] ytd-compact-video-renderer,body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(ytd-rich-item-renderer *){outline:2px dashed transparent;outline-offset:-4px;cursor:pointer}body[data-ytkit-bulk-select="1"] ytd-rich-item-renderer:hover,body[data-ytkit-bulk-select="1"] ytd-video-renderer:hover,body[data-ytkit-bulk-select="1"] yt-lockup-view-model:not(ytd-rich-item-renderer *):hover{outline-color:var(--ytkit-accent-light,#c4b5fd)}body[data-ytkit-bulk-select="1"] [data-ytkit-bulk-selected="1"]{outline-color:var(--ytkit-accent,#a78bfa)!important;background:rgba(var(--ytkit-accent-rgb,167,139,250),.12)}ytd-rich-item-renderer.ytkit-video-hidden,ytd-video-renderer.ytkit-video-hidden,ytd-grid-video-renderer.ytkit-video-hidden,ytd-compact-video-renderer.ytkit-video-hidden,yt-lockup-view-model.ytkit-video-hidden{display:none!important}`, 'bulk-card-actions', true);
 			},
 			_extractVideoIdFromCard(card) {
 				const a = card.querySelector('a[href*="/watch"], a[href*="/shorts"]');

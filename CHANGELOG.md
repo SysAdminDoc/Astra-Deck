@@ -50,6 +50,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Monetization Indicator tells sponsored videos apart from the rest. It called every video a paid promotion, because YouTube keeps an empty label in every player. It also held on to the last video's answer when you moved to a new one, and never noticed SponsorBlock segments.
 - The service health line in the toolbar popup no longer says "ago" twice outside English.
 - Per-Context Quality holds now. With Always Best Quality on, the top quality came straight back over the one you'd picked for theater, full screen or a hidden tab. Leaving that view brings your earlier quality back, a new choice applies right away, and YouTube no longer remembers a hidden tab's low quality for every other video.
+- Home no longer shows blank spaces where ads were. YouTube's new feed cards changed shape, so the ad was hidden but its empty cell stayed. Bulk Select also draws one outline per card again.
+- Redirect Shorts can't get stuck reloading anymore. YouTube sometimes sends a Short straight back to the Shorts player. Astra now tries once more, then lets it play there.
 
 ## [4.114.0] (2026-12-21)
 

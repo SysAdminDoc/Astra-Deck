@@ -142,6 +142,24 @@ test('an already hidden semantic shell stays marked while its ad evidence remain
     );
 });
 
+// Child chains under ytd-rich-item-renderer. The first is the card YouTube used
+// until December 2026, the second is what web_enable_cow_rich_item_renderer
+// serves (four empty 390 by 297 cells on a signed-out Home, 2026-12-22).
+for (const [layout, chain] of [
+    ['the old card', ['#content', 'ytd-ad-slot-renderer']],
+    ['the new card', ['ytd-ad-slot-renderer']],
+]) {
+    test(`an ad takes its whole feed cell with it on ${layout}`, () => {
+        const css = fs.readFileSync(path.join(repoRoot, 'extension/early.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+        const block = css.slice(0, css.indexOf('}'));
+        assert.match(block, /display:\s*none\s*!important/);
+        const chains = [...block.matchAll(/ytd-rich-item-renderer:has\(>\s*([^)]+)\)/g)]
+            .map((match) => match[1].split('>').map((part) => part.trim()).join(' > '));
+        assert.ok(chains.includes(chain.join(' > ')), `no rule hides ${chain.join(' > ')}`);
+        assert.ok(chains.every((entry) => entry.endsWith('ytd-ad-slot-renderer')), 'a card without an ad stays');
+    });
+}
+
 test('semantic zero-ad runtime ships in extension and userscript startup paths', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'extension/manifest.json'), 'utf8'));
     const normalRuntime = manifest.content_scripts.find((entry) =>
