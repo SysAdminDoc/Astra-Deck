@@ -182,6 +182,42 @@ test('an announcement made over an open modal goes inside it', () => {
     assert.equal(panel.nodes.length, 0);
 });
 
+test('announcements are read again after the settings panel closes', () => {
+    // The closed panel stays in the page, hidden from screen readers.
+    const box = () => ({
+        kids: [],
+        contains(node) { return this.kids.some((kid) => kid === node || kid.contains?.(node)); },
+        appendChild(node) {
+            this.kids.push(node);
+            node.parentNode = this;
+            node.remove = () => { this.kids = this.kids.filter((kid) => kid !== node); node.parentNode = null; };
+        }
+    });
+    const body = box();
+    const panel = box();
+    body.appendChild(panel);
+    const open = [panel];
+    const { announceA11y } = loadDeclarations(['_a11yLiveRegion', '_a11yClearTimer', 'announceA11y'], {
+        setTimeout: (fn) => { fn(); return 1; },
+        clearTimeout: () => {},
+        document: {
+            createElement: () => ({ style: {}, setAttribute() {}, textContent: '' }),
+            getElementById: () => null,
+            querySelectorAll: (selector) => (selector === 'dialog:modal' ? open : []),
+            body
+        },
+        DebugManager: { log() {} }
+    });
+    announceA11y('Settings saved');
+    assert.deepEqual(panel.kids.map((kid) => kid.textContent), ['Settings saved']);
+
+    open.pop();
+    announceA11y('Skipped sponsor');
+    announceA11y('Skipped intro');
+    assert.equal(panel.kids.length, 0);
+    assert.deepEqual(body.kids.slice(1).map((kid) => kid.textContent), ['Skipped intro'], 'one region, on the page');
+});
+
 test('announcements use the standing region while Screen Reader Notices has one on the page', async () => {
     const page = [];
     const make = () => ({ style: {}, attributes: {}, setAttribute(name, value) { this.attributes[name] = value; }, textContent: '' });

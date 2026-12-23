@@ -223,7 +223,7 @@ ${ROOT} #ytkit-split-divider[data-ytkit-panel-state="closed"] .ytkit-divider-pip
     border-radius: var(--ytkit-split-radius-sm) !important;
     background: var(--ytkit-split-panel) !important;
     color: var(--ytkit-split-text) !important;
-    font: 600 12px/1.2 var(--yt-spec-font-family, "Roboto", Arial, sans-serif) !important;
+    font: 600 12px/1.2 var(--ytkit-ui-font, "Roboto", Arial, sans-serif) !important;
     white-space: nowrap !important;
     pointer-events: none !important;
     opacity: 0 !important;
@@ -374,7 +374,7 @@ ${ROOT} #ytkit-split-replay-tabs .ytkit-split-replay-tab {
     border-radius: var(--ytkit-split-radius-sm) !important;
     background: transparent !important;
     color: var(--ytkit-split-muted) !important;
-    font: 500 13px/28px var(--yt-spec-font-family, "Roboto", Arial, sans-serif) !important;
+    font: 500 13px/28px var(--ytkit-ui-font, "Roboto", Arial, sans-serif) !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -544,7 +544,7 @@ ${META} h1.ytd-watch-metadata {
     margin: 0 !important;
     padding: 0 !important;
     color: var(--ytkit-split-text) !important;
-    font-family: "YouTube Sans", Roboto, Arial, sans-serif !important;
+    font-family: var(--ytkit-title-font, var(--ytkit-ui-font, "YouTube Sans", Roboto, Arial, sans-serif)) !important;
     font-size: clamp(20px, 1.7vw, 26px) !important;
     font-weight: 700 !important;
     font-style: normal !important;
@@ -838,7 +838,7 @@ ${META} #owner :is(.ytkit-local-dl-btn, .ytkit-watch-feed-btn, .ytkit-trigger-bt
     color: var(--ytkit-split-text) !important;
     -webkit-text-fill-color: currentColor !important;
     box-shadow: none !important;
-    font-family: Roboto, Arial, sans-serif !important;
+    font-family: var(--ytkit-ui-font, Roboto, Arial, sans-serif) !important;
     font-size: 13px !important;
     font-weight: 500 !important;
     line-height: 1 !important;
@@ -1026,7 +1026,7 @@ ${ROOT} .ytkit-split-live-meta > .ytkit-watch-feed-btn {
     color: var(--ytkit-split-text) !important;
     -webkit-text-fill-color: currentColor !important;
     box-shadow: none !important;
-    font: 500 12px/1 Roboto, Arial, sans-serif !important;
+    font: 500 12px/1 var(--ytkit-ui-font, Roboto, Arial, sans-serif) !important;
     cursor: pointer !important;
 }
 ${ROOT} .ytkit-split-live-meta > .ytkit-watch-feed-btn:hover { background: var(--ytkit-split-control-hover) !important; }

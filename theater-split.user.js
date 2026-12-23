@@ -262,7 +262,7 @@
             border-radius: var(--ts-radius-sm) !important;
             background: var(--ts-panel) !important;
             color: var(--ts-text) !important;
-            font: 600 12px/1.2 var(--yt-spec-font-family, "Roboto", Arial, sans-serif) !important;
+            font: 600 12px/1.2 var(--ytkit-ui-font, "Roboto", Arial, sans-serif) !important;
             white-space: nowrap !important;
             pointer-events: none !important;
             opacity: 0 !important;
@@ -372,7 +372,7 @@
             border-radius: var(--ts-radius-sm) !important;
             background: transparent !important;
             color: var(--ts-muted) !important;
-            font: 500 13px/28px var(--yt-spec-font-family, "Roboto", Arial, sans-serif) !important;
+            font: 500 13px/28px var(--ytkit-ui-font, "Roboto", Arial, sans-serif) !important;
             white-space: nowrap !important;
             overflow: hidden !important;
             text-overflow: ellipsis !important;
@@ -532,7 +532,7 @@
             margin: 0 !important;
             padding: 0 !important;
             color: var(--ts-text) !important;
-            font-family: "YouTube Sans", Roboto, Arial, sans-serif !important;
+            font-family: var(--ytkit-title-font, var(--ytkit-ui-font, "YouTube Sans", Roboto, Arial, sans-serif)) !important;
             font-size: clamp(20px, 1.7vw, 26px) !important;
             font-weight: 700 !important;
             font-style: normal !important;
@@ -822,7 +822,7 @@
             color: var(--ts-text) !important;
             -webkit-text-fill-color: currentColor !important;
             box-shadow: none !important;
-            font-family: Roboto, Arial, sans-serif !important;
+            font-family: var(--ytkit-ui-font, Roboto, Arial, sans-serif) !important;
             font-size: 13px !important;
             font-weight: 500 !important;
             line-height: 1 !important;

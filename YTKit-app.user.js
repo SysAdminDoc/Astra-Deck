@@ -2210,11 +2210,11 @@ const STORAGE_KEYS = Object.freeze({
 		try {
 			const host = [...(document.querySelectorAll?.('dialog:modal') || [])].pop() || document.body;
 			const standing = document.getElementById?.('ytkit-aria-live');
-			const usable = standing && host.contains(standing) ? standing : _a11yLiveRegion;
-			if (_a11yLiveRegion?.className === 'ytkit-a11y-live-region'
-				&& (usable !== _a11yLiveRegion || !host.contains(_a11yLiveRegion))) _a11yLiveRegion.remove();
-			_a11yLiveRegion = usable;
-			if (!_a11yLiveRegion || !host.contains(_a11yLiveRegion)) {
+			const own = _a11yLiveRegion?.className === 'ytkit-a11y-live-region' ? _a11yLiveRegion : null;
+			if (standing && host.contains(standing)) _a11yLiveRegion = standing;
+			else _a11yLiveRegion = own?.parentNode === host ? own : null;
+			if (own && own !== _a11yLiveRegion) own.remove();
+			if (!_a11yLiveRegion) {
 				_a11yLiveRegion = document.createElement('div');
 				_a11yLiveRegion.setAttribute('role', 'status');
 				_a11yLiveRegion.setAttribute('aria-live', 'polite');
@@ -5098,6 +5098,7 @@ const STORAGE_KEYS = Object.freeze({
 		if (isRetiredCommentFeature(feature)) return false;
 		if (!isFeatureEnabledInSettings(feature, settings)) return false;
 		if (getFeatureDisableNotice(feature.id)) return false;
+		if (globalThis.YTKitFeatures?.otherCopies?.current?.isStandingBy(feature.id)) return false;
 		if (feature.pages && !feature.pages.includes(page)) return false;
 		if (feature.dependsOn && !settings[feature.dependsOn]) return false;
 		return true;
@@ -5112,6 +5113,28 @@ const STORAGE_KEYS = Object.freeze({
 		if (wanted) holdClassicWatchLayout('stickyVideo');
 		else releaseClassicWatchLayout('stickyVideo');
 		return wanted;
+	}
+	function startOtherCopiesWatch() {
+		const module = globalThis.YTKitFeatures?.otherCopies;
+		if (!module || module.current) return;
+		const reconcile = () => applyExternalSettingsUpdate({ source: 'other-copies' });
+		const copies = module.start({
+			read: storageReadJSON,
+			write: storageWriteJSON,
+			onChange: reconcile,
+			onFound: (ids) => {
+				reconcile();
+				const stopped = copies.takeUntold(ids.filter((id) => copies.isStandingBy(id)
+					&& isFeatureEnabledInSettings(getFeatureById(id), appState.settings)));
+				if (!stopped.length) return;
+				const names = globalThis.__YTKIT_SETTINGS_SCHEMA__.joinNames(stopped.map(copies.nameOf), formatLocale());
+				showToast(t('otherCopyFoundTpl', 'Also installed: {names}. Astra\'s own version is standing by.').replace('{names}', () => names), '#f59e0b', {
+					duration: 12,
+					action: { text: t('otherCopyUseAstra', 'Use Astra\'s anyway'), onClick: () => copies.useAstra(stopped, true) }
+				});
+			}
+		});
+		addScopedMutationRule('otherCopies', copies.selector, () => copies.look());
 	}
 	let _featureDisableRefreshTimer = null;
 	function scheduleFeatureDisableRefresh() {
@@ -5393,6 +5416,7 @@ const STORAGE_KEYS = Object.freeze({
 		if (!feature || feature._arrayKey) return false;
 		const liveFeature = (typeof featureIndex !== 'undefined' && feature.id && featureIndex.get(feature.id)) || feature;
 		feature = liveFeature;
+		if (globalThis.YTKitFeatures?.otherCopies?.current?.isStandingBy(feature.id)) return false;
 		if (Array.isArray(feature._lazyModules)
 			&& typeof feature._materialize === 'function'
 			&& typeof globalThis.YTKitCore?.ensureFeatureModule === 'function') {
@@ -6677,7 +6701,8 @@ const STORAGE_KEYS = Object.freeze({
 				if (!stack) return;
 				this._styleElement = injectStyle(
 					`ytd-app, ytd-app :not(ytd-player, ytd-player *), [class*="ytkit-"] {` +
-					` font-family: ${stack} !important; }`,
+					` font-family: ${stack} !important; }` +
+					`html{--ytkit-ui-font:${stack}}`,
 					this.id,
 					true
 				);
@@ -30065,6 +30090,7 @@ const STORAGE_KEYS = Object.freeze({
 		} else {
 			_theaterSplitLayoutHoldReady = true;
 			syncTheaterSplitLayoutHold();
+			startOtherCopiesWatch();
 			const CRITICAL_IDS = new Set([
 				'uiStyleManager',
 			]);

@@ -1071,6 +1071,22 @@
             text-decoration: underline !important;
         }
 
+        #ytkit-settings-panel .ytkit-other-copy-note span {
+            margin-inline-end: 6px !important;
+        }
+
+        #ytkit-settings-panel .ytkit-feature-note-action {
+            min-height: 24px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            background: none !important;
+            color: inherit !important;
+            font: inherit !important;
+            text-decoration: underline !important;
+            cursor: pointer !important;
+        }
+
         #ytkit-settings-panel .ytkit-select-shell,
         #ytkit-settings-panel .ytkit-field-shell,
         #ytkit-settings-panel .ytkit-range-shell,

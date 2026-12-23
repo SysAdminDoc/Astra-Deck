@@ -6201,6 +6201,21 @@
   "optionalHostUnknown": {
     "message": "任意のホストアクセス"
   },
+  "otherCopyBothTpl": {
+    "message": "{name} もインストールされており、両方が動作しています。"
+  },
+  "otherCopyFoundTpl": {
+    "message": "{names} もインストールされています。Astra の機能は停止して待機します。"
+  },
+  "otherCopyStandingByTpl": {
+    "message": "{name} もインストールされているため、Astra の機能は待機中です。"
+  },
+  "otherCopyUseAstra": {
+    "message": "それでも Astra の機能を使う"
+  },
+  "otherCopyUseOtherTpl": {
+    "message": "{name} に任せる"
+  },
   "pageControlDismissTpl": {
     "message": "{label} を閉じる",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"

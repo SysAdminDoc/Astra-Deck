@@ -962,9 +962,9 @@ test('Video Hider toggle rolls back the optimistic state after a rejected save',
 
 const { fakeNode, fakeDocument, fakeTreeDocument } = require('../helpers/monolith');
 
-function buildCardWith(notice, health = [], { feature = null, feedStatus = null } = {}) {
+function buildCardWith(notice, health = [], { feature = null, feedStatus = null, page = fakeDocument(() => []) } = {}) {
     const originalDocument = globalThis.document;
-    globalThis.document = fakeDocument(() => []);
+    globalThis.document = page;
     globalThis.document.body = fakeNode({ tag: 'body' });
     try {
         const api = loadModule().createSettingsPanelRuntime({
@@ -1030,6 +1030,47 @@ test('a feature with no notice renders no notice and no marker class', () => {
     const card = buildCardWith(null);
     assert.equal(card.classList.contains('ytkit-feature-known-broken'), false);
     assert.equal(findByClass(card, 'ytkit-feature-broken-note').length, 0);
+});
+
+test('a row says when another extension does the same job, with a button either way', () => {
+    const originalFeatures = globalThis.YTKitFeatures;
+    let found = true;
+    let standingBy = true;
+    const chosen = [];
+    globalThis.YTKitFeatures = {
+        ...originalFeatures,
+        otherCopies: {
+            current: {
+                nameOf: (id) => (id === 'returnDislike' ? 'Return YouTube Dislike' : ''),
+                isFound: () => found,
+                isStandingBy: () => standingBy,
+                useAstra: (ids, on) => { chosen.push([ids, on]); standingBy = !on; }
+            }
+        }
+    };
+    try {
+        const [note] = findByClass(buildCardWith(null, [], { page: fakeTreeDocument() }), 'ytkit-other-copy-note');
+        const [button] = findByClass(note, 'ytkit-feature-note-action');
+        const text = () => note.children[0].textContent;
+        assert.equal(note.hidden, false);
+        assert.equal(text(), 'Return YouTube Dislike is also installed, so Astra\'s version is standing by.');
+        assert.equal(button.textContent, 'Use Astra\'s anyway');
+
+        button.dispatchEvent({ type: 'click' });
+        note._ytkitRefresh();
+        assert.equal(text(), 'Return YouTube Dislike is also installed, and both are running.');
+        assert.equal(button.textContent, 'Leave it to Return YouTube Dislike');
+
+        button.dispatchEvent({ type: 'click' });
+        assert.deepEqual(chosen, [[['returnDislike'], true], [['returnDislike'], false]]);
+
+        found = false;
+        assert.equal(findByClass(buildCardWith(null), 'ytkit-other-copy-note')[0].hidden, true, 'nothing to say without the other extension');
+        const other = { id: 'hideShorts', name: 'Hide Shorts', description: 'x.', icon: 'settings' };
+        assert.equal(findByClass(buildCardWith(null, [], { feature: other }), 'ytkit-other-copy-note').length, 0);
+    } finally {
+        globalThis.YTKitFeatures = originalFeatures;
+    }
 });
 
 test('the notice-list card says when it is working from an older signed copy', () => {

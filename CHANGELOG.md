@@ -22,6 +22,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Two switches for skipping with the keyboard. Hide Seek Chip removes the small "+5" bubble from the progress bar, and Keep Time While Seeking keeps the time, the buttons and the full-screen title on the player, which YouTube now fades until you stop.
 - Title Font changes the font of video titles and nothing else. Pick Roboto to get YouTube's older title font back, or your system's font, or an easy-to-read one.
 - After an update, the settings panel shows a "New" button beside "Changed" with the number of settings you have not seen yet. Press it to list them. The number goes away once you have looked, and a new install never sees it.
+- If SponsorBlock, DeArrow or Return YouTube Dislike is installed as its own extension, Astra's version now steps aside on that page instead of doing the same job twice. The setting's row says so, with a button to use Astra's anyway.
 
 ### Fixed
 - Undoing a reset brings back a number set beyond the end of its slider, such as a 300 minute break interval, instead of the slider's highest value.
@@ -131,6 +132,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - The privacy policy and the popup's list of outside services now name `dearrow-thumb.ajay.app`, the host DeArrow's cover images come from.
 - UI Font changes all the text on the page again. YouTube renamed most of its text elements, so on a watch page only a few lines still followed your choice.
 - Long text in the settings search box no longer runs underneath the filter buttons.
+- Hide Watched Ratio keeps its percentage when you import a backup or switch settings profiles. A saved 80% came back as 1% and hid nearly everything you'd started.
 
 ### Changed
 

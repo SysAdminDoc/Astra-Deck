@@ -248,12 +248,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 111 | `true` on every entry |
-| `store-safe` | firefox | A | 111 | omitted |
-| `chromium-store` | chromium | B | 110 | `true` on every entry |
-| `chromium-store` | firefox | B | 110 | omitted |
-| `github-full` | chromium | A | 111 | `true` on every entry |
-| `github-full` | firefox | A | 111 | omitted |
+| `store-safe` | chromium | A | 112 | `true` on every entry |
+| `store-safe` | firefox | A | 112 | omitted |
+| `chromium-store` | chromium | B | 111 | `true` on every entry |
+| `chromium-store` | firefox | B | 111 | omitted |
+| `github-full` | chromium | A | 112 | `true` on every entry |
+| `github-full` | firefox | A | 112 | omitted |
 
 #### Resource set A
 
@@ -383,6 +383,7 @@ Entry 2 resource paths:
 - `features/comment-draft/index.js`
 - `features/channel-intro-outro/index.js`
 - `features/home-feed/index.js`
+- `features/other-copies/index.js`
 - `features/watch-page-restyle/index.js`
 - `features/transcript-viewer/index.js`
 - `features/reaction-spammer/index.js`
@@ -518,6 +519,7 @@ Entry 2 resource paths:
 - `features/comment-draft/index.js`
 - `features/channel-intro-outro/index.js`
 - `features/home-feed/index.js`
+- `features/other-copies/index.js`
 - `features/watch-page-restyle/index.js`
 - `features/transcript-viewer/index.js`
 - `features/reaction-spammer/index.js`

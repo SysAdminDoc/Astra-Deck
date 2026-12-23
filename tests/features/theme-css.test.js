@@ -127,6 +127,26 @@ test('UI Font covers the page without naming YouTube\'s text classes, and skips 
     assert.match(css, /font-family: Georgia/);
 });
 
+test('Theater Split\'s own title styling follows Title Font, then UI Font', () => {
+    // Its rules outrank both, so the split title kept YouTube's font.
+    const split = require('../../extension/features/sticky-video-styles');
+    const meta = split.buildSplitMetaCss('#root');
+    const own = meta.match(/#title h1,[^{]*\{([^}]*)\}/)[1].match(/font-family: ([^;]*) !important/)[1];
+    assert.equal(own, 'var(--ytkit-title-font, var(--ytkit-ui-font, "YouTube Sans", Roboto, Arial, sans-serif))');
+
+    let ui = null;
+    loadFeature('uiFontFamily', {
+        getSetting: () => 'serif',
+        injectStyle: (rule) => { ui = rule; return { remove() {} }; }
+    }).init();
+    assert.match(ui, /html \{ --ytkit-ui-font: Georgia, [^}]*\}/);
+    assert.match(themeCss.buildTitleFontCss({ titleFontFamily: 'system' }), /html \{ --ytkit-title-font: system-ui, [^}]*\}/);
+
+    const css = [split.buildSplitShellCss('#root'), meta, split.buildSplitCommentsCss('#root')].join('\n');
+    const fixed = [...css.matchAll(/\bfont(?:-family)?: ([^;]*(?:Roboto|YouTube Sans)[^;]*);/g)].filter(([, value]) => !value.includes('var(--ytkit-ui-font'));
+    assert.deepEqual(fixed.map(([rule]) => rule), [], 'no other text in the split is stuck on one font');
+});
+
 test('every lifecycle spec names a feature and builds CSS for it', () => {
     assert.ok(Array.isArray(themeCss.LIFECYCLE_SPECS) && themeCss.LIFECYCLE_SPECS.length > 0);
     for (const spec of themeCss.LIFECYCLE_SPECS) {

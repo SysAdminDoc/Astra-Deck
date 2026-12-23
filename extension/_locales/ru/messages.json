@@ -6201,6 +6201,21 @@
   "optionalHostUnknown": {
     "message": "дополнительный доступ к хостам"
   },
+  "otherCopyBothTpl": {
+    "message": "{name} тоже установлено, работают оба."
+  },
+  "otherCopyFoundTpl": {
+    "message": "Также установлено: {names}. Версия Astra пока не работает."
+  },
+  "otherCopyStandingByTpl": {
+    "message": "{name} тоже установлено, поэтому версия Astra сейчас не работает."
+  },
+  "otherCopyUseAstra": {
+    "message": "Всё равно использовать Astra"
+  },
+  "otherCopyUseOtherTpl": {
+    "message": "Доверить это {name}"
+  },
   "pageControlDismissTpl": {
     "message": "Скрыть «{label}»",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"

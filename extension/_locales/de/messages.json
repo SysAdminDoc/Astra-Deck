@@ -6201,6 +6201,21 @@
   "optionalHostUnknown": {
     "message": "optionaler Host-Zugriff"
   },
+  "otherCopyBothTpl": {
+    "message": "{name} ist auch installiert, und beide laufen."
+  },
+  "otherCopyFoundTpl": {
+    "message": "Auch installiert: {names}. Astras eigene Version pausiert so lange."
+  },
+  "otherCopyStandingByTpl": {
+    "message": "{name} ist auch installiert, deshalb pausiert Astras Version."
+  },
+  "otherCopyUseAstra": {
+    "message": "Trotzdem Astras Version nutzen"
+  },
+  "otherCopyUseOtherTpl": {
+    "message": "{name} überlassen"
+  },
   "pageControlDismissTpl": {
     "message": "{label} ausblenden",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"

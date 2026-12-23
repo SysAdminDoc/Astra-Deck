@@ -6201,6 +6201,21 @@
   "optionalHostUnknown": {
     "message": "صلاحية الوصول الاختيارية للمضيف"
   },
+  "otherCopyBothTpl": {
+    "message": "{name} مثبَّت أيضًا، وكلاهما يعمل."
+  },
+  "otherCopyFoundTpl": {
+    "message": "مثبَّت أيضًا: {names}. نسخة Astra متوقفة مؤقتًا."
+  },
+  "otherCopyStandingByTpl": {
+    "message": "{name} مثبَّت أيضًا، لذلك نسخة Astra متوقفة مؤقتًا."
+  },
+  "otherCopyUseAstra": {
+    "message": "استخدام نسخة Astra على أي حال"
+  },
+  "otherCopyUseOtherTpl": {
+    "message": "ترك الأمر لـ {name}"
+  },
   "pageControlDismissTpl": {
     "message": "إغلاق {label}",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"

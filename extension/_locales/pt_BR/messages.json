@@ -6201,6 +6201,21 @@
   "optionalHostUnknown": {
     "message": "acesso opcional ao host"
   },
+  "otherCopyBothTpl": {
+    "message": "{name} também está instalado e os dois estão funcionando."
+  },
+  "otherCopyFoundTpl": {
+    "message": "Também instalado: {names}. A versão do Astra fica em pausa."
+  },
+  "otherCopyStandingByTpl": {
+    "message": "{name} também está instalado, então a versão do Astra está em pausa."
+  },
+  "otherCopyUseAstra": {
+    "message": "Usar a do Astra mesmo assim"
+  },
+  "otherCopyUseOtherTpl": {
+    "message": "Deixar com {name}"
+  },
   "pageControlDismissTpl": {
     "message": "Dispensar {label}",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"

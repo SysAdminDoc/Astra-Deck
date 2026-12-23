@@ -5824,6 +5824,8 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
             notice.appendChild(issueLink);
             info.appendChild(notice);
         }
+        const otherCopyNote = buildOtherCopyNote(f.id);
+        if (otherCopyNote) info.appendChild(otherCopyNote);
         // The notice list itself, when the last refresh failed and Astra is
         // using its older signed copy.
         const feedStatus = f.id === 'featureDisableFeed' ? getFeatureDisableFeedStatus() : null;
@@ -6212,7 +6214,37 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
         return box;
     }
 
+// SponsorBlock, DeArrow or Return YouTube Dislike is installed as well. The row
+    // says which of the two is working and lets the user pick the other.
+function buildOtherCopyNote(id) {
+        const copies = globalThis.YTKitFeatures?.otherCopies?.current;
+        const name = copies?.nameOf(id);
+        if (!name) return null;
+        const note = document.createElement('p');
+        note.className = 'ytkit-feature-broken-note ytkit-other-copy-note';
+        const text = document.createElement('span');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'ytkit-feature-note-action';
+        note._ytkitRefresh = () => {
+            // Switched off, there's nothing of Astra's to stand by.
+            note.hidden = appState.settings[id] !== true || !copies.isFound(id);
+            const standingBy = copies.isStandingBy(id);
+            text.textContent = (standingBy
+                ? t('otherCopyStandingByTpl', '{name} is also installed, so Astra\'s version is standing by.')
+                : t('otherCopyBothTpl', '{name} is also installed, and both are running.')).replace('{name}', () => name);
+            button.textContent = standingBy
+                ? t('otherCopyUseAstra', 'Use Astra\'s anyway')
+                : t('otherCopyUseOtherTpl', 'Leave it to {name}').replace('{name}', () => name);
+        };
+        button.addEventListener('click', () => copies.useAstra([id], copies.isStandingBy(id)));
+        note.append(text, button);
+        note._ytkitRefresh();
+        return note;
+    }
+
 function updateAllToggleStates() {
+        document.querySelectorAll('.ytkit-other-copy-note').forEach((note) => note._ytkitRefresh?.());
         document.querySelectorAll('.ytkit-feature-custom').forEach((controls) => {
             if (appState.settings[controls.dataset.followsSetting] !== false) controls._ytkitRefresh?.();
         });

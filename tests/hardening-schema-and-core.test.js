@@ -508,6 +508,16 @@ test('policy-profile can drop and report unknown backup keys without weakening k
     assert.deepEqual(invalidKnown.skippedKeys, ['futureSetting']);
 });
 
+test('policy-profile: a watched percentage survives a backup or a profile switch', () => {
+    // The panel's box takes 0 to 100. The schema capped it at 1, so 80% came
+    // back as 1% and hid nearly everything that had been started.
+    const pp = loadPolicyProfileModule().createPolicyProfile();
+    for (const percent of [0, 5, 80, 100]) {
+        const { settings } = pp.validateSettingsSnapshot({ hideVideosWatchedRatio: percent }, { allowUnknown: true });
+        assert.equal(settings.hideVideosWatchedRatio, percent);
+    }
+});
+
 test('policy-profile: clamps out-of-range numbers and coerces unknown enums to the default', () => {
     const core = loadPolicyProfileModule();
     const pp = core.createPolicyProfile();

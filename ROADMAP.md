@@ -15,13 +15,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Two off-by-default switches. One keeps sections open in the old order, one sorts subscribed channels by name. Both work after navigation and leave keyboard focus order intact.
   Complexity: M
 
-- [ ] P2: Notice when SponsorBlock, DeArrow or Return YouTube Dislike is also installed
-  Why: Two copies skip, retitle and count on the same page, and nobody is told.
-  Evidence: No detection exists in `extension/features/sponsorblock/`, `dearrow/` or `return-dislike/`. Dark Reader marks the page and checks for another copy's mark before it starts (`src/inject/dynamic-theme/index.ts`).
-  Touches: those three modules, `extension/features/settings-panel/index.js`, 11 locales.
-  Acceptance: When the other extension's page elements appear, Astra's version steps aside for that page and its row says why, with a button to use Astra's anyway.
-  Complexity: M
-
 - [ ] P2: Hide recommendations you've already passed over
   Why: Home repeating the same videos drew 2,082 and 733 points in two December threads.
   Evidence: r/youtube threads 1yka3tj and 1ygkj0p. No code counts how often a card was shown.

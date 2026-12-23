@@ -189,11 +189,11 @@
     ].join(', ');
 
     // The ids in the list put this above UI Font's rule, so the two can be
-    // set apart.
+    // set apart. Theater Split styles the title itself and reads the variable.
     function buildTitleFontCss(settings) {
         const stack = TITLE_FONT_STACKS[settings && settings.titleFontFamily];
         if (!stack) return null;
-        return `html :is(${VIDEO_TITLES}), html :is(${VIDEO_TITLES}) * { font-family: ${stack} !important; }`;
+        return `html :is(${VIDEO_TITLES}), html :is(${VIDEO_TITLES}) * { font-family: ${stack} !important; } html { --ytkit-title-font: ${stack}; }`;
     }
 
     function createTitleFontFeature({ injectStyle, appState, t }) {

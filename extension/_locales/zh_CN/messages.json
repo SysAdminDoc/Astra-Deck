@@ -6201,6 +6201,21 @@
   "optionalHostUnknown": {
     "message": "可选主机访问权限"
   },
+  "otherCopyBothTpl": {
+    "message": "{name} 也已安装，两者都在运行。"
+  },
+  "otherCopyFoundTpl": {
+    "message": "还安装了 {names}。Astra 自带的版本已暂停。"
+  },
+  "otherCopyStandingByTpl": {
+    "message": "{name} 也已安装，因此 Astra 的版本已暂停。"
+  },
+  "otherCopyUseAstra": {
+    "message": "仍使用 Astra 的版本"
+  },
+  "otherCopyUseOtherTpl": {
+    "message": "交给 {name}"
+  },
   "pageControlDismissTpl": {
     "message": "关闭{label}",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
