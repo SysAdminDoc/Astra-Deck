@@ -457,7 +457,7 @@ test('v4.22.0 ytkit.js delegates the two new theme-css consumers with byte-ident
     assert.match(src, /MUST stay\s*\n\s*\/\/ byte-identical to features\/theme-css\/index\.js's\s*\n\s*\/\/ buildHideVideoEndContentCss/);
 });
 
-test('v4.22.0 theme-css now exposes seven CSS builders (peel count keeps climbing)', () => {
+test('v4.22.0 theme-css exposes its CSS builders and the title font feature', () => {
     const mod = require('../extension/features/theme-css/index.js');
     const builders = Object.keys(mod).filter((k) => typeof mod[k] === 'function');
     builders.sort();
@@ -468,8 +468,10 @@ test('v4.22.0 theme-css now exposes seven CSS builders (peel count keeps climbin
         'buildGrayscaleThumbnailsCss',
         'buildHideVideoEndContentCss',
         'buildProgressBarCss',
-        'buildSelectionColorCss'
-    ], 'theme-css must export the seven v4.22.0 builders alphabetically');
+        'buildSelectionColorCss',
+        'buildTitleFontCss',
+        'createTitleFontFeature'
+    ]);
 });
 
 // ── v4.23.0 NX1: schema-driven category overview in popup ──

@@ -5283,6 +5283,15 @@
   "feature_titleCaseTransform_name": {
     "message": "Videotitel-Schreibweise ändern"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "Ändert nur die Schrift der Videotitel, in Feeds, neben dem Player und über der Beschreibung. Mit Roboto bekommst du die frühere Titelschrift von YouTube zurück."
+  },
+  "feature_titleFontFamily_name": {
+    "message": "Schrift der Titel"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "Schrift der Videotitel, schmale Titel, enge Schrift, YouTube Sans, Marquee, Schriftart"
+  },
   "feature_titleNormalization_desc": {
     "message": "GROSSBUCHSTABEN-Titel in gemischte Groß-/Kleinschreibung umwandeln. Reduziert Clickbait, ohne die Bedeutung zu ändern."
   },

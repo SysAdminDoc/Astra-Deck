@@ -3619,6 +3619,7 @@ const STORAGE_KEYS = Object.freeze({
 			searchHideWatchedRecommended: false,
 			uiFontSize: 0,
 			uiFontFamily: 'default',
+			titleFontFamily: 'default',
 			hideAirplayButton: false,
 			hideQueueOnThumbnails: false,
 			fullTitles: true,
@@ -6675,8 +6676,7 @@ const STORAGE_KEYS = Object.freeze({
 				const stack = this._STACKS[choice];
 				if (!stack) return;
 				this._styleElement = injectStyle(
-					`ytd-app, ytd-app yt-formatted-string, ytd-app yt-attributed-string,` +
-					` ytd-app .yt-core-attributed-string, [class*="ytkit-"] {` +
+					`ytd-app, ytd-app :not(ytd-player, ytd-player *), [class*="ytkit-"] {` +
 					` font-family: ${stack} !important; }`,
 					this.id,
 					true
@@ -6685,6 +6685,17 @@ const STORAGE_KEYS = Object.freeze({
 			init() { this._apply(); },
 			destroy() { this._styleElement?.remove(); this._styleElement = null; }
 		},
+		createLazyFeatureEntry(['features/theme-css/index.js'], () => globalThis.YTKitFeatures?.themeCss?.createTitleFontFeature?.({
+			injectStyle,
+			appState,
+			t
+		}), {
+			id: 'titleFontFamily',
+			name: t('feature_titleFontFamily_name', 'Title Font'),
+			description: t('feature_titleFontFamily_desc', 'Changes the font of video titles only, on feeds, beside the player and above the description. Pick Roboto to get YouTube\'s older title font back.'),
+			group: 'Theme',
+			icon: 'type'
+		}),
 		{
 			...(globalThis.YTKitFeatures?.subscriptionView?.createSubscriptionViewFeature?.({
 				appState,

@@ -28,8 +28,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // and Restore Deleted Video Titles 509, Stop Shorts Looping + Hide Shorts
     // Shop Stickers 511, Hide Recommendation "New" Badges 512, Comment Draft 513, Hide Home Feed 514,
     // and Hide "Most Relevant" in Subscriptions 515,
-    // Hide Seek Chip 516, Keep Time While Seeking 517.
-    assert.equal(facts.schemaEntries, 517);
+    // Hide Seek Chip 516, Keep Time While Seeking 517,
+    // Title Font 518.
+    assert.equal(facts.schemaEntries, 518);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -51,8 +52,8 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Sort by Length makes it 308, the channel exception list 309, and the two
     // look presets 311, Restore Deleted Video Titles 312, shorts-controls 314,
     // Comment Draft 315, Hide Home Feed 316, and the 13 rows for settings
-    // only the popup used to show 329.
-    assert.equal(facts.featureIds.length, 329);
+    // only the popup used to show 329, and Title Font 330.
+    assert.equal(facts.featureIds.length, 330);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -72,7 +73,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`517` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`518` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

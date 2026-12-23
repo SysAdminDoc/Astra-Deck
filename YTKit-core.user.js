@@ -2001,7 +2001,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 		Theme: [
 			{ labelKey: 'settingsSectionStartingLook', fallback: 'Starting look', match: /^(presetClassicLook|presetAstraLook|restoreNativeYouTubeUi)$/ },
 			{ labelKey: 'settingsSectionShape', fallback: 'Corners', match: /^(uiStyleManager|squareAvatars|squareSearchBar)$/ },
-			{ labelKey: 'settingsSectionFoundation', fallback: 'Foundation', match: /^(uiFontFamily|colorThemeManager|uiFontSize|themeAccentColor)$/ },
+			{ labelKey: 'settingsSectionFoundation', fallback: 'Foundation', match: /^(uiFontFamily|titleFontFamily|colorThemeManager|uiFontSize|themeAccentColor)$/ },
 			{ labelKey: 'settingsSectionDensity', fallback: 'Density', match: /^(styledFilterChips|compactLayout|thinScrollbar|cleanUiPreset)$/ },
 			{ labelKey: 'settingsSectionCustomCss', fallback: 'Custom CSS', match: /^customCssInjection$/ },
 			{ labelKey: 'settingsSectionSurfaces', fallback: 'Surfaces', match: /.*/ }
@@ -15072,6 +15072,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "hideCommentComposer", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.49.0" }),
 	Object.freeze({ key: "hideCommentReplyButton", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.49.0" }),
 	Object.freeze({ key: "uiFontFamily", category: "shell", type: "string", defaultValue: "default", enum: Object.freeze(["default","system","serif","mono","readable"]), risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.54.0" }),
+	Object.freeze({ key: "titleFontFamily", category: "shell", type: "string", defaultValue: "default", enum: Object.freeze(["default","roboto","system","readable"]), risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "uiFontSize", category: "shell", type: "number", defaultValue: 0, enum: Object.freeze([0,8,9,10,11,12,13,14,15,16,17,18,19,20]), risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.49.0" }),
 ]);
 function buildDefaultsFromSchema(schema) {

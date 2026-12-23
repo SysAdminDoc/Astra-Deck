@@ -5304,6 +5304,15 @@
   "feature_titleCaseTransform_name": {
     "message": "Transform Video Title Case"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "Changes the font of video titles only, on feeds, beside the player and above the description. Pick Roboto to get YouTube's older title font back."
+  },
+  "feature_titleFontFamily_name": {
+    "message": "Title Font"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "video title font, narrow titles, condensed font, YouTube Sans, Marquee, typeface"
+  },
   "feature_titleNormalization_desc": {
     "message": "Convert ALL CAPS titles to Title Case. Reduces clickbait without changing meaning."
   },

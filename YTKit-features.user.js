@@ -5199,8 +5199,54 @@ __astraDeckRegistry["features/theme-css/index.js"] = function (globalThis, self,
 		createLifecycleSpec('compactUnfixedHeader',   'shell',        buildCompactUnfixedHeaderCss, ['all']),
 		createLifecycleSpec('hideVideoEndContent',    'watch-player', buildHideVideoEndContentCss,  ['watch', 'shorts', 'embed']),
 	]);
+	const TITLE_FONT_STACKS = Object.freeze({
+		roboto: 'Roboto, Arial, sans-serif',
+		system: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+		readable: '"Atkinson Hyperlegible", "OpenDyslexic", Verdana, Tahoma, sans-serif'
+	});
+	const VIDEO_TITLES = [
+		'#video-title', '#video-title-link', '.daCustomTitle',
+		'.ytLockupMetadataViewModelTitle', '.yt-lockup-metadata-view-model__title',
+		'.shortsLockupViewModelHostMetadataTitle', 'yt-shorts-video-title-view-model',
+		'ytd-watch-metadata #title h1',
+		'.ytp-videowall-still-info-title', '.ytPlayerOverlayVideoDetailsRendererTitle'
+	].join(', ');
+	function buildTitleFontCss(settings) {
+		const stack = TITLE_FONT_STACKS[settings && settings.titleFontFamily];
+		if (!stack) return null;
+		return `html :is(${VIDEO_TITLES}),html :is(${VIDEO_TITLES}) *{font-family:${stack}!important}`;
+	}
+	function createTitleFontFeature({ injectStyle, appState, t }) {
+		return {
+			id: 'titleFontFamily',
+			name: t('feature_titleFontFamily_name', 'Title Font'),
+			description: t('feature_titleFontFamily_desc', 'Changes the font of video titles only, on feeds, beside the player and above the description. Pick Roboto to get YouTube\'s older title font back.'),
+			group: 'Theme',
+			icon: 'type',
+			type: 'select',
+			settingKey: 'titleFontFamily',
+			options: {
+				default: t('uiFontDefault', 'YouTube default'),
+				roboto: 'Roboto',
+				system: t('uiFontSystem', 'System UI'),
+				readable: t('uiFontReadable', 'High-legibility (dyslexia-friendly)')
+			},
+			_styleElement: null,
+			init() {
+				this.destroy();
+				const css = buildTitleFontCss(appState.settings);
+				if (css) this._styleElement = injectStyle(css, this.id, true);
+			},
+			destroy() {
+				this._styleElement?.remove();
+				this._styleElement = null;
+			}
+		};
+	}
 	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
 	features.themeCss = Object.freeze({
+		buildTitleFontCss,
+		createTitleFontFeature,
 		buildProgressBarCss,
 		buildSelectionColorCss,
 		buildGrayscaleThumbnailsCss,
@@ -5224,6 +5270,8 @@ __astraDeckRegistry["features/theme-css/index.js"] = function (globalThis, self,
 	}
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
+			buildTitleFontCss,
+			createTitleFontFeature,
 			buildProgressBarCss,
 			buildSelectionColorCss,
 			buildGrayscaleThumbnailsCss,

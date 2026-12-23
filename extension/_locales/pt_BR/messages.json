@@ -5283,6 +5283,15 @@
   "feature_titleCaseTransform_name": {
     "message": "Transformar Capitalização do Título do Vídeo"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "Muda só a fonte dos títulos dos vídeos, nos feeds, ao lado do player e acima da descrição. Escolha Roboto para ter de volta a fonte antiga do YouTube."
+  },
+  "feature_titleFontFamily_name": {
+    "message": "Fonte dos títulos"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "fonte do título, títulos estreitos, letra condensada, YouTube Sans, Marquee"
+  },
   "feature_titleNormalization_desc": {
     "message": "Converter títulos EM MAIÚSCULAS para Capitalização Normal. Reduz clickbait sem alterar o significado."
   },

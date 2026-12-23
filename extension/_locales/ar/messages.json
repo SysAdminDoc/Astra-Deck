@@ -5283,6 +5283,15 @@
   "feature_titleCaseTransform_name": {
     "message": "تحويل حالة أحرف عنوان الفيديو"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "يغيّر خط عناوين الفيديوهات فقط، في الخلاصات وبجانب المشغّل وفوق الوصف. اختر Roboto لاستعادة خط العناوين القديم في YouTube."
+  },
+  "feature_titleFontFamily_name": {
+    "message": "خط العناوين"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "خط عنوان الفيديو، خط ضيق، YouTube Sans، Marquee، تغيير الخط"
+  },
   "feature_titleNormalization_desc": {
     "message": "تحويل العناوين المكتوبة بالكامل بأحرف كبيرة إلى حالة العنوان. يقلل التضليل دون تغيير المعنى."
   },

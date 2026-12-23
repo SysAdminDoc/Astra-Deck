@@ -5283,6 +5283,15 @@
   "feature_titleCaseTransform_name": {
     "message": "Transformer la casse des titres vidéo"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "Change uniquement la police des titres de vidéos, dans les flux, à côté du lecteur et au-dessus de la description. Choisissez Roboto pour retrouver l'ancienne police de YouTube."
+  },
+  "feature_titleFontFamily_name": {
+    "message": "Police des titres"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "police du titre, titres étroits, police condensée, YouTube Sans, Marquee"
+  },
   "feature_titleNormalization_desc": {
     "message": "Convertir les titres TOUT EN MAJUSCULES en casse de titre. Réduit le racolage sans changer le sens."
   },

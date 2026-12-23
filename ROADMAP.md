@@ -15,13 +15,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Two off-by-default switches. One keeps sections open in the old order, one sorts subscribed channels by name. Both work after navigation and leave keyboard focus order intact.
   Complexity: M
 
-- [ ] P2: Put video titles back in Roboto
-  Why: YouTube's condensed Marquee title font is hard for some people to read, and Astra's font setting changes the whole site or nothing.
-  Evidence: `"YouTube Marquee", Roboto` seen live. `uiFontFamily` at `extension/ytkit.js:8784`. `WesselKroos/youtube-ambilight` issue 387.
-  Touches: `extension/ytkit.js`, `extension/core/settings-schema.js`, 11 locales.
-  Acceptance: A title-only font choice with Roboto, system and the existing readable stack, applied to feed cards, the watch title and the sidebar.
-  Complexity: S
-
 - [ ] P2: Add a "New since your last version" filter
   Why: Updates add settings nobody hears about.
   Evidence: All 513 settings carry a `since` version that no screen reads. FrankerFaceZ marks unseen settings the same way.

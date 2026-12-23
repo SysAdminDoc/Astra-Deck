@@ -5283,6 +5283,15 @@
   "feature_titleCaseTransform_name": {
     "message": "Преобразование регистра заголовков"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "Меняет шрифт только у названий видео: в лентах, рядом с плеером и над описанием. Выберите Roboto, чтобы вернуть прежний шрифт названий YouTube."
+  },
+  "feature_titleFontFamily_name": {
+    "message": "Шрифт названий"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "шрифт названия видео, узкий шрифт, YouTube Sans, Marquee, сменить шрифт"
+  },
   "feature_titleNormalization_desc": {
     "message": "Преобразовать заголовки КАПСЛОКОМ в нормальный регистр. Снижает кликбейт без изменения смысла."
   },

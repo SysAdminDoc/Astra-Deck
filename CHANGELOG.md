@@ -20,6 +20,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - A feature marked Failed or Degraded in Feature Health now has a "Check for a fix" button. It fetches the latest signed page rules once. If the feature is still broken, "Report this" shows you everything a bug report would say (the feature, what went wrong, the kind of page, your Astra Deck version and your browser) and then opens the GitHub form with it filled in. Nothing is sent for you, and video links, channel names and private settings are never part of it. The feature bisect offers the same report for the feature it blames.
 - Settings that only the popup could change now have rows in the settings panel, each under the feature it belongs to: the five Per-Context Quality values, the break interval and daily limit, the wheel seek step, the alternative frontend address, your caption languages, the tab channels open on, the open thumbnail button and AI tags for subscription groups.
 - Two switches for skipping with the keyboard. Hide Seek Chip removes the small "+5" bubble from the progress bar, and Keep Time While Seeking keeps the time, the buttons and the full-screen title on the player, which YouTube now fades until you stop.
+- Title Font changes the font of video titles and nothing else. Pick Roboto to get YouTube's older title font back, or your system's font, or an easy-to-read one.
 
 ### Fixed
 - Undoing a reset brings back a number set beyond the end of its slider, such as a 300 minute break interval, instead of the slider's highest value.
@@ -127,6 +128,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Filter Feeds Before Render also removes a blocked channel's videos beside the player and in YouTube's newer feed cards. Mixes, playlists and courses stay.
 - Screen readers hear Astra's notices while the settings panel or another Astra window is open, and with Compact Clean UI on, which hides the pop-ups themselves.
 - The privacy policy and the popup's list of outside services now name `dearrow-thumb.ajay.app`, the host DeArrow's cover images come from.
+- UI Font changes all the text on the page again. YouTube renamed most of its text elements, so on a watch page only a few lines still followed your choice.
 
 ### Changed
 

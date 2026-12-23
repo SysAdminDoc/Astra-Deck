@@ -5283,6 +5283,15 @@
   "feature_titleCaseTransform_name": {
     "message": "동영상 제목 대소문자 변환"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "피드, 플레이어 옆, 설명 위에 있는 동영상 제목의 글꼴만 바꿉니다. Roboto를 고르면 예전 YouTube 제목 글꼴로 돌아갑니다."
+  },
+  "feature_titleFontFamily_name": {
+    "message": "제목 글꼴"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "동영상 제목 폰트, 좁은 글씨, YouTube Sans, Marquee, 글꼴 변경"
+  },
   "feature_titleNormalization_desc": {
     "message": "모두 대문자인 제목을 Title Case로 변환합니다. 의미를 바꾸지 않고 어그로를 줄입니다."
   },

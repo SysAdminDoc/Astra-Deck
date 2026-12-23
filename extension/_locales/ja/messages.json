@@ -5283,6 +5283,15 @@
   "feature_titleCaseTransform_name": {
     "message": "動画タイトルの大文字小文字変換"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "動画タイトルのフォントだけを変えます。フィード、プレーヤーの横、説明の上のタイトルが対象です。Robotoを選ぶと、以前のYouTubeのタイトルのフォントに戻ります。"
+  },
+  "feature_titleFontFamily_name": {
+    "message": "タイトルのフォント"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "動画タイトルの書体, 細長い文字, YouTube Sans, Marquee, フォント変更"
+  },
   "feature_titleNormalization_desc": {
     "message": "全大文字のタイトルをタイトルケースに変換。意味を変えずに煽りを軽減。"
   },

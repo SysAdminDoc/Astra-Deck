@@ -5234,7 +5234,8 @@ const STORAGE_KEYS = Object.freeze({
             searchHideRelatedSearches: false,
             searchHideWatchedRecommended: false,
             uiFontSize: 0,
-            uiFontFamily: 'default',                      // 0 = YouTube default; else 8-20px base font
+            uiFontFamily: 'default',
+            titleFontFamily: 'default',
 
             // v3.17.0 — userscript-inspired additions (all default OFF so existing
             // setups are untouched; users opt in one-by-one from Settings)
@@ -9015,10 +9016,11 @@ const STORAGE_KEYS = Object.freeze({
                 if (!stack) return;
                 // Scoped to the app root and Astra's own surfaces, and it
                 // deliberately does NOT touch the player: the player chrome
-                // positions its controls against Roboto metrics.
+                // positions its controls against Roboto metrics. YouTube sets
+                // a font on most of its own text and keeps renaming those
+                // classes, so the rule names none of them.
                 this._styleElement = injectStyle(
-                    `ytd-app, ytd-app yt-formatted-string, ytd-app yt-attributed-string,` +
-                    ` ytd-app .yt-core-attributed-string, [class*="ytkit-"] {` +
+                    `ytd-app, ytd-app :not(ytd-player, ytd-player *), [class*="ytkit-"] {` +
                     ` font-family: ${stack} !important; }`,
                     this.id,
                     true
@@ -9027,6 +9029,17 @@ const STORAGE_KEYS = Object.freeze({
             init() { this._apply(); },
             destroy() { this._styleElement?.remove(); this._styleElement = null; }
         },
+        createLazyFeatureEntry(['features/theme-css/index.js'], () => globalThis.YTKitFeatures?.themeCss?.createTitleFontFeature?.({
+            injectStyle,
+            appState,
+            t
+        }), {
+            id: 'titleFontFamily',
+            name: t('feature_titleFontFamily_name', 'Title Font'),
+            description: t('feature_titleFontFamily_desc', 'Changes the font of video titles only, on feeds, beside the player and above the description. Pick Roboto to get YouTube\'s older title font back.'),
+            group: 'Theme',
+            icon: 'type'
+        }),
         {
             ...(globalThis.YTKitFeatures?.subscriptionView?.createSubscriptionViewFeature?.({
                 appState,

@@ -5283,6 +5283,15 @@
   "feature_titleCaseTransform_name": {
     "message": "转换视频标题大小写"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "只更改视频标题的字体，包括信息流、播放器旁边和说明上方的标题。选择 Roboto 可恢复 YouTube 以前的标题字体。"
+  },
+  "feature_titleFontFamily_name": {
+    "message": "标题字体"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "视频标题字体, 窄字体, YouTube Sans, Marquee, 更换字体"
+  },
   "feature_titleNormalization_desc": {
     "message": "将全大写标题转换为首字母大写。减少标题党效果而不改变含义。"
   },

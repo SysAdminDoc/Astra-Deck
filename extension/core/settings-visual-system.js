@@ -138,7 +138,7 @@
         Theme: [
             { labelKey: 'settingsSectionStartingLook', fallback: 'Starting look', match: /^(presetClassicLook|presetAstraLook|restoreNativeYouTubeUi)$/ },
             { labelKey: 'settingsSectionShape', fallback: 'Corners', match: /^(uiStyleManager|squareAvatars|squareSearchBar)$/ },
-            { labelKey: 'settingsSectionFoundation', fallback: 'Foundation', match: /^(uiFontFamily|colorThemeManager|uiFontSize|themeAccentColor)$/ },
+            { labelKey: 'settingsSectionFoundation', fallback: 'Foundation', match: /^(uiFontFamily|titleFontFamily|colorThemeManager|uiFontSize|themeAccentColor)$/ },
             { labelKey: 'settingsSectionDensity', fallback: 'Density', match: /^(styledFilterChips|compactLayout|thinScrollbar|cleanUiPreset)$/ },
             { labelKey: 'settingsSectionCustomCss', fallback: 'Custom CSS', match: /^customCssInjection$/ },
             { labelKey: 'settingsSectionSurfaces', fallback: 'Surfaces', match: /.*/ }

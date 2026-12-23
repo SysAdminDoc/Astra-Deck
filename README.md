@@ -59,8 +59,8 @@ The searchable Command Deck covers playback, themes, comments, feed cleanup, dow
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `517` entries across `18` categories |
-| Runtime graph | `140` modules, including `47` peeled feature modules and `329` declared feature IDs |
+| Settings schema | `518` entries across `18` categories |
+| Runtime graph | `140` modules, including `47` peeled feature modules and `330` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -498,12 +498,12 @@ The toolbar popup keeps common toggles, backups, diagnostics, and language selec
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ### Complete settings reference
 
-This generated knowledgebase documents all **512 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
+This generated knowledgebase documents all **513 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
 
 > `Extension only` settings are unavailable in the standalone userscript. `GitHub-full only` settings require a compatible GitHub-full build/profile and any permission shown in the UI. `Deferred apply` means the value is consumed on the next relevant render or navigation rather than rebuilding the current surface immediately.
 
 <details>
-<summary><strong>Shell and appearance</strong>: 52 settings</summary>
+<summary><strong>Shell and appearance</strong>: 53 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -558,6 +558,7 @@ This generated knowledgebase documents all **512 user-facing settings** in the c
 | <a id="setting-cleanUiPreset"></a><strong>Compact Clean UI</strong><br><code>cleanUiPreset</code> | Slims down Astra's settings panel by removing its logo, search box and group headings. It also silences Astra's notices and hides the resume banner on Subscriptions. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.46.3</code> |
 | <a id="setting-hideSearchSidebar"></a><strong>Hide Search Sidebar</strong><br><code>hideSearchSidebar</code> | Remove the right-hand sidebar on search results pages | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
 | <a id="setting-uiFontFamily"></a><strong>UI Font</strong><br><code>uiFontFamily</code> | Changes the font on YouTube's pages and Astra's panels, but not in the player. Pick one from the list. | Default: <code>default</code><br>Values: <code>default</code>, <code>system</code>, <code>serif</code>, <code>mono</code>, <code>readable</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.54.0</code> |
+| <a id="setting-titleFontFamily"></a><strong>Title Font</strong><br><code>titleFontFamily</code> | Changes the font of video titles only, on feeds, beside the player and above the description. Pick Roboto to get YouTube's older title font back. | Default: <code>default</code><br>Values: <code>default</code>, <code>roboto</code>, <code>system</code>, <code>readable</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-uiFontSize"></a><strong>UI Font Size</strong><br><code>uiFontSize</code> | Makes YouTube's text larger or smaller, from 8 to 20. YouTube's own size is 10, so 12 makes everything a fifth larger. 0 leaves it alone. | Default: <code>0</code><br>Values: <code>0</code>, <code>8</code>, <code>9</code>, <code>10</code>, <code>11</code>, <code>12</code>, <code>13</code>, <code>14</code>, <code>15</code>, <code>16</code>, <code>17</code>, <code>18</code>, <code>19</code>, <code>20</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
 
 </details>

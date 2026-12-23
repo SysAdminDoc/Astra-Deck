@@ -5283,6 +5283,15 @@
   "feature_titleCaseTransform_name": {
     "message": "Trasforma maiuscole/minuscole titolo video"
   },
+  "feature_titleFontFamily_desc": {
+    "message": "Cambia solo il carattere dei titoli dei video, nei feed, accanto al player e sopra la descrizione. Scegli Roboto per riavere il vecchio carattere di YouTube."
+  },
+  "feature_titleFontFamily_name": {
+    "message": "Carattere dei titoli"
+  },
+  "feature_titleFontFamily_search": {
+    "message": "carattere del titolo, titoli stretti, font condensato, YouTube Sans, Marquee"
+  },
   "feature_titleNormalization_desc": {
     "message": "Converti i titoli TUTTO MAIUSCOLO in Stile Titolo. Riduce il clickbait senza cambiare il significato."
   },

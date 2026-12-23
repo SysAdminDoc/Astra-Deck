@@ -8,6 +8,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const themeCss = require('../../extension/features/theme-css');
+const { loadFeature } = require('../helpers/monolith');
 
 test('the progress-bar builder stays silent unless the user picked a colour', () => {
     // Emitting a rule for YouTube's own red would override nothing and add a
@@ -71,6 +72,59 @@ test('the selection builder always emits a rule, so the caller owns the toggle',
 
     const fallback = themeCss.buildSelectionColorCss({});
     assert.match(fallback, /#2dd36f/, 'an unset colour falls back to the schema default');
+});
+
+test('Title Font reaches every kind of title and leaves the rest of the page alone', () => {
+    assert.equal(themeCss.buildTitleFontCss({}), null);
+    assert.equal(themeCss.buildTitleFontCss({ titleFontFamily: 'default' }), null);
+    assert.equal(themeCss.buildTitleFontCss({ titleFontFamily: 'x; } body { display: none' }), null, 'only the listed fonts');
+    const css = themeCss.buildTitleFontCss({ titleFontFamily: 'roboto' });
+    assert.match(css, /font-family: Roboto, Arial, sans-serif !important/);
+    const titles = css.match(/^html :is\(([^)]*)\)/)[1].split(', ');
+    for (const wanted of ['#video-title', '.ytLockupMetadataViewModelTitle', '.shortsLockupViewModelHostMetadataTitle',
+        'ytd-watch-metadata #title h1', '.ytPlayerOverlayVideoDetailsRendererTitle', '.daCustomTitle']) {
+        assert.ok(titles.includes(wanted), wanted);
+    }
+    // UI Font's rule is important too, and names the same text by class.
+    assert.ok(titles.some((one) => one.startsWith('#')), 'an id in the list outranks it');
+    for (const [font, first] of [['system', 'system-ui'], ['readable', '"Atkinson Hyperlegible"']]) {
+        assert.ok(themeCss.buildTitleFontCss({ titleFontFamily: font }).includes(`font-family: ${first}`), font);
+    }
+});
+
+test('Title Font swaps its one style when the choice changes and takes it off with the default', () => {
+    const sheets = new Set();
+    const settings = { titleFontFamily: 'roboto' };
+    const feature = themeCss.createTitleFontFeature({
+        appState: { settings },
+        injectStyle: (css) => {
+            const sheet = { css, remove: () => sheets.delete(sheet) };
+            sheets.add(sheet);
+            return sheet;
+        },
+        t: (_key, fallback) => fallback
+    });
+    const schema = require('../../extension/core/settings-schema').SETTINGS_SCHEMA;
+    assert.deepEqual(Object.keys(feature.options), [...schema.find((entry) => entry.key === 'titleFontFamily').enum]);
+    feature.init();
+    settings.titleFontFamily = 'system';
+    feature.init();
+    assert.equal(sheets.size, 1);
+    assert.match([...sheets][0].css, /system-ui/);
+    settings.titleFontFamily = 'default';
+    feature.init();
+    assert.equal(sheets.size, 0);
+});
+
+test('UI Font covers the page without naming YouTube\'s text classes, and skips the player', () => {
+    let css = null;
+    const feature = loadFeature('uiFontFamily', {
+        getSetting: () => 'serif',
+        injectStyle: (rule) => { css = rule; return { remove() {} }; }
+    });
+    feature.init();
+    assert.match(css, /^ytd-app, ytd-app :not\(ytd-player, ytd-player \*\), /);
+    assert.match(css, /font-family: Georgia/);
 });
 
 test('every lifecycle spec names a feature and builds CSS for it', () => {

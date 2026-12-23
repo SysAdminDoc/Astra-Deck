@@ -649,5 +649,6 @@
   "hideCommentComposer": false,
   "hideCommentReplyButton": false,
   "uiFontFamily": "default",
+  "titleFontFamily": "default",
   "uiFontSize": 0
 }
