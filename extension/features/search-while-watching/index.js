@@ -4,6 +4,8 @@
     // The box's first input is a hidden file picker for searching by image.
     const SEARCH_INPUT_SELECTOR = [
         'yt-searchbox input:not([type="file"])',
+        // The "Search or ask" box some accounts get types into a textarea.
+        'yt-searchbox textarea',
         'ytd-searchbox input#search',
         'form[role="search"] input',
         'input#search'
@@ -247,6 +249,8 @@
                 _close(true);
                 return;
             }
+            // Enter also picks a word in Japanese, Korean and Chinese typing.
+            if (event.isComposing || event.keyCode === 229) return;
             if (event.key !== 'Enter' || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
             if (_isHeaderSearchInput(event.target)) _intercept(event, event.target);
         }

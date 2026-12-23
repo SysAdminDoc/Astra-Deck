@@ -234,14 +234,14 @@ test('search panel renders loading, results, keyboard close, and teardown in the
 
 // The box as YouTube draws it today: a hidden file picker comes first, the real
 // field sits in a form, and the search button is outside that form with no type.
-function searchBoxFixture(query) {
+function searchBoxFixture(query, fieldSelector = 'yt-searchbox input:not([type="file"])') {
     const inList = (selector, part) => selector.split(',').some((item) => item.trim() === part);
     const fileInput = { value: '' };
     const field = { value: query };
     const box = {
         querySelector(selector) {
             if (inList(selector, 'yt-searchbox input')) return fileInput;
-            if (inList(selector, 'yt-searchbox input:not([type="file"])')) return field;
+            if (inList(selector, fieldSelector)) return field;
             return null;
         },
     };
@@ -251,7 +251,7 @@ function searchBoxFixture(query) {
             return selector === 'yt-searchbox, ytd-searchbox, form[role="search"]' ? box : null;
         },
     };
-    field.matches = (selector) => inList(selector, 'yt-searchbox input') || inList(selector, 'yt-searchbox input:not([type="file"])');
+    field.matches = (selector) => inList(selector, 'yt-searchbox input') || inList(selector, fieldSelector);
     field.closest = () => box;
     return { button, field };
 }
@@ -287,6 +287,36 @@ const trackedEvent = (target) => {
         },
     };
 };
+
+test('the "Search or ask" box, a textarea, opens the panel by button and by Enter', async () => {
+    const { documentRef, feature, queries } = searchFeatureWithRequests();
+    const { button, field } = searchBoxFixture('engineering', 'yt-searchbox textarea');
+
+    const click = trackedEvent(button);
+    handlerFor(documentRef, 'click')(click.event);
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(click.seen.prevented, true);
+
+    field.value = 'bridges';
+    const enter = trackedEvent(field);
+    handlerFor(documentRef, 'keydown')({ ...enter.event, key: 'Enter' });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(enter.seen.prevented, true);
+    assert.deepEqual(queries, ['engineering', 'bridges']);
+    feature.destroy();
+});
+
+test('Enter that picks a word while typing Japanese does not start a search', async () => {
+    const { documentRef, feature, queries } = searchFeatureWithRequests();
+    const { field } = searchBoxFixture('engineering');
+    const { event, seen } = trackedEvent(field);
+
+    handlerFor(documentRef, 'keydown')({ ...event, key: 'Enter', isComposing: true });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(seen.prevented, false);
+    assert.deepEqual(queries, []);
+    feature.destroy();
+});
 
 test('clicking the search button opens the panel with the words typed in the real field', async () => {
     const { documentRef, feature, queries } = searchFeatureWithRequests();
