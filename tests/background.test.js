@@ -1041,7 +1041,7 @@ test('background EXT_FETCH allows runtime optional hosts after grant is present'
     let capturedPermissionsPayload = null;
     let capturedUrl = null;
     const { messageListener } = loadBackground({
-        optionalHostPermissions: ['https://www.reddit.com/*'],
+        optionalHostPermissions: ['https://returnyoutubedislikeapi.com/*'],
         permissionsContainsImpl(payload, callback) {
             capturedPermissionsPayload = payload;
             callback(true);
@@ -1062,15 +1062,15 @@ test('background EXT_FETCH allows runtime optional hosts after grant is present'
         type: 'EXT_FETCH',
         details: {
             method: 'GET',
-            url: 'https://www.reddit.com/search.json?q=url%3Ayoutube.com'
+            url: 'https://returnyoutubedislikeapi.com/votes?videoId=abcdefghijk'
         }
     });
 
     assert.deepEqual(
         Array.from(capturedPermissionsPayload?.origins || []),
-        ['https://www.reddit.com/*']
+        ['https://returnyoutubedislikeapi.com/*']
     );
-    assert.equal(capturedUrl, 'https://www.reddit.com/search.json?q=url%3Ayoutube.com');
+    assert.equal(capturedUrl, 'https://returnyoutubedislikeapi.com/votes?videoId=abcdefghijk');
     assert.equal(response.status, 200);
     assert.equal(response.responseText, '{"ok":true}');
 });

@@ -214,15 +214,6 @@
             riskBand: 'safe'
         }),
         Object.freeze({
-            origin: 'https://www.reddit.com',
-            purpose: 'Reddit discussion panel below the video.',
-            requiredByFeatures: ['redditComments'],
-            credentialsPolicy: 'no-cookies',
-            profile: 'store-safe',
-            hostGrant: 'runtime-optional',
-            riskBand: 'api'
-        }),
-        Object.freeze({
             origin: 'https://api.openai.com',
             purpose: 'BYO-key OpenAI summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
             requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
@@ -304,10 +295,6 @@
     ]);
 
     const ORIGIN_HOST_PERMISSION_ALIASES = Object.freeze({
-        'https://www.reddit.com': Object.freeze([
-            'https://www.reddit.com/*',
-            'https://old.reddit.com/*'
-        ]),
         ...(companionPorts ? {
             [companionPorts.origin]: companionPorts.hostPermissions
         } : {})

@@ -1592,20 +1592,6 @@ test('ytkit.js has no unsafe innerHTML reset on freshly created elements', () =>
     assert.ok(!badPattern.test(source), 'freshly created DOM elements must not be reset via innerHTML = ""');
 });
 
-test('ytkit.js Reddit discussion links validate permalink via URL constructor', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
-
-    // The hardened flow replaces raw concatenation with a URL constructor
-    // guard that also requires the result to stay on reddit.com.
-    assert.ok(source.includes("new URL(String(d.permalink || ''), 'https://www.reddit.com')"),
-        'Reddit permalink should be normalised through the URL constructor');
-    assert.ok(/reddit discussion|ytkit-rc-row[\s\S]*?rel = 'noopener noreferrer'/i.test(source)
-        || source.includes("row.rel = 'noopener noreferrer';"),
-        'Reddit discussion rows should set rel="noopener noreferrer"');
-});
-
 test('subtitle download no longer carries the unused unsafe _decode helper', () => {
     const fs = require('fs');
     const path = require('path');

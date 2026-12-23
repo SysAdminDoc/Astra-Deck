@@ -22,7 +22,7 @@ const RENDER_ASSERTION_INVENTORY = Object.freeze([
     ['copyVideoTitle', 'feature-render-surfaces.test.js', 'copyVideoTitle builds one button that starts in its idle state', "loadFeature('copyVideoTitle'"],
     ['researchSpacedReview', 'feature-render-surfaces.test.js', 'researchSpacedReview builds one queue panel, hidden until it has rows', "loadFeature('researchSpacedReview'"],
     ['bulkCardActions', 'feature-render-surfaces.test.js', 'bulkCardActions builds one toolbar and keeps it out of the way until select mode', "loadFeature('bulkCardActions'"],
-    ['redditComments', 'feature-render-surfaces.test.js', 'redditComments renders a row per thread with its subreddit line', "loadFeature('redditComments'"],
+    ['redditComments', 'feature-render-surfaces.test.js', 'redditComments puts one search link above the comments, opening its own tab', "loadFeature('redditComments'"],
     ['miniPlayerBar', 'feature-render-surfaces.test.js', 'miniPlayerBar builds one bar carrying the current video thumbnail and title', "loadFeature('miniPlayerBar'"],
     ['playlistSearch', 'feature-render-surfaces.test.js', 'playlistSearch builds one bar and reports the unfiltered item count', "loadFeature('playlistSearch'"],
     ['abLoop', 'feature-render-surfaces.test.js', 'abLoop draws the loop region across the progress bar once both points are set', "loadFeature('abLoop'"],

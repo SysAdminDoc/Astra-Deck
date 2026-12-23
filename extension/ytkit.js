@@ -33088,117 +33088,62 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             }
         },
 
-        // ── Reddit Comments Link ──
+        // ── Reddit search link ──
+        // Reddit refuses the search endpoint to anyone signed out, so the
+        // reader's own tab does the looking.
         {
             id: 'redditComments',
-            name: t('feature_redditComments_name', 'Reddit Comments'),
-            description: t('feature_redditComments_desc', 'Find Reddit discussions mentioning the current video (button in secondary sidebar)'),
+            name: t('feature_redditComments_name', 'Reddit Search Link'),
+            description: t('feature_redditComments_desc', 'Adds a link above the comments that searches Reddit for the current video in a new tab.'),
             group: 'Watch Page',
             icon: 'message-circle',
             pages: [PageTypes.WATCH],
-            _panel: null, _navRule: null, _styleEl: null, _injectTimer: null,
-            _scheduleInject(delay = 2000) {
-                if (this._injectTimer) clearTimeout(this._injectTimer);
-                this._injectTimer = setTimeout(() => {
-                    this._injectTimer = null;
-                    this._inject();
-                }, delay);
+            _link: null, _navRule: null, _styleEl: null, _injectTimer: null,
+            _scheduleInject(delay) {
+                clearTimeout(this._injectTimer);
+                this._injectTimer = setTimeout(() => this._inject(), delay);
             },
-            async _load(container) {
-                const vid = getVideoId();
-                if (!vid) { container.textContent = t('redditNoVideoId', 'No video ID on this page.'); return; }
-                container.textContent = t('redditSearching', 'Searching Reddit…');
-                try {
-                    const url = `https://www.reddit.com/search.json?q=url%3Ayoutube.com%2Fwatch%3Fv%3D${vid}+OR+url%3Ayoutu.be%2F${vid}&sort=top&limit=15`;
-                    const { data } = await extensionFetchJson({ url });
-                    if (!container.isConnected || getVideoId() !== vid) return;
-                    const posts = data?.data?.children || [];
-                    if (!posts.length) { container.textContent = t('redditNoThreads', 'No Reddit threads found for this video.'); return; }
-                    container.textContent = '';
-                    for (const p of posts) {
-                        const d = p.data;
-                        const row = document.createElement('a');
-                        row.className = 'ytkit-rc-row';
-                        // Build via URL constructor so a malformed or
-                        // protocol-relative permalink ("//foo") cannot redirect
-                        // users off-reddit. Skip posts whose permalink is
-                        // missing/invalid instead of rendering a broken row.
-                        let permalinkUrl;
-                        try {
-                            permalinkUrl = new URL(String(d.permalink || ''), 'https://www.reddit.com').toString();
-                            if (!/^https:\/\/(www\.|old\.)?reddit\.com\//i.test(permalinkUrl)) continue;
-                        } catch (_) { continue; }
-                        row.href = permalinkUrl;
-                        row.target = '_blank';
-                        row.rel = 'noopener noreferrer';
-                        const title = document.createElement('div');
-                        title.className = 'ytkit-rc-title';
-                        title.textContent = d.title || t('redditResultUntitled', '(untitled)');
-                        const meta = document.createElement('div');
-                        meta.className = 'ytkit-rc-meta';
-                        meta.textContent = t('redditResultMetaTpl', 'r/{subreddit} • {score} pts • {comments} comments')
-                            // Functions, so a `$` in Reddit's data is inserted as text.
-                            .replace('{subreddit}', () => String(d.subreddit))
-                            .replace('{score}', () => String(d.score))
-                            .replace('{comments}', () => String(d.num_comments));
-                        row.append(title, meta);
-                        container.appendChild(row);
-                    }
-                } catch (e) {
-                    container.textContent = failureText('redditComments', e, 'redditCommentsFailed', 'Could not load Reddit discussions');
-                }
+            // Posts that link the video, or name it in their text. Quoted: an ID
+            // can start with a hyphen, which Reddit reads as "leave this out".
+            _searchUrl(videoId) {
+                return `https://www.reddit.com/search/?q=${encodeURIComponent(`url:"${videoId}" OR "${videoId}"`)}&sort=top`;
             },
             _inject() {
-                const secondary = document.querySelector('#secondary.ytd-watch-flexy');
-                if (!secondary || secondary.querySelector('.ytkit-rc-panel')) return;
-                const panel = document.createElement('div');
-                panel.className = 'ytkit-rc-panel';
-                const head = document.createElement('div');
-                head.className = 'ytkit-rc-head';
-                head.textContent = t('redditDiscussionsTitle', 'Reddit Discussions');
-                const body = document.createElement('div');
-                body.className = 'ytkit-rc-body';
-                const btn = document.createElement('button');
-                btn.className = 'ytkit-rc-load';
-                btn.textContent = t('redditLoadThreads', 'Load threads');
-                btn.onclick = () => { btn.remove(); this._load(body); };
-                panel.append(head, btn, body);
-                secondary.prepend(panel);
-                this._panel = panel;
+                const videoId = getVideoId();
+                const below = document.querySelector('ytd-watch-flexy #below');
+                if (!videoId || !below) return;
+                if (!this._link) {
+                    this._link = document.createElement('a');
+                    this._link.className = 'ytkit-reddit-link';
+                    this._link.target = '_blank';
+                    this._link.rel = 'noopener noreferrer';
+                    this._link.textContent = t('redditSearchLink', 'Search Reddit for this video');
+                }
+                this._link.href = this._searchUrl(videoId);
+                const comments = below.querySelector('ytd-comments#comments');
+                (comments?.parentElement || below).insertBefore(this._link, comments);
             },
             init() {
                 this._styleEl = injectStyle(`
-                    .ytkit-rc-panel {
-                        background: #1e1e2e; color: #cdd6f4; border: 1px solid #45475a;
-                        border-radius: 10px; padding: 12px; margin-bottom: 12px;
-                        font: 13px Roboto, system-ui;
+                    .ytkit-reddit-link {
+                        display: inline-flex; align-items: center; box-sizing: border-box; min-height: 36px;
+                        margin: 16px 0 0; padding: 0 16px; border-radius: 12px;
+                        background: var(--yt-spec-badge-chip-background, rgba(0,0,0,.05)); color: var(--yt-spec-text-primary, #0f0f0f);
+                        font: 500 14px/20px Roboto, Arial, sans-serif; text-decoration: none;
                     }
-                    .ytkit-rc-head { font-weight: 700; color: #fab387; margin-bottom: 8px; }
-                    .ytkit-rc-load {
-                        background: #fab387; color: #1e1e2e; border: none; border-radius: 6px;
-                        padding: 6px 12px; cursor: pointer; font-weight: 600;
-                    }
-                    .ytkit-rc-row {
-                        display: block; padding: 8px; margin-top: 6px; border-radius: 6px;
-                        background: #313244; color: #cdd6f4; text-decoration: none;
-                    }
-                    .ytkit-rc-row:hover { background: #45475a; }
-                    .ytkit-rc-title { font-weight: 600; font-size: 13px; }
-                    .ytkit-rc-meta { color: #a6adc8; font-size: 11px; margin-top: 2px; }
+                    .ytkit-reddit-link:hover { background: var(--yt-spec-button-chip-background-hover, rgba(0,0,0,.1)); }
+                    .ytkit-reddit-link:focus-visible { outline: 2px solid var(--yt-spec-text-primary, #0f0f0f); outline-offset: 2px; }
+                    @media (forced-colors: active) { .ytkit-reddit-link { border: 1px solid LinkText; } }
                 `, this.id + '-css', true);
-                this._scheduleInject(2000);
-                this._navRule = () => {
-                    this._panel?.remove();
-                    this._panel = null;
-                    this._scheduleInject(1500);
-                };
+                this._scheduleInject(1000);
+                this._navRule = () => this._scheduleInject(1000);
                 addNavigateRule('redditComments', this._navRule);
             },
             destroy() {
-                if (this._injectTimer) clearTimeout(this._injectTimer);
+                clearTimeout(this._injectTimer);
                 this._injectTimer = null;
                 removeNavigateRule('redditComments');
-                this._panel?.remove(); this._panel = null;
+                this._link?.remove(); this._link = null;
                 this._styleEl?.remove(); this._styleEl = null;
             }
         },

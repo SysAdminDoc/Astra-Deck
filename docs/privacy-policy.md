@@ -60,7 +60,6 @@ these origins for user-visible features:
 | YouTube InnerTube (`www.youtube.com/youtubei/v1/next`) | One video ID per feed card, with a field mask that asks only for the watch page's label badges. No cookies are sent, so the lookup isn't tied to your account. At most four run at once. | Only when Look Up AI Labels and Made With AI Label are both on. Made With AI Label alone sends nothing: it reads the label from watch pages you open. |
 | SponsorBlock / DeArrow (`sponsor.ajay.app`, direct API `api.sponsor.ajay.app`, failover mirror `sponsorblock.kavin.rocks`) | Video IDs and feature requests for sponsor segments, titles, and thumbnails. | While SponsorBlock or DeArrow is on. Both are on by default, but the extension sends nothing until you grant access to the SponsorBlock host from the popup or the Grant access banner. |
 | Return YouTube Dislike (`returnyoutubedislikeapi.com`) | Video IDs for estimated dislike counts. | Only when RYD features are enabled. They're off by default. |
-| Reddit (`www.reddit.com`) | YouTube video URL or search context for Reddit discussion lookup. | Only when the Reddit discussion panel is enabled. It's off by default. |
 | GitHub raw (`raw.githubusercontent.com`, the project's own repository) | An anonymous GET with no cookies, page data or settings. Each file comes with a detached signature that's checked before anything is used. | Two repair paths. The list of features the project has confirmed broken by a YouTube change is checked automatically, at most once every six hours, while Known-Breakage Notices is on (it's on by default). The selector packs are fetched when you run a selector refresh from the selector-health dashboard, or about once a day if you turn on selector auto-refresh (it's off by default). |
 
 The `store-safe` and `github-full` builds can also reach the local Astra
@@ -124,7 +123,7 @@ capabilities.
 Permitted cookies are sent to the local Astra Downloader companion on
 `127.0.0.1`, written to per-download cookie jars, used by yt-dlp for that
 download, and cleaned up afterward. Astra Deck does not send YouTube cookies to
-remote AI providers, SponsorBlock, DeArrow, RYD, Reddit, or Cobalt. The legacy
+remote AI providers, SponsorBlock, DeArrow, RYD, or Cobalt. The legacy
 HTTP `/health` token path can start a download but cannot authorize cookie access.
 
 ## Retention, Export, And Delete

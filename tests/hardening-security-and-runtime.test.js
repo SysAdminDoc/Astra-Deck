@@ -2719,8 +2719,6 @@ test('extension manifest CSP scopes connect-src to documented host_permissions',
         'https://sponsor.ajay.app',
         'https://sponsorblock.kavin.rocks',
         'https://returnyoutubedislikeapi.com',
-        'https://www.reddit.com',
-        'https://old.reddit.com',
         'https://api.openai.com',
         'https://api.anthropic.com',
         'https://generativelanguage.googleapis.com',
@@ -2797,9 +2795,7 @@ test('build-extension emits distinct store-safe, chromium-store, and github-full
     for (const optional of [
         'https://sponsor.ajay.app/*',
         'https://i.ytimg.com/*',
-        'https://returnyoutubedislikeapi.com/*',
-        'https://www.reddit.com/*',
-        'https://old.reddit.com/*'
+        'https://returnyoutubedislikeapi.com/*'
     ]) {
         assert.ok(!storeHosts.includes(optional),
             'store-safe manifest must not install-time grant optional enrichment host ' + optional);
@@ -2866,8 +2862,6 @@ test('build-extension emits distinct store-safe, chromium-store, and github-full
         'store-safe CSP must keep optional SponsorBlock mirror connect-src eligible');
     assert.ok(cspAllowsConnect(storeCsp, 'https://returnyoutubedislikeapi.com'),
         'store-safe CSP must keep optional RYD host connect-src eligible');
-    assert.ok(cspAllowsConnect(storeCsp, 'https://www.reddit.com'),
-        'store-safe CSP must keep optional Reddit host connect-src eligible');
     assert.ok(cspAllowsConnect(fullCsp, 'https://api.openai.com'),
         'github-full CSP must include OpenAI');
     assert.ok(cspAllowsConnect(fullCsp, 'https://*'),

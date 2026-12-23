@@ -4339,10 +4339,10 @@
     "message": "Oberfläche eckig machen"
   },
   "feature_redditComments_desc": {
-    "message": "Reddit-Diskussionen zum aktuellen Video finden (Schaltfläche in der sekundären Seitenleiste)"
+    "message": "Fügt über den Kommentaren einen Link hinzu, der in einem neuen Tab auf Reddit nach dem aktuellen Video sucht."
   },
   "feature_redditComments_name": {
-    "message": "Reddit-Kommentare"
+    "message": "Reddit-Suchlink"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "YouTube-Startseite automatisch zum Abonnement-Feed umleiten"
@@ -6499,29 +6499,8 @@
   "reactionSenderTitle": {
     "message": "Reaktionssender"
   },
-  "redditCommentsFailed": {
-    "message": "Reddit-Diskussionen konnten nicht geladen werden"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Reddit-Diskussionen"
-  },
-  "redditLoadThreads": {
-    "message": "Threads laden"
-  },
-  "redditNoThreads": {
-    "message": "Keine Reddit-Threads zu diesem Video gefunden."
-  },
-  "redditNoVideoId": {
-    "message": "Keine Video-ID auf dieser Seite."
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • Punkte: {score} • Kommentare: {comments}"
-  },
-  "redditResultUntitled": {
-    "message": "(ohne Titel)"
-  },
-  "redditSearching": {
-    "message": "Reddit wird durchsucht…"
+  "redditSearchLink": {
+    "message": "Auf Reddit nach diesem Video suchen"
   },
   "reenableMediadlAria": {
     "message": "Astra Downloader Installationsaufforderungen erneut aktivieren"

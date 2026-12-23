@@ -4358,10 +4358,10 @@
     "message": "Rectangularize UI"
   },
   "feature_redditComments_desc": {
-    "message": "Find Reddit discussions mentioning the current video (button in secondary sidebar)"
+    "message": "Adds a link above the comments that searches Reddit for the current video in a new tab."
   },
   "feature_redditComments_name": {
-    "message": "Reddit Comments"
+    "message": "Reddit Search Link"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "Automatically redirect the YouTube homepage to your subscriptions feed"
@@ -6527,31 +6527,8 @@
   "reactionSenderTitle": {
     "message": "Reaction sender"
   },
-  "redditCommentsFailed": {
-    "message": "Could not load Reddit discussions"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Reddit Discussions"
-  },
-  "redditLoadThreads": {
-    "message": "Load threads"
-  },
-  "redditNoThreads": {
-    "message": "No Reddit threads found for this video."
-  },
-  "redditNoVideoId": {
-    "message": "No video ID on this page."
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • {score} pts • {comments} comments",
-    "description": "Reddit Comments result line: subreddit, score and comment count"
-  },
-  "redditResultUntitled": {
-    "message": "(untitled)",
-    "description": "Reddit Comments result title when the post has none"
-  },
-  "redditSearching": {
-    "message": "Searching Reddit…"
+  "redditSearchLink": {
+    "message": "Search Reddit for this video"
   },
   "reenableMediadlAria": {
     "message": "Re-enable Astra Downloader install prompts"

@@ -4339,10 +4339,10 @@
     "message": "Прямоугольный интерфейс"
   },
   "feature_redditComments_desc": {
-    "message": "Найти обсуждения на Reddit, упоминающие текущее видео (кнопка на вторичной боковой панели)"
+    "message": "Добавляет над комментариями ссылку, которая ищет текущее видео на Reddit в новой вкладке."
   },
   "feature_redditComments_name": {
-    "message": "Комментарии Reddit"
+    "message": "Ссылка на поиск в Reddit"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "Автоматически перенаправлять главную страницу YouTube на ленту подписок"
@@ -6499,29 +6499,8 @@
   "reactionSenderTitle": {
     "message": "Отправка реакций"
   },
-  "redditCommentsFailed": {
-    "message": "Не удалось загрузить обсуждения с Reddit"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Обсуждения на Reddit"
-  },
-  "redditLoadThreads": {
-    "message": "Загрузить обсуждения"
-  },
-  "redditNoThreads": {
-    "message": "Обсуждений этого видео на Reddit не найдено."
-  },
-  "redditNoVideoId": {
-    "message": "На этой странице нет ID видео."
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • баллов: {score} • комментариев: {comments}"
-  },
-  "redditResultUntitled": {
-    "message": "(без названия)"
-  },
-  "redditSearching": {
-    "message": "Поиск на Reddit…"
+  "redditSearchLink": {
+    "message": "Искать это видео на Reddit"
   },
   "reenableMediadlAria": {
     "message": "Повторно включить подсказки установки Astra Downloader"

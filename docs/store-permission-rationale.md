@@ -32,8 +32,7 @@ BYO-key AI, Cobalt, local Ollama, and the Astra Downloader loopback hosts.
 
 The `store-safe` package keeps only core YouTube access as install-time host
 permissions. Enrichment hosts for SponsorBlock/DeArrow, YouTube thumbnails,
-Return YouTube Dislike, and Reddit are declared as `optional_host_permissions`
-and are requested from the popup only when the user explicitly enables the
+and Return YouTube Dislike are declared as `optional_host_permissions` and are requested from the popup only when the user explicitly enables the
 matching feature or clicks the Grant access banner for an already-enabled
 feature such as default-on SponsorBlock.
 
@@ -86,7 +85,7 @@ Reviewer mapping:
 
 | Firefox category | Why it is required |
 | --- | --- |
-| `browsingActivity` | YouTube URLs, video IDs, channel/page context, and Reddit/SponsorBlock/RYD lookups are part of user-visible YouTube enhancement features. |
+| `browsingActivity` | YouTube URLs, video IDs, channel/page context, and SponsorBlock/RYD lookups are part of user-visible YouTube enhancement features. |
 | `websiteContent` | Astra Deck reads visible YouTube text, captions/transcripts, thumbnails, comments, metadata, and cookies needed for enabled features. |
 | `websiteActivity` | Astra Deck stores user actions such as settings changes, watch progress, note/export/download actions, hidden videos, and subscription group state. |
 | `authenticationInfo` | Companion-capable profiles can read only four allowlisted `.youtube.com` sign-in cookie names for an explicit authenticated local-download handoff after registered native-host proof. The download-free `chromium-store` artifact cannot and does not declare this category. |
@@ -162,8 +161,6 @@ before proxying requests to these optional origins.
 | `https://sponsorblock.kavin.rocks/*` | Fetches SponsorBlock-compatible hash-prefix segment data when configured as the approved fallback mirror. No cookies are sent. |
 | `https://i.ytimg.com/*` | Loads and saves YouTube thumbnail images for thumbnail upgrade and explicit thumbnail-download features. |
 | `https://returnyoutubedislikeapi.com/*` | Fetches estimated Return YouTube Dislike counts for the optional dislike-count restoration feature. |
-| `https://www.reddit.com/*` | Fetches Reddit search results for the optional Reddit discussion panel under a YouTube video. |
-| `https://old.reddit.com/*` | Allows Reddit permalink handling for the optional Reddit discussion panel without broad Reddit host access. |
 | `https://raw.githubusercontent.com/*` | Repair paths only, both anonymous and data-only. (1) When a YouTube layout change breaks a feature, the user can run a selector refresh that downloads this extension's own published `selector-packs.json`, under a 256 KB cap. (2) Known-Breakage Notices reads this extension's own published `feature-disable-feed.csv` at most once every six hours, under a 64 KB cap, and stops running the features it names. Both are fetched from fixed URLs held in the background script, not caller-supplied ones, without cookies and with `redirect: 'error'`. Nothing is uploaded. The disable feed is the only automatic request to this host, it is off when the user turns the feature off, and it can only ever stop a feature running, see the section below. |
 
 ## GitHub-Full Additional Host Permissions
@@ -519,8 +516,8 @@ Entry 2 resource paths:
 - Store-safe excludes AI provider, Cobalt, and Ollama grants from the packaged
   manifest and CSP, while retaining the authenticated Astra Downloader
   loopback contract.
-- Store-safe declares SponsorBlock/DeArrow, thumbnail, Return YouTube Dislike,
-  and Reddit hosts as runtime optional grants instead of install-time host
+- Store-safe declares SponsorBlock/DeArrow, thumbnail, and Return YouTube
+  Dislike hosts as runtime optional grants instead of install-time host
   permissions, and the background fetch proxy checks the current grant before
   proxying them.
 - If a user denies or later revokes an optional host grant, the popup marks the

@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Replace the Reddit panel with a link that works
-  Why: The panel shows "The credentials were rejected. Check the key in Settings" to everyone, for a feature with no key.
-  Evidence: Reproduced in the running extension. Reddit's search endpoint returned 403 to the extension's signed-out request. `extension/ytkit.js:33040-33090`, `extension/core/failure-copy.js:112`.
-  Touches: `extension/ytkit.js`, `extension/core/data-flow.js:217`, `extension/background.js:1156`, manifest host list, privacy and permission docs, 11 locales.
-  Acceptance: The feature adds one link on the watch page that opens Reddit's search for the current video in a new tab. No request leaves the extension, and the Reddit host permission is gone from every build.
-  Complexity: S
-
 - [ ] P1: Move SponsorBlock and DeArrow failover to a host that answers
   Why: When the main host fails, the second try waits out a full timeout and fails too.
   Evidence: `https://sponsorblock.kavin.rocks` timed out on every try on 2026-12-22, `https://api.sponsor.ajay.app` answered every time. `extension/core/settings-schema.js:634`, `extension/features/sponsorblock/index.js:13`, `extension/features/dearrow/index.js:13`.
@@ -121,6 +114,13 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Complexity: S
 
 ### Next (P2)
+
+- [ ] P2: Let color themes and OLED reach the Watch Page Restyle
+  Why: With the restyle on, a color theme changes the masthead and sidebar while the watch page keeps its own colors, so the two halves don't match.
+  Evidence: Seen live on 2026-12-23 with the restyle and Nord. The restyle paints from `--ytkit-premium-*` (`extension/core/settings-visual-system.js:4674-4690`), which no theme sets. The feed grid already follows the theme through `--ytkit-split-theme-*`.
+  Touches: `extension/ytkit.js` (theme sheet), `extension/core/settings-visual-system.js`, a new test.
+  Acceptance: With the restyle on, each named theme and OLED color the watch page, comments and related list, and text keeps at least 4.5:1 contrast. With no theme picked, the restyle looks as it does today.
+  Complexity: S
 
 - [ ] P2: Offer the classic sidebar and an A to Z channel list
   Why: The December sidebar folds everything into menus, and people with hundreds of channels can't find one.

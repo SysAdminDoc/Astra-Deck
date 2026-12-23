@@ -4339,10 +4339,10 @@
     "message": "Interface rectangulaire"
   },
   "feature_redditComments_desc": {
-    "message": "Trouver les discussions Reddit mentionnant la vidéo en cours (bouton dans la barre latérale secondaire)"
+    "message": "Ajoute au-dessus des commentaires un lien qui recherche la vidéo en cours sur Reddit dans un nouvel onglet."
   },
   "feature_redditComments_name": {
-    "message": "Commentaires Reddit"
+    "message": "Lien de recherche Reddit"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "Rediriger automatiquement la page d'accueil YouTube vers votre flux d'abonnements"
@@ -6499,29 +6499,8 @@
   "reactionSenderTitle": {
     "message": "Envoi de réactions"
   },
-  "redditCommentsFailed": {
-    "message": "Impossible de charger les discussions Reddit"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Discussions Reddit"
-  },
-  "redditLoadThreads": {
-    "message": "Charger les discussions"
-  },
-  "redditNoThreads": {
-    "message": "Aucune discussion Reddit trouvée pour cette vidéo."
-  },
-  "redditNoVideoId": {
-    "message": "Aucun identifiant de vidéo sur cette page."
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • points : {score} • commentaires : {comments}"
-  },
-  "redditResultUntitled": {
-    "message": "(sans titre)"
-  },
-  "redditSearching": {
-    "message": "Recherche sur Reddit…"
+  "redditSearchLink": {
+    "message": "Rechercher cette vidéo sur Reddit"
   },
   "reenableMediadlAria": {
     "message": "Réactiver les invites d'installation d'Astra Downloader"

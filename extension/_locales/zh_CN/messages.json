@@ -4339,10 +4339,10 @@
     "message": "矩形化界面"
   },
   "feature_redditComments_desc": {
-    "message": "查找提及当前视频的 Reddit 讨论（按钮在辅助侧边栏中）"
+    "message": "在评论上方添加一个链接，在新标签页中到 Reddit 搜索当前视频。"
   },
   "feature_redditComments_name": {
-    "message": "Reddit 评论"
+    "message": "Reddit 搜索链接"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "自动将 YouTube 首页重定向到订阅页"
@@ -6499,29 +6499,8 @@
   "reactionSenderTitle": {
     "message": "表情反应发送器"
   },
-  "redditCommentsFailed": {
-    "message": "无法加载 Reddit 讨论"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Reddit 讨论"
-  },
-  "redditLoadThreads": {
-    "message": "加载帖子"
-  },
-  "redditNoThreads": {
-    "message": "未找到关于此视频的 Reddit 帖子。"
-  },
-  "redditNoVideoId": {
-    "message": "此页面没有视频 ID。"
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • {score} 分 • {comments} 条评论"
-  },
-  "redditResultUntitled": {
-    "message": "(无标题)"
-  },
-  "redditSearching": {
-    "message": "正在搜索 Reddit…"
+  "redditSearchLink": {
+    "message": "在 Reddit 上搜索此视频"
   },
   "reenableMediadlAria": {
     "message": "重新启用 Astra Downloader 安装提示"

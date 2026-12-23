@@ -129,10 +129,6 @@ const WEB_ACCESSIBLE_RESOURCE_POLICY = Object.freeze({
 });
 
 const ORIGIN_HOST_PERMISSION_ALIASES = Object.freeze({
-    'https://www.reddit.com': Object.freeze([
-        'https://www.reddit.com/*',
-        'https://old.reddit.com/*'
-    ]),
     [COMPANION_PORT_CATALOGUE.origin]: COMPANION_PORT_CATALOGUE.hostPermissions
 });
 

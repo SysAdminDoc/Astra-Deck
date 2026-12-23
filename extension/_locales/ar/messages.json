@@ -4339,10 +4339,10 @@
     "message": "تربيع الواجهة"
   },
   "feature_redditComments_desc": {
-    "message": "العثور على نقاشات Reddit التي تذكر الفيديو الحالي (زر في الشريط الجانبي الثانوي)"
+    "message": "يضيف رابطًا فوق التعليقات يبحث في Reddit عن الفيديو الحالي في علامة تبويب جديدة."
   },
   "feature_redditComments_name": {
-    "message": "تعليقات Reddit"
+    "message": "رابط بحث Reddit"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "إعادة توجيه الصفحة الرئيسية لـ YouTube تلقائياً إلى خلاصة الاشتراكات"
@@ -6499,29 +6499,8 @@
   "reactionSenderTitle": {
     "message": "مرسل التفاعلات"
   },
-  "redditCommentsFailed": {
-    "message": "تعذّر تحميل نقاشات Reddit"
-  },
-  "redditDiscussionsTitle": {
-    "message": "نقاشات Reddit"
-  },
-  "redditLoadThreads": {
-    "message": "تحميل النقاشات"
-  },
-  "redditNoThreads": {
-    "message": "لم يُعثر على نقاشات Reddit لهذا الفيديو."
-  },
-  "redditNoVideoId": {
-    "message": "لا يوجد معرّف فيديو في هذه الصفحة."
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • النقاط: {score} • التعليقات: {comments}"
-  },
-  "redditResultUntitled": {
-    "message": "(بلا عنوان)"
-  },
-  "redditSearching": {
-    "message": "جارٍ البحث في Reddit…"
+  "redditSearchLink": {
+    "message": "ابحث في Reddit عن هذا الفيديو"
   },
   "reenableMediadlAria": {
     "message": "إعادة تفعيل مطالبات تثبيت Astra Downloader"

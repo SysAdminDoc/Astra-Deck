@@ -4339,10 +4339,10 @@
     "message": "UI の角丸除去"
   },
   "feature_redditComments_desc": {
-    "message": "現在の動画に言及している Reddit のディスカッションを検索（セカンダリサイドバーにボタンを追加）"
+    "message": "コメントの上に、現在の動画を Reddit で検索するリンクを追加します。新しいタブで開きます。"
   },
   "feature_redditComments_name": {
-    "message": "Reddit コメント"
+    "message": "Reddit 検索リンク"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "YouTube ホームページを登録チャンネルフィードに自動リダイレクト"
@@ -6499,29 +6499,8 @@
   "reactionSenderTitle": {
     "message": "リアクション送信"
   },
-  "redditCommentsFailed": {
-    "message": "Reddit の議論を読み込めませんでした"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Reddit の議論"
-  },
-  "redditLoadThreads": {
-    "message": "スレッドを読み込む"
-  },
-  "redditNoThreads": {
-    "message": "この動画に関する Reddit スレッドは見つかりませんでした。"
-  },
-  "redditNoVideoId": {
-    "message": "このページには動画 ID がありません。"
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • {score} ポイント • コメント {comments} 件"
-  },
-  "redditResultUntitled": {
-    "message": "(無題)"
-  },
-  "redditSearching": {
-    "message": "Reddit を検索中…"
+  "redditSearchLink": {
+    "message": "この動画を Reddit で検索"
   },
   "reenableMediadlAria": {
     "message": "Astra Downloader のインストールプロンプトを再有効化"

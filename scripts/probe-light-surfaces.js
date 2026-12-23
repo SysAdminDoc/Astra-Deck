@@ -166,7 +166,6 @@ const CASES = [
     // Named by the static scan, and no sweep has opened them.
     ['ytkit-aisum-panel ytkit-aisum-actions', 'ytkit-aisum-delete', 'AI Summary delete', false, 'button'],
     ['ytkit-wha-card', 'ytkit-wha-stat-l', 'Watch Stats stat label', false],
-    ['ytkit-rc-panel', 'ytkit-rc-meta', 'Reddit comment details', false],
     ['ytkit-transcript-batch-panel', 'ytkit-transcript-batch-meta', 'Transcript batch details', false],
     ['ytkit-pm', 'ytkit-pm-empty-title', 'Quick settings empty title', false],
     ['ytkit-pm', 'ytkit-pm-empty-copy', 'Quick settings empty line', false],
@@ -210,7 +209,6 @@ const CASES = [
     ['ytkit-bookmarks-container', 'ytkit-bookmarks-status', 'Bookmarks status', false],
     ['ytkit-bookmarks-container', 'ytkit-bookmark-note-label', 'Bookmark note label', false],
     ['ytkit-vvf-panel', 'ytkit-vvf-val', 'Video filter value', false],
-    ['ytkit-rc-panel', 'ytkit-rc-head', 'Replay chat heading', false],
     ['ytkit-wha-card', 'ytkit-wha-lbl', 'Watch history label', false],
     ['ytkit-speed-popup', 'ytkit-speed-popup__header', 'Speed popup header', false],
     ['ytkit-speed-popup', 'ytkit-speed-popup__item', 'Speed popup item', false],

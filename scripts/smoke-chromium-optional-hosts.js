@@ -36,7 +36,6 @@ const PAGE_ACCESSIBLE_RESOURCES = Object.freeze([
 const POPUP_BOOT_SETTINGS = Object.freeze({
     sponsorBlock: true,
     returnDislike: true,
-    redditComments: true,
     thumbnailQualityUpgrade: true,
     downloadThumbnail: true,
     privacyDataFlowPanel: true,

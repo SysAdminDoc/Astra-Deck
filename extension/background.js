@@ -1190,8 +1190,6 @@ const ALLOWED_FETCH_ORIGINS = [
     'https://api.anthropic.com',
     'https://generativelanguage.googleapis.com',
     'https://apiv1.filmot.com',
-    'https://www.reddit.com',
-    'https://old.reddit.com',
     // Fixed, data-only selector updates from the project-owned repository.
     // The caller cannot supply an arbitrary URL; the dedicated message below
     // fetches only SELECTOR_ASSET_URL and keeps the same origin allowlist.

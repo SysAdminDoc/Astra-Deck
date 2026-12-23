@@ -1117,10 +1117,10 @@ test('v4.10.0 data-flow manifestPermission resolves against the live host_permis
     const sb = origins.find((e) => e.origin === 'https://sponsor.ajay.app');
     assert.equal(sb.manifestPermission, null);
     assert.equal(sb.optionalManifestPermission, 'https://sponsor.ajay.app/*');
-    // The Reddit origin is not in our injected list — must report null.
-    const reddit = origins.find((e) => e.origin === 'https://www.reddit.com');
-    assert.equal(reddit.manifestPermission, null);
-    assert.equal(reddit.optionalManifestPermission, null);
+    // This origin is not in our injected list — must report null.
+    const dislikes = origins.find((e) => e.origin === 'https://returnyoutubedislikeapi.com');
+    assert.equal(dislikes.manifestPermission, null);
+    assert.equal(dislikes.optionalManifestPermission, null);
 });
 
 test('v4.10.0 data-flow.summarise counts by credentialsPolicy / profile / riskBand', () => {

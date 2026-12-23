@@ -263,7 +263,6 @@ const GROUND_FAMILY_ALIASES = Object.freeze([
     Object.freeze({ root: 'ytkit-mini-player-bar', family: 'ytkit-mini-player' }),
     Object.freeze({ root: 'ytkit-po-drop', family: 'ytkit-ql' }),
     Object.freeze({ root: 'ytkit-ql-drop', family: 'ytkit-ql' }),
-    Object.freeze({ root: 'ytkit-rc-panel', family: 'ytkit-rc' }),
     Object.freeze({ root: 'ytkit-sb-profile-panel', family: 'ytkit-sb-profile' }),
     Object.freeze({ root: 'ytkit-transcript-batch-panel', family: 'ytkit-transcript-batch' }),
     Object.freeze({ root: 'ytkit-vvf-panel', family: 'ytkit-vvf' }),

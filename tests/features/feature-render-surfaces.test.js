@@ -1159,6 +1159,7 @@ test('commentSearch leaves a thread another feature hid alone', () => {
 // The panel renders a real artifact through the shipped sanitiser, so a
 // citation that the sanitiser drops must not reach the DOM either.
 const aiSummaryArtifacts = require('../../extension/core/ai-summary-artifacts.js');
+const credentialVault = require('../../extension/core/credential-vault.js');
 
 function aiSummaryFixture(store = {}, extraGlobals = {}) {
     const doc = renderDocument(() => []);
@@ -1168,7 +1169,12 @@ function aiSummaryFixture(store = {}, extraGlobals = {}) {
         document: doc,
         // The feature reaches the artifact service off the shared core
         // namespace, and a sandbox has its own globalThis.
-        YTKitCore: { aiSummaryArtifacts },
+        YTKitCore: {
+            ...credentialVault,
+            aiSummaryArtifacts,
+            validateAiProviderEndpoint: credentialVault.validateProviderEndpoint
+        },
+        aiFailureAction: () => null,
         Intl,
         navigator: { clipboard: { writeText: async () => {} } },
         showToast: (message, _colour, options) => toasts.push({ message, options }),
@@ -1759,82 +1765,44 @@ test('bulkCardActions hiding the selection empties it and reports the count', ()
 });
 
 // ── redditComments ─────────────────────────────────────────────────────
-function redditFixture(response) {
-    const doc = renderDocument(() => []);
+function redditFixture({ videoId = 'abcdefghijk', comments = true } = {}) {
+    const below = fakeNode({ tag: 'div', attributes: { id: 'below' } });
+    if (comments) below.appendChild(fakeNode({ tag: 'ytd-comments', attributes: { id: 'comments' } }));
+    below.querySelector = (selector) => collectMatching(below, selector)[0] || null;
+    const page = { videoId };
     const feature = loadFeature('redditComments', {
-        document: doc,
-        URL,
-        getVideoId: () => 'abcdefghijk',
-        extensionFetchJson: async () => response,
-        YTKitCore: {
-            describeFailure: () => 'The service could not be reached. Check your connection, then try again.',
-            describeFailureWithLabel: (label, _error) => `${label}: reached the fallback`,
-            failureDiagnosticText: (error) => String(error?.message || error)
-        },
-        DiagnosticLog: { record() {} }
+        document: renderDocument((selector) => (selector.includes('#below') ? below : [])),
+        getVideoId: () => page.videoId
     });
-    return { feature, doc };
+    return { feature, below, page };
 }
 
-function redditPost(overrides = {}) {
-    return {
-        data: {
-            permalink: '/r/videos/comments/abc/a_thread/',
-            title: 'A thread about the video',
-            subreddit: 'videos',
-            score: 42,
-            num_comments: 7,
-            ...overrides
-        }
-    };
-}
+const redditQuery = (link) => new URL(link.href).searchParams.get('q');
 
-test('redditComments renders a row per thread with its subreddit line', async () => {
-    const { feature, doc } = redditFixture({
-        data: { data: { children: [redditPost(), redditPost({ title: '', subreddit: 'youtube', score: 1, num_comments: 0 })] } }
-    });
-    const container = doc.createElement('div');
-
-    await feature._load(container);
-
-    const rows = collect(container, 'ytkit-rc-row');
-    assert.equal(rows.length, 2);
-    assert.equal(rows[0].href, 'https://www.reddit.com/r/videos/comments/abc/a_thread/');
-    assert.equal(rows[0].target, '_blank');
-    assert.equal(rows[0].rel, 'noopener noreferrer', 'an off-site row must not hand over the opener');
-    assert.deepEqual(textOf(container, 'ytkit-rc-title'), ['A thread about the video', '(untitled)']);
-    assert.deepEqual(textOf(container, 'ytkit-rc-meta'), [
-        'r/videos • 42 pts • 7 comments',
-        'r/youtube • 1 pts • 0 comments'
-    ]);
+test('redditComments puts one search link above the comments, opening its own tab', () => {
+    const { feature, below } = redditFixture();
+    feature._inject();
+    feature._inject();
+    assert.deepEqual(below.children.map((child) => child.className || child.tagName.toLowerCase()),
+        ['ytkit-reddit-link', 'ytd-comments']);
+    const link = below.children[0];
+    assert.equal(link.textContent, 'Search Reddit for this video');
+    assert.equal(link.target, '_blank');
+    assert.equal(link.rel, 'noopener noreferrer');
+    assert.equal(new URL(link.href).origin, 'https://www.reddit.com');
+    assert.equal(redditQuery(link), 'url:"abcdefghijk" OR "abcdefghijk"');
 });
 
-// The Reddit meta line and its untitled fallback were English literals. They
-// render from the catalogue now, shown with the shipped German one, and Reddit's
-// own text goes in literally even when it carries a `$` replacement pattern.
-
-test('redditComments renders its meta line in the active locale', async () => {
-    const doc = renderDocument(() => []);
-    const response = { data: { data: { children: [
-        redditPost(),
-        redditPost({ title: '', subreddit: 'a$&b', score: 1, num_comments: 0 })
-    ] } } };
-    const feature = loadFeature('redditComments', {
-        document: doc,
-        URL,
-        t: catalogueT('de'),
-        getVideoId: () => 'abcdefghijk',
-        extensionFetchJson: async () => response,
-        YTKitCore: { describeFailure: () => '', describeFailureWithLabel: () => '', failureDiagnosticText: String },
-        DiagnosticLog: { record() {} }
-    });
-    const container = doc.createElement('div');
-    await feature._load(container);
-    assert.deepEqual(textOf(container, 'ytkit-rc-title'), ['A thread about the video', '(ohne Titel)']);
-    assert.deepEqual(textOf(container, 'ytkit-rc-meta'), [
-        'r/videos • Punkte: 42 • Kommentare: 7',
-        'r/a$&b • Punkte: 1 • Kommentare: 0'
-    ]);
+test('redditComments follows the next video, and an ID Reddit would read as an operator stays quoted', () => {
+    const { feature, below, page } = redditFixture({ comments: false });
+    feature._inject();
+    page.videoId = '-_AND-NOT-x';
+    feature._inject();
+    assert.equal(below.children.length, 1, 'a page with no comments still gets the link');
+    assert.equal(redditQuery(below.children[0]), 'url:"-_AND-NOT-x" OR "-_AND-NOT-x"');
+    page.videoId = null;
+    feature._inject();
+    assert.equal(below.children.length, 1);
 });
 
 test('commentEnhancements labels loaded replies with a real singular and plural', () => {
@@ -1848,61 +1816,6 @@ test('commentEnhancements labels loaded replies with a real singular and plural'
     // YouTube's own button text wins whenever it is there.
     const native = { querySelector: (selector) => (selector.includes('#less-replies') ? { textContent: ' Hide  replies ' } : null) };
     assert.equal(german._getReplyMeta(native, 3), 'Hide replies');
-});
-
-test('redditComments skips a permalink that would leave reddit.com', async () => {
-    const { feature, doc } = redditFixture({
-        data: {
-            data: {
-                children: [
-                    redditPost({ permalink: '//evil.test/phish', title: 'Protocol relative' }),
-                    redditPost({ permalink: 'https://evil.test/phish', title: 'Absolute off-site' }),
-                    redditPost({ permalink: '/r/videos/comments/ok/', title: 'Genuine thread' })
-                ]
-            }
-        }
-    });
-    const container = doc.createElement('div');
-
-    await feature._load(container);
-
-    assert.deepEqual(textOf(container, 'ytkit-rc-title'), ['Genuine thread'],
-        'only a permalink that resolves back to reddit.com may be rendered');
-    assert.equal(collect(container, 'ytkit-rc-row')[0].href, 'https://www.reddit.com/r/videos/comments/ok/');
-});
-
-test('redditComments says so when there is nothing to show', async () => {
-    const { feature, doc } = redditFixture({ data: { data: { children: [] } } });
-    const container = doc.createElement('div');
-
-    await feature._load(container);
-
-    assert.equal(container.textContent, 'No Reddit threads found for this video.');
-    assert.equal(collect(container, 'ytkit-rc-row').length, 0);
-});
-
-test('redditComments builds its panel once, collapsed until asked to load', () => {
-    const secondary = fakeNode({ tag: 'div', attributes: { id: 'secondary', class: 'ytd-watch-flexy' } });
-    secondary.querySelector = (selector) => collectMatching(secondary, selector)[0] || null;
-    const doc = renderDocument((selector) => (selector.includes('#secondary') ? secondary : []));
-    const feature = loadFeature('redditComments', {
-        document: doc,
-        URL,
-        getVideoId: () => 'abcdefghijk',
-        extensionFetchJson: async () => ({ data: { data: { children: [] } } }),
-        DiagnosticLog: { record() {} }
-    });
-
-    feature._inject();
-    feature._inject();
-
-    assert.equal(secondary.children.length, 1, 'the panel is injected once per sidebar');
-    const panel = secondary.children[0];
-    assert.equal(panel.className, 'ytkit-rc-panel');
-    assert.equal(textOf(panel, 'ytkit-rc-head')[0], 'Reddit Discussions');
-    assert.equal(collect(panel, 'ytkit-rc-body')[0].children.length, 0,
-        'nothing is fetched until the reader asks for it');
-    assert.equal(textOf(panel, 'ytkit-rc-load')[0], 'Load threads');
 });
 
 // ── miniPlayerBar ──────────────────────────────────────────────────────

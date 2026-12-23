@@ -4339,10 +4339,10 @@
     "message": "Retangularizar Interface"
   },
   "feature_redditComments_desc": {
-    "message": "Encontrar discussões do Reddit mencionando o vídeo atual (botão na barra lateral secundária)"
+    "message": "Adiciona acima dos comentários um link que pesquisa o vídeo atual no Reddit em uma nova aba."
   },
   "feature_redditComments_name": {
-    "message": "Comentários do Reddit"
+    "message": "Link de pesquisa no Reddit"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "Redirecionar automaticamente a página inicial do YouTube para o feed de inscrições"
@@ -6499,29 +6499,8 @@
   "reactionSenderTitle": {
     "message": "Enviador de reações"
   },
-  "redditCommentsFailed": {
-    "message": "Não foi possível carregar as discussões do Reddit"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Discussões do Reddit"
-  },
-  "redditLoadThreads": {
-    "message": "Carregar discussões"
-  },
-  "redditNoThreads": {
-    "message": "Nenhuma discussão do Reddit encontrada para este vídeo."
-  },
-  "redditNoVideoId": {
-    "message": "Nenhum ID de vídeo nesta página."
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • pontos: {score} • comentários: {comments}"
-  },
-  "redditResultUntitled": {
-    "message": "(sem título)"
-  },
-  "redditSearching": {
-    "message": "Pesquisando no Reddit…"
+  "redditSearchLink": {
+    "message": "Pesquisar este vídeo no Reddit"
   },
   "reenableMediadlAria": {
     "message": "Reativar prompts de instalação do Astra Downloader"

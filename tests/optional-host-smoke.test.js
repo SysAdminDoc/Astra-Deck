@@ -150,7 +150,6 @@ test('optional-host Chromium smoke seeds enabled optional features and verifies 
     for (const key of [
         'sponsorBlock',
         'returnDislike',
-        'redditComments',
         'thumbnailQualityUpgrade',
         'downloadThumbnail',
         'privacyDataFlowPanel',

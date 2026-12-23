@@ -4339,10 +4339,10 @@
     "message": "Rectangularizar interfaz"
   },
   "feature_redditComments_desc": {
-    "message": "Encontrar discusiones de Reddit que mencionan el video actual (botón en la barra lateral secundaria)"
+    "message": "Añade un enlace encima de los comentarios que busca el video actual en Reddit en una pestaña nueva."
   },
   "feature_redditComments_name": {
-    "message": "Comentarios de Reddit"
+    "message": "Enlace de búsqueda en Reddit"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "Redirigir automáticamente la página de inicio de YouTube a tu feed de suscripciones"
@@ -6499,29 +6499,8 @@
   "reactionSenderTitle": {
     "message": "Enviador de reacciones"
   },
-  "redditCommentsFailed": {
-    "message": "No se pudieron cargar las conversaciones de Reddit"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Conversaciones de Reddit"
-  },
-  "redditLoadThreads": {
-    "message": "Cargar hilos"
-  },
-  "redditNoThreads": {
-    "message": "No se encontraron hilos de Reddit sobre este video."
-  },
-  "redditNoVideoId": {
-    "message": "No hay ID de video en esta página."
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • puntos: {score} • comentarios: {comments}"
-  },
-  "redditResultUntitled": {
-    "message": "(sin título)"
-  },
-  "redditSearching": {
-    "message": "Buscando en Reddit…"
+  "redditSearchLink": {
+    "message": "Buscar este video en Reddit"
   },
   "reenableMediadlAria": {
     "message": "Reactivar avisos de instalación de Astra Downloader"

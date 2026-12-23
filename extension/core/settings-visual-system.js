@@ -3522,7 +3522,6 @@
             .ytkit-bookmarks-container,
             .ytkit-queue-panel,
             .ytkit-wlwb-panel,
-            .ytkit-rc-panel,
             .ytkit-speed-popup,
             .ytkit-sleep-popover,
             .ytkit-ql-drop,
@@ -3559,7 +3558,6 @@
             .ytkit-queue-panel,
             .ytkit-wlwb-panel,
             .ytkit-vvf-panel,
-            .ytkit-rc-panel,
             .ytkit-speed-popup,
             .ytkit-sleep-popover,
             .ytkit-ql-drop,
@@ -3683,7 +3681,6 @@
             .ytkit-bookmarks-container,
             .ytkit-queue-panel,
             .ytkit-wlwb-panel,
-            .ytkit-rc-panel,
             .ytkit-speed-popup,
             .ytkit-sleep-popover,
             .ytkit-ql-drop,
@@ -3716,7 +3713,6 @@
             .ytkit-bookmarks-container,
             .ytkit-queue-panel,
             .ytkit-wlwb-panel,
-            .ytkit-rc-panel,
             .ytkit-speed-popup,
             .ytkit-sleep-popover,
             .ytkit-ql-drop,
@@ -3751,7 +3747,6 @@
                 .ytkit-bookmarks-container,
                 .ytkit-queue-panel,
                 .ytkit-wlwb-panel,
-                .ytkit-rc-panel,
                 .ytkit-speed-popup,
                 .ytkit-sleep-popover,
                 .ytkit-ql-drop,
@@ -3791,7 +3786,7 @@
             .ytkit-aisum-head h3, .ytkit-bookmarks-title, .ytkit-bookmarks-add,
             .ytkit-bookmark-jump, .ytkit-bookmark-note, .ytkit-bookmark-ts, .ytkit-dl-progress,
             .ytkit-dl-progress__title, .ytkit-mini-player-title, .ytkit-playlist-enhance__title,
-            .ytkit-rc-panel, .ytkit-speed-popup, .ytkit-speed-popup__header,
+            .ytkit-speed-popup, .ytkit-speed-popup__header,
             .ytkit-subs-load-banner__title, .ytkit-transcript-batch-panel,
             .ytkit-transcript-batch-name, .ytkit-transcript-search-panel,
             .ytkit-transcript-search-panel h4, .ytkit-vvf-panel, .ytkit-vvf-val,
@@ -3830,10 +3825,10 @@
             .ytkit-install-prompt__desc, .ytkit-install-prompt__steps,
             .ytkit-install-prompt__btn-meta,
             .ytkit-ql-form-note, .ytkit-search-hint, .ytkit-context-menu-header,
-            .ytkit-dl-history-panel__empty, .ytkit-rc-meta
+            .ytkit-dl-history-panel__empty
         ) { color: var(--ytkit-premium-subtle) !important; }
         html:not([dark]) :is(
-            .ytkit-rc-head, .ytkit-stream-links-panel__warn
+            .ytkit-stream-links-panel__warn
         ) { color: var(--ytkit-premium-warning) !important; }
         /* The player remains a dark-owned surface when the surrounding YouTube
            page is light. Do not pour light-page tokens into its quick-link drop. */
@@ -3859,7 +3854,6 @@
         html:not([dark]) :is(
             .ytkit-blocked-watch-dialog > p,
             .ytkit-blocked-watch-eyebrow,
-            .ytkit-rc-row,
             #ytkit-reaction-spammer-panel,
             #ytkit-reaction-spammer-panel .ytkit-rs-status,
             #ytkit-reaction-spammer-panel .ytkit-rs-actions button
@@ -3868,11 +3862,6 @@
         }
         html:not([dark]) #ytkit-reaction-spammer-panel .ytkit-rs-warning {
             color: var(--ytkit-premium-warning) !important;
-        }
-        html:not([dark]) .ytkit-rc-load {
-            color: var(--ytkit-premium-accent-fill) !important;
-            background: var(--ytkit-premium-raised) !important;
-            border-color: var(--ytkit-premium-border) !important;
         }
         html:not([dark]) .ytkit-blocked-watch-action:hover {
             background: var(--ytkit-premium-hover) !important;
@@ -5115,7 +5104,6 @@
                 .ytkit-wellbeing-card,
                 .ytkit-install-prompt,
                 .ytkit-speed-popup,
-                .ytkit-rc-panel,
                 .ytkit-dl-progress,
                 .ytkit-mini-player-bar,
                 .ytkit-playlist-enhance,

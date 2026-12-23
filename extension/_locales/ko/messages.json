@@ -4339,10 +4339,10 @@
     "message": "UI 각진 모양으로"
   },
   "feature_redditComments_desc": {
-    "message": "현재 동영상을 언급하는 Reddit 토론 찾기 (보조 사이드바의 버튼)"
+    "message": "댓글 위에 현재 동영상을 Reddit에서 검색하는 링크를 추가합니다. 새 탭에서 열립니다."
   },
   "feature_redditComments_name": {
-    "message": "Reddit 댓글"
+    "message": "Reddit 검색 링크"
   },
   "feature_redirectHomeToSubs_desc": {
     "message": "YouTube 홈페이지를 구독 피드로 자동 리디렉션"
@@ -6499,29 +6499,8 @@
   "reactionSenderTitle": {
     "message": "반응 전송"
   },
-  "redditCommentsFailed": {
-    "message": "Reddit 토론을 불러오지 못했습니다"
-  },
-  "redditDiscussionsTitle": {
-    "message": "Reddit 토론"
-  },
-  "redditLoadThreads": {
-    "message": "스레드 불러오기"
-  },
-  "redditNoThreads": {
-    "message": "이 동영상에 대한 Reddit 스레드를 찾지 못했습니다."
-  },
-  "redditNoVideoId": {
-    "message": "이 페이지에 동영상 ID가 없습니다."
-  },
-  "redditResultMetaTpl": {
-    "message": "r/{subreddit} • {score}점 • 댓글 {comments}개"
-  },
-  "redditResultUntitled": {
-    "message": "(제목 없음)"
-  },
-  "redditSearching": {
-    "message": "Reddit 검색 중…"
+  "redditSearchLink": {
+    "message": "Reddit에서 이 동영상 검색"
   },
   "reenableMediadlAria": {
     "message": "Astra Downloader 설치 프롬프트 다시 활성화"
