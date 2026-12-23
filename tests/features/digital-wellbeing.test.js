@@ -93,7 +93,7 @@ function stubEnvironment(t, { hasVideo = true, paused = false, hidden = false, p
     return { documentRef, windowRef, video, documentListeners, windowListeners, intervals, restore };
 }
 
-function build({ settings = {}, store = {} } = {}) {
+function build({ settings = {}, store = {}, t = (_key, fallback) => fallback } = {}) {
     const styles = [];
     const feature = createDigitalWellbeingFeature({
         appState: { settings },
@@ -102,6 +102,7 @@ function build({ settings = {}, store = {} } = {}) {
             set: (key, value) => { store[key] = value; }
         },
         settingsManager: { save() {} },
+        t,
         injectStyle: (css, id) => {
             const handle = { id, css, removed: false, remove() { this.removed = true; } };
             styles.push(handle);
@@ -312,6 +313,60 @@ test('the break reminder appears once the session passes the configured interval
     assert.equal(env.video.paused, true, 'a break reminder pauses playback');
 
     feature._clearOverlay();
+});
+
+// The Shorts badge, the card's label and the break card's button were English
+// in every language. With every lookup answered by its own key, any words left
+// on a card came from the code.
+test('every word on the three cards comes from the language files', (t) => {
+    const env = overlayEnvironment(t, { paused: false, pathname: '/shorts/abc123' });
+    const translated = (key) => `[${key}]`;
+    const wordsOn = (feature) => {
+        const words = [];
+        (function walk(node) {
+            for (const child of node.children || []) {
+                if (child.children?.length) walk(child);
+                else if (/[A-Za-z]/.test(child.textContent)) words.push(child.textContent);
+            }
+        })(feature._overlay);
+        return words;
+    };
+    const check = (label, settings, show) => {
+        env.video.paused = false;
+        const { feature } = build({ settings, t: translated });
+        show(feature);
+        assert.ok(feature._overlay, `${label} opened`);
+        const words = wordsOn(feature);
+        assert.equal(words.length, 6, `${label}: label, badge, title, message, hint and button`);
+        assert.deepEqual(words.filter((text) => !/^\[\w+\]$/.test(text)), [], label);
+        feature._clearOverlay();
+    };
+    const today = (feature, seconds) => ({ date: feature._todayKey(), seconds, snoozeUntil: 0 });
+    for (const mode of ['snooze', 'hard']) {
+        check(`shorts ${mode}`, { shortsDailyLimitMode: mode }, (feature) => feature._showShortsLimitOverlay(today(feature, 60), 60));
+    }
+    check('break', { dwBreakIntervalMin: 1 }, (feature) => {
+        feature._sessionStart = 1;
+        feature._pendingSeconds = 60;
+        feature._tick();
+    });
+    check('daily cap', { dwDailyCapMin: 1 }, (feature) => {
+        feature._pendingSeconds = 60;
+        feature._tick();
+    });
+});
+
+test('one minute of Shorts reads as one minute', (t) => {
+    overlayEnvironment(t, { paused: false, pathname: '/shorts/abc123' });
+    const { feature } = build({ settings: { shortsDailyLimitMode: 'snooze' } });
+    const message = (seconds) => {
+        feature._showShortsLimitOverlay({ date: feature._todayKey(), seconds, snoozeUntil: 0 }, 60);
+        const text = feature._overlay.children[0].children.find((node) => node.className === 'ytkit-wellbeing-msg').textContent;
+        feature._clearOverlay();
+        return text;
+    };
+    assert.match(message(75), /watched 1 minute of Shorts/);
+    assert.match(message(120), /watched 2 minutes of Shorts/);
 });
 
 function keyEvent(key, target) {

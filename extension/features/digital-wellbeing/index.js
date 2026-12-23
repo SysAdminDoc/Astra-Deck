@@ -171,10 +171,13 @@
                 this._showOverlay('shorts-limit', {
                     title: t('dwShortsLimitTitle', 'Shorts Limit Reached'),
                     eyebrow: t('dwShortsLimitEyebrow', 'Shorts Guard'),
-                    badge: `${minutes} Min Shorts`,
+                    badge: t('dwShortsBadgeTpl', '{minutes} Min Shorts').replace('{minutes}', () => minutes),
                     locked: !snoozable,
                     message: snoozable
-                        ? t('dwShortsSnoozeMessage', 'You have watched {minutes} minutes of Shorts today. Take a break, or snooze the guard for five more minutes.').replace('{minutes}', minutes)
+                        ? tCount(Math.floor(shortsToday.seconds / 60), 'dwShortsSnoozeMessage',
+                            'You have watched {minutes} minute of Shorts today. Take a break, or snooze the guard for five more minutes.',
+                            'You have watched {minutes} minutes of Shorts today. Take a break, or snooze the guard for five more minutes.')
+                            .replace('{minutes}', () => minutes)
                         : t('dwShortsHardBlockMessage', 'You have reached your {limit}-minute Shorts budget for today. Leave Shorts to continue watching other YouTube videos.').replace('{limit}', limitMinutes),
                     hint: snoozable
                         ? t('dwShortsLimitResetHint', 'The Shorts budget resets at your next local midnight.')
@@ -228,7 +231,7 @@
                 const titleText = options.title || (kind === 'break' ? 'Take a Break' : 'Daily Limit Reached');
                 const messageText = options.message || '';
                 const badgeText = options.badge || (kind === 'break' ? 'Break Reminder' : 'Daily Watch Limit');
-                const eyebrowText = options.eyebrow || 'Digital Wellbeing';
+                const eyebrowText = options.eyebrow || t('feature_digitalWellbeing_name', 'Digital Wellbeing');
                 const buttonText = options.buttonText || (kind === 'break' ? 'Resume Video' : 'Dismiss Until Tomorrow');
                 const hintText = options.hint || (kind === 'break'
                     ? 'Playback is paused until you are ready to continue.'
@@ -425,7 +428,8 @@
                             'You have been watching for {minutes} minute. Rest your eyes, stretch, or look away from the screen for a moment before continuing.',
                             'You have been watching for {minutes} minutes. Rest your eyes, stretch, or look away from the screen for a moment before continuing.')
                             .replace('{minutes}', () => minutes),
-                        hint: t('dwBreakHint', 'Playback is paused until you choose to resume.')
+                        hint: t('dwBreakHint', 'Playback is paused until you choose to resume.'),
+                        buttonText: t('dwBreakResumeButton', 'Resume Video')
                     });
                 }
             },
