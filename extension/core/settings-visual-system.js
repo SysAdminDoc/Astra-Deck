@@ -1192,6 +1192,20 @@
             min-height: 92px !important;
         }
 
+        /* Text, switch and controls are three grid items, so a card with both a
+           switch and its own controls wrapped the switch under them. The switch
+           keeps its place at the end of the row and the controls go below. */
+        #ytkit-settings-panel .ytkit-feature-card:has(> .ytkit-switch):has(> .ytkit-feature-custom) {
+            grid-template-columns: minmax(0, 1fr) auto !important;
+            row-gap: 12px !important;
+        }
+
+        #ytkit-settings-panel .ytkit-feature-card:has(> .ytkit-switch) > .ytkit-feature-custom {
+            grid-area: 2 / 1 / auto / -1 !important;
+            max-width: 480px !important;
+            margin-inline-start: 38px !important;
+        }
+
         #ytkit-settings-panel .ytkit-input,
         #ytkit-settings-panel .ytkit-vh-number {
             border: 0 !important;
@@ -1726,6 +1740,10 @@
                 gap: 14px !important;
                 min-height: 0 !important;
                 padding: 16px 0 !important;
+            }
+
+            #ytkit-settings-panel .ytkit-feature-card:has(> .ytkit-switch) > .ytkit-feature-custom {
+                margin-inline-start: 0 !important;
             }
 
             #ytkit-settings-panel .ytkit-features-grid {
