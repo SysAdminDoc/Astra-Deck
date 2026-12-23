@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Keep the transcript on the line being spoken
-  Why: The highlight walks off the bottom of the panel on any video longer than a screenful.
-  Evidence: `_syncActiveCue` at `extension/ytkit.js:21788-21832` highlights and never scrolls. Obsidian Web Clipper follows playback and shows a way back after you scroll.
-  Touches: `extension/ytkit.js`, 11 locales, `tests/transcript-panel.test.js`.
-  Acceptance: The active line stays in view. Scrolling by hand pauses following and shows "Back to current line". Reduced motion jumps instead of gliding.
-  Complexity: S
-
 - [ ] P1: Put "Check for a fix" and "Report this" on the broken row
   Why: Astra knows when a feature broke and leaves the user there. The tracker has 0 open issues while several features are broken.
   Evidence: `extension/popup/diagnostics-health.js:636-670` has no action. Bisect ends with "Nothing was sent anywhere" (`extension/popup/data-flow-bisect.js:640-656`). No report link exists in `extension/`. uBlock Origin checks for updated lists before letting a user file a report.

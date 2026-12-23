@@ -3989,7 +3989,7 @@
     "message": "Hide Layout Options"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "Remove the shelf YouTube puts above your newest uploads. Shorts and the rest of the feed stay"
+    "message": "Remove the shelf YouTube puts above your newest uploads. Shorts and the rest of the feed stay."
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "Hide \"Most Relevant\" in Subscriptions"
@@ -5387,7 +5387,7 @@
     "message": "Watch Progress Indicators"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Add up how long you watch videos. Today, the last 7 days and all time show right here, and you can reset them"
+    "message": "Add up how long you watch videos. Today, the last 7 days and all time show right here, and you can reset them."
   },
   "feature_watchTimeTracker_name": {
     "message": "Watch Time Tracker"
@@ -10019,9 +10019,6 @@
   "transcriptExpandAria": {
     "message": "Expand transcript"
   },
-  "transcriptExpiryUnknown": {
-    "message": "not advertised"
-  },
   "transcriptExportActionsAria": {
     "message": "Transcript export actions"
   },
@@ -10030,6 +10027,9 @@
   },
   "transcriptFetching": {
     "message": "Fetching transcript…"
+  },
+  "transcriptFollow": {
+    "message": "Back to current line"
   },
   "transcriptIndexClear": {
     "message": "Clear local index"
@@ -10093,9 +10093,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "Replaced an expired caption URL from {source}; fetched {age}; {language}."
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "Loaded from {source} {age}; {language}; track URL expiry: {expires}."
   },
   "transcriptNoCaptions": {
     "message": "No Captions"
@@ -11480,7 +11477,7 @@
     "message": "Scanning…"
   },
   "watchLayoutFlagsTextFormat": {
-    "message": "Use flag names made of letters, numbers and _, with - in front to leave one on."
+    "message": "Use flag names made of letters, numbers and _. Put \"-\" in front to leave one on."
   },
   "watchTimeReset": {
     "message": "Reset totals"

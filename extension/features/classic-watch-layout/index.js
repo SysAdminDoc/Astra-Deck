@@ -90,7 +90,7 @@
             parentId: 'restoreClassicWatchLayout',
             type: 'textarea',
             settingKey: FLAGS_KEY,
-            textFormat: t('watchLayoutFlagsTextFormat', 'Use flag names made of letters, numbers and _, with - in front to leave one on.'),
+            textFormat: t('watchLayoutFlagsTextFormat', 'Use flag names made of letters, numbers and _. Put "-" in front to leave one on.'),
             unusableEntries: (text) => text.split(/[\s,]+/)
                 .filter((name) => name && !/^-?[A-Za-z][A-Za-z0-9_]{0,95}$/.test(name)),
             // i18n-static: example flag names, not prose

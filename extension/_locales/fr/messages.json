@@ -3970,7 +3970,7 @@
     "message": "Masquer les options de mise en page"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "Supprime la rangée que YouTube place au-dessus de vos vidéos les plus récentes. Les Shorts et le reste du flux restent"
+    "message": "Supprime la rangée que YouTube place au-dessus de vos vidéos les plus récentes. Les Shorts et le reste du flux restent."
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "Masquer « Les plus pertinentes » dans Abonnements"
@@ -5362,7 +5362,7 @@
     "message": "Indicateurs de progression de visionnage"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Additionne le temps que vous passez à regarder des vidéos. Aujourd'hui, les 7 derniers jours et le total s'affichent ici, et vous pouvez les remettre à zéro"
+    "message": "Additionne le temps que vous passez à regarder des vidéos. Aujourd'hui, les 7 derniers jours et le total s'affichent ici, et vous pouvez les remettre à zéro."
   },
   "feature_watchTimeTracker_name": {
     "message": "Suivi du temps de visionnage"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "Développer la transcription"
   },
-  "transcriptExpiryUnknown": {
-    "message": "non indiquée"
-  },
   "transcriptExportActionsAria": {
     "message": "Actions d’exportation de la transcription"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "Récupération de la transcription…"
+  },
+  "transcriptFollow": {
+    "message": "Revenir à la ligne en cours"
   },
   "transcriptIndexClear": {
     "message": "Vider l’index local"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "Une URL de sous-titres expirée a été remplacée via {source} ; récupérée {age} ; {language}."
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "Chargée depuis {source} ({age}) ; {language} ; expiration de l’URL de piste : {expires}."
   },
   "transcriptNoCaptions": {
     "message": "Aucun sous-titre"

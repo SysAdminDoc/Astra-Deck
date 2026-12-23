@@ -3970,7 +3970,7 @@
     "message": "隐藏布局选项"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "移除 YouTube 放在最新视频上方的那一行。Shorts 和其余内容保持不变"
+    "message": "移除 YouTube 放在最新视频上方的那一行。Shorts 和其余内容保持不变。"
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "隐藏订阅页中的“最相关”"
@@ -5362,7 +5362,7 @@
     "message": "观看进度指示器"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "统计你观看视频的时长。今天、最近 7 天和全部时长就显示在这里，也可以重置"
+    "message": "统计你观看视频的时长。今天、最近 7 天和全部时长就显示在这里，也可以重置。"
   },
   "feature_watchTimeTracker_name": {
     "message": "观看时间跟踪器"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "展开字幕稿"
   },
-  "transcriptExpiryUnknown": {
-    "message": "未提供"
-  },
   "transcriptExportActionsAria": {
     "message": "字幕稿导出操作"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "正在获取转录文本…"
+  },
+  "transcriptFollow": {
+    "message": "回到当前行"
   },
   "transcriptIndexClear": {
     "message": "清除本地索引"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "已通过{source}替换过期的字幕网址；获取于{age}；{language}。"
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "已从{source}加载（{age}）；{language}；轨道网址到期时间：{expires}。"
   },
   "transcriptNoCaptions": {
     "message": "无字幕"

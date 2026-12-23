@@ -3970,7 +3970,7 @@
     "message": "Ocultar Opções de Layout"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "Remove a fileira que o YouTube coloca acima dos vídeos mais recentes. Os Shorts e o resto do feed continuam"
+    "message": "Remove a fileira que o YouTube coloca acima dos vídeos mais recentes. Os Shorts e o resto do feed continuam."
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "Ocultar \"Mais relevantes\" em Inscrições"
@@ -5362,7 +5362,7 @@
     "message": "Indicadores de Progresso de Exibição"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Soma o tempo que você passa assistindo a vídeos. Hoje, os últimos 7 dias e o total aparecem aqui, e você pode zerá-los"
+    "message": "Soma o tempo que você passa assistindo a vídeos. Hoje, os últimos 7 dias e o total aparecem aqui, e você pode zerá-los."
   },
   "feature_watchTimeTracker_name": {
     "message": "Rastreador de Tempo de Exibição"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "Expandir transcrição"
   },
-  "transcriptExpiryUnknown": {
-    "message": "não informada"
-  },
   "transcriptExportActionsAria": {
     "message": "Ações de exportação da transcrição"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "Buscando transcrição…"
+  },
+  "transcriptFollow": {
+    "message": "Voltar para a linha atual"
   },
   "transcriptIndexClear": {
     "message": "Limpar o índice local"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "Uma URL de legenda expirada foi substituída por meio de {source}; obtida {age}; {language}."
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "Carregada de {source} ({age}); {language}; validade da URL da faixa: {expires}."
   },
   "transcriptNoCaptions": {
     "message": "Sem legendas"

@@ -3970,7 +3970,7 @@
     "message": "Ocultar opciones de diseño"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "Quita la fila que YouTube pone por encima de tus vídeos más recientes. Los Shorts y el resto del feed se quedan"
+    "message": "Quita la fila que YouTube pone por encima de tus vídeos más recientes. Los Shorts y el resto del feed se quedan."
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "Ocultar \"Más relevantes\" en Suscripciones"
@@ -5362,7 +5362,7 @@
     "message": "Indicadores de progreso de visualización"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Suma el tiempo que pasas viendo videos. Hoy, los últimos 7 días y el total aparecen aquí mismo, y puedes ponerlos a cero"
+    "message": "Suma el tiempo que pasas viendo videos. Hoy, los últimos 7 días y el total aparecen aquí mismo, y puedes ponerlos a cero."
   },
   "feature_watchTimeTracker_name": {
     "message": "Rastreador de tiempo de visualización"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "Expandir transcripción"
   },
-  "transcriptExpiryUnknown": {
-    "message": "no indicada"
-  },
   "transcriptExportActionsAria": {
     "message": "Acciones de exportación de la transcripción"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "Obteniendo transcripción…"
+  },
+  "transcriptFollow": {
+    "message": "Volver a la línea actual"
   },
   "transcriptIndexClear": {
     "message": "Borrar el índice local"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "Se sustituyó una URL de subtítulos caducada mediante {source}; obtenida {age}; {language}."
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "Cargada desde {source} ({age}); {language}; caducidad de la URL de la pista: {expires}."
   },
   "transcriptNoCaptions": {
     "message": "Sin subtítulos"

@@ -3970,7 +3970,7 @@
     "message": "إخفاء خيارات التخطيط"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "يزيل الصف الذي يضعه YouTube فوق أحدث الفيديوهات. وتبقى Shorts وبقية الخلاصة"
+    "message": "يزيل الصف الذي يضعه YouTube فوق أحدث الفيديوهات. وتبقى Shorts وبقية الخلاصة."
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "إخفاء \"الأكثر صلة باهتماماتك\" في الاشتراكات"
@@ -5362,7 +5362,7 @@
     "message": "مؤشرات تقدم المشاهدة"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "يجمع الوقت الذي تقضيه في مشاهدة الفيديوهات. يظهر هنا وقت اليوم وآخر 7 أيام والوقت الإجمالي، ويمكنك إعادة ضبطها"
+    "message": "يجمع الوقت الذي تقضيه في مشاهدة الفيديوهات. يظهر هنا وقت اليوم وآخر 7 أيام والوقت الإجمالي، ويمكنك إعادة ضبطها."
   },
   "feature_watchTimeTracker_name": {
     "message": "متتبع وقت المشاهدة"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "توسيع النص المكتوب"
   },
-  "transcriptExpiryUnknown": {
-    "message": "غير معلن"
-  },
   "transcriptExportActionsAria": {
     "message": "إجراءات تصدير النص المكتوب"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "جارٍ جلب النص…"
+  },
+  "transcriptFollow": {
+    "message": "العودة إلى السطر الحالي"
   },
   "transcriptIndexClear": {
     "message": "مسح الفهرس المحلي"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "تم استبدال رابط تسميات توضيحية منتهي الصلاحية عبر {source}؛ تم جلبه {age}؛ {language}."
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "تم التحميل من {source} ({age})؛ {language}؛ انتهاء رابط المسار: {expires}."
   },
   "transcriptNoCaptions": {
     "message": "لا توجد تسميات توضيحية"

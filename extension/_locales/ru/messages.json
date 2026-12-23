@@ -3970,7 +3970,7 @@
     "message": "Скрыть параметры макета"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "Убирает ряд, который YouTube ставит над новыми видео. Shorts и остальная лента остаются"
+    "message": "Убирает ряд, который YouTube ставит над новыми видео. Shorts и остальная лента остаются."
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "Скрыть «Самые актуальные» в подписках"
@@ -5362,7 +5362,7 @@
     "message": "Индикаторы прогресса просмотра"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Считает, сколько времени вы смотрите видео. Сегодня, последние 7 дней и всё время показаны прямо здесь, и их можно сбросить"
+    "message": "Считает, сколько времени вы смотрите видео. Сегодня, последние 7 дней и всё время показаны прямо здесь, и их можно сбросить."
   },
   "feature_watchTimeTracker_name": {
     "message": "Трекер времени просмотра"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "Развернуть транскрипт"
   },
-  "transcriptExpiryUnknown": {
-    "message": "не указано"
-  },
   "transcriptExportActionsAria": {
     "message": "Действия экспорта транскрипта"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "Получение расшифровки…"
+  },
+  "transcriptFollow": {
+    "message": "Вернуться к текущей строке"
   },
   "transcriptIndexClear": {
     "message": "Очистить локальный индекс"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "Просроченный URL субтитров заменён через {source}; получено {age}; {language}."
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "Источник: {source}; получено {age}; {language}; срок действия URL дорожки: {expires}."
   },
   "transcriptNoCaptions": {
     "message": "Нет субтитров"

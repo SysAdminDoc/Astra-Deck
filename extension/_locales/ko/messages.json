@@ -3970,7 +3970,7 @@
     "message": "레이아웃 옵션 숨기기"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "YouTube가 최신 동영상 위에 넣는 줄을 제거합니다. Shorts와 나머지 피드는 그대로 유지됩니다"
+    "message": "YouTube가 최신 동영상 위에 넣는 줄을 제거합니다. Shorts와 나머지 피드는 그대로 유지됩니다."
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "구독에서 '관련성' 숨기기"
@@ -5362,7 +5362,7 @@
     "message": "시청 진행 표시기"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "동영상을 본 시간을 더합니다. 오늘, 최근 7일, 전체 시간이 바로 여기에 표시되며 초기화할 수 있습니다"
+    "message": "동영상을 본 시간을 더합니다. 오늘, 최근 7일, 전체 시간이 바로 여기에 표시되며 초기화할 수 있습니다."
   },
   "feature_watchTimeTracker_name": {
     "message": "시청 시간 추적기"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "대본 펼치기"
   },
-  "transcriptExpiryUnknown": {
-    "message": "표시되지 않음"
-  },
   "transcriptExportActionsAria": {
     "message": "대본 내보내기 작업"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "스크립트를 가져오는 중…"
+  },
+  "transcriptFollow": {
+    "message": "현재 줄로 돌아가기"
   },
   "transcriptIndexClear": {
     "message": "로컬 색인 지우기"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "만료된 자막 URL을 {source}에서 교체함; 가져온 시각: {age}; {language}."
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "{source}에서 로드됨({age}); {language}; 트랙 URL 만료: {expires}."
   },
   "transcriptNoCaptions": {
     "message": "자막 없음"

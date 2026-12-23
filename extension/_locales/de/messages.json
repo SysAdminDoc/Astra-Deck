@@ -3970,7 +3970,7 @@
     "message": "Layout-Optionen ausblenden"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "Entfernt die Reihe, die YouTube über deine neuesten Uploads setzt. Shorts und der restliche Feed bleiben"
+    "message": "Entfernt die Reihe, die YouTube über deine neuesten Uploads setzt. Shorts und der restliche Feed bleiben."
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "„Relevanteste“ in Abos ausblenden"
@@ -5362,7 +5362,7 @@
     "message": "Wiedergabe-Fortschrittsanzeigen"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Zählt zusammen, wie lange du Videos ansiehst. Heute, die letzten 7 Tage und die Gesamtzeit stehen gleich hier, und du kannst sie zurücksetzen"
+    "message": "Zählt zusammen, wie lange du Videos ansiehst. Heute, die letzten 7 Tage und die Gesamtzeit stehen gleich hier, und du kannst sie zurücksetzen."
   },
   "feature_watchTimeTracker_name": {
     "message": "Wiedergabezeit-Tracker"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "Transkript aufklappen"
   },
-  "transcriptExpiryUnknown": {
-    "message": "nicht angegeben"
-  },
   "transcriptExportActionsAria": {
     "message": "Export-Aktionen für das Transkript"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "Transkript wird abgerufen…"
+  },
+  "transcriptFollow": {
+    "message": "Zurück zur aktuellen Zeile"
   },
   "transcriptIndexClear": {
     "message": "Lokalen Index leeren"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "Eine abgelaufene Untertitel-URL wurde durch {source} ersetzt; abgerufen {age}; {language}."
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "Aus {source} geladen ({age}); {language}; Ablauf der Spur-URL: {expires}."
   },
   "transcriptNoCaptions": {
     "message": "Keine Untertitel"

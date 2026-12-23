@@ -501,6 +501,7 @@
     "hideCommentComposer",
     "hideCommentReplyButton",
     "hideGeminiButtons",
+    "hideHomeFeed",
     "hideOwnAvatar",
     "hidePlannedLivestreams",
     "hideSearchSidebar",
@@ -592,6 +593,7 @@
     "presetClassicLook",
     "stopShortsLooping",
     "hideShortsShopStickers",
+    "hideSubscriptionsRelevantShelf",
     "hideRecommendedNewBadge"
   ],
   "expectedAbsent": [

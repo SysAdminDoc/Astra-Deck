@@ -12358,7 +12358,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             || 'ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(.grid-subheader)'),
         cssFeature('hideSubscriptionsRelevantShelf',
             t('feature_hideSubscriptionsRelevantShelf_name', 'Hide "Most Relevant" in Subscriptions'),
-            t('feature_hideSubscriptionsRelevantShelf_desc', 'Remove the shelf YouTube puts above your newest uploads. Shorts and the rest of the feed stay'),
+            t('feature_hideSubscriptionsRelevantShelf_desc', 'Remove the shelf YouTube puts above your newest uploads. Shorts and the rest of the feed stay.'),
             'Home / Subscriptions',
             'layout',
             (globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildHideSubscriptionsRelevantShelfCss && globalThis.YTKitFeatures.homeSubsCss.buildHideSubscriptionsRelevantShelfCss())
@@ -20629,7 +20629,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'watchTimeTracker',
             name: t('feature_watchTimeTracker_name', 'Watch Time Tracker'),
-            description: t('feature_watchTimeTracker_desc', 'Add up how long you watch videos. Today, the last 7 days and all time show right here, and you can reset them'),
+            description: t('feature_watchTimeTracker_desc', 'Add up how long you watch videos. Today, the last 7 days and all time show right here, and you can reset them.'),
             group: 'Watch Page',
             icon: 'timer',
             _storageKey: STORAGE_KEYS.watchTime,
@@ -21879,6 +21879,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _video: null,
             _timeUpdateHandler: null,
             _activeCueIndex: -1,
+            _spokenCueIndex: -1,
+            // The list follows the spoken line until the viewer scrolls it.
+            _following: true,
+            _handScroll: false,
             _activeHighlightName: 'ytkit-transcript-active',
             _cues: [],
             _loadController: null,
@@ -21924,11 +21928,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._panel?.querySelectorAll('.ytkit-transcript-line.is-active')
                     ?.forEach((line) => line.classList.remove('is-active'));
                 this._activeCueIndex = -1;
+                this._spokenCueIndex = -1;
             },
 
             _detachVideoTimeUpdates() {
                 if (this._video && this._timeUpdateHandler) {
                     this._video.removeEventListener?.('timeupdate', this._timeUpdateHandler);
+                    this._video.removeEventListener?.('seeking', this._timeUpdateHandler);
                 }
                 this._video = null;
                 this._timeUpdateHandler = null;
@@ -21943,6 +21949,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._video = video;
                 this._timeUpdateHandler = () => this._syncActiveCue();
                 video.addEventListener?.('timeupdate', this._timeUpdateHandler);
+                // A seek that has to load sends no timeupdate until it has.
+                video.addEventListener?.('seeking', this._timeUpdateHandler);
                 this._syncActiveCue();
             },
 
@@ -21956,9 +21964,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const currentTime = Number(video.currentTime);
                 if (!Number.isFinite(currentTime)) return;
                 let activeIndex = -1;
+                // In a pause this stays on the last line spoken.
+                let spokenIndex = -1;
                 for (let index = 0; index < this._cues.length; index += 1) {
                     const cue = this._cues[index];
                     const start = Math.max(0, Number(cue?.start) || 0);
+                    if (currentTime >= start) spokenIndex = index;
                     const nextStart = Number(this._cues[index + 1]?.start);
                     const explicitEnd = Number(cue?.end);
                     const end = Number.isFinite(explicitEnd) && explicitEnd > start
@@ -21990,6 +22001,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     });
                 }
                 this._activeCueIndex = activeIndex;
+                if (spokenIndex !== this._spokenCueIndex) {
+                    this._spokenCueIndex = spokenIndex;
+                    this._followSpokenLine();
+                }
             },
 
             _hasTranslatorApi() {
@@ -22011,7 +22026,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 lines.forEach((el, i) => {
                     if (source[i]) el.textContent = source[i].text;
                 });
+                this._handScroll = false;
                 this._syncActiveCue();
+                this._followSpokenLine();
             },
 
             async _detectTranscriptLanguage(text) {
@@ -22351,48 +22368,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const source = this._describeTranscriptSource(provenance.source);
                 const formatter = globalThis.YTKitCore?.formatRelativeTimestamp;
                 const fetched = typeof formatter === 'function'
-                    ? formatter(provenance.fetchedAt, { locale: document.documentElement.lang || undefined })
+                    ? formatter(provenance.fetchedAt, { locale: globalThis.YTKitCore.formatLocale?.() })
                     : '';
                 const language = provenance.language || t('transcriptLanguageUnknown', 'language unknown');
-                // Resolve the {age} fallback once up front. Keeping this t()
-                // call out of the .replace('{language}'/'{expires}') chains
-                // below also stops check-i18n's proximity heuristic from
-                // mis-attributing those tokens to transcriptTimeUnknown.
                 const ageText = fetched || t('transcriptTimeUnknown', 'at an unknown time');
-                if (provenance.source === 'dom-panel') {
-                    this._setTranscriptMeta(
-                        t('transcriptPanelFallback', 'Panel Fallback'),
-                        t('transcriptMetaPanelTpl', 'Loaded from {source} {age}; {language}.')
-                            .replace('{source}', () => source)
-                            .replace('{age}', ageText)
-                            .replace('{language}', language),
-                        'info'
-                    );
-                    return;
-                }
-                if (provenance.fallbackReason === 'track-refresh') {
-                    this._setTranscriptMeta(
-                        t('transcriptRefreshedTrack', 'Refreshed Track'),
-                        t('transcriptMetaRefreshedTpl', 'Replaced an expired caption URL from {source}; fetched {age}; {language}.')
-                            .replace('{source}', () => source)
-                            .replace('{age}', ageText)
-                            .replace('{language}', language),
-                        'success'
-                    );
-                    return;
-                }
-                const expires = provenance.expiresAt > 0
-                    ? new Date(provenance.expiresAt).toLocaleString(globalThis.YTKitCore?.formatLocale?.())
-                    : t('transcriptExpiryUnknown', 'not advertised');
-                this._setTranscriptMeta(
-                    trackLabel,
-                    t('transcriptMetaSourceTpl', 'Loaded from {source} {age}; {language}; track URL expiry: {expires}.')
-                        .replace('{source}', () => source)
-                        .replace('{age}', ageText)
-                        .replace('{language}', language)
-                        .replace('{expires}', expires),
-                    'success'
-                );
+                const fromPanel = provenance.source === 'dom-panel';
+                const refreshed = !fromPanel && provenance.fallbackReason === 'track-refresh';
+                const copy = refreshed
+                    ? t('transcriptMetaRefreshedTpl', 'Replaced an expired caption URL from {source}; fetched {age}; {language}.')
+                    : t('transcriptMetaPanelTpl', 'Loaded from {source} {age}; {language}.');
+                let label = trackLabel;
+                if (fromPanel) label = t('transcriptPanelFallback', 'Panel Fallback');
+                else if (refreshed) label = t('transcriptRefreshedTrack', 'Refreshed Track');
+                this._setTranscriptMeta(label, copy
+                    .replace('{source}', () => source)
+                    .replace('{age}', () => ageText)
+                    .replace('{language}', () => language), fromPanel ? 'info' : 'success');
             },
 
             _renderBodyState(body, state, title, copy, action = null) {
@@ -22494,6 +22485,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const body = panel.querySelector('.ytkit-transcript-body');
                 const exportBar = panel.querySelector('.ytkit-transcript-export');
                 if (!body) return;
+                this._setFollowing(true);
                 this._loadOutcome = 'loading';
                 body.setAttribute('aria-busy', 'true');
                 this._renderBodyState(body, 'loading',
@@ -22582,10 +22574,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         line.addEventListener('click', () => {
                             const v = document.querySelector('video');
                             if (v) v.currentTime = startSec;
+                            this._setFollowing(true);
                         });
                         body.appendChild(line);
                     });
                     this._attachVideoTimeUpdates();
+                    this._syncActiveCue();
                     if (this._cues.length === 0) {
                         this._loadOutcome = 'failed';
                         this._setTranscriptMeta(trackLabel, t('transcriptEmptyMeta', 'The caption track loaded, but no readable lines came back.'), 'warning');
@@ -22701,6 +22695,17 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const body = document.createElement('div');
                 body.className = 'ytkit-transcript-body';
                 body.setAttribute('aria-live', 'polite');
+                this._watchHandScroll(body);
+                const followBtn = document.createElement('button');
+                followBtn.type = 'button';
+                followBtn.className = 'ytkit-transcript-follow';
+                followBtn.textContent = t('transcriptFollow', 'Back to current line');
+                followBtn.hidden = true;
+                followBtn.addEventListener('click', () => {
+                    // The button hides itself, so focus goes to the line.
+                    this._spokenLine()?.focus?.({ preventScroll: true });
+                    this._setFollowing(true);
+                });
                 closeBtn.addEventListener('click', () => {
                     const collapsed = panel.classList.toggle('is-collapsed');
                     // Collapsing is the panel's close: it stops a load in
@@ -22714,6 +22719,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     body.hidden = collapsed;
                     meta.hidden = collapsed;
                     exportBar.hidden = collapsed || !this._cues.length;
+                    followBtn.hidden = collapsed || this._following;
+                    this._followSpokenLine();
                     closeBtn.textContent = collapsed
                         ? t('transcriptExpand', 'Expand')
                         : t('transcriptCollapse', 'Collapse');
@@ -22727,10 +22734,37 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 panel.appendChild(meta);
                 panel.appendChild(exportBar);
                 panel.appendChild(body);
+                panel.appendChild(followBtn);
                 this._panel = panel;
                 this._placePanel();
                 this._attachVideoTimeUpdates();
                 this._loadTranscript();
+            },
+
+            init() {
+                addNavigateRule('transcriptViewer', () => {
+                    this._abortTranscriptLoad();
+                    this._loadOutcome = null;
+                    this._focusRetryResult = false;
+                    this._detachVideoTimeUpdates();
+                    this._panel?.remove(); this._panel = null;
+                    this._translatedCues = null;
+                    this._showingTranslation = false;
+                    this._scheduleCreate(2000);
+                });
+                this._scheduleCreate(2000);
+            },
+            destroy() {
+                if (this._createTimer) clearTimeout(this._createTimer);
+                this._createTimer = null;
+                this._abortTranscriptLoad();
+                this._loadOutcome = null;
+                this._focusRetryResult = false;
+                removeNavigateRule('transcriptViewer');
+                this._detachVideoTimeUpdates();
+                this._panel?.remove(); this._panel = null;
+                this._translatedCues = null;
+                this._showingTranslation = false;
             },
 
             // Theater Split hides #secondary and turns #below into its side
@@ -22758,32 +22792,49 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 target.insertBefore(panel, kids[at] || null);
                 if (body && scrollTop) body.scrollTop = scrollTop;
                 if (focused?.isConnected) focused.focus?.({ preventScroll: true });
+                this._handScroll = false;
+                this._followSpokenLine();
             },
 
-            init() {
-                addNavigateRule('transcriptViewer', () => {
-                    this._abortTranscriptLoad();
-                    this._loadOutcome = null;
-                    this._focusRetryResult = false;
-                    this._detachVideoTimeUpdates();
-                    this._panel?.remove(); this._panel = null;
-                    this._translatedCues = null;
-                    this._showingTranslation = false;
-                    this._scheduleCreate(2000);
-                });
-                this._scheduleCreate(2000);
+            _spokenLine() {
+                return this._panel?.querySelectorAll('.ytkit-transcript-line')[Math.max(0, this._spokenCueIndex)];
             },
-            destroy() {
-                if (this._createTimer) clearTimeout(this._createTimer);
-                this._createTimer = null;
-                this._abortTranscriptLoad();
-                this._loadOutcome = null;
-                this._focusRetryResult = false;
-                removeNavigateRule('transcriptViewer');
-                this._detachVideoTimeUpdates();
-                this._panel?.remove(); this._panel = null;
-                this._translatedCues = null;
-                this._showingTranslation = false;
+
+            // Moves the list only when the spoken line, or the one after it, is
+            // about to leave it, so most lines pass without any movement.
+            _followSpokenLine() {
+                const body = this._panel?.querySelector('.ytkit-transcript-body');
+                const line = this._spokenLine();
+                if (!this._following || !line || !body?.clientHeight) return;
+                const list = body.getBoundingClientRect();
+                const at = line.getBoundingClientRect();
+                if (at.top >= list.top && at.bottom + at.height <= list.bottom) return;
+                this._handScroll = false;
+                const still = appState.settings.reducedMotion
+                    || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+                body.scrollTo({
+                    top: body.scrollTop + at.top - list.top - (body.clientHeight - at.height) / 4,
+                    behavior: still ? 'instant' : 'smooth'
+                });
+            },
+
+            _setFollowing(following) {
+                this._following = following;
+                this._handScroll = false;
+                const back = this._panel?.querySelector('.ytkit-transcript-follow');
+                if (back) back.hidden = following;
+                if (following) this._followSpokenLine();
+            },
+
+            // Only a scroll the viewer started stops the following. Astra's own
+            // scrolling, a translated line growing or the panel moving doesn't.
+            _watchHandScroll(body) {
+                for (const type of ['wheel', 'touchmove', 'pointerdown', 'keydown', 'focusin']) {
+                    body.addEventListener(type, () => { this._handScroll = true; }, { passive: true });
+                }
+                body.addEventListener('scroll', () => {
+                    if (this._handScroll && this._following && this._cues.length) this._setFollowing(false);
+                }, { passive: true });
             }
         },
         {

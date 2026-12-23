@@ -3970,7 +3970,7 @@
     "message": "Nascondi opzioni layout"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "Rimuove la riga che YouTube mette sopra i video più recenti. Gli Shorts e il resto del feed restano"
+    "message": "Rimuove la riga che YouTube mette sopra i video più recenti. Gli Shorts e il resto del feed restano."
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "Nascondi \"Più pertinenti\" in Iscrizioni"
@@ -5362,7 +5362,7 @@
     "message": "Indicatori avanzamento visione"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Somma il tempo che passi a guardare video. Oggi, gli ultimi 7 giorni e il totale compaiono qui, e puoi azzerarli"
+    "message": "Somma il tempo che passi a guardare video. Oggi, gli ultimi 7 giorni e il totale compaiono qui, e puoi azzerarli."
   },
   "feature_watchTimeTracker_name": {
     "message": "Tracker tempo di visione"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "Espandi la trascrizione"
   },
-  "transcriptExpiryUnknown": {
-    "message": "non indicata"
-  },
   "transcriptExportActionsAria": {
     "message": "Azioni di esportazione della trascrizione"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "Recupero della trascrizione…"
+  },
+  "transcriptFollow": {
+    "message": "Torna alla riga attuale"
   },
   "transcriptIndexClear": {
     "message": "Svuota l’indice locale"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "Un URL dei sottotitoli scaduto è stato sostituito tramite {source}; recuperato {age}; {language}."
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "Caricata da {source} ({age}); {language}; scadenza dell’URL della traccia: {expires}."
   },
   "transcriptNoCaptions": {
     "message": "Nessun sottotitolo"

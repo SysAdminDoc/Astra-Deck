@@ -3970,7 +3970,7 @@
     "message": "レイアウトオプションを非表示"
   },
   "feature_hideSubscriptionsRelevantShelf_desc": {
-    "message": "YouTube が最新の動画より上に置く列を削除します。ショートとほかのフィードは残ります"
+    "message": "YouTube が最新の動画より上に置く列を削除します。ショートとほかのフィードは残ります。"
   },
   "feature_hideSubscriptionsRelevantShelf_name": {
     "message": "登録チャンネルの「関連が強い」を非表示"
@@ -5362,7 +5362,7 @@
     "message": "視聴進捗インジケーター"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "動画を見た時間を合計します。今日、過去 7 日間、全期間の合計がここに表示され、リセットもできます"
+    "message": "動画を見た時間を合計します。今日、過去 7 日間、全期間の合計がここに表示され、リセットもできます。"
   },
   "feature_watchTimeTracker_name": {
     "message": "視聴時間トラッカー"
@@ -9904,9 +9904,6 @@
   "transcriptExpandAria": {
     "message": "文字起こしを展開"
   },
-  "transcriptExpiryUnknown": {
-    "message": "未指定"
-  },
   "transcriptExportActionsAria": {
     "message": "文字起こしのエクスポート操作"
   },
@@ -9915,6 +9912,9 @@
   },
   "transcriptFetching": {
     "message": "文字起こしを取得しています…"
+  },
+  "transcriptFollow": {
+    "message": "現在の行に戻る"
   },
   "transcriptIndexClear": {
     "message": "ローカルインデックスを消去"
@@ -9978,9 +9978,6 @@
   },
   "transcriptMetaRefreshedTpl": {
     "message": "期限切れの字幕 URL を {source} で更新しました（取得: {age}、{language}）。"
-  },
-  "transcriptMetaSourceTpl": {
-    "message": "{source} から読み込み（{age}、{language}、トラック URL の期限: {expires}）。"
   },
   "transcriptNoCaptions": {
     "message": "字幕なし"

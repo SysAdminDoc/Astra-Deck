@@ -4325,8 +4325,47 @@
         }
 
         .ytkit-transcript-panel {
+            position: relative !important;
             max-height: min(620px, calc(100vh - 120px)) !important;
             overflow: hidden !important;
+        }
+
+        /* The long list used to squeeze these until the status text was cut. */
+        .ytkit-transcript-header,
+        .ytkit-transcript-meta,
+        .ytkit-transcript-export {
+            flex: none !important;
+        }
+
+        .ytkit-transcript-follow {
+            position: absolute !important;
+            inset-inline: 0 !important;
+            bottom: 12px !important;
+            width: fit-content !important;
+            max-width: calc(100% - 32px) !important;
+            min-height: 36px !important;
+            margin: 0 auto !important;
+            padding: 6px 14px !important;
+            border: 1px solid var(--ytkit-premium-border-strong) !important;
+            border-radius: 8px !important;
+            background: var(--ytkit-premium-raised) !important;
+            color: var(--ytkit-premium-text) !important;
+            box-shadow: var(--ytkit-premium-shadow) !important;
+            font: 600 13px/1.3 Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+            cursor: pointer !important;
+        }
+
+        .ytkit-transcript-follow[hidden] {
+            display: none !important;
+        }
+
+        .ytkit-transcript-follow:hover {
+            background: var(--ytkit-premium-hover) !important;
+        }
+
+        .ytkit-transcript-follow:focus-visible {
+            outline: 2px solid var(--ytkit-premium-accent) !important;
+            outline-offset: 2px !important;
         }
 
         .ytkit-transcript-header {

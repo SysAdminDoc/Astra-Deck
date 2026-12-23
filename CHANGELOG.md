@@ -16,6 +16,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Added Hide "Most Relevant" in Subscriptions, off by default. It removes the shelf YouTube puts above your newest uploads and leaves Shorts and everything else.
 - Hide Guide Elements can now hide YouTube TV, YouTube Music, YouTube Kids, YouTube Labs, Podcasts, Playables, Memberships and Charts. Entries YouTube has dropped from the sidebar say so in the panel.
 - Settings search understands how people ask. Type "old layout", "right sidebar" or "how do I turn off autoplay" and the right setting comes up, with the closest five as buttons at the top. Words can be in any order, English names work in every language, and the popup finds the same settings.
+- The Transcript Sidebar follows the video. The line being spoken stays in view, a seek moves the list right away, and scrolling the list yourself stops it until you press "Back to current line". With reduced motion it jumps instead of gliding.
 
 ### Fixed
 - The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.
@@ -76,6 +77,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - The popup and side panel show settings by the same translated names as the main panel. They used to make a name up from the English storage key.
 - In a narrow window, the settings search box no longer covers the panel's title, and sidebar names no longer split in the middle of a word.
 - Text boxes in the settings panel (quick links, comment filter rules, comment languages, channel lists and the watch page layout list) used to accept a line they couldn't use, say it was saved, and then ignore it. Now the box turns red, says what it expects, and goes back to your last good text when you leave it.
+- The Transcript Sidebar's status line is no longer cut off, and it doesn't mention link expiry dates any more.
 
 ### Changed
 
