@@ -487,6 +487,25 @@ test('settings visual system covers light, mobile, forced-color, and reduced-mot
     assert.match(visualSystemSource, /@media \(prefers-reduced-motion:\s*reduce\)/);
 });
 
+test('a small window gives a setting\'s text the width its control doesn\'t need', () => {
+    const start = visualSystemSource.indexOf('@media (min-width: 561px) and (max-width: 760px) {');
+    assert.ok(start > visualSystemSource.indexOf('minmax(180px, 260px)'), 'it comes after the desktop columns it narrows');
+    const lane = visualSystemSource.slice(start, visualSystemSource.indexOf('\n        }\n', start));
+    const columns = Object.fromEntries([...lane.matchAll(/(\S+) \{\s*grid-template-columns: ([^;]+) !important;/g)]
+        .map(([, card, value]) => [card, value]));
+    assert.deepEqual(columns, {
+        '.ytkit-feature-card.ytkit-feature-card--toggle': 'minmax(0, 1fr) auto',
+        '.ytkit-feature-card:not(.ytkit-feature-card--toggle)': 'minmax(0, 1fr)'
+    });
+});
+
+test('a switch card\'s own controls stay inside the card', () => {
+    // The box is as wide as the card by default, and its indent came on top.
+    const rule = visualSystemSource.match(/#ytkit-settings-panel \.ytkit-feature-card:has\(> \.ytkit-switch\) > \.ytkit-feature-custom \{([^}]*)\}/)[1];
+    assert.match(rule, /margin-inline-start: 38px/);
+    assert.match(rule, /[^-]width: auto !important;/);
+});
+
 test('settings visual system restores focus rings after command-deck resets', () => {
     assert.match(
         visualSystemSource,

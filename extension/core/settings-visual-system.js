@@ -1224,6 +1224,8 @@
 
         #ytkit-settings-panel .ytkit-feature-card:has(> .ytkit-switch) > .ytkit-feature-custom {
             grid-area: 2 / 1 / auto / -1 !important;
+            /* A full width on top of the indent ran past the card's edge. */
+            width: auto !important;
             max-width: 480px !important;
             margin-inline-start: 38px !important;
         }
@@ -3377,6 +3379,20 @@
             #ytkit-settings-panel .ytkit-feature-card > .ytkit-range-shell,
             #ytkit-settings-panel .ytkit-feature-card > .ytkit-color-shell {
                 grid-column: auto !important;
+            }
+        }
+
+        /* A small window, or a laptop zoomed to 200%. The 260px the control
+           column reserves left the text about 150px. A switch takes only its
+           own width here, and a wider control goes below the text. */
+        @media (min-width: 561px) and (max-width: 760px) {
+            #ytkit-settings-panel .ytkit-feature-card.ytkit-feature-card--toggle {
+                grid-template-columns: minmax(0, 1fr) auto !important;
+            }
+
+            #ytkit-settings-panel .ytkit-feature-card:not(.ytkit-feature-card--toggle) {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 10px !important;
             }
         }
 
