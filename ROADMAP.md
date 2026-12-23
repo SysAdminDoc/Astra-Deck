@@ -50,13 +50,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: After an update the panel shows a count and a filter for settings newer than the last version seen. Opening the filter clears the count. New installs see none.
   Complexity: S
 
-- [ ] P2: Re-check the autoplay switch after turning it off
-  Why: One click two seconds after load is never verified.
-  Evidence: `extension/ytkit.js:28281-28308`. ImprovedTube PR 4580 reports YouTube ignoring early clicks. It worked in the one live run here, so this is Likely, not reproduced.
-  Touches: `extension/ytkit.js`, a new test.
-  Acceptance: The switch is read back after each click and retried for up to 10 seconds. A user who turns autoplay back on by hand isn't overruled on that video.
-  Complexity: S
-
 - [ ] P2: Notice when SponsorBlock, DeArrow or Return YouTube Dislike is also installed
   Why: Two copies skip, retitle and count on the same page, and nobody is told.
   Evidence: No detection exists in `extension/features/sponsorblock/`, `dearrow/` or `return-dislike/`. Dark Reader marks the page and checks for another copy's mark before it starts (`src/inject/dynamic-theme/index.ts`).

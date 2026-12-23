@@ -9031,7 +9031,7 @@ const STORAGE_KEYS = Object.freeze({
 				ytLogo: '.ytp-youtube-button',
 				settings: '.ytp-settings-button',
 				next: '.ytp-next-button',
-				autoplay: '.ytp-autonav-toggle-button-container',
+				autoplay: '.ytp-autonav-toggle, .ytp-autonav-toggle-button-container',
 				subtitles: '.ytp-subtitles-button',
 				captions: '.caption-window',
 				miniplayer: '.ytp-miniplayer-button',
@@ -16292,7 +16292,7 @@ const STORAGE_KEYS = Object.freeze({
 			'Removes the autoplay toggle switch from the player controls',
 			'Watch Page',
 			'toggle-right',
-			`.ytp-autonav-toggle-button-container,.ytp-button[data-tooltip-target-id="ytp-autonav-toggle-button"]{display:none!important}`
+			`.ytp-autonav-toggle,.ytp-autonav-toggle-button-container,.ytp-button[data-tooltip-target-id="ytp-autonav-toggle-button"]{display:none!important}`
 		),
 		{
 			id: 'fullscreenOnDoubleClick',
@@ -19786,28 +19786,39 @@ const STORAGE_KEYS = Object.freeze({
 			description: t('feature_disableAutoplayNext_desc', 'Prevents the next video from automatically playing when the current one finishes'),
 			group: 'Playback',
 			icon: 'skip-forward',
-			_disableTimer: null,
-			_scheduleDisable(delay = 2000) {
-				if (this._disableTimer) clearTimeout(this._disableTimer);
-				this._disableTimer = setTimeout(() => {
-					this._disableTimer = null;
-					this._disable();
-				}, delay);
-			},
-			_disable() {
+			_checkTimer: null,
+			_keptOnFor: null,
+			_onClick: null,
+			_turnOff() {
+				clearTimeout(this._checkTimer);
 				if (!isWatchPagePath()) return;
-				const toggle = document.querySelector('.ytp-autonav-toggle-button');
-				if (!toggle) return;
-				const isOn = toggle.getAttribute('aria-checked') === 'true';
-				if (isOn) toggle.click();
+				const videoId = getVideoId();
+				const giveUpAt = Date.now() + 30000;
+				let until = 0;
+				const check = () => {
+					if (this._keptOnFor === videoId) return;
+					const toggle = document.querySelector('.ytp-autonav-toggle-button');
+					if (toggle) {
+						until ||= Date.now() + 10000;
+						if (toggle.getAttribute('aria-checked') === 'true') toggle.click();
+					}
+					if (Date.now() < (until || giveUpAt)) this._checkTimer = setTimeout(check, 500);
+				};
+				check();
 			},
 			init() {
-				addNavigateRule('disableAutoplayNext', () => this._scheduleDisable(2000));
-				this._scheduleDisable(2000);
+				this._onClick = (event) => {
+					if (!event.isTrusted) return;
+					const toggle = event.target?.closest?.('.ytp-autonav-toggle')?.querySelector('.ytp-autonav-toggle-button');
+					if (toggle) this._keptOnFor = toggle.getAttribute('aria-checked') === 'true' ? null : getVideoId();
+				};
+				document.addEventListener('click', this._onClick, true);
+				addNavigateRule('disableAutoplayNext', () => this._turnOff());
 			},
 			destroy() {
-				if (this._disableTimer) clearTimeout(this._disableTimer);
-				this._disableTimer = null;
+				clearTimeout(this._checkTimer);
+				document.removeEventListener('click', this._onClick, true);
+				this._keptOnFor = null;
 				removeNavigateRule('disableAutoplayNext');
 			}
 		},

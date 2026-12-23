@@ -74,7 +74,7 @@ body.ytkit-hideNotificationBadge .ytd-notification-topbar-button-renderer[aria-l
 }
 
 /* hideAutoplayToggle */
-body.ytkit-hideAutoplayToggle .ytp-autonav-toggle-button-container { display: none !important; }
+body.ytkit-hideAutoplayToggle :is(.ytp-autonav-toggle, .ytp-autonav-toggle-button-container) { display: none !important; }
 
 /* creatorCommentHighlight — logical inset so the accent sits on the reading
    edge in RTL locales, matching the settings layer's logical-property pass. */

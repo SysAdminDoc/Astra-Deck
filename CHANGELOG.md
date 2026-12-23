@@ -84,6 +84,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - The popup said 171 of 492 settings were on in a fresh install, because every size and list with a value counted. It now counts switches only, which is 89 of 373.
 - The language picker in the popup cut off every name at its real width. It has a full row to itself now, and the note about how much of a language is translated is itself translated.
 - The sidebar switch for YouTube's Live page was labeled "Active" in nine languages. It now uses the word YouTube itself uses there.
+- Disable Autoplay Next Video could leave autoplay on. YouTube ignores its own switch for the first moments of a page, and the one click could fall in that window. The switch is now checked for ten seconds after it appears, and turning autoplay back on yourself holds for that video.
+- Hiding the player's autoplay switch left an empty spot beside the gear that still turned autoplay on when clicked.
 
 ### Changed
 
