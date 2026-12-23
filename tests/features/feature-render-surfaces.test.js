@@ -1765,14 +1765,15 @@ test('bulkCardActions hiding the selection empties it and reports the count', ()
 });
 
 // ── redditComments ─────────────────────────────────────────────────────
-function redditFixture({ videoId = 'abcdefghijk', comments = true } = {}) {
+function redditFixture({ videoId = 'abcdefghijk', comments = true, globals = {} } = {}) {
     const below = fakeNode({ tag: 'div', attributes: { id: 'below' } });
     if (comments) below.appendChild(fakeNode({ tag: 'ytd-comments', attributes: { id: 'comments' } }));
     below.querySelector = (selector) => collectMatching(below, selector)[0] || null;
     const page = { videoId };
     const feature = loadFeature('redditComments', {
         document: renderDocument((selector) => (selector.includes('#below') ? below : [])),
-        getVideoId: () => page.videoId
+        getVideoId: () => page.videoId,
+        ...globals
     });
     return { feature, below, page };
 }
@@ -1803,6 +1804,32 @@ test('redditComments follows the next video, and an ID Reddit would read as an o
     page.videoId = null;
     feature._inject();
     assert.equal(below.children.length, 1);
+});
+
+test('redditComments points at the new video as soon as the page moves on, and cleans up', (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const rules = new Map();
+    const { feature, below, page } = redditFixture({
+        globals: {
+            setTimeout, clearTimeout,
+            addNavigateRule: (id, rule) => rules.set(id, rule),
+            removeNavigateRule: (id) => rules.delete(id)
+        }
+    });
+    feature.init();
+    assert.equal(below.children.length, 1, 'nothing before the page settles');
+    t.mock.timers.tick(1000);
+    const link = below.children[0];
+    assert.equal(redditQuery(link), 'url:"abcdefghijk" OR "abcdefghijk"');
+
+    page.videoId = 'zzzzzzzzzzz';
+    rules.get('redditComments')();
+    assert.equal(redditQuery(link), 'url:"zzzzzzzzzzz" OR "zzzzzzzzzzz"', 'no second of searching for the last video');
+
+    feature.destroy();
+    t.mock.timers.tick(1000);
+    assert.equal(rules.size, 0);
+    assert.deepEqual(below.children.map((child) => child.tagName.toLowerCase()), ['ytd-comments']);
 });
 
 test('commentEnhancements labels loaded replies with a real singular and plural', () => {

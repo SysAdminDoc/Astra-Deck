@@ -33140,7 +33140,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     @media (forced-colors: active) { .ytkit-reddit-link { border: 1px solid LinkText; } }
                 `, this.id + '-css', true);
                 this._scheduleInject(1000);
-                this._navRule = () => this._scheduleInject(1000);
+                this._navRule = () => {
+                    // The link stays on screen until the insert below, so point
+                    // it at the new video now.
+                    const videoId = getVideoId();
+                    if (this._link && videoId) this._link.href = this._searchUrl(videoId);
+                    this._scheduleInject(1000);
+                };
                 addNavigateRule('redditComments', this._navRule);
             },
             destroy() {
