@@ -195,3 +195,57 @@ test('background.js uses an inline cross-browser resolver and no vendor calls', 
     assert.match(backgroundSource, /function callExtensionApi\(target, method, \.\.\.args\)/,
         'background.js must normalize callback and Promise API signatures');
 });
+
+test('the page asks the worker for a language file, because it cannot fetch one', async () => {
+    const sent = [];
+    const chrome = {
+        runtime: {
+            getURL: (file) => `chrome-extension://x/${file}`,
+            sendMessage(message, callback) {
+                sent.push(message);
+                callback(message.locale === 'fr'
+                    ? { ok: false, error: 'Language file returned HTTP 404.' }
+                    : { ok: true, messages: { hello: 'Hallo' } });
+            }
+        }
+    };
+    const { YTKitBrowser } = loadWrapper({
+        chrome,
+        fetch: async () => { throw new TypeError('Failed to fetch'); }
+    });
+
+    assert.deepEqual({ ...(await YTKitBrowser.readLocaleMessages('de')) }, { hello: 'Hallo' });
+    await assert.rejects(YTKitBrowser.readLocaleMessages('fr'), /HTTP 404/);
+    await assert.rejects(YTKitBrowser.readLocaleMessages('../manifest'), /not bundled/);
+    assert.deepEqual(sent.map((message) => ({ ...message })), [
+        { type: 'YTKIT_GET_LOCALE_MESSAGES', locale: 'de' },
+        { type: 'YTKIT_GET_LOCALE_MESSAGES', locale: 'fr' }
+    ]);
+});
+
+test('the userscript reads its own packaged language file, with no worker to ask', async () => {
+    const fetched = [];
+    const { YTKitBrowser } = loadWrapper({
+        __astraDeckUserscript: {},
+        chrome: {
+            runtime: {
+                getURL: (file) => `https://package.invalid/${file}`,
+                sendMessage() { throw new Error('Receiving end does not exist.'); }
+            }
+        },
+        fetch: async (url) => {
+            fetched.push(url);
+            return new Response(JSON.stringify({ hello: { message: 'Hallo' }, broken: {} }));
+        }
+    });
+
+    assert.deepEqual({ ...(await YTKitBrowser.readLocaleMessages('de')) }, { hello: 'Hallo' });
+    assert.deepEqual(fetched, ['https://package.invalid/_locales/de/messages.json']);
+});
+
+test('every language in the package can be picked', () => {
+    const { YTKitBrowser } = loadWrapper({ chrome: { runtime: {} } });
+    for (const locale of fs.readdirSync(path.join(repoRoot, 'extension', '_locales'))) {
+        assert.equal(YTKitBrowser.isBundledLocale(locale), true, locale);
+    }
+});

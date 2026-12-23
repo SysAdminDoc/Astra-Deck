@@ -6,6 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
+const vm = require('node:vm');
 
 // Both tables, evaluated as written. The monolith's runs in the page and the
 // module's in the chat frame, so a selector fixed in only one looks fine in the
@@ -132,4 +133,57 @@ test('the chat mode-notice toggle hides the renderer and ships on by default', (
 
     assert.match(monolith, /\['modeNotices','Mode Notices',/,
         'the sub-feature row must exist so the toggle is reachable in settings');
+});
+
+function startLiveChatFrame({ stored, answer }) {
+    const calls = { sent: [], warnings: [] };
+    const sandbox = {
+        console: { warn: (...args) => calls.warnings.push(args.join(' ')) },
+        chrome: {
+            i18n: { getMessage: (key) => (key === 'reactionSenderTitle' ? 'Reaction sender' : '') },
+            storage: { local: { get: async () => ({ _localeOverride: stored }) } },
+            runtime: {
+                sendMessage(message, callback) {
+                    calls.sent.push(message.locale);
+                    setTimeout(() => callback(answer), 5);
+                }
+            }
+        },
+        setTimeout,
+        YTKitCore: { isLiveChatFrame: () => true }
+    };
+    sandbox.globalThis = sandbox;
+    const started = new Promise((resolve) => {
+        sandbox.YTKitFeatures = {
+            liveChat: {
+                createLiveChatRuntime: ({ t = () => 'no language passed' }) => ({
+                    destroy() {},
+                    async start() { resolve(t('reactionSenderTitle')); }
+                })
+            }
+        };
+    });
+    vm.createContext(sandbox);
+    for (const file of ['core/browser-api.js', 'live-chat.js']) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname, '..', '..', 'extension', file), 'utf8'), sandbox);
+    }
+    return started.then((title) => ({ title, ...calls }));
+}
+
+test('live chat speaks the language picked in the popup from its first draw', async () => {
+    const german = { ok: true, messages: { reactionSenderTitle: 'Reaktionssender' } };
+    assert.deepEqual(await startLiveChatFrame({ stored: 'de', answer: german }),
+        { title: 'Reaktionssender', sent: ['de'], warnings: [] });
+
+    // No pick, and a value a hand-edited backup could hold: the browser's own
+    // language, and nothing asked.
+    for (const stored of [undefined, 'auto', '../../manifest']) {
+        assert.deepEqual(await startLiveChatFrame({ stored, answer: german }),
+            { title: 'Reaction sender', sent: [], warnings: [] });
+    }
+
+    // Chat still starts when the file can't be read.
+    const failed = await startLiveChatFrame({ stored: 'de', answer: { ok: false, error: 'HTTP 404' } });
+    assert.equal(failed.title, 'Reaction sender');
+    assert.match(failed.warnings[0], /HTTP 404/);
 });

@@ -108,6 +108,7 @@ function loadBackground({
             id: 'astra-test-extension',
             lastError: null,
             getManifest: () => ({ optional_host_permissions: optionalHostPermissions }),
+            getURL: (file) => `chrome-extension://astra-test-extension/${file}`,
             openOptionsPage: async () => {},
             onMessage: {
                 addListener(listener) {
@@ -2770,4 +2771,26 @@ test('Filmot fields of the wrong type or length do not reach the page', async ()
     assert.equal(byId.get(DEAD_A)?.title || '', '');
     assert.equal(byId.get(DEAD_A)?.channel || '', '');
     assert.ok((byId.get(DEAD_B)?.title || '').length <= 500);
+});
+
+test('the worker reads a language file for the page, and only the bundled ones', async () => {
+    const asked = [];
+    const { messageListener } = loadBackground({
+        fetchImpl: async (url) => {
+            asked.push(String(url));
+            const file = String(url).replace('chrome-extension://astra-test-extension/', '');
+            return new Response(fs.readFileSync(path.join(__dirname, '..', 'extension', file), 'utf8'));
+        }
+    });
+    const read = (locale) => dispatchMessage(messageListener, { type: 'YTKIT_GET_LOCALE_MESSAGES', locale });
+
+    const german = await read('de');
+    assert.equal(german.ok, true);
+    assert.equal(german.messages.reactionSenderTitle, 'Reaktionssender');
+    assert.deepEqual(asked, ['chrome-extension://astra-test-extension/_locales/de/messages.json']);
+
+    for (const locale of ['xx', '../../manifest', 'de/../en', '', null, ['de']]) {
+        assert.equal((await read(locale)).ok, false, String(locale));
+    }
+    assert.equal(asked.length, 1, 'a language that is not bundled must not be fetched');
 });

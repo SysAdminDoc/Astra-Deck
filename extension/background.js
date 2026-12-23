@@ -2287,6 +2287,8 @@ function isYouTubeSenderOrigin(sender) {
         || hostname === 'youtu.be';
 }
 
+const BUNDLED_LOCALES = new Set(['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'pt_BR', 'ru', 'zh_CN']);
+
 function senderOriginAllowed(type, sender) {
     if (!PRIVILEGED_SENDER_ORIGINS[type]) return true;
     return isYouTubeSenderOrigin(sender);
@@ -2421,6 +2423,26 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
                 ok: false,
                 error: { code: 'CREDENTIAL_OPERATION_FAILED', message: error?.message || 'Credential operation failed.' }
             });
+        });
+        return true;
+    }
+
+    // The language picked in the popup. A page script can't fetch these files:
+    // they aren't web accessible, so Chrome refuses it, and listing them would
+    // let any site ask which languages are installed. The worker reads its own.
+    if (msg.type === 'YTKIT_GET_LOCALE_MESSAGES') {
+        (async () => {
+            const locale = typeof msg.locale === 'string' ? msg.locale : '';
+            if (!BUNDLED_LOCALES.has(locale)) throw new Error('That language is not bundled.');
+            const response = await fetch(ext.runtime.getURL(`_locales/${locale}/messages.json`));
+            if (!response.ok) throw new Error(`Language file returned HTTP ${response.status}.`);
+            const messages = {};
+            for (const [key, entry] of Object.entries(await response.json())) {
+                if (typeof entry?.message === 'string') messages[key] = entry.message;
+            }
+            sendResponse({ ok: true, messages });
+        })().catch((error) => {
+            sendResponse({ ok: false, error: error?.message || 'The language file could not be read.' });
         });
         return true;
     }

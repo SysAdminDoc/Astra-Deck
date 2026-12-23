@@ -17,6 +17,16 @@
     // lists AND directly by popup.html / sidepanel.html / sidebar.html, so
     // extension pages and content scripts share one resolver.
 
+    const BUNDLED_LOCALES = new Set([
+        'ar', 'en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pt_BR', 'ru', 'zh_CN'
+    ]);
+
+    // The picked language comes from storage, which a restored backup can fill
+    // with anything. Nothing outside this list becomes part of a path.
+    function isBundledLocale(locale) {
+        return typeof locale === 'string' && BUNDLED_LOCALES.has(locale);
+    }
+
     function resolveBrowserNamespace(scope = globalThis) {
         const standard = scope.browser;
         if (standard && standard.runtime) return standard;
@@ -81,6 +91,26 @@
             });
         }
 
+        // One language file as { key: text }. A content script can't fetch it
+        // (_locales isn't web accessible), so the worker reads it. The
+        // userscript answers its own packaged paths, and its chat frame runs no
+        // worker to ask.
+        async function readLocaleMessages(locale) {
+            if (!isBundledLocale(locale)) throw new Error('That language is not bundled.');
+            if (!scope.__astraDeckUserscript) {
+                const answer = await call(ns?.runtime, 'sendMessage', [{ type: 'YTKIT_GET_LOCALE_MESSAGES', locale }]);
+                if (!answer?.ok || !answer.messages) throw new Error(answer?.error || 'The language file could not be read.');
+                return answer.messages;
+            }
+            const response = await fetch(ns.runtime.getURL(`_locales/${locale}/messages.json`));
+            if (!response.ok) throw new Error(`Language file returned HTTP ${response.status}.`);
+            const messages = {};
+            for (const [key, entry] of Object.entries(await response.json())) {
+                if (typeof entry?.message === 'string') messages[key] = entry.message;
+            }
+            return messages;
+        }
+
         async function sendTabMessage(tabId, message, options = {}) {
             if (!ns?.tabs?.sendMessage || !tabId) return null;
             const timeoutMs = Math.max(250, Number(options.timeoutMs) || 2000);
@@ -108,6 +138,8 @@
             downloads: ns?.downloads ?? null,
             i18n: ns?.i18n ?? null,
             call,
+            isBundledLocale,
+            readLocaleMessages,
             sendTabMessage
         });
     }

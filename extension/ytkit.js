@@ -256,8 +256,9 @@
     //
     // Optional manual locale override: writes to chrome.storage.local under
     // `_localeOverride` (set via the popup language dropdown). Override is
-    // resolved via the bundled extension/_locales/<override>/messages.json
-    // fetched once and cached. Falls back to chrome.i18n when no override.
+    // resolved via the bundled extension/_locales/<override>/messages.json,
+    // read once (core/browser-api.js) and cached. Falls back to chrome.i18n when
+    // no override.
     const _i18n = {
         override: null,           // populated lazily from storage
         overrideMap: null,        // { key: messageString } once loaded
@@ -265,16 +266,6 @@
         ready: false,
         loading: null,
     };
-    const BUNDLED_LOCALE_OVERRIDES = new Set([
-        'ar', 'en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pt_BR', 'ru', 'zh_CN'
-    ]);
-
-    function isValidBundledLocaleOverride(locale) {
-        return typeof locale === 'string'
-            && locale.length <= 16
-            && /^[A-Za-z]{2,3}(?:[_-][A-Za-z0-9]{2,8})?$/.test(locale)
-            && BUNDLED_LOCALE_OVERRIDES.has(locale);
-    }
 
     async function _loadLocaleOverride() {
         if (_i18n.loading) return _i18n.loading;
@@ -289,7 +280,7 @@
                     _i18n.ready = true;
                     return;
                 }
-                if (!isValidBundledLocaleOverride(locale)) {
+                if (!globalThis.YTKitBrowser?.isBundledLocale?.(locale)) {
                     // Storage can be restored from old/manual backups. Keep a
                     // malformed or stale locale from becoming an extension-URL
                     // path traversal or an unrelated bundled-file fetch.
@@ -299,23 +290,15 @@
                     _i18n.ready = true;
                     return;
                 }
-                if (typeof chrome === 'undefined' || !chrome?.runtime?.getURL) {
-                    _i18n.ready = true;
-                    return;
-                }
-                const url = chrome.runtime.getURL(`_locales/${locale}/messages.json`);
-                const resp = await fetch(url);
-                if (!resp.ok) throw new Error(`locale ${locale} not bundled`);
-                const json = await resp.json();
-                const flat = {};
-                for (const [k, v] of Object.entries(json)) {
-                    if (v && typeof v === 'object' && typeof v.message === 'string') flat[k] = v.message;
-                }
+                const flat = await globalThis.YTKitBrowser.readLocaleMessages(locale);
                 _i18n.override = locale;
                 _i18n.overrideMap = flat;
                 _i18n.overrideLocale = locale;
                 _i18n.ready = true;
-            } catch (_) {
+            } catch (error) {
+                // The page falls back to the browser's language, so say why
+                // somewhere: silent, this hid a picker that did nothing.
+                logFailure('locale-override', error);
                 _i18n.override = null;
                 _i18n.overrideMap = null;
                 _i18n.ready = true;

@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { loadDeclarations } = require('./helpers/monolith');
 const {
     findBalancedObjectLiteral,
     extractFeatureBlock,
@@ -1452,26 +1453,36 @@ test('popup locale override is validated against the bundled allowlist', () => {
         'initI18n must short-circuit when isValidLocaleTag rejects the stored override');
 });
 
-test('in-page locale override is validated before extension URL construction', () => {
-    assert.match(ytkitSource, /const BUNDLED_LOCALE_OVERRIDES = new Set/,
-        'content script must declare the bundled locale allowlist');
-    assert.match(ytkitSource, /function isValidBundledLocaleOverride\(locale\)/,
-        'content script must validate restored locale values');
-    assert.match(ytkitSource, /BUNDLED_LOCALE_OVERRIDES\.has\(locale\)/,
-        'content-script validator must consult the bundled allowlist');
-    const loadStart = ytkitSource.indexOf('async function _loadLocaleOverride()');
-    const loadEnd = ytkitSource.indexOf('// Kick off override load early', loadStart);
-    const loadBody = ytkitSource.slice(loadStart, loadEnd);
-    assert.match(loadBody, /if \(!isValidBundledLocaleOverride\(locale\)\)/,
-        'locale must be rejected before chrome.runtime.getURL is called');
-    assert.ok(loadBody.indexOf('isValidBundledLocaleOverride(locale)') > -1,
-        'the allowlist check must still exist');
-    assert.ok(loadBody.indexOf('chrome.runtime.getURL') > -1,
-        'the URL construction must still exist');
-    assert.ok(
-        loadBody.indexOf('isValidBundledLocaleOverride(locale)') < loadBody.indexOf('chrome.runtime.getURL'),
-        'allowlist check must precede extension URL construction'
-    );
+test('the language picked in the popup reaches the page, and a bad one asks for nothing', async () => {
+    const load = async (stored) => {
+        const asked = [];
+        const failures = [];
+        const page = loadDeclarations(['_i18n', '_loadLocaleOverride', 't'], {
+            storageRead: async () => stored,
+            logFailure: (...args) => failures.push(args),
+            chrome: { i18n: { getMessage: () => 'Download' }, runtime: { getURL: (file) => file } },
+            fetch: async () => { throw new TypeError('Failed to fetch'); },
+            YTKitBrowser: {
+                isBundledLocale: (locale) => locale === 'de' || locale === 'fr',
+                async readLocaleMessages(locale) {
+                    asked.push(locale);
+                    if (locale === 'fr') throw new Error('The language file could not be read.');
+                    return { downloadBtn: 'Herunterladen' };
+                }
+            }
+        });
+        await page._loadLocaleOverride();
+        return { text: page.t('downloadBtn', 'Download'), asked, failures };
+    };
+
+    assert.deepEqual(await load('de'), { text: 'Herunterladen', asked: ['de'], failures: [] });
+    for (const stored of [undefined, '', 'auto', '../../manifest', 'xx']) {
+        assert.deepEqual(await load(stored), { text: 'Download', asked: [], failures: [] }, String(stored));
+    }
+
+    const failed = await load('fr');
+    assert.equal(failed.text, 'Download');
+    assert.equal(failed.failures.length, 1, 'a language that could not be read must be logged');
 });
 
 test('PageTypes covers music, embed, and live_chat surfaces', () => {
