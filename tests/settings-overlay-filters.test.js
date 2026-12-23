@@ -646,6 +646,11 @@ test('a settings echo leaves a text box alone while it is being typed in', () =>
     });
     syncSettingsPanelControls();
     assert.equal(input.value, 'en, es, spanish');
+    assert.deepEqual([...input._ytkitGoodTexts], ['en', 'en, es, sp']);
+    settings.commentLanguageAllowlist = 'de';
+    syncSettingsPanelControls();
+    assert.equal(input.value, 'en, es, spanish');
+    assert.deepEqual([...input._ytkitGoodTexts], ['de'], 'leaving the box goes back to what was set elsewhere');
     delete input._ytkitGoodTexts;
     settings.commentLanguageAllowlist = 'fr';
     syncSettingsPanelControls();

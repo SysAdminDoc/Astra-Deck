@@ -273,10 +273,10 @@
     "message": "Der Bisect konnte nicht fortgesetzt werden. Prüfe die Einstellungen."
   },
   "bisectIntro": {
-    "message": "Schaltet deine Funktionen halbweise aus und wieder ein, sodass du 291 davon in etwa zehn Neuladevorgängen auf eine eingrenzen kannst. Deine Einstellungen werden wiederhergestellt: am Ende, beim Abbrechen und automatisch, wenn du weggehst."
+    "message": "Schaltet deine Funktionen halbweise aus und wieder ein, sodass du {count} davon in etwa zehn Neuladevorgängen auf eine eingrenzen kannst. Deine Einstellungen werden wiederhergestellt: am Ende, beim Abbrechen und automatisch, wenn du weggehst."
   },
   "bisectIntroCountUnknown": {
-    "message": "Ihre Funktionen"
+    "message": "deine Funktionen"
   },
   "bisectNo": {
     "message": "Weg"

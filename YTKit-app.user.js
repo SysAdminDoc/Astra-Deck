@@ -5560,9 +5560,14 @@ const STORAGE_KEYS = Object.freeze({
 				}
 			}
 			const input = card.querySelector('.ytkit-input');
-			if (input && !input._ytkitGoodTexts) {
-				const nextValue = appState.settings[getFeatureSettingKey(feature)] ?? '';
-				if (input.value !== nextValue) input.value = nextValue;
+			if (input) {
+				const nextValue = String(appState.settings[getFeatureSettingKey(feature)] ?? '');
+				const typed = input._ytkitGoodTexts;
+				if (!typed) {
+					if (input.value !== nextValue) input.value = nextValue;
+				} else if (!typed.some((text) => text === nextValue || text.replace(/^[\s,]+|[\s,]+$/g, '') === nextValue)) {
+					input._ytkitGoodTexts = [nextValue];
+				}
 			}
 			const select = card.querySelector('.ytkit-select');
 			if (select) {
@@ -19844,7 +19849,7 @@ const STORAGE_KEYS = Object.freeze({
 				clearTimeout(this._checkTimer);
 				if (!isWatchPagePath()) return;
 				const videoId = getVideoId();
-				const giveUpAt = Date.now() + 30000;
+				let giveUpAt = Date.now() + 30000;
 				let until = 0;
 				const check = () => {
 					if (this._keptOnFor === videoId) return;
@@ -19852,6 +19857,8 @@ const STORAGE_KEYS = Object.freeze({
 					if (toggle) {
 						until ||= Date.now() + 10000;
 						if (toggle.getAttribute('aria-checked') === 'true') toggle.click();
+					} else if (document.hidden) {
+						giveUpAt = Date.now() + 30000;
 					}
 					if (Date.now() < (until || giveUpAt)) this._checkTimer = setTimeout(check, 500);
 				};
@@ -19860,7 +19867,7 @@ const STORAGE_KEYS = Object.freeze({
 			init() {
 				this._onClick = (event) => {
 					if (!event.isTrusted) return;
-					const toggle = event.target?.closest?.('.ytp-autonav-toggle')?.querySelector('.ytp-autonav-toggle-button');
+					const toggle = event.target?.closest?.('.ytp-autonav-toggle, .ytp-autonav-toggle-button-container, .ytp-button[data-tooltip-target-id="ytp-autonav-toggle-button"]')?.querySelector('.ytp-autonav-toggle-button');
 					if (toggle) this._keptOnFor = toggle.getAttribute('aria-checked') === 'true' ? null : getVideoId();
 				};
 				document.addEventListener('click', this._onClick, true);
@@ -30514,7 +30521,7 @@ const STORAGE_KEYS = Object.freeze({
 				const parent = getFeatureById(this.parentId);
 				if (parent?._initialized) parent._refreshButton();
 			},
-			destroy() {}
+			destroy() { this.init(); }
 		},
 		{
 			id: 'vlcMpvHandoff',

@@ -21,6 +21,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Settings that only the popup could change now have rows in the settings panel, each under the feature it belongs to: the five Per-Context Quality values, the break interval and daily limit, the wheel seek step, the alternative frontend address, your caption languages, the tab channels open on, the open thumbnail button and AI tags for subscription groups.
 
 ### Fixed
+- Undoing a reset brings back a number set beyond the end of its slider, such as a 300 minute break interval, instead of the slider's highest value.
+- "Find the feature that broke it" gives the real number of features in every language. All but English still said 291.
 - The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.
 - AI Summary and Transcript Q&A say what went wrong. A rejected key, a model name the service doesn't know, an answer that couldn't be used and a video with no captions each get their own message with the next step. Most of them used to end in the same generic failure.
 - Saved summaries always show their date. A long video title used to push it off the end of the row.

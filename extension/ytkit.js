@@ -7624,11 +7624,18 @@ const STORAGE_KEYS = Object.freeze({
             }
 
             // Not a box with typing in progress: it can hold text that isn't
-            // saved yet, and this runs on the echo of its own last save.
+            // saved yet, and this runs on the echo of its own last save. A
+            // value it never held was set elsewhere, and is what a refused
+            // entry has to go back to.
             const input = card.querySelector('.ytkit-input');
-            if (input && !input._ytkitGoodTexts) {
-                const nextValue = appState.settings[getFeatureSettingKey(feature)] ?? '';
-                if (input.value !== nextValue) input.value = nextValue;
+            if (input) {
+                const nextValue = String(appState.settings[getFeatureSettingKey(feature)] ?? '');
+                const typed = input._ytkitGoodTexts;
+                if (!typed) {
+                    if (input.value !== nextValue) input.value = nextValue;
+                } else if (!typed.some((text) => text === nextValue || text.replace(/^[\s,]+|[\s,]+$/g, '') === nextValue)) {
+                    input._ytkitGoodTexts = [nextValue];
+                }
             }
 
             const select = card.querySelector('.ytkit-select');
@@ -28599,7 +28606,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 clearTimeout(this._checkTimer);
                 if (!isWatchPagePath()) return;
                 const videoId = getVideoId();
-                const giveUpAt = Date.now() + 30000;
+                let giveUpAt = Date.now() + 30000;
                 let until = 0;
                 const check = () => {
                     if (this._keptOnFor === videoId) return;
@@ -28607,6 +28614,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (toggle) {
                         until ||= Date.now() + 10000;
                         if (toggle.getAttribute('aria-checked') === 'true') toggle.click();
+                    } else if (document.hidden) {
+                        // YouTube may not draw the player until the tab is looked at.
+                        giveUpAt = Date.now() + 30000;
                     }
                     if (Date.now() < (until || giveUpAt)) this._checkTimer = setTimeout(check, 500);
                 };
@@ -28616,7 +28626,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {
                 this._onClick = (event) => {
                     if (!event.isTrusted) return;
-                    const toggle = event.target?.closest?.('.ytp-autonav-toggle')?.querySelector('.ytp-autonav-toggle-button');
+                    const toggle = event.target?.closest?.('.ytp-autonav-toggle, .ytp-autonav-toggle-button-container, .ytp-button[data-tooltip-target-id="ytp-autonav-toggle-button"]')?.querySelector('.ytp-autonav-toggle-button');
                     if (toggle) this._keptOnFor = toggle.getAttribute('aria-checked') === 'true' ? null : getVideoId();
                 };
                 document.addEventListener('click', this._onClick, true);
@@ -41577,7 +41587,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const parent = getFeatureById(this.parentId);
                 if (parent?._initialized) parent._refreshButton();
             },
-            destroy() {}
+            // An empty address only ever gets here.
+            destroy() { this.init(); }
         },
         // ═══════════════════════════════════════════════════════════════════
         //  VLC/MPV HANDOFF — Protocol-handler buttons (GitHub-full only)

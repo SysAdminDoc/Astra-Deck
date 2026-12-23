@@ -9,14 +9,16 @@ const assert = require('node:assert/strict');
 
 const { loadFeature, fakeTreeDocument, selectorMatches } = require('../helpers/monolith');
 
-function openWatchPage({ drawnAt = 0, listensAt = 0 } = {}) {
+function openWatchPage({ drawnAt = 0, listensAt = 0, buttonClass = 'ytp-button ytp-autonav-toggle' } = {}) {
     const document = fakeTreeDocument();
     const page = { videoId: 'aaaaaaaaaaa', path: '/watch', clicks: 0 };
     let now = 0;
     let timers = [];
     let navigate;
     const button = document.createElement('button');
-    button.className = 'ytp-button ytp-autonav-toggle';
+    button.className = buttonClass;
+    button.dataset.tooltipTargetId = 'ytp-autonav-toggle-button';
+    button.setAttribute('data-tooltip-target-id', 'ytp-autonav-toggle-button');
     const toggle = document.createElement('div');
     toggle.className = 'ytp-autonav-toggle-button';
     toggle.setAttribute('aria-checked', 'true');
@@ -36,7 +38,7 @@ function openWatchPage({ drawnAt = 0, listensAt = 0 } = {}) {
         removeNavigateRule() {}
     });
     return {
-        feature, page, isOn: () => toggle.getAttribute('aria-checked') === 'true',
+        feature, page, document, isOn: () => toggle.getAttribute('aria-checked') === 'true',
         pending: () => timers.length,
         go: (videoId) => { page.videoId = videoId; navigate(); },
         press() {
@@ -82,6 +84,25 @@ test('a switch that shows up late, or turns itself back on, is still caught', ()
     restored.turnOnByItself();
     restored.wait(600);
     assert.equal(restored.isOn(), false);
+});
+
+test('a tab opened in the background is still handled once it is looked at', () => {
+    const page = openWatchPage({ drawnAt: 120000 });
+    page.document.hidden = true;
+    page.feature.init();
+    page.wait(100000);
+    page.document.hidden = false;
+    page.wait(21000);
+    assert.equal(page.isOn(), false);
+});
+
+test('turning autoplay back on by hand holds in the older button too', () => {
+    const page = openWatchPage({ buttonClass: 'ytp-button' });
+    page.feature.init();
+    page.wait(2000);
+    page.press();
+    page.wait(20000);
+    assert.equal(page.isOn(), true);
 });
 
 test('turning autoplay back on by hand holds for that video only', () => {

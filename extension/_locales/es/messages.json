@@ -273,7 +273,7 @@
     "message": "La búsqueda no pudo continuar. Revisa los ajustes."
   },
   "bisectIntro": {
-    "message": "Apaga y vuelve a encender tus funciones por mitades para que puedas reducir 291 de ellas a una en unas diez recargas. Tus ajustes se restauran al terminar, al detenerlo y automáticamente si te alejas."
+    "message": "Apaga y vuelve a encender tus funciones por mitades para que puedas reducir {count} de ellas a una en unas diez recargas. Tus ajustes se restauran al terminar, al detenerlo y automáticamente si te alejas."
   },
   "bisectIntroCountUnknown": {
     "message": "tus funciones"

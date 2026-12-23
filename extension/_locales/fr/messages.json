@@ -273,7 +273,7 @@
     "message": "La recherche n’a pas pu continuer. Vérifiez les réglages."
   },
   "bisectIntro": {
-    "message": "Désactive et réactive vos fonctions par moitiés pour réduire 291 d’entre elles à une seule en une dizaine de rechargements. Vos réglages sont restaurés à la fin, si vous arrêtez, et automatiquement si vous partez."
+    "message": "Désactive et réactive vos fonctions par moitiés pour réduire {count} d’entre elles à une seule en une dizaine de rechargements. Vos réglages sont restaurés à la fin, si vous arrêtez, et automatiquement si vous partez."
   },
   "bisectIntroCountUnknown": {
     "message": "vos fonctionnalités"

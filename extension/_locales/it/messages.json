@@ -273,7 +273,7 @@
     "message": "La ricerca non è potuta continuare. Controlla le impostazioni."
   },
   "bisectIntro": {
-    "message": "Spegne e riaccende le tue funzioni a metà per volta, così puoi restringere 291 funzioni a una sola in una decina di ricaricamenti. Le tue impostazioni vengono ripristinate alla fine, se interrompi e automaticamente se ti allontani."
+    "message": "Spegne e riaccende le tue funzioni a metà per volta, così puoi restringere {count} funzioni a una sola in una decina di ricaricamenti. Le tue impostazioni vengono ripristinate alla fine, se interrompi e automaticamente se ti allontani."
   },
   "bisectIntroCountUnknown": {
     "message": "le tue funzioni"

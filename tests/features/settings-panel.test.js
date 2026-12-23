@@ -1916,6 +1916,19 @@ test('each setting that was popup only has its row, control and limits under its
                 assert.match(leave(type('alternativeFrontendInstance', bad)), /wasn't saved\. Use one full address/);
                 assert.equal(settings.alternativeFrontendInstance, 'https://invidious.example');
             }
+            // A stray space or line break comes along with a paste or an Enter.
+            for (const pasted of [' https://a.example', 'https://b.example ', 'https://c.example\n']) {
+                const box = type('alternativeFrontendInstance', pasted);
+                assert.equal(settings.alternativeFrontendInstance, pasted.trim());
+                assert.deepEqual([leave(box), box.value], ['', pasted.trim()]);
+            }
+            // Leaving after a comma or an Enter keeps the languages already typed.
+            for (const typed of ['es,', 'es, ', 'es\n', 'es, fr,']) {
+                settings.autoSubtitleLang = 'en';
+                const box = type('autoSubtitleLang', typed);
+                assert.equal(leave(box), '', JSON.stringify(typed));
+                assert.equal(settings.autoSubtitleLang, typed.replace(/[,\s]+$/, ''));
+            }
 
             const search = async (value) => {
                 const box = doc.getElementById('ytkit-search');
@@ -1933,6 +1946,63 @@ test('each setting that was popup only has its row, control and limits under its
     }
 });
 
+// A browser holds a slider between its ends, and the popup can save more.
+function clampSlider(slider) {
+    let shown = slider.value;
+    const set = (next) => { shown = String(Math.min(Number(slider.max), Math.max(Number(slider.min), Number(next)))); };
+    Object.defineProperty(slider, 'value', { configurable: true, get: () => shown, set });
+    set(shown);
+}
+
+test('undoing a reset brings back a number past the end of its slider, and says it', async () => {
+    const saved = { dwBreakIntervalMin: 300, dwDailyCapMin: 1000 };
+    const rows = popupOnlyRows().filter((row) => row.id in saved);
+    const parent = { id: 'digitalWellbeing', name: 'Digital Wellbeing', description: '', group: rows[0].group, type: 'checkbox' };
+    const defaults = { ...require('../../extension/default-settings.json'), digitalWellbeing: true };
+    const settings = { ...defaults, ...saved };
+    const toasts = [];
+    await buildRealPanel([parent, ...rows], settings, {
+        deps: {
+            settingsManager: { defaults, save: async () => ({ ok: true }) },
+            showToast: (_message, _color, options) => toasts.push(options)
+        },
+        async act(doc, runtime) {
+            runtime.attachUIEventListeners();
+            doc.body.classList.add(PANEL_OPEN_CLASS);
+            const card = (id) => doc.querySelectorAll('.ytkit-feature-card').find((node) => node.dataset.featureId === id);
+            const label = (id) => card(id).querySelector('.ytkit-range-value').textContent;
+            const row = (id) => rows.find((entry) => entry.id === id);
+            const states = () => Object.keys(saved).map((id) => [settings[id], label(id)]);
+            const want = (values) => Object.keys(saved).map((id) => [values[id], row(id).formatValue(values[id])]);
+            for (const id of Object.keys(saved)) {
+                const slider = card(id).querySelector('.ytkit-range');
+                clampSlider(slider);
+                slider.dispatchEvent = (event) => {
+                    slider.oninput?.(event);
+                    for (const handler of doc.listeners.get('input')) handler({ type: 'input', target: slider });
+                    return true;
+                };
+            }
+
+            for (const id of Object.keys(saved)) {
+                const chip = card(id).querySelector('.ytkit-card-reset');
+                for (const handler of doc.getElementById('ytkit-settings-panel').listeners.get('click')) {
+                    handler({ type: 'click', target: chip, preventDefault() {}, stopPropagation() {} });
+                }
+                assert.equal(settings[id], defaults[id], id);
+                await new Promise((resolve) => setTimeout(resolve));
+                toasts.at(-1).action.onClick();
+            }
+            assert.deepEqual(states(), want(saved), 'one setting');
+
+            card('dwDailyCapMin').closest('.ytkit-pane').querySelector('.ytkit-reset-group-btn').onclick();
+            assert.deepEqual(states(), want(defaults));
+            await toasts.at(-1).action.onClick();
+            assert.deepEqual(states(), want(saved), 'a whole category');
+        }
+    });
+});
+
 test('changing one of those rows reaches a feature that is already running', () => {
     const calls = [];
     const parents = {
@@ -1944,10 +2014,10 @@ test('changing one of those rows reaches a feature that is already running', () 
     const rows = popupOnlyRows({ getFeatureById: (id) => parents[id] || null });
     const row = (id) => rows.find((entry) => entry.id === id);
     row('qualityDefaultNormal').init();
-    row('alternativeFrontendInstance').init();
-    // A switch is told both ways, a choice only when it's set.
-    for (const id of ['openThumbnailButton', 'subscriptionAiTags']) { row(id).init(); row(id).destroy(); }
-    assert.deepEqual(calls, ['quality', 'frontend', 'thumbnail', 'thumbnail', 'groups', 'groups']);
+    // A switch is told both ways, a choice only when it's set. An emptied
+    // address counts as switched off, and the button still has to say so.
+    for (const id of ['alternativeFrontendInstance', 'openThumbnailButton', 'subscriptionAiTags']) { row(id).init(); row(id).destroy(); }
+    assert.deepEqual(calls, ['quality', 'frontend', 'frontend', 'thumbnail', 'thumbnail', 'groups', 'groups']);
 
     calls.length = 0;
     for (const parent of Object.values(parents)) { parent._initialized = false; delete parent._toolbar; }

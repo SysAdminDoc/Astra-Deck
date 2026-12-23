@@ -273,7 +273,7 @@
     "message": "A busca não pôde continuar. Confira as configurações."
   },
   "bisectIntro": {
-    "message": "Desliga e religa seus recursos pela metade para que você reduza 291 deles a um só em cerca de dez recarregamentos. Suas configurações são restauradas ao terminar, ao parar e automaticamente se você se afastar."
+    "message": "Desliga e religa seus recursos pela metade para que você reduza {count} deles a um só em cerca de dez recarregamentos. Suas configurações são restauradas ao terminar, ao parar e automaticamente se você se afastar."
   },
   "bisectIntroCountUnknown": {
     "message": "seus recursos"

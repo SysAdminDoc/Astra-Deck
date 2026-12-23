@@ -18971,19 +18971,17 @@ __astraDeckRegistry["features/settings-panel/index.js"] = function (globalThis, 
 				select.value = String(value ?? '');
 				return fire(select, 'input');
 			}
+			const fireExact = (control, shown) => {
+				control.dataset.ytkitPendingValue = String(value ?? '');
+				control.value = shown;
+				fire(control, 'input');
+				delete control.dataset.ytkitPendingValue;
+				return control;
+			};
 			const range = byId('ytkit-range-');
-			if (range) {
-				range.value = String(value);
-				return fire(range, 'input');
-			}
+			if (range) return fireExact(range, String(value));
 			const color = byId('ytkit-color-');
-			if (color) {
-				color.dataset.ytkitPendingValue = String(value ?? '');
-				color.value = value || '#3b82f6';
-				fire(color, 'input');
-				delete color.dataset.ytkitPendingValue;
-				return color;
-			}
+			if (color) return fireExact(color, value || '#3b82f6');
 			const text = byId('ytkit-input-');
 			if (text) {
 				text.value = String(value ?? '');
@@ -19185,6 +19183,16 @@ async function toggleSettingsPanel(force) {
 function countEnabledToggleFeatures(features) {
 		return (features || []).filter((feature) => isBooleanFeature(feature) && appState.settings[feature.id]).length;
 	}
+function settingTakesText(text, feature) {
+		const schemaEntry = globalThis.__YTKIT_SETTINGS_SCHEMA__?.findSettingEntry?.(feature.settingKey || feature.id);
+		const policy = globalThis.YTKitCore?.createPolicyProfile?.();
+		return !schemaEntry || !policy || policy.isSettingValueValid(text, schemaEntry);
+	}
+function textToSave(box, feature) {
+		if (settingTakesText(box.value, feature)) return box.value;
+		const trimmed = box.value.replace(/^[\s,]+|[\s,]+$/g, '');
+		return settingTakesText(trimmed, feature) ? trimmed : box.value;
+	}
 function refusedText(box, feature) {
 		if (box.dataset.ytkitDriven === 'true') return '';
 		const key = feature.settingKey || feature.id;
@@ -19192,9 +19200,7 @@ function refusedText(box, feature) {
 		const known = unusable(String(appState.settings[key] ?? ''));
 		const entry = unusable(box.value).find((part) => !known.includes(part));
 		if (entry) return entry.trim();
-		const schemaEntry = globalThis.__YTKIT_SETTINGS_SCHEMA__?.findSettingEntry?.(key);
-		const policy = globalThis.YTKitCore?.createPolicyProfile?.();
-		return schemaEntry && policy && !policy.isSettingValueValid(box.value, schemaEntry) ? box.value.trim() : '';
+		return settingTakesText(textToSave(box, feature), feature) ? '' : box.value.trim();
 	}
 function textBeforeRefused(box, entry) {
 		const texts = box._ytkitGoodTexts;
@@ -21656,9 +21662,10 @@ function buildSettingsPanel() {
 				if (select) select.value = String(value ?? '');
 				const range = document.getElementById(`ytkit-range-${feature.id}`);
 				if (range) {
-					range.value = value ?? range.min;
+					const shown = value ?? range.min;
+					range.value = shown;
 					const display = range.parentElement?.querySelector('.ytkit-range-value');
-					if (display) display.textContent = feature.formatValue ? feature.formatValue(range.value) : range.value;
+					if (display) display.textContent = feature.formatValue ? feature.formatValue(shown) : shown;
 				}
 				const color = document.getElementById(`ytkit-color-${feature.id}`);
 				if (color) color.value = value || '#3b82f6';
@@ -22438,6 +22445,8 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 				if (refused && document.activeElement === textarea) return;
 				if (refused && textarea._ytkitGoodTexts) textarea.value = textBeforeRefused(textarea, refused);
 				delete textarea._ytkitGoodTexts;
+				const kept = textToSave(textarea, f);
+				if (textarea.value !== kept) textarea.value = kept;
 				showRefusedText(textarea, f, refused, true);
 				const nextValue = textarea.value;
 				appState.settings[key] = nextValue;
@@ -23432,7 +23441,7 @@ function attachUIEventListeners() {
 				const feature = getFeatureById(featureId);
 				const key = feature?.settingKey || featureId;
 				if (feature && !acceptTypedText(e.target, feature)) return;
-				appState.settings[key] = e.target.value;
+				appState.settings[key] = feature ? textToSave(e.target, feature) : e.target.value;
 				settingsManager.save(appState.settings);
 				setPanelStatus(t('settingsValueSavedTpl', '{name} saved.')
 					.replace('{name}', () => getFeatureName(feature) || t('settingsTextSettingFallback', 'Text setting')), 'success');
@@ -23512,8 +23521,12 @@ function attachUIEventListeners() {
 				const featureId = card.dataset.featureId;
 				const feature = getFeatureById(featureId);
 				const settingKey = feature?.settingKey || featureId;
-				const val = parseFloat(e.target.value);
+				const pending = e.target.dataset.ytkitPendingValue;
+				delete e.target.dataset.ytkitPendingValue;
+				const val = parseFloat(pending ?? e.target.value);
 				appState.settings[settingKey] = val;
+				const valueLabel = card.querySelector('.ytkit-range-value');
+				if (valueLabel) valueLabel.textContent = feature?.formatValue ? feature.formatValue(val) : val;
 				settingsManager.save(appState.settings);
 				setPanelStatus(t('settingsValueSavedTpl', '{name} saved.')
 					.replace('{name}', () => getFeatureName(feature) || t('settingsRangeSettingFallback', 'Range setting')), 'success');
