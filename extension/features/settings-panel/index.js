@@ -1079,6 +1079,14 @@ html:not([dark]) .ytkit-feature-card--degraded .ytkit-feature-badge[data-tone="w
     border-color: #f87171;
 }
 
+.ytkit-input-hint {
+    margin: 6px 0 0;
+    color: var(--ytkit-text-primary);
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
 .ytkit-profiles__status,
 .ytkit-profiles__hint {
     margin: 0;
@@ -1973,6 +1981,72 @@ async function toggleSettingsPanel(force) {
 
 function countEnabledToggleFeatures(features) {
         return (features || []).filter((feature) => isBooleanFeature(feature) && appState.settings[feature.id]).length;
+    }
+
+// The part of a text box its setting can't use, or '' when all of it counts.
+// Such text used to be saved and then quietly ignored. Anything already in the
+// saved text is let through, so an old bad line can't block a new good one.
+function refusedText(box, feature) {
+        if (box.dataset.ytkitDriven === 'true') return '';
+        const key = feature.settingKey || feature.id;
+        const unusable = (text) => feature.unusableEntries?.(text) || [];
+        const known = unusable(String(appState.settings[key] ?? ''));
+        const entry = unusable(box.value).find((part) => !known.includes(part));
+        if (entry) return entry.trim();
+        const schemaEntry = globalThis.__YTKIT_SETTINGS_SCHEMA__?.findSettingEntry?.(key);
+        const policy = globalThis.YTKitCore?.createPolicyProfile?.();
+        return schemaEntry && policy && !policy.isSettingValueValid(box.value, schemaEntry) ? box.value.trim() : '';
+    }
+
+// What the box held before its refused part was begun. The last good text can
+// end in half of that part ("spa" on the way to "spanish"), so this goes back
+// past every text that differs only there.
+function textBeforeRefused(box, entry) {
+        const texts = box._ytkitGoodTexts;
+        const start = box.value.lastIndexOf(entry);
+        if (start < 0) return texts.at(-1);
+        const before = box.value.slice(0, start);
+        const after = box.value.slice(start + entry.length);
+        const sameSpot = (text) => text.length >= before.length + after.length
+            && text.startsWith(before) && text.endsWith(after)
+            && !/[\n,]/.test(text.slice(before.length, text.length - after.length));
+        let index = texts.length - 1;
+        while (index > 0 && sameSpot(texts[index]) && sameSpot(texts[index - 1])) index -= 1;
+        return texts[index];
+    }
+
+// Typing gets a moment to finish before it's called wrong; leaving the box
+// puts the last good text back and says what wasn't kept.
+function showRefusedText(box, feature, entry, leaving = false) {
+        const hint = document.getElementById(`ytkit-input-hint-${feature.id}`);
+        if (!hint) return;
+        clearTimeout(box._ytkitRefusedTimer);
+        const show = () => {
+            if (entry && !leaving) box.setAttribute('aria-invalid', 'true');
+            else box.removeAttribute('aria-invalid');
+            hint.hidden = !entry;
+            const shown = entry.length > 60 ? `${entry.slice(0, 60)}…` : entry;
+            hint.textContent = !entry ? '' : (leaving
+                ? t('settingsTextNotSavedTpl', '“{entry}” wasn\'t saved. {format}')
+                : t('settingsTextRefusedTpl', '“{entry}” won\'t work here. {format}'))
+                .replace('{entry}', () => shown)
+                .replace('{format}', () => feature.textFormat || '');
+        };
+        if (!entry || leaving) show();
+        else box._ytkitRefusedTimer = setTimeout(show, 700);
+    }
+
+// Whether typed text can be saved. The box keeps every good text since it was
+// entered, the saved one first, for textBeforeRefused.
+function acceptTypedText(box, feature) {
+        const key = feature.settingKey || feature.id;
+        const texts = box._ytkitGoodTexts ||= [String(appState.settings[key] ?? '')];
+        const refused = refusedText(box, feature);
+        showRefusedText(box, feature, refused);
+        if (refused) return false;
+        texts.push(box.value);
+        if (texts.length > 500) texts.splice(1, 1);
+        return true;
     }
 
 function setPanelStatus(message, tone = 'idle') {
@@ -5704,15 +5778,26 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
                 textarea.maxLength = textareaEntry.maxLength;
             }
             textarea.value = appState.settings[f.settingKey || f.id] ?? '';
+            const hint = document.createElement('p');
+            hint.className = 'ytkit-input-hint';
+            hint.id = `ytkit-input-hint-${f.id}`;
+            hint.setAttribute('role', 'alert');
+            hint.hidden = true;
+            textarea.setAttribute('aria-describedby', hint.id);
             // Auto-save on blur for textarea features
             textarea.addEventListener('blur', () => {
                 const key = f.settingKey || f.id;
+                const refused = refusedText(textarea, f);
+                if (refused && textarea._ytkitGoodTexts) textarea.value = textBeforeRefused(textarea, refused);
+                delete textarea._ytkitGoodTexts;
+                showRefusedText(textarea, f, refused, true);
                 const nextValue = textarea.value;
                 appState.settings[key] = nextValue;
                 settingsManager.save(appState.settings);
                 document.dispatchEvent(new CustomEvent('ytkit-settings-changed', { detail: { key } }));
             });
             fieldShell.appendChild(textarea);
+            fieldShell.appendChild(hint);
 
             card.appendChild(fieldShell);
         } else if (f.type === 'select') {
@@ -6870,6 +6955,7 @@ function attachUIEventListeners() {
                 const featureId = card.dataset.featureId;
                 const feature = getFeatureById(featureId);
                 const key = feature?.settingKey || featureId;
+                if (feature && !acceptTypedText(e.target, feature)) return;
                 appState.settings[key] = e.target.value;
                 settingsManager.save(appState.settings);
                 setPanelStatus(t('settingsValueSavedTpl', '{name} saved.')

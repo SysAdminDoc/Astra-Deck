@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "YouTube 再生チェック"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "UC で始まるチャンネル ID か /channel/ のリンクを使います。"
+  },
   "astraContextCopyCardUrl": {
     "message": "カードの URL をコピー"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} のブロックを解除しました"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "@ハンドル、チャンネル ID、またはチャンネルのリンクを使います。"
+  },
   "commentCreatorBadge": {
     "message": "投稿者"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@チャンネル名\nスパム語句\n!これを残す"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "/ で始まるルールは、/無料 プレゼント/i のように / で閉じます。カンマと、繰り返しの中の繰り返しは使えません。"
+  },
   "commentHeatLikesTplOne": {
     "message": "高評価 {count} 件"
   },
   "commentHeatLikesTplOther": {
     "message": "高評価 {count} 件"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "en、es、pt-BR のような言語コードを使います。"
   },
   "commentNavAria": {
     "message": "コメントスレッドナビゲーター"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "設定を開く"
   },
+  "quickLinksTextFormat": {
+    "message": "各行は「名前 | アドレス」の形で書きます。アドレスは /feed/history のようなパスか、YouTube の完全なリンクです。"
+  },
   "quickLinksUrlAria": {
     "message": "ランチャーリンクのリンク先"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "インポートに失敗しました。有効な YouTube Takeout の視聴履歴 JSON ファイルを選択してください。"
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "「{entry}」は保存されませんでした。{format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "「{entry}」はここでは使えません。{format}"
   },
   "settingsTextSettingFallback": {
     "message": "テキスト設定"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "スキャン中…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "英字、数字、_ のフラグ名を使います。先頭に - を付けると、そのフラグはオンのままになります。"
   },
   "watchTimeReset": {
     "message": "合計をリセット"

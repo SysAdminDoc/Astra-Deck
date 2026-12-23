@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "فحص تشغيل YouTube"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "استخدم معرّف قناة يبدأ بـ UC أو رابط /channel/."
+  },
   "astraContextCopyCardUrl": {
     "message": "نسخ رابط البطاقة"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "تم إلغاء حظر {author}"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "استخدم ‎@المعرّف أو معرّف القناة أو رابطها."
+  },
   "commentCreatorBadge": {
     "message": "الناشر"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@اسم-القناة\nعبارة مزعجة\n!احتفظ بهذا"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "القاعدة التي تبدأ بـ / تحتاج إلى / في آخرها، مثل /هدية مجانية/i. الفواصل والتكرار داخل التكرار لا يعملان."
+  },
   "commentHeatLikesTplOne": {
     "message": "إعجاب واحد ({count})"
   },
   "commentHeatLikesTplOther": {
     "message": "{count} إعجاب"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "استخدم رموز اللغات مثل en أو es أو pt-BR."
   },
   "commentNavAria": {
     "message": "متصفح سلاسل التعليقات"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "فتح الإعدادات"
   },
+  "quickLinksTextFormat": {
+    "message": "اكتب كل سطر بالشكل: الاسم | العنوان، والعنوان مسار مثل /feed/history أو رابط YouTube كامل."
+  },
   "quickLinksUrlAria": {
     "message": "وجهة رابط المُشغّل"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "فشل الاستيراد. اختر ملف JSON صالحاً لسجل المشاهدة من YouTube Takeout."
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "لم يُحفظ «{entry}». {format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "«{entry}» لا يصلح هنا. {format}"
   },
   "settingsTextSettingFallback": {
     "message": "إعداد نصي"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "جارٍ الفحص…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "استخدم أسماء أعلام من حروف وأرقام و_، وضع - في البداية لإبقاء العلم مفعّلاً."
   },
   "watchTimeReset": {
     "message": "إعادة ضبط المجاميع"

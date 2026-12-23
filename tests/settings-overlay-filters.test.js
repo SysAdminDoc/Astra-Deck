@@ -599,6 +599,32 @@ test('an outside settings change draws "no override" as the default swatch, not 
     assert.equal(color.value, '#00ff00', 'a real colour still lands');
 });
 
+test('a settings echo leaves a text box alone while it is being typed in', () => {
+    const { loadDeclarations } = require('./helpers/monolith');
+    const input = { value: 'en, es, spanish', _ytkitGoodTexts: ['en', 'en, es, sp'] };
+    const card = {
+        dataset: { featureId: 'commentLanguageAllowlist' },
+        classList: { toggle() {}, contains: () => false },
+        querySelector: (selector) => (selector === '.ytkit-input' ? input : null)
+    };
+    const settings = { commentLanguageAllowlist: 'en, es, sp' };
+    const { syncSettingsPanelControls } = loadDeclarations(['syncSettingsPanelControls'], {
+        document: {
+            querySelectorAll: (selector) => (selector === '.ytkit-feature-card[data-feature-id]' ? [card] : []),
+            querySelector: () => null
+        },
+        getFeatureById: (id) => ({ id }),
+        getFeatureSettingKey: (feature) => feature.settingKey || feature.id,
+        appState: { settings }
+    });
+    syncSettingsPanelControls();
+    assert.equal(input.value, 'en, es, spanish');
+    delete input._ytkitGoodTexts;
+    settings.commentLanguageAllowlist = 'fr';
+    syncSettingsPanelControls();
+    assert.equal(input.value, 'fr', 'a change from elsewhere still lands in a box nobody is typing in');
+});
+
 test('focus stays on the card, or moves to the Changed filter when the card has left it', async () => {
     for (const [visible, expected] of [[true, 'ytkit-toggle-alpha'], [false, 'ytkit-search-changed']]) {
         await withReset({

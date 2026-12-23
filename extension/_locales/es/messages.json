@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "Comprobación de reproducción de YouTube"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "Usa un ID de canal que empiece por UC o un enlace /channel/."
+  },
   "astraContextCopyCardUrl": {
     "message": "Copiar URL de la tarjeta"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} desbloqueado"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "Usa un @identificador, un ID de canal o un enlace al canal."
+  },
   "commentCreatorBadge": {
     "message": "OP"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@nombre-canal\nfrase de spam\n!conservar esto"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "Una regla que empieza por / necesita otra / al final, como /regalo gratis/i. No valen las comas ni las repeticiones dentro de repeticiones."
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} Me gusta"
   },
   "commentHeatLikesTplOther": {
     "message": "{count} Me gusta"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "Usa códigos de idioma como en, es o pt-BR."
   },
   "commentNavAria": {
     "message": "Navegador de hilos de comentarios"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "Abrir configuración"
   },
+  "quickLinksTextFormat": {
+    "message": "Escribe cada línea como Nombre | dirección, con una ruta como /feed/history o un enlace completo de YouTube."
+  },
   "quickLinksUrlAria": {
     "message": "Destino del enlace del lanzador"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "Error al importar. Elige un archivo JSON válido del historial de reproducción de YouTube Takeout."
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "«{entry}» no se guardó. {format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "«{entry}» no sirve aquí. {format}"
   },
   "settingsTextSettingFallback": {
     "message": "Opción de texto"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "Analizando…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "Usa nombres de indicadores con letras, números y _. Un - delante deja uno activado."
   },
   "watchTimeReset": {
     "message": "Poner a cero"

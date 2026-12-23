@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "Vérification de la lecture YouTube"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "Utilisez un ID de chaîne qui commence par UC, ou un lien /channel/."
+  },
   "astraContextCopyCardUrl": {
     "message": "Copier l’URL de la carte"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} débloqué"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "Utilisez un @identifiant, un ID de chaîne ou un lien de chaîne."
+  },
   "commentCreatorBadge": {
     "message": "OP"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@nom-chaine\nphrase de spam\n!garder ceci"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "Une règle qui commence par / doit se terminer par /, comme /cadeau gratuit/i. Les virgules et les répétitions imbriquées ne fonctionnent pas."
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} j’aime"
   },
   "commentHeatLikesTplOther": {
     "message": "{count} j’aime"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "Utilisez des codes de langue comme en, es ou pt-BR."
   },
   "commentNavAria": {
     "message": "Navigateur des fils de commentaires"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "Ouvrir les paramètres"
   },
+  "quickLinksTextFormat": {
+    "message": "Écrivez chaque ligne sous la forme Nom | adresse, avec un chemin comme /feed/history ou un lien YouTube complet."
+  },
   "quickLinksUrlAria": {
     "message": "Destination du lien du lanceur"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "Échec de l’importation. Choisissez un fichier JSON d’historique de visionnage YouTube Takeout valide."
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "« {entry} » n'a pas été enregistré. {format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "« {entry} » ne fonctionne pas ici. {format}"
   },
   "settingsTextSettingFallback": {
     "message": "Paramètre texte"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "Analyse…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "Utilisez des noms d'indicateurs faits de lettres, de chiffres et de _. Un - devant en laisse un activé."
   },
   "watchTimeReset": {
     "message": "Remettre à zéro"

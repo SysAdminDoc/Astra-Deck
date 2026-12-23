@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "Проверка воспроизведения YouTube"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "Используйте ID канала, который начинается с UC, или ссылку /channel/."
+  },
   "astraContextCopyCardUrl": {
     "message": "Копировать URL карточки"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} разблокирован"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "Используйте @псевдоним, ID канала или ссылку на канал."
+  },
   "commentCreatorBadge": {
     "message": "Автор"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@имя-канала\nспам-фраза\n!оставить это"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "Правило, которое начинается с /, должно заканчиваться на /, например /бесплатный подарок/i. Запятые и повторы внутри повторов не работают."
+  },
   "commentHeatLikesTplOne": {
     "message": "Лайков: {count}"
   },
   "commentHeatLikesTplOther": {
     "message": "Лайков: {count}"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "Используйте коды языков, например en, es или pt-BR."
   },
   "commentNavAria": {
     "message": "Навигатор по веткам комментариев"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "Открыть настройки"
   },
+  "quickLinksTextFormat": {
+    "message": "Пишите каждую строку в виде «Название | адрес»: путь вроде /feed/history или полная ссылка на YouTube."
+  },
   "quickLinksUrlAria": {
     "message": "Адрес ссылки запуска"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "Не удалось импортировать. Выберите корректный JSON-файл истории просмотров YouTube Takeout."
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "«{entry}» не сохранено. {format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "«{entry}» здесь не подойдёт. {format}"
   },
   "settingsTextSettingFallback": {
     "message": "Текстовая настройка"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "Сканирование…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "Используйте имена флагов из букв, цифр и _. Знак - впереди оставляет флаг включённым."
   },
   "watchTimeReset": {
     "message": "Сбросить счёт"

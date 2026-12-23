@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "YouTube 播放检查"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "请使用以 UC 开头的频道 ID 或 /channel/ 链接。"
+  },
   "astraContextCopyCardUrl": {
     "message": "复制卡片链接"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "已取消屏蔽 {author}"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "请使用 @标识名、频道 ID 或频道链接。"
+  },
   "commentCreatorBadge": {
     "message": "作者"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@频道名称\n垃圾短语\n!保留此项"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "以 / 开头的规则需要以 / 结尾，例如 /免费 礼物/i。逗号和嵌套重复不能用。"
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} 个赞"
   },
   "commentHeatLikesTplOther": {
     "message": "{count} 个赞"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "请使用 en、es 或 pt-BR 这样的语言代码。"
   },
   "commentNavAria": {
     "message": "评论讨论串导航器"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "打开设置"
   },
+  "quickLinksTextFormat": {
+    "message": "每行写成“名称 | 地址”，地址可以是 /feed/history 这样的路径或完整的 YouTube 链接。"
+  },
   "quickLinksUrlAria": {
     "message": "启动器链接目标"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "导入失败。请选择有效的 YouTube Takeout 观看历史 JSON 文件。"
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "“{entry}”没有保存。{format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "“{entry}”在这里不能用。{format}"
   },
   "settingsTextSettingFallback": {
     "message": "文本设置"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "正在扫描…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "请使用由字母、数字和 _ 组成的标志名，前面加 - 表示保持开启。"
   },
   "watchTimeReset": {
     "message": "重置统计"

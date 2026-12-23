@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "YouTube playback check"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "Use a channel ID that starts with UC, or a /channel/ link."
+  },
   "astraContextCopyCardUrl": {
     "message": "Copy card URL"
   },
@@ -695,6 +698,9 @@
     "message": "Unblocked {author}",
     "description": "Toast after undoing a block. {author} is the author's handle."
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "Use an @handle, a channel ID or a channel link."
+  },
   "commentCreatorBadge": {
     "message": "OP"
   },
@@ -740,6 +746,9 @@
   "commentFilterRulesPlaceholder": {
     "message": "@channel-name\nspam phrase\n!keep this"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "A rule that starts with / needs a closing /, like /free gift/i. Commas and repeats inside repeats don't work."
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} like",
     "description": "Comment heat indicator tooltip for a comment with one like"
@@ -747,6 +756,9 @@
   "commentHeatLikesTplOther": {
     "message": "{count} likes",
     "description": "Comment heat indicator tooltip for any other number of likes"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "Use language codes like en, es or pt-BR."
   },
   "commentNavAria": {
     "message": "Comment thread navigator"
@@ -6731,6 +6743,9 @@
   "quickLinksSettingsTitle": {
     "message": "Open settings"
   },
+  "quickLinksTextFormat": {
+    "message": "Write each line as Label | address, with a path like /feed/history or a full YouTube link."
+  },
   "quickLinksUrlAria": {
     "message": "Launcher link destination"
   },
@@ -7860,6 +7875,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "Import failed. Choose a valid YouTube Takeout watch-history JSON file."
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "“{entry}” wasn't saved. {format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "“{entry}” won't work here. {format}"
   },
   "settingsTextSettingFallback": {
     "message": "Text setting",
@@ -11457,6 +11478,9 @@
   },
   "watchLaterScanning": {
     "message": "Scanning…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "Use flag names made of letters, numbers and _, with - in front to leave one on."
   },
   "watchTimeReset": {
     "message": "Reset totals"

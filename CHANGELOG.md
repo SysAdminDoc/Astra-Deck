@@ -75,6 +75,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - On the welcome card, the Recommended badge no longer covers the title in German, and Arabic text lines up on the right.
 - The popup and side panel show settings by the same translated names as the main panel. They used to make a name up from the English storage key.
 - In a narrow window, the settings search box no longer covers the panel's title, and sidebar names no longer split in the middle of a word.
+- Text boxes in the settings panel (quick links, comment filter rules, comment languages, channel lists and the watch page layout list) used to accept a line they couldn't use, say it was saved, and then ignore it. Now the box turns red, says what it expects, and goes back to your last good text when you leave it.
 
 ### Changed
 

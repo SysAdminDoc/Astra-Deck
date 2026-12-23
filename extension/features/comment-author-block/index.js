@@ -585,6 +585,10 @@
             parentId: 'commentAuthorBlock',
             type: 'textarea',
             settingKey: SETTING_KEY,
+            textFormat: t('commentBlockedAuthorsTextFormat', 'Use an @handle, a channel ID or a channel link.'),
+            // A line that starts with # is a note.
+            unusableEntries: (text) => text.split(/\r?\n/)
+                .filter((line) => line.trim() && !line.trim().startsWith('#') && !normalizeBlockedAuthor(line)),
             // i18n-static: example list entries (a handle and a channel id), not prose
             placeholder: '@handle\nUCxxxxxxxxxxxxxxxxxxxxxx',
             dependsOn: 'commentAuthorBlock',

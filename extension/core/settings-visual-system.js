@@ -1216,6 +1216,10 @@
             box-shadow: inset 0 0 0 1px var(--ytkit-v3-control-stroke) !important;
         }
 
+        #ytkit-settings-panel .ytkit-input[aria-invalid="true"] {
+            box-shadow: inset 0 0 0 2px var(--ytkit-v3-danger) !important;
+        }
+
         #ytkit-settings-panel .ytkit-sub-features {
             display: block !important;
             margin-block: 0 8px !important;

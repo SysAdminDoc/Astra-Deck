@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "Verificação de reprodução do YouTube"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "Use um ID de canal que comece com UC ou um link /channel/."
+  },
   "astraContextCopyCardUrl": {
     "message": "Copiar URL do cartão"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} desbloqueado"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "Use um @identificador, um ID de canal ou um link do canal."
+  },
   "commentCreatorBadge": {
     "message": "OP"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@nome-do-canal\nfrase de spam\n!manter isto"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "Uma regra que começa com / precisa de outra / no fim, como /brinde grátis/i. Vírgulas e repetições dentro de repetições não funcionam."
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} curtida"
   },
   "commentHeatLikesTplOther": {
     "message": "{count} curtidas"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "Use códigos de idioma como en, es ou pt-BR."
   },
   "commentNavAria": {
     "message": "Navegador de conversas dos comentários"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "Abrir configurações"
   },
+  "quickLinksTextFormat": {
+    "message": "Escreva cada linha como Nome | endereço, com um caminho como /feed/history ou um link completo do YouTube."
+  },
   "quickLinksUrlAria": {
     "message": "Destino do link do launcher"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "Falha na importação. Escolha um arquivo JSON válido de histórico de exibição do YouTube Takeout."
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "“{entry}” não foi salvo. {format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "“{entry}” não funciona aqui. {format}"
   },
   "settingsTextSettingFallback": {
     "message": "Configuração de texto"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "Verificando…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "Use nomes de flags com letras, números e _. Um - na frente deixa a flag ligada."
   },
   "watchTimeReset": {
     "message": "Zerar totais"

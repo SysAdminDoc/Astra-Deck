@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Make panel text boxes refuse bad values out loud
-  Why: A mistyped value is saved and then silently ignored.
-  Evidence: `extension/features/settings-panel/index.js:5614-5640` skips `isSettingValueValid` (`extension/core/policy-profile.js:258`).
-  Touches: `extension/features/settings-panel/index.js`, 11 locales, a new test.
-  Acceptance: A bad value isn't saved, the box is marked invalid for screen readers with a hint that shows the expected format, and leaving the box restores the last good value.
-  Complexity: S
-
 - [ ] P1: Keep the transcript on the line being spoken
   Why: The highlight walks off the bottom of the panel on any video longer than a screenful.
   Evidence: `_syncActiveCue` at `extension/ytkit.js:21788-21832` highlights and never scrolls. Obsidian Web Clipper follows playback and shows a way back after you scroll.

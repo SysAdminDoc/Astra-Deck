@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "Controllo riproduzione YouTube"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "Usa un ID canale che inizia con UC o un link /channel/."
+  },
   "astraContextCopyCardUrl": {
     "message": "Copia URL della scheda"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} sbloccato"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "Usa un @handle, un ID canale o un link al canale."
+  },
   "commentCreatorBadge": {
     "message": "OP"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@nome-canale\nfrase spam\n!mantieni questo"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "Una regola che inizia con / deve chiudersi con /, come /regalo gratis/i. Le virgole e le ripetizioni dentro altre ripetizioni non funzionano."
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} Mi piace"
   },
   "commentHeatLikesTplOther": {
     "message": "{count} Mi piace"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "Usa codici lingua come en, es o pt-BR."
   },
   "commentNavAria": {
     "message": "Navigatore dei thread dei commenti"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "Apri impostazioni"
   },
+  "quickLinksTextFormat": {
+    "message": "Scrivi ogni riga come Nome | indirizzo, con un percorso come /feed/history o un link YouTube completo."
+  },
   "quickLinksUrlAria": {
     "message": "Destinazione del link del launcher"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "Importazione non riuscita. Scegli un file JSON valido della cronologia di visione di YouTube Takeout."
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "«{entry}» non è stato salvato. {format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "«{entry}» qui non funziona. {format}"
   },
   "settingsTextSettingFallback": {
     "message": "Impostazione di testo"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "Scansione…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "Usa nomi di flag fatti di lettere, numeri e _. Un - davanti ne lascia uno attivo."
   },
   "watchTimeReset": {
     "message": "Azzera i totali"

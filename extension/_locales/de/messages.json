@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "YouTube-Wiedergabeprüfung"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "Verwenden Sie eine Kanal-ID, die mit UC beginnt, oder einen /channel/-Link."
+  },
   "astraContextCopyCardUrl": {
     "message": "Karten-URL kopieren"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author} freigegeben"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "Verwenden Sie ein @Handle, eine Kanal-ID oder einen Kanal-Link."
+  },
   "commentCreatorBadge": {
     "message": "OP"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@kanalname\nSpam-Begriff\n!dies behalten"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "Eine Regel, die mit / beginnt, braucht ein schließendes /, zum Beispiel /gratis geschenk/i. Kommas und Wiederholungen in Wiederholungen funktionieren nicht."
+  },
   "commentHeatLikesTplOne": {
     "message": "{count} Like"
   },
   "commentHeatLikesTplOther": {
     "message": "{count} Likes"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "Verwenden Sie Sprachcodes wie en, es oder pt-BR."
   },
   "commentNavAria": {
     "message": "Navigator für Kommentar-Threads"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "Einstellungen öffnen"
   },
+  "quickLinksTextFormat": {
+    "message": "Schreiben Sie jede Zeile als Name | Adresse, mit einem Pfad wie /feed/history oder einem vollständigen YouTube-Link."
+  },
   "quickLinksUrlAria": {
     "message": "Ziel des Launcher-Links"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "Import fehlgeschlagen. Wählen Sie eine gültige JSON-Datei mit dem YouTube-Takeout-Wiedergabeverlauf."
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "„{entry}“ wurde nicht gespeichert. {format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "„{entry}“ funktioniert hier nicht. {format}"
   },
   "settingsTextSettingFallback": {
     "message": "Texteinstellung"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "Wird gescannt…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "Verwenden Sie Flag-Namen aus Buchstaben, Ziffern und _. Ein - davor lässt ein Flag an."
   },
   "watchTimeReset": {
     "message": "Zeiten zurücksetzen"

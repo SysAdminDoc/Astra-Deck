@@ -206,6 +206,9 @@
   "antiAdblockTitle": {
     "message": "YouTube 재생 확인"
   },
+  "antiTranslateChannelExceptionsTextFormat": {
+    "message": "UC로 시작하는 채널 ID나 /channel/ 링크를 쓰세요."
+  },
   "astraContextCopyCardUrl": {
     "message": "카드 URL 복사"
   },
@@ -690,6 +693,9 @@
   "commentBlockUndoneTpl": {
     "message": "{author}님의 차단을 해제했습니다"
   },
+  "commentBlockedAuthorsTextFormat": {
+    "message": "@핸들, 채널 ID 또는 채널 링크를 쓰세요."
+  },
   "commentCreatorBadge": {
     "message": "작성자"
   },
@@ -735,11 +741,17 @@
   "commentFilterRulesPlaceholder": {
     "message": "@채널이름\n스팸 문구\n!이 항목 유지"
   },
+  "commentFilterRulesTextFormat": {
+    "message": "/로 시작하는 규칙은 /무료 선물/i처럼 /로 닫아야 합니다. 쉼표와 반복 안의 반복은 쓸 수 없습니다."
+  },
   "commentHeatLikesTplOne": {
     "message": "좋아요 {count}개"
   },
   "commentHeatLikesTplOther": {
     "message": "좋아요 {count}개"
+  },
+  "commentLanguageAllowlistTextFormat": {
+    "message": "en, es, pt-BR 같은 언어 코드를 쓰세요."
   },
   "commentNavAria": {
     "message": "댓글 스레드 네비게이터"
@@ -6703,6 +6715,9 @@
   "quickLinksSettingsTitle": {
     "message": "설정 열기"
   },
+  "quickLinksTextFormat": {
+    "message": "각 줄은 이름 | 주소 형식으로 쓰세요. 주소는 /feed/history 같은 경로나 전체 YouTube 링크입니다."
+  },
   "quickLinksUrlAria": {
     "message": "런처 링크 대상"
   },
@@ -7811,6 +7826,12 @@
   },
   "settingsTakeoutImportInvalid": {
     "message": "가져오기에 실패했습니다. 올바른 YouTube Takeout 시청 기록 JSON 파일을 선택하세요."
+  },
+  "settingsTextNotSavedTpl": {
+    "message": "“{entry}”은(는) 저장되지 않았습니다. {format}"
+  },
+  "settingsTextRefusedTpl": {
+    "message": "여기에는 “{entry}”을(를) 쓸 수 없습니다. {format}"
   },
   "settingsTextSettingFallback": {
     "message": "텍스트 설정"
@@ -11337,6 +11358,9 @@
   },
   "watchLaterScanning": {
     "message": "검색 중…"
+  },
+  "watchLayoutFlagsTextFormat": {
+    "message": "영문자, 숫자, _로 된 플래그 이름을 쓰세요. 앞에 -를 붙이면 그 플래그는 켜진 채로 둡니다."
   },
   "watchTimeReset": {
     "message": "합계 초기화"

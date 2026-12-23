@@ -472,6 +472,9 @@
             // i18n-static: an example channel id, not prose
             placeholder: 'UCxxxxxxxxxxxxxxxxxxxxxx',
             settingKey: 'antiTranslateChannelExceptions',
+            textFormat: t('antiTranslateChannelExceptionsTextFormat', 'Use a channel ID that starts with UC, or a /channel/ link.'),
+            unusableEntries: (text) => text.split(/[\n,]+/).map((entry) => entry.trim())
+                .filter((entry) => entry && parseChannelExceptions && !parseChannelExceptions(entry).length),
             dependsOn: 'antiTranslate',
             init() { /* the parent reads the list on every pass */ },
             destroy() { /* textarea, no runtime side effects of its own */ }

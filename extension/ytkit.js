@@ -7591,8 +7591,10 @@ const STORAGE_KEYS = Object.freeze({
                 }
             }
 
+            // Not a box with typing in progress: it can hold text that isn't
+            // saved yet, and this runs on the echo of its own last save.
             const input = card.querySelector('.ytkit-input');
-            if (input) {
+            if (input && !input._ytkitGoodTexts) {
                 const nextValue = appState.settings[getFeatureSettingKey(feature)] ?? '';
                 if (input.value !== nextValue) input.value = nextValue;
             }
@@ -16398,17 +16400,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 parentEl._ytkitQlDocClick = docClickHandler;
                 this._syncLauncherChrome(parentEl);
             },
+            _parseItem(line) {
+                const sep = line.indexOf('|');
+                if (sep === -1) return null;
+                const text = line.substring(0, sep).trim();
+                const url = this._normalizeQuickLinkUrl(line.substring(sep + 1));
+                if (!text || !url) return null;
+                const icon = this._iconMap[url] || this._iconMap['_default'];
+                return { text, url, icon };
+            },
             _parseItems() {
                 const raw = appState.settings.quickLinkItems || '';
-                const items = raw.split('\n').map(line => {
-                    const sep = line.indexOf('|');
-                    if (sep === -1) return null;
-                    const text = line.substring(0, sep).trim();
-                    const url = this._normalizeQuickLinkUrl(line.substring(sep + 1));
-                    if (!text || !url) return null;
-                    const icon = this._iconMap[url] || this._iconMap['_default'];
-                    return { text, url, icon };
-                }).filter(Boolean);
+                const items = raw.split('\n').map((line) => this._parseItem(line)).filter(Boolean);
                 // v4.47.0: cap at _QL_MAX_ITEMS so a stored list with
                 // 50 entries can't overflow the launcher dropdown. The
                 // underlying setting is left intact (a future cap-bump
@@ -17186,6 +17189,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             type: 'textarea',
             placeholder: t('quickLinksEditorPlaceholder', 'History | /feed/history\nWatch Later | /playlist?list=WL'),
             settingKey: 'quickLinkItems',
+            textFormat: t('quickLinksTextFormat', 'Write each line as Label | address, with a path like /feed/history or a full YouTube link.'),
+            unusableEntries(text) {
+                const menu = getFeatureById('quickLinkMenu');
+                return text.split('\n').filter((line) => line.trim() && !menu._parseItem(line));
+            },
             _settingsHandler: null,
             init() {
                 // Listen for setting changes to rebuild menus
@@ -35576,6 +35584,37 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 ])?.textContent || '').trim();
             },
 
+            // A /pattern/flags rule as a RegExp, or null when it can't be used.
+            _compileRegexRule(rule) {
+                const m = rule.match(/^\/(.+)\/([gimsuy]*)$/);
+                if (!m) return null;
+                // One shared ReDoS guard, from core/predicate-sandbox.js. The local copy
+                // that used to live here carried only the three flat heuristics and missed
+                // the polynomial shapes: `.*.*.*.*.*.*z` and `(a+)(a+)(a+)(a+)(a+)(a+)b`
+                // both passed it and each burned hundreds of milliseconds of main thread
+                // per test, on a pattern that can arrive from a remote filter list or a
+                // crafted settings import. The shared guard adds the length cap, the
+                // open-ended-quantifier count and the nesting-aware scan.
+                const pat = m[1];
+                // Fail closed. A second, weaker copy of the guard is the defect being
+                // fixed here: without the full nesting scan it cannot see `((ab)*)*`,
+                // and any copy drifts again. predicate-sandbox.js loads before this
+                // file in both the manifest and the userscript bundle, so its absence
+                // means the runtime is broken, not that a pattern is safe. Plain
+                // keyword filters keep working either way.
+                const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
+                if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
+                    DebugManager.log('CommentFilter', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
+                    return null;
+                }
+                // These regexes are cached and tested across every thread;
+                // global/sticky flags would leak lastIndex between threads.
+                try { return new RegExp(pat, m[2].replace(/[gy]/g, '')); } catch (e) {
+                    DebugManager.log('CommentFilter', 'Invalid regex', e.message);
+                    return null;
+                }
+            },
+
             _compileRules() {
                 const raw = (appState.settings.commentFilterRules || '').trim();
                 if (raw === this._compiledRulesSource && this._compiledRules) return this._compiledRules;
@@ -35586,32 +35625,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const rule = rawRule.trim();
                     if (!rule) continue;
                     if (rule.startsWith('/')) {
-                        const m = rule.match(/^\/(.+)\/([gimsuy]*)$/);
-                        if (!m) continue;
-                        // One shared ReDoS guard, from core/predicate-sandbox.js. The local copy
-                        // that used to live here carried only the three flat heuristics and missed
-                        // the polynomial shapes: `.*.*.*.*.*.*z` and `(a+)(a+)(a+)(a+)(a+)(a+)b`
-                        // both passed it and each burned hundreds of milliseconds of main thread
-                        // per test, on a pattern that can arrive from a remote filter list or a
-                        // crafted settings import. The shared guard adds the length cap, the
-                        // open-ended-quantifier count and the nesting-aware scan.
-                        const pat = m[1];
-                        // Fail closed. A second, weaker copy of the guard is the defect being
-                        // fixed here: without the full nesting scan it cannot see `((ab)*)*`,
-                        // and any copy drifts again. predicate-sandbox.js loads before this
-                        // file in both the manifest and the userscript bundle, so its absence
-                        // means the runtime is broken, not that a pattern is safe. Plain
-                        // keyword filters keep working either way.
-                        const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
-                        if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
-                            DebugManager.log('CommentFilter', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
-                            continue;
-                        }
-                        // These regexes are cached and tested across every thread;
-                        // global/sticky flags would leak lastIndex between threads.
-                        const regexFlags = m[2].replace(/[gy]/g, '');
-                        try { compiled.regexes.push(new RegExp(m[1], regexFlags)); }
-                        catch (e) { DebugManager.log('CommentFilter', 'Invalid regex', e.message); }
+                        const regex = this._compileRegexRule(rule);
+                        if (regex) compiled.regexes.push(regex);
                     } else if (rule.startsWith('!')) {
                         compiled.allow.push(rule.slice(1).toLowerCase());
                     } else if (rule.startsWith('@')) {
@@ -36016,6 +36031,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             settingKey: 'commentFilterRules',
             placeholder: t('commentFilterRulesPlaceholder', '@channel-name\nspam phrase\n!keep this'),
             dependsOn: 'commentFilterManager',
+            textFormat: t('commentFilterRulesTextFormat', 'A rule that starts with / needs a closing /, like /free gift/i. Commas and repeats inside repeats don\'t work.'),
+            unusableEntries(text) {
+                const filter = getFeatureById('commentFilterManager');
+                return text.split(/\r?\n|,/).map((rule) => rule.trim())
+                    .filter((rule) => rule.startsWith('/') && !filter._compileRegexRule(rule));
+            },
             init() {
                 const f = getFeatureById('commentFilterManager');
                 if (f?._initialized) f._scanAll();
@@ -36035,6 +36056,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // i18n-static: ISO 639-1 language code example
             placeholder: 'en, es, fr',
             dependsOn: 'commentFilterManager',
+            textFormat: t('commentLanguageAllowlistTextFormat', 'Use language codes like en, es or pt-BR.'),
+            unusableEntries(text) {
+                const filter = getFeatureById('commentFilterManager');
+                return text.split(/[\s,;]+/).filter((code) => code && !filter._normaliseLanguageCode(code));
+            },
             init() {
                 const f = getFeatureById('commentFilterManager');
                 if (f?._initialized) f._scheduleScan(0);

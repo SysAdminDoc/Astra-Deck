@@ -1744,6 +1744,75 @@ test('a preset names every setting it flips on its own card', async (t) => {
 
 // Results stay in their categories, so with many of them the likeliest five
 // are named above the list and take you there.
+test('a text box refuses what its setting would ignore, says why, and puts the last good text back', async () => {
+    require('../../extension/core/settings-schema');
+    const { createPolicyProfile } = require('../../extension/core/policy-profile');
+    const words = (text) => text.split(',').map((part) => part.trim()).filter(Boolean);
+    const feature = {
+        id: 'spokenIn', name: 'Spoken In', description: '', group: 'Comments', type: 'textarea',
+        settingKey: 'commentLanguageAllowlist', textFormat: 'Use codes like en.',
+        unusableEntries: (text) => words(text).filter((word) => word.length !== 2)
+    };
+    const settings = { commentLanguageAllowlist: 'en, old' };
+    const saves = [];
+    await buildRealPanel([feature], settings, {
+        core: { createPolicyProfile },
+        deps: { settingsManager: { defaults: {}, save: async (next) => { saves.push(next.commentLanguageAllowlist); return { ok: true }; } } },
+        async act(doc, runtime) {
+            runtime.attachUIEventListeners();
+            doc.body.classList.add(PANEL_OPEN_CLASS);
+            doc.dispatchEvent = () => true;
+            const box = doc.getElementById('ytkit-input-spokenIn');
+            const hint = doc.getElementById('ytkit-input-hint-spokenIn');
+            assert.equal(box.getAttribute('aria-describedby'), hint.id);
+            const type = (value) => {
+                box.value = value;
+                for (const handler of doc.listeners.get('input')) handler({ type: 'input', target: box });
+            };
+            const wait = () => new Promise((resolve) => setTimeout(resolve, 760));
+
+            type('en, old, es');
+            assert.equal(settings.commentLanguageAllowlist, 'en, old, es', 'a bad entry saved long ago doesn\'t block a new good one');
+
+            type('en, es, spanish');
+            assert.equal(settings.commentLanguageAllowlist, 'en, old, es', 'the bad text isn\'t saved');
+            assert.equal(hint.hidden, true, 'not called wrong in the middle of a word');
+            await wait();
+            assert.equal(box.getAttribute('aria-invalid'), 'true');
+            assert.equal(hint.textContent, '“spanish” won\'t work here. Use codes like en.');
+            assert.equal(hint.getAttribute('role'), 'alert');
+
+            type('en, es');
+            assert.equal(settings.commentLanguageAllowlist, 'en, es');
+            assert.deepEqual([box.getAttribute('aria-invalid'), hint.hidden], [null, true]);
+
+            for (const text of ['en, es, ', 'en, es, sp', 'en, es, spa']) type(text);
+            assert.equal(settings.commentLanguageAllowlist, 'en, es, sp', 'half an entry can pass on the way');
+            box.dispatchEvent({ type: 'blur' });
+            assert.equal(box.value, 'en, es, ', 'leaving goes back to before that entry was begun');
+            assert.equal(settings.commentLanguageAllowlist, 'en, es, ');
+            assert.deepEqual([box.getAttribute('aria-invalid'), hint.hidden, hint.textContent],
+                [null, false, '“spa” wasn\'t saved. Use codes like en.']);
+            await wait();
+            assert.equal(box.getAttribute('aria-invalid'), null, 'the pending mark went with the bad text');
+
+            // The schema's own format counts too, with no help from the feature.
+            feature.unusableEntries = undefined;
+            type('en; es');
+            box.dispatchEvent({ type: 'blur' });
+            assert.deepEqual([box.value, settings.commentLanguageAllowlist], ['en, es, ', 'en, es, ']);
+            assert.ok(saves.every((value) => !/spa|;/.test(value)));
+
+            // Changing a finished line: the line as it was comes back, with the
+            // lines added before it.
+            feature.unusableEntries = (text) => text.split('\n').filter((line) => line.includes('!'));
+            for (const text of ['en', 'en\n', 'en\nes', 'en\nes\nfr', 'en\nes!\nfr']) type(text);
+            box.dispatchEvent({ type: 'blur' });
+            assert.equal(box.value, 'en\nes\nfr');
+        }
+    });
+});
+
 test('a wide search names its best matches, and each one leads to its card', async () => {
     require('../../extension/core/settings-schema');
     const features = Array.from({ length: 7 }, (_unused, index) => ({

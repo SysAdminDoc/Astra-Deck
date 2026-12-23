@@ -5534,7 +5534,7 @@ const STORAGE_KEYS = Object.freeze({
 				}
 			}
 			const input = card.querySelector('.ytkit-input');
-			if (input) {
+			if (input && !input._ytkitGoodTexts) {
 				const nextValue = appState.settings[getFeatureSettingKey(feature)] ?? '';
 				if (input.value !== nextValue) input.value = nextValue;
 			}
@@ -9957,17 +9957,18 @@ const STORAGE_KEYS = Object.freeze({
 				parentEl._ytkitQlDocClick = docClickHandler;
 				this._syncLauncherChrome(parentEl);
 			},
+			_parseItem(line) {
+				const sep = line.indexOf('|');
+				if (sep === -1) return null;
+				const text = line.substring(0, sep).trim();
+				const url = this._normalizeQuickLinkUrl(line.substring(sep + 1));
+				if (!text || !url) return null;
+				const icon = this._iconMap[url] || this._iconMap['_default'];
+				return { text, url, icon };
+			},
 			_parseItems() {
 				const raw = appState.settings.quickLinkItems || '';
-				const items = raw.split('\n').map(line => {
-					const sep = line.indexOf('|');
-					if (sep === -1) return null;
-					const text = line.substring(0, sep).trim();
-					const url = this._normalizeQuickLinkUrl(line.substring(sep + 1));
-					if (!text || !url) return null;
-					const icon = this._iconMap[url] || this._iconMap['_default'];
-					return { text, url, icon };
-				}).filter(Boolean);
+				const items = raw.split('\n').map((line) => this._parseItem(line)).filter(Boolean);
 				if (items.length > this._QL_MAX_ITEMS) {
 					return items.slice(0, this._QL_MAX_ITEMS);
 				}
@@ -10307,6 +10308,11 @@ const STORAGE_KEYS = Object.freeze({
 			type: 'textarea',
 			placeholder: t('quickLinksEditorPlaceholder', 'History | /feed/history\nWatch Later | /playlist?list=WL'),
 			settingKey: 'quickLinkItems',
+			textFormat: t('quickLinksTextFormat', 'Write each line as Label | address, with a path like /feed/history or a full YouTube link.'),
+			unusableEntries(text) {
+				const menu = getFeatureById('quickLinkMenu');
+				return text.split('\n').filter((line) => line.trim() && !menu._parseItem(line));
+			},
 			_settingsHandler: null,
 			init() {
 				this._settingsHandler = (e) => {
@@ -25663,6 +25669,20 @@ const STORAGE_KEYS = Object.freeze({
 					'[id="author-text"]'
 				])?.textContent || '').trim();
 			},
+			_compileRegexRule(rule) {
+				const m = rule.match(/^\/(.+)\/([gimsuy]*)$/);
+				if (!m) return null;
+				const pat = m[1];
+				const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
+				if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
+					DebugManager.log('CommentFilter', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
+					return null;
+				}
+				try { return new RegExp(pat, m[2].replace(/[gy]/g, '')); } catch (e) {
+					DebugManager.log('CommentFilter', 'Invalid regex', e.message);
+					return null;
+				}
+			},
 			_compileRules() {
 				const raw = (appState.settings.commentFilterRules || '').trim();
 				if (raw === this._compiledRulesSource && this._compiledRules) return this._compiledRules;
@@ -25673,17 +25693,8 @@ const STORAGE_KEYS = Object.freeze({
 					const rule = rawRule.trim();
 					if (!rule) continue;
 					if (rule.startsWith('/')) {
-						const m = rule.match(/^\/(.+)\/([gimsuy]*)$/);
-						if (!m) continue;
-						const pat = m[1];
-						const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
-						if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
-							DebugManager.log('CommentFilter', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
-							continue;
-						}
-						const regexFlags = m[2].replace(/[gy]/g, '');
-						try { compiled.regexes.push(new RegExp(m[1], regexFlags)); }
-						catch (e) { DebugManager.log('CommentFilter', 'Invalid regex', e.message); }
+						const regex = this._compileRegexRule(rule);
+						if (regex) compiled.regexes.push(regex);
 					} else if (rule.startsWith('!')) {
 						compiled.allow.push(rule.slice(1).toLowerCase());
 					} else if (rule.startsWith('@')) {
@@ -26035,6 +26046,12 @@ const STORAGE_KEYS = Object.freeze({
 			settingKey: 'commentFilterRules',
 			placeholder: t('commentFilterRulesPlaceholder', '@channel-name\nspam phrase\n!keep this'),
 			dependsOn: 'commentFilterManager',
+			textFormat: t('commentFilterRulesTextFormat', 'A rule that starts with / needs a closing /, like /free gift/i. Commas and repeats inside repeats don\'t work.'),
+			unusableEntries(text) {
+				const filter = getFeatureById('commentFilterManager');
+				return text.split(/\r?\n|,/).map((rule) => rule.trim())
+					.filter((rule) => rule.startsWith('/') && !filter._compileRegexRule(rule));
+			},
 			init() {
 				const f = getFeatureById('commentFilterManager');
 				if (f?._initialized) f._scanAll();
@@ -26053,6 +26070,11 @@ const STORAGE_KEYS = Object.freeze({
 			settingKey: 'commentLanguageAllowlist',
 			placeholder: 'en, es, fr',
 			dependsOn: 'commentFilterManager',
+			textFormat: t('commentLanguageAllowlistTextFormat', 'Use language codes like en, es or pt-BR.'),
+			unusableEntries(text) {
+				const filter = getFeatureById('commentFilterManager');
+				return text.split(/[\s,;]+/).filter((code) => code && !filter._normaliseLanguageCode(code));
+			},
 			init() {
 				const f = getFeatureById('commentFilterManager');
 				if (f?._initialized) f._scheduleScan(0);
