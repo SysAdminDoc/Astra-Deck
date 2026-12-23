@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Clear the 2026-12-22 `domutils` advisories and retire two old stand-ins
-  Why: Two high advisories will stop the release gate, and two local stubs answer problems that no longer exist.
-  Evidence: `npm audit` reports 7 high on 2026-12-22, all in the `web-ext` chain, from GHSA-67qx-9g9r-35qr and GHSA-42h4-gpjh-8xhf (fixed in 4.1.0). `node-forge` 1.4.1 fixed the advisory behind the `adbkit` stub. The `deepmerge` advisory was withdrawn 2026-11-16.
-  Touches: `package.json`, `package-lock.json`, `scripts/dependency-overrides.json`, `scripts/npm-stubs/`, `tests/dependency-review-policy.test.js`.
-  Acceptance: `npm audit` reports 0 high, `npm run check:firefox` gives the same result as before, and both stubs are removed or carry a current reason.
-  Complexity: S
-
 - [ ] P1: Tell userscript users about the browser's own permission switch
   Why: On current Chrome, Edge and Brave a userscript silently does nothing until it's on.
   Evidence: Tampermonkey's FAQ Q209. `README.md:125-142` doesn't mention it.

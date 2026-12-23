@@ -80,6 +80,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Text boxes in the settings panel (quick links, comment filter rules, comment languages, channel lists and the watch page layout list) used to accept a line they couldn't use, say it was saved, and then ignore it. Now the box turns red, says what it expects, and goes back to your last good text when you leave it.
 - The Transcript Sidebar's status line is no longer cut off, and it doesn't mention link expiry dates any more.
 - Feature Health marked DeArrow, SponsorBlock and other working features as Degraded on every page, because the check for missing page elements always came back empty. Switches that hide a button are no longer called broken on videos that never had that button.
+- The Firefox lint used by the build no longer pulls in a `domutils` release with known advisories. None of it ships inside the extension or the userscript.
 
 ### Changed
 

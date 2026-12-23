@@ -1,0 +1,13 @@
+{
+  "name": "domutils",
+  "version": "4.1.2-astra-compat",
+  "description": "domutils 4 plus the node checks cheerio 1.2.0 still imports from domutils 3.",
+  "private": true,
+  "license": "BSD-2-Clause",
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": {
+    "domhandler": "^5.0.3",
+    "domutils-current": "npm:domutils@^4.1.2"
+  }
+}

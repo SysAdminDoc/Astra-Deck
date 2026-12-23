@@ -99,24 +99,6 @@ test('the development audit includes devDependencies whatever npm omits', () => 
         'the argument list is written once, in AUDIT_ARGS, and no launch carries its own');
 });
 
-test('the deepmerge stand-in keeps a parsed __proto__ key off the merged object', () => {
-    const deepmerge = require('../scripts/npm-stubs/deepmerge');
-    const poisoned = JSON.parse('{"__proto__":{"polluted":true},"safe":{"a":1}}');
-    for (const merged of [deepmerge(poisoned, {}), deepmerge({}, poisoned), deepmerge(Object.create(null), poisoned)]) {
-        assert.ok(Object.getPrototypeOf(merged) === Object.prototype, 'the prototype must not be replaced');
-        assert.equal(merged.polluted, undefined);
-        assert.deepEqual(merged.safe, { a: 1 });
-    }
-    assert.equal(Object.prototype.polluted, undefined);
-
-    // Everything else merges as 4.3.1 did, including the arrayMerge addons-linter passes.
-    assert.deepEqual(deepmerge({ a: [1], b: { c: 1 } }, { a: [2], b: { d: 2 } }), { a: [1, 2], b: { c: 1, d: 2 } });
-    assert.deepEqual(deepmerge({ a: [1, 2] }, { a: [2, 3] }, {
-        arrayMerge: (target, source) => [...new Set([...target, ...source])]
-    }), { a: [1, 2, 3] });
-    assert.deepEqual(deepmerge.all([{ a: 1 }, { b: 2 }, { a: 3 }]), { a: 3, b: 2 });
-});
-
 test("web-ext's real file filter still refuses what it should, whatever the platform's separators", async () => {
     // Not in web-ext's exports map, so it's loaded by path.
     const { FileFilter } = await import(pathToFileURL(path.join(repoRoot, 'node_modules', 'web-ext', 'lib', 'util', 'file-filter.js')).href);

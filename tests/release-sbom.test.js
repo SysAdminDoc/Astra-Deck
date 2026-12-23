@@ -6,8 +6,6 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 const { buildSbom, purlFor } = require('../scripts/generate-release-sbom');
 
 const PKG = { name: 'fixture', version: '1.0.0', dependencies: { a: '^1.0.0', local: 'file:./libs/local' } };
@@ -80,10 +78,4 @@ test('the repository SBOM has no link stubs and says it covers build tooling', (
     assert.ok(names(sbom).some((n) => n.startsWith('crx3@')));
     assert.match(sbom.metadata.component.description, /build and packaging tooling/);
     assert.deepEqual(sbom.metadata.properties, [{ name: 'astra-deck:sbom-scope', value: 'build-tooling' }]);
-});
-
-test('the adbkit security stub stays pinned for web-ext', () => {
-    const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
-    assert.equal(pkg.overrides['@devicefarmer/adbkit'], 'file:./scripts/npm-stubs/devicefarmer-adbkit');
-    assert.equal(pkg.devDependencies['@devicefarmer/adbkit'], 'file:./scripts/npm-stubs/devicefarmer-adbkit');
 });

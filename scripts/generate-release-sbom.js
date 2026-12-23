@@ -30,8 +30,8 @@ function normalizeLicense(license) {
 }
 
 // The package name a lockfile location installs: whatever follows its last
-// node_modules/ segment. A location outside node_modules (a file: target such
-// as scripts/npm-stubs/x) has no installed name, so the entry must carry one.
+// node_modules/ segment. A location outside node_modules (a file: target
+// inside this repository) has no installed name, so the entry must carry one.
 function nameFromLocation(location) {
     const marker = 'node_modules/';
     const at = location.lastIndexOf(marker);

@@ -2,15 +2,6 @@
   "schemaVersion": 1,
   "resolutionOverrides": [
     {
-      "package": "@devicefarmer/adbkit",
-      "range": "file:./scripts/npm-stubs/devicefarmer-adbkit",
-      "reason": "web-ext loads its Android device bridge only for `web-ext run --target=firefox-android`, which this repository never runs. The real package pulls in node-forge, and node-forge 1.4.0, its newest release, still carries the RSA PKCS#1 v1.5 signature-verification advisory, so no version pin can answer it. The local stand-in throws if anything ever asks for an Android target.",
-      "answersAdvisory": "GHSA-86w9-cpqp-85rv",
-      "advisoryUrl": "https://github.com/advisories/GHSA-86w9-cpqp-85rv",
-      "lastCheckedOn": "2026-10-06",
-      "recheckBecause": "Drop the stand-in once node-forge ships a fixed release and adbkit takes it, or the day this repository needs web-ext on Firefox for Android."
-    },
-    {
       "package": "brace-expansion",
       "range": "^5.0.12",
       "reason": "Seven advisories in 2026, the most recent (2026-09-29) a quadratic-time rewrite that 5.0.9 still allowed, all reachable only through development tooling.",
@@ -27,6 +18,15 @@
       "advisoryUrl": "https://github.com/advisories/GHSA-4x64-245j-54h4",
       "lastCheckedOn": "2026-12-14",
       "recheckBecause": "Drop the pin once cheerio-select depends on css-what 8.1.0 or newer, and recheck if the Node floor ever drops below a release that can require() an ES module."
+    },
+    {
+      "package": "domutils",
+      "range": "file:./scripts/npm-stubs/domutils",
+      "reason": "Six advisories from 2026-12-22 cover every release below 4.1.0, two of them high: quadratic time in removeSubsets() on deep documents, and media objects multiplied by nested feed items in getFeed(). web-ext's addons-linter reaches domutils through cheerio 1.2.0, cheerio-select 2.1.0, css-select 5 and htmlparser2 10, which are the newest releases cheerio takes and still ask for 3.x. A plain 4.x pin stops the Firefox lint, because 4.0 no longer re-exports domhandler's isTag and the other node checks those packages call. The stand-in is domutils 4.1.2 itself plus those six re-exports. check:firefox gives the same 0 errors and 5 warnings per profile as with 3.2.2.",
+      "answersAdvisory": "GHSA-42h4-gpjh-8xhf",
+      "advisoryUrl": "https://github.com/advisories/GHSA-42h4-gpjh-8xhf",
+      "lastCheckedOn": "2026-12-23",
+      "recheckBecause": "Drop the stand-in once cheerio depends on domutils 4.1.0 or newer."
     },
     {
       "package": "adm-zip",
@@ -76,15 +76,6 @@
       "lastCheckedOn": "2026-12-21"
     },
     {
-      "package": "deepmerge",
-      "range": "file:./scripts/npm-stubs/deepmerge",
-      "reason": "addons-linter merges its own bundled WebExtension schemas through deepmerge, so no outside input reaches it here, but the advisory covers every 4.2.0 to 4.3.1 release and no fixed one exists. The stand-in is 4.3.1 with the write of an own __proto__ key removed.",
-      "answersAdvisory": "GHSA-gcqx-w48m-w2h4",
-      "advisoryUrl": "https://github.com/advisories/GHSA-gcqx-w48m-w2h4",
-      "lastCheckedOn": "2026-10-31",
-      "recheckBecause": "Drop the stand-in as soon as deepmerge publishes a fixed release that addons-linter can take."
-    },
-    {
       "package": "minimatch",
       "range": "^11.0.7",
       "reason": "A glob with repeated **/.. grows its pattern set without bound at optimizationLevel 2 and up, and every release below 11.0.1 is affected. Globs here come from this repository and from web-ext, so it is reachable only through development tooling. eslint 10 and the eslint 9 inside addons-linter read only the Minimatch class and the named exports, which 11 keeps. The floor is 11.0.7 because 11.0.0 through 11.0.6 compile a long run of wildcards in quadratic time (GHSA-cf2h-pxjq-68xw).",
@@ -92,15 +83,6 @@
       "advisoryUrl": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
       "lastCheckedOn": "2026-12-02",
       "recheckBecause": "Drop the pin once eslint and addons-linter both declare a fixed minimatch range themselves."
-    },
-    {
-      "package": "multimatch",
-      "range": "file:./scripts/npm-stubs/multimatch",
-      "reason": "web-ext pins multimatch 6.0.0, which default-imports minimatch, and minimatch 11 has no default export. Stock multimatch 8 loads, but it leaves minimatch reading the backslashes in web-ext's resolved Windows patterns as escapes, so the ignore list matched nothing on Windows and web-ext would have linted and packaged node_modules and .git. The stand-in is multimatch 8 with windowsPathsNoEscape on by default on Windows, which gave the same answer as 6.0.0 for every path tried.",
-      "answersAdvisory": "GHSA-g3hv-75wg-m249",
-      "advisoryUrl": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
-      "lastCheckedOn": "2026-10-31",
-      "recheckBecause": "Drop the stand-in with the minimatch pin, once web-ext moves past multimatch 6 and passes Windows patterns correctly itself."
     },
     {
       "package": "parse5",
