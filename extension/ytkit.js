@@ -4816,6 +4816,8 @@ const STORAGE_KEYS = Object.freeze({
             stopShortsLooping: false,
             hideShortsShopStickers: false,
             fullscreenScroll: false,
+            skipAutoCaptions: false,
+            captionTiming: false,
             autoSubtitlesWhenMuted: false,
             subtitlesOnRewind: false,
             liveSpeedReset: false,
@@ -20299,6 +20301,37 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 removeNavigateRule('autoSubtitles');
             }
         },
+        createLazyFeatureEntry(['features/caption-timing/index.js'], () => globalThis.YTKitFeatures?.captionTiming?.createSkipAutoCaptionsFeature?.({
+            publishBridgeAttribute,
+            clearBridgeAttribute,
+            t
+        }), {
+            id: 'skipAutoCaptions',
+            name: t('feature_skipAutoCaptions_name', 'Skip Auto-Generated Captions'),
+            description: t('feature_skipAutoCaptions_desc', 'Keeps auto-generated captions from coming on by themselves, so you get captions somebody wrote or none. The CC button still turns them on for the video you\'re watching.'),
+            nameKey: 'feature_skipAutoCaptions_name',
+            descriptionKey: 'feature_skipAutoCaptions_desc',
+            group: 'Playback',
+            icon: 'subtitles'
+        }),
+        createLazyFeatureEntry(['features/caption-timing/index.js'], () => globalThis.YTKitFeatures?.captionTiming?.createCaptionTimingFeature?.({
+            publishBridgeAttribute,
+            clearBridgeAttribute,
+            addNavigateRule,
+            removeNavigateRule,
+            injectStyle,
+            getVideoId,
+            onShift: () => getFeatureById('dualLanguageSubtitles')?._runtime?._renderCue?.(),
+            t
+        }), {
+            id: 'captionTiming',
+            name: t('feature_captionTiming_name', 'Caption Timing'),
+            description: t('feature_captionTiming_desc', 'Adds a player button that moves captions up to 10 seconds earlier or later when they don\'t match the sound. Every video starts back at zero.'),
+            nameKey: 'feature_captionTiming_name',
+            descriptionKey: 'feature_captionTiming_desc',
+            group: 'Playback',
+            icon: 'subtitles'
+        }),
         {
             id: 'autoSubtitlesWhenMuted',
             name: t('feature_autoSubtitlesWhenMuted_name', 'Subtitles While Muted'),
@@ -29948,6 +29981,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     injectStyle,
                     getVideoId,
                     getMainVideoElement,
+                    getCaptionOffset: () => globalThis.YTKitFeatures?.captionTiming?.offsetSeconds?.() || 0,
                     getPlayerResponseGlobal: () => (typeof _rw !== 'undefined' && _rw
                         ? _rw.ytInitialPlayerResponse
                         : null),

@@ -1974,7 +1974,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 		Playback: [
 			{ labelKey: 'settingsSectionSession', fallback: 'Session', match: /^(autoDismissStillWatching|resumePlayback|rememberVolume|pauseOtherTabs|autoPauseOnSwitch|disableAutoplayNext|preventAutoplay|ageRestrictionBypass|autoDismissContentWarning)$/ },
 			{ labelKey: 'settingsSectionTiming', fallback: 'Timing', match: /^(remainingTimeDisplay|showPlaylistDuration|showTimeInTabTitle|liveSpeedReset|scrollWheelSpeed|playbackSpeedOSD)$/ },
-			{ labelKey: 'settingsSectionCaptionsNavigation', fallback: 'Captions & navigation', match: /^(autoSubtitles|autoSubtitlesWhenMuted|subtitlesOnRewind|autoOpenChapters|autoOpenTranscript|preloadComments|reversePlaylist)$/ },
+			{ labelKey: 'settingsSectionCaptionsNavigation', fallback: 'Captions & navigation', match: /^(autoSubtitles|skipAutoCaptions|captionTiming|autoSubtitlesWhenMuted|subtitlesOnRewind|autoOpenChapters|autoOpenTranscript|preloadComments|reversePlaylist)$/ },
 			{ labelKey: 'settingsSectionRecoveryFullscreen', fallback: 'Recovery & fullscreen', match: /.*/ }
 		],
 		Comments: [
@@ -14712,6 +14712,8 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "stopShortsLooping", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.113.0" }),
 	Object.freeze({ key: "hideShortsShopStickers", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.113.0" }),
 	Object.freeze({ key: "fullscreenScroll", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
+	Object.freeze({ key: "skipAutoCaptions", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
+	Object.freeze({ key: "captionTiming", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "autoSubtitlesWhenMuted", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "subtitlesOnRewind", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "liveSpeedReset", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
@@ -29878,6 +29880,216 @@ void 0;
 		}
 		schedule('attribute');
 	}
+	var SKIP_ATTR = 'data-ytkit-skip-auto-captions';
+	var TIMING_ATTR = 'data-ytkit-caption-timing';
+	var CAPTION_STATE_ATTR = 'data-ytkit-caption-state';
+	var CAPTION_TASK_ID = 'ytkit-main:captionRules';
+	var CAPTION_CHOICE_KEY = 'yt-player-caption-persistence';
+	var CAPTION_CONTROLS = '.ytp-subtitles-button, .ytp-settings-menu, .ytkit-po-cc';
+	var MAX_CAPTION_SHIFT_MS = 10000;
+	var skipAuto = false;
+	var timing = false;
+	var shift = { videoId: '', ms: 0 };
+	var lastTiming = '';
+	var allowedVideoId = '';
+	var listeningForChoice = false;
+	var requestsPatched = false;
+	var captionPlayers = new WeakSet();
+	function keepCaptionChoice(run) {
+		var kept = null;
+		var readable = false;
+		try { kept = localStorage.getItem(CAPTION_CHOICE_KEY); readable = true; } catch (_) {   }
+		run();
+		if (!readable) return;
+		try {
+			if (kept === null) localStorage.removeItem(CAPTION_CHOICE_KEY);
+			else localStorage.setItem(CAPTION_CHOICE_KEY, kept);
+		} catch (_) {   }
+	}
+	function dropAutoCaptions(player) {
+		if (!skipAuto || player !== getActivePlayer()) return;
+		if (player.classList && player.classList.contains('ad-showing')) return;
+		var videoId = getPlayerVideoId(player);
+		if (videoId && videoId === allowedVideoId) return;
+		try {
+			var active = player.getOption('captions', 'track');
+			if (!hasActiveCaptionTrack(active) || !isAsrTrack(active)) return;
+			var tracks = player.getOption('captions', 'tracklist');
+			var written = (Array.isArray(tracks) ? tracks : []).filter(function(track) {
+				return track && !isAsrTrack(track);
+			});
+			var better = pickTrackFromPool(written, [normalizeLang(active.languageCode)]);
+			keepCaptionChoice(function() {
+				if (better) player.setOption('captions', 'track', better);
+				else if (player.isSubtitlesOn()) player.toggleSubtitles();
+			});
+		} catch (_) {   }
+	}
+	function noteCaptionChoice(event) {
+		if (!skipAuto || !event.isTrusted) return;
+		var target = event.target;
+		if (event.type === 'keydown') {
+			if (String(event.key).toLowerCase() !== 'c' || event.ctrlKey || event.metaKey || event.altKey) return;
+			if (target && (target.isContentEditable || /^(?:input|textarea|select)$/i.test(target.tagName || ''))) return;
+		} else if (!target || typeof target.closest !== 'function'
+			|| !(target.closest(CAPTION_CONTROLS)
+				|| (/^\/shorts\//.test(location.pathname) && target.closest('ytd-menu-popup-renderer')))) {
+			return;
+		}
+		allowedVideoId = getUrlVideoId() || getPlayerVideoId(getActivePlayer());
+	}
+	function shiftCaptionText(text, ms) {
+		var data;
+		try { data = _NATIVE.jsonParse(text); } catch (_) { return text; }
+		if (!data || !Array.isArray(data.events)) return text;
+		data.events = data.events.filter(function(event) {
+			var start = Number(event && event.tStartMs);
+			if (!Number.isFinite(start)) return true;
+			var timed = Number.isFinite(Number(event.dDurationMs));
+			if (!event.segs) {
+				if (timed && ms > 0) event.dDurationMs += ms;
+				return true;
+			}
+			var moved = start + ms;
+			if (moved < 0) {
+				if (timed) {
+					event.dDurationMs += moved;
+					if (event.dDurationMs <= 0) return false;
+				}
+				moved = 0;
+			}
+			event.tStartMs = moved;
+			return true;
+		});
+		return _NATIVE.jsonStringify(data);
+	}
+	function captionRequestVideoId(url) {
+		try {
+			var parsed = new URL(String(url), location.href);
+			return /\/api\/timedtext$/.test(parsed.pathname) ? parsed.searchParams.get('v') || '' : '';
+		} catch (_) {
+			return '';
+		}
+	}
+	function patchCaptionRequests() {
+		if (requestsPatched || typeof window.XMLHttpRequest !== 'function') return;
+		requestsPatched = true;
+		var proto = window.XMLHttpRequest.prototype;
+		var open = proto.open;
+		var requests = new WeakMap();
+		function mirror(xhr, name) {
+			var native = Object.getOwnPropertyDescriptor(proto, name);
+			if (!native || !native.get) return;
+			Object.defineProperty(xhr, name, {
+				configurable: true,
+				enumerable: true,
+				get: function() {
+					var value = native.get.call(xhr);
+					var request = requests.get(xhr);
+					if (!request || typeof value !== 'string' || xhr.readyState !== 4
+						|| !shift.ms || request.videoId !== shift.videoId) return value;
+					if (request.source !== value || request.ms !== shift.ms) {
+						request.source = value;
+						request.ms = shift.ms;
+						request.shifted = shiftCaptionText(value, shift.ms);
+					}
+					return request.shifted;
+				}
+			});
+		}
+		proto.open = function(method, url) {
+			var videoId = captionRequestVideoId(url);
+			if (videoId) {
+				if (!requests.has(this)) {
+					mirror(this, 'responseText');
+					mirror(this, 'response');
+				}
+				requests.set(this, { videoId: videoId });
+			} else {
+				requests.delete(this);
+			}
+			return open.apply(this, arguments);
+		};
+	}
+	function reloadCaptions() {
+		var player = getActivePlayer();
+		try {
+			if (!player || !player.isSubtitlesOn()) return;
+			keepCaptionChoice(function() { player.setOption('captions', 'reload', true); });
+		} catch (_) {   }
+	}
+	function applyCaptionRules() {
+		if (!skipAuto && !timing) return true;
+		var player = getActivePlayer();
+		if (!player || typeof player.getOption !== 'function' || typeof player.addEventListener !== 'function') return false;
+		if (!captionPlayers.has(player)) {
+			captionPlayers.add(player);
+			player.addEventListener('captionschanged', function() {
+				Promise.resolve().then(function() { dropAutoCaptions(player); });
+			});
+		}
+		dropAutoCaptions(player);
+		if (!timing) return true;
+		var videoId = getUrlVideoId();
+		if (!videoId || getPlayerVideoId(player) !== videoId || typeof player.getPlayerResponse !== 'function') return false;
+		var response = player.getPlayerResponse();
+		var details = (response && response.videoDetails) || {};
+		if (details.videoId && details.videoId !== videoId) return false;
+		var list = response && response.captions && response.captions.playerCaptionsTracklistRenderer;
+		var has = Boolean(list && list.captionTracks && list.captionTracks.length && !details.isLive);
+		_NATIVE.setAttribute(CAPTION_STATE_ATTR, videoId + '|' + (has ? 'yes' : 'no'));
+		return true;
+	}
+	function scheduleCaptionRules(reason) {
+		if (!skipAuto && !timing) return;
+		if (!_mainTasks) {
+			applyCaptionRules();
+			return;
+		}
+		_mainTasks.schedule(CAPTION_TASK_ID, applyCaptionRules, {
+			reason: reason,
+			delay: 0,
+			needsVideo: true,
+			events: TASK_EVENTS,
+			retryDelays: RETRY_DELAYS,
+			maxAttempts: RETRY_DELAYS.length
+		});
+	}
+	function syncCaptionRules() {
+		var nextSkip = _bridgeGet(SKIP_ATTR) === 'on';
+		var nextTiming = String(_bridgeGet(TIMING_ATTR) || '');
+		if (nextSkip === skipAuto && nextTiming === lastTiming) return;
+		var started = (nextSkip && !skipAuto) || (Boolean(nextTiming) && !timing);
+		skipAuto = nextSkip;
+		if (skipAuto && !listeningForChoice) {
+			listeningForChoice = true;
+			_NATIVE.addEventListener('click', noteCaptionChoice, true);
+			_NATIVE.addEventListener('keydown', noteCaptionChoice, true);
+		}
+		if (nextTiming !== lastTiming) {
+			lastTiming = nextTiming;
+			timing = Boolean(nextTiming);
+			var parts = nextTiming.split('|');
+			var ms = parts.length === 2 ? Math.round(Number(parts[1])) : 0;
+			var before = shift;
+			shift = Number.isFinite(ms) && ms
+				? { videoId: parts[0], ms: Math.max(-MAX_CAPTION_SHIFT_MS, Math.min(MAX_CAPTION_SHIFT_MS, ms)) }
+				: { videoId: '', ms: 0 };
+			if (shift.ms) patchCaptionRequests();
+			var open = getUrlVideoId();
+			if ((before.ms && before.videoId === open) || (shift.ms && shift.videoId === open)) reloadCaptions();
+			if (!timing) _NATIVE.removeAttribute(CAPTION_STATE_ATTR);
+		}
+		if (started) scheduleCaptionRules('attribute');
+		else if (!skipAuto && !timing && _mainTasks) _mainTasks.cancel(CAPTION_TASK_ID);
+	}
+	_obsRegister([SKIP_ATTR, TIMING_ATTR], syncCaptionRules);
+	_NATIVE.addEventListener(NAVIGATE_EVENT, function(event) {
+		if ((!skipAuto && !timing) || !_isOwnNavigate(event)) return;
+		if (allowedVideoId && allowedVideoId !== getUrlVideoId()) allowedVideoId = '';
+		scheduleCaptionRules('navigate');
+	});
+	syncCaptionRules();
 	_obsRegister([ENABLE_ATTR, LANG_ATTR], sync);
 	_NATIVE.addEventListener(NAVIGATE_EVENT, function(event) {
 		if (!enabled || !_isOwnNavigate(event)) return;

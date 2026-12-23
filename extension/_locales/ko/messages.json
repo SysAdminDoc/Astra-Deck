@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "산세리프"
   },
+  "captionTimingEarlierButton": {
+    "message": "조금 빠르게"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "{time} 빠르게"
+  },
+  "captionTimingInSync": {
+    "message": "조정 없음"
+  },
+  "captionTimingLaterButton": {
+    "message": "조금 늦게"
+  },
+  "captionTimingLaterTpl": {
+    "message": "{time} 늦게"
+  },
+  "captionTimingOffNote": {
+    "message": "자막을 켜면 바뀐 내용이 보입니다."
+  },
+  "captionTimingTitle": {
+    "message": "자막 싱크"
+  },
   "categoryMeta_accessibility_description": {
     "message": "모션 감소, 대비, 포커스, 읽기 편의성."
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "클릭 시 재생목록 모드 우회"
+  },
+  "feature_captionTiming_desc": {
+    "message": "자막이 소리와 맞지 않을 때 최대 10초까지 앞당기거나 늦추는 버튼을 플레이어에 추가합니다. 동영상마다 0에서 다시 시작합니다."
+  },
+  "feature_captionTiming_name": {
+    "message": "자막 싱크 조절"
+  },
+  "feature_captionTiming_search": {
+    "message": "자막 밀림, 자막 지연, 자막 동기화"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "업로드 날짜 옆에 동영상이 얼마나 오래 되었는지 표시 (예: \"2년 3개월 전\")"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "구독 정렬, 가나다순, 채널 찾기, 구독 목록"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "자동 생성 자막이 저절로 켜지지 않게 합니다. 사람이 쓴 자막만 나오고, 없으면 자막이 나오지 않습니다. 보고 있는 동영상에서는 자막 버튼으로 계속 켤 수 있습니다."
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "자동 생성 자막 건너뛰기"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "자동 자막 끄기, 틀린 자막, 수동 자막만"
   },
   "feature_sleepTimer_desc": {
     "message": "설정한 시간(분) 후 재생을 일시 중지합니다. 플레이어 카운트다운 칩으로 취소하거나 5분을 추가할 수 있습니다."

@@ -300,6 +300,10 @@
         const getMainVideoElement = typeof options.getMainVideoElement === 'function'
             ? options.getMainVideoElement
             : () => doc?.querySelector?.('#movie_player video, video') || null;
+        // Seconds the viewer moved the captions, later is positive.
+        const getCaptionOffset = typeof options.getCaptionOffset === 'function'
+            ? options.getCaptionOffset
+            : () => 0;
         const getPlayerResponseGlobal = typeof options.getPlayerResponseGlobal === 'function'
             ? options.getPlayerResponseGlobal
             : () => null;
@@ -483,7 +487,7 @@
 
             _renderCue() {
                 if (!this._overlay || !this._video) return;
-                const cue = findActiveCaptionCue(this._cues, this._video.currentTime);
+                const cue = findActiveCaptionCue(this._cues, this._video.currentTime - getCaptionOffset());
                 const cueKey = cue ? `${cue.start}|${cue.end}|${cue.text}` : '';
                 if (cueKey !== this._lastCueKey) {
                     this._lastCueKey = cueKey;

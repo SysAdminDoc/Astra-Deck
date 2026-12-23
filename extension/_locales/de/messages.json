@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "Serifenlos"
   },
+  "captionTimingEarlierButton": {
+    "message": "Etwas früher"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "{time} früher"
+  },
+  "captionTimingInSync": {
+    "message": "Synchron"
+  },
+  "captionTimingLaterButton": {
+    "message": "Etwas später"
+  },
+  "captionTimingLaterTpl": {
+    "message": "{time} später"
+  },
+  "captionTimingOffNote": {
+    "message": "Schalte die Untertitel ein, um die Änderung zu sehen."
+  },
+  "captionTimingTitle": {
+    "message": "Untertitel verschieben"
+  },
   "categoryMeta_accessibility_description": {
     "message": "Reduzierte Bewegung, Kontrast, Fokus und Lesekomfort."
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "Playlist-Modus bei Klicks umgehen"
+  },
+  "feature_captionTiming_desc": {
+    "message": "Fügt dem Player eine Taste hinzu, mit der du Untertitel um bis zu 10 Sekunden nach vorn oder hinten schiebst, wenn sie nicht zum Ton passen. Jedes Video beginnt wieder bei null."
+  },
+  "feature_captionTiming_name": {
+    "message": "Untertitel verschieben"
+  },
+  "feature_captionTiming_search": {
+    "message": "Untertitel verzögern, Untertitel nicht synchron, Untertitel zu spät"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "Zeigt das Alter eines Videos (z. B. \"vor 2 Jahren, 3 Monaten\") neben dem Upload-Datum"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "Abos sortieren, alphabetisch, Kanal finden, Aboliste"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "Verhindert, dass sich automatisch erzeugte Untertitel von selbst einschalten. Du bekommst dann von Menschen geschriebene Untertitel oder gar keine. Mit der Untertiteltaste schaltest du sie für das laufende Video trotzdem ein."
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "Automatisch erzeugte Untertitel auslassen"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "automatische Untertitel aus, falsche Untertitel, nur echte Untertitel"
   },
   "feature_sleepTimer_desc": {
     "message": "Wiedergabe nach einer gewählten Minutenzahl pausieren. Der Player-Countdown-Chip ermöglicht Abbrechen oder 5 Minuten hinzufügen."

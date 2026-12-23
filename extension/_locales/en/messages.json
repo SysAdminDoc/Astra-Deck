@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "Sans serif"
   },
+  "captionTimingEarlierButton": {
+    "message": "A little earlier"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "{time} earlier"
+  },
+  "captionTimingInSync": {
+    "message": "In sync"
+  },
+  "captionTimingLaterButton": {
+    "message": "A little later"
+  },
+  "captionTimingLaterTpl": {
+    "message": "{time} later"
+  },
+  "captionTimingOffNote": {
+    "message": "Turn captions on to see the change."
+  },
+  "captionTimingTitle": {
+    "message": "Caption timing"
+  },
   "categoryMeta_accessibility_description": {
     "message": "Reduced motion, contrast, focus, and reading comfort."
   },
@@ -2702,6 +2723,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "Bypass Playlist Mode on Clicks"
+  },
+  "feature_captionTiming_desc": {
+    "message": "Adds a player button that moves captions up to 10 seconds earlier or later when they don't match the sound. Every video starts back at zero."
+  },
+  "feature_captionTiming_name": {
+    "message": "Caption Timing"
+  },
+  "feature_captionTiming_search": {
+    "message": "subtitle delay, captions out of sync, late captions, early subtitles, caption offset, shift subtitles"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "Shows how old a video is (e.g. \"2 years, 3 months ago\") next to the upload date."
@@ -5153,6 +5183,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "sort subscriptions, alphabetical order, find a channel, subscription list"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "Keeps auto-generated captions from coming on by themselves, so you get captions somebody wrote or none. The CC button still turns them on for the video you're watching."
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "Skip Auto-Generated Captions"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "ASR captions, automatic captions off, wrong captions, human captions only, manual subtitles"
   },
   "feature_sleepTimer_desc": {
     "message": "Pause playback after a chosen number of minutes. The player countdown chip lets you cancel or add 5 minutes."

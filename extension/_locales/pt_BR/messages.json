@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "Sem serifa"
   },
+  "captionTimingEarlierButton": {
+    "message": "Um pouco antes"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "{time} antes"
+  },
+  "captionTimingInSync": {
+    "message": "Sincronizadas"
+  },
+  "captionTimingLaterButton": {
+    "message": "Um pouco depois"
+  },
+  "captionTimingLaterTpl": {
+    "message": "{time} depois"
+  },
+  "captionTimingOffNote": {
+    "message": "Ative as legendas para ver a mudança."
+  },
+  "captionTimingTitle": {
+    "message": "Ajuste das legendas"
+  },
   "categoryMeta_accessibility_description": {
     "message": "Movimento reduzido, contraste, foco e conforto de leitura."
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "Ignorar Modo Playlist ao Clicar"
+  },
+  "feature_captionTiming_desc": {
+    "message": "Adiciona ao player um botão que adianta ou atrasa as legendas em até 10 segundos quando não batem com o som. Cada vídeo recomeça do zero."
+  },
+  "feature_captionTiming_name": {
+    "message": "Sincronizar legendas"
+  },
+  "feature_captionTiming_search": {
+    "message": "atraso da legenda, legenda fora de sincronia, deslocar legendas"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "Mostra a idade do vídeo (ex.: \"2 anos, 3 meses atrás\") ao lado da data de envio"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "ordenar inscrições, ordem alfabética, encontrar um canal, lista de inscrições"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "Impede que as legendas automáticas apareçam sozinhas, então você vê as que alguém escreveu ou nenhuma. O botão de legendas ainda as ativa para o vídeo que você está vendo."
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "Pular legendas automáticas"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "desativar legendas automáticas, legendas erradas, só legendas manuais"
   },
   "feature_sleepTimer_desc": {
     "message": "Pausar a reprodução após um número escolhido de minutos. O chip de contagem regressiva no player permite cancelar ou adicionar 5 minutos."

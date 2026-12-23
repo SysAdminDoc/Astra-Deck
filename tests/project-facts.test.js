@@ -35,8 +35,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Play Segments You Rewind Into 526, Resume a Moment Early 527,
     // Classic Sidebar 528, Sidebar Channels A to Z 529,
     // Profile Switch in the Top Bar 530, the pair it shows 531,
-    // Dim YouTube Before a Reminder 532.
-    assert.equal(facts.schemaEntries, 532);
+    // Dim YouTube Before a Reminder 532,
+    // Skip Auto-Generated Captions 533, Caption Timing 534.
+    assert.equal(facts.schemaEntries, 534);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -52,9 +53,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Page Restyle, the transcript sidebar, the reaction sender and the study
     // export moved out of ytkit.js into their own four, and the check for other installed copies is one more (141, 48).
     // The one that counts passed-over videos makes 142, 49, sidebar-order 143, 50,
-    // and profile-switch 144, 51.
-    assert.equal(facts.runtimeModules, 144);
-    assert.equal(facts.featureModules.length, 51);
+    // profile-switch 144, 51, and caption-timing 145, 52.
+    assert.equal(facts.runtimeModules, 145);
+    assert.equal(facts.featureModules.length, 52);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two
@@ -63,8 +64,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // only the popup used to show 329, Title Font 330,
     // and Hide Videos You Pass Over with its Visits Before Hiding 332,
     // the five places under Remove Shorts 337, the two sidebar switches 339,
-    // the profile switch 340, and the dimming before a reminder 341.
-    assert.equal(facts.featureIds.length, 341);
+    // the profile switch 340, the dimming before a reminder 341,
+    // skipping auto-generated captions 342, and caption timing 343.
+    assert.equal(facts.featureIds.length, 343);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -84,7 +86,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`532` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`534` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

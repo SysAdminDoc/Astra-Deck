@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "Sans serif"
   },
+  "captionTimingEarlierButton": {
+    "message": "Un peu plus tôt"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "{time} plus tôt"
+  },
+  "captionTimingInSync": {
+    "message": "Synchronisé"
+  },
+  "captionTimingLaterButton": {
+    "message": "Un peu plus tard"
+  },
+  "captionTimingLaterTpl": {
+    "message": "{time} plus tard"
+  },
+  "captionTimingOffNote": {
+    "message": "Activez les sous-titres pour voir le changement."
+  },
+  "captionTimingTitle": {
+    "message": "Décalage des sous-titres"
+  },
   "categoryMeta_accessibility_description": {
     "message": "Mouvement réduit, contraste, focus et confort de lecture."
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "Contourner le mode Playlist au clic"
+  },
+  "feature_captionTiming_desc": {
+    "message": "Ajoute au lecteur un bouton qui avance ou retarde les sous-titres de 10 secondes au maximum quand ils ne suivent pas le son. Chaque vidéo repart de zéro."
+  },
+  "feature_captionTiming_name": {
+    "message": "Décalage des sous-titres"
+  },
+  "feature_captionTiming_search": {
+    "message": "retard des sous-titres, sous-titres désynchronisés, synchroniser les sous-titres"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "Affiche l'ancienneté d'une vidéo (ex. \"il y a 2 ans, 3 mois\") à côté de la date de mise en ligne"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "trier les abonnements, ordre alphabétique, trouver une chaîne, liste des abonnements"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "Empêche les sous-titres automatiques de s'activer tout seuls. Vous voyez alors des sous-titres écrits par quelqu'un, ou aucun. Le bouton des sous-titres les active toujours pour la vidéo en cours."
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "Ignorer les sous-titres automatiques"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "désactiver sous-titres automatiques, sous-titres erronés, sous-titres manuels"
   },
   "feature_sleepTimer_desc": {
     "message": "Mettre en pause la lecture après un nombre de minutes choisi. La puce de compte à rebours du Player permet d'annuler ou d'ajouter 5 minutes."

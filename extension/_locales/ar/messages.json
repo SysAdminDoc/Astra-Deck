@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "بلا زوائد"
   },
+  "captionTimingEarlierButton": {
+    "message": "متقدمة قليلًا"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "متقدمة {time}"
+  },
+  "captionTimingInSync": {
+    "message": "متزامنة"
+  },
+  "captionTimingLaterButton": {
+    "message": "متأخرة قليلًا"
+  },
+  "captionTimingLaterTpl": {
+    "message": "متأخرة {time}"
+  },
+  "captionTimingOffNote": {
+    "message": "شغّل الترجمة لترى التغيير."
+  },
+  "captionTimingTitle": {
+    "message": "توقيت الترجمة"
+  },
   "categoryMeta_accessibility_description": {
     "message": "تقليل الحركة والتباين والتركيز وراحة القراءة."
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "تجاوز وضع قائمة التشغيل عند النقر"
+  },
+  "feature_captionTiming_desc": {
+    "message": "يضيف إلى المشغّل زرًا يقدّم الترجمة أو يؤخّرها حتى 10 ثوانٍ عندما لا تطابق الصوت. يبدأ كل فيديو من الصفر."
+  },
+  "feature_captionTiming_name": {
+    "message": "ضبط توقيت الترجمة"
+  },
+  "feature_captionTiming_search": {
+    "message": "تأخر الترجمة, ترجمة غير متزامنة, إزاحة الترجمة"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "يعرض عمر الفيديو (مثلاً \"منذ سنتين و3 أشهر\") بجانب تاريخ الرفع"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "ترتيب الاشتراكات, ترتيب أبجدي, العثور على قناة, قائمة الاشتراكات"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "يمنع الترجمة المُنشأة تلقائيًا من الظهور من تلقاء نفسها، فترى ترجمة كتبها شخص ما أو لا ترى أي ترجمة. يظل زر الترجمة يشغّلها للفيديو الذي تشاهده."
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "تخطي الترجمة المُنشأة تلقائيًا"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "إيقاف الترجمة التلقائية, ترجمة خاطئة, ترجمة يدوية فقط"
   },
   "feature_sleepTimer_desc": {
     "message": "إيقاف التشغيل مؤقتاً بعد عدد محدد من الدقائق. شريحة العد التنازلي في المشغّل تتيح الإلغاء أو إضافة 5 دقائق."

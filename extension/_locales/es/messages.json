@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "Sans serif"
   },
+  "captionTimingEarlierButton": {
+    "message": "Un poco antes"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "{time} antes"
+  },
+  "captionTimingInSync": {
+    "message": "Sin desfase"
+  },
+  "captionTimingLaterButton": {
+    "message": "Un poco después"
+  },
+  "captionTimingLaterTpl": {
+    "message": "{time} después"
+  },
+  "captionTimingOffNote": {
+    "message": "Activa los subtítulos para ver el cambio."
+  },
+  "captionTimingTitle": {
+    "message": "Ajuste de subtítulos"
+  },
   "categoryMeta_accessibility_description": {
     "message": "Movimiento reducido, contraste, enfoque y comodidad de lectura."
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "Evitar modo Playlist al hacer clic"
+  },
+  "feature_captionTiming_desc": {
+    "message": "Añade un botón al reproductor que adelanta o retrasa los subtítulos hasta 10 segundos cuando no coinciden con el sonido. Cada video vuelve a empezar en cero."
+  },
+  "feature_captionTiming_name": {
+    "message": "Sincronizar subtítulos"
+  },
+  "feature_captionTiming_search": {
+    "message": "retraso de subtítulos, subtítulos desincronizados, desfase de subtítulos"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "Muestra la antigüedad del video (ej. \"hace 2 años, 3 meses\") junto a la fecha de subida"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "ordenar suscripciones, orden alfabético, encontrar un canal, lista de suscripciones"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "Evita que los subtítulos automáticos aparezcan solos, así ves los que escribió alguien o ninguno. El botón de subtítulos los sigue activando para el video que estás viendo."
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "Omitir los subtítulos automáticos"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "quitar subtítulos automáticos, subtítulos con errores, solo subtítulos manuales"
   },
   "feature_sleepTimer_desc": {
     "message": "Pausar la reproducción después de un número elegido de minutos. El chip de cuenta regresiva del reproductor te permite cancelar o agregar 5 minutos."

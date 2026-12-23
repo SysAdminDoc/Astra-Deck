@@ -183,6 +183,7 @@
         "features/home-feed/index.js",
         "features/sidebar-order/index.js",
         "features/profile-switch/index.js",
+        "features/caption-timing/index.js",
         "features/passed-over/index.js",
         "features/other-copies/index.js",
         "features/watch-page-restyle/index.js",
@@ -274,6 +275,10 @@
         ],
         "features/profile-switch/index.js": [
             "profileSwitchButton"
+        ],
+        "features/caption-timing/index.js": [
+            "skipAutoCaptions",
+            "captionTiming"
         ],
         "features/passed-over/index.js": [
             "hideVideosPassedOver"

@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "无衬线"
   },
+  "captionTimingEarlierButton": {
+    "message": "稍微提前"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "提前 {time}"
+  },
+  "captionTimingInSync": {
+    "message": "无偏移"
+  },
+  "captionTimingLaterButton": {
+    "message": "稍微推迟"
+  },
+  "captionTimingLaterTpl": {
+    "message": "推迟 {time}"
+  },
+  "captionTimingOffNote": {
+    "message": "打开字幕即可看到变化。"
+  },
+  "captionTimingTitle": {
+    "message": "字幕时间"
+  },
   "categoryMeta_accessibility_description": {
     "message": "减少动效、对比度、焦点和阅读舒适度。"
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "点击时绕过播放列表模式"
+  },
+  "feature_captionTiming_desc": {
+    "message": "在播放器中添加一个按钮，字幕与声音对不上时，可将字幕提前或推迟最多 10 秒。每个视频都从零开始。"
+  },
+  "feature_captionTiming_name": {
+    "message": "字幕时间调整"
+  },
+  "feature_captionTiming_search": {
+    "message": "字幕不同步, 字幕延迟, 字幕偏移"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "在上传日期旁显示视频发布距今时长（例如「2 年 3 个月前」）"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "订阅排序, 字母顺序, 查找频道, 订阅列表"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "不让自动生成的字幕自己打开，这样你只会看到人工撰写的字幕，没有就不显示。对正在观看的视频，仍可用字幕按钮打开。"
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "跳过自动生成的字幕"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "关闭自动字幕, 错误字幕, 仅人工字幕"
   },
   "feature_sleepTimer_desc": {
     "message": "在设定的分钟数后暂停播放。播放器倒计时标签可取消或增加 5 分钟。"

@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "Без засечек"
   },
+  "captionTimingEarlierButton": {
+    "message": "Чуть раньше"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "Раньше на {time}"
+  },
+  "captionTimingInSync": {
+    "message": "Без сдвига"
+  },
+  "captionTimingLaterButton": {
+    "message": "Чуть позже"
+  },
+  "captionTimingLaterTpl": {
+    "message": "Позже на {time}"
+  },
+  "captionTimingOffNote": {
+    "message": "Включите субтитры, чтобы увидеть изменение."
+  },
+  "captionTimingTitle": {
+    "message": "Сдвиг субтитров"
+  },
   "categoryMeta_accessibility_description": {
     "message": "Уменьшение движения, контраст, фокус и удобство чтения."
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "Обход режима плейлиста при кликах"
+  },
+  "feature_captionTiming_desc": {
+    "message": "Добавляет в плеер кнопку, которая сдвигает субтитры раньше или позже на время до 10 секунд, если они не совпадают со звуком. Каждое видео снова начинается с нуля."
+  },
+  "feature_captionTiming_name": {
+    "message": "Сдвиг субтитров"
+  },
+  "feature_captionTiming_search": {
+    "message": "задержка субтитров, субтитры отстают, рассинхрон субтитров"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "Показывает возраст видео (например, «2 года, 3 месяца назад») рядом с датой загрузки"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "сортировка подписок, алфавитный порядок, найти канал, список подписок"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "Не даёт автоматическим субтитрам включаться самим: будут либо субтитры, написанные человеком, либо никаких. Кнопка субтитров по-прежнему включает их для текущего видео."
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "Не включать автоматические субтитры"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "отключить автоматические субтитры, неправильные субтитры, только ручные субтитры"
   },
   "feature_sleepTimer_desc": {
     "message": "Приостановить воспроизведение через выбранное количество минут. Чип обратного отсчёта на плеере позволяет отменить или добавить 5 минут."

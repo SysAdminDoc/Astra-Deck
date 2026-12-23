@@ -174,6 +174,8 @@ const CASES = [
     ['ytkit-probe-page-ground', 'ytkit-rs-button ytkit-rs-button-primary ytkit-rs-running', 'Reaction spammer, stop', false, 'button'],
     ['ytkit-anti-adblock-recovery', 'ytkit-anti-adblock-action', 'Anti-adblock recovery button', false, 'button'],
     // These sat in inline styles that a stylesheet row can't read, until they became classes.
+    ['ytkit-caption-timing', 'ytkit-caption-timing__title', 'Caption timing title', false],
+    ['ytkit-caption-timing', 'ytkit-caption-timing__note', 'Caption timing note', false],
     ['ytkit-sleep-popover', 'ytkit-sleep-popover__title', 'Sleep timer title', false],
     ['ytkit-sleep-popover', 'ytkit-sleep-popover__hint', 'Sleep timer hint', false],
     ['ytkit-sleep-popover', 'ytkit-sleep-popover__label', 'Sleep timer field label', false],
@@ -352,6 +354,7 @@ const STYLE_SOURCES = [
     ['extension/features/home-feed/index.js', null],
     ['extension/features/sidebar-order/index.js', null],
     ['extension/features/profile-switch/index.js', null],
+    ['extension/features/caption-timing/index.js', null],
     ['extension/features/passed-over/index.js', null],
     ['extension/features/other-copies/index.js', null],
     ['extension/features/watch-page-restyle/index.js', null],

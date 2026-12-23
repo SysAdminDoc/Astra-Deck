@@ -106,7 +106,7 @@
         Playback: [
             { labelKey: 'settingsSectionSession', fallback: 'Session', match: /^(autoDismissStillWatching|resumePlayback|rememberVolume|pauseOtherTabs|autoPauseOnSwitch|disableAutoplayNext|preventAutoplay|ageRestrictionBypass|autoDismissContentWarning)$/ },
             { labelKey: 'settingsSectionTiming', fallback: 'Timing', match: /^(remainingTimeDisplay|showPlaylistDuration|showTimeInTabTitle|liveSpeedReset|scrollWheelSpeed|playbackSpeedOSD)$/ },
-            { labelKey: 'settingsSectionCaptionsNavigation', fallback: 'Captions & navigation', match: /^(autoSubtitles|autoSubtitlesWhenMuted|subtitlesOnRewind|autoOpenChapters|autoOpenTranscript|preloadComments|reversePlaylist)$/ },
+            { labelKey: 'settingsSectionCaptionsNavigation', fallback: 'Captions & navigation', match: /^(autoSubtitles|skipAutoCaptions|captionTiming|autoSubtitlesWhenMuted|subtitlesOnRewind|autoOpenChapters|autoOpenTranscript|preloadComments|reversePlaylist)$/ },
             { labelKey: 'settingsSectionRecoveryFullscreen', fallback: 'Recovery & fullscreen', match: /.*/ }
         ],
         Comments: [

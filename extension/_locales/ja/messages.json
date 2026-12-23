@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "サンセリフ"
   },
+  "captionTimingEarlierButton": {
+    "message": "少し早く"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "{time} 早く"
+  },
+  "captionTimingInSync": {
+    "message": "ずれなし"
+  },
+  "captionTimingLaterButton": {
+    "message": "少し遅く"
+  },
+  "captionTimingLaterTpl": {
+    "message": "{time} 遅く"
+  },
+  "captionTimingOffNote": {
+    "message": "字幕をオンにすると変化がわかります。"
+  },
+  "captionTimingTitle": {
+    "message": "字幕のタイミング"
+  },
   "categoryMeta_accessibility_description": {
     "message": "モーション軽減、コントラスト、フォーカス、読みやすさ。"
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "クリック時のプレイリストモードをバイパス"
+  },
+  "feature_captionTiming_desc": {
+    "message": "字幕と音声がずれているとき、字幕を最大10秒まで早めたり遅らせたりできるボタンをプレーヤーに追加します。動画ごとにゼロに戻ります。"
+  },
+  "feature_captionTiming_name": {
+    "message": "字幕のタイミング"
+  },
+  "feature_captionTiming_search": {
+    "message": "字幕 ずれ, 字幕 遅れ, 字幕 同期"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "アップロード日の横に動画の経過年数を表示（例: 「2年3か月前」）"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "登録チャンネルを並べ替え, 名前順, 五十音順, チャンネルを探す"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "自動生成の字幕が勝手にオンにならないようにします。人が書いた字幕だけが表示され、なければ何も出ません。字幕ボタンを押せば、見ている動画ではオンにできます。"
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "自動生成の字幕を表示しない"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "自動字幕 オフ, 間違った字幕, 手動字幕のみ"
   },
   "feature_sleepTimer_desc": {
     "message": "指定した分数後に再生を一時停止。プレーヤーのカウントダウンチップでキャンセルまたは 5 分追加が可能。"

@@ -185,6 +185,8 @@
   "stopShortsLooping": false,
   "hideShortsShopStickers": false,
   "fullscreenScroll": false,
+  "skipAutoCaptions": false,
+  "captionTiming": false,
   "autoSubtitlesWhenMuted": false,
   "subtitlesOnRewind": false,
   "liveSpeedReset": false,

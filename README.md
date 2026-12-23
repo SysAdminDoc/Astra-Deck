@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `532` entries across `18` categories |
-| Runtime graph | `144` modules, including `51` peeled feature modules and `341` declared feature IDs |
+| Settings schema | `534` entries across `18` categories |
+| Runtime graph | `145` modules, including `52` peeled feature modules and `343` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -251,7 +251,7 @@ SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.aj
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 526 settings, with its default, the values it takes and which builds have it.
+Every one of the 528 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -830,10 +830,12 @@ Every one of the 526 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Subtitles</strong>: 12 settings</summary>
+<summary><strong>Subtitles</strong>: 14 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
+| <a id="setting-skipAutoCaptions"></a><strong>Skip Auto-Generated Captions</strong><br><code>skipAutoCaptions</code> | Keeps auto-generated captions from coming on by themselves, so you get captions somebody wrote or none. The CC button still turns them on for the video you're watching. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-captionTiming"></a><strong>Caption Timing</strong><br><code>captionTiming</code> | Adds a player button that moves captions up to 10 seconds earlier or later when they don't match the sound. Every video starts back at zero. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-autoSubtitlesWhenMuted"></a><strong>Subtitles While Muted</strong><br><code>autoSubtitlesWhenMuted</code> | Turn captions on automatically while the video is muted and restore the previous caption state on unmute | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
 | <a id="setting-subtitlesOnRewind"></a><strong>Subtitles on Rewind</strong><br><code>subtitlesOnRewind</code> | After seeking backwards, show captions for 10 seconds so you can catch the missed line, then restore the previous caption state | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
 | <a id="setting-dualLanguageSubtitles"></a><strong>Dual-language Subtitles</strong><br><code>dualLanguageSubtitles</code> | Show an independently selected second caption track below YouTube captions when available | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |

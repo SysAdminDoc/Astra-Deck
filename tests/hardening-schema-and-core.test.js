@@ -136,11 +136,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Play Segments You Rewind Into 526, Resume a Moment Early 527,
     // Classic Sidebar 528, Sidebar Channels A to Z 529,
     // Profile Switch in the Top Bar 530, the pair it shows 531,
-    // Dim YouTube Before a Reminder 532.
+    // Dim YouTube Before a Reminder 532,
+    // Skip Auto-Generated Captions 533, Caption Timing 534.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 532,
-        'SETTINGS_SCHEMA must cover all 532 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 534,
+        'SETTINGS_SCHEMA must cover all 534 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

@@ -474,6 +474,27 @@
   "captionFontSans": {
     "message": "Sans serif"
   },
+  "captionTimingEarlierButton": {
+    "message": "Un po' prima"
+  },
+  "captionTimingEarlierTpl": {
+    "message": "{time} prima"
+  },
+  "captionTimingInSync": {
+    "message": "In sincrono"
+  },
+  "captionTimingLaterButton": {
+    "message": "Un po' dopo"
+  },
+  "captionTimingLaterTpl": {
+    "message": "{time} dopo"
+  },
+  "captionTimingOffNote": {
+    "message": "Attiva i sottotitoli per vedere la modifica."
+  },
+  "captionTimingTitle": {
+    "message": "Tempi dei sottotitoli"
+  },
   "categoryMeta_accessibility_description": {
     "message": "Movimento ridotto, contrasto, focus e comfort di lettura."
   },
@@ -2691,6 +2712,15 @@
   },
   "feature_bypassPlaylistMode_name": {
     "message": "Ignora modalità Playlist al clic"
+  },
+  "feature_captionTiming_desc": {
+    "message": "Aggiunge al player un pulsante che anticipa o ritarda i sottotitoli fino a 10 secondi quando non seguono l'audio. Ogni video riparte da zero."
+  },
+  "feature_captionTiming_name": {
+    "message": "Sincronizza i sottotitoli"
+  },
+  "feature_captionTiming_search": {
+    "message": "ritardo sottotitoli, sottotitoli fuori sincrono, spostare i sottotitoli"
   },
   "feature_channelAgeDisplay_desc": {
     "message": "Mostra l'età di un video (es. \"2 anni, 3 mesi fa\") accanto alla data di caricamento"
@@ -5132,6 +5162,15 @@
   },
   "feature_sidebarChannelsByName_search": {
     "message": "ordinare iscrizioni, ordine alfabetico, trovare un canale, elenco iscrizioni"
+  },
+  "feature_skipAutoCaptions_desc": {
+    "message": "Impedisce ai sottotitoli automatici di attivarsi da soli, così vedi quelli scritti da qualcuno oppure nessuno. Il pulsante dei sottotitoli li attiva comunque per il video che stai guardando."
+  },
+  "feature_skipAutoCaptions_name": {
+    "message": "Salta i sottotitoli automatici"
+  },
+  "feature_skipAutoCaptions_search": {
+    "message": "disattivare sottotitoli automatici, sottotitoli sbagliati, solo sottotitoli manuali"
   },
   "feature_sleepTimer_desc": {
     "message": "Metti in pausa la riproduzione dopo un numero scelto di minuti. Il chip conto alla rovescia del player ti permette di annullare o aggiungere 5 minuti."

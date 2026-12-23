@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Later (P3)
 
-- [ ] P3: Captions: skip auto-generated ones, and shift late ones
-  Why: Some viewers want real captions or none, and badly timed ones can't be fixed.
-  Evidence: Auto-generated detection already exists (`extension/features/subtitles/index.js:132`). No timing offset exists.
-  Touches: `extension/features/subtitles/index.js`, `extension/ytkit-main.js`, `extension/core/settings-schema.js`, 11 locales.
-  Acceptance: One switch leaves captions off when the only track is auto-generated. A per-video offset moves captions up to 10 seconds either way in tenths and resets on the next video.
-  Complexity: M
-
 - [ ] P3: Accept a ranked list of audio languages
   Why: Caption language takes an ordered list, audio takes one.
   Evidence: `preferredAudioLang` at `extension/core/settings-schema.js:922`.
