@@ -11,6 +11,9 @@
     const DATA_KEY = 'perChannelIntroOutroData';
     const MAX_CHANNELS = 500;
     const MAX_SECONDS = 3600;
+    // YouTube keeps earlier pages in the document, hidden, and their channel
+    // names come first.
+    const WATCH_METADATA = 'ytd-watch-flexy ytd-watch-metadata';
     const OWNER_HOST = 'ytd-video-owner-renderer #upload-info, ytd-video-owner-renderer #container, ytd-channel-name';
     const ATTACH_DELAY_MS = 1200;
     const ATTACH_TRIES = 8;
@@ -30,6 +33,7 @@
         .ytkit-io-button{min-height:32px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.24);background:transparent;color:inherit;font:12px/1.2 system-ui;cursor:pointer;}
         .ytkit-io-button:hover{background:rgba(255,255,255,0.08);}
         .ytkit-io-button[hidden]{display:none;}
+        .ytkit-io-button:disabled{opacity:.5;cursor:default;}
         .ytkit-io-chip:focus-visible,.ytkit-io-input:focus-visible,.ytkit-io-button:focus-visible{outline:2px solid #3ea6ff;outline-offset:1px;}
         html:not([dark]) .ytkit-io-chip{background:#eff6ff;color:#1e40af;border-color:#bfdbfe;}
         html:not([dark]) .ytkit-io-chip[data-set="true"]{background:#fff7ed;color:#9a3412;border-color:#fed7aa;}
@@ -104,11 +108,12 @@
             },
 
             _currentChannel() {
+                const metadata = document.querySelector(WATCH_METADATA);
                 for (const selector of [
                     'ytd-video-owner-renderer a[href*="/channel/"], #channel-name a[href*="/channel/"]',
                     'ytd-video-owner-renderer a[href^="/@"], #channel-name a[href^="/@"]'
                 ]) {
-                    const key = channelSettingsKey(document.querySelector(selector)?.getAttribute('href'));
+                    const key = channelSettingsKey(metadata?.querySelector(selector)?.getAttribute('href'));
                     if (key) return key;
                 }
                 return '';
@@ -116,13 +121,18 @@
 
             _onTimeUpdate() {
                 const video = this._video;
-                // The ad plays in the same element, and it isn't the channel's.
-                if (!video || video.closest?.('.ad-showing')) return;
+                const ad = this._syncAd();
+                // Autoplay swaps the next video into the same element before
+                // the page moves on, and these are the last one's times.
+                if (!video || ad || getVideoId() !== this._videoId) return;
                 const { intro, outro } = this._readOffsets(this._channel);
                 const time = video.currentTime;
                 // Back at the very start after its end was skipped: a looped
                 // video, so both ends are due again.
-                if (this._outroDone && time < 1) { this._introDone = false; this._outroDone = false; }
+                if (this._outroDone && time < 1 && video.duration === this._outroDuration) {
+                    this._introDone = false;
+                    this._outroDone = false;
+                }
                 const skip = nextSkip({
                     time, duration: video.duration, intro, outro,
                     introDone: this._introDone, outroDone: this._outroDone
@@ -131,15 +141,22 @@
                 if (intro > 0 && time >= intro) this._introDone = true;
                 if (!skip) return;
                 if (skip.part === 'intro') this._introDone = true;
-                else this._outroDone = true;
+                else { this._outroDone = true; this._outroDuration = video.duration; }
                 try { video.currentTime = skip.to; } catch (_) { /* reason: a source that is still loading refuses a seek */ }
+            },
+
+            // An ad plays in the same element, and its time isn't the video's.
+            _syncAd() {
+                const ad = Boolean(this._video?.closest?.('.ad-showing'));
+                for (const use of this._useButtons || []) use.disabled = ad;
+                return ad;
             },
 
             _attach(tries = ATTACH_TRIES) {
                 this._attachTimer = null;
                 if (!isWatchPagePath()) return;
                 const videoId = getVideoId();
-                const shown = document.querySelector('ytd-watch-metadata')?.getAttribute('video-id');
+                const shown = document.querySelector(WATCH_METADATA)?.getAttribute('video-id');
                 // Until the page catches up, the owner row still names the
                 // last video's channel, and its times aren't for this one.
                 this._channel = shown && shown !== videoId ? '' : this._currentChannel();
@@ -181,7 +198,7 @@
             _renderChip() {
                 if (!this._chip?.isConnected) {
                     this._chip?.remove?.();
-                    const host = document.querySelector(OWNER_HOST);
+                    const host = document.querySelector(WATCH_METADATA)?.querySelector(OWNER_HOST);
                     if (!host) return;
                     const chip = document.createElement('button');
                     chip.type = 'button';
@@ -259,6 +276,7 @@
                     // Setting a number while you watch isn't a request to jump.
                     this._introDone = true;
                     this._outroDone = true;
+                    this._outroDuration = this._video?.duration;
                     this._writeOffsets(channel, intro, outro);
                     start.clear.hidden = !intro;
                     end.clear.hidden = !outro;
@@ -268,11 +286,13 @@
                 end.input.addEventListener('input', save);
                 start.use.addEventListener('click', (event) => {
                     event.preventDefault();
+                    if (this._syncAd()) return;
                     start.input.value = String(clampSeconds(this._video?.currentTime));
                     save();
                 });
                 end.use.addEventListener('click', (event) => {
                     event.preventDefault();
+                    if (this._syncAd()) return;
                     const video = this._video;
                     end.input.value = String(clampSeconds(Math.ceil((video?.duration || 0) - (video?.currentTime || 0))));
                     save();
@@ -287,6 +307,8 @@
                 panel.append(title, start.field, end.field);
                 document.body.appendChild(panel);
                 this._panel = panel;
+                this._useButtons = [start.use, end.use];
+                this._syncAd();
                 this._placePanel();
                 this._chip.setAttribute('aria-expanded', 'true');
                 start.input.focus?.({ preventScroll: true });
@@ -315,6 +337,7 @@
                 this._keyListener = null;
                 this._panel?.remove();
                 this._panel = null;
+                this._useButtons = null;
                 this._chip?.setAttribute?.('aria-expanded', 'false');
                 if (returnFocus) this._chip?.focus?.({ preventScroll: true });
             },
@@ -340,6 +363,10 @@
                 this._timeListener = () => this._onTimeUpdate();
                 this._styleElement = injectStyle(STYLES, 'channel-intro-outro', true);
                 addNavigateRule(FEATURE_ID, () => {
+                    // YouTube also refreshes a page in place, which must not
+                    // close the form someone is typing in.
+                    if (this._channel && this._chip?.isConnected && getVideoId() === this._videoId
+                        && getMainVideoElement() === this._video) return;
                     this._closePanel();
                     this._detachVideo();
                     // It names the last channel's times until the new one is known.

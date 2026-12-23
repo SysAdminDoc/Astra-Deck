@@ -95,6 +95,27 @@ test('every color theme reaches the names YouTube paints with', () => {
     }
 });
 
+test('the collapsed description stays readable under every color theme', () => {
+    const { contrast } = require('../scripts/check-contrast');
+    const sheets = [];
+    const restyle = loadFeature('watchPageRestyle', {
+        stripCommentRestyleCss: require('../extension/core/styles.js').stripCommentRestyleCss,
+        injectStyle: (css) => { sheets.push(css); return { remove() {} }; },
+        document: { documentElement: { classList: { add() {}, remove() {} } } }
+    });
+    restyle.init();
+    const [, color] = sheets.join('').match(/\}ytd-watch-metadata #description-inline-expander #snippet\{[^}]*?;color:([^;}]+?) !important/) || [];
+    assert.match(color || '', /^var\(--ytkit-split-theme-muted,/, 'the theme\'s own muted text, not a fixed grey');
+    const theme = loadFeature('colorThemeManager', { getRepoAssetUrl: (name) => name });
+    for (const name of Object.keys(theme._themeData)) {
+        const palette = theme._getTheme(name);
+        const [, muted] = theme._buildCSS(palette).match(/--ytkit-split-theme-muted: (#[0-9a-f]{6})/);
+        for (const ground of ['base', 'mantle', 'surface0']) {
+            assert.ok(contrast(muted, palette[ground]) >= 4.5, `${name} on ${ground}: ${contrast(muted, palette[ground]).toFixed(2)}`);
+        }
+    }
+});
+
 test('a whole sheet passed without the raw flag is still a sheet', () => {
     withDocument((styles) => {
         const { injectStyle } = require('../extension/core/styles.js');

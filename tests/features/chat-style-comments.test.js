@@ -203,8 +203,11 @@ test('premium comments finish with one flat tokenized theme in normal watch mode
     const normalLane = css.slice(css.indexOf('/* Final normal-watch theme layer.'));
 
     assert.match(normalLane, /html\.ytkit-watch-restyle:not\(\.ytkit-split-active\):not\(\.ytkit-split-open\)/);
-    assert.match(normalLane, /background: var\(--ytkit-premium-panel\) !important/);
-    assert.match(normalLane, /color: var\(--ytkit-premium-text\) !important/);
+    assert.match(normalLane, /background: var\(--ytkit-watch-panel\) !important/);
+    assert.match(normalLane, /color: var\(--ytkit-watch-text\) !important/);
+    // The --ytkit-watch-* names are the ones a picked color theme reaches.
+    const restyled = normalLane.slice(0, normalLane.indexOf('html:is(.ytkit-split-active'));
+    assert.deepEqual(restyled.match(/--ytkit-premium-(?!accent)[\w-]+/g), null);
     assert.match(normalLane, /\[disabled\][\s\S]*opacity: 0\.46 !important/);
     assert.match(normalLane, /:focus-visible[\s\S]*outline: 2px solid var\(--ytkit-premium-accent\)/);
     assert.match(normalLane, /ytd-comment-engagement-bar :is\(svg, path\)[\s\S]*fill: currentColor !important/);

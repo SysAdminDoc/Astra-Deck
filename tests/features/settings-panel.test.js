@@ -1692,6 +1692,22 @@ test('Settings Profiles draws its picker in its own card and keeps a refused nam
             press('Rename');
             await submit('Music');
             assert.match(hint.textContent, /already have a profile/);
+            // Escape backs out of the rename. Unclaimed, the browser would
+            // take the same key as "close the panel".
+            const cancel = box.querySelectorAll('button').find((node) => node.textContent === 'Cancel');
+            cancel.click = () => cancel.onclick();
+            const claimed = [];
+            const escape = () => input.dispatchEvent({
+                type: 'keydown', key: 'Escape',
+                preventDefault: () => claimed.push('default'), stopPropagation: () => claimed.push('spread')
+            });
+            escape();
+            assert.deepEqual(claimed.sort(), ['default', 'spread']);
+            assert.equal(input.value, '');
+            escape();
+            assert.equal(claimed.length, 2, 'with nothing to back out of, the key is the panel\'s');
+
+            press('Rename');
             await submit('Desk');
             assert.deepEqual(calls.at(-1), ['rename', 'Work', 'Desk']);
             await press('Delete');

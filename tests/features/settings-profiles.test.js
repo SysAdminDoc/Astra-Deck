@@ -19,7 +19,7 @@ function world(start = {}) {
         'UNSAFE_OBJECT_KEYS', 'isPlainObject', 'isSafeObjectKey', 'RETIRED_SETTING_KEYS', 'settingsManager', 'settingsEchoForm',
         'areSettingValuesEqual', 'getChangedSettingKeys', 'normalizeProfileMode', 'getDefaultSyncSafePrefsAllowlist',
         'sanitizeProfileAllowlist', 'normalizeProfileModelSettings', 'getProfileExportMode', 'getProfileInternalKeys',
-        'getProfileSecretKeys', 'cloneProfileValue', 'getSafeStoreExcludedKeys', 'shouldIncludeSettingInProfile',
+        'getProfileSecretKeys', 'getProfileUserDataKeys', 'cloneProfileValue', 'getSafeStoreExcludedKeys', 'shouldIncludeSettingInProfile',
         'createSettingsProfileSnapshot', 'PRESET_EXPLICIT_KEYS', 'activePresetLayers', 'buildPresetRecipeUpdate',
         'buildPresetRestoreUpdate', 'alignPresetBackups'
     ], {
@@ -91,6 +91,48 @@ test('today\'s watch time moving on is not a change to the profile', async () =>
     await profiles.save('Work');
     set({ dwWatchTimeToday: 400 });
     assert.equal(profiles.isChanged('Work'), false);
+});
+
+test('notes, groups and channel times made since stay, through the switch and its undo', async () => {
+    const { profiles, appState, toasts, set } = world({
+        videoNotesData: { aaaaaaaaaaa: 'first' },
+        perChannelIntroOutroData: { '/@one': { introSec: 5, outroSec: 0 } }
+    });
+    await profiles.save('Work');
+    const since = {
+        videoNotesData: { aaaaaaaaaaa: 'first', bbbbbbbbbbb: 'second' },
+        shortsWatchTimeToday: { date: '2026-12-23', seconds: 300, snoozeUntil: 0 },
+        perChannelIntroOutroData: { '/@one': { introSec: 9, outroSec: 0 }, '/@two': { introSec: 3, outroSec: 0 } },
+        sbPerChannelProfilesData: { UCone: { intro: 'skip' } },
+        deArrowChannelOverrides: { UCone: { mode: 'off' } },
+        subscriptionGroupData: { groups: [{ id: 'g1', name: 'Music' }] },
+        subscriptionLastVisitData: { UCone: 1 },
+        subscriptionUnsubscribeStagingData: { UCtwo: 1 },
+        subscriptionAiTagData: { UCone: ['music'] }
+    };
+    const kept = () => Object.fromEntries(Object.keys(since).map((key) => [key, appState.settings[key]]));
+    set(since);
+    assert.equal(profiles.isChanged('Work'), false, 'taking a note is not a change to the profile');
+
+    set({ colorTheme: 'nord' });
+    await profiles.load('Work');
+    assert.equal(appState.settings.colorTheme, 'none');
+    assert.deepEqual(kept(), since);
+
+    since.videoNotesData = { ...since.videoNotesData, ccccccccccc: 'after the switch' };
+    set({ videoNotesData: since.videoNotesData });
+    await toasts.at(-1).undo();
+    assert.equal(appState.settings.colorTheme, 'nord');
+    assert.deepEqual(kept(), since, 'and what came after the switch outlives the undo');
+});
+
+test('a profile saved with an old copy of the notes does not bring it back', async () => {
+    const { profiles, appState, settingsManager } = world({ videoNotesData: { aaaaaaaaaaa: 'now' } });
+    appState.settings._profiles = { Old: { ...settingsManager.defaults, _settingsVersion: 13, videoNotesData: { aaaaaaaaaaa: 'then' } } };
+    await profiles.load('Old');
+    assert.deepEqual(appState.settings.videoNotesData, { aaaaaaaaaaa: 'now' });
+    await profiles.save('New');
+    assert.equal('videoNotesData' in appState.settings._profiles.New, false);
 });
 
 test('switching away from a preset and back leaves the preset\'s own backup in step', async () => {

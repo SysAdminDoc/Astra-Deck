@@ -41,7 +41,7 @@ function world(t) {
     };
     const link = make('a');
     const metadata = make('ytd-watch-metadata', '', make('ytd-video-owner-renderer', '', make('div', 'upload-info', make('div', 'channel-name', link))));
-    document.body.append(metadata);
+    document.body.append(make('ytd-watch-flexy', '', metadata));
     const video = make('video');
     Object.assign(video, { currentTime: 0, duration: 600, closest: () => null });
 
@@ -76,7 +76,9 @@ function world(t) {
         .dispatchEvent({ type: 'click', preventDefault() {}, stopPropagation() {} });
     const open = () => chip().dispatchEvent({ type: 'click', preventDefault() {}, stopPropagation() {} });
     feature.init();
-    return { document, feature, settings, saves, video, arrive, at, chip, open, press, metadata, tick: (ms) => t.mock.timers.tick(ms) };
+    return { document, feature, settings, saves, video, arrive, show, at, chip, open, press, metadata, make,
+        refresh: () => { for (const rule of rules.values()) rule(); t.mock.timers.tick(1200); },
+        tick: (ms) => t.mock.timers.tick(ms) };
 }
 
 test('times set from the button beside the channel name skip that channel\'s next video and no other', (t) => {
@@ -120,6 +122,75 @@ test('until the page names the new channel, the last one\'s times are not used',
     tick(1000);
     assert.equal(chip().textContent, 'Skip intro/outro');
     assert.equal(at(2), 2);
+});
+
+test('the button and the channel come from the page being watched, not a hidden earlier one', (t) => {
+    const { document, feature, arrive, chip, make } = world(t);
+    const link = make('a');
+    link.setAttribute('href', '/channel/UCsearchresult');
+    const hidden = make('ytd-channel-name', 'channel-name', link);
+    const watch = document.querySelector('ytd-watch-flexy');
+    document.body.append(make('ytd-search', '', make('ytd-video-renderer', '', hidden)));
+    document.body.append(watch);
+    assert.equal(document.querySelector('ytd-channel-name')?.id, 'channel-name', 'the search page is first in the document');
+    arrive('/@watched', 'aaaaaaaaaaa');
+    assert.equal(feature._channel, '/@watched');
+    assert.ok(watch.contains(chip()));
+});
+
+test('the last channel\'s times never reach a video that started before the page moved on', (t) => {
+    const { settings, video, arrive, at } = world(t);
+    settings.perChannelIntroOutroData = { '/@first': { introSec: 60, outroSec: 30 } };
+    arrive('/@first', 'aaaaaaaaaaa');
+    assert.equal(at(1), 60);
+    assert.equal(at(571), 600);
+    video.duration = 900;
+    assert.equal(at(0.3), 0.3, 'autoplay put another video in the same player');
+    video.duration = 600;
+    assert.equal(at(0.3), 60, 'the same video looped');
+});
+
+test('nor does it once the address names the next video', (t) => {
+    const { feature, settings, video, arrive, at, show } = world(t);
+    settings.perChannelIntroOutroData = { '/@first': { introSec: 60, outroSec: 30 } };
+    arrive('/@first', 'aaaaaaaaaaa');
+    show('/@first', 'bbbbbbbbbbb', 'aaaaaaaaaaa');
+    video.duration = 600;
+    assert.equal(feature._channel, '/@first', 'the feature has not heard yet');
+    assert.equal(at(0.3), 0.3);
+    assert.equal(at(580), 580);
+});
+
+test('a refresh of the same page leaves the open form alone', (t) => {
+    const { document, chip, open, arrive, refresh } = world(t);
+    arrive('/@first', 'aaaaaaaaaaa');
+    open();
+    const before = chip();
+    const form = document.querySelector('.ytkit-io-panel');
+    form.querySelector('input').value = '4';
+    refresh();
+    assert.ok(document.querySelector('.ytkit-io-panel') === form, 'the form is still up');
+    assert.equal(form.querySelector('input').value, '4');
+    assert.ok(chip() === before);
+});
+
+test('during an ad the "here" buttons rest, since the time shown is the ad\'s', (t) => {
+    const { document, saves, video, arrive, at, open, press } = world(t);
+    arrive('/@first', 'aaaaaaaaaaa');
+    video.closest = () => ({});
+    video.currentTime = 7;
+    open();
+    const here = document.querySelectorAll('.ytkit-io-button').filter((node) => /here/.test(node.textContent));
+    assert.deepEqual(here.map((node) => node.disabled), [true, true]);
+    press('Skip up to here');
+    press('Skip from here on');
+    assert.equal(saves.length, 0);
+
+    video.closest = () => null;
+    at(12);
+    assert.deepEqual(here.map((node) => node.disabled), [false, false], 'back with the video');
+    press('Skip up to here');
+    assert.equal(saves.at(-1)['/@first'].introSec, 12);
 });
 
 test('each time clears on its own, an ad is left alone, and turning it off tidies up', (t) => {

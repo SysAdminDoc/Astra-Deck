@@ -5917,6 +5917,9 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
         input.addEventListener('input', () => showProblem(null));
         input.addEventListener('keydown', (event) => {
             if (event.key !== 'Escape' || renaming === null) return;
+            // Both: the browser closes the panel itself on an Escape nobody
+            // claimed, whether or not the event went any further.
+            event.preventDefault();
             event.stopPropagation();
             cancelBtn.click();
         });
