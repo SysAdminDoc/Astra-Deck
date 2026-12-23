@@ -106,6 +106,12 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Disable Autoplay Next Video keeps trying to switch autoplay off in a tab you opened in the background, even after a long while there.
 - Undoing a reset brings back a dropdown value that isn't in its list, instead of leaving the dropdown empty.
 - A setting you change in the toolbar popup is no longer replaced by older text still sitting in the settings panel.
+- Anti-Translate no longer writes the whole description over the views and date line. The original description now sits where the translated one was, with its web addresses and times as links, and a description that was never translated is left alone.
+- Anti-Translate also restores the description of every video you click to afterwards. It only worked on the first one you opened.
+- Precise View Counts works again. YouTube had moved the count and it changed nothing. The exact upload date shows beside it, and the full number stays when you fold the description.
+- Normalize Clickbait Titles works on the video cards YouTube shows today, including the ones beside the player and on channel pages.
+- Normalize Clickbait Titles changes every shouted word. Short ones such as "THIS" and "BEST" used to stay in capitals, "DON'T" became "DON't", and mixed-case names such as "iPhone" lost their capitals.
+- A title changed by Anti-Translate or Normalize Clickbait Titles no longer stays on the page after you move to another video.
 
 ### Changed
 

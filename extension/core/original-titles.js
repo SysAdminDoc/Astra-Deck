@@ -175,8 +175,9 @@
         return out;
     }
 
+    // Case is no sign of a translation: Normalize Clickbait Titles changes it.
     function normalizeForCompare(value) {
-        return String(value || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+        return String(value || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
     }
 
     function titlesDiffer(displayed, original) {

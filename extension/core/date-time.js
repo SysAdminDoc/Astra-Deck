@@ -37,9 +37,9 @@
     }
 
     // After an in-app navigation YouTube leaves the microdata tags and the first
-    // JSON-LD block describing the tab's first video, so a date only counts when
+    // JSON-LD block describing the tab's first video, so a fact only counts when
     // the block it came from names this video.
-    function readWatchUploadDate(documentRef, videoId) {
+    function watchVideoFact(documentRef, videoId, read) {
         const id = String(videoId || '');
         if (!id) return '';
         for (const script of documentRef?.querySelectorAll?.('script[type="application/ld+json"]') || []) {
@@ -47,11 +47,33 @@
             try {
                 data = JSON.parse(script.textContent || '');
             } catch { /* reason: a half-written block says nothing about this video */ }
-            if (data?.['@type'] === 'VideoObject' && data.uploadDate
-                && String(data.embedUrl || data.url || '').includes(id)) {
-                return String(data.uploadDate);
-            }
+            if (data?.['@type'] !== 'VideoObject' || !String(data.embedUrl || data.url || '').includes(id)) continue;
+            const value = read(data);
+            if (value) return String(value);
         }
+        return '';
+    }
+
+    // The description as the channel wrote it, whatever language YouTube shows.
+    function readWatchDescription(documentRef, videoId) {
+        return watchVideoFact(documentRef, videoId, (data) => data.description);
+    }
+
+    function readWatchViewCount(documentRef, videoId) {
+        const count = watchVideoFact(documentRef, videoId, (data) => {
+            const counters = Array.isArray(data.interactionStatistic) ? data.interactionStatistic : [data.interactionStatistic];
+            return counters.find((counter) => /WatchAction$/.test(
+                String(counter?.interactionType?.['@type'] || counter?.interactionType || '')
+            ))?.userInteractionCount;
+        });
+        return /^\d+$/.test(count) ? Number(count) : null;
+    }
+
+    function readWatchUploadDate(documentRef, videoId) {
+        const id = String(videoId || '');
+        if (!id) return '';
+        const stated = watchVideoFact(documentRef, id, (data) => data.uploadDate);
+        if (stated) return stated;
         const meta = documentRef?.querySelector?.('meta[itemprop="datePublished"], meta[itemprop="uploadDate"]');
         const value = meta?.getAttribute?.('content');
         const named = meta?.parentElement?.querySelector?.('link[itemprop="url"]')?.getAttribute?.('href');
@@ -261,7 +283,9 @@
         hasExplicitTime,
         parseRelativeYouTubeAge,
         parseYouTubeDate,
+        readWatchDescription,
         readWatchUploadDate,
+        readWatchViewCount,
         restoreRelativeDates
     });
 })();

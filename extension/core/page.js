@@ -97,6 +97,50 @@
         return PageTypes.OTHER;
     }
 
+    // Every text node under an element, in reading order.
+    function pageTextNodes(element, found = []) {
+        for (const child of element?.childNodes || []) {
+            if (child.nodeType === 3) {
+                if (child.data) found.push(child);
+            } else pageTextNodes(child, found);
+        }
+        return found;
+    }
+
+    // Changes what one of YouTube's own text elements says. YouTube goes on
+    // writing to the text nodes it made, so they stay: swapping them out
+    // through textContent leaves the old words on the next video, or puts the
+    // new ones behind them. Text of the same length goes back into the same
+    // runs, which keeps a link in the middle a link. Returns a function that
+    // puts the old text back, unless YouTube has written there since.
+    function writePageText(element, text) {
+        const value = String(text);
+        const nodes = pageTextNodes(element);
+        if (!nodes.length) {
+            const before = element.textContent;
+            element.textContent = value;
+            return () => { if (element.textContent === value) element.textContent = before; };
+        }
+        const before = nodes.map((node) => node.data);
+        let written;
+        if (before.join('').length === value.length) {
+            let at = 0;
+            written = before.map((run) => value.slice(at, at += run.length));
+        } else {
+            const readable = nodes.filter((node) => node.data.trim());
+            const main = readable.find((node) => {
+                const link = node.parentElement?.closest?.('a');
+                return !link || link === element || !element.contains(link);
+            }) || readable[0] || nodes[0];
+            written = nodes.map((node) => (node === main ? value : ''));
+        }
+        nodes.forEach((node, index) => { if (node.data !== written[index]) node.data = written[index]; });
+        return () => {
+            if (nodes.some((node, index) => node.data !== written[index])) return;
+            nodes.forEach((node, index) => { node.data = before[index]; });
+        };
+    }
+
     Object.assign(core, {
         PageTypes,
         getCurrentPage,
@@ -106,6 +150,7 @@
         isMusicHost,
         isSearchPagePath,
         isShortsPagePath,
-        isWatchPagePath
+        isWatchPagePath,
+        writePageText
     });
 })();

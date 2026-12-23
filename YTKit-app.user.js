@@ -141,6 +141,12 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 	const findCommentsRoot = typeof globalThis.YTKitCore?.findCommentsRoot === 'function'
 		? globalThis.YTKitCore.findCommentsRoot
 		: (doc = document) => doc.querySelector('ytd-comments#comments');
+	const writePageText = typeof globalThis.YTKitCore?.writePageText === 'function'
+		? globalThis.YTKitCore.writePageText
+		: (element, text) => {
+			element.textContent = text;
+			return () => {};
+		};
 	const shownCommentKey = typeof globalThis.YTKitCore?.shownCommentKey === 'function'
 		? globalThis.YTKitCore.shownCommentKey
 		: (comment) => comment.querySelector('#published-time-text a')?.getAttribute('href') || '-';
@@ -9484,43 +9490,57 @@ const STORAGE_KEYS = Object.freeze({
 					this._processAll();
 				}, delay);
 			},
-			_toTitleCase(str) {
-				const letters = str.replace(/[^a-zA-Z]/g, '');
-				if (letters.length < 4) return str;
-				const upperCount = (str.match(/[A-Z]/g) || []).length;
-				if (upperCount / letters.length < 0.5) return str;
-				return str.replace(/\b([A-Z]{2,4})\b/g, '|||$1|||')
-					.toLowerCase()
-					.replace(/\|\|\|([^|]+)\|\|\|/g, (_, acr) => acr.toUpperCase())
-					.replace(/(^|\s|["\-(\[])([a-z])/g, (_, pre, c) => pre + c.toUpperCase())
-					.replace(/\bi\b/g, 'I');
+			_ACRONYMS: new Set(('AI AKA API ASAP ASMR ATM ATV CEO CIA CPU DIY DNA EA EP EU EV FAQ FBI FIFA GPU GTA HIV ICU IMAX IPO IQ '
+				+ 'IRS ISS NASA NATO NBA NYC OS POV PSA RAM RIP RNA RPG SUV UAE UFC UFO UI UK UN US USA USB USSR VIP WWE WWII').split(' ')),
+			_SHORTENED: new Set(['MR', 'MRS', 'MS', 'DR', 'ST', 'JR', 'SR', 'VS', 'FT']),
+			_titleCaseWord(word) {
+				if (word !== word.toUpperCase()) return word;
+				const stem = word.split(/['’]/)[0];
+				const spoken = /[AEIOUY]/.test(stem.normalize('NFD')) || this._SHORTENED.has(stem);
+				const roman = /^(?=[IVX]{2})X{0,3}(?:IX|IV|V?I{0,3})$/.test(stem);
+				const kept = roman || this._ACRONYMS.has(stem) || (!spoken && stem.length <= 5) ? stem.length : 1;
+				return word.slice(0, kept) + word.slice(kept).toLowerCase();
 			},
+			_toTitleCase(str) {
+				const letters = str.match(/\p{Script=Latin}/gu) || [];
+				if (letters.length < 4) return str;
+				const upperCount = letters.filter((letter) => /\p{Lu}/u.test(letter)).length;
+				if (upperCount / letters.length < 0.5) return str;
+				return str.replace(/(?<![\p{Script=Latin}\p{Nd}])\p{Script=Latin}+(?:['’]\p{Script=Latin}+)*/gu, (word) => this._titleCaseWord(word));
+			},
+			_TITLE_SELECTOR: [
+				'#video-title',
+				'#video-title-link yt-formatted-string',
+				'a.ytLockupMetadataViewModelTitle',
+				'ytd-watch-metadata h1 yt-formatted-string'
+			].map((selector) => `${selector}:not(.daCustomTitle):not([data-ytkit-dearrow-title])`).join(', '),
+			_seen: null,
 			_processTitle(el) {
-				const text = el.textContent.trim();
-				if (!text) return;
-				if (el._ytkitNormalized) {
-					if (text === el._ytkitNormalizedText) return;
-					el.removeAttribute('data-ytkit-normalized');
-					el.title = '';
-					delete el._ytkitNormalized;
-					delete el._ytkitOriginalTitle;
-					delete el._ytkitNormalizedText;
-				}
+				const text = el.textContent;
+				const seen = this._seen.get(el);
+				if (seen?.text === text || !text.trim()) return;
+				if (seen) this._forget(el, seen);
 				const normalized = this._toTitleCase(text);
-				if (normalized !== text) {
-					el._ytkitOriginalTitle = text;
-					el._ytkitNormalizedText = normalized;
-					el.textContent = normalized;
-					el._ytkitNormalized = true;
-					el.setAttribute('data-ytkit-normalized', '1');
-					el.title = text;
-				}
+				const entry = { text: normalized, hover: el.getAttribute('title'), undo: null };
+				this._seen.set(el, entry);
+				if (normalized === text) return;
+				entry.undo = writePageText(el, normalized);
+				el.setAttribute('data-ytkit-normalized', '1');
+				el.title = text.trim();
+			},
+			_forget(el, seen) {
+				this._seen.delete(el);
+				if (!seen.undo) return;
+				seen.undo();
+				el.removeAttribute('data-ytkit-normalized');
+				if (seen.hover === null) el.removeAttribute('title');
+				else el.setAttribute('title', seen.hover);
 			},
 			_processAll() {
-				document.querySelectorAll('#video-title, #video-title-link yt-formatted-string, ytd-rich-grid-media #video-title-link, h3.ytd-rich-grid-media a#video-title-link').forEach(el => this._processTitle(el));
-				document.querySelectorAll('h1.ytd-watch-metadata yt-formatted-string, #title h1 yt-formatted-string').forEach(el => this._processTitle(el));
+				document.querySelectorAll(this._TITLE_SELECTOR).forEach(el => this._processTitle(el));
 			},
 			init() {
+				this._seen = new WeakMap();
 				this._processAll();
 				addMutationRule(this.id, () => this._processAll());
 				addNavigateRule('titleNorm', () => this._scheduleProcess(1000));
@@ -9530,13 +9550,10 @@ const STORAGE_KEYS = Object.freeze({
 				removeMutationRule(this.id);
 				removeNavigateRule('titleNorm');
 				document.querySelectorAll('[data-ytkit-normalized]').forEach(el => {
-					if (el._ytkitOriginalTitle) el.textContent = el._ytkitOriginalTitle;
-					el.removeAttribute('data-ytkit-normalized');
-					el.title = '';
-					delete el._ytkitOriginalTitle;
-					delete el._ytkitNormalizedText;
-					delete el._ytkitNormalized;
+					const seen = this._seen?.get(el);
+					if (seen) this._forget(el, seen);
 				});
+				this._seen = null;
 			}
 		},
 		{
@@ -10261,6 +10278,7 @@ const STORAGE_KEYS = Object.freeze({
 			_processTimer: null,
 			_dateEl: null,
 			_styleEl: null,
+			_settledText: null,
 			_scheduleProcess(delay = 1500) {
 				if (this._processTimer) clearTimeout(this._processTimer);
 				this._processTimer = setTimeout(() => {
@@ -10268,24 +10286,43 @@ const STORAGE_KEYS = Object.freeze({
 					this._process();
 				}, delay);
 			},
+			_recheck() {
+				if (this._processTimer) return;
+				const text = this._getCountElement()?.textContent || null;
+				if (text && text !== this._settledText) this._scheduleProcess(50);
+			},
+			_getInfoLine() {
+				return document.querySelector('ytd-watch-metadata yt-formatted-string#info')
+					|| document.querySelector('ytd-watch-metadata .view-count, #info-text .view-count, ytd-video-primary-info-renderer .view-count');
+			},
+			_getCountElement() {
+				const line = this._getInfoLine();
+				return line?.querySelector('span') || line;
+			},
+			_getViewCount() {
+				const currentVideoId = getVideoId();
+				const details = _rw.ytInitialPlayerResponse?.videoDetails;
+				const count = details?.videoId === currentVideoId ? Number(details?.viewCount) : 0;
+				return count || globalThis.YTKitCore?.readWatchViewCount?.(document, currentVideoId) || 0;
+			},
 			_process() {
-				const infoEl = document.querySelector('ytd-watch-metadata #info-container yt-formatted-string, ytd-watch-metadata .view-count, #info-text .view-count, ytd-video-primary-info-renderer .view-count');
 				try {
-					const playerResponse = _rw.ytInitialPlayerResponse;
-					const viewCount = playerResponse?.videoDetails?.viewCount;
-					if (infoEl && !infoEl.dataset.ytkitPrecise && viewCount) {
-						const formatted = Number(viewCount).toLocaleString(globalThis.YTKitCore?.formatLocale?.());
-						const text = infoEl.textContent;
-						const parseCount = globalThis.YTKitCore?.parseCompactCount;
-						const carriesCount = parseCount
-							? parseCount(text, null) !== null
-							: /view/i.test(text || '');
-						if (carriesCount) {
-							infoEl.dataset.ytkitPreciseOriginal = text;
-							infoEl.textContent = t('preciseViewCountTpl', '{count} views').replace('{count}', formatted);
-							infoEl.dataset.ytkitPrecise = '1';
-						}
+					const countEl = this._getCountElement();
+					const text = countEl?.textContent || '';
+					if (countEl?.dataset.ytkitPrecise && text !== this._settledText) {
+						delete countEl.dataset.ytkitPrecise;
+						delete countEl.dataset.ytkitPreciseOriginal;
 					}
+					const shown = globalThis.YTKitCore?.parseCompactCount?.(text, null);
+					const count = shown ? this._getViewCount() : 0;
+					const digits = (value) => String(value).match(/\p{Nd}/gu)?.length || 0;
+					if (count && Math.abs(count - shown) <= count / 10 && digits(text) < digits(count)) {
+						const formatted = count.toLocaleString(globalThis.YTKitCore?.formatLocale?.());
+						countEl.dataset.ytkitPreciseOriginal = text;
+						countEl.dataset.ytkitPrecise = '1';
+						writePageText(countEl, t('preciseViewCountTpl', '{count} views').replace('{count}', () => formatted));
+					}
+					this._settledText = countEl?.textContent || null;
 				} catch(e) {   }
 				this._renderExactUploadDate();
 			},
@@ -10306,6 +10343,8 @@ const STORAGE_KEYS = Object.freeze({
 				return globalThis.YTKitCore?.parseYouTubeDate?.(value) ? value : null;
 			},
 			_getDateAnchor() {
+				const line = document.querySelector('ytd-watch-metadata yt-formatted-string#info');
+				if (line) return line;
 				const candidates = Array.from(document.querySelectorAll(
 					'#info-strings yt-formatted-string, ytd-watch-metadata #info-container yt-formatted-string, ytd-watch-metadata #info-text yt-formatted-string'
 				));
@@ -10332,9 +10371,11 @@ const STORAGE_KEYS = Object.freeze({
 			init() {
 				this._styleEl = injectStyle(`.ytkit-exact-upload-date{margin-inline-start:6px;color:var(--yt-spec-text-secondary,#aaa);font:inherit;white-space:nowrap}`, this.id, true);
 				this._scheduleProcess(1500);
+				addMutationRule('preciseViews', () => this._recheck());
 				addNavigateRule('preciseViews', () => {
 					this._dateEl?.remove();
 					this._dateEl = null;
+					this._settledText = null;
 					document.querySelectorAll('[data-ytkit-precise]').forEach((el) => {
 						delete el.dataset.ytkitPrecise;
 						delete el.dataset.ytkitPreciseOriginal;
@@ -10345,14 +10386,16 @@ const STORAGE_KEYS = Object.freeze({
 			destroy() {
 				if (this._processTimer) clearTimeout(this._processTimer);
 				this._processTimer = null;
+				removeMutationRule('preciseViews');
 				removeNavigateRule('preciseViews');
+				this._settledText = null;
 				this._dateEl?.remove();
 				this._dateEl = null;
 				this._styleEl?.remove();
 				this._styleEl = null;
 				document.querySelectorAll('[data-ytkit-precise]').forEach((el) => {
 					if (el.dataset.ytkitPreciseOriginal !== undefined) {
-						el.textContent = el.dataset.ytkitPreciseOriginal;
+						writePageText(el, el.dataset.ytkitPreciseOriginal);
 					}
 					delete el.dataset.ytkitPrecise;
 					delete el.dataset.ytkitPreciseOriginal;
@@ -10881,6 +10924,8 @@ const STORAGE_KEYS = Object.freeze({
 			removeMutationRule,
 			addNavigateRule,
 			removeNavigateRule,
+			injectStyle,
+			writePageText,
 			log: (message) => DebugManager.log('AntiTranslate', message),
 			createOriginalTitleResolver,
 			parseChannelExceptions,
@@ -21966,7 +22011,7 @@ const STORAGE_KEYS = Object.freeze({
 				dateEl.dataset.ytkitHadDateTitle = dateEl.hasAttribute('title') ? '1' : '0';
 				dateEl.dataset.ytkitOriginalDateAria = dateEl.getAttribute('aria-label') || '';
 				dateEl.dataset.ytkitHadDateAria = dateEl.hasAttribute('aria-label') ? '1' : '0';
-				dateEl.textContent = dateEl.dataset.ytkitAbsoluteDate;
+				writePageText(dateEl, dateEl.dataset.ytkitAbsoluteDate);
 				dateEl.title = `${originalText} → ${dateEl.dataset.ytkitAbsoluteDate}`;
 				dateEl.setAttribute('aria-label', dateEl.dataset.ytkitAbsoluteDate);
 				dateEl.setAttribute('translate', 'no');
@@ -22027,7 +22072,7 @@ const STORAGE_KEYS = Object.freeze({
 				});
 				document.querySelectorAll('[data-ytkit-absolute-date]').forEach((el) => {
 					if (el.textContent === el.dataset.ytkitAbsoluteDate) {
-						el.textContent = el.dataset.ytkitOriginalDateText || '';
+						writePageText(el, el.dataset.ytkitOriginalDateText || '');
 					}
 					if (el.dataset.ytkitHadDateTitle === '1') el.setAttribute('title', el.dataset.ytkitOriginalDateTitle || '');
 					else el.removeAttribute('title');
@@ -25840,13 +25885,11 @@ const STORAGE_KEYS = Object.freeze({
 				}
 				document.querySelectorAll('#movie_player .ytp-chapter-title-content').forEach(label => {
 					const original = this._restored.get(label.textContent?.trim());
-					if (original) label.textContent = original;
+					if (original) writePageText(label, original);
 				});
 			},
 			_setTitle(titleEl, title) {
-				const node = Array.from(titleEl.childNodes || []).find(child => child.nodeType === 3 && child.data.trim());
-				if (node) node.data = title;
-				else titleEl.textContent = title;
+				writePageText(titleEl, title);
 				if (titleEl.hasAttribute('title')) titleEl.setAttribute('title', title);
 			},
 			init() {

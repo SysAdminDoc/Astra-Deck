@@ -24,6 +24,14 @@ const commentsRoot = (() => {
     return Object.freeze({ findCommentsRoot, scopeCommentsCss, shownCommentKey });
 })();
 
+// How ytkit.js changes one of YouTube's own text elements, from core/page.js.
+const pageText = (() => {
+    const box = {};
+    box.globalThis = box;
+    vm.runInNewContext(fs.readFileSync(path.join(config.extensionRoot, 'core', 'page.js'), 'utf8'), box);
+    return Object.freeze({ writePageText: box.YTKitCore.writePageText });
+})();
+
 // A feature literal closes at the array indent and is followed by a comma or
 // the array end — never by `)`, which belongs to a factory-built neighbour.
 const FEATURE_CLOSE = /\n {8}\}(?=,|\s*\]|\s*$|\n)/g;
@@ -374,6 +382,7 @@ function loadFeatureFromSource(source, id, extraGlobals = {}) {
         removeScopedMutationRule() {},
         injectStyle: () => fakeNode(),
         ...commentsRoot,
+        ...pageText,
         // v4.68.0: every feed-hiding feature stamps the shared hide marker.
         // The stub RECORDS rather than no-ops so a test can assert the feature
         // attributed the right cards to the right rule — a silent no-op here
@@ -611,6 +620,7 @@ function loadFallbackFeature(id, extraGlobals = {}) {
         removeScopedMutationRule() {},
         injectStyle: () => fakeNode(),
         ...commentsRoot,
+        ...pageText,
         ...extraGlobals
     };
     sandbox.globalThis = sandbox;
@@ -1207,5 +1217,6 @@ module.exports = {
     fakeDocument,
     fakeTreeDocument,
     collectFakeTree,
-    commentsRoot
+    commentsRoot,
+    pageText
 };

@@ -611,10 +611,12 @@ test('watchLaterQuickAdd puts its button on lockup cards, the watch sidebar incl
 
 // ── preciseViewCounts ──────────────────────────────────────────────────
 test('preciseViewCounts replaces a localized truncated count', () => {
-    const infoEl = fakeNode({ tag: 'yt-formatted-string', text: '12.3万 回視聴' });
+    // YouTube shortens 1,234,567 to 123万 here.
+    const infoEl = fakeNode({ tag: 'yt-formatted-string', text: '123万 回視聴' });
     const feature = loadFeature('preciseViewCounts', {
         document: fakeDocument(sel => (sel.includes('info') || sel.includes('view-count') ? infoEl : [])),
-        _rw: { ytInitialPlayerResponse: { videoDetails: { viewCount: '1234567' } } },
+        getVideoId: () => 'dQw4w9WgXcQ',
+        _rw: { ytInitialPlayerResponse: { videoDetails: { videoId: 'dQw4w9WgXcQ', viewCount: '1234567' } } },
         YTKitCore
     });
     // Only the count branch is under test here.
@@ -624,14 +626,15 @@ test('preciseViewCounts replaces a localized truncated count', () => {
     assert.equal(infoEl.dataset.ytkitPrecise, '1',
         'a Japanese view-count line must be recognised as a view count');
     assert.match(infoEl.textContent, /1,234,567/);
-    assert.equal(infoEl.dataset.ytkitPreciseOriginal, '12.3万 回視聴');
+    assert.equal(infoEl.dataset.ytkitPreciseOriginal, '123万 回視聴');
 });
 
 test('preciseViewCounts leaves a line that carries no count alone', () => {
     const infoEl = fakeNode({ tag: 'yt-formatted-string', text: 'Streamed 3 years ago' });
     const feature = loadFeature('preciseViewCounts', {
         document: fakeDocument(sel => (sel.includes('info') || sel.includes('view-count') ? infoEl : [])),
-        _rw: { ytInitialPlayerResponse: { videoDetails: { viewCount: '1234567' } } },
+        getVideoId: () => 'dQw4w9WgXcQ',
+        _rw: { ytInitialPlayerResponse: { videoDetails: { videoId: 'dQw4w9WgXcQ', viewCount: '1234567' } } },
         YTKitCore
     });
     feature._renderExactUploadDate = () => {};

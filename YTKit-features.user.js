@@ -9925,6 +9925,8 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 (() => {
 	'use strict';
 	const LOCKUP_TAGS_ATTR = 'data-ytkit-lockup-channels-titles';
+	const DESCRIPTION_LINKS = /https?:\/\/[^\s<>"]+|(?<![\w:.])(?:\d{1,2}:)?\d{1,2}:[0-5]\d(?![\w:])/g;
+	const DESCRIPTION_STYLE = `[ytkit-antitranslate="1"] > yt-attributed-string{display:none!important}.ytkit-original-description{white-space:pre-wrap;overflow-wrap:anywhere}ytd-text-inline-expander:not([is-expanded]) #expanded .ytkit-original-description{display:none}.ytkit-original-description a{color:var(--yt-spec-call-to-action,#3ea6ff);text-decoration:none}.ytkit-original-description a:hover{text-decoration:underline}`;
 	function createAntiTranslateFeatures(deps = {}) {
 		const core = globalThis.YTKitCore || {};
 		const {
@@ -9944,6 +9946,9 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 			log = () => {},
 			setTimeoutFn = (callback, delay) => globalThis.setTimeout(callback, delay),
 			clearTimeoutFn = (handle) => globalThis.clearTimeout(handle),
+			injectStyle = () => null,
+			readWatchDescription = core.readWatchDescription,
+			writePageText = core.writePageText,
 			createOriginalTitleResolver = core.createOriginalTitleResolver,
 			parseChannelExceptions = core.parseChannelExceptions,
 			parseLockupChannels = core.parseLockupChannels,
@@ -9968,9 +9973,13 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 			_MAX_WRITES_PER_TITLE: 3,
 			_MAX_LOOKUPS_PER_PASS: 24,
 			_MAX_LEARNED_HANDLES: 2000,
+			_DESCRIPTION_SELECTOR: [
+				'#description-inline-expander yt-attributed-string',
+				'ytd-expandable-video-description-body-renderer yt-attributed-string'
+			].join(', '),
 			_resolver: null,
 			_written: null,
-			_descriptions: null,
+			_styleElement: null,
 			_generation: 0,
 			_exceptionsRaw: null,
 			_exceptions: null,
@@ -10058,7 +10067,7 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 				if (!state) return;
 				this._written.delete(el);
 				el.removeAttribute('ytkit-antitranslate');
-				if (state.target?.textContent === state.original) state.target.textContent = state.translated;
+				state.undo();
 				for (const [node, name, value] of state.attributes) node.setAttribute(name, value);
 				const copy = this._dearrowCopy(el) || state.dearrow;
 				if (copy) {
@@ -10088,11 +10097,11 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 				swap(el, 'title');
 				swap(el, 'aria-label');
 				swap(el.closest?.('h3[title]'), 'title');
-				target.textContent = original;
+				const undo = writePageText(target, original);
 				el.setAttribute('ytkit-antitranslate', videoId);
 				const state = {
 					videoId,
-					target,
+					undo,
 					original,
 					translated: displayed,
 					attributes: same ? same.attributes.concat(attributes) : attributes,
@@ -10191,25 +10200,85 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 				}
 			},
 			_processDescription() {
-				try {
-					const details = this._playerDetails();
-					const originalDesc = details?.videoId === getVideoId() ? details?.shortDescription : null;
-					if (!originalDesc) return;
-					const descTargets = documentRef.querySelectorAll(
-						'#description-inline-expander yt-attributed-string:not([ytkit-antitranslate]), ' +
-						'ytd-text-inline-expander yt-attributed-string:not([ytkit-antitranslate]), ' +
-						'#description yt-formatted-string:not([ytkit-antitranslate])'
-					);
-					descTargets.forEach(el => {
-						const displayed = el.textContent.trim();
-						if (displayed && displayed !== originalDesc.trim() && originalDesc.length > 40) {
-							this._descriptions.set(el, { original: originalDesc, translated: el.textContent });
-							el.textContent = originalDesc;
-							el.setAttribute('ytkit-antitranslate', '1');
-						}
-					});
-				} catch (_) {
+				const videoId = getVideoId();
+				if (!videoId) return;
+				const shown = Array.from(documentRef.querySelectorAll(this._DESCRIPTION_SELECTOR))
+					.filter((el) => !el.parentElement.hasAttribute('ytkit-antitranslate'));
+				if (!shown.length) return;
+				const details = this._playerDetails();
+				const original = (details?.videoId === videoId && details.shortDescription)
+					|| readWatchDescription?.(documentRef, videoId)
+					|| '';
+				if (original.trim().length <= 40) return;
+				if (shown.every((el) => this._readsLikeOriginal(el, original))) return;
+				shown.filter((el) => el.textContent.trim() || el.parentElement.getAttribute('id') === 'expanded')
+					.forEach((el) => this._showOriginalDescription(el.parentElement, original, videoId));
+			},
+			_readsLikeOriginal(el, original) {
+				const plain = (value) => value.normalize('NFC').replace(/\s+/g, ' ').trim();
+				const source = plain(original);
+				let all = 0;
+				let found = 0;
+				const read = (node) => {
+					if (node.nodeType !== 3) {
+						if (node.tagName !== 'A') Array.from(node.childNodes || []).forEach(read);
+						return;
+					}
+					for (const line of node.data.split('\n')) {
+						const text = plain(line).replace(/(?:…|\.{3})$/, '');
+						if (!/\p{L}/u.test(text)) continue;
+						all += text.length;
+						if (source.includes(text)) found += text.length;
+					}
+				};
+				read(el);
+				return found >= all * 0.8;
+			},
+			_showOriginalDescription(el, original, videoId) {
+				const own = documentRef.createElement('span');
+				own.className = 'ytkit-original-description';
+				let at = 0;
+				for (const match of original.matchAll(DESCRIPTION_LINKS)) {
+					const link = this._descriptionLink(match[0], videoId);
+					if (!link) continue;
+					own.append(original.slice(at, match.index), link);
+					at = match.index + link.textContent.length;
 				}
+				own.append(original.slice(at));
+				el.prepend(own);
+				el.setAttribute('ytkit-antitranslate', '1');
+			},
+			_descriptionLink(text, videoId) {
+				const link = documentRef.createElement('a');
+				if (/^\d/.test(text)) {
+					const seconds = text.split(':').reduce((total, part) => total * 60 + Number(part), 0);
+					link.textContent = text;
+					link.href = `/watch?v=${videoId}&t=${seconds}s`;
+					link.addEventListener('click', (event) => {
+						if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+						const player = documentRef.querySelector('#movie_player');
+						const video = player?.querySelector('video');
+						if (!video || player.classList.contains('ad-showing')) return;
+						event.preventDefault();
+						video.currentTime = seconds;
+						player.scrollIntoView({ block: 'nearest' });
+					});
+					return link;
+				}
+				const address = text.replace(/[.,;:!?'’”]+$/, '').replace(/^([^(]*)\)+$/, '$1');
+				try {
+					link.href = new URL(address).href;
+				} catch {
+					return null;
+				}
+				link.textContent = address;
+				link.target = '_blank';
+				link.rel = 'noopener noreferrer';
+				return link;
+			},
+			_removeOriginalDescriptions() {
+				documentRef.querySelectorAll('.ytkit-original-description').forEach((own) => own.remove());
+				documentRef.querySelectorAll('[ytkit-antitranslate="1"]').forEach((el) => el.removeAttribute('ytkit-antitranslate'));
 			},
 			_process() {
 				if (!this._resolver) return;
@@ -10236,7 +10305,7 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 			},
 			init() {
 				this._written = new WeakMap();
-				this._descriptions = new WeakMap();
+				this._styleElement = injectStyle(DESCRIPTION_STYLE, this.id, true);
 				this._handles = new Map();
 				this._exceptionsRaw = null;
 				this._generation += 1;
@@ -10250,7 +10319,7 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 				addNavigateRule('antiTranslate', () => {
 					this._generation += 1;
 					this._resolver?.cancelPending();
-					documentRef.querySelectorAll('[ytkit-antitranslate="1"]').forEach(el => el.removeAttribute('ytkit-antitranslate'));
+					this._removeOriginalDescriptions();
 					if (this._processTimer) clearTimeoutFn(this._processTimer);
 					this._processTimer = null;
 					this._scheduleProcess(2000);
@@ -10264,17 +10333,17 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 				this._generation += 1;
 				this._resolver?.close();
 				this._resolver = null;
+				this._removeOriginalDescriptions();
 				documentRef.querySelectorAll('[ytkit-antitranslate]').forEach((el) => {
 					this._restoreTitle(el);
-					const description = this._descriptions?.get(el);
-					if (description && el.textContent === description.original) el.textContent = description.translated;
 					el.removeAttribute('ytkit-antitranslate');
 				});
+				this._styleElement?.remove?.();
+				this._styleElement = null;
 				try {
 					publishBridgeAttribute(LOCKUP_TAGS_ATTR, 'off');
 				} catch (_) {   }
 				this._written = null;
-				this._descriptions = null;
 				this._handles = null;
 				this._exceptions = null;
 				this._exceptionsRaw = null;

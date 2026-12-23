@@ -12,6 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { userscriptBundles } = require('./helpers/source');
+const { pageText } = require('./helpers/monolith');
 const titles = require('../extension/core/original-titles.js');
 const { parseLockupChannels } = require('../extension/core/feed-prefilter.js');
 const { createAntiTranslateFeatures } = require('../extension/features/anti-translate/index.js');
@@ -70,20 +71,43 @@ function matchesSelector(el, selector) {
 
 class El {
     constructor(tag, attributes = {}, children = [], text = '') {
+        this.nodeType = 1;
         this.tagName = tag.toUpperCase();
         this.attributes = new Map(Object.entries(attributes));
-        this.children = [];
+        this.childNodes = [];
         this.parentElement = null;
-        this._text = text;
         this._root = false;
+        this._listeners = new Map();
+        if (text) this.append(text);
         children.forEach((child) => this.append(child));
     }
-    append(child) { child.parentElement = this; this.children.push(child); return child; }
+    append(...parts) {
+        parts.forEach((part) => this.insertBefore(typeof part === 'string' ? { nodeType: 3, data: part } : part, null));
+        return parts[0];
+    }
+    insertBefore(node, next) {
+        node.parentElement = this;
+        this.childNodes.splice(next ? this.childNodes.indexOf(next) : this.childNodes.length, 0, node);
+        return node;
+    }
+    prepend(node) { return this.insertBefore(node, this.childNodes[0]); }
     remove() {
-        const siblings = this.parentElement?.children;
+        const siblings = this.parentElement?.childNodes;
         if (siblings) siblings.splice(siblings.indexOf(this), 1);
         this.parentElement = null;
     }
+    get children() { return this.childNodes.filter((node) => node.nodeType === 1); }
+    get className() { return this.getAttribute('class') || ''; }
+    set className(value) { this.setAttribute('class', value); }
+    get classList() { return { contains: (name) => this.classes().includes(name) }; }
+    get href() { return this.getAttribute('href') || ''; }
+    set href(value) { this.setAttribute('href', value); }
+    contains(node) {
+        for (let at = node; at; at = at.parentElement) if (at === this) return true;
+        return false;
+    }
+    addEventListener(type, handler) { this._listeners.set(type, handler); }
+    scrollIntoView() {}
     classes() { return String(this.getAttribute('class') || '').split(/\s+/).filter(Boolean); }
     get isConnected() { return this._root || Boolean(this.parentElement?.isConnected); }
     get previousElementSibling() {
@@ -91,11 +115,11 @@ class El {
         const at = siblings.indexOf(this);
         return at > 0 ? siblings[at - 1] : null;
     }
-    get textContent() { return this.children.reduce((text, child) => text + child.textContent, this._text); }
+    get textContent() { return this.childNodes.map((node) => (node.nodeType === 3 ? node.data : node.textContent)).join(''); }
     set textContent(value) {
-        this.children.forEach((child) => { child.parentElement = null; });
-        this.children = [];
-        this._text = String(value);
+        this.childNodes.forEach((node) => { node.parentElement = null; });
+        this.childNodes = [];
+        if (value) this.append(String(value));
     }
     get title() { return this.getAttribute('title') || ''; }
     set title(value) { this.setAttribute('title', value); }
@@ -173,6 +197,7 @@ function setup({ answer = () => response(200, oEmbed('Original')), page = '/', v
         documentRef: {
             documentElement: html,
             body,
+            createElement: (tag) => new El(tag),
             querySelectorAll: (selector) => html.querySelectorAll(selector),
             querySelector: (selector) => html.querySelector(selector)
         },
@@ -196,7 +221,9 @@ function setup({ answer = () => response(200, oEmbed('Original')), page = '/', v
         createOriginalTitleResolver: titles.createOriginalTitleResolver,
         parseChannelExceptions: titles.parseChannelExceptions,
         titlesDiffer: titles.titlesDiffer,
-        parseLockupChannels
+        parseLockupChannels,
+        readWatchDescription: (_document, id) => (env.dataBlock?.videoId === id ? env.dataBlock.description : ''),
+        ...pageText
     });
     env.feature = feature;
     env.exceptionsFeature = exceptionsFeature;
@@ -258,16 +285,99 @@ test('the watch title takes the player response only when it describes this vide
     env.feature.destroy();
 });
 
-test('the description is left alone when the player response is for another video', async () => {
-    const env = setup({ page: '/watch', videoId: OTHER, player: { videoDetails: { videoId: VIDEO, title: 'T', shortDescription: 'An original description that is comfortably longer than forty characters.' } } });
-    const description = new El('yt-attributed-string', {}, [], 'Una descripcion traducida que tambien es bastante larga.');
-    env.body.append(new El('div', { id: 'description-inline-expander' }, [description]));
-    await env.pass();
-    assert.equal(description.textContent, 'Una descripcion traducida que tambien es bastante larga.');
+// The watch page's description box: the views line, then the folded text.
+const ORIGINAL_DESCRIPTION = 'We built this in one night. Parts: https://example.com/a/very/long/address.\n\n0:00 Start\n1:02:03 The end (more at https://example.com/end).';
 
-    env.videoId = VIDEO;
+function descriptionBox(shown) {
+    const info = new El('yt-formatted-string', { id: 'info' }, [new El('span', {}, [], '1.2M views'), new El('span', {}, [], '5 years ago')]);
+    const theirs = new El('yt-attributed-string', {}, [new El('span', {}, [], shown)]);
+    const snippet = new El('span', { id: 'snippet-text' }, [theirs, new El('yt-formatted-string', {}, [new El('yt-attributed-string')])]);
+    const open = new El('div', { id: 'expanded' }, [new El('yt-attributed-string')]);
+    const box = new El('div', { id: 'description' }, [
+        new El('ytd-watch-info-text', {}, [info]),
+        new El('ytd-text-inline-expander', { id: 'description-inline-expander' }, [open, snippet])
+    ]);
+    return { box, info, theirs, open, own: () => snippet.querySelector('.ytkit-original-description') };
+}
+
+test('a translated description is shown in its original words, and the line above it is left alone', async () => {
+    const env = setup({ page: '/watch', player: { videoDetails: { videoId: VIDEO, title: 'T', shortDescription: ORIGINAL_DESCRIPTION } } });
+    const { box, info, theirs, open, own } = descriptionBox('Lo construimos en una noche. Piezas: ');
+    env.body.append(box);
     await env.pass();
-    assert.equal(description.textContent, 'An original description that is comfortably longer than forty characters.');
+    await env.pass();
+
+    assert.equal(own().textContent, ORIGINAL_DESCRIPTION);
+    assert.equal(open.textContent, ORIGINAL_DESCRIPTION, 'opening the description never flashes the translation');
+    assert.equal(box.querySelectorAll('.ytkit-original-description').length, 2, 'once per box, however many passes run');
+    assert.equal(theirs.textContent, 'Lo construimos en una noche. Piezas: ', 'YouTube goes on writing here, so nothing else may');
+    assert.equal(theirs.parentElement.getAttribute('ytkit-antitranslate'), '1', 'what hides the translation');
+    assert.equal(info.textContent, '1.2M views5 years ago', 'the views and date are not the description');
+
+    env.feature.destroy();
+    assert.equal(box.querySelectorAll('.ytkit-original-description').length, 0);
+    assert.equal(theirs.parentElement.hasAttribute('ytkit-antitranslate'), false);
+});
+
+test('addresses and times in the original description are links again', async () => {
+    const env = setup({ page: '/watch', player: { videoDetails: { videoId: VIDEO, title: 'T', shortDescription: ORIGINAL_DESCRIPTION } } });
+    const { box, own } = descriptionBox('Lo construimos en una noche.');
+    const video = new El('video');
+    const player = new El('div', { id: 'movie_player' }, [video]);
+    env.body.append(box);
+    env.body.append(player);
+    await env.pass();
+
+    const links = own().querySelectorAll('a');
+    assert.deepEqual(links.map((link) => [link.textContent, link.href]), [
+        ['https://example.com/a/very/long/address', 'https://example.com/a/very/long/address'],
+        ['0:00', `/watch?v=${VIDEO}&t=0s`],
+        ['1:02:03', `/watch?v=${VIDEO}&t=3723s`],
+        ['https://example.com/end', 'https://example.com/end']
+    ]);
+
+    let stopped = 0;
+    const click = () => links[2]._listeners.get('click')({ preventDefault: () => { stopped += 1; } });
+    click();
+    assert.equal(video.currentTime, 3723);
+    assert.equal(stopped, 1, 'a time moves the video that is playing instead of loading the page again');
+    player.className = 'ad-showing';
+    video.currentTime = 5;
+    click();
+    assert.equal(video.currentTime, 5, 'the ad uses the same video element');
+    assert.equal(stopped, 1);
+    env.feature.destroy();
+});
+
+test('a description that is already the original keeps YouTube\'s links', async () => {
+    const env = setup({ page: '/watch', player: { videoDetails: { videoId: VIDEO, title: 'T', shortDescription: ORIGINAL_DESCRIPTION } } });
+    const { box, theirs, own } = descriptionBox('We built this in one night. Parts: ');
+    // YouTube cuts long addresses short, so the text never matches the original letter for letter.
+    theirs.append(new El('a', { href: '/redirect' }, [], 'https://example.com/a/very/lo...'), '.\n\n', new El('a', {}, [], '0:00'), ' Start\n');
+    env.body.append(box);
+    await env.pass();
+
+    assert.equal(own(), null);
+    assert.equal(theirs.parentElement.hasAttribute('ytkit-antitranslate'), false);
+    env.feature.destroy();
+});
+
+test('the next video in the tab gets its own description, never the last one\'s', async () => {
+    const env = setup({ page: '/watch', player: { videoDetails: { videoId: VIDEO, title: 'T', shortDescription: ORIGINAL_DESCRIPTION } } });
+    const { box, theirs, own } = descriptionBox('Lo construimos en una noche.');
+    env.body.append(box);
+    await env.pass();
+
+    env.videoId = OTHER;
+    env.navigate();
+    assert.equal(own(), null, 'the last video\'s words go at once');
+    theirs.textContent = 'Una descripcion traducida que tambien es bastante larga.';
+    await env.pass();
+    assert.equal(own(), null, 'the player response still describes the first video');
+
+    env.dataBlock = { videoId: OTHER, description: 'The second video has a description of its own, also in English.' };
+    await env.pass();
+    assert.equal(own().textContent, env.dataBlock.description);
     env.feature.destroy();
 });
 
@@ -442,7 +552,7 @@ test('with DeArrow on, its crowd title stays and the original behind it changes'
         'data-ytkit-orig-title': 'Traducido',
         title: 'Traducido'
     }, [], 'Crowd title');
-    card.heading.children.unshift(crowd);
+    card.heading.childNodes.unshift(crowd);
     crowd.parentElement = card.heading;
     env.body.append(card.lockup);
     await env.pass();
@@ -471,7 +581,7 @@ function crowdCopy(card, origTitle) {
         'data-ytkit-orig-title': origTitle,
         title: origTitle
     }, [], 'Crowd title');
-    card.heading.children.unshift(crowd);
+    card.heading.childNodes.unshift(crowd);
     crowd.parentElement = card.heading;
     return crowd;
 }
@@ -525,16 +635,13 @@ test('an exception for any channel named on a collab card keeps its translation'
     env.feature.destroy();
 });
 
-test('turning it off puts the translated description back', async () => {
-    const original = 'An original description that is comfortably longer than forty characters.';
-    const env = setup({ page: '/watch', player: { videoDetails: { videoId: VIDEO, title: 'T', shortDescription: original } } });
-    const description = new El('yt-attributed-string', {}, [], 'Una descripcion traducida que tambien es bastante larga.');
-    env.body.append(new El('div', { id: 'description-inline-expander' }, [description]));
+test('capitals alone are not a translation, so Normalize Clickbait Titles keeps its version', async () => {
+    const env = setup({ answer: () => response(200, oEmbed('THE ORIGINAL TITLE')) });
+    const card = lockupCard(VIDEO, 'The Original Title');
+    env.body.append(card.lockup);
     await env.pass();
-    assert.equal(description.textContent, original);
+    assert.equal(card.span.textContent, 'The Original Title');
     env.feature.destroy();
-    assert.equal(description.textContent, 'Una descripcion traducida que tambien es bastante larga.');
-    assert.equal(description.hasAttribute('ytkit-antitranslate'), false);
 });
 
 test('a renderer that keeps putting the translation back gets three writes, not a loop', async () => {

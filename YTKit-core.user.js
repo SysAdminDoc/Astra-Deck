@@ -12561,7 +12561,7 @@ __astraDeckRegistry["core/date-time.js"] = function (globalThis, self, window, c
 			: { dateStyle: options.dateStyle || 'long' };
 		return new Intl.DateTimeFormat(options.locale, formatOptions).format(date);
 	}
-	function readWatchUploadDate(documentRef, videoId) {
+	function watchVideoFact(documentRef, videoId, read) {
 		const id = String(videoId || '');
 		if (!id) return '';
 		for (const script of documentRef?.querySelectorAll?.('script[type="application/ld+json"]') || []) {
@@ -12569,11 +12569,29 @@ __astraDeckRegistry["core/date-time.js"] = function (globalThis, self, window, c
 			try {
 				data = JSON.parse(script.textContent || '');
 			} catch {   }
-			if (data?.['@type'] === 'VideoObject' && data.uploadDate
-				&& String(data.embedUrl || data.url || '').includes(id)) {
-				return String(data.uploadDate);
-			}
+			if (data?.['@type'] !== 'VideoObject' || !String(data.embedUrl || data.url || '').includes(id)) continue;
+			const value = read(data);
+			if (value) return String(value);
 		}
+		return '';
+	}
+	function readWatchDescription(documentRef, videoId) {
+		return watchVideoFact(documentRef, videoId, (data) => data.description);
+	}
+	function readWatchViewCount(documentRef, videoId) {
+		const count = watchVideoFact(documentRef, videoId, (data) => {
+			const counters = Array.isArray(data.interactionStatistic) ? data.interactionStatistic : [data.interactionStatistic];
+			return counters.find((counter) => /WatchAction$/.test(
+				String(counter?.interactionType?.['@type'] || counter?.interactionType || '')
+			))?.userInteractionCount;
+		});
+		return /^\d+$/.test(count) ? Number(count) : null;
+	}
+	function readWatchUploadDate(documentRef, videoId) {
+		const id = String(videoId || '');
+		if (!id) return '';
+		const stated = watchVideoFact(documentRef, id, (data) => data.uploadDate);
+		if (stated) return stated;
 		const meta = documentRef?.querySelector?.('meta[itemprop="datePublished"], meta[itemprop="uploadDate"]');
 		const value = meta?.getAttribute?.('content');
 		const named = meta?.parentElement?.querySelector?.('link[itemprop="url"]')?.getAttribute?.('href');
@@ -12748,7 +12766,9 @@ __astraDeckRegistry["core/date-time.js"] = function (globalThis, self, window, c
 		hasExplicitTime,
 		parseRelativeYouTubeAge,
 		parseYouTubeDate,
+		readWatchDescription,
 		readWatchUploadDate,
+		readWatchViewCount,
 		restoreRelativeDates
 	});
 })();
@@ -13026,6 +13046,41 @@ __astraDeckRegistry["core/page.js"] = function (globalThis, self, window, chrome
 		if (isChannelPagePath(currentPath)) return PageTypes.CHANNEL;
 		return PageTypes.OTHER;
 	}
+	function pageTextNodes(element, found = []) {
+		for (const child of element?.childNodes || []) {
+			if (child.nodeType === 3) {
+				if (child.data) found.push(child);
+			} else pageTextNodes(child, found);
+		}
+		return found;
+	}
+	function writePageText(element, text) {
+		const value = String(text);
+		const nodes = pageTextNodes(element);
+		if (!nodes.length) {
+			const before = element.textContent;
+			element.textContent = value;
+			return () => { if (element.textContent === value) element.textContent = before; };
+		}
+		const before = nodes.map((node) => node.data);
+		let written;
+		if (before.join('').length === value.length) {
+			let at = 0;
+			written = before.map((run) => value.slice(at, at += run.length));
+		} else {
+			const readable = nodes.filter((node) => node.data.trim());
+			const main = readable.find((node) => {
+				const link = node.parentElement?.closest?.('a');
+				return !link || link === element || !element.contains(link);
+			}) || readable[0] || nodes[0];
+			written = nodes.map((node) => (node === main ? value : ''));
+		}
+		nodes.forEach((node, index) => { if (node.data !== written[index]) node.data = written[index]; });
+		return () => {
+			if (nodes.some((node, index) => node.data !== written[index])) return;
+			nodes.forEach((node, index) => { node.data = before[index]; });
+		};
+	}
 	Object.assign(core, {
 		PageTypes,
 		getCurrentPage,
@@ -13035,7 +13090,8 @@ __astraDeckRegistry["core/page.js"] = function (globalThis, self, window, chrome
 		isMusicHost,
 		isSearchPagePath,
 		isShortsPagePath,
-		isWatchPagePath
+		isWatchPagePath,
+		writePageText
 	});
 })();
 };
@@ -19307,7 +19363,7 @@ __astraDeckRegistry["core/original-titles.js"] = function (globalThis, self, win
 		return out;
 	}
 	function normalizeForCompare(value) {
-		return String(value || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+		return String(value || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
 	}
 	function titlesDiffer(displayed, original) {
 		const a = normalizeForCompare(displayed);
