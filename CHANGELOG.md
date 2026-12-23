@@ -142,6 +142,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - In the light theme, the number tiles and buttons inside a settings card have visible edges again.
 - With Remove Shorts on, a video whose description links to a Short no longer loses its whole description.
 - Remove Shorts keeps the Shorts link out of the sidebar on every page. It used to come back on search and channel pages.
+- Download errors give steps that work. A PO token error used to tell you to start a separate program that Astra Downloader never uses, and the downloader's status row warned that it wasn't running. A missing JavaScript runtime now points to the setting in Astra Downloader that fetches one for you.
 
 ### Changed
 

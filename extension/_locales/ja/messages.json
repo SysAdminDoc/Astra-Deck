@@ -1180,22 +1180,22 @@
     "message": "Astra Deck 拡張機能を更新してから、もう一度お試しください。"
   },
   "dlFailureDenoRuntimeMissing": {
-    "message": "この yt-dlp ビルドには Deno が必要です。"
+    "message": "このダウンロードには Deno などの JavaScript ランタイムが必要です。"
   },
   "dlFailureDenoRuntimeMissingAdvice": {
-    "message": "Deno をインストールするか、Deno のヘルスピルをクリックして準備してから、Astra Downloader を再起動してください。"
+    "message": "Astra Downloader の設定で JavaScript runtime を Auto にしてから、もう一度お試しください。動作するものが自動でダウンロードされます。"
   },
   "dlFailureDenoRuntimeUnsupported": {
     "message": "この yt-dlp ビルドには Deno の更新が必要です。"
   },
   "dlFailureDenoRuntimeUnsupportedAdvice": {
-    "message": "Deno を 2.3.0 以降に更新するか、Deno のヘルスピルをクリックして同梱のランタイムを準備してください。"
+    "message": "Astra Downloader の設定で JavaScript runtime を Auto にしてから、もう一度お試しください。動作するものが自動でダウンロードされます。"
   },
   "dlFailureEjsRuntimeNotReady": {
     "message": "JavaScript ランタイムが yt-dlp の準備チェックに失敗しました。"
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
-    "message": "Astra Downloader で選択中のランタイムを修復または置き換えてから、もう一度お試しください。"
+    "message": "Astra Downloader の設定で JavaScript runtime を Auto にしてから、もう一度お試しください。動作するものが自動でダウンロードされます。"
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader は動作していますが、この Astra Deck とはまだペアリングされていません。"
@@ -1216,19 +1216,19 @@
     "message": "この yt-dlp ビルドには JavaScript ランタイムが必要です。"
   },
   "dlFailureJsRuntimeMissingAdvice": {
-    "message": "Deno を準備するか、Node 22+ をインストールして Astra Downloader の設定で選択してください。"
+    "message": "Astra Downloader の設定で JavaScript runtime を Auto にしてから、もう一度お試しください。動作するものが自動でダウンロードされます。"
   },
   "dlFailureJsRuntimeUnsupported": {
     "message": "選択した JavaScript ランタイムは更新が必要です。"
   },
   "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "Deno 2.3+ または Node 22+ に更新してから、もう一度お試しください。"
+    "message": "Astra Downloader の設定で JavaScript runtime を Auto にしてから、もう一度お試しください。動作するものが自動でダウンロードされます。"
   },
   "dlFailureJsRuntimeUnverified": {
     "message": "選択した JavaScript ランタイムを検証できませんでした。"
   },
   "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "Astra Downloader でランタイムを修復または置き換えてから、もう一度お試しください。"
+    "message": "Astra Downloader の設定で JavaScript runtime を Auto にしてから、もう一度お試しください。動作するものが自動でダウンロードされます。"
   },
   "dlFailureNativeChannelRequired": {
     "message": "Astra Downloader は動作していますが、専用トークンをこのブラウザーと共有できません。"
@@ -1243,16 +1243,16 @@
     "message": "ネットワーク、VPN、ファイアウォール、プロバイダーのプロセスを確認してから、もう一度お試しください。"
   },
   "dlFailurePoProviderStale": {
-    "message": "PO token プロバイダーが古いトークンか使えないトークンを返しました。"
+    "message": "この動画の PO token は YouTube に受け付けられませんでした。"
   },
   "dlFailurePoProviderStaleAdvice": {
-    "message": "bgutil-ytdlp-pot-provider を更新または再起動してから、もう一度お試しください。"
+    "message": "YouTube にログインしてもう一度お試しになるか、しばらくしてからお試しください。"
   },
   "dlFailurePoTokenRequired": {
     "message": "この動画には YouTube の PO token が必要です。"
   },
   "dlFailurePoTokenRequiredAdvice": {
-    "message": "127.0.0.1:4416 で PO token プロバイダーを起動してから、もう一度お試しください。"
+    "message": "YouTube にログインしてもう一度お試しになるか、しばらくしてからお試しください。"
   },
   "dlFailureSabrLimited": {
     "message": "この動画は現在 SABR による制限を受けています。"
@@ -1326,17 +1326,11 @@
   "dlHealthLegacyAuthTitle": {
     "message": "ネイティブメッセージングが使えないため、レガシーの /health トークン取得方式を使用しています。"
   },
-  "dlHealthLive": {
-    "message": "稼働中"
-  },
   "dlHealthNative": {
     "message": "ネイティブ"
   },
   "dlHealthNativeAuthTitle": {
     "message": "ブラウザのネイティブメッセージング経由でトークンを受信しました。/health のトークンエコーは無効です。"
-  },
-  "dlHealthNotRunning": {
-    "message": "停止中"
   },
   "dlHealthOffline": {
     "message": "オフライン"
@@ -1376,9 +1370,6 @@
   },
   "dlHealthUnknown": {
     "message": "不明"
-  },
-  "dlHealthUnreachable": {
-    "message": "接続不可"
   },
   "dlHealthUserscriptAuthTitle": {
     "message": "Astra Downloader で一度だけ行うユーザースクリプトのペアリングで受け取ったトークンです。"
@@ -3299,7 +3290,7 @@
     "message": "自己ホスト Cobalt フォールバック"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "Astra Downloader の yt-dlp のバージョン、ffmpeg が最新かどうか、PO Token プロバイダーが動いているかどうかを、ダウンロードボタンの横に表示します。"
+    "message": "Astra Downloader の yt-dlp のバージョン、ffmpeg が最新かどうか、使用中の JavaScript ランタイムを、ダウンロードボタンの横に表示します。"
   },
   "feature_downloadHealthPanel_name": {
     "message": "ダウンローダーヘルスピル"

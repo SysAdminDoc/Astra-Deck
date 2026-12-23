@@ -1180,22 +1180,22 @@
     "message": "Обновите расширение Astra Deck и повторите попытку."
   },
   "dlFailureDenoRuntimeMissing": {
-    "message": "Для этой сборки yt-dlp нужен Deno."
+    "message": "Для этой загрузки нужен Deno или другая среда выполнения JavaScript."
   },
   "dlFailureDenoRuntimeMissingAdvice": {
-    "message": "Установите Deno или нажмите индикатор состояния Deno, чтобы подготовить его, затем перезапустите Astra Downloader."
+    "message": "В настройках Astra Downloader выберите для JavaScript runtime значение Auto и повторите попытку. Программа сама загрузит подходящую среду."
   },
   "dlFailureDenoRuntimeUnsupported": {
     "message": "Для этой сборки yt-dlp нужно обновить Deno."
   },
   "dlFailureDenoRuntimeUnsupportedAdvice": {
-    "message": "Обновите Deno до версии 2.3.0 или новее либо нажмите индикатор состояния Deno, чтобы подготовить встроенную среду выполнения."
+    "message": "В настройках Astra Downloader выберите для JavaScript runtime значение Auto и повторите попытку. Программа сама загрузит подходящую среду."
   },
   "dlFailureEjsRuntimeNotReady": {
     "message": "Среда выполнения JavaScript не прошла проверки готовности yt-dlp."
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
-    "message": "Восстановите или замените выбранную среду выполнения в Astra Downloader и повторите попытку."
+    "message": "В настройках Astra Downloader выберите для JavaScript runtime значение Auto и повторите попытку. Программа сама загрузит подходящую среду."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader запущен, но ещё не сопряжён с этой копией Astra Deck."
@@ -1216,19 +1216,19 @@
     "message": "Для этой сборки yt-dlp нужна среда выполнения JavaScript."
   },
   "dlFailureJsRuntimeMissingAdvice": {
-    "message": "Подготовьте Deno или установите Node 22+ и выберите его в настройках Astra Downloader."
+    "message": "В настройках Astra Downloader выберите для JavaScript runtime значение Auto и повторите попытку. Программа сама загрузит подходящую среду."
   },
   "dlFailureJsRuntimeUnsupported": {
     "message": "Выбранную среду выполнения JavaScript нужно обновить."
   },
   "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "Обновитесь до Deno 2.3+ или Node 22+ и повторите попытку."
+    "message": "В настройках Astra Downloader выберите для JavaScript runtime значение Auto и повторите попытку. Программа сама загрузит подходящую среду."
   },
   "dlFailureJsRuntimeUnverified": {
     "message": "Не удалось проверить выбранную среду выполнения JavaScript."
   },
   "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "Восстановите или замените среду выполнения в Astra Downloader и повторите попытку."
+    "message": "В настройках Astra Downloader выберите для JavaScript runtime значение Auto и повторите попытку. Программа сама загрузит подходящую среду."
   },
   "dlFailureNativeChannelRequired": {
     "message": "Astra Downloader запущен, но не может передать свой закрытый токен этому браузеру."
@@ -1243,16 +1243,16 @@
     "message": "Проверьте сеть, VPN, брандмауэр и процесс провайдера, затем повторите попытку."
   },
   "dlFailurePoProviderStale": {
-    "message": "Провайдер PO token вернул устаревший или непригодный токен."
+    "message": "YouTube не принял PO token для этого видео."
   },
   "dlFailurePoProviderStaleAdvice": {
-    "message": "Обновите или перезапустите bgutil-ytdlp-pot-provider и повторите попытку."
+    "message": "Войдите в YouTube и повторите попытку или попробуйте позже."
   },
   "dlFailurePoTokenRequired": {
     "message": "Для этого видео YouTube требует PO token."
   },
   "dlFailurePoTokenRequiredAdvice": {
-    "message": "Запустите провайдер PO token на 127.0.0.1:4416 и повторите попытку."
+    "message": "Войдите в YouTube и повторите попытку или попробуйте позже."
   },
   "dlFailureSabrLimited": {
     "message": "Это видео сейчас ограничено SABR."
@@ -1326,17 +1326,11 @@
   "dlHealthLegacyAuthTitle": {
     "message": "Используется устаревший способ получения токена через /health, так как обмен сообщениями с приложением недоступен."
   },
-  "dlHealthLive": {
-    "message": "работает"
-  },
   "dlHealthNative": {
     "message": "нативный"
   },
   "dlHealthNativeAuthTitle": {
     "message": "Токен получен через встроенный обмен сообщениями браузера, возврат токена в /health отключён."
-  },
-  "dlHealthNotRunning": {
-    "message": "не запущен"
   },
   "dlHealthOffline": {
     "message": "не в сети"
@@ -1376,9 +1370,6 @@
   },
   "dlHealthUnknown": {
     "message": "неизвестно"
-  },
-  "dlHealthUnreachable": {
-    "message": "недоступен"
   },
   "dlHealthUserscriptAuthTitle": {
     "message": "Токен из однократного сопряжения юзерскрипта в Astra Downloader."
@@ -3299,7 +3290,7 @@
     "message": "Резервный собственный Cobalt"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "Показывает рядом с кнопкой загрузки, какая версия yt-dlp у Astra Downloader, не устарел ли ffmpeg и работает ли поставщик PO Token."
+    "message": "Показывает рядом с кнопкой загрузки, какая версия yt-dlp у Astra Downloader, не устарел ли ffmpeg и какая среда выполнения JavaScript используется."
   },
   "feature_downloadHealthPanel_name": {
     "message": "Индикаторы состояния загрузчика"

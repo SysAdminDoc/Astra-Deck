@@ -5114,7 +5114,7 @@ const STORAGE_KEYS = Object.freeze({
             initialPlayerStateBackground: 'inherit',   // 'inherit' | 'play' | 'pause'
             // v3.27.0 — Downloads & local media library
             downloadHistoryPanel: false,
-            downloadHealthPanel: false,                // Surfaces poTokenProvider / yt-dlp / ffmpeg health pills
+            downloadHealthPanel: false,                // yt-dlp / ffmpeg / JavaScript runtime health pills
             downloadStreamLinksPanel: false,           // Reads adaptiveFormats from ytInitialPlayerResponse
             downloadCobaltFallback: false,             // GitHub-full profile only; default off
             downloadCobaltInstance: '',

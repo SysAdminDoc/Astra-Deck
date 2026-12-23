@@ -438,9 +438,6 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			version: boundedText(raw.ffmpegCapabilities.version),
 			current: raw.ffmpegCapabilities.current !== false,
 		} : null;
-		const poTokenProvider = raw.poTokenProvider == null
-			? null
-			: (isObject(raw.poTokenProvider) ? { ok: raw.poTokenProvider.ok === true } : null);
 		const normalizeRuntime = (runtime) => isObject(runtime) ? {
 			runtime: boundedText(runtime.runtime, 32),
 			installed: runtime.installed === true,
@@ -463,7 +460,6 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			version: boundedText(raw.version),
 			ytDlpVersion: boundedText(raw.ytDlpVersion),
 			ffmpegCapabilities: ffmpeg,
-			poTokenProvider,
 			sabrSupport: raw.sabrSupport === 'native' || raw.sabrSupport === 'limited'
 				? raw.sabrSupport
 				: null,
@@ -1936,13 +1932,13 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 			},
 			'po-token-required': {
 				message: () => t('dlFailurePoTokenRequired', 'YouTube requires a PO token for this video.'),
-				advice: () => t('dlFailurePoTokenRequiredAdvice', 'Start the PO-token provider on 127.0.0.1:4416, then retry.'),
+				advice: () => t('dlFailurePoTokenRequiredAdvice', 'Sign in to YouTube and retry, or try again later.'),
 				tone: '#f59e0b',
 				duration: 10,
 			},
 			'po-provider-stale': {
-				message: () => t('dlFailurePoProviderStale', 'The PO-token provider returned a stale or unusable token.'),
-				advice: () => t('dlFailurePoProviderStaleAdvice', 'Update or restart bgutil-ytdlp-pot-provider, then retry.'),
+				message: () => t('dlFailurePoProviderStale', 'YouTube didn\'t accept the PO token for this video.'),
+				advice: () => t('dlFailurePoProviderStaleAdvice', 'Sign in to YouTube and retry, or try again later.'),
 				tone: '#f59e0b',
 				duration: 10,
 			},
@@ -1953,38 +1949,38 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				duration: 12,
 			},
 			'deno-runtime-missing': {
-				message: () => t('dlFailureDenoRuntimeMissing', 'Deno is required for this yt-dlp build.'),
-				advice: () => t('dlFailureDenoRuntimeMissingAdvice', 'Install Deno or click the Deno health pill to provision it, then restart Astra Downloader.'),
+				message: () => t('dlFailureDenoRuntimeMissing', 'This download needs Deno or another JavaScript runtime.'),
+				advice: () => t('dlFailureDenoRuntimeMissingAdvice', 'In Astra Downloader\'s settings, set JavaScript runtime to Auto, then retry. It downloads one that works.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'deno-runtime-unsupported': {
 				message: () => t('dlFailureDenoRuntimeUnsupported', 'Deno needs an update for this yt-dlp build.'),
-				advice: () => t('dlFailureDenoRuntimeUnsupportedAdvice', 'Upgrade Deno to 2.3.0 or newer, or click the Deno health pill to provision the bundled runtime.'),
+				advice: () => t('dlFailureDenoRuntimeUnsupportedAdvice', 'In Astra Downloader\'s settings, set JavaScript runtime to Auto, then retry. It downloads one that works.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'js-runtime-missing': {
 				message: () => t('dlFailureJsRuntimeMissing', 'A JavaScript runtime is required for this yt-dlp build.'),
-				advice: () => t('dlFailureJsRuntimeMissingAdvice', 'Provision Deno, or install Node 22+ and select it in Astra Downloader settings.'),
+				advice: () => t('dlFailureJsRuntimeMissingAdvice', 'In Astra Downloader\'s settings, set JavaScript runtime to Auto, then retry. It downloads one that works.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'js-runtime-unverified': {
 				message: () => t('dlFailureJsRuntimeUnverified', 'The selected JavaScript runtime could not be verified.'),
-				advice: () => t('dlFailureJsRuntimeUnverifiedAdvice', 'Repair or replace the runtime in Astra Downloader, then retry.'),
+				advice: () => t('dlFailureJsRuntimeUnverifiedAdvice', 'In Astra Downloader\'s settings, set JavaScript runtime to Auto, then retry. It downloads one that works.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'js-runtime-unsupported': {
 				message: () => t('dlFailureJsRuntimeUnsupported', 'The selected JavaScript runtime needs an update.'),
-				advice: () => t('dlFailureJsRuntimeUnsupportedAdvice', 'Upgrade to Deno 2.3+ or Node 22+, then retry.'),
+				advice: () => t('dlFailureJsRuntimeUnsupportedAdvice', 'In Astra Downloader\'s settings, set JavaScript runtime to Auto, then retry. It downloads one that works.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
 			'ejs-runtime-not-ready': {
 				message: () => t('dlFailureEjsRuntimeNotReady', 'The JavaScript runtime failed yt-dlp readiness checks.'),
-				advice: () => t('dlFailureEjsRuntimeNotReadyAdvice', 'Repair or replace the selected runtime in Astra Downloader, then retry.'),
+				advice: () => t('dlFailureEjsRuntimeNotReadyAdvice', 'In Astra Downloader\'s settings, set JavaScript runtime to Auto, then retry. It downloads one that works.'),
 				tone: '#f59e0b',
 				duration: 15,
 			},
@@ -2995,7 +2991,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		const downloadHealthPanel = {
 			id: 'downloadHealthPanel',
 			name: t('feature_downloadHealthPanel_name', 'Downloader Health Pills'),
-			description: t('feature_downloadHealthPanel_desc', 'Shows next to the download button which yt-dlp version Astra Downloader has, whether ffmpeg is current and whether the PO Token provider is running.'),
+			description: t('feature_downloadHealthPanel_desc', 'Shows next to the download button which yt-dlp version Astra Downloader has, whether ffmpeg is current and which JavaScript runtime it uses.'),
 			group: 'Downloads',
 			icon: 'activity',
 			pages: [PageTypes.WATCH],
@@ -3044,7 +3040,6 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 					tokenSource: data.tokenSource || '',
 					ytDlpVersion: data.ytDlpVersion || '',
 					ffmpeg: data.ffmpegCapabilities ? `${data.ffmpegCapabilities.version || ''}:${data.ffmpegCapabilities.current}` : '',
-					po: data.poTokenProvider === null || data.poTokenProvider === undefined ? 'none' : Boolean(data.poTokenProvider?.ok),
 					sabr: data.sabrSupport || '',
 					deno: (() => {
 						const d = data.javascriptRuntime || data.denoRuntime;
@@ -3099,14 +3094,6 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 					const cap = data.ffmpegCapabilities;
 					const tone = cap.current === false ? 'warn' : 'ok';
 					this._container.appendChild(this._renderPill('ffmpeg', cap.version || t('dlHealthUnknown', 'unknown'), tone));
-				}
-				const po = data.poTokenProvider;
-				if (po === null || po === undefined) {
-					this._container.appendChild(this._renderPill('PO Token', t('dlHealthNotRunning', 'not running'), 'warn'));
-				} else if (po && po.ok) {
-					this._container.appendChild(this._renderPill('PO Token', t('dlHealthLive', 'live'), 'ok'));
-				} else {
-					this._container.appendChild(this._renderPill('PO Token', t('dlHealthUnreachable', 'unreachable'), 'err'));
 				}
 				if (data.sabrSupport) {
 					const sabrTone = data.sabrSupport === 'native' ? 'ok' : 'warn';

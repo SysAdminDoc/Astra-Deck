@@ -92,7 +92,7 @@ astra_downloader.py:
                               DownloadManager.start_download.
   DownloadManager.start_download   spawn threading.Thread(_run_download).
   _run_download (thread)         build yt-dlp argv with format + quality +
-                              PO-token provider + Deno-runtime + ffmpeg
+                              JavaScript runtime + ffmpeg
                               location → subprocess.Popen → parse
                               MDLP_JSON / MDLP / [download] progress lines
                               from stdout → mark complete or failed →
@@ -205,7 +205,7 @@ Same as the CSS-only path through step 2, then:
   - Right-click the toolbar icon → Inspect popup. Live storage stats card; `chrome.storage.onChanged` listener active.
 - **Astra Downloader logs:**
   - `%LOCALAPPDATA%\AstraDownloader\downloader.log` (rotates per launch).
-  - `/health` endpoint returns yt-dlp version, ffmpeg version, PO-token provider status, Deno runtime status.
+  - `/health` endpoint returns yt-dlp version, ffmpeg version and the JavaScript runtime in use.
 - **MHTML capture refresh** when YouTube DOM drifts:
   - Follow [docs/selector-fixture-workflow.md](selector-fixture-workflow.md), capture new MHTML, run `npm run build:fixtures`, update selector-packs.
 

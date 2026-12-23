@@ -89,7 +89,8 @@ test('versioned downloader health crosses the UI boundary without diagnostics or
     assert.equal(Object.hasOwn(normalized, 'recentErrors'), false);
     assert.equal(Object.hasOwn(normalized, 'updateRecovery'), false);
     assert.deepEqual(normalized.ffmpegCapabilities, { version: '7.1.1', current: true });
-    assert.deepEqual(normalized.poTokenProvider, { ok: true });
+    // The companion still reports a PO-token provider it no longer uses.
+    assert.equal(Object.hasOwn(normalized, 'poTokenProvider'), false);
     assert.equal(normalizeDownloadHealthSnapshot(fixture, {}).tokenSource, null);
     // A newer companion API is compatible. Astra Downloader 2.18 reports API 3
     // and still accepts API 1 clients; calling that "newer than this
@@ -182,7 +183,7 @@ test('download health polling and navigation teardown use a deterministic lifecy
         const panel = feature.downloadHealthPanel;
         panel.init();
 
-        await waitForCondition(() => panel._container?.children.length >= 6);
+        await waitForCondition(() => panel._container?.children.length >= 5);
         assert.deepEqual([...intervals.values()].map((entry) => entry.delay), [30000]);
         assert.ok(panel._container.children.some((pill) => pill.textContent === 'Auth: native'));
         assert.ok(panel._container.children.some((pill) => pill.textContent === 'yt-dlp: 2026.07.04'));

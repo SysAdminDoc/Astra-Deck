@@ -338,7 +338,7 @@ test('every documented downloader error code keeps its recovery branch and copy'
     const feature = createDownloadUIFeature();
     const expected = new Map([
         ['po-token-required', /PO token/i],
-        ['po-provider-stale', /provider/i],
+        ['po-provider-stale', /PO token/i],
         ['sabr-limited', /SABR/i],
         ['deno-runtime-missing', /Deno/i],
         ['deno-runtime-unsupported', /Deno|update/i],
@@ -401,6 +401,39 @@ test('every downloader failure reads its message and advice from the catalogue',
         }
         const unknown = feature.classifyDownloaderFailureResponse({ error_code: 'not-a-known-code' });
         assert.equal(unknown.advice, messages.dlFailureFallbackAdvice.message, locale);
+    }
+});
+
+// Astra Downloader runs yt-dlp without plugins, so a PO-token provider started
+// by hand changes nothing. Both messages used to tell people to run one, and
+// the health row warned "PO Token: not running" on every computer.
+test('no failure message or health pill sends anyone to a PO-token provider', async () => {
+    for (const locale of LOCALES) {
+        const text = FAILURE_CODES
+            .flatMap((code) => [failureKey(code), `${failureKey(code)}Advice`])
+            .map((key) => catalogue(locale)[key].message)
+            .join('\n');
+        assert.doesNotMatch(text, /4416|bgutil|pot-provider/i, locale);
+    }
+
+    const previousDocument = globalThis.document;
+    globalThis.document = fakeTreeDocument(() => null);
+    try {
+        for (const poTokenProvider of [{ ok: false }, { ok: true, port: 4416 }]) {
+            const health = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'download-health-v2.json'), 'utf8'));
+            const feature = createDownloadUIFeature({
+                requestNativeDownloaderToken: async () => ({ token: 'native-channel-token' }),
+                extensionFetchJson: async () => ({ data: { ...health, poTokenProvider } }),
+            });
+            const panel = feature.downloadHealthPanel;
+            panel._container = globalThis.document.createElement('div');
+            await panel._render();
+            const pills = panel._container.children.map((pill) => pill.textContent);
+            assert.ok(pills.includes('yt-dlp: 2026.07.04'), pills.join(' | '));
+            assert.ok(!pills.some((text) => /PO.?Token/i.test(text)), pills.join(' | '));
+        }
+    } finally {
+        globalThis.document = previousDocument;
     }
 });
 

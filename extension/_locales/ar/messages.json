@@ -1180,22 +1180,22 @@
     "message": "حدّث إضافة Astra Deck ثم أعد المحاولة."
   },
   "dlFailureDenoRuntimeMissing": {
-    "message": "يتطلب إصدار yt-dlp هذا وجود Deno."
+    "message": "يحتاج هذا التنزيل إلى Deno أو بيئة تشغيل JavaScript أخرى."
   },
   "dlFailureDenoRuntimeMissingAdvice": {
-    "message": "ثبّت Deno أو انقر على شارة صحة Deno لتجهيزه، ثم أعد تشغيل Astra Downloader."
+    "message": "في إعدادات Astra Downloader اضبط JavaScript runtime على Auto ثم أعد المحاولة. سيُنزّل بيئة تشغيل تعمل."
   },
   "dlFailureDenoRuntimeUnsupported": {
     "message": "يحتاج Deno إلى تحديث ليعمل مع إصدار yt-dlp هذا."
   },
   "dlFailureDenoRuntimeUnsupportedAdvice": {
-    "message": "حدّث Deno إلى الإصدار 2.3.0 أو أحدث، أو انقر على شارة صحة Deno لتجهيز بيئة التشغيل المضمّنة."
+    "message": "في إعدادات Astra Downloader اضبط JavaScript runtime على Auto ثم أعد المحاولة. سيُنزّل بيئة تشغيل تعمل."
   },
   "dlFailureEjsRuntimeNotReady": {
     "message": "لم تجتز بيئة تشغيل JavaScript فحوصات الجاهزية الخاصة بـ yt-dlp."
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
-    "message": "أصلح بيئة التشغيل المحددة أو استبدلها في Astra Downloader ثم أعد المحاولة."
+    "message": "في إعدادات Astra Downloader اضبط JavaScript runtime على Auto ثم أعد المحاولة. سيُنزّل بيئة تشغيل تعمل."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader قيد التشغيل لكنه لم يقترن بنسخة Astra Deck هذه بعد."
@@ -1216,19 +1216,19 @@
     "message": "يتطلب إصدار yt-dlp هذا بيئة تشغيل JavaScript."
   },
   "dlFailureJsRuntimeMissingAdvice": {
-    "message": "جهّز Deno، أو ثبّت Node 22+ واختره في إعدادات Astra Downloader."
+    "message": "في إعدادات Astra Downloader اضبط JavaScript runtime على Auto ثم أعد المحاولة. سيُنزّل بيئة تشغيل تعمل."
   },
   "dlFailureJsRuntimeUnsupported": {
     "message": "بيئة تشغيل JavaScript المحددة تحتاج إلى تحديث."
   },
   "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "حدّث إلى Deno 2.3+ أو Node 22+ ثم أعد المحاولة."
+    "message": "في إعدادات Astra Downloader اضبط JavaScript runtime على Auto ثم أعد المحاولة. سيُنزّل بيئة تشغيل تعمل."
   },
   "dlFailureJsRuntimeUnverified": {
     "message": "تعذّر التحقق من بيئة تشغيل JavaScript المحددة."
   },
   "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "أصلح بيئة التشغيل أو استبدلها في Astra Downloader ثم أعد المحاولة."
+    "message": "في إعدادات Astra Downloader اضبط JavaScript runtime على Auto ثم أعد المحاولة. سيُنزّل بيئة تشغيل تعمل."
   },
   "dlFailureNativeChannelRequired": {
     "message": "Astra Downloader قيد التشغيل لكنه لا يستطيع مشاركة رمزه الخاص مع هذا المتصفح."
@@ -1243,16 +1243,16 @@
     "message": "تحقق من الشبكة و VPN والجدار الناري وعملية الموفّر، ثم أعد المحاولة."
   },
   "dlFailurePoProviderStale": {
-    "message": "أعاد موفّر PO token رمزًا منتهي الصلاحية أو غير صالح للاستخدام."
+    "message": "لم يقبل YouTube الـ PO token لهذا الفيديو."
   },
   "dlFailurePoProviderStaleAdvice": {
-    "message": "حدّث bgutil-ytdlp-pot-provider أو أعد تشغيله ثم أعد المحاولة."
+    "message": "سجّل الدخول إلى YouTube وأعد المحاولة، أو حاول لاحقًا."
   },
   "dlFailurePoTokenRequired": {
     "message": "يتطلب YouTube وجود PO token لهذا الفيديو."
   },
   "dlFailurePoTokenRequiredAdvice": {
-    "message": "شغّل موفّر PO token على 127.0.0.1:4416 ثم أعد المحاولة."
+    "message": "سجّل الدخول إلى YouTube وأعد المحاولة، أو حاول لاحقًا."
   },
   "dlFailureSabrLimited": {
     "message": "هذا الفيديو مقيّد حاليًا بواسطة SABR."
@@ -1326,17 +1326,11 @@
   "dlHealthLegacyAuthTitle": {
     "message": "يتم استخدام تهيئة الرمز المميز القديمة عبر /health لأن المراسلة الأصلية غير متاحة."
   },
-  "dlHealthLive": {
-    "message": "مباشر"
-  },
   "dlHealthNative": {
     "message": "أصلي"
   },
   "dlHealthNativeAuthTitle": {
     "message": "تم استلام الرمز المميز عبر المراسلة الأصلية للمتصفح، وتم منع صدى الرمز في /health."
-  },
-  "dlHealthNotRunning": {
-    "message": "غير قيد التشغيل"
   },
   "dlHealthOffline": {
     "message": "غير متصل"
@@ -1376,9 +1370,6 @@
   },
   "dlHealthUnknown": {
     "message": "غير معروف"
-  },
-  "dlHealthUnreachable": {
-    "message": "يتعذّر الوصول"
   },
   "dlHealthUserscriptAuthTitle": {
     "message": "رمز من الاقتران لمرة واحدة بين البرنامج النصي و Astra Downloader."
@@ -3299,7 +3290,7 @@
     "message": "بديل Cobalt مستضاف ذاتيًا"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "يعرض بجانب زر التنزيل إصدار yt-dlp لدى Astra Downloader، وما إذا كان ffmpeg محدّثاً، وما إذا كان مزوّد PO Token يعمل."
+    "message": "يعرض بجانب زر التنزيل إصدار yt-dlp لدى Astra Downloader، وما إذا كان ffmpeg محدّثاً، وبيئة تشغيل JavaScript التي يستخدمها."
   },
   "feature_downloadHealthPanel_name": {
     "message": "شارات صحة المُنزِّل"

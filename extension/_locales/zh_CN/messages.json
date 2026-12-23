@@ -1180,22 +1180,22 @@
     "message": "请更新 Astra Deck 扩展，然后重试。"
   },
   "dlFailureDenoRuntimeMissing": {
-    "message": "此 yt-dlp 版本需要 Deno。"
+    "message": "此下载需要 Deno 或其他 JavaScript 运行时。"
   },
   "dlFailureDenoRuntimeMissingAdvice": {
-    "message": "请安装 Deno，或点击 Deno 健康状态标签进行配置，然后重启 Astra Downloader。"
+    "message": "请在 Astra Downloader 的设置中将 JavaScript runtime 设为 Auto，然后重试。它会自动下载可用的运行时。"
   },
   "dlFailureDenoRuntimeUnsupported": {
     "message": "此 yt-dlp 版本需要更新 Deno。"
   },
   "dlFailureDenoRuntimeUnsupportedAdvice": {
-    "message": "请将 Deno 升级到 2.3.0 或更高版本，或点击 Deno 健康状态标签配置内置运行时。"
+    "message": "请在 Astra Downloader 的设置中将 JavaScript runtime 设为 Auto，然后重试。它会自动下载可用的运行时。"
   },
   "dlFailureEjsRuntimeNotReady": {
     "message": "JavaScript 运行时未通过 yt-dlp 的就绪检查。"
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
-    "message": "请在 Astra Downloader 中修复或更换所选运行时，然后重试。"
+    "message": "请在 Astra Downloader 的设置中将 JavaScript runtime 设为 Auto，然后重试。它会自动下载可用的运行时。"
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader 正在运行，但尚未与此 Astra Deck 副本配对。"
@@ -1216,19 +1216,19 @@
     "message": "此 yt-dlp 版本需要 JavaScript 运行时。"
   },
   "dlFailureJsRuntimeMissingAdvice": {
-    "message": "请配置 Deno，或安装 Node 22+ 并在 Astra Downloader 设置中选择它。"
+    "message": "请在 Astra Downloader 的设置中将 JavaScript runtime 设为 Auto，然后重试。它会自动下载可用的运行时。"
   },
   "dlFailureJsRuntimeUnsupported": {
     "message": "所选的 JavaScript 运行时需要更新。"
   },
   "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "请升级到 Deno 2.3+ 或 Node 22+，然后重试。"
+    "message": "请在 Astra Downloader 的设置中将 JavaScript runtime 设为 Auto，然后重试。它会自动下载可用的运行时。"
   },
   "dlFailureJsRuntimeUnverified": {
     "message": "无法验证所选的 JavaScript 运行时。"
   },
   "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "请在 Astra Downloader 中修复或更换运行时，然后重试。"
+    "message": "请在 Astra Downloader 的设置中将 JavaScript runtime 设为 Auto，然后重试。它会自动下载可用的运行时。"
   },
   "dlFailureNativeChannelRequired": {
     "message": "Astra Downloader 正在运行，但无法与此浏览器共享其私有令牌。"
@@ -1243,16 +1243,16 @@
     "message": "请检查网络、VPN、防火墙和提供程序进程，然后重试。"
   },
   "dlFailurePoProviderStale": {
-    "message": "PO token 提供程序返回了过期或无法使用的令牌。"
+    "message": "YouTube 未接受此视频的 PO token。"
   },
   "dlFailurePoProviderStaleAdvice": {
-    "message": "请更新或重启 bgutil-ytdlp-pot-provider，然后重试。"
+    "message": "请登录 YouTube 后重试，或稍后再试。"
   },
   "dlFailurePoTokenRequired": {
     "message": "YouTube 要求为此视频提供 PO token。"
   },
   "dlFailurePoTokenRequiredAdvice": {
-    "message": "请在 127.0.0.1:4416 上启动 PO token 提供程序，然后重试。"
+    "message": "请登录 YouTube 后重试，或稍后再试。"
   },
   "dlFailureSabrLimited": {
     "message": "此视频目前受 SABR 限制。"
@@ -1326,17 +1326,11 @@
   "dlHealthLegacyAuthTitle": {
     "message": "由于原生消息传递不可用，正在使用旧版 /health 令牌引导。"
   },
-  "dlHealthLive": {
-    "message": "在线"
-  },
   "dlHealthNative": {
     "message": "原生"
   },
   "dlHealthNativeAuthTitle": {
     "message": "令牌已通过浏览器原生消息传递接收；已禁止 /health 回显令牌。"
-  },
-  "dlHealthNotRunning": {
-    "message": "未运行"
   },
   "dlHealthOffline": {
     "message": "离线"
@@ -1376,9 +1370,6 @@
   },
   "dlHealthUnknown": {
     "message": "未知"
-  },
-  "dlHealthUnreachable": {
-    "message": "无法连接"
   },
   "dlHealthUserscriptAuthTitle": {
     "message": "来自 Astra Downloader 中一次性用户脚本配对的令牌。"
@@ -3299,7 +3290,7 @@
     "message": "自托管 Cobalt 备用功能"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "在下载按钮旁显示 Astra Downloader 的 yt-dlp 版本、ffmpeg 是否为最新，以及 PO Token 提供程序是否正在运行。"
+    "message": "在下载按钮旁显示 Astra Downloader 的 yt-dlp 版本、ffmpeg 是否为最新，以及它使用的 JavaScript 运行时。"
   },
   "feature_downloadHealthPanel_name": {
     "message": "下载器健康状态"

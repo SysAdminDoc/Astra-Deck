@@ -1180,22 +1180,22 @@
     "message": "Aktualisiere die Astra Deck-Erweiterung und versuche es dann erneut."
   },
   "dlFailureDenoRuntimeMissing": {
-    "message": "Dieser yt-dlp-Build benötigt Deno."
+    "message": "Dieser Download benötigt Deno oder eine andere JavaScript-Laufzeitumgebung."
   },
   "dlFailureDenoRuntimeMissingAdvice": {
-    "message": "Installiere Deno oder klicke auf die Deno-Zustandsanzeige, um es bereitzustellen, und starte dann Astra Downloader neu."
+    "message": "Stelle in den Einstellungen von Astra Downloader die JavaScript-Laufzeitumgebung auf Automatisch und versuche es dann erneut. Astra Downloader lädt dann eine passende herunter."
   },
   "dlFailureDenoRuntimeUnsupported": {
     "message": "Deno muss für diesen yt-dlp-Build aktualisiert werden."
   },
   "dlFailureDenoRuntimeUnsupportedAdvice": {
-    "message": "Aktualisiere Deno auf 2.3.0 oder neuer oder klicke auf die Deno-Zustandsanzeige, um die mitgelieferte Laufzeit bereitzustellen."
+    "message": "Stelle in den Einstellungen von Astra Downloader die JavaScript-Laufzeitumgebung auf Automatisch und versuche es dann erneut. Astra Downloader lädt dann eine passende herunter."
   },
   "dlFailureEjsRuntimeNotReady": {
     "message": "Die JavaScript-Laufzeit hat die Bereitschaftsprüfung von yt-dlp nicht bestanden."
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
-    "message": "Repariere oder ersetze die ausgewählte Laufzeit in Astra Downloader und versuche es dann erneut."
+    "message": "Stelle in den Einstellungen von Astra Downloader die JavaScript-Laufzeitumgebung auf Automatisch und versuche es dann erneut. Astra Downloader lädt dann eine passende herunter."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader läuft, ist aber noch nicht mit dieser Kopie von Astra Deck gekoppelt."
@@ -1216,19 +1216,19 @@
     "message": "Dieser yt-dlp-Build benötigt eine JavaScript-Laufzeit."
   },
   "dlFailureJsRuntimeMissingAdvice": {
-    "message": "Stelle Deno bereit oder installiere Node 22+ und wähle es in den Einstellungen von Astra Downloader aus."
+    "message": "Stelle in den Einstellungen von Astra Downloader die JavaScript-Laufzeitumgebung auf Automatisch und versuche es dann erneut. Astra Downloader lädt dann eine passende herunter."
   },
   "dlFailureJsRuntimeUnsupported": {
     "message": "Die ausgewählte JavaScript-Laufzeit muss aktualisiert werden."
   },
   "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "Aktualisiere auf Deno 2.3+ oder Node 22+ und versuche es dann erneut."
+    "message": "Stelle in den Einstellungen von Astra Downloader die JavaScript-Laufzeitumgebung auf Automatisch und versuche es dann erneut. Astra Downloader lädt dann eine passende herunter."
   },
   "dlFailureJsRuntimeUnverified": {
     "message": "Die ausgewählte JavaScript-Laufzeit konnte nicht überprüft werden."
   },
   "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "Repariere oder ersetze die Laufzeit in Astra Downloader und versuche es dann erneut."
+    "message": "Stelle in den Einstellungen von Astra Downloader die JavaScript-Laufzeitumgebung auf Automatisch und versuche es dann erneut. Astra Downloader lädt dann eine passende herunter."
   },
   "dlFailureNativeChannelRequired": {
     "message": "Astra Downloader läuft, kann sein privates Token aber nicht mit diesem Browser teilen."
@@ -1243,16 +1243,16 @@
     "message": "Prüfe Netzwerk, VPN, Firewall und den Anbieterprozess und versuche es dann erneut."
   },
   "dlFailurePoProviderStale": {
-    "message": "Der PO-Token-Anbieter hat ein veraltetes oder unbrauchbares Token geliefert."
+    "message": "YouTube hat das PO-Token für dieses Video nicht akzeptiert."
   },
   "dlFailurePoProviderStaleAdvice": {
-    "message": "Aktualisiere bgutil-ytdlp-pot-provider oder starte ihn neu und versuche es dann erneut."
+    "message": "Melde dich bei YouTube an und versuche es erneut, oder probiere es später noch einmal."
   },
   "dlFailurePoTokenRequired": {
     "message": "YouTube verlangt für dieses Video ein PO-Token."
   },
   "dlFailurePoTokenRequiredAdvice": {
-    "message": "Starte den PO-Token-Anbieter auf 127.0.0.1:4416 und versuche es dann erneut."
+    "message": "Melde dich bei YouTube an und versuche es erneut, oder probiere es später noch einmal."
   },
   "dlFailureSabrLimited": {
     "message": "Dieses Video ist derzeit durch SABR eingeschränkt."
@@ -1326,17 +1326,11 @@
   "dlHealthLegacyAuthTitle": {
     "message": "Das veraltete /health-Token-Bootstrap wird verwendet, da Native Messaging nicht verfügbar ist."
   },
-  "dlHealthLive": {
-    "message": "live"
-  },
   "dlHealthNative": {
     "message": "nativ"
   },
   "dlHealthNativeAuthTitle": {
     "message": "Token über Browser-Native-Messaging empfangen; /health-Token-Echo unterdrückt."
-  },
-  "dlHealthNotRunning": {
-    "message": "läuft nicht"
   },
   "dlHealthOffline": {
     "message": "offline"
@@ -1376,9 +1370,6 @@
   },
   "dlHealthUnknown": {
     "message": "unbekannt"
-  },
-  "dlHealthUnreachable": {
-    "message": "nicht erreichbar"
   },
   "dlHealthUserscriptAuthTitle": {
     "message": "Token aus der einmaligen Userscript-Kopplung in Astra Downloader."
@@ -3299,7 +3290,7 @@
     "message": "Fallback mit eigener Cobalt-Instanz"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "Zeigt neben der Download-Schaltfläche, welche yt-dlp-Version Astra Downloader hat, ob ffmpeg aktuell ist und ob der PO-Token-Anbieter läuft."
+    "message": "Zeigt neben der Download-Schaltfläche, welche yt-dlp-Version Astra Downloader hat, ob ffmpeg aktuell ist und welche JavaScript-Laufzeitumgebung verwendet wird."
   },
   "feature_downloadHealthPanel_name": {
     "message": "Downloader-Zustandsanzeige"

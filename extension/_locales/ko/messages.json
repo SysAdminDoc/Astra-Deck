@@ -1180,22 +1180,22 @@
     "message": "Astra Deck 확장 프로그램을 업데이트한 후 다시 시도하세요."
   },
   "dlFailureDenoRuntimeMissing": {
-    "message": "이 yt-dlp 빌드에는 Deno가 필요합니다."
+    "message": "이 다운로드에는 Deno 또는 다른 JavaScript 런타임이 필요합니다."
   },
   "dlFailureDenoRuntimeMissingAdvice": {
-    "message": "Deno를 설치하거나 Deno 상태 필을 클릭해 준비한 다음 Astra Downloader를 다시 시작하세요."
+    "message": "Astra Downloader 설정에서 JavaScript runtime을 Auto로 바꾼 후 다시 시도하세요. 작동하는 런타임을 알아서 내려받습니다."
   },
   "dlFailureDenoRuntimeUnsupported": {
     "message": "이 yt-dlp 빌드를 쓰려면 Deno를 업데이트해야 합니다."
   },
   "dlFailureDenoRuntimeUnsupportedAdvice": {
-    "message": "Deno를 2.3.0 이상으로 업그레이드하거나 Deno 상태 필을 클릭해 함께 제공되는 런타임을 준비하세요."
+    "message": "Astra Downloader 설정에서 JavaScript runtime을 Auto로 바꾼 후 다시 시도하세요. 작동하는 런타임을 알아서 내려받습니다."
   },
   "dlFailureEjsRuntimeNotReady": {
     "message": "JavaScript 런타임이 yt-dlp 준비 검사를 통과하지 못했습니다."
   },
   "dlFailureEjsRuntimeNotReadyAdvice": {
-    "message": "Astra Downloader에서 선택한 런타임을 복구하거나 교체한 후 다시 시도하세요."
+    "message": "Astra Downloader 설정에서 JavaScript runtime을 Auto로 바꾼 후 다시 시도하세요. 작동하는 런타임을 알아서 내려받습니다."
   },
   "dlFailureExtensionPairingClosed": {
     "message": "Astra Downloader가 실행 중이지만 아직 이 Astra Deck과 페어링되지 않았습니다."
@@ -1216,19 +1216,19 @@
     "message": "이 yt-dlp 빌드에는 JavaScript 런타임이 필요합니다."
   },
   "dlFailureJsRuntimeMissingAdvice": {
-    "message": "Deno를 준비하거나, Node 22+를 설치하고 Astra Downloader 설정에서 선택하세요."
+    "message": "Astra Downloader 설정에서 JavaScript runtime을 Auto로 바꾼 후 다시 시도하세요. 작동하는 런타임을 알아서 내려받습니다."
   },
   "dlFailureJsRuntimeUnsupported": {
     "message": "선택한 JavaScript 런타임을 업데이트해야 합니다."
   },
   "dlFailureJsRuntimeUnsupportedAdvice": {
-    "message": "Deno 2.3+ 또는 Node 22+로 업그레이드한 후 다시 시도하세요."
+    "message": "Astra Downloader 설정에서 JavaScript runtime을 Auto로 바꾼 후 다시 시도하세요. 작동하는 런타임을 알아서 내려받습니다."
   },
   "dlFailureJsRuntimeUnverified": {
     "message": "선택한 JavaScript 런타임을 확인할 수 없습니다."
   },
   "dlFailureJsRuntimeUnverifiedAdvice": {
-    "message": "Astra Downloader에서 런타임을 복구하거나 교체한 후 다시 시도하세요."
+    "message": "Astra Downloader 설정에서 JavaScript runtime을 Auto로 바꾼 후 다시 시도하세요. 작동하는 런타임을 알아서 내려받습니다."
   },
   "dlFailureNativeChannelRequired": {
     "message": "Astra Downloader가 실행 중이지만 비공개 토큰을 이 브라우저와 공유할 수 없습니다."
@@ -1243,16 +1243,16 @@
     "message": "네트워크, VPN, 방화벽, 제공자 프로세스를 확인한 후 다시 시도하세요."
   },
   "dlFailurePoProviderStale": {
-    "message": "PO token 제공자가 만료되었거나 사용할 수 없는 토큰을 반환했습니다."
+    "message": "YouTube가 이 동영상의 PO token을 받아들이지 않았습니다."
   },
   "dlFailurePoProviderStaleAdvice": {
-    "message": "bgutil-ytdlp-pot-provider를 업데이트하거나 다시 시작한 후 다시 시도하세요."
+    "message": "YouTube에 로그인한 후 다시 시도하거나 나중에 다시 시도하세요."
   },
   "dlFailurePoTokenRequired": {
     "message": "이 동영상에는 YouTube의 PO token이 필요합니다."
   },
   "dlFailurePoTokenRequiredAdvice": {
-    "message": "127.0.0.1:4416에서 PO token 제공자를 시작한 후 다시 시도하세요."
+    "message": "YouTube에 로그인한 후 다시 시도하거나 나중에 다시 시도하세요."
   },
   "dlFailureSabrLimited": {
     "message": "이 동영상은 현재 SABR 제한을 받고 있습니다."
@@ -1326,17 +1326,11 @@
   "dlHealthLegacyAuthTitle": {
     "message": "네이티브 메시징을 사용할 수 없어 레거시 /health 토큰 부트스트랩을 사용 중입니다."
   },
-  "dlHealthLive": {
-    "message": "실행 중"
-  },
   "dlHealthNative": {
     "message": "네이티브"
   },
   "dlHealthNativeAuthTitle": {
     "message": "브라우저 네이티브 메시징으로 토큰을 받았으며 /health 토큰 에코는 차단되었습니다."
-  },
-  "dlHealthNotRunning": {
-    "message": "실행 안 됨"
   },
   "dlHealthOffline": {
     "message": "오프라인"
@@ -1376,9 +1370,6 @@
   },
   "dlHealthUnknown": {
     "message": "알 수 없음"
-  },
-  "dlHealthUnreachable": {
-    "message": "연결할 수 없음"
   },
   "dlHealthUserscriptAuthTitle": {
     "message": "Astra Downloader에서 한 번 진행한 유저스크립트 페어링으로 받은 토큰입니다."
@@ -3299,7 +3290,7 @@
     "message": "자체 호스팅 Cobalt 대체 기능"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "Astra Downloader의 yt-dlp 버전, ffmpeg가 최신인지, PO Token 제공자가 실행 중인지 다운로드 버튼 옆에 표시합니다."
+    "message": "Astra Downloader의 yt-dlp 버전, ffmpeg가 최신인지, 사용하는 JavaScript 런타임을 다운로드 버튼 옆에 표시합니다."
   },
   "feature_downloadHealthPanel_name": {
     "message": "다운로더 상태 필"

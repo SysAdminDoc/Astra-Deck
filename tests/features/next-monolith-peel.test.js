@@ -599,7 +599,7 @@ test('downloadUI classifies companion failure codes into recovery copy', () => {
     const result = mod.createDownloadUIFeature();
     const expected = new Map([
         ['po-token-required', /PO token/i],
-        ['po-provider-stale', /provider/i],
+        ['po-provider-stale', /PO token/i],
         ['sabr-limited', /SABR/i],
         ['deno-runtime-missing', /Deno/i],
         ['js-runtime-missing', /JavaScript runtime/i],
@@ -651,7 +651,8 @@ test('downloadUI classified failures render recovery toast and diagnostic code',
     // English whatever locale the reader runs. The toast renders the mapped
     // recovery copy for the code; the raw text goes to the diagnostic record.
     assert.match(toasts[0][0], /YouTube requires a PO token for this video/i);
-    assert.match(toasts[0][0], /127\.0\.0\.1:4416/);
+    assert.match(toasts[0][0], /Sign in to YouTube and retry/);
+    assert.doesNotMatch(toasts[0][0], /4416/, 'the companion advice string must not reach the toast');
     assert.ok(!/PO token required by YouTube/i.test(toasts[0][0]),
         'the companion error string must not reach the toast');
     assert.deepEqual(diagnostics[0][0], 'download-failure');
