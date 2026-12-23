@@ -103,6 +103,7 @@ test('notes, groups and channel times made since stay, through the switch and it
     await profiles.save('Work');
     const since = {
         videoNotesData: { aaaaaaaaaaa: 'first', bbbbbbbbbbb: 'second' },
+        commentBlockedAuthors: '@spammer',
         shortsWatchTimeToday: { date: '2026-12-23', seconds: 300, snoozeUntil: 0 },
         perChannelIntroOutroData: { '/@one': { introSec: 9, outroSec: 0 }, '/@two': { introSec: 3, outroSec: 0 } },
         sbPerChannelProfilesData: { UCone: { intro: 'skip' } },

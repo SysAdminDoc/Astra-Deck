@@ -278,6 +278,49 @@ test('critical canary snapshots are defensive copies', () => {
     assert.equal(second.affectedFeatures.some((feature) => feature.id === 'mutated'), false);
 });
 
+test('a page with no videos to list is not a changed page', () => {
+    const { probeCriticalSelectorSurfaces } = loadRuntimeSelectorCore();
+    const thumbnail = 'ytd-page-manager > :not([hidden]) a[href^="/watch"]:has(img)';
+    const probe = (nodes) => probeCriticalSelectorSurfaces({
+        root: buildFixtureRoot({ nodes }),
+        route: 'home',
+        rules: [
+            { surface: 'feed', selectors: ['ytd-rich-grid-renderer'], featureIds: ['cleanUiPreset'] },
+            { surface: 'feedCard', selectors: ['ytd-rich-item-renderer'], featureIds: ['hideVideosFromHome'] },
+            { surface: 'masthead', selectors: ['#masthead'], featureIds: ['cleanUiPreset'] }
+        ]
+    });
+    const masthead = { id: 'masthead', tagName: 'DIV', selectors: ['#masthead'] };
+
+    const empty = probe([masthead]);
+    assert.equal(empty.status, 'healthy', 'an empty history or a channel\'s Posts tab');
+    assert.deepEqual(empty.checked.map((row) => row.surface), ['masthead']);
+
+    const hiddenFeed = probe([masthead,
+        { id: 'feed', tagName: 'YTD-RICH-GRID-RENDERER', style: { display: 'none' }, selectors: ['ytd-rich-grid-renderer'] },
+        { id: 'card', tagName: 'YTD-RICH-ITEM-RENDERER', parentId: 'feed', selectors: ['ytd-rich-item-renderer'] },
+        { id: 'link', tagName: 'A', parentId: 'card', selectors: [thumbnail] }
+    ]);
+    assert.equal(hiddenFeed.status, 'healthy', 'the feed Astra hides itself');
+
+    const renamed = probe([masthead, { id: 'link', tagName: 'A', selectors: [thumbnail] }]);
+    assert.deepEqual(renamed.failedSurfaces.map((row) => row.surface), ['feed', 'feedCard'],
+        'videos on the page that no rule knows are a real change');
+    assert.equal(probe([]).status, 'degraded', 'other surfaces still count on an empty page');
+});
+
+test('the Shorts player with every Shorts link hidden is not a changed page', () => {
+    const core = loadRuntimeSelectorCore();
+    const report = core.probeCriticalSelectorSurfaces({
+        root: buildFixtureRoot({ nodes: [
+            { id: 'guide-entry', tagName: 'A', style: { display: 'none' }, selectors: ['a[href^="/shorts"]'] }
+        ] }),
+        route: 'shorts',
+        includeFeature: (id) => id === 'removeAllShorts'
+    });
+    assert.deepEqual([report.status, report.affectedFeatures.length], ['healthy', 0]);
+});
+
 test('runtime schedules one silent aggregate canary after route settlement', () => {
     const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'ytkit.js'), 'utf8');
     const start = source.indexOf('const CriticalSelectorCanary = (function ()');

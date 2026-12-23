@@ -223,6 +223,26 @@ test('a failed check still leaves a way to report', async () => {
     assert.equal(row.button.getAttribute('aria-busy') ?? null, null);
 });
 
+test('a second row pressed during a check waits for the same answer', async () => {
+    let finish;
+    const popup = openPopup({ answer: () => new Promise((resolve) => { finish = resolve; }) });
+    const first = popup.controls('stickyVideo');
+    const second = popup.controls('returnDislike');
+    await first.press();
+    await second.press();
+    for (const row of [first, second]) {
+        assert.equal(row.note.textContent, 'Checking…');
+        assert.equal(row.button.getAttribute('aria-busy'), 'true');
+    }
+    assert.equal(popup.sent.length, 1);
+    finish({ ok: true, updated: false, report: health() });
+    await new Promise((resolve) => setImmediate(resolve));
+    for (const row of [first, second]) {
+        assert.equal(row.note.textContent, 'No fix yet. A report helps get one made.');
+        assert.equal(row.button.getAttribute('aria-busy') ?? null, null);
+    }
+});
+
 test('without a YouTube tab the check waits instead of being used up', async () => {
     const popup = openPopup({ answer: () => null, tabUrl: 'https://example.com/' });
     const row = popup.controls('stickyVideo', 'bisect');

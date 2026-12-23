@@ -150,6 +150,17 @@
         return null;
     }
 
+    // A list with nothing in it (a channel's Posts tab, an empty history, the
+    // Shorts player) and one Astra hides itself (Hide Home Feed, Remove All
+    // Shorts) both lack cards, and neither means YouTube changed. The list
+    // rules count as missing only while the page shows video thumbnails they
+    // don't account for.
+    const LIST_SURFACES = new Set(['feed', 'feedCard', 'shortsShelf']);
+    const LISTED_THUMBNAILS = Object.freeze([
+        'ytd-page-manager > :not([hidden]) a[href^="/watch"]:has(img)',
+        'ytd-page-manager > :not([hidden]) a[href^="/shorts/"]:has(img)'
+    ]);
+
     function getCriticalSelectorCanaryRules(route, options = {}) {
         const routeName = String(route || '').trim();
         if (!routeName) return [];
@@ -205,6 +216,8 @@
             const featureIds = declaredFeatureIds.filter((id) => includeFeature(id));
             if (declaredFeatureIds.length && !featureIds.length) continue;
             const match = findActiveSelectorMatch(root, selectors, options);
+            if (!match && LIST_SURFACES.has(rule.surface)
+                && !findActiveSelectorMatch(root, LISTED_THUMBNAILS, options)) continue;
             const row = {
                 surface: String(rule.surface || 'unknown').slice(0, 80),
                 status: match ? 'healthy' : 'missing',

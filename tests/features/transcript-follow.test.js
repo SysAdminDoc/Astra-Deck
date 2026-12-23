@@ -154,6 +154,23 @@ test('a seek moves the list before the video has loaded there', async () => {
     assert.equal(view.jumps.length, 1, 'turning the panel off stops the listening');
 });
 
+test('an ad in the middle leaves the list where it was', async () => {
+    const view = await openTranscript();
+    const player = view.document.createElement('div');
+    player.className = 'html5-video-player';
+    view.document.body.append(player);
+    player.append(view.video);
+    view.play(300);
+    const before = view.body.scrollTop;
+    const jumps = view.jumps.length;
+    player.classList.add('ad-showing');
+    for (const second of [0, 5, 14]) view.play(second);
+    assert.deepEqual([view.body.scrollTop, view.jumps.length], [before, jumps], 'the ad\'s clock isn\'t the video\'s');
+    player.classList.remove('ad-showing');
+    view.play(390);
+    assert.ok(view.shown(39));
+});
+
 test('a video opened part way through, paused, starts on its line', async () => {
     const view = await openTranscript({ at: 250 });
     assert.ok(view.shown(25));

@@ -4710,6 +4710,7 @@ const STORAGE_KEYS = Object.freeze({
 	function getProfileUserDataKeys() {
 		return new Set([
 			'videoNotesData',
+			'commentBlockedAuthors',
 			'shortsWatchTimeToday',
 			'perChannelIntroOutroData',
 			'sbPerChannelProfilesData',
@@ -14388,6 +14389,7 @@ const STORAGE_KEYS = Object.freeze({
 					this._clearActiveCueHighlight();
 					return;
 				}
+				if (isAdShowingIn(video)) return;
 				const currentTime = Number(video.currentTime);
 				if (!Number.isFinite(currentTime)) return;
 				let activeIndex = -1;

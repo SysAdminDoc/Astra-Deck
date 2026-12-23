@@ -400,6 +400,14 @@ function loadFeatureFromSource(source, id, extraGlobals = {}) {
             sandbox
         );
     }
+    // Ads share the page's one <video>, so every feature that follows its clock
+    // asks this.
+    if (!sandbox.isAdShowingIn) {
+        vm.runInNewContext(
+            '(() => {' + declarationSourceFrom(source, 'isAdShowingIn') + '\nglobalThis.isAdShowingIn = isAdShowingIn;})()',
+            sandbox
+        );
+    }
     const feature = vm.runInNewContext(`(${featureSourceFrom(source, id)})`, sandbox);
     feature._testHideAttributionCalls = sandbox.hideAttributionCalls;
     return feature;

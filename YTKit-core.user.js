@@ -16490,6 +16490,11 @@ __astraDeckRegistry["core/selector-health.js"] = function (globalThis, self, win
 		}
 		return null;
 	}
+	const LIST_SURFACES = new Set(['feed', 'feedCard', 'shortsShelf']);
+	const LISTED_THUMBNAILS = Object.freeze([
+		'ytd-page-manager > :not([hidden]) a[href^="/watch"]:has(img)',
+		'ytd-page-manager > :not([hidden]) a[href^="/shorts/"]:has(img)'
+	]);
 	function getCriticalSelectorCanaryRules(route, options = {}) {
 		const routeName = String(route || '').trim();
 		if (!routeName) return [];
@@ -16543,6 +16548,8 @@ __astraDeckRegistry["core/selector-health.js"] = function (globalThis, self, win
 			const featureIds = declaredFeatureIds.filter((id) => includeFeature(id));
 			if (declaredFeatureIds.length && !featureIds.length) continue;
 			const match = findActiveSelectorMatch(root, selectors, options);
+			if (!match && LIST_SURFACES.has(rule.surface)
+				&& !findActiveSelectorMatch(root, LISTED_THUMBNAILS, options)) continue;
 			const row = {
 				surface: String(rule.surface || 'unknown').slice(0, 80),
 				status: match ? 'healthy' : 'missing',

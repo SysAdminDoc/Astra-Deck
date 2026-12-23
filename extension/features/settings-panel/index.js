@@ -5788,6 +5788,9 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
             textarea.addEventListener('blur', () => {
                 const key = f.settingKey || f.id;
                 const refused = refusedText(textarea, f);
+                // Going to another tab or window blurs the box as well, but it
+                // keeps its place. A half-typed line waits there.
+                if (refused && document.activeElement === textarea) return;
                 if (refused && textarea._ytkitGoodTexts) textarea.value = textBeforeRefused(textarea, refused);
                 delete textarea._ytkitGoodTexts;
                 showRefusedText(textarea, f, refused, true);

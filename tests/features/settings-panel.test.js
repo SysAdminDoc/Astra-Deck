@@ -1788,6 +1788,11 @@ test('a text box refuses what its setting would ignore, says why, and puts the l
 
             for (const text of ['en, es, ', 'en, es, sp', 'en, es, spa']) type(text);
             assert.equal(settings.commentLanguageAllowlist, 'en, es, sp', 'half an entry can pass on the way');
+            // Another tab or window takes the page's focus and leaves the box's.
+            box.focus();
+            box.dispatchEvent({ type: 'blur' });
+            assert.equal(box.value, 'en, es, spa', 'looking something up elsewhere keeps the half-typed entry');
+            doc.activeElement = null;
             box.dispatchEvent({ type: 'blur' });
             assert.equal(box.value, 'en, es, ', 'leaving goes back to before that entry was begun');
             assert.equal(settings.commentLanguageAllowlist, 'en, es, ');

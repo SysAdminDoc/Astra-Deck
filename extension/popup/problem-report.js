@@ -11,7 +11,8 @@ const problemControls = new Set();
 let knownIssues = {};
 let reportNames = null;
 let fixChecked = false;
-let fixCheckBusy = false;
+// The controls waiting on the check that's running, if one is.
+const fixCheckWaiting = new Set();
 
 // A check made in the last hour still counts, so reloading YouTube to try the
 // new rules leads straight to the report.
@@ -79,10 +80,11 @@ function updateProblemControl({ problem, button, note, report }) {
 }
 
 async function checkForFixFrom(control) {
-    if (fixCheckBusy) return;
-    fixCheckBusy = true;
+    const running = fixCheckWaiting.size > 0;
+    fixCheckWaiting.add(control);
     control.button.setAttribute('aria-busy', 'true');
     control.note.textContent = t('problemChecking', 'Checking…');
+    if (running) return;
     const failed = (cause) => [
         t('problemCheckFailed', 'Couldn\'t check for a fix.'), describeFailureCause(cause)
     ].filter(Boolean).join(' ');
@@ -106,9 +108,11 @@ async function checkForFixFrom(control) {
         logFailure('problem-check', error);
         outcome = failed(error);
     } finally {
-        fixCheckBusy = false;
-        control.button.removeAttribute('aria-busy');
-        if (!knownIssues[control.problem.id]) control.note.textContent = outcome;
+        for (const waiting of fixCheckWaiting) {
+            waiting.button.removeAttribute('aria-busy');
+            if (!knownIssues[waiting.problem.id]) waiting.note.textContent = outcome;
+        }
+        fixCheckWaiting.clear();
     }
 }
 
