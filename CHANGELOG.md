@@ -16,6 +16,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Saved summaries always show their date. A long video title used to push it off the end of the row.
 - Digital Wellbeing's break, daily limit and Shorts cards are fully translated. Parts of them were still in English.
 - Reaction Sender follows YouTube's light and dark chat again, its reactions are big enough to tell apart, and the buttons no longer touch.
+- SponsorBlock's per-channel panel opens in full and stays open while you choose. YouTube's channel row was cutting it down to a sliver, and each choice closed it. The button beside the channel name is in your language too.
+- SponsorBlock marks stay on the progress bar when a video was trimmed after someone submitted them.
 - When YouTube shows a plain notice where live chat should be (like "please update your browser"), you can read it. Astra's dark chat background used to hide the text.
 - Transcript Q&A gives Chrome's built-in model its ground rules again (answer only from the transcript, and say where). Chrome had stopped reading them from where Astra put them.
 - Hide Ask AI works again. YouTube rebuilt the Ask button and its panel, and the setting missed all of it. It now covers the button under the video and in the player, the card in the description, the panel itself, and the row that shows up in the "..." menu on a narrow window.

@@ -21280,6 +21280,8 @@ const STORAGE_KEYS = Object.freeze({
 			_styleElement: null,
 			_btn: null,
 			_panel: null,
+			_closeHandler: null,
+			_keyHandler: null,
 			_navRule: null,
 			_attachTimer: null,
 			_inputTimer: null,
@@ -21336,7 +21338,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_ensureStyles() {
 				if (this._styleElement) return;
-				this._styleElement = injectStyle(`.ytkit-sb-channel-chip{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 8px;border-radius:6px;background:rgba(0,212,0,0.14);color:#a7f3d0;border:1px solid rgba(0,212,0,0.32);font:600 11px/1 system-ui;letter-spacing:.02em;cursor:pointer;position:relative}.ytkit-sb-channel-chip:hover{background:rgba(0,212,0,0.24)}.ytkit-sb-channel-chip[data-has-override="true"]{background:rgba(251,146,60,0.14);color:#fed7aa;border-color:rgba(251,146,60,0.36)}.ytkit-sb-profile-panel{position:absolute;bottom:calc(100% + 6px);left:0;z-index:90;min-width:220px;padding:8px;border-radius:10px;background:rgba(7,10,16,0.96);border:1px solid rgba(255,255,255,0.1);box-shadow:0 12px 32px rgba(0,0,0,0.5);font:12px/1.4 system-ui;color:#e5e7eb}.ytkit-sb-profile-panel-title{font:600 11px/1 system-ui;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px 2px}.ytkit-sb-profile-row{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;cursor:pointer}.ytkit-sb-profile-row:hover{background:rgba(255,255,255,0.06)}.ytkit-sb-profile-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}.ytkit-sb-profile-label{flex:1;font-size:11px;color:#d1d5db}.ytkit-sb-profile-state{font-size:10px;color:#9ca3af;min-width:40px;text-align:right}.ytkit-sb-profile-reset{display:block;margin:6px auto 0;padding:3px 10px;border:1px solid rgba(255,255,255,0.15);border-radius:6px;background:transparent;color:#9ca3af;font:11px/1.2 system-ui;cursor:pointer}.ytkit-sb-profile-reset:hover{background:rgba(255,255,255,0.08);color:#e5e7eb}`, 'sb-channel-profiles');
+				this._styleElement = injectStyle(`.ytkit-sb-channel-chip{display:inline-flex;align-items:center;align-self:flex-start;gap:4px;margin:2px 0 0;padding:3px 8px;border-radius:6px;background:rgba(0,212,0,0.14);color:#a7f3d0;border:1px solid rgba(0,212,0,0.32);font:600 11px/1 system-ui;letter-spacing:.02em;cursor:pointer}ytd-channel-name > .ytkit-sb-channel-chip{align-self:center;margin:0;margin-inline-start:8px}.ytkit-sb-channel-chip:hover{background:rgba(0,212,0,0.24)}.ytkit-sb-channel-chip[data-has-override="true"]{background:rgba(251,146,60,0.14);color:#fed7aa;border-color:rgba(251,146,60,0.36)}.ytkit-sb-profile-panel{position:absolute;z-index:2000;box-sizing:border-box;width:260px;max-width:calc(100vw - 16px);padding:8px;border-radius:10px;background:#0d1119;border:1px solid rgba(255,255,255,0.12);box-shadow:0 12px 32px rgba(0,0,0,0.5);font:12px/1.4 system-ui;color:#e5e7eb}.ytkit-sb-profile-panel-title{font:600 12px/1.3 system-ui;color:#cbd5e1;margin:2px 6px 6px}.ytkit-sb-profile-row{display:flex;align-items:center;gap:8px;width:100%;min-height:30px;padding:4px 6px;border:0;border-radius:6px;background:transparent;color:inherit;font:12px/1.4 system-ui;text-align:start;cursor:pointer}.ytkit-sb-profile-row:hover{background:rgba(255,255,255,0.08)}.ytkit-sb-channel-chip:focus-visible,.ytkit-sb-profile-row:focus-visible,.ytkit-sb-profile-reset:focus-visible{outline:2px solid #3ea6ff;outline-offset:1px}.ytkit-sb-profile-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}.ytkit-sb-profile-label{flex:1}.ytkit-sb-profile-state{font-size:11px;color:#9ca3af;text-align:end}.ytkit-sb-profile-state[data-source="channel"]{color:#fed7aa;font-weight:600}.ytkit-sb-profile-reset{display:block;margin:6px auto 0;min-height:28px;padding:3px 10px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;background:transparent;color:#cbd5e1;font:11px/1.2 system-ui;cursor:pointer}.ytkit-sb-profile-reset:hover{background:rgba(255,255,255,0.08)}html:not([dark]) .ytkit-sb-channel-chip[data-has-override="true"]{background:#fff7ed!important;color:#9a3412!important;border-color:#fed7aa!important}html:not([dark]) .ytkit-sb-profile-panel{background:#fff;border-color:rgba(0,0,0,0.14);box-shadow:0 12px 32px rgba(15,23,42,0.2);color:#0f172a}html:not([dark]) .ytkit-sb-profile-panel-title,html:not([dark]) .ytkit-sb-profile-state{color:#475569}html:not([dark]) .ytkit-sb-profile-state[data-source="channel"]{color:#9a3412}html:not([dark]) .ytkit-sb-profile-row:hover,html:not([dark]) .ytkit-sb-profile-reset:hover{background:rgba(15,23,42,0.06)}html:not([dark]) .ytkit-sb-profile-reset{border-color:rgba(0,0,0,0.2);color:#334155}`, 'sb-channel-profiles');
 			},
 			_currentChannelId() {
 				const link = document.querySelector('ytd-video-owner-renderer a[href*="/channel/"], #channel-name a[href*="/channel/"]');
@@ -21406,26 +21408,70 @@ const STORAGE_KEYS = Object.freeze({
 					sb._loadForVideo?.().then(() => sb._scheduleNextSkip?.()).catch(() => {   });
 				}
 			},
-			_closePanel() {
+			_closePanel(returnFocus = false) {
+				if (this._closeHandler) document.removeEventListener('click', this._closeHandler, true);
+				if (this._keyHandler) document.removeEventListener('keydown', this._keyHandler, true);
+				this._closeHandler = null;
+				this._keyHandler = null;
 				this._panel?.remove();
 				this._panel = null;
+				this._btn?.setAttribute('aria-expanded', 'false');
+				if (returnFocus) this._btn?.focus?.({ preventScroll: true });
 			},
 			_openPanel(channelId) {
 				this._closePanel();
+				if (!this._btn?.parentElement) return;
 				const panel = document.createElement('div');
 				panel.className = 'ytkit-sb-profile-panel';
+				panel.setAttribute('role', 'dialog');
+				panel.setAttribute('aria-label', t('sbProfileTitle', 'SponsorBlock Categories'));
+				this._panel = panel;
+				this._fillPanel(channelId);
+				document.body.appendChild(panel);
+				this._placePanel();
+				this._btn.setAttribute('aria-expanded', 'true');
+				panel.querySelector?.('.ytkit-sb-profile-row')?.focus?.({ preventScroll: true });
+				this._closeHandler = (e) => {
+					if (!panel.contains(e.target) && !this._btn?.contains(e.target)) this._closePanel();
+				};
+				this._keyHandler = (e) => {
+					if (e.key !== 'Escape') return;
+					e.preventDefault();
+					e.stopPropagation();
+					this._closePanel(true);
+				};
+				document.addEventListener('click', this._closeHandler, true);
+				document.addEventListener('keydown', this._keyHandler, true);
+			},
+			_placePanel() {
+				const chip = this._btn.getBoundingClientRect();
+				const box = this._panel.getBoundingClientRect();
+				const gap = 6;
+				const fitsBelow = chip.bottom + gap + box.height <= window.innerHeight;
+				const top = fitsBelow || chip.top < box.height + gap ? chip.bottom + gap : chip.top - gap - box.height;
+				const left = Math.max(8, Math.min(chip.left, window.innerWidth - box.width - 8));
+				this._panel.style.top = `${Math.round(top + window.scrollY)}px`;
+				this._panel.style.left = `${Math.round(left + window.scrollX)}px`;
+			},
+			_fillPanel(channelId, focusCategory = '') {
+				const panel = this._panel;
 				const title = document.createElement('div');
 				title.className = 'ytkit-sb-profile-panel-title';
 				title.textContent = t('sbProfileTitle', 'SponsorBlock Categories');
-				panel.appendChild(title);
+				panel.replaceChildren(title);
+				let focusRow = null;
 				for (const [apiName, label] of Object.entries(this._CATEGORY_LABELS)) {
 					const state = this._getCategoryState(channelId, apiName);
-					const row = document.createElement('div');
+					const row = document.createElement('button');
+					row.type = 'button';
 					row.className = 'ytkit-sb-profile-row';
 					const categoryLabel = this._categoryLabel(apiName, label);
 					const actionLabel = state.enabled ? t('sbProfileActionSkip', 'skip') : t('sbProfileActionAllow', 'allow');
 					const sourceLabel = state.source === 'channel' ? t('sbProfileSourceChannel', 'channel') : t('sbProfileSourceGlobal', 'global');
 					row.title = `${categoryLabel}: ${actionLabel} (${sourceLabel})`;
+					row.setAttribute('role', 'switch');
+					row.setAttribute('aria-checked', String(state.enabled));
+					row.setAttribute('aria-label', row.title);
 					const dot = document.createElement('span');
 					dot.className = 'ytkit-sb-profile-dot';
 					dot.style.background = state.enabled
@@ -21438,14 +21484,15 @@ const STORAGE_KEYS = Object.freeze({
 					row.appendChild(labelEl);
 					const stateEl = document.createElement('span');
 					stateEl.className = 'ytkit-sb-profile-state';
+					stateEl.dataset.source = state.source;
 					stateEl.textContent = actionLabel;
-					if (state.source === 'channel') stateEl.style.color = '#fed7aa';
 					row.appendChild(stateEl);
 					row.addEventListener('click', () => {
 						this._toggleCategory(channelId, apiName);
-						this._openPanel(channelId);
+						this._fillPanel(channelId, apiName);
 						this._updateChipState(channelId);
 					});
+					if (apiName === focusCategory) focusRow = row;
 					panel.appendChild(row);
 				}
 				if (this._hasOverride(channelId)) {
@@ -21453,33 +21500,23 @@ const STORAGE_KEYS = Object.freeze({
 					resetBtn.type = 'button';
 					resetBtn.className = 'ytkit-sb-profile-reset';
 					resetBtn.textContent = t('sbProfileReset', 'Reset to global defaults');
-					resetBtn.addEventListener('click', (e) => {
-						e.stopPropagation();
+					resetBtn.addEventListener('click', () => {
 						this._resetChannel(channelId);
-						this._closePanel();
+						this._closePanel(true);
 						this._updateChipState(channelId);
 						if (typeof showToast === 'function') showToast(t('toastSponsorBlockOverridesReset', "This channel's SponsorBlock overrides are back to your global defaults."), '#00d400');
 					});
 					panel.appendChild(resetBtn);
 				}
-				const closeHandler = (e) => {
-					if (!panel.contains(e.target) && !this._btn?.contains(e.target)) {
-						this._closePanel();
-						document.removeEventListener('click', closeHandler, true);
-					}
-				};
-				setTimeout(() => document.addEventListener('click', closeHandler, true), 0);
-				if (this._btn?.parentElement) {
-					this._btn.style.position = 'relative';
-					this._btn.appendChild(panel);
-					this._panel = panel;
-				}
+				focusRow?.focus?.({ preventScroll: true });
+				if (panel.isConnected) this._placePanel();
 			},
 			_updateChipState(channelId) {
 				if (!this._btn) return;
 				const hasOverride = this._hasOverride(channelId);
+				const source = hasOverride ? t('sbProfileSourceChannel', 'channel') : t('sbProfileSourceGlobal', 'global');
 				this._btn.dataset.hasOverride = hasOverride ? 'true' : 'false';
-				this._btn.textContent = hasOverride ? 'SB: channel' : 'SB: global';
+				this._btn.textContent = `SB: ${source}`;
 			},
 			_renderChip() {
 				if (!isWatchPagePath()) return;
@@ -21494,6 +21531,8 @@ const STORAGE_KEYS = Object.freeze({
 				const chip = document.createElement('button');
 				chip.type = 'button';
 				chip.className = 'ytkit-sb-channel-chip';
+				chip.setAttribute('aria-haspopup', 'dialog');
+				chip.setAttribute('aria-expanded', 'false');
 				this._btn = chip;
 				this._updateChipState(channelId);
 				chip.title = t('sbProfileChipTitle', 'Click to configure SponsorBlock skip categories for this channel');

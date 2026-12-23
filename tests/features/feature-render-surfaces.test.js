@@ -2414,7 +2414,7 @@ test('playbackStatsOverlay cleanup takes both its nodes off the player', () => {
 });
 
 // ── sbPerChannelProfiles ───────────────────────────────────────────────
-function sbProfilesFixture(settings = {}) {
+function sbProfilesFixture(settings = {}, extras = {}) {
     const host = fakeNode({ tag: 'ytd-channel-name' });
     host.querySelector = (selector) => collectMatching(host, selector)[0] || null;
     const doc = renderDocument((selector) => {
@@ -2425,12 +2425,14 @@ function sbProfilesFixture(settings = {}) {
     const appState = { settings: { sbCat_sponsor: true, ...settings } };
     const feature = loadFeature('sbPerChannelProfiles', {
         document: doc,
+        window: { innerWidth: 1280, innerHeight: 800, scrollX: 0, scrollY: 500 },
         appState,
         isWatchPagePath: () => true,
         settingsManager: { save() {} },
         showToast: (message) => toasts.push(message),
         getFeatureById: () => null,
-        YTKitCore: { channelSettingsKey: () => 'UCchannel' }
+        YTKitCore: { channelSettingsKey: () => 'UCchannel' },
+        ...extras
     });
     return { feature, host, appState, toasts, doc };
 }
@@ -2515,7 +2517,7 @@ test('sbPerChannelProfiles toggling a category writes the channel override', () 
 });
 
 test('sbPerChannelProfiles opening the panel twice replaces it rather than stacking', () => {
-    const { feature } = sbProfilesFixture();
+    const { feature, doc } = sbProfilesFixture();
 
     feature._renderChip();
     feature._openPanel('UCchannel');
@@ -2523,11 +2525,47 @@ test('sbPerChannelProfiles opening the panel twice replaces it rather than stack
     feature._openPanel('UCchannel');
 
     assert.notEqual(feature._panel, first);
-    assert.equal(collect(feature._btn, 'ytkit-sb-profile-panel').length, 1);
+    assert.equal(collect(doc.body, 'ytkit-sb-profile-panel').length, 1);
 
     feature._closePanel();
     assert.equal(feature._panel, null);
-    assert.equal(collect(feature._btn, 'ytkit-sb-profile-panel').length, 0);
+    assert.equal(collect(doc.body, 'ytkit-sb-profile-panel').length, 0);
+});
+
+test('sbPerChannelProfiles panel sits outside the clipped owner row and stays open while you choose', () => {
+    const { feature, doc, host } = sbProfilesFixture({}, {
+        t: (key, fallback) => ({ sbProfileSourceGlobal: 'allgemein', sbProfileSourceChannel: 'Kanal' })[key] || fallback
+    });
+    feature._renderChip();
+    const chip = feature._btn;
+    assert.equal(chip.textContent, 'SB: allgemein');
+    chip.rect = { left: 90, right: 170, top: 600, bottom: 620, width: 80, height: 20 };
+    doc.elementRect = { width: 260, height: 300 };
+    chip.handlers.get('click')({ preventDefault() {}, stopPropagation() {} });
+
+    // YouTube cuts off anything that sticks out of the owner row.
+    assert.equal(collect(host, 'ytkit-sb-profile-panel').length, 0);
+    assert.equal(collect(doc.body, 'ytkit-sb-profile-panel').length, 1);
+    // No room for 300px below the chip, so it opens above, in page coordinates.
+    assert.equal(feature._panel.style.top, `${600 - 6 - 300 + 500}px`);
+    assert.equal(feature._panel.style.left, '90px');
+
+    const row = (category) => collect(feature._panel, 'ytkit-sb-profile-row')
+        .find((node) => node.title.startsWith(category));
+    row('Sponsors').handlers.get('click')();
+    row('Intros').handlers.get('click')();
+    assert.equal(collect(doc.body, 'ytkit-sb-profile-panel').length, 1, 'one visit can change several categories');
+    assert.equal(chip.textContent, 'SB: Kanal');
+    assert.equal(row('Sponsors').getAttribute('aria-checked'), 'false');
+    assert.equal(row('Intros').getAttribute('aria-checked'), 'true');
+    assert.equal(doc.activeElement, row('Intros'), 'focus stays on the row that was pressed');
+
+    for (const handler of doc.listeners.get('keydown')) {
+        handler({ key: 'Escape', preventDefault() {}, stopPropagation() {} });
+    }
+    assert.equal(feature._panel, null);
+    assert.equal(doc.activeElement, chip);
+    assert.equal(doc.listeners.get('click').size + doc.listeners.get('keydown').size, 0);
 });
 
 // ── videoVisualFilters ─────────────────────────────────────────────────

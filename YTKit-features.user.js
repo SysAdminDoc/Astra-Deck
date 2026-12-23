@@ -26159,7 +26159,9 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				const enabledCats = this._getEnabledCategories();
 				for (const seg of this._segments) {
 					if (!enabledCats.includes(seg.category)) continue;
-					const [start, end] = seg.segment;
+					const [start, submittedEnd] = seg.segment;
+					if (start >= duration) continue;
+					const end = Math.min(submittedEnd, duration);
 					const left = (start / duration) * 100;
 					const isPoint = this._isPointSegment(seg) || end <= start;
 					const width = isPoint ? 0 : ((end - start) / duration) * 100;

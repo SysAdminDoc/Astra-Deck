@@ -702,7 +702,11 @@
                 const enabledCats = this._getEnabledCategories();
                 for (const seg of this._segments) {
                     if (!enabledCats.includes(seg.category)) continue;
-                    const [start, end] = seg.segment;
+                    const [start, submittedEnd] = seg.segment;
+                    // A video trimmed after it was submitted leaves segments
+                    // past its end, which drew marks outside the bar.
+                    if (start >= duration) continue;
+                    const end = Math.min(submittedEnd, duration);
                     const left = (start / duration) * 100;
                     // A point marker has zero duration, so a proportional width
                     // renders nothing. Give it a fixed minimum so the highlight

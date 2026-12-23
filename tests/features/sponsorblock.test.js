@@ -1014,6 +1014,18 @@ test('a mid-roll takes the markers off the bar and watches for the video coming 
     });
 });
 
+test('a video trimmed after it was submitted keeps every marker on the bar', () => {
+    withKeepFixture([
+        { segment: [90, 104], category: 'sponsor', UUID: 'over-the-end' },
+        { segment: [101, 110], category: 'sponsor', UUID: 'past-the-end' }
+    ], ({ feature, video }) => {
+        video.duration = 100;
+        feature._renderBarSegments();
+        assert.equal(feature._barSegments.length, 1);
+        assert.match(feature._barSegments[0].style.cssText, /left:90%;width:10%;/);
+    });
+});
+
 test('leaving the video or turning the feature off forgets what was kept', async () => {
     await withKeepFixture(SPONSOR_AND_INTRO(), async ({ feature, press, leaveFor }) => {
         press(250);
