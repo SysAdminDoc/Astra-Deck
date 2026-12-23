@@ -28615,6 +28615,7 @@ void 0;
 	}
 	function apply(ctx) {
 		if (!ON) return;
+		if (_bridgeGet('data-ytkit-quality-target')) { lastApplied = ''; return true; }
 		if (ctx && (ctx.reason === 'loadstart' || ctx.reason === 'navigate' || ctx.reason === 'page-data')) {
 			lastApplied = '';
 		}
@@ -28704,20 +28705,43 @@ void 0;
 	_obsRegister(['data-ytkit-quality'], syncFromAttr);
 	syncFromAttr();
 	var _ctxLastApplied = '';
+	var _ctxBefore = null;
+	var QUALITY_CHOICE_KEY = 'yt-player-quality';
+	function setQualityUnsaved(p, quality) {
+		var saved;
+		try { saved = localStorage.getItem(QUALITY_CHOICE_KEY); } catch (e) {   }
+		p.setPlaybackQualityRange(quality, quality);
+		if (quality !== 'auto' && typeof p.setPlaybackQuality === 'function') p.setPlaybackQuality(quality);
+		if (saved === undefined) return;
+		try {
+			if (saved === null) localStorage.removeItem(QUALITY_CHOICE_KEY);
+			else localStorage.setItem(QUALITY_CHOICE_KEY, saved);
+		} catch (e) {   }
+	}
+	function clearContextQuality() {
+		_ctxLastApplied = '';
+		if (_ctxBefore === null) return true;
+		if (ON) { _ctxBefore = null; reset('context-cleared'); return true; }
+		var p = getPlayer();
+		if (!p || typeof p.setPlaybackQualityRange !== 'function') return false;
+		try { setQualityUnsaved(p, _ctxBefore); _ctxBefore = null; return true; }
+		catch (e) { log('per-context restore failed', e && e.message); return false; }
+	}
 	function applyContextQuality(ctx) {
 		if (ctx && (ctx.reason === 'loadedmetadata' || ctx.reason === 'navigate' || ctx.reason === 'page-data' || ctx.reason === 'player-state')) {
 			_ctxLastApplied = '';
 		}
 		var target = _bridgeGet('data-ytkit-quality-target');
-		if (!target) { _ctxLastApplied = ''; return true; }
+		if (!target) return clearContextQuality();
 		var p = getPlayer();
 		if (!p || typeof p.setPlaybackQualityRange !== 'function') return false;
 		var vid = getVideoId();
 		var key = vid + ':ctx:' + target;
-		if (key === _ctxLastApplied) return true;
+		var preferred = (typeof p.getPreferredQuality === 'function' && p.getPreferredQuality()) || '';
+		if (key === _ctxLastApplied && (!preferred || preferred === target)) return true;
 		try {
-			p.setPlaybackQualityRange(target, target);
-			if (typeof p.setPlaybackQuality === 'function') p.setPlaybackQuality(target);
+			if (_ctxBefore === null) _ctxBefore = preferred || 'auto';
+			setQualityUnsaved(p, target);
 			_ctxLastApplied = key;
 			log('per-context quality applied', target);
 			return true;

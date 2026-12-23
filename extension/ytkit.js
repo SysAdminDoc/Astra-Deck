@@ -37744,7 +37744,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _fsHandler: null,
             _visHandler: null,
             _navRule: null,
-            _lastContext: '',
+            _settingsHandler: null,
+            _lastPublished: '',
 
             _isTheaterMode() {
                 return !!document.querySelector('ytd-watch-flexy[theater]');
@@ -37790,19 +37791,20 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             _publishContext() {
                 const context = this._resolveContext();
-                if (context === this._lastContext) return;
-                this._lastContext = context;
                 const quality = this._resolvedQuality(context);
+                // The quality is part of the key, so picking another one for the
+                // view you're in applies at once.
+                const published = `${context}:${quality}`;
+                if (published === this._lastPublished) return;
+                this._lastPublished = published;
                 publishBridgeAttribute('data-ytkit-quality-context', context);
                 if (quality === 'inherit') {
                     clearBridgeAttribute('data-ytkit-quality-target');
                     return;
                 }
                 publishBridgeAttribute('data-ytkit-quality-target', quality);
-                // MAIN-world bridge (ytkit-main.js future work) listens for the
-                // attribute change and calls movie_player.setPlaybackQualityRange.
-                // For ISOLATED-world fallback, we also dispatch a CustomEvent so
-                // any future in-page reader can wake up immediately.
+                // ytkit-main.js applies the target. The event is for readers in
+                // this world.
                 window.dispatchEvent(new CustomEvent('ytkit-quality-context', {
                     detail: { context, quality }
                 }));
@@ -37830,6 +37832,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._visHandler = () => this._publishContext();
                 document.addEventListener('fullscreenchange', this._fsHandler);
                 document.addEventListener('visibilitychange', this._visHandler);
+                this._settingsHandler = () => this._publishContext();
+                document.addEventListener('ytkit-settings-changed', this._settingsHandler);
                 this._observer = new MutationObserver(() => this._publishContext());
                 this._observedHost = null;
                 this._navRule = () => {
@@ -37849,6 +37853,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
                 if (this._fsHandler) document.removeEventListener('fullscreenchange', this._fsHandler);
                 if (this._visHandler) document.removeEventListener('visibilitychange', this._visHandler);
+                if (this._settingsHandler) document.removeEventListener('ytkit-settings-changed', this._settingsHandler);
+                this._settingsHandler = null;
                 removeNavigateRule(this.id);
                 this._observer?.disconnect();
                 this._observer = null;
@@ -37858,7 +37864,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._navRule = null;
                 clearBridgeAttribute('data-ytkit-quality-context');
                 clearBridgeAttribute('data-ytkit-quality-target');
-                this._lastContext = '';
+                this._lastPublished = '';
             }
         },
         // ═══════════════════════════════════════════════════════════════════

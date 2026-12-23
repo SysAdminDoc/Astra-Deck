@@ -27455,7 +27455,8 @@ const STORAGE_KEYS = Object.freeze({
 			_fsHandler: null,
 			_visHandler: null,
 			_navRule: null,
-			_lastContext: '',
+			_settingsHandler: null,
+			_lastPublished: '',
 			_isTheaterMode() {
 				return !!document.querySelector('ytd-watch-flexy[theater]');
 			},
@@ -27489,9 +27490,10 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			_publishContext() {
 				const context = this._resolveContext();
-				if (context === this._lastContext) return;
-				this._lastContext = context;
 				const quality = this._resolvedQuality(context);
+				const published = `${context}:${quality}`;
+				if (published === this._lastPublished) return;
+				this._lastPublished = published;
 				publishBridgeAttribute('data-ytkit-quality-context', context);
 				if (quality === 'inherit') {
 					clearBridgeAttribute('data-ytkit-quality-target');
@@ -27516,6 +27518,8 @@ const STORAGE_KEYS = Object.freeze({
 				this._visHandler = () => this._publishContext();
 				document.addEventListener('fullscreenchange', this._fsHandler);
 				document.addEventListener('visibilitychange', this._visHandler);
+				this._settingsHandler = () => this._publishContext();
+				document.addEventListener('ytkit-settings-changed', this._settingsHandler);
 				this._observer = new MutationObserver(() => this._publishContext());
 				this._observedHost = null;
 				this._navRule = () => {
@@ -27534,6 +27538,8 @@ const STORAGE_KEYS = Object.freeze({
 				if (this._navTimer) { clearTimeout(this._navTimer); this._navTimer = null; }
 				if (this._fsHandler) document.removeEventListener('fullscreenchange', this._fsHandler);
 				if (this._visHandler) document.removeEventListener('visibilitychange', this._visHandler);
+				if (this._settingsHandler) document.removeEventListener('ytkit-settings-changed', this._settingsHandler);
+				this._settingsHandler = null;
 				removeNavigateRule(this.id);
 				this._observer?.disconnect();
 				this._observer = null;
@@ -27543,7 +27549,7 @@ const STORAGE_KEYS = Object.freeze({
 				this._navRule = null;
 				clearBridgeAttribute('data-ytkit-quality-context');
 				clearBridgeAttribute('data-ytkit-quality-target');
-				this._lastContext = '';
+				this._lastPublished = '';
 			}
 		},
 		{

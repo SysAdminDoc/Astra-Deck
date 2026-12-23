@@ -573,3 +573,73 @@ test('the monetization pill asks the player whether this video declares a paid p
     world.channel.publish('data-ytkit-paid-promotion-want', 'plainVideo0:1');
     assert.deepEqual(reply(), { id: 'plainVideo0', paid: false });
 });
+
+// A player that saves every choice for all videos, the way YouTube's does.
+function qualityWorld(saved = null) {
+    const tasks = new Map();
+    const world = mainWorld({
+        core: {
+            createPlayerTaskManager: () => ({
+                schedule(id, run) { tasks.set(id, run); run({ reason: 'attribute' }); },
+                cancel: (id) => tasks.delete(id),
+            }),
+        },
+    });
+    const store = new Map(saved === null ? [] : [['yt-player-quality', saved]]);
+    const player = {
+        loaded: true,
+        preferred: 'auto',
+        getPreferredQuality() { return this.preferred; },
+        setPlaybackQualityRange(quality) {
+            if (!this.loaded) return;
+            this.preferred = quality;
+            store.set('yt-player-quality', `saved:${quality}`);
+        },
+        getAvailableQualityLevels: () => ['hd2160', 'hd720', 'tiny', 'auto'],
+    };
+    world.context.localStorage = {
+        getItem: (key) => store.get(key) ?? null,
+        setItem: (key, value) => store.set(key, value),
+        removeItem: (key) => store.delete(key),
+    };
+    world.context.document.getElementById = (id) => (id === 'movie_player' ? player : null);
+    const target = (quality) => (quality
+        ? world.channel.publish('data-ytkit-quality-target', quality)
+        : world.channel.clear('data-ytkit-quality-target'));
+    const playerEvent = (reason) => tasks.get('ytkit-main:contextQuality')({ reason });
+    return { world, player, target, playerEvent, saved: () => store.get('yt-player-quality') ?? null };
+}
+
+test('a per-context quality leaves with its context and is never saved as the viewer\'s own', () => {
+    const { player, target, saved } = qualityWorld('mine');
+    target('tiny');
+    assert.equal(player.preferred, 'tiny');
+    assert.equal(saved(), 'mine', 'a hidden tab\'s 144p must not greet the next video');
+    target('hd720');
+    assert.equal(player.preferred, 'hd720');
+    target(null);
+    assert.equal(player.preferred, 'auto', 'back to what the player had before the first one');
+    assert.equal(saved(), 'mine');
+});
+
+test('a per-context quality wins over Always Best Quality, which comes back after it', () => {
+    const { world, player, target } = qualityWorld();
+    world.channel.publish('data-ytkit-quality', 'on');
+    assert.equal(player.preferred, 'hd2160');
+    target('hd720');
+    world.channel.clear('data-ytkit-quality');
+    world.channel.publish('data-ytkit-quality', 'on');
+    assert.equal(player.preferred, 'hd720', 'the best tier must not go back over the choice');
+    target(null);
+    assert.equal(player.preferred, 'hd2160');
+});
+
+test('a per-context quality the player ignored while loading is asked for again', () => {
+    const { player, target, playerEvent } = qualityWorld();
+    player.loaded = false;
+    target('hd720');
+    assert.equal(player.preferred, 'auto');
+    player.loaded = true;
+    playerEvent('canplay');
+    assert.equal(player.preferred, 'hd720');
+});

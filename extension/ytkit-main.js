@@ -1216,6 +1216,9 @@
 
     function apply(ctx) {
         if (!ON) return;
+        // A per-context choice wins. Both ran on the same player events, so
+        // the best tier went straight back over it.
+        if (_bridgeGet('data-ytkit-quality-target')) { lastApplied = ''; return true; }
         if (ctx && (ctx.reason === 'loadstart' || ctx.reason === 'navigate' || ctx.reason === 'page-data')) {
             lastApplied = '';
         }
@@ -1332,22 +1335,52 @@
     // ── v4.1.0: per-context quality target ──
     // data-ytkit-quality-target carries an explicit quality string written by
     // qualityProfileMatrix (ISOLATED world). When present, it overrides the
-    // best-quality picker above; when removed, the picker resumes.
+    // best-quality picker above; when removed, the picker resumes, or the
+    // quality the player had before the first override comes back.
     var _ctxLastApplied = '';
+    var _ctxBefore = null;
+
+    // The player saves every quality it's given as the viewer's own choice for
+    // all videos. A hidden tab's 144p would then greet the next video, so the
+    // saved choice is put back as it was.
+    var QUALITY_CHOICE_KEY = 'yt-player-quality';
+    function setQualityUnsaved(p, quality) {
+        var saved;
+        try { saved = localStorage.getItem(QUALITY_CHOICE_KEY); } catch (e) { /* reason: storage can be blocked; the quality still applies */ }
+        p.setPlaybackQualityRange(quality, quality);
+        if (quality !== 'auto' && typeof p.setPlaybackQuality === 'function') p.setPlaybackQuality(quality);
+        if (saved === undefined) return;
+        try {
+            if (saved === null) localStorage.removeItem(QUALITY_CHOICE_KEY);
+            else localStorage.setItem(QUALITY_CHOICE_KEY, saved);
+        } catch (e) { /* reason: a full or blocked store only loses the tidy-up */ }
+    }
+    function clearContextQuality() {
+        _ctxLastApplied = '';
+        if (_ctxBefore === null) return true;
+        if (ON) { _ctxBefore = null; reset('context-cleared'); return true; }
+        var p = getPlayer();
+        if (!p || typeof p.setPlaybackQualityRange !== 'function') return false;
+        try { setQualityUnsaved(p, _ctxBefore); _ctxBefore = null; return true; }
+        catch (e) { log('per-context restore failed', e && e.message); return false; }
+    }
     function applyContextQuality(ctx) {
         if (ctx && (ctx.reason === 'loadedmetadata' || ctx.reason === 'navigate' || ctx.reason === 'page-data' || ctx.reason === 'player-state')) {
             _ctxLastApplied = '';
         }
         var target = _bridgeGet('data-ytkit-quality-target');
-        if (!target) { _ctxLastApplied = ''; return true; }
+        if (!target) return clearContextQuality();
         var p = getPlayer();
         if (!p || typeof p.setPlaybackQualityRange !== 'function') return false;
         var vid = getVideoId();
         var key = vid + ':ctx:' + target;
-        if (key === _ctxLastApplied) return true;
+        // The player drops an unsaved choice when it loads the next video, so
+        // ask it rather than trust the last call.
+        var preferred = (typeof p.getPreferredQuality === 'function' && p.getPreferredQuality()) || '';
+        if (key === _ctxLastApplied && (!preferred || preferred === target)) return true;
         try {
-            p.setPlaybackQualityRange(target, target);
-            if (typeof p.setPlaybackQuality === 'function') p.setPlaybackQuality(target);
+            if (_ctxBefore === null) _ctxBefore = preferred || 'auto';
+            setQualityUnsaved(p, target);
             _ctxLastApplied = key;
             log('per-context quality applied', target);
             return true;

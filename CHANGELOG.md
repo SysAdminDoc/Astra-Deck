@@ -49,6 +49,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Settings page names, dropdown choices, player button labels and most pop-up messages now follow your language. About a hundred of them stayed in English whatever you picked, and searching the settings for a page by its translated name found nothing.
 - Monetization Indicator tells sponsored videos apart from the rest. It called every video a paid promotion, because YouTube keeps an empty label in every player. It also held on to the last video's answer when you moved to a new one, and never noticed SponsorBlock segments.
 - The service health line in the toolbar popup no longer says "ago" twice outside English.
+- Per-Context Quality holds now. With Always Best Quality on, the top quality came straight back over the one you'd picked for theater, full screen or a hidden tab. Leaving that view brings your earlier quality back, a new choice applies right away, and YouTube no longer remembers a hidden tab's low quality for every other video.
 
 ## [4.114.0] (2026-12-21)
 
