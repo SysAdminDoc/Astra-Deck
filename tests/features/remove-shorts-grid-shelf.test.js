@@ -150,11 +150,11 @@ test('older shapes keep their targets: a rich grid card, and a reel shelf as a w
     assert.equal(findShortsHideTarget(null), null);
 });
 
-test('the CSS layer names the grid shelf, Shorts-only, outside search', () => {
+test('the CSS layer names the grid shelf, Shorts-only, unless the place shows Shorts', () => {
     const start = ytkit.indexOf("id: 'removeAllShorts'");
     assert.ok(start > -1);
     const block = ytkit.slice(start, ytkit.indexOf("injectStyle(css, this.id + '-style', true)", start));
-    assert.match(block, /body:not\(\[data-ytkit-search-page\]\) grid-shelf-view-model:has\(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2\):not\(:has\(yt-lockup-view-model\)\)/);
+    assert.match(block, /body:not\(\[data-ytkit-shorts-shown\]\) grid-shelf-view-model:has\(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2\):not\(:has\(yt-lockup-view-model\)\)/);
     assert.match(block, /const parent = findShortsHideTarget\(a\);/, 'the scan uses the shared walk');
     assert.match(earlyCss, /body\.ytkit-removeAllShorts ytd-browse grid-shelf-view-model:has\(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2\):not\(:has\(yt-lockup-view-model\)\)/,
         'the document_start layer covers Home and Subscriptions before the runtime loads');

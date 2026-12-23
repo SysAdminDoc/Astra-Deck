@@ -4029,6 +4029,51 @@
   "feature_hideSeekChip_search": {
     "message": "bulle +5, indicateur de saut, flèches du clavier"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "Retire les Shorts des suggestions de la page de lecture."
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "Masquer les Shorts à côté des vidéos"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "Shorts dans les vidéos similaires, barre latérale"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "Retire les Shorts des résultats de recherche. Tant que c'est désactivé, vous pouvez toujours en chercher un."
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "Masquer les Shorts dans la recherche"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "Shorts dans les résultats, vidéos courtes recherche"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "Retire de vos abonnements la rangée de Shorts et les Shorts isolés."
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "Masquer les Shorts dans Abonnements"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "Shorts des chaînes suivies, flux d'abonnements"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "Masque la rangée de Shorts dans l'onglet Accueil d'une chaîne. L'onglet Shorts reste toujours là."
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "Masquer les Shorts sur les pages de chaîne"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "rangée Shorts chaîne, page du créateur"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "Retire de votre accueil la rangée de Shorts et les Shorts isolés."
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "Masquer les Shorts sur l'accueil"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "Shorts sur l'accueil, rangée Shorts accueil, vidéos courtes en page d'accueil"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Masque les stickers Shop, mentions commerciales et fiches produits superposées sur YouTube Shorts."
   },
@@ -4759,13 +4804,13 @@
     "message": "volume par défaut, garder le volume, mémoriser le volume"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Masque toutes les vidéos Shorts dans les flux et les recommandations"
+    "message": "Masque les Shorts et leur lien dans la barre latérale. Choisissez les endroits ci-dessous."
   },
   "feature_removeAllShorts_name": {
     "message": "Masquer Shorts"
   },
   "feature_removeAllShorts_search": {
-    "message": "Shorts sur l'accueil, bloquer les Shorts, vidéos courtes, vidéos verticales"
+    "message": "bloquer les Shorts, vidéos courtes, vidéos verticales, accueil sans Shorts"
   },
   "feature_removeScrubber_desc": {
     "message": "Supprime la poignée ronde de la barre de progression de la vidéo"

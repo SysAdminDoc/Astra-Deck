@@ -4029,6 +4029,51 @@
   "feature_hideSeekChip_search": {
     "message": "метка +5, индикатор перемотки, клавиши со стрелками"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "Убирает Shorts из рекомендаций на странице просмотра."
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "Скрывать Shorts рядом с видео"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "Shorts в похожих видео, боковая панель"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "Убирает Shorts из результатов поиска. Пока это выключено, их по-прежнему можно найти."
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "Скрывать Shorts в поиске"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "Shorts в результатах, короткие видео при поиске"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "Убирает из подписок ряд Shorts и отдельные Shorts."
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "Скрывать Shorts в подписках"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "Shorts в ленте подписок, Shorts любимых каналов"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "Скрывает ряд Shorts на вкладке «Главная» канала. Вкладка Shorts всегда остаётся."
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "Скрывать Shorts на страницах каналов"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "ряд Shorts канала, страница автора"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "Убирает с главной ряд Shorts и отдельные Shorts."
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "Скрывать Shorts на главной"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "шортсы на главной, ряд Shorts на главной, короткие видео"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Скрывает стикеры Shop, рекламные метки и карточки товаров поверх YouTube Shorts."
   },
@@ -4759,13 +4804,13 @@
     "message": "громкость по умолчанию, сохранить громкость"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Скрывает все видео Shorts в лентах и рекомендациях"
+    "message": "Скрывает Shorts и ссылку на них в боковой панели. Места выберите ниже."
   },
   "feature_removeAllShorts_name": {
     "message": "Скрыть Shorts"
   },
   "feature_removeAllShorts_search": {
-    "message": "шортсы на главной, убрать шортсы, короткие видео, вертикальные видео"
+    "message": "убрать шортсы, короткие видео, вертикальные видео, главная без шортсов"
   },
   "feature_removeScrubber_desc": {
     "message": "Убрать круглый ползунок с полосы прогресса видео"

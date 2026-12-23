@@ -4029,6 +4029,51 @@
   "feature_hideSeekChip_search": {
     "message": "+5 말풍선, 탐색 표시, 화살표 키, 빨리 감기 표시"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "시청 페이지의 추천 목록에서 Shorts를 없앱니다."
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "동영상 옆 Shorts 숨기기"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "관련 동영상 쇼츠, 사이드바 쇼츠"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "검색 결과에서 Shorts를 없앱니다. 꺼져 있으면 계속 검색해서 찾을 수 있습니다."
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "검색에서 Shorts 숨기기"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "검색 결과 쇼츠"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "구독 피드에서 Shorts 줄과 개별 Shorts를 없앱니다."
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "구독에서 Shorts 숨기기"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "구독 피드 쇼츠, 구독 채널 쇼츠"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "채널의 홈 탭에 있는 Shorts 줄을 숨깁니다. Shorts 탭은 항상 남아 있습니다."
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "채널 페이지에서 Shorts 숨기기"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "채널 쇼츠 줄, 크리에이터 페이지"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "홈 피드에서 Shorts 줄과 개별 Shorts를 없앱니다."
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "홈에서 Shorts 숨기기"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "홈 쇼츠, 홈 쇼츠 줄, 짧은 동영상"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "YouTube Shorts 위에 표시되는 쇼핑 스티커, 광고 표시 태그 및 제품 카드를 숨깁니다."
   },
@@ -4759,13 +4804,13 @@
     "message": "기본 볼륨, 볼륨 저장, 볼륨 기억"
   },
   "feature_removeAllShorts_desc": {
-    "message": "피드와 추천에서 모든 Shorts 동영상을 숨깁니다"
+    "message": "Shorts와 사이드바의 Shorts 링크를 숨깁니다. 숨길 위치는 아래에서 고르세요."
   },
   "feature_removeAllShorts_name": {
     "message": "Shorts 숨기기"
   },
   "feature_removeAllShorts_search": {
-    "message": "홈 쇼츠, 쇼츠 차단, 쇼츠 제거, 짧은 영상, 세로 영상"
+    "message": "쇼츠 차단, 쇼츠 제거, 짧은 영상, 세로 영상, 쇼츠 없는 홈"
   },
   "feature_removeScrubber_desc": {
     "message": "동영상 진행 표시줄의 둥근 스크러버 핸들을 제거합니다"

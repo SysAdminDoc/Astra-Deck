@@ -4653,6 +4653,11 @@ const STORAGE_KEYS = Object.freeze({
             watchPageRestyle: false,
             chatStyleComments: false,
             removeAllShorts: true,
+            hideShortsOnHome: true,
+            hideShortsInSubscriptions: true,
+            hideShortsInSearch: false,
+            hideShortsBesideVideos: true,
+            hideShortsOnChannels: true,
             redirectShorts: true,
             disablePlayOnHover: true,
             fullWidthSubscriptions: false,
@@ -9581,20 +9586,34 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'removeAllShorts',
             name: t('feature_removeAllShorts_name', 'Remove Shorts'),
-            description: t('feature_removeAllShorts_desc', 'Hide all Shorts videos from feeds and recommendations'),
+            description: t('feature_removeAllShorts_desc', 'Hides Shorts and the Shorts link in the sidebar. Pick the places below.'),
             group: 'Content',
             icon: 'video-off',
             _styleElement: null,
-            _observer: null,
+            _rescan: null,
+            // Each place has its own switch below. `cards` says whether single
+            // Shorts go too, or only YouTube's Shorts shelves: on a channel, a
+            // Shorts series (/show/VL...) and a playlist the Shorts are what you
+            // came for, and the page's Play button is a Shorts link too.
+            // Anywhere else (History, a hashtag) the main switch decides alone.
+            _hiddenHere() {
+                const { settings } = appState;
+                const path = window.location.pathname;
+                const place = (on, cards = on, within = '') => ({ shelves: on, cards, within });
+                if (path === '/') return place(settings.hideShortsOnHome !== false);
+                if (path.startsWith('/feed/subscriptions')) return place(settings.hideShortsInSubscriptions !== false);
+                if (path.startsWith('/results')) return place(settings.hideShortsInSearch === true);
+                if (/^\/(?:@[^/]+|channel\/|c\/|user\/)/.test(path)) return place(settings.hideShortsOnChannels !== false, false);
+                // Only the suggestions: a description can link to a Short.
+                if (isWatchPagePath()) {
+                    const on = settings.hideShortsBesideVideos !== false;
+                    return place(on, on, 'ytd-watch-next-secondary-results-renderer ');
+                }
+                return place(true, !/^\/(?:show\/|playlist\/?$)/.test(path));
+            },
             init() {
-                // Pages someone opened on purpose, where Shorts are the content
-                // rather than a feed's filler: a channel at any of its URLs,
-                // search, a Shorts series (/show/VL...) and a playlist. A series
-                // or playlist's Play button is a Shorts link too, so hiding by
-                // link took the page's header along with its rows.
-                const isExemptPage = () => /^\/(?:@[^/]+|channel\/|c\/|user\/|results|show\/|playlist\/?$)/.test(window.location.pathname);
-
                 const hideShort = (a) => {
+                    if (a.closest?.('ytd-guide-renderer, ytd-mini-guide-renderer')) return;
                     const parent = findShortsHideTarget(a);
                     if (parent instanceof HTMLElement && !parent.dataset.ytkitShortsHidden) {
                         parent.style.display = 'none';
@@ -9615,38 +9634,29 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // mutation pass as well as on each scan.
                 const releaseReusedCards = () => {
                     document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => {
-                        if (el.querySelector('a[href^="/shorts"]')) return;
-                        el.style.display = '';
-                        delete el.dataset.ytkitShortsHidden;
-                        applyHideAttribution(el, { featureId: this.id, hidden: false });
+                        if (!el.querySelector('a[href^="/shorts"]')) this._release(el);
                     });
                 };
 
-                const scanPage = () => {
-                    if (isExemptPage()) {
-                        // Restore any previously hidden shorts when navigating to exempt pages
-                        document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => {
-                            el.style.display = '';
-                            delete el.dataset.ytkitShortsHidden;
-                            applyHideAttribution(el, { featureId: this.id, hidden: false });
-                        });
-                        return;
-                    }
+                const hideCards = ({ cards, within }) => {
+                    if (!cards) return;
                     releaseReusedCards();
-                    document.querySelectorAll('a[href^="/shorts"]').forEach(hideShort);
+                    document.querySelectorAll(within + 'a[href^="/shorts"]').forEach(hideShort);
                 };
+
+                const scanPage = () => {
+                    const here = this._hiddenHere();
+                    document.body?.toggleAttribute?.('data-ytkit-shorts-shown', !here.shelves);
+                    if (!here.cards) document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => this._release(el));
+                    hideCards(here);
+                };
+                this._rescan = scanPage;
 
                 // Initial scan
                 scanPage();
 
-                // Use shared observer for new content (skip on watch pages — no shorts there)
-                addMutationRule(this.id, () => {
-                    if (isWatchPagePath()) return;
-                    if (!isExemptPage()) {
-                        releaseReusedCards();
-                        document.querySelectorAll('a[href^="/shorts"]').forEach(hideShort);
-                    }
-                });
+                // Use shared observer for new content
+                addMutationRule(this.id, () => hideCards(this._hiddenHere()));
 
                 // Re-scan on navigation
                 addNavigateRule(this.id, scanPage);
@@ -9654,35 +9664,87 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // The 2026-10 Shorts shelf is a grid-shelf-view-model holding
                 // ytm-shorts-lockup-view-model cards; a grid shelf of regular
                 // videos (yt-lockup-view-model) is left alone.
+                // The sidebar's Shorts link stays away on every page.
                 const css = `
-                    body:not([data-ytkit-search-page]) ytd-reel-shelf-renderer,
-                    body:not([data-ytkit-search-page]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
-                    body:not([data-ytkit-search-page]) grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2):not(:has(yt-lockup-view-model)),
-                    body:not([data-ytkit-search-page]) ytd-rich-section-renderer:has(grid-shelf-view-model ytm-shorts-lockup-view-model):not(:has(yt-lockup-view-model)) {
+                    ytd-guide-entry-renderer:has(> a[href^="/shorts"]),
+                    ytd-mini-guide-entry-renderer:has(> a[href^="/shorts"]),
+                    body:not([data-ytkit-shorts-shown]) ytd-reel-shelf-renderer,
+                    body:not([data-ytkit-shorts-shown]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+                    body:not([data-ytkit-shorts-shown]) grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2):not(:has(yt-lockup-view-model)),
+                    body:not([data-ytkit-shorts-shown]) ytd-rich-section-renderer:has(grid-shelf-view-model ytm-shorts-lockup-view-model):not(:has(yt-lockup-view-model)) {
                         display: none !important;
                     }
                 `;
                 this._styleElement = injectStyle(css, this.id + '-style', true);
-
-                // Toggle body attribute for CSS scoping
-                this._searchPageRule = () => {
-                    document.body.toggleAttribute('data-ytkit-search-page', window.location.pathname.startsWith('/results'));
-                };
-                addNavigateRule(this.id + '-search', this._searchPageRule);
-                this._searchPageRule();
+            },
+            _release(el) {
+                el.style.display = '';
+                delete el.dataset.ytkitShortsHidden;
+                applyHideAttribution(el, { featureId: this.id, hidden: false });
             },
             destroy() {
+                this._rescan = null;
                 removeMutationRule(this.id);
                 removeNavigateRule(this.id);
-                removeNavigateRule(this.id + '-search');
                 this._styleElement?.remove();
-                document.body.removeAttribute('data-ytkit-search-page');
-                document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => {
-                    el.style.display = '';
-                    delete el.dataset.ytkitShortsHidden;
-                    applyHideAttribution(el, { featureId: this.id, hidden: false });
-                });
+                document.body?.removeAttribute?.('data-ytkit-shorts-shown');
+                document.querySelectorAll('[data-ytkit-shorts-hidden]').forEach(el => this._release(el));
             }
+        },
+        {
+            id: 'hideShortsOnHome',
+            name: t('feature_hideShortsOnHome_name', 'Hide Shorts on Home'),
+            description: t('feature_hideShortsOnHome_desc', 'Takes the Shorts shelf and single Shorts off your Home feed.'),
+            group: 'Content',
+            icon: 'video-off',
+            isSubFeature: true,
+            parentId: 'removeAllShorts',
+            init() { getFeatureById('removeAllShorts')?._rescan?.(); },
+            destroy() { getFeatureById('removeAllShorts')?._rescan?.(); }
+        },
+        {
+            id: 'hideShortsInSubscriptions',
+            name: t('feature_hideShortsInSubscriptions_name', 'Hide Shorts in Subscriptions'),
+            description: t('feature_hideShortsInSubscriptions_desc', 'Takes the Shorts shelf and single Shorts off your Subscriptions feed.'),
+            group: 'Content',
+            icon: 'video-off',
+            isSubFeature: true,
+            parentId: 'removeAllShorts',
+            init() { getFeatureById('removeAllShorts')?._rescan?.(); },
+            destroy() { getFeatureById('removeAllShorts')?._rescan?.(); }
+        },
+        {
+            id: 'hideShortsInSearch',
+            name: t('feature_hideShortsInSearch_name', 'Hide Shorts in Search'),
+            description: t('feature_hideShortsInSearch_desc', 'Takes Shorts out of search results. While this is off, you can still look one up.'),
+            group: 'Content',
+            icon: 'video-off',
+            isSubFeature: true,
+            parentId: 'removeAllShorts',
+            init() { getFeatureById('removeAllShorts')?._rescan?.(); },
+            destroy() { getFeatureById('removeAllShorts')?._rescan?.(); }
+        },
+        {
+            id: 'hideShortsBesideVideos',
+            name: t('feature_hideShortsBesideVideos_name', 'Hide Shorts Beside Videos'),
+            description: t('feature_hideShortsBesideVideos_desc', 'Takes Shorts out of the suggestions on the watch page.'),
+            group: 'Content',
+            icon: 'video-off',
+            isSubFeature: true,
+            parentId: 'removeAllShorts',
+            init() { getFeatureById('removeAllShorts')?._rescan?.(); },
+            destroy() { getFeatureById('removeAllShorts')?._rescan?.(); }
+        },
+        {
+            id: 'hideShortsOnChannels',
+            name: t('feature_hideShortsOnChannels_name', 'Hide Shorts on Channel Pages'),
+            description: t('feature_hideShortsOnChannels_desc', 'Hides the Shorts shelf on a channel\'s Home tab. The Shorts tab always stays.'),
+            group: 'Content',
+            icon: 'video-off',
+            isSubFeature: true,
+            parentId: 'removeAllShorts',
+            init() { getFeatureById('removeAllShorts')?._rescan?.(); },
+            destroy() { getFeatureById('removeAllShorts')?._rescan?.(); }
         },
         {
             id: 'redirectShorts',

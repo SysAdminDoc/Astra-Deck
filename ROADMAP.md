@@ -15,13 +15,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Two off-by-default switches. One keeps sections open in the old order, one sorts subscribed channels by name. Both work after navigation and leave keyboard focus order intact.
   Complexity: M
 
-- [ ] P2: Choose where Shorts are hidden
-  Why: One switch covers feeds and always exempts search, channels and playlists.
-  Evidence: `removeAllShorts` at `extension/ytkit.js:12085`. Control Panel issue 187 (+4).
-  Touches: `extension/ytkit.js`, `extension/core/settings-schema.js`, 11 locales.
-  Acceptance: Separate choices for Home, Subscriptions, search, related videos and channel pages. Current behavior is the default for existing users.
-  Complexity: M
-
 - [ ] P2: SponsorBlock: skip once, and land a moment early
   Why: Rewinding into a segment throws you out again, and the first word after a skip gets cut.
   Evidence: `ajayyy/SponsorBlock` issues 1997 (+13) and 543 (+12), both open. Neither exists in `extension/features/sponsorblock/index.js`.

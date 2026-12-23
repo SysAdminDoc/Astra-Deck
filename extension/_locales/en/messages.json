@@ -4048,6 +4048,51 @@
   "feature_hideSeekChip_search": {
     "message": "+5 bubble, skip bubble, arrow key overlay, seek indicator"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "Takes Shorts out of the suggestions on the watch page."
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "Hide Shorts Beside Videos"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "shorts in related videos, shorts sidebar, up next shorts"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "Takes Shorts out of search results. While this is off, you can still look one up."
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "Hide Shorts in Search"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "shorts in results, short videos when searching"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "Takes the Shorts shelf and single Shorts off your Subscriptions feed."
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "Hide Shorts in Subscriptions"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "shorts subs feed, shorts from channels I follow"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "Hides the Shorts shelf on a channel's Home tab. The Shorts tab always stays."
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "Hide Shorts on Channel Pages"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "shorts shelf on channel, creator page shorts"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "Takes the Shorts shelf and single Shorts off your Home feed."
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "Hide Shorts on Home"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "home shorts, shorts shelf home, short videos on the front page"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Hide Shop stickers, disclosure tags, and product cards overlaid on YouTube Shorts."
   },
@@ -4778,13 +4823,13 @@
     "message": "default volume, save volume, volume resets"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Hide all Shorts videos from feeds and recommendations"
+    "message": "Hides Shorts and the Shorts link in the sidebar. Pick the places below."
   },
   "feature_removeAllShorts_name": {
     "message": "Remove Shorts"
   },
   "feature_removeAllShorts_search": {
-    "message": "home shorts, block shorts, shorts shelf, short videos, vertical videos"
+    "message": "block shorts, shorts shelf, short videos, vertical videos, home feed without shorts"
   },
   "feature_removeScrubber_desc": {
     "message": "Remove the round scrubber handle from the video progress bar"

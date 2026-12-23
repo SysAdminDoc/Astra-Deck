@@ -4029,6 +4029,51 @@
   "feature_hideSeekChip_search": {
     "message": "فقاعة +5، مؤشر التخطي، مفاتيح الأسهم"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "يزيل Shorts من الاقتراحات في صفحة المشاهدة."
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "إخفاء Shorts بجانب الفيديو"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "Shorts في الفيديوهات ذات الصلة, الشريط الجانبي"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "يزيل Shorts من نتائج البحث. ما دام متوقفًا، يمكنك البحث عن أي منها."
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "إخفاء Shorts في البحث"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "Shorts في النتائج, فيديوهات قصيرة عند البحث"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "يزيل صف Shorts ومقاطع Shorts المفردة من الاشتراكات."
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "إخفاء Shorts في الاشتراكات"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "Shorts القنوات المشترك بها"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "يخفي صف Shorts في علامة تبويب الصفحة الرئيسية للقناة. تبقى علامة تبويب Shorts دائمًا."
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "إخفاء Shorts في صفحات القنوات"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "صف Shorts في القناة, صفحة صانع المحتوى"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "يزيل صف Shorts ومقاطع Shorts المفردة من الصفحة الرئيسية."
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "إخفاء Shorts في الرئيسية"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "شورتس الصفحة الرئيسية, صف Shorts في الرئيسية, فيديوهات قصيرة"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "إخفاء ملصقات المتجر وعلامات الإفصاح وبطاقات المنتجات المعروضة فوق YouTube Shorts."
   },
@@ -4759,13 +4804,13 @@
     "message": "مستوى الصوت الافتراضي, حفظ الصوت, تذكر الصوت"
   },
   "feature_removeAllShorts_desc": {
-    "message": "إخفاء جميع فيديوهات Shorts من الخلاصات والتوصيات"
+    "message": "يخفي Shorts ورابطها في الشريط الجانبي. اختر الأماكن أدناه."
   },
   "feature_removeAllShorts_name": {
     "message": "إزالة Shorts"
   },
   "feature_removeAllShorts_search": {
-    "message": "شورتس الصفحة الرئيسية, حظر شورتس, فيديوهات قصيرة, فيديوهات عمودية"
+    "message": "حظر شورتس, فيديوهات قصيرة, فيديوهات عمودية, الصفحة الرئيسية بدون شورتس"
   },
   "feature_removeScrubber_desc": {
     "message": "إزالة مقبض التمرير الدائري من شريط تقدم الفيديو"

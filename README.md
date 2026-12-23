@@ -59,8 +59,8 @@ The searchable Command Deck covers playback, themes, comments, feed cleanup, dow
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `520` entries across `18` categories |
-| Runtime graph | `142` modules, including `49` peeled feature modules and `332` declared feature IDs |
+| Settings schema | `525` entries across `18` categories |
+| Runtime graph | `142` modules, including `49` peeled feature modules and `337` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -498,7 +498,7 @@ The toolbar popup keeps common toggles, backups, diagnostics, and language selec
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ### Complete settings reference
 
-This generated knowledgebase documents all **515 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
+This generated knowledgebase documents all **520 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
 
 > `Extension only` settings are unavailable in the standalone userscript. `GitHub-full only` settings require a compatible GitHub-full build/profile and any permission shown in the UI. `Deferred apply` means the value is consumed on the next relevant render or navigation rather than rebuilding the current surface immediately.
 
@@ -591,11 +591,16 @@ This generated knowledgebase documents all **515 user-facing settings** in the c
 </details>
 
 <details data-settings-section="shorts-controls">
-<summary><strong>Shorts controls</strong>: 11 settings</summary>
+<summary><strong>Shorts controls</strong>: 16 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
-| <a id="setting-removeAllShorts"></a><strong>Remove Shorts</strong><br><code>removeAllShorts</code> | Hide all Shorts videos from feeds and recommendations | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-removeAllShorts"></a><strong>Remove Shorts</strong><br><code>removeAllShorts</code> | Hides Shorts and the Shorts link in the sidebar. Pick the places below. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-hideShortsOnHome"></a><strong>Hide Shorts on Home</strong><br><code>hideShortsOnHome</code> | Takes the Shorts shelf and single Shorts off your Home feed. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-hideShortsInSubscriptions"></a><strong>Hide Shorts in Subscriptions</strong><br><code>hideShortsInSubscriptions</code> | Takes the Shorts shelf and single Shorts off your Subscriptions feed. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-hideShortsInSearch"></a><strong>Hide Shorts in Search</strong><br><code>hideShortsInSearch</code> | Takes Shorts out of search results. While this is off, you can still look one up. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-hideShortsBesideVideos"></a><strong>Hide Shorts Beside Videos</strong><br><code>hideShortsBesideVideos</code> | Takes Shorts out of the suggestions on the watch page. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-hideShortsOnChannels"></a><strong>Hide Shorts on Channel Pages</strong><br><code>hideShortsOnChannels</code> | Hides the Shorts shelf on a channel's Home tab. The Shorts tab always stays. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-redirectShorts"></a><strong>Redirect Shorts</strong><br><code>redirectShorts</code> | Open Shorts in the standard video player | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-disablePlayOnHover"></a><strong>Disable Hover Preview</strong><br><code>disablePlayOnHover</code> | Stop videos from playing when hovering over thumbnails | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-shortsSpeedControl"></a><strong>Shorts Speed Control</strong><br><code>shortsSpeedControl</code> | Adds a click-to-cycle playback speed chip to the Shorts player (0.5x-2x), honoring your persistent speed default | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |

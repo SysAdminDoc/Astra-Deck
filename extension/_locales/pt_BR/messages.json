@@ -4029,6 +4029,51 @@
   "feature_hideSeekChip_search": {
     "message": "balão +5, indicador de salto, setas do teclado"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "Tira os Shorts das sugestões na página do vídeo."
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "Ocultar Shorts ao lado dos vídeos"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "Shorts em vídeos relacionados, barra lateral"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "Tira os Shorts dos resultados da pesquisa. Enquanto estiver desativado, ainda dá para procurar um."
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "Ocultar Shorts na pesquisa"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "Shorts nos resultados, vídeos curtos na busca"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "Tira das Inscrições a fileira de Shorts e os Shorts avulsos."
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "Ocultar Shorts em Inscrições"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "Shorts dos canais inscritos, feed de inscrições"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "Oculta a fileira de Shorts na aba Início de um canal. A aba Shorts sempre fica."
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "Ocultar Shorts nas páginas de canal"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "fileira de Shorts do canal, página do criador"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "Tira do Início a fileira de Shorts e os Shorts avulsos."
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "Ocultar Shorts no Início"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "Shorts na página inicial, fileira de Shorts no Início, vídeos curtos na página inicial"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Oculta adesivos Shop, avisos comerciais e cartões de produtos sobrepostos aos YouTube Shorts."
   },
@@ -4759,13 +4804,13 @@
     "message": "volume padrão, salvar volume, guardar volume"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Oculta todos os vídeos Shorts dos feeds e das recomendações"
+    "message": "Oculta os Shorts e o link deles na barra lateral. Escolha os lugares abaixo."
   },
   "feature_removeAllShorts_name": {
     "message": "Ocultar Shorts"
   },
   "feature_removeAllShorts_search": {
-    "message": "Shorts na página inicial, bloquear Shorts, vídeos curtos, vídeos verticais"
+    "message": "bloquear Shorts, vídeos curtos, vídeos verticais, página inicial sem Shorts"
   },
   "feature_removeScrubber_desc": {
     "message": "Remove a alça redonda da barra de progresso do vídeo"

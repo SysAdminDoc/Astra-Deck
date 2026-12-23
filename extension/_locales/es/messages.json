@@ -4029,6 +4029,51 @@
   "feature_hideSeekChip_search": {
     "message": "burbuja +5, indicador de salto, flechas del teclado"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "Quita los Shorts de las sugerencias de la página del vídeo."
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "Ocultar Shorts junto a los vídeos"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "Shorts en vídeos relacionados, barra lateral"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "Quita los Shorts de los resultados de búsqueda. Si está desactivado, puedes seguir buscando uno."
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "Ocultar Shorts en la búsqueda"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "Shorts en resultados, vídeos cortos al buscar"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "Quita de Suscripciones la fila de Shorts y los Shorts sueltos."
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "Ocultar Shorts en Suscripciones"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "Shorts de canales suscritos, feed de suscripciones"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "Oculta la fila de Shorts en la pestaña Inicio de un canal. La pestaña Shorts se queda siempre."
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "Ocultar Shorts en las páginas de canal"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "fila de Shorts del canal, página del creador"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "Quita de Inicio la fila de Shorts y los Shorts sueltos."
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "Ocultar Shorts en Inicio"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "Shorts en Inicio, fila de Shorts en Inicio, vídeos cortos en portada"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Oculta los stickers de Shop, avisos comerciales y tarjetas de productos superpuestas en YouTube Shorts."
   },
@@ -4759,13 +4804,13 @@
     "message": "volumen predeterminado, guardar volumen, recordar volumen"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Oculta todos los videos de Shorts de los feeds y las recomendaciones"
+    "message": "Oculta los Shorts y su enlace en la barra lateral. Elige los lugares abajo."
   },
   "feature_removeAllShorts_name": {
     "message": "Ocultar Shorts"
   },
   "feature_removeAllShorts_search": {
-    "message": "Shorts en Inicio, bloquear Shorts, vídeos cortos, vídeos verticales"
+    "message": "bloquear Shorts, vídeos cortos, vídeos verticales, inicio sin Shorts"
   },
   "feature_removeScrubber_desc": {
     "message": "Quita el control circular de la barra de progreso del video"

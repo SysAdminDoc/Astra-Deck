@@ -4029,6 +4029,51 @@
   "feature_hideSeekChip_search": {
     "message": "+5の表示, シーク表示, 矢印キー, 早送り表示"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "再生ページのおすすめからショートを取り除きます。"
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "動画の横のショートを隠す"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "関連動画のショート, サイドバー"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "検索結果からショートを取り除きます。オフの間は、これまでどおり検索で探せます。"
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "検索でショートを隠す"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "検索結果のショート"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "登録チャンネルのフィードからショートの棚と単独のショートを取り除きます。"
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "登録チャンネルでショートを隠す"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "登録チャンネルのショート"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "チャンネルの「ホーム」タブにあるショートの棚を隠します。「ショート」タブは常に残ります。"
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "チャンネルページでショートを隠す"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "チャンネルのショート棚"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "ホームからショートの棚と単独のショートを取り除きます。"
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "ホームでショートを隠す"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "ホームのショート, ホームのショート棚, 短い動画"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "YouTube ショート上に重ねて表示されるショップステッカーや商品カードを非表示にします。"
   },
@@ -4759,13 +4804,13 @@
     "message": "既定の音量, 音量を保存, 音量が戻る"
   },
   "feature_removeAllShorts_desc": {
-    "message": "フィードとおすすめから、すべての Shorts 動画を非表示にします"
+    "message": "ショートと、サイドバーのショートへのリンクを隠します。場所は下で選べます。"
   },
   "feature_removeAllShorts_name": {
     "message": "Shorts を非表示"
   },
   "feature_removeAllShorts_search": {
-    "message": "ホームのショート, ショートを消す, ショート動画, 縦動画"
+    "message": "ショートを消す, ショート動画, 縦動画, ショートなしのホーム"
   },
   "feature_removeScrubber_desc": {
     "message": "動画のプログレスバーから丸いスクラバーのハンドルを削除します"

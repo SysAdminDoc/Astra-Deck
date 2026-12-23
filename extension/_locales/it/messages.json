@@ -4029,6 +4029,51 @@
   "feature_hideSeekChip_search": {
     "message": "fumetto +5, indicatore di salto, tasti freccia"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "Toglie gli Shorts dai suggerimenti nella pagina del video."
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "Nascondi gli Shorts accanto ai video"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "Shorts nei video correlati, barra laterale"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "Toglie gli Shorts dai risultati di ricerca. Finché è disattivato, puoi ancora cercarne uno."
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "Nascondi gli Shorts nella ricerca"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "Shorts nei risultati, video brevi nella ricerca"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "Toglie da Iscrizioni la fila degli Shorts e gli Shorts singoli."
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "Nascondi gli Shorts in Iscrizioni"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "Shorts dei canali seguiti, feed iscrizioni"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "Nasconde la fila degli Shorts nella scheda Home di un canale. La scheda Shorts resta sempre."
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "Nascondi gli Shorts nelle pagine dei canali"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "fila Shorts del canale, pagina del creator"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "Toglie dalla home la fila degli Shorts e gli Shorts singoli."
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "Nascondi gli Shorts nella home"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "Shorts nella home, fila Shorts home, video brevi nella home"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Nasconde adesivi Shop, etichette promozionali e schede prodotto sovrapposte agli YouTube Shorts."
   },
@@ -4759,13 +4804,13 @@
     "message": "volume predefinito, salvare il volume"
   },
   "feature_removeAllShorts_desc": {
-    "message": "Nasconde tutti i video Shorts dai feed e dai suggerimenti"
+    "message": "Nasconde gli Shorts e il loro link nella barra laterale. Scegli i punti qui sotto."
   },
   "feature_removeAllShorts_name": {
     "message": "Nascondi Shorts"
   },
   "feature_removeAllShorts_search": {
-    "message": "Shorts nella home, bloccare gli Shorts, video brevi, video verticali"
+    "message": "bloccare gli Shorts, video brevi, video verticali, home senza Shorts"
   },
   "feature_removeScrubber_desc": {
     "message": "Rimuovi la maniglia rotonda dalla barra di avanzamento del video"

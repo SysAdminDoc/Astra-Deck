@@ -4029,6 +4029,51 @@
   "feature_hideSeekChip_search": {
     "message": "+5 气泡, 快进提示, 方向键, 跳转提示"
   },
+  "feature_hideShortsBesideVideos_desc": {
+    "message": "从观看页的推荐中移除 Shorts。"
+  },
+  "feature_hideShortsBesideVideos_name": {
+    "message": "隐藏视频旁的 Shorts"
+  },
+  "feature_hideShortsBesideVideos_search": {
+    "message": "相关视频中的 Shorts, 侧栏短视频"
+  },
+  "feature_hideShortsInSearch_desc": {
+    "message": "从搜索结果中移除 Shorts。关闭时仍可搜索到。"
+  },
+  "feature_hideShortsInSearch_name": {
+    "message": "在搜索中隐藏 Shorts"
+  },
+  "feature_hideShortsInSearch_search": {
+    "message": "搜索结果中的 Shorts, 搜索短视频"
+  },
+  "feature_hideShortsInSubscriptions_desc": {
+    "message": "从订阅内容中移除 Shorts 栏和单个 Shorts。"
+  },
+  "feature_hideShortsInSubscriptions_name": {
+    "message": "在订阅内容中隐藏 Shorts"
+  },
+  "feature_hideShortsInSubscriptions_search": {
+    "message": "订阅频道的 Shorts, 订阅短视频"
+  },
+  "feature_hideShortsOnChannels_desc": {
+    "message": "隐藏频道“首页”标签中的 Shorts 栏。Shorts 标签始终保留。"
+  },
+  "feature_hideShortsOnChannels_name": {
+    "message": "在频道页隐藏 Shorts"
+  },
+  "feature_hideShortsOnChannels_search": {
+    "message": "频道 Shorts 栏, 创作者主页"
+  },
+  "feature_hideShortsOnHome_desc": {
+    "message": "从首页移除 Shorts 栏和单个 Shorts。"
+  },
+  "feature_hideShortsOnHome_name": {
+    "message": "在首页隐藏 Shorts"
+  },
+  "feature_hideShortsOnHome_search": {
+    "message": "首页短视频, 首页 Shorts 栏, 首页短视频"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "隐藏覆盖在 YouTube Shorts 上的商店贴纸、推广披露标签和商品卡片。"
   },
@@ -4759,13 +4804,13 @@
     "message": "默认音量, 保存音量, 音量重置"
   },
   "feature_removeAllShorts_desc": {
-    "message": "从信息流和推荐中隐藏所有 Shorts 视频"
+    "message": "隐藏 Shorts 以及侧边栏中的 Shorts 链接。可在下方选择位置。"
   },
   "feature_removeAllShorts_name": {
     "message": "隐藏 Shorts"
   },
   "feature_removeAllShorts_search": {
-    "message": "首页短视频, 屏蔽短视频, 短视频, 竖屏视频"
+    "message": "屏蔽短视频, 短视频, 竖屏视频, 首页没有短视频"
   },
   "feature_removeScrubber_desc": {
     "message": "移除视频进度条上的圆形拖动手柄"

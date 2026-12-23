@@ -30,8 +30,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // and Hide "Most Relevant" in Subscriptions 515,
     // Hide Seek Chip 516, Keep Time While Seeking 517,
     // Title Font 518,
-    // Hide Videos You Pass Over 519, Visits Before Hiding 520.
-    assert.equal(facts.schemaEntries, 520);
+    // Hide Videos You Pass Over 519, Visits Before Hiding 520,
+    // Hide Shorts on Home 521, Hide Shorts in Subscriptions 522, Hide Shorts in Search 523, Hide Shorts Beside Videos 524, Hide Shorts on Channel Pages 525.
+    assert.equal(facts.schemaEntries, 525);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -55,8 +56,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // look presets 311, Restore Deleted Video Titles 312, shorts-controls 314,
     // Comment Draft 315, Hide Home Feed 316, and the 13 rows for settings
     // only the popup used to show 329, Title Font 330,
-    // and Hide Videos You Pass Over with its Visits Before Hiding 332.
-    assert.equal(facts.featureIds.length, 332);
+    // and Hide Videos You Pass Over with its Visits Before Hiding 332,
+    // and the five places under Remove Shorts 337.
+    assert.equal(facts.featureIds.length, 337);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -76,7 +78,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`520` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`525` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

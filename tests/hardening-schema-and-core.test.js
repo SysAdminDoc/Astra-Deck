@@ -131,11 +131,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // and Hide "Most Relevant" in Subscriptions 515,
     // Hide Seek Chip 516, Keep Time While Seeking 517,
     // Title Font 518,
-    // Hide Videos You Pass Over 519, Visits Before Hiding 520.
+    // Hide Videos You Pass Over 519, Visits Before Hiding 520,
+    // Hide Shorts on Home 521, Hide Shorts in Subscriptions 522, Hide Shorts in Search 523, Hide Shorts Beside Videos 524, Hide Shorts on Channel Pages 525.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 520,
-        'SETTINGS_SCHEMA must cover all 520 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 525,
+        'SETTINGS_SCHEMA must cover all 525 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {
