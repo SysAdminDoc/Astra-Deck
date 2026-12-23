@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Later (P3)
 
-- [ ] P3: Add a Focus and Explore switch to the page
-  Why: Presets buried in settings get set once and forgotten.
-  Evidence: In a three-week study of 46 people (SwitchTube), being able to switch scored highest for control and satisfaction. It didn't cut viewing time, so don't claim that.
-  Touches: `extension/ytkit.js`, Settings Profiles, 11 locales.
-  Acceptance: Needs Settings Profiles and Hide Home Feed first. An optional top-bar button flips between two saved profiles without a reload and shows which one is active.
-  Complexity: M
-
 - [ ] P3: Add a Wellbeing reminder that builds up slowly
   Why: Pop-ups lose their effect quickly.
   Evidence: The "Can't Stop" study (104 people, 7 days) found gradual visual friction held its ratings longest. `extension/features/digital-wellbeing/index.js:395-432` has pop-ups only.

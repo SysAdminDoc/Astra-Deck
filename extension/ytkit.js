@@ -5052,6 +5052,8 @@ const STORAGE_KEYS = Object.freeze({
             shortsWatchTimeToday: { date: '', seconds: 0, snoozeUntil: 0 },
             _profiles: {},                   // { profileName: { settingKey: value, ... } }
             _activeProfile: 'default',
+            profileSwitchButton: false,
+            _profileSwitchPair: [],
             privacyDataFlowPanel: false,
             syncSettings: false,
             safeStoreProfile: true,
@@ -6566,6 +6568,9 @@ const STORAGE_KEYS = Object.freeze({
             '_settingsVersion',
             '_errors',
             '_reactionSpammerAck',
+            // The switch in the top bar has to outlive the change it makes.
+            '_profileSwitchPair',
+            'profileSwitchButton',
             'dwWatchTimeToday'
         ]);
     }
@@ -27062,9 +27067,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return (await saving)?.ok !== false;
             },
 
-            _toastWithUndo(message, undo) {
-                showToast(message, '#22c55e', {
-                    duration: 6,
+            // A warning shows even with Action Notices off.
+            _toastWithUndo(message, undo, warn = false) {
+                showToast(message, warn ? '#f59e0b' : '#22c55e', {
+                    duration: warn ? 10 : 6,
                     action: {
                         text: t('toastActionUndo', 'Undo'),
                         onClick: async () => {
@@ -27074,10 +27080,39 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 });
             },
 
-            // Save, rename and delete change only the list of profiles.
-            async _commitProfiles(profiles, active, message) {
-                const before = { _profiles: this._profiles(), _activeProfile: this._activeName() };
-                if (!await this._commit({ ...appState.settings, _profiles: profiles, _activeProfile: active })) return false;
+            // The two profiles the top bar switch shows: the ones picked for
+            // it, then others by name. Null until there are two.
+            switchPair() {
+                const names = this.names();
+                const stored = appState.settings._profileSwitchPair;
+                const picked = [...new Set(Array.isArray(stored) ? stored : [])].filter((name) => names.includes(name));
+                const pair = [...picked, ...names.filter((name) => !picked.includes(name))].slice(0, 2);
+                return pair.length === 2 ? pair : null;
+            },
+
+            // Picking the other side's profile trades places with it.
+            async setSwitchSide(index, name) {
+                const pair = this.switchPair();
+                if (!pair || !Object.hasOwn(this._profiles(), name) || pair[index] === name) return false;
+                if (pair[1 - index] === name) pair[1 - index] = pair[index];
+                pair[index] = name;
+                return this._commit({ ...appState.settings, _profileSwitchPair: pair });
+            },
+
+            // Save, rename and delete change only the list of profiles. The
+            // switch keeps the two it shows, whatever a new name sorts before.
+            async _commitProfiles(profiles, active, message, pair = this.switchPair()) {
+                const before = {
+                    _profiles: this._profiles(),
+                    _activeProfile: this._activeName(),
+                    _profileSwitchPair: appState.settings._profileSwitchPair || []
+                };
+                if (!await this._commit({
+                    ...appState.settings,
+                    _profiles: profiles,
+                    _activeProfile: active,
+                    _profileSwitchPair: pair || before._profileSwitchPair
+                })) return false;
                 this._toastWithUndo(message, () => this._commit({ ...appState.settings, ...before }));
                 return true;
             },
@@ -27102,16 +27137,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
                 const before = { ...appState.settings };
                 const { _activeProfile: active, _settingsVersion: stamp } = before;
+                // Applying the profile in use again is how its changes get
+                // dropped. Anything else says so when settings that no
+                // profile holds are about to go.
+                const unsaved = active !== name && this.names().every((saved) => this.isChanged(saved));
                 const next = { ...this._settingsFor(name), _activeProfile: name };
                 const restorePresets = alignPresetBackups(next);
                 if (!await this._commit(next)) {
                     restorePresets();
                     return false;
                 }
-                this._toastWithUndo(t('settingsProfileAppliedTpl', 'Switched to {name}').replace('{name}', () => name), () => {
+                const message = unsaved
+                    ? t('settingsProfileAppliedUnsavedTpl', 'Switched to {name}. Your latest changes weren\'t saved in a profile.')
+                    : t('settingsProfileAppliedTpl', 'Switched to {name}');
+                this._toastWithUndo(message.replace('{name}', () => name), () => {
                     restorePresets();
                     return this._commit({ ...this._keepOwnData(before), _activeProfile: active, _settingsVersion: stamp });
-                });
+                }, unsaved);
                 return true;
             },
 
@@ -27123,7 +27165,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return this._commitProfiles(
                     Object.fromEntries(Object.entries(profiles).map(([key, snapshot]) => [key === name ? clean : key, snapshot])),
                     this._activeName() === name ? clean : this._activeName(),
-                    t('settingsProfileRenamedTpl', 'Profile renamed: {name}').replace('{name}', () => clean)
+                    t('settingsProfileRenamedTpl', 'Profile renamed: {name}').replace('{name}', () => clean),
+                    this.switchPair()?.map((side) => (side === name ? clean : side))
                 );
             },
 
@@ -27192,11 +27235,29 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {
                 // Expose on window for panel UI + toolbar popup to use
                 window.__ytkitProfiles = this;
+                globalThis.YTKitFeatures?.profileSwitch?.refresh?.();
             },
             destroy() {
                 delete window.__ytkitProfiles;
+                globalThis.YTKitFeatures?.profileSwitch?.refresh?.();
             }
         },
+        createLazyFeatureEntry(['features/profile-switch/index.js'], () => globalThis.YTKitFeatures?.profileSwitch?.createProfileSwitchFeature?.({
+            getProfiles: () => window.__ytkitProfiles || null,
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            waitForElement,
+            t
+        }), {
+            id: 'profileSwitchButton',
+            name: t('feature_profileSwitchButton_name', 'Profile Switch in the Top Bar'),
+            description: t('feature_profileSwitchButton_desc', 'Shows two of your profiles in YouTube\'s top bar with the one in use filled in, so you can change over with one click. Needs two saved profiles.'),
+            group: 'Advanced',
+            icon: 'repeat',
+            isSubFeature: true,
+            parentId: 'settingsProfiles'
+        }),
 
         // ── Action Notices ──
         // Read by showToast() at call time; there is nothing to set up.

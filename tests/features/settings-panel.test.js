@@ -1842,12 +1842,15 @@ test('Settings Profiles draws its picker in its own card and keeps a refused nam
     const saved = new Map();
     const calls = [];
     let active = 'default';
+    let pair = ['Music', 'Work'];
     const profiles = {
         id: 'settingsProfiles', name: 'Settings Profiles', group: 'Advanced', type: 'checkbox',
         names: () => [...saved.keys()].sort(),
         _activeName: () => active,
         isChanged: () => settings.touched === true,
         nameProblem: (name, renaming) => (/[<>]/.test(name) ? 'invalid' : renaming !== null && saved.has(name) && name !== renaming ? 'taken' : null),
+        switchPair: () => pair,
+        setSwitchSide: async (index, name) => { calls.push(['side', index, name]); pair = [name, pair[0]]; return true; },
         save: async (name) => { calls.push(['save', name]); saved.set(name, 1); active = name; return true; },
         load: async (name) => { calls.push(['load', name]); active = name; return true; },
         rename: async (from, to) => { calls.push(['rename', from, to]); saved.delete(from); saved.set(to, 1); active = to; return true; },
@@ -1899,6 +1902,27 @@ test('Settings Profiles draws its picker in its own card and keeps a refused nam
             runtime.updateAllToggleStates();
             assert.equal(status.textContent, 'Using Work, with changes not saved to it.');
             settings.touched = false;
+
+            // Which two the top bar switch shows is only a question from
+            // three profiles up, and only while the switch is on.
+            const [, first, second] = box.querySelectorAll('select');
+            const row = first.parentElement;
+            settings.profileSwitchButton = true;
+            runtime.updateAllToggleStates();
+            assert.equal(row.hidden, true);
+            saved.set('Bedtime', 1);
+            runtime.updateAllToggleStates();
+            assert.equal(row.hidden, false);
+            assert.deepEqual([first.value, second.value], ['Music', 'Work']);
+            second.value = 'Bedtime';
+            for (const handler of second.listeners.get('change')) await handler();
+            assert.deepEqual(calls.at(-1), ['side', 1, 'Bedtime']);
+            assert.deepEqual([first.value, second.value], ['Bedtime', 'Music']);
+            settings.profileSwitchButton = false;
+            runtime.updateAllToggleStates();
+            assert.equal(row.hidden, true);
+            saved.delete('Bedtime');
+            runtime.updateAllToggleStates();
 
             press('Rename');
             await submit('Music');

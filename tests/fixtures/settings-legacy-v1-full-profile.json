@@ -445,6 +445,7 @@
     "downloadCobaltInstance": ""
   },
   "expectedDefaulted": [
+    "_profileSwitchPair",
     "_scheduleRestore",
     "actionToasts",
     "antiTranslateChannelExceptions",
@@ -552,6 +553,7 @@
     "presetPowerUser",
     "presetPrivacy",
     "presetResearcher",
+    "profileSwitchButton",
     "remainingTimeCompact",
     "remainingTimeHideFullscreen",
     "removeScrubber",

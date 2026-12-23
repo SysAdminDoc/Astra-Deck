@@ -4668,6 +4668,15 @@
   "feature_preventAutoplay_search": {
     "message": "自动播放, 暂停启动, 视频自己播放"
   },
+  "feature_profileSwitchButton_desc": {
+    "message": "在 YouTube 顶栏并排显示两个配置，正在使用的一个以实心显示，点一下即可切换。需要先保存两个配置。"
+  },
+  "feature_profileSwitchButton_name": {
+    "message": "顶栏配置切换"
+  },
+  "feature_profileSwitchButton_search": {
+    "message": "专注模式, 切换配置, 顶栏按钮, 一键切换, 模式切换"
+  },
   "feature_qualityDefaultBackground_desc": {
     "message": "你在看其他标签页时使用的画质。只听声音时，低画质可以节省流量。"
   },
@@ -6808,6 +6817,12 @@
   "profileImportFailed": {
     "message": "配置文件导入失败"
   },
+  "profileSwitchGroup": {
+    "message": "设置配置"
+  },
+  "profileSwitchToTpl": {
+    "message": "切换到 {name}"
+  },
   "protocolHandoffToastTpl": {
     "message": "已交给 {player}。如果没有打开，请先在系统中注册该协议处理程序。"
   },
@@ -7851,6 +7866,9 @@
   "settingsProfileAppliedTpl": {
     "message": "已切换到 {name}"
   },
+  "settingsProfileAppliedUnsavedTpl": {
+    "message": "已切换到 {name}。最近的更改没有保存到任何配置中。"
+  },
   "settingsProfileDeletedTpl": {
     "message": "已删除配置：{name}"
   },
@@ -7916,6 +7934,15 @@
   },
   "settingsProfilesSave": {
     "message": "保存"
+  },
+  "settingsProfilesSwitch": {
+    "message": "在顶栏显示"
+  },
+  "settingsProfilesSwitchFirst": {
+    "message": "第一个配置"
+  },
+  "settingsProfilesSwitchSecond": {
+    "message": "第二个配置"
   },
   "settingsProfilesUpdate": {
     "message": "保存更改"

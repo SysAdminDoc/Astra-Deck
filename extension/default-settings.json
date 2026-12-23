@@ -408,6 +408,8 @@
   "_scheduleRestore": {},
   "_profiles": {},
   "_activeProfile": "default",
+  "profileSwitchButton": false,
+  "_profileSwitchPair": [],
   "privacyDataFlowPanel": false,
   "syncSettings": false,
   "safeStoreProfile": true,

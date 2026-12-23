@@ -4668,6 +4668,15 @@
   "feature_preventAutoplay_search": {
     "message": "자동재생, 자동 재생, 일시정지로 시작, 저절로 재생"
   },
+  "feature_profileSwitchButton_desc": {
+    "message": "저장한 프로필 두 개를 YouTube 상단 바에 표시하고 사용 중인 프로필을 채워서 보여 줍니다. 클릭 한 번으로 바꿀 수 있습니다. 저장된 프로필이 두 개 필요합니다."
+  },
+  "feature_profileSwitchButton_name": {
+    "message": "상단 바 프로필 전환"
+  },
+  "feature_profileSwitchButton_search": {
+    "message": "집중 모드, 프로필 전환, 상단 바 버튼, 클릭 한 번, 모드 전환"
+  },
   "feature_qualityDefaultBackground_desc": {
     "message": "다른 탭을 보고 있을 때의 화질이에요. 듣기만 할 때 낮추면 데이터를 아낄 수 있어요."
   },
@@ -6808,6 +6817,12 @@
   "profileImportFailed": {
     "message": "프로필 가져오기에 실패했습니다"
   },
+  "profileSwitchGroup": {
+    "message": "설정 프로필"
+  },
+  "profileSwitchToTpl": {
+    "message": "{name}(으)로 전환"
+  },
   "protocolHandoffToastTpl": {
     "message": "{player}(으)로 넘겼습니다. 아무것도 열리지 않으면 먼저 OS에 핸들러를 등록하세요."
   },
@@ -7851,6 +7866,9 @@
   "settingsProfileAppliedTpl": {
     "message": "{name}(으)로 전환했습니다"
   },
+  "settingsProfileAppliedUnsavedTpl": {
+    "message": "{name}(으)로 전환했습니다. 최근 변경사항은 어느 프로필에도 저장되지 않았습니다."
+  },
   "settingsProfileDeletedTpl": {
     "message": "프로필 삭제됨: {name}"
   },
@@ -7916,6 +7934,15 @@
   },
   "settingsProfilesSave": {
     "message": "저장"
+  },
+  "settingsProfilesSwitch": {
+    "message": "상단 바에 표시"
+  },
+  "settingsProfilesSwitchFirst": {
+    "message": "첫 번째 프로필"
+  },
+  "settingsProfilesSwitchSecond": {
+    "message": "두 번째 프로필"
   },
   "settingsProfilesUpdate": {
     "message": "변경사항 저장"

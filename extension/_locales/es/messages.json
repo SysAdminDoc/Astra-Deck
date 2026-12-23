@@ -4668,6 +4668,15 @@
   "feature_preventAutoplay_search": {
     "message": "reproducción automática, autoplay, empezar en pausa, vídeos que empiezan solos"
   },
+  "feature_profileSwitchButton_desc": {
+    "message": "Muestra dos de tus perfiles en la barra superior de YouTube, con el que está en uso resaltado, para cambiar con un clic. Necesitas dos perfiles guardados."
+  },
+  "feature_profileSwitchButton_name": {
+    "message": "Selector de perfil en la barra superior"
+  },
+  "feature_profileSwitchButton_search": {
+    "message": "modo concentración, cambiar de perfil, botón en la barra superior, un clic, cambiar de modo"
+  },
   "feature_qualityDefaultBackground_desc": {
     "message": "Calidad mientras estás en otra pestaña. Una baja ahorra datos cuando solo escuchas."
   },
@@ -6808,6 +6817,12 @@
   "profileImportFailed": {
     "message": "Error al importar el perfil"
   },
+  "profileSwitchGroup": {
+    "message": "Perfil de ajustes"
+  },
+  "profileSwitchToTpl": {
+    "message": "Cambiar a {name}"
+  },
   "protocolHandoffToastTpl": {
     "message": "Enviado a {player}. Si no se abrió nada, registra primero el controlador en tu sistema operativo."
   },
@@ -7851,6 +7866,9 @@
   "settingsProfileAppliedTpl": {
     "message": "Cambiaste a {name}"
   },
+  "settingsProfileAppliedUnsavedTpl": {
+    "message": "Cambiaste a {name}. Tus últimos cambios no estaban guardados en ningún perfil."
+  },
   "settingsProfileDeletedTpl": {
     "message": "Perfil eliminado: {name}"
   },
@@ -7916,6 +7934,15 @@
   },
   "settingsProfilesSave": {
     "message": "Guardar"
+  },
+  "settingsProfilesSwitch": {
+    "message": "En la barra superior"
+  },
+  "settingsProfilesSwitchFirst": {
+    "message": "Primer perfil"
+  },
+  "settingsProfilesSwitchSecond": {
+    "message": "Segundo perfil"
   },
   "settingsProfilesUpdate": {
     "message": "Guardar cambios"

@@ -4668,6 +4668,15 @@
   "feature_preventAutoplay_search": {
     "message": "自動再生, 一時停止で開始, 勝手に再生"
   },
+  "feature_profileSwitchButton_desc": {
+    "message": "保存したプロファイルを2つ YouTube の上部バーに並べ、使用中のほうを塗りつぶして表示します。1回のクリックで切り替えられます。プロファイルが2つ必要です。"
+  },
+  "feature_profileSwitchButton_name": {
+    "message": "上部バーのプロファイル切り替え"
+  },
+  "feature_profileSwitchButton_search": {
+    "message": "集中モード, プロファイルを切り替え, 上部バーのボタン, ワンクリック, モード切り替え"
+  },
   "feature_qualityDefaultBackground_desc": {
     "message": "別のタブを見ているときの画質です。聴くだけなら、低くするとデータを節約できます。"
   },
@@ -6808,6 +6817,12 @@
   "profileImportFailed": {
     "message": "プロファイルのインポートに失敗しました"
   },
+  "profileSwitchGroup": {
+    "message": "設定プロファイル"
+  },
+  "profileSwitchToTpl": {
+    "message": "{name} に切り替え"
+  },
   "protocolHandoffToastTpl": {
     "message": "{player} に渡しました。何も開かない場合は、先に OS でハンドラーを登録してください。"
   },
@@ -7851,6 +7866,9 @@
   "settingsProfileAppliedTpl": {
     "message": "{name} に切り替えました"
   },
+  "settingsProfileAppliedUnsavedTpl": {
+    "message": "{name} に切り替えました。最新の変更はどのプロファイルにも保存されていませんでした。"
+  },
   "settingsProfileDeletedTpl": {
     "message": "プロファイルを削除しました: {name}"
   },
@@ -7916,6 +7934,15 @@
   },
   "settingsProfilesSave": {
     "message": "保存"
+  },
+  "settingsProfilesSwitch": {
+    "message": "上部バーに表示"
+  },
+  "settingsProfilesSwitchFirst": {
+    "message": "1つ目のプロファイル"
+  },
+  "settingsProfilesSwitchSecond": {
+    "message": "2つ目のプロファイル"
   },
   "settingsProfilesUpdate": {
     "message": "変更を保存"

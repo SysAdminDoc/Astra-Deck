@@ -4668,6 +4668,15 @@
   "feature_preventAutoplay_search": {
     "message": "Autoplay, pausiert starten, Videos starten von selbst, automatische Wiedergabe"
   },
+  "feature_profileSwitchButton_desc": {
+    "message": "Zeigt zwei deiner Profile in der oberen Leiste von YouTube, das aktive ist ausgefüllt. So wechselst du mit einem Klick. Dafür brauchst du zwei gespeicherte Profile."
+  },
+  "feature_profileSwitchButton_name": {
+    "message": "Profilumschalter in der oberen Leiste"
+  },
+  "feature_profileSwitchButton_search": {
+    "message": "Fokusmodus, Profil wechseln, Knopf in der oberen Leiste, ein Klick, Modus umschalten"
+  },
   "feature_qualityDefaultBackground_desc": {
     "message": "Qualität, während du in einem anderen Tab bist. Eine niedrige spart Daten, wenn du nur zuhörst."
   },
@@ -6808,6 +6817,12 @@
   "profileImportFailed": {
     "message": "Profilimport fehlgeschlagen"
   },
+  "profileSwitchGroup": {
+    "message": "Einstellungsprofil"
+  },
+  "profileSwitchToTpl": {
+    "message": "Zu {name} wechseln"
+  },
   "protocolHandoffToastTpl": {
     "message": "An {player} übergeben. Wenn sich nichts geöffnet hat, registriere zuerst den Handler in deinem Betriebssystem."
   },
@@ -7851,6 +7866,9 @@
   "settingsProfileAppliedTpl": {
     "message": "Zu {name} gewechselt"
   },
+  "settingsProfileAppliedUnsavedTpl": {
+    "message": "Zu {name} gewechselt. Deine letzten Änderungen waren in keinem Profil gespeichert."
+  },
   "settingsProfileDeletedTpl": {
     "message": "Profil gelöscht: {name}"
   },
@@ -7916,6 +7934,15 @@
   },
   "settingsProfilesSave": {
     "message": "Speichern"
+  },
+  "settingsProfilesSwitch": {
+    "message": "In der oberen Leiste"
+  },
+  "settingsProfilesSwitchFirst": {
+    "message": "Erstes Profil"
+  },
+  "settingsProfilesSwitchSecond": {
+    "message": "Zweites Profil"
   },
   "settingsProfilesUpdate": {
     "message": "Änderungen speichern"

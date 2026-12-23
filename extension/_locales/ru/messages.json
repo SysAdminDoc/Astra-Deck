@@ -4668,6 +4668,15 @@
   "feature_preventAutoplay_search": {
     "message": "автовоспроизведение, автоплей, запуск на паузе, видео запускается само"
   },
+  "feature_profileSwitchButton_desc": {
+    "message": "Показывает два ваших профиля в верхней панели YouTube, текущий выделен заливкой, так что сменить его можно одним нажатием. Нужны два сохранённых профиля."
+  },
+  "feature_profileSwitchButton_name": {
+    "message": "Переключатель профилей в верхней панели"
+  },
+  "feature_profileSwitchButton_search": {
+    "message": "режим концентрации, сменить профиль, кнопка в верхней панели, одно нажатие, смена режима"
+  },
   "feature_qualityDefaultBackground_desc": {
     "message": "Качество, пока открыта другая вкладка. Низкое экономит трафик, если вы только слушаете."
   },
@@ -6808,6 +6817,12 @@
   "profileImportFailed": {
     "message": "Не удалось импортировать профиль"
   },
+  "profileSwitchGroup": {
+    "message": "Профиль настроек"
+  },
+  "profileSwitchToTpl": {
+    "message": "Включить профиль {name}"
+  },
   "protocolHandoffToastTpl": {
     "message": "Передано в {player}. Если ничего не открылось, сначала зарегистрируйте обработчик в системе."
   },
@@ -7851,6 +7866,9 @@
   "settingsProfileAppliedTpl": {
     "message": "Включён профиль {name}"
   },
+  "settingsProfileAppliedUnsavedTpl": {
+    "message": "Включён профиль {name}. Последние изменения не были сохранены ни в одном профиле."
+  },
   "settingsProfileDeletedTpl": {
     "message": "Профиль удалён: {name}"
   },
@@ -7916,6 +7934,15 @@
   },
   "settingsProfilesSave": {
     "message": "Сохранить"
+  },
+  "settingsProfilesSwitch": {
+    "message": "В верхней панели"
+  },
+  "settingsProfilesSwitchFirst": {
+    "message": "Первый профиль"
+  },
+  "settingsProfilesSwitchSecond": {
+    "message": "Второй профиль"
   },
   "settingsProfilesUpdate": {
     "message": "Сохранить изменения"

@@ -4668,6 +4668,15 @@
   "feature_preventAutoplay_search": {
     "message": "التشغيل التلقائي, تشغيل تلقائي, البدء متوقفًا, الفيديو يعمل وحده"
   },
+  "feature_profileSwitchButton_desc": {
+    "message": "يعرض ملفين من ملفاتك في الشريط العلوي في YouTube مع تمييز الملف المستخدم، لتبدّل بينهما بنقرة واحدة. تحتاج إلى ملفين محفوظين."
+  },
+  "feature_profileSwitchButton_name": {
+    "message": "مبدّل الملفات في الشريط العلوي"
+  },
+  "feature_profileSwitchButton_search": {
+    "message": "وضع التركيز, تبديل الملف, زر في الشريط العلوي, نقرة واحدة, تبديل الوضع"
+  },
   "feature_qualityDefaultBackground_desc": {
     "message": "الجودة أثناء وجودك في علامة تبويب أخرى. الجودة المنخفضة توفّر البيانات عندما تستمع فقط."
   },
@@ -6808,6 +6817,12 @@
   "profileImportFailed": {
     "message": "تعذّر استيراد الملف الشخصي"
   },
+  "profileSwitchGroup": {
+    "message": "ملف الإعدادات"
+  },
+  "profileSwitchToTpl": {
+    "message": "التبديل إلى {name}"
+  },
   "protocolHandoffToastTpl": {
     "message": "تم التسليم إلى {player}. إن لم يُفتح شيء، سجّل المعالج في نظام التشغيل أولاً."
   },
@@ -7851,6 +7866,9 @@
   "settingsProfileAppliedTpl": {
     "message": "تم التبديل إلى {name}"
   },
+  "settingsProfileAppliedUnsavedTpl": {
+    "message": "تم التبديل إلى {name}. لم تكن آخر تغييراتك محفوظة في أي ملف."
+  },
   "settingsProfileDeletedTpl": {
     "message": "تم حذف الملف: {name}"
   },
@@ -7916,6 +7934,15 @@
   },
   "settingsProfilesSave": {
     "message": "حفظ"
+  },
+  "settingsProfilesSwitch": {
+    "message": "في الشريط العلوي"
+  },
+  "settingsProfilesSwitchFirst": {
+    "message": "الملف الأول"
+  },
+  "settingsProfilesSwitchSecond": {
+    "message": "الملف الثاني"
   },
   "settingsProfilesUpdate": {
     "message": "حفظ التغييرات"

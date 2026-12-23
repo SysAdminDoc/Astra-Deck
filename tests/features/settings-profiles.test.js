@@ -7,13 +7,15 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 require('../../extension/core/settings-schema');
 require('../../extension/core/data-flow');
-const { loadDeclarations, loadFeature } = require('../helpers/monolith');
+const { fakeTreeDocument, loadDeclarations, loadFeature } = require('../helpers/monolith');
+const { createProfileSwitchFeature } = require('../../extension/features/profile-switch/index.js');
 
 function world(start = {}) {
     const appState = { settings: {} };
     const storage = new Map();
     const featureIndex = new Map();
     const toasts = [];
+    const onSettings = new Set();
     const saves = { ok: true };
     const api = loadDeclarations([
         'UNSAFE_OBJECT_KEYS', 'isPlainObject', 'isSafeObjectKey', 'RETIRED_SETTING_KEYS', 'settingsManager', 'settingsEchoForm',
@@ -45,13 +47,14 @@ function world(start = {}) {
             if (is && !was) feature.init();
             if (was && !is) feature.destroy();
         }
+        for (const tell of onSettings) tell();
     };
     const globals = {
         ...api,
         appState,
         applyExternalSettingsUpdate,
         __YTKIT_SETTINGS_SCHEMA__: globalThis.__YTKIT_SETTINGS_SCHEMA__,
-        showToast: (message, _color, options = {}) => toasts.push({ message, undo: options.action?.onClick })
+        showToast: (message, color, options = {}) => toasts.push({ message, color, undo: options.action?.onClick })
     };
     const commitPresetSettings = (nextSettings) => applyExternalSettingsUpdate({ nextSettings });
     const focus = loadFeature('presetFocus', {
@@ -64,7 +67,7 @@ function world(start = {}) {
     featureIndex.set('presetFocus', focus);
     const profiles = loadFeature('settingsProfiles', globals);
     const set = (patch) => applyExternalSettingsUpdate({ nextSettings: { ...appState.settings, ...patch } });
-    return { profiles, focus, appState, toasts, saves, saved, set, settingsManager };
+    return { profiles, focus, appState, toasts, saves, saved, set, settingsManager, onSettings };
 }
 
 test('a profile saves, applies and undoes without a reload', async () => {
@@ -242,4 +245,126 @@ test('a stamp from a newer version is never lowered, whether it is on the profil
     assert.equal(appState.settings._settingsVersion, newer + 1, 'the settings did');
     await profiles.save('Later');
     assert.equal(appState.settings._profiles.Later._settingsVersion, newer + 1, 'and a copy of them says so');
+});
+
+test('a switch that drops settings no profile holds says so, and Undo has them', async () => {
+    const { profiles, appState, toasts, set } = world({ colorTheme: 'nord' });
+    await profiles.save('Work');
+    await profiles.save('Music');
+    await profiles.load('Work');
+    assert.equal(toasts.at(-1).message, 'Switched to Work');
+    const quiet = toasts.at(-1).color;
+
+    set({ hideRelatedVideos: !appState.settings.hideRelatedVideos });
+    const { hideRelatedVideos } = appState.settings;
+    await profiles.load('Music');
+    assert.match(toasts.at(-1).message, /^Switched to Music\. Your latest changes weren't saved/);
+    assert.notEqual(toasts.at(-1).color, quiet, 'in the color that shows with Action Notices off');
+    assert.notEqual(appState.settings.hideRelatedVideos, hideRelatedVideos);
+    await toasts.at(-1).undo();
+    assert.equal(appState.settings.hideRelatedVideos, hideRelatedVideos);
+
+    // Applying the one in use again is how its changes are dropped on purpose.
+    await profiles.load('Work');
+    assert.equal(toasts.at(-1).message, 'Switched to Work');
+});
+
+test('the top bar switch survives a profile saved before it was turned on', async () => {
+    const { profiles, appState, toasts, set } = world();
+    await profiles.save('Focus');
+    set({ profileSwitchButton: true });
+    assert.equal(profiles.isChanged('Focus'), false, 'turning it on is not a change to the profile');
+    await profiles.save('Explore');
+    assert.equal('profileSwitchButton' in appState.settings._profiles.Explore, false);
+    await profiles.load('Focus');
+    assert.equal(appState.settings.profileSwitchButton, true);
+    await toasts.at(-1).undo();
+    assert.equal(appState.settings.profileSwitchButton, true);
+});
+
+test('the switch keeps its two profiles through new, renamed and deleted ones', async () => {
+    const { profiles, toasts } = world();
+    const pair = () => profiles.switchPair() && [...profiles.switchPair()];
+    await profiles.save('Focus');
+    assert.equal(pair(), null, 'one profile is nothing to switch between');
+    await profiles.save('Explore');
+    assert.deepEqual(pair(), ['Explore', 'Focus']);
+
+    await profiles.save('Bedtime');
+    assert.deepEqual(pair(), ['Explore', 'Focus'], 'a name that sorts first takes no one\'s place');
+    await profiles.setSwitchSide(0, 'Bedtime');
+    assert.deepEqual(pair(), ['Bedtime', 'Focus']);
+    await profiles.setSwitchSide(0, 'Focus');
+    assert.deepEqual(pair(), ['Focus', 'Bedtime'], 'picking the other side\'s profile trades places');
+    assert.equal(await profiles.setSwitchSide(1, 'Gone'), false);
+
+    await profiles.rename('Focus', 'Zen');
+    assert.deepEqual(pair(), ['Zen', 'Bedtime']);
+    await toasts.at(-1).undo();
+    assert.deepEqual(pair(), ['Focus', 'Bedtime']);
+
+    await profiles.delete('Focus');
+    assert.deepEqual(pair(), ['Bedtime', 'Explore']);
+    await toasts.at(-1).undo();
+    assert.deepEqual(pair(), ['Focus', 'Bedtime']);
+});
+
+test('the top bar switch shows which profile is in use and changes over with a click', async (t) => {
+    const { profiles, appState, set, onSettings } = world({ profileSwitchButton: true });
+    const doc = fakeTreeDocument();
+    const had = globalThis.document;
+    globalThis.document = doc;
+    t.after(() => { if (had === undefined) delete globalThis.document; else globalThis.document = had; });
+    onSettings.add(() => { for (const handler of doc.listeners.get('ytkit-settings-changed') || []) handler(); });
+    const bar = doc.createElement('div');
+    const own = doc.createElement('button');
+    bar.append(own);
+    doc.body.append(bar);
+
+    let source = profiles;
+    let navigate = null;
+    const feature = createProfileSwitchFeature({
+        getProfiles: () => source,
+        addNavigateRule: (_id, fn) => { navigate = fn; fn(); },
+        removeNavigateRule: () => { navigate = null; },
+        waitForElement: (selector, found) => { assert.equal(selector, 'ytd-masthead #end'); found(bar); return () => {}; }
+    });
+    feature.init();
+    const box = bar.children[0];
+    const [first, second] = box.children;
+    assert.equal(box.hidden, true, 'nothing to switch between yet');
+
+    await profiles.save('Focus');
+    set({ hideRelatedVideos: !appState.settings.hideRelatedVideos });
+    const { hideRelatedVideos } = appState.settings;
+    await profiles.save('Explore');
+    const state = () => [first, second].map((side) => `${side.textContent} ${side.getAttribute('aria-pressed')}`);
+    assert.equal(box.hidden, false);
+    assert.deepEqual(state(), ['Explore true', 'Focus false']);
+    assert.equal(second.title, 'Switch to Focus');
+
+    const click = async (side) => {
+        side.dispatchEvent({ type: 'click' });
+        await new Promise((resolve) => setImmediate(resolve));
+    };
+    await click(second);
+    assert.notEqual(appState.settings.hideRelatedVideos, hideRelatedVideos);
+    assert.deepEqual(state(), ['Explore false', 'Focus true']);
+    const loads = appState.settings;
+    await click(second);
+    assert.equal(appState.settings === loads, true, 'the one in use does nothing');
+    await click(first);
+    assert.equal(appState.settings.hideRelatedVideos, hideRelatedVideos);
+
+    // The buttons are the same ones throughout, so a keyboard user stays put.
+    navigate();
+    assert.equal(bar.children[0] === box && box.children[0] === first, true);
+    assert.equal(bar.children.length, 2);
+
+    source = null;
+    feature.refresh();
+    assert.equal(box.hidden, true, 'Settings Profiles is off');
+    feature.destroy();
+    assert.equal(bar.children.length, 1);
+    assert.equal(doc.listeners.get('ytkit-settings-changed').size, 0);
 });

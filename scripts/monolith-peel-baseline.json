@@ -3,7 +3,7 @@
   "recordedAt": "2026-12-23",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
   "inlineOnlyFeatureIdCount": 288,
-  "featureModuleCount": 50,
+  "featureModuleCount": 51,
   "inlineOnlyFeatureIds": [
     "abLoop",
     "actionToasts",

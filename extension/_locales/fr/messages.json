@@ -4668,6 +4668,15 @@
   "feature_preventAutoplay_search": {
     "message": "lecture automatique, démarrer en pause, vidéos qui se lancent toutes seules"
   },
+  "feature_profileSwitchButton_desc": {
+    "message": "Affiche deux de vos profils dans la barre supérieure de YouTube, celui en cours étant rempli, pour passer de l'un à l'autre en un clic. Il faut deux profils enregistrés."
+  },
+  "feature_profileSwitchButton_name": {
+    "message": "Sélecteur de profil dans la barre supérieure"
+  },
+  "feature_profileSwitchButton_search": {
+    "message": "mode concentration, changer de profil, bouton dans la barre supérieure, un clic, changer de mode"
+  },
   "feature_qualityDefaultBackground_desc": {
     "message": "Qualité quand vous êtes sur un autre onglet. Une qualité basse économise des données si vous ne faites qu'écouter."
   },
@@ -6808,6 +6817,12 @@
   "profileImportFailed": {
     "message": "Échec de l’import du profil"
   },
+  "profileSwitchGroup": {
+    "message": "Profil de réglages"
+  },
+  "profileSwitchToTpl": {
+    "message": "Passer à {name}"
+  },
   "protocolHandoffToastTpl": {
     "message": "Envoyé à {player}. Si rien ne s’est ouvert, enregistrez d’abord le gestionnaire dans votre système."
   },
@@ -7851,6 +7866,9 @@
   "settingsProfileAppliedTpl": {
     "message": "Profil {name} activé"
   },
+  "settingsProfileAppliedUnsavedTpl": {
+    "message": "Profil {name} activé. Vos dernières modifications n'étaient enregistrées dans aucun profil."
+  },
   "settingsProfileDeletedTpl": {
     "message": "Profil supprimé : {name}"
   },
@@ -7916,6 +7934,15 @@
   },
   "settingsProfilesSave": {
     "message": "Enregistrer"
+  },
+  "settingsProfilesSwitch": {
+    "message": "Dans la barre supérieure"
+  },
+  "settingsProfilesSwitchFirst": {
+    "message": "Premier profil"
+  },
+  "settingsProfilesSwitchSecond": {
+    "message": "Deuxième profil"
   },
   "settingsProfilesUpdate": {
     "message": "Enregistrer les modifications"

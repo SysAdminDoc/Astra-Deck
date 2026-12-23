@@ -4687,6 +4687,15 @@
   "feature_preventAutoplay_search": {
     "message": "autoplay, start paused, videos starting on their own"
   },
+  "feature_profileSwitchButton_desc": {
+    "message": "Shows two of your profiles in YouTube's top bar with the one in use filled in, so you can change over with one click. Needs two saved profiles."
+  },
+  "feature_profileSwitchButton_name": {
+    "message": "Profile Switch in the Top Bar"
+  },
+  "feature_profileSwitchButton_search": {
+    "message": "focus mode, explore mode, switch profile, top bar button, one click, toggle modes"
+  },
   "feature_qualityDefaultBackground_desc": {
     "message": "Quality while you're on another tab. A low one saves data when you only listen."
   },
@@ -6836,6 +6845,12 @@
   "profileImportFailed": {
     "message": "Profile import failed"
   },
+  "profileSwitchGroup": {
+    "message": "Settings profile"
+  },
+  "profileSwitchToTpl": {
+    "message": "Switch to {name}"
+  },
   "protocolHandoffToastTpl": {
     "message": "{player} handoff fired. If nothing opened, register the handler on your OS first."
   },
@@ -7897,6 +7912,9 @@
   "settingsProfileAppliedTpl": {
     "message": "Switched to {name}"
   },
+  "settingsProfileAppliedUnsavedTpl": {
+    "message": "Switched to {name}. Your latest changes weren't saved in a profile."
+  },
   "settingsProfileDeletedTpl": {
     "message": "Profile deleted: {name}"
   },
@@ -7962,6 +7980,15 @@
   },
   "settingsProfilesSave": {
     "message": "Save"
+  },
+  "settingsProfilesSwitch": {
+    "message": "In the top bar"
+  },
+  "settingsProfilesSwitchFirst": {
+    "message": "First profile"
+  },
+  "settingsProfilesSwitchSecond": {
+    "message": "Second profile"
   },
   "settingsProfilesUpdate": {
     "message": "Save changes"

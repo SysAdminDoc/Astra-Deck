@@ -248,12 +248,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 114 | `true` on every entry |
-| `store-safe` | firefox | A | 114 | omitted |
-| `chromium-store` | chromium | B | 113 | `true` on every entry |
-| `chromium-store` | firefox | B | 113 | omitted |
-| `github-full` | chromium | A | 114 | `true` on every entry |
-| `github-full` | firefox | A | 114 | omitted |
+| `store-safe` | chromium | A | 115 | `true` on every entry |
+| `store-safe` | firefox | A | 115 | omitted |
+| `chromium-store` | chromium | B | 114 | `true` on every entry |
+| `chromium-store` | firefox | B | 114 | omitted |
+| `github-full` | chromium | A | 115 | `true` on every entry |
+| `github-full` | firefox | A | 115 | omitted |
 
 #### Resource set A
 
@@ -384,6 +384,7 @@ Entry 2 resource paths:
 - `features/channel-intro-outro/index.js`
 - `features/home-feed/index.js`
 - `features/sidebar-order/index.js`
+- `features/profile-switch/index.js`
 - `features/passed-over/index.js`
 - `features/other-copies/index.js`
 - `features/watch-page-restyle/index.js`
@@ -522,6 +523,7 @@ Entry 2 resource paths:
 - `features/channel-intro-outro/index.js`
 - `features/home-feed/index.js`
 - `features/sidebar-order/index.js`
+- `features/profile-switch/index.js`
 - `features/passed-over/index.js`
 - `features/other-copies/index.js`
 - `features/watch-page-restyle/index.js`

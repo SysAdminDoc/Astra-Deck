@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `529` entries across `18` categories |
-| Runtime graph | `143` modules, including `50` peeled feature modules and `339` declared feature IDs |
+| Settings schema | `531` entries across `18` categories |
+| Runtime graph | `144` modules, including `51` peeled feature modules and `340` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -251,7 +251,7 @@ SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.aj
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 524 settings, with its default, the values it takes and which builds have it.
+Every one of the 525 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -876,13 +876,14 @@ Every one of the 524 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Privacy, profiles, and sync</strong>: 10 settings</summary>
+<summary><strong>Privacy, profiles, and sync</strong>: 11 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
 | <a id="setting-sidebarOrder"></a><strong>Sidebar order</strong><br><code>sidebarOrder</code> | Stores the user-defined settings-sidebar category order; null uses the shipped order. | Default: None until customized | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-settingsProfiles"></a><strong>Settings Profiles</strong><br><code>settingsProfiles</code> | Save your settings under a name, like Work or Music, and switch between them right here. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-featureSchedules"></a><strong>Feature schedules</strong><br><code>featureSchedules</code> | Maps a feature id to an optional active window ({ start, end, days, enabled }) evaluated against the local clock, so a toggle can switch itself on during focus hours and hand back your previous value when the window closes. | Default: Empty object | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v4.69.0</code> |
+| <a id="setting-profileSwitchButton"></a><strong>Profile Switch in the Top Bar</strong><br><code>profileSwitchButton</code> | Shows two of your profiles in YouTube's top bar with the one in use filled in, so you can change over with one click. Needs two saved profiles. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-privacyDataFlowPanel"></a><strong>Privacy data flow panel</strong><br><code>privacyDataFlowPanel</code> | Shows the popup data-flow inspector with every API origin and removable runtime host grant. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-syncSettings"></a><strong>Sync settings</strong><br><code>syncSettings</code> | Opts the extension into browser-account sync for the bounded safe preference and Video Hider payload. | Default: Off | Extension only<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.59.1</code> |
 | <a id="setting-safeStoreProfile"></a><strong>Safe store profile</strong><br><code>safeStoreProfile</code> | Keeps the effective profile store-safe, hides GitHub-full controls, and scrubs full-profile values from exports. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

@@ -182,6 +182,7 @@
         "features/channel-intro-outro/index.js",
         "features/home-feed/index.js",
         "features/sidebar-order/index.js",
+        "features/profile-switch/index.js",
         "features/passed-over/index.js",
         "features/other-copies/index.js",
         "features/watch-page-restyle/index.js",
@@ -270,6 +271,9 @@
         "features/sidebar-order/index.js": [
             "classicSidebar",
             "sidebarChannelsByName"
+        ],
+        "features/profile-switch/index.js": [
+            "profileSwitchButton"
         ],
         "features/passed-over/index.js": [
             "hideVideosPassedOver"

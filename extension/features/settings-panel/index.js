@@ -1059,6 +1059,7 @@ html:not([dark]) .ytkit-feature-card--degraded .ytkit-feature-badge[data-tone="w
 .ytkit-profiles__row {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
 }
 
@@ -6184,6 +6185,23 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
         const actions = make('div', 'ytkit-selector-health__actions');
         actions.append(updateBtn, renameBtn, deleteBtn);
 
+        // Which two the top bar switch shows. With two profiles there is
+        // nothing to pick.
+        const sideRow = make('div', 'ytkit-profiles__row');
+        const sideLabel = make('span', 'ytkit-profiles__status', { id: 'ytkit-profiles-sides', textContent: t('settingsProfilesSwitch', 'In the top bar') });
+        sideRow.setAttribute('role', 'group');
+        sideRow.setAttribute('aria-labelledby', 'ytkit-profiles-sides');
+        const sides = [t('settingsProfilesSwitchFirst', 'First profile'), t('settingsProfilesSwitchSecond', 'Second profile')].map((label, index) => {
+            const side = make('select', 'ytkit-profiles__field');
+            side.setAttribute('aria-label', label);
+            side.addEventListener('change', async () => {
+                await profiles.setSwitchSide(index, side.value);
+                refresh();
+            });
+            return side;
+        });
+        sideRow.append(sideLabel, ...sides);
+
         // One box for both a new name and a rename.
         const form = make('form', 'ytkit-profiles__row');
         const input = make('input', 'ytkit-profiles__field', {
@@ -6254,6 +6272,16 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
                         : t('settingsProfilesActiveTpl', 'Using {name}.')).replace('{name}', () => active);
             if (status.textContent !== status_) status.textContent = status_;
             pickRow.hidden = actions.hidden = !names.length || renaming !== null;
+            sideRow.hidden = names.length < 3 || appState.settings.profileSwitchButton !== true;
+            if (!sideRow.hidden) {
+                const pair = profiles.switchPair();
+                sides.forEach((side, index) => {
+                    if (Array.from(side.children, (option) => option.value).join('\n') !== names.join('\n')) {
+                        side.replaceChildren(...names.map((name) => make('option', '', { value: name, textContent: name })));
+                    }
+                    side.value = pair[index];
+                });
+            }
             updateBtn.hidden = !(changed && select.value === active);
             applyBtn.disabled = using && !changed && select.value === active;
             cancelBtn.hidden = renaming === null;
@@ -6264,7 +6292,7 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
         }
         select.addEventListener('change', refresh);
         box._ytkitRefresh = refresh;
-        box.append(status, pickRow, actions, form, hint);
+        box.append(status, pickRow, actions, sideRow, form, hint);
         refresh();
         return box;
     }
