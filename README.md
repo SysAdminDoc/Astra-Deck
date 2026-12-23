@@ -126,6 +126,10 @@ data-consent permissions cover the documented collection categories).
 
 Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/), then open [`YTKit.user.js`](https://raw.githubusercontent.com/SysAdminDoc/Astra-Deck/main/YTKit.user.js) and confirm the install. It updates itself.
 
+Chrome, Edge, Brave and other Chromium browsers have one more switch, and it starts out off. Open `chrome://extensions` (`edge://extensions` or `brave://extensions`), press **Details** on your manager and turn on **Allow User Scripts**. Until it's on, no userscript runs and nothing tells you why. Then reload YouTube, and reload it once more if the page still looks plain. Browsers older than version 138 use the **Developer mode** switch at the top of that page instead. Firefox doesn't need any of this.
+
+<img src="outputs/allow-user-scripts-off.png" alt="A userscript manager's Details page in Chrome with the Allow User Scripts switch off" width="680">
+
 **Tested with:** Firefox with Violentmonkey 2.47.0, and Firefox with Tampermonkey 5.5.0. The release smoke (`npm run smoke:userscript-managers`) installs the userscript in each one and checks it on live YouTube. Chrome, Edge and other Chromium browsers run the same build, but the smoke doesn't drive a manager there yet.
 
 The userscript is the extension. It runs the same files, so you get the same features, settings panel, themes and Theater Split, and a fix to one is a fix to both. `YTKit.user.js` is a small host that stands in for the browser's extension APIs using your manager's `GM_*` grants. It loads three libraries (`YTKit-core`, `YTKit-features` and `YTKit-app`) with `@require` from jsDelivr's mirror of this repository, pinned to the exact commit of the release that matches its version, and `node sync-userscript.js` builds all four files from `extension/`. A commit pin can't be moved later, the way a tag or a branch can. Each `@require` and translation `@resource` also ends in `#sha256=` and the hash of the exact file it should get. Tampermonkey checks it and won't run a file that doesn't match. Violentmonkey doesn't check these hashes yet.

@@ -6,15 +6,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ## Research-Driven Additions
 
-### Now (P1)
-
-- [ ] P1: Tell userscript users about the browser's own permission switch
-  Why: On current Chrome, Edge and Brave a userscript silently does nothing until it's on.
-  Evidence: Tampermonkey's FAQ Q209. `README.md:125-142` doesn't mention it.
-  Touches: `README.md`, `docs/`.
-  Acceptance: The install steps name the "Allow User Scripts" toggle, where it is, and what it looks like when it's off, with one picture.
-  Complexity: S
-
 ### Next (P2)
 
 - [ ] P2: Offer the classic sidebar and an A to Z channel list
