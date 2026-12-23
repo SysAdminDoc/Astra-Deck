@@ -4165,7 +4165,7 @@
     "message": "cuántas veces, límite de repeticiones"
   },
   "feature_hideVideosPassedOver_desc": {
-    "message": "Oculta un vídeo de Inicio cuando ya ha aparecido en pantalla en varias visitas distintas y nunca lo has abierto. Los recuentos se quedan 30 días en este dispositivo. Suscripciones y la búsqueda no cambian."
+    "message": "Oculta un vídeo de Inicio cuando lo has pasado por alto en varias visitas distintas. Si lo abres, el recuento vuelve a empezar. Los recuentos se quedan 30 días en este dispositivo. Suscripciones y la búsqueda no cambian."
   },
   "feature_hideVideosPassedOver_name": {
     "message": "Ocultar vídeos que pasas de largo"

@@ -1920,7 +1920,7 @@ const ASTRA_DECK_BUILD = {
 		"feature_hideVideosPassedOverVisits_desc": "How many visits a video gets to catch your eye before Home stops showing it. Looks less than 30 minutes apart count as one visit.",
 		"feature_hideVideosPassedOverVisits_name": "Visits Before Hiding",
 		"feature_hideVideosPassedOverVisits_search": "how many times, seen count, repeat limit",
-		"feature_hideVideosPassedOver_desc": "Hides a video from Home after it has been on screen in several separate visits and you never opened it. The counts stay on this device for 30 days. Subscriptions and search aren't touched.",
+		"feature_hideVideosPassedOver_desc": "Hides a video from Home once you've passed it over in several separate visits. Opening it starts the count again. The counts stay on this device for 30 days. Subscriptions and search aren't touched.",
 		"feature_hideVideosPassedOver_name": "Hide Videos You Pass Over",
 		"feature_hideVideosPassedOver_search": "seen before, same videos again, repeated recommendations, ignored videos, stale home feed",
 		"feature_hideVideosSyntheticNarrationFilter_desc": "Hide cards whose title, description, or channel text contains explicit synthetic-narration markers. Runs locally with no network or crowd database.",

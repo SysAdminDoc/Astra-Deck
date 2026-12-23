@@ -6084,8 +6084,9 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
         const refresh = () => {
             const entries = Object.values(storageReadJSON(KEY, {}));
             const limit = Number(appState.settings.hideVideosPassedOverVisits) || 5;
-            const totals = { counted: entries.length, hidden: entries.filter((entry) => entry?.[0] >= limit).length };
-            box.hidden = appState.settings.hideVideosPassedOver !== true && !entries.length;
+            const on = appState.settings.hideVideosPassedOver === true;
+            const totals = { counted: entries.length, hidden: on ? entries.filter((entry) => entry?.[0] >= limit).length : 0 };
+            box.hidden = !on && !entries.length;
             for (const [name, node] of Object.entries(values)) {
                 const text = totals[name].toLocaleString(globalThis.YTKitCore?.formatLocale?.());
                 if (node.textContent !== text) node.textContent = text;

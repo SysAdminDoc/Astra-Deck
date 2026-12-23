@@ -4165,7 +4165,7 @@
     "message": "combien de fois, limite de répétitions"
   },
   "feature_hideVideosPassedOver_desc": {
-    "message": "Masque une vidéo de l'accueil quand elle est apparue à l'écran lors de plusieurs visites distinctes sans que vous l'ouvriez. Les décomptes restent 30 jours sur cet appareil. Les abonnements et la recherche ne changent pas."
+    "message": "Masque une vidéo de l'accueil quand vous l'avez laissée passer lors de plusieurs visites distinctes. L'ouvrir remet le décompte à zéro. Les décomptes restent 30 jours sur cet appareil. Les abonnements et la recherche ne changent pas."
   },
   "feature_hideVideosPassedOver_name": {
     "message": "Masquer les vidéos que vous ignorez"

@@ -169,12 +169,14 @@
         });
     }
 
-    function _executeNavigateRules() {
+    // `isNewPage` is false when YouTube only reported more items on the page
+    // that is already open (a feed growing as it is scrolled).
+    function _executeNavigateRules(isNewPage) {
         const isWatch = getIsWatchPage();
         ensureWatchFlexyObserver();
         for (const rule of navigateRules.values()) {
             try {
-                rule(document.body, isWatch);
+                rule(document.body, isWatch, isNewPage);
             } catch (error) {
                 console.error('[YTKit] Navigate rule error:', error);
             }
@@ -191,7 +193,8 @@
         // listener. This is the one it does listen to, and only this side can
         // seal it.
         core.notifyBridgeNavigate?.(urlChanged ? 'navigate' : 'page-data');
-        if (urlChanged || pendingMutationRouteReset) {
+        const isNewPage = urlChanged || pendingMutationRouteReset;
+        if (isNewPage) {
             resetMutationRuleHealthForRoute();
             // Hidden-card counts are per navigation: "42 cards hidden" only
             // means something against one feed. This is the same boundary the
@@ -208,7 +211,7 @@
         const reducedMotion = typeof window.matchMedia === 'function'
             && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!urlChanged || reducedMotion || typeof document.startViewTransition !== 'function') {
-            _executeNavigateRules();
+            _executeNavigateRules(isNewPage);
             return;
         }
 
@@ -219,13 +222,13 @@
                 // The update callback runs after the old-state snapshot, so
                 // stopNavigateListener() can land in between.
                 if (!isNavigateListenerAttached) return;
-                _executeNavigateRules();
+                _executeNavigateRules(isNewPage);
             });
         } catch (_) {
             // A transition can be rejected while another document transition
             // is active. Navigation rules are functional, so never let a
             // cosmetic API prevent them from running.
-            if (!executed) _executeNavigateRules();
+            if (!executed) _executeNavigateRules(isNewPage);
         }
     }
 

@@ -3294,10 +3294,13 @@
                 this._processAllVideos();
             },
             // For the rows of this feature that only hold a number: a slider
-            // moves many times before it settles.
+            // moves many times before it settles. The rows can be set while
+            // Video Hider is off, and then there is nothing to go over.
             _refilterSoon() {
                 clearTimeout(this._refilterTimer);
-                this._refilterTimer = setTimeout(() => this._onSettingsChanged({ key: 'hideVideosThreshold' }), 300);
+                this._refilterTimer = setTimeout(() => {
+                    if (this._initialized) this._onSettingsChanged({ key: 'hideVideosThreshold' });
+                }, 300);
             },
             _attachSettingsListener() {
                 // A second init without a destroy must not orphan the first handler.

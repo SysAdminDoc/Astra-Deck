@@ -5126,13 +5126,19 @@ const STORAGE_KEYS = Object.freeze({
 	function startOtherCopiesWatch() {
 		const module = globalThis.YTKitFeatures?.otherCopies;
 		if (!module || module.current) return;
-		const reconcile = () => applyExternalSettingsUpdate({ source: 'other-copies' });
+		const stop = (ids) => {
+			ids.filter((id) => copies.isStandingBy(id)).forEach((id) => safeDestroyFeature(getFeatureById(id), 'other-copies'));
+			updateAllToggleStates();
+		};
 		const copies = module.start({
 			read: storageReadJSON,
 			write: storageWriteJSON,
-			onChange: reconcile,
+			onChange: (ids) => {
+				stop(ids);
+				ids.map(getFeatureById).filter((feature) => shouldFeatureBeActive(feature)).forEach((feature) => safeInitFeature(feature, 'other-copies'));
+			},
 			onFound: (ids) => {
-				reconcile();
+				stop(ids);
 				const stopped = copies.takeUntold(ids.filter((id) => copies.isStandingBy(id)
 					&& isFeatureEnabledInSettings(getFeatureById(id), appState.settings)));
 				if (!stopped.length) return;
@@ -5144,6 +5150,13 @@ const STORAGE_KEYS = Object.freeze({
 			}
 		});
 		addScopedMutationRule('otherCopies', copies.selector, () => copies.look());
+	}
+	function expirePassedOverCounts() {
+		const counts = appState.settings.hideVideosPassedOver === true ? null : storageReadJSON('ytkit-passed-over', null);
+		if (!isPlainObject(counts)) return;
+		const oldest = Math.floor(Date.now() / 60000) - 30 * 24 * 60;
+		const kept = Object.entries(counts).filter(([, entry]) => entry?.[1] >= oldest);
+		if (kept.length < Object.keys(counts).length) storageWriteJSON('ytkit-passed-over', Object.fromEntries(kept));
 	}
 	let _featureDisableRefreshTimer = null;
 	function scheduleFeatureDisableRefresh() {
@@ -8827,7 +8840,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'hideVideosPassedOver',
 			name: t('feature_hideVideosPassedOver_name', 'Hide Videos You Pass Over'),
-			description: t('feature_hideVideosPassedOver_desc', 'Hides a video from Home after it has been on screen in several separate visits and you never opened it. The counts stay on this device for 30 days. Subscriptions and search aren\'t touched.'),
+			description: t('feature_hideVideosPassedOver_desc', 'Hides a video from Home once you\'ve passed it over in several separate visits. Opening it starts the count again. The counts stay on this device for 30 days. Subscriptions and search aren\'t touched.'),
 			nameKey: 'feature_hideVideosPassedOver_name',
 			descriptionKey: 'feature_hideVideosPassedOver_desc',
 			group: 'Content',
@@ -30195,6 +30208,7 @@ const STORAGE_KEYS = Object.freeze({
 			_theaterSplitLayoutHoldReady = true;
 			syncTheaterSplitLayoutHold();
 			startOtherCopiesWatch();
+			expirePassedOverCounts();
 			const CRITICAL_IDS = new Set([
 				'uiStyleManager',
 			]);

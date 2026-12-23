@@ -10,6 +10,8 @@ const { createOtherCopies, OTHER_COPIES_STORAGE_KEY } = require('../extension/fe
 const { loadDeclarations } = require('./helpers/monolith');
 const schema = require('../extension/core/settings-schema.js');
 
+const COPY_IDS = ['sponsorBlock', 'deArrow', 'returnDislike'];
+
 // A page that holds the elements named in `marks`.
 function withPage(marks, run) {
     const original = globalThis.document;
@@ -23,16 +25,16 @@ function build(stored = null, extra = {}) {
     const store = new Map(stored ? [[OTHER_COPIES_STORAGE_KEY, stored]] : []);
     const queue = [];
     const found = [];
-    let changes = 0;
+    const decided = [];
     const copies = createOtherCopies({
         read: (key, fallback) => store.get(key) ?? fallback,
         write: (key, value) => store.set(key, structuredClone(value)),
         defer: (run) => queue.push(run),
         onFound: (ids) => found.push(ids),
-        onChange: () => { changes += 1; },
+        onChange: (ids) => decided.push(ids),
         ...extra
     });
-    return { copies, store, found, changes: () => changes, flush: () => { while (queue.length) queue.shift()(); } };
+    return { copies, store, found, decided, flush: () => { while (queue.length) queue.shift()(); } };
 }
 
 const MARKS = {
@@ -90,7 +92,7 @@ test('the choice to use Astra\'s anyway is kept, and can be taken back', () => {
         assert.equal(first.copies.isFound('sponsorBlock'), true, 'the row can still say both are running');
         assert.equal(first.copies.isStandingBy('deArrow'), true, 'the choice is per feature');
     });
-    assert.equal(first.changes(), 1, 'the features are started right away');
+    assert.deepEqual(first.decided, [['sponsorBlock']], 'the feature is started right away');
 
     const next = build(first.store.get(OTHER_COPIES_STORAGE_KEY));
     withPage(page, () => {
@@ -141,25 +143,30 @@ test('no feature starts while its other copy is working', () => {
     assert.equal(started, 1);
 });
 
-// The page side: what happens when a copy turns up.
-function watch(settings) {
+// The page side: what happens when a copy turns up. `running` are the
+// features that have started.
+function watch(settings, running = Object.keys(settings).filter((id) => settings[id])) {
     const toasts = [];
     const rules = [];
-    const updates = [];
+    const live = new Set(running);
+    let redraws = 0;
     let handlers;
     const module = {
         current: null,
         start(options) {
             handlers = options;
             const real = createOtherCopies({ ...options, defer: () => {} });
-            return { ...real, isStandingBy: () => !module.keeping, useAstra(ids, on) { module.kept = [ids, on]; } };
+            return { ...real, isStandingBy: (id) => COPY_IDS.includes(id) && !module.keeping, useAstra(ids, on) { module.kept = [ids, on]; } };
         }
     };
     const { startOtherCopiesWatch } = loadDeclarations(['startOtherCopiesWatch'], {
         YTKitFeatures: { otherCopies: module },
         __YTKIT_SETTINGS_SCHEMA__: schema,
         appState: { settings },
-        applyExternalSettingsUpdate: (options) => updates.push(options.source),
+        shouldFeatureBeActive: (feature) => settings[feature.id] === true && (module.keeping === true || !COPY_IDS.includes(feature.id)),
+        safeInitFeature: (feature) => live.add(feature.id),
+        safeDestroyFeature: (feature) => live.delete(feature.id),
+        updateAllToggleStates: () => { redraws += 1; },
         storageReadJSON: () => null,
         storageWriteJSON() {},
         isFeatureEnabledInSettings: (feature, current) => current[feature.id] === true,
@@ -170,7 +177,7 @@ function watch(settings) {
         addScopedMutationRule: (id, selector) => rules.push([id, selector])
     });
     startOtherCopiesWatch();
-    return { module, handlers, rules, toasts, updates };
+    return { module, handlers, rules, toasts, running: () => [...live], redraws: () => redraws };
 }
 
 test('when a copy turns up, Astra\'s version stops and says so once with a way back', () => {
@@ -179,7 +186,8 @@ test('when a copy turns up, Astra\'s version stops and says so once with a way b
     assert.match(page.rules[0][1], /#previewbar/, 'the page is watched for the marks');
 
     page.handlers.onFound(['sponsorBlock', 'deArrow', 'returnDislike']);
-    assert.deepEqual(page.updates, ['other-copies'], 'the running features are stopped');
+    assert.deepEqual(page.running(), [], 'the running features are stopped');
+    assert.equal(page.redraws(), 1, 'an open panel says so');
     assert.equal(page.toasts.length, 1);
     assert.equal(page.toasts[0].message, 'Also installed: SponsorBlock, Return YouTube Dislike. Astra\'s own version is standing by.',
         'a feature that was off is not mentioned');
@@ -188,6 +196,23 @@ test('when a copy turns up, Astra\'s version stops and says so once with a way b
 
     page.handlers.onFound(['sponsorBlock']);
     assert.equal(page.toasts.length, 1, 'the next page load stays quiet');
+});
+
+test('only the features concerned stop and start', () => {
+    const settings = { sponsorBlock: true, returnDislike: true, deArrow: false, crashedThreeTimes: true, waitsForFirstPaint: true };
+    const page = watch(settings, ['sponsorBlock', 'returnDislike']);
+    page.handlers.onFound(['sponsorBlock', 'deArrow']);
+    assert.deepEqual(page.running(), ['returnDislike']);
+
+    page.module.keeping = true;
+    page.handlers.onFound(['sponsorBlock']);
+    assert.deepEqual(page.running(), ['returnDislike'], 'finding a copy never starts anything');
+    page.handlers.onChange(['sponsorBlock', 'deArrow']);
+    assert.deepEqual(page.running(), ['returnDislike', 'sponsorBlock'], 'one that is switched off stays off');
+
+    page.module.keeping = false;
+    page.handlers.onChange(['sponsorBlock']);
+    assert.deepEqual(page.running(), ['returnDislike']);
 });
 
 test('no message when the user already chose to run both, or has Astra\'s switched off', () => {

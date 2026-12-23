@@ -4184,7 +4184,7 @@
     "message": "how many times, seen count, repeat limit"
   },
   "feature_hideVideosPassedOver_desc": {
-    "message": "Hides a video from Home after it has been on screen in several separate visits and you never opened it. The counts stay on this device for 30 days. Subscriptions and search aren't touched."
+    "message": "Hides a video from Home once you've passed it over in several separate visits. Opening it starts the count again. The counts stay on this device for 30 days. Subscriptions and search aren't touched."
   },
   "feature_hideVideosPassedOver_name": {
     "message": "Hide Videos You Pass Over"

@@ -4165,7 +4165,7 @@
     "message": "quante volte, limite di ripetizioni"
   },
   "feature_hideVideosPassedOver_desc": {
-    "message": "Nasconde un video dalla home quando è già apparso sullo schermo in più visite diverse e non l'hai mai aperto. I conteggi restano su questo dispositivo per 30 giorni. Iscrizioni e ricerca non cambiano."
+    "message": "Nasconde un video dalla home quando l'hai ignorato in più visite diverse. Se lo apri, il conteggio riparte da zero. I conteggi restano su questo dispositivo per 30 giorni. Iscrizioni e ricerca non cambiano."
   },
   "feature_hideVideosPassedOver_name": {
     "message": "Nascondi i video che ignori"

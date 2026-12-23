@@ -95,10 +95,14 @@
             cards = new WeakMap();
         }
 
-        function onNavigate() {
+        // YouTube also reports a feed that grew as it was scrolled. That is
+        // still the same visit.
+        function onNavigate(_body, _isWatch, isNewPage) {
             const opened = getVideoId();
             if (opened) noteOpened(opened);
-            onHome = getPath() === '/';
+            const home = getPath() === '/';
+            if (isNewPage === false && home === onHome) return;
+            onHome = home;
             seen = new Set();
             stopLooking();
             if (onHome && typeof IntersectionObserverCtor === 'function') {
@@ -127,12 +131,14 @@
                     && minuteNow() - entry[1] >= VISIT_GAP_MINUTES;
             },
             // Video Hider hands over every card it judges on Home. A slot
-            // YouTube reuses for another video starts over.
-            watch(element, id) {
+            // YouTube reuses for another video starts over. A mix or a
+            // playlist has no video to open, so it is never counted.
+            watch(element, contentId) {
                 catchUp();
                 if (!observer) return;
+                const id = VIDEO_ID.test(contentId || '') ? contentId : '';
                 const card = cards.get(element);
-                if ((card?.id || '') === (id || '')) return;
+                if ((card?.id || '') === id) return;
                 if (card) {
                     clearTimeout(card.timer);
                     observer.unobserve(element);
@@ -147,7 +153,7 @@
         return {
             id: 'hideVideosPassedOver',
             name: t('feature_hideVideosPassedOver_name', 'Hide Videos You Pass Over'),
-            description: t('feature_hideVideosPassedOver_desc', 'Hides a video from Home after it has been on screen in several separate visits and you never opened it. The counts stay on this device for 30 days. Subscriptions and search aren\'t touched.'),
+            description: t('feature_hideVideosPassedOver_desc', 'Hides a video from Home once you\'ve passed it over in several separate visits. Opening it starts the count again. The counts stay on this device for 30 days. Subscriptions and search aren\'t touched.'),
             nameKey: 'feature_hideVideosPassedOver_name',
             descriptionKey: 'feature_hideVideosPassedOver_desc',
             group: 'Content',

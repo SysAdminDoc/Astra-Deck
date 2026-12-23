@@ -4165,7 +4165,7 @@
     "message": "wie oft, Anzahl, Limit für Wiederholungen"
   },
   "feature_hideVideosPassedOver_desc": {
-    "message": "Blendet ein Video auf der Startseite aus, wenn es bei mehreren getrennten Besuchen zu sehen war und du es nie geöffnet hast. Die Zählung bleibt 30 Tage auf diesem Gerät. Abos und Suche bleiben unberührt."
+    "message": "Blendet ein Video auf der Startseite aus, wenn du es bei mehreren getrennten Besuchen übergangen hast. Öffnest du es, beginnt die Zählung von vorn. Die Zählung bleibt 30 Tage auf diesem Gerät. Abos und Suche bleiben unberührt."
   },
   "feature_hideVideosPassedOver_name": {
     "message": "Übergangene Videos ausblenden"

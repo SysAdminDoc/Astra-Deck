@@ -4165,7 +4165,7 @@
     "message": "quantas vezes, limite de repetições"
   },
   "feature_hideVideosPassedOver_desc": {
-    "message": "Oculta do Início um vídeo que já apareceu na tela em várias visitas separadas e que você nunca abriu. As contagens ficam neste dispositivo por 30 dias. Inscrições e pesquisa não mudam."
+    "message": "Oculta do Início um vídeo que você deixou passar em várias visitas separadas. Ao abrir o vídeo, a contagem recomeça. As contagens ficam neste dispositivo por 30 dias. Inscrições e pesquisa não mudam."
   },
   "feature_hideVideosPassedOver_name": {
     "message": "Ocultar vídeos que você ignora"

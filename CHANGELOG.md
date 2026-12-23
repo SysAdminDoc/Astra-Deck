@@ -23,12 +23,13 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Title Font changes the font of video titles and nothing else. Pick Roboto to get YouTube's older title font back, or your system's font, or an easy-to-read one.
 - After an update, the settings panel shows a "New" button beside "Changed" with the number of settings you have not seen yet. Press it to list them. The number goes away once you have looked, and a new install never sees it.
 - If SponsorBlock, DeArrow or Return YouTube Dislike is installed as its own extension, Astra's version now steps aside on that page instead of doing the same job twice. The setting's row says so, with a button to use Astra's anyway.
-- Hide Videos You Pass Over, under Video Hider, keeps a video off Home once it has been on screen in several separate visits and you never opened it. You pick how many visits it gets, from 2 to 20. The counts stay on your device, drop off after 30 days or when you open the video, and Forget counts clears them. It's off by default, and it leaves Subscriptions and search alone.
+- Hide Videos You Pass Over, under Video Hider, keeps a video off Home once you've passed it over in several separate visits. You pick how many visits it gets, from 2 to 20. Opening the video starts its count again. The counts stay on your device, drop off after 30 days, and Forget counts clears them. It's off by default, and it leaves Subscriptions and search alone.
 - Remove Shorts has a switch for each place: Home, Subscriptions, search, beside videos and channel pages. They start out the way it worked before, so search still shows Shorts until you turn that one on.
 - SponsorBlock can play a skipped segment when you rewind into it (Play Segments You Rewind Into). Playing up to it from earlier still skips it.
 - SponsorBlock can stop a skip up to 3 seconds early, so the first word after a segment isn't cut off (Resume a Moment Early).
 
 ### Fixed
+- In a small window, or on a laptop zoomed to 200%, the settings panel gives descriptions the full width again. They were squeezed into a narrow strip beside the switch.
 - Undoing a reset brings back a number set beyond the end of its slider, such as a 300 minute break interval, instead of the slider's highest value.
 - "Find the feature that broke it" gives the real number of features in every language. All but English still said 291.
 - The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.

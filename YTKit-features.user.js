@@ -13195,7 +13195,9 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 			},
 			_refilterSoon() {
 				clearTimeout(this._refilterTimer);
-				this._refilterTimer = setTimeout(() => this._onSettingsChanged({ key: 'hideVideosThreshold' }), 300);
+				this._refilterTimer = setTimeout(() => {
+					if (this._initialized) this._onSettingsChanged({ key: 'hideVideosThreshold' });
+				}, 300);
 			},
 			_attachSettingsListener() {
 				this._detachSettingsListener();
@@ -22868,8 +22870,9 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 		const refresh = () => {
 			const entries = Object.values(storageReadJSON(KEY, {}));
 			const limit = Number(appState.settings.hideVideosPassedOverVisits) || 5;
-			const totals = { counted: entries.length, hidden: entries.filter((entry) => entry?.[0] >= limit).length };
-			box.hidden = appState.settings.hideVideosPassedOver !== true && !entries.length;
+			const on = appState.settings.hideVideosPassedOver === true;
+			const totals = { counted: entries.length, hidden: on ? entries.filter((entry) => entry?.[0] >= limit).length : 0 };
+			box.hidden = !on && !entries.length;
 			for (const [name, node] of Object.entries(values)) {
 				const text = totals[name].toLocaleString(globalThis.YTKitCore?.formatLocale?.());
 				if (node.textContent !== text) node.textContent = text;
@@ -30743,10 +30746,12 @@ __astraDeckRegistry["features/passed-over/index.js"] = function (globalThis, sel
 			observer = null;
 			cards = new WeakMap();
 		}
-		function onNavigate() {
+		function onNavigate(_body, _isWatch, isNewPage) {
 			const opened = getVideoId();
 			if (opened) noteOpened(opened);
-			onHome = getPath() === '/';
+			const home = getPath() === '/';
+			if (isNewPage === false && home === onHome) return;
+			onHome = home;
 			seen = new Set();
 			stopLooking();
 			if (onHome && typeof IntersectionObserverCtor === 'function') {
@@ -30766,11 +30771,12 @@ __astraDeckRegistry["features/passed-over/index.js"] = function (globalThis, sel
 				return !!entry && entry[0] >= Math.max(2, Number(appState.settings.hideVideosPassedOverVisits) || 5)
 					&& minuteNow() - entry[1] >= VISIT_GAP_MINUTES;
 			},
-			watch(element, id) {
+			watch(element, contentId) {
 				catchUp();
 				if (!observer) return;
+				const id = VIDEO_ID.test(contentId || '') ? contentId : '';
 				const card = cards.get(element);
-				if ((card?.id || '') === (id || '')) return;
+				if ((card?.id || '') === id) return;
 				if (card) {
 					clearTimeout(card.timer);
 					observer.unobserve(element);
@@ -30784,7 +30790,7 @@ __astraDeckRegistry["features/passed-over/index.js"] = function (globalThis, sel
 		return {
 			id: 'hideVideosPassedOver',
 			name: t('feature_hideVideosPassedOver_name', 'Hide Videos You Pass Over'),
-			description: t('feature_hideVideosPassedOver_desc', 'Hides a video from Home after it has been on screen in several separate visits and you never opened it. The counts stay on this device for 30 days. Subscriptions and search aren\'t touched.'),
+			description: t('feature_hideVideosPassedOver_desc', 'Hides a video from Home once you\'ve passed it over in several separate visits. Opening it starts the count again. The counts stay on this device for 30 days. Subscriptions and search aren\'t touched.'),
 			nameKey: 'feature_hideVideosPassedOver_name',
 			descriptionKey: 'feature_hideVideosPassedOver_desc',
 			group: 'Content',
@@ -30862,7 +30868,7 @@ __astraDeckRegistry["features/other-copies/index.js"] = function (globalThis, se
 				const wanted = known(ids);
 				keep = IDS.filter((id) => (wanted.includes(id) ? on : keep.includes(id)));
 				save();
-				onChange();
+				onChange(wanted);
 			},
 			takeUntold(ids) {
 				const fresh = known(ids).filter((id) => !told.includes(id));

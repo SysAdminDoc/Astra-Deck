@@ -23,7 +23,7 @@
     const IDS = Object.freeze(Object.keys(COPIES));
 
     // `read` and `write` are the page's storage, `onFound` hears about copies
-    // that just turned up, `onChange` that the user changed their mind.
+    // that just turned up, `onChange` about those the user decided on.
     function createOtherCopies({ read = () => null, write = () => {}, onFound = () => {}, onChange = () => {}, defer = (run) => setTimeout(run, 0) } = {}) {
         const known = (value) => (Array.isArray(value) ? IDS.filter((id) => value.includes(id)) : []);
         const stored = read(STORAGE_KEY, null);
@@ -62,7 +62,7 @@
                 const wanted = known(ids);
                 keep = IDS.filter((id) => (wanted.includes(id) ? on : keep.includes(id)));
                 save();
-                onChange();
+                onChange(wanted);
             },
             // The ids nobody has been told about yet. Each is reported once,
             // ever: the settings row keeps saying it.

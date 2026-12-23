@@ -7,7 +7,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const { FakeElement, lockup, recycle } = require('../helpers/feed-dom');
-const { loadFeature } = require('../helpers/monolith');
+const { loadDeclarations, loadFeature } = require('../helpers/monolith');
 
 require('../../extension/core/text-metrics.js');
 require('../../extension/core/date-time.js');
@@ -59,7 +59,7 @@ function build({ stored = null, settings = {}, hider = null } = {}) {
     });
     feature.init();
     const verdicts = () => globalThis.YTKitFeatures.passedOver.current;
-    const goto = (path, video = null) => { state.path = path; state.video = video; onNavigate(); };
+    const goto = (path, video = null) => { state.path = path; state.video = video; onNavigate(null, false, true); };
     const show = (card, isIntersecting = true) => withTimers(() => {
         if (observer?.targets.has(card)) observer.callback([{ target: card, isIntersecting }]);
     });
@@ -68,6 +68,8 @@ function build({ stored = null, settings = {}, hider = null } = {}) {
         observed: () => observer?.targets.size || 0,
         wait: () => withTimers(() => { while (timers.length) timers.shift().fn(); }),
         watch: (card, id) => withTimers(() => verdicts().watch(card, id)),
+        // YouTube reports a feed that grew as it was scrolled the same way.
+        grow() { onNavigate(null, false, false); },
         visit() { goto('/watch', 'ZZZZZZZZZZZ'); goto('/'); },
         look(id) { const card = {}; this.watch(card, id); show(card); this.wait(); },
         count: (id) => state.stored?.[id]?.[0] || 0
@@ -129,6 +131,64 @@ test('the logo reloads the feed in place: a new visit only once half an hour has
     env.goto('/');
     env.look(A);
     assert.equal(env.count(A), 2);
+});
+
+test('a feed that grows as it is scrolled is still the same visit', () => {
+    const env = build({ stored: { [A]: [2, START - DAY] } });
+    env.visit();
+    env.look(A);
+    const waiting = {};
+    env.watch(waiting, B);
+    env.state.minute += 45;
+    env.grow();
+    assert.equal(env.verdicts().hides(A), false, 'nothing disappears from a page that stays open');
+    env.look(A);
+    assert.equal(env.count(A), 3, 'and an hour of scrolling is one visit');
+    env.show(waiting);
+    env.wait();
+    assert.equal(env.count(B), 1, 'a card further down is still waited for');
+    env.goto('/');
+    assert.equal(env.verdicts().hides(A), true, 'the logo starts a new visit');
+});
+
+test('a feed reported before its page change still counts as the page it is on', () => {
+    const env = build({ stored: { [A]: [3, START - DAY] } });
+    env.goto('/watch', B);
+    env.state.path = '/';
+    env.state.video = null;
+    env.grow();
+    assert.equal(env.verdicts().hides(A), true);
+});
+
+test('mixes and playlists are never counted', () => {
+    const env = build();
+    env.visit();
+    for (const id of [`RD${A}`, 'PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf', 'WL']) env.look(id);
+    assert.equal(env.state.stored, null);
+    const slot = {};
+    env.watch(slot, B);
+    env.watch(slot, `RD${B}`);
+    env.show(slot);
+    env.wait();
+    assert.equal(env.count(B), 0, 'a slot that now holds a mix stops waiting for the video');
+});
+
+test('counts expire after 30 days with the switch off too', () => {
+    const minute = Math.floor(Date.now() / 60000);
+    const fresh = { [B]: [4, minute - 29 * DAY] };
+    const after = (settings, stored) => {
+        const writes = [];
+        loadDeclarations(['isPlainObject', 'expirePassedOverCounts'], {
+            appState: { settings },
+            storageReadJSON: () => stored,
+            storageWriteJSON: (key, value) => writes.push([key, { ...value }])
+        }).expirePassedOverCounts();
+        return writes;
+    };
+    assert.deepEqual(after({ hideVideosPassedOver: false }, { [A]: [9, minute - 31 * DAY], ...fresh, bad: null }), [[KEY, fresh]]);
+    assert.deepEqual(after({ hideVideosPassedOver: false }, fresh), [], 'nothing old, nothing written');
+    assert.deepEqual(after({ hideVideosPassedOver: false }, null), []);
+    assert.deepEqual(after({ hideVideosPassedOver: true }, { [A]: [9, 1] }), [], 'switched on, the feature does it');
 });
 
 test('a card scrolled past, a hidden tab and a slot reused in the meantime are not looks', () => {
@@ -251,7 +311,7 @@ test('moving any of Video Hider\'s number sliders goes over the open feed, once 
     t.mock.timers.enable({ apis: ['setTimeout'] });
     const hider = createHideVideosFromHomeFeature({ appState: { settings: {} } });
     let passes = 0;
-    hider._destroyed = false;
+    hider._initialized = true;
     hider._restoreRemovedVideoNodes = () => {};
     hider._processAllVideos = () => { passes += 1; };
     for (const id of ['hideVideosPassedOverVisits', 'hideVideosLowSignalMinViews', 'hideVideosLowSignalMinAgeDays', 'hideVideosUploadCadencePerDay']) {
@@ -264,7 +324,9 @@ test('moving any of Video Hider\'s number sliders goes over the open feed, once 
         t.mock.timers.tick(300);
         assert.equal(passes, 1, id);
     }
-    hider._destroyed = true;
+    // The runtime clears this after destroy(), and never set it on a Video
+    // Hider that was off from the start.
+    hider._initialized = false;
     hider._refilterSoon();
     t.mock.timers.tick(300);
     assert.equal(passes, 1, 'a switched-off Video Hider stays off');

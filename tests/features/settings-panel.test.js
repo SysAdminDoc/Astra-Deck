@@ -1814,10 +1814,11 @@ test('Hide Videos You Pass Over shows its counts in its own card and clears them
             settings.hideVideosPassedOver = false;
             runtime.updateAllToggleStates();
             assert.equal(box.hidden, false, 'counts left behind can still be cleared');
+            assert.deepEqual(shown(), ['3', '0'], 'nothing is kept off Home while it is off');
 
             saves = false;
             await clear.onclick();
-            assert.deepEqual(shown(), ['3', '3']);
+            assert.deepEqual(shown(), ['3', '0']);
             assert.match(toasts.at(-1).text, /wasn't saved/);
             saves = true;
 

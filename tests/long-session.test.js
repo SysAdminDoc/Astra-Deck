@@ -251,6 +251,34 @@ test('navigation transitions only run for URL changes and respect reduced motion
     assert.equal(harness.viewTransitionCount(), 2, 'the rejected transition should be attempted once');
 });
 
+test('navigation rules hear whether the page is new or only grew', () => {
+    const harness = createLongSessionHarness();
+    const { core } = harness;
+    core.configureNavigationRuntime({ navDebounce: 0 });
+    const heard = [];
+    core.addNavigateRule('page-kind', (_body, _isWatch, isNewPage) => heard.push(isNewPage));
+    const after = (type) => {
+        harness.document.dispatchEvent({ type });
+        harness.flushTimers();
+        return heard.at(-1);
+    };
+
+    assert.deepEqual(heard, [undefined], 'the first call is about the page as it is');
+    assert.equal(after('yt-page-data-updated'), false, 'a feed grew');
+    assert.equal(after('yt-navigate-finish'), true, 'the logo reloads Home at the same address');
+    assert.equal(after('yt-page-data-updated'), false);
+
+    harness.location.href = 'https://www.youtube.com/watch?v=bbbbbbbbbbb';
+    assert.equal(after('yt-page-data-updated'), true, 'the address changed');
+    harness.setReducedMotion(true);
+    harness.location.href = 'https://www.youtube.com/watch?v=ccccccccccc';
+    assert.equal(after('yt-page-data-updated'), true);
+    harness.setReducedMotion(false);
+    harness.setViewTransitionThrows(true);
+    harness.location.href = 'https://www.youtube.com/watch?v=ddddddddddd';
+    assert.equal(after('yt-page-data-updated'), true);
+});
+
 test('long-session route/mutation stress keeps observers and diagnostics bounded', () => {
     const harness = createLongSessionHarness();
     const { core } = harness;
