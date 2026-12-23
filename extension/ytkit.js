@@ -20573,7 +20573,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'watchTimeTracker',
             name: t('feature_watchTimeTracker_name', 'Watch Time Tracker'),
-            description: t('feature_watchTimeTracker_desc', 'Track your daily/weekly YouTube watch time with a stats widget in the settings panel'),
+            description: t('feature_watchTimeTracker_desc', 'Add up how long you watch videos. Today, the last 7 days and all time show right here, and you can reset them'),
             group: 'Watch Page',
             icon: 'timer',
             _storageKey: STORAGE_KEYS.watchTime,
@@ -20590,6 +20590,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _lastPersist: 0,
             _dirty: false,
             _flushHandler: null,
+            // The settings card's repaint, set while a card is showing the totals.
+            _onTotals: null,
             // Keep only this tab's unflushed contribution separately from the
             // shared ledger. Another tab may replace the cached ledger while
             // this tab is still inside its throttle window.
@@ -20599,8 +20601,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 return { days: {}, total: 0 };
             },
 
-            _applyPendingDelta(stats) {
-                const pending = this._pendingDelta;
+            _applyPendingDelta(stats, pending = this._pendingDelta) {
                 if (!pending.total) return stats;
                 const merged = {
                     ...stats,
@@ -20668,6 +20669,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     this._pendingDelta = this._emptyPendingDelta();
                     this._statsCache = null;
                     this._dirty = false;
+                    this._onTotals?.();
                     return;
                 }
                 // A normal storage event came from another tab. Rebase the
@@ -20676,6 +20678,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const sanitized = sanitizeWatchTimeStats(externalStats || { days: {}, total: 0 });
                 this._statsCache = this._applyPendingDelta(sanitized);
                 this._dirty = this._pendingDelta.total > 0;
+                this._onTotals?.();
             },
 
             _todayKey() {
@@ -20690,6 +20693,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     // Playback stopped — persist the accumulated delta now so
                     // the throttle window can't strand active-session minutes.
                     this._flushStats();
+                    this._onTotals?.();
                     return;
                 }
                 const now = Date.now();
@@ -20704,27 +20708,40 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     this._writeStats(stats);
                 }
                 this._lastTick = now;
+                this._onTotals?.();
             },
 
             _formatDuration(secs) {
                 return formatDuration(secs, { style: 'narrow', includeSeconds: false });
             },
 
-            // Called by settings panel to render stats
-            getStatsHtml() {
+            totals() {
                 const stats = this._getStats();
-                const today = stats.days[this._todayKey()] || 0;
-                // Last 7 days
-                const weekKeys = [];
+                let week = 0;
                 for (let i = 0; i < 7; i++) {
-                    const d = new Date(); d.setDate(d.getDate() - i);
-                    weekKeys.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+                    const day = new Date();
+                    day.setDate(day.getDate() - i);
+                    week += stats.days[formatLocalDateKey(day)] || 0;
                 }
-                const weekTotal = weekKeys.reduce((sum, k) => sum + (stats.days[k] || 0), 0);
-                return t('watchTimeStatsTpl', 'Today: {today} | This week: {week} | All time: {total}')
-                    .replace('{today}', () => this._formatDuration(today))
-                    .replace('{week}', () => this._formatDuration(weekTotal))
-                    .replace('{total}', () => this._formatDuration(stats.total || 0));
+                return { today: stats.days[this._todayKey()] || 0, week, total: stats.total || 0 };
+            },
+
+            _replaceStats(stats) {
+                const saved = StorageManager.setSync(this._storageKey, stats);
+                this._invalidateStatsCache(null, { discardPending: true });
+                return saved;
+            },
+
+            // Resolves to the undo, or null when the reset couldn't be saved.
+            async reset() {
+                const before = this._snapshotForSave(this._getStats());
+                const saved = await this._replaceStats({ days: {}, total: 0 });
+                if (saved?.ok === false) {
+                    this._replaceStats(before);
+                    return null;
+                }
+                // Whatever plays between the reset and the undo is kept.
+                return () => this._replaceStats(this._applyPendingDelta(before, this._getStats()));
             },
 
             init() {

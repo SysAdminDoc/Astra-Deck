@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Show the Watch Time totals
-  Why: The tracker records time and never displays it.
-  Evidence: `getStatsHtml()` at `extension/ytkit.js:20626` has no caller.
-  Touches: `extension/ytkit.js`, `extension/features/settings-panel/index.js`, 11 locales, a new test.
-  Acceptance: The setting's panel row shows today, the last 7 days and all time, updates while a video plays, and has a reset with undo.
-  Complexity: S
-
 - [ ] P1: Let people set Per-Channel Intro/Outro times on the watch page
   Why: The feature skips saved times, but nothing can save one.
   Evidence: `_setOffsets` at `extension/ytkit.js:36978-37070` has no caller, and the description names a menu that doesn't exist.

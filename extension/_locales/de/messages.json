@@ -5089,7 +5089,7 @@
     "message": "Wiedergabe-Fortschrittsanzeigen"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Tägliche/wöchentliche YouTube-Wiedergabezeit mit einem Statistik-Widget im Einstellungspanel verfolgen"
+    "message": "Zählt zusammen, wie lange du Videos ansiehst. Heute, die letzten 7 Tage und die Gesamtzeit stehen gleich hier, und du kannst sie zurücksetzen"
   },
   "feature_watchTimeTracker_name": {
     "message": "Wiedergabezeit-Tracker"
@@ -11017,8 +11017,11 @@
   "watchLaterScanning": {
     "message": "Wird gescannt…"
   },
-  "watchTimeStatsTpl": {
-    "message": "Heute: {today} | Diese Woche: {week} | Insgesamt: {total}"
+  "watchTimeResetDone": {
+    "message": "Wiedergabezeit zurückgesetzt"
+  },
+  "watchTimeWeek": {
+    "message": "Letzte 7 Tage"
   },
   "watchedVideosDim": {
     "message": "Abdunkeln (50 % Deckkraft)"

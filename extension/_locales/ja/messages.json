@@ -5089,7 +5089,7 @@
     "message": "視聴進捗インジケーター"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "日次/週次の YouTube 視聴時間を設定パネルのウィジェットで追跡"
+    "message": "動画を見た時間を合計します。今日、過去 7 日間、全期間の合計がここに表示され、リセットもできます"
   },
   "feature_watchTimeTracker_name": {
     "message": "視聴時間トラッカー"
@@ -11017,8 +11017,11 @@
   "watchLaterScanning": {
     "message": "スキャン中…"
   },
-  "watchTimeStatsTpl": {
-    "message": "今日: {today} | 今週: {week} | 合計: {total}"
+  "watchTimeResetDone": {
+    "message": "視聴時間をリセットしました"
+  },
+  "watchTimeWeek": {
+    "message": "過去 7 日間"
   },
   "watchedVideosDim": {
     "message": "薄く表示 (不透明度 50%)"

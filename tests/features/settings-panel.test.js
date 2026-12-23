@@ -1583,6 +1583,49 @@ test('an import and its Undo hand every imported list to the page, marked-watche
     });
 });
 
+test('Watch Time Tracker shows its totals in its own card, live, with a reset that can be undone', async (t) => {
+    const settings = { watchTimeTracker: true };
+    let counted = { today: 60, week: 600, total: 6000 };
+    const tracker = {
+        id: 'watchTimeTracker', name: 'Watch Time Tracker', group: 'Watch Page', type: 'checkbox',
+        totals: () => counted,
+        _formatDuration: (seconds) => `${seconds / 60}m`,
+        async reset() {
+            const before = counted;
+            counted = { today: 0, week: 0, total: 0 };
+            this._onTotals();
+            return () => { counted = before; this._onTotals(); };
+        }
+    };
+    const toasts = [];
+    const element = globalThis.Element;
+    globalThis.Element = class { static [Symbol.hasInstance](value) { return !!value?.tagName; } };
+    t.after(() => { if (element === undefined) delete globalThis.Element; else globalThis.Element = element; });
+    await buildRealPanel([tracker], settings, {
+        deps: { showToast: (text, _color, options) => toasts.push({ text, options }) },
+        async act(doc, runtime) {
+            const box = doc.querySelectorAll('.ytkit-feature-custom').find((node) => node.dataset.followsSetting === 'watchTimeTracker');
+            const shown = () => box.querySelectorAll('strong').map((node) => node.textContent);
+            assert.deepEqual(shown(), ['1m', '10m', '100m']);
+            assert.deepEqual(box.querySelectorAll('span').map((node) => node.textContent), ['Today', 'Last 7 days', 'All time']);
+
+            counted = { today: 120, week: 660, total: 6060 };
+            tracker._onTotals();
+            assert.deepEqual(shown(), ['2m', '11m', '101m'], 'a tick moves the open card');
+
+            await box.querySelectorAll('button').find((node) => node.textContent === 'Reset').onclick();
+            assert.deepEqual(shown(), ['0m', '0m', '0m']);
+            assert.equal(toasts.at(-1).text, 'Watch time reset');
+            toasts.at(-1).options.action.onClick();
+            assert.deepEqual(shown(), ['2m', '11m', '101m']);
+
+            settings.watchTimeTracker = false;
+            runtime.updateAllToggleStates();
+            assert.equal(box.hidden, true);
+        }
+    });
+});
+
 test('Settings Profiles draws its picker in its own card and keeps a refused name in the box', async (t) => {
     const settings = { settingsProfiles: true };
     const saved = new Map();

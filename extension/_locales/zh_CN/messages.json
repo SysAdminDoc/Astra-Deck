@@ -5089,7 +5089,7 @@
     "message": "观看进度指示器"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "在设置面板中使用统计小部件跟踪每日/每周 YouTube 观看时间"
+    "message": "统计你观看视频的时长。今天、最近 7 天和全部时长就显示在这里，也可以重置"
   },
   "feature_watchTimeTracker_name": {
     "message": "观看时间跟踪器"
@@ -11017,8 +11017,11 @@
   "watchLaterScanning": {
     "message": "正在扫描…"
   },
-  "watchTimeStatsTpl": {
-    "message": "今天：{today} | 本周：{week} | 累计：{total}"
+  "watchTimeResetDone": {
+    "message": "观看时长已重置"
+  },
+  "watchTimeWeek": {
+    "message": "最近 7 天"
   },
   "watchedVideosDim": {
     "message": "变暗（50% 不透明度）"

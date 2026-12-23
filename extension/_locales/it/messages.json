@@ -5089,7 +5089,7 @@
     "message": "Indicatori avanzamento visione"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Monitora il tempo di visione YouTube giornaliero/settimanale con un Widget statistiche nel pannello impostazioni"
+    "message": "Somma il tempo che passi a guardare video. Oggi, gli ultimi 7 giorni e il totale compaiono qui, e puoi azzerarli"
   },
   "feature_watchTimeTracker_name": {
     "message": "Tracker tempo di visione"
@@ -11017,8 +11017,11 @@
   "watchLaterScanning": {
     "message": "Scansione…"
   },
-  "watchTimeStatsTpl": {
-    "message": "Oggi: {today} | Questa settimana: {week} | In totale: {total}"
+  "watchTimeResetDone": {
+    "message": "Tempo di visione azzerato"
+  },
+  "watchTimeWeek": {
+    "message": "Ultimi 7 giorni"
   },
   "watchedVideosDim": {
     "message": "Attenua (opacità 50%)"

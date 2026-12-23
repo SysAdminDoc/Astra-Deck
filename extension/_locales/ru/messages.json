@@ -5089,7 +5089,7 @@
     "message": "Индикаторы прогресса просмотра"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Отслеживать ваше ежедневное/еженедельное время просмотра YouTube с виджетом статистики в панели настроек"
+    "message": "Считает, сколько времени вы смотрите видео. Сегодня, последние 7 дней и всё время показаны прямо здесь, и их можно сбросить"
   },
   "feature_watchTimeTracker_name": {
     "message": "Трекер времени просмотра"
@@ -11017,8 +11017,11 @@
   "watchLaterScanning": {
     "message": "Сканирование…"
   },
-  "watchTimeStatsTpl": {
-    "message": "Сегодня: {today} | За неделю: {week} | Всего: {total}"
+  "watchTimeResetDone": {
+    "message": "Время просмотра сброшено"
+  },
+  "watchTimeWeek": {
+    "message": "Последние 7 дней"
   },
   "watchedVideosDim": {
     "message": "Приглушить (непрозрачность 50 %)"

@@ -37,7 +37,7 @@ const MOVED = [
     [YTKIT, 'quickLinksRemovedTpl'], [YTKIT, 'quickLinksAddedTpl'], [YTKIT, 'quickLinksLimitNoteTpl'],
     [YTKIT, 'quickLinksUsageNoteTpl'], [YTKIT, 'quickLinksLimitToastTpl'],
     [YTKIT, 'sleepTimerSetAnnounceTpl', true], [YTKIT, 'sleepTimerExtendedAnnounceTpl', true],
-    [YTKIT, 'sleepTimerPresetAriaTpl', true], [YTKIT, 'watchTimeStatsTpl'], [YTKIT, 'chapterSkippedToastTpl'],
+    [YTKIT, 'sleepTimerPresetAriaTpl', true], [YTKIT, 'chapterSkippedToastTpl'],
     [YTKIT, 'playlistSearchFilteredCountTpl'], [YTKIT, 'playlistSearchItemCountTpl', true],
     [YTKIT, 'commentSearchMatchPositionTpl'], [YTKIT, 'commentSearchThreadPositionTpl'],
     [YTKIT, 'commentSearchThreadsReadyTpl'], [YTKIT, 'settingsProfileSavedTpl'],

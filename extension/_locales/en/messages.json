@@ -5114,7 +5114,7 @@
     "message": "Watch Progress Indicators"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Track your daily/weekly YouTube watch time with a stats widget in the settings panel"
+    "message": "Add up how long you watch videos. Today, the last 7 days and all time show right here, and you can reset them"
   },
   "feature_watchTimeTracker_name": {
     "message": "Watch Time Tracker"
@@ -11137,8 +11137,11 @@
   "watchLaterScanning": {
     "message": "Scanning…"
   },
-  "watchTimeStatsTpl": {
-    "message": "Today: {today} | This week: {week} | All time: {total}"
+  "watchTimeResetDone": {
+    "message": "Watch time reset"
+  },
+  "watchTimeWeek": {
+    "message": "Last 7 days"
   },
   "watchedVideosDim": {
     "message": "Dim (50% opacity)"

@@ -10,6 +10,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Local Summary now works with no AI model and no API key. When Chrome's built-in model isn't there and you haven't set up a provider, it picks key lines from the captions on your device, word for word, with timestamps you can click to jump to that moment. That covers Firefox and most userscript installs, where the button used to end in a missing key error.
 - Comment Draft Button. Type a few words in YouTube's comment or reply box, press Draft, and they come back written up as a comment you can edit or undo. It uses Chrome's built-in model on your device, or the AI provider you set up when there isn't one. It never presses Comment for you. Off by default, under Comments.
 - Settings Profiles has its controls now. Turn it on and its card lets you save your settings under a name, switch between saved ones, rename or delete them, and undo any of that. Switching takes effect right away with no reload. The description used to promise all this and there was nothing to click.
+- Watch Time Tracker shows what it counts. Its card in the settings panel lists today, the last 7 days and all time, moves while a video plays, and has a Reset you can undo. Until now it kept count and never showed you the number.
 
 ### Fixed
 - The language you pick in the popup now reaches YouTube itself. In Chrome it only changed the popup, and every button and panel Astra adds to the page stayed in the browser's language. Live chat follows it too.

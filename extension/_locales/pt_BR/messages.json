@@ -5089,7 +5089,7 @@
     "message": "Indicadores de Progresso de Exibição"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "Rastrear seu tempo de exibição diário/semanal no YouTube com um widget de estatísticas no painel de configurações"
+    "message": "Soma o tempo que você passa assistindo a vídeos. Hoje, os últimos 7 dias e o total aparecem aqui, e você pode zerá-los"
   },
   "feature_watchTimeTracker_name": {
     "message": "Rastreador de Tempo de Exibição"
@@ -11017,8 +11017,11 @@
   "watchLaterScanning": {
     "message": "Verificando…"
   },
-  "watchTimeStatsTpl": {
-    "message": "Hoje: {today} | Esta semana: {week} | Total: {total}"
+  "watchTimeResetDone": {
+    "message": "Tempo assistido zerado"
+  },
+  "watchTimeWeek": {
+    "message": "Últimos 7 dias"
   },
   "watchedVideosDim": {
     "message": "Esmaecer (50% de opacidade)"

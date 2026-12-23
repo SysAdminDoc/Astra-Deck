@@ -18,6 +18,16 @@ function loadCore() {
     return context.globalThis.YTKitCore;
 }
 
+test('a duration of nothing is written out, with or without Intl.DurationFormat', () => {
+    const { formatDuration } = loadCore();
+    const narrow = (seconds, options) => formatDuration(seconds, { style: 'narrow', locale: 'en', ...options });
+    assert.equal(narrow(0, { includeSeconds: false }), '0m');
+    assert.equal(narrow(30, { includeSeconds: false }), '0m');
+    assert.equal(narrow(0), '0s');
+    assert.equal(narrow(3600, { includeSeconds: false }), '1h');
+    assert.equal(formatDuration(0, { style: 'digital', locale: 'en' }), '0:00');
+});
+
 test('calendar-only YouTube dates remain on the authored local day', () => {
     const { parseYouTubeDate, formatAbsoluteYouTubeDate } = loadCore();
     const parsed = parseYouTubeDate('2026-07-14');

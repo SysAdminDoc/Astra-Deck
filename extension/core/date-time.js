@@ -231,7 +231,13 @@
         const IntlObject = typeof globalThis !== 'undefined' ? globalThis.Intl : null;
         if (typeof IntlObject?.DurationFormat === 'function') {
             try {
-                const formatted = new IntlObject.DurationFormat(options.locale, { style }).format(duration);
+                const units = Object.keys(duration);
+                const formatted = new IntlObject.DurationFormat(options.locale, {
+                    style,
+                    // The platform leaves out a unit worth zero, so "0m" came
+                    // back as an empty string.
+                    ...(style !== 'digital' && units.length === 1 ? { [`${units[0]}Display`]: 'always' } : {})
+                }).format(duration);
                 if (style === 'digital' && parts.hours === 0) {
                     const clock = formatted.split(':');
                     if (clock.length >= 3) clock.shift();

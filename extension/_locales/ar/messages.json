@@ -5089,7 +5089,7 @@
     "message": "مؤشرات تقدم المشاهدة"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "تتبع وقت مشاهدتك اليومي/الأسبوعي على YouTube مع عنصر إحصائيات في لوحة الإعدادات"
+    "message": "يجمع الوقت الذي تقضيه في مشاهدة الفيديوهات. يظهر هنا وقت اليوم وآخر 7 أيام والوقت الإجمالي، ويمكنك إعادة ضبطها"
   },
   "feature_watchTimeTracker_name": {
     "message": "متتبع وقت المشاهدة"
@@ -11017,8 +11017,11 @@
   "watchLaterScanning": {
     "message": "جارٍ الفحص…"
   },
-  "watchTimeStatsTpl": {
-    "message": "اليوم: {today} | هذا الأسبوع: {week} | الإجمالي: {total}"
+  "watchTimeResetDone": {
+    "message": "تمت إعادة ضبط وقت المشاهدة"
+  },
+  "watchTimeWeek": {
+    "message": "آخر 7 أيام"
   },
   "watchedVideosDim": {
     "message": "تعتيم (شفافية 50%)"

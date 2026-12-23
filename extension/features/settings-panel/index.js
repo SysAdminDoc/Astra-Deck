@@ -5638,9 +5638,9 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
 
         card.appendChild(featureMain);
 
-        const cardControls = f.id === 'settingsProfiles' ? buildProfileControls : f.render?.bind(f);
-        if (typeof cardControls === 'function') {
-            const custom = cardControls(f.id === 'settingsProfiles' ? f : card);
+        const buildControls = { settingsProfiles: buildProfileControls, watchTimeTracker: buildWatchTimeTotals }[f.id];
+        if (buildControls || typeof f.render === 'function') {
+            const custom = buildControls ? buildControls(f) : f.render(card);
             if (custom instanceof Element) {
                 custom.classList.add('ytkit-feature-custom');
                 card.appendChild(custom);
@@ -5808,9 +5808,53 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
     // Settings Profiles: the picker in the setting's own card, shown while it's
     // on. The feature in ytkit.js does the work and offers the undo; this only
     // draws it, and redraws when a setting moves (updateAllToggleStates).
+    const make = (tag, className, props = {}) => Object.assign(document.createElement(tag), { className }, props);
+    const button = (text, onClick) => make('button', 'ytkit-selector-health__btn', { type: 'button', textContent: text, onclick: onClick });
+
+    function buildWatchTimeTotals(tracker) {
+        const box = make('div', 'ytkit-profiles');
+        box.dataset.followsSetting = 'watchTimeTracker';
+        box.hidden = appState.settings.watchTimeTracker !== true;
+        const tiles = make('div', 'ytkit-selector-health__metrics');
+        const tile = (label) => {
+            const value = make('strong', '');
+            const node = make('div', 'ytkit-selector-health__metric');
+            node.append(value, make('span', '', { textContent: label }));
+            tiles.append(node);
+            return value;
+        };
+        const values = {
+            today: tile(t('relativeAgeToday', 'Today')),
+            week: tile(t('watchTimeWeek', 'Last 7 days')),
+            total: tile(t('whaStatAllTime', 'All time'))
+        };
+        const refresh = () => {
+            const totals = tracker.totals();
+            for (const [span, node] of Object.entries(values)) {
+                const text = tracker._formatDuration(totals[span]);
+                if (node.textContent !== text) node.textContent = text;
+            }
+        };
+        const actions = make('div', 'ytkit-selector-health__actions');
+        actions.append(button(t('commonReset', 'Reset'), async () => {
+            const undo = await tracker.reset();
+            if (!undo) {
+                showToast(t('videoHiderImportedRulesSaveFailed', "That change wasn't saved. Try again."), '#ef4444');
+                return;
+            }
+            showToast(t('watchTimeResetDone', 'Watch time reset'), '#22c55e', {
+                duration: 8,
+                action: { text: t('toastActionUndo', 'Undo'), onClick: undo }
+            });
+        }));
+        box.append(tiles, actions);
+        tracker._onTotals = refresh;
+        box._ytkitRefresh = refresh;
+        refresh();
+        return box;
+    }
+
     function buildProfileControls(profiles) {
-        const make = (tag, className, props = {}) => Object.assign(document.createElement(tag), { className }, props);
-        const button = (text, onClick) => make('button', 'ytkit-selector-health__btn', { type: 'button', textContent: text, onclick: onClick });
         const box = make('div', 'ytkit-profiles');
         box.dataset.followsSetting = 'settingsProfiles';
         box.hidden = appState.settings.settingsProfiles !== true;

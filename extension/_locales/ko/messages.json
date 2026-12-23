@@ -5089,7 +5089,7 @@
     "message": "시청 진행 표시기"
   },
   "feature_watchTimeTracker_desc": {
-    "message": "설정 패널의 통계 위젯으로 일간/주간 YouTube 시청 시간 추적"
+    "message": "동영상을 본 시간을 더합니다. 오늘, 최근 7일, 전체 시간이 바로 여기에 표시되며 초기화할 수 있습니다"
   },
   "feature_watchTimeTracker_name": {
     "message": "시청 시간 추적기"
@@ -11017,8 +11017,11 @@
   "watchLaterScanning": {
     "message": "검색 중…"
   },
-  "watchTimeStatsTpl": {
-    "message": "오늘: {today} | 이번 주: {week} | 전체: {total}"
+  "watchTimeResetDone": {
+    "message": "시청 시간을 초기화했습니다"
+  },
+  "watchTimeWeek": {
+    "message": "최근 7일"
   },
   "watchedVideosDim": {
     "message": "흐리게 (불투명도 50%)"
