@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "recordedAt": "2026-12-23",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 288,
+  "inlineOnlyFeatureIdCount": 289,
   "featureModuleCount": 51,
   "inlineOnlyFeatureIds": [
     "abLoop",
@@ -97,6 +97,7 @@
     "dualSubtitleLanguage",
     "dwBreakIntervalMin",
     "dwDailyCapMin",
+    "dwDimPage",
     "enableHandleRevealer",
     "expandVideoWidth",
     "featureDisableFeed",

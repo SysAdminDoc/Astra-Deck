@@ -3376,6 +3376,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "屏幕使用时间, 时间限制, 每日上限"
   },
+  "feature_dwDimPage_desc": {
+    "message": "在休息或达到上限前的最后五分钟里逐步调暗视频和页面，让提醒不会突然出现。文字仍然清晰易读。"
+  },
+  "feature_dwDimPage_name": {
+    "message": "提醒前逐渐调暗 YouTube"
+  },
+  "feature_dwDimPage_search": {
+    "message": "调暗屏幕, 渐进提醒, 温和提醒"
+  },
   "feature_elementZapper_desc": {
     "message": "点击某个分区、面板或推广内容即可隐藏，并持续隐藏。"
   },

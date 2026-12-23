@@ -3376,6 +3376,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "وقت الشاشة، حد زمني، حد يومي"
   },
+  "feature_dwDimPage_desc": {
+    "message": "يعتّم الفيديو والصفحة على خطوات صغيرة خلال آخر خمس دقائق قبل الاستراحة أو بلوغ الحد، حتى لا يأتي التذكير فجأة. يبقى النص سهل القراءة."
+  },
+  "feature_dwDimPage_name": {
+    "message": "تعتيم YouTube قبل التذكير"
+  },
+  "feature_dwDimPage_search": {
+    "message": "تعتيم الشاشة, تذكير تدريجي, تذكير لطيف"
+  },
   "feature_elementZapper_desc": {
     "message": "انقر على رف أو لوحة أو إعلان لإخفائه، ويبقى مخفياً."
   },

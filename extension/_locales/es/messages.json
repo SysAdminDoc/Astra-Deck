@@ -3376,6 +3376,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "tiempo de pantalla, límite de tiempo, tope diario"
   },
+  "feature_dwDimPage_desc": {
+    "message": "Oscurece el video y la página poco a poco durante los cinco minutos previos a un descanso o a un límite, para que el aviso no llegue de golpe. El texto se sigue leyendo bien."
+  },
+  "feature_dwDimPage_name": {
+    "message": "Oscurecer YouTube antes de un aviso"
+  },
+  "feature_dwDimPage_search": {
+    "message": "oscurecer pantalla, aviso gradual, recordatorio suave"
+  },
   "feature_elementZapper_desc": {
     "message": "Haz clic en un estante, panel o promoción para ocultarlo y que siga oculto."
   },

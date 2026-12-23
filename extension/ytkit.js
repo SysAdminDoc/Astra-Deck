@@ -5046,6 +5046,7 @@ const STORAGE_KEYS = Object.freeze({
             digitalWellbeing: false,
             dwBreakIntervalMin: 30,          // 0 = off
             dwDailyCapMin: 0,                // 0 = off
+            dwDimPage: false,
             dwWatchTimeToday: { date: '', seconds: 0 },
             shortsDailyLimitMin: 0,           // 0 = off
             shortsDailyLimitMode: 'hard',     // hard | snooze
@@ -28392,6 +28393,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 { value: 'hard', label: t('shortsDailyLimitMode_hard', 'Hard block') },
                 { value: 'snooze', label: t('shortsDailyLimitMode_snooze', 'Snooze 5 minutes') }
             ],
+            init() {},
+            destroy() {}
+        },
+        {
+            // Read on every tick of the parent's timer.
+            id: 'dwDimPage',
+            name: t('feature_dwDimPage_name', 'Dim YouTube Before a Reminder'),
+            description: t('feature_dwDimPage_desc', 'Darkens the video and the page in small steps over the last five minutes before a break or a limit, so the reminder doesn\'t come out of nowhere. Text stays easy to read.'),
+            group: 'Advanced',
+            icon: 'moon',
+            isSubFeature: true,
+            parentId: 'digitalWellbeing',
             init() {},
             destroy() {}
         },

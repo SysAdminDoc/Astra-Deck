@@ -7,6 +7,14 @@
     // playback timer, break-reminder overlay, daily-cap overlay, Shorts
     // budget overlay, and local day rollover handling; ytkit.js keeps the
     // legacy inline object as a compatibility fallback for the base timer.
+    // The dimming before a reminder follows the "Can't Stop" study, where
+    // friction that builds up slowly kept its ratings longer than pop-ups.
+
+    const SNOOZE_MS = 5 * 60 * 1000;
+    // Seconds before a break or a limit at which the page starts to dim, and in
+    // how many steps. Short intervals use their second half.
+    const DIM_LEAD = 5 * 60;
+    const DIM_STEPS = 5;
 
     function createDigitalWellbeingFeature(deps = {}) {
         const {
@@ -49,6 +57,8 @@
             _lastTodayKey: null,
             _capDismissKey: 'ytkit_dw_cap_dismissed_date',
 
+            _dim: null,
+
             _todayKey() {
                 const now = new Date();
                 const year = now.getFullYear();
@@ -81,17 +91,30 @@
                 const raw = appState.settings.dwWatchTimeToday || { date: '', seconds: 0 };
                 const today = this._todayKey();
                 if (raw.date !== today) return { date: today, seconds: 0 };
-                return { date: today, seconds: raw.seconds || 0 };
+                const persisted = { date: today, seconds: raw.seconds || 0 };
+                if (raw.snoozeUntil > 0) persisted.snoozeUntil = raw.snoozeUntil;
+                return persisted;
             },
             _loadToday() {
                 const persisted = this._persistedToday();
                 return { date: persisted.date, seconds: persisted.seconds + this._pendingSeconds };
             },
+            // Milliseconds left of the daily limit's snooze. More than a whole
+            // snooze means the clock was set back, so it counts as over.
+            _capSnoozeLeft() {
+                const left = (this._persistedToday().snoozeUntil || 0) - Date.now();
+                return left > 0 && left <= SNOOZE_MS ? left : 0;
+            },
+            _snoozeCap() {
+                this._mergeToday(Date.now() + SNOOZE_MS);
+            },
             _flushToday() {
-                if (!this._pendingSeconds) return;
-                // Re-read before writing: another tab's flush may have landed
-                // since this tab last looked, and its seconds must survive.
+                if (this._pendingSeconds) this._mergeToday();
+            },
+            _mergeToday(snoozeUntil = this._persistedToday().snoozeUntil) {
+                // Read again first, so another tab's seconds survive.
                 const merged = this._loadToday();
+                if (snoozeUntil) merged.snoozeUntil = snoozeUntil;
                 this._pendingSeconds = 0;
                 this._saveToday(merged);
             },
@@ -187,7 +210,7 @@
                         : t('dwShortsLeaveButton', 'Leave Shorts'),
                     resumeAfterDismiss: snoozable,
                     onAction: snoozable
-                        ? () => this._setShortsSnooze(Date.now() + 5 * 60 * 1000)
+                        ? () => this._setShortsSnooze(Date.now() + SNOOZE_MS)
                         : leaveShorts
                 });
                 return true;
@@ -225,9 +248,10 @@
                 this._clearOverlay();
                 const video = this._activeVideo();
                 const locked = options.locked === true;
-                const resumeAfterDismiss = kind === 'break' && video && !video.paused
-                    || (options.resumeAfterDismiss === true && video && !video.paused);
-                if (video && !video.paused) video.pause();
+                const wasPlaying = !!video && !video.paused;
+                let resumeAfterDismiss = kind === 'break' && wasPlaying
+                    || (options.resumeAfterDismiss === true && wasPlaying);
+                if (wasPlaying) video.pause();
                 const titleText = options.title || (kind === 'break' ? 'Take a Break' : 'Daily Limit Reached');
                 const messageText = options.message || '';
                 const badgeText = options.badge || (kind === 'break' ? 'Break Reminder' : 'Daily Watch Limit');
@@ -284,7 +308,10 @@
 
                 o.setAttribute('aria-labelledby', title.id);
                 o.setAttribute('aria-describedby', body.id);
-                card.append(topRow, iconWrap, title, body, hint, button);
+                const actions = document.createElement('div');
+                actions.className = 'ytkit-wellbeing-actions';
+                actions.append(button);
+                card.append(topRow, iconWrap, title, body, hint, actions);
                 o.appendChild(card);
                 const previouslyFocused = document.activeElement;
                 // Duck-typed rather than `instanceof HTMLElement`: this module
@@ -294,7 +321,7 @@
                 document.body.appendChild(o);
                 this._overlay = o;
 
-                const dismissOverlay = () => {
+                const dismissOverlay = (after = options.onDismiss) => {
                     this._clearOverlay();
                     if (resumeAfterDismiss && video && video.paused) {
                         try {
@@ -306,8 +333,19 @@
                             DebugManager.log('DigitalWellbeing', `Resume failed: ${error?.message || 'playback was blocked'}`);
                         }
                     }
-                    options.onDismiss?.();
+                    after?.();
                 };
+                if (options.onSnooze) {
+                    const snooze = document.createElement('button');
+                    snooze.type = 'button';
+                    snooze.className = 'ytkit-wellbeing-btn ytkit-wellbeing-btn--quiet';
+                    snooze.textContent = t('dwShortsSnoozeButton', 'Snooze 5 Minutes');
+                    snooze.addEventListener('click', () => {
+                        resumeAfterDismiss = wasPlaying;
+                        dismissOverlay(options.onSnooze);
+                    });
+                    actions.append(snooze);
+                }
 
                 const runAction = () => {
                     const result = typeof options.onAction === 'function' ? options.onAction() : undefined;
@@ -349,6 +387,50 @@
             },
 
             _tick() {
+                this._count();
+                this._setDim(this._dimStep());
+            },
+
+            // How far into the run-up to the nearest break or limit this is,
+            // from 0 (nowhere near) to DIM_STEPS. Only while something plays.
+            _dimStep() {
+                if (appState.settings.dwDimPage !== true || this._overlay || document.hidden) return 0;
+                const video = this._activeVideo();
+                if (!video || video.paused) return 0;
+                const step = (left, whole) => {
+                    const lead = Math.min(DIM_LEAD, whole / 2);
+                    if (left >= lead) return 0;
+                    return Math.min(DIM_STEPS, 1 + Math.floor((lead - left) / lead * DIM_STEPS));
+                };
+                const seconds = (key) => (parseInt(appState.settings[key]) || 0) * 60;
+                // Snoozed, the run-up is to the end of the snooze.
+                const near = (limit, watched, snoozeLeft) => {
+                    if (limit <= 0) return 0;
+                    return snoozeLeft > 0 ? step(snoozeLeft / 1000, SNOOZE_MS / 1000) : step(limit - watched, limit);
+                };
+                const watched = this._loadToday().seconds;
+                const steps = [near(seconds('dwBreakIntervalMin'), watched - this._sessionStart, 0)];
+                if (this._getCapDismissDate() !== this._todayKey()) {
+                    steps.push(near(seconds('dwDailyCapMin'), watched, this._capSnoozeLeft()));
+                }
+                if (this._isShortsRoute()) {
+                    const shorts = this._loadShortsToday();
+                    steps.push(near(seconds('shortsDailyLimitMin'), shorts.seconds, shorts.snoozeUntil - Date.now()));
+                }
+                return Math.max(...steps);
+            },
+
+            // Back to 0 first, so the page fades up, and gone a tick later.
+            _setDim(step) {
+                const next = step || (this._dim ? 0 : null);
+                if (next === this._dim) return;
+                this._dim = next;
+                const root = document.documentElement;
+                if (next === null) root?.removeAttribute('data-ytkit-wind-down');
+                else root?.setAttribute('data-ytkit-wind-down', String(next));
+            },
+
+            _count() {
                 const shortsActive = this._isShortsRoute();
                 if (!shortsActive) {
                     this._flushShortsToday();
@@ -401,7 +483,7 @@
                 const todayKey = this._todayKey();
                 const capDismissedDate = this._getCapDismissDate();
                 if (dailyCap > 0 && today.seconds >= dailyCap) {
-                    if (!this._overlay && capDismissedDate !== todayKey) {
+                    if (!this._overlay && capDismissedDate !== todayKey && !this._capSnoozeLeft()) {
                         const minutes = this._formatMinutes(today.seconds / 60);
                         this._showOverlay('cap', {
                             title: t('dwDailyLimitTitle', 'Daily Limit Reached'),
@@ -412,7 +494,8 @@
                                 .replace('{minutes}', () => minutes),
                             hint: t('dwDailyLimitHint', 'Dismissing this reminder will keep it quiet until your next local day starts.'),
                             buttonText: t('dwDailyLimitDismissButton', 'Dismiss Until Tomorrow'),
-                            onDismiss: () => this._setCapDismissDate(todayKey)
+                            onDismiss: () => this._setCapDismissDate(todayKey),
+                            onSnooze: () => this._snoozeCap()
                         });
                         return;
                     }
@@ -540,6 +623,11 @@
                         line-height: 1.55;
                         text-wrap: pretty;
                     }
+                    .ytkit-wellbeing-actions {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 10px;
+                    }
                     .ytkit-wellbeing-btn {
                         appearance: none;
                         -webkit-appearance: none;
@@ -560,6 +648,11 @@
                         border-color: rgba(251,191,36,0.18);
                         background: linear-gradient(135deg, #fbbf24, #fde68a);
                         color: #1f140f;
+                    }
+                    .ytkit-wellbeing-card[data-kind] .ytkit-wellbeing-btn--quiet {
+                        border-color: rgba(255,255,255,0.18);
+                        background: rgba(255,255,255,0.08);
+                        color: #f8fafc;
                     }
                     .ytkit-wellbeing-btn:hover {
                         transform: translateY(-1px);
@@ -585,6 +678,33 @@
                             justify-content: center;
                         }
                     }
+                    /* The run-up to a reminder. The video and the thumbnails
+                       carry it; the page itself stops at a fifth, where
+                       YouTube's grey text is still 4.6:1 in both themes. */
+                    html[data-ytkit-wind-down] { --ytkit-wind-down: 0; }
+                    html[data-ytkit-wind-down="1"] { --ytkit-wind-down: 1; }
+                    html[data-ytkit-wind-down="2"] { --ytkit-wind-down: 2; }
+                    html[data-ytkit-wind-down="3"] { --ytkit-wind-down: 3; }
+                    html[data-ytkit-wind-down="4"] { --ytkit-wind-down: 4; }
+                    html[data-ytkit-wind-down="5"] { --ytkit-wind-down: 5; }
+                    html[data-ytkit-wind-down] body::after,
+                    html[data-ytkit-wind-down] .html5-video-player::before {
+                        content: ''; position: fixed; inset: 0; z-index: 2147480000;
+                        pointer-events: none; forced-color-adjust: none;
+                        background: rgba(0,0,0,calc(var(--ytkit-wind-down) * 0.04));
+                        transition: background-color 800ms linear;
+                    }
+                    html[data-ytkit-wind-down] .html5-video-player::before {
+                        position: absolute; z-index: 11;
+                        background: rgba(0,0,0,calc(var(--ytkit-wind-down) * 0.12));
+                    }
+                    html[data-ytkit-wind-down] :is(yt-image, yt-thumbnail-view-model, ytd-thumbnail) img {
+                        opacity: calc(1 - var(--ytkit-wind-down) * 0.1);
+                        transition: opacity 800ms linear;
+                    }
+                    @media (forced-colors: active), (prefers-contrast: more) {
+                        html[data-ytkit-wind-down] body::after { display: none; }
+                    }
                     @media (prefers-reduced-motion: reduce) {
                         .ytkit-wellbeing-overlay { animation: none; }
                         .ytkit-wellbeing-btn { transition: none; }
@@ -607,6 +727,8 @@
             destroy() {
                 if (this._timer) clearInterval(this._timer);
                 this._timer = null;
+                if (this._dim !== null) document.documentElement?.removeAttribute('data-ytkit-wind-down');
+                this._dim = null;
                 // Flush any counted but unsaved watch time
                 this._flushToday();
                 this._flushShortsToday();

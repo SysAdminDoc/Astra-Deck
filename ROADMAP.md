@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Later (P3)
 
-- [ ] P3: Add a Wellbeing reminder that builds up slowly
-  Why: Pop-ups lose their effect quickly.
-  Evidence: The "Can't Stop" study (104 people, 7 days) found gradual visual friction held its ratings longest. `extension/features/digital-wellbeing/index.js:395-432` has pop-ups only.
-  Touches: `extension/features/digital-wellbeing/index.js`, `extension/core/settings-schema.js`, 11 locales.
-  Acceptance: An optional style dims the page in steps as the break or daily cap nears, never below readable contrast. The daily cap gains a short snooze.
-  Complexity: M
-
 - [ ] P3: Captions: skip auto-generated ones, and shift late ones
   Why: Some viewers want real captions or none, and badly timed ones can't be fixed.
   Evidence: Auto-generated detection already exists (`extension/features/subtitles/index.js:132`). No timing offset exists.

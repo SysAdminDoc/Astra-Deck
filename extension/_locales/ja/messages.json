@@ -3376,6 +3376,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "スクリーンタイム, 時間制限, 1日の制限"
   },
+  "feature_dwDimPage_desc": {
+    "message": "休憩や上限までの最後の5分間、動画とページを少しずつ暗くして、リマインダーが突然出ないようにします。文字は読みやすいままです。"
+  },
+  "feature_dwDimPage_name": {
+    "message": "リマインダーの前に YouTube を暗くする"
+  },
+  "feature_dwDimPage_search": {
+    "message": "画面を暗く, 徐々に知らせる, やさしいリマインダー"
+  },
   "feature_elementZapper_desc": {
     "message": "棚、パネル、プロモーションをクリックして非表示にし、以後も非表示のままにします。"
   },

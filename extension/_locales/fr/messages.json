@@ -3376,6 +3376,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "temps d'écran, limite de temps, plafond quotidien"
   },
+  "feature_dwDimPage_desc": {
+    "message": "Assombrit la vidéo et la page par petites étapes pendant les cinq dernières minutes avant une pause ou une limite, pour que le rappel ne tombe pas sans prévenir. Le texte reste bien lisible."
+  },
+  "feature_dwDimPage_name": {
+    "message": "Assombrir YouTube avant un rappel"
+  },
+  "feature_dwDimPage_search": {
+    "message": "assombrir l'écran, rappel progressif, rappel en douceur"
+  },
   "feature_elementZapper_desc": {
     "message": "Cliquez sur une section, un panneau ou une promo pour le masquer, et le garder masqué."
   },

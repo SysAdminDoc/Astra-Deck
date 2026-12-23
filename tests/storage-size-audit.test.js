@@ -159,7 +159,7 @@ test('typical local payload is not storage.sync eligible', () => {
     // Restore Deleted Video Titles adds 27 for its toggle, off by default.
     // Stop Shorts Looping, Hide Shorts Shop Stickers, and Hide Recommendation
     // "New" Badges add 89 bytes for their three default-off toggles.
-    assert.equal(assessment.totalBytes, 187582);
+    assert.equal(assessment.totalBytes, 187600);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

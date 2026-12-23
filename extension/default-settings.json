@@ -393,6 +393,7 @@
   "digitalWellbeing": false,
   "dwBreakIntervalMin": 30,
   "dwDailyCapMin": 0,
+  "dwDimPage": false,
   "dwWatchTimeToday": {
     "date": "",
     "seconds": 0

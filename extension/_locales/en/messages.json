@@ -3393,6 +3393,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "screen time, time limit, daily cap"
   },
+  "feature_dwDimPage_desc": {
+    "message": "Darkens the video and the page in small steps over the last five minutes before a break or a limit, so the reminder doesn't come out of nowhere. Text stays easy to read."
+  },
+  "feature_dwDimPage_name": {
+    "message": "Dim YouTube Before a Reminder"
+  },
+  "feature_dwDimPage_search": {
+    "message": "darken screen, fade out, gradual reminder, wind down, grayscale, less jarring break reminder"
+  },
   "feature_elementZapper_desc": {
     "message": "Click a shelf, panel, or promo to hide it, and keep hiding it."
   },

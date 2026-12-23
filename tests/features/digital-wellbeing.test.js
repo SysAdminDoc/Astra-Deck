@@ -331,13 +331,14 @@ test('every word on the three cards comes from the language files', (t) => {
         })(feature._overlay);
         return words;
     };
-    const check = (label, settings, show) => {
+    // The daily limit has a second button, its snooze.
+    const check = (label, settings, show, count = 6) => {
         env.video.paused = false;
         const { feature } = build({ settings, t: translated });
         show(feature);
         assert.ok(feature._overlay, `${label} opened`);
         const words = wordsOn(feature);
-        assert.equal(words.length, 6, `${label}: label, badge, title, message, hint and button`);
+        assert.equal(words.length, count, `${label}: label, badge, title, message, hint and button`);
         assert.deepEqual(words.filter((text) => !/^\[\w+\]$/.test(text)), [], label);
         feature._clearOverlay();
     };
@@ -353,7 +354,7 @@ test('every word on the three cards comes from the language files', (t) => {
     check('daily cap', { dwDailyCapMin: 1 }, (feature) => {
         feature._pendingSeconds = 60;
         feature._tick();
-    });
+    }, 7);
 });
 
 test('one minute of Shorts reads as one minute', (t) => {
@@ -573,4 +574,128 @@ test('destroy flushes counted seconds rather than dropping them', (t) => {
 
     assert.equal(settings.dwWatchTimeToday?.seconds, 11,
         'closing the tab must not lose the time already counted');
+});
+
+test('snoozing the daily limit plays on for five minutes, then it is back', (t) => {
+    const env = overlayEnvironment(t, { paused: false });
+    const realNow = Date.now;
+    t.after(() => { Date.now = realNow; });
+    let clock = new Date(2026, 11, 23, 12, 0, 0).getTime();
+    Date.now = () => clock;
+    const settings = { dwDailyCapMin: 1 };
+    const { feature, store } = build({ settings });
+    feature._pendingSeconds = 60;
+    feature._tick();
+    const [dismiss, snooze] = feature._overlay.querySelectorAll('button');
+    assert.equal(dismiss.textContent, 'Dismiss Until Tomorrow');
+    assert.equal(snooze.textContent, 'Snooze 5 Minutes');
+    assert.equal(env.video.paused, true);
+
+    snooze.dispatchEvent({ type: 'click' });
+    assert.equal(feature._overlay, null);
+    assert.equal(env.video.paused, false, 'the video goes on');
+    assert.deepEqual(store, {}, 'nothing says "not again today"');
+    const { snoozeUntil } = settings.dwWatchTimeToday;
+    assert.equal(snoozeUntil, clock + 5 * 60 * 1000);
+
+    clock += 5 * 60 * 1000 - 1000;
+    for (let i = 0; i < 40; i += 1) feature._tick();
+    assert.equal(feature._overlay, null);
+    assert.equal(settings.dwWatchTimeToday.snoozeUntil, snoozeUntil, 'saving the watch time keeps the snooze, for the other tabs');
+    clock += 1000;
+    feature._tick();
+    assert.equal(feature._overlay?.dataset.kind, 'cap');
+    feature._clearOverlay();
+
+    // A clock set back an hour must not turn five minutes into 65.
+    clock -= 60 * 60 * 1000;
+    env.video.paused = false;
+    feature._tick();
+    assert.equal(feature._overlay?.dataset.kind, 'cap');
+    feature._clearOverlay();
+});
+
+test('the page dims in five steps before a break, and clears with it', (t) => {
+    const env = overlayEnvironment(t, { paused: false });
+    const settings = { dwBreakIntervalMin: 20, dwDimPage: true };
+    const { feature } = build({ settings });
+    const root = env.documentRef.documentElement;
+    const shown = () => root.getAttribute('data-ytkit-wind-down');
+    // Seconds of this session watched after the tick.
+    const at = (seconds) => {
+        settings.dwWatchTimeToday = undefined;
+        feature._sessionStart = 1;
+        feature._pendingSeconds = seconds;
+        feature._tick();
+        return shown();
+    };
+    assert.equal(at(14 * 60), null);
+    assert.equal(at(15 * 60 + 1), '1');
+    assert.equal(at(16 * 60 + 1), '2');
+    assert.equal(at(17 * 60 + 1), '3');
+    assert.equal(at(18 * 60 + 1), '4');
+    assert.equal(at(19 * 60 + 1), '5');
+
+    env.video.paused = true;
+    feature._tick();
+    assert.equal(shown(), '0', 'fades up while paused');
+    feature._tick();
+    assert.equal(shown(), null, 'and leaves nothing behind');
+    env.video.paused = false;
+    assert.equal(at(19 * 60 + 30), '5');
+
+    assert.equal(at(20 * 60), '0', 'the reminder is up');
+    assert.equal(feature._overlay.dataset.kind, 'break');
+    feature._clearOverlay();
+    env.video.paused = false;
+    feature._tick();
+    assert.equal(shown(), null, 'a new session starts bright');
+
+    assert.equal(at(19 * 60 + 30), '5');
+    settings.dwDimPage = false;
+    feature._tick();
+    feature._tick();
+    assert.equal(shown(), null);
+});
+
+test('the nearest limit decides the dimming, and a dismissed one does not count', (t) => {
+    const env = overlayEnvironment(t, { paused: false });
+    const settings = { dwBreakIntervalMin: 0, dwDailyCapMin: 60, dwDimPage: true };
+    const { feature, store } = build({ settings });
+    const root = env.documentRef.documentElement;
+    const at = (seconds) => {
+        settings.dwWatchTimeToday = undefined;
+        feature._pendingSeconds = seconds;
+        feature._tick();
+        return root.getAttribute('data-ytkit-wind-down');
+    };
+    assert.equal(at(57 * 60 + 1), '3');
+    // An interval of five minutes dims over its second half only.
+    settings.dwBreakIntervalMin = 5;
+    feature._sessionStart = 57 * 60;
+    assert.equal(at(57 * 60 + 100), '4', 'the daily limit is nearer');
+    assert.equal(at(57 * 60 + 140), '5');
+    store.ytkit_dw_cap_dismissed_date = feature._todayKey();
+    assert.equal(at(57 * 60 + 100), '0');
+    assert.equal(at(57 * 60 + 160), '1');
+    feature.destroy();
+    assert.equal(root.getAttribute('data-ytkit-wind-down'), null);
+});
+
+test('text on a fully dimmed page keeps 4.5:1 in both themes', (t) => {
+    t.after(stubEnvironment(t).restore);
+    const { feature, styles } = build();
+    feature.init();
+    feature.destroy();
+    const [, perStep] = /body::after,[\s\S]*?rgba\(0,0,0,calc\(var\(--ytkit-wind-down\) \* ([\d.]+)\)\)/.exec(styles[0].css);
+    const luminance = (hex) => [1, 3, 5].map((at) => {
+        const value = parseInt(hex.slice(at, at + 2), 16) * (1 - 5 * Number(perStep)) / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+    // YouTube's quiet text and link colors on its page and card grounds.
+    for (const [text, ground] of [['#aaaaaa', '#0f0f0f'], ['#aaaaaa', '#272727'], ['#3ea6ff', '#0f0f0f'], ['#606060', '#ffffff'], ['#606060', '#f2f2f2'], ['#065fd4', '#ffffff']]) {
+        const [light, dark] = [luminance(text), luminance(ground)].sort((a, b) => b - a);
+        const ratio = (light + 0.05) / (dark + 0.05);
+        assert.ok(ratio >= 4.5, `${text} on ${ground}: ${ratio.toFixed(2)}`);
+    }
 });

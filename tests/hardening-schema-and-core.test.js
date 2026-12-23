@@ -135,11 +135,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Hide Shorts on Home 521, Hide Shorts in Subscriptions 522, Hide Shorts in Search 523, Hide Shorts Beside Videos 524, Hide Shorts on Channel Pages 525,
     // Play Segments You Rewind Into 526, Resume a Moment Early 527,
     // Classic Sidebar 528, Sidebar Channels A to Z 529,
-    // Profile Switch in the Top Bar 530, the pair it shows 531.
+    // Profile Switch in the Top Bar 530, the pair it shows 531,
+    // Dim YouTube Before a Reminder 532.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 531,
-        'SETTINGS_SCHEMA must cover all 531 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 532,
+        'SETTINGS_SCHEMA must cover all 532 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

@@ -3376,6 +3376,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "스크린 타임, 시간 제한, 일일 한도"
   },
+  "feature_dwDimPage_desc": {
+    "message": "휴식이나 한도에 이르기 전 마지막 5분 동안 동영상과 페이지를 조금씩 어둡게 해서 알림이 갑자기 뜨지 않게 합니다. 글자는 계속 잘 읽힙니다."
+  },
+  "feature_dwDimPage_name": {
+    "message": "알림 전에 YouTube 어둡게"
+  },
+  "feature_dwDimPage_search": {
+    "message": "화면 어둡게, 점진적 알림, 부드러운 알림"
+  },
   "feature_elementZapper_desc": {
     "message": "선반, 패널, 프로모션을 클릭해 숨기면 계속 숨겨진 상태로 유지됩니다."
   },

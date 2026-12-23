@@ -3376,6 +3376,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "Bildschirmzeit, Zeitlimit, Tageslimit"
   },
+  "feature_dwDimPage_desc": {
+    "message": "Dunkelt Video und Seite in den letzten fünf Minuten vor einer Pause oder einem Limit in kleinen Schritten ab, damit die Erinnerung nicht aus dem Nichts kommt. Text bleibt gut lesbar."
+  },
+  "feature_dwDimPage_name": {
+    "message": "YouTube vor einer Erinnerung abdunkeln"
+  },
+  "feature_dwDimPage_search": {
+    "message": "Bildschirm abdunkeln, langsam ausblenden, sanfte Erinnerung"
+  },
   "feature_elementZapper_desc": {
     "message": "Klicke auf ein Regal, Panel oder eine Werbung, um sie auszublenden, und halte sie dauerhaft ausgeblendet."
   },

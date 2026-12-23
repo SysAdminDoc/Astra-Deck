@@ -18580,6 +18580,9 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 'use strict';
 (() => {
 	'use strict';
+	const SNOOZE_MS = 5 * 60 * 1000;
+	const DIM_LEAD = 5 * 60;
+	const DIM_STEPS = 5;
 	function createDigitalWellbeingFeature(deps = {}) {
 		const {
 			appState = { settings: {} },
@@ -18605,6 +18608,7 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 			_sessionStart: 0,
 			_lastTodayKey: null,
 			_capDismissKey: 'ytkit_dw_cap_dismissed_date',
+			_dim: null,
 			_todayKey() {
 				const now = new Date();
 				const year = now.getFullYear();
@@ -18629,15 +18633,27 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				const raw = appState.settings.dwWatchTimeToday || { date: '', seconds: 0 };
 				const today = this._todayKey();
 				if (raw.date !== today) return { date: today, seconds: 0 };
-				return { date: today, seconds: raw.seconds || 0 };
+				const persisted = { date: today, seconds: raw.seconds || 0 };
+				if (raw.snoozeUntil > 0) persisted.snoozeUntil = raw.snoozeUntil;
+				return persisted;
 			},
 			_loadToday() {
 				const persisted = this._persistedToday();
 				return { date: persisted.date, seconds: persisted.seconds + this._pendingSeconds };
 			},
+			_capSnoozeLeft() {
+				const left = (this._persistedToday().snoozeUntil || 0) - Date.now();
+				return left > 0 && left <= SNOOZE_MS ? left : 0;
+			},
+			_snoozeCap() {
+				this._mergeToday(Date.now() + SNOOZE_MS);
+			},
 			_flushToday() {
-				if (!this._pendingSeconds) return;
+				if (this._pendingSeconds) this._mergeToday();
+			},
+			_mergeToday(snoozeUntil = this._persistedToday().snoozeUntil) {
 				const merged = this._loadToday();
+				if (snoozeUntil) merged.snoozeUntil = snoozeUntil;
 				this._pendingSeconds = 0;
 				this._saveToday(merged);
 			},
@@ -18722,7 +18738,7 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 						: t('dwShortsLeaveButton', 'Leave Shorts'),
 					resumeAfterDismiss: snoozable,
 					onAction: snoozable
-						? () => this._setShortsSnooze(Date.now() + 5 * 60 * 1000)
+						? () => this._setShortsSnooze(Date.now() + SNOOZE_MS)
 						: leaveShorts
 				});
 				return true;
@@ -18757,9 +18773,10 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				this._clearOverlay();
 				const video = this._activeVideo();
 				const locked = options.locked === true;
-				const resumeAfterDismiss = kind === 'break' && video && !video.paused
-					|| (options.resumeAfterDismiss === true && video && !video.paused);
-				if (video && !video.paused) video.pause();
+				const wasPlaying = !!video && !video.paused;
+				let resumeAfterDismiss = kind === 'break' && wasPlaying
+					|| (options.resumeAfterDismiss === true && wasPlaying);
+				if (wasPlaying) video.pause();
 				const titleText = options.title || (kind === 'break' ? 'Take a Break' : 'Daily Limit Reached');
 				const messageText = options.message || '';
 				const badgeText = options.badge || (kind === 'break' ? 'Break Reminder' : 'Daily Watch Limit');
@@ -18808,13 +18825,16 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				button.textContent = buttonText;
 				o.setAttribute('aria-labelledby', title.id);
 				o.setAttribute('aria-describedby', body.id);
-				card.append(topRow, iconWrap, title, body, hint, button);
+				const actions = document.createElement('div');
+				actions.className = 'ytkit-wellbeing-actions';
+				actions.append(button);
+				card.append(topRow, iconWrap, title, body, hint, actions);
 				o.appendChild(card);
 				const previouslyFocused = document.activeElement;
 				this._overlayReturnFocus = typeof previouslyFocused?.focus === 'function' ? previouslyFocused : null;
 				document.body.appendChild(o);
 				this._overlay = o;
-				const dismissOverlay = () => {
+				const dismissOverlay = (after = options.onDismiss) => {
 					this._clearOverlay();
 					if (resumeAfterDismiss && video && video.paused) {
 						try {
@@ -18826,8 +18846,19 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 							DebugManager.log('DigitalWellbeing', `Resume failed: ${error?.message || 'playback was blocked'}`);
 						}
 					}
-					options.onDismiss?.();
+					after?.();
 				};
+				if (options.onSnooze) {
+					const snooze = document.createElement('button');
+					snooze.type = 'button';
+					snooze.className = 'ytkit-wellbeing-btn ytkit-wellbeing-btn--quiet';
+					snooze.textContent = t('dwShortsSnoozeButton', 'Snooze 5 Minutes');
+					snooze.addEventListener('click', () => {
+						resumeAfterDismiss = wasPlaying;
+						dismissOverlay(options.onSnooze);
+					});
+					actions.append(snooze);
+				}
 				const runAction = () => {
 					const result = typeof options.onAction === 'function' ? options.onAction() : undefined;
 					if (result !== false) dismissOverlay();
@@ -18860,6 +18891,43 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				requestAnimationFrame(() => button.focus({ preventScroll: true }));
 			},
 			_tick() {
+				this._count();
+				this._setDim(this._dimStep());
+			},
+			_dimStep() {
+				if (appState.settings.dwDimPage !== true || this._overlay || document.hidden) return 0;
+				const video = this._activeVideo();
+				if (!video || video.paused) return 0;
+				const step = (left, whole) => {
+					const lead = Math.min(DIM_LEAD, whole / 2);
+					if (left >= lead) return 0;
+					return Math.min(DIM_STEPS, 1 + Math.floor((lead - left) / lead * DIM_STEPS));
+				};
+				const seconds = (key) => (parseInt(appState.settings[key]) || 0) * 60;
+				const near = (limit, watched, snoozeLeft) => {
+					if (limit <= 0) return 0;
+					return snoozeLeft > 0 ? step(snoozeLeft / 1000, SNOOZE_MS / 1000) : step(limit - watched, limit);
+				};
+				const watched = this._loadToday().seconds;
+				const steps = [near(seconds('dwBreakIntervalMin'), watched - this._sessionStart, 0)];
+				if (this._getCapDismissDate() !== this._todayKey()) {
+					steps.push(near(seconds('dwDailyCapMin'), watched, this._capSnoozeLeft()));
+				}
+				if (this._isShortsRoute()) {
+					const shorts = this._loadShortsToday();
+					steps.push(near(seconds('shortsDailyLimitMin'), shorts.seconds, shorts.snoozeUntil - Date.now()));
+				}
+				return Math.max(...steps);
+			},
+			_setDim(step) {
+				const next = step || (this._dim ? 0 : null);
+				if (next === this._dim) return;
+				this._dim = next;
+				const root = document.documentElement;
+				if (next === null) root?.removeAttribute('data-ytkit-wind-down');
+				else root?.setAttribute('data-ytkit-wind-down', String(next));
+			},
+			_count() {
 				const shortsActive = this._isShortsRoute();
 				if (!shortsActive) {
 					this._flushShortsToday();
@@ -18901,7 +18969,7 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				const todayKey = this._todayKey();
 				const capDismissedDate = this._getCapDismissDate();
 				if (dailyCap > 0 && today.seconds >= dailyCap) {
-					if (!this._overlay && capDismissedDate !== todayKey) {
+					if (!this._overlay && capDismissedDate !== todayKey && !this._capSnoozeLeft()) {
 						const minutes = this._formatMinutes(today.seconds / 60);
 						this._showOverlay('cap', {
 							title: t('dwDailyLimitTitle', 'Daily Limit Reached'),
@@ -18912,7 +18980,8 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 								.replace('{minutes}', () => minutes),
 							hint: t('dwDailyLimitHint', 'Dismissing this reminder will keep it quiet until your next local day starts.'),
 							buttonText: t('dwDailyLimitDismissButton', 'Dismiss Until Tomorrow'),
-							onDismiss: () => this._setCapDismissDate(todayKey)
+							onDismiss: () => this._setCapDismissDate(todayKey),
+							onSnooze: () => this._snoozeCap()
 						});
 						return;
 					}
@@ -18934,7 +19003,7 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				}
 			},
 			init() {
-				this._styleEl = injectStyle(`.ytkit-wellbeing-overlay{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;color:inherit;padding:max(24px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:radial-gradient(circle at top,rgba(99,102,241,0.12),transparent 28%),rgba(8,11,16,0.86);display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;animation:ytkit-wb-fade 220ms ease-out}.ytkit-wellbeing-overlay::backdrop{background:transparent}@keyframes ytkit-wb-fade{from{opacity:0}to{opacity:1}}.ytkit-wellbeing-card{width:min(480px,calc(100vw - 24px));display:grid;gap:14px;padding:22px 22px 20px;border-radius:12px;border:1px solid rgba(137,180,250,0.2);background:radial-gradient(circle at top right,rgba(137,180,250,0.16),transparent 36%),linear-gradient(180deg,rgba(23,30,42,0.98),rgba(10,14,21,0.98));color:#e2e8f0;box-shadow:0 26px 64px rgba(0,0,0,0.46);text-align:left}.ytkit-wellbeing-card[data-kind="cap"]{border-color:rgba(251,191,36,0.24);background:radial-gradient(circle at top right,rgba(251,191,36,0.16),transparent 38%),linear-gradient(180deg,rgba(30,24,16,0.98),rgba(15,11,8,0.98))}.ytkit-wellbeing-card[data-kind="shorts-limit"]{border-color:rgba(167,139,250,0.3);background:radial-gradient(circle at top right,rgba(167,139,250,0.18),transparent 38%),linear-gradient(180deg,rgba(27,22,45,0.98),rgba(12,10,23,0.98))}.ytkit-wellbeing-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ytkit-wellbeing-eyebrow,.ytkit-wellbeing-badge{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.05);font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap}.ytkit-wellbeing-eyebrow{color:rgba(226,232,240,0.72)}.ytkit-wellbeing-badge{color:rgba(255,255,255,0.92)}.ytkit-wellbeing-icon-wrap{display:grid;place-items:center;width:64px;height:64px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02)),rgba(255,255,255,0.03)}.ytkit-wellbeing-icon{font-size:34px;line-height:1}.ytkit-wellbeing-title{margin:0;color:rgba(248,250,252,0.96);font:700 27px/1.12 'Roboto',system-ui,sans-serif;letter-spacing:0;text-wrap:balance}.ytkit-wellbeing-msg{margin:0;font-size:15px;line-height:1.65;color:rgba(226,232,240,0.74);text-wrap:pretty}.ytkit-wellbeing-hint{margin:-4px 0 0;color:rgba(226,232,240,0.62);font-size:12px;line-height:1.55;text-wrap:pretty}.ytkit-wellbeing-btn{appearance:none;-webkit-appearance:none;justify-self:start;min-height:42px;padding:0 18px;border-radius:10px;border:1px solid rgba(137,180,250,0.18);background:linear-gradient(135deg,#89b4fa,#b4befe);color:#141a26;font:700 14px 'Roboto',system-ui,sans-serif;letter-spacing:0.01em;cursor:pointer;touch-action:manipulation;transition:transform 120ms ease,box-shadow 160ms ease,filter 160ms ease}.ytkit-wellbeing-card[data-kind="cap"] .ytkit-wellbeing-btn{border-color:rgba(251,191,36,0.18);background:linear-gradient(135deg,#fbbf24,#fde68a);color:#1f140f}.ytkit-wellbeing-btn:hover{transform:translateY(-1px);filter:brightness(1.03)}.ytkit-wellbeing-btn:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(137,180,250,0.2)}.ytkit-wellbeing-card[data-kind="cap"] .ytkit-wellbeing-btn:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(251,191,36,0.22)}@media (max-width:560px){.ytkit-wellbeing-card{padding:18px 18px 16px;border-radius:12px}.ytkit-wellbeing-title{font-size:24px}.ytkit-wellbeing-btn{width:100%;justify-self:stretch;justify-content:center}}@media (prefers-reduced-motion:reduce){.ytkit-wellbeing-overlay{animation:none}.ytkit-wellbeing-btn{transition:none}.ytkit-wellbeing-btn:hover{transform:none}}`, this.id, true);
+				this._styleEl = injectStyle(`.ytkit-wellbeing-overlay{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;color:inherit;padding:max(24px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:radial-gradient(circle at top,rgba(99,102,241,0.12),transparent 28%),rgba(8,11,16,0.86);display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;animation:ytkit-wb-fade 220ms ease-out}.ytkit-wellbeing-overlay::backdrop{background:transparent}@keyframes ytkit-wb-fade{from{opacity:0}to{opacity:1}}.ytkit-wellbeing-card{width:min(480px,calc(100vw - 24px));display:grid;gap:14px;padding:22px 22px 20px;border-radius:12px;border:1px solid rgba(137,180,250,0.2);background:radial-gradient(circle at top right,rgba(137,180,250,0.16),transparent 36%),linear-gradient(180deg,rgba(23,30,42,0.98),rgba(10,14,21,0.98));color:#e2e8f0;box-shadow:0 26px 64px rgba(0,0,0,0.46);text-align:left}.ytkit-wellbeing-card[data-kind="cap"]{border-color:rgba(251,191,36,0.24);background:radial-gradient(circle at top right,rgba(251,191,36,0.16),transparent 38%),linear-gradient(180deg,rgba(30,24,16,0.98),rgba(15,11,8,0.98))}.ytkit-wellbeing-card[data-kind="shorts-limit"]{border-color:rgba(167,139,250,0.3);background:radial-gradient(circle at top right,rgba(167,139,250,0.18),transparent 38%),linear-gradient(180deg,rgba(27,22,45,0.98),rgba(12,10,23,0.98))}.ytkit-wellbeing-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ytkit-wellbeing-eyebrow,.ytkit-wellbeing-badge{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.05);font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap}.ytkit-wellbeing-eyebrow{color:rgba(226,232,240,0.72)}.ytkit-wellbeing-badge{color:rgba(255,255,255,0.92)}.ytkit-wellbeing-icon-wrap{display:grid;place-items:center;width:64px;height:64px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02)),rgba(255,255,255,0.03)}.ytkit-wellbeing-icon{font-size:34px;line-height:1}.ytkit-wellbeing-title{margin:0;color:rgba(248,250,252,0.96);font:700 27px/1.12 'Roboto',system-ui,sans-serif;letter-spacing:0;text-wrap:balance}.ytkit-wellbeing-msg{margin:0;font-size:15px;line-height:1.65;color:rgba(226,232,240,0.74);text-wrap:pretty}.ytkit-wellbeing-hint{margin:-4px 0 0;color:rgba(226,232,240,0.62);font-size:12px;line-height:1.55;text-wrap:pretty}.ytkit-wellbeing-actions{display:flex;flex-wrap:wrap;gap:10px}.ytkit-wellbeing-btn{appearance:none;-webkit-appearance:none;justify-self:start;min-height:42px;padding:0 18px;border-radius:10px;border:1px solid rgba(137,180,250,0.18);background:linear-gradient(135deg,#89b4fa,#b4befe);color:#141a26;font:700 14px 'Roboto',system-ui,sans-serif;letter-spacing:0.01em;cursor:pointer;touch-action:manipulation;transition:transform 120ms ease,box-shadow 160ms ease,filter 160ms ease}.ytkit-wellbeing-card[data-kind="cap"] .ytkit-wellbeing-btn{border-color:rgba(251,191,36,0.18);background:linear-gradient(135deg,#fbbf24,#fde68a);color:#1f140f}.ytkit-wellbeing-card[data-kind] .ytkit-wellbeing-btn--quiet{border-color:rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#f8fafc}.ytkit-wellbeing-btn:hover{transform:translateY(-1px);filter:brightness(1.03)}.ytkit-wellbeing-btn:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(137,180,250,0.2)}.ytkit-wellbeing-card[data-kind="cap"] .ytkit-wellbeing-btn:focus-visible{box-shadow:0 0 0 2px rgba(8,11,16,0.92),0 0 0 4px rgba(251,191,36,0.22)}@media (max-width:560px){.ytkit-wellbeing-card{padding:18px 18px 16px;border-radius:12px}.ytkit-wellbeing-title{font-size:24px}.ytkit-wellbeing-btn{width:100%;justify-self:stretch;justify-content:center}}html[data-ytkit-wind-down]{--ytkit-wind-down:0}html[data-ytkit-wind-down="1"]{--ytkit-wind-down:1}html[data-ytkit-wind-down="2"]{--ytkit-wind-down:2}html[data-ytkit-wind-down="3"]{--ytkit-wind-down:3}html[data-ytkit-wind-down="4"]{--ytkit-wind-down:4}html[data-ytkit-wind-down="5"]{--ytkit-wind-down:5}html[data-ytkit-wind-down] body::after,html[data-ytkit-wind-down] .html5-video-player::before{content:'';position:fixed;inset:0;z-index:2147480000;pointer-events:none;forced-color-adjust:none;background:rgba(0,0,0,calc(var(--ytkit-wind-down) * 0.04));transition:background-color 800ms linear}html[data-ytkit-wind-down] .html5-video-player::before{position:absolute;z-index:11;background:rgba(0,0,0,calc(var(--ytkit-wind-down) * 0.12))}html[data-ytkit-wind-down] :is(yt-image,yt-thumbnail-view-model,ytd-thumbnail) img{opacity:calc(1 - var(--ytkit-wind-down) * 0.1);transition:opacity 800ms linear}@media (forced-colors:active),(prefers-contrast:more){html[data-ytkit-wind-down] body::after{display:none}}@media (prefers-reduced-motion:reduce){.ytkit-wellbeing-overlay{animation:none}.ytkit-wellbeing-btn{transition:none}.ytkit-wellbeing-btn:hover{transform:none}}`, this.id, true);
 				this._timer = setInterval(() => this._tick(), 1000);
 				this._flushHandler = () => {
 					this._flushToday();
@@ -18949,6 +19018,8 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 			destroy() {
 				if (this._timer) clearInterval(this._timer);
 				this._timer = null;
+				if (this._dim !== null) document.documentElement?.removeAttribute('data-ytkit-wind-down');
+				this._dim = null;
 				this._flushToday();
 				this._flushShortsToday();
 				if (this._flushHandler) {

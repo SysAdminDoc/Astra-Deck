@@ -3376,6 +3376,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "tempo davanti allo schermo, limite di tempo, tetto giornaliero"
   },
+  "feature_dwDimPage_desc": {
+    "message": "Scurisce il video e la pagina a piccoli passi negli ultimi cinque minuti prima di una pausa o di un limite, così il promemoria non arriva all'improvviso. Il testo resta ben leggibile."
+  },
+  "feature_dwDimPage_name": {
+    "message": "Scurisci YouTube prima di un promemoria"
+  },
+  "feature_dwDimPage_search": {
+    "message": "scurire lo schermo, promemoria graduale, promemoria più dolce"
+  },
   "feature_elementZapper_desc": {
     "message": "Clicca su una sezione, un pannello o una promo per nasconderli e continuare a nasconderli."
   },

@@ -3376,6 +3376,15 @@
   "feature_dwDailyCapMin_search": {
     "message": "tempo de tela, limite de tempo, teto diário"
   },
+  "feature_dwDimPage_desc": {
+    "message": "Escurece o vídeo e a página aos poucos nos últimos cinco minutos antes de uma pausa ou de um limite, para o lembrete não surgir do nada. O texto continua fácil de ler."
+  },
+  "feature_dwDimPage_name": {
+    "message": "Escurecer o YouTube antes de um lembrete"
+  },
+  "feature_dwDimPage_search": {
+    "message": "escurecer a tela, lembrete gradual, lembrete suave"
+  },
   "feature_elementZapper_desc": {
     "message": "Clique em uma prateleira, painel ou promoção para ocultá-lo e continuar ocultando."
   },
