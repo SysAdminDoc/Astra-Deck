@@ -29,13 +29,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: One switch hides the chip, one keeps the time and title on screen during a seek. Both work in fullscreen.
   Complexity: S
 
-- [ ] P2: Rewrite the developer-worded descriptions
-  Why: About 55 descriptions name internals (APIs, selectors, storage) instead of what the user gets.
-  Evidence: Read across `extension/_locales/en/messages.json` on 2026-12-22, for example `disableSpaNavigation`, `tokenThemeBridge`, `storageQuotaLRU`, `selectorHealthPanel` and `audioHighPass`.
-  Touches: `extension/ytkit.js` fallbacks, 11 locales, `scripts/generate-locales.js`, README reference.
-  Acceptance: Each says what changes on screen and when to use it, in two sentences or fewer, in every language. Descriptions of the three half-connected features match what ships.
-  Complexity: M
-
 - [ ] P2: Add a "New since your last version" filter
   Why: Updates add settings nobody hears about.
   Evidence: All 513 settings carry a `since` version that no screen reads. FrankerFaceZ marks unseen settings the same way.

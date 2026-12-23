@@ -48,7 +48,7 @@
         const titlesFeature = {
             id: 'antiTranslate',
             name: t('feature_antiTranslate_name', 'Anti-Translate (Original Titles + Descriptions)'),
-            description: t('feature_antiTranslate_desc', 'Prevent YouTube from auto-translating video titles AND descriptions to your locale. Restores the original-language text on grid thumbnails + watch page.'),
+            description: t('feature_antiTranslate_desc', 'Shows video titles and descriptions in the language they were written in, on video cards and on the watch page.'),
             group: 'Content',
             icon: 'languages',
             _processTimer: null,
@@ -463,7 +463,7 @@
         const exceptionsFeature = {
             id: 'antiTranslateChannelExceptions',
             name: t('feature_antiTranslateChannelExceptions_name', 'Keep Translated Titles For'),
-            description: t('feature_antiTranslateChannelExceptions_desc', 'Channels whose translated titles stay as YouTube shows them. One channel ID (UC...) or /channel/ link per line. Handles aren\'t used, since one can change hands.'),
+            description: t('feature_antiTranslateChannelExceptions_desc', 'Channels whose titles stay the way YouTube shows them. Put one channel ID (UC...) or /channel/ link on each line, not a @name, since those can change owners.'),
             group: 'Content',
             icon: 'languages',
             isSubFeature: true,

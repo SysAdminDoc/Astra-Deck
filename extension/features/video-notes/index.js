@@ -27,7 +27,7 @@
         return {
             id: 'videoNotes',
             name: t('feature_videoNotes_name', 'Per-Video Notes'),
-            description: t('feature_videoNotes_desc', 'Keep a local note for the current video, export the notes archive, and cap the store at the 1000 most recently edited videos.'),
+            description: t('feature_videoNotes_desc', 'Write a private note for each video, kept on this device. You can export your notes, and Astra keeps the 1,000 you edited last.'),
             group: 'Watch Page',
             icon: 'file-text',
             pages: [PageTypes.WATCH],

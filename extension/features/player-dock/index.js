@@ -58,7 +58,7 @@
         return {
             id: 'floatingLogoOnWatch',
             name: t('feature_floatingLogoOnWatch_name', 'Astra Player Dock'),
-            description: t('feature_floatingLogoOnWatch_desc', 'Replace native player right-controls with Astra quick links, local tools, and settings'),
+            description: t('feature_floatingLogoOnWatch_desc', 'Puts Astra\'s own buttons in the player\'s lower right corner in place of YouTube\'s: quick links, tools and settings.'),
             group: 'Watch Page',
             icon: 'layout',
             _ruleId: 'floatingLogoRule',

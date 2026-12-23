@@ -2995,7 +2995,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		const downloadHealthPanel = {
 			id: 'downloadHealthPanel',
 			name: t('feature_downloadHealthPanel_name', 'Downloader Health Pills'),
-			description: t('feature_downloadHealthPanel_desc', 'Show pills for Astra Downloader yt-dlp version, ffmpeg freshness, and PO Token provider state next to the download button. Reads /health every 30 s; no extra storage.'),
+			description: t('feature_downloadHealthPanel_desc', 'Shows next to the download button whether the parts of Astra Downloader (yt-dlp, ffmpeg and the PO Token provider) are ready and up to date.'),
 			group: 'Downloads',
 			icon: 'activity',
 			pages: [PageTypes.WATCH],
@@ -3226,7 +3226,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		const downloadStreamLinksPanel = {
 			id: 'downloadStreamLinksPanel',
 			name: t('feature_downloadStreamLinksPanel_name', 'Stream Links Panel'),
-			description: t('feature_downloadStreamLinksPanel_desc', 'Advanced: expose the raw adaptive video/audio stream URLs (mp4/webm) parsed from ytInitialPlayerResponse. Local only, no telemetry. Useful for yt-dlp or VLC handoff. Default off.'),
+			description: t('feature_downloadStreamLinksPanel_desc', 'Lists the direct video and audio links of the video, for tools like yt-dlp or VLC. Meant for advanced use.'),
 			group: 'Downloads',
 			icon: 'link',
 			pages: [PageTypes.WATCH],
@@ -3388,7 +3388,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		const downloadCobaltFallback = {
 			id: 'downloadCobaltFallback',
 			name: t('feature_downloadCobaltFallback_name', 'Self-hosted Cobalt fallback'),
-			description: t('feature_downloadCobaltFallback_desc', 'When Astra Downloader is unreachable, use a self-hosted Cobalt HTTPS instance after setting its origin in the toolbar popup and granting access to that one site. No public Cobalt instance is included.'),
+			description: t('feature_downloadCobaltFallback_desc', 'Downloads through your own Cobalt server when Astra Downloader can\'t be reached. Turn on GitHub-Full Profile and set the server\'s address in the toolbar popup first.'),
 			group: 'Downloads',
 			icon: 'download-cloud',
 			pages: [PageTypes.WATCH],
@@ -3498,7 +3498,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 		const downloadHistoryPanel = {
 			id: 'downloadHistoryPanel',
 			name: t('feature_downloadHistoryPanel_name', 'Download History Panel'),
-			description: t('feature_downloadHistoryPanel_desc', 'Adds a searchable, pageable, exportable view of download history recorded by Astra Downloader. Local only, fetched from the local /history endpoint once per session.'),
+			description: t('feature_downloadHistoryPanel_desc', 'Adds a History button next to the download button that lists your last 50 downloads from Astra Downloader.'),
 			group: 'Downloads',
 			icon: 'history',
 			pages: [PageTypes.WATCH],
@@ -7885,7 +7885,7 @@ __astraDeckRegistry["features/sticky-video/index.js"] = function (globalThis, se
 		const feature = {
 			id: 'stickyVideo',
 			name: t('feature_stickyVideo_name', 'Theater Split'),
-			description: t('feature_stickyVideo_desc', 'Fullscreen video on watch pages. Scroll down to reveal comments side-by-side. Scroll back to top to return to fullscreen.'),
+			description: t('feature_stickyVideo_desc', 'Fills the window with the video on watch pages. Scroll down to read comments beside it, and back to the top to fill the window again.'),
 			group: 'Watch Page',
 			icon: 'picture-in-picture-2',
 			pages: [PageTypes.WATCH],
@@ -9884,7 +9884,7 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 		const titlesFeature = {
 			id: 'antiTranslate',
 			name: t('feature_antiTranslate_name', 'Anti-Translate (Original Titles + Descriptions)'),
-			description: t('feature_antiTranslate_desc', 'Prevent YouTube from auto-translating video titles AND descriptions to your locale. Restores the original-language text on grid thumbnails + watch page.'),
+			description: t('feature_antiTranslate_desc', 'Shows video titles and descriptions in the language they were written in, on video cards and on the watch page.'),
 			group: 'Content',
 			icon: 'languages',
 			_processTimer: null,
@@ -10214,7 +10214,7 @@ __astraDeckRegistry["features/anti-translate/index.js"] = function (globalThis, 
 		const exceptionsFeature = {
 			id: 'antiTranslateChannelExceptions',
 			name: t('feature_antiTranslateChannelExceptions_name', 'Keep Translated Titles For'),
-			description: t('feature_antiTranslateChannelExceptions_desc', 'Channels whose translated titles stay as YouTube shows them. One channel ID (UC...) or /channel/ link per line. Handles aren\'t used, since one can change hands.'),
+			description: t('feature_antiTranslateChannelExceptions_desc', 'Channels whose titles stay the way YouTube shows them. Put one channel ID (UC...) or /channel/ link on each line, not a @name, since those can change owners.'),
 			group: 'Content',
 			icon: 'languages',
 			isSubFeature: true,
@@ -13816,7 +13816,7 @@ __astraDeckRegistry["features/video-notes/index.js"] = function (globalThis, sel
 		return {
 			id: 'videoNotes',
 			name: t('feature_videoNotes_name', 'Per-Video Notes'),
-			description: t('feature_videoNotes_desc', 'Keep a local note for the current video, export the notes archive, and cap the store at the 1000 most recently edited videos.'),
+			description: t('feature_videoNotes_desc', 'Write a private note for each video, kept on this device. You can export your notes, and Astra keeps the 1,000 you edited last.'),
 			group: 'Watch Page',
 			icon: 'file-text',
 			pages: [PageTypes.WATCH],
@@ -15308,7 +15308,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			name: t('feature_subscriptionGroups_name', 'Subscription Groups'),
 			description: t(
 				'feature_subscriptionGroups_desc',
-				'PocketTube-grade local groups for your subscriptions feed. Create named groups, add channels via the Edit Channels panel, sort by date/duration/unwatched/new-since-last-visit, and back up or migrate groups with JSON, CSV, or OPML. Import also reads the subscriptions you export from Google Takeout or NewPipe.'
+				'Sort your subscriptions into named groups with the Edit Channels panel, then filter the Subscriptions page by them. Bring in channels from Google Takeout or NewPipe, and save your groups as JSON, CSV or OPML.'
 			),
 			group: 'Subscriptions',
 			icon: 'folder-tree',
@@ -23652,7 +23652,7 @@ __astraDeckRegistry["features/player-dock/index.js"] = function (globalThis, sel
 		return {
 			id: 'floatingLogoOnWatch',
 			name: t('feature_floatingLogoOnWatch_name', 'Astra Player Dock'),
-			description: t('feature_floatingLogoOnWatch_desc', 'Replace native player right-controls with Astra quick links, local tools, and settings'),
+			description: t('feature_floatingLogoOnWatch_desc', 'Puts Astra\'s own buttons in the player\'s lower right corner in place of YouTube\'s: quick links, tools and settings.'),
 			group: 'Watch Page',
 			icon: 'layout',
 			_ruleId: 'floatingLogoRule',
@@ -25430,7 +25430,7 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 		return {
 			id: 'returnDislike',
 			name: t('feature_returnDislike_name', 'Return YouTube Dislike'),
-			description: t('feature_returnDislike_desc', 'Restore an estimated dislike count via the public Return YouTube Dislike API. Cached locally; respects a 100 req/min budget. No cookies sent. Off by default.'),
+			description: t('feature_returnDislike_desc', 'Restore an estimated dislike count, using the public Return YouTube Dislike service. Your cookies aren\'t sent.'),
 			group: 'Ratings',
 			icon: 'thumbs-down',
 			pages: [PageTypes.WATCH, PageTypes.SHORTS || 'shorts'],
@@ -25870,7 +25870,7 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 		return {
 			id: 'returnDislikeOnCards',
 			name: t('feature_returnDislikeOnCards_name', 'Thumbnail Like-Ratio Bars'),
-			description: t('feature_returnDislikeOnCards_desc', 'Show an estimated like-ratio bar on visible video thumbnails, using the same bounded Return YouTube Dislike cache.'),
+			description: t('feature_returnDislikeOnCards_desc', 'Shows a small bar on thumbnails for the share of likes. The numbers are estimates from Return YouTube Dislike.'),
 			group: 'Ratings',
 			icon: 'thumbs-up',
 			init() {
@@ -28099,7 +28099,7 @@ __astraDeckRegistry["features/filmot-title-restore/index.js"] = function (global
 		return {
 			id: 'filmotTitleRestore',
 			name: t('feature_filmotTitleRestore_name', 'Restore Deleted Video Titles'),
-			description: t('feature_filmotTitleRestore_desc', 'Puts titles back on deleted and private videos in a playlist, after you turn on Show unavailable videos in the playlist\'s menu. Sends those video IDs to Filmot using your own API key, set in the toolbar popup. Without a key, each row links to Filmot\'s page for that video.'),
+			description: t('feature_filmotTitleRestore_desc', 'Puts titles back on deleted and private videos in a playlist, after you turn on Show unavailable videos in the playlist\'s menu. Sends those video IDs to Filmot using your own API key from the toolbar popup, or links each video to its Filmot page when there\'s no key.'),
 			group: 'Playlists',
 			icon: 'history',
 			pages: [PageTypes.PLAYLIST],
@@ -28308,7 +28308,7 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 		return {
 			id: 'watchLaterWorkbench',
 			name: t('feature_watchLaterWorkbench_name', 'Watch Later Workbench'),
-			description: t('feature_watchLaterWorkbench_desc', 'Bulk tools for the Watch Later playlist: filter by age, duration, watched state, channel, or title, preview and sort matches, export CSV/JSON, and remove in bounded recoverable sessions'),
+			description: t('feature_watchLaterWorkbench_desc', 'Filters and sorts your Watch Later list by age, length, channel, title or whether you\'ve watched it. You can export the matches, or remove them and put them back if you change your mind.'),
 			group: 'Playlists',
 			icon: 'check-square',
 			pages: [PageTypes.PLAYLIST],
@@ -29621,7 +29621,7 @@ __astraDeckRegistry["features/comment-draft/index.js"] = function (globalThis, s
 		return {
 			id: 'commentDraft',
 			name: t('feature_commentDraft_name', 'Comment Draft Button'),
-			description: t('feature_commentDraft_desc', 'Adds a Draft button to YouTube\u2019s comment box. Type a few words and it writes them up as a comment, using Chrome\u2019s built-in model on your device or the AI provider you set up. Nothing is posted until you press Comment.'),
+			description: t('feature_commentDraft_desc', 'Adds a Draft button to YouTube\'s comment box that turns a few words into a comment, using Chrome\'s built-in AI or the AI service you set up. Nothing is posted until you press Comment.'),
 			group: 'Comments',
 			icon: 'message-square',
 			pages: [PageTypes.WATCH],

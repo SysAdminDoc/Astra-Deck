@@ -371,7 +371,7 @@
         return {
             id: 'returnDislike',
             name: t('feature_returnDislike_name', 'Return YouTube Dislike'),
-            description: t('feature_returnDislike_desc', 'Restore an estimated dislike count via the public Return YouTube Dislike API. Cached locally; respects a 100 req/min budget. No cookies sent. Off by default.'),
+            description: t('feature_returnDislike_desc', 'Restore an estimated dislike count, using the public Return YouTube Dislike service. Your cookies aren\'t sent.'),
             group: 'Ratings',
             icon: 'thumbs-down',
             pages: [PageTypes.WATCH, PageTypes.SHORTS || 'shorts'],
@@ -885,7 +885,7 @@
         return {
             id: 'returnDislikeOnCards',
             name: t('feature_returnDislikeOnCards_name', 'Thumbnail Like-Ratio Bars'),
-            description: t('feature_returnDislikeOnCards_desc', 'Show an estimated like-ratio bar on visible video thumbnails, using the same bounded Return YouTube Dislike cache.'),
+            description: t('feature_returnDislikeOnCards_desc', 'Shows a small bar on thumbnails for the share of likes. The numbers are estimates from Return YouTube Dislike.'),
             group: 'Ratings',
             icon: 'thumbs-up',
 

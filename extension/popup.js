@@ -33,10 +33,10 @@ const QUICK_TOGGLES = [
     // v4.10.0 data-flow panel + v4.7.0 policy-profile machinery are
     // actually discoverable. safeStoreProfile stays on by default; the
     // others are off and become opt-in via the popup.
-    { key: 'privacyDataFlowPanel',   group: 'Privacy',      nameKey: 'qt_privacyDataFlowPanel_name', nameFallback: 'Data-Flow Panel',     descKey: 'qt_privacyDataFlowPanel_desc', descFallback: 'Show every API origin Astra Deck can contact' },
+    { key: 'privacyDataFlowPanel',   group: 'Privacy',      nameKey: 'qt_privacyDataFlowPanel_name', nameFallback: 'Data-Flow Panel',     descKey: 'qt_privacyDataFlowPanel_desc', descFallback: 'Lists every website Astra Deck can contact' },
     { key: 'syncSettings',           group: 'Privacy',      nameKey: 'qt_syncSettings_name',          nameFallback: 'Browser Sync',        descKey: 'qt_syncSettings_desc',          descFallback: 'Opt in to sync safe preferences and Video Hider blocklists' },
-    { key: 'safeStoreProfile',       group: 'Privacy',      nameKey: 'qt_safeStoreProfile_name',      nameFallback: 'Store-Safe Profile',  descKey: 'qt_safeStoreProfile_desc',      descFallback: 'Hide github-full toggles + scrub keys on export' },
-    { key: 'githubFullProfile',      group: 'Privacy',      nameKey: 'qt_githubFullProfile_name',     nameFallback: 'GitHub-Full Profile', descKey: 'qt_githubFullProfile_desc',     descFallback: 'Turn on github-full toggles such as Cobalt and AI keys' },
+    { key: 'safeStoreProfile',       group: 'Privacy',      nameKey: 'qt_safeStoreProfile_name',      nameFallback: 'Store-Safe Profile',  descKey: 'qt_safeStoreProfile_desc',      descFallback: 'Sticks to what the store versions offer, and leaves the extras\' settings out of exports' },
+    { key: 'githubFullProfile',      group: 'Privacy',      nameKey: 'qt_githubFullProfile_name',     nameFallback: 'GitHub-Full Profile', descKey: 'qt_githubFullProfile_desc',     descFallback: 'Turns on the extras left out of store versions, such as Cobalt downloads, VLC and MPV buttons and AI keys' },
 ];
 
 const SVG_NS = 'http://www.w3.org/2000/svg';

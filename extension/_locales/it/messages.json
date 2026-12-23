@@ -418,16 +418,16 @@
     "message": "Non consigliare"
   },
   "bulkDontRecommendTitleTpl": {
-    "message": "Applica la funzione nativa di YouTube «Non consigliare il canale» fino a {count} schede selezionate, nascondile in locale e registra la sessione."
+    "message": "Di' a YouTube di non consigliare questi canali, fino a {count} alla volta. Astra nasconde anche i video."
   },
   "bulkExportLog": {
     "message": "Esporta registro"
   },
   "bulkExportLogTitle": {
-    "message": "Scarica il riepilogo locale della sessione di pulizia come JSON. Nulla lascia questo dispositivo."
+    "message": "Salva su questo computer un file JSON con ciò che hai fatto qui."
   },
   "bulkExportedScrubTpl": {
-    "message": "{count} sessioni di pulizia esportate"
+    "message": "Gruppi esportati: {count}"
   },
   "bulkHiddenTpl": {
     "message": "{count} video nascosti"
@@ -436,31 +436,31 @@
     "message": "Nascondi"
   },
   "bulkNoScrubSessions": {
-    "message": "Nessuna sessione di pulizia registrata finora."
+    "message": "Ancora niente da esportare."
   },
   "bulkNotInterested": {
     "message": "Non mi interessa"
   },
   "bulkNotInterestedTitleTpl": {
-    "message": "Applica la funzione nativa di YouTube «Non mi interessa» fino a {count} schede selezionate, nascondile in locale e registra la sessione."
+    "message": "Di' a YouTube che non ti interessano, fino a {count} alla volta. Astra nasconde anche i video."
   },
   "bulkRestoredTpl": {
-    "message": "{count} nascondimenti locali ripristinati (il feedback nativo resta applicato)"
+    "message": "Video di nuovo visibili: {count}. YouTube conserva ciò che gli hai detto."
   },
   "bulkScrubCapTpl": {
-    "message": " ({skipped} oltre il limite di {cap} per esecuzione, lasciati selezionati)"
+    "message": " ({skipped} restano scelti, perché se ne fanno {cap} alla volta)"
   },
   "bulkScrubDoneTpl": {
-    "message": "Pulite {count}: {native} native, {count} nascoste in locale{capNote}"
+    "message": "Video nascosti: {count}. Segnalati a YouTube: {native}{capNote}"
   },
   "bulkScrubPartialTpl": {
-    "message": "Voce di menu di YouTube non trovata. 0 native, {count} nascoste solo in locale{capNote}"
+    "message": "La voce di menu di YouTube non è stata trovata, quindi YouTube non lo sa. Video nascosti da Astra: {count}{capNote}"
   },
   "bulkScrubRunning": {
-    "message": "Una sessione di pulizia è già in corso."
+    "message": "Il gruppo precedente è ancora in corso."
   },
   "bulkScrubSelectFirst": {
-    "message": "Seleziona prima le schede da pulire."
+    "message": "Prima scegli qualche video."
   },
   "bulkSelect": {
     "message": "Selezione multipla"
@@ -2396,7 +2396,7 @@
     "message": "Ciclo A-B"
   },
   "feature_actionToasts_desc": {
-    "message": "Mostra un breve avviso dopo azioni come nascondere un video, segnarlo come visto o saltare un capitolo. Disattivato per impostazione predefinita. Avvertenze ed errori compaiono comunque, gli screen reader annunciano ogni avviso e il pannello delle impostazioni mantiene le proprie conferme."
+    "message": "Mostra un breve avviso dopo azioni come nascondere un video o saltare un capitolo. Gli avvertimenti compaiono sempre e gli screen reader annunciano comunque ogni avviso."
   },
   "feature_actionToasts_name": {
     "message": "Avvisi sulle azioni"
@@ -2408,13 +2408,13 @@
     "message": "Layout adattivo per le dirette"
   },
   "feature_ageRestrictionBypass_desc": {
-    "message": "Aggira la verifica dell'eta recuperando i dati video dall'endpoint embed di YouTube. Nessun accesso richiesto."
+    "message": "Prova a riprodurre i video con limiti di età senza accedere né confermare l'età. Alcuni video continuano a non caricarsi."
   },
   "feature_ageRestrictionBypass_name": {
     "message": "Bypass restrizione per eta"
   },
   "feature_aiVideoSummary_desc": {
-    "message": "Riepilogo LLM con chiave personale della trascrizione del video corrente (OpenAI/Anthropic/Gemini/Ollama)"
+    "message": "Riassume il video dai suoi sottotitoli, con la tua chiave OpenAI, Anthropic o Gemini oppure con Ollama sul tuo computer."
   },
   "feature_aiVideoSummary_name": {
     "message": "Riepilogo video AI"
@@ -2435,7 +2435,7 @@
     "message": "Mostra sempre la barra di avanzamento"
   },
   "feature_antiTranslateAudioTrack_desc": {
-    "message": "Quando YouTube fornisce una traccia doppiata automaticamente, seleziona l’originale tramite il bridge verificato del lettore."
+    "message": "Torna alla voce originale quando YouTube avvia un video doppiato."
   },
   "feature_antiTranslateAudioTrack_name": {
     "message": "Anti-traduzione traccia audio"
@@ -2444,31 +2444,31 @@
     "message": "doppiaggio, audio doppiato, doppiaggio IA, voce originale, lingua originale"
   },
   "feature_antiTranslateChannelExceptions_desc": {
-    "message": "Canali i cui titoli tradotti restano come li mostra YouTube. Un ID canale (UC...) o un link /channel/ per riga. Gli handle (@) non vengono usati, perché possono cambiare proprietario."
+    "message": "Canali i cui titoli restano come li mostra YouTube. Metti un ID canale (UC...) o un link /channel/ per riga, non un @nome, perché può cambiare proprietario."
   },
   "feature_antiTranslateChannelExceptions_name": {
     "message": "Mantieni i titoli tradotti per"
   },
   "feature_antiTranslateChapters_desc": {
-    "message": "Ripristina i titoli dei capitoli nella lingua originale nell'elenco dei capitoli e nell'etichetta del player al passaggio del mouse. Li legge dalla descrizione originale, che è la fonte da cui YouTube costruisce i capitoli."
+    "message": "Mostra i titoli dei capitoli nella lingua originale, nell'elenco dei capitoli e quando punti la barra di avanzamento."
   },
   "feature_antiTranslateChapters_name": {
     "message": "Anti-traduzione capitoli"
   },
   "feature_antiTranslateThumbnails_desc": {
-    "message": "Ripristina la miniatura nella lingua originale sulle schede il cui testo era stato localizzato. Usa la risposta del player nella pagina di visione e l'endpoint oEmbed same-origin di YouTube altrove, quindi non servono accessi extra al sito."
+    "message": "Mostra la miniatura originale quando YouTube ne mette una tradotta."
   },
   "feature_antiTranslateThumbnails_name": {
     "message": "Anti-traduzione miniature"
   },
   "feature_antiTranslateTranscript_desc": {
-    "message": "Rimuove i parametri della traccia di traduzione dall'URL della trascrizione nel pannello engagement, cosi YouTube serve i sottotitoli nella lingua originale. Approssimativo; funziona quando la traccia nella lingua originale e disponibile."
+    "message": "Mostra la trascrizione nella lingua del video invece di una traduzione, se YouTube ha i sottotitoli in quella lingua."
   },
   "feature_antiTranslateTranscript_name": {
     "message": "Anti-traduzione trascrizione"
   },
   "feature_antiTranslate_desc": {
-    "message": "Impedisci a YouTube di tradurre automaticamente titoli E descrizioni dei video nella tua lingua. Ripristina il testo nella lingua originale sulle miniature e sulla pagina di visione."
+    "message": "Mostra titoli e descrizioni nella lingua in cui sono stati scritti, sulle schede dei video e nella pagina di visione."
   },
   "feature_antiTranslate_name": {
     "message": "Anti-traduzione (titoli + descrizioni originali)"
@@ -2477,43 +2477,43 @@
     "message": "titoli originali, titoli tradotti automaticamente, titoli nella lingua sbagliata"
   },
   "feature_astraContextMenu_desc": {
-    "message": "Clic destro sul player o su una scheda feed per accedere alle azioni Astra: Nascondi canale, Copia URL video, Copia link con timestamp, Apri trascrizione. Disattivato per impostazione predefinita -- aggiunge un listener per il menu contestuale; non blocca mai il clic destro nativo di YouTube."
+    "message": "Fai clic destro sul player o su una scheda video per le azioni di Astra: nascondere il canale, copiare un link o un link con il minuto, aprire la trascrizione. Altrove resta il menu del browser."
   },
   "feature_astraContextMenu_name": {
     "message": "Menu contestuale Astra"
   },
   "feature_audioAutoGain_desc": {
-    "message": "Porta i video silenziosi verso un livello di ascolto confortevole con uno stadio di guadagno Web Audio adattivo e limitato."
+    "message": "Alza i video troppo bassi a un livello comodo durante la riproduzione. Utile quando alcuni si sentono molto meno di altri."
   },
   "feature_audioAutoGain_name": {
     "message": "Guadagno audio automatico"
   },
   "feature_audioEqHighGainDb_desc": {
-    "message": "Guadagno shelving alto centrato a 8 kHz, da -12 dB a +12 dB."
+    "message": "Alza o abbassa gli alti fino a 12 dB (intorno a 8 kHz)."
   },
   "feature_audioEqHighGainDb_name": {
     "message": "Banda alta EQ"
   },
   "feature_audioEqLowGainDb_desc": {
-    "message": "Guadagno shelving basso centrato a 120 Hz, da -12 dB a +12 dB."
+    "message": "Alza o abbassa i bassi fino a 12 dB (intorno a 120 Hz)."
   },
   "feature_audioEqLowGainDb_name": {
     "message": "Banda bassa EQ"
   },
   "feature_audioEqMidGainDb_desc": {
-    "message": "Guadagno a campana centrato a 1 kHz, da -12 dB a +12 dB."
+    "message": "Alza o abbassa le voci e quasi tutti gli strumenti fino a 12 dB (intorno a 1 kHz)."
   },
   "feature_audioEqMidGainDb_name": {
     "message": "Banda media EQ"
   },
   "feature_audioHighPass_desc": {
-    "message": "Riduci il rimbombo confuso delle basse frequenze con un filtro passa-alto a 80 Hz nel grafo audio MAIN-world."
+    "message": "Toglie i rimbombi bassi, come vento, traffico o colpi al microfono."
   },
   "feature_audioHighPass_name": {
     "message": "Filtro passa-alto audio"
   },
   "feature_audioNormalization_desc": {
-    "message": "Comprime la gamma dinamica in modo che i passaggi silenziosi e forti vengano riprodotti a un volume simile."
+    "message": "Livella le parti forti e quelle deboli, così non tocchi di continuo il volume. Comodo di notte."
   },
   "feature_audioNormalization_name": {
     "message": "Normalizzazione audio"
@@ -2522,7 +2522,7 @@
     "message": "voci basse, volume uniforme, suoni forti improvvisi, compressore"
   },
   "feature_audioOnlyPlayback_desc": {
-    "message": "Comprime il video e chiede al player il flusso più economico disponibile, così una pagina di visualizzazione costa all’incirca quanto un podcast. YouTube non espone alle estensioni un vero flusso solo audio, quindi l’etichetta indica se ne hai ottenuto uno o solo la qualità minima. Funziona anche sulle dirette, dove una sessione di più ore dà il risparmio maggiore."
+    "message": "Nasconde l'immagine e chiede a YouTube lo stream più leggero, così ascoltare consuma pochi dati. Un'etichetta dice se ricevi solo l'audio o la qualità più bassa."
   },
   "feature_audioOnlyPlayback_name": {
     "message": "Modalità solo audio"
@@ -2531,25 +2531,25 @@
     "message": "solo ascolto, musica, risparmiare dati, audio senza video"
   },
   "feature_audioPan_desc": {
-    "message": "Sposta il bilanciamento audio a sinistra o destra. Intervallo da -1 (sinistra) a 1 (destra), 0 è il centro."
+    "message": "Sposta il suono da un lato. -1 è tutto a sinistra, 0 è il centro e 1 è tutto a destra."
   },
   "feature_audioPan_name": {
     "message": "Bilanciamento audio"
   },
   "feature_audioParametricEq_desc": {
-    "message": "Applica un EQ a tre bande (basse, medie e alte) nel grafo audio MAIN-world. Disattivato per impostazione predefinita; ogni banda è limitata da -12 dB a +12 dB."
+    "message": "Alza o abbassa separatamente bassi, voci e alti. Regola ciascuno qui sotto."
   },
   "feature_audioParametricEq_name": {
     "message": "EQ parametrico"
   },
   "feature_audioSyncOffsetMs_desc": {
-    "message": "Regola la temporizzazione dell’audio rispetto al video da -500 ms a +500 ms. I valori positivi aggiungono un ritardo audio; quelli negativi usano la latenza Web Audio minima disponibile."
+    "message": "Ritarda l'audio fino a 500 ms quando è in anticipo sull'immagine. Un numero negativo può anticiparlo solo di poco."
   },
   "feature_audioSyncOffsetMs_name": {
     "message": "Offset di sincronizzazione audio"
   },
   "feature_audioTrackLanguage_desc": {
-    "message": "Seleziona la lingua audio preferita tramite il bridge del lettore senza aprire o fare clic sulle impostazioni di YouTube."
+    "message": "Avvia i video nella lingua audio che scegli, se il video ce l'ha."
   },
   "feature_audioTrackLanguage_name": {
     "message": "Lingua traccia audio preferita"
@@ -2690,7 +2690,7 @@
     "message": "Intensità luce blu"
   },
   "feature_bulkCardActions_desc": {
-    "message": "Attiva la modalita selezione per selezionare piu schede del feed, poi nascondi, consenti o copia gli URL in blocco. Una barra azioni mobile appare durante la selezione."
+    "message": "Aggiunge un pulsante per scegliere più video insieme e poi nasconderli o consentirli, copiarne i link o dire a YouTube che non ti interessano (fino a 25)."
   },
   "feature_bulkCardActions_name": {
     "message": "Azioni in blocco sulle schede"
@@ -2843,7 +2843,7 @@
     "message": "Filtro parole chiave chat"
   },
   "feature_chatStyleComments_desc": {
-    "message": "Layout commenti premium che conserva i commenti fissati, i cuori del creatore, le risposte e le azioni native"
+    "message": "Dà ai commenti un aspetto più pulito. Restano i commenti fissati, i cuori del creator, le risposte e i pulsanti di YouTube."
   },
   "feature_chatStyleComments_name": {
     "message": "Commenti studio"
@@ -2861,13 +2861,13 @@
     "message": "Bagliore ambientale cinema"
   },
   "feature_classicLayoutProfile_desc": {
-    "message": "Scegli un profilo di layout. Moderno mantiene il layout YouTube 2025. Classico 2020 ripristina spaziatura ridotta e il masthead piu piccolo. Classico 2016 ripristina le proporzioni precedenti della pagina di visione."
+    "message": "Moderno mantiene il layout attuale di YouTube. Classico 2020 riporta spazi più stretti e una barra superiore più piccola, Classico 2016 la vecchia pagina di visione."
   },
   "feature_classicLayoutProfile_name": {
     "message": "Profilo layout"
   },
   "feature_classicPlayerChrome_desc": {
-    "message": "Ripristino con un solo toggle dell'aspetto Player pre-Delhi/Liquid Glass: controlli quadrati opachi, barra di avanzamento classica, visualizzazione tempo originale"
+    "message": "Riporta il vecchio aspetto del player, con comandi squadrati e pieni, la barra di avanzamento semplice e l'indicatore del tempo originale."
   },
   "feature_classicPlayerChrome_name": {
     "message": "Aspetto Player classico"
@@ -2882,13 +2882,13 @@
     "message": "URL puliti"
   },
   "feature_cleanUiPreset_desc": {
-    "message": "Preset proprietario: nasconde il branding del pannello, la ricerca e le intestazioni delle categorie, comprime la navigazione, silenzia le notifiche toast e nasconde il banner di ripresa delle iscrizioni. Disattivato per impostazione predefinita."
+    "message": "Snellisce il pannello di Astra togliendo logo, ricerca e titoli dei gruppi. Silenzia anche gli avvisi di Astra e nasconde il banner per riprendere in Iscrizioni."
   },
   "feature_cleanUiPreset_name": {
     "message": "UI compatta e pulita"
   },
   "feature_codecSelector_desc": {
-    "message": "Scegli quale codec video preferire: Auto, H.264 (basso consumo CPU), VP9 o AV1 (migliore qualita). Condivide il motore codec con Forza H.264."
+    "message": "Sceglie il formato video che YouTube riproduce. H.264 è leggero per i computer più vecchi, AV1 offre la qualità migliore e l'opzione a basso consumo usa quello che il tuo dispositivo gestisce meglio."
   },
   "feature_codecSelector_name": {
     "message": "Selettore codec"
@@ -2915,37 +2915,37 @@
     "message": "Autori dei commenti bloccati"
   },
   "feature_commentDraft_desc": {
-    "message": "Aggiunge un pulsante Bozza alla casella dei commenti di YouTube. Scrivi qualche parola e la trasforma in un commento, con il modello integrato di Chrome sul tuo dispositivo o il provider IA che hai configurato. Non viene pubblicato nulla finché non premi Commenta."
+    "message": "Aggiunge alla casella dei commenti di YouTube un pulsante Bozza che trasforma qualche parola in un commento, con l'IA integrata di Chrome o il servizio di IA che hai configurato. Non viene pubblicato nulla finché non premi Commenta."
   },
   "feature_commentDraft_name": {
     "message": "Pulsante Bozza per i commenti"
   },
   "feature_commentDuplicateCollapse_desc": {
-    "message": "Comprimi i commenti quasi identici sotto un espansore accessibile usando solo un confronto locale del testo."
+    "message": "Raggruppa i commenti quasi uguali in una riga sola che puoi aprire. Utile contro lo spam copiato."
   },
   "feature_commentDuplicateCollapse_name": {
     "message": "Comprimi commenti simili"
   },
   "feature_commentEnhancements_desc": {
-    "message": "Evidenzia le risposte del creatore/OP, mostra indicatori di popolarita dei mi piace e aggiungi un toggle per comprimere tutte le risposte per thread"
+    "message": "Evidenzia le risposte del creator e di chi ha scritto il commento, colora i Mi piace in base alla popolarità e aggiunge un pulsante che comprime le risposte di una discussione."
   },
   "feature_commentEnhancements_name": {
     "message": "Miglioramenti commenti"
   },
   "feature_commentFilterManager_desc": {
-    "message": "Nascondi i thread di commenti il cui autore o testo corrisponde a una regola. Parole chiave separate da virgola, !parola per la lista consentiti, o /pattern/flag per regex (protetto da ReDoS)."
+    "message": "Nasconde i commenti con parole che non vuoi vedere o di persone che preferisci evitare. Scrivi le regole qui sotto."
   },
   "feature_commentFilterManager_name": {
     "message": "Filtro commenti"
   },
   "feature_commentFilterRules_desc": {
-    "message": "Una regola per riga o separate da virgola. parola nasconde le corrispondenze, !parola consente sempre, @autore filtra per autore, /pattern/i esegue una regex (protetta da ReDoS)."
+    "message": "Scrivi una regola per riga o separale con virgole. Una parola nasconde i commenti che la contengono, !parola li tiene sempre, @nome cerca l'autore e /schema/i è un'espressione regolare."
   },
   "feature_commentFilterRules_name": {
     "message": "Regole filtro commenti"
   },
   "feature_commentLanguageAllowlist_desc": {
-    "message": "Mostra solo i commenti in questi codici lingua, come en, es o fr. Lascia vuoto per consentire ogni lingua; il rilevamento resta locale e, se incerto, non blocca nulla."
+    "message": "Mostra solo i commenti in queste lingue (per esempio en, es o fr) e quelli di cui non è sicuro. Lascia vuoto per vederli tutti."
   },
   "feature_commentLanguageAllowlist_name": {
     "message": "Lingue consentite nei commenti"
@@ -2969,7 +2969,7 @@
     "message": "Traduci i commenti in"
   },
   "feature_commentTranslate_desc": {
-    "message": "Aggiunge un link Traduci sotto i commenti che non sono già nella tua lingua, usando il traduttore integrato di Chrome sul dispositivo. Nulla viene inviato a un server e non serve una chiave API; se il browser non ha il traduttore, il link lo dice invece di fallire in silenzio."
+    "message": "Aggiunge un link per tradurre sotto i commenti in altre lingue. Chrome li traduce sul tuo dispositivo e il link ti avvisa se il browser non può farlo."
   },
   "feature_commentTranslate_name": {
     "message": "Traduci i commenti"
@@ -3011,13 +3011,13 @@
     "message": "Evidenzia commenti del creatore"
   },
   "feature_customCssCode_desc": {
-    "message": "CSS applicato quando il CSS personalizzato è attivo"
+    "message": "Le regole CSS da aggiungere a YouTube mentre CSS personalizzato è attivo."
   },
   "feature_customCssCode_name": {
     "message": "Regole CSS personalizzate"
   },
   "feature_customCssInjection_desc": {
-    "message": "Inietta le tue regole CSS personalizzate nelle pagine YouTube"
+    "message": "Cambia l'aspetto di YouTube con regole CSS scritte da te."
   },
   "feature_customCssInjection_name": {
     "message": "CSS personalizzato"
@@ -3044,7 +3044,7 @@
     "message": "velocità di riproduzione, più veloce di 2x, 3x, accelerare"
   },
   "feature_daCacheTTL_desc": {
-    "message": "Ore di Cache dei dati di branding in locale prima dell'aggiornamento"
+    "message": "Per quante ore tenere titoli e miniature di DeArrow prima di cercarne di più recenti."
   },
   "feature_daCacheTTL_name": {
     "message": "Durata Cache"
@@ -3098,7 +3098,7 @@
     "message": "Rimuovi emoji"
   },
   "feature_daFallbackFormat_desc": {
-    "message": "Formatta il titolo originale quando non esiste un invio dalla community"
+    "message": "Come sistemare il titolo originale quando nessuno ne ha proposto uno migliore su DeArrow."
   },
   "feature_daFallbackFormat_name": {
     "message": "Formatta titoli originali"
@@ -3164,7 +3164,7 @@
     "message": "Feed Iscrizioni"
   },
   "feature_daSurfaceWatch_desc": {
-    "message": "Usa DeArrow sul video principale e sui relativi metadati"
+    "message": "Usa titolo e miniatura di DeArrow per il video che stai guardando."
   },
   "feature_daSurfaceWatch_name": {
     "message": "Pagina di visualizzazione"
@@ -3188,13 +3188,13 @@
     "message": "Formato titolo"
   },
   "feature_deArrowCasualMode_desc": {
-    "message": "Mantieni i titoli descrittivi invariati — sostituisci solo con alternative DeArrow inviate dalla comunità"
+    "message": "Mantiene il titolo originale quando abbastanza utenti di DeArrow lo hanno votato come accettabile, e cambia solo gli altri."
   },
   "feature_deArrowCasualMode_name": {
     "message": "Modalità casual"
   },
   "feature_deArrowChannelOverridesPanel_desc": {
-    "message": "Aggiunge un piccolo chip modalita DeArrow accanto al nome del canale nella pagina di visione. Alterna tra DeArrow -> Originale -> Disattivato -> DeArrow per ogni clic. Le impostazioni persistono in deArrowChannelOverrides per ID canale."
+    "message": "Aggiunge un piccolo pulsante DeArrow accanto al nome del canale. Ogni clic passa quel canale da DeArrow ai titoli originali e poi a disattivato."
   },
   "feature_deArrowChannelOverridesPanel_name": {
     "message": "Override DeArrow per canale"
@@ -3221,13 +3221,13 @@
     "message": "Modalità debug"
   },
   "feature_denseMode_desc": {
-    "message": "Riduce la spaziatura tra le righe, il padding e le metriche dei font sulle superfici iniettate da Astra. Non modifica il layout nativo di YouTube -- solo i nostri pannelli, chip, pill e barre strumenti."
+    "message": "Rende più compatti i pannelli, i pulsanti e le barre di Astra. Il layout di YouTube non cambia."
   },
   "feature_denseMode_name": {
     "message": "Modalita densa"
   },
   "feature_diagnosticLog_desc": {
-    "message": "Cattura un registro rotativo degli errori YTKit ed esporta come JSON per le segnalazioni bug"
+    "message": "Tiene un elenco degli errori recenti di Astra, che puoi salvare in un file per segnalare un problema."
   },
   "feature_diagnosticLog_name": {
     "message": "Registro errori diagnostici"
@@ -3281,10 +3281,10 @@
     "message": "anteprima al passaggio del mouse, miniature in movimento"
   },
   "feature_disableSpaNavigation_desc": {
-    "message": "Forza il caricamento completo della pagina invece delle transizioni fluide di YouTube (corregge problemi di dimensione del player)"
+    "message": "Carica da zero ogni pagina di YouTube invece di cambiarla sul posto. È più lento, ma può sistemare un player rimasto della misura sbagliata."
   },
   "feature_disableSpaNavigation_name": {
-    "message": "Disattiva navigazione SPA"
+    "message": "Caricamento completo delle pagine"
   },
   "feature_downloadAudioFormat_desc": {
     "message": "Formato predefinito per i download solo audio"
@@ -3293,19 +3293,19 @@
     "message": "Formato audio"
   },
   "feature_downloadCobaltFallback_desc": {
-    "message": "Quando Astra Downloader non è raggiungibile, usa un’istanza Cobalt self-hosted tramite HTTPS dopo averne impostato l’origine nel popup della barra e concesso l’accesso solo a quel sito. Non è inclusa alcuna istanza Cobalt pubblica."
+    "message": "Scarica dal tuo server Cobalt quando Astra Downloader non è raggiungibile. Prima attiva Profilo GitHub-Full e inserisci l'indirizzo del server nel popup della barra degli strumenti."
   },
   "feature_downloadCobaltFallback_name": {
     "message": "Fallback Cobalt self-hosted"
   },
   "feature_downloadHealthPanel_desc": {
-    "message": "Mostra indicatori per la versione yt-dlp di Astra Downloader, l'aggiornamento di ffmpeg e lo stato del provider PO Token accanto al pulsante download. Legge /health ogni 30 s; nessuna archiviazione aggiuntiva."
+    "message": "Mostra accanto al pulsante di download se le parti di Astra Downloader (yt-dlp, ffmpeg e il provider PO Token) sono pronte e aggiornate."
   },
   "feature_downloadHealthPanel_name": {
     "message": "Indicatori salute Downloader"
   },
   "feature_downloadHistoryPanel_desc": {
-    "message": "Aggiunge un pulsante \"Cronologia\" accanto al pulsante download nelle pagine di visione. Elenca gli ultimi 50 download registrati da Astra Downloader. Solo locale -- recuperato dall'endpoint /history locale per sessione."
+    "message": "Aggiunge accanto al pulsante di download un pulsante Cronologia con gli ultimi 50 download di Astra Downloader."
   },
   "feature_downloadHistoryPanel_name": {
     "message": "Pannello cronologia Download"
@@ -3323,13 +3323,13 @@
     "message": "Formato screenshot"
   },
   "feature_downloadStreamLinksPanel_desc": {
-    "message": "Avanzato: esponi gli URL grezzi degli stream adattivi video/audio (mp4/webm) analizzati da ytInitialPlayerResponse. Solo locale -- nessuna telemetria. Utile per trasferimento a yt-dlp / VLC. Disattivato per impostazione predefinita."
+    "message": "Elenca i link diretti di video e audio, per strumenti come yt-dlp o VLC. Pensato per utenti esperti."
   },
   "feature_downloadStreamLinksPanel_name": {
     "message": "Pannello link Stream"
   },
   "feature_downloadSubtitlesWithScreenshot_desc": {
-    "message": "Incorpora la riga di sottotitoli attualmente visualizzata nella banda inferiore dello screenshot. Disattivato per impostazione predefinita. Richiede Screenshot video."
+    "message": "Aggiunge il sottotitolo sullo schermo in fondo all'immagine quando fai uno screenshot del video."
   },
   "feature_downloadSubtitlesWithScreenshot_name": {
     "message": "Includi sottotitoli nello screenshot"
@@ -3353,7 +3353,7 @@
     "message": "Sottotitoli bilingue"
   },
   "feature_dualSubtitleLanguage_desc": {
-    "message": "Scegli la lingua dei sottotitoli mostrati sotto quelli nativi di YouTube"
+    "message": "La seconda lingua dei sottotitoli, mostrata sotto quelli di YouTube."
   },
   "feature_dualSubtitleLanguage_name": {
     "message": "Lingua del secondo sottotitolo"
@@ -3368,7 +3368,7 @@
     "message": "fare una pausa, promemoria, riposo"
   },
   "feature_dwDailyCapMin_desc": {
-    "message": "Quanti minuti al giorno vuoi guardare. Astra Deck ti avvisa quando ci arrivi. Imposta 0 per non avere limiti."
+    "message": "Quanti minuti al giorno vuoi guardare prima che Astra Deck ti avvisi, oppure 0 per nessun limite."
   },
   "feature_dwDailyCapMin_name": {
     "message": "Limite di visione giornaliero"
@@ -3404,13 +3404,13 @@
     "message": "Espandi larghezza video"
   },
   "feature_featureDisableFeed_desc": {
-    "message": "Mette in pausa le funzioni che il progetto ha confermato rotte da una modifica di YouTube, finché non arriva una correzione. Scarica un piccolo file di testo dal repository di Astra Deck; può solo mettere in pausa una funzione, mai attivarla."
+    "message": "Mette in pausa una funzione che un cambiamento di YouTube ha rotto, finché non esce una correzione. Astra legge un piccolo elenco dal suo repository GitHub, che può solo mettere in pausa le funzioni."
   },
   "feature_featureDisableFeed_name": {
     "message": "Avvisi di guasti noti"
   },
   "feature_feedPrefilter_desc": {
-    "message": "Rimuovi i canali bloccati dai dati del feed di YouTube prima che la pagina costruisca una scheda, invece di nascondere la scheda dopo. Playlist e player video non vengono mai toccati."
+    "message": "Toglie i canali bloccati prima che la pagina li mostri, così le loro schede non compaiono nemmeno per un attimo. Playlist e player non vengono toccati."
   },
   "feature_feedPrefilter_name": {
     "message": "Filtra i feed prima del rendering"
@@ -3422,7 +3422,7 @@
     "message": "Profilo selezione feed"
   },
   "feature_filmotTitleRestore_desc": {
-    "message": "Ripristina i titoli dei video eliminati e privati di una playlist, dopo aver attivato Mostra video non disponibili nel menu della playlist. Invia gli ID di quei video a Filmot con la tua chiave API, da impostare nel popup della barra degli strumenti. Senza chiave, ogni riga rimanda alla pagina di Filmot di quel video.",
+    "message": "Ripristina i titoli dei video eliminati e privati di una playlist, dopo aver attivato Mostra video non disponibili nel menu della playlist. Invia gli ID di quei video a Filmot con la tua chiave API, impostata nel popup della barra degli strumenti, oppure senza chiave collega ogni video alla sua pagina su Filmot.",
     "description": "Description of the setting. Filmot is a brand name. Show unavailable videos is YouTube's own menu item."
   },
   "feature_filmotTitleRestore_name": {
@@ -3445,7 +3445,7 @@
     "message": "finestra intera, riempire la finestra, player più grande"
   },
   "feature_floatingLogoOnWatch_desc": {
-    "message": "Sostituisci i controlli destri nativi del player con link rapidi Astra, strumenti locali e impostazioni"
+    "message": "Mette i pulsanti di Astra nell'angolo in basso a destra del player al posto di quelli di YouTube: link rapidi, strumenti e impostazioni."
   },
   "feature_floatingLogoOnWatch_name": {
     "message": "Dock Astra nel Player"
@@ -3469,25 +3469,25 @@
     "message": "modalità scura, modalità notte, tema scuro"
   },
   "feature_forceDvr_desc": {
-    "message": "Chiedi a YouTube di permettere il riavvolgimento nelle dirette che dichiarano il DVR disattivato. Sperimentale e disattivato per impostazione predefinita; se la risposta del player cambia struttura, Astra Deck non la tocca e segnala il degrado."
+    "message": "Prova a farti tornare indietro nelle dirette che l'hanno disattivato. Non funziona con tutte."
   },
   "feature_forceDvr_name": {
     "message": "Forza DVR nelle dirette"
   },
   "feature_forceH264_desc": {
-    "message": "Preferisci H.264 (AVC) rispetto a VP9/AV1 per un minor consumo CPU su hardware meno recente. Potrebbe ridurre la qualita massima. Usa il bridge codec nel mondo MAIN."
+    "message": "Riproduce i video in H.264 invece che in VP9 o AV1, più leggero per i computer vecchi. Di solito la qualità arriva al massimo a 1080p."
   },
   "feature_forceH264_name": {
     "message": "Forza codec H.264"
   },
   "feature_forceStandardFps_desc": {
-    "message": "Attenua le voci HFR nel menu qualita. Per un affidabile 30fps, attiva Forza H.264 che limita a 1080p30."
+    "message": "Attenua le scelte a 60 fps nel menu della qualità. Per avere sempre 30 fps, attiva Forza codec H.264, che arriva a 1080p30."
   },
   "feature_forceStandardFps_name": {
     "message": "Forza frame rate standard"
   },
   "feature_forcedColorsSupport_desc": {
-    "message": "Sempre attivo: quando il sistema operativo segnala colori forzati (Contrasto elevato Windows, colori forzati GTK), i controlli iniettati da Astra usano automaticamente i colori di sistema cosi il testo resta leggibile e gli anelli di focus sono visibili. La media query stessa e il gate; questo toggle e mantenuto per compatibilita delle impostazioni e non ha effetti aggiuntivi."
+    "message": "Sempre attivo. Quando il sistema usa un tema ad alto contrasto, i pulsanti e i pannelli di Astra ne prendono i colori, quindi questo interruttore non cambia nulla."
   },
   "feature_forcedColorsSupport_name": {
     "message": "Supporto colori forzati / contrasto elevato"
@@ -3523,10 +3523,10 @@
     "message": "Scorri a schermo intero"
   },
   "feature_globalAriaLiveRegion_desc": {
-    "message": "Monta un singolo contenitore nascosto role=status / aria-live=polite sotto il body del documento. Gli screen reader annunciano qualsiasi testo che Astra scrive al suo interno (corpi dei toast, esiti dei filtri, cambiamenti di stato del download)."
+    "message": "Permette agli screen reader di leggere ad alta voce gli avvisi di Astra, come lo stato dei download e i risultati dei filtri."
   },
   "feature_globalAriaLiveRegion_name": {
-    "message": "Regione live per i toast"
+    "message": "Avvisi per screen reader"
   },
   "feature_grayscaleThumbnails_desc": {
     "message": "Mostra le miniature in scala di grigi per ridurre la distrazione visiva -- il colore si ripristina al passaggio del mouse"
@@ -3868,7 +3868,7 @@
     "message": "Nascondi raccolte fondi"
   },
   "feature_hideGeminiButtons_desc": {
-    "message": "Rimuovi le azioni con il marchio Gemini senza nascondere le altre aree AI"
+    "message": "Nasconde i pulsanti Gemini di YouTube e lascia stare le altre funzioni IA."
   },
   "feature_hideGeminiButtons_name": {
     "message": "Nascondi pulsanti Gemini"
@@ -4069,25 +4069,25 @@
     "message": "bloccare un canale, bloccare canali, parole vietate, filtro parole, lista nera"
   },
   "feature_hideVideosLowSignalFilter_desc": {
-    "message": "Nascondi i video che restano sotto la soglia di visualizzazioni dopo la soglia di età. Se mancano i metadati della scheda, non viene nascosto nulla."
+    "message": "Nasconde i video meno recenti che hanno ancora poche visualizzazioni. Imposta qui sotto età e visualizzazioni; un video resta se YouTube non le mostra."
   },
   "feature_hideVideosLowSignalFilter_name": {
     "message": "Nascondi video poco rilevanti"
   },
   "feature_hideVideosLowSignalMinAgeDays_desc": {
-    "message": "Considera poco rilevante una scheda con poche visualizzazioni solo dopo questo numero di giorni. Se mancano i metadati dell'età, non viene nascosto nulla."
+    "message": "Quanti giorni ha un video per trovare pubblico prima di poter essere nascosto."
   },
   "feature_hideVideosLowSignalMinAgeDays_name": {
     "message": "Soglia di età per video poco rilevanti"
   },
   "feature_hideVideosLowSignalMinViews_desc": {
-    "message": "Visualizzazioni minime usate dal criterio dei video poco rilevanti. Imposta 0 per disattivare la parte sulle visualizzazioni."
+    "message": "I video con meno visualizzazioni di così possono essere nascosti. Con 0 non ne viene nascosto nessuno."
   },
   "feature_hideVideosLowSignalMinViews_name": {
     "message": "Soglia di visualizzazioni per video poco rilevanti"
   },
   "feature_hideVideosMadeWithAiFilter_desc": {
-    "message": "Nasconde i video che YouTube etichetta come creati con l'IA. Astra impara l'etichetta quando apri un video, poi nasconde le sue schede ovunque. Non invia nulla."
+    "message": "Nasconde i video che YouTube segnala come creati con l'IA. Astra impara l'etichetta quando apri un video e poi ne nasconde le schede ovunque."
   },
   "feature_hideVideosMadeWithAiFilter_name": {
     "message": "Etichetta \"Creato con l'IA\""
@@ -4096,7 +4096,7 @@
     "message": "video IA, generati dall'IA, video falsi"
   },
   "feature_hideVideosMadeWithAiLookups_desc": {
-    "message": "Funziona con l'etichetta \"Creato con l'IA\". Chiede a YouTube l'etichetta di ogni scheda, così i video etichettati spariscono prima che tu li apra: una piccola richiesta per scheda, quattro alla volta, senza i tuoi cookie."
+    "message": "Chiede a YouTube l'etichetta IA di ogni video, così quelli etichettati spariscono prima che tu li apra. Funziona con l'etichetta \"Creato con l'IA\" e invia una piccola richiesta per scheda, senza i tuoi cookie."
   },
   "feature_hideVideosMadeWithAiLookups_name": {
     "message": "Cerca etichette IA"
@@ -4108,13 +4108,13 @@
     "message": "Indicatori di narrazione sintetica"
   },
   "feature_hideVideosUploadCadenceFilter_desc": {
-    "message": "Nascondi le schede che mostrano una frequenza di caricamento sopra la soglia locale al giorno. Le schede senza testo sulla frequenza restano visibili."
+    "message": "Nasconde i video dei canali che pubblicano più spesso del limite qui sotto. Funziona solo sulle schede che dicono quanto spesso pubblica un canale."
   },
   "feature_hideVideosUploadCadenceFilter_name": {
     "message": "Filtro frequenza di caricamento"
   },
   "feature_hideVideosUploadCadencePerDay_desc": {
-    "message": "Numero massimo di caricamenti al giorno accettato dal criterio della frequenza di caricamento."
+    "message": "Il numero massimo di video che un canale può caricare al giorno prima che le sue schede vengano nascoste."
   },
   "feature_hideVideosUploadCadencePerDay_name": {
     "message": "Soglia frequenza di caricamento"
@@ -4135,7 +4135,7 @@
     "message": "già visti, video già guardati"
   },
   "feature_homepageGridAlign_desc": {
-    "message": "Forza una griglia miniature uniforme nella homepage -- previene righe disallineate causate da altezze variabili di titoli/metadati"
+    "message": "Allinea i video della Home in righe regolari, anche quando alcuni titoli occupano più spazio."
   },
   "feature_homepageGridAlign_name": {
     "message": "Allineamento griglia homepage"
@@ -4147,7 +4147,7 @@
     "message": "Stato iniziale Player (background)"
   },
   "feature_initialPlayerStateForeground_desc": {
-    "message": "Quando apri una pagina di visione in primo piano, riproduci o metti in pausa indipendentemente dalla scelta di riproduzione automatica della sessione precedente. \"Eredita\" lascia il comportamento nativo di YouTube invariato."
+    "message": "Cosa fa un video quando lo apri nella scheda che stai guardando. Eredita lascia decidere a YouTube."
   },
   "feature_initialPlayerStateForeground_name": {
     "message": "Stato iniziale Player (primo piano)"
@@ -4171,25 +4171,25 @@
     "message": "Rapporto mi piace/visualizzazioni"
   },
   "feature_listFeedLayout_desc": {
-    "message": "Mostra le schede video di Home, Iscrizioni, Ricerca e canali come righe, con le miniature a sinistra e i metadati a destra. In Iscrizioni decide il selettore di vista quando è attivo. Disattivato per impostazione predefinita e incompatibile con Video per riga."
+    "message": "Mostra i video di Home, Iscrizioni, Ricerca e canali in righe, con la miniatura a sinistra. Non si può usare insieme a Video per riga."
   },
   "feature_listFeedLayout_name": {
     "message": "Layout feed a elenco"
   },
   "feature_liveLatencyCatchup_desc": {
-    "message": "Mostra latenza e buffer della diretta nel player, poi usa un aumento limitato della velocità di riproduzione per raggiungere il bordo della diretta impostato."
+    "message": "Mostra di quanto sei indietro rispetto a una diretta e accelera leggermente finché non la raggiungi. Imposta qui sotto l'obiettivo e la velocità massima."
   },
   "feature_liveLatencyCatchup_name": {
     "message": "Recupero latenza dirette"
   },
   "feature_liveLatencyMaxRate_desc": {
-    "message": "Velocità di riproduzione massima usata durante il recupero; la velocità salvata del canale viene ripristinata dopo."
+    "message": "La velocità massima mentre recupera. Poi torna la tua."
   },
   "feature_liveLatencyMaxRate_name": {
     "message": "Velocità massima di recupero diretta"
   },
   "feature_liveLatencyTargetSeconds_desc": {
-    "message": "Avvia il recupero sopra questo ritardo dal bordo della diretta. Valori bassi recuperano prima ma possono cambiare velocità più spesso."
+    "message": "Quanti secondi di ritardo sono ammessi prima di accelerare. Un numero più basso recupera prima ma cambia velocità più spesso."
   },
   "feature_liveLatencyTargetSeconds_name": {
     "message": "Latenza obiettivo della diretta"
@@ -4207,19 +4207,19 @@
     "message": "Riepilogo AI locale (integrato nel browser)"
   },
   "feature_localAiTranscriptQa_desc": {
-    "message": "Fai domande supportate da citazioni con l’IA locale di Chrome o con un provider configurato scelto esplicitamente."
+    "message": "Fai domande sul video e ottieni risposte con il link al punto da cui vengono. Funziona con l'IA integrata di Chrome o con il servizio di IA che hai configurato."
   },
   "feature_localAiTranscriptQa_name": {
     "message": "Domande sulla trascrizione"
   },
   "feature_logarithmicVolume_desc": {
-    "message": "Rimappa il cursore del volume nativo su una curva di guadagno logaritmica per un controllo più fine ai livelli di ascolto bassi."
+    "message": "Rende il cursore del volume più preciso ai livelli bassi, così un piccolo movimento non fa un grande salto."
   },
   "feature_logarithmicVolume_name": {
     "message": "Curva del volume logaritmica"
   },
   "feature_logoToSubscriptions_desc": {
-    "message": "Reindirizza il logo YouTube nativo al tuo feed iscrizioni"
+    "message": "Facendo clic sul logo di YouTube si apre la pagina Iscrizioni invece della Home."
   },
   "feature_logoToSubscriptions_name": {
     "message": "Clic logo -> Iscrizioni"
@@ -4240,7 +4240,7 @@
     "message": "Barra mini player"
   },
   "feature_monetizationIndicator_desc": {
-    "message": "Aggiunge un indicatore sotto il titolo che mostra se il video e monetizzato (ha pubblicita / sovrapposizione sponsor) o meno. Euristico -- usa la sovrapposizione promozione a pagamento, la scheda sponsorizzazione e i dati delle categorie SponsorBlock quando disponibili."
+    "message": "Mostra sotto il titolo se il video sembra avere pubblicità o uno sponsor. È una stima basata sulla pagina e sui dati di SponsorBlock."
   },
   "feature_monetizationIndicator_name": {
     "message": "Indicatore di monetizzazione"
@@ -4258,7 +4258,7 @@
     "message": "Blocca velocita 1x sui video musicali"
   },
   "feature_newPlayerUiRestore_desc": {
-    "message": "Nasconde gli elementi del nuovo aspetto Player di YouTube (pannello overflow moderno Delhi, superfici azioni pill). Ripristina una barra di avanzamento piu compatta e controlli in stile originale."
+    "message": "Toglie i pulsanti in più dell'ultimo player di YouTube e rende la barra di avanzamento sottile e dritta. Cambia meno cose di Aspetto Player classico."
   },
   "feature_newPlayerUiRestore_name": {
     "message": "Ripristina aspetto Player classico"
@@ -4282,7 +4282,7 @@
     "message": "Disattiva vetro smerigliato"
   },
   "feature_notInterestedButton_desc": {
-    "message": "Aggiungi un pulsante X sulle miniature dei video per eliminare rapidamente i video tramite l'API di feedback di YouTube"
+    "message": "Aggiunge una X alle miniature che dice a YouTube che il video non ti interessa."
   },
   "feature_notInterestedButton_name": {
     "message": "\"Non mi interessa\" sulle miniature"
@@ -4300,7 +4300,7 @@
     "message": "Numero di notifiche"
   },
   "feature_notifyAutoDubbedAudio_desc": {
-    "message": "Mostra un toast una tantum quando YouTube seleziona automaticamente una traccia audio doppiata dall'AI (es. un video coreano doppiato in inglese). Puoi passare manualmente alla traccia originale nelle impostazioni del player."
+    "message": "Ti avvisa quando YouTube avvia un video con una voce doppiata dall'IA. Puoi tornare all'originale dalle impostazioni del player."
   },
   "feature_notifyAutoDubbedAudio_name": {
     "message": "Notifica audio doppiato dall'AI"
@@ -4312,7 +4312,7 @@
     "message": "Barra di avanzamento Nyan Cat"
   },
   "feature_oledTheme_desc": {
-    "message": "Sfondi nero puro OLED (#000) tramite i token --yt-sys-color-baseline. Sopravvive ai cambi tema nativi di YouTube perche modifichiamo i token stessi, non le classi delle superfici."
+    "message": "Rende nero puro lo sfondo scuro di YouTube, risparmiando energia sugli schermi OLED."
   },
   "feature_oledTheme_name": {
     "message": "Tema OLED"
@@ -4402,7 +4402,7 @@
     "message": "Pulsante modalità cinema"
   },
   "feature_pcHide_ytLogo_desc": {
-    "message": "Nascondi il pulsante brand nativo dai controlli del player"
+    "message": "Nasconde il pulsante con il logo di YouTube nei comandi del player."
   },
   "feature_pcHide_ytLogo_name": {
     "message": "Pulsante brand nativo"
@@ -4459,7 +4459,7 @@
     "message": "Sensibilità ai lampi"
   },
   "feature_pipButton_desc": {
-    "message": "Aggiunge un pulsante PiP con un clic ai controlli del player per il Picture-in-Picture nativo del browser"
+    "message": "Aggiunge al player un pulsante che tiene il video in una piccola finestra sopra le altre app."
   },
   "feature_pipButton_name": {
     "message": "Pulsante Picture-in-Picture"
@@ -4555,13 +4555,13 @@
     "message": "vecchio layout, vecchio YouTube, YouTube normale, aspetto originale"
   },
   "feature_presetFocus_desc": {
-    "message": "Visione senza distrazioni: nasconde Shorts, video correlati, scroll infinito, notifiche e autoplay. Attiva modalità Zen e tracciamento del benessere digitale."
+    "message": "Nasconde Shorts, video correlati, scorrimento infinito, notifiche e riproduzione automatica, e attiva la modalità Zen e il benessere digitale. Disattivalo per ritrovare le impostazioni di prima."
   },
   "feature_presetFocus_name": {
     "message": "Preset concentrazione"
   },
   "feature_presetPowerUser_desc": {
-    "message": "Massima densita di funzionalita: statistiche riproduzione, velocita persistente, controllo velocita fine, ripresa riproduzione, barra mini player, modalita concentrazione, ciclo A-B. Disattiva per ripristinare i valori precedenti."
+    "message": "Attiva statistiche di riproduzione, velocità ricordata, regolazione fine della velocità, ripresa della riproduzione, barra del mini player, modalità concentrazione e loop A-B. Disattivalo per ritrovare le impostazioni di prima."
   },
   "feature_presetPowerUser_name": {
     "message": "Preset utente avanzato"
@@ -4573,7 +4573,7 @@
     "message": "Preset privacy"
   },
   "feature_presetResearcher_desc": {
-    "message": "Pacchetto ricerca/studio: visualizzatore trascrizioni, segnalibri con timestamp, tracker tempo di visione, riepilogo AI, ricerca commenti. Disattiva per ripristinare i valori precedenti."
+    "message": "Attiva il visualizzatore di trascrizioni, i segnalibri con orario, il contatore del tempo di visione, i riassunti IA e la ricerca nei commenti. Disattivalo per ritrovare le impostazioni di prima."
   },
   "feature_presetResearcher_name": {
     "message": "Preset ricercatore"
@@ -4651,7 +4651,7 @@
     "message": "Spammer reazioni"
   },
   "feature_rectangularizeYouTube_desc": {
-    "message": "Rimuove gli sfondi pill / stadio / completamente arrotondati di YouTube. Qualsiasi sfondo con border-radius > 12px viene limitato a 8px. Avatar e anelli di avanzamento restano circolari."
+    "message": "Dà angoli più squadrati ai pulsanti e ai pannelli arrotondati di YouTube. Avatar e anelli di avanzamento restano rotondi."
   },
   "feature_rectangularizeYouTube_name": {
     "message": "Rettangolarizza interfaccia"
@@ -4690,7 +4690,7 @@
     "message": "Canali -> scheda Video"
   },
   "feature_reducedMotion_desc": {
-    "message": "Forza ogni animazione, transizione e comportamento di scorrimento iniettato da Astra a essere quasi istantaneo. Rispetta automaticamente l'impostazione prefers-reduced-motion del sistema operativo; questo toggle aggiunge un override incondizionato."
+    "message": "Disattiva le animazioni e lo scorrimento fluido di Astra. Se il sistema chiede già meno movimento, Astra lo rispetta anche senza questo interruttore."
   },
   "feature_reducedMotion_name": {
     "message": "Movimento ridotto (forte)"
@@ -4744,19 +4744,19 @@
     "message": "Densità della chat in replica"
   },
   "feature_researchSpacedReview_desc": {
-    "message": "Esporta i dati della modalita studio/lavoro in Markdown o CSV: totali tempo di visione, stato modalita concentrazione, stato benessere digitale e segnalibri con timestamp con link profondi."
+    "message": "Esporta i segnalibri temporali e il tempo di visione in Markdown o CSV. Può anche raccogliere le trascrizioni di un massimo di 20 video della pagina."
   },
   "feature_researchSpacedReview_name": {
     "message": "Esportazione studio/lavoro"
   },
   "feature_researchTranscriptIndex_desc": {
-    "message": "Indicizza i sottotitoli dei video idonei che visiti tramite il servizio di trascrizione condiviso, senza aprire il pannello trascrizione di YouTube. La ricerca resta locale in IndexedDB; nessuna telemetria."
+    "message": "Salva i sottotitoli dei video che guardi per cercarci dentro più tardi, senza aprire la trascrizione di YouTube. Restano su questo dispositivo, nell'archivio IndexedDB del browser."
   },
   "feature_researchTranscriptIndex_name": {
     "message": "Indice di ricerca trascrizioni"
   },
   "feature_researchTranscriptSearchPanel_desc": {
-    "message": "Aggiunge un pulsante \"Cerca trascrizioni\" nella pagina di visione che apre un'interfaccia di ricerca sull'indice IndexedDB locale delle trascrizioni. Richiede l'attivazione dell'indice di ricerca trascrizioni. Disattivato per impostazione predefinita."
+    "message": "Aggiunge alle pagine dei video un pulsante che cerca nei sottotitoli dei video già visti. Prima attiva Indice di ricerca trascrizioni."
   },
   "feature_researchTranscriptSearchPanel_name": {
     "message": "Pannello ricerca trascrizioni"
@@ -4789,13 +4789,13 @@
     "message": "continua a guardare, dove ero rimasto, ricordare la posizione"
   },
   "feature_returnDislikeOnCards_desc": {
-    "message": "Mostra una barra con il rapporto Mi piace stimato sulle miniature visibili usando la stessa cache limitata di Return YouTube Dislike."
+    "message": "Mostra sulle miniature una barretta con la quota di \"Mi piace\". I numeri sono stime di Return YouTube Dislike."
   },
   "feature_returnDislikeOnCards_name": {
     "message": "Rapporto Mi piace nelle miniature"
   },
   "feature_returnDislike_desc": {
-    "message": "Ripristina un conteggio stimato dei non mi piace tramite l'API pubblica Return YouTube Dislike. Salvato localmente in Cache; rispetta un budget di 100 richieste/min. Nessun cookie inviato. Disattivato per impostazione predefinita."
+    "message": "Ripristina un numero stimato di \"Non mi piace\" con il servizio pubblico Return YouTube Dislike. I tuoi cookie non vengono inviati."
   },
   "feature_returnDislike_name": {
     "message": "Return YouTube Dislike"
@@ -4870,7 +4870,7 @@
     "message": "Salta sponsor"
   },
   "feature_sbPerChannelProfiles_desc": {
-    "message": "Sovrascrivi quali categorie SponsorBlock vengono saltate per ogni singolo canale"
+    "message": "Aggiunge accanto al nome del canale un pulsante per scegliere quali parti SponsorBlock salta su quel canale."
   },
   "feature_sbPerChannelProfiles_name": {
     "message": "Profili SponsorBlock per canale"
@@ -4924,7 +4924,7 @@
     "message": "Colore della selezione"
   },
   "feature_selectorHealthPanel_desc": {
-    "message": "Verifica i segnali di deriva dei selettori in tempo reale ed esporta un rapporto di salute JSON per aggiornare le fixture."
+    "message": "Mostra quali parti della pagina di YouTube Astra non trova più dopo un restyling. Puoi salvare il report in un file e allegarlo a una segnalazione."
   },
   "feature_selectorHealthPanel_name": {
     "message": "Salute selettori"
@@ -4945,7 +4945,7 @@
     "message": "Menu condivisione pulito"
   },
   "feature_shortsAsRegularVideo_desc": {
-    "message": "Aggiungi controlli di riproduzione nativi del browser e scorrimento agli Shorts di YouTube"
+    "message": "Aggiunge agli Shorts i normali comandi di riproduzione e una barra di avanzamento."
   },
   "feature_shortsAsRegularVideo_name": {
     "message": "Controlli Player Shorts"
@@ -5044,7 +5044,7 @@
     "message": "Incremento velocita"
   },
   "feature_sponsorBlockBaseUrl_desc": {
-    "message": "Sceglie l’host HTTPS principale usato da SponsorBlock e DeArrow."
+    "message": "Il server da cui SponsorBlock e DeArrow prendono i dati. L'indirizzo deve iniziare con https://."
   },
   "feature_sponsorBlockBaseUrl_name": {
     "message": "Host API SponsorBlock"
@@ -5062,7 +5062,7 @@
     "message": "Mirror (sponsorblock.kavin.rocks)"
   },
   "feature_sponsorBlockMirrorUrl_desc": {
-    "message": "Prova questo mirror approvato una volta se l’host principale non risponde."
+    "message": "Un secondo server da provare una volta quando quello principale non risponde."
   },
   "feature_sponsorBlockMirrorUrl_name": {
     "message": "Host di riserva SponsorBlock"
@@ -5104,7 +5104,7 @@
     "message": "Chat live fissa"
   },
   "feature_stickyVideo_desc": {
-    "message": "Video a schermo intero nelle pagine di visione. Scorri in basso per visualizzare i commenti affiancati. Scorri di nuovo in alto per tornare a schermo intero."
+    "message": "Riempie la finestra con il video nelle pagine di visione. Scorri in basso per leggere i commenti accanto e torna in cima per riempirla di nuovo."
   },
   "feature_stickyVideo_name": {
     "message": "Modalità cinema divisa"
@@ -5119,13 +5119,13 @@
     "message": "Interrompi loop degli Shorts"
   },
   "feature_storageQuotaLRU_desc": {
-    "message": "Limita con LRU le impostazioni in crescita (hiddenVideos, hiddenChannels, timestampBookmarks, da_branding_cache, sb_segments_cache) per prevenire l'esaurimento della quota"
+    "message": "Elimina le voci più vecchie quando un elenco salvato diventa molto lungo: video nascosti, video segnati come visti, canali bloccati e consentiti, note, segnalibri, riassunti IA, progressi e tempo di visione. Elimina anche i vecchi titoli DeArrow e segmenti SponsorBlock."
   },
   "feature_storageQuotaLRU_name": {
     "message": "Gestione quota archiviazione"
   },
   "feature_styledFilterChips_desc": {
-    "message": "Chip filtro compatti e dall'aspetto nativo nella home e nelle iscrizioni"
+    "message": "Rende più piccoli e ordinati i pulsanti degli argomenti sopra Home e Iscrizioni."
   },
   "feature_styledFilterChips_name": {
     "message": "Chip filtro stilizzati"
@@ -5179,7 +5179,7 @@
     "message": "Tag IA per i gruppi di iscrizioni"
   },
   "feature_subscriptionGroups_desc": {
-    "message": "Gruppi locali tipo PocketTube per il feed iscrizioni. Crea gruppi con nome, trascina i canali, ordina per data/durata/non visti/nuovi dall'ultima visita. I dati dei gruppi risiedono in subscriptionGroupData (solo locale); usa Esporta per fare il backup. L’importazione legge anche le iscrizioni esportate da Google Takeout o NewPipe."
+    "message": "Dividi le iscrizioni in gruppi con un nome da \"Modifica canali\" e usali per filtrare la pagina Iscrizioni. Puoi importare i canali da Google Takeout o NewPipe e salvare i gruppi in JSON, CSV o OPML."
   },
   "feature_subscriptionGroups_name": {
     "message": "Gruppi iscrizioni"
@@ -5248,7 +5248,7 @@
     "message": "Thumbnail HD"
   },
   "feature_timestampBookmarks_desc": {
-    "message": "Segna i momenti nei video con note personalizzate. Clicca un segnalibro per saltare al punto. Persistente tra le sessioni."
+    "message": "Ti permette di segnare momenti di un video e aggiungervi note. Fai clic su un segnalibro per tornarci, anche dopo giorni."
   },
   "feature_timestampBookmarks_name": {
     "message": "Segnalibri con timestamp"
@@ -5272,10 +5272,10 @@
     "message": "Normalizza titoli clickbait"
   },
   "feature_tokenThemeBridge_desc": {
-    "message": "Trasferisce il themeAccentColor dell'utente nei token nativi --yt-sys-color-* di YouTube cosi Badge nativi, stati hover e pulsanti primari seguono l'accento Astra senza ridisegnare ogni superficie."
+    "message": "Colora i pulsanti e i badge rossi di YouTube con il tuo colore di accento."
   },
   "feature_tokenThemeBridge_name": {
-    "message": "Bridge tema token nativi"
+    "message": "Colore di accento su YouTube"
   },
   "feature_transcriptAiHandoff_desc": {
     "message": "Aggiunge un pulsante nel player che copia la trascrizione e apre lo strumento AI scelto con un prompt di riepilogo precompilato"
@@ -5284,7 +5284,7 @@
     "message": "Trascrizione -> AI con un clic"
   },
   "feature_transcriptQaLane_desc": {
-    "message": "Mantieni le domande sul dispositivo oppure usa il provider configurato con i controlli esistenti per autorizzazioni, privacy e limite delle richieste."
+    "message": "Risponde alle domande con l'IA integrata di Chrome su questo dispositivo o con il servizio di IA che hai configurato."
   },
   "feature_transcriptQaLane_name": {
     "message": "Provider per le domande sulla trascrizione"
@@ -5299,7 +5299,7 @@
     "message": "trascrizione, testo del video, leggere il video, sottotitoli come testo"
   },
   "feature_uiFontFamily_desc": {
-    "message": "Sostituisce il carattere dell’interfaccia. Un breve elenco curato invece di un campo libero: una font-family arbitraria è una superficie di injection CSS, e per quello esiste già il CSS personalizzato."
+    "message": "Cambia il carattere in tutto YouTube. Scegline uno dall'elenco."
   },
   "feature_uiFontFamily_name": {
     "message": "Carattere dell’interfaccia"
@@ -5308,7 +5308,7 @@
     "message": "font della barra laterale, font dei titoli, carattere, cambiare font"
   },
   "feature_uiFontSize_desc": {
-    "message": "Sostituisci la dimensione base del carattere dell'interfaccia (0 = predefinita di YouTube, altrimenti da 8 a 20px)"
+    "message": "Cambia la dimensione del testo di YouTube, da 8 a 20 px. Con 0 resta quella di YouTube."
   },
   "feature_uiFontSize_name": {
     "message": "Dimensione carattere interfaccia"
@@ -5341,7 +5341,7 @@
     "message": "Capovolgi video"
   },
   "feature_videoInsights_desc": {
-    "message": "Mostra categoria, data esatta di caricamento, ID del canale e tag pubblicati dai metadati della pagina YouTube, con un recupero GitHub-full limitato."
+    "message": "Mostra la categoria, la data esatta di caricamento, l'ID del canale e i tag del video."
   },
   "feature_videoInsights_name": {
     "message": "Informazioni sul video"
@@ -5356,7 +5356,7 @@
     "message": "ripetere, a ripetizione, riprodurre di nuovo"
   },
   "feature_videoNotes_desc": {
-    "message": "Conserva una nota locale per il video corrente, esporta l’archivio delle note e limita l’archivio ai 1000 video modificati più di recente."
+    "message": "Scrivi una nota privata per ogni video, conservata su questo dispositivo. Puoi esportare le note e Astra tiene le ultime 1000 modificate."
   },
   "feature_videoNotes_name": {
     "message": "Note per video"
@@ -5368,7 +5368,7 @@
     "message": "Badge risoluzione sulle miniature"
   },
   "feature_videoRotation_desc": {
-    "message": "Ruota il video di 90/180/270 gradi tramite trasformazione CSS -- utile per registrazioni da telefono girate di lato"
+    "message": "Ruota l'immagine di 90, 180 o 270 gradi, per i video ripresi di lato."
   },
   "feature_videoRotation_name": {
     "message": "Rotazione video"
@@ -5383,7 +5383,7 @@
     "message": "catturare un fotogramma, istantanea, salvare un'immagine"
   },
   "feature_videoVisualFilters_desc": {
-    "message": "Regola luminosita / contrasto / saturazione / tonalita / scala di grigi / seppia tramite filtro CSS sull'elemento video"
+    "message": "Regola luminosità, contrasto, intensità e tonalità dell'immagine, oppure rendila grigia o seppia."
   },
   "feature_videoVisualFilters_name": {
     "message": "Filtri visivi video"
@@ -5410,19 +5410,19 @@
     "message": "Visualizzazioni su una riga a parte"
   },
   "feature_vlcMpvHandoff_desc": {
-    "message": "Solo profilo GitHub completo. Aggiunge pulsanti accanto al player che attivano URL di protocollo ytvlc:// o ytmpv://. Il gestore di protocollo deve essere registrato sul tuo sistema operativo -- Astra Deck non esegue mai binari direttamente. Disattivato per impostazione predefinita."
+    "message": "Aggiunge accanto al pulsante di download pulsanti che aprono il video in VLC o MPV. Prima attiva Profilo GitHub-Full nel popup della barra degli strumenti e configura il computer per aprire i link ytvlc:// e ytmpv://."
   },
   "feature_vlcMpvHandoff_name": {
     "message": "Trasferimento Stream VLC / MPV"
   },
   "feature_volumeBoostLevel_desc": {
-    "message": "Moltiplicatore di guadagno per lamplificazione del volume (1.0 = unita, max 10.0)"
+    "message": "Di quanto si alza il suono. 1 non cambia nulla e 10 è il massimo."
   },
   "feature_volumeBoostLevel_name": {
     "message": "Livello di amplificazione volume"
   },
   "feature_volumeBoost_desc": {
-    "message": "Amplifica laudio oltre il 100% tramite un nodo di guadagno Web Audio (fino a 10x). Utile per registrazioni silenziose."
+    "message": "Alza i video troppo bassi oltre il 100% di YouTube, fino a 10 volte. Regola quanto con Livello di amplificazione volume."
   },
   "feature_volumeBoost_name": {
     "message": "Amplificazione volume"
@@ -5431,13 +5431,13 @@
     "message": "più forte, troppo basso, amplificare, oltre il 100%, audio"
   },
   "feature_volumeWheelMode_desc": {
-    "message": "Scorri la rotellina del mouse sul player per cambiare il volume in passi del 5%. Un chip indicatore mobile mostra il nuovo livello per 1,2 s; nessuna scorciatoia da tastiera aggiunta."
+    "message": "Gira la rotellina del mouse sul player per cambiare il volume a passi del 5%."
   },
   "feature_volumeWheelMode_name": {
     "message": "Rotellina volume"
   },
   "feature_watchHistoryAnalytics_desc": {
-    "message": "Pannello modale che visualizza il tempo di visione YouTube degli ultimi 30 giorni come grafico a barre CSS (richiede Tracker tempo di visione)"
+    "message": "Aggiunge un pulsante che mostra in un grafico il tuo tempo di visione degli ultimi 30 giorni. Prima attiva Tracker tempo di visione."
   },
   "feature_watchHistoryAnalytics_name": {
     "message": "Analisi cronologia visione"
@@ -5455,7 +5455,7 @@
     "message": "Pulsante rapido Guarda dopo"
   },
   "feature_watchLaterWorkbench_desc": {
-    "message": "Strumenti per la playlist Guarda più tardi: filtra per età, durata, stato di visione, canale o titolo, visualizza e ordina i risultati, esporta CSV/JSON e rimuovi in sessioni limitate recuperabili"
+    "message": "Filtra e ordina la lista Guarda più tardi per età, durata, canale, titolo o se hai già visto il video. Puoi esportare i risultati, oppure toglierli e rimetterli se cambi idea."
   },
   "feature_watchLaterWorkbench_name": {
     "message": "Area di lavoro Guarda dopo"
@@ -5467,7 +5467,7 @@
     "message": "Flag di layout aggiuntivi"
   },
   "feature_watchPageRestyle_desc": {
-    "message": "Layout premium della pagina di visione per titolo, descrizione e metadati senza nascondere i controlli nativi"
+    "message": "Dà un aspetto più pulito a titolo, descrizione e dettagli sotto il video. I pulsanti di YouTube restano."
   },
   "feature_watchPageRestyle_name": {
     "message": "Restyle pagina di visione"
@@ -6740,7 +6740,7 @@
     "message": "Limita lo scorrimento infinito"
   },
   "qt_githubFullProfile_desc": {
-    "message": "Sblocca i controlli github-full (ad es. Cobalt e chiavi IA)"
+    "message": "Attiva gli extra assenti dalle versioni degli store, come i download con Cobalt, i pulsanti VLC e MPV e le chiavi IA"
   },
   "qt_githubFullProfile_name": {
     "message": "Profilo GitHub-Full"
@@ -6764,7 +6764,7 @@
     "message": "Velocità persistente"
   },
   "qt_privacyDataFlowPanel_desc": {
-    "message": "Mostra ogni origine API che Astra Deck può contattare"
+    "message": "Elenca tutti i siti web che Astra Deck può contattare"
   },
   "qt_privacyDataFlowPanel_name": {
     "message": "Pannello del flusso dati"
@@ -6776,7 +6776,7 @@
     "message": "Nascondi Shorts"
   },
   "qt_safeStoreProfile_desc": {
-    "message": "Nascondi i controlli github-full e ripulisci le chiavi durante l’esportazione"
+    "message": "Si limita a ciò che offrono le versioni degli store e lascia fuori dalle esportazioni le impostazioni degli extra"
   },
   "qt_safeStoreProfile_name": {
     "message": "Profilo Store-Safe"

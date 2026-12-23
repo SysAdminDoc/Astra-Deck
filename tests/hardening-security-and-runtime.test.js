@@ -1474,20 +1474,36 @@ test('storageQuotaLRU._prune no longer references the dead deArrowCache key', ()
     );
 });
 
-test('storageQuotaLRU description names every top-level cache it prunes', () => {
+test('storageQuotaLRU description names, in plain words, every list it prunes', () => {
+    // What the sweep deletes is read from its code, so a list added there
+    // without a word in the description fails here.
+    const named = {
+        hiddenVideos: 'hidden videos',
+        markedWatchedVideos: 'watched marks',
+        blockedChannels: 'blocked channels',
+        allowedChannels: 'allowed channels',
+        aiSummaries: 'AI summaries',
+        bookmarks: 'bookmarks',
+        watchProgress: 'watch progress',
+        watchTime: 'watch time',
+        videoNotesData: 'notes',
+        da_branding_cache: 'DeArrow titles',
+        sb_segments_cache: 'SponsorBlock segments'
+    };
     const pruneStart = ytkitSource.indexOf("id: 'storageQuotaLRU'");
-    const pruneBlock = ytkitSource.slice(pruneStart, pruneStart + 700);
-    // Pre-fix: description claimed to cover 'deArrowCache' (never existed).
-    assert.doesNotMatch(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*deArrowCache/,
-        'Description must not reference the dead deArrowCache key');
-    assert.match(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*da_branding_cache/,
-        'Description must name the real da_branding_cache top-level key so users can audit what the sweep actually touches');
-    assert.match(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*sb_segments_cache/,
-        'Description must name the SponsorBlock segment cache key so users can audit quota pruning');
-    assert.match(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*ytkit-hidden-videos/,
-        'Description must name the real hidden-video storage key');
-    assert.match(pruneBlock, /description:\s*(?:t\([^,]+,\s*)?['"][^'"]*ytkit-blocked-channels/,
-        'Description must name the real blocked-channel storage key');
+    const pruneBlock = ytkitSource.slice(pruneStart, ytkitSource.indexOf('this._timer = null;', pruneStart));
+    const pruned = [
+        ...[...pruneBlock.matchAll(/_pruneTopLevelStore\(\s*STORAGE_KEYS\.(\w+)/g)].map((m) => m[1]),
+        ...[...pruneBlock.matchAll(/storageWriteJSON\('(\w+)'/g)].map((m) => m[1]),
+        ...[...pruneBlock.matchAll(/appState\.settings\.(\w+) = /g)].map((m) => m[1])
+    ];
+    assert.deepEqual([...new Set(pruned)].sort(), Object.keys(named).sort());
+    const description = JSON.parse(fs.readFileSync(
+        path.join(__dirname, '..', 'extension', '_locales', 'en', 'messages.json'), 'utf8'
+    )).feature_storageQuotaLRU_desc.message;
+    for (const store of new Set(pruned)) {
+        assert.ok(description.includes(named[store]), `the description must mention ${store}`);
+    }
 });
 
 test('storageQuotaLRU sweeps real note/bookmark/watch stores, not the timestampBookmarks toggle', () => {
@@ -3591,7 +3607,7 @@ test('bulkCardActions scrub sessions are bounded, paced, logged locally, and und
     assert.match(block, /handleFileExport\(/, 'summary export must use the local file-download path');
     // Recoverable: undo removes the local hides.
     assert.match(block, /_removeHiddenVideos\?\.\(hiddenIds\)/, 'undo must remove the local hides');
-    assert.match(block, /native feedback stays applied/, 'undo copy must be honest that native feedback is not reverted');
+    assert.match(block, /YouTube keeps what you told it/, 'undo copy must be honest that native feedback is not reverted');
     assert.match(block, /_lifecycleToken: 0/, 'scrub sessions must track feature generations across teardown');
     assert.match(block, /if \(this\._lifecycleToken !== sessionToken\) break;/,
         'a scrub must stop after the feature is destroyed or reinitialized');

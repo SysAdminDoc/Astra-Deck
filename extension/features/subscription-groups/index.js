@@ -171,7 +171,7 @@
             name: t('feature_subscriptionGroups_name', 'Subscription Groups'),
             description: t(
                 'feature_subscriptionGroups_desc',
-                'PocketTube-grade local groups for your subscriptions feed. Create named groups, add channels via the Edit Channels panel, sort by date/duration/unwatched/new-since-last-visit, and back up or migrate groups with JSON, CSV, or OPML. Import also reads the subscriptions you export from Google Takeout or NewPipe.'
+                'Sort your subscriptions into named groups with the Edit Channels panel, then filter the Subscriptions page by them. Bring in channels from Google Takeout or NewPipe, and save your groups as JSON, CSV or OPML.'
             ),
             group: 'Subscriptions',
             icon: 'folder-tree',

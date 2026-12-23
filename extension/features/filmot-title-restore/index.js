@@ -239,7 +239,7 @@
         return {
             id: 'filmotTitleRestore',
             name: t('feature_filmotTitleRestore_name', 'Restore Deleted Video Titles'),
-            description: t('feature_filmotTitleRestore_desc', 'Puts titles back on deleted and private videos in a playlist, after you turn on Show unavailable videos in the playlist\'s menu. Sends those video IDs to Filmot using your own API key, set in the toolbar popup. Without a key, each row links to Filmot\'s page for that video.'),
+            description: t('feature_filmotTitleRestore_desc', 'Puts titles back on deleted and private videos in a playlist, after you turn on Show unavailable videos in the playlist\'s menu. Sends those video IDs to Filmot using your own API key from the toolbar popup, or links each video to its Filmot page when there\'s no key.'),
             group: 'Playlists',
             icon: 'history',
             pages: [PageTypes.PLAYLIST],

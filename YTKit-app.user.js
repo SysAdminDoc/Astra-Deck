@@ -6462,7 +6462,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'logoToSubscriptions',
 			name: t('feature_logoToSubscriptions_name', 'Logo Click → Subscriptions'),
-			description: t('feature_logoToSubscriptions_desc', 'Point the native YouTube home mark to your subscriptions feed'),
+			description: t('feature_logoToSubscriptions_desc', 'Clicking the YouTube logo opens your Subscriptions page instead of Home.'),
 			group: 'Home / Subscriptions',
 			icon: 'home',
 			_relinkLogo() {
@@ -6582,7 +6582,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'uiFontSize',
 			name: t('feature_uiFontSize_name', 'UI Font Size'),
-			description: t('feature_uiFontSize_desc', 'Override the base interface font size (0 = YouTube default, otherwise 8 to 20px)'),
+			description: t('feature_uiFontSize_desc', 'Changes YouTube\'s text size, from 8 to 20 px. 0 keeps YouTube\'s own size.'),
 			group: 'Theme',
 			icon: 'type',
 			_styleElement: null,
@@ -6604,7 +6604,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'uiFontFamily',
 			name: t('feature_uiFontFamily_name', 'UI Font'),
-			description: t('feature_uiFontFamily_desc', 'Override the interface typeface. A short curated list rather than a free-text field, because an arbitrary font-family string is a CSS injection surface, and Custom CSS already exists for that.'),
+			description: t('feature_uiFontFamily_desc', 'Changes the font across all of YouTube. Pick one from the list.'),
 			group: 'Theme',
 			icon: 'type',
 			type: 'select',
@@ -6677,7 +6677,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'homepageGridAlign',
 			name: t('feature_homepageGridAlign_name', 'Homepage Grid Align'),
-			description: t('feature_homepageGridAlign_desc', 'Force a uniform thumbnail grid on the homepage. Prevents misaligned rows caused by variable title and metadata heights.'),
+			description: t('feature_homepageGridAlign_desc', 'Lines up the videos on Home in even rows, even when some titles take more space than others.'),
 			group: 'Home / Subscriptions',
 			icon: 'layout-grid',
 			pages: [PageTypes.HOME],
@@ -6691,7 +6691,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'styledFilterChips',
 			name: t('feature_styledFilterChips_name', 'Styled Filter Chips'),
-			description: t('feature_styledFilterChips_desc', 'Compact, native-feeling filter chips on home and subscriptions'),
+			description: t('feature_styledFilterChips_desc', 'Makes the topic buttons above Home and Subscriptions smaller and tidier.'),
 			group: 'Theme',
 			icon: 'sliders-horizontal',
 			pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS],
@@ -6814,7 +6814,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'watchPageRestyle',
 			name: t('feature_watchPageRestyle_name', 'Watch Page Restyle'),
-			description: t('feature_watchPageRestyle_desc', 'Premium watch-page layout for title, description, and metadata without hiding native controls'),
+			description: t('feature_watchPageRestyle_desc', 'Gives the title, description and details under a video a cleaner layout. YouTube\'s own buttons stay.'),
 			group: 'Theme',
 			icon: 'layout',
 			pages: [PageTypes.WATCH],
@@ -6906,7 +6906,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'chatStyleComments',
 			name: t('feature_chatStyleComments_name', 'Studio Comments'),
-			description: t('feature_chatStyleComments_desc', 'Premium comment layout that preserves pinned comments, creator hearts, replies, and native actions'),
+			description: t('feature_chatStyleComments_desc', 'Gives comments a cleaner layout. Pinned comments, creator hearts, replies and YouTube\'s own buttons all stay.'),
 			group: 'Comments',
 			icon: 'message-square',
 			_styleElement: null,
@@ -7352,7 +7352,7 @@ const STORAGE_KEYS = Object.freeze({
 			|| 'ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > ytd-rich-section-renderer:has(> #content > ytd-rich-shelf-renderer:not([is-shorts]) #rich-shelf-header #icon[hidden]):not(ytd-rich-section-renderer:has(> #content > ytd-rich-shelf-renderer:not([is-shorts])) ~ *)'),
 		cssFeature('listFeedLayout',
 			t('feature_listFeedLayout_name', 'List Feed Layout'),
-			t('feature_listFeedLayout_desc', 'Show Home, Subscriptions, Search and channel video cards as rows with thumbnails on the left and metadata on the right. On Subscriptions the View switcher takes over when it\'s on. Off by default and mutually exclusive with Videos Per Row.'),
+			t('feature_listFeedLayout_desc', 'Shows videos on Home, Subscriptions, Search and channel pages as rows, with the thumbnail on the left. It can\'t be used together with Videos Per Row.'),
 			'Home / Subscriptions',
 			'rows-3',
 			(globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildListFeedLayoutCss && globalThis.YTKitFeatures.homeSubsCss.buildListFeedLayoutCss())
@@ -7742,7 +7742,7 @@ const STORAGE_KEYS = Object.freeze({
 		}) || {
 			id: 'floatingLogoOnWatch',
 			name: t('feature_floatingLogoOnWatch_name', 'Astra Player Dock'),
-			description: t('feature_floatingLogoOnWatch_desc', 'Replace native player right-controls with Astra quick links, local tools, and settings'),
+			description: t('feature_floatingLogoOnWatch_desc', 'Puts Astra\'s own buttons in the player\'s lower right corner in place of YouTube\'s: quick links, tools and settings.'),
 			group: 'Watch Page',
 			icon: 'layout',
 			_ruleId: 'floatingLogoRule',
@@ -7777,7 +7777,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'stickyVideo',
 			name: t('feature_stickyVideo_name', 'Theater Split'),
-			description: t('feature_stickyVideo_desc', 'Fullscreen video on watch pages. Scroll down to reveal comments side-by-side. Scroll back to top to return to fullscreen.'),
+			description: t('feature_stickyVideo_desc', 'Fills the window with the video on watch pages. Scroll down to read comments beside it, and back to the top to fill the window again.'),
 			group: 'Watch Page',
 			icon: 'picture-in-picture-2',
 			pages: [PageTypes.WATCH]
@@ -7800,7 +7800,7 @@ const STORAGE_KEYS = Object.freeze({
 			'ytd-merch-shelf-renderer'),
 		cssFeature('hideAskAi', t('feature_hideAskAi_name', 'Hide Ask AI'), t('feature_hideAskAi_desc', 'Remove Ask buttons, panels, and search suggestions, on Shorts too'), 'Watch Page', 'bot-off',
 			`ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has(.you-chat-entrypoint-button),yt-player-quick-action-buttons > .you-chat-entrypoint-button,yt-video-description-youchat-section-view-model,ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"],yt-searchbox [client-ve-type="307188"],yt-searchbox .ytSearchboxComponentAddMultimodalContextButtonContainer,yt-searchbox .ytSearchboxComponentAiSuggestionsContainer,yt-searchbox div:has(> .ytSearchboxComponentSuggestionsHeader),yt-searchbox .ytSuggestionComponentSuggestion:has(path[d^="M19 0a5 5 0 01-5 5"]),yt-searchbox .ytSuggestionComponentSuggestion:has(.ytSuggestionComponentAskHistorySubtitle),ytd-shorts button-view-model:has(path[d^="M12 2a1 1 0 00-1 1 8 8 0 01-8 8 1 1 0 000 2 8 8 0 018 8"]),ytd-popup-container ytd-menu-service-item-renderer:has(path[d^="M12 2a1 1 0 00-1 1 8 8 0 01-8 8 1 1 0 000 2 8 8 0 018 8"]),ytd-watch-metadata #flexible-item-buttons > conversational-ui-watch-metadata-button-view-model,ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([is-ask-ai]),ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="ask"]),ytd-reel-shelf-renderer:has([is-ask-ai]){display:none!important}`),
-		cssFeature('hideGeminiButtons', t('feature_hideGeminiButtons_name', 'Hide Gemini Buttons'), t('feature_hideGeminiButtons_desc', 'Remove Gemini-branded actions without hiding other AI surfaces'), 'Watch Page', 'sparkles-off',
+		cssFeature('hideGeminiButtons', t('feature_hideGeminiButtons_name', 'Hide Gemini Buttons'), t('feature_hideGeminiButtons_desc', 'Hides YouTube\'s Gemini buttons and leaves its other AI features alone.'), 'Watch Page', 'sparkles-off',
 			`ytd-watch-metadata #flexible-item-buttons > yt-button-view-model:has([data-action="gemini"]),ytd-watch-metadata #flexible-item-buttons > button-view-model:has([data-action="gemini"]),ytd-engagement-panel-section-list-renderer[target-id*="gemini" i],ytd-engagement-panel-section-list-renderer[panel-target-id*="gemini" i],[data-gemini],[data-ai-type="gemini"]{display:none!important}`),
 		cssFeature('hideAiSummary', t('feature_hideAiSummary_name', 'Hide AI Summary'), t('feature_hideAiSummary_desc', 'Remove AI summaries from videos, search results, and live chat'), 'Watch Page', 'bot-off',
 			`ytd-engagement-panel-section-list-renderer[target-id*="ai-summary" i],ytd-engagement-panel-section-list-renderer[target-id*="summary" i],ytd-engagement-panel-section-list-renderer[panel-target-id*="summary" i],ytd-ai-summary-renderer,ytd-expandable-metadata-renderer[has-video-summary],ytd-structured-description-content-renderer > #video-summary,yt-live-chat-banner-renderer:has(yt-live-chat-banner-chat-summary-renderer),[class*="ai-summary" i],[class*="aiSummary"]{display:none!important}`),
@@ -7948,7 +7948,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'commentEnhancements',
 			name: t('feature_commentEnhancements_name', 'Comment Enhancements'),
-			description: t('feature_commentEnhancements_desc', 'Highlight creator/OP replies, show like heat indicators, and add collapse-all-replies toggle per thread'),
+			description: t('feature_commentEnhancements_desc', 'Marks the creator\'s replies and the original commenter\'s, colors like counts by how popular a comment is, and adds a button that folds a thread\'s replies.'),
 			group: 'Comments',
 			icon: 'message-square',
 			pages: [PageTypes.WATCH],
@@ -9502,7 +9502,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'hideVideosMadeWithAiFilter',
 			name: t('feature_hideVideosMadeWithAiFilter_name', 'Made With AI Label'),
-			description: t('feature_hideVideosMadeWithAiFilter_desc', "Hide videos YouTube labels as made with AI. Astra learns the label when you open a video, then hides that video's cards everywhere. Sends nothing."),
+			description: t('feature_hideVideosMadeWithAiFilter_desc', 'Hides videos that YouTube labels as made with AI. Astra learns the label when you open a video, then hides that video\'s cards everywhere.'),
 			nameKey: 'feature_hideVideosMadeWithAiFilter_name',
 			descriptionKey: 'feature_hideVideosMadeWithAiFilter_desc',
 			group: 'Content',
@@ -9515,7 +9515,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'hideVideosMadeWithAiLookups',
 			name: t('feature_hideVideosMadeWithAiLookups_name', 'Look Up AI Labels'),
-			description: t('feature_hideVideosMadeWithAiLookups_desc', "Works with Made With AI Label. Asks YouTube for each card's label so labeled videos hide before you open them: one small request per card, four at a time, without your cookies."),
+			description: t('feature_hideVideosMadeWithAiLookups_desc', 'Asks YouTube for each video\'s AI label, so labeled ones are hidden before you open them. Works with Made With AI Label and sends one small request for every card, without your cookies.'),
 			nameKey: 'feature_hideVideosMadeWithAiLookups_name',
 			descriptionKey: 'feature_hideVideosMadeWithAiLookups_desc',
 			group: 'Content',
@@ -9528,7 +9528,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'hideVideosLowSignalFilter',
 			name: t('feature_hideVideosLowSignalFilter_name', 'Hide Low-Signal Videos'),
-			description: t('feature_hideVideosLowSignalFilter_desc', 'Hide videos that remain below the view threshold after the age threshold. Missing card metadata fails open.'),
+			description: t('feature_hideVideosLowSignalFilter_desc', 'Hides older videos that still have few views. You set the age and the view count below, and a video stays when YouTube doesn\'t show them.'),
 			nameKey: 'feature_hideVideosLowSignalFilter_name',
 			descriptionKey: 'feature_hideVideosLowSignalFilter_desc',
 			group: 'Content',
@@ -9541,7 +9541,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'hideVideosLowSignalMinViews',
 			name: t('feature_hideVideosLowSignalMinViews_name', 'Low-Signal View Threshold'),
-			description: t('feature_hideVideosLowSignalMinViews_desc', 'Minimum views used by the low-signal heuristic. Set to 0 to disable its view side.'),
+			description: t('feature_hideVideosLowSignalMinViews_desc', 'Videos with fewer views than this can be hidden. Set it to 0 to hide none.'),
 			nameKey: 'feature_hideVideosLowSignalMinViews_name',
 			descriptionKey: 'feature_hideVideosLowSignalMinViews_desc',
 			group: 'Content',
@@ -9558,7 +9558,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'hideVideosLowSignalMinAgeDays',
 			name: t('feature_hideVideosLowSignalMinAgeDays_name', 'Low-Signal Age Threshold'),
-			description: t('feature_hideVideosLowSignalMinAgeDays_desc', 'Only treat a low-view card as low-signal after this many days. Missing age metadata fails open.'),
+			description: t('feature_hideVideosLowSignalMinAgeDays_desc', 'How many days a video gets to find viewers before it can be hidden.'),
 			nameKey: 'feature_hideVideosLowSignalMinAgeDays_name',
 			descriptionKey: 'feature_hideVideosLowSignalMinAgeDays_desc',
 			group: 'Content',
@@ -9575,7 +9575,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'hideVideosUploadCadenceFilter',
 			name: t('feature_hideVideosUploadCadenceFilter_name', 'Upload Cadence Filter'),
-			description: t('feature_hideVideosUploadCadenceFilter_desc', 'Hide cards exposing an upload cadence above the local per-day threshold. Cards without cadence text remain visible.'),
+			description: t('feature_hideVideosUploadCadenceFilter_desc', 'Hides videos from channels that upload more often than the limit below. It only works on cards that say how often a channel posts.'),
 			nameKey: 'feature_hideVideosUploadCadenceFilter_name',
 			descriptionKey: 'feature_hideVideosUploadCadenceFilter_desc',
 			group: 'Content',
@@ -9588,7 +9588,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'hideVideosUploadCadencePerDay',
 			name: t('feature_hideVideosUploadCadencePerDay_name', 'Upload Cadence Threshold'),
-			description: t('feature_hideVideosUploadCadencePerDay_desc', 'Maximum uploads per day accepted by the upload-cadence heuristic.'),
+			description: t('feature_hideVideosUploadCadencePerDay_desc', 'The most videos a channel can upload in a day before its cards are hidden.'),
 			nameKey: 'feature_hideVideosUploadCadencePerDay_name',
 			descriptionKey: 'feature_hideVideosUploadCadencePerDay_desc',
 			group: 'Content',
@@ -10388,7 +10388,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'forceH264',
 			name: t('feature_forceH264_name', 'Force H.264 Codec'),
-			description: t('feature_forceH264_desc', 'Prefer H.264 (AVC) over VP9/AV1 for lower CPU usage on older hardware. May reduce max quality. Uses MAIN world codec bridge.'),
+			description: t('feature_forceH264_desc', 'Plays videos in H.264 instead of VP9 or AV1, which is easier on older computers. Quality usually tops out at 1080p.'),
 			group: 'Video Player',
 			icon: 'cpu',
 			init() {
@@ -11314,7 +11314,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'videoInsights',
 			name: t('feature_videoInsights_name', 'Video Insights'),
-			description: t('feature_videoInsights_desc', 'Reveal category, exact upload date, channel ID, and published tags from YouTube page metadata, with a bounded GitHub-full fallback.'),
+			description: t('feature_videoInsights_desc', 'Shows the video\'s category, exact upload date, channel ID and tags.'),
 			group: 'Watch Page',
 			icon: 'info',
 			pages: [PageTypes.WATCH]
@@ -11821,7 +11821,7 @@ const STORAGE_KEYS = Object.freeze({
 			{
 				id: 'antiTranslate',
 				name: t('feature_antiTranslate_name', 'Anti-Translate (Original Titles + Descriptions)'),
-				description: t('feature_antiTranslate_desc', 'Prevent YouTube from auto-translating video titles AND descriptions to your locale. Restores the original-language text on grid thumbnails + watch page.'),
+				description: t('feature_antiTranslate_desc', 'Shows video titles and descriptions in the language they were written in, on video cards and on the watch page.'),
 				group: 'Content',
 				icon: 'languages',
 				init() { DebugManager.log('AntiTranslate', 'Feature module unavailable'); },
@@ -11830,7 +11830,7 @@ const STORAGE_KEYS = Object.freeze({
 			{
 				id: 'antiTranslateChannelExceptions',
 				name: t('feature_antiTranslateChannelExceptions_name', 'Keep Translated Titles For'),
-				description: t('feature_antiTranslateChannelExceptions_desc', 'Channels whose translated titles stay as YouTube shows them. One channel ID (UC...) or /channel/ link per line. Handles aren\'t used, since one can change hands.'),
+				description: t('feature_antiTranslateChannelExceptions_desc', 'Channels whose titles stay the way YouTube shows them. Put one channel ID (UC...) or /channel/ link on each line, not a @name, since those can change owners.'),
 				group: 'Content',
 				icon: 'languages',
 				isSubFeature: true,
@@ -12512,7 +12512,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'notInterestedButton',
 			name: t('feature_notInterestedButton_name', '"Not Interested" on Thumbnails'),
-			description: t('feature_notInterestedButton_desc', 'Add an X button on video thumbnails to quickly dismiss videos via YouTube’s feedback API'),
+			description: t('feature_notInterestedButton_desc', 'Adds an X to thumbnails that tells YouTube you\'re not interested in the video.'),
 			group: 'Content',
 			icon: 'x-circle',
 			pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS, PageTypes.SEARCH],
@@ -12606,7 +12606,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'timestampBookmarks',
 			name: t('feature_timestampBookmarks_name', 'Timestamp Bookmarks'),
-			description: t('feature_timestampBookmarks_desc', 'Bookmark moments in videos with custom notes. Click a bookmark to seek. Persists across sessions.'),
+			description: t('feature_timestampBookmarks_desc', 'Lets you mark moments in a video and add notes to them. Click a bookmark to jump back to it, even days later.'),
 			group: 'Watch Page',
 			icon: 'bookmark',
 			pages: [PageTypes.WATCH],
@@ -13008,7 +13008,7 @@ const STORAGE_KEYS = Object.freeze({
 		}) || {
 			id: 'videoNotes',
 			name: t('feature_videoNotes_name', 'Per-Video Notes'),
-			description: t('feature_videoNotes_desc', 'Keep a local note for the current video, export the notes archive, and cap the store at the 1000 most recently edited videos.'),
+			description: t('feature_videoNotes_desc', 'Write a private note for each video, kept on this device. You can export your notes, and Astra keeps the 1,000 you edited last.'),
 			group: 'Watch Page',
 			icon: 'file-text',
 			pages: [PageTypes.WATCH],
@@ -14029,7 +14029,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'codecSelector',
 			name: t('feature_codecSelector_name', 'Codec Selector'),
-			description: t('feature_codecSelector_desc', 'Choose which video codec to prefer: Auto, Power-efficient (ask this device), H.264 (low CPU), VP9, or AV1 (best quality). Shares codec engine with Force H.264.'),
+			description: t('feature_codecSelector_desc', 'Picks the video format YouTube plays. H.264 is easy on older computers, AV1 gives the best quality, and Power-efficient takes what your device handles best.'),
 			group: 'Video Player',
 			icon: 'cpu',
 			type: 'select',
@@ -14060,7 +14060,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'ageRestrictionBypass',
 			name: t('feature_ageRestrictionBypass_name', 'Age Restriction Bypass'),
-			description: t('feature_ageRestrictionBypass_desc', 'Bypass age verification by fetching video data from YouTube’s embed endpoint. No sign-in required.'),
+			description: t('feature_ageRestrictionBypass_desc', 'Tries to play age-restricted videos without signing in or confirming your age. Some videos still won\'t load.'),
 			group: 'Playback',
 			icon: 'shield-off',
 			pages: [PageTypes.WATCH],
@@ -15212,7 +15212,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'forceStandardFps',
 			name: t('feature_forceStandardFps_name', 'Force Standard Frame Rate'),
-			description: t('feature_forceStandardFps_desc', 'Dims HFR entries in the quality menu. For reliable 30fps, enable Force H.264 which caps at 1080p30.'),
+			description: t('feature_forceStandardFps_desc', 'Grays out the 60 fps choices in the quality menu. To make sure you get 30 fps, turn on Force H.264 Codec, which tops out at 1080p30.'),
 			group: 'Video Player',
 			icon: 'film',
 			init() {
@@ -16347,7 +16347,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'logarithmicVolume',
 			name: t('feature_logarithmicVolume_name', 'Logarithmic Volume Curve'),
-			description: t('feature_logarithmicVolume_desc', 'Remap the native volume slider to a logarithmic gain curve for finer control at quiet listening levels.'),
+			description: t('feature_logarithmicVolume_desc', 'Makes the volume slider finer at the quiet end, so a small move doesn\'t make a big jump.'),
 			group: 'Playback',
 			icon: 'volume-2',
 			_volumeHandler: null,
@@ -16458,7 +16458,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'pipButton',
 			name: t('feature_pipButton_name', 'Picture-in-Picture Button'),
-			description: t('feature_pipButton_desc', 'Adds a one-click PiP button to the player controls for native browser Picture-in-Picture'),
+			description: t('feature_pipButton_desc', 'Adds a player button that keeps the video playing in a small window on top of your other apps.'),
 			group: 'Video Player',
 			icon: 'airplay',
 			_btn: null,
@@ -16845,7 +16845,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'liveLatencyCatchup',
 			name: t('feature_liveLatencyCatchup_name', 'Live Latency Catch-up'),
-			description: t('feature_liveLatencyCatchup_desc', 'Show live latency and buffer in the player chrome, then use a bounded playback-rate boost to reach the configured live edge target.'),
+			description: t('feature_liveLatencyCatchup_desc', 'Shows how far behind a live stream you are and plays a little faster until you\'ve caught up. Set the target and the top speed below.'),
 			group: 'Playback',
 			icon: 'gauge',
 			pages: [PageTypes.WATCH],
@@ -17032,7 +17032,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'liveLatencyTargetSeconds',
 			name: t('feature_liveLatencyTargetSeconds_name', 'Live Latency Target'),
-			description: t('feature_liveLatencyTargetSeconds_desc', 'Start catch-up above this live-edge delay. Lower values catch up sooner but may change speed more often.'),
+			description: t('feature_liveLatencyTargetSeconds_desc', 'How many seconds behind you can be before it speeds up. A lower number catches up sooner but changes speed more often.'),
 			group: 'Playback',
 			icon: 'gauge',
 			type: 'range',
@@ -17049,7 +17049,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'liveLatencyMaxRate',
 			name: t('feature_liveLatencyMaxRate_name', 'Live Catch-up Max Rate'),
-			description: t('feature_liveLatencyMaxRate_desc', 'Maximum playback rate used while catching up; your saved channel speed is restored afterward.'),
+			description: t('feature_liveLatencyMaxRate_desc', 'The fastest speed used while catching up. Your own speed comes back afterward.'),
 			group: 'Playback',
 			icon: 'gauge',
 			type: 'range',
@@ -19072,7 +19072,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'cleanUiPreset',
 			name: t('feature_cleanUiPreset_name', 'Compact Clean UI'),
-			description: t('feature_cleanUiPreset_desc', 'Owner preset: hides panel branding, search, and category headers, compresses navigation, silences toast notifications, and hides the subscriptions resume banner. Off by default.'),
+			description: t('feature_cleanUiPreset_desc', 'Slims down Astra\'s settings panel by removing its logo, search box and group headings. It also silences Astra\'s notices and hides the resume banner on Subscriptions.'),
 			group: 'Theme',
 			icon: 'eye-off',
 			init() {
@@ -19111,7 +19111,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'customCssInjection',
 			name: t('feature_customCssInjection_name', 'Custom CSS'),
-			description: t('feature_customCssInjection_desc', 'Inject your own custom CSS rules into YouTube pages'),
+			description: t('feature_customCssInjection_desc', 'Restyles YouTube with CSS rules you write yourself.'),
 			group: 'Theme',
 			icon: 'code',
 			_styleEl: null,
@@ -19146,7 +19146,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'customCssCode',
 			name: t('feature_customCssCode_name', 'Custom CSS Rules'),
-			description: t('feature_customCssCode_desc', 'CSS applied while Custom CSS is enabled'),
+			description: t('feature_customCssCode_desc', 'The CSS rules to add to YouTube while Custom CSS is on.'),
 			group: 'Theme',
 			icon: 'code',
 			isSubFeature: true,
@@ -20779,7 +20779,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'shortsAsRegularVideo',
 			name: t('feature_shortsAsRegularVideo_name', 'Shorts Player Controls'),
-			description: t('feature_shortsAsRegularVideo_desc', 'Add native browser playback controls and scrubbing to YouTube Shorts'),
+			description: t('feature_shortsAsRegularVideo_desc', 'Adds normal playback controls and a seek bar to Shorts.'),
 			group: 'Content',
 			icon: 'film',
 			_styleElement: null,
@@ -21528,8 +21528,8 @@ const STORAGE_KEYS = Object.freeze({
 			init() { DebugManager.log('SponsorBlock', 'Feature module unavailable'); },
 			destroy() {}
 		}),
-		{ id: 'sponsorBlockBaseUrl', name: t('feature_sponsorBlockBaseUrl_name', 'SponsorBlock API Host'), description: t('feature_sponsorBlockBaseUrl_desc', 'Choose the primary HTTPS host used by SponsorBlock and DeArrow.'), group: 'Content', icon: 'link', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')}], init(){}, destroy(){} },
-		{ id: 'sponsorBlockMirrorUrl', name: t('feature_sponsorBlockMirrorUrl_name', 'SponsorBlock Fallback Host'), description: t('feature_sponsorBlockMirrorUrl_desc', 'Try this approved mirror once when the primary API host fails.'), group: 'Content', icon: 'route', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')},{value:'',label:t('feature_sponsorBlockDisabled_label', 'Disabled')}], init(){}, destroy(){} },
+		{ id: 'sponsorBlockBaseUrl', name: t('feature_sponsorBlockBaseUrl_name', 'SponsorBlock API Host'), description: t('feature_sponsorBlockBaseUrl_desc', 'The server SponsorBlock and DeArrow get their data from. Its address has to start with https://.'), group: 'Content', icon: 'link', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')}], init(){}, destroy(){} },
+		{ id: 'sponsorBlockMirrorUrl', name: t('feature_sponsorBlockMirrorUrl_name', 'SponsorBlock Fallback Host'), description: t('feature_sponsorBlockMirrorUrl_desc', 'A second server to try once when the main one doesn\'t answer.'), group: 'Content', icon: 'route', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')},{value:'',label:t('feature_sponsorBlockDisabled_label', 'Disabled')}], init(){}, destroy(){} },
 		{ id: 'sbCat_sponsor', name: t('feature_sbCat_sponsor_name', 'Skip Sponsors'), description: t('feature_sbCat_sponsor_desc', 'Paid promotions and sponsorship segments'), group: 'Content', icon: 'circle-dollar-sign', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
 		{ id: 'sbCat_intro', name: t('feature_sbCat_intro_name', 'Skip Intros'), description: t('feature_sbCat_intro_desc', 'Intro animations and branding'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
 		{ id: 'sbCat_outro', name: t('feature_sbCat_outro_name', 'Skip Outros'), description: t('feature_sbCat_outro_desc', 'Endcards and outro sequences'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
@@ -21542,7 +21542,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'sbPerChannelProfiles',
 			name: t('feature_sbPerChannelProfiles_name', 'SponsorBlock Per-Channel Profiles'),
-			description: t('feature_sbPerChannelProfiles_desc', 'Override which SponsorBlock categories are skipped on a per-channel basis. Adds a chip next to the channel name on the watch page to configure overrides. Overrides persist in sbPerChannelProfilesData with a 500-entry cap.'),
+			description: t('feature_sbPerChannelProfiles_desc', 'Adds a button next to the channel name where you pick which parts SponsorBlock skips on that channel.'),
 			group: 'Content',
 			icon: 'user-cog',
 			pages: [PageTypes.WATCH],
@@ -21873,7 +21873,7 @@ const STORAGE_KEYS = Object.freeze({
 			init() { DebugManager.log('DeArrow', 'Feature module unavailable'); },
 			destroy() {}
 		}),
-		{ id: 'daSurfaceWatch', name: t('feature_daSurfaceWatch_name', 'Watch Page'), description: t('feature_daSurfaceWatch_desc', 'Use DeArrow on the primary video and its metadata'), group: 'Content', icon: 'play-circle', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+		{ id: 'daSurfaceWatch', name: t('feature_daSurfaceWatch_name', 'Watch Page'), description: t('feature_daSurfaceWatch_desc', 'Use DeArrow\'s title and thumbnail for the video you\'re watching.'), group: 'Content', icon: 'play-circle', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daSurfaceRelated', name: t('feature_daSurfaceRelated_name', 'Related Videos'), description: t('feature_daSurfaceRelated_desc', 'Use DeArrow in the recommendations beside a video'), group: 'Content', icon: 'list', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daSurfaceHome', name: t('feature_daSurfaceHome_name', 'Home Feed'), description: t('feature_daSurfaceHome_desc', 'Use DeArrow on the YouTube home feed'), group: 'Content', icon: 'home', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daSurfaceSearch', name: t('feature_daSurfaceSearch_name', 'Search Results'), description: t('feature_daSurfaceSearch_desc', 'Use DeArrow in YouTube search results'), group: 'Content', icon: 'search', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
@@ -21886,7 +21886,7 @@ const STORAGE_KEYS = Object.freeze({
 		{ id: 'daThumbSaturation', name: t('feature_daThumbSaturation_name', 'Thumbnail Saturation'), description: t('feature_daThumbSaturation_desc', 'Fades the color out of thumbnails on cards DeArrow handles. 0% is black and white.'), group: 'Content', icon: 'image', type: 'range', min: 0, max: 100, step: 5, formatValue: value => `${Math.round(value)}%`, isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daCleanEmojis', name: t('feature_daCleanEmojis_name', 'Remove Emojis'), description: t('feature_daCleanEmojis_desc', 'Strips emojis and fancy lettering from the titles DeArrow formats.'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daTitleFormat', name: t('feature_daTitleFormat_name', 'Title Format'), description: t('feature_daTitleFormat_desc', 'How to format replacement titles'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'sentence',label:t('deArrowTitleSentenceCase', 'Sentence case')},{value:'title_case',label:t('deArrowTitleTitleCase', 'Title Case')},{value:'original',label:t('deArrowModeOriginal', 'Original')}], init(){}, destroy(){} },
-		{ id: 'deArrowCasualMode', name: t('feature_deArrowCasualMode_name', 'Casual Mode'), description: t('feature_deArrowCasualMode_desc', 'Keep descriptive titles unchanged and only replace titles that have crowd-submitted DeArrow alternatives'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+		{ id: 'deArrowCasualMode', name: t('feature_deArrowCasualMode_name', 'Casual Mode'), description: t('feature_deArrowCasualMode_desc', 'Keeps the original title when enough DeArrow users have voted it good enough, and only swaps the others.'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daCasualFunny', name: t('feature_daCasualFunny_name', 'Casual Votes: Funny'), description: t('feature_daCasualFunny_desc', 'Votes in the funny category that keep an original title in casual mode. 0 ignores the category.'), group: 'Content', icon: 'thumbs-up', type: 'range', min: 0, max: 10, step: 1, formatValue: value => Math.round(value) === 0 ? t('deArrowCasualIgnored', 'Ignored') : String(Math.round(value)), isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daCasualCreative', name: t('feature_daCasualCreative_name', 'Casual Votes: Creative'), description: t('feature_daCasualCreative_desc', 'Votes in the creative category that keep an original title in casual mode. 0 ignores the category.'), group: 'Content', icon: 'thumbs-up', type: 'range', min: 0, max: 10, step: 1, formatValue: value => Math.round(value) === 0 ? t('deArrowCasualIgnored', 'Ignored') : String(Math.round(value)), isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daCasualClever', name: t('feature_daCasualClever_name', 'Casual Votes: Clever'), description: t('feature_daCasualClever_desc', 'Votes in the clever category that keep an original title in casual mode. 0 ignores the category.'), group: 'Content', icon: 'thumbs-up', type: 'range', min: 0, max: 10, step: 1, formatValue: value => Math.round(value) === 0 ? t('deArrowCasualIgnored', 'Ignored') : String(Math.round(value)), isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
@@ -21894,10 +21894,10 @@ const STORAGE_KEYS = Object.freeze({
 		{ id: 'daCasualOther', name: t('feature_daCasualOther_name', 'Casual Votes: Other'), description: t('feature_daCasualOther_desc', 'Votes in the other category that keep an original title in casual mode. 0 ignores the category.'), group: 'Content', icon: 'thumbs-up', type: 'range', min: 0, max: 10, step: 1, formatValue: value => Math.round(value) === 0 ? t('deArrowCasualIgnored', 'Ignored') : String(Math.round(value)), isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daCasualFormat', name: t('feature_daCasualFormat_name', 'Format Accepted Originals'), description: t('feature_daCasualFormat_desc', 'In casual mode, still format an original title that voters accepted.'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daCasualOriginalThumb', name: t('feature_daCasualOriginalThumb_name', 'Keep the Thumbnail Too'), description: t('feature_daCasualOriginalThumb_desc', 'In casual mode, also keep the creator\'s thumbnail when voters accepted the original title.'), group: 'Content', icon: 'image', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-		{ id: 'daFallbackFormat', name: t('feature_daFallbackFormat_name', 'Format Original Titles'), description: t('feature_daFallbackFormat_desc', 'Format the original title when no crowdsourced submission exists'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
+		{ id: 'daFallbackFormat', name: t('feature_daFallbackFormat_name', 'Format Original Titles'), description: t('feature_daFallbackFormat_desc', 'How to tidy the original title when nobody has suggested a better one on DeArrow.'), group: 'Content', icon: 'type', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daShowOriginalHover', name: t('feature_daShowOriginalHover_name', 'Show Original on Hover'), description: t('feature_daShowOriginalHover_desc', 'Hover over a replaced title to see the original'), group: 'Content', icon: 'eye', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
 		{ id: 'daShowOriginalTitle', name: t('feature_daShowOriginalTitle_name', 'Show Original Title'), description: t('feature_daShowOriginalTitle_desc', 'Show the original title beneath the DeArrow replacement'), group: 'Content', icon: 'rows-3', isSubFeature: true, parentId: 'deArrow', init(){}, destroy(){} },
-		{ id: 'daCacheTTL', name: t('feature_daCacheTTL_name', 'Cache Duration'), description: t('feature_daCacheTTL_desc', 'Hours to cache branding data locally before refreshing'), group: 'Content', icon: 'clock', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'0',label:t('deArrowCacheNone', 'No cache')},{value:'1',label:t('deArrowCache1h', '1 hour')},{value:'4',label:t('deArrowCache4h', '4 hours')},{value:'12',label:t('deArrowCache12h', '12 hours')},{value:'24',label:t('deArrowCache24h', '24 hours')},{value:'72',label:t('deArrowCache3d', '3 days')}], init(){}, destroy(){} },
+		{ id: 'daCacheTTL', name: t('feature_daCacheTTL_name', 'Cache Duration'), description: t('feature_daCacheTTL_desc', 'How many hours to keep DeArrow\'s titles and thumbnails before checking for newer ones.'), group: 'Content', icon: 'clock', isSubFeature: true, parentId: 'deArrow', type: 'select', options: [{value:'0',label:t('deArrowCacheNone', 'No cache')},{value:'1',label:t('deArrowCache1h', '1 hour')},{value:'4',label:t('deArrowCache4h', '4 hours')},{value:'12',label:t('deArrowCache12h', '12 hours')},{value:'24',label:t('deArrowCache24h', '24 hours')},{value:'72',label:t('deArrowCache3d', '3 days')}], init(){}, destroy(){} },
 		{
 			id: 'showStatisticsDashboard',
 			name: t('feature_showStatisticsDashboard_name', 'Statistics Dashboard'),
@@ -22142,7 +22142,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'actionToasts',
 			name: t('feature_actionToasts_name', 'Action Notices'),
-			description: t('feature_actionToasts_desc', 'Show a short popup after actions like hiding a video, marking one as watched or skipping a chapter. Off by default. Warnings and errors still pop up, screen readers still hear every notice, and the settings panel keeps its own confirmations.'),
+			description: t('feature_actionToasts_desc', 'Shows a short notice after actions like hiding a video or skipping a chapter. Warnings always show, and screen readers hear every notice either way.'),
 			group: 'Advanced',
 			icon: 'bell-ring',
 			init() {},
@@ -22221,8 +22221,8 @@ const STORAGE_KEYS = Object.freeze({
 		},
 		{
 			id: 'disableSpaNavigation',
-			name: t('feature_disableSpaNavigation_name', 'Disable SPA Navigation'),
-			description: t('feature_disableSpaNavigation_desc', 'Force full page loads instead of YouTube’s smooth transitions (fixes player sizing issues)'),
+			name: t('feature_disableSpaNavigation_name', 'Full Page Loads'),
+			description: t('feature_disableSpaNavigation_desc', 'Loads every YouTube page from scratch instead of switching in place. It\'s slower, but it can fix a player that ends up the wrong size.'),
 			group: 'Advanced',
 			icon: 'refresh-cw',
 			_clickHandler: null,
@@ -22260,7 +22260,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'videoRotation',
 			name: t('feature_videoRotation_name', 'Video Rotation'),
-			description: t('feature_videoRotation_desc', 'Rotate the video 90, 180, or 270 degrees via CSS transform. Useful for sideways phone recordings.'),
+			description: t('feature_videoRotation_desc', 'Turns the picture by 90, 180 or 270 degrees, for videos filmed sideways.'),
 			group: 'Video Player',
 			icon: 'rotate-cw',
 			type: 'select',
@@ -22351,7 +22351,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'volumeBoost',
 			name: t('feature_volumeBoost_name', 'Volume Boost'),
-			description: t('feature_volumeBoost_desc', 'Amplify audio beyond 100% via a Web Audio gain node (up to 10x). Useful for quiet recordings. Adjust intensity with volumeBoostLevel.'),
+			description: t('feature_volumeBoost_desc', 'Makes quiet videos louder than YouTube\'s 100%, up to 10 times. Set how much with Volume Boost Level.'),
 			group: 'Video Player',
 			icon: 'volume-2',
 			_apply() {
@@ -22374,7 +22374,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'volumeBoostLevel',
 			name: t('feature_volumeBoostLevel_name', 'Volume Boost Level'),
-			description: t('feature_volumeBoostLevel_desc', 'Gain multiplier for Volume Boost (1.0 = unity, max 10.0)'),
+			description: t('feature_volumeBoostLevel_desc', 'How much louder Volume Boost makes the sound. 1 is no change and 10 is the most.'),
 			group: 'Video Player',
 			icon: 'sliders',
 			type: 'range',
@@ -22385,7 +22385,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioNormalization',
 			name: t('feature_audioNormalization_name', 'Audio Normalization'),
-			description: t('feature_audioNormalization_desc', 'Compress dynamic range so quiet and loud passages play at similar volume. Uses a DynamicsCompressorNode in the MAIN world audio graph.'),
+			description: t('feature_audioNormalization_desc', 'Evens out loud and quiet parts so you don\'t keep reaching for the volume. Good for late-night watching.'),
 			group: 'Video Player',
 			icon: 'activity',
 			_apply() {
@@ -22407,7 +22407,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioAutoGain',
 			name: t('feature_audioAutoGain_name', 'Audio Auto-Gain'),
-			description: t('feature_audioAutoGain_desc', 'Balance quiet videos toward a comfortable listening level with a bounded, adaptive Web Audio gain stage.'),
+			description: t('feature_audioAutoGain_desc', 'Turns quiet videos up to a comfortable level while they play. Good when some videos are much softer than others.'),
 			group: 'Video Player',
 			icon: 'gauge',
 			_apply() {
@@ -22429,7 +22429,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioHighPass',
 			name: t('feature_audioHighPass_name', 'Audio High-Pass Filter'),
-			description: t('feature_audioHighPass_desc', 'Reduce muddy low-frequency rumble with an 80 Hz high-pass filter in the MAIN-world audio graph.'),
+			description: t('feature_audioHighPass_desc', 'Cuts low rumble such as wind, traffic or a bumped microphone.'),
 			group: 'Video Player',
 			icon: 'filter',
 			_apply() {
@@ -22451,7 +22451,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioParametricEq',
 			name: t('feature_audioParametricEq_name', 'Parametric EQ'),
-			description: t('feature_audioParametricEq_desc', 'Apply a three-band low, mid, and high EQ in the MAIN-world audio graph. Off by default; each band is bounded to -12 dB to +12 dB.'),
+			description: t('feature_audioParametricEq_desc', 'Turn the bass, voices and treble up or down separately. Set each one below.'),
 			group: 'Video Player',
 			icon: 'sliders',
 			_apply() {
@@ -22473,7 +22473,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioEqLowGainDb',
 			name: t('feature_audioEqLowGainDb_name', 'EQ Low Band'),
-			description: t('feature_audioEqLowGainDb_desc', 'Low-shelf gain centered at 120 Hz, from -12 dB to +12 dB.'),
+			description: t('feature_audioEqLowGainDb_desc', 'Turns the bass up or down, by up to 12 dB (around 120 Hz).'),
 			group: 'Video Player',
 			icon: 'sliders',
 			type: 'range',
@@ -22505,7 +22505,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioEqMidGainDb',
 			name: t('feature_audioEqMidGainDb_name', 'EQ Mid Band'),
-			description: t('feature_audioEqMidGainDb_desc', 'Peaking gain centered at 1 kHz, from -12 dB to +12 dB.'),
+			description: t('feature_audioEqMidGainDb_desc', 'Turns voices and most instruments up or down, by up to 12 dB (around 1 kHz).'),
 			group: 'Video Player',
 			icon: 'sliders',
 			type: 'range',
@@ -22537,7 +22537,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioEqHighGainDb',
 			name: t('feature_audioEqHighGainDb_name', 'EQ High Band'),
-			description: t('feature_audioEqHighGainDb_desc', 'High-shelf gain centered at 8 kHz, from -12 dB to +12 dB.'),
+			description: t('feature_audioEqHighGainDb_desc', 'Turns the treble up or down, by up to 12 dB (around 8 kHz).'),
 			group: 'Video Player',
 			icon: 'sliders',
 			type: 'range',
@@ -22569,7 +22569,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioPan',
 			name: t('feature_audioPan_name', 'Audio Pan'),
-			description: t('feature_audioPan_desc', 'Shift audio balance left or right via a StereoPannerNode in the MAIN world audio graph. Range -1 (full left) to 1 (full right), 0 = center.'),
+			description: t('feature_audioPan_desc', 'Moves the sound to one side. -1 is all the way left, 0 is the center and 1 is all the way right.'),
 			group: 'Video Player',
 			icon: 'move-horizontal',
 			type: 'range',
@@ -22597,7 +22597,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioSyncOffsetMs',
 			name: t('feature_audioSyncOffsetMs_name', 'Audio Sync Offset'),
-			description: t('feature_audioSyncOffsetMs_desc', 'Adjust audio timing relative to video from -500 ms to +500 ms. Positive values add audio delay; negative values use the minimum available Web Audio latency.'),
+			description: t('feature_audioSyncOffsetMs_desc', 'Delays the sound when it runs ahead of the picture, by up to 500 ms. A negative number can only bring it forward a little.'),
 			group: 'Video Player',
 			icon: 'timer-reset',
 			type: 'range',
@@ -22628,7 +22628,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'audioOnlyPlayback',
 			name: t('feature_audioOnlyPlayback_name', 'Audio-Only Mode'),
-			description: t('feature_audioOnlyPlayback_desc', 'Collapse the video and ask the player for the cheapest stream it has, so a watch page costs roughly what a podcast does. YouTube exposes no true audio-only stream to extensions, so the pill reports whether you got one or just the lowest quality. Works on live streams too, where a multi-hour session makes the saving largest.'),
+			description: t('feature_audioOnlyPlayback_desc', 'Hides the picture and asks YouTube for its smallest stream, so listening uses little data. A label says whether you got sound only or just the lowest quality.'),
 			group: 'Video Player',
 			icon: 'volume-2',
 			pages: [PageTypes.WATCH],
@@ -22716,7 +22716,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'forceDvr',
 			name: t('feature_forceDvr_name', 'Force DVR for Live Streams'),
-			description: t('feature_forceDvr_desc', 'Ask YouTube to expose rewind for live streams that advertise DVR as disabled. Experimental and off by default; if the player response changes shape, Astra Deck leaves it untouched and reports the degradation.'),
+			description: t('feature_forceDvr_desc', 'Tries to let you rewind live streams that have rewinding turned off. It won\'t work on every stream.'),
 			group: 'Video Player',
 			icon: 'rewind',
 			pages: [PageTypes.WATCH],
@@ -22797,7 +22797,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'commentDraft',
 			name: t('feature_commentDraft_name', 'Comment Draft Button'),
-			description: t('feature_commentDraft_desc', 'Adds a Draft button to YouTube\u2019s comment box. Type a few words and it writes them up as a comment, using Chrome\u2019s built-in model on your device or the AI provider you set up. Nothing is posted until you press Comment.'),
+			description: t('feature_commentDraft_desc', 'Adds a Draft button to YouTube\'s comment box that turns a few words into a comment, using Chrome\'s built-in AI or the AI service you set up. Nothing is posted until you press Comment.'),
 			group: 'Comments',
 			icon: 'message-square',
 			pages: [PageTypes.WATCH]
@@ -22805,7 +22805,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'commentTranslate',
 			name: t('feature_commentTranslate_name', 'Translate Comments'),
-			description: t('feature_commentTranslate_desc', 'Adds a Translate link under comments that are not already in your language, using Chrome’s built-in on-device Translator. Nothing is sent to a server and no API key is needed; when the browser has no Translator the link says so instead of failing quietly.'),
+			description: t('feature_commentTranslate_desc', 'Adds a Translate link under comments in other languages. Chrome translates them on your device, and the link tells you if your browser can\'t.'),
 			group: 'Comments',
 			icon: 'languages',
 			pages: [PageTypes.WATCH],
@@ -23080,7 +23080,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'dwDailyCapMin',
 			name: t('feature_dwDailyCapMin_name', 'Daily Watch Limit'),
-			description: t('feature_dwDailyCapMin_desc', 'How many minutes a day you want to watch. Astra Deck tells you when you get there. Set it to 0 for no limit.'),
+			description: t('feature_dwDailyCapMin_desc', 'How many minutes a day you want to watch before Astra Deck tells you, or 0 for no limit.'),
 			group: 'Advanced',
 			icon: 'timer',
 			isSubFeature: true,
@@ -23234,7 +23234,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'videoVisualFilters',
 			name: t('feature_videoVisualFilters_name', 'Video Visual Filters'),
-			description: t('feature_videoVisualFilters_desc', 'Adjust brightness / contrast / saturation / hue / grayscale / sepia via CSS filter on the video element'),
+			description: t('feature_videoVisualFilters_desc', 'Adjust the picture\'s brightness, contrast, color strength and tint, or make it gray or sepia.'),
 			group: 'Video Player',
 			icon: 'sliders',
 			pages: [PageTypes.WATCH],
@@ -23892,7 +23892,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'featureDisableFeed',
 			name: t('feature_featureDisableFeed_name', 'Known-Breakage Notices'),
-			description: t('feature_featureDisableFeed_desc', 'Pause features the project has confirmed broken by a YouTube change, until a fix ships. Fetches a small text file from the Astra Deck repository; it can only ever pause a feature, never enable one.'),
+			description: t('feature_featureDisableFeed_desc', 'Pauses a feature that a YouTube change has broken until a fix is out. Astra reads a small list from its GitHub repository, and that list can only pause features.'),
 			group: 'Advanced',
 			icon: 'alert-triangle',
 			init() { scheduleFeatureDisableRefresh(); },
@@ -23901,7 +23901,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'diagnosticLog',
 			name: t('feature_diagnosticLog_name', 'Diagnostic Error Log'),
-			description: t('feature_diagnosticLog_desc', 'Capture a rolling log of Astra Deck errors and export as JSON for bug reports'),
+			description: t('feature_diagnosticLog_desc', 'Keeps a list of Astra\'s recent errors that you can save as a file for a bug report.'),
 			group: 'Advanced',
 			icon: 'alert-triangle',
 			_origConsoleError: null,
@@ -23943,7 +23943,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'selectorHealthPanel',
 			name: t('feature_selectorHealthPanel_name', 'Selector Health'),
-			description: t('feature_selectorHealthPanel_desc', 'Review live selector drift signals and export a JSON health report for fixture refreshes.'),
+			description: t('feature_selectorHealthPanel_desc', 'Shows which parts of YouTube\'s page Astra can\'t find after a redesign. You can save the report as a file and attach it to a bug report.'),
 			group: 'Advanced',
 			icon: 'monitor',
 			type: 'info',
@@ -23952,7 +23952,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'storageQuotaLRU',
 			name: t('feature_storageQuotaLRU_name', 'Storage Quota Management'),
-			description: t('feature_storageQuotaLRU_desc', 'LRU-cap growing settings and stores (ytkit-hidden-videos, ytkit-blocked-channels, videoNotesData, ytkit-bookmarks, ytkit-watch-progress, ytkit-watch-time, da_branding_cache, sb_segments_cache) to prevent quota exhaustion'),
+			description: t('feature_storageQuotaLRU_desc', 'Drops the oldest entries when a saved list gets very long: hidden videos, watched marks, blocked channels, allowed channels, notes, bookmarks, AI summaries, watch progress and watch time. Old DeArrow titles and SponsorBlock segments go too.'),
 			group: 'Advanced',
 			icon: 'database',
 			_timer: null,
@@ -24079,7 +24079,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'watchHistoryAnalytics',
 			name: t('feature_watchHistoryAnalytics_name', 'Watch History Analytics'),
-			description: t('feature_watchHistoryAnalytics_desc', 'Modal dashboard visualizing your 30-day YouTube watch time as a CSS bar chart (requires Watch Time Tracker)'),
+			description: t('feature_watchHistoryAnalytics_desc', 'Adds a button that shows your YouTube watch time for the last 30 days as a chart. Turn on Watch Time Tracker first.'),
 			group: 'Watch Page',
 			icon: 'bar-chart',
 			_modal: null,
@@ -24401,7 +24401,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'dualSubtitleLanguage',
 			name: t('feature_dualSubtitleLanguage_name', 'Second Subtitle Language'),
-			description: t('feature_dualSubtitleLanguage_desc', 'Choose the caption language rendered below native YouTube captions'),
+			description: t('feature_dualSubtitleLanguage_desc', 'The second caption language, shown under YouTube\'s own captions.'),
 			group: 'Video Player',
 			icon: 'languages',
 			isSubFeature: true,
@@ -24430,7 +24430,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'aiVideoSummary',
 			name: t('feature_aiVideoSummary_name', 'AI Video Summary'),
-			description: t('feature_aiVideoSummary_desc', 'Bring-your-own-key LLM summary of the current video transcript (OpenAI/Anthropic/Gemini/Ollama)'),
+			description: t('feature_aiVideoSummary_desc', 'Sums up the video from its captions, using your own key for OpenAI, Anthropic or Gemini, or Ollama on your computer.'),
 			group: 'Watch Page',
 			icon: 'sparkles',
 			pages: [PageTypes.WATCH],
@@ -25341,7 +25341,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'filmotTitleRestore',
 			name: t('feature_filmotTitleRestore_name', 'Restore Deleted Video Titles'),
-			description: t('feature_filmotTitleRestore_desc', 'Puts titles back on deleted and private videos in a playlist, after you turn on Show unavailable videos in the playlist\'s menu. Sends those video IDs to Filmot using your own API key, set in the toolbar popup. Without a key, each row links to Filmot\'s page for that video.'),
+			description: t('feature_filmotTitleRestore_desc', 'Puts titles back on deleted and private videos in a playlist, after you turn on Show unavailable videos in the playlist\'s menu. Sends those video IDs to Filmot using your own API key from the toolbar popup, or links each video to its Filmot page when there\'s no key.'),
 			group: 'Playlists',
 			icon: 'history',
 			pages: [PageTypes.PLAYLIST]
@@ -25390,7 +25390,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'watchLaterWorkbench',
 			name: t('feature_watchLaterWorkbench_name', 'Watch Later Workbench'),
-			description: t('feature_watchLaterWorkbench_desc', 'Bulk tools for the Watch Later playlist: filter by age, duration, watched state, channel, or title, preview and sort matches, export CSV/JSON, and remove in bounded recoverable sessions'),
+			description: t('feature_watchLaterWorkbench_desc', 'Filters and sorts your Watch Later list by age, length, channel, title or whether you\'ve watched it. You can export the matches, or remove them and put them back if you change your mind.'),
 			group: 'Playlists',
 			icon: 'check-square',
 			pages: [PageTypes.PLAYLIST]
@@ -25607,7 +25607,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'notifyAutoDubbedAudio',
 			name: t('feature_notifyAutoDubbedAudio_name', 'Notify on AI-Dubbed Audio'),
-			description: t('feature_notifyAutoDubbedAudio_desc', 'Show a one-time toast when YouTube auto-selects an AI-dubbed audio track (e.g. an English-dubbed Korean video). You can manually switch to the original track in the player settings.'),
+			description: t('feature_notifyAutoDubbedAudio_desc', 'Tells you when YouTube starts a video with an AI-dubbed voice. You can switch back to the original in the player\'s settings.'),
 			group: 'Video Player',
 			icon: 'volume-2',
 			pages: [PageTypes.WATCH, PageTypes.SHORTS],
@@ -25694,7 +25694,7 @@ const STORAGE_KEYS = Object.freeze({
 			name: t('feature_audioTrackLanguage_name', 'Preferred Audio Track Language'),
 			description: t(
 				'feature_audioTrackLanguage_desc',
-				'Select your preferred audio language through the player bridge without opening or clicking YouTube settings.'
+				'Starts videos in the audio language you pick, when the video has it.'
 			),
 			group: 'Video Player',
 			icon: 'languages',
@@ -25758,7 +25758,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'commentFilterManager',
 			name: t('feature_commentFilterManager_name', 'Comment Filter'),
-			description: t('feature_commentFilterManager_desc', 'Hide comment threads whose author or text matches a rule. Comma-separated keywords, !word to allowlist, or /pattern/flags for regex (ReDoS-guarded).'),
+			description: t('feature_commentFilterManager_desc', 'Hides comments that contain words you don\'t want to see or come from people you\'d rather skip. Write the rules below.'),
 			group: 'Comments',
 			icon: 'filter',
 			pages: [PageTypes.WATCH],
@@ -26218,7 +26218,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'commentFilterRules',
 			name: t('feature_commentFilterRules_name', 'Comment Filter Rules'),
-			description: t('feature_commentFilterRules_desc', 'One rule per line or comma-separated. word hides matches, !word always allows, @author targets the author, /pattern/i runs a regex (ReDoS-guarded).'),
+			description: t('feature_commentFilterRules_desc', 'Put each rule on its own line or separate them with commas. A word hides matching comments, !word always keeps them, @name matches the author, and /pattern/i is a regular expression.'),
 			group: 'Comments',
 			icon: 'filter',
 			type: 'textarea',
@@ -26240,7 +26240,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'commentLanguageAllowlist',
 			name: t('feature_commentLanguageAllowlist_name', 'Comment Language Allowlist'),
-			description: t('feature_commentLanguageAllowlist_desc', 'Show only comments in these language codes, such as en, es, or fr. Leave empty to allow every language; detection stays local and fails open when uncertain.'),
+			description: t('feature_commentLanguageAllowlist_desc', 'Shows only comments in these languages (en, es or fr, for example), plus any it isn\'t sure about. Leave it empty to show them all.'),
 			group: 'Comments',
 			icon: 'languages',
 			isSubFeature: true,
@@ -26263,7 +26263,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'commentDuplicateCollapse',
 			name: t('feature_commentDuplicateCollapse_name', 'Collapse Similar Comments'),
-			description: t('feature_commentDuplicateCollapse_desc', 'Collapse near-duplicate comments under an accessible expander using local text comparison only.'),
+			description: t('feature_commentDuplicateCollapse_desc', 'Folds comments that say nearly the same thing into one line you can open. Good against copied spam.'),
 			group: 'Comments',
 			icon: 'copy-check',
 			isSubFeature: true,
@@ -26312,7 +26312,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'bulkCardActions',
 			name: t('feature_bulkCardActions_name', 'Bulk Card Actions'),
-			description: t('feature_bulkCardActions_desc', 'Toggle select-mode to multi-pick feed cards, then bulk hide, allow, copy URLs, or run a bounded recommendation scrub ("Not interested" / "Don\'t recommend channel") with a local session log and undo.'),
+			description: t('feature_bulkCardActions_desc', 'Adds a button for picking several videos at once, so you can hide or allow them, copy their links, or tell YouTube you\'re not interested in up to 25.'),
 			group: 'Content',
 			icon: 'check-square',
 			pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS, PageTypes.SEARCH, PageTypes.CHANNEL, PageTypes.WATCH],
@@ -26372,19 +26372,19 @@ const STORAGE_KEYS = Object.freeze({
 				const scrubNiBtn = document.createElement('button');
 				scrubNiBtn.type = 'button';
 				scrubNiBtn.textContent = t('bulkNotInterested', 'Not interested');
-				scrubNiBtn.title = t('bulkNotInterestedTitleTpl', 'Apply YouTube’s native “Not interested” to up to {count} selected cards, hide them locally, and log the session.')
+				scrubNiBtn.title = t('bulkNotInterestedTitleTpl', 'Tell YouTube you\'re not interested, up to {count} at a time. Astra hides the videos too.')
 					.replace('{count}', String(this._SCRUB_CAP));
 				scrubNiBtn.addEventListener('click', () => this._runScrubSession('not-interested'));
 				const scrubDrBtn = document.createElement('button');
 				scrubDrBtn.type = 'button';
 				scrubDrBtn.textContent = t('bulkDontRecommend', 'Don’t recommend');
-				scrubDrBtn.title = t('bulkDontRecommendTitleTpl', 'Apply YouTube’s native “Don’t recommend channel” to up to {count} selected cards, hide them locally, and log the session.')
+				scrubDrBtn.title = t('bulkDontRecommendTitleTpl', 'Tell YouTube not to recommend these channels, up to {count} at a time. Astra hides the videos too.')
 					.replace('{count}', String(this._SCRUB_CAP));
 				scrubDrBtn.addEventListener('click', () => this._runScrubSession('dont-recommend'));
 				const exportBtn = document.createElement('button');
 				exportBtn.type = 'button';
 				exportBtn.textContent = t('bulkExportLog', 'Export log');
-				exportBtn.title = t('bulkExportLogTitle', 'Download the local scrub-session summary as JSON. Nothing leaves this device.');
+				exportBtn.title = t('bulkExportLogTitle', 'Save a list of what you did here as a JSON file on this computer.');
 				exportBtn.addEventListener('click', () => this._exportScrubSummary());
 				const clearBtn = document.createElement('button');
 				clearBtn.type = 'button';
@@ -26524,12 +26524,12 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			async _runScrubSession(kind) {
 				if (this._scrubRunning) {
-					if (typeof showToast === 'function') showToast(t('bulkScrubRunning', 'A scrub session is already running.'), '#f59e0b');
+					if (typeof showToast === 'function') showToast(t('bulkScrubRunning', 'Still working on the last batch.'), '#f59e0b');
 					return;
 				}
 				this._dropStalePicks(true);
 				if (!this._selected?.size) {
-					if (typeof showToast === 'function') showToast(t('bulkScrubSelectFirst', 'Select cards to scrub first.'), '#6b7280');
+					if (typeof showToast === 'function') showToast(t('bulkScrubSelectFirst', 'Pick some videos first.'), '#6b7280');
 					return;
 				}
 				const picked = Array.from(this._selected.entries()).slice(0, this._SCRUB_CAP);
@@ -26589,15 +26589,15 @@ const STORAGE_KEYS = Object.freeze({
 				});
 				if (typeof showToast === 'function') {
 					const capNote = skipped > 0
-						? t('bulkScrubCapTpl', ' ({skipped} over the {cap}-per-run cap left selected)')
+						? t('bulkScrubCapTpl', ' ({skipped} still picked, since it does {cap} at a time)')
 							.replace('{skipped}', String(skipped))
 							.replace('{cap}', String(this._SCRUB_CAP))
 						: '';
 					showToast(appliedCount === 0
-						? t('bulkScrubPartialTpl', 'YouTube’s menu item wasn’t found. 0 native, {count} hidden locally only{capNote}')
+						? t('bulkScrubPartialTpl', 'YouTube\'s menu item wasn\'t found, so YouTube wasn\'t told. Videos hidden by Astra: {count}{capNote}')
 							.replace('{count}', String(picked.length))
 							.replace('{capNote}', capNote)
-						: t('bulkScrubDoneTpl', 'Scrubbed {count}: {native} native, {count} hidden locally{capNote}')
+						: t('bulkScrubDoneTpl', 'Videos hidden: {count}. YouTube was told about {native}{capNote}')
 							.replaceAll('{count}', String(picked.length))
 							.replace('{native}', String(appliedCount))
 							.replace('{capNote}', capNote),
@@ -26612,7 +26612,7 @@ const STORAGE_KEYS = Object.freeze({
 								});
 								vh?._processAllVideos?.();
 								if (typeof showToast === 'function') {
-									showToast(t('bulkRestoredTpl', 'Restored {count} local hides (native feedback stays applied)')
+									showToast(t('bulkRestoredTpl', 'Videos shown again: {count}. YouTube keeps what you told it.')
 										.replace('{count}', String(hiddenIds.length)), '#6b7280');
 								}
 							}
@@ -26623,7 +26623,7 @@ const STORAGE_KEYS = Object.freeze({
 			_exportScrubSummary() {
 				const log = this._readScrubLog();
 				if (!log.length) {
-					if (typeof showToast === 'function') showToast(t('bulkNoScrubSessions', 'No scrub sessions recorded yet.'), '#6b7280');
+					if (typeof showToast === 'function') showToast(t('bulkNoScrubSessions', 'Nothing to export yet.'), '#6b7280');
 					return;
 				}
 				handleFileExport(
@@ -26631,7 +26631,7 @@ const STORAGE_KEYS = Object.freeze({
 					JSON.stringify({ exportedAt: new Date().toISOString(), sessions: log }, null, 2)
 				);
 				if (typeof showToast === 'function') {
-					showToast(t('bulkExportedScrubTpl', 'Exported {count} scrub sessions')
+					showToast(t('bulkExportedScrubTpl', 'Batches exported: {count}')
 						.replace('{count}', String(log.length)), '#22c55e');
 				}
 			},
@@ -26766,7 +26766,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'downloadSubtitlesWithScreenshot',
 			name: t('feature_downloadSubtitlesWithScreenshot_name', 'Include Subtitles In Screenshot'),
-			description: t('feature_downloadSubtitlesWithScreenshot_desc', 'Bake the currently rendered caption line into the bottom band of the screenshot. Off by default. Requires Video Screenshot.'),
+			description: t('feature_downloadSubtitlesWithScreenshot_desc', 'Adds the caption on screen to the bottom of the picture when you take a Video Screenshot.'),
 			group: 'Video Player',
 			icon: 'subtitles',
 			settingKey: 'downloadSubtitlesWithScreenshot',
@@ -26777,7 +26777,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'volumeWheelMode',
 			name: t('feature_volumeWheelMode_name', 'Volume Wheel'),
-			description: t('feature_volumeWheelMode_desc', 'Scroll the mouse wheel over the player to change volume in 5% steps. A floating indicator chip surfaces the new level for 1.2 s; no keyboard shortcut is added.'),
+			description: t('feature_volumeWheelMode_desc', 'Scroll the mouse wheel over the player to change the volume in steps of 5%.'),
 			group: 'Video Player',
 			icon: 'volume-2',
 			pages: [PageTypes.WATCH],
@@ -27092,7 +27092,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'initialPlayerStateForeground',
 			name: t('feature_initialPlayerStateForeground_name', 'Initial Player State (Foreground)'),
-			description: t('feature_initialPlayerStateForeground_desc', 'When opening a watch page in the foreground, play or pause regardless of the previous session’s autoplay choice. “Inherit” leaves YouTube’s native behavior alone.'),
+			description: t('feature_initialPlayerStateForeground_desc', 'What a video does when you open it in the tab you\'re looking at. Inherit leaves it to YouTube.'),
 			group: 'Video Player',
 			icon: 'play-circle',
 			type: 'select',
@@ -27234,7 +27234,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'returnDislike',
 			name: t('feature_returnDislike_name', 'Return YouTube Dislike'),
-			description: t('feature_returnDislike_desc', 'Restore an estimated dislike count via the public Return YouTube Dislike API. Cached locally; respects a 100 req/min budget. No cookies sent. Off by default.'),
+			description: t('feature_returnDislike_desc', 'Restore an estimated dislike count, using the public Return YouTube Dislike service. Your cookies aren\'t sent.'),
 			group: 'Ratings',
 			icon: 'thumbs-down',
 			pages: [PageTypes.WATCH, PageTypes.SHORTS || 'shorts']
@@ -27255,7 +27255,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'returnDislikeOnCards',
 			name: t('feature_returnDislikeOnCards_name', 'Thumbnail Like-Ratio Bars'),
-			description: t('feature_returnDislikeOnCards_desc', 'Show an estimated like-ratio bar on visible video thumbnails, using the same bounded Return YouTube Dislike cache.'),
+			description: t('feature_returnDislikeOnCards_desc', 'Shows a small bar on thumbnails for the share of likes. The numbers are estimates from Return YouTube Dislike.'),
 			group: 'Ratings',
 			icon: 'thumbs-up'
 		}),
@@ -27264,7 +27264,7 @@ const STORAGE_KEYS = Object.freeze({
 			name: t('feature_antiTranslateAudioTrack_name', 'Anti-Translate Audio Track'),
 			description: t(
 				'feature_antiTranslateAudioTrack_desc',
-				'When YouTube serves an auto-dubbed track, select the original through the reviewed player bridge.'
+				'Switches back to the original voice when YouTube starts a video with a dubbed one.'
 			),
 			group: 'Content',
 			icon: 'languages',
@@ -27286,7 +27286,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'feedPrefilter',
 			name: t('feature_feedPrefilter_name', 'Filter Feeds Before Render'),
-			description: t('feature_feedPrefilter_desc', 'Remove blocked channels from YouTube\'s feed data before the page builds a card from it, instead of hiding the card afterwards. Playlists and the video player are never touched.'),
+			description: t('feature_feedPrefilter_desc', 'Takes blocked channels out before the page draws them, so their cards never flash up. Playlists and the player aren\'t touched.'),
 			group: 'Content',
 			icon: 'filter',
 			_MAX_BRIDGED_IDS: 500,
@@ -27345,7 +27345,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'antiTranslateThumbnails',
 			name: t('feature_antiTranslateThumbnails_name', 'Anti-Translate Thumbnails'),
-			description: t('feature_antiTranslateThumbnails_desc', 'Restore the original-language thumbnail image on cards whose text was localised. Uses the player response on the watch page and YouTube\'s own same-origin oEmbed endpoint elsewhere, so it needs no extra site access.'),
+			description: t('feature_antiTranslateThumbnails_desc', 'Shows the original thumbnail when YouTube swaps in a translated one.'),
 			group: 'Content',
 			icon: 'image',
 			_THUMBNAIL_SELECTOR: 'ytd-thumbnail img[src], ytd-playlist-thumbnail img[src], yt-image img[src], yt-thumbnail-view-model img[src]',
@@ -27495,7 +27495,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'antiTranslateTranscript',
 			name: t('feature_antiTranslateTranscript_name', 'Anti-Translate Transcript'),
-			description: t('feature_antiTranslateTranscript_desc', 'Strips translation track parameters from the engagement-panel transcript URL so YouTube serves the original-language captions. Best-effort; works when the original-language track is available.'),
+			description: t('feature_antiTranslateTranscript_desc', 'Shows the transcript in the video\'s own language instead of a translation, when YouTube has captions in that language.'),
 			group: 'Content',
 			icon: 'file-text',
 			pages: [PageTypes.WATCH],
@@ -27530,7 +27530,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'antiTranslateChapters',
 			name: t('feature_antiTranslateChapters_name', 'Anti-Translate Chapters'),
-			description: t('feature_antiTranslateChapters_desc', 'Restores original-language chapter titles in the chapter list and the player hover label. Reads them from the original description, which is where YouTube builds chapters from in the first place.'),
+			description: t('feature_antiTranslateChapters_desc', 'Shows chapter titles in their original language, in the chapter list and when you point at the progress bar.'),
 			group: 'Content',
 			icon: 'list',
 			pages: [PageTypes.WATCH],
@@ -27608,7 +27608,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'monetizationIndicator',
 			name: t('feature_monetizationIndicator_name', 'Monetization Indicator'),
-			description: t('feature_monetizationIndicator_desc', 'Adds a pill under the title showing whether the video is monetized (has ads or a sponsorship overlay) or not. It’s a heuristic built from the paid promotion overlay, the sponsorship card, and SponsorBlock category data when available.'),
+			description: t('feature_monetizationIndicator_desc', 'Shows a label under the title that says whether the video seems to have ads or a sponsor. It\'s a guess from what\'s on the page and what SponsorBlock knows.'),
 			group: 'Ratings',
 			icon: 'circle-dollar-sign',
 			pages: [PageTypes.WATCH],
@@ -27897,7 +27897,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'deArrowChannelOverridesPanel',
 			name: t('feature_deArrowChannelOverridesPanel_name', 'DeArrow Per-Channel Overrides'),
-			description: t('feature_deArrowChannelOverridesPanel_desc', 'Adds a small DeArrow mode chip next to the channel name on the watch page. Cycles through DeArrow → Original → Off → DeArrow per click. Overrides persist in deArrowChannelOverrides keyed by channel ID.'),
+			description: t('feature_deArrowChannelOverridesPanel_desc', 'Adds a small DeArrow button next to the channel name. Each click switches that channel between DeArrow, the original titles, and off.'),
 			group: 'Content',
 			icon: 'user-cog',
 			pages: [PageTypes.WATCH],
@@ -28048,7 +28048,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'subscriptionGroups',
 			name: t('feature_subscriptionGroups_name', 'Subscription Groups'),
-			description: t('feature_subscriptionGroups_desc', 'PocketTube-grade local groups for your subscriptions feed. Create named groups, add channels via the Edit Channels panel, sort by date/duration/unwatched/new-since-last-visit, and back up or migrate groups with JSON, CSV, or OPML. Import also reads the subscriptions you export from Google Takeout or NewPipe.'),
+			description: t('feature_subscriptionGroups_desc', 'Sort your subscriptions into named groups with the Edit Channels panel, then filter the Subscriptions page by them. Bring in channels from Google Takeout or NewPipe, and save your groups as JSON, CSV or OPML.'),
 			group: 'Subscriptions',
 			icon: 'folder-tree',
 			pages: [PageTypes.SUBSCRIPTIONS]
@@ -28095,7 +28095,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'localAiTranscriptQa',
 			name: t('feature_localAiTranscriptQa_name', 'Transcript Q&A'),
-			description: t('feature_localAiTranscriptQa_desc', 'Ask citation-backed questions with Chrome on-device AI or an explicitly selected configured provider.'),
+			description: t('feature_localAiTranscriptQa_desc', 'Ask questions about the video and get answers that link to the moment they come from. It works with Chrome\'s built-in AI or the AI service you set up.'),
 			group: 'Research',
 			icon: 'message-circle',
 			pages: [PageTypes.WATCH],
@@ -28678,7 +28678,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'transcriptQaLane',
 			name: t('feature_transcriptQaLane_name', 'Transcript Q&A Provider'),
-			description: t('feature_transcriptQaLane_desc', 'Keep questions on-device or use the configured provider with its existing permission, privacy, and request-budget controls.'),
+			description: t('feature_transcriptQaLane_desc', 'Answer your questions with Chrome\'s built-in AI on this device or with the AI service you set up.'),
 			group: 'Research',
 			icon: 'route',
 			type: 'select',
@@ -28694,7 +28694,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'researchSpacedReview',
 			name: t('feature_researchSpacedReview_name', 'Study / Work Export'),
-			description: t('feature_researchSpacedReview_desc', 'Export study/work-mode data to Markdown or CSV, or build a bounded local transcript study pack from visible videos.'),
+			description: t('feature_researchSpacedReview_desc', 'Exports your timestamp bookmarks and watch time as Markdown or CSV. It can also collect the transcripts of up to 20 videos on the page.'),
 			group: 'Research',
 			icon: 'graduation-cap',
 			pages: [PageTypes.WATCH, PageTypes.PLAYLIST, PageTypes.CHANNEL],
@@ -29331,7 +29331,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'researchTranscriptIndex',
 			name: t('feature_researchTranscriptIndex_name', 'Transcript Search Index'),
-			description: t('feature_researchTranscriptIndex_desc', 'Indexes captions for eligible videos you visit through the shared transcript service, without opening YouTube’s transcript panel. Search stays local in IndexedDB; no telemetry.'),
+			description: t('feature_researchTranscriptIndex_desc', 'Saves the captions of videos you watch so you can search them later, without opening YouTube\'s transcript panel. They stay on this device, in the browser\'s IndexedDB storage.'),
 			group: 'Research',
 			icon: 'search',
 			pages: [PageTypes.WATCH],
@@ -29758,7 +29758,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'researchTranscriptSearchPanel',
 			name: t('feature_researchTranscriptSearchPanel_name', 'Transcript Search Panel'),
-			description: t('feature_researchTranscriptSearchPanel_desc', 'Adds a "Search transcripts" button on the watch page that opens a search UI over the local IndexedDB transcript index. Requires Transcript Search Index to be on. Default off.'),
+			description: t('feature_researchTranscriptSearchPanel_desc', 'Adds a Search transcripts button to watch pages that searches the captions of videos you\'ve watched. Turn on Transcript Search Index first.'),
 			group: 'Research',
 			icon: 'search',
 			pages: [PageTypes.WATCH],
@@ -30075,7 +30075,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'reducedMotion',
 			name: t('feature_reducedMotion_name', 'Reduced Motion (strong)'),
-			description: t('feature_reducedMotion_desc', 'Forces every Astra-injected animation, transition, and scroll behavior to be near-instant. Respects the OS prefers-reduced-motion setting automatically; this toggle adds an unconditional override on top.'),
+			description: t('feature_reducedMotion_desc', 'Turns off Astra\'s animations and smooth scrolling. If your system already asks for less motion, Astra follows that without this switch.'),
 			group: 'Accessibility',
 			icon: 'wind',
 			_styleElement: null,
@@ -30090,7 +30090,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'forcedColorsSupport',
 			name: t('feature_forcedColorsSupport_name', 'Forced Colors / High Contrast Support'),
-			description: t('feature_forcedColorsSupport_desc', 'Always active: when the OS reports forced-colors (Windows High Contrast, GTK forced colors), Astra-injected controls automatically use system colors so text remains readable and focus rings are visible. The media query itself is the gate; this toggle is retained for settings compatibility and has no additional effect.'),
+			description: t('feature_forcedColorsSupport_desc', 'Always on. When your system uses a high-contrast theme, Astra\'s buttons and panels use your system\'s colors, so this switch changes nothing.'),
 			group: 'Accessibility',
 			icon: 'contrast',
 			_styleElement: null,
@@ -30106,8 +30106,8 @@ const STORAGE_KEYS = Object.freeze({
 		},
 		{
 			id: 'globalAriaLiveRegion',
-			name: t('feature_globalAriaLiveRegion_name', 'Live Region For Toasts'),
-			description: t('feature_globalAriaLiveRegion_desc', 'Mounts a single hidden role=status / aria-live=polite container under the document body. Screen readers announce any text Astra writes into it (toast bodies, filter outcomes, download status changes).'),
+			name: t('feature_globalAriaLiveRegion_name', 'Screen Reader Notices'),
+			description: t('feature_globalAriaLiveRegion_desc', 'Lets screen readers read Astra\'s notices aloud, such as download updates and filter results.'),
 			group: 'Accessibility',
 			icon: 'speaker',
 			_region: null,
@@ -30212,7 +30212,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'presetResearcher',
 			name: t('feature_presetResearcher_name', 'Researcher Preset'),
-			description: t('feature_presetResearcher_desc', 'Research/study bundle: transcript viewer, timestamp bookmarks, watch time tracker, AI summary, comment search. Toggle off to restore prior values.'),
+			description: t('feature_presetResearcher_desc', 'Turns on the transcript viewer, timestamp bookmarks, the watch time tracker, AI summaries and comment search. Turn it off to get your old settings back.'),
 			group: 'Advanced',
 			icon: 'book-open',
 			_RECIPE: { ...globalThis.__YTKIT_SETTINGS_SCHEMA__?.PRESET_RECIPES?.presetResearcher },
@@ -30237,7 +30237,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'presetPowerUser',
 			name: t('feature_presetPowerUser_name', 'Power User Preset'),
-			description: t('feature_presetPowerUser_desc', 'Maximum feature density: playback stats, persistent speed, fine speed control, resume playback, mini player bar, focused mode, A-B loop. Toggle off to restore prior values.'),
+			description: t('feature_presetPowerUser_desc', 'Turns on playback stats, a remembered speed, fine speed steps, resume playback, the mini player bar, focused mode and A-B loop. Turn it off to get your old settings back.'),
 			group: 'Advanced',
 			icon: 'zap',
 			_RECIPE: { ...globalThis.__YTKIT_SETTINGS_SCHEMA__?.PRESET_RECIPES?.presetPowerUser },
@@ -30262,7 +30262,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'presetFocus',
 			name: t('feature_presetFocus_name', 'Focus Preset'),
-			description: t('feature_presetFocus_desc', 'Distraction-free viewing: hide Shorts, related videos, infinite scroll, notifications, and autoplay. Enables Zen Mode and Digital Wellbeing tracking. Toggle off to restore prior values.'),
+			description: t('feature_presetFocus_desc', 'Hides Shorts, related videos, endless scrolling, notifications and autoplay, and turns on Zen Mode and Digital Wellbeing. Turn it off to get your old settings back.'),
 			group: 'Advanced',
 			icon: 'eye-off',
 			_RECIPE: { ...globalThis.__YTKIT_SETTINGS_SCHEMA__?.PRESET_RECIPES?.presetFocus },
@@ -30300,7 +30300,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'oledTheme',
 			name: t('feature_oledTheme_name', 'OLED Theme'),
-			description: t('feature_oledTheme_desc', 'True OLED black (#000) backgrounds via the --yt-sys-color-baseline tokens. Survives YouTube’s native theme switches because we hook the tokens themselves, not the surface classes.'),
+			description: t('feature_oledTheme_desc', 'Turns YouTube\'s dark backgrounds pure black, which saves power on OLED screens.'),
 			group: 'Theme',
 			icon: 'moon',
 			_styleElement: null,
@@ -30315,7 +30315,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'denseMode',
 			name: t('feature_denseMode_name', 'Dense Mode'),
-			description: t('feature_denseMode_desc', 'Tightens row spacing, padding, and font metrics across Astra-injected surfaces. It doesn’t change YouTube’s native layout, only our own panels, chips, pills, and toolbars.'),
+			description: t('feature_denseMode_desc', 'Makes Astra\'s own panels, buttons and toolbars more compact. YouTube\'s layout stays the same.'),
 			group: 'Theme',
 			icon: 'rows-3',
 			_styleElement: null,
@@ -30330,7 +30330,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'rectangularizeYouTube',
 			name: t('feature_rectangularizeYouTube_name', 'Rectangularize UI'),
-			description: t('feature_rectangularizeYouTube_desc', 'Strips YouTube’s pill / stadium / fully-rounded backdrops. Any backdrop with border-radius > 12px gets clamped to 8px. Avatars and progress rings stay circular.'),
+			description: t('feature_rectangularizeYouTube_desc', 'Gives YouTube\'s pill-shaped buttons and panels squarer corners. Avatars and progress rings stay round.'),
 			group: 'Theme',
 			icon: 'square',
 			_styleElement: null,
@@ -30345,7 +30345,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'classicLayoutProfile',
 			name: t('feature_classicLayoutProfile_name', 'Layout Profile'),
-			description: t('feature_classicLayoutProfile_desc', 'Pick a layout profile. Modern keeps YouTube’s 2025 layout. Classic 2020 restores tighter spacing and the smaller masthead. Classic 2016 restores the older watch page proportions.'),
+			description: t('feature_classicLayoutProfile_desc', 'Modern keeps YouTube\'s current layout. Classic 2020 brings back tighter spacing and a smaller top bar, and Classic 2016 the older watch page.'),
 			group: 'Theme',
 			icon: 'layout',
 			type: 'select',
@@ -30379,7 +30379,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'newPlayerUiRestore',
 			name: t('feature_newPlayerUiRestore_name', 'Restore Classic Player Chrome'),
-			description: t('feature_newPlayerUiRestore_desc', 'Hides YouTube’s new-player chrome elements (Delhi modern overflow panel, pill action surfaces). Restores a tighter progress bar and original-style controls.'),
+			description: t('feature_newPlayerUiRestore_desc', 'Removes the extra buttons YouTube\'s newest player added and makes the progress bar thin and straight. It changes less than Classic Player Chrome.'),
 			group: 'Theme',
 			icon: 'play',
 			_styleElement: null,
@@ -30394,7 +30394,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'classicPlayerChrome',
 			name: t('feature_classicPlayerChrome_name', 'Classic Player Chrome'),
-			description: t('feature_classicPlayerChrome_desc', 'One-toggle restoration of the pre-Delhi/Liquid Glass player look: opaque square controls, classic progress bar, original time display. CSS-only, no DOM rebuild.'),
+			description: t('feature_classicPlayerChrome_desc', 'Brings back the older player look, with solid square controls, the plain progress bar and the original time display.'),
 			group: 'Theme',
 			icon: 'play',
 			_styleElement: null,
@@ -30408,8 +30408,8 @@ const STORAGE_KEYS = Object.freeze({
 		},
 		{
 			id: 'tokenThemeBridge',
-			name: t('feature_tokenThemeBridge_name', 'Native Token Theme Bridge'),
-			description: t('feature_tokenThemeBridge_desc', 'Pipes the user’s themeAccentColor into YouTube’s native --yt-sys-color-* tokens so native badges, hover states, and primary buttons follow the Astra accent without restyling each surface.'),
+			name: t('feature_tokenThemeBridge_name', 'Accent Color on YouTube'),
+			description: t('feature_tokenThemeBridge_desc', 'Colors YouTube\'s own red buttons and badges with your accent color.'),
 			group: 'Theme',
 			icon: 'palette',
 			_styleElement: null,
@@ -30526,7 +30526,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'vlcMpvHandoff',
 			name: t('feature_vlcMpvHandoff_name', 'VLC / MPV Stream Handoff'),
-			description: t('feature_vlcMpvHandoff_desc', 'GitHub-full profile only. Adds buttons next to the player that fire ytvlc:// or ytmpv:// protocol URLs. The protocol handler must be registered on your OS. Astra Deck never runs binaries directly. Default off.'),
+			description: t('feature_vlcMpvHandoff_desc', 'Adds buttons next to the download button that open the video in VLC or MPV. Turn on GitHub-Full Profile in the toolbar popup first, and set your computer up to open ytvlc:// and ytmpv:// links.'),
 			group: 'Integrations',
 			icon: 'cast',
 			pages: [PageTypes.WATCH],
@@ -30599,7 +30599,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'astraContextMenu',
 			name: t('feature_astraContextMenu_name', 'Astra Context Menu'),
-			description: t('feature_astraContextMenu_desc', 'Right-click the player or a feed card to get Astra actions: Hide channel, Copy video URL, Copy timestamp link, Open transcript. Default off. On those two surfaces it replaces the native right-click menu; everywhere else on the page the browser menu is untouched.'),
+			description: t('feature_astraContextMenu_desc', 'Right-click the player or a video card for Astra\'s actions: hide the channel, copy a link or timestamp link, or open the transcript. Everywhere else you get the browser\'s own menu.'),
 			group: 'Integrations',
 			icon: 'menu',
 			_menuEl: null,

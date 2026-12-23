@@ -3738,7 +3738,7 @@
         const downloadHealthPanel = {
             id: 'downloadHealthPanel',
             name: t('feature_downloadHealthPanel_name', 'Downloader Health Pills'),
-            description: t('feature_downloadHealthPanel_desc', 'Show pills for Astra Downloader yt-dlp version, ffmpeg freshness, and PO Token provider state next to the download button. Reads /health every 30 s; no extra storage.'),
+            description: t('feature_downloadHealthPanel_desc', 'Shows next to the download button whether the parts of Astra Downloader (yt-dlp, ffmpeg and the PO Token provider) are ready and up to date.'),
             group: 'Downloads',
             icon: 'activity',
             pages: [PageTypes.WATCH],
@@ -3999,7 +3999,7 @@
         const downloadStreamLinksPanel = {
             id: 'downloadStreamLinksPanel',
             name: t('feature_downloadStreamLinksPanel_name', 'Stream Links Panel'),
-            description: t('feature_downloadStreamLinksPanel_desc', 'Advanced: expose the raw adaptive video/audio stream URLs (mp4/webm) parsed from ytInitialPlayerResponse. Local only, no telemetry. Useful for yt-dlp or VLC handoff. Default off.'),
+            description: t('feature_downloadStreamLinksPanel_desc', 'Lists the direct video and audio links of the video, for tools like yt-dlp or VLC. Meant for advanced use.'),
             group: 'Downloads',
             icon: 'link',
             pages: [PageTypes.WATCH],
@@ -4187,7 +4187,7 @@
         const downloadCobaltFallback = {
             id: 'downloadCobaltFallback',
             name: t('feature_downloadCobaltFallback_name', 'Self-hosted Cobalt fallback'),
-            description: t('feature_downloadCobaltFallback_desc', 'When Astra Downloader is unreachable, use a self-hosted Cobalt HTTPS instance after setting its origin in the toolbar popup and granting access to that one site. No public Cobalt instance is included.'),
+            description: t('feature_downloadCobaltFallback_desc', 'Downloads through your own Cobalt server when Astra Downloader can\'t be reached. Turn on GitHub-Full Profile and set the server\'s address in the toolbar popup first.'),
             group: 'Downloads',
             icon: 'download-cloud',
             pages: [PageTypes.WATCH],
@@ -4309,7 +4309,7 @@
         const downloadHistoryPanel = {
             id: 'downloadHistoryPanel',
             name: t('feature_downloadHistoryPanel_name', 'Download History Panel'),
-            description: t('feature_downloadHistoryPanel_desc', 'Adds a searchable, pageable, exportable view of download history recorded by Astra Downloader. Local only, fetched from the local /history endpoint once per session.'),
+            description: t('feature_downloadHistoryPanel_desc', 'Adds a History button next to the download button that lists your last 50 downloads from Astra Downloader.'),
             group: 'Downloads',
             icon: 'history',
             pages: [PageTypes.WATCH],

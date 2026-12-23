@@ -78,7 +78,7 @@
         const feature = {
             id: 'stickyVideo',
             name: t('feature_stickyVideo_name', 'Theater Split'),
-            description: t('feature_stickyVideo_desc', 'Fullscreen video on watch pages. Scroll down to reveal comments side-by-side. Scroll back to top to return to fullscreen.'),
+            description: t('feature_stickyVideo_desc', 'Fills the window with the video on watch pages. Scroll down to read comments beside it, and back to the top to fill the window again.'),
             group: 'Watch Page',
             icon: 'picture-in-picture-2',
             pages: [PageTypes.WATCH],

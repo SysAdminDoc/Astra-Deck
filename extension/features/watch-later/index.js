@@ -195,7 +195,7 @@
         return {
             id: 'watchLaterWorkbench',
             name: t('feature_watchLaterWorkbench_name', 'Watch Later Workbench'),
-            description: t('feature_watchLaterWorkbench_desc', 'Bulk tools for the Watch Later playlist: filter by age, duration, watched state, channel, or title, preview and sort matches, export CSV/JSON, and remove in bounded recoverable sessions'),
+            description: t('feature_watchLaterWorkbench_desc', 'Filters and sorts your Watch Later list by age, length, channel, title or whether you\'ve watched it. You can export the matches, or remove them and put them back if you change your mind.'),
             group: 'Playlists',
             icon: 'check-square',
             pages: [PageTypes.PLAYLIST],

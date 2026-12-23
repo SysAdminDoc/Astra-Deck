@@ -64,7 +64,7 @@
         return {
             id: 'commentDraft',
             name: t('feature_commentDraft_name', 'Comment Draft Button'),
-            description: t('feature_commentDraft_desc', 'Adds a Draft button to YouTube\u2019s comment box. Type a few words and it writes them up as a comment, using Chrome\u2019s built-in model on your device or the AI provider you set up. Nothing is posted until you press Comment.'),
+            description: t('feature_commentDraft_desc', 'Adds a Draft button to YouTube\'s comment box that turns a few words into a comment, using Chrome\'s built-in AI or the AI service you set up. Nothing is posted until you press Comment.'),
             group: 'Comments',
             icon: 'message-square',
             pages: [PageTypes.WATCH],
