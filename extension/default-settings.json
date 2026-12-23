@@ -203,6 +203,7 @@
   "abLoop": false,
   "fineSpeedControl": false,
   "showChannelVideoCount": false,
+  "hideHomeFeed": false,
   "redirectHomeToSubs": false,
   "notInterestedButton": false,
   "timestampBookmarks": false,

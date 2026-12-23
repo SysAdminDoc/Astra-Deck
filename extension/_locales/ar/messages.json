@@ -3666,6 +3666,12 @@
   "feature_hideHashtags_name": {
     "message": "إخفاء الهاشتاقات"
   },
+  "feature_hideHomeFeed_desc": {
+    "message": "يُبقي في الرئيسية شريط البحث والشريط الجانبي فقط. هناك زر يعيد الخلاصة حتى تغادر الصفحة."
+  },
+  "feature_hideHomeFeed_name": {
+    "message": "إخفاء خلاصة الرئيسية"
+  },
   "feature_hideInfoCards_desc": {
     "message": "إزالة إعلانات بطاقات المعلومات \"i\" والنوافذ المنبثقة التي تظهر أثناء تشغيل الفيديو"
   },
@@ -5416,6 +5422,12 @@
   "hideAllButtonTitle": {
     "message": "إخفاء كل الفيديوهات الظاهرة في هذه الصفحة",
     "description": "Tooltip for the Hide All button"
+  },
+  "homeFeedHiddenNote": {
+    "message": "خلاصة الرئيسية مخفية."
+  },
+  "homeFeedShowOnce": {
+    "message": "إظهار الخلاصة هذه المرة"
   },
   "importBtn": {
     "message": "استيراد"

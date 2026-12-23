@@ -3666,6 +3666,12 @@
   "feature_hideHashtags_name": {
     "message": "Masquer les hashtags"
   },
+  "feature_hideHomeFeed_desc": {
+    "message": "Ne laisse sur l'accueil que la barre de recherche et la barre latérale. Un bouton réaffiche le fil jusqu'à ce que vous quittiez la page."
+  },
+  "feature_hideHomeFeed_name": {
+    "message": "Masquer le fil d'accueil"
+  },
   "feature_hideInfoCards_desc": {
     "message": "Supprime les accroches et popups de cartes d'info \"i\" qui apparaissent pendant la lecture"
   },
@@ -5416,6 +5422,12 @@
   "hideAllButtonTitle": {
     "message": "Masquer toutes les vidéos visibles de cette page",
     "description": "Tooltip for the Hide All button"
+  },
+  "homeFeedHiddenNote": {
+    "message": "Votre fil d'accueil est masqué."
+  },
+  "homeFeedShowOnce": {
+    "message": "Afficher le fil cette fois"
   },
   "importBtn": {
     "message": "Importer"

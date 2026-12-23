@@ -3666,6 +3666,12 @@
   "feature_hideHashtags_name": {
     "message": "Скрыть хештеги"
   },
+  "feature_hideHomeFeed_desc": {
+    "message": "Оставляет на главной только строку поиска и боковую панель. Кнопка возвращает ленту, пока вы не уйдёте со страницы."
+  },
+  "feature_hideHomeFeed_name": {
+    "message": "Скрыть ленту на главной"
+  },
   "feature_hideInfoCards_desc": {
     "message": "Убирает тизеры и всплывающие окна информационных карточек «i», появляющихся во время воспроизведения видео"
   },
@@ -5416,6 +5422,12 @@
   "hideAllButtonTitle": {
     "message": "Скрыть все видимые видео на этой странице",
     "description": "Tooltip for the Hide All button"
+  },
+  "homeFeedHiddenNote": {
+    "message": "Лента на главной скрыта."
+  },
+  "homeFeedShowOnce": {
+    "message": "Показать ленту в этот раз"
   },
   "importBtn": {
     "message": "Импорт"

@@ -59,8 +59,8 @@ The searchable Command Deck covers playback, themes, comments, feed cleanup, dow
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `513` entries across `18` categories |
-| Runtime graph | `135` modules, including `42` peeled feature modules and `315` declared feature IDs |
+| Settings schema | `514` entries across `18` categories |
+| Runtime graph | `136` modules, including `43` peeled feature modules and `316` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -493,7 +493,7 @@ The toolbar popup keeps common toggles, backups, diagnostics, and language selec
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ### Complete settings reference
 
-This generated knowledgebase documents all **508 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
+This generated knowledgebase documents all **509 user-facing settings** in the canonical schema. The remaining 5 schema entries are internal migration/profile metadata, not user controls. Defaults, accepted values, build availability, scope, apply behavior, capability requirements, and introduction version are source-derived; purpose copy comes from the shipped feature definition or an audited subordinate-field description.
 
 > `Extension only` settings are unavailable in the standalone userscript. `GitHub-full only` settings require a compatible GitHub-full build/profile and any permission shown in the UI. `Deferred apply` means the value is consumed on the next relevant render or navigation rather than rebuilding the current surface immediately.
 
@@ -558,7 +558,7 @@ This generated knowledgebase documents all **508 user-facing settings** in the c
 </details>
 
 <details>
-<summary><strong>Navigation and Guide</strong>: 18 settings</summary>
+<summary><strong>Navigation and Guide</strong>: 19 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -569,6 +569,7 @@ This generated knowledgebase documents all **508 user-facing settings** in the c
 | <a id="setting-quickLinkMenu"></a><strong>Quick Links</strong><br><code>quickLinkMenu</code> | Adds a compact quick-links menu in the masthead with customizable links | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-quickLinkItems"></a><strong>Quick link items</strong><br><code>quickLinkItems</code> | Defines up to ten masthead quick links, one Label and YouTube path per line; unsafe schemes and non-YouTube destinations are rejected. | Default: 6 preset lines | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-titleNormalization"></a><strong>Normalize Clickbait Titles</strong><br><code>titleNormalization</code> | Convert ALL CAPS titles to Title Case. Reduces clickbait without changing meaning. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-hideHomeFeed"></a><strong>Hide Home Feed</strong><br><code>hideHomeFeed</code> | Leaves Home empty except for the search bar and the sidebar. A button brings the feed back until you leave the page. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-redirectHomeToSubs"></a><strong>Redirect Home to Subscriptions</strong><br><code>redirectHomeToSubs</code> | Automatically redirect the YouTube homepage to your subscriptions feed | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-shareMenuCleaner"></a><strong>Clean Share Menu</strong><br><code>shareMenuCleaner</code> | Removes social media buttons from the share dialog, leaving only the URL copy option | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-openInNewTab"></a><strong>Open Videos in New Tab</strong><br><code>openInNewTab</code> | Makes video links on the home/subscriptions page open in a new tab instead of navigating away | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

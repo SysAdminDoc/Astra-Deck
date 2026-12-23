@@ -75,6 +75,8 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 	var NATIVE_UI_CLASS = 'ytkit-restore-native-ui';
 	var NATIVE_UI_KEY = 'restoreNativeYouTubeUi';
 	var NATIVE_UI_DEFAULT_SINCE = 12;
+	var HOME_FEED_CLASS = 'ytkit-hide-home-feed';
+	var HOME_FEED_KEY = 'hideHomeFeed';
 	function isWatchPath(pathname) {
 		var path = String(pathname || '');
 		return path === '/watch' || /^\/live\/[A-Za-z0-9_-]{11}\/?$/.test(path);
@@ -108,8 +110,14 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 		var version = Number(settings._settingsVersion);
 		return !(version >= 1 && version < NATIVE_UI_DEFAULT_SINCE);
 	}
+	function wantsHomeHidden(stored, search) {
+		var settings = stored[SETTINGS_KEY];
+		return stored[SAFE_MODE_KEY] !== true && !isSafeModeUrl(search)
+			&& !!settings && typeof settings === 'object' && settings[HOME_FEED_KEY] === true;
+	}
 	var published = [];
 	var settled = false;
+	var homeHidden = false;
 	function publish(plan) {
 		if (settled || !plan.length || typeof core.publishBridgeAttribute !== 'function') return 0;
 		if (typeof core.getBridgeWriter !== 'function' || !core.getBridgeWriter()) return 0;
@@ -129,16 +137,19 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 	function settle(isActive) {
 		if (settled) return 0;
 		settled = true;
+		function started(featureId) {
+			try {
+				return typeof isActive === 'function' && isActive(featureId) === true;
+			} catch (_error) {
+				return false;
+			}
+		}
+		if (homeHidden && !started(HOME_FEED_KEY)) root.document.documentElement.classList.remove(HOME_FEED_CLASS);
+		homeHidden = false;
 		var kept = {};
 		var i;
 		for (i = 0; i < published.length; i += 1) {
-			var keep = false;
-			try {
-				keep = typeof isActive === 'function' && isActive(published[i].featureId) === true;
-			} catch (_error) {
-				keep = false;
-			}
-			if (keep) kept[published[i].name] = true;
+			if (started(published[i].featureId)) kept[published[i].name] = true;
 		}
 		var cleared = 0;
 		var done = {};
@@ -172,7 +183,13 @@ __astraDeckRegistry["core/early-switches.js"] = function (globalThis, self, wind
 		}
 		var nativeUi = read.then(function (stored) {
 			var html = root.document && root.document.documentElement;
-			if (html && wantsNativeUi((stored || {})[SETTINGS_KEY])) html.classList.add(NATIVE_UI_CLASS);
+			if (!html) return;
+			var bag = stored || {};
+			if (wantsNativeUi(bag[SETTINGS_KEY])) html.classList.add(NATIVE_UI_CLASS);
+			if (!settled && wantsHomeHidden(bag, location && location.search)) {
+				html.classList.add(HOME_FEED_CLASS);
+				homeHidden = true;
+			}
 		}).catch(function () {
 		});
 		if (!location || !isWatchPath(location.pathname) || isSafeModeUrl(location.search)) {
@@ -1940,7 +1957,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 			{ labelKey: 'settingsSectionFeedToolsAutomation', fallback: 'Feed tools & automation', match: /.*/ }
 		],
 		'Home / Subscriptions': [
-			{ labelKey: 'settingsSectionFeedLayout', fallback: 'Feed layout', match: /^(videosPerRow|titleCaseTransform|subscriptionsGrid|homepageGridAlign|fullWidthSubscriptions|listFeedLayout|viewsOnSeparateLine|fullTitles|videoAgeColors|disableInfiniteScroll|hideQueueOnThumbnails)$/ },
+			{ labelKey: 'settingsSectionFeedLayout', fallback: 'Feed layout', match: /^(hideHomeFeed|videosPerRow|titleCaseTransform|subscriptionsGrid|homepageGridAlign|fullWidthSubscriptions|listFeedLayout|viewsOnSeparateLine|fullTitles|videoAgeColors|disableInfiniteScroll|hideQueueOnThumbnails)$/ },
 			{ labelKey: 'settingsSectionHeader', fallback: 'Header', match: /^(hideCreateButton|hideVoiceSearch|logoToSubscriptions|widenSearchBar|hideOwnAvatar|compactUnfixedHeader|hideNotificationBadge)$/ },
 			{ labelKey: 'settingsSectionNavigation', fallback: 'Navigation', match: /^(hiddenGuideElementsManager|hideSidebar|quickLinkMenu|rssFeedLink|redirectHomeToSubs|redirectToVideosTab)$/ },
 			{ labelKey: 'settingsSectionDiscovery', fallback: 'Discovery', match: /.*/ }
@@ -14495,6 +14512,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "abLoop", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "fineSpeedControl", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "showChannelVideoCount", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "hideHomeFeed", category: "nav", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "redirectHomeToSubs", category: "nav", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "notInterestedButton", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "timestampBookmarks", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),

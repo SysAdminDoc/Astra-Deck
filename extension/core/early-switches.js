@@ -66,6 +66,13 @@
     var NATIVE_UI_KEY = 'restoreNativeYouTubeUi';
     var NATIVE_UI_DEFAULT_SINCE = 12;
 
+    // Hide Home Feed. early.css blanks Home off this class, and
+    // features/home-feed adds it at document_idle, a second or more after the
+    // first videos paint. It's a hide, so safe mode keeps it off and settle()
+    // takes it back when the feature didn't start.
+    var HOME_FEED_CLASS = 'ytkit-hide-home-feed';
+    var HOME_FEED_KEY = 'hideHomeFeed';
+
     // Only a watch page carries the inline data these features act on. This
     // matches core/page.js, which decides whether the features start at all:
     // /watch, and /live/<id>, which renders the watch page under its own path.
@@ -115,8 +122,15 @@
         return !(version >= 1 && version < NATIVE_UI_DEFAULT_SINCE);
     }
 
+    function wantsHomeHidden(stored, search) {
+        var settings = stored[SETTINGS_KEY];
+        return stored[SAFE_MODE_KEY] !== true && !isSafeModeUrl(search)
+            && !!settings && typeof settings === 'object' && settings[HOME_FEED_KEY] === true;
+    }
+
     var published = [];
     var settled = false;
+    var homeHidden = false;
 
     function publish(plan) {
         if (settled || !plan.length || typeof core.publishBridgeAttribute !== 'function') return 0;
@@ -146,16 +160,19 @@
     function settle(isActive) {
         if (settled) return 0;
         settled = true;
+        function started(featureId) {
+            try {
+                return typeof isActive === 'function' && isActive(featureId) === true;
+            } catch (_error) {
+                return false;
+            }
+        }
+        if (homeHidden && !started(HOME_FEED_KEY)) root.document.documentElement.classList.remove(HOME_FEED_CLASS);
+        homeHidden = false;
         var kept = {};
         var i;
         for (i = 0; i < published.length; i += 1) {
-            var keep = false;
-            try {
-                keep = typeof isActive === 'function' && isActive(published[i].featureId) === true;
-            } catch (_error) {
-                keep = false;
-            }
-            if (keep) kept[published[i].name] = true;
+            if (started(published[i].featureId)) kept[published[i].name] = true;
         }
         var cleared = 0;
         var done = {};
@@ -194,9 +211,15 @@
         // hides off, so it can't be what safe mode is there to rule out.
         var nativeUi = read.then(function (stored) {
             var html = root.document && root.document.documentElement;
-            if (html && wantsNativeUi((stored || {})[SETTINGS_KEY])) html.classList.add(NATIVE_UI_CLASS);
+            if (!html) return;
+            var bag = stored || {};
+            if (wantsNativeUi(bag[SETTINGS_KEY])) html.classList.add(NATIVE_UI_CLASS);
+            if (!settled && wantsHomeHidden(bag, location && location.search)) {
+                html.classList.add(HOME_FEED_CLASS);
+                homeHidden = true;
+            }
         }).catch(function () {
-            // reason: restoreNativeYouTubeUi still adds the class at document_idle
+            // reason: both features still add their class at document_idle
         });
         if (!location || !isWatchPath(location.pathname) || isSafeModeUrl(location.search)) {
             return nativeUi.then(function () { return 0; });

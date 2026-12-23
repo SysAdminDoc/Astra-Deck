@@ -235,6 +235,15 @@ html:not(.ytkit-restore-native-ui) ytd-continuation-item-renderer.style-scope.yt
     visibility: hidden !important;
 }
 
+/* Hide Home Feed. core/early-switches.js puts the class on <html> as soon as
+ * storage answers, so neither the loading placeholder nor the feed paints
+ * first. The feature's own line stays, and its button adds the second class.
+ * The sidebar's placeholder sits beside #home-container-skeleton. */
+html.ytkit-hide-home-feed:not(.ytkit-show-home-feed) ytd-browse[page-subtype="home"] > :not(.ytkit-home-note),
+html.ytkit-hide-home-feed:not(.ytkit-show-home-feed) #home-container-skeleton {
+    display: none !important;
+}
+
 /* YouTube avatars: hide the IMG element inside yt-img-shadow wrappers,
  * which collapses channel/comment avatars site-wide. The more specific
  * watch-page owner-row avatar is handled by the same rule. Opt-out via

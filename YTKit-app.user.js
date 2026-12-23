@@ -3212,6 +3212,7 @@ const STORAGE_KEYS = Object.freeze({
 			abLoop: false,
 			fineSpeedControl: false,
 			showChannelVideoCount: false,
+			hideHomeFeed: false,
 			redirectHomeToSubs: false,
 			notInterestedButton: false,
 			timestampBookmarks: false,
@@ -26956,6 +26957,19 @@ const STORAGE_KEYS = Object.freeze({
 			group: 'Video Player',
 			icon: 'skip-forward',
 			pages: [PageTypes.WATCH]
+		}),
+		createLazyFeatureEntry(['features/home-feed/index.js'], () => globalThis.YTKitFeatures?.homeFeed?.createHideHomeFeedFeature?.({
+			injectStyle,
+			addNavigateRule,
+			removeNavigateRule,
+			waitForElement,
+			t
+		}), {
+			id: 'hideHomeFeed',
+			name: t('feature_hideHomeFeed_name', 'Hide Home Feed'),
+			description: t('feature_hideHomeFeed_desc', 'Leaves Home empty except for the search bar and the sidebar. A button brings the feed back until you leave the page.'),
+			group: 'Home / Subscriptions',
+			icon: 'eye-off'
 		}),
 		_downloadUI.downloadHealthPanel,
 		_downloadUI.downloadStreamLinksPanel,

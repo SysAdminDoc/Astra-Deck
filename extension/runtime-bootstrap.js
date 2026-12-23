@@ -180,6 +180,7 @@
         "features/local-summary/index.js",
         "features/comment-draft/index.js",
         "features/channel-intro-outro/index.js",
+        "features/home-feed/index.js",
         "features/download-ui/index.js",
         "ytkit.js"
     ]
@@ -263,6 +264,9 @@
         ],
         "features/channel-intro-outro/index.js": [
             "perChannelIntroOutro"
+        ],
+        "features/home-feed/index.js": [
+            "hideHomeFeed"
         ]
     }
     );

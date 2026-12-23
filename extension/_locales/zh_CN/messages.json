@@ -3666,6 +3666,12 @@
   "feature_hideHashtags_name": {
     "message": "隐藏话题标签"
   },
+  "feature_hideHomeFeed_desc": {
+    "message": "首页只保留搜索栏和侧边栏。点击按钮可恢复推荐内容，直到离开该页面。"
+  },
+  "feature_hideHomeFeed_name": {
+    "message": "隐藏首页推荐"
+  },
   "feature_hideInfoCards_desc": {
     "message": "移除视频播放期间出现的「i」信息卡片提示和弹窗"
   },
@@ -5416,6 +5422,12 @@
   "hideAllButtonTitle": {
     "message": "隐藏本页所有可见视频",
     "description": "Tooltip for the Hide All button"
+  },
+  "homeFeedHiddenNote": {
+    "message": "首页推荐已隐藏。"
+  },
+  "homeFeedShowOnce": {
+    "message": "这次显示推荐内容"
   },
   "importBtn": {
     "message": "导入"

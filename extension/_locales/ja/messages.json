@@ -3666,6 +3666,12 @@
   "feature_hideHashtags_name": {
     "message": "ハッシュタグを非表示"
   },
+  "feature_hideHomeFeed_desc": {
+    "message": "ホームに検索バーとサイドバーだけを残します。ボタンを押すと、ページを離れるまでフィードを表示します。"
+  },
+  "feature_hideHomeFeed_name": {
+    "message": "ホームのフィードを非表示"
+  },
   "feature_hideInfoCards_desc": {
     "message": "動画再生中に表示される「i」情報カードのティーザーとポップアップを削除"
   },
@@ -5416,6 +5422,12 @@
   "hideAllButtonTitle": {
     "message": "このページの表示中の動画をすべて非表示",
     "description": "Tooltip for the Hide All button"
+  },
+  "homeFeedHiddenNote": {
+    "message": "ホームのフィードは非表示です。"
+  },
+  "homeFeedShowOnce": {
+    "message": "今回だけフィードを表示"
   },
   "importBtn": {
     "message": "インポート"

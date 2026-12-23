@@ -48,12 +48,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 106 | `true` on every entry |
-| `store-safe` | firefox | A | 106 | omitted |
-| `chromium-store` | chromium | B | 105 | `true` on every entry |
-| `chromium-store` | firefox | B | 105 | omitted |
-| `github-full` | chromium | A | 106 | `true` on every entry |
-| `github-full` | firefox | A | 106 | omitted |
+| `store-safe` | chromium | A | 107 | `true` on every entry |
+| `store-safe` | firefox | A | 107 | omitted |
+| `chromium-store` | chromium | B | 106 | `true` on every entry |
+| `chromium-store` | firefox | B | 106 | omitted |
+| `github-full` | chromium | A | 107 | `true` on every entry |
+| `github-full` | firefox | A | 107 | omitted |
 
 #### Resource set A
 
@@ -182,6 +182,7 @@ Entry 2 resource paths:
 - `features/local-summary/index.js`
 - `features/comment-draft/index.js`
 - `features/channel-intro-outro/index.js`
+- `features/home-feed/index.js`
 - `features/download-ui/index.js`
 - `ytkit.js`
 
@@ -312,6 +313,7 @@ Entry 2 resource paths:
 - `features/local-summary/index.js`
 - `features/comment-draft/index.js`
 - `features/channel-intro-outro/index.js`
+- `features/home-feed/index.js`
 - `ytkit.js`
 
 <!-- END GENERATED REVIEWER RESOURCE INVENTORY -->

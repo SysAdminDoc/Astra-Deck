@@ -3666,6 +3666,12 @@
   "feature_hideHashtags_name": {
     "message": "Hashtags ausblenden"
   },
+  "feature_hideHomeFeed_desc": {
+    "message": "Auf der Startseite bleiben nur Suchleiste und Seitenleiste. Eine Schaltfläche holt den Feed zurück, bis du die Seite verlässt."
+  },
+  "feature_hideHomeFeed_name": {
+    "message": "Startseiten-Feed ausblenden"
+  },
   "feature_hideInfoCards_desc": {
     "message": "Entfernt die \"i\"-Infokarten-Teaser und Popups, die während der Videowiedergabe erscheinen"
   },
@@ -5416,6 +5422,12 @@
   "hideAllButtonTitle": {
     "message": "Alle sichtbaren Videos auf dieser Seite ausblenden",
     "description": "Tooltip for the Hide All button"
+  },
+  "homeFeedHiddenNote": {
+    "message": "Dein Startseiten-Feed ist ausgeblendet."
+  },
+  "homeFeedShowOnce": {
+    "message": "Feed dieses Mal anzeigen"
   },
   "importBtn": {
     "message": "Importieren"

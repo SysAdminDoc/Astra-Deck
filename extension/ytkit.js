@@ -4778,6 +4778,7 @@ const STORAGE_KEYS = Object.freeze({
             abLoop: false,
             fineSpeedControl: false,
             showChannelVideoCount: false,
+            hideHomeFeed: false,
             redirectHomeToSubs: false,
             notInterestedButton: false,
             timestampBookmarks: false,
@@ -37104,6 +37105,19 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Video Player',
             icon: 'skip-forward',
             pages: [PageTypes.WATCH]
+        }),
+        createLazyFeatureEntry(['features/home-feed/index.js'], () => globalThis.YTKitFeatures?.homeFeed?.createHideHomeFeedFeature?.({
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            waitForElement,
+            t
+        }), {
+            id: 'hideHomeFeed',
+            name: t('feature_hideHomeFeed_name', 'Hide Home Feed'),
+            description: t('feature_hideHomeFeed_desc', 'Leaves Home empty except for the search bar and the sidebar. A button brings the feed back until you leave the page.'),
+            group: 'Home / Subscriptions',
+            icon: 'eye-off'
         }),
         // ═══════════════════════════════════════════════════════════════════
         //  OPTIONAL COMPANION FEATURES — delegated to the peeled module

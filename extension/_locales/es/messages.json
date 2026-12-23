@@ -3666,6 +3666,12 @@
   "feature_hideHashtags_name": {
     "message": "Ocultar hashtags"
   },
+  "feature_hideHomeFeed_desc": {
+    "message": "Deja Inicio vacío salvo la barra de búsqueda y la barra lateral. Un botón recupera el feed hasta que salgas de la página."
+  },
+  "feature_hideHomeFeed_name": {
+    "message": "Ocultar el feed de inicio"
+  },
   "feature_hideInfoCards_desc": {
     "message": "Elimina los avisos y popups de tarjetas de información \"i\" que aparecen durante la reproducción del video"
   },
@@ -5416,6 +5422,12 @@
   "hideAllButtonTitle": {
     "message": "Ocultar todos los videos visibles de esta página",
     "description": "Tooltip for the Hide All button"
+  },
+  "homeFeedHiddenNote": {
+    "message": "Tu feed de inicio está oculto."
+  },
+  "homeFeedShowOnce": {
+    "message": "Mostrar el feed esta vez"
   },
   "importBtn": {
     "message": "Importar"

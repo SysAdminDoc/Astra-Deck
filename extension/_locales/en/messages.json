@@ -3685,6 +3685,12 @@
   "feature_hideHashtags_name": {
     "message": "Hide Hashtags"
   },
+  "feature_hideHomeFeed_desc": {
+    "message": "Leaves Home empty except for the search bar and the sidebar. A button brings the feed back until you leave the page."
+  },
+  "feature_hideHomeFeed_name": {
+    "message": "Hide Home Feed"
+  },
   "feature_hideInfoCards_desc": {
     "message": "Removes the \"i\" info card teasers and popups that appear during video playback"
   },
@@ -5441,6 +5447,12 @@
   "hideAllButtonTitle": {
     "message": "Hide all visible videos on this page",
     "description": "Tooltip for the Hide All button"
+  },
+  "homeFeedHiddenNote": {
+    "message": "Your Home feed is hidden."
+  },
+  "homeFeedShowOnce": {
+    "message": "Show feed this time"
   },
   "importBtn": {
     "message": "Import"

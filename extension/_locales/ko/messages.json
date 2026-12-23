@@ -3666,6 +3666,12 @@
   "feature_hideHashtags_name": {
     "message": "해시태그 숨기기"
   },
+  "feature_hideHomeFeed_desc": {
+    "message": "홈에 검색창과 사이드바만 남깁니다. 버튼을 누르면 페이지를 떠날 때까지 피드가 다시 표시됩니다."
+  },
+  "feature_hideHomeFeed_name": {
+    "message": "홈 피드 숨기기"
+  },
   "feature_hideInfoCards_desc": {
     "message": "동영상 재생 중 나타나는 \"i\" 정보 카드 티저와 팝업 제거"
   },
@@ -5416,6 +5422,12 @@
   "hideAllButtonTitle": {
     "message": "이 페이지에 보이는 동영상 모두 숨기기",
     "description": "Tooltip for the Hide All button"
+  },
+  "homeFeedHiddenNote": {
+    "message": "홈 피드가 숨겨져 있습니다."
+  },
+  "homeFeedShowOnce": {
+    "message": "이번만 피드 표시"
   },
   "importBtn": {
     "message": "가져오기"

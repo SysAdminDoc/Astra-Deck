@@ -15,13 +15,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: The search box entry, its suggestion rows, the live chat summary banner, the Shorts player's Ask button and the description summary are hidden. Pinned chat messages, past searches and normal suggestions stay. Each selector comes from a captured page.
   Complexity: M
 
-- [ ] P1: Add "Hide Home Feed"
-  Why: It's the first option in Unhook (1 million Chrome users), and Astra has no equivalent.
-  Evidence: No setting among the 513 blanks Home. Redirect Home to Subscriptions is the nearest. Control Panel issue 351 asks for the same.
-  Touches: `extension/ytkit.js`, `extension/core/settings-schema.js`, `extension/default-settings.json`, 11 locales, README reference.
-  Acceptance: Off by default. When on, Home shows the search bar, the sidebar and one line with a "Show feed this time" button. Nothing flashes before it hides. Other pages are unchanged.
-  Complexity: S
-
 - [ ] P1: Hide the "Most relevant" shelf in Subscriptions
   Why: It pushes the newest uploads down a feed people open for newest first.
   Evidence: Seen on a signed-in page. ImprovedTube issues 3658 (+12) and 3668 (+9). `extension/features/home-subs-css/index.js:206-208` doesn't match it.
