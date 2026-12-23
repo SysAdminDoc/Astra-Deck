@@ -58,8 +58,8 @@ T.de = {
   'Use DeArrow in YouTube search results': 'DeArrow in den YouTube-Suchergebnissen verwenden',
   'Subscriptions Feed': 'Abonnement-Feed',
   'Use DeArrow in the subscriptions feed': 'DeArrow im Abonnement-Feed verwenden',
-  'Playlists': 'Wiedergabelisten',
-  'Use DeArrow on playlist pages and in the watch-page playlist panel': 'DeArrow auf Wiedergabelistenseiten und im Wiedergabelistenbereich der Wiedergabeseite verwenden',
+  'Playlists': 'Playlists',
+  'Use DeArrow on playlist pages and in the watch-page playlist panel': 'DeArrow auf Playlist-Seiten und im Playlist-Bereich der Wiedergabeseite verwenden',
   'Resize Theater Split panels': 'Größe der Theater-Split-Bereiche ändern',
   "Transcript batch cancelled after navigation": "Transkript-Stapel nach Navigation abgebrochen",
   "Exported transcript study pack ({done}/{total} succeeded)": "Transkript-Lernpaket exportiert ({done}/{total} erfolgreich)",
@@ -10960,6 +10960,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     languageZhCn: { en: "简体中文 (Simplified Chinese)", message: "简体中文 (الصينية المبسطة)" }
   },
   de: {
+    pageLabelSearch: { en: "Search", message: "Suche" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} Elemente" },
     dlProgressEtaPrefix: { en: "ETA", message: "Restzeit" },
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Legt einen warmen Farbton über das Bild, um den Blaulichtanteil zu verringern. Die Intensität ist einstellbar." },
@@ -10981,6 +10982,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel oder @handle" }
   },
   es: {
+    pageLabelSearch: { en: "Search", message: "Búsqueda" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} elementos" },
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Aplica un tinte cálido para reducir la emisión de luz azul. La intensidad es configurable." },
     feature_disableAutoplayNext_desc: { en: "Prevents the next video from automatically playing when the current one finishes", message: "Evita que el siguiente video se reproduzca automáticamente cuando termina el actual" },
@@ -11001,6 +11003,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel o @handle" }
   },
   fr: {
+    pageLabelSearch: { en: "Search", message: "Recherche" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} éléments" },
     dlProgressEtaPrefix: { en: "ETA", message: "Temps restant" },
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Applique une teinte chaude pour réduire l'émission de lumière bleue. Intensité réglable." },
@@ -11024,6 +11027,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel ou @handle" }
   },
   it: {
+    pageLabelSearch: { en: "Search", message: "Ricerca" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} elementi" },
     dlProgressEtaPrefix: { en: "ETA", message: "Tempo rimasto" },
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Applica una tonalità calda per ridurre l'emissione di luce blu. Intensità configurabile." },
@@ -11090,6 +11094,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     videoHiderChannelBlocklistPlaceholder: { en: "https://youtube.com/@channel or @handle", message: "https://youtube.com/@channel 또는 @handle" }
   },
   pt_BR: {
+    pageLabelSearch: { en: "Search", message: "Pesquisa" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "{count} itens" },
     feature_blueLightFilter_desc: { en: "Apply a warm tint to reduce blue light emission. Configurable intensity.", message: "Aplica um tom quente para reduzir a emissão de luz azul. A intensidade é configurável." },
     feature_disableAutoplayNext_desc: { en: "Prevents the next video from automatically playing when the current one finishes", message: "Impede que o próximo vídeo seja reproduzido automaticamente quando o atual termina" },
@@ -11107,6 +11112,7 @@ const PROOFED_KEY_TRANSLATIONS = {
     feature_digitalWellbeing_desc: { en: "Break reminders every N minutes of active playback + optional daily watch-time cap. Timers persist across SPA navigation.", message: "Lembra você de fazer uma pausa a cada N minutos de reprodução ativa, com um limite diário opcional de tempo assistido. Os temporizadores continuam quando você passa de uma página do YouTube para outra." }
   },
   ru: {
+    pageLabelSearch: { en: "Search", message: "Поиск" },
     settingsCategoryItemsTpl: { en: "{count} items", message: "Элементов: {count}" },
     dlProgressEtaPrefix: { en: "ETA", message: "Осталось" },
     feature_autoTheaterMode_desc: { en: "Automatically enter theater (wide) mode when opening a video", message: "Автоматически включает режим кинотеатра (широкий режим) при открытии видео" },

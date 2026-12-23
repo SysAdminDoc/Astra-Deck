@@ -453,8 +453,14 @@
   "bulkUndoHides": {
     "message": "التراجع عن الإخفاء"
   },
+  "captionFontSans": {
+    "message": "بلا زوائد"
+  },
   "categoryMeta_accessibility_description": {
     "message": "تقليل الحركة والتباين والتركيز وراحة القراءة."
+  },
+  "categoryMeta_accessibility_name": {
+    "message": "تسهيلات الاستخدام"
   },
   "categoryMeta_accessibility_summary": {
     "message": "الحركة والتباين وراحة القراءة"
@@ -462,11 +468,17 @@
   "categoryMeta_advanced_description": {
     "message": "التشخيصات والتجارب وعناصر تحكم المستخدمين المتقدمين."
   },
+  "categoryMeta_advanced_name": {
+    "message": "متقدم"
+  },
   "categoryMeta_advanced_summary": {
     "message": "مفاتيح المستخدمين المتقدمين وعناصر تحكم تجريبية"
   },
   "categoryMeta_comments_description": {
     "message": "سهولة القراءة والتصفية وسلاسل التعليقات المركّزة."
+  },
+  "categoryMeta_comments_name": {
+    "message": "التعليقات"
   },
   "categoryMeta_comments_summary": {
     "message": "سهولة القراءة والتصفية وسياق المنشئ"
@@ -474,11 +486,17 @@
   "categoryMeta_content_description": {
     "message": "ما يصل إلى خلاصاتك وما تتم تصفيته."
   },
+  "categoryMeta_content_name": {
+    "message": "المحتوى"
+  },
   "categoryMeta_content_summary": {
     "message": "الإخفاء والتصفية وما يصل إلى خلاصاتك"
   },
   "categoryMeta_downloads_description": {
     "message": "جودة التنزيل والصيغ والخدمة المساندة."
+  },
+  "categoryMeta_downloads_name": {
+    "message": "التنزيلات"
   },
   "categoryMeta_downloads_summary": {
     "message": "تنزيلات yt-dlp المحلية وحالة الخادم"
@@ -486,11 +504,17 @@
   "categoryMeta_homeSubscriptions_description": {
     "message": "التخطيط والكثافة لخلاصتي الصفحة الرئيسية والاشتراكات."
   },
+  "categoryMeta_homeSubscriptions_name": {
+    "message": "الرئيسية / الاشتراكات"
+  },
   "categoryMeta_homeSubscriptions_summary": {
     "message": "تخطيط الخلاصة والكثافة وعروض الاشتراكات"
   },
   "categoryMeta_integrations_description": {
     "message": "تمرير الفيديو إلى مشغّلات وخدمات أخرى تختارها."
+  },
+  "categoryMeta_integrations_name": {
+    "message": "عمليات التكامل"
   },
   "categoryMeta_integrations_summary": {
     "message": "المشغّلات الخارجية وخدمات الجهات الخارجية"
@@ -498,11 +522,17 @@
   "categoryMeta_liveChat_description": {
     "message": "التصفية والتباعد والظهور في البث المباشر."
   },
+  "categoryMeta_liveChat_name": {
+    "message": "الدردشة المباشرة"
+  },
   "categoryMeta_liveChat_summary": {
     "message": "الفلاتر والكثافة وراحة مشاهدة البث المباشر"
   },
   "categoryMeta_navigation_description": {
     "message": "القائمة الجانبية والشريط العلوي والتنقل في YouTube."
+  },
+  "categoryMeta_navigation_name": {
+    "message": "التنقل"
   },
   "categoryMeta_navigation_summary": {
     "message": "القائمة الجانبية والشريط العلوي والتنقل في الموقع"
@@ -510,11 +540,17 @@
   "categoryMeta_playback_description": {
     "message": "الاستئناف والتكرار والتوقيت والتشغيل المراعي للتبويبات."
   },
+  "categoryMeta_playback_name": {
+    "message": "التشغيل"
+  },
   "categoryMeta_playback_summary": {
     "message": "السرعة والتكرار وسلوك مراعاة التبويبات"
   },
   "categoryMeta_playlists_description": {
     "message": "قائمة الانتظار والمشاهدة لاحقاً وإدارة قوائم التشغيل."
+  },
+  "categoryMeta_playlists_name": {
+    "message": "قوائم التشغيل"
   },
   "categoryMeta_playlists_summary": {
     "message": "قائمة الانتظار والمشاهدة لاحقاً وأدوات قوائم التشغيل"
@@ -522,11 +558,17 @@
   "categoryMeta_ratings_description": {
     "message": "أعداد الإعجاب وعدم الإعجاب ومؤشر تقييم المجتمع."
   },
+  "categoryMeta_ratings_name": {
+    "message": "التقييمات"
+  },
   "categoryMeta_ratings_summary": {
     "message": "الإعجابات وعدم الإعجاب ومؤشر المجتمع"
   },
   "categoryMeta_research_description": {
     "message": "النصوص المكتوبة والملخصات والأسئلة والملاحظات."
+  },
+  "categoryMeta_research_name": {
+    "message": "البحث"
   },
   "categoryMeta_research_summary": {
     "message": "النصوص والملخصات وتدوين الملاحظات"
@@ -534,11 +576,17 @@
   "categoryMeta_subscriptions_description": {
     "message": "التجميع والوسم وإدارة القنوات التي تتابعها."
   },
+  "categoryMeta_subscriptions_name": {
+    "message": "الاشتراكات"
+  },
   "categoryMeta_subscriptions_summary": {
     "message": "المجموعات والوسوم وإدارة من تتابعهم"
   },
   "categoryMeta_theme_description": {
     "message": "اللون والتباين والكثافة والمظهر المخصص."
+  },
+  "categoryMeta_theme_name": {
+    "message": "المظهر"
   },
   "categoryMeta_theme_summary": {
     "message": "اللون والكثافة والمظهر المصقول"
@@ -546,11 +594,17 @@
   "categoryMeta_videoPlayer_description": {
     "message": "الإعدادات الافتراضية للتشغيل والجودة وسلوك المشغّل."
   },
+  "categoryMeta_videoPlayer_name": {
+    "message": "مشغّل الفيديو"
+  },
   "categoryMeta_videoPlayer_summary": {
     "message": "التخطيط وسلوك وضع المسرح وواجهة المشغّل"
   },
   "categoryMeta_watchPage_description": {
     "message": "الإجراءات والأدوات والمساعدات لصفحة المشاهدة."
+  },
+  "categoryMeta_watchPage_name": {
+    "message": "صفحة المشاهدة"
   },
   "categoryMeta_watchPage_summary": {
     "message": "الإجراءات والأدوات ومساعدات الصفحة"
@@ -599,6 +653,18 @@
   },
   "closeBtnAria": {
     "message": "إغلاق"
+  },
+  "codecAuto": {
+    "message": "تلقائي (يقرّره YouTube)"
+  },
+  "codecEfficient": {
+    "message": "موفّر للطاقة (حسب هذا الجهاز)"
+  },
+  "codecForceTpl": {
+    "message": "فرض {codec}"
+  },
+  "colorThemeNone": {
+    "message": "بدون (افتراضي)"
   },
   "commentBlockAlreadyTpl": {
     "message": "{author} محظور بالفعل"
@@ -696,11 +762,17 @@
   "commentRepliesExpand": {
     "message": "توسيع الردود"
   },
+  "commentRepliesHideTitle": {
+    "message": "إخفاء الردود المحمّلة"
+  },
   "commentRepliesLoadedTplOne": {
     "message": "رد واحد ({count})"
   },
   "commentRepliesLoadedTplOther": {
     "message": "{count} ردود"
+  },
+  "commentRepliesShowTitle": {
+    "message": "إظهار الردود المحمّلة"
   },
   "commentSearchActiveHint": {
     "message": "يبقى البحث نشطًا أثناء تحميل YouTube لقائمة التعليقات."
@@ -1831,8 +1903,14 @@
   "dlRepairBtn": {
     "message": "إصلاح المُنزِّل"
   },
+  "dlStreamAdaptive": {
+    "message": "تكيّفية"
+  },
   "dlStreamButtonTitle": {
     "message": "إظهار روابط الصيغ التكيّفية"
+  },
+  "dlStreamCombined": {
+    "message": "مدمجة (قديمة)"
   },
   "dlStreamCopied": {
     "message": "تم نسخ رابط البث"
@@ -1972,6 +2050,15 @@
   "externalHealthAvailabilityTpl": {
     "message": "التوفر {state}"
   },
+  "externalHealthBudgetResetTpl": {
+    "message": "الحد {used}/{limit}، يُعاد الضبط بعد {seconds} ث"
+  },
+  "externalHealthBudgetTpl": {
+    "message": "الحد {used}/{limit}"
+  },
+  "externalHealthCacheTpl": {
+    "message": "الذاكرة المؤقتة {state}"
+  },
   "externalHealthCopyAria": {
     "message": "نسخ تقرير حالة واجهات API الخارجية إلى الحافظة"
   },
@@ -1996,11 +2083,23 @@
   "externalHealthEmpty": {
     "message": "لا تُتتبَّع أي خدمات API خارجية بعد."
   },
+  "externalHealthFallbackTpl": {
+    "message": "البديل {state}"
+  },
+  "externalHealthHostTpl": {
+    "message": "المضيف {host}"
+  },
+  "externalHealthLastErrorTpl": {
+    "message": "آخر خطأ {error}"
+  },
   "externalHealthRefreshTpl": {
-    "message": "تم التحديث قبل {age}"
+    "message": "تم التحديث {age}"
   },
   "externalHealthSourceTpl": {
     "message": "المصدر {source}"
+  },
+  "externalHealthSuccessTpl": {
+    "message": "نجاح {age}"
   },
   "externalHealthTitle": {
     "message": "حالة واجهات API الخارجية"
@@ -5438,6 +5537,12 @@
   "languageZhCn": {
     "message": "简体中文 (الصينية المبسطة)"
   },
+  "layoutProfileClassicTpl": {
+    "message": "كلاسيكي {year}"
+  },
+  "layoutProfileModern": {
+    "message": "حديث (افتراضي)"
+  },
   "likeViewRatioAriaTpl": {
     "message": "نسبة الإعجاب {ratio}% بناءً على {likes} إعجاب و{views} مشاهدة"
   },
@@ -5478,6 +5583,12 @@
   "localSummaryTooShort": {
     "message": "الترجمة أقصر من أن تُختار منها أسطر رئيسية."
   },
+  "loopDisabledToast": {
+    "message": "تم إيقاف التكرار"
+  },
+  "loopEnabledToast": {
+    "message": "تم تشغيل التكرار"
+  },
   "maintenanceMenu": {
     "message": "صيانة"
   },
@@ -5493,8 +5604,32 @@
   "miniPlayerPlay": {
     "message": "تشغيل الفيديو"
   },
+  "monetizationAds": {
+    "message": "إعلانات في هذه الصفحة"
+  },
+  "monetizationNone": {
+    "message": "لم يُكتشف ترويج مدفوع"
+  },
+  "monetizationPaid": {
+    "message": "تم الإفصاح عن ترويج مدفوع"
+  },
+  "monetizationSegmentsTplOne": {
+    "message": "مقاطع SponsorBlock: {count}"
+  },
+  "monetizationSegmentsTplOther": {
+    "message": "مقاطع SponsorBlock: {count}"
+  },
+  "monetizationSponsorCard": {
+    "message": "بطاقة راعٍ أو متجر في هذه الصفحة"
+  },
   "notInterestedNotInMenu": {
     "message": "لا يتيح YouTube خيار «غير مهتم» لهذه البطاقة."
+  },
+  "notificationLimitTplOne": {
+    "message": "الإشعارات: {count}"
+  },
+  "notificationLimitTplOther": {
+    "message": "الإشعارات: {count}"
   },
   "openDashboard": {
     "message": "لوحة المعلومات"
@@ -5562,6 +5697,15 @@
   "pageControlDismissTpl": {
     "message": "إغلاق {label}",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageLabelLibrary": {
+    "message": "المكتبة"
+  },
+  "pageLabelOther": {
+    "message": "أخرى"
+  },
+  "pageLabelSearch": {
+    "message": "البحث"
   },
   "pageModalAllSettings": {
     "message": "كل الإعدادات"
@@ -5701,6 +5845,24 @@
   "photosensitiveFlashDetected": {
     "message": "تم اكتشاف محتوى وامض — تم التعتيم"
   },
+  "pipFailedReload": {
+    "message": "تعذّر تشغيل صورة داخل صورة. جرّب إعادة تحميل الصفحة."
+  },
+  "pipNeedsFirefox": {
+    "message": "ميزة صورة داخل صورة غير متاحة. حدّث Firefox إلى الإصدار 151 أو أحدث."
+  },
+  "playbackSpeedNormal": {
+    "message": "1x (عادية)"
+  },
+  "playbackStatsAheadTpl": {
+    "message": "{count} ث للأمام"
+  },
+  "playbackStatsBandwidthTpl": {
+    "message": "عرض النطاق: {value}"
+  },
+  "playbackStatsBufferedTpl": {
+    "message": "المخزّن مؤقتًا: {value}"
+  },
   "playbackStatsDataChecking": {
     "message": "جارٍ التحقق مع Astra Downloader…"
   },
@@ -5712,6 +5874,15 @@
   },
   "playbackStatsDataUsage": {
     "message": "تقديرات حجم التنزيل"
+  },
+  "playbackStatsDroppedTpl": {
+    "message": "المفقود: {dropped}/{total} إطار"
+  },
+  "playbackStatsResolutionTpl": {
+    "message": "الدقة: {value}"
+  },
+  "playbackStatsSpeedTpl": {
+    "message": "التشغيل: {value}"
   },
   "playbackStatsToggleAria": {
     "message": "تبديل تراكب إحصائيات التشغيل"
@@ -5751,6 +5922,15 @@
   },
   "playerRepeatTitle": {
     "message": "تكرار"
+  },
+  "playerStateInherit": {
+    "message": "كما في YouTube (افتراضي)"
+  },
+  "playerStatePause": {
+    "message": "فرض الإيقاف المؤقت"
+  },
+  "playerStatePlay": {
+    "message": "فرض التشغيل"
   },
   "playlistAutoSkipOff": {
     "message": "التخطي التلقائي: معطّل"
@@ -6154,6 +6334,12 @@
   "quickLinksMenuAria": {
     "message": "قائمة الروابط السريعة"
   },
+  "quickLinksMenuClose": {
+    "message": "إغلاق قائمة الروابط السريعة"
+  },
+  "quickLinksMenuOpen": {
+    "message": "فتح قائمة الروابط السريعة"
+  },
   "quickLinksRemove": {
     "message": "إزالة"
   },
@@ -6186,6 +6372,15 @@
   },
   "quickTogglesEyebrow": {
     "message": "التبديلات السريعة"
+  },
+  "rangeChangeTpl": {
+    "message": "تغيّر {percent}%"
+  },
+  "rangeDimTpl": {
+    "message": "تعتيم {percent}%"
+  },
+  "rangeMinutesTpl": {
+    "message": "{count} دقيقة"
   },
   "reactionSenderChooseOne": {
     "message": "اختر تفاعلًا واحدًا متاحًا على الأقل."
@@ -6549,6 +6744,15 @@
   "screenshotFailedRetry": {
     "message": "فشل التقاط لقطة الشاشة. أعد المحاولة"
   },
+  "screenshotFormatLosslessTpl": {
+    "message": "{format} (بدون فقدان)"
+  },
+  "screenshotFormatQualityTpl": {
+    "message": "{format} (جودة 90%)"
+  },
+  "screenshotLabel": {
+    "message": "لقطة"
+  },
   "screenshotSaved": {
     "message": "تم حفظ لقطة الشاشة"
   },
@@ -6651,6 +6855,12 @@
   "selectorHealthCtxCountTpl": {
     "message": "{ctx}: {count}"
   },
+  "selectorHealthDriftsTplOne": {
+    "message": "انحرافات: {count}"
+  },
+  "selectorHealthDriftsTplOther": {
+    "message": "انحرافات: {count}"
+  },
   "selectorHealthEmpty": {
     "message": "لم يتم أخذ عينات من أي سطح بعد."
   },
@@ -6669,11 +6879,29 @@
   "selectorHealthHitsTplOther": {
     "message": "مطابقات: {count}"
   },
+  "selectorHealthMetricErrors": {
+    "message": "أخطاء"
+  },
+  "selectorHealthMetricHits": {
+    "message": "مطابقات"
+  },
+  "selectorHealthMetricMisses": {
+    "message": "إخفاقات"
+  },
+  "selectorHealthMetricSurfaces": {
+    "message": "الأسطح"
+  },
+  "selectorHealthMetricTested": {
+    "message": "تم اختبارها"
+  },
   "selectorHealthMissesTplOne": {
     "message": "إخفاقات: {count}"
   },
   "selectorHealthMissesTplOther": {
     "message": "إخفاقات: {count}"
+  },
+  "selectorHealthNoDrift": {
+    "message": "لم يُسجَّل أي انحراف في المحدِّدات خلال هذه الجلسة."
   },
   "selectorHealthRefreshAria": {
     "message": "تحديث قواعد المحددات"
@@ -6692,6 +6920,9 @@
   },
   "selectorHealthTotalTpl": {
     "message": "{count} سطح مُتتبَّع"
+  },
+  "selectorHealthWaiting": {
+    "message": "ستظهر حالة المحدِّدات تدريجيًا أثناء التصفح المعتاد."
   },
   "selectorHealthYouTubeBuildTpl": {
     "message": "إصدار YouTube {version}"
@@ -6975,6 +7206,9 @@
   "settingsResetRestoredTpl": {
     "message": "تمت استعادة {category}."
   },
+  "settingsResetSectionAria": {
+    "message": "إعادة قسم الإعدادات الحالي إلى القيم الافتراضية"
+  },
   "settingsResetToastTpl": {
     "message": "تمت إعادة تعيين «{category}» إلى الإعدادات الافتراضية"
   },
@@ -7205,6 +7439,9 @@
   },
   "settingsVersionPrefix": {
     "message": "v"
+  },
+  "settingsWordListPlaceholder": {
+    "message": "كلمة1, كلمة2, عبارة"
   },
   "settingsWriteFailed": {
     "message": "تعذّر حفظ الإعدادات"
@@ -8125,6 +8362,15 @@
   "storageStatsAriaLabel": {
     "message": "إحصائيات التخزين"
   },
+  "studyExportCsv": {
+    "message": "تصدير الدراسة CSV"
+  },
+  "studyExportMarkdown": {
+    "message": "تصدير الدراسة MD"
+  },
+  "studyTranscriptPack": {
+    "message": "حزمة النصوص"
+  },
   "subImportChannelsTplOne": {
     "message": "{count} قناة"
   },
@@ -8911,6 +9157,18 @@
   "timestampHighlightNoVideo": {
     "message": "لا يوجد فيديو مفتوح حالياً."
   },
+  "titleCaseKeep": {
+    "message": "الإبقاء على الأصل"
+  },
+  "titleCaseLower": {
+    "message": "أحرف صغيرة (lowercase)"
+  },
+  "titleCaseUpper": {
+    "message": "أحرف كبيرة (UPPERCASE)"
+  },
+  "titleCaseWords": {
+    "message": "حرف كبير في بداية كل كلمة (Each Word)"
+  },
   "toastActionManage": {
     "message": "إدارة"
   },
@@ -9115,6 +9373,9 @@
   "transcriptAiHandoffLabel": {
     "message": "إرسال النص المكتوب إلى أداة ذكاء اصطناعي"
   },
+  "transcriptBatchAlreadyRunning": {
+    "message": "دفعة النصوص قيد التشغيل بالفعل"
+  },
   "transcriptBatchCancelled": {
     "message": "تم إلغاء دفعة النصوص بعد التنقل"
   },
@@ -9132,6 +9393,9 @@
   },
   "transcriptBatchFetchingTpl": {
     "message": "جارٍ الجلب {current}/{total}، محاولة استرداد واحدة لكل فيديو"
+  },
+  "transcriptBatchNoVideos": {
+    "message": "لا توجد فيديوهات ظاهرة لدفعة النصوص"
   },
   "transcriptBatchQueueCapTpl": {
     "message": "حد قائمة الانتظار {count}، تمريرة استرداد واحدة لكل فيديو"
@@ -9535,6 +9799,12 @@
   "uiFontSystem": {
     "message": "واجهة النظام"
   },
+  "uiStyleRounded": {
+    "message": "مستدير (افتراضي)"
+  },
+  "uiStyleSquare": {
+    "message": "مربّع"
+  },
   "ui_commentLikeBadge": {
     "message": "إعجاب"
   },
@@ -9706,6 +9976,15 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "القنوات المسموح بها"
+  },
+  "videoHiderAllowedEmptyCopy": {
+    "message": "استعد فيديو مخفيًا أثناء تفعيل تذكّر الفيديوهات المستعادة ليبقى ظاهرًا حتى لو طابقته قاعدة كلمة أو مدة أو قناة."
+  },
+  "videoHiderAllowedEmptyEyebrow": {
+    "message": "لا استثناءات"
+  },
+  "videoHiderAllowedEmptyTitle": {
+    "message": "لا توجد فيديوهات مسموح بها بعد"
   },
   "videoHiderAllowedProtectedTplOne": {
     "message": "فيديو مسموح واحد ({count}) محمي من الفلاتر"
@@ -9879,6 +10158,15 @@
   },
   "videoHiderFiltersLimitsTab": {
     "message": "الفلاتر والحدود"
+  },
+  "videoHiderHiddenEmptyCopy": {
+    "message": "استخدم زر X على الصور المصغّرة لإخفاء ما لا تريد رؤيته. يمكن تذكّر الفيديوهات المستعادة في قائمة المسموح بها حتى لا تخفيها عوامل التصفية مجددًا."
+  },
+  "videoHiderHiddenEmptyEyebrow": {
+    "message": "لا شيء مخفي"
+  },
+  "videoHiderHiddenEmptyTitle": {
+    "message": "لا توجد فيديوهات مخفية بعد"
   },
   "videoHiderHiddenListFullTpl": {
     "message": "قائمة المخفي ممتلئة ({count} فيديو)، لذلك تُحذف أقدم الإدخالات لإفساح المجال."
@@ -10543,6 +10831,9 @@
   "videoRotation90": {
     "message": "90° باتجاه عقارب الساعة"
   },
+  "videosPerRowDynamic": {
+    "message": "ديناميكي"
+  },
   "visualFiltersButtonTitle": {
     "message": "الفلاتر المرئية (YTKit)"
   },
@@ -10662,6 +10953,12 @@
   },
   "watchTimeStatsTpl": {
     "message": "اليوم: {today} | هذا الأسبوع: {week} | الإجمالي: {total}"
+  },
+  "watchedVideosDim": {
+    "message": "تعتيم (شفافية 50%)"
+  },
+  "watchedVideosHide": {
+    "message": "إخفاء تام"
   },
   "welcomeBody": {
     "message": "اختر ملفاً للبدء. يمكنك تغييره في أي وقت من الإعدادات."

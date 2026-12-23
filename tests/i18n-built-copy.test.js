@@ -92,6 +92,25 @@ test("the popup's service-health age uses the age templates and a localized neve
     assert.equal(format(Date.now() - 3 * 24 * 3600 * 1000), '«featureHealthAgeDaysTpl»3d ago');
 });
 
+test("the popup's service-health line says how long ago once, in any language", () => {
+    const source = readPopupSource();
+    const slice = (name) => {
+        const start = source.indexOf(`function ${name}(`);
+        return source.slice(start, source.indexOf('\n}\n', start) + 2);
+    };
+    const de = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'extension', '_locales', 'de', 'messages.json'), 'utf8'));
+    const format = new Function('t', `${['formatExternalHealthAge', 'formatExternalHealthBudget', 'formatExternalHealthDetail'].map(slice).join('\n')}
+return formatExternalHealthDetail;`)((key, fallback) => de[key]?.message || fallback);
+    assert.equal(format({
+        lastSuccessTs: Date.now() - 3 * 3600 * 1000,
+        lastRefreshAgeMs: 300000,
+        lastRefreshTs: Date.now() - 5 * 60 * 1000,
+        lastHost: 'sponsor.ajay.app',
+        cacheState: 'fresh',
+        requestBudget: { used: 2, limit: 30, resetMs: 41000 }
+    }), 'Erfolg vor 3 Std. | aktualisiert vor 5 Min. | Host sponsor.ajay.app | Cache fresh | Budget 2/30, Reset in 41 s');
+});
+
 test('a staged channel reason is rendered from its age in the current language', () => {
     globalThis.YTKitFeatures = globalThis.YTKitFeatures || {};
     delete require.cache[require.resolve('../extension/features/subscription-groups/index.js')];

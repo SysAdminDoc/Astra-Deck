@@ -329,6 +329,8 @@ test('SponsorBlock renders timeline markers without adding a player-bar label', 
         feature._renderBarSegments();
 
         assert.equal(progressBar.children.length, 1, 'the segment marker must render');
+        assert.equal(progressBar.children[0].dataset.category, 'sponsor',
+            'the monetization pill counts the markers by category');
         assert.equal(playerControls.children.length, 0,
             'v4.88.2 removed the player-bar label; nothing may be inserted into the control row');
 

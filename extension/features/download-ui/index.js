@@ -4133,8 +4133,8 @@
                     empty.textContent = t('dlStreamEmpty', 'No stream URLs parsed. YouTube may have served SABR-only formats. Astra Downloader handles those through youtube:formats=duplicate.');
                     panel.appendChild(empty);
                 } else {
-                    renderList('Combined (legacy)', formats);
-                    renderList('Adaptive', adaptive);
+                    renderList(t('dlStreamCombined', 'Combined (legacy)'), formats);
+                    renderList(t('dlStreamAdaptive', 'Adaptive'), adaptive);
                 }
                 const warn = document.createElement('div');
                 warn.className = 'ytkit-stream-links-panel__warn';

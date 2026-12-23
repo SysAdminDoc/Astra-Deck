@@ -2122,6 +2122,7 @@ function buildSettingsPanel() {
             'Live Chat': t('panelNavGroupCommunity', 'Community'),
             'Advanced': t('panelNavGroupSystem', 'System'),
         };
+        const categoryName = (cat) => CATEGORY_META[cat]?.name || cat;
         const categorySections = globalThis.YTKitCore?.SETTINGS_CATEGORY_SECTIONS || {};
         const shortsPanelSettingKeys = globalThis.YTKitCore?.SHORTS_PANEL_SETTING_KEYS || [];
         const panelFeatureList = [...liveFeatureList];
@@ -2582,17 +2583,17 @@ function buildSettingsPanel() {
             btn.setAttribute('aria-label', t(
                 'settingsCategoryAriaTpl',
                 '{category}. {summary}'
-            ).replace('{category}', cat).replace('{summary}', categorySummary));
+            ).replace('{category}', () => categoryName(cat)).replace('{summary}', categorySummary));
             const iconWrap = document.createElement('span');
             iconWrap.className = 'ytkit-nav-icon';
             iconWrap.style.setProperty('--cat-color', config.color);
             iconWrap.appendChild(iconNode);
-            btn.title = categorySummary || cat;
+            btn.title = categorySummary || categoryName(cat);
             const copyWrap = document.createElement('span');
             copyWrap.className = 'ytkit-nav-copy';
             const labelSpan = document.createElement('span');
             labelSpan.className = 'ytkit-nav-label';
-            labelSpan.textContent = cat;
+            labelSpan.textContent = categoryName(cat);
             const metaSpan = document.createElement('span');
             metaSpan.className = 'ytkit-nav-meta';
             metaSpan.textContent = categorySummary;
@@ -3571,14 +3572,16 @@ function buildSettingsPanel() {
                             videoHiderFeature?._processAllVideos?.();
                             renderTabContent('videos');
                             updateVideoHiderMeta();
-                            showToast(added.length > 0 ? 'Video added to hidden list' : 'Video is already hidden', '#6b7280');
+                            showToast(added.length > 0
+                                ? t('videoHiderAddedHiddenVideoToast', 'Video added to hidden list')
+                                : t('videoHiderAlreadyHiddenVideoToast', 'Video is already hidden'), '#6b7280');
                         }
                     });
                     if (videos.length === 0) {
                         tabContent.appendChild(createVideoHiderLead(
-                            'Nothing Hidden',
-                            'No hidden videos yet',
-                            'Use the X button on video thumbnails to hide items you do not want to see. Restored videos can be remembered in the allowed list so filters do not re-hide them.',
+                            t('videoHiderHiddenEmptyEyebrow', 'Nothing Hidden'),
+                            t('videoHiderHiddenEmptyTitle', 'No hidden videos yet'),
+                            t('videoHiderHiddenEmptyCopy', 'Use the X button on video thumbnails to hide items you do not want to see. Restored videos can be remembered in the allowed list so filters do not re-hide them.'),
                             true
                         ));
                         tabContent.appendChild(createHiddenEntryForm());
@@ -3788,16 +3791,18 @@ function buildSettingsPanel() {
                             renderTabContent('allowed');
                             updateVideoHiderMeta();
                             showToast(added.length > 0
-                                ? 'Video added to allowed list'
-                                : (removedHidden.length > 0 ? 'Video moved from hidden to allowed' : 'Video is already allowed'),
+                                ? t('videoHiderAddedAllowedVideoToast', 'Video added to allowed list')
+                                : (removedHidden.length > 0
+                                    ? t('videoHiderMovedHiddenVideoToast', 'Video moved from hidden to allowed')
+                                    : t('videoHiderAlreadyAllowedVideoToast', 'Video is already allowed')),
                                 '#6b7280');
                         }
                     });
                     if (allowed.length === 0) {
                         tabContent.appendChild(createVideoHiderLead(
-                            'No Exceptions',
-                            'No allowed videos yet',
-                            'Restore a hidden video while remembering restores is enabled to keep that video visible even when a keyword, duration, or channel rule still matches it.',
+                            t('videoHiderAllowedEmptyEyebrow', 'No Exceptions'),
+                            t('videoHiderAllowedEmptyTitle', 'No allowed videos yet'),
+                            t('videoHiderAllowedEmptyCopy', 'Restore a hidden video while remembering restores is enabled to keep that video visible even when a keyword, duration, or channel rule still matches it.'),
                             true
                         ));
                         tabContent.appendChild(createAllowedEntryForm());
@@ -4594,7 +4599,7 @@ function buildSettingsPanel() {
             paneEyebrow.textContent = CATEGORY_META[cat]?.summary || t('settingsGroupSummaryFallback', 'Settings group');
 
             const paneTitleH2 = document.createElement('h2');
-            paneTitleH2.textContent = cat;
+            paneTitleH2.textContent = categoryName(cat);
             const paneDescription = document.createElement('p');
             paneDescription.className = 'ytkit-pane-description';
             paneDescription.textContent = CATEGORY_META[cat]?.description || t(
@@ -4635,7 +4640,7 @@ function buildSettingsPanel() {
                 if (feature.type === 'range') {
                     return feature.formatValue ? feature.formatValue(currentValue) : String(currentValue ?? '');
                 }
-                if (feature.type === 'color') return String(currentValue || 'Default');
+                if (feature.type === 'color') return String(currentValue || t('schemaOverviewDiffDefault', 'Default'));
                 return currentValue ? t('toggleStateOn', 'On') : t('toggleStateOff', 'Off');
             };
             const paneContextFeatures = sortedParentFeatures.slice(0, 3);
@@ -4644,7 +4649,7 @@ function buildSettingsPanel() {
             paneContext.setAttribute(
                 'aria-label',
                 t('panelPaneContextAriaTpl', '{category} current preferences')
-                    .replace('{category}', cat)
+                    .replace('{category}', () => categoryName(cat))
             );
             paneContextFeatures.forEach((feature) => {
                 const item = document.createElement('div');
@@ -4701,7 +4706,7 @@ function buildSettingsPanel() {
             toggleAllLabel.appendChild(toggleAllText);
             toggleAllLabel.appendChild(toggleAllSwitch);
             toggleAllInput.setAttribute('aria-label', t('settingsEnableAllAriaTpl', 'Enable all settings in {category}')
-                .replace('{category}', cat));
+                .replace('{category}', () => categoryName(cat)));
 
             const paneActions = document.createElement('div');
             paneActions.className = 'ytkit-pane-actions';
@@ -4765,9 +4770,9 @@ function buildSettingsPanel() {
                 settingsManager.save(appState.settings);
                 updateAllToggleStates();
                 setPanelStatus(t('settingsResetDoneTpl', '{category} reset to defaults. Undo is available in the toast.')
-                    .replace('{category}', cat), 'warn');
+                    .replace('{category}', () => categoryName(cat)), 'warn');
                 categoryFeatures.forEach(syncFeatureControl);
-                showToast(t('settingsResetToastTpl', '“{category}” reset to defaults').replace('{category}', cat), '#f97316', {
+                showToast(t('settingsResetToastTpl', '“{category}” reset to defaults').replace('{category}', () => categoryName(cat)), '#f97316', {
                     duration: 5,
                     action: { text: t('toastActionUndo', 'Undo'), onClick: async () => {
                     categoryFeatures.forEach(f => {
@@ -4776,9 +4781,9 @@ function buildSettingsPanel() {
                     });
                     settingsManager.save(appState.settings);
                     updateAllToggleStates();
-                    setPanelStatus(t('settingsResetRestoredTpl', '{category} restored.').replace('{category}', cat), 'success');
+                    setPanelStatus(t('settingsResetRestoredTpl', '{category} restored.').replace('{category}', () => categoryName(cat)), 'success');
                     categoryFeatures.forEach(syncFeatureControl);
-                    showToast(t('settingsResetRestoredToastTpl', '“{category}” restored').replace('{category}', cat), '#22c55e');
+                    showToast(t('settingsResetRestoredToastTpl', '“{category}” restored').replace('{category}', () => categoryName(cat)), '#22c55e');
                 }}});
             };
             paneActions.appendChild(resetBtn);
@@ -5356,7 +5361,7 @@ function buildSettingsPanel() {
             label: t('commonReset', 'Reset'),
             icon: 'settings',
             variant: 'danger',
-            ariaLabel: 'Reset the active settings section to defaults'
+            ariaLabel: t('settingsResetSectionAria', 'Reset the active settings section to defaults')
         }));
         footerActions.appendChild(createPanelActionButton({
             id: 'ytkit-close-footer',
@@ -5457,6 +5462,7 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
             f.id,
             f.settingKey,
             f.group,
+            CATEGORY_META[f.group]?.name,
             f.type,
             f.parentId,
             ...(Array.isArray(f.pages) ? f.pages.map(formatPageLabel) : [])
@@ -5612,7 +5618,7 @@ function buildFeatureCard(f, accentColor, isSubFeature = false) {
             textarea.className = 'ytkit-input';
             textarea.id = `ytkit-input-${f.id}`;
             textarea.setAttribute('aria-label', featureName);
-            textarea.placeholder = f.placeholder || 'word1, word2, phrase';
+            textarea.placeholder = f.placeholder || t('settingsWordListPlaceholder', 'word1, word2, phrase');
             // The schema's own bound, enforced by the browser. Without it this
             // field happily produced a value the export and sync paths then
             // refused, so the setting looked saved and the backup was broken.

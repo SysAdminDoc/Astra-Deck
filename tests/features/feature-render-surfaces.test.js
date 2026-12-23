@@ -3245,3 +3245,104 @@ test('videoScreenshot refuses a frame that has not decoded yet', async () => {
     await assert.rejects(() => feature._capture(), /still loading/,
         'capturing a zero-sized frame would write a blank PNG');
 });
+
+// YouTube keeps one empty paid-promotion box in every player and leaves the last
+// video's text in it after an in-page move, so the pill called every video paid.
+function monetizationFixture(page, t = (_key, fallback) => fallback) {
+    const doc = renderDocument();
+    const titleHost = doc.createElement('div');
+    const attributes = new Map();
+    const timers = [];
+    const node = (shown) => ({ getClientRects: () => (shown ? [{}] : []) });
+    doc.documentElement = {
+        getAttribute: (name) => attributes.get(name) ?? null,
+        setAttribute: (name, value) => {
+            attributes.set(name, value);
+            // The page's world answers the ask about the video it is on.
+            if (name === 'data-ytkit-paid-promotion-want' && page.reply !== undefined) {
+                attributes.set('data-ytkit-paid-promotion', JSON.stringify(page.reply));
+            }
+        },
+        removeAttribute: (name) => attributes.delete(name)
+    };
+    doc.querySelector = () => titleHost;
+    doc.querySelectorAll = (selector) => {
+        if (selector.includes('.ytp-paid-content-overlay-link')) return [node(page.label)];
+        if (selector.includes('ytd-merch-shelf-renderer')) return [node(page.shop)];
+        if (selector.includes('ytd-ad-slot-renderer')) {
+            assert.match(selector, /^ytd-watch-flexy /, 'an ad in the feed behind the page says nothing about this video');
+            return [node(page.ads)];
+        }
+        if (selector.includes('.ytkit-sb-segment')) return Array.from({ length: page.segments || 0 }, () => node(true));
+        return [];
+    };
+    const feature = loadFeature('monetizationIndicator', {
+        document: doc,
+        t,
+        tCount: (count, key, one, other) => t(`${key}${Math.abs(count) === 1 ? 'One' : 'Other'}`, Math.abs(count) === 1 ? one : other),
+        getVideoId: () => page.id,
+        setTimeout: (run) => timers.push(run),
+        clearTimeout: () => { timers.length = 0; }
+    });
+    const settle = () => { while (timers.length) timers.shift()(); };
+    const pills = () => titleHost.children.map((pill) => [pill.dataset.tone, pill.textContent]);
+    return { feature, pills, settle, attributes };
+}
+
+test('monetizationIndicator goes by the player\'s own data, not the box every player has', () => {
+    const page = { id: 'plainVideo0', label: false, reply: { id: 'plainVideo0', paid: false } };
+    const { feature, pills, settle } = monetizationFixture(page);
+    feature.init();
+    settle();
+    assert.deepEqual(pills(), [['clean', 'No paid overlays detected']]);
+
+    // The label from the last video is still on screen for a moment.
+    page.label = true;
+    feature._navRule();
+    settle();
+    assert.deepEqual(pills(), [['clean', 'No paid overlays detected']]);
+
+    Object.assign(page, { id: 'paidVideo00', label: false, reply: { id: 'paidVideo00', paid: true } });
+    feature._navRule();
+    assert.deepEqual(pills(), [], 'the last video\'s verdict leaves with it');
+    settle();
+    assert.deepEqual(pills(), [['paid', 'Paid promotion declared']]);
+});
+
+test('monetizationIndicator still reads the label when the player has not answered', () => {
+    const page = { id: 'paidVideo00', label: true };
+    const { feature, pills, settle, attributes } = monetizationFixture(page);
+    feature.init();
+    settle();
+    assert.deepEqual(pills(), [['paid', 'Paid promotion declared']]);
+    feature.destroy();
+    assert.equal(attributes.size, 0, 'nothing is left on the page');
+});
+
+test('monetizationIndicator corrects the pill when SponsorBlock answers late, and counts segments', () => {
+    const page = { id: 'plainVideo0', reply: { id: 'plainVideo0', paid: false }, ads: true };
+    const { feature, pills } = monetizationFixture(page, catalogueT('de'));
+    feature._render();
+    assert.deepEqual(pills(), [['sponsored', 'Werbung auf dieser Seite']]);
+    page.segments = 3;
+    feature._render();
+    assert.deepEqual(pills(), [['sponsored', '3 SponsorBlock-Segmente']]);
+    page.segments = 1;
+    feature._render();
+    assert.deepEqual(pills(), [['sponsored', '1 SponsorBlock-Segment']]);
+    page.shop = true;
+    feature._render();
+    assert.deepEqual(pills(), [['sponsored', 'Sponsor- oder Shop-Karte auf dieser Seite']]);
+});
+
+test('player and picker labels come from the catalogue', () => {
+    const t = catalogueT('de');
+    const languageName = (_code, fallback) => fallback;
+    const options = (id) => Object.values(loadFeature(id, { t, languageName }).options);
+    assert.deepEqual(options('hideWatchedVideos'), ['Abdunkeln (50 % Deckkraft)', 'Ganz ausblenden']);
+    assert.deepEqual(options('codecSelector').slice(2), ['H.264 (AVC) erzwingen', 'VP9 erzwingen', 'AV1 erzwingen']);
+    assert.deepEqual(options('initialPlayerStateForeground'), ['Übernehmen (YouTube-Standard)', 'Immer abspielen', 'Immer pausieren']);
+    assert.deepEqual(options('downloadScreenshotFormat'), ['PNG (verlustfrei)', 'JPEG (90 % Qualität)', 'WebP (90 % Qualität)']);
+    const range = loadFeature('photosensitiveDimPercent', { t });
+    assert.equal(range.formatValue(40), '40 % abgedunkelt');
+});

@@ -51,10 +51,11 @@ async function renderSelectorHealthDashboard() {
                     + (surface.needsFreshCapture ? ' 📷' : '');
                 const stats = document.createElement('span');
                 stats.className = 'sh-stats';
-                appendSelectorMetric(stats, `${surface.hits || 0} hits`);
-                if (surface.errors > 0) appendSelectorMetric(stats, `${surface.errors} err`, 'sh-errors');
-                if (surface.misses > 0) appendSelectorMetric(stats, `${surface.misses} miss`);
-                if (surface.shapeDrifts > 0) appendSelectorMetric(stats, `${surface.shapeDrifts} drift`, 'sh-drifts');
+                const fill = (n, template) => template.replace('{count}', String(n));
+                appendSelectorMetric(stats, fill(surface.hits || 0, tCount(surface.hits || 0, 'selectorHealthHitsTpl', '{count} hit', '{count} hits')));
+                if (surface.errors > 0) appendSelectorMetric(stats, fill(surface.errors, tCount(surface.errors, 'selectorHealthErrorsTpl', '{count} error', '{count} errors')), 'sh-errors');
+                if (surface.misses > 0) appendSelectorMetric(stats, fill(surface.misses, tCount(surface.misses, 'selectorHealthMissesTpl', '{count} miss', '{count} misses')));
+                if (surface.shapeDrifts > 0) appendSelectorMetric(stats, fill(surface.shapeDrifts, tCount(surface.shapeDrifts, 'selectorHealthDriftsTpl', '{count} drift', '{count} drifts')), 'sh-drifts');
                 li.appendChild(name);
                 li.appendChild(stats);
                 selectorHealthList.appendChild(li);
@@ -327,29 +328,36 @@ function formatExternalHealthBudget(budget) {
     const limit = Number.isFinite(Number(budget.limit)) ? Number(budget.limit) : null;
     if (used === null || limit === null) return '';
     const resetMs = Number(budget.resetMs);
-    const reset = Number.isFinite(resetMs) && resetMs > 0
-        ? `, reset ${Math.ceil(resetMs / 1000)}s`
-        : '';
-    return `budget ${used}/${limit}${reset}`;
+    const line = Number.isFinite(resetMs) && resetMs > 0
+        ? t('externalHealthBudgetResetTpl', 'budget {used}/{limit}, reset {seconds}s')
+            .replace('{seconds}', String(Math.ceil(resetMs / 1000)))
+        : t('externalHealthBudgetTpl', 'budget {used}/{limit}');
+    return line.replace('{used}', String(used)).replace('{limit}', String(limit));
 }
 
 function formatExternalHealthDetail(service) {
     const parts = [];
-    if (service.lastSuccessTs) parts.push(`success ${formatExternalHealthAge(service.lastSuccessTs)}`);
+    if (service.lastSuccessTs) parts.push(t('externalHealthSuccessTpl', 'success {age}')
+        .replace('{age}', formatExternalHealthAge(service.lastSuccessTs)));
     if (service.lastSuccessSource) parts.push(t('externalHealthSourceTpl', 'source {source}')
         .replace('{source}', () => String(service.lastSuccessSource)));
     if (service.lastRefreshAgeMs !== null && service.lastRefreshAgeMs !== undefined) {
-        parts.push(t('externalHealthRefreshTpl', 'refreshed {age} ago')
-            .replace('{age}', formatExternalHealthAge(service.lastRefreshTs).replace(/\s+ago$/, '')));
+        parts.push(t('externalHealthRefreshTpl', 'refreshed {age}')
+            .replace('{age}', formatExternalHealthAge(service.lastRefreshTs)));
     }
     if (service.availability && service.availability !== 'unknown') {
         parts.push(t('externalHealthAvailabilityTpl', 'availability {state}')
             .replace('{state}', String(service.availability)));
     }
-    if (service.lastHost) parts.push(`host ${service.lastHost}`);
-    if (service.lastErrorClass) parts.push(`last error ${service.lastErrorClass}`);
-    if (service.cacheState && service.cacheState !== 'unknown') parts.push(`cache ${service.cacheState}`);
-    if (service.fallbackState) parts.push(`fallback ${service.fallbackState}`);
+    if (service.lastHost) parts.push(t('externalHealthHostTpl', 'host {host}')
+        .replace('{host}', () => String(service.lastHost)));
+    if (service.lastErrorClass) parts.push(t('externalHealthLastErrorTpl', 'last error {error}')
+        .replace('{error}', () => String(service.lastErrorClass)));
+    if (service.cacheState && service.cacheState !== 'unknown') {
+        parts.push(t('externalHealthCacheTpl', 'cache {state}').replace('{state}', () => String(service.cacheState)));
+    }
+    if (service.fallbackState) parts.push(t('externalHealthFallbackTpl', 'fallback {state}')
+        .replace('{state}', () => String(service.fallbackState)));
     const budget = formatExternalHealthBudget(service.requestBudget);
     if (budget) parts.push(budget);
     if (service.lastErrorMessage) parts.push(String(service.lastErrorMessage).slice(0, 90));

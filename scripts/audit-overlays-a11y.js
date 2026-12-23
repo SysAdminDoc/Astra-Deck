@@ -638,9 +638,9 @@ function audit(sources = readSources(), { quiet = false } = {}) {
         'Subscription group modal must cover Enter submit and Escape close keyboard paths');
     add('Subscription membership editor restores focus and closes on Escape',
         subscriptionGroups.includes("editBtn.setAttribute('aria-haspopup', 'dialog')") &&
-        subscriptionGroups.includes("if (e.key === 'Escape')") &&
+        subscriptionGroups.includes('() => this._closeMembersPanel(true)') &&
         subscriptionGroups.includes('firstFocusable.focus()') &&
-        subscriptionGroups.includes("button[data-action=\"edit-channels\"]"),
+        subscriptionGroups.includes("if (restoreFocus) this._focusToolbarAction('edit-channels');"),
         'Subscription membership editor must expose dialog semantics, Escape close, first focus, and focus restore');
     add('Subscription controls have focus-visible and target size',
         subscriptionGroups.includes('.ytkit-sub-toolbar select:focus-visible,.ytkit-sub-toolbar button:focus-visible') &&

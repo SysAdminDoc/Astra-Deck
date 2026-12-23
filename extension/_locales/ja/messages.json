@@ -453,8 +453,14 @@
   "bulkUndoHides": {
     "message": "非表示を元に戻す"
   },
+  "captionFontSans": {
+    "message": "サンセリフ"
+  },
   "categoryMeta_accessibility_description": {
     "message": "モーション軽減、コントラスト、フォーカス、読みやすさ。"
+  },
+  "categoryMeta_accessibility_name": {
+    "message": "アクセシビリティ"
   },
   "categoryMeta_accessibility_summary": {
     "message": "モーション、コントラスト、読みやすさ"
@@ -462,11 +468,17 @@
   "categoryMeta_advanced_description": {
     "message": "診断、試験的機能、上級者向けの設定。"
   },
+  "categoryMeta_advanced_name": {
+    "message": "詳細設定"
+  },
   "categoryMeta_advanced_summary": {
     "message": "上級者向けの切り替えと試験的な設定"
   },
   "categoryMeta_comments_description": {
     "message": "読みやすさ、フィルタリング、コメントスレッドへの集中。"
+  },
+  "categoryMeta_comments_name": {
+    "message": "コメント"
   },
   "categoryMeta_comments_summary": {
     "message": "読みやすさ、フィルタリング、投稿者の情報"
@@ -474,11 +486,17 @@
   "categoryMeta_content_description": {
     "message": "フィードに届くものと、除外されるもの。"
   },
+  "categoryMeta_content_name": {
+    "message": "コンテンツ"
+  },
   "categoryMeta_content_summary": {
     "message": "非表示、フィルタリング、フィードに届くもの"
   },
   "categoryMeta_downloads_description": {
     "message": "ダウンロードの画質、フォーマット、連携サービス。"
+  },
+  "categoryMeta_downloads_name": {
+    "message": "ダウンロード"
   },
   "categoryMeta_downloads_summary": {
     "message": "ローカルの yt-dlp ダウンロードとサーバーの状態"
@@ -486,11 +504,17 @@
   "categoryMeta_homeSubscriptions_description": {
     "message": "ホームと登録チャンネルのフィードのレイアウトと密度。"
   },
+  "categoryMeta_homeSubscriptions_name": {
+    "message": "ホーム / 登録チャンネル"
+  },
   "categoryMeta_homeSubscriptions_summary": {
     "message": "フィードのレイアウト、密度、登録チャンネルの表示"
   },
   "categoryMeta_integrations_description": {
     "message": "動画を、選んだ他のプレーヤーやサービスに渡します。"
+  },
+  "categoryMeta_integrations_name": {
+    "message": "連携"
   },
   "categoryMeta_integrations_summary": {
     "message": "外部プレーヤーとサードパーティのサービス"
@@ -498,11 +522,17 @@
   "categoryMeta_liveChat_description": {
     "message": "ライブ配信のフィルタリング、間隔、表示。"
   },
+  "categoryMeta_liveChat_name": {
+    "message": "ライブチャット"
+  },
   "categoryMeta_liveChat_summary": {
     "message": "フィルター、密度、ライブ視聴の快適さ"
   },
   "categoryMeta_navigation_description": {
     "message": "ガイド、ヘッダー、YouTube 内の移動。"
+  },
+  "categoryMeta_navigation_name": {
+    "message": "ナビゲーション"
   },
   "categoryMeta_navigation_summary": {
     "message": "ガイド、ヘッダー、サイト内の移動"
@@ -510,11 +540,17 @@
   "categoryMeta_playback_description": {
     "message": "再開、ループ、タイミング、タブを考慮した再生。"
   },
+  "categoryMeta_playback_name": {
+    "message": "再生"
+  },
   "categoryMeta_playback_summary": {
     "message": "速度、ループ、タブを考慮した動作"
   },
   "categoryMeta_playlists_description": {
     "message": "キュー、「後で見る」、再生リストの管理。"
+  },
+  "categoryMeta_playlists_name": {
+    "message": "再生リスト"
   },
   "categoryMeta_playlists_summary": {
     "message": "キュー、「後で見る」、再生リストのツール"
@@ -522,11 +558,17 @@
   "categoryMeta_ratings_description": {
     "message": "高評価・低評価の数とコミュニティの評価。"
   },
+  "categoryMeta_ratings_name": {
+    "message": "評価"
+  },
   "categoryMeta_ratings_summary": {
     "message": "高評価、低評価、コミュニティの評価"
   },
   "categoryMeta_research_description": {
     "message": "文字起こし、要約、質問、メモ。"
+  },
+  "categoryMeta_research_name": {
+    "message": "リサーチ"
   },
   "categoryMeta_research_summary": {
     "message": "文字起こし、要約、メモ"
@@ -534,11 +576,17 @@
   "categoryMeta_subscriptions_description": {
     "message": "登録チャンネルのグループ化、タグ付け、管理。"
   },
+  "categoryMeta_subscriptions_name": {
+    "message": "登録チャンネル"
+  },
   "categoryMeta_subscriptions_summary": {
     "message": "グループ、タグ、登録チャンネルの管理"
   },
   "categoryMeta_theme_description": {
     "message": "色、コントラスト、密度、カスタムの外観。"
+  },
+  "categoryMeta_theme_name": {
+    "message": "テーマ"
   },
   "categoryMeta_theme_summary": {
     "message": "色、密度、見た目の仕上げ"
@@ -546,11 +594,17 @@
   "categoryMeta_videoPlayer_description": {
     "message": "再生の既定値、画質、プレーヤーの動作。"
   },
+  "categoryMeta_videoPlayer_name": {
+    "message": "動画プレーヤー"
+  },
   "categoryMeta_videoPlayer_summary": {
     "message": "レイアウト、シアターの動作、プレーヤーの外観"
   },
   "categoryMeta_watchPage_description": {
     "message": "視聴ページのアクション、ユーティリティ、補助機能。"
+  },
+  "categoryMeta_watchPage_name": {
+    "message": "視聴ページ"
   },
   "categoryMeta_watchPage_summary": {
     "message": "アクション、ユーティリティ、ページ単位の補助機能"
@@ -599,6 +653,18 @@
   },
   "closeBtnAria": {
     "message": "閉じる"
+  },
+  "codecAuto": {
+    "message": "自動 (YouTube が選択)"
+  },
+  "codecEfficient": {
+    "message": "省電力 (この端末に確認)"
+  },
+  "codecForceTpl": {
+    "message": "{codec} を強制"
+  },
+  "colorThemeNone": {
+    "message": "なし (既定)"
   },
   "commentBlockAlreadyTpl": {
     "message": "{author} はすでにブロックされています"
@@ -696,11 +762,17 @@
   "commentRepliesExpand": {
     "message": "返信を展開"
   },
+  "commentRepliesHideTitle": {
+    "message": "読み込んだ返信を隠す"
+  },
   "commentRepliesLoadedTplOne": {
     "message": "返信 {count} 件"
   },
   "commentRepliesLoadedTplOther": {
     "message": "返信 {count} 件"
+  },
+  "commentRepliesShowTitle": {
+    "message": "読み込んだ返信を表示"
   },
   "commentSearchActiveHint": {
     "message": "YouTube がコメント一覧を読み込んでいる間も検索は有効です。"
@@ -1831,8 +1903,14 @@
   "dlRepairBtn": {
     "message": "ダウンローダーを修復"
   },
+  "dlStreamAdaptive": {
+    "message": "アダプティブ"
+  },
   "dlStreamButtonTitle": {
     "message": "アダプティブフォーマットの URL を表示"
+  },
+  "dlStreamCombined": {
+    "message": "映像と音声一体 (旧形式)"
   },
   "dlStreamCopied": {
     "message": "ストリーム URL をコピーしました"
@@ -1972,6 +2050,15 @@
   "externalHealthAvailabilityTpl": {
     "message": "可用性 {state}"
   },
+  "externalHealthBudgetResetTpl": {
+    "message": "上限 {used}/{limit}、{seconds} 秒後にリセット"
+  },
+  "externalHealthBudgetTpl": {
+    "message": "上限 {used}/{limit}"
+  },
+  "externalHealthCacheTpl": {
+    "message": "キャッシュ {state}"
+  },
   "externalHealthCopyAria": {
     "message": "外部 API の状態レポートをクリップボードにコピー"
   },
@@ -1996,11 +2083,23 @@
   "externalHealthEmpty": {
     "message": "追跡中の外部 API サービスはまだありません。"
   },
+  "externalHealthFallbackTpl": {
+    "message": "代替 {state}"
+  },
+  "externalHealthHostTpl": {
+    "message": "ホスト {host}"
+  },
+  "externalHealthLastErrorTpl": {
+    "message": "直近のエラー {error}"
+  },
   "externalHealthRefreshTpl": {
-    "message": "{age}前に更新"
+    "message": "更新 {age}"
   },
   "externalHealthSourceTpl": {
     "message": "ソース {source}"
+  },
+  "externalHealthSuccessTpl": {
+    "message": "成功 {age}"
   },
   "externalHealthTitle": {
     "message": "外部 API の状態"
@@ -5438,6 +5537,12 @@
   "languageZhCn": {
     "message": "简体中文 (簡体字中国語)"
   },
+  "layoutProfileClassicTpl": {
+    "message": "クラシック {year}"
+  },
+  "layoutProfileModern": {
+    "message": "モダン (既定)"
+  },
   "likeViewRatioAriaTpl": {
     "message": "高評価率 {ratio}%（高評価 {likes} 件、視聴 {views} 回）"
   },
@@ -5478,6 +5583,12 @@
   "localSummaryTooShort": {
     "message": "字幕が短すぎるため、重要な行を選べません。"
   },
+  "loopDisabledToast": {
+    "message": "ループ再生をオフにしました"
+  },
+  "loopEnabledToast": {
+    "message": "ループ再生をオンにしました"
+  },
   "maintenanceMenu": {
     "message": "メンテナンス"
   },
@@ -5493,8 +5604,32 @@
   "miniPlayerPlay": {
     "message": "動画を再生"
   },
+  "monetizationAds": {
+    "message": "このページに広告あり"
+  },
+  "monetizationNone": {
+    "message": "有料プロモーションは見つかりませんでした"
+  },
+  "monetizationPaid": {
+    "message": "有料プロモーションの表示あり"
+  },
+  "monetizationSegmentsTplOne": {
+    "message": "SponsorBlock 区間 {count} 件"
+  },
+  "monetizationSegmentsTplOther": {
+    "message": "SponsorBlock 区間 {count} 件"
+  },
+  "monetizationSponsorCard": {
+    "message": "このページにスポンサーまたはショップのカードあり"
+  },
   "notInterestedNotInMenu": {
     "message": "このカードでは YouTube の「興味なし」を使えません。"
+  },
+  "notificationLimitTplOne": {
+    "message": "通知 {count} 件"
+  },
+  "notificationLimitTplOther": {
+    "message": "通知 {count} 件"
   },
   "openDashboard": {
     "message": "ダッシュボード"
@@ -5562,6 +5697,15 @@
   "pageControlDismissTpl": {
     "message": "{label} を閉じる",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageLabelLibrary": {
+    "message": "ライブラリ"
+  },
+  "pageLabelOther": {
+    "message": "その他"
+  },
+  "pageLabelSearch": {
+    "message": "検索"
   },
   "pageModalAllSettings": {
     "message": "すべての設定"
@@ -5701,6 +5845,24 @@
   "photosensitiveFlashDetected": {
     "message": "点滅するコンテンツを検出 — 暗くしました"
   },
+  "pipFailedReload": {
+    "message": "PiP を開始できませんでした。ページを再読み込みしてください。"
+  },
+  "pipNeedsFirefox": {
+    "message": "PiP を利用できません。Firefox を 151 以降に更新してください。"
+  },
+  "playbackSpeedNormal": {
+    "message": "1x (標準)"
+  },
+  "playbackStatsAheadTpl": {
+    "message": "{count} 秒先まで"
+  },
+  "playbackStatsBandwidthTpl": {
+    "message": "帯域幅: {value}"
+  },
+  "playbackStatsBufferedTpl": {
+    "message": "バッファ: {value}"
+  },
   "playbackStatsDataChecking": {
     "message": "Astra Downloader で確認中…"
   },
@@ -5712,6 +5874,15 @@
   },
   "playbackStatsDataUsage": {
     "message": "ダウンロードサイズの目安"
+  },
+  "playbackStatsDroppedTpl": {
+    "message": "ドロップ: {dropped}/{total} フレーム"
+  },
+  "playbackStatsResolutionTpl": {
+    "message": "解像度: {value}"
+  },
+  "playbackStatsSpeedTpl": {
+    "message": "再生速度: {value}"
   },
   "playbackStatsToggleAria": {
     "message": "再生統計オーバーレイの表示切り替え"
@@ -5751,6 +5922,15 @@
   },
   "playerRepeatTitle": {
     "message": "リピート"
+  },
+  "playerStateInherit": {
+    "message": "引き継ぐ (YouTube の既定)"
+  },
+  "playerStatePause": {
+    "message": "必ず一時停止"
+  },
+  "playerStatePlay": {
+    "message": "必ず再生"
   },
   "playlistAutoSkipOff": {
     "message": "自動スキップ: オフ"
@@ -6154,6 +6334,12 @@
   "quickLinksMenuAria": {
     "message": "クイックリンクメニュー"
   },
+  "quickLinksMenuClose": {
+    "message": "クイックリンクのメニューを閉じる"
+  },
+  "quickLinksMenuOpen": {
+    "message": "クイックリンクのメニューを開く"
+  },
   "quickLinksRemove": {
     "message": "削除"
   },
@@ -6186,6 +6372,15 @@
   },
   "quickTogglesEyebrow": {
     "message": "クイックトグル"
+  },
+  "rangeChangeTpl": {
+    "message": "変化 {percent}%"
+  },
+  "rangeDimTpl": {
+    "message": "暗さ {percent}%"
+  },
+  "rangeMinutesTpl": {
+    "message": "{count} 分"
   },
   "reactionSenderChooseOne": {
     "message": "利用可能なリアクションを1つ以上選択してください。"
@@ -6549,6 +6744,15 @@
   "screenshotFailedRetry": {
     "message": "スクリーンショットに失敗しました。再試行"
   },
+  "screenshotFormatLosslessTpl": {
+    "message": "{format} (可逆圧縮)"
+  },
+  "screenshotFormatQualityTpl": {
+    "message": "{format} (品質 90%)"
+  },
+  "screenshotLabel": {
+    "message": "撮影"
+  },
   "screenshotSaved": {
     "message": "スクリーンショットを保存しました"
   },
@@ -6651,6 +6855,12 @@
   "selectorHealthCtxCountTpl": {
     "message": "{ctx}: {count}"
   },
+  "selectorHealthDriftsTplOne": {
+    "message": "{count} 件のずれ"
+  },
+  "selectorHealthDriftsTplOther": {
+    "message": "{count} 件のずれ"
+  },
   "selectorHealthEmpty": {
     "message": "まだサーフェスがサンプリングされていません。"
   },
@@ -6669,11 +6879,29 @@
   "selectorHealthHitsTplOther": {
     "message": "{count} 件ヒット"
   },
+  "selectorHealthMetricErrors": {
+    "message": "エラー"
+  },
+  "selectorHealthMetricHits": {
+    "message": "ヒット"
+  },
+  "selectorHealthMetricMisses": {
+    "message": "ミス"
+  },
+  "selectorHealthMetricSurfaces": {
+    "message": "サーフェス"
+  },
+  "selectorHealthMetricTested": {
+    "message": "テスト済み"
+  },
   "selectorHealthMissesTplOne": {
     "message": "{count} 件ミス"
   },
   "selectorHealthMissesTplOther": {
     "message": "{count} 件ミス"
+  },
+  "selectorHealthNoDrift": {
+    "message": "このセッションではセレクターのずれは記録されていません。"
   },
   "selectorHealthRefreshAria": {
     "message": "セレクタールールを更新"
@@ -6692,6 +6920,9 @@
   },
   "selectorHealthTotalTpl": {
     "message": "{count} 個のサーフェスを追跡中"
+  },
+  "selectorHealthWaiting": {
+    "message": "普段どおりに閲覧すると、セレクター状態が順に表示されます。"
   },
   "selectorHealthYouTubeBuildTpl": {
     "message": "YouTube バージョン {version}"
@@ -6975,6 +7206,9 @@
   "settingsResetRestoredTpl": {
     "message": "{category} を復元しました。"
   },
+  "settingsResetSectionAria": {
+    "message": "開いている設定セクションを既定値に戻す"
+  },
   "settingsResetToastTpl": {
     "message": "「{category}」を初期設定に戻しました"
   },
@@ -7205,6 +7439,9 @@
   },
   "settingsVersionPrefix": {
     "message": "v"
+  },
+  "settingsWordListPlaceholder": {
+    "message": "単語1, 単語2, フレーズ"
   },
   "settingsWriteFailed": {
     "message": "設定を保存できませんでした"
@@ -8125,6 +8362,15 @@
   "storageStatsAriaLabel": {
     "message": "ストレージ統計"
   },
+  "studyExportCsv": {
+    "message": "学習ノートを CSV で保存"
+  },
+  "studyExportMarkdown": {
+    "message": "学習ノートを MD で保存"
+  },
+  "studyTranscriptPack": {
+    "message": "文字起こしパック"
+  },
   "subImportChannelsTplOne": {
     "message": "{count} チャンネル"
   },
@@ -8911,6 +9157,18 @@
   "timestampHighlightNoVideo": {
     "message": "現在開いている動画はありません。"
   },
+  "titleCaseKeep": {
+    "message": "元のまま"
+  },
+  "titleCaseLower": {
+    "message": "小文字 (lowercase)"
+  },
+  "titleCaseUpper": {
+    "message": "大文字 (UPPERCASE)"
+  },
+  "titleCaseWords": {
+    "message": "単語の先頭を大文字 (Each Word)"
+  },
   "toastActionManage": {
     "message": "管理"
   },
@@ -9115,6 +9373,9 @@
   "transcriptAiHandoffLabel": {
     "message": "文字起こしを AI ツールに送る"
   },
+  "transcriptBatchAlreadyRunning": {
+    "message": "文字起こしの一括処理はすでに実行中です"
+  },
   "transcriptBatchCancelled": {
     "message": "ページ移動により文字起こしの一括処理を中止しました"
   },
@@ -9132,6 +9393,9 @@
   },
   "transcriptBatchFetchingTpl": {
     "message": "取得中 {current}/{total}（動画ごとに再取得は 1 回）"
+  },
+  "transcriptBatchNoVideos": {
+    "message": "文字起こしの対象になる動画が表示されていません"
   },
   "transcriptBatchQueueCapTpl": {
     "message": "キュー上限 {count} 件、動画ごとに再取得は 1 回"
@@ -9535,6 +9799,12 @@
   "uiFontSystem": {
     "message": "システム UI"
   },
+  "uiStyleRounded": {
+    "message": "角丸 (既定)"
+  },
+  "uiStyleSquare": {
+    "message": "四角"
+  },
   "ui_commentLikeBadge": {
     "message": "高評価"
   },
@@ -9706,6 +9976,15 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "許可するチャンネル"
+  },
+  "videoHiderAllowedEmptyCopy": {
+    "message": "復元した動画を記憶する設定をオンにして非表示の動画を復元すると、キーワード、長さ、チャンネルのルールに当てはまっても表示されたままになります。"
+  },
+  "videoHiderAllowedEmptyEyebrow": {
+    "message": "例外なし"
+  },
+  "videoHiderAllowedEmptyTitle": {
+    "message": "許可した動画はまだありません"
   },
   "videoHiderAllowedProtectedTplOne": {
     "message": "フィルターから保護された許可済み動画: {count} 本"
@@ -9879,6 +10158,15 @@
   },
   "videoHiderFiltersLimitsTab": {
     "message": "フィルターと上限"
+  },
+  "videoHiderHiddenEmptyCopy": {
+    "message": "見たくない動画は、サムネイルの X ボタンで非表示にできます。復元した動画を許可リストに記録しておくと、フィルターで再び非表示になりません。"
+  },
+  "videoHiderHiddenEmptyEyebrow": {
+    "message": "非表示なし"
+  },
+  "videoHiderHiddenEmptyTitle": {
+    "message": "非表示の動画はまだありません"
   },
   "videoHiderHiddenListFullTpl": {
     "message": "非表示リストがいっぱいです（{count} 本）。古いものから削除して空きを作ります。"
@@ -10543,6 +10831,9 @@
   "videoRotation90": {
     "message": "時計回りに 90°"
   },
+  "videosPerRowDynamic": {
+    "message": "自動調整"
+  },
   "visualFiltersButtonTitle": {
     "message": "ビジュアルフィルター (YTKit)"
   },
@@ -10662,6 +10953,12 @@
   },
   "watchTimeStatsTpl": {
     "message": "今日: {today} | 今週: {week} | 合計: {total}"
+  },
+  "watchedVideosDim": {
+    "message": "薄く表示 (不透明度 50%)"
+  },
+  "watchedVideosHide": {
+    "message": "完全に非表示"
   },
   "welcomeBody": {
     "message": "開始するプロファイルを選んでください。設定からいつでも変更できます。"

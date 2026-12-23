@@ -453,8 +453,14 @@
   "bulkUndoHides": {
     "message": "Отменить скрытие"
   },
+  "captionFontSans": {
+    "message": "Без засечек"
+  },
   "categoryMeta_accessibility_description": {
     "message": "Уменьшение движения, контраст, фокус и удобство чтения."
+  },
+  "categoryMeta_accessibility_name": {
+    "message": "Специальные возможности"
   },
   "categoryMeta_accessibility_summary": {
     "message": "Движение, контраст и удобство чтения"
@@ -462,11 +468,17 @@
   "categoryMeta_advanced_description": {
     "message": "Диагностика, эксперименты и инструменты для опытных пользователей."
   },
+  "categoryMeta_advanced_name": {
+    "message": "Дополнительно"
+  },
   "categoryMeta_advanced_summary": {
     "message": "Переключатели для опытных и экспериментальные настройки"
   },
   "categoryMeta_comments_description": {
     "message": "Удобочитаемость, фильтрация и сфокусированные ветки комментариев."
+  },
+  "categoryMeta_comments_name": {
+    "message": "Комментарии"
   },
   "categoryMeta_comments_summary": {
     "message": "Удобочитаемость, фильтрация и контекст автора"
@@ -474,11 +486,17 @@
   "categoryMeta_content_description": {
     "message": "Что попадает в ваши ленты и что отфильтровывается."
   },
+  "categoryMeta_content_name": {
+    "message": "Контент"
+  },
   "categoryMeta_content_summary": {
     "message": "Скрытие, фильтрация и что попадает в ленты"
   },
   "categoryMeta_downloads_description": {
     "message": "Качество и форматы загрузки, сопутствующая служба."
+  },
+  "categoryMeta_downloads_name": {
+    "message": "Загрузки"
   },
   "categoryMeta_downloads_summary": {
     "message": "Локальные загрузки через yt-dlp и состояние сервера"
@@ -486,11 +504,17 @@
   "categoryMeta_homeSubscriptions_description": {
     "message": "Макет и плотность главной ленты и ленты подписок."
   },
+  "categoryMeta_homeSubscriptions_name": {
+    "message": "Главная / Подписки"
+  },
   "categoryMeta_homeSubscriptions_summary": {
     "message": "Макет ленты, плотность и виды подписок"
   },
   "categoryMeta_integrations_description": {
     "message": "Передача видео в другие плееры и сервисы по вашему выбору."
+  },
+  "categoryMeta_integrations_name": {
+    "message": "Интеграции"
   },
   "categoryMeta_integrations_summary": {
     "message": "Внешние плееры и сторонние сервисы"
@@ -498,11 +522,17 @@
   "categoryMeta_liveChat_description": {
     "message": "Фильтрация, интервалы и видимость для прямых трансляций."
   },
+  "categoryMeta_liveChat_name": {
+    "message": "Чат трансляции"
+  },
   "categoryMeta_liveChat_summary": {
     "message": "Фильтры, плотность и удобство просмотра трансляций"
   },
   "categoryMeta_navigation_description": {
     "message": "Меню навигации, верхняя панель и перемещение по YouTube."
+  },
+  "categoryMeta_navigation_name": {
+    "message": "Навигация"
   },
   "categoryMeta_navigation_summary": {
     "message": "Меню, верхняя панель и перемещение по сайту"
@@ -510,11 +540,17 @@
   "categoryMeta_playback_description": {
     "message": "Возобновление, зацикливание, время и воспроизведение с учётом вкладок."
   },
+  "categoryMeta_playback_name": {
+    "message": "Воспроизведение"
+  },
   "categoryMeta_playback_summary": {
     "message": "Скорость, зацикливание и поведение с учётом вкладок"
   },
   "categoryMeta_playlists_description": {
     "message": "Очередь, «Смотреть позже» и управление плейлистами."
+  },
+  "categoryMeta_playlists_name": {
+    "message": "Плейлисты"
   },
   "categoryMeta_playlists_summary": {
     "message": "Очередь, «Смотреть позже» и инструменты плейлистов"
@@ -522,11 +558,17 @@
   "categoryMeta_ratings_description": {
     "message": "Количество лайков и дизлайков, оценка сообщества."
   },
+  "categoryMeta_ratings_name": {
+    "message": "Оценки"
+  },
   "categoryMeta_ratings_summary": {
     "message": "Лайки, дизлайки и оценка сообщества"
   },
   "categoryMeta_research_description": {
     "message": "Транскрипты, резюме, вопросы и заметки."
+  },
+  "categoryMeta_research_name": {
+    "message": "Исследование"
   },
   "categoryMeta_research_summary": {
     "message": "Транскрипты, резюме и заметки"
@@ -534,11 +576,17 @@
   "categoryMeta_subscriptions_description": {
     "message": "Группировка, теги и управление каналами, на которые вы подписаны."
   },
+  "categoryMeta_subscriptions_name": {
+    "message": "Подписки"
+  },
   "categoryMeta_subscriptions_summary": {
     "message": "Группы, теги и управление подписками"
   },
   "categoryMeta_theme_description": {
     "message": "Цвет, контраст, плотность и собственное оформление."
+  },
+  "categoryMeta_theme_name": {
+    "message": "Тема"
   },
   "categoryMeta_theme_summary": {
     "message": "Цвет, плотность и визуальная доработка"
@@ -546,11 +594,17 @@
   "categoryMeta_videoPlayer_description": {
     "message": "Параметры воспроизведения по умолчанию, качество и поведение плеера."
   },
+  "categoryMeta_videoPlayer_name": {
+    "message": "Видеопроигрыватель"
+  },
   "categoryMeta_videoPlayer_summary": {
     "message": "Макет, режим театра и интерфейс плеера"
   },
   "categoryMeta_watchPage_description": {
     "message": "Действия, утилиты и помощники для страницы просмотра."
+  },
+  "categoryMeta_watchPage_name": {
+    "message": "Страница просмотра"
   },
   "categoryMeta_watchPage_summary": {
     "message": "Действия, утилиты и помощники страницы"
@@ -599,6 +653,18 @@
   },
   "closeBtnAria": {
     "message": "Закрыть"
+  },
+  "codecAuto": {
+    "message": "Авто (решает YouTube)"
+  },
+  "codecEfficient": {
+    "message": "Энергосберегающий (по данным устройства)"
+  },
+  "codecForceTpl": {
+    "message": "Принудительно {codec}"
+  },
+  "colorThemeNone": {
+    "message": "Нет (по умолчанию)"
   },
   "commentBlockAlreadyTpl": {
     "message": "{author} уже заблокирован"
@@ -696,11 +762,17 @@
   "commentRepliesExpand": {
     "message": "Развернуть ответы"
   },
+  "commentRepliesHideTitle": {
+    "message": "Скрыть загруженные ответы"
+  },
   "commentRepliesLoadedTplOne": {
     "message": "Ответов: {count}"
   },
   "commentRepliesLoadedTplOther": {
     "message": "Ответов: {count}"
+  },
+  "commentRepliesShowTitle": {
+    "message": "Показать загруженные ответы"
   },
   "commentSearchActiveHint": {
     "message": "Поиск остаётся активным, пока YouTube загружает список комментариев."
@@ -1831,8 +1903,14 @@
   "dlRepairBtn": {
     "message": "Восстановить загрузчик"
   },
+  "dlStreamAdaptive": {
+    "message": "Адаптивные"
+  },
   "dlStreamButtonTitle": {
     "message": "Показать URL адаптивных форматов"
+  },
+  "dlStreamCombined": {
+    "message": "Совмещённые (старые)"
   },
   "dlStreamCopied": {
     "message": "URL потока скопирован"
@@ -1972,6 +2050,15 @@
   "externalHealthAvailabilityTpl": {
     "message": "доступность: {state}"
   },
+  "externalHealthBudgetResetTpl": {
+    "message": "лимит {used}/{limit}, сброс через {seconds} с"
+  },
+  "externalHealthBudgetTpl": {
+    "message": "лимит {used}/{limit}"
+  },
+  "externalHealthCacheTpl": {
+    "message": "кеш: {state}"
+  },
   "externalHealthCopyAria": {
     "message": "Скопировать отчёт о состоянии внешних API в буфер обмена"
   },
@@ -1996,11 +2083,23 @@
   "externalHealthEmpty": {
     "message": "Внешние API-сервисы пока не отслеживаются."
   },
+  "externalHealthFallbackTpl": {
+    "message": "запасной вариант: {state}"
+  },
+  "externalHealthHostTpl": {
+    "message": "хост {host}"
+  },
+  "externalHealthLastErrorTpl": {
+    "message": "последняя ошибка: {error}"
+  },
   "externalHealthRefreshTpl": {
-    "message": "обновлено {age} назад"
+    "message": "обновлено {age}"
   },
   "externalHealthSourceTpl": {
     "message": "источник: {source}"
+  },
+  "externalHealthSuccessTpl": {
+    "message": "успешно {age}"
   },
   "externalHealthTitle": {
     "message": "Состояние внешних API"
@@ -5438,6 +5537,12 @@
   "languageZhCn": {
     "message": "简体中文 (Упрощённый китайский)"
   },
+  "layoutProfileClassicTpl": {
+    "message": "Классический {year}"
+  },
+  "layoutProfileModern": {
+    "message": "Современный (по умолчанию)"
+  },
   "likeViewRatioAriaTpl": {
     "message": "Доля лайков {ratio}%: лайков {likes}, просмотров {views}"
   },
@@ -5478,6 +5583,12 @@
   "localSummaryTooShort": {
     "message": "Субтитры слишком короткие, чтобы выбрать ключевые строки."
   },
+  "loopDisabledToast": {
+    "message": "Повтор выключен"
+  },
+  "loopEnabledToast": {
+    "message": "Повтор включён"
+  },
   "maintenanceMenu": {
     "message": "Обслуживание"
   },
@@ -5493,8 +5604,32 @@
   "miniPlayerPlay": {
     "message": "Воспроизвести видео"
   },
+  "monetizationAds": {
+    "message": "На странице есть реклама"
+  },
+  "monetizationNone": {
+    "message": "Платная реклама не обнаружена"
+  },
+  "monetizationPaid": {
+    "message": "Заявлена платная реклама"
+  },
+  "monetizationSegmentsTplOne": {
+    "message": "Сегментов SponsorBlock: {count}"
+  },
+  "monetizationSegmentsTplOther": {
+    "message": "Сегментов SponsorBlock: {count}"
+  },
+  "monetizationSponsorCard": {
+    "message": "На странице есть карточка спонсора или магазина"
+  },
   "notInterestedNotInMenu": {
     "message": "YouTube не предлагает «Не интересно» для этой карточки."
+  },
+  "notificationLimitTplOne": {
+    "message": "Уведомлений: {count}"
+  },
+  "notificationLimitTplOther": {
+    "message": "Уведомлений: {count}"
   },
   "openDashboard": {
     "message": "Панель"
@@ -5562,6 +5697,15 @@
   "pageControlDismissTpl": {
     "message": "Скрыть «{label}»",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageLabelLibrary": {
+    "message": "Библиотека"
+  },
+  "pageLabelOther": {
+    "message": "Другое"
+  },
+  "pageLabelSearch": {
+    "message": "Поиск"
   },
   "pageModalAllSettings": {
     "message": "Все настройки"
@@ -5701,6 +5845,24 @@
   "photosensitiveFlashDetected": {
     "message": "Обнаружен мерцающий контент — затемнено"
   },
+  "pipFailedReload": {
+    "message": "Не удалось включить PiP. Обновите страницу."
+  },
+  "pipNeedsFirefox": {
+    "message": "PiP недоступен. Обновите Firefox до версии 151 или новее."
+  },
+  "playbackSpeedNormal": {
+    "message": "1x (Обычная)"
+  },
+  "playbackStatsAheadTpl": {
+    "message": "{count} с вперёд"
+  },
+  "playbackStatsBandwidthTpl": {
+    "message": "Пропускная способность: {value}"
+  },
+  "playbackStatsBufferedTpl": {
+    "message": "Буфер: {value}"
+  },
   "playbackStatsDataChecking": {
     "message": "Запрос к Astra Downloader…"
   },
@@ -5712,6 +5874,15 @@
   },
   "playbackStatsDataUsage": {
     "message": "Оценки размера загрузки"
+  },
+  "playbackStatsDroppedTpl": {
+    "message": "Пропущено: {dropped}/{total} кадров"
+  },
+  "playbackStatsResolutionTpl": {
+    "message": "Разрешение: {value}"
+  },
+  "playbackStatsSpeedTpl": {
+    "message": "Воспроизведение: {value}"
   },
   "playbackStatsToggleAria": {
     "message": "Показать или скрыть наложение статистики воспроизведения"
@@ -5751,6 +5922,15 @@
   },
   "playerRepeatTitle": {
     "message": "Повтор"
+  },
+  "playerStateInherit": {
+    "message": "Как в YouTube (по умолчанию)"
+  },
+  "playerStatePause": {
+    "message": "Всегда ставить на паузу"
+  },
+  "playerStatePlay": {
+    "message": "Всегда воспроизводить"
   },
   "playlistAutoSkipOff": {
     "message": "Автопропуск: выкл."
@@ -6154,6 +6334,12 @@
   "quickLinksMenuAria": {
     "message": "Меню быстрых ссылок"
   },
+  "quickLinksMenuClose": {
+    "message": "Закрыть меню быстрых ссылок"
+  },
+  "quickLinksMenuOpen": {
+    "message": "Открыть меню быстрых ссылок"
+  },
   "quickLinksRemove": {
     "message": "Удалить"
   },
@@ -6186,6 +6372,15 @@
   },
   "quickTogglesEyebrow": {
     "message": "Быстрые переключатели"
+  },
+  "rangeChangeTpl": {
+    "message": "Изменение {percent} %"
+  },
+  "rangeDimTpl": {
+    "message": "Затемнение {percent} %"
+  },
+  "rangeMinutesTpl": {
+    "message": "{count} мин"
   },
   "reactionSenderChooseOne": {
     "message": "Выберите хотя бы одну доступную реакцию."
@@ -6549,6 +6744,15 @@
   "screenshotFailedRetry": {
     "message": "Не удалось сделать снимок. Повторить"
   },
+  "screenshotFormatLosslessTpl": {
+    "message": "{format} (без потерь)"
+  },
+  "screenshotFormatQualityTpl": {
+    "message": "{format} (качество 90 %)"
+  },
+  "screenshotLabel": {
+    "message": "Снимок"
+  },
   "screenshotSaved": {
     "message": "Снимок сохранён"
   },
@@ -6651,6 +6855,12 @@
   "selectorHealthCtxCountTpl": {
     "message": "{ctx}: {count}"
   },
+  "selectorHealthDriftsTplOne": {
+    "message": "Отклонений: {count}"
+  },
+  "selectorHealthDriftsTplOther": {
+    "message": "Отклонений: {count}"
+  },
   "selectorHealthEmpty": {
     "message": "Поверхности ещё не зафиксированы."
   },
@@ -6669,11 +6879,29 @@
   "selectorHealthHitsTplOther": {
     "message": "Совпадений: {count}"
   },
+  "selectorHealthMetricErrors": {
+    "message": "ошибки"
+  },
+  "selectorHealthMetricHits": {
+    "message": "совпадения"
+  },
+  "selectorHealthMetricMisses": {
+    "message": "промахи"
+  },
+  "selectorHealthMetricSurfaces": {
+    "message": "поверхности"
+  },
+  "selectorHealthMetricTested": {
+    "message": "проверено"
+  },
   "selectorHealthMissesTplOne": {
     "message": "Промахов: {count}"
   },
   "selectorHealthMissesTplOther": {
     "message": "Промахов: {count}"
+  },
+  "selectorHealthNoDrift": {
+    "message": "В этом сеансе отклонений селекторов не зафиксировано."
   },
   "selectorHealthRefreshAria": {
     "message": "Обновить правила селекторов"
@@ -6692,6 +6920,9 @@
   },
   "selectorHealthTotalTpl": {
     "message": "Отслеживается поверхностей: {count}"
+  },
+  "selectorHealthWaiting": {
+    "message": "Состояние селекторов заполнится по мере обычного просмотра."
   },
   "selectorHealthYouTubeBuildTpl": {
     "message": "Версия YouTube {version}"
@@ -6975,6 +7206,9 @@
   "settingsResetRestoredTpl": {
     "message": "Раздел «{category}» восстановлен."
   },
+  "settingsResetSectionAria": {
+    "message": "Сбросить текущий раздел настроек"
+  },
   "settingsResetToastTpl": {
     "message": "Раздел «{category}» сброшен к значениям по умолчанию"
   },
@@ -7205,6 +7439,9 @@
   },
   "settingsVersionPrefix": {
     "message": "v"
+  },
+  "settingsWordListPlaceholder": {
+    "message": "слово1, слово2, фраза"
   },
   "settingsWriteFailed": {
     "message": "Не удалось сохранить настройки"
@@ -8125,6 +8362,15 @@
   "storageStatsAriaLabel": {
     "message": "Статистика хранилища"
   },
+  "studyExportCsv": {
+    "message": "Экспорт заметок CSV"
+  },
+  "studyExportMarkdown": {
+    "message": "Экспорт заметок MD"
+  },
+  "studyTranscriptPack": {
+    "message": "Пакет расшифровок"
+  },
   "subImportChannelsTplOne": {
     "message": "{count} канал"
   },
@@ -8911,6 +9157,18 @@
   "timestampHighlightNoVideo": {
     "message": "Сейчас нет открытого видео."
   },
+  "titleCaseKeep": {
+    "message": "Как в оригинале"
+  },
+  "titleCaseLower": {
+    "message": "строчные"
+  },
+  "titleCaseUpper": {
+    "message": "ПРОПИСНЫЕ"
+  },
+  "titleCaseWords": {
+    "message": "Каждое Слово С Прописной"
+  },
   "toastActionManage": {
     "message": "Управление"
   },
@@ -9115,6 +9373,9 @@
   "transcriptAiHandoffLabel": {
     "message": "Отправить транскрипт в ИИ-инструмент"
   },
+  "transcriptBatchAlreadyRunning": {
+    "message": "Пакет расшифровок уже собирается"
+  },
   "transcriptBatchCancelled": {
     "message": "Пакет расшифровок отменён после перехода"
   },
@@ -9132,6 +9393,9 @@
   },
   "transcriptBatchFetchingTpl": {
     "message": "Загрузка {current}/{total}, одна повторная попытка на видео"
+  },
+  "transcriptBatchNoVideos": {
+    "message": "На странице нет видео для пакета расшифровок"
   },
   "transcriptBatchQueueCapTpl": {
     "message": "Лимит очереди {count}, один проход восстановления на видео"
@@ -9535,6 +9799,12 @@
   "uiFontSystem": {
     "message": "Системный интерфейс"
   },
+  "uiStyleRounded": {
+    "message": "Скруглённый (по умолчанию)"
+  },
+  "uiStyleSquare": {
+    "message": "Прямоугольный"
+  },
   "ui_commentLikeBadge": {
     "message": "Нравится"
   },
@@ -9706,6 +9976,15 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "Разрешённые каналы"
+  },
+  "videoHiderAllowedEmptyCopy": {
+    "message": "Восстановите скрытое видео при включённом запоминании, и оно останется видимым, даже если подходит под правило по ключевому слову, длительности или каналу."
+  },
+  "videoHiderAllowedEmptyEyebrow": {
+    "message": "Нет исключений"
+  },
+  "videoHiderAllowedEmptyTitle": {
+    "message": "Разрешённых видео пока нет"
   },
   "videoHiderAllowedProtectedTplOne": {
     "message": "Разрешённых видео, защищённых от фильтров: {count}"
@@ -9879,6 +10158,15 @@
   },
   "videoHiderFiltersLimitsTab": {
     "message": "Фильтры и ограничения"
+  },
+  "videoHiderHiddenEmptyCopy": {
+    "message": "Кнопка X на миниатюрах скрывает то, что вы не хотите видеть. Восстановленные видео можно запоминать в списке разрешённых, чтобы фильтры не скрывали их снова."
+  },
+  "videoHiderHiddenEmptyEyebrow": {
+    "message": "Ничего не скрыто"
+  },
+  "videoHiderHiddenEmptyTitle": {
+    "message": "Скрытых видео пока нет"
   },
   "videoHiderHiddenListFullTpl": {
     "message": "Список скрытых заполнен ({count} видео), поэтому самые старые записи удаляются, чтобы освободить место."
@@ -10543,6 +10831,9 @@
   "videoRotation90": {
     "message": "90° по часовой стрелке"
   },
+  "videosPerRowDynamic": {
+    "message": "Динамически"
+  },
   "visualFiltersButtonTitle": {
     "message": "Визуальные фильтры (YTKit)"
   },
@@ -10662,6 +10953,12 @@
   },
   "watchTimeStatsTpl": {
     "message": "Сегодня: {today} | За неделю: {week} | Всего: {total}"
+  },
+  "watchedVideosDim": {
+    "message": "Приглушить (непрозрачность 50 %)"
+  },
+  "watchedVideosHide": {
+    "message": "Скрыть полностью"
   },
   "welcomeBody": {
     "message": "Выберите профиль, чтобы начать. Его можно изменить в любой момент в настройках."

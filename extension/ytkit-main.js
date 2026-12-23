@@ -299,6 +299,23 @@
         }));
     });
 
+    // Whether the creator declared a paid promotion, for the monetization pill.
+    // The page's own label only carries that while it's on screen.
+    var _paidPromotionWant = '';
+    _obsRegister(['data-ytkit-paid-promotion-want'], function() {
+        var want = _bridgeGet('data-ytkit-paid-promotion-want');
+        if (!want || want === _paidPromotionWant) return;
+        _paidPromotionWant = want;
+        var videoId = String(want).split(':')[0];
+        var player = document.getElementById('movie_player');
+        var response = player && typeof player.getPlayerResponse === 'function' ? player.getPlayerResponse() : null;
+        if (!response || !response.videoDetails || response.videoDetails.videoId !== videoId) return;
+        document.documentElement.setAttribute('data-ytkit-paid-promotion', JSON.stringify({
+            id: videoId,
+            paid: !!response.paidContentOverlay
+        }));
+    });
+
     // ──────────────────────────────────────────────────────────────────
     // Feature: pre-render feed filter (data-ytkit-feed-prefilter)
     // ──────────────────────────────────────────────────────────────────

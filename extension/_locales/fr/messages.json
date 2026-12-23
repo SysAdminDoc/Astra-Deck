@@ -453,8 +453,14 @@
   "bulkUndoHides": {
     "message": "Annuler les masquages"
   },
+  "captionFontSans": {
+    "message": "Sans serif"
+  },
   "categoryMeta_accessibility_description": {
     "message": "Mouvement réduit, contraste, focus et confort de lecture."
+  },
+  "categoryMeta_accessibility_name": {
+    "message": "Accessibilité"
   },
   "categoryMeta_accessibility_summary": {
     "message": "Mouvement, contraste et confort de lecture"
@@ -462,11 +468,17 @@
   "categoryMeta_advanced_description": {
     "message": "Diagnostics, expériences et réglages pour utilisateurs avancés."
   },
+  "categoryMeta_advanced_name": {
+    "message": "Avancé"
+  },
   "categoryMeta_advanced_summary": {
     "message": "Options avancées et réglages expérimentaux"
   },
   "categoryMeta_comments_description": {
     "message": "Lisibilité, filtrage et fils de commentaires ciblés."
+  },
+  "categoryMeta_comments_name": {
+    "message": "Commentaires"
   },
   "categoryMeta_comments_summary": {
     "message": "Lisibilité, filtrage et contexte du créateur"
@@ -474,11 +486,17 @@
   "categoryMeta_content_description": {
     "message": "Ce qui arrive dans vos fils et ce qui est filtré."
   },
+  "categoryMeta_content_name": {
+    "message": "Contenu"
+  },
   "categoryMeta_content_summary": {
     "message": "Masquage, filtrage et contenu de vos fils"
   },
   "categoryMeta_downloads_description": {
     "message": "Qualité de téléchargement, formats et service compagnon."
+  },
+  "categoryMeta_downloads_name": {
+    "message": "Téléchargements"
   },
   "categoryMeta_downloads_summary": {
     "message": "Téléchargements yt-dlp locaux et état du serveur"
@@ -486,11 +504,17 @@
   "categoryMeta_homeSubscriptions_description": {
     "message": "Mise en page et densité des fils d’accueil et d’abonnements."
   },
+  "categoryMeta_homeSubscriptions_name": {
+    "message": "Accueil / Abonnements"
+  },
   "categoryMeta_homeSubscriptions_summary": {
     "message": "Mise en page des fils, densité et vues d’abonnements"
   },
   "categoryMeta_integrations_description": {
     "message": "Transmettre les vidéos aux lecteurs et services de votre choix."
+  },
+  "categoryMeta_integrations_name": {
+    "message": "Intégrations"
   },
   "categoryMeta_integrations_summary": {
     "message": "Lecteurs externes et services tiers"
@@ -498,11 +522,17 @@
   "categoryMeta_liveChat_description": {
     "message": "Filtrage, espacement et visibilité pour les directs."
   },
+  "categoryMeta_liveChat_name": {
+    "message": "Chat en direct"
+  },
   "categoryMeta_liveChat_summary": {
     "message": "Filtres, densité et confort lors des directs"
   },
   "categoryMeta_navigation_description": {
     "message": "Le guide, l’en-tête et les déplacements sur YouTube."
+  },
+  "categoryMeta_navigation_name": {
+    "message": "Navigation"
   },
   "categoryMeta_navigation_summary": {
     "message": "Guide, en-tête et déplacements sur le site"
@@ -510,11 +540,17 @@
   "categoryMeta_playback_description": {
     "message": "Reprise, boucle, minutage et lecture adaptée aux onglets."
   },
+  "categoryMeta_playback_name": {
+    "message": "Lecture"
+  },
   "categoryMeta_playback_summary": {
     "message": "Vitesse, boucle et comportement selon les onglets"
   },
   "categoryMeta_playlists_description": {
     "message": "La file d’attente, À regarder plus tard et la gestion des playlists."
+  },
+  "categoryMeta_playlists_name": {
+    "message": "Playlists"
   },
   "categoryMeta_playlists_summary": {
     "message": "File d’attente, À regarder plus tard et outils de playlist"
@@ -522,11 +558,17 @@
   "categoryMeta_ratings_description": {
     "message": "Nombre de mentions J’aime et Je n’aime pas, et avis de la communauté."
   },
+  "categoryMeta_ratings_name": {
+    "message": "Évaluations"
+  },
   "categoryMeta_ratings_summary": {
     "message": "J’aime, Je n’aime pas et avis de la communauté"
   },
   "categoryMeta_research_description": {
     "message": "Transcriptions, résumés, questions et notes."
+  },
+  "categoryMeta_research_name": {
+    "message": "Recherche"
   },
   "categoryMeta_research_summary": {
     "message": "Transcriptions, résumés et prise de notes"
@@ -534,11 +576,17 @@
   "categoryMeta_subscriptions_description": {
     "message": "Regrouper, étiqueter et gérer les chaînes que vous suivez."
   },
+  "categoryMeta_subscriptions_name": {
+    "message": "Abonnements"
+  },
   "categoryMeta_subscriptions_summary": {
     "message": "Groupes, étiquettes et gestion de vos abonnements"
   },
   "categoryMeta_theme_description": {
     "message": "Couleur, contraste, densité et apparence personnalisée."
+  },
+  "categoryMeta_theme_name": {
+    "message": "Thème"
   },
   "categoryMeta_theme_summary": {
     "message": "Couleur, densité et finitions visuelles"
@@ -546,11 +594,17 @@
   "categoryMeta_videoPlayer_description": {
     "message": "Réglages de lecture par défaut, qualité et comportement du lecteur."
   },
+  "categoryMeta_videoPlayer_name": {
+    "message": "Lecteur vidéo"
+  },
   "categoryMeta_videoPlayer_summary": {
     "message": "Mise en page, mode cinéma et interface du lecteur"
   },
   "categoryMeta_watchPage_description": {
     "message": "Actions, utilitaires et aides pour la page de visionnage."
+  },
+  "categoryMeta_watchPage_name": {
+    "message": "Page de lecture"
   },
   "categoryMeta_watchPage_summary": {
     "message": "Actions, utilitaires et aides au niveau de la page"
@@ -599,6 +653,18 @@
   },
   "closeBtnAria": {
     "message": "Fermer"
+  },
+  "codecAuto": {
+    "message": "Auto (YouTube décide)"
+  },
+  "codecEfficient": {
+    "message": "Économe en énergie (selon cet appareil)"
+  },
+  "codecForceTpl": {
+    "message": "Forcer {codec}"
+  },
+  "colorThemeNone": {
+    "message": "Aucun (par défaut)"
   },
   "commentBlockAlreadyTpl": {
     "message": "{author} est déjà bloqué"
@@ -696,11 +762,17 @@
   "commentRepliesExpand": {
     "message": "Développer les réponses"
   },
+  "commentRepliesHideTitle": {
+    "message": "Masquer les réponses chargées"
+  },
   "commentRepliesLoadedTplOne": {
     "message": "{count} réponse"
   },
   "commentRepliesLoadedTplOther": {
     "message": "{count} réponses"
+  },
+  "commentRepliesShowTitle": {
+    "message": "Afficher les réponses chargées"
   },
   "commentSearchActiveHint": {
     "message": "Votre recherche reste active pendant que YouTube charge la liste des commentaires."
@@ -1831,8 +1903,14 @@
   "dlRepairBtn": {
     "message": "Réparer le téléchargeur"
   },
+  "dlStreamAdaptive": {
+    "message": "Adaptatifs"
+  },
   "dlStreamButtonTitle": {
     "message": "Afficher les URL des formats adaptatifs"
+  },
+  "dlStreamCombined": {
+    "message": "Combinés (ancien)"
   },
   "dlStreamCopied": {
     "message": "URL du flux copiée"
@@ -1972,6 +2050,15 @@
   "externalHealthAvailabilityTpl": {
     "message": "disponibilité : {state}"
   },
+  "externalHealthBudgetResetTpl": {
+    "message": "budget {used}/{limit}, remise à zéro dans {seconds} s"
+  },
+  "externalHealthBudgetTpl": {
+    "message": "budget {used}/{limit}"
+  },
+  "externalHealthCacheTpl": {
+    "message": "cache : {state}"
+  },
   "externalHealthCopyAria": {
     "message": "Copier le rapport d’état des API externes dans le presse-papiers"
   },
@@ -1996,11 +2083,23 @@
   "externalHealthEmpty": {
     "message": "Aucun service d’API externe suivi pour l’instant."
   },
+  "externalHealthFallbackTpl": {
+    "message": "repli : {state}"
+  },
+  "externalHealthHostTpl": {
+    "message": "hôte {host}"
+  },
+  "externalHealthLastErrorTpl": {
+    "message": "dernière erreur : {error}"
+  },
   "externalHealthRefreshTpl": {
-    "message": "actualisé il y a {age}"
+    "message": "actualisé {age}"
   },
   "externalHealthSourceTpl": {
     "message": "source : {source}"
+  },
+  "externalHealthSuccessTpl": {
+    "message": "réussite {age}"
   },
   "externalHealthTitle": {
     "message": "État des API externes"
@@ -5438,6 +5537,12 @@
   "languageZhCn": {
     "message": "简体中文 (Chinois simplifié)"
   },
+  "layoutProfileClassicTpl": {
+    "message": "Classique {year}"
+  },
+  "layoutProfileModern": {
+    "message": "Moderne (par défaut)"
+  },
   "likeViewRatioAriaTpl": {
     "message": "Taux de j’aime de {ratio} % pour {likes} j’aime et {views} vues"
   },
@@ -5478,6 +5583,12 @@
   "localSummaryTooShort": {
     "message": "Les sous-titres sont trop courts pour en tirer des lignes clés."
   },
+  "loopDisabledToast": {
+    "message": "Lecture en boucle désactivée"
+  },
+  "loopEnabledToast": {
+    "message": "Lecture en boucle activée"
+  },
   "maintenanceMenu": {
     "message": "Maintenance"
   },
@@ -5493,8 +5604,32 @@
   "miniPlayerPlay": {
     "message": "Lire la vidéo"
   },
+  "monetizationAds": {
+    "message": "Annonces sur cette page"
+  },
+  "monetizationNone": {
+    "message": "Aucune promotion payante détectée"
+  },
+  "monetizationPaid": {
+    "message": "Promotion payante déclarée"
+  },
+  "monetizationSegmentsTplOne": {
+    "message": "{count} segment SponsorBlock"
+  },
+  "monetizationSegmentsTplOther": {
+    "message": "{count} segments SponsorBlock"
+  },
+  "monetizationSponsorCard": {
+    "message": "Carte de sponsor ou de boutique sur cette page"
+  },
   "notInterestedNotInMenu": {
     "message": "YouTube ne propose pas « Pas intéressé » sur cette carte."
+  },
+  "notificationLimitTplOne": {
+    "message": "{count} notification"
+  },
+  "notificationLimitTplOther": {
+    "message": "{count} notifications"
   },
   "openDashboard": {
     "message": "Tableau de bord"
@@ -5562,6 +5697,15 @@
   "pageControlDismissTpl": {
     "message": "Masquer {label}",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageLabelLibrary": {
+    "message": "Bibliothèque"
+  },
+  "pageLabelOther": {
+    "message": "Autres"
+  },
+  "pageLabelSearch": {
+    "message": "Recherche"
   },
   "pageModalAllSettings": {
     "message": "Tous les paramètres"
@@ -5701,6 +5845,24 @@
   "photosensitiveFlashDetected": {
     "message": "Contenu clignotant détecté – assombri"
   },
+  "pipFailedReload": {
+    "message": "Échec du mode PiP. Essayez de recharger la page."
+  },
+  "pipNeedsFirefox": {
+    "message": "PiP indisponible. Mettez Firefox à jour vers la version 151 ou ultérieure."
+  },
+  "playbackSpeedNormal": {
+    "message": "1x (Normale)"
+  },
+  "playbackStatsAheadTpl": {
+    "message": "{count} s d’avance"
+  },
+  "playbackStatsBandwidthTpl": {
+    "message": "Bande passante : {value}"
+  },
+  "playbackStatsBufferedTpl": {
+    "message": "Mis en tampon : {value}"
+  },
   "playbackStatsDataChecking": {
     "message": "Vérification auprès d’Astra Downloader…"
   },
@@ -5712,6 +5874,15 @@
   },
   "playbackStatsDataUsage": {
     "message": "Estimations de la taille des téléchargements"
+  },
+  "playbackStatsDroppedTpl": {
+    "message": "Perdues : {dropped}/{total} images"
+  },
+  "playbackStatsResolutionTpl": {
+    "message": "Résolution : {value}"
+  },
+  "playbackStatsSpeedTpl": {
+    "message": "Lecture : {value}"
   },
   "playbackStatsToggleAria": {
     "message": "Afficher ou masquer l’overlay de statistiques de lecture"
@@ -5751,6 +5922,15 @@
   },
   "playerRepeatTitle": {
     "message": "Répéter"
+  },
+  "playerStateInherit": {
+    "message": "Hériter (réglage de YouTube)"
+  },
+  "playerStatePause": {
+    "message": "Forcer la pause"
+  },
+  "playerStatePlay": {
+    "message": "Forcer la lecture"
   },
   "playlistAutoSkipOff": {
     "message": "Saut auto : désactivé"
@@ -6154,6 +6334,12 @@
   "quickLinksMenuAria": {
     "message": "Menu des liens rapides"
   },
+  "quickLinksMenuClose": {
+    "message": "Fermer le menu des liens rapides"
+  },
+  "quickLinksMenuOpen": {
+    "message": "Ouvrir le menu des liens rapides"
+  },
   "quickLinksRemove": {
     "message": "Retirer"
   },
@@ -6186,6 +6372,15 @@
   },
   "quickTogglesEyebrow": {
     "message": "Commutateurs rapides"
+  },
+  "rangeChangeTpl": {
+    "message": "{percent} % de variation"
+  },
+  "rangeDimTpl": {
+    "message": "Assombri à {percent} %"
+  },
+  "rangeMinutesTpl": {
+    "message": "{count} min"
   },
   "reactionSenderChooseOne": {
     "message": "Choisissez au moins une réaction disponible."
@@ -6549,6 +6744,15 @@
   "screenshotFailedRetry": {
     "message": "Échec de la capture. Réessayer"
   },
+  "screenshotFormatLosslessTpl": {
+    "message": "{format} (sans perte)"
+  },
+  "screenshotFormatQualityTpl": {
+    "message": "{format} (qualité 90 %)"
+  },
+  "screenshotLabel": {
+    "message": "Capture"
+  },
   "screenshotSaved": {
     "message": "Capture enregistrée"
   },
@@ -6651,6 +6855,12 @@
   "selectorHealthCtxCountTpl": {
     "message": "{ctx} : {count}"
   },
+  "selectorHealthDriftsTplOne": {
+    "message": "{count} dérive"
+  },
+  "selectorHealthDriftsTplOther": {
+    "message": "{count} dérives"
+  },
   "selectorHealthEmpty": {
     "message": "Aucune surface échantillonnée pour le moment."
   },
@@ -6669,11 +6879,29 @@
   "selectorHealthHitsTplOther": {
     "message": "{count} réussites"
   },
+  "selectorHealthMetricErrors": {
+    "message": "erreurs"
+  },
+  "selectorHealthMetricHits": {
+    "message": "réussites"
+  },
+  "selectorHealthMetricMisses": {
+    "message": "ratés"
+  },
+  "selectorHealthMetricSurfaces": {
+    "message": "surfaces"
+  },
+  "selectorHealthMetricTested": {
+    "message": "testées"
+  },
   "selectorHealthMissesTplOne": {
     "message": "{count} raté"
   },
   "selectorHealthMissesTplOther": {
     "message": "{count} ratés"
+  },
+  "selectorHealthNoDrift": {
+    "message": "Aucune dérive de sélecteur enregistrée pendant cette session."
   },
   "selectorHealthRefreshAria": {
     "message": "Actualiser les règles de sélecteurs"
@@ -6692,6 +6920,9 @@
   },
   "selectorHealthTotalTpl": {
     "message": "{count} surfaces suivies"
+  },
+  "selectorHealthWaiting": {
+    "message": "La santé des sélecteurs se remplira au fil de votre navigation."
   },
   "selectorHealthYouTubeBuildTpl": {
     "message": "Version YouTube {version}"
@@ -6975,6 +7206,9 @@
   "settingsResetRestoredTpl": {
     "message": "{category} restauré."
   },
+  "settingsResetSectionAria": {
+    "message": "Rétablir les valeurs par défaut de la section active"
+  },
   "settingsResetToastTpl": {
     "message": "« {category} » rétabli aux valeurs par défaut"
   },
@@ -7205,6 +7439,9 @@
   },
   "settingsVersionPrefix": {
     "message": "v"
+  },
+  "settingsWordListPlaceholder": {
+    "message": "mot1, mot2, expression"
   },
   "settingsWriteFailed": {
     "message": "Impossible d’enregistrer les paramètres"
@@ -8125,6 +8362,15 @@
   "storageStatsAriaLabel": {
     "message": "Statistiques de stockage"
   },
+  "studyExportCsv": {
+    "message": "Exporter l’étude CSV"
+  },
+  "studyExportMarkdown": {
+    "message": "Exporter l’étude MD"
+  },
+  "studyTranscriptPack": {
+    "message": "Pack de transcriptions"
+  },
   "subImportChannelsTplOne": {
     "message": "{count} chaîne"
   },
@@ -8911,6 +9157,18 @@
   "timestampHighlightNoVideo": {
     "message": "Aucune vidéo n’est ouverte actuellement."
   },
+  "titleCaseKeep": {
+    "message": "Garder l’original"
+  },
+  "titleCaseLower": {
+    "message": "minuscules"
+  },
+  "titleCaseUpper": {
+    "message": "MAJUSCULES"
+  },
+  "titleCaseWords": {
+    "message": "Majuscule À Chaque Mot"
+  },
   "toastActionManage": {
     "message": "Gérer"
   },
@@ -9115,6 +9373,9 @@
   "transcriptAiHandoffLabel": {
     "message": "Envoyer la transcription à un outil d’IA"
   },
+  "transcriptBatchAlreadyRunning": {
+    "message": "Un lot de transcriptions est déjà en cours"
+  },
   "transcriptBatchCancelled": {
     "message": "Lot de transcriptions annulé après la navigation"
   },
@@ -9132,6 +9393,9 @@
   },
   "transcriptBatchFetchingTpl": {
     "message": "Récupération {current}/{total}, une tentative de récupération par vidéo"
+  },
+  "transcriptBatchNoVideos": {
+    "message": "Aucune vidéo visible pour le lot de transcriptions"
   },
   "transcriptBatchQueueCapTpl": {
     "message": "Limite de file d'attente {count}, une passe de récupération par vidéo"
@@ -9535,6 +9799,12 @@
   "uiFontSystem": {
     "message": "Interface système"
   },
+  "uiStyleRounded": {
+    "message": "Arrondi (par défaut)"
+  },
+  "uiStyleSquare": {
+    "message": "Carré"
+  },
   "ui_commentLikeBadge": {
     "message": "J'aime"
   },
@@ -9706,6 +9976,15 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "Chaînes autorisées"
+  },
+  "videoHiderAllowedEmptyCopy": {
+    "message": "Restaurez une vidéo masquée alors que la mémorisation des vidéos restaurées est activée : elle restera visible même si une règle de mot-clé, de durée ou de chaîne lui correspond encore."
+  },
+  "videoHiderAllowedEmptyEyebrow": {
+    "message": "Aucune exception"
+  },
+  "videoHiderAllowedEmptyTitle": {
+    "message": "Aucune vidéo autorisée pour le moment"
   },
   "videoHiderAllowedProtectedTplOne": {
     "message": "{count} vidéo autorisée, protégée des filtres"
@@ -9879,6 +10158,15 @@
   },
   "videoHiderFiltersLimitsTab": {
     "message": "Filtres et limites"
+  },
+  "videoHiderHiddenEmptyCopy": {
+    "message": "Utilisez le bouton X des miniatures pour masquer ce que vous ne voulez pas voir. Les vidéos restaurées peuvent être retenues dans la liste autorisée pour que les filtres ne les masquent plus."
+  },
+  "videoHiderHiddenEmptyEyebrow": {
+    "message": "Rien de masqué"
+  },
+  "videoHiderHiddenEmptyTitle": {
+    "message": "Aucune vidéo masquée pour le moment"
   },
   "videoHiderHiddenListFullTpl": {
     "message": "Votre liste masquée est pleine ({count} vidéos). Les entrées les plus anciennes sont supprimées pour faire de la place."
@@ -10543,6 +10831,9 @@
   "videoRotation90": {
     "message": "90° sens horaire"
   },
+  "videosPerRowDynamic": {
+    "message": "Dynamique"
+  },
   "visualFiltersButtonTitle": {
     "message": "Filtres visuels (YTKit)"
   },
@@ -10662,6 +10953,12 @@
   },
   "watchTimeStatsTpl": {
     "message": "Aujourd’hui : {today} | Cette semaine : {week} | Au total : {total}"
+  },
+  "watchedVideosDim": {
+    "message": "Estomper (50 % d’opacité)"
+  },
+  "watchedVideosHide": {
+    "message": "Masquer entièrement"
   },
   "welcomeBody": {
     "message": "Choisissez un profil pour commencer. Vous pourrez le modifier à tout moment dans les Paramètres."

@@ -75,12 +75,16 @@ test('category copy resolves through the translation layer, not as literals', ()
     const en = JSON.parse(read('extension', '_locales', 'en', 'messages.json'));
 
     // The lookup itself must be a t() call, or the copy is English forever.
+    assert.match(ytkitSource, /name: t\(`categoryMeta_\$\{slug\}_name`, group\)/,
+        'the page name must be looked up through t()');
     assert.match(ytkitSource, /summary: t\(`categoryMeta_\$\{slug\}_summary`, summary\)/,
         'the summary must be looked up through t()');
     assert.match(ytkitSource, /description: t\(`categoryMeta_\$\{slug\}_description`, description\)/,
         'the description must be looked up through t()');
 
     for (const row of rows) {
+        assert.equal(en[`categoryMeta_${row.slug}_name`]?.message, row.group,
+            `${row.slug} needs a page name in the English catalogue`);
         for (const suffix of ['summary', 'description']) {
             const key = `categoryMeta_${row.slug}_${suffix}`;
             assert.ok(en[key], `${key} is missing from the English catalogue`);

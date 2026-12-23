@@ -469,6 +469,7 @@
     "cleanUiPreset",
     "commentAuthorBlock",
     "commentBlockedAuthors",
+    "commentDraft",
     "commentDuplicateCollapse",
     "commentLanguageAllowlist",
     "commentTranslate",

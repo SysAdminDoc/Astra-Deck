@@ -46,6 +46,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Search While Watching works with the "Search or ask" box YouTube is trying on some accounts. Pressing Enter to pick a word in Japanese, Korean or Chinese no longer starts the search early.
 - The userscript's menu in Tampermonkey and Violentmonkey is in your browser's language. It was always English.
 - The buttons at the bottom of the settings panel keep their spacing in a narrow window, and dismissing the userscript's update note leaves the keyboard in the panel.
+- Settings page names, dropdown choices, player button labels and most pop-up messages now follow your language. About a hundred of them stayed in English whatever you picked, and searching the settings for a page by its translated name found nothing.
+- Monetization Indicator tells sponsored videos apart from the rest. It called every video a paid promotion, because YouTube keeps an empty label in every player. It also held on to the last video's answer when you moved to a new one, and never noticed SponsorBlock segments.
+- The service health line in the toolbar popup no longer says "ago" twice outside English.
 
 ## [4.114.0] (2026-12-21)
 

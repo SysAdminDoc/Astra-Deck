@@ -329,6 +329,19 @@
     }
     if (globalThis.YTKitCore) globalThis.YTKitCore.formatLocale = formatLocale;
 
+    // A language's name in the reader's own language, for pickers. Several
+    // languages write these in lowercase, which reads as a slip in a menu.
+    function languageName(code, fallback) {
+        try {
+            const name = new Intl.DisplayNames(formatLocale(), { type: 'language' }).of(code);
+            if (!name || name === code) return fallback;
+            return name.charAt(0).toLocaleUpperCase(formatLocale()) + name.slice(1);
+        } catch (_) {
+            // reason: the English name still identifies the choice
+            return fallback;
+        }
+    }
+
     // Failure copy. A surface names one of the closed set of localized causes
     // in core/failure-copy.js and the next action it implies; it never pastes
     // the thrown text or an HTTP status, which is unactionable for the reader,
@@ -8908,8 +8921,8 @@ const STORAGE_KEYS = Object.freeze({
             icon: 'square',
             type: 'select',
             options: {
-                'rounded': 'Rounded (Default)',
-                'square': 'Square'
+                'rounded': t('uiStyleRounded', 'Rounded (Default)'),
+                'square': t('uiStyleSquare', 'Square')
             },
             settingKey: 'uiStyle',
             _styleElement: null,
@@ -8937,7 +8950,7 @@ const STORAGE_KEYS = Object.freeze({
             icon: 'palette',
             type: 'select',
             options: {
-                'none': 'None (Default)',
+                'none': t('colorThemeNone', 'None (Default)'),
                 'catppuccin-mocha': 'Catppuccin Mocha',
                 'styled-dark': 'Styled Dark',
                 'dracula': 'Dracula',
@@ -12245,7 +12258,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Home / Subscriptions',
             icon: 'grid',
             type: 'select',
-            options: { '0': 'Dynamic', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8' },
+            options: { '0': t('videosPerRowDynamic', 'Dynamic'), '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8' },
             _styleEl: null,
             init() {
                 const apply = () => {
@@ -13133,8 +13146,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 toggle.dataset.state = collapsed ? 'collapsed' : 'expanded';
                 toggle.setAttribute('aria-expanded', String(!collapsed));
                 toggle.setAttribute('aria-label', collapsed ? t('commentRepliesExpand', 'Expand replies') : t('commentRepliesCollapse', 'Collapse replies'));
-                toggle.title = collapsed ? 'Show loaded replies' : 'Hide loaded replies';
-                label.textContent = collapsed ? 'Expand Replies' : 'Collapse Replies';
+                toggle.title = collapsed ? t('commentRepliesShowTitle', 'Show loaded replies') : t('commentRepliesHideTitle', 'Hide loaded replies');
+                label.textContent = collapsed ? t('commentRepliesExpand', 'Expand replies') : t('commentRepliesCollapse', 'Collapse replies');
                 meta.textContent = this._getReplyMeta(replies, loadedCount);
             },
             init() {
@@ -16138,13 +16151,15 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const href = appState.settings.logoToSubscriptions ? '/feed/subscriptions' : '/';
                 return {
                     href,
-                    label: appState.settings.logoToSubscriptions ? 'Go to subscriptions' : 'Go to home'
+                    label: appState.settings.logoToSubscriptions
+                        ? t('stickyVideoSubscriptionsLink', 'Go to subscriptions')
+                        : t('playerDockHomeLink', 'Go to home')
                 };
             },
             _setMenuExpanded(parentEl, expanded) {
                 const toggle = parentEl.querySelector('.ytkit-ql-toggle');
                 if (toggle) {
-                    const label = expanded ? 'Close quick links menu' : 'Open quick links menu';
+                    const label = expanded ? t('quickLinksMenuClose', 'Close quick links menu') : t('quickLinksMenuOpen', 'Open quick links menu');
                     toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
                     toggle.title = label;
                     toggle.setAttribute('aria-label', label);
@@ -18258,8 +18273,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!iconWrap || !labelEl) return;
 
                 let icon = this._createIdleIcon();
-                let label = 'Shot';
-                let aria = 'Capture screenshot';
+                let label = t('screenshotLabel', 'Shot');
                 let title = t('screenshotCapture', 'Capture screenshot');
                 let resetDelay = 0;
 
@@ -18267,20 +18281,17 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 if (state === 'capturing') {
                     icon = this._createLoadingIcon();
-                    label = 'Saving…';
-                    aria = 'Saving screenshot…';
+                    label = t('videoNotesSaving', 'Saving…');
                     title = t('screenshotSaving', 'Saving screenshot…');
                 } else if (state === 'saved') {
                     icon = ICONS.check();
-                    label = 'Saved';
-                    aria = 'Screenshot saved';
+                    label = t('settingsFooterSaved', 'Saved');
                     title = t('screenshotSaved', 'Screenshot saved');
                     btn.classList.add('ytkit-player-btn--active');
                     resetDelay = 1800;
                 } else if (state === 'error') {
                     icon = ICONS.close();
-                    label = 'Retry';
-                    aria = 'Screenshot failed. Retry capture';
+                    label = t('transcriptRetry', 'Retry');
                     title = t('screenshotFailedRetry', 'Screenshot failed. Retry');
                     btn.classList.add('ytkit-player-btn--warn');
                     resetDelay = 2400;
@@ -18290,7 +18301,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 iconWrap.replaceChildren(icon);
                 labelEl.textContent = label;
                 btn.dataset.state = state;
-                btn.setAttribute('aria-label', aria);
+                btn.setAttribute('aria-label', title);
                 btn.title = title;
                 btn.disabled = state === 'capturing';
 
@@ -18699,7 +18710,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Content',
             icon: 'eye-off',
             type: 'select',
-            options: { 'dim': 'Dim (50% opacity)', 'hide': 'Fully Hidden' },
+            options: {
+                'dim': t('watchedVideosDim', 'Dim (50% opacity)'),
+                'hide': t('watchedVideosHide', 'Fully Hidden')
+            },
             settingKey: 'hideWatchedMode',
             _styleEl: null,
             _processTimer: null,
@@ -20422,8 +20436,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         const ffVersion = ffMatch ? parseInt(ffMatch[1], 10) : 0;
                         showToast(
                             ffVersion >= 151
-                                ? 'PiP failed. Try reloading the page.'
-                                : 'PiP unavailable. Update Firefox to 151+ for Document PiP support.',
+                                ? t('pipFailedReload', 'PiP failed. Try reloading the page.')
+                                : t('pipNeedsFirefox', 'PiP unavailable. Update Firefox to 151+ for Document PiP support.'),
                             '#ef4444',
                             { duration: 8 },
                         );
@@ -20984,7 +20998,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     if (video) {
                         video.loop = !video.loop;
                         btn.classList.toggle('ytkit-player-btn--active', video.loop);
-                        showToast(video.loop ? 'Loop enabled' : 'Loop disabled', video.loop ? '#22c55e' : '#f97316');
+                        showToast(video.loop ? t('loopEnabledToast', 'Loop enabled') : t('loopDisabledToast', 'Loop disabled'), video.loop ? '#22c55e' : '#f97316');
                     }
                 };
                 controls.insertBefore(btn, controls.firstChild);
@@ -21248,7 +21262,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             pages: [PageTypes.WATCH],
             type: 'select',
             options: {
-                '1': '1x (Normal)', '0.5': '0.5x', '0.75': '0.75x',
+                '1': t('playbackSpeedNormal', '1x (Normal)'), '0.5': '0.5x', '0.75': '0.75x',
                 '1.25': '1.25x', '1.5': '1.5x', '1.75': '1.75x',
                 '2': '2x', '2.5': '2.5x', '3': '3x'
             },
@@ -21340,11 +21354,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'cpu',
             type: 'select',
             options: {
-                'auto': 'Auto (YouTube decides)',
-                'efficient': 'Power-efficient (ask this device)',
-                'h264': 'Force H.264 (AVC)',
-                'vp9': 'Force VP9',
-                'av1': 'Force AV1'
+                'auto': t('codecAuto', 'Auto (YouTube decides)'),
+                'efficient': t('codecEfficient', 'Power-efficient (ask this device)'),
+                'h264': t('codecForceTpl', 'Force {codec}').replace('{codec}', 'H.264 (AVC)'),
+                'vp9': t('codecForceTpl', 'Force {codec}').replace('{codec}', 'VP9'),
+                'av1': t('codecForceTpl', 'Force {codec}').replace('{codec}', 'AV1')
             },
             settingKey: 'codecSelector',
 
@@ -23339,14 +23353,19 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 // Bandwidth estimate
                 const conn = navigator.connection;
-                const bandwidth = conn?.downlink ? `${conn.downlink} Mbps` : 'N/A';
+                const bandwidth = conn?.downlink ? `${conn.downlink} Mbps` : t('playbackStatsDataUnavailable', 'Unavailable');
+                const buffered = video.buffered.length > 0
+                    ? t('playbackStatsAheadTpl', '{count}s ahead')
+                        .replace('{count}', String(Math.floor(video.buffered.end(video.buffered.length - 1) - video.currentTime)))
+                    : t('playbackStatsDataUnavailable', 'Unavailable');
 
                 const lines = [
-                    `Resolution: ${resolution}`,
-                    `Dropped: ${dropped}/${total} frames`,
-                    `Bandwidth: ${bandwidth}`,
-                    `Playback: ${video.playbackRate}x`,
-                    `Buffered: ${video.buffered.length > 0 ? Math.floor(video.buffered.end(video.buffered.length - 1) - video.currentTime) + 's ahead' : 'N/A'}`
+                    t('playbackStatsResolutionTpl', 'Resolution: {value}').replace('{value}', () => resolution),
+                    t('playbackStatsDroppedTpl', 'Dropped: {dropped}/{total} frames')
+                        .replace('{dropped}', String(dropped)).replace('{total}', String(total)),
+                    t('playbackStatsBandwidthTpl', 'Bandwidth: {value}').replace('{value}', bandwidth),
+                    t('playbackStatsSpeedTpl', 'Playback: {value}').replace('{value}', `${video.playbackRate}x`),
+                    t('playbackStatsBufferedTpl', 'Buffered: {value}').replace('{value}', buffered)
                 ];
                 const estimateLabel = t('playbackStatsDataUsage', 'Download size estimates');
                 const unavailable = t('playbackStatsDataUnavailable', 'Unavailable');
@@ -23522,26 +23541,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const labelEl = btn.querySelector('.ytkit-copy-title-btn__label');
 
                 let icon = this._createIdleIcon();
-                let label = 'Copy';
-                let aria = 'Copy video title';
+                let label = t('healthCopyBtn', 'Copy');
                 let title = t('copyVideoTitleIdle', 'Copy video title');
                 let resetDelay = 0;
 
                 if (state === 'copying') {
                     icon = this._createLoadingIcon();
-                    label = 'Copying…';
-                    aria = 'Copying video title…';
+                    label = t('playlistCopying', 'Copying…');
                     title = t('copyVideoTitleCopying', 'Copying video title…');
                 } else if (state === 'copied') {
                     icon = ICONS.check();
-                    label = 'Copied';
-                    aria = 'Video title copied';
+                    label = t('playlistCopied', 'Copied');
                     title = t('copyVideoTitleCopied', 'Video title copied');
                     resetDelay = 1800;
                 } else if (state === 'error') {
                     icon = ICONS.close();
-                    label = 'Retry';
-                    aria = 'Copy failed. Retry copying the video title';
+                    label = t('transcriptRetry', 'Retry');
                     title = t('copyVideoTitleFailed', 'Copy failed. Retry');
                     resetDelay = 2400;
                 }
@@ -23553,7 +23568,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
                 if (labelEl) labelEl.textContent = label;
                 btn.dataset.state = state;
-                btn.setAttribute('aria-label', aria);
+                btn.setAttribute('aria-label', title);
                 btn.title = title;
                 btn.disabled = state === 'copying';
 
@@ -24137,7 +24152,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
                 const btn = document.createElement('button');
                 btn.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-pip-btn';
-                btn.title = 'Picture-in-Picture';
+                btn.title = t('feature_pcHide_pip_name', 'Picture-in-Picture');
                 // i18n-static: PiP is the platform term; the title carries the full name
                 btn.textContent = 'PiP';
 
@@ -24930,33 +24945,28 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 btn.replaceChildren();
 
                 let icon;
-                let label;
                 let title;
                 let resetDelay = 0;
 
                 if (state === 'saving') {
                     icon = this._createSavingIcon();
-                    label = 'Saving to Watch Later…';
                     title = t('watchLaterQuickSaving', 'Saving to Watch Later…');
                 } else if (state === 'saved') {
                     icon = ICONS.check();
-                    label = 'Saved to Watch Later';
                     title = t('watchLaterQuickSaved', 'Saved to Watch Later');
                     resetDelay = 1800;
                 } else if (state === 'error') {
                     icon = ICONS.close();
-                    label = 'Could not save to Watch Later';
                     title = t('watchLaterQuickFailed', 'Could not save to Watch Later');
                     resetDelay = 2200;
                 } else {
                     icon = this._createWatchLaterIcon();
-                    label = 'Save to Watch Later';
                     title = t('watchLaterQuickSave', 'Save to Watch Later');
                 }
 
                 icon.setAttribute('aria-hidden', 'true');
                 btn.appendChild(icon);
-                btn.setAttribute('aria-label', label);
+                btn.setAttribute('aria-label', title);
                 btn.title = title;
 
                 if (resetDelay) {
@@ -26236,7 +26246,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
                 this._copyBtn.textContent = text;
                 this._copyBtn.dataset.state = state;
-                if (delay > 0 && text !== 'Copy URLs') {
+                if (delay > 0 && text !== t('playlistCopyUrls', 'Copy URLs')) {
                     this._copyTimer = setTimeout(() => {
                         this._copyTimer = null;
                         if (!this._copyBtn) return;
@@ -28973,7 +28983,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             min: 0,
             max: 100,
             step: 1,
-            formatValue: (value) => Number(value) > 0 ? `${value} notifications` : 'All',
+            formatValue: (value) => (Number(value) > 0
+                ? tCount(value, 'notificationLimitTpl', '{count} notification', '{count} notifications').replace('{count}', String(value))
+                : t('commonAll', 'All')),
             init() {
                 const parent = getFeatureById(this.parentId);
                 if (parent?._initialized) parent._scheduleApply(0);
@@ -32150,7 +32162,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             min: 0,
             max: 1440,
             step: 5,
-            formatValue: (value) => Number(value) > 0 ? `${value} min` : 'Off',
+            formatValue: (value) => (Number(value) > 0
+                ? t('rangeMinutesTpl', '{count} min').replace('{count}', String(value))
+                : t('toggleStateOff', 'Off')),
             init() {},
             destroy() {}
         },
@@ -32697,7 +32711,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             min: 0.05,
             max: 0.8,
             step: 0.05,
-            formatValue: (value) => `${Math.round(Number(value) * 100)}% change`,
+            formatValue: (value) => t('rangeChangeTpl', '{percent}% change').replace('{percent}', String(Math.round(Number(value) * 100))),
             init() {
                 const parent = getFeatureById(this.parentId);
                 if (parent?._initialized) parent._syncBridge();
@@ -32717,7 +32731,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             min: 10,
             max: 80,
             step: 5,
-            formatValue: (value) => `${value}% dim`,
+            formatValue: (value) => t('rangeDimTpl', '{percent}% dim').replace('{percent}', String(value)),
             init() {
                 const parent = getFeatureById(this.parentId);
                 if (parent?._initialized) parent._syncBridge();
@@ -33639,10 +33653,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             parentId: 'subtitleStyling',
             type: 'select',
             options: {
-                default: 'YouTube default',
-                sans: 'Sans serif',
-                serif: 'Serif',
-                mono: 'Monospace',
+                default: t('uiFontDefault', 'YouTube default'),
+                sans: t('captionFontSans', 'Sans serif'),
+                serif: t('uiFontSerif', 'Serif'),
+                mono: t('uiFontMono', 'Monospace'),
                 'YouTube Sans': 'YouTube Sans'
             },
             init() { getFeatureById('subtitleStyling')?._apply?.(); },
@@ -34583,10 +34597,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             type: 'select',
             settingKey: 'titleCaseMode',
             options: {
-                'none': 'Keep original',
-                'uppercase': 'UPPERCASE',
-                'lowercase': 'lowercase',
-                'capitalize': 'Capitalize Each Word'
+                'none': t('titleCaseKeep', 'Keep original'),
+                'uppercase': t('titleCaseUpper', 'UPPERCASE'),
+                'lowercase': t('titleCaseLower', 'lowercase'),
+                'capitalize': t('titleCaseWords', 'Capitalize Each Word')
             },
             init() { getFeatureById('titleCaseTransform')?._apply?.(); },
             destroy() {}
@@ -35232,12 +35246,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             pages: [PageTypes.WATCH],
             type: 'select',
             options: {
-                'en': 'English', 'es': 'Spanish', 'pt': 'Portuguese', 'hi': 'Hindi',
-                'fr': 'French', 'de': 'German', 'it': 'Italian', 'ja': 'Japanese',
-                'ko': 'Korean', 'zh': 'Chinese', 'ru': 'Russian', 'ar': 'Arabic',
-                'id': 'Indonesian', 'tr': 'Turkish', 'pl': 'Polish', 'nl': 'Dutch',
-                'sv': 'Swedish', 'no': 'Norwegian', 'da': 'Danish', 'fi': 'Finnish',
-                'he': 'Hebrew', 'cs': 'Czech', 'el': 'Greek', 'vi': 'Vietnamese'
+                'en': languageName('en', 'English'), 'es': languageName('es', 'Spanish'),
+                'pt': languageName('pt', 'Portuguese'), 'hi': languageName('hi', 'Hindi'),
+                'fr': languageName('fr', 'French'), 'de': languageName('de', 'German'),
+                'it': languageName('it', 'Italian'), 'ja': languageName('ja', 'Japanese'),
+                'ko': languageName('ko', 'Korean'), 'zh': languageName('zh', 'Chinese'),
+                'ru': languageName('ru', 'Russian'), 'ar': languageName('ar', 'Arabic'),
+                'id': languageName('id', 'Indonesian'), 'tr': languageName('tr', 'Turkish'),
+                'pl': languageName('pl', 'Polish'), 'nl': languageName('nl', 'Dutch'),
+                'sv': languageName('sv', 'Swedish'), 'no': languageName('no', 'Norwegian'),
+                'da': languageName('da', 'Danish'), 'fi': languageName('fi', 'Finnish'),
+                'he': languageName('he', 'Hebrew'), 'cs': languageName('cs', 'Czech'),
+                'el': languageName('el', 'Greek'), 'vi': languageName('vi', 'Vietnamese')
             },
             settingKey: 'preferredAudioLang',
             _navRule: null,
@@ -36463,7 +36483,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'image',
             type: 'select',
             settingKey: 'downloadScreenshotFormat',
-            options: { png: 'PNG (lossless)', jpeg: 'JPEG (90% quality)', webp: 'WebP (90% quality)' },
+            options: {
+                png: t('screenshotFormatLosslessTpl', '{format} (lossless)').replace('{format}', 'PNG'),
+                jpeg: t('screenshotFormatQualityTpl', '{format} (90% quality)').replace('{format}', 'JPEG'),
+                webp: t('screenshotFormatQualityTpl', '{format} (90% quality)').replace('{format}', 'WebP')
+            },
             dependsOn: 'videoScreenshot',
             init() { /* read at capture time */ },
             destroy() { /* no runtime side effect */ }
@@ -36867,7 +36891,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'play-circle',
             type: 'select',
             settingKey: 'initialPlayerStateForeground',
-            options: { inherit: 'Inherit (YouTube default)', play: 'Force play', pause: 'Force pause' },
+            options: {
+                inherit: t('playerStateInherit', 'Inherit (YouTube default)'),
+                play: t('playerStatePlay', 'Force play'),
+                pause: t('playerStatePause', 'Force pause')
+            },
             pages: [PageTypes.WATCH],
             _navRule: null,
             _taskId: 'feature:initialPlayerStateForeground',
@@ -36907,7 +36935,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'pause-circle',
             type: 'select',
             settingKey: 'initialPlayerStateBackground',
-            options: { inherit: 'Inherit (YouTube default)', play: 'Force play', pause: 'Force pause' },
+            options: {
+                inherit: t('playerStateInherit', 'Inherit (YouTube default)'),
+                play: t('playerStatePlay', 'Force play'),
+                pause: t('playerStatePause', 'Force pause')
+            },
             pages: [PageTypes.WATCH],
             _navRule: null,
             _taskId: 'feature:initialPlayerStateBackground',
@@ -37578,8 +37610,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Ratings',
             icon: 'circle-dollar-sign',
             pages: [PageTypes.WATCH],
+            _PAID_REQUEST_ATTR: 'data-ytkit-paid-promotion-want',
+            _PAID_REPLY_ATTR: 'data-ytkit-paid-promotion',
+            _LOOK_DELAYS: Object.freeze([1600, 2800, 5000]),
             _styleElement: null,
             _pillEl: null,
+            _pillVideoId: null,
             _navRule: null,
 
             _ensureStyles() {
@@ -37596,51 +37632,85 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 `, 'monet-indicator');
             },
 
-            _detect() {
-                const out = { paidPromotion: false, sponsorship: false, midRollCount: 0, sponsorblockCategories: [] };
-                if (document.querySelector('ytd-paid-content-overlay-renderer, .ytp-paid-content-overlay')) out.paidPromotion = true;
-                if (document.querySelector('ytd-merch-shelf-renderer, ytd-ad-slot-renderer, ytd-sponsorship-shelf-renderer')) out.sponsorship = true;
-                // SponsorBlock segment overlay — extension already paints these
-                // as .ytkit-sb-segment on the progress bar. Count sponsor/selfpromo
-                // categories specifically (the ones tied to monetization).
-                document.querySelectorAll('.ytkit-sb-segment[data-category="sponsor"], .ytkit-sb-segment[data-category="selfpromo"]').forEach(seg => {
-                    const cat = seg.dataset.category;
-                    if (cat && !out.sponsorblockCategories.includes(cat)) out.sponsorblockCategories.push(cat);
-                });
-                return out;
+            _isShown(selector) {
+                return [...document.querySelectorAll(selector)].some((el) => el.getClientRects().length > 0);
+            },
+
+            // The creator's declaration, from the player's own data for this
+            // video. The label can't answer it alone: every player holds an
+            // empty one, and after an in-page move it keeps the last video's
+            // text. A label on screen still counts when the player is silent.
+            _isPaidPromotion(videoId) {
+                let reply = null;
+                try {
+                    reply = JSON.parse(document.documentElement.getAttribute(this._PAID_REPLY_ATTR) || 'null');
+                } catch (_) { /* reason: page-written text; the label below still answers */ }
+                if (reply?.id === videoId) return reply.paid === true;
+                return this._isShown('ytd-paid-content-overlay-renderer, .ytp-paid-content-overlay-link');
+            },
+
+            _detect(videoId) {
+                return {
+                    paidPromotion: this._isPaidPromotion(videoId),
+                    // Inside the watch page only: YouTube keeps the last feed,
+                    // ads included, in the document behind it.
+                    sponsorCard: this._isShown('ytd-watch-flexy ytd-merch-shelf-renderer, ytd-watch-flexy ytd-sponsorship-shelf-renderer'),
+                    ads: this._isShown('ytd-watch-flexy ytd-ad-slot-renderer'),
+                    segments: document.querySelectorAll('.ytkit-sb-segment[data-category="sponsor"], .ytkit-sb-segment[data-category="selfpromo"]').length
+                };
             },
 
             _render() {
+                const videoId = getVideoId();
                 const titleHost = document.querySelector('ytd-watch-metadata #title, ytd-watch-metadata h1');
-                if (!titleHost) return;
-                const data = this._detect();
-                this._pillEl?.remove();
-                let label = 'No paid overlays detected';
+                if (!videoId || !titleHost) return;
+                const data = this._detect(videoId);
+                let label = t('monetizationNone', 'No paid overlays detected');
                 let tone = 'clean';
-                if (data.paidPromotion) { label = 'Paid promotion declared'; tone = 'paid'; }
-                else if (data.sponsorship) { label = 'Sponsorship overlay present'; tone = 'sponsored'; }
-                else if (data.sponsorblockCategories.length) {
-                    label = `${data.sponsorblockCategories.length} SponsorBlock segment${data.sponsorblockCategories.length === 1 ? '' : 's'}`;
+                if (data.paidPromotion) { label = t('monetizationPaid', 'Paid promotion declared'); tone = 'paid'; }
+                else if (data.sponsorCard) { label = t('monetizationSponsorCard', 'Sponsor or shop card on this page'); tone = 'sponsored'; }
+                else if (data.segments) {
+                    label = tCount(data.segments, 'monetizationSegmentsTpl', '{count} SponsorBlock segment', '{count} SponsorBlock segments')
+                        .replace('{count}', String(data.segments));
                     tone = 'sponsored';
-                }
+                } else if (data.ads) { label = t('monetizationAds', 'Ads on this page'); tone = 'sponsored'; }
+                if (this._pillEl?.isConnected && this._pillEl.dataset.tone === tone && this._pillEl.textContent === label) return;
+                this._pillEl?.remove();
                 const pill = document.createElement('div');
                 pill.className = 'ytkit-monet-pill';
                 pill.dataset.tone = tone;
                 pill.textContent = label;
                 titleHost.appendChild(pill);
                 this._pillEl = pill;
+                this._pillVideoId = videoId;
             },
 
             init() {
                 this._destroyed = false;
                 this._ensureStyles();
-                this._navRule = () => {
-                    if (this._navTimer) clearTimeout(this._navTimer);
+                // The player, SponsorBlock and the ads each arrive in their own
+                // time, so look again a few times and correct the pill in place.
+                const look = (attempt) => {
                     this._navTimer = setTimeout(() => {
                         this._navTimer = null;
                         if (this._destroyed) return;
-                        this._render();
-                    }, 1800);
+                        const videoId = getVideoId();
+                        if (!videoId) return;
+                        publishBridgeAttribute(this._PAID_REQUEST_ATTR, `${videoId}:${attempt}`);
+                        // The reply is written by the page's world, a moment later.
+                        this._navTimer = setTimeout(() => {
+                            this._navTimer = null;
+                            if (this._destroyed) return;
+                            this._render();
+                            if (attempt + 1 < this._LOOK_DELAYS.length) look(attempt + 1);
+                        }, 200);
+                    }, this._LOOK_DELAYS[attempt]);
+                };
+                this._navRule = () => {
+                    if (this._navTimer) clearTimeout(this._navTimer);
+                    // Whatever it says is about the last video.
+                    if (this._pillVideoId !== getVideoId()) this._pillEl?.remove();
+                    look(0);
                 };
                 addNavigateRule(this.id, this._navRule);
                 this._navRule();
@@ -37653,6 +37723,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._navRule = null;
                 this._pillEl?.remove();
                 this._pillEl = null;
+                this._pillVideoId = null;
+                clearBridgeAttribute(this._PAID_REQUEST_ATTR);
+                document.documentElement.removeAttribute(this._PAID_REPLY_ATTR);
                 document.querySelectorAll('.ytkit-monet-pill').forEach(el => el.remove());
                 this._styleElement?.remove();
                 this._styleElement = null;
@@ -39207,12 +39280,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             async _exportTranscriptStudyBatch(anchor = this._btn) {
                 if (this._batchRunning) {
-                    showToast?.('Transcript batch already running', '#f59e0b', { duration: 3 });
+                    showToast?.(t('transcriptBatchAlreadyRunning', 'Transcript batch already running'), '#f59e0b', { duration: 3 });
                     return;
                 }
                 const items = this._collectVisibleTranscriptBatchItems();
                 if (!items.length) {
-                    showToast?.('No visible videos found for transcript batch', '#ef4444', { duration: 4 });
+                    showToast?.(t('transcriptBatchNoVideos', 'No visible videos found for transcript batch'), '#ef4444', { duration: 4 });
                     return;
                 }
 
@@ -39319,9 +39392,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     return btn;
                 };
                 this._btn.append(
-                    makeButton('Export study MD', 'markdown'),
-                    makeButton('Export study CSV', 'csv'),
-                    makeButton('Transcript pack', 'transcript-batch')
+                    makeButton(t('studyExportMarkdown', 'Export study MD'), 'markdown'),
+                    makeButton(t('studyExportCsv', 'Export study CSV'), 'csv'),
+                    makeButton(t('studyTranscriptPack', 'Transcript pack'), 'transcript-batch')
                 );
                 anchor.appendChild(this._btn);
                 this._ensureBatchPanel(anchor);
@@ -40744,7 +40817,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'layout',
             type: 'select',
             settingKey: 'classicLayoutProfile',
-            options: { 'modern': 'Modern (default)', 'classic-2020': 'Classic 2020', 'classic-2016': 'Classic 2016' },
+            options: {
+                'modern': t('layoutProfileModern', 'Modern (default)'),
+                'classic-2020': t('layoutProfileClassicTpl', 'Classic {year}').replace('{year}', '2020'),
+                'classic-2016': t('layoutProfileClassicTpl', 'Classic {year}').replace('{year}', '2016')
+            },
             _styleElement: null,
             _apply(profile) {
                 this._styleElement?.remove();
@@ -41991,6 +42068,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         ['Subscriptions', 'subscriptions', 'Groups, tags & managing who you follow', 'Grouping, tagging, and managing the channels you follow.']
     ];
     const CATEGORY_META = Object.fromEntries(CATEGORY_COPY.map(([group, slug, summary, description]) => [group, {
+        // The group itself is an id (order, lookup, saved state); this is what
+        // people read.
+        name: t(`categoryMeta_${slug}_name`, group),
         summary: t(`categoryMeta_${slug}_summary`, summary),
         description: t(`categoryMeta_${slug}_description`, description)
     }]));
@@ -41998,18 +42078,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
     function formatPageLabel(page) {
         const labels = {
-            home: 'Home',
-            watch: 'Watch',
-            search: 'Search',
-            channel: 'Channel',
-            subscriptions: 'Subscriptions',
-            playlist: 'Playlist',
-            shorts: 'Shorts',
-            history: 'History',
-            library: 'Library',
-            other: 'Other'
+            home: t('feature_guideHide_home_name', 'Home'),
+            watch: t('spMeta_watch', 'Watch'),
+            search: t('pageLabelSearch', 'Search'),
+            channel: t('pageModalPageChannel', 'Channel'),
+            subscriptions: t('feature_guideHide_subscriptions_name', 'Subscriptions'),
+            playlist: t('transcriptBatchSourcePlaylist', 'Playlist'),
+            shorts: t('spCategory_shorts', 'Shorts'),
+            history: t('feature_guideHide_history_name', 'History'),
+            library: t('pageLabelLibrary', 'Library'),
+            other: t('pageLabelOther', 'Other')
         };
-        return labels[page] || 'Other';
+        return labels[page] || labels.other;
     }
 
     function isBooleanFeature(feature) {
@@ -42174,11 +42254,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         const render = () => {
             const summary = summarizeSelectorHealth();
             metrics.replaceChildren(
-                createSelectorMetric(summary.surfaces.length, 'surfaces'),
-                createSelectorMetric(summary.attempted, 'tested'),
-                createSelectorMetric(summary.totals.hits, 'hits', 'good'),
-                createSelectorMetric(summary.totals.misses, 'misses', summary.totals.misses ? 'warn' : 'neutral'),
-                createSelectorMetric(summary.totals.errors, 'errors', summary.totals.errors ? 'bad' : 'neutral')
+                createSelectorMetric(summary.surfaces.length, t('selectorHealthMetricSurfaces', 'surfaces')),
+                createSelectorMetric(summary.attempted, t('selectorHealthMetricTested', 'tested')),
+                createSelectorMetric(summary.totals.hits, t('selectorHealthMetricHits', 'hits'), 'good'),
+                createSelectorMetric(summary.totals.misses, t('selectorHealthMetricMisses', 'misses'), summary.totals.misses ? 'warn' : 'neutral'),
+                createSelectorMetric(summary.totals.errors, t('selectorHealthMetricErrors', 'errors'), summary.totals.errors ? 'bad' : 'neutral')
             );
 
             rows.replaceChildren();
@@ -42220,8 +42300,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const empty = document.createElement('p');
                 empty.className = 'ytkit-selector-health__empty';
                 empty.textContent = summary.attempted
-                    ? 'No selector drift has been recorded this session.'
-                    : 'Selector health will populate as surfaces are resolved during normal browsing.';
+                    ? t('selectorHealthNoDrift', 'No selector drift has been recorded this session.')
+                    : t('selectorHealthWaiting', 'Selector health will populate as surfaces are resolved during normal browsing.');
                 rows.appendChild(empty);
                 return;
             }

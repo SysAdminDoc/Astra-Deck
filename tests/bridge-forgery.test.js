@@ -553,3 +553,23 @@ test('the blocked-channel check asks the player, and a page script cannot ask fo
     world.channel.publish('data-ytkit-watch-channel-want', 'firstVideo0:3');
     assert.deepEqual(JSON.parse(reply()), { id: 'firstVideo0', channelId: 'UCownerownerownerowner00', name: '', url: '' });
 });
+
+test('the monetization pill asks the player whether this video declares a paid promotion', () => {
+    const world = mainWorld();
+    let response = { videoDetails: { videoId: 'paidVideo00' }, paidContentOverlay: { paidContentOverlayRenderer: {} } };
+    world.context.document.getElementById = (id) => (id === 'movie_player' ? { getPlayerResponse: () => response } : null);
+    const reply = () => JSON.parse(world.attributes.get('data-ytkit-paid-promotion') || 'null');
+
+    world.documentElement.setAttribute('data-ytkit-paid-promotion-want', 'paidVideo00:0');
+    assert.equal(reply(), null, 'a forged ask is decor');
+
+    world.channel.publish('data-ytkit-paid-promotion-want', 'plainVideo0:0');
+    assert.equal(reply(), null, 'the player is still on the other video');
+
+    world.channel.publish('data-ytkit-paid-promotion-want', 'paidVideo00:1');
+    assert.deepEqual(reply(), { id: 'paidVideo00', paid: true });
+
+    response = { videoDetails: { videoId: 'plainVideo0' } };
+    world.channel.publish('data-ytkit-paid-promotion-want', 'plainVideo0:1');
+    assert.deepEqual(reply(), { id: 'plainVideo0', paid: false });
+});

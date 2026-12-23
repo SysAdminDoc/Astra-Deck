@@ -718,6 +718,7 @@
                     const sizing = isPoint ? 'width:3px;min-width:3px;transform:translateX(-1px);' : `width:${width}%;`;
                     bar.style.cssText = `position:absolute;bottom:0;height:100%;left:${left}%;${sizing}background:${this._CATEGORY_COLORS[seg.category] || '#00d400'};opacity:${this._isKeptSegment(seg) ? 0.3 : 0.7};pointer-events:none;z-index:35;`;
                     this._barSegmentOf.set(bar, seg);
+                    bar.dataset.category = String(seg.category || '');
                     const label = seg.category.replace(/_/g, ' ');
                     if (seg._ytkitCacheSource === 'stale') {
                         bar.dataset.ytkitCacheSource = 'stale';

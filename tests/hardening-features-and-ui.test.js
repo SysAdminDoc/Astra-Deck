@@ -194,11 +194,12 @@ test('antiTranslateAudioTrack delegates original selection to the MAIN player br
 test('monetizationIndicator paints exactly one pill and removes it on destroy', () => {
     const start = ytkitSource.indexOf("id: 'monetizationIndicator'");
     assert.ok(start > -1, 'monetizationIndicator must exist');
-    const block = ytkitSource.slice(start, start + 7000);
+    const block = ytkitSource.slice(start, start + 12000);
     assert.match(block, /this\._pillEl\?\.remove\(\)/,
         '_render() must remove any prior pill before painting a new one');
     const destroyIdx = block.indexOf('destroy()');
     const destroyBlock = block.slice(destroyIdx, destroyIdx + 1000);
+    assert.ok(destroyIdx > -1, 'the block must reach destroy()');
     assert.match(destroyBlock, /querySelectorAll\('\.ytkit-monet-pill'\)/,
         'destroy() must remove all stray pills (covers SPA route races)');
 });
@@ -1186,7 +1187,7 @@ test('classicLayoutProfile is a select with three modes (modern / 2020 / 2016)',
     assert.ok(start > -1, 'classicLayoutProfile must exist');
     const block = ytkitSource.slice(start, start + 6000);
     assert.match(block, /type:\s*'select'/, 'must be a select feature');
-    assert.match(block, /'modern':\s*'Modern \(default\)'/,
+    assert.match(block, /'modern':\s*t\('layoutProfileModern', 'Modern \(default\)'\)/,
         'must offer the modern (default) option');
     assert.match(block, /'classic-2020':/,
         'must offer the classic-2020 option');

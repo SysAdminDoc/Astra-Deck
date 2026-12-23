@@ -460,6 +460,34 @@ function panelState(doc) {
     };
 }
 
+test('page names are shown in the reader\'s language, while the page keeps its id', () => {
+    const CATEGORY_META = { 'Video Player': { name: 'Videoplayer' }, 'Watch Page': { name: 'Wiedergabeseite' } };
+    buildRealPanel([
+        { id: 'hideVideoEndContent', name: 'Hide Video End Content', group: 'Video Player', type: 'checkbox' },
+        { id: 'returnDislike', name: 'Return YouTube Dislike', group: 'Ratings', type: 'checkbox' }
+    ], {}, {
+        deps: { CATEGORY_META },
+        act: (doc) => {
+            for (const [tab, name] of [['Video-Player', 'Videoplayer'], ['Watch-Page', 'Wiedergabeseite']]) {
+                const nav = doc.querySelectorAll('.ytkit-nav-btn').find((node) => node.dataset.tab === tab);
+                assert.ok(nav, `the page keeps its id ${tab}`);
+                assert.equal(nav.querySelector('.ytkit-nav-label').textContent, name);
+                assert.ok(nav.getAttribute('aria-label').startsWith(name), nav.getAttribute('aria-label'));
+                const pane = doc.getElementById(`ytkit-pane-${tab}`);
+                assert.equal(pane.querySelector('h2').textContent, name);
+            }
+        }
+    });
+});
+
+test('a card can be found by its page name in the reader\'s language', () => {
+    const card = buildCardWith(null, [], {
+        feature: { id: 'returnDislike', name: 'Return Dislike', description: 'Show dislike counts.', icon: 'settings', group: 'Ratings' }
+    });
+    assert.match(card.dataset.searchText, /\bbewertungen\b/);
+    assert.match(card.dataset.searchText, /\bratings\b/, 'the English name still finds it');
+});
+
 test('a deep link selects its page the way a tab click does', () => {
     // The link selected the page alone, so the panel's Active section readout
     // still named the page it was on before.
@@ -935,6 +963,7 @@ function buildCardWith(notice, health = [], { feature = null, feedStatus = null 
             StorageManager: { get: (_k, d) => d, set() {} },
             ICONS: new Proxy({}, { get: () => () => fakeNode({ tag: 'svg' }) }),
             FEATURE_PREVIEWS: {},
+            CATEGORY_META: { Ratings: { name: 'Bewertungen' } },
             shouldBuildPrimaryUI: () => true,
             isBooleanFeature: (feature) => feature?.type === 'checkbox',
             getFeatureName: (feature) => feature.name,

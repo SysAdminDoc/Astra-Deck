@@ -453,8 +453,14 @@
   "bulkUndoHides": {
     "message": "撤销隐藏"
   },
+  "captionFontSans": {
+    "message": "无衬线"
+  },
   "categoryMeta_accessibility_description": {
     "message": "减少动效、对比度、焦点和阅读舒适度。"
+  },
+  "categoryMeta_accessibility_name": {
+    "message": "无障碍"
   },
   "categoryMeta_accessibility_summary": {
     "message": "动效、对比度与阅读舒适度"
@@ -462,11 +468,17 @@
   "categoryMeta_advanced_description": {
     "message": "诊断、实验功能和高级用户控制。"
   },
+  "categoryMeta_advanced_name": {
+    "message": "高级"
+  },
   "categoryMeta_advanced_summary": {
     "message": "高级用户开关与实验性控制"
   },
   "categoryMeta_comments_description": {
     "message": "可读性、过滤和专注的评论串。"
+  },
+  "categoryMeta_comments_name": {
+    "message": "评论"
   },
   "categoryMeta_comments_summary": {
     "message": "可读性、过滤与创作者上下文"
@@ -474,11 +486,17 @@
   "categoryMeta_content_description": {
     "message": "哪些内容会出现在你的信息流中，哪些会被过滤。"
   },
+  "categoryMeta_content_name": {
+    "message": "内容"
+  },
   "categoryMeta_content_summary": {
     "message": "隐藏、过滤与信息流内容"
   },
   "categoryMeta_downloads_description": {
     "message": "下载画质、格式和配套服务。"
+  },
+  "categoryMeta_downloads_name": {
+    "message": "下载"
   },
   "categoryMeta_downloads_summary": {
     "message": "本地 yt-dlp 下载与服务器状态"
@@ -486,11 +504,17 @@
   "categoryMeta_homeSubscriptions_description": {
     "message": "首页和订阅信息流的布局与密度。"
   },
+  "categoryMeta_homeSubscriptions_name": {
+    "message": "首页 / 订阅"
+  },
   "categoryMeta_homeSubscriptions_summary": {
     "message": "信息流布局、密度与订阅视图"
   },
   "categoryMeta_integrations_description": {
     "message": "将视频交给你选择的其他播放器和服务。"
+  },
+  "categoryMeta_integrations_name": {
+    "message": "集成"
   },
   "categoryMeta_integrations_summary": {
     "message": "外部播放器和第三方服务"
@@ -498,11 +522,17 @@
   "categoryMeta_liveChat_description": {
     "message": "直播的过滤、间距和可见性。"
   },
+  "categoryMeta_liveChat_name": {
+    "message": "实时聊天"
+  },
   "categoryMeta_liveChat_summary": {
     "message": "过滤、密度与直播观看舒适度"
   },
   "categoryMeta_navigation_description": {
     "message": "导览栏、顶栏以及在 YouTube 中的跳转方式。"
+  },
+  "categoryMeta_navigation_name": {
+    "message": "导航"
   },
   "categoryMeta_navigation_summary": {
     "message": "导览栏、顶栏与站内跳转"
@@ -510,11 +540,17 @@
   "categoryMeta_playback_description": {
     "message": "续播、循环、计时和标签页感知播放。"
   },
+  "categoryMeta_playback_name": {
+    "message": "播放"
+  },
   "categoryMeta_playback_summary": {
     "message": "速度、循环与标签页感知行为"
   },
   "categoryMeta_playlists_description": {
     "message": "队列、稍后观看和播放列表管理。"
+  },
+  "categoryMeta_playlists_name": {
+    "message": "播放列表"
   },
   "categoryMeta_playlists_summary": {
     "message": "队列、稍后观看与播放列表工具"
@@ -522,11 +558,17 @@
   "categoryMeta_ratings_description": {
     "message": "点赞和踩的数量，以及社区评分信号。"
   },
+  "categoryMeta_ratings_name": {
+    "message": "评价"
+  },
   "categoryMeta_ratings_summary": {
     "message": "点赞、踩与社区信号"
   },
   "categoryMeta_research_description": {
     "message": "字幕、摘要、提问和笔记。"
+  },
+  "categoryMeta_research_name": {
+    "message": "研究"
   },
   "categoryMeta_research_summary": {
     "message": "字幕、摘要与记笔记"
@@ -534,11 +576,17 @@
   "categoryMeta_subscriptions_description": {
     "message": "对你关注的频道进行分组、加标签和管理。"
   },
+  "categoryMeta_subscriptions_name": {
+    "message": "订阅"
+  },
   "categoryMeta_subscriptions_summary": {
     "message": "分组、标签与管理关注的频道"
   },
   "categoryMeta_theme_description": {
     "message": "颜色、对比度、密度和自定义外观。"
+  },
+  "categoryMeta_theme_name": {
+    "message": "主题"
   },
   "categoryMeta_theme_summary": {
     "message": "颜色、密度与视觉细节"
@@ -546,11 +594,17 @@
   "categoryMeta_videoPlayer_description": {
     "message": "播放默认值、画质和播放器行为。"
   },
+  "categoryMeta_videoPlayer_name": {
+    "message": "视频播放器"
+  },
   "categoryMeta_videoPlayer_summary": {
     "message": "布局、影院模式行为与播放器外观"
   },
   "categoryMeta_watchPage_description": {
     "message": "观看页的操作、实用工具和辅助功能。"
+  },
+  "categoryMeta_watchPage_name": {
+    "message": "观看页面"
   },
   "categoryMeta_watchPage_summary": {
     "message": "操作、实用工具与页面级辅助功能"
@@ -599,6 +653,18 @@
   },
   "closeBtnAria": {
     "message": "关闭"
+  },
+  "codecAuto": {
+    "message": "自动（由 YouTube 决定）"
+  },
+  "codecEfficient": {
+    "message": "省电（询问此设备）"
+  },
+  "codecForceTpl": {
+    "message": "强制 {codec}"
+  },
+  "colorThemeNone": {
+    "message": "无（默认）"
   },
   "commentBlockAlreadyTpl": {
     "message": "{author} 已被屏蔽"
@@ -696,11 +762,17 @@
   "commentRepliesExpand": {
     "message": "展开回复"
   },
+  "commentRepliesHideTitle": {
+    "message": "隐藏已加载的回复"
+  },
   "commentRepliesLoadedTplOne": {
     "message": "{count} 条回复"
   },
   "commentRepliesLoadedTplOther": {
     "message": "{count} 条回复"
+  },
+  "commentRepliesShowTitle": {
+    "message": "显示已加载的回复"
   },
   "commentSearchActiveHint": {
     "message": "YouTube 加载评论列表时，搜索会保持启用。"
@@ -1831,8 +1903,14 @@
   "dlRepairBtn": {
     "message": "修复下载器"
   },
+  "dlStreamAdaptive": {
+    "message": "自适应"
+  },
   "dlStreamButtonTitle": {
     "message": "显示自适应格式网址"
+  },
+  "dlStreamCombined": {
+    "message": "音视频合并（旧格式）"
   },
   "dlStreamCopied": {
     "message": "流网址已复制"
@@ -1972,6 +2050,15 @@
   "externalHealthAvailabilityTpl": {
     "message": "可用性 {state}"
   },
+  "externalHealthBudgetResetTpl": {
+    "message": "限额 {used}/{limit}，{seconds} 秒后重置"
+  },
+  "externalHealthBudgetTpl": {
+    "message": "限额 {used}/{limit}"
+  },
+  "externalHealthCacheTpl": {
+    "message": "缓存 {state}"
+  },
   "externalHealthCopyAria": {
     "message": "将外部 API 健康报告复制到剪贴板"
   },
@@ -1996,11 +2083,23 @@
   "externalHealthEmpty": {
     "message": "尚未跟踪任何外部 API 服务。"
   },
+  "externalHealthFallbackTpl": {
+    "message": "备用 {state}"
+  },
+  "externalHealthHostTpl": {
+    "message": "主机 {host}"
+  },
+  "externalHealthLastErrorTpl": {
+    "message": "最近错误 {error}"
+  },
   "externalHealthRefreshTpl": {
-    "message": "{age}前刷新"
+    "message": "刷新于 {age}"
   },
   "externalHealthSourceTpl": {
     "message": "来源 {source}"
+  },
+  "externalHealthSuccessTpl": {
+    "message": "成功 {age}"
   },
   "externalHealthTitle": {
     "message": "外部 API 健康状态"
@@ -5438,6 +5537,12 @@
   "languageZhCn": {
     "message": "简体中文"
   },
+  "layoutProfileClassicTpl": {
+    "message": "经典 {year}"
+  },
+  "layoutProfileModern": {
+    "message": "现代（默认）"
+  },
   "likeViewRatioAriaTpl": {
     "message": "点赞率 {ratio}%（{likes} 个赞，{views} 次观看）"
   },
@@ -5478,6 +5583,12 @@
   "localSummaryTooShort": {
     "message": "字幕太短，无法挑选关键语句。"
   },
+  "loopDisabledToast": {
+    "message": "已关闭循环播放"
+  },
+  "loopEnabledToast": {
+    "message": "已开启循环播放"
+  },
   "maintenanceMenu": {
     "message": "维护"
   },
@@ -5493,8 +5604,32 @@
   "miniPlayerPlay": {
     "message": "播放视频"
   },
+  "monetizationAds": {
+    "message": "此页面有广告"
+  },
+  "monetizationNone": {
+    "message": "未检测到付费宣传"
+  },
+  "monetizationPaid": {
+    "message": "已声明付费宣传"
+  },
+  "monetizationSegmentsTplOne": {
+    "message": "{count} 个 SponsorBlock 片段"
+  },
+  "monetizationSegmentsTplOther": {
+    "message": "{count} 个 SponsorBlock 片段"
+  },
+  "monetizationSponsorCard": {
+    "message": "此页面有赞助或商店卡片"
+  },
   "notInterestedNotInMenu": {
     "message": "YouTube 未在此卡片上提供“不感兴趣”。"
+  },
+  "notificationLimitTplOne": {
+    "message": "{count} 条通知"
+  },
+  "notificationLimitTplOther": {
+    "message": "{count} 条通知"
   },
   "openDashboard": {
     "message": "仪表盘"
@@ -5562,6 +5697,15 @@
   "pageControlDismissTpl": {
     "message": "关闭{label}",
     "description": "Accessible label for dismissing an injected page control. {label} is the control name"
+  },
+  "pageLabelLibrary": {
+    "message": "媒体库"
+  },
+  "pageLabelOther": {
+    "message": "其他"
+  },
+  "pageLabelSearch": {
+    "message": "搜索"
   },
   "pageModalAllSettings": {
     "message": "所有设置"
@@ -5701,6 +5845,24 @@
   "photosensitiveFlashDetected": {
     "message": "检测到闪烁内容 — 已调暗"
   },
+  "pipFailedReload": {
+    "message": "画中画启动失败。请重新加载页面。"
+  },
+  "pipNeedsFirefox": {
+    "message": "画中画不可用。请将 Firefox 更新到 151 或更高版本。"
+  },
+  "playbackSpeedNormal": {
+    "message": "1x（正常）"
+  },
+  "playbackStatsAheadTpl": {
+    "message": "领先 {count} 秒"
+  },
+  "playbackStatsBandwidthTpl": {
+    "message": "带宽：{value}"
+  },
+  "playbackStatsBufferedTpl": {
+    "message": "已缓冲：{value}"
+  },
   "playbackStatsDataChecking": {
     "message": "正在向 Astra Downloader 查询…"
   },
@@ -5712,6 +5874,15 @@
   },
   "playbackStatsDataUsage": {
     "message": "下载大小估算"
+  },
+  "playbackStatsDroppedTpl": {
+    "message": "丢帧：{dropped}/{total}"
+  },
+  "playbackStatsResolutionTpl": {
+    "message": "分辨率：{value}"
+  },
+  "playbackStatsSpeedTpl": {
+    "message": "播放：{value}"
   },
   "playbackStatsToggleAria": {
     "message": "切换播放统计覆盖层"
@@ -5751,6 +5922,15 @@
   },
   "playerRepeatTitle": {
     "message": "循环播放"
+  },
+  "playerStateInherit": {
+    "message": "沿用（YouTube 默认）"
+  },
+  "playerStatePause": {
+    "message": "强制暂停"
+  },
+  "playerStatePlay": {
+    "message": "强制播放"
   },
   "playlistAutoSkipOff": {
     "message": "自动跳过：关"
@@ -6154,6 +6334,12 @@
   "quickLinksMenuAria": {
     "message": "快捷链接菜单"
   },
+  "quickLinksMenuClose": {
+    "message": "关闭快捷链接菜单"
+  },
+  "quickLinksMenuOpen": {
+    "message": "打开快捷链接菜单"
+  },
   "quickLinksRemove": {
     "message": "移除"
   },
@@ -6186,6 +6372,15 @@
   },
   "quickTogglesEyebrow": {
     "message": "快捷开关"
+  },
+  "rangeChangeTpl": {
+    "message": "变化 {percent}%"
+  },
+  "rangeDimTpl": {
+    "message": "变暗 {percent}%"
+  },
+  "rangeMinutesTpl": {
+    "message": "{count} 分钟"
   },
   "reactionSenderChooseOne": {
     "message": "请至少选择一个可用的表情反应。"
@@ -6549,6 +6744,15 @@
   "screenshotFailedRetry": {
     "message": "截图失败。重试"
   },
+  "screenshotFormatLosslessTpl": {
+    "message": "{format}（无损）"
+  },
+  "screenshotFormatQualityTpl": {
+    "message": "{format}（90% 质量）"
+  },
+  "screenshotLabel": {
+    "message": "截图"
+  },
   "screenshotSaved": {
     "message": "截图已保存"
   },
@@ -6651,6 +6855,12 @@
   "selectorHealthCtxCountTpl": {
     "message": "{ctx}：{count}"
   },
+  "selectorHealthDriftsTplOne": {
+    "message": "偏移 {count} 次"
+  },
+  "selectorHealthDriftsTplOther": {
+    "message": "偏移 {count} 次"
+  },
   "selectorHealthEmpty": {
     "message": "尚未采样任何表面。"
   },
@@ -6669,11 +6879,29 @@
   "selectorHealthHitsTplOther": {
     "message": "命中 {count} 次"
   },
+  "selectorHealthMetricErrors": {
+    "message": "错误"
+  },
+  "selectorHealthMetricHits": {
+    "message": "命中"
+  },
+  "selectorHealthMetricMisses": {
+    "message": "未命中"
+  },
+  "selectorHealthMetricSurfaces": {
+    "message": "表面"
+  },
+  "selectorHealthMetricTested": {
+    "message": "已测试"
+  },
   "selectorHealthMissesTplOne": {
     "message": "未命中 {count} 次"
   },
   "selectorHealthMissesTplOther": {
     "message": "未命中 {count} 次"
+  },
+  "selectorHealthNoDrift": {
+    "message": "本次会话未记录到选择器偏移。"
   },
   "selectorHealthRefreshAria": {
     "message": "刷新选择器规则"
@@ -6692,6 +6920,9 @@
   },
   "selectorHealthTotalTpl": {
     "message": "已跟踪 {count} 个表面"
+  },
+  "selectorHealthWaiting": {
+    "message": "正常浏览时，选择器健康度会逐步显示。"
   },
   "selectorHealthYouTubeBuildTpl": {
     "message": "YouTube 版本 {version}"
@@ -6975,6 +7206,9 @@
   "settingsResetRestoredTpl": {
     "message": "已恢复 {category}。"
   },
+  "settingsResetSectionAria": {
+    "message": "将当前设置部分重置为默认值"
+  },
   "settingsResetToastTpl": {
     "message": "“{category}”已重置为默认值"
   },
@@ -7205,6 +7439,9 @@
   },
   "settingsVersionPrefix": {
     "message": "v"
+  },
+  "settingsWordListPlaceholder": {
+    "message": "词1, 词2, 短语"
   },
   "settingsWriteFailed": {
     "message": "无法保存设置"
@@ -8125,6 +8362,15 @@
   "storageStatsAriaLabel": {
     "message": "存储统计"
   },
+  "studyExportCsv": {
+    "message": "导出学习笔记 CSV"
+  },
+  "studyExportMarkdown": {
+    "message": "导出学习笔记 MD"
+  },
+  "studyTranscriptPack": {
+    "message": "字幕包"
+  },
   "subImportChannelsTplOne": {
     "message": "{count} 个频道"
   },
@@ -8911,6 +9157,18 @@
   "timestampHighlightNoVideo": {
     "message": "当前没有打开的视频。"
   },
+  "titleCaseKeep": {
+    "message": "保持原样"
+  },
+  "titleCaseLower": {
+    "message": "全部小写 (lowercase)"
+  },
+  "titleCaseUpper": {
+    "message": "全部大写 (UPPERCASE)"
+  },
+  "titleCaseWords": {
+    "message": "每个单词首字母大写 (Each Word)"
+  },
   "toastActionManage": {
     "message": "管理"
   },
@@ -9115,6 +9373,9 @@
   "transcriptAiHandoffLabel": {
     "message": "将字幕稿发送到 AI 工具"
   },
+  "transcriptBatchAlreadyRunning": {
+    "message": "字幕批量任务已在运行"
+  },
   "transcriptBatchCancelled": {
     "message": "页面跳转后已取消字幕批处理"
   },
@@ -9132,6 +9393,9 @@
   },
   "transcriptBatchFetchingTpl": {
     "message": "正在获取 {current}/{total}，每个视频最多重试一次"
+  },
+  "transcriptBatchNoVideos": {
+    "message": "没有可用于字幕批量任务的可见视频"
   },
   "transcriptBatchQueueCapTpl": {
     "message": "队列上限 {count}，每个视频一次恢复"
@@ -9535,6 +9799,12 @@
   "uiFontSystem": {
     "message": "系统界面"
   },
+  "uiStyleRounded": {
+    "message": "圆角（默认）"
+  },
+  "uiStyleSquare": {
+    "message": "直角"
+  },
   "ui_commentLikeBadge": {
     "message": "赞"
   },
@@ -9706,6 +9976,15 @@
   },
   "videoHiderAllowedChannelsTab": {
     "message": "允许的频道"
+  },
+  "videoHiderAllowedEmptyCopy": {
+    "message": "在开启“记住已恢复的视频”时恢复某个隐藏视频，即使它仍符合关键词、时长或频道规则，也会保持可见。"
+  },
+  "videoHiderAllowedEmptyEyebrow": {
+    "message": "没有例外"
+  },
+  "videoHiderAllowedEmptyTitle": {
+    "message": "还没有允许的视频"
   },
   "videoHiderAllowedProtectedTplOne": {
     "message": "{count} 个允许的视频不受过滤影响"
@@ -9879,6 +10158,15 @@
   },
   "videoHiderFiltersLimitsTab": {
     "message": "筛选器和限制"
+  },
+  "videoHiderHiddenEmptyCopy": {
+    "message": "点击视频缩略图上的 X 按钮即可隐藏不想看的内容。恢复的视频可以记入允许列表，这样过滤器就不会再次隐藏它们。"
+  },
+  "videoHiderHiddenEmptyEyebrow": {
+    "message": "没有隐藏内容"
+  },
+  "videoHiderHiddenEmptyTitle": {
+    "message": "还没有隐藏的视频"
   },
   "videoHiderHiddenListFullTpl": {
     "message": "隐藏列表已满（{count} 个视频），最早的条目会被移除以腾出空间。"
@@ -10543,6 +10831,9 @@
   "videoRotation90": {
     "message": "顺时针 90°"
   },
+  "videosPerRowDynamic": {
+    "message": "动态"
+  },
   "visualFiltersButtonTitle": {
     "message": "视觉滤镜 (YTKit)"
   },
@@ -10662,6 +10953,12 @@
   },
   "watchTimeStatsTpl": {
     "message": "今天：{today} | 本周：{week} | 累计：{total}"
+  },
+  "watchedVideosDim": {
+    "message": "变暗（50% 不透明度）"
+  },
+  "watchedVideosHide": {
+    "message": "完全隐藏"
   },
   "welcomeBody": {
     "message": "选择一个配置即可开始。你随时可以在“设置”中更改。"
