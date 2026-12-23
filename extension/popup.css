@@ -1896,6 +1896,7 @@ body {
 /* v4.41.0: array / object JSON editor in the schema overview. The
    textarea closes the editor coverage from ~340 to all schema keys.
    House-style 6 px radius, monospace font, parse-error pill below. */
+.schema-overview-list .so-key-lines-wrap,
 .schema-overview-list .so-key-json-wrap {
   display: flex;
   flex-direction: column;
@@ -1904,6 +1905,7 @@ body {
   min-width: 0;
 }
 
+.schema-overview-list .so-key-lines,
 .schema-overview-list .so-key-json {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
@@ -1919,6 +1921,7 @@ body {
   min-height: 64px;
 }
 
+.schema-overview-list .so-key-lines:focus,
 .schema-overview-list .so-key-json:focus {
   outline: 1px solid rgba(255, 184, 77, 0.5);
   outline-offset: 0;

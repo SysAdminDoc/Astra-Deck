@@ -358,6 +358,14 @@ function refocusSchemaOverviewKey(entry) {
 // landed on nothing, so it says where they can be changed instead.
 const SCHEMA_KEYS_EDITED_BY_BACKUP = new Set(['featureSchedules', 'syncSafePrefsAllowlist']);
 
+// Text settings that hold one entry per line, or code. A one-line <input>
+// drops line breaks as soon as it is given the value, so these need a textarea.
+const MULTILINE_TEXT_SETTINGS = new Set([
+    'quickLinkItems', 'chatKeywordFilter', 'hideVideosKeywordFilter', 'watchLayoutFlagOverrides',
+    'customCssCode', 'commentFilterRules', 'commentBlockedAuthors', 'antiTranslateChannelExceptions',
+    'advancedLocalPredicateCode'
+]);
+
 function schemaSurfaceForEntry(entry) {
     if (SCHEMA_KEYS_EDITED_BY_BACKUP.has(entry.key)) return 'backup';
     return entry.type === 'array' || entry.type === 'object' ? 'panel' : 'popup';
@@ -673,9 +681,18 @@ function buildSchemaOverviewKeyRow(entry, settings) {
         const def = typeof entry.defaultValue === 'string' ? entry.defaultValue : '';
         const looksHex = /^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?(?:[0-9a-fA-F]{2})?$/.test(def)
             || /^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?(?:[0-9a-fA-F]{2})?$/.test(settings[entry.key] || '');
-        const input = document.createElement('input');
-        input.type = looksHex ? 'color' : 'text';
-        input.className = looksHex ? 'so-key-color' : 'so-key-text';
+        const effectiveText = resolveEffectiveSettingValue(entry, settings);
+        const multiline = !looksHex
+            && (MULTILINE_TEXT_SETTINGS.has(entry.key) || /\n/.test(String(effectiveText ?? '')));
+        const input = document.createElement(multiline ? 'textarea' : 'input');
+        if (multiline) {
+            input.className = 'so-key-lines';
+            input.rows = 4;
+            input.spellcheck = false;
+        } else {
+            input.type = looksHex ? 'color' : 'text';
+            input.className = looksHex ? 'so-key-color' : 'so-key-text';
+        }
         input.dataset.key = entry.key;
         input.setAttribute('aria-label', label.textContent);
         if (looksHex) {
@@ -688,12 +705,17 @@ function buildSchemaOverviewKeyRow(entry, settings) {
             input.value = /^#[0-9a-fA-F]{6}$/.test(safe) ? safe : '#000000';
         } else {
             input.placeholder = def;
-            const current = resolveEffectiveSettingValue(entry, settings);
-            if (typeof current === 'string') input.value = current;
+            if (typeof effectiveText === 'string') input.value = effectiveText;
         }
         const previousValue = input.value;
         const persist = async () => {
-            let raw = (input.value || '').toString();
+            // Leaving the field untouched never writes, whatever the browser
+            // did to the text when it was put in.
+            if (input.value === previousValue) return;
+            // A space pasted along with an address or a name would otherwise
+            // be saved with it.
+            let raw = (input.value || '').toString().trim();
+            if (input.value !== raw) input.value = raw;
             // For the colour picker an empty value never happens; for
             // the text input we let empty strings persist so a user
             // can intentionally clear a string-shaped setting.
@@ -729,7 +751,14 @@ function buildSchemaOverviewKeyRow(entry, settings) {
         };
         input.addEventListener('change', persist);
         input.addEventListener('blur',   persist);
-        row.appendChild(input);
+        if (multiline) {
+            const wrap = document.createElement('div');
+            wrap.className = 'so-key-lines-wrap';
+            wrap.appendChild(input);
+            row.appendChild(wrap);
+        } else {
+            row.appendChild(input);
+        }
     } else if (entry.type === 'array' && Array.isArray(entry.knownValues) && entry.knownValues.length > 0) {
         // v4.47.0 NF7: checkbox-grid editor for array-typed entries
         // that carry a `knownValues` enumeration on the schema. Replaces

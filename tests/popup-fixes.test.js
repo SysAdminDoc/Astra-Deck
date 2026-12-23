@@ -741,6 +741,55 @@ test('the overview counts switches, in the total and in every category', () => {
     assert.equal(rows.reduce((sum, [, total]) => sum + total, 0), switches.length);
 });
 
+function schemaKeyRow(key, settings, extra = {}) {
+    const vm = require('node:vm');
+    const { fakeTreeDocument } = require('./helpers/monolith');
+    const schema = require('../extension/core/settings-schema.js');
+    const document = fakeTreeDocument();
+    const writes = [];
+    const sandbox = vm.createContext({
+        document, console, CSS: { escape: String },
+        window: { __YTKIT_SETTINGS_SCHEMA__: schema },
+        t: (_key, fallback) => fallback,
+        popupState: { settings },
+        ensurePolicyProfile: () => null,
+        TRUST_SIGNAL_LOCAL_ONLY_KEYS: new Set(),
+        createSchemaOptionalHostBadge: () => null,
+        writeSetting: async (id, value) => { writes.push([id, value]); },
+        showStatus() {},
+        ...extra
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup', 'schema-overview.js'), 'utf8'), sandbox);
+    sandbox.renderSchemaOverview = () => {};
+    const row = sandbox.buildSchemaOverviewKeyRow(schema.SETTINGS_SCHEMA.find((entry) => entry.key === key), settings);
+    return { field: row.querySelector(`[data-key="${key}"]`), writes };
+}
+
+// Settings written one entry per line sat in a one-line <input>, which drops
+// line breaks. Tabbing through Quick Links joined every link into one.
+test('settings with several lines get a box that keeps the lines', () => {
+    for (const key of ['quickLinkItems', 'customCssCode', 'commentFilterRules', 'hideVideosKeywordFilter']) {
+        assert.equal(schemaKeyRow(key, {}).field.tagName, 'TEXTAREA', key);
+    }
+    assert.equal(schemaKeyRow('aiSummaryModel', {}).field.tagName, 'INPUT');
+    const held = schemaKeyRow('autoSkipChapterPatterns', { autoSkipChapterPatterns: 'intro\noutro' });
+    assert.equal(held.field.tagName, 'TEXTAREA', 'any setting already holding lines keeps them');
+    assert.equal(held.field.value, 'intro\noutro');
+});
+
+test('leaving a text setting untouched writes nothing, an edit is saved without stray spaces', async () => {
+    const { field, writes } = schemaKeyRow('aiSummaryModel', { aiSummaryModel: 'llama3 ' });
+    field.dispatchEvent({ type: 'blur' });
+    await Promise.resolve();
+    assert.deepEqual(writes, []);
+
+    field.value = '  qwen3  ';
+    field.dispatchEvent({ type: 'change' });
+    await Promise.resolve();
+    assert.deepEqual(writes, [['aiSummaryModel', 'qwen3']]);
+    assert.equal(field.value, 'qwen3');
+});
+
 test('settings import reports a readable error instead of the raw JSON parser message', () => {
     const popupSource = fs.readFileSync(
         path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8'

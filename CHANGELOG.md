@@ -112,6 +112,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Normalize Clickbait Titles works on the video cards YouTube shows today, including the ones beside the player and on channel pages.
 - Normalize Clickbait Titles changes every shouted word. Short ones such as "THIS" and "BEST" used to stay in capitals, "DON'T" became "DON't", and mixed-case names such as "iPhone" lost their capitals.
 - A title changed by Anti-Translate or Normalize Clickbait Titles no longer stays on the page after you move to another video.
+- Clicking into Quick Links, Custom CSS or a filter list in the popup's settings list and out again no longer joins all its lines into one and saves that. Settings with several lines now get a box that shows them.
 
 ### Changed
 
