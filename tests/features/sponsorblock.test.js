@@ -212,6 +212,64 @@ test('SponsorBlock rejects unallowlisted API settings and stays on the canonical
     }
 });
 
+test('with the main SponsorBlock host down, default settings get segments from the direct API', async () => {
+    const defaults = require('../../extension/default-settings.json');
+    const { createSponsorBlockFeature } = require('../../extension/features/sponsorblock');
+    const { createDeArrowFeature } = require('../../extension/features/dearrow');
+    const videoId = 'dQw4w9WgXcQ';
+    const calls = [];
+    const answer = (data) => async (request) => {
+        calls.push(request.url);
+        if (request.url.startsWith('https://sponsor.ajay.app/')) throw new Error('timeout');
+        return { data };
+    };
+    const shared = {
+        appState: { settings: { ...defaults } },
+        storageReadJSON: () => ({}),
+        storageWriteJSON() {},
+        ExternalApiHealth: { recordSuccess() {}, recordFailure() {} },
+        DiagnosticLog: { record() {} }
+    };
+    const sponsor = createSponsorBlockFeature({
+        ...shared,
+        extensionFetchJson: answer([{ videoID: videoId, segments: [{ segment: [1, 4], category: 'sponsor', actionType: 'skip' }] }])
+    });
+    sponsor._scheduleCachePersist = () => {};
+    assert.equal((await sponsor._fetchSegments(videoId)).length, 1);
+
+    const deArrow = createDeArrowFeature({
+        ...shared,
+        extensionFetchJson: answer({ titles: [], thumbnails: [], casualVotes: [] })
+    });
+    deArrow._schedulePersist = () => {};
+    assert.deepEqual((await deArrow._doFetch(videoId)).titles, []);
+
+    assert.deepEqual(calls.map((url) => new URL(url).origin), [
+        'https://sponsor.ajay.app', 'https://api.sponsor.ajay.app',
+        'https://sponsor.ajay.app', 'https://api.sponsor.ajay.app'
+    ]);
+});
+
+test('settings that still name the retired SponsorBlock mirror move to a host that answers', () => {
+    const { retireSponsorBlockMirror, getSponsorBlockApiOrigins } = require('../../extension/core/data-flow');
+    const mirror = 'https://sponsorblock.kavin.rocks';
+    const canonical = 'https://sponsor.ajay.app';
+    const direct = 'https://api.sponsor.ajay.app';
+    const move = (base, second) => {
+        const s = retireSponsorBlockMirror({ sponsorBlockBaseUrl: base, sponsorBlockMirrorUrl: second });
+        return [s.sponsorBlockBaseUrl, s.sponsorBlockMirrorUrl];
+    };
+    assert.deepEqual(move(canonical, mirror), [canonical, direct]);
+    assert.deepEqual(move(direct, mirror), [direct, canonical]);
+    assert.deepEqual(move(mirror, canonical), [canonical, canonical]);
+    assert.deepEqual(move(canonical, ''), [canonical, ''], 'a turned-off second host stays off');
+    assert.deepEqual(retireSponsorBlockMirror({ theme: 'x' }), { theme: 'x' });
+
+    // Two of the same host still leaves one to fail over to.
+    assert.deepEqual(getSponsorBlockApiOrigins({ sponsorBlockBaseUrl: canonical, sponsorBlockMirrorUrl: canonical }), [canonical, direct]);
+    assert.deepEqual(getSponsorBlockApiOrigins({ sponsorBlockBaseUrl: direct, sponsorBlockMirrorUrl: direct }), [direct, canonical]);
+});
+
 test('SponsorBlock allowlists api.sponsor.ajay.app as a primary or fallback origin', async () => {
     const dataFlow = require('../../extension/core/data-flow');
     const { createSponsorBlockFeature } = require('../../extension/features/sponsorblock');

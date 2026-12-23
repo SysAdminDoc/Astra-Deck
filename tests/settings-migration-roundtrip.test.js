@@ -8,6 +8,7 @@ const { findBalancedObjectLiteral } = require('../scripts/catalog-utils');
 require('../extension/core/remote-list-scope');
 require('../extension/core/settings-schema');
 require('../extension/core/credential-vault');
+require('../extension/core/data-flow');
 
 const repoRoot = path.join(__dirname, '..');
 const ytkitSource = fs.readFileSync(path.join(repoRoot, 'extension', 'ytkit.js'), 'utf8');

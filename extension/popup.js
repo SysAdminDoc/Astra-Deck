@@ -533,7 +533,9 @@ const SETTINGS_IMPORT_MIGRATIONS = Object.freeze({
     },
     // Mirrors ytkit.js _migrations[13].
     13(settings) {
-        return globalThis.YTKitCore?.retireDefaultAiModel?.(settings) || settings;
+        globalThis.YTKitCore?.retireDefaultAiModel?.(settings);
+        globalThis.YTKitCore?.retireSponsorBlockMirror?.(settings);
+        return settings;
     },
 });
 

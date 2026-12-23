@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Now (P1)
 
-- [ ] P1: Move SponsorBlock and DeArrow failover to a host that answers
-  Why: When the main host fails, the second try waits out a full timeout and fails too.
-  Evidence: `https://sponsorblock.kavin.rocks` timed out on every try on 2026-12-22, `https://api.sponsor.ajay.app` answered every time. `extension/core/settings-schema.js:634`, `extension/features/sponsorblock/index.js:13`, `extension/features/dearrow/index.js:13`.
-  Touches: those files, `extension/default-settings.json:344`, `extension/ytkit.js:4907`, `extension/core/data-flow.js:56`, settings migration, locales, README reference, `docs/privacy-policy.md`.
-  Acceptance: `api.sponsor.ajay.app` is the default second host, stored copies of the old default migrate, and a test with the main host down gets segments from the new one. Retest the old mirror on three separate days. Drop its host permission if it stays down.
-  Complexity: S
-
 - [ ] P1: Give Settings Profiles the controls its description promises
   Why: Turning it on does nothing a user can see.
   Evidence: `extension/ytkit.js:30945-31100` publishes an object and draws no controls. README repeats the promise.

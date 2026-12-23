@@ -246,6 +246,7 @@
         "squareAvatars": false,
         "aiSummaryProvider": "anthropic",
         "aiSummaryModel": "gpt-4o-mini",
+        "sponsorBlockMirrorUrl": "https://sponsorblock.kavin.rocks",
         "safeUnknownKey": "custom-v12"
       },
       "expected": {
@@ -253,6 +254,7 @@
         "squareAvatars": false,
         "aiSummaryProvider": "anthropic",
         "aiSummaryModel": "",
+        "sponsorBlockMirrorUrl": "https://api.sponsor.ajay.app",
         "safeUnknownKey": "custom-v12"
       },
       "absent": []

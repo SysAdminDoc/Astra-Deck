@@ -43,8 +43,8 @@
 
     const SPONSORBLOCK_CANONICAL_ORIGIN = 'https://sponsor.ajay.app';
     const SPONSORBLOCK_DIRECT_API_ORIGIN = 'https://api.sponsor.ajay.app';
-    // The maintained TeamPiped mirror implements the hash-prefix endpoint
-    // Astra uses, so it is a safe bounded failover for segment lookups. Keep
+    // The TeamPiped mirror implements the hash-prefix endpoint Astra uses. It
+    // stopped answering in December 2026, so it's a choice, not a default. Keep
     // this list explicit: a user-supplied origin must never become a STATIC
     // host permission or a silently-proxied target. The user-chosen
     // destinations in the catalogue — Video Hider lists and self-hosted
@@ -79,8 +79,32 @@
     function getSponsorBlockApiOrigins(settings = {}) {
         const primary = normalizeSponsorBlockOrigin(settings.sponsorBlockBaseUrl)
             || SPONSORBLOCK_CANONICAL_ORIGIN;
-        const mirror = normalizeSponsorBlockOrigin(settings.sponsorBlockMirrorUrl);
+        let mirror = normalizeSponsorBlockOrigin(settings.sponsorBlockMirrorUrl);
+        // Picking the same host twice would leave nothing to fail over to.
+        if (mirror === primary) mirror = otherOfficialSponsorBlockHost(primary);
         return Array.from(new Set([primary, mirror].filter(Boolean)));
+    }
+
+    function otherOfficialSponsorBlockHost(origin) {
+        return origin === SPONSORBLOCK_DIRECT_API_ORIGIN
+            ? SPONSORBLOCK_CANONICAL_ORIGIN
+            : SPONSORBLOCK_DIRECT_API_ORIGIN;
+    }
+
+    // Settings migration 13 (ytkit.js and popup.js). The community mirror was
+    // the default second host and stopped answering in December 2026, so a
+    // failed first try waited out a second timeout for nothing.
+    function retireSponsorBlockMirror(settings) {
+        if (!settings || typeof settings !== 'object') return settings;
+        if (normalizeSponsorBlockOrigin(settings.sponsorBlockBaseUrl) === SPONSORBLOCK_MIRROR_ORIGIN) {
+            settings.sponsorBlockBaseUrl = SPONSORBLOCK_CANONICAL_ORIGIN;
+        }
+        if (normalizeSponsorBlockOrigin(settings.sponsorBlockMirrorUrl) === SPONSORBLOCK_MIRROR_ORIGIN) {
+            settings.sponsorBlockMirrorUrl = otherOfficialSponsorBlockHost(
+                normalizeSponsorBlockOrigin(settings.sponsorBlockBaseUrl) || SPONSORBLOCK_CANONICAL_ORIGIN
+            );
+        }
+        return settings;
     }
 
     let companionPorts = core.companionPorts || null;
@@ -175,7 +199,7 @@
         }),
         Object.freeze({
             origin: SPONSORBLOCK_MIRROR_ORIGIN,
-            purpose: 'Configured SponsorBlock/DeArrow API failover mirror.',
+            purpose: 'SponsorBlock/DeArrow community mirror, contacted only when picked in settings.',
             requiredByFeatures: ['sponsorBlock', 'deArrow'],
             credentialsPolicy: 'no-cookies',
             profile: 'store-safe',
@@ -570,6 +594,7 @@
     core.SPONSORBLOCK_MIRROR_ORIGIN = SPONSORBLOCK_MIRROR_ORIGIN;
     core.SPONSORBLOCK_ALLOWED_ORIGINS = SPONSORBLOCK_ALLOWED_ORIGINS;
     core.normalizeSponsorBlockOrigin = normalizeSponsorBlockOrigin;
+    core.retireSponsorBlockMirror = retireSponsorBlockMirror;
     core.getSponsorBlockApiOrigins = getSponsorBlockApiOrigins;
     core.hostPermissionsForDataFlowOrigin = hostPermissionsForOrigin;
     core.isOriginAvailableForProfile = isOriginAvailableForProfile;
@@ -590,6 +615,7 @@
             SPONSORBLOCK_MIRROR_ORIGIN,
             SPONSORBLOCK_ALLOWED_ORIGINS,
             normalizeSponsorBlockOrigin,
+            retireSponsorBlockMirror,
             getSponsorBlockApiOrigins,
             isOriginAvailableForProfile
         };

@@ -41,10 +41,10 @@ test('safe-store profile payload fits current storage.sync quotas', () => {
     // Retiring Buffer / Preload drops its toggle, target and their two
     // allowlist entries: -126 bytes.
     // The opt-in look (#52) flips 18 defaults and adds two presets: +15 bytes.
-    assert.equal(assessment.totalBytes, 7054);
+    assert.equal(assessment.totalBytes, 7050);
     assert.equal(assessment.itemCount, 1);
     assert.equal(assessment.largestItem.key, STORAGE_KEYS.settings);
-    assert.equal(assessment.largestItem.bytes, 7054);
+    assert.equal(assessment.largestItem.bytes, 7050);
     assert.ok(assessment.totalBytes < SYNC_QUOTA.totalBytes);
     assert.ok(assessment.largestItem.bytes < SYNC_QUOTA.bytesPerItem);
     assert.equal(assessment.ok, true);
@@ -159,7 +159,7 @@ test('typical local payload is not storage.sync eligible', () => {
     // Restore Deleted Video Titles adds 27 for its toggle, off by default.
     // Stop Shorts Looping, Hide Shorts Shop Stickers, and Hide Recommendation
     // "New" Badges add 89 bytes for their three default-off toggles.
-    assert.equal(assessment.totalBytes, 187097);
+    assert.equal(assessment.totalBytes, 187093);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

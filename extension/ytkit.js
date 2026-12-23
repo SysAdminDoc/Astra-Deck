@@ -4935,7 +4935,7 @@ const STORAGE_KEYS = Object.freeze({
             daCacheTTL: '4',
             sponsorBlock: true,
             sponsorBlockBaseUrl: 'https://sponsor.ajay.app',
-            sponsorBlockMirrorUrl: 'https://sponsorblock.kavin.rocks',
+            sponsorBlockMirrorUrl: 'https://api.sponsor.ajay.app',
             sbCat_sponsor: true,
             sbCat_intro: true,
             sbCat_outro: true,
@@ -5346,7 +5346,11 @@ const STORAGE_KEYS = Object.freeze({
             // default, so switching provider sent it to the wrong service, and
             // the model itself is being switched off. Empty now means "this
             // provider's current model". A name the user typed is kept.
-            13: (s) => globalThis.YTKitCore?.retireDefaultAiModel?.(s) || s,
+            13: (s) => {
+                globalThis.YTKitCore?.retireDefaultAiModel?.(s);
+                globalThis.YTKitCore?.retireSponsorBlockMirror?.(s);
+                return s;
+            },
         },
 
         _normalizeVersion(value) {
@@ -30513,7 +30517,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         }),
         // SponsorBlock category sub-features
         { id: 'sponsorBlockBaseUrl', name: t('feature_sponsorBlockBaseUrl_name', 'SponsorBlock API Host'), description: t('feature_sponsorBlockBaseUrl_desc', 'Choose the primary HTTPS host used by SponsorBlock and DeArrow.'), group: 'Content', icon: 'globe', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')}], init(){}, destroy(){} },
-        { id: 'sponsorBlockMirrorUrl', name: t('feature_sponsorBlockMirrorUrl_name', 'SponsorBlock Fallback Host'), description: t('feature_sponsorBlockMirrorUrl_desc', 'Try this approved mirror once when the primary API host fails.'), group: 'Content', icon: 'git-branch', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')},{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'',label:t('feature_sponsorBlockDisabled_label', 'Disabled')}], init(){}, destroy(){} },
+        { id: 'sponsorBlockMirrorUrl', name: t('feature_sponsorBlockMirrorUrl_name', 'SponsorBlock Fallback Host'), description: t('feature_sponsorBlockMirrorUrl_desc', 'Try this approved mirror once when the primary API host fails.'), group: 'Content', icon: 'git-branch', isSubFeature: true, parentId: 'sponsorBlock', type: 'select', options: [{value:'https://api.sponsor.ajay.app',label:t('feature_sponsorBlockDirectApiHost_label', 'Direct API (api.sponsor.ajay.app)')},{value:'https://sponsor.ajay.app',label:t('feature_sponsorBlockCanonicalHost_label', 'Canonical (sponsor.ajay.app)')},{value:'https://sponsorblock.kavin.rocks',label:t('feature_sponsorBlockMirrorHost_label', 'Mirror (sponsorblock.kavin.rocks)')},{value:'',label:t('feature_sponsorBlockDisabled_label', 'Disabled')}], init(){}, destroy(){} },
         { id: 'sbCat_sponsor', name: t('feature_sbCat_sponsor_name', 'Skip Sponsors'), description: t('feature_sbCat_sponsor_desc', 'Paid promotions and sponsorship segments'), group: 'Content', icon: 'dollar-sign', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
         { id: 'sbCat_intro', name: t('feature_sbCat_intro_name', 'Skip Intros'), description: t('feature_sbCat_intro_desc', 'Intro animations and branding'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
         { id: 'sbCat_outro', name: t('feature_sbCat_outro_name', 'Skip Outros'), description: t('feature_sbCat_outro_desc', 'Endcards and outro sequences'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },

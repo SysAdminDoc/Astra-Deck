@@ -14624,7 +14624,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "daCacheTTL", category: "enrichment", type: "string", defaultValue: "4", enum: Object.freeze(["0","1","4","12","24","72"]), risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "sponsorBlock", category: "enrichment", type: "boolean", defaultValue: true, risk: "api", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "sponsorBlockBaseUrl", category: "enrichment", type: "string", defaultValue: "https://sponsor.ajay.app", enum: Object.freeze(["https://sponsor.ajay.app", "https://api.sponsor.ajay.app", "https://sponsorblock.kavin.rocks"]), risk: "api", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.57.0", labelKey: "SponsorBlock API host", descriptionKey: "Primary HTTPS host used by SponsorBlock and DeArrow." }),
-	Object.freeze({ key: "sponsorBlockMirrorUrl", category: "enrichment", type: "string", defaultValue: "https://sponsorblock.kavin.rocks", enum: Object.freeze(["", "https://sponsor.ajay.app", "https://api.sponsor.ajay.app", "https://sponsorblock.kavin.rocks"]), risk: "api", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.57.0", labelKey: "SponsorBlock fallback host", descriptionKey: "Approved HTTPS mirror tried once when the primary API host fails." }),
+	Object.freeze({ key: "sponsorBlockMirrorUrl", category: "enrichment", type: "string", defaultValue: "https://api.sponsor.ajay.app", enum: Object.freeze(["", "https://sponsor.ajay.app", "https://api.sponsor.ajay.app", "https://sponsorblock.kavin.rocks"]), risk: "api", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.57.0", labelKey: "SponsorBlock fallback host", descriptionKey: "Approved HTTPS mirror tried once when the primary API host fails." }),
 	Object.freeze({ key: "sbCat_sponsor", category: "enrichment", type: "boolean", defaultValue: true, risk: "api", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "sbCat_intro", category: "enrichment", type: "boolean", defaultValue: true, risk: "api", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "sbCat_outro", category: "enrichment", type: "boolean", defaultValue: true, risk: "api", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -20095,8 +20095,26 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 	function getSponsorBlockApiOrigins(settings = {}) {
 		const primary = normalizeSponsorBlockOrigin(settings.sponsorBlockBaseUrl)
 			|| SPONSORBLOCK_CANONICAL_ORIGIN;
-		const mirror = normalizeSponsorBlockOrigin(settings.sponsorBlockMirrorUrl);
+		let mirror = normalizeSponsorBlockOrigin(settings.sponsorBlockMirrorUrl);
+		if (mirror === primary) mirror = otherOfficialSponsorBlockHost(primary);
 		return Array.from(new Set([primary, mirror].filter(Boolean)));
+	}
+	function otherOfficialSponsorBlockHost(origin) {
+		return origin === SPONSORBLOCK_DIRECT_API_ORIGIN
+			? SPONSORBLOCK_CANONICAL_ORIGIN
+			: SPONSORBLOCK_DIRECT_API_ORIGIN;
+	}
+	function retireSponsorBlockMirror(settings) {
+		if (!settings || typeof settings !== 'object') return settings;
+		if (normalizeSponsorBlockOrigin(settings.sponsorBlockBaseUrl) === SPONSORBLOCK_MIRROR_ORIGIN) {
+			settings.sponsorBlockBaseUrl = SPONSORBLOCK_CANONICAL_ORIGIN;
+		}
+		if (normalizeSponsorBlockOrigin(settings.sponsorBlockMirrorUrl) === SPONSORBLOCK_MIRROR_ORIGIN) {
+			settings.sponsorBlockMirrorUrl = otherOfficialSponsorBlockHost(
+				normalizeSponsorBlockOrigin(settings.sponsorBlockBaseUrl) || SPONSORBLOCK_CANONICAL_ORIGIN
+			);
+		}
+		return settings;
 	}
 	let companionPorts = core.companionPorts || null;
 	if (!companionPorts && typeof module !== 'undefined' && module.exports
@@ -20168,7 +20186,7 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: SPONSORBLOCK_MIRROR_ORIGIN,
-			purpose: 'Configured SponsorBlock/DeArrow API failover mirror.',
+			purpose: 'SponsorBlock/DeArrow community mirror, contacted only when picked in settings.',
 			requiredByFeatures: ['sponsorBlock', 'deArrow'],
 			credentialsPolicy: 'no-cookies',
 			profile: 'store-safe',
@@ -20494,6 +20512,7 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 	core.SPONSORBLOCK_MIRROR_ORIGIN = SPONSORBLOCK_MIRROR_ORIGIN;
 	core.SPONSORBLOCK_ALLOWED_ORIGINS = SPONSORBLOCK_ALLOWED_ORIGINS;
 	core.normalizeSponsorBlockOrigin = normalizeSponsorBlockOrigin;
+	core.retireSponsorBlockMirror = retireSponsorBlockMirror;
 	core.getSponsorBlockApiOrigins = getSponsorBlockApiOrigins;
 	core.hostPermissionsForDataFlowOrigin = hostPermissionsForOrigin;
 	core.isOriginAvailableForProfile = isOriginAvailableForProfile;
@@ -20513,6 +20532,7 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 			SPONSORBLOCK_MIRROR_ORIGIN,
 			SPONSORBLOCK_ALLOWED_ORIGINS,
 			normalizeSponsorBlockOrigin,
+			retireSponsorBlockMirror,
 			getSponsorBlockApiOrigins,
 			isOriginAvailableForProfile
 		};

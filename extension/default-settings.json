@@ -341,7 +341,7 @@
   "daCacheTTL": "4",
   "sponsorBlock": true,
   "sponsorBlockBaseUrl": "https://sponsor.ajay.app",
-  "sponsorBlockMirrorUrl": "https://sponsorblock.kavin.rocks",
+  "sponsorBlockMirrorUrl": "https://api.sponsor.ajay.app",
   "sbCat_sponsor": true,
   "sbCat_intro": true,
   "sbCat_outro": true,

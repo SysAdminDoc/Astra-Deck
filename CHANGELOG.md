@@ -57,6 +57,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Reddit Search Link (it was Reddit Comments) works. Reddit stopped answering the panel's requests, so everyone saw a message about a rejected key. It's now one button above the comments that opens Reddit's search for the video in a new tab. Astra no longer asks for access to Reddit.
 - Color themes and OLED Black reach the whole page again: the background, video titles, descriptions, links and buttons. YouTube renamed its colors, so a theme only reached the masthead and sidebar.
 - Astra's text on YouTube's dark pages is light again where that same rename had turned it nearly black, such as the live delay readout and channel handles.
+- SponsorBlock and DeArrow recover when their main server is down. The backup they tried had stopped answering, so skips and titles waited out a second timeout for nothing. The backup is now SponsorBlock's own second server, and saved settings that named the old one switch over.
 
 ## [4.114.0] (2026-12-21)
 
