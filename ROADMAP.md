@@ -36,9 +36,3 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Each is confirmed unused across `extension/`, `userscript/` and `tests/`, then removed.
   Complexity: S
 
-- [ ] P3: Update the store checklist and the Deno steps
-  Why: Both will be wrong within a year.
-  Evidence: Chrome's 2026-12-16 post changes the Privacy form and ends API v1 on 2027-06-30 (`docs/cws-submission-checklist.md:321-351`). `yt-dlp` issue 17799 tracks Deno's end, and `README.md:360-376` gives two different Node versions.
-  Touches: `docs/cws-submission-checklist.md`, `README.md`, the companion's runtime text.
-  Acceptance: The checklist covers the new categories, the required policy URL and API v2. The README names one Node version and says which runtimes stay supported.
-  Complexity: S

@@ -344,13 +344,22 @@ Entry 2 resource paths:
 
 ## 2. Privacy policy
 
-CWS now requires a privacy policy URL on the listing page when the
-extension uses any of the "sensitive permissions" (downloads, cookies,
-tabs, webRequest, host_permissions for non-self origins). The policy
-must use Google's standardized vocabulary to declare data categories.
+Chrome is changing the dashboard's Privacy section in January 2027
+([announcement, 2026-12-16](https://developer.chrome.com/blog/cws-updates-dec-2026)).
+After a four-week transition, every new item and every update needs a
+privacy policy URL, even one that collects nothing. Every update also has to
+tick either "I do not collect any user data" or at least one data category.
+Google emails the exact dates to developers who'd be blocked.
 
 - [ ] Privacy policy hosted at a stable URL (CWS will reject if the
-      URL returns 404 during review).
+      URL returns 404 during review). It's required on every update now,
+      not just when a sensitive permission is listed.
+- [ ] Leave "I do not collect any user data" unticked. Astra Deck declares the
+      categories below.
+- [ ] Use the new "Other user data" category only if a feature sends
+      something off the device that none of the categories covers. Say what
+      in its box and in [docs/privacy-policy.md](privacy-policy.md) at the
+      same time.
 - [ ] Tracked source for that policy is
       [docs/privacy-policy.md](privacy-policy.md); publish that content at the
       project homepage or another maintainer-controlled stable URL before
@@ -371,7 +380,9 @@ must use Google's standardized vocabulary to declare data categories.
   - **Health info**, N/A.
   - **Location**, N/A.
   - **Web history**, YouTube watch history mirror in
-    `chrome.storage.local` for the watch-history-tracking feature.
+    `chrome.storage.local` for the watch-history-tracking feature, and the
+    video IDs SponsorBlock, DeArrow and Return YouTube Dislike look up
+    (sent to those services, as the privacy policy says).
   - **User activity**, Watch time tracker, resume playback, hidden
     videos / blocked channels lists. All local-only.
   - **Website content**, Comment text for the comment-search and
@@ -454,6 +465,11 @@ staged runtime graph does not contain `features/download-ui/index.js`.
 
 ## 5. Post-submission
 
+- [ ] Uploads go through the dashboard by hand; nothing in this repo calls
+      the Chrome Web Store API. A script that does must use API v2. API v1
+      needs an `acknowledgeDeprecation` parameter from 2027-04-06 and shuts
+      down on 2027-06-30
+      ([migration guide](https://developer.chrome.com/docs/webstore/api/migration)).
 - [ ] Track review status weekly. CWS doesn't notify on hold; the only
       signal is the dashboard.
 - [ ] If rejected: read the rejection email carefully, the specific
