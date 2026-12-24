@@ -14,17 +14,9 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: each surface captured headless in light and dark (default, hover, focus, disabled, empty, error), with what's wrong fixed. `scripts/probe-light-surfaces.js` already reads hovered rows in both themes.
   Complexity: M
 
-- [ ] P3: Import settings from other YouTube extensions
-  Why: UnTrap users are leaving over price and rebuild everything by hand.
-  Evidence: 32 of its 50 newest low-star Firefox reviews mention paying. Astra reads only its own, BlockTube and ChannelSieve files. Export formats of the others haven't been checked.
-  Touches: `extension/popup.js:4173`, a new mapping module, fixtures made from real exports, 11 locales.
-  Acceptance: Export files made with real installs of Unhook, UnTrap, ImprovedTube and Control Panel are the fixtures. Each supported file shows a preview of what maps and what doesn't, then applies with undo. A tool with no export is named in the docs.
-  Complexity: L
-
-- [ ] P3: Run the userscript smoke test in a Chromium browser too
-  Why: Chromium has its own permission switch and load timing for userscripts, and the smoke test never runs there.
-  Evidence: `README.md:129`. `scripts/userscript-manager-fixtures.json:8,21` pins older managers than users run.
-  Touches: `scripts/smoke-userscript-managers.js`, `scripts/userscript-manager-fixtures.json`, `README.md`.
-  Acceptance: The script installs and starts in Tampermonkey on Chromium with the switch on, both managers are on current stable versions, and "Tested with" matches.
+- [ ] P3: Read UnTrap, ImprovedTube and Control Panel exports in the in-page settings panel too
+  Why: the popup reads them since 2026-12-24 (`extension/popup/foreign-settings-import.js`), but userscript installs have no popup, so those users still rebuild by hand. INSTALL.md says the panel doesn't read them yet.
+  Touches: `importAllSettingsDetailed` in `extension/ytkit.js:6100`, which already branches for BlockTube files. Load the same mapping module there (it's popup-only today) and reuse its preview text, then the panel's existing undo.
+  Acceptance: the three fixtures in `tests/fixtures/foreign-exports/` import from the in-page panel in Tampermonkey with the same carried and unmatched lists as the popup, and undo restores the old settings.
   Complexity: M
 
