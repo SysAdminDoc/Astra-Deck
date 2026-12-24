@@ -141,7 +141,11 @@ const CHROME_STUB = `'use strict';
         return out;
     };
     const settle = (value, cb) => {
-        if (typeof cb === 'function') { cb(value); return undefined; }
+        if (typeof cb === 'function') {
+            if (value && typeof value.then === 'function') { value.then(cb); return undefined; }
+            cb(value);
+            return undefined;
+        }
         return Promise.resolve(value);
     };
     const clone = (value) => value === undefined
@@ -209,6 +213,24 @@ const CHROME_STUB = `'use strict';
                 pauseUntil: null,
                 pauseDurationMs: 15 * 60 * 1000
             };
+        }
+        if (message?.type === 'YTKIT_GET_LOCALE_MESSAGES') {
+            // The page asks the worker for a language file (a content script
+            // can't fetch _locales). Answer the way background.js does, from
+            // the staged copy, so a locale lane renders that locale.
+            return fetch(new URL('_locales/' + message.locale + '/messages.json', document.baseURI).href)
+                .then((response) => {
+                    if (!response.ok) throw new Error('Language file returned HTTP ' + response.status + '.');
+                    return response.json();
+                })
+                .then((raw) => {
+                    const messages = {};
+                    for (const [key, entry] of Object.entries(raw)) {
+                        if (typeof entry?.message === 'string') messages[key] = entry.message;
+                    }
+                    return { ok: true, messages };
+                })
+                .catch((error) => ({ ok: false, error: error?.message || 'The language file could not be read.' }));
         }
         return {};
     };
