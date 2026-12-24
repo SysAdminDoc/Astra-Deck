@@ -69,7 +69,16 @@ async function waitForExpression(client, expression, timeoutMs, label) {
         }
         await sleep(250);
     }
-    throw new Error(`Timed out waiting for ${label}${lastError ? ` (${lastError.message})` : ''}`);
+    // Say what was on screen: a consent or bot-check page reads very
+    // differently from a watch page that never moved.
+    const page = await evaluate(client, `({
+        url: location.href,
+        title: document.title,
+        ytdApp: !!document.querySelector('ytd-app'),
+        watchVideoId: document.querySelector('ytd-watch-flexy')?.getAttribute('video-id') || null
+    })`).catch(() => null);
+    throw new Error(`Timed out waiting for ${label}${lastError ? ` (${lastError.message})` : ''}`
+        + (page ? ` page=${JSON.stringify(page)}` : ''));
 }
 
 // Installed before the document exists, so it sees the token arrive and
@@ -228,7 +237,12 @@ async function runCandidate(candidate, stageDir, options) {
         }
 
         // Overhear the next navigate from an ordinary page listener, then
-        // take YouTube's own in-app route to the second video.
+        // take YouTube's own in-app route to the second video. The codec
+        // attribute lands at document_start, long before YouTube's app
+        // handles yt-navigate, so wait for the watch page it rendered.
+        await waitForExpression(client,
+            `document.querySelector('ytd-watch-flexy')?.getAttribute('video-id') === '${FIRST_VIDEO_ID}'`,
+            options.timeoutMs, 'YouTube to render the first watch page');
         await evaluate(client, `(() => {
             window.__astraBridgeSmokeHeard = [];
             window.addEventListener('ytkit-bridge-navigate', (event) => {
