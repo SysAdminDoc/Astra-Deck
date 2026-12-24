@@ -5268,9 +5268,6 @@
   "feature_sponsorBlockDisabled_label": {
     "message": "Deaktiviert"
   },
-  "feature_sponsorBlockMirrorHost_label": {
-    "message": "Spiegel (sponsorblock.kavin.rocks)"
-  },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "Ein zweiter Server, der einmal versucht wird, wenn der erste nicht antwortet."
   },

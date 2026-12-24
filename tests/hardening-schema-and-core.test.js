@@ -1083,13 +1083,14 @@ test('v4.10.0 data-flow catalogue enumerates every external origin', () => {
     }
 });
 
-test('SponsorBlock API origins accept only the canonical host and approved HTTPS mirror', () => {
+test('SponsorBlock API origins accept only the two official HTTPS hosts', () => {
     const core = loadDataFlowModule();
     assert.equal(core.normalizeSponsorBlockOrigin('https://sponsor.ajay.app'),
         'https://sponsor.ajay.app');
-    assert.equal(core.normalizeSponsorBlockOrigin('https://sponsorblock.kavin.rocks/'),
-        'https://sponsorblock.kavin.rocks');
+    assert.equal(core.normalizeSponsorBlockOrigin('https://api.sponsor.ajay.app/'),
+        'https://api.sponsor.ajay.app');
     for (const invalid of [
+        'https://sponsorblock.kavin.rocks',
         'http://sponsor.ajay.app',
         'https://sponsor.ajay.app/api',
         'https://sponsor.ajay.app/?x=1',
@@ -1100,10 +1101,10 @@ test('SponsorBlock API origins accept only the canonical host and approved HTTPS
     }
     assert.deepEqual(core.getSponsorBlockApiOrigins({
         sponsorBlockBaseUrl: 'https://sponsor.ajay.app',
-        sponsorBlockMirrorUrl: 'https://sponsorblock.kavin.rocks'
+        sponsorBlockMirrorUrl: 'https://api.sponsor.ajay.app'
     }), [
         'https://sponsor.ajay.app',
-        'https://sponsorblock.kavin.rocks'
+        'https://api.sponsor.ajay.app'
     ]);
     assert.deepEqual(core.getSponsorBlockApiOrigins({
         sponsorBlockBaseUrl: 'https://evil.example',

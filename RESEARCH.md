@@ -66,7 +66,7 @@ A near-empty tracker with this many live breakages is itself a finding. Nothing 
 - `redirectShorts` (`extension/ytkit.js:12191-12225`, on by default) replaces the address with no memory of the last redirect. YouTube answered 13 of 129 signed-out `/watch` requests for Shorts with a 303 back to `/shorts/`. With every request forced to bounce, the page looped for the full 35-second test. **Verified**.
 - `extension/core/credential-vault.js:24` points Gemini at `gemini-2.0-flash`, shut down 2026-06-01. `gpt-4o-mini`, the default model name, shuts down 2027-01-14. `_callLLM` (`extension/ytkit.js:34207-34247`) sends that name to Anthropic and Ollama too, sends a token field GPT-6 refuses, and reads only the first content block, which on current Claude models can be a thinking block. **Verified** in code and provider docs. No call was made with a real key, so the exact error text **needs live validation**.
 - `redditComments` (`extension/ytkit.js:33040-33090`) fetches a Reddit endpoint that returns 403 to signed-out requests, the only kind the extension sends. `extension/core/failure-copy.js:112` then tells the user to check a key the feature doesn't have. **Verified** in the running extension.
-- `https://sponsorblock.kavin.rocks`, the default failover host, timed out on every try on 2026-12-22. `api.sponsor.ajay.app` answered each time. **Verified** for one day.
+- `https://sponsorblock.kavin.rocks`, the old failover host, timed out on 2026-12-22, 2026-12-23 and 2026-12-24 while `api.sponsor.ajay.app` answered each time. It's now gone from the host choices, the manifest and the CSP. **Verified** on three days.
 
 **Promised but not connected** (all **Verified** in code)
 

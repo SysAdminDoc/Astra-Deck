@@ -2736,7 +2736,7 @@ test('extension manifest CSP scopes connect-src to documented host_permissions',
         'https://youtu.be',
         'https://i.ytimg.com',
         'https://sponsor.ajay.app',
-        'https://sponsorblock.kavin.rocks',
+        'https://api.sponsor.ajay.app',
         'https://returnyoutubedislikeapi.com',
         'https://api.openai.com',
         'https://api.anthropic.com',
@@ -2877,8 +2877,8 @@ test('build-extension emits distinct store-safe, chromium-store, and github-full
         'store-safe CSP must keep optional thumbnail host connect-src eligible');
     assert.ok(cspAllowsConnect(storeCsp, 'https://sponsor.ajay.app'),
         'store-safe CSP must keep optional SponsorBlock/DeArrow host connect-src eligible');
-    assert.ok(cspAllowsConnect(storeCsp, 'https://sponsorblock.kavin.rocks'),
-        'store-safe CSP must keep optional SponsorBlock mirror connect-src eligible');
+    assert.ok(cspAllowsConnect(storeCsp, 'https://api.sponsor.ajay.app'),
+        'store-safe CSP must keep the SponsorBlock direct API host connect-src eligible');
     assert.ok(cspAllowsConnect(storeCsp, 'https://returnyoutubedislikeapi.com'),
         'store-safe CSP must keep optional RYD host connect-src eligible');
     assert.ok(cspAllowsConnect(fullCsp, 'https://api.openai.com'),
@@ -3219,7 +3219,7 @@ test('privacy, permission, setup and intake docs match the origin catalogue and 
     }
     const sponsorRow = policy.split('\n').find((line) => line.startsWith('| SponsorBlock / DeArrow'));
     assert.match(sponsorRow, /Both are on by default/, 'the policy must not imply SponsorBlock and DeArrow are opt-in');
-    // The mirror (sponsorblock.kavin.rocks) has its own grant, so naming one host undersells it.
+    // api.sponsor.ajay.app has its own grant, so naming one host undersells it.
     assert.match(sponsorRow, /grant access to the SponsorBlock host/);
 
     // The companion row belongs to its own table, introduced by the profiles that carry it.

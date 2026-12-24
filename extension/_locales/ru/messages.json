@@ -5268,9 +5268,6 @@
   "feature_sponsorBlockDisabled_label": {
     "message": "Отключено"
   },
-  "feature_sponsorBlockMirrorHost_label": {
-    "message": "Зеркало (sponsorblock.kavin.rocks)"
-  },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "Второй сервер, к которому Astra обращается один раз, если основной не отвечает."
   },

@@ -9,8 +9,7 @@
 
     const SPONSORBLOCK_API_FALLBACK_ORIGINS = Object.freeze([
         'https://sponsor.ajay.app',
-        'https://api.sponsor.ajay.app',
-        'https://sponsorblock.kavin.rocks'
+        'https://api.sponsor.ajay.app'
     ]);
 
     const ANTI_ADBLOCK_SIGNAL_RULES = Object.freeze([

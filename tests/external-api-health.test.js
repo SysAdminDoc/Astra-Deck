@@ -147,10 +147,10 @@ test('external API health records the host that answered or failed', () => {
     const health = core.createExternalApiHealth({ now: () => 5000 });
 
     const success = health.recordSuccess('sponsorBlock', {
-        host: 'https://sponsorblock.kavin.rocks',
+        host: 'https://api.sponsor.ajay.app',
         fallbackState: 'mirror'
     });
-    assert.equal(success.lastHost, 'https://sponsorblock.kavin.rocks');
+    assert.equal(success.lastHost, 'https://api.sponsor.ajay.app');
     assert.equal(success.fallbackState, 'mirror');
 
     const failure = health.recordFailure('deArrow', new Error('offline'), {
@@ -353,7 +353,7 @@ test('DeArrow retries a failed primary API host through the configured mirror', 
             settings: {
                 daCacheTTL: '4',
                 sponsorBlockBaseUrl: 'https://sponsor.ajay.app',
-                sponsorBlockMirrorUrl: 'https://sponsorblock.kavin.rocks'
+                sponsorBlockMirrorUrl: 'https://api.sponsor.ajay.app'
             }
         },
         extensionFetchJson: async (request) => {
@@ -373,9 +373,9 @@ test('DeArrow retries a failed primary API host through the configured mirror', 
 
     assert.deepEqual(result.titles, []);
     assert.match(calls[0].url, /^https:\/\/sponsor\.ajay\.app\/api\/branding/);
-    assert.match(calls[1].url, /^https:\/\/sponsorblock\.kavin\.rocks\/api\/branding/);
+    assert.match(calls[1].url, /^https:\/\/api\.sponsor\.ajay\.app\/api\/branding/);
     const success = health.find(([id]) => id === 'deArrow');
-    assert.equal(success[1].host, 'https://sponsorblock.kavin.rocks');
+    assert.equal(success[1].host, 'https://api.sponsor.ajay.app');
     assert.equal(success[1].fallbackState, 'mirror');
 });
 
@@ -437,7 +437,7 @@ test('SponsorBlock treats HTTP 404 as an empty segment list, not a failure', asy
             settings: {
                 sbCat_sponsor: true,
                 sponsorBlockBaseUrl: 'https://sponsor.ajay.app',
-                sponsorBlockMirrorUrl: 'https://sponsorblock.kavin.rocks'
+                sponsorBlockMirrorUrl: 'https://api.sponsor.ajay.app'
             }
         },
         storageReadJSON: (_key, fallback) => fallback,
@@ -479,7 +479,7 @@ test('SponsorBlock still fails over and reports when a host genuinely errors', a
             settings: {
                 sbCat_sponsor: true,
                 sponsorBlockBaseUrl: 'https://sponsor.ajay.app',
-                sponsorBlockMirrorUrl: 'https://sponsorblock.kavin.rocks'
+                sponsorBlockMirrorUrl: 'https://api.sponsor.ajay.app'
             }
         },
         storageReadJSON: (_key, fallback) => fallback,

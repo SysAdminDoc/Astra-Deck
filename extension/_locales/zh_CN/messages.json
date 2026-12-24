@@ -5268,9 +5268,6 @@
   "feature_sponsorBlockDisabled_label": {
     "message": "已禁用"
   },
-  "feature_sponsorBlockMirrorHost_label": {
-    "message": "镜像（sponsorblock.kavin.rocks）"
-  },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "主服务器没有响应时尝试一次的备用服务器。"
   },

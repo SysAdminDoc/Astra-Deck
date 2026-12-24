@@ -26443,8 +26443,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 	'use strict';
 	const SPONSORBLOCK_API_FALLBACK_ORIGINS = Object.freeze([
 		'https://sponsor.ajay.app',
-		'https://api.sponsor.ajay.app',
-		'https://sponsorblock.kavin.rocks'
+		'https://api.sponsor.ajay.app'
 	]);
 	const ANTI_ADBLOCK_SIGNAL_RULES = Object.freeze([
 		Object.freeze({
@@ -27531,8 +27530,7 @@ __astraDeckRegistry["features/dearrow/index.js"] = function (globalThis, self, w
 	'use strict';
 	const SPONSORBLOCK_API_FALLBACK_ORIGINS = Object.freeze([
 		'https://sponsor.ajay.app',
-		'https://api.sponsor.ajay.app',
-		'https://sponsorblock.kavin.rocks'
+		'https://api.sponsor.ajay.app'
 	]);
 	const DEARROW_THUMB_API = 'https://dearrow-thumb.ajay.app/api/v1/getThumbnail';
 	const YOUTUBE_STILLS = Object.freeze({ start: 'hq1', middle: 'hq2', end: 'hq3' });

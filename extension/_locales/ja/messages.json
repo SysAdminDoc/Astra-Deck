@@ -5268,9 +5268,6 @@
   "feature_sponsorBlockDisabled_label": {
     "message": "無効"
   },
-  "feature_sponsorBlockMirrorHost_label": {
-    "message": "ミラー（sponsorblock.kavin.rocks）"
-  },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "メインのサーバーが応答しないときに一度だけ試す、予備のサーバーです。"
   },

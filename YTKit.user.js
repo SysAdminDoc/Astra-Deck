@@ -40,7 +40,6 @@
 // @connect      i.ytimg.com
 // @connect      sponsor.ajay.app
 // @connect      api.sponsor.ajay.app
-// @connect      sponsorblock.kavin.rocks
 // @connect      returnyoutubedislikeapi.com
 // @connect      raw.githubusercontent.com
 // @connect      127.0.0.1
@@ -117,7 +116,6 @@ const ASTRA_DECK_BUILD = {
 			"https://i.ytimg.com/*",
 			"https://sponsor.ajay.app/*",
 			"https://api.sponsor.ajay.app/*",
-			"https://sponsorblock.kavin.rocks/*",
 			"https://returnyoutubedislikeapi.com/*",
 			"https://raw.githubusercontent.com/*",
 			"http://127.0.0.1:11434/*",
@@ -157,7 +155,6 @@ const ASTRA_DECK_BUILD = {
 		"https://i.ytimg.com/*",
 		"https://sponsor.ajay.app/*",
 		"https://api.sponsor.ajay.app/*",
-		"https://sponsorblock.kavin.rocks/*",
 		"https://returnyoutubedislikeapi.com/*",
 		"https://raw.githubusercontent.com/*",
 		"http://127.0.0.1:11434/*",
@@ -2298,7 +2295,6 @@ const ASTRA_DECK_BUILD = {
 		"feature_sponsorBlockCanonicalHost_label": "Canonical (sponsor.ajay.app)",
 		"feature_sponsorBlockDirectApiHost_label": "Direct API (api.sponsor.ajay.app)",
 		"feature_sponsorBlockDisabled_label": "Disabled",
-		"feature_sponsorBlockMirrorHost_label": "Mirror (sponsorblock.kavin.rocks)",
 		"feature_sponsorBlockMirrorUrl_desc": "A second server to try once when the main one doesn't answer.",
 		"feature_sponsorBlockMirrorUrl_name": "SponsorBlock Fallback Host",
 		"feature_sponsorBlock_desc": "Automatically skip sponsored segments, intros, outros, and other non-content sections using SponsorBlock data licensed under CC BY-NC-SA 4.0. Click a segment on the progress bar to watch it instead.",

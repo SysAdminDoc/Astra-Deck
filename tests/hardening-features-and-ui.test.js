@@ -160,8 +160,8 @@ test('store-safe manifest makes SponsorBlock and DeArrow a runtime optional host
         'store-safe manifest must declare the SponsorBlock/DeArrow API as runtime optional'
     );
     assert.ok(
-        (manifest.optional_host_permissions || []).includes('https://sponsorblock.kavin.rocks/*'),
-        'store-safe manifest must declare the SponsorBlock mirror as runtime optional'
+        !JSON.stringify(manifest).includes('sponsorblock.kavin.rocks'),
+        'the retired SponsorBlock mirror must not be asked for or allowed by the CSP'
     );
     const csp = manifest.content_security_policy?.extension_pages || '';
     assert.ok(
@@ -169,8 +169,8 @@ test('store-safe manifest makes SponsorBlock and DeArrow a runtime optional host
         'CSP connect-src must include the SponsorBlock/DeArrow API'
     );
     assert.ok(
-        cspAllowsConnect(csp, 'https://sponsorblock.kavin.rocks'),
-        'CSP connect-src must include the SponsorBlock mirror'
+        cspAllowsConnect(csp, 'https://api.sponsor.ajay.app'),
+        'CSP connect-src must include the SponsorBlock direct API host'
     );
 });
 

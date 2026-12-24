@@ -53,11 +53,13 @@
     // per-origin prompt, and the public-host denylist in
     // core/remote-list-scope.js. Nothing else may follow that pattern without
     // the same three gates.
-    const SPONSORBLOCK_MIRROR_ORIGIN = 'https://sponsorblock.kavin.rocks';
+    // The community mirror stopped answering in December 2026 and is gone from
+    // the host lists, the manifest and the CSP. Its origin stays only so
+    // migration 13 can move a profile that still names it.
+    const RETIRED_SPONSORBLOCK_MIRROR_ORIGIN = 'https://sponsorblock.kavin.rocks';
     const SPONSORBLOCK_ALLOWED_ORIGINS = Object.freeze([
         SPONSORBLOCK_CANONICAL_ORIGIN,
-        SPONSORBLOCK_DIRECT_API_ORIGIN,
-        SPONSORBLOCK_MIRROR_ORIGIN
+        SPONSORBLOCK_DIRECT_API_ORIGIN
     ]);
 
     function normalizeSponsorBlockOrigin(value) {
@@ -94,12 +96,21 @@
     // Settings migration 13 (ytkit.js and popup.js). The community mirror was
     // the default second host and stopped answering in December 2026, so a
     // failed first try waited out a second timeout for nothing.
+    function isRetiredSponsorBlockMirror(value) {
+        if (typeof value !== 'string' || !value.trim()) return false;
+        try {
+            return new URL(value.trim()).origin === RETIRED_SPONSORBLOCK_MIRROR_ORIGIN;
+        } catch (_) {
+            return false;
+        }
+    }
+
     function retireSponsorBlockMirror(settings) {
         if (!settings || typeof settings !== 'object') return settings;
-        if (normalizeSponsorBlockOrigin(settings.sponsorBlockBaseUrl) === SPONSORBLOCK_MIRROR_ORIGIN) {
+        if (isRetiredSponsorBlockMirror(settings.sponsorBlockBaseUrl)) {
             settings.sponsorBlockBaseUrl = SPONSORBLOCK_CANONICAL_ORIGIN;
         }
-        if (normalizeSponsorBlockOrigin(settings.sponsorBlockMirrorUrl) === SPONSORBLOCK_MIRROR_ORIGIN) {
+        if (isRetiredSponsorBlockMirror(settings.sponsorBlockMirrorUrl)) {
             settings.sponsorBlockMirrorUrl = otherOfficialSponsorBlockHost(
                 normalizeSponsorBlockOrigin(settings.sponsorBlockBaseUrl) || SPONSORBLOCK_CANONICAL_ORIGIN
             );
@@ -193,15 +204,6 @@
         Object.freeze({
             origin: SPONSORBLOCK_DIRECT_API_ORIGIN,
             purpose: 'SponsorBlock segments and DeArrow branding API; official direct API endpoint.',
-            requiredByFeatures: ['sponsorBlock', 'deArrow'],
-            credentialsPolicy: 'no-cookies',
-            profile: 'store-safe',
-            hostGrant: 'runtime-optional',
-            riskBand: 'api'
-        }),
-        Object.freeze({
-            origin: SPONSORBLOCK_MIRROR_ORIGIN,
-            purpose: 'SponsorBlock/DeArrow community mirror, contacted only when picked in settings.',
             requiredByFeatures: ['sponsorBlock', 'deArrow'],
             credentialsPolicy: 'no-cookies',
             profile: 'store-safe',
@@ -593,7 +595,6 @@
     core.ORIGIN_CATALOGUE = ORIGIN_CATALOGUE;
     core.PARENT_FEATURE = PARENT_FEATURE;
     core.SPONSORBLOCK_CANONICAL_ORIGIN = SPONSORBLOCK_CANONICAL_ORIGIN;
-    core.SPONSORBLOCK_MIRROR_ORIGIN = SPONSORBLOCK_MIRROR_ORIGIN;
     core.SPONSORBLOCK_ALLOWED_ORIGINS = SPONSORBLOCK_ALLOWED_ORIGINS;
     core.normalizeSponsorBlockOrigin = normalizeSponsorBlockOrigin;
     core.retireSponsorBlockMirror = retireSponsorBlockMirror;
@@ -614,7 +615,6 @@
             ORIGIN_CATALOGUE,
             PARENT_FEATURE,
             SPONSORBLOCK_CANONICAL_ORIGIN,
-            SPONSORBLOCK_MIRROR_ORIGIN,
             SPONSORBLOCK_ALLOWED_ORIGINS,
             normalizeSponsorBlockOrigin,
             retireSponsorBlockMirror,

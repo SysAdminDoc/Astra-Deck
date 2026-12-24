@@ -145,7 +145,7 @@ test('SponsorBlock retries a failed primary API host through the validated mirro
                 settings: {
                     sbCat_sponsor: true,
                     sponsorBlockBaseUrl: 'https://sponsor.ajay.app',
-                    sponsorBlockMirrorUrl: 'https://sponsorblock.kavin.rocks'
+                    sponsorBlockMirrorUrl: 'https://api.sponsor.ajay.app'
                 }
             },
             storageReadJSON: () => ({}),
@@ -171,9 +171,9 @@ test('SponsorBlock retries a failed primary API host through the validated mirro
 
         assert.equal(segments.length, 1);
         assert.match(calls[0].url, /^https:\/\/sponsor\.ajay\.app\/api\/skipSegments\//);
-        assert.match(calls[1].url, /^https:\/\/sponsorblock\.kavin\.rocks\/api\/skipSegments\//);
+        assert.match(calls[1].url, /^https:\/\/api\.sponsor\.ajay\.app\/api\/skipSegments\//);
         const success = health.find(([id]) => id === 'sponsorBlock');
-        assert.equal(success[1].host, 'https://sponsorblock.kavin.rocks');
+        assert.equal(success[1].host, 'https://api.sponsor.ajay.app');
         assert.equal(success[1].fallbackState, 'mirror');
     } finally {
         if (!originalCrypto) delete globalThis.crypto;

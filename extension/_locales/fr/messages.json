@@ -5268,9 +5268,6 @@
   "feature_sponsorBlockDisabled_label": {
     "message": "Désactivé"
   },
-  "feature_sponsorBlockMirrorHost_label": {
-    "message": "Miroir (sponsorblock.kavin.rocks)"
-  },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "Un second serveur, essayé une fois quand le principal ne répond pas."
   },

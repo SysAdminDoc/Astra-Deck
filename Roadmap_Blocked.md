@@ -428,10 +428,3 @@ Retested 2026-10-31: the manager smoke passes on Tampermonkey 5.5.0 and Violentm
   Blocker: `.auth/` has zero cookies and the hard rule keeps automated account-touching tests off Matt's personal profile; live NVDA speech verification requires a human at a screen reader.
   Recommendation: Sign a throwaway Google test account into `.auth/` once to verify all signed-in items in one session, and run the NVDA checklist in `docs/screen-reader-evidence.json` during the next release readiness pass.
   Acceptance: Signed-in surfaces render cleanly in dark and light themes without unintended avatar/badge hiding, and `docs/screen-reader-evidence.json` passes `npm run release:readiness`.
-
-- [ ] P3: Drop the old SponsorBlock mirror's permission if it stays down (2026-12-23)
-  Why: `sponsorblock.kavin.rocks` is no longer anyone's default, but it's still a choice in settings and a host in the manifest.
-  Where: `extension/manifest.json` (host list and CSP), `extension/background.js`, `extension/core/data-flow.js`, `extension/core/settings-schema.js`, both host lists in `extension/ytkit.js`, `docs/privacy-policy.md`, `docs/store-permission-rationale.md`
-  Blocker: It has to fail on three separate days first. It timed out on 2026-12-22 and on 2026-12-23 (12 seconds, no answer), while `api.sponsor.ajay.app` answered in under a second both times.
-  Recommendation: Try it once more on 2026-12-24 or later. If it times out again, remove the choice and the host together. If it answers, leave both and delete this item.
-  Acceptance: No build asks for the host, and settings that still name it load with an official host in its place.

@@ -5268,9 +5268,6 @@
   "feature_sponsorBlockDisabled_label": {
     "message": "معطَّل"
   },
-  "feature_sponsorBlockMirrorHost_label": {
-    "message": "مرآة (sponsorblock.kavin.rocks)"
-  },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "خادم ثانٍ يُجرَّب مرة واحدة عندما لا يستجيب الخادم الرئيسي."
   },

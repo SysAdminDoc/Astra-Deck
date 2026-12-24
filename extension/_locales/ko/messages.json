@@ -5268,9 +5268,6 @@
   "feature_sponsorBlockDisabled_label": {
     "message": "비활성화됨"
   },
-  "feature_sponsorBlockMirrorHost_label": {
-    "message": "미러 (sponsorblock.kavin.rocks)"
-  },
   "feature_sponsorBlockMirrorUrl_desc": {
     "message": "기본 서버가 응답하지 않을 때 한 번 시도할 두 번째 서버입니다."
   },

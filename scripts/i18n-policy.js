@@ -111,7 +111,7 @@ const REVIEWED_IDENTICAL_BY_LOCALE = Object.freeze({
     it: Object.freeze([
         'Feed', 'Downloader', 'offline', 'Video', 'Gaming', 'Player', 'Community', 'intro', 'outro',
         'sponsor', 'host {host}', 'budget {used}/{limit}', 'cache {state}', 'driver',
-        'legacy', 'Home', 'Privacy', '{count} err', 'Mirror (sponsorblock.kavin.rocks)',
+        'legacy', 'Home', 'Privacy', '{count} err',
         'Sans serif', '{count} min', 'Standard'
     ]),
     pt_BR: Object.freeze([
