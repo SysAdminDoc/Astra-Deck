@@ -346,7 +346,7 @@ test('the page flushes the log when it is hidden', () => {
         'the save result reaches the log so a failed write can pause it');
     assert.match(src, /saveEntries: \(entries\) => \{\s*if \(typeof settingsManager !== 'undefined' && settingsManager\?\.saveDiagnosticEntries\) \{\s*return settingsManager\.saveDiagnosticEntries\(entries\);/,
         'the timed write goes through the ring-only path');
-    const method = src.slice(src.indexOf('saveDiagnosticEntries(entries) {'), src.indexOf('getFirstRunStatus() {'));
+    const method = src.slice(src.indexOf('saveDiagnosticEntries(entries) {'), src.indexOf('_settingsImportTransaction: null,'));
     assert.match(method, /controller\.mutate\('_errors', snapshot\)/, 'only the ring key is written');
     assert.match(method, /_rememberLocalWrite\(STORAGE_KEYS\.settings, settingsEchoForm\(expected\)\)/,
         'the write is remembered so its own echo does not replace the page settings');

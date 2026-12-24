@@ -167,7 +167,7 @@ test('in-page import seeds migration start from backupSchemaVersion when inner m
     assert.match(
         ytkitSource,
         /_prepareImportedSettings\(settings,\s*\{\s*backupSchemaVersion:\s*importedData\.settingsSchemaVersion\s*\}\)/,
-        'importAllSettings must pass the backup settingsSchemaVersion into the import-migration path'
+        'importAllSettingsDetailed must pass the backup settingsSchemaVersion into the import-migration path'
     );
 
     const current = createSettingsManagerFromSource(ytkitSource);

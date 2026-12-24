@@ -7,7 +7,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { loadFeature, fakeNode, fakeDocument } = require('../helpers/monolith');
+const { loadFeature, loadDeclarations, fakeNode, fakeDocument } = require('../helpers/monolith');
 const { FakeElement, feedDocument, slot, recycle } = require('../helpers/feed-dom');
 
 // The real shared parser — the structural view-count gate delegates to it.
@@ -538,7 +538,7 @@ test('autoLikeSubscribed reads subscription state structurally', () => {
 });
 
 // ── watchLaterQuickAdd ─────────────────────────────────────────────────
-test('watchLaterQuickAdd finds the Watch Later item by its playlist endpoint', () => {
+test('the card menu finds the Watch Later item by its playlist endpoint', () => {
     const h = cardMenuPage();
     const share = polymerRow('Partager', { serviceEndpoint: {} });
     const watchLater = polymerRow('Enregistrer dans À regarder plus tard', {
@@ -548,40 +548,40 @@ test('watchLaterQuickAdd finds the Watch Later item by its playlist endpoint', (
         serviceEndpoint: { playlistEditEndpoint: { playlistId: 'PL123' } }
     });
     h.state.show([share, watchLater, queue]);
-    const feature = loadFeature('watchLaterQuickAdd', { document: h.document });
+    const { CardMenus } = loadDeclarations(['CardMenus'], { document: h.document, setTimeout, clearTimeout });
 
-    assert.equal(feature._findWatchLaterMenuItem(), watchLater,
+    assert.equal(CardMenus.findItem('watchLater'), watchLater,
         'the WL playlist endpoint identifies the item in any language');
 });
 
-test('watchLaterQuickAdd finds Watch Later on a French lockup sheet by its clock icon', () => {
+test('the card menu finds Watch Later on a French lockup sheet by its clock icon', () => {
     const h = cardMenuPage({ lockupCard: true });
     const queue = sheetRow('Ajouter à la file d’attente');
     const watchLater = sheetRow('Enregistrer dans « À regarder plus tard »', ICON.watchLater);
     h.state.show([queue.row, watchLater.row]);
-    const feature = loadFeature('watchLaterQuickAdd', { document: h.document });
+    const { CardMenus } = loadDeclarations(['CardMenus'], { document: h.document, setTimeout, clearTimeout });
 
-    assert.equal(feature._findWatchLaterMenuItem(), watchLater.button);
+    assert.equal(CardMenus.findItem('watchLater'), watchLater.button);
 });
 
-test('watchLaterQuickAdd still matches English text when no endpoint is exposed', () => {
+test('the card menu still matches Watch Later by English text when no endpoint is exposed', () => {
     const h = cardMenuPage();
     const queue = polymerRow('Add to queue');
     const watchLater = polymerRow('Save to Watch later');
     h.state.show([queue, watchLater]);
-    const feature = loadFeature('watchLaterQuickAdd', { document: h.document });
-    assert.equal(feature._findWatchLaterMenuItem(), watchLater);
+    const { CardMenus } = loadDeclarations(['CardMenus'], { document: h.document, setTimeout, clearTimeout });
+    assert.equal(CardMenus.findItem('watchLater'), watchLater);
 
     h.state.show([queue]);
-    assert.equal(feature._findWatchLaterMenuItem(), null);
+    assert.equal(CardMenus.findItem('watchLater'), null);
 });
 
-test('watchLaterQuickAdd ignores a menu that is closed', () => {
+test('the card menu finds no Watch Later item in a menu that is closed', () => {
     const h = cardMenuPage();
     h.state.show([polymerRow('Save to Watch later')]);
     h.body.click();
-    const feature = loadFeature('watchLaterQuickAdd', { document: h.document });
-    assert.equal(feature._findWatchLaterMenuItem(), null, 'rows of a hidden menu belong to no card');
+    const { CardMenus } = loadDeclarations(['CardMenus'], { document: h.document, setTimeout, clearTimeout });
+    assert.equal(CardMenus.findItem('watchLater'), null, 'rows of a hidden menu belong to no card');
 });
 
 test('watchLaterQuickAdd puts its button on lockup cards, the watch sidebar included', () => {

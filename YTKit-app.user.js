@@ -4121,12 +4121,6 @@ const STORAGE_KEYS = Object.freeze({
 				return result;
 			});
 		},
-		getFirstRunStatus() {
-			return StorageManager.get('ytSuiteHasRun', false);
-		},
-		setFirstRunStatus(hasRun) {
-			StorageManager.set('ytSuiteHasRun', hasRun);
-		},
 		_settingsImportTransaction: null,
 		_getSettingsImportTransaction() {
 			if (this._settingsImportTransaction) return this._settingsImportTransaction;
@@ -4624,9 +4618,6 @@ const STORAGE_KEYS = Object.freeze({
 					? `${message} ${t('privateImportHeldNotice', 'This is a private window, so imported history, Watch Feed and bookmarks last only until you close it.')}`
 					: message
 			};
-		},
-		async importAllSettings(jsonString) {
-			return (await this.importAllSettingsDetailed(jsonString)).ok;
 		},
 		async undoLastSettingsImport() {
 			const outcome = await this._getSettingsImportTransaction()?.undo();
@@ -6493,26 +6484,6 @@ const STORAGE_KEYS = Object.freeze({
 		if (/\b(?:daily|every\s+day)\s+(?:videos?|uploads?)\b/i.test(raw)) return 1;
 		return null;
 	}
-	const VIDEO_HIDER_FILTER_REASON_MESSAGES = Object.freeze({
-		manual: ['videoHiderReasonManual', 'your saved hidden list'],
-		blockedChannel: ['videoHiderReasonBlockedChannel', 'a blocked channel rule'],
-		channelNotAllowed: ['videoHiderReasonChannelNotAllowed', 'your channel allowlist'],
-		keyword: ['videoHiderReasonKeyword', 'a keyword rule'],
-		duration: ['videoHiderReasonDuration', 'the minimum-duration rule'],
-		live: ['videoHiderReasonLive', 'the live-stream filter'],
-		upcoming: ['videoHiderReasonUpcoming', 'the upcoming-premiere filter'],
-		mix: ['videoHiderReasonMix', 'the YouTube Mix filter'],
-		playlist: ['videoHiderReasonPlaylist', 'the playlist filter'],
-		movie: ['videoHiderReasonMovie', 'the movie filter'],
-		autoDubbed: ['videoHiderReasonAutoDubbed', 'the auto-dubbed filter'],
-		lowView: ['videoHiderReasonLowView', 'the low-view filter'],
-		'synthetic-narration': ['videoHiderReasonSyntheticNarration', 'the synthetic-narration marker filter'],
-		'low-signal': ['videoHiderReasonLowSignal', 'the low-signal view/age filter'],
-		'upload-cadence': ['videoHiderReasonUploadCadence', 'the upload-cadence filter'],
-		watchedRatio: ['videoHiderReasonWatchedRatio', 'the watched-ratio filter'],
-		markedWatched: ['videoHiderReasonMarkedWatched', 'your local watched marker'],
-		predicate: ['videoHiderReasonPredicate', 'your advanced local rule']
-	});
 	const SPONSORBLOCK_API_FALLBACK_ORIGINS = Object.freeze([
 		'https://sponsor.ajay.app',
 		'https://api.sponsor.ajay.app'
@@ -9155,10 +9126,6 @@ const STORAGE_KEYS = Object.freeze({
 				if (this._menu) {
 					this._menu.style.display = 'none';
 				}
-			},
-			_downloadVideo() {
-				const url = window.location.href;
-				ytKitDownload(url, false);
 			},
 			init() {
 				this._injectStyles();
@@ -15850,9 +15817,6 @@ const STORAGE_KEYS = Object.freeze({
 			_CARD_SELECTOR: 'ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model',
 			_HOST_SELECTOR: 'ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer',
 			_THUMBNAIL_SELECTORS: Object.freeze(['ytd-thumbnail', 'yt-thumbnail-view-model', '#thumbnail']),
-			_findWatchLaterMenuItem() {
-				return CardMenus.findItem('watchLater');
-			},
 			_findThumbnail(item) {
 				for (const selector of this._THUMBNAIL_SELECTORS) {
 					const thumbnail = item.querySelector(selector);
@@ -16013,7 +15977,6 @@ const STORAGE_KEYS = Object.freeze({
 				this._syncButtons();
 				return next;
 			},
-			_hasNext() { return this._read().items.length > 0; },
 			_has(videoId) { return !!videoId && this._read().items.some(item => item.id === videoId); },
 			_add(videoId, title, channel) {
 				const queue = this._read();
@@ -27528,18 +27491,6 @@ const STORAGE_KEYS = Object.freeze({
 					req.onsuccess = () => resolve(req.result);
 					req.onerror = () => reject(req.error);
 				});
-			},
-			_evictOldest(store, count) {
-				if (count <= 0) return;
-				let deleted = 0;
-				const cursorReq = store.index('byIndexedAt').openKeyCursor();
-				cursorReq.onsuccess = () => {
-					const cursor = cursorReq.result;
-					if (!cursor || deleted >= count) return;
-					store.delete(cursor.primaryKey);
-					deleted += 1;
-					cursor.continue();
-				};
 			},
 			async _put(record, options = {}) {
 				const prepared = Array.isArray(record?.searchTerms) ? record : this._helpers().prepareTranscriptRecord(record);

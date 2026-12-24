@@ -29,10 +29,3 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: The script installs and starts in Tampermonkey on Chromium with the switch on, both managers are on current stable versions, and "Tested with" matches.
   Complexity: M
 
-- [ ] P3: Delete eight helpers nothing calls
-  Why: They read like working features to anyone tracing the code.
-  Evidence: In `extension/ytkit.js`: `_evictOldest`, `_downloadVideo`, `_findWatchLaterMenuItem`, `_hasNext`, `importAllSettings`, `getFirstRunStatus` with `setFirstRunStatus`, and `disableAll`.
-  Touches: `extension/ytkit.js`, tests that name them, `YTKit.user.js` sync.
-  Acceptance: Each is confirmed unused across `extension/`, `userscript/` and `tests/`, then removed.
-  Complexity: S
-

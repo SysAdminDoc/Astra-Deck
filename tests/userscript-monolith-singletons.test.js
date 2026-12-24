@@ -208,12 +208,6 @@ test('settingsManager.importAllSettingsDetailed reports a message on malformed i
     }
 });
 
-test('settingsManager.importAllSettings still answers a boolean for legacy callers', async () => {
-    const { obj } = loadSettingsManager();
-    assert.equal(await obj.importAllSettings(VALID_BACKUP), true);
-    assert.equal(await obj.importAllSettings('garbage'), false);
-});
-
 test('settingsManager.undoLastSettingsImport restores the pre-import snapshot', async () => {
     const { obj, store, keys, read } = loadSettingsManager();
     store.set(keys.hiddenVideos, ['originalvid']);
