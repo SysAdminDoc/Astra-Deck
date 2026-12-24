@@ -1114,7 +1114,9 @@ test('a predicate that runs past its 5 ms budget switches itself off until reset
 test('predicate ! binds tighter than a comparison, exactly as in JavaScript', () => {
     // `!ctx.a === true` used to parse as `!(ctx.a === true)` — the opposite
     // result for a predicate that deliberately looks like JavaScript.
-    const core = loadFoundation();
+    // A frozen clock keeps the 5 ms budget out of it: on a loaded machine a
+    // cold first run can pass 5 ms and read false for reasons of timing alone.
+    const core = loadFoundation({ performance: { now: () => 0 } });
     const sandbox = core.createPredicateSandbox();
     const cases = [
         ['!ctx.a === true', { a: false }],
