@@ -4,6 +4,13 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ## Requested
 
+- [ ] Rebuild and sign `selector-packs.json` for 4.115.0
+  Why: v4.115.0 shipped with the remote selector file still at its signed 4.114.0 bytes, because the build that cut it couldn't use the feed key. 4.115.0 installs refuse that file as older than the packs they ship and keep their built-in selectors, so nothing breaks, but "Check for a fix" and the background selector refresh have nothing newer to offer until it's rebuilt. `npm run check` reports `selector-asset` stale until then.
+  Where: `npm run generate:selector-asset`, then `npm run sign:feeds` (key at `%LOCALAPPDATA%\Astra-Deck\keys\feed-signing.pem`), commit `selector-packs.json` and `selector-packs.json.sig` together, push main. No release needed, the file is fetched from main.
+  Acceptance: `npm run check` passes `selector-asset` and `feed-signatures`, and the raw file on main reads `"assetVersion": "4.115.0.selector.1"` with a signature that verifies.
+  Recommend: do it in the next session before any other change to `extension/` selectors, because a second selector edit on top would widen the gap the signed file has to cover.
+  Complexity: S
+
 ## Research-Driven Additions
 
 ### Later (P3)
