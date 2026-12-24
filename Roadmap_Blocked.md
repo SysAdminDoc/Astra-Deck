@@ -8,423 +8,146 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
 > name those paths are implemented THERE, against that repo's tree; the paths
 > are kept verbatim because they still resolve inside the companion repo.
 
+## P2: Needs a signed-in YouTube session (2026-10-31, merged 2026-12-24)
+
+- [ ] P2: Run every signed-in check on a throwaway account in one sitting
+  Why: these features are proven signed out (and read only, signed in, on 2026-12-18), but each has a part only a signed-in page shows, and some of them change an account when pressed. Merged on 2026-12-24 from four entries that all waited on the same sign-in.
+  Checks, all on the throwaway account:
+  - Lockup card menus (`CardMenus` in `extension/ytkit.js`): the X on a Home card hides it, toasts Dismissed and stays gone after a reload; the Watch Later clock adds the video; Bulk Select's Not interested and Don't recommend channel do the same for a picked set. Also open a profile whose Subscription Groups were saved before 4.113.0 and confirm the one-time handle rewrite keeps every channel in its group.
+  - Owner-only playlist features: on a playlist the account owns, and on Watch Later, Quick Remove removes one row, Remove Watched removes only rows past its threshold, and the Workbench scan lists real titles and progress. What signed out can't show: the header buttons `_isOwnedPlaylist` looks for (`button[aria-label*="Edit"]`, `[aria-label*="Remove videos"]`), the "Remove from" item in the `yt-list-item-view-model` menu (matched by `/remove from/i`, English only; replace it with a structural hook if one shows), and the watched-progress overlay.
+  - Selector surfaces still on `scripts/selector-evidence-exceptions.json`: `commentComposer`, `notifications`, `subscriptions`, `feedExperimentChips`, `feedPrompt` and `feedSponsored` (that one also needs a served ad). Capture the home feed, Subscriptions, the comment box and the notifications menu with `scripts/capture-watch-mhtml.js`, re-date each surface or move its dead names to fallback, and refresh `mhtml/YouTube.mhtml` (still the April capture). Names no reachable surface shows yet: `ytd-channel-avatar-editor`, `ytd-feedback-option-renderer`, `ytd-feedback-question-renderer`, `ytd-feedback-survey-renderer`, `ytd-movie-offer-module-renderer`.
+  - Other signed-in surfaces: the account switcher, History, Studio links and Membership/Super Chat badges render in both themes without avatar or badge hiding they shouldn't do.
+  Acceptance: every check above passes or its fix is committed, and the exceptions list is empty or down to what needs a served ad.
+  Blocker: `.auth/` holds no account, and the hard rule keeps account-changing clicks off Matt's own profile. Retested 2026-12-24: `.auth/Default/Network/Cookies` has 0 rows. Signing a throwaway in is something the agent can do from the stored logins, but credential reads were locked for this session by the prompt-injection guard.
+  Recommendation: the next clean session signs a throwaway Google account from the Bitwarden store into `.auth/` (2FA from Ente Auth) and runs all four checks in one go, because one sign-in clears this whole entry with no risk to Matt's recommendations. Risk: Google may want a phone check on a fresh account. Fallback: Matt approves that one prompt, or the read-only proof from 2026-12-18 stands until a user report says otherwise.
+
 ## P2: Needs a YouTube session enrolled in the side-panel test (2026-10-27)
 
 - [ ] P2: Confirm the comment features on an enrolled (not forced) side-panel watch page
-  Why: comment features now follow comments into the side-panel page's engagement panel. The
-  live check proves it only with the experiment flags forced through a `ytcfg.set` trap
-  (`scripts/smoke-experience-live.js`, 'comment features follow comments into the side-panel
-  page': 20 panel threads styled, one search bar, the filter hides a matching thread, panel on
-  screen at x=980 with Hide Related Videos on). A real enrolled session may differ in layout or
-  in which flags ride along.
-  Acceptance: on an account YouTube put in the test, with Classic Watch Layout and Theater Split
-  off and Hide Related Videos on, the comments panel is on screen, styled by Studio Comments, and
-  Comment Search and the Comment Filter hide threads in it.
-  Blocked on: no available account or profile is enrolled in the side-panel experiment, and
-  enrollment is YouTube's call. Check again when a signed-in harness profile or Matt's browser
-  shows the side rail with a Comments button without forced flags.
-  Retested 2026-11-23: `.auth/Default/Network/Cookies` holds zero cookies.
-
-## P2: Needs a signed-in YouTube session (2026-10-31)
-
-- [ ] P2: Check the owner-only playlist features on a signed-in playlist page
-  Why: Quick Remove, Remove Watched and the Watch Later Workbench now read YouTube's lockup playlist
-  rows. Proven 2026-10-31 signed out: the rows, the duration pill, and the row menu opening inside
-  `ytd-popup-container tp-yt-iron-dropdown`. What a signed-out page can't show: the header buttons
-  `_isOwnedPlaylist` looks for on the new header (`button[aria-label*="Edit"]`, `[aria-label*="Remove videos"]`),
-  the "Remove from" item in the `yt-list-item-view-model` menu, the Watch Later page itself and the
-  watched-progress overlay on its rows.
-  Acceptance: on a playlist the account owns, and on Watch Later, Quick Remove removes one row, Remove
-  Watched removes only rows past its threshold, and the Workbench scan lists real titles and progress.
-  If the menu text match (`/remove from/i`, English only on the new menu) can be replaced by a structural
-  hook visible once signed in, replace it.
-  Blocked on: a signed-in session. Checked 2026-10-31 and again 2026-11-23: the harness profile `.auth/` has zero cookies. Use a test account, not Matt's own: Quick Remove and Remove Watched delete rows from real playlists.
-
-- [ ] P2: Press the lockup card menu actions for real on a throwaway account (2026-12-18)
-  Why: Not interested on Thumbnails, the Watch Later clock and Bulk Select's Not interested and Don't
-  recommend channel now reach YouTube's lockup menu by icon (`CardMenus` in `extension/ytkit.js`).
-  Proven signed in, read only, on 2026-12-18: on Home the menu code found all three items within 250 ms,
-  on Subscriptions it matched "Hide" and Save to Watch later, and it closed every menu it opened. It never
-  pressed an item, because those clicks change the account's recommendations and Watch Later.
-  Acceptance: on a throwaway account, the X on a Home card hides it, toasts Dismissed and the card stays
-  gone after a reload; the clock puts the video in Watch Later; Bulk Select's two actions do the same for
-  a picked set. While signed in there, open a profile whose Subscription Groups were saved before 4.113.0
-  and confirm the one-time handle rewrite keeps every channel in its group.
-  Blocked on: `.auth/` still has zero cookies (checked 2026-12-18), and the hard rule keeps account-changing
-  clicks off Matt's own profile.
-  Recommend: sign one throwaway Google account into the harness profile once (`.auth/`), because it unblocks
-  this item and the two above in one sitting at no risk to Matt's recommendations. If you'd rather not, the
-  read-only proof above stands and the fallback is a user report.
+  Why: comment features follow comments into the side-panel page's engagement panel. The live check proves it only with the experiment flags forced through a `ytcfg.set` trap (`scripts/smoke-experience-live.js`, "comment features follow comments into the side-panel page": 20 panel threads styled, one search bar, the filter hides a matching thread, panel on screen at x=980 with Hide Related Videos on). A real enrolled session may differ in layout or in which flags ride along.
+  Acceptance: on an account YouTube put in the test, with Classic Watch Layout and Theater Split off and Hide Related Videos on, the comments panel is on screen, styled by Studio Comments, and Comment Search and the Comment Filter hide threads in it.
+  Blocker: no account here is enrolled, and enrollment is YouTube's call. Retested 2026-12-24: `.auth/` has 0 cookies, so there's no account to check.
+  Recommendation: look for the side rail during the throwaway-account sitting above, because that costs nothing extra. If no account is enrolled by the first release after 2027-02-01, close this entry on the forced-flag proof, since that run exercises the same code path.
 
 ## P0: Channel promotion needs a human at a screen reader (verified 2026-09-14, again 2026-09-28 and 2026-09-29)
 
 - [ ] P0: Make release currency a blocking gate and promote the current release
-  Why: v4.93.0 is the latest public GitHub release while every active channel
-  still serves 4.82.0. `npm run check` reports the channel lag as a notice
-  rather than a failure.
-  Evidence: `scripts/run-checks.js` calls `check-versions.js` without
-  `--require-release-current`; `release-channels.json` shows `active: 4.82.0`
-  on all five channels; `git tag --sort=-v:refname` starts at `v4.93.0`; and
-  GitHub reports v4.93.0 as Latest with 15 public assets.
+  Why: every active channel in `release-channels.json` still serves 4.82.0 while GitHub's Latest is v4.110.1. `npm run check` reports the lag as a notice rather than a failure.
   Touches: `scripts/run-checks.js`, `release-channels.json`, `CHANGELOG.md`.
-  Acceptance: `npm run check` fails while any channel trails the newest tag; the GitHub-full and userscript channels are promoted to the current version with digests verified by `npm run release:channels`. Store channels stay governed by the submission items in `Roadmap_Blocked.md`.
+  Acceptance: `npm run check` fails while any channel trails the newest tag; the GitHub-full and userscript channels are promoted to the current version with digests verified by `npm run release:channels`. Store channels stay governed by the submission items below.
   Complexity: M
-  Done: v4.88.3 is tagged and pushed. That half mattered on its own because the
-  userscript's `@require` is pinned to the commit tag `v<version>` points at
-  (jsDelivr since 2026-10-10), so the tag has to exist before the records can
-  name it.
+  History: v4.89.0 (2026-09-14), v4.92.1, v4.93.0, v4.94.0, v4.96.0 and the v4.110.x line were all published with every digest matching, and each time `release:readiness` failed only on `screen-reader-evidence`. Userscript installs update through `@updateURL` on main regardless, so the lag only affects the channel feeds.
+  Blocker: `scripts/release-channels.js promote` refuses while `promotionEligible` is false, and the chain is `release:health` -> `artifact-readiness` -> `release:readiness` -> `screen-reader-evidence` FAIL because `docs/screen-reader-evidence.json` doesn't exist. Making the gate blocking before that would turn `npm run check` permanently red. Retested 2026-12-24: the evidence file still doesn't exist, every channel is on 4.82.0, and Latest is v4.110.1.
+  Order once the evidence exists: `npm run release:prepare:no-crx`, `npm run release:health`, `npm run release:promote`, then add `--require-release-current` to the `versions` gate in `scripts/run-checks.js` and confirm `npm run check` is green.
+  Recommendation: Matt runs the NVDA checklist once before the next release (the screen-reader entry below), because that single record unblocks this entry and that one together. Fallback: keep releasing as now. Users still get updates through `@updateURL`, and only the channel feeds lag.
 
-  Preparation on 2026-09-14: the v4.89.0 changelog now rolls up every v4.85.0
-  through v4.89.0 change since public v4.84.3. The automated release run passed
-  3,085 tests, all 38 repository gates, captured startup and idle budgets, and
-  every isolated browser smoke. The no-CRX build produced all 13 expected
-  manifest assets plus the release manifest and checksums. A replacement CRX
-  key was not generated, so the established extension identity is unchanged.
+## P2: Needs a human at a screen reader (2026-08-25, merged 2026-12-24)
 
-  v4.89.0 was published on 2026-09-14 from release commit `491b8d27` with the
-  complete 15-file package set. `npm run release:verify-digests -- --tag
-  v4.89.0` confirms every public asset matches the local build. Publication is
-  complete; channel promotion has not occurred.
-
-  v4.92.1 was published on 2026-09-28 from release commit `e89222f4` the same
-  way: no-CRX build, the same 15 files, `release:verify-digests -- --tag
-  v4.92.1` matched all 15. `release:readiness -- --require-pass` failed only on
-  `screen-reader-evidence` (signature is a warning), so the channels still sit
-  at 4.82.0. v4.90.0 through v4.92.0 were tagged but never published.
-
-  v4.93.0 (the userscript rebuilt from the extension) was published on
-  2026-09-29 from release commit `85edebbc` the same way. All 15 digests
-  matched, and readiness again failed only on `screen-reader-evidence`.
-  Userscript installs update through `@updateURL` on main regardless, so the
-  channel lag only affects the channel feeds.
-
-  v4.94.0 (Player Dock Repeat) was published on 2026-10-05 from release
-  commit `bdf9de5e` the same way. All 15 digests matched, readiness failed only
-  on `screen-reader-evidence`, and `npm run check` was 38/39 with `deps` red on
-  node-forge GHSA-86w9-cpqp-85rv, which v4.95.0 cleared.
-
-  v4.96.0 (the #51 avatar and product-picture fixes, per-card Reset, the
-  isolated-world helpers AI Summary and Feed Prefilter needed) was published on
-  2026-10-06 from release commit `a928d28f` the same way. All 15 digests
-  matched, `npm run check` was 39/39 and 3,398 tests passed, and readiness
-  again failed only on `screen-reader-evidence`.
-
-  Blocker: the channels cannot be promoted, so the gate cannot be made
-  blocking without turning `npm run check` permanently red. The chain,
-  measured again on 2026-09-14:
-
-      npm run release:health   -> status fail, promotionEligible false
-        artifact-readiness       -> fail
-          release:readiness      -> fail
-            screen-reader-evidence -> FAIL, docs/screen-reader-evidence.json is missing
-
-  `scripts/screen-reader-evidence.js` refuses a release whose screen-reader
-  evidence is missing, thin, or stale. The release line includes UI changes,
-  and producing that record means running
-  `docs/screen-reader-smoke.md` against NVDA, which is the existing
-  "Needs a human at a screen reader" item above.
-
-  `scripts/release-channels.js promote` refuses while `promotionEligible` is
-  false, so nothing here can be forced without overriding a gate the project
-  built deliberately for this exact case.
-
-  Order once the evidence exists: rerun `npm run release:prepare:no-crx`, then
-  run `npm run release:health` and `npm run release:promote`. Add
-  `--require-release-current` to the `versions` gate in
-  `scripts/run-checks.js` and confirm `npm run check` is green.
-
-  Retested 2026-11-23 in the v4.110.x release gate: `release:readiness` fails on
-  `screen-reader-evidence` alone (`docs/screen-reader-evidence.json` still doesn't
-  exist) with `release-signature` as a warning, so `release:health` stays
-  ineligible and the channels can't be promoted.
+- [ ] P2: Record dated NVDA evidence for the UI-changing release line
+  Why: static a11y gates can't prove announcement order, focus restoration, or Blink versus Gecko behavior. Everything but the evidence is built and on main: `scripts/screen-reader-evidence.js` (schema, validator, verdict), the `screen-reader-evidence` readiness check that fails on a missing, incomplete, failing or stale record, section 0 of `docs/screen-reader-smoke.md`, `npm run a11y:evidence` and `npm run a11y:evidence:template`, and `tests/screen-reader-evidence.test.js`. Merged on 2026-12-24 with the NVDA half of the 2026-12-22 signed-in and NVDA entry.
+  To finish: `npm run a11y:evidence:template > docs/screen-reader-evidence.json`, fill in the rows during a real NVDA session on Chrome and Firefox (popup, settings panel, Theater Split, Transcript Q&A, one provider degradation), then `npm run a11y:evidence`. JAWS and VoiceOver may be recorded as `not-applicable` with a reason. NVDA may not. Also record Video Hider's stand-in buttons on Subscriptions, which should read "Hide video: <title>, button" and "Mark as watched: <title>, button" (the DOM side is proven: 214 stand-ins on 102 cards, none inside the `aria-hidden` thumbnail link).
+  Acceptance: `docs/screen-reader-evidence.json` exists and `npm run release:readiness` passes `screen-reader-evidence`.
+  Blocker: an observation nobody made isn't evidence, and NVDA needs an interactive desktop, while every UI check on this machine has to stay off Matt's screen. Retested 2026-12-24: no evidence file.
+  Recommendation: Matt does one 30 minute NVDA pass with the template open, because nothing else can produce this record and it also unblocks channel promotion above. Fallback: keep the gate failing honestly. Don't fake or skip it.
 
 ## P1: Release signing, awaiting the maintainer's key (2026-08-21)
 
 - [ ] P1: Publish the release signing key so `SHA256SUMS` carries a verifiable signature
-  Why: releases are built locally with no CI, so `SHA256SUMS` and the artifacts share one origin. Anyone who can forge an artifact forges its hash, and the checksum file on its own proves only that a download was not corrupted.
-  Status (2026-08-21): the machinery is built, tested, and wired in. `scripts/release-signature.js` signs `build/SHA256SUMS` with `ssh-keygen -Y sign` under the `astra-deck-release` namespace and verifies it against the committed `allowed-signers` file; `npm run release:sign` runs inside `build:userscript` after `release:manifest`; `npm run release:readiness` carries a `release-signature` check that FAILS on a missing or invalid signature; `README.md` §Verifying a download shows the exact two-command verify; `docs/signing-keys.md` §9 covers generation, publication, rotation, and the readiness matrix. `tests/release-signature.test.js` proves the whole path end to end against a throwaway key: a valid signature verifies, a one-byte edit to the checksum file breaks it, a signature from a different key is rejected, and a signature made under another namespace cannot be replayed as a release attestation.
-  What is left, and why it is blocked: one line in `allowed-signers` naming the public half of a key whose private half only the maintainer should ever hold. Generating that key unattended would produce an unpassphrased secret with no offline backup and no revocation story, published as the project's release identity. That's a provenance claim the project could not actually back, which is worse than the current honest "no signing key is published yet". The custody decision (passphrase, offline backup, which machine holds it) is §7's, and it is the maintainer's.
-  Do this: follow `docs/signing-keys.md` §9. Run `ssh-keygen -t ed25519 -C 'Astra Deck release signing' -f "$KEY"` with a passphrase, back the private half up per §7, append `releases@astra-deck ssh-ed25519 AAAA...` to `allowed-signers`, and commit. Nothing else needs changing: the readiness check flips from warning to fail on its own the moment that line exists, and `npm run release:sign` stops skipping.
-  Also update: the README paragraph that currently says "No signing key is published yet" and the closing note in `allowed-signers` that says the same.
-  Acceptance: `allowed-signers` names a real key; `npm run release:sign` produces `build/SHA256SUMS.sig`; `npm run release:verify-signature` reports `verified`; `npm run release:readiness` reports `release-signature` as pass; the README paragraph no longer says no key is published.
+  Why: releases are built locally with no CI, so `SHA256SUMS` and the artifacts share one origin. The machinery is built and tested: `scripts/release-signature.js` signs `build/SHA256SUMS` with `ssh-keygen -Y sign` under the `astra-deck-release` namespace, `npm run release:sign` runs inside `build:userscript`, readiness carries a `release-signature` check, and `tests/release-signature.test.js` proves the path against a throwaway key.
+  Do this: follow `docs/signing-keys.md` §9. Run `ssh-keygen -t ed25519 -C 'Astra Deck release signing' -f "$KEY"` with a passphrase, back the private half up per §7, append `releases@astra-deck ssh-ed25519 AAAA...` to `allowed-signers`, and commit. Then update the README paragraph and the `allowed-signers` note that say no key is published yet.
+  Acceptance: `allowed-signers` names a real key; `npm run release:sign` produces `build/SHA256SUMS.sig`; `npm run release:verify-signature` reports `verified`; readiness reports `release-signature` as pass.
   Complexity: S
-  Blocker: requires a private key the maintainer must generate and own. No code change can substitute for it. Retested 2026-11-23: `allowed-signers` still names no key.
-
-## P2: Needs a human at a screen reader (2026-08-25)
-
-- [ ] P2: Require dated screen-reader evidence for UI-changing releases
-  Why: static a11y gates cannot prove announcement order, focus restoration, or Blink-versus-Gecko behavior, and the current NVDA, JAWS, and VoiceOver checklist has no completed evidence record.
-  Evidence: `docs/screen-reader-smoke.md`, `scripts/audit-overlays-a11y.js`, `scripts/generate-release-readiness.js`, [NVDA](https://www.nvaccess.org/download/)
-  Touches: screen-reader checklist, a structured evidence schema and validator under `scripts/`, release-readiness report, tests
-  Acceptance: a dated record captures Astra version, browser version, assistive technology version, surface, expected announcement, observed announcement, and pass/fail; the first record covers popup, settings, Theater Split, Transcript Q&A, and one provider degradation in Chrome and Firefox with NVDA; release readiness rejects missing or stale evidence when those surfaces change, while allowing an explicit documented not-applicable result for JAWS or VoiceOver.
-  Complexity: M
-  Blocker (found 2026-08-25 while implementing it): everything except the evidence itself is done and on main. `scripts/screen-reader-evidence.js` defines the record schema, validates it, and computes the verdict; `scripts/generate-release-readiness.js` carries a `screen-reader-evidence` check that fails on a missing, unparseable, incomplete, failing, or stale record; `docs/screen-reader-smoke.md` gained a section 0 explaining how to produce one; `npm run a11y:evidence` and `npm run a11y:evidence:template` are wired; and `tests/screen-reader-evidence.test.js` covers the shape and every refusal, with eight baits confirming each one fires. Running it today reports FAIL, correctly, because no record exists.
-  What is left is the one thing this repository cannot produce: somebody running NVDA against Chrome and Firefox, opening the popup, the settings panel, Theater Split, the Transcript Q&A modal and one provider-degradation path, and writing down what they heard. An observation nobody made is not evidence, and generating a plausible-looking record would defeat the entire point of the item. The record exists precisely because static gates and fake-DOM key presses cannot tell you what a screen reader said.
-  To finish: `npm run a11y:evidence:template > docs/screen-reader-evidence.json`, fill in the rows during a real NVDA session on both browsers, then `npm run a11y:evidence` to validate. Staleness is automatic from there. Readiness re-fails for any covered surface whose source is touched after the newest record for it.
-  JAWS and VoiceOver are already handled: either may be recorded as `not-applicable` with a stated reason. NVDA may not, since it is the minimum target.
-  Retested 2026-11-23: no evidence file yet. NVDA needs an interactive desktop, and every UI check on this machine has to stay off Matt's screen, so it still needs a person running it.
-  Add to the first record (2026-12-18): Video Hider's stand-in buttons on Subscriptions should read "Hide video: <title>, button" and "Mark as watched: <title>, button". The DOM side is proven signed in (214 stand-ins on 102 cards, none inside the `aria-hidden` thumbnail link, Tab order mark-watched, hide, then YouTube's card controls); only what NVDA says is owed.
+  Blocker: a key made unattended would be an unpassphrased secret with no offline backup, published as the project's identity, which is a provenance claim the project couldn't back. Retested 2026-12-24: `allowed-signers` names no key.
+  Recommendation: Matt generates the key on his own machine with a passphrase and an offline backup, because that's the only version of this that means anything. It's about five minutes with §9 open. Fallback: keep shipping unsigned. The README already says so plainly.
 
 ## P2: Research-driven, externally gated (2026-08-19)
 
 - [ ] P2: Get upstream's permission for DeArrow before any store submission
-  Why: the API docs open with "The DeArrow API is free to use for all non browser-extensions", and Astra is a browser extension. The data is CC BY-NC-SA 4.0 "unless you have explicit permission" (Astra already attributes it). The store-safe profile ships the feature, so a store listing would put that on the record.
-  Confirmed 2026-10-12: there is no license key to send. Read calls (`GET /api/branding`, `GET dearrow-thumb.ajay.app/api/v1/getThumbnail`) take no key and answer anonymously. The official extension sends its key once, to `GET /api/verifyToken?licenseKey=`, and gates itself client side; /payment says "Other than intially checking your license key, no requests to DeArrow servers contain your license key." So a license-key setting would do nothing on the wire, and the old "wire contract" blocker is gone.
-  Evidence: https://wiki.sponsor.ajay.app/w/API_Docs/DeArrow (behind Anubis, read with headless Camoufox); https://dearrow.ajay.app/payment; DeArrow `src/license/license.ts` (`shouldAllowLicenseKey`, `generateLicenseKey("free")` hits `/api/generateToken/free`).
-  Acceptance: either written permission from upstream (dev@ajay.app, or an issue on ajayyy/DeArrow, which the wiki invites: "I'd love to know about how you're using it"), noted here and in docs/privacy-policy.md, or the feature leaves the store-safe profile.
+  Why: the API docs open with "The DeArrow API is free to use for all non browser-extensions", and Astra is a browser extension. The data is CC BY-NC-SA 4.0 "unless you have explicit permission" (Astra already attributes it). The store-safe profile ships the feature, so a store listing would put that on the record. There's no license key to send: read calls answer anonymously, and the official extension only sends its key once to `/api/verifyToken` (confirmed 2026-10-12).
+  Evidence: https://wiki.sponsor.ajay.app/w/API_Docs/DeArrow; https://dearrow.ajay.app/payment; DeArrow `src/license/license.ts`.
+  Load note for the ask: since v4.99.0 the default cover for an unsubmitted video is `getThumbnail?videoID=&redirectUrl=` with no `time`, which only reads the cache. Submitted frames still send `time`.
+  Acceptance: written permission from upstream (dev@ajay.app, or an issue on ajayyy/DeArrow, which the wiki invites), noted here and in docs/privacy-policy.md, or the feature leaves the store-safe profile.
   Complexity: S
-  Load note for the ask: since v4.99.0 the default cover for an unsubmitted video is `getThumbnail?videoID=&redirectUrl=` with no `time`, which only reads the cache (no render is queued; a miss answers 307 to YouTube's own still). Submitted frames still send `time`, as before.
-  Blocker: asking upstream and deciding what to do with the answer is the maintainer's call, the same family as the SponsorBlock-submission item.
+  Blocker: asking upstream, and deciding what to do with the answer, is the maintainer's call. Retested 2026-12-24: nothing has been sent, so there's no answer on record.
+  Recommendation: Matt sends one short email to dev@ajay.app before the store submission, saying how Astra uses the API (cache-only covers, attribution, no key), because a store listing is public and the ask costs one email. Fallback: drop DeArrow from the store-safe profile only and keep it in github-full.
 
-- [ ] P2: Hide the Ask-YouTube chatbot button and any search AI carousel
-  Why: YouTube rolled the "Ask" chatbot to all signed-in US users on 2026-08-12 with no documented opt-out, and tested AI search carousels and "Highlights" through July. Top user complaint class.
-  Evidence: RESEARCH.md §Community (socialmediatoday 2026-08-12); `extension/ytkit.js` `hideAskAi`, `hideAiSummary`.
-  Touches: `extension/core/selector-packs/**`, `extension/ytkit.js`, `extension/early.css`, `extension/_locales/**`.
-  Acceptance: the Ask entry button and panel and a search AI carousel, if one still exists, are hidden when enabled, through structural selectors read from a signed-in page; the existing `hideAskAi` selectors get re-verified in the same capture; hide-attribution marks whole cards that go, and rows inside a card stay plain CSS like the other AI hides.
-  Complexity: S once captured
-  Blocker (retested 2026-10-31): needs Matt's signed-in US session. The AI Summary half of this entry didn't need one and is done: `ytd-expandable-metadata-renderer[has-video-summary]` was read off signed-out search pages and is now hidden, with chapter rows left alone, seen live. Signed out, four searches showed no AI carousel and a watch page shows no Ask button, so those selectors can't be read from here. `.auth/` holds zero cookies. `customElements.get` for the Ask button and youchat tags is empty signed out, which says nothing either way because YouTube loads those pieces on demand. YouTube's app code isn't reachable through the page's script list (17 scripts, none naming even the search row's own tag), so it can't answer this either.
-  Unblock by: Matt signing in once on the harness profile, then one capture of a watch page and a search results page with the Ask button present. Retested 2026-11-23: still zero cookies.
+## P1: Store and listing submissions (merged 2026-12-24)
 
-## P2: Greasy Fork publication (2026-08-11)
+- [ ] P1: Chrome Web Store and Edge submission (store-safe profile)
+  Why: the release already emits `astra-deck-chromium-store-chrome-v*.zip` (no downloader module, no `downloads` or companion permissions, no Cobalt or loopback origins), and the store-profile gates pass. Every major competitor (Enhancer, ImprovedTube, Tweaks, Unhook) is on the Chrome Web Store, and side-loading needs developer mode.
+  Touches: Chrome Web Store and Edge dashboards, `docs/cws-submission-checklist.md` (updated 2026-12-24 for Chrome's January 2027 privacy form: a privacy policy URL and a data answer on every update), listing assets.
+  Acceptance: the `chromium-store` ZIP submitted to both stores with the privacy and permission forms filled from the checklist and `docs/store-permission-rationale.md`, and the listing URLs or review feedback recorded.
+  Complexity: M
+  Blocker: the maintainer's store accounts and submission authority (Edge also wants government ID), and the DeArrow permission entry above. Retested 2026-12-24: no store account on this machine.
+  Recommendation: submit to the Chrome Web Store first, right after the DeArrow answer, because that's where users look and the checklist is current. Edge second, since its ID check takes longer. Fallback: keep GitHub ZIPs as the only Chromium route.
+
+- [ ] P1: Firefox AMO listing and the self-update channel (store-safe profile)
+  Why: Firefox won't install or auto-update the unsigned XPI from a GitHub release for good. The pipeline already emits `updates.json` with a SHA-256-pinned store-safe XPI link, and the Firefox manifest points at it. Merged on 2026-12-24 with the 2026-08-11 self-distribution signing entry, since a listed or unlisted signing pass settles both.
+  Touches: AMO developer dashboard, `scripts/manifest-patch.js` output (Firefox 153+ since 2026-12-24), listing assets, the signed XPI and `updates.json` release assets.
+  Acceptance: the store-safe XPI is signed by Mozilla, either listed on AMO or unlisted with the signed XPI and `updates.json` published, and an installed signed copy picks up a later release.
+  Complexity: M
+  Blocker: the maintainer's AMO account and the listed or unlisted choice. Retested 2026-12-24: no AMO account on this machine.
+  Recommendation: go listed on AMO, because it signs the XPI, handles updates and brings discovery in one step, and Enhancer for YouTube's absence there is an opening. Fallback: unlisted signing, which makes the existing `updates.json` channel work without a listing review.
 
 - [ ] P2: Publish the YTKit userscript on Greasy Fork
-  Why: the repository-side work is complete. `YTKit.user.js` and its three
-  libraries stay below Greasy Fork's 2 MiB per-record limit. Since 2026-10-10
-  every `@require` and `@resource` comes from jsDelivr's GitHub mirror at a
-  40-hex commit with a `#sha256=` pin, which is on Greasy Fork's CDN list
-  (https://greasyfork.org/en/help/cdns), so the libraries don't need records of
-  their own. The header carries accurate homepage/support/license/icon
-  metadata, `@connect 127.0.0.1`, and the optional Astra Downloader companion
-  disclosure.
-  Blocker: creating the live Greasy Fork script record requires the
-  maintainer's Greasy Fork account, authentication/2FA, and the script ID
-  assigned by that service. This workspace has no such credentials or external
-  account authority; GitHub installation remains usable without it.
-  Needs: publish `YTKit.user.js` after a release whose records name its commit,
-  then verify the live listing and the auto-update path.
+  Why: the repo side is done. `YTKit.user.js` and its libraries stay under Greasy Fork's 2 MiB limit, and every `@require` and `@resource` comes from jsDelivr's GitHub mirror at a pinned commit with a `#sha256=` hash, which is on Greasy Fork's CDN list.
+  Acceptance: the script is live on Greasy Fork after a release whose records name its commit, and its auto-update path is verified.
+  Blocker: publishing is an outward release channel, so it waits for Matt's word, and it needs his Greasy Fork account. Retested 2026-12-24: not published.
+  Recommendation: yes, publish right after the next GitHub release, because Greasy Fork is where userscript users search and it can sync from the raw URL on its own. Risk: a reviewer may question the library size. Fallback: stay GitHub only.
 
-## P2: Firefox self-distribution signing (2026-08-11)
+- [ ] P3: Open the awesome-userscripts pull request
+  Why: users browse awesome-scripts/awesome-userscripts for scripts, and Astra isn't on it. Its CONTRIBUTING.md asks for the script to be confirmed working on a current browser and manager, with the pair named in the pull request.
+  Ready to send: fork, add the entry first in the YouTube section (alphabetical, ahead of "Disable YouTube Hotkeys…"), run `npm ci --ignore-scripts` and `npm run lint` there, and open the PR naming the browser, Tampermonkey and the versions that passed. Entry, in their markup: `<details> <!-- Astra Deck -->` / `<summary><a href="https://github.com/SysAdminDoc/Astra-Deck">Astra Deck</a>, a settings panel with about 480 YouTube options, including feed and channel filters, player controls, themes and SponsorBlock.</summary><br>` / a screenshot blockquote (the README's settings panel capture) / `💾 Install` (https://raw.githubusercontent.com/SysAdminDoc/Astra-Deck/main/YTKit.user.js) / `📖 Readme` / `🐛 Report bug` (issues).
+  Acceptance: a pull request following that CONTRIBUTING.md is open.
+  Blocker: opening a pull request on someone else's repo is an outward write, so it waits for Matt's word. Retested 2026-12-24: the manager smoke last passed on Tampermonkey in the v4.110.0 gate, and a Chromium plus Tampermonkey lane is being added this week.
+  Recommendation: yes, open it naming Tampermonkey (current 5.5.1) on the browser the smoke passes, because it's a free listing where userscript users look. Name Tampermonkey only, since that's the one manager the project tests.
 
-- [ ] P2: Sign and activate the Firefox self-update channel
-  Why: the release pipeline now emits `updates.json` with a SHA-256-pinned
-  `store-safe` XPI link, and the matching Firefox manifest points at the
-  stable feed. Firefox will not accept or auto-update the currently released
-  unsigned XPI.
-  Blocker: enabling the channel requires the maintainer to choose and
-  authorize Mozilla signing/self-distribution (AMO listed or unlisted),
-  authenticate the publisher account, and publish the signed XPI and
-  `updates.json` release assets. Those account credentials and publication
-  decisions are unavailable to an autonomous coding agent.
-  Needs: complete Mozilla signing, upload the signed
-  `astra-deck-store-safe-firefox-v*.xpi` and `updates.json`, then verify an
-  installed signed copy discovers and applies a later release.
+- [ ] P3: Submit Astra Deck to Lissy93/awesome-privacy's Browser Extensions section
+  Why: that list carries SponsorBlock and DeArrow side by side, accepts own-project submissions, and Astra meets its bar (open source, no telemetry, past the four-month rule, a stable release line).
+  Ready for the owner: fork, add an entry at the bottom of Browser Extensions in `awesome-privacy.yml`, run `make validate`, fill in their PR template, and say the project is yours.
+  Acceptance: the owner's pull request is open.
+  Blocker: the list's CONTRIBUTING.md says AI must not write the text or open the PR, and asks submitters to declare affiliation, so the entry has to be Matt's own words. Retested 2026-12-24: unchanged.
+  Recommendation: Matt writes the two-sentence entry himself (no telemetry, settings stay in the browser), because the list is a strong fit and their rule is explicit. Fallback: skip this list.
 
-## P3: Browser-Gated Verification (2026-07-15 audit)
-
-- [ ] P3: Check the live chat's signed-in controls
-  Why: the input panel only exists for a signed-in viewer, so the Emoji Button and Support Buttons hides and the subscribe tooltip's structural path have never been seen against today's chat. The tooltip keeps its English sentence as a fallback until that path is proven.
-  Where: `extension/features/live-chat/index.js` (`CHAT_ELEMENT_SELECTORS.emoji`, `.support`, `scanEngagement`)
-  Acceptance: on a signed-in live stream in one non-English language, Emoji Button and Support Buttons hide what they name, and the subscribe tooltip hides through `engagementAnchored`. Drop the English sentence if it does.
+- [ ] P3: Set the repository social-preview image
+  Why: it's the one discovery field still unset, and it's what renders when the repo is linked anywhere outside GitHub. Description, homepage and topics are already set and recorded in `docs/repo-settings.md`.
+  Where: repository Settings, General, Social preview.
+  Acceptance: an image is set and `docs/repo-settings.md` records what it is.
   Complexity: S
-  Blocker: 2026-10-31: drove the chat embedded on real live streams signed out in Japanese, German and Arabic. Menu, Popout and Leaderboard are fixed and proven, and every other selector was counted. The signed-out chat has no input panel, and `.auth/` holds zero cookies, so this one needs Matt's sign-in. Retested 2026-11-23: still zero cookies.
+  Blocker: GitHub has no API for this image, so it needs a signed-in browser on the Settings page. Retested 2026-12-24: credential reads were locked for this session, so the agent couldn't sign in.
+  Recommendation: the next clean session signs in to GitHub in a headless browser and uploads a 1280 by 640 crop of the README's settings panel capture, because the agent can do this itself and it takes a minute. Fallback: Matt drags the image into Settings once.
 
 ## P0: Legal / Distribution Decision (2026-07-14)
 
 - [ ] P0: Select and record the PyQt6/Qt companion redistribution route
-  Why: the artifact-linked license inventory and readiness gate now identify the exact embedded/runtime components, but binary release remains blocked until the maintainer chooses GPL-compatible distribution with corresponding source or records a valid Riverbank commercial entitlement and completes the Qt notice/source obligations.
-  Where: `astra_downloader/license-policy.json`, the companion repo's license inventory, release SBOM/readiness output.
-  Acceptance: `pyqt6` and `pyqt6-qt6` policy entries contain the selected license expressions, non-secret approval evidence, exact notice/source routes, and approved decisions; the companion license readiness check passes without suppressions after the exact helper versions/digests are also resolved.
+  Why: the license inventory and readiness gate name the exact embedded and runtime components, but binary release stays blocked until a route is chosen: GPL-compatible distribution with corresponding source, or a recorded Riverbank commercial entitlement plus the Qt notice and source duties.
+  Where: `astra_downloader/license-policy.json`, the companion repo's license inventory, release SBOM and readiness output.
+  Acceptance: the `pyqt6` and `pyqt6-qt6` policy entries hold the chosen license expressions, approval evidence, exact notice and source routes, and approved decisions; the companion license readiness check passes without suppressions.
   Complexity: S
-  Blocker: Requires maintainer legal/commercial judgment and, for the commercial route, entitlement evidence unavailable to an autonomous coding agent.
+  Blocker: legal and commercial judgment is the maintainer's. Retested 2026-12-24: no route recorded. SysAdminDoc/AstraDownloader is public.
+  Recommendation: take the GPL route, because the companion's source is already public on GitHub, so meeting the source duty costs nothing, while a commercial license is a recurring fee. Risk: GPL covers the companion binary only, not the MIT extension, so keep the two licenses stated separately. Fallback: buy the commercial license if the companion ever goes closed.
 
-## P2/P3: Product Decisions (2026-07-12 audit)
+## P2/P3: Product Decisions
 
-- [ ] P3: SponsorBlock segment submission and voting
-  Why: Astra reads the SponsorBlock commons (`skipSegments` GET only) with no path to contribute, and reviewers of competing tools repeatedly ask for a local correction path when a segment is wrong. DeArrow casual mode is shipped as a UI precedent; DeArrow Voting was retired in v4.98.0 because its write path never worked (see the item below).
-  Evidence: `extension/features/sponsorblock/index.js:242-306` (read-only); `casualMode` precedent in `extension/features/dearrow/index.js`; https://github.com/ajayyy/SponsorBlock/issues.
+- [ ] P3: SponsorBlock segment submission and voting (2026-07-12 audit)
+  Why: Astra reads the SponsorBlock commons (`skipSegments` GET only) with no way to contribute, and reviewers of competing tools keep asking for a local correction path when a segment is wrong. DeArrow Voting was retired in v4.98.0 because its write path never worked.
   Touches: `extension/features/sponsorblock/index.js`, `extension/core/credential-vault.js` or a new durable domain for the private user ID, `extension/core/data-flow.js`, settings schema and locales.
-  Acceptance: off by default and GitHub-full only; a locally generated private user ID is stored in a backup-excluded, scrub-covered domain; voting works before submission is enabled; every write is rate-budgeted and surfaces failures through `external-api-health`.
+  Acceptance: off by default and github-full only; a locally generated private user ID in a backup-excluded, scrub-covered domain; voting works before submission is enabled; every write is rate-budgeted and reports failures through `external-api-health`.
   Complexity: L
-  Blocker: Requires maintainer product/liability judgment on whether Astra should carry submission at all, versus voting only or neither. The choice changes the identity, durable-storage, and outbound-write design and cannot be inferred from the repository.
+  Blocker: whether Astra should carry submission at all, or voting only, or neither, is a product and liability call that changes the identity and storage design. Retested 2026-12-24: no decision recorded.
+  Recommendation: voting only, because it needs just the private user ID and one endpoint, while submission brings moderation questions and more ways to get a user banned from SponsorBlock. Fallback: neither, and stay read only.
 
-## P1: Trust / Reliability / Distribution
-
-- [ ] P1: Chrome Web Store and Edge submission (store-safe profile)
-  Why: The store-safe build profile exists and strips AI/Cobalt/loopback permissions, but has never been submitted. Every major competitor (Enhancer, ImprovedTube, Tweaks, Unhook) is CWS-published. Side-loading requires developer mode, which most users won't enable. The release already emits `astra-deck-chromium-store-chrome-v*.zip` (no downloader module, no `downloads`/companion permissions, no Cobalt or loopback origins), and the build and static store-profile gates pass. (Merged 2026-11-23 with the duplicate "Chromium store publication" entry from 2026-08-11.)
-  Evidence: CWS review process docs; `docs/cws-submission-checklist.md` and `docs/store-permission-rationale.md` already prepared; Enhancer for YouTube and ImprovedTube are CWS precedent for 100-200+ feature YouTube extensions.
-  Touches: Chrome Web Store and Edge developer dashboards, `docs/cws-submission-checklist.md`, store listing assets (screenshots, description)
-  Acceptance: the `chromium-store` ZIP submitted to both stores with the privacy and permission forms filled from those two docs, and the live listing URLs or the review feedback recorded.
-  Complexity: M
-  Blocker: the maintainer's store accounts, sign-in and submission authority; Edge also asks for government-ID verification. Also waits on the DeArrow permission item above. Retested 2026-11-23: no store account on this machine.
-
-- [ ] P1: Firefox AMO submission (store-safe profile)
-  Why: Firefox XPI distribution currently requires manual install. AMO listing provides auto-updates, trust signal, and discoverability. Firefox 153+ manifest patch is already automated.
-  Evidence: AMO updated policies (August 2025); Enhancer for YouTube lost Firefox AMO presence, creating an opportunity gap.
-  Touches: AMO developer dashboard, `scripts/manifest-patch.js` output verification, store listing assets
-  Acceptance: Store-safe XPI submitted to AMO and either approved or rejected with actionable feedback.
-  Complexity: M
-  Blocker: Requires manual AMO developer dashboard interaction (screenshots, listing copy, human review submission). Cannot be automated.
-
-## P3: Discovery (2026-08-06)
-
-- [ ] P3: Set the repository social-preview image
-  Why: the description, homepage and 14 topics were refreshed programmatically
-  on 2026-08-06 and are recorded in `docs/repo-settings.md`; the social-preview
-  image is the one remaining piece of discovery metadata still unset. It is what
-  renders when the repo is linked from anywhere outside GitHub.
-  Where: repository Settings -> General -> Social preview.
-  Acceptance: an image is set and `docs/repo-settings.md` records what it is.
-  Complexity: S
-  Blocker: Upload-only. GitHub exposes no REST endpoint for the social-preview
-  image, so it cannot be set from `gh api`. It needs a maintainer with the
-  Settings page open. Everything else in that roadmap item is done.
-
-## P3: Needs a signed-in YouTube session (retargeted 2026-11-23)
-
-- [ ] P3: On-device comment drafting
-  Why: on-device text generation could help draft a comment without a BYO key.
-  Retested 2026-11-23: the Writer and Rewriter APIs this was waiting on never reached stable, and Google now marks them deprecated ("don't build new features on them", chrome.dev Writer/Rewriter playground; obetomuniz/web-ai-sdk#322). Build it on the Prompt API (`LanguageModel`, stable since Chrome 148), which Local Summary and Transcript Q&A already probe and use, with the same fallback to the user's own provider.
-  Touches: `extension/ytkit.js` (comment composer), `core/local-ai.js`, `core/capability-probe.js`, settings schema, locales.
-  Acceptance: off by default; a Draft button in YouTube's comment box writes on-device when `LanguageModel` is available and says so when it isn't; nothing is posted for the user.
-  Complexity: M
-  Blocker: the comment box only exists for a signed-in viewer, and `commentComposer` is one of the selector surfaces still unproven signed out (see the selector item below). `.auth/` held zero cookies on 2026-11-23.
-
-## P2: Browser-Gated
-
-- [ ] P2: Capture the selector surfaces only a signed-in account can see
-  Why: Six selector surfaces can't be proven signed out, so they're the only ones still on `scripts/selector-evidence-exceptions.json`: `commentComposer`, `notifications`, `subscriptions`, `feedExperimentChips`, `feedPrompt` and `feedSponsored`. `mhtml/YouTube.mhtml` is also still the April capture, because a signed-out home page has no feed. These names appear in the code and on no surface I can reach, so they can't be confirmed or retired yet: `ytd-channel-avatar-editor`, `ytd-feedback-option-renderer`, `ytd-feedback-question-renderer`, `ytd-feedback-survey-renderer`, `ytd-movie-offer-module-renderer`.
-  Touches: `scripts/capture-watch-mhtml.js` (`history`, `watch-later`, `notifications` profiles), `scripts/selector-evidence-exceptions.json`, those six selector packs.
-  Acceptance: A signed-in capture or probe of the home feed, Subscriptions, the comment box and the notifications menu. Each surface re-dated or its dead names moved to fallback, and the exceptions list empty or down to what needs a served ad.
-  Complexity: S
-  Blocker: Needs Matt's sign-in. Retested 2026-10-31: `.auth/` holds zero cookies and the capture helper refuses repo-local profiles, so there's no account to drive. Signed out, the Delhi Modern part of this entry is done: every critical `playerChrome` and `playerSettings` selector matches a capture from today, and 23 of the 29 owed surfaces came back through captures and `npm run probe:selector-surfaces`. `feedSponsored` also needs an ad to be served, and none appeared on the signed-out pages visited. Retested 2026-11-23: still zero cookies.
-
-## P1: Premise disproven, needs a product decision (2026-09-05)
-
-- [ ] P1: Retire the inert panel stylesheets from `ytkit.js`
-  Why: `docs/architecture.md:157` §9 states the legacy panel sheets are overridden by
-  `core/settings-visual-system.js` for almost every selector, that editing them changes
-  nothing visible, and that panel CSS cannot be reasoned about by reading. Seven of the
-  last 200 commits are light-theme and surface repair (`84b95890`, `9f9ae66f`,
-  `9ed81851`, `42ad587a`, `b5a4950d`, `89660ce7`, `749f4eea`).
-  Evidence: `injectPanelStyles()` spans `extension/ytkit.js:43790-45199` (1,410 lines);
-  `scripts/probe-panel-colors.js:101-147` already reports, per surface, the computed
-  value and the sheet index that supplied it. Distinct from the blocked item
-  "Establish one canonical implementation per extracted extension feature", which owns
-  the duplicate `buildSettingsPanel()` DOM builder and needs a live Tampermonkey session;
-  this half is verifiable headlessly. `PALETTE_CSS` at `ytkit.js:43680` is eager and
-  load-bearing and must not be touched.
-  Touches: `extension/ytkit.js`, `extension/core/settings-visual-system.js`,
-  `scripts/probe-panel-colors.js`, `tests/settings-visual-system.test.js`,
-  `tests/ytkit-token-definitions.test.js`.
-  Acceptance: `npm run probe:panel-colors` reports no surface whose winning carrier is a
-  legacy sheet, every declaration that did win has been ported into
-  `settings-visual-system.js`, the legacy sheets are deleted, the reported stylesheet
-  count drops, and `audit:contrast`, `audit:light-theme`, `smoke:light-surfaces` and
-  `smoke:theme-controls` all pass unchanged in both themes.
+- [ ] P1: Retire the inert panel stylesheets from `ytkit.js` (premise disproven 2026-09-05)
+  Why: `docs/architecture.md` §9 used to say the legacy panel sheets were overridden almost everywhere. Measured with `node scripts/probe-panel-colors.js --legacy-audit`, that's false: 206 rules carrying 1,544 declarations across 3 legacy sheets set structure the visual system never sets (`min-height`, gaps, margins, padding, font sizes, line clamps, positioning) on `.ytkit-badge`, `.ytkit-search-*`, `.ytkit-nav-meta`, `.ytkit-feature-meta`, `.ytkit-feature-badge` and the brand header. Legacy `sheet#56` is still the only source of `.ytkit-nav-btn.active`'s background. §9 was corrected in place.
+  What's possible: a port, not a deletion. Move the declarations into `core/settings-visual-system.js` in batches, each re-checked with `--legacy-audit` plus the contrast, light-theme and theme-control lanes, until the audit reports zero.
   Complexity: L
-  Blocker: the sheets are not inert, so "retire" is not a deletion and the
-  acceptance criterion as written would ship a broken panel. Measured
-  2026-09-05 with `node scripts/probe-panel-colors.js --legacy-audit`, which
-  was added for this item.
-
-  - **206 rules carrying 1,544 declarations across 3 legacy sheets set
-    properties the visual system sets on no element those rules match.** They
-    are not colour: they are `min-height`, `flex-wrap`, `row-gap`/`column-gap`,
-    `margin`, `padding`, `font-size`, `line-height`, `letter-spacing`,
-    `text-transform`, `-webkit-line-clamp`, `white-space-collapse`, `position`,
-    `transform` and `box-sizing`, on `.ytkit-badge`, `.ytkit-search-*`,
-    `.ytkit-nav-meta` (11 elements), `.ytkit-feature-meta` (217 elements),
-    `.ytkit-feature-badge` (220 elements) and the brand header.
-  - The visual system covers **painting** (backgrounds, borders, shadows,
-    accent surfaces) on the surfaces it claims. The legacy sheets still carry
-    the panel's **structure**. `docs/architecture.md` §9 has been corrected in
-    place to say so, with the measurement, so the next reader does not
-    re-derive this.
-  - The probe also disproves the narrower reading. Legacy `sheet#56` is still
-    the only carrier of `.ytkit-nav-btn.active`'s background, and is the
-    winning carrier of `transparent` for `.ytkit-content`,
-    `.ytkit-feature-card` and `.ytkit-sub-card`.
-  - What is actually available here is a **port**, not a retirement: move 1,544
-    declarations into `settings-visual-system.js` in reviewable batches, each
-    batch re-verified with `--legacy-audit` plus the contrast, light-theme and
-    theme-control lanes, until the audit reports zero. That is a different item
-    with a different size, and it needs a decision on whether a panel-CSS
-    consolidation of that scale is worth the regression risk against a product
-    whose release channels are already six versions behind.
-  - Three defects in the probe itself were fixed to get this measurement
-    (`1a4c384a`): a two-slash `file://` URL that parsed `C:` as the URL host, a
-    missing `--allow-file-access-from-files` that stopped the module graph
-    loading, and an EPERM from the cleanup `finally` that replaced every real
-    error with a temp-path permission message.
-
-## P3: Needs a browser run (2026-10-09)
-
-- [ ] P3: Surfaces the 2026-09-28 polish pass didn't reach
-  Why: that pass covered the Command Deck, popup, side panel, download panel, Video
-  Hider, transcript states, comment search, toasts and the Theater Split captures.
-  These got no light/dark and state review: the live chat enhancements, the AI summary
-  and Transcript Q&A dialogs, the Subscription Groups manager, the player right-click
-  menu, the SponsorBlock segment UI, the Digital Wellbeing prompts, and (new on
-  2026-10-09) the userscript panel's release note.
-  Where: `extension/live-chat.js` / `live-chat.css`, `extension/ytkit.js`
-  (`aiVideoSummary`), `extension/features/subscription-groups`,
-  `extension/features/sponsorblock`, `extension/features/digital-wellbeing`,
-  `extension/core/settings-visual-system.js` (`.ytkit-release-note`).
-  Blocker: headless captures in light and dark.
-  Acceptance: each surface captured in light and dark (default, hover, focus,
-  disabled, empty, error), with findings fixed or logged.
-  Retested 2026-11-23: headless captures aren't a blocker. This is in progress as
-  uncommitted work in the main checkout (light themes and hover states for AI Summary,
-  the player menu, live chat, Digital Wellbeing and the release note link, with
-  `probe-light-surfaces.js` reading hovered rows in both themes). It gets finished and
-  committed there, not rebuilt beside it.
-
-- [ ] P3: Open the awesome-userscripts pull request
-  Why: users browse awesome-scripts/awesome-userscripts for scripts, and Astra isn't
-  on it (checked 2026-10-09: no Astra, YTKit or SysAdminDoc entry). README now names
-  the tested pairs (Firefox with Violentmonkey 2.47.0 and with Tampermonkey 5.5.0, from
-  `npm run smoke:userscript-managers`).
-  Blocker: its CONTRIBUTING.md asks that the script be confirmed working on a current
-  browser and manager, with the pair named in the pull request. The manager smoke runs
-  in Firefox, which hangs at session creation on 156 (above), and a run needs the
-  owner's word. A public claim waits for a pass.
-  Ready to send once it passes: fork, add the entry first in the YouTube section
-  (alphabetical, ahead of "Disable YouTube Hotkeys…"), run `npm ci --ignore-scripts`
-  and `npm run lint` there, open the PR naming the browser, manager and versions that
-  passed. Entry, in their markup:
-  `<details> <!-- Astra Deck -->` / `<summary><a href="https://github.com/SysAdminDoc/Astra-Deck">Astra Deck</a> - Adds a settings panel with about 480 YouTube options, including feed and channel filters, player controls, themes and SponsorBlock.</summary><br>`
-  / a screenshot blockquote (the README's settings panel capture) / `💾 Install`
-  (https://raw.githubusercontent.com/SysAdminDoc/Astra-Deck/main/YTKit.user.js) /
-  `📖 Readme` (#userscript-tampermonkey--violentmonkey) / `🐛 Report bug` (issues).
-  Acceptance: a pull request following that CONTRIBUTING.md is open.
-Retested 2026-10-31: the manager smoke passes on Tampermonkey 5.5.0 and Violentmonkey 2.47.0 after fixing its stale avatar assertion. Violentmonkey does not enforce SRI. Opening the pull request is an outward GitHub write, so it waits for Matt's word. Retested 2026-11-23: the manager smoke passed again in the v4.110.0 release gate; still waiting on his word.
-
-- [ ] P3: Submit Astra Deck to Lissy93/awesome-privacy's Browser Extensions section
-  Why: that list (9,942 stars, pushed 2026-10-10) carries SponsorBlock and DeArrow side by
-  side, accepts own-project submissions, and Astra meets its bar: open source, no telemetry,
-  repo since 2025-07-12 and first release 2026-02-20 (both past the four-month rule), a
-  stable release line.
-  Blocker: the list's CONTRIBUTING.md (read 2026-10-10, "AI" section) says AI must not
-  write the text people read or submit a pull request on its own, says low-effort
-  self-promotion PRs get closed without feedback, and asks submitters to declare their
-  affiliation. The entry and the pull request have to be the owner's own words.
-  Ready for the owner: fork, add an entry at the bottom of Browser Extensions in
-  `awesome-privacy.yml` (the only file to edit), run `make validate`, fill in every
-  section of their PR template, and say the project is yours. Points worth making: no
-  telemetry, settings stay in the browser, and release feeds are signed.
-  Acceptance: the owner's pull request is open.
+  Blocker: whether a panel-CSS port of that size is worth the regression risk is a product call. Retested 2026-12-24: the measurement still stands, and no decision is recorded.
+  Recommendation: don't port, and close this entry, because moving 1,544 working declarations changes nothing a user can see and only adds regression risk. Fallback: port the one sheet involved if a real panel bug ever traces back to a legacy rule.
 
 ## P2: Waiting on owner release decision (2026-12-21)
 
-- [ ] P2: Publish a current `v4.113.0+` GitHub Release to close the gap since `v4.110.1` (`2026-11-23`)
-  Why: Self-hosted CRX/ZIP and userscript installs currently receive `v4.110.1` as Latest and miss three releases of light-theme parity, multi-tab 3-way merge, backup parity, and startup optimizations.
-  Blocker: Publishing a GitHub Release, tagging, or bumping versions requires Matt's explicit go-ahead (and `ytkit.pem` if CRX artifacts are desired; `--no-crx` otherwise).
-  Recommendation: Once the current drain finishes under `## [Unreleased]`, run `npm run release:prepare:no-crx` (or `release:prepare` with `ytkit.pem`), bump, tag, sync userscript commit pins, and publish the GitHub Release so self-hosted users get the accumulated fixes.
-  Acceptance: `npm run release:prepare` passes cleanly, the tagged GitHub Release is marked Latest with verified SHA-256 digests and signatures, and `YTKit.user.js` `@require` pins resolve over jsDelivr.
-
-- [ ] P2: Verify signed-in-only YouTube surfaces and live NVDA screen-reader output (2026-12-22)
-  Why: Automated headless smokes run signed out and do not exercise authenticated YouTube surfaces (account switcher, History, Studio-adjacent links, Membership/Super Chat badges) or live NVDA speech output.
-  Where: `extension/early.css`, `extension/features/live-chat/index.js`, `extension/features/watch-later/index.js`, `scripts/`
-  Blocker: `.auth/` has zero cookies and the hard rule keeps automated account-touching tests off Matt's personal profile; live NVDA speech verification requires a human at a screen reader.
-  Recommendation: Sign a throwaway Google test account into `.auth/` once to verify all signed-in items in one session, and run the NVDA checklist in `docs/screen-reader-evidence.json` during the next release readiness pass.
-  Acceptance: Signed-in surfaces render cleanly in dark and light themes without unintended avatar/badge hiding, and `docs/screen-reader-evidence.json` passes `npm run release:readiness`.
+- [ ] P2: Publish a current GitHub Release to close the gap since `v4.110.1` (2026-11-23)
+  Why: self-hosted ZIP and userscript installs still get v4.110.1 as Latest, and `## [Unreleased]` has grown since: Play All on channel tabs, the Comment Draft Button, the rebuilt Hide Ask AI, the dead SponsorBlock mirror's removal, the Firefox 153 floor and a long list of fixes.
+  Blocker: a tag, a bump or a GitHub Release needs Matt's word (and `ytkit.pem` if CRX artifacts are wanted, `--no-crx` otherwise). Retested 2026-12-24: Latest is still v4.110.1.
+  Recommendation: release now with `npm run release:prepare:no-crx`, because self-hosted users are missing a month of features and fixes. Fallback: wait for the throwaway-account sitting so the signed-in fixes ship verified.
+  Acceptance: `npm run release:prepare` passes, the tagged release is Latest with verified SHA-256 digests, and the `YTKit.user.js` `@require` pins resolve over jsDelivr.
