@@ -58,7 +58,7 @@ A new install looks like YouTube with the clutter gone. Shorts, AI buttons and p
 | `store-safe` | Downloads through Astra Downloader, without the features that need access to more sites |
 | `chromium-store` | The same as `store-safe`, with no downloads |
 
-To update, unzip the new version over the old folder and press the reload icon on Astra's card. [INSTALL.md](INSTALL.md) has more detail, along with help moving over from BlockTube, Iridium or Enhancer for YouTube.
+To update, unzip the new version over the old folder and press the reload icon on Astra's card. [INSTALL.md](INSTALL.md) has more detail, along with help moving over from BlockTube, UnTrap, ImprovedTube, Control Panel for YouTube and a few others.
 
 ### Firefox
 

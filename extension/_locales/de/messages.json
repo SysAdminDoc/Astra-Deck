@@ -5976,6 +5976,33 @@
   "forceDvrDegraded": {
     "message": "DVR konnte nicht aktiviert werden, weil sich die Live-Player-Antwort geändert hat."
   },
+  "foreignImportCarryTplOne": {
+    "message": "{count} Einstellung wird übernommen ({names})"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "{count} Einstellungen werden übernommen ({names})"
+  },
+  "foreignImportMoreTpl": {
+    "message": "+{count} weitere"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "{count} hat hier keine Entsprechung: {names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "{count} haben hier keine Entsprechung: {names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "nichts davon ändert eine Astra-Deck-Einstellung"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}. Deine Einstellungen stimmen schon überein, daher wurde nichts geändert."
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool}: {carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool}: {carried}. {unmatched}"
+  },
   "groupQuickControls": {
     "message": "Schnellsteuerungen"
   },
@@ -8962,6 +8989,9 @@
   },
   "statusExportFail": {
     "message": "Export fehlgeschlagen"
+  },
+  "statusForeignImportedUndo": {
+    "message": "Einstellungen importiert. Klicke auf „Import rückgängig“, um den vorherigen Zustand wiederherzustellen. Der Wiederherstellungspunkt bleibt 7 Tage lang erhalten, auch nach dem Schließen des Browsers."
   },
   "statusImportBackupFileFailed": {
     "message": "Astra Deck konnte zuvor keine Sicherungsdatei deiner vorherigen Daten speichern; „Import rückgängig“ ist daher der einzige Weg zurück.",

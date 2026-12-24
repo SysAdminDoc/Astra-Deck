@@ -5976,6 +5976,33 @@
   "forceDvrDegraded": {
     "message": "Не удалось включить DVR, потому что изменился ответ плеера трансляции."
   },
+  "foreignImportCarryTplOne": {
+    "message": "Будет перенесена {count} настройка ({names})"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "Будут перенесены настройки: {count} ({names})"
+  },
+  "foreignImportMoreTpl": {
+    "message": "+ ещё {count}"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "Нет соответствия здесь для {count}: {names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "Нет соответствия здесь для {count}: {names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "ни одна настройка Astra Deck не меняется"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}. Ваши настройки уже совпадают, поэтому ничего не изменено."
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool}: {carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool}: {carried}. {unmatched}"
+  },
   "groupQuickControls": {
     "message": "Быстрые элементы"
   },
@@ -8962,6 +8989,9 @@
   },
   "statusExportFail": {
     "message": "Ошибка экспорта"
+  },
+  "statusForeignImportedUndo": {
+    "message": "Настройки импортированы. Нажмите «Отменить импорт», чтобы восстановить прежнее состояние. Точка отмены действует 7 дней и сохраняется после закрытия браузера."
   },
   "statusImportBackupFileFailed": {
     "message": "Astra Deck не смог заранее сохранить файл резервной копии прежних данных, поэтому вернуть их можно только через «Отменить импорт».",

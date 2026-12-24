@@ -6001,6 +6001,33 @@
   "forceDvrDegraded": {
     "message": "DVR could not be enabled because the live player response changed."
   },
+  "foreignImportCarryTplOne": {
+    "message": "{count} setting carries over ({names})"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "{count} settings carry over ({names})"
+  },
+  "foreignImportMoreTpl": {
+    "message": "+{count} more"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "{count} has no match here: {names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "{count} have no match here: {names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "none of it changes an Astra Deck setting"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}. Your settings already match, so nothing was changed."
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool}: {carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool}: {carried}. {unmatched}"
+  },
   "groupQuickControls": {
     "message": "Quick Controls"
   },
@@ -9024,6 +9051,9 @@
   },
   "statusExportFail": {
     "message": "Export failed"
+  },
+  "statusForeignImportedUndo": {
+    "message": "Settings imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser."
   },
   "statusImportBackupFileFailed": {
     "message": "Astra Deck could not save a backup file of your previous data first, so Undo Import is the only way back.",

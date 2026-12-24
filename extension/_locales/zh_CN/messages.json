@@ -5976,6 +5976,33 @@
   "forceDvrDegraded": {
     "message": "由于直播播放器响应发生变化，无法启用 DVR。"
   },
+  "foreignImportCarryTplOne": {
+    "message": "将沿用 {count} 项设置（{names}）"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "将沿用 {count} 项设置（{names}）"
+  },
+  "foreignImportMoreTpl": {
+    "message": "另有 {count} 项"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "{count} 项在这里没有对应设置：{names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "{count} 项在这里没有对应设置：{names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "不会改变任何 Astra Deck 设置"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}。你的设置已经一致，因此未做任何更改。"
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool}：{carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool}：{carried}。{unmatched}"
+  },
   "groupQuickControls": {
     "message": "快捷控件"
   },
@@ -8962,6 +8989,9 @@
   },
   "statusExportFail": {
     "message": "导出失败"
+  },
+  "statusForeignImportedUndo": {
+    "message": "设置已导入。点击“撤销导入”可恢复到先前状态。撤销点可保留 7 天，关闭浏览器后依然有效。"
   },
   "statusImportBackupFileFailed": {
     "message": "Astra Deck 未能先保存你之前数据的备份文件，因此“撤销导入”是唯一的回退方式。",

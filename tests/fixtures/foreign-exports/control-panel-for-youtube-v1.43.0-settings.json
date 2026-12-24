@@ -1,0 +1,17 @@
+{
+  "extensionId": "control-panel-for-youtube",
+  "schemaVersion": 1,
+  "settings": {
+    "alwaysUseTheaterMode": true,
+    "disableHomeFeed": true,
+    "hideChannelWatermark": false,
+    "hideComments": true,
+    "hideEndCards": false,
+    "hideLive": true,
+    "hideMixes": false,
+    "hidePlaylists": true,
+    "redirectChannelToVideos": true,
+    "redirectLogoToSubscriptions": true
+  },
+  "version": "1.43.0"
+}

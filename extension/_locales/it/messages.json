@@ -5976,6 +5976,33 @@
   "forceDvrDegraded": {
     "message": "Impossibile attivare il DVR perché la risposta del player della diretta è cambiata."
   },
+  "foreignImportCarryTplOne": {
+    "message": "{count} impostazione viene trasferita ({names})"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "{count} impostazioni vengono trasferite ({names})"
+  },
+  "foreignImportMoreTpl": {
+    "message": "+{count} altre"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "{count} non ha un equivalente qui: {names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "{count} non hanno un equivalente qui: {names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "nulla modifica un'impostazione di Astra Deck"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}. Le tue impostazioni corrispondono già, quindi non è stato modificato nulla."
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool}: {carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool}: {carried}. {unmatched}"
+  },
   "groupQuickControls": {
     "message": "Controlli rapidi"
   },
@@ -8962,6 +8989,9 @@
   },
   "statusExportFail": {
     "message": "Esportazione fallita"
+  },
+  "statusForeignImportedUndo": {
+    "message": "Impostazioni importate. Fai clic su «Annulla importazione» per ripristinare lo stato precedente. Il punto di annullamento dura 7 giorni e resta disponibile anche dopo la chiusura del browser."
   },
   "statusImportBackupFileFailed": {
     "message": "Astra Deck non è riuscito a salvare prima un file di backup dei tuoi dati precedenti, quindi «Annulla importazione» è l'unica via di ritorno.",

@@ -4292,10 +4292,21 @@ async function importSettings(file) {
         if (file.size > persistedDomains.MAX_BACKUP_BYTES) throw new Error('Import file exceeds the 512 MB safety limit');
         const text = await file.text();
         let data;
+        let parseError = null;
         let permissionCleanup = { ok: true, removed: false, hostname: '' };
         try {
             data = JSON.parse(text);
-        } catch (parseError) {
+        } catch (error) {
+            parseError = error;
+        }
+        // Settings exported by UnTrap, ImprovedTube or Control Panel for
+        // YouTube. UnTrap's export is base64 text, so it is looked for even
+        // when the file isn't JSON.
+        const foreignImport = globalThis.AstraForeignSettingsImport;
+        const foreignExport = foreignImport && !(parseError === null && persistedDomains.isBlockTubeBackup(data))
+            ? foreignImport.detectForeignExport(text, parseError ? undefined : data)
+            : null;
+        if (parseError && !foreignExport) {
             // A raw SyntaxError names a byte offset ("Unexpected token < in JSON
             // at position 0"), which tells the user nothing about which file to
             // pick. Every other import failure path here has hand-written copy;
@@ -4312,7 +4323,41 @@ async function importSettings(file) {
         let sanitized = null;
         let previewText;
         let blockTubeLocal = null;
-        if (persistedDomains.isBlockTubeBackup(data)) {
+        let foreignLocal = null;
+        if (foreignExport) {
+            // Only the options that mean the same thing here are written, on
+            // top of the current settings, through the same validation as a
+            // backup. Everything else stays as it is.
+            const schema = globalThis.__YTKIT_SETTINGS_SCHEMA__;
+            const importCatalog = await loadSettingsImportCatalog();
+            foreignLocal = await readLocalStorageSnapshot();
+            const storedSettings = isPlainObject(foreignLocal[STORAGE_KEYS.settings])
+                ? foreignLocal[STORAGE_KEYS.settings]
+                : (popupState.settings || {});
+            const plan = foreignImport.planForeignImport(foreignExport, {
+                schema,
+                current: { ...importCatalog.defaults, ...storedSettings }
+            });
+            const locale = document.documentElement.lang;
+            previewText = foreignImport.formatForeignImportPreview(plan, {
+                t,
+                tCount,
+                label: (key) => (schema?.settingDisplayLabel ? schema.settingDisplayLabel(key, t) : key),
+                joinNames: (names) => (schema?.joinNames ? schema.joinNames(names, locale) : names.join(', '))
+            });
+            if (!plan.changed.length) {
+                throw userFacingError(t('foreignImportNothingTpl', '{summary}. Your settings already match, so nothing was changed.')
+                    .replace('{summary}', () => previewText));
+            }
+            writes = {
+                [STORAGE_KEYS.settings]: mergeImportedSettingsWithDefaults(
+                    { ...storedSettings, ...plan.settings },
+                    importCatalog.defaults,
+                    importCatalog.settingsVersion,
+                    'foreign-import'
+                )
+            };
+        } else if (persistedDomains.isBlockTubeBackup(data)) {
             if (text.length > persistedDomains.BLOCKTUBE_MAX_BYTES) {
                 throw userFacingError(t('blockTubeImportTooLarge', 'That BlockTube backup is over 8 MB, so nothing was imported.'));
             }
@@ -4380,7 +4425,7 @@ async function importSettings(file) {
             .replace('{preview}', () => previewText), 'success', 6000);
         await new Promise((resolve) => (globalThis.requestAnimationFrame || setTimeout)(resolve, 0));
 
-        const currentLocal = blockTubeLocal || await readLocalStorageSnapshot();
+        const currentLocal = blockTubeLocal || foreignLocal || await readLocalStorageSnapshot();
         const keysToRemove = sanitized ? persistedDomains.extensionKeysToRemove(sanitized.domains, currentLocal) : [];
         const snapshot = await createCoordinatedSnapshot('import', {
             includePage: hasTranscriptDomain,
@@ -4449,8 +4494,11 @@ async function importSettings(file) {
         const importedStatus = transcriptSkipped
             ? t('statusBackupImportedNoTranscript',
                 'Extension data imported with Undo available. The transcript index was left unchanged because no responsive YouTube tab was available.')
-            : t('statusBackupImportedUndo',
-                'Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.');
+            : foreignExport
+                ? t('statusForeignImportedUndo',
+                    'Settings imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.')
+                : t('statusBackupImportedUndo',
+                    'Backup imported. Click Undo Import to restore the previous state. The undo point lasts 7 days and survives closing the browser.');
         const previewSummary = t('statusImportPreviewSummaryTpl', 'Preview: {preview}.')
             .replace('{preview}', () => previewText);
         const importSummary = t('statusImportSummaryTpl', '{status} {preview}')

@@ -5976,6 +5976,33 @@
   "forceDvrDegraded": {
     "message": "라이브 플레이어 응답이 변경되어 DVR을 사용 설정할 수 없었습니다."
   },
+  "foreignImportCarryTplOne": {
+    "message": "설정 {count}개를 가져옵니다({names})"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "설정 {count}개를 가져옵니다({names})"
+  },
+  "foreignImportMoreTpl": {
+    "message": "+{count}개 더"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "{count}개는 여기에 해당하는 설정이 없습니다: {names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "{count}개는 여기에 해당하는 설정이 없습니다: {names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "Astra Deck 설정은 바뀌지 않습니다"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}. 설정이 이미 같아서 변경된 내용이 없습니다."
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool}: {carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool}: {carried}. {unmatched}"
+  },
   "groupQuickControls": {
     "message": "빠른 컨트롤"
   },
@@ -8962,6 +8989,9 @@
   },
   "statusExportFail": {
     "message": "내보내기 실패"
+  },
+  "statusForeignImportedUndo": {
+    "message": "설정을 가져왔습니다. ‘가져오기 실행 취소’를 클릭하면 이전 상태로 복원됩니다. 실행 취소 지점은 7일 동안 유지되며 브라우저를 닫아도 사라지지 않습니다."
   },
   "statusImportBackupFileFailed": {
     "message": "Astra Deck이 이전 데이터의 백업 파일을 먼저 저장하지 못했으므로 ‘가져오기 실행 취소’가 유일한 복구 방법입니다.",

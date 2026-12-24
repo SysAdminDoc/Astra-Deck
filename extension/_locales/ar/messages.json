@@ -5976,6 +5976,33 @@
   "forceDvrDegraded": {
     "message": "تعذّر تفعيل DVR لأن استجابة المشغّل المباشر تغيّرت."
   },
+  "foreignImportCarryTplOne": {
+    "message": "سيُنقل {count} إعداد ({names})"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "ستُنقل {count} إعدادات ({names})"
+  },
+  "foreignImportMoreTpl": {
+    "message": "+{count} أخرى"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "{count} ليس له مقابل هنا: {names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "{count} ليس لها مقابل هنا: {names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "لا يغيّر أي إعداد في Astra Deck"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}. إعداداتك مطابقة بالفعل، لذلك لم يتغير شيء."
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool}: {carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool}: {carried}. {unmatched}"
+  },
   "groupQuickControls": {
     "message": "عناصر التحكم السريعة"
   },
@@ -8962,6 +8989,9 @@
   },
   "statusExportFail": {
     "message": "فشل التصدير"
+  },
+  "statusForeignImportedUndo": {
+    "message": "تم استيراد الإعدادات. انقر على «تراجع عن الاستيراد» لاستعادة الحالة السابقة. تبقى نقطة التراجع صالحة 7 أيام وتظل متاحة بعد إغلاق المتصفح."
   },
   "statusImportBackupFileFailed": {
     "message": "تعذّر على Astra Deck حفظ ملف نسخة احتياطية من بياناتك السابقة أولاً، لذا «تراجع عن الاستيراد» هو السبيل الوحيد للعودة.",

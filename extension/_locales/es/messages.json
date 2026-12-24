@@ -5976,6 +5976,33 @@
   "forceDvrDegraded": {
     "message": "No se pudo habilitar el DVR porque cambió la respuesta del reproductor en vivo."
   },
+  "foreignImportCarryTplOne": {
+    "message": "Se transfiere {count} ajuste ({names})"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "Se transfieren {count} ajustes ({names})"
+  },
+  "foreignImportMoreTpl": {
+    "message": "+{count} más"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "{count} no tiene equivalente aquí: {names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "{count} no tienen equivalente aquí: {names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "nada de ello cambia un ajuste de Astra Deck"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}. Tus ajustes ya coinciden, así que no se cambió nada."
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool}: {carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool}: {carried}. {unmatched}"
+  },
   "groupQuickControls": {
     "message": "Controles rápidos"
   },
@@ -8962,6 +8989,9 @@
   },
   "statusExportFail": {
     "message": "Error al exportar"
+  },
+  "statusForeignImportedUndo": {
+    "message": "Configuración importada. Haz clic en «Deshacer importación» para restaurar el estado anterior. El punto de deshacer dura 7 días y sigue disponible aunque cierres el navegador."
   },
   "statusImportBackupFileFailed": {
     "message": "Astra Deck no pudo guardar antes un archivo de copia de seguridad de tus datos anteriores, así que «Deshacer importación» es la única vuelta atrás.",

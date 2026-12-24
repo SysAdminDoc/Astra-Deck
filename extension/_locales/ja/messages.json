@@ -5976,6 +5976,33 @@
   "forceDvrDegraded": {
     "message": "ライブのプレーヤーレスポンスが変更されたため、DVR を有効にできませんでした。"
   },
+  "foreignImportCarryTplOne": {
+    "message": "{count} 件の設定を引き継ぎます（{names}）"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "{count} 件の設定を引き継ぎます（{names}）"
+  },
+  "foreignImportMoreTpl": {
+    "message": "ほか {count} 件"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "{count} 件はここに対応する設定がありません: {names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "{count} 件はここに対応する設定がありません: {names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "Astra Deck の設定は何も変わりません"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}。設定はすでに一致しているため、何も変更されていません。"
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool}: {carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool}: {carried}。{unmatched}"
+  },
   "groupQuickControls": {
     "message": "クイックコントロール"
   },
@@ -8962,6 +8989,9 @@
   },
   "statusExportFail": {
     "message": "エクスポート失敗"
+  },
+  "statusForeignImportedUndo": {
+    "message": "設定をインポートしました。「インポートを取り消す」をクリックすると以前の状態に戻せます。取り消しポイントは 7 日間有効で、ブラウザーを閉じても失われません。"
   },
   "statusImportBackupFileFailed": {
     "message": "Astra Deck は以前のデータのバックアップファイルを先に保存できませんでした。「インポートを取り消す」が唯一の復元手段です。",

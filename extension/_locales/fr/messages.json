@@ -5976,6 +5976,33 @@
   "forceDvrDegraded": {
     "message": "Impossible d’activer le DVR, car la réponse du lecteur du direct a changé."
   },
+  "foreignImportCarryTplOne": {
+    "message": "{count} réglage est repris ({names})"
+  },
+  "foreignImportCarryTplOther": {
+    "message": "{count} réglages sont repris ({names})"
+  },
+  "foreignImportMoreTpl": {
+    "message": "+{count} autres"
+  },
+  "foreignImportNoMatchTplOne": {
+    "message": "{count} n'a pas d'équivalent ici : {names}"
+  },
+  "foreignImportNoMatchTplOther": {
+    "message": "{count} n'ont pas d'équivalent ici : {names}"
+  },
+  "foreignImportNoneCarry": {
+    "message": "rien ne modifie un réglage d'Astra Deck"
+  },
+  "foreignImportNothingTpl": {
+    "message": "{summary}. Vos réglages correspondent déjà, rien n'a donc été modifié."
+  },
+  "foreignImportSummaryShortTpl": {
+    "message": "{tool} : {carried}"
+  },
+  "foreignImportSummaryTpl": {
+    "message": "{tool} : {carried}. {unmatched}"
+  },
   "groupQuickControls": {
     "message": "Commandes rapides"
   },
@@ -8962,6 +8989,9 @@
   },
   "statusExportFail": {
     "message": "Échec de l'exportation"
+  },
+  "statusForeignImportedUndo": {
+    "message": "Paramètres importés. Cliquez sur « Annuler l'import » pour restaurer l'état précédent. Le point d'annulation reste valable 7 jours et survit à la fermeture du navigateur."
   },
   "statusImportBackupFileFailed": {
     "message": "Astra Deck n'a pas pu enregistrer au préalable un fichier de sauvegarde de vos données précédentes ; « Annuler l'import » est donc le seul retour possible.",

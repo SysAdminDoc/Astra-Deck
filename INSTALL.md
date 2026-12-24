@@ -118,6 +118,26 @@ The rules go into **Video Hider** and your settings stay as they were. Astra Dec
 
 When it finishes you'll see how many filters were added, already there, invalid, not supported or over the limit.
 
+### UnTrap, ImprovedTube and Control Panel for YouTube
+
+Settings from these three come across, and their exports are free:
+
+1. Export from the old extension.
+   - UnTrap: open the menu, then **More**, **Backup** and **Export**. UnTrap copies your settings as text, so paste it into a new text file and save that.
+   - ImprovedTube: **Settings**, then **Backup & reset**, **Export settings** and **Ok**. It saves a `.json` file.
+   - Control Panel for YouTube: on its options page, open the **Settings** tab, then **Backup & restore** and **Export**. It saves a `.json` file.
+2. In the Astra Deck popup, click **Import** and pick that file.
+
+The status line says which settings carry over and which have no match here. Astra Deck saves a backup file of your old settings before it changes anything, and **Undo Import** puts them back.
+
+Only options that mean the same thing come across: removing or redirecting Shorts, hiding related videos and end screens, autoplay, theater mode, the home page going to Subscriptions and the default channel tab are some of them. Hiding all comments or all of live chat, the player quality and square thumbnails have no match, so they're named in the list and left alone. UnTrap's export holds every switch, so only the ones you turned on are read, and its channel, video, comment and post filters stay behind.
+
+This needs the extension's popup. The userscript's settings panel can't read these files.
+
+### Unhook
+
+Unhook has no export, so there's nothing to bring over. Turn on what you used by hand. The closest matches are **Remove Shorts**, **Hide Home Feed**, **Hide Related Videos**, **Hide Video End Content** and **Disable Autoplay Next Video**.
+
 ### Iridium
 
 Iridium's repository is archived, and its README says it's no longer actively maintained. Its settings don't import, so turn on what you used by hand:
