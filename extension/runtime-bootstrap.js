@@ -168,6 +168,7 @@
         "features/subscription-groups/index.js",
         "features/digital-wellbeing/index.js",
         "features/settings-panel/index.js",
+        "features/foreign-settings-import/index.js",
         "features/player-dock/index.js",
         "features/search-hygiene/index.js",
         "features/search-while-watching/index.js",
@@ -209,7 +210,8 @@
     );
     const LAZY_FEATURE_MODULES = Object.freeze(
     [
-        "features/settings-panel/index.js"
+        "features/settings-panel/index.js",
+        "features/foreign-settings-import/index.js"
     ]
     );
     const LAZY_SETTINGS_MODULES = Object.freeze(

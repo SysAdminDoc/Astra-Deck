@@ -6099,7 +6099,27 @@ const STORAGE_KEYS = Object.freeze({
         },
         async importAllSettingsDetailed(jsonString) {
             try {
-                const importedData = JSON.parse(jsonString);
+                let importedData;
+                let parseError = null;
+                try {
+                    importedData = JSON.parse(jsonString);
+                } catch (error) {
+                    parseError = error;
+                }
+                // A file from another YouTube extension: UnTrap's export is
+                // base64 text, ImprovedTube's and Control Panel's are JSON with
+                // no exportVersion. Astra Deck and BlockTube backups skip this,
+                // so the importer loads only for a file it might read.
+                const maybeForeign = parseError
+                    || Array.isArray(importedData)
+                    || (isPlainObject(importedData)
+                        && !Object.prototype.hasOwnProperty.call(importedData, 'exportVersion')
+                        && !globalThis.YTKitCore?.persistedDomains?.isBlockTubeBackup?.(importedData));
+                if (maybeForeign) {
+                    const foreignExport = await this._detectForeignExport(jsonString, parseError ? undefined : importedData);
+                    if (foreignExport) return await this._importForeignExport(foreignExport);
+                }
+                if (parseError) throw parseError;
                 if (!isPlainObject(importedData)) return { ok: false, message: t('statusSettingsImportInvalidFormat', 'Invalid file format.') };
                 if (globalThis.YTKitCore?.persistedDomains?.isBlockTubeBackup?.(importedData)) {
                     return await this._importBlockTubeBackup(importedData, jsonString.length);
@@ -6351,6 +6371,66 @@ const STORAGE_KEYS = Object.freeze({
                 console.error("[YTKit] Failed to import settings:", e);
                 return { ok: false, message: e?.message || 'Invalid file format.' };
             }
+        },
+        // The extension imports features/foreign-settings-import on demand
+        // (LAZY_FEATURE_MODULES); the userscript runs it inline at startup.
+        async _detectForeignExport(text, parsed) {
+            if (!globalThis.AstraForeignSettingsImport) {
+                const ensure = globalThis.YTKitCore?.ensureFeatureModule;
+                if (typeof ensure === 'function') await ensure('features/foreign-settings-import/index.js');
+            }
+            const importer = globalThis.AstraForeignSettingsImport;
+            return typeof importer?.detectForeignExport === 'function' ? importer.detectForeignExport(text, parsed) : null;
+        },
+        // A settings file from UnTrap, ImprovedTube or Control Panel for
+        // YouTube. Only the options that mean the same thing here are written,
+        // on top of the current settings, through the same validation and
+        // transaction as a backup, so the toast's Undo puts them back. The
+        // message names what carried over and what has no match here.
+        async _importForeignExport(detected) {
+            const importer = globalThis.AstraForeignSettingsImport;
+            const schema = globalThis.__YTKIT_SETTINGS_SCHEMA__;
+            const plan = importer.planForeignImport(detected, {
+                schema,
+                current: { ...this.defaults, ...appState.settings }
+            });
+            const preview = importer.formatForeignImportPreview(plan, {
+                t,
+                tCount,
+                label: (key) => (typeof schema?.settingDisplayLabel === 'function' ? schema.settingDisplayLabel(key, t) : key),
+                joinNames: (names) => (typeof schema?.joinNames === 'function' ? schema.joinNames(names, formatLocale()) : names.join(', '))
+            });
+            if (!plan.changed.length) {
+                return {
+                    ok: false,
+                    message: t('foreignImportNothingTpl', '{summary}. Your settings already match, so nothing was changed.')
+                        .replace('{summary}', () => preview)
+                };
+            }
+            const backup = { settings: { ...appState.settings } };
+            // The bag is the live settings plus current-schema keys, so it is
+            // already at this version and no migration may re-run over it.
+            const newSettings = this._prepareImportedSettings(
+                { ...appState.settings, ...plan.settings },
+                { backupSchemaVersion: this.SETTINGS_VERSION }
+            );
+            const summary = { settingsUpdated: this._countChangedSettings(backup.settings, newSettings) };
+            const transaction = this._getSettingsImportTransaction();
+            if (!transaction) throw new Error('Settings import transaction service unavailable');
+            const write = (settings, failure) => StorageManager.setSync(STORAGE_KEYS.settings, settings).then((result) => {
+                if (result && result.ok === false) throw result.error instanceof Error ? result.error : new Error(failure);
+            });
+            const outcome = await transaction.run({
+                snapshot: () => backup,
+                summary,
+                restore: (snapshot) => write(snapshot.settings, 'Extension storage rejected the restored settings.'),
+                apply: () => write(newSettings, 'Extension storage rejected the imported settings.')
+            });
+            if (!outcome.ok) {
+                console.error('[YTKit] Foreign settings import failed, rolling back:', outcome.error || outcome.rollbackError);
+                return { ok: false, message: t('statusSettingsImportFailed', 'Import failed while applying data; previous state was restored.') };
+            }
+            return { ok: true, summary, message: `${preview}.` };
         },
         // A BlockTube or ChannelSieve backup adds to the Video Hider lists; it
         // never touches settings. Parsing and merging finish before the one

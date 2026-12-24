@@ -39,6 +39,9 @@ const FEATURE_SETTINGS = Object.freeze({
 // is). The userscript ships these inline.
 const LAZY_FEATURE_MODULES = Object.freeze([
     'features/settings-panel/index.js',
+    // Reads settings files from other YouTube extensions; only the panel's
+    // Import asks for it. The popup loads it as a classic script.
+    'features/foreign-settings-import/index.js',
 ]);
 
 // Default-off feature modules whose monolith entries carry a lazy-load stub

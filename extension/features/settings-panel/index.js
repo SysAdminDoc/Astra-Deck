@@ -6548,7 +6548,8 @@ function attachUIEventListeners() {
                         createToast(message, 'error');
                         setPanelStatus(message, 'error');
                     }
-                });
+                // UnTrap's export is saved as a .txt file.
+                }, { accept: '.json,application/json,.txt,text/plain' });
                 return;
             }
             if (e.target.closest('#ytkit-import-history')) {

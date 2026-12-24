@@ -58,9 +58,10 @@ test('project facts are collected from the shipped source surfaces', () => {
     // export moved out of ytkit.js into their own four, and the check for other installed copies is one more (141, 48).
     // The one that counts passed-over videos makes 142, 49, sidebar-order 143, 50,
     // profile-switch 144, 51, caption-timing 145, 52, followed-channels 146, 53,
-    // and channel-play-all 147, 54.
-    assert.equal(facts.runtimeModules, 147);
-    assert.equal(facts.featureModules.length, 54);
+    // channel-play-all 147, 54, and the on-demand foreign settings importer
+    // 148, 55.
+    assert.equal(facts.runtimeModules, 148);
+    assert.equal(facts.featureModules.length, 55);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two

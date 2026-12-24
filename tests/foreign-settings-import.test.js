@@ -14,7 +14,7 @@ const path = require('node:path');
 const schema = require('../extension/core/settings-schema.js');
 const { createPolicyProfile } = require('../extension/core/policy-profile.js');
 const defaults = require('../extension/default-settings.json');
-const foreign = require('../extension/popup/foreign-settings-import.js');
+const foreign = require('../extension/features/foreign-settings-import/index.js');
 
 const FIXTURES = path.join(__dirname, 'fixtures', 'foreign-exports');
 const english = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'extension', '_locales', 'en', 'messages.json'), 'utf8'));

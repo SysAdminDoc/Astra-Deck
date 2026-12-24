@@ -7,7 +7,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ## [Unreleased]
 
 ### Added
-- Import in the toolbar popup now reads settings exported by UnTrap, ImprovedTube and Control Panel for YouTube. It names what carries over and what has no match before applying, and Undo Import puts your old settings back. Unhook has no export, so INSTALL.md lists the closest Astra settings instead.
+- Import now reads settings exported by UnTrap, ImprovedTube and Control Panel for YouTube, in the toolbar popup and in the settings panel on YouTube (so userscript installs get it too). It names what carries over and what has no match, and Undo puts your old settings back. Unhook has no export, so INSTALL.md lists the closest Astra settings instead.
 - Local Summary now works with no AI model and no API key. When Chrome's built-in model isn't there and you haven't set up a provider, it picks key lines from the captions on your device, word for word, with timestamps you can click to jump to that moment. That covers Firefox and most userscript installs, where the button used to end in a missing key error.
 - Comment Draft Button. Type a few words in YouTube's comment or reply box, press Draft, and they come back written up as a comment you can edit or undo. It uses Chrome's built-in model on your device, or the AI provider you set up when there isn't one. It never presses Comment for you. Off by default, under Comments.
 - Settings Profiles has its controls now. Turn it on and its card lets you save your settings under a name, switch between saved ones, rename or delete them, and undo any of that. Switching takes effect right away with no reload. The description used to promise all this and there was nothing to click.

@@ -126,13 +126,11 @@ Settings from these three come across, and their exports are free:
    - UnTrap: open the menu, then **More**, **Backup** and **Export**. UnTrap copies your settings as text, so paste it into a new text file and save that.
    - ImprovedTube: **Settings**, then **Backup & reset**, **Export settings** and **Ok**. It saves a `.json` file.
    - Control Panel for YouTube: on its options page, open the **Settings** tab, then **Backup & restore** and **Export**. It saves a `.json` file.
-2. In the Astra Deck popup, click **Import** and pick that file.
+2. In the Astra Deck popup, click **Import** and pick that file. With the userscript, use **Import** at the bottom of Astra's settings panel on YouTube instead.
 
-The status line says which settings carry over and which have no match here. Astra Deck saves a backup file of your old settings before it changes anything, and **Undo Import** puts them back.
+The status line says which settings carry over and which have no match here. The popup saves a backup file of your old settings before it changes anything, and **Undo Import** puts them back. In the settings panel, **Undo** on the notice that follows does the same.
 
 Only options that mean the same thing come across: removing or redirecting Shorts, hiding related videos and end screens, autoplay, theater mode, the home page going to Subscriptions and the default channel tab are some of them. Hiding all comments or all of live chat, the player quality and square thumbnails have no match, so they're named in the list and left alone. UnTrap's export holds every switch, so only the ones you turned on are read, and its channel, video, comment and post filters stay behind.
-
-This needs the extension's popup. The userscript's settings panel can't read these files.
 
 ### Unhook
 

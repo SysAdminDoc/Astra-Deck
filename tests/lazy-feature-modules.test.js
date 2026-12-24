@@ -83,16 +83,19 @@ async function bootRuntime({ failing = new Set(), settings = {} } = {}) {
     }
 }
 
-test('the settings panel is the module the runtime defers', () => {
-    assert.deepEqual([...LAZY_FEATURE_MODULES], [PANEL]);
+test('the settings panel and the foreign settings importer are the modules the runtime defers', () => {
+    assert.deepEqual([...LAZY_FEATURE_MODULES], [PANEL, 'features/foreign-settings-import/index.js']);
     assert.match(bootstrapSource, /"features\/settings-panel\/index\.js"/,
         'the generated bootstrap carries the list it was built from');
+    assert.match(bootstrapSource, /"features\/foreign-settings-import\/index\.js"/);
 });
 
 test('a page loads without the settings panel module, and the first ask loads it once', async () => {
     const run = await bootRuntime();
     try {
         assert.ok(!run.loaded.includes(PANEL), 'startup must not import the panel');
+        assert.ok(!run.loaded.includes('features/foreign-settings-import/index.js'),
+            'startup must not import the foreign settings importer');
         assert.ok(run.loaded.includes('features/video-hider/index.js'), 'other feature modules still load at startup');
         assert.equal(run.loaded.at(-1), 'ytkit.js', 'the monolith still loads last');
         assert.equal(typeof run.core.ensureFeatureModule, 'function', 'ytkit.js gets a way to ask for it');

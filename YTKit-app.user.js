@@ -4302,7 +4302,23 @@ const STORAGE_KEYS = Object.freeze({
 		},
 		async importAllSettingsDetailed(jsonString) {
 			try {
-				const importedData = JSON.parse(jsonString);
+				let importedData;
+				let parseError = null;
+				try {
+					importedData = JSON.parse(jsonString);
+				} catch (error) {
+					parseError = error;
+				}
+				const maybeForeign = parseError
+					|| Array.isArray(importedData)
+					|| (isPlainObject(importedData)
+						&& !Object.prototype.hasOwnProperty.call(importedData, 'exportVersion')
+						&& !globalThis.YTKitCore?.persistedDomains?.isBlockTubeBackup?.(importedData));
+				if (maybeForeign) {
+					const foreignExport = await this._detectForeignExport(jsonString, parseError ? undefined : importedData);
+					if (foreignExport) return await this._importForeignExport(foreignExport);
+				}
+				if (parseError) throw parseError;
 				if (!isPlainObject(importedData)) return { ok: false, message: t('statusSettingsImportInvalidFormat', 'Invalid file format.') };
 				if (globalThis.YTKitCore?.persistedDomains?.isBlockTubeBackup?.(importedData)) {
 					return await this._importBlockTubeBackup(importedData, jsonString.length);
@@ -4532,6 +4548,57 @@ const STORAGE_KEYS = Object.freeze({
 				console.error("[YTKit] Failed to import settings:", e);
 				return { ok: false, message: e?.message || 'Invalid file format.' };
 			}
+		},
+		async _detectForeignExport(text, parsed) {
+			if (!globalThis.AstraForeignSettingsImport) {
+				const ensure = globalThis.YTKitCore?.ensureFeatureModule;
+				if (typeof ensure === 'function') await ensure('features/foreign-settings-import/index.js');
+			}
+			const importer = globalThis.AstraForeignSettingsImport;
+			return typeof importer?.detectForeignExport === 'function' ? importer.detectForeignExport(text, parsed) : null;
+		},
+		async _importForeignExport(detected) {
+			const importer = globalThis.AstraForeignSettingsImport;
+			const schema = globalThis.__YTKIT_SETTINGS_SCHEMA__;
+			const plan = importer.planForeignImport(detected, {
+				schema,
+				current: { ...this.defaults, ...appState.settings }
+			});
+			const preview = importer.formatForeignImportPreview(plan, {
+				t,
+				tCount,
+				label: (key) => (typeof schema?.settingDisplayLabel === 'function' ? schema.settingDisplayLabel(key, t) : key),
+				joinNames: (names) => (typeof schema?.joinNames === 'function' ? schema.joinNames(names, formatLocale()) : names.join(', '))
+			});
+			if (!plan.changed.length) {
+				return {
+					ok: false,
+					message: t('foreignImportNothingTpl', '{summary}. Your settings already match, so nothing was changed.')
+						.replace('{summary}', () => preview)
+				};
+			}
+			const backup = { settings: { ...appState.settings } };
+			const newSettings = this._prepareImportedSettings(
+				{ ...appState.settings, ...plan.settings },
+				{ backupSchemaVersion: this.SETTINGS_VERSION }
+			);
+			const summary = { settingsUpdated: this._countChangedSettings(backup.settings, newSettings) };
+			const transaction = this._getSettingsImportTransaction();
+			if (!transaction) throw new Error('Settings import transaction service unavailable');
+			const write = (settings, failure) => StorageManager.setSync(STORAGE_KEYS.settings, settings).then((result) => {
+				if (result && result.ok === false) throw result.error instanceof Error ? result.error : new Error(failure);
+			});
+			const outcome = await transaction.run({
+				snapshot: () => backup,
+				summary,
+				restore: (snapshot) => write(snapshot.settings, 'Extension storage rejected the restored settings.'),
+				apply: () => write(newSettings, 'Extension storage rejected the imported settings.')
+			});
+			if (!outcome.ok) {
+				console.error('[YTKit] Foreign settings import failed, rolling back:', outcome.error || outcome.rollbackError);
+				return { ok: false, message: t('statusSettingsImportFailed', 'Import failed while applying data; previous state was restored.') };
+			}
+			return { ok: true, summary, message: `${preview}.` };
 		},
 		async _importBlockTubeBackup(importedData, byteLength = 0) {
 			const codec = globalThis.YTKitCore?.persistedDomains;

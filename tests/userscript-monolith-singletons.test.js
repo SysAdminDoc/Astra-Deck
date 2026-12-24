@@ -122,7 +122,7 @@ test('MediaDLManager.runInstallAssist only calls the file ready once it was save
  * serialized-size estimator is contiguous and has no side-effecting top-level
  * initializers, so it is evaluated whole rather than stitched per helper.
  */
-function loadSettingsManager({ rejectKey = '' } = {}) {
+function loadSettingsManager({ rejectKey = '', foreign = false } = {}) {
     const store = new Map();
     const { createSettingsImportTransaction } = require(path.join(REPO_ROOT, 'extension', 'core', 'settings-import-transaction.js'));
     const begin = sources.ytkit.indexOf('const STORAGE_KEYS = Object.freeze({');
@@ -156,6 +156,14 @@ function loadSettingsManager({ rejectKey = '' } = {}) {
     // in another realm.
     for (const file of ['regex-safety.js', 'persisted-domains.js']) {
         vm.runInContext(require('fs').readFileSync(path.join(REPO_ROOT, 'extension', 'core', file), 'utf8'), sandbox);
+    }
+    // Other extensions' files need the schema and the importer the userscript
+    // runs inline (the extension imports it on demand).
+    if (foreign) {
+        Object.assign(sandbox, { atob, TextDecoder, formatLocale: () => 'en' });
+        for (const file of ['core/settings-schema.js', 'features/foreign-settings-import/index.js']) {
+            vm.runInContext(require('fs').readFileSync(path.join(REPO_ROOT, 'extension', file), 'utf8'), sandbox);
+        }
     }
     vm.runInContext([
         sources.ytkit.slice(begin, end),
@@ -206,6 +214,33 @@ test('settingsManager.importAllSettingsDetailed reports a message on malformed i
         assert.equal(typeof result.message, 'string');
         assert.ok(result.message.length > 0, 'a failed import must say why');
     }
+});
+
+const foreignExport = (name) => require('fs').readFileSync(path.join(__dirname, 'fixtures', 'foreign-exports', name), 'utf8');
+
+test('the in-page Import reads a Control Panel for YouTube export, and Undo puts the settings back', async () => {
+    const { obj, read } = loadSettingsManager({ foreign: true });
+    assert.equal(obj.defaults.autoTheaterMode, false);
+    assert.equal(obj.defaults.hideVideosHidePlaylists, false);
+    const result = await obj.importAllSettingsDetailed(foreignExport('control-panel-for-youtube-v1.43.0-settings.json'));
+    assert.equal(result.ok, true, result.message);
+    assert.match(result.message, /^Control Panel for YouTube: 5 settings carry over \(.+\)\. 1 has no match here: Hide comments\.$/);
+    // alwaysUseTheaterMode and hidePlaylists are on in the file.
+    assert.equal(read('settings')?.autoTheaterMode, true);
+    assert.equal(read('settings')?.hideVideosHidePlaylists, true);
+    assert.equal(read('settings')?.hideCreateButton, obj.defaults.hideCreateButton, 'a setting the file says nothing about stays put');
+    const undo = await obj.undoLastSettingsImport();
+    assert.equal(undo.ok, true, undo.message);
+    assert.equal(read('settings')?.autoTheaterMode, false);
+    assert.equal(read('settings')?.hideVideosHidePlaylists, false);
+});
+
+test('the in-page Import reads UnTrap\'s base64 export, which is not JSON', async () => {
+    const { obj, read } = loadSettingsManager({ foreign: true });
+    const result = await obj.importAllSettingsDetailed(foreignExport('untrap-settings.txt'));
+    assert.equal(result.ok, true, result.message);
+    assert.match(result.message, /^UnTrap: 5 settings carry over/);
+    assert.equal(read('settings')?.disableInfiniteScroll, true);
 });
 
 test('settingsManager.undoLastSettingsImport restores the pre-import snapshot', async () => {

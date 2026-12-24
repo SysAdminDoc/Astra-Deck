@@ -1,12 +1,14 @@
 'use strict';
 
-// extension/popup/foreign-settings-import.js
+// extension/features/foreign-settings-import/index.js
 // Settings files from other YouTube extensions. Each tool's export is
 // recognised by its own shape, and only the options that mean the same thing
 // here become Astra Deck settings; the rest are named in the preview as having
-// no match. Loaded as a classic popup script before popup.js, which shows the
-// preview and applies the result through its normal import path (undo point,
-// pre-import backup file, schema validation).
+// no match. The popup loads it as a classic script before popup.js, and the
+// in-page settings panel imports it on demand (LAZY_FEATURE_MODULES) when a
+// file isn't an Astra Deck or BlockTube backup. Each shows the preview and
+// applies the result through its normal import path (undo point, schema
+// validation). Evaluating it twice is harmless.
 //
 //   UnTrap        More > Backup > Export copies a base64 text; saved to a file.
 //                 The file holds every option, on or off.
