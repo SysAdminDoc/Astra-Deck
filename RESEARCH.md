@@ -20,6 +20,8 @@ Top opportunities, in order:
 9. Let panel search match separate words, synonyms and English names (P1, M, Verified).
 10. Put "Report this" and "Check for a fix" on the row that says a feature is broken (P1, M, Verified absent).
 
+Status on 2026-12-24: all ten are on main under `## [Unreleased]` in `CHANGELOG.md`, waiting for the next release.
+
 ## Product Map
 
 - **Core workflows**: hide or filter feeds (Video Hider, Shorts, subscription groups, ad cleanup); control playback (speed, quality, audio chain, SponsorBlock, DeArrow, dislike counts); study a video (transcript, notes, bookmarks, on-device or own-key AI); hand a download to a local companion app.
@@ -78,7 +80,7 @@ A near-empty tracker with this many live breakages is itself a finding. Nothing 
 **Supply chain**
 
 - Six `domutils` advisories were published on 2026-12-22, two of them high (GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf), all fixed in 4.1.0. It arrives through `web-ext` and never ships to users, but it will stop the release gate.
-- Two local stand-ins have outlived their reason: `node-forge` 1.4.1 fixed the forgery behind the `adbkit` stub, and the `deepmerge` advisory was withdrawn 2026-11-16.
+- Two local stand-ins had outlived their reason: `node-forge` 1.4.1 fixed the forgery behind the `adbkit` stub, and the `deepmerge` advisory was withdrawn 2026-11-16. Both were retired in `c161d221`, the same commit that cleared the `domutils` advisories.
 
 **Guards that hold.** The signed selector list failed closed in the field on 2026-12-22, when an unsigned copy was live for about 45 minutes and installed copies refused it. The page bridge is sealed, there's no `externally_connectable`, and injected modules use dynamic URLs. No action needed.
 
@@ -93,8 +95,8 @@ A near-empty tracker with this many live breakages is itself a finding. Nothing 
 - **Documentation.** `README.md` is 1,514 lines, 662 of them generated settings tables. The userscript steps leave out Chrome's "Allow User Scripts" toggle. `docs/platform-api-adoption.md` defers two Firefox APIs that Firefox 153 now has.
 - **Accessibility.** The panel, popup and overlays have focus, contrast and forced-color coverage. Screen reader evidence still needs a person (`Roadmap_Blocked.md`). New gaps: no caption timing offset and no way to refuse auto-generated captions.
 - **Languages.** Coverage is complete across 11 locales. Two errors remain: the "Live" sidebar entry is translated as "Active" in several, and preset names show in English. On-device AI never declares its input or output language.
-- **Upgrade path.** Firefox's current long-term release is 153, so the 142 floor protects no supported desktop version. Chrome's 120 floor costs little and has no reported harm, so leave it.
-- **Offline and resilience.** Local data has backup, restore and recovery. The network gap is the dead failover mirror above.
+- **Upgrade path.** Firefox's current long-term release is 153, so the 142 floor protected no supported desktop version. The floor moved to 153 on 2026-12-24, and the cookie handoff now requires `documentId`. Chrome's 120 floor costs little and has no reported harm, so leave it.
+- **Offline and resilience.** Local data has backup, restore and recovery. The one network gap, the dead failover mirror above, was removed on 2026-12-24.
 - **Observability.** Health checks, bisect and a known-breakage list exist. None of them offers a next step on the row that reports the problem.
 
 ## Rejected Ideas
