@@ -93,31 +93,32 @@ const REVIEWED_IDENTICAL_BY_LOCALE = Object.freeze({
         'Original', 'Feed', 'Global', 'Downloader', 'offline', 'Video', 'Gaming', 'Player',
         'Format', 'Community', 'Status', 'Downloads', 'Auth', 'live', 'Live', 'LIVE',
         'Start · 0:00', 'Dashboard', 'Astra Deck: Dashboard', 'System',
-        'Playlists', 'Charts', 'Playables', 'Podcasts', '1x (Normal)'
+        'Playlists', 'Charts', 'Playables', 'Podcasts', '1x (Normal)', 'Videos', 'Browser'
     ]),
     // Spanish keeps "Watch Feed" as the feature's name in every string that
     // mentions it ("Agregar al Watch Feed").
     es: Object.freeze([
         'Original', 'Feed', 'Global', 'Local', 'Video', 'Gaming', 'intro', 'host {host}',
         'est.', 'Sub', 'control', 'Error', 'General', '{count} videos',
-        'Watch Feed', 'Watch Feed · {count}', 'Sans serif', '1x (Normal)', '{count} min'
+        'Watch Feed', 'Watch Feed · {count}', 'Sans serif', '1x (Normal)', '{count} min', 'Videos'
     ]),
     fr: Object.freeze([
         'Original', 'Global', 'Local', 'intro', 'outro', 'sponsor', 'est.', 'Format',
         'Playlists', 'budget {used}/{limit}', '{count} services', 'Maintenance',
         'Interaction', 'Extension', 'Sections', 'Note', 'Question', 'minutes', 'Sans serif', 'Charts',
-        'Podcasts', '{count} notification', '{count} notifications', '{count} min', 'surfaces', 'Standard'
+        'Podcasts', '{count} notification', '{count} notifications', '{count} min', 'surfaces', 'Standard',
+        'Posts'
     ]),
     it: Object.freeze([
         'Feed', 'Downloader', 'offline', 'Video', 'Gaming', 'Player', 'Community', 'intro', 'outro',
         'sponsor', 'host {host}', 'budget {used}/{limit}', 'cache {state}', 'driver',
         'legacy', 'Home', 'Privacy', '{count} err',
-        'Sans serif', '{count} min', 'Standard'
+        'Sans serif', '{count} min', 'Standard', 'Live', 'Browser'
     ]),
     pt_BR: Object.freeze([
         'Original', 'Feed', 'Global', 'Local', 'Downloader', 'offline', 'Player',
         'host {host}', 'est.', 'Playlists', 'Status', 'Sub', 'Downloads', 'cache {state}',
-        '{count} item', 'Podcasts', '1x (Normal)', '{count} min'
+        '{count} item', 'Podcasts', '1x (Normal)', '{count} min', 'Posts'
     ]),
     ja: Object.freeze(['Q&A']),
     ko: Object.freeze(['Q&A'])
