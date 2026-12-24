@@ -39,6 +39,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Play All on Channel Tabs (off by default). It puts a Play all button beside the sort chips on a channel's Videos, Shorts and Live tabs, and plays that tab from the newest video. It's left off tabs with nothing to play, and when YouTube hides the chips on a small channel it sits just above the videos. You can also switch it from the channel page's quick controls.
 
 ### Fixed
+- The userscript hides ad slots the moment it starts. It used to set up its settings bridge and background work first, so an ad box the page added in that time showed for a moment.
 - In a small window, or on a laptop zoomed to 200%, the settings panel gives descriptions the full width again. They were squeezed into a narrow strip beside the switch.
 - Undoing a reset brings back a number set beyond the end of its slider, such as a 300 minute break interval, instead of the slider's highest value.
 - "Find the feature that broke it" gives the real number of features in every language. All but English still said 291.

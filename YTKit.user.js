@@ -4643,7 +4643,7 @@ const ASTRA_DECK_BUILD = {
 // function; this host decides what runs where and when, the way the manifest
 // does for the extension:
 //
-//   document-start  core/bridge-token.js and early.css, in the sandbox
+//   document-start  early.css, then core/bridge-token.js, in the sandbox
 //                   the MAIN-world scripts, injected into the page
 //                   background.js, in the sandbox under its own scope
 //   document-idle   the ISOLATED runtime, in the manifest's order
@@ -6500,6 +6500,17 @@ const ASTRA_DECK_BUILD = {
     }
 
     // ── Start ────────────────────────────────────────────────────────────────
+    // Ad shells are hidden before anything else runs. The adapter, the
+    // settings migration and the background scope below take a few hundred
+    // milliseconds, and a shell the parser reaches in that window would show.
+    // The extension's manifest also inserts early.css ahead of its scripts.
+    if (route !== 'live-chat') {
+        whenDocumentElement(() => {
+            addStyle(BUILD.css.early, 'early');
+            document.documentElement.setAttribute(AD_CONTRACT_ATTRIBUTE, AD_CONTRACT);
+        });
+    }
+
     completeEventTarget();
     try {
         exposeContentApi();
@@ -6533,8 +6544,6 @@ const ASTRA_DECK_BUILD = {
         } catch (error) {
             recordError('bridge token', error);
         }
-        addStyle(BUILD.css.early, 'early');
-        document.documentElement.setAttribute(AD_CONTRACT_ATTRIBUTE, AD_CONTRACT);
         try {
             injectMainWorld();
         } catch (error) {
