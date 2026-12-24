@@ -154,6 +154,7 @@ npm run visual:popup                      # Compare the real popup against saved
 npm run smoke:live-chat                   # Open a current YouTube live-chat frame and verify Astra attached
 npm run smoke:firefox                     # Prove Firefox DNR, shell collapse, search, and SPA player behavior
 npm run smoke:userscript-managers         # Install and exercise YTKit in real Tampermonkey + Violentmonkey builds
+npm run smoke:userscript-managers -- --browser chromium # The same with Tampermonkey in Chromium, Allow User Scripts on
 npm run smoke:private-window              # Use Watch Feed and bookmarks in real private windows and check regular storage and cookies stay untouched
 npm run smoke:companion:live              # Press Download on a short video against the Astra Downloader installed here and follow it to Complete
 npm run release:browser-smokes            # Run Chromium, live-chat, Firefox, and userscript-manager release gates
@@ -181,7 +182,16 @@ The live browser checks run at desktop sizes and need network access, Firefox an
 throwaway profiles and never touch your own. The userscript manager check
 downloads only the add-ons pinned in `scripts/userscript-manager-fixtures.json`
 and compares each one's size and SHA-256 before it installs anything. It
-currently passes with Violentmonkey 2.47.0 and Tampermonkey 5.5.0 in Firefox.
+currently passes with Violentmonkey 2.47.0 and Tampermonkey 5.5.1 in Firefox.
+With `--browser chromium` it gets Tampermonkey 5.5.1 from the Chrome Web
+Store's update service instead, turns on its **Allow User Scripts** switch the
+way a user does and runs the same checks. That lane needs a browser that still
+loads unpacked extensions from the command line, so point `CHROMIUM_PATH` or
+`--chromium` at Chromium or Chrome for Testing (Playwright's copy works).
+Branded Chrome 137 and later ignores `--load-extension`, so the lane skips it
+and moves on to Edge, which still loads it.
+The store only serves its newest build, so a SHA-256 failure there usually
+means Tampermonkey shipped an update and the pin needs refreshing.
 The Chromium ad check tries each installed browser in turn and reports the ones
 it had to skip.
 

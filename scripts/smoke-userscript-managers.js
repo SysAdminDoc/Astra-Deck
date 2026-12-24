@@ -2,7 +2,9 @@
 'use strict';
 
 // Installs the shipped split userscript through real, signed Firefox builds of
-// Tampermonkey and Violentmonkey in disposable profiles. The local fixture is
+// Tampermonkey and Violentmonkey in disposable profiles, or with
+// --browser chromium through the Chrome Web Store build of Tampermonkey, its
+// "Allow User Scripts" switch turned on. The local fixture is
 // intentionally served over loopback: only @match/@require/@resource/update
 // metadata is rewritten for isolation; the executable userscript and its
 // libraries remain the repository artifacts. The smoke proves document-start shell suppression,
@@ -15,6 +17,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
+const { spawn } = require('node:child_process');
 
 const {
     captureScreenshot,
@@ -25,7 +28,19 @@ const {
     waitForContext,
     waitForJson
 } = require('./firefox-webdriver');
-const { proveFirefoxCompanionFence } = require('./companion-fence');
+const {
+    browserCandidates,
+    connectCdp,
+    evaluate,
+    fetchJsonFromDevTools,
+    hasLoadExtensionPolicyBlock,
+    killProcessTree,
+    removeDirWithRetries,
+    shutdownChromiumProcess,
+    waitForDevTools
+} = require('./smoke-chromium-optional-hosts');
+const { companionFenceArgs, proveChromiumCompanionFence, proveFirefoxCompanionFence } = require('./companion-fence');
+const { unpackCrx } = require('./crx-archive');
 const {
     AD_SELECTORS,
     resolveFirefoxExecutable
@@ -58,9 +73,19 @@ const TRANSPARENT_GIF = Buffer.from(
 // A signed-in masthead's avatar, minus the account: every other live smoke
 // runs signed out, where YouTube shows "Sign in" instead (#51).
 const AVATAR_SRC = `data:image/gif;base64,${TRANSPARENT_GIF.toString('base64')}`;
+const BROWSERS = Object.freeze(['firefox', 'chromium']);
+// Google's update service answers a CRX request with a redirect to one of
+// its download hosts, and only ever for the newest build.
+const CRX_UPDATE_HOST = 'clients2.google.com';
+const CRX_DOWNLOAD_HOST_RE = /^(?:clients2\.googleusercontent\.com|(?:[a-z0-9-]+\.)+gvt1\.com)$/;
+// Chrome 138+ puts this switch on the manager's details page.
+const USER_SCRIPTS_SWITCH = "document.querySelector('extensions-manager')?.shadowRoot"
+    + "?.querySelector('extensions-detail-view')?.shadowRoot?.querySelector('#allow-user-scripts')";
 
 function parseArgs(argv) {
     const options = {
+        browser: 'firefox',
+        chromium: '',
         firefox: '',
         geckodriver: '',
         headed: false,
@@ -78,7 +103,9 @@ function parseArgs(argv) {
             index += 1;
             return value;
         };
-        if (arg === '--firefox') options.firefox = next();
+        if (arg === '--browser') options.browser = next();
+        else if (arg === '--chromium') options.chromium = path.resolve(next());
+        else if (arg === '--firefox') options.firefox = next();
         else if (arg === '--geckodriver') options.geckodriver = next();
         else if (arg === '--headed') options.headed = true;
         else if (arg === '--keep-downloads') options.keepDownloads = true;
@@ -89,12 +116,35 @@ function parseArgs(argv) {
     if (!Number.isFinite(options.timeoutMs) || options.timeoutMs < 10000) {
         throw new Error('--timeout-ms must be at least 10000');
     }
+    if (!BROWSERS.includes(options.browser)) {
+        throw new Error(`--browser must be one of: ${BROWSERS.join(', ')}`);
+    }
     return options;
 }
 
+function assertManagerPin(manager, label) {
+    if (!/^\d+(?:\.\d+){1,3}$/.test(manager.version || '')) {
+        throw new Error(`${label} has an invalid version pin`);
+    }
+    if (!/^[a-f0-9]{64}$/.test(manager.sha256 || '')) {
+        throw new Error(`${label} has an invalid SHA-256 pin`);
+    }
+    if (!Number.isInteger(manager.size) || manager.size <= 0 || manager.size > MAX_MANAGER_BYTES) {
+        throw new Error(`${label} has an invalid package size pin`);
+    }
+    if (!manager.extensionId || !manager.installUrlPattern || !manager.installButton) {
+        throw new Error(`${label} is missing install automation metadata`);
+    }
+    if (typeof manager.enforcesSri !== 'boolean') {
+        throw new Error(`${label} must say whether it enforces @require SRI hashes (enforcesSri)`);
+    }
+}
+
+// managers: the signed Firefox builds from AMO. chromiumManagers: the Chrome
+// Web Store build, fetched through Google's update service for its own id.
 function readManagerFixtures(filePath = FIXTURES_PATH) {
     const payload = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    if (payload?.schemaVersion !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(payload.verifiedAt || '')) {
+    if (payload?.schemaVersion !== 2 || !/^\d{4}-\d{2}-\d{2}$/.test(payload.verifiedAt || '')) {
         throw new Error('userscript-manager-fixtures.json has an unsupported schema or invalid verifiedAt date');
     }
     if (!Array.isArray(payload.managers) || payload.managers.length !== 2) {
@@ -110,28 +160,35 @@ function readManagerFixtures(filePath = FIXTURES_PATH) {
         if (url.protocol !== 'https:' || url.hostname !== 'addons.mozilla.org' || !url.pathname.endsWith('.xpi')) {
             throw new Error(`${manager.id} must use an HTTPS addons.mozilla.org XPI URL`);
         }
-        if (!/^[a-f0-9]{64}$/.test(manager.sha256 || '')) {
-            throw new Error(`${manager.id} has an invalid SHA-256 pin`);
+        assertManagerPin(manager, manager.id);
+    }
+    if (!Array.isArray(payload.chromiumManagers) || payload.chromiumManagers.length !== 1
+        || payload.chromiumManagers[0]?.id !== 'tampermonkey') {
+        throw new Error('userscript-manager-fixtures.json must pin exactly Tampermonkey for Chromium');
+    }
+    for (const manager of payload.chromiumManagers) {
+        const label = `${manager.id} (Chromium)`;
+        if (!/^[a-p]{32}$/.test(manager.extensionId || '')) {
+            throw new Error(`${label} needs its 32-letter Chrome Web Store extension id`);
         }
-        if (!Number.isInteger(manager.size) || manager.size <= 0 || manager.size > MAX_MANAGER_BYTES) {
-            throw new Error(`${manager.id} has an invalid XPI size pin`);
+        const url = new URL(manager.downloadUrl);
+        const request = new URLSearchParams(url.searchParams.get('x') || '');
+        if (url.protocol !== 'https:' || url.hostname !== CRX_UPDATE_HOST || url.pathname !== '/service/update2/crx'
+            || url.searchParams.get('response') !== 'redirect' || request.get('id') !== manager.extensionId) {
+            throw new Error(`${label} must use the https://${CRX_UPDATE_HOST}/service/update2/crx redirect for its own id`);
         }
-        if (!manager.extensionId || !manager.installUrlPattern || !manager.installButton) {
-            throw new Error(`${manager.id} is missing install automation metadata`);
-        }
-        if (typeof manager.enforcesSri !== 'boolean') {
-            throw new Error(`${manager.id} must say whether it enforces @require SRI hashes (enforcesSri)`);
-        }
+        assertManagerPin(manager, label);
     }
     return payload;
 }
 
-function selectManagers(payload, requested) {
-    if (!requested.length) return payload.managers;
+function selectManagers(payload, requested, browser = 'firefox') {
+    const pinned = browser === 'chromium' ? payload.chromiumManagers : payload.managers;
+    if (!requested.length) return pinned;
     const unique = [...new Set(requested)];
-    const selected = unique.map((id) => payload.managers.find((manager) => manager.id === id));
+    const selected = unique.map((id) => pinned.find((manager) => manager.id === id));
     const missing = unique.filter((id, index) => !selected[index]);
-    if (missing.length) throw new Error(`Unknown manager(s): ${missing.join(', ')}`);
+    if (missing.length) throw new Error(`Unknown manager(s) for ${browser}: ${missing.join(', ')}`);
     return selected;
 }
 
@@ -139,26 +196,53 @@ function sha256(buffer) {
     return crypto.createHash('sha256').update(buffer).digest('hex');
 }
 
+function isCrxPin(manager) {
+    return new URL(manager.downloadUrl).hostname === CRX_UPDATE_HOST;
+}
+
+// AMO serves the XPI itself, so any redirect is an error. Google's update
+// service always redirects; the one hop has to stay on its download hosts.
+async function fetchManagerPackage(manager, signal) {
+    if (!isCrxPin(manager)) {
+        return fetch(manager.downloadUrl, {
+            redirect: 'error',
+            signal,
+            headers: { Accept: 'application/x-xpinstall, application/zip' }
+        });
+    }
+    const hop = await fetch(manager.downloadUrl, { redirect: 'manual', signal });
+    await hop.body?.cancel();
+    const location = hop.headers.get('location');
+    if (hop.status < 300 || hop.status > 399 || !location) {
+        throw new Error(`${manager.name} update service returned HTTP ${hop.status} without a download redirect`);
+    }
+    const target = new URL(location, manager.downloadUrl);
+    if (target.protocol !== 'https:' || !CRX_DOWNLOAD_HOST_RE.test(target.hostname)) {
+        throw new Error(`${manager.name} update service redirected off Google's download hosts, to ${target.origin}`);
+    }
+    return fetch(target, { redirect: 'error', signal, headers: { Accept: 'application/x-chrome-extension' } });
+}
+
 async function downloadManager(manager, downloadDir, timeoutMs) {
-    const response = await fetch(manager.downloadUrl, {
-        redirect: 'error',
-        signal: AbortSignal.timeout(Math.min(timeoutMs, 30000)),
-        headers: { Accept: 'application/x-xpinstall, application/zip' }
-    });
+    const kind = isCrxPin(manager) ? 'CRX' : 'XPI';
+    // The update service only serves the newest build, so a CRX drift means
+    // Tampermonkey shipped a release and the pin needs a refresh.
+    const repin = kind === 'CRX' ? '; the Chrome Web Store moved on, so re-pin version, sha256 and size' : '';
+    const response = await fetchManagerPackage(manager, AbortSignal.timeout(Math.min(timeoutMs, 30000)));
     if (!response.ok) throw new Error(`${manager.name} download returned HTTP ${response.status}`);
     const contentLength = Number(response.headers.get('content-length'));
     if (Number.isFinite(contentLength) && contentLength !== manager.size) {
-        throw new Error(`${manager.name} XPI size header drifted: expected ${manager.size}, got ${contentLength}`);
+        throw new Error(`${manager.name} ${kind} size header drifted: expected ${manager.size}, got ${contentLength}${repin}`);
     }
     const buffer = Buffer.from(await response.arrayBuffer());
     if (buffer.length !== manager.size) {
-        throw new Error(`${manager.name} XPI size drifted: expected ${manager.size}, got ${buffer.length}`);
+        throw new Error(`${manager.name} ${kind} size drifted: expected ${manager.size}, got ${buffer.length}${repin}`);
     }
     const actualHash = sha256(buffer);
     if (actualHash !== manager.sha256) {
-        throw new Error(`${manager.name} XPI SHA-256 drifted: expected ${manager.sha256}, got ${actualHash}`);
+        throw new Error(`${manager.name} ${kind} SHA-256 drifted: expected ${manager.sha256}, got ${actualHash}${repin}`);
     }
-    const filePath = path.join(downloadDir, `${manager.id}-${manager.version}.xpi`);
+    const filePath = path.join(downloadDir, `${manager.id}-${manager.version}.${kind.toLowerCase()}`);
     fs.writeFileSync(filePath, buffer);
     return filePath;
 }
@@ -332,6 +416,34 @@ async function startFixtureServer({ tamper = '' } = {}) {
     };
 }
 
+function installPageExpression(manager) {
+    return `(() => {
+            const button = document.querySelector(${JSON.stringify(manager.installButton)});
+            const bodyText = document.body?.innerText || '';
+            return {
+                button: Boolean(button),
+                disabled: Boolean(button?.disabled),
+                nameVisible: /YTKit v\\d+\\.\\d+\\.\\d+/.test(bodyText),
+                runAtDocumentStart: /@run-at\\s+document-start/.test(bodyText),
+                text: bodyText.slice(0, 2000),
+                title: document.title
+            };
+        })()`;
+}
+
+function isInstallPageReady(value) {
+    return Boolean(value?.button && !value.disabled && value?.nameVisible && value?.runAtDocumentStart);
+}
+
+function clickInstallExpression(manager) {
+    return `(() => {
+            const button = document.querySelector(${JSON.stringify(manager.installButton)});
+            if (!button) return false;
+            button.click();
+            return true;
+        })()`;
+}
+
 async function installUserscript(client, baseContext, manager, baseUrl, timeoutMs) {
     await client.command('browsingContext.navigate', {
         context: baseContext,
@@ -355,34 +467,14 @@ async function installUserscript(client, baseContext, manager, baseUrl, timeoutM
     const installPage = await waitForJson(
         client,
         installContext.context,
-        `(() => {
-            const button = document.querySelector(${JSON.stringify(manager.installButton)});
-            const bodyText = document.body?.innerText || '';
-            return {
-                button: Boolean(button),
-                disabled: Boolean(button?.disabled),
-                nameVisible: /YTKit v\\d+\\.\\d+\\.\\d+/.test(bodyText),
-                runAtDocumentStart: /@run-at\\s+document-start/.test(bodyText),
-                text: bodyText.slice(0, 2000),
-                title: document.title
-            };
-        })()`,
-        (value) => value?.button && !value.disabled && value?.nameVisible && value?.runAtDocumentStart,
+        installPageExpression(manager),
+        isInstallPageReady,
         { timeoutMs, label: `${manager.name} install confirmation` }
     );
     if (!installPage.runAtDocumentStart) {
         throw new Error(`${manager.name} install page did not expose @run-at document-start`);
     }
-    const clicked = await evaluateJson(
-        client,
-        installContext.context,
-        `(() => {
-            const button = document.querySelector(${JSON.stringify(manager.installButton)});
-            if (!button) return false;
-            button.click();
-            return true;
-        })()`
-    );
+    const clicked = await evaluateJson(client, installContext.context, clickInstallExpression(manager));
     if (!clicked) throw new Error(`${manager.name} install confirmation button disappeared`);
 
     if (manager.installedText) {
@@ -597,6 +689,20 @@ async function runManager(manager, options, firefox, xpiPath, dependencies = {})
     }
 }
 
+function judgeTamperLane(manager, fixture, ran, installError) {
+    if (!fixture.requests.some(({ url }) => url.startsWith(`/${TAMPERED_LIBRARY}`))) {
+        throw new Error(`${manager.name} never fetched the tampered ${TAMPERED_LIBRARY}, so the lane proves nothing`
+            + (installError ? ` (install: ${installError.message.split('\n')[0]})` : ''));
+    }
+    if (manager.enforcesSri && ran) {
+        throw new Error(`${manager.name} ran the userscript with a tampered ${TAMPERED_LIBRARY} despite its #sha256= pin`);
+    }
+    if (!manager.enforcesSri && !ran) {
+        throw new Error(`${manager.name} refused a tampered ${TAMPERED_LIBRARY}: it enforces SRI now, so set enforcesSri`);
+    }
+    return { enforced: manager.enforcesSri, refusedAt: ran ? '' : (installError ? 'install' : 'page load') };
+}
+
 // The #sha256= pins, the other way round: a fresh profile, the same install,
 // and TAMPERED_LIBRARY served with a byte change. A manager that enforces SRI
 // must not run the script, whether it refuses at install or at page load. One
@@ -646,17 +752,7 @@ async function runTamperedManager(manager, options, firefox, xpiPath, dependenci
                 { timeoutMs: TAMPER_RUN_WAIT_MS, label: `${manager.name} tampered userscript run` }).catch(() => null);
             ran = ran || Boolean(state);
         }
-        if (!fixture.requests.some(({ url }) => url.startsWith(`/${TAMPERED_LIBRARY}`))) {
-            throw new Error(`${manager.name} never fetched the tampered ${TAMPERED_LIBRARY}, so the lane proves nothing`
-                + (installError ? ` (install: ${installError.message.split('\n')[0]})` : ''));
-        }
-        if (manager.enforcesSri && ran) {
-            throw new Error(`${manager.name} ran the userscript with a tampered ${TAMPERED_LIBRARY} despite its #sha256= pin`);
-        }
-        if (!manager.enforcesSri && !ran) {
-            throw new Error(`${manager.name} refused a tampered ${TAMPERED_LIBRARY}: it enforces SRI now, so set enforcesSri`);
-        }
-        return { enforced: manager.enforcesSri, refusedAt: ran ? '' : (installError ? 'install' : 'page load') };
+        return judgeTamperLane(manager, fixture, ran, installError);
     } catch (error) {
         const logs = session?.logs().trim() || '';
         if (logs) error.message += `\n${logs.slice(-4000)}`;
@@ -667,44 +763,370 @@ async function runTamperedManager(manager, options, firefox, xpiPath, dependenci
     }
 }
 
+// --load-extension works in Chromium, Chrome for Testing and Edge; branded
+// Chrome 137+ ignores it. Every run is a fresh headless profile with the
+// companion ports mapped away, like the other Chromium smokes.
+function chromiumManagerArgs(profile, extensionDir, port, headed = false) {
+    return [
+        `--user-data-dir=${profile}`,
+        `--load-extension=${extensionDir}`,
+        `--disable-extensions-except=${extensionDir}`,
+        `--remote-debugging-port=${port}`,
+        '--no-first-run',
+        '--no-default-browser-check',
+        '--disable-background-networking',
+        '--enable-logging=stderr',
+        ...(headed ? [] : ['--headless=new', '--disable-gpu']),
+        ...companionFenceArgs(),
+        'about:blank'
+    ];
+}
+
+async function waitForTarget(port, predicate, timeoutMs, label) {
+    const deadline = Date.now() + timeoutMs;
+    let targets = [];
+    while (Date.now() < deadline) {
+        targets = await fetchJsonFromDevTools(port, '/json/list').catch(() => targets);
+        const match = targets.find(predicate);
+        if (match) return match;
+        await sleep(200);
+    }
+    throw new Error(`Timed out waiting for ${label}; targets: ${targets.map((target) => `${target.type}:${target.url}`).join(', ')}`);
+}
+
+// An evaluation during a navigation loses its context; that just means "not yet".
+async function waitForCdpValue(client, expression, predicate, timeoutMs, label) {
+    const deadline = Date.now() + timeoutMs;
+    let last;
+    while (Date.now() < deadline) {
+        last = await evaluate(client, expression).catch(() => undefined);
+        if (predicate(last)) return last;
+        await sleep(200);
+    }
+    throw new Error(`Timed out waiting for ${label}; last value: ${String(JSON.stringify(last)).slice(0, 1000)}`);
+}
+
+async function startChromiumManagerSession(candidate, extensionDir, options) {
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-userscript-manager-profile-'));
+    const port = await reserveLoopbackPort();
+    const proc = spawn(candidate.path, chromiumManagerArgs(profile, extensionDir, port, options.headed),
+        { cwd: REPO_ROOT, stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true });
+    let stderr = '';
+    proc.stderr.on('data', (chunk) => { stderr = (stderr + chunk).slice(-20000); });
+    const clients = [];
+    const session = {
+        browser: candidate.label,
+        port,
+        logs: () => stderr,
+        async attach(target) {
+            const client = await connectCdp(target.webSocketDebuggerUrl);
+            clients.push(client);
+            await client.send('Runtime.enable');
+            return client;
+        },
+        async close() {
+            await shutdownChromiumProcess(proc, clients[0]).catch(() => killProcessTree(proc));
+            for (const client of clients) client.close();
+            await removeDirWithRetries(profile);
+        }
+    };
+    try {
+        await waitForDevTools(port, Math.min(options.timeoutMs, 30000));
+        session.browserVersion = (await fetchJsonFromDevTools(port, '/json/version')).Browser;
+        session.page = await session.attach(await waitForTarget(port, (target) => target.type === 'page', 10000, 'the first tab'));
+        await session.page.send('Page.enable');
+        return session;
+    } catch (error) {
+        await session.close();
+        throw error;
+    }
+}
+
+async function waitForManagerLoaded(session, manager, timeoutMs) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+        const targets = await fetchJsonFromDevTools(session.port, '/json/list').catch(() => []);
+        if (targets.some(({ url }) => String(url).startsWith(`chrome-extension://${manager.extensionId}/`))) return;
+        if (hasLoadExtensionPolicyBlock(session.logs())) break;
+        await sleep(200);
+    }
+    const error = new Error(`${session.browser} did not load the unpacked ${manager.name}`);
+    error.code = 'LOAD_EXTENSION_BLOCKED';
+    throw error;
+}
+
+// Chrome 138+ runs no userscript until the manager's "Allow User Scripts"
+// switch is on, and a fresh profile starts with it off. On chrome://extensions
+// the smoke presses that switch with a real pointer click (a scripted
+// element.click() leaves it off). Edge serves its own edge://extensions page
+// without that element, so there it makes the call the switch makes.
+async function enableUserScripts(session, manager, timeoutMs) {
+    const target = await fetchJsonFromDevTools(session.port,
+        `/json/new?${encodeURIComponent(`chrome://extensions/?id=${manager.extensionId}`)}`, { method: 'PUT' });
+    const client = await session.attach(target);
+    const infoExpression = `chrome.developerPrivate.getExtensionInfo(${JSON.stringify(manager.extensionId)})
+        .then((info) => ({ version: info.version, state: info.state, location: info.location,
+            userScripts: info.userScriptsAccess || null, page: location.protocol }))`;
+    try {
+        const before = await waitForCdpValue(client, infoExpression, (value) => value?.version, timeoutMs,
+            `the extensions page to list ${manager.name}`);
+        if (before.version !== manager.version || before.state !== 'ENABLED') {
+            throw new Error(`${manager.name} loaded as ${JSON.stringify(before)}, expected version ${manager.version}, enabled`);
+        }
+        let method = 'already on';
+        if (!before.userScripts?.isActive) {
+            if (before.page === 'chrome:') {
+                await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+                const point = await waitForCdpValue(client, `(() => {
+                    const toggle = ${USER_SCRIPTS_SWITCH}?.shadowRoot?.querySelector('cr-toggle');
+                    if (!toggle) return null;
+                    toggle.scrollIntoView({ block: 'center' });
+                    const rect = toggle.getBoundingClientRect();
+                    return rect.width > 0 ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null;
+                })()`, Boolean, timeoutMs, `${manager.name}'s Allow User Scripts switch`);
+                for (const type of ['mousePressed', 'mouseReleased']) {
+                    await client.send('Input.dispatchMouseEvent', { type, x: point.x, y: point.y, button: 'left', clickCount: 1 });
+                }
+                method = 'a click on its chrome://extensions switch';
+            } else {
+                await evaluate(client, `chrome.developerPrivate.updateExtensionConfiguration({
+                    extensionId: ${JSON.stringify(manager.extensionId)}, userScriptsAccess: true })`);
+                method = `developerPrivate.updateExtensionConfiguration on ${before.page}//extensions`;
+            }
+        }
+        await waitForCdpValue(client, infoExpression, (value) => value?.userScripts?.isActive === true, 10000,
+            `${manager.name}'s Allow User Scripts switch to turn on`);
+        return { startedOff: before.userScripts?.isActive === false, method, location: before.location };
+    } finally {
+        client.close();
+        await fetchJsonFromDevTools(session.port, `/json/close/${target.id}`).catch(() => {});
+    }
+}
+
+// Tampermonkey takes over the .user.js tab, sends it on to a tampermonkey.net
+// page, opens its ask page in another tab and closes both after the install.
+// Run in the measured tab, that redirect landed on top of the fixture, so the
+// page opens the script in a tab of its own. A DevTools /json/new tab won't
+// do: Tampermonkey doesn't see it as a browser tab and lets the raw script load.
+// Until its worker has finished starting, Tampermonkey lets a .user.js load
+// as plain text, so a missed attempt closes that tab and opens the script again.
+async function installUserscriptChromium(session, manager, baseUrl, timeoutMs) {
+    const scriptUrl = `${baseUrl}/YTKit-smoke.user.js`;
+    const attempts = 3;
+    let askTarget = null;
+    for (let attempt = 1; !askTarget; attempt += 1) {
+        await evaluate(session.page, `Boolean(window.open(${JSON.stringify(scriptUrl)}))`);
+        try {
+            askTarget = await waitForTarget(session.port, ({ type, url }) => type === 'page'
+                && String(url).startsWith(`chrome-extension://${manager.extensionId}/`) && String(url).includes(manager.installUrlPattern),
+            attempt < attempts ? Math.min(timeoutMs, 15000) : timeoutMs, `${manager.name} install page`);
+        } catch (error) {
+            if (attempt >= attempts) throw error;
+            const raw = (await fetchJsonFromDevTools(session.port, '/json/list').catch(() => [])).filter(({ url }) => url === scriptUrl);
+            for (const { id } of raw) await fetchJsonFromDevTools(session.port, `/json/close/${id}`).catch(() => {});
+        }
+    }
+    const ask = await session.attach(askTarget);
+    try {
+        const installPage = await waitForCdpValue(ask, installPageExpression(manager), isInstallPageReady, timeoutMs,
+            `${manager.name} install confirmation`);
+        if (!await evaluate(ask, clickInstallExpression(manager))) {
+            throw new Error(`${manager.name} install confirmation button disappeared`);
+        }
+        // The fixture runs below are the proof that the install persisted.
+        await sleep(750);
+        return { installPageTitle: installPage.title };
+    } finally {
+        ask.close();
+    }
+}
+
+const FIXTURE_READY_EXPRESSION = `(() => ({
+    href: location.href,
+    ready: document.documentElement.getAttribute('data-astra-manager-fixture-ready') === '1',
+    contract: document.documentElement.getAttribute('data-ytkit-userscript-ad-contract') || ''
+}))()`;
+
+// Read-only, unlike managerFixtureExpression(), which is evaluated once the
+// page is ready. The install tabs leave this one in the background, where
+// requestAnimationFrame never fires and the fixture never reports ready.
+async function openChromiumFixture(session, baseUrl, token, predicate, timeoutMs, label) {
+    const url = `${baseUrl}/fixture?token=${encodeURIComponent(token)}`;
+    await session.page.send('Page.bringToFront');
+    const navigation = await session.page.send('Page.navigate', { url });
+    if (navigation?.errorText) throw new Error(`${label}: navigating to the fixture failed with ${navigation.errorText}`);
+    return waitForCdpValue(session.page, FIXTURE_READY_EXPRESSION,
+        (value) => value?.href === url && value.ready && predicate(value), timeoutMs, label);
+}
+
+async function withChromiumManager(manager, options, candidate, extensionDir, fixtureOptions, run, dependencies = {}) {
+    const openFixture = dependencies.startFixtureServer || startFixtureServer;
+    const openBrowser = dependencies.startChromiumManagerSession || startChromiumManagerSession;
+    const proveFence = dependencies.proveCompanionFence || proveChromiumCompanionFence;
+    const fixture = await openFixture(fixtureOptions);
+    let session = null;
+    try {
+        session = await openBrowser(candidate, extensionDir, options);
+        const companionFence = await proveFence(session.page);
+        await waitForManagerLoaded(session, manager, Math.min(options.timeoutMs, 30000));
+        const userScripts = await enableUserScripts(session, manager, options.timeoutMs);
+        await session.page.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+        return await run({ session, fixture, companionFence, userScripts });
+    } catch (error) {
+        const logs = error.code === 'LOAD_EXTENSION_BLOCKED' ? '' : session?.logs().trim() || '';
+        if (logs) error.message += `\n${logs.slice(-4000)}`;
+        throw error;
+    } finally {
+        if (session) await session.close();
+        await fixture.close();
+    }
+}
+
+async function runChromiumManager(manager, options, candidate, extensionDir, dependencies = {}) {
+    return withChromiumManager(manager, options, candidate, extensionDir, {}, async ({ session, fixture, companionFence, userScripts }) => {
+        const install = await installUserscriptChromium(session, manager, fixture.baseUrl, options.timeoutMs);
+        // As in Firefox: the first document lets the manager cache the
+        // @require graph, the second is the one measured.
+        await openChromiumFixture(session, fixture.baseUrl, `${manager.id}-chromium-warmup-${Date.now()}`,
+            (value) => value.contract === CONTRACT, options.timeoutMs, `${manager.name} post-install userscript warmup`);
+        const token = `${manager.id}-chromium-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        await openChromiumFixture(session, fixture.baseUrl, token,
+            (value) => value.contract === CONTRACT, options.timeoutMs, `${manager.name} userscript runtime fixture`);
+        const state = await evaluate(session.page, managerFixtureExpression());
+        const parserRequest = fixture.requests.find(({ url }) =>
+            url.startsWith('/pre-request-probe.gif') && url.includes(encodeURIComponent(token))
+        );
+        assertManagerFixture(manager, state, Boolean(parserRequest));
+        const managerDir = path.join(OUT_DIR, 'chromium', manager.id);
+        fs.mkdirSync(managerDir, { recursive: true });
+        const screenshot = await session.page.send('Page.captureScreenshot', { format: 'png' });
+        fs.writeFileSync(path.join(managerDir, 'fixture-1440x900.png'), Buffer.from(screenshot.data, 'base64'));
+        const result = {
+            browser: session.browser,
+            browserVersion: session.browserVersion,
+            companionFence,
+            contract: CONTRACT,
+            desktopOnly: true,
+            extensionId: manager.extensionId,
+            extensionLocation: userScripts.location,
+            generatedAt: new Date().toISOString(),
+            installPageTitle: install.installPageTitle,
+            manager: manager.name,
+            managerId: manager.id,
+            managerVersion: manager.version,
+            parserRequestObserved: true,
+            parserRequestReceivedAt: parserRequest.receivedAt,
+            runAtDocumentStart: true,
+            sha256: manager.sha256,
+            shellSuppression: {
+                initial: state.initial,
+                reinserted: state.reinserted
+            },
+            timeline: state.timeline,
+            userScripts: { startedOff: userScripts.startedOff, turnedOnBy: userScripts.method }
+        };
+        fs.writeFileSync(path.join(managerDir, 'result.json'), `${JSON.stringify(result, null, 2)}\n`, 'utf8');
+        return result;
+    }, dependencies);
+}
+
+async function runTamperedChromiumManager(manager, options, candidate, extensionDir, dependencies = {}) {
+    return withChromiumManager(manager, options, candidate, extensionDir, { tamper: TAMPERED_LIBRARY }, async ({ session, fixture }) => {
+        let installError = null;
+        try {
+            await installUserscriptChromium(session, manager, fixture.baseUrl, options.timeoutMs);
+        } catch (error) {
+            installError = error;
+        }
+        let ran = false;
+        for (const lane of ['warmup', 'measured']) {
+            await openChromiumFixture(session, fixture.baseUrl, `${manager.id}-chromium-tamper-${lane}-${Date.now()}`,
+                () => true, options.timeoutMs, `${manager.name} tamper fixture`);
+            const state = await waitForCdpValue(session.page, FIXTURE_READY_EXPRESSION,
+                (value) => value?.contract === CONTRACT, TAMPER_RUN_WAIT_MS, `${manager.name} tampered userscript run`).catch(() => null);
+            ran = ran || Boolean(state);
+        }
+        return judgeTamperLane(manager, fixture, ran, installError);
+    }, dependencies);
+}
+
+// Unpacks the pinned CRX once, then tries each Chromium candidate in turn. A
+// browser that won't load an unpacked extension is skipped; any other
+// failure fails the smoke.
+async function runChromiumLanes(manager, options, crxPath) {
+    // A browser named on the command line is the only one tried.
+    const candidates = browserCandidates(options.chromium).slice(0, options.chromium ? 1 : undefined);
+    if (!candidates.length) throw new Error('No Chromium-family browser found. Pass --chromium <path> or set CHROMIUM_PATH.');
+    const extensionDir = path.join(path.dirname(crxPath), `${manager.id}-${manager.version}`);
+    const unpacked = unpackCrx(fs.readFileSync(crxPath), extensionDir);
+    if (unpacked.extensionId !== manager.extensionId || unpacked.manifest.version !== manager.version) {
+        throw new Error(`${manager.name} CRX is ${unpacked.extensionId} ${unpacked.manifest.version}, expected ${manager.extensionId} ${manager.version}`);
+    }
+    for (const candidate of candidates) {
+        try {
+            const result = await runChromiumManager(manager, options, candidate, extensionDir);
+            result.sri = await runTamperedChromiumManager(manager, options, candidate, extensionDir);
+            return result;
+        } catch (error) {
+            if (error.code !== 'LOAD_EXTENSION_BLOCKED') throw error;
+            console.warn(`[smoke-userscript-managers] skipped ${candidate.label}: ${error.message}`);
+        }
+    }
+    throw new Error(`No Chromium candidate loaded the unpacked ${manager.name}. Point --chromium or CHROMIUM_PATH at `
+        + 'Chromium or Chrome for Testing; branded Chrome 137+ ignores --load-extension.');
+}
+
+function passLine(manager, result) {
+    const where = result.userScripts
+        ? ` in ${result.browser} (${result.browserVersion}), Allow User Scripts turned on by ${result.userScripts.turnedOnBy}`
+        : '';
+    return `[smoke-userscript-managers] PASS — ${manager.name} ${manager.version}${where}: `
+        + `${CONTRACT}; initial + reinserted shells collapsed; signed-in avatar visible; parser request observed (no pre-request claim); `
+        + (result.sri.enforced
+            ? `pinned libraries load, a tampered one is refused at ${result.sri.refusedAt}`
+            : 'pinned libraries load, SRI not enforced (a tampered library still runs)');
+}
+
 async function main(argv = process.argv.slice(2)) {
     const options = parseArgs(argv);
     const payload = readManagerFixtures();
-    const managers = selectManagers(payload, options.managers);
-    const firefox = resolveFirefoxExecutable(options.firefox);
+    const chromium = options.browser === 'chromium';
+    const managers = selectManagers(payload, options.managers, options.browser);
+    const firefox = chromium ? '' : resolveFirefoxExecutable(options.firefox);
+    const outDir = chromium ? path.join(OUT_DIR, 'chromium') : OUT_DIR;
     const downloadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-userscript-managers-'));
     const results = [];
     try {
         for (const manager of managers) {
-            const xpiPath = await downloadManager(manager, downloadDir, options.timeoutMs);
-            const result = await runManager(manager, options, firefox, xpiPath);
-            result.sri = await runTamperedManager(manager, options, firefox, xpiPath);
+            const packagePath = await downloadManager(manager, downloadDir, options.timeoutMs);
+            let result;
+            if (chromium) {
+                result = await runChromiumLanes(manager, options, packagePath);
+            } else {
+                result = await runManager(manager, options, firefox, packagePath);
+                result.sri = await runTamperedManager(manager, options, firefox, packagePath);
+            }
             results.push(result);
-            console.log(
-                `[smoke-userscript-managers] PASS — ${manager.name} ${manager.version}: `
-                + `${CONTRACT}; initial + reinserted shells collapsed; signed-in avatar visible; parser request observed (no pre-request claim); `
-                + (result.sri.enforced
-                    ? `pinned libraries load, a tampered one is refused at ${result.sri.refusedAt}`
-                    : 'pinned libraries load, SRI not enforced (a tampered library still runs)')
-            );
+            console.log(passLine(manager, result));
         }
         const summary = {
             schemaVersion: 1,
             verifiedAt: payload.verifiedAt,
             generatedAt: new Date().toISOString(),
+            browser: options.browser,
             desktopOnly: true,
             contract: CONTRACT,
             results
         };
-        fs.mkdirSync(OUT_DIR, { recursive: true });
-        fs.writeFileSync(path.join(OUT_DIR, 'result.json'), `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
-        console.log(`[smoke-userscript-managers] evidence: ${OUT_DIR}`);
+        fs.mkdirSync(outDir, { recursive: true });
+        fs.writeFileSync(path.join(outDir, 'result.json'), `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
+        console.log(`[smoke-userscript-managers] evidence: ${outDir}`);
         return summary;
     } finally {
         if (!options.keepDownloads && fs.existsSync(downloadDir)) {
-            fs.rmSync(downloadDir, { recursive: true, force: true });
+            await removeDirWithRetries(downloadDir);
         } else if (options.keepDownloads) {
-            console.log(`[smoke-userscript-managers] retained manager XPIs: ${downloadDir}`);
+            console.log(`[smoke-userscript-managers] retained manager packages: ${downloadDir}`);
         }
     }
 }
@@ -722,13 +1144,16 @@ module.exports = {
     MAX_MANAGER_BYTES,
     assertManagerFixture,
     buildIsolatedUserscript,
+    chromiumManagerArgs,
     downloadManager,
     fixtureHtml,
     installUserscript,
     managerFixtureExpression,
     parseArgs,
     readManagerFixtures,
+    runChromiumManager,
     runManager,
+    runTamperedChromiumManager,
     runTamperedManager,
     selectManagers,
     sha256,

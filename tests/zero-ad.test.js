@@ -16,6 +16,7 @@ const {
     CONTRACT,
     assertManagerFixture,
     buildIsolatedUserscript,
+    chromiumManagerArgs,
     fixtureHtml: managerFixtureHtml,
     parseArgs: parseManagerSmokeArgs,
     readManagerFixtures,
@@ -253,6 +254,54 @@ test('real userscript-manager smoke pins both signed managers and keeps its shel
     assert.doesNotMatch(isolated, /@downloadURL/);
     assert.deepEqual(selectManagers(fixtures, ['tampermonkey']).map(({ id }) => id), ['tampermonkey']);
     assert.throws(() => selectManagers(fixtures, ['unknown']), /Unknown manager/);
+});
+
+test('the Chromium manager pin is the Web Store Tampermonkey from Google\'s update service', () => {
+    const fixtures = readManagerFixtures();
+    const [tampermonkey] = fixtures.chromiumManagers;
+    assert.equal(fixtures.chromiumManagers.length, 1);
+    assert.equal(tampermonkey.extensionId, 'dhdgffkkebhmkfjojejmpbldmpobfkfo');
+    assert.equal(tampermonkey.enforcesSri, true);
+    assert.deepEqual(selectManagers(fixtures, [], 'chromium').map(({ extensionId }) => extensionId), [tampermonkey.extensionId]);
+    assert.equal(selectManagers(fixtures, ['tampermonkey'])[0].extensionId, 'firefox@tampermonkey.net',
+        'the Firefox lane, and smoke-private-window, keep reading the AMO builds');
+
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-manager-fixtures-'));
+    const variant = (mutate) => {
+        const copy = structuredClone(fixtures);
+        mutate(copy);
+        const file = path.join(dir, `${Math.random().toString(16).slice(2)}.json`);
+        fs.writeFileSync(file, JSON.stringify(copy));
+        return file;
+    };
+    try {
+        assert.throws(() => readManagerFixtures(variant((copy) => {
+            copy.chromiumManagers[0].downloadUrl = copy.chromiumManagers[0].downloadUrl.replace('clients2.google.com', 'crx.example.com');
+        })), /clients2\.google\.com\/service\/update2\/crx redirect for its own id/);
+        assert.throws(() => readManagerFixtures(variant((copy) => {
+            copy.chromiumManagers[0].downloadUrl = copy.chromiumManagers[0].downloadUrl.replace(tampermonkey.extensionId, 'a'.repeat(32));
+        })), /for its own id/);
+        assert.throws(() => readManagerFixtures(variant((copy) => {
+            copy.chromiumManagers[0].sha256 = 'not-a-hash';
+        })), /tampermonkey \(Chromium\) has an invalid SHA-256 pin/);
+        assert.throws(() => readManagerFixtures(variant((copy) => {
+            copy.chromiumManagers.push({ ...tampermonkey, id: 'violentmonkey' });
+        })), /exactly Tampermonkey for Chromium/);
+        assert.throws(() => readManagerFixtures(variant((copy) => {
+            delete copy.chromiumManagers;
+        })), /exactly Tampermonkey for Chromium/);
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    const lane = parseManagerSmokeArgs(['--browser', 'chromium', '--chromium', 'C:/cft/chrome.exe']);
+    assert.equal(lane.browser, 'chromium');
+    assert.equal(parseManagerSmokeArgs([]).browser, 'firefox', 'the default lane stays Firefox');
+    assert.throws(() => parseManagerSmokeArgs(['--browser', 'safari']), /--browser must be one of/);
+    const args = chromiumManagerArgs('C:/tmp/profile', 'C:/tmp/tm', 9333);
+    assert.ok(args.includes('--load-extension=C:/tmp/tm') && args.includes('--headless=new'));
+    assert.ok(args.some((arg) => arg.startsWith('--host-resolver-rules=')), 'Chromium maps the companion ports away');
+    assert.equal(args.at(-1), 'about:blank');
 });
 
 test('Firefox smoke CLI separates live automation from the headed manual permission harness', () => {

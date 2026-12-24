@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "verifiedAt": "2026-08-13",
+  "schemaVersion": 2,
+  "verifiedAt": "2026-12-24",
   "managers": [
     {
       "id": "violentmonkey",
@@ -18,14 +18,28 @@
     {
       "id": "tampermonkey",
       "name": "Tampermonkey",
-      "version": "5.5.0",
+      "version": "5.5.1",
       "extensionId": "firefox@tampermonkey.net",
-      "downloadUrl": "https://addons.mozilla.org/firefox/downloads/file/4797143/tampermonkey-5.5.0.xpi",
-      "sha256": "190031c78dbc5696114835601f2c8e6b855ad1e134df5df278f8fc158c065908",
-      "size": 1717973,
+      "downloadUrl": "https://addons.mozilla.org/firefox/downloads/file/5362658/tampermonkey-5.5.1.xpi",
+      "sha256": "c0be9dbd0c5f46efdd39581bd0773a6c2f875a65ae806167fc2ed0107c89583f",
+      "size": 1780892,
       "installUrlPattern": "/ask.html",
       "installButton": ".button.install:not([disabled])",
       "installedText": "",
+      "enforcesSri": true
+    }
+  ],
+  "chromiumManagers": [
+    {
+      "id": "tampermonkey",
+      "name": "Tampermonkey",
+      "version": "5.5.1",
+      "extensionId": "dhdgffkkebhmkfjojejmpbldmpobfkfo",
+      "downloadUrl": "https://clients2.google.com/service/update2/crx?response=redirect&prodversion=159.0&acceptformat=crx3&x=id%3Ddhdgffkkebhmkfjojejmpbldmpobfkfo%26uc",
+      "sha256": "b5167937817e636adeba462ed9bf9b32ff01c2888f78a9afc6aa4f8e655fe872",
+      "size": 1718930,
+      "installUrlPattern": "/ask.html",
+      "installButton": ".button.install:not([disabled])",
       "enforcesSri": true
     }
   ]
