@@ -15,9 +15,4 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: each surface captured headless in light and dark (default, hover, focus, disabled, empty, error), with what's wrong fixed. The 2026-12-24 harness (contrast through every ancestor's opacity, forced pseudo states over CDP, a text sweep) is worth rebuilding in `scripts/` if this comes up again.
   Complexity: M
 
-- [ ] P3: Read UnTrap, ImprovedTube and Control Panel exports in the in-page settings panel too
-  Why: the popup reads them since 2026-12-24 (`extension/popup/foreign-settings-import.js`), but userscript installs have no popup, so those users still rebuild by hand. INSTALL.md says the panel doesn't read them yet.
-  Touches: `importAllSettingsDetailed` in `extension/ytkit.js:6100`, which already branches for BlockTube files. Load the same mapping module there (it's popup-only today) and reuse its preview text, then the panel's existing undo.
-  Acceptance: the three fixtures in `tests/fixtures/foreign-exports/` import from the in-page panel in Tampermonkey with the same carried and unmatched lists as the popup, and undo restores the old settings.
-  Complexity: M
 
