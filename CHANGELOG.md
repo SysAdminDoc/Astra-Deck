@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.115.0] (2026-12-24)
+
 ### Added
 - Import now reads settings exported by UnTrap, ImprovedTube and Control Panel for YouTube, in the toolbar popup and in the settings panel on YouTube (so userscript installs get it too). It names what carries over and what has no match, and Undo puts your old settings back. Unhook has no export, so INSTALL.md lists the closest Astra settings instead.
 - Local Summary now works with no AI model and no API key. When Chrome's built-in model isn't there and you haven't set up a provider, it picks key lines from the captions on your device, word for word, with timestamps you can click to jump to that moment. That covers Firefox and most userscript installs, where the button used to end in a missing key error.
