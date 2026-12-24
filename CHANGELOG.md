@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Docs
+- The README's settings and Theater Split screenshots show 4.115.0. The Theater Split pair now has Like, Download and the tool buttons on one row at 1440px.
+
 ## [4.115.0] (2026-12-24)
 
 ### Added
@@ -174,6 +177,11 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - The README covers installing and using Astra in about 250 lines, with the settings reference at the end. Build and release notes are in CONTRIBUTING.md, and the userscript's differences are in INSTALL.md.
 - The SponsorBlock mirror (sponsorblock.kavin.rocks) is gone from the host lists, since it stopped answering. If your settings still named it, SponsorBlock and DeArrow use the official hosts instead, and the extension no longer asks for access to that site.
 - Firefox builds now need Firefox 153 or newer, the current ESR (it was 142). That lets the cookie handoff to Astra Downloader always check which page asked for it.
+
+### Tests
+- The a11y smoke's page fixture answers the language-file request the page now sends to the background worker. It answered with nothing, so the locale lanes measured English everywhere they draw into YouTube.
+- The live MAIN-bridge smoke waits for YouTube to finish drawing the watch page before it navigates. On a busy machine it navigated too early and timed out, and a timeout now says which page was on screen.
+- The predicate precedence test runs on a frozen clock, so a slow first run can't trip the 5 ms budget and fail it on timing.
 
 ## [4.114.0] (2026-12-21)
 

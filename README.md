@@ -147,7 +147,7 @@ On Windows that's a user environment variable. If Ollama still refuses, Astra's 
 Click the gear in YouTube's top bar (on a video page it's beside the channel name), or use **Open Full Settings** in the toolbar popup. Search finds a setting by what it does as well as by its name, and changes apply right away. You can save sets of settings as profiles, export them, and undo a reset or an import.
 
 <p align="center">
-  <img src="outputs/astra-deck-command-deck-dark-v9.png" alt="Astra Deck settings with grouped playback controls in a charcoal workspace" width="900">
+  <img src="outputs/astra-deck-command-deck-dark-v10.png" alt="Astra Deck settings with grouped playback controls in a charcoal workspace" width="900">
 </p>
 
 If a setting ever makes YouTube unusable, add `?ytkit=safe` to the address and Astra loads with everything off. Then **Find the feature that broke it** in the popup narrows it down to one.
