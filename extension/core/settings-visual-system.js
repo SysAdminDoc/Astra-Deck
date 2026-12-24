@@ -3570,7 +3570,11 @@
             /* The accent itself reads 2.5 to 2.8:1 as text on its own pale wash. */
             --ytkit-premium-accent-text: #a12a25;
             --ytkit-premium-scrollbar: rgba(30,53,78,0.30);
-            --ytkit-premium-focus: 0 0 0 2px #ffffff, 0 0 0 4px rgba(207,53,47,0.55);
+            /* The translucent red ring measured 2.42:1 on white, under the 3:1
+               a focus indicator needs, and borderless controls (menu rows,
+               close buttons, citations) had nothing else. Opaque #b3261e is
+               6.54:1 on white and 5.81:1 on the canvas. */
+            --ytkit-premium-focus: 0 0 0 2px #ffffff, 0 0 0 4px #b3261e;
             --ytkit-premium-shadow: 0 18px 48px rgba(20,35,54,0.18);
             --ytkit-premium-control: #f7f9fb;
             --ytkit-premium-control-hover: #edf2f7;
@@ -4271,6 +4275,16 @@
 
         html .ytkit-ai-qa-input::placeholder {
             color: var(--ytkit-premium-subtle) !important;
+        }
+
+        /* A text field needs a 3:1 edge (WCAG 1.4.11). The shared border
+           tokens measured 1.4 to 2.1:1 on these two, in both themes. */
+        html:not([dark]) :is(.ytkit-aisum-search, .ytkit-ai-qa-input) {
+            border-color: #7b8794 !important;
+        }
+
+        html[dark] :is(.ytkit-aisum-search, .ytkit-ai-qa-input) {
+            border-color: #7c808a !important;
         }
 
         html .ytkit-ai-qa-status {
