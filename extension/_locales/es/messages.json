@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "Duración"
   },
+  "channelPlayAllButton": {
+    "message": "Reproducir todo"
+  },
   "channelSubCountTitleTpl": {
     "message": "Suscriptores del canal: {count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "Ordenar los vídeos del canal por duración"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "Añade un botón Reproducir todo a las pestañas Videos, Shorts y En directo de un canal. Reproduce esa pestaña como una lista, empezando por lo más reciente."
+  },
+  "feature_channelPlayAll_name": {
+    "message": "Reproducir todo en las pestañas del canal"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "reproducir todo, reproducir todos los videos, lista del canal, lista de subidas, maratón de un canal, reproducción automática del canal"
   },
   "feature_channelSubCount_desc": {
     "message": "Muestra el conteo de suscriptores del canal de forma más prominente debajo de los videos"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "Resolución máxima"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "Botón Reproducir todo"
   },
   "pageModalLabelScheduled": {
     "message": "Directos programados"

@@ -70,6 +70,7 @@ const LAZY_SETTINGS_MODULES = Object.freeze({
     'features/caption-timing/index.js': ['skipAutoCaptions', 'captionTiming'],
     'features/passed-over/index.js': ['hideVideosPassedOver'],
     'features/followed-channels/index.js': ['hideVideosSubscribedOnHome'],
+    'features/channel-play-all/index.js': ['channelPlayAll'],
     'features/chat-style-comments/index.js': ['chatStyleComments'],
     'features/watch-page-restyle/index.js': ['watchPageRestyle'],
     'features/transcript-viewer/index.js': ['transcriptViewer'],

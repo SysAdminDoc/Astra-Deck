@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.114.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `537` entries across `18` categories |
-| Runtime graph | `146` modules, including `53` peeled feature modules and `346` declared feature IDs |
+| Settings schema | `538` entries across `18` categories |
+| Runtime graph | `147` modules, including `54` peeled feature modules and `347` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -251,12 +251,12 @@ SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.aj
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 531 settings, with its default, the values it takes and which builds have it.
+Every one of the 532 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
 <details>
-<summary><strong>Shell and appearance</strong>: 53 settings</summary>
+<summary><strong>Shell and appearance</strong>: 54 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -276,6 +276,7 @@ Every one of the 531 settings, with its default, the values it takes and which b
 | <a id="setting-fullWidthSubscriptions"></a><strong>Full-Width Subscriptions</strong><br><code>fullWidthSubscriptions</code> | Expand the subscription grid to fill the page | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-redirectToVideosTab"></a><strong>Channels → Videos Tab</strong><br><code>redirectToVideosTab</code> | Open channel pages directly on the Videos tab | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-channelLengthSort"></a><strong>Sort Channel Videos by Length</strong><br><code>channelLengthSort</code> | Adds Length to the sort menu on a channel's Videos tab. Picking it loads every video and puts the longest first. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.100.0</code> |
+| <a id="setting-channelPlayAll"></a><strong>Play All on Channel Tabs</strong><br><code>channelPlayAll</code> | Adds a Play all button to a channel's Videos, Shorts and Live tabs. It plays that tab as a playlist, newest first. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-expandVideoWidth"></a><strong>Expand Video Width</strong><br><code>expandVideoWidth</code> | Stretch the video to fill the space when sidebar is hidden | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-floatingLogoOnWatch"></a><strong>Astra Player Dock</strong><br><code>floatingLogoOnWatch</code> | Puts Astra's own buttons in the player's lower right corner in place of YouTube's: quick links, tools and settings. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-colorTheme"></a><strong>Color theme</strong><br><code>colorTheme</code> | Applies a built-in dark-mode color palette across YouTube; none leaves the native palette unchanged. | Default: <code>none</code><br>Values: <code>none</code>, <code>catppuccin-mocha</code>, <code>styled-dark</code>, <code>dracula</code>, <code>nord</code>, <code>gruvbox</code>, <code>tokyo-night</code>, <code>nyan-cat</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v0.1.0</code> |

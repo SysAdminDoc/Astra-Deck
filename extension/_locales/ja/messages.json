@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "長さ"
   },
+  "channelPlayAllButton": {
+    "message": "すべて再生"
+  },
   "channelSubCountTitleTpl": {
     "message": "チャンネル登録者: {count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "チャンネル動画を長さで並べ替え"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "チャンネルの「動画」「ショート」「ライブ」タブに「すべて再生」ボタンを追加します。そのタブを新しい順に再生リストとして再生します。"
+  },
+  "feature_channelPlayAll_name": {
+    "message": "チャンネルのタブに「すべて再生」"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "すべて再生, 全動画を再生, チャンネルの再生リスト, アップロード動画の再生リスト, チャンネルを一気見, チャンネルを自動再生"
   },
   "feature_channelSubCount_desc": {
     "message": "動画の下にチャンネル登録者数をより目立つように表示"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "最高画質"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "「すべて再生」ボタン"
   },
   "pageModalLabelScheduled": {
     "message": "予定されている配信"

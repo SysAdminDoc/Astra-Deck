@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "Duração"
   },
+  "channelPlayAllButton": {
+    "message": "Reproduzir tudo"
+  },
   "channelSubCountTitleTpl": {
     "message": "Inscritos no canal: {count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "Ordenar vídeos do canal por duração"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "Adiciona um botão Reproduzir tudo às abas Vídeos, Shorts e Ao vivo de um canal. Ele toca a aba como uma playlist, do mais recente ao mais antigo."
+  },
+  "feature_channelPlayAll_name": {
+    "message": "Reproduzir tudo nas abas do canal"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "reproduzir tudo, tocar todos os vídeos, playlist do canal, playlist de envios, maratonar um canal, reprodução automática do canal"
   },
   "feature_channelSubCount_desc": {
     "message": "Exibe a contagem de inscritos do canal de forma mais destacada abaixo dos vídeos"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "Resolução máxima"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "Botão Reproduzir tudo"
   },
   "pageModalLabelScheduled": {
     "message": "Transmissões agendadas"

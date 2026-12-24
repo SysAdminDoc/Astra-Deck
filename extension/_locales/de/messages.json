@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "Länge"
   },
+  "channelPlayAllButton": {
+    "message": "Alle abspielen"
+  },
   "channelSubCountTitleTpl": {
     "message": "Kanalabonnenten: {count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "Kanalvideos nach Länge sortieren"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "Fügt den Tabs „Videos“, „Shorts“ und „Live“ eines Kanals eine Schaltfläche „Alle abspielen“ hinzu. Sie spielt den Tab als Playlist ab, das Neueste zuerst."
+  },
+  "feature_channelPlayAll_name": {
+    "message": "Alle abspielen auf Kanal-Tabs"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "alle abspielen, alle Videos abspielen, Kanal-Playlist, Uploads-Playlist, Kanal durchschauen, Kanal automatisch abspielen"
   },
   "feature_channelSubCount_desc": {
     "message": "Zeigt die Abonnentenzahl des Kanals prominenter unter Videos"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "Maximale Auflösung"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "Schaltfläche „Alle abspielen“"
   },
   "pageModalLabelScheduled": {
     "message": "Geplante Streams"

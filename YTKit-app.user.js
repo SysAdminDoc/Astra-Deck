@@ -3115,6 +3115,7 @@ const STORAGE_KEYS = Object.freeze({
 			hidePaidContentOverlay: true,
 			redirectToVideosTab: true,
 			channelLengthSort: true,
+			channelPlayAll: false,
 			hidePlayables: true,
 			hideMembersOnly: true,
 			hideNewsHome: true,
@@ -7321,6 +7322,24 @@ const STORAGE_KEYS = Object.freeze({
 			icon: 'clock',
 			init() { DebugManager.log('ChannelLengthSort', 'Feature module unavailable'); },
 			destroy() {}
+		}),
+		createLazyFeatureEntry(['features/channel-play-all/index.js'], () => globalThis.YTKitFeatures?.channelPlayAll?.createChannelPlayAllFeature?.({
+			PageTypes,
+			injectStyle,
+			addNavigateRule,
+			removeNavigateRule,
+			addScopedMutationRule,
+			removeScopedMutationRule,
+			t
+		}), {
+			id: 'channelPlayAll',
+			name: t('feature_channelPlayAll_name', 'Play All on Channel Tabs'),
+			description: t('feature_channelPlayAll_desc', 'Adds a Play all button to a channel\'s Videos, Shorts and Live tabs. It plays that tab as a playlist, newest first.'),
+			nameKey: 'feature_channelPlayAll_name',
+			descriptionKey: 'feature_channelPlayAll_desc',
+			group: 'Home / Subscriptions',
+			icon: 'play',
+			pages: [PageTypes.CHANNEL]
 		}),
 		cssFeature('hidePlayables', 'Hide Playables', 'Hide YouTube Playables gaming content from feeds', 'Home / Subscriptions', 'gamepad',
 			`ytd-rich-section-renderer:has([is-playables]){display:none!important}`),
@@ -29788,6 +29807,7 @@ const STORAGE_KEYS = Object.freeze({
 		channel: [
 			{ id: 'redirectToVideosTab',    labelKey: 'pageModalLabelVideosTab', label: t('pageModalLabelVideosTab', 'Open on the Videos tab') },
 			{ id: 'channelLengthSort',      labelKey: 'pageModalLabelSortByLength', label: t('pageModalLabelSortByLength', 'Sort videos by length') },
+			{ id: 'channelPlayAll',         labelKey: 'pageModalLabelPlayAll', label: t('pageModalLabelPlayAll', 'Play all button') },
 		],
 	};
 	const PAGE_MODAL_SECTIONS = {

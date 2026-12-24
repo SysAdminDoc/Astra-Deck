@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "المدة"
   },
+  "channelPlayAllButton": {
+    "message": "تشغيل الكل"
+  },
   "channelSubCountTitleTpl": {
     "message": "مشتركو القناة: {count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "ترتيب فيديوهات القناة حسب المدة"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "يضيف زر تشغيل الكل إلى علامات تبويب الفيديوهات وShorts والبث المباشر في القناة. يشغّل العلامة كقائمة تشغيل، بدءًا من الأحدث."
+  },
+  "feature_channelPlayAll_name": {
+    "message": "تشغيل الكل في علامات تبويب القناة"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "تشغيل الكل, تشغيل كل الفيديوهات, قائمة تشغيل القناة, قائمة تشغيل التحميلات, مشاهدة قناة متتالية, تشغيل القناة تلقائيًا"
   },
   "feature_channelSubCount_desc": {
     "message": "يعرض عدد مشتركي القناة بشكل أبرز أسفل الفيديوهات"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "أعلى دقة"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "زر تشغيل الكل"
   },
   "pageModalLabelScheduled": {
     "message": "البث المجدول"

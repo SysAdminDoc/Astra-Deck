@@ -33,6 +33,7 @@ const CONVERTED_FILES = Object.freeze([
     'extension/features/other-copies/index.js',
     'extension/features/passed-over/index.js',
     'extension/features/followed-channels/index.js',
+    'extension/features/channel-play-all/index.js',
     'extension/features/local-summary/index.js',
     'extension/features/comment-draft/index.js',
     'extension/features/watch-page-restyle/index.js',

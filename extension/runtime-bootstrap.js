@@ -186,6 +186,7 @@
         "features/caption-timing/index.js",
         "features/passed-over/index.js",
         "features/followed-channels/index.js",
+        "features/channel-play-all/index.js",
         "features/other-copies/index.js",
         "features/watch-page-restyle/index.js",
         "features/transcript-viewer/index.js",
@@ -286,6 +287,9 @@
         ],
         "features/followed-channels/index.js": [
             "hideVideosSubscribedOnHome"
+        ],
+        "features/channel-play-all/index.js": [
+            "channelPlayAll"
         ],
         "features/chat-style-comments/index.js": [
             "chatStyleComments"

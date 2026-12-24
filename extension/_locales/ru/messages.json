@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "Длительность"
   },
+  "channelPlayAllButton": {
+    "message": "Воспроизвести все"
+  },
   "channelSubCountTitleTpl": {
     "message": "Подписчики канала: {count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "Сортировать видео канала по длительности"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "Добавляет кнопку «Воспроизвести все» на вкладки канала «Видео», Shorts и «Трансляции». Она включает вкладку как плейлист, начиная с новых."
+  },
+  "feature_channelPlayAll_name": {
+    "message": "«Воспроизвести все» на вкладках канала"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "воспроизвести все, все видео подряд, плейлист канала, плейлист загрузок, смотреть канал подряд, автовоспроизведение канала"
   },
   "feature_channelSubCount_desc": {
     "message": "Более заметное отображение числа подписчиков канала под видео"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "Максимальное качество"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "Кнопка «Воспроизвести все»"
   },
   "pageModalLabelScheduled": {
     "message": "Запланированные трансляции"

@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "Durata"
   },
+  "channelPlayAllButton": {
+    "message": "Riproduci tutto"
+  },
   "channelSubCountTitleTpl": {
     "message": "Iscritti al canale: {count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "Ordina i video del canale per durata"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "Aggiunge un pulsante Riproduci tutto alle schede Video, Shorts e Dal vivo di un canale. Riproduce la scheda come una playlist, dal più recente."
+  },
+  "feature_channelPlayAll_name": {
+    "message": "Riproduci tutto nelle schede del canale"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "riproduci tutto, riproduci tutti i video, playlist del canale, playlist dei caricamenti, guardare un canale di fila, riproduzione automatica del canale"
   },
   "feature_channelSubCount_desc": {
     "message": "Mostra il conteggio degli iscritti del canale in modo più evidente sotto i video"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "Risoluzione massima"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "Pulsante Riproduci tutto"
   },
   "pageModalLabelScheduled": {
     "message": "Dirette programmate"

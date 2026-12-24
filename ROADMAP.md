@@ -8,13 +8,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Later (P3)
 
-- [ ] P3: Add Play All to a channel's Videos, Shorts and Live tabs
-  Why: YouTube removed the easy way to play a channel through.
-  Evidence: `RobertWesner/YouTube-Play-All` exists for this alone. Astra has Play All only for groups (`extension/features/subscription-groups/index.js:2699`).
-  Touches: `extension/ytkit.js` or a new module, `extension/core/settings-schema.js`, 11 locales.
-  Acceptance: One button per tab opens that tab's uploads as a playlist. It's hidden when the channel has none.
-  Complexity: S
-
 - [ ] P3: Import settings from other YouTube extensions
   Why: UnTrap users are leaving over price and rebuild everything by hand.
   Evidence: 32 of its 50 newest low-star Firefox reviews mention paying. Astra reads only its own, BlockTube and ChannelSieve files. Export formats of the others haven't been checked.

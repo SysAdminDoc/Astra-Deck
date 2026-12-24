@@ -658,6 +658,9 @@
     "message": "Length",
     "description": "The Length choice added to a channel's Videos sort menu (beside YouTube's Latest, Popular and Oldest). Keep it to one short word."
   },
+  "channelPlayAllButton": {
+    "message": "Play all"
+  },
   "channelSubCountTitleTpl": {
     "message": "Channel subscribers: {count}"
   },
@@ -2755,6 +2758,15 @@
   "feature_channelLengthSort_name": {
     "message": "Sort Channel Videos by Length",
     "description": "Name of the setting that adds a Length choice to a channel's Videos sort menu."
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "Adds a Play all button to a channel's Videos, Shorts and Live tabs. It plays that tab as a playlist, newest first."
+  },
+  "feature_channelPlayAll_name": {
+    "message": "Play All on Channel Tabs"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "play all, play every video, channel playlist, uploads playlist, binge a channel, autoplay a channel"
   },
   "feature_channelSubCount_desc": {
     "message": "Shows the channel subscriber count more prominently below videos"
@@ -6469,6 +6481,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "Max resolution"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "Play all button"
   },
   "pageModalLabelScheduled": {
     "message": "Scheduled streams"

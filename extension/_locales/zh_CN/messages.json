@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "时长"
   },
+  "channelPlayAllButton": {
+    "message": "全部播放"
+  },
   "channelSubCountTitleTpl": {
     "message": "频道订阅者：{count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "按时长排序频道视频"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "在频道的“视频”“Shorts”和“直播”标签页添加“全部播放”按钮，按从新到旧的顺序把该标签页当作播放列表播放。"
+  },
+  "feature_channelPlayAll_name": {
+    "message": "频道标签页的“全部播放”"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "全部播放, 播放全部视频, 频道播放列表, 上传视频播放列表, 连续观看频道, 自动播放频道"
   },
   "feature_channelSubCount_desc": {
     "message": "在视频下方更显眼地显示频道订阅数"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "最高分辨率"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "“全部播放”按钮"
   },
   "pageModalLabelScheduled": {
     "message": "已预定的直播"

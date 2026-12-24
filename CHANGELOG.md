@@ -36,6 +36,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Hide Channel Watermark takes the channel's logo off the corner of the video. Captions stay where they are, and a click on that spot goes to the video.
 - Let Pitch Follow Speed makes the sound higher when you speed a video up and lower when you slow it down, like a record player.
 - Hide Subscribed Channels on Home, under Video Hider, keeps channels you already follow off Home so it has room for new ones. They stay in Subscriptions, in search and beside videos. The list of your channels is read from YouTube's sidebar, stays on your device and goes away when you switch it off.
+- Play All on Channel Tabs (off by default). It puts a Play all button beside the sort chips on a channel's Videos, Shorts and Live tabs, and plays that tab from the newest video. It's left off tabs with nothing to play, and when YouTube hides the chips on a small channel it sits just above the videos. You can also switch it from the channel page's quick controls.
 
 ### Fixed
 - In a small window, or on a laptop zoomed to 200%, the settings panel gives descriptions the full width again. They were squeezed into a narrow strip beside the switch.

@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "Durée"
   },
+  "channelPlayAllButton": {
+    "message": "Tout lire"
+  },
   "channelSubCountTitleTpl": {
     "message": "Abonnés de la chaîne : {count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "Trier les vidéos de la chaîne par durée"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "Ajoute un bouton Tout lire aux onglets Vidéos, Shorts et En direct d'une chaîne. Il lit l'onglet comme une playlist, du plus récent au plus ancien."
+  },
+  "feature_channelPlayAll_name": {
+    "message": "Tout lire sur les onglets de chaîne"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "tout lire, lire toutes les vidéos, playlist de la chaîne, playlist des mises en ligne, regarder une chaîne en entier, lecture automatique de la chaîne"
   },
   "feature_channelSubCount_desc": {
     "message": "Affiche le nombre d'abonnés de la chaîne de manière plus visible sous les vidéos"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "Résolution maximale"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "Bouton Tout lire"
   },
   "pageModalLabelScheduled": {
     "message": "Directs programmés"

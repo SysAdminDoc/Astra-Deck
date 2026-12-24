@@ -140,11 +140,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Skip Auto-Generated Captions 533, Caption Timing 534,
     // the channel watermark switch 535,
     // pitch that follows speed 536,
-    // Hide Subscribed Channels on Home 537.
+    // Hide Subscribed Channels on Home 537,
+    // Play All on Channel Tabs 538.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 537,
-        'SETTINGS_SCHEMA must cover all 537 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 538,
+        'SETTINGS_SCHEMA must cover all 538 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

@@ -32,6 +32,7 @@
   "hidePaidContentOverlay": true,
   "redirectToVideosTab": true,
   "channelLengthSort": true,
+  "channelPlayAll": false,
   "hidePlayables": true,
   "hideMembersOnly": true,
   "hideNewsHome": true,

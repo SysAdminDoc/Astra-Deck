@@ -657,6 +657,9 @@
   "channelLengthSort_option": {
     "message": "길이"
   },
+  "channelPlayAllButton": {
+    "message": "모두 재생"
+  },
   "channelSubCountTitleTpl": {
     "message": "채널 구독자: {count}"
   },
@@ -2742,6 +2745,15 @@
   },
   "feature_channelLengthSort_name": {
     "message": "채널 동영상을 길이순으로 정렬"
+  },
+  "feature_channelPlayAll_desc": {
+    "message": "채널의 동영상, Shorts, 라이브 탭에 모두 재생 버튼을 추가합니다. 그 탭을 최신순 재생목록으로 재생합니다."
+  },
+  "feature_channelPlayAll_name": {
+    "message": "채널 탭에 모두 재생"
+  },
+  "feature_channelPlayAll_search": {
+    "message": "모두 재생, 모든 동영상 재생, 채널 재생목록, 업로드 재생목록, 채널 몰아보기, 채널 자동 재생"
   },
   "feature_channelSubCount_desc": {
     "message": "동영상 아래에 채널 구독자 수를 더 눈에 띄게 표시"
@@ -6441,6 +6453,9 @@
   },
   "pageModalLabelMaxResolution": {
     "message": "최대 해상도"
+  },
+  "pageModalLabelPlayAll": {
+    "message": "모두 재생 버튼"
   },
   "pageModalLabelScheduled": {
     "message": "예정된 스트림"
