@@ -168,6 +168,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Studio Comments, Watch Page Restyle, the Transcript Sidebar, Reaction Spammer and Study / Work Export load only when you turn them on. YouTube pages no longer read 335 KB of code for features you don't use.
 - The README covers installing and using Astra in about 250 lines, with the settings reference at the end. Build and release notes are in CONTRIBUTING.md, and the userscript's differences are in INSTALL.md.
 - The SponsorBlock mirror (sponsorblock.kavin.rocks) is gone from the host lists, since it stopped answering. If your settings still named it, SponsorBlock and DeArrow use the official hosts instead, and the extension no longer asks for access to that site.
+- Firefox builds now need Firefox 153 or newer, the current ESR (it was 142). That lets the cookie handoff to Astra Downloader always check which page asked for it.
 
 ## [4.114.0] (2026-12-21)
 

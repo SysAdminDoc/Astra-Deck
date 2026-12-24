@@ -24,7 +24,7 @@ Top opportunities, in order:
 
 - **Core workflows**: hide or filter feeds (Video Hider, Shorts, subscription groups, ad cleanup); control playback (speed, quality, audio chain, SponsorBlock, DeArrow, dislike counts); study a video (transcript, notes, bookmarks, on-device or own-key AI); hand a download to a local companion app.
 - **Personas**: people who want a calmer YouTube, heavy subscribers, students and researchers, viewers fighting automatic translation, and self-hosted archivists.
-- **Platforms**: Chrome 120+ and other Chromium browsers, Firefox 142+, Tampermonkey and Violentmonkey. Desktop `youtube.com` only. Builds come in three profiles: `chromium-store`, `store-safe`, `github-full`.
+- **Platforms**: Chrome 120+ and other Chromium browsers, Firefox 153+, Tampermonkey and Violentmonkey. Desktop `youtube.com` only. Builds come in three profiles: `chromium-store`, `store-safe`, `github-full`.
 - **Distribution**: GitHub Releases only. Latest is `v4.110.1` (2026-11-23), nine source versions behind. No store listing yet (`Roadmap_Blocked.md`).
 - **Data flows**: `extension/core/data-flow.js` lists every outside origin. Settings sync uses the browser's own storage. AI calls go straight from the browser to the provider the user picked.
 

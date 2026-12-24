@@ -60,7 +60,7 @@ test('platform API policy evaluates every 2026 candidate against supported floor
     const policy = CAPABILITY_MATRIX.platformApiPolicy;
     const entries = policy.evaluations;
 
-    assert.deepEqual(policy.browserFloors, { chrome: '120', firefox: '142' });
+    assert.deepEqual(policy.browserFloors, { chrome: '120', firefox: '153' });
     assert.deepEqual(Object.keys(entries).sort(), [
         'contentScriptAdoptedStyleSheets',
         'documentId',

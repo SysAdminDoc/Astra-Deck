@@ -692,6 +692,9 @@ function cookieHandoffSenderBinding(sender) {
     const tabId = sender?.tab?.id;
     if (!Number.isInteger(tabId) || tabId < 0) return null;
     if (sender?.frameId !== undefined && sender.frameId !== 0) return null;
+    // Chrome 106 and Firefox 153 put documentId on every sender, and both
+    // floors sit above that, so a sender without one gets no handoff.
+    if (typeof sender?.documentId !== 'string' || !sender.documentId) return null;
 
     let parsed;
     try {
@@ -708,19 +711,12 @@ function cookieHandoffSenderBinding(sender) {
     return {
         tabId,
         frameId: 0,
-        documentId: typeof sender.documentId === 'string' ? sender.documentId.slice(0, 256) : null,
-        // Second document-identity leg. When the host does not populate
-        // documentId, issue-time and consume-time both hold null and
-        // `null === null` passes -- the advertised document binding quietly
-        // degrades to tab+container, and within the 20s TTL a same-tab
-        // top-frame navigation could satisfy a binding a different document
-        // originated. The document's own URL closes that gap without
-        // requiring documentId support.
-        // Keep the query string because two different watch documents share
-        // `/watch`. Without documentId (including Firefox 142), stripping the
-        // video ID let a same-tab navigation reuse the prior binding during
-        // its short lifetime. Fragments stay excluded because they don't
-        // identify a different HTTP document.
+        documentId: sender.documentId.slice(0, 256),
+        // YouTube moves between videos inside one document, so documentId
+        // stays the same across them. The address, query string included,
+        // keeps a grant made on one watch page from serving the next one
+        // within its short lifetime. Fragments stay out because they don't
+        // name a different page.
         documentUrl: parsed.origin + parsed.pathname + parsed.search,
         cookieStoreId: typeof sender.tab.cookieStoreId === 'string'
             ? sender.tab.cookieStoreId.slice(0, 128)

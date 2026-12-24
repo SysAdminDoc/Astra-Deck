@@ -11,8 +11,8 @@
 //    completions at any rate.
 //
 // 2. The cookie-handoff capability advertises a tab+frame+document+container
-//    binding. When the host omits sender.documentId, both sides hold null,
-//    `null === null` passes, and the document leg silently disappears.
+//    binding. A sender without documentId used to bind as null on both sides,
+//    so `null === null` passed. Both floors send it now, so it's required.
 //
 // The budget and the binding are now RUN — a throttle that is only read about
 // is a throttle nobody has ever seen refuse anything. Two ordering claims about
@@ -178,18 +178,18 @@ test('the AI request goes through the same grant door as EXT_FETCH, before it sp
 
 const BINDING_CHAIN = ['cookieHandoffSenderBinding', 'sameCookieHandoffBinding'];
 
-const senderOn = (url, extra = {}) => ({ tab: { id: 4, url }, frameId: 0, url, ...extra });
+const senderOn = (url, extra = {}) => ({ tab: { id: 4, url }, frameId: 0, url, documentId: 'doc-1', ...extra });
 
-test('a handoff binding still distinguishes documents when the host omits documentId', () => {
+test('a handoff binding needs documentId and still tells two watch pages in one document apart', () => {
     const api = loadDeclarationsFrom(sources.background, BINDING_CHAIN, { URL });
 
-    // Both sides hold documentId null, which is the degradation: `null === null`
-    // used to pass and leave only tab+container bound.
-    const issued = api.cookieHandoffSenderBinding(senderOn('https://www.youtube.com/watch?v=AAAAAAAAAAA'));
-    const consumed = api.cookieHandoffSenderBinding(senderOn('https://www.youtube.com/watch?v=BBBBBBBBBBB'));
+    assert.equal(api.cookieHandoffSenderBinding(senderOn('https://www.youtube.com/watch?v=AAAAAAAAAAA', { documentId: undefined })), null,
+        'a sender without documentId must get no binding, so `null === null` can never match');
+
+    // YouTube changes videos inside one document, so both carry the same documentId.
+    const issued = api.cookieHandoffSenderBinding(senderOn('https://www.youtube.com/watch?v=AAAAAAAAAAA', { documentId: 'doc-1' }));
+    const consumed = api.cookieHandoffSenderBinding(senderOn('https://www.youtube.com/watch?v=BBBBBBBBBBB', { documentId: 'doc-1' }));
     assert.ok(issued && consumed, 'both senders must produce a binding');
-    assert.equal(issued.documentId, null, 'this is the no-documentId host');
-    assert.equal(consumed.documentId, null);
 
     assert.equal(api.sameCookieHandoffBinding(issued, consumed), false,
         'a same-tab navigation inside the TTL must not satisfy another document binding');
@@ -231,4 +231,6 @@ test('a binding is refused for anything that is not a top-level YouTube frame', 
     for (const [sender, why] of refusals) {
         assert.equal(api.cookieHandoffSenderBinding(sender), null, `${why} must not bind`);
     }
+    assert.ok(api.cookieHandoffSenderBinding(senderOn('https://www.youtube.com/')),
+        'a top-level YouTube frame with a documentId still binds, so each refusal above has its own reason');
 });

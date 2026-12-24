@@ -8,7 +8,9 @@ const {
     getFirefoxDataCollectionPermissionsForProfile
 } = require('../extension/core/data-flow');
 
-const FIREFOX_BUILTIN_DATA_CONSENT_MIN_VERSION = '142.0';
+// Firefox 153: the built-in data consent prompt (142) and MessageSender.documentId,
+// which the cookie handoff requires.
+const FIREFOX_BUILTIN_DATA_CONSENT_MIN_VERSION = '153.0';
 const FIREFOX_EXTENSION_ID = 'ytkit@sysadmindoc.github.io';
 const FIREFOX_AUTO_UPDATE_PROFILE = 'store-safe';
 const FIREFOX_UPDATE_MANIFEST_URL = 'https://github.com/SysAdminDoc/Astra-Deck/releases/latest/download/updates.json';

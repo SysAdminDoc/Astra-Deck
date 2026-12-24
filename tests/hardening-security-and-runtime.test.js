@@ -3123,9 +3123,9 @@ test('privacy policy covers store data categories and Firefox consent packet', (
         'README must link the stable privacy policy source');
     assert.ok(checklist.includes('docs/privacy-policy.md') || checklist.includes('privacy-policy.md'),
         'store checklist must point at the privacy policy source');
-    assert.match(readme, /Firefox 142\+/,
+    assert.match(readme, /Firefox 153\+/,
         'README Firefox install/compatibility copy must match the manifest floor');
-    assert.match(architecture, /Firefox 142\+/,
+    assert.match(architecture, /Firefox 153\+/,
         'architecture map must match the manifest Firefox floor');
 
     for (const phrase of [

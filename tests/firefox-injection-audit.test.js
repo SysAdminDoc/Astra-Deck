@@ -132,8 +132,8 @@ test('Firefox web-ext lint stages all profile manifests with Gecko patches', () 
             );
             assert.equal(
                 manifest.browser_specific_settings?.gecko?.strict_min_version,
-                '142.0',
-                `${profile} staged manifest must use the web-ext-supported Firefox data-consent floor`
+                '153.0',
+                `${profile} staged manifest must use the Firefox 153 floor`
             );
             assert.deepEqual(
                 manifest.background,

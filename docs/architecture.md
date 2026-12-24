@@ -8,7 +8,7 @@ This document orients a new contributor to the moving parts. It describes the v4
 | Fact | Current source value |
 | --- | --- |
 | Release | `v4.114.0` |
-| Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
+| Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
 | Settings schema | `538` entries across `18` categories |
 | Runtime graph | `147` modules, including `54` peeled feature modules and `347` declared feature IDs |
@@ -20,7 +20,7 @@ This document orients a new contributor to the moving parts. It describes the v4
 
 ## The moving parts
 
-1. **MV3 extension**, Chrome / Edge / Brave / Firefox 142+, lives in `extension/`.
+1. **MV3 extension**, Chrome / Edge / Brave / Firefox 153+, lives in `extension/`.
 2. **Userscript**, `YTKit.user.js` at the repo root, Tampermonkey / Violentmonkey targets. It runs the extension's own files. `sync-userscript.js` registers every file the manifest and the service worker load in three `@require` libraries (`YTKit-core`, `YTKit-features`, `YTKit-app`, pinned to the release tag), and `YTKit.user.js` is the host from `userscript/host.js`: it builds a `chrome.*` adapter on the manager's `GM_*` grants, runs the background worker in the same sandbox, injects the MAIN-world bundle with `GM_addElement`, and loads the ISOLATED files in manifest order. `scripts/check-userscript-drift.js` fails when a file the extension runs doesn't ship, and `scripts/check-userscript-symbols.js` fails when shipped code calls an extension API the adapter doesn't provide.
 3. **Astra Downloader**, a separate product in its own repository (https://github.com/SysAdminDoc/AstraDownloader). Flask + PyQt6 + yt-dlp + ffmpeg, packaged as `AstraDownloader.exe`. It is not built, tested, or released from this repository; only the HTTP contract below crosses the boundary.
 4. **Toolbar popup**, `extension/popup.html` + `popup.js` + `popup.css`, one of three surfaces that manage settings, alongside the in-page settings panel (`extension/features/settings-panel/index.js`) and the side panel (`extension/sidepanel.html`). The standalone options page was retired in v3.19.0; the popup is the only one that is always reachable, since the other two need a YouTube tab. Settings have addresses across that split: the panel accepts a key on the fragment (`#ytkit-setting=<key>`) and on the `YTKIT_OPEN_PANEL` message, so the popup's surface chip lands on the row rather than on whatever category was last shown. The key is shape checked on both sides and matched against the card's `data-setting-key`, never interpolated into a selector.

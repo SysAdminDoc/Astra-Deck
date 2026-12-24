@@ -15,13 +15,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: Export files made with real installs of Unhook, UnTrap, ImprovedTube and Control Panel are the fixtures. Each supported file shows a preview of what maps and what doesn't, then applies with undo. A tool with no export is named in the docs.
   Complexity: L
 
-- [ ] P3: Raise the Firefox floor to 153
-  Why: It drops two workarounds and no supported desktop version.
-  Evidence: Mozilla's version list shows release 162.0.2 and ESR 153.9.0. `scripts/manifest-patch.js:11` says 142. `docs/platform-api-adoption.md:18-20`.
-  Touches: `scripts/manifest-patch.js`, `extension/background.js:674-693`, `docs/platform-api-adoption.md`, `README.md`.
-  Acceptance: Cookie handoff binds to `documentId` on both browsers, the old fallback is gone, and `npm run check:firefox` passes.
-  Complexity: M
-
 - [ ] P3: Run the userscript smoke test in a Chromium browser too
   Why: Chromium has its own permission switch and load timing for userscripts, and the smoke test never runs there.
   Evidence: `README.md:129`. `scripts/userscript-manager-fixtures.json:8,21` pins older managers than users run.

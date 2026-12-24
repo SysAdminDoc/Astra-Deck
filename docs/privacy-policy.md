@@ -158,7 +158,7 @@ support bundle or other data for support.
 
 ## Firefox Data Collection Permissions
 
-Firefox builds require Firefox 142+ and use Firefox's built-in data collection
+Firefox builds require Firefox 153+ and use Firefox's built-in data collection
 and transmission consent prompt. Every generated Firefox profile declares
 these required data categories for the core YouTube workflow:
 

@@ -84,7 +84,7 @@ Firefox Developer Edition, Nightly and ESR can keep it for good. Regular Firefox
 2. Open `about:addons`, press the gear and choose **Install Add-on From File**.
 3. Select the `.xpi`.
 
-It needs Firefox 142 or newer.
+It needs Firefox 153 or newer.
 
 ---
 

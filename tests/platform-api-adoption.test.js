@@ -30,20 +30,6 @@ test('the retained browser namespace path probes browser and falls back to chrom
     assert.equal(load({}).ns, null);
 });
 
-test('the retained documentId path has changed-document and Firefox 142 fallback coverage', () => {
-    const backgroundTests = read('tests/background.test.js');
-    assert.match(backgroundTests, /documentId: 'document-a'/,
-        'the background suite must exercise a sender with documentId');
-    assert.match(backgroundTests, /documentId: 'document-b'/,
-        'the background suite must reject a different documentId');
-    assert.match(backgroundTests, /URL-backed document binding when documentId is absent/,
-        'the background suite must exercise the Firefox 142 fallback without documentId');
-    assert.match(backgroundTests, /delete sender\.documentId/,
-        'the fallback fixture must actually remove documentId from the sender');
-    assert.match(backgroundTests, /COOKIE_CAPABILITY_CONTEXT_MISMATCH/,
-        'the document identity test must assert the rejected capability');
-});
-
 test('runtime.getContexts cannot replace the synchronous same-world injection guard', () => {
     let contextQueries = 0;
     const source = read('extension/core/injection-guard.js');
@@ -86,16 +72,16 @@ test('deferred APIs leave one tested fallback path in each affected subsystem', 
 
     const styles = read('extension/core/styles.js');
     assert.match(styles, /createElement\('style'\)/,
-        'style ownership must retain the Chrome 120 and Firefox 142 style-element path');
+        'style ownership must retain the style-element path the userscript needs');
     assert.doesNotMatch(styles, /adoptedStyleSheets|new CSSStyleSheet/,
         'content-script constructed stylesheets must not duplicate the style lifecycle');
 
     const manifest = JSON.parse(read('extension/manifest.json'));
     const { patchManifestForFirefox } = require('../scripts/manifest-patch');
     const firefoxManifest = patchManifestForFirefox(manifest);
-    assert.equal(firefoxManifest.browser_specific_settings.gecko.strict_min_version, '142.0');
+    assert.equal(firefoxManifest.browser_specific_settings.gecko.strict_min_version, '153.0');
     assert.equal('sandbox' in firefoxManifest, false,
-        'the Firefox 142 build must not declare the Firefox 154 sandbox key');
+        'the Firefox 153 build must not declare the Firefox 154 sandbox key');
 
     const predicate = read('extension/core/predicate-sandbox.js');
     assert.match(predicate, /function compile\(/,

@@ -545,7 +545,7 @@ test('background binds one-use cookie capabilities to a top-level YouTube docume
     assert.equal(cookieReads, 1, 'only the correctly bound first use may reach cookies.getAll');
 });
 
-test('background keeps URL-backed document binding when documentId is absent', async () => {
+test('background refuses a handoff without documentId and binds each watch page in one document', async () => {
     let cookieReads = 0;
     const { messageListener } = loadBackground({
         nativeResponse: {
@@ -559,9 +559,17 @@ test('background keeps URL-backed document binding when documentId is absent', a
             return [];
         }
     });
-    const sender = youtubeSender({ tabId: 9 });
-    delete sender.documentId;
+    const bare = youtubeSender({ tabId: 9 });
+    delete bare.documentId;
+    const bareProof = await dispatchMessage(messageListener, {
+        type: 'NATIVE_MSG_GET_TOKEN',
+        purpose: 'cookie-handoff'
+    }, bare);
+    assert.equal(bareProof.cookieCapability, null,
+        'Chrome 106 and Firefox 153 always send documentId, so a sender without one gets nothing');
 
+    // YouTube changes videos inside one document, so documentId stays put.
+    const sender = youtubeSender({ tabId: 9, documentId: 'document-a' });
     const staleProof = await dispatchMessage(messageListener, {
         type: 'NATIVE_MSG_GET_TOKEN',
         purpose: 'cookie-handoff'
@@ -591,7 +599,7 @@ test('background keeps URL-backed document binding when documentId is absent', a
     assert.equal(staleUse.error.code, 'COOKIE_CAPABILITY_CONTEXT_MISMATCH');
     assert.equal(validUse.ok, true);
     assert.equal(cookieReads, 1,
-        'Firefox 142 must reject a same-tab navigation without relying on documentId');
+        'a grant made on one watch page must not serve the next one in the same document');
 });
 
 test('background releases only the complete versioned YouTube auth-cookie set with redacted diagnostics', async () => {

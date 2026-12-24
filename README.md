@@ -64,7 +64,7 @@ To update, unzip the new version over the old folder and press the reload icon o
 
 Regular Firefox only keeps add-ons that Mozilla has signed, and this one isn't yet. The userscript below is the way to go there. It works in every Firefox edition and updates itself.
 
-You can still try the extension until Firefox restarts. Download a Firefox `.xpi`, open `about:debugging#/runtime/this-firefox`, press **Load Temporary Add-on…** and pick the file. It needs Firefox 142+. Developer Edition, Nightly and ESR can [keep it for good](INSTALL.md#firefox).
+You can still try the extension until Firefox restarts. Download a Firefox `.xpi`, open `about:debugging#/runtime/this-firefox`, press **Load Temporary Add-on…** and pick the file. It needs Firefox 153+. Developer Edition, Nightly and ESR can [keep it for good](INSTALL.md#firefox).
 
 ### Userscript (Tampermonkey / Violentmonkey)
 
@@ -202,7 +202,7 @@ Astra Deck ships in 11 languages, and the userscript loads the same catalogues t
 | Browser | How | Status |
 |---------|--------|--------|
 | Chrome, Edge, Brave (version 120 or newer) | Extension or userscript | Supported |
-| Firefox 142+ | Userscript, or the extension loaded by hand | Supported |
+| Firefox 153+ | Userscript, or the extension loaded by hand | Supported |
 | Safari | Userscripts app | Limited |
 
 Phones, YouTube Music and YouTube Studio aren't supported. Embedded videos opened on their own page get the player and quality settings only. Chrome's built-in summary, translation and question answering need Chrome 138 or newer on a computer that can run its model.
@@ -228,7 +228,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Fact | Current source value |
 | --- | --- |
 | Release | `v4.114.0` |
-| Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 142+ |
+| Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
 | Settings schema | `538` entries across `18` categories |
 | Runtime graph | `147` modules, including `54` peeled feature modules and `347` declared feature IDs |

@@ -258,7 +258,7 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
   Blocker: the maintainer's store accounts, sign-in and submission authority; Edge also asks for government-ID verification. Also waits on the DeArrow permission item above. Retested 2026-11-23: no store account on this machine.
 
 - [ ] P1: Firefox AMO submission (store-safe profile)
-  Why: Firefox XPI distribution currently requires manual install. AMO listing provides auto-updates, trust signal, and discoverability. Firefox 142+ manifest patch is already automated.
+  Why: Firefox XPI distribution currently requires manual install. AMO listing provides auto-updates, trust signal, and discoverability. Firefox 153+ manifest patch is already automated.
   Evidence: AMO updated policies (August 2025); Enhancer for YouTube lost Firefox AMO presence, creating an opportunity gap.
   Touches: AMO developer dashboard, `scripts/manifest-patch.js` output verification, store listing assets
   Acceptance: Store-safe XPI submitted to AMO and either approved or rejected with actionable feedback.

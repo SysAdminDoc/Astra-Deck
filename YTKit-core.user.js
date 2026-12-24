@@ -2701,9 +2701,9 @@ __astraDeckRegistry["core/capability-probe.js"] = function (globalThis, self, wi
 				note: 'Optional built-in AI APIs remain conditional on browser rollout, model readiness, device policy, and flags.'
 			},
 			firefox: {
-				label: 'Firefox 142+',
+				label: 'Firefox 153+',
 				vehicle: 'MV3 extension',
-				baseline: 'Firefox 142+',
+				baseline: 'Firefox 153+',
 				note: 'A standards-compatible fallback is required for every optional Chromium API in this matrix.'
 			},
 			userscript: {
@@ -2714,7 +2714,7 @@ __astraDeckRegistry["core/capability-probe.js"] = function (globalThis, self, wi
 			}
 		},
 		platformApiPolicy: {
-			browserFloors: { chrome: '120', firefox: '142' },
+			browserFloors: { chrome: '120', firefox: '153' },
 			adoptionRule: 'Ship a probed path only when it removes more compatibility code than it adds at every supported browser floor.',
 			evaluations: {
 				runtimeGetContexts: {
@@ -2722,7 +2722,7 @@ __astraDeckRegistry["core/capability-probe.js"] = function (globalThis, self, wi
 					decision: 'defer',
 					shipped: false,
 					probe: "typeof extensionApi?.runtime?.getContexts === 'function'",
-					minimumBrowser: { chrome: '116+', firefox: 'Feature-detected; not assumed at Firefox 142' },
+					minimumBrowser: { chrome: '116+', firefox: '127+' },
 					fallback: 'Keep the synchronous world-local injection guard on globalThis.',
 					codeEffect: 'Context enumeration is asynchronous and cannot reject a second script execution inside the same extension context. It would add startup work without replacing the guard.',
 					sources: [
@@ -2735,7 +2735,7 @@ __astraDeckRegistry["core/capability-probe.js"] = function (globalThis, self, wi
 					decision: 'retain',
 					shipped: true,
 					probe: 'Boolean(scope.browser?.runtime)',
-					minimumBrowser: { chrome: '148+', firefox: 'Firefox 142+' },
+					minimumBrowser: { chrome: '148+', firefox: 'Firefox 153+' },
 					fallback: 'Resolve globalThis.chrome when a browser namespace with runtime is unavailable, then normalize callback and Promise signatures.',
 					codeEffect: 'The existing resolver removes vendor branches from call sites. The Chrome 120 floor still requires the chrome fallback, so the wrapper cannot be deleted yet.',
 					sources: [
@@ -2761,8 +2761,8 @@ __astraDeckRegistry["core/capability-probe.js"] = function (globalThis, self, wi
 					shipped: true,
 					probe: "typeof sender?.documentId === 'string'",
 					minimumBrowser: { chrome: '106+', firefox: '153+' },
-					fallback: 'Bind the cookie handoff to top-level tab, frame, normalized document URL, and cookie store when documentId is absent.',
-					codeEffect: 'The existing optional identity leg strengthens capable browsers without changing startup. Firefox 142 still requires the URL-backed binding.',
+					fallback: 'None at the supported floors. A sender without documentId gets no cookie handoff.',
+					codeEffect: 'Both floors (Chrome 120, Firefox 153) send documentId, so the binding requires it and the no-documentId path is gone. The document URL leg stays because YouTube changes videos inside one document.',
 					sources: [
 						'https://developer.chrome.com/docs/extensions/reference/api/runtime#property-MessageSender-documentId',
 						'https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Work_with_documentId',
@@ -2776,7 +2776,7 @@ __astraDeckRegistry["core/capability-probe.js"] = function (globalThis, self, wi
 					probe: "Array.isArray(document?.adoptedStyleSheets) && typeof globalThis.CSSStyleSheet === 'function'",
 					minimumBrowser: { chrome: 'Feature-detected', firefox: '153+ for direct content-script access' },
 					fallback: 'Keep owned style elements with deterministic IDs, text updates, and removal.',
-					codeEffect: 'Firefox 142 and the userscript vehicle still need style elements. A constructed-sheet branch would duplicate ownership and teardown code.',
+					codeEffect: 'Firefox 153 reaches direct content-script access, but the userscript vehicle still needs style elements, so a constructed-sheet branch would duplicate ownership and teardown code.',
 					sources: [
 						'https://developer.mozilla.org/en-US/docs/Web/API/Document/adoptedStyleSheets',
 						'https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/153'
@@ -2789,7 +2789,7 @@ __astraDeckRegistry["core/capability-probe.js"] = function (globalThis, self, wi
 					probe: "targetBrowser === 'firefox' && targetMajor >= 154",
 					minimumBrowser: { chrome: 'Manifest support available', firefox: '154+' },
 					fallback: 'Keep the synchronous allowlisted predicate interpreter with no eval, Function constructor, iframe, or message transport.',
-					codeEffect: 'The Firefox 142 build and Chromium/userscript vehicles still need the interpreter. A sandbox page would add an iframe, messaging, and asynchronous lifecycle without deleting it.',
+					codeEffect: 'The Firefox 153 build and Chromium/userscript vehicles still need the interpreter. A sandbox page would add an iframe, messaging, and asynchronous lifecycle without deleting it.',
 					sources: [
 						'https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/sandbox',
 						'https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/154'
@@ -2847,7 +2847,7 @@ __astraDeckRegistry["core/capability-probe.js"] = function (globalThis, self, wi
 				},
 				requiredPermission: ['loopback host permission', 'nativeMessaging for auto-start/update paths'],
 				executionWorld: 'Extension popup/background or userscript bridge',
-				minimumBrowser: { chrome: 'MV3 extension support', edge: 'MV3 extension support', firefox: '142+' },
+				minimumBrowser: { chrome: 'MV3 extension support', edge: 'MV3 extension support', firefox: '153+' },
 				probe: 'hasMediaDL',
 				fallback: 'Use the Cobalt download path when configured; otherwise hide companion-only download history and health controls.',
 				userVisibleDegradation: 'Companion-backed controls show unavailable and downloads retain any explicitly configured fallback.'
@@ -2861,7 +2861,7 @@ __astraDeckRegistry["core/capability-probe.js"] = function (globalThis, self, wi
 				},
 				requiredPermission: ['http://127.0.0.1:11434/*'],
 				executionWorld: 'Extension background proxy or userscript request bridge',
-				minimumBrowser: { chrome: 'MV3 host permission support', edge: 'MV3 host permission support', firefox: '142+' },
+				minimumBrowser: { chrome: 'MV3 host permission support', edge: 'MV3 host permission support', firefox: '153+' },
 				probe: 'hasOllama',
 				fallback: 'Fall back to the selected remote/BYO provider; never silently change a local request into a remote request.',
 				userVisibleDegradation: 'Ollama is listed as unavailable while other configured AI providers remain usable.'
@@ -23860,6 +23860,7 @@ function cookieHandoffSenderBinding(sender) {
 	const tabId = sender?.tab?.id;
 	if (!Number.isInteger(tabId) || tabId < 0) return null;
 	if (sender?.frameId !== undefined && sender.frameId !== 0) return null;
+	if (typeof sender?.documentId !== 'string' || !sender.documentId) return null;
 	let parsed;
 	try {
 		parsed = new URL(sender?.url || sender?.tab?.url || '');
@@ -23874,7 +23875,7 @@ function cookieHandoffSenderBinding(sender) {
 	return {
 		tabId,
 		frameId: 0,
-		documentId: typeof sender.documentId === 'string' ? sender.documentId.slice(0, 256) : null,
+		documentId: sender.documentId.slice(0, 256),
 		documentUrl: parsed.origin + parsed.pathname + parsed.search,
 		cookieStoreId: typeof sender.tab.cookieStoreId === 'string'
 			? sender.tab.cookieStoreId.slice(0, 128)

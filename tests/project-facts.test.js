@@ -16,7 +16,7 @@ test('project facts are collected from the shipped source surfaces', () => {
 
     assert.equal(facts.version, '4.114.0');
     assert.equal(facts.nodeFloor, '>=24');
-    assert.deepEqual(facts.firefoxFloor, 'Firefox 142+');
+    assert.deepEqual(facts.firefoxFloor, 'Firefox 153+');
     assert.equal(facts.locales.length, 11);
     // Buffer / Preload retired its toggle and slider (489 → 487, 305 → 303 ids).
     // Hide Thumbnail Badges added one toggle (488), the Made With AI pair two (490),

@@ -70,7 +70,7 @@ Use this text in the detailed Chrome Web Store and AMO listing descriptions:
 
 ## Firefox Data Consent
 
-Firefox builds require Firefox 142+ so Astra Deck can use Firefox's built-in
+Firefox builds require Firefox 153+ so Astra Deck can use Firefox's built-in
 data collection and transmission consent flow instead of a custom consent screen
 for Firefox 128-141. `extension/core/data-flow.js` derives the generated
 manifest declaration from each artifact's available origins:
