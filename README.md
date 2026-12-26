@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.115.2` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `538` entries across `18` categories |
-| Runtime graph | `148` modules, including `55` peeled feature modules and `347` declared feature IDs |
+| Settings schema | `539` entries across `18` categories |
+| Runtime graph | `148` modules, including `55` peeled feature modules and `348` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -244,6 +244,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 
 SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Astra may reformat titles and draw the segments on the progress bar. Those changes are Astra's own, and SponsorBlock doesn't endorse them. Dislike estimates come from [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
+Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
+
 ## License
 
 [MIT](LICENSE), Matthew Parker
@@ -251,7 +253,7 @@ SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.aj
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 532 settings, with its default, the values it takes and which builds have it.
+Every one of the 533 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -483,7 +485,7 @@ Every one of the 532 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Playback, audio, and utilities</strong>: 111 settings</summary>
+<summary><strong>Playback, audio, and utilities</strong>: 112 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -520,6 +522,7 @@ Every one of the 532 settings, with its default, the values it takes and which b
 | <a id="setting-persistentSpeed"></a><strong>Persistent Playback Speed</strong><br><code>persistentSpeed</code> | Remember your preferred playback speed globally and auto-apply it to every video | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-persistentSpeedValue"></a><strong>Persistent speed value</strong><br><code>persistentSpeedValue</code> | Sets the playback rate reapplied by Persistent Playback Speed. | Default: <code>1</code><br>Range: <code>0.1 to 16</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-jumpToMostReplayed"></a><strong>Jump to Most Replayed</strong><br><code>jumpToMostReplayed</code> | Add a player control that seeks straight to the most-replayed moment. It appears only on videos where YouTube actually provides the heatmap. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.68.0</code> |
+| <a id="setting-commentTimestampMarkers"></a><strong>Comment Timestamps on the Progress Bar</strong><br><code>commentTimestampMarkers</code> | Reads the top comments and puts a dot above the progress bar at each moment people link to. Hover a dot to read what they said about it, or click it to jump there. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.116.0</code> |
 | <a id="setting-heatmapSmartSpeed"></a><strong>Heatmap Smart Speed</strong><br><code>heatmapSmartSpeed</code> | Play the parts nobody rewatches faster, and drop back to your own speed through the most-replayed moments. Off by default; needs a video with heatmap data. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.68.0</code> |
 | <a id="setting-heatmapSmartSpeedColdRate"></a><strong>Heatmap smart speed cold rate</strong><br><code>heatmapSmartSpeedColdRate</code> | Sets the playback rate Heatmap Smart Speed uses through the parts of a video nobody rewatches. Never slows playback below your own speed. | Default: <code>1.5</code><br>Range: <code>1 to 4</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.68.0</code> |
 | <a id="setting-ageRestrictionBypass"></a><strong>Age Restriction Bypass</strong><br><code>ageRestrictionBypass</code> | Tries to play age-restricted videos without signing in or confirming your age. Some videos still won't load. | Default: Off | Extension + userscript<br>GitHub-full only<br>Player<br>Live apply + reversible teardown<br>Store-sensitive<br>Since <code>v0.1.0</code> |

@@ -918,6 +918,12 @@
   "commentSearchWaitingForQuery": {
     "message": "「{query}」のコメントを読み込んでいます…"
   },
+  "commentTimestampsManyTpl": {
+    "message": "{time}、{count}件のコメントでリンク"
+  },
+  "commentTimestampsOneTpl": {
+    "message": "{time}、1件のコメントでリンク"
+  },
   "commentTranslateAction": {
     "message": "翻訳"
   },
@@ -3006,6 +3012,15 @@
   },
   "feature_commentSearch_name": {
     "message": "コメント検索"
+  },
+  "feature_commentTimestampMarkers_desc": {
+    "message": "上位のコメントを読み込み、リンクされている場面をシークバーの上に点で示します。点にカーソルを合わせるとその場面へのコメントが読め、クリックするとそこへ移動します。"
+  },
+  "feature_commentTimestampMarkers_name": {
+    "message": "コメントのタイムスタンプをシークバーに表示"
+  },
+  "feature_commentTimestampMarkers_search": {
+    "message": "コメントのタイムスタンプ, コメント内の時間, シークバーのマーカー, 場面へ移動"
   },
   "feature_commentTranslateTarget_desc": {
     "message": "コメントの翻訳先言語。自動はブラウザの言語に従います。"

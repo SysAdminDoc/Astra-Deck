@@ -237,6 +237,7 @@
   "persistentSpeed": false,
   "persistentSpeedValue": 1,
   "jumpToMostReplayed": false,
+  "commentTimestampMarkers": false,
   "heatmapSmartSpeed": false,
   "heatmapSmartSpeedColdRate": 1.5,
   "codecSelector": "auto",

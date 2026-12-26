@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+- Comment Timestamps on the Progress Bar (off by default) reads a video's top comments and puts a dot above the progress bar at every moment people link to. Hover a dot to see the time, how many comments mention it and what they say, or click it to jump there. It reads the links YouTube already makes for timestamps, so comments in any language work. The idea comes from [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [comment markers on the progress bar](https://greasyfork.org/scripts/611911) by Ricardo Moura.
+
 ## [4.115.2] (2026-12-26)
 
 ### Changed

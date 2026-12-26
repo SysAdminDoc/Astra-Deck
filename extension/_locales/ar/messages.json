@@ -918,6 +918,12 @@
   "commentSearchWaitingForQuery": {
     "message": "في انتظار تحميل التعليقات للبحث «{query}»…"
   },
+  "commentTimestampsManyTpl": {
+    "message": "{time}، مذكور في {count} تعليقات"
+  },
+  "commentTimestampsOneTpl": {
+    "message": "{time}، مذكور في تعليق واحد"
+  },
   "commentTranslateAction": {
     "message": "ترجمة"
   },
@@ -3006,6 +3012,15 @@
   },
   "feature_commentSearch_name": {
     "message": "البحث في التعليقات"
+  },
+  "feature_commentTimestampMarkers_desc": {
+    "message": "يقرأ أبرز التعليقات ويضع نقاطًا فوق شريط التقدم عند اللحظات التي يشير إليها الناس. مرّر المؤشر فوق نقطة لقراءة ما قيل عن تلك اللحظة، أو انقر عليها للانتقال إليها."
+  },
+  "feature_commentTimestampMarkers_name": {
+    "message": "طوابع الوقت من التعليقات على شريط التقدم"
+  },
+  "feature_commentTimestampMarkers_search": {
+    "message": "طوابع الوقت في التعليقات, أوقات من التعليقات, علامات على شريط التقدم, الانتقال إلى اللحظة"
   },
   "feature_commentTranslateTarget_desc": {
     "message": "اللغة التي تُترجم إليها التعليقات. يتبع الوضع التلقائي لغة المتصفح."

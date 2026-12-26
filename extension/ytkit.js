@@ -4871,6 +4871,7 @@ const STORAGE_KEYS = Object.freeze({
             chapterNavButtons: false,
             videoLoopButton: false,
             persistentSpeed: false,
+            commentTimestampMarkers: false,
             jumpToMostReplayed: false,
             heatmapSmartSpeed: false,
             heatmapSmartSpeedColdRate: 1.5,
@@ -18204,6 +18205,296 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._cancelPendingSeek();
                 this._markers = [];
                 this._removeButton();
+            }
+        },
+        {
+            // v4.116.0 - timestamps people post in the comments, as dots above
+            // the progress bar. After YouTube Comment Timestamps by shuriken48
+            // (greasyfork 613069, MIT) and Ricardo Moura's comment markers on
+            // the progress bar (greasyfork 611911, AGPL, idea only, no code).
+            // YouTube already turns each timestamp in a comment into a link
+            // that carries its second, so no time is parsed out of the text
+            // and any language works.
+            id: 'commentTimestampMarkers',
+            name: t('feature_commentTimestampMarkers_name', 'Comment Timestamps on the Progress Bar'),
+            description: t('feature_commentTimestampMarkers_desc', 'Reads the top comments and puts a dot above the progress bar at each moment people link to. Hover a dot to read what they said about it, or click it to jump there.'),
+            group: 'Video Player',
+            icon: 'message-square',
+            pages: [PageTypes.WATCH],
+            // Three pages are the top 60 comments: four small requests per
+            // video, and where the timestamp lists people post sit.
+            _PAGES: 3,
+            _CACHE_LIMIT: 20,
+            _MAX_MARKERS: 80,
+            _LABEL_MAX: 90,
+            _cache: null,
+            _stamps: [],
+            _videoId: null,
+            _seq: 0,
+            _layer: null,
+            _video: null,
+            _onDuration: null,
+            _navRule: null,
+            _styleElement: null,
+            _destroyed: false,
+
+            _post(body) {
+                return extensionFetchJson({
+                    method: 'POST',
+                    url: 'https://www.youtube.com/youtubei/v1/next?prettyPrint=false',
+                    headers: { 'Content-Type': 'application/json' },
+                    // Comments are public, so the account never rides along.
+                    credentials: 'omit',
+                    data: JSON.stringify({
+                        context: { client: { clientName: 'WEB', clientVersion: TranscriptService?._getClientVersion?.() || '2.20261001.00.00' } },
+                        ...body
+                    }),
+                    timeout: 10000,
+                    retry: false
+                }).then(response => response?.data);
+            },
+
+            _commentsToken(data) {
+                const sections = data?.contents?.twoColumnWatchNextResults?.results?.results?.contents;
+                if (!Array.isArray(sections)) return null;
+                for (const section of sections) {
+                    const item = section?.itemSectionRenderer;
+                    if (item?.sectionIdentifier !== 'comment-item-section' || !Array.isArray(item.contents)) continue;
+                    for (const entry of item.contents) {
+                        const token = entry?.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token;
+                        if (token) return token;
+                    }
+                }
+                return null;
+            },
+
+            _nextToken(data) {
+                // The first page answers with two commands, the header and
+                // then the comments; the "more" token sits at the end of the
+                // last one.
+                const endpoints = Array.isArray(data?.onResponseReceivedEndpoints) ? data.onResponseReceivedEndpoints : [];
+                for (let i = endpoints.length - 1; i >= 0; i--) {
+                    const command = endpoints[i]?.reloadContinuationItemsCommand || endpoints[i]?.appendContinuationItemsAction;
+                    const items = Array.isArray(command?.continuationItems) ? command.continuationItems : [];
+                    for (const item of items) {
+                        const renderer = item?.continuationItemRenderer;
+                        const token = renderer?.continuationEndpoint?.continuationCommand?.token
+                            || renderer?.button?.buttonRenderer?.command?.continuationCommand?.token;
+                        if (token) return token;
+                    }
+                }
+                return null;
+            },
+
+            _lineAround(text, start, length) {
+                if (!text || !Number.isFinite(start)) return '';
+                const from = text.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+                const newline = text.indexOf('\n', start);
+                const to = newline === -1 ? text.length : newline;
+                const end = Math.min(to, start + (Number(length) || 0));
+                const label = (text.slice(from, start) + ' ' + text.slice(end, to))
+                    .replace(/\s+/g, ' ')
+                    .replace(/^[\s\-:|>.,)\]\u2013\u2014\u2022\u25B6\u25BA\u27A4]+|[\s\-:|<.,(\[\u2013\u2014\u2022]+$/g, '')
+                    .trim();
+                return label.length > this._LABEL_MAX ? `${label.slice(0, this._LABEL_MAX - 1).trimEnd()}\u2026` : label;
+            },
+
+            _readTimestamps(data, videoId) {
+                const stamps = [];
+                const mutations = data?.frameworkUpdates?.entityBatchUpdate?.mutations;
+                if (!Array.isArray(mutations)) return stamps;
+                for (const mutation of mutations) {
+                    const content = mutation?.payload?.commentEntityPayload?.properties?.content;
+                    const runs = Array.isArray(content?.commandRuns) ? content.commandRuns : [];
+                    if (!runs.length) continue;
+                    const text = typeof content.content === 'string' ? content.content : '';
+                    const seen = new Set();
+                    for (const run of runs) {
+                        const endpoint = run?.onTap?.innertubeCommand?.watchEndpoint;
+                        // A link to some other video, or to this one with no
+                        // time on it, is not a timestamp.
+                        if (!endpoint || endpoint.startTimeSeconds === undefined) continue;
+                        if (endpoint.videoId && endpoint.videoId !== videoId) continue;
+                        const seconds = Number(endpoint.startTimeSeconds);
+                        if (!Number.isFinite(seconds) || seconds < 0 || seen.has(seconds)) continue;
+                        seen.add(seconds);
+                        stamps.push({ seconds, label: this._lineAround(text, Number(run.startIndex), run.length) });
+                    }
+                }
+                return stamps;
+            },
+
+            async _fetchStamps(videoId) {
+                let token = this._commentsToken(await this._post({ videoId }));
+                const stamps = [];
+                for (let page = 0; token && page < this._PAGES; page++) {
+                    const data = await this._post({ continuation: token });
+                    if (this._destroyed) return stamps;
+                    stamps.push(...this._readTimestamps(data, videoId));
+                    token = this._nextToken(data);
+                }
+                return stamps;
+            },
+
+            _group(stamps, duration) {
+                // Moments a few seconds apart are the same moment to anyone
+                // reading the bar, so they share one dot.
+                const span = Math.max(2, duration * 0.004);
+                const groups = [];
+                const sorted = stamps.filter(stamp => stamp.seconds < duration).sort((a, b) => a.seconds - b.seconds);
+                for (const stamp of sorted) {
+                    const last = groups[groups.length - 1];
+                    if (last && stamp.seconds - last.seconds <= span) {
+                        last.count += 1;
+                        if (stamp.label && last.labels.length < 3 && !last.labels.includes(stamp.label)) last.labels.push(stamp.label);
+                        continue;
+                    }
+                    groups.push({ seconds: stamp.seconds, count: 1, labels: stamp.label ? [stamp.label] : [] });
+                }
+                if (groups.length <= this._MAX_MARKERS) return groups;
+                return groups
+                    .slice()
+                    .sort((a, b) => b.count - a.count || a.seconds - b.seconds)
+                    .slice(0, this._MAX_MARKERS)
+                    .sort((a, b) => a.seconds - b.seconds);
+            },
+
+            _clock(seconds) {
+                const whole = Math.floor(seconds);
+                const h = Math.floor(whole / 3600);
+                const m = Math.floor((whole % 3600) / 60);
+                const s = String(whole % 60).padStart(2, '0');
+                return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+            },
+
+            _title(group) {
+                const head = group.count > 1
+                    ? t('commentTimestampsManyTpl', '{time}, linked in {count} comments')
+                        .replace('{time}', () => this._clock(group.seconds))
+                        .replace('{count}', () => String(group.count))
+                    : t('commentTimestampsOneTpl', '{time}, linked in a comment')
+                        .replace('{time}', () => this._clock(group.seconds));
+                return [head, ...group.labels.map(label => `\u2022 ${label}`)].join('\n');
+            },
+
+            _watchVideo(video) {
+                if (video === this._video) return;
+                if (this._video && this._onDuration) {
+                    this._video.removeEventListener('durationchange', this._onDuration);
+                    this._video.removeEventListener('loadedmetadata', this._onDuration);
+                }
+                this._video = video || null;
+                if (!this._video) return;
+                this._onDuration = this._onDuration || (() => this._render());
+                // An ad has its own length, and the dots come back when the
+                // video's length replaces it.
+                this._video.addEventListener('durationchange', this._onDuration);
+                this._video.addEventListener('loadedmetadata', this._onDuration);
+            },
+
+            _clearLayer() {
+                this._layer?.remove();
+                this._layer = null;
+            },
+
+            _render() {
+                this._clearLayer();
+                const video = getMainVideoElement();
+                this._watchVideo(video);
+                if (this._destroyed || !video || !this._stamps.length || getVideoId() !== this._videoId) return;
+                const duration = Number(video.duration);
+                if (!Number.isFinite(duration) || duration <= 0 || isAdShowingIn(video)) return;
+                const bar = getPlayerProgressBar();
+                if (!bar) return;
+                const groups = this._group(this._stamps, duration);
+                if (!groups.length) return;
+                const layer = document.createElement('div');
+                layer.className = 'ytkit-comment-ts-layer';
+                // Pressing a dot must not start a scrub on the bar under it.
+                const stop = (event) => event.stopPropagation();
+                for (const group of groups) {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'ytkit-comment-ts-dot';
+                    if (group.count > 1) dot.dataset.many = 'true';
+                    dot.dataset.seconds = String(group.seconds);
+                    dot.style.left = `${(group.seconds / duration) * 100}%`;
+                    const title = this._title(group);
+                    dot.title = title;
+                    dot.setAttribute('aria-label', title);
+                    dot.addEventListener('pointerdown', stop);
+                    dot.addEventListener('mousedown', stop);
+                    dot.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        const target = getMainVideoElement();
+                        if (target && !isAdShowingIn(target)) target.currentTime = group.seconds;
+                    });
+                    layer.appendChild(dot);
+                }
+                bar.appendChild(layer);
+                this._layer = layer;
+            },
+
+            _remember(videoId, stamps) {
+                this._cache.set(videoId, stamps);
+                while (this._cache.size > this._CACHE_LIMIT) this._cache.delete(this._cache.keys().next().value);
+            },
+
+            _sync() {
+                const videoId = isWatchPagePath() ? getVideoId() : null;
+                if (videoId && videoId === this._videoId) {
+                    this._render();
+                    return;
+                }
+                this._videoId = videoId;
+                this._stamps = [];
+                this._clearLayer();
+                const seq = ++this._seq;
+                if (!videoId) return;
+                const cached = this._cache.get(videoId);
+                if (cached) {
+                    this._stamps = cached;
+                    this._render();
+                    return;
+                }
+                this._fetchStamps(videoId).then((stamps) => {
+                    if (this._destroyed || seq !== this._seq) return;
+                    this._remember(videoId, stamps);
+                    this._stamps = stamps;
+                    this._render();
+                }).catch((error) => {
+                    if (this._destroyed || seq !== this._seq) return;
+                    DebugManager.log('CommentTimestamps', `Comment lookup failed (${error?.response?.status || 'network'})`);
+                });
+            },
+
+            init() {
+                this._destroyed = false;
+                this._cache = new Map();
+                this._styleElement = injectStyle(`
+                    .ytkit-comment-ts-layer { position: absolute; left: 0; right: 0; bottom: 100%; height: 0; z-index: 40; pointer-events: none; }
+                    .ytkit-comment-ts-dot { position: absolute; bottom: 5px; width: 8px; height: 8px; margin: 0 0 0 -4px; padding: 0; border: 1.5px solid rgba(0, 0, 0, 0.6); border-radius: 50%; background: #facc15; cursor: pointer; pointer-events: auto; opacity: 0.85; transition: transform 0.12s ease, opacity 0.12s ease; }
+                    .ytkit-comment-ts-dot[data-many="true"] { width: 10px; height: 10px; margin-left: -5px; background: #fb923c; }
+                    .ytkit-comment-ts-dot:hover, .ytkit-comment-ts-dot:focus-visible { opacity: 1; transform: scale(1.35); outline: none; }
+                `, this.id, true);
+                this._navRule = () => this._sync();
+                addNavigateRule(this.id, this._navRule);
+            },
+
+            destroy() {
+                this._destroyed = true;
+                this._seq += 1;
+                removeNavigateRule(this.id);
+                this._navRule = null;
+                this._clearLayer();
+                this._watchVideo(null);
+                this._onDuration = null;
+                this._styleElement?.remove();
+                this._styleElement = null;
+                this._stamps = [];
+                this._videoId = null;
+                this._cache = null;
             }
         },
         {

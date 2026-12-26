@@ -918,6 +918,12 @@
   "commentSearchWaitingForQuery": {
     "message": "Ожидание загрузки комментариев по запросу «{query}»…"
   },
+  "commentTimestampsManyTpl": {
+    "message": "{time}, упоминаний в комментариях: {count}"
+  },
+  "commentTimestampsOneTpl": {
+    "message": "{time}, упомянут в комментарии"
+  },
   "commentTranslateAction": {
     "message": "Перевести"
   },
@@ -3006,6 +3012,15 @@
   },
   "feature_commentSearch_name": {
     "message": "Поиск в комментариях"
+  },
+  "feature_commentTimestampMarkers_desc": {
+    "message": "Читает топовые комментарии и отмечает точками над полосой прогресса моменты, на которые ссылаются люди. Наведите на точку, чтобы прочитать, что о нём написали, или нажмите, чтобы перейти к нему."
+  },
+  "feature_commentTimestampMarkers_name": {
+    "message": "Таймкоды из комментариев на полосе прогресса"
+  },
+  "feature_commentTimestampMarkers_search": {
+    "message": "таймкоды из комментариев, метки времени в комментариях, отметки на полосе прогресса, перейти к моменту"
   },
   "feature_commentTranslateTarget_desc": {
     "message": "Язык, на который переводить комментарии. «Автоматически» следует языку браузера."

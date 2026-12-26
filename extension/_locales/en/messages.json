@@ -927,6 +927,12 @@
   "commentSearchWaitingForQuery": {
     "message": "Waiting for comments to load for “{query}”…"
   },
+  "commentTimestampsManyTpl": {
+    "message": "{time}, linked in {count} comments"
+  },
+  "commentTimestampsOneTpl": {
+    "message": "{time}, linked in a comment"
+  },
   "commentTranslateAction": {
     "message": "Translate"
   },
@@ -3023,6 +3029,15 @@
   },
   "feature_commentSearch_name": {
     "message": "Comment Search"
+  },
+  "feature_commentTimestampMarkers_desc": {
+    "message": "Reads the top comments and puts a dot above the progress bar at each moment people link to. Hover a dot to read what they said about it, or click it to jump there."
+  },
+  "feature_commentTimestampMarkers_name": {
+    "message": "Comment Timestamps on the Progress Bar"
+  },
+  "feature_commentTimestampMarkers_search": {
+    "message": "comment timestamps, times from comments, progress bar markers, jump to a moment, chapters from comments"
   },
   "feature_commentTranslateTarget_desc": {
     "message": "Language to translate comments into. Auto follows your browser language."

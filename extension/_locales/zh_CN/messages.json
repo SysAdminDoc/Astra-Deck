@@ -918,6 +918,12 @@
   "commentSearchWaitingForQuery": {
     "message": "正在等待加载“{query}”的评论…"
   },
+  "commentTimestampsManyTpl": {
+    "message": "{time}，{count} 条评论提到"
+  },
+  "commentTimestampsOneTpl": {
+    "message": "{time}，1 条评论提到"
+  },
   "commentTranslateAction": {
     "message": "翻译"
   },
@@ -3006,6 +3012,15 @@
   },
   "feature_commentSearch_name": {
     "message": "评论搜索"
+  },
+  "feature_commentTimestampMarkers_desc": {
+    "message": "读取热门评论，在进度条上方用圆点标出大家提到的时刻。悬停在圆点上可查看相关评论，点击即可跳转到该处。"
+  },
+  "feature_commentTimestampMarkers_name": {
+    "message": "在进度条上显示评论时间戳"
+  },
+  "feature_commentTimestampMarkers_search": {
+    "message": "评论时间戳, 评论里的时间, 进度条标记, 跳转到时刻"
   },
   "feature_commentTranslateTarget_desc": {
     "message": "将评论翻译成的语言。自动跟随浏览器语言。"

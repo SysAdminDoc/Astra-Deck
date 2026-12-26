@@ -918,6 +918,12 @@
   "commentSearchWaitingForQuery": {
     "message": "En attente du chargement des commentaires pour « {query} »…"
   },
+  "commentTimestampsManyTpl": {
+    "message": "{time}, cité dans {count} commentaires"
+  },
+  "commentTimestampsOneTpl": {
+    "message": "{time}, cité dans un commentaire"
+  },
   "commentTranslateAction": {
     "message": "Traduire"
   },
@@ -3006,6 +3012,15 @@
   },
   "feature_commentSearch_name": {
     "message": "Recherche commentaires"
+  },
+  "feature_commentTimestampMarkers_desc": {
+    "message": "Lit les meilleurs commentaires et signale par des points au-dessus de la barre de progression les moments que les gens citent. Survolez un point pour lire ce qui en a été dit, ou cliquez dessus pour y aller."
+  },
+  "feature_commentTimestampMarkers_name": {
+    "message": "Horodatages des commentaires sur la barre de progression"
+  },
+  "feature_commentTimestampMarkers_search": {
+    "message": "horodatages des commentaires, minutage dans les commentaires, repères sur la barre de progression, aller au moment"
   },
   "feature_commentTranslateTarget_desc": {
     "message": "Langue de traduction des commentaires. Automatique suit la langue du navigateur."

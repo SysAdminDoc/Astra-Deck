@@ -918,6 +918,12 @@
   "commentSearchWaitingForQuery": {
     "message": "Aguardando comentários para “{query}”…"
   },
+  "commentTimestampsManyTpl": {
+    "message": "{time}, citado em {count} comentários"
+  },
+  "commentTimestampsOneTpl": {
+    "message": "{time}, citado em um comentário"
+  },
   "commentTranslateAction": {
     "message": "Traduzir"
   },
@@ -3006,6 +3012,15 @@
   },
   "feature_commentSearch_name": {
     "message": "Pesquisar comentários"
+  },
+  "feature_commentTimestampMarkers_desc": {
+    "message": "Lê os principais comentários e marca com pontos acima da barra de progresso os momentos que as pessoas citam. Passe o mouse sobre um ponto para ler o que foi dito ali, ou clique para pular até lá."
+  },
+  "feature_commentTimestampMarkers_name": {
+    "message": "Marcações de tempo dos comentários na barra de progresso"
+  },
+  "feature_commentTimestampMarkers_search": {
+    "message": "marcações de tempo dos comentários, minutos nos comentários, marcadores na barra de progresso, pular para o momento"
   },
   "feature_commentTranslateTarget_desc": {
     "message": "Idioma para o qual traduzir os comentários. Automático segue o idioma do navegador."

@@ -476,6 +476,7 @@
     "commentDraft",
     "commentDuplicateCollapse",
     "commentLanguageAllowlist",
+    "commentTimestampMarkers",
     "commentTranslate",
     "commentTranslateTarget",
     "daShowOriginalTitle",

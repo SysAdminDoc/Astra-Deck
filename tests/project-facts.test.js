@@ -40,8 +40,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // the channel watermark switch 535,
     // pitch that follows speed 536,
     // Hide Subscribed Channels on Home 537,
-    // Play All on Channel Tabs 538.
-    assert.equal(facts.schemaEntries, 538);
+    // Play All on Channel Tabs 538,
+    // Comment Timestamps on the Progress Bar 539.
+    assert.equal(facts.schemaEntries, 539);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -73,8 +74,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // the profile switch 340, the dimming before a reminder 341,
     // skipping auto-generated captions 342, caption timing 343, and the
     // audio language list 344, pitch that follows speed 345, subscribed
-    // channels off Home 346, and Play All on channel tabs 347.
-    assert.equal(facts.featureIds.length, 347);
+    // channels off Home 346, Play All on channel tabs 347, and comment
+    // timestamps on the progress bar 348.
+    assert.equal(facts.featureIds.length, 348);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -94,7 +96,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`538` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`539` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

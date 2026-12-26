@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-12-24",
+  "recordedAt": "2026-12-26",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 291,
+  "inlineOnlyFeatureIdCount": 292,
   "featureModuleCount": 55,
   "inlineOnlyFeatureIds": [
     "abLoop",
@@ -68,6 +68,7 @@
     "commentLanguageAllowlist",
     "commentNavigator",
     "commentSearch",
+    "commentTimestampMarkers",
     "commentTranslate",
     "commentTranslateTarget",
     "compactUnfixedHeader",

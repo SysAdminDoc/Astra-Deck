@@ -918,6 +918,12 @@
   "commentSearchWaitingForQuery": {
     "message": "Kommentare für „{query}“ werden geladen…"
   },
+  "commentTimestampsManyTpl": {
+    "message": "{time}, in {count} Kommentaren verlinkt"
+  },
+  "commentTimestampsOneTpl": {
+    "message": "{time}, in einem Kommentar verlinkt"
+  },
   "commentTranslateAction": {
     "message": "Übersetzen"
   },
@@ -3006,6 +3012,15 @@
   },
   "feature_commentSearch_name": {
     "message": "Kommentarsuche"
+  },
+  "feature_commentTimestampMarkers_desc": {
+    "message": "Liest die Top-Kommentare und markiert die Stellen, auf die Leute verlinken, mit Punkten über der Fortschrittsleiste. Fahre mit der Maus über einen Punkt, um zu lesen, was dazu geschrieben wurde, oder klicke ihn an, um dorthin zu springen."
+  },
+  "feature_commentTimestampMarkers_name": {
+    "message": "Kommentar-Zeitstempel auf der Fortschrittsleiste"
+  },
+  "feature_commentTimestampMarkers_search": {
+    "message": "Kommentar-Zeitstempel, Zeitmarken aus Kommentaren, Markierungen auf der Zeitleiste, zur Stelle springen"
   },
   "feature_commentTranslateTarget_desc": {
     "message": "Sprache, in die Kommentare übersetzt werden. Automatisch folgt der Browsersprache."

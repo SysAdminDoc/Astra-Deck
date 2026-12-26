@@ -918,6 +918,12 @@
   "commentSearchWaitingForQuery": {
     "message": "“{query}”에 대한 댓글을 불러오는 중입니다…"
   },
+  "commentTimestampsManyTpl": {
+    "message": "{time}, 댓글 {count}개에서 링크됨"
+  },
+  "commentTimestampsOneTpl": {
+    "message": "{time}, 댓글 1개에서 링크됨"
+  },
   "commentTranslateAction": {
     "message": "번역"
   },
@@ -3006,6 +3012,15 @@
   },
   "feature_commentSearch_name": {
     "message": "댓글 검색"
+  },
+  "feature_commentTimestampMarkers_desc": {
+    "message": "인기 댓글을 읽고, 사람들이 링크한 장면을 진행 막대 위에 점으로 표시합니다. 점에 마우스를 올리면 그 장면에 대한 댓글을 읽을 수 있고, 클릭하면 그 위치로 이동합니다."
+  },
+  "feature_commentTimestampMarkers_name": {
+    "message": "진행 막대에 댓글 타임스탬프 표시"
+  },
+  "feature_commentTimestampMarkers_search": {
+    "message": "댓글 타임스탬프, 댓글 속 시간, 진행 막대 표시, 장면으로 이동"
   },
   "feature_commentTranslateTarget_desc": {
     "message": "댓글을 번역할 언어입니다. 자동은 브라우저 언어를 따릅니다."
