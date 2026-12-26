@@ -146,8 +146,8 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Vocal Remover 541, Speed Through Silence 542, Hide Shorts Remix 543.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 543,
-        'SETTINGS_SCHEMA must cover all 543 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 544,
+        'SETTINGS_SCHEMA must cover all 544 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

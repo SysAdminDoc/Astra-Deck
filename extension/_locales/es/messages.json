@@ -4407,6 +4407,15 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Preguntas sobre la transcripción"
   },
+  "feature_localSubtitleFile_desc": {
+    "message": "Añade un botón al reproductor que carga un archivo .srt o .vtt de tu equipo y lo muestra como subtítulos en el video."
+  },
+  "feature_localSubtitleFile_name": {
+    "message": "Cargar archivo de subtítulos"
+  },
+  "feature_localSubtitleFile_search": {
+    "message": "subtítulos, archivo de subtítulos, srt, vtt, subtítulos locales"
+  },
   "feature_logarithmicVolume_desc": {
     "message": "Hace que el control de volumen sea más preciso en los niveles bajos, para que un movimiento pequeño no dé un salto grande."
   },
@@ -6341,6 +6350,24 @@
   },
   "localAiOtherLanguage": {
     "message": "El modelo de IA del dispositivo aún no escribe en tu idioma, así que esto está en el idioma del video o en inglés."
+  },
+  "localSubtitleEmpty": {
+    "message": "No se encontraron subtítulos en ese archivo"
+  },
+  "localSubtitleLoadTitle": {
+    "message": "Cargar un archivo de subtítulos (Astra Deck)"
+  },
+  "localSubtitleLoadedTpl": {
+    "message": "Se cargaron {count} subtítulos de {file}"
+  },
+  "localSubtitleNoPlayer": {
+    "message": "No hay ningún video al que añadir subtítulos"
+  },
+  "localSubtitleRemoveTitle": {
+    "message": "Quitar los subtítulos cargados (Astra Deck)"
+  },
+  "localSubtitleRemoved": {
+    "message": "Subtítulos quitados"
   },
   "localSummaryButton": {
     "message": "Resumen local"

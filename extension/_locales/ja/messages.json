@@ -4407,6 +4407,15 @@
   "feature_localAiTranscriptQa_name": {
     "message": "文字起こし Q&A"
   },
+  "feature_localSubtitleFile_desc": {
+    "message": "パソコンの .srt または .vtt ファイルを読み込み、動画に字幕として表示するボタンをプレーヤーに追加します。"
+  },
+  "feature_localSubtitleFile_name": {
+    "message": "字幕ファイルを読み込む"
+  },
+  "feature_localSubtitleFile_search": {
+    "message": "字幕, 字幕ファイル, srt, vtt, ローカル字幕"
+  },
   "feature_logarithmicVolume_desc": {
     "message": "小さい音量の範囲でスライダーを細かく調整できるようにし、少し動かしただけで音が大きく変わるのを防ぎます。"
   },
@@ -6341,6 +6350,24 @@
   },
   "localAiOtherLanguage": {
     "message": "デバイス上の AI モデルはまだあなたの言語で書けないため、動画の言語か英語で表示しています。"
+  },
+  "localSubtitleEmpty": {
+    "message": "そのファイルに字幕が見つかりません"
+  },
+  "localSubtitleLoadTitle": {
+    "message": "字幕ファイルを読み込む (Astra Deck)"
+  },
+  "localSubtitleLoadedTpl": {
+    "message": "{file} から字幕を {count} 件読み込みました"
+  },
+  "localSubtitleNoPlayer": {
+    "message": "字幕を追加する動画がありません"
+  },
+  "localSubtitleRemoveTitle": {
+    "message": "読み込んだ字幕を外す (Astra Deck)"
+  },
+  "localSubtitleRemoved": {
+    "message": "字幕を外しました"
   },
   "localSummaryButton": {
     "message": "ローカル要約"

@@ -5200,6 +5200,7 @@ const STORAGE_KEYS = Object.freeze({
             vlcMpvHandoff: false,                      // ytvlc:// / ytmpv:// protocol buttons; GitHub-full only
             astraContextMenu: false,                   // Right-click menu items on the player + cards
             // v3.9.0 additions
+            localSubtitleFile: false,
             subtitleDownload: false,
             videoVisualFilters: false,
             photosensitiveFlashProtection: false,
@@ -29179,6 +29180,232 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 removeNavigateRule('subtitleDownload');
                 document.querySelectorAll('.ytkit-subdl-btn').forEach(el => el.remove());
                 this._btn?.remove(); this._btn = null;
+            }
+        },
+
+        // ── Load Subtitle File ──
+        // Idea from "YouTube Local Subtitles" by FaQxD on Greasy Fork (script 579408,
+        // MIT): a local .srt or .vtt file becomes a native text track on the
+        // main <video>, so the browser draws it and it follows seeks, speed
+        // changes and fullscreen for free.
+        {
+            id: 'localSubtitleFile',
+            name: t('feature_localSubtitleFile_name', 'Load Subtitle File'),
+            description: t('feature_localSubtitleFile_desc', 'Adds a player button that loads an .srt or .vtt file from your computer and shows it as captions on the video.'),
+            group: 'Video Player',
+            icon: 'file-text',
+            pages: [PageTypes.WATCH],
+            _btn: null,
+            _injectTimer: null,
+            _tracks: new WeakMap(),
+            _loaded: null,
+            _styleEl: null,
+            _seconds(match) {
+                const [, h, m, s, frac] = match;
+                return (Number(h) || 0) * 3600 + Number(m) * 60 + Number(s) + Number(`0.${frac}`);
+            },
+            _parse(text) {
+                const stamp = /(?:(\d+):)?(\d{1,2}):(\d{2})[,.](\d{1,3})/;
+                const blocks = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split(/\n{2,}/);
+                const cues = [];
+                for (const block of blocks) {
+                    const lines = block.split('\n');
+                    const at = lines.findIndex(line => line.includes('-->'));
+                    if (at < 0) continue;
+                    const [left, right = ''] = lines[at].split('-->');
+                    const startMatch = left.match(stamp);
+                    const endMatch = right.match(stamp);
+                    if (!startMatch || !endMatch) continue;
+                    const start = this._seconds(startMatch);
+                    const end = this._seconds(endMatch);
+                    // SRT files often carry <font> tags, which WebVTT cue text
+                    // can't hold; <i>, <b> and <u> are valid in both.
+                    const body = lines.slice(at + 1).join('\n').replace(/<\/?font[^>]*>/gi, '').trim();
+                    if (!body || !(end > start)) continue;
+                    cues.push({ start, end, text: body });
+                }
+                return cues.sort((a, b) => a.start - b.start);
+            },
+            _trackFor(video) {
+                let track = this._tracks.get(video);
+                if (!track) {
+                    track = video.addTextTrack('subtitles', 'Astra Deck', 'und');
+                    this._tracks.set(video, track);
+                }
+                return track;
+            },
+            _clearTrack(track) {
+                if (!track) return;
+                for (const cue of Array.from(track.cues || [])) track.removeCue(cue);
+                track.mode = 'disabled';
+            },
+            _clear() {
+                const loaded = this._loaded;
+                if (loaded) {
+                    loaded.track.removeEventListener?.('cuechange', loaded.onCueChange);
+                    loaded.resizer?.disconnect?.();
+                    loaded.overlay?.remove?.();
+                    this._clearTrack(loaded.track);
+                }
+                this._loaded = null;
+                this._syncButton();
+            },
+            // The browser's own cue box can't move out of the way of the
+            // control bar, so the track stays 'hidden' for its timing and the
+            // text is drawn here, the way YouTube draws its captions.
+            _size() {
+                const loaded = this._loaded;
+                if (!loaded?.overlay || !loaded.player?.getBoundingClientRect) return;
+                const box = loaded.player.getBoundingClientRect();
+                const bar = loaded.player.querySelector?.('.ytp-chrome-bottom')?.getBoundingClientRect?.();
+                const lift = bar && bar.height ? Math.max(0, Math.round(box.bottom - bar.top)) : 60;
+                loaded.overlay.style.fontSize = `${Math.round(Math.min(44, Math.max(14, box.height * 0.045)))}px`;
+                loaded.overlay.style.setProperty('--ytkit-localsub-lift', `${lift}px`);
+            },
+            _render() {
+                const loaded = this._loaded;
+                if (!loaded?.overlay) return;
+                const active = Array.from(loaded.track.activeCues || []).sort((a, b) => a.startTime - b.startTime);
+                loaded.overlay.replaceChildren();
+                for (const cue of active) {
+                    const line = document.createElement('div');
+                    const text = document.createElement('span');
+                    text.className = 'ytkit-localsub-text';
+                    // getCueAsHTML builds nodes from the WebVTT cue text
+                    // parser, which only makes <i>, <b>, <u> and the like.
+                    const html = typeof cue.getCueAsHTML === 'function' ? cue.getCueAsHTML() : null;
+                    if (html) text.append(html);
+                    else text.textContent = cue.text;
+                    line.append(text);
+                    loaded.overlay.append(line);
+                }
+                loaded.overlay.hidden = active.length === 0;
+            },
+            _apply(cues, fileName) {
+                const video = getMainVideoElement();
+                const Cue = window.VTTCue;
+                const player = video?.closest?.('#movie_player') || document.querySelector('#movie_player');
+                if (!video?.addTextTrack || !player || typeof Cue !== 'function') {
+                    showToast(t('localSubtitleNoPlayer', 'No video to add subtitles to'), '#ef4444');
+                    return false;
+                }
+                this._clear();
+                const track = this._trackFor(video);
+                this._clearTrack(track);
+                for (const cue of cues) track.addCue(new Cue(cue.start, cue.end, cue.text));
+                track.mode = 'hidden';
+                const overlay = document.createElement('div');
+                overlay.className = 'ytkit-localsub-overlay';
+                overlay.hidden = true;
+                player.append(overlay);
+                const onCueChange = () => this._render();
+                track.addEventListener('cuechange', onCueChange);
+                const resizer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => this._size()) : null;
+                resizer?.observe(player);
+                this._loaded = { track, videoId: getVideoId(), fileName, player, overlay, onCueChange, resizer };
+                this._size();
+                this._render();
+                this._syncButton();
+                return true;
+            },
+            async _load(file) {
+                if (!file) return;
+                let cues = [];
+                try {
+                    cues = this._parse(await file.text());
+                } catch (error) {
+                    DebugManager.log('LocalSubtitles', 'Reading the subtitle file failed', error);
+                }
+                if (!cues.length) {
+                    showToast(t('localSubtitleEmpty', 'No subtitles found in that file'), '#ef4444');
+                    return;
+                }
+                if (this._apply(cues, file.name)) {
+                    showToast(t('localSubtitleLoadedTpl', 'Loaded {count} subtitles from {file}')
+                        .replace('{count}', () => String(cues.length))
+                        .replace('{file}', () => file.name), '#22c55e');
+                }
+            },
+            _pick() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.srt,.vtt,text/vtt';
+                input.style.display = 'none';
+                input.addEventListener('change', () => {
+                    const file = input.files?.[0];
+                    input.remove();
+                    void this._load(file);
+                }, { once: true });
+                document.body.append(input);
+                input.click();
+            },
+            _syncButton() {
+                const btn = this._btn;
+                if (!btn) return;
+                const on = !!this._loaded;
+                btn.classList.toggle('ytkit-localsub-active', on);
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                btn.title = on
+                    ? t('localSubtitleRemoveTitle', 'Remove the loaded subtitles (Astra Deck)')
+                    : t('localSubtitleLoadTitle', 'Load a subtitle file (Astra Deck)');
+                btn.setAttribute('aria-label', btn.title);
+            },
+            _scheduleInject(delay = 1500) {
+                if (this._injectTimer) clearTimeout(this._injectTimer);
+                this._injectTimer = setTimeout(() => {
+                    this._injectTimer = null;
+                    this._inject();
+                }, delay);
+            },
+            _inject() {
+                const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+                const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
+                if (!controls || controls.querySelector('.ytkit-localsub-btn')) return;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'ytp-button ytkit-player-btn ytkit-localsub-btn';
+                TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9v-2H4V6h16v6h2V6a2 2 0 0 0-2-2zM6 10h8v2H6v-2zm0 3h5v2H6v-2zm13 1v3h3v2h-3v3h-2v-3h-3v-2h3v-3h2z"/></svg>');
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    if (this._loaded) {
+                        this._clear();
+                        showToast(t('localSubtitleRemoved', 'Subtitles removed'), '#3b82f6');
+                    } else {
+                        this._pick();
+                    }
+                };
+                controls.insertBefore(btn, controls.firstChild);
+                this._btn = btn;
+                this._syncButton();
+            },
+            init() {
+                this._styleEl = injectStyle([
+                    '.ytkit-localsub-overlay{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:38;width:max-content;max-width:88%;text-align:center;pointer-events:none;font-family:"YouTube Noto",Roboto,Arial,sans-serif;line-height:1.35;transition:bottom .2s ease}',
+                    '#movie_player:not(.ytp-autohide) .ytkit-localsub-overlay{bottom:calc(var(--ytkit-localsub-lift,60px) + 8px)}',
+                    '#movie_player.ad-showing .ytkit-localsub-overlay,.ytkit-localsub-overlay[hidden]{display:none}',
+                    '.ytkit-localsub-text{background:rgba(8,8,8,.75);color:#fff;padding:.05em .3em;white-space:pre-line;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
+                    '.ytkit-localsub-btn.ytkit-localsub-active svg{fill:var(--yt-spec-call-to-action,#3ea6ff)}',
+                    '@media (prefers-reduced-motion:reduce){.ytkit-localsub-overlay{transition:none}}'
+                ].join(''), 'localSubtitleFile', true);
+                this._navRule = () => {
+                    // Subtitles belong to the video they were loaded for.
+                    if (this._loaded && this._loaded.videoId !== getVideoId()) this._clear();
+                    if (!this._btn?.isConnected) {
+                        this._btn = null;
+                        this._scheduleInject();
+                    }
+                };
+                addNavigateRule('localSubtitleFile', this._navRule);
+            },
+            destroy() {
+                if (this._injectTimer) clearTimeout(this._injectTimer);
+                this._injectTimer = null;
+                removeNavigateRule('localSubtitleFile');
+                this._clear();
+                document.querySelectorAll('.ytkit-localsub-btn').forEach(el => el.remove());
+                this._btn = null;
+                this._styleEl?.remove();
+                this._styleEl = null;
             }
         },
 

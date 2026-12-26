@@ -51,7 +51,7 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 534 with Open Streams on Live Chat,
     // 536 with Vocal Remover and Speed Through Silence,
     // 537 with Hide Shorts Remix.
-    assert.equal(entries.length, 537);
+    assert.equal(entries.length, 538);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

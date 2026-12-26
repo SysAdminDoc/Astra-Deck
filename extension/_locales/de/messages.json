@@ -4407,6 +4407,15 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Transkript-Fragen"
   },
+  "feature_localSubtitleFile_desc": {
+    "message": "Fügt dem Player eine Schaltfläche hinzu, die eine .srt- oder .vtt-Datei von deinem Computer lädt und als Untertitel im Video zeigt."
+  },
+  "feature_localSubtitleFile_name": {
+    "message": "Untertiteldatei laden"
+  },
+  "feature_localSubtitleFile_search": {
+    "message": "Untertitel, Untertiteldatei, srt, vtt, lokale Untertitel"
+  },
   "feature_logarithmicVolume_desc": {
     "message": "Macht den Lautstärkeregler im leisen Bereich feiner, damit eine kleine Bewegung keinen großen Sprung auslöst."
   },
@@ -6341,6 +6350,24 @@
   },
   "localAiOtherLanguage": {
     "message": "Das KI-Modell auf deinem Gerät kann deine Sprache noch nicht schreiben, darum ist dies in der Sprache des Videos oder auf Englisch."
+  },
+  "localSubtitleEmpty": {
+    "message": "In dieser Datei wurden keine Untertitel gefunden"
+  },
+  "localSubtitleLoadTitle": {
+    "message": "Untertiteldatei laden (Astra Deck)"
+  },
+  "localSubtitleLoadedTpl": {
+    "message": "{count} Untertitel aus {file} geladen"
+  },
+  "localSubtitleNoPlayer": {
+    "message": "Kein Video, dem Untertitel hinzugefügt werden können"
+  },
+  "localSubtitleRemoveTitle": {
+    "message": "Geladene Untertitel entfernen (Astra Deck)"
+  },
+  "localSubtitleRemoved": {
+    "message": "Untertitel entfernt"
   },
   "localSummaryButton": {
     "message": "Lokale Zusammenfassung"

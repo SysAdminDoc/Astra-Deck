@@ -4426,6 +4426,15 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Transcript Q&A"
   },
+  "feature_localSubtitleFile_desc": {
+    "message": "Adds a player button that loads an .srt or .vtt file from your computer and shows it as captions on the video."
+  },
+  "feature_localSubtitleFile_name": {
+    "message": "Load Subtitle File"
+  },
+  "feature_localSubtitleFile_search": {
+    "message": "subtitles, captions, srt, vtt, local subtitles, subtitle file"
+  },
   "feature_logarithmicVolume_desc": {
     "message": "Makes the volume slider finer at the quiet end, so a small move doesn't make a big jump."
   },
@@ -6369,6 +6378,24 @@
   },
   "localAiOtherLanguage": {
     "message": "The on-device AI model can’t write in your language yet, so this is in the video’s language or English."
+  },
+  "localSubtitleEmpty": {
+    "message": "No subtitles found in that file"
+  },
+  "localSubtitleLoadTitle": {
+    "message": "Load a subtitle file (Astra Deck)"
+  },
+  "localSubtitleLoadedTpl": {
+    "message": "Loaded {count} subtitles from {file}"
+  },
+  "localSubtitleNoPlayer": {
+    "message": "No video to add subtitles to"
+  },
+  "localSubtitleRemoveTitle": {
+    "message": "Remove the loaded subtitles (Astra Deck)"
+  },
+  "localSubtitleRemoved": {
+    "message": "Subtitles removed"
   },
   "localSummaryButton": {
     "message": "Local Summary"

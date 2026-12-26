@@ -544,6 +544,7 @@
     "liveLatencyTargetSeconds",
     "liveSpeedReset",
     "localAiTranscriptQa",
+    "localSubtitleFile",
     "logarithmicVolume",
     "markWatchedVideos",
     "notificationHideRead",

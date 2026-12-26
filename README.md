@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.115.2` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `543` entries across `18` categories |
-| Runtime graph | `148` modules, including `55` peeled feature modules and `351` declared feature IDs |
+| Settings schema | `544` entries across `18` categories |
+| Runtime graph | `148` modules, including `55` peeled feature modules and `352` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -244,7 +244,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 
 SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Astra may reformat titles and draw the segments on the progress bar. Those changes are Astra's own, and SponsorBlock doesn't endorse them. Dislike estimates come from [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
-Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. Hide Shorts Remix Button follows [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798). The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
+Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. Hide Shorts Remix Button follows [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798). Load Subtitle File follows [YouTube Local Subtitles](https://greasyfork.org/scripts/579408) by FaQxD. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
 
 ## License
 
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 537 settings, with its default, the values it takes and which builds have it.
+Every one of the 538 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -486,7 +486,7 @@ Every one of the 537 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Playback, audio, and utilities</strong>: 114 settings</summary>
+<summary><strong>Playback, audio, and utilities</strong>: 115 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -584,6 +584,7 @@ Every one of the 537 settings, with its default, the values it takes and which b
 | <a id="setting-antiTranslateThumbnails"></a><strong>Anti-Translate Thumbnails</strong><br><code>antiTranslateThumbnails</code> | Shows the original thumbnail when YouTube swaps in a translated one. It asks YouTube about each video, without your cookies. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.69.0</code> |
 | <a id="setting-antiTranslateChapters"></a><strong>Anti-Translate Chapters</strong><br><code>antiTranslateChapters</code> | Shows chapter titles in their original language, in the chapter list and beside the player's clock. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v4.70.0</code> |
 | <a id="setting-antiTranslateChannelExceptions"></a><strong>Keep Translated Titles For</strong><br><code>antiTranslateChannelExceptions</code> | Channels whose titles stay the way YouTube shows them. Put one channel ID (UC...) or /channel/ link on each line, not a @name, since those can change owners. | Default: Empty | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Since <code>v4.103.0</code> |
+| <a id="setting-localSubtitleFile"></a><strong>Load Subtitle File</strong><br><code>localSubtitleFile</code> | Adds a player button that loads an .srt or .vtt file from your computer and shows it as captions on the video. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.116.0</code> |
 | <a id="setting-videoVisualFilters"></a><strong>Video Visual Filters</strong><br><code>videoVisualFilters</code> | Adjust the picture's brightness, contrast, color strength and tint, or make it gray or sepia. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-photosensitiveFlashProtection"></a><strong>Photosensitive Flash Protection</strong><br><code>photosensitiveFlashProtection</code> | Sample video frames locally and briefly dim the player when a large luminance change is detected. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.57.0</code> |
 | <a id="setting-photosensitiveFlashThreshold"></a><strong>Flash Sensitivity</strong><br><code>photosensitiveFlashThreshold</code> | Minimum frame luminance change that triggers protection. | Default: <code>0.2</code><br>Range: <code>0.05 to 0.8</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.57.0</code> |

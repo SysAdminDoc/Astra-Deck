@@ -4407,6 +4407,15 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Perguntas sobre a transcrição"
   },
+  "feature_localSubtitleFile_desc": {
+    "message": "Adiciona ao player um botão que carrega um arquivo .srt ou .vtt do seu computador e o mostra como legendas no vídeo."
+  },
+  "feature_localSubtitleFile_name": {
+    "message": "Carregar arquivo de legendas"
+  },
+  "feature_localSubtitleFile_search": {
+    "message": "legendas, arquivo de legendas, srt, vtt, legendas locais"
+  },
   "feature_logarithmicVolume_desc": {
     "message": "Deixa o controle de volume mais preciso nos níveis baixos, para que um movimento pequeno não cause um salto grande."
   },
@@ -6341,6 +6350,24 @@
   },
   "localAiOtherLanguage": {
     "message": "O modelo de IA do dispositivo ainda não escreve no seu idioma, então isto está no idioma do vídeo ou em inglês."
+  },
+  "localSubtitleEmpty": {
+    "message": "Nenhuma legenda encontrada nesse arquivo"
+  },
+  "localSubtitleLoadTitle": {
+    "message": "Carregar um arquivo de legendas (Astra Deck)"
+  },
+  "localSubtitleLoadedTpl": {
+    "message": "{count} legendas carregadas de {file}"
+  },
+  "localSubtitleNoPlayer": {
+    "message": "Nenhum vídeo para adicionar legendas"
+  },
+  "localSubtitleRemoveTitle": {
+    "message": "Remover as legendas carregadas (Astra Deck)"
+  },
+  "localSubtitleRemoved": {
+    "message": "Legendas removidas"
   },
   "localSummaryButton": {
     "message": "Resumo local"

@@ -4407,6 +4407,15 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Вопросы по расшифровке"
   },
+  "feature_localSubtitleFile_desc": {
+    "message": "Добавляет в плеер кнопку, которая загружает файл .srt или .vtt с компьютера и показывает его как субтитры к видео."
+  },
+  "feature_localSubtitleFile_name": {
+    "message": "Загрузить файл субтитров"
+  },
+  "feature_localSubtitleFile_search": {
+    "message": "субтитры, файл субтитров, srt, vtt, локальные субтитры"
+  },
   "feature_logarithmicVolume_desc": {
     "message": "Делает регулятор громкости точнее на тихом конце, чтобы малое движение не давало большого скачка."
   },
@@ -6341,6 +6350,24 @@
   },
   "localAiOtherLanguage": {
     "message": "Модель ИИ на устройстве пока не пишет на вашем языке, поэтому текст на языке видео или на английском."
+  },
+  "localSubtitleEmpty": {
+    "message": "В этом файле не найдено субтитров"
+  },
+  "localSubtitleLoadTitle": {
+    "message": "Загрузить файл субтитров (Astra Deck)"
+  },
+  "localSubtitleLoadedTpl": {
+    "message": "Загружено субтитров из {file}: {count}"
+  },
+  "localSubtitleNoPlayer": {
+    "message": "Нет видео, к которому можно добавить субтитры"
+  },
+  "localSubtitleRemoveTitle": {
+    "message": "Убрать загруженные субтитры (Astra Deck)"
+  },
+  "localSubtitleRemoved": {
+    "message": "Субтитры убраны"
   },
   "localSummaryButton": {
     "message": "Локальная сводка"

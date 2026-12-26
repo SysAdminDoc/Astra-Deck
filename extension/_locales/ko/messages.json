@@ -4407,6 +4407,15 @@
   "feature_localAiTranscriptQa_name": {
     "message": "대본 Q&A"
   },
+  "feature_localSubtitleFile_desc": {
+    "message": "컴퓨터의 .srt 또는 .vtt 파일을 불러와 동영상에 자막으로 보여 주는 버튼을 플레이어에 추가합니다."
+  },
+  "feature_localSubtitleFile_name": {
+    "message": "자막 파일 불러오기"
+  },
+  "feature_localSubtitleFile_search": {
+    "message": "자막, 자막 파일, srt, vtt, 로컬 자막"
+  },
   "feature_logarithmicVolume_desc": {
     "message": "낮은 볼륨에서 슬라이더를 더 세밀하게 만들어 조금만 움직여도 소리가 크게 바뀌는 일을 막습니다."
   },
@@ -6341,6 +6350,24 @@
   },
   "localAiOtherLanguage": {
     "message": "기기용 AI 모델이 아직 사용자의 언어로 쓰지 못해 동영상의 언어나 영어로 표시합니다."
+  },
+  "localSubtitleEmpty": {
+    "message": "그 파일에서 자막을 찾지 못했습니다"
+  },
+  "localSubtitleLoadTitle": {
+    "message": "자막 파일 불러오기 (Astra Deck)"
+  },
+  "localSubtitleLoadedTpl": {
+    "message": "{file}에서 자막 {count}개를 불러왔습니다"
+  },
+  "localSubtitleNoPlayer": {
+    "message": "자막을 추가할 동영상이 없습니다"
+  },
+  "localSubtitleRemoveTitle": {
+    "message": "불러온 자막 제거 (Astra Deck)"
+  },
+  "localSubtitleRemoved": {
+    "message": "자막을 제거했습니다"
   },
   "localSummaryButton": {
     "message": "로컬 요약"

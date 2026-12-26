@@ -12,6 +12,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Speed Through Silence (off by default) plays the quiet stretches of a video at double your speed, up to 4x, and goes back to your speed as soon as someone talks. Pick a speed yourself while it's sped up and yours stays. It skips live streams, ads, and paused or muted videos, and it can't be on together with Heatmap Smart Speed since both set the speed. The idea comes from [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder.
 - Vocal Remover (off by default) takes the lead vocal out of most stereo songs for karaoke. It cancels what sits in the middle of the mix and keeps the bass. The idea comes from [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule.
 - Hide Shorts Remix Button (off by default) takes the Remix button out of the row of buttons beside a Short. It finds the button by its icon, so it works whatever language YouTube is in. The idea comes from [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798).
+- Load Subtitle File (off by default) adds a player button that opens an .srt or .vtt file from your computer and shows it as captions on the video. They stay in time through seeks and speed changes, move up out of the way when the player controls show, and clear when you go to another video. Click the button again to take them off. The idea comes from [YouTube Local Subtitles](https://greasyfork.org/scripts/579408) by FaQxD.
 
 ## [4.115.2] (2026-12-26)
 

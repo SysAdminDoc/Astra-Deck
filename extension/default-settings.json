@@ -597,6 +597,7 @@
   "vlcMpvHandoff": false,
   "astraContextMenu": false,
   "subtitleDownload": false,
+  "localSubtitleFile": false,
   "videoVisualFilters": false,
   "photosensitiveFlashProtection": false,
   "photosensitiveFlashThreshold": 0.2,
