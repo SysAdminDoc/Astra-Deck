@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         YTKit v4.115.2
+// @name         YTKit v4.116.0
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.115.2
+// @version      4.116.0
 // @description  The Astra Deck YouTube extension as a userscript, with the same features, settings panel and themes. Loads its three YTKit libraries through @require, and downloads use the optional Astra Downloader companion app.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -48,19 +48,19 @@
 // @connect      generativelanguage.googleapis.com
 // @connect      apiv1.filmot.com
 // @connect      *
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/YTKit-core.user.js#sha256=1778c258917cfcbb76ddadaa5e75feee66fd31a6b70242e028a393b87864079f
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/YTKit-features.user.js#sha256=4b55d64a4b4974e5d6a3dfa065578c077936d17050a7850afbed52c4807e156a
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/YTKit-app.user.js#sha256=6811eafadb6ecda28c02b8b3cbabc39e1df131feb7cf16e9288174d8dc334666
-// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/ar/messages.json#sha256=5a9c201f13fdae2d67e68859dc0bad532e085eb0217b12a676aec451c24ebe7b
-// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/de/messages.json#sha256=acb8d1d3face59be9142ab1c37644be6fc1afbc4ed9f931195cc2a1612554ec5
-// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/es/messages.json#sha256=30cc22861346ad0503fc8fd0fb16e09dffc92ea2453c3c2f42947608a67aa3a9
-// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/fr/messages.json#sha256=0d4cb3572405d08c5b3e1448a966bc8fe2576a3ba925c1af0bad1c30b7711224
-// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/it/messages.json#sha256=c36287f46e2fc6632512da597edf7b44368b391883f29fd78ecb386b9c2913eb
-// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/ja/messages.json#sha256=bcfd24ad30074f5e34a95838e5fa62b7d775805fa86b6bf7aae3af3a712dbcad
-// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/ko/messages.json#sha256=d5a0fae64ae693d3a31fb1a33f4da5ba6b2291071b6642460c30f07e33b183b9
-// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/pt_BR/messages.json#sha256=7846cdb00c1725a07c6d432f89f077a607f70ab91d4c27dfc3cfc0d646037074
-// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/ru/messages.json#sha256=68abffa326e1d9778cd2342b46d9cf4d0c2677b854e0894a17c78f84355cd70e
-// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@bbc2e03adbf46ca9b462e41106eb73abf20b2a6c/extension/_locales/zh_CN/messages.json#sha256=9700492f92f354255a4cc218f994a665a782d55b64015cfd2e4b1712bfce56ed
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/YTKit-core.user.js#sha256=d281d15e91852636c4f22fcaeb8d5a72ef149110aadef663c794b0aafd46d76a
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/YTKit-features.user.js#sha256=ea6e59acabb5ad2d0082a89ee767c855d9be7a17b4e0d496d26331ba89950131
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/YTKit-app.user.js#sha256=b41d78613f884d3b0ab3d11e59892823266878bbd6aa99c8ce8ddb8dc172389f
+// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/ar/messages.json#sha256=d0dbfadbd3e46812a1ebe682692c7498807fad338e5b267bb1006d893fc043bb
+// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/de/messages.json#sha256=f1231269f76dd4d963b3f6b9b27d446d443a87b184ad9845a6be4b3cf74b988c
+// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/es/messages.json#sha256=9fbbfb8ca24635fbee05a274e83099e525ba418660144f6c6be744dc27902d22
+// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/fr/messages.json#sha256=a601498cf47c38fb149ee5370c08e0263dddf218e9e67b9c0af0abd7c87cf1f7
+// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/it/messages.json#sha256=adf99ebea566e4a53041a65a9a6b9c746db44d8c83f49da84fd77d95b4e892fb
+// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/ja/messages.json#sha256=8dd2ed544228a1dce9e14c8c27105c8f2b25413240150c7dd7115b1b32c8735a
+// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/ko/messages.json#sha256=8df8555ee692f15365afd73473901a16664943643a68d81ddcb158ef04aa11f8
+// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/pt_BR/messages.json#sha256=b85d250eb2b8b581ba42ff513f217e25c1dd7434360a10201df9fc4d61ff5d93
+// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/ru/messages.json#sha256=c2dc37a34b13fbf5cc14e9bf61cad937d9ef2ad0f1a4f11024c1d9efc759231f
+// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.116.0/extension/_locales/zh_CN/messages.json#sha256=646b0ad34c7eb21bf2c1a615c10a087f851b68d637c5afb066d7ab90696996e0
 // ==/UserScript==
 
 // Generated by sync-userscript.js. Do not edit: the code that runs is the
@@ -73,7 +73,7 @@
 // to probe the LAN. The extension refuses it for the same reason.
 
 const ASTRA_DECK_BUILD = {
-	"version": "4.115.2",
+	"version": "4.116.0",
 	"runtimeId": "astra-deck-userscript",
 	"menuLabel": "Open Astra Deck settings",
 	"credentialMenuLabel": "AI provider key",
@@ -134,7 +134,7 @@ const ASTRA_DECK_BUILD = {
 			"https://*/*"
 		],
 		"minimum_chrome_version": "120",
-		"version": "4.115.2",
+		"version": "4.116.0",
 		"x-ytkit-build-profile": "github-full",
 		"x-ytkit-host": "userscript"
 	},
@@ -849,6 +849,8 @@ const ASTRA_DECK_BUILD = {
 		"commentSearchThreadsReadyTpl": "{visible} of {total} threads ready",
 		"commentSearchWaiting": "Waiting for comments to load…",
 		"commentSearchWaitingForQuery": "Waiting for comments to load for “{query}”…",
+		"commentTimestampsManyTpl": "{time}, linked in {count} comments",
+		"commentTimestampsOneTpl": "{time}, linked in a comment",
 		"commentTranslateAction": "Translate",
 		"commentTranslateAuto": "Auto (browser language)",
 		"commentTranslateFailed": "Translation failed",
@@ -1399,6 +1401,9 @@ const ASTRA_DECK_BUILD = {
 		"feature_audioSyncOffsetMs_name": "Audio Sync Offset",
 		"feature_audioTrackLanguage_desc": "Starts videos in the audio language you pick, when the video has it.",
 		"feature_audioTrackLanguage_name": "Preferred Audio Track Language",
+		"feature_audioVocalRemover_desc": "Cancels the lead vocal for karaoke by removing what sits in the middle of a stereo mix, and keeps the bass. Works on most stereo music. On a mono upload only the bass is left.",
+		"feature_audioVocalRemover_name": "Vocal Remover",
+		"feature_audioVocalRemover_search": "karaoke, remove vocals, instrumental, mute singer, voice cancel",
 		"feature_autoClosePopups_desc": "Automatically dismisses cookie consent, survey prompts, and other YouTube popups",
 		"feature_autoClosePopups_name": "Auto-Close Popups",
 		"feature_autoDismissContentWarning_desc": "Automatically clicks \"I understand and wish to proceed\" on videos with content warnings",
@@ -1544,6 +1549,9 @@ const ASTRA_DECK_BUILD = {
 		"feature_commentNavigator_name": "Comment Navigator",
 		"feature_commentSearch_desc": "Adds a search bar above comments to filter and find specific comments",
 		"feature_commentSearch_name": "Comment Search",
+		"feature_commentTimestampMarkers_desc": "Reads the top comments and puts a dot above the progress bar at each moment people link to. Hover a dot to read what they said about it, or click it to jump there.",
+		"feature_commentTimestampMarkers_name": "Comment Timestamps on the Progress Bar",
+		"feature_commentTimestampMarkers_search": "comment timestamps, times from comments, progress bar markers, jump to a moment, chapters from comments",
 		"feature_commentTranslateTarget_desc": "Language to translate comments into. Auto follows your browser language.",
 		"feature_commentTranslateTarget_name": "Translate Comments Into",
 		"feature_commentTranslate_desc": "Adds a Translate link under comments in other languages. Chrome translates them on your device, and the link tells you if your browser can't.",
@@ -1630,6 +1638,9 @@ const ASTRA_DECK_BUILD = {
 		"feature_dearrowPeekButton_name": "DeArrow Peek Button",
 		"feature_debugMode_desc": "Enable verbose diagnostic logging to the console",
 		"feature_debugMode_name": "Debug Mode",
+		"feature_defaultToLiveChat_desc": "Stream chats open on Top chat, which hides messages YouTube guesses are spam. This switches each chat to Live chat when it loads so you see every message. Switching back by hand still works.",
+		"feature_defaultToLiveChat_name": "Open Streams on Live Chat",
+		"feature_defaultToLiveChat_search": "live chat, top chat, stream chat, all messages, chat filter",
 		"feature_denseMode_desc": "Makes Astra's own panels, buttons and toolbars more compact. YouTube's layout stays the same.",
 		"feature_denseMode_name": "Dense Mode",
 		"feature_diagnosticLog_desc": "Keeps a list of Astra's recent errors that you can save as a file for a bug report.",
@@ -1920,6 +1931,9 @@ const ASTRA_DECK_BUILD = {
 		"feature_hideShortsOnHome_desc": "Takes the Shorts shelf and single Shorts off your Home feed.",
 		"feature_hideShortsOnHome_name": "Hide Shorts on Home",
 		"feature_hideShortsOnHome_search": "home shorts, shorts shelf home, short videos on the front page",
+		"feature_hideShortsRemix_desc": "Removes the Remix button from the buttons beside a Short.",
+		"feature_hideShortsRemix_name": "Hide Shorts Remix Button",
+		"feature_hideShortsRemix_search": "remix, remix button, shorts buttons, action bar",
 		"feature_hideShortsShopStickers_desc": "Hide Shop stickers, disclosure tags, and product cards overlaid on YouTube Shorts.",
 		"feature_hideShortsShopStickers_name": "Hide Shorts Shop Stickers",
 		"feature_hideSidebar_desc": "Remove the left navigation sidebar completely",
@@ -1996,6 +2010,9 @@ const ASTRA_DECK_BUILD = {
 		"feature_localAiSummary_name": "Local AI Summary (Browser Built-In)",
 		"feature_localAiTranscriptQa_desc": "Ask questions about the video and get answers that link to the moment they come from. It works with Chrome's built-in AI or the AI service you set up.",
 		"feature_localAiTranscriptQa_name": "Transcript Q&A",
+		"feature_localSubtitleFile_desc": "Adds a player button that loads an .srt or .vtt file from your computer and shows it as captions on the video.",
+		"feature_localSubtitleFile_name": "Load Subtitle File",
+		"feature_localSubtitleFile_search": "subtitles, captions, srt, vtt, local subtitles, subtitle file",
 		"feature_logarithmicVolume_desc": "Makes the volume slider finer at the quiet end, so a small move doesn't make a big jump.",
 		"feature_logarithmicVolume_name": "Logarithmic Volume Curve",
 		"feature_logoToSubscriptions_desc": "Clicking the YouTube logo opens your Subscriptions page instead of Home.",
@@ -2293,6 +2310,9 @@ const ASTRA_DECK_BUILD = {
 		"feature_speedIndicatorOverlay_name": "Speed Indicator Overlay",
 		"feature_speedStep_desc": "How much to change speed per scroll tick",
 		"feature_speedStep_name": "Speed Step Amount",
+		"feature_speedThroughSilence_desc": "Plays the quiet stretches of a video at double your speed and drops back to your speed the moment someone talks again. Handy for lectures and talks. It leaves live streams and ads alone.",
+		"feature_speedThroughSilence_name": "Speed Through Silence",
+		"feature_speedThroughSilence_search": "skip silence, silence speed, lectures, playback speed, dead air",
 		"feature_sponsorBlockBaseUrl_desc": "The server SponsorBlock and DeArrow get their data from. Pick another one from the list if the first is slow or down.",
 		"feature_sponsorBlockBaseUrl_name": "SponsorBlock API Host",
 		"feature_sponsorBlockCanonicalHost_label": "Canonical (sponsor.ajay.app)",
@@ -2636,6 +2656,12 @@ const ASTRA_DECK_BUILD = {
 		"loadingState": "Loading",
 		"localAiModelDownloading": "Downloading on-device AI model",
 		"localAiOtherLanguage": "The on-device AI model can’t write in your language yet, so this is in the video’s language or English.",
+		"localSubtitleEmpty": "No subtitles found in that file",
+		"localSubtitleLoadTitle": "Load a subtitle file (Astra Deck)",
+		"localSubtitleLoadedTpl": "Loaded {count} subtitles from {file}",
+		"localSubtitleNoPlayer": "No video to add subtitles to",
+		"localSubtitleRemoveTitle": "Remove the loaded subtitles (Astra Deck)",
+		"localSubtitleRemoved": "Subtitles removed",
 		"localSummaryButton": "Local Summary",
 		"localSummaryButtonHint": "Summarize this video from its captions",
 		"localSummaryKeyLinesNote": "No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They’re word for word, and the captions weren’t sent anywhere.",

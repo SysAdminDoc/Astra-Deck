@@ -7,7 +7,7 @@ Thanks for your interest in contributing to Astra Deck! This guide will help you
 
 | Fact | Current source value |
 | --- | --- |
-| Release | `v4.115.2` |
+| Release | `v4.116.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
 | Settings schema | `544` entries across `18` categories |

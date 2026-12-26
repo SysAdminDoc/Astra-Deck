@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Core Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.115.2
+// @version      4.116.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -1890,6 +1890,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 		'shortsAutoAdvance',
 		'stopShortsLooping',
 		'hideShortsShopStickers',
+		'hideShortsRemix',
 		'shortsAsRegularVideo',
 		'shortsDailyLimitMin',
 		'shortsDailyLimitMode',
@@ -1965,7 +1966,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 	}
 	const SETTINGS_CATEGORY_SECTIONS = Object.freeze({
 		'Video Player': [
-			{ labelKey: 'settingsSectionPlaybackQuality', fallback: 'Playback & quality', match: /^(persistentSpeed|codecSelector|autoMaxResolution|forceH264|forceStandardFps|musicVideoSpeedLock|pitchFollowsSpeed|qualityProfileMatrix|perChannelSpeed|fineSpeedControl|customSpeedButtons|speedIndicatorOverlay)$/ },
+			{ labelKey: 'settingsSectionPlaybackQuality', fallback: 'Playback & quality', match: /^(persistentSpeed|codecSelector|autoMaxResolution|forceH264|forceStandardFps|musicVideoSpeedLock|pitchFollowsSpeed|qualityProfileMatrix|perChannelSpeed|fineSpeedControl|customSpeedButtons|speedIndicatorOverlay|speedThroughSilence)$/ },
 			{ labelKey: 'settingsSectionTransformDisplay', fallback: 'Transform & display', match: /^(videoRotation|videoFlip|videoZoom|videoVisualFilters|photosensitiveFlashProtection|cinemaAmbientGlow|fitPlayerToWindow|adaptiveLiveLayout|fullscreenScroll|fullscreenOnDoubleClick|autoTheaterMode|miniPlayerBar|popOutPlayer|disableMiniPlayer|hideVideoEndContent|hideJumpAheadButton|hiddenPlayerControlsManager|playbackStatsOverlay|pipButton|frameByFrameButtons|chapterJumpButtons|hideAirplayButton|videoLoopButton|abLoop|sleepTimer)$/ },
 			{ labelKey: 'settingsSectionAudio', fallback: 'Audio', match: /^(audio|volume|mono|disableLoudness|preferDescriptive|notifyAutoDubbed)/ },
 			{ labelKey: 'settingsSectionCaptureSubtitles', fallback: 'Capture & subtitles', match: /^(downloadScreenshotFormat|videoScreenshot|downloadSubtitlesWithScreenshot|subtitleStyling|dualLanguageSubtitles)$/ },
@@ -1993,7 +1994,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 		],
 		Content: [
 			{ labelKey: 'settingsSectionFeedVisibility', fallback: 'Feed visibility', match: /^(hideWatchedVideos|searchFilterDefaults|searchHide|hideCollaborations|hideVideosFromHome|titleNormalization|watchProgress|antiTranslate|notInterestedButton|thumbnail|watchLaterQuickAdd|grayscaleThumbnails|openInNewTab|hideLatestPosts)$/ },
-			{ labelKey: 'settingsSectionShortsDiscovery', fallback: 'Shorts controls', match: /^(removeAllShorts|hideShortsOnHome|hideShortsInSubscriptions|hideShortsInSearch|hideShortsBesideVideos|hideShortsOnChannels|redirectShorts|disablePlayOnHover|shortsSpeedControl|shortsAutoAdvance|stopShortsLooping|hideShortsShopStickers|shortsAsRegularVideo|shortsDailyLimitMin|shortsDailyLimitMode|shortsWatchTimeToday)$/ },
+			{ labelKey: 'settingsSectionShortsDiscovery', fallback: 'Shorts controls', match: /^(removeAllShorts|hideShortsOnHome|hideShortsInSubscriptions|hideShortsInSearch|hideShortsBesideVideos|hideShortsOnChannels|redirectShorts|disablePlayOnHover|shortsSpeedControl|shortsAutoAdvance|stopShortsLooping|hideShortsShopStickers|hideShortsRemix|shortsAsRegularVideo|shortsDailyLimitMin|shortsDailyLimitMode|shortsWatchTimeToday)$/ },
 			{ labelKey: 'settingsSectionSponsorblockDearrow', fallback: 'SponsorBlock & DeArrow', match: /^(sponsorBlock|sbPerChannelProfiles|deArrow)/ },
 			{ labelKey: 'settingsSectionFeedToolsAutomation', fallback: 'Feed tools & automation', match: /.*/ }
 		],
@@ -14635,6 +14636,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "autoExpandComments", category: "comments", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hideLiveChatEngagement", category: "live-chat", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "premiumLiveChat", category: "live-chat", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "defaultToLiveChat", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.116.0" }),
 	Object.freeze({ key: "reactionSpammer", category: "live-chat", type: "boolean", defaultValue: false, risk: "store-risk", profile: "github-full", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "reactionSpammerMinIntervalMs", category: "live-chat", type: "number", defaultValue: 500, min: 500, max: 60000, risk: "store-risk", profile: "github-full", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.47.0" }),
 	Object.freeze({ key: "_reactionSpammerAck", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: false, destroyRequired: false, internal: true, since: "0.1.0" }),
@@ -14714,6 +14716,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "shortsAutoAdvance", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "stopShortsLooping", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.113.0" }),
 	Object.freeze({ key: "hideShortsShopStickers", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.113.0" }),
+	Object.freeze({ key: "hideShortsRemix", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.116.0" }),
 	Object.freeze({ key: "fullscreenScroll", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "skipAutoCaptions", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "captionTiming", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
@@ -14765,6 +14768,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "persistentSpeed", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "persistentSpeedValue", category: "playback-audio", type: "number", defaultValue: 1, min: 0.1, max: 16, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "jumpToMostReplayed", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.68.0" }),
+	Object.freeze({ key: "commentTimestampMarkers", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.116.0" }),
 	Object.freeze({ key: "heatmapSmartSpeed", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.68.0" }),
 	Object.freeze({ key: "heatmapSmartSpeedColdRate", category: "playback-audio", type: "number", defaultValue: 1.5, min: 1, max: 4, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.68.0" }),
 	Object.freeze({ key: "codecSelector", category: "quality-codec", type: "string", defaultValue: "auto", enum: Object.freeze(["auto","efficient","h264","vp9","av1"]), risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
@@ -14915,6 +14919,8 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "audioNormalization", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "audioAutoGain", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
 	Object.freeze({ key: "audioHighPass", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
+	Object.freeze({ key: "audioVocalRemover", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.116.0" }),
+	Object.freeze({ key: "speedThroughSilence", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.116.0" }),
 	Object.freeze({ key: "audioParametricEq", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
 	Object.freeze({ key: "audioEqLowGainDb", category: "playback-audio", type: "number", defaultValue: 0, min: -12, max: 12, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
 	Object.freeze({ key: "audioEqMidGainDb", category: "playback-audio", type: "number", defaultValue: 0, min: -12, max: 12, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
@@ -15027,6 +15033,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "vlcMpvHandoff", category: "downloads", type: "boolean", defaultValue: false, risk: "local-companion", profile: "github-full", scope: "downloads", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "astraContextMenu", category: "downloads", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "downloads", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subtitleDownload", category: "downloads", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "downloads", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "localSubtitleFile", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.116.0" }),
 	Object.freeze({ key: "videoVisualFilters", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "photosensitiveFlashProtection", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.57.0" }),
 	Object.freeze({ key: "photosensitiveFlashThreshold", category: "playback-audio", type: "number", defaultValue: 0.2, min: 0.05, max: 0.8, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.57.0" }),
@@ -15287,6 +15294,8 @@ const SETTING_CONFLICTS = Object.freeze({
 	videosPerRow: Object.freeze({ conflicts: Object.freeze(['listFeedLayout']), reason: 'Fixed grid columns and row feed layout cannot control the same cards' }),
 	hideSidebar: Object.freeze({ conflicts: Object.freeze(['hiddenChatElementsManager', 'hiddenGuideElementsManager']), reason: 'Sidebar hidden removes chat access and makes per-Guide-item hiding moot' }),
 	persistentSpeed: Object.freeze({ conflicts: Object.freeze(['perChannelSpeed']), reason: 'Global speed overrides per-channel speed' }),
+	speedThroughSilence: Object.freeze({ conflicts: Object.freeze(['heatmapSmartSpeed']), reason: 'Both change the playback rate on their own and would undo each other' }),
+	heatmapSmartSpeed: Object.freeze({ conflicts: Object.freeze(['speedThroughSilence']), reason: 'Both change the playback rate on their own and would undo each other' }),
 	perChannelSpeed: Object.freeze({ conflicts: Object.freeze(['persistentSpeed']), reason: 'Per-channel speed overrides global speed' }),
 	forceH264: Object.freeze({ conflicts: Object.freeze(['codecSelector']), reason: 'forceH264 silently overrides codecSelector, so it is disabled for predictability' }),
 	codecSelector: Object.freeze({ conflicts: Object.freeze(['forceH264']), reason: 'codecSelector and forceH264 fight for the MAIN-world canPlayType bridge' }),
@@ -22728,8 +22737,10 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		'premiumLiveChat',
 		'hiddenChatElementsManager',
 		'reactionSpammer',
-		'chatKeywordFilter'
+		'chatKeywordFilter',
+		'defaultToLiveChat'
 	]);
+	const CHAT_VIEW_ITEMS_SELECTOR = '#live-chat-view-selector-sub-menu tp-yt-paper-listbox > a.yt-simple-endpoint';
 	const CHAT_ELEMENT_SELECTORS = Object.freeze({
 		header: 'yt-live-chat-header-renderer',
 		menu: 'yt-live-chat-header-renderer #overflow, yt-live-chat-header-renderer #live-chat-header-context-menu',
@@ -22765,6 +22776,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		reactionSpammer: false,
 		reactionSpammerMinIntervalMs: 500,
 		chatKeywordFilter: '',
+		defaultToLiveChat: false,
 		safeStoreProfile: true,
 		githubFullProfile: false
 	});
@@ -22809,6 +22821,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		let pageHideListener = null;
 		let scanQueued = false;
 		let reactionController = null;
+		let liveViewSettled = false;
 		function isChatPath() {
 			return String(win.location?.pathname || '').startsWith('/live_chat');
 		}
@@ -23186,9 +23199,19 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 				reactionController = null;
 			}
 		}
+		function selectLiveView() {
+			if (liveViewSettled || settings.defaultToLiveChat !== true) return;
+			const items = doc.querySelectorAll?.(CHAT_VIEW_ITEMS_SELECTOR) || [];
+			if (items.length < 2) return;
+			liveViewSettled = true;
+			const live = items[1];
+			const selected = live.classList?.contains('iron-selected') || live.getAttribute?.('aria-selected') === 'true';
+			if (!selected) (live.querySelector?.('tp-yt-paper-item') || live).click?.();
+		}
 		function scan() {
 			scanQueued = false;
 			if (destroyed) return;
+			selectLiveView();
 			syncPremiumRoot();
 			scanEngagement();
 			scanPremiumMessages();
@@ -30537,6 +30560,25 @@ void 0;
 	var EQ_HIGH_FREQUENCY_HZ = 8000;
 	var EQ_Q = 1;
 	var AUDIO_EQ_GAIN_LIMIT_DB = 12;
+	var _vocalRemoverEnabled = false;
+	var VOCAL_BASS_KEEP_HZ = 120;
+	var _vocalSplitter = null;
+	var _vocalInvert = null;
+	var _vocalSum = null;
+	var _vocalBass = null;
+	var _vocalOut = null;
+	var _silenceEnabled = false;
+	var _silenceTimer = null;
+	var _silenceSamples = null;
+	var _silenceQuietMs = 0;
+	var _silenceVideo = null;
+	var _silenceBaseRate = null;
+	var _silenceAppliedRate = null;
+	var SILENCE_INTERVAL_MS = 100;
+	var SILENCE_ENTER_MS = 250;
+	var SILENCE_QUIET_LEVEL = 0.008;
+	var SILENCE_LOUD_LEVEL = 0.012;
+	var SILENCE_MAX_RATE = 4;
 	var _audioSyncAttr = 'data-ytkit-audio-sync-offset';
 	var _audioAutoGainAttr = 'data-ytkit-audio-auto-gain';
 	var _audioHighPassAttr = 'data-ytkit-audio-high-pass';
@@ -30614,7 +30656,7 @@ void 0;
 	function isActive() {
 		return _monoEnabled || _boostGain > 1.001 || _normalizeEnabled
 			|| _autoGainEnabled || _highPassEnabled
-			|| _audioEqEnabled
+			|| _audioEqEnabled || _vocalRemoverEnabled || _silenceEnabled
 			|| Math.abs(_panValue) > 0.001 || _audioSyncOffsetMs > 0;
 	}
 	var _resumeHooked = false;
@@ -30688,7 +30730,6 @@ void 0;
 			_autoGainNode = ctx.createGain();
 			_panNode = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
 			_gainNode = ctx.createGain();
-			_source.connect(_monoMerge);
 			_monoMerge.connect(_compressor);
 			_delayNode = typeof ctx.createDelay === 'function'
 				? ctx.createDelay(0.5)
@@ -30703,8 +30744,49 @@ void 0;
 		if (!node) return;
 		try { node.disconnect(); } catch (e) {   }
 	}
+	function ensureVocalNodes() {
+		if (_vocalSplitter || !_ctx || typeof _ctx.createChannelSplitter !== 'function') return;
+		_vocalSplitter = _ctx.createChannelSplitter(2);
+		_vocalInvert = _ctx.createGain();
+		_vocalInvert.gain.value = -1;
+		_vocalSum = _ctx.createGain();
+		_vocalSum.gain.value = 0.5;
+		_vocalOut = _ctx.createGain();
+		_vocalBass = typeof _ctx.createBiquadFilter === 'function'
+			? _ctx.createBiquadFilter()
+			: null;
+		if (_vocalBass) {
+			_vocalBass.type = 'lowpass';
+			_vocalBass.frequency.value = VOCAL_BASS_KEEP_HZ;
+		}
+	}
+	function routeInput() {
+		if (!_source || !_monoMerge) return;
+		if (_vocalRemoverEnabled) ensureVocalNodes();
+		disconnectNode(_source);
+		disconnectNode(_vocalSplitter);
+		disconnectNode(_vocalInvert);
+		disconnectNode(_vocalSum);
+		disconnectNode(_vocalBass);
+		disconnectNode(_vocalOut);
+		if (_vocalRemoverEnabled && _vocalSplitter && _vocalInvert && _vocalSum && _vocalOut) {
+			_source.connect(_vocalSplitter);
+			_vocalSplitter.connect(_vocalSum, 0);
+			_vocalSplitter.connect(_vocalInvert, 1);
+			_vocalInvert.connect(_vocalSum);
+			_vocalSum.connect(_vocalOut);
+			if (_vocalBass) {
+				_source.connect(_vocalBass);
+				_vocalBass.connect(_vocalOut);
+			}
+			_vocalOut.connect(_monoMerge);
+			return;
+		}
+		_source.connect(_monoMerge);
+	}
 	function routeGraph() {
 		if (!_compressor || !_autoGainNode || !_gainNode) return;
+		routeInput();
 		disconnectNode(_compressor);
 		disconnectNode(_highPassNode);
 		disconnectNode(_eqLowNode);
@@ -30798,6 +30880,100 @@ void 0;
 		}
 		routeGraph();
 		syncAutoGainMeter();
+		syncSilenceMeter();
+	}
+	function restoreSilenceRate() {
+		var video = _silenceVideo;
+		var base = _silenceBaseRate;
+		var applied = _silenceAppliedRate;
+		_silenceBaseRate = null;
+		_silenceAppliedRate = null;
+		_silenceQuietMs = 0;
+		if (video && base !== null && video.playbackRate === applied) {
+			try { video.playbackRate = base; } catch (e) {   }
+		}
+	}
+	function onSilenceRateChange() {
+		if (_silenceBaseRate === null || !_silenceVideo) return;
+		if (_silenceVideo.playbackRate !== _silenceAppliedRate) {
+			_silenceBaseRate = null;
+			_silenceAppliedRate = null;
+			_silenceQuietMs = 0;
+		}
+	}
+	function bindSilenceVideo(video) {
+		if (video === _silenceVideo) return;
+		restoreSilenceRate();
+		if (_silenceVideo) _silenceVideo.removeEventListener('ratechange', onSilenceRateChange);
+		_silenceVideo = video || null;
+		if (_silenceVideo) _silenceVideo.addEventListener('ratechange', onSilenceRateChange);
+	}
+	function silenceTick() {
+		var video = _connectedVideo;
+		bindSilenceVideo(video);
+		if (!_silenceEnabled || !video || !_autoGainAnalyser
+			|| typeof _autoGainAnalyser.getFloatTimeDomainData !== 'function'
+			|| typeof Float32Array === 'undefined') return;
+		var player = document.querySelector('#movie_player');
+		var adShowing = !!(player && player.classList && player.classList.contains('ad-showing'));
+		if (video.paused || video.muted || !(video.volume > 0) || video.seeking
+			|| !isFinite(video.duration) || adShowing || !_ctx || _ctx.state !== 'running') {
+			if (_silenceBaseRate !== null) restoreSilenceRate();
+			_silenceQuietMs = 0;
+			return;
+		}
+		var sampleCount = Number(_autoGainAnalyser.fftSize) || 2048;
+		if (!_silenceSamples || _silenceSamples.length !== sampleCount) {
+			_silenceSamples = new Float32Array(sampleCount);
+		}
+		try {
+			_autoGainAnalyser.getFloatTimeDomainData(_silenceSamples);
+		} catch (e) {
+			return;
+		}
+		var sum = 0;
+		for (var i = 0; i < _silenceSamples.length; i++) {
+			var sample = _silenceSamples[i] || 0;
+			sum += sample * sample;
+		}
+		var level = Math.sqrt(sum / _silenceSamples.length) / Math.max(video.volume, 0.05);
+		if (!isFinite(level)) return;
+		if (_silenceBaseRate !== null) {
+			if (level >= SILENCE_LOUD_LEVEL) restoreSilenceRate();
+			return;
+		}
+		if (level >= SILENCE_QUIET_LEVEL) {
+			_silenceQuietMs = 0;
+			return;
+		}
+		_silenceQuietMs += SILENCE_INTERVAL_MS;
+		if (_silenceQuietMs < SILENCE_ENTER_MS) return;
+		var base = Number(video.playbackRate) || 1;
+		var fast = Math.min(SILENCE_MAX_RATE, base * 2);
+		if (!(fast > base)) return;
+		_silenceBaseRate = base;
+		_silenceAppliedRate = fast;
+		try {
+			video.playbackRate = fast;
+		} catch (e) {
+			_silenceBaseRate = null;
+			_silenceAppliedRate = null;
+		}
+	}
+	function stopSilenceMeter() {
+		if (_silenceTimer !== null && typeof clearInterval === 'function') clearInterval(_silenceTimer);
+		_silenceTimer = null;
+		bindSilenceVideo(null);
+		_silenceSamples = null;
+	}
+	function syncSilenceMeter() {
+		if (!_silenceEnabled || !_autoGainAnalyser) {
+			stopSilenceMeter();
+			return;
+		}
+		if (_silenceTimer === null && typeof setInterval === 'function' && typeof clearInterval === 'function') {
+			_silenceTimer = setInterval(silenceTick, SILENCE_INTERVAL_MS);
+		}
 	}
 	function stopAutoGainMeter() {
 		if (_autoGainMeter !== null && typeof clearInterval === 'function') {
@@ -30845,7 +31021,18 @@ void 0;
 	}
 	function disconnectProcessing() {
 		stopAutoGainMeter();
+		stopSilenceMeter();
 		if (_source) { try { _source.disconnect(); } catch (e) {   } }
+		disconnectNode(_vocalSplitter);
+		disconnectNode(_vocalInvert);
+		disconnectNode(_vocalSum);
+		disconnectNode(_vocalBass);
+		disconnectNode(_vocalOut);
+		_vocalSplitter = null;
+		_vocalInvert = null;
+		_vocalSum = null;
+		_vocalBass = null;
+		_vocalOut = null;
 		if (_monoMerge) { try { _monoMerge.disconnect(); } catch (e) {   } _monoMerge = null; }
 		if (_compressor) { try { _compressor.disconnect(); } catch (e) {   } _compressor = null; }
 		if (_highPassNode) { try { _highPassNode.disconnect(); } catch (e) {   } _highPassNode = null; }
@@ -30900,6 +31087,16 @@ void 0;
 	_obsRegister([_audioEqAttr], function() {
 		var val = _bridgeGet(_audioEqAttr);
 		_audioEqEnabled = val === '1';
+		if (isActive()) connect();
+		else disconnectProcessing();
+	});
+	_obsRegister(['data-ytkit-audio-vocal-remover'], function() {
+		_vocalRemoverEnabled = _bridgeGet('data-ytkit-audio-vocal-remover') === '1';
+		if (isActive()) connect();
+		else disconnectProcessing();
+	});
+	_obsRegister(['data-ytkit-audio-silence-speed'], function() {
+		_silenceEnabled = _bridgeGet('data-ytkit-audio-silence-speed') === '1';
 		if (isActive()) connect();
 		else disconnectProcessing();
 	});

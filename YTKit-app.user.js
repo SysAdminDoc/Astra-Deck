@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.115.2
+// @version      4.116.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -839,7 +839,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.115.2';
+	const YTKIT_VERSION = '4.116.0';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -3148,6 +3148,7 @@ const STORAGE_KEYS = Object.freeze({
 			hideCommentTeaser: false,
 			autoExpandComments: true,
 			hideLiveChatEngagement: true,
+			defaultToLiveChat: false,
 			premiumLiveChat: true,
 			reactionSpammer: false,
 			reactionSpammerMinIntervalMs: 500,
@@ -3240,6 +3241,7 @@ const STORAGE_KEYS = Object.freeze({
 			shortsSpeedControl: false,
 			shortsAutoAdvance: false,
 			stopShortsLooping: false,
+			hideShortsRemix: false,
 			hideShortsShopStickers: false,
 			fullscreenScroll: false,
 			skipAutoCaptions: false,
@@ -3290,6 +3292,7 @@ const STORAGE_KEYS = Object.freeze({
 			chapterNavButtons: false,
 			videoLoopButton: false,
 			persistentSpeed: false,
+			commentTimestampMarkers: false,
 			jumpToMostReplayed: false,
 			heatmapSmartSpeed: false,
 			heatmapSmartSpeedColdRate: 1.5,
@@ -3441,6 +3444,8 @@ const STORAGE_KEYS = Object.freeze({
 			volumeBoostLevel: 2,
 			audioNormalization: false,
 			audioAutoGain: false,
+			speedThroughSilence: false,
+			audioVocalRemover: false,
 			audioHighPass: false,
 			audioParametricEq: false,
 			audioEqLowGainDb: 0,
@@ -3583,6 +3588,7 @@ const STORAGE_KEYS = Object.freeze({
 			alternativeFrontendInstance: 'https://yewtu.be',
 			vlcMpvHandoff: false,
 			astraContextMenu: false,
+			localSubtitleFile: false,
 			subtitleDownload: false,
 			videoVisualFilters: false,
 			photosensitiveFlashProtection: false,
@@ -8154,6 +8160,40 @@ const STORAGE_KEYS = Object.freeze({
 					delete message.dataset.ytkitLivechatAvatarMissing;
 					delete message.dataset.ytkitAuthorInitial;
 				});
+			}
+		},
+		{
+			id: 'defaultToLiveChat',
+			name: t('feature_defaultToLiveChat_name', 'Open Streams on Live Chat'),
+			description: t('feature_defaultToLiveChat_desc', 'Stream chats open on Top chat, which hides messages YouTube guesses are spam. This switches each chat to Live chat when it loads so you see every message. Switching back by hand still works.'),
+			group: 'Live Chat',
+			icon: 'message-square',
+			_observer: null,
+			_timer: null,
+			_select() {
+				const items = document.querySelectorAll('#live-chat-view-selector-sub-menu tp-yt-paper-listbox > a.yt-simple-endpoint');
+				if (items.length < 2) return false;
+				const live = items[1];
+				const selected = live.classList.contains('iron-selected') || live.getAttribute('aria-selected') === 'true';
+				if (!selected) (live.querySelector('tp-yt-paper-item') || live).click();
+				return true;
+			},
+			_stop() {
+				this._observer?.disconnect();
+				this._observer = null;
+				if (this._timer) clearTimeout(this._timer);
+				this._timer = null;
+			},
+			init() {
+				if (!isLiveChatFrame() || this._select()) return;
+				this._observer = new MutationObserver(() => {
+					if (this._select()) this._stop();
+				});
+				this._observer.observe(document.documentElement, { childList: true, subtree: true });
+				this._timer = setTimeout(() => this._stop(), 30000);
+			},
+			destroy() {
+				this._stop();
 			}
 		},
 		cssFeature('hidePaidPromotionWatch', 'Hide Paid Promotion', 'Remove "paid promotion" labels on watch pages', 'Watch Page', 'dollar-sign',
@@ -13342,6 +13382,255 @@ const STORAGE_KEYS = Object.freeze({
 				this._cancelPendingSeek();
 				this._markers = [];
 				this._removeButton();
+			}
+		},
+		{
+			id: 'commentTimestampMarkers',
+			name: t('feature_commentTimestampMarkers_name', 'Comment Timestamps on the Progress Bar'),
+			description: t('feature_commentTimestampMarkers_desc', 'Reads the top comments and puts a dot above the progress bar at each moment people link to. Hover a dot to read what they said about it, or click it to jump there.'),
+			group: 'Video Player',
+			icon: 'message-square',
+			pages: [PageTypes.WATCH],
+			_PAGES: 3,
+			_CACHE_LIMIT: 20,
+			_MAX_MARKERS: 80,
+			_LABEL_MAX: 90,
+			_cache: null,
+			_stamps: [],
+			_videoId: null,
+			_seq: 0,
+			_layer: null,
+			_video: null,
+			_onDuration: null,
+			_navRule: null,
+			_styleElement: null,
+			_destroyed: false,
+			_post(body) {
+				return extensionFetchJson({
+					method: 'POST',
+					url: 'https://www.youtube.com/youtubei/v1/next?prettyPrint=false',
+					headers: { 'Content-Type': 'application/json' },
+					credentials: 'omit',
+					data: JSON.stringify({
+						context: { client: { clientName: 'WEB', clientVersion: TranscriptService?._getClientVersion?.() || '2.20261001.00.00' } },
+						...body
+					}),
+					timeout: 10000,
+					retry: false
+				}).then(response => response?.data);
+			},
+			_commentsToken(data) {
+				const sections = data?.contents?.twoColumnWatchNextResults?.results?.results?.contents;
+				if (!Array.isArray(sections)) return null;
+				for (const section of sections) {
+					const item = section?.itemSectionRenderer;
+					if (item?.sectionIdentifier !== 'comment-item-section' || !Array.isArray(item.contents)) continue;
+					for (const entry of item.contents) {
+						const token = entry?.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token;
+						if (token) return token;
+					}
+				}
+				return null;
+			},
+			_nextToken(data) {
+				const endpoints = Array.isArray(data?.onResponseReceivedEndpoints) ? data.onResponseReceivedEndpoints : [];
+				for (let i = endpoints.length - 1; i >= 0; i--) {
+					const command = endpoints[i]?.reloadContinuationItemsCommand || endpoints[i]?.appendContinuationItemsAction;
+					const items = Array.isArray(command?.continuationItems) ? command.continuationItems : [];
+					for (const item of items) {
+						const renderer = item?.continuationItemRenderer;
+						const token = renderer?.continuationEndpoint?.continuationCommand?.token
+							|| renderer?.button?.buttonRenderer?.command?.continuationCommand?.token;
+						if (token) return token;
+					}
+				}
+				return null;
+			},
+			_lineAround(text, start, length) {
+				if (!text || !Number.isFinite(start)) return '';
+				const from = text.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+				const newline = text.indexOf('\n', start);
+				const to = newline === -1 ? text.length : newline;
+				const end = Math.min(to, start + (Number(length) || 0));
+				const label = (text.slice(from, start) + ' ' + text.slice(end, to))
+					.replace(/\s+/g, ' ')
+					.replace(/^[\s\-:|>.,)\]\u2013\u2014\u2022\u25B6\u25BA\u27A4]+|[\s\-:|<.,(\[\u2013\u2014\u2022]+$/g, '')
+					.trim();
+				return label.length > this._LABEL_MAX ? `${label.slice(0, this._LABEL_MAX - 1).trimEnd()}\u2026` : label;
+			},
+			_readTimestamps(data, videoId) {
+				const stamps = [];
+				const mutations = data?.frameworkUpdates?.entityBatchUpdate?.mutations;
+				if (!Array.isArray(mutations)) return stamps;
+				for (const mutation of mutations) {
+					const content = mutation?.payload?.commentEntityPayload?.properties?.content;
+					const runs = Array.isArray(content?.commandRuns) ? content.commandRuns : [];
+					if (!runs.length) continue;
+					const text = typeof content.content === 'string' ? content.content : '';
+					const seen = new Set();
+					for (const run of runs) {
+						const endpoint = run?.onTap?.innertubeCommand?.watchEndpoint;
+						if (!endpoint || endpoint.startTimeSeconds === undefined) continue;
+						if (endpoint.videoId && endpoint.videoId !== videoId) continue;
+						const seconds = Number(endpoint.startTimeSeconds);
+						if (!Number.isFinite(seconds) || seconds < 0 || seen.has(seconds)) continue;
+						seen.add(seconds);
+						stamps.push({ seconds, label: this._lineAround(text, Number(run.startIndex), run.length) });
+					}
+				}
+				return stamps;
+			},
+			async _fetchStamps(videoId) {
+				let token = this._commentsToken(await this._post({ videoId }));
+				const stamps = [];
+				for (let page = 0; token && page < this._PAGES; page++) {
+					const data = await this._post({ continuation: token });
+					if (this._destroyed) return stamps;
+					stamps.push(...this._readTimestamps(data, videoId));
+					token = this._nextToken(data);
+				}
+				return stamps;
+			},
+			_group(stamps, duration) {
+				const span = Math.max(2, duration * 0.004);
+				const groups = [];
+				const sorted = stamps.filter(stamp => stamp.seconds < duration).sort((a, b) => a.seconds - b.seconds);
+				for (const stamp of sorted) {
+					const last = groups[groups.length - 1];
+					if (last && stamp.seconds - last.seconds <= span) {
+						last.count += 1;
+						if (stamp.label && last.labels.length < 3 && !last.labels.includes(stamp.label)) last.labels.push(stamp.label);
+						continue;
+					}
+					groups.push({ seconds: stamp.seconds, count: 1, labels: stamp.label ? [stamp.label] : [] });
+				}
+				if (groups.length <= this._MAX_MARKERS) return groups;
+				return groups
+					.slice()
+					.sort((a, b) => b.count - a.count || a.seconds - b.seconds)
+					.slice(0, this._MAX_MARKERS)
+					.sort((a, b) => a.seconds - b.seconds);
+			},
+			_clock(seconds) {
+				const whole = Math.floor(seconds);
+				const h = Math.floor(whole / 3600);
+				const m = Math.floor((whole % 3600) / 60);
+				const s = String(whole % 60).padStart(2, '0');
+				return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+			},
+			_title(group) {
+				const head = group.count > 1
+					? t('commentTimestampsManyTpl', '{time}, linked in {count} comments')
+						.replace('{time}', () => this._clock(group.seconds))
+						.replace('{count}', () => String(group.count))
+					: t('commentTimestampsOneTpl', '{time}, linked in a comment')
+						.replace('{time}', () => this._clock(group.seconds));
+				return [head, ...group.labels.map(label => `\u2022 ${label}`)].join('\n');
+			},
+			_watchVideo(video) {
+				if (video === this._video) return;
+				if (this._video && this._onDuration) {
+					this._video.removeEventListener('durationchange', this._onDuration);
+					this._video.removeEventListener('loadedmetadata', this._onDuration);
+				}
+				this._video = video || null;
+				if (!this._video) return;
+				this._onDuration = this._onDuration || (() => this._render());
+				this._video.addEventListener('durationchange', this._onDuration);
+				this._video.addEventListener('loadedmetadata', this._onDuration);
+			},
+			_clearLayer() {
+				this._layer?.remove();
+				this._layer = null;
+			},
+			_render() {
+				this._clearLayer();
+				const video = getMainVideoElement();
+				this._watchVideo(video);
+				if (this._destroyed || !video || !this._stamps.length || getVideoId() !== this._videoId) return;
+				const duration = Number(video.duration);
+				if (!Number.isFinite(duration) || duration <= 0 || isAdShowingIn(video)) return;
+				const bar = getPlayerProgressBar();
+				if (!bar) return;
+				const groups = this._group(this._stamps, duration);
+				if (!groups.length) return;
+				const layer = document.createElement('div');
+				layer.className = 'ytkit-comment-ts-layer';
+				const stop = (event) => event.stopPropagation();
+				for (const group of groups) {
+					const dot = document.createElement('button');
+					dot.type = 'button';
+					dot.className = 'ytkit-comment-ts-dot';
+					if (group.count > 1) dot.dataset.many = 'true';
+					dot.dataset.seconds = String(group.seconds);
+					dot.style.left = `${(group.seconds / duration) * 100}%`;
+					const title = this._title(group);
+					dot.title = title;
+					dot.setAttribute('aria-label', title);
+					dot.addEventListener('pointerdown', stop);
+					dot.addEventListener('mousedown', stop);
+					dot.addEventListener('click', (event) => {
+						event.preventDefault();
+						event.stopPropagation();
+						const target = getMainVideoElement();
+						if (target && !isAdShowingIn(target)) target.currentTime = group.seconds;
+					});
+					layer.appendChild(dot);
+				}
+				bar.appendChild(layer);
+				this._layer = layer;
+			},
+			_remember(videoId, stamps) {
+				this._cache.set(videoId, stamps);
+				while (this._cache.size > this._CACHE_LIMIT) this._cache.delete(this._cache.keys().next().value);
+			},
+			_sync() {
+				const videoId = isWatchPagePath() ? getVideoId() : null;
+				if (videoId && videoId === this._videoId) {
+					this._render();
+					return;
+				}
+				this._videoId = videoId;
+				this._stamps = [];
+				this._clearLayer();
+				const seq = ++this._seq;
+				if (!videoId) return;
+				const cached = this._cache.get(videoId);
+				if (cached) {
+					this._stamps = cached;
+					this._render();
+					return;
+				}
+				this._fetchStamps(videoId).then((stamps) => {
+					if (this._destroyed || seq !== this._seq) return;
+					this._remember(videoId, stamps);
+					this._stamps = stamps;
+					this._render();
+				}).catch((error) => {
+					if (this._destroyed || seq !== this._seq) return;
+					DebugManager.log('CommentTimestamps', `Comment lookup failed (${error?.response?.status || 'network'})`);
+				});
+			},
+			init() {
+				this._destroyed = false;
+				this._cache = new Map();
+				this._styleElement = injectStyle(`.ytkit-comment-ts-layer{position:absolute;left:0;right:0;bottom:100%;height:0;z-index:40;pointer-events:none}.ytkit-comment-ts-dot{position:absolute;bottom:5px;width:8px;height:8px;margin:0 0 0 -4px;padding:0;border:1.5px solid rgba(0,0,0,0.6);border-radius:50%;background:#facc15;cursor:pointer;pointer-events:auto;opacity:0.85;transition:transform 0.12s ease,opacity 0.12s ease}.ytkit-comment-ts-dot[data-many="true"]{width:10px;height:10px;margin-left:-5px;background:#fb923c}.ytkit-comment-ts-dot:hover,.ytkit-comment-ts-dot:focus-visible{opacity:1;transform:scale(1.35);outline:none}`, this.id, true);
+				this._navRule = () => this._sync();
+				addNavigateRule(this.id, this._navRule);
+			},
+			destroy() {
+				this._destroyed = true;
+				this._seq += 1;
+				removeNavigateRule(this.id);
+				this._navRule = null;
+				this._clearLayer();
+				this._watchVideo(null);
+				this._onDuration = null;
+				this._styleElement?.remove();
+				this._styleElement = null;
+				this._stamps = [];
+				this._videoId = null;
+				this._cache = null;
 			}
 		},
 		{
@@ -19713,6 +20002,8 @@ const STORAGE_KEYS = Object.freeze({
 			icon: 'eye-off',
 			pages: [PageTypes.SHORTS]
 		}),
+		cssFeature('hideShortsRemix', 'Hide Shorts Remix Button', 'Removes the Remix button from the buttons beside a Short.', 'Content', 'eye-off',
+			'reel-action-bar-view-model button-view-model:has(path[d^="M10.564 1.095a11 11 0 00-9.189"])'),
 		{
 			id: 'themeAccentColor',
 			name: t('feature_themeAccentColor_name', 'Accent Color'),
@@ -21239,6 +21530,44 @@ const STORAGE_KEYS = Object.freeze({
 			}
 		},
 		{
+			id: 'audioVocalRemover',
+			name: t('feature_audioVocalRemover_name', 'Vocal Remover'),
+			description: t('feature_audioVocalRemover_desc', 'Cancels the lead vocal for karaoke by removing what sits in the middle of a stereo mix, and keeps the bass. Works on most stereo music. On a mono upload only the bass is left.'),
+			group: 'Video Player',
+			icon: 'mic-off',
+			_apply() {
+				publishBridgeAttribute('data-ytkit-audio-vocal-remover', '1');
+			},
+			init() {
+				this._apply();
+				this._navRule = () => this._apply();
+				addNavigateRule(this.id, this._navRule);
+			},
+			destroy() {
+				clearBridgeAttribute('data-ytkit-audio-vocal-remover');
+				removeNavigateRule(this.id);
+			}
+		},
+		{
+			id: 'speedThroughSilence',
+			name: t('feature_speedThroughSilence_name', 'Speed Through Silence'),
+			description: t('feature_speedThroughSilence_desc', 'Plays the quiet stretches of a video at double your speed and drops back to your speed the moment someone talks again. Handy for lectures and talks. It leaves live streams and ads alone.'),
+			group: 'Video Player',
+			icon: 'gauge',
+			_apply() {
+				publishBridgeAttribute('data-ytkit-audio-silence-speed', '1');
+			},
+			init() {
+				this._apply();
+				this._navRule = () => this._apply();
+				addNavigateRule(this.id, this._navRule);
+			},
+			destroy() {
+				clearBridgeAttribute('data-ytkit-audio-silence-speed');
+				removeNavigateRule(this.id);
+			}
+		},
+		{
 			id: 'audioParametricEq',
 			name: t('feature_audioParametricEq_name', 'Parametric EQ'),
 			description: t('feature_audioParametricEq_desc', 'Turn the bass, voices and treble up or down separately. Set each one below.'),
@@ -22037,6 +22366,218 @@ const STORAGE_KEYS = Object.freeze({
 				removeNavigateRule('subtitleDownload');
 				document.querySelectorAll('.ytkit-subdl-btn').forEach(el => el.remove());
 				this._btn?.remove(); this._btn = null;
+			}
+		},
+		{
+			id: 'localSubtitleFile',
+			name: t('feature_localSubtitleFile_name', 'Load Subtitle File'),
+			description: t('feature_localSubtitleFile_desc', 'Adds a player button that loads an .srt or .vtt file from your computer and shows it as captions on the video.'),
+			group: 'Video Player',
+			icon: 'file-text',
+			pages: [PageTypes.WATCH],
+			_btn: null,
+			_injectTimer: null,
+			_tracks: new WeakMap(),
+			_loaded: null,
+			_styleEl: null,
+			_seconds(match) {
+				const [, h, m, s, frac] = match;
+				return (Number(h) || 0) * 3600 + Number(m) * 60 + Number(s) + Number(`0.${frac}`);
+			},
+			_parse(text) {
+				const stamp = /(?:(\d+):)?(\d{1,2}):(\d{2})[,.](\d{1,3})/;
+				const blocks = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split(/\n{2,}/);
+				const cues = [];
+				for (const block of blocks) {
+					const lines = block.split('\n');
+					const at = lines.findIndex(line => line.includes('-->'));
+					if (at < 0) continue;
+					const [left, right = ''] = lines[at].split('-->');
+					const startMatch = left.match(stamp);
+					const endMatch = right.match(stamp);
+					if (!startMatch || !endMatch) continue;
+					const start = this._seconds(startMatch);
+					const end = this._seconds(endMatch);
+					const body = lines.slice(at + 1).join('\n').replace(/<\/?font[^>]*>/gi, '').trim();
+					if (!body || !(end > start)) continue;
+					cues.push({ start, end, text: body });
+				}
+				return cues.sort((a, b) => a.start - b.start);
+			},
+			_trackFor(video) {
+				let track = this._tracks.get(video);
+				if (!track) {
+					track = video.addTextTrack('subtitles', 'Astra Deck', 'und');
+					this._tracks.set(video, track);
+				}
+				return track;
+			},
+			_clearTrack(track) {
+				if (!track) return;
+				for (const cue of Array.from(track.cues || [])) track.removeCue(cue);
+				track.mode = 'disabled';
+			},
+			_clear() {
+				const loaded = this._loaded;
+				if (loaded) {
+					loaded.track.removeEventListener?.('cuechange', loaded.onCueChange);
+					loaded.resizer?.disconnect?.();
+					loaded.overlay?.remove?.();
+					this._clearTrack(loaded.track);
+				}
+				this._loaded = null;
+				this._syncButton();
+			},
+			_size() {
+				const loaded = this._loaded;
+				if (!loaded?.overlay || !loaded.player?.getBoundingClientRect) return;
+				const box = loaded.player.getBoundingClientRect();
+				const bar = loaded.player.querySelector?.('.ytp-chrome-bottom')?.getBoundingClientRect?.();
+				const lift = bar && bar.height ? Math.max(0, Math.round(box.bottom - bar.top)) : 60;
+				loaded.overlay.style.fontSize = `${Math.round(Math.min(44, Math.max(14, box.height * 0.045)))}px`;
+				loaded.overlay.style.setProperty('--ytkit-localsub-lift', `${lift}px`);
+			},
+			_render() {
+				const loaded = this._loaded;
+				if (!loaded?.overlay) return;
+				const active = Array.from(loaded.track.activeCues || []).sort((a, b) => a.startTime - b.startTime);
+				loaded.overlay.replaceChildren();
+				for (const cue of active) {
+					const line = document.createElement('div');
+					const text = document.createElement('span');
+					text.className = 'ytkit-localsub-text';
+					const html = typeof cue.getCueAsHTML === 'function' ? cue.getCueAsHTML() : null;
+					if (html) text.append(html);
+					else text.textContent = cue.text;
+					line.append(text);
+					loaded.overlay.append(line);
+				}
+				loaded.overlay.hidden = active.length === 0;
+			},
+			_apply(cues, fileName) {
+				const video = getMainVideoElement();
+				const Cue = window.VTTCue;
+				const player = video?.closest?.('#movie_player') || document.querySelector('#movie_player');
+				if (!video?.addTextTrack || !player || typeof Cue !== 'function') {
+					showToast(t('localSubtitleNoPlayer', 'No video to add subtitles to'), '#ef4444');
+					return false;
+				}
+				this._clear();
+				const track = this._trackFor(video);
+				this._clearTrack(track);
+				for (const cue of cues) track.addCue(new Cue(cue.start, cue.end, cue.text));
+				track.mode = 'hidden';
+				const overlay = document.createElement('div');
+				overlay.className = 'ytkit-localsub-overlay';
+				overlay.hidden = true;
+				player.append(overlay);
+				const onCueChange = () => this._render();
+				track.addEventListener('cuechange', onCueChange);
+				const resizer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => this._size()) : null;
+				resizer?.observe(player);
+				this._loaded = { track, videoId: getVideoId(), fileName, player, overlay, onCueChange, resizer };
+				this._size();
+				this._render();
+				this._syncButton();
+				return true;
+			},
+			async _load(file) {
+				if (!file) return;
+				let cues = [];
+				try {
+					cues = this._parse(await file.text());
+				} catch (error) {
+					DebugManager.log('LocalSubtitles', 'Reading the subtitle file failed', error);
+				}
+				if (!cues.length) {
+					showToast(t('localSubtitleEmpty', 'No subtitles found in that file'), '#ef4444');
+					return;
+				}
+				if (this._apply(cues, file.name)) {
+					showToast(t('localSubtitleLoadedTpl', 'Loaded {count} subtitles from {file}')
+						.replace('{count}', () => String(cues.length))
+						.replace('{file}', () => file.name), '#22c55e');
+				}
+			},
+			_pick() {
+				const input = document.createElement('input');
+				input.type = 'file';
+				input.accept = '.srt,.vtt,text/vtt';
+				input.style.display = 'none';
+				input.addEventListener('change', () => {
+					const file = input.files?.[0];
+					input.remove();
+					void this._load(file);
+				}, { once: true });
+				document.body.append(input);
+				input.click();
+			},
+			_syncButton() {
+				const btn = this._btn;
+				if (!btn) return;
+				const on = !!this._loaded;
+				btn.classList.toggle('ytkit-localsub-active', on);
+				btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+				btn.title = on
+					? t('localSubtitleRemoveTitle', 'Remove the loaded subtitles (Astra Deck)')
+					: t('localSubtitleLoadTitle', 'Load a subtitle file (Astra Deck)');
+				btn.setAttribute('aria-label', btn.title);
+			},
+			_scheduleInject(delay = 1500) {
+				if (this._injectTimer) clearTimeout(this._injectTimer);
+				this._injectTimer = setTimeout(() => {
+					this._injectTimer = null;
+					this._inject();
+				}, delay);
+			},
+			_inject() {
+				const rawControls = document.querySelector('#movie_player .ytp-right-controls') || document.querySelector('.ytp-right-controls');
+				const controls = rawControls && !rawControls.closest?.('ytd-video-preview, #inline-preview-player') ? rawControls : null;
+				if (!controls || controls.querySelector('.ytkit-localsub-btn')) return;
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'ytp-button ytkit-player-btn ytkit-localsub-btn';
+				TrustedHTML.setHTML(btn, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9v-2H4V6h16v6h2V6a2 2 0 0 0-2-2zM6 10h8v2H6v-2zm0 3h5v2H6v-2zm13 1v3h3v2h-3v3h-2v-3h-3v-2h3v-3h2z"/></svg>');
+				btn.onclick = (e) => {
+					e.stopPropagation();
+					if (this._loaded) {
+						this._clear();
+						showToast(t('localSubtitleRemoved', 'Subtitles removed'), '#3b82f6');
+					} else {
+						this._pick();
+					}
+				};
+				controls.insertBefore(btn, controls.firstChild);
+				this._btn = btn;
+				this._syncButton();
+			},
+			init() {
+				this._styleEl = injectStyle([
+					'.ytkit-localsub-overlay{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:38;width:max-content;max-width:88%;text-align:center;pointer-events:none;font-family:"YouTube Noto",Roboto,Arial,sans-serif;line-height:1.35;transition:bottom .2s ease}',
+					'#movie_player:not(.ytp-autohide) .ytkit-localsub-overlay{bottom:calc(var(--ytkit-localsub-lift,60px) + 8px)}',
+					'#movie_player.ad-showing .ytkit-localsub-overlay,.ytkit-localsub-overlay[hidden]{display:none}',
+					'.ytkit-localsub-text{background:rgba(8,8,8,.75);color:#fff;padding:.05em .3em;white-space:pre-line;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
+					'.ytkit-localsub-btn.ytkit-localsub-active svg{fill:var(--yt-spec-call-to-action,#3ea6ff)}',
+					'@media (prefers-reduced-motion:reduce){.ytkit-localsub-overlay{transition:none}}'
+				].join(''), 'localSubtitleFile', true);
+				this._navRule = () => {
+					if (this._loaded && this._loaded.videoId !== getVideoId()) this._clear();
+					if (!this._btn?.isConnected) {
+						this._btn = null;
+						this._scheduleInject();
+					}
+				};
+				addNavigateRule('localSubtitleFile', this._navRule);
+			},
+			destroy() {
+				if (this._injectTimer) clearTimeout(this._injectTimer);
+				this._injectTimer = null;
+				removeNavigateRule('localSubtitleFile');
+				this._clear();
+				document.querySelectorAll('.ytkit-localsub-btn').forEach(el => el.remove());
+				this._btn = null;
+				this._styleEl?.remove();
+				this._styleEl = null;
 			}
 		},
 		{
@@ -29838,7 +30379,7 @@ const STORAGE_KEYS = Object.freeze({
 		if (isLiveChatFrame()) {
 			const CHAT_FEATURE_IDS = new Set([
 				'hideLiveChatEngagement', 'premiumLiveChat', 'hiddenChatElementsManager', 'reactionSpammer',
-				'chatKeywordFilter', 'hideAiSummary'
+				'chatKeywordFilter', 'hideAiSummary', 'defaultToLiveChat'
 			]);
 			const chatFeatures = features.filter(f =>
 				CHAT_FEATURE_IDS.has(f.id) || CHAT_FEATURE_IDS.has(f.parentId)

@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.116.0] (2026-12-26)
+
 ### Added
 - Comment Timestamps on the Progress Bar reads a video's top comments and puts a dot above the progress bar wherever people link to a moment. Hover a dot for the time, how many comments mention it and what they say, or click it to jump there. Since it reads the timestamp links YouTube already makes, comments in any language work. It's off by default. Based on [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and Ricardo Moura's [comment markers on the progress bar](https://greasyfork.org/scripts/611911).
 - Open Streams on Live Chat switches a stream's chat from Top chat to Live chat every time it loads. Top chat hides whatever YouTube guesses is spam, and Live chat shows everything. Switch back by hand and that sticks for the chat. Off by default, and the idea is EndzE's [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260).
