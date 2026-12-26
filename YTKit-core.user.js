@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Core Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.115.1
+// @version      4.115.2
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -28713,6 +28713,50 @@ void 0;
 		document.documentElement.setAttribute('data-ytkit-paid-promotion', JSON.stringify({
 			id: videoId,
 			paid: !!response.paidContentOverlay
+		}));
+	});
+	function _shortsStartSeconds(raw) {
+		var text = String(raw || '').trim();
+		if (/^\d+s?$/i.test(text)) return parseInt(text, 10);
+		var parts = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i.exec(text);
+		if (!parts || !(parts[1] || parts[2] || parts[3])) return 0;
+		return (Number(parts[1] || 0) * 3600) + (Number(parts[2] || 0) * 60) + Number(parts[3] || 0);
+	}
+	function _shortsWatchEndpoint(path) {
+		if (typeof path !== 'string' || path.indexOf('/watch?') !== 0) return null;
+		var params = new URLSearchParams(path.slice(7));
+		var videoId = params.get('v') || '';
+		if (!/^[\w-]{11}$/.test(videoId)) return null;
+		var watch = { videoId: videoId };
+		var list = params.get('list');
+		if (list && /^[\w-]+$/.test(list)) watch.playlistId = list;
+		var start = _shortsStartSeconds(params.get('t') || params.get('start'));
+		if (start > 0) watch.startTimeSeconds = start;
+		return {
+			commandMetadata: { webCommandMetadata: { url: path, webPageType: 'WEB_PAGE_TYPE_WATCH', rootVe: 3832 } },
+			watchEndpoint: watch
+		};
+	}
+	var _shortsWatchWant = '';
+	_obsRegister(['data-ytkit-shorts-watch-want'], function() {
+		var want = _bridgeGet('data-ytkit-shorts-watch-want');
+		if (!want || want === _shortsWatchWant) return;
+		_shortsWatchWant = want;
+		var text = String(want);
+		var endpoint = _shortsWatchEndpoint(text.slice(text.indexOf('|') + 1));
+		var app = document.querySelector('ytd-app');
+		if (!endpoint || !app) return;
+		try {
+			var reel = document.getElementById('shorts-player');
+			if (reel && typeof reel.pauseVideo === 'function') reel.pauseVideo();
+			var reels = document.querySelectorAll('ytd-shorts video');
+			for (var i = 0; i < reels.length; i++) reels[i].pause();
+		} catch (e) {
+		}
+		app.dispatchEvent(new CustomEvent('yt-navigate', {
+			bubbles: true,
+			composed: true,
+			detail: { endpoint: endpoint }
 		}));
 	});
 	(function installFeedPrefilter() {

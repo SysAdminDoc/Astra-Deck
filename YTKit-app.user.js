@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.115.1
+// @version      4.115.2
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -839,7 +839,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.115.1';
+	const YTKIT_VERSION = '4.115.2';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -7173,6 +7173,35 @@ const STORAGE_KEYS = Object.freeze({
 				} catch (_) {   }
 				return false;
 			},
+			_watchUrl(videoId, source, seriesList) {
+				const url = new URL(source.href);
+				const params = new URLSearchParams({ v: videoId });
+				if (seriesList) params.set('list', seriesList);
+				url.searchParams.forEach((value, key) => {
+					if (!params.has(key)) params.set(key, value);
+				});
+				url.pathname = '/watch';
+				url.search = params.toString();
+				return url;
+			},
+			_IN_APP_GRACE_MS: 1500,
+			_openInApp(videoId, target, fallback) {
+				const doc = typeof document !== 'undefined' ? document : null;
+				if (typeof publishBridgeAttribute !== 'function' || !doc?.querySelector?.('ytd-app')) return false;
+				this._inAppSeq = (this._inAppSeq || 0) + 1;
+				this._lastInAppId = videoId;
+				this._navigateStarted = false;
+				if (this._fallbackTimer) clearTimeout(this._fallbackTimer);
+				const startedAt = window.location.href;
+				this._fallbackTimer = setTimeout(() => {
+					this._fallbackTimer = null;
+					if (this._navigateStarted || window.location.href !== startedAt) return;
+					if (fallback === 'replace') window.location.replace(target.href);
+					else window.location.assign(target.href);
+				}, this._IN_APP_GRACE_MS);
+				publishBridgeAttribute('data-ytkit-shorts-watch-want', `${this._inAppSeq}|${target.pathname}${target.search}`);
+				return true;
+			},
 			init() {
 				let seriesList = '';
 				const redirectRule = () => {
@@ -7184,20 +7213,47 @@ const STORAGE_KEYS = Object.freeze({
 						return;
 					}
 					const videoId = pathname.split('/')[2];
-					if (!videoId || this._sentBackTwice(videoId, landing)) return;
-					const url = new URL(window.location.href);
-					const params = new URLSearchParams({ v: videoId });
-					if (seriesList) params.set('list', seriesList);
-					url.searchParams.forEach((value, key) => {
-						if (!params.has(key)) params.set(key, value);
-					});
-					url.pathname = '/watch';
-					url.search = params.toString();
-					window.location.replace(url.href);
+					if (!videoId) return;
+					if (videoId === this._lastInAppId && Date.now() - (this._poppedAt || 0) < 1500) {
+						this._lastInAppId = null;
+						if (typeof history !== 'undefined') history.back();
+						return;
+					}
+					if (this._sentBackTwice(videoId, landing)) return;
+					const url = this._watchUrl(videoId, window.location, seriesList);
+					if (!this._openInApp(videoId, url, 'replace')) window.location.replace(url.href);
 				};
+				this._onClick = (event) => {
+					if (event.defaultPrevented || event.button !== 0
+						|| event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+					const link = event.target?.closest?.('a[href*="/shorts/"]');
+					if (!link) return;
+					let source;
+					try { source = new URL(link.getAttribute('href'), window.location.href); }
+					catch (_) { return;   }
+					if (source.host !== new URL(window.location.href).host) return;
+					const videoId = /^\/shorts\/([\w-]{11})(?:[/?#]|$)/.exec(source.pathname)?.[1];
+					if (!videoId) return;
+					if (!this._openInApp(videoId, this._watchUrl(videoId, source, seriesList), 'assign')) return;
+					event.preventDefault();
+					event.stopImmediatePropagation();
+				};
+				this._onNavigateStart = () => { this._navigateStarted = true; };
+				this._onPop = () => { this._poppedAt = Date.now(); };
+				window.addEventListener?.('click', this._onClick, true);
+				window.addEventListener?.('popstate', this._onPop);
+				if (typeof document !== 'undefined') document.addEventListener?.('yt-navigate-start', this._onNavigateStart);
 				addNavigateRule(this.id, redirectRule);
 			},
-			destroy() { removeNavigateRule(this.id); }
+			destroy() {
+				removeNavigateRule(this.id);
+				window.removeEventListener?.('click', this._onClick, true);
+				window.removeEventListener?.('popstate', this._onPop);
+				if (typeof document !== 'undefined') document.removeEventListener?.('yt-navigate-start', this._onNavigateStart);
+				if (this._fallbackTimer) clearTimeout(this._fallbackTimer);
+				this._fallbackTimer = null;
+				this._lastInAppId = null;
+			}
 		},
 		cssFeature('disablePlayOnHover', 'Disable Hover Preview', 'Stop videos from playing when hovering over thumbnails', 'Home / Subscriptions', 'pause',
 			(globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildDisablePlayOnHoverCss && globalThis.YTKitFeatures.homeSubsCss.buildDisablePlayOnHoverCss())
