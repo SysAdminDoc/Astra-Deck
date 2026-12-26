@@ -3280,6 +3280,15 @@
   "feature_debugMode_name": {
     "message": "调试模式"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "直播聊天默认打开“热门聊天”，会隐藏 YouTube 认为是垃圾信息的消息。开启后每次加载聊天都会切换到“实时聊天”，让你看到所有消息。仍可手动切换回去。"
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "直播默认打开实时聊天"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "实时聊天, 热门聊天, 直播聊天, 所有消息"
+  },
   "feature_denseMode_desc": {
     "message": "让 Astra 自己的面板、按钮和工具栏更紧凑。YouTube 的布局不变。"
   },

@@ -66,6 +66,7 @@
   "autoExpandComments": true,
   "hideLiveChatEngagement": true,
   "premiumLiveChat": true,
+  "defaultToLiveChat": false,
   "reactionSpammer": false,
   "reactionSpammerMinIntervalMs": 500,
   "_reactionSpammerAck": false,

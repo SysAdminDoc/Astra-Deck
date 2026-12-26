@@ -3280,6 +3280,15 @@
   "feature_debugMode_name": {
     "message": "Modalità debug"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "Le chat delle dirette si aprono su «Chat principale», che nasconde i messaggi che YouTube ritiene spam. Questa opzione passa ogni chat a «Chat dal vivo» quando si carica, così vedi tutti i messaggi. Puoi sempre tornare indietro a mano."
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "Apri le dirette sulla chat dal vivo"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "chat dal vivo, chat principale, chat della diretta, tutti i messaggi"
+  },
   "feature_denseMode_desc": {
     "message": "Rende più compatti i pannelli, i pulsanti e le barre di Astra. Il layout di YouTube non cambia."
   },

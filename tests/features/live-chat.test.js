@@ -187,3 +187,50 @@ test('live chat speaks the language picked in the popup from its first draw', as
     assert.equal(failed.title, 'Reaction sender');
     assert.match(failed.warnings[0], /HTTP 404/);
 });
+
+// Open Streams on Live Chat: the chat frame picks the menu's second entry once
+// per load, whatever language the labels are in, and leaves a later manual
+// switch alone.
+test('the chat frame switches a stream from Top chat to Live chat once per load', async () => {
+    const { fakeTreeDocument, fakeNode } = require('../helpers/monolith');
+    const { createLiveChatRuntime } = require('../../extension/features/live-chat/index.js');
+    const clicks = [];
+    const entry = (name, selected) => {
+        const item = fakeNode({ tag: 'tp-yt-paper-item' });
+        item.click = () => clicks.push(name);
+        const anchor = fakeNode({ tag: 'a' });
+        if (selected) anchor.classList.add('iron-selected');
+        anchor.querySelector = (selector) => (selector === 'tp-yt-paper-item' ? item : null);
+        return anchor;
+    };
+    let items = [];
+    const doc = fakeTreeDocument((selector) => (selector === '#live-chat-view-selector-sub-menu tp-yt-paper-listbox > a.yt-simple-endpoint' ? items : null));
+    let onMutation = null;
+    const win = {
+        location: { pathname: '/live_chat' },
+        MutationObserver: class { constructor(fn) { onMutation = fn; } observe() {} disconnect() {} },
+        requestAnimationFrame: (fn) => fn(),
+        addEventListener() {},
+        removeEventListener() {}
+    };
+    const runtime = createLiveChatRuntime({
+        document: doc,
+        window: win,
+        browser: { storage: { local: { get: async () => ({ ytSuiteSettings: { defaultToLiveChat: true } }) }, onChanged: { addListener() {}, removeListener() {} } } },
+        core: {},
+        schemaApi: {},
+        injectStyle: () => fakeNode()
+    });
+    await runtime.start();
+    assert.deepEqual(clicks, [], 'nothing to pick before the menu draws');
+
+    items = [entry('top', true), entry('live', false)];
+    onMutation();
+    assert.deepEqual(clicks, ['live']);
+
+    // The user goes back to Top chat; the next redraw leaves it there.
+    items = [entry('top', true), entry('live', false)];
+    onMutation();
+    assert.deepEqual(clicks, ['live']);
+    runtime.destroy();
+});

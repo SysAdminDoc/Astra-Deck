@@ -47,8 +47,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 530 with pitch that follows speed,
     // 531 with Hide Subscribed Channels on Home,
     // 532 with Play All on Channel Tabs,
-    // 533 with Comment Timestamps on the Progress Bar.
-    assert.equal(entries.length, 533);
+    // 533 with Comment Timestamps on the Progress Bar,
+    // 534 with Open Streams on Live Chat.
+    assert.equal(entries.length, 534);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

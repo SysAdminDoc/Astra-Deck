@@ -3280,6 +3280,15 @@
   "feature_debugMode_name": {
     "message": "Modo de depuração"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "Os chats das transmissões abrem em \"Chat principal\", que esconde mensagens que o YouTube acha que são spam. Isto muda cada chat para \"Chat ao vivo\" ao carregar, para você ver todas as mensagens. Ainda dá para voltar manualmente."
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "Abrir transmissões no chat ao vivo"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "chat ao vivo, chat principal, chat da transmissão, todas as mensagens"
+  },
   "feature_denseMode_desc": {
     "message": "Deixa os painéis, botões e barras do Astra mais compactos. O layout do YouTube não muda."
   },

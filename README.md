@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.115.2` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `539` entries across `18` categories |
-| Runtime graph | `148` modules, including `55` peeled feature modules and `348` declared feature IDs |
+| Settings schema | `540` entries across `18` categories |
+| Runtime graph | `148` modules, including `55` peeled feature modules and `349` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -244,7 +244,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 
 SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Astra may reformat titles and draw the segments on the progress bar. Those changes are Astra's own, and SponsorBlock doesn't endorse them. Dislike estimates come from [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
-Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
+Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
 
 ## License
 
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 533 settings, with its default, the values it takes and which builds have it.
+Every one of the 534 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -720,12 +720,13 @@ Every one of the 533 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Live chat</strong>: 7 settings</summary>
+<summary><strong>Live chat</strong>: 8 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
 | <a id="setting-hideLiveChatEngagement"></a><strong>Hide Chat Engagement</strong><br><code>hideLiveChatEngagement</code> | Remove engagement prompts in live chat | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Live chat<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-premiumLiveChat"></a><strong>Premium Live Chat</strong><br><code>premiumLiveChat</code> | Refine live chat with a polished header, raised message rows, and a better composer. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Live chat<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-defaultToLiveChat"></a><strong>Open Streams on Live Chat</strong><br><code>defaultToLiveChat</code> | Stream chats open on Top chat, which hides messages YouTube guesses are spam. This switches each chat to Live chat when it loads so you see every message. Switching back by hand still works. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Live chat<br>Live apply + reversible teardown<br>Since <code>v4.116.0</code> |
 | <a id="setting-reactionSpammer"></a><strong>Reaction Spammer</strong><br><code>reactionSpammer</code> | Select live chat reactions and send them in a randomized loop. | Default: Off | Extension + userscript<br>GitHub-full only<br>Live chat<br>Live apply + reversible teardown<br>Store-sensitive<br>Since <code>v0.1.0</code> |
 | <a id="setting-reactionSpammerMinIntervalMs"></a><strong>Reaction spammer min interval ms</strong><br><code>reactionSpammerMinIntervalMs</code> | Sets the minimum delay between Reaction Spammer actions; runtime enforcement never allows less than 500 ms. | Default: <code>500</code><br>Range: <code>500 to 60000</code> | Extension + userscript<br>GitHub-full only<br>Live chat<br>Live apply<br>Store-sensitive<br>Since <code>v4.47.0</code> |
 | <a id="setting-hiddenChatElementsManager"></a><strong>Hide Chat Elements</strong><br><code>hiddenChatElementsManager</code> | Choose which live chat elements to hide | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Live chat<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

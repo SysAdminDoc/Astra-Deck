@@ -3280,6 +3280,15 @@
   "feature_debugMode_name": {
     "message": "デバッグモード"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "配信のチャットは「上位のチャット」で開き、YouTube がスパムと判断したメッセージが隠れます。読み込み時に各チャットを「ライブチャット」に切り替え、すべてのメッセージを表示します。手動で戻すこともできます。"
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "配信をライブチャットで開く"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "ライブチャット, 上位のチャット, 配信チャット, すべてのメッセージ"
+  },
   "feature_denseMode_desc": {
     "message": "Astra のパネル、ボタン、ツールバーをコンパクトにします。YouTube のレイアウトは変わりません。"
   },

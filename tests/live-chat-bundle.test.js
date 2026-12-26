@@ -467,7 +467,8 @@ test('live-chat module declares the complete scoped feature set', () => {
         'premiumLiveChat',
         'hiddenChatElementsManager',
         'reactionSpammer',
-        'chatKeywordFilter'
+        'chatKeywordFilter',
+        'defaultToLiveChat'
     ]);
 });
 

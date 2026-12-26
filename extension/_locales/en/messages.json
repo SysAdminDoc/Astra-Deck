@@ -3297,6 +3297,15 @@
   "feature_debugMode_name": {
     "message": "Debug Mode"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "Stream chats open on Top chat, which hides messages YouTube guesses are spam. This switches each chat to Live chat when it loads so you see every message. Switching back by hand still works."
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "Open Streams on Live Chat"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "live chat, top chat, stream chat, all messages, chat filter"
+  },
   "feature_denseMode_desc": {
     "message": "Makes Astra's own panels, buttons and toolbars more compact. YouTube's layout stays the same."
   },

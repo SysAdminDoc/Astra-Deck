@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "recordedAt": "2026-12-26",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 292,
+  "inlineOnlyFeatureIdCount": 293,
   "featureModuleCount": 55,
   "inlineOnlyFeatureIds": [
     "abLoop",
@@ -83,6 +83,7 @@
     "deArrowChannelOverridesPanel",
     "dearrowPeekButton",
     "debugMode",
+    "defaultToLiveChat",
     "denseMode",
     "diagnosticLog",
     "disableAutoplayNext",

@@ -4702,6 +4702,7 @@ const STORAGE_KEYS = Object.freeze({
             hideCommentTeaser: false,
             autoExpandComments: true,
             hideLiveChatEngagement: true,
+            defaultToLiveChat: false,
             premiumLiveChat: true,
             reactionSpammer: false,
             // v4.47.0 EI-NEW3: configurable safety floor for the
@@ -11750,6 +11751,52 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     delete message.dataset.ytkitLivechatAvatarMissing;
                     delete message.dataset.ytkitAuthorInitial;
                 });
+            }
+        },
+        {
+            // v4.116.0 - after YouTube - Default To Live Chat by EndzE
+            // (greasyfork 604260, MIT). The extension's chat frame runs
+            // features/live-chat/index.js, which does the same; this copy is
+            // for the userscript, which runs the whole monolith in that frame.
+            id: 'defaultToLiveChat',
+            name: t('feature_defaultToLiveChat_name', 'Open Streams on Live Chat'),
+            description: t('feature_defaultToLiveChat_desc', 'Stream chats open on Top chat, which hides messages YouTube guesses are spam. This switches each chat to Live chat when it loads so you see every message. Switching back by hand still works.'),
+            group: 'Live Chat',
+            icon: 'message-square',
+            _observer: null,
+            _timer: null,
+
+            // Top chat first, Live chat second, in every language and on
+            // replays; the entries carry no stable names.
+            _select() {
+                const items = document.querySelectorAll('#live-chat-view-selector-sub-menu tp-yt-paper-listbox > a.yt-simple-endpoint');
+                if (items.length < 2) return false;
+                const live = items[1];
+                const selected = live.classList.contains('iron-selected') || live.getAttribute('aria-selected') === 'true';
+                if (!selected) (live.querySelector('tp-yt-paper-item') || live).click();
+                return true;
+            },
+
+            _stop() {
+                this._observer?.disconnect();
+                this._observer = null;
+                if (this._timer) clearTimeout(this._timer);
+                this._timer = null;
+            },
+
+            init() {
+                if (!isLiveChatFrame() || this._select()) return;
+                this._observer = new MutationObserver(() => {
+                    if (this._select()) this._stop();
+                });
+                this._observer.observe(document.documentElement, { childList: true, subtree: true });
+                // A chat that never draws its menu (chat off, members only)
+                // isn't watched forever.
+                this._timer = setTimeout(() => this._stop(), 30000);
+            },
+
+            destroy() {
+                this._stop();
             }
         },
         cssFeature('hidePaidPromotionWatch', 'Hide Paid Promotion', 'Remove "paid promotion" labels on watch pages', 'Watch Page', 'dollar-sign',
@@ -38803,7 +38850,7 @@ html:not([dark]) {
         if (isLiveChatFrame()) {
             const CHAT_FEATURE_IDS = new Set([
                 'hideLiveChatEngagement', 'premiumLiveChat', 'hiddenChatElementsManager', 'reactionSpammer',
-                'chatKeywordFilter', 'hideAiSummary'
+                'chatKeywordFilter', 'hideAiSummary', 'defaultToLiveChat'
             ]);
             const chatFeatures = features.filter(f =>
                 CHAT_FEATURE_IDS.has(f.id) || CHAT_FEATURE_IDS.has(f.parentId)

@@ -13,8 +13,13 @@
         'premiumLiveChat',
         'hiddenChatElementsManager',
         'reactionSpammer',
-        'chatKeywordFilter'
+        'chatKeywordFilter',
+        'defaultToLiveChat'
     ]);
+    // The chat's Top chat / Live chat menu. Its entries carry no stable
+    // names, so the order is the handle: Top first, Live second, in every
+    // language and on replays too.
+    const CHAT_VIEW_ITEMS_SELECTOR = '#live-chat-view-selector-sub-menu tp-yt-paper-listbox > a.yt-simple-endpoint';
     const CHAT_ELEMENT_SELECTORS = Object.freeze({
         header: 'yt-live-chat-header-renderer',
         // #overflow was the three-dot button until YouTube renamed it; today's
@@ -63,6 +68,7 @@
         reactionSpammer: false,
         reactionSpammerMinIntervalMs: 500,
         chatKeywordFilter: '',
+        defaultToLiveChat: false,
         safeStoreProfile: true,
         githubFullProfile: false
     });
@@ -165,6 +171,9 @@
         let pageHideListener = null;
         let scanQueued = false;
         let reactionController = null;
+        // Live chat is picked once per chat load, so switching back to Top
+        // chat by hand sticks.
+        let liveViewSettled = false;
 
         function isChatPath() {
             return String(win.location?.pathname || '').startsWith('/live_chat');
@@ -618,9 +627,23 @@
             }
         }
 
+        // After YouTube - Default To Live Chat by EndzE (greasyfork 604260,
+        // MIT). Top chat hides messages YouTube's filter guesses are spam; Live
+        // chat shows them all.
+        function selectLiveView() {
+            if (liveViewSettled || settings.defaultToLiveChat !== true) return;
+            const items = doc.querySelectorAll?.(CHAT_VIEW_ITEMS_SELECTOR) || [];
+            if (items.length < 2) return;
+            liveViewSettled = true;
+            const live = items[1];
+            const selected = live.classList?.contains('iron-selected') || live.getAttribute?.('aria-selected') === 'true';
+            if (!selected) (live.querySelector?.('tp-yt-paper-item') || live).click?.();
+        }
+
         function scan() {
             scanQueued = false;
             if (destroyed) return;
+            selectLiveView();
             syncPremiumRoot();
             scanEngagement();
             scanPremiumMessages();

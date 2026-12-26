@@ -3280,6 +3280,15 @@
   "feature_debugMode_name": {
     "message": "Mode débogage"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "Les chats des directs s'ouvrent sur « Meilleurs messages », qui masque ce que YouTube prend pour du spam. Cette option passe chaque chat sur « Chat en direct » à son chargement pour que vous voyiez tous les messages. Vous pouvez toujours revenir en arrière à la main."
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "Ouvrir les directs sur le chat en direct"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "chat en direct, meilleurs messages, chat du direct, tous les messages"
+  },
   "feature_denseMode_desc": {
     "message": "Rend les panneaux, boutons et barres d'Astra plus compacts. La mise en page de YouTube ne change pas."
   },

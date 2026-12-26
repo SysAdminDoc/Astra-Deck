@@ -3280,6 +3280,15 @@
   "feature_debugMode_name": {
     "message": "Debug-Modus"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "Stream-Chats öffnen auf „Top-Chat“, der Nachrichten ausblendet, die YouTube für Spam hält. Das schaltet jeden Chat beim Laden auf „Live-Chat“, damit du jede Nachricht siehst. Zurückschalten per Hand geht weiterhin."
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "Streams im Live-Chat öffnen"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "Live-Chat, Top-Chat, Stream-Chat, alle Nachrichten"
+  },
   "feature_denseMode_desc": {
     "message": "Macht Astras eigene Panels, Schaltflächen und Leisten kompakter. Das Layout von YouTube bleibt gleich."
   },

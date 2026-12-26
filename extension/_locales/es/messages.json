@@ -3280,6 +3280,15 @@
   "feature_debugMode_name": {
     "message": "Modo depuración"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "Los chats de los directos se abren en «Chat destacado», que oculta los mensajes que YouTube cree que son spam. Esto cambia cada chat a «Chat en vivo» al cargarse para que veas todos los mensajes. Puedes volver a cambiarlo a mano."
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "Abrir los directos en el chat en vivo"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "chat en vivo, chat destacado, chat del directo, todos los mensajes"
+  },
   "feature_denseMode_desc": {
     "message": "Hace más compactos los paneles, botones y barras de Astra. El diseño de YouTube no cambia."
   },

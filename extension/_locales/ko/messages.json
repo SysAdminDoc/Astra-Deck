@@ -3280,6 +3280,15 @@
   "feature_debugMode_name": {
     "message": "디버그 모드"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "스트림 채팅은 '인기 채팅'으로 열리며, YouTube가 스팸으로 판단한 메시지는 숨겨집니다. 채팅이 열릴 때마다 '실시간 채팅'으로 바꿔 모든 메시지를 보여 줍니다. 직접 다시 바꿀 수도 있습니다."
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "스트림을 실시간 채팅으로 열기"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "실시간 채팅, 인기 채팅, 스트림 채팅, 모든 메시지"
+  },
   "feature_denseMode_desc": {
     "message": "Astra의 패널, 버튼, 도구 모음을 더 촘촘하게 만듭니다. YouTube 레이아웃은 그대로입니다."
   },

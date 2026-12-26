@@ -3280,6 +3280,15 @@
   "feature_debugMode_name": {
     "message": "وضع التصحيح"
   },
+  "feature_defaultToLiveChat_desc": {
+    "message": "تفتح دردشة البث على «أهم الرسائل»، وهي تخفي الرسائل التي يظن YouTube أنها مزعجة. يحوّل هذا كل دردشة إلى «الدردشة المباشرة» عند تحميلها لترى كل الرسائل. ويمكنك الرجوع يدويًا متى شئت."
+  },
+  "feature_defaultToLiveChat_name": {
+    "message": "فتح البث على الدردشة المباشرة"
+  },
+  "feature_defaultToLiveChat_search": {
+    "message": "الدردشة المباشرة, أهم الرسائل, دردشة البث, كل الرسائل"
+  },
   "feature_denseMode_desc": {
     "message": "يجعل لوحات Astra وأزراره وأشرطته أكثر إحكاماً. ويبقى تخطيط YouTube كما هو."
   },
