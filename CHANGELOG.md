@@ -11,6 +11,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Fixed
 - Clicking the toolbar icon opens the popup again. On current Chrome and Brave it came up as an empty speck about 25 pixels across, because its size was worked out from a window that hadn't grown yet. It now opens at its full 420 by 600.
 - Shorts open in the normal video player again with Remove Shorts on. Saving Remove Shorts used to switch Redirect Shorts off, though the two work together (one hides Shorts shelves, the other handles a Short you open anyway). Your next YouTube visit turns Redirect Shorts back on if that's what switched it off.
+- "Check for a fix" and the background page-rule refresh have current rules to offer again. The signed rules file on GitHub had stayed at 4.114.0, which 4.115.0 refused as older than its own.
 
 ### Docs
 - The README's settings and Theater Split screenshots show 4.115.0. The Theater Split pair now has Like, Download and the tool buttons on one row at 1440px.
