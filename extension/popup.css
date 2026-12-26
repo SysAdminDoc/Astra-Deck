@@ -54,8 +54,21 @@
   --fs-xl: 18px;
 
   --font: 'Aptos Display', 'Aptos', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'SF Pro Text', 'Inter', sans-serif;
-  --popup-shell-width: min(420px, 100vw);
-  --popup-shell-height: min(600px, 100vh);
+  /* A toolbar popup sizes itself to this document, starting every pass at
+     25x25. Viewport units there measure that 25px start, so min(420px, 100vw)
+     told Chromium the popup was 25px wide and it never grew: clicking the
+     icon showed nothing. The shell is fixed, and only a page at least 320px
+     across (popup.html in a tab or a narrow preview) follows its viewport. */
+  --popup-shell-width: 420px;
+  --popup-shell-height: 600px;
+}
+
+@media (min-width: 320px) and (max-width: 419px) {
+  :root { --popup-shell-width: 100vw; }
+}
+
+@media (min-height: 320px) and (max-height: 599px) {
+  :root { --popup-shell-height: 100vh; }
 }
 
 * { box-sizing: border-box; }
