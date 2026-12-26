@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Changed
+- Redirect Shorts switches to the normal player without reloading the page. Clicking a Short opens it in the watch player straight away, a Short you land on from a link changes over in place, and Back from it returns to the page you came from instead of bouncing back to the video. It also sidesteps YouTube sending some Shorts back to the Shorts player. The idea comes from [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083).
+
 ## [4.115.1] (2026-12-26)
 
 ### Fixed

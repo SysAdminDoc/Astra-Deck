@@ -9903,6 +9903,46 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 } catch (_) { /* reason: without storage the redirect still works, it just can't count */ }
                 return false;
             },
+            // The watch address for a Short, keeping a shared link's own
+            // parameters (t, si) and the series it was opened from.
+            _watchUrl(videoId, source, seriesList) {
+                const url = new URL(source.href);
+                const params = new URLSearchParams({ v: videoId });
+                if (seriesList) params.set('list', seriesList);
+                url.searchParams.forEach((value, key) => {
+                    if (!params.has(key)) params.set(key, value);
+                });
+                url.pathname = '/watch';
+                url.search = params.toString();
+                return url;
+            },
+            // How long YouTube gets to start its own move to the watch page
+            // before a plain page load takes over.
+            _IN_APP_GRACE_MS: 1500,
+            // Asks the page world to send YouTube's own router to the watch
+            // page, so the Short opens without a reload and YouTube's 303 from
+            // /watch back to /shorts/ never comes into it. The idea is from
+            // "YouTube Shorts to Watch" by csjune (MIT) and "Redirect YouTube
+            // Shorts" on Greasy Fork. When YouTube doesn't start moving, the
+            // address is loaded the old way: `fallback` replaces a Short the tab
+            // already shows and pushes one that was only clicked.
+            _openInApp(videoId, target, fallback) {
+                const doc = typeof document !== 'undefined' ? document : null;
+                if (typeof publishBridgeAttribute !== 'function' || !doc?.querySelector?.('ytd-app')) return false;
+                this._inAppSeq = (this._inAppSeq || 0) + 1;
+                this._lastInAppId = videoId;
+                this._navigateStarted = false;
+                if (this._fallbackTimer) clearTimeout(this._fallbackTimer);
+                const startedAt = window.location.href;
+                this._fallbackTimer = setTimeout(() => {
+                    this._fallbackTimer = null;
+                    if (this._navigateStarted || window.location.href !== startedAt) return;
+                    if (fallback === 'replace') window.location.replace(target.href);
+                    else window.location.assign(target.href);
+                }, this._IN_APP_GRACE_MS);
+                publishBridgeAttribute('data-ytkit-shorts-watch-want', `${this._inAppSeq}|${target.pathname}${target.search}`);
+                return true;
+            },
             init() {
                 // A series plays in order through its list, and an episode's own
                 // link doesn't name it. The series page it was opened from does.
@@ -9916,20 +9956,52 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         return;
                     }
                     const videoId = pathname.split('/')[2];
-                    if (!videoId || this._sentBackTwice(videoId, landing)) return;
-                    const url = new URL(window.location.href);
-                    const params = new URLSearchParams({ v: videoId });
-                    if (seriesList) params.set('list', seriesList);
-                    url.searchParams.forEach((value, key) => {
-                        if (!params.has(key)) params.set(key, value);
-                    });
-                    url.pathname = '/watch';
-                    url.search = params.toString();
-                    window.location.replace(url.href);
+                    if (!videoId) return;
+                    // Back from the watch page lands on the Short it replaced.
+                    // Redirecting that again would trap Back, so it steps over it.
+                    if (videoId === this._lastInAppId && Date.now() - (this._poppedAt || 0) < 1500) {
+                        this._lastInAppId = null;
+                        if (typeof history !== 'undefined') history.back();
+                        return;
+                    }
+                    if (this._sentBackTwice(videoId, landing)) return;
+                    const url = this._watchUrl(videoId, window.location, seriesList);
+                    if (!this._openInApp(videoId, url, 'replace')) window.location.replace(url.href);
                 };
+                // A click on a Short goes straight to the watch page, before
+                // YouTube opens the Shorts player. Clicks with a modifier key
+                // open a tab, which the rule above then redirects.
+                this._onClick = (event) => {
+                    if (event.defaultPrevented || event.button !== 0
+                        || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    const link = event.target?.closest?.('a[href*="/shorts/"]');
+                    if (!link) return;
+                    let source;
+                    try { source = new URL(link.getAttribute('href'), window.location.href); }
+                    catch (_) { return; /* reason: an unparsable link is left to the browser */ }
+                    if (source.host !== new URL(window.location.href).host) return;
+                    const videoId = /^\/shorts\/([\w-]{11})(?:[/?#]|$)/.exec(source.pathname)?.[1];
+                    if (!videoId) return;
+                    if (!this._openInApp(videoId, this._watchUrl(videoId, source, seriesList), 'assign')) return;
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                };
+                this._onNavigateStart = () => { this._navigateStarted = true; };
+                this._onPop = () => { this._poppedAt = Date.now(); };
+                window.addEventListener?.('click', this._onClick, true);
+                window.addEventListener?.('popstate', this._onPop);
+                if (typeof document !== 'undefined') document.addEventListener?.('yt-navigate-start', this._onNavigateStart);
                 addNavigateRule(this.id, redirectRule);
             },
-            destroy() { removeNavigateRule(this.id); }
+            destroy() {
+                removeNavigateRule(this.id);
+                window.removeEventListener?.('click', this._onClick, true);
+                window.removeEventListener?.('popstate', this._onPop);
+                if (typeof document !== 'undefined') document.removeEventListener?.('yt-navigate-start', this._onNavigateStart);
+                if (this._fallbackTimer) clearTimeout(this._fallbackTimer);
+                this._fallbackTimer = null;
+                this._lastInAppId = null;
+            }
         },
         cssFeature('disablePlayOnHover', 'Disable Hover Preview', 'Stop videos from playing when hovering over thumbnails', 'Home / Subscriptions', 'pause',
             (globalThis.YTKitFeatures && globalThis.YTKitFeatures.homeSubsCss && globalThis.YTKitFeatures.homeSubsCss.buildDisablePlayOnHoverCss && globalThis.YTKitFeatures.homeSubsCss.buildDisablePlayOnHoverCss())

@@ -220,6 +220,116 @@ test('Redirect Shorts releases its rule on teardown', () => {
     assert.equal(session.navigateRules.has('redirectShorts'), false);
 });
 
+// With the page-world bridge there, a Short opens through YouTube's own router
+// (checked live on 2026-12-26: a click made no page load, a landing one, and
+// Back from the watch page returned to the page before the Short).
+function inAppSession() {
+    const timers = [];
+    const wants = [];
+    const replaced = [];
+    const assigned = [];
+    const listeners = new Map();
+    const docListeners = new Map();
+    const location = {
+        href: 'https://www.youtube.com/',
+        pathname: '/',
+        replace: (url) => replaced.push(url),
+        assign: (url) => assigned.push(url),
+    };
+    const navigateRules = new Map();
+    let back = 0;
+    const feature = loadFeature('redirectShorts', {
+        window: {
+            location,
+            addEventListener: (type, fn) => listeners.set(type, fn),
+            removeEventListener: (type) => listeners.delete(type),
+        },
+        document: {
+            querySelector: (selector) => (selector === 'ytd-app' ? {} : null),
+            addEventListener: (type, fn) => docListeners.set(type, fn),
+            removeEventListener: (type) => docListeners.delete(type),
+        },
+        history: { back: () => { back += 1; } },
+        location,
+        URL,
+        URLSearchParams,
+        performance: { timeOrigin: Date.now() },
+        sessionStorage: null,
+        setTimeout: (fn) => { timers.push(fn); return timers.length; },
+        clearTimeout: () => {},
+        publishBridgeAttribute: (name, value) => wants.push([name, value]),
+        addNavigateRule: (id, rule) => navigateRules.set(id, rule),
+        removeNavigateRule: (id) => navigateRules.delete(id),
+    });
+    feature.init();
+    const goTo = (path) => {
+        const url = new URL(path, 'https://www.youtube.com');
+        location.href = url.href;
+        location.pathname = url.pathname;
+    };
+    return {
+        wants, replaced, assigned, timers, listeners, docListeners, feature,
+        get back() { return back; },
+        go(path) { goTo(path); navigateRules.get('redirectShorts')(); },
+        goTo,
+        click(href, extra = {}) {
+            const event = {
+                button: 0, defaultPrevented: false, prevented: false, stopped: false,
+                target: { closest: (selector) => (selector.includes('/shorts/') ? { getAttribute: () => href } : null) },
+                preventDefault() { this.prevented = true; },
+                stopImmediatePropagation() { this.stopped = true; },
+                ...extra,
+            };
+            listeners.get('click')(event);
+            return event;
+        },
+    };
+}
+
+test('a Short the tab lands on opens in the watch player without a reload', () => {
+    const page = inAppSession();
+    page.go('/shorts/XGK5rHmUVi0?t=5');
+    assert.deepEqual(page.wants, [['data-ytkit-shorts-watch-want', '1|/watch?v=XGK5rHmUVi0&t=5']]);
+    assert.equal(page.replaced.length, 0, 'no page load while YouTube gets its chance');
+    page.docListeners.get('yt-navigate-start')();
+    page.timers.forEach((fn) => fn());
+    assert.equal(page.replaced.length, 0, 'YouTube started moving, so nothing is loaded over it');
+});
+
+test('when YouTube never starts moving, the Short is loaded the old way', () => {
+    const page = inAppSession();
+    page.go('/shorts/XGK5rHmUVi0');
+    page.timers.forEach((fn) => fn());
+    assert.deepEqual(page.replaced, ['https://www.youtube.com/watch?v=XGK5rHmUVi0']);
+});
+
+test('a click on a Short goes to the watch page instead of the Shorts player', () => {
+    const page = inAppSession();
+    page.go('/@YouTube/shorts');
+    const event = page.click('/shorts/XGK5rHmUVi0');
+    assert.ok(event.prevented && event.stopped, 'YouTube never sees the click');
+    assert.deepEqual(page.wants, [['data-ytkit-shorts-watch-want', '1|/watch?v=XGK5rHmUVi0']]);
+    page.timers.forEach((fn) => fn());
+    assert.deepEqual(page.assigned, ['https://www.youtube.com/watch?v=XGK5rHmUVi0'],
+        'a click YouTube ignored still opens the video, as a new history entry');
+    for (const extra of [{ ctrlKey: true }, { button: 1 }, { defaultPrevented: true }]) {
+        assert.equal(page.click('/shorts/XGK5rHmUVi0', extra).prevented, false, JSON.stringify(extra));
+    }
+    assert.equal(page.click('https://example.com/shorts/XGK5rHmUVi0').prevented, false, 'another site is left alone');
+});
+
+test('Back from the watch page steps over the Short it replaced', () => {
+    const page = inAppSession();
+    page.go('/shorts/XGK5rHmUVi0');
+    page.goTo('/watch?v=XGK5rHmUVi0');
+    page.listeners.get('popstate')();
+    page.go('/shorts/XGK5rHmUVi0');
+    assert.equal(page.back, 1);
+    assert.equal(page.wants.length, 1, 'no second redirect to trap Back');
+    page.go('/shorts/XGK5rHmUVi0');
+    assert.equal(page.wants.length, 2, 'opening it again later still redirects');
+});
+
 // ── Shorts Player Controls ──────────────────────────────────────────────────
 
 const REEL_VIDEO = { tag: 'video', ancestors: [{ tag: 'ytd-reel-video-renderer' }] };

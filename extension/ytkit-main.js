@@ -316,6 +316,59 @@
         }));
     });
 
+    // Redirect Shorts asks for the watch page here, because YouTube's router
+    // only takes a navigate event from its own world. The Short then opens in
+    // the normal player without a page load, so YouTube's 303 from /watch back
+    // to /shorts/ never happens. The want is `<seq>|/watch?v=<id>...` and comes
+    // only through the sealed channel; the address is checked again here.
+    function _shortsStartSeconds(raw) {
+        var text = String(raw || '').trim();
+        if (/^\d+s?$/i.test(text)) return parseInt(text, 10);
+        var parts = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i.exec(text);
+        if (!parts || !(parts[1] || parts[2] || parts[3])) return 0;
+        return (Number(parts[1] || 0) * 3600) + (Number(parts[2] || 0) * 60) + Number(parts[3] || 0);
+    }
+    function _shortsWatchEndpoint(path) {
+        if (typeof path !== 'string' || path.indexOf('/watch?') !== 0) return null;
+        var params = new URLSearchParams(path.slice(7));
+        var videoId = params.get('v') || '';
+        if (!/^[\w-]{11}$/.test(videoId)) return null;
+        var watch = { videoId: videoId };
+        var list = params.get('list');
+        if (list && /^[\w-]+$/.test(list)) watch.playlistId = list;
+        var start = _shortsStartSeconds(params.get('t') || params.get('start'));
+        if (start > 0) watch.startTimeSeconds = start;
+        return {
+            commandMetadata: { webCommandMetadata: { url: path, webPageType: 'WEB_PAGE_TYPE_WATCH', rootVe: 3832 } },
+            watchEndpoint: watch
+        };
+    }
+    var _shortsWatchWant = '';
+    _obsRegister(['data-ytkit-shorts-watch-want'], function() {
+        var want = _bridgeGet('data-ytkit-shorts-watch-want');
+        if (!want || want === _shortsWatchWant) return;
+        _shortsWatchWant = want;
+        var text = String(want);
+        var endpoint = _shortsWatchEndpoint(text.slice(text.indexOf('|') + 1));
+        var app = document.querySelector('ytd-app');
+        if (!endpoint || !app) return;
+        // The Short keeps playing under the new page until YouTube tears it
+        // down, so it stops first.
+        try {
+            var reel = document.getElementById('shorts-player');
+            if (reel && typeof reel.pauseVideo === 'function') reel.pauseVideo();
+            var reels = document.querySelectorAll('ytd-shorts video');
+            for (var i = 0; i < reels.length; i++) reels[i].pause();
+        } catch (e) {
+            // reason: a Short that won't pause still gives way to the watch page
+        }
+        app.dispatchEvent(new CustomEvent('yt-navigate', {
+            bubbles: true,
+            composed: true,
+            detail: { endpoint: endpoint }
+        }));
+    });
+
     // ──────────────────────────────────────────────────────────────────
     // Feature: pre-render feed filter (data-ytkit-feed-prefilter)
     // ──────────────────────────────────────────────────────────────────
