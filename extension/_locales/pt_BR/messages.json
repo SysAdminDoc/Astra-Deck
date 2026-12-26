@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "Fechar"
   },
+  "closeDashboard": {
+    "message": "Fechar painel"
+  },
   "codecAuto": {
     "message": "Automático (o YouTube decide)"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "Player de vídeo"
+  },
+  "spCloseAria": {
+    "message": "Fechar o painel"
   },
   "spContextChecking": {
     "message": "Verificando a guia"

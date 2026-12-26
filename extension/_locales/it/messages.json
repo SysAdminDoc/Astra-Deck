@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "Chiudi"
   },
+  "closeDashboard": {
+    "message": "Chiudi pannello"
+  },
   "codecAuto": {
     "message": "Auto (decide YouTube)"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "Player video"
+  },
+  "spCloseAria": {
+    "message": "Chiudi il pannello"
   },
   "spContextChecking": {
     "message": "Controllo scheda"

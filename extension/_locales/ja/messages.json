@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "閉じる"
   },
+  "closeDashboard": {
+    "message": "ダッシュボードを閉じる"
+  },
   "codecAuto": {
     "message": "自動 (YouTube が選択)"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "動画プレーヤー"
+  },
+  "spCloseAria": {
+    "message": "ダッシュボードを閉じる"
   },
   "spContextChecking": {
     "message": "タブを確認中"

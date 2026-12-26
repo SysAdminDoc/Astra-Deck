@@ -1161,6 +1161,28 @@ installConnectivityWatch();
     }
 })();
 
+// Close control. Brave's sidebar can host this panel with no close button
+// of its own, and nothing else in the panel closed it. Chromium 141+ has
+// sidePanel.close(); the panel is the global one, so it closes by window.
+// window.close() is the fallback for older builds and for a close() that
+// does nothing, and Firefox's sidebar has sidebarAction.close().
+async function closeDashboard() {
+    try {
+        if (typeof ext?.sidePanel?.close === 'function') {
+            const win = await ext.windows?.getCurrent?.();
+            if (Number.isInteger(win?.id)) await ext.sidePanel.close({ windowId: win.id });
+        } else if (typeof ext?.sidebarAction?.close === 'function') {
+            await ext.sidebarAction.close();
+            return;
+        }
+    } catch (error) {
+        console.warn('[Astra Deck side panel] sidePanel.close failed, closing the page instead:', error);
+    }
+    window.close();
+}
+
+$('#sp-close')?.addEventListener('click', () => { void closeDashboard(); });
+
 // Boot: resolve the locale override first so every rendered string —
 // including the cached quick-settings schema labels — reflects the
 // user's language, then localize the static markup and set <html

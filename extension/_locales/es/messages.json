@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "Cerrar"
   },
+  "closeDashboard": {
+    "message": "Cerrar panel"
+  },
   "codecAuto": {
     "message": "Automático (decide YouTube)"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "Reproductor de vídeo"
+  },
+  "spCloseAria": {
+    "message": "Cerrar el panel"
   },
   "spContextChecking": {
     "message": "Comprobando pestaña"

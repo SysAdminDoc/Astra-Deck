@@ -96,6 +96,8 @@ button {
   align-items: center;
   gap: 10px;
   padding: 12px;
+  /* Room for the close button pinned to the corner. */
+  padding-inline-end: 48px;
   background:
     linear-gradient(180deg, rgba(8, 9, 12, 0.98), rgba(8, 9, 12, 0.92)),
     var(--bg);
@@ -185,6 +187,35 @@ button {
 
 .sp-version {
   padding: 0 7px;
+}
+
+.sp-close {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 12px;
+  width: 26px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sp-close:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+.sp-close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-color: var(--accent-border);
 }
 
 .sp-version:empty,
@@ -1029,6 +1060,7 @@ button {
   .sp-search-clear,
   .sp-empty-action,
   .sp-refresh-btn,
+  .sp-close,
   .sp-context-chip,
   .sp-version {
     forced-color-adjust: none;
@@ -1065,6 +1097,7 @@ button {
   .sp-search-clear:focus-visible,
   .sp-empty-action:focus-visible,
   .sp-refresh-btn:focus-visible,
+  .sp-close:focus-visible,
   .sp-skip-link:focus {
     outline: 2px solid Highlight;
     outline-offset: 2px;
@@ -1234,6 +1267,10 @@ body[data-loading="true"] .sp-settings-list:empty::before {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     padding-block: 14px;
+  }
+
+  .sp-close {
+    top: 18px;
   }
 
   .sp-brand {

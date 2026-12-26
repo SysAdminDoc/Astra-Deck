@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "Закрыть"
   },
+  "closeDashboard": {
+    "message": "Закрыть панель"
+  },
   "codecAuto": {
     "message": "Авто (решает YouTube)"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "Видеоплеер"
+  },
+  "spCloseAria": {
+    "message": "Закрыть панель"
   },
   "spContextChecking": {
     "message": "Проверка вкладки"

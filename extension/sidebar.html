@@ -27,6 +27,11 @@
       <span class="sp-context-chip" id="sp-context-chip" data-state="idle" role="status" aria-live="polite" data-i18n="spContextChecking">Checking tab</span>
       <span class="sp-version" id="sp-version" data-i18n-attr-aria-label="spVersionAria" aria-label="Extension version"></span>
     </div>
+    <!-- Brave's sidebar can show an extension panel with no close control
+         of its own, which left this panel open for good. -->
+    <button type="button" class="sp-close" id="sp-close" data-i18n-attr-aria-label="spCloseAria" aria-label="Close the dashboard" data-i18n-attr-title="spCloseAria" title="Close the dashboard">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
   </header>
 
     <!-- Connectivity banner. A dedicated top-level surface because the health

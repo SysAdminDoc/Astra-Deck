@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "关闭"
   },
+  "closeDashboard": {
+    "message": "关闭仪表盘"
+  },
   "codecAuto": {
     "message": "自动（由 YouTube 决定）"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "视频播放器"
+  },
+  "spCloseAria": {
+    "message": "关闭仪表盘"
   },
   "spContextChecking": {
     "message": "正在检查标签页"

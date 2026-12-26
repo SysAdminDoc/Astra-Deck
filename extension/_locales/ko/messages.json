@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "닫기"
   },
+  "closeDashboard": {
+    "message": "대시보드 닫기"
+  },
   "codecAuto": {
     "message": "자동 (YouTube가 결정)"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "동영상 플레이어"
+  },
+  "spCloseAria": {
+    "message": "대시보드 닫기"
   },
   "spContextChecking": {
     "message": "탭 확인 중"

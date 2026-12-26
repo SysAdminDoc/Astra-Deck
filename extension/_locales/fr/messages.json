@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "Fermer"
   },
+  "closeDashboard": {
+    "message": "Fermer le tableau de bord"
+  },
   "codecAuto": {
     "message": "Auto (YouTube décide)"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "Lecteur vidéo"
+  },
+  "spCloseAria": {
+    "message": "Fermer le tableau de bord"
   },
   "spContextChecking": {
     "message": "Vérification de l'onglet"

@@ -356,3 +356,47 @@ test('every locale carries the four new state keys, actually translated', () => 
         }
     }
 });
+
+// ── the close control ───────────────────────────────────────────────────────
+//
+// Brave's sidebar can show this panel with no close button of its own, which
+// left it open for good. The header X closes it by window, and window.close()
+// catches a build without sidePanel.close() or one where it throws.
+
+function closeUnder(ext) {
+    const calls = [];
+    const api = loadDeclarationsFrom(sidepanelJs, ['closeDashboard'], {
+        ext,
+        window: { close: () => calls.push('window.close') },
+        console: { warn: () => calls.push('warn') }
+    });
+    return { closeDashboard: api.closeDashboard, calls };
+}
+
+test('the header X closes the dashboard by window, and falls back to window.close()', async () => {
+    const closed = [];
+    const chromium = closeUnder({
+        windows: { getCurrent: async () => ({ id: 7 }) },
+        sidePanel: { close: async (options) => { closed.push(options.windowId); } }
+    });
+    await chromium.closeDashboard();
+    assert.deepEqual(closed, [7]);
+    assert.deepEqual(chromium.calls, ['window.close']);
+
+    const broken = closeUnder({
+        windows: { getCurrent: async () => ({ id: 7 }) },
+        sidePanel: { close: async () => { throw new Error('No active side panel'); } }
+    });
+    await broken.closeDashboard();
+    assert.deepEqual(broken.calls, ['warn', 'window.close']);
+
+    let sidebarClosed = false;
+    const firefox = closeUnder({ sidebarAction: { close: async () => { sidebarClosed = true; } } });
+    await firefox.closeDashboard();
+    assert.equal(sidebarClosed, true);
+    assert.deepEqual(firefox.calls, []);
+
+    assert.match(sidepanelHtml, /id="sp-close"[^>]*data-i18n-attr-aria-label="spCloseAria"/);
+    assert.match(sidebarHtml, /id="sp-close"/, 'the Firefox sidebar is regenerated with the X');
+    assert.equal(typeof enMessages.spCloseAria?.message, 'string');
+});

@@ -5572,13 +5572,45 @@ function installWheelScrolling() {
             ? sidePanelApi['open'].bind(sidePanelApi)
             : null;
         if (openSidePanel) {
+            // The button closes the dashboard when it is already open in this
+            // window. Brave's sidebar can show the panel with no close control
+            // of its own, so this and the panel's own X are the ways out.
+            const closeSidePanel = typeof sidePanelApi['close'] === 'function'
+                ? sidePanelApi['close'].bind(sidePanelApi)
+                : null;
+            let panelWindowId = null;
+            const showPanelState = (windowId) => {
+                panelWindowId = windowId;
+                const key = windowId === null ? 'openDashboard' : 'closeDashboard';
+                openSidePanelBtn.setAttribute('data-i18n', key);
+                openSidePanelBtn.textContent = windowId === null ? t('openDashboard', 'Dashboard') : t('closeDashboard', 'Close dashboard');
+            };
+            if (closeSidePanel && typeof ext?.runtime?.getContexts === 'function') {
+                callExtensionApi(ext?.windows, 'getCurrent')
+                    .then(async (win) => {
+                        if (!Number.isInteger(win?.id)) return;
+                        // A global panel's context reports windowId -1, so a
+                        // windowIds filter never matches it. Any open panel
+                        // counts; closing by this window is a no-op elsewhere.
+                        const contexts = await ext.runtime.getContexts({ contextTypes: ['SIDE_PANEL'] });
+                        if (Array.isArray(contexts) && contexts.length) showPanelState(win.id);
+                    })
+                    .catch((error) => console.warn('[Astra Deck popup] Could not tell whether the dashboard is open:', error));
+            }
             openSidePanelBtn.addEventListener('click', async () => {
                 if (openSidePanelBtn.disabled) return;
                 openSidePanelBtn.disabled = true;
                 openSidePanelBtn.setAttribute('aria-busy', 'true');
                 try {
+                    if (panelWindowId !== null && closeSidePanel) {
+                        await closeSidePanel({ windowId: panelWindowId });
+                        window.close();
+                        return;
+                    }
                     const [tab] = await callExtensionApi(ext?.tabs, 'query', { active: true, lastFocusedWindow: true });
-                    await openSidePanel({ tabId: tab?.id });
+                    // The panel is the global one, so it opens (and later
+                    // closes) by window rather than as a tab's own panel.
+                    await openSidePanel(Number.isInteger(tab?.windowId) ? { windowId: tab.windowId } : { tabId: tab?.id });
                     window.close();
                 } catch (err) {
                     showStatus(failureText('open-dashboard', err, 'statusOpenDashboardFail', 'Could not open dashboard'), 'error', 3000);

@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "Schließen"
   },
+  "closeDashboard": {
+    "message": "Dashboard schließen"
+  },
   "codecAuto": {
     "message": "Auto (YouTube entscheidet)"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "Video-Player"
+  },
+  "spCloseAria": {
+    "message": "Dashboard schließen"
   },
   "spContextChecking": {
     "message": "Tab wird geprüft"

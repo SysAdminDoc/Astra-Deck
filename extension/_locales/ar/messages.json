@@ -711,6 +711,9 @@
   "closeBtnAria": {
     "message": "إغلاق"
   },
+  "closeDashboard": {
+    "message": "إغلاق لوحة المعلومات"
+  },
   "codecAuto": {
     "message": "تلقائي (يقرّره YouTube)"
   },
@@ -8473,6 +8476,9 @@
   },
   "spCategory_watch_player": {
     "message": "مشغّل الفيديو"
+  },
+  "spCloseAria": {
+    "message": "إغلاق لوحة المعلومات"
   },
   "spContextChecking": {
     "message": "جارٍ فحص علامة التبويب"

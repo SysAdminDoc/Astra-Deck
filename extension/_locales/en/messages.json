@@ -712,6 +712,9 @@
   "closeBtnAria": {
     "message": "Close"
   },
+  "closeDashboard": {
+    "message": "Close dashboard"
+  },
   "codecAuto": {
     "message": "Auto (YouTube decides)"
   },
@@ -8535,6 +8538,9 @@
   },
   "spCategory_watch_player": {
     "message": "Video Player"
+  },
+  "spCloseAria": {
+    "message": "Close the dashboard"
   },
   "spContextChecking": {
     "message": "Checking tab"
