@@ -5297,7 +5297,7 @@ const STORAGE_KEYS = Object.freeze({
         },
 
         // Settings versioning and migration
-        SETTINGS_VERSION: 14,
+        SETTINGS_VERSION: 15,
 
         _migrations: {
             // v1 -> v2: Renamed/restructured settings in 2.1.2
@@ -5454,6 +5454,14 @@ const STORAGE_KEYS = Object.freeze({
                     if (String(s[key] ?? '') !== '' && String(s[key]) !== String(value)) s[id] = true;
                 }
                 if (s.preferDescriptiveAudio) s.audioTrackLanguage = true;
+                return s;
+            },
+            // v14 -> v15: Remove Shorts listed Redirect Shorts as a conflict,
+            // so saving Remove Shorts switched Redirect off and Shorts opened
+            // in the Shorts player again. They work together now, and a
+            // profile left in the state that conflict wrote gets Redirect back.
+            15: (s) => {
+                if (s.redirectShorts === false && s.removeAllShorts !== false) s.redirectShorts = true;
                 return s;
             },
         },

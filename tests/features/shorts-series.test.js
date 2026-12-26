@@ -382,3 +382,33 @@ test('turning it off hands the player back and stops listening', () => {
     assert.equal(player.video.loop, true, 'a torn-down feature leaves the next Short alone');
     assert.equal(player.video.controls, false);
 });
+
+// ── Remove Shorts and Redirect Shorts together ──────────────────────────────
+
+test('saving Remove Shorts leaves Redirect Shorts on, and migration 15 turns back on what the old conflict switched off', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const { findBalancedObjectLiteral } = require('../../scripts/catalog-utils');
+    const schema = require('../../extension/core/settings-schema');
+    const read = (...parts) => fs.readFileSync(path.join(__dirname, '..', '..', ...parts), 'utf8');
+
+    const saved = schema.resolveSettingConflicts({ removeAllShorts: true, redirectShorts: true }, 'removeAllShorts');
+    assert.deepEqual(saved.switchedOff, []);
+
+    const manager = Function('isPlainObject', 'isSafeObjectKey', 'RETIRED_SETTING_KEYS', 'DiagnosticLog', 'DebugManager',
+        `"use strict"; return (${findBalancedObjectLiteral(read('extension', 'ytkit.js'), 'const settingsManager =')});`
+    )((value) => !!value && typeof value === 'object', () => true, new Set(), { record() {} }, { log() {} });
+    const popup = Function('RETIRED_SETTING_KEYS',
+        `"use strict"; return (${findBalancedObjectLiteral(read('extension', 'popup.js'), 'const SETTINGS_IMPORT_MIGRATIONS =')});`
+    )(new Set());
+    const lanes = {
+        page: (bag) => manager._migrate({ _settingsVersion: 14, ...bag }),
+        popup: (bag) => popup[15]({ ...bag }),
+    };
+    for (const [lane, migrate] of Object.entries(lanes)) {
+        assert.equal(migrate({ removeAllShorts: true, redirectShorts: false }).redirectShorts, true, `${lane}: the conflict's leftover`);
+        assert.equal(migrate({ redirectShorts: false }).redirectShorts, true, `${lane}: Remove Shorts on by default`);
+        assert.equal(migrate({ removeAllShorts: false, redirectShorts: false }).redirectShorts, false, `${lane}: both turned off stays off`);
+        assert.equal(migrate({}).redirectShorts, undefined, `${lane}: an untouched profile keeps the default`);
+    }
+});

@@ -1256,7 +1256,6 @@ const SETTING_CONFLICTS = Object.freeze({
     listFeedLayout: Object.freeze({ conflicts: Object.freeze(['videosPerRow']), reason: 'Row feed layout and fixed grid columns cannot control the same cards' }),
     videosPerRow: Object.freeze({ conflicts: Object.freeze(['listFeedLayout']), reason: 'Fixed grid columns and row feed layout cannot control the same cards' }),
     hideSidebar: Object.freeze({ conflicts: Object.freeze(['hiddenChatElementsManager', 'hiddenGuideElementsManager']), reason: 'Sidebar hidden removes chat access and makes per-Guide-item hiding moot' }),
-    removeAllShorts: Object.freeze({ conflicts: Object.freeze(['redirectShorts']), reason: 'Removed shorts cannot be redirected' }),
     persistentSpeed: Object.freeze({ conflicts: Object.freeze(['perChannelSpeed']), reason: 'Global speed overrides per-channel speed' }),
     perChannelSpeed: Object.freeze({ conflicts: Object.freeze(['persistentSpeed']), reason: 'Per-channel speed overrides global speed' }),
     // forceH264 silently overrides codecSelector via _syncMainWorldCodec():
@@ -1280,6 +1279,11 @@ const SETTING_CONFLICTS = Object.freeze({
     //     fire on the same media element without competing.
     //   • popOutPlayer sets __ytkit_videoPopped; pipButton and
     //     fullscreenOnDoubleClick check it before activating.
+    //   • removeAllShorts hides Shorts shelves on the pages its sub-switches
+    //     name, and redirectShorts acts on a Short that is opened anyway (a
+    //     channel's Shorts tab, a shared link). Both are on by default. The
+    //     old pair switched Redirect off whenever Remove Shorts was saved,
+    //     and settings migration 15 turns it back on.
     //   • hideEndCards is a *sub-feature* of hideVideoEndContent (see
     //     `{ isSubFeature: true, parentId: 'hideVideoEndContent' }` on the
     //     hideEndCards definition), redundant when the parent is on, never

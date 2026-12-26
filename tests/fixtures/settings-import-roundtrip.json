@@ -279,6 +279,21 @@
         "safeUnknownKey": "custom-v13"
       },
       "absent": []
+    },
+    {
+      "schemaVersion": 14,
+      "settings": {
+        "_settingsVersion": 14,
+        "removeAllShorts": true,
+        "redirectShorts": false,
+        "safeUnknownKey": "custom-v14"
+      },
+      "expected": {
+        "removeAllShorts": true,
+        "redirectShorts": true,
+        "safeUnknownKey": "custom-v14"
+      },
+      "absent": []
     }
   ]
 }

@@ -3664,7 +3664,7 @@ const STORAGE_KEYS = Object.freeze({
 			restoreNativeYouTubeUi: true,
 			cleanUiPreset: false,
 		},
-		SETTINGS_VERSION: 14,
+		SETTINGS_VERSION: 15,
 		_migrations: {
 			2: (s) => {
 				return s;
@@ -3750,6 +3750,10 @@ const STORAGE_KEYS = Object.freeze({
 					if (String(s[key] ?? '') !== '' && String(s[key]) !== String(value)) s[id] = true;
 				}
 				if (s.preferDescriptiveAudio) s.audioTrackLanguage = true;
+				return s;
+			},
+			15: (s) => {
+				if (s.redirectShorts === false && s.removeAllShorts !== false) s.redirectShorts = true;
 				return s;
 			},
 		},

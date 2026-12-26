@@ -910,8 +910,12 @@ test('v4.47.0 CONFLICT_MAP pins the documented mutually-exclusive pairs', () => 
     // Asymmetric / one-direction pairs.
     assert.ok(SETTING_CONFLICTS.hideSidebar.conflicts.includes('hiddenChatElementsManager'),
         'hideSidebar -> hiddenChatElementsManager conflict must remain');
-    assert.ok(SETTING_CONFLICTS.removeAllShorts.conflicts.includes('redirectShorts'),
-        'removeAllShorts -> redirectShorts conflict must remain');
+    // Remove Shorts hides shelves and Redirect Shorts handles a Short that is
+    // opened anyway; the old pair switched Redirect off on every save.
+    assert.ok(!SETTING_CONFLICTS.removeAllShorts && !SETTING_CONFLICTS.redirectShorts,
+        'Remove Shorts and Redirect Shorts must not conflict');
+    assert.match(mapSrc, /removeAllShorts hides Shorts shelves/,
+        'comment explaining Remove Shorts / Redirect Shorts cooperation must remain');
 
     // The cooperative-pair comment block must remain so future readers see
     // why these pairs aren't conflicts. Removing the comments without

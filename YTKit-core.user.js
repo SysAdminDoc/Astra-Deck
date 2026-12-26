@@ -15286,7 +15286,6 @@ const SETTING_CONFLICTS = Object.freeze({
 	listFeedLayout: Object.freeze({ conflicts: Object.freeze(['videosPerRow']), reason: 'Row feed layout and fixed grid columns cannot control the same cards' }),
 	videosPerRow: Object.freeze({ conflicts: Object.freeze(['listFeedLayout']), reason: 'Fixed grid columns and row feed layout cannot control the same cards' }),
 	hideSidebar: Object.freeze({ conflicts: Object.freeze(['hiddenChatElementsManager', 'hiddenGuideElementsManager']), reason: 'Sidebar hidden removes chat access and makes per-Guide-item hiding moot' }),
-	removeAllShorts: Object.freeze({ conflicts: Object.freeze(['redirectShorts']), reason: 'Removed shorts cannot be redirected' }),
 	persistentSpeed: Object.freeze({ conflicts: Object.freeze(['perChannelSpeed']), reason: 'Global speed overrides per-channel speed' }),
 	perChannelSpeed: Object.freeze({ conflicts: Object.freeze(['persistentSpeed']), reason: 'Per-channel speed overrides global speed' }),
 	forceH264: Object.freeze({ conflicts: Object.freeze(['codecSelector']), reason: 'forceH264 silently overrides codecSelector, so it is disabled for predictability' }),
