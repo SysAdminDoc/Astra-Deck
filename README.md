@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.115.2` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `542` entries across `18` categories |
+| Settings schema | `543` entries across `18` categories |
 | Runtime graph | `148` modules, including `55` peeled feature modules and `351` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -244,7 +244,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 
 SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Astra may reformat titles and draw the segments on the progress bar. Those changes are Astra's own, and SponsorBlock doesn't endorse them. Dislike estimates come from [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
-Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
+Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. Hide Shorts Remix Button follows [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798). The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
 
 ## License
 
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 536 settings, with its default, the values it takes and which builds have it.
+Every one of the 537 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -349,7 +349,7 @@ Every one of the 536 settings, with its default, the values it takes and which b
 </details>
 
 <details data-settings-section="shorts-controls">
-<summary><strong>Shorts controls</strong>: 16 settings</summary>
+<summary><strong>Shorts controls</strong>: 17 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -365,6 +365,7 @@ Every one of the 536 settings, with its default, the values it takes and which b
 | <a id="setting-shortsAutoAdvance"></a><strong>Shorts Auto-Advance</strong><br><code>shortsAutoAdvance</code> | Stop Shorts from looping and scroll to the next Short automatically when one finishes | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
 | <a id="setting-stopShortsLooping"></a><strong>Stop Shorts Looping</strong><br><code>stopShortsLooping</code> | Pause Shorts on their final frame instead of looping, while keeping manual replay and Shorts Auto-Advance working. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.113.0</code> |
 | <a id="setting-hideShortsShopStickers"></a><strong>Hide Shorts Shop Stickers</strong><br><code>hideShortsShopStickers</code> | Hide Shop stickers, disclosure tags, and product cards overlaid on YouTube Shorts. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.113.0</code> |
+| <a id="setting-hideShortsRemix"></a><strong>Hide Shorts Remix Button</strong><br><code>hideShortsRemix</code> | Removes the Remix button from the buttons beside a Short. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.116.0</code> |
 | <a id="setting-shortsAsRegularVideo"></a><strong>Shorts Player Controls</strong><br><code>shortsAsRegularVideo</code> | Adds normal playback controls and a seek bar to Shorts, and stops them from looping. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-shortsDailyLimitMin"></a><strong>Shorts Daily Limit</strong><br><code>shortsDailyLimitMin</code> | Maximum minutes of Shorts playback per local day. Set to 0 to disable. | Default: <code>0</code><br>Range: <code>0 to 1440</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.51.1</code> |
 | <a id="setting-shortsDailyLimitMode"></a><strong>Shorts Limit Action</strong><br><code>shortsDailyLimitMode</code> | Choose whether reaching the limit blocks Shorts or offers five-minute snoozes. | Default: <code>hard</code><br>Values: <code>hard</code>, <code>snooze</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.51.1</code> |

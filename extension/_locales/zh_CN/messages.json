@@ -4170,6 +4170,15 @@
   "feature_hideShortsOnHome_search": {
     "message": "首页短视频, 首页 Shorts 栏, 首页短视频"
   },
+  "feature_hideShortsRemix_desc": {
+    "message": "从 Shorts 旁边的按钮中移除混剪按钮。"
+  },
+  "feature_hideShortsRemix_name": {
+    "message": "隐藏 Shorts 的混剪按钮"
+  },
+  "feature_hideShortsRemix_search": {
+    "message": "混剪, 混剪按钮, Shorts 按钮"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "隐藏覆盖在 YouTube Shorts 上的商店贴纸、推广披露标签和商品卡片。"
   },

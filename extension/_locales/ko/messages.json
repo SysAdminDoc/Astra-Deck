@@ -4170,6 +4170,15 @@
   "feature_hideShortsOnHome_search": {
     "message": "홈 쇼츠, 홈 쇼츠 줄, 짧은 동영상"
   },
+  "feature_hideShortsRemix_desc": {
+    "message": "Shorts 옆에 있는 버튼에서 리믹스 버튼을 없앱니다."
+  },
+  "feature_hideShortsRemix_name": {
+    "message": "Shorts 리믹스 버튼 숨기기"
+  },
+  "feature_hideShortsRemix_search": {
+    "message": "리믹스, 리믹스 버튼, Shorts 버튼"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "YouTube Shorts 위에 표시되는 쇼핑 스티커, 광고 표시 태그 및 제품 카드를 숨깁니다."
   },

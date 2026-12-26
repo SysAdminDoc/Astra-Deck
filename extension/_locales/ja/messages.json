@@ -4170,6 +4170,15 @@
   "feature_hideShortsOnHome_search": {
     "message": "ホームのショート, ホームのショート棚, 短い動画"
   },
+  "feature_hideShortsRemix_desc": {
+    "message": "ショート動画の横に並ぶボタンからリミックスボタンを取り除きます。"
+  },
+  "feature_hideShortsRemix_name": {
+    "message": "ショートのリミックスボタンを非表示"
+  },
+  "feature_hideShortsRemix_search": {
+    "message": "リミックス, リミックスボタン, ショートのボタン"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "YouTube ショート上に重ねて表示されるショップステッカーや商品カードを非表示にします。"
   },

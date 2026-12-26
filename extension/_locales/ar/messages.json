@@ -4170,6 +4170,15 @@
   "feature_hideShortsOnHome_search": {
     "message": "شورتس الصفحة الرئيسية, صف Shorts في الرئيسية, فيديوهات قصيرة"
   },
+  "feature_hideShortsRemix_desc": {
+    "message": "يزيل زر الريمكس من الأزرار بجانب مقطع Shorts."
+  },
+  "feature_hideShortsRemix_name": {
+    "message": "إخفاء زر الريمكس في Shorts"
+  },
+  "feature_hideShortsRemix_search": {
+    "message": "ريمكس, زر الريمكس, أزرار Shorts"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "إخفاء ملصقات المتجر وعلامات الإفصاح وبطاقات المنتجات المعروضة فوق YouTube Shorts."
   },

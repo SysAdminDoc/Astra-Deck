@@ -42,8 +42,8 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Hide Subscribed Channels on Home 537,
     // Play All on Channel Tabs 538,
     // Comment Timestamps on the Progress Bar 539, Open Streams on Live Chat 540,
-    // Vocal Remover 541, Speed Through Silence 542.
-    assert.equal(facts.schemaEntries, 542);
+    // Vocal Remover 541, Speed Through Silence 542, Hide Shorts Remix 543.
+    assert.equal(facts.schemaEntries, 543);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -98,7 +98,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`542` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`543` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

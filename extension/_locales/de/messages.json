@@ -4170,6 +4170,15 @@
   "feature_hideShortsOnHome_search": {
     "message": "Shorts auf der Startseite, Shorts-Regal Startseite, Kurzvideos auf der Startseite"
   },
+  "feature_hideShortsRemix_desc": {
+    "message": "Entfernt die Remix-Schaltfläche aus den Schaltflächen neben einem Short."
+  },
+  "feature_hideShortsRemix_name": {
+    "message": "Remix-Schaltfläche in Shorts ausblenden"
+  },
+  "feature_hideShortsRemix_search": {
+    "message": "Remix, Remix-Taste, Shorts-Schaltflächen"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Blendet Shop-Sticker, Hinweistags und Produktkarten aus, die über YouTube Shorts eingeblendet werden."
   },

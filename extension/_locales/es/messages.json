@@ -4170,6 +4170,15 @@
   "feature_hideShortsOnHome_search": {
     "message": "Shorts en Inicio, fila de Shorts en Inicio, vídeos cortos en portada"
   },
+  "feature_hideShortsRemix_desc": {
+    "message": "Quita el botón Remix de los botones que aparecen junto a un Short."
+  },
+  "feature_hideShortsRemix_name": {
+    "message": "Ocultar el botón Remix de Shorts"
+  },
+  "feature_hideShortsRemix_search": {
+    "message": "remix, botón remix, botones de Shorts"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Oculta los stickers de Shop, avisos comerciales y tarjetas de productos superpuestas en YouTube Shorts."
   },

@@ -4170,6 +4170,15 @@
   "feature_hideShortsOnHome_search": {
     "message": "шортсы на главной, ряд Shorts на главной, короткие видео"
   },
+  "feature_hideShortsRemix_desc": {
+    "message": "Убирает кнопку «Ремикс» из кнопок рядом с роликом Shorts."
+  },
+  "feature_hideShortsRemix_name": {
+    "message": "Скрыть кнопку «Ремикс» в Shorts"
+  },
+  "feature_hideShortsRemix_search": {
+    "message": "ремикс, кнопка ремикс, кнопки Shorts"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Скрывает стикеры Shop, рекламные метки и карточки товаров поверх YouTube Shorts."
   },

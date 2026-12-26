@@ -4170,6 +4170,15 @@
   "feature_hideShortsOnHome_search": {
     "message": "Shorts nella home, fila Shorts home, video brevi nella home"
   },
+  "feature_hideShortsRemix_desc": {
+    "message": "Toglie il pulsante Remix dai pulsanti accanto a uno Short."
+  },
+  "feature_hideShortsRemix_name": {
+    "message": "Nascondi il pulsante Remix degli Shorts"
+  },
+  "feature_hideShortsRemix_search": {
+    "message": "remix, pulsante remix, pulsanti degli Shorts"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Nasconde adesivi Shop, etichette promozionali e schede prodotto sovrapposte agli YouTube Shorts."
   },

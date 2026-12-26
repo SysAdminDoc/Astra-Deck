@@ -4818,6 +4818,7 @@ const STORAGE_KEYS = Object.freeze({
             shortsSpeedControl: false,
             shortsAutoAdvance: false,
             stopShortsLooping: false,
+            hideShortsRemix: false,
             hideShortsShopStickers: false,
             fullscreenScroll: false,
             skipAutoCaptions: false,
@@ -26419,6 +26420,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'eye-off',
             pages: [PageTypes.SHORTS]
         }),
+        // v4.116.0 - after YouTube Hide Shorts Remix (greasyfork 612798, AGPL,
+        // idea only). The button's label is translated, so the Remix icon's
+        // path is the handle.
+        cssFeature('hideShortsRemix', 'Hide Shorts Remix Button', 'Removes the Remix button from the buttons beside a Short.', 'Content', 'eye-off',
+            'reel-action-bar-view-model button-view-model:has(path[d^="M10.564 1.095a11 11 0 00-9.189"])'),
 
         // ── Theme Accent Color ──
         {

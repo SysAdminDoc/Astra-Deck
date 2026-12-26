@@ -11,6 +11,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Open Streams on Live Chat (off by default) switches a stream's chat from Top chat to Live chat each time it loads. Top chat hides messages YouTube guesses are spam, so you only see all of them on Live chat. Switching back by hand still sticks for that chat. The idea comes from [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE.
 - Speed Through Silence (off by default) plays the quiet stretches of a video at double your speed, up to 4x, and goes back to your speed as soon as someone talks. Pick a speed yourself while it's sped up and yours stays. It skips live streams, ads, and paused or muted videos, and it can't be on together with Heatmap Smart Speed since both set the speed. The idea comes from [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder.
 - Vocal Remover (off by default) takes the lead vocal out of most stereo songs for karaoke. It cancels what sits in the middle of the mix and keeps the bass. The idea comes from [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule.
+- Hide Shorts Remix Button (off by default) takes the Remix button out of the row of buttons beside a Short. It finds the button by its icon, so it works whatever language YouTube is in. The idea comes from [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798).
 
 ## [4.115.2] (2026-12-26)
 

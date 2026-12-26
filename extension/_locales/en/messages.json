@@ -4189,6 +4189,15 @@
   "feature_hideShortsOnHome_search": {
     "message": "home shorts, shorts shelf home, short videos on the front page"
   },
+  "feature_hideShortsRemix_desc": {
+    "message": "Removes the Remix button from the buttons beside a Short."
+  },
+  "feature_hideShortsRemix_name": {
+    "message": "Hide Shorts Remix Button"
+  },
+  "feature_hideShortsRemix_search": {
+    "message": "remix, remix button, shorts buttons, action bar"
+  },
   "feature_hideShortsShopStickers_desc": {
     "message": "Hide Shop stickers, disclosure tags, and product cards overlaid on YouTube Shorts."
   },

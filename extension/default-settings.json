@@ -187,6 +187,7 @@
   "shortsAutoAdvance": false,
   "stopShortsLooping": false,
   "hideShortsShopStickers": false,
+  "hideShortsRemix": false,
   "fullscreenScroll": false,
   "skipAutoCaptions": false,
   "captionTiming": false,

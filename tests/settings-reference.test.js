@@ -49,8 +49,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 532 with Play All on Channel Tabs,
     // 533 with Comment Timestamps on the Progress Bar,
     // 534 with Open Streams on Live Chat,
-    // 536 with Vocal Remover and Speed Through Silence.
-    assert.equal(entries.length, 536);
+    // 536 with Vocal Remover and Speed Through Silence,
+    // 537 with Hide Shorts Remix.
+    assert.equal(entries.length, 537);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);
@@ -91,7 +92,7 @@ test('README reference collects every Shorts setting in one named section', () =
     const end = block.indexOf('</details>', start);
     assert.ok(start > -1 && end > start, 'the generated reference needs a named Shorts section');
     const shortsSection = block.slice(start, end);
-    assert.match(shortsSection, /<strong>Shorts controls<\/strong>: 16 settings/);
+    assert.match(shortsSection, /<strong>Shorts controls<\/strong>: 17 settings/);
     for (const key of SHORTS_SETTING_KEYS) {
         assert.match(shortsSection, new RegExp(`id="setting-${key}"`),
             `${key} must be inside the Shorts controls section`);
