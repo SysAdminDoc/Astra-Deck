@@ -695,6 +695,8 @@ const SETTINGS_SCHEMA = Object.freeze([
     Object.freeze({ key: "audioNormalization", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
     Object.freeze({ key: "audioAutoGain", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
     Object.freeze({ key: "audioHighPass", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
+    Object.freeze({ key: "audioVocalRemover", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.116.0" }),
+    Object.freeze({ key: "speedThroughSilence", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.116.0" }),
     Object.freeze({ key: "audioParametricEq", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
     Object.freeze({ key: "audioEqLowGainDb", category: "playback-audio", type: "number", defaultValue: 0, min: -12, max: 12, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
     Object.freeze({ key: "audioEqMidGainDb", category: "playback-audio", type: "number", defaultValue: 0, min: -12, max: 12, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
@@ -1259,6 +1261,8 @@ const SETTING_CONFLICTS = Object.freeze({
     videosPerRow: Object.freeze({ conflicts: Object.freeze(['listFeedLayout']), reason: 'Fixed grid columns and row feed layout cannot control the same cards' }),
     hideSidebar: Object.freeze({ conflicts: Object.freeze(['hiddenChatElementsManager', 'hiddenGuideElementsManager']), reason: 'Sidebar hidden removes chat access and makes per-Guide-item hiding moot' }),
     persistentSpeed: Object.freeze({ conflicts: Object.freeze(['perChannelSpeed']), reason: 'Global speed overrides per-channel speed' }),
+    speedThroughSilence: Object.freeze({ conflicts: Object.freeze(['heatmapSmartSpeed']), reason: 'Both change the playback rate on their own and would undo each other' }),
+    heatmapSmartSpeed: Object.freeze({ conflicts: Object.freeze(['speedThroughSilence']), reason: 'Both change the playback rate on their own and would undo each other' }),
     perChannelSpeed: Object.freeze({ conflicts: Object.freeze(['persistentSpeed']), reason: 'Per-channel speed overrides global speed' }),
     // forceH264 silently overrides codecSelector via _syncMainWorldCodec():
     // codecSelector=AV1 still plays H.264 with no UI feedback. codecSelector is

@@ -2578,6 +2578,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "Bevorzugte Audiospursprache"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "Blendet für Karaoke den Leadgesang aus, indem es entfernt, was in der Mitte einer Stereomischung liegt, und behält den Bass. Funktioniert bei den meisten Stereo-Musikstücken. Bei einem Mono-Upload bleibt nur der Bass übrig."
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "Gesang entfernen"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "Karaoke, Gesang entfernen, Instrumental, Stimme ausblenden"
+  },
   "feature_autoClosePopups_desc": {
     "message": "Schließt automatisch Cookie-Banner, Umfragen und andere YouTube-Popups"
   },
@@ -5279,6 +5288,15 @@
   },
   "feature_speedStep_name": {
     "message": "Geschwindigkeitsschrittweite"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "Spielt die stillen Stellen eines Videos mit doppelter Geschwindigkeit ab und kehrt zu deinem Tempo zurück, sobald wieder jemand spricht. Praktisch für Vorlesungen und Vorträge. Livestreams und Werbung bleiben unberührt."
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "Stille schneller abspielen"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "Stille überspringen, Pausen beschleunigen, Vorlesungen, Wiedergabegeschwindigkeit"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "Der Server, von dem SponsorBlock und DeArrow ihre Daten holen. Wähle einen anderen aus der Liste, wenn der erste langsam ist oder ausfällt."

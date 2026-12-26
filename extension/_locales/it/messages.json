@@ -2578,6 +2578,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "Lingua traccia audio preferita"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "Toglie la voce principale per il karaoke eliminando ciò che sta al centro di un mix stereo, e mantiene i bassi. Funziona con quasi tutta la musica stereo. Su un video mono restano solo i bassi."
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "Rimozione della voce"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "karaoke, togliere la voce, strumentale, silenziare il cantante"
+  },
   "feature_autoClosePopups_desc": {
     "message": "Chiude automaticamente il consenso dei cookie, i sondaggi e altri popup di YouTube"
   },
@@ -5279,6 +5288,15 @@
   },
   "feature_speedStep_name": {
     "message": "Incremento velocità"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "Riproduce i tratti silenziosi di un video al doppio della tua velocità e torna alla tua velocità appena qualcuno riprende a parlare. Utile per lezioni e conferenze. Non tocca le dirette né gli annunci."
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "Accelera i silenzi"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "salta i silenzi, accelera le pause, lezioni, velocità di riproduzione"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "Il server da cui SponsorBlock e DeArrow prendono i dati. Scegline un altro dall'elenco se il primo è lento o non risponde."

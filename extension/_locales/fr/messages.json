@@ -2578,6 +2578,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "Langue de piste audio préférée"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "Retire la voix principale pour le karaoké en supprimant ce qui se trouve au centre d'un mixage stéréo, tout en gardant les basses. Fonctionne avec la plupart des musiques en stéréo. Sur une vidéo mono, il ne reste que les basses."
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "Suppression de la voix"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "karaoké, enlever la voix, instrumental, couper le chanteur"
+  },
   "feature_autoClosePopups_desc": {
     "message": "Ferme automatiquement les bannières de cookies, les sondages et autres popups YouTube"
   },
@@ -5279,6 +5288,15 @@
   },
   "feature_speedStep_name": {
     "message": "Pas de vitesse"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "Lit les passages silencieux d'une vidéo au double de votre vitesse et revient à votre vitesse dès que quelqu'un reparle. Pratique pour les cours et les conférences. Les directs et les publicités ne sont pas touchés."
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "Accélérer les silences"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "sauter les silences, accélérer les pauses, cours, vitesse de lecture"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "Le serveur où SponsorBlock et DeArrow prennent leurs données. Choisissez-en un autre dans la liste si le premier est lent ou en panne."

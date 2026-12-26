@@ -2589,6 +2589,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "Preferred Audio Track Language"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "Cancels the lead vocal for karaoke by removing what sits in the middle of a stereo mix, and keeps the bass. Works on most stereo music. On a mono upload only the bass is left."
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "Vocal Remover"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "karaoke, remove vocals, instrumental, mute singer, voice cancel"
+  },
   "feature_autoClosePopups_desc": {
     "message": "Automatically dismisses cookie consent, survey prompts, and other YouTube popups"
   },
@@ -5300,6 +5309,15 @@
   },
   "feature_speedStep_name": {
     "message": "Speed Step Amount"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "Plays the quiet stretches of a video at double your speed and drops back to your speed the moment someone talks again. Handy for lectures and talks. It leaves live streams and ads alone."
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "Speed Through Silence"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "skip silence, silence speed, lectures, playback speed, dead air"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "The server SponsorBlock and DeArrow get their data from. Pick another one from the list if the first is slow or down."

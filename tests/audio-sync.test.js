@@ -19,6 +19,7 @@ function bootstrapAudioBridge() {
     const windowListeners = new Map();
     const pendingTimers = [];
     const audioContexts = [];
+    let analyserLevel = 0.05;
     let currentVideo = makeVideo('video-1');
 
     function addListener(registry, type, callback) {
@@ -35,8 +36,9 @@ function bootstrapAudioBridge() {
             kind,
             connections: [],
             disconnected: false,
-            connect(target) {
+            connect(target, output) {
                 this.connections.push(target);
+                if (output !== undefined) (this.outputs || (this.outputs = [])).push([output, target]);
                 this.disconnected = false;
                 return target;
             },
@@ -48,11 +50,19 @@ function bootstrapAudioBridge() {
     }
 
     function makeVideo(id) {
+        const listeners = new Map();
         return {
             id,
+            playbackRate: 1,
+            volume: 1,
+            paused: false,
+            muted: false,
+            seeking: false,
+            duration: 600,
             classList: { contains: (name) => name === 'html5-main-video' },
-            addEventListener() {},
-            removeEventListener() {}
+            addEventListener(type, fn) { addListener(listeners, type, fn); },
+            removeEventListener(type, fn) { listeners.set(type, (listeners.get(type) || []).filter((entry) => entry !== fn)); },
+            setRate(rate) { this.playbackRate = rate; emit(listeners, 'ratechange'); }
         };
     }
 
@@ -115,9 +125,15 @@ function bootstrapAudioBridge() {
             node.fftSize = 2048;
             node.smoothingTimeConstant = 0;
             node.getFloatTimeDomainData = (buffer) => {
-                for (let index = 0; index < buffer.length; index++) buffer[index] = 0.05;
+                for (let index = 0; index < buffer.length; index++) buffer[index] = analyserLevel;
             };
             this.analysers.push(node);
+            return node;
+        }
+
+        createChannelSplitter(channels) {
+            const node = makeNode('splitter');
+            node.channels = channels;
             return node;
         }
 
@@ -275,6 +291,16 @@ function bootstrapAudioBridge() {
         setEqBand(band, value) {
             bridge.publish(`data-ytkit-audio-eq-${band}`, String(value));
         },
+        get video() { return currentVideo; },
+        setLevel(value) { analyserLevel = value; },
+        setVocalRemover(enabled) {
+            if (enabled) bridge.publish('data-ytkit-audio-vocal-remover', '1');
+            else bridge.clear('data-ytkit-audio-vocal-remover');
+        },
+        setSilenceSpeed(enabled) {
+            if (enabled) bridge.publish('data-ytkit-audio-silence-speed', '1');
+            else bridge.clear('data-ytkit-audio-silence-speed');
+        },
         tickAutoGain() {
             for (const callback of intervalCallbacks.values()) callback();
         },
@@ -409,4 +435,73 @@ test('parametric EQ inserts three bands, updates live, and bypasses them when di
         'live EQ toggles must not recreate the media source');
     assert.equal(highPass.connections[0], low,
         're-enabling EQ must restore the three-band route');
+});
+
+test('Vocal Remover routes left minus right, keeps the lows, and goes back to a straight input when off', () => {
+    const bridge = bootstrapAudioBridge();
+    bridge.setVocalRemover(true);
+    const ctx = bridge.audioContexts[0];
+    const source = ctx.sources[0];
+    const splitter = source.connections.find((node) => node.kind === 'splitter');
+    assert.ok(splitter, 'the source feeds the channel splitter');
+    const bass = source.connections.find((node) => node.kind === 'highpass' && node.type === 'lowpass');
+    assert.ok(bass, 'the untouched mix also feeds the bass low-pass');
+    assert.equal(bass.frequency.value, 120);
+    const [[leftOut, sum], [rightOut, invert]] = splitter.outputs;
+    assert.equal(leftOut, 0);
+    assert.equal(rightOut, 1);
+    assert.equal(invert.gain.value, -1, 'the right channel is inverted');
+    assert.ok(invert.connections.includes(sum), 'left and inverted right meet in one node');
+    assert.equal(sum.gain.value, 0.5, 'half the difference keeps the sides at their own level');
+    const out = sum.connections[0];
+    assert.ok(bass.connections.includes(out), 'the lows rejoin after the cancellation');
+    assert.equal(out.connections.length, 1, 'the vocal stage feeds the rest of the chain once');
+
+    bridge.setVocalRemover(false);
+    assert.ok(!source.connections.some((node) => node.kind === 'splitter'), 'switched off, the splitter is out of the path');
+});
+
+test('Speed Through Silence doubles the rate in quiet stretches and gives the user their rate back', () => {
+    const bridge = bootstrapAudioBridge();
+    bridge.setSilenceSpeed(true);
+    const video = bridge.video;
+    video.playbackRate = 1.25;
+
+    bridge.setLevel(0.001);
+    bridge.tickAutoGain();
+    bridge.tickAutoGain();
+    assert.equal(video.playbackRate, 1.25, 'a short gap is not a quiet stretch');
+    bridge.tickAutoGain();
+    assert.equal(video.playbackRate, 2.5);
+
+    bridge.setLevel(0.05);
+    bridge.tickAutoGain();
+    assert.equal(video.playbackRate, 1.25, 'sound brings the user rate straight back');
+
+    // The user picks a speed while it's sped up: theirs stays.
+    bridge.setLevel(0.001);
+    for (let i = 0; i < 3; i++) bridge.tickAutoGain();
+    assert.equal(video.playbackRate, 2.5);
+    video.setRate(1.75);
+    bridge.setLevel(0.05);
+    bridge.tickAutoGain();
+    assert.equal(video.playbackRate, 1.75);
+
+    // A quiet slider isn't silence, and a muted video is left alone.
+    video.volume = 0.1;
+    bridge.setLevel(0.005);
+    for (let i = 0; i < 3; i++) bridge.tickAutoGain();
+    assert.equal(video.playbackRate, 1.75);
+    video.volume = 1;
+    video.muted = true;
+    bridge.setLevel(0.001);
+    for (let i = 0; i < 3; i++) bridge.tickAutoGain();
+    assert.equal(video.playbackRate, 1.75);
+
+    // Switching it off mid-stretch restores the rate it set.
+    video.muted = false;
+    for (let i = 0; i < 3; i++) bridge.tickAutoGain();
+    assert.equal(video.playbackRate, 3.5);
+    bridge.setSilenceSpeed(false);
+    assert.equal(video.playbackRate, 1.75);
 });

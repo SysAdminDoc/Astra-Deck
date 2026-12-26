@@ -2578,6 +2578,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "首选音轨语言"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "去掉立体声混音中间的声音来消除主唱，适合卡拉 OK，并保留低音。适用于大多数立体声音乐。单声道视频只会剩下低音。"
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "人声消除"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "卡拉OK, 消除人声, 伴奏, 去掉歌声"
+  },
   "feature_autoClosePopups_desc": {
     "message": "自动关闭 Cookie 同意、调查问卷等 YouTube 弹窗"
   },
@@ -5279,6 +5288,15 @@
   },
   "feature_speedStep_name": {
     "message": "速度步进量"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "以你所选速度的两倍播放视频中安静的片段，一有人说话就立刻恢复原速。适合讲座和演讲。不会改动直播和广告。"
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "加速跳过静音"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "跳过静音, 加速静音, 讲座, 播放速度"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "SponsorBlock 和 DeArrow 获取数据的服务器。如果第一个很慢或无法访问，请从列表中选择另一个。"

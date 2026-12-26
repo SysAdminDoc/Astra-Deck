@@ -5042,6 +5042,8 @@ const STORAGE_KEYS = Object.freeze({
             volumeBoostLevel: 2,
             audioNormalization: false,
             audioAutoGain: false,
+            speedThroughSilence: false,
+            audioVocalRemover: false,
             audioHighPass: false,
             audioParametricEq: false,
             audioEqLowGainDb: 0,
@@ -28226,6 +28228,53 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             destroy() {
                 this._remove();
                 removeNavigateRule('audioHighPass');
+            }
+        },
+
+        // ── Vocal Remover ──
+        // v4.116.0 - after Youtube HTML5 Karaoke by heyqule (greasyfork
+        // 423603, GPL, idea only). The cancellation runs in ytkit-main.js.
+        {
+            id: 'audioVocalRemover',
+            name: t('feature_audioVocalRemover_name', 'Vocal Remover'),
+            description: t('feature_audioVocalRemover_desc', 'Cancels the lead vocal for karaoke by removing what sits in the middle of a stereo mix, and keeps the bass. Works on most stereo music. On a mono upload only the bass is left.'),
+            group: 'Video Player',
+            icon: 'mic-off',
+            _apply() {
+                publishBridgeAttribute('data-ytkit-audio-vocal-remover', '1');
+            },
+            init() {
+                this._apply();
+                this._navRule = () => this._apply();
+                addNavigateRule(this.id, this._navRule);
+            },
+            destroy() {
+                clearBridgeAttribute('data-ytkit-audio-vocal-remover');
+                removeNavigateRule(this.id);
+            }
+        },
+
+        // ── Speed Through Silence ──
+        // v4.116.0 - after YouTubeTempo by Hasan Beder (greasyfork 542866,
+        // GPL, idea only). The level is read in ytkit-main.js, where the
+        // audio graph lives.
+        {
+            id: 'speedThroughSilence',
+            name: t('feature_speedThroughSilence_name', 'Speed Through Silence'),
+            description: t('feature_speedThroughSilence_desc', 'Plays the quiet stretches of a video at double your speed and drops back to your speed the moment someone talks again. Handy for lectures and talks. It leaves live streams and ads alone.'),
+            group: 'Video Player',
+            icon: 'gauge',
+            _apply() {
+                publishBridgeAttribute('data-ytkit-audio-silence-speed', '1');
+            },
+            init() {
+                this._apply();
+                this._navRule = () => this._apply();
+                addNavigateRule(this.id, this._navRule);
+            },
+            destroy() {
+                clearBridgeAttribute('data-ytkit-audio-silence-speed');
+                removeNavigateRule(this.id);
             }
         },
 

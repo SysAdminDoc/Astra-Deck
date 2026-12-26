@@ -2534,8 +2534,9 @@
     // volume boost, audio normalization, auto-gain, high-pass, and sync offset). createMediaElementSource is
     // one-shot per element — multiple AudioContexts competing for the
     // same <video> would throw InvalidStateError. The shared graph is:
-    //   source → monoMerge → compressor → highPass → [3-band EQ] → analyser → autoGain → pan → boostGain → delay → destination
-    // Each node passes through when its feature is disabled.
+    //   source → [vocal remover] → monoMerge → compressor → highPass → [3-band EQ] → analyser → autoGain → pan → boostGain → delay → destination
+    // Each node passes through when its feature is disabled. Speed Through
+    // Silence adds no node: it reads the analyser and sets the video's rate.
 (function() {
     'use strict';
     var AC = typeof AudioContext !== 'undefined' ? AudioContext
@@ -2568,6 +2569,33 @@
     var EQ_HIGH_FREQUENCY_HZ = 8000;
     var EQ_Q = 1;
     var AUDIO_EQ_GAIN_LIMIT_DB = 12;
+    // Vocal Remover. After Youtube HTML5 Karaoke by heyqule (greasyfork
+    // 423603, GPL, idea only). Lead vocals sit dead center in most stereo
+    // mixes, so left minus right cancels them. The kick and bass sit there
+    // too, so the lows of the untouched mix go back in.
+    var _vocalRemoverEnabled = false;
+    var VOCAL_BASS_KEEP_HZ = 120;
+    var _vocalSplitter = null;
+    var _vocalInvert = null;
+    var _vocalSum = null;
+    var _vocalBass = null;
+    var _vocalOut = null;
+    // Speed Through Silence. After YouTubeTempo by Hasan Beder (greasyfork
+    // 542866, GPL, idea only). Quiet for a quarter second doubles the rate
+    // (4x at most) and the first sound puts the user's rate back. The level
+    // is divided by the player volume so a quiet slider isn't read as silence.
+    var _silenceEnabled = false;
+    var _silenceTimer = null;
+    var _silenceSamples = null;
+    var _silenceQuietMs = 0;
+    var _silenceVideo = null;
+    var _silenceBaseRate = null;
+    var _silenceAppliedRate = null;
+    var SILENCE_INTERVAL_MS = 100;
+    var SILENCE_ENTER_MS = 250;
+    var SILENCE_QUIET_LEVEL = 0.008;
+    var SILENCE_LOUD_LEVEL = 0.012;
+    var SILENCE_MAX_RATE = 4;
     var _audioSyncAttr = 'data-ytkit-audio-sync-offset';
     var _audioAutoGainAttr = 'data-ytkit-audio-auto-gain';
     var _audioHighPassAttr = 'data-ytkit-audio-high-pass';
@@ -2651,7 +2679,7 @@
     function isActive() {
         return _monoEnabled || _boostGain > 1.001 || _normalizeEnabled
             || _autoGainEnabled || _highPassEnabled
-            || _audioEqEnabled
+            || _audioEqEnabled || _vocalRemoverEnabled || _silenceEnabled
             || Math.abs(_panValue) > 0.001 || _audioSyncOffsetMs > 0;
     }
 
@@ -2736,7 +2764,6 @@
             _autoGainNode = ctx.createGain();
             _panNode = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
             _gainNode = ctx.createGain();
-            _source.connect(_monoMerge);
             _monoMerge.connect(_compressor);
             _delayNode = typeof ctx.createDelay === 'function'
                 ? ctx.createDelay(0.5)
@@ -2753,8 +2780,56 @@
         try { node.disconnect(); } catch (e) { /* reason: node may already be disconnected */ }
     }
 
+    // Built the first time the Vocal Remover is on, so a graph without it
+    // carries no extra nodes.
+    function ensureVocalNodes() {
+        if (_vocalSplitter || !_ctx || typeof _ctx.createChannelSplitter !== 'function') return;
+        _vocalSplitter = _ctx.createChannelSplitter(2);
+        _vocalInvert = _ctx.createGain();
+        _vocalInvert.gain.value = -1;
+        // Half of left minus right: the sides come out at their own level
+        // rather than doubled.
+        _vocalSum = _ctx.createGain();
+        _vocalSum.gain.value = 0.5;
+        _vocalOut = _ctx.createGain();
+        _vocalBass = typeof _ctx.createBiquadFilter === 'function'
+            ? _ctx.createBiquadFilter()
+            : null;
+        if (_vocalBass) {
+            _vocalBass.type = 'lowpass';
+            _vocalBass.frequency.value = VOCAL_BASS_KEEP_HZ;
+        }
+    }
+
+    function routeInput() {
+        if (!_source || !_monoMerge) return;
+        if (_vocalRemoverEnabled) ensureVocalNodes();
+        disconnectNode(_source);
+        disconnectNode(_vocalSplitter);
+        disconnectNode(_vocalInvert);
+        disconnectNode(_vocalSum);
+        disconnectNode(_vocalBass);
+        disconnectNode(_vocalOut);
+        if (_vocalRemoverEnabled && _vocalSplitter && _vocalInvert && _vocalSum && _vocalOut) {
+            // left - right, on both channels once it meets the stereo lows.
+            _source.connect(_vocalSplitter);
+            _vocalSplitter.connect(_vocalSum, 0);
+            _vocalSplitter.connect(_vocalInvert, 1);
+            _vocalInvert.connect(_vocalSum);
+            _vocalSum.connect(_vocalOut);
+            if (_vocalBass) {
+                _source.connect(_vocalBass);
+                _vocalBass.connect(_vocalOut);
+            }
+            _vocalOut.connect(_monoMerge);
+            return;
+        }
+        _source.connect(_monoMerge);
+    }
+
     function routeGraph() {
         if (!_compressor || !_autoGainNode || !_gainNode) return;
+        routeInput();
 
         // Rebuild only the in-context connections. The media source and
         // AudioContext stay cached, so live toggles cannot create duplicate
@@ -2857,6 +2932,113 @@
         }
         routeGraph();
         syncAutoGainMeter();
+        syncSilenceMeter();
+    }
+
+    function restoreSilenceRate() {
+        var video = _silenceVideo;
+        var base = _silenceBaseRate;
+        var applied = _silenceAppliedRate;
+        _silenceBaseRate = null;
+        _silenceAppliedRate = null;
+        _silenceQuietMs = 0;
+        // Only a rate this feature set goes back; one somebody else set since
+        // is theirs.
+        if (video && base !== null && video.playbackRate === applied) {
+            try { video.playbackRate = base; } catch (e) { /* reason: the element may be gone */ }
+        }
+    }
+
+    function onSilenceRateChange() {
+        if (_silenceBaseRate === null || !_silenceVideo) return;
+        // The speed menu or another feature changed the rate while sped up.
+        if (_silenceVideo.playbackRate !== _silenceAppliedRate) {
+            _silenceBaseRate = null;
+            _silenceAppliedRate = null;
+            _silenceQuietMs = 0;
+        }
+    }
+
+    function bindSilenceVideo(video) {
+        if (video === _silenceVideo) return;
+        restoreSilenceRate();
+        if (_silenceVideo) _silenceVideo.removeEventListener('ratechange', onSilenceRateChange);
+        _silenceVideo = video || null;
+        if (_silenceVideo) _silenceVideo.addEventListener('ratechange', onSilenceRateChange);
+    }
+
+    function silenceTick() {
+        var video = _connectedVideo;
+        bindSilenceVideo(video);
+        if (!_silenceEnabled || !video || !_autoGainAnalyser
+            || typeof _autoGainAnalyser.getFloatTimeDomainData !== 'function'
+            || typeof Float32Array === 'undefined') return;
+        var player = document.querySelector('#movie_player');
+        var adShowing = !!(player && player.classList && player.classList.contains('ad-showing'));
+        // Live streams can't run ahead, and a paused, muted or seeking video
+        // has nothing to measure.
+        // A context that hasn't been allowed to start yet reads as silence
+        // and would run the whole video fast.
+        if (video.paused || video.muted || !(video.volume > 0) || video.seeking
+            || !isFinite(video.duration) || adShowing || !_ctx || _ctx.state !== 'running') {
+            if (_silenceBaseRate !== null) restoreSilenceRate();
+            _silenceQuietMs = 0;
+            return;
+        }
+        var sampleCount = Number(_autoGainAnalyser.fftSize) || 2048;
+        if (!_silenceSamples || _silenceSamples.length !== sampleCount) {
+            _silenceSamples = new Float32Array(sampleCount);
+        }
+        try {
+            _autoGainAnalyser.getFloatTimeDomainData(_silenceSamples);
+        } catch (e) {
+            return; // reason: a browser can invalidate the analyser during teardown
+        }
+        var sum = 0;
+        for (var i = 0; i < _silenceSamples.length; i++) {
+            var sample = _silenceSamples[i] || 0;
+            sum += sample * sample;
+        }
+        var level = Math.sqrt(sum / _silenceSamples.length) / Math.max(video.volume, 0.05);
+        if (!isFinite(level)) return;
+        if (_silenceBaseRate !== null) {
+            if (level >= SILENCE_LOUD_LEVEL) restoreSilenceRate();
+            return;
+        }
+        if (level >= SILENCE_QUIET_LEVEL) {
+            _silenceQuietMs = 0;
+            return;
+        }
+        _silenceQuietMs += SILENCE_INTERVAL_MS;
+        if (_silenceQuietMs < SILENCE_ENTER_MS) return;
+        var base = Number(video.playbackRate) || 1;
+        var fast = Math.min(SILENCE_MAX_RATE, base * 2);
+        if (!(fast > base)) return;
+        _silenceBaseRate = base;
+        _silenceAppliedRate = fast;
+        try {
+            video.playbackRate = fast;
+        } catch (e) {
+            _silenceBaseRate = null;
+            _silenceAppliedRate = null;
+        }
+    }
+
+    function stopSilenceMeter() {
+        if (_silenceTimer !== null && typeof clearInterval === 'function') clearInterval(_silenceTimer);
+        _silenceTimer = null;
+        bindSilenceVideo(null);
+        _silenceSamples = null;
+    }
+
+    function syncSilenceMeter() {
+        if (!_silenceEnabled || !_autoGainAnalyser) {
+            stopSilenceMeter();
+            return;
+        }
+        if (_silenceTimer === null && typeof setInterval === 'function' && typeof clearInterval === 'function') {
+            _silenceTimer = setInterval(silenceTick, SILENCE_INTERVAL_MS);
+        }
     }
 
     function stopAutoGainMeter() {
@@ -2911,7 +3093,18 @@
         // alive — Chrome binds media elements to their first source forever.
         // Route source → destination as passthrough so audio is never muted.
         stopAutoGainMeter();
+        stopSilenceMeter();
         if (_source) { try { _source.disconnect(); } catch (e) { /* reason: already disconnected */ } }
+        disconnectNode(_vocalSplitter);
+        disconnectNode(_vocalInvert);
+        disconnectNode(_vocalSum);
+        disconnectNode(_vocalBass);
+        disconnectNode(_vocalOut);
+        _vocalSplitter = null;
+        _vocalInvert = null;
+        _vocalSum = null;
+        _vocalBass = null;
+        _vocalOut = null;
         if (_monoMerge) { try { _monoMerge.disconnect(); } catch (e) { /* reason: already disconnected */ } _monoMerge = null; }
         if (_compressor) { try { _compressor.disconnect(); } catch (e) { /* reason: already disconnected */ } _compressor = null; }
         if (_highPassNode) { try { _highPassNode.disconnect(); } catch (e) { /* reason: already disconnected */ } _highPassNode = null; }
@@ -2972,6 +3165,18 @@
     _obsRegister([_audioEqAttr], function() {
         var val = _bridgeGet(_audioEqAttr);
         _audioEqEnabled = val === '1';
+        if (isActive()) connect();
+        else disconnectProcessing();
+    });
+
+    _obsRegister(['data-ytkit-audio-vocal-remover'], function() {
+        _vocalRemoverEnabled = _bridgeGet('data-ytkit-audio-vocal-remover') === '1';
+        if (isActive()) connect();
+        else disconnectProcessing();
+    });
+
+    _obsRegister(['data-ytkit-audio-silence-speed'], function() {
+        _silenceEnabled = _bridgeGet('data-ytkit-audio-silence-speed') === '1';
         if (isActive()) connect();
         else disconnectProcessing();
     });

@@ -2578,6 +2578,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "لغة المسار الصوتي المفضلة"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "يلغي صوت المغني الرئيسي للكاريوكي بإزالة ما يقع في منتصف المزج الستيريو، ويحتفظ بالجهير. يعمل مع معظم الموسيقى الستيريو. في المقاطع أحادية الصوت يبقى الجهير فقط."
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "إزالة الصوت الغنائي"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "كاريوكي, إزالة الغناء, موسيقى بدون صوت, صوت المغني"
+  },
   "feature_autoClosePopups_desc": {
     "message": "إغلاق تلقائي لنوافذ موافقة ملفات تعريف الارتباط، واستطلاعات الرأي، ونوافذ YouTube المنبثقة الأخرى"
   },
@@ -5279,6 +5288,15 @@
   },
   "feature_speedStep_name": {
     "message": "مقدار خطوة السرعة"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "يشغّل المقاطع الهادئة من الفيديو بضعف سرعتك ويعود إلى سرعتك فور أن يتكلم أحد. مفيد للمحاضرات والندوات. لا يغيّر البث المباشر أو الإعلانات."
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "تسريع فترات الصمت"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "تخطي الصمت, تسريع الصمت, محاضرات, سرعة التشغيل"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "الخادم الذي يحصل منه SponsorBlock وDeArrow على بياناتهما. اختر خادماً آخر من القائمة إذا كان الأول بطيئاً أو متوقفاً."

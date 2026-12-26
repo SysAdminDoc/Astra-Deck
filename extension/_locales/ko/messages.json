@@ -2578,6 +2578,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "선호 오디오 트랙 언어"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "스테레오 믹스의 가운데에 있는 소리를 지워 리드 보컬을 없애고 베이스는 남깁니다. 노래방용입니다. 대부분의 스테레오 음악에서 작동합니다. 모노 영상에서는 베이스만 남습니다."
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "보컬 제거"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "노래방, 보컬 제거, 반주, 목소리 지우기"
+  },
   "feature_autoClosePopups_desc": {
     "message": "쿠키 동의, 설문 프롬프트 및 기타 YouTube 팝업을 자동으로 닫기"
   },
@@ -5279,6 +5288,15 @@
   },
   "feature_speedStep_name": {
     "message": "속도 단계"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "영상의 조용한 구간을 설정한 속도의 두 배로 재생하고, 누군가 다시 말하면 바로 원래 속도로 돌아갑니다. 강의나 토크에 좋습니다. 라이브 방송과 광고는 건드리지 않습니다."
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "조용한 구간 빨리 재생"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "무음 건너뛰기, 조용한 구간 빠르게, 강의, 재생 속도"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "SponsorBlock과 DeArrow가 데이터를 가져오는 서버입니다. 첫 번째 서버가 느리거나 멈췄으면 목록에서 다른 서버를 고르세요."

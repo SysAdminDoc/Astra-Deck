@@ -2578,6 +2578,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "Idioma de Faixa de Áudio Preferido"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "Tira o vocal principal para karaokê removendo o que fica no centro de uma mixagem estéreo, e mantém o baixo. Funciona com a maioria das músicas em estéreo. Em um vídeo mono sobra só o baixo."
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "Remover vocal"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "karaokê, remover vocal, instrumental, tirar a voz"
+  },
   "feature_autoClosePopups_desc": {
     "message": "Fecha automaticamente consentimento de cookies, pesquisas e outros popups do YouTube"
   },
@@ -5279,6 +5288,15 @@
   },
   "feature_speedStep_name": {
     "message": "Incremento de Velocidade"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "Reproduz os trechos silenciosos de um vídeo no dobro da sua velocidade e volta à sua velocidade assim que alguém fala de novo. Útil para aulas e palestras. Não mexe em transmissões ao vivo nem em anúncios."
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "Acelerar os silêncios"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "pular silêncios, acelerar pausas, aulas, velocidade de reprodução"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "O servidor de onde o SponsorBlock e o DeArrow obtêm os dados. Escolha outro da lista se o primeiro estiver lento ou fora do ar."

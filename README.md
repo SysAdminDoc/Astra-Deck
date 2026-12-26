@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.115.2` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `540` entries across `18` categories |
-| Runtime graph | `148` modules, including `55` peeled feature modules and `349` declared feature IDs |
+| Settings schema | `542` entries across `18` categories |
+| Runtime graph | `148` modules, including `55` peeled feature modules and `351` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -244,7 +244,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 
 SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Astra may reformat titles and draw the segments on the progress bar. Those changes are Astra's own, and SponsorBlock doesn't endorse them. Dislike estimates come from [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
-Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
+Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
 
 ## License
 
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 534 settings, with its default, the values it takes and which builds have it.
+Every one of the 536 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -485,7 +485,7 @@ Every one of the 534 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Playback, audio, and utilities</strong>: 112 settings</summary>
+<summary><strong>Playback, audio, and utilities</strong>: 114 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -561,6 +561,8 @@ Every one of the 534 settings, with its default, the values it takes and which b
 | <a id="setting-audioNormalization"></a><strong>Audio Normalization</strong><br><code>audioNormalization</code> | Evens out loud and quiet parts so you don't keep reaching for the volume. Good for late-night watching. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
 | <a id="setting-audioAutoGain"></a><strong>Audio Auto-Gain</strong><br><code>audioAutoGain</code> | Turns quiet videos up to a comfortable level while they play. Good when some videos are much softer than others. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |
 | <a id="setting-audioHighPass"></a><strong>Audio High-Pass Filter</strong><br><code>audioHighPass</code> | Cuts low rumble such as wind, traffic or a bumped microphone. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |
+| <a id="setting-audioVocalRemover"></a><strong>Vocal Remover</strong><br><code>audioVocalRemover</code> | Cancels the lead vocal for karaoke by removing what sits in the middle of a stereo mix, and keeps the bass. Works on most stereo music. On a mono upload only the bass is left. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.116.0</code> |
+| <a id="setting-speedThroughSilence"></a><strong>Speed Through Silence</strong><br><code>speedThroughSilence</code> | Plays the quiet stretches of a video at double your speed and drops back to your speed the moment someone talks again. Handy for lectures and talks. It leaves live streams and ads alone. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.116.0</code> |
 | <a id="setting-audioParametricEq"></a><strong>Parametric EQ</strong><br><code>audioParametricEq</code> | Turn the bass, voices and treble up or down separately. Set each one below. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |
 | <a id="setting-audioEqLowGainDb"></a><strong>EQ Low Band</strong><br><code>audioEqLowGainDb</code> | Turns the bass up or down, by up to 12 dB (around 120 Hz). | Default: <code>0</code><br>Range: <code>-12 to 12</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |
 | <a id="setting-audioEqMidGainDb"></a><strong>EQ Mid Band</strong><br><code>audioEqMidGainDb</code> | Turns voices and most instruments up or down, by up to 12 dB (around 1 kHz). | Default: <code>0</code><br>Range: <code>-12 to 12</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |

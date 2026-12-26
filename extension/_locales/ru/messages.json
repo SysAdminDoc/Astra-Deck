@@ -2578,6 +2578,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "Предпочтительный язык аудиодорожки"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "Убирает основной вокал для караоке, вычитая то, что звучит по центру стереомикса, и сохраняет бас. Работает с большинством стереозаписей. В моно-видео останется только бас."
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "Удаление вокала"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "караоке, убрать вокал, минусовка, без голоса"
+  },
   "feature_autoClosePopups_desc": {
     "message": "Автоматически закрывает согласие на cookie, опросы и другие всплывающие окна YouTube"
   },
@@ -5279,6 +5288,15 @@
   },
   "feature_speedStep_name": {
     "message": "Шаг изменения скорости"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "Проигрывает тихие отрезки видео вдвое быстрее вашей скорости и возвращает её, как только снова кто-то заговорит. Удобно для лекций и докладов. Прямые трансляции и реклама не затрагиваются."
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "Ускорять паузы"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "пропуск тишины, ускорение пауз, лекции, скорость воспроизведения"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "Сервер, откуда SponsorBlock и DeArrow берут данные. Если первый работает медленно или недоступен, выберите другой из списка."

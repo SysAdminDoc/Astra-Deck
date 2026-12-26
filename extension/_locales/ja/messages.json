@@ -2578,6 +2578,15 @@
   "feature_audioTrackLanguage_name": {
     "message": "優先音声トラック言語"
   },
+  "feature_audioVocalRemover_desc": {
+    "message": "ステレオミックスの中央にある音を取り除いてリードボーカルを消し、ベースは残します。カラオケ向けです。ほとんどのステレオ音楽で使えます。モノラルの動画ではベースだけが残ります。"
+  },
+  "feature_audioVocalRemover_name": {
+    "message": "ボーカル除去"
+  },
+  "feature_audioVocalRemover_search": {
+    "message": "カラオケ, ボーカル除去, インスト, 歌声を消す"
+  },
   "feature_autoClosePopups_desc": {
     "message": "Cookie 同意、アンケート、その他の YouTube ポップアップを自動的に閉じる"
   },
@@ -5279,6 +5288,15 @@
   },
   "feature_speedStep_name": {
     "message": "速度ステップ量"
+  },
+  "feature_speedThroughSilence_desc": {
+    "message": "動画の静かな部分をあなたの速度の 2 倍で再生し、誰かが話し始めるとすぐに元の速度に戻します。講義やトークに便利です。ライブ配信と広告には何もしません。"
+  },
+  "feature_speedThroughSilence_name": {
+    "message": "無音部分を早送り"
+  },
+  "feature_speedThroughSilence_search": {
+    "message": "無音スキップ, 無音を早送り, 講義, 再生速度"
   },
   "feature_sponsorBlockBaseUrl_desc": {
     "message": "SponsorBlock と DeArrow がデータを取得するサーバーです。最初のサーバーが遅い、または止まっているときは、リストから別のものを選んでください。"

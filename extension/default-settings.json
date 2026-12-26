@@ -389,6 +389,8 @@
   "audioNormalization": false,
   "audioAutoGain": false,
   "audioHighPass": false,
+  "audioVocalRemover": false,
+  "speedThroughSilence": false,
   "audioParametricEq": false,
   "audioEqLowGainDb": 0,
   "audioEqMidGainDb": 0,
