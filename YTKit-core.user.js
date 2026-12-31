@@ -2573,6 +2573,14 @@ __astraDeckRegistry["core/local-ai.js"] = function (globalThis, self, window, ch
 		}
 		return `${prefix}…`;
 	}
+	function supportsSamplingMode(factory) {
+		try {
+			const proto = typeof factory === 'function' ? factory.prototype : null;
+			return Boolean(proto) && 'samplingMode' in proto;
+		} catch (_) {
+			return false;
+		}
+	}
 	async function create(kind, options = {}, scope = root) {
 		const factory = getFactory(kind, scope);
 		if (!factory || typeof factory.create !== 'function') {
@@ -2580,6 +2588,10 @@ __astraDeckRegistry["core/local-ai.js"] = function (globalThis, self, window, ch
 		}
 		if (!options || typeof options !== 'object') {
 			return factory.create(options);
+		}
+		if ('samplingMode' in options && !supportsSamplingMode(factory)) {
+			const { samplingMode: _unsupported, ...known } = options;
+			options = known;
 		}
 		const { onDownloadProgress, monitor: existingMonitor, ...rest } = options;
 		if (typeof onDownloadProgress !== 'function') {
@@ -2661,7 +2673,8 @@ __astraDeckRegistry["core/local-ai.js"] = function (globalThis, self, window, ch
 		normalizeAvailability,
 		normalizeDownloadProgress,
 		pickLanguages,
-		resolveLaneStatus
+		resolveLaneStatus,
+		supportsSamplingMode
 	});
 	core.localAi = surface;
 	if (typeof module !== 'undefined' && module.exports) module.exports = surface;

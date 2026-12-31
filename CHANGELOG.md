@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Changed
+- Transcript Q&A asks Chrome's on-device model for its most predictable answers on Chrome 160 and later, so the same question gets the same answer more often. Older Chrome keeps working as before.
+
 ## [4.118.0] (2026-12-31)
 
 ### Added

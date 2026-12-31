@@ -197,3 +197,34 @@ test('picking languages tries the reader\'s, then the video\'s, then English', a
         { availability: 'downloadable', output: 'en', fellBack: false },
         'a language nobody can name is left for the model to work out');
 });
+
+test('create() keeps samplingMode for a browser that knows it and drops it for one that does not', async () => {
+    const seen = [];
+    class LanguageModel {
+        get samplingMode() { return 'balanced'; }
+        static async create(options) { seen.push(['160', options]); return { prompt: async () => 'yes' }; }
+    }
+    const current = loadIsolated({ LanguageModel });
+    assert.equal(current.supportsSamplingMode(LanguageModel), true);
+    const fresh = await current.create('prompt', { samplingMode: 'most-predictable', initialPrompts: [] });
+    assert.equal(await fresh.prompt(), 'yes');
+
+    const older = {
+        async create(options) { seen.push(['159', options]); return { prompt: async () => 'yes' }; }
+    };
+    const legacy = loadIsolated({ LanguageModel: older });
+    assert.equal(legacy.supportsSamplingMode(older), false);
+    const progress = [];
+    const old = await legacy.create('prompt', {
+        samplingMode: 'most-predictable',
+        initialPrompts: [],
+        onDownloadProgress: (value) => progress.push(value)
+    });
+    assert.equal(await old.prompt(), 'yes');
+
+    assert.equal(seen[0][0], '160');
+    assert.equal(seen[0][1].samplingMode, 'most-predictable');
+    assert.equal(seen[1][0], '159');
+    assert.equal('samplingMode' in seen[1][1], false);
+    assert.equal(typeof seen[1][1].monitor, 'function');
+});

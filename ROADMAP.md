@@ -24,14 +24,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: the smoke installs and runs the userscript under both 5.5.1 and the 5.6 beta, the fixture tests still reject a bad pin, or the install docs and the smoke are updated to the route that works.
   Complexity: S
 
-- [ ] P3: Pass `samplingMode` to the on-device Prompt API
-  Why: Chrome 160 (stable 2027-01-05) lets the Prompt API set output variety, and transcript Q&A wants the most predictable answers it can get.
-  Evidence: https://chromestatus.com/api/v0/features/6325545693478912 ("configure language model output variety and creativity in the Prompt API").
-  Touches: `extension/core/local-ai.js` (`create`, lines 141-168), the transcript Q&A caller, and its unit test.
-  Recommend: ask for the most predictable mode only when the browser reports the option, and change nothing elsewhere, because older Chrome may reject an option it doesn't know.
-  Acceptance: on Chrome 160 the session is created with the option, on Chrome 159 it's created without it, and both answer.
-  Complexity: S
-
 - [ ] P3: Give the custom accent color to the new `chip-shape` chips
   Why: YouTube is moving feed and search chips to `chip-shape` inside `chip-bar-view-model`. The dark theme already colors them by class (`html[dark] .ytChipShapeActive`, `extension/ytkit.js:9595`), but the custom accent rule only names the old chip, `yt-chip-cloud-chip-renderer[selected]` (`buildAccentColorCss` in `extension/features/theme-css/index.js:71-82` and its fallback at `ytkit.js:26468`), so a selected new chip doesn't take the user's accent.
   Touches: `features/theme-css/index.js`, the `ytkit.js` fallback, `tests/features/theme-css.test.js`, and `features/home-subs-css/index.js:384-385`, which may need the same check.

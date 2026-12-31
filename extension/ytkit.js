@@ -35390,6 +35390,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const options = {
                         ...languages.options,
                         ...(signal ? { signal } : {}),
+                        // Chrome 160+; localAi.create drops it where the browser doesn't know it.
+                        samplingMode: 'most-predictable',
                         // Chrome dropped `systemPrompt` and ignores it without an error.
                         initialPrompts: [{ role: 'system', content: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.' }],
                         onDownloadProgress: (progress) => {

@@ -27613,6 +27613,7 @@ const STORAGE_KEYS = Object.freeze({
 					const options = {
 						...languages.options,
 						...(signal ? { signal } : {}),
+						samplingMode: 'most-predictable',
 						initialPrompts: [{ role: 'system', content: 'Answer transcript questions only from the supplied cue chunks. Return the requested JSON and cite exact cue IDs.' }],
 						onDownloadProgress: (progress) => {
 							if (activeSignal?.aborted || !activeStatus || this._status !== activeStatus) return;
