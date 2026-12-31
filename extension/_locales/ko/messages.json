@@ -3906,6 +3906,12 @@
   "feature_hideCommentActionMenu_name": {
     "message": "댓글 액션 숨기기"
   },
+  "feature_hideCommentAttachments_desc": {
+    "message": "댓글에 첨부된 GIF와 이미지를 숨깁니다. 댓글 내용은 그대로 남습니다."
+  },
+  "feature_hideCommentAttachments_name": {
+    "message": "댓글 GIF 및 이미지 숨기기"
+  },
   "feature_hideCommentComposer_desc": {
     "message": "댓글 위의 “댓글 추가” 입력란을 제거합니다"
   },

@@ -14,14 +14,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: a dated result in this entry's place in `CHANGELOG.md` and, if needed, a rules change with the before and after numbers.
   Complexity: M
 
-- [ ] P2: Hide comment GIFs and image attachments
-  Why: YouTube comments can now carry GIFs and images, and Rein v4.7.8 added "Hide comment GIFs and memes". Astra's comment controls don't touch attachments.
-  Evidence: https://github.com/lawrencehook/remove-youtube-suggestions/releases/tag/v4.7.8; Rein's `src/content-script/main.css:143-146` targets `ytw-comment-image-attachment-view-model` and `.ytwCommentImageAttachmentViewModelHost`. No shipped string mentions GIFs or comment images.
-  Touches: a new hook in `extension/core/selector-packs/comments.js` with both names (then regenerate `selector-packs.json` through `scripts/build-selector-asset.js`, never by hand), the comment feature group in `extension/ytkit.js` (a switch whose rule is built from `getSurfaceHookSelectorChain`, `core/selectors.js:1220`, so a refreshed selector list can repair a rename), `extension/core/settings-schema.js`, `_locales/*/messages.json`.
-  Recommend: one switch that hides the attachment and leaves the comment text, because the text is usually the point and a collapsed gap reads better than a hidden comment.
-  Acceptance: on a video whose comments carry a GIF, the switch hides the attachment, the text stays, turning it off brings the image back without a reload, and a selector asset with a renamed hook hides the renamed fixture without a code change.
-  Complexity: S
-
 - [ ] P2: Treat a null from `GM_addElement` as a failed page-world injection
   Why: `injectMainWorld` (`userscript/host.js:1538-1545`) sets `data-astra-deck-userscript` whatever `GM_addElement` returns. Tampermonkey's changelog says `GM_addElement` now returns null on failure, so a blocked injection (a strict page CSP, a manager setting) looks like success and the page-world features just don't run.
   Evidence: https://www.tampermonkey.net/changelog.php ("Reworked GM_addElement to always return the created element and null in case of failure").

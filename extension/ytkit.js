@@ -5258,6 +5258,7 @@ const STORAGE_KEYS = Object.freeze({
             hideChannelWatermark: false,
             hideCommentComposer: false,
             hideCommentReplyButton: false,
+            hideCommentAttachments: false,
             hideSearchSidebar: false,
             searchHideUnrelatedShelves: false,
             searchHideRelatedSearches: false,
@@ -9132,6 +9133,19 @@ const STORAGE_KEYS = Object.freeze({
             'ytd-comments#comments ytd-comment-simplebox-renderer'),
         cssFeature('hideCommentReplyButton', 'Hide Comment Reply Button', 'Remove the Reply button on individual comments', 'Comments', 'reply',
             'ytd-comment-view-model #reply-button-end, ytd-comment-replies-renderer #reply-button-end'),
+        // Built at init from the comments pack's `attachment` hook (see
+        // wave-8-css), so a refreshed selector list can follow a rename.
+        cssFeature('hideCommentAttachments', 'Hide Comment GIFs and Images', 'Hides the GIFs and pictures people attach to comments. The comment text stays.', 'Comments', 'image', '', {
+            init() {
+                const chain = globalThis.YTKitCore?.getSurfaceHookSelectorChain?.('comments', 'attachment');
+                const css = globalThis.YTKitFeatures?.wave8Css?.buildHideCommentAttachmentsCss?.(chain);
+                if (css) this._styleElement = injectStyle(css, this.id, true);
+            },
+            destroy() {
+                this._styleElement?.remove();
+                this._styleElement = null;
+            }
+        }),
         {
             id: 'uiFontSize',
             name: t('feature_uiFontSize_name', 'UI Font Size'),

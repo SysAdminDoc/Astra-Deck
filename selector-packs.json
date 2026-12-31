@@ -147,6 +147,15 @@
             "[id=\"author-text\"]"
           ],
           "notes": ""
+        },
+        "attachment": {
+          "stable": [
+            "ytw-comment-image-attachment-view-model"
+          ],
+          "fallback": [
+            ".ytwCommentImageAttachmentViewModelHost"
+          ],
+          "notes": ""
         }
       },
       "captureEvidence": [
@@ -1185,5 +1194,5 @@
       "notes": "Route state is best read from ytd-watch-flexy[video-id]."
     }
   },
-  "digest": "sha256:fce48d2fe80408b9e488cf8dad6f5f5e106ec67ea948c4cb20de44cf06f5559d"
+  "digest": "sha256:83e31a6d91d7011f943df71dd1544a96a3cfd56b0f0b0a0e1cea24eb6a9892ac"
 }

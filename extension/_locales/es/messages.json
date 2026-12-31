@@ -3906,6 +3906,12 @@
   "feature_hideCommentActionMenu_name": {
     "message": "Ocultar acciones de comentarios"
   },
+  "feature_hideCommentAttachments_desc": {
+    "message": "Oculta los GIF e imágenes que la gente adjunta a los comentarios. El texto del comentario se queda."
+  },
+  "feature_hideCommentAttachments_name": {
+    "message": "Ocultar GIF e imágenes de comentarios"
+  },
   "feature_hideCommentComposer_desc": {
     "message": "Quita el campo de texto «Añade un comentario» sobre los comentarios"
   },

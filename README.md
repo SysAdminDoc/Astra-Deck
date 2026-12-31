@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.117.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `545` entries across `18` categories |
+| Settings schema | `546` entries across `18` categories |
 | Runtime graph | `148` modules, including `55` peeled feature modules and `352` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 539 settings, with its default, the values it takes and which builds have it.
+Every one of the 540 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -689,7 +689,7 @@ Every one of the 539 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Comments</strong>: 27 settings</summary>
+<summary><strong>Comments</strong>: 28 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -720,6 +720,7 @@ Every one of the 539 settings, with its default, the values it takes and which b
 | <a id="setting-commentBlockedAuthors"></a><strong>Blocked Comment Authors</strong><br><code>commentBlockedAuthors</code> | One author per line: an @handle, a channel id, or a channel link. Delete a line to unblock that author. | Default: Empty | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply<br>Since <code>v4.91.0</code> |
 | <a id="setting-hideCommentComposer"></a><strong>Hide Comment Composer</strong><br><code>hideCommentComposer</code> | Remove the "Add a comment" text field above comments | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
 | <a id="setting-hideCommentReplyButton"></a><strong>Hide Comment Reply Button</strong><br><code>hideCommentReplyButton</code> | Remove the Reply button on individual comments | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
+| <a id="setting-hideCommentAttachments"></a><strong>Hide Comment GIFs and Images</strong><br><code>hideCommentAttachments</code> | Hides the GIFs and pictures people attach to comments. The comment text stays. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v4.118.0</code> |
 
 </details>
 

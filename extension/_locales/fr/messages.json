@@ -3906,6 +3906,12 @@
   "feature_hideCommentActionMenu_name": {
     "message": "Masquer les actions de commentaire"
   },
+  "feature_hideCommentAttachments_desc": {
+    "message": "Masque les GIF et images joints aux commentaires. Le texte du commentaire reste."
+  },
+  "feature_hideCommentAttachments_name": {
+    "message": "Masquer les GIF et images des commentaires"
+  },
   "feature_hideCommentComposer_desc": {
     "message": "Supprime le champ « Ajouter un commentaire » au-dessus des commentaires"
   },

@@ -103,6 +103,34 @@
         };
     }
 
+    // GIF and image attachments on comments (not a wave-8 feature, but the
+    // same CSS-only shape). Its selectors come from the comments pack's
+    // `attachment` hook at init, so a refreshed selector asset can follow a
+    // rename without a release. `:is()` skips a selector the browser can't
+    // parse instead of dropping the whole rule, and a selector with braces or
+    // unbalanced parentheses is refused so it can't close `:is()` early and
+    // widen the rule. The comment text is a sibling and stays.
+    const COMMENT_ATTACHMENT_FALLBACK = Object.freeze([
+        'ytw-comment-image-attachment-view-model',
+        '.ytwCommentImageAttachmentViewModelHost'
+    ]);
+
+    function isContainedSelector(selector) {
+        if (typeof selector !== 'string' || !selector.trim() || /[{};]/.test(selector)) return false;
+        let depth = 0;
+        for (const char of selector) {
+            if (char === '(') depth += 1;
+            else if (char === ')' && --depth < 0) return false;
+        }
+        return depth === 0;
+    }
+
+    function buildHideCommentAttachmentsCss(chain) {
+        const selectors = (Array.isArray(chain) ? chain : []).filter(isContainedSelector);
+        const list = selectors.length ? selectors : COMMENT_ATTACHMENT_FALLBACK;
+        return `:is(${list.join(', ')}) { display: none !important; }`;
+    }
+
     // v4.47.0 NF5 wave 3: lifecycle specs for the five wave-8 CSS-only
     // feature ids this module owns. These specs now own style injection
     // and body-class teardown via core/styles.js; ytkit.js's cssFeature()
@@ -126,6 +154,7 @@
         buildNoAmbientModeCss,
         buildDisableMiniPlayerCss,
         buildNyanCatProgressBarCss,
+        buildHideCommentAttachmentsCss,
         LIFECYCLE_SPECS
     });
 
@@ -153,6 +182,8 @@
             buildNoAmbientModeCss,
             buildDisableMiniPlayerCss,
             buildNyanCatProgressBarCss,
+            buildHideCommentAttachmentsCss,
+            COMMENT_ATTACHMENT_FALLBACK,
             LIFECYCLE_SPECS
         };
     }

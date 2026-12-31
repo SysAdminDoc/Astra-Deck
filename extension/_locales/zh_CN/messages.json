@@ -3906,6 +3906,12 @@
   "feature_hideCommentActionMenu_name": {
     "message": "隐藏评论操作"
   },
+  "feature_hideCommentAttachments_desc": {
+    "message": "隐藏评论里附带的 GIF 和图片，评论文字保留。"
+  },
+  "feature_hideCommentAttachments_name": {
+    "message": "隐藏评论中的 GIF 和图片"
+  },
   "feature_hideCommentComposer_desc": {
     "message": "移除评论上方的“添加评论”文本框"
   },

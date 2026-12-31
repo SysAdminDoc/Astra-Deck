@@ -3925,6 +3925,12 @@
   "feature_hideCommentActionMenu_name": {
     "message": "Hide Comment Actions"
   },
+  "feature_hideCommentAttachments_desc": {
+    "message": "Hides the GIFs and pictures people attach to comments. The comment text stays."
+  },
+  "feature_hideCommentAttachments_name": {
+    "message": "Hide Comment GIFs and Images"
+  },
   "feature_hideCommentComposer_desc": {
     "message": "Remove the \"Add a comment\" text field above comments"
   },

@@ -3906,6 +3906,12 @@
   "feature_hideCommentActionMenu_name": {
     "message": "إخفاء إجراءات التعليقات"
   },
+  "feature_hideCommentAttachments_desc": {
+    "message": "يخفي صور GIF والصور التي يرفقها الناس بالتعليقات. يبقى نص التعليق."
+  },
+  "feature_hideCommentAttachments_name": {
+    "message": "إخفاء صور GIF والصور في التعليقات"
+  },
   "feature_hideCommentComposer_desc": {
     "message": "إزالة حقل «إضافة تعليق» أعلى التعليقات"
   },

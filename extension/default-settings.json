@@ -675,6 +675,7 @@
   "hideChannelWatermark": false,
   "hideCommentComposer": false,
   "hideCommentReplyButton": false,
+  "hideCommentAttachments": false,
   "uiFontFamily": "default",
   "titleFontFamily": "default",
   "uiFontSize": 0

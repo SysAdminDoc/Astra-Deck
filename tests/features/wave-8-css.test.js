@@ -89,3 +89,32 @@ test('noAmbientMode covers both Watch page cinematics and desktop Shorts Ambient
     }
     assert.match(css, /display: none !important/);
 });
+
+test('comment attachment CSS follows the comments pack hook and leaves the text alone', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const asset = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'selector-packs.json'), 'utf8'));
+    const packs = asset.packs || asset.surfaces || asset;
+    const comments = Array.isArray(packs) ? packs.find((pack) => pack.surface === 'comments') : packs.comments;
+    const hook = comments.hooks.attachment;
+    assert.deepEqual([...hook.stable, ...hook.fallback],
+        ['ytw-comment-image-attachment-view-model', '.ytwCommentImageAttachmentViewModelHost'],
+        'the signed selector asset ships the attachment hook');
+
+    const css = wave8.buildHideCommentAttachmentsCss([...hook.stable, ...hook.fallback]);
+    assert.equal(css, ':is(ytw-comment-image-attachment-view-model, .ytwCommentImageAttachmentViewModelHost) { display: none !important; }');
+    assert.doesNotMatch(css, /content-text|ytd-comment-view-model|ytd-comment-thread-renderer/, 'only the attachment is hidden');
+
+    const renamed = wave8.buildHideCommentAttachmentsCss(['ytw-comment-media-attachment-view-model']);
+    assert.equal(renamed, ':is(ytw-comment-media-attachment-view-model) { display: none !important; }',
+        'a refreshed asset with a renamed hook hides the new name with no code change');
+});
+
+test('comment attachment CSS refuses selectors that could widen the rule', () => {
+    const fallback = ':is(ytw-comment-image-attachment-view-model, .ytwCommentImageAttachmentViewModelHost) { display: none !important; }';
+    for (const hostile of [['a), body, :is(b'], ['x { color: red }'], ['a; b'], ['a)'], [''], 'not-an-array', null]) {
+        assert.equal(wave8.buildHideCommentAttachmentsCss(hostile), fallback, JSON.stringify(hostile));
+    }
+    assert.equal(wave8.buildHideCommentAttachmentsCss(['body)', 'ytw-x:not(.y)']), ':is(ytw-x:not(.y)) { display: none !important; }',
+        'a bad entry is dropped and the good ones kept');
+});

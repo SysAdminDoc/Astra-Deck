@@ -3906,6 +3906,12 @@
   "feature_hideCommentActionMenu_name": {
     "message": "Скрыть действия комментариев"
   },
+  "feature_hideCommentAttachments_desc": {
+    "message": "Скрывает GIF и картинки, прикреплённые к комментариям. Текст комментария остаётся."
+  },
+  "feature_hideCommentAttachments_name": {
+    "message": "Скрыть GIF и картинки в комментариях"
+  },
   "feature_hideCommentComposer_desc": {
     "message": "Убрать текстовое поле «Оставьте комментарий» над комментариями"
   },

@@ -3906,6 +3906,12 @@
   "feature_hideCommentActionMenu_name": {
     "message": "コメントアクションを非表示"
   },
+  "feature_hideCommentAttachments_desc": {
+    "message": "コメントに添付された GIF や画像を非表示にします。コメントの文章はそのまま残ります。"
+  },
+  "feature_hideCommentAttachments_name": {
+    "message": "コメントの GIF と画像を非表示"
+  },
   "feature_hideCommentComposer_desc": {
     "message": "コメントの上にある「コメントを追加」入力欄を削除します"
   },

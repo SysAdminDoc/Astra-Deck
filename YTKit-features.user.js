@@ -5332,6 +5332,24 @@ __astraDeckRegistry["features/wave-8-css/index.js"] = function (globalThis, self
 			destroy() {   }
 		};
 	}
+	const COMMENT_ATTACHMENT_FALLBACK = Object.freeze([
+		'ytw-comment-image-attachment-view-model',
+		'.ytwCommentImageAttachmentViewModelHost'
+	]);
+	function isContainedSelector(selector) {
+		if (typeof selector !== 'string' || !selector.trim() || /[{};]/.test(selector)) return false;
+		let depth = 0;
+		for (const char of selector) {
+			if (char === '(') depth += 1;
+			else if (char === ')' && --depth < 0) return false;
+		}
+		return depth === 0;
+	}
+	function buildHideCommentAttachmentsCss(chain) {
+		const selectors = (Array.isArray(chain) ? chain : []).filter(isContainedSelector);
+		const list = selectors.length ? selectors : COMMENT_ATTACHMENT_FALLBACK;
+		return `:is(${list.join(', ')}){display:none!important}`;
+	}
 	const LIFECYCLE_SPECS = Object.freeze([
 		createLifecycleSpec('hideNotificationButton',  'comments',     buildHideNotificationButtonCss,  ['all']),
 		createLifecycleSpec('noFrostedGlass',          'shell',        buildNoFrostedGlassCss,          ['all']),
@@ -5350,6 +5368,7 @@ __astraDeckRegistry["features/wave-8-css/index.js"] = function (globalThis, self
 		buildNoAmbientModeCss,
 		buildDisableMiniPlayerCss,
 		buildNyanCatProgressBarCss,
+		buildHideCommentAttachmentsCss,
 		LIFECYCLE_SPECS
 	});
 	try {
@@ -5373,6 +5392,8 @@ __astraDeckRegistry["features/wave-8-css/index.js"] = function (globalThis, self
 			buildNoAmbientModeCss,
 			buildDisableMiniPlayerCss,
 			buildNyanCatProgressBarCss,
+			buildHideCommentAttachmentsCss,
+			COMMENT_ATTACHMENT_FALLBACK,
 			LIFECYCLE_SPECS
 		};
 	}

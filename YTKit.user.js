@@ -1843,6 +1843,8 @@ const ASTRA_DECK_BUILD = {
 		"feature_hideCollaborations_name": "Hide Collaborations",
 		"feature_hideCommentActionMenu_desc": "Remove action menu from individual comments",
 		"feature_hideCommentActionMenu_name": "Hide Comment Actions",
+		"feature_hideCommentAttachments_desc": "Hides the GIFs and pictures people attach to comments. The comment text stays.",
+		"feature_hideCommentAttachments_name": "Hide Comment GIFs and Images",
 		"feature_hideCommentComposer_desc": "Remove the \"Add a comment\" text field above comments",
 		"feature_hideCommentComposer_name": "Hide Comment Composer",
 		"feature_hideCommentDislikeButton_desc": "Remove the dislike button from comment actions since it adds no useful feedback",

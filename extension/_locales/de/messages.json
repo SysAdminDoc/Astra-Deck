@@ -3906,6 +3906,12 @@
   "feature_hideCommentActionMenu_name": {
     "message": "Kommentar-Aktionen ausblenden"
   },
+  "feature_hideCommentAttachments_desc": {
+    "message": "Blendet GIFs und Bilder aus, die an Kommentare angehängt sind. Der Kommentartext bleibt."
+  },
+  "feature_hideCommentAttachments_name": {
+    "message": "Kommentar-GIFs und -Bilder ausblenden"
+  },
   "feature_hideCommentComposer_desc": {
     "message": "Entfernt das Textfeld „Kommentar hinzufügen“ über den Kommentaren"
   },

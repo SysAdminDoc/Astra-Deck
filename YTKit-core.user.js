@@ -4025,6 +4025,10 @@ __astraDeckRegistry["core/selector-packs/comments.js"] = function (globalThis, s
 				'a#author-text',
 				'[id="author-text"]'
 			])
+		}),
+		attachment: Object.freeze({
+			stable: Object.freeze(['ytw-comment-image-attachment-view-model']),
+			fallback: Object.freeze(['.ytwCommentImageAttachmentViewModelHost'])
 		})
 	});
 	registry.set('comments', Object.freeze({
@@ -15111,6 +15115,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "hideChannelWatermark", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "hideCommentComposer", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.49.0" }),
 	Object.freeze({ key: "hideCommentReplyButton", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.49.0" }),
+	Object.freeze({ key: "hideCommentAttachments", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.118.0" }),
 	Object.freeze({ key: "uiFontFamily", category: "shell", type: "string", defaultValue: "default", enum: Object.freeze(["default","system","serif","mono","readable"]), risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.54.0" }),
 	Object.freeze({ key: "titleFontFamily", category: "shell", type: "string", defaultValue: "default", enum: Object.freeze(["default","roboto","system","readable"]), risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "uiFontSize", category: "shell", type: "number", defaultValue: 0, enum: Object.freeze([0,8,9,10,11,12,13,14,15,16,17,18,19,20]), risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.49.0" }),
