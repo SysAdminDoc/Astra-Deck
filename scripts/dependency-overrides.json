@@ -30,11 +30,12 @@
     },
     {
       "package": "adm-zip",
-      "range": "^0.6.1",
-      "reason": "Transitive development dependency; 0.6.1 fixes destination-symlink traversal during archive extraction.",
-      "answersAdvisory": "GHSA-vwc7-r8mq-g2x9",
-      "advisoryUrl": "https://github.com/advisories/GHSA-vwc7-r8mq-g2x9",
-      "lastCheckedOn": "2026-09-13"
+      "range": "^0.6.3",
+      "reason": "Transitive development dependency through web-ext -> firefox-profile, which asks for ~0.6.x. Fourteen advisories published only on adm-zip's own repository on 2026-12-28 cover every release up to 0.6.1, five of them high (crashes on damaged archives, setuid bits from extractEntryTo, CPU and memory blowup from deeply nested names). 0.6.2 fixes all fourteen; 0.6.3 is the newest 0.6 release. npm audit doesn't list them yet. 0.7 is out of reach while firefox-profile asks for ~0.6.x.",
+      "answersAdvisory": "GHSA-6jqc-qc69-x7x8",
+      "advisoryUrl": "https://github.com/cthackers/adm-zip/security/advisories/GHSA-6jqc-qc69-x7x8",
+      "lastCheckedOn": "2026-12-31",
+      "recheckBecause": "These advisories live on the project's repository, not the global database, so npm audit stays quiet about them. Read gh api repos/cthackers/adm-zip/security-advisories before trusting a clean audit."
     },
     {
       "package": "fast-uri",
@@ -47,11 +48,11 @@
     },
     {
       "package": "js-yaml",
-      "range": "^4.3.2",
-      "reason": "Transitive development dependency; 4.3.2 bounds merge-key expansion work and fixes the CPU denial-of-service advisory.",
+      "range": "^4.3.3",
+      "reason": "Transitive development dependency; 4.3.2 bounds merge-key expansion work and fixes the CPU denial-of-service advisory, and the floor follows the 4.3.3 the lockfile already resolves so a fresh install can't fall back.",
       "answersAdvisory": "GHSA-2883-xcg3-v3hh",
       "advisoryUrl": "https://github.com/advisories/GHSA-2883-xcg3-v3hh",
-      "lastCheckedOn": "2026-09-13"
+      "lastCheckedOn": "2026-12-31"
     },
     {
       "package": "shell-quote",
@@ -77,11 +78,11 @@
     },
     {
       "package": "minimatch",
-      "range": "^11.0.7",
-      "reason": "A glob with repeated **/.. grows its pattern set without bound at optimizationLevel 2 and up, and every release below 11.0.1 is affected. Globs here come from this repository and from web-ext, so it is reachable only through development tooling. eslint 10 and the eslint 9 inside addons-linter read only the Minimatch class and the named exports, which 11 keeps. The floor is 11.0.7 because 11.0.0 through 11.0.6 compile a long run of wildcards in quadratic time (GHSA-cf2h-pxjq-68xw).",
-      "answersAdvisory": "GHSA-g3hv-75wg-m249",
-      "advisoryUrl": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
-      "lastCheckedOn": "2026-12-02",
+      "range": "^11.0.31",
+      "reason": "A glob with repeated **/.. grows its pattern set without bound at optimizationLevel 2 and up, and every release below 11.0.1 is affected. Globs here come from this repository and from web-ext, so it is reachable only through development tooling. eslint 10 and the eslint 9 inside addons-linter read only the Minimatch class and the named exports, which 11 keeps. The floor is 11.0.31 because the 2026-12-24 to 2026-12-29 advisories (DFA cache eviction bypass, superlinear mergeRows compile time, quadratic compile time on a 64 KiB pattern) cover 11.0.0 through 11.0.30, and the last of them was published only on minimatch's own repository.",
+      "answersAdvisory": "GHSA-j45f-28x4-x885",
+      "advisoryUrl": "https://github.com/isaacs/minimatch/security/advisories/GHSA-j45f-28x4-x885",
+      "lastCheckedOn": "2026-12-31",
       "recheckBecause": "Drop the pin once eslint and addons-linter both declare a fixed minimatch range themselves."
     },
     {
@@ -110,6 +111,24 @@
       "advisoryUrl": "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
       "lastCheckedOn": "2026-12-21",
       "recheckBecause": "Drop together with the parse5 override once cheerio upgrades."
+    },
+    {
+      "package": "node-forge",
+      "range": "^1.7.0",
+      "reason": "Transitive development dependency through web-ext -> @devicefarmer/adbkit, used only when web-ext drives Firefox on Android, which this repository never does. Advisories published 2026-12-26 to 2026-12-30 cover everything below 1.7.0, two of them high (long host names in X.509 name constraint checks, many signature checks in chain verification).",
+      "answersAdvisory": "GHSA-6jp5-wpxx-g65c",
+      "advisoryUrl": "https://github.com/digitalbazaar/forge/security/advisories/GHSA-6jp5-wpxx-g65c",
+      "lastCheckedOn": "2026-12-31",
+      "recheckBecause": "Drop the pin once web-ext's adbkit asks for node-forge 1.7.0 or newer."
+    },
+    {
+      "package": "@devicefarmer/adbkit",
+      "range": "4.3.1",
+      "reason": "web-ext 10.10.0 pins adbkit 4.2.1 exactly. Three high advisories published only on adbkit's repository on 2026-12-29 cover its TCP-USB bridge up to 4.3.0, and 4.3.1 fixes them. Nothing here runs that bridge, and the pin keeps the tree clean once the global database picks them up.",
+      "answersAdvisory": "GHSA-jmjx-ppr7-hhrg",
+      "advisoryUrl": "https://github.com/DeviceFarmer/adbkit/security/advisories/GHSA-jmjx-ppr7-hhrg",
+      "lastCheckedOn": "2026-12-31",
+      "recheckBecause": "Drop the pin once web-ext depends on adbkit 4.3.1 or newer."
     }
   ]
 }

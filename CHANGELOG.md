@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Fixed
+- The build tools no longer pull in `minimatch`, `adm-zip`, `node-forge` or `adbkit` releases with known advisories. Most of the 2026-12-24 to 2026-12-30 advisories were posted only on each project's own page, so `npm audit` didn't list them. None of these packages ship inside the extension or the userscript.
+
 ## [4.116.0] (2026-12-26)
 
 ### Added
