@@ -128,6 +128,22 @@
               data-i18n="whatsNewDismiss">Dismiss</button>
     </aside>
 
+    <!-- A ZIP or unpacked copy can't update itself. Shown when the cached
+         known-breakage feed names a newer GitHub release; dismissing it
+         keeps it quiet until the next one. -->
+    <aside class="whats-new release-notice" id="release-notice" hidden role="status" aria-live="polite">
+      <span class="whats-new-icon" aria-hidden="true">⬆</span>
+      <span class="whats-new-copy">
+        <strong class="whats-new-title" id="release-notice-title">A new version is out</strong>
+        <span class="whats-new-detail" data-i18n="releaseNoticeDetail">This copy was installed from a ZIP, so it won't update itself.</span>
+      </span>
+      <button type="button" class="whats-new-btn" id="release-notice-open"
+              data-i18n="releaseNoticeOpen">Get it</button>
+      <button type="button" class="whats-new-dismiss" id="release-notice-dismiss"
+              data-i18n-attr-aria-label="releaseNoticeDismissAria" aria-label="Dismiss the update notice"
+              data-i18n="whatsNewDismiss">Dismiss</button>
+    </aside>
+
     <aside class="optional-host-banner site-access-banner" id="site-access-banner" hidden role="status" aria-live="polite">
       <span class="optional-host-icon" aria-hidden="true">!</span>
       <span class="optional-host-copy">
@@ -540,6 +556,7 @@
 <script src="core/persisted-domains.js"></script>
 <script src="core/remote-list-scope.js"></script>
 <script src="core/optional-host-permissions.js"></script>
+<script src="core/feature-disable-feed.js"></script>
 <!-- v4.47.0: selector-health bundled into the popup so the "Copy
      report" button can format the diagnostic payload locally without
      a second round-trip into the content script. The IIFE checks for

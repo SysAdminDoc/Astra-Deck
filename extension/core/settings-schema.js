@@ -882,6 +882,11 @@ const SETTINGS_SCHEMA = Object.freeze([
     // for the site. Turning this off keeps every feature running exactly as
     // configured and stops the feed being fetched at all.
     Object.freeze({ key: "featureDisableFeed", category: "dev-diagnostics", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.84.0" }),
+    // A ZIP or unpacked install has no update_url, so the popup says when the
+    // known-breakage feed above names a newer GitHub release. It reads the
+    // feed copy already cached, so it adds no request, and store copies,
+    // which update themselves, never show it.
+    Object.freeze({ key: "releaseUpdateNotice", category: "dev-diagnostics", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'extension', immediateApply: true, destroyRequired: false, internal: false, since: "4.118.0" }),
     Object.freeze({ key: "openThumbnailButton", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.89.0" }),
     Object.freeze({ key: "channelLandingTab", category: "nav", type: "string", defaultValue: "videos", enum: Object.freeze(["videos","shorts","streams","podcasts","playlists","posts"]), risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.89.0" }),
     Object.freeze({ key: "selectorAutoRefresh", category: "dev-diagnostics", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.89.0" }),

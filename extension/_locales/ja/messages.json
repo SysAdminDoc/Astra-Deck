@@ -4923,6 +4923,12 @@
   "feature_reducedMotion_name": {
     "message": "モーション軽減（強）"
   },
+  "feature_releaseUpdateNotice_desc": {
+    "message": "ZIP から Astra Deck をインストールした場合、GitHub に新しいバージョンが出るとポップアップでお知らせします。Astra がすでに取得している既知の不具合リストを読むだけなので、新たな通信は発生しません。"
+  },
+  "feature_releaseUpdateNotice_name": {
+    "message": "ZIP インストール向けの更新通知"
+  },
   "feature_remainingTimeCompact_desc": {
     "message": "残り時間を h:mm:ss ではなく分単位（例: -1h24m）で表示します。"
   },
@@ -7398,6 +7404,18 @@
   },
   "relativeAgeYesterday": {
     "message": "昨日"
+  },
+  "releaseNoticeDetail": {
+    "message": "このコピーは ZIP からインストールされたため、自動では更新されません。"
+  },
+  "releaseNoticeDismissAria": {
+    "message": "更新通知を閉じる"
+  },
+  "releaseNoticeOpen": {
+    "message": "入手する"
+  },
+  "releaseNoticeTitleTpl": {
+    "message": "Astra Deck {version} が公開されました"
   },
   "replayChatDensityAria": {
     "message": "この動画全体のチャットアクティビティ。グラフをクリックするとシークします。"

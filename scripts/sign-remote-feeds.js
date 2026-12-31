@@ -200,8 +200,26 @@ function checkEmbeddedKeyMatches(repoRoot = REPO_ROOT) {
     return problems;
 }
 
+// `--latest X` records X as the newest GitHub release on the known-breakage
+// feed, so ZIP installs behind it show an update notice. Run it only once the
+// release and its packages are published.
+function readLatestArg(argv) {
+    const at = argv.indexOf('--latest');
+    if (at < 0) return { latest: null, problem: null };
+    const latest = argv[at + 1] || '';
+    return /^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(latest)
+        ? { latest, problem: null }
+        : { latest: null, problem: `--latest needs a release version like 4.117.0, got "${latest}"` };
+}
+
 function main(argv) {
     const check = argv.includes('--check');
+    const { latest, problem: latestProblem } = readLatestArg(argv);
+    if (latestProblem) {
+        console.error(`[sign-feeds] ${latestProblem}`);
+        process.exitCode = 1;
+        return;
+    }
     const warnings = [];
     const problems = [...checkEmbeddedKeyMatches(), ...(check ? checkAll(REPO_ROOT, { warnings }) : [])];
     for (const warning of warnings) console.warn(`[sign-feeds] warning: ${warning}`);
@@ -235,7 +253,11 @@ function main(argv) {
         const payloadPath = path.join(REPO_ROOT, feed.file);
         let payload = fs.readFileSync(payloadPath);
         if (feed.envelope) {
-            const text = payload.toString('utf8');
+            let text = payload.toString('utf8');
+            if (latest) {
+                text = feedEnvelope.stampFeedLatestVersion(text, latest);
+                console.log(`[sign-feeds] ${feed.file} latest release ${latest}`);
+            }
             const envelope = nextEnvelope(text);
             payload = Buffer.from(feedEnvelope.stampFeedEnvelope(text, envelope), 'utf8');
             fs.writeFileSync(payloadPath, payload);

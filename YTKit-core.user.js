@@ -15050,6 +15050,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "redditComments", category: "research-ai", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "diagnosticLog", category: "dev-diagnostics", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "featureDisableFeed", category: "dev-diagnostics", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.84.0" }),
+	Object.freeze({ key: "releaseUpdateNotice", category: "dev-diagnostics", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'extension', immediateApply: true, destroyRequired: false, internal: false, since: "4.118.0" }),
 	Object.freeze({ key: "openThumbnailButton", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.89.0" }),
 	Object.freeze({ key: "channelLandingTab", category: "nav", type: "string", defaultValue: "videos", enum: Object.freeze(["videos","shorts","streams","podcasts","playlists","posts"]), risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.89.0" }),
 	Object.freeze({ key: "selectorAutoRefresh", category: "dev-diagnostics", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.89.0" }),
@@ -17692,6 +17693,34 @@ __astraDeckRegistry["core/feature-disable-feed.js"] = function (globalThis, self
 		if (lines[0].startsWith(FEED_ENVELOPE_PREFIX)) lines.shift();
 		return [formatFeedEnvelope(envelope), ...lines].join(eol);
 	}
+	const FEED_LATEST_PREFIX = '# astra-latest:';
+	const FEED_LATEST_PATTERN = /^# astra-latest: (\d{1,6}\.\d{1,6}\.\d{1,6})$/;
+	function readFeedLatestVersion(text) {
+		const body = typeof text === 'string' ? text : '';
+		if (!body || body.length > MAX_FEED_BYTES) return null;
+		for (const raw of body.split(/\r?\n/)) {
+			const line = raw.trim();
+			if (!line.startsWith(FEED_LATEST_PREFIX)) continue;
+			return FEED_LATEST_PATTERN.exec(line)?.[1] || null;
+		}
+		return null;
+	}
+	function newerReleaseVersion(text, runningVersion) {
+		const latest = readFeedLatestVersion(text);
+		const running = parseRunningVersion(runningVersion);
+		if (!latest || !running) return null;
+		return compareVersions(parseVersion(latest), running) > 0 ? latest : null;
+	}
+	function stampFeedLatestVersion(text, version) {
+		if (!VERSION_PATTERN.test(String(version || ''))) {
+			throw new Error(`not a release version: ${version}`);
+		}
+		const body = String(text || '');
+		const eol = body.includes('\r\n') ? '\r\n' : '\n';
+		const lines = body.split(/\r?\n/).filter((line) => !line.trim().startsWith(FEED_LATEST_PREFIX));
+		lines.splice(lines[0]?.startsWith(FEED_ENVELOPE_PREFIX) ? 1 : 0, 0, `${FEED_LATEST_PREFIX} ${version}`);
+		return lines.join(eol);
+	}
 	function classifyFeedCache(cachedAt, now, maxAgeMs = FEATURE_DISABLE_FEED_MAX_AGE_MS,
 		staleMs = FEATURE_DISABLE_FEED_STALE_MS) {
 		if (!Number.isFinite(cachedAt) || cachedAt <= 0) return 'expired';
@@ -17709,6 +17738,7 @@ __astraDeckRegistry["core/feature-disable-feed.js"] = function (globalThis, self
 	core.FEATURE_DISABLE_FEED_MAX_BYTES = MAX_FEED_BYTES;
 	core.readFeatureDisableFeedEnvelope = readFeedEnvelope;
 	core.checkFeatureDisableFeedEnvelope = checkFeedEnvelope;
+	core.newerReleaseVersion = newerReleaseVersion;
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
 			parseFeatureDisableFeed,
@@ -17717,6 +17747,9 @@ __astraDeckRegistry["core/feature-disable-feed.js"] = function (globalThis, self
 			checkFeedEnvelope,
 			formatFeedEnvelope,
 			stampFeedEnvelope,
+			readFeedLatestVersion,
+			newerReleaseVersion,
+			stampFeedLatestVersion,
 			FEED_MAX_VALIDITY_MS,
 			FEED_DEFAULT_VALIDITY_MS,
 			FEED_CLOCK_SKEW_MS,

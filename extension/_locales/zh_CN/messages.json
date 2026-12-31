@@ -4923,6 +4923,12 @@
   "feature_reducedMotion_name": {
     "message": "减少动效（强）"
   },
+  "feature_releaseUpdateNotice_desc": {
+    "message": "如果你是通过 ZIP 安装的 Astra Deck，GitHub 上有新版本时弹出窗口会提醒你。它读取的是 Astra 本来就会下载的已知故障列表，不会额外发起请求。"
+  },
+  "feature_releaseUpdateNotice_name": {
+    "message": "ZIP 安装的更新提醒"
+  },
   "feature_remainingTimeCompact_desc": {
     "message": "以分钟显示剩余时间（例如 -1h24m），而不是完整的 h:mm:ss。"
   },
@@ -7398,6 +7404,18 @@
   },
   "relativeAgeYesterday": {
     "message": "昨天"
+  },
+  "releaseNoticeDetail": {
+    "message": "此副本通过 ZIP 安装，因此不会自动更新。"
+  },
+  "releaseNoticeDismissAria": {
+    "message": "关闭更新提醒"
+  },
+  "releaseNoticeOpen": {
+    "message": "获取"
+  },
+  "releaseNoticeTitleTpl": {
+    "message": "Astra Deck {version} 已发布"
   },
   "replayChatDensityAria": {
     "message": "此视频的聊天活跃度。点击图表可跳转。"

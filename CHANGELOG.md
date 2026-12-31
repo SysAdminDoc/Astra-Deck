@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+- If you installed Astra Deck from a ZIP, the popup now tells you when a newer release is on GitHub, with a button that opens its download page. It reads the known-breakage list Astra already downloads, so it makes no new request. Store installs never see it, dismissing it keeps it quiet until the next release, and there's a switch for it under Diagnostics.
+
 ## [4.117.0] (2026-12-31)
 
 ### Added

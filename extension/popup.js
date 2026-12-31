@@ -748,6 +748,10 @@ const whatsNewBanner = $('#whats-new');
 const whatsNewDetail = $('#whats-new-detail');
 const whatsNewOpenBtn = $('#whats-new-open');
 const whatsNewDismissBtn = $('#whats-new-dismiss');
+const releaseNotice = $('#release-notice');
+const releaseNoticeTitle = $('#release-notice-title');
+const releaseNoticeOpenBtn = $('#release-notice-open');
+const releaseNoticeDismissBtn = $('#release-notice-dismiss');
 const optionalHostBanner = $('#optional-host-banner');
 const optionalHostBannerDetail = $('#optional-host-banner-detail');
 const optionalHostGrantBtn = $('#optional-host-grant-btn');
@@ -3607,6 +3611,73 @@ async function dismissWhatsNew() {
     }
 }
 
+// ZIP and unpacked installs have no update_url. The known-breakage feed the
+// worker already fetches names the newest GitHub release on a signed comment
+// line, and background.js caches the verified copy under this key (its
+// FEATURE_DISABLE_FEED_CACHE_KEY), so the popup reads it without a request.
+const FEATURE_DISABLE_FEED_CACHE_KEY = 'ytkit-feature-disable-feed-v2';
+const RELEASE_NOTICE_DISMISSED_KEY = 'ytkit_release_notice_dismissed';
+const RELEASE_PAGE_URL_PREFIX = 'https://github.com/SysAdminDoc/Astra-Deck/releases/tag/v';
+// Store, policy and other installs update themselves.
+const RELEASE_NOTICE_INSTALL_TYPES = new Set(['development', 'sideload']);
+let releaseNoticeVersion = null;
+
+async function refreshReleaseNotice() {
+    if (!releaseNotice) return null;
+    releaseNotice.hidden = true;
+    releaseNoticeVersion = null;
+    try {
+        const items = await storageGet([SETTINGS_STORAGE_KEY, FEATURE_DISABLE_FEED_CACHE_KEY, RELEASE_NOTICE_DISMISSED_KEY]);
+        const settings = isPlainObject(items[SETTINGS_STORAGE_KEY]) ? items[SETTINGS_STORAGE_KEY] : {};
+        // Known-Breakage Notices off means the feed isn't read at all.
+        if (settings.featureDisableFeed === false || settings.releaseUpdateNotice === false) return null;
+        const latest = globalThis.YTKitCore?.newerReleaseVersion?.(
+            items[FEATURE_DISABLE_FEED_CACHE_KEY]?.text, manifestVersion);
+        if (!latest || items[RELEASE_NOTICE_DISMISSED_KEY] === latest) return null;
+        const self = await callExtensionApi(ext?.management, 'getSelf');
+        if (!RELEASE_NOTICE_INSTALL_TYPES.has(self?.installType)) return null;
+        releaseNoticeVersion = latest;
+        if (releaseNoticeTitle) {
+            releaseNoticeTitle.textContent = t('releaseNoticeTitleTpl', 'Astra Deck {version} is out')
+                .replace('{version}', latest);
+        }
+        releaseNotice.hidden = false;
+        return latest;
+    } catch (_) {
+        // reason: no management API or no cached feed means no notice; the
+        // popup must open the same either way.
+        return null;
+    }
+}
+
+async function dismissReleaseNotice() {
+    const version = releaseNoticeVersion;
+    if (releaseNotice) releaseNotice.hidden = true;
+    if (!version) return;
+    try {
+        await storageSet({ [RELEASE_NOTICE_DISMISSED_KEY]: version });
+    } catch (err) {
+        console.warn('[Astra Deck popup] update notice dismiss persist failed:', err);
+    }
+}
+
+async function openReleaseNotice() {
+    const version = releaseNoticeVersion;
+    if (!version) return;
+    // Dismiss first: the new tab closes the popup (see whats-new-open).
+    void dismissReleaseNotice();
+    const url = RELEASE_PAGE_URL_PREFIX + version;
+    try {
+        if (ext?.tabs?.create) {
+            await callExtensionApi(ext.tabs, 'create', { url, active: true });
+        } else {
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+    } catch (err) {
+        console.warn('[Astra Deck popup] update notice open failed:', err);
+    }
+}
+
 if (welcomeDismissBtn) {
     welcomeDismissBtn.addEventListener('click', () => { void dismissWelcomeCard('skip'); });
 }
@@ -3628,6 +3699,8 @@ if (welcomePresetSkipBtn) {
 if (whatsNewDismissBtn) {
     whatsNewDismissBtn.addEventListener('click', () => { void dismissWhatsNew(); });
 }
+releaseNoticeDismissBtn?.addEventListener('click', () => { void dismissReleaseNotice(); });
+releaseNoticeOpenBtn?.addEventListener('click', () => { void openReleaseNotice(); });
 if (whatsNewOpenBtn) {
     whatsNewOpenBtn.addEventListener('click', async () => {
         // Anchor pattern matches GitHub's auto-generated heading slugs
@@ -5435,6 +5508,7 @@ function installWheelScrolling() {
     // blocks on either.
     void renderFirstRunSurfaces();
     void refreshSiteAccessBanner();
+    void refreshReleaseNotice();
 
     // v4.29.0: restore the persisted schema-overview expanded set BEFORE
     // the first render so the user sees their open categories on open.
@@ -5544,6 +5618,7 @@ function installWheelScrolling() {
             // Profile flips (githubFullProfile / safeStoreProfile) must
             // show/hide the companion update buttons immediately.
             refreshCompanionUpdateVisibility();
+            void refreshReleaseNotice();
             void refreshAiCredentialManager();
             // v4.23.0: keep the schema overview's counts in sync
             // when settings change from any source — but never blow away

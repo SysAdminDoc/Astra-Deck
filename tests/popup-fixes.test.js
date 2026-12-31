@@ -1392,3 +1392,78 @@ test('the site access Grant button requests the YouTube pattern and hides the ba
     assert.deepEqual(declined.state.statuses, [], 'a dismissed prompt is not an error');
     assert.equal(declined.sandbox.siteAccessBanner.hidden, false, 'the banner stays while access is still withheld');
 });
+
+// ZIP update notice: the popup reads the worker's verified feed cache and
+// shows the newest release only to installs that can't update themselves.
+function loadReleaseNotice({ installType = 'development', settings = {}, latest = '4.200.0', dismissed, version = '4.118.0' } = {}) {
+    const vm = require('node:vm');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8');
+    const start = source.indexOf('// ZIP and unpacked installs have no update_url.');
+    const end = source.indexOf('\nif (welcomeDismissBtn)', start);
+    assert.ok(start > -1 && end > start, 'popup.js must define the update notice block');
+
+    const feedText = latest === null ? '# astra-feed: sequence=1 issued=2026-01-01T00:00:00Z expires=2026-03-01T00:00:00Z\n'
+        : `# astra-feed: sequence=1 issued=2026-01-01T00:00:00Z expires=2026-03-01T00:00:00Z\n# astra-latest: ${latest}\n`;
+    const stored = {
+        ytSuiteSettings: settings,
+        'ytkit-feature-disable-feed-v2': { text: feedText, cachedAt: 1 },
+        ...(dismissed ? { ytkit_release_notice_dismissed: dismissed } : {})
+    };
+    const state = { writes: [], tabs: [] };
+    const sandbox = {
+        console: { warn() {}, error() {} },
+        SETTINGS_STORAGE_KEY: 'ytSuiteSettings',
+        manifestVersion: version,
+        YTKitCore: { newerReleaseVersion: require('../extension/core/feature-disable-feed.js').newerReleaseVersion },
+        isPlainObject: (v) => !!v && typeof v === 'object' && !Array.isArray(v),
+        storageGet: async (keys) => Object.fromEntries(keys.filter((key) => key in stored).map((key) => [key, stored[key]])),
+        storageSet: async (patch) => { state.writes.push(patch); Object.assign(stored, patch); },
+        ext: {
+            management: { getSelf: async () => ({ installType }) },
+            tabs: { create: async (details) => { state.tabs.push(details.url); } }
+        },
+        callExtensionApi: (target, method, ...args) => target[method](...args),
+        releaseNotice: { hidden: true },
+        releaseNoticeTitle: { textContent: '' },
+        t: (_key, fallback) => fallback
+    };
+    sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    vm.runInContext(source.slice(start, end)
+        + '\nglobalThis.__api = { refreshReleaseNotice, dismissReleaseNotice, openReleaseNotice };', sandbox);
+    return { api: sandbox.__api, state, sandbox };
+}
+
+test('a ZIP install behind the feed\'s latest release sees the update notice until it is dismissed', async () => {
+    const { api, state, sandbox } = loadReleaseNotice();
+    assert.equal(await api.refreshReleaseNotice(), '4.200.0');
+    assert.equal(sandbox.releaseNotice.hidden, false);
+    assert.equal(sandbox.releaseNoticeTitle.textContent, 'Astra Deck 4.200.0 is out');
+
+    await api.openReleaseNotice();
+    assert.deepEqual(state.tabs, ['https://github.com/SysAdminDoc/Astra-Deck/releases/tag/v4.200.0']);
+    // JSON round trip: the patch object comes from the vm's realm.
+    assert.deepEqual(JSON.parse(JSON.stringify(state.writes)), [{ ytkit_release_notice_dismissed: '4.200.0' }]);
+    assert.equal(await api.refreshReleaseNotice(), null, 'once seen, the same version stays quiet');
+    assert.equal(sandbox.releaseNotice.hidden, true);
+
+    assert.equal(await loadReleaseNotice({ dismissed: '4.199.0' }).api.refreshReleaseNotice(), '4.200.0',
+        'a newer release than the one dismissed shows again');
+});
+
+test('the update notice stays hidden for store installs, current builds and either switch off', async () => {
+    const cases = [
+        ['store install', { installType: 'normal' }],
+        ['policy install', { installType: 'admin' }],
+        ['current build', { version: '4.200.0' }],
+        ['feed without the line', { latest: null }],
+        ['update notice off', { settings: { releaseUpdateNotice: false } }],
+        ['Known-Breakage Notices off', { settings: { featureDisableFeed: false } }]
+    ];
+    for (const [label, options] of cases) {
+        const { api, sandbox } = loadReleaseNotice(options);
+        assert.equal(await api.refreshReleaseNotice(), null, label);
+        assert.equal(sandbox.releaseNotice.hidden, true, label);
+    }
+    assert.equal(await loadReleaseNotice({ installType: 'sideload' }).api.refreshReleaseNotice(), '4.200.0');
+});

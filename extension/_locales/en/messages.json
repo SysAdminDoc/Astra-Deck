@@ -4942,6 +4942,12 @@
   "feature_reducedMotion_name": {
     "message": "Reduced Motion (strong)"
   },
+  "feature_releaseUpdateNotice_desc": {
+    "message": "If you installed Astra Deck from a ZIP, the popup says when a newer version is on GitHub. It reads the known-breakage list Astra already downloads, so it adds no request of its own."
+  },
+  "feature_releaseUpdateNotice_name": {
+    "message": "Update Notice for ZIP Installs"
+  },
   "feature_remainingTimeCompact_desc": {
     "message": "Show remaining time as minutes (e.g. -1h24m) instead of full h:mm:ss."
   },
@@ -7426,6 +7432,18 @@
   },
   "relativeAgeYesterday": {
     "message": "Yesterday"
+  },
+  "releaseNoticeDetail": {
+    "message": "This copy was installed from a ZIP, so it won't update itself."
+  },
+  "releaseNoticeDismissAria": {
+    "message": "Dismiss the update notice"
+  },
+  "releaseNoticeOpen": {
+    "message": "Get it"
+  },
+  "releaseNoticeTitleTpl": {
+    "message": "Astra Deck {version} is out"
   },
   "replayChatDensityAria": {
     "message": "Chat activity across this video. Click the chart to seek."

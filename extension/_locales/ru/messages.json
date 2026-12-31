@@ -4923,6 +4923,12 @@
   "feature_reducedMotion_name": {
     "message": "Уменьшение движения (сильное)"
   },
+  "feature_releaseUpdateNotice_desc": {
+    "message": "Если вы установили Astra Deck из ZIP-архива, всплывающее окно сообщит, когда на GitHub появится новая версия. Оно читает список известных поломок, который Astra и так загружает, и не делает отдельных запросов."
+  },
+  "feature_releaseUpdateNotice_name": {
+    "message": "Уведомление об обновлении для установок из ZIP"
+  },
   "feature_remainingTimeCompact_desc": {
     "message": "Показывать оставшееся время в минутах (например, -1h24m) вместо полного формата ч:мм:сс."
   },
@@ -7398,6 +7404,18 @@
   },
   "relativeAgeYesterday": {
     "message": "Вчера"
+  },
+  "releaseNoticeDetail": {
+    "message": "Эта копия установлена из ZIP-архива, поэтому сама не обновляется."
+  },
+  "releaseNoticeDismissAria": {
+    "message": "Закрыть уведомление об обновлении"
+  },
+  "releaseNoticeOpen": {
+    "message": "Скачать"
+  },
+  "releaseNoticeTitleTpl": {
+    "message": "Вышла версия Astra Deck {version}"
   },
   "replayChatDensityAria": {
     "message": "Активность чата в этом видео. Нажмите на график, чтобы перемотать."

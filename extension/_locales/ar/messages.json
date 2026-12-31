@@ -4923,6 +4923,12 @@
   "feature_reducedMotion_name": {
     "message": "تقليل الحركة (قوي)"
   },
+  "feature_releaseUpdateNotice_desc": {
+    "message": "إذا ثبّتّ Astra Deck من ملف ZIP، فستخبرك النافذة المنبثقة عند توفر إصدار أحدث على GitHub. وهي تقرأ قائمة الأعطال المعروفة التي ينزّلها Astra أصلًا، فلا تضيف أي طلب خاص بها."
+  },
+  "feature_releaseUpdateNotice_name": {
+    "message": "إشعار التحديث لتثبيتات ZIP"
+  },
   "feature_remainingTimeCompact_desc": {
     "message": "عرض الوقت المتبقي بالدقائق (مثل -1h24m) بدلاً من h:mm:ss كاملاً."
   },
@@ -7398,6 +7404,18 @@
   },
   "relativeAgeYesterday": {
     "message": "أمس"
+  },
+  "releaseNoticeDetail": {
+    "message": "ثُبّتت هذه النسخة من ملف ZIP، لذلك لا تُحدّث نفسها."
+  },
+  "releaseNoticeDismissAria": {
+    "message": "إغلاق إشعار التحديث"
+  },
+  "releaseNoticeOpen": {
+    "message": "احصل عليه"
+  },
+  "releaseNoticeTitleTpl": {
+    "message": "صدر Astra Deck {version}"
   },
   "replayChatDensityAria": {
     "message": "نشاط الدردشة عبر هذا الفيديو. انقر على المخطط للانتقال."

@@ -5217,6 +5217,7 @@ const STORAGE_KEYS = Object.freeze({
             watchPageTabs: false,
             redditComments: false,
             featureDisableFeed: true,
+            releaseUpdateNotice: true,
             openThumbnailButton: false,
             channelLandingTab: "videos",
             selectorAutoRefresh: false,

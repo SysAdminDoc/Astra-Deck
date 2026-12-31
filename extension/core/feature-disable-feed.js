@@ -309,6 +309,50 @@
         return [formatFeedEnvelope(envelope), ...lines].join(eol);
     }
 
+    // The newest GitHub release, on a comment line inside the signed body:
+    //
+    //   # astra-latest: 4.117.0
+    //
+    // Only `npm run sign:feeds -- --latest X` writes it, once a GitHub release
+    // with packages is up, so a bare tag never reaches ZIP installs. Builds
+    // before 4.118.0 skip it like any other comment, and the envelope line
+    // stays exactly as older builds expect.
+    const FEED_LATEST_PREFIX = '# astra-latest:';
+    const FEED_LATEST_PATTERN = /^# astra-latest: (\d{1,6}\.\d{1,6}\.\d{1,6})$/;
+
+    function readFeedLatestVersion(text) {
+        const body = typeof text === 'string' ? text : '';
+        if (!body || body.length > MAX_FEED_BYTES) return null;
+        for (const raw of body.split(/\r?\n/)) {
+            const line = raw.trim();
+            if (!line.startsWith(FEED_LATEST_PREFIX)) continue;
+            // The first such line decides; a malformed one means no notice.
+            return FEED_LATEST_PATTERN.exec(line)?.[1] || null;
+        }
+        return null;
+    }
+
+    // The release to tell this build about, or null when it is current.
+    function newerReleaseVersion(text, runningVersion) {
+        const latest = readFeedLatestVersion(text);
+        const running = parseRunningVersion(runningVersion);
+        if (!latest || !running) return null;
+        return compareVersions(parseVersion(latest), running) > 0 ? latest : null;
+    }
+
+    // Puts the latest-release line right under the envelope, replacing any
+    // older one.
+    function stampFeedLatestVersion(text, version) {
+        if (!VERSION_PATTERN.test(String(version || ''))) {
+            throw new Error(`not a release version: ${version}`);
+        }
+        const body = String(text || '');
+        const eol = body.includes('\r\n') ? '\r\n' : '\n';
+        const lines = body.split(/\r?\n/).filter((line) => !line.trim().startsWith(FEED_LATEST_PREFIX));
+        lines.splice(lines[0]?.startsWith(FEED_ENVELOPE_PREFIX) ? 1 : 0, 0, `${FEED_LATEST_PREFIX} ${version}`);
+        return lines.join(eol);
+    }
+
     // Decides what to do with a cached feed body without fetching anything.
     // Split out from the fetch so the freshness policy is testable on its own
     // and so a caller with no network still gets the right answer.
@@ -334,6 +378,7 @@
     core.FEATURE_DISABLE_FEED_MAX_BYTES = MAX_FEED_BYTES;
     core.readFeatureDisableFeedEnvelope = readFeedEnvelope;
     core.checkFeatureDisableFeedEnvelope = checkFeedEnvelope;
+    core.newerReleaseVersion = newerReleaseVersion;
 
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = {
@@ -343,6 +388,9 @@
             checkFeedEnvelope,
             formatFeedEnvelope,
             stampFeedEnvelope,
+            readFeedLatestVersion,
+            newerReleaseVersion,
+            stampFeedLatestVersion,
             FEED_MAX_VALIDITY_MS,
             FEED_DEFAULT_VALIDITY_MS,
             FEED_CLOCK_SKEW_MS,

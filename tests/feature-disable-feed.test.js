@@ -338,3 +338,33 @@ test('envelope checks cover expiry and a bounded clock skew', () => {
     assert.equal(feed.checkFeedEnvelope(ENVELOPE, ENVELOPE.issuedAt - DAY_MS + 1000), null, 'inside the skew allowance');
     assert.equal(feed.checkFeedEnvelope(ENVELOPE, ENVELOPE.issuedAt - 2 * DAY_MS), 'issued-in-future');
 });
+
+// --- Latest-release line (ZIP update notice) ------------------------------
+
+test('the latest-release line rides under the envelope without changing what the feed pauses', () => {
+    const feed = loadFeed();
+    const body = feed.stampFeedEnvelope('# comment\nfeature,issue,broken-from,fixed-in\nreturnDislike,412,4.80.0,\n', ENVELOPE);
+    const stamped = feed.stampFeedLatestVersion(body, '4.118.0');
+    assert.equal(stamped.split('\n')[1], '# astra-latest: 4.118.0');
+    assert.deepEqual(feed.readFeedEnvelope(stamped), ENVELOPE, 'the anchored envelope line older builds read is untouched');
+    assert.deepEqual([...parse(stamped).disabled], [...parse(body).disabled]);
+    assert.equal(parse(stamped).rejected.length, 0, 'older builds read the line as a comment');
+    assert.equal(feed.stampFeedLatestVersion(stamped, '4.119.0').split('\n').filter((line) => line.startsWith('# astra-latest:')).length, 1,
+        're-stamping replaces the line');
+    assert.throws(() => feed.stampFeedLatestVersion(body, 'v4.118'), /release version/);
+});
+
+test('the update notice names a release only when it is newer than the running build', () => {
+    const feed = loadFeed();
+    const text = (latest) => `# astra-feed: sequence=4 issued=2026-10-01T00:00:00Z expires=2026-11-30T00:00:00Z\n${latest}\nfeature,issue,broken-from,fixed-in\n`;
+    assert.equal(feed.newerReleaseVersion(text('# astra-latest: 4.118.0'), '4.117.0'), '4.118.0', 'older build');
+    assert.equal(feed.newerReleaseVersion(text('# astra-latest: 4.118.0'), '4.118.0'), null, 'equal build');
+    assert.equal(feed.newerReleaseVersion(text('# astra-latest: 4.118.0'), '4.119.2'), null, 'newer build');
+    assert.equal(feed.newerReleaseVersion(text('# astra-latest: 4.118.0'), '4.117.9.1'), '4.118.0', 'four-part running version');
+    for (const malformed of ['# astra-latest: 4.118', '# astra-latest: v4.118.0', '# astra-latest: 4.118.0-beta', '# astra-latest:4.118.0']) {
+        assert.equal(feed.newerReleaseVersion(text(malformed), '1.0.0'), null, malformed);
+    }
+    assert.equal(feed.newerReleaseVersion(text('# just a comment'), '1.0.0'), null, 'a feed without the line');
+    assert.equal(feed.newerReleaseVersion(null, '1.0.0'), null);
+    assert.equal(feed.newerReleaseVersion(text('# astra-latest: 4.118.0'), 'garbage'), null);
+});

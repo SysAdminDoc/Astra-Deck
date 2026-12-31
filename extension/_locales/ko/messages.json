@@ -4923,6 +4923,12 @@
   "feature_reducedMotion_name": {
     "message": "모션 감소 (강력)"
   },
+  "feature_releaseUpdateNotice_desc": {
+    "message": "ZIP으로 Astra Deck을 설치했다면 GitHub에 새 버전이 나왔을 때 팝업에서 알려 줍니다. Astra가 이미 받아 오는 알려진 오류 목록을 읽을 뿐이라 별도 요청은 없습니다."
+  },
+  "feature_releaseUpdateNotice_name": {
+    "message": "ZIP 설치용 업데이트 알림"
+  },
   "feature_remainingTimeCompact_desc": {
     "message": "남은 시간을 h:mm:ss 대신 분 단위(예: -1h24m)로 표시합니다."
   },
@@ -7398,6 +7404,18 @@
   },
   "relativeAgeYesterday": {
     "message": "어제"
+  },
+  "releaseNoticeDetail": {
+    "message": "이 사본은 ZIP으로 설치되어 스스로 업데이트되지 않습니다."
+  },
+  "releaseNoticeDismissAria": {
+    "message": "업데이트 알림 닫기"
+  },
+  "releaseNoticeOpen": {
+    "message": "받기"
+  },
+  "releaseNoticeTitleTpl": {
+    "message": "Astra Deck {version} 출시"
   },
   "replayChatDensityAria": {
     "message": "이 동영상의 채팅 활동입니다. 차트를 클릭하면 해당 위치로 이동합니다."

@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.117.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `544` entries across `18` categories |
+| Settings schema | `545` entries across `18` categories |
 | Runtime graph | `148` modules, including `55` peeled feature modules and `352` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 538 settings, with its default, the values it takes and which builds have it.
+Every one of the 539 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -928,13 +928,14 @@ Every one of the 538 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Diagnostics</strong>: 4 settings</summary>
+<summary><strong>Diagnostics</strong>: 5 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
 | <a id="setting-debugMode"></a><strong>Debug Mode</strong><br><code>debugMode</code> | Enable verbose diagnostic logging to the console | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-diagnosticLog"></a><strong>Diagnostic Error Log</strong><br><code>diagnosticLog</code> | Keeps a list of Astra's recent errors that you can save as a file for a bug report. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-featureDisableFeed"></a><strong>Known-Breakage Notices</strong><br><code>featureDisableFeed</code> | Pauses a feature that a YouTube change has broken until a fix is out. Astra reads a small list from its GitHub repository, and that list can only pause features. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v4.84.0</code> |
+| <a id="setting-releaseUpdateNotice"></a><strong>Release update notice</strong><br><code>releaseUpdateNotice</code> | Shows a popup notice when a ZIP or unpacked install is behind the newest GitHub release named on the known-breakage list. It reads the copy that list already fetched, so it makes no request, and store installs never show it. | Default: On | Extension only<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v4.118.0</code> |
 | <a id="setting-selectorAutoRefresh"></a><strong>Selector auto refresh</strong><br><code>selectorAutoRefresh</code> | Checks once a day for an updated page-matching rule set, through the same signed fetch, digest verification and rollback the manual Refresh button uses. Off by default, and no request is made while it is off. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply<br>Since <code>v4.89.0</code> |
 
 </details>
