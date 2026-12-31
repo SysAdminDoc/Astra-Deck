@@ -34,6 +34,7 @@
   "channelLengthSort": true,
   "channelPlayAll": false,
   "hidePlayables": true,
+  "hideChannelBanner": false,
   "hideMembersOnly": true,
   "hideNewsHome": true,
   "hidePlaylistsHome": true,

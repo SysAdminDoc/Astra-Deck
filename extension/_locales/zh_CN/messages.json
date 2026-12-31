@@ -3933,6 +3933,12 @@
   "feature_hideAutoplayToggle_name": {
     "message": "隐藏自动播放开关"
   },
+  "feature_hideChannelBanner_desc": {
+    "message": "隐藏频道页面顶部的横幅图片，以及部分频道在名称后面播放的视频。名称、订阅按钮和标签页保持原位。"
+  },
+  "feature_hideChannelBanner_name": {
+    "message": "隐藏频道横幅和背景"
+  },
   "feature_hideChannelJoinButton_desc": {
     "message": "移除频道页上的加入/会员按钮"
   },

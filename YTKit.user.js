@@ -1856,6 +1856,8 @@ const ASTRA_DECK_BUILD = {
 		"feature_hideAutoChapters_name": "Hide AI Chapters",
 		"feature_hideAutoplayToggle_desc": "Removes the autoplay toggle switch from the player controls",
 		"feature_hideAutoplayToggle_name": "Hide Autoplay Toggle",
+		"feature_hideChannelBanner_desc": "Hides the banner art at the top of a channel page and the video some channels play behind their name. The name, subscribe button and tabs stay where they are.",
+		"feature_hideChannelBanner_name": "Hide Channel Banner and Backdrop",
 		"feature_hideChannelJoinButton_desc": "Remove the Join/membership button on channel pages",
 		"feature_hideChannelJoinButton_name": "Hide Channel Join Button",
 		"feature_hideChannelWatermark_desc": "Hides the channel's logo in the bottom corner of the video. Captions stay where they are.",

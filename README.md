@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.119.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `550` entries across `18` categories |
+| Settings schema | `551` entries across `18` categories |
 | Runtime graph | `150` modules, including `56` peeled feature modules and `355` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 544 settings, with its default, the values it takes and which builds have it.
+Every one of the 545 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -374,12 +374,13 @@ Every one of the 544 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Feeds and layout</strong>: 17 settings</summary>
+<summary><strong>Feeds and layout</strong>: 18 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
 | <a id="setting-hideSubscriptionsRelevantShelf"></a><strong>Hide &quot;Most Relevant&quot; in Subscriptions</strong><br><code>hideSubscriptionsRelevantShelf</code> | Remove the shelf YouTube puts above your newest uploads. Shorts and the rest of the feed stay. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-hidePlayables"></a><strong>Hide Playables</strong><br><code>hidePlayables</code> | Hide YouTube Playables gaming content from feeds | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-hideChannelBanner"></a><strong>Hide Channel Banner and Backdrop</strong><br><code>hideChannelBanner</code> | Hides the banner art at the top of a channel page and the video some channels play behind their name. The name, subscribe button and tabs stay where they are. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.120.0</code> |
 | <a id="setting-hideMembersOnly"></a><strong>Hide Members Only</strong><br><code>hideMembersOnly</code> | Hide members-only feed cards on Home and Subscriptions | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideNewsHome"></a><strong>Hide News Section</strong><br><code>hideNewsHome</code> | Hide news sections from the homepage | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hidePlaylistsHome"></a><strong>Hide Playlist Shelves</strong><br><code>hidePlaylistsHome</code> | Hide playlist sections from the homepage | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

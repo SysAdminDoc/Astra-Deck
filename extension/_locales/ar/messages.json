@@ -3933,6 +3933,12 @@
   "feature_hideAutoplayToggle_name": {
     "message": "إخفاء مفتاح التشغيل التلقائي"
   },
+  "feature_hideChannelBanner_desc": {
+    "message": "يخفي صورة البانر أعلى صفحة القناة والفيديو الذي تعرضه بعض القنوات خلف اسمها. يبقى الاسم وزر الاشتراك وعلامات التبويب في أماكنها."
+  },
+  "feature_hideChannelBanner_name": {
+    "message": "إخفاء بانر القناة وخلفيتها"
+  },
   "feature_hideChannelJoinButton_desc": {
     "message": "إزالة زر الانضمام/العضوية من صفحات القنوات"
   },

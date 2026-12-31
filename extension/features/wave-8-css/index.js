@@ -131,6 +131,21 @@
         return `:is(${list.join(', ')}) { display: none !important; }`;
     }
 
+    // Channel header art, from the profile pack's `banner` hook with the same
+    // guard. Only on channel pages: playlist pages use the same page header.
+    // The name, handle, subscribe button and tabs are siblings and stay.
+    const CHANNEL_BANNER_FALLBACK = Object.freeze([
+        '#page-header-banner',
+        '.ytPageHeaderViewModelBackground',
+        '.ytPageHeaderViewModelVideoBannerSpacer'
+    ]);
+
+    function buildHideChannelBannerCss(chain) {
+        const selectors = (Array.isArray(chain) ? chain : []).filter(isContainedSelector);
+        const list = selectors.length ? selectors : CHANNEL_BANNER_FALLBACK;
+        return `ytd-browse[page-subtype="channels"] :is(${list.join(', ')}) { display: none !important; }`;
+    }
+
     // v4.47.0 NF5 wave 3: lifecycle specs for the five wave-8 CSS-only
     // feature ids this module owns. These specs now own style injection
     // and body-class teardown via core/styles.js; ytkit.js's cssFeature()
@@ -155,6 +170,7 @@
         buildDisableMiniPlayerCss,
         buildNyanCatProgressBarCss,
         buildHideCommentAttachmentsCss,
+        buildHideChannelBannerCss,
         LIFECYCLE_SPECS
     });
 
@@ -184,6 +200,7 @@
             buildNyanCatProgressBarCss,
             buildHideCommentAttachmentsCss,
             COMMENT_ATTACHMENT_FALLBACK,
+            buildHideChannelBannerCss,
             LIFECYCLE_SPECS
         };
     }

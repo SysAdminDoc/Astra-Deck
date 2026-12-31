@@ -3933,6 +3933,12 @@
   "feature_hideAutoplayToggle_name": {
     "message": "自動再生トグルを非表示"
   },
+  "feature_hideChannelBanner_desc": {
+    "message": "チャンネルページ上部のバナー画像と、一部のチャンネルが名前の背後で再生する動画を非表示にします。名前、登録ボタン、タブはそのままの位置に残ります。"
+  },
+  "feature_hideChannelBanner_name": {
+    "message": "チャンネルのバナーと背景を非表示"
+  },
   "feature_hideChannelJoinButton_desc": {
     "message": "チャンネルページの参加/メンバーシップボタンを削除"
   },

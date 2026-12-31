@@ -26,6 +26,20 @@
         'ytd-c4-tabbed-header-renderer',
         'ytd-browse[page-subtype="channels"] ytd-c4-tabbed-header-renderer'
     ]);
+    // Header art on a channel page: the banner image, the video backdrop
+    // some channels got in late 2026, and the spacer that keeps room for
+    // that backdrop under the header. Read by Hide Channel Banner and
+    // Backdrop, scoped to channel pages there.
+    const hooks = Object.freeze({
+        banner: Object.freeze({
+            stable: Object.freeze([
+                '#page-header-banner',
+                '.ytPageHeaderViewModelBackground',
+                '.ytPageHeaderViewModelVideoBannerSpacer'
+            ]),
+            fallback: Object.freeze([])
+        })
+    });
     const captureEvidence = Object.freeze([
         'mhtml/WatchPage.mhtml',
         'mhtml/YouTube.mhtml',
@@ -42,6 +56,7 @@
         lastVerified: '2026-10-31',
         highChurn: true,
         needsFreshCapture: false,
+        hooks,
         notes: 'Resolve channel ID or handle from links, not visible text.'
     }));
 
@@ -53,6 +68,7 @@
         lastVerified: '2026-10-31',
         highChurn: true,
         needsFreshCapture: false,
+        hooks,
         notes: 'Alias for profile.'
     }));
 })();

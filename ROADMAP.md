@@ -24,12 +24,10 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: the smoke installs and runs the userscript under both 5.5.1 and the 5.6 beta, the fixture tests still reject a bad pin, or the install docs and the smoke are updated to the route that works.
   Complexity: S
 
-- [ ] P3: Hide the channel banner and the new channel video backdrop
-  Why: Control Panel for YouTube has a Hide channel banners switch, and its v1.44.0 made it cover the channel page's new video backdrops too. Astra has neither.
-  Evidence: https://github.com/insin/control-panel-for-youtube/releases/tag/v1.44.0; its `page.js` at that tag hides `#page-header-banner`, `.ytPageHeaderViewModelBackground` and `.ytPageHeaderViewModelVideoBannerSpacer` on `ytd-browse[page-subtype="channels"]` (https://raw.githubusercontent.com/insin/control-panel-for-youtube/v1.44.0/page.js). Control Panel has no license on GitHub, so take the element names as leads and write Astra's own rules. No shipped string mentions a channel banner, header art or backdrop.
-  Touches: a new hook in `extension/core/selector-packs/profile.js` (regenerated into `selector-packs.json`), the channel page group in `extension/ytkit.js` (a rule built from that hook), `core/settings-schema.js`, `_locales/*/messages.json`, and a capture of a channel that serves the backdrop.
-  Recommend: one "Hide channel banner and backdrop" switch, with the element names checked against a live capture first, because the backdrop is new and Control Panel also restores the header spacing it changes.
-  Acceptance: on a channel with a banner and one with a backdrop, the switch hides both and leaves the name, handle, subscribe button and tabs where they were.
+- [ ] P3: Check Hide Channel Banner and Backdrop on live channel pages
+  Why: the switch is built (`hideChannelBanner`, a rule from the `banner` hook in `extension/core/selector-packs/profile.js`, built by `buildHideChannelBannerCss` in `extension/features/wave-8-css/index.js`). Its three element names, `#page-header-banner`, `.ytPageHeaderViewModelBackground` and `.ytPageHeaderViewModelVideoBannerSpacer`, came from Control Panel for YouTube v1.44.0 (https://raw.githubusercontent.com/insin/control-panel-for-youtube/v1.44.0/page.js) and haven't been seen on a live page here. Control Panel also restores header spacing the backdrop changes, which this rule doesn't do yet.
+  Where: a capture of a channel with a plain banner and one that serves the video backdrop, with the switch on and off.
+  Acceptance: both channels lose the art and keep the name, handle, subscribe button and tabs where they were, with no gap left above the header. If the backdrop leaves a gap or white-on-light text, add the spacing rule to the builder; if a name is wrong, fix the hook and re-sign `selector-packs.json`.
   Complexity: S
 
 - [ ] P3: Capture the four surfaces the 2026-12-24 polish pass didn't reach

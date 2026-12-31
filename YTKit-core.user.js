@@ -4226,6 +4226,16 @@ __astraDeckRegistry["core/selector-packs/profile.js"] = function (globalThis, se
 		'ytd-c4-tabbed-header-renderer',
 		'ytd-browse[page-subtype="channels"] ytd-c4-tabbed-header-renderer'
 	]);
+	const hooks = Object.freeze({
+		banner: Object.freeze({
+			stable: Object.freeze([
+				'#page-header-banner',
+				'.ytPageHeaderViewModelBackground',
+				'.ytPageHeaderViewModelVideoBannerSpacer'
+			]),
+			fallback: Object.freeze([])
+		})
+	});
 	const captureEvidence = Object.freeze([
 		'mhtml/WatchPage.mhtml',
 		'mhtml/YouTube.mhtml',
@@ -4241,6 +4251,7 @@ __astraDeckRegistry["core/selector-packs/profile.js"] = function (globalThis, se
 		lastVerified: '2026-10-31',
 		highChurn: true,
 		needsFreshCapture: false,
+		hooks,
 		notes: 'Resolve channel ID or handle from links, not visible text.'
 	}));
 	registry.set('channelProfile', Object.freeze({
@@ -4251,6 +4262,7 @@ __astraDeckRegistry["core/selector-packs/profile.js"] = function (globalThis, se
 		lastVerified: '2026-10-31',
 		highChurn: true,
 		needsFreshCapture: false,
+		hooks,
 		notes: 'Alias for profile.'
 	}));
 })();
@@ -14782,6 +14794,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "channelLengthSort", category: "shell", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.100.0" }),
 	Object.freeze({ key: "channelPlayAll", category: "shell", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
 	Object.freeze({ key: "hidePlayables", category: "feed", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "hideChannelBanner", category: "feed", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.120.0" }),
 	Object.freeze({ key: "hideMembersOnly", category: "feed", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hideNewsHome", category: "feed", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hidePlaylistsHome", category: "feed", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),

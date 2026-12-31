@@ -55,8 +55,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 540 with Hide Comment GIFs and Images,
     // 541 with Daily Limit Action,
     // 543 with Comment Danmaku and its opacity,
-    // 544 with Blur Instead of Hide.
-    assert.equal(entries.length, 544);
+    // 544 with Blur Instead of Hide,
+    // 545 with Hide Channel Banner and Backdrop.
+    assert.equal(entries.length, 545);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

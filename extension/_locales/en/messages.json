@@ -3952,6 +3952,12 @@
   "feature_hideAutoplayToggle_name": {
     "message": "Hide Autoplay Toggle"
   },
+  "feature_hideChannelBanner_desc": {
+    "message": "Hides the banner art at the top of a channel page and the video some channels play behind their name. The name, subscribe button and tabs stay where they are."
+  },
+  "feature_hideChannelBanner_name": {
+    "message": "Hide Channel Banner and Backdrop"
+  },
   "feature_hideChannelJoinButton_desc": {
     "message": "Remove the Join/membership button on channel pages"
   },

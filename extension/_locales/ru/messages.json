@@ -3933,6 +3933,12 @@
   "feature_hideAutoplayToggle_name": {
     "message": "Скрыть переключатель автовоспроизведения"
   },
+  "feature_hideChannelBanner_desc": {
+    "message": "Скрывает баннер вверху страницы канала и видео, которое некоторые каналы показывают за своим названием. Название, кнопка подписки и вкладки остаются на месте."
+  },
+  "feature_hideChannelBanner_name": {
+    "message": "Скрыть баннер и фон канала"
+  },
   "feature_hideChannelJoinButton_desc": {
     "message": "Убрать кнопку «Вступить»/«Подписка» на страницах каналов"
   },

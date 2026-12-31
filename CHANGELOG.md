@@ -8,6 +8,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ### Added
 - Bulk Card Actions can save the videos you picked to one of your playlists. Press Save to playlist, pick a playlist from the list YouTube offers in its own Save dialog, and up to 50 go in with one request. Playlists that already hold every pick are greyed out. The button only shows while you're signed in.
+- Hide Channel Banner and Backdrop hides the banner art at the top of a channel page, and the video some channels now play behind their name. It's off by default and doesn't touch the name, subscribe button or tabs.
 
 ### Fixed
 - Undo in the Watch Later Workbench sends the action name YouTube's own Watch Later button uses. It sent a shortened name YouTube doesn't accept, so restoring a removed video could fail.

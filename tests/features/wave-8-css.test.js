@@ -118,3 +118,21 @@ test('comment attachment CSS refuses selectors that could widen the rule', () =>
     assert.equal(wave8.buildHideCommentAttachmentsCss(['body)', 'ytw-x:not(.y)']), ':is(ytw-x:not(.y)) { display: none !important; }',
         'a bad entry is dropped and the good ones kept');
 });
+
+test('channel banner CSS follows the profile pack hook and stays on channel pages', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const asset = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'selector-packs.json'), 'utf8'));
+    const packs = asset.packs || asset.surfaces || asset;
+    const profile = Array.isArray(packs) ? packs.find((pack) => pack.surface === 'profile') : packs.profile;
+    const hook = profile.hooks.banner;
+    const chain = [...hook.stable, ...hook.fallback];
+    assert.deepEqual(chain,
+        ['#page-header-banner', '.ytPageHeaderViewModelBackground', '.ytPageHeaderViewModelVideoBannerSpacer'],
+        'the signed selector asset ships the banner hook');
+
+    const css = wave8.buildHideChannelBannerCss(chain);
+    assert.equal(css, 'ytd-browse[page-subtype="channels"] :is(#page-header-banner, .ytPageHeaderViewModelBackground, '
+        + '.ytPageHeaderViewModelVideoBannerSpacer) { display: none !important; }');
+    assert.equal(wave8.buildHideChannelBannerCss(['a), body, :is(b']), css, 'a hostile asset entry falls back to the shipped names');
+});

@@ -3933,6 +3933,12 @@
   "feature_hideAutoplayToggle_name": {
     "message": "Ocultar Botão de Reprodução Automática"
   },
+  "feature_hideChannelBanner_desc": {
+    "message": "Oculta a imagem do banner no topo da página de um canal e o vídeo que alguns canais exibem atrás do nome. O nome, o botão de inscrever-se e as abas ficam onde estão."
+  },
+  "feature_hideChannelBanner_name": {
+    "message": "Ocultar banner e fundo do canal"
+  },
   "feature_hideChannelJoinButton_desc": {
     "message": "Remover o botão Participar/Membro nas páginas de canais"
   },

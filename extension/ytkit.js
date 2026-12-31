@@ -5259,6 +5259,7 @@ const STORAGE_KEYS = Object.freeze({
             softBottomGradient: false,
             hideSeekChip: false,
             keepControlsWhileSeeking: false,
+            hideChannelBanner: false,
             hideChannelWatermark: false,
             hideCommentComposer: false,
             hideCommentReplyButton: false,
@@ -10261,6 +10262,19 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Home / Subscriptions',
             icon: 'play',
             pages: [PageTypes.CHANNEL]
+        }),
+        // Built at init from the profile pack's `banner` hook (see
+        // wave-8-css), like Hide Comment GIFs and Images.
+        cssFeature('hideChannelBanner', 'Hide Channel Banner and Backdrop', 'Hides the banner art at the top of a channel page and the video some channels play behind their name. The name, subscribe button and tabs stay where they are.', 'Home / Subscriptions', 'eye-off', '', {
+            init() {
+                const chain = globalThis.YTKitCore?.getSurfaceHookSelectorChain?.('profile', 'banner');
+                const css = globalThis.YTKitFeatures?.wave8Css?.buildHideChannelBannerCss?.(chain);
+                if (css) this._styleElement = injectStyle(css, this.id, true);
+            },
+            destroy() {
+                this._styleElement?.remove();
+                this._styleElement = null;
+            }
         }),
         cssFeature('hidePlayables', 'Hide Playables', 'Hide YouTube Playables gaming content from feeds', 'Home / Subscriptions', 'gamepad',
             `ytd-rich-section-renderer:has([is-playables]) { display: none !important; }`),

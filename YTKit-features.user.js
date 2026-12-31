@@ -5351,6 +5351,16 @@ __astraDeckRegistry["features/wave-8-css/index.js"] = function (globalThis, self
 		const list = selectors.length ? selectors : COMMENT_ATTACHMENT_FALLBACK;
 		return `:is(${list.join(', ')}){display:none!important}`;
 	}
+	const CHANNEL_BANNER_FALLBACK = Object.freeze([
+		'#page-header-banner',
+		'.ytPageHeaderViewModelBackground',
+		'.ytPageHeaderViewModelVideoBannerSpacer'
+	]);
+	function buildHideChannelBannerCss(chain) {
+		const selectors = (Array.isArray(chain) ? chain : []).filter(isContainedSelector);
+		const list = selectors.length ? selectors : CHANNEL_BANNER_FALLBACK;
+		return `ytd-browse[page-subtype="channels"] :is(${list.join(', ')}){display:none!important}`;
+	}
 	const LIFECYCLE_SPECS = Object.freeze([
 		createLifecycleSpec('hideNotificationButton',  'comments',     buildHideNotificationButtonCss,  ['all']),
 		createLifecycleSpec('noFrostedGlass',          'shell',        buildNoFrostedGlassCss,          ['all']),
@@ -5370,6 +5380,7 @@ __astraDeckRegistry["features/wave-8-css/index.js"] = function (globalThis, self
 		buildDisableMiniPlayerCss,
 		buildNyanCatProgressBarCss,
 		buildHideCommentAttachmentsCss,
+		buildHideChannelBannerCss,
 		LIFECYCLE_SPECS
 	});
 	try {
@@ -5395,6 +5406,7 @@ __astraDeckRegistry["features/wave-8-css/index.js"] = function (globalThis, self
 			buildNyanCatProgressBarCss,
 			buildHideCommentAttachmentsCss,
 			COMMENT_ATTACHMENT_FALLBACK,
+			buildHideChannelBannerCss,
 			LIFECYCLE_SPECS
 		};
 	}

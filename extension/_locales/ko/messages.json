@@ -3933,6 +3933,12 @@
   "feature_hideAutoplayToggle_name": {
     "message": "자동재생 토글 숨기기"
   },
+  "feature_hideChannelBanner_desc": {
+    "message": "채널 페이지 위쪽의 배너 이미지와 일부 채널이 이름 뒤에 재생하는 동영상을 숨깁니다. 이름, 구독 버튼, 탭은 제자리에 그대로 있습니다."
+  },
+  "feature_hideChannelBanner_name": {
+    "message": "채널 배너와 배경 숨기기"
+  },
   "feature_hideChannelJoinButton_desc": {
     "message": "채널 페이지에서 가입/멤버십 버튼 제거"
   },

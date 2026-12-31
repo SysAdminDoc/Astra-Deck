@@ -3933,6 +3933,12 @@
   "feature_hideAutoplayToggle_name": {
     "message": "Masquer le Toggle lecture automatique"
   },
+  "feature_hideChannelBanner_desc": {
+    "message": "Masque la bannière en haut d'une page de chaîne et la vidéo que certaines chaînes diffusent derrière leur nom. Le nom, le bouton S'abonner et les onglets restent à leur place."
+  },
+  "feature_hideChannelBanner_name": {
+    "message": "Masquer la bannière et le fond de la chaîne"
+  },
   "feature_hideChannelJoinButton_desc": {
     "message": "Supprimer le bouton Rejoindre/adhésion sur les pages de chaîne"
   },

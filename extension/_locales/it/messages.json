@@ -3933,6 +3933,12 @@
   "feature_hideAutoplayToggle_name": {
     "message": "Nascondi Toggle riproduzione automatica"
   },
+  "feature_hideChannelBanner_desc": {
+    "message": "Nasconde l'immagine del banner in cima alla pagina di un canale e il video che alcuni canali riproducono dietro il nome. Nome, pulsante Iscriviti e schede restano dove sono."
+  },
+  "feature_hideChannelBanner_name": {
+    "message": "Nascondi banner e sfondo del canale"
+  },
   "feature_hideChannelJoinButton_desc": {
     "message": "Rimuovi il pulsante Iscriviti/abbonamento nelle pagine canale"
   },
