@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.118.0] (2026-12-31)
+
 ### Added
 - If you installed Astra Deck from a ZIP, the popup now tells you when a newer release is on GitHub, with a button that opens its download page. It reads the known-breakage list Astra already downloads, so it makes no new request. Store installs never see it, dismissing it keeps it quiet until the next release, and there's a switch for it under Diagnostics.
 - New Hide Comment GIFs and Images switch under Comments. It hides the GIFs and pictures people attach to comments and keeps the comment text. If YouTube renames the attachment, a selector list refresh can fix it without waiting for a release.
