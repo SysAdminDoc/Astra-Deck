@@ -214,7 +214,8 @@
                     rating: Number(data.rating) || 0,
                     ...(Number.isFinite(rawDislikes) && rawDislikes >= 0
                         ? { rawDislikes }
-                        : {})
+                        : {}),
+                    ...(archivedCounts(data) || {})
                 };
                 _writeCache(videoId, record);
                 ExternalApiHealth?.recordSuccess?.('returnDislike', {
@@ -337,6 +338,13 @@
                     .replace('{used}', String(_budgetWindow.count))
                     .replace('{limit}', String(_BUDGET_PER_MIN))
                     .replace('{estimate}', estimateCopy);
+            }
+            const archived = archivedCounts(data);
+            if (archived) {
+                // i18n-static: the title and this line are both localized.
+                pill.title += '\n' + t('ui_rydArchivedTpl', 'Recorded in early 2022: {likes} likes, {dislikes} dislikes.')
+                    .replace('{likes}', _formatCount(archived.archivedLikes))
+                    .replace('{dislikes}', _formatCount(archived.archivedDislikes));
             }
             pill.setAttribute('aria-label', t('ui_rydCountAriaTpl', '{count} estimated dislikes. {estimate}')
                 .replace('{count}', countLabel)
@@ -480,6 +488,17 @@
             || rawDislikes < 0) return 'unknown';
         const band = SAMPLE_BANDS.find(entry => rawDislikes >= entry.minSample);
         return band ? band.confidence : 'low';
+    }
+
+    // The last like and dislike counts RYD recorded from YouTube itself, in
+    // early 2022. The API leaves both out when it has none, and a pair is only
+    // worth showing whole, so one missing or non-numeric field drops both.
+    // `typeof` for the same reason as sampleConfidence: Number(null) is 0.
+    function archivedCounts(record) {
+        const likes = record?.archivedLikes;
+        const dislikes = record?.archivedDislikes;
+        const valid = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0;
+        return valid(likes) && valid(dislikes) ? { archivedLikes: likes, archivedDislikes: dislikes } : null;
     }
 
     function createReturnDislikeCardsFeature(deps = {}) {
@@ -984,6 +1003,7 @@
         module.exports = {
             calculateLikeRatio,
             sampleConfidence,
+            archivedCounts,
             SAMPLE_BANDS,
             createReturnDislikeFeature,
             createReturnDislikeCardsFeature

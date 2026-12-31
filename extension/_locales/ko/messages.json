@@ -10858,6 +10858,9 @@
   "ui_commentLikeBadgeCountAriaTpl": {
     "message": "{label}. 좋아요 {count}개"
   },
+  "ui_rydArchivedTpl": {
+    "message": "2022년 초 기록: 좋아요 {likes}개, 싫어요 {dislikes}개."
+  },
   "ui_rydCachedTitleHoursTpl": {
     "message": "Return YouTube Dislike 싫어요 수 캐시됨({hours}시간 전)."
   },

@@ -179,7 +179,8 @@ test('Return Dislike renders the estimated count on the Shorts action bar across
                         dislikes: call === 0 ? 12345 : 42,
                         rawDislikes: call === 0 ? 12 : 800,
                         viewCount: 100,
-                        rating: 4.5
+                        rating: 4.5,
+                        ...(call === 0 ? { archivedLikes: 1500, archivedDislikes: 0 } : {})
                     }
                 };
             },
@@ -200,6 +201,12 @@ test('Return Dislike renders the estimated count on the Shorts action bar across
         assert.equal(estimate.dataset.confidence, 'low');
         assert.match(estimate.title, /12 recorded votes/);
         assert.equal(estimate.attributes['aria-label'], estimate.title);
+        const [liveLine, archivedLine, ...extra] = pill.title.split('\n');
+        assert.match(liveLine, /^Live dislike count from Return YouTube Dislike .*12 recorded votes\.$/,
+            'the existing tooltip copy is unchanged');
+        assert.equal(archivedLine, 'Recorded in early 2022: 1.5K likes, 0 dislikes.', 'zero shows as zero');
+        assert.deepEqual(extra, []);
+        assert.doesNotMatch(pill.attributes['aria-label'], /2022/, 'only the tooltip gains the line');
         assert.equal(hookCalls[0].surface, 'shortsShelf');
         assert.equal(hookCalls[0].hook, 'action.dislike');
 
@@ -224,6 +231,7 @@ test('Return Dislike renders the estimated count on the Shorts action bar across
         assert.equal(pill.dataset.confidence, 'high');
         assert.equal(estimate.dataset.confidence, 'high');
         assert.match(estimate.title, /800 recorded votes/);
+        assert.doesNotMatch(pill.title, /2022/, 'a video without archived counts gets no extra line');
         feature.destroy();
         assert.equal(timers.every((timer) => timer.cancelled), true,
             'teardown cancels every pending render so no pill can return later');
@@ -499,4 +507,21 @@ test('a thin sample is marked by shape, not colour alone', () => {
         'a colour-only signal is invisible in forced-colors and to colour-blind readers');
     assert.match(modSrc, /html:not\(\[dark\]\) \.ytkit-ryd-estimate\[data-confidence="low"\]/,
         'the low-confidence treatment needs a light-theme lane like its siblings');
+});
+
+test('archived 2022 counts show only as a whole numeric pair', () => {
+    const { archivedCounts } = require('../../extension/features/return-dislike/index.js');
+    assert.deepEqual(archivedCounts({ archivedLikes: 10, archivedDislikes: 0 }), { archivedLikes: 10, archivedDislikes: 0 });
+    for (const record of [
+        { archivedLikes: 10 },
+        { archivedDislikes: 3 },
+        { archivedLikes: '10', archivedDislikes: 3 },
+        { archivedLikes: null, archivedDislikes: 3 },
+        { archivedLikes: 10, archivedDislikes: -1 },
+        { archivedLikes: Number.NaN, archivedDislikes: 3 },
+        { likes: 9, dislikes: 12 },
+        null
+    ]) {
+        assert.equal(archivedCounts(record), null, JSON.stringify(record));
+    }
 });

@@ -10858,6 +10858,9 @@
   "ui_commentLikeBadgeCountAriaTpl": {
     "message": "{label}. {count} Mi piace"
   },
+  "ui_rydArchivedTpl": {
+    "message": "Registrato a inizio 2022: {likes} Mi piace, {dislikes} Non mi piace."
+  },
   "ui_rydCachedTitleHoursTpl": {
     "message": "Conteggio dislike in cache da Return YouTube Dislike ({hours} ore fa)."
   },

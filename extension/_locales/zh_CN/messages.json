@@ -10858,6 +10858,9 @@
   "ui_commentLikeBadgeCountAriaTpl": {
     "message": "{label}。{count} 个赞"
   },
+  "ui_rydArchivedTpl": {
+    "message": "2022 年初的记录：{likes} 个赞，{dislikes} 个踩。"
+  },
   "ui_rydCachedTitleHoursTpl": {
     "message": "Return YouTube Dislike 点踩数已缓存（{hours} 小时前）。"
   },

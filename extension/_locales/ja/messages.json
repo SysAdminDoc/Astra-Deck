@@ -10858,6 +10858,9 @@
   "ui_commentLikeBadgeCountAriaTpl": {
     "message": "{label}。高評価 {count} 件"
   },
+  "ui_rydArchivedTpl": {
+    "message": "2022 年初めの記録: 高評価 {likes}、低評価 {dislikes}。"
+  },
   "ui_rydCachedTitleHoursTpl": {
     "message": "Return YouTube Dislike の低評価数（{hours}時間前のキャッシュ）。"
   },

@@ -10858,6 +10858,9 @@
   "ui_commentLikeBadgeCountAriaTpl": {
     "message": "{label}. Отметок «Нравится»: {count}"
   },
+  "ui_rydArchivedTpl": {
+    "message": "Данные начала 2022 года: {likes} лайков, {dislikes} дизлайков."
+  },
   "ui_rydCachedTitleHoursTpl": {
     "message": "Кэшированное число дизлайков Return YouTube Dislike (возраст {hours} ч)."
   },

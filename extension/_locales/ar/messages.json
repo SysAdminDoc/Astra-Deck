@@ -10858,6 +10858,9 @@
   "ui_commentLikeBadgeCountAriaTpl": {
     "message": "{label}. {count} إعجاب"
   },
+  "ui_rydArchivedTpl": {
+    "message": "مسجّل في أوائل 2022: {likes} إعجاب، {dislikes} عدم إعجاب."
+  },
   "ui_rydCachedTitleHoursTpl": {
     "message": "عدد عدم الإعجاب المخزن من Return YouTube Dislike (منذ {hours} ساعة)."
   },

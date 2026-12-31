@@ -10858,6 +10858,9 @@
   "ui_commentLikeBadgeCountAriaTpl": {
     "message": "{label}. {count} Mal „Gefällt mir“"
   },
+  "ui_rydArchivedTpl": {
+    "message": "Erfasst Anfang 2022: {likes} Likes, {dislikes} Dislikes."
+  },
   "ui_rydCachedTitleHoursTpl": {
     "message": "Geschätzte Dislike-Zahl aus Return YouTube Dislike (vor {hours} Std. zwischengespeichert)."
   },

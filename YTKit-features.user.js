@@ -26097,7 +26097,8 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 					rating: Number(data.rating) || 0,
 					...(Number.isFinite(rawDislikes) && rawDislikes >= 0
 						? { rawDislikes }
-						: {})
+						: {}),
+					...(archivedCounts(data) || {})
 				};
 				_writeCache(videoId, record);
 				ExternalApiHealth?.recordSuccess?.('returnDislike', {
@@ -26207,6 +26208,12 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 					.replace('{used}', String(_budgetWindow.count))
 					.replace('{limit}', String(_BUDGET_PER_MIN))
 					.replace('{estimate}', estimateCopy);
+			}
+			const archived = archivedCounts(data);
+			if (archived) {
+				pill.title += '\n' + t('ui_rydArchivedTpl', 'Recorded in early 2022: {likes} likes, {dislikes} dislikes.')
+					.replace('{likes}', _formatCount(archived.archivedLikes))
+					.replace('{dislikes}', _formatCount(archived.archivedDislikes));
 			}
 			pill.setAttribute('aria-label', t('ui_rydCountAriaTpl', '{count} estimated dislikes. {estimate}')
 				.replace('{count}', countLabel)
@@ -26322,6 +26329,12 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 			|| rawDislikes < 0) return 'unknown';
 		const band = SAMPLE_BANDS.find(entry => rawDislikes >= entry.minSample);
 		return band ? band.confidence : 'low';
+	}
+	function archivedCounts(record) {
+		const likes = record?.archivedLikes;
+		const dislikes = record?.archivedDislikes;
+		const valid = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0;
+		return valid(likes) && valid(dislikes) ? { archivedLikes: likes, archivedDislikes: dislikes } : null;
 	}
 	function createReturnDislikeCardsFeature(deps = {}) {
 		const {
@@ -26770,6 +26783,7 @@ __astraDeckRegistry["features/return-dislike/index.js"] = function (globalThis, 
 		module.exports = {
 			calculateLikeRatio,
 			sampleConfidence,
+			archivedCounts,
 			SAMPLE_BANDS,
 			createReturnDislikeFeature,
 			createReturnDislikeCardsFeature

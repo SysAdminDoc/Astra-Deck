@@ -14,14 +14,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: a dated result in this entry's place in `CHANGELOG.md` and, if needed, a rules change with the before and after numbers.
   Complexity: M
 
-- [ ] P2: Show Return YouTube Dislike's archived counts
-  Why: RYD's API now returns `archivedLikes` and `archivedDislikes`, the last real counts it recorded from YouTube in early 2022, and RYD's own extension started showing them in PR #1441 (merged 2026-12-26). Astra keeps likes, dislikes, views and rating and drops the new fields.
-  Evidence: https://github.com/Anarios/return-youtube-dislike/pull/1441; https://returnyoutubedislike.com/docs/fetching ("The last like and dislike counts recorded from YouTube in early 2022. Both fields are left out when there are none"); https://returnyoutubedislikeapi.com/votes?videoId=kxOuG8jMIgI (both fields present, read 2026-12-31).
-  Touches: `extension/features/return-dislike/index.js:209-216` (keep the two fields in the record and its cache), the dislike tooltip, `_locales/*/messages.json` (one string), the return-dislike unit test.
-  Recommend: add one tooltip line, "Recorded in early 2022: X likes, Y dislikes", shown only when both fields are numbers, because that's when the counts were taken and a tooltip line costs no space on the bar.
-  Acceptance: with both fields the tooltip shows the line, with either one missing, non-numeric or absent from a cached record it doesn't, zero counts show as zero, and nothing else in the tooltip changes.
-  Complexity: S
-
 - [ ] P2: Hide comment GIFs and image attachments
   Why: YouTube comments can now carry GIFs and images, and Rein v4.7.8 added "Hide comment GIFs and memes". Astra's comment controls don't touch attachments.
   Evidence: https://github.com/lawrencehook/remove-youtube-suggestions/releases/tag/v4.7.8; Rein's `src/content-script/main.css:143-146` targets `ytw-comment-image-attachment-view-model` and `.ytwCommentImageAttachmentViewModelHost`. No shipped string mentions GIFs or comment images.

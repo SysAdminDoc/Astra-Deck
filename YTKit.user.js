@@ -4151,6 +4151,7 @@ const ASTRA_DECK_BUILD = {
 		"uiStyleSquare": "Square",
 		"ui_commentLikeBadge": "Like",
 		"ui_commentLikeBadgeCountAriaTpl": "{label}. {count} likes",
+		"ui_rydArchivedTpl": "Recorded in early 2022: {likes} likes, {dislikes} dislikes.",
 		"ui_rydCachedTitleHoursTpl": "Cached dislike count from Return YouTube Dislike ({hours}h old).",
 		"ui_rydCachedTitleRecent": "Cached dislike count from Return YouTube Dislike (<1h old).",
 		"ui_rydCardRatioSuffix": "liked · estimated by Return YouTube Dislike",
