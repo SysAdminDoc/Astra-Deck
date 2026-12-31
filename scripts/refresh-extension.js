@@ -127,6 +127,10 @@ function main(args = process.argv.slice(2)) {
     if (unknown.length) throw new Error(`unknown argument ${unknown.join(' ')} (use patch, minor, major or --no-bump)`);
 
     const before = readVersion();
+    // The extension imports core/selector-packs.bundle.js, not the packs, and
+    // only this generator writes it. 4.118.0 shipped a bundle without the
+    // comment attachment hook because nothing here ran it.
+    run('scripts/generate-runtime-bootstrap.js');
     run('build-extension.js', [...(noBump ? [] : ['--bump', bumpType]), '--with-userscript', '--no-crx']);
     const version = readVersion();
     if (!noBump) {

@@ -1056,6 +1056,13 @@
                 'a#author-text',
                 '[id="author-text"]'
             ])
+        }),
+        // GIF and image attachments (late 2026). The element and its host
+        // class are the names Rein v4.7.8 targets; the text stays in
+        // #content-text beside it.
+        attachment: Object.freeze({
+            stable: Object.freeze(['ytw-comment-image-attachment-view-model']),
+            fallback: Object.freeze(['.ytwCommentImageAttachmentViewModelHost'])
         })
     });
 
