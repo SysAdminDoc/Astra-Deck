@@ -704,10 +704,10 @@
                         filter: brightness(1.03);
                     }
                     .ytkit-wellbeing-btn:focus-visible {
-                        box-shadow: 0 0 0 2px rgba(8,11,16,0.92), 0 0 0 4px rgba(137,180,250,0.2);
+                        box-shadow: 0 0 0 2px rgba(8,11,16,0.92), 0 0 0 4px #89b4fa;
                     }
                     .ytkit-wellbeing-card[data-kind="cap"] .ytkit-wellbeing-btn:focus-visible {
-                        box-shadow: 0 0 0 2px rgba(8,11,16,0.92), 0 0 0 4px rgba(251,191,36,0.22);
+                        box-shadow: 0 0 0 2px rgba(8,11,16,0.92), 0 0 0 4px #fbbf24;
                     }
                     @media (max-width: 560px) {
                         .ytkit-wellbeing-card {
