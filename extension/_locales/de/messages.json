@@ -2026,14 +2026,23 @@
   "dwBreakTitle": {
     "message": "Zeit für eine Pause"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "Schlummern oder schließen"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "Heute {minutes} Min."
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "Du hast dein Limit von {limit} Minuten für heute erreicht. Videos bleiben bis zur nächsten Mitternacht pausiert."
   },
   "dwDailyLimitDismissButton": {
     "message": "Bis morgen schließen"
   },
   "dwDailyLimitHint": {
     "message": "Wenn du diese Erinnerung schließt, bleibt sie bis zum Beginn deines nächsten lokalen Tages stumm."
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "Dieses Video verlassen"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "Du hast heute {minutes} Minute geschaut. Mach den Rest des Tages frei oder starte morgen frisch neu."
@@ -3453,6 +3462,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "Bildschirmzeit, Zeitlimit, Tageslimit"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "Lege fest, ob das Tageslimit Videos bis Mitternacht sperrt oder ob du es schlummern lassen oder schließen kannst."
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "Aktion beim Tageslimit"
   },
   "feature_dwDimPage_desc": {
     "message": "Dunkelt Video und Seite in den letzten fünf Minuten vor einer Pause oder einem Limit in kleinen Schritten ab, damit die Erinnerung nicht aus dem Nichts kommt. Text bleibt gut lesbar."

@@ -18738,20 +18738,58 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 					try { returnTo.focus({ preventScroll: true }); } catch (_) {   }
 				}
 			},
+			_goHome() {
+				const target = globalThis.location;
+				if (!target || typeof target.assign !== 'function') return false;
+				try {
+					target.assign('/');
+					return true;
+				} catch (_) { return false; }
+			},
+			_capBlocks() {
+				return appState.settings.dwDailyCapMode === 'hard';
+			},
+			_isLockedCap() {
+				return this._overlay?.dataset?.kind === 'cap' && this._overlay.dataset.locked === 'true';
+			},
+			_showDailyCapOverlay(today, dailyCap, todayKey) {
+				const minutes = this._formatMinutes(today.seconds / 60);
+				const shared = {
+					title: t('dwDailyLimitTitle', 'Daily Limit Reached'),
+					badge: t('dwDailyLimitBadgeTpl', '{minutes} Min Today').replace('{minutes}', () => minutes)
+				};
+				if (this._capBlocks()) {
+					const limitMinutes = this._formatMinutes(dailyCap / 60);
+					this._showOverlay('cap', {
+						...shared,
+						locked: true,
+						message: t('dwDailyLimitBlockMessage', 'You have reached your {limit}-minute limit for today. Videos stay paused until your next local midnight.')
+							.replace('{limit}', () => limitMinutes),
+						hint: t('dwShortsHardBlockHint', 'This hard block resets at your next local midnight.'),
+						buttonText: t('dwDailyLimitLeaveButton', 'Leave This Video'),
+						onAction: () => this._goHome()
+					});
+					return;
+				}
+				this._showOverlay('cap', {
+					...shared,
+					message: tCount(Math.floor(today.seconds / 60), 'dwDailyLimitMessageTpl',
+						'You have watched {minutes} minute today. Take the rest of the day off, or come back tomorrow with a fresh reset.',
+						'You have watched {minutes} minutes today. Take the rest of the day off, or come back tomorrow with a fresh reset.')
+						.replace('{minutes}', () => minutes),
+					hint: t('dwDailyLimitHint', 'Dismissing this reminder will keep it quiet until your next local day starts.'),
+					buttonText: t('dwDailyLimitDismissButton', 'Dismiss Until Tomorrow'),
+					onDismiss: () => this._setCapDismissDate(todayKey),
+					onSnooze: () => this._snoozeCap()
+				});
+			},
 			_showShortsLimitOverlay(shortsToday, shortsLimit) {
 				if (!shortsToday || shortsLimit <= 0 || shortsToday.seconds < shortsLimit
 					|| shortsToday.snoozeUntil > Date.now() || this._overlay) return false;
 				const snoozable = appState.settings.shortsDailyLimitMode === 'snooze';
 				const minutes = this._formatMinutes(shortsToday.seconds / 60);
 				const limitMinutes = this._formatMinutes(shortsLimit / 60);
-				const leaveShorts = () => {
-					const target = globalThis.location;
-					if (!target || typeof target.assign !== 'function') return false;
-					try {
-						target.assign('/');
-						return true;
-					} catch (_) { return false; }
-				};
+				const leaveShorts = () => this._goHome();
 				this._showOverlay('shorts-limit', {
 					title: t('dwShortsLimitTitle', 'Shorts Limit Reached'),
 					eyebrow: t('dwShortsLimitEyebrow', 'Shorts Guard'),
@@ -18943,8 +18981,9 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				};
 				const watched = this._loadToday().seconds;
 				const steps = [near(seconds('dwBreakIntervalMin'), watched - this._sessionStart, 0)];
-				if (this._getCapDismissDate() !== this._todayKey()) {
-					steps.push(near(seconds('dwDailyCapMin'), watched, this._capSnoozeLeft()));
+				const capBlocks = this._capBlocks();
+				if (capBlocks || this._getCapDismissDate() !== this._todayKey()) {
+					steps.push(near(seconds('dwDailyCapMin'), watched, capBlocks ? 0 : this._capSnoozeLeft()));
 				}
 				if (this._isShortsRoute()) {
 					const shorts = this._loadShortsToday();
@@ -18975,9 +19014,18 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 					this._sessionStart = 0;
 					this._pendingSeconds = 0;
 					this._pendingShortsSeconds = 0;
-					if (this._overlay?.dataset?.kind === 'shorts-limit') this._clearOverlay();
+					const kind = this._overlay?.dataset?.kind;
+					if (kind === 'shorts-limit' || kind === 'cap') this._clearOverlay();
 				}
 				this._lastTodayKey = currentTodayKey;
+				if (this._isLockedCap()) {
+					if (!this._capBlocks()) {
+						this._clearOverlay();
+					} else {
+						if (!video.paused) video.pause();
+						return;
+					}
+				}
 				if (shortsActive
 					&& this._overlay?.dataset?.kind === 'shorts-limit'
 					&& this._overlay.dataset.locked === 'true') {
@@ -19001,23 +19049,10 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 				const dailyCap   = (parseInt(appState.settings.dwDailyCapMin) || 0) * 60;
 				const todayKey = this._todayKey();
 				const capDismissedDate = this._getCapDismissDate();
-				if (dailyCap > 0 && today.seconds >= dailyCap) {
-					if (!this._overlay && capDismissedDate !== todayKey && !this._capSnoozeLeft()) {
-						const minutes = this._formatMinutes(today.seconds / 60);
-						this._showOverlay('cap', {
-							title: t('dwDailyLimitTitle', 'Daily Limit Reached'),
-							badge: t('dwDailyLimitBadgeTpl', '{minutes} Min Today').replace('{minutes}', () => minutes),
-							message: tCount(Math.floor(today.seconds / 60), 'dwDailyLimitMessageTpl',
-								'You have watched {minutes} minute today. Take the rest of the day off, or come back tomorrow with a fresh reset.',
-								'You have watched {minutes} minutes today. Take the rest of the day off, or come back tomorrow with a fresh reset.')
-								.replace('{minutes}', () => minutes),
-							hint: t('dwDailyLimitHint', 'Dismissing this reminder will keep it quiet until your next local day starts.'),
-							buttonText: t('dwDailyLimitDismissButton', 'Dismiss Until Tomorrow'),
-							onDismiss: () => this._setCapDismissDate(todayKey),
-							onSnooze: () => this._snoozeCap()
-						});
-						return;
-					}
+				if (dailyCap > 0 && today.seconds >= dailyCap && !this._overlay
+					&& (this._capBlocks() || (capDismissedDate !== todayKey && !this._capSnoozeLeft()))) {
+					this._showDailyCapOverlay(today, dailyCap, todayKey);
+					return;
 				}
 				if (shortsActive && this._showShortsLimitOverlay(shortsToday, shortsLimit)) return;
 				if (breakEvery > 0 && sessionElapsed >= breakEvery && !this._overlay) {
@@ -19077,13 +19112,33 @@ __astraDeckRegistry["features/digital-wellbeing/index.js"] = function (globalThi
 			}
 		};
 	}
+	function createDailyCapModeSetting({ t = (_key, fallback) => fallback } = {}) {
+		return {
+			id: 'dwDailyCapMode',
+			name: t('feature_dwDailyCapMode_name', 'Daily Limit Action'),
+			description: t('feature_dwDailyCapMode_desc', 'Choose whether reaching the daily limit blocks videos until midnight or lets you snooze or dismiss it.'),
+			group: 'Advanced',
+			icon: 'shield',
+			isSubFeature: true,
+			parentId: 'digitalWellbeing',
+			type: 'select',
+			options: [
+				{ value: 'hard', label: t('shortsDailyLimitMode_hard', 'Hard block') },
+				{ value: 'snooze', label: t('dwDailyCapMode_snooze', 'Snooze or dismiss') }
+			],
+			init() {},
+			destroy() {}
+		};
+	}
 	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
 	features.digitalWellbeing = Object.freeze({
-		createDigitalWellbeingFeature
+		createDigitalWellbeingFeature,
+		createDailyCapModeSetting
 	});
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
-			createDigitalWellbeingFeature
+			createDigitalWellbeingFeature,
+			createDailyCapModeSetting
 		};
 	}
 })();

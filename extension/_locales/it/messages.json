@@ -2026,14 +2026,23 @@
   "dwBreakTitle": {
     "message": "Fai una pausa"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "Posticipa o chiudi"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "{minutes} min oggi"
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "Hai raggiunto il limite di {limit} minuti per oggi. I video restano in pausa fino alla prossima mezzanotte."
   },
   "dwDailyLimitDismissButton": {
     "message": "Chiudi fino a domani"
   },
   "dwDailyLimitHint": {
     "message": "Se chiudi questo promemoria, resterà in silenzio fino all’inizio del prossimo giorno locale."
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "Esci da questo video"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "Oggi hai guardato {minutes} minuto. Prenditi il resto della giornata libero, oppure torna domani con il contatore azzerato."
@@ -3453,6 +3462,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "tempo davanti allo schermo, limite di tempo, tetto giornaliero"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "Scegli se il limite giornaliero blocca i video fino a mezzanotte o ti permette di posticiparlo o chiuderlo."
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "Azione del limite giornaliero"
   },
   "feature_dwDimPage_desc": {
     "message": "Scurisce il video e la pagina a piccoli passi negli ultimi cinque minuti prima di una pausa o di un limite, così il promemoria non arriva all'improvviso. Il testo resta ben leggibile."

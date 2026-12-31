@@ -144,11 +144,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Play All on Channel Tabs 538,
     // Comment Timestamps on the Progress Bar 539, Open Streams on Live Chat 540,
     // Vocal Remover 541, Speed Through Silence 542, Hide Shorts Remix 543,
-    // Update Notice for ZIP Installs 544, Hide Comment GIFs and Images 545.
+    // Update Notice for ZIP Installs 544, Hide Comment GIFs and Images 545,
+    // Daily Limit Action 546.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 546,
-        'SETTINGS_SCHEMA must cover all 546 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 547,
+        'SETTINGS_SCHEMA must cover all 547 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

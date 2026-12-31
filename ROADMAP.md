@@ -39,14 +39,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: on a channel with a banner and one with a backdrop, the switch hides both and leaves the name, handle, subscribe button and tabs where they were.
   Complexity: S
 
-- [ ] P3: Hard mode for the Daily Watch Limit
-  Why: the Shorts limit can block outright or allow snoozes (`shortsDailyLimitMode`), but the overall Daily Watch Limit (`dwDailyCapMin`) only shows an overlay you can snooze or dismiss until tomorrow. Intentional YT advertises "enforce-able daily watch limits", and a dismiss button defeats the point for people who asked for a limit.
-  Evidence: https://github.com/manasdotio/intentional-yt; `extension/features/digital-wellbeing/index.js` (the cap overlay at lines 494-498 offers "Dismiss Until Tomorrow" and a snooze, Escape dismisses any unlocked overlay at line 369, and the midnight rollover at line 455 clears only the Shorts overlay).
-  Touches: `features/digital-wellbeing/index.js`, `core/settings-schema.js`, `_locales/*/messages.json` (reuse the Shorts mode strings where they fit), the wellbeing unit test.
-  Recommend: copy the Shorts design, a mode setting with "Block" and "Allow snoozes", defaulting to snoozes, because users already know it from the Shorts limit and existing installs keep today's behavior. In Block mode, show the overlay locked, ignore an earlier dismissal or snooze from the same day, and clear it at the rollover.
-  Acceptance: in Block mode, reaching the cap pauses the video, and Dismiss, Escape, a reload, a new video and switching modes after an earlier dismissal all leave it blocked until local midnight, when it clears. The snooze mode behaves as it does today.
-  Complexity: M
-
 - [ ] P3: Capture the four surfaces the 2026-12-24 polish pass didn't reach
   Why: the light-theme and hover work for these shipped in 4.113.0 (`a079a6a7`). On 2026-12-24 the release note, both context menus and the AI Summary and Q&A dialogs were captured in both themes, and their three focus and field-edge failures were fixed for 4.115.0. These four weren't reached.
   Where: live chat enhancements (`extension/live-chat.js`, `live-chat.css`; the popout `/live_chat?is_popout=1&v=jfKfPfyJRdk` works signed out), the Subscription Groups manager, the SponsorBlock UI (it has no skip notice on purpose, `features/sponsorblock/index.js:557`; pick a video from a `skipSegments/<4-hex prefix>` answer), and the Digital Wellbeing prompts (cap overlay: `dwWatchTimeToday` set to today with 600 s and `dwDailyCapMin: 1`; break: `dwBreakIntervalMin: 1` and 60 s of play).

@@ -3457,6 +3457,7 @@ const STORAGE_KEYS = Object.freeze({
 			digitalWellbeing: false,
 			dwBreakIntervalMin: 30,
 			dwDailyCapMin: 0,
+			dwDailyCapMode: 'snooze',
 			dwDimPage: false,
 			dwWatchTimeToday: { date: '', seconds: 0 },
 			shortsDailyLimitMin: 0,
@@ -22252,6 +22253,7 @@ const STORAGE_KEYS = Object.freeze({
 			init() {},
 			destroy() {}
 		},
+		...[globalThis.YTKitFeatures?.digitalWellbeing?.createDailyCapModeSetting?.({ t })].filter(Boolean),
 		{
 			id: 'shortsDailyLimitMode',
 			name: t('feature_shortsDailyLimitMode_name', 'Shorts Limit Action'),

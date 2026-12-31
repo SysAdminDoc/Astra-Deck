@@ -2037,14 +2037,23 @@
   "dwBreakTitle": {
     "message": "Take a Break"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "Snooze or dismiss"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "{minutes} Min Today"
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "You have reached your {limit}-minute limit for today. Videos stay paused until your next local midnight."
   },
   "dwDailyLimitDismissButton": {
     "message": "Dismiss Until Tomorrow"
   },
   "dwDailyLimitHint": {
     "message": "Dismissing this reminder will keep it quiet until your next local day starts."
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "Leave This Video"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "You have watched {minutes} minute today. Take the rest of the day off, or come back tomorrow with a fresh reset."
@@ -3470,6 +3479,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "screen time, time limit, daily cap"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "Choose whether reaching the daily limit blocks videos until midnight or lets you snooze or dismiss it."
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "Daily Limit Action"
   },
   "feature_dwDimPage_desc": {
     "message": "Darkens the video and the page in small steps over the last five minutes before a break or a limit, so the reminder doesn't come out of nowhere. Text stays easy to read."

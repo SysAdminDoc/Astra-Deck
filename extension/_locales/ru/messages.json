@@ -2026,14 +2026,23 @@
   "dwBreakTitle": {
     "message": "Сделайте перерыв"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "Отложить или закрыть"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "Сегодня {minutes} мин"
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "Вы достигли дневного лимита в {limit} мин. Видео остаются на паузе до следующей полуночи."
   },
   "dwDailyLimitDismissButton": {
     "message": "Скрыть до завтра"
   },
   "dwDailyLimitHint": {
     "message": "Если закрыть это напоминание, оно не появится до начала следующего локального дня."
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "Уйти с этого видео"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "Сегодня вы смотрели {minutes} минуту. Отдохните до конца дня или возвращайтесь завтра с обнулённым счётчиком."
@@ -3453,6 +3462,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "экранное время, ограничение времени, лимит в день"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "Выберите, блокирует ли дневной лимит видео до полуночи или его можно отложить или закрыть."
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "Действие дневного лимита"
   },
   "feature_dwDimPage_desc": {
     "message": "Понемногу затемняет видео и страницу в последние пять минут перед перерывом или лимитом, чтобы напоминание не появлялось внезапно. Текст остаётся хорошо читаемым."

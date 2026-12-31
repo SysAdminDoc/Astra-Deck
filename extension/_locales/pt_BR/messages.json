@@ -2026,14 +2026,23 @@
   "dwBreakTitle": {
     "message": "Faça uma pausa"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "Adiar ou dispensar"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "{minutes} min hoje"
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "Você atingiu seu limite de {limit} minutos hoje. Os vídeos ficam pausados até a próxima meia-noite."
   },
   "dwDailyLimitDismissButton": {
     "message": "Dispensar até amanhã"
   },
   "dwDailyLimitHint": {
     "message": "Se você dispensar este lembrete, ele fica em silêncio até o início do seu próximo dia local."
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "Sair deste vídeo"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "Você assistiu {minutes} minuto hoje. Descanse pelo resto do dia ou volte amanhã com o contador zerado."
@@ -3453,6 +3462,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "tempo de tela, limite de tempo, teto diário"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "Escolha se atingir o limite diário bloqueia os vídeos até a meia-noite ou deixa você adiar ou dispensar o aviso."
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "Ação do limite diário"
   },
   "feature_dwDimPage_desc": {
     "message": "Escurece o vídeo e a página aos poucos nos últimos cinco minutos antes de uma pausa ou de um limite, para o lembrete não surgir do nada. O texto continua fácil de ler."

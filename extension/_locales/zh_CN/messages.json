@@ -2026,14 +2026,23 @@
   "dwBreakTitle": {
     "message": "休息一下"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "稍后提醒或关闭"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "今天 {minutes} 分钟"
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "你今天已达到 {limit} 分钟的上限。视频将保持暂停，直到下一个午夜。"
   },
   "dwDailyLimitDismissButton": {
     "message": "明天前不再提醒"
   },
   "dwDailyLimitHint": {
     "message": "关闭此提醒后，在你的下一个本地日开始之前不会再出现。"
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "离开此视频"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "你今天已观看 {minutes} 分钟。今天剩下的时间好好休息，或明天重新开始。"
@@ -3453,6 +3462,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "屏幕使用时间, 时间限制, 每日上限"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "选择达到每日上限后是将视频封锁到午夜，还是允许稍后提醒或关闭。"
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "每日上限操作"
   },
   "feature_dwDimPage_desc": {
     "message": "在休息或达到上限前的最后五分钟里逐步调暗视频和页面，让提醒不会突然出现。文字仍然清晰易读。"

@@ -2026,14 +2026,23 @@
   "dwBreakTitle": {
     "message": "休憩しましょう"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "スヌーズまたは閉じる"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "本日 {minutes} 分"
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "今日の上限 {limit} 分に達しました。次の午前 0 時まで動画は一時停止したままです。"
   },
   "dwDailyLimitDismissButton": {
     "message": "明日まで閉じる"
   },
   "dwDailyLimitHint": {
     "message": "このリマインダーを閉じると、次のローカルの日が始まるまで表示されません。"
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "この動画を離れる"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "今日は {minutes} 分視聴しました。今日はもう休むか、明日またリセットされた状態で戻ってきてください。"
@@ -3453,6 +3462,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "スクリーンタイム, 時間制限, 1日の制限"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "1 日の上限に達したとき、午前 0 時まで動画をブロックするか、スヌーズや閉じるを許可するかを選びます。"
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "1 日の上限の動作"
   },
   "feature_dwDimPage_desc": {
     "message": "休憩や上限までの最後の5分間、動画とページを少しずつ暗くして、リマインダーが突然出ないようにします。文字は読みやすいままです。"

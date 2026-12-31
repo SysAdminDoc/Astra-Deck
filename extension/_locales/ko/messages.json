@@ -2026,14 +2026,23 @@
   "dwBreakTitle": {
     "message": "잠시 쉬세요"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "다시 알림 또는 닫기"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "오늘 {minutes}분"
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "오늘 {limit}분 한도에 도달했습니다. 다음 자정까지 동영상이 일시정지된 상태로 유지됩니다."
   },
   "dwDailyLimitDismissButton": {
     "message": "내일까지 닫기"
   },
   "dwDailyLimitHint": {
     "message": "이 알림을 닫으면 다음 현지 날짜가 시작될 때까지 다시 표시되지 않습니다."
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "이 동영상 나가기"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "오늘 {minutes}분 시청했습니다. 남은 하루는 쉬거나, 내일 초기화된 상태로 다시 오세요."
@@ -3453,6 +3462,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "스크린 타임, 시간 제한, 일일 한도"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "일일 한도에 도달하면 자정까지 동영상을 차단할지, 다시 알림이나 닫기를 허용할지 선택합니다."
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "일일 한도 동작"
   },
   "feature_dwDimPage_desc": {
     "message": "휴식이나 한도에 이르기 전 마지막 5분 동안 동영상과 페이지를 조금씩 어둡게 해서 알림이 갑자기 뜨지 않게 합니다. 글자는 계속 잘 읽힙니다."

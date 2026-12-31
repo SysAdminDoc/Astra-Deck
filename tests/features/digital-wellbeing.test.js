@@ -355,6 +355,10 @@ test('every word on the three cards comes from the language files', (t) => {
         feature._pendingSeconds = 60;
         feature._tick();
     }, 7);
+    check('daily cap hard', { dwDailyCapMin: 1, dwDailyCapMode: 'hard' }, (feature) => {
+        feature._pendingSeconds = 60;
+        feature._tick();
+    });
 });
 
 test('one minute of Shorts reads as one minute', (t) => {
@@ -698,4 +702,59 @@ test('text on a fully dimmed page keeps 4.5:1 in both themes', (t) => {
         const ratio = (light + 0.05) / (dark + 0.05);
         assert.ok(ratio >= 4.5, `${text} on ${ground}: ${ratio.toFixed(2)}`);
     }
+});
+
+test('in hard mode the daily limit stays blocked until local midnight', (t) => {
+    const env = overlayEnvironment(t, { paused: false });
+    const visited = [];
+    globalThis.location.assign = (path) => { visited.push(path); };
+    const settings = { dwDailyCapMin: 1, dwDailyCapMode: 'hard' };
+    const today = build({ settings }).feature._todayKey();
+    // Dismissed and snoozed earlier today, back in snooze mode.
+    settings.dwWatchTimeToday = { date: today, seconds: 60, snoozeUntil: Date.now() + 60 * 1000 };
+    const store = { ytkit_dw_cap_dismissed_date: today };
+
+    let { feature } = build({ settings, store });
+    feature._tick();
+    let dialog = feature._overlay;
+    assert.equal(dialog?.dataset.kind, 'cap', 'an earlier dismissal or snooze does not let it go');
+    assert.equal(dialog.dataset.locked, 'true');
+    assert.equal(env.video.paused, true, 'reaching the cap pauses the video');
+    assert.equal(dialog.querySelectorAll('button').length, 1, 'no dismiss and no snooze');
+
+    const cancel = cancelEvent();
+    dialog.dispatchEvent(cancel);
+    assert.ok(cancel.prevented && feature._overlay === dialog, 'Escape leaves it up');
+
+    env.video.paused = false;
+    feature._tick();
+    assert.equal(env.video.paused, true, 'a new video is paused as well');
+    assert.ok(feature._overlay === dialog);
+
+    // A reload is a fresh instance reading the same stored day.
+    feature._clearOverlay();
+    ({ feature } = build({ settings, store }));
+    env.video.paused = false;
+    feature._tick();
+    dialog = feature._overlay;
+    assert.equal(dialog?.dataset.locked, 'true', 'still blocked after a reload');
+
+    dialog.querySelectorAll('button')[0].dispatchEvent({ type: 'click' });
+    assert.deepEqual(visited, ['/'], 'its one button leaves the video');
+    assert.equal(feature._overlay, null);
+
+    env.video.paused = false;
+    feature._tick();
+    assert.equal(feature._overlay?.dataset.locked, 'true', 'and the next video is blocked again');
+
+    feature._lastTodayKey = '2001-01-01';
+    feature._tick();
+    assert.equal(feature._overlay, null, 'local midnight clears it');
+
+    env.video.paused = false;
+    feature._tick();
+    assert.equal(feature._overlay?.dataset.locked, 'true');
+    settings.dwDailyCapMode = 'snooze';
+    feature._tick();
+    assert.equal(feature._overlay, null, 'snooze mode lets go, and today was already dismissed there');
 });

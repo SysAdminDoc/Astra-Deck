@@ -2026,14 +2026,23 @@
   "dwBreakTitle": {
     "message": "Tómate un descanso"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "Posponer o descartar"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "{minutes} min hoy"
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "Llegaste a tu límite de {limit} minutos por hoy. Los videos quedan en pausa hasta la próxima medianoche."
   },
   "dwDailyLimitDismissButton": {
     "message": "Descartar hasta mañana"
   },
   "dwDailyLimitHint": {
     "message": "Si descartas este aviso, no volverá a aparecer hasta que empiece tu próximo día local."
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "Salir de este video"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "Hoy has visto {minutes} minuto. Descansa el resto del día o vuelve mañana con el contador a cero."
@@ -3453,6 +3462,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "tiempo de pantalla, límite de tiempo, tope diario"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "Elige si al llegar al límite diario los videos se bloquean hasta la medianoche o puedes posponerlo o descartarlo."
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "Acción del límite diario"
   },
   "feature_dwDimPage_desc": {
     "message": "Oscurece el video y la página poco a poco durante los cinco minutos previos a un descanso o a un límite, para que el aviso no llegue de golpe. El texto se sigue leyendo bien."

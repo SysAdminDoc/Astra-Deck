@@ -43,8 +43,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Play All on Channel Tabs 538,
     // Comment Timestamps on the Progress Bar 539, Open Streams on Live Chat 540,
     // Vocal Remover 541, Speed Through Silence 542, Hide Shorts Remix 543,
-    // Update Notice for ZIP Installs 544, Hide Comment GIFs and Images 545.
-    assert.equal(facts.schemaEntries, 546);
+    // Update Notice for ZIP Installs 544, Hide Comment GIFs and Images 545,
+    // Daily Limit Action 546.
+    assert.equal(facts.schemaEntries, 547);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -78,8 +79,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // audio language list 344, pitch that follows speed 345, subscribed
     // channels off Home 346, Play All on channel tabs 347, and comment
     // timestamps on the progress bar 348, Open Streams on Live Chat 349,
-    // Vocal Remover 350 and Speed Through Silence 351, Load Subtitle File 352.
-    assert.equal(facts.featureIds.length, 352);
+    // Vocal Remover 350 and Speed Through Silence 351, Load Subtitle File 352,
+    // Daily Limit Action 353.
+    assert.equal(facts.featureIds.length, 353);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -99,7 +101,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`546` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`547` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

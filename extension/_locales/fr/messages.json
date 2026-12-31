@@ -2026,14 +2026,23 @@
   "dwBreakTitle": {
     "message": "Faites une pause"
   },
+  "dwDailyCapMode_snooze": {
+    "message": "Reporter ou fermer"
+  },
   "dwDailyLimitBadgeTpl": {
     "message": "{minutes} min aujourd’hui"
+  },
+  "dwDailyLimitBlockMessage": {
+    "message": "Vous avez atteint votre limite de {limit} minutes pour aujourd'hui. Les vidéos restent en pause jusqu'à minuit."
   },
   "dwDailyLimitDismissButton": {
     "message": "Ignorer jusqu’à demain"
   },
   "dwDailyLimitHint": {
     "message": "Si vous fermez ce rappel, il restera silencieux jusqu’au début de votre prochaine journée locale."
+  },
+  "dwDailyLimitLeaveButton": {
+    "message": "Quitter cette vidéo"
   },
   "dwDailyLimitMessageTplOne": {
     "message": "Vous avez regardé {minutes} minute aujourd’hui. Prenez le reste de la journée pour souffler, ou revenez demain avec un compteur remis à zéro."
@@ -3453,6 +3462,12 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "temps d'écran, limite de temps, plafond quotidien"
+  },
+  "feature_dwDailyCapMode_desc": {
+    "message": "Choisissez si la limite quotidienne bloque les vidéos jusqu'à minuit ou si vous pouvez la reporter ou la fermer."
+  },
+  "feature_dwDailyCapMode_name": {
+    "message": "Action de la limite quotidienne"
   },
   "feature_dwDimPage_desc": {
     "message": "Assombrit la vidéo et la page par petites étapes pendant les cinq dernières minutes avant une pause ou une limite, pour que le rappel ne tombe pas sans prévenir. Le texte reste bien lisible."
