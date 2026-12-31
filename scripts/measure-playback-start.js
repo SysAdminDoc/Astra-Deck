@@ -1,0 +1,275 @@
+#!/usr/bin/env node
+'use strict';
+
+// Times how long public YouTube videos take to show their first real frame
+// with Astra's zero-ad ruleset on and off, and optionally with uBlock Origin
+// Lite loaded beside Astra.
+//
+// Why: late in 2026 ad-blocker users reported stalls and "Something went
+// wrong" on YouTube (uBlockOrigin/uAssets#30157), blamed on blocked ad beacons.
+// zero-ads.json blocks api/stats/ads, ptracking and get_midroll_info on every
+// YouTube page, so this measures whether that costs anything at startup.
+//
+// The clock runs from navigation start to the first requestVideoFrameCallback
+// on the main video while #movie_player isn't .ad-showing. currentTime > 0
+// would also count a resume seek or a pre-roll. The rules go off through the
+// worker's own pause (pauseZeroAdRulesForSession), so reconcileZeroAdPause
+// can't turn them back on mid-run, and each trial checks the ruleset state
+// first. A signed-out run is a baseline, not proof for signed-in users.
+//
+// Outside `npm run check`: it needs the network and a Chromium build that
+// takes --load-extension. Run it under cpu-capped.py --mb 3072.
+
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+
+const {
+    browserCandidates,
+    chromiumArgs,
+    connectCdp,
+    createChromiumStage,
+    evaluate,
+    fetchJsonFromDevTools,
+    hasLoadExtensionPolicyBlock,
+    killProcessTree,
+    removeDirWithRetries,
+    reserveLoopbackPort,
+    sleep,
+    waitForBackgroundTarget,
+    waitForDevTools,
+} = require('./smoke-chromium-optional-hosts');
+
+const REPO_ROOT = path.join(__dirname, '..');
+const OUT_DIR = path.join(REPO_ROOT, 'build', 'playback-start');
+const RULESET_ID = 'astra_zero_ads';
+
+// Long-lived public uploads, most of them music videos that usually carry
+// a pre-roll, which is where blocked beacons would show up.
+const DEFAULT_VIDEOS = Object.freeze([
+    'jNQXAC9IVRw', 'dQw4w9WgXcQ', '9bZkp7q19f0', 'kJQP7kiw5Fk', 'JGwWNGJdvx8',
+    'OPf0YbXqDm0', 'RgKAFK5djSk', 'fJ9rUzIMcZQ', 'hT_nvWreIhg', 'YQHsXMglC9A'
+]);
+
+function parseArgs(argv) {
+    const options = { videos: [...DEFAULT_VIDEOS], runs: 3, timeoutMs: 30000, browser: '', ublock: '', out: '' };
+    for (let i = 0; i < argv.length; i += 1) {
+        const arg = argv[i];
+        const next = () => {
+            const value = argv[i + 1];
+            if (value === undefined) throw new Error(`${arg} needs a value`);
+            i += 1;
+            return value;
+        };
+        if (arg === '--videos') options.videos = next().split(',').map((id) => id.trim()).filter(Boolean);
+        else if (arg === '--runs') options.runs = Number(next());
+        else if (arg === '--timeout-ms') options.timeoutMs = Number(next());
+        else if (arg === '--browser') options.browser = next();
+        else if (arg === '--ublock') options.ublock = path.resolve(next());
+        else if (arg === '--out') options.out = path.resolve(next());
+        else throw new Error(`Unknown argument: ${arg}`);
+    }
+    if (!options.videos.length || options.videos.some((id) => !/^[A-Za-z0-9_-]{11}$/.test(id))) {
+        throw new Error('--videos takes comma-separated 11-character video ids');
+    }
+    if (!Number.isInteger(options.runs) || options.runs < 1) throw new Error('--runs must be a whole number of at least 1');
+    if (!Number.isFinite(options.timeoutMs) || options.timeoutMs < 1000) throw new Error('--timeout-ms must be at least 1000');
+    if (options.ublock && !fs.existsSync(path.join(options.ublock, 'manifest.json'))) {
+        throw new Error(`--ublock must be an unpacked extension folder: ${options.ublock}`);
+    }
+    return options;
+}
+
+function median(values) {
+    const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+    if (!sorted.length) return null;
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+// Medians per lane, with timeouts counted apart so a stalled video can't
+// drag a median that it never contributed a number to.
+function summarize(trials) {
+    const lanes = {};
+    for (const trial of trials) {
+        const lane = lanes[trial.lane] || (lanes[trial.lane] = { trials: 0, timeouts: 0, adsSeen: 0, times: [] });
+        lane.trials += 1;
+        if (trial.timedOut) lane.timeouts += 1;
+        else lane.times.push(trial.firstFrameMs);
+        if (trial.adSeen) lane.adsSeen += 1;
+    }
+    const out = {};
+    for (const [name, lane] of Object.entries(lanes)) {
+        out[name] = {
+            trials: lane.trials,
+            timeouts: lane.timeouts,
+            adsSeen: lane.adsSeen,
+            medianMs: median(lane.times) === null ? null : Math.round(median(lane.times))
+        };
+    }
+    const on = out['rules-on']?.medianMs;
+    const off = out['rules-off']?.medianMs;
+    return { lanes: out, rulesCostMs: Number.isFinite(on) && Number.isFinite(off) ? on - off : null };
+}
+
+// Main world, before YouTube's own scripts. Records the first frame the main
+// video paints while no ad is showing, and whether an ad showed first.
+const FIRST_FRAME_SCRIPT = `(() => {
+    window.__astraFirstFrameMs = null;
+    window.__astraAdSeen = false;
+    const watch = () => {
+        const video = document.querySelector('#movie_player video.html5-main-video');
+        if (!video || typeof video.requestVideoFrameCallback !== 'function') return false;
+        const onFrame = () => {
+            if (document.querySelector('#movie_player.ad-showing')) {
+                window.__astraAdSeen = true;
+                video.requestVideoFrameCallback(onFrame);
+                return;
+            }
+            if (window.__astraFirstFrameMs === null) window.__astraFirstFrameMs = performance.now();
+        };
+        video.requestVideoFrameCallback(onFrame);
+        return true;
+    };
+    const tick = () => { if (!watch()) setTimeout(tick, 25); };
+    tick();
+})();`;
+
+async function setRules(backgroundClient, enabled) {
+    const call = enabled ? 'resumeZeroAdRulesForSession()' : 'pauseZeroAdRulesForSession()';
+    const rulesets = await evaluate(backgroundClient,
+        `${call}.then(() => chrome.declarativeNetRequest.getEnabledRulesets())`);
+    const on = Array.isArray(rulesets) && rulesets.includes(RULESET_ID);
+    if (on !== enabled) throw new Error(`the ruleset is ${on ? 'on' : 'off'} after ${call}: ${JSON.stringify(rulesets)}`);
+}
+
+async function timeTrial(client, videoId, timeoutMs) {
+    await client.send('Network.clearBrowserCache');
+    await client.send('Page.navigate', { url: `https://www.youtube.com/watch?v=${videoId}` });
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+        const state = await evaluate(client,
+            '({ ms: window.__astraFirstFrameMs, ad: window.__astraAdSeen === true, href: location.href })').catch(() => null);
+        if (state?.href?.includes(videoId) && Number.isFinite(state.ms)) {
+            return { firstFrameMs: Math.round(state.ms), adSeen: state.ad, timedOut: false };
+        }
+        await sleep(100);
+    }
+    const ad = await evaluate(client, 'window.__astraAdSeen === true').catch(() => false);
+    return { firstFrameMs: null, adSeen: ad === true, timedOut: true };
+}
+
+async function findPage(port, timeoutMs) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+        const targets = await fetchJsonFromDevTools(port, '/json/list').catch(() => []);
+        const page = targets.find((target) => target.type === 'page');
+        if (page) return page;
+        await sleep(200);
+    }
+    throw new Error('no page target appeared');
+}
+
+async function runBrowser(candidate, extensionDirs, options, lanes) {
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-playback-start-'));
+    const port = await reserveLoopbackPort();
+    const args = chromiumArgs(profile, extensionDirs[0], { headed: false }, port)
+        .map((arg) => (arg.startsWith('--load-extension=') ? `--load-extension=${extensionDirs.join(',')}` : arg));
+    args.splice(args.length - 1, 0, '--autoplay-policy=no-user-gesture-required', '--mute-audio');
+    const proc = spawn(candidate.path, args, { cwd: REPO_ROOT, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    let stderr = '';
+    proc.stderr.on('data', (chunk) => { stderr += chunk.toString(); });
+    let client = null;
+    let backgroundClient = null;
+    const trials = [];
+    try {
+        await waitForDevTools(port, options.timeoutMs);
+        const background = await waitForBackgroundTarget(port, options.timeoutMs);
+        backgroundClient = await connectCdp(background.webSocketDebuggerUrl);
+        await backgroundClient.send('Runtime.enable');
+        client = await connectCdp((await findPage(port, options.timeoutMs)).webSocketDebuggerUrl);
+        await client.send('Page.enable');
+        await client.send('Runtime.enable');
+        await client.send('Network.enable');
+        await client.send('Page.addScriptToEvaluateOnNewDocument', { source: FIRST_FRAME_SCRIPT });
+        // A first visit sets the consent and visitor cookies, so trial one
+        // isn't the only one paying for them.
+        await client.send('Page.navigate', { url: 'https://www.youtube.com/' });
+        await sleep(4000);
+        for (let run = 0; run < options.runs; run += 1) {
+            // Alternate which lane goes first, so a warming network or cache
+            // on the far end doesn't always favor the same one.
+            const order = run % 2 ? [...lanes].reverse() : lanes;
+            for (const lane of order) {
+                await setRules(backgroundClient, lane.rules);
+                for (const videoId of options.videos) {
+                    const result = await timeTrial(client, videoId, options.timeoutMs);
+                    trials.push({ lane: lane.name, run, videoId, ...result });
+                    const shown = result.timedOut ? 'timeout' : `${result.firstFrameMs} ms`;
+                    console.log(`[playback-start] ${lane.name} run ${run + 1} ${videoId}: ${shown}${result.adSeen ? ' (ad first)' : ''}`);
+                }
+            }
+        }
+        await setRules(backgroundClient, true);
+        return trials;
+    } catch (error) {
+        if (hasLoadExtensionPolicyBlock(stderr)) error.code = 'LOAD_EXTENSION_BLOCKED';
+        throw error;
+    } finally {
+        client?.close();
+        backgroundClient?.close();
+        killProcessTree(proc);
+        await removeDirWithRetries(profile);
+    }
+}
+
+async function main(argv = process.argv.slice(2)) {
+    const options = parseArgs(argv);
+    const candidates = browserCandidates(options.browser);
+    if (!candidates.length) throw new Error('No Chromium-family browser is available');
+    const stageRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'astra-playback-stage-'));
+    const { stageDir } = createChromiumStage(stageRoot);
+    try {
+        let lastError = null;
+        for (const candidate of candidates) {
+            try {
+                const trials = await runBrowser(candidate, [stageDir], options, [
+                    { name: 'rules-on', rules: true },
+                    { name: 'rules-off', rules: false }
+                ]);
+                if (options.ublock) {
+                    trials.push(...await runBrowser(candidate, [stageDir, options.ublock], { ...options, runs: 1 }, [
+                        { name: 'rules-on-with-ublock', rules: true }
+                    ]));
+                }
+                const summary = summarize(trials);
+                const report = { measuredAt: new Date().toISOString(), browser: candidate.label, signedIn: false, options: {
+                    videos: options.videos, runs: options.runs, timeoutMs: options.timeoutMs, ublock: Boolean(options.ublock)
+                }, summary, trials };
+                fs.mkdirSync(OUT_DIR, { recursive: true });
+                const out = options.out || path.join(OUT_DIR, `playback-start-${report.measuredAt.replace(/[:.]/g, '-')}.json`);
+                fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
+                console.log(`[playback-start] ${JSON.stringify(summary)}`);
+                console.log(`[playback-start] report: ${out}`);
+                return report;
+            } catch (error) {
+                lastError = error;
+                if (error.code === 'LOAD_EXTENSION_BLOCKED') continue;
+                throw error;
+            }
+        }
+        throw lastError || new Error('Every Chromium candidate rejected --load-extension');
+    } finally {
+        await removeDirWithRetries(stageRoot);
+    }
+}
+
+if (require.main === module) {
+    main().catch((error) => {
+        console.error('[playback-start]', error.message || error);
+        process.exitCode = 1;
+    });
+}
+
+module.exports = { DEFAULT_VIDEOS, FIRST_FRAME_SCRIPT, median, parseArgs, summarize };
