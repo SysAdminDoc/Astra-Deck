@@ -11,6 +11,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - New Hide Comment GIFs and Images switch under Comments. It hides the GIFs and pictures people attach to comments and keeps the comment text. If YouTube renames the attachment, a selector list refresh can fix it without waiting for a release.
 - The Return YouTube Dislike count's tooltip now adds the last real like and dislike counts RYD recorded from YouTube in early 2022, when it has them.
 
+### Fixed
+- In the userscript, when Tampermonkey can't add the page-world scripts (a strict page policy or a manager setting), Copy diagnostics now says so. The userscript used to report them as loaded, and the features that need them just didn't run.
+
 ## [4.117.0] (2026-12-31)
 
 ### Added

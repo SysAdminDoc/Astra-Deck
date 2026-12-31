@@ -293,3 +293,20 @@ test('a manager without GM_download opens the file in a tab', async () => {
     assert.equal(await host.downloads.download({ url: SETUP_URL }), 1);
     assert.deepEqual(opened, [SETUP_URL]);
 });
+
+test('a null from GM_addElement leaves the page-world marker unset and reports the failure', async () => {
+    const marks = [];
+    const element = () => ({ setAttribute: (name, value) => marks.push([name, value]), getAttribute: () => null, removeAttribute() {}, appendChild() {}, remove() {} });
+    const document = { documentElement: element(), head: element(), readyState: 'complete', addEventListener() {}, removeEventListener() {}, createElement: element };
+    const run = captureAdapters(mainSource, build, {}, { grants: { document, GM_addElement: () => null } });
+    await settle(run.drain);
+    assert.equal(marks.some(([name]) => name === 'data-astra-deck-userscript'), false);
+    const failures = [...run.state.errors].filter((entry) => entry.stage === 'page-world scripts');
+    assert.equal(failures.length, 1);
+    assert.match(failures[0].message, /GM_addElement returned null/);
+
+    const ok = captureAdapters(mainSource, build, {}, { grants: { document: { ...document, documentElement: element() } } });
+    await settle(ok.drain);
+    assert.equal(marks.some(([name]) => name === 'data-astra-deck-userscript'), true, 'a returned element still sets the marker');
+    assert.equal([...ok.state.errors].some((entry) => entry.stage === 'page-world scripts'), false);
+});

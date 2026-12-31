@@ -6225,6 +6225,11 @@ const ASTRA_DECK_BUILD = {
         if (!GM_API.addElement) throw new Error('GM_addElement is not granted; page-world features are off');
         const code = '(' + Function.prototype.toString.call(mainWorld) + ')();';
         const node = GM_API.addElement(document.documentElement, 'script', { textContent: code });
+        // Tampermonkey returns null when it couldn't add the element (a strict
+        // page CSP, a manager setting). Retrying with a plain inline script
+        // would hit the same CSP, so this reports it once instead. Older
+        // managers returned undefined even on success, so only null counts.
+        if (node === null) throw new Error('GM_addElement returned null, so the page-world scripts did not load');
         if (node && typeof node.remove === 'function') node.remove();
         document.documentElement.setAttribute('data-astra-deck-userscript', BUILD.version);
     }

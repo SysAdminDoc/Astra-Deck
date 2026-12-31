@@ -14,14 +14,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: a dated result in this entry's place in `CHANGELOG.md` and, if needed, a rules change with the before and after numbers.
   Complexity: M
 
-- [ ] P2: Treat a null from `GM_addElement` as a failed page-world injection
-  Why: `injectMainWorld` (`userscript/host.js:1538-1545`) sets `data-astra-deck-userscript` whatever `GM_addElement` returns. Tampermonkey's changelog says `GM_addElement` now returns null on failure, so a blocked injection (a strict page CSP, a manager setting) looks like success and the page-world features just don't run.
-  Evidence: https://www.tampermonkey.net/changelog.php ("Reworked GM_addElement to always return the created element and null in case of failure").
-  Touches: `userscript/host.js` (check the return, set the marker only after the page-world code reports in, record the failure for Copy diagnostics), then `npm run refresh:extension` to regenerate the four records, plus one unit test.
-  Recommend: report the failure once in the diagnostics bundle and a single notice instead of retrying with a plain inline `script` element, because YouTube's CSP and Trusted Types would block that too when `GM_addElement`, the manager's own way around the page CSP, has already failed.
-  Acceptance: the unit test with a stub that returns null leaves the marker unset and puts the failure in diagnostics, and the manager smoke still passes.
-  Complexity: S
-
 ### Later (P3)
 
 - [ ] P3: Run the manager smoke against Tampermonkey 5.6's inline install
