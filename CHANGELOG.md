@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.119.0] (2026-12-31)
+
 ### Added
 - The Daily Watch Limit has a hard mode. Set Daily Limit Action to Hard block and reaching your limit pauses the video behind a prompt with no dismiss or snooze. Escape, a reload, a new video and an earlier dismissal all leave it blocked until local midnight. Snooze or dismiss stays the default, so nothing changes unless you pick it.
 - New Comment Danmaku switch under Video Player, off by default. What people wrote next to a timestamp in the top comments flies across the top of the video at that moment, the way Niconico and Bilibili show comments. It keeps to four rows and twelve lines, pauses with the video, clears when you seek, and has its own opacity slider. With Comment Timestamps on the Progress Bar also on, the two share one comment lookup.
