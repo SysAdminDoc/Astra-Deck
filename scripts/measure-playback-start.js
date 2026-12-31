@@ -136,6 +136,24 @@ const FIRST_FRAME_SCRIPT = `(() => {
     tick();
 })();`;
 
+// Why a trial never saw a frame: the page, the player's own state and error
+// screen, and the video element, so a report full of timeouts says whether
+// YouTube refused playback or the clock missed it.
+const STALL_SCRIPT = `(() => {
+    const player = document.querySelector('#movie_player');
+    const video = document.querySelector('#movie_player video.html5-main-video') || document.querySelector('video');
+    const text = (selector) => (document.querySelector(selector)?.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 160);
+    return {
+        href: location.href,
+        title: document.title.slice(0, 80),
+        playerState: typeof player?.getPlayerState === 'function' ? player.getPlayerState() : null,
+        playerClasses: player ? [...player.classList].filter((name) => /mode|showing|error|ended|paused|playing|buffering/.test(name)) : null,
+        video: video ? { paused: video.paused, currentTime: video.currentTime, readyState: video.readyState, error: video.error?.code ?? null, src: Boolean(video.currentSrc) } : null,
+        error: text('.ytp-error') || text('yt-playability-error-supported-renderers'),
+        firstFrameWatcher: typeof window.__astraFirstFrameMs !== 'undefined'
+    };
+})()`;
+
 async function setRules(backgroundClient, enabled) {
     const call = enabled ? 'resumeZeroAdRulesForSession()' : 'pauseZeroAdRulesForSession()';
     const rulesets = await evaluate(backgroundClient,
@@ -157,7 +175,8 @@ async function timeTrial(client, videoId, timeoutMs) {
         await sleep(100);
     }
     const ad = await evaluate(client, 'window.__astraAdSeen === true').catch(() => false);
-    return { firstFrameMs: null, adSeen: ad === true, timedOut: true };
+    const stall = await evaluate(client, STALL_SCRIPT).catch((error) => ({ error: String(error?.message || error) }));
+    return { firstFrameMs: null, adSeen: ad === true, timedOut: true, stall };
 }
 
 async function findPage(port, timeoutMs) {
@@ -206,7 +225,7 @@ async function runBrowser(candidate, extensionDirs, options, lanes) {
                 for (const videoId of options.videos) {
                     const result = await timeTrial(client, videoId, options.timeoutMs);
                     trials.push({ lane: lane.name, run, videoId, ...result });
-                    const shown = result.timedOut ? 'timeout' : `${result.firstFrameMs} ms`;
+                    const shown = result.timedOut ? `timeout ${JSON.stringify(result.stall)}` : `${result.firstFrameMs} ms`;
                     console.log(`[playback-start] ${lane.name} run ${run + 1} ${videoId}: ${shown}${result.adSeen ? ' (ad first)' : ''}`);
                 }
             }
