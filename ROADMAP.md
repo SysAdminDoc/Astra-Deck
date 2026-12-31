@@ -16,20 +16,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ### Later (P3)
 
-- [ ] P3: Run the manager smoke against Tampermonkey 5.6's inline install
-  Why: Tampermonkey's 5.6 beta adds an "inline" install method and makes it the default "(Chrome 152+ no longer handles .user.js URLs)". 5.5.1 stable still installs from the `.user.js` link (the smoke passed that way on Chromium 161 on 2026-12-24), but the smoke finds the install page by its `/ask.html` address, which inline mode may change, and `INSTALL.md:17-19` and `README.md:72` tell users to click that link.
-  Evidence: https://www.tampermonkey.net/changelog.php?show=gcal.
-  Touches: done on 2026-12-31: `tampermonkey-beta` (5.6.6242, `gcalenpjmijncebpfijmoaglllgpjagf`) is pinned in `scripts/userscript-manager-fixtures.json` and `readManagerFixtures` takes the stable and beta pair. What is left is the run: `node scripts/smoke-userscript-managers.js --browser chromium --manager tampermonkey-beta` under `cpu-capped.py --mb 3072`, then `installUserscriptChromium` and `installUrlPattern` if inline mode skips `/ask.html`, and the install steps in `INSTALL.md:17-19` and `README.md:72` if the route changes.
-  Recommend: add the beta as a second, named Chromium fixture now, because finding out before 5.6 reaches stable leaves time to rewrite the install steps. If inline mode needs a different click, document Tampermonkey's install-from-URL box as the fallback.
-  Acceptance: the smoke installs and runs the userscript under both 5.5.1 and the 5.6 beta, the fixture tests still reject a bad pin, or the install docs and the smoke are updated to the route that works.
-  Complexity: S
-
-- [ ] P3: Check Hide Channel Banner and Backdrop on live channel pages
-  Why: the switch is built (`hideChannelBanner`, a rule from the `banner` hook in `extension/core/selector-packs/profile.js`, built by `buildHideChannelBannerCss` in `extension/features/wave-8-css/index.js`). Its three element names, `#page-header-banner`, `.ytPageHeaderViewModelBackground` and `.ytPageHeaderViewModelVideoBannerSpacer`, came from Control Panel for YouTube v1.44.0 (https://raw.githubusercontent.com/insin/control-panel-for-youtube/v1.44.0/page.js) and haven't been seen on a live page here. Control Panel also restores header spacing the backdrop changes, which this rule doesn't do yet.
-  Where: a capture of a channel with a plain banner and one that serves the video backdrop, with the switch on and off.
-  Acceptance: both channels lose the art and keep the name, handle, subscribe button and tabs where they were, with no gap left above the header. If the backdrop leaves a gap or white-on-light text, add the spacing rule to the builder; if a name is wrong, fix the hook and re-sign `selector-packs.json`.
-  Complexity: S
-
 - [ ] P3: Capture the four surfaces the 2026-12-24 polish pass didn't reach
   Why: the light-theme and hover work for these shipped in 4.113.0 (`a079a6a7`). On 2026-12-24 the release note, both context menus and the AI Summary and Q&A dialogs were captured in both themes, and their three focus and field-edge failures were fixed for 4.115.0. These four weren't reached.
   Where: live chat enhancements (`extension/live-chat.js`, `live-chat.css`; the popout `/live_chat?is_popout=1&v=jfKfPfyJRdk` works signed out), the Subscription Groups manager, the SponsorBlock UI (it has no skip notice on purpose, `features/sponsorblock/index.js:557`; pick a video from a `skipSegments/<4-hex prefix>` answer), and the Digital Wellbeing prompts (cap overlay: `dwWatchTimeToday` set to today with 600 s and `dwDailyCapMin: 1`; break: `dwBreakIntervalMin: 1` and 60 s of play).
