@@ -447,6 +447,33 @@
   "bulkRestoredTpl": {
     "message": "Videos visibles de nuevo: {count}. YouTube conserva lo que le dijiste."
   },
+  "bulkSaveFailedTpl": {
+    "message": "No se pudo guardar en {playlist}: {error}"
+  },
+  "bulkSaveHasAllTpl": {
+    "message": "{title} (ya los tiene todos)"
+  },
+  "bulkSaveListFailedTpl": {
+    "message": "No se pudieron cargar tus listas: {error}"
+  },
+  "bulkSaveLoading": {
+    "message": "Cargando listas"
+  },
+  "bulkSaveNoPlaylists": {
+    "message": "YouTube no mostró ninguna lista para esta cuenta."
+  },
+  "bulkSavePickerAria": {
+    "message": "Tus listas"
+  },
+  "bulkSaveToPlaylist": {
+    "message": "Guardar en lista"
+  },
+  "bulkSaveToPlaylistTitleTpl": {
+    "message": "Agrega los videos elegidos a una de tus listas, hasta {count} a la vez."
+  },
+  "bulkSavedTpl": {
+    "message": "Videos guardados en {playlist}: {count}"
+  },
   "bulkScrubCapTpl": {
     "message": " ({skipped} siguen elegidos, porque se hacen {cap} a la vez)"
   },
@@ -2732,7 +2759,7 @@
     "message": "Intensidad de luz azul"
   },
   "feature_bulkCardActions_desc": {
-    "message": "Agrega un botón para elegir varios videos a la vez y ocultarlos o permitirlos, copiar sus enlaces o decirle a YouTube que no te interesan (hasta 25)."
+    "message": "Agrega un botón para elegir varios videos a la vez y ocultarlos o permitirlos, copiar sus enlaces, guardar hasta 50 en una de tus listas o decirle a YouTube que no te interesan (hasta 25)."
   },
   "feature_bulkCardActions_name": {
     "message": "Acciones masivas en tarjetas"

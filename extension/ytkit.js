@@ -33085,7 +33085,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'bulkCardActions',
             name: t('feature_bulkCardActions_name', 'Bulk Card Actions'),
-            description: t('feature_bulkCardActions_desc', 'Adds a button for picking several videos at once, so you can hide or allow them, copy their links, or tell YouTube you\'re not interested in up to 25.'),
+            description: t('feature_bulkCardActions_desc', 'Adds a button for picking several videos at once, so you can hide or allow them, copy their links, save up to 50 to one of your playlists, or tell YouTube you\'re not interested in up to 25.'),
             group: 'Content',
             icon: 'check-square',
             pages: [PageTypes.HOME, PageTypes.SUBSCRIPTIONS, PageTypes.SEARCH, PageTypes.CHANNEL, PageTypes.WATCH],
@@ -33105,6 +33105,14 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _SCRUB_LOG_MAX: 20,
             _scrubRunning: false,
             _lifecycleToken: 0,
+            // Save to playlist: one signed edit_playlist request per batch
+            // (core/innertube-session.js), shown only while the SAPISID
+            // cookies say an account is signed in.
+            _SAVE_CAP: 50,
+            _saveRunning: false,
+            _saveBtn: null,
+            _playlistMenu: null,
+            _playlistMenuCleanup: null,
 
             _injectStyles() {
                 if (this._styleElement) return;
@@ -33116,6 +33124,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytkit-bulk-bar button:hover{background:var(--yt-spec-10-percent-layer,#27272a);}
                     .ytkit-bulk-bar button:focus-visible,.ytkit-bulk-toggle:focus-visible{outline:2px solid var(--yt-spec-call-to-action,#3ea6ff);outline-offset:2px;}
                     .ytkit-bulk-bar .ytkit-bulk-count{padding:0 6px;color:var(--ytkit-accent-light,#c4b5fd);}
+                    .ytkit-bulk-bar button:disabled{opacity:.55;cursor:default;}
+                    .ytkit-bulk-playlists{position:absolute;inset-inline-end:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:2px;min-width:220px;max-width:min(320px,calc(100vw - 32px));max-height:min(320px,60vh);overflow-y:auto;padding:6px;border-radius:10px;background:var(--yt-spec-menu-background,#0f0f10);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);box-shadow:0 12px 32px rgba(0,0,0,.5);}
+                    .ytkit-bulk-bar .ytkit-bulk-playlists button{border:0;background:transparent;text-align:start;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
                     html:not([dark]) .ytkit-bulk-toggle[data-active="1"]{background:rgba(109,40,217,0.12);border-color:#6d28d9;color:#4c1d95;}
                     html:not([dark]) .ytkit-bulk-bar .ytkit-bulk-count{color:#5b21b6;}
                     body[data-ytkit-bulk-select="1"] ytd-rich-item-renderer,
@@ -33172,6 +33183,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 copyBtn.type = 'button';
                 copyBtn.textContent = t('bulkCopyUrls', 'Copy URLs');
                 copyBtn.addEventListener('click', () => this._bulkCopy());
+                const saveBtn = document.createElement('button');
+                saveBtn.type = 'button';
+                saveBtn.textContent = t('bulkSaveToPlaylist', 'Save to playlist');
+                saveBtn.title = t('bulkSaveToPlaylistTitleTpl', 'Add the picked videos to one of your playlists, up to {count} at a time.')
+                    .replace('{count}', String(this._SAVE_CAP));
+                saveBtn.setAttribute('aria-haspopup', 'menu');
+                saveBtn.setAttribute('aria-expanded', 'false');
+                saveBtn.hidden = !this._canSave();
+                saveBtn.addEventListener('click', () => this._openPlaylistMenu());
+                this._saveBtn = saveBtn;
                 const scrubNiBtn = document.createElement('button');
                 scrubNiBtn.type = 'button';
                 scrubNiBtn.textContent = t('bulkNotInterested', 'Not interested');
@@ -33193,7 +33214,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 clearBtn.type = 'button';
                 clearBtn.textContent = t('commonClear', 'Clear');
                 clearBtn.addEventListener('click', () => this._clearSelection());
-                this._actionBar.append(count, hideBtn, allowBtn, copyBtn, scrubNiBtn, scrubDrBtn, exportBtn, clearBtn);
+                this._actionBar.append(count, hideBtn, allowBtn, copyBtn, saveBtn, scrubNiBtn, scrubDrBtn, exportBtn, clearBtn);
                 document.body.appendChild(this._actionBar);
                 this._actionBar.hidden = true;
                 this._actionCornerCleanup?.();
@@ -33205,6 +33226,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!this._actionBar?.isConnected) return;
                 this._actionBar.hidden = !this._selectMode;
                 if (!this._selectMode) {
+                    this._closePlaylistMenu();
                     _refreshCornerStack();
                     return;
                 }
@@ -33212,6 +33234,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (count) {
                     count.textContent = t('bulkSelectedTpl', '{count} selected')
                         .replace('{count}', String(this._selected?.size || 0));
+                }
+                if (this._saveBtn) {
+                    this._saveBtn.hidden = !this._canSave();
+                    if (this._saveBtn.hidden) this._closePlaylistMenu();
                 }
                 _refreshCornerStack();
             },
@@ -33326,6 +33352,171 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         ),
                         () => typeof showToast === 'function' && showToast(t('commonCopyFailed', 'Copy failed'), '#ef4444')
                     );
+                }
+            },
+
+            _innertubeSession() {
+                return globalThis.YTKitCore?.InnertubeSession || null;
+            },
+
+            _canSave() {
+                return !!this._innertubeSession()?.hasSignedInCookies?.(document);
+            },
+
+            _innertubeOptions() {
+                const clientVersion = TranscriptService?._getClientVersion?.();
+                return {
+                    doc: document,
+                    apiKey: TranscriptService?._getInnertubeApiKey?.() || '',
+                    ...(clientVersion ? { clientVersion } : {})
+                };
+            },
+
+            _setSaveBusy(busy, label) {
+                if (!this._saveBtn) return;
+                this._saveBtn.disabled = busy;
+                this._saveBtn.textContent = label || t('bulkSaveToPlaylist', 'Save to playlist');
+            },
+
+            // Asks YouTube which playlists it would offer in its own Save
+            // dialog for these videos, then lists them above the bar.
+            async _openPlaylistMenu() {
+                if (this._playlistMenu) {
+                    this._closePlaylistMenu(true);
+                    return;
+                }
+                if (this._saveRunning) {
+                    showToast(t('bulkScrubRunning', 'Still working on the last batch.'), '#f59e0b');
+                    return;
+                }
+                this._dropStalePicks(true);
+                if (!this._selected?.size) {
+                    showToast(t('bulkScrubSelectFirst', 'Pick some videos first.'), '#6b7280');
+                    return;
+                }
+                const session = this._innertubeSession();
+                if (!session || !this._canSave()) {
+                    this._renderActionBar();
+                    return;
+                }
+                const ids = Array.from(this._selected.keys()).slice(0, this._SAVE_CAP);
+                const token = this._lifecycleToken;
+                this._saveRunning = true;
+                this._setSaveBusy(true, t('bulkSaveLoading', 'Loading playlists'));
+                let targets = null;
+                try {
+                    targets = await session.listSaveTargets(ids, this._innertubeOptions());
+                } catch (error) {
+                    if (token === this._lifecycleToken) {
+                        showToast(t('bulkSaveListFailedTpl', 'Couldn\'t load your playlists: {error}')
+                            .replace('{error}', () => describeFailureCause(error)), '#f59e0b', { duration: 6, tone: 'warning' });
+                    }
+                } finally {
+                    if (token === this._lifecycleToken) {
+                        this._saveRunning = false;
+                        this._setSaveBusy(false);
+                    }
+                }
+                if (!targets || token !== this._lifecycleToken || !this._selectMode) return;
+                if (!targets.length) {
+                    showToast(t('bulkSaveNoPlaylists', 'YouTube didn\'t list any playlists for this account.'), '#f59e0b');
+                    return;
+                }
+                this._showPlaylistMenu(targets, ids);
+            },
+
+            _showPlaylistMenu(targets, ids) {
+                if (!this._actionBar?.isConnected) return;
+                this._closePlaylistMenu();
+                const menu = document.createElement('div');
+                menu.className = 'ytkit-bulk-playlists';
+                menu.setAttribute('role', 'menu');
+                menu.setAttribute('aria-label', t('bulkSavePickerAria', 'Your playlists'));
+                for (const target of targets) {
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.setAttribute('role', 'menuitem');
+                    item.textContent = target.hasAll
+                        ? t('bulkSaveHasAllTpl', '{title} (has them all)').replace('{title}', () => target.title)
+                        : target.title;
+                    item.title = item.textContent;
+                    item.disabled = !!target.hasAll;
+                    item.addEventListener('click', () => this._saveToPlaylist(target, ids));
+                    menu.appendChild(item);
+                }
+                menu.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape') {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        this._closePlaylistMenu(true);
+                        return;
+                    }
+                    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+                    event.preventDefault();
+                    const items = [...menu.children].filter(item => !item.disabled);
+                    if (!items.length) return;
+                    const index = items.indexOf(document.activeElement);
+                    const step = event.key === 'ArrowDown' ? 1 : -1;
+                    items[(index + step + items.length) % items.length].focus();
+                });
+                const onOutside = (event) => {
+                    if (!menu.contains(event.target) && event.target !== this._saveBtn) this._closePlaylistMenu();
+                };
+                document.addEventListener('pointerdown', onOutside, true);
+                this._playlistMenuCleanup = () => document.removeEventListener('pointerdown', onOutside, true);
+                this._actionBar.appendChild(menu);
+                this._playlistMenu = menu;
+                this._saveBtn?.setAttribute('aria-expanded', 'true');
+                [...menu.children].find(item => !item.disabled)?.focus?.();
+            },
+
+            _closePlaylistMenu(returnFocus = false) {
+                this._playlistMenuCleanup?.();
+                this._playlistMenuCleanup = null;
+                if (!this._playlistMenu) return;
+                this._playlistMenu.remove();
+                this._playlistMenu = null;
+                this._saveBtn?.setAttribute('aria-expanded', 'false');
+                if (returnFocus && this._saveBtn && !this._saveBtn.hidden) this._saveBtn.focus?.();
+            },
+
+            async _saveToPlaylist(target, ids) {
+                this._closePlaylistMenu(true);
+                const session = this._innertubeSession();
+                if (this._saveRunning || !session) return;
+                const token = this._lifecycleToken;
+                this._saveRunning = true;
+                this._setSaveBusy(true);
+                try {
+                    const saved = await session.addVideos(target.playlistId, ids, this._innertubeOptions());
+                    if (token !== this._lifecycleToken) return;
+                    // Saved picks come off the selection; any past the cap
+                    // stay picked for the next batch.
+                    for (const id of ids) {
+                        const card = this._selected?.get(id);
+                        if (card) delete card.dataset.ytkitBulkSelected;
+                        this._selected?.delete(id);
+                    }
+                    this._renderActionBar();
+                    const remaining = this._selected?.size || 0;
+                    const capNote = remaining > 0
+                        ? t('bulkScrubCapTpl', ' ({skipped} still picked, since it does {cap} at a time)')
+                            .replace('{skipped}', String(remaining))
+                            .replace('{cap}', String(this._SAVE_CAP))
+                        : '';
+                    showToast(t('bulkSavedTpl', 'Videos saved to {playlist}: {count}')
+                        .replace('{playlist}', () => target.title)
+                        .replace('{count}', String(saved)) + capNote, '#22c55e', { duration: 5 });
+                } catch (error) {
+                    if (token !== this._lifecycleToken) return;
+                    showToast(t('bulkSaveFailedTpl', 'Couldn\'t save to {playlist}: {error}')
+                        .replace('{error}', () => describeFailureCause(error))
+                        .replace('{playlist}', () => target.title), '#f59e0b', { duration: 6, tone: 'warning' });
+                } finally {
+                    if (token === this._lifecycleToken) {
+                        this._saveRunning = false;
+                        this._setSaveBusy(false);
+                    }
                 }
             },
 
@@ -33492,6 +33683,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
 
             _exitSelectMode() {
                 this._selectMode = false;
+                this._closePlaylistMenu();
                 removeMutationRule(this.id);
                 delete document.body.dataset.ytkitBulkSelect;
                 if (this._toggleBtn) this._toggleBtn.dataset.active = '0';
@@ -33507,6 +33699,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {
                 this._lifecycleToken += 1;
                 this._scrubRunning = false;
+                this._saveRunning = false;
                 this._injectStyles();
                 this._selected = new Map();
                 this._toggleBtn = document.createElement('button');
@@ -33533,6 +33726,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             destroy() {
                 this._lifecycleToken += 1;
                 this._scrubRunning = false;
+                this._saveRunning = false;
                 this._exitSelectMode();
                 if (this._clickHandler) document.removeEventListener('click', this._clickHandler, true);
                 this._clickHandler = null;
@@ -33544,6 +33738,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._toggleBtn = null;
                 this._actionBar?.remove();
                 this._actionBar = null;
+                this._saveBtn = null;
                 this._styleElement?.remove();
                 this._styleElement = null;
                 this._selected = null;

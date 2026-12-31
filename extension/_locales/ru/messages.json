@@ -447,6 +447,33 @@
   "bulkRestoredTpl": {
     "message": "Снова показано видео: {count}. То, что вы сообщили YouTube, остаётся."
   },
+  "bulkSaveFailedTpl": {
+    "message": "Не удалось сохранить в «{playlist}»: {error}"
+  },
+  "bulkSaveHasAllTpl": {
+    "message": "{title} (уже есть все)"
+  },
+  "bulkSaveListFailedTpl": {
+    "message": "Не удалось загрузить ваши плейлисты: {error}"
+  },
+  "bulkSaveLoading": {
+    "message": "Загрузка плейлистов"
+  },
+  "bulkSaveNoPlaylists": {
+    "message": "YouTube не показал ни одного плейлиста для этого аккаунта."
+  },
+  "bulkSavePickerAria": {
+    "message": "Ваши плейлисты"
+  },
+  "bulkSaveToPlaylist": {
+    "message": "Сохранить в плейлист"
+  },
+  "bulkSaveToPlaylistTitleTpl": {
+    "message": "Добавить выбранные видео в один из ваших плейлистов, не больше {count} за раз."
+  },
+  "bulkSavedTpl": {
+    "message": "Сохранено видео в «{playlist}»: {count}"
+  },
   "bulkScrubCapTpl": {
     "message": " (ещё выбрано: {skipped}, потому что за раз обрабатывается {cap})"
   },
@@ -2732,7 +2759,7 @@
     "message": "Интенсивность фильтра синего света"
   },
   "feature_bulkCardActions_desc": {
-    "message": "Добавляет кнопку для выбора сразу нескольких видео: их можно скрыть или разрешить, скопировать ссылки или отметить до 25 как неинтересные."
+    "message": "Добавляет кнопку для выбора сразу нескольких видео: их можно скрыть или разрешить, скопировать ссылки, сохранить до 50 в один из ваших плейлистов или отметить до 25 как неинтересные."
   },
   "feature_bulkCardActions_name": {
     "message": "Массовые действия с карточками"

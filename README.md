@@ -231,7 +231,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
 | Settings schema | `550` entries across `18` categories |
-| Runtime graph | `149` modules, including `56` peeled feature modules and `355` declared feature IDs |
+| Runtime graph | `150` modules, including `56` peeled feature modules and `355` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -686,7 +686,7 @@ Every one of the 544 settings, with its default, the values it takes and which b
 | <a id="setting-advancedLocalPredicate"></a><strong>Advanced local predicate</strong><br><code>advancedLocalPredicate</code> | Enables the bounded local predicate evaluator for advanced card filtering without remote code execution. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Experimental<br>Since <code>v0.1.0</code> |
 | <a id="setting-advancedLocalPredicateCode"></a><strong>Advanced local predicate code</strong><br><code>advancedLocalPredicateCode</code> | Stores the local predicate expression evaluated against the documented, read-only video-card context. | Default: Empty | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Experimental<br>Since <code>v0.1.0</code> |
 | <a id="setting-sponsoredContentFilter"></a><strong>Sponsored Content Filter</strong><br><code>sponsoredContentFilter</code> | Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v4.59.1</code> |
-| <a id="setting-bulkCardActions"></a><strong>Bulk Card Actions</strong><br><code>bulkCardActions</code> | Adds a button for picking several videos at once, so you can hide or allow them, copy their links, or tell YouTube you're not interested in up to 25. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-bulkCardActions"></a><strong>Bulk Card Actions</strong><br><code>bulkCardActions</code> | Adds a button for picking several videos at once, so you can hide or allow them, copy their links, save up to 50 to one of your playlists, or tell YouTube you're not interested in up to 25. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-feedTriageProfile"></a><strong>Feed Triage Profile</strong><br><code>feedTriageProfile</code> | Flip on a curated focus recipe: hides Shorts, live streams, upcoming premieres, mixes, watched videos, and AI Summary. Toggling off restores prior values. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 
 </details>

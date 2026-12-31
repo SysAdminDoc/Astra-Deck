@@ -447,6 +447,33 @@
   "bulkRestoredTpl": {
     "message": "다시 표시한 동영상: {count}개. YouTube에 알린 내용은 그대로 남습니다."
   },
+  "bulkSaveFailedTpl": {
+    "message": "{playlist}에 저장하지 못했습니다: {error}"
+  },
+  "bulkSaveHasAllTpl": {
+    "message": "{title} (모두 들어 있음)"
+  },
+  "bulkSaveListFailedTpl": {
+    "message": "재생목록을 불러오지 못했습니다: {error}"
+  },
+  "bulkSaveLoading": {
+    "message": "재생목록 불러오는 중"
+  },
+  "bulkSaveNoPlaylists": {
+    "message": "YouTube에서 이 계정의 재생목록을 보여 주지 않았습니다."
+  },
+  "bulkSavePickerAria": {
+    "message": "내 재생목록"
+  },
+  "bulkSaveToPlaylist": {
+    "message": "재생목록에 저장"
+  },
+  "bulkSaveToPlaylistTitleTpl": {
+    "message": "고른 동영상을 내 재생목록 하나에 추가합니다. 한 번에 최대 {count}개까지입니다."
+  },
+  "bulkSavedTpl": {
+    "message": "{playlist}에 저장한 동영상: {count}개"
+  },
   "bulkScrubCapTpl": {
     "message": " (한 번에 {cap}개씩 처리하므로 {skipped}개는 선택된 채 남음)"
   },
@@ -2732,7 +2759,7 @@
     "message": "블루라이트 강도"
   },
   "feature_bulkCardActions_desc": {
-    "message": "동영상을 여러 개 한 번에 고르는 버튼을 추가합니다. 숨기거나 허용하고, 링크를 복사하고, 최대 25개까지 관심 없음으로 알릴 수 있습니다."
+    "message": "동영상을 여러 개 한 번에 고르는 버튼을 추가합니다. 숨기거나 허용하고, 링크를 복사하고, 최대 50개를 내 재생목록에 저장하고, 최대 25개까지 관심 없음으로 알릴 수 있습니다."
   },
   "feature_bulkCardActions_name": {
     "message": "일괄 카드 작업"

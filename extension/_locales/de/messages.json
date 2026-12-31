@@ -447,6 +447,33 @@
   "bulkRestoredTpl": {
     "message": "Wieder eingeblendete Videos: {count}. YouTube behält, was du gemeldet hast."
   },
+  "bulkSaveFailedTpl": {
+    "message": "Speichern in {playlist} fehlgeschlagen: {error}"
+  },
+  "bulkSaveHasAllTpl": {
+    "message": "{title} (enthält schon alle)"
+  },
+  "bulkSaveListFailedTpl": {
+    "message": "Deine Playlists konnten nicht geladen werden: {error}"
+  },
+  "bulkSaveLoading": {
+    "message": "Playlists werden geladen"
+  },
+  "bulkSaveNoPlaylists": {
+    "message": "YouTube hat für dieses Konto keine Playlists angezeigt."
+  },
+  "bulkSavePickerAria": {
+    "message": "Deine Playlists"
+  },
+  "bulkSaveToPlaylist": {
+    "message": "In Playlist speichern"
+  },
+  "bulkSaveToPlaylistTitleTpl": {
+    "message": "Die ausgewählten Videos zu einer deiner Playlists hinzufügen, bis zu {count} auf einmal."
+  },
+  "bulkSavedTpl": {
+    "message": "In {playlist} gespeicherte Videos: {count}"
+  },
   "bulkScrubCapTpl": {
     "message": " ({skipped} bleiben ausgewählt, weil nur {cap} auf einmal gehen)"
   },
@@ -2732,7 +2759,7 @@
     "message": "Blaulicht-Intensität"
   },
   "feature_bulkCardActions_desc": {
-    "message": "Fügt eine Schaltfläche hinzu, mit der du mehrere Videos auf einmal auswählst. Du kannst sie ausblenden oder erlauben, ihre Links kopieren oder bis zu 25 als „Kein Interesse“ melden."
+    "message": "Fügt eine Schaltfläche hinzu, mit der du mehrere Videos auf einmal auswählst. Du kannst sie ausblenden oder erlauben, ihre Links kopieren, bis zu 50 in einer deiner Playlists speichern oder bis zu 25 als „Kein Interesse“ melden."
   },
   "feature_bulkCardActions_name": {
     "message": "Massen-Kartenaktionen"

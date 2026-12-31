@@ -200,7 +200,7 @@ test('a reused Subscriptions slot is judged for the video now in it', () => {
 
 // ── Bulk Card Actions ───────────────────────────────────────────────────
 
-function bulkFeed() {
+function bulkFeed(extraGlobals = {}) {
     const page = feedDocument();
     const observer = mutationRules();
     const hiddenCalls = [];
@@ -224,7 +224,8 @@ function bulkFeed() {
         storageReadJSON: (_key, fallback) => fallback,
         storageWriteJSON() {},
         setTimeout: (fn) => { fn(); return 0; },
-        ...observer.globals
+        ...observer.globals,
+        ...extraGlobals
     });
     const shownVideo = (card) => new URL(card.querySelector('a').href).searchParams.get('v');
     // YouTube's shared popup, open while a card's menu is showing.
@@ -306,4 +307,50 @@ test('Not interested is never sent for a video that replaced a picked one', asyn
     assert.deepEqual(h.feedbackSent, [A]);
     assert.deepEqual(h.hiddenCalls, [[A, B]], 'both picks are still hidden here, by their own ids');
     assert.equal(h.second.classList.contains('ytkit-video-hidden'), false);
+});
+
+test('Save to playlist appears only signed in and saves the picks in one request', async () => {
+    const calls = [];
+    const toasts = [];
+    const session = {
+        signedIn: false,
+        hasSignedInCookies() { return this.signedIn; },
+        async listSaveTargets(ids) {
+            calls.push(['list', ids]);
+            return [
+                { playlistId: 'PLfull', title: 'Full', hasAll: true },
+                { playlistId: 'PLmine', title: 'Mine', hasAll: false }
+            ];
+        },
+        async addVideos(playlistId, ids) {
+            calls.push(['add', playlistId, ids]);
+            return ids.length;
+        }
+    };
+    const h = bulkFeed({
+        YTKitCore: { InnertubeSession: session },
+        TranscriptService: { _getInnertubeApiKey: () => '0123456789abcdefghij' },
+        describeFailureCause: (error) => error.message,
+        showToast: (message) => toasts.push(message)
+    });
+    const save = () => h.feature._actionBar.children.find((button) => button.textContent === 'Save to playlist');
+    h.pick(h.first);
+    assert.equal(save().hidden, true, 'signed out, the button stays hidden');
+
+    session.signedIn = true;
+    h.pick(h.second);
+    assert.equal(save().hidden, false);
+    save().click();
+    await h.settle();
+    const items = h.feature._playlistMenu.children;
+    assert.deepEqual(items.map((item) => [item.textContent, item.disabled]),
+        [['Full (has them all)', true], ['Mine', false]]);
+    items[1].click();
+    await h.settle();
+
+    // The id arrays are built inside the feature's sandbox realm.
+    assert.deepEqual(JSON.parse(JSON.stringify(calls)), [['list', [A, B]], ['add', 'PLmine', [A, B]]]);
+    assert.equal(h.feature._playlistMenu, null);
+    assert.equal(h.count(), '0 selected');
+    assert.equal(toasts.at(-1), 'Videos saved to Mine: 2');
 });

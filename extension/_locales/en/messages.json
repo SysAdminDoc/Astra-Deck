@@ -447,6 +447,33 @@
   "bulkRestoredTpl": {
     "message": "Videos shown again: {count}. YouTube keeps what you told it."
   },
+  "bulkSaveFailedTpl": {
+    "message": "Couldn't save to {playlist}: {error}"
+  },
+  "bulkSaveHasAllTpl": {
+    "message": "{title} (has them all)"
+  },
+  "bulkSaveListFailedTpl": {
+    "message": "Couldn't load your playlists: {error}"
+  },
+  "bulkSaveLoading": {
+    "message": "Loading playlists"
+  },
+  "bulkSaveNoPlaylists": {
+    "message": "YouTube didn't list any playlists for this account."
+  },
+  "bulkSavePickerAria": {
+    "message": "Your playlists"
+  },
+  "bulkSaveToPlaylist": {
+    "message": "Save to playlist"
+  },
+  "bulkSaveToPlaylistTitleTpl": {
+    "message": "Add the picked videos to one of your playlists, up to {count} at a time."
+  },
+  "bulkSavedTpl": {
+    "message": "Videos saved to {playlist}: {count}"
+  },
   "bulkScrubCapTpl": {
     "message": " ({skipped} still picked, since it does {cap} at a time)"
   },
@@ -2743,7 +2770,7 @@
     "message": "Blue Light Intensity"
   },
   "feature_bulkCardActions_desc": {
-    "message": "Adds a button for picking several videos at once, so you can hide or allow them, copy their links, or tell YouTube you're not interested in up to 25."
+    "message": "Adds a button for picking several videos at once, so you can hide or allow them, copy their links, save up to 50 to one of your playlists, or tell YouTube you're not interested in up to 25."
   },
   "feature_bulkCardActions_name": {
     "message": "Bulk Card Actions"

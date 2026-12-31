@@ -447,6 +447,33 @@
   "bulkRestoredTpl": {
     "message": "Vidéos réaffichées : {count}. YouTube garde ce que vous lui avez signalé."
   },
+  "bulkSaveFailedTpl": {
+    "message": "Impossible d'enregistrer dans {playlist} : {error}"
+  },
+  "bulkSaveHasAllTpl": {
+    "message": "{title} (les contient toutes)"
+  },
+  "bulkSaveListFailedTpl": {
+    "message": "Impossible de charger vos playlists : {error}"
+  },
+  "bulkSaveLoading": {
+    "message": "Chargement des playlists"
+  },
+  "bulkSaveNoPlaylists": {
+    "message": "YouTube n'a affiché aucune playlist pour ce compte."
+  },
+  "bulkSavePickerAria": {
+    "message": "Vos playlists"
+  },
+  "bulkSaveToPlaylist": {
+    "message": "Enregistrer dans une playlist"
+  },
+  "bulkSaveToPlaylistTitleTpl": {
+    "message": "Ajoute les vidéos sélectionnées à une de vos playlists, jusqu'à {count} à la fois."
+  },
+  "bulkSavedTpl": {
+    "message": "Vidéos enregistrées dans {playlist} : {count}"
+  },
   "bulkScrubCapTpl": {
     "message": " ({skipped} restent sélectionnées, car le maximum est de {cap} à la fois)"
   },
@@ -2732,7 +2759,7 @@
     "message": "Intensité de la lumière bleue"
   },
   "feature_bulkCardActions_desc": {
-    "message": "Ajoute un bouton pour sélectionner plusieurs vidéos à la fois, puis les masquer ou les autoriser, copier leurs liens ou signaler que jusqu'à 25 d'entre elles ne vous intéressent pas."
+    "message": "Ajoute un bouton pour sélectionner plusieurs vidéos à la fois, puis les masquer ou les autoriser, copier leurs liens, en enregistrer jusqu'à 50 dans une de vos playlists ou signaler que jusqu'à 25 d'entre elles ne vous intéressent pas."
   },
   "feature_bulkCardActions_name": {
     "message": "Actions groupées sur les cartes"

@@ -447,6 +447,33 @@
   "bulkRestoredTpl": {
     "message": "再表示した動画: {count} 件。YouTube に伝えた内容は残ります。"
   },
+  "bulkSaveFailedTpl": {
+    "message": "{playlist} に保存できませんでした: {error}"
+  },
+  "bulkSaveHasAllTpl": {
+    "message": "{title}（すべて追加済み）"
+  },
+  "bulkSaveListFailedTpl": {
+    "message": "再生リストを読み込めませんでした: {error}"
+  },
+  "bulkSaveLoading": {
+    "message": "再生リストを読み込み中"
+  },
+  "bulkSaveNoPlaylists": {
+    "message": "このアカウントの再生リストが YouTube から返されませんでした。"
+  },
+  "bulkSavePickerAria": {
+    "message": "あなたの再生リスト"
+  },
+  "bulkSaveToPlaylist": {
+    "message": "再生リストに保存"
+  },
+  "bulkSaveToPlaylistTitleTpl": {
+    "message": "選んだ動画を再生リストのひとつに追加します。一度に {count} 本までです。"
+  },
+  "bulkSavedTpl": {
+    "message": "{playlist} に保存した動画: {count} 本"
+  },
   "bulkScrubCapTpl": {
     "message": "（一度に {cap} 件までなので、残り {skipped} 件は選択したままです）"
   },
@@ -2732,7 +2759,7 @@
     "message": "ブルーライトの強さ"
   },
   "feature_bulkCardActions_desc": {
-    "message": "複数の動画をまとめて選ぶボタンを追加します。非表示や許可、リンクのコピー、最大 25 本までの「興味なし」の送信ができます。"
+    "message": "複数の動画をまとめて選ぶボタンを追加します。非表示や許可、リンクのコピー、最大 50 本までの再生リストへの保存、最大 25 本までの「興味なし」の送信ができます。"
   },
   "feature_bulkCardActions_name": {
     "message": "一括カードアクション"

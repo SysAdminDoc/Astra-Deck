@@ -447,6 +447,33 @@
   "bulkRestoredTpl": {
     "message": "الفيديوهات التي عادت للظهور: {count}. يحتفظ YouTube بما أبلغته به."
   },
+  "bulkSaveFailedTpl": {
+    "message": "تعذّر الحفظ في {playlist}: {error}"
+  },
+  "bulkSaveHasAllTpl": {
+    "message": "{title} (يحتويها كلها)"
+  },
+  "bulkSaveListFailedTpl": {
+    "message": "تعذّر تحميل قوائم التشغيل: {error}"
+  },
+  "bulkSaveLoading": {
+    "message": "جارٍ تحميل قوائم التشغيل"
+  },
+  "bulkSaveNoPlaylists": {
+    "message": "لم يعرض YouTube أي قوائم تشغيل لهذا الحساب."
+  },
+  "bulkSavePickerAria": {
+    "message": "قوائم التشغيل الخاصة بك"
+  },
+  "bulkSaveToPlaylist": {
+    "message": "حفظ في قائمة تشغيل"
+  },
+  "bulkSaveToPlaylistTitleTpl": {
+    "message": "يضيف الفيديوهات المحددة إلى إحدى قوائم التشغيل الخاصة بك، حتى {count} في المرة."
+  },
+  "bulkSavedTpl": {
+    "message": "الفيديوهات المحفوظة في {playlist}: {count}"
+  },
   "bulkScrubCapTpl": {
     "message": " (بقي {skipped} محدداً لأن الحد {cap} في المرة)"
   },
@@ -2732,7 +2759,7 @@
     "message": "شدة الضوء الأزرق"
   },
   "feature_bulkCardActions_desc": {
-    "message": "يضيف زراً لاختيار عدة فيديوهات معاً، فيمكنك إخفاؤها أو السماح بها أو نسخ روابطها أو إبلاغ YouTube بأنك غير مهتم بما يصل إلى 25 منها."
+    "message": "يضيف زراً لاختيار عدة فيديوهات معاً، فيمكنك إخفاؤها أو السماح بها أو نسخ روابطها أو حفظ ما يصل إلى 50 منها في إحدى قوائم التشغيل أو إبلاغ YouTube بأنك غير مهتم بما يصل إلى 25 منها."
   },
   "feature_bulkCardActions_name": {
     "message": "إجراءات جماعية على البطاقات"

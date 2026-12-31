@@ -27,6 +27,7 @@ export const FOUNDATION_MODULES = Object.freeze(
         "core/video-type.js",
         "core/playability.js",
         "core/transcript-service.js",
+        "core/innertube-session.js",
         "core/transcript-index.js",
         "core/ai-summary-artifacts.js",
         "core/remote-list-scope.js",

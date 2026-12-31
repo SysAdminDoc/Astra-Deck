@@ -48,12 +48,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 119 | `true` on every entry |
-| `store-safe` | firefox | A | 119 | omitted |
-| `chromium-store` | chromium | B | 118 | `true` on every entry |
-| `chromium-store` | firefox | B | 118 | omitted |
-| `github-full` | chromium | A | 119 | `true` on every entry |
-| `github-full` | firefox | A | 119 | omitted |
+| `store-safe` | chromium | A | 121 | `true` on every entry |
+| `store-safe` | firefox | A | 121 | omitted |
+| `chromium-store` | chromium | B | 120 | `true` on every entry |
+| `chromium-store` | firefox | B | 120 | omitted |
+| `github-full` | chromium | A | 121 | `true` on every entry |
+| `github-full` | firefox | A | 121 | omitted |
 
 #### Resource set A
 
@@ -102,6 +102,7 @@ Entry 2 resource paths:
 - `core/video-type.js`
 - `core/playability.js`
 - `core/transcript-service.js`
+- `core/innertube-session.js`
 - `core/transcript-index.js`
 - `core/ai-summary-artifacts.js`
 - `core/remote-list-scope.js`
@@ -190,6 +191,7 @@ Entry 2 resource paths:
 - `features/passed-over/index.js`
 - `features/followed-channels/index.js`
 - `features/channel-play-all/index.js`
+- `features/comment-danmaku/index.js`
 - `features/other-copies/index.js`
 - `features/watch-page-restyle/index.js`
 - `features/transcript-viewer/index.js`
@@ -245,6 +247,7 @@ Entry 2 resource paths:
 - `core/video-type.js`
 - `core/playability.js`
 - `core/transcript-service.js`
+- `core/innertube-session.js`
 - `core/transcript-index.js`
 - `core/ai-summary-artifacts.js`
 - `core/remote-list-scope.js`
@@ -333,6 +336,7 @@ Entry 2 resource paths:
 - `features/passed-over/index.js`
 - `features/followed-channels/index.js`
 - `features/channel-play-all/index.js`
+- `features/comment-danmaku/index.js`
 - `features/other-copies/index.js`
 - `features/watch-page-restyle/index.js`
 - `features/transcript-viewer/index.js`

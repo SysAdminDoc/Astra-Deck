@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { fakeNode, fakeDocument, fakeTreeDocument } = require('../helpers/monolith');
+require('../../extension/core/innertube-session.js');
 const { createWatchLaterWorkbenchFeature } = require('../../extension/features/watch-later/index.js');
 
 const watchLaterSource = fs.readFileSync(

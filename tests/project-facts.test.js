@@ -64,8 +64,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // The one that counts passed-over videos makes 142, 49, sidebar-order 143, 50,
     // profile-switch 144, 51, caption-timing 145, 52, followed-channels 146, 53,
     // channel-play-all 147, 54, and the on-demand foreign settings importer
-    // 148, 55, and Comment Danmaku 149, 56.
-    assert.equal(facts.runtimeModules, 149);
+    // 148, 55, and Comment Danmaku 149, 56. The shared Innertube signer
+    // (core/innertube-session.js) makes 150.
+    assert.equal(facts.runtimeModules, 150);
     assert.equal(facts.featureModules.length, 56);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and

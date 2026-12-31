@@ -39,11 +39,3 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: each surface captured headless in light and dark (default, hover, focus, disabled, empty, error), with what's wrong fixed. The 2026-12-24 harness (contrast through every ancestor's opacity, forced pseudo states over CDP, a text sweep) is worth rebuilding in `scripts/` if this comes up again.
   Complexity: M
 
-- [ ] P3: Save several videos to a playlist at once
-  Why: from the 2026-12-26 Greasy Fork survey. Several recent scripts add checkboxes to cards and a "Save selected" button. YouTube only saves one video at a time.
-  Where: card selectors in the selector packs; Innertube `browse/edit_playlist` from the page, with the body `_editWatchLater` already builds and the `SAPISIDHASH` header `_innertubeAuthHeaders` signs it with (both in `extension/features/watch-later/index.js`), since cookies alone likely aren't enough for a signed-in write. YouTweak v3.2.0 went the other way, saving one video to several playlists from one Save dialog (https://github.com/dark495x/YouTweak/releases/tag/v3.2.0).
-  Recommend: add a "Save to playlist" action to the existing Bulk Card Actions picker (`bulkCardActions`, `extension/ytkit.js:33030`) instead of a second select mode, saving through `edit_playlist` with `addedVideoId` actions in one request, because the picking already exists and one request per batch is kinder to rate limits than replaying the Save dialog per card. PocketTube sells multiselect save-to-playlist on playlist pages to its patrons only (https://addons.mozilla.org/api/v5/addons/addon/pockettube-youtube-playlist/). It needs a signed-in check, so test with one of the test Google accounts in the store. Fallback: open the native Save dialog for each selected video in turn.
-  Acceptance: signed in, pick 5 cards on Home, save them to an existing playlist, and the playlist shows all 5; signed out the button doesn't appear.
-  Complexity: L
-
-

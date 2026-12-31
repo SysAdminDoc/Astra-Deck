@@ -168,28 +168,6 @@
 
     const YOUTUBE_ORIGIN = 'https://www.youtube.com';
 
-    // Content scripts can't read the page's window.ytcfg. Its fields may
-    // be spread across several inline ytcfg.set() scripts; other inline
-    // scripts are skipped so page data can't pose as a session field.
-    function readInnertubeSession(doc) {
-        let dataSyncId, delegatedId, userId, sessionIndex;
-        for (const script of doc?.querySelectorAll?.('script') || []) {
-            const text = script.textContent || '';
-            if (!text.includes('ytcfg.set')) continue;
-            dataSyncId ||= text.match(/"DATASYNC_ID"\s*:\s*"([^"]+)"/)?.[1];
-            delegatedId ||= text.match(/"DELEGATED_SESSION_ID"\s*:\s*"([\w-]+)"/)?.[1];
-            userId ||= text.match(/"USER_SESSION_ID"\s*:\s*"([\w-]+)"/)?.[1];
-            sessionIndex ||= text.match(/"SESSION_INDEX"\s*:\s*"?(\d+)/)?.[1];
-        }
-        // Primary channels use "user||", secondary channels use "page||user".
-        const [first, second] = (dataSyncId || '').split('||');
-        return {
-            userId: userId || second || first,
-            pageId: delegatedId || (second ? first : ''),
-            sessionIndex
-        };
-    }
-
     function createWatchLaterWorkbenchFeature(deps = {}) {
         const {
             PageTypes = { PLAYLIST: 'playlist' },
@@ -206,6 +184,7 @@
             hasExtensionContext = () => false,
             extensionFetchText = null,
             TranscriptService = null,
+            InnertubeSession = null,
             formatDuration = (seconds) => `${Math.max(0, Math.floor(Number(seconds) || 0))}s`,
             csvCell = null,
             describeFailureCause = (error) => String(error?.message || 'Restore failed'),
@@ -655,35 +634,11 @@
                 return { apiKey, clientVersion };
             },
 
-            async _innertubeAuthHeaders() {
-                const cookies = {};
-                for (const pair of (doc?.cookie || '').split(';')) {
-                    const match = pair.trim().match(/^(SAPISID|__Secure-[13]PAPISID)=(.+)$/);
-                    if (match) cookies[match[1]] = match[2];
-                }
-                const thirdParty = cookies['__Secure-3PAPISID'];
-                const schemes = [
-                    ['SAPISIDHASH', cookies.SAPISID || thirdParty],
-                    ['SAPISID1PHASH', cookies['__Secure-1PAPISID']],
-                    ['SAPISID3PHASH', thirdParty]
-                ].filter(([, sid]) => sid);
-                if (!schemes.length) return {};
-
-                const { userId, pageId, sessionIndex } = readInnertubeSession(doc);
-                const now = Date.now();
-                // Match Python's round(time.time()), including half seconds rounding to even.
-                const timestamp = now % 2000 === 500 ? Math.floor(now / 1000) : Math.round(now / 1000);
-                const encoder = new TextEncoder();
-                const parts = await Promise.all(schemes.map(async ([scheme, sid]) => {
-                    const input = `${userId ? userId + ' ' : ''}${timestamp} ${sid} ${YOUTUBE_ORIGIN}`;
-                    const digest = await crypto.subtle.digest('SHA-1', encoder.encode(input));
-                    const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-                    return `${scheme} ${timestamp}_${hex}${userId ? '_u' : ''}`;
-                }));
-                const headers = { Authorization: parts.join(' '), 'X-Origin': YOUTUBE_ORIGIN };
-                if (pageId) headers['X-Goog-PageId'] = pageId;
-                if (pageId || sessionIndex) headers['X-Goog-AuthUser'] = sessionIndex || '0';
-                return headers;
+            // Signed with the page's SAPISID cookies (core/innertube-session.js).
+            _innertubeAuthHeaders() {
+                const session = InnertubeSession || globalThis.YTKitCore?.InnertubeSession;
+                if (typeof session?.authHeaders !== 'function') return Promise.resolve({});
+                return session.authHeaders(doc);
             },
 
             // YouTube's playlistEditEndpoint names: its own Watch Later toggle

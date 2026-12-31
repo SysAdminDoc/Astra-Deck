@@ -447,6 +447,33 @@
   "bulkRestoredTpl": {
     "message": "已重新显示视频：{count} 个。你告诉 YouTube 的内容会保留。"
   },
+  "bulkSaveFailedTpl": {
+    "message": "无法保存到 {playlist}：{error}"
+  },
+  "bulkSaveHasAllTpl": {
+    "message": "{title}（已全部包含）"
+  },
+  "bulkSaveListFailedTpl": {
+    "message": "无法加载你的播放列表：{error}"
+  },
+  "bulkSaveLoading": {
+    "message": "正在加载播放列表"
+  },
+  "bulkSaveNoPlaylists": {
+    "message": "YouTube 没有列出此账号的任何播放列表。"
+  },
+  "bulkSavePickerAria": {
+    "message": "你的播放列表"
+  },
+  "bulkSaveToPlaylist": {
+    "message": "保存到播放列表"
+  },
+  "bulkSaveToPlaylistTitleTpl": {
+    "message": "把选中的视频添加到你的某个播放列表，每次最多 {count} 个。"
+  },
+  "bulkSavedTpl": {
+    "message": "已保存到 {playlist} 的视频：{count} 个"
+  },
   "bulkScrubCapTpl": {
     "message": "（每次处理 {cap} 个，其余 {skipped} 个仍保持选中）"
   },
@@ -2732,7 +2759,7 @@
     "message": "蓝光强度"
   },
   "feature_bulkCardActions_desc": {
-    "message": "添加一个可同时选择多个视频的按钮，用来隐藏或允许它们、复制链接，或告诉 YouTube 你对其中最多 25 个不感兴趣。"
+    "message": "添加一个可同时选择多个视频的按钮，用来隐藏或允许它们、复制链接、把最多 50 个保存到你的播放列表，或告诉 YouTube 你对其中最多 25 个不感兴趣。"
   },
   "feature_bulkCardActions_name": {
     "message": "批量卡片操作"
