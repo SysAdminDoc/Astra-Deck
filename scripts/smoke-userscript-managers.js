@@ -162,9 +162,12 @@ function readManagerFixtures(filePath = FIXTURES_PATH) {
         }
         assertManagerPin(manager, manager.id);
     }
-    if (!Array.isArray(payload.chromiumManagers) || payload.chromiumManagers.length !== 1
-        || payload.chromiumManagers[0]?.id !== 'tampermonkey') {
-        throw new Error('userscript-manager-fixtures.json must pin exactly Tampermonkey for Chromium');
+    // Stable, plus its beta while a new install method is on the way to
+    // stable (5.6's inline install), so the smoke finds out first.
+    const chromiumIds = Array.isArray(payload.chromiumManagers) ? payload.chromiumManagers.map((manager) => manager?.id) : [];
+    if (!chromiumIds.includes('tampermonkey') || new Set(chromiumIds).size !== chromiumIds.length
+        || chromiumIds.some((id) => !/^tampermonkey(?:-beta)?$/.test(id || ''))) {
+        throw new Error('userscript-manager-fixtures.json must pin exactly Tampermonkey for Chromium, and at most its beta beside it');
     }
     for (const manager of payload.chromiumManagers) {
         const label = `${manager.id} (Chromium)`;

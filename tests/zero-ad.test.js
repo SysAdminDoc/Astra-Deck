@@ -258,11 +258,15 @@ test('real userscript-manager smoke pins both signed managers and keeps its shel
 
 test('the Chromium manager pin is the Web Store Tampermonkey from Google\'s update service', () => {
     const fixtures = readManagerFixtures();
-    const [tampermonkey] = fixtures.chromiumManagers;
-    assert.equal(fixtures.chromiumManagers.length, 1);
+    const [tampermonkey, beta] = fixtures.chromiumManagers;
+    assert.deepEqual(fixtures.chromiumManagers.map(({ id }) => id), ['tampermonkey', 'tampermonkey-beta'],
+        'stable, and the beta that carries 5.6\'s inline install');
     assert.equal(tampermonkey.extensionId, 'dhdgffkkebhmkfjojejmpbldmpobfkfo');
+    assert.equal(beta.extensionId, 'gcalenpjmijncebpfijmoaglllgpjagf');
     assert.equal(tampermonkey.enforcesSri, true);
-    assert.deepEqual(selectManagers(fixtures, [], 'chromium').map(({ extensionId }) => extensionId), [tampermonkey.extensionId]);
+    assert.deepEqual(selectManagers(fixtures, [], 'chromium').map(({ extensionId }) => extensionId),
+        [tampermonkey.extensionId, beta.extensionId]);
+    assert.equal(selectManagers(fixtures, ['tampermonkey-beta'], 'chromium')[0].version, beta.version);
     assert.equal(selectManagers(fixtures, ['tampermonkey'])[0].extensionId, 'firefox@tampermonkey.net',
         'the Firefox lane, and smoke-private-window, keep reading the AMO builds');
 
@@ -287,6 +291,15 @@ test('the Chromium manager pin is the Web Store Tampermonkey from Google\'s upda
         assert.throws(() => readManagerFixtures(variant((copy) => {
             copy.chromiumManagers.push({ ...tampermonkey, id: 'violentmonkey' });
         })), /exactly Tampermonkey for Chromium/);
+        assert.throws(() => readManagerFixtures(variant((copy) => {
+            copy.chromiumManagers.push({ ...beta });
+        })), /exactly Tampermonkey for Chromium/, 'a second beta pin is refused');
+        assert.throws(() => readManagerFixtures(variant((copy) => {
+            copy.chromiumManagers.shift();
+        })), /exactly Tampermonkey for Chromium/, 'the beta never stands in for stable');
+        assert.throws(() => readManagerFixtures(variant((copy) => {
+            copy.chromiumManagers[1].downloadUrl = copy.chromiumManagers[1].downloadUrl.replace(beta.extensionId, tampermonkey.extensionId);
+        })), /tampermonkey-beta \(Chromium\) must use .*for its own id/);
         assert.throws(() => readManagerFixtures(variant((copy) => {
             delete copy.chromiumManagers;
         })), /exactly Tampermonkey for Chromium/);

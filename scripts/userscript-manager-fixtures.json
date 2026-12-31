@@ -41,6 +41,18 @@
       "installUrlPattern": "/ask.html",
       "installButton": ".button.install:not([disabled])",
       "enforcesSri": true
+    },
+    {
+      "id": "tampermonkey-beta",
+      "name": "Tampermonkey BETA",
+      "version": "5.6.6242",
+      "extensionId": "gcalenpjmijncebpfijmoaglllgpjagf",
+      "downloadUrl": "https://clients2.google.com/service/update2/crx?response=redirect&prodversion=161.0&acceptformat=crx3&x=id%3Dgcalenpjmijncebpfijmoaglllgpjagf%26uc",
+      "sha256": "0b16978b2d4ee11ac376e888b78ef14f27150c0525a534fd671d7c14955679b3",
+      "size": 1825019,
+      "installUrlPattern": "/ask.html",
+      "installButton": ".button.install:not([disabled])",
+      "enforcesSri": true
     }
   ]
 }
