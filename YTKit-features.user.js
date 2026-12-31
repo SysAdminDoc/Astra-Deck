@@ -29795,11 +29795,11 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 				if (pageId || sessionIndex) headers['X-Goog-AuthUser'] = sessionIndex || '0';
 				return headers;
 			},
-			async _editWatchLater(videoId, action = 'ACTION_ADD') {
+			async _editWatchLater(videoId, action = 'ACTION_ADD_VIDEO') {
 				if (!/^[a-zA-Z0-9_-]{6,}$/.test(String(videoId || ''))) throw new Error('Invalid video id');
-				if (action !== 'ACTION_ADD' && action !== 'ACTION_REMOVE') throw new Error('Unsupported Watch Later action');
+				if (action !== 'ACTION_ADD_VIDEO' && action !== 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID') throw new Error('Unsupported Watch Later action');
 				const { apiKey, clientVersion } = this._innertubeConfig();
-				const endpointAction = action === 'ACTION_ADD'
+				const endpointAction = action === 'ACTION_ADD_VIDEO'
 					? { action, addedVideoId: videoId }
 					: { action, removedVideoId: videoId };
 				const body = JSON.stringify({
@@ -29826,7 +29826,7 @@ __astraDeckRegistry["features/watch-later/index.js"] = function (globalThis, sel
 			async _restoreEntry(entry, { silent = false } = {}) {
 				if (!entry?.videoId || entry.restoredAt) return false;
 				try {
-					await this._editWatchLater(entry.videoId, 'ACTION_ADD');
+					await this._editWatchLater(entry.videoId, 'ACTION_ADD_VIDEO');
 					this._updateRemovalLogEntry(entry, { restoredAt: Date.now(), restoreError: null });
 					if (!silent) {
 						showToast(t('wlwbRestoredItemTpl', 'Restored {title} to Watch Later')

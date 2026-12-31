@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Fixed
+- Undo in the Watch Later Workbench sends the action name YouTube's own Watch Later button uses. It sent a shortened name YouTube doesn't accept, so restoring a removed video could fail.
+
 ## [4.119.0] (2026-12-31)
 
 ### Added

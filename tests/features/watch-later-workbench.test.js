@@ -189,7 +189,7 @@ test('watchLaterWorkbench appends recoverable sessions and restores one item or 
     assert.equal(request.headers['X-Origin'], 'https://www.youtube.com');
     assert.equal(request.headers['X-Goog-PageId'], '67890');
     assert.equal(request.headers['X-Goog-AuthUser'], '2');
-    assert.deepEqual(JSON.parse(request.body).actions, [{ action: 'ACTION_ADD', addedVideoId: 'videoA123456' }]);
+    assert.deepEqual(JSON.parse(request.body).actions, [{ action: 'ACTION_ADD_VIDEO', addedVideoId: 'videoA123456' }]);
 
     const restored = await feature._undoSession(sessionId);
     assert.equal(restored, 1, 'Undo all should restore the remaining item in the session');

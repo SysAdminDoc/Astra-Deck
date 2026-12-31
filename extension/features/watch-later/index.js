@@ -686,11 +686,15 @@
                 return headers;
             },
 
-            async _editWatchLater(videoId, action = 'ACTION_ADD') {
+            // YouTube's playlistEditEndpoint names: its own Watch Later toggle
+            // adds with ACTION_ADD_VIDEO and removes by video id with
+            // ACTION_REMOVE_VIDEO_BY_VIDEO_ID. A bare ACTION_ADD isn't a value of
+            // that enum, so the write fails.
+            async _editWatchLater(videoId, action = 'ACTION_ADD_VIDEO') {
                 if (!/^[a-zA-Z0-9_-]{6,}$/.test(String(videoId || ''))) throw new Error('Invalid video id');
-                if (action !== 'ACTION_ADD' && action !== 'ACTION_REMOVE') throw new Error('Unsupported Watch Later action');
+                if (action !== 'ACTION_ADD_VIDEO' && action !== 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID') throw new Error('Unsupported Watch Later action');
                 const { apiKey, clientVersion } = this._innertubeConfig();
-                const endpointAction = action === 'ACTION_ADD'
+                const endpointAction = action === 'ACTION_ADD_VIDEO'
                     ? { action, addedVideoId: videoId }
                     : { action, removedVideoId: videoId };
                 const body = JSON.stringify({
@@ -719,7 +723,7 @@
             async _restoreEntry(entry, { silent = false } = {}) {
                 if (!entry?.videoId || entry.restoredAt) return false;
                 try {
-                    await this._editWatchLater(entry.videoId, 'ACTION_ADD');
+                    await this._editWatchLater(entry.videoId, 'ACTION_ADD_VIDEO');
                     this._updateRemovalLogEntry(entry, { restoredAt: Date.now(), restoreError: null });
                     if (!silent) {
                         showToast(t('wlwbRestoredItemTpl', 'Restored {title} to Watch Later')
