@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Core Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.116.0
+// @version      4.117.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -24151,12 +24151,106 @@ async function _handleFirstInstall(details) {
 	const stored = await callExtensionApi(ext.storage.local, 'get', [FIRST_RUN_SEEN_KEY]);
 	if (stored?.[FIRST_RUN_SEEN_KEY] === true) return false;
 	await callExtensionApi(ext.storage.local, 'set', { [FIRST_RUN_PENDING_KEY]: true });
+	if (await _syncSiteAccessBadge()) return true;
 	try {
 		await callExtensionApi(ext.action, 'setBadgeText', { text: FIRST_RUN_BADGE_TEXT });
 		await callExtensionApi(ext.action, 'setBadgeBackgroundColor', { color: '#ff4e45' });
 	} catch (_) {
 	}
 	return true;
+}
+const SITE_ACCESS_ORIGINS = Object.freeze(['https://*.youtube.com/*']);
+const SITE_ACCESS_BADGE_TEXT = '!';
+const SITE_ACCESS_BADGE_KEY = 'ytkit_site_access_withheld';
+async function _youtubeAccessWithheld() {
+	try {
+		return !(await permissionsContainsOrigins(SITE_ACCESS_ORIGINS));
+	} catch (_) {
+		return false;
+	}
+}
+async function _setActionTitle(title) {
+	if (typeof ext.action?.setTitle !== 'function') return;
+	try {
+		await callExtensionApi(ext.action, 'setTitle', { title });
+	} catch (_) {
+	}
+}
+async function _syncSiteAccessBadge() {
+	const withheld = await _youtubeAccessWithheld();
+	let flagged = false;
+	try {
+		const stored = await callExtensionApi(ext.storage.session, 'get', SITE_ACCESS_BADGE_KEY);
+		flagged = stored?.[SITE_ACCESS_BADGE_KEY] === true;
+	} catch (_) {
+	}
+	_watchTabsForSiteAccess(withheld);
+	if (withheld) {
+		if (!flagged) {
+			try {
+				await callExtensionApi(ext.action, 'setBadgeText', { text: SITE_ACCESS_BADGE_TEXT });
+				await callExtensionApi(ext.action, 'setBadgeBackgroundColor', { color: '#f5a524' });
+			} catch (_) {
+			}
+			await _setActionTitle(ext.i18n?.getMessage?.('siteAccessBadgeTitle')
+				|| "Astra Deck can't run on YouTube. Click to allow it.");
+			try {
+				await callExtensionApi(ext.storage.session, 'set', { [SITE_ACCESS_BADGE_KEY]: true });
+			} catch (_) {
+			}
+		}
+		return true;
+	}
+	if (!flagged) return false;
+	let pending = false;
+	try {
+		const stored = await callExtensionApi(ext.storage.local, 'get', [FIRST_RUN_PENDING_KEY]);
+		pending = stored?.[FIRST_RUN_PENDING_KEY] === true;
+	} catch (_) {
+	}
+	try {
+		await callExtensionApi(ext.action, 'setBadgeText', { text: pending ? FIRST_RUN_BADGE_TEXT : '' });
+		if (pending) await callExtensionApi(ext.action, 'setBadgeBackgroundColor', { color: '#ff4e45' });
+	} catch (_) {
+	}
+	await _setActionTitle(ext.runtime?.getManifest?.()?.action?.default_title || 'Astra Deck');
+	try {
+		await callExtensionApi(ext.storage.session, 'remove', SITE_ACCESS_BADGE_KEY);
+	} catch (_) {
+	}
+	return false;
+}
+function _requestSiteAccessOnTab(tabId) {
+	if (typeof ext.permissions?.addHostAccessRequest !== 'function' || !Number.isInteger(tabId)) return;
+	void callExtensionApi(ext.permissions, 'addHostAccessRequest', { tabId, pattern: SITE_ACCESS_ORIGINS[0] })
+		.catch(() => {
+		});
+}
+function _onTabUpdatedForSiteAccess(tabId, changeInfo) {
+	if (changeInfo?.status === 'loading') _requestSiteAccessOnTab(tabId);
+}
+let _siteAccessTabWatch = false;
+function _watchTabsForSiteAccess(withheld) {
+	const onUpdated = ext.tabs?.onUpdated;
+	if (typeof ext.permissions?.addHostAccessRequest !== 'function' || !onUpdated?.addListener) return;
+	if (withheld && !_siteAccessTabWatch) {
+		onUpdated.addListener(_onTabUpdatedForSiteAccess);
+		_siteAccessTabWatch = true;
+		void callExtensionApi(ext.tabs, 'query', {}).then((tabs) => {
+			for (const tab of Array.isArray(tabs) ? tabs : []) _requestSiteAccessOnTab(tab?.id);
+		}).catch(() => {
+		});
+	} else if (!withheld && _siteAccessTabWatch) {
+		onUpdated.removeListener?.(_onTabUpdatedForSiteAccess);
+		_siteAccessTabWatch = false;
+	}
+}
+for (const event of [ext.permissions?.onAdded, ext.permissions?.onRemoved]) {
+	event?.addListener?.(() => {
+		void _syncSiteAccessBadge().catch(() => {
+			void _recordSwLifecycle('site-access-sync-failed');
+		});
+	});
 }
 async function _seedLookDefaultsOnUpdate(details) {
 	if (details?.reason !== 'update') return false;
@@ -24196,6 +24290,9 @@ if (ext.runtime?.onInstalled?.addListener) {
 	});
 }
 void _recordSwLifecycle('sw-start');
+void _syncSiteAccessBadge().catch(() => {
+	void _recordSwLifecycle('site-access-sync-failed');
+});
 const ALLOWED_FETCH_ORIGINS = [
 	'https://www.youtube.com',
 	'https://youtube.com',

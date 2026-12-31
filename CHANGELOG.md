@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.117.0] (2026-12-31)
+
 ### Added
 - If you set Astra Deck's site access to "On click", or to a site list that leaves out YouTube, the toolbar icon now shows a "!" and the popup says why nothing is happening. Its Allow button asks the browser for access again. On Chrome 133 and later, YouTube tabs also offer Chrome's own access prompt. Nothing changes if YouTube access is already allowed.
 
