@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.118.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `547` entries across `18` categories |
-| Runtime graph | `148` modules, including `55` peeled feature modules and `353` declared feature IDs |
+| Settings schema | `549` entries across `18` categories |
+| Runtime graph | `149` modules, including `56` peeled feature modules and `355` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 541 settings, with its default, the values it takes and which builds have it.
+Every one of the 543 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -486,7 +486,7 @@ Every one of the 541 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Playback, audio, and utilities</strong>: 115 settings</summary>
+<summary><strong>Playback, audio, and utilities</strong>: 117 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -524,6 +524,8 @@ Every one of the 541 settings, with its default, the values it takes and which b
 | <a id="setting-persistentSpeedValue"></a><strong>Persistent speed value</strong><br><code>persistentSpeedValue</code> | Sets the playback rate reapplied by Persistent Playback Speed. | Default: <code>1</code><br>Range: <code>0.1 to 16</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-jumpToMostReplayed"></a><strong>Jump to Most Replayed</strong><br><code>jumpToMostReplayed</code> | Add a player control that seeks straight to the most-replayed moment. It appears only on videos where YouTube actually provides the heatmap. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.68.0</code> |
 | <a id="setting-commentTimestampMarkers"></a><strong>Comment Timestamps on the Progress Bar</strong><br><code>commentTimestampMarkers</code> | Reads the top comments and puts a dot above the progress bar at each moment people link to. Hover a dot to read what they said about it, or click it to jump there. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.116.0</code> |
+| <a id="setting-commentDanmaku"></a><strong>Comment Danmaku</strong><br><code>commentDanmaku</code> | Flies what people wrote next to each timestamp in the top comments across the top of the video at that moment. At most four rows and twelve lines at once, and it never covers the player controls. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.119.0</code> |
+| <a id="setting-commentDanmakuOpacity"></a><strong>Danmaku Opacity</strong><br><code>commentDanmakuOpacity</code> | How solid the flying comment lines look. Lower lets more of the video show through. | Default: <code>80</code><br>Range: <code>20 to 100</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.119.0</code> |
 | <a id="setting-heatmapSmartSpeed"></a><strong>Heatmap Smart Speed</strong><br><code>heatmapSmartSpeed</code> | Play the parts nobody rewatches faster, and drop back to your own speed through the most-replayed moments. Off by default; needs a video with heatmap data. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.68.0</code> |
 | <a id="setting-heatmapSmartSpeedColdRate"></a><strong>Heatmap smart speed cold rate</strong><br><code>heatmapSmartSpeedColdRate</code> | Sets the playback rate Heatmap Smart Speed uses through the parts of a video nobody rewatches. Never slows playback below your own speed. | Default: <code>1.5</code><br>Range: <code>1 to 4</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.68.0</code> |
 | <a id="setting-ageRestrictionBypass"></a><strong>Age Restriction Bypass</strong><br><code>ageRestrictionBypass</code> | Tries to play age-restricted videos without signing in or confirming your age. Some videos still won't load. | Default: Off | Extension + userscript<br>GitHub-full only<br>Player<br>Live apply + reversible teardown<br>Store-sensitive<br>Since <code>v0.1.0</code> |

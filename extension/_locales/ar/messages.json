@@ -2983,6 +2983,18 @@
   "feature_commentBlockedAuthors_name": {
     "message": "كتّاب التعليقات المحظورون"
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "مدى وضوح أسطر التعليقات المتحركة. القيمة الأقل تُظهر المزيد من الفيديو."
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "شفافية التعليقات المتحركة"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "يُمرّر ما كتبه الناس بجانب كل طابع زمني في أهم التعليقات عبر أعلى الفيديو في لحظته. أربعة صفوف واثنا عشر سطرًا على الأكثر في وقت واحد، ولا يغطي أبدًا عناصر التحكم في المشغل."
+  },
+  "feature_commentDanmaku_name": {
+    "message": "تعليقات متحركة على الفيديو"
+  },
   "feature_commentDraft_desc": {
     "message": "يضيف إلى مربع التعليق في YouTube زر «مسودة» يحوّل بضع كلمات إلى تعليق، باستخدام الذكاء الاصطناعي المدمج في Chrome أو الخدمة التي أعددتها. لا يُنشر شيء حتى تضغط على «تعليق»."
   },

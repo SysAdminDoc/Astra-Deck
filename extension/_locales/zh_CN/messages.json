@@ -2983,6 +2983,18 @@
   "feature_commentBlockedAuthors_name": {
     "message": "已屏蔽的评论作者"
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "飞过的评论文字有多不透明。调低能看到更多画面。"
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "弹幕不透明度"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "在对应时刻，把热门评论里每个时间戳旁边写的话从视频上方飞过。同时最多四行、十二条，绝不遮挡播放器控件。"
+  },
+  "feature_commentDanmaku_name": {
+    "message": "评论弹幕"
+  },
   "feature_commentDraft_desc": {
     "message": "在 YouTube 评论框中添加“草稿”按钮，用 Chrome 内置 AI 或你设置的 AI 服务把几个词写成一条评论。在你点击“评论”之前，不会发布任何内容。"
   },

@@ -2983,6 +2983,18 @@
   "feature_commentBlockedAuthors_name": {
     "message": "차단된 댓글 작성자"
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "흘러가는 댓글 줄의 불투명도입니다. 낮을수록 동영상이 더 잘 보입니다."
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "탄막 불투명도"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "인기 댓글에서 타임스탬프 옆에 적힌 말을 그 순간 동영상 위쪽으로 흘려보냅니다. 한 번에 최대 4줄, 12개까지 표시하며 플레이어 컨트롤은 가리지 않습니다."
+  },
+  "feature_commentDanmaku_name": {
+    "message": "댓글 탄막"
+  },
   "feature_commentDraft_desc": {
     "message": "YouTube 댓글 입력란에 몇 단어를 댓글로 다듬어 주는 초안 버튼을 추가합니다. Chrome 내장 AI나 설정한 AI 서비스를 쓰며, 댓글 버튼을 누르기 전에는 아무것도 게시되지 않습니다."
   },

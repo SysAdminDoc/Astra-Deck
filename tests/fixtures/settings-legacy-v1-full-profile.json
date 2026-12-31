@@ -474,6 +474,8 @@
     "cleanUiPreset",
     "commentAuthorBlock",
     "commentBlockedAuthors",
+    "commentDanmaku",
+    "commentDanmakuOpacity",
     "commentDraft",
     "commentDuplicateCollapse",
     "commentLanguageAllowlist",

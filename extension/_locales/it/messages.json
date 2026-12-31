@@ -2983,6 +2983,18 @@
   "feature_commentBlockedAuthors_name": {
     "message": "Autori dei commenti bloccati"
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "Quanto sono piene le righe di commento che scorrono. Più basso lascia vedere più video."
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "Opacità del danmaku"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "Fa scorrere in alto sul video, al momento giusto, ciò che le persone hanno scritto accanto a ogni timestamp nei commenti principali. Al massimo quattro righe e dodici frasi alla volta, senza mai coprire i controlli del player."
+  },
+  "feature_commentDanmaku_name": {
+    "message": "Danmaku dei commenti"
+  },
   "feature_commentDraft_desc": {
     "message": "Aggiunge alla casella dei commenti di YouTube un pulsante Bozza che trasforma qualche parola in un commento, con l'IA integrata di Chrome o il servizio di IA che hai configurato. Non viene pubblicato nulla finché non premi Commenta."
   },

@@ -3000,6 +3000,18 @@
     "message": "Blocked Comment Authors",
     "description": "Name of the editable list of blocked comment authors."
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "How solid the flying comment lines look. Lower lets more of the video show through."
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "Danmaku Opacity"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "Flies what people wrote next to each timestamp in the top comments across the top of the video at that moment. At most four rows and twelve lines at once, and it never covers the player controls."
+  },
+  "feature_commentDanmaku_name": {
+    "message": "Comment Danmaku"
+  },
   "feature_commentDraft_desc": {
     "message": "Adds a Draft button to YouTube's comment box that turns a few words into a comment, using Chrome's built-in AI or the AI service you set up. Nothing is posted until you press Comment."
   },

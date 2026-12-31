@@ -2983,6 +2983,18 @@
   "feature_commentBlockedAuthors_name": {
     "message": "Blockierte Kommentarautoren"
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "Wie deckend die fliegenden Kommentarzeilen sind. Weniger lässt mehr vom Video durchscheinen."
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "Danmaku-Deckkraft"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "Lässt das, was Leute in den Top-Kommentaren neben einen Zeitstempel geschrieben haben, im richtigen Moment über den oberen Teil des Videos fliegen. Höchstens vier Reihen und zwölf Zeilen gleichzeitig, und die Player-Steuerung bleibt frei."
+  },
+  "feature_commentDanmaku_name": {
+    "message": "Kommentar-Danmaku"
+  },
   "feature_commentDraft_desc": {
     "message": "Fügt dem Kommentarfeld von YouTube eine Entwurf-Schaltfläche hinzu, die aus ein paar Stichworten einen Kommentar macht, mit Chromes eingebauter KI oder dem KI-Dienst, den du eingerichtet hast. Veröffentlicht wird erst, wenn du auf „Kommentieren“ klickst."
   },

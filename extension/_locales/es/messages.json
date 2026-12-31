@@ -2983,6 +2983,18 @@
   "feature_commentBlockedAuthors_name": {
     "message": "Autores de comentarios bloqueados"
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "Qué tan sólidas se ven las líneas de comentarios que vuelan. Menos deja ver más del video."
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "Opacidad del danmaku"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "Hace volar por la parte de arriba del video, en su momento, lo que la gente escribió junto a cada marca de tiempo en los comentarios principales. Como máximo cuatro filas y doce líneas a la vez, y nunca tapa los controles del reproductor."
+  },
+  "feature_commentDanmaku_name": {
+    "message": "Danmaku de comentarios"
+  },
   "feature_commentDraft_desc": {
     "message": "Agrega al cuadro de comentarios de YouTube un botón Borrador que convierte unas palabras en un comentario, con la IA integrada de Chrome o el servicio de IA que configures. No se publica nada hasta que pulses Comentar."
   },

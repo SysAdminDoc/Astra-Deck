@@ -53,8 +53,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 537 with Hide Shorts Remix,
     // 539 with the ZIP update notice,
     // 540 with Hide Comment GIFs and Images,
-    // 541 with Daily Limit Action.
-    assert.equal(entries.length, 541);
+    // 541 with Daily Limit Action,
+    // 543 with Comment Danmaku and its opacity.
+    assert.equal(entries.length, 543);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

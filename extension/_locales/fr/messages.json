@@ -2983,6 +2983,18 @@
   "feature_commentBlockedAuthors_name": {
     "message": "Auteurs de commentaires bloqués"
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "L'opacité des lignes de commentaires qui défilent. Plus bas, la vidéo transparaît davantage."
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "Opacité du danmaku"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "Fait défiler en haut de la vidéo, au bon moment, ce que les gens ont écrit à côté de chaque horodatage dans les meilleurs commentaires. Quatre rangées et douze lignes au plus à la fois, sans jamais couvrir les commandes du lecteur."
+  },
+  "feature_commentDanmaku_name": {
+    "message": "Danmaku des commentaires"
+  },
   "feature_commentDraft_desc": {
     "message": "Ajoute à la zone de commentaire de YouTube un bouton Brouillon qui transforme quelques mots en commentaire, avec l'IA intégrée de Chrome ou le service d'IA que vous avez configuré. Rien n'est publié tant que vous n'appuyez pas sur Commenter."
   },

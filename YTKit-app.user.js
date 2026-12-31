@@ -3293,6 +3293,8 @@ const STORAGE_KEYS = Object.freeze({
 			videoLoopButton: false,
 			persistentSpeed: false,
 			commentTimestampMarkers: false,
+			commentDanmaku: false,
+			commentDanmakuOpacity: 80,
 			jumpToMostReplayed: false,
 			heatmapSmartSpeed: false,
 			heatmapSmartSpeedColdRate: 1.5,
@@ -13494,16 +13496,27 @@ const STORAGE_KEYS = Object.freeze({
 				}
 				return stamps;
 			},
-			async _fetchStamps(videoId) {
+			async _fetchStamps(videoId, stopped = () => this._destroyed) {
 				let token = this._commentsToken(await this._post({ videoId }));
 				const stamps = [];
 				for (let page = 0; token && page < this._PAGES; page++) {
 					const data = await this._post({ continuation: token });
-					if (this._destroyed) return stamps;
+					if (stopped()) return stamps;
 					stamps.push(...this._readTimestamps(data, videoId));
 					token = this._nextToken(data);
 				}
 				return stamps;
+			},
+			_lookups: new Map(),
+			stampsFor(videoId) {
+				let lookup = this._lookups.get(videoId);
+				if (!lookup) {
+					lookup = this._fetchStamps(videoId, () => false);
+					this._lookups.set(videoId, lookup);
+					lookup.catch(() => { if (this._lookups.get(videoId) === lookup) this._lookups.delete(videoId); });
+					while (this._lookups.size > this._CACHE_LIMIT) this._lookups.delete(this._lookups.keys().next().value);
+				}
+				return lookup;
 			},
 			_group(stamps, duration) {
 				const span = Math.max(2, duration * 0.004);
@@ -13615,7 +13628,7 @@ const STORAGE_KEYS = Object.freeze({
 					this._render();
 					return;
 				}
-				this._fetchStamps(videoId).then((stamps) => {
+				this.stampsFor(videoId).then((stamps) => {
 					if (this._destroyed || seq !== this._seq) return;
 					this._remember(videoId, stamps);
 					this._stamps = stamps;
@@ -13647,6 +13660,28 @@ const STORAGE_KEYS = Object.freeze({
 				this._cache = null;
 			}
 		},
+		createLazyFeatureEntry(['features/comment-danmaku/index.js'], () => globalThis.YTKitFeatures?.commentDanmaku?.createCommentDanmakuFeature?.({
+			appState,
+			getStamps: (videoId) => getFeatureById('commentTimestampMarkers')?.stampsFor?.(videoId) || Promise.resolve([]),
+			getMainVideoElement,
+			getVideoId,
+			isWatchPagePath,
+			isAdShowingIn,
+			addNavigateRule,
+			removeNavigateRule,
+			injectStyle,
+			DebugManager,
+			pages: [PageTypes.WATCH],
+			t
+		}), {
+			id: 'commentDanmaku',
+			name: t('feature_commentDanmaku_name', 'Comment Danmaku'),
+			description: t('feature_commentDanmaku_desc', 'Flies what people wrote next to each timestamp in the top comments across the top of the video at that moment. At most four rows and twelve lines at once, and it never covers the player controls.'),
+			group: 'Video Player',
+			icon: 'message-square',
+			pages: [PageTypes.WATCH]
+		}),
+		...[globalThis.YTKitFeatures?.commentDanmaku?.createCommentDanmakuOpacitySetting?.({ t })].filter(Boolean),
 		{
 			id: 'heatmapSmartSpeed',
 			name: t('feature_heatmapSmartSpeed_name', 'Heatmap Smart Speed'),

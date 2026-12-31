@@ -2983,6 +2983,18 @@
   "feature_commentBlockedAuthors_name": {
     "message": "ブロック中のコメント投稿者"
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "流れるコメントの不透明度です。低くすると動画がよく見えます。"
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "弾幕の不透明度"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "上位コメントでタイムスタンプの横に書かれた言葉を、その瞬間に動画の上部へ流します。同時に表示するのは最大 4 行 12 件で、プレーヤーの操作部分は覆いません。"
+  },
+  "feature_commentDanmaku_name": {
+    "message": "コメント弾幕"
+  },
   "feature_commentDraft_desc": {
     "message": "YouTube のコメント欄に「下書き」ボタンを追加し、短い言葉をコメントの形にまとめます。Chrome の内蔵 AI か、設定した AI サービスを使い、「コメント」を押すまで投稿されません。"
   },

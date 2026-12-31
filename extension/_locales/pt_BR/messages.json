@@ -2983,6 +2983,18 @@
   "feature_commentBlockedAuthors_name": {
     "message": "Autores de comentários bloqueados"
   },
+  "feature_commentDanmakuOpacity_desc": {
+    "message": "O quanto as linhas de comentário que passam ficam sólidas. Menos deixa aparecer mais do vídeo."
+  },
+  "feature_commentDanmakuOpacity_name": {
+    "message": "Opacidade do danmaku"
+  },
+  "feature_commentDanmaku_desc": {
+    "message": "Faz passar pelo topo do vídeo, no momento certo, o que as pessoas escreveram ao lado de cada marcação de tempo nos principais comentários. No máximo quatro faixas e doze linhas por vez, e nunca cobre os controles do player."
+  },
+  "feature_commentDanmaku_name": {
+    "message": "Danmaku de comentários"
+  },
   "feature_commentDraft_desc": {
     "message": "Adiciona à caixa de comentários do YouTube um botão Rascunho que transforma algumas palavras em um comentário, com a IA integrada do Chrome ou o serviço de IA que você configurou. Nada é publicado até você clicar em Comentar."
   },
