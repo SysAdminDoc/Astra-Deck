@@ -157,3 +157,11 @@ test('every lifecycle spec names a feature and builds CSS for it', () => {
             `${spec.id} must return CSS or an explicit null, never undefined`);
     }
 });
+
+test('the accent reaches the selected chip under both chip names, above Styled Filter Chips', () => {
+    const css = themeCss.buildAccentColorCss({ themeAccentColor: '#00ff66' });
+    const rule = css.match(/([^{}]*)\{\s*background-color: #00ff66 !important;\s*\}/);
+    assert.ok(rule, 'one rule paints the selected chip');
+    const selectors = rule[1].split(',').map((part) => part.trim());
+    assert.deepEqual(selectors, [':root yt-chip-cloud-chip-renderer[selected]', ':root .ytChipShapeActive']);
+});

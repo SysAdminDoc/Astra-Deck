@@ -79,7 +79,11 @@
             + '                    .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment {\n'
             + '                        background: ' + accent + ' !important;\n'
             + '                    }\n'
-            + '                    yt-chip-cloud-chip-renderer[selected] {\n'
+            // The second name is the newer chip-shape chip in chip-bar-view-model.
+            // :root outranks Styled Filter Chips' active rule. A color theme
+            // still wins with its own accent, as it does for --ytkit-accent.
+            + '                    :root yt-chip-cloud-chip-renderer[selected],\n'
+            + '                    :root .ytChipShapeActive {\n'
             + '                        background-color: ' + accent + ' !important;\n'
             + '                    }\n'
             + '                    ytd-toggle-button-renderer.style-default-active[is-icon-button] yt-icon {\n'

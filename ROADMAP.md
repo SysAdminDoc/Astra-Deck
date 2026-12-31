@@ -24,13 +24,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: the smoke installs and runs the userscript under both 5.5.1 and the 5.6 beta, the fixture tests still reject a bad pin, or the install docs and the smoke are updated to the route that works.
   Complexity: S
 
-- [ ] P3: Give the custom accent color to the new `chip-shape` chips
-  Why: YouTube is moving feed and search chips to `chip-shape` inside `chip-bar-view-model`. The dark theme already colors them by class (`html[dark] .ytChipShapeActive`, `extension/ytkit.js:9595`), but the custom accent rule only names the old chip, `yt-chip-cloud-chip-renderer[selected]` (`buildAccentColorCss` in `extension/features/theme-css/index.js:71-82` and its fallback at `ytkit.js:26468`), so a selected new chip doesn't take the user's accent.
-  Touches: `features/theme-css/index.js`, the `ytkit.js` fallback, `tests/features/theme-css.test.js`, and `features/home-subs-css/index.js:384-385`, which may need the same check.
-  Recommend: add `.ytChipShapeActive` beside the old selector in both accent rules instead of replacing it, because both chip types are live and YouTube rolls these out unevenly. Confirm on a live page that the selected `chip-shape` carries that class first.
-  Acceptance: with a custom accent on, the selected chip takes the accent on both chip types, in light and dark.
-  Complexity: S
-
 - [ ] P3: Hide the channel banner and the new channel video backdrop
   Why: Control Panel for YouTube has a Hide channel banners switch, and its v1.44.0 made it cover the channel page's new video backdrops too. Astra has neither.
   Evidence: https://github.com/insin/control-panel-for-youtube/releases/tag/v1.44.0; its `page.js` at that tag hides `#page-header-banner`, `.ytPageHeaderViewModelBackground` and `.ytPageHeaderViewModelVideoBannerSpacer` on `ytd-browse[page-subtype="channels"]` (https://raw.githubusercontent.com/insin/control-panel-for-youtube/v1.44.0/page.js). Control Panel has no license on GitHub, so take the element names as leads and write Astra's own rules. No shipped string mentions a channel banner, header art or backdrop.

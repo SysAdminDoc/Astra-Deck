@@ -26481,7 +26481,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment {
                         background: ${accent} !important;
                     }
-                    yt-chip-cloud-chip-renderer[selected] {
+                    :root yt-chip-cloud-chip-renderer[selected],
+                    :root .ytChipShapeActive {
                         background-color: ${accent} !important;
                     }
                     ytd-toggle-button-renderer.style-default-active[is-icon-button] yt-icon {

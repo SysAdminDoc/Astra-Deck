@@ -20043,7 +20043,7 @@ const STORAGE_KEYS = Object.freeze({
 						? rawHex.slice(0, 3).split('').map((digit) => digit + digit).join('')
 						: rawHex.slice(0, 6);
 					const accentRgb = [0, 2, 4].map((offset) => parseInt(rgbHex.slice(offset, offset + 2), 16)).join(',');
-					css = `:root{--ytkit-accent:${accent}!important;--ytkit-accent-rgb:${accentRgb}!important;--ytkit-split-theme-accent:${accent}!important}.ytp-swatch-background-color,.ytp-play-progress,#progress.ytd-thumbnail-overlay-resume-playback-renderer,.ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress,.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment{background:${accent}!important}yt-chip-cloud-chip-renderer[selected]{background-color:${accent}!important}ytd-toggle-button-renderer.style-default-active[is-icon-button] yt-icon{color:${accent}!important}`;
+					css = `:root{--ytkit-accent:${accent}!important;--ytkit-accent-rgb:${accentRgb}!important;--ytkit-split-theme-accent:${accent}!important}.ytp-swatch-background-color,.ytp-play-progress,#progress.ytd-thumbnail-overlay-resume-playback-renderer,.ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress,.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment{background:${accent}!important}:root yt-chip-cloud-chip-renderer[selected],:root .ytChipShapeActive{background-color:${accent}!important}ytd-toggle-button-renderer.style-default-active[is-icon-button] yt-icon{color:${accent}!important}`;
 				}
 				this._styleElement = injectStyle(css, this.id, true);
 			},

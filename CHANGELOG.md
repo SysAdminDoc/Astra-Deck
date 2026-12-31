@@ -9,6 +9,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Added
 - The Daily Watch Limit has a hard mode. Set Daily Limit Action to Hard block and reaching your limit pauses the video behind a prompt with no dismiss or snooze. Escape, a reload, a new video and an earlier dismissal all leave it blocked until local midnight. Snooze or dismiss stays the default, so nothing changes unless you pick it.
 
+### Fixed
+- A custom accent color now reaches the newer style of feed and search chips, and it shows on the selected chip with Styled Filter Chips on as well.
+
 ### Changed
 - Transcript Q&A asks Chrome's on-device model for its most predictable answers on Chrome 160 and later, so the same question gets the same answer more often. Older Chrome keeps working as before.
 
