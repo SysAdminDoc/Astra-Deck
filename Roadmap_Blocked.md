@@ -89,7 +89,7 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
   Acceptance: the store-safe XPI is signed by Mozilla, either listed on AMO or unlisted with the signed XPI and `updates.json` published, and an installed signed copy picks up a later release.
   Complexity: M
   Blocker: the maintainer's AMO account and the listed or unlisted choice. Retested 2026-12-24: no AMO account on this machine.
-  Recommendation: go listed on AMO, because it signs the XPI, handles updates and brings discovery in one step, and Enhancer for YouTube's absence there is an opening. Fallback: unlisted signing, which makes the existing `updates.json` channel work without a listing review.
+  Recommendation: go listed on AMO, because it signs the XPI, handles updates and brings discovery in one step. Enhancer for YouTube is listed there (2.0.136.1, reviewed 2026-12-23), so a listing is also what users comparing the two expect. Fallback: unlisted signing, which makes the existing `updates.json` channel work without a listing review.
 
 - [ ] P2: Publish the YTKit userscript on Greasy Fork
   Why: the repo side is done. `YTKit.user.js` and its libraries stay under Greasy Fork's 2 MiB limit, and every `@require` and `@resource` comes from jsDelivr's GitHub mirror at a pinned commit with a `#sha256=` hash, which is on Greasy Fork's CDN list.
@@ -146,9 +146,9 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
   Blocker: whether a panel-CSS port of that size is worth the regression risk is a product call. Retested 2026-12-24: the measurement still stands, and no decision is recorded.
   Recommendation: don't port, and close this entry, because moving 1,544 working declarations changes nothing a user can see and only adds regression risk. Fallback: port the one sheet involved if a real panel bug ever traces back to a legacy rule.
 
-## P2: Waiting on owner release decision (2026-12-21)
+## P0: Waiting on owner release decision (2026-12-21, raised 2026-12-31)
 
-- [ ] P2: Publish a GitHub Release past `v4.115.0` (2026-12-24)
+- [ ] P0: Publish a GitHub Release past `v4.115.0` (2026-12-24)
   Why: self-hosted ZIP installs get v4.115.0 as Latest, and its toolbar popup opens as an empty speck about 25 pixels across on current Chrome and Brave. 4.115.1 fixed that on 2026-12-26, and tags v4.115.1, v4.115.2 and v4.116.0 (21 commits) have no release: Comment Timestamps on the Progress Bar, Speed Through Silence, Vocal Remover, Load Subtitle File, Redirect Shorts without a reload and the closable diagnostics panel, among others. ZIP installs have no update notice (the P2 in `ROADMAP.md`), so nobody on 4.115.0 hears about the fix.
   Blocker: a tag, a bump or a GitHub Release needs Matt's word (and `ytkit.pem` if CRX artifacts are wanted, `--no-crx` otherwise). Retested 2026-12-31: Latest is v4.115.0, published 2026-12-24 with 15 assets.
   Recommendation: publish v4.116.0 now with `npm run release:prepare:no-crx`, because the Latest release's popup doesn't open on the two browsers most users have, and every day it stays Latest more people install a broken copy. Risk: the signed-in fixes ship without the throwaway-account check, same as every release so far. Fallback: publish v4.115.2 alone if 4.116.0's new switches need another look first, since it carries the popup fix.
