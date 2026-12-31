@@ -4251,6 +4251,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "Masquer le contenu de fin de vidéo"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "Floute les miniatures et les titres quand le titre de la vidéo ou le nom de la chaîne correspond à un mot-clé."
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "Flouter au lieu de masquer"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "Masquer des vidéos/chaînes des flux. Inclut le Filter par mots-clés, par durée et le blocage de chaînes."
   },
@@ -11126,6 +11132,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "Chaînes bloquées"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "Les vidéos correspondantes restent dans le fil, floutées jusqu’à ce que vous les survoliez ou les sélectionniez avec la touche Tab. Utilisez le même format que pour le filtre par mots-clés."
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "Flouter au lieu de masquer"
   },
   "videoHiderChannelActionToggle": {
     "message": "Autoriser les actions de chaîne par clic droit"

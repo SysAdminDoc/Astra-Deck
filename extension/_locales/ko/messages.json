@@ -4251,6 +4251,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "동영상 종료 콘텐츠 숨기기"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "동영상 제목이나 채널 이름이 키워드와 일치하면 썸네일과 제목을 흐리게 표시합니다."
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "숨기는 대신 흐리게 표시"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "피드에서 동영상/채널 숨기기. 키워드 필터, 길이 필터, 채널 차단을 포함합니다."
   },
@@ -11126,6 +11132,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "차단된 채널"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "일치하는 동영상은 피드에 그대로 남아 있으며 마우스를 올리거나 Tab 키로 선택할 때까지 흐리게 표시됩니다. 키워드 필터와 같은 형식으로 입력하세요."
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "숨기는 대신 흐리게 표시"
   },
   "videoHiderChannelActionToggle": {
     "message": "마우스 오른쪽 클릭 채널 작업 허용"

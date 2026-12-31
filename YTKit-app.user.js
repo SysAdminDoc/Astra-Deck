@@ -3183,6 +3183,7 @@ const STORAGE_KEYS = Object.freeze({
 			hideCollaborations: true,
 			hideVideosFromHome: true,
 			hideVideosKeywordFilter: '',
+			hideVideosBlurKeywords: '',
 			hideVideosFilterListUrl: '',
 			hideVideosDurationFilter: 0,
 			hideVideosSubsLoadLimit: true,

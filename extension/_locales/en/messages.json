@@ -4270,6 +4270,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "Hide Video End Content"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "Blur thumbnails and titles when the video title or channel name matches a keyword."
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "Blur Instead of Hide"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "Hide videos/channels from feeds. Includes keyword filter, duration filter, and channel blocking."
   },
@@ -11244,6 +11250,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "Blocked Channels"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "Matching videos stay in the feed, blurred until you hover or tab to them. Same format as the keyword filter."
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "Blur instead of hide"
   },
   "videoHiderChannelActionToggle": {
     "message": "Allow right-click channel actions"

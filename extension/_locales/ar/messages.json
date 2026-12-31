@@ -4251,6 +4251,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "إخفاء محتوى نهاية الفيديو"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "تمويه الصور المصغّرة والعناوين عندما يتطابق عنوان الفيديو أو اسم القناة مع كلمة مفتاحية."
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "التمويه بدلًا من الإخفاء"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "إخفاء الفيديوهات/القنوات من الخلاصات. يتضمن فلتر كلمات وفلتر مدة وحظر قنوات."
   },
@@ -11126,6 +11132,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "القنوات المحظورة"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "تبقى الفيديوهات المطابقة في الخلاصة مموّهة حتى تمرّر المؤشر فوقها أو تنتقل إليها بمفتاح Tab. استخدم التنسيق نفسه المتّبع في فلتر الكلمات المفتاحية."
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "التمويه بدلًا من الإخفاء"
   },
   "videoHiderChannelActionToggle": {
     "message": "السماح بإجراءات القناة بالنقر الأيمن"

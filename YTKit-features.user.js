@@ -11911,6 +11911,8 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 			},
 			_applyVideoHiddenState(element, shouldHide, reason = '') {
 				if (!(element instanceof HTMLElement)) return !!shouldHide;
+				if (!shouldHide && this._shouldBlurCard(element)) element.classList.add('ytkit-spoiler-blur');
+				else element.classList.remove('ytkit-spoiler-blur');
 				if (!shouldHide) {
 					this._removeHiddenReasonPlaceholder(element);
 					delete element.dataset.ytkitFilterReason;
@@ -12835,6 +12837,81 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					if (navBtn) navBtn.click();
 				}, 100);
 			},
+			_matchKeywords(filterStrings, title, channelName) {
+				const searchText = (title + ' ' + (channelName || '')).toLowerCase();
+				for (const filterStr of filterStrings) {
+					if (filterStr.startsWith('/')) continue;
+					const negativeKw = filterStr.toLowerCase().split(',')
+						.map(k => k.trim())
+						.filter(k => k.startsWith('!'))
+						.map(k => k.slice(1))
+						.filter(Boolean);
+					if (negativeKw.some(k => searchText.includes(k))) return 'exclude';
+				}
+				for (const filterStr of filterStrings) {
+					if (filterStr.startsWith('/')) {
+						try {
+							const cache = this._regexFilterCache || (this._regexFilterCache = new Map());
+							let compiled = cache.get(filterStr);
+							if (compiled === undefined) {
+								compiled = null;
+								const regexMatch = filterStr.match(/^\/(.+)\/([gimsuy]*)$/);
+								if (regexMatch) {
+									const pat = regexMatch[1];
+									const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
+									if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
+										DebugManager.log('VideoHider', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
+									} else {
+										const regexFlags = regexMatch[2].replace(/[gy]/g, '');
+										compiled = new RegExp(regexMatch[1], regexFlags);
+									}
+								}
+								if (cache.size >= 256) cache.clear();
+								cache.set(filterStr, compiled);
+							}
+							if (compiled && (compiled.test(title) || (channelName !== undefined && compiled.test(channelName)))) return 'match';
+						} catch (e) {
+							DebugManager.log('VideoHider', 'Invalid regex pattern', e.message);
+						}
+					} else {
+						const positiveKw = filterStr.toLowerCase().split(',')
+							.map(k => k.trim())
+							.filter(k => k && !k.startsWith('!'));
+						if (positiveKw.some(k => searchText.includes(k))) return 'match';
+					}
+				}
+				return null;
+			},
+			_shouldBlurCard(element) {
+				const filter = String(appState.settings.hideVideosBlurKeywords || '').trim();
+				if (this._destroyed || !filter || !this._isScopeEnabledForPath()) return false;
+				let channels = this._extractChannelInfos(element).map(info => info?.name).filter(Boolean).join(' ');
+				if (!channels) {
+					const row = element.querySelector(LOCKUP_ROW_SELECTOR);
+					if (row && !row.querySelector(LOCKUP_LABELLED_TEXT_SELECTOR)) channels = row.textContent.trim();
+				}
+				return this._matchKeywords([filter], this._extractTitle(element), channels.toLowerCase()) === 'match';
+			},
+			_syncWatchTitleBlur() {
+				const filter = String(appState.settings.hideVideosBlurKeywords || '').trim();
+				const path = getCurrentPath();
+				const title = !this._destroyed && filter && isWatchPagePath(path) && this._isScopeEnabledForPath(path)
+					? documentRef?.querySelector?.('ytd-watch-metadata h1') : null;
+				const text = title?.textContent?.trim().toLowerCase();
+				const blur = !!text && this._matchKeywords([filter], text) === 'match';
+				if (this._watchTitle && (title !== this._watchTitle || !blur)) {
+					this._watchTitle.classList.remove('ytkit-spoiler-blur');
+					if (this._watchTitleTabAdded) this._watchTitle.removeAttribute('tabindex');
+					this._watchTitleTabAdded = false;
+				}
+				this._watchTitle = title;
+				if (!blur) return;
+				title.classList.add('ytkit-spoiler-blur');
+				if (!title.hasAttribute('tabindex')) {
+					title.setAttribute('tabindex', '0');
+					this._watchTitleTabAdded = true;
+				}
+			},
 			_shouldHide(element) {
 				delete element.dataset.ytkitFilterReason;
 				const hideForReason = (reason, channelName = '') => {
@@ -12871,48 +12948,9 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				if (filterStrings.length || importedMatchers.length) {
 					const title = this._extractTitle(element);
 					const channelName = channelInfos.map(info => info?.name || '').filter(Boolean).join(' ').toLowerCase();
-					const searchText = (title + ' ' + channelName).toLowerCase();
-					for (const filterStr of filterStrings) {
-						if (filterStr.startsWith('/')) continue;
-						const negativeKw = filterStr.toLowerCase().split(',')
-							.map(k => k.trim())
-							.filter(k => k.startsWith('!'))
-							.map(k => k.slice(1))
-							.filter(Boolean);
-						if (negativeKw.some(k => searchText.includes(k))) return false;
-					}
-					for (const filterStr of filterStrings) {
-						if (filterStr.startsWith('/')) {
-							try {
-								const cache = this._regexFilterCache || (this._regexFilterCache = new Map());
-								let compiled = cache.get(filterStr);
-								if (compiled === undefined) {
-									compiled = null;
-									const regexMatch = filterStr.match(/^\/(.+)\/([gimsuy]*)$/);
-									if (regexMatch) {
-										const pat = regexMatch[1];
-										const unsafeRegex = globalThis.YTKitCore?.hasUnsafeRegexQuantifiers;
-										if (typeof unsafeRegex !== 'function' || unsafeRegex(pat)) {
-											DebugManager.log('VideoHider', 'Regex rejected: unsafe quantifiers (ReDoS risk)');
-										} else {
-											const regexFlags = regexMatch[2].replace(/[gy]/g, '');
-											compiled = new RegExp(regexMatch[1], regexFlags);
-										}
-									}
-									if (cache.size >= 256) cache.clear();
-									cache.set(filterStr, compiled);
-								}
-								if (compiled && (compiled.test(title) || compiled.test(channelName))) return hideForReason('keyword');
-							} catch (e) {
-								DebugManager.log('VideoHider', 'Invalid regex pattern', e.message);
-							}
-						} else {
-							const positiveKw = filterStr.toLowerCase().split(',')
-								.map(k => k.trim())
-								.filter(k => k && !k.startsWith('!'));
-							if (positiveKw.some(k => searchText.includes(k))) return hideForReason('keyword');
-						}
-					}
+					const result = this._matchKeywords(filterStrings, title, channelName);
+					if (result === 'exclude') return false;
+					if (result === 'match') return hideForReason('keyword');
 					if (importedMatchers.length) {
 						const displayTitle = this._extractDisplayTitle(element);
 						const names = channelInfos.map(info => String(info?.name || '')).filter(Boolean);
@@ -13171,6 +13209,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				this._cancelBudgetedScans();
 				this._restoreRemovedVideoNodes();
 				this._syncLockupChannelTags();
+				this._syncWatchTitleBlur();
 				document.querySelectorAll('[data-ytkit-hide-processed]').forEach(el => { delete el.dataset.ytkitHideProcessed; });
 				const videos = Array.from(document.querySelectorAll(this._VIDEO_SELECTORS));
 				const processOne = !this._isScopeEnabledForPath()
@@ -13699,6 +13738,16 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
                     a:has(~ .ytkit-video-card-actions [data-action="mark-watched"]:focus-visible) .ytkit-video-mark-watched-btn { background: rgba(8, 145, 178, 0.96); border-color: rgba(255, 255, 255, 0.4); }
                     .ytkit-video-marked-watched { opacity: 0.48 !important; filter: saturate(0.72); }
                     .ytkit-video-hidden { display: none !important; }
+                    .ytkit-spoiler-blur:not(:hover):not(:focus-within) :is(
+                        ytd-thumbnail, yt-thumbnail-view-model, #thumbnail, .ytThumbnailViewModelHost,
+                        .yt-lockup-view-model__content-image, .ytLockupViewModelContentImage,
+                        ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2
+                    ) img { filter: blur(12px) !important; }
+                    .ytkit-spoiler-blur:not(:hover):not(:focus-within) :is(
+                        #video-title, .title, .ytLockupMetadataViewModelTitle,
+                        .yt-lockup-metadata-view-model__title, .shortsLockupViewModelHostMetadataTitle
+                    ),
+                    h1.ytkit-spoiler-blur:not(:hover):not(:focus-within) { filter: blur(6px) !important; }
                     html[data-ytkit-subs-paused] ytd-continuation-item-renderer { display: none !important; }
                     .ytkit-video-hidden-placeholder {
                         box-sizing: border-box;
@@ -13888,6 +13937,10 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 					});
 				};
 				this._observer = new MutationObserver(mutations => {
+					if (appState.settings.hideVideosBlurKeywords && isWatchPagePath(getCurrentPath())
+						&& (!this._watchTitle?.isConnected || mutations.some(m => this._watchTitle.contains(m.target)))) {
+						this._syncWatchTitleBlur();
+					}
 					if (window.location.pathname === '/feed/subscriptions') {
 						for (const m of mutations) {
 							for (const node of m.addedNodes || []) {
@@ -13934,6 +13987,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				addNavigateRule('hideVideosFromHomeNav', () => {
 					try { this._predicateCache?.evaluator?.reset?.(); } catch (_) {   }
 					this._inputReadability = null;
+					this._syncWatchTitleBlur();
 					this._processAllVideosDebounced(500);
 					checkPages();
 					this._evaluateDirectWatchBlock();
@@ -13966,6 +14020,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				}
 				this._styleElement?.remove();
 				this._observer?.disconnect();
+				this._syncWatchTitleBlur();
 				this._clearBatchBuffer?.();
 				this._endHideAllSweep('teardown');
 				this._cancelBudgetedScans();
@@ -13992,6 +14047,7 @@ __astraDeckRegistry["features/video-hider/index.js"] = function (globalThis, sel
 				document.querySelectorAll('.ytkit-video-mark-watched-btn').forEach(b => b.remove());
 				document.querySelectorAll('.ytkit-video-card-actions').forEach(group => group.remove());
 				document.querySelectorAll('.ytkit-video-hidden').forEach(e => e.classList.remove('ytkit-video-hidden'));
+				document.querySelectorAll('.ytkit-spoiler-blur').forEach(e => e.classList.remove('ytkit-spoiler-blur'));
 				document.querySelectorAll('.ytkit-video-marked-watched').forEach(e => e.classList.remove('ytkit-video-marked-watched'));
 				document.querySelectorAll('[data-ytkit-hide-processed]').forEach(e => delete e.dataset.ytkitHideProcessed);
 				this._removeSubsHideAllButton();
@@ -20639,7 +20695,8 @@ function buildSettingsPanel() {
 				return section;
 			}
 			function getKeywordStatus() {
-				return (appState.settings.hideVideosKeywordFilter || '').trim() || getImportedFilterRules().length
+				return (appState.settings.hideVideosKeywordFilter || '').trim()
+					|| (appState.settings.hideVideosBlurKeywords || '').trim() || getImportedFilterRules().length
 					? t('videoHiderKeywordStatusLive', 'Live')
 					: t('videoHiderKeywordStatusEmpty', 'Empty');
 			}
@@ -21498,6 +21555,39 @@ function buildSettingsPanel() {
 					};
 					field.appendChild(textarea);
 					container.appendChild(field);
+					const blurField = document.createElement('label');
+					blurField.className = 'ytkit-vh-field';
+					blurField.htmlFor = 'ytkit-vh-blur-keywords';
+					const blurLabel = document.createElement('span');
+					blurLabel.className = 'ytkit-vh-field-label';
+					blurLabel.textContent = t('videoHiderBlurKeywordsLabel', 'Blur instead of hide');
+					const blurCopy = document.createElement('span');
+					blurCopy.className = 'ytkit-vh-field-copy';
+					blurCopy.id = 'ytkit-vh-blur-keywords-copy';
+					blurCopy.textContent = t(
+						'videoHiderBlurKeywordsCopy',
+						'Matching videos stay in the feed, blurred until you hover or tab to them. Same format as the keyword filter.'
+					);
+					const blurTextarea = document.createElement('textarea');
+					blurTextarea.id = 'ytkit-vh-blur-keywords';
+					blurTextarea.name = 'hideVideosBlurKeywords';
+					blurTextarea.className = 'ytkit-vh-textarea';
+					blurTextarea.spellcheck = false;
+					blurTextarea.autocomplete = 'off';
+					blurTextarea.setAttribute('aria-describedby', blurCopy.id);
+					blurTextarea.placeholder = textarea.placeholder;
+					blurTextarea.value = appState.settings.hideVideosBlurKeywords || '';
+					blurTextarea.onchange = () => {
+						appState.settings.hideVideosBlurKeywords = blurTextarea.value;
+						settingsManager.save(appState.settings);
+						videoHiderFeature?._restoreRemovedVideoNodes?.();
+						videoHiderFeature?._processAllVideos?.();
+						updateVideoHiderMeta();
+					};
+					blurField.appendChild(blurLabel);
+					blurField.appendChild(blurCopy);
+					blurField.appendChild(blurTextarea);
+					container.appendChild(blurField);
 					const hintPills = document.createElement('div');
 					hintPills.className = 'ytkit-vh-pill-list';
 					['keyword hides matches', '!keyword always allows matches', '/pattern/i runs a regex rule'].forEach(copy => {

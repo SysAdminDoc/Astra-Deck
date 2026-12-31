@@ -4251,6 +4251,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "動画終了コンテンツを非表示"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "動画のタイトルまたはチャンネル名がキーワードに一致した場合に、サムネイルとタイトルをぼかします。"
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "非表示にせずぼかす"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "フィードから動画/チャンネルを非表示。キーワードフィルター、再生時間フィルター、チャンネルブロックを含む。"
   },
@@ -11126,6 +11132,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "ブロックするチャンネル"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "一致した動画はフィードに残り、マウスを重ねるか Tab キーで選択するまでぼかしがかかります。キーワードフィルターと同じ形式で入力してください。"
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "非表示にせずぼかす"
   },
   "videoHiderChannelActionToggle": {
     "message": "右クリックのチャンネル操作を許可"

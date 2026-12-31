@@ -36,6 +36,7 @@ const PURPOSE_OVERRIDES = Object.freeze({
     vvfSepia: 'Sets the sepia percentage applied by Video Visual Filters.',
 
     hideVideosKeywordFilter: 'Provides comma-separated title or channel terms that Video Hider matches locally.',
+    hideVideosBlurKeywords: 'Lists terms in the keyword filter format whose matching cards stay in the feed, blurred until hovered or focused.',
     hideVideosFilterListUrl: 'Sets the exact HTTPS URL for the optional remote Video Hider rule subscription; the host requires an explicit browser grant.',
     hideVideosDurationFilter: 'Hides videos shorter than this many minutes; zero disables the duration rule.',
     hideVideosSubsLoadLimit: 'Stops subscriptions-feed continuation loading after repeated mostly-hidden batches to prevent an endless fetch loop.',

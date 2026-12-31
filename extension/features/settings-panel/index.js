@@ -3465,7 +3465,8 @@ function buildSettingsPanel() {
             }
 
             function getKeywordStatus() {
-                return (appState.settings.hideVideosKeywordFilter || '').trim() || getImportedFilterRules().length
+                return (appState.settings.hideVideosKeywordFilter || '').trim()
+                    || (appState.settings.hideVideosBlurKeywords || '').trim() || getImportedFilterRules().length
                     ? t('videoHiderKeywordStatusLive', 'Live')
                     : t('videoHiderKeywordStatusEmpty', 'Empty');
             }
@@ -4353,6 +4354,39 @@ function buildSettingsPanel() {
                     };
                     field.appendChild(textarea);
                     container.appendChild(field);
+                    const blurField = document.createElement('label');
+                    blurField.className = 'ytkit-vh-field';
+                    blurField.htmlFor = 'ytkit-vh-blur-keywords';
+                    const blurLabel = document.createElement('span');
+                    blurLabel.className = 'ytkit-vh-field-label';
+                    blurLabel.textContent = t('videoHiderBlurKeywordsLabel', 'Blur instead of hide');
+                    const blurCopy = document.createElement('span');
+                    blurCopy.className = 'ytkit-vh-field-copy';
+                    blurCopy.id = 'ytkit-vh-blur-keywords-copy';
+                    blurCopy.textContent = t(
+                        'videoHiderBlurKeywordsCopy',
+                        'Matching videos stay in the feed, blurred until you hover or tab to them. Same format as the keyword filter.'
+                    );
+                    const blurTextarea = document.createElement('textarea');
+                    blurTextarea.id = 'ytkit-vh-blur-keywords';
+                    blurTextarea.name = 'hideVideosBlurKeywords';
+                    blurTextarea.className = 'ytkit-vh-textarea';
+                    blurTextarea.spellcheck = false;
+                    blurTextarea.autocomplete = 'off';
+                    blurTextarea.setAttribute('aria-describedby', blurCopy.id);
+                    blurTextarea.placeholder = textarea.placeholder;
+                    blurTextarea.value = appState.settings.hideVideosBlurKeywords || '';
+                    blurTextarea.onchange = () => {
+                        appState.settings.hideVideosBlurKeywords = blurTextarea.value;
+                        settingsManager.save(appState.settings);
+                        videoHiderFeature?._restoreRemovedVideoNodes?.();
+                        videoHiderFeature?._processAllVideos?.();
+                        updateVideoHiderMeta();
+                    };
+                    blurField.appendChild(blurLabel);
+                    blurField.appendChild(blurCopy);
+                    blurField.appendChild(blurTextarea);
+                    container.appendChild(blurField);
                     const hintPills = document.createElement('div');
                     hintPills.className = 'ytkit-vh-pill-list';
                     ['keyword hides matches', '!keyword always allows matches', '/pattern/i runs a regex rule'].forEach(copy => {

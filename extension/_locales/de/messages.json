@@ -4251,6 +4251,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "Video-Endinhalt ausblenden"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "Zeichne Vorschaubilder und Titel weich, wenn der Videotitel oder der Kanalname zu einem Schlüsselwort passt."
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "Weichzeichnen statt ausblenden"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "Videos/Kanäle aus Feeds ausblenden. Enthält Schlüsselwort-Filter, Dauer-Filter und Kanalblockierung."
   },
@@ -11126,6 +11132,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "Blockierte Kanäle"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "Passende Videos bleiben im Feed unscharf, bis du mit der Maus darüberfährst oder sie mit der Tabulatortaste auswählst. Verwende das gleiche Format wie beim Schlüsselwortfilter."
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "Weichzeichnen statt ausblenden"
   },
   "videoHiderChannelActionToggle": {
     "message": "Kanalaktionen per Rechtsklick erlauben"

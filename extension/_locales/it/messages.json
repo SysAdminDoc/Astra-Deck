@@ -4251,6 +4251,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "Nascondi contenuto fine video"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "Sfoca le miniature e i titoli quando il titolo del video o il nome del canale corrisponde a una parola chiave."
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "Sfoca invece di nascondere"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "Nascondi video/canali dai feed. Include filtro parole chiave, filtro durata e blocco canali."
   },
@@ -11126,6 +11132,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "Canali bloccati"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "I video corrispondenti rimangono nel feed, sfocati finché non ci passi sopra con il mouse o li selezioni con il tasto Tab. Usa lo stesso formato del filtro per parole chiave."
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "Sfoca invece di nascondere"
   },
   "videoHiderChannelActionToggle": {
     "message": "Consenti azioni sui canali con il clic destro"

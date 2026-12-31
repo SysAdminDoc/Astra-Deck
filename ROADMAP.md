@@ -39,13 +39,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
   Acceptance: each surface captured headless in light and dark (default, hover, focus, disabled, empty, error), with what's wrong fixed. The 2026-12-24 harness (contrast through every ancestor's opacity, forced pseudo states over CDP, a text sweep) is worth rebuilding in `scripts/` if this comes up again.
   Complexity: M
 
-- [ ] P3: Spoiler Shield, blur titles and thumbnails that match your words
-  Why: from the 2026-12-26 Greasy Fork survey. [YouTube Spoiler Blocker](https://greasyfork.org/scripts/609347) (MIT) and [script 606203](https://greasyfork.org/scripts/606203) blur cards whose title matches a list of words (a show, a team, a game) until you hover them. Astra Deck's keyword filters hide cards outright, which loses the video when you only wanted to avoid the title.
-  Where: the keyword filter path that already matches card titles in `extension/ytkit.js` (search for the feed keyword filter and `markCardHidden`). A blur is a second outcome for the same match.
-  Recommend: add a "Blur instead of hide" list beside the existing keyword filter rather than a new matcher, because the title matching, card selectors and selector-pack upkeep are already there. Blur the thumbnail and title with CSS, reveal on hover or focus, and also blur the watch page title when the current video matches. Fallback if sharing the matcher gets tangled: a standalone list using the same card selectors.
-  Acceptance: a word on the list blurs matching cards on Home, Search, the watch sidebar and Shorts shelves, hover or Tab focus shows them, and nothing else is touched.
-  Complexity: M
-
 - [ ] P3: Save several videos to a playlist at once
   Why: from the 2026-12-26 Greasy Fork survey. Several recent scripts add checkboxes to cards and a "Save selected" button. YouTube only saves one video at a time.
   Where: card selectors in the selector packs; Innertube `browse/edit_playlist` from the page, with the body `_editWatchLater` already builds and the `SAPISIDHASH` header `_innertubeAuthHeaders` signs it with (both in `extension/features/watch-later/index.js`), since cookies alone likely aren't enough for a signed-in write. YouTweak v3.2.0 went the other way, saving one video to several playlists from one Save dialog (https://github.com/dark495x/YouTweak/releases/tag/v3.2.0).

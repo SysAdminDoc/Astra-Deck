@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.118.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `549` entries across `18` categories |
+| Settings schema | `550` entries across `18` categories |
 | Runtime graph | `149` modules, including `56` peeled feature modules and `355` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 543 settings, with its default, the values it takes and which builds have it.
+Every one of the 544 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -631,12 +631,13 @@ Every one of the 543 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Video Hider and content filtering</strong>: 52 settings</summary>
+<summary><strong>Video Hider and content filtering</strong>: 53 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
 | <a id="setting-hideVideosFromHome"></a><strong>Video Hider</strong><br><code>hideVideosFromHome</code> | Hide videos/channels from feeds. Includes keyword filter, duration filter, and channel blocking. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideVideosKeywordFilter"></a><strong>Hide videos keyword filter</strong><br><code>hideVideosKeywordFilter</code> | Provides comma-separated title or channel terms that Video Hider matches locally. | Default: Empty | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Since <code>v0.1.0</code> |
+| <a id="setting-hideVideosBlurKeywords"></a><strong>Hide videos blur keywords</strong><br><code>hideVideosBlurKeywords</code> | Lists terms in the keyword filter format whose matching cards stay in the feed, blurred until hovered or focused. | Default: Empty | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Since <code>v4.119.0</code> |
 | <a id="setting-hideVideosFilterListUrl"></a><strong>Hide videos filter list URL</strong><br><code>hideVideosFilterListUrl</code> | Sets the exact HTTPS URL for the optional remote Video Hider rule subscription; the host requires an explicit browser grant. | Default: Empty | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Experimental<br>Since <code>v4.59.1</code> |
 | <a id="setting-hideVideosDurationFilter"></a><strong>Hide videos duration filter</strong><br><code>hideVideosDurationFilter</code> | Hides videos shorter than this many minutes; zero disables the duration rule. | Default: <code>0</code><br>Range: <code>0 to 60</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideVideosSubsLoadLimit"></a><strong>Hide videos subs load limit</strong><br><code>hideVideosSubsLoadLimit</code> | Stops subscriptions-feed continuation loading after repeated mostly-hidden batches to prevent an endless fetch loop. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

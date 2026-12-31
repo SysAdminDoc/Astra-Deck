@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { sources, config, userscriptBundles } = require('../helpers/source');
+const { FakeElement, feedDocument } = require('../helpers/feed-dom');
 
 const MODULE_PATH = '../../extension/features/video-hider/index.js';
 const MODULE_SOURCE = fs.readFileSync(
@@ -1776,6 +1777,100 @@ function titledChannelCard(title, channelName) {
         }
     };
 }
+
+function spoilerFeed(t, keywords, pathname = '/') {
+    const saved = { window: globalThis.window, document: globalThis.document, HTMLElement: globalThis.HTMLElement };
+    const { document, grid } = feedDocument();
+    Object.assign(globalThis, { window: { location: { pathname } }, document, HTMLElement: FakeElement });
+    t.after(() => Object.assign(globalThis, saved));
+    const { mod } = loadModule();
+    const settings = { hideVideosBlurKeywords: keywords };
+    const feature = mod.createHideVideosFromHomeFeature({
+        appState: { settings }, getCurrentPath: () => window.location.pathname
+    });
+    return { feature, settings, grid };
+}
+
+test('Video Hider blurs visible title or channel matches and clears the blur on hide, exclusion or scope change', t => {
+    const { feature, settings, grid } = spoilerFeed(t, 'finale, results');
+    const card = grid.appendChild(new FakeElement('yt-lockup-view-model'));
+    card.appendChild(new FakeElement('a', { class: 'ytLockupMetadataViewModelTitle' })).textContent = 'Season FINALE recap';
+    card.appendChild(new FakeElement('div', { class: 'ytContentMetadataViewModelMetadataRow' })).textContent = 'Game Results';
+    assert.equal(feature._settingsChangeRefilters(['hideVideosBlurKeywords']), true);
+    feature._processVideoElement(card);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), true);
+    assert.equal(card.classList.contains('ytkit-video-hidden'), false);
+
+    settings.hideVideosKeywordFilter = 'recap';
+    assert.equal(feature._processVideoElementWithResult(card), true);
+    assert.equal(card.classList.contains('ytkit-video-hidden'), true);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), false);
+
+    settings.hideVideosKeywordFilter = '';
+    settings.hideVideosBlurKeywords = 'results';
+    window.location.pathname = '/watch';
+    assert.equal(feature._processVideoElementWithResult(card), false);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), true);
+    settings.hideVideosBlurKeywords = 'results, !recap';
+    feature._processVideoElement(card);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), false);
+    settings.hideVideosBlurKeywords = 'finale';
+    feature._processVideoElement(card);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), true);
+    settings.hideVideosScopeWatch = false;
+    feature._processVideoElementWithResult(card);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), false);
+});
+
+test('Video Hider reuses safe blur regexes and rejects unsafe ones', t => {
+    const { feature, settings, grid } = spoilerFeed(t, '/^A+$/gi', '/results');
+    const card = grid.appendChild(new FakeElement('ytd-video-renderer'));
+    card.appendChild(new FakeElement('a', { id: 'video-title' })).textContent = 'aaaa';
+    feature._processVideoElement(card);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), true);
+    const compiled = feature._regexFilterCache.get(settings.hideVideosBlurKeywords);
+    assert.ok(compiled instanceof RegExp);
+    feature._processVideoElement(card);
+    assert.equal(feature._regexFilterCache.get(settings.hideVideosBlurKeywords), compiled);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), true);
+    settings.hideVideosBlurKeywords = '/(a+)+$/';
+    feature._processVideoElement(card);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), false);
+    assert.equal(feature._regexFilterCache.get(settings.hideVideosBlurKeywords), null);
+
+    const core = globalThis.YTKitCore;
+    t.after(() => { globalThis.YTKitCore = core; });
+    globalThis.YTKitCore = { ...core, hasUnsafeRegexQuantifiers: undefined };
+    settings.hideVideosBlurKeywords = '/aaaa/';
+    feature._processVideoElement(card);
+    assert.equal(card.classList.contains('ytkit-spoiler-blur'), false);
+});
+
+test('Video Hider clears the watch title blur and its tab stop when the title or route changes', t => {
+    const { feature } = spoilerFeed(t, 'finale', '/watch');
+    const title = document.body.appendChild(new FakeElement('ytd-watch-metadata')).appendChild(new FakeElement('h1'));
+    title.textContent = 'Finale recap';
+    feature._processAllVideos();
+    assert.equal(title.classList.contains('ytkit-spoiler-blur'), true);
+    assert.equal(title.getAttribute('tabindex'), '0');
+    title.textContent = 'Trailer';
+    feature._syncWatchTitleBlur();
+    assert.equal(title.classList.contains('ytkit-spoiler-blur'), false);
+    assert.equal(title.hasAttribute('tabindex'), false);
+    title.textContent = 'Finale';
+    title.setAttribute('tabindex', '0');
+    feature._syncWatchTitleBlur();
+    window.location.pathname = '/results';
+    feature._syncWatchTitleBlur();
+    assert.equal(title.classList.contains('ytkit-spoiler-blur'), false);
+    assert.equal(title.getAttribute('tabindex'), '0');
+    window.location.pathname = '/watch';
+    title.removeAttribute('tabindex');
+    feature._syncWatchTitleBlur();
+    feature.destroy();
+    assert.equal(title.classList.contains('ytkit-spoiler-blur'), false);
+    assert.equal(title.hasAttribute('tabindex'), false);
+});
 
 test('Video Hider applies imported BlockTube rules to their own field with BlockTube word boundaries', () => {
     const { mod } = loadModule();

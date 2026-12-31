@@ -4251,6 +4251,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "隐藏视频结尾内容"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "当视频标题或频道名称与关键词匹配时，模糊显示缩略图和标题。"
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "模糊显示而不隐藏"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "从信息流中隐藏视频/频道。包括关键词过滤、时长过滤和频道屏蔽。"
   },
@@ -11126,6 +11132,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "已屏蔽的频道"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "匹配的视频会保留在信息流中，直到你将鼠标悬停在视频上或按 Tab 键选中视频时才会清晰显示。输入格式与关键词过滤器相同。"
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "模糊显示而不隐藏"
   },
   "videoHiderChannelActionToggle": {
     "message": "允许右键频道操作"

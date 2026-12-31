@@ -4251,6 +4251,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "Скрыть контент в конце видео"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "Размывать обложки и заголовки, если название видео или канала соответствует ключевому слову."
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "Размывать вместо скрытия"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "Скрывать видео/каналы из лент. Включает фильтр по ключевым словам, фильтр по длительности и блокировку каналов."
   },
@@ -11126,6 +11132,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "Заблокированные каналы"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "Подходящие видео остаются в ленте размытыми, пока вы не наведёте на них указатель или не выберете их клавишей Tab. Формат такой же, как у фильтра по ключевым словам."
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "Размывать вместо скрытия"
   },
   "videoHiderChannelActionToggle": {
     "message": "Разрешить действия с каналом по правому клику"

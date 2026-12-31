@@ -4251,6 +4251,12 @@
   "feature_hideVideoEndContent_name": {
     "message": "Ocultar contenido final del video"
   },
+  "feature_hideVideosBlurKeywords_desc": {
+    "message": "Desenfoca las miniaturas y los títulos cuando el título del video o el nombre del canal coincide con una palabra clave."
+  },
+  "feature_hideVideosBlurKeywords_name": {
+    "message": "Desenfocar en vez de ocultar"
+  },
   "feature_hideVideosFromHome_desc": {
     "message": "Ocultar videos/canales de los feeds. Incluye Filter de palabras clave, Filter de duración y bloqueo de canales."
   },
@@ -11126,6 +11132,12 @@
   },
   "videoHiderBlockedChannelsTab": {
     "message": "Canales bloqueados"
+  },
+  "videoHiderBlurKeywordsCopy": {
+    "message": "Los videos que coincidan seguirán en el feed, desenfocados hasta que pases el cursor sobre ellos o los selecciones con el tabulador. Usa el mismo formato que en el filtro de palabras clave."
+  },
+  "videoHiderBlurKeywordsLabel": {
+    "message": "Desenfocar en vez de ocultar"
   },
   "videoHiderChannelActionToggle": {
     "message": "Permitir acciones de canal con clic derecho"
