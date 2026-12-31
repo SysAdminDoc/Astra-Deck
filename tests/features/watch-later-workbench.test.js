@@ -91,10 +91,77 @@ test('watchLaterWorkbench fails closed for unknown age or duration while matchin
     assert.equal(feature._parseAgeDays('2 Jahren', now), 730);
 });
 
-test('watchLaterWorkbench appends recoverable sessions and restores one item or the whole bounded session', async () => {
-    let log = [];
-    const requests = [];
+// Fixed yt-dlp _make_sid_authorization vectors for https://www.youtube.com.
+// The raw cookie values are "base=", "first" and "third", in scheme order.
+const baseHash = 'SAPISIDHASH 1700000001_c2ffff6bf5929deaede716b1416139632c297465';
+const firstHash = 'SAPISID1PHASH 1700000001_7a63edd6b4b0004a937ab4d798558bc31f703701';
+const thirdHash = 'SAPISID3PHASH 1700000001_c4a463d3504e2d0851162928a2af3563d2577295';
+const userBaseHash = 'SAPISIDHASH 1700000001_4c450561d39a6dd11f2b47a6de28e9c90b0a6901_u';
+const userFirstHash = 'SAPISID1PHASH 1700000001_bbd8809659f8b7c8a53be24edf1910096fb92c28_u';
+const userThirdHash = 'SAPISID3PHASH 1700000001_34eb3374fc10e3f500e398b06d1882de56571095_u';
+
+test('Watch Later signs one, two and three cookies in yt-dlp order with and without a user ID', async (t) => {
+    t.mock.method(Date, 'now', () => 1700000000800);
+    const script = { textContent: '' };
+    const doc = { cookie: '', querySelectorAll: selector => selector === 'script' ? [script] : [] };
+    const feature = createWatchLaterWorkbenchFeature({ document: doc });
+    for (const [cookie, plain, withUser] of [
+        ['SAPISID=base=', baseHash, userBaseHash],
+        ['__Secure-1PAPISID=first; SAPISID=base=', `${baseHash} ${firstHash}`, `${userBaseHash} ${userFirstHash}`],
+        ['__Secure-3PAPISID=third; SAPISID=base=; __Secure-1PAPISID=first',
+            `${baseHash} ${firstHash} ${thirdHash}`, `${userBaseHash} ${userFirstHash} ${userThirdHash}`]
+    ]) {
+        doc.cookie = cookie;
+        script.textContent = '';
+        assert.equal((await feature._innertubeAuthHeaders()).Authorization, plain);
+        script.textContent = 'ytcfg.set({"DATASYNC_ID": "12345||", "SESSION_INDEX": 0});';
+        assert.deepEqual(await feature._innertubeAuthHeaders(), {
+            Authorization: withUser, 'X-Origin': 'https://www.youtube.com', 'X-Goog-AuthUser': '0'
+        });
+    }
+});
+
+test('Watch Later falls back to the third-party cookie and respects an explicit delegated channel', async (t) => {
+    t.mock.method(Date, 'now', () => 1700000001000);
     const feature = createWatchLaterWorkbenchFeature({
+        document: {
+            cookie: 'OTHER_SAPISID=ignored; SAPISID=; __Secure-3PAPISID=third',
+            querySelectorAll: () => [
+                { textContent: 'var ytInitialData = {"DELEGATED_SESSION_ID":"999"};' },
+                { textContent: 'ytcfg.set({"DATASYNC_ID":"111||12345","DELEGATED_SESSION_ID":"222"});' }
+            ]
+        }
+    });
+    assert.deepEqual(await feature._innertubeAuthHeaders(), {
+        Authorization: `SAPISIDHASH 1700000001_34eb3374fc10e3f500e398b06d1882de56571095_u ${userThirdHash}`,
+        'X-Origin': 'https://www.youtube.com', 'X-Goog-PageId': '222', 'X-Goog-AuthUser': '0'
+    });
+});
+
+test('Watch Later sends an unsigned page request without session cookies', async (t) => {
+    const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ ok: true }));
+    const feature = createWatchLaterWorkbenchFeature({
+        document: { cookie: 'OTHER_SAPISID=ignored; SAPISID=', querySelectorAll: () => [] },
+        TranscriptService: { _getInnertubeApiKey: () => '0123456789abcdefghij' }
+    });
+    await feature._editWatchLater('videoA123456');
+    const [, { headers }] = fetch.mock.calls[0].arguments;
+    assert.equal('Authorization' in headers, false);
+    assert.equal('X-Origin' in headers, false);
+});
+
+test('watchLaterWorkbench appends recoverable sessions and restores one item or the whole bounded session', async (t) => {
+    let log = [];
+    t.mock.method(Date, 'now', () => 1700000001000);
+    const pageFetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ playlistEdit: 'ok' }));
+    const feature = createWatchLaterWorkbenchFeature({
+        document: {
+            cookie: 'SAPISID=base=',
+            querySelectorAll: () => [
+                { textContent: 'ytcfg.set({"DATASYNC_ID":"67890||12345"});' },
+                { textContent: 'ytcfg.set({"SESSION_INDEX": "2"});' }
+            ]
+        },
         storageReadJSON: (_key, fallback) => log.length ? log : fallback,
         storageWriteJSON: (_key, value) => { log = value; },
         hasExtensionContext: () => true,
@@ -102,10 +169,7 @@ test('watchLaterWorkbench appends recoverable sessions and restores one item or 
             _getInnertubeApiKey: () => '0123456789abcdefghij',
             _getClientVersion: () => '2.20260401.00.00'
         },
-        extensionFetchJson: async (details) => {
-            requests.push(details);
-            return { data: { playlistEdit: 'ok' } };
-        }
+        extensionFetchJson: () => assert.fail('Playlist writes must stay on the page')
     });
     const sessionId = feature._appendLog([
         { videoId: 'videoA123456', title: 'A', channel: 'Channel A' },
@@ -117,13 +181,20 @@ test('watchLaterWorkbench appends recoverable sessions and restores one item or 
 
     assert.equal(await feature._restoreEntry(log[0]), true, 'per-item Undo should restore through YouTube');
     assert.equal(log[0].restoredAt > 0, true);
-    assert.equal(requests[0].data.includes('"action":"ACTION_ADD"'), true);
-    assert.equal(requests[0].data.includes('"addedVideoId":"videoA123456"'), true);
+    const [url, request] = pageFetch.mock.calls[0].arguments;
+    assert.equal(url, 'https://www.youtube.com/youtubei/v1/browse/edit_playlist?key=0123456789abcdefghij');
+    assert.equal(request.method, 'POST');
+    assert.equal(request.credentials, 'include');
+    assert.equal(request.headers.Authorization, userBaseHash);
+    assert.equal(request.headers['X-Origin'], 'https://www.youtube.com');
+    assert.equal(request.headers['X-Goog-PageId'], '67890');
+    assert.equal(request.headers['X-Goog-AuthUser'], '2');
+    assert.deepEqual(JSON.parse(request.body).actions, [{ action: 'ACTION_ADD', addedVideoId: 'videoA123456' }]);
 
     const restored = await feature._undoSession(sessionId);
     assert.equal(restored, 1, 'Undo all should restore the remaining item in the session');
     assert.equal(log.every(entry => entry.restoredAt > 0), true);
-    assert.equal(requests.length, 2);
+    assert.equal(pageFetch.mock.callCount(), 2);
 });
 
 test('watchLaterWorkbench routes its user-facing copy through locale keys', () => {

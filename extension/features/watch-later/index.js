@@ -166,6 +166,30 @@
         };
     }
 
+    const YOUTUBE_ORIGIN = 'https://www.youtube.com';
+
+    // Content scripts can't read the page's window.ytcfg. Its fields may
+    // be spread across several inline ytcfg.set() scripts; other inline
+    // scripts are skipped so page data can't pose as a session field.
+    function readInnertubeSession(doc) {
+        let dataSyncId, delegatedId, userId, sessionIndex;
+        for (const script of doc?.querySelectorAll?.('script') || []) {
+            const text = script.textContent || '';
+            if (!text.includes('ytcfg.set')) continue;
+            dataSyncId ||= text.match(/"DATASYNC_ID"\s*:\s*"([^"]+)"/)?.[1];
+            delegatedId ||= text.match(/"DELEGATED_SESSION_ID"\s*:\s*"([\w-]+)"/)?.[1];
+            userId ||= text.match(/"USER_SESSION_ID"\s*:\s*"([\w-]+)"/)?.[1];
+            sessionIndex ||= text.match(/"SESSION_INDEX"\s*:\s*"?(\d+)/)?.[1];
+        }
+        // Primary channels use "user||", secondary channels use "page||user".
+        const [first, second] = (dataSyncId || '').split('||');
+        return {
+            userId: userId || second || first,
+            pageId: delegatedId || (second ? first : ''),
+            sessionIndex
+        };
+    }
+
     function createWatchLaterWorkbenchFeature(deps = {}) {
         const {
             PageTypes = { PLAYLIST: 'playlist' },
@@ -181,7 +205,6 @@
             storageWriteJSON = () => {},
             hasExtensionContext = () => false,
             extensionFetchText = null,
-            extensionFetchJson = null,
             TranscriptService = null,
             formatDuration = (seconds) => `${Math.max(0, Math.floor(Number(seconds) || 0))}s`,
             csvCell = null,
@@ -632,6 +655,37 @@
                 return { apiKey, clientVersion };
             },
 
+            async _innertubeAuthHeaders() {
+                const cookies = {};
+                for (const pair of (doc?.cookie || '').split(';')) {
+                    const match = pair.trim().match(/^(SAPISID|__Secure-[13]PAPISID)=(.+)$/);
+                    if (match) cookies[match[1]] = match[2];
+                }
+                const thirdParty = cookies['__Secure-3PAPISID'];
+                const schemes = [
+                    ['SAPISIDHASH', cookies.SAPISID || thirdParty],
+                    ['SAPISID1PHASH', cookies['__Secure-1PAPISID']],
+                    ['SAPISID3PHASH', thirdParty]
+                ].filter(([, sid]) => sid);
+                if (!schemes.length) return {};
+
+                const { userId, pageId, sessionIndex } = readInnertubeSession(doc);
+                const now = Date.now();
+                // Match Python's round(time.time()), including half seconds rounding to even.
+                const timestamp = now % 2000 === 500 ? Math.floor(now / 1000) : Math.round(now / 1000);
+                const encoder = new TextEncoder();
+                const parts = await Promise.all(schemes.map(async ([scheme, sid]) => {
+                    const input = `${userId ? userId + ' ' : ''}${timestamp} ${sid} ${YOUTUBE_ORIGIN}`;
+                    const digest = await crypto.subtle.digest('SHA-1', encoder.encode(input));
+                    const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+                    return `${scheme} ${timestamp}_${hex}${userId ? '_u' : ''}`;
+                }));
+                const headers = { Authorization: parts.join(' '), 'X-Origin': YOUTUBE_ORIGIN };
+                if (pageId) headers['X-Goog-PageId'] = pageId;
+                if (pageId || sessionIndex) headers['X-Goog-AuthUser'] = sessionIndex || '0';
+                return headers;
+            },
+
             async _editWatchLater(videoId, action = 'ACTION_ADD') {
                 if (!/^[a-zA-Z0-9_-]{6,}$/.test(String(videoId || ''))) throw new Error('Invalid video id');
                 if (action !== 'ACTION_ADD' && action !== 'ACTION_REMOVE') throw new Error('Unsupported Watch Later action');
@@ -644,25 +698,18 @@
                     playlistId: 'WL',
                     actions: [endpointAction]
                 });
-                const url = 'https://www.youtube.com/youtubei/v1/browse/edit_playlist' + '?'
-                    + 'key=' + encodeURIComponent(apiKey);
-                if (typeof extensionFetchJson === 'function'
-                    && typeof hasExtensionContext === 'function'
-                    && hasExtensionContext()) {
-                    const { data } = await extensionFetchJson({
-                        method: 'POST',
-                        url,
-                        headers: { 'Content-Type': 'application/json' },
-                        data: body,
-                        timeout: 10000
-                    });
-                    return data;
-                }
+                const url = `${YOUTUBE_ORIGIN}/youtubei/v1/browse/edit_playlist?key=${encodeURIComponent(apiKey)}`;
                 if (typeof fetch !== 'function') throw new Error('Watch Later restore is unavailable in this browser context');
+                // The background proxy strips Authorization for YouTube.
                 const response = await fetch(url, {
                     method: 'POST',
-                    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        ...await this._innertubeAuthHeaders()
+                    },
                     credentials: 'include',
+                    signal: globalThis.AbortSignal?.timeout?.(10000),
                     body
                 });
                 if (!response.ok) throw new Error(`YouTube returned HTTP ${response.status}`);

@@ -31965,7 +31965,6 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             storageWriteJSON,
             hasExtensionContext,
             extensionFetchText,
-            extensionFetchJson,
             TranscriptService,
             formatDuration,
             csvCell,
