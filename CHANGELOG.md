@@ -9,6 +9,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Fixed
 - The SponsorBlock channel chip under a video's channel name was pale green on a pale green wash in YouTube's light theme, almost unreadable. It now uses dark green text there.
 - The keyboard focus rings in Subscription Groups and the Digital Wellbeing prompts were faint see-through outlines that were hard to spot. They're solid colors now.
+- The download size next to each quality now gets its "~" when Astra Downloader says the size is only an estimate. Sizes the Downloader estimated used to look exact.
 
 ## [4.120.0] (2026-12-31)
 

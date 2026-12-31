@@ -252,12 +252,17 @@
         return selection;
     }
 
+    // Astra Downloader's /formats keeps `filesize` filled for older Deck
+    // versions and, when that number is only yt-dlp's estimate, repeats it in
+    // `filesize_approx`. Equal values therefore mean an estimate. A raw yt-dlp
+    // row carrying two different numbers still reads as exact.
     function formatSizeCandidate(format) {
         if (!format || typeof format !== 'object') return null;
         const exact = normalizeFormatSize(format.filesize);
-        if (exact) return { bytes: exact, approximate: false };
         const approximate = normalizeFormatSize(format.filesize_approx);
-        return approximate ? { bytes: approximate, approximate: true } : null;
+        if (exact && exact !== approximate) return { bytes: exact, approximate: false };
+        if (approximate) return { bytes: approximate, approximate: true };
+        return null;
     }
 
     function largerFormatSize(current, candidate) {

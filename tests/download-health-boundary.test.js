@@ -630,6 +630,22 @@ test('quality size estimates use reported muxed or video-plus-audio sizes', () =
     assert.equal(formatByteSize(summary.qualitySizes.best.bytes), '1.17 KB');
 });
 
+test('a size the companion flags as estimated reads as approximate', () => {
+    const summary = summarizeFormatProbe({
+        formats: [
+            // Astra Downloader repeats an estimated size in filesize_approx.
+            { format_id: '18', has_video: true, has_audio: true, height: 480, filesize: 500, filesize_approx: 500 },
+            // A raw yt-dlp row with two different numbers is exact.
+            { format_id: '22', has_video: true, has_audio: true, height: 720, filesize: 900, filesize_approx: 950 },
+            // Only an estimate.
+            { format_id: '37', has_video: true, has_audio: true, height: 1080, filesize_approx: 1500 },
+        ],
+    });
+    assert.deepEqual({ ...summary.qualitySizes['480'] }, { bytes: 500, approximate: true });
+    assert.deepEqual({ ...summary.qualitySizes['720'] }, { bytes: 900, approximate: false });
+    assert.deepEqual({ ...summary.qualitySizes['1080'] }, { bytes: 1500, approximate: true });
+});
+
 test('quality size estimates stay unavailable when the companion reports no size', () => {
     const summary = summarizeFormatProbe({
         formats: [

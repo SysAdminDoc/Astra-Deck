@@ -206,9 +206,10 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 	function formatSizeCandidate(format) {
 		if (!format || typeof format !== 'object') return null;
 		const exact = normalizeFormatSize(format.filesize);
-		if (exact) return { bytes: exact, approximate: false };
 		const approximate = normalizeFormatSize(format.filesize_approx);
-		return approximate ? { bytes: approximate, approximate: true } : null;
+		if (exact && exact !== approximate) return { bytes: exact, approximate: false };
+		if (approximate) return { bytes: approximate, approximate: true };
+		return null;
 	}
 	function largerFormatSize(current, candidate) {
 		if (!candidate) return current;
