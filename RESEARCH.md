@@ -1,193 +1,197 @@
 # Research: Astra Deck
-Date: 2026-12-22 (replaces all prior research).
+Date: 2026-12-31 (replaces all prior research).
 
-Labels: **Verified** (source opened, code read, or seen running on 2026-12-22), **Likely**, **Assumption**, **Needs live validation**. Dates are US Eastern.
+Labels: **Verified** (source opened, code read, or run on 2026-12-31), **Likely**, **Assumption**, **Needs live validation**. Dates are US Eastern.
 
 ## Executive Summary
 
-Astra Deck (source `v4.114.0`, 2026-12-21) is a local-first extension for Chrome and Firefox, plus a generated userscript, that reshapes desktop YouTube. It has 513 settings in 18 categories, 134 modules and 11 languages, with no account, no servers and no telemetry. Its strongest shape is the engineering underneath: three build profiles, signed remote lists that fail closed, a registry of every outside request, and selectors backed by captured pages. The weak spot is the last few feet between that engine and the person using it. YouTube rolled out new feed cards, a new sidebar and a new title font in December 2026, and Astra leaves holes in the feed where ads were. Three settings promise controls that don't exist, one integration has been refused by its host, and the default AI model for one provider was shut down in June. The best direction for the next cycle is to fix what's visibly broken, finish what's half connected, then make 513 settings findable. New features come after that.
+Astra Deck (source `v4.116.0`, tagged 2026-12-26) is a local-first extension for Chrome and Firefox, plus a generated userscript, that reshapes desktop YouTube: 544 settings in 18 categories, 148 runtime modules, 11 languages, no account and no telemetry. All ten openings from the 2026-12-22 research shipped in 4.115.0 and 4.116.0. A live probe of today's signed-out YouTube matched every stable selector in 29 of 35 surfaces, and the six it couldn't reach need a sign-in, a live stream or the extension's own panel. Rivals spent the last two weeks of December patching the same wave of YouTube changes (new feed cards, new sidebar, Ask buttons, a seek indicator, the Marquee title font), and Astra's code already handles most of what broke for them. Where Astra is weak now is the path from a GitHub release to a person's browser, not features. The Latest GitHub Release ships a popup that opens as a 25-pixel speck on current Chrome and Brave, ZIP installs never hear about a newer version, and nothing tells a user when youtube.com access has been withheld. Fix the delivery path first, then the small gaps rivals closed this month.
 
 Top opportunities, in order:
 
-1. Close the empty cells ads leave on YouTube's new grid (P0, S, Verified on live Home).
-2. Stop Redirect Shorts looping when YouTube sends the Short back (P0, S, Verified by forcing it; about 1 in 10 `/watch` requests for a Short bounced).
-3. Replace dead and dying AI defaults, and send each provider its own model (P0, M, Verified against the providers' own pages).
-4. Replace the Reddit panel, which gets a 403 for everyone, with a link that works (P1, S, Verified).
-5. Move SponsorBlock and DeArrow failover off a mirror that no longer answers (P1, S, Verified on one day).
-6. Give Settings Profiles, Watch Time and Per-Channel Intro/Outro the controls their descriptions promise (P1, S to M, Verified in code).
-7. Hide the AI entry points the two default-on AI switches miss: search box, live chat, Shorts player (P1, M).
-8. Add a "hide the Home feed" switch, the first option in the most installed rival (P1, S, Verified absent).
-9. Let panel search match separate words, synonyms and English names (P1, M, Verified).
-10. Put "Report this" and "Check for a fix" on the row that says a feature is broken (P1, M, Verified absent).
+1. Publish a GitHub Release past 4.115.0, whose popup is broken on current Chrome and Brave (blocked on the maintainer's word, `Roadmap_Blocked.md`).
+2. Tell the user when youtube.com access is withheld, before Chrome's proposed On-Click default makes it the normal state for new store installs (P1, M).
+3. Give ZIP installs an update notice that rides on the signed list they already fetch (P2, M).
+4. Send YouTube's sign-in proof with the one Innertube write the extension makes, Watch Later restore (P2, M, Likely broken signed in).
+5. Measure whether the built-in ad rules slow playback start before a user reports it (P2, M).
+6. Show Return YouTube Dislike's early-2022 real counts, which its API started returning this week (P2, S).
+7. Hide comment GIFs and image attachments (P2, S).
+8. Stop the userscript host claiming success when `GM_addElement` returns null (P2, S).
+9. Run the manager smoke against Tampermonkey 5.6's new inline install before it reaches stable (P3, S).
 
-Status on 2026-12-24: all ten are on main under `## [Unreleased]` in `CHANGELOG.md`, waiting for the next release.
+The tooling advisories this pass found (minimatch, adm-zip, node-forge, adbkit, acorn) were fixed on 2026-12-31 in `83dac70b`.
 
 ## Product Map
 
-- **Core workflows**: hide or filter feeds (Video Hider, Shorts, subscription groups, ad cleanup); control playback (speed, quality, audio chain, SponsorBlock, DeArrow, dislike counts); study a video (transcript, notes, bookmarks, on-device or own-key AI); hand a download to a local companion app.
+- **Core workflows**: hide or filter feeds (Video Hider, Shorts, subscription groups, ad cleanup, AI-label lookups); control playback (speed memory, quality, audio chain, SponsorBlock, DeArrow, dislike counts); study a video (transcripts, notes, chapters, on-device or own-key AI); look after attention (Digital Wellbeing caps, breaks, schedules, Focus preset); hand downloads to a local companion app.
 - **Personas**: people who want a calmer YouTube, heavy subscribers, students and researchers, viewers fighting automatic translation, and self-hosted archivists.
-- **Platforms**: Chrome 120+ and other Chromium browsers, Firefox 153+, Tampermonkey and Violentmonkey. Desktop `youtube.com` only. Builds come in three profiles: `chromium-store`, `store-safe`, `github-full`.
-- **Distribution**: GitHub Releases only. Latest is `v4.110.1` (2026-11-23), nine source versions behind. No store listing yet (`Roadmap_Blocked.md`).
-- **Data flows**: `extension/core/data-flow.js` lists every outside origin. Settings sync uses the browser's own storage. AI calls go straight from the browser to the provider the user picked.
+- **Platforms**: Chrome 120+ and other Chromium browsers, Firefox 153+, Tampermonkey and Violentmonkey. Desktop `youtube.com` only. Profiles: `store-safe`, `chromium-store`, `github-full`.
+- **Distribution**: GitHub Releases only. Latest is `v4.115.0`, published 2026-12-24. Tags `v4.115.1` through `v4.116.0` (2026-12-26) have no release. The manifest has no `update_url`, and nothing in the extension reads `release-channels.json`, so ZIP installs only learn about an update by visiting GitHub. Userscript installs update from `main` through `@updateURL`.
+- **Data flows**: `extension/core/data-flow.js` lists every outside origin. Settings sync through the browser. AI calls go from the browser to the provider the user picked. The signed selector list and known-breakage feed come from `raw.githubusercontent.com` at most every six hours.
 
 ## Competitive Landscape
 
-Stars and releases read from GitHub on 2026-12-22.
+Release dates read from GitHub on 2026-12-31 and converted to Eastern.
 
 | Project | Does well | Learn | Avoid |
 | --- | --- | --- | --- |
-| Control Panel for YouTube (477 stars, v1.43.0, 2026-12-22) | Ships within days of a YouTube change: five releases from 2026-12-14 to 2026-12-22 cover the new cards, sidebar and title font | Speed of response, and naming the exact change in the release note | Its watermark switch took fullscreen captions with it (#382). GitHub reports no license, so take ideas and no code |
-| YouTubeTweak (430, v3.2.1, 2026-12-22, GPL-3.0) | v3.2.0 restores the sidebar from before the December 20 rollout and adds pitch that follows speed | "Classic layout" is the first line of its pitch, in users' own words | YouTube Music and Safari builds widen the surface |
-| ImprovedTube (4,733, v4.2400, 2026-10-26) | Largest open tracker in this group, so breakage shows up there early | Its pull request 4580 re-checks the autoplay switch after each click | Two months without a release while the grid broke (#4573) |
-| YouTube-Enhancer (415, v1.37.1, 2026-12-05, MIT) | Closed its videos-per-row report the day it was filed (#1530) | Ranked audio languages | n/a. Astra's own Videos Per Row still works on the new grid |
-| RYS, Remove YouTube Suggestions (595, v4.7.4, 2026-12-09, MPL-2.0) | Fixed the Shorts loop with a 10-second memory of the last redirect (#284) | The same guard, written fresh | n/a |
-| Better Subscriptions for YouTube (147, v0.31.1, 2026-12-17, GPL-3.0) | Caught the new card markup with a saved page fixture (#320) | Keep a fixture per card layout | n/a |
-| SponsorBlock (14,409) and DeArrow (2,407) | The data source and the reference behavior | Skip once (+13) and a landing buffer (+12) are old, popular, unbuilt requests | Two copies acting on one page when a user runs both |
-| Unhook (1 million Chrome users, 4.9 stars) | One short list. "Hide Homepage Feed" is first | A first choice anyone understands | n/a |
-| UnTrap (closed source) | Wide feature list | 32 of the 50 newest low-star Firefox reviews mention paying. Those users are looking for a new home | Moving existing features behind a price |
-| Obsidian Web Clipper (5,940, 1.8.6, MIT) | Its transcript view follows playback and offers a way back after you scroll | Same behavior in the transcript panel | n/a |
-| uBlock Origin (70,463, 1.78.0) and Refined GitHub (32,678, 26.12.12) | Prefilled reports. uBlock updates its lists before letting you file one | Check for a fix first, then report | n/a |
-| FrankerFaceZ (964) | Marks settings you haven't seen since the last update | Astra already stores a `since` version on every setting and shows it nowhere | n/a |
+| Control Panel for YouTube (483 stars; v1.40.0 2026-12-16 to v1.44.0 2026-12-30) | Five releases in two weeks for the new grid, sidebar, Ask buttons, Marquee font and seek indicator | v1.44.0 hides the new video backdrops on channel pages, which Astra has no switch for | GitHub reports no license, so ideas only. Its #382 (watermark hiding took fullscreen captions) is a bug Astra already avoids (`extension/ytkit.js:9122`) |
+| Rein, formerly Remove YouTube Suggestions (595; v4.7.5 to v4.7.8, 2026-12-23 to 2026-12-27) | Fixed the compact sidebar within days, added "Hide comment GIFs and memes" and Members-only hiding | The comment attachment element is `ytw-comment-image-attachment-view-model` (`src/content-script/main.css:143`) | v4.7.6 replaced its bundled Mixpanel SDK with GA4 analytics, and premium picks need a sign-in |
+| YouTweak (444; v3.2.0 2026-12-21, v3.3.0 2026-12-28) | Classic sidebar from before the 2026-12-20 rollout, speed memory that follows YouTube's own menu, several playlists from one Save dialog | Multi-playlist save is adjacent to Astra's bulk-save roadmap item | Opt-in usage statistics since v3.2.1 |
+| FilterTube (118; v3.7.0 2026-12-27) | Notes that save the frame, the time and the words spoken; a switch that skips AI-labelled videos; limits by minutes or by opens | A hard daily limit. Astra's Daily Watch Limit only tells you | Astra's AI-label lookups already hide labelled videos before they're opened, which uBO's team said a filter list can't do |
+| Better Subscriptions (PR #320) | Documented the new card internals: no Polymer element, empty `.data`, data from `componentProps.data()` | Astra already reads `componentProps.data()` (`extension/ytkit-main.js:510`) | n/a |
+| yt-anti-translate (1.20.6, 2026-12-30) | Fixed description restore by leaving YouTube's own nodes in place | Astra shipped the same fix on 2026-12-23 | n/a |
+| Return YouTube Dislike (PR #1441, merged 2026-12-26) | The API now returns `archivedLikes` and `archivedDislikes`, the real counts from early 2022 | Show them as a second line beside the estimate | Its extension now shows raw counts to Premium sign-ins only, so don't depend on `rawLikes` staying public |
+| YouTube Enhancer (v1.38.0, 2026-12-28) | Original audio ahead of auto-dubs, a tooltip saying why a setting is disabled | Astra's audio language list already covers the first | n/a |
+| MRFDEV Enhancer for YouTube (2.0.136.1, 2026-12-23) | "Fixed videos/shorts per row" for the new grid | Astra's Videos Per Row was tested live on the new grid on 2026-12-22 and works | n/a |
+| UnTrap (commercial) | Pro sells 200+ controls, schedules ("Hide recommendations from 9 AM to 6 PM on weekdays") and AI summaries; a Firefox review quotes $4 a month or $35 a year | Astra gives schedules, unlimited rules and presets away and already imports UnTrap settings. December's 1-star reviews are about the paywall | Moving features behind a price |
+| Intentional YT (3 stars, pushed 2026-12-31) | "Enforce-able daily watch limits" and a capped Home feed | A hard mode for the overall daily limit | n/a |
+| uBlock Origin community (uAssets #30157, r/uBlockOrigin) | Fast filters for each new YouTube widget | The Ask button filter targets `.you-chat-entrypoint-button`, which Astra's watch pack already names | A filter list can't see a watch-page label from the feed, which is where Astra's lookups win |
 
-**Demand signals.** Two r/youtube threads about Home repeating the same videos drew 2,082 and 733 points. The new watch layout thread drew 908, and one of its top comments complains that the description left its place under the video. Classic Watch Layout is built to undo that. It hasn't been confirmed on an account that has the new layout, and YouTube didn't serve it signed out on 2026-12-22 (`Roadmap_Blocked.md`).
+**Demand signals (read from the threads on 2026-12-31).** "STOP CHANGING THE UI" (r/youtube, 2026-12-21, 9,247 points) objects to description and comments in a sidebar and to losing the time while seeking; Astra has Classic Watch Layout (signed-in check pending) and Keep Time While Seeking. "Sick to death of seeing the same 40 videos" (2026-12-13, 2,098 points) matches Astra's passed-over Home filter. "Dislike Button Has Been OFFICIALLY Removed (PC)" (2026-12-02, 14,360 points) turns out, in its own comments, to be about a creator's own videos, where Promote took the Dislike slot.
 
 ## Reported Issues
 
-Tracker on 2026-12-22: 0 open issues, 0 open pull requests, 3 closed issues (#1, #51, #52), 3 discussions.
-
-- Discussion #53 proposed a shared keyless proxy for transcript summaries. Answered 2026-12-22. See Rejected Ideas.
-- Discussions #43 and #44 are the maintainer's own pinned threads, with no replies.
-
-A near-empty tracker with this many live breakages is itself a finding. Nothing in the extension links to a report form, and the feature bisect ends with "Nothing was sent anywhere."
+Tracker on 2026-12-31: 0 open issues, 0 open pull requests, 3 closed issues (#1, #51, #52), 3 discussions. Discussion #53 (a shared keyless summary proxy) was answered on 2026-12-22 and stays rejected below. #43 and #44 are the maintainer's own pinned threads with no replies. With an empty tracker, the reports that count are other projects' trackers, which this pass read for every breakage that could also reach Astra.
 
 ## Security, Privacy, and Reliability
 
-**Broken now**
+**Broken or likely broken**
 
-- `extension/early.css:14-15` hides the ad slot but matches its card only through `#content`. YouTube's new cards have no `#content`, so four ads on a signed-out Home left four empty 390 by 297 pixel cells, the first card included. Signed in, all 31 Home cards and all 107 Subscriptions cards used the new markup. **Verified**.
-- `redirectShorts` (`extension/ytkit.js:12191-12225`, on by default) replaces the address with no memory of the last redirect. YouTube answered 13 of 129 signed-out `/watch` requests for Shorts with a 303 back to `/shorts/`. With every request forced to bounce, the page looped for the full 35-second test. **Verified**.
-- `extension/core/credential-vault.js:24` points Gemini at `gemini-2.0-flash`, shut down 2026-06-01. `gpt-4o-mini`, the default model name, shuts down 2027-01-14. `_callLLM` (`extension/ytkit.js:34207-34247`) sends that name to Anthropic and Ollama too, sends a token field GPT-6 refuses, and reads only the first content block, which on current Claude models can be a thinking block. **Verified** in code and provider docs. No call was made with a real key, so the exact error text **needs live validation**.
-- `redditComments` (`extension/ytkit.js:33040-33090`) fetches a Reddit endpoint that returns 403 to signed-out requests, the only kind the extension sends. `extension/core/failure-copy.js:112` then tells the user to check a key the feature doesn't have. **Verified** in the running extension.
-- `https://sponsorblock.kavin.rocks`, the old failover host, timed out on 2026-12-22, 2026-12-23 and 2026-12-24 while `api.sponsor.ajay.app` answered each time. It's now gone from the host choices, the manifest and the CSP. **Verified** on three days.
+- The Latest GitHub Release (`v4.115.0`) opens its popup as an empty speck about 25 pixels across on current Chrome and Brave. 4.115.1 fixed it on 2026-12-26 (`CHANGELOG.md`), but no release carries the fix. **Verified** from the changelog and `gh release list`.
+- `extension/features/watch-later/index.js:636` (`_editWatchLater`, used by the Workbench's Undo) posts Innertube `browse/edit_playlist` with cookies and no `Authorization: SAPISIDHASH` header, through the background proxy that only forwards `Authorization` to AI and local origins. yt-dlp builds that header for authenticated Innertube requests (`_get_sid_authorization_header`). It's the only Innertube write in the code. **Likely** to fail signed in, **needs live validation**.
+- `userscript/host.js:1538` (`injectMainWorld`) sets `data-astra-deck-userscript` whatever `GM_addElement` returns. Tampermonkey's changelog says it now returns null on failure, so a failed page-world injection would look like a success. **Verified** in code.
+- Nothing notices withheld host access. A user who sets youtube.com to "On click" today gets an extension that does nothing and says nothing. Chrome's proposal 5107498989256704 (status Proposed, no milestone) would make On-Click the install default for user-installed store extensions. `chrome.permissions.request` covers "required permissions that were withheld by the user", and Chrome 133+ adds `permissions.addHostAccessRequest`. **Verified** absent (`grep` finds no `permissions.contains` for YouTube origins).
+- Tampermonkey's beta changelog adds an "inline" install method, now its default, "(Chrome 152+ no longer handles .user.js URLs)". `INSTALL.md:17` and `README.md:72` still send users to the `.user.js` link. The stable route works: on 2026-12-24 `scripts/smoke-userscript-managers.js` opened the `.user.js` URL in Chromium 161.0.8219.4 and Tampermonkey 5.5.1 showed its install page (sometimes on the second try, while its worker starts). What 5.6 changes is the install page itself, which the smoke waits for by its `/ask.html` address. **Verified** for 5.5.1, **needs live validation** on the 5.6 beta.
 
-**Promised but not connected** (all **Verified** in code)
+**Risks to measure**
 
-- `settingsProfiles` (`extension/ytkit.js:30945`) publishes an object and draws nothing.
-- `watchTimeTracker` builds its totals in `getStatsHtml()` (`extension/ytkit.js:20626`), which nothing calls.
-- `perChannelIntroOutro` (`extension/ytkit.js:36978`) has no control that sets an offset.
-- First run offers "GitHub-Full" in builds where it can't change anything, then says it's enabled (`extension/core/policy-profile.js:104-111`).
+- One Hacker News reply under "Why is YouTube buffering on my 2 Gbps fiber?" (2026-12-16) blames DNS-blocked Google ad beacons for tripping YouTube's SABR buffering. Astra's `extension/rules/zero-ads.json` blocks `youtube.com/api/stats/ads`, `youtube.com/ptracking`, `get_midroll_info` and five ad domains for every YouTube page. uAssets #30157 shows ad-blocker users hitting "Something went wrong" stalls from 2026-12-28 to 2026-12-31. **Assumption** until measured.
+- Brave with shields up blocks page-world `visibilitychange` listeners (youtube-ambilight #394, 2026-12-26). Astra's listeners in `core/player.js:752` and `core/resource-unlock.js:219` run in the isolated world, which Brave's scriptlets don't patch. **Likely** unaffected.
+- Violentmonkey 2.50.0 drops a first `GM_setValue` after a back/forward cache restore (#2790, fixed in source 2026-12-23, stable not yet released). Astra writes settings on its first run, so few installs hit the "never stored a value" case. **Likely** minor.
 
-**Supply chain**
+**Supply chain (fixed 2026-12-31, `83dac70b`)**
 
-- Six `domutils` advisories were published on 2026-12-22, two of them high (GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf), all fixed in 4.1.0. It arrives through `web-ext` and never ships to users, but it will stop the release gate.
-- Two local stand-ins had outlived their reason: `node-forge` 1.4.1 fixed the forgery behind the `adbkit` stub, and the `deepmerge` advisory was withdrawn 2026-11-16. Both were retired in `c161d221`, the same commit that cleared the `domutils` advisories.
+- `npm audit` reported the dev tree clean while these sat in it: minimatch 11.0.10 (three advisories 2026-12-24 to 2026-12-29, the last only on minimatch's repository), adm-zip 0.6.1 (fourteen advisories 2026-12-28, five high, all only on its repository), node-forge 1.4.5 (advisories 2026-12-26 to 2026-12-30, two high) and @devicefarmer/adbkit 4.2.1 (three high 2026-12-29, only on its repository). Overrides now pin minimatch ^11.0.31, adm-zip ^0.6.3, node-forge ^1.7.0 and adbkit 4.3.1, and acorn moved to 8.19.2. None of it ships to users. The lesson for the next refresh: read each project's own advisory list, since the global database lags by weeks.
+- Node's 2026-12-09 security release fixed 17 CVEs in 24.24.0. `engines` asks for `>=24`, so CI and contributors can still build on an unpatched 24.
 
-**Guards that hold.** The signed selector list failed closed in the field on 2026-12-22, when an unsigned copy was live for about 45 minutes and installed copies refused it. The page bridge is sealed, there's no `externally_connectable`, and injected modules use dynamic URLs. No action needed.
+**AI providers (Verified on the providers' pages, no change needed)**
 
-**Privacy.** Any extension that draws on a page can be recognized by that page. `docs/privacy-policy.md` could say so in one line. Since 2026-08-01 the Chrome Web Store requires telling users when data handling changes after install, which matters once there's a listing.
+- `gpt-6-luna` has no shutdown date, and the `gpt-4o-mini` migration (shutdown 2027-01-14) is already in `credential-vault.js:55`.
+- `claude-haiku-5-5` retires "not sooner than October 7, 2027", and its thinking table lists `"disabled"` as "Off, at `high` or lower", which is what Astra sends.
+- `gemini-3.6-flash` has no shutdown date, but Google now calls it the previous generation, and its paid price doubles on 2027-01-01 ($0.75 to $1.50 per million input tokens, $3.75 to $7.50 output). The free tier stays free. Astra shows no prices, so nothing it says goes stale.
+- Chrome 160 (stable 2027-01-05) turns on Prompt API `samplingMode` presets. Chrome's model page says a deleted Gemini Nano model is not re-downloaded until the next `create()`.
+
+**Guards that hold.** Native host replies are length and type checked (`background.js:3125`). The signed selector asset and breakage feed carry `assetVersion 4.116.0.selector.1` and sequence 37. SponsorBlock reports 100% uptime and its segment and branding routes are unchanged.
+
+**Privacy.** Rein and YouTweak both added analytics this month. Astra's "no telemetry" line is now a difference worth keeping in the README's first screen.
 
 ## Architecture Assessment
 
-- **Weight.** Features that are off by default make up 1,500,822 of the 2,588,236 bytes in `extension/ytkit.js` (58%), parsed on every YouTube page. The largest are chat comment styling (134 KB), the watch page restyle (63 KB) and the transcript viewer (50 KB). 275 features still live only in that file. Peeling the largest default-off ones is the one performance job with a clear return.
-- **Selector reach.** About 12 call sites read the signed selector packs. Another 1,603 lines of code hold YouTube selectors directly, so most breakages need a release, not a list update.
-- **Findability.** Panel search (`extension/features/settings-panel/index.js:6235`) is one substring test. The popup already splits words. Panel text boxes also skip the pattern check that `isSettingValueValid` (`extension/core/policy-profile.js:258`) provides.
-- **Tests.** No fixture carries the new grid's card markup, which is why the ad rule went stale unnoticed. Since 2026-12-24 the manager smoke test also drives Tampermonkey in Chrome for Testing and Edge, with the Allow User Scripts switch turned on the way a user does. It showed the userscript hiding ad slots only after its own setup, which is fixed. Tampermonkey still starts the script about 400 ms after navigation on a small page.
-- **Documentation.** `README.md` is 1,514 lines, 662 of them generated settings tables. The userscript steps now include Chrome's "Allow User Scripts" switch, with a screenshot. `docs/platform-api-adoption.md` moved to the 153 floor on 2026-12-24: `documentId` is required, and the two deferred Firefox APIs stay deferred for the userscript's sake and Firefox 154.
-- **Accessibility.** The panel, popup and overlays have focus, contrast and forced-color coverage. Screen reader evidence still needs a person (`Roadmap_Blocked.md`). New gaps: no caption timing offset and no way to refuse auto-generated captions.
-- **Languages.** Coverage is complete across 11 locales. Two errors remain: the "Live" sidebar entry is translated as "Active" in several, and preset names show in English. On-device AI never declares its input or output language.
-- **Upgrade path.** Firefox's current long-term release is 153, so the 142 floor protected no supported desktop version. The floor moved to 153 on 2026-12-24, and the cookie handoff now requires `documentId`. Chrome's 120 floor costs little and has no reported harm, so leave it.
-- **Offline and resilience.** Local data has backup, restore and recovery. The one network gap, the dead failover mirror above, was removed on 2026-12-24.
-- **Observability.** Health checks, bisect and a known-breakage list exist. None of them offers a next step on the row that reports the problem.
+- **Delivery path.** Releases are cut by hand and only some tags get one, so Latest can sit on a known-bad build. A notice inside the extension costs no new request if the signed feed carries the newest release, and `chrome.management.getSelf().installType` tells a ZIP install from a store one without a new permission.
+- **Selector reach.** The live probe found the feed chips only as `chip-shape` and `chip-bar-view-model` on channel tabs. Astra's own channel features know them (`features/channel-play-all`, `core/channel-length-sort.js`), but the theme rules that color a selected chip name only `yt-chip-cloud-chip-renderer` (`extension/ytkit.js:9596`, `9617`, `26468`).
+- **Userscript size.** `YTKit-features.user.js` is now the tight record at 1,784,846 bytes (about 305 KiB under Greasy Fork's 2 MiB cap) after the December peels moved code out of `YTKit-app.user.js`. `tests/bundle-headroom.test.js` guards a 50 KB floor on every record.
+- **Tests.** The manager smoke installs the userscript the way `INSTALL.md` says, by opening the `.user.js` URL, but only against Tampermonkey 5.5.1, so the 5.6 inline default isn't covered yet. No test covers the Innertube write path with an auth header.
+- **Observability.** Copy diagnostics (extension and userscript) and `external-api-health` already report provider and service failures without telemetry. The two silent states this pass found, withheld host access and a null `GM_addElement`, are the gaps, and both items report through what's there.
+- **Accessibility, languages, offline.** Unchanged since 2026-12-22: focus, contrast and forced-color coverage pass, 11 complete locales, local backup and restore. Screen reader evidence still needs a person (`Roadmap_Blocked.md`). New text from the items below needs all 11 catalogues.
+- **Upgrade path.** Chrome 160 lands 2027-01-05 and 161 on 2027-01-19. Firefox stable is 162 and ESR 153, which is Astra's floor. Neither has an announced extension API removal that touches Astra.
 
 ## Rejected Ideas
 
-- **Shared keyless AI proxy** (discussion #53): sends transcripts through a third party and adds an identity layer, against the local-first promise.
-- **Accounts, cloud sync, shared workspaces**: needs servers. Browser sync and file backup cover one person on several machines. Multi-user use is out for the same reason.
-- **Mobile YouTube, Safari, TV apps, YouTube Music**: desktop YouTube is the stated boundary.
-- **Keyboard shortcuts**: removed on purpose in v4.5.3.
-- **Remote plugins or a marketplace**: conflicts with extension store rules and the audited single-bundle model.
-- **Signing in to Reddit to keep the comments panel**: asks for credentials to restore a side feature. A link does the job.
-- **Exact upload date in the watch header**: already ships (`_renderExactUploadDate`, `extension/ytkit.js:18130`).
-- **Fixing Videos Per Row and Hide Guide Elements for the new layouts**: both were tested live and still work.
-- **Selling Focus mode as a way to watch less**: a three-week study of 46 people (SwitchTube) found the switch raised satisfaction and control but Focus mode didn't cut time. Build the switch, skip the claim.
-- **Comment dislikes and "engaged views"**: no public data source.
-- **YouTube's own topic feeds**: no complaint found, and it's YouTube's surface to manage.
+- **Shared keyless AI proxy** (discussion #53): sends transcripts through a third party, against the local-first promise.
+- **Auto "Not interested" on every hidden Home card** (Control Panel #399, a request): sends account signals the user never chose, at volume.
+- **Analytics, even opt-in** (Rein v4.7.6, YouTweak v3.2.1): breaks the no-tracking promise.
+- **Undoing YouTube's buffering throttle** (Control Panel's playback controller): rewrites player behavior around YouTube's anti-ad-block enforcement, which changes week to week. Hiding the notice is under consideration instead.
+- **Accounts, cloud sync, mobile YouTube, YouTube Music, keyboard shortcuts, remote plugins**: outside the stated boundaries, unchanged from 2026-12-22.
+- **Fixing Videos Per Row, the watermark switch, the seek chip or description restore for the December layouts**: each was checked in code or live and already handles the new markup.
+- **Gemini default switch for price alone**: the free tier is unchanged and the user picks the model. Revisit only if `gemini-3.6-flash` gets a shutdown date.
+- **Firefox `browser.trial.ml` as a local AI path**: extension-only and flag-gated, and the userscript couldn't follow.
 
 **Under consideration, not on the roadmap**
 
-- Signed CSS fixes, as Refined GitHub ships: would repair breakages without a release, but adds a remote style channel that needs its own threat model first.
-- Hiding "YouTube featured", Hype, "In this video", the "Experiencing interruptions?" popup and important notifications: each needs a capture of the real element before a selector can be written.
-- A fallback anchor for the dislike count if YouTube moves the button: only one disputed report so far.
-- Browser-policy settings for schools: worth doing after a store listing exists.
-- Saved A-B loops, comment timestamps on the seek bar, note export templates, profiles that switch by channel, vocabulary export, translation files volunteers can edit: real gaps, thin demand.
-- Whether Astra blocks the back/forward cache, holds memory over long Firefox sessions, or mishandles rate-limited captions: no evidence either way yet.
+- Hiding the "Experiencing interruptions?" notice. Control Panel matches its text in a snackbar in dozens of languages; reproducing it on demand needs a throttled session.
+- Hiding the new Shop button on watch pages (r/uBlockOrigin, 2026-12-22). The thread has no selector and the button only shows on some videos; capture it first.
+- Removing auto-generated chapters while keeping a creator's own, and an "intent" prompt before Home. Several rivals mention both, but no fetched page quoted the behavior.
+- A hard mode for Daily Watch Limit beyond the snooze it has now. On the roadmap as P3.
 
 ## Sources
 
-**Provider and platform**
+**Platform and providers**
+- https://chromestatus.com/api/v0/features/5107498989256704
+- https://chromestatus.com/api/v0/features/6325545693478912
+- https://chromiumdash.appspot.com/fetch_milestone_schedule?offset=-1&n=2
+- https://developer.chrome.com/docs/extensions/reference/api/permissions
+- https://developer.chrome.com/docs/extensions/whats-new
+- https://developer.chrome.com/docs/ai/understand-built-in-model-management
+- https://developer.chrome.com/docs/ai/built-in-apis
+- https://product-details.mozilla.org/1.0/firefox_versions.json
+- https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/162
+- https://www.tampermonkey.net/changelog.php?show=gcal
+- https://github.com/violentmonkey/violentmonkey/issues/2790
+- https://github.com/violentmonkey/violentmonkey/issues/2814
+- https://ai.google.dev/gemini-api/docs/pricing.md.txt
 - https://ai.google.dev/gemini-api/docs/deprecations.md.txt
 - https://developers.openai.com/api/docs/deprecations
-- https://developers.openai.com/api/docs/models/gpt-6-luna.md
-- https://github.com/jeremychone/rust-genai/pull/331
+- https://platform.claude.com/docs/en/about-claude/model-deprecations
 - https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration.md
-- https://github.com/ollama/ollama/blob/main/envconfig/config.go
-- https://developer.chrome.com/docs/ai/prompt-api
-- https://developer.chrome.com/blog/cws-updates-dec-2026
-- https://developer.chrome.com/blog/cws-policy-updates-2026
-- https://extensionworkshop.com/documentation/publish/add-on-policies/
-- https://product-details.mozilla.org/1.0/firefox_versions.json
-- https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/153
-- https://www.tampermonkey.net/faq.php?locale=en&q=Q209
+- https://returnyoutubedislike.com/docs/fetching
+- https://github.com/Anarios/return-youtube-dislike/pull/1441
+- https://status.sponsor.ajay.app/
 
 **Competitors and adjacent projects**
-- https://github.com/insin/control-panel-for-youtube/releases
-- https://github.com/insin/control-panel-for-youtube/issues/187
-- https://github.com/insin/control-panel-for-youtube/issues/351
-- https://github.com/insin/control-panel-for-youtube/issues/369
+- https://github.com/insin/control-panel-for-youtube/releases/tag/v1.44.0
+- https://github.com/insin/control-panel-for-youtube/releases/tag/v1.43.0
+- https://github.com/insin/control-panel-for-youtube/releases/tag/v1.40.0
 - https://github.com/insin/control-panel-for-youtube/issues/382
-- https://github.com/insin/control-panel-for-youtube/issues/386
 - https://github.com/insin/control-panel-for-youtube/issues/392
-- https://github.com/insin/control-panel-for-youtube/issues/394
-- https://github.com/xlch88/YouTubeTweak/releases/tag/v3.2.0
-- https://github.com/code-charity/youtube/pull/4580
-- https://github.com/code-charity/youtube/issues/3658
-- https://github.com/code-charity/youtube/issues/3668
-- https://github.com/code-charity/youtube/issues/4557
-- https://github.com/YouTube-Enhancer/extension/issues/1530
-- https://github.com/lawrencehook/remove-youtube-suggestions/pull/284
+- https://github.com/insin/control-panel-for-youtube/issues/399
+- https://github.com/lawrencehook/remove-youtube-suggestions/releases/tag/v4.7.8
+- https://github.com/lawrencehook/remove-youtube-suggestions/releases/tag/v4.7.6
+- https://github.com/lawrencehook/remove-youtube-suggestions/blob/main/src/content-script/main.css
+- https://github.com/dark495x/YouTweak/releases/tag/v3.2.0
+- https://github.com/dark495x/YouTweak/releases/tag/v3.3.0
+- https://github.com/varshneydevansh/FilterTube/releases/tag/v3.7.0
 - https://github.com/OsaSoft/youtube-better-subscriptions/pull/320
-- https://github.com/ajayyy/SponsorBlock/issues/1997
-- https://github.com/ajayyy/SponsorBlock/issues/543
-- https://github.com/WesselKroos/youtube-ambilight/issues/387
-- https://github.com/RobertWesner/YouTube-Play-All
-- https://chromewebstore.google.com/detail/unhook-remove-youtube-rec/khncfooichmfjbepaaaebmommgaepoid
-- https://addons.mozilla.org/api/v5/ratings/rating/?addon=untrap-for-youtube&score=1,2,3
-- https://github.com/obsidianmd/obsidian-clipper/blob/main/src/utils/reader-transcript.ts
-- https://github.com/gorhill/uBlock/blob/master/src/js/support.js
-- https://github.com/refined-github/refined-github/blob/main/source/helpers/hotfix.tsx
-- https://github.com/FrankerFaceZ/FrankerFaceZ/blob/master/src/modules/main_menu/index.js
-- https://github.com/darkreader/darkreader/blob/main/src/inject/dynamic-theme/index.ts
-- https://github.com/FreeTubeApp/FreeTube/issues/4726
+- https://github.com/zpix1/yt-anti-translate/issues/203
+- https://github.com/YouTube-Enhancer/extension/releases/tag/v1.38.0
+- https://github.com/YouTube-Enhancer/extension/issues/1536
+- https://github.com/WesselKroos/youtube-ambilight/issues/394
+- https://github.com/ajayyy/DeArrow/releases/tag/2.3.13
+- https://addons.mozilla.org/api/v5/addons/addon/enhancer-for-youtube/
+- https://untrap.app/offer/
+- https://addons.mozilla.org/api/v5/ratings/rating/?addon=untrap-for-youtube&page_size=12
+- https://lawrencehook.com/rein/premium/
+- https://github.com/manasdotio/intentional-yt
+- https://github.com/uBlockOrigin/uAssets/issues/30157
+- https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_base.py
+- https://github.com/LuanRT/YouTube.js/pull/1336
 
 **Community**
-- https://old.reddit.com/r/youtube/comments/1yka3tj/
-- https://old.reddit.com/r/youtube/comments/1ygkj0p/
-- https://old.reddit.com/r/youtube/comments/1yotu2b/
-- https://old.reddit.com/r/youtube/comments/1ynlbkj/
-- https://www.windowsdigitals.com/youtube-subscriptions-not-alphabetical/
+- https://old.reddit.com/comments/1yqji20/
+- https://old.reddit.com/comments/1yka3tj/
+- https://old.reddit.com/comments/1ybdtdl/
+- https://old.reddit.com/comments/1yn159b/
+- https://old.reddit.com/comments/1yqolni/
+- https://old.reddit.com/comments/1yuufk7/
+- https://hn.algolia.com/api/v1/items/50925327
 
 **Security**
-- https://github.com/advisories/GHSA-67qx-9g9r-35qr
-- https://github.com/advisories/GHSA-42h4-gpjh-8xhf
-- https://github.com/advisories/GHSA-2g46-22mc-6gwp
-- https://github.com/advisories/GHSA-gcqx-w48m-w2h4
+- https://github.com/isaacs/minimatch/security/advisories/GHSA-j45f-28x4-x885
+- https://github.com/isaacs/minimatch/security/advisories/GHSA-69rp-mmxg-f33g
+- https://github.com/cthackers/adm-zip/security/advisories/GHSA-6jqc-qc69-x7x8
+- https://github.com/cthackers/adm-zip/security/advisories/GHSA-qgv3-gq6p-rjv5
+- https://github.com/DeviceFarmer/adbkit/security/advisories/GHSA-jmjx-ppr7-hhrg
+- https://github.com/advisories/GHSA-wh4r-fjr5-fj52
+- https://nodejs.org/en/blog/vulnerability/december-2026-security-releases
+- https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html
+- https://www.mozilla.org/en-US/security/advisories/mfsa2026-136/
 
-**Research and performance**
+**Research**
 - https://arxiv.org/abs/2610.22947
-- https://arxiv.org/abs/2607.15818
-- https://www.debugbear.com/blog/chrome-extensions-website-performance
-- https://github.com/yt-dlp/yt-dlp/issues/17799
+- https://arxiv.org/abs/2608.04274
+- https://arxiv.org/abs/2611.04291
+- https://arxiv.org/abs/2607.01460
 
 ## Open Questions
 
-None block prioritization. Decisions that wait on the maintainer (releases, store listings, signing keys, DeArrow permission) are in `Roadmap_Blocked.md`.
+None block prioritization. The release, the signed-in checks and the store listings wait on the maintainer and are tracked in `Roadmap_Blocked.md`.
