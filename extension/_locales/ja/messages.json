@@ -8436,6 +8436,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck - ダッシュボード"
   },
+  "siteAccessBadgeTitle": {
+    "message": "Astra Deck は YouTube で動作できません。クリックして許可してください。"
+  },
+  "siteAccessBannerDetail": {
+    "message": "ブラウザーが YouTube での Astra Deck の実行を許可していないため、YouTube では機能が使えません。"
+  },
+  "siteAccessBannerTitle": {
+    "message": "YouTube へのアクセスがオフです"
+  },
+  "siteAccessGrantAria": {
+    "message": "YouTube で Astra Deck を許可"
+  },
+  "siteAccessGrantBtn": {
+    "message": "許可"
+  },
+  "siteAccessGrantName": {
+    "message": "YouTube サイトへのアクセス"
+  },
+  "siteAccessGranted": {
+    "message": "Astra Deck が YouTube で再び動作できるようになりました。YouTube のタブを再読み込みしてください。"
+  },
   "sleepTimerAddFiveAria": {
     "message": "スリープタイマーに 5 分追加"
   },

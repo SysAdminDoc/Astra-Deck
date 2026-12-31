@@ -8436,6 +8436,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck - Pannello di controllo"
   },
+  "siteAccessBadgeTitle": {
+    "message": "Astra Deck non può funzionare su YouTube. Fai clic per consentirlo."
+  },
+  "siteAccessBannerDetail": {
+    "message": "Il browser non consente ad Astra Deck di funzionare su YouTube, quindi lì nessuna delle sue funzioni è attiva."
+  },
+  "siteAccessBannerTitle": {
+    "message": "Accesso a YouTube disattivato"
+  },
+  "siteAccessGrantAria": {
+    "message": "Consenti Astra Deck su YouTube"
+  },
+  "siteAccessGrantBtn": {
+    "message": "Consenti"
+  },
+  "siteAccessGrantName": {
+    "message": "accesso al sito YouTube"
+  },
+  "siteAccessGranted": {
+    "message": "Astra Deck può di nuovo funzionare su YouTube. Ricarica le schede di YouTube."
+  },
   "sleepTimerAddFiveAria": {
     "message": "Aggiungi 5 minuti al timer di spegnimento"
   },

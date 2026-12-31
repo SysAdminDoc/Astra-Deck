@@ -8436,6 +8436,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck: Dashboard"
   },
+  "siteAccessBadgeTitle": {
+    "message": "Astra Deck kann auf YouTube nicht laufen. Klicke, um es zu erlauben."
+  },
+  "siteAccessBannerDetail": {
+    "message": "Dein Browser lässt Astra Deck nicht auf YouTube laufen, deshalb funktioniert dort keine seiner Funktionen."
+  },
+  "siteAccessBannerTitle": {
+    "message": "YouTube-Zugriff ist aus"
+  },
+  "siteAccessGrantAria": {
+    "message": "Astra Deck auf YouTube erlauben"
+  },
+  "siteAccessGrantBtn": {
+    "message": "Erlauben"
+  },
+  "siteAccessGrantName": {
+    "message": "YouTube-Websitezugriff"
+  },
+  "siteAccessGranted": {
+    "message": "Astra Deck kann wieder auf YouTube laufen. Lade deine YouTube-Tabs neu."
+  },
   "sleepTimerAddFiveAria": {
     "message": "5 Minuten zum Sleeptimer hinzufügen"
   },

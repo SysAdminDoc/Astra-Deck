@@ -8436,6 +8436,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck - 대시보드"
   },
+  "siteAccessBadgeTitle": {
+    "message": "Astra Deck이 YouTube에서 실행될 수 없습니다. 클릭해서 허용하세요."
+  },
+  "siteAccessBannerDetail": {
+    "message": "브라우저가 YouTube에서 Astra Deck 실행을 허용하지 않아 YouTube에서는 기능이 작동하지 않습니다."
+  },
+  "siteAccessBannerTitle": {
+    "message": "YouTube 접근이 꺼져 있음"
+  },
+  "siteAccessGrantAria": {
+    "message": "YouTube에서 Astra Deck 허용"
+  },
+  "siteAccessGrantBtn": {
+    "message": "허용"
+  },
+  "siteAccessGrantName": {
+    "message": "YouTube 사이트 접근"
+  },
+  "siteAccessGranted": {
+    "message": "이제 Astra Deck이 YouTube에서 다시 실행됩니다. YouTube 탭을 새로고침하세요."
+  },
   "sleepTimerAddFiveAria": {
     "message": "취침 타이머에 5분 추가"
   },

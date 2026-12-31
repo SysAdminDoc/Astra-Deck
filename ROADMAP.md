@@ -4,16 +4,6 @@ Only incomplete, directly actionable work is kept here. Blocked work stays in `R
 
 ## Research-Driven Additions
 
-### Now (P1)
-
-- [ ] P1: Tell the user when youtube.com access is withheld
-  Why: a user who sets Astra's site access to "On click" or "On specific sites" gets an extension that does nothing on YouTube and never says why. Chrome is weighing On-Click as the default for every newly installed extension that asks for host access (chromestatus 5107498989256704, status Proposed, no milestone yet), which would make this the first run for every new Chrome install. Firefox users can already withhold or revoke host access in the add-ons manager.
-  Evidence: https://chromestatus.com/api/v0/features/5107498989256704 ("newly installed extensions requesting host permissions will default to Only when you click the extension"); https://developer.chrome.com/docs/extensions/reference/api/permissions (`permissions.request` "can also be used to request required permissions that were withheld by the user", and `permissions.addHostAccessRequest` from Chrome 133, which takes a `tabId` or `documentId`). In the code, `popup.js` reads `host_permissions` only to refuse revoking them (`getManifestRequiredHostPermissions`, used at `popup.js:1633`), and the only `permissions.contains` calls (`background.js:1858`, `core/optional-host-permissions.js:144`) cover optional AI and list origins.
-  Touches: `extension/background.js` (check `https://*.youtube.com/*` with `permissions.contains` at startup and on `permissions.onAdded` and `onRemoved`; on `tabs.onUpdated`, while access is withheld, call `addHostAccessRequest({ tabId, pattern: 'https://*.youtube.com/*' })` where it exists, since the manifest has no `tabs` permission and `tab.url` stays hidden), the first-run badge in `_handleFirstInstall` (`background.js:1114`) and `clearFirstRunPending` (`popup.js:3369`), which both write the same badge, `extension/popup.html` and `popup.js` (a banner beside `#optional-host-banner` with a Grant button that calls `permissions.request` from the click), `_locales/*/messages.json` in all 11 languages, and a unit test with stubbed `permissions`, `tabs` and `action` APIs.
-  Recommend: put the check in the background worker and give one function ownership of the badge, with withheld access ranked above the first-run dot, because opening the popup clears the first-run badge today and would wipe the warning with it. Show the same state as a popup banner. Feature-detect `addHostAccessRequest` and fall back to the badge alone. Run the check in Firefox too.
-  Acceptance: the unit test covers withheld at startup, granted later, revoked later, and the popup opened and closed without granting (the badge stays). Live, in Playwright's full Chromium with site access set to "On click" on `chrome://extensions`, the badge shows on a YouTube tab and the popup names the problem; setting access back to all sites clears the badge and a reload gets Astra's panel back. Chrome's own grant dialog can't be clicked from Playwright, so the Grant button's `permissions.request` call is covered by the unit test.
-  Complexity: M
-
 ### Next (P2)
 
 - [ ] P2: Tell ZIP installs when a newer release is out

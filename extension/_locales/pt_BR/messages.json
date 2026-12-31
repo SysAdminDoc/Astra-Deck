@@ -8436,6 +8436,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck - Painel"
   },
+  "siteAccessBadgeTitle": {
+    "message": "O Astra Deck não pode rodar no YouTube. Clique para permitir."
+  },
+  "siteAccessBannerDetail": {
+    "message": "Seu navegador não está deixando o Astra Deck rodar no YouTube, então nenhum recurso dele funciona lá."
+  },
+  "siteAccessBannerTitle": {
+    "message": "Acesso ao YouTube desativado"
+  },
+  "siteAccessGrantAria": {
+    "message": "Permitir o Astra Deck no YouTube"
+  },
+  "siteAccessGrantBtn": {
+    "message": "Permitir"
+  },
+  "siteAccessGrantName": {
+    "message": "acesso ao site do YouTube"
+  },
+  "siteAccessGranted": {
+    "message": "O Astra Deck pode rodar no YouTube de novo. Recarregue suas abas do YouTube."
+  },
   "sleepTimerAddFiveAria": {
     "message": "Adicionar 5 minutos ao timer de desligamento"
   },

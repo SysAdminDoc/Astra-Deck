@@ -1325,3 +1325,70 @@ test('showStatus sets politeness before the text that triggers the announcement'
     assert.ok(liveAt < textAt,
         'aria-live must be set before the text mutation that queues the announcement');
 });
+
+// Withheld YouTube access: background.js owns the '!' badge, so the popup's
+// first-run clear must leave it alone, and the Grant button must ask Chrome
+// for the same pattern the worker checks.
+function loadSiteAccessPopup({ granted = false, grantOnRequest = true } = {}) {
+    const vm = require('node:vm');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8');
+    const start = source.indexOf('const SITE_ACCESS_ORIGINS');
+    const end = source.indexOf('\nfunction registerOptionalHostPermissionListeners()', start);
+    const clearStart = source.indexOf('async function clearFirstRunPending()');
+    const clearEnd = source.indexOf('\n}\n', clearStart) + 3;
+    assert.ok(start > -1 && end > start && clearStart > -1, 'popup.js must define the site access block');
+
+    const state = { granted, badges: [], removed: [], requests: [], statuses: [] };
+    const permissions = {
+        contains: async () => state.granted,
+        request: async (payload) => { state.requests.push(Array.from(payload.origins)); state.granted = grantOnRequest; return grantOnRequest; }
+    };
+    const sandbox = {
+        console: { warn() {}, error() {} },
+        FIRST_RUN_PENDING_KEY: 'ytkit_first_run_pending',
+        ext: {
+            permissions,
+            storage: { local: { remove: async (keys) => { state.removed.push(...keys); } } },
+            action: { setBadgeText: async (details) => { state.badges.push(details.text); } }
+        },
+        callExtensionApi: (target, method, ...args) => target[method](...args),
+        storageGet: async () => ({ ytkit_first_run_pending: true }),
+        siteAccessBanner: { hidden: true },
+        siteAccessGrantBtn: { disabled: false, setAttribute() {}, removeAttribute() {} },
+        showStatus: (message, kind) => { state.statuses.push(kind); },
+        formatSettingWriteError: (name) => name,
+        t: (_key, fallback) => fallback
+    };
+    sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    vm.runInContext(source.slice(start, end) + '\n' + source.slice(clearStart, clearEnd)
+        + '\nglobalThis.__api = { refreshSiteAccessBanner, grantSiteAccess, clearFirstRunPending };', sandbox);
+    return { api: sandbox.__api, state, sandbox };
+}
+
+test('opening the popup with YouTube access withheld clears the welcome flag but keeps the warning badge', async () => {
+    const withheld = loadSiteAccessPopup({ granted: false });
+    await withheld.api.clearFirstRunPending();
+    assert.deepEqual(withheld.state.removed, ['ytkit_first_run_pending']);
+    assert.deepEqual(withheld.state.badges, [], 'the popup must not blank the worker\'s withheld-access badge');
+
+    const normal = loadSiteAccessPopup({ granted: true });
+    await normal.api.clearFirstRunPending();
+    assert.deepEqual(normal.state.badges, [''], 'with access granted the welcome dot still clears on open');
+});
+
+test('the site access Grant button requests the YouTube pattern and hides the banner once granted', async () => {
+    const { api, state, sandbox } = loadSiteAccessPopup({ granted: false });
+    assert.equal(await api.refreshSiteAccessBanner(), true);
+    assert.equal(sandbox.siteAccessBanner.hidden, false, 'withheld access must show the banner');
+
+    await api.grantSiteAccess();
+    assert.deepEqual(state.requests, [['https://*.youtube.com/*']]);
+    assert.deepEqual(state.statuses, ['success']);
+    assert.equal(sandbox.siteAccessBanner.hidden, true, 'a granted request must hide the banner');
+
+    const declined = loadSiteAccessPopup({ granted: false, grantOnRequest: false });
+    await declined.api.grantSiteAccess();
+    assert.deepEqual(declined.state.statuses, [], 'a dismissed prompt is not an error');
+    assert.equal(declined.sandbox.siteAccessBanner.hidden, false, 'the banner stays while access is still withheld');
+});

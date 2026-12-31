@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+- If you set Astra Deck's site access to "On click", or to a site list that leaves out YouTube, the toolbar icon now shows a "!" and the popup says why nothing is happening. Its Allow button asks the browser for access again. On Chrome 133 and later, YouTube tabs also offer Chrome's own access prompt. Nothing changes if YouTube access is already allowed.
+
 ### Fixed
 - The build tools no longer pull in `minimatch`, `adm-zip`, `node-forge` or `adbkit` releases with known advisories. Most of the 2026-12-24 to 2026-12-30 advisories were posted only on each project's own page, so `npm audit` didn't list them. None of these packages ship inside the extension or the userscript.
 

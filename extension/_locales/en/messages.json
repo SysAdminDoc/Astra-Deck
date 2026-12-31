@@ -8487,6 +8487,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck: Dashboard"
   },
+  "siteAccessBadgeTitle": {
+    "message": "Astra Deck can't run on YouTube. Click to allow it."
+  },
+  "siteAccessBannerDetail": {
+    "message": "Your browser isn't letting Astra Deck run on YouTube, so none of its features work there."
+  },
+  "siteAccessBannerTitle": {
+    "message": "YouTube access is off"
+  },
+  "siteAccessGrantAria": {
+    "message": "Allow Astra Deck on YouTube"
+  },
+  "siteAccessGrantBtn": {
+    "message": "Allow"
+  },
+  "siteAccessGrantName": {
+    "message": "YouTube site access"
+  },
+  "siteAccessGranted": {
+    "message": "Astra Deck can run on YouTube again. Reload your YouTube tabs."
+  },
   "sleepTimerAddFiveAria": {
     "message": "Add 5 minutes to sleep timer",
     "description": "Accessible name of the +5 button of the sleep timer chip"

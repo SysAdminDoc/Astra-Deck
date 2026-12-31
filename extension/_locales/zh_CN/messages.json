@@ -8436,6 +8436,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck - 仪表盘"
   },
+  "siteAccessBadgeTitle": {
+    "message": "Astra Deck 无法在 YouTube 上运行。点击以允许。"
+  },
+  "siteAccessBannerDetail": {
+    "message": "浏览器不允许 Astra Deck 在 YouTube 上运行，因此它的功能在那里都无法使用。"
+  },
+  "siteAccessBannerTitle": {
+    "message": "YouTube 访问已关闭"
+  },
+  "siteAccessGrantAria": {
+    "message": "允许 Astra Deck 在 YouTube 上运行"
+  },
+  "siteAccessGrantBtn": {
+    "message": "允许"
+  },
+  "siteAccessGrantName": {
+    "message": "YouTube 网站访问权限"
+  },
+  "siteAccessGranted": {
+    "message": "Astra Deck 现在可以在 YouTube 上运行了。请重新加载 YouTube 标签页。"
+  },
   "sleepTimerAddFiveAria": {
     "message": "为睡眠定时器增加 5 分钟"
   },

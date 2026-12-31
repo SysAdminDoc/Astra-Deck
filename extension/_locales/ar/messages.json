@@ -8436,6 +8436,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck - لوحة المعلومات"
   },
+  "siteAccessBadgeTitle": {
+    "message": "لا يمكن تشغيل Astra Deck على YouTube. انقر للسماح به."
+  },
+  "siteAccessBannerDetail": {
+    "message": "متصفحك لا يسمح بتشغيل Astra Deck على YouTube، لذلك لا تعمل أي من ميزاته هناك."
+  },
+  "siteAccessBannerTitle": {
+    "message": "الوصول إلى YouTube متوقف"
+  },
+  "siteAccessGrantAria": {
+    "message": "السماح بتشغيل Astra Deck على YouTube"
+  },
+  "siteAccessGrantBtn": {
+    "message": "سماح"
+  },
+  "siteAccessGrantName": {
+    "message": "الوصول إلى موقع YouTube"
+  },
+  "siteAccessGranted": {
+    "message": "يمكن تشغيل Astra Deck على YouTube مجددًا. أعد تحميل علامات تبويب YouTube."
+  },
   "sleepTimerAddFiveAria": {
     "message": "إضافة 5 دقائق إلى مؤقت النوم"
   },

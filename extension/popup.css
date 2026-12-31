@@ -1014,6 +1014,8 @@ body {
   line-height: 1.35;
 }
 .optional-host-banner[hidden] { display: none; }
+/* The site-access sentence is the whole message, so it wraps instead of truncating. */
+.site-access-banner .optional-host-detail { white-space: normal; }
 
 .optional-host-icon {
   display: inline-flex;

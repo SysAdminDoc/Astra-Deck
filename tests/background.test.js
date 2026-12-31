@@ -41,7 +41,9 @@ function loadBackground({
     apiNamespace = 'chrome',
     setTimeoutImpl = setTimeout,
     feedPublicKey = null,
-    settingsSchema = null
+    settingsSchema = null,
+    hostAccessRequestSupported = false,
+    openTabs = []
 } = {}) {
     let messageListener = null;
     let installedListener = null;
@@ -51,6 +53,9 @@ function loadBackground({
     // settings bag (onboarding sentinels and friends).
     const localState = {};
     const badgeCalls = [];
+    const permissionListeners = { added: [], removed: [] };
+    const tabUpdateListeners = new Set();
+    const hostAccessRequests = [];
     const dnrCalls = [];
     const alarmCalls = [];
     let alarmListener = null;
@@ -95,7 +100,11 @@ function loadBackground({
             }
         },
         tabs: {
-            query: async () => [],
+            query: async () => openTabs,
+            onUpdated: {
+                addListener(listener) { tabUpdateListeners.add(listener); },
+                removeListener(listener) { tabUpdateListeners.delete(listener); }
+            },
             sendMessage() {},
             create(...args) {
                 if (apiNamespace === 'browser' && args.length !== 1) {
@@ -125,7 +134,8 @@ function loadBackground({
         },
         action: {
             async setBadgeText(details) { badgeCalls.push({ method: 'setBadgeText', details }); },
-            async setBadgeBackgroundColor(details) { badgeCalls.push({ method: 'setBadgeBackgroundColor', details }); }
+            async setBadgeBackgroundColor(details) { badgeCalls.push({ method: 'setBadgeBackgroundColor', details }); },
+            async setTitle(details) { badgeCalls.push({ method: 'setTitle', details }); }
         },
         declarativeNetRequest: {
             getEnabledRulesets(callback) {
@@ -170,7 +180,12 @@ function loadBackground({
         },
         permissions: {
             contains: permissionsContainsImpl || ((_payload, callback) => callback(true)),
-            request: permissionsRequestImpl || ((_payload, callback) => callback(true))
+            request: permissionsRequestImpl || ((_payload, callback) => callback(true)),
+            onAdded: { addListener(listener) { permissionListeners.added.push(listener); } },
+            onRemoved: { addListener(listener) { permissionListeners.removed.push(listener); } },
+            ...(hostAccessRequestSupported ? {
+                async addHostAccessRequest(request) { hostAccessRequests.push(request); }
+            } : {})
         },
         cookies: {
             getAll: cookiesGetAllImpl || (async () => []),
@@ -276,6 +291,9 @@ function loadBackground({
         installedListener,
         getAlarmListener: () => alarmListener,
         badgeCalls,
+        permissionListeners,
+        tabUpdateListeners,
+        hostAccessRequests,
         dnrCalls,
         alarmCalls,
         getSession: () => sessionState,
@@ -1415,6 +1433,81 @@ test('a fresh install stages the onboarding sentinel and badges the action', asy
         'the badge must carry a colour so it is legible on both themes');
 });
 
+// ── Withheld YouTube site access ──
+
+// The worker checks its own youtube.com access at start; tests about the
+// fetch proxy's grant checks answer that probe and watch only their own calls.
+function isSiteAccessProbe(payload) {
+    return (payload?.origins || []).includes('https://*.youtube.com/*');
+}
+
+function siteAccessHarness({ granted = false, ...extra } = {}) {
+    const access = { granted };
+    const bg = loadBackground({
+        permissionsContainsImpl(payload, callback) {
+            const asksYouTube = (payload?.origins || []).includes('https://*.youtube.com/*');
+            callback(asksYouTube ? access.granted : true);
+        },
+        ...extra
+    });
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
+    const lastBadge = () => bg.badgeCalls.filter((call) => call.method === 'setBadgeText').at(-1)?.details.text;
+    return { bg, access, settle, lastBadge };
+}
+
+test('withheld YouTube access raises a warning badge that outranks and then restores the welcome dot', async () => {
+    const { bg, access, settle, lastBadge } = siteAccessHarness();
+    await settle();
+    assert.equal(lastBadge(), '!', 'a worker start with youtube.com withheld must badge the action');
+    assert.equal(bg.getSession().ytkit_site_access_withheld, true);
+    assert.ok(bg.badgeCalls.some((call) => call.method === 'setTitle' && /YouTube/.test(call.details.title)),
+        'the hover title must say what is wrong');
+
+    bg.installedListener({ reason: 'install' });
+    await settle();
+    assert.equal(bg.getLocal().ytkit_first_run_pending, true);
+    assert.equal(lastBadge(), '!', 'a fresh install must not paint the welcome dot over the warning');
+
+    access.granted = true;
+    for (const listener of bg.permissionListeners.added) listener({ origins: ['https://*.youtube.com/*'] });
+    await settle();
+    assert.equal(lastBadge(), '1', 'granting access brings back the pending welcome dot');
+    assert.equal(bg.getSession().ytkit_site_access_withheld, undefined);
+
+    access.granted = false;
+    for (const listener of bg.permissionListeners.removed) listener({ origins: ['https://*.youtube.com/*'] });
+    await settle();
+    assert.equal(lastBadge(), '!', 'withholding access again brings the warning back');
+});
+
+test('granted YouTube access leaves the badge and session alone at worker start', async () => {
+    const { bg, settle } = siteAccessHarness({ granted: true, hostAccessRequestSupported: true });
+    await settle();
+    assert.equal(bg.badgeCalls.length, 0, 'a normal start must not touch the badge');
+    assert.equal(bg.getSession().ytkit_site_access_withheld, undefined);
+    assert.equal(bg.tabUpdateListeners.size, 0, 'no tab watch without a reason for one');
+});
+
+test('while access is withheld each tab is offered Chrome\'s own access prompt, and the tab watch ends once access returns', async () => {
+    const { bg, access, settle } = siteAccessHarness({ hostAccessRequestSupported: true, openTabs: [{ id: 3 }, { id: 4 }] });
+    await settle();
+    assert.deepEqual(bg.hostAccessRequests.map((request) => request.tabId), [3, 4]);
+    assert.ok(bg.hostAccessRequests.every((request) => request.pattern === 'https://*.youtube.com/*'));
+    assert.equal(bg.tabUpdateListeners.size, 1, 'the tab watch only exists while access is withheld');
+
+    const [onUpdated] = bg.tabUpdateListeners;
+    onUpdated(7, { status: 'complete' });
+    onUpdated(7, { status: 'loading' });
+    await settle();
+    assert.deepEqual(bg.hostAccessRequests.map((request) => request.tabId), [3, 4, 7],
+        'a navigation re-offers the prompt, which Chrome drops on every cross-origin load');
+
+    access.granted = true;
+    for (const listener of bg.permissionListeners.added) listener({ origins: ['https://*.youtube.com/*'] });
+    await settle();
+    assert.equal(bg.tabUpdateListeners.size, 0);
+});
+
 test('a browser or extension update does not re-trigger onboarding', async () => {
     for (const reason of ['update', 'chrome_update', 'shared_module_update']) {
         const bg = loadBackground();
@@ -1542,7 +1635,8 @@ test('YouTube Music stays blocked even through the dynamic filter-list grant pat
     let fetchCalled = false;
     const { messageListener } = loadBackground({
         optionalHostPermissions: FILTER_LIST_DECLARED,
-        permissionsContainsImpl: (_payload, callback) => {
+        permissionsContainsImpl: (payload, callback) => {
+            if (isSiteAccessProbe(payload)) return callback(true);
             permissionChecked = true;
             callback(true);
         },
@@ -1658,7 +1752,8 @@ test('declaring the broad pattern does not make allowlisted origins require a gr
     let capturedUrl = null;
     const { messageListener } = loadBackground({
         optionalHostPermissions: FILTER_LIST_DECLARED,
-        permissionsContainsImpl: (_payload, callback) => {
+        permissionsContainsImpl: (payload, callback) => {
+            if (isSiteAccessProbe(payload)) return callback(true);
             containsCalled = true;
             callback(false);
         },
@@ -1733,6 +1828,7 @@ test('self-hosted Cobalt requires the configured host grant before any POST', as
         optionalHostPermissions: FILTER_LIST_DECLARED,
         initialSettings: COBALT_SETTINGS,
         permissionsContainsImpl: (payload, callback) => {
+            if (isSiteAccessProbe(payload)) return callback(true);
             checkedOrigins = Array.from(payload.origins || []);
             callback(false);
         },
@@ -1818,7 +1914,8 @@ test('generic EXT_FETCH cannot turn one dynamic grant into a POST proxy', async 
     let containsCalled = false;
     const { messageListener } = loadBackground({
         optionalHostPermissions: FILTER_LIST_DECLARED,
-        permissionsContainsImpl: (_payload, callback) => {
+        permissionsContainsImpl: (payload, callback) => {
+            if (isSiteAccessProbe(payload)) return callback(true);
             containsCalled = true;
             callback(true);
         },
@@ -1848,6 +1945,7 @@ test('dynamic GET redirects require an exact grant at every hop', async () => {
     const { messageListener } = loadBackground({
         optionalHostPermissions: FILTER_LIST_DECLARED,
         permissionsContainsImpl: (payload, callback) => {
+            if (isSiteAccessProbe(payload)) return callback(true);
             const origin = Array.from(payload.origins || [])[0];
             checked.push(origin);
             callback(origin === 'https://lists.example.com/*');

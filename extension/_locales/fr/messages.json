@@ -8436,6 +8436,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck - Tableau de bord"
   },
+  "siteAccessBadgeTitle": {
+    "message": "Astra Deck ne peut pas s’exécuter sur YouTube. Cliquez pour l’autoriser."
+  },
+  "siteAccessBannerDetail": {
+    "message": "Votre navigateur n’autorise pas Astra Deck sur YouTube, donc aucune de ses fonctions n’y marche."
+  },
+  "siteAccessBannerTitle": {
+    "message": "L’accès à YouTube est désactivé"
+  },
+  "siteAccessGrantAria": {
+    "message": "Autoriser Astra Deck sur YouTube"
+  },
+  "siteAccessGrantBtn": {
+    "message": "Autoriser"
+  },
+  "siteAccessGrantName": {
+    "message": "accès au site YouTube"
+  },
+  "siteAccessGranted": {
+    "message": "Astra Deck peut de nouveau s’exécuter sur YouTube. Rechargez vos onglets YouTube."
+  },
   "sleepTimerAddFiveAria": {
     "message": "Ajouter 5 minutes au minuteur"
   },

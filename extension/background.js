@@ -1108,6 +1108,10 @@ async function _handleFirstInstall(details) {
 
     await callExtensionApi(ext.storage.local, 'set', { [FIRST_RUN_PENDING_KEY]: true });
 
+    // Withheld site access outranks the welcome dot: with no access to
+    // YouTube, the welcome would only lead to a page where nothing runs.
+    if (await _syncSiteAccessBadge()) return true;
+
     // Badge the toolbar action so onboarding is discoverable without the user
     // having to guess that the icon is worth clicking. The popup clears it.
     try {
@@ -1118,6 +1122,128 @@ async function _handleFirstInstall(details) {
         // sentinel alone still surfaces the welcome card on first popup open.
     }
     return true;
+}
+
+// Withheld site access. Set to "On click" (or under Chrome's proposed On-Click
+// install default), the browser runs none of Astra's content scripts on
+// YouTube, and nothing used to say so. This function owns the toolbar badge
+// while access is withheld: "!" outranks the first-run dot, and when access
+// comes back the dot (or nothing) is restored. The session flag remembers that
+// the warning is up across service-worker restarts; popup.js reads it before
+// clearing the badge, so the key name is shared and pinned by a test.
+const SITE_ACCESS_ORIGINS = Object.freeze(['https://*.youtube.com/*']);
+const SITE_ACCESS_BADGE_TEXT = '!';
+const SITE_ACCESS_BADGE_KEY = 'ytkit_site_access_withheld';
+
+async function _youtubeAccessWithheld() {
+    try {
+        return !(await permissionsContainsOrigins(SITE_ACCESS_ORIGINS));
+    } catch (_) {
+        // reason: a browser without the permissions API can't withhold access either
+        return false;
+    }
+}
+
+async function _setActionTitle(title) {
+    if (typeof ext.action?.setTitle !== 'function') return;
+    try {
+        await callExtensionApi(ext.action, 'setTitle', { title });
+    } catch (_) {
+        // reason: the title is a hover hint; the badge carries the state
+    }
+}
+
+async function _syncSiteAccessBadge() {
+    const withheld = await _youtubeAccessWithheld();
+    let flagged = false;
+    try {
+        const stored = await callExtensionApi(ext.storage.session, 'get', SITE_ACCESS_BADGE_KEY);
+        flagged = stored?.[SITE_ACCESS_BADGE_KEY] === true;
+    } catch (_) {
+        // reason: without session storage the badge is simply re-set each time
+    }
+    _watchTabsForSiteAccess(withheld);
+    if (withheld) {
+        if (!flagged) {
+            try {
+                await callExtensionApi(ext.action, 'setBadgeText', { text: SITE_ACCESS_BADGE_TEXT });
+                await callExtensionApi(ext.action, 'setBadgeBackgroundColor', { color: '#f5a524' });
+            } catch (_) {
+                // reason: badge APIs vary by browser; the popup banner says the same thing
+            }
+            await _setActionTitle(ext.i18n?.getMessage?.('siteAccessBadgeTitle')
+                || "Astra Deck can't run on YouTube. Click to allow it.");
+            try {
+                await callExtensionApi(ext.storage.session, 'set', { [SITE_ACCESS_BADGE_KEY]: true });
+            } catch (_) {
+                // reason: see the read above
+            }
+        }
+        return true;
+    }
+    if (!flagged) return false;
+    let pending = false;
+    try {
+        const stored = await callExtensionApi(ext.storage.local, 'get', [FIRST_RUN_PENDING_KEY]);
+        pending = stored?.[FIRST_RUN_PENDING_KEY] === true;
+    } catch (_) {
+        // reason: an unreadable flag means no welcome dot, never a stuck warning
+    }
+    try {
+        await callExtensionApi(ext.action, 'setBadgeText', { text: pending ? FIRST_RUN_BADGE_TEXT : '' });
+        if (pending) await callExtensionApi(ext.action, 'setBadgeBackgroundColor', { color: '#ff4e45' });
+    } catch (_) {
+        // reason: badge APIs are cosmetic and vary by browser
+    }
+    await _setActionTitle(ext.runtime?.getManifest?.()?.action?.default_title || 'Astra Deck');
+    try {
+        await callExtensionApi(ext.storage.session, 'remove', SITE_ACCESS_BADGE_KEY);
+    } catch (_) {
+        // reason: see the read above
+    }
+    return false;
+}
+
+// Chrome 133+ can also show its own "allow on this site" prompt in a tab, but
+// only for a tab id, and the request resets on every cross-origin navigation.
+// Listening to every tab update would wake the worker on every page load in
+// the browser, so the listener exists only while access is withheld.
+function _requestSiteAccessOnTab(tabId) {
+    if (typeof ext.permissions?.addHostAccessRequest !== 'function' || !Number.isInteger(tabId)) return;
+    void callExtensionApi(ext.permissions, 'addHostAccessRequest', { tabId, pattern: SITE_ACCESS_ORIGINS[0] })
+        .catch(() => {
+            // reason: the tab may have closed or be a page the browser never offers access on
+        });
+}
+
+function _onTabUpdatedForSiteAccess(tabId, changeInfo) {
+    if (changeInfo?.status === 'loading') _requestSiteAccessOnTab(tabId);
+}
+
+let _siteAccessTabWatch = false;
+function _watchTabsForSiteAccess(withheld) {
+    const onUpdated = ext.tabs?.onUpdated;
+    if (typeof ext.permissions?.addHostAccessRequest !== 'function' || !onUpdated?.addListener) return;
+    if (withheld && !_siteAccessTabWatch) {
+        onUpdated.addListener(_onTabUpdatedForSiteAccess);
+        _siteAccessTabWatch = true;
+        void callExtensionApi(ext.tabs, 'query', {}).then((tabs) => {
+            for (const tab of Array.isArray(tabs) ? tabs : []) _requestSiteAccessOnTab(tab?.id);
+        }).catch(() => {
+            // reason: open tabs get the prompt on their next load instead
+        });
+    } else if (!withheld && _siteAccessTabWatch) {
+        onUpdated.removeListener?.(_onTabUpdatedForSiteAccess);
+        _siteAccessTabWatch = false;
+    }
+}
+
+for (const event of [ext.permissions?.onAdded, ext.permissions?.onRemoved]) {
+    event?.addListener?.(() => {
+        void _syncSiteAccessBadge().catch(() => {
+            void _recordSwLifecycle('site-access-sync-failed');
+        });
+    });
 }
 
 // Schema v12 moved the look defaults (#52). The first page load migrates a stored
@@ -1177,6 +1303,12 @@ if (ext.runtime?.onInstalled?.addListener) {
 // the signal that distinguishes "SW restarted between user actions"
 // from "SW was alive across the user's whole session."
 void _recordSwLifecycle('sw-start');
+
+// Every worker start re-reads site access, so a change the browser made
+// while the worker slept still reaches the badge.
+void _syncSiteAccessBadge().catch(() => {
+    void _recordSwLifecycle('site-access-sync-failed');
+});
 
 // Allowed origins for EXT_FETCH proxy — blocks SSRF to private networks.
 //

@@ -751,6 +751,8 @@ const whatsNewDismissBtn = $('#whats-new-dismiss');
 const optionalHostBanner = $('#optional-host-banner');
 const optionalHostBannerDetail = $('#optional-host-banner-detail');
 const optionalHostGrantBtn = $('#optional-host-grant-btn');
+const siteAccessBanner = $('#site-access-banner');
+const siteAccessGrantBtn = $('#site-access-grant-btn');
 
 // v4.47.0 NF21: dedicated storage keys outside SETTINGS_STORAGE_KEY so
 // settings export/import + Reset don't clobber them. _firstRunSeen is
@@ -1611,13 +1613,54 @@ async function refreshOptionalHostGrantState(options = {}) {
     return popupState._optionalHostGrantState;
 }
 
+// Withheld site access. background.js owns the toolbar badge for this; the
+// popup only shows the banner and asks for access from the click, because
+// permissions.request needs the user's gesture.
+const SITE_ACCESS_ORIGINS = Object.freeze(['https://*.youtube.com/*']);
+
+async function youtubeAccessWithheld() {
+    try {
+        return !(await callExtensionApi(ext?.permissions, 'contains', { origins: SITE_ACCESS_ORIGINS }));
+    } catch (_) {
+        // reason: a browser without the permissions API can't withhold access either
+        return false;
+    }
+}
+
+async function refreshSiteAccessBanner() {
+    const withheld = await youtubeAccessWithheld();
+    if (siteAccessBanner) siteAccessBanner.hidden = !withheld;
+    return withheld;
+}
+
+async function grantSiteAccess() {
+    if (!siteAccessGrantBtn) return;
+    siteAccessGrantBtn.disabled = true;
+    siteAccessGrantBtn.setAttribute('aria-busy', 'true');
+    try {
+        const granted = await callExtensionApi(ext?.permissions, 'request', { origins: SITE_ACCESS_ORIGINS });
+        if (granted) {
+            showStatus(t('siteAccessGranted', 'Astra Deck can run on YouTube again. Reload your YouTube tabs.'), 'success', 4200);
+        }
+    } catch (error) {
+        console.warn('[Astra Deck popup] Site access request failed:', error);
+        showStatus(formatSettingWriteError(t('siteAccessGrantName', 'YouTube site access'), error), 'error', 5200);
+    } finally {
+        siteAccessGrantBtn.removeAttribute('aria-busy');
+        siteAccessGrantBtn.disabled = false;
+        await refreshSiteAccessBanner();
+    }
+}
+
 function registerOptionalHostPermissionListeners() {
     const helper = createOptionalHostPermissionHelper();
     if (!helper) return;
     helper.onAdded(() => {
+        void refreshSiteAccessBanner();
         void refreshOptionalHostGrantState().finally(() => renderDataFlowPanel());
     });
     helper.onRemoved(() => {
+        void refreshSiteAccessBanner();
         void refreshOptionalHostGrantState({ notify: true }).finally(() => renderDataFlowPanel());
     });
 }
@@ -3365,6 +3408,9 @@ async function clearFirstRunPending() {
         // open; it must never block the onboarding surfaces above.
         console.warn('[Astra Deck popup] first-run pending clear failed:', err);
     }
+    // While YouTube access is withheld the badge is background.js's warning,
+    // not the welcome dot, so it stays until access comes back.
+    if (await youtubeAccessWithheld()) return;
     try {
         await callExtensionApi(ext?.action, 'setBadgeText', { text: '' });
     } catch (_) {
@@ -5388,6 +5434,7 @@ function installWheelScrolling() {
     // failures fall through to hidden surfaces so the popup never
     // blocks on either.
     void renderFirstRunSurfaces();
+    void refreshSiteAccessBanner();
 
     // v4.29.0: restore the persisted schema-overview expanded set BEFORE
     // the first render so the user sees their open categories on open.
@@ -5701,6 +5748,9 @@ function installWheelScrolling() {
     }
     if (optionalHostGrantBtn) {
         optionalHostGrantBtn.addEventListener('click', () => { void grantMissingOptionalHostPermissions(); });
+    }
+    if (siteAccessGrantBtn) {
+        siteAccessGrantBtn.addEventListener('click', () => { void grantSiteAccess(); });
     }
     if (aiCredentialProvider) {
         aiCredentialProvider.addEventListener('change', renderAiCredentialStatus);

@@ -8436,6 +8436,27 @@
   "sidepanelDocTitle": {
     "message": "Astra Deck: панель мониторинга"
   },
+  "siteAccessBadgeTitle": {
+    "message": "Astra Deck не может работать на YouTube. Нажмите, чтобы разрешить."
+  },
+  "siteAccessBannerDetail": {
+    "message": "Браузер не разрешает Astra Deck работать на YouTube, поэтому там не работает ни одна из его функций."
+  },
+  "siteAccessBannerTitle": {
+    "message": "Доступ к YouTube выключен"
+  },
+  "siteAccessGrantAria": {
+    "message": "Разрешить Astra Deck на YouTube"
+  },
+  "siteAccessGrantBtn": {
+    "message": "Разрешить"
+  },
+  "siteAccessGrantName": {
+    "message": "доступ к сайту YouTube"
+  },
+  "siteAccessGranted": {
+    "message": "Astra Deck снова может работать на YouTube. Перезагрузите вкладки YouTube."
+  },
   "sleepTimerAddFiveAria": {
     "message": "Добавить 5 минут к таймеру сна"
   },
