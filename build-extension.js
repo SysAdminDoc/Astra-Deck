@@ -20,7 +20,7 @@ const {
     extractDefaultsFromSource,
     extractSettingsVersionFromSource
 } = require('./scripts/catalog-utils');
-const { patchManifestForFirefox } = require('./scripts/manifest-patch');
+const { patchManifestForFirefox, FIREFOX_AUTO_UPDATE_PROFILE } = require('./scripts/manifest-patch');
 const { withSelectorPackBundle } = require('./scripts/generate-runtime-bootstrap');
 const { COMPANION_PORT_CATALOGUE } = require('./scripts/companion-port-catalogue');
 const { buildDefaultsFromSchema } = require('./extension/core/settings-schema');
@@ -213,6 +213,9 @@ const IS_CLI = require.main === module;
 const args = IS_CLI ? process.argv.slice(2) : [];
 const INCLUDE_USERSCRIPT = args.includes('--with-userscript');
 const SKIP_CRX = args.includes('--no-crx') || process.env.ASTRA_SKIP_CRX === '1';
+// Adds a store-safe Firefox package for a listed AMO upload, with no
+// update_url and its own "-amo" name so it can't pass for the self-hosted XPI.
+const AMO_LISTED = args.includes('--amo-listed') || (IS_CLI && process.env.ASTRA_AMO_LISTED === '1');
 const bumpIndex = args.indexOf('--bump');
 const profileIndex = args.indexOf('--profile');
 const crxKeyIndex = args.indexOf('--crx-key');
@@ -891,11 +894,11 @@ function applyChromeManifestKey(chromeManifest, profile, publicKey = CHROME_MANI
     return chromeManifest;
 }
 
-function patchStagedManifest(stageDir, profile, browser) {
+function patchStagedManifest(stageDir, profile, browser, options = {}) {
     const manifestPath = path.join(stageDir, 'manifest.json');
     const stagedManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     patchManifestForBuildProfile(stagedManifest, profile, browser);
-    if (browser === 'firefox') patchManifestForFirefox(stagedManifest, profile);
+    if (browser === 'firefox') patchManifestForFirefox(stagedManifest, profile, options);
     else applyChromeManifestKey(stagedManifest, profile);
     fs.writeFileSync(manifestPath, JSON.stringify(stagedManifest, null, 2) + '\n', 'utf8');
     patchStagedRuntimeGraph(stageDir, profile);
@@ -1062,11 +1065,13 @@ async function build() {
     console.log('\nAll artifacts built for v' + version + ' (' + SELECTED_BUILD_PROFILES.join(', ') + ')');
 }
 
-async function buildProfileArtifacts(profile, crxSigningConfig = resolveCrxSigningConfig({ releaseBuild: false })) {
+async function buildProfileArtifacts(profile, crxSigningConfig = resolveCrxSigningConfig({ releaseBuild: false }), options = {}) {
+    const amoListed = options.amoListed ?? AMO_LISTED;
     // Wrap each profile build in try/finally so an exception mid-flight cannot
     // leave orphan staging directories behind in `build/` that confuse the next run.
     const chromeStageDir = path.join(BUILD_DIR, profile + '-chrome-stage');
     let firefoxStageDir = null;
+    let amoStageDir = null;
     try {
         copyDir(EXT_DIR, chromeStageDir);
         patchStagedManifest(chromeStageDir, profile, 'chrome');
@@ -1127,6 +1132,19 @@ async function buildProfileArtifacts(profile, crxSigningConfig = resolveCrxSigni
         const firefoxXpiPath = path.join(BUILD_DIR, firefoxXpiName);
         fs.copyFileSync(firefoxZipPath, firefoxXpiPath);
         console.log(profile + ' Firefox XPI: build/' + firefoxXpiName + ' (' + formatSize(firefoxXpiPath) + ' KB)');
+
+        if (amoListed && normalizeBuildProfile(profile) === FIREFOX_AUTO_UPDATE_PROFILE) {
+            amoStageDir = path.join(BUILD_DIR, profile + '-firefox-amo-stage');
+            copyDir(EXT_DIR, amoStageDir);
+            patchStagedManifest(amoStageDir, profile, 'firefox', { listedAmo: true });
+            const amoZipName = getArtifactBaseName(profile, 'firefox-amo') + '.zip';
+            try {
+                const size = createZip(amoStageDir, path.join(BUILD_DIR, amoZipName));
+                console.log(profile + ' Firefox listed AMO ZIP (no update_url): build/' + amoZipName + ' (' + size + ' KB)');
+            } catch (e) {
+                throw new Error(profile + ' Firefox listed AMO ZIP failed: ' + e.message);
+            }
+        }
     } finally {
         if (chromeStageDir && fs.existsSync(chromeStageDir)) {
             // reason: staging cleanup is best-effort. A locked or
@@ -1137,6 +1155,10 @@ async function buildProfileArtifacts(profile, crxSigningConfig = resolveCrxSigni
         if (firefoxStageDir && fs.existsSync(firefoxStageDir)) {
             // reason: same as the Chrome stage above -- best-effort cleanup.
             try { fs.rmSync(firefoxStageDir, { recursive: true, force: true }); } catch (_) { /* reason: see above */ }
+        }
+        if (amoStageDir && fs.existsSync(amoStageDir)) {
+            // reason: same as the Chrome stage above -- best-effort cleanup.
+            try { fs.rmSync(amoStageDir, { recursive: true, force: true }); } catch (_) { /* reason: see above */ }
         }
     }
 }

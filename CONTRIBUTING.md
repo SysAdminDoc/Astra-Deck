@@ -226,6 +226,10 @@ node build-extension.js --with-userscript --no-crx   # The build on its own
 - `astra-deck-store-safe-firefox-v*.zip` + `.xpi`
 - `astra-deck-github-full-chrome-v*.zip` + `.crx` (AI, local companion, optional self-hosted Cobalt)
 - `astra-deck-github-full-firefox-v*.zip` + `.xpi`
+- `astra-deck-store-safe-firefox-amo-v*.zip`, only with `--amo-listed` (or
+  `ASTRA_AMO_LISTED=1`). It's the store-safe Firefox package without the
+  self-hosted `update_url`, the one to upload as a listed AMO version. Never
+  attach it to a GitHub release, since installs from it wouldn't update.
 - `ytkit-v*.user.js` (with `--with-userscript` / `npm run build:userscript`)
 - `astra-deck-npm-sbom.cdx.json`, `release-manifest.json`, and `SHA256SUMS`
 - `release-readiness/release-readiness.json` and

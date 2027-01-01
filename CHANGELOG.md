@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Changed
+- The build can now make the Firefox package for a listed addons.mozilla.org upload. Run it with `--amo-listed` (or `ASTRA_AMO_LISTED=1`) and it adds `astra-deck-store-safe-firefox-amo-v*.zip`, which leaves out the self-hosted update URL as Mozilla asks. Builds without the flag don't change.
+
 ## [4.121.0] (2027-01-01)
 
 ### Added

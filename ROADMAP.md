@@ -115,13 +115,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: on a channel page the control offers the channel feed and `feeds/videos.xml?playlist_id=UULF<id>`. A live fetch of the second returns entries with no Shorts. A test builds both URLs.
   Complexity: S
 
-- [ ] P2: A build flag for a listed AMO upload that leaves out `update_url`
-  Why: the store-safe Firefox manifest always carries the GitHub `update_url`, and a listed AMO upload has to go without it.
-  Evidence: `scripts/manifest-patch.js:51`; Mozilla's guide on listing a self-distributed add-on says to upload the listed version "without the update_url".
-  Touches: `scripts/manifest-patch.js`, `build-extension.js`, the manifest tests.
-  Acceptance: a flag on the store-safe Firefox build writes a manifest with no `update_url`. Default builds are unchanged, and a test checks both manifests.
-  Complexity: S
-
 - [ ] P2: Move the Violentmonkey smoke fixture to 2.50.0
   Why: the userscript manager smoke installs Violentmonkey 2.47.0, three releases behind what AMO serves.
   Evidence: `scripts/userscript-manager-fixtures.json:8`; AMO's version list (2.50.0, 2026-10-26); the 2.50.7 beta (2026-12-20) scopes `GM_cookie` to the script's domains.

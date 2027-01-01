@@ -31,6 +31,21 @@ test('Firefox patch wires the stable update URL only to the store-safe channel',
     patchManifestForFirefox(full, 'github-full');
     assert.equal(full.browser_specific_settings.gecko.id, FIREFOX_EXTENSION_ID);
     assert.equal(full.browser_specific_settings.gecko.update_url, undefined);
+
+    // The listed AMO copy is the store-safe manifest minus the self-hosted URL.
+    const listed = { background: { service_worker: 'background.js' }, permissions: [] };
+    patchManifestForFirefox(listed, FIREFOX_AUTO_UPDATE_PROFILE, { listedAmo: true });
+    assert.equal(Object.hasOwn(listed.browser_specific_settings.gecko, 'update_url'), false);
+    const { update_url: _selfHosted, ...storeSafeWithoutUrl } = storeSafe.browser_specific_settings.gecko;
+    assert.deepEqual(listed.browser_specific_settings.gecko, storeSafeWithoutUrl);
+});
+
+test('the listed AMO package is opt-in and gets its own name', () => {
+    const { getArtifactBaseName } = require('../build-extension');
+    assert.equal(getArtifactBaseName('store-safe', 'firefox-amo', '4.121.0'), 'astra-deck-store-safe-firefox-amo-v4.121.0');
+    const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'build-extension.js'), 'utf8');
+    assert.match(source, /const AMO_LISTED = args\.includes\('--amo-listed'\) \|\| \(IS_CLI && process\.env\.ASTRA_AMO_LISTED === '1'\);/);
+    assert.match(source, /patchStagedManifest\(amoStageDir, profile, 'firefox', \{ listedAmo: true \}\)/);
 });
 
 test('updates.json links the signed XPI and uses the SHA256SUMS hash format', () => {

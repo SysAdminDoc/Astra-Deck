@@ -39,9 +39,11 @@ const FIREFOX_SIDEBAR_ACTION = Object.freeze({
 });
 
 // Mutates and returns `ffManifest`. Caller is responsible for writing
-// the result back to disk.
-function patchManifestForFirefox(ffManifest, profile = FIREFOX_AUTO_UPDATE_PROFILE) {
-    const autoUpdate = profile === FIREFOX_AUTO_UPDATE_PROFILE;
+// the result back to disk. `listedAmo` is for the copy uploaded as a listed
+// AMO version: Mozilla updates those itself and wants them uploaded "without
+// the update_url", so that copy leaves the self-hosted URL out.
+function patchManifestForFirefox(ffManifest, profile = FIREFOX_AUTO_UPDATE_PROFILE, options = {}) {
+    const autoUpdate = profile === FIREFOX_AUTO_UPDATE_PROFILE && options.listedAmo !== true;
     const dataCollectionPermissions = getFirefoxDataCollectionPermissionsForProfile(profile);
     ffManifest.browser_specific_settings = {
         gecko: {
