@@ -39,7 +39,7 @@
 
   <g filter="url(#shadow)">
     <rect x="48" y="228" width="740" height="470" rx="20" fill="#091522" stroke="#ff5148" stroke-opacity="0.56"/>
-    <image href="../outputs/astra-deck-command-deck-dark-v9.png" xlink:href="../outputs/astra-deck-command-deck-dark-v9.png" x="58" y="238" width="720" height="450" preserveAspectRatio="xMidYMid slice" clip-path="url(#commandClip)"/>
+    <image href="../outputs/astra-deck-command-deck-dark-v10.png" xlink:href="../outputs/astra-deck-command-deck-dark-v10.png" x="58" y="238" width="720" height="450" preserveAspectRatio="xMidYMid slice" clip-path="url(#commandClip)"/>
   </g>
 
   <g filter="url(#shadow)">
