@@ -397,7 +397,7 @@
                     html:not([dark]) .ytkit-sub-group-dialog{background:rgba(15,23,42,0.28);}
                     html:not([dark]) .ytkit-sub-group-dialog__input{background:#fff;border-color:rgba(15,23,42,0.2);color:var(--yt-spec-text-primary,#0f0f0f);}
                     html:not([dark]) .ytkit-sub-group-dialog__button--primary{background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f);}
-                    html:not([dark]) .ytkit-sub-toolbar select:focus-visible,html:not([dark]) .ytkit-sub-toolbar button:focus-visible,html:not([dark]) .ytkit-sub-group-chip:focus-visible,html:not([dark]) .ytkit-sub-digest-close:focus-visible,html:not([dark]) .ytkit-sub-digest-row button:focus-visible,html:not([dark]) .ytkit-sub-group-dialog__card button:focus-visible,html:not([dark]) .ytkit-sub-group-dialog__card input:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #6d28d9;}
+                    html:not([dark]) .ytkit-sub-toolbar select:focus-visible,html:not([dark]) .ytkit-sub-toolbar button:focus-visible,html:not([dark]) .ytkit-sub-group-chip:focus-visible,html:not([dark]) .ytkit-sub-digest-close:focus-visible,html:not([dark]) .ytkit-sub-digest-row button:focus-visible,html:not([dark]) .ytkit-sub-group-dialog__card button:focus-visible,html:not([dark]) .ytkit-sub-group-dialog__card input:focus-visible,html:not([dark]) .ytkit-sub-health-row button:focus-visible,html:not([dark]) .ytkit-sub-health-actions button:focus-visible,html:not([dark]) .ytkit-sub-members-close:focus-visible,html:not([dark]) .ytkit-sub-members-row input:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #6d28d9;}
                 `, 'subscription-groups', true);
             },
 

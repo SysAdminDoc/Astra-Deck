@@ -27258,8 +27258,6 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytkit-sb-profile-state[data-source="channel"]{color:#fed7aa;font-weight:600;}
                     .ytkit-sb-profile-reset{display:block;margin:6px auto 0;min-height:28px;padding:3px 10px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;background:transparent;color:#cbd5e1;font:11px/1.2 system-ui;cursor:pointer;}
                     .ytkit-sb-profile-reset:hover{background:rgba(255,255,255,0.08);}
-                    html:not([dark]) .ytkit-sb-channel-chip{background:#ecfdf5;color:#065f46;border-color:#6ee7b7;}
-                    html:not([dark]) .ytkit-sb-channel-chip:hover{background:#d1fae5;}
                     html:not([dark]) .ytkit-sb-channel-chip[data-has-override="true"]{background:#fff7ed!important;color:#9a3412!important;border-color:#fed7aa!important;}
                     html:not([dark]) .ytkit-sb-profile-panel{background:#fff;border-color:rgba(0,0,0,0.14);box-shadow:0 12px 32px rgba(15,23,42,0.2);color:#0f172a;}
                     html:not([dark]) .ytkit-sb-profile-panel-title,html:not([dark]) .ytkit-sb-profile-state{color:#475569;}
@@ -46139,6 +46137,11 @@ html:not([dark]) .ytkit-sb-channel-chip {
     color: #166534 !important;
     border-color: #bbf7d0 !important;
     background: #f0fdf4 !important;
+}
+
+/* The forced light background above also beat the chip's own :hover. */
+html:not([dark]) .ytkit-sb-channel-chip:not([data-has-override="true"]):hover {
+    background: #dcfce7 !important;
 }
 
 /* Keep the panel selector groups short enough for the source scanner's
