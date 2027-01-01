@@ -609,6 +609,9 @@
                 error: { code: 'COBALT_REQUEST_UNAVAILABLE', message: 'Self-hosted Cobalt requests are unavailable.' }
             }),
             requestNativeDownloaderToken = async () => ({ token: null, error: 'Native messaging unavailable' }),
+            // Firefox's optional data grant for the saved format and quality.
+            // Only a Firefox build declares it; everything else has nothing to ask.
+            readDownloadChoicesGrant = async () => ({ required: false, granted: true }),
             getExtensionRuntimeId = () => '',
             browserCookies = {},
             getProfileExportMode = () => 'safe-store',
@@ -2710,15 +2713,44 @@
             return heading ? heading.slice(0, 300) : '';
         }
 
+        async function downloadChoicesGranted() {
+            try {
+                return (await readDownloadChoicesGrant())?.granted === true;
+            } catch (_) {
+                // reason: with no answer the grant is unknown, so the saved choices stay in the browser
+                return false;
+            }
+        }
+
+        let _downloadChoicesNoticeShown = false;
+
         async function _mediaDLSendDownload(videoUrl, audioOnly, token, opts = {}) {
             DebugManager.log('MediaDL', `Sending download: ${videoUrl} (audio=${audioOnly})`);
             const s = appState?.settings;
             const payload = {
                 url: videoUrl,
-                audioOnly: !!audioOnly,
-                quality: s?.downloadQuality || 'best',
-                format: opts.format || (audioOnly ? (s?.downloadAudioFormat || 'mp3') : (s?.downloadVideoFormat || 'mp4'))
+                audioOnly: !!audioOnly
             };
+            // Firefox counts the saved Quality and Format settings as settings
+            // data, an optional category, so they stay here until the user
+            // grants it from the toolbar popup and the companion uses its own
+            // defaults meanwhile. A format the click itself names (Download
+            // Audio (MP3)) is the request, like audioOnly, so it still goes.
+            if (await downloadChoicesGranted()) {
+                payload.quality = s?.downloadQuality || 'best';
+                payload.format = opts.format || (audioOnly ? (s?.downloadAudioFormat || 'mp3') : (s?.downloadVideoFormat || 'mp4'));
+            } else {
+                if (opts.format) payload.format = opts.format;
+                const savedChoices = (s?.downloadQuality && s.downloadQuality !== 'best')
+                    || (!opts.format && audioOnly && s?.downloadAudioFormat && s.downloadAudioFormat !== 'mp3')
+                    || (!opts.format && !audioOnly && s?.downloadVideoFormat && s.downloadVideoFormat !== 'mp4');
+                if (savedChoices && !_downloadChoicesNoticeShown) {
+                    _downloadChoicesNoticeShown = true;
+                    showToast(t('downloadChoicesGrantNeeded',
+                        'Your saved download format and quality stay on this device until you turn on Send download settings in the toolbar popup.'),
+                    '#f59e0b', { duration: 6 });
+                }
+            }
             if (opts.outputDir) payload.outputDir = opts.outputDir;
             if (opts.section) payload.section = opts.section;
             if (Array.isArray(opts.playlistItems)) payload.playlistItems = opts.playlistItems;

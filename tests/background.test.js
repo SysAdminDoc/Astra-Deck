@@ -43,7 +43,8 @@ function loadBackground({
     feedPublicKey = null,
     settingsSchema = null,
     hostAccessRequestSupported = false,
-    openTabs = []
+    openTabs = [],
+    manifestExtra = {}
 } = {}) {
     let messageListener = null;
     let installedListener = null;
@@ -116,7 +117,7 @@ function loadBackground({
         runtime: {
             id: 'astra-test-extension',
             lastError: null,
-            getManifest: () => ({ optional_host_permissions: optionalHostPermissions }),
+            getManifest: () => ({ optional_host_permissions: optionalHostPermissions, ...manifestExtra }),
             getURL: (file) => `chrome-extension://astra-test-extension/${file}`,
             openOptionsPage: async () => {},
             onMessage: {
@@ -2446,6 +2447,45 @@ test('offline startup serves a usable signed cache and marks an old one stale', 
     assert.equal(stale.expiresAt, feedEnvelope.readFeedEnvelope(text).expiresAt, 'a stale answer says when the copy runs out');
     await new Promise((resolve) => setTimeout(resolve, 50));
     assert.equal(bg.getLocal()[FEED_CACHE].text, text, 'the failed refresh keeps the copy');
+});
+
+// --- Firefox's optional grant for the saved download format and quality ---
+
+test('the download settings grant is read only where the manifest declares it, and an unreadable grant is a no', async () => {
+    const firefoxManifest = {
+        browser_specific_settings: {
+            gecko: { data_collection_permissions: { required: ['authenticationInfo'], optional: ['technicalAndInteraction'] } }
+        }
+    };
+    const asked = [];
+    // The worker checks site access on its own at startup; count only data asks.
+    const answer = (granted) => (payload, callback) => {
+        if (payload?.data_collection) asked.push(payload);
+        callback(payload?.data_collection ? granted : true);
+    };
+    // The reply is built inside the worker's context; compare a plain copy.
+    const ask = async (bg) => JSON.parse(JSON.stringify(
+        await dispatchMessage(bg.messageListener, { type: 'YTKIT_DOWNLOAD_CHOICES_GRANT' })
+    ));
+
+    const chromeBuild = loadBackground({ permissionsContainsImpl: answer(false) });
+    assert.deepEqual(await ask(chromeBuild), { ok: true, required: false, granted: true });
+    assert.equal(asked.length, 0, 'a build without the category never asks the browser');
+
+    const off = loadBackground({ manifestExtra: firefoxManifest, permissionsContainsImpl: answer(false) });
+    assert.deepEqual(await ask(off), { ok: true, required: true, granted: false });
+    assert.deepEqual(JSON.parse(JSON.stringify(asked.at(-1))), { data_collection: ['technicalAndInteraction'] });
+
+    const on = loadBackground({ manifestExtra: firefoxManifest, permissionsContainsImpl: answer(true) });
+    assert.deepEqual(await ask(on), { ok: true, required: true, granted: true });
+
+    const broken = loadBackground({
+        manifestExtra: firefoxManifest,
+        permissionsContainsImpl: () => { throw new Error('data_collection is not a permission here'); }
+    });
+    const reply = await ask(broken);
+    assert.equal(reply.granted, false);
+    assert.equal(reply.ok, false);
 });
 
 // --- Sender-origin policy (v4.88.3) -------------------------------------

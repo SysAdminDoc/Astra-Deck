@@ -74,7 +74,7 @@ downloader module and no cookie or native-messaging permission.
 
 | Destination | Data sent | When |
 | --- | --- | --- |
-| Astra Downloader (`127.0.0.1:9751-9851`) | Download request metadata, selected format/quality, health/history requests, and the minimum YouTube sign-in cookie set described below. | Only for explicit local downloader actions or enabled download panels; cookies require a fresh registered native-host proof. |
+| Astra Downloader (`127.0.0.1:9751-9851`) | Download request metadata, selected format/quality (on Firefox, only after the optional data grant), health/history requests, and the minimum YouTube sign-in cookie set described below. | Only for explicit local downloader actions or enabled download panels; cookies require a fresh registered native-host proof. |
 
 GitHub-full builds can additionally contact these destinations when the user
 explicitly chooses the broader profile and enables the relevant feature:
@@ -169,8 +169,12 @@ these required data categories for the core YouTube workflow:
 The companion-capable `store-safe` and `github-full` profiles additionally
 declare `authenticationInfo` as required because an explicit authenticated
 download can hand YouTube cookies to Astra Downloader. They declare
-`technicalAndInteraction` as optional because an explicit companion action can
-send the user's selected download format and quality outside the browser. Astra
+`technicalAndInteraction` as optional because the download format and quality
+you save are extension settings data. Astra Deck sends those two settings to
+Astra Downloader only after you turn on Send download settings in the toolbar
+popup, which asks Firefox for that category. Until then a download carries the
+video address and title (plus the format a menu item names, such as Download
+Audio (MP3)), and Astra Downloader picks MP4 or MP3 at the best quality. Astra
 Deck does not transmit telemetry, product metrics, crash reports, or diagnostic
 bundles automatically.
 

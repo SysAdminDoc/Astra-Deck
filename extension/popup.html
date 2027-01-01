@@ -155,6 +155,18 @@
               data-i18n="siteAccessGrantBtn">Allow</button>
     </aside>
 
+    <!-- Firefox only: the optional data grant for the saved download format
+         and quality. popup.js shows it when the manifest declares the
+         category, and the click itself calls permissions.request. -->
+    <label class="optional-host-banner download-choices-banner" id="download-choices-banner" hidden for="download-choices-toggle">
+      <span class="optional-host-copy">
+        <strong class="optional-host-title" id="download-choices-title" data-i18n="downloadChoicesGrantTitle">Send download settings</strong>
+        <span class="optional-host-detail" id="download-choices-detail" data-i18n="downloadChoicesGrantDetail">Firefox asks before Astra Downloader gets the format and quality you saved. While this is off, downloads use MP4 or MP3 at the best quality.</span>
+      </span>
+      <input type="checkbox" role="switch" class="download-choices-toggle" id="download-choices-toggle"
+             aria-labelledby="download-choices-title" aria-describedby="download-choices-detail">
+    </label>
+
     <aside class="optional-host-banner" id="optional-host-banner" hidden role="status" aria-live="polite">
       <span class="optional-host-icon" aria-hidden="true">!</span>
       <span class="optional-host-copy">

@@ -498,6 +498,7 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				error: { code: 'COBALT_REQUEST_UNAVAILABLE', message: 'Self-hosted Cobalt requests are unavailable.' }
 			}),
 			requestNativeDownloaderToken = async () => ({ token: null, error: 'Native messaging unavailable' }),
+			readDownloadChoicesGrant = async () => ({ required: false, granted: true }),
 			getExtensionRuntimeId = () => '',
 			browserCookies = {},
 			getProfileExportMode = () => 'safe-store',
@@ -2150,15 +2151,36 @@ __astraDeckRegistry["features/download-ui/index.js"] = function (globalThis, sel
 				: '';
 			return heading ? heading.slice(0, 300) : '';
 		}
+		async function downloadChoicesGranted() {
+			try {
+				return (await readDownloadChoicesGrant())?.granted === true;
+			} catch (_) {
+				return false;
+			}
+		}
+		let _downloadChoicesNoticeShown = false;
 		async function _mediaDLSendDownload(videoUrl, audioOnly, token, opts = {}) {
 			DebugManager.log('MediaDL', `Sending download: ${videoUrl} (audio=${audioOnly})`);
 			const s = appState?.settings;
 			const payload = {
 				url: videoUrl,
-				audioOnly: !!audioOnly,
-				quality: s?.downloadQuality || 'best',
-				format: opts.format || (audioOnly ? (s?.downloadAudioFormat || 'mp3') : (s?.downloadVideoFormat || 'mp4'))
+				audioOnly: !!audioOnly
 			};
+			if (await downloadChoicesGranted()) {
+				payload.quality = s?.downloadQuality || 'best';
+				payload.format = opts.format || (audioOnly ? (s?.downloadAudioFormat || 'mp3') : (s?.downloadVideoFormat || 'mp4'));
+			} else {
+				if (opts.format) payload.format = opts.format;
+				const savedChoices = (s?.downloadQuality && s.downloadQuality !== 'best')
+					|| (!opts.format && audioOnly && s?.downloadAudioFormat && s.downloadAudioFormat !== 'mp3')
+					|| (!opts.format && !audioOnly && s?.downloadVideoFormat && s.downloadVideoFormat !== 'mp4');
+				if (savedChoices && !_downloadChoicesNoticeShown) {
+					_downloadChoicesNoticeShown = true;
+					showToast(t('downloadChoicesGrantNeeded',
+						'Your saved download format and quality stay on this device until you turn on Send download settings in the toolbar popup.'),
+					'#f59e0b', { duration: 6 });
+				}
+			}
 			if (opts.outputDir) payload.outputDir = opts.outputDir;
 			if (opts.section) payload.section = opts.section;
 			if (Array.isArray(opts.playlistItems)) payload.playlistItems = opts.playlistItems;

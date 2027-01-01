@@ -25385,6 +25385,34 @@ function isYouTubeSenderOrigin(sender) {
 		|| hostname === 'youtu.be';
 }
 const BUNDLED_LOCALES = new Set(['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'pt_BR', 'ru', 'zh_CN']);
+const DOWNLOAD_CHOICES_DATA_CATEGORY = 'technicalAndInteraction';
+function declaresOptionalDataCategory(category) {
+	try {
+		const optional = ext.runtime.getManifest()?.browser_specific_settings?.gecko
+			?.data_collection_permissions?.optional;
+		return Array.isArray(optional) && optional.includes(category);
+	} catch (_) {
+		return false;
+	}
+}
+async function readDownloadChoicesGrant() {
+	if (!declaresOptionalDataCategory(DOWNLOAD_CHOICES_DATA_CATEGORY)) {
+		return { ok: true, required: false, granted: true };
+	}
+	try {
+		const granted = await callExtensionApi(ext.permissions, 'contains', {
+			data_collection: [DOWNLOAD_CHOICES_DATA_CATEGORY]
+		});
+		return { ok: true, required: true, granted: granted === true };
+	} catch (error) {
+		return {
+			ok: false,
+			required: true,
+			granted: false,
+			error: error?.message || 'The data collection grant could not be read.'
+		};
+	}
+}
 function senderOriginAllowed(type, sender) {
 	if (!PRIVILEGED_SENDER_ORIGINS[type]) return true;
 	return isYouTubeSenderOrigin(sender);
@@ -25632,6 +25660,10 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 				error: error?.message || 'Optional host permission request failed.'
 			});
 		});
+		return true;
+	}
+	if (msg.type === 'YTKIT_DOWNLOAD_CHOICES_GRANT') {
+		readDownloadChoicesGrant().then(sendResponse);
 		return true;
 	}
 	if (msg.type === 'OPEN_URL') {

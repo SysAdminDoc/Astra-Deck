@@ -12544,5 +12544,20 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "Regel für {selector} anwenden"
+  },
+  "downloadChoicesGrantDenied": {
+    "message": "Nicht erlaubt. Downloads behalten das Standardformat und die Standardqualität."
+  },
+  "downloadChoicesGrantDetail": {
+    "message": "Firefox fragt, bevor Astra Downloader dein gespeichertes Format und deine Qualität erhält. Solange das aus ist, laden Downloads als MP4 oder MP3 in bester Qualität."
+  },
+  "downloadChoicesGrantNeeded": {
+    "message": "Dein gespeichertes Download-Format und deine Qualität bleiben auf diesem Gerät, bis du im Symbolleisten-Popup „Download-Einstellungen senden“ einschaltest."
+  },
+  "downloadChoicesGrantOn": {
+    "message": "Astra Downloader erhält jetzt dein gespeichertes Format und deine Qualität."
+  },
+  "downloadChoicesGrantTitle": {
+    "message": "Download-Einstellungen senden"
   }
 }

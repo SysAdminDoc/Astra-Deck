@@ -2494,6 +2494,44 @@ function isYouTubeSenderOrigin(sender) {
 
 const BUNDLED_LOCALES = new Set(['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'pt_BR', 'ru', 'zh_CN']);
 
+// Firefox files the saved download format and quality under the optional
+// technicalAndInteraction data category (extension settings data). Content
+// scripts have no permissions API, so the downloader asks here before it sends
+// those two settings. A build that doesn't declare the category (Chrome, Edge,
+// the chromium-store Firefox artifact) has nothing to grant. Never rejects: an
+// unreadable grant answers "not granted", so the settings stay in the browser.
+const DOWNLOAD_CHOICES_DATA_CATEGORY = 'technicalAndInteraction';
+
+function declaresOptionalDataCategory(category) {
+    try {
+        const optional = ext.runtime.getManifest()?.browser_specific_settings?.gecko
+            ?.data_collection_permissions?.optional;
+        return Array.isArray(optional) && optional.includes(category);
+    } catch (_) {
+        // reason: a manifest that can't be read declares nothing to grant
+        return false;
+    }
+}
+
+async function readDownloadChoicesGrant() {
+    if (!declaresOptionalDataCategory(DOWNLOAD_CHOICES_DATA_CATEGORY)) {
+        return { ok: true, required: false, granted: true };
+    }
+    try {
+        const granted = await callExtensionApi(ext.permissions, 'contains', {
+            data_collection: [DOWNLOAD_CHOICES_DATA_CATEGORY]
+        });
+        return { ok: true, required: true, granted: granted === true };
+    } catch (error) {
+        return {
+            ok: false,
+            required: true,
+            granted: false,
+            error: error?.message || 'The data collection grant could not be read.'
+        };
+    }
+}
+
 function senderOriginAllowed(type, sender) {
     if (!PRIVILEGED_SENDER_ORIGINS[type]) return true;
     return isYouTubeSenderOrigin(sender);
@@ -2784,6 +2822,11 @@ ext.runtime.onMessage.addListener((msg, sender, sendResponse) => {
                 error: error?.message || 'Optional host permission request failed.'
             });
         });
+        return true;
+    }
+
+    if (msg.type === 'YTKIT_DOWNLOAD_CHOICES_GRANT') {
+        readDownloadChoicesGrant().then(sendResponse);
         return true;
     }
 

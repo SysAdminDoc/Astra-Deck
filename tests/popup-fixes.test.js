@@ -1468,3 +1468,77 @@ test('the update notice stays hidden for store installs, current builds and eith
     }
     assert.equal(await loadReleaseNotice({ installType: 'sideload' }).api.refreshReleaseNotice(), '4.200.0');
 });
+
+// Firefox's optional data grant for the saved download format and quality.
+function loadDownloadChoicesSwitch({ declares = true, granted = false, allow = true } = {}) {
+    const vm = require('node:vm');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup.js'), 'utf8');
+    const start = source.indexOf('// Firefox asks before the saved download format and quality go to Astra');
+    const end = source.indexOf('\nfunction registerOptionalHostPermissionListeners()', start);
+    assert.ok(start > -1 && end > start, 'popup.js must define the download settings switch');
+    const state = { granted, calls: [], statuses: [] };
+    const manifest = declares
+        ? { browser_specific_settings: { gecko: { data_collection_permissions: { optional: ['technicalAndInteraction'] } } } }
+        : {};
+    const sandbox = {
+        Object,
+        Array,
+        console: { warn() {} },
+        ext: {
+            runtime: { getManifest: () => manifest },
+            permissions: {
+                contains: async () => state.granted,
+                request: async (payload) => {
+                    state.calls.push(['request', JSON.parse(JSON.stringify(payload))]);
+                    if (allow) state.granted = true;
+                    return allow;
+                },
+                remove: async (payload) => {
+                    state.calls.push(['remove', JSON.parse(JSON.stringify(payload))]);
+                    state.granted = false;
+                    return true;
+                }
+            }
+        },
+        callExtensionApi: (target, method, ...args) => target[method](...args),
+        downloadChoicesBanner: { hidden: true },
+        downloadChoicesToggle: { checked: false, disabled: false },
+        showStatus: (message, tone) => state.statuses.push(tone),
+        formatSettingWriteError: (name) => name,
+        t: (_key, fallback) => fallback
+    };
+    sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    vm.runInContext(source.slice(start, end)
+        + '\nglobalThis.__api = { refreshDownloadChoicesGrant, changeDownloadChoicesGrant };', sandbox);
+    return { api: sandbox.__api, state, sandbox };
+}
+
+test('the download settings switch shows only on a build that declares the grant, and its click asks Firefox', async () => {
+    const chromium = loadDownloadChoicesSwitch({ declares: false });
+    await chromium.api.refreshDownloadChoicesGrant();
+    assert.equal(chromium.sandbox.downloadChoicesBanner.hidden, true);
+
+    const { api, state, sandbox } = loadDownloadChoicesSwitch();
+    assert.equal(await api.refreshDownloadChoicesGrant(), false);
+    assert.equal(sandbox.downloadChoicesBanner.hidden, false);
+    assert.equal(sandbox.downloadChoicesToggle.checked, false);
+
+    sandbox.downloadChoicesToggle.checked = true;
+    await api.changeDownloadChoicesGrant();
+    assert.deepEqual(state.calls.at(-1), ['request', { data_collection: ['technicalAndInteraction'] }]);
+    assert.equal(sandbox.downloadChoicesToggle.checked, true);
+    assert.equal(sandbox.downloadChoicesToggle.disabled, false);
+    assert.deepEqual(state.statuses, ['success']);
+
+    sandbox.downloadChoicesToggle.checked = false;
+    await api.changeDownloadChoicesGrant();
+    assert.deepEqual(state.calls.at(-1), ['remove', { data_collection: ['technicalAndInteraction'] }]);
+    assert.equal(sandbox.downloadChoicesToggle.checked, false);
+
+    const declined = loadDownloadChoicesSwitch({ allow: false });
+    declined.sandbox.downloadChoicesToggle.checked = true;
+    await declined.api.changeDownloadChoicesGrant();
+    assert.equal(declined.sandbox.downloadChoicesToggle.checked, false, 'a declined prompt leaves the switch off');
+    assert.deepEqual(declined.state.statuses, ['error']);
+});

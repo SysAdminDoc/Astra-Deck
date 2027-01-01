@@ -475,6 +475,26 @@
         });
     }
 
+    // Firefox's optional data grant for the saved download format and quality.
+    // Only a Firefox build declares the category, so Chrome, Edge and the
+    // userscript keep sending those settings without a round trip that could fail.
+    async function readDownloadChoicesGrant() {
+        let optional = null;
+        try {
+            optional = typeof chrome !== 'undefined'
+                ? chrome.runtime?.getManifest?.()?.browser_specific_settings?.gecko
+                    ?.data_collection_permissions?.optional
+                : null;
+        } catch (_) {
+            // reason: an invalidated context has no manifest; the download then reports the context error itself
+            optional = null;
+        }
+        if (!Array.isArray(optional) || !optional.includes('technicalAndInteraction')) {
+            return { required: false, granted: true };
+        }
+        return sendRuntimeMessage({ type: 'YTKIT_DOWNLOAD_CHOICES_GRANT' });
+    }
+
     function openExternalUrl(url, options = {}) {
         const active = options.active !== false;
         return new Promise((resolve, reject) => {
@@ -6925,6 +6945,7 @@ const STORAGE_KEYS = Object.freeze({
         triggerDownload,
         requestCobaltDownload: () => sendRuntimeMessage({ type: 'YTKIT_COBALT_REQUEST' }),
         requestNativeDownloaderToken,
+        readDownloadChoicesGrant,
         getExtensionRuntimeId: () => (
             typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id
                 ? String(chrome.runtime.id)

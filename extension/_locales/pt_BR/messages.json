@@ -12544,5 +12544,20 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "Aplicar a regra de {selector}"
+  },
+  "downloadChoicesGrantDenied": {
+    "message": "Não permitido. Os downloads mantêm o formato e a qualidade padrão."
+  },
+  "downloadChoicesGrantDetail": {
+    "message": "O Firefox pede permissão antes de o Astra Downloader receber o formato e a qualidade que você salvou. Enquanto estiver desligado, os downloads usam MP4 ou MP3 na melhor qualidade."
+  },
+  "downloadChoicesGrantNeeded": {
+    "message": "O formato e a qualidade de download que você salvou ficam neste dispositivo até você ativar \"Enviar configurações de download\" no pop-up da barra de ferramentas."
+  },
+  "downloadChoicesGrantOn": {
+    "message": "O Astra Downloader agora recebe o formato e a qualidade que você salvou."
+  },
+  "downloadChoicesGrantTitle": {
+    "message": "Enviar configurações de download"
   }
 }

@@ -757,6 +757,8 @@ const optionalHostBannerDetail = $('#optional-host-banner-detail');
 const optionalHostGrantBtn = $('#optional-host-grant-btn');
 const siteAccessBanner = $('#site-access-banner');
 const siteAccessGrantBtn = $('#site-access-grant-btn');
+const downloadChoicesBanner = $('#download-choices-banner');
+const downloadChoicesToggle = $('#download-choices-toggle');
 
 // v4.47.0 NF21: dedicated storage keys outside SETTINGS_STORAGE_KEY so
 // settings export/import + Reset don't clobber them. _firstRunSeen is
@@ -1656,15 +1658,75 @@ async function grantSiteAccess() {
     }
 }
 
+// Firefox asks before the saved download format and quality go to Astra
+// Downloader (the optional technicalAndInteraction data category). Only a build
+// whose manifest declares the category shows the switch, and
+// permissions.request must run inside the click that asked for it.
+const DOWNLOAD_CHOICES_DATA = Object.freeze({ data_collection: Object.freeze(['technicalAndInteraction']) });
+
+function declaresDownloadChoicesCategory() {
+    try {
+        const optional = ext?.runtime?.getManifest?.()?.browser_specific_settings?.gecko
+            ?.data_collection_permissions?.optional;
+        return Array.isArray(optional) && optional.includes('technicalAndInteraction');
+    } catch (_) {
+        // reason: a manifest that can't be read declares nothing to grant
+        return false;
+    }
+}
+
+async function refreshDownloadChoicesGrant() {
+    if (!downloadChoicesBanner || !downloadChoicesToggle) return false;
+    if (!declaresDownloadChoicesCategory()) {
+        downloadChoicesBanner.hidden = true;
+        return false;
+    }
+    let granted = false;
+    try {
+        granted = await callExtensionApi(ext?.permissions, 'contains', DOWNLOAD_CHOICES_DATA) === true;
+    } catch (_) {
+        // reason: an unreadable grant shows as off, which is what the downloader sends
+        granted = false;
+    }
+    downloadChoicesToggle.checked = granted;
+    downloadChoicesBanner.hidden = false;
+    return granted;
+}
+
+async function changeDownloadChoicesGrant() {
+    if (!downloadChoicesToggle) return;
+    const wanted = downloadChoicesToggle.checked;
+    downloadChoicesToggle.disabled = true;
+    try {
+        if (wanted) {
+            const granted = await callExtensionApi(ext?.permissions, 'request', DOWNLOAD_CHOICES_DATA);
+            showStatus(granted
+                ? t('downloadChoicesGrantOn', 'Astra Downloader now gets your saved format and quality.')
+                : t('downloadChoicesGrantDenied', 'Not allowed. Downloads keep the default format and quality.'),
+            granted ? 'success' : 'error', 4200);
+        } else {
+            await callExtensionApi(ext?.permissions, 'remove', DOWNLOAD_CHOICES_DATA);
+        }
+    } catch (error) {
+        console.warn('[Astra Deck popup] Download settings grant change failed:', error);
+        showStatus(formatSettingWriteError(t('downloadChoicesGrantTitle', 'Send download settings'), error), 'error', 5200);
+    } finally {
+        downloadChoicesToggle.disabled = false;
+        await refreshDownloadChoicesGrant();
+    }
+}
+
 function registerOptionalHostPermissionListeners() {
     const helper = createOptionalHostPermissionHelper();
     if (!helper) return;
     helper.onAdded(() => {
         void refreshSiteAccessBanner();
+        void refreshDownloadChoicesGrant();
         void refreshOptionalHostGrantState().finally(() => renderDataFlowPanel());
     });
     helper.onRemoved(() => {
         void refreshSiteAccessBanner();
+        void refreshDownloadChoicesGrant();
         void refreshOptionalHostGrantState({ notify: true }).finally(() => renderDataFlowPanel());
     });
 }
@@ -5506,6 +5568,7 @@ function installWheelScrolling() {
     // blocks on either.
     void renderFirstRunSurfaces();
     void refreshSiteAccessBanner();
+    void refreshDownloadChoicesGrant();
     void refreshReleaseNotice();
 
     // v4.29.0: restore the persisted schema-overview expanded set BEFORE
@@ -5824,6 +5887,9 @@ function installWheelScrolling() {
     }
     if (siteAccessGrantBtn) {
         siteAccessGrantBtn.addEventListener('click', () => { void grantSiteAccess(); });
+    }
+    if (downloadChoicesToggle) {
+        downloadChoicesToggle.addEventListener('change', () => { void changeDownloadChoicesGrant(); });
     }
     if (aiCredentialProvider) {
         aiCredentialProvider.addEventListener('change', renderAiCredentialStatus);

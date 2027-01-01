@@ -12544,5 +12544,20 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "تطبيق القاعدة الخاصة بـ {selector}"
+  },
+  "downloadChoicesGrantDenied": {
+    "message": "لم يُمنح الإذن، لذا تبقى التنزيلات بالصيغة والجودة الافتراضيتين."
+  },
+  "downloadChoicesGrantDetail": {
+    "message": "يطلب Firefox إذنك قبل أن يحصل Astra Downloader على الصيغة والجودة اللتين حفظتهما. عند إيقاف هذا الخيار، تُنزَّل الملفات بصيغة MP4 أو MP3 وبأفضل جودة."
+  },
+  "downloadChoicesGrantNeeded": {
+    "message": "تبقى صيغة التنزيل وجودته المحفوظتان على هذا الجهاز حتى تفعّل «إرسال إعدادات التنزيل» في النافذة المنبثقة لشريط الأدوات."
+  },
+  "downloadChoicesGrantOn": {
+    "message": "أصبح Astra Downloader يحصل على الصيغة والجودة المحفوظتين."
+  },
+  "downloadChoicesGrantTitle": {
+    "message": "إرسال إعدادات التنزيل"
   }
 }

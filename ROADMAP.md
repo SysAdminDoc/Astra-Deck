@@ -10,15 +10,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P2
 
-- [ ] P2: Read Firefox's optional data grant before sending download settings to Astra Downloader
-  Why: the download format and quality are extension settings data, which Mozilla files under the optional `technicalAndInteraction` category. The downloader sends them without reading the grant, and Auto Download on Visit sends them with no click at all.
-  Evidence: Mozilla's consent page (updated 2026-10-18) lists "extension usage and settings data" under `technicalAndInteraction`, says that category can't be required, and has optional data asked for with `permissions.request()` "in a user-activated event handler". `extension/core/data-flow.js:177-181` already requires `browsingActivity`, `websiteContent` and `websiteActivity` in every artifact, and the companion entry requires `authenticationInfo` (`:154-157`), so the video URL, title and cookies are declared. `extension/features/download-ui/index.js:2716-2720` adds `quality` and `format`, `extension/ytkit.js:27046` calls `ytKitDownload` on page load for Auto Download on Visit, and no file reads `permissions.getAll().data_collection`.
-  Touches: `_mediaDLSendDownload` in `extension/features/download-ui/index.js`, the grant read in `extension/background.js`, the download settings in the popup (an extension page, since content scripts have no `permissions` API), `tests/hardening-security-and-runtime.test.js`, `docs/privacy-policy.md`.
-  Acceptance: on Firefox with the grant off, a download from the button or from Auto Download on Visit sends the URL and title without `format` and `quality`, and the companion uses its own defaults. The popup's download settings carry a switch whose click calls `permissions.request({ data_collection: ['technicalAndInteraction'] })`. With the grant on, the payload is what it is today. Chrome and Edge don't change. Tests cover grant on, grant off and the automatic path.
-  Complexity: M
-  Recommend: send without the two settings until the grant is on, because downloads keep working for everyone and only people who changed the defaults need to opt in. The risk is someone who set MP3 getting the companion's default until they turn the switch on; the popup says so next to it. If that's not acceptable, ask for the grant from the popup the first time a format or quality is changed there.
-  Priority: P2 rather than P1, because the categories that carry the URL, title and cookies are already declared and the AMO listing this matters most for waits in `Roadmap_Blocked.md`.
-
 - [ ] P2: Leave creator-styled caption tracks alone when Subtitle Styling is on
   Why: Subtitle Styling forces color, background and position on every caption with `!important`, so a creator's colored or placed captions lose their layout.
   Evidence: `extension/features/subtitles/index.js:82-93`; SmartTube #4625 (15 reactions) asks for exactly these tracks to keep their styles.

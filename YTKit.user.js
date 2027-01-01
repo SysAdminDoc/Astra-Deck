@@ -4715,7 +4715,12 @@ const ASTRA_DECK_BUILD = {
 		"zapRuleDuplicate": "A rule for that element already exists.",
 		"zapRuleRemove": "Remove",
 		"zapRuleRemoveAriaTpl": "Remove the rule for {selector}",
-		"zapRuleToggleAriaTpl": "Apply the rule for {selector}"
+		"zapRuleToggleAriaTpl": "Apply the rule for {selector}",
+		"downloadChoicesGrantDenied": "Not allowed. Downloads keep the default format and quality.",
+		"downloadChoicesGrantDetail": "Firefox asks before Astra Downloader gets the format and quality you saved. While this is off, downloads use MP4 or MP3 at the best quality.",
+		"downloadChoicesGrantNeeded": "Your saved download format and quality stay on this device until you turn on Send download settings in the toolbar popup.",
+		"downloadChoicesGrantOn": "Astra Downloader now gets your saved format and quality.",
+		"downloadChoicesGrantTitle": "Send download settings"
 	}
 };
 

@@ -12544,5 +12544,20 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "{selector} のルールを適用"
+  },
+  "downloadChoicesGrantDenied": {
+    "message": "許可されませんでした。ダウンロードは既定の形式と画質のままです。"
+  },
+  "downloadChoicesGrantDetail": {
+    "message": "保存した形式と画質を Astra Downloader に渡す前に、Firefox が許可を求めます。オフの間は MP4 または MP3、最高画質でダウンロードします。"
+  },
+  "downloadChoicesGrantNeeded": {
+    "message": "保存したダウンロード形式と画質は、ツールバーのポップアップで「ダウンロード設定を送信」をオンにするまでこのデバイスに残ります。"
+  },
+  "downloadChoicesGrantOn": {
+    "message": "保存した形式と画質を Astra Downloader に渡すようになりました。"
+  },
+  "downloadChoicesGrantTitle": {
+    "message": "ダウンロード設定を送信"
   }
 }

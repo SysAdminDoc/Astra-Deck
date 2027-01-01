@@ -1017,6 +1017,23 @@ body {
 .optional-host-banner[hidden] { display: none; }
 /* The site-access sentence is the whole message, so it wraps instead of truncating. */
 .site-access-banner .optional-host-detail { white-space: normal; }
+/* The download-choices row is a switch, not a warning: copy plus a checkbox. */
+.download-choices-banner {
+  grid-template-columns: minmax(0, 1fr) auto;
+  cursor: pointer;
+}
+.download-choices-banner .optional-host-detail { white-space: normal; }
+.download-choices-toggle {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--astra-amber-300);
+  cursor: pointer;
+}
+.download-choices-toggle:focus-visible {
+  outline: 2px solid var(--astra-amber-300);
+  outline-offset: 2px;
+}
 
 .optional-host-icon {
   display: inline-flex;

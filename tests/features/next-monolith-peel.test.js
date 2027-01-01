@@ -306,6 +306,57 @@ test('downloadUI never requests cookies for a legacy-health token', async () => 
     assert.equal(JSON.stringify(diagnostics).includes('legacy-health-secret'), false);
 });
 
+test('downloadUI keeps the saved format and quality in the browser until Firefox grants them', async () => {
+    const { mod } = loadFeatureModule(
+        '../../extension/features/download-ui/index.js',
+        'createDownloadUIFeature'
+    );
+    const settings = { downloadQuality: '1080', downloadVideoFormat: 'mkv', downloadAudioFormat: 'opus' };
+    const send = async (grant, audioOnly, opts) => {
+        const bodies = [];
+        const toasts = [];
+        const result = mod.createDownloadUIFeature({
+            appState: { settings },
+            readDownloadChoicesGrant: grant,
+            extensionFetchJson: async (details) => {
+                if (String(details.url).endsWith('/download')) bodies.push(JSON.parse(details.data));
+                return { response: { status: 202, responseText: '{}' }, data: { error: 'fixture' } };
+            },
+            // Only the grant notice counts; the fixture's error reply raises its own toast.
+            showToast: (message) => { if (/toolbar popup/.test(message)) toasts.push(message); },
+            DebugManager: { log() {} }
+        });
+        result.MediaDLManager._tokenSource = 'legacy-health';
+        // Auto Download on Visit and the button both end in this call.
+        await result._mediaDLSendDownload('https://www.youtube.com/watch?v=abcdefghijk', audioOnly, 'token', opts);
+        assert.equal(bodies.length, 1);
+        return { body: bodies[0], toasts };
+    };
+
+    const granted = await send(async () => ({ required: true, granted: true }), false);
+    assert.equal(granted.body.quality, '1080');
+    assert.equal(granted.body.format, 'mkv');
+    assert.equal(granted.toasts.length, 0);
+
+    const withheld = await send(async () => ({ required: true, granted: false }), false);
+    assert.equal(Object.hasOwn(withheld.body, 'quality'), false);
+    assert.equal(Object.hasOwn(withheld.body, 'format'), false);
+    assert.equal(withheld.body.url, 'https://www.youtube.com/watch?v=abcdefghijk');
+    assert.equal(withheld.toasts.length, 1, 'a changed setting that stays home says so once');
+
+    // A menu item that names its format is the request itself, like audioOnly.
+    const named = await send(async () => ({ required: true, granted: false }), true, { format: 'mp3' });
+    assert.equal(named.body.format, 'mp3');
+    assert.equal(named.body.audioOnly, true);
+    assert.equal(Object.hasOwn(named.body, 'quality'), false);
+
+    const unanswered = await send(async () => { throw new Error('Extension context invalidated.'); }, false);
+    assert.equal(Object.hasOwn(unanswered.body, 'format'), false, 'no answer means no grant');
+
+    const chromium = await send(undefined, true);
+    assert.equal(chromium.body.format, 'opus', 'a build with nothing to grant sends the saved settings as before');
+});
+
 test('downloadUI uses a fresh native capability and discloses the first cookie-bearing handoff once', async () => {
     const { mod } = loadFeatureModule(
         '../../extension/features/download-ui/index.js',

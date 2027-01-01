@@ -12544,5 +12544,20 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "应用 {selector} 的规则"
+  },
+  "downloadChoicesGrantDenied": {
+    "message": "未获允许。下载继续使用默认格式和画质。"
+  },
+  "downloadChoicesGrantDetail": {
+    "message": "在 Astra Downloader 获取你保存的格式和画质之前，Firefox 会先征求你的同意。关闭时，下载使用 MP4 或 MP3 和最佳画质。"
+  },
+  "downloadChoicesGrantNeeded": {
+    "message": "你保存的下载格式和画质会留在本设备上，直到你在工具栏弹出窗口中打开“发送下载设置”。"
+  },
+  "downloadChoicesGrantOn": {
+    "message": "Astra Downloader 现在会获取你保存的格式和画质。"
+  },
+  "downloadChoicesGrantTitle": {
+    "message": "发送下载设置"
   }
 }

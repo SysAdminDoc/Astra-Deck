@@ -12544,5 +12544,20 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "{selector} 규칙 적용"
+  },
+  "downloadChoicesGrantDenied": {
+    "message": "허용되지 않았습니다. 다운로드는 기본 형식과 화질을 유지합니다."
+  },
+  "downloadChoicesGrantDetail": {
+    "message": "저장한 형식과 화질을 Astra Downloader에 보내기 전에 Firefox가 허락을 구합니다. 꺼져 있으면 MP4 또는 MP3, 최고 화질로 다운로드합니다."
+  },
+  "downloadChoicesGrantNeeded": {
+    "message": "저장한 다운로드 형식과 화질은 도구 모음 팝업에서 '다운로드 설정 보내기'를 켤 때까지 이 기기에만 남습니다."
+  },
+  "downloadChoicesGrantOn": {
+    "message": "이제 Astra Downloader가 저장한 형식과 화질을 받습니다."
+  },
+  "downloadChoicesGrantTitle": {
+    "message": "다운로드 설정 보내기"
   }
 }

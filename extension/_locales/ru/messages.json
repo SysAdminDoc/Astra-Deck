@@ -12544,5 +12544,20 @@
   },
   "zapRuleToggleAriaTpl": {
     "message": "Применить правило для {selector}"
+  },
+  "downloadChoicesGrantDenied": {
+    "message": "Не разрешено. Загрузки используют формат и качество по умолчанию."
+  },
+  "downloadChoicesGrantDetail": {
+    "message": "Firefox спрашивает разрешения, прежде чем Astra Downloader получит сохранённые формат и качество. Пока это выключено, загрузки идут в MP4 или MP3 в лучшем качестве."
+  },
+  "downloadChoicesGrantNeeded": {
+    "message": "Сохранённые формат и качество загрузки остаются на этом устройстве, пока вы не включите «Отправлять настройки загрузки» во всплывающем окне панели инструментов."
+  },
+  "downloadChoicesGrantOn": {
+    "message": "Теперь Astra Downloader получает сохранённые формат и качество."
+  },
+  "downloadChoicesGrantTitle": {
+    "message": "Отправлять настройки загрузки"
   }
 }
