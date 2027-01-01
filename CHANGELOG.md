@@ -8,7 +8,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ### Fixed
 - The SponsorBlock channel chip under a video's channel name now darkens when you hover it in YouTube's light theme. Its light colors used to hide the hover.
-- The keyboard focus rings in Subscription Groups and the Digital Wellbeing prompts were faint see-through outlines that were hard to spot. They're solid colors now. In light theme, the buttons in the channel health list and the member picker's checkboxes and close button also get the light ring instead of the dark one.
+- The keyboard focus rings in Subscription Groups and the Digital Wellbeing prompts were faint see-through outlines that were hard to spot. They're solid colors now. In light theme, the buttons in the channel health list and the member picker's checkboxes and close button also get the light ring instead of the dark one. The SponsorBlock channel chip, its skip profile menu and the button on the ad-blocker warning card had pale blue focus outlines in light theme that barely showed against white. They're a darker blue now.
 - The download size next to each quality now gets its "~" when Astra Downloader says the size is only an estimate. Sizes the Downloader estimated used to look exact.
 - Turning the built-in ad rules back on from the ad-blocker warning card could fail if another YouTube tab loaded at the same moment. The rules stayed off until the next page load. Pausing them had the same problem the other way around.
 - Hovering a SponsorBlock segment on the progress bar now shows its category, with a color swatch, in YouTube's own preview above the bar. Cached segments say when they were cached. The old hover text never appeared because the markers let the mouse pass through to the bar.

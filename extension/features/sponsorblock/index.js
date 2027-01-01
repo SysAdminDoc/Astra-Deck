@@ -1259,6 +1259,7 @@
                     html:not([dark]) .ytkit-anti-adblock-deadline { color: #9a3412 !important; }
                     html:not([dark]) .ytkit-anti-adblock-hint { color: #64748b !important; }
                     html:not([dark]) .ytkit-anti-adblock-error { color: #b91c1c !important; }
+                    html:not([dark]) .ytkit-anti-adblock-action:focus-visible { outline-color: #0369a1 !important; }
                     @media (max-width: 520px) {
                         .ytkit-anti-adblock-recovery {
                             right: 12px !important;

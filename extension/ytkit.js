@@ -27264,6 +27264,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     html:not([dark]) .ytkit-sb-profile-state[data-source="channel"]{color:#9a3412;}
                     html:not([dark]) .ytkit-sb-profile-row:hover,html:not([dark]) .ytkit-sb-profile-reset:hover{background:rgba(15,23,42,0.06);}
                     html:not([dark]) .ytkit-sb-profile-reset{border-color:rgba(0,0,0,0.2);color:#334155;}
+                    html:not([dark]) .ytkit-sb-channel-chip:focus-visible,html:not([dark]) .ytkit-sb-profile-row:focus-visible,html:not([dark]) .ytkit-sb-profile-reset:focus-visible{outline-color:#065fd4;}
                 `, 'sb-channel-profiles');
             },
 
