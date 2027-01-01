@@ -281,6 +281,10 @@
         return String(label || '').trim();
     }
 
+    // Asked of, and answered by, the caption bridge in ytkit-main.js.
+    const WANT_CAPTION_TRACK_ATTR = 'data-ytkit-want-caption-track';
+    const CAPTION_TRACK_ATTR = 'data-ytkit-caption-track';
+
     function createDualLanguageSubtitlesRuntime(options = {}) {
         const doc = options.document || (typeof document !== 'undefined' ? document : null);
         const win = options.window || (typeof window !== 'undefined' ? window : null);
@@ -307,6 +311,17 @@
         const getPlayerResponseGlobal = typeof options.getPlayerResponseGlobal === 'function'
             ? options.getPlayerResponseGlobal
             : () => null;
+        // The page's own data describes only the video the tab first loaded,
+        // so a video reached by clicking gets its tracks from here.
+        const getCaptionTracks = typeof options.getCaptionTracks === 'function'
+            ? options.getCaptionTracks
+            : null;
+        const publishBridgeAttribute = typeof options.publishBridgeAttribute === 'function'
+            ? options.publishBridgeAttribute
+            : () => {};
+        const clearBridgeAttribute = typeof options.clearBridgeAttribute === 'function'
+            ? options.clearBridgeAttribute
+            : () => {};
         const extensionFetchJson = typeof options.extensionFetchJson === 'function'
             ? options.extensionFetchJson
             : null;
@@ -376,6 +391,12 @@
                 } catch (_) {
                     // reason: the captions module is absent until the player loads
                 }
+                // An extension can't see the player's methods, so ytkit-main.js
+                // publishes `videoId|language` for the video it's showing.
+                const published = String(doc?.documentElement?.getAttribute?.(CAPTION_TRACK_ATTR) || '');
+                const split = published.indexOf('|');
+                const videoId = String(getVideoId?.() || '');
+                if (split > 0 && videoId && published.slice(0, split) === videoId) return published.slice(split + 1);
                 return '';
             },
 
@@ -523,11 +544,28 @@
                 this._loadController = controller;
                 const token = ++this._loadToken;
                 const videoId = String(getVideoId?.() || '');
-                const tracks = this._captionTracks();
+                let tracks = this._captionTracks();
+                // A list that came back, even an empty one, is the answer; asking
+                // again would only fetch it again.
+                let listed = false;
+                if ((!Array.isArray(tracks) || tracks.length === 0) && getCaptionTracks && videoId) {
+                    try {
+                        tracks = await getCaptionTracks(videoId, { signal: controller.signal });
+                        listed = Array.isArray(tracks);
+                    } catch (_) {
+                        // reason: no track list is the same as a video without captions
+                        tracks = [];
+                    }
+                    if (!this._started || token !== this._loadToken || controller.signal.aborted
+                        || String(getVideoId?.() || '') !== videoId) {
+                        if (this._loadController === controller) this._loadController = null;
+                        return;
+                    }
+                }
                 if (!Array.isArray(tracks) || tracks.length === 0) {
                     if (this._loadController === controller) this._loadController = null;
                     this._removeOverlay();
-                    if (this._retryCount < 6) {
+                    if (!listed && this._retryCount < 6) {
                         this._retryCount += 1;
                         this._scheduleLoad(700);
                     }
@@ -645,6 +683,7 @@
                 if (this._started || !doc) return;
                 this._started = true;
                 this._ensureStyles();
+                publishBridgeAttribute(WANT_CAPTION_TRACK_ATTR, 'on');
                 this._navRule = () => this._resetForNavigation();
                 addNavigateRule(this.id, this._navRule);
                 // Core navigation invokes a newly registered rule once. The
@@ -662,6 +701,7 @@
                 this._loadTimer = null;
                 removeNavigateRule(this.id);
                 this._navRule = null;
+                clearBridgeAttribute(WANT_CAPTION_TRACK_ATTR);
                 this._removeOverlay();
                 this._detachVideo();
                 this._cues = [];

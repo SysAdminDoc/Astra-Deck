@@ -30990,6 +30990,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     getPlayerResponseGlobal: () => (typeof _rw !== 'undefined' && _rw
                         ? _rw.ytInitialPlayerResponse
                         : null),
+                    getCaptionTracks: async (videoId, { signal } = {}) => {
+                        const listed = await TranscriptService._getCaptionTracks(videoId, { signal });
+                        return Array.isArray(listed?.tracks) ? listed.tracks : [];
+                    },
+                    publishBridgeAttribute,
+                    clearBridgeAttribute,
                     extensionFetchJson,
                     fetchCaptionTrack: (track, tracks, options) => fetchTranscriptWithFallback(tracks, track, {
                         signal: options?.signal,

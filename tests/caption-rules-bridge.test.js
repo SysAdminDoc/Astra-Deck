@@ -333,3 +333,22 @@ test('captions that are off stay off when they are moved', () => {
     assert.equal(page.player.reloads, 0);
     assert.equal(page.player.isSubtitlesOn(), false);
 });
+
+test('the page says which caption language is on screen while Dual Subtitles asks', async () => {
+    const WANT = 'data-ytkit-want-caption-track';
+    const TRACK = 'data-ytkit-caption-track';
+    const page = openPage({ tracks: [WRITTEN_EN, WRITTEN_DE] });
+    assert.equal(page.html.has(TRACK), false, 'nothing is said until it is asked for');
+
+    page.writer.set(WANT, 'on');
+    assert.equal(page.html.get(TRACK), `${VIDEO}|`, 'captions are off');
+    page.player.turn(WRITTEN_DE);
+    await settle();
+    assert.equal(page.html.get(TRACK), `${VIDEO}|de`);
+
+    page.watch(NEXT, [WRITTEN_EN]);
+    assert.equal(page.html.get(TRACK), `${NEXT}|`);
+
+    page.writer.clear(WANT);
+    assert.equal(page.html.has(TRACK), false);
+});

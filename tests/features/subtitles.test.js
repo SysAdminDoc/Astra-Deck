@@ -268,3 +268,76 @@ test('autoSubtitles runtime switches from active ASR to preferred manual track a
     feature.destroy();
     assert.equal(listeners.has('ytkit-settings-changed'), false);
 });
+
+// In the extension the page's player and its page data are out of reach, so
+// the tracks come from the transcript lookup and the language on screen from
+// the caption bridge in ytkit-main.js.
+test('dual subtitles find tracks after an in-page navigation and avoid the language already on screen', async () => {
+    class Node {
+        constructor() { this.children = []; this.style = {}; this.dataset = {}; this.listeners = new Map(); }
+        appendChild(child) { child.parentNode = this; this.children.push(child); return child; }
+        remove() { if (this.parentNode) this.parentNode.children = this.parentNode.children.filter((c) => c !== this); }
+        setAttribute(name, value) { this[name] = String(value); }
+        addEventListener(name, fn) { this.listeners.set(name, fn); }
+        removeEventListener(name) { this.listeners.delete(name); }
+        querySelector() { return null; }
+        getBoundingClientRect() { return { top: 0, bottom: 600, width: 1000, height: 600 }; }
+    }
+    const player = new Node();
+    const video = new Node();
+    video.currentTime = 1.5;
+    const html = new Map();
+    const doc = {
+        documentElement: { getAttribute: (name) => (html.has(name) ? html.get(name) : null) },
+        querySelector: (selector) => (selector === '#movie_player' ? player : null),
+        createElement: () => new Node()
+    };
+    const bridge = [];
+    const asked = [];
+    let answer = [
+        { languageCode: 'es', vssId: '.es', kind: 'manual' },
+        { languageCode: 'en', vssId: '.en', kind: 'manual' }
+    ];
+    const timers = [];
+    const runtime = subtitlesApi.createDualLanguageSubtitlesRuntime({
+        document: doc,
+        window: { navigator: { language: 'en-US' }, addEventListener() {}, removeEventListener() {} },
+        appState: { settings: { dualSubtitleLanguage: 'auto', transcriptPreferredLanguage: 'auto' } },
+        getVideoId: () => 'next2345678',
+        getMainVideoElement: () => video,
+        getPlayerResponseGlobal: () => null,
+        getCaptionTracks: async (videoId) => { asked.push(videoId); return answer; },
+        publishBridgeAttribute: (name, value) => bridge.push(['set', name, value]),
+        clearBridgeAttribute: (name) => bridge.push(['clear', name]),
+        addNavigateRule() {},
+        removeNavigateRule() {},
+        injectStyle: () => ({ remove() {} }),
+        fetchCaptionTrack: async (track) => ({ track, cues: [{ start: 1, end: 2, text: track.languageCode }] }),
+        setTimeout: (fn) => { timers.push(fn); return fn; },
+        clearTimeout() {},
+        t: (_key, fallback) => fallback
+    });
+
+    runtime.init();
+    assert.deepEqual(bridge, [['set', 'data-ytkit-want-caption-track', 'on']]);
+
+    html.set('data-ytkit-caption-track', 'first234567|en');
+    await runtime._load();
+    assert.deepEqual(asked, ['next2345678']);
+    assert.equal(player.children[0].dataset.language, 'es', 'an old video\'s language is not the one on screen');
+
+    html.set('data-ytkit-caption-track', 'next2345678|es');
+    await runtime._load();
+    assert.equal(player.children.length, 1);
+    assert.equal(player.children[0].dataset.language, 'en', 'Spanish is on screen, so the second line is English');
+    assert.equal(player.children[0].textContent, 'en');
+
+    answer = [];
+    const waiting = timers.length;
+    await runtime._load();
+    assert.equal(player.children.length, 0);
+    assert.equal(timers.length, waiting, 'a video with no tracks is not asked about again');
+
+    runtime.destroy();
+    assert.deepEqual(bridge.at(-1), ['clear', 'data-ytkit-want-caption-track']);
+});

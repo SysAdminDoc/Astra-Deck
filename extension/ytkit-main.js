@@ -1978,12 +1978,17 @@
     var TIMING_ATTR = 'data-ytkit-caption-timing';
     var CAPTION_STATE_ATTR = 'data-ytkit-caption-state';
     var CAPTION_TASK_ID = 'ytkit-main:captionRules';
+    // Dual Subtitles asks for this to learn which language is already on
+    // screen, which its own world can't read off the player.
+    var WANT_TRACK_ATTR = 'data-ytkit-want-caption-track';
+    var TRACK_ATTR = 'data-ytkit-caption-track';
     // Where YouTube remembers whether captions were on.
     var CAPTION_CHOICE_KEY = 'yt-player-caption-persistence';
     var CAPTION_CONTROLS = '.ytp-subtitles-button, .ytp-settings-menu, .ytkit-po-cc';
     var MAX_CAPTION_SHIFT_MS = 10000;
     var skipAuto = false;
     var timing = false;
+    var watchTrack = false;
     var shift = { videoId: '', ms: 0 };
     var lastTiming = '';
     var allowedVideoId = '';
@@ -2127,19 +2132,33 @@
         } catch (_) { /* reason: the next caption load picks the timing up */ }
     }
 
+    // `videoId|language`, with no language while captions are off.
+    function publishActiveTrack(player) {
+        if (!watchTrack || player !== getActivePlayer()) return;
+        var active = null;
+        try { active = player.getOption('captions', 'track'); } catch (_) { /* reason: the captions module comes and goes with the video */ }
+        var language = hasActiveCaptionTrack(active) ? normalizeLang(active.languageCode) : '';
+        _NATIVE.setAttribute(TRACK_ATTR, getPlayerVideoId(player) + '|' + language);
+    }
+
     function applyCaptionRules() {
-        if (!skipAuto && !timing) return true;
+        if (!skipAuto && !timing && !watchTrack) return true;
         var player = getActivePlayer();
         if (!player || typeof player.getOption !== 'function' || typeof player.addEventListener !== 'function') return false;
         if (!captionPlayers.has(player)) {
             captionPlayers.add(player);
             // After YouTube has finished its own switch, before it's painted.
             player.addEventListener('captionschanged', function() {
-                Promise.resolve().then(function() { dropAutoCaptions(player); });
+                Promise.resolve().then(function() {
+                    dropAutoCaptions(player);
+                    publishActiveTrack(player);
+                });
             });
         }
         dropAutoCaptions(player);
-        if (!timing) return true;
+        publishActiveTrack(player);
+        // Until the player has moved on to the video in the address bar.
+        if (!timing) return !watchTrack || getPlayerVideoId(player) === getUrlVideoId();
         var videoId = getUrlVideoId();
         if (!videoId || getPlayerVideoId(player) !== videoId || typeof player.getPlayerResponse !== 'function') return false;
         var response = player.getPlayerResponse();
@@ -2152,7 +2171,7 @@
     }
 
     function scheduleCaptionRules(reason) {
-        if (!skipAuto && !timing) return;
+        if (!skipAuto && !timing && !watchTrack) return;
         if (!_mainTasks) {
             applyCaptionRules();
             return;
@@ -2170,8 +2189,13 @@
     function syncCaptionRules() {
         var nextSkip = _bridgeGet(SKIP_ATTR) === 'on';
         var nextTiming = String(_bridgeGet(TIMING_ATTR) || '');
-        if (nextSkip === skipAuto && nextTiming === lastTiming) return;
-        var started = (nextSkip && !skipAuto) || (Boolean(nextTiming) && !timing);
+        var nextWatch = _bridgeGet(WANT_TRACK_ATTR) === 'on';
+        if (nextSkip === skipAuto && nextTiming === lastTiming && nextWatch === watchTrack) return;
+        var started = (nextSkip && !skipAuto) || (Boolean(nextTiming) && !timing) || (nextWatch && !watchTrack);
+        if (nextWatch !== watchTrack) {
+            watchTrack = nextWatch;
+            if (!watchTrack) _NATIVE.removeAttribute(TRACK_ATTR);
+        }
         skipAuto = nextSkip;
         if (skipAuto && !listeningForChoice) {
             listeningForChoice = true;
@@ -2193,12 +2217,12 @@
             if (!timing) _NATIVE.removeAttribute(CAPTION_STATE_ATTR);
         }
         if (started) scheduleCaptionRules('attribute');
-        else if (!skipAuto && !timing && _mainTasks) _mainTasks.cancel(CAPTION_TASK_ID);
+        else if (!skipAuto && !timing && !watchTrack && _mainTasks) _mainTasks.cancel(CAPTION_TASK_ID);
     }
 
-    _obsRegister([SKIP_ATTR, TIMING_ATTR], syncCaptionRules);
+    _obsRegister([SKIP_ATTR, TIMING_ATTR, WANT_TRACK_ATTR], syncCaptionRules);
     _NATIVE.addEventListener(NAVIGATE_EVENT, function(event) {
-        if ((!skipAuto && !timing) || !_isOwnNavigate(event)) return;
+        if ((!skipAuto && !timing && !watchTrack) || !_isOwnNavigate(event)) return;
         if (allowedVideoId && allowedVideoId !== getUrlVideoId()) allowedVideoId = '';
         scheduleCaptionRules('navigate');
     });
