@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.121.0
+// @version      4.122.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -30754,6 +30754,10 @@ __astraDeckRegistry["features/comment-draft/index.js"] = function (globalThis, s
 		if (quoted && !/["\u201c\u201d\u00ab\u00bb\u300c\u300d]/.test(quoted[2])) text = quoted[2].trim();
 		return text.slice(0, MAX_DRAFT_CHARS);
 	}
+	const EDGE_AI_MARK = String.fromCharCode(0x200b, 0x034f, 0x2060, 0x200b);
+	function carriesEdgeAiMark(text) {
+		return String(text || '').includes(EDGE_AI_MARK);
+	}
 	function createCommentDraftFeature(deps = {}) {
 		const {
 			PageTypes = { WATCH: 'watch' },
@@ -30916,7 +30920,9 @@ __astraDeckRegistry["features/comment-draft/index.js"] = function (globalThis, s
 					this._writeWords(editor, lead + draft);
 					state.after = this._readText(editor);
 					state.undo.hidden = false;
-					this._setStatus(state, t('commentDraftReady', 'Draft ready. Read it over before you post it.'));
+					this._setStatus(state, carriesEdgeAiMark(draft)
+						? t('commentDraftReadyMarked', 'Draft ready. Edge hid a mark in it that says an AI wrote it, and the mark stays in the comment. Read it over before you post it.')
+						: t('commentDraftReady', 'Draft ready. Read it over before you post it.'));
 				} catch (error) {
 					if (controller.signal.aborted) {
 						this._setStatus(state, '');

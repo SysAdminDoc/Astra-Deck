@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.121.0
+// @version      4.122.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -854,7 +854,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.121.0';
+	const YTKIT_VERSION = '4.122.0';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -28094,16 +28094,21 @@ const STORAGE_KEYS = Object.freeze({
 				const sizes = [32000, 16000, 8000];
 				let forgot = false;
 				let refusal = null;
+				let schema = service.qaResponseSchema?.() || null;
 				while (sizes.length) {
 					const session = await this._getSession(identity, signal);
 					if (forgot) this._chatFull = true;
 					const { context, prompt } = build(this._answerLanguage, sizes[0]);
 					try {
-						const response = await session.prompt(prompt, { signal });
+						const response = await session.prompt(prompt, schema ? { signal, responseConstraint: schema } : { signal });
 						this._sessionQuestions += 1;
 						return { context, response };
 					} catch (error) {
 						if (signal.aborted) throw error;
+						if (error?.name === 'NotSupportedError' && schema) {
+							schema = null;
+							continue;
+						}
 						if (error?.name === 'NotSupportedError') throw this._localAiError('LOCAL_AI_LANGUAGE', error);
 						if (error?.name !== 'QuotaExceededError') throw error;
 						refusal = error;

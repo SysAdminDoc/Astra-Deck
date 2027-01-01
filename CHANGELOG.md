@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.122.0] (2027-01-01)
+
 ### Added
 - RSS Feed Link now puts a second link next to the first, RSS, no Shorts, which subscribes to the channel's videos without its Shorts. Your feed reader won't fill up with Shorts you'd have to mark as read by hand.
 - Comment Draft tells you when Edge has marked the draft as AI-written. Edge hides a string of invisible characters in text from its built-in model, and that mark goes into the comment with the draft, so the status line now says so when the draft carries it.

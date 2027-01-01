@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Core Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.121.0
+// @version      4.122.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -8641,8 +8641,35 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 		error.code = 'AI_ANSWER_UNUSABLE';
 		return error;
 	}
+	const AI_MARK_CHARS = String.fromCharCode(0x200b, 0x034f, 0x2060);
+	const AI_MARK_FOUND = new RegExp(`[${AI_MARK_CHARS}]`);
+	const AI_MARK_ALL = new RegExp(`[${AI_MARK_CHARS}]`, 'g');
+	function cueIdFrom(value) {
+		return String(value || '').replace(AI_MARK_ALL, '').trim().toUpperCase();
+	}
+	function dropAiMarkBetweenTokens(text) {
+		if (!AI_MARK_FOUND.test(text)) return text;
+		const start = text.indexOf('{');
+		if (start < 0) return text.replace(AI_MARK_ALL, '');
+		let out = text.slice(0, start).replace(AI_MARK_ALL, '');
+		let kept = start;
+		let inString = false;
+		for (let i = start; i < text.length; i += 1) {
+			const ch = text[i];
+			if (inString) {
+				if (ch === '\\') i += 1;
+				else if (ch === '"') inString = false;
+			} else if (ch === '"') {
+				inString = true;
+			} else if (AI_MARK_CHARS.includes(ch)) {
+				out += text.slice(kept, i);
+				kept = i + 1;
+			}
+		}
+		return out + text.slice(kept);
+	}
 	function extractJsonObject(value) {
-		const text = String(value || '').trim().slice(0, 2_000_000);
+		const text = dropAiMarkBetweenTokens(String(value || '').slice(0, 2_000_000)).trim();
 		const unfenced = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
 		const start = unfenced.indexOf('{');
 		const end = unfenced.lastIndexOf('}');
@@ -8662,7 +8689,7 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 			const seen = new Set();
 			const valid = [];
 			for (const id of Array.isArray(raw) ? raw : []) {
-				const normalized = String(id || '').trim().toUpperCase();
+				const normalized = cueIdFrom(id);
 				if (!validIds.has(normalized)) {
 					if (normalized) invalidCitationCount += 1;
 					continue;
@@ -8985,6 +9012,29 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 			context.transcript
 		].join('\n');
 	}
+	function qaResponseSchema() {
+		return {
+			type: 'object',
+			properties: {
+				notFound: { type: 'boolean' },
+				claims: {
+					type: 'array',
+					maxItems: MAX_QA_CLAIMS,
+					items: {
+						type: 'object',
+						properties: {
+							text: { type: 'string' },
+							citations: { type: 'array', maxItems: 8, items: { type: 'string' } }
+						},
+						required: ['text', 'citations'],
+						additionalProperties: false
+					}
+				}
+			},
+			required: ['notFound', 'claims'],
+			additionalProperties: false
+		};
+	}
 	function parseQaResponse(value, cues) {
 		let payload;
 		try { payload = extractJsonObject(value); }
@@ -9001,7 +9051,7 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 				const seen = new Set();
 				const citations = [];
 				for (const rawId of Array.isArray(claim?.citations) ? claim.citations : []) {
-					const id = String(rawId || '').trim().toUpperCase();
+					const id = cueIdFrom(rawId);
 					if (!validIds.has(id)) {
 						if (id) invalidCitationCount += 1;
 					} else if (!seen.has(id) && citations.length < 8) {
@@ -9459,6 +9509,7 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 		findQaConversation,
 		parseQaResponse,
 		parseSummaryResponse,
+		qaResponseSchema,
 		prepareCues,
 		prepareQaTranscript,
 		qaConversationId,
