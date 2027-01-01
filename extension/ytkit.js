@@ -4708,6 +4708,8 @@ const STORAGE_KEYS = Object.freeze({
             quickLinkItems: 'History | /feed/history\nWatch Later | /playlist?list=WL\nPlaylists | /feed/library\nLiked Videos | /playlist?list=LL\nSubscriptions | /feed/subscriptions\nFor You Page | /',
             autoMaxResolution: true,
             autoMaxSkipUpscaled: true,     // leave out YouTube's AI-upscaled Super resolution tiers
+            youtubeKeysOff: false,
+            youtubeKeysOffList: [],        // YouTube's own player keys that do nothing
             hideMerchShelf: true,
             hideAiSummary: true,
             hideAskAi: true,
@@ -10674,6 +10676,21 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 destroy() {}
             }
         ]),
+        // features/youtube-keys/index.js; the key filter is in ytkit-main.js.
+        ...(globalThis.YTKitFeatures?.youtubeKeys?.createYouTubeKeysFeatures?.({
+            publishBridgeAttribute,
+            clearBridgeAttribute,
+            getSettings: () => appState.settings,
+            t
+        }) || [{
+            id: 'youtubeKeysOff',
+            name: t('feature_youtubeKeysOff_name', 'Turn Off YouTube\u2019s Keys'),
+            group: 'Video Player',
+            icon: 'sliders',
+            _moduleUnavailable: true,
+            init() { DebugManager.log('YouTubeKeys', 'Feature module unavailable'); },
+            destroy() {}
+        }]),
 
         // ─── Clutter ───
         cssFeature('hideMerchShelf', 'Hide Merch Shelf', 'Remove merchandise promotions below videos', 'Watch Page', 'shopping-bag',

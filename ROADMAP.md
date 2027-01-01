@@ -31,13 +31,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: a rule can match author role (member, moderator, owner, verified), message type (Super Chat, membership) or a regex run through `core/regex-safety.js`. A Members only switch shows only member messages. Keywords and the user's own handle can highlight a row instead of hiding it. A bad regex shows an error and doesn't throw. The filter's cache key covers role and type, so a recycled row is judged again when either changes. The old `chatKeywordFilter` list becomes keyword rules on update. Rule matching has tests in the extension and the userscript.
   Complexity: M
 
-- [ ] P2: Turn off YouTube's own keyboard shortcuts one key at a time
-  Why: number keys, space, M, K, J, L and F skip, mute or pause the video by accident, and Astra has no way to stop them.
-  Evidence: Youtube Keystrokes Blocker README ("Disable YouTube keyboard shortcuts one by one"), the awesome-userscripts entry for Disable YouTube Hotkeys; no setting names a hotkey or shortcut.
-  Touches: a new `extension/features/hotkey-blocker/` module, `extension/ytkit-main.js` if the capture has to run in the page world, `extension/core/settings-schema.js`, `extension/_locales/*`.
-  Acceptance: a list of YouTube's player shortcuts with a switch each. A blocked key does nothing on the player, typing in search, comments and chat works as before, and Space and Enter still press a focused button. A test dispatches keydown events at the player, at an input and at a button.
-  Complexity: S
-
 - [ ] P2: Size on-device summaries to the model's input quota and summarize long transcripts in parts
   Why: the local summary condenses every transcript to 4,000 characters of passages sampled from start to finish, so a long video gets a thin sample even when the model could read more.
   Evidence: `extension/features/local-summary/index.js:15` (`MODEL_INPUT_CHARS`) and `condenseTranscript` (`:197-218`), which scores passages across the whole transcript; `tests/features/local-summary-key-lines.test.js:115`; Chrome's Summarizer guidance (updated 2026-11-27) says to check `inputQuota` and `measureInputUsage()`.

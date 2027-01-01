@@ -53,6 +53,8 @@
   "quickLinkItems": "History | /feed/history\nWatch Later | /playlist?list=WL\nPlaylists | /feed/library\nLiked Videos | /playlist?list=LL\nSubscriptions | /feed/subscriptions\nFor You Page | /",
   "autoMaxResolution": true,
   "autoMaxSkipUpscaled": true,
+  "youtubeKeysOff": false,
+  "youtubeKeysOffList": [],
   "hideMerchShelf": true,
   "hideAiSummary": true,
   "hideAskAi": true,

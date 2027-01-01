@@ -160,6 +160,7 @@
         "features/classic-watch-layout/index.js",
         "features/hide-auto-chapters/index.js",
         "features/auto-max-quality/index.js",
+        "features/youtube-keys/index.js",
         "features/shorts-controls/index.js",
         "features/channel-length-sort/index.js",
         "features/anti-translate/index.js",

@@ -7,6 +7,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ## [Unreleased]
 
 ### Added
+- Turn Off YouTube's Keys, in Video Player settings, lets you switch off YouTube's own player keys one at a time: Space, K, J, L, the arrows, M, F, T, I, C, the number keys, Home and End, comma and period, < and >, Shift+N and Shift+P, and /. A key you switch off does nothing on the player, so a stray press won't pause, mute or skip the video. Typing in search, comments and chat works as before, and Space still presses a focused button. The idea comes from [Youtube Keystrokes Blocker](https://github.com/Life-Experimentalist/Youtube-Keystrokes-Blocker) by Life Experimentalist.
 - Subtitle Styling has a new switch, Keep Creator Caption Styles, on by default. When a video's captions come with their creator's own colors or placement, like color-coded speakers or lines moved up out of the way of on-screen text, your color, background, shadow and position settings step aside for that track. Your font and size still apply, and plain tracks look the way you set them.
 
 ### Fixed

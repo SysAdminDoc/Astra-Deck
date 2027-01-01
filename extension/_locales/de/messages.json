@@ -2689,6 +2689,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "Lässt die Stufen aus, die YouTube mit KI aus einem Upload mit niedrigerer Auflösung hochskaliert (markiert als Super resolution), damit die beste Qualität der echte Upload ist"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "YouTube-Tasten ausschalten"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "Wähle, welche Player-Tasten von YouTube nichts tun, damit ein versehentlicher Tastendruck das Video nicht anhält, stummschaltet oder überspringt. Tippen in Suche, Kommentaren und Chat funktioniert wie bisher."
+  },
+  "feature_ytKey_space_name": {
+    "message": "Leertaste: Wiedergabe und Pause"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K: Wiedergabe und Pause"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J: 10 Sekunden zurück"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L: 10 Sekunden vor"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "Pfeil links und rechts: 5 Sekunden zurück und vor"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "Pfeil hoch und runter: Lautstärke"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M: Stummschalten"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F: Vollbild"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T: Kinomodus"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I: Miniplayer"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C: Untertitel"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "0 bis 9: zu einer Stelle im Video springen"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Pos1 und Ende: Anfang und Ende des Videos"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "Komma und Punkt: ein Bild zurück oder vor"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "< und >: langsamer und schneller"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Umschalt+N und Umschalt+P: nächstes und vorheriges Video"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/: zum Suchfeld springen"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, Auflösung, Videoqualität, höchste Qualität, unscharfes Video"
   },

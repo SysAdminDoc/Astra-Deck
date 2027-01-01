@@ -2689,6 +2689,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "낮은 해상도로 업로드된 동영상을 YouTube가 AI로 업스케일한 화질(Super resolution 표시)을 빼고, 원본 업로드의 최고 화질을 고릅니다"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "YouTube 단축키 끄기"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "YouTube 플레이어 키 중 눌러도 아무 일도 하지 않을 키를 고릅니다. 실수로 키를 눌러도 동영상이 일시정지, 음소거, 건너뛰기 되지 않습니다. 검색, 댓글, 채팅 입력은 그대로 됩니다."
+  },
+  "feature_ytKey_space_name": {
+    "message": "스페이스: 재생 및 일시정지"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K: 재생 및 일시정지"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J: 10초 뒤로"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L: 10초 앞으로"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "왼쪽·오른쪽 화살표: 5초 뒤로·앞으로"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "위·아래 화살표: 볼륨"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M: 음소거"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F: 전체 화면"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T: 영화관 모드"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I: 미니 플레이어"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C: 자막"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "0~9: 동영상의 특정 지점으로 이동"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Home과 End: 동영상의 처음과 끝"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "쉼표와 마침표: 한 프레임 뒤로·앞으로"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "<와 >: 느리게·빠르게"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Shift+N과 Shift+P: 다음 동영상과 이전 동영상"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/: 검색창으로 이동"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, 해상도, 화질, 최고 화질, 고화질"
   },

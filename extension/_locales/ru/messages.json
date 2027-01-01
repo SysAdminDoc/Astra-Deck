@@ -2689,6 +2689,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "Исключает варианты качества, которые YouTube получает, увеличивая с помощью ИИ видео с меньшим разрешением (с пометкой Super resolution), чтобы лучшим качеством было исходное видео"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "Отключить клавиши YouTube"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "Выберите, какие клавиши плеера YouTube ничего не делают, чтобы случайное нажатие не ставило видео на паузу, не выключало звук и не перематывало его. Ввод в поиске, комментариях и чате работает как раньше."
+  },
+  "feature_ytKey_space_name": {
+    "message": "Пробел: воспроизведение и пауза"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K: воспроизведение и пауза"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J: назад на 10 секунд"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L: вперёд на 10 секунд"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "Стрелки влево и вправо: назад и вперёд на 5 секунд"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "Стрелки вверх и вниз: громкость"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M: выключить звук"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F: полноэкранный режим"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T: широкоэкранный режим"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I: мини-проигрыватель"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C: субтитры"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "От 0 до 9: перейти к месту в видео"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Home и End: начало и конец видео"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "Запятая и точка: кадр назад или вперёд"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "< и >: медленнее и быстрее"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Shift+N и Shift+P: следующее и предыдущее видео"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/: перейти к строке поиска"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, разрешение, качество видео, максимальное качество, мутное видео"
   },

@@ -632,7 +632,9 @@
     "hideShortsShopStickers",
     "hideSubscriptionsRelevantShelf",
     "hideRecommendedNewBadge",
-    "subStyleKeepCreatorStyles"
+    "subStyleKeepCreatorStyles",
+    "youtubeKeysOff",
+    "youtubeKeysOffList"
   ],
   "expectedAbsent": [
     "preferredQuality",

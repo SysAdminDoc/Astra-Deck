@@ -2689,6 +2689,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "يتجاهل الدقات التي يرفعها YouTube بالذكاء الاصطناعي من فيديو مرفوع بدقة أقل (المعلَّمة Super resolution)، فتكون أفضل جودة هي الفيديو الأصلي"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "إيقاف مفاتيح YouTube"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "اختر أي مفاتيح مشغل YouTube لا تفعل شيئًا، حتى لا يوقف ضغط مفتاح بالخطأ الفيديو مؤقتًا أو يكتم صوته أو يتخطاه. الكتابة في البحث والتعليقات والدردشة تعمل كما كانت."
+  },
+  "feature_ytKey_space_name": {
+    "message": "المسافة: تشغيل وإيقاف مؤقت"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K: تشغيل وإيقاف مؤقت"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J: الرجوع 10 ثوانٍ"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L: التقدم 10 ثوانٍ"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "السهمان الأيسر والأيمن: الرجوع والتقدم 5 ثوانٍ"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "السهمان لأعلى ولأسفل: مستوى الصوت"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M: كتم الصوت"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F: ملء الشاشة"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T: وضع المسرح"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I: المشغل المصغّر"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C: الترجمة"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "من 0 إلى 9: الانتقال إلى نقطة في الفيديو"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Home وEnd: بداية الفيديو ونهايته"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "الفاصلة والنقطة: إطار واحد للخلف أو للأمام"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "< و>: أبطأ وأسرع"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Shift+N وShift+P: الفيديو التالي والسابق"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/: الانتقال إلى مربع البحث"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, الدقة, جودة الفيديو, أعلى جودة, فيديو غير واضح"
   },

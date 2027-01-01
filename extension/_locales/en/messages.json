@@ -2700,6 +2700,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "Leaves out the tiers YouTube makes by upscaling a lower-resolution upload with AI (marked Super resolution), so the best quality is the real upload"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "Turn Off YouTube’s Keys"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "Pick which of YouTube’s own player keys do nothing, so a stray key press can’t pause, mute or skip the video. Typing in search, comments and chat works as before."
+  },
+  "feature_ytKey_space_name": {
+    "message": "Space: play and pause"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K: play and pause"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J: back 10 seconds"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L: forward 10 seconds"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "Left and right arrows: back and forward 5 seconds"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "Up and down arrows: volume"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M: mute"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F: full screen"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T: theater mode"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I: miniplayer"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C: captions"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "0 to 9: jump to a point in the video"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Home and End: start and end of the video"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "Comma and period: one frame back or forward"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "< and >: slower and faster"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Shift+N and Shift+P: next and previous video"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/: jump to the search box"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, resolution, video quality, highest quality, blurry video"
   },

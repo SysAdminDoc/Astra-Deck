@@ -165,7 +165,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // release update notice add 188 between them.
     // Skip AI-Upscaled Tiers adds 49 (its default plus its sync-list entry).
     // Keep Creator Caption Styles adds 33 for its default-on toggle.
-    assert.equal(assessment.totalBytes, 188192);
+    // Turn Off YouTube's Keys adds 47 for its toggle and its empty list.
+    assert.equal(assessment.totalBytes, 188239);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

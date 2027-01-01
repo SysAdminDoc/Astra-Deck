@@ -16,6 +16,7 @@ const PURPOSE_OVERRIDES = Object.freeze({
     hiddenActionButtons: 'Lists watch-page action buttons hidden while the Action Buttons manager is enabled.',
     hiddenPlayerControls: 'Lists native player controls hidden while the Player Controls manager is enabled.',
     hiddenWatchElements: 'Lists watch-page sections and actions hidden while the Watch Elements manager is enabled.',
+    youtubeKeysOffList: 'Lists the YouTube player keys that do nothing while Turn Off YouTube\'s Keys is on. Keys typed into a field and Space on a focused button still work.',
     videoNotesData: 'Stores local note records keyed by video ID for Video Notes import, export, and recovery.',
     transcriptPreferredLanguage: 'Chooses the preferred transcript caption language; auto follows the browser language before the English and first-track fallbacks.',
 

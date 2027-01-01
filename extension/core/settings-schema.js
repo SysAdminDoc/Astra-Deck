@@ -197,6 +197,8 @@ const SETTINGS_SCHEMA = Object.freeze([
     // ─── quality-codec ───
     Object.freeze({ key: "autoMaxResolution", category: "quality-codec", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
     Object.freeze({ key: "autoMaxSkipUpscaled", category: "quality-codec", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.121.0" }),
+    Object.freeze({ key: "youtubeKeysOff", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.123.0" }),
+    Object.freeze({ key: "youtubeKeysOffList", category: "watch-player", type: "array", defaultValue: [], knownValues: Object.freeze(["space","k","j","l","seekArrows","volumeArrows","m","f","t","i","c","digits","homeEnd","frames","speed","nextPrevious","slash"]), risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.123.0" }),
 
     // ─── feed ───
     Object.freeze({ key: "hideMerchShelf", category: "feed", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),

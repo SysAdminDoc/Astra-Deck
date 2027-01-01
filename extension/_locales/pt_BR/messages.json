@@ -2689,6 +2689,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "Deixa de fora as qualidades que o YouTube cria ampliando com IA um envio de resolução menor (marcadas como Super resolution), para que a melhor qualidade seja a do envio original"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "Desativar as teclas do YouTube"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "Escolha quais teclas do player do YouTube não fazem nada, para que uma tecla apertada sem querer não pause, silencie nem pule o vídeo. Digitar na busca, nos comentários e no chat funciona como antes."
+  },
+  "feature_ytKey_space_name": {
+    "message": "Espaço: reproduzir e pausar"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K: reproduzir e pausar"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J: voltar 10 segundos"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L: avançar 10 segundos"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "Setas esquerda e direita: voltar e avançar 5 segundos"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "Setas para cima e para baixo: volume"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M: silenciar"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F: tela cheia"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T: modo teatro"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I: miniplayer"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C: legendas"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "0 a 9: pular para um ponto do vídeo"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Home e End: início e fim do vídeo"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "Vírgula e ponto: um quadro para trás ou para frente"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "< e >: mais lento e mais rápido"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Shift+N e Shift+P: próximo vídeo e anterior"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/: ir para a caixa de busca"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, resolução, qualidade do vídeo, qualidade máxima, vídeo embaçado"
   },

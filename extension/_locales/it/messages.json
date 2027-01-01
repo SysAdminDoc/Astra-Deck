@@ -2689,6 +2689,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "Esclude le qualità che YouTube ottiene ingrandendo con l'IA un caricamento a risoluzione più bassa (segnate come Super resolution), così la qualità migliore è quella del video originale"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "Disattiva i tasti di YouTube"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "Scegli quali tasti del player di YouTube non fanno nulla, così un tasto premuto per sbaglio non mette in pausa, non silenzia e non salta il video. Scrivere nella ricerca, nei commenti e nella chat funziona come prima."
+  },
+  "feature_ytKey_space_name": {
+    "message": "Spazio: riproduci e pausa"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K: riproduci e pausa"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J: indietro di 10 secondi"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L: avanti di 10 secondi"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "Frecce sinistra e destra: indietro e avanti di 5 secondi"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "Frecce su e giù: volume"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M: disattiva audio"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F: schermo intero"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T: modalità cinema"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I: miniplayer"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C: sottotitoli"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "Da 0 a 9: vai a un punto del video"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Home e Fine: inizio e fine del video"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "Virgola e punto: un fotogramma indietro o avanti"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "< e >: più lento e più veloce"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Maiusc+N e Maiusc+P: video successivo e precedente"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/: vai alla casella di ricerca"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, risoluzione, qualità video, massima qualità, video sfocato"
   },

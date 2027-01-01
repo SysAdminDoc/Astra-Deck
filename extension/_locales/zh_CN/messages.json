@@ -2689,6 +2689,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "排除 YouTube 用 AI 将较低分辨率上传放大得到的画质（标为 Super resolution），让最佳画质就是原始上传"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "关闭 YouTube 快捷键"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "选择 YouTube 播放器的哪些按键不起作用，这样误按按键也不会让视频暂停、静音或跳转。在搜索、评论和聊天中打字照常可用。"
+  },
+  "feature_ytKey_space_name": {
+    "message": "空格：播放和暂停"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K：播放和暂停"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J：后退 10 秒"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L：前进 10 秒"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "左右方向键：后退和前进 5 秒"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "上下方向键：音量"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M：静音"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F：全屏"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T：影院模式"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I：迷你播放器"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C：字幕"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "0 到 9：跳到视频中的某个位置"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Home 和 End：视频开头和结尾"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "逗号和句号：后退或前进一帧"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "< 和 >：变慢和变快"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Shift+N 和 Shift+P：下一个和上一个视频"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/：跳到搜索框"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, 高清, 分辨率, 画质, 清晰度, 最高画质"
   },

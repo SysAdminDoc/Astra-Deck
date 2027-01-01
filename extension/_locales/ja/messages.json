@@ -2689,6 +2689,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "低い解像度でアップロードされた動画を YouTube が AI でアップスケールした画質（Super resolution と表示）を除外し、元の動画の最高画質を選びます"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "YouTube のキー操作をオフにする"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "YouTube プレーヤーのキーのうち、押しても何もしないものを選びます。うっかりキーを押しても、動画が一時停止、ミュート、スキップされません。検索、コメント、チャットへの入力はこれまでどおり使えます。"
+  },
+  "feature_ytKey_space_name": {
+    "message": "スペース: 再生と一時停止"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K: 再生と一時停止"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J: 10 秒戻る"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L: 10 秒進む"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "左右の矢印キー: 5 秒戻る・進む"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "上下の矢印キー: 音量"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M: ミュート"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F: 全画面"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T: シアターモード"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I: ミニプレーヤー"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C: 字幕"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "0〜9: 動画の途中へ移動"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Home と End: 動画の最初と最後"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "カンマとピリオド: 1 フレーム戻る・進む"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "< と >: 遅く・速く"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Shift+N と Shift+P: 次の動画と前の動画"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/: 検索ボックスへ移動"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, 解像度, 画質, 最高画質, 高画質"
   },

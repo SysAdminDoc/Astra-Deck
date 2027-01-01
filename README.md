@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.122.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `553` entries across `18` categories |
-| Runtime graph | `151` modules, including `57` peeled feature modules and `357` declared feature IDs |
+| Settings schema | `555` entries across `18` categories |
+| Runtime graph | `152` modules, including `58` peeled feature modules and `358` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -244,7 +244,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 
 SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Astra may reformat titles and draw the segments on the progress bar. Those changes are Astra's own, and SponsorBlock doesn't endorse them. Dislike estimates come from [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
-Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. Hide Shorts Remix Button follows [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798) by Ricardo Moura. Load Subtitle File follows [YouTube Local Subtitles](https://greasyfork.org/scripts/579408) by FaQxD. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq.
+Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. Hide Shorts Remix Button follows [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798) by Ricardo Moura. Load Subtitle File follows [YouTube Local Subtitles](https://greasyfork.org/scripts/579408) by FaQxD. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq. Turn Off YouTube's Keys follows [Youtube Keystrokes Blocker](https://github.com/Life-Experimentalist/Youtube-Keystrokes-Blocker) by Life Experimentalist.
 
 ## License
 
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 547 settings, with its default, the values it takes and which builds have it.
+Every one of the 549 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -400,7 +400,7 @@ Every one of the 547 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Watch page and player controls</strong>: 79 settings</summary>
+<summary><strong>Watch page and player controls</strong>: 81 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -411,6 +411,8 @@ Every one of the 547 settings, with its default, the values it takes and which b
 | <a id="setting-hideVideoEndContent"></a><strong>Hide Video End Content</strong><br><code>hideVideoEndContent</code> | Remove end cards, end screen, annotations, and video grid when videos finish. Superset of Hide End Screen Cards. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideJumpAheadButton"></a><strong>Hide Jump Ahead</strong><br><code>hideJumpAheadButton</code> | Remove the Jump Ahead prompt that appears after skipping on eligible videos. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-stickyVideo"></a><strong>Theater Split</strong><br><code>stickyVideo</code> | Fills the window with the video on watch pages. Scroll down to read comments beside it, and back to the top to fill the window again. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-youtubeKeysOff"></a><strong>Turn Off YouTube's Keys</strong><br><code>youtubeKeysOff</code> | Pick which of YouTube's own player keys do nothing, so a stray key press can't pause, mute or skip the video. Typing in search, comments and chat works as before. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.123.0</code> |
+| <a id="setting-youtubeKeysOffList"></a><strong>Youtube keys off list</strong><br><code>youtubeKeysOffList</code> | Lists the YouTube player keys that do nothing while Turn Off YouTube's Keys is on. Keys typed into a field and Space on a focused button still work. | Default: Empty list<br>Choices: <code>space</code>, <code>k</code>, <code>j</code>, <code>l</code>, <code>seekArrows</code>, <code>volumeArrows</code>, <code>m</code>, <code>f</code>, <code>t</code>, <code>i</code>, <code>c</code>, <code>digits</code>, <code>homeEnd</code>, <code>frames</code>, <code>speed</code>, <code>nextPrevious</code>, <code>slash</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.123.0</code> |
 | <a id="setting-hideAiSummary"></a><strong>Hide AI Summary</strong><br><code>hideAiSummary</code> | Remove AI summaries from videos, search results, and live chat | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideAskAi"></a><strong>Hide Ask AI</strong><br><code>hideAskAi</code> | Remove Ask buttons, panels, and search suggestions, on Shorts too | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |
 | <a id="setting-hideGeminiButtons"></a><strong>Hide Gemini Buttons</strong><br><code>hideGeminiButtons</code> | Hides YouTube's Gemini buttons and leaves its other AI features alone. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |

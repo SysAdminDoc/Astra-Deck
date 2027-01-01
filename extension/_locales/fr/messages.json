@@ -2689,6 +2689,63 @@
   "feature_autoMaxSkipUpscaled_desc": {
     "message": "Écarte les qualités que YouTube obtient en agrandissant par IA une vidéo mise en ligne en plus basse résolution (marquées Super resolution), pour que la meilleure qualité soit celle de la vidéo d'origine"
   },
+  "feature_youtubeKeysOff_name": {
+    "message": "Désactiver les touches de YouTube"
+  },
+  "feature_youtubeKeysOff_desc": {
+    "message": "Choisissez quelles touches du lecteur YouTube ne font rien, pour qu'une touche pressée par erreur ne mette pas la vidéo en pause, ne coupe pas le son et ne la fasse pas avancer. La saisie dans la recherche, les commentaires et le chat fonctionne comme avant."
+  },
+  "feature_ytKey_space_name": {
+    "message": "Espace : lecture et pause"
+  },
+  "feature_ytKey_k_name": {
+    "message": "K : lecture et pause"
+  },
+  "feature_ytKey_j_name": {
+    "message": "J : reculer de 10 secondes"
+  },
+  "feature_ytKey_l_name": {
+    "message": "L : avancer de 10 secondes"
+  },
+  "feature_ytKey_seekArrows_name": {
+    "message": "Flèches gauche et droite : reculer et avancer de 5 secondes"
+  },
+  "feature_ytKey_volumeArrows_name": {
+    "message": "Flèches haut et bas : volume"
+  },
+  "feature_ytKey_m_name": {
+    "message": "M : couper le son"
+  },
+  "feature_ytKey_f_name": {
+    "message": "F : plein écran"
+  },
+  "feature_ytKey_t_name": {
+    "message": "T : mode cinéma"
+  },
+  "feature_ytKey_i_name": {
+    "message": "I : mini-lecteur"
+  },
+  "feature_ytKey_c_name": {
+    "message": "C : sous-titres"
+  },
+  "feature_ytKey_digits_name": {
+    "message": "0 à 9 : aller à un point de la vidéo"
+  },
+  "feature_ytKey_homeEnd_name": {
+    "message": "Début et Fin : début et fin de la vidéo"
+  },
+  "feature_ytKey_frames_name": {
+    "message": "Virgule et point : une image en arrière ou en avant"
+  },
+  "feature_ytKey_speed_name": {
+    "message": "< et > : plus lent et plus rapide"
+  },
+  "feature_ytKey_nextPrevious_name": {
+    "message": "Maj+N et Maj+P : vidéo suivante et précédente"
+  },
+  "feature_ytKey_slash_name": {
+    "message": "/ : aller à la barre de recherche"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, résolution, qualité vidéo, meilleure qualité, vidéo floue"
   },

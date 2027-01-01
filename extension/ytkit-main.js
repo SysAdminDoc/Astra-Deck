@@ -2284,6 +2284,76 @@
 })();
 
     // ──────────────────────────────────────────────────────────────────
+    // Turn Off YouTube's Keys
+    // ──────────────────────────────────────────────────────────────────
+    // features/youtube-keys/index.js publishes the rows that are off. This
+    // listener goes on window in the capture phase at document start, so it
+    // runs before every key listener YouTube adds, and stops a keydown (and
+    // its keyup) for a row that's off. Nothing typed into a field, nothing with
+    // Ctrl, Alt or Meta, and no Space on a focused control is touched.
+(function() {
+    'use strict';
+    if (typeof window === 'undefined' || typeof document === 'undefined' || !document.documentElement) return;
+
+    var KEYS_ATTR = 'data-ytkit-youtube-keys-off';
+    // Space presses these itself, so a Space there is the control's, not YouTube's.
+    var PRESSABLE = 'button, a[href], summary, [role="button"], [role="link"], [role="menuitem"], '
+        + '[role="menuitemcheckbox"], [role="menuitemradio"], [role="checkbox"], [role="switch"], '
+        + '[role="tab"], [role="option"], [role="radio"]';
+    var off = {};
+    var anyOff = false;
+
+    function keyRow(event) {
+        var key = String(event.key || '');
+        if (key === ' ' || event.code === 'Space') return 'space';
+        if (key === 'ArrowLeft' || key === 'ArrowRight') return 'seekArrows';
+        if (key === 'ArrowUp' || key === 'ArrowDown') return 'volumeArrows';
+        if (key === 'Home' || key === 'End') return 'homeEnd';
+        if (/^[0-9]$/.test(key)) return 'digits';
+        if (key === ',' || key === '.') return 'frames';
+        if (key === '<' || key === '>') return 'speed';
+        if (key === '/') return 'slash';
+        var letter = key.length === 1 ? key.toLowerCase() : '';
+        if (event.shiftKey) return letter === 'n' || letter === 'p' ? 'nextPrevious' : '';
+        return /^[kjlmftic]$/.test(letter) ? letter : '';
+    }
+
+    function typedInto(target) {
+        if (!target) return false;
+        if (target.isContentEditable) return true;
+        return /^(INPUT|TEXTAREA|SELECT)$/.test(String(target.tagName || '').toUpperCase());
+    }
+
+    function stopYouTubeKey(event) {
+        if (!anyOff || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+        var row = keyRow(event);
+        if (!row || !off[row]) return;
+        var path = typeof event.composedPath === 'function' ? event.composedPath() : null;
+        var target = (path && path[0]) || event.target;
+        if (typedInto(target)) return;
+        if (row === 'space' && target && typeof target.closest === 'function' && target.closest(PRESSABLE)) return;
+        event.stopImmediatePropagation();
+    }
+
+    function sync() {
+        var next = {};
+        var any = false;
+        var rows = String(_bridgeGet(KEYS_ATTR) || '').split(',');
+        for (var i = 0; i < rows.length; i++) {
+            var row = rows[i].trim();
+            if (row) { next[row] = true; any = true; }
+        }
+        off = next;
+        anyOff = any;
+    }
+
+    window.addEventListener('keydown', stopYouTubeKey, true);
+    window.addEventListener('keyup', stopYouTubeKey, true);
+    _obsRegister([KEYS_ATTR], sync);
+    sync();
+})();
+
+    // ──────────────────────────────────────────────────────────────────
     // Feature 3.2: Auto-Dubbed Audio detection bridge
     // ──────────────────────────────────────────────────────────────────
     // `player.getAudioTrack()` is page-world only in MV3 Chromium. When the
