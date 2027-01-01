@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.120.1] (2027-01-01)
+
 ### Fixed
 - The SponsorBlock channel chip under a video's channel name now darkens when you hover it in YouTube's light theme. Its light colors used to hide the hover.
 - The SponsorBlock channel chip, its skip profile menu and the button on the ad-blocker warning card had pale blue focus outlines in light theme that barely showed against white. They're a darker blue now.

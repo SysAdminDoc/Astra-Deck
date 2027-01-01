@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "4.120.0.selector.1",
+  "assetVersion": "4.120.1.selector.1",
   "packs": {
     "appShell": {
       "stable": [
@@ -69,9 +69,10 @@
         "mhtml/YouTube.mhtml",
         "Subscriptions - YouTube.mhtml",
         "Worldwide Societal Collapse... - YouTube.mhtml",
-        "mhtml/Channel.mhtml"
+        "mhtml/Channel.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -170,9 +171,10 @@
       },
       "captureEvidence": [
         "mhtml/WatchPage.mhtml",
-        "Worldwide Societal Collapse... - YouTube.mhtml"
+        "Worldwide Societal Collapse... - YouTube.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -224,9 +226,10 @@
       },
       "captureEvidence": [
         "mhtml/WatchPage.mhtml",
-        "Worldwide Societal Collapse... - YouTube.mhtml"
+        "Worldwide Societal Collapse... - YouTube.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -247,7 +250,7 @@
         "mhtml/YouTube.mhtml",
         "Subscriptions - YouTube.mhtml"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": {
@@ -280,7 +283,7 @@
         "mhtml/SearchResults.mhtml",
         "mhtml/Channel.mhtml"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": {
@@ -338,7 +341,7 @@
         "mhtml/YouTube.mhtml",
         "mhtml/SearchResults.mhtml"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -408,7 +411,7 @@
         "Subscriptions - YouTube.mhtml",
         "Worldwide Societal Collapse... - YouTube.mhtml"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -426,9 +429,10 @@
       ],
       "hooks": {},
       "captureEvidence": [
-        "mhtml/LiveChat.mhtml"
+        "mhtml/LiveChat.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -447,9 +451,10 @@
       "hooks": {},
       "captureEvidence": [
         "mhtml/LiveChat.mhtml",
-        "docs/selector-fixture-workflow.md#watch-page-wrapper-probe"
+        "docs/selector-fixture-workflow.md#watch-page-wrapper-probe",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -467,9 +472,10 @@
       "hooks": {},
       "captureEvidence": [
         "mhtml/LiveChat.mhtml",
-        "docs/selector-fixture-workflow.md#watch-page-wrapper-probe"
+        "docs/selector-fixture-workflow.md#watch-page-wrapper-probe",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -488,9 +494,10 @@
       "captureEvidence": [
         "mhtml/WatchPage.mhtml",
         "Worldwide Societal Collapse... - YouTube.mhtml",
-        "mhtml/EmbedPlayer.mhtml"
+        "mhtml/EmbedPlayer.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": {
@@ -582,7 +589,7 @@
         "mhtml/WatchPage.mhtml",
         "mhtml/YouTube.mhtml"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -677,9 +684,10 @@
       "captureEvidence": [
         "mhtml/WatchPage.mhtml",
         "Worldwide Societal Collapse... - YouTube.mhtml",
-        "mhtml/EmbedPlayer.mhtml"
+        "mhtml/EmbedPlayer.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": {
@@ -714,9 +722,10 @@
       "captureEvidence": [
         "mhtml/WatchPage.mhtml",
         "Worldwide Societal Collapse... - YouTube.mhtml",
-        "HARDENING.md#h21"
+        "HARDENING.md#h21",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -737,9 +746,10 @@
       "hooks": {},
       "captureEvidence": [
         "mhtml/WatchPage.mhtml",
-        "Worldwide Societal Collapse... - YouTube.mhtml"
+        "Worldwide Societal Collapse... - YouTube.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -775,9 +785,10 @@
         "mhtml/YouTube.mhtml",
         "Subscriptions - YouTube.mhtml",
         "Worldwide Societal Collapse... - YouTube.mhtml",
-        "mhtml/Channel.mhtml"
+        "mhtml/Channel.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -795,9 +806,10 @@
       "hooks": {},
       "captureEvidence": [
         "mhtml/WatchPage.mhtml",
-        "Worldwide Societal Collapse... - YouTube.mhtml"
+        "Worldwide Societal Collapse... - YouTube.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -819,9 +831,10 @@
         "mhtml/WatchPage.mhtml",
         "mhtml/YouTube.mhtml",
         "Subscriptions - YouTube.mhtml",
-        "mhtml/SearchResults.mhtml"
+        "mhtml/SearchResults.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -839,9 +852,10 @@
       ],
       "hooks": {},
       "captureEvidence": [
-        "mhtml/SearchResults.mhtml"
+        "mhtml/SearchResults.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": {
@@ -928,7 +942,7 @@
         "Subscriptions - YouTube.mhtml",
         "mhtml/Shorts.mhtml"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": {
@@ -1007,9 +1021,10 @@
         "Worldwide Societal Collapse... - YouTube.mhtml",
         "mhtml/Shorts.mhtml",
         "mhtml/SearchResults.mhtml",
-        "mhtml/Channel.mhtml"
+        "mhtml/Channel.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -1030,7 +1045,7 @@
         "tests/fixtures/transcript-panel-classic.html",
         "tests/fixtures/transcript-panel-modern.html"
       ],
-      "lastVerified": "2026-11-01",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": null,
@@ -1195,9 +1210,10 @@
       },
       "captureEvidence": [
         "mhtml/WatchPage.mhtml",
-        "Worldwide Societal Collapse... - YouTube.mhtml"
+        "Worldwide Societal Collapse... - YouTube.mhtml",
+        "docs/selector-fixture-workflow.md#rendered-surface-probe"
       ],
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2027-01-01",
       "highChurn": true,
       "needsFreshCapture": false,
       "canary": {
@@ -1214,5 +1230,5 @@
       "notes": "Route state is best read from ytd-watch-flexy[video-id]."
     }
   },
-  "digest": "sha256:3638b7507166e758f3c5623244da4f1ff5eb6abf06430fe87f280579b6d41ead"
+  "digest": "sha256:f9738fcd3befbbc6424910baad408b85065865337659c4dc6e6951bcb0da3410"
 }
