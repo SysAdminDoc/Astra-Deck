@@ -1024,7 +1024,7 @@
         };
     }
 
-    const YTKIT_VERSION = '4.120.2';
+    const YTKIT_VERSION = '4.121.0';
 
     // Holds { extensionVersion, asset }. The asset was verified, signature
     // included, by the build that fetched it, and a different build has its

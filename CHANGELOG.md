@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.121.0] (2027-01-01)
+
 ### Added
 - Always Best Quality now passes over the tiers YouTube makes by upscaling a lower-resolution upload with AI (the ones marked Super resolution in the quality menu), so you get the real upload. It reads YouTube's own tag on each stream, which also catches videos where the menu shows no label. A quality you set in Per-Context Quality is left as you chose it. To get the upscaled tiers back, turn off Skip AI-Upscaled Tiers under Always Best Quality.
 
