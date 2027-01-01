@@ -367,4 +367,9 @@ test('the update notice names a release only when it is newer than the running b
     assert.equal(feed.newerReleaseVersion(text('# just a comment'), '1.0.0'), null, 'a feed without the line');
     assert.equal(feed.newerReleaseVersion(null, '1.0.0'), null);
     assert.equal(feed.newerReleaseVersion(text('# astra-latest: 4.118.0'), 'garbage'), null);
+
+    const newer = text('# astra-latest: 4.118.0');
+    assert.equal(feed.releaseNoticeTarget({}, newer, '4.117.0'), '4.118.0', 'both switches at their default');
+    assert.equal(feed.releaseNoticeTarget({ releaseUpdateNotice: false }, newer, '4.117.0'), null, 'notice off');
+    assert.equal(feed.releaseNoticeTarget({ featureDisableFeed: false }, newer, '4.117.0'), null, 'feed off');
 });

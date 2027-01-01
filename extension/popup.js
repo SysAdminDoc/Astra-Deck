@@ -3629,10 +3629,8 @@ async function refreshReleaseNotice() {
     try {
         const items = await storageGet([SETTINGS_STORAGE_KEY, FEATURE_DISABLE_FEED_CACHE_KEY, RELEASE_NOTICE_DISMISSED_KEY]);
         const settings = isPlainObject(items[SETTINGS_STORAGE_KEY]) ? items[SETTINGS_STORAGE_KEY] : {};
-        // Known-Breakage Notices off means the feed isn't read at all.
-        if (settings.featureDisableFeed === false || settings.releaseUpdateNotice === false) return null;
-        const latest = globalThis.YTKitCore?.newerReleaseVersion?.(
-            items[FEATURE_DISABLE_FEED_CACHE_KEY]?.text, manifestVersion);
+        const latest = globalThis.YTKitCore?.releaseNoticeTarget?.(
+            settings, items[FEATURE_DISABLE_FEED_CACHE_KEY]?.text, manifestVersion);
         if (!latest || items[RELEASE_NOTICE_DISMISSED_KEY] === latest) return null;
         const self = await callExtensionApi(ext?.management, 'getSelf');
         if (!RELEASE_NOTICE_INSTALL_TYPES.has(self?.installType)) return null;

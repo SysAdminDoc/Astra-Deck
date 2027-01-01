@@ -340,6 +340,14 @@
         return compareVersions(parseVersion(latest), running) > 0 ? latest : null;
     }
 
+    // The release the popup's update notice names, or null. Known-Breakage
+    // Notices off means the feed isn't read at all, so it gates the notice
+    // along with its own switch.
+    function releaseNoticeTarget(settings, text, runningVersion) {
+        if (settings?.featureDisableFeed === false || settings?.releaseUpdateNotice === false) return null;
+        return newerReleaseVersion(text, runningVersion);
+    }
+
     // Puts the latest-release line right under the envelope, replacing any
     // older one.
     function stampFeedLatestVersion(text, version) {
@@ -379,6 +387,7 @@
     core.readFeatureDisableFeedEnvelope = readFeedEnvelope;
     core.checkFeatureDisableFeedEnvelope = checkFeedEnvelope;
     core.newerReleaseVersion = newerReleaseVersion;
+    core.releaseNoticeTarget = releaseNoticeTarget;
 
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = {
@@ -390,6 +399,7 @@
             stampFeedEnvelope,
             readFeedLatestVersion,
             newerReleaseVersion,
+            releaseNoticeTarget,
             stampFeedLatestVersion,
             FEED_MAX_VALIDITY_MS,
             FEED_DEFAULT_VALIDITY_MS,
