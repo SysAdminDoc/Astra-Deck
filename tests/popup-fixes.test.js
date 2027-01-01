@@ -1414,7 +1414,8 @@ function loadReleaseNotice({ installType = 'development', settings = {}, latest 
         console: { warn() {}, error() {} },
         SETTINGS_STORAGE_KEY: 'ytSuiteSettings',
         manifestVersion: version,
-        YTKitCore: { newerReleaseVersion: require('../extension/core/feature-disable-feed.js').newerReleaseVersion },
+        // The popup asks releaseNoticeTarget, which also honors both switches.
+        YTKitCore: { releaseNoticeTarget: require('../extension/core/feature-disable-feed.js').releaseNoticeTarget },
         isPlainObject: (v) => !!v && typeof v === 'object' && !Array.isArray(v),
         storageGet: async (keys) => Object.fromEntries(keys.filter((key) => key in stored).map((key) => [key, stored[key]])),
         storageSet: async (patch) => { state.writes.push(patch); Object.assign(stored, patch); },

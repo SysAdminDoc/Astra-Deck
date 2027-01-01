@@ -262,6 +262,7 @@ test('downloadUI never requests cookies for a legacy-health token', async () => 
     const diagnostics = [];
     let nativeProofRequests = 0;
     let cookieRequests = 0;
+    const ENDPOINT_PROOF = 'b'.repeat(64);
     const result = mod.createDownloadUIFeature({
         requestNativeDownloaderToken: async () => {
             nativeProofRequests += 1;
