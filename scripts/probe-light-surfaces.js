@@ -170,6 +170,7 @@ const CASES = [
     ['ytkit-pm', 'ytkit-pm-empty-title', 'Quick settings empty title', false],
     ['ytkit-pm', 'ytkit-pm-empty-copy', 'Quick settings empty line', false],
     ['ytkit-probe-page-ground', 'ytkit-sub-count-badge', 'Channel subscriber count', false],
+    ['ytkit-probe-page-ground', 'ytkit-sb-channel-chip', 'SponsorBlock channel chip', false, 'button'],
     ['ytkit-probe-page-ground', 'ytkit-rs-button ytkit-rs-button-primary', 'Reaction spammer, start', false, 'button'],
     ['ytkit-probe-page-ground', 'ytkit-rs-button ytkit-rs-button-primary ytkit-rs-running', 'Reaction spammer, stop', false, 'button'],
     ['ytkit-anti-adblock-recovery', 'ytkit-anti-adblock-action', 'Anti-adblock recovery button', false, 'button'],
