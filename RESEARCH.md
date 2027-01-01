@@ -10,23 +10,23 @@ Astra Deck `v4.120.1` (released 2027-01-01) is a local-first YouTube extension f
 Top opportunities, in order:
 
 1. Stop Auto Max Quality from picking YouTube's AI-upscaled "Super resolution" tier over the original upload (P1, M, Verified live).
-2. Honor Firefox's optional data-collection grant for what the downloader sends to Astra Downloader, or declare it as website activity (P1, M).
+2. Read Firefox's optional data grant before the downloader sends format and quality to Astra Downloader (P2, M).
 3. Leave creator-styled captions alone when Subtitle Styling is on (P2, S).
 4. A caption study mode: pause after each line, replay the line, and opt-in selectable captions for popup dictionaries (P2, M).
-5. Sort a playlist you own and save the order to YouTube, with a preview and undo, plus a duplicate finder (P2, M).
+5. Sort a playlist you own and save the order to YouTube, with undo, plus a duplicate finder (P2, L, after the signed-in checks).
 6. Live chat rules by role and regex, a members-only view, and highlighted mentions (P2, M).
 7. Turn off YouTube's own keyboard shortcuts one key at a time (P2, S).
-8. Fit on-device AI to the model: size summaries to `inputQuota`, constrain the video chat's JSON, and say when Edge watermarks a drafted comment (P2, S each).
+8. Fit on-device AI to the model: size summaries to `inputQuota` (M), constrain the video chat's JSON (S), and say when Edge watermarks a drafted comment (S), all P2.
 9. Watch history cleanup buttons and a local search of past titles (P2, M).
 
-Fixed during this pass: the `minimatch` 11.0.33 and `brace-expansion` 5.1.6 advisories (`56180394`), a Chrome Web Store checklist line that told the submitter to declare cookies the store build can't read (`22c75b16`), two settings descriptions that left out half of what they do (`230a2a70`), and the Tampermonkey version that actually enforces library hashes (`25408cab`).
+Fixed during this pass: the `minimatch` 11.0.33 and `brace-expansion` 5.1.6 advisories (`56180394`), a Chrome Web Store checklist line that told the submitter to declare cookies the store build can't read (`22c75b16`), two settings descriptions that left out half of what they do (`230a2a70`), and the Tampermonkey version that actually enforces library hashes (`25408cab`). The outside review turned up two more, fixed in the same run: Watch Page Tabs labels that never left English and didn't tell a screen reader which view was showing (`afc3b5de`), and a live chat filter that kept an old verdict when a recycled row's new message differed only past its first 120 characters (`3fef3001`).
 
 ## Product Map
 
 - **Core workflows**: hide or filter feeds (Video Hider, Shorts, subscription groups, AI-label lookups); control playback (speed memory, quality, audio chain, SponsorBlock, DeArrow, dislike counts); study a video (transcripts, dual subtitles, notes, chapters, on-device or own-key AI); look after attention (Digital Wellbeing caps with a hard mode since 4.119.0, breaks, schedules); hand downloads to the local Astra Downloader app.
 - **Personas**: people who want a calmer YouTube, heavy subscribers, students and language learners, viewers fighting automatic translation and dubbing, live stream regulars, and self-hosted archivists.
 - **Platforms**: Chrome 120+ and other Chromium browsers, Firefox 153+, Tampermonkey and Violentmonkey. Desktop `youtube.com` only (every content script excludes `m.youtube.com`). Build profiles: `store-safe`, `chromium-store`, `github-full`.
-- **Distribution**: GitHub Releases. `v4.120.1` is Latest, with CRX, ZIP, XPI, SBOM, `SHA256SUMS` and signed update feeds. ZIP installs hear about new releases through the known-breakage feed (4.118.0).
+- **Distribution**: GitHub Releases. `v4.120.1` is Latest, with CRX, ZIP, XPI, SBOM and `SHA256SUMS`, and the selector and known-breakage feeds are signed. Three things lag: every channel in `release-channels.json` still serves 4.82.0 until the screen reader pass, `allowed-signers` holds no key yet, so `SHA256SUMS` can't be verified, and the XPI is unsigned (`Roadmap_Blocked.md`). ZIP installs hear about new releases through the known-breakage feed (4.118.0).
 - **Data flows**: `extension/core/data-flow.js` lists every outside origin. AI calls go from the browser to the provider the user picked, or stay on the device with Chrome's built-in models. The known-breakage feed comes from `raw.githubusercontent.com` at most every six hours while Known-Breakage Notices is on.
 
 ## Competitive Landscape
@@ -62,14 +62,14 @@ Tracker on 2027-01-01: 0 open issues, 0 open pull requests. Closed: #52 (calmer 
 **Broken or likely broken**
 
 - **Auto Max Quality picks AI-upscaled streams.** YouTube announced on 2025-10-29 that it upscales videos uploaded below 1080p and labels them "super resolution" in the quality menu. A live probe on 2027-01-01 (signed out, Chrome 159) read `getAvailableQualityData()` on `0N1_0SUGlDQ`. The 1080p and 720p entries carry `paygatedQualityDetails: { paygatedIndicatorText: "Super resolution" }`, and their adaptive formats carry `xtags` `CgcKAnNyEgEx`, a protobuf holding `sr=1`, the marker yt-dlp keys on (PR 15050, merged 2025-11-16). 480p is the real upload. `pickBest` in `extension/ytkit-main.js:1367` takes the top entry, so it forces the upscaled 1080p. On `TMO4NH8HAHQ` the formats carry the same tag but the quality list has no label at all, so a fix can't rely on the label alone. **Verified.**
-- **Firefox data consent for the downloader.** `extension/core/data-flow.js:148-157` declares the download format and quality sent to Astra Downloader as optional `technicalAndInteraction` data. Mozilla says transmission means anything "handled outside the add-on or the local browser" and that optional data isn't granted by default. No code reads `permissions.getAll().data_collection` or requests it, so a Firefox build sends the choice whether or not it was granted. Mozilla's own example for the `websiteActivity` category is "actions, such as saving and downloading", and that category can be required. **Verified** in code. How AMO review treats it **needs** a submission.
+- **Firefox data consent for the downloader.** Every artifact already requires `browsingActivity`, `websiteContent` and `websiteActivity` (`extension/core/data-flow.js:177-181`), and the downloader's entry requires `authenticationInfo` (`:154-157`), so the video URL, title and cookies are declared. The download format and quality are declared as optional `technicalAndInteraction` data (`:154-157`), which Mozilla's table describes as "extension usage and settings data". Mozilla says transmission means anything "handled outside the add-on or the local browser" and that optional data isn't granted by default. No code reads `permissions.getAll().data_collection`, so a Firefox build sends the two settings whether or not they were granted, and Auto Download on Visit (`ytkit.js:27046`) does it with no click. **Verified** in code. How AMO review treats it **needs** a submission.
 - **Subtitle Styling flattens styled captions.** `extension/features/subtitles/index.js:82-93` forces color and background on every `.ytp-caption-segment` and moves every caption window with `!important`, so a creator's colored or positioned track loses its layout. **Verified** in code. Which videos use styled tracks **needs live validation**.
-- **Edge watermarks Prompt API text.** Microsoft's Prompt API page (2026-11-23) says Edge 158 adds an invisible watermark to generated text. The comment drafter types that text straight into YouTube's comment box (`features/comment-draft/index.js:180` and `:122`), and the video chat's `citationsFor` only `trim()`s cue IDs (`core/ai-summary-artifacts.js:131-140`), which leaves zero-width characters in place. **Verified** in code. Whether the mark lands inside an ID **needs** a run on Edge 158.
+- **Edge watermarks Prompt API text.** Microsoft's Prompt API page (2026-11-23) says Edge 158 adds an invisible watermark to generated text. The comment drafter types that text straight into YouTube's comment box (`features/comment-draft/index.js:180` and `:122`), and the video chat's `parseQaResponse` only trims cue IDs (`core/ai-summary-artifacts.js:493`), which leaves the watermark's four code points (U+200B U+034F U+2060 U+200B, per Microsoft's watermark page) in place. Edge skips the mark on answers made with `responseConstraint`. **Verified** in code. Whether the mark lands inside an ID **needs** a run on Edge 158.
 
 **Risks to measure**
 
 - `extension/sidepanel.js:548` reads the whole of `storage.local` and serializes it to count keys and bytes, and the side panel does that again on every local storage write while it's open (`:1000`). With `unlimitedStorage`, bookmarks, notes and history, that grows without a cap. Chrome has `getBytesInUse()` and Chrome 130+ has `getKeys()`. **Likely** to matter only on large profiles, so measure first.
-- The on-device summary caps its input at 4,000 characters (`features/local-summary/index.js:15`) whatever the model allows. Chrome's guidance (2026-11-27) says to check `inputQuota` and `measureInputUsage()` instead. Long videos get summarized from their first few minutes. **Verified** in code.
+- The on-device summary caps its input at 4,000 characters (`features/local-summary/index.js:15`) whatever the model allows. It samples passages from the whole transcript (`condenseTranscript`, `:197-218`), so long videos are covered but thinly. Chrome's guidance (2026-11-27) says to check `inputQuota` and `measureInputUsage()` instead. **Verified** in code.
 - The userscript's library pins are only as strong as the manager. Tampermonkey fixed its `@require` hash enforcement in 5.5.1 (2026-10-01) and Violentmonkey doesn't check at all. `INSTALL.md` now names 5.5.1.
 
 **Supply chain**
@@ -83,9 +83,9 @@ Tracker on 2027-01-01: 0 open issues, 0 open pull requests. Closed: #52 (calmer 
 
 ## Architecture Assessment
 
-- **One quality path, three callers.** Auto Max Quality (`ytkit-main.js:1387`), the per-context target (`:2393-2417`) and the Shorts player all read `getAvailableQualityData()`. A shared filter for upscaled tiers belongs in one helper there, fed by the quality list and, when it's silent, by the player response's `adaptiveFormats[].xtags` or the `xtags` query parameter.
+- **Quality paths.** Auto Max Quality's `apply` (`ytkit-main.js:1387-1412`) has two branches: the quality list through `pickBest`, and a `getAvailableQualityLevels()` fallback (`:1409`) that never reaches `pickBest`. A per-context choice the user made goes through `applyContextQuality` (`:1541`) and should stay as chosen, and Audio Only (`:2391-2423`) picks the cheapest tier on purpose. The upscaled-tier filter belongs in one helper both Auto Max branches call, keyed on the player response's `adaptiveFormats[].xtags`, with the label as a fallback.
 - **Caption layer.** Dual subtitles, styling, local subtitle files and the transcript viewer each read cues separately. A study mode (pause per line, replay, selectable text, CSV export) wants one cue timeline the player can be driven from. `core/transcript-service.js` and `core/transcript-index.js` already hold the cues.
-- **Playlist writes.** Astra already posts Innertube `browse/edit_playlist` for Watch Later Undo with the sign-in proof header (4.117.0). Sorting and dedupe are more of the same action list (`ACTION_MOVE_VIDEO_AFTER`, `ACTION_REMOVE_VIDEO`), so they should share that writer and its tests rather than start a second one.
+- **Playlist writes.** Astra already posts Innertube `browse/edit_playlist` for Watch Later Undo with the sign-in proof header (4.117.0), but it names videos by `removedVideoId`, which can't tell two copies of one video apart. Sorting and dedupe should share its transport and tests and address entries by `setVideoId`, which `playlistMenuItemOwnership` (`ytkit.js:4341`) already reads. That write path hasn't run signed in yet, so these wait on the throwaway-account sitting.
 - **On-device AI.** `core/local-ai.js` wraps `LanguageModel`. Chrome's Prompt API now takes image and audio input and `responseConstraint` JSON schemas (chromestatus 5134603979063296). The video chat describes its JSON shape in prose (`core/ai-summary-artifacts.js:463`), so a malformed answer costs the user a reply.
 - **Small platform wins.** `scheduler.yield()` (Chrome 129+, Firefox 142+) can replace the two `setTimeout(0)` yields in `core/transcript-index.js:222` and `ytkit.js:36638`, with the timeout kept for Chrome 120 to 128. Firefox 163 (2027-01-12) adds an IntersectionObserver `delay` option, which the passed-over observer (`features/passed-over/index.js:109`) could use.
 - **Tests.** The userscript manager smoke pins Violentmonkey 2.47.0 (`scripts/userscript-manager-fixtures.json:8`). AMO's stable is 2.50.0 (2026-10-26), and the 2.50.7 beta (2026-12-20) scopes `GM_cookie` to the script's own domains, so the smoke tests a manager people no longer get. ScriptCat 1.6.0 beta (2026-12-28) isolates GM APIs from the page and isn't covered at all.
@@ -116,6 +116,18 @@ Tracker on 2027-01-01: 0 open issues, 0 open pull requests. Closed: #52 (calmer 
 - `topDomains` dynamic ad rules on Chrome 145+: only worth it if a nested-frame ad request is seen slipping past `initiatorDomains`.
 - A local activity log for parents: only useful with a settings lock, and Astra isn't a parental control.
 - PocketTube's multi-column deck: a second home page, not a setting.
+
+**Outside review (2027-01-01).** Two reviewers from other model families read the drafts blind, one with the code and one with the documents only. Each claim was checked against the code or the source before anything changed. These held and changed the plan:
+
+- The Firefox item had the wrong premise. The three core data categories were already required, so the real gap is the optional settings data and the automatic download path.
+- Playlist writes have to address entries by `setVideoId`, and the quality fallback at `ytkit-main.js:1409` skips `pickBest`.
+- Edge's watermark is four code points, and Edge leaves constrained answers unmarked.
+- The summary sampler already covers the whole transcript, and the Summarizer's types can't express Q&A.
+- A toast can't carry the history Undo, and the chat frame loads no regex guard.
+- Watch Page Tabs already covers half the sidebar idea.
+- Locales, private-window stores and keyboard access were missing from most items. The rules now sit once at the top of the roadmap section.
+
+Two fixes landed from it (see the summary). Two objections didn't hold. A required data category wouldn't add a new consent prompt, because the install prompt already lists required categories in every build. And the update feeds are signed (the selector and known-breakage feeds). What lags is the release channels, which the product map now says.
 
 ## Sources
 
@@ -153,6 +165,9 @@ Tracker on 2027-01-01: 0 open issues, 0 open pull requests. Closed: #52 (calmer 
 - https://github.com/yt-dlp/yt-dlp/pull/15050
 - https://github.com/yt-dlp/yt-dlp/issues/15433
 - https://github.com/yt-dlp/yt-dlp/issues/18197
+- https://learn.microsoft.com/en-us/windows/ai/apis/text-watermarking
+- https://developer.chrome.com/docs/ai/summarizer-api
+- https://raw.githubusercontent.com/LuanRT/YouTube.js/main/src/core/managers/PlaylistManager.ts
 
 **Competitors and adjacent projects**
 - https://chromewebstore.google.com/detail/hoombieeljmmljlkjmnheibnpciblicm
@@ -231,4 +246,4 @@ Tracker on 2027-01-01: 0 open issues, 0 open pull requests. Closed: #52 (calmer 
 
 ## Open Questions
 
-None block prioritization. One default needs the maintainer's eye before it ships: whether Auto Max Quality should skip upscaled tiers by default (the roadmap item recommends yes). The signed-in checks, store listings and release signing wait on the maintainer in `Roadmap_Blocked.md`.
+None block prioritization. Two defaults need the maintainer's eye before they ship: whether Auto Max Quality should skip upscaled tiers by default (the roadmap item recommends yes), and whether a Firefox download without the optional data grant should go out with the companion's own format and quality (recommended) or ask first. The signed-in checks, store listings and release signing wait on the maintainer in `Roadmap_Blocked.md`.
