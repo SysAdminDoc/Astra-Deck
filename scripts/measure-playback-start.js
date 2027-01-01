@@ -53,7 +53,7 @@ const DEFAULT_VIDEOS = Object.freeze([
 ]);
 
 function parseArgs(argv) {
-    const options = { videos: [...DEFAULT_VIDEOS], runs: 3, timeoutMs: 30000, browser: '', ublock: '', out: '' };
+    const options = { videos: [...DEFAULT_VIDEOS], runs: 3, timeoutMs: 30000, browser: '', ublock: '', out: '', offFirst: false };
     for (let i = 0; i < argv.length; i += 1) {
         const arg = argv[i];
         const next = () => {
@@ -68,6 +68,10 @@ function parseArgs(argv) {
         else if (arg === '--browser') options.browser = next();
         else if (arg === '--ublock') options.ublock = path.resolve(next());
         else if (arg === '--out') options.out = path.resolve(next());
+        // The second watch page of a fresh profile is where YouTube tends to
+        // show its first pre-roll, so flipping the order gives that slot to
+        // the rules-off lane.
+        else if (arg === '--off-first') options.offFirst = true;
         else throw new Error(`Unknown argument: ${arg}`);
     }
     if (!options.videos.length || options.videos.some((id) => !/^[A-Za-z0-9_-]{11}$/.test(id))) {
@@ -115,15 +119,22 @@ function summarize(trials) {
 
 // Main world, before YouTube's own scripts. Records the first frame the main
 // video paints while no ad is showing, and whether an ad showed first.
+// While an ad shows it keeps the first and latest ad frame's clock and media
+// time, so a report can say whether the ad played at normal speed or crawled.
 const FIRST_FRAME_SCRIPT = `(() => {
     window.__astraFirstFrameMs = null;
     window.__astraAdSeen = false;
+    window.__astraAdFrames = null;
     const watch = () => {
         const video = document.querySelector('#movie_player video.html5-main-video');
         if (!video || typeof video.requestVideoFrameCallback !== 'function') return false;
-        const onFrame = () => {
+        const onFrame = (now, metadata) => {
             if (document.querySelector('#movie_player.ad-showing')) {
                 window.__astraAdSeen = true;
+                const frame = { ms: now, media: metadata.mediaTime };
+                const frames = window.__astraAdFrames || (window.__astraAdFrames = { first: frame });
+                frames.last = frame;
+                frames.duration = video.duration;
                 video.requestVideoFrameCallback(onFrame);
                 return;
             }
@@ -192,6 +203,20 @@ function stallError(client, error) {
     };
 }
 
+// Seconds of ad played per second of clock between the first and latest ad
+// frame. About 1 is a normal ad; well under 1 is an ad that keeps buffering.
+function adPlayback(frames) {
+    if (!frames?.first || !frames.last) return null;
+    const wallSeconds = (frames.last.ms - frames.first.ms) / 1000;
+    const mediaSeconds = frames.last.media - frames.first.media;
+    return {
+        wallSeconds: Math.round(wallSeconds * 10) / 10,
+        mediaSeconds: Math.round(mediaSeconds * 10) / 10,
+        rate: wallSeconds > 1 ? Math.round((mediaSeconds / wallSeconds) * 100) / 100 : null,
+        duration: Number.isFinite(frames.duration) ? Math.round(frames.duration * 10) / 10 : null
+    };
+}
+
 async function timeTrial(client, videoId, timeoutMs) {
     try {
         await client.send('Network.clearBrowserCache', {}, CDP_CALL_MS);
@@ -202,15 +227,16 @@ async function timeTrial(client, videoId, timeoutMs) {
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {
         const state = await evaluate(client,
-            '({ ms: window.__astraFirstFrameMs, ad: window.__astraAdSeen === true, href: location.href })', CDP_CALL_MS).catch(() => null);
+            '({ ms: window.__astraFirstFrameMs, ad: window.__astraAdSeen === true, frames: window.__astraAdFrames, href: location.href })',
+            CDP_CALL_MS).catch(() => null);
         if (state?.href?.includes(videoId) && Number.isFinite(state.ms)) {
-            return { firstFrameMs: Math.round(state.ms), adSeen: state.ad, timedOut: false };
+            return { firstFrameMs: Math.round(state.ms), adSeen: state.ad, adPlayback: adPlayback(state.frames), timedOut: false };
         }
         await sleep(100);
     }
-    const ad = await evaluate(client, 'window.__astraAdSeen === true', CDP_CALL_MS).catch(() => false);
+    const ad = await evaluate(client, '({ seen: window.__astraAdSeen === true, frames: window.__astraAdFrames })', CDP_CALL_MS).catch(() => null);
     const stall = await evaluate(client, STALL_SCRIPT, CDP_CALL_MS).catch((error) => stallError(client, error));
-    return { firstFrameMs: null, adSeen: ad === true, timedOut: true, stall };
+    return { firstFrameMs: null, adSeen: ad?.seen === true, adPlayback: adPlayback(ad?.frames), timedOut: true, stall };
 }
 
 async function findPage(port, timeoutMs) {
@@ -254,7 +280,7 @@ async function runBrowser(candidate, extensionDirs, options, lanes) {
         for (let run = 0; run < options.runs; run += 1) {
             // Alternate which lane goes first, so a warming network or cache
             // on the far end doesn't always favor the same one.
-            const order = run % 2 ? [...lanes].reverse() : lanes;
+            const order = (run + (options.offFirst ? 1 : 0)) % 2 ? [...lanes].reverse() : lanes;
             for (const lane of order) {
                 await setRules(backgroundClient, lane.rules);
                 for (const videoId of options.videos) {
@@ -262,7 +288,8 @@ async function runBrowser(candidate, extensionDirs, options, lanes) {
                     const result = await timeTrial(tab.client, videoId, options.timeoutMs).finally(() => tab.close());
                     trials.push({ lane: lane.name, run, videoId, ...result });
                     const shown = result.timedOut ? `timeout ${JSON.stringify(result.stall)}` : `${result.firstFrameMs} ms`;
-                    console.log(`[playback-start] ${lane.name} run ${run + 1} ${videoId}: ${shown}${result.adSeen ? ' (ad first)' : ''}`);
+                    const ad = result.adSeen ? ` (ad first ${JSON.stringify(result.adPlayback)})` : '';
+                    console.log(`[playback-start] ${lane.name} run ${run + 1} ${videoId}: ${shown}${ad}`);
                 }
             }
         }
@@ -301,7 +328,7 @@ async function main(argv = process.argv.slice(2)) {
                 }
                 const summary = summarize(trials);
                 const report = { measuredAt: new Date().toISOString(), browser: candidate.label, signedIn: false, options: {
-                    videos: options.videos, runs: options.runs, timeoutMs: options.timeoutMs, ublock: Boolean(options.ublock)
+                    videos: options.videos, runs: options.runs, timeoutMs: options.timeoutMs, ublock: Boolean(options.ublock), offFirst: options.offFirst
                 }, summary, trials };
                 fs.mkdirSync(OUT_DIR, { recursive: true });
                 const out = options.out || path.join(OUT_DIR, `playback-start-${report.measuredAt.replace(/[:.]/g, '-')}.json`);
@@ -328,4 +355,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { DEFAULT_VIDEOS, FIRST_FRAME_SCRIPT, median, parseArgs, summarize };
+module.exports = { DEFAULT_VIDEOS, FIRST_FRAME_SCRIPT, adPlayback, median, parseArgs, summarize };

@@ -7,7 +7,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { summarize, median, parseArgs, DEFAULT_VIDEOS } = require('../scripts/measure-playback-start.js');
+const { adPlayback, summarize, median, parseArgs, DEFAULT_VIDEOS } = require('../scripts/measure-playback-start.js');
 
 test('the summary keeps timeouts out of the medians and reports the rules\' cost', () => {
     assert.equal(median([5, 1, 3]), 3);
@@ -29,4 +29,13 @@ test('the summary keeps timeouts out of the medians and reports the rules\' cost
     assert.equal(parseArgs([]).runs, 3);
     assert.throws(() => parseArgs(['--videos', 'short']), /11-character/);
     assert.throws(() => parseArgs(['--runs', '0']), /at least 1/);
+    assert.equal(parseArgs([]).offFirst, false);
+    assert.equal(parseArgs(['--off-first']).offFirst, true);
+});
+
+test('an ad that plays 6 s of media over 20 s of clock reads as a 0.3 rate', () => {
+    const crawl = adPlayback({ first: { ms: 1000, media: 0.5 }, last: { ms: 21000, media: 6.5 }, duration: 15.02 });
+    assert.deepEqual(crawl, { wallSeconds: 20, mediaSeconds: 6, rate: 0.3, duration: 15 });
+    assert.equal(adPlayback({ first: { ms: 0, media: 0 }, last: { ms: 500, media: 0.5 } }).rate, null, 'too short to rate');
+    assert.equal(adPlayback(null), null);
 });
