@@ -11466,6 +11466,17 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         border-color: rgba(245,158,11,0.24) !important;
                         background: rgba(255,255,255,0.08) !important;
                     }
+                    /* The chat stays dark in YouTube's light theme, and the
+                       dropdown's label and arrow take YouTube's light text
+                       color from inside the button unless told otherwise. */
+                    html[data-ytkit-livechat-premium] yt-live-chat-header-renderer tp-yt-paper-button#label :is(#label-text, yt-icon) {
+                        color: var(--ytkit-livechat-text) !important;
+                    }
+                    html[data-ytkit-livechat-premium] yt-live-chat-header-renderer :is(tp-yt-paper-button#label, button):focus-visible,
+                    html[data-ytkit-livechat-premium] yt-live-chat-message-renderer :is(a, button):focus-visible {
+                        outline: 2px solid var(--ytkit-livechat-accent) !important;
+                        outline-offset: 2px !important;
+                    }
 
                     html[data-ytkit-livechat-premium] yt-live-chat-text-message-renderer,
                     html[data-ytkit-livechat-premium] yt-live-chat-membership-item-renderer,
@@ -11563,7 +11574,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     html[data-ytkit-livechat-premium] #timestamp.yt-live-chat-text-message-renderer {
                         flex: 0 0 auto !important;
                         margin: 0 10px 0 0 !important;
-                        color: var(--ytkit-livechat-soft) !important;
+                        color: var(--ytkit-livechat-muted) !important;
                         font-size: 10px !important;
                         font-weight: 700;
                         letter-spacing: 0.12em;

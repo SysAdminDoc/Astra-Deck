@@ -1147,6 +1147,7 @@
                         gap: 6px;
                         font-weight: 500;
                         white-space: nowrap;
+                        text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
                     }
                     .ytkit-sb-tooltip-label[hidden] { display: none; }
                     .ytkit-sb-tooltip-label::before {

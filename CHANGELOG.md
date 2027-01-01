@@ -8,10 +8,14 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ### Fixed
 - The SponsorBlock channel chip under a video's channel name now darkens when you hover it in YouTube's light theme. Its light colors used to hide the hover.
-- The keyboard focus rings in Subscription Groups and the Digital Wellbeing prompts were faint see-through outlines that were hard to spot. They're solid colors now. In light theme, the buttons in the channel health list and the member picker's checkboxes and close button also get the light ring instead of the dark one. The SponsorBlock channel chip, its skip profile menu and the button on the ad-blocker warning card had pale blue focus outlines in light theme that barely showed against white. They're a darker blue now.
+- The SponsorBlock channel chip, its skip profile menu and the button on the ad-blocker warning card had pale blue focus outlines in light theme that barely showed against white. They're a darker blue now.
+- With Windows High Contrast turned on, keyboard focus in Subscription Groups showed no outline at all. You get the system's focus outline there now.
+- The Snooze button on the Digital Wellbeing daily limit card was white on white in YouTube's light theme. You can read it now.
+- Subscription Groups chips had lost their purple and blue tints to the toolbar's plain button style, and in light theme the selected chip went white on light grey when you hovered it. Chips keep their colors now and darken a little on hover.
+- In live chat with YouTube's light theme, the "Top chat" menu label was dark text on the chat's dark header. The header buttons also showed no outline when you tabbed to them. Both are fixed, and message timestamps are a little easier to read.
 - The download size next to each quality now gets its "~" when Astra Downloader says the size is only an estimate. Sizes the Downloader estimated used to look exact.
 - Turning the built-in ad rules back on from the ad-blocker warning card could fail if another YouTube tab loaded at the same moment. The rules stayed off until the next page load. Pausing them had the same problem the other way around.
-- Hovering a SponsorBlock segment on the progress bar now shows its category, with a color swatch, in YouTube's own preview above the bar. Cached segments say when they were cached. The old hover text never appeared because the markers let the mouse pass through to the bar.
+- Hovering a SponsorBlock segment on the progress bar now shows its category, with a color swatch, in YouTube's own preview above the bar. Cached segments say when they were cached, and the label has a shadow so it stays readable over bright frames. The old hover text never appeared because the markers let the mouse pass through to the bar.
 
 ## [4.120.0] (2026-12-31)
 

@@ -703,12 +703,6 @@
                         transform: translateY(-1px);
                         filter: brightness(1.03);
                     }
-                    .ytkit-wellbeing-btn:focus-visible {
-                        box-shadow: 0 0 0 2px rgba(8,11,16,0.92), 0 0 0 4px #89b4fa;
-                    }
-                    .ytkit-wellbeing-card[data-kind="cap"] .ytkit-wellbeing-btn:focus-visible {
-                        box-shadow: 0 0 0 2px rgba(8,11,16,0.92), 0 0 0 4px #fbbf24;
-                    }
                     @media (max-width: 560px) {
                         .ytkit-wellbeing-card {
                             padding: 18px 18px 16px;
