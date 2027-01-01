@@ -3,11 +3,11 @@
   "resolutionOverrides": [
     {
       "package": "brace-expansion",
-      "range": "^5.0.12",
-      "reason": "Seven advisories in 2026, the most recent (2026-09-29) a quadratic-time rewrite that 5.0.9 still allowed, all reachable only through development tooling.",
-      "answersAdvisory": "GHSA-q2hr-2g5m-vwhr",
-      "advisoryUrl": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
-      "lastCheckedOn": "2026-10-05",
+      "range": "^5.1.6",
+      "reason": "Nine advisories on its own repository in 2026, the most recent (2026-11-11, high) unbounded parsing and expansion work that every release below 5.0.13 allows, all reachable only through development tooling. The floor is 5.1.6 because minimatch 11.0.33 asks for ^5.1.6.",
+      "answersAdvisory": "GHSA-6jwq-xf8q-xcwh",
+      "advisoryUrl": "https://github.com/juliangruber/brace-expansion/security/advisories/GHSA-6jwq-xf8q-xcwh",
+      "lastCheckedOn": "2027-01-01",
       "recheckBecause": "This package's history is a mitigation being bypassed rather than one fix holding, so a pin that looks current is not evidence that it is."
     },
     {
@@ -78,11 +78,11 @@
     },
     {
       "package": "minimatch",
-      "range": "^11.0.31",
-      "reason": "A glob with repeated **/.. grows its pattern set without bound at optimizationLevel 2 and up, and every release below 11.0.1 is affected. Globs here come from this repository and from web-ext, so it is reachable only through development tooling. eslint 10 and the eslint 9 inside addons-linter read only the Minimatch class and the named exports, which 11 keeps. The floor is 11.0.31 because the 2026-12-24 to 2026-12-29 advisories (DFA cache eviction bypass, superlinear mergeRows compile time, quadratic compile time on a 64 KiB pattern) cover 11.0.0 through 11.0.30, and the last of them was published only on minimatch's own repository.",
-      "answersAdvisory": "GHSA-j45f-28x4-x885",
-      "advisoryUrl": "https://github.com/isaacs/minimatch/security/advisories/GHSA-j45f-28x4-x885",
-      "lastCheckedOn": "2026-12-31",
+      "range": "^11.0.33",
+      "reason": "A glob with repeated **/.. grows its pattern set without bound at optimizationLevel 2 and up, and every release below 11.0.1 is affected. Globs here come from this repository and from web-ext, so it is reachable only through development tooling. eslint 10 and the eslint 9 inside addons-linter read only the Minimatch class and the named exports, which 11 keeps. The floor is 11.0.33 because the 2026-12-24 to 2026-12-31 advisories (DFA cache eviction bypass, superlinear mergeRows compile time, quadratic compile time on a 64 KiB pattern, and a magic pattern with an unclosed [ that stays quadratic in the bundled tokenizer) cover 11.0.0 through 11.0.31, and they were published only on minimatch's own repository. 11.0.33 adds one dependency, @isaacs/nonrecursive-glob-match (BlueOak-1.0.0, the same license as minimatch).",
+      "answersAdvisory": "GHSA-58cg-cf7x-xrp8",
+      "advisoryUrl": "https://github.com/isaacs/minimatch/security/advisories/GHSA-58cg-cf7x-xrp8",
+      "lastCheckedOn": "2027-01-01",
       "recheckBecause": "Drop the pin once eslint and addons-linter both declare a fixed minimatch range themselves."
     },
     {

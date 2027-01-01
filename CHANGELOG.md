@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Changed
+- The build tools move to `minimatch` 11.0.33 and `brace-expansion` 5.1.6. Both older releases had advisories posted on their own project pages (2026-12-31 and 2026-11-11), which `npm audit` doesn't show. Neither package ships inside the extension or the userscript.
+
 ## [4.120.1] (2027-01-01)
 
 ### Fixed
