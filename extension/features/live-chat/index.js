@@ -279,8 +279,10 @@
                 // recycled node keep the verdict computed for the message it
                 // used to hold: a hidden node stayed hidden over innocent new
                 // text, and a cleared node stayed visible over text that should
-                // have been filtered.
-                const signature = `${settingsSignature}:${author.length}:${text.length}:${author}:${text.slice(0, 120)}`;
+                // have been filtered. The whole text goes in (a chat message
+                // is at most 200 characters): a prefix let two messages that
+                // differ only past it share one verdict.
+                const signature = `${settingsSignature}:${author.length}:${text.length}:${author}:${text}`;
                 if (message.dataset?.ytkitChatFilterSignature === signature) return;
                 // Word-boundary/suffix match only: a bare substring test hid
                 // legitimate users like "Abbott" or "Botany" by default.

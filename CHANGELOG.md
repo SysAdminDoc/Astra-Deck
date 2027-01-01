@@ -8,6 +8,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ### Fixed
 - Watch Page Tabs now shows its Description, Comments, Chapters and Transcript labels in your language instead of always in English. Screen readers also hear which view is showing, since each button says whether it's pressed and the bar has a name.
+- The live chat keyword filter no longer misses a word near the end of a long message. When YouTube reused a chat row for a new message from the same person, with the same length and the same opening, the filter kept its old verdict.
 
 ## [4.120.2] (2027-01-01)
 

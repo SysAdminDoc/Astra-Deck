@@ -82,8 +82,6 @@ test('recycled chat renderers re-evaluate instead of keeping the previous messag
         'the settings part of the signature must be named separately');
     assert.match(scanBody, /const signature = `\$\{settingsSignature\}[\s\S]{0,80}\$\{author\}/,
         'the per-message signature must include the author');
-    assert.match(scanBody, /text\.slice\(0, 120\)/,
-        'the per-message signature must include the message text');
     assert.notEqual(scanBody.indexOf('const author ='), -1, 'anchor: the author declaration must exist or the ordering is vacuous');
     assert.ok(scanBody.indexOf('const signature =') > scanBody.indexOf('const author ='),
         'the signature must be computed after reading the content it covers');
@@ -96,6 +94,44 @@ test('recycled chat renderers re-evaluate instead of keeping the previous messag
         'the premium scan must re-derive when the author changes');
 });
 
+
+test('a recycled chat renderer is filtered again when only the end of its message changes', async () => {
+    const { fakeTreeDocument, fakeNode } = require('../helpers/monolith');
+    const { createLiveChatRuntime } = require('../../extension/features/live-chat/index.js');
+    const lead = 'a'.repeat(130);
+    const author = fakeNode({ tag: 'span' });
+    author.textContent = 'viewer';
+    const body = fakeNode({ tag: 'span' });
+    body.textContent = `${lead} hello`;
+    const message = fakeNode({ tag: 'yt-live-chat-text-message-renderer' });
+    message.querySelector = (selector) => (selector === '#author-name' ? author : (selector === '#message' ? body : null));
+    const doc = fakeTreeDocument((selector) => (selector === 'yt-live-chat-text-message-renderer' ? [message] : null));
+    let onMutation = null;
+    const win = {
+        location: { pathname: '/live_chat' },
+        MutationObserver: class { constructor(fn) { onMutation = fn; } observe() {} disconnect() {} },
+        requestAnimationFrame: (fn) => fn(),
+        addEventListener() {},
+        removeEventListener() {}
+    };
+    const runtime = createLiveChatRuntime({
+        document: doc,
+        window: win,
+        browser: { storage: { local: { get: async () => ({ ytSuiteSettings: { chatKeywordFilter: 'spoil' } }) }, onChanged: { addListener() {}, removeListener() {} } } },
+        core: {},
+        schemaApi: {},
+        injectStyle: () => fakeNode()
+    });
+    await runtime.start();
+    onMutation();
+    assert.notEqual(message.dataset.ytkitChatFiltered, '1', 'nothing to filter in the first message');
+
+    // Same author, same length, same first 130 characters; only the end differs.
+    body.textContent = `${lead} spoil`;
+    onMutation();
+    assert.equal(message.dataset.ytkitChatFiltered, '1', 'the keyword at the end of the new message is caught');
+    runtime.destroy();
+});
 
 test('the chat mode-notice toggle hides the renderer and ships on by default', () => {
     // "Slow mode is on" (and the members-only / subscribers-only notices that
