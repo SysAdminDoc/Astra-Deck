@@ -5263,7 +5263,7 @@
     "message": "salvare le impostazioni, cambiare impostazioni, più configurazioni"
   },
   "feature_shareMenuCleaner_desc": {
-    "message": "Rimuovi i pulsanti social media dalla finestra di condivisione, lasciando solo l'opzione copia URL"
+    "message": "Rimuovi i pulsanti social media dalla finestra di condivisione, lasciando solo l'opzione copia URL. I link nelle descrizioni e nei commenti portano direttamente al sito invece di passare dalla pagina di reindirizzamento di YouTube"
   },
   "feature_shareMenuCleaner_name": {
     "message": "Menu condivisione pulito"
@@ -5446,7 +5446,7 @@
     "message": "Barra di ricerca quadrata"
   },
   "feature_stickyChat_desc": {
-    "message": "Mantieni il pannello della chat live fissato in cima alla barra laterale durante lo scorrimento"
+    "message": "Mantieni il pannello della chat live fissato in cima alla barra laterale durante lo scorrimento. A schermo intero la chat fluttua sopra il video e puoi trascinarla e regolarne l'opacità"
   },
   "feature_stickyChat_name": {
     "message": "Chat live fissa"

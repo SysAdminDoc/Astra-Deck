@@ -5284,7 +5284,7 @@
     "message": "save my settings, switch settings, several setups, backup"
   },
   "feature_shareMenuCleaner_desc": {
-    "message": "Removes social media buttons from the share dialog, leaving only the URL copy option"
+    "message": "Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube's redirect page"
   },
   "feature_shareMenuCleaner_name": {
     "message": "Clean Share Menu"
@@ -5467,7 +5467,7 @@
     "message": "Square Search Bar"
   },
   "feature_stickyChat_desc": {
-    "message": "Keeps the live chat panel pinned at the top of the sidebar when scrolling"
+    "message": "Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity"
   },
   "feature_stickyChat_name": {
     "message": "Sticky Live Chat"

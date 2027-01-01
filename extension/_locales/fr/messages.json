@@ -5263,7 +5263,7 @@
     "message": "enregistrer les réglages, changer de réglages, plusieurs configurations"
   },
   "feature_shareMenuCleaner_desc": {
-    "message": "Supprime les boutons de réseaux sociaux du dialogue de partage, ne laissant que l'option de copie d'URL"
+    "message": "Supprime les boutons de réseaux sociaux du dialogue de partage, ne laissant que l'option de copie d'URL. Les liens des descriptions et des commentaires mènent directement à leur site au lieu de passer par la page de redirection de YouTube"
   },
   "feature_shareMenuCleaner_name": {
     "message": "Menu de partage épuré"
@@ -5446,7 +5446,7 @@
     "message": "Barre de recherche carrée"
   },
   "feature_stickyChat_desc": {
-    "message": "Garder le panneau de chat en direct épinglé en haut de la barre latérale lors du défilement"
+    "message": "Garder le panneau de chat en direct épinglé en haut de la barre latérale lors du défilement. En plein écran, le chat flotte au-dessus de la vidéo, et vous pouvez le déplacer et régler son opacité"
   },
   "feature_stickyChat_name": {
     "message": "Chat en direct épinglé"

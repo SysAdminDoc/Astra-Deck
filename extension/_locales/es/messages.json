@@ -5263,7 +5263,7 @@
     "message": "guardar ajustes, cambiar ajustes, varias configuraciones"
   },
   "feature_shareMenuCleaner_desc": {
-    "message": "Elimina los botones de redes sociales del diálogo de compartir, dejando solo la opción de copiar URL"
+    "message": "Elimina los botones de redes sociales del diálogo de compartir, dejando solo la opción de copiar URL. Los enlaces de las descripciones y los comentarios van directamente a su sitio en lugar de pasar por la página de redirección de YouTube"
   },
   "feature_shareMenuCleaner_name": {
     "message": "Menú de compartir limpio"
@@ -5446,7 +5446,7 @@
     "message": "Barra de búsqueda cuadrada"
   },
   "feature_stickyChat_desc": {
-    "message": "Mantiene el panel de chat en vivo fijado en la parte superior de la barra lateral al desplazarse"
+    "message": "Mantiene el panel de chat en vivo fijado en la parte superior de la barra lateral al desplazarse. En pantalla completa, el chat flota sobre el vídeo y puedes arrastrarlo y ajustar su opacidad"
   },
   "feature_stickyChat_name": {
     "message": "Chat en vivo fijo"

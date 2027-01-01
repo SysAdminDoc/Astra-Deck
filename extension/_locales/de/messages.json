@@ -5263,7 +5263,7 @@
     "message": "Einstellungen speichern, Einstellungen wechseln, mehrere Einstellungen"
   },
   "feature_shareMenuCleaner_desc": {
-    "message": "Entfernt Social-Media-Schaltflächen aus dem Teilen-Dialog, sodass nur die URL-Kopieroption übrig bleibt"
+    "message": "Entfernt Social-Media-Schaltflächen aus dem Teilen-Dialog, sodass nur die URL-Kopieroption übrig bleibt. Links in Beschreibungen und Kommentaren führen direkt zur Zielseite statt über die Weiterleitungsseite von YouTube"
   },
   "feature_shareMenuCleaner_name": {
     "message": "Teilen-Menü bereinigen"
@@ -5446,7 +5446,7 @@
     "message": "Eckige Suchleiste"
   },
   "feature_stickyChat_desc": {
-    "message": "Hält das Live-Chat-Panel beim Scrollen oben in der Seitenleiste angeheftet"
+    "message": "Hält das Live-Chat-Panel beim Scrollen oben in der Seitenleiste angeheftet. Im Vollbild schwebt der Chat über dem Video, du kannst ihn verschieben und seine Deckkraft einstellen"
   },
   "feature_stickyChat_name": {
     "message": "Angehefteter Live-Chat"

@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Fixed
+- The Sticky Live Chat and Clean Share Menu descriptions now say everything the two settings do. Sticky Live Chat also floats chat over the video in fullscreen, where you can drag it and change its opacity. Clean Share Menu also sends links in descriptions and comments straight to their site, skipping YouTube's redirect page. Neither description mentioned it before, in settings or in the README.
+
 ### Changed
 - The build tools move to `minimatch` 11.0.33 and `brace-expansion` 5.1.6. Both older releases had advisories posted on their own project pages (2026-12-31 and 2026-11-11), which `npm audit` doesn't show. Neither package ships inside the extension or the userscript.
 

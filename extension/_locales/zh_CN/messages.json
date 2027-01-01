@@ -5263,7 +5263,7 @@
     "message": "保存设置, 切换设置, 多套设置"
   },
   "feature_shareMenuCleaner_desc": {
-    "message": "从分享对话框中移除社交媒体按钮，只保留 URL 复制选项"
+    "message": "从分享对话框中移除社交媒体按钮，只保留 URL 复制选项。描述和评论中的链接直接打开目标网站，不再经过 YouTube 的跳转页面"
   },
   "feature_shareMenuCleaner_name": {
     "message": "清理分享菜单"
@@ -5446,7 +5446,7 @@
     "message": "方形搜索栏"
   },
   "feature_stickyChat_desc": {
-    "message": "滚动时将直播聊天面板固定在侧边栏顶部"
+    "message": "滚动时将直播聊天面板固定在侧边栏顶部。全屏时聊天会悬浮在视频上方，可拖动并调整不透明度"
   },
   "feature_stickyChat_name": {
     "message": "固定直播聊天"
