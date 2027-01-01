@@ -112,22 +112,31 @@ function summarize(trials) {
             medianMs: median(lane.times) === null ? null : Math.round(median(lane.times))
         };
     }
-    const on = out['rules-on']?.medianMs;
-    const off = out['rules-off']?.medianMs;
-    return { lanes: out, rulesCostMs: Number.isFinite(on) && Number.isFinite(off) ? on - off : null };
+    const cost = (onLane, offLane) => {
+        const on = out[onLane]?.medianMs;
+        const off = out[offLane]?.medianMs;
+        return Number.isFinite(on) && Number.isFinite(off) ? on - off : null;
+    };
+    return {
+        lanes: out,
+        rulesCostMs: cost('rules-on', 'rules-off'),
+        rulesCostWithUblockMs: cost('rules-on-with-ublock', 'rules-off-with-ublock')
+    };
 }
 
 // Main world, before YouTube's own scripts. Records the first frame the main
 // video paints while no ad is showing, and whether an ad showed first.
 // While an ad shows it keeps the first and latest ad frame's clock and media
 // time, so a report can say whether the ad played at normal speed or crawled.
+// It follows the element too: with uBlock Origin Lite loaded, YouTube can
+// swap in a new video element, and a callback left on the old one never fires
+// while the new one plays.
 const FIRST_FRAME_SCRIPT = `(() => {
     window.__astraFirstFrameMs = null;
     window.__astraAdSeen = false;
     window.__astraAdFrames = null;
-    const watch = () => {
-        const video = document.querySelector('#movie_player video.html5-main-video');
-        if (!video || typeof video.requestVideoFrameCallback !== 'function') return false;
+    let watched = null;
+    const watch = (video) => {
         const onFrame = (now, metadata) => {
             if (document.querySelector('#movie_player.ad-showing')) {
                 window.__astraAdSeen = true;
@@ -141,9 +150,16 @@ const FIRST_FRAME_SCRIPT = `(() => {
             if (window.__astraFirstFrameMs === null) window.__astraFirstFrameMs = performance.now();
         };
         video.requestVideoFrameCallback(onFrame);
-        return true;
     };
-    const tick = () => { if (!watch()) setTimeout(tick, 25); };
+    const tick = () => {
+        if (window.__astraFirstFrameMs !== null) return;
+        const video = document.querySelector('#movie_player video.html5-main-video');
+        if (video && video !== watched && typeof video.requestVideoFrameCallback === 'function') {
+            watched = video;
+            watch(video);
+        }
+        setTimeout(tick, 25);
+    };
     tick();
 })();`;
 
@@ -322,8 +338,11 @@ async function main(argv = process.argv.slice(2)) {
                     { name: 'rules-off', rules: false }
                 ]);
                 if (options.ublock) {
-                    trials.push(...await runBrowser(candidate, [stageDir, options.ublock], { ...options, runs: 1 }, [
-                        { name: 'rules-on-with-ublock', rules: true }
+                    // Both lanes, so what uBlock costs on its own stays apart
+                    // from anything Astra's rules add beside it.
+                    trials.push(...await runBrowser(candidate, [stageDir, options.ublock], options, [
+                        { name: 'rules-on-with-ublock', rules: true },
+                        { name: 'rules-off-with-ublock', rules: false }
                     ]));
                 }
                 const summary = summarize(trials);

@@ -24,6 +24,11 @@ test('the summary keeps timeouts out of the medians and reports the rules\' cost
     assert.deepEqual(summary.lanes['rules-on'], { trials: 3, timeouts: 1, adsSeen: 1, medianMs: 1300 });
     assert.deepEqual(summary.lanes['rules-off'], { trials: 2, timeouts: 0, adsSeen: 0, medianMs: 1050 });
     assert.equal(summary.rulesCostMs, 250);
+    assert.equal(summary.rulesCostWithUblockMs, null, 'no uBlock lanes, no uBlock cost');
+    assert.equal(summarize([
+        { lane: 'rules-on-with-ublock', firstFrameMs: 3000, timedOut: false },
+        { lane: 'rules-off-with-ublock', firstFrameMs: 2900, timedOut: false }
+    ]).rulesCostWithUblockMs, 100);
 
     assert.equal(DEFAULT_VIDEOS.length, 10);
     assert.equal(parseArgs([]).runs, 3);
