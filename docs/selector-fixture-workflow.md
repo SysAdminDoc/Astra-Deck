@@ -59,9 +59,10 @@ npm run probe:selector-surfaces
 npm run probe:selector-surfaces -- --surfaces feedCard,modals --chrome '<path>'
 ```
 
-It doesn't sign in, so anything only an account can see prints as unproven. Comments,
-the settings menu and live chat aren't on its route either, since the captures cover
-those. A surface proved this way should cite
+It doesn't sign in, so anything only an account can see prints as unproven. It opens
+the player's settings menu on the watch stop, and it visits a round-the-clock stream
+(`LIVE_VIDEO_ID` in the script) on the watch page and in the chat popout, so live chat
+prints as unproven on a day that stream is off air. A surface proved this way should cite
 `docs/selector-fixture-workflow.md#rendered-surface-probe` in its `captureEvidence`.
 
 ### Watch-page CDP capture

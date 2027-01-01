@@ -34,6 +34,15 @@ const {
 } = require('./capture-watch-mhtml.js');
 
 const WATCH_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+// Lofi Girl's round-the-clock stream. If it's ever off air, live chat prints as
+// unproven; swap in any stream that's on air that day.
+const LIVE_VIDEO_ID = 'jfKfPfyJRdk';
+
+// The settings menu only builds its items once it has been opened.
+const OPEN_SETTINGS = `(async () => {
+    document.querySelector('#movie_player .ytp-settings-button')?.click();
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+})()`;
 
 const OPEN_TRANSCRIPT = `(async () => {
     document.querySelector('ytd-text-inline-expander #expand, tp-yt-paper-button#expand')?.click();
@@ -78,7 +87,12 @@ const STOPS = [
     { name: 'playables', url: 'https://www.youtube.com/playables' },
     { name: 'search', url: 'https://www.youtube.com/results?search_query=news' },
     { name: 'transcript', url: WATCH_URL, action: OPEN_TRANSCRIPT },
+    { name: 'settings menu', action: OPEN_SETTINGS },
     { name: 'dialog', action: OPEN_DIALOG },
+    // The watch page holds the chat frame; the chat itself lives in its iframe,
+    // so the popout is where the chat renderers can be counted.
+    { name: 'live watch', url: `https://www.youtube.com/watch?v=${LIVE_VIDEO_ID}` },
+    { name: 'live chat', url: `https://www.youtube.com/live_chat?v=${LIVE_VIDEO_ID}` },
 ];
 
 function parseArgs(argv) {
