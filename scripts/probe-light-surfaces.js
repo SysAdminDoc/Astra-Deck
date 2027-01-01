@@ -489,7 +489,9 @@ function extractCss(relative, exportName) {
     const RULE = /([^{}`;]{3,2000})\{([^{}`]{0,4000})\}/g;
     let match;
     while ((match = RULE.exec(withoutComments)) !== null) {
-        const selector = match[1].trim().replace(/\s+/g, ' ');
+        // injectStyle(['a{..}', 'b{..}'].join('')) leaves the string joint "', '" in front
+        // of every rule after the first, and Chromium drops each one as a bad selector.
+        const selector = match[1].trim().replace(/^(['"])\s*,\s*\1/, '').trim().replace(/\s+/g, ' ');
         const body = match[2];
         // Keep the token-definition blocks too. They are `:root {` and
         // `html:not([dark]) {`, which name no ytkit class, so a selector-only

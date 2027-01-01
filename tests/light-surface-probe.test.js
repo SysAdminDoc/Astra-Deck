@@ -114,6 +114,16 @@ test('a JS call that looks like a rule never reaches the page', () => {
     }
 });
 
+// injectStyle(['a{}', 'b{}'].join('')) puts the string joint "', '" in front of every
+// rule after the first. Chromium drops those as bad selectors, four of them in the
+// local captions block.
+test('a CSS array joined in JS reaches the page without its string joints', () => {
+    const page = probe.extractCss('extension/ytkit.js', null).join('\n');
+    assert.ok(/(^|\n)\.ytkit-localsub-text\{/.test(page), 'the local captions text rule has to reach the probe page');
+    const joint = page.match(/(^|\n)['"]\s*,\s*['"][^{\n]{0,60}/);
+    assert.equal(joint && joint[0].trim(), null, 'a rule kept a JS string joint');
+});
+
 test('a selector counts as balanced only when everything in it closes', () => {
     for (const good of [
         '.ytkit-a',
