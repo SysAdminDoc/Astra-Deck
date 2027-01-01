@@ -5550,6 +5550,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "Caption Text Shadow"
   },
+  "feature_subStyleKeepCreatorStyles_desc": {
+    "message": "Leave colors and placement alone on captions their creator styled, like color-coded speakers or lines moved off on-screen text"
+  },
+  "feature_subStyleKeepCreatorStyles_name": {
+    "message": "Keep Creator Caption Styles"
+  },
   "feature_subscriptionAiTags_desc": {
     "message": "Shift+click a group to get tags for it from Chrome's built-in AI. The video titles stay on your computer."
   },

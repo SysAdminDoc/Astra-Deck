@@ -631,7 +631,8 @@
     "stopShortsLooping",
     "hideShortsShopStickers",
     "hideSubscriptionsRelevantShelf",
-    "hideRecommendedNewBadge"
+    "hideRecommendedNewBadge",
+    "subStyleKeepCreatorStyles"
   ],
   "expectedAbsent": [
     "preferredQuality",

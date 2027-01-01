@@ -5529,6 +5529,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "자막 텍스트 그림자"
   },
+  "feature_subStyleKeepCreatorStyles_desc": {
+    "message": "화자별 색상이나 화면 글자를 피해 옮긴 줄처럼 크리에이터가 꾸민 자막의 색과 위치는 그대로 둡니다"
+  },
+  "feature_subStyleKeepCreatorStyles_name": {
+    "message": "크리에이터 자막 스타일 유지"
+  },
   "feature_subscriptionAiTags_desc": {
     "message": "Shift 키를 누른 채 그룹을 클릭하면 Chrome에 내장된 AI가 태그를 만들어 줘요. 동영상 제목은 컴퓨터 밖으로 나가지 않아요."
   },

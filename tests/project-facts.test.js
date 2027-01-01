@@ -46,8 +46,8 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Update Notice for ZIP Installs 544, Hide Comment GIFs and Images 545,
     // Daily Limit Action 546, Comment Danmaku and its opacity 548,
     // Blur Instead of Hide 549, Hide Channel Banner and Backdrop 550,
-    // Skip AI-Upscaled Tiers 552.
-    assert.equal(facts.schemaEntries, 552);
+    // Skip AI-Upscaled Tiers 552, Keep Creator Caption Styles 553.
+    assert.equal(facts.schemaEntries, 553);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -84,8 +84,8 @@ test('project facts are collected from the shipped source surfaces', () => {
     // timestamps on the progress bar 348, Open Streams on Live Chat 349,
     // Vocal Remover 350 and Speed Through Silence 351, Load Subtitle File 352,
     // Daily Limit Action 353, Comment Danmaku and its opacity 355,
-    // Skip AI-Upscaled Tiers 356.
-    assert.equal(facts.featureIds.length, 356);
+    // Skip AI-Upscaled Tiers 356, Keep Creator Caption Styles 357.
+    assert.equal(facts.featureIds.length, 357);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -105,7 +105,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`552` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`553` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

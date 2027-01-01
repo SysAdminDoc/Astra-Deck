@@ -5529,6 +5529,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "Ombre du texte des sous-titres"
   },
+  "feature_subStyleKeepCreatorStyles_desc": {
+    "message": "Ne touche ni aux couleurs ni à la position des sous-titres stylés par leur créateur, comme des voix par couleur ou des lignes déplacées hors du texte à l'écran"
+  },
+  "feature_subStyleKeepCreatorStyles_name": {
+    "message": "Conserver le style des sous-titres du créateur"
+  },
   "feature_subscriptionAiTags_desc": {
     "message": "Cliquez sur un groupe avec la touche Maj enfoncée pour obtenir des tags de l'IA intégrée à Chrome. Les titres des vidéos restent sur votre ordinateur."
   },

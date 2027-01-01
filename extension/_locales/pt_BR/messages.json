@@ -5529,6 +5529,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "Sombra do texto das legendas"
   },
+  "feature_subStyleKeepCreatorStyles_desc": {
+    "message": "Não muda cores nem posição das legendas que o criador estilizou, como falas por cor ou linhas afastadas do texto na tela"
+  },
+  "feature_subStyleKeepCreatorStyles_name": {
+    "message": "Manter o estilo de legenda do criador"
+  },
   "feature_subscriptionAiTags_desc": {
     "message": "Clique em um grupo com Shift pressionado para receber tags da IA integrada do Chrome. Os títulos dos vídeos ficam no seu computador."
   },

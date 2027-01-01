@@ -5529,6 +5529,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "字幕テキストの影"
   },
+  "feature_subStyleKeepCreatorStyles_desc": {
+    "message": "話者ごとの色分けや画面上の文字を避けた配置など、クリエイターが整えた字幕の色と位置はそのままにします"
+  },
+  "feature_subStyleKeepCreatorStyles_name": {
+    "message": "クリエイターの字幕スタイルを保つ"
+  },
   "feature_subscriptionAiTags_desc": {
     "message": "グループを Shift キーを押しながらクリックすると、Chrome 内蔵の AI がタグを付けます。動画のタイトルがパソコンの外に出ることはありません。"
   },

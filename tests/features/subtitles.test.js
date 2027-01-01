@@ -341,3 +341,60 @@ test('dual subtitles find tracks after an in-page navigation and avoid the langu
     runtime.destroy();
     assert.deepEqual(bridge.at(-1), ['clear', 'data-ytkit-want-caption-track']);
 });
+
+test('a creator\'s own caption colors and placement are kept unless the switch is off', () => {
+    const kept = buildSubtitleCss({ subStyleColor: '#ff0000', subStyleBottomOffset: 20 });
+    const guard = 'html:not([data-ytkit-creator-captions])';
+    const ruleFor = (css, property) => css.split('}').find((rule) => rule.includes(`${property}:`)) || '';
+    for (const property of ['color', 'background', 'text-shadow', 'bottom']) {
+        assert.ok(ruleFor(kept, property).includes(guard), `${property} steps aside for a styled track`);
+    }
+    assert.ok(!ruleFor(kept, 'font-size').includes(guard), 'the size still applies to every track');
+
+    const forced = buildSubtitleCss({ subStyleColor: '#ff0000', subStyleKeepCreatorStyles: false });
+    assert.ok(!forced.includes(guard));
+    assert.equal(declaration(forced, 'color'), '#ff0000');
+
+    const html = new Map();
+    let observed = null;
+    let onNavigate = null;
+    let videoId = 'vid12345678';
+    const bridge = [];
+    const watcher = subtitlesApi.createCreatorCaptionWatcher({
+        document: {
+            documentElement: {
+                getAttribute: (name) => (html.has(name) ? html.get(name) : null),
+                setAttribute: (name, value) => html.set(name, String(value)),
+                removeAttribute: (name) => html.delete(name)
+            }
+        },
+        getVideoId: () => videoId,
+        publishBridgeAttribute: (name, value) => bridge.push(['set', name, value]),
+        clearBridgeAttribute: (name) => bridge.push(['clear', name]),
+        addNavigateRule: (_id, fn) => { onNavigate = fn; },
+        removeNavigateRule: () => { onNavigate = null; },
+        MutationObserver: class {
+            constructor(fn) { observed = fn; }
+            observe() {}
+            disconnect() { observed = null; }
+        }
+    });
+    watcher.start();
+    assert.deepEqual(bridge, [['set', 'data-ytkit-watch-caption-styles', 'on']]);
+    assert.equal(html.has('data-ytkit-creator-captions'), false);
+
+    html.set('data-ytkit-caption-styled', 'vid12345678|yes');
+    observed();
+    assert.equal(html.has('data-ytkit-creator-captions'), true);
+
+    videoId = 'next2345678';
+    onNavigate();
+    assert.equal(html.has('data-ytkit-creator-captions'), false, 'the last video\'s captions say nothing about this one');
+
+    html.set('data-ytkit-caption-styled', 'next2345678|yes');
+    observed();
+    watcher.stop();
+    assert.equal(html.has('data-ytkit-creator-captions'), false);
+    assert.deepEqual(bridge.at(-1), ['clear', 'data-ytkit-watch-caption-styles']);
+    assert.equal(onNavigate, null);
+});

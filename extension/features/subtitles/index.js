@@ -78,19 +78,76 @@
             ? '2px 2px 4px rgba(0,0,0,0.9)'
             : 'none';
         const colorHex = normaliseHex(s.subStyleColor, '#ffffff') || '#ffffff';
+        // A track whose creator set its own colors or placement keeps them.
+        // CREATOR_CAPTIONS_ATTR is on <html> while one is showing.
+        const keep = s.subStyleKeepCreatorStyles !== false ? `html:not([${CREATOR_CAPTIONS_ATTR}]) ` : '';
         return `
                     .ytp-caption-segment {
                         font-size: ${sizePct}% !important;
-                        color: ${colorHex} !important;
-                        background: ${bgRgba} !important;
                         ${fam ? `font-family: ${fam} !important;` : ''}
-                        text-shadow: ${shadow} !important;
                         padding: 2px 6px !important;
                     }
-                    .caption-window, .ytp-caption-window-container {
+                    ${keep}.ytp-caption-segment {
+                        color: ${colorHex} !important;
+                        background: ${bgRgba} !important;
+                        text-shadow: ${shadow} !important;
+                    }
+                    ${keep}.caption-window, ${keep}.ytp-caption-window-container {
                         bottom: ${bottom}% !important;
                     }
                 `;
+    }
+
+    const WATCH_CAPTION_STYLES_ATTR = 'data-ytkit-watch-caption-styles';
+    const CAPTION_STYLED_ATTR = 'data-ytkit-caption-styled';
+    const CREATOR_CAPTIONS_ATTR = 'data-ytkit-creator-captions';
+
+    // ytkit-main.js reads YouTube's own caption download and publishes
+    // `videoId|yes` when it carries the creator's colors or placement. This
+    // puts CREATOR_CAPTIONS_ATTR on <html> while that's true of the open video.
+    function createCreatorCaptionWatcher(options = {}) {
+        const doc = options.document || (typeof document !== 'undefined' ? document : null);
+        const getVideoId = typeof options.getVideoId === 'function' ? options.getVideoId : () => '';
+        const publish = typeof options.publishBridgeAttribute === 'function' ? options.publishBridgeAttribute : () => {};
+        const clear = typeof options.clearBridgeAttribute === 'function' ? options.clearBridgeAttribute : () => {};
+        const addNavigateRule = typeof options.addNavigateRule === 'function' ? options.addNavigateRule : () => {};
+        const removeNavigateRule = typeof options.removeNavigateRule === 'function' ? options.removeNavigateRule : () => {};
+        const Observer = options.MutationObserver
+            || (typeof MutationObserver !== 'undefined' ? MutationObserver : null);
+        let observer = null;
+        let running = false;
+        const root = () => doc?.documentElement || null;
+        const update = () => {
+            const html = root();
+            if (!running || !html) return;
+            const videoId = String(getVideoId() || '');
+            const styled = Boolean(videoId) && html.getAttribute?.(CAPTION_STYLED_ATTR) === `${videoId}|yes`;
+            if (styled) html.setAttribute?.(CREATOR_CAPTIONS_ATTR, '');
+            else html.removeAttribute?.(CREATOR_CAPTIONS_ATTR);
+        };
+        return {
+            start() {
+                if (running || !root()) return;
+                running = true;
+                if (Observer) {
+                    observer = new Observer(update);
+                    observer.observe(root(), { attributes: true, attributeFilter: [CAPTION_STYLED_ATTR] });
+                }
+                addNavigateRule('subtitleStylingCreatorCaptions', update);
+                publish(WATCH_CAPTION_STYLES_ATTR, 'on');
+                update();
+            },
+            update,
+            stop() {
+                if (!running) return;
+                running = false;
+                observer?.disconnect?.();
+                observer = null;
+                removeNavigateRule('subtitleStylingCreatorCaptions');
+                clear(WATCH_CAPTION_STYLES_ATTR);
+                root()?.removeAttribute?.(CREATOR_CAPTIONS_ATTR);
+            }
+        };
     }
 
     function normaliseLanguageCode(value) {
@@ -744,7 +801,8 @@
         parsePreferredLanguageList,
         pickPreferredCaptionTrack,
         pickSecondaryCaptionTrack,
-        createDualLanguageSubtitlesRuntime
+        createDualLanguageSubtitlesRuntime,
+        createCreatorCaptionWatcher
     });
 
     // v4.47.0 NF5 wave 1: register with the v4.7.0 lifecycle module so
@@ -776,7 +834,8 @@
             parsePreferredLanguageList,
             pickPreferredCaptionTrack,
             pickSecondaryCaptionTrack,
-            createDualLanguageSubtitlesRuntime
+            createDualLanguageSubtitlesRuntime,
+            createCreatorCaptionWatcher
         };
     }
 })();

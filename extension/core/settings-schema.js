@@ -918,6 +918,7 @@ const SETTINGS_SCHEMA = Object.freeze([
     Object.freeze({ key: "subStyleBgColor", category: "subtitles", type: "string", maxLength: 64, pattern: "^(?:|#[0-9A-Fa-f]{3,8}|rgba?\\([^)]{1,64}\\)|hsla?\\([^)]{1,64}\\)|[A-Za-z]{1,24})$", defaultValue: "#000000", risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
     Object.freeze({ key: "subStyleBottomOffset", category: "subtitles", type: "number", defaultValue: 10, min: 0, max: 90, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
     Object.freeze({ key: "subStyleTextShadow", category: "subtitles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
+    Object.freeze({ key: "subStyleKeepCreatorStyles", category: "subtitles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.123.0" }),
 
     // ─── research-ai ───
     Object.freeze({ key: "filmotTitleRestore", category: "enrichment", type: "boolean", defaultValue: false, risk: "api", profile: "github-full", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.107.0" }),

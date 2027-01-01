@@ -5529,6 +5529,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "ظل نص التسميات التوضيحية"
   },
+  "feature_subStyleKeepCreatorStyles_desc": {
+    "message": "يترك ألوان الترجمة وموضعها كما هي عندما نسّقها صانعها، مثل تلوين المتحدثين أو نقل السطور بعيدًا عن النص الظاهر على الشاشة"
+  },
+  "feature_subStyleKeepCreatorStyles_name": {
+    "message": "الإبقاء على نمط ترجمة صانع المحتوى"
+  },
   "feature_subscriptionAiTags_desc": {
     "message": "انقر على مجموعة مع الضغط على Shift للحصول على علامات لها من الذكاء الاصطناعي المدمج في Chrome. تبقى عناوين الفيديوهات على جهازك."
   },

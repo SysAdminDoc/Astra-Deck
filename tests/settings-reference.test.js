@@ -57,8 +57,8 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 543 with Comment Danmaku and its opacity,
     // 544 with Blur Instead of Hide,
     // 545 with Hide Channel Banner and Backdrop,
-    // 546 with Skip AI-Upscaled Tiers.
-    assert.equal(entries.length, 546);
+    // 547 with Keep Creator Caption Styles.
+    assert.equal(entries.length, 547);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

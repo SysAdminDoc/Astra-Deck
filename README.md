@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.122.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `552` entries across `18` categories |
-| Runtime graph | `151` modules, including `57` peeled feature modules and `356` declared feature IDs |
+| Settings schema | `553` entries across `18` categories |
+| Runtime graph | `151` modules, including `57` peeled feature modules and `357` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 546 settings, with its default, the values it takes and which builds have it.
+Every one of the 547 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -848,7 +848,7 @@ Every one of the 546 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Subtitles</strong>: 14 settings</summary>
+<summary><strong>Subtitles</strong>: 15 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -866,6 +866,7 @@ Every one of the 546 settings, with its default, the values it takes and which b
 | <a id="setting-subStyleBgColor"></a><strong>Caption Background Color</strong><br><code>subStyleBgColor</code> | Choose the color behind caption text | Default: <code>#000000</code><br>Hex color | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-subStyleBottomOffset"></a><strong>Caption Bottom Offset</strong><br><code>subStyleBottomOffset</code> | Move captions up from the bottom edge of the player | Default: <code>10</code><br>Range: <code>0 to 90</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-subStyleTextShadow"></a><strong>Caption Text Shadow</strong><br><code>subStyleTextShadow</code> | Add a dark shadow so captions stay readable over bright video | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-subStyleKeepCreatorStyles"></a><strong>Keep Creator Caption Styles</strong><br><code>subStyleKeepCreatorStyles</code> | Leave colors and placement alone on captions their creator styled, like color-coded speakers or lines moved off on-screen text | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.123.0</code> |
 
 </details>
 

@@ -5529,6 +5529,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "字幕文字阴影"
   },
+  "feature_subStyleKeepCreatorStyles_desc": {
+    "message": "创作者设计过的字幕保留原有颜色和位置，例如按说话人区分颜色，或为避开画面文字而移开的字幕"
+  },
+  "feature_subStyleKeepCreatorStyles_name": {
+    "message": "保留创作者的字幕样式"
+  },
   "feature_subscriptionAiTags_desc": {
     "message": "按住 Shift 点击某个组，即可让 Chrome 内置的 AI 为它生成标签。视频标题不会离开你的电脑。"
   },

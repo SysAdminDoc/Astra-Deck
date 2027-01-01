@@ -164,7 +164,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // of Hide with its keyword list, the banner and backdrop toggles and the
     // release update notice add 188 between them.
     // Skip AI-Upscaled Tiers adds 49 (its default plus its sync-list entry).
-    assert.equal(assessment.totalBytes, 188159);
+    // Keep Creator Caption Styles adds 33 for its default-on toggle.
+    assert.equal(assessment.totalBytes, 188192);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

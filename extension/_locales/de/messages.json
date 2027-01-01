@@ -5529,6 +5529,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "Untertiteltextschatten"
   },
+  "feature_subStyleKeepCreatorStyles_desc": {
+    "message": "Lässt Farben und Position unverändert, wenn der Creator die Untertitel gestaltet hat, etwa farbige Sprecher oder Zeilen, die Text im Bild ausweichen"
+  },
+  "feature_subStyleKeepCreatorStyles_name": {
+    "message": "Untertitelstil des Creators behalten"
+  },
   "feature_subscriptionAiTags_desc": {
     "message": "Klicke mit gedrückter Umschalttaste auf eine Gruppe, um Tags von der eingebauten KI von Chrome zu bekommen. Die Videotitel bleiben auf deinem Computer."
   },

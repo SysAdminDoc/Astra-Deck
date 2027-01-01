@@ -10,13 +10,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P2
 
-- [ ] P2: Leave creator-styled caption tracks alone when Subtitle Styling is on
-  Why: Subtitle Styling forces color, background and position on every caption with `!important`, so a creator's colored or placed captions lose their layout.
-  Evidence: `extension/features/subtitles/index.js:82-93`; SmartTube #4625 (15 reactions) asks for exactly these tracks to keep their styles.
-  Touches: `extension/features/subtitles/index.js`, `extension/core/settings-schema.js`, `extension/default-settings.json`, its tests.
-  Acceptance: on a track whose segments carry their own inline color, or whose caption windows YouTube places away from the bottom, styling leaves color and position alone (a "Keep creator caption styles" switch, on by default). Plain tracks are styled as today. A fixture with a styled segment covers both.
-  Complexity: S
-
 - [ ] P2: Caption study mode: pause after each line, replay the line, and opt-in selectable captions
   Why: Language Reactor gives per-line pausing away free and asbplayer is built around it, while Astra's dual subtitle layer can't even be selected by a popup dictionary.
   Evidence: asbplayer README ("Automatically pause at the beginning or end of every subtitle"), Lingosive's Language Reactor page (2026-12-06), Subadub README; `extension/features/subtitles/index.js:624` sets `pointer-events: none; user-select: none`; the only auto-pause setting is `autoPauseOnSwitch`.

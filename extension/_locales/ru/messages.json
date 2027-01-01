@@ -5529,6 +5529,12 @@
   "feature_subStyleTextShadow_name": {
     "message": "Тень текста субтитров"
   },
+  "feature_subStyleKeepCreatorStyles_desc": {
+    "message": "Не трогает цвета и расположение субтитров, оформленных автором, например цвета для разных говорящих или строки, сдвинутые от текста на экране"
+  },
+  "feature_subStyleKeepCreatorStyles_name": {
+    "message": "Сохранять стиль субтитров автора"
+  },
   "feature_subscriptionAiTags_desc": {
     "message": "Щёлкните группу, удерживая Shift, чтобы получить теги от встроенного в Chrome ИИ. Названия видео не покидают ваш компьютер."
   },

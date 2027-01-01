@@ -352,3 +352,41 @@ test('the page says which caption language is on screen while Dual Subtitles ask
     page.writer.clear(WANT);
     assert.equal(page.html.has(TRACK), false);
 });
+
+// Shapes read from YouTube's own json3 on 2027-01-01: a plain written track, an
+// auto-generated one (its window sits bottom left, at the bottom), and
+// YTSubConverter's color-coded sample (sc3-z_2aNX0, en).
+const PLAIN = { wireMagic: 'pb3', pens: [{}], wsWinStyles: [{}], wpWinPositions: [{}], events: [] };
+const MACHINE = {
+    wireMagic: 'pb3', pens: [{}],
+    wsWinStyles: [{}, { mhModeHint: 2, juJustifCode: 0, sdScrollDir: 3 }],
+    wpWinPositions: [{}, { apPoint: 6, ahHorPos: 20, avVerPos: 100, rcRows: 2, ccCols: 40 }],
+    events: []
+};
+const COLORED = {
+    wireMagic: 'pb3',
+    pens: [{}, { fcForeColor: 14899090, bcBackColor: 16777215, boBackAlpha: 254 }],
+    wsWinStyles: [{}], wpWinPositions: [{}, { apPoint: 7, ahHorPos: 50, avVerPos: 100 }], events: []
+};
+const PLACED = { ...PLAIN, wpWinPositions: [{}, { apPoint: 4, ahHorPos: 50, avVerPos: 14 }] };
+
+test('the page says whether the captions it downloaded carry their creator\'s colors or placement', () => {
+    const WATCH = 'data-ytkit-watch-caption-styles';
+    const STYLED = 'data-ytkit-caption-styled';
+    const url = `https://www.youtube.com/api/timedtext?v=${VIDEO}&lang=en&fmt=json3`;
+    const page = openPage({ on: true });
+    page.request(url, JSON.stringify(COLORED)).responseText;
+    assert.equal(page.html.has(STYLED), false, 'nothing is read until Subtitle Styling asks');
+    assert.equal(page.openIsNative(), true);
+
+    page.writer.set(WATCH, 'on');
+    assert.equal(page.player.reloads, 1, 'captions already downloaded are fetched again to be read');
+    for (const [body, expected] of [[PLAIN, 'no'], [MACHINE, 'no'], [COLORED, 'yes'], [PLACED, 'yes'], ['not json', 'no']]) {
+        const xhr = page.request(url, typeof body === 'string' ? body : JSON.stringify(body));
+        assert.equal(xhr.responseText, typeof body === 'string' ? body : JSON.stringify(body), 'the text itself is untouched');
+        assert.equal(page.html.get(STYLED), `${VIDEO}|${expected}`);
+    }
+
+    page.writer.clear(WATCH);
+    assert.equal(page.html.has(STYLED), false);
+});

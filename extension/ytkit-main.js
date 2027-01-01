@@ -1982,6 +1982,14 @@
     // screen, which its own world can't read off the player.
     var WANT_TRACK_ATTR = 'data-ytkit-want-caption-track';
     var TRACK_ATTR = 'data-ytkit-caption-track';
+    // Subtitle Styling asks whether the captions the player just downloaded
+    // came with their creator's own colors or placement.
+    var WATCH_STYLES_ATTR = 'data-ytkit-watch-caption-styles';
+    var STYLED_ATTR = 'data-ytkit-caption-styled';
+    // Pens that set any of these are a creator's look; YouTube's default pen is {}.
+    var PEN_STYLE_KEYS = ['fcForeColor', 'foForeAlpha', 'bcBackColor', 'boBackAlpha', 'etEdgeType'];
+    // Auto-generated tracks sit at 100, so only a window this high counts as placed.
+    var PLACED_ABOVE = 75;
     // Where YouTube remembers whether captions were on.
     var CAPTION_CHOICE_KEY = 'yt-player-caption-persistence';
     var CAPTION_CONTROLS = '.ytp-subtitles-button, .ytp-settings-menu, .ytkit-po-cc';
@@ -1989,6 +1997,7 @@
     var skipAuto = false;
     var timing = false;
     var watchTrack = false;
+    var watchStyles = false;
     var shift = { videoId: '', ms: 0 };
     var lastTiming = '';
     var allowedVideoId = '';
@@ -2082,7 +2091,24 @@
         }
     }
 
-    // Installed the first time somebody moves captions, never before.
+    function captionTextIsStyled(text) {
+        var data;
+        try { data = JSON.parse(text); } catch (_) { return false; }
+        var pens = data && Array.isArray(data.pens) ? data.pens : [];
+        for (var i = 0; i < pens.length; i++) {
+            for (var k = 0; k < PEN_STYLE_KEYS.length; k++) {
+                if (pens[i] && pens[i][PEN_STYLE_KEYS[k]] !== undefined) return true;
+            }
+        }
+        var spots = data && Array.isArray(data.wpWinPositions) ? data.wpWinPositions : [];
+        for (var j = 0; j < spots.length; j++) {
+            if (spots[j] && typeof spots[j].avVerPos === 'number' && spots[j].avVerPos < PLACED_ABOVE) return true;
+        }
+        return false;
+    }
+
+    // Installed the first time somebody moves captions, or Subtitle Styling
+    // asks about a creator's own styles, never before.
     function patchCaptionRequests() {
         if (requestsPatched || typeof window.XMLHttpRequest !== 'function') return;
         requestsPatched = true;
@@ -2098,8 +2124,12 @@
                 get: function() {
                     var value = native.get.call(xhr);
                     var request = requests.get(xhr);
-                    if (!request || typeof value !== 'string' || xhr.readyState !== 4
-                        || !shift.ms || request.videoId !== shift.videoId) return value;
+                    if (!request || typeof value !== 'string' || xhr.readyState !== 4) return value;
+                    if (watchStyles && request.styled === undefined) {
+                        request.styled = captionTextIsStyled(value);
+                        _NATIVE.setAttribute(STYLED_ATTR, request.videoId + '|' + (request.styled ? 'yes' : 'no'));
+                    }
+                    if (!shift.ms || request.videoId !== shift.videoId) return value;
                     if (request.source !== value || request.ms !== shift.ms) {
                         request.source = value;
                         request.ms = shift.ms;
@@ -2190,11 +2220,23 @@
         var nextSkip = _bridgeGet(SKIP_ATTR) === 'on';
         var nextTiming = String(_bridgeGet(TIMING_ATTR) || '');
         var nextWatch = _bridgeGet(WANT_TRACK_ATTR) === 'on';
-        if (nextSkip === skipAuto && nextTiming === lastTiming && nextWatch === watchTrack) return;
+        var nextStyles = _bridgeGet(WATCH_STYLES_ATTR) === 'on';
+        if (nextSkip === skipAuto && nextTiming === lastTiming && nextWatch === watchTrack
+            && nextStyles === watchStyles) return;
         var started = (nextSkip && !skipAuto) || (Boolean(nextTiming) && !timing) || (nextWatch && !watchTrack);
         if (nextWatch !== watchTrack) {
             watchTrack = nextWatch;
             if (!watchTrack) _NATIVE.removeAttribute(TRACK_ATTR);
+        }
+        if (nextStyles !== watchStyles) {
+            watchStyles = nextStyles;
+            if (watchStyles) {
+                patchCaptionRequests();
+                // What the player downloaded before the hook went in goes unread.
+                reloadCaptions();
+            } else {
+                _NATIVE.removeAttribute(STYLED_ATTR);
+            }
         }
         skipAuto = nextSkip;
         if (skipAuto && !listeningForChoice) {
@@ -2220,7 +2262,7 @@
         else if (!skipAuto && !timing && !watchTrack && _mainTasks) _mainTasks.cancel(CAPTION_TASK_ID);
     }
 
-    _obsRegister([SKIP_ATTR, TIMING_ATTR, WANT_TRACK_ATTR], syncCaptionRules);
+    _obsRegister([SKIP_ATTR, TIMING_ATTR, WANT_TRACK_ATTR, WATCH_STYLES_ATTR], syncCaptionRules);
     _NATIVE.addEventListener(NAVIGATE_EVENT, function(event) {
         if ((!skipAuto && !timing && !watchTrack) || !_isOwnNavigate(event)) return;
         if (allowedVideoId && allowedVideoId !== getUrlVideoId()) allowedVideoId = '';

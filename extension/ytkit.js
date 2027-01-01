@@ -5262,6 +5262,7 @@ const STORAGE_KEYS = Object.freeze({
             subStyleBgColor: '#000000',
             subStyleBottomOffset: 10,        // % from bottom
             subStyleTextShadow: true,
+            subStyleKeepCreatorStyles: true,
             aiVideoSummary: false,
             aiSummaryEndpoint: 'https://api.openai.com/v1/chat/completions',
             aiSummaryModel: '',              // empty = the provider's own default
@@ -30820,25 +30821,34 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     const bgRgba = `rgba(${br}, ${bg}, ${bb}, ${bgOp})`;
                     const bot = s.subStyleBottomOffset ?? 10;
                     const shadow = s.subStyleTextShadow !== false ? '2px 2px 4px rgba(0,0,0,0.9)' : 'none';
+                    const keep = s.subStyleKeepCreatorStyles !== false ? 'html:not([data-ytkit-creator-captions]) ' : '';
                     css = `
                     .ytp-caption-segment {
                         font-size: ${sizePct}% !important;
-                        color: ${s.subStyleColor || '#ffffff'} !important;
-                        background: ${bgRgba} !important;
                         ${fam ? `font-family: ${fam} !important;` : ''}
-                        text-shadow: ${shadow} !important;
                         padding: 2px 6px !important;
                     }
-                    .caption-window, .ytp-caption-window-container {
+                    ${keep}.ytp-caption-segment {
+                        color: ${s.subStyleColor || '#ffffff'} !important;
+                        background: ${bgRgba} !important;
+                        text-shadow: ${shadow} !important;
+                    }
+                    ${keep}.caption-window, ${keep}.ytp-caption-window-container {
                         bottom: ${bot}% !important;
                     }
                 `;
                 }
                 if (this._styleEl) this._styleEl.textContent = css;
                 else this._styleEl = injectStyle(css, this.id, true);
+                // Captions their creator colored or placed keep that look.
+                this._creatorCaptions ||= globalThis.YTKitFeatures?.subtitles?.createCreatorCaptionWatcher?.({
+                    document, getVideoId, publishBridgeAttribute, clearBridgeAttribute, addNavigateRule, removeNavigateRule
+                }) || null;
+                if (s.subStyleKeepCreatorStyles !== false) this._creatorCaptions?.start();
+                else this._creatorCaptions?.stop();
             },
             init() { this._apply(); },
-            destroy() { this._styleEl?.remove(); this._styleEl = null; }
+            destroy() { this._styleEl?.remove(); this._styleEl = null; this._creatorCaptions?.stop(); }
         },
         {
             id: 'subStyleFontSize',
@@ -30957,8 +30967,20 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             icon: 'sun',
             isSubFeature: true,
             parentId: 'subtitleStyling',
-            init() {},
-            destroy() {}
+            // Both ways, since a switch going off is a change the captions show too.
+            init() { if (getFeatureById(this.parentId)?._initialized) getFeatureById(this.parentId)._apply(); },
+            destroy() { if (getFeatureById(this.parentId)?._initialized) getFeatureById(this.parentId)._apply(); }
+        },
+        {
+            id: 'subStyleKeepCreatorStyles',
+            name: t('feature_subStyleKeepCreatorStyles_name', 'Keep Creator Caption Styles'),
+            description: t('feature_subStyleKeepCreatorStyles_desc', 'Leave colors and placement alone on captions their creator styled, like color-coded speakers or lines moved off on-screen text'),
+            group: 'Video Player',
+            icon: 'palette',
+            isSubFeature: true,
+            parentId: 'subtitleStyling',
+            init() { if (getFeatureById(this.parentId)?._initialized) getFeatureById(this.parentId)._apply(); },
+            destroy() { if (getFeatureById(this.parentId)?._initialized) getFeatureById(this.parentId)._apply(); }
         },
 
         // ── Dual-language subtitles ──

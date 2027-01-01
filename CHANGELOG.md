@@ -6,7 +6,11 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+- Subtitle Styling has a new switch, Keep Creator Caption Styles, on by default. When a video's captions come with their creator's own colors or placement, like color-coded speakers or lines moved up out of the way of on-screen text, your color, background, shadow and position settings step aside for that track. Your font and size still apply, and plain tracks look the way you set them.
+
 ### Fixed
+- Turning Caption Text Shadow on or off changes the captions right away instead of after a reload.
 - Dual Subtitles works on videos you reach by clicking around YouTube, not only the one the tab first opened. Its Auto language also stops picking the language YouTube's own captions are already showing. The extension couldn't read YouTube's player, so after an in-page navigation it found no tracks, and it compared against your browser's language instead of the captions on screen.
 
 ## [4.122.0] (2027-01-01)

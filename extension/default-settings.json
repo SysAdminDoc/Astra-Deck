@@ -639,6 +639,7 @@
   "subStyleBgColor": "#000000",
   "subStyleBottomOffset": 10,
   "subStyleTextShadow": true,
+  "subStyleKeepCreatorStyles": true,
   "filmotTitleRestore": false,
   "aiVideoSummary": false,
   "aiSummaryEndpoint": "https://api.openai.com/v1/chat/completions",
