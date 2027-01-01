@@ -378,9 +378,13 @@ Google emails the exact dates to developers who'd be blocked.
       [store-permission-rationale.md](store-permission-rationale.md).
 - [ ] Declares EACH category Astra Deck uses against the [Chrome
       Web Store Permissions Justification template](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy):
-  - **Authentication info**, four allowlisted secure `.youtube.com` sign-in
-    cookie names via `chrome.cookies`, passed to local Astra Downloader only
-    for a user-started authenticated download after native-host proof.
+  - **Authentication info**, N/A for the `chromium-store` artifact: it has no
+    `cookies` or `nativeMessaging` permission and no downloader module
+    (`scripts/check-chromium-store-profile.js` refuses a stage that does).
+    Only a companion-capable `store-safe` submission declares it: four
+    allowlisted secure `.youtube.com` sign-in cookie names via
+    `chrome.cookies`, passed to local Astra Downloader only for a
+    user-started authenticated download after native-host proof.
   - **Personal communications**, N/A.
   - **Financial info**, N/A.
   - **Health info**, N/A.
