@@ -12081,6 +12081,14 @@ __astraDeckRegistry["core/icons.js"] = function (globalThis, self, window, chrom
 			{ type: 'path', d: 'M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z' },
 			{ type: 'path', d: 'M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1' }
 		], _S),
+		'mic-off': () => createSVG('0 0 24 24', [
+			{ type: 'line', x1: 2, y1: 2, x2: 22, y2: 22 },
+			{ type: 'path', d: 'M18.89 13.23A7.12 7.12 0 0 0 19 12v-2' },
+			{ type: 'path', d: 'M5 10v2a7 7 0 0 0 12 5' },
+			{ type: 'path', d: 'M15 9.34V5a3 3 0 0 0-5.68-1.33' },
+			{ type: 'path', d: 'M9 9v3a3 3 0 0 0 5.12 2.12' },
+			{ type: 'line', x1: 12, y1: 19, x2: 12, y2: 22 }
+		], _S),
 		'minimize': () => createSVG('0 0 24 24', [
 			{ type: 'path', d: 'M8 3v3a2 2 0 0 1-2 2H3' },
 			{ type: 'path', d: 'M21 8h-3a2 2 0 0 1-2-2V3' },
@@ -17907,6 +17915,10 @@ __astraDeckRegistry["core/feature-disable-feed.js"] = function (globalThis, self
 		if (!latest || !running) return null;
 		return compareVersions(parseVersion(latest), running) > 0 ? latest : null;
 	}
+	function releaseNoticeTarget(settings, text, runningVersion) {
+		if (settings?.featureDisableFeed === false || settings?.releaseUpdateNotice === false) return null;
+		return newerReleaseVersion(text, runningVersion);
+	}
 	function stampFeedLatestVersion(text, version) {
 		if (!VERSION_PATTERN.test(String(version || ''))) {
 			throw new Error(`not a release version: ${version}`);
@@ -17935,6 +17947,7 @@ __astraDeckRegistry["core/feature-disable-feed.js"] = function (globalThis, self
 	core.readFeatureDisableFeedEnvelope = readFeedEnvelope;
 	core.checkFeatureDisableFeedEnvelope = checkFeedEnvelope;
 	core.newerReleaseVersion = newerReleaseVersion;
+	core.releaseNoticeTarget = releaseNoticeTarget;
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = {
 			parseFeatureDisableFeed,
@@ -17945,6 +17958,7 @@ __astraDeckRegistry["core/feature-disable-feed.js"] = function (globalThis, self
 			stampFeedEnvelope,
 			readFeedLatestVersion,
 			newerReleaseVersion,
+			releaseNoticeTarget,
 			stampFeedLatestVersion,
 			FEED_MAX_VALIDITY_MS,
 			FEED_DEFAULT_VALIDITY_MS,
