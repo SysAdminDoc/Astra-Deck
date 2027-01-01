@@ -3562,6 +3562,54 @@
   "captionStudyReplay": {
     "message": "إعادة السطر"
   },
+  "feature_captionStudyCards_name": {
+    "message": "بطاقات دراسة من الترجمة"
+  },
+  "feature_captionStudyCards_desc": {
+    "message": "يضيف زري حفظ السطر والتصدير إلى أدوات تحكم المشغل. يحفظ زر حفظ السطر سطر الترجمة المعروض، والسطر الثاني عندما تعرضه الترجمة المزدوجة، ورابطًا إلى تلك اللحظة، وصورة من الفيديو. ينشئ التصدير ملف CSV يستورده Anki، وملف ZIP بالصور لنسخها إلى مجلد collection.media في Anki. لا يغادر شيء متصفحك."
+  },
+  "feature_captionStudyCardFrames_name": {
+    "message": "حفظ صورة مع كل بطاقة"
+  },
+  "feature_captionStudyCardFrames_desc": {
+    "message": "يحفظ صورة صغيرة من الفيديو مع كل بطاقة دراسة. السكربت يحفظ النص فقط."
+  },
+  "studyCardSave": {
+    "message": "حفظ السطر كبطاقة دراسة"
+  },
+  "studyCardExport": {
+    "message": "تصدير البطاقات"
+  },
+  "studyCardExportCount": {
+    "message": "تصدير {count} من بطاقات الدراسة"
+  },
+  "studyCardSaved": {
+    "message": "تم حفظ السطر. عدد بطاقات الدراسة {count}."
+  },
+  "studyCardNoLine": {
+    "message": "لا يوجد سطر ترجمة لحفظه. شغّل الترجمة وحاول مرة أخرى."
+  },
+  "studyCardFull": {
+    "message": "امتلأت بطاقات الدراسة. صدّرها واحذف المحفوظة لتحفظ المزيد."
+  },
+  "studyCardSaveFailed": {
+    "message": "تعذر حفظ البطاقة. ربما امتلأت مساحة تخزين المتصفح."
+  },
+  "studyCardNone": {
+    "message": "لا توجد بطاقات دراسة محفوظة بعد."
+  },
+  "studyCardExported": {
+    "message": "تم تصدير {count} من بطاقات الدراسة. استورد ملف CSV في Anki."
+  },
+  "studyCardExportedPictures": {
+    "message": "تم تصدير {count} من بطاقات الدراسة. انسخ الصور من ملف ZIP إلى مجلد collection.media في Anki، ثم استورد ملف CSV."
+  },
+  "studyCardDeleteSaved": {
+    "message": "حذف البطاقات المحفوظة"
+  },
+  "studyCardDeleted": {
+    "message": "تم حذف بطاقات الدراسة المحفوظة."
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "لغة الترجمة الثانية"
   },

@@ -636,7 +636,9 @@
     "youtubeKeysOff",
     "youtubeKeysOffList",
     "dualSubtitleSelectable",
-    "captionStudyMode"
+    "captionStudyMode",
+    "captionStudyCards",
+    "captionStudyCardFrames"
   ],
   "expectedAbsent": [
     "preferredQuality",

@@ -3562,6 +3562,54 @@
   "captionStudyReplay": {
     "message": "Repetir línea"
   },
+  "feature_captionStudyCards_name": {
+    "message": "Tarjetas de estudio desde subtítulos"
+  },
+  "feature_captionStudyCards_desc": {
+    "message": "Añade los botones Guardar línea y Exportar a los controles del reproductor. Guardar línea conserva la línea de subtítulos en pantalla, la segunda línea cuando Subtítulos duales muestra una, un enlace a ese momento y una imagen del fotograma. Exportar crea un CSV que Anki importa, con las imágenes en un ZIP para copiarlas en la carpeta collection.media de Anki. Nada sale de tu navegador."
+  },
+  "feature_captionStudyCardFrames_name": {
+    "message": "Guardar una imagen con cada tarjeta"
+  },
+  "feature_captionStudyCardFrames_desc": {
+    "message": "Guarda una imagen pequeña del fotograma con cada tarjeta de estudio. El userscript solo guarda texto."
+  },
+  "studyCardSave": {
+    "message": "Guardar línea como tarjeta de estudio"
+  },
+  "studyCardExport": {
+    "message": "Exportar tarjetas"
+  },
+  "studyCardExportCount": {
+    "message": "Exportar {count} tarjetas de estudio"
+  },
+  "studyCardSaved": {
+    "message": "Línea guardada. {count} tarjetas de estudio."
+  },
+  "studyCardNoLine": {
+    "message": "No hay ninguna línea de subtítulos para guardar. Activa los subtítulos y vuelve a intentarlo."
+  },
+  "studyCardFull": {
+    "message": "Las tarjetas de estudio están llenas. Expórtalas y borra las guardadas para guardar más."
+  },
+  "studyCardSaveFailed": {
+    "message": "No se pudo guardar la tarjeta. Puede que el almacenamiento del navegador esté lleno."
+  },
+  "studyCardNone": {
+    "message": "Aún no hay tarjetas de estudio guardadas."
+  },
+  "studyCardExported": {
+    "message": "Se exportaron {count} tarjetas de estudio. Importa el CSV en Anki."
+  },
+  "studyCardExportedPictures": {
+    "message": "Se exportaron {count} tarjetas de estudio. Copia las imágenes del ZIP en la carpeta collection.media de Anki y luego importa el CSV."
+  },
+  "studyCardDeleteSaved": {
+    "message": "Borrar las tarjetas guardadas"
+  },
+  "studyCardDeleted": {
+    "message": "Tarjetas de estudio guardadas borradas."
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Idioma del segundo subtítulo"
   },

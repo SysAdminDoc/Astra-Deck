@@ -167,7 +167,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Keep Creator Caption Styles adds 33 for its default-on toggle.
     // Turn Off YouTube's Keys adds 47 for its toggle and its empty list.
     // Selectable Second Subtitles and Caption Study Mode add 56 for two toggles.
-    assert.equal(assessment.totalBytes, 188295);
+    // Study Cards and its stills toggle add 56 more.
+    assert.equal(assessment.totalBytes, 188351);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

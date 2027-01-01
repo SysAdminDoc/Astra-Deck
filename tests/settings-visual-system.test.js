@@ -180,9 +180,11 @@ test('every shell and subtitle setting renders a real settings card', () => {
     // Selectable Second Subtitles and Caption Study Mode are built in the subtitles module.
     const subtitleModule = fs.readFileSync(path.join(repoRoot, 'extension', 'features', 'subtitles', 'index.js'), 'utf8');
     for (const match of subtitleModule.matchAll(/\bid:\s*'([A-Za-z][A-Za-z0-9]*)'/g)) featureIds.add(match[1]);
+    const studyCards = fs.readFileSync(path.join(repoRoot, 'extension', 'features', 'study-cards', 'index.js'), 'utf8');
+    for (const match of studyCards.matchAll(/\bid:\s*'([A-Za-z][A-Za-z0-9]*)'/g)) featureIds.add(match[1]);
     // 69 with Keep Creator Caption Styles, 71 with Selectable Second
-    // Subtitles and Caption Study Mode.
-    assert.equal(visualSettingKeys.length, 71);
+    // Subtitles and Caption Study Mode, 73 with Study Cards and its stills.
+    assert.equal(visualSettingKeys.length, 73);
     assert.deepEqual(visualSettingKeys.filter((key) => !featureIds.has(key)), []);
     assert.match(settingsPanel, /card\.dataset\.settingKey = f\.settingKey \|\| f\.id/);
     assertUserscriptRunsSettingsPanel();

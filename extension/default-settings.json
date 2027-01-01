@@ -635,6 +635,8 @@
   "dualSubtitleLanguage": "auto",
   "dualSubtitleSelectable": false,
   "captionStudyMode": false,
+  "captionStudyCards": false,
+  "captionStudyCardFrames": true,
   "subtitleStyling": false,
   "subStyleFontSize": 100,
   "subStyleFontFamily": "default",

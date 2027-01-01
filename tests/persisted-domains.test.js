@@ -166,8 +166,13 @@ test('persisted-domain service loads before every consumer surface', () => {
         assert.ok(entry.js.indexOf('core/persisted-domains.js') < entry.js.indexOf('ytkit.js'));
     }
     const popup = fs.readFileSync(path.join(__dirname, '..', 'extension', 'popup.html'), 'utf8');
-    assert.notEqual(popup.indexOf('core/persisted-domains.js'), -1, 'anchor: the popup.html script tag must exist');
-    assert.ok(popup.indexOf('core/persisted-domains.js') < popup.indexOf('popup.js'));
+    // The script tags themselves: a comment in popup.html mentions popup.js
+    // long before its tag.
+    const serviceTag = popup.indexOf('<script src="core/persisted-domains.js"></script>');
+    const popupTag = popup.indexOf('<script src="popup.js"></script>');
+    assert.notEqual(serviceTag, -1, 'anchor: the popup.html script tag must exist');
+    assert.notEqual(popupTag, -1, 'anchor: the popup.js script tag must exist');
+    assert.ok(serviceTag < popupTag);
 });
 
 test('legacy backup fixtures v1-v4 migrate deterministically', () => {

@@ -10,13 +10,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P2
 
-- [ ] P2: Save caption lines as study cards and export them as CSV
-  Why: Migaku and Language Reactor Pro sell one-click cards, five open projects build them, and Astra already has the cue text, the second track and a frame grab.
-  Evidence: Lingosive's Migaku page (2026-11-04), youtube2Anki and asbplayer READMEs; `anki` has 0 hits in the code; the frame grab is at `extension/ytkit.js:15567`.
-  Touches: `extension/features/subtitles/index.js`, the screenshot path in `extension/ytkit.js`, the export helpers Spaced Review uses, and a small ZIP writer (none is bundled today).
-  Acceptance: Save line stores the sentence, the second-language line when dual subtitles are on, a link with `t=`, and an optional frame image, in IndexedDB with a count and size cap. Export writes a CSV that Anki imports (front, back, tags), with the images in a ZIP beside it. The userscript exports the CSV only. Nothing leaves the browser.
-  Complexity: M
-
 - [ ] P2: Live chat rules by role, type and regex, a members-only view, and highlighted mentions
   Why: Astra's chat filter matches a comma list of words, while YtcFilter, HyperChat and BetterTTV filter by who's speaking and highlight what matters instead of only hiding it.
   Evidence: YtcFilter's store listing and `ytcf-logic.ts`, livetl.app/hyperchat, BetterTTV's listing ("Custom keywords targeting phrases, words, users, and chat badges"); `extension/features/live-chat/index.js:270-272`. The chat content group in `extension/manifest.json:323-330` doesn't load `core/regex-safety.js`.

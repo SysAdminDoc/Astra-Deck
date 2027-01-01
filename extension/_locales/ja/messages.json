@@ -3562,6 +3562,54 @@
   "captionStudyReplay": {
     "message": "この行をもう一度"
   },
+  "feature_captionStudyCards_name": {
+    "message": "字幕から学習カード"
+  },
+  "feature_captionStudyCards_desc": {
+    "message": "プレーヤーのコントロールに「行を保存」と「書き出し」ボタンを追加します。「行を保存」は表示中の字幕の行、デュアル字幕が表示していれば 2 つ目の行、その場面へのリンク、動画の静止画を保存します。書き出すと Anki で読み込める CSV と、Anki の collection.media フォルダーにコピーする静止画の ZIP を作ります。データがブラウザーの外に出ることはありません。"
+  },
+  "feature_captionStudyCardFrames_name": {
+    "message": "カードごとに静止画を保存"
+  },
+  "feature_captionStudyCardFrames_desc": {
+    "message": "学習カードごとに動画の小さな静止画を保存します。ユーザースクリプトはテキストだけを保存します。"
+  },
+  "studyCardSave": {
+    "message": "行を学習カードとして保存"
+  },
+  "studyCardExport": {
+    "message": "カードを書き出す"
+  },
+  "studyCardExportCount": {
+    "message": "学習カード {count} 枚を書き出す"
+  },
+  "studyCardSaved": {
+    "message": "行を保存しました。学習カードは {count} 枚です。"
+  },
+  "studyCardNoLine": {
+    "message": "保存できる字幕の行がありません。字幕をオンにしてもう一度お試しください。"
+  },
+  "studyCardFull": {
+    "message": "学習カードがいっぱいです。書き出してから保存済みのカードを削除すると、さらに保存できます。"
+  },
+  "studyCardSaveFailed": {
+    "message": "カードを保存できませんでした。ブラウザーの保存領域がいっぱいかもしれません。"
+  },
+  "studyCardNone": {
+    "message": "学習カードはまだ保存されていません。"
+  },
+  "studyCardExported": {
+    "message": "学習カード {count} 枚を書き出しました。CSV を Anki で読み込んでください。"
+  },
+  "studyCardExportedPictures": {
+    "message": "学習カード {count} 枚を書き出しました。ZIP の画像を Anki の collection.media フォルダーにコピーしてから、CSV を読み込んでください。"
+  },
+  "studyCardDeleteSaved": {
+    "message": "保存済みのカードを削除"
+  },
+  "studyCardDeleted": {
+    "message": "保存済みの学習カードを削除しました。"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "2 つ目の字幕の言語"
   },

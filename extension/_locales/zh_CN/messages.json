@@ -3562,6 +3562,54 @@
   "captionStudyReplay": {
     "message": "重播本行"
   },
+  "feature_captionStudyCards_name": {
+    "message": "用字幕制作学习卡片"
+  },
+  "feature_captionStudyCards_desc": {
+    "message": "在播放器控件中添加“保存本行”和“导出”按钮。“保存本行”会保存屏幕上的字幕行、双语字幕显示的第二行、指向该时刻的链接和一张视频画面。导出会生成 Anki 可导入的 CSV，以及一个装有画面图片的 ZIP，把图片复制到 Anki 的 collection.media 文件夹即可。所有内容都留在你的浏览器里。"
+  },
+  "feature_captionStudyCardFrames_name": {
+    "message": "每张卡片保存一张画面"
+  },
+  "feature_captionStudyCardFrames_desc": {
+    "message": "为每张学习卡片保存一张小的视频画面。用户脚本只保存文字。"
+  },
+  "studyCardSave": {
+    "message": "把本行保存为学习卡片"
+  },
+  "studyCardExport": {
+    "message": "导出卡片"
+  },
+  "studyCardExportCount": {
+    "message": "导出 {count} 张学习卡片"
+  },
+  "studyCardSaved": {
+    "message": "已保存本行。共 {count} 张学习卡片。"
+  },
+  "studyCardNoLine": {
+    "message": "没有可保存的字幕行。请打开字幕后再试。"
+  },
+  "studyCardFull": {
+    "message": "学习卡片已满。请先导出并删除已保存的卡片，再继续保存。"
+  },
+  "studyCardSaveFailed": {
+    "message": "无法保存卡片。浏览器存储空间可能已满。"
+  },
+  "studyCardNone": {
+    "message": "还没有保存学习卡片。"
+  },
+  "studyCardExported": {
+    "message": "已导出 {count} 张学习卡片。请在 Anki 中导入 CSV。"
+  },
+  "studyCardExportedPictures": {
+    "message": "已导出 {count} 张学习卡片。请把 ZIP 里的图片复制到 Anki 的 collection.media 文件夹，再导入 CSV。"
+  },
+  "studyCardDeleteSaved": {
+    "message": "删除已保存的卡片"
+  },
+  "studyCardDeleted": {
+    "message": "已删除保存的学习卡片。"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "第二字幕语言"
   },

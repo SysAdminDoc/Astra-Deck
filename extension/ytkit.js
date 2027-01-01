@@ -5258,6 +5258,8 @@ const STORAGE_KEYS = Object.freeze({
             dualSubtitleLanguage: 'auto',
             dualSubtitleSelectable: false,
             captionStudyMode: false,
+            captionStudyCards: false,
+            captionStudyCardFrames: true,
             subtitleStyling: false,
             subStyleFontSize: 100,           // 50-300%
             subStyleFontFamily: 'default',   // default | sans | serif | mono | 'YouTube Sans'
@@ -15595,7 +15597,11 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // Caption overlay support — fetch DOM caption segments and paint
                 // them into the bottom band of the canvas. Best-effort; we silently
                 // skip when YouTube hasn't rendered captions on this frame.
-                const captionEls = Array.from(document.querySelectorAll('.ytp-caption-segment, .caption-visual-line'));
+                // A .caption-visual-line holds its .ytp-caption-segment spans,
+                // so taking both painted every line twice. Lines first, and
+                // segments only where a build draws no line spans.
+                let captionEls = Array.from(document.querySelectorAll('#movie_player .caption-visual-line'));
+                if (!captionEls.length) captionEls = Array.from(document.querySelectorAll('#movie_player .ytp-caption-segment'));
                 if (!captionEls.length) return;
                 const lines = captionEls.map(el => (el.textContent || '').trim()).filter(Boolean);
                 if (!lines.length) return;
@@ -31110,6 +31116,38 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             name: t('feature_captionStudyMode_name', 'Caption Study Mode'),
             group: 'Video Player',
             icon: 'graduation-cap',
+            _moduleUnavailable: true,
+            init() {},
+            destroy() {}
+        }]),
+        // Study Cards from Captions lives in features/study-cards/index.js.
+        ...(globalThis.YTKitFeatures?.studyCards?.createStudyCardsFeatures?.({
+            pages: [PageTypes.WATCH],
+            addNavigateRule,
+            removeNavigateRule,
+            getVideoId,
+            getMainVideoElement,
+            getVideoTitle: () => document.querySelector('h1.ytd-watch-metadata yt-formatted-string, #title h1')?.textContent?.trim() || '',
+            getSettings: () => appState.settings,
+            getCards: () => StorageManager.get('ytkit-study-cards', []),
+            setCards: (cards) => {
+                const write = StorageManager.setSync('ytkit-study-cards', cards);
+                if (write?.then) write.then((result) => {
+                    if (!result || result.ok !== false) return;
+                    DiagnosticLog?.record('studyCards.store', result.error?.message || 'save failed');
+                    showToast(t('studyCardSaveFailed', 'The card couldn\'t be saved. Browser storage may be full.'), '#ef4444', { tone: 'error' });
+                });
+                return true;
+            },
+            exportFile: handleFileExport,
+            showToast,
+            isExtension: hasExtensionContext(),
+            t
+        }) || [{
+            id: 'captionStudyCards',
+            name: t('feature_captionStudyCards_name', 'Study Cards from Captions'),
+            group: 'Video Player',
+            icon: 'book-open',
             _moduleUnavailable: true,
             init() {},
             destroy() {}

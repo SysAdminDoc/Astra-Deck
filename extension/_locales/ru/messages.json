@@ -3562,6 +3562,54 @@
   "captionStudyReplay": {
     "message": "Повторить строку"
   },
+  "feature_captionStudyCards_name": {
+    "message": "Учебные карточки из субтитров"
+  },
+  "feature_captionStudyCards_desc": {
+    "message": "Добавляет на панель плеера кнопки «Сохранить строку» и «Экспорт». «Сохранить строку» запоминает строку субтитров на экране, вторую строку, если её показывают двойные субтитры, ссылку на этот момент и кадр из видео. Экспорт создаёт CSV, который импортирует Anki, и ZIP с кадрами, которые нужно скопировать в папку collection.media в Anki. Ничего не покидает ваш браузер."
+  },
+  "feature_captionStudyCardFrames_name": {
+    "message": "Сохранять кадр с каждой карточкой"
+  },
+  "feature_captionStudyCardFrames_desc": {
+    "message": "Сохраняет небольшой кадр из видео с каждой учебной карточкой. Юзерскрипт сохраняет только текст."
+  },
+  "studyCardSave": {
+    "message": "Сохранить строку как учебную карточку"
+  },
+  "studyCardExport": {
+    "message": "Экспорт карточек"
+  },
+  "studyCardExportCount": {
+    "message": "Экспортировать учебные карточки: {count}"
+  },
+  "studyCardSaved": {
+    "message": "Строка сохранена. Учебных карточек: {count}."
+  },
+  "studyCardNoLine": {
+    "message": "Нет строки субтитров для сохранения. Включите субтитры и попробуйте снова."
+  },
+  "studyCardFull": {
+    "message": "Учебных карточек больше нельзя сохранить. Экспортируйте их и удалите сохранённые, чтобы добавить новые."
+  },
+  "studyCardSaveFailed": {
+    "message": "Не удалось сохранить карточку. Возможно, хранилище браузера заполнено."
+  },
+  "studyCardNone": {
+    "message": "Учебных карточек пока нет."
+  },
+  "studyCardExported": {
+    "message": "Экспортировано учебных карточек: {count}. Импортируйте CSV в Anki."
+  },
+  "studyCardExportedPictures": {
+    "message": "Экспортировано учебных карточек: {count}. Скопируйте изображения из ZIP в папку collection.media в Anki, затем импортируйте CSV."
+  },
+  "studyCardDeleteSaved": {
+    "message": "Удалить сохранённые карточки"
+  },
+  "studyCardDeleted": {
+    "message": "Сохранённые учебные карточки удалены."
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Язык вторых субтитров"
   },

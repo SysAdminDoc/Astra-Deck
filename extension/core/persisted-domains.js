@@ -137,6 +137,7 @@
         { id: 'transcriptIndex', location: 'youtube-indexeddb', db: 'ytkit-transcript-index', store: 'transcripts', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'transcript-index-v1' },
         { id: 'aiSummaries', location: 'extension-local', privateContext: 'memory', key: 'ytkit-ai-summaries', backup: 'include', strategy: 'replace', credentialScrub: 'sensitive-keys', migration: 'ai-summary-store-v1' },
         { id: 'aiTranscriptQa', location: 'extension-local', privateContext: 'memory', key: 'ytkit-ai-transcript-qa', backup: 'include', strategy: 'replace', credentialScrub: 'sensitive-keys', migration: 'transcript-qa-store-v1' },
+        { id: 'studyCards', location: 'extension-local', privateContext: 'memory', key: 'ytkit-study-cards', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'study-cards-v1' },
         { id: 'elementZapperRules', location: 'extension-local', key: 'ytkit-element-zapper-rules', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'element-zapper-rules-v1' },
         { id: 'importedFilterRules', location: 'extension-local', key: IMPORTED_FILTER_RULES_KEY, backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'imported-filter-rules-v1' },
 
@@ -927,6 +928,61 @@
         return [...byId.values()].sort((a, b) => a.indexedAt - b.indexedAt).slice(-1000);
     }
 
+    // Study Cards from Captions (features/study-cards). Well-formed cards
+    // only, newest last, inside the count and size caps. An import that's
+    // too big loses its oldest stills first, then its oldest cards.
+    const STUDY_CARD_LIMITS = Object.freeze({
+        maxCards: 500,
+        maxText: 500,
+        maxImageChars: 300 * 1024,
+        maxTotalChars: 16 * 1024 * 1024,
+        imagePrefix: 'data:image/jpeg;base64,'
+    });
+
+    function cleanStudyCardText(value, max = STUDY_CARD_LIMITS.maxText) {
+        return String(value ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+    }
+
+    function studyCardChars(card) {
+        return card.front.length + card.back.length + card.title.length + card.image.length;
+    }
+
+    function sanitizeStudyCards(value) {
+        const seen = new Set();
+        const cards = [];
+        for (const raw of Array.isArray(value) ? value : []) {
+            if (!isPlainObject(raw)) continue;
+            const id = String(raw.id || '');
+            const videoId = String(raw.videoId || '');
+            const front = cleanStudyCardText(raw.front);
+            if (!/^[a-z0-9]{6,24}$/.test(id) || seen.has(id) || !/^[A-Za-z0-9_-]{11}$/.test(videoId) || !front) continue;
+            seen.add(id);
+            const prefix = STUDY_CARD_LIMITS.imagePrefix;
+            const image = typeof raw.image === 'string' && raw.image.startsWith(prefix)
+                && raw.image.length <= STUDY_CARD_LIMITS.maxImageChars && /^[A-Za-z0-9+/=]+$/.test(raw.image.slice(prefix.length))
+                ? raw.image
+                : '';
+            cards.push({
+                id,
+                videoId,
+                time: Math.max(0, Math.min(360000, Math.floor(Number(raw.time) || 0))),
+                title: cleanStudyCardText(raw.title, 200),
+                front,
+                back: cleanStudyCardText(raw.back),
+                image,
+                savedAt: cleanStudyCardText(raw.savedAt, 40)
+            });
+        }
+        const kept = cards.slice(-STUDY_CARD_LIMITS.maxCards);
+        let total = kept.reduce((sum, card) => sum + studyCardChars(card), 0);
+        for (let index = 0; total > STUDY_CARD_LIMITS.maxTotalChars && index < kept.length; index += 1) {
+            total -= kept[index].image.length;
+            kept[index] = { ...kept[index], image: '' };
+        }
+        while (total > STUDY_CARD_LIMITS.maxTotalChars && kept.length) total -= studyCardChars(kept.shift());
+        return kept;
+    }
+
     function sanitizeDomainValue(id, value) {
         switch (id) {
         case 'hiddenVideos': return sanitizeVideoIds(value, LOCAL_VIDEO_LIST_MAX);
@@ -967,6 +1023,7 @@
             if (typeof summarySanitizer === 'function') return summarySanitizer(value);
             return isPlainObject(value) ? safeClone(value) : {};
         }
+        case 'studyCards': return sanitizeStudyCards(value);
         case 'aiTranscriptQa': {
             const qaSanitizer = globalThis.YTKitCore?.aiSummaryArtifacts?.sanitizeQaStore;
             if (typeof qaSanitizer === 'function') return qaSanitizer(value);
@@ -983,7 +1040,7 @@
     }
 
     function defaultDomainValue(id) {
-        if (['hiddenVideos', 'allowedVideos', 'markedWatchedVideos', 'blockedChannels', 'allowedChannels', 'watchLaterRemovalLog', 'recommendationScrubSessions', 'subscriptionUnsubscribeSessions', 'transcriptIndex', 'elementZapperRules', 'importedFilterRules'].includes(id)) return [];
+        if (['hiddenVideos', 'allowedVideos', 'markedWatchedVideos', 'blockedChannels', 'allowedChannels', 'watchLaterRemovalLog', 'recommendationScrubSessions', 'subscriptionUnsubscribeSessions', 'transcriptIndex', 'elementZapperRules', 'importedFilterRules', 'studyCards'].includes(id)) return [];
         if (id === 'videoFilterListSubscription') return sanitizeVideoFilterListSubscription({});
         if (id === 'persistentQueue') return { v: 1, items: [] };
         if (id === 'reactionSpammerState') return sanitizeReactionState({});
@@ -1616,6 +1673,8 @@
         parseHighlightExport,
         sanitizeMigratedDomains,
         sanitizeDomainValue,
+        STUDY_CARD_LIMITS,
+        sanitizeStudyCards,
         normalizeFilterListUrl,
         sanitizeFilterListRules,
         sanitizeRemoteFilterListRules,

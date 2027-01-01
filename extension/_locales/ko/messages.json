@@ -3562,6 +3562,54 @@
   "captionStudyReplay": {
     "message": "줄 다시 듣기"
   },
+  "feature_captionStudyCards_name": {
+    "message": "자막으로 학습 카드 만들기"
+  },
+  "feature_captionStudyCards_desc": {
+    "message": "플레이어 컨트롤에 줄 저장과 내보내기 버튼을 추가합니다. 줄 저장은 화면의 자막 줄, 이중 자막이 표시하는 두 번째 줄, 그 장면으로 가는 링크, 영상 정지 화면을 보관합니다. 내보내기는 Anki가 가져올 수 있는 CSV와, Anki의 collection.media 폴더에 복사할 정지 화면 ZIP을 만듭니다. 어떤 데이터도 브라우저 밖으로 나가지 않습니다."
+  },
+  "feature_captionStudyCardFrames_name": {
+    "message": "카드마다 정지 화면 저장"
+  },
+  "feature_captionStudyCardFrames_desc": {
+    "message": "학습 카드마다 영상의 작은 정지 화면을 함께 보관합니다. 사용자 스크립트는 텍스트만 저장합니다."
+  },
+  "studyCardSave": {
+    "message": "줄을 학습 카드로 저장"
+  },
+  "studyCardExport": {
+    "message": "카드 내보내기"
+  },
+  "studyCardExportCount": {
+    "message": "학습 카드 {count}장 내보내기"
+  },
+  "studyCardSaved": {
+    "message": "줄을 저장했습니다. 학습 카드 {count}장."
+  },
+  "studyCardNoLine": {
+    "message": "저장할 자막 줄이 없습니다. 자막을 켜고 다시 시도하세요."
+  },
+  "studyCardFull": {
+    "message": "학습 카드가 가득 찼습니다. 내보낸 뒤 저장된 카드를 삭제하면 더 저장할 수 있습니다."
+  },
+  "studyCardSaveFailed": {
+    "message": "카드를 저장하지 못했습니다. 브라우저 저장 공간이 가득 찼을 수 있습니다."
+  },
+  "studyCardNone": {
+    "message": "아직 저장된 학습 카드가 없습니다."
+  },
+  "studyCardExported": {
+    "message": "학습 카드 {count}장을 내보냈습니다. Anki에서 CSV를 가져오세요."
+  },
+  "studyCardExportedPictures": {
+    "message": "학습 카드 {count}장을 내보냈습니다. ZIP의 그림을 Anki의 collection.media 폴더에 복사한 다음 CSV를 가져오세요."
+  },
+  "studyCardDeleteSaved": {
+    "message": "저장된 카드 삭제"
+  },
+  "studyCardDeleted": {
+    "message": "저장된 학습 카드를 삭제했습니다."
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "두 번째 자막 언어"
   },

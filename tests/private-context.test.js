@@ -21,7 +21,7 @@ const read = (rel) => fs.readFileSync(path.join(repoRoot, rel), 'utf8');
 const PRIVATE_IDS = [
     'markedWatchedVideos', 'bookmarks', 'watchProgress', 'watchTime', 'resumePositions',
     'playlistResume', 'persistentQueue', 'watchLaterRemovalLog', 'recommendationScrubSessions',
-    'subscriptionUnsubscribeSessions', 'usageStats', 'aiSummaries', 'aiTranscriptQa',
+    'subscriptionUnsubscribeSessions', 'usageStats', 'aiSummaries', 'aiTranscriptQa', 'studyCards',
     'deArrowCache', 'sponsorBlockCache', 'returnDislikeCache', 'aiLabelVerdicts', 'passedOverVideos',
     'followedChannels'
 ];

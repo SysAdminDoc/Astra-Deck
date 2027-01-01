@@ -3562,6 +3562,54 @@
   "captionStudyReplay": {
     "message": "Repetir linha"
   },
+  "feature_captionStudyCards_name": {
+    "message": "Cartões de estudo das legendas"
+  },
+  "feature_captionStudyCards_desc": {
+    "message": "Adiciona os botões Salvar linha e Exportar aos controles do player. Salvar linha guarda a linha de legenda na tela, a segunda linha quando Legendas duplas mostra uma, um link para esse momento e uma imagem do quadro. Exportar cria um CSV que o Anki importa, com as imagens em um ZIP para copiar na pasta collection.media do Anki. Nada sai do seu navegador."
+  },
+  "feature_captionStudyCardFrames_name": {
+    "message": "Salvar uma imagem com cada cartão"
+  },
+  "feature_captionStudyCardFrames_desc": {
+    "message": "Guarda uma imagem pequena do quadro com cada cartão de estudo. O userscript salva só o texto."
+  },
+  "studyCardSave": {
+    "message": "Salvar linha como cartão de estudo"
+  },
+  "studyCardExport": {
+    "message": "Exportar cartões"
+  },
+  "studyCardExportCount": {
+    "message": "Exportar {count} cartões de estudo"
+  },
+  "studyCardSaved": {
+    "message": "Linha salva. {count} cartões de estudo."
+  },
+  "studyCardNoLine": {
+    "message": "Não há uma linha de legenda para salvar. Ative as legendas e tente de novo."
+  },
+  "studyCardFull": {
+    "message": "Os cartões de estudo estão cheios. Exporte e apague os salvos para salvar mais."
+  },
+  "studyCardSaveFailed": {
+    "message": "Não foi possível salvar o cartão. O armazenamento do navegador pode estar cheio."
+  },
+  "studyCardNone": {
+    "message": "Nenhum cartão de estudo salvo ainda."
+  },
+  "studyCardExported": {
+    "message": "{count} cartões de estudo exportados. Importe o CSV no Anki."
+  },
+  "studyCardExportedPictures": {
+    "message": "{count} cartões de estudo exportados. Copie as imagens do ZIP para a pasta collection.media do Anki e depois importe o CSV."
+  },
+  "studyCardDeleteSaved": {
+    "message": "Apagar os cartões salvos"
+  },
+  "studyCardDeleted": {
+    "message": "Cartões de estudo salvos apagados."
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Idioma da Segunda Legenda"
   },

@@ -3562,6 +3562,54 @@
   "captionStudyReplay": {
     "message": "Zeile wiederholen"
   },
+  "feature_captionStudyCards_name": {
+    "message": "Lernkarten aus Untertiteln"
+  },
+  "feature_captionStudyCards_desc": {
+    "message": "Fügt den Player-Steuerelementen die Schaltflächen „Zeile speichern“ und „Exportieren“ hinzu. „Zeile speichern“ behält die angezeigte Untertitelzeile, die zweite Untertitelzeile, wenn „Zweisprachige Untertitel“ eine zeigt, einen Link zu dieser Stelle und ein Standbild. Der Export schreibt eine CSV-Datei, die Anki importiert, und die Standbilder in eine ZIP-Datei für Ankis Ordner collection.media. Nichts verlässt deinen Browser."
+  },
+  "feature_captionStudyCardFrames_name": {
+    "message": "Standbild mit jeder Karte speichern"
+  },
+  "feature_captionStudyCardFrames_desc": {
+    "message": "Speichert zu jeder Lernkarte ein kleines Bild des Videos. Das Userscript speichert nur Text."
+  },
+  "studyCardSave": {
+    "message": "Zeile als Lernkarte speichern"
+  },
+  "studyCardExport": {
+    "message": "Karten exportieren"
+  },
+  "studyCardExportCount": {
+    "message": "{count} Lernkarten exportieren"
+  },
+  "studyCardSaved": {
+    "message": "Zeile gespeichert. {count} Lernkarten."
+  },
+  "studyCardNoLine": {
+    "message": "Es gibt keine Untertitelzeile zum Speichern. Schalte die Untertitel ein und versuche es erneut."
+  },
+  "studyCardFull": {
+    "message": "Die Lernkarten sind voll. Exportiere sie und lösche die gespeicherten, um weitere zu speichern."
+  },
+  "studyCardSaveFailed": {
+    "message": "Die Karte konnte nicht gespeichert werden. Der Browserspeicher ist eventuell voll."
+  },
+  "studyCardNone": {
+    "message": "Noch keine Lernkarten gespeichert."
+  },
+  "studyCardExported": {
+    "message": "{count} Lernkarten exportiert. Importiere die CSV-Datei in Anki."
+  },
+  "studyCardExportedPictures": {
+    "message": "{count} Lernkarten exportiert. Kopiere die Bilder aus der ZIP-Datei in Ankis Ordner collection.media und importiere dann die CSV-Datei."
+  },
+  "studyCardDeleteSaved": {
+    "message": "Gespeicherte Karten löschen"
+  },
+  "studyCardDeleted": {
+    "message": "Gespeicherte Lernkarten gelöscht."
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Zweite Untertitelsprache"
   },

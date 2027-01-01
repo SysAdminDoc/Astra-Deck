@@ -47,7 +47,7 @@ const STARTING_DETAILS = Object.freeze([
     'hideVideosScopeHome', 'hideVideosScopeSubscriptions', 'hideVideosScopeSearch', 'hideVideosScopeWatch',
     'hideVideosScopeChannels', 'hideVideosScopeOther',
     'hideShortsOnHome', 'hideShortsInSubscriptions', 'hideShortsBesideVideos', 'hideShortsOnChannels',
-    'returnDislikeShowRatio', 'subStyleTextShadow', 'subStyleKeepCreatorStyles', 'subscriptionShowNewSinceLastVisit',
+    'returnDislikeShowRatio', 'subStyleTextShadow', 'subStyleKeepCreatorStyles', 'captionStudyCardFrames', 'subscriptionShowNewSinceLastVisit',
     'restoreNativeYouTubeUi', 'safeStoreProfile', 'syncSafePrefs', 'apiRetryBackoff', 'releaseUpdateNotice'
 ]);
 

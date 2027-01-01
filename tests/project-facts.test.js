@@ -48,8 +48,8 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Blur Instead of Hide 549, Hide Channel Banner and Backdrop 550,
     // Skip AI-Upscaled Tiers 552, Keep Creator Caption Styles 553,
     // Turn Off YouTube's Keys and its list 555, Selectable Second
-    // Subtitles and Caption Study Mode 557.
-    assert.equal(facts.schemaEntries, 557);
+    // Subtitles and Caption Study Mode 557, Study Cards and its stills 559.
+    assert.equal(facts.schemaEntries, 559);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -69,9 +69,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // channel-play-all 147, 54, and the on-demand foreign settings importer
     // 148, 55, and Comment Danmaku 149, 56. The shared Innertube signer
     // (core/innertube-session.js) makes 150, and auto-max-quality 151, 57,
-    // youtube-keys 152, 58.
-    assert.equal(facts.runtimeModules, 152);
-    assert.equal(facts.featureModules.length, 58);
+    // youtube-keys 152, 58, study-cards 153, 59.
+    assert.equal(facts.runtimeModules, 153);
+    assert.equal(facts.featureModules.length, 59);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two
@@ -89,8 +89,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Daily Limit Action 353, Comment Danmaku and its opacity 355,
     // Skip AI-Upscaled Tiers 356, Keep Creator Caption Styles 357,
     // Turn Off YouTube's Keys 358 (its key rows build their ids at runtime),
-    // Selectable Second Subtitles and Caption Study Mode 360.
-    assert.equal(facts.featureIds.length, 360);
+    // Selectable Second Subtitles and Caption Study Mode 360, Study Cards
+    // and its stills 362.
+    assert.equal(facts.featureIds.length, 362);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -110,7 +111,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`557` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`559` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

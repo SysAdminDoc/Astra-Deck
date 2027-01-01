@@ -149,11 +149,11 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Blur Instead of Hide 549, Hide Channel Banner and Backdrop 550,
     // Skip AI-Upscaled Tiers 552, Keep Creator Caption Styles 553,
     // Turn Off YouTube's Keys and its list 555, Selectable Second
-    // Subtitles and Caption Study Mode 557.
+    // Subtitles and Caption Study Mode 557, Study Cards and its stills 559.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 557,
-        'SETTINGS_SCHEMA must cover all 557 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 559,
+        'SETTINGS_SCHEMA must cover all 559 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {
