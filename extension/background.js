@@ -294,16 +294,31 @@ async function clearZeroAdPauseRecord() {
     }
 }
 
-async function reconcileZeroAdPause(now = Date.now()) {
-    const pauseUntil = await readZeroAdPauseUntil();
-    if (pauseUntil && pauseUntil > now) {
-        await setZeroAdRulesEnabled(false);
-        await scheduleZeroAdRestore(pauseUntil);
-        return { paused: true, pauseUntil };
-    }
-    await setZeroAdRulesEnabled(true);
-    await clearZeroAdPauseRecord();
-    return { paused: false, pauseUntil: null };
+// Pause, resume and reconcile each read the pause record and then flip the
+// ruleset. Every YouTube page load reconciles through its status check, and
+// one landing mid-resume read the record before the resume cleared it, then
+// turned the rules back off with no alarm left to undo it. One queue keeps
+// each read and its flip together.
+let _zeroAdQueue = Promise.resolve();
+
+function serializeZeroAd(operation) {
+    const run = _zeroAdQueue.then(operation, operation);
+    _zeroAdQueue = run.catch(() => {});
+    return run;
+}
+
+function reconcileZeroAdPause(now = Date.now()) {
+    return serializeZeroAd(async () => {
+        const pauseUntil = await readZeroAdPauseUntil();
+        if (pauseUntil && pauseUntil > now) {
+            await setZeroAdRulesEnabled(false);
+            await scheduleZeroAdRestore(pauseUntil);
+            return { paused: true, pauseUntil };
+        }
+        await setZeroAdRulesEnabled(true);
+        await clearZeroAdPauseRecord();
+        return { paused: false, pauseUntil: null };
+    });
 }
 
 let _zeroAdRecoveryReady = reconcileZeroAdPause().catch((error) => {
@@ -313,24 +328,28 @@ let _zeroAdRecoveryReady = reconcileZeroAdPause().catch((error) => {
 
 async function pauseZeroAdRulesForSession() {
     await _zeroAdRecoveryReady;
-    const pauseUntil = Date.now() + ZERO_AD_PAUSE_MS;
-    await callExtensionApi(ext.storage.session, 'set', { [ZERO_AD_PAUSE_KEY]: pauseUntil });
-    try {
-        await setZeroAdRulesEnabled(false);
-        await scheduleZeroAdRestore(pauseUntil);
-    } catch (error) {
-        // Never leave a ruleset disabled without a durable restoration path.
-        await setZeroAdRulesEnabled(true).catch(() => {});
-        await clearZeroAdPauseRecord().catch(() => {});
-        throw error;
-    }
+    await serializeZeroAd(async () => {
+        const pauseUntil = Date.now() + ZERO_AD_PAUSE_MS;
+        await callExtensionApi(ext.storage.session, 'set', { [ZERO_AD_PAUSE_KEY]: pauseUntil });
+        try {
+            await setZeroAdRulesEnabled(false);
+            await scheduleZeroAdRestore(pauseUntil);
+        } catch (error) {
+            // Never leave a ruleset disabled without a durable restoration path.
+            await setZeroAdRulesEnabled(true).catch(() => {});
+            await clearZeroAdPauseRecord().catch(() => {});
+            throw error;
+        }
+    });
     return getZeroAdStatus({ reconcile: false });
 }
 
 async function resumeZeroAdRulesForSession() {
     await _zeroAdRecoveryReady;
-    await setZeroAdRulesEnabled(true);
-    await clearZeroAdPauseRecord();
+    await serializeZeroAd(async () => {
+        await setZeroAdRulesEnabled(true);
+        await clearZeroAdPauseRecord();
+    });
     return getZeroAdStatus({ reconcile: false });
 }
 

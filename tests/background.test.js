@@ -454,6 +454,27 @@ test('zero-ad recovery resumes explicitly and clears the session deadline', asyn
         && call.name === 'ytkit-zero-ad-restore'));
 });
 
+// Every YouTube page load asks for status, and status reconciles against the
+// pause record. One landing mid-resume used to read the record before the
+// resume cleared it and turn the rules back off, with no alarm left to undo it.
+test('a status check racing pause or resume never leaves the rules in the wrong state', async () => {
+    const bg = loadBackground();
+    await dispatchMessage(bg.messageListener, { type: 'YTKIT_ZERO_AD_PAUSE_SESSION' });
+    await Promise.all([
+        dispatchMessage(bg.messageListener, { type: 'YTKIT_ZERO_AD_RESUME_SESSION' }),
+        dispatchMessage(bg.messageListener, { type: 'YTKIT_ZERO_AD_STATUS' })
+    ]);
+    assert.deepEqual(bg.getEnabledRulesets(), ['astra_zero_ads'], 'resumed rules stay on');
+    assert.equal(bg.getSession().ytkit_zero_ad_pause_until, undefined);
+
+    await Promise.all([
+        dispatchMessage(bg.messageListener, { type: 'YTKIT_ZERO_AD_STATUS' }),
+        dispatchMessage(bg.messageListener, { type: 'YTKIT_ZERO_AD_PAUSE_SESSION' })
+    ]);
+    assert.deepEqual(bg.getEnabledRulesets(), [], 'paused rules stay off');
+    assert.ok(bg.getSession().ytkit_zero_ad_pause_until > Date.now());
+});
+
 test('zero-ad recovery restores an expired pause on worker startup and alarm wake', async () => {
     const bg = loadBackground({
         initialSession: { ytkit_zero_ad_pause_until: Date.now() - 1000 },
