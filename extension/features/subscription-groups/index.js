@@ -275,6 +275,9 @@
                     .ytkit-sub-toolbar__pair{display:inline-flex;align-items:center;gap:8px;max-width:100%;}
                     .ytkit-sub-toolbar select,.ytkit-sub-toolbar button:not(.ytkit-sub-group-chip){min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e5e7eb;font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation;}
                     .ytkit-sub-toolbar button:not(.ytkit-sub-group-chip):hover{background:rgba(255,255,255,0.1);}
+                    /* Fallback only: the surface system's ring (outline:0 !important) replaces it, and its
+                       forced-colors block paints a Highlight outline. No outline:none here. */
+                    .ytkit-sub-toolbar select:focus-visible,.ytkit-sub-toolbar button:focus-visible,.ytkit-sub-group-chip:focus-visible,.ytkit-sub-digest-close:focus-visible,.ytkit-sub-digest-row button:focus-visible,.ytkit-sub-group-dialog__card button:focus-visible,.ytkit-sub-group-dialog__card input:focus-visible,.ytkit-sub-health-row button:focus-visible,.ytkit-sub-health-actions button:focus-visible,.ytkit-sub-members-close:focus-visible,.ytkit-sub-members-row input:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
                     .ytkit-sub-toolbar button[data-action="export"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);}
                     .ytkit-sub-toolbar button[data-action="scan-stale"]{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.32);color:#bfdbfe;}
                     .ytkit-sub-toolbar button[data-action="digest"]{background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.32);color:#bae6fd;}

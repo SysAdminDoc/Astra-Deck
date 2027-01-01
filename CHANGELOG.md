@@ -9,7 +9,6 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Fixed
 - The SponsorBlock channel chip under a video's channel name now darkens when you hover it in YouTube's light theme. Its light colors used to hide the hover.
 - The SponsorBlock channel chip, its skip profile menu and the button on the ad-blocker warning card had pale blue focus outlines in light theme that barely showed against white. They're a darker blue now.
-- With Windows High Contrast turned on, keyboard focus in Subscription Groups showed no outline at all. You get the system's focus outline there now.
 - The Snooze button on the Digital Wellbeing daily limit card was white on white in YouTube's light theme. You can read it now.
 - Subscription Groups chips had lost their purple and blue tints to the toolbar's plain button style, and in light theme the selected chip went white on light grey when you hovered it. Chips keep their colors now and darken a little on hover.
 - In live chat with YouTube's light theme, the "Top chat" menu label was dark text on the chat's dark header. The header buttons also showed no outline when you tabbed to them. Both are fixed, and message timestamps are a little easier to read.
