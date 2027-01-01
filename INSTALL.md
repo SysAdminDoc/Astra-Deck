@@ -40,7 +40,7 @@ It runs the extension's own files, so the features and settings match. A userscr
 - **Astra Downloader pairs once.** In Astra Downloader 2.16.0 or newer, open Browser extension and choose Pair userscript, then press a download button on YouTube within two minutes. Regenerating the token in its settings unpairs the userscript.
 - **Members-only and age-restricted videos** won't download, because only the extension can hand your YouTube sign-in to Astra Downloader.
 
-The three libraries it loads are pinned to the exact commit of the release and carry the hash of the file they should be. Tampermonkey refuses a file that doesn't match. Violentmonkey doesn't check yet.
+The three libraries it loads are pinned to the exact commit of the release and carry the hash of the file they should be. Tampermonkey refuses a file that doesn't match, from version 5.5.1 on (its changelog for 5.5.1, 2026-10-01, fixes that check), so update it if yours is older. Violentmonkey doesn't check yet.
 
 ---
 
