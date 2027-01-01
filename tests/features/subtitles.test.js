@@ -330,7 +330,7 @@ test('dual subtitles find tracks after an in-page navigation and avoid the langu
     await runtime._load();
     assert.equal(player.children.length, 1);
     assert.equal(player.children[0].dataset.language, 'en', 'Spanish is on screen, so the second line is English');
-    assert.equal(player.children[0].textContent, 'en');
+    assert.equal(player.children[0].children[0].textContent, 'en', 'the line sits in the text span');
 
     answer = [];
     const waiting = timers.length;

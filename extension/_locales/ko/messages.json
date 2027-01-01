@@ -3547,6 +3547,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "YouTube 자막 아래에 표시할 두 번째 자막 언어입니다."
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "선택 가능한 두 번째 자막"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "두 번째 자막 줄을 선택할 수 있게 해서 Yomitan 같은 팝업 사전이 읽을 수 있게 합니다. 동영상의 다른 곳을 클릭하면 그대로 플레이어에 전달됩니다."
+  },
+  "feature_captionStudyMode_name": {
+    "message": "자막 학습 모드"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "자막 줄이 끝날 때마다 동영상을 일시정지해서 읽거나 따라 말할 수 있게 하고, 플레이어 컨트롤에 줄 다시 듣기 버튼을 추가합니다. 화면의 자막을 따르며, 자막이 꺼져 있으면 스크립트 언어를 사용합니다."
+  },
+  "captionStudyReplay": {
+    "message": "줄 다시 듣기"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "두 번째 자막 언어"
   },

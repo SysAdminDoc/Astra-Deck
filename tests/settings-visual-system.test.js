@@ -177,8 +177,12 @@ test('every shell and subtitle setting renders a real settings card', () => {
     for (const match of shell.matchAll(/\bsettingKey:\s*'([A-Za-z][A-Za-z0-9]*)'/g)) featureIds.add(match[1]);
     const lookPresets = fs.readFileSync(path.join(repoRoot, 'extension', 'features', 'look-presets', 'index.js'), 'utf8');
     for (const match of lookPresets.matchAll(/\bid:\s*'([A-Za-z][A-Za-z0-9]*)'/g)) featureIds.add(match[1]);
-    // 69 with Keep Creator Caption Styles.
-    assert.equal(visualSettingKeys.length, 69);
+    // Selectable Second Subtitles and Caption Study Mode are built in the subtitles module.
+    const subtitleModule = fs.readFileSync(path.join(repoRoot, 'extension', 'features', 'subtitles', 'index.js'), 'utf8');
+    for (const match of subtitleModule.matchAll(/\bid:\s*'([A-Za-z][A-Za-z0-9]*)'/g)) featureIds.add(match[1]);
+    // 69 with Keep Creator Caption Styles, 71 with Selectable Second
+    // Subtitles and Caption Study Mode.
+    assert.equal(visualSettingKeys.length, 71);
     assert.deepEqual(visualSettingKeys.filter((key) => !featureIds.has(key)), []);
     assert.match(settingsPanel, /card\.dataset\.settingKey = f\.settingKey \|\| f\.id/);
     assertUserscriptRunsSettingsPanel();

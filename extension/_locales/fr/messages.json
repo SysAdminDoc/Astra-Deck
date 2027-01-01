@@ -3547,6 +3547,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "La deuxième langue de sous-titres, affichée sous ceux de YouTube."
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "Seconds sous-titres sélectionnables"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "Permet de sélectionner la ligne du second sous-titre pour qu'un dictionnaire contextuel comme Yomitan puisse la lire. Les clics ailleurs sur la vidéo atteignent toujours le lecteur."
+  },
+  "feature_captionStudyMode_name": {
+    "message": "Mode étude des sous-titres"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "Met la vidéo en pause à la fin de chaque ligne de sous-titres pour que vous puissiez la lire ou la répéter, et ajoute un bouton Rejouer la ligne aux commandes du lecteur. Il suit les sous-titres affichés ou, s'ils sont désactivés, votre langue de transcription."
+  },
+  "captionStudyReplay": {
+    "message": "Rejouer la ligne"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Langue du second sous-titre"
   },

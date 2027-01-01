@@ -3547,6 +3547,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "Второй язык субтитров, который показывается под субтитрами YouTube."
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "Выделяемые вторые субтитры"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "Позволяет выделять строку вторых субтитров, чтобы всплывающий словарь вроде Yomitan мог её прочитать. Щелчки в других местах видео по-прежнему доходят до плеера."
+  },
+  "feature_captionStudyMode_name": {
+    "message": "Режим изучения по субтитрам"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "Ставит видео на паузу в конце каждой строки субтитров, чтобы вы могли прочитать её или повторить вслух, и добавляет на панель плеера кнопку «Повторить строку». Следует субтитрам на экране, а если они выключены, языку расшифровки."
+  },
+  "captionStudyReplay": {
+    "message": "Повторить строку"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Язык вторых субтитров"
   },

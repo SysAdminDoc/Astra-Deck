@@ -3547,6 +3547,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "YouTube の字幕の下に表示する、2 つ目の字幕の言語です。"
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "2 つ目の字幕を選択可能にする"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "2 つ目の字幕の行を選択できるようにし、Yomitan などのポップアップ辞書で読めるようにします。動画のほかの場所のクリックはこれまでどおりプレーヤーに届きます。"
+  },
+  "feature_captionStudyMode_name": {
+    "message": "字幕学習モード"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "字幕の各行の終わりで動画を一時停止し、読んだり声に出して繰り返したりできるようにします。プレーヤーのコントロールに「この行をもう一度」ボタンも追加します。画面に表示中の字幕に従い、字幕がオフのときは文字起こしの言語を使います。"
+  },
+  "captionStudyReplay": {
+    "message": "この行をもう一度"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "2 つ目の字幕の言語"
   },

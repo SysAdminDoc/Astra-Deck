@@ -148,11 +148,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Daily Limit Action 546, Comment Danmaku and its opacity 548,
     // Blur Instead of Hide 549, Hide Channel Banner and Backdrop 550,
     // Skip AI-Upscaled Tiers 552, Keep Creator Caption Styles 553,
-    // Turn Off YouTube's Keys and its list 555.
+    // Turn Off YouTube's Keys and its list 555, Selectable Second
+    // Subtitles and Caption Study Mode 557.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 555,
-        'SETTINGS_SCHEMA must cover all 555 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 557,
+        'SETTINGS_SCHEMA must cover all 557 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {
@@ -1598,7 +1599,7 @@ test('v4.51.1 dual subtitles runtime mounts below the player and tears down clea
     await runtime._load();
     assert.equal(player.children.length, 1);
     assert.equal(player.children[0].dataset.language, 'es');
-    assert.equal(player.children[0].textContent, 'Hola');
+    assert.equal(player.children[0].children[0].textContent, 'Hola', 'the line sits in the text span');
     assert.equal(player.children[0].hidden, false);
     assert.equal(video.listeners.has('timeupdate'), true);
 

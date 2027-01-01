@@ -5256,6 +5256,8 @@ const STORAGE_KEYS = Object.freeze({
             watchHistoryAnalytics: false,
             dualLanguageSubtitles: false,
             dualSubtitleLanguage: 'auto',
+            dualSubtitleSelectable: false,
+            captionStudyMode: false,
             subtitleStyling: false,
             subStyleFontSize: 100,           // 50-300%
             subStyleFontFamily: 'default',   // default | sans | serif | mono | 'YouTube Sans'
@@ -7082,7 +7084,9 @@ const STORAGE_KEYS = Object.freeze({
                 cues: transcript.segments.map(segment => ({
                     start: Math.max(0, Number(segment.startMs) || 0) / 1000,
                     end: Number.isFinite(Number(segment.endMs)) ? Number(segment.endMs) / 1000 : null,
-                    text: String(segment.text || '')
+                    text: String(segment.text || ''),
+                    // Word times from auto-generated tracks, for Caption Study Mode.
+                    ...(Array.isArray(segment.words) && segment.words.length ? { words: segment.words } : {})
                 })),
                 source: transcript.provenance?.source === 'dom-panel' ? 'panel' : 'api',
                 track: transcript.track || (transcript.provenance?.source === 'dom-panel' ? null : track),
@@ -31079,6 +31083,37 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             destroy() {}
         },
+        // Selectable Second Subtitles and Caption Study Mode live in
+        // features/subtitles/index.js.
+        ...(globalThis.YTKitFeatures?.subtitles?.createCaptionStudyFeatures?.({
+            appState,
+            pages: [PageTypes.WATCH],
+            addNavigateRule,
+            removeNavigateRule,
+            getVideoId,
+            getMainVideoElement,
+            getCaptionOffset: () => globalThis.YTKitFeatures?.captionTiming?.offsetSeconds?.() || 0,
+            getCaptionTracks: async (videoId, { signal } = {}) => {
+                const listed = await TranscriptService._getCaptionTracks(videoId, { signal });
+                return Array.isArray(listed?.tracks) ? listed.tracks : [];
+            },
+            fetchCaptionTrack: (track, tracks, options) => fetchTranscriptWithFallback(tracks, track, {
+                signal: options?.signal,
+                strictTrack: true,
+                allowDomFallback: false
+            }),
+            publishBridgeAttribute,
+            clearBridgeAttribute,
+            t
+        }) || [{
+            id: 'captionStudyMode',
+            name: t('feature_captionStudyMode_name', 'Caption Study Mode'),
+            group: 'Video Player',
+            icon: 'graduation-cap',
+            _moduleUnavailable: true,
+            init() {},
+            destroy() {}
+        }]),
 
         // ── AI Video Summary ──
         {

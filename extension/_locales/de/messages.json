@@ -3547,6 +3547,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "Die zweite Untertitelsprache, die unter den Untertiteln von YouTube erscheint."
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "Auswählbare zweite Untertitel"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "Macht die zweite Untertitelzeile auswählbar, damit ein Popup-Wörterbuch wie Yomitan sie lesen kann. Klicks an anderen Stellen des Videos erreichen weiterhin den Player."
+  },
+  "feature_captionStudyMode_name": {
+    "message": "Untertitel-Lernmodus"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "Hält das Video am Ende jeder Untertitelzeile an, damit du sie lesen oder nachsprechen kannst, und fügt den Player-Steuerelementen eine Schaltfläche „Zeile wiederholen“ hinzu. Er folgt den angezeigten Untertiteln oder, wenn sie aus sind, deiner Transkriptsprache."
+  },
+  "captionStudyReplay": {
+    "message": "Zeile wiederholen"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Zweite Untertitelsprache"
   },

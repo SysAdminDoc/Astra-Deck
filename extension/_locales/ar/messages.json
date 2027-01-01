@@ -3547,6 +3547,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "لغة الترجمة الثانية التي تظهر أسفل ترجمة YouTube."
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "ترجمة ثانية قابلة للتحديد"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "تتيح تحديد سطر الترجمة الثانية حتى يتمكن قاموس منبثق مثل Yomitan من قراءته. النقرات في أي مكان آخر على الفيديو تصل إلى المشغل كما كانت."
+  },
+  "feature_captionStudyMode_name": {
+    "message": "وضع الدراسة بالترجمة"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "يوقف الفيديو مؤقتًا في نهاية كل سطر ترجمة حتى تقرأه أو تردده، ويضيف زر إعادة السطر إلى أدوات تحكم المشغل. يتبع الترجمة المعروضة على الشاشة، أو لغة النص المكتوب عندما تكون الترجمة مغلقة."
+  },
+  "captionStudyReplay": {
+    "message": "إعادة السطر"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "لغة الترجمة الثانية"
   },

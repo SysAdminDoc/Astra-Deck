@@ -3564,6 +3564,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "The second caption language, shown under YouTube's own captions."
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "Selectable Second Subtitles"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "Lets you select the second subtitle line, so a popup dictionary like Yomitan can read it. Clicks anywhere else on the video still reach the player."
+  },
+  "feature_captionStudyMode_name": {
+    "message": "Caption Study Mode"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "Pauses the video at the end of each caption line so you can read it or say it back, and adds a Replay line button to the player controls. It follows the captions on screen, or your transcript language when captions are off."
+  },
+  "captionStudyReplay": {
+    "message": "Replay line"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Second Subtitle Language"
   },

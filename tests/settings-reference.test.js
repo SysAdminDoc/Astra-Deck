@@ -58,8 +58,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 544 with Blur Instead of Hide,
     // 545 with Hide Channel Banner and Backdrop,
     // 547 with Keep Creator Caption Styles,
-    // 549 with Turn Off YouTube's Keys and its list.
-    assert.equal(entries.length, 549);
+    // 549 with Turn Off YouTube's Keys and its list,
+    // 551 with Selectable Second Subtitles and Caption Study Mode.
+    assert.equal(entries.length, 551);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

@@ -3547,6 +3547,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "La seconda lingua dei sottotitoli, mostrata sotto quelli di YouTube."
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "Secondi sottotitoli selezionabili"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "Rende selezionabile la riga del secondo sottotitolo, così un dizionario a comparsa come Yomitan può leggerla. I clic nel resto del video arrivano comunque al player."
+  },
+  "feature_captionStudyMode_name": {
+    "message": "Modalità studio sottotitoli"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "Mette in pausa il video alla fine di ogni riga di sottotitoli, così puoi leggerla o ripeterla, e aggiunge un pulsante Ripeti riga ai controlli del player. Segue i sottotitoli sullo schermo oppure, se sono disattivati, la lingua della trascrizione."
+  },
+  "captionStudyReplay": {
+    "message": "Ripeti riga"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Lingua del secondo sottotitolo"
   },

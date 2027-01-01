@@ -633,6 +633,8 @@
   "watchHistoryAnalytics": false,
   "dualLanguageSubtitles": false,
   "dualSubtitleLanguage": "auto",
+  "dualSubtitleSelectable": false,
+  "captionStudyMode": false,
   "subtitleStyling": false,
   "subStyleFontSize": 100,
   "subStyleFontFamily": "default",

@@ -634,7 +634,9 @@
     "hideRecommendedNewBadge",
     "subStyleKeepCreatorStyles",
     "youtubeKeysOff",
-    "youtubeKeysOffList"
+    "youtubeKeysOffList",
+    "dualSubtitleSelectable",
+    "captionStudyMode"
   ],
   "expectedAbsent": [
     "preferredQuality",

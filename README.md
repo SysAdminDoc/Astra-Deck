@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.122.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `555` entries across `18` categories |
-| Runtime graph | `152` modules, including `58` peeled feature modules and `358` declared feature IDs |
+| Settings schema | `557` entries across `18` categories |
+| Runtime graph | `152` modules, including `58` peeled feature modules and `360` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -244,7 +244,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 
 SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Astra may reformat titles and draw the segments on the progress bar. Those changes are Astra's own, and SponsorBlock doesn't endorse them. Dislike estimates come from [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
-Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. Hide Shorts Remix Button follows [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798) by Ricardo Moura. Load Subtitle File follows [YouTube Local Subtitles](https://greasyfork.org/scripts/579408) by FaQxD. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq. Turn Off YouTube's Keys follows [Youtube Keystrokes Blocker](https://github.com/Life-Experimentalist/Youtube-Keystrokes-Blocker) by Life Experimentalist.
+Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. Hide Shorts Remix Button follows [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798) by Ricardo Moura. Load Subtitle File follows [YouTube Local Subtitles](https://greasyfork.org/scripts/579408) by FaQxD. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq. Turn Off YouTube's Keys follows [Youtube Keystrokes Blocker](https://github.com/Life-Experimentalist/Youtube-Keystrokes-Blocker) by Life Experimentalist. Caption Study Mode follows the per-line pausing in [asbplayer](https://github.com/killergerbah/asbplayer) by killergerbah and in Language Reactor.
 
 ## License
 
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 549 settings, with its default, the values it takes and which builds have it.
+Every one of the 551 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -850,7 +850,7 @@ Every one of the 549 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Subtitles</strong>: 15 settings</summary>
+<summary><strong>Subtitles</strong>: 17 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -860,6 +860,8 @@ Every one of the 549 settings, with its default, the values it takes and which b
 | <a id="setting-subtitlesOnRewind"></a><strong>Subtitles on Rewind</strong><br><code>subtitlesOnRewind</code> | After seeking backwards, show captions for 10 seconds so you can catch the missed line, then restore the previous caption state | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
 | <a id="setting-dualLanguageSubtitles"></a><strong>Dual-language Subtitles</strong><br><code>dualLanguageSubtitles</code> | Show an independently selected second caption track below YouTube captions when available | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |
 | <a id="setting-dualSubtitleLanguage"></a><strong>Second Subtitle Language</strong><br><code>dualSubtitleLanguage</code> | The second caption language, shown under YouTube's own captions. | Default: <code>auto</code><br>Values: <code>auto</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>de</code>, <code>it</code>, <code>pt</code>, <code>ru</code>, <code>ja</code>, <code>ko</code>, <code>zh</code>, <code>ar</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.51.1</code> |
+| <a id="setting-dualSubtitleSelectable"></a><strong>Selectable Second Subtitles</strong><br><code>dualSubtitleSelectable</code> | Lets you select the second subtitle line, so a popup dictionary like Yomitan can read it. Clicks anywhere else on the video still reach the player. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.123.0</code> |
+| <a id="setting-captionStudyMode"></a><strong>Caption Study Mode</strong><br><code>captionStudyMode</code> | Pauses the video at the end of each caption line so you can read it or say it back, and adds a Replay line button to the player controls. It follows the captions on screen, or your transcript language when captions are off. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.123.0</code> |
 | <a id="setting-subtitleStyling"></a><strong>Subtitle Styling</strong><br><code>subtitleStyling</code> | Override YouTube caption appearance: font size, family, and color, plus background, position, and shadow | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-subStyleFontSize"></a><strong>Caption Font Size</strong><br><code>subStyleFontSize</code> | Scale caption text from 50% to 300% | Default: <code>100</code><br>Range: <code>50 to 300</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-subStyleFontFamily"></a><strong>Caption Font Family</strong><br><code>subStyleFontFamily</code> | Choose the typeface used for captions | Default: <code>default</code><br>Values: <code>default</code>, <code>sans</code>, <code>serif</code>, <code>mono</code>, <code>YouTube Sans</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |

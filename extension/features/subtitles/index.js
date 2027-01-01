@@ -341,6 +341,28 @@
     // Asked of, and answered by, the caption bridge in ytkit-main.js.
     const WANT_CAPTION_TRACK_ATTR = 'data-ytkit-want-caption-track';
     const CAPTION_TRACK_ATTR = 'data-ytkit-caption-track';
+    // Set on <html> while Selectable Second Subtitles is on.
+    const DUAL_SELECTABLE_ATTR = 'data-ytkit-dual-selectable';
+
+    // Dual Subtitles and Caption Study Mode both ask for the on-screen track,
+    // so the request stays up until the last of them stops.
+    const captionTrackWanters = new Set();
+    function wantCaptionTrack(owner, publish) {
+        captionTrackWanters.add(owner);
+        publish(WANT_CAPTION_TRACK_ATTR, 'on');
+    }
+    function releaseCaptionTrack(owner, clear) {
+        captionTrackWanters.delete(owner);
+        if (captionTrackWanters.size === 0) clear(WANT_CAPTION_TRACK_ATTR);
+    }
+
+    // `videoId|language` from ytkit-main.js, for the video on screen only.
+    function publishedCaptionLanguage(doc, videoId) {
+        const published = String(doc?.documentElement?.getAttribute?.(CAPTION_TRACK_ATTR) || '');
+        const split = published.indexOf('|');
+        const current = String(videoId || '');
+        return split > 0 && current && published.slice(0, split) === current ? published.slice(split + 1) : '';
+    }
 
     function createDualLanguageSubtitlesRuntime(options = {}) {
         const doc = options.document || (typeof document !== 'undefined' ? document : null);
@@ -418,6 +440,7 @@
             _started: false,
             _styleEl: null,
             _overlay: null,
+            _textEl: null,
             _video: null,
             _timeHandler: null,
             _resizeHandler: null,
@@ -450,11 +473,7 @@
                 }
                 // An extension can't see the player's methods, so ytkit-main.js
                 // publishes `videoId|language` for the video it's showing.
-                const published = String(doc?.documentElement?.getAttribute?.(CAPTION_TRACK_ATTR) || '');
-                const split = published.indexOf('|');
-                const videoId = String(getVideoId?.() || '');
-                if (split > 0 && videoId && published.slice(0, split) === videoId) return published.slice(split + 1);
-                return '';
+                return publishedCaptionLanguage(doc, getVideoId?.());
             },
 
             _primaryLanguage() {
@@ -499,6 +518,7 @@
             _removeOverlay() {
                 this._overlay?.remove?.();
                 this._overlay = null;
+                this._textEl = null;
                 this._lastCueKey = '';
             },
 
@@ -569,7 +589,9 @@
                 const cueKey = cue ? `${cue.start}|${cue.end}|${cue.text}` : '';
                 if (cueKey !== this._lastCueKey) {
                     this._lastCueKey = cueKey;
-                    this._overlay.textContent = cue?.text || '';
+                    // Only a new line replaces the text, so a selection
+                    // survives while the same line is up.
+                    (this._textEl || this._overlay).textContent = cue?.text || '';
                     this._overlay.hidden = !cue;
                 }
                 if (cue) this._positionOverlay();
@@ -588,8 +610,21 @@
                 overlay.setAttribute('aria-label', t('dualSubtitleTrackAria', 'Secondary subtitles'));
                 const language = getCaptionTrackLanguage(track);
                 if (language) overlay.dataset.language = language;
+                // The text sits in its own inline span, so with Selectable
+                // Second Subtitles on only the words take the pointer and the
+                // rest of the box still lets clicks through to the player.
+                const text = doc.createElement('span');
+                text.className = 'ytkit-dual-subtitles-text';
+                const keepFromPlayer = (event) => {
+                    if (doc.documentElement?.hasAttribute?.(DUAL_SELECTABLE_ATTR)) event.stopPropagation?.();
+                };
+                for (const type of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick']) {
+                    text.addEventListener?.(type, keepFromPlayer);
+                }
+                overlay.appendChild(text);
                 player.appendChild(overlay);
                 this._overlay = overlay;
+                this._textEl = text;
                 this._positionOverlay();
                 return true;
             },
@@ -720,6 +755,12 @@
                         user-select: none;
                     }
                     #movie_player .ytkit-dual-subtitles-layer[hidden] { display: none !important; }
+                    html[${DUAL_SELECTABLE_ATTR}] #movie_player .ytkit-dual-subtitles-text {
+                        pointer-events: auto;
+                        -webkit-user-select: text;
+                        user-select: text;
+                        cursor: text;
+                    }
                     html:not([dark]) #movie_player .ytkit-dual-subtitles-layer {
                         color: #111827;
                         background: rgba(255, 255, 255, .88);
@@ -740,7 +781,7 @@
                 if (this._started || !doc) return;
                 this._started = true;
                 this._ensureStyles();
-                publishBridgeAttribute(WANT_CAPTION_TRACK_ATTR, 'on');
+                wantCaptionTrack(this.id, publishBridgeAttribute);
                 this._navRule = () => this._resetForNavigation();
                 addNavigateRule(this.id, this._navRule);
                 // Core navigation invokes a newly registered rule once. The
@@ -758,7 +799,7 @@
                 this._loadTimer = null;
                 removeNavigateRule(this.id);
                 this._navRule = null;
-                clearBridgeAttribute(WANT_CAPTION_TRACK_ATTR);
+                releaseCaptionTrack(this.id, clearBridgeAttribute);
                 this._removeOverlay();
                 this._detachVideo();
                 this._cues = [];
@@ -766,6 +807,495 @@
                 this._styleEl = null;
             }
         };
+    }
+
+    // ── Caption Study Mode ──
+    // The idea comes from asbplayer by killergerbah (https://github.com/killergerbah/asbplayer) and Language Reactor.
+    // Pauses at the end of each caption line. Lines come from the track on
+    // screen: written tracks by their cue times, auto-generated ones from
+    // their word timings, since an auto-generated cue stays up for two or
+    // three lines and its end says nothing about when the speech stopped.
+    const STUDY_PHRASE_GAP = 0.9;   // seconds between two word starts that end a phrase
+    const STUDY_LONG_PHRASE = 8;    // past this, a shorter gap ends the phrase
+    const STUDY_SHORT_GAP = 0.45;
+    const STUDY_TAIL = 1.2;         // the most a pause waits after the last word starts
+    const STUDY_LEAD = 0.15;        // and it comes this long before the next phrase
+    const STUDY_MIN_LINE = 0.5;     // a shorter line joins the one after it
+    const STUDY_EARLY = 0.03;       // this close to the pause point counts as there
+    const STUDY_LATE = 0.35;        // a pause missed by more than this is skipped, not made late
+    const STUDY_EVENTS = Object.freeze(['play', 'playing', 'pause', 'waiting', 'seeking', 'seeked',
+        'ratechange', 'timeupdate', 'emptied', 'ended', 'loadedmetadata']);
+
+    // [Music], (applause) and lines of only notes or punctuation.
+    function isNonSpeechCue(text) {
+        const value = String(text || '').trim();
+        if (!value) return true;
+        if (/^[[(][^\])]*[\])]$/.test(value)) return true;
+        return !/[\p{L}\p{N}]/u.test(value);
+    }
+
+    function studyLinesFromWords(cues) {
+        const words = [];
+        for (const cue of cues) {
+            const own = Array.isArray(cue.words) ? cue.words : null;
+            if (own && own.length) {
+                for (const word of own) {
+                    const start = Number(word?.start);
+                    const text = String(word?.text || '').trim();
+                    if (Number.isFinite(start) && text) words.push({ start, text });
+                }
+            } else {
+                // A one-word event carries no word list.
+                words.push({ start: Number(cue.start), text: String(cue.text).trim() });
+            }
+        }
+        words.sort((left, right) => left.start - right.start);
+        const lines = [];
+        let first = 0;
+        for (let index = 0; index < words.length; index += 1) {
+            const next = words[index + 1];
+            const gap = next ? next.start - words[index].start : Infinity;
+            const long = next && next.start - words[first].start >= STUDY_LONG_PHRASE;
+            if (gap < STUDY_PHRASE_GAP && !(long && gap >= STUDY_SHORT_GAP)) continue;
+            const lastStart = words[index].start;
+            lines.push({
+                start: words[first].start,
+                pauseAt: next ? Math.min(next.start - STUDY_LEAD, lastStart + STUDY_TAIL) : lastStart + STUDY_TAIL,
+                text: words.slice(first, index + 1).map((word) => word.text).join(' ')
+            });
+            first = index + 1;
+        }
+        return lines;
+    }
+
+    function studyLinesFromCues(cues) {
+        const lines = [];
+        for (let index = 0; index < cues.length; index += 1) {
+            const cue = cues[index];
+            const start = Number(cue.start);
+            const end = cue.end == null ? NaN : Number(cue.end);
+            const nextStart = Number(cues[index + 1]?.start);
+            let pauseAt = Number.isFinite(end) && end > start ? end : NaN;
+            // Overlapping cues pause where the next one starts.
+            if (Number.isFinite(nextStart) && nextStart > start && !(pauseAt <= nextStart)) pauseAt = nextStart;
+            if (!Number.isFinite(pauseAt)) continue;
+            lines.push({ start, pauseAt, text: String(cue.text).trim() });
+        }
+        const merged = [];
+        for (const line of lines) {
+            const last = merged[merged.length - 1];
+            const together = last && line.start <= last.start + 0.01;
+            const tooShort = last && last.pauseAt - last.start < STUDY_MIN_LINE && line.start - last.pauseAt < 0.3;
+            if (together || tooShort) {
+                last.pauseAt = Math.max(last.pauseAt, line.pauseAt);
+                last.text = `${last.text} ${line.text}`;
+            } else {
+                merged.push({ ...line });
+            }
+        }
+        return merged;
+    }
+
+    // Cues in, study lines out: { start, pauseAt, text }, sorted, one pause each.
+    function buildStudyLines(cues) {
+        const list = (Array.isArray(cues) ? cues : [])
+            .filter((cue) => cue && Number.isFinite(Number(cue.start)) && !isNonSpeechCue(cue.text))
+            .sort((left, right) => Number(left.start) - Number(right.start));
+        if (list.length === 0) return [];
+        const timed = list.some((cue) => Array.isArray(cue.words) && cue.words.length > 0);
+        return (timed ? studyLinesFromWords(list) : studyLinesFromCues(list))
+            .filter((line) => line.pauseAt > line.start);
+    }
+
+    // The pause clock, with no DOM in it. `media` is { time(), rate(),
+    // paused(), pause(), play(), seek(seconds) }. A cursor says which line
+    // pauses next: a pause moves it on, so pressing play never pauses the
+    // same line again, a seek puts it back by the new time, and Replay points
+    // it at the line it replays. It never pauses twice to catch up and never
+    // fights a play it didn't start.
+    function createCaptionStudyController(port = {}) {
+        const media = port.media;
+        const setTimer = typeof port.setTimeout === 'function' ? port.setTimeout : (fn, ms) => setTimeout(fn, ms);
+        const clearTimer = typeof port.clearTimeout === 'function' ? port.clearTimeout : (id) => clearTimeout(id);
+        const isSuspended = typeof port.isSuspended === 'function' ? port.isSuspended : () => false;
+        const getOffset = typeof port.getOffset === 'function' ? port.getOffset : () => 0;
+        let lines = [];
+        let next = 0;
+        let last = -1;
+        let replaying = -1;
+        let timer = null;
+        let generation = 0;
+        let wasSuspended = false;
+
+        const offset = () => Number(getOffset()) || 0;
+        const now = () => Number(media.time()) - offset();
+        function cancel() {
+            generation += 1;
+            if (timer != null) clearTimer(timer);
+            timer = null;
+        }
+        // The first line whose pause is still ahead of `time`.
+        function firstAfter(time) {
+            let low = 0;
+            let high = lines.length;
+            while (low < high) {
+                const middle = (low + high) >> 1;
+                if (lines[middle].pauseAt > time + STUDY_EARLY) high = middle;
+                else low = middle + 1;
+            }
+            return low;
+        }
+        function rebase() { next = firstAfter(now()); }
+        function arm() {
+            cancel();
+            if (lines.length === 0) return;
+            if (isSuspended()) { wasSuspended = true; return; }
+            if (wasSuspended) { wasSuspended = false; rebase(); }
+            if (media.paused()) return;
+            const rate = Number(media.rate());
+            if (!(rate > 0)) return;
+            const line = lines[next];
+            if (!line) return;
+            const remaining = line.pauseAt - now();
+            if (remaining <= STUDY_EARLY) {
+                if (remaining < -STUDY_LATE) {
+                    rebase();
+                    arm();
+                    return;
+                }
+                last = next;
+                next += 1;
+                media.pause();
+                return;
+            }
+            // Wake a little early and look again, so a stall or a rate
+            // change in between can't make the pause land early.
+            const ms = (remaining * 1000) / rate;
+            const mine = generation;
+            timer = setTimer(() => {
+                if (mine !== generation) return;
+                timer = null;
+                arm();
+            }, ms > 120 ? ms - 60 : Math.max(8, ms));
+        }
+
+        return {
+            setLines(value) {
+                lines = Array.isArray(value) ? value : [];
+                last = -1;
+                replaying = -1;
+                rebase();
+                arm();
+            },
+            handle(type) {
+                if (type === 'pause' || type === 'waiting' || type === 'seeking' || type === 'emptied' || type === 'ended') {
+                    cancel();
+                    return;
+                }
+                if (type === 'seeked') {
+                    rebase();
+                    const target = lines[replaying];
+                    if (target && Math.abs(now() - target.start) < 0.5) next = replaying;
+                    replaying = -1;
+                }
+                arm();
+            },
+            // The line the last study pause ended, else the line playing now,
+            // else the one that just finished.
+            replay() {
+                if (lines.length === 0) return false;
+                const time = now();
+                let index = -1;
+                const paused = lines[last];
+                if (paused && media.paused() && time >= paused.start && time <= paused.pauseAt + 1) {
+                    index = last;
+                } else {
+                    const upcoming = firstAfter(time);
+                    index = lines[upcoming] && lines[upcoming].start <= time ? upcoming : upcoming - 1;
+                }
+                if (index < 0) return false;
+                cancel();
+                next = index;
+                replaying = index;
+                media.seek(Math.max(0, lines[index].start + offset()));
+                media.play();
+                return true;
+            },
+            state() { return { next, last, lines: lines.length, armed: timer != null }; },
+            destroy() {
+                cancel();
+                lines = [];
+                next = 0;
+                last = -1;
+            }
+        };
+    }
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function createCaptionStudyRuntime(options = {}) {
+        const doc = options.document || (typeof document !== 'undefined' ? document : null);
+        const win = options.window || (typeof window !== 'undefined' ? window : null);
+        const appState = options.appState || { settings: {} };
+        const noop = () => {};
+        const addNavigateRule = typeof options.addNavigateRule === 'function' ? options.addNavigateRule : noop;
+        const removeNavigateRule = typeof options.removeNavigateRule === 'function' ? options.removeNavigateRule : noop;
+        const getVideoId = typeof options.getVideoId === 'function' ? options.getVideoId : () => '';
+        const getMainVideoElement = typeof options.getMainVideoElement === 'function'
+            ? options.getMainVideoElement
+            : () => doc?.querySelector?.('#movie_player video') || null;
+        const getCaptionOffset = typeof options.getCaptionOffset === 'function' ? options.getCaptionOffset : () => 0;
+        const getCaptionTracks = typeof options.getCaptionTracks === 'function' ? options.getCaptionTracks : async () => [];
+        const fetchCaptionTrack = typeof options.fetchCaptionTrack === 'function' ? options.fetchCaptionTrack : async () => null;
+        const publishBridgeAttribute = typeof options.publishBridgeAttribute === 'function' ? options.publishBridgeAttribute : noop;
+        const clearBridgeAttribute = typeof options.clearBridgeAttribute === 'function' ? options.clearBridgeAttribute : noop;
+        const setTimer = typeof options.setTimeout === 'function' ? options.setTimeout : (fn, delay) => setTimeout(fn, delay);
+        const clearTimer = typeof options.clearTimeout === 'function' ? options.clearTimeout : (id) => clearTimeout(id);
+        const t = (key, fallback) => {
+            try {
+                return (typeof options.t === 'function' && options.t(key, fallback)) || fallback;
+            } catch (_) {
+                // reason: a missing catalogue must not stop the player button
+                return fallback;
+            }
+        };
+
+        const runtime = {
+            id: 'captionStudyMode',
+            _started: false,
+            _video: null,
+            _handler: null,
+            _controller: null,
+            _loadController: null,
+            _loadToken: 0,
+            _language: '',
+            _button: null,
+            _injectTimer: null,
+            _injectTries: 0,
+
+            _player() { return doc?.querySelector?.('#movie_player') || null; },
+
+            // Ads play in the same video element, and a live stream has no
+            // fixed line times to pause on.
+            _suspended() {
+                const player = this._player();
+                if (player?.classList?.contains?.('ad-showing') || player?.classList?.contains?.('ad-interrupting')) return true;
+                return this._video?.duration === Infinity;
+            },
+
+            _attach() {
+                let video = null;
+                try { video = getMainVideoElement(); } catch (_) { video = null; }
+                if (!video?.addEventListener) return false;
+                if (video === this._video) return true;
+                this._detach();
+                this._video = video;
+                this._handler = (event) => {
+                    if (event?.type === 'play') this._checkLanguage();
+                    this._controller?.handle(event?.type);
+                };
+                for (const type of STUDY_EVENTS) video.addEventListener(type, this._handler);
+                return true;
+            },
+
+            _detach() {
+                if (this._video && this._handler) {
+                    for (const type of STUDY_EVENTS) this._video.removeEventListener?.(type, this._handler);
+                }
+                this._video = null;
+                this._handler = null;
+            },
+
+            // The viewer switched caption language: study the new one.
+            _checkLanguage() {
+                const language = publishedCaptionLanguage(doc, getVideoId());
+                if (language && this._language && !languageCodesMatch(language, this._language)) this._load();
+            },
+
+            _pickTrack(tracks) {
+                const preferred = appState?.settings?.transcriptPreferredLanguage;
+                const language = publishedCaptionLanguage(doc, getVideoId())
+                    || (preferred && preferred !== 'auto' ? preferred : '')
+                    || win?.navigator?.language
+                    || '';
+                const track = pickPreferredCaptionTrack(tracks, language)
+                    || tracks.find((item) => item && !isAutoGeneratedCaptionTrack(item))
+                    || tracks[0]
+                    || null;
+                return { track, language: getCaptionTrackLanguage(track) || language };
+            },
+
+            async _load() {
+                if (!this._started) return;
+                this._loadController?.abort();
+                const controller = new AbortController();
+                this._loadController = controller;
+                const token = ++this._loadToken;
+                const videoId = String(getVideoId() || '');
+                const stale = () => !this._started || token !== this._loadToken || controller.signal.aborted
+                    || String(getVideoId() || '') !== videoId;
+                this._controller?.setLines([]);
+                if (!videoId || !this._attach()) return;
+                let lines = [];
+                try {
+                    const tracks = await getCaptionTracks(videoId, { signal: controller.signal });
+                    if (stale()) return;
+                    const { track, language } = this._pickTrack(Array.isArray(tracks) ? tracks : []);
+                    if (!track) return;
+                    const result = await fetchCaptionTrack(track, tracks, { signal: controller.signal });
+                    if (stale()) return;
+                    lines = buildStudyLines(result?.cues);
+                    this._language = language;
+                } catch (_) {
+                    // reason: a video without captions has nothing to pause on
+                    lines = [];
+                }
+                if (stale()) return;
+                if (this._loadController === controller) this._loadController = null;
+                this._attach();
+                this._controller?.setLines(lines);
+                this._injectButton();
+            },
+
+            _injectButton() {
+                if (!this._started || !doc?.createElement) return;
+                const raw = doc.querySelector?.('#movie_player .ytp-right-controls');
+                const controls = raw && !raw.closest?.('ytd-video-preview, #inline-preview-player') ? raw : null;
+                if (!controls) {
+                    // The control bar draws after the video; look again a few times.
+                    if (this._injectTries < 5 && !this._injectTimer) {
+                        this._injectTries += 1;
+                        this._injectTimer = setTimer(() => {
+                            this._injectTimer = null;
+                            this._injectButton();
+                        }, 1000);
+                    }
+                    return;
+                }
+                this._injectTries = 0;
+                if (this._button && controls.contains?.(this._button)) return;
+                this._button?.remove?.();
+                const button = doc.createElement('button');
+                button.type = 'button';
+                button.className = 'ytp-button ytkit-player-btn ytkit-study-replay';
+                const label = t('captionStudyReplay', 'Replay line');
+                button.title = label;
+                button.setAttribute('aria-label', label);
+                if (typeof doc.createElementNS === 'function') {
+                    const svg = doc.createElementNS(SVG_NS, 'svg');
+                    svg.setAttribute('viewBox', '0 0 24 24');
+                    svg.setAttribute('width', '20');
+                    svg.setAttribute('height', '20');
+                    svg.setAttribute('aria-hidden', 'true');
+                    const path = doc.createElementNS(SVG_NS, 'path');
+                    path.setAttribute('fill', 'currentColor');
+                    path.setAttribute('d', 'M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z');
+                    svg.appendChild(path);
+                    button.appendChild(svg);
+                }
+                button.addEventListener('click', (event) => {
+                    this._controller?.replay();
+                    // A mouse click leaves focus here, and the next Space would
+                    // replay again instead of pausing.
+                    if (event?.detail > 0) button.blur?.();
+                });
+                button.addEventListener('keydown', (event) => {
+                    if (event?.key === ' ' || event?.key === 'Enter') event.stopPropagation?.();
+                });
+                controls.insertBefore(button, controls.firstChild);
+                this._button = button;
+            },
+
+            _reset() {
+                this._loadController?.abort();
+                this._loadController = null;
+                this._loadToken += 1;
+                this._language = '';
+                this._controller?.setLines([]);
+                this._detach();
+                this._load();
+            },
+
+            init() {
+                if (this._started || !doc) return;
+                this._started = true;
+                this._controller = createCaptionStudyController({
+                    media: {
+                        time: () => Number(this._video?.currentTime) || 0,
+                        rate: () => Number(this._video?.playbackRate) || 0,
+                        paused: () => this._video?.paused !== false,
+                        pause: () => this._video?.pause?.(),
+                        play: () => {
+                            const started = this._video?.play?.();
+                            // reason: a refused play (autoplay rules) leaves the video paused, which is fine
+                            started?.catch?.(() => {});
+                        },
+                        seek: (seconds) => { if (this._video) this._video.currentTime = seconds; }
+                    },
+                    isSuspended: () => this._suspended(),
+                    getOffset: getCaptionOffset,
+                    setTimeout: setTimer,
+                    clearTimeout: clearTimer
+                });
+                wantCaptionTrack(this.id, publishBridgeAttribute);
+                addNavigateRule(this.id, () => this._reset());
+                this._reset();
+            },
+
+            destroy() {
+                this._started = false;
+                this._loadController?.abort();
+                this._loadController = null;
+                this._loadToken += 1;
+                if (this._injectTimer) clearTimer(this._injectTimer);
+                this._injectTimer = null;
+                removeNavigateRule(this.id);
+                releaseCaptionTrack(this.id, clearBridgeAttribute);
+                this._controller?.destroy();
+                this._controller = null;
+                this._detach();
+                this._button?.remove?.();
+                this._button = null;
+            }
+        };
+        return runtime;
+    }
+
+    // Caption Study Mode and Selectable Second Subtitles, spread into the
+    // settings list right after the Dual Subtitles rows.
+    function createCaptionStudyFeatures(deps = {}) {
+        const t = typeof deps.t === 'function' ? deps.t : (_key, fallback) => fallback;
+        const doc = deps.document || (typeof document !== 'undefined' ? document : null);
+        return [
+            {
+                id: 'dualSubtitleSelectable',
+                name: t('feature_dualSubtitleSelectable_name', 'Selectable Second Subtitles'),
+                description: t('feature_dualSubtitleSelectable_desc', 'Lets you select the second subtitle line, so a popup dictionary like Yomitan can read it. Clicks anywhere else on the video still reach the player.'),
+                group: 'Video Player',
+                icon: 'type',
+                isSubFeature: true,
+                parentId: 'dualLanguageSubtitles',
+                init() { doc?.documentElement?.setAttribute?.(DUAL_SELECTABLE_ATTR, ''); },
+                destroy() { doc?.documentElement?.removeAttribute?.(DUAL_SELECTABLE_ATTR); }
+            },
+            {
+                id: 'captionStudyMode',
+                name: t('feature_captionStudyMode_name', 'Caption Study Mode'),
+                description: t('feature_captionStudyMode_desc', 'Pauses the video at the end of each caption line so you can read it or say it back, and adds a Replay line button to the player controls. It follows the captions on screen, or your transcript language when captions are off.'),
+                group: 'Video Player',
+                icon: 'graduation-cap',
+                pages: deps.pages,
+                _runtime: null,
+                init() {
+                    this._runtime = createCaptionStudyRuntime({ ...deps, t });
+                    this._runtime.init();
+                },
+                destroy() {
+                    this._runtime?.destroy();
+                    this._runtime = null;
+                }
+            }
+        ];
     }
 
     // Lifecycle-ready spec. The buildSubtitleCss helper lives in this
@@ -802,7 +1332,12 @@
         pickPreferredCaptionTrack,
         pickSecondaryCaptionTrack,
         createDualLanguageSubtitlesRuntime,
-        createCreatorCaptionWatcher
+        createCreatorCaptionWatcher,
+        buildStudyLines,
+        createCaptionStudyController,
+        createCaptionStudyRuntime,
+        createCaptionStudyFeatures,
+        isNonSpeechCue
     });
 
     // v4.47.0 NF5 wave 1: register with the v4.7.0 lifecycle module so
@@ -835,7 +1370,12 @@
             pickPreferredCaptionTrack,
             pickSecondaryCaptionTrack,
             createDualLanguageSubtitlesRuntime,
-            createCreatorCaptionWatcher
+            createCreatorCaptionWatcher,
+            buildStudyLines,
+            createCaptionStudyController,
+            createCaptionStudyRuntime,
+            createCaptionStudyFeatures,
+            isNonSpeechCue
         };
     }
 })();

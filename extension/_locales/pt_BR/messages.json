@@ -3547,6 +3547,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "O segundo idioma das legendas, exibido abaixo das legendas do YouTube."
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "Segundas legendas selecionáveis"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "Permite selecionar a linha da segunda legenda para que um dicionário pop-up como o Yomitan possa lê-la. Cliques no resto do vídeo continuam chegando ao player."
+  },
+  "feature_captionStudyMode_name": {
+    "message": "Modo de estudo com legendas"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "Pausa o vídeo no fim de cada linha de legenda para você ler ou repetir em voz alta, e adiciona um botão Repetir linha aos controles do player. Segue as legendas na tela ou, quando estão desligadas, o idioma da sua transcrição."
+  },
+  "captionStudyReplay": {
+    "message": "Repetir linha"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "Idioma da Segunda Legenda"
   },

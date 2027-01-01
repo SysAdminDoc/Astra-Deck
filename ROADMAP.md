@@ -10,13 +10,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P2
 
-- [ ] P2: Caption study mode: pause after each line, replay the line, and opt-in selectable captions
-  Why: Language Reactor gives per-line pausing away free and asbplayer is built around it, while Astra's dual subtitle layer can't even be selected by a popup dictionary.
-  Evidence: asbplayer README ("Automatically pause at the beginning or end of every subtitle"), Lingosive's Language Reactor page (2026-12-06), Subadub README; `extension/features/subtitles/index.js:624` sets `pointer-events: none; user-select: none`; the only auto-pause setting is `autoPauseOnSwitch`.
-  Touches: `extension/features/subtitles/index.js`, `extension/core/transcript-service.js`, `extension/core/player.js`, `extension/core/settings-schema.js`, `extension/_locales/*`.
-  Acceptance: with the mode on, playback pauses at the end of each caption cue. A Replay line button in the player controls, reachable by Tab, seeks to the cue's start. With selectable captions on, the dual layer's text can be selected and Yomitan reads it, and clicks outside the text still reach the player. Cue timing has tests.
-  Complexity: M
-
 - [ ] P2: Save caption lines as study cards and export them as CSV
   Why: Migaku and Language Reactor Pro sell one-click cards, five open projects build them, and Astra already has the cue text, the second track and a frame grab.
   Evidence: Lingosive's Migaku page (2026-11-04), youtube2Anki and asbplayer READMEs; `anki` has 0 hits in the code; the frame grab is at `extension/ytkit.js:15567`.

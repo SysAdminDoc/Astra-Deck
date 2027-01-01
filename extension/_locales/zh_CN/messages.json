@@ -3547,6 +3547,21 @@
   "feature_dualSubtitleLanguage_desc": {
     "message": "显示在 YouTube 字幕下方的第二种字幕语言。"
   },
+  "feature_dualSubtitleSelectable_name": {
+    "message": "可选择的第二字幕"
+  },
+  "feature_dualSubtitleSelectable_desc": {
+    "message": "让第二字幕行可以被选中，这样 Yomitan 等弹出词典就能读取它。点击视频的其他地方仍会交给播放器。"
+  },
+  "feature_captionStudyMode_name": {
+    "message": "字幕学习模式"
+  },
+  "feature_captionStudyMode_desc": {
+    "message": "在每行字幕结束时暂停视频，方便你阅读或跟读，并在播放器控件中添加“重播本行”按钮。它跟随屏幕上的字幕，字幕关闭时则使用你的转录语言。"
+  },
+  "captionStudyReplay": {
+    "message": "重播本行"
+  },
   "feature_dualSubtitleLanguage_name": {
     "message": "第二字幕语言"
   },
