@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "تبويبات صفحة المشاهدة"
   },
+  "watchPageTabsLabel": {
+    "message": "طرق عرض صفحة المشاهدة"
+  },
+  "watchPageTabDescription": {
+    "message": "الوصف"
+  },
+  "watchPageTabComments": {
+    "message": "التعليقات"
+  },
+  "watchPageTabChapters": {
+    "message": "الفصول"
+  },
+  "watchPageTabTranscript": {
+    "message": "النص المكتوب"
+  },
   "feature_watchProgress_desc": {
     "message": "عرض أشرطة تقدم ملونة على صور الفيديو المصغرة بناءً على سجل المشاهدة (محفوظ محلياً)"
   },

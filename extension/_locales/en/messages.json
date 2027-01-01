@@ -5860,6 +5860,21 @@
   "feature_watchPageTabs_name": {
     "message": "Watch Page Tabs"
   },
+  "watchPageTabsLabel": {
+    "message": "Watch page views"
+  },
+  "watchPageTabDescription": {
+    "message": "Description"
+  },
+  "watchPageTabComments": {
+    "message": "Comments"
+  },
+  "watchPageTabChapters": {
+    "message": "Chapters"
+  },
+  "watchPageTabTranscript": {
+    "message": "Transcript"
+  },
   "feature_watchProgress_desc": {
     "message": "Show colored progress bars on video thumbnails based on your watch history (saved locally)"
   },

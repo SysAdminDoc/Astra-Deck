@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "Schede pagina di visione"
   },
+  "watchPageTabsLabel": {
+    "message": "Viste della pagina di riproduzione"
+  },
+  "watchPageTabDescription": {
+    "message": "Descrizione"
+  },
+  "watchPageTabComments": {
+    "message": "Commenti"
+  },
+  "watchPageTabChapters": {
+    "message": "Capitoli"
+  },
+  "watchPageTabTranscript": {
+    "message": "Trascrizione"
+  },
   "feature_watchProgress_desc": {
     "message": "Mostra barre di avanzamento colorate sulle miniature dei video in base alla cronologia di visione (salvata localmente)"
   },

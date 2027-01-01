@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Fixed
+- Watch Page Tabs now shows its Description, Comments, Chapters and Transcript labels in your language instead of always in English. Screen readers also hear which view is showing, since each button says whether it's pressed and the bar has a name.
+
 ## [4.120.2] (2027-01-01)
 
 ### Fixed

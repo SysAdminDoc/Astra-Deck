@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "观看页标签页"
   },
+  "watchPageTabsLabel": {
+    "message": "观看页面视图"
+  },
+  "watchPageTabDescription": {
+    "message": "简介"
+  },
+  "watchPageTabComments": {
+    "message": "评论"
+  },
+  "watchPageTabChapters": {
+    "message": "章节"
+  },
+  "watchPageTabTranscript": {
+    "message": "字幕稿"
+  },
   "feature_watchProgress_desc": {
     "message": "根据本地保存的观看历史在视频缩略图上显示彩色进度条"
   },

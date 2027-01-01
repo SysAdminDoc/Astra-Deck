@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "視聴ページタブ"
   },
+  "watchPageTabsLabel": {
+    "message": "再生ページの表示"
+  },
+  "watchPageTabDescription": {
+    "message": "説明"
+  },
+  "watchPageTabComments": {
+    "message": "コメント"
+  },
+  "watchPageTabChapters": {
+    "message": "チャプター"
+  },
+  "watchPageTabTranscript": {
+    "message": "文字起こし"
+  },
   "feature_watchProgress_desc": {
     "message": "視聴履歴に基づく色付きプログレスバーを動画サムネイルに表示（ローカル保存）"
   },

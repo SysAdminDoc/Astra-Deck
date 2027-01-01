@@ -2194,6 +2194,8 @@ test('watchPageTabs builds one tab bar and opens on the description', () => {
     assert.equal(bars.length, 1, 'the bar is injected once per watch page');
     assert.equal(below.children[0], bars[0], 'the bar goes above the panels it switches');
 
+    assert.equal(bars[0].getAttribute('role'), 'group');
+    assert.equal(bars[0].getAttribute('aria-label'), 'Watch page views');
     const tabs = collect(bars[0], 'ytkit-wtab');
     assert.deepEqual(Array.from(tabs, (tab) => tab.textContent),
         ['Description', 'Comments', 'Chapters', 'Transcript']);
@@ -2220,6 +2222,8 @@ test('watchPageTabs shows exactly one panel per tab and moves the active mark wi
     assert.equal(panelState.closes, 0, 'and there is nothing to close yet');
     assert.deepEqual(Array.from(tabs, (tab) => tab.classList.contains('ytkit-wtab--active')),
         [false, true, false, false]);
+    assert.deepEqual(Array.from(tabs, (tab) => tab.getAttribute('aria-pressed')),
+        ['false', 'true', 'false', 'false'], 'a screen reader hears which view is showing');
 
     tabs[3].onclick();
     assert.deepEqual(

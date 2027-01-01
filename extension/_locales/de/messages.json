@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "Wiedergabeseiten-Tabs"
   },
+  "watchPageTabsLabel": {
+    "message": "Ansichten der Wiedergabeseite"
+  },
+  "watchPageTabDescription": {
+    "message": "Beschreibung"
+  },
+  "watchPageTabComments": {
+    "message": "Kommentare"
+  },
+  "watchPageTabChapters": {
+    "message": "Kapitel"
+  },
+  "watchPageTabTranscript": {
+    "message": "Transkript"
+  },
   "feature_watchProgress_desc": {
     "message": "Farbige Fortschrittsbalken auf Video-Thumbnails basierend auf dem Wiedergabeverlauf anzeigen (lokal gespeichert)"
   },

@@ -30171,6 +30171,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }
                 this._tabsEl?.querySelectorAll('.ytkit-wtab').forEach(b => {
                     b.classList.toggle('ytkit-wtab--active', b.dataset.wtab === which);
+                    b.setAttribute('aria-pressed', String(b.dataset.wtab === which));
                 });
             },
             _inject() {
@@ -30178,8 +30179,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (!below || below.querySelector('.ytkit-wtabs')) return;
                 const bar = document.createElement('div');
                 bar.className = 'ytkit-wtabs';
-                for (const [key, label] of [['desc', 'Description'], ['comments', 'Comments'], ['chapters', 'Chapters'], ['transcript', 'Transcript']]) {
+                bar.setAttribute('role', 'group');
+                bar.setAttribute('aria-label', t('watchPageTabsLabel', 'Watch page views'));
+                for (const [key, label] of [
+                    ['desc', t('watchPageTabDescription', 'Description')],
+                    ['comments', t('watchPageTabComments', 'Comments')],
+                    ['chapters', t('watchPageTabChapters', 'Chapters')],
+                    ['transcript', t('watchPageTabTranscript', 'Transcript')]
+                ]) {
                     const b = document.createElement('button');
+                    b.type = 'button';
                     b.className = 'ytkit-wtab';
                     b.dataset.wtab = key;
                     b.textContent = label;

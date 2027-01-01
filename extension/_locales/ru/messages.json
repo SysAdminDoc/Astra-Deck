@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "Вкладки страницы просмотра"
   },
+  "watchPageTabsLabel": {
+    "message": "Разделы страницы просмотра"
+  },
+  "watchPageTabDescription": {
+    "message": "Описание"
+  },
+  "watchPageTabComments": {
+    "message": "Комментарии"
+  },
+  "watchPageTabChapters": {
+    "message": "Главы"
+  },
+  "watchPageTabTranscript": {
+    "message": "Транскрипт"
+  },
   "feature_watchProgress_desc": {
     "message": "Показывать цветные полосы прогресса на миниатюрах видео на основе вашей истории просмотров (сохраняется локально)"
   },

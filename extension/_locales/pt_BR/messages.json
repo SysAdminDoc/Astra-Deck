@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "Abas da Página de Exibição"
   },
+  "watchPageTabsLabel": {
+    "message": "Visualizações da página de exibição"
+  },
+  "watchPageTabDescription": {
+    "message": "Descrição"
+  },
+  "watchPageTabComments": {
+    "message": "Comentários"
+  },
+  "watchPageTabChapters": {
+    "message": "Capítulos"
+  },
+  "watchPageTabTranscript": {
+    "message": "Transcrição"
+  },
   "feature_watchProgress_desc": {
     "message": "Exibir barras de progresso coloridas nas miniaturas de vídeo com base no seu histórico de exibição (salvo localmente)"
   },

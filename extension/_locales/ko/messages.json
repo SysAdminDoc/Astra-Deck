@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "시청 페이지 탭"
   },
+  "watchPageTabsLabel": {
+    "message": "시청 페이지 보기"
+  },
+  "watchPageTabDescription": {
+    "message": "설명"
+  },
+  "watchPageTabComments": {
+    "message": "댓글"
+  },
+  "watchPageTabChapters": {
+    "message": "챕터"
+  },
+  "watchPageTabTranscript": {
+    "message": "대본"
+  },
   "feature_watchProgress_desc": {
     "message": "시청 기록에 따라 동영상 썸네일에 색상 진행 표시줄 표시 (로컬 저장)"
   },

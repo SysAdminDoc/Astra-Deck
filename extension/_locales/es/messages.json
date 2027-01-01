@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "Pestañas de la página de visualización"
   },
+  "watchPageTabsLabel": {
+    "message": "Vistas de la página de reproducción"
+  },
+  "watchPageTabDescription": {
+    "message": "Descripción"
+  },
+  "watchPageTabComments": {
+    "message": "Comentarios"
+  },
+  "watchPageTabChapters": {
+    "message": "Capítulos"
+  },
+  "watchPageTabTranscript": {
+    "message": "Transcripción"
+  },
   "feature_watchProgress_desc": {
     "message": "Mostrar barras de progreso de colores en las Thumbnails de video según tu historial de visualización (guardado localmente)"
   },

@@ -5835,6 +5835,21 @@
   "feature_watchPageTabs_name": {
     "message": "Onglets de page de visionnage"
   },
+  "watchPageTabsLabel": {
+    "message": "Vues de la page de lecture"
+  },
+  "watchPageTabDescription": {
+    "message": "Description"
+  },
+  "watchPageTabComments": {
+    "message": "Commentaires"
+  },
+  "watchPageTabChapters": {
+    "message": "Chapitres"
+  },
+  "watchPageTabTranscript": {
+    "message": "Transcription"
+  },
   "feature_watchProgress_desc": {
     "message": "Afficher des barres de progression colorées sur les miniatures selon votre historique de visionnage (enregistré localement)"
   },
