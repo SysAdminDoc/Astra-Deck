@@ -43,8 +43,8 @@ pair `mhtml/LiveChat.mhtml` with a rendered watch-page DOM probe for:
 - `ytd-live-chat-frame iframe`
 
 Document the video id, date, and probe result in the changelog or hardening
-notes when these wrapper selectors change. Last run: 2026-10-31 on `H_7jfyXeQ-I`,
-all four matched with 78 chat rows. `#chat.ytd-live-chat-frame` no longer matches.
+notes when these wrapper selectors change. Last run: 2027-01-01 by the rendered surface probe on `4t4AQ15yj1M` (Lofi Girl),
+all four matched with 74 chat rows. `#chat.ytd-live-chat-frame` still matches nothing.
 
 ### Rendered surface probe
 

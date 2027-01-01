@@ -1109,7 +1109,7 @@ test('v4.31.0 getSurfaceSelectorEntry exposes captureEvidence and lastVerified',
     assert.ok(Array.isArray(liveChat.captureEvidence), 'liveChat captureEvidence must be an array');
     assert.ok(liveChat.captureEvidence.includes('mhtml/LiveChat.mhtml'),
         'liveChat captureEvidence must list the fresh popout-chat MHTML capture');
-    assert.equal(liveChat.lastVerified, '2026-10-31');
+    assert.equal(liveChat.lastVerified, '2027-01-01');
 });
 
 // ── v4.32.0 NX1: selector-pack batch 2 (feed-shell) ──
@@ -1291,7 +1291,7 @@ test('v4.34.0 player-chrome batch surfaces now come from the pack registry', () 
     const core = loadSelectorPackContext();
     const expectedLastVerified = {
         playerChrome: '2027-01-01',
-        playerSettings: '2026-10-31',
+        playerSettings: '2027-01-01',
         sidebar: '2026-10-31',
         modals: '2027-01-01',
     };
@@ -1500,7 +1500,7 @@ test('v4.37.0 live-chat surfaces come from the pack registry and carry fresh cap
         assert.ok(entry, `${surface} must appear in SurfaceSelectorMap`);
         assert.equal(entry.needsFreshCapture, false,
             `${surface} must be marked capture-backed after the EI8 refresh`);
-        assert.equal(entry.lastVerified, '2026-10-31',
+        assert.equal(entry.lastVerified, '2027-01-01',
             `${surface} lastVerified must track the last live-chat refresh date`);
     }
 });

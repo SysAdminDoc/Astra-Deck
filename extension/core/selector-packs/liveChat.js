@@ -24,8 +24,8 @@
             'yt-live-chat-text-message-renderer',
             'yt-live-chat-message-input-renderer'
         ]),
-        captureEvidence: Object.freeze(['mhtml/LiveChat.mhtml']),
-        lastVerified: '2026-10-31',
+        captureEvidence: Object.freeze(['mhtml/LiveChat.mhtml', 'docs/selector-fixture-workflow.md#rendered-surface-probe']),
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Live chat iframe document surface verified from a popout chat MHTML capture.'

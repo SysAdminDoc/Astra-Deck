@@ -23,9 +23,10 @@
         ]),
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
-            'Worldwide Societal Collapse... - YouTube.mhtml'
+            'Worldwide Societal Collapse... - YouTube.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Avoid forced menu opening where MAIN APIs exist.'

@@ -18,9 +18,10 @@
         fallback: Object.freeze(['#chat.ytd-live-chat-frame', 'ytd-live-chat-frame iframe']),
         captureEvidence: Object.freeze([
             'mhtml/LiveChat.mhtml',
-            'docs/selector-fixture-workflow.md#watch-page-wrapper-probe'
+            'docs/selector-fixture-workflow.md#watch-page-wrapper-probe',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Watch-page live chat frame verified by rendered DOM probe; iframe internals are capture-backed by LiveChat.mhtml.'

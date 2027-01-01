@@ -3941,9 +3941,10 @@ __astraDeckRegistry["core/selector-packs/playerSettings.js"] = function (globalT
 		]),
 		captureEvidence: Object.freeze([
 			'mhtml/WatchPage.mhtml',
-			'Worldwide Societal Collapse... - YouTube.mhtml'
+			'Worldwide Societal Collapse... - YouTube.mhtml',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Avoid forced menu opening where MAIN APIs exist.'
@@ -4360,9 +4361,10 @@ __astraDeckRegistry["core/selector-packs/liveChatFrame.js"] = function (globalTh
 		fallback: Object.freeze(['#chat.ytd-live-chat-frame', 'ytd-live-chat-frame iframe']),
 		captureEvidence: Object.freeze([
 			'mhtml/LiveChat.mhtml',
-			'docs/selector-fixture-workflow.md#watch-page-wrapper-probe'
+			'docs/selector-fixture-workflow.md#watch-page-wrapper-probe',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Watch-page live chat frame verified by rendered DOM probe; iframe internals are capture-backed by LiveChat.mhtml.'
@@ -4387,8 +4389,8 @@ __astraDeckRegistry["core/selector-packs/liveChat.js"] = function (globalThis, s
 			'yt-live-chat-text-message-renderer',
 			'yt-live-chat-message-input-renderer'
 		]),
-		captureEvidence: Object.freeze(['mhtml/LiveChat.mhtml']),
-		lastVerified: '2026-10-31',
+		captureEvidence: Object.freeze(['mhtml/LiveChat.mhtml', 'docs/selector-fixture-workflow.md#rendered-surface-probe']),
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Live chat iframe document surface verified from a popout chat MHTML capture.'
@@ -4408,9 +4410,10 @@ __astraDeckRegistry["core/selector-packs/liveChatPlaceholder.js"] = function (gl
 		fallback: Object.freeze(['iframe#chatframe', 'ytd-live-chat-frame iframe']),
 		captureEvidence: Object.freeze([
 			'mhtml/LiveChat.mhtml',
-			'docs/selector-fixture-workflow.md#watch-page-wrapper-probe'
+			'docs/selector-fixture-workflow.md#watch-page-wrapper-probe',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Placeholder canary verified by rendered watch-page DOM probe; iframe internals are capture-backed by LiveChat.mhtml.'
