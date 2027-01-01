@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.120.1
+// @version      4.120.2
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -839,7 +839,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.120.1';
+	const YTKIT_VERSION = '4.120.2';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -14281,7 +14281,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'stickyChat',
 			name: t('feature_stickyChat_name', 'Sticky Live Chat'),
-			description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling'),
+			description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity'),
 			group: 'Live Chat',
 			icon: 'message-circle'
 		}),
@@ -18239,7 +18239,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'shareMenuCleaner',
 			name: t('feature_shareMenuCleaner_name', 'Clean Share Menu'),
-			description: t('feature_shareMenuCleaner_desc', 'Removes social media buttons from the share dialog, leaving only the URL copy option'),
+			description: t('feature_shareMenuCleaner_desc', 'Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube\'s redirect page'),
 			group: 'Watch Page',
 			icon: 'share-2',
 			_styleEl: null,

@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.120.2] (2027-01-01)
+
 ### Fixed
 - The Sticky Live Chat and Clean Share Menu descriptions now say everything the two settings do. Sticky Live Chat also floats chat over the video in fullscreen, where you can drag it and change its opacity. Clean Share Menu also sends links in descriptions and comments straight to their site, skipping YouTube's redirect page. Neither description mentioned it before, in settings or in the README.
 

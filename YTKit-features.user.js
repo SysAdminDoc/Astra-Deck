@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.120.1
+// @version      4.120.2
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -9188,7 +9188,7 @@ __astraDeckRegistry["features/sticky-chat/index.js"] = function (globalThis, sel
 		return {
 			id: 'stickyChat',
 			name: t('feature_stickyChat_name', 'Sticky Live Chat'),
-			description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling'),
+			description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity'),
 			group: 'Live Chat',
 			icon: 'message-circle',
 			_styleEl: null,
