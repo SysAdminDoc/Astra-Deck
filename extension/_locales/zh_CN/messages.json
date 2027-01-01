@@ -5122,7 +5122,7 @@
     "message": "反转播放列表按钮"
   },
   "feature_rssFeedLink_desc": {
-    "message": "在频道页面显示 RSS 订阅链接，方便通过 RSS 阅读器订阅"
+    "message": "在频道页面显示 RSS 订阅源链接，一个包含全部内容，一个不含 Shorts，可在阅读器中订阅"
   },
   "feature_rssFeedLink_name": {
     "message": "RSS 订阅链接"
@@ -12559,5 +12559,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "发送下载设置"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS（无 Shorts）"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "此频道不含 Shorts 的视频 RSS 订阅源"
   }
 }

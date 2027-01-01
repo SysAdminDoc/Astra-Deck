@@ -108,13 +108,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: short, medium or long; bullets, paragraph or Q&A; and a focus (key points, actionable, questions). Presets map to the Summarizer's own type and length where one fits. Q&A and focus use the Prompt API on the device and the prompt for own-key providers, and where neither is available the choice says so. Citations stay in every format, and the parser, renderer and export accept each one. The prompt builder has tests.
   Complexity: M
 
-- [ ] P2: RSS Feed Link offers the channel's no-Shorts feed too
-  Why: people mark Shorts as read by hand in their feed readers, and Astra already knows the list prefix for a channel's videos without Shorts.
-  Evidence: Hacker News 48030964 (2026-05-06, 340 points); `extension/ytkit.js:15116` builds only the `channel_id` feed; `extension/features/channel-play-all/index.js:13` has the `UULF` prefix.
-  Touches: RSS Feed Link in `extension/ytkit.js`, `extension/_locales/*`.
-  Acceptance: on a channel page the control offers the channel feed and `feeds/videos.xml?playlist_id=UULF<id>`. A live fetch of the second returns entries with no Shorts. A test builds both URLs.
-  Complexity: S
-
 - [ ] P2: Move the Violentmonkey smoke fixture to 2.50.0
   Why: the userscript manager smoke installs Violentmonkey 2.47.0, three releases behind what AMO serves.
   Evidence: `scripts/userscript-manager-fixtures.json:8`; AMO's version list (2.50.0, 2026-10-26); the 2.50.7 beta (2026-12-20) scopes `GM_cookie` to the script's domains.

@@ -5122,7 +5122,7 @@
     "message": "Pulsante inverti Playlist"
   },
   "feature_rssFeedLink_desc": {
-    "message": "Mostra un link al feed RSS nelle pagine canale per iscriversi tramite lettori RSS"
+    "message": "Mostra i link ai feed RSS nelle pagine dei canali, uno con tutto e uno senza Shorts, per iscriversi con un lettore di feed"
   },
   "feature_rssFeedLink_name": {
     "message": "Link feed RSS"
@@ -12559,5 +12559,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "Invia le impostazioni di download"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS senza Shorts"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "Feed RSS dei video di questo canale senza Shorts"
   }
 }

@@ -5122,7 +5122,7 @@
     "message": "プレイリスト逆順ボタン"
   },
   "feature_rssFeedLink_desc": {
-    "message": "チャンネルページに RSS フィードリンクを表示し、RSS リーダーで購読可能に"
+    "message": "チャンネルページに RSS フィードのリンクを表示します。すべてを含むものと Shorts を除いたものの 2 つがあり、フィードリーダーで登録できます"
   },
   "feature_rssFeedLink_name": {
     "message": "RSS フィードリンク"
@@ -12559,5 +12559,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "ダウンロード設定を送信"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS（Shorts なし）"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "このチャンネルの Shorts を除いた動画の RSS フィード"
   }
 }

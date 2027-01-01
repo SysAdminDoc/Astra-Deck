@@ -54,6 +54,20 @@
         return `/playlist?list=${listId}&playnext=1`;
     }
 
+    // RSS Feed Link's two feeds. The feed endpoint also takes a playlist_id,
+    // and the channel's UULF list is its uploads without Shorts (checked live
+    // on 2027-01-01: 11 of the channel feed's 15 entries were Shorts, none of
+    // the UULF feed's 15).
+    function channelFeedUrls(channelId) {
+        const id = CHANNEL_ID.exec(channelId || '')?.[1];
+        if (!id) return null;
+        const base = 'https://www.youtube.com/feeds/videos.xml';
+        return {
+            all: `${base}?channel_id=UC${id}`,
+            noShorts: `${base}?playlist_id=${LIST_PREFIX.videos}${id}`
+        };
+    }
+
     function createChannelPlayAllFeature({
         PageTypes = { CHANNEL: 'channel' },
         injectStyle = () => null,
@@ -176,9 +190,9 @@
     }
 
     const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
-    features.channelPlayAll = Object.freeze({ createChannelPlayAllFeature, playAllListId });
+    features.channelPlayAll = Object.freeze({ createChannelPlayAllFeature, playAllListId, channelFeedUrls });
 
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = { createChannelPlayAllFeature, playAllListId, playAllHref };
+        module.exports = { createChannelPlayAllFeature, playAllListId, playAllHref, channelFeedUrls };
     }
 })();

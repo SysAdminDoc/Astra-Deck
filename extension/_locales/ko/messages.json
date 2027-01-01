@@ -5122,7 +5122,7 @@
     "message": "재생목록 역순 버튼"
   },
   "feature_rssFeedLink_desc": {
-    "message": "RSS 리더로 구독할 수 있도록 채널 페이지에 RSS 피드 링크 표시"
+    "message": "채널 페이지에 RSS 피드 링크를 표시합니다. 전체 피드와 Shorts를 뺀 피드 두 가지로, 피드 리더에서 구독할 수 있습니다"
   },
   "feature_rssFeedLink_name": {
     "message": "RSS 피드 링크"
@@ -12559,5 +12559,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "다운로드 설정 보내기"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS, Shorts 제외"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "이 채널의 Shorts를 뺀 동영상 RSS 피드"
   }
 }

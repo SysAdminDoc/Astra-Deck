@@ -5122,7 +5122,7 @@
     "message": "Bouton Playlist inversée"
   },
   "feature_rssFeedLink_desc": {
-    "message": "Afficher un lien de flux RSS sur les pages de chaîne pour s'abonner via des lecteurs RSS"
+    "message": "Affiche des liens de flux RSS sur les pages de chaîne, l’un avec tout et l’autre sans les Shorts, pour s’abonner dans un lecteur de flux"
   },
   "feature_rssFeedLink_name": {
     "message": "Lien de flux RSS"
@@ -12559,5 +12559,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "Envoyer les réglages de téléchargement"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS sans Shorts"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "Flux RSS des vidéos de cette chaîne sans les Shorts"
   }
 }

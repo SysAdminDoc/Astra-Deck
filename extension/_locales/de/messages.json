@@ -5122,7 +5122,7 @@
     "message": "Playlist-Umkehren-Schaltfläche"
   },
   "feature_rssFeedLink_desc": {
-    "message": "RSS-Feed-Link auf Kanalseiten anzeigen, um per RSS-Reader zu abonnieren"
+    "message": "Zeigt RSS-Feed-Links auf Kanalseiten, einen mit allem und einen ohne Shorts, zum Abonnieren in einem Feedreader"
   },
   "feature_rssFeedLink_name": {
     "message": "RSS-Feed-Link"
@@ -12559,5 +12559,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "Download-Einstellungen senden"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS ohne Shorts"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "RSS-Feed der Videos dieses Kanals ohne Shorts"
   }
 }

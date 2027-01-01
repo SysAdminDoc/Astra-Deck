@@ -5122,7 +5122,7 @@
     "message": "زر عكس قائمة التشغيل"
   },
   "feature_rssFeedLink_desc": {
-    "message": "عرض رابط RSS على صفحات القنوات للاشتراك عبر قارئات RSS"
+    "message": "يعرض روابط موجز RSS في صفحات القنوات، واحدًا لكل المحتوى وآخر بدون Shorts، للاشتراك عبر قارئ الموجزات"
   },
   "feature_rssFeedLink_name": {
     "message": "رابط خلاصة RSS"
@@ -12559,5 +12559,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "إرسال إعدادات التنزيل"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS بدون Shorts"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "موجز RSS لفيديوهات هذه القناة بدون Shorts"
   }
 }

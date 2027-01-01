@@ -11,9 +11,10 @@ const { loadFeature, fakeNode, fakeTreeDocument } = require('../helpers/monolith
 const HEADER_ACTIONS = 'yt-page-header-renderer yt-flexible-actions-view-model';
 const feedFor = (id) => `https://www.youtube.com/feeds/videos.xml?channel_id=${id}`;
 
-function channelPage(initialId, { headerIsThere = true } = {}) {
+function channelPage(initialId, { headerIsThere = true, features } = {}) {
     const actions = fakeNode({ tag: 'yt-flexible-actions-view-model' });
-    actions.querySelector = (selector) => actions.children.find((node) => `.${node.className}` === selector) || null;
+    actions.querySelector = (selector) => actions.children
+        .find((node) => String(node.className).split(/\s+/).includes(selector.replace(/^\./, ''))) || null;
     const page = { channelId: initialId, headerIsThere, actions };
     const documentRef = fakeTreeDocument((selector) => {
         if (selector.includes(HEADER_ACTIONS)) return page.headerIsThere ? actions : null;
@@ -32,7 +33,8 @@ function channelPage(initialId, { headerIsThere = true } = {}) {
         addMutationRule: (id, fn) => { rules.mutation = fn; },
         addNavigateRule: (id, fn) => { rules.navigate = fn; },
         removeMutationRule: () => { rules.mutation = null; },
-        removeNavigateRule: () => { rules.navigate = null; }
+        removeNavigateRule: () => { rules.navigate = null; },
+        ...(features ? { YTKitFeatures: features } : {})
     });
     return { feature, page, actions, timers, rules };
 }
@@ -98,4 +100,27 @@ test('an unchanged page is left alone', () => {
     feature._inject();
     assert.equal(appends, 0);
     assert.equal(hrefWrites, 0, 'writing to the page would wake the mutation rule again');
+});
+
+test('the channel gets a second feed of its videos without Shorts', () => {
+    const { channelFeedUrls } = require('../../extension/features/channel-play-all/index.js');
+    const first = 'UCX6OQ3DkcsbYNE6H8uQQuVA';
+    const second = 'UCBJycsmduvYEL83R_U4JriQ';
+    assert.deepEqual(channelFeedUrls(first), {
+        all: `https://www.youtube.com/feeds/videos.xml?channel_id=${first}`,
+        noShorts: 'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFX6OQ3DkcsbYNE6H8uQQuVA'
+    });
+    assert.equal(channelFeedUrls('UCfirst'), null, 'not a channel ID');
+
+    const { feature, page, actions } = channelPage(first, { features: { channelPlayAll: { channelFeedUrls } } });
+    feature._inject();
+    assert.equal(actions.children.length, 2);
+    assert.equal(actions.children[0].href, feedFor(first));
+    assert.equal(actions.children[1].href, channelFeedUrls(first).noShorts);
+    assert.equal(actions.children[1].textContent, 'RSS, no Shorts');
+
+    page.channelId = second;
+    feature._inject();
+    assert.equal(actions.children.length, 2, 'a move inside the tab keeps the two links');
+    assert.equal(actions.children[1].href, 'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFBJycsmduvYEL83R_U4JriQ');
 });

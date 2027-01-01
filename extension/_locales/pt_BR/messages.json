@@ -5122,7 +5122,7 @@
     "message": "Botão de Inverter Playlist"
   },
   "feature_rssFeedLink_desc": {
-    "message": "Exibir um link de feed RSS nas páginas de canais para assinatura via leitores RSS"
+    "message": "Mostra links de feed RSS nas páginas de canal, um com tudo e outro sem Shorts, para assinar em um leitor de feeds"
   },
   "feature_rssFeedLink_name": {
     "message": "Link de Feed RSS"
@@ -12559,5 +12559,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "Enviar configurações de download"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS sem Shorts"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "Feed RSS dos vídeos deste canal sem Shorts"
   }
 }

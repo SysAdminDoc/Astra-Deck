@@ -5143,7 +5143,7 @@
     "message": "Reverse Playlist Button"
   },
   "feature_rssFeedLink_desc": {
-    "message": "Show an RSS feed link on channel pages for subscribing via RSS readers"
+    "message": "Shows RSS feed links on channel pages, one with everything and one without Shorts, for subscribing in a feed reader"
   },
   "feature_rssFeedLink_name": {
     "message": "RSS Feed Link"
@@ -12679,5 +12679,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "Send download settings"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS, no Shorts"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "RSS feed of this channel's videos without Shorts"
   }
 }

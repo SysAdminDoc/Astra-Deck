@@ -2254,7 +2254,7 @@ const ASTRA_DECK_BUILD = {
 		"feature_returnDislike_search": "dislikes, dislike count, number of dislikes, thumbs down",
 		"feature_reversePlaylist_desc": "Adds a \"Reverse\" button to playlist panels to play oldest first",
 		"feature_reversePlaylist_name": "Reverse Playlist Button",
-		"feature_rssFeedLink_desc": "Show an RSS feed link on channel pages for subscribing via RSS readers",
+		"feature_rssFeedLink_desc": "Shows RSS feed links on channel pages, one with everything and one without Shorts, for subscribing in a feed reader",
 		"feature_rssFeedLink_name": "RSS Feed Link",
 		"feature_sbCat_filler_desc": "Tangential or filler content",
 		"feature_sbCat_filler_name": "Skip Filler",
@@ -4720,7 +4720,9 @@ const ASTRA_DECK_BUILD = {
 		"downloadChoicesGrantDetail": "Firefox asks before Astra Downloader gets the format and quality you saved. While this is off, downloads use MP4 or MP3 at the best quality.",
 		"downloadChoicesGrantNeeded": "Your saved download format and quality stay on this device until you turn on Send download settings in the toolbar popup.",
 		"downloadChoicesGrantOn": "Astra Downloader now gets your saved format and quality.",
-		"downloadChoicesGrantTitle": "Send download settings"
+		"downloadChoicesGrantTitle": "Send download settings",
+		"rssFeedNoShortsLabel": "RSS, no Shorts",
+		"rssFeedNoShortsTitle": "RSS feed of this channel's videos without Shorts"
 	}
 };
 

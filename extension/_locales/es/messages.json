@@ -5122,7 +5122,7 @@
     "message": "Botón de invertir Playlist"
   },
   "feature_rssFeedLink_desc": {
-    "message": "Mostrar un enlace de feed RSS en las páginas de canal para suscribirse mediante lectores RSS"
+    "message": "Muestra enlaces de feed RSS en las páginas de canal, uno con todo y otro sin Shorts, para suscribirte con un lector de feeds"
   },
   "feature_rssFeedLink_name": {
     "message": "Enlace de feed RSS"
@@ -12559,5 +12559,11 @@
   },
   "downloadChoicesGrantTitle": {
     "message": "Enviar ajustes de descarga"
+  },
+  "rssFeedNoShortsLabel": {
+    "message": "RSS sin Shorts"
+  },
+  "rssFeedNoShortsTitle": {
+    "message": "Feed RSS de los vídeos de este canal sin Shorts"
   }
 }

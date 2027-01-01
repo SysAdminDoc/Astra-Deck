@@ -15134,7 +15134,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'rssFeedLink',
             name: t('feature_rssFeedLink_name', 'RSS Feed Link'),
-            description: t('feature_rssFeedLink_desc', 'Show an RSS feed link on channel pages for subscribing via RSS readers'),
+            description: t('feature_rssFeedLink_desc', 'Shows RSS feed links on channel pages, one with everything and one without Shorts, for subscribing in a feed reader'),
             group: 'Home / Subscriptions',
             icon: 'rss',
             pages: [PageTypes.CHANNEL],
@@ -15154,22 +15154,35 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     || document.querySelector('meta[itemprop="identifier"], meta[property="og:url"]')?.content?.match(/channel\/(UC[a-zA-Z0-9_-]+)/)?.[1]
                     || document.querySelector('link[rel="canonical"]')?.href?.match(/channel\/(UC[a-zA-Z0-9_-]+)/)?.[1];
                 if (!channelId) return;
-                const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
-                // The header stays when the tab moves to another channel, and the link stays with it.
+                // The no-Shorts feed needs the channel-play-all module's list
+                // prefix; without it only the full feed is offered.
+                const feeds = globalThis.YTKitFeatures?.channelPlayAll?.channelFeedUrls?.(channelId)
+                    || { all: `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, noShorts: null };
+                // The header stays when the tab moves to another channel, and the links stay with it.
                 const existing = container.querySelector('.ytkit-rss-btn');
                 if (existing) {
-                    if (existing.href !== rssUrl) existing.href = rssUrl;
+                    if (existing.href !== feeds.all) existing.href = feeds.all;
+                    const noShorts = container.querySelector('.ytkit-rss-noshorts-btn');
+                    if (noShorts && feeds.noShorts && noShorts.href !== feeds.noShorts) noShorts.href = feeds.noShorts;
                     return;
                 }
-                const btn = document.createElement('a');
-                btn.className = 'ytkit-rss-btn';
-                btn.href = rssUrl;
-                btn.target = '_blank';
-                btn.rel = 'noopener noreferrer';
-                btn.title = t('rssFeedLinkTitle', 'RSS Feed');
+                const makeLink = (className, href, title, label) => {
+                    const link = document.createElement('a');
+                    link.className = className;
+                    link.href = href;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.title = title;
+                    link.textContent = label;
+                    return link;
+                };
                 // i18n-static: RSS is a format name; the title carries the localized label
-                btn.textContent = 'RSS';
-                container.appendChild(btn);
+                container.appendChild(makeLink('ytkit-rss-btn', feeds.all, t('rssFeedLinkTitle', 'RSS Feed'), 'RSS'));
+                if (feeds.noShorts) {
+                    container.appendChild(makeLink('ytkit-rss-btn ytkit-rss-noshorts-btn', feeds.noShorts,
+                        t('rssFeedNoShortsTitle', 'RSS feed of this channel\'s videos without Shorts'),
+                        t('rssFeedNoShortsLabel', 'RSS, no Shorts')));
+                }
             },
 
             init() {

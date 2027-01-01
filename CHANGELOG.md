@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+- RSS Feed Link now puts a second link next to the first, RSS, no Shorts, which subscribes to the channel's videos without its Shorts. Your feed reader won't fill up with Shorts you'd have to mark as read by hand.
+
 ### Changed
 - The build can now make the Firefox package for a listed addons.mozilla.org upload. Run it with `--amo-listed` (or `ASTRA_AMO_LISTED=1`) and it adds `astra-deck-store-safe-firefox-amo-v*.zip`, which leaves out the self-hosted update URL as Mozilla asks. Builds without the flag don't change.
 
