@@ -541,24 +541,64 @@ async function renderExternalHealth(tab) {
     }
 }
 
+// Side panel storage stats. Counting keys and bytes used to read and serialize
+// all of local storage, again on every local write while the panel was open.
+// Where the browser can count (getKeys() from Chrome 130, getBytesInUse()),
+// only the two keys the card shows are read; Firefox and older Chrome keep the
+// full read.
+const HIDDEN_VIDEOS_KEY = 'ytkit-hidden-videos';
+
+async function readStorageStats(area) {
+    if (typeof area?.getKeys === 'function' && typeof area?.getBytesInUse === 'function') {
+        const [keys, bytes, data] = await Promise.all([
+            area.getKeys(),
+            area.getBytesInUse(null),
+            area.get([SETTINGS_KEY, HIDDEN_VIDEOS_KEY])
+        ]);
+        return { keyCount: keys.length, bytes, settings: data[SETTINGS_KEY], hidden: data[HIDDEN_VIDEOS_KEY] };
+    }
+    const data = await area.get(null);
+    return {
+        keyCount: Object.keys(data).length,
+        bytes: new TextEncoder().encode(JSON.stringify(data)).length,
+        settings: data[SETTINGS_KEY],
+        hidden: data[HIDDEN_VIDEOS_KEY]
+    };
+}
+
+// A burst of writes (an import, a feed of hidden videos) redraws the card
+// once, then at most once a second.
+const STORAGE_REDRAW_INTERVAL_MS = 1000;
+let storageRedrawTimer = null;
+let storageRedrawnAt = 0;
+
+function scheduleStorageRedraw(render = renderStorage, now = Date.now, setTimer = setTimeout) {
+    if (storageRedrawTimer) return;
+    const wait = Math.max(0, storageRedrawnAt + STORAGE_REDRAW_INTERVAL_MS - now());
+    storageRedrawTimer = setTimer(() => {
+        storageRedrawTimer = null;
+        storageRedrawnAt = now();
+        void render();
+    }, wait);
+}
+
 async function renderStorage() {
     if (!storageStats) return;
-    storageStats.textContent = '';
     try {
-        const data = await ext.storage.local.get(null);
-        const keys = Object.keys(data);
-        const bytes = new TextEncoder().encode(JSON.stringify(data)).length;
-        const settings = data[SETTINGS_KEY] && typeof data[SETTINGS_KEY] === 'object'
-            ? data[SETTINGS_KEY] : {};
+        const counted = await readStorageStats(ext.storage.local);
+        // Cleared only once the numbers are in, so a redraw doesn't flash empty.
+        storageStats.textContent = '';
+        const settings = counted.settings && typeof counted.settings === 'object'
+            ? counted.settings : {};
         const stats = [
-            { label: t('statKeys', 'Keys'), value: String(keys.length) },
-            { label: t('spStatSize', 'Size'), value: formatBytes(bytes) },
+            { label: t('statKeys', 'Keys'), value: String(counted.keyCount) },
+            { label: t('spStatSize', 'Size'), value: formatBytes(counted.bytes) },
             // Settings persist sparsely, so this counts the keys the user has
             // actually customised — not the schema. Labelling it "Settings"
             // put a "Settings 3" next to the overview card's "Settings 467"
             // and read as a bug.
             { label: t('spStatStoredSettings', 'Customized'), value: String(Object.keys(settings).length) },
-            { label: t('statHidden', 'Hidden'), value: String(countStoredItems(data['ytkit-hidden-videos'])) },
+            { label: t('statHidden', 'Hidden'), value: String(countStoredItems(counted.hidden)) },
         ];
         for (const s of stats) {
             const div = document.createElement('div');
@@ -574,6 +614,7 @@ async function renderStorage() {
             storageStats.appendChild(div);
         }
     } catch (_) {
+        storageStats.textContent = '';
         const div = document.createElement('div');
         div.className = 'sp-stat';
         const label = document.createElement('span');
@@ -997,7 +1038,7 @@ if (ext?.storage?.onChanged) {
                 } catch (_) { /* reason: focus restore is best-effort */ }
             }
         }
-        void renderStorage();
+        scheduleStorageRedraw();
     });
 }
 

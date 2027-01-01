@@ -9,6 +9,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Added
 - RSS Feed Link now puts a second link next to the first, RSS, no Shorts, which subscribes to the channel's videos without its Shorts. Your feed reader won't fill up with Shorts you'd have to mark as read by hand.
 
+### Fixed
+- The side panel's storage card no longer reads and measures everything you have stored each time something saves while the panel is open. Browsers that can count keys and bytes on their own (Chrome 130 and later) now read just the settings and hidden-video lists it shows, and a burst of saves redraws the card once a second at most.
+
 ### Changed
 - The build can now make the Firefox package for a listed addons.mozilla.org upload. Run it with `--amo-listed` (or `ASTRA_AMO_LISTED=1`) and it adds `astra-deck-store-safe-firefox-amo-v*.zip`, which leaves out the self-hosted update URL as Mozilla asks. Builds without the flag don't change.
 

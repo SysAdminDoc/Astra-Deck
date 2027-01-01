@@ -115,13 +115,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: the fixture pins 2.50.0 with its SHA-256 and size, and `scripts/smoke-userscript-managers.js` passes on it. Repeat when 2.50.7 reaches AMO.
   Complexity: S
 
-- [ ] P2: Side panel storage stats without reading the whole database
-  Why: while the side panel is open, every local storage write re-reads and serializes all of storage to count keys and bytes.
-  Evidence: `extension/sidepanel.js:548` (`storage.local.get(null)`) called from the change listener at `:1000`; Chrome's StorageArea page lists `getKeys()` from Chrome 130.
-  Touches: `extension/sidepanel.js`, its tests.
-  Acceptance: stats come from `getBytesInUse()` and `getKeys()` where they exist, read only the settings and hidden-video keys, and redraw at most once a second on changes. Chrome 120 to 129 and Firefox keep the current fallback. A test with stubbed storage counts the calls.
-  Complexity: S
-
 ### P3
 
 - [ ] P3: A commitment lock for the hard daily cap, and weekly allowances
