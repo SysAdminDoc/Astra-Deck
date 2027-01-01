@@ -984,13 +984,13 @@ test('popup treats unavailable extension storage as preview mode, not corruption
 test('popup CSS adapts to narrow public preview containers without horizontal overflow', () => {
     // A toolbar popup starts each sizing pass at 25x25, so a shell built from
     // viewport units (min(420px, 100vw)) measured 25px and the popup never
-    // opened past that. The shell is fixed; only a page 320px or wider follows
-    // its viewport.
+    // opened past that. The shell is fixed; only a page 200px or wider follows
+    // its viewport, so 420px at 200% zoom (210px) still fits without a sideways scroll.
     assert.match(popupCssSource, /--popup-shell-width:\s*420px;/,
         'popup shell width must be fixed so the toolbar popup sizes to it');
     assert.match(popupCssSource, /--popup-shell-height:\s*600px;/,
         'popup shell height must be fixed so the toolbar popup sizes to it');
-    assert.match(popupCssSource, /@media \(min-width:\s*320px\) and \(max-width:\s*419px\)\s*\{\s*:root\s*\{\s*--popup-shell-width:\s*100vw;/,
+    assert.match(popupCssSource, /@media \(min-width:\s*200px\) and \(max-width:\s*419px\)\s*\{\s*:root\s*\{\s*--popup-shell-width:\s*100vw;/,
         'a narrow page must still fit the shell to its width');
     assert.match(popupCssSource, /@media \(min-height:\s*320px\) and \(max-height:\s*599px\)\s*\{\s*:root\s*\{\s*--popup-shell-height:\s*100vh;/,
         'a short page must still fit the shell to its height');

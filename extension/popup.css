@@ -57,13 +57,14 @@
   /* A toolbar popup sizes itself to this document, starting every pass at
      25x25. Viewport units there measure that 25px start, so min(420px, 100vw)
      told Chromium the popup was 25px wide and it never grew: clicking the
-     icon showed nothing. The shell is fixed, and only a page at least 320px
-     across (popup.html in a tab or a narrow preview) follows its viewport. */
+     icon showed nothing. The shell is fixed, and only a page at least 200px
+     across (popup.html in a tab, a narrow preview, 420px at 200% zoom)
+     follows its viewport. 200px stays well clear of the 25px start. */
   --popup-shell-width: 420px;
   --popup-shell-height: 600px;
 }
 
-@media (min-width: 320px) and (max-width: 419px) {
+@media (min-width: 200px) and (max-width: 419px) {
   :root { --popup-shell-width: 100vw; }
 }
 
