@@ -66,7 +66,7 @@ Toolbar popup (on demand)
     popup.html               Hero card + storage stats + data-flow panel
                              + selector-health dashboard + quick toggles
                              + schema overview (all source-derived schema keys editable).
-    Bundles                  17 core modules, listed in popup.html
+    Bundles                  18 core modules, listed in popup.html
                              Communicates with content scripts via
                              chrome.tabs.sendMessage.
 ```
@@ -141,7 +141,7 @@ User opens the popup:
 | Runtime flags (internal) | `extension/core/runtime-flags.js` | Typed accessors for the three internal coordination primitives: `__ytkit_videoPopped` (popOutPlayer ↔ pipButton ↔ fullscreenOnDoubleClick), `__ytkit_cpu_tamer` (CPU Tamer re-entry guard), `__ytkit_debug` (Debug Mode marker). Storage stays on `window.__ytkit_*` for back-compat; the module owns the canonical read/write contract. `tests/hardening.test.js#NF12` pins that ytkit.js never writes the primitives directly. |
 | Build pipeline | `build-extension.js` + `sync-userscript.js` + `scripts/manifest-patch.js` | Emits Chrome ZIP + CRX3, Firefox ZIP + XPI, userscript copy. Release CRX3 signing requires `ASTRA_CRX_KEY_PATH` / the default local key store outside the repo; validation builds use ephemeral CRX signing without retaining key material. The XPI is a renamed ZIP and is **not** signed, there is no AMO signing step in the build, so it installs permanently only on Firefox Developer Edition / Nightly / ESR with `xpinstall.signatures.required=false`, and temporarily anywhere via `about:debugging`. Firefox manifest auto-patched. |
 | Astra Downloader companion | Separate repository: https://github.com/SysAdminDoc/AstraDownloader | Flask API + PyQt6 GUI + yt-dlp + ffmpeg. Single-file PyInstaller .exe at `%LOCALAPPDATA%\AstraDownloader\`. Reached only over the loopback HTTP contract. |
-| Test suites | `tests/*.test.js` + `tests/features/*.test.js` (4533 JS tests, `node --test`) | Hardening regressions, parity gates, selector regression, settings migration round-trip. The companion's Python suite runs in its own repository. |
+| Test suites | `tests/*.test.js` + `tests/features/*.test.js` (5057 JS tests, `node --test`) | Hardening regressions, parity gates, selector regression, settings migration round-trip. The companion's Python suite runs in its own repository. |
 | Local release gates | `package.json` scripts + `build-extension.js` + release scripts | `npm test` -> `npm run check` -> `ASTRA_CRX_KEY_MODE=ephemeral node build-extension.js --bump patch --with-userscript` for validation artifacts -> optional maintainer-key rebuild for public CRX artifacts -> `npm sbom`, `npm run release:manifest`, and `npm run release:readiness`. GitHub Actions workflows are intentionally absent; public release publication stays maintainer-local per [signing-keys.md](signing-keys.md). |
 
 ## How the page loads and stays alive
