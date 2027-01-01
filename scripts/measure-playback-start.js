@@ -162,20 +162,54 @@ async function setRules(backgroundClient, enabled) {
     if (on !== enabled) throw new Error(`the ruleset is ${on ? 'on' : 'off'} after ${call}: ${JSON.stringify(rulesets)}`);
 }
 
+// One CDP call on a trial's tab. A tab that stops answering costs a recorded
+// timeout, not the run.
+const CDP_CALL_MS = 10000;
+
+// Each trial gets a new tab, closed after, so twenty-odd watch pages can't
+// pile up in one renderer. On 2026-12-31 one tab grew the browser past the
+// 3 GB job cap by trial 22 and the run hung there.
+async function openTrialTab(browserClient, port) {
+    const { targetId } = await browserClient.send('Target.createTarget', { url: 'about:blank' }, CDP_CALL_MS);
+    const client = await connectCdp(`ws://127.0.0.1:${port}/devtools/page/${targetId}`);
+    for (const method of ['Inspector.enable', 'Page.enable', 'Runtime.enable', 'Network.enable']) {
+        await client.send(method, {}, CDP_CALL_MS);
+    }
+    await client.send('Page.addScriptToEvaluateOnNewDocument', { source: FIRST_FRAME_SCRIPT }, CDP_CALL_MS);
+    return {
+        client,
+        async close() {
+            client.close();
+            await browserClient.send('Target.closeTarget', { targetId }, CDP_CALL_MS).catch(() => {});
+        }
+    };
+}
+
+function stallError(client, error) {
+    return {
+        error: String(error?.message || error),
+        crashed: client.events.some((event) => event.method === 'Inspector.targetCrashed')
+    };
+}
+
 async function timeTrial(client, videoId, timeoutMs) {
-    await client.send('Network.clearBrowserCache');
-    await client.send('Page.navigate', { url: `https://www.youtube.com/watch?v=${videoId}` });
+    try {
+        await client.send('Network.clearBrowserCache', {}, CDP_CALL_MS);
+        await client.send('Page.navigate', { url: `https://www.youtube.com/watch?v=${videoId}` }, CDP_CALL_MS);
+    } catch (error) {
+        return { firstFrameMs: null, adSeen: false, timedOut: true, stall: stallError(client, error) };
+    }
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {
         const state = await evaluate(client,
-            '({ ms: window.__astraFirstFrameMs, ad: window.__astraAdSeen === true, href: location.href })').catch(() => null);
+            '({ ms: window.__astraFirstFrameMs, ad: window.__astraAdSeen === true, href: location.href })', CDP_CALL_MS).catch(() => null);
         if (state?.href?.includes(videoId) && Number.isFinite(state.ms)) {
             return { firstFrameMs: Math.round(state.ms), adSeen: state.ad, timedOut: false };
         }
         await sleep(100);
     }
-    const ad = await evaluate(client, 'window.__astraAdSeen === true').catch(() => false);
-    const stall = await evaluate(client, STALL_SCRIPT).catch((error) => ({ error: String(error?.message || error) }));
+    const ad = await evaluate(client, 'window.__astraAdSeen === true', CDP_CALL_MS).catch(() => false);
+    const stall = await evaluate(client, STALL_SCRIPT, CDP_CALL_MS).catch((error) => stallError(client, error));
     return { firstFrameMs: null, adSeen: ad === true, timedOut: true, stall };
 }
 
@@ -201,21 +235,22 @@ async function runBrowser(candidate, extensionDirs, options, lanes) {
     proc.stderr.on('data', (chunk) => { stderr += chunk.toString(); });
     let client = null;
     let backgroundClient = null;
+    let browserClient = null;
     const trials = [];
     try {
         await waitForDevTools(port, options.timeoutMs);
         const background = await waitForBackgroundTarget(port, options.timeoutMs);
         backgroundClient = await connectCdp(background.webSocketDebuggerUrl);
         await backgroundClient.send('Runtime.enable');
+        browserClient = await connectCdp((await fetchJsonFromDevTools(port, '/json/version')).webSocketDebuggerUrl);
         client = await connectCdp((await findPage(port, options.timeoutMs)).webSocketDebuggerUrl);
         await client.send('Page.enable');
-        await client.send('Runtime.enable');
-        await client.send('Network.enable');
-        await client.send('Page.addScriptToEvaluateOnNewDocument', { source: FIRST_FRAME_SCRIPT });
         // A first visit sets the consent and visitor cookies, so trial one
-        // isn't the only one paying for them.
+        // isn't the only one paying for them. The tab then goes blank and
+        // stays out of the way.
         await client.send('Page.navigate', { url: 'https://www.youtube.com/' });
         await sleep(4000);
+        await client.send('Page.navigate', { url: 'about:blank' });
         for (let run = 0; run < options.runs; run += 1) {
             // Alternate which lane goes first, so a warming network or cache
             // on the far end doesn't always favor the same one.
@@ -223,7 +258,8 @@ async function runBrowser(candidate, extensionDirs, options, lanes) {
             for (const lane of order) {
                 await setRules(backgroundClient, lane.rules);
                 for (const videoId of options.videos) {
-                    const result = await timeTrial(client, videoId, options.timeoutMs);
+                    const tab = await openTrialTab(browserClient, port);
+                    const result = await timeTrial(tab.client, videoId, options.timeoutMs).finally(() => tab.close());
                     trials.push({ lane: lane.name, run, videoId, ...result });
                     const shown = result.timedOut ? `timeout ${JSON.stringify(result.stall)}` : `${result.firstFrameMs} ms`;
                     console.log(`[playback-start] ${lane.name} run ${run + 1} ${videoId}: ${shown}${result.adSeen ? ' (ad first)' : ''}`);
@@ -238,6 +274,7 @@ async function runBrowser(candidate, extensionDirs, options, lanes) {
     } finally {
         client?.close();
         backgroundClient?.close();
+        browserClient?.close();
         killProcessTree(proc);
         await removeDirWithRetries(profile);
     }

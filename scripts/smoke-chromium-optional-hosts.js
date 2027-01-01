@@ -331,21 +331,36 @@ async function waitForBackgroundTarget(port, timeoutMs) {
     throw new Error(`Timed out waiting for staged extension background.js target. Saw: ${targetSummary}`);
 }
 
+// A renderer that dies (a crash, or an allocation refused under a job memory
+// cap) never answers, so every call gets a deadline and a closed socket fails
+// whatever is still waiting. Without them a smoke hangs until it's killed.
+const CDP_SEND_TIMEOUT_MS = 120000;
+
 function connectCdp(wsUrl) {
     return new Promise((resolve, reject) => {
         const ws = new WebSocket(wsUrl);
         let sequence = 0;
         const pending = new Map();
         const events = [];
+        const settle = (id) => {
+            const entry = pending.get(id);
+            pending.delete(id);
+            if (entry) clearTimeout(entry.timer);
+            return entry;
+        };
 
         ws.on('open', () => {
             resolve({
                 events,
-                send(method, params = {}) {
+                send(method, params = {}, timeoutMs = CDP_SEND_TIMEOUT_MS) {
                     const id = sequence += 1;
-                    ws.send(JSON.stringify({ id, method, params }));
                     return new Promise((res, rej) => {
-                        pending.set(id, { method, res, rej });
+                        const timer = setTimeout(() => {
+                            settle(id);
+                            rej(new Error(`${method}: no answer in ${timeoutMs} ms`));
+                        }, timeoutMs);
+                        pending.set(id, { method, res, rej, timer });
+                        ws.send(JSON.stringify({ id, method, params }));
                     });
                 },
                 close() {
@@ -357,8 +372,7 @@ function connectCdp(wsUrl) {
         ws.on('message', (raw) => {
             const message = JSON.parse(raw.toString());
             if (message.id && pending.has(message.id)) {
-                const entry = pending.get(message.id);
-                pending.delete(message.id);
+                const entry = settle(message.id);
                 if (message.error) entry.rej(new Error(`${entry.method}: ${JSON.stringify(message.error)}`));
                 else entry.res(message.result);
                 return;
@@ -366,17 +380,23 @@ function connectCdp(wsUrl) {
             events.push(message);
         });
 
+        ws.on('close', () => {
+            for (const id of [...pending.keys()]) {
+                const entry = settle(id);
+                entry.rej(new Error(`${entry.method}: the DevTools socket closed`));
+            }
+        });
         ws.on('error', reject);
     });
 }
 
-async function evaluate(client, expression) {
+async function evaluate(client, expression, timeoutMs) {
     const result = await client.send('Runtime.evaluate', {
         expression,
         awaitPromise: true,
         returnByValue: true,
         userGesture: true,
-    });
+    }, timeoutMs);
     if (result.exceptionDetails) {
         throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     }
