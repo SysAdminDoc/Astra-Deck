@@ -20,7 +20,7 @@
             'mhtml/YouTube.mhtml',
             'mhtml/SearchResults.mhtml'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Playables and mini-game shelves are capture-backed separately from organic video feed cards.'

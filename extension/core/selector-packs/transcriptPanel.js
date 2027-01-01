@@ -23,7 +23,7 @@
             'tests/fixtures/transcript-panel-classic.html',
             'tests/fixtures/transcript-panel-modern.html'
         ]),
-        lastVerified: '2026-11-01',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Legacy searchable transcript and PAmodern_transcript_view rollout shapes. Both sit hidden in the page from the start.'

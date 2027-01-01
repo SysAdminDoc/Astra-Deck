@@ -3282,9 +3282,10 @@ __astraDeckRegistry["core/selector-packs/search.js"] = function (globalThis, sel
 			'mhtml/WatchPage.mhtml',
 			'mhtml/YouTube.mhtml',
 			'Subscriptions - YouTube.mhtml',
-			'mhtml/SearchResults.mhtml'
+			'mhtml/SearchResults.mhtml',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'The box opens with a hidden file input for image search, so name the field rather than the first input. Prefer roles and labels where present; avoid raw wrapper classes.'
@@ -3309,8 +3310,8 @@ __astraDeckRegistry["core/selector-packs/searchResults.js"] = function (globalTh
 			'ytd-two-column-search-results-renderer',
 			'ytd-section-list-renderer[page-subtype="search"]'
 		]),
-		captureEvidence: Object.freeze(['mhtml/SearchResults.mhtml']),
-		lastVerified: '2026-10-31',
+		captureEvidence: Object.freeze(['mhtml/SearchResults.mhtml', 'docs/selector-fixture-workflow.md#rendered-surface-probe']),
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		canary: Object.freeze({
@@ -3372,7 +3373,7 @@ __astraDeckRegistry["core/selector-packs/leftNav.js"] = function (globalThis, se
 			'Subscriptions - YouTube.mhtml',
 			'Worldwide Societal Collapse... - YouTube.mhtml'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Subscriptions capture has full guide; home often has mini guide.'
@@ -3395,7 +3396,7 @@ __astraDeckRegistry["core/selector-packs/feed.js"] = function (globalThis, self,
 			'mhtml/YouTube.mhtml',
 			'Subscriptions - YouTube.mhtml'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		canary: Object.freeze({
@@ -3425,7 +3426,7 @@ __astraDeckRegistry["core/selector-packs/feedCard.js"] = function (globalThis, s
 			'mhtml/SearchResults.mhtml',
 			'mhtml/Channel.mhtml'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		canary: Object.freeze({
@@ -3477,7 +3478,7 @@ __astraDeckRegistry["core/selector-packs/feedPlayables.js"] = function (globalTh
 			'mhtml/YouTube.mhtml',
 			'mhtml/SearchResults.mhtml'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Playables and mini-game shelves are capture-backed separately from organic video feed cards.'
@@ -3551,9 +3552,10 @@ __astraDeckRegistry["core/selector-packs/thumbnail.js"] = function (globalThis, 
 			'Worldwide Societal Collapse... - YouTube.mhtml',
 			'mhtml/Shorts.mhtml',
 			'mhtml/SearchResults.mhtml',
-			'mhtml/Channel.mhtml'
+			'mhtml/Channel.mhtml',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Resolve from nearest card root before querying document-wide.'
@@ -3610,7 +3612,7 @@ __astraDeckRegistry["core/selector-packs/shortsShelf.js"] = function (globalThis
 			'Subscriptions - YouTube.mhtml',
 			'mhtml/Shorts.mhtml'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		canary: Object.freeze({
@@ -3768,9 +3770,10 @@ __astraDeckRegistry["core/selector-packs/watch.js"] = function (globalThis, self
 		fallback: Object.freeze(['ytd-watch-metadata.watch-active-metadata', 'ytd-watch-flexy[flexy]']),
 		captureEvidence: Object.freeze([
 			'mhtml/WatchPage.mhtml',
-			'Worldwide Societal Collapse... - YouTube.mhtml'
+			'Worldwide Societal Collapse... - YouTube.mhtml',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		canary: Object.freeze({
@@ -3803,9 +3806,10 @@ __astraDeckRegistry["core/selector-packs/relatedSidebar.js"] = function (globalT
 		]),
 		captureEvidence: Object.freeze([
 			'mhtml/WatchPage.mhtml',
-			'Worldwide Societal Collapse... - YouTube.mhtml'
+			'Worldwide Societal Collapse... - YouTube.mhtml',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Related and compact cards change often; resolve section root first.'
@@ -3826,9 +3830,10 @@ __astraDeckRegistry["core/selector-packs/player.js"] = function (globalThis, sel
 		captureEvidence: Object.freeze([
 			'mhtml/WatchPage.mhtml',
 			'Worldwide Societal Collapse... - YouTube.mhtml',
-			'mhtml/EmbedPlayer.mhtml'
+			'mhtml/EmbedPlayer.mhtml',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		canary: Object.freeze({
@@ -3853,9 +3858,10 @@ __astraDeckRegistry["core/selector-packs/mainVideo.js"] = function (globalThis, 
 		captureEvidence: Object.freeze([
 			'mhtml/WatchPage.mhtml',
 			'Worldwide Societal Collapse... - YouTube.mhtml',
-			'mhtml/EmbedPlayer.mhtml'
+			'mhtml/EmbedPlayer.mhtml',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		canary: Object.freeze({
@@ -3907,9 +3913,10 @@ __astraDeckRegistry["core/selector-packs/playerChrome.js"] = function (globalThi
 		captureEvidence: Object.freeze([
 			'mhtml/WatchPage.mhtml',
 			'Worldwide Societal Collapse... - YouTube.mhtml',
-			'HARDENING.md#h21'
+			'HARDENING.md#h21',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Player redesign transition surface; 2026-06-04 stopped-loading Chrome Stable capture confirmed Delhi shell, overflow panel, and time-wrapper selectors. Action-pill/action-container remain fallback watchlist entries until captured.'
@@ -3989,7 +3996,7 @@ __astraDeckRegistry["core/selector-packs/modals.js"] = function (globalThis, sel
 			'mhtml/WatchPage.mhtml',
 			'mhtml/YouTube.mhtml'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Native YouTube popups and dialogs.'
@@ -4062,9 +4069,10 @@ __astraDeckRegistry["core/selector-packs/comments.js"] = function (globalThis, s
 		]),
 		captureEvidence: Object.freeze([
 			'mhtml/WatchPage.mhtml',
-			'Worldwide Societal Collapse... - YouTube.mhtml'
+			'Worldwide Societal Collapse... - YouTube.mhtml',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		hooks,
@@ -4148,9 +4156,10 @@ __astraDeckRegistry["core/selector-packs/engagementPanels.js"] = function (globa
 		]),
 		captureEvidence: Object.freeze([
 			'mhtml/WatchPage.mhtml',
-			'Worldwide Societal Collapse... - YouTube.mhtml'
+			'Worldwide Societal Collapse... - YouTube.mhtml',
+			'docs/selector-fixture-workflow.md#rendered-surface-probe'
 		]),
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		hooks,
@@ -4180,7 +4189,7 @@ __astraDeckRegistry["core/selector-packs/transcriptPanel.js"] = function (global
 			'tests/fixtures/transcript-panel-classic.html',
 			'tests/fixtures/transcript-panel-modern.html'
 		]),
-		lastVerified: '2026-11-01',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		notes: 'Legacy searchable transcript and PAmodern_transcript_view rollout shapes. Both sit hidden in the page from the start.'
@@ -4241,14 +4250,15 @@ __astraDeckRegistry["core/selector-packs/profile.js"] = function (globalThis, se
 		'mhtml/YouTube.mhtml',
 		'Subscriptions - YouTube.mhtml',
 		'Worldwide Societal Collapse... - YouTube.mhtml',
-		'mhtml/Channel.mhtml'
+		'mhtml/Channel.mhtml',
+		'docs/selector-fixture-workflow.md#rendered-surface-probe'
 	]);
 	registry.set('profile', Object.freeze({
 		surface: 'profile',
 		stable: stable,
 		fallback: fallback,
 		captureEvidence: captureEvidence,
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		hooks,
@@ -4259,7 +4269,7 @@ __astraDeckRegistry["core/selector-packs/profile.js"] = function (globalThis, se
 		stable: stable,
 		fallback: fallback,
 		captureEvidence: captureEvidence,
-		lastVerified: '2026-10-31',
+		lastVerified: '2027-01-01',
 		highChurn: true,
 		needsFreshCapture: false,
 		hooks,

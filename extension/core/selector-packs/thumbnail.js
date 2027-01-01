@@ -22,9 +22,10 @@
             'Worldwide Societal Collapse... - YouTube.mhtml',
             'mhtml/Shorts.mhtml',
             'mhtml/SearchResults.mhtml',
-            'mhtml/Channel.mhtml'
+            'mhtml/Channel.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Resolve from nearest card root before querying document-wide.'

@@ -16,8 +16,8 @@
             'ytd-two-column-search-results-renderer',
             'ytd-section-list-renderer[page-subtype="search"]'
         ]),
-        captureEvidence: Object.freeze(['mhtml/SearchResults.mhtml']),
-        lastVerified: '2026-10-31',
+        captureEvidence: Object.freeze(['mhtml/SearchResults.mhtml', 'docs/selector-fixture-workflow.md#rendered-surface-probe']),
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({

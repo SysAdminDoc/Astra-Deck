@@ -20,9 +20,10 @@
             'mhtml/WatchPage.mhtml',
             'mhtml/YouTube.mhtml',
             'Subscriptions - YouTube.mhtml',
-            'mhtml/SearchResults.mhtml'
+            'mhtml/SearchResults.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'The box opens with a hidden file input for image search, so name the field rather than the first input. Prefer roles and labels where present; avoid raw wrapper classes.'

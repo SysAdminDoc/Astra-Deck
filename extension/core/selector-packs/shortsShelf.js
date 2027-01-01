@@ -59,7 +59,7 @@
             'Subscriptions - YouTube.mhtml',
             'mhtml/Shorts.mhtml'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({

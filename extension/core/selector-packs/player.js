@@ -19,9 +19,10 @@
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
             'Worldwide Societal Collapse... - YouTube.mhtml',
-            'mhtml/EmbedPlayer.mhtml'
+            'mhtml/EmbedPlayer.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({

@@ -156,9 +156,10 @@
         fallback: Object.freeze(['ytd-watch-metadata.watch-active-metadata', 'ytd-watch-flexy[flexy]']),
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
-            'Worldwide Societal Collapse... - YouTube.mhtml'
+            'Worldwide Societal Collapse... - YouTube.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({

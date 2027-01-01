@@ -134,9 +134,10 @@
             'mhtml/WatchPage.mhtml',
             'mhtml/YouTube.mhtml',
             'Subscriptions - YouTube.mhtml',
-            'mhtml/SearchResults.mhtml'
+            'mhtml/SearchResults.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'The box opens with a hidden file input for image search, so name the field rather than the first input. Prefer roles and labels where present; avoid raw wrapper classes.'
@@ -162,8 +163,8 @@
             'ytd-two-column-search-results-renderer',
             'ytd-section-list-renderer[page-subtype="search"]'
         ]),
-        captureEvidence: Object.freeze(['mhtml/SearchResults.mhtml']),
-        lastVerified: '2026-10-31',
+        captureEvidence: Object.freeze(['mhtml/SearchResults.mhtml', 'docs/selector-fixture-workflow.md#rendered-surface-probe']),
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({
@@ -233,7 +234,7 @@
             'Subscriptions - YouTube.mhtml',
             'Worldwide Societal Collapse... - YouTube.mhtml'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Subscriptions capture has full guide; home often has mini guide.'
@@ -264,7 +265,7 @@
             'mhtml/YouTube.mhtml',
             'Subscriptions - YouTube.mhtml'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({
@@ -303,7 +304,7 @@
             'mhtml/SearchResults.mhtml',
             'mhtml/Channel.mhtml'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({
@@ -370,7 +371,7 @@
             'mhtml/YouTube.mhtml',
             'mhtml/SearchResults.mhtml'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Playables and mini-game shelves are capture-backed separately from organic video feed cards.'
@@ -467,9 +468,10 @@
             'Worldwide Societal Collapse... - YouTube.mhtml',
             'mhtml/Shorts.mhtml',
             'mhtml/SearchResults.mhtml',
-            'mhtml/Channel.mhtml'
+            'mhtml/Channel.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Resolve from nearest card root before querying document-wide.'
@@ -538,7 +540,7 @@
             'Subscriptions - YouTube.mhtml',
             'mhtml/Shorts.mhtml'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({
@@ -709,9 +711,10 @@
         fallback: Object.freeze(['ytd-watch-metadata.watch-active-metadata', 'ytd-watch-flexy[flexy]']),
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
-            'Worldwide Societal Collapse... - YouTube.mhtml'
+            'Worldwide Societal Collapse... - YouTube.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({
@@ -751,9 +754,10 @@
         ]),
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
-            'Worldwide Societal Collapse... - YouTube.mhtml'
+            'Worldwide Societal Collapse... - YouTube.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Related and compact cards change often; resolve section root first.'
@@ -782,9 +786,10 @@
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
             'Worldwide Societal Collapse... - YouTube.mhtml',
-            'mhtml/EmbedPlayer.mhtml'
+            'mhtml/EmbedPlayer.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({
@@ -817,9 +822,10 @@
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
             'Worldwide Societal Collapse... - YouTube.mhtml',
-            'mhtml/EmbedPlayer.mhtml'
+            'mhtml/EmbedPlayer.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         canary: Object.freeze({
@@ -887,9 +893,10 @@
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
             'Worldwide Societal Collapse... - YouTube.mhtml',
-            'HARDENING.md#h21'
+            'HARDENING.md#h21',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Player redesign transition surface; 2026-06-04 stopped-loading Chrome Stable capture confirmed Delhi shell, overflow panel, and time-wrapper selectors. Action-pill/action-container remain fallback watchlist entries until captured.'
@@ -994,7 +1001,7 @@
             'mhtml/WatchPage.mhtml',
             'mhtml/YouTube.mhtml'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Native YouTube popups and dialogs.'
@@ -1084,9 +1091,10 @@
         ]),
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
-            'Worldwide Societal Collapse... - YouTube.mhtml'
+            'Worldwide Societal Collapse... - YouTube.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         hooks,
@@ -1187,9 +1195,10 @@
         ]),
         captureEvidence: Object.freeze([
             'mhtml/WatchPage.mhtml',
-            'Worldwide Societal Collapse... - YouTube.mhtml'
+            'Worldwide Societal Collapse... - YouTube.mhtml',
+            'docs/selector-fixture-workflow.md#rendered-surface-probe'
         ]),
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         hooks,
@@ -1223,7 +1232,7 @@
             'tests/fixtures/transcript-panel-classic.html',
             'tests/fixtures/transcript-panel-modern.html'
         ]),
-        lastVerified: '2026-11-01',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         notes: 'Legacy searchable transcript and PAmodern_transcript_view rollout shapes. Both sit hidden in the page from the start.'
@@ -1310,7 +1319,8 @@
         'mhtml/YouTube.mhtml',
         'Subscriptions - YouTube.mhtml',
         'Worldwide Societal Collapse... - YouTube.mhtml',
-        'mhtml/Channel.mhtml'
+        'mhtml/Channel.mhtml',
+        'docs/selector-fixture-workflow.md#rendered-surface-probe'
     ]);
 
     registry.set('profile', Object.freeze({
@@ -1318,7 +1328,7 @@
         stable: stable,
         fallback: fallback,
         captureEvidence: captureEvidence,
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         hooks,
@@ -1330,7 +1340,7 @@
         stable: stable,
         fallback: fallback,
         captureEvidence: captureEvidence,
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         hooks,

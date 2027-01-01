@@ -1104,7 +1104,7 @@ test('v4.31.0 getSurfaceSelectorEntry exposes captureEvidence and lastVerified',
     const entry = core.getSurfaceSelectorEntry('search');
     assert.ok(Array.isArray(entry.captureEvidence) && entry.captureEvidence.length >= 1,
         'getSurfaceSelectorEntry must expose captureEvidence on packed surfaces');
-    assert.equal(entry.lastVerified, '2026-10-31');
+    assert.equal(entry.lastVerified, '2027-01-01');
     const liveChat = core.getSurfaceSelectorEntry('liveChat');
     assert.ok(Array.isArray(liveChat.captureEvidence), 'liveChat captureEvidence must be an array');
     assert.ok(liveChat.captureEvidence.includes('mhtml/LiveChat.mhtml'),
@@ -1141,10 +1141,10 @@ test('v4.32.0 feed-shell pack files exist with the v4.31.0 schema fields', () =>
 test('v4.32.0 feed-shell surfaces now come from the pack registry, not INLINE_SURFACES', () => {
     const core = loadSelectorPackContextV432();
     const expectedLastVerified = {
-        feed: '2026-10-31',
-        feedCard: '2026-10-31',
-        thumbnail: '2026-10-31',
-        shortsShelf: '2026-10-31'
+        feed: '2027-01-01',
+        feedCard: '2027-01-01',
+        thumbnail: '2027-01-01',
+        shortsShelf: '2027-01-01'
     };
     for (const surface of V432_FEED_SHELL_SURFACES) {
         const entry = core.SurfaceSelectorMap[surface];
@@ -1217,10 +1217,10 @@ test('v4.33.0 watch-shell pack files exist with the v4.31.0 schema fields', () =
 test('v4.33.0 watch-shell surfaces now come from the pack registry with capture evidence', () => {
     const core = loadSelectorPackContext();
     const expectedLastVerified = {
-        watch: '2026-10-31',
-        relatedSidebar: '2026-10-31',
-        player: '2026-10-31',
-        mainVideo: '2026-10-31'
+        watch: '2027-01-01',
+        relatedSidebar: '2027-01-01',
+        player: '2027-01-01',
+        mainVideo: '2027-01-01'
     };
     for (const surface of V433_WATCH_SHELL_SURFACES) {
         const entry = core.SurfaceSelectorMap[surface];
@@ -1290,10 +1290,10 @@ test('v4.34.0 player-chrome batch pack files exist with the v4.31.0 schema field
 test('v4.34.0 player-chrome batch surfaces now come from the pack registry', () => {
     const core = loadSelectorPackContext();
     const expectedLastVerified = {
-        playerChrome: '2026-10-31',
+        playerChrome: '2027-01-01',
         playerSettings: '2026-10-31',
         sidebar: '2026-10-31',
-        modals: '2026-10-31',
+        modals: '2027-01-01',
     };
     for (const surface of V434_BATCH_SURFACES) {
         const entry = core.SurfaceSelectorMap[surface];
@@ -1363,7 +1363,7 @@ test('v4.35.0 engagement surfaces now come from the pack registry', () => {
         assert.ok(entry, `${surface} must appear in SurfaceSelectorMap`);
         assert.ok(entry.captureEvidence.length >= 1,
             `${surface} must carry capture evidence after the v4.35.0 peel`);
-        assert.match(entry.lastVerified, /^2026-\d{2}-\d{2}$/, `${surface} must have a reviewed lastVerified date`);
+        assert.match(entry.lastVerified, /^\d{4}-\d{2}-\d{2}$/, `${surface} must have a reviewed lastVerified date`);
     }
 });
 
@@ -1422,8 +1422,8 @@ test('v4.36.0 misc batch surfaces now come from the pack registry', () => {
         // (scripts/smoke-settings-overlay.js) which found the live overlay
         // root #ytkit-settings-panel missing from the stable set.
         settingsOverlay: '2026-07-09',
-        profile: '2026-10-31',
-        channelProfile: '2026-10-31',
+        profile: '2027-01-01',
+        channelProfile: '2027-01-01',
         notifications: '2026-12-22',
         media: '2026-10-31'
     };

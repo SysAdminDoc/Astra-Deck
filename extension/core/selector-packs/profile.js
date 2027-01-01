@@ -45,7 +45,8 @@
         'mhtml/YouTube.mhtml',
         'Subscriptions - YouTube.mhtml',
         'Worldwide Societal Collapse... - YouTube.mhtml',
-        'mhtml/Channel.mhtml'
+        'mhtml/Channel.mhtml',
+        'docs/selector-fixture-workflow.md#rendered-surface-probe'
     ]);
 
     registry.set('profile', Object.freeze({
@@ -53,7 +54,7 @@
         stable: stable,
         fallback: fallback,
         captureEvidence: captureEvidence,
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         hooks,
@@ -65,7 +66,7 @@
         stable: stable,
         fallback: fallback,
         captureEvidence: captureEvidence,
-        lastVerified: '2026-10-31',
+        lastVerified: '2027-01-01',
         highChurn: true,
         needsFreshCapture: false,
         hooks,
