@@ -186,6 +186,7 @@
             _rewoundInto: new Set(),
             _landedAt: null,
             _barPointerDownX: null,
+            _hoverLabel: null,
             _barObserver: null,
             _reloadTimer: null,
             _antiAdblockTimer: null,
@@ -694,6 +695,40 @@
                 if (seg) this._keepSegment(seg);
             },
 
+            // A title on the marker never shows (pointer-events:none), so the
+            // category goes into YouTube's own hover preview above the bar.
+            _onBarPointerMove(event) {
+                const onBar = this._barSegments.length > 0
+                    && event.target?.closest?.('.ytp-progress-bar-container, .ytp-progress-bar');
+                this._showHoverLabel(onBar ? this._segmentAtClientX(event.clientX) : null);
+            },
+
+            _showHoverLabel(seg) {
+                let label = this._hoverLabel;
+                if (!seg) {
+                    if (label) label.hidden = true;
+                    return;
+                }
+                const wrapper = getMoviePlayerElement()?.querySelector?.('.ytp-tooltip-text-wrapper');
+                if (!wrapper) return;
+                if (!label || label.parentNode !== wrapper) {
+                    label?.remove();
+                    label = document.createElement('div');
+                    label.className = 'ytkit-sb-tooltip-label';
+                    wrapper.prepend(label);
+                    this._hoverLabel = label;
+                }
+                const name = this._skipCategoryLabel(seg.category);
+                const category = name.charAt(0).toLocaleUpperCase() + name.slice(1);
+                label.textContent = seg._ytkitCacheSource === 'stale'
+                    ? t('sponsorCachedSegmentTitleTpl', '{label} (cached at {time})')
+                        .replace('{label}', () => category)
+                        .replace('{time}', this._formatCacheTimestamp(seg._ytkitCachedAt))
+                    : category;
+                label.style.setProperty('--ytkit-sb-color', this._CATEGORY_COLORS[seg.category] || '#00d400');
+                label.hidden = false;
+            },
+
             // Scheduled skip: instead of 500ms polling, compute the delay to the
             // next segment boundary and schedule a precise setTimeout.  Falls back
             // to a 2s ceiling so we never wait forever if currentTime drifts.
@@ -779,15 +814,7 @@
                     bar.style.cssText = `position:absolute;bottom:0;height:100%;left:${left}%;${sizing}background:${this._CATEGORY_COLORS[seg.category] || '#00d400'};opacity:${this._isKeptSegment(seg) ? 0.3 : 0.7};pointer-events:none;z-index:35;`;
                     this._barSegmentOf.set(bar, seg);
                     bar.dataset.category = String(seg.category || '');
-                    const label = seg.category.replace(/_/g, ' ');
-                    if (seg._ytkitCacheSource === 'stale') {
-                        bar.dataset.ytkitCacheSource = 'stale';
-                        bar.title = t('sponsorCachedSegmentTitleTpl', '{label} (cached at {time})')
-                            .replace('{label}', () => label)
-                            .replace('{time}', this._formatCacheTimestamp(seg._ytkitCachedAt));
-                    } else {
-                        bar.title = label;
-                    }
+                    if (seg._ytkitCacheSource === 'stale') bar.dataset.ytkitCacheSource = 'stale';
                     progressBar.appendChild(bar);
                     this._barSegments.push(bar);
                 }
@@ -1113,6 +1140,23 @@
                 this._initialized = true;
                 this._styleEl = injectStyle(`
                     .ytkit-sb-segment { border-radius: 0; }
+                    .ytkit-sb-tooltip-label {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        font-weight: 500;
+                        white-space: nowrap;
+                    }
+                    .ytkit-sb-tooltip-label[hidden] { display: none; }
+                    .ytkit-sb-tooltip-label::before {
+                        content: "";
+                        flex: none;
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 2px;
+                        background: var(--ytkit-sb-color, #00d400);
+                    }
                     .ytkit-anti-adblock-recovery {
                         position: fixed !important;
                         right: max(18px, env(safe-area-inset-right)) !important;
@@ -1267,6 +1311,8 @@
                 this._barPointerUpHandler = (event) => self._onBarPointerUp(event);
                 document.addEventListener('pointerdown', this._barPointerDownHandler, true);
                 document.addEventListener('pointerup', this._barPointerUpHandler, true);
+                this._barPointerMoveHandler = (event) => self._onBarPointerMove(event);
+                document.addEventListener('pointermove', this._barPointerMoveHandler, { capture: true, passive: true });
                 const reloadSegments = () => {
                     self._videoId = null;
                     self._segments = [];
@@ -1347,6 +1393,9 @@
                 }
                 if (this._barPointerDownHandler) document.removeEventListener('pointerdown', this._barPointerDownHandler, true);
                 if (this._barPointerUpHandler) document.removeEventListener('pointerup', this._barPointerUpHandler, true);
+                if (this._barPointerMoveHandler) document.removeEventListener('pointermove', this._barPointerMoveHandler, true);
+                this._hoverLabel?.remove();
+                this._hoverLabel = null;
                 if (this._durationHandler) document.removeEventListener('durationchange', this._durationHandler, true);
                 removeNavigateRule(this._navRuleId);
                 this._disarmBarObserver();

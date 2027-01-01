@@ -27147,6 +27147,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 			_rewoundInto: new Set(),
 			_landedAt: null,
 			_barPointerDownX: null,
+			_hoverLabel: null,
 			_barObserver: null,
 			_reloadTimer: null,
 			_antiAdblockTimer: null,
@@ -27552,6 +27553,36 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				const seg = this._segmentAtClientX(event.clientX);
 				if (seg) this._keepSegment(seg);
 			},
+			_onBarPointerMove(event) {
+				const onBar = this._barSegments.length > 0
+					&& event.target?.closest?.('.ytp-progress-bar-container, .ytp-progress-bar');
+				this._showHoverLabel(onBar ? this._segmentAtClientX(event.clientX) : null);
+			},
+			_showHoverLabel(seg) {
+				let label = this._hoverLabel;
+				if (!seg) {
+					if (label) label.hidden = true;
+					return;
+				}
+				const wrapper = getMoviePlayerElement()?.querySelector?.('.ytp-tooltip-text-wrapper');
+				if (!wrapper) return;
+				if (!label || label.parentNode !== wrapper) {
+					label?.remove();
+					label = document.createElement('div');
+					label.className = 'ytkit-sb-tooltip-label';
+					wrapper.prepend(label);
+					this._hoverLabel = label;
+				}
+				const name = this._skipCategoryLabel(seg.category);
+				const category = name.charAt(0).toLocaleUpperCase() + name.slice(1);
+				label.textContent = seg._ytkitCacheSource === 'stale'
+					? t('sponsorCachedSegmentTitleTpl', '{label} (cached at {time})')
+						.replace('{label}', () => category)
+						.replace('{time}', this._formatCacheTimestamp(seg._ytkitCachedAt))
+					: category;
+				label.style.setProperty('--ytkit-sb-color', this._CATEGORY_COLORS[seg.category] || '#00d400');
+				label.hidden = false;
+			},
 			_scheduleNextSkip() {
 				this._clearSchedule();
 				const video = getMainVideoElement();
@@ -27615,15 +27646,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 					bar.style.cssText = `position:absolute;bottom:0;height:100%;left:${left}%;${sizing}background:${this._CATEGORY_COLORS[seg.category] || '#00d400'};opacity:${this._isKeptSegment(seg) ? 0.3 : 0.7};pointer-events:none;z-index:35;`;
 					this._barSegmentOf.set(bar, seg);
 					bar.dataset.category = String(seg.category || '');
-					const label = seg.category.replace(/_/g, ' ');
-					if (seg._ytkitCacheSource === 'stale') {
-						bar.dataset.ytkitCacheSource = 'stale';
-						bar.title = t('sponsorCachedSegmentTitleTpl', '{label} (cached at {time})')
-							.replace('{label}', () => label)
-							.replace('{time}', this._formatCacheTimestamp(seg._ytkitCachedAt));
-					} else {
-						bar.title = label;
-					}
+					if (seg._ytkitCacheSource === 'stale') bar.dataset.ytkitCacheSource = 'stale';
 					progressBar.appendChild(bar);
 					this._barSegments.push(bar);
 				}
@@ -27916,7 +27939,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				const self = this;
 				if (this._initialized) this.destroy();
 				this._initialized = true;
-				this._styleEl = injectStyle(`.ytkit-sb-segment{border-radius:0}.ytkit-anti-adblock-recovery{position:fixed!important;right:max(18px,env(safe-area-inset-right))!important;bottom:max(18px,env(safe-area-inset-bottom))!important;z-index:2147483646!important;box-sizing:border-box!important;width:min(390px,calc(100vw - 36px))!important;padding:18px!important;border:1px solid rgba(255,126,97,0.34)!important;border-radius:12px!important;background:rgba(17,20,27,0.96)!important;color:#f8fafc!important;box-shadow:0 24px 70px rgba(0,0,0,0.48),0 0 0 1px rgba(255,255,255,0.04) inset!important;font:400 13px/1.5 Roboto,Arial,sans-serif!important}.ytkit-anti-adblock-recovery[data-playback-state="blocked"]{border-color:rgba(255,90,90,0.56)!important}.ytkit-anti-adblock-title{display:block!important;margin:0 0 7px!important;color:#fff!important;font-size:15px!important;font-weight:700!important;letter-spacing:-0.01em!important}.ytkit-anti-adblock-summary,.ytkit-anti-adblock-evidence,.ytkit-anti-adblock-deadline,.ytkit-anti-adblock-hint,.ytkit-anti-adblock-error{margin:0!important}.ytkit-anti-adblock-summary{color:rgba(248,250,252,0.88)!important}.ytkit-anti-adblock-evidence{margin-top:10px!important;padding:8px 10px!important;border-radius:10px!important;background:rgba(255,255,255,0.06)!important;color:rgba(226,232,240,0.76)!important;font:500 11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace!important;overflow-wrap:anywhere!important}.ytkit-anti-adblock-deadline{margin-top:12px!important;color:#ffd2c7!important;font-weight:650!important}.ytkit-anti-adblock-hint{margin-top:3px!important;color:rgba(226,232,240,0.68)!important}.ytkit-anti-adblock-error{margin-top:10px!important;color:#fecaca!important}.ytkit-anti-adblock-actions{display:flex!important;margin-top:14px!important}.ytkit-anti-adblock-action{min-height:38px!important;padding:0 15px!important;border:1px solid rgba(255,255,255,0.12)!important;border-radius:10px!important;background:#cf352f!important;color:#fff!important;box-shadow:0 8px 22px rgba(255,80,56,0.24)!important;font:700 12px/1 Roboto,Arial,sans-serif!important;cursor:pointer!important;transition:transform 140ms ease,background-color 140ms ease,box-shadow 140ms ease!important}.ytkit-anti-adblock-action:hover:not(:disabled){background:#b92c27!important;transform:translateY(-1px)!important;box-shadow:0 11px 26px rgba(255,80,56,0.3)!important}.ytkit-anti-adblock-action:focus-visible{outline:3px solid rgba(125,211,252,0.8)!important;outline-offset:3px!important}.ytkit-anti-adblock-action:disabled{cursor:wait!important;opacity:0.68!important}html:not([dark]) .ytkit-anti-adblock-recovery{border-color:rgba(194,65,12,0.24)!important;background:rgba(255,255,255,0.97)!important;color:#172033!important;box-shadow:0 24px 70px rgba(15,23,42,0.2),0 0 0 1px rgba(15,23,42,0.04) inset!important}html:not([dark]) .ytkit-anti-adblock-title{color:#111827!important}html:not([dark]) .ytkit-anti-adblock-summary{color:#334155!important}html:not([dark]) .ytkit-anti-adblock-evidence{background:rgba(15,23,42,0.055)!important;color:#475569!important}html:not([dark]) .ytkit-anti-adblock-deadline{color:#9a3412!important}html:not([dark]) .ytkit-anti-adblock-hint{color:#64748b!important}html:not([dark]) .ytkit-anti-adblock-error{color:#b91c1c!important}@media (max-width:520px){.ytkit-anti-adblock-recovery{right:12px!important;bottom:12px!important;width:calc(100vw - 24px)!important}}@media (prefers-reduced-motion:reduce){.ytkit-anti-adblock-action{transition:none!important}}`, this.id, true);
+				this._styleEl = injectStyle(`.ytkit-sb-segment{border-radius:0}.ytkit-sb-tooltip-label{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;white-space:nowrap}.ytkit-sb-tooltip-label[hidden]{display:none}.ytkit-sb-tooltip-label::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--ytkit-sb-color,#00d400)}.ytkit-anti-adblock-recovery{position:fixed!important;right:max(18px,env(safe-area-inset-right))!important;bottom:max(18px,env(safe-area-inset-bottom))!important;z-index:2147483646!important;box-sizing:border-box!important;width:min(390px,calc(100vw - 36px))!important;padding:18px!important;border:1px solid rgba(255,126,97,0.34)!important;border-radius:12px!important;background:rgba(17,20,27,0.96)!important;color:#f8fafc!important;box-shadow:0 24px 70px rgba(0,0,0,0.48),0 0 0 1px rgba(255,255,255,0.04) inset!important;font:400 13px/1.5 Roboto,Arial,sans-serif!important}.ytkit-anti-adblock-recovery[data-playback-state="blocked"]{border-color:rgba(255,90,90,0.56)!important}.ytkit-anti-adblock-title{display:block!important;margin:0 0 7px!important;color:#fff!important;font-size:15px!important;font-weight:700!important;letter-spacing:-0.01em!important}.ytkit-anti-adblock-summary,.ytkit-anti-adblock-evidence,.ytkit-anti-adblock-deadline,.ytkit-anti-adblock-hint,.ytkit-anti-adblock-error{margin:0!important}.ytkit-anti-adblock-summary{color:rgba(248,250,252,0.88)!important}.ytkit-anti-adblock-evidence{margin-top:10px!important;padding:8px 10px!important;border-radius:10px!important;background:rgba(255,255,255,0.06)!important;color:rgba(226,232,240,0.76)!important;font:500 11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace!important;overflow-wrap:anywhere!important}.ytkit-anti-adblock-deadline{margin-top:12px!important;color:#ffd2c7!important;font-weight:650!important}.ytkit-anti-adblock-hint{margin-top:3px!important;color:rgba(226,232,240,0.68)!important}.ytkit-anti-adblock-error{margin-top:10px!important;color:#fecaca!important}.ytkit-anti-adblock-actions{display:flex!important;margin-top:14px!important}.ytkit-anti-adblock-action{min-height:38px!important;padding:0 15px!important;border:1px solid rgba(255,255,255,0.12)!important;border-radius:10px!important;background:#cf352f!important;color:#fff!important;box-shadow:0 8px 22px rgba(255,80,56,0.24)!important;font:700 12px/1 Roboto,Arial,sans-serif!important;cursor:pointer!important;transition:transform 140ms ease,background-color 140ms ease,box-shadow 140ms ease!important}.ytkit-anti-adblock-action:hover:not(:disabled){background:#b92c27!important;transform:translateY(-1px)!important;box-shadow:0 11px 26px rgba(255,80,56,0.3)!important}.ytkit-anti-adblock-action:focus-visible{outline:3px solid rgba(125,211,252,0.8)!important;outline-offset:3px!important}.ytkit-anti-adblock-action:disabled{cursor:wait!important;opacity:0.68!important}html:not([dark]) .ytkit-anti-adblock-recovery{border-color:rgba(194,65,12,0.24)!important;background:rgba(255,255,255,0.97)!important;color:#172033!important;box-shadow:0 24px 70px rgba(15,23,42,0.2),0 0 0 1px rgba(15,23,42,0.04) inset!important}html:not([dark]) .ytkit-anti-adblock-title{color:#111827!important}html:not([dark]) .ytkit-anti-adblock-summary{color:#334155!important}html:not([dark]) .ytkit-anti-adblock-evidence{background:rgba(15,23,42,0.055)!important;color:#475569!important}html:not([dark]) .ytkit-anti-adblock-deadline{color:#9a3412!important}html:not([dark]) .ytkit-anti-adblock-hint{color:#64748b!important}html:not([dark]) .ytkit-anti-adblock-error{color:#b91c1c!important}@media (max-width:520px){.ytkit-anti-adblock-recovery{right:12px!important;bottom:12px!important;width:calc(100vw - 24px)!important}}@media (prefers-reduced-motion:reduce){.ytkit-anti-adblock-action{transition:none!important}}`, this.id, true);
 				this._antiAdblockTimer = setInterval(() => self._checkAntiAdblock(), 30000);
 				this._checkAntiAdblock();
 				void this._refreshZeroAdStatus();
@@ -27955,6 +27978,8 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				this._barPointerUpHandler = (event) => self._onBarPointerUp(event);
 				document.addEventListener('pointerdown', this._barPointerDownHandler, true);
 				document.addEventListener('pointerup', this._barPointerUpHandler, true);
+				this._barPointerMoveHandler = (event) => self._onBarPointerMove(event);
+				document.addEventListener('pointermove', this._barPointerMoveHandler, { capture: true, passive: true });
 				const reloadSegments = () => {
 					self._videoId = null;
 					self._segments = [];
@@ -28025,6 +28050,9 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				}
 				if (this._barPointerDownHandler) document.removeEventListener('pointerdown', this._barPointerDownHandler, true);
 				if (this._barPointerUpHandler) document.removeEventListener('pointerup', this._barPointerUpHandler, true);
+				if (this._barPointerMoveHandler) document.removeEventListener('pointermove', this._barPointerMoveHandler, true);
+				this._hoverLabel?.remove();
+				this._hoverLabel = null;
 				if (this._durationHandler) document.removeEventListener('durationchange', this._durationHandler, true);
 				removeNavigateRule(this._navRuleId);
 				this._disarmBarObserver();

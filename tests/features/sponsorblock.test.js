@@ -898,7 +898,7 @@ function withKeepFixture(segments, run) {
         addEventListener() {},
         removeEventListener() {},
         createElement: () => ({
-            style: {},
+            style: { setProperty(name, value) { this[name] = value; } },
             dataset: {},
             remove() {},
             getBoundingClientRect() {
@@ -914,10 +914,14 @@ function withKeepFixture(segments, run) {
         const announced = [];
         let videoId = 'first';
         const playerClasses = new Set();
+        const tooltip = { children: [], prepend(el) { this.children.unshift(el); el.parentNode = this; } };
         const feature = createSponsorBlockFeature({
             appState: { settings: { sbCat_sponsor: true, sbCat_intro: true, sbCat_poi_highlight: true } },
             getMainVideoElement: () => video,
-            getMoviePlayerElement: () => ({ classList: { contains: (name) => playerClasses.has(name) } }),
+            getMoviePlayerElement: () => ({
+                classList: { contains: (name) => playerClasses.has(name) },
+                querySelector: (selector) => (selector === '.ytp-tooltip-text-wrapper' ? tooltip : null)
+            }),
             getPlayerProgressBar: () => ({ appendChild() {} }),
             getVideoId: () => videoId,
             announceA11y: (message) => announced.push(message)
@@ -940,6 +944,7 @@ function withKeepFixture(segments, run) {
             announced,
             press,
             playerClasses,
+            tooltip,
             timeAfterCheck,
             leaveFor(id) { videoId = id; }
         });
@@ -952,6 +957,24 @@ const SPONSOR_AND_INTRO = () => [
     { segment: [20, 30], category: 'sponsor', UUID: 'sponsor-uuid' },
     { segment: [50, 60], category: 'intro', UUID: 'intro-uuid' }
 ];
+
+test('hovering a segment names it in YouTube\'s progress bar preview', () => {
+    withKeepFixture(SPONSOR_AND_INTRO(), ({ feature, tooltip }) => {
+        const move = (x, onBar = true) => feature._onBarPointerMove({ clientX: x, target: { closest: () => (onBar ? {} : null) } });
+        move(250);
+        const [label] = tooltip.children;
+        assert.equal(label.className, 'ytkit-sb-tooltip-label');
+        assert.equal(label.textContent, 'Sponsor');
+        assert.equal(label.hidden, false);
+        move(550);
+        assert.equal(tooltip.children.length, 1, 'one label, reused');
+        assert.equal(label.textContent, 'Intro');
+        move(400);
+        assert.equal(label.hidden, true, 'hidden between segments');
+        move(250, false);
+        assert.equal(label.hidden, true, 'hidden off the bar');
+    });
+});
 
 test('clicking a segment on the progress bar plays it, and only that one', () => {
     withKeepFixture(SPONSOR_AND_INTRO(), ({ feature, announced, press, timeAfterCheck }) => {
