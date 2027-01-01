@@ -34,9 +34,15 @@ const {
 } = require('./capture-watch-mhtml.js');
 
 const WATCH_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
-// Lofi Girl's round-the-clock stream. If it's ever off air, live chat prints as
-// unproven; swap in any stream that's on air that day.
-const LIVE_VIDEO_ID = 'jfKfPfyJRdk';
+// A channel's /live page opens whatever it has on air, so this survives the
+// stream being restarted under a new video id (jfKfPfyJRdk went off air that way).
+const LIVE_CHANNEL_URL = 'https://www.youtube.com/@LofiGirl/live';
+// The chat popout needs the id the /live page resolved to.
+const LIVE_CHAT_URL = `(() => {
+    const id = new URL(location.href).searchParams.get('v')
+        || document.querySelector('ytd-watch-flexy')?.getAttribute('video-id');
+    return id ? 'https://www.youtube.com/live_chat?v=' + encodeURIComponent(id) : null;
+})()`;
 
 // The settings menu only builds its items once it has been opened.
 const OPEN_SETTINGS = `(async () => {
@@ -91,8 +97,8 @@ const STOPS = [
     { name: 'dialog', action: OPEN_DIALOG },
     // The watch page holds the chat frame; the chat itself lives in its iframe,
     // so the popout is where the chat renderers can be counted.
-    { name: 'live watch', url: `https://www.youtube.com/watch?v=${LIVE_VIDEO_ID}` },
-    { name: 'live chat', url: `https://www.youtube.com/live_chat?v=${LIVE_VIDEO_ID}` },
+    { name: 'live watch', url: LIVE_CHANNEL_URL },
+    { name: 'live chat', urlFrom: LIVE_CHAT_URL },
 ];
 
 function parseArgs(argv) {
@@ -190,8 +196,13 @@ async function probe(opts) {
         // Below about 1312 pixels YouTube never builds the full guide.
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1500, height: 1000, deviceScaleFactor: 1, mobile: false });
         for (const stop of STOPS) {
-            if (stop.url) {
-                await cdp.send('Page.navigate', { url: stop.url });
+            const url = stop.url || (stop.urlFrom ? await evaluate(cdp, stop.urlFrom) : null);
+            if (stop.urlFrom && !url) {
+                console.log(`[probe] skipped ${stop.name}: the page before it gave no address`);
+                continue;
+            }
+            if (url) {
+                await cdp.send('Page.navigate', { url });
                 await sleep(5000);
                 await evaluate(cdp, 'window.scrollTo(0, 1600)');
                 await sleep(1500);
