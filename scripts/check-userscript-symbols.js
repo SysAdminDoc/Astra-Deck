@@ -54,6 +54,8 @@ const GUARDED = Object.freeze({
         'runtime.connectNative': 'background.js checks ext.runtime?.connectNative first; the companion is reached over HTTP instead',
         'storage.sync': 'background.js reads ext.storage?.sync; with no sync area, settings sync stays off',
         'cookies.getAllCookieStores': 'background.js checks typeof first; the userscript has no cookie handoff, and without the lookup only a regular tab reads the default store',
+        'permissions.addHostAccessRequest': 'background.js checks typeof before both uses; a userscript manager grants its @match hosts up front, so there is no site access to ask for',
+        'tabs.onUpdated': 'background.js only reads it behind the addHostAccessRequest typeof check and then tests addListener, so the userscript never reaches it',
     }),
 });
 

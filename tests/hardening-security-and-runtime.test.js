@@ -656,8 +656,15 @@ test('sponsorBlock stale cache markers are category-filtered and annotated', () 
         'Cached segments from disabled categories must not render markers');
     assert.match(renderBody, /bar\.dataset\.ytkitCacheSource\s*=\s*'stale'/,
         'Stale markers must expose their cache source for diagnostics and CSS');
-    assert.match(renderBody, /cached at/,
-        'Stale marker tooltip must include the cached-at timestamp microcopy');
+    // The marker is pointer-events:none, so the cached-at note goes in the
+    // progress bar's hover label instead of a title that never showed.
+    const labelStart = block.search(/\n\s+_showHoverLabel\(seg\)\s*\{/);
+    assert.ok(labelStart > -1, '_showHoverLabel must exist');
+    const labelBody = block.slice(labelStart, block.indexOf('\n\n', labelStart + 1));
+    assert.match(labelBody, /seg\._ytkitCacheSource === 'stale'/,
+        'Stale segments must get their own hover text');
+    assert.match(labelBody, /cached at/,
+        'Stale segment hover text must include the cached-at timestamp microcopy');
 });
 
 // ── v3.17.0 Perf Pass: scoped mutation rule helper ──
@@ -1544,6 +1551,15 @@ test('storageQuotaLRU sweeps real note/bookmark/watch stores, not the timestampB
 // a named helper so the contract is explicit, parity across sites is
 // testable, and the Python downloader's defensive parsing
 // (test_astra_downloader.py:333+) has a documented JS counterpart.
+// A monolith feature's source, from its id to the next feature's id at the
+// same depth. A fixed-length slice stopped short once bulkCardActions grew.
+function featureSlice(id) {
+    const start = ytkitSource.indexOf(`id: '${id}'`);
+    assert.ok(start > -1, `${id} must exist`);
+    const end = ytkitSource.indexOf("\n            id: '", start + 1);
+    return ytkitSource.slice(start, end > start ? end : undefined);
+}
+
 function extractNormalizeFn(source, label) {
     const startIdx = source.indexOf('function normalizeCookieExpiry');
     assert.ok(startIdx > -1, `${label}: normalizeCookieExpiry must be defined`);
@@ -3546,8 +3562,7 @@ test('bulkCardActions delegates hide/allow to videoHider rather than duplicating
 });
 
 test('bulkCardActions destroy() removes its toggle button, action bar, and document click listener', () => {
-    const start = ytkitSource.indexOf("id: 'bulkCardActions'");
-    const block = ytkitSource.slice(start, start + 28000);
+    const block = featureSlice('bulkCardActions');
     const destroyIdx = block.indexOf('destroy()');
     assert.ok(destroyIdx > -1, 'bulkCardActions must define destroy()');
     const destroyBlock = block.slice(destroyIdx, destroyIdx + 1500);
@@ -3589,8 +3604,7 @@ test('settings overlay rendered smoke exists, is wired, and fails on the audited
 });
 
 test('bulkCardActions scrub sessions are bounded, paced, logged locally, and undoable', () => {
-    const start = ytkitSource.indexOf("id: 'bulkCardActions'");
-    const block = ytkitSource.slice(start, start + 28000);
+    const block = featureSlice('bulkCardActions');
 
     // Bounded: a session never fires more native clicks than the cap.
     assert.match(block, /_SCRUB_CAP: 25/, 'scrub sessions must be capped per run');
