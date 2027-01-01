@@ -1073,8 +1073,23 @@ async function waitForWellbeingPrompt(tab, ctx, kind, timeoutMs) {
 // while it's still open. Leave it first.
 async function reopenWatch(tab, ctx, patch) {
     await tab.navigate('about:blank');
-    await patchSettings(ctx.background, patch);
+    // Leaving isn't always enough: the old page's last save can still land a
+    // moment after it's gone (the break pass once reopened on the hard-mode
+    // cap). Write until a read a moment later still shows the patch.
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+        await patchSettings(ctx.background, patch);
+        await sleep(750);
+        if (await settingsMatch(ctx.background, patch)) break;
+    }
     await tab.navigate(`https://www.youtube.com/watch?v=${WELLBEING_VIDEO}`);
+}
+
+async function settingsMatch(backgroundClient, patch) {
+    return evaluate(backgroundClient, `chrome.storage.local.get('ytSuiteSettings').then((result) => {
+        const stored = result.ytSuiteSettings || {};
+        const patch = ${JSON.stringify(patch)};
+        return Object.keys(patch).every((key) => JSON.stringify(stored[key]) === JSON.stringify(patch[key]));
+    })`, CDP_CALL_MS).catch(() => false);
 }
 
 async function captureWellbeing(tab, ctx, surface) {
