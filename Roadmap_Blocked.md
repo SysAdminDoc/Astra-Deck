@@ -36,12 +36,12 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
 ## P0: Channel promotion needs a human at a screen reader (verified 2026-09-14, again 2026-09-28 and 2026-09-29)
 
 - [ ] P0: Make release currency a blocking gate and promote the current release
-  Why: every active channel in `release-channels.json` still serves 4.82.0 while GitHub's Latest is v4.115.0. `npm run check` reports the lag as a notice rather than a failure.
+  Why: every active channel in `release-channels.json` still serves 4.82.0 while GitHub's Latest is v4.120.1. `npm run check` reports the lag as a notice rather than a failure.
   Touches: `scripts/run-checks.js`, `release-channels.json`, `CHANGELOG.md`.
   Acceptance: `npm run check` fails while any channel trails the newest tag; the GitHub-full and userscript channels are promoted to the current version with digests verified by `npm run release:channels`. Store channels stay governed by the submission items below.
   Complexity: M
-  History: v4.89.0 (2026-09-14), v4.92.1, v4.93.0, v4.94.0, v4.96.0 and the v4.110.x line were all published with every digest matching, and each time `release:readiness` failed only on `screen-reader-evidence`. Userscript installs update through `@updateURL` on main regardless, so the lag only affects the channel feeds.
-  Blocker: `scripts/release-channels.js promote` refuses while `promotionEligible` is false, and the chain is `release:health` -> `artifact-readiness` -> `release:readiness` -> `screen-reader-evidence` FAIL because `docs/screen-reader-evidence.json` doesn't exist. Making the gate blocking before that would turn `npm run check` permanently red. Retested 2026-12-31: the evidence file still doesn't exist, every channel is on 4.82.0, and Latest is v4.115.0.
+  History: v4.89.0 (2026-09-14), v4.92.1, v4.93.0, v4.94.0, v4.96.0, the v4.110.x line, v4.115.0 and v4.120.1 were all published with every digest matching, and each time `release:readiness` failed only on `screen-reader-evidence`. Userscript installs update through `@updateURL` on main regardless, so the lag only affects the channel feeds.
+  Blocker: `scripts/release-channels.js promote` refuses while `promotionEligible` is false, and the chain is `release:health` -> `artifact-readiness` -> `release:readiness` -> `screen-reader-evidence` FAIL because `docs/screen-reader-evidence.json` doesn't exist. Making the gate blocking before that would turn `npm run check` permanently red. Retested 2027-01-01 at the v4.120.1 release: the evidence file still doesn't exist, every channel is on 4.82.0, and readiness and health failed only on `screen-reader-evidence`.
   Order once the evidence exists: `npm run release:prepare:no-crx`, `npm run release:health`, `npm run release:promote`, then add `--require-release-current` to the `versions` gate in `scripts/run-checks.js` and confirm `npm run check` is green.
   Recommendation: Matt runs the NVDA checklist once before the next release (the screen-reader entry below), because that single record unblocks this entry and that one together. Fallback: keep releasing as now. Users still get updates through `@updateURL`, and only the channel feeds lag.
 
@@ -147,11 +147,3 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
   Complexity: L
   Blocker: whether a panel-CSS port of that size is worth the regression risk is a product call. Retested 2026-12-24: the measurement still stands, and no decision is recorded.
   Recommendation: don't port, and close this entry, because moving 1,544 working declarations changes nothing a user can see and only adds regression risk. Fallback: port the one sheet involved if a real panel bug ever traces back to a legacy rule.
-
-## P0: Waiting on owner release decision (2026-12-21, raised 2026-12-31)
-
-- [ ] P0: Publish a GitHub Release past `v4.115.0` (2026-12-24)
-  Why: self-hosted ZIP installs get v4.115.0 as Latest, and its toolbar popup opens as an empty speck about 25 pixels across on current Chrome and Brave. 4.115.1 fixed that on 2026-12-26, and tags v4.115.1, v4.115.2 and v4.116.0 (21 commits) have no release: Comment Timestamps on the Progress Bar, Speed Through Silence, Vocal Remover, Load Subtitle File, Redirect Shorts without a reload and the closable diagnostics panel, among others. ZIP installs have no update notice (the P2 in `ROADMAP.md`), so nobody on 4.115.0 hears about the fix.
-  Blocker: a tag, a bump or a GitHub Release needs Matt's word (and `ytkit.pem` if CRX artifacts are wanted, `--no-crx` otherwise). Retested 2026-12-31: Latest is v4.115.0, published 2026-12-24 with 15 assets.
-  Recommendation: publish v4.116.0 now with `npm run release:prepare:no-crx`, because the Latest release's popup doesn't open on the two browsers most users have, and every day it stays Latest more people install a broken copy. Risk: the signed-in fixes ship without the throwaway-account check, same as every release so far. Fallback: publish v4.115.2 alone if 4.116.0's new switches need another look first, since it carries the popup fix.
-  Acceptance: `npm run release:prepare` passes, the tagged release is Latest with verified SHA-256 digests, and the `YTKit.user.js` `@require` pins resolve over jsDelivr.
