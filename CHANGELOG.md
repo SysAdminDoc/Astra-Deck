@@ -16,7 +16,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - The popup scrolled sideways at 200% zoom or in a narrow window, because the fix that got the toolbar popup opening again only let it shrink down to 320 pixels wide. It follows the window down to 200 pixels now.
 - The download size next to each quality now gets its "~" when Astra Downloader says the size is only an estimate. Sizes the Downloader estimated used to look exact.
 - Turning the built-in ad rules back on from the ad-blocker warning card could fail if another YouTube tab loaded at the same moment. The rules stayed off until the next page load. Pausing them had the same problem the other way around.
-- Hovering a SponsorBlock segment on the progress bar now shows its category, with a color swatch, in YouTube's own preview above the bar. Cached segments say when they were cached, and the label has a shadow so it stays readable over bright frames. The old hover text never appeared because the markers let the mouse pass through to the bar.
+- Hovering a SponsorBlock segment on the progress bar now shows its category, with a color swatch, in YouTube's own preview above the bar. Cached segments say when they were cached, and the label sits on a dark pill so it stays readable over bright frames. The old hover text never appeared because the markers let the mouse pass through to the bar.
 
 ## [4.120.0] (2026-12-31)
 

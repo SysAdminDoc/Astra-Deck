@@ -1140,14 +1140,21 @@
                 this._initialized = true;
                 this._styleEl = injectStyle(`
                     .ytkit-sb-segment { border-radius: 0; }
+                    /* The preview frame behind it can be white, so the label carries its
+                       own dark ground, like YouTube's time pill under the preview. */
                     .ytkit-sb-tooltip-label {
                         display: flex;
                         align-items: center;
                         justify-content: center;
                         gap: 6px;
+                        width: max-content;
+                        margin: 2px auto 0;
+                        padding: 2px 8px;
+                        border-radius: 4px;
+                        background: rgba(0, 0, 0, 0.75);
+                        color: #fff;
                         font-weight: 500;
                         white-space: nowrap;
-                        text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
                     }
                     .ytkit-sb-tooltip-label[hidden] { display: none; }
                     .ytkit-sb-tooltip-label::before {
