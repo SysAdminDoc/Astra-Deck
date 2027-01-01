@@ -8,9 +8,11 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ### Added
 - RSS Feed Link now puts a second link next to the first, RSS, no Shorts, which subscribes to the channel's videos without its Shorts. Your feed reader won't fill up with Shorts you'd have to mark as read by hand.
+- Comment Draft tells you when Edge has marked the draft as AI-written. Edge hides a string of invisible characters in text from its built-in model, and that mark goes into the comment with the draft, so the status line now says so when the draft carries it.
 
 ### Fixed
 - The side panel's storage card no longer reads and measures everything you have stored each time something saves while the panel is open. Browsers that can count keys and bytes on their own (Chrome 130 and later) now read just the settings and hidden-video lists it shows, and a burst of saves redraws the card once a second at most.
+- The on-device video chat now asks the built-in model for its answer in a fixed JSON shape, so it comes back usable instead of costing you the question. Edge also leaves its invisible AI mark off answers made this way. When the mark does turn up, in a browser that can't hold to the shape or in a summary, it no longer breaks the answer or the timestamps it links to.
 
 ### Changed
 - The build can now make the Firefox package for a listed addons.mozilla.org upload. Run it with `--amo-listed` (or `ASTRA_AMO_LISTED=1`) and it adds `astra-deck-store-safe-firefox-amo-v*.zip`, which leaves out the self-hosted update URL as Mozilla asks. Builds without the flag don't change.

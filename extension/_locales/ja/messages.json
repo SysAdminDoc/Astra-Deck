@@ -789,6 +789,9 @@
   "commentDraftReady": {
     "message": "下書きができました。投稿する前に読み直してください。"
   },
+  "commentDraftReadyMarked": {
+    "message": "下書きができました。Edge がこの文章に AI が書いたことを示す見えない印を入れており、その印はコメントに残ります。投稿する前に読み直してください。"
+  },
   "commentDraftStop": {
     "message": "停止"
   },

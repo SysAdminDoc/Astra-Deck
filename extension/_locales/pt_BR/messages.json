@@ -789,6 +789,9 @@
   "commentDraftReady": {
     "message": "Rascunho pronto. Leia antes de publicar."
   },
+  "commentDraftReadyMarked": {
+    "message": "Rascunho pronto. O Edge escondeu nele uma marca dizendo que uma IA o escreveu, e a marca fica no comentário. Leia antes de publicar."
+  },
   "commentDraftStop": {
     "message": "Parar"
   },

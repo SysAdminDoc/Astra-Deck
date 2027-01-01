@@ -789,6 +789,9 @@
   "commentDraftReady": {
     "message": "المسودة جاهزة. اقرأها قبل نشرها."
   },
+  "commentDraftReadyMarked": {
+    "message": "المسودة جاهزة. أخفى Edge فيها علامة تقول إن ذكاءً اصطناعيًا كتبها، وتبقى العلامة في التعليق. اقرأها قبل نشرها."
+  },
   "commentDraftStop": {
     "message": "إيقاف"
   },

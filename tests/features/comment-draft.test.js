@@ -110,6 +110,16 @@ test('Draft sits beside the emoji button and never presses YouTube\'s own', asyn
     assert.match(seen.prompt, /Brake job in the driveway/);
 });
 
+test('a draft carrying Edge\'s AI mark keeps it and says so', async () => {
+    const mark = String.fromCharCode(0x200b, 0x034f, 0x2060, 0x200b);
+    const page = setup({ localAi: onDevice(`The caliper tip${mark} saved my rotor.`) });
+    page.editor.textContent = 'caliper tip good, saved rotor';
+    await press(page.state.draft);
+    assert.equal(page.editor.textContent, `The caliper tip${mark} saved my rotor.`);
+    assert.match(page.status(), /Edge hid a mark in it that says an AI wrote it/);
+    assert.match(page.status(), /Read it over before you post it/);
+});
+
 test('an empty box asks for words and starts no model', async () => {
     const seen = {};
     const page = setup({ localAi: onDevice('Great video!', seen), provider: () => 'Great video!' });

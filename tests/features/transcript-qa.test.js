@@ -372,6 +372,34 @@ test('Transcript Q&A hands the on-device model its rules in the form Chrome read
     assert.match(created[0].initialPrompts[0].content, /only from the supplied cue chunks/);
 });
 
+test('the on-device chat asks for its JSON by schema, and a model that can\'t follow one still answers', async () => {
+    const asked = [];
+    const mark = String.fromCharCode(0x200b, 0x034f, 0x2060, 0x200b);
+    const fixture = makeFeature({
+        localAi: {
+            has: (kind) => kind === 'prompt',
+            availability: async () => 'available',
+            create: async () => ({
+                prompt: async (_prompt, options = {}) => {
+                    asked.push(options);
+                    if (options.responseConstraint) throw Object.assign(new Error('no schemas here'), { name: 'NotSupportedError' });
+                    return `${mark}{"notFound":false,"claims":[{"text":"The central finding is supported.","citations":["C00${mark}02"]}]}`;
+                },
+                destroy() {}
+            })
+        }
+    });
+    fixture.feature._openQaPanel();
+    await settle();
+    fixture.feature._input.value = 'What is the central finding?';
+    await fixture.feature._askQuestion();
+
+    assert.equal(asked.length, 2, fixture.logs.join('\n'));
+    assert.deepEqual(asked[0].responseConstraint.required, ['notFound', 'claims']);
+    assert.equal(asked[1].responseConstraint, undefined);
+    assert.equal(byClass(fixture.feature._dialog, 'ytkit-ai-qa-citation')[0].textContent, '1:05');
+});
+
 test('Transcript Q&A uses the configured provider only after its existing grant gate', async () => {
     let localCreateCalls = 0;
     const fixture = makeFeature({

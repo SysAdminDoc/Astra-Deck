@@ -794,6 +794,9 @@
   "commentDraftReady": {
     "message": "Draft ready. Read it over before you post it."
   },
+  "commentDraftReadyMarked": {
+    "message": "Draft ready. Edge hid a mark in it that says an AI wrote it, and the mark stays in the comment. Read it over before you post it."
+  },
   "commentDraftStop": {
     "message": "Stop"
   },

@@ -110,8 +110,43 @@
         return error;
     }
 
+    // Edge 158 marks Prompt API text as AI-written with U+200B U+034F U+2060 U+200B
+    // and doesn't say where it lands. Between JSON tokens it breaks the parse and
+    // inside a cue ID it breaks the match, so it goes from both. Claim prose keeps it.
+    const AI_MARK_CHARS = String.fromCharCode(0x200b, 0x034f, 0x2060);
+    const AI_MARK_FOUND = new RegExp(`[${AI_MARK_CHARS}]`);
+    const AI_MARK_ALL = new RegExp(`[${AI_MARK_CHARS}]`, 'g');
+
+    function cueIdFrom(value) {
+        return String(value || '').replace(AI_MARK_ALL, '').trim().toUpperCase();
+    }
+
+    // Outside string literals only. Whatever comes before the first brace is
+    // thrown away by the parse anyway, so it can't open a string.
+    function dropAiMarkBetweenTokens(text) {
+        if (!AI_MARK_FOUND.test(text)) return text;
+        const start = text.indexOf('{');
+        if (start < 0) return text.replace(AI_MARK_ALL, '');
+        let out = text.slice(0, start).replace(AI_MARK_ALL, '');
+        let kept = start;
+        let inString = false;
+        for (let i = start; i < text.length; i += 1) {
+            const ch = text[i];
+            if (inString) {
+                if (ch === '\\') i += 1;
+                else if (ch === '"') inString = false;
+            } else if (ch === '"') {
+                inString = true;
+            } else if (AI_MARK_CHARS.includes(ch)) {
+                out += text.slice(kept, i);
+                kept = i + 1;
+            }
+        }
+        return out + text.slice(kept);
+    }
+
     function extractJsonObject(value) {
-        const text = String(value || '').trim().slice(0, 2_000_000);
+        const text = dropAiMarkBetweenTokens(String(value || '').slice(0, 2_000_000)).trim();
         const unfenced = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
         const start = unfenced.indexOf('{');
         const end = unfenced.lastIndexOf('}');
@@ -132,7 +167,7 @@
             const seen = new Set();
             const valid = [];
             for (const id of Array.isArray(raw) ? raw : []) {
-                const normalized = String(id || '').trim().toUpperCase();
+                const normalized = cueIdFrom(id);
                 if (!validIds.has(normalized)) {
                     if (normalized) invalidCitationCount += 1;
                     continue;
@@ -474,6 +509,32 @@
         ].join('\n');
     }
 
+    // The shape buildQaPrompt asks for, handed to the Prompt API as its
+    // responseConstraint so an on-device answer can't come back in another one.
+    function qaResponseSchema() {
+        return {
+            type: 'object',
+            properties: {
+                notFound: { type: 'boolean' },
+                claims: {
+                    type: 'array',
+                    maxItems: MAX_QA_CLAIMS,
+                    items: {
+                        type: 'object',
+                        properties: {
+                            text: { type: 'string' },
+                            citations: { type: 'array', maxItems: 8, items: { type: 'string' } }
+                        },
+                        required: ['text', 'citations'],
+                        additionalProperties: false
+                    }
+                }
+            },
+            required: ['notFound', 'claims'],
+            additionalProperties: false
+        };
+    }
+
     function parseQaResponse(value, cues) {
         let payload;
         try { payload = extractJsonObject(value); }
@@ -490,7 +551,7 @@
                 const seen = new Set();
                 const citations = [];
                 for (const rawId of Array.isArray(claim?.citations) ? claim.citations : []) {
-                    const id = String(rawId || '').trim().toUpperCase();
+                    const id = cueIdFrom(rawId);
                     if (!validIds.has(id)) {
                         if (id) invalidCitationCount += 1;
                     } else if (!seen.has(id) && citations.length < 8) {
@@ -965,6 +1026,7 @@
         findQaConversation,
         parseQaResponse,
         parseSummaryResponse,
+        qaResponseSchema,
         prepareCues,
         prepareQaTranscript,
         qaConversationId,

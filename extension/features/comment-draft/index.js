@@ -43,6 +43,14 @@
         return text.slice(0, MAX_DRAFT_CHARS);
     }
 
+    // Edge 158 writes U+200B U+034F U+2060 U+200B into Prompt API text to mark it
+    // as AI-written. The mark stays, and the writer is told it's there.
+    const EDGE_AI_MARK = String.fromCharCode(0x200b, 0x034f, 0x2060, 0x200b);
+
+    function carriesEdgeAiMark(text) {
+        return String(text || '').includes(EDGE_AI_MARK);
+    }
+
     function createCommentDraftFeature(deps = {}) {
         const {
             PageTypes = { WATCH: 'watch' },
@@ -242,7 +250,9 @@
                     this._writeWords(editor, lead + draft);
                     state.after = this._readText(editor);
                     state.undo.hidden = false;
-                    this._setStatus(state, t('commentDraftReady', 'Draft ready. Read it over before you post it.'));
+                    this._setStatus(state, carriesEdgeAiMark(draft)
+                        ? t('commentDraftReadyMarked', 'Draft ready. Edge hid a mark in it that says an AI wrote it, and the mark stays in the comment. Read it over before you post it.')
+                        : t('commentDraftReady', 'Draft ready. Read it over before you post it.'));
                 } catch (error) {
                     if (controller.signal.aborted) {
                         this._setStatus(state, '');

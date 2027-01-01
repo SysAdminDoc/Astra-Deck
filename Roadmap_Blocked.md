@@ -54,6 +54,15 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
   Blocker: an observation nobody made isn't evidence, and NVDA needs an interactive desktop, while every UI check on this machine has to stay off Matt's screen. Retested 2026-12-24: no evidence file.
   Recommendation: Matt does one 30 minute NVDA pass with the template open, because nothing else can produce this record and it also unblocks channel promotion above. Fallback: keep the gate failing honestly. Don't fake or skip it.
 
+## P2: Needs Edge's on-device model downloaded (2027-01-01)
+
+- [ ] P2: Record what Edge 158's AI mark looks like in a Comment Draft and a chat answer
+  Why: Comment Draft's notice and the chat's mark handling were built from Microsoft's description of the mark (U+200B U+034F U+2060 U+200B) and tested against that sequence. Nobody has seen where Edge actually puts it in a real answer.
+  Touches: nothing unless the run disagrees. `extension/features/comment-draft/index.js` (`EDGE_AI_MARK`) and `extension/core/ai-summary-artifacts.js` (`dropAiMarkBetweenTokens`, `cueIdFrom`) if it does.
+  Acceptance: on Edge 158 with the built-in model ready, one Comment Draft and one on-device chat question are run. The inserted comment text is read back code point by code point, and the note records where the mark sat, that the draft's status named it, and that the chat's schema answer came back without it.
+  Blocker: this PC's Edge has never downloaded its on-device model, which is a download of several GB plus GPU inference, and the 2027-01-01 memory budget was 4.3 GB with the guard reading low.
+  Recommendation: run it the next time the machine has 8 GB free, in a throwaway Edge profile driven by Playwright's msedge channel, because the model download and inference stay on this PC and nothing gets posted. Fallback: the tests cover the documented sequence, and a mark elsewhere would only leave the Comment Draft notice unshown.
+
 ## P1: Release signing, awaiting the maintainer's key (2026-08-21)
 
 - [ ] P1: Publish the release signing key so `SHA256SUMS` carries a verifiable signature

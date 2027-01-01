@@ -789,6 +789,9 @@
   "commentDraftReady": {
     "message": "Entwurf fertig. Lies ihn durch, bevor du ihn veröffentlichst."
   },
+  "commentDraftReadyMarked": {
+    "message": "Entwurf fertig. Edge hat eine unsichtbare Markierung eingefügt, die ihn als KI-Text kennzeichnet, und sie bleibt im Kommentar. Lies ihn durch, bevor du ihn veröffentlichst."
+  },
   "commentDraftStop": {
     "message": "Stopp"
   },

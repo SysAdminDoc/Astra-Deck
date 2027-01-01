@@ -789,6 +789,9 @@
   "commentDraftReady": {
     "message": "Bozza pronta. Rileggila prima di pubblicarla."
   },
+  "commentDraftReadyMarked": {
+    "message": "Bozza pronta. Edge ci ha nascosto un segno che dice che l'ha scritta un'IA, e il segno resta nel commento. Rileggila prima di pubblicarla."
+  },
   "commentDraftStop": {
     "message": "Ferma"
   },

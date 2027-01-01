@@ -789,6 +789,9 @@
   "commentDraftReady": {
     "message": "Brouillon prêt. Relisez-le avant de le publier."
   },
+  "commentDraftReadyMarked": {
+    "message": "Brouillon prêt. Edge y a caché une marque indiquant qu'une IA l'a écrit, et cette marque reste dans le commentaire. Relisez-le avant de le publier."
+  },
   "commentDraftStop": {
     "message": "Arrêter"
   },

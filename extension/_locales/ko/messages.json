@@ -789,6 +789,9 @@
   "commentDraftReady": {
     "message": "초안이 준비되었습니다. 게시하기 전에 읽어 보세요."
   },
+  "commentDraftReadyMarked": {
+    "message": "초안이 준비되었습니다. Edge가 AI가 쓴 글이라는 보이지 않는 표시를 넣었고, 이 표시는 댓글에 그대로 남습니다. 게시하기 전에 읽어 보세요."
+  },
   "commentDraftStop": {
     "message": "중지"
   },

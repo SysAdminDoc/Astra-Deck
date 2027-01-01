@@ -35936,16 +35936,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const sizes = [32000, 16000, 8000];
                 let forgot = false;
                 let refusal = null;
+                // Chrome 137+ holds the answer to this shape, and Edge leaves its AI
+                // watermark off an answer made this way. Older browsers ignore it.
+                let schema = service.qaResponseSchema?.() || null;
                 while (sizes.length) {
                     const session = await this._getSession(identity, signal);
                     if (forgot) this._chatFull = true;
                     const { context, prompt } = build(this._answerLanguage, sizes[0]);
                     try {
-                        const response = await session.prompt(prompt, { signal });
+                        const response = await session.prompt(prompt, schema ? { signal, responseConstraint: schema } : { signal });
                         this._sessionQuestions += 1;
                         return { context, response };
                     } catch (error) {
                         if (signal.aborted) throw error;
+                        // A model that can't hold to a schema still reads the one in the prompt.
+                        if (error?.name === 'NotSupportedError' && schema) {
+                            schema = null;
+                            continue;
+                        }
                         if (error?.name === 'NotSupportedError') throw this._localAiError('LOCAL_AI_LANGUAGE', error);
                         if (error?.name !== 'QuotaExceededError') throw error;
                         refusal = error;

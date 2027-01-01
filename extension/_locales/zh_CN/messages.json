@@ -789,6 +789,9 @@
   "commentDraftReady": {
     "message": "草稿已写好。发布前请先读一遍。"
   },
+  "commentDraftReadyMarked": {
+    "message": "草稿已写好。Edge 在其中加了一个看不见的标记，表明它由 AI 撰写，这个标记会留在评论里。发布前请先读一遍。"
+  },
   "commentDraftStop": {
     "message": "停止"
   },

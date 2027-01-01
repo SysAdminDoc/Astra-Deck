@@ -197,6 +197,29 @@ test('Transcript Q&A accepts only citation-backed claims', () => {
     assert.equal(artifacts.parseQaResponse('{"notFound":true,"claims":[]}', context.cues).notFound, true);
 });
 
+test('Edge\'s AI mark comes out of cue IDs and from between JSON tokens, and prose keeps it', () => {
+    const mark = String.fromCharCode(0x200b, 0x034f, 0x2060, 0x200b);
+    const claim = `The central${mark} finding is supported.`;
+    const prepared = artifacts.prepareCues(segments);
+    const summary = artifacts.parseSummaryResponse(
+        `${mark}{"summary":"An overview.",${mark}"bullets":[{"text":${JSON.stringify(claim)},"citations":["C00${mark}02"]}]}${mark}`,
+        prepared.cues);
+    assert.deepEqual(summary.bullets[0].citations, ['C0002']);
+    assert.equal(summary.bullets[0].text, claim);
+    assert.equal(summary.invalidCitationCount, 0);
+
+    const context = artifacts.selectQaContext(artifacts.prepareQaTranscript(segments), 'What is the central finding?');
+    const qa = artifacts.parseQaResponse(
+        `\`\`\`json\n{${mark}"notFound":false,"claims":[{"text":${JSON.stringify(claim)},"citations":["${mark}C0002"]}]${mark}}\n\`\`\`${mark}`,
+        context.cues);
+    assert.deepEqual(qa.claims, [{ text: claim, citations: ['C0002'] }]);
+
+    const schema = artifacts.qaResponseSchema();
+    assert.deepEqual(schema.required, ['notFound', 'claims']);
+    assert.deepEqual(schema.properties.claims.items.required, ['text', 'citations']);
+    assert.notEqual(artifacts.qaResponseSchema(), schema, 'each prompt gets its own copy');
+});
+
 test('Transcript Q&A conversations reopen only on an exact provenance identity', () => {
     const identity = {
         videoId: 'abc123DEF45',

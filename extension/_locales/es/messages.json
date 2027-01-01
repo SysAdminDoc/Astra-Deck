@@ -789,6 +789,9 @@
   "commentDraftReady": {
     "message": "Borrador listo. Léelo antes de publicarlo."
   },
+  "commentDraftReadyMarked": {
+    "message": "Borrador listo. Edge ocultó en él una marca que dice que lo escribió una IA, y la marca se queda en el comentario. Léelo antes de publicarlo."
+  },
   "commentDraftStop": {
     "message": "Detener"
   },
