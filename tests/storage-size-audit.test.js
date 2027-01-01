@@ -41,10 +41,11 @@ test('safe-store profile payload fits current storage.sync quotas', () => {
     // Retiring Buffer / Preload drops its toggle, target and their two
     // allowlist entries: -126 bytes.
     // The opt-in look (#52) flips 18 defaults and adds two presets: +15 bytes.
-    assert.equal(assessment.totalBytes, 7050);
+    // Skip AI-Upscaled Tiers adds its toggle and two allowlist copies: +71.
+    assert.equal(assessment.totalBytes, 7121);
     assert.equal(assessment.itemCount, 1);
     assert.equal(assessment.largestItem.key, STORAGE_KEYS.settings);
-    assert.equal(assessment.largestItem.bytes, 7050);
+    assert.equal(assessment.largestItem.bytes, 7121);
     assert.ok(assessment.totalBytes < SYNC_QUOTA.totalBytes);
     assert.ok(assessment.largestItem.bytes < SYNC_QUOTA.bytesPerItem);
     assert.equal(assessment.ok, true);
@@ -162,7 +163,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Hide Comment GIFs, the Daily Limit Action, Comment Danmaku, Blur Instead
     // of Hide with its keyword list, the banner and backdrop toggles and the
     // release update notice add 188 between them.
-    assert.equal(assessment.totalBytes, 188110);
+    // Skip AI-Upscaled Tiers adds 49 (its default plus its sync-list entry).
+    assert.equal(assessment.totalBytes, 188159);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);
@@ -190,8 +192,8 @@ test('storage audit report handles arbitrary --file payloads without the built-i
 test('storage audit report records the sync decision', () => {
     const report = formatReport(buildAuditPayloads());
 
-    assert.match(report, /Safe-store profile sync candidate: viable \(6\.\d KB/);
-    assert.match(report, /Full UI preferences payload: not viable for sync \(16\.\d KB/);
+    assert.match(report, /Safe-store profile sync candidate: viable \(7\.\d KB/);
+    assert.match(report, /Full UI preferences payload: not viable for sync \(17\.\d KB/);
     assert.match(report, /Whole chrome\.storage\.local payload: not viable for sync \(18[0-9]\.\d KB/);
     assert.match(report, /Keep histories, caches, diagnostics, watch progress, and downloaded-state data local-only/);
 });

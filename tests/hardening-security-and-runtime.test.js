@@ -65,11 +65,15 @@ test('quality forcer uses MAIN-world setPlaybackQualityRange, not gear-menu DOM 
     // ISOLATED side: autoMaxResolution toggles a single attribute. The whole
     // _setQualityViaDOM / _temporarilyHideQualityPopup / settings-menu-click
     // path that caused the popup-flash bug must stay deleted.
+    const qualityModule = fs.readFileSync(
+        path.join(__dirname, '..', 'extension', 'features', 'auto-max-quality', 'index.js'), 'utf8');
+    assert.match(qualityModule, /const QUALITY_ATTR = 'data-ytkit-quality';/);
     assert.match(
-        ytkitSource,
-        /id:\s*'autoMaxResolution'[\s\S]{0,800}data-ytkit-quality/,
+        qualityModule,
+        /id:\s*'autoMaxResolution'[\s\S]{0,600}publishBridgeAttribute\(QUALITY_ATTR, 'on'\)/,
         'autoMaxResolution must set data-ytkit-quality on <html>'
     );
+    assert.match(ytkitSource, /createAutoMaxQualityFeatures\?\.\(/, 'ytkit.js must build the quality features from the module');
     assert.ok(
         !/_setQualityViaDOM|_temporarilyHideQualityPopup|ytkit-hide-quality-popup/.test(ytkitSource),
         'gear-menu DOM-click quality forcing must remain removed'

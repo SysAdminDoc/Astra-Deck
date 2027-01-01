@@ -2680,6 +2680,12 @@
   "feature_autoMaxResolution_name": {
     "message": "Immer beste Qualität"
   },
+  "feature_autoMaxSkipUpscaled_name": {
+    "message": "KI-hochskalierte Stufen überspringen"
+  },
+  "feature_autoMaxSkipUpscaled_desc": {
+    "message": "Lässt die Stufen aus, die YouTube mit KI aus einem Upload mit niedrigerer Auflösung hochskaliert (markiert als Super resolution), damit die beste Qualität der echte Upload ist"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, Auflösung, Videoqualität, höchste Qualität, unscharfes Video"
   },

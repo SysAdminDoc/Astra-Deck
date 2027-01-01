@@ -2680,6 +2680,12 @@
   "feature_autoMaxResolution_name": {
     "message": "أفضل جودة دائماً"
   },
+  "feature_autoMaxSkipUpscaled_name": {
+    "message": "تخطي الدقات المحسّنة بالذكاء الاصطناعي"
+  },
+  "feature_autoMaxSkipUpscaled_desc": {
+    "message": "يتجاهل الدقات التي يرفعها YouTube بالذكاء الاصطناعي من فيديو مرفوع بدقة أقل (المعلَّمة Super resolution)، فتكون أفضل جودة هي الفيديو الأصلي"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, الدقة, جودة الفيديو, أعلى جودة, فيديو غير واضح"
   },

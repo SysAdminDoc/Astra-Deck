@@ -2680,6 +2680,12 @@
   "feature_autoMaxResolution_name": {
     "message": "Sempre Melhor Qualidade"
   },
+  "feature_autoMaxSkipUpscaled_name": {
+    "message": "Pular qualidades ampliadas por IA"
+  },
+  "feature_autoMaxSkipUpscaled_desc": {
+    "message": "Deixa de fora as qualidades que o YouTube cria ampliando com IA um envio de resolução menor (marcadas como Super resolution), para que a melhor qualidade seja a do envio original"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, resolução, qualidade do vídeo, qualidade máxima, vídeo embaçado"
   },

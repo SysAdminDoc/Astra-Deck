@@ -2680,6 +2680,12 @@
   "feature_autoMaxResolution_name": {
     "message": "始终最佳画质"
   },
+  "feature_autoMaxSkipUpscaled_name": {
+    "message": "跳过 AI 超分辨率画质"
+  },
+  "feature_autoMaxSkipUpscaled_desc": {
+    "message": "排除 YouTube 用 AI 将较低分辨率上传放大得到的画质（标为 Super resolution），让最佳画质就是原始上传"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, 高清, 分辨率, 画质, 清晰度, 最高画质"
   },

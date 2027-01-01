@@ -45,8 +45,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Vocal Remover 541, Speed Through Silence 542, Hide Shorts Remix 543,
     // Update Notice for ZIP Installs 544, Hide Comment GIFs and Images 545,
     // Daily Limit Action 546, Comment Danmaku and its opacity 548,
-    // Blur Instead of Hide 549, Hide Channel Banner and Backdrop 550.
-    assert.equal(facts.schemaEntries, 551);
+    // Blur Instead of Hide 549, Hide Channel Banner and Backdrop 550,
+    // Skip AI-Upscaled Tiers 552.
+    assert.equal(facts.schemaEntries, 552);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -65,9 +66,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // profile-switch 144, 51, caption-timing 145, 52, followed-channels 146, 53,
     // channel-play-all 147, 54, and the on-demand foreign settings importer
     // 148, 55, and Comment Danmaku 149, 56. The shared Innertube signer
-    // (core/innertube-session.js) makes 150.
-    assert.equal(facts.runtimeModules, 150);
-    assert.equal(facts.featureModules.length, 56);
+    // (core/innertube-session.js) makes 150, and auto-max-quality 151, 57.
+    assert.equal(facts.runtimeModules, 151);
+    assert.equal(facts.featureModules.length, 57);
     // The Made With AI pair adds two (305), Classic Watch Layout two more (307),
     // Hide AI Chapters one (308). Retiring DeArrow Voting leaves 307, and
     // Sort by Length makes it 308, the channel exception list 309, and the two
@@ -82,8 +83,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // channels off Home 346, Play All on channel tabs 347, and comment
     // timestamps on the progress bar 348, Open Streams on Live Chat 349,
     // Vocal Remover 350 and Speed Through Silence 351, Load Subtitle File 352,
-    // Daily Limit Action 353, Comment Danmaku and its opacity 355.
-    assert.equal(facts.featureIds.length, 355);
+    // Daily Limit Action 353, Comment Danmaku and its opacity 355,
+    // Skip AI-Upscaled Tiers 356.
+    assert.equal(facts.featureIds.length, 356);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -103,7 +105,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`551` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`552` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

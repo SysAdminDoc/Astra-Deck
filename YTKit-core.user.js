@@ -1966,7 +1966,7 @@ __astraDeckRegistry["core/settings-visual-system.js"] = function (globalThis, se
 	}
 	const SETTINGS_CATEGORY_SECTIONS = Object.freeze({
 		'Video Player': [
-			{ labelKey: 'settingsSectionPlaybackQuality', fallback: 'Playback & quality', match: /^(persistentSpeed|codecSelector|autoMaxResolution|forceH264|forceStandardFps|musicVideoSpeedLock|pitchFollowsSpeed|qualityProfileMatrix|perChannelSpeed|fineSpeedControl|customSpeedButtons|speedIndicatorOverlay|speedThroughSilence)$/ },
+			{ labelKey: 'settingsSectionPlaybackQuality', fallback: 'Playback & quality', match: /^(persistentSpeed|codecSelector|autoMaxResolution|autoMaxSkipUpscaled|forceH264|forceStandardFps|musicVideoSpeedLock|pitchFollowsSpeed|qualityProfileMatrix|perChannelSpeed|fineSpeedControl|customSpeedButtons|speedIndicatorOverlay|speedThroughSilence)$/ },
 			{ labelKey: 'settingsSectionTransformDisplay', fallback: 'Transform & display', match: /^(videoRotation|videoFlip|videoZoom|videoVisualFilters|photosensitiveFlashProtection|cinemaAmbientGlow|fitPlayerToWindow|adaptiveLiveLayout|fullscreenScroll|fullscreenOnDoubleClick|autoTheaterMode|miniPlayerBar|popOutPlayer|disableMiniPlayer|hideVideoEndContent|hideJumpAheadButton|hiddenPlayerControlsManager|playbackStatsOverlay|pipButton|frameByFrameButtons|chapterJumpButtons|hideAirplayButton|videoLoopButton|abLoop|sleepTimer)$/ },
 			{ labelKey: 'settingsSectionAudio', fallback: 'Audio', match: /^(audio|volume|mono|disableLoudness|preferDescriptive|notifyAutoDubbed)/ },
 			{ labelKey: 'settingsSectionCaptureSubtitles', fallback: 'Capture & subtitles', match: /^(downloadScreenshotFormat|videoScreenshot|downloadSubtitlesWithScreenshot|subtitleStyling|dualLanguageSubtitles)$/ },
@@ -14833,6 +14833,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "quickLinkMenu", category: "nav", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "quickLinkItems", category: "nav", type: "string", maxLength: 4000, defaultValue: "History | /feed/history\nWatch Later | /playlist?list=WL\nPlaylists | /feed/library\nLiked Videos | /playlist?list=LL\nSubscriptions | /feed/subscriptions\nFor You Page | /", risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "autoMaxResolution", category: "quality-codec", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "autoMaxSkipUpscaled", category: "quality-codec", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.121.0" }),
 	Object.freeze({ key: "hideMerchShelf", category: "feed", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hideAiSummary", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hideAskAi", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
@@ -15163,7 +15164,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "safeStoreProfile", category: "privacy-profiles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "githubFullProfile", category: "privacy-profiles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "syncSafePrefs", category: "privacy-profiles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
-	Object.freeze({ key: "syncSafePrefsAllowlist", category: "privacy-profiles", type: "array", defaultValue: ["hideCreateButton","hideVoiceSearch","logoToSubscriptions","widenSearchBar","squareSearchBar","squareAvatars","subscriptionsGrid","homepageGridAlign","styledFilterChips","hideSidebar","uiStyle","compactLayout","thinScrollbar","watchPageRestyle","removeAllShorts","redirectShorts","disablePlayOnHover","fullWidthSubscriptions","hideRelatedVideos","expandVideoWidth","hideDescriptionRow","hideVideoEndContent","hideJumpAheadButton","videosPerRow","listFeedLayout","liveLatencyCatchup","liveLatencyTargetSeconds","liveLatencyMaxRate","autoMaxResolution","colorTheme","themeAccentColor","hideVideosFromHome","hideVideosKeywordFilter","hideVideosDurationFilter","hideVideosSubsLoadLimit","hideVideosSubsLoadThreshold","hideVideosRemoveHiddenCards","hideVideosShowFilterReason","hideVideosShowQuickHideButton","markWatchedVideos","hideVideosAllowChannelBlock","hideVideosChannelAllowlist","hideVideosRememberRestoredVideos","hideVideosScopeHome","hideVideosScopeSubscriptions","hideVideosScopeSearch","hideVideosScopeWatch","hideVideosScopeChannels","hideVideosScopeOther","hideVideosLowViewFilter","hideVideosLowViewThreshold","hideVideosSyntheticNarrationFilter","hideVideosLowSignalFilter","hideVideosLowSignalMinViews","hideVideosLowSignalMinAgeDays","hideVideosUploadCadenceFilter","hideVideosUploadCadencePerDay","hideVideosHideLive","hideVideosHideUpcoming","hidePlannedLivestreams","hideVideosHideMixes","hideVideosHidePlaylists","hideVideosHideMovies","hideVideosHideAutoDubbed","hideVideosWatchedRatio","sponsoredContentFilter","hiddenActionButtonsManager","hiddenActionButtons","hiddenPlayerControlsManager","hiddenPlayerControls","hiddenWatchElementsManager","hiddenWatchElements","sponsorBlock","sponsorBlockBaseUrl","sponsorBlockMirrorUrl","sbCat_sponsor","sbCat_intro","sbCat_outro","sbCat_selfpromo","sbCat_interaction","sbCat_music_offtopic","sbCat_preview","sbCat_filler","sbCat_poi_highlight","sbPerChannelProfiles"], risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "syncSafePrefsAllowlist", category: "privacy-profiles", type: "array", defaultValue: ["hideCreateButton","hideVoiceSearch","logoToSubscriptions","widenSearchBar","squareSearchBar","squareAvatars","subscriptionsGrid","homepageGridAlign","styledFilterChips","hideSidebar","uiStyle","compactLayout","thinScrollbar","watchPageRestyle","removeAllShorts","redirectShorts","disablePlayOnHover","fullWidthSubscriptions","hideRelatedVideos","expandVideoWidth","hideDescriptionRow","hideVideoEndContent","hideJumpAheadButton","videosPerRow","listFeedLayout","liveLatencyCatchup","liveLatencyTargetSeconds","liveLatencyMaxRate","autoMaxResolution","autoMaxSkipUpscaled","colorTheme","themeAccentColor","hideVideosFromHome","hideVideosKeywordFilter","hideVideosDurationFilter","hideVideosSubsLoadLimit","hideVideosSubsLoadThreshold","hideVideosRemoveHiddenCards","hideVideosShowFilterReason","hideVideosShowQuickHideButton","markWatchedVideos","hideVideosAllowChannelBlock","hideVideosChannelAllowlist","hideVideosRememberRestoredVideos","hideVideosScopeHome","hideVideosScopeSubscriptions","hideVideosScopeSearch","hideVideosScopeWatch","hideVideosScopeChannels","hideVideosScopeOther","hideVideosLowViewFilter","hideVideosLowViewThreshold","hideVideosSyntheticNarrationFilter","hideVideosLowSignalFilter","hideVideosLowSignalMinViews","hideVideosLowSignalMinAgeDays","hideVideosUploadCadenceFilter","hideVideosUploadCadencePerDay","hideVideosHideLive","hideVideosHideUpcoming","hidePlannedLivestreams","hideVideosHideMixes","hideVideosHidePlaylists","hideVideosHideMovies","hideVideosHideAutoDubbed","hideVideosWatchedRatio","sponsoredContentFilter","hiddenActionButtonsManager","hiddenActionButtons","hiddenPlayerControlsManager","hiddenPlayerControls","hiddenWatchElementsManager","hiddenWatchElements","sponsorBlock","sponsorBlockBaseUrl","sponsorBlockMirrorUrl","sbCat_sponsor","sbCat_intro","sbCat_outro","sbCat_selfpromo","sbCat_interaction","sbCat_music_offtopic","sbCat_preview","sbCat_filler","sbCat_poi_highlight","sbPerChannelProfiles"], risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "advancedLocalPredicate", category: "content-filter", type: "boolean", defaultValue: false, risk: "experimental", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "advancedLocalPredicateCode", category: "content-filter", type: "string", maxLength: 2000, defaultValue: "", risk: "experimental", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "commentDraft", category: "comments", type: "boolean", defaultValue: false, risk: "api", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
@@ -23164,7 +23165,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			doc.querySelectorAll('yt-live-chat-text-message-renderer').forEach((message) => {
 				const author = message.querySelector?.('#author-name')?.textContent?.toLowerCase() || '';
 				const text = message.querySelector?.('#message')?.textContent?.toLowerCase() || '';
-				const signature = `${settingsSignature}:${author.length}:${text.length}:${author}:${text.slice(0, 120)}`;
+				const signature = `${settingsSignature}:${author.length}:${text.length}:${author}:${text}`;
 				if (message.dataset?.ytkitChatFilterSignature === signature) return;
 				const reason = hideBots && /\bbot\b|bot$/.test(author)
 					? 'bot'
@@ -29903,13 +29904,101 @@ void 0;
 			return '';
 		} catch (e) { return ''; }
 	}
-	function pickBest(data) {
+	var SKIP_UPSCALED = false;
+	function xtagPairs(xtags) {
+		var pairs = [];
+		if (typeof xtags !== 'string' || !xtags || xtags.length > 1024) return pairs;
+		var raw;
+		try {
+			var b64 = xtags.replace(/-/g, '+').replace(/_/g, '/');
+			while (b64.length % 4) b64 += '=';
+			raw = atob(b64);
+		} catch (e) { return pairs; }
+		function field(s, i) {
+			var tag = s.charCodeAt(i);
+			if ((tag & 0x80) || (tag & 7) !== 2) return null;
+			var len = 0, shift = 0, j = i + 1, b;
+			do {
+				if (j >= s.length || shift > 14) return null;
+				b = s.charCodeAt(j++);
+				len |= (b & 0x7f) << shift;
+				shift += 7;
+			} while (b & 0x80);
+			return j + len > s.length ? null : [tag >> 3, s.slice(j, j + len), j + len];
+		}
+		for (var i = 0; i < raw.length;) {
+			var entry = field(raw, i);
+			if (!entry) break;
+			i = entry[2];
+			if (entry[0] !== 1) continue;
+			var key = '', value = '';
+			for (var k = 0; k < entry[1].length;) {
+				var part = field(entry[1], k);
+				if (!part) break;
+				k = part[2];
+				if (part[0] === 1) key = part[1];
+				else if (part[0] === 2) value = part[1];
+			}
+			pairs.push([key, value]);
+		}
+		return pairs;
+	}
+	function isUpscaledFormat(format) {
+		var xtags = format && format.xtags;
+		if (!xtags && format && typeof format.url === 'string') {
+			var m = /[?&]xtags=([^&]*)/.exec(format.url);
+			try { xtags = m ? decodeURIComponent(m[1]) : ''; } catch (e) { xtags = ''; }
+		}
+		var pairs = xtagPairs(xtags);
+		for (var i = 0; i < pairs.length; i++) {
+			if (pairs[i][0] === 'sr' && pairs[i][1] === '1') return true;
+		}
+		return false;
+	}
+	function upscaledFromFormats(p, data) {
+		var response = null;
+		try { response = p && typeof p.getPlayerResponse === 'function' ? p.getPlayerResponse() : null; }
+		catch (e) { response = null; }
+		var videoId = getVideoId();
+		if (!response || !response.videoDetails || !videoId || response.videoDetails.videoId !== videoId) return null;
+		var formats = response.streamingData && response.streamingData.adaptiveFormats;
+		if (!formats || !formats.length) return null;
+		var byHeight = {};
+		for (var d = 0; data && d < data.length; d++) {
+			var h = data[d] && parseInt(data[d].qualityLabel, 10);
+			if (h && data[d].quality && !byHeight[h]) byHeight[h] = data[d].quality;
+		}
+		var tagged = {}, plain = {};
+		for (var i = 0; i < formats.length; i++) {
+			var f = formats[i];
+			if (!f || (f.mimeType ? !/^video\//.test(f.mimeType) : !f.qualityLabel)) continue;
+			var q = f.quality || byHeight[parseInt(f.qualityLabel, 10) || f.height];
+			if (!q) continue;
+			if (isUpscaledFormat(f)) tagged[q] = true;
+			else plain[q] = true;
+		}
+		var out = {};
+		for (var key in tagged) if (!plain[key]) out[key] = true;
+		return out;
+	}
+	function upscaledQualities(p, data) {
+		if (!SKIP_UPSCALED) return null;
+		var fromFormats = upscaledFromFormats(p, data);
+		if (fromFormats) return fromFormats;
+		var out = {};
+		for (var i = 0; data && i < data.length; i++) {
+			var details = data[i] && data[i].paygatedQualityDetails;
+			if (details && /super\s*resolution/i.test(details.paygatedIndicatorText || '')) out[data[i].quality] = true;
+		}
+		return out;
+	}
+	function pickBest(data, skip) {
 		if (!data || !data.length) return null;
 		var real = [];
 		for (var i = 0; i < data.length; i++) {
-			if (data[i] && data[i].quality && data[i].quality !== 'auto') real.push(data[i]);
+			if (data[i] && data[i].quality && data[i].quality !== 'auto' && !(skip && skip[data[i].quality])) real.push(data[i]);
 		}
-		if (!real.length) return null;
+		if (!real.length) return skip ? pickBest(data, null) : null;
 		var topQ = real[0].quality;
 		var topTier = [];
 		for (var j = 0; j < real.length; j++) {
@@ -29936,16 +30025,21 @@ void 0;
 			}
 		}
 		var target = null;
+		var skip = upscaledQualities(p, data);
 		if (data && data.length) {
-			target = pickBest(data);
+			target = pickBest(data, skip);
 		} else if (typeof p.getAvailableQualityLevels === 'function') {
 			var levels = null;
 			try { levels = p.getAvailableQualityLevels(); } catch (e) {
 				levels = null;
 			}
 			if (levels && levels.length) {
-				for (var i = 0; i < levels.length; i++) {
-					if (levels[i] && levels[i] !== 'auto') { target = { quality: levels[i] }; break; }
+				for (var pass = skip ? 0 : 1; pass < 2 && !target; pass++) {
+					for (var i = 0; i < levels.length; i++) {
+						if (!levels[i] || levels[i] === 'auto' || (pass === 0 && skip[levels[i]])) continue;
+						target = { quality: levels[i] };
+						break;
+					}
 				}
 			}
 		}
@@ -30010,7 +30104,15 @@ void 0;
 		if (ON) reset('attribute');
 		else { lastApplied = ''; cancelTask('ytkit-main:autoMaxResolution', 'quality'); }
 	}
+	function syncSkipUpscaled() {
+		var next = _bridgeGet('data-ytkit-quality-skip-upscaled') === 'on';
+		if (next === SKIP_UPSCALED) return;
+		SKIP_UPSCALED = next;
+		if (ON) reset('attribute');
+	}
+	_obsRegister(['data-ytkit-quality-skip-upscaled'], syncSkipUpscaled);
 	_obsRegister(['data-ytkit-quality'], syncFromAttr);
+	syncSkipUpscaled();
 	syncFromAttr();
 	var _ctxLastApplied = '';
 	var _ctxBefore = null;

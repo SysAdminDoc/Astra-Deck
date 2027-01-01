@@ -2680,6 +2680,12 @@
   "feature_autoMaxResolution_name": {
     "message": "항상 최고 화질"
   },
+  "feature_autoMaxSkipUpscaled_name": {
+    "message": "AI 업스케일 화질 건너뛰기"
+  },
+  "feature_autoMaxSkipUpscaled_desc": {
+    "message": "낮은 해상도로 업로드된 동영상을 YouTube가 AI로 업스케일한 화질(Super resolution 표시)을 빼고, 원본 업로드의 최고 화질을 고릅니다"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, 해상도, 화질, 최고 화질, 고화질"
   },

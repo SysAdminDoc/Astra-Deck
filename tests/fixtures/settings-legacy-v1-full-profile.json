@@ -464,6 +464,7 @@
     "audioVocalRemover",
     "autoDismissContentWarning",
     "autoExitFullscreen",
+    "autoMaxSkipUpscaled",
     "autoSubtitlesWhenMuted",
     "captionTiming",
     "channelLandingTab",

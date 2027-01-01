@@ -4687,6 +4687,7 @@ const STORAGE_KEYS = Object.freeze({
             quickLinkMenu: true,
             quickLinkItems: 'History | /feed/history\nWatch Later | /playlist?list=WL\nPlaylists | /feed/library\nLiked Videos | /playlist?list=LL\nSubscriptions | /feed/subscriptions\nFor You Page | /',
             autoMaxResolution: true,
+            autoMaxSkipUpscaled: true,     // leave out YouTube's AI-upscaled Super resolution tiers
             hideMerchShelf: true,
             hideAiSummary: true,
             hideAskAi: true,
@@ -5081,7 +5082,7 @@ const STORAGE_KEYS = Object.freeze({
                 'watchPageRestyle', 'removeAllShorts', 'redirectShorts', 'disablePlayOnHover',
                 'fullWidthSubscriptions', 'hideRelatedVideos', 'expandVideoWidth',
                 'hideDescriptionRow', 'hideVideoEndContent', 'hideJumpAheadButton',
-                'videosPerRow', 'listFeedLayout', 'liveLatencyCatchup', 'liveLatencyTargetSeconds', 'liveLatencyMaxRate', 'autoMaxResolution', 'colorTheme', 'themeAccentColor',
+                'videosPerRow', 'listFeedLayout', 'liveLatencyCatchup', 'liveLatencyTargetSeconds', 'liveLatencyMaxRate', 'autoMaxResolution', 'autoMaxSkipUpscaled', 'colorTheme', 'themeAccentColor',
                 'hideVideosFromHome', 'hideVideosKeywordFilter', 'hideVideosDurationFilter',
                 'hideVideosSubsLoadLimit', 'hideVideosSubsLoadThreshold',
                 'hideVideosRemoveHiddenCards', 'hideVideosShowFilterReason', 'hideVideosShowQuickHideButton',
@@ -10615,23 +10616,42 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         }),
 
         // ─── Quality ───
-        {
-            id: 'autoMaxResolution',
-            name: t('feature_autoMaxResolution_name', 'Always Best Quality'),
-            description: t('feature_autoMaxResolution_desc', 'Force the highest available stream on every video (1080p Premium when offered)'),
-            group: 'Video Player',
-            icon: 'sparkles',
-            pages: [PageTypes.WATCH],
-            // Flips a single attribute on <html>; ytkit-main.js (MAIN world) reads
-            // it and calls movie_player.setPlaybackQualityRange directly. No gear-
-            // menu DOM click — no popup flash. Premium-aware via getAvailableQualityData.
-            init() {
-                publishBridgeAttribute('data-ytkit-quality', 'on');
+        // features/auto-max-quality/index.js flips data-ytkit-quality (and the
+        // upscaled-tier skip) on <html>; ytkit-main.js (MAIN world) reads them and
+        // calls movie_player.setPlaybackQualityRange directly. No gear-menu DOM
+        // click, so no popup flash.
+        ...(globalThis.YTKitFeatures?.autoMaxQuality?.createAutoMaxQualityFeatures?.({
+            publishBridgeAttribute,
+            clearBridgeAttribute,
+            watchPages: [PageTypes.WATCH],
+            t
+        }) || [
+            {
+                id: 'autoMaxResolution',
+                name: t('feature_autoMaxResolution_name', 'Always Best Quality'),
+                description: t('feature_autoMaxResolution_desc', 'Force the highest available stream on every video (1080p Premium when offered)'),
+                group: 'Video Player',
+                icon: 'sparkles',
+                pages: [PageTypes.WATCH],
+                // Tells the early-switch settle this stub publishes nothing.
+                _moduleUnavailable: true,
+                init() { DebugManager.log('AutoMaxQuality', 'Feature module unavailable'); },
+                destroy() {}
             },
-            destroy() {
-                clearBridgeAttribute('data-ytkit-quality');
+            {
+                id: 'autoMaxSkipUpscaled',
+                name: t('feature_autoMaxSkipUpscaled_name', 'Skip AI-Upscaled Tiers'),
+                description: t('feature_autoMaxSkipUpscaled_desc', 'Leaves out the tiers YouTube makes by upscaling a lower-resolution upload with AI (marked Super resolution), so the best quality is the real upload'),
+                group: 'Video Player',
+                icon: 'sparkles',
+                isSubFeature: true,
+                parentId: 'autoMaxResolution',
+                pages: [PageTypes.WATCH],
+                _moduleUnavailable: true,
+                init() {},
+                destroy() {}
             }
-        },
+        ]),
 
         // ─── Clutter ───
         cssFeature('hideMerchShelf', 'Hide Merch Shelf', 'Remove merchandise promotions below videos', 'Watch Page', 'shopping-bag',

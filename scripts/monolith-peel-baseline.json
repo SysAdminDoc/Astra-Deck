@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-12-26",
+  "recordedAt": "2027-01-01",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 296,
-  "featureModuleCount": 55,
+  "inlineOnlyFeatureIdCount": 295,
+  "featureModuleCount": 57,
   "inlineOnlyFeatureIds": [
     "abLoop",
     "actionToasts",
@@ -36,7 +36,6 @@
     "autoExpandComments",
     "autoExpandDescription",
     "autoLikeSubscribed",
-    "autoMaxResolution",
     "autoOpenChapters",
     "autoOpenTranscript",
     "autoPauseOnSwitch",

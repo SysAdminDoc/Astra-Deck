@@ -1363,14 +1363,118 @@
         } catch (e) { return ''; }
     }
 
+    // YouTube's AI-upscaled "Super resolution" tiers (since late 2025). Each
+    // adaptive format carries `xtags`, a base64url protobuf of key/value pairs,
+    // and sr=1 marks an upscale (yt-dlp keys on the same pair). The quality
+    // list's "Super resolution" label is display text and missing on some
+    // videos, so it only decides when this video's formats can't be read.
+    var SKIP_UPSCALED = false;
+
+    function xtagPairs(xtags) {
+        var pairs = [];
+        if (typeof xtags !== 'string' || !xtags || xtags.length > 1024) return pairs;
+        var raw;
+        try {
+            var b64 = xtags.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            raw = atob(b64);
+        } catch (e) { return pairs; } // reason: not base64, so there are no tags to read
+        // One length-delimited field at i: [field number, bytes, next index].
+        function field(s, i) {
+            var tag = s.charCodeAt(i);
+            if ((tag & 0x80) || (tag & 7) !== 2) return null;
+            var len = 0, shift = 0, j = i + 1, b;
+            do {
+                if (j >= s.length || shift > 14) return null;
+                b = s.charCodeAt(j++);
+                len |= (b & 0x7f) << shift;
+                shift += 7;
+            } while (b & 0x80);
+            return j + len > s.length ? null : [tag >> 3, s.slice(j, j + len), j + len];
+        }
+        for (var i = 0; i < raw.length;) {
+            var entry = field(raw, i);
+            if (!entry) break;
+            i = entry[2];
+            if (entry[0] !== 1) continue;
+            var key = '', value = '';
+            for (var k = 0; k < entry[1].length;) {
+                var part = field(entry[1], k);
+                if (!part) break;
+                k = part[2];
+                if (part[0] === 1) key = part[1];
+                else if (part[0] === 2) value = part[1];
+            }
+            pairs.push([key, value]);
+        }
+        return pairs;
+    }
+
+    function isUpscaledFormat(format) {
+        var xtags = format && format.xtags;
+        if (!xtags && format && typeof format.url === 'string') {
+            var m = /[?&]xtags=([^&]*)/.exec(format.url);
+            try { xtags = m ? decodeURIComponent(m[1]) : ''; } catch (e) { xtags = ''; } // reason: a malformed escape means no readable tag
+        }
+        var pairs = xtagPairs(xtags);
+        for (var i = 0; i < pairs.length; i++) {
+            if (pairs[i][0] === 'sr' && pairs[i][1] === '1') return true;
+        }
+        return false;
+    }
+
+    // The qualities whose every video format is an upscale, or null while the
+    // player's formats belong to another video (a Watch to Shorts switch hands
+    // them over late).
+    function upscaledFromFormats(p, data) {
+        var response = null;
+        try { response = p && typeof p.getPlayerResponse === 'function' ? p.getPlayerResponse() : null; }
+        catch (e) { response = null; } // reason: partially initialized player can throw on its response
+        var videoId = getVideoId();
+        if (!response || !response.videoDetails || !videoId || response.videoDetails.videoId !== videoId) return null;
+        var formats = response.streamingData && response.streamingData.adaptiveFormats;
+        if (!formats || !formats.length) return null;
+        var byHeight = {};
+        for (var d = 0; data && d < data.length; d++) {
+            var h = data[d] && parseInt(data[d].qualityLabel, 10);
+            if (h && data[d].quality && !byHeight[h]) byHeight[h] = data[d].quality;
+        }
+        var tagged = {}, plain = {};
+        for (var i = 0; i < formats.length; i++) {
+            var f = formats[i];
+            if (!f || (f.mimeType ? !/^video\//.test(f.mimeType) : !f.qualityLabel)) continue;
+            var q = f.quality || byHeight[parseInt(f.qualityLabel, 10) || f.height];
+            if (!q) continue;
+            if (isUpscaledFormat(f)) tagged[q] = true;
+            else plain[q] = true;
+        }
+        var out = {};
+        for (var key in tagged) if (!plain[key]) out[key] = true;
+        return out;
+    }
+
+    function upscaledQualities(p, data) {
+        if (!SKIP_UPSCALED) return null;
+        var fromFormats = upscaledFromFormats(p, data);
+        if (fromFormats) return fromFormats;
+        var out = {};
+        for (var i = 0; data && i < data.length; i++) {
+            var details = data[i] && data[i].paygatedQualityDetails;
+            if (details && /super\s*resolution/i.test(details.paygatedIndicatorText || '')) out[data[i].quality] = true;
+        }
+        return out;
+    }
+
     // Premium-aware best pick. data is highest-first per YouTube convention.
-    function pickBest(data) {
+    // `skip` holds qualities to pass over (the upscaled tiers); when it would
+    // leave nothing, the full list decides as before.
+    function pickBest(data, skip) {
         if (!data || !data.length) return null;
         var real = [];
         for (var i = 0; i < data.length; i++) {
-            if (data[i] && data[i].quality && data[i].quality !== 'auto') real.push(data[i]);
+            if (data[i] && data[i].quality && data[i].quality !== 'auto' && !(skip && skip[data[i].quality])) real.push(data[i]);
         }
-        if (!real.length) return null;
+        if (!real.length) return skip ? pickBest(data, null) : null;
         var topQ = real[0].quality;
         var topTier = [];
         for (var j = 0; j < real.length; j++) {
@@ -1404,8 +1508,9 @@
         }
 
         var target = null;
+        var skip = upscaledQualities(p, data);
         if (data && data.length) {
-            target = pickBest(data);
+            target = pickBest(data, skip);
         } else if (typeof p.getAvailableQualityLevels === 'function') {
             // Legacy fallback — no Premium awareness possible without labels
             var levels = null;
@@ -1414,8 +1519,12 @@
                 levels = null;
             }
             if (levels && levels.length) {
-                for (var i = 0; i < levels.length; i++) {
-                    if (levels[i] && levels[i] !== 'auto') { target = { quality: levels[i] }; break; }
+                for (var pass = skip ? 0 : 1; pass < 2 && !target; pass++) {
+                    for (var i = 0; i < levels.length; i++) {
+                        if (!levels[i] || levels[i] === 'auto' || (pass === 0 && skip[levels[i]])) continue;
+                        target = { quality: levels[i] };
+                        break;
+                    }
                 }
             }
         }
@@ -1497,9 +1606,18 @@
         else { lastApplied = ''; cancelTask('ytkit-main:autoMaxResolution', 'quality'); }
     }
 
+    function syncSkipUpscaled() {
+        var next = _bridgeGet('data-ytkit-quality-skip-upscaled') === 'on';
+        if (next === SKIP_UPSCALED) return;
+        SKIP_UPSCALED = next;
+        if (ON) reset('attribute');
+    }
+
+    _obsRegister(['data-ytkit-quality-skip-upscaled'], syncSkipUpscaled);
     _obsRegister(['data-ytkit-quality'], syncFromAttr);
 
     // Initial state — read what ISOLATED may have already set before document_idle.
+    syncSkipUpscaled();
     syncFromAttr();
 
     // ── v4.1.0: per-context quality target ──

@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.120.2` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `551` entries across `18` categories |
-| Runtime graph | `150` modules, including `56` peeled feature modules and `355` declared feature IDs |
+| Settings schema | `552` entries across `18` categories |
+| Runtime graph | `151` modules, including `57` peeled feature modules and `356` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 545 settings, with its default, the values it takes and which builds have it.
+Every one of the 546 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -612,11 +612,12 @@ Every one of the 545 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Quality and codecs</strong>: 12 settings</summary>
+<summary><strong>Quality and codecs</strong>: 13 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
 | <a id="setting-autoMaxResolution"></a><strong>Always Best Quality</strong><br><code>autoMaxResolution</code> | Force the highest available stream on every video (1080p Premium when offered) | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-autoMaxSkipUpscaled"></a><strong>Skip AI-Upscaled Tiers</strong><br><code>autoMaxSkipUpscaled</code> | Leaves out the tiers YouTube makes by upscaling a lower-resolution upload with AI (marked Super resolution), so the best quality is the real upload | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.121.0</code> |
 | <a id="setting-forceH264"></a><strong>Force H.264 Codec</strong><br><code>forceH264</code> | Plays videos in H.264 instead of VP9 or AV1, which is easier on older computers. Quality usually tops out at 1080p. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-codecSelector"></a><strong>Codec Selector</strong><br><code>codecSelector</code> | Picks the video format YouTube plays. H.264 is easy on older computers, AV1 gives the best quality, and Power-efficient takes what your device handles best. | Default: <code>auto</code><br>Values: <code>auto</code>, <code>efficient</code>, <code>h264</code>, <code>vp9</code>, <code>av1</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-forceStandardFps"></a><strong>Force Standard Frame Rate</strong><br><code>forceStandardFps</code> | Plays videos at up to 30 frames per second instead of 60, which is easier on older computers. If a video has a quality only at 60 fps, that quality is left out. Starts with the next video. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

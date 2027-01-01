@@ -8,16 +8,6 @@ From the 2027-01-01 research pass (`RESEARCH.md`). Items that need a signed-in Y
 
 Three rules hold for every item below, so the items don't repeat them. New text goes into all 11 `extension/_locales/*/messages.json` catalogues. A new store is registered in `extension/core/persisted-domains.js` with `privateContext: 'memory'`, a size cap, and backup, restore and Clear data coverage, and an old key it replaces is migrated on update and still imports from an old backup. New controls work by click and by keyboard (Tab, Enter, Space, Escape), have names a screen reader reads, and pass the existing focus, contrast and forced-color tests.
 
-### P1
-
-- [ ] P1: Keep Auto Max Quality off YouTube's AI-upscaled "Super resolution" tiers
-  Why: since late 2025 YouTube upscales uploads below 1080p, and Astra's best-tier pick chooses the upscaled stream over the real upload.
-  Evidence: YouTube's blog (2025-10-29) says upscaled tiers are labeled "super resolution" in settings. A live probe on 2027-01-01 of `0N1_0SUGlDQ` found `paygatedQualityDetails.paygatedIndicatorText: "Super resolution"` on 1080p and 720p, with `xtags` `CgcKAnNyEgEx` (`sr=1`) on their formats, while 480p is the upload. On `TMO4NH8HAHQ` the formats carry the tag but the quality list has no label. yt-dlp detects the tag (PR 15050), and its maintainer reopened issue 15433 to track ranking those formats last by default. Auto Max's `apply` (`extension/ytkit-main.js:1387-1412`) sends the quality list through `pickBest` (`:1367`), which takes the top entry, and falls back to `getAvailableQualityLevels()` at `:1409` with no `pickBest` at all.
-  Touches: `extension/ytkit-main.js` (`pickBest` and both branches of Auto Max's `apply`; `applyContextQuality` at `:1541` keeps an explicit per-context choice, and Audio Only at `:2391-2423` stays as it is), `extension/core/settings-schema.js`, `extension/default-settings.json`, the quality tests.
-  Acceptance: the `sr` tag decides, read from the player response's formats, because the label is display text and missing on some videos; the label is only a fallback. With Auto Max Quality on, `0N1_0SUGlDQ` settles on 480p and `TMO4NH8HAHQ` on its highest untagged format, on the levels-only fallback path too. A quality the user picked for a context is kept even when it's an upscaled tier. Turning the new switch off brings back today's pick. Unit tests feed the probe's recorded quality list and formats, and a watch-to-Shorts navigation where the formats arrive late.
-  Complexity: M
-  Recommend: skip upscaled tiers by default, because yt-dlp's maintainers want the same default for the same reason and "max quality" users want the real upload. The risk is a user who likes the upscale; they get one switch in the quality section. If the default should stay as it is, ship the switch off by default instead.
-
 ### P2
 
 - [ ] P2: Read Firefox's optional data grant before sending download settings to Astra Downloader

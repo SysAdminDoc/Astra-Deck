@@ -2680,6 +2680,12 @@
   "feature_autoMaxResolution_name": {
     "message": "Всегда лучшее качество"
   },
+  "feature_autoMaxSkipUpscaled_name": {
+    "message": "Пропускать качество, увеличенное ИИ"
+  },
+  "feature_autoMaxSkipUpscaled_desc": {
+    "message": "Исключает варианты качества, которые YouTube получает, увеличивая с помощью ИИ видео с меньшим разрешением (с пометкой Super resolution), чтобы лучшим качеством было исходное видео"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, разрешение, качество видео, максимальное качество, мутное видео"
   },

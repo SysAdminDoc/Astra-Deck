@@ -2691,6 +2691,12 @@
   "feature_autoMaxResolution_name": {
     "message": "Always Best Quality"
   },
+  "feature_autoMaxSkipUpscaled_name": {
+    "message": "Skip AI-Upscaled Tiers"
+  },
+  "feature_autoMaxSkipUpscaled_desc": {
+    "message": "Leaves out the tiers YouTube makes by upscaling a lower-resolution upload with AI (marked Super resolution), so the best quality is the real upload"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, resolution, video quality, highest quality, blurry video"
   },

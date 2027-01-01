@@ -6,6 +6,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+- Always Best Quality now passes over the tiers YouTube makes by upscaling a lower-resolution upload with AI (the ones marked Super resolution in the quality menu), so you get the real upload. It reads YouTube's own tag on each stream, which also catches videos where the menu shows no label. A quality you set in Per-Context Quality is left as you chose it. To get the upscaled tiers back, turn off Skip AI-Upscaled Tiers under Always Best Quality.
+
 ### Fixed
 - Watch Page Tabs now shows its Description, Comments, Chapters and Transcript labels in your language instead of always in English. Screen readers also hear which view is showing, since each button says whether it's pressed and the bar has a name.
 - The live chat keyword filter no longer misses a word near the end of a long message. When YouTube reused a chat row for a new message from the same person, with the same length and the same opening, the filter kept its old verdict.

@@ -1,0 +1,271 @@
+{
+  "recorded": "2027-01-01, signed out, Chrome 159, getAvailableQualityData() and getPlayerResponse().streamingData.adaptiveFormats (video formats only)",
+  "videos": [
+    {
+      "videoId": "0N1_0SUGlDQ",
+      "quality": [
+        {
+          "qualityLabel": "1080p",
+          "quality": "hd1080",
+          "isPlayable": true,
+          "paygatedQualityDetails": {
+            "paygatedIndicatorText": "Super resolution"
+          }
+        },
+        {
+          "qualityLabel": "720p",
+          "quality": "hd720",
+          "isPlayable": true,
+          "paygatedQualityDetails": {
+            "paygatedIndicatorText": "Super resolution"
+          }
+        },
+        {
+          "qualityLabel": "480p",
+          "quality": "large",
+          "isPlayable": true
+        },
+        {
+          "qualityLabel": "360p",
+          "quality": "medium",
+          "isPlayable": true
+        },
+        {
+          "qualityLabel": "240p",
+          "quality": "small",
+          "isPlayable": true
+        },
+        {
+          "qualityLabel": "144p",
+          "quality": "tiny",
+          "isPlayable": true
+        }
+      ],
+      "formats": [
+        {
+          "itag": 248,
+          "qualityLabel": "1080p",
+          "height": 1080,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 399,
+          "qualityLabel": "1080p",
+          "height": 1080,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 247,
+          "qualityLabel": "720p",
+          "height": 720,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 398,
+          "qualityLabel": "720p",
+          "height": 720,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 135,
+          "qualityLabel": "480p",
+          "height": 480,
+          "xtags": ""
+        },
+        {
+          "itag": 244,
+          "qualityLabel": "480p",
+          "height": 480,
+          "xtags": ""
+        },
+        {
+          "itag": 397,
+          "qualityLabel": "480p",
+          "height": 480,
+          "xtags": ""
+        },
+        {
+          "itag": 134,
+          "qualityLabel": "360p",
+          "height": 360,
+          "xtags": ""
+        },
+        {
+          "itag": 243,
+          "qualityLabel": "360p",
+          "height": 360,
+          "xtags": ""
+        },
+        {
+          "itag": 396,
+          "qualityLabel": "360p",
+          "height": 360,
+          "xtags": ""
+        },
+        {
+          "itag": 133,
+          "qualityLabel": "240p",
+          "height": 240,
+          "xtags": ""
+        },
+        {
+          "itag": 242,
+          "qualityLabel": "240p",
+          "height": 240,
+          "xtags": ""
+        },
+        {
+          "itag": 395,
+          "qualityLabel": "240p",
+          "height": 240,
+          "xtags": ""
+        },
+        {
+          "itag": 160,
+          "qualityLabel": "144p",
+          "height": 144,
+          "xtags": ""
+        },
+        {
+          "itag": 278,
+          "qualityLabel": "144p",
+          "height": 144,
+          "xtags": ""
+        },
+        {
+          "itag": 394,
+          "qualityLabel": "144p",
+          "height": 144,
+          "xtags": ""
+        }
+      ]
+    },
+    {
+      "videoId": "TMO4NH8HAHQ",
+      "quality": [
+        {
+          "qualityLabel": "1080p",
+          "quality": "hd1080",
+          "isPlayable": true
+        },
+        {
+          "qualityLabel": "720p",
+          "quality": "hd720",
+          "isPlayable": true
+        },
+        {
+          "qualityLabel": "480p",
+          "quality": "large",
+          "isPlayable": true
+        },
+        {
+          "qualityLabel": "360p",
+          "quality": "medium",
+          "isPlayable": true
+        },
+        {
+          "qualityLabel": "240p",
+          "quality": "small",
+          "isPlayable": true
+        },
+        {
+          "qualityLabel": "144p",
+          "quality": "tiny",
+          "isPlayable": true
+        }
+      ],
+      "formats": [
+        {
+          "itag": 248,
+          "qualityLabel": "1080p",
+          "height": 1080,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 399,
+          "qualityLabel": "1080p",
+          "height": 1080,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 247,
+          "qualityLabel": "720p",
+          "height": 720,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 398,
+          "qualityLabel": "720p",
+          "height": 720,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 244,
+          "qualityLabel": "480p",
+          "height": 480,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 397,
+          "qualityLabel": "480p",
+          "height": 480,
+          "xtags": "CgcKAnNyEgEx"
+        },
+        {
+          "itag": 134,
+          "qualityLabel": "360p",
+          "height": 360,
+          "xtags": ""
+        },
+        {
+          "itag": 243,
+          "qualityLabel": "360p",
+          "height": 360,
+          "xtags": ""
+        },
+        {
+          "itag": 396,
+          "qualityLabel": "360p",
+          "height": 360,
+          "xtags": ""
+        },
+        {
+          "itag": 133,
+          "qualityLabel": "240p",
+          "height": 240,
+          "xtags": ""
+        },
+        {
+          "itag": 242,
+          "qualityLabel": "240p",
+          "height": 240,
+          "xtags": ""
+        },
+        {
+          "itag": 395,
+          "qualityLabel": "240p",
+          "height": 240,
+          "xtags": ""
+        },
+        {
+          "itag": 160,
+          "qualityLabel": "144p",
+          "height": 144,
+          "xtags": ""
+        },
+        {
+          "itag": 278,
+          "qualityLabel": "144p",
+          "height": 144,
+          "xtags": ""
+        },
+        {
+          "itag": 394,
+          "qualityLabel": "144p",
+          "height": 144,
+          "xtags": ""
+        }
+      ]
+    }
+  ]
+}

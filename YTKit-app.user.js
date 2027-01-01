@@ -3134,6 +3134,7 @@ const STORAGE_KEYS = Object.freeze({
 			quickLinkMenu: true,
 			quickLinkItems: 'History | /feed/history\nWatch Later | /playlist?list=WL\nPlaylists | /feed/library\nLiked Videos | /playlist?list=LL\nSubscriptions | /feed/subscriptions\nFor You Page | /',
 			autoMaxResolution: true,
+			autoMaxSkipUpscaled: true,
 			hideMerchShelf: true,
 			hideAiSummary: true,
 			hideAskAi: true,
@@ -3482,7 +3483,7 @@ const STORAGE_KEYS = Object.freeze({
 				'watchPageRestyle', 'removeAllShorts', 'redirectShorts', 'disablePlayOnHover',
 				'fullWidthSubscriptions', 'hideRelatedVideos', 'expandVideoWidth',
 				'hideDescriptionRow', 'hideVideoEndContent', 'hideJumpAheadButton',
-				'videosPerRow', 'listFeedLayout', 'liveLatencyCatchup', 'liveLatencyTargetSeconds', 'liveLatencyMaxRate', 'autoMaxResolution', 'colorTheme', 'themeAccentColor',
+				'videosPerRow', 'listFeedLayout', 'liveLatencyCatchup', 'liveLatencyTargetSeconds', 'liveLatencyMaxRate', 'autoMaxResolution', 'autoMaxSkipUpscaled', 'colorTheme', 'themeAccentColor',
 				'hideVideosFromHome', 'hideVideosKeywordFilter', 'hideVideosDurationFilter',
 				'hideVideosSubsLoadLimit', 'hideVideosSubsLoadThreshold',
 				'hideVideosRemoveHiddenCards', 'hideVideosShowFilterReason', 'hideVideosShowQuickHideButton',
@@ -7756,20 +7757,37 @@ const STORAGE_KEYS = Object.freeze({
 			icon: 'picture-in-picture-2',
 			pages: [PageTypes.WATCH]
 		}),
-		{
-			id: 'autoMaxResolution',
-			name: t('feature_autoMaxResolution_name', 'Always Best Quality'),
-			description: t('feature_autoMaxResolution_desc', 'Force the highest available stream on every video (1080p Premium when offered)'),
-			group: 'Video Player',
-			icon: 'sparkles',
-			pages: [PageTypes.WATCH],
-			init() {
-				publishBridgeAttribute('data-ytkit-quality', 'on');
+		...(globalThis.YTKitFeatures?.autoMaxQuality?.createAutoMaxQualityFeatures?.({
+			publishBridgeAttribute,
+			clearBridgeAttribute,
+			watchPages: [PageTypes.WATCH],
+			t
+		}) || [
+			{
+				id: 'autoMaxResolution',
+				name: t('feature_autoMaxResolution_name', 'Always Best Quality'),
+				description: t('feature_autoMaxResolution_desc', 'Force the highest available stream on every video (1080p Premium when offered)'),
+				group: 'Video Player',
+				icon: 'sparkles',
+				pages: [PageTypes.WATCH],
+				_moduleUnavailable: true,
+				init() { DebugManager.log('AutoMaxQuality', 'Feature module unavailable'); },
+				destroy() {}
 			},
-			destroy() {
-				clearBridgeAttribute('data-ytkit-quality');
+			{
+				id: 'autoMaxSkipUpscaled',
+				name: t('feature_autoMaxSkipUpscaled_name', 'Skip AI-Upscaled Tiers'),
+				description: t('feature_autoMaxSkipUpscaled_desc', 'Leaves out the tiers YouTube makes by upscaling a lower-resolution upload with AI (marked Super resolution), so the best quality is the real upload'),
+				group: 'Video Player',
+				icon: 'sparkles',
+				isSubFeature: true,
+				parentId: 'autoMaxResolution',
+				pages: [PageTypes.WATCH],
+				_moduleUnavailable: true,
+				init() {},
+				destroy() {}
 			}
-		},
+		]),
 		cssFeature('hideMerchShelf', 'Hide Merch Shelf', 'Remove merchandise promotions below videos', 'Watch Page', 'shopping-bag',
 			'ytd-merch-shelf-renderer'),
 		cssFeature('hideAskAi', t('feature_hideAskAi_name', 'Hide Ask AI'), t('feature_hideAskAi_desc', 'Remove Ask buttons, panels, and search suggestions, on Shorts too'), 'Watch Page', 'bot-off',
@@ -23216,6 +23234,7 @@ const STORAGE_KEYS = Object.freeze({
 				}
 				this._tabsEl?.querySelectorAll('.ytkit-wtab').forEach(b => {
 					b.classList.toggle('ytkit-wtab--active', b.dataset.wtab === which);
+					b.setAttribute('aria-pressed', String(b.dataset.wtab === which));
 				});
 			},
 			_inject() {
@@ -23223,8 +23242,16 @@ const STORAGE_KEYS = Object.freeze({
 				if (!below || below.querySelector('.ytkit-wtabs')) return;
 				const bar = document.createElement('div');
 				bar.className = 'ytkit-wtabs';
-				for (const [key, label] of [['desc', 'Description'], ['comments', 'Comments'], ['chapters', 'Chapters'], ['transcript', 'Transcript']]) {
+				bar.setAttribute('role', 'group');
+				bar.setAttribute('aria-label', t('watchPageTabsLabel', 'Watch page views'));
+				for (const [key, label] of [
+					['desc', t('watchPageTabDescription', 'Description')],
+					['comments', t('watchPageTabComments', 'Comments')],
+					['chapters', t('watchPageTabChapters', 'Chapters')],
+					['transcript', t('watchPageTabTranscript', 'Transcript')]
+				]) {
 					const b = document.createElement('button');
+					b.type = 'button';
 					b.className = 'ytkit-wtab';
 					b.dataset.wtab = key;
 					b.textContent = label;

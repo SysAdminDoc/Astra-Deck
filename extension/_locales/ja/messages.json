@@ -2680,6 +2680,12 @@
   "feature_autoMaxResolution_name": {
     "message": "常に最高画質"
   },
+  "feature_autoMaxSkipUpscaled_name": {
+    "message": "AI アップスケールの画質を除外"
+  },
+  "feature_autoMaxSkipUpscaled_desc": {
+    "message": "低い解像度でアップロードされた動画を YouTube が AI でアップスケールした画質（Super resolution と表示）を除外し、元の動画の最高画質を選びます"
+  },
   "feature_autoMaxResolution_search": {
     "message": "1080p, 1440p, 4K, HD, 解像度, 画質, 最高画質, 高画質"
   },
