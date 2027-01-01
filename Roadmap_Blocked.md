@@ -25,6 +25,24 @@ Items moved here from ROADMAP.md because they cannot be completed programmatical
   Blocker: `.auth/` holds no account, and the hard rule keeps account-changing clicks off Matt's own profile. Retested 2026-12-24: `.auth/Default/Network/Cookies` has 0 rows. Signing a throwaway in is something the agent can do from the stored logins, but credential reads were locked for this session by the prompt-injection guard.
   Recommendation: the next clean session signs a throwaway Google account from the Bitwarden store into `.auth/` (2FA from Ente Auth) and runs all four checks in one go, because one sign-in clears this whole entry with no risk to Matt's recommendations. Risk: Google may want a phone check on a fresh account. Fallback: Matt approves that one prompt, or the read-only proof from 2026-12-18 stands until a user report says otherwise.
 
+- [ ] P2: Sort a playlist you own and save the order to YouTube, and find duplicates
+  Why: five projects save a real sort and PocketTube keeps it for patrons, while Astra's Playlist Enhancer only reorders the panel on screen.
+  Evidence: YTSort, Playlist Multiselect, plsort and YouTube Playlist Deduper READMEs; `extension/ytkit.js:22792` (`_applyEntryOrder`) touches only the DOM, and the code has no `ACTION_MOVE_VIDEO_AFTER`. The Watch Later writer (`extension/features/watch-later/index.js:654-657`) removes by `removedVideoId`, which can't tell two copies of one video apart; YouTube.js removes and moves playlist entries by their set video ID, and `playlistMenuItemOwnership` (`extension/ytkit.js:4341`) already reads `setVideoId`.
+  Touches: `extension/ytkit.js` (Playlist Enhancer, `_getPlaylistEntries` at `:22682`, `_isOwnedPlaylist`), `extension/core/innertube-session.js`, the transport Watch Later Undo uses, `external-api-health`, tests.
+  Acceptance: the playlist is read in full across pages, and every move and removal names the entry's `setVideoId`. Save order applies at once and shows Undo, which restores the order from the snapshot taken before the first move. The writer stops when the playlist changed since the read, reports which moves landed, and sends failures to `external-api-health`. Find duplicates lists repeated entries and removes the copies the user picks, each by its own `setVideoId`. Ownership is checked without English labels. The move list has unit tests, including two copies of one video on different pages. Build it after the throwaway-account sitting confirms the Watch Later write on Chrome and Firefox.
+  Complexity: L
+  Blocker: every move and removal is an Innertube write on the account, and the Watch Later write it builds on hasn't been seen landing signed in yet (the sitting above). Moved from ROADMAP.md on 2027-01-01.
+  Recommendation: build it in the same session as the throwaway sitting, right after the Watch Later restore check passes on Chrome and Firefox, because that check proves the signed transport these writes reuse. Fallback: ship the read-only half first (read the whole playlist and list duplicates), which needs no write.
+
+- [ ] P2: Remove buttons on watch history items, and remove by channel
+  Why: five projects add quick history deletes, and Astra has nothing for the history page.
+  Evidence: yt-algo-detox ("a visible delete button on every video and short") and youtube-history-quick-delete READMEs; nothing in the code removes history items.
+  Touches: a new `extension/features/history-cleanup/` module, `extension/core/innertube-session.js`, `extension/core/settings-schema.js`, `external-api-health`, its lifecycle tests.
+  Acceptance: on `youtube.com/feed/history` each item gets a remove button that uses the item's own feedback token. Remove by channel takes every item from that channel on the page. Each removal waits five seconds before it's sent, since YouTube can't put a history item back, and that wait shows on the item itself with its own Undo. A toast can't carry it: with Action Notices off (the default) a toast with Undo isn't drawn (`isQuietToast`, `extension/ytkit.js:3496`), and Compact Clean UI hides every toast (`extension/early.css:206`). Leaving the page in those five seconds cancels what wasn't sent. Failures go to `external-api-health`. Build it after the throwaway-account sitting confirms the Innertube writes.
+  Complexity: M
+  Blocker: a history removal can't be undone by YouTube, and the feedback-token write hasn't been tried on a signed-in page. It needs the throwaway account from the sitting above. Moved from ROADMAP.md on 2027-01-01.
+  Recommendation: build it in that same sitting and try each removal on the throwaway's own history first, because a wrong token shape would remove the wrong item with no way back. Fallback: there isn't a safe one, so it waits for the sign-in.
+
 ## P2: Needs a YouTube session enrolled in the side-panel test (2026-10-27)
 
 - [ ] P2: Confirm the comment features on an enrolled (not forced) side-panel watch page

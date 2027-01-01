@@ -24,13 +24,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: Save line stores the sentence, the second-language line when dual subtitles are on, a link with `t=`, and an optional frame image, in IndexedDB with a count and size cap. Export writes a CSV that Anki imports (front, back, tags), with the images in a ZIP beside it. The userscript exports the CSV only. Nothing leaves the browser.
   Complexity: M
 
-- [ ] P2: Sort a playlist you own and save the order to YouTube, and find duplicates
-  Why: five projects save a real sort and PocketTube keeps it for patrons, while Astra's Playlist Enhancer only reorders the panel on screen.
-  Evidence: YTSort, Playlist Multiselect, plsort and YouTube Playlist Deduper READMEs; `extension/ytkit.js:22792` (`_applyEntryOrder`) touches only the DOM, and the code has no `ACTION_MOVE_VIDEO_AFTER`. The Watch Later writer (`extension/features/watch-later/index.js:654-657`) removes by `removedVideoId`, which can't tell two copies of one video apart; YouTube.js removes and moves playlist entries by their set video ID, and `playlistMenuItemOwnership` (`extension/ytkit.js:4341`) already reads `setVideoId`.
-  Touches: `extension/ytkit.js` (Playlist Enhancer, `_getPlaylistEntries` at `:22682`, `_isOwnedPlaylist`), `extension/core/innertube-session.js`, the transport Watch Later Undo uses, `external-api-health`, tests.
-  Acceptance: the playlist is read in full across pages, and every move and removal names the entry's `setVideoId`. Save order applies at once and shows Undo, which restores the order from the snapshot taken before the first move. The writer stops when the playlist changed since the read, reports which moves landed, and sends failures to `external-api-health`. Find duplicates lists repeated entries and removes the copies the user picks, each by its own `setVideoId`. Ownership is checked without English labels. The move list has unit tests, including two copies of one video on different pages. Build it after the throwaway-account sitting confirms the Watch Later write on Chrome and Firefox.
-  Complexity: L
-
 - [ ] P2: Live chat rules by role, type and regex, a members-only view, and highlighted mentions
   Why: Astra's chat filter matches a comma list of words, while YtcFilter, HyperChat and BetterTTV filter by who's speaking and highlight what matters instead of only hiding it.
   Evidence: YtcFilter's store listing and `ytcf-logic.ts`, livetl.app/hyperchat, BetterTTV's listing ("Custom keywords targeting phrases, words, users, and chat badges"); `extension/features/live-chat/index.js:270-272`. The chat content group in `extension/manifest.json:323-330` doesn't load `core/regex-safety.js`.
@@ -50,13 +43,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Evidence: `extension/features/local-summary/index.js:15` (`MODEL_INPUT_CHARS`) and `condenseTranscript` (`:197-218`), which scores passages across the whole transcript; `tests/features/local-summary-key-lines.test.js:115`; Chrome's Summarizer guidance (updated 2026-11-27) says to check `inputQuota` and `measureInputUsage()`.
   Touches: `extension/features/local-summary/index.js`, `extension/core/local-ai.js`, the local summary tests.
   Acceptance: input is measured against `inputQuota`. A transcript that doesn't fit is split into a bounded number of parts, each part summarized, then the parts summarized together after a last quota check. Cancel stops between parts. Without the quota API, today's sampler stays. `QuotaExceededError` shows a plain message. A test with a stubbed quota covers the split.
-  Complexity: M
-
-- [ ] P2: Remove buttons on watch history items, and remove by channel
-  Why: five projects add quick history deletes, and Astra has nothing for the history page.
-  Evidence: yt-algo-detox ("a visible delete button on every video and short") and youtube-history-quick-delete READMEs; nothing in the code removes history items.
-  Touches: a new `extension/features/history-cleanup/` module, `extension/core/innertube-session.js`, `extension/core/settings-schema.js`, `external-api-health`, its lifecycle tests.
-  Acceptance: on `youtube.com/feed/history` each item gets a remove button that uses the item's own feedback token. Remove by channel takes every item from that channel on the page. Each removal waits five seconds before it's sent, since YouTube can't put a history item back, and that wait shows on the item itself with its own Undo. A toast can't carry it: with Action Notices off (the default) a toast with Undo isn't drawn (`isQuietToast`, `extension/ytkit.js:3496`), and Compact Clean UI hides every toast (`extension/early.css:206`). Leaving the page in those five seconds cancels what wasn't sent. Failures go to `external-api-health`. Build it after the throwaway-account sitting confirms the Innertube writes.
   Complexity: M
 
 - [ ] P2: Search the titles of videos you've watched, locally
