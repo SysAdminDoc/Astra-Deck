@@ -9874,6 +9874,18 @@
   "subscriptionGroupEmpty": {
     "message": "Aucune chaîne dans ce groupe pour l’instant. Choisissez Modifier les chaînes pour en ajouter."
   },
+  "subscriptionGroupOneCreator": {
+    "message": "Un seul créateur : afficher ces chaînes sous le nom du groupe"
+  },
+  "subscriptionGroupOneCreatorOnTpl": {
+    "message": "{group} s’affiche maintenant comme un seul créateur"
+  },
+  "subscriptionGroupOneCreatorOffTpl": {
+    "message": "{group} affiche de nouveau le nom de chaque chaîne"
+  },
+  "subscriptionDigestCreatorTpl": {
+    "message": "{shown} affichées / un seul créateur"
+  },
   "subscriptionGroupNameAria": {
     "message": "Nom du groupe"
   },

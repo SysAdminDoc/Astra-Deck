@@ -14,6 +14,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Local Summary reads as much of a long video as Chrome's on-device model can hold. When the captions are longer than that, it summarizes them in up to six parts and then sums up the parts, showing which part it's on. Closing the dialog stops it between parts. Browsers that don't report how much the model holds keep the 4,000-character sample from before.
 - When the on-device model still turns the captions down as too long, the key lines you get say so.
 - Black Screen Before a Reminder, under Digital Wellbeing, fades the screen to black for two seconds before a break or limit reminder shows its text. With Reduced Motion on it cuts straight to black. The idea comes from a 2026 study where a plain black screen was the cue people most wanted to keep using.
+- A subscription group can be marked as one creator in its Edit Channels panel, for someone with a main channel, a clips channel and a VOD channel. Its videos then show the group's name in place of each channel's own, and the Group Digest counts the group as one creator. The link still opens the channel the video came from. The mark travels with JSON and OPML exports. Grayjay users asked for this.
 
 ### Fixed
 

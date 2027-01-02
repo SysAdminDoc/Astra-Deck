@@ -9874,6 +9874,18 @@
   "subscriptionGroupEmpty": {
     "message": "이 그룹에는 아직 채널이 없습니다. 채널 편집을 선택해 추가하세요."
   },
+  "subscriptionGroupOneCreator": {
+    "message": "한 명의 크리에이터: 이 채널들을 그룹 이름으로 표시"
+  },
+  "subscriptionGroupOneCreatorOnTpl": {
+    "message": "{group}이(가) 이제 한 명의 크리에이터로 표시됩니다"
+  },
+  "subscriptionGroupOneCreatorOffTpl": {
+    "message": "{group}에 각 채널 이름이 다시 표시됩니다"
+  },
+  "subscriptionDigestCreatorTpl": {
+    "message": "{shown}개 표시 / 크리에이터 1명"
+  },
   "subscriptionGroupNameAria": {
     "message": "그룹 이름"
   },

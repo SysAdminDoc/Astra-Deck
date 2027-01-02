@@ -131,13 +131,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: once 1.6.0 is stable, the userscript installs and runs in ScriptCat, and ScriptCat becomes an optional third fixture.
   Complexity: M
 
-- [ ] P3: Group one creator's channels
-  Why: Grayjay users asked to see a creator's main, clips and VOD channels as one (22 reactions).
-  Evidence: Grayjay #244.
-  Touches: `extension/features/subscription-groups/index.js`.
-  Acceptance: a group can be marked as one creator, and its channels show under one name in the group's feed and digest.
-  Complexity: S
-
 - [ ] P3: Hover a caption word for its meaning and keep a word list
   Why: Language Reactor, easysubs and Kitsumi all do it, and Language Reactor charges for the saved list.
   Evidence: Language Reactor's store listing, easysubs and Kitsumi READMEs.

@@ -9874,6 +9874,18 @@
   "subscriptionGroupEmpty": {
     "message": "В этой группе пока нет каналов. Нажмите «Изменить каналы», чтобы добавить."
   },
+  "subscriptionGroupOneCreator": {
+    "message": "Один автор: показывать эти каналы под названием группы"
+  },
+  "subscriptionGroupOneCreatorOnTpl": {
+    "message": "«{group}» теперь показывается как один автор"
+  },
+  "subscriptionGroupOneCreatorOffTpl": {
+    "message": "«{group}» снова показывает название каждого канала"
+  },
+  "subscriptionDigestCreatorTpl": {
+    "message": "Показано: {shown} / один автор"
+  },
   "subscriptionGroupNameAria": {
     "message": "Название группы"
   },

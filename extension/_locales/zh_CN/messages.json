@@ -9874,6 +9874,18 @@
   "subscriptionGroupEmpty": {
     "message": "此分组中还没有频道。选择“编辑频道”来添加。"
   },
+  "subscriptionGroupOneCreator": {
+    "message": "同一创作者：以分组名称显示这些频道"
+  },
+  "subscriptionGroupOneCreatorOnTpl": {
+    "message": "“{group}”现在显示为同一创作者"
+  },
+  "subscriptionGroupOneCreatorOffTpl": {
+    "message": "“{group}”重新显示各频道自己的名称"
+  },
+  "subscriptionDigestCreatorTpl": {
+    "message": "显示 {shown} 个 / 同一创作者"
+  },
   "subscriptionGroupNameAria": {
     "message": "组名"
   },

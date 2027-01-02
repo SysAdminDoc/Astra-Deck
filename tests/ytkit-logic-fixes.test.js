@@ -643,7 +643,8 @@ test('subscriptionGroups ships an Edit Channels membership editor with empty-sta
         'description must point at the shipped membership editor');
     assert.match(block, /dataset\.action = 'edit-channels'/,
         'toolbar must expose an Edit Channels action for the active group');
-    const panelBlock = methodSlice(block, '_renderMembersPanel(groupId) {', 6000);
+    // 7200 since the One creator switch joined the panel's head.
+    const panelBlock = methodSlice(block, '_renderMembersPanel(groupId) {', 7200);
     assert.match(panelBlock, /_collectRenderedCardSummaries\(\)/,
         'editor must reuse the same per-card channel identity extraction as the filter');
     assert.match(panelBlock, /setAttribute\('role', 'dialog'\)/, 'editor panel must be a dialog');

@@ -9942,6 +9942,18 @@
   "subscriptionGroupEmpty": {
     "message": "No channels in this group yet. Choose Edit Channels to add some."
   },
+  "subscriptionGroupOneCreator": {
+    "message": "One creator: show these channels under the group's name"
+  },
+  "subscriptionGroupOneCreatorOnTpl": {
+    "message": "{group} now shows as one creator"
+  },
+  "subscriptionGroupOneCreatorOffTpl": {
+    "message": "{group} shows each channel's own name again"
+  },
+  "subscriptionDigestCreatorTpl": {
+    "message": "{shown} shown / one creator"
+  },
   "subscriptionGroupNameAria": {
     "message": "Group name"
   },

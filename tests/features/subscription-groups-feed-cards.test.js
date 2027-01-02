@@ -343,6 +343,52 @@ test('with Home kept hidden ahead of Subscriptions, everything acts on the Subsc
     }
 });
 
+test('a group marked as one creator shows its name on its cards and in the digest, and keeps it through OPML', async () => {
+    const { feature, appState, subsGrid, restore } = setup({
+        settings: {
+            subscriptionGroupData: {
+                linus: { name: 'Linus', channelIds: ['@mainchannel', '@clipschannel'], idFormat: 2 },
+                other: { name: 'Other', channelIds: ['@someoneelse'], idFormat: 2 }
+            }
+        },
+        deps: { showToast: () => {} }
+    });
+    const creatorName = (card) => card.querySelector('a.ytAttributedStringLink').getAttribute('data-ytkit-creator-name');
+    try {
+        ['@mainchannel', '@clipschannel', '@someoneelse'].forEach((handle, index) => {
+            subsGrid.appendChild(slot(`CCCCCCCCCC${index}`, { href: `/${handle}` }));
+        });
+        const cards = subsGrid.children;
+        feature._activeGroupId = 'linus';
+        feature._applyGroupFilter();
+        assert.deepEqual(cards.map(creatorName), [null, null, null], 'an ordinary group keeps the channels\' names');
+
+        feature._setGroupOneCreator('linus', true);
+        assert.equal(appState.settings.subscriptionGroupData.linus.oneCreator, true);
+        assert.deepEqual(cards.map(creatorName), ['Linus', 'Linus', null]);
+        const digest = feature._buildGroupDigestEntries();
+        assert.deepEqual(digest.map((entry) => [entry.groupId, entry.oneCreator]), [['linus', true], ['other', false]]);
+
+        const opml = feature._buildGroupsOpml();
+        assert.match(opml, /astra:id="linus"[^>]*astra:oneCreator="1"/);
+        assert.doesNotMatch(opml, /astra:id="other"[^>]*astra:oneCreator/);
+        assert.equal(feature._parseGroupsOpml(opml).groups.linus.oneCreator, true);
+
+        feature._activeGroupId = 'other';
+        feature._applyGroupFilter();
+        assert.deepEqual(cards.map(creatorName), [null, null, null], 'another group clears the creator name');
+
+        feature._activeGroupId = 'linus';
+        feature._applyGroupFilter();
+        feature._setGroupOneCreator('linus', false);
+        assert.equal('oneCreator' in appState.settings.subscriptionGroupData.linus, false);
+        assert.deepEqual(cards.map(creatorName), [null, null, null]);
+    } finally {
+        await flush();
+        restore();
+    }
+});
+
 test('a page with no browse pages still sorts its one grid', () => {
     const { feature, subsGrid, restore } = setup({ layout: 'plain' });
     try {

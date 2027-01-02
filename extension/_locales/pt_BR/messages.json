@@ -9874,6 +9874,18 @@
   "subscriptionGroupEmpty": {
     "message": "Ainda não há canais neste grupo. Escolha Editar canais para adicionar alguns."
   },
+  "subscriptionGroupOneCreator": {
+    "message": "Um só criador: mostrar estes canais com o nome do grupo"
+  },
+  "subscriptionGroupOneCreatorOnTpl": {
+    "message": "{group} agora aparece como um só criador"
+  },
+  "subscriptionGroupOneCreatorOffTpl": {
+    "message": "{group} volta a mostrar o nome de cada canal"
+  },
+  "subscriptionDigestCreatorTpl": {
+    "message": "{shown} exibidos / um só criador"
+  },
   "subscriptionGroupNameAria": {
     "message": "Nome do grupo"
   },

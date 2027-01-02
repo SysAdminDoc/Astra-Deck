@@ -341,11 +341,17 @@
                     :is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :first-child{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
                     :is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :not(:first-child){flex-shrink:0;}
                     .ytkit-sub-hidden-by-group,.ytkit-sub-hidden-by-type{display:none !important;}
+                    [data-ytkit-creator-name],[data-ytkit-creator-name] *{font-size:0 !important;}
+                    [data-ytkit-creator-name]::before{content:attr(data-ytkit-creator-name);font-size:var(--ytkit-creator-size,1.2rem);}
                     .ytkit-sub-group-empty{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.28);color:#fde68a;font:12px/1.45 Roboto,Arial,sans-serif;}
                     .ytkit-sub-members-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24);}
                     .ytkit-sub-members-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;}.ytkit-sub-members-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}.ytkit-sub-members-action{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#f8fafc);font:700 12px/1 Roboto,Arial,sans-serif;cursor:pointer;}.ytkit-sub-members-action:hover{background:var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12));}.ytkit-sub-members-action--danger{color:#fecaca;border-color:rgba(239,68,68,0.4);}html:not([dark]) .ytkit-sub-members-action{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.18);}html:not([dark]) .ytkit-sub-members-action--danger{color:#991b1b;border-color:rgba(153,27,27,0.35);}
                     .ytkit-sub-members-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif;}
                     .ytkit-sub-members-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif;}
+                    .ytkit-sub-members-creator{display:flex;align-items:center;gap:8px;margin-top:8px;color:#e5e7eb;font:12px/1.3 Roboto,Arial,sans-serif;cursor:pointer;}
+                    .ytkit-sub-members-creator input{accent-color:#7c3aed;cursor:pointer;margin:0;}
+                    .ytkit-sub-members-creator input:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
+                    html:not([dark]) .ytkit-sub-members-creator{color:var(--yt-spec-text-primary,#0f0f0f);}
                     .ytkit-sub-members-close{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation;}
                     .ytkit-sub-members-close:hover{background:rgba(255,255,255,0.08);}
                     .ytkit-sub-members-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;max-height:280px;overflow:auto;}
@@ -731,6 +737,7 @@
                         if ((savedFormat1 || raw.handlePrefixes === true) && channelIds.some(channelId => /^@[A-Za-z0-9._-]+$/.test(channelId))) {
                             sanitized[id].handlePrefixes = true;
                         }
+                        if (raw.oneCreator === true) sanitized[id].oneCreator = true;
                         const parentId = String(raw.parentId || '');
                         if (parentId && parentId !== id && parentId.length <= 64 && isSafeObjectKey(parentId)) rawParentById[id] = parentId;
                     }
@@ -955,6 +962,12 @@
                 const groups = this._readGroups();
                 const active = this._activeGroupId;
                 const allowed = active && groups[active] ? this._getGroupChannelIdSet(active, groups) : null;
+                const creatorName = allowed && groups[active].oneCreator === true
+                    ? String(groups[active].name || active)
+                    : '';
+                // A card recycled into a channel outside the group is hidden,
+                // so only leaving the creator group needs the names cleared.
+                if (!creatorName) this._clearCreatorLabels();
                 const cards = this._feedCards();
                 return this._runCardBatch('group-filter', cards, card => {
                     if (!allowed) {
@@ -963,8 +976,50 @@
                     }
                     const channelId = this._extractChannelIdFromCard(card);
                     if (!channelId || !this._groupSetHas(allowed, channelId)) card.classList.add('ytkit-sub-hidden-by-group');
-                    else card.classList.remove('ytkit-sub-hidden-by-group');
+                    else {
+                        card.classList.remove('ytkit-sub-hidden-by-group');
+                        if (creatorName) this._labelCreatorCard(card, creatorName);
+                    }
                 }, () => this._renderGroupEmptyState(allowed));
+            },
+
+            // In a group marked as one creator, each card shows the group's
+            // name where the channel's own would be. Only the look changes: the
+            // link still opens that channel, and its own name stays in the
+            // text, so a screen reader hears both.
+            _labelCreatorCard(card, name) {
+                const target = this._channelNameElement(card);
+                if (!target) return;
+                if (!target.hasAttribute('data-ytkit-creator-name')) {
+                    // Read before the attribute turns the link's own text to 0.
+                    const size = typeof getComputedStyle === 'function' ? getComputedStyle(target).fontSize : '';
+                    if (size) target.style.setProperty('--ytkit-creator-size', size);
+                }
+                if (target.getAttribute('data-ytkit-creator-name') !== name) target.setAttribute('data-ytkit-creator-name', name);
+            },
+
+            _clearCreatorLabels() {
+                document.querySelectorAll('[data-ytkit-creator-name]').forEach(el => {
+                    el.removeAttribute('data-ytkit-creator-name');
+                    el.style?.removeProperty?.('--ytkit-creator-size');
+                });
+            },
+
+            _setGroupOneCreator(groupId, oneCreator) {
+                const groups = this._readGroups();
+                const group = groups[groupId];
+                if (!group) return;
+                const next = { ...group, updatedAt: Date.now() };
+                if (oneCreator) next.oneCreator = true;
+                else delete next.oneCreator;
+                this._writeGroups({ ...groups, [groupId]: next });
+                if (this._activeGroupId === groupId) this._applyGroupFilter();
+                if (this._digestPanel) this._renderDigestPanel();
+                const label = group.name || groupId;
+                showToast(oneCreator
+                    ? t('subscriptionGroupOneCreatorOnTpl', '{group} now shows as one creator').replace('{group}', () => label)
+                    : t('subscriptionGroupOneCreatorOffTpl', '{group} shows each channel\'s own name again').replace('{group}', () => label),
+                '#22c55e');
             },
 
             _applyContentTypeFilter() {
@@ -1096,7 +1151,8 @@
                 return Math.round(ageMs / (24 * 60 * 60 * 1000));
             },
 
-            _extractChannelNameFromCard(card, channelId = '') {
+            // The card's channel name link: the first of these that has text.
+            _channelNameElement(card) {
                 const selectors = [
                     'ytd-channel-name #text a',
                     'ytd-channel-name a',
@@ -1105,9 +1161,15 @@
                     'a[href*="/@"]'
                 ];
                 for (const selector of selectors) {
-                    const text = (card.querySelector(selector)?.textContent || '').trim();
-                    if (text) return text.slice(0, 120);
+                    const el = card.querySelector(selector);
+                    if ((el?.textContent || '').trim()) return el;
                 }
+                return null;
+            },
+
+            _extractChannelNameFromCard(card, channelId = '') {
+                const text = (this._channelNameElement(card)?.textContent || '').trim();
+                if (text) return text.slice(0, 120);
                 return String(channelId || '').slice(0, 120);
             },
 
@@ -1157,6 +1219,7 @@
                     return {
                         groupId,
                         name: groups[groupId]?.name || groupId,
+                        oneCreator: groups[groupId]?.oneCreator === true,
                         depth,
                         renderedVideos: matches.length,
                         newVideos: newMatches.length,
@@ -1660,10 +1723,13 @@
                     count.textContent = t('subscriptionDigestNewTpl', '{count} new').replace('{count}', String(entry.newVideos));
                     const rendered = document.createElement('div');
                     rendered.className = 'ytkit-sub-digest-muted';
-                    rendered.textContent = tCount(entry.renderedChannels, 'subscriptionDigestRenderedTpl',
-                        '{shown} shown / {channels} channel', '{shown} shown / {channels} channels')
-                        .replace('{shown}', String(entry.renderedVideos))
-                        .replace('{channels}', () => String(entry.renderedChannels));
+                    rendered.textContent = entry.oneCreator
+                        ? t('subscriptionDigestCreatorTpl', '{shown} shown / one creator')
+                            .replace('{shown}', String(entry.renderedVideos))
+                        : tCount(entry.renderedChannels, 'subscriptionDigestRenderedTpl',
+                            '{shown} shown / {channels} channel', '{shown} shown / {channels} channels')
+                            .replace('{shown}', String(entry.renderedVideos))
+                            .replace('{channels}', () => String(entry.renderedChannels));
                     const actions = document.createElement('div');
                     actions.className = 'ytkit-sub-digest-actions';
                     const mark = document.createElement('button');
@@ -2986,6 +3052,7 @@
                 this._toolbar = null;
                 document.querySelectorAll('.ytkit-sub-hidden-by-group').forEach(el => el.classList.remove('ytkit-sub-hidden-by-group'));
                 document.querySelectorAll('.ytkit-sub-hidden-by-type').forEach(el => el.classList.remove('ytkit-sub-hidden-by-type'));
+                this._clearCreatorLabels();
                 document.querySelectorAll('.ytkit-sub-new-badge').forEach(el => el.remove());
                 document.querySelectorAll('.ytkit-sub-dead-badge, .ytkit-sub-staged-badge').forEach(el => el.remove());
                 document.querySelectorAll('[data-ytkit-dead-channel], [data-ytkit-staged-unsubscribe]').forEach(el => {
@@ -3097,7 +3164,18 @@
                 const meta = document.createElement('div');
                 meta.className = 'ytkit-sub-members-meta';
                 meta.textContent = t('subscriptionMembersMeta', 'Check a channel to add it to this group. Changes save immediately. Scroll the feed to surface more channels.');
-                titleWrap.append(title, meta);
+                // One creator's main, clips and VOD channels, shown under the
+                // group's name in its feed and digest.
+                const creator = document.createElement('label');
+                creator.className = 'ytkit-sub-members-creator';
+                const creatorBox = document.createElement('input');
+                creatorBox.type = 'checkbox';
+                creatorBox.checked = group.oneCreator === true;
+                creatorBox.addEventListener('change', () => this._setGroupOneCreator(groupId, creatorBox.checked));
+                const creatorText = document.createElement('span');
+                creatorText.textContent = t('subscriptionGroupOneCreator', 'One creator: show these channels under the group\'s name');
+                creator.append(creatorBox, creatorText);
+                titleWrap.append(title, meta, creator);
                 const close = document.createElement('button');
                 close.type = 'button';
                 close.className = 'ytkit-sub-members-close';
@@ -3261,6 +3339,8 @@
                     dismiss(false);
                     this._renderToolbar();
                     this._renderMembersPanel(groupId);
+                    // A creator group's cards carry its name.
+                    if (latestGroup.oneCreator === true && this._activeGroupId === groupId) this._applyGroupFilter();
                     if (typeof showToast === 'function') {
                         showToast(t('subscriptionGroupRenamed', 'Group renamed'), '#7c3aed', { duration: 2 });
                     }
@@ -3540,8 +3620,9 @@
                     const color = this._xmlEscape(group.color || '#7c3aed');
                     const sortMode = this._xmlEscape(this._normalizeSubscriptionSortMode(group.sortMode));
                     const prefixes = group.handlePrefixes === true ? ' astra:handlePrefixes="1"' : '';
+                    const creator = group.oneCreator === true ? ' astra:oneCreator="1"' : '';
                     // i18n-static: OPML export mirrors the user-entered group name as its title.
-                    lines.push(`${pad}<outline text="${name}" title="${name}" astra:type="group" astra:id="${this._xmlEscape(id)}" astra:color="${color}" astra:sortMode="${sortMode}" astra:idFormat="${CHANNEL_ID_FORMAT}"${prefixes}>`);
+                    lines.push(`${pad}<outline text="${name}" title="${name}" astra:type="group" astra:id="${this._xmlEscape(id)}" astra:color="${color}" astra:sortMode="${sortMode}" astra:idFormat="${CHANNEL_ID_FORMAT}"${prefixes}${creator}>`);
                     const seen = new Set();
                     for (const channelId of Array.isArray(group.channelIds) ? group.channelIds : []) {
                         const safeChannelId = this._sanitizeOpmlChannelId(channelId);
@@ -3633,6 +3714,7 @@
                         idFormat: CHANNEL_ID_FORMAT,
                         updatedAt: now
                     };
+                    if (attrs['astra:oneCreator'] === '1') groups[groupId].oneCreator = true;
                     // Astra's own export from before format 2 carries the ids
                     // it saved, cut-short handles included.
                     // A migrated group exported since says so itself.

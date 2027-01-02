@@ -9874,6 +9874,18 @@
   "subscriptionGroupEmpty": {
     "message": "このグループにはまだチャンネルがありません。「チャンネルを編集」を選択して追加してください。"
   },
+  "subscriptionGroupOneCreator": {
+    "message": "1 人のクリエイター：これらのチャンネルをグループ名で表示する"
+  },
+  "subscriptionGroupOneCreatorOnTpl": {
+    "message": "{group} を 1 人のクリエイターとして表示します"
+  },
+  "subscriptionGroupOneCreatorOffTpl": {
+    "message": "{group} は各チャンネルの名前の表示に戻りました"
+  },
+  "subscriptionDigestCreatorTpl": {
+    "message": "{shown} 件表示 / 1 人のクリエイター"
+  },
   "subscriptionGroupNameAria": {
     "message": "グループ名"
   },

@@ -9874,6 +9874,18 @@
   "subscriptionGroupEmpty": {
     "message": "لا توجد قنوات في هذه المجموعة بعد. اختر تحرير القنوات لإضافة بعضها."
   },
+  "subscriptionGroupOneCreator": {
+    "message": "صانع محتوى واحد: اعرض هذه القنوات باسم المجموعة"
+  },
+  "subscriptionGroupOneCreatorOnTpl": {
+    "message": "تظهر {group} الآن كصانع محتوى واحد"
+  },
+  "subscriptionGroupOneCreatorOffTpl": {
+    "message": "تعرض {group} اسم كل قناة من جديد"
+  },
+  "subscriptionDigestCreatorTpl": {
+    "message": "{shown} معروض / صانع محتوى واحد"
+  },
   "subscriptionGroupNameAria": {
     "message": "اسم المجموعة"
   },
