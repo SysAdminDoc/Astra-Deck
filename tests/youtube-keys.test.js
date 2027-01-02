@@ -143,6 +143,10 @@ test('arrows, Home and End still move through menus, tabs and sliders', () => {
     assert.equal(page.press('ArrowDown', { target: player }), false);
     assert.equal(page.press('Home', { target: player }), false);
     assert.equal(page.press('k', { target: inside('menuitem') }), false);
+    // The player's seek and volume bars are sliders, but they're the player.
+    const playerSlider = { tagName: 'DIV', closest: (list) => (list.includes('[role="slider"]') || list.includes('.ytp-progress-bar') ? {} : null) };
+    assert.equal(page.press('ArrowLeft', { target: playerSlider }), false);
+    assert.equal(page.press('End', { target: playerSlider }), false);
 });
 
 test('Shift+N and Shift+P go by their own row, and the filter follows the setting live', () => {

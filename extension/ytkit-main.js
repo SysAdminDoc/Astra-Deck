@@ -2308,6 +2308,9 @@
         + '[role="radiogroup"], [role="radio"], [role="tree"], [role="treeitem"], [role="grid"], '
         + '[role="gridcell"], [role="slider"], [role="spinbutton"], [role="scrollbar"]';
     var NAVIGATION_ROWS = { seekArrows: true, volumeArrows: true, homeEnd: true };
+    // The player's own seek and volume bars are sliders too, and focus stays
+    // on the seek bar after a click on it. A blocked key stays off there.
+    var PLAYER_SLIDERS = '.ytp-progress-bar, .ytp-volume-panel';
     var off = {};
     var anyOff = false;
 
@@ -2341,7 +2344,7 @@
         if (typedInto(target)) return;
         var canClose = target && typeof target.closest === 'function';
         if (row === 'space' && canClose && target.closest(PRESSABLE)) return;
-        if (NAVIGATION_ROWS[row] && canClose && target.closest(NAVIGABLE)) return;
+        if (NAVIGATION_ROWS[row] && canClose && target.closest(NAVIGABLE) && !target.closest(PLAYER_SLIDERS)) return;
         event.stopImmediatePropagation();
     }
 
