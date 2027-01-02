@@ -4879,6 +4879,7 @@ const STORAGE_KEYS = Object.freeze({
             hideWatchedMode: 'dim',
             antiTranslate: false,
             antiTranslateChannelExceptions: '',
+            keepFirstSeenTitles: false,
             pauseOtherTabs: false,
 
             // v3.2.0 wave 2
@@ -16131,6 +16132,21 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 destroy() {}
             }
         ]),
+        globalThis.YTKitFeatures?.antiTranslate?.createFirstSeenFeature?.({
+            documentRef: document,
+            readSetting: (key) => appState.settings?.[key],
+            storageReadJSON,
+            storageWriteJSON,
+            addMutationRule,
+            removeMutationRule,
+            addNavigateRule,
+            removeNavigateRule,
+            writePageText,
+            titlesDiffer,
+            parseThumbnailUrl,
+            log: (message) => DebugManager.log('FirstSeen', message),
+            t
+        }) || { id: 'keepFirstSeenTitles', name: t('feature_keepFirstSeenTitles_name', 'Keep First Titles and Thumbnails'), group: 'Content', icon: 'history', init() { DebugManager.log('FirstSeen', 'Feature module unavailable'); }, destroy() {} },
         {
             id: 'pauseOtherTabs',
             name: t('feature_pauseOtherTabs_name', 'Pause Other Tabs on Play'),

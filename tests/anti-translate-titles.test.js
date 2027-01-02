@@ -750,3 +750,100 @@ test('oEmbed restores titles for channels with non-ASCII @handles and matches NF
     assert.equal(exceptedCard.span.textContent, 'Translated Title');
     envExc.feature.destroy();
 });
+
+// Keep First Titles and Thumbnails lives in the same module and reads the
+// same cards.
+const { createFirstSeenFeature, FIRST_SEEN_KEY } = require('../extension/features/anti-translate/index.js');
+const { parseThumbnailUrl } = require('../extension/core/youtube-thumbnails.js');
+const { isPrivateMemoryStorageKey, DURABLE_DOMAIN_REGISTRY } = require('../extension/core/persisted-domains.js');
+
+const thumbUrl = (videoId, file, query = 'sqp=a') => `https://i.ytimg.com/vi/${videoId}/${file}.jpg?${query}`;
+
+function firstSeenSetup({ stored = null, settings = {} } = {}) {
+    const html = new El('html');
+    html._root = true;
+    const body = html.append(new El('body'));
+    const saved = [];
+    const feature = createFirstSeenFeature({
+        documentRef: {
+            querySelectorAll: (selector) => html.querySelectorAll(selector),
+            querySelector: (selector) => html.querySelector(selector)
+        },
+        readSetting: (key) => settings[key],
+        storageReadJSON: (key, fallback) => (key === FIRST_SEEN_KEY && stored ? stored : fallback),
+        storageWriteJSON: (key, value) => saved.push([key, value]),
+        setTimeoutFn: () => 1,
+        clearTimeoutFn() {},
+        titlesDiffer: titles.titlesDiffer,
+        parseThumbnailUrl,
+        ...pageText
+    });
+    feature.init();
+    const card = (videoId, title, src) => {
+        const built = lockupCard(videoId, title);
+        built.img = new El('img', { src });
+        built.lockup.prepend(new El('yt-thumbnail-view-model', {}, [built.img]));
+        body.append(built.lockup);
+        return built;
+    };
+    return { feature, card, saved, settings };
+}
+
+test('a card keeps the first title and thumbnail it showed, and gets YouTube\'s back when switched off', () => {
+    const env = firstSeenSetup();
+    const card = env.card(VIDEO, 'First title', thumbUrl(VIDEO, 'hq720'));
+    const small = env.card(VIDEO, 'First title', thumbUrl(VIDEO, 'mqdefault'));
+    env.feature._process();
+
+    // Test & compare hands the next page a second title and a _custom_2 twin.
+    card.span.textContent = 'Second title';
+    card.heading.setAttribute('title', 'Second title');
+    card.img.setAttribute('src', thumbUrl(VIDEO, 'hq720_custom_2', 'sqp=b'));
+    // Only the query string changed here, so it's the same picture.
+    small.img.setAttribute('src', thumbUrl(VIDEO, 'mqdefault', 'sqp=c'));
+    env.feature._process();
+    assert.equal(card.span.textContent, 'First title');
+    assert.equal(card.heading.getAttribute('title'), 'First title');
+    assert.equal(card.img.getAttribute('src'), thumbUrl(VIDEO, 'hq720'));
+    assert.equal(small.img.getAttribute('src'), thumbUrl(VIDEO, 'mqdefault', 'sqp=c'));
+
+    env.feature.destroy();
+    assert.equal(card.span.textContent, 'Second title');
+    assert.equal(card.heading.getAttribute('title'), 'Second title');
+    assert.equal(card.img.getAttribute('src'), thumbUrl(VIDEO, 'hq720_custom_2', 'sqp=b'));
+    const [key, store] = env.saved.at(-1);
+    assert.equal(key, 'ytkit-first-seen');
+    assert.deepEqual(store[VIDEO], {
+        t: 'First title',
+        i: { 'vi/hq720': thumbUrl(VIDEO, 'hq720'), 'vi/mqdefault': thumbUrl(VIDEO, 'mqdefault') }
+    });
+});
+
+test('DeArrow and Anti-Translate keep the titles, and the store is capped, memory-only in private and left out of backups', () => {
+    const stored = {};
+    for (let index = 0; index < 2000; index += 1) stored[`v${String(index).padStart(10, '0')}`] = { t: `Video ${index}`, i: {} };
+    const env = firstSeenSetup({ stored, settings: { deArrow: true, daReplaceThumbs: false } });
+    const card = env.card(VIDEO, 'First title', thumbUrl(VIDEO, 'hq720'));
+    env.feature._process();
+    card.span.textContent = 'Second title';
+    card.img.setAttribute('src', thumbUrl(VIDEO, 'hq720_custom_1'));
+    env.feature._process();
+    assert.equal(card.span.textContent, 'Second title', 'DeArrow decides the title');
+    assert.equal(card.img.getAttribute('src'), thumbUrl(VIDEO, 'hq720'), 'DeArrow is not swapping thumbnails, so this one is kept');
+
+    env.settings.deArrow = false;
+    env.settings.antiTranslate = true;
+    env.feature._process();
+    assert.equal(card.span.textContent, 'Second title', 'Anti-Translate decides the title');
+
+    env.feature.destroy();
+    const store = env.saved.at(-1)[1];
+    assert.equal(Object.keys(store).length, 2000);
+    assert.equal(store.v0000000000, undefined, 'the oldest video makes room');
+    assert.equal(store[VIDEO].t, '', 'no title was recorded while others owned it');
+
+    const domain = DURABLE_DOMAIN_REGISTRY.find((entry) => entry.key === 'ytkit-first-seen');
+    assert.equal(domain?.backup, 'exclude');
+    assert.equal(domain?.location, 'extension-local');
+    assert.equal(isPrivateMemoryStorageKey('ytkit-first-seen'), true);
+});

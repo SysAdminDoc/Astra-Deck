@@ -2536,6 +2536,12 @@
   "feature_antiTranslateChannelExceptions_name": {
     "message": "Оставлять переводные названия для"
   },
+  "feature_keepFirstSeenTitles_name": {
+    "message": "Сохранять первые названия и обложки"
+  },
+  "feature_keepFirstSeenTitles_desc": {
+    "message": "Показывает первое название и обложку, которые вы видели у каждого видео, даже когда YouTube тестирует другие или автор их меняет. Запоминает до 2000 видео на этом устройстве. Пока включены DeArrow и Антиперевод, приоритет у них."
+  },
   "feature_antiTranslateChapters_desc": {
     "message": "Показывает названия глав на языке оригинала в списке глав и рядом с временем в плеере."
   },

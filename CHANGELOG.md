@@ -10,6 +10,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 - Remaining Time Display can show the clock time the video ends at your current speed, like "ends 9:42 PM", with Show When It Ends. Show Playlist Duration has the same option for a whole playlist, and on a video in the playlist it counts from where you are. Both use your own 12- or 24-hour clock, and name the day once it's past midnight. The idea comes from Chrono.
 - Age Restriction Bypass says so when a video uses a stricter age check than it can get past, and puts YouTube's own prompt back in place of an embed that only shows an error. A video whose owner turned off playback on other sites gets its own notice, and the bypass leaves it alone.
+- Keep First Titles and Thumbnails keeps showing the first title and thumbnail you saw for each video, so a video YouTube is testing under other titles or a creator renamed later looks the way it did the first time. A thumbnail only changes back when YouTube serves another version at the same size. It remembers up to 2,000 videos on this device (in memory only in a private window), stays out of backups, and Reset all data clears it. DeArrow and Anti-Translate come first while they're on. The idea comes from remove-multi-titles-yt.
 
 ### Fixed
 

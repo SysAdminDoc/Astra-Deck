@@ -2536,6 +2536,12 @@
   "feature_antiTranslateChannelExceptions_name": {
     "message": "Mantieni i titoli tradotti per"
   },
+  "feature_keepFirstSeenTitles_name": {
+    "message": "Mantieni i primi titoli e miniature"
+  },
+  "feature_keepFirstSeenTitles_desc": {
+    "message": "Continua a mostrare il primo titolo e la prima miniatura che hai visto per ogni video quando YouTube ne prova altri o il creator li cambia. Ricorda fino a 2.000 video su questo dispositivo. DeArrow e Anti-traduzione hanno la precedenza quando sono attivi."
+  },
   "feature_antiTranslateChapters_desc": {
     "message": "Mostra i titoli dei capitoli nella lingua originale, nell'elenco dei capitoli e accanto al tempo del player."
   },

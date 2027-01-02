@@ -573,8 +573,326 @@
         return [titlesFeature, exceptionsFeature];
     }
 
+    // Keep First Titles and Thumbnails. YouTube's Test & compare shows one
+    // video under several titles and thumbnails, and creators rename videos
+    // after they publish. The first title and thumbnail a card showed are
+    // kept (in memory only in a private window) and put back when a later
+    // card shows another.
+    //
+    // A thumbnail is only swapped for one of the same size and format. Cards
+    // load hq720, hqdefault, mqdefault or Shorts art, and only a _custom_N
+    // twin of the same size is another version of the same picture. Only
+    // addresses YouTube itself served are ever shown.
+    //
+    // DeArrow and Anti-Translate change titles on purpose, so while either
+    // is on the titles are theirs. Thumbnails likewise belong to DeArrow's
+    // thumbnail swap and to Anti-Translate Thumbnails while those are on.
+    const FIRST_SEEN_KEY = 'ytkit-first-seen';
+    const FIRST_SEEN_MAX_VIDEOS = 2000;
+    const FIRST_SEEN_MAX_SIZES = 4;
+    const FIRST_SEEN_MAX_TITLE = 300;
+    const FIRST_SEEN_ATTR = 'data-ytkit-first-seen';
+    const FIRST_SEEN_CARD_TITLES = [
+        '#video-title:not(.daCustomTitle):not([data-ytkit-dearrow-title])',
+        'a.ytLockupMetadataViewModelTitle:not(.daCustomTitle):not([data-ytkit-dearrow-title])',
+        'a.yt-lockup-metadata-view-model__title:not(.daCustomTitle):not([data-ytkit-dearrow-title])'
+    ].join(', ');
+    const FIRST_SEEN_CARD_HOSTS = 'yt-lockup-view-model, ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, ytd-playlist-panel-video-renderer';
+    const FIRST_SEEN_THUMBS = 'yt-thumbnail-view-model img, ytd-thumbnail img, #thumbnail img';
+
+    function createFirstSeenFeature(deps = {}) {
+        const core = globalThis.YTKitCore || {};
+        const {
+            documentRef = globalThis.document,
+            readSetting = () => undefined,
+            storageReadJSON = (_key, fallback) => fallback,
+            storageWriteJSON = () => {},
+            addMutationRule = () => {},
+            removeMutationRule = () => {},
+            addNavigateRule = () => {},
+            removeNavigateRule = () => {},
+            setTimeoutFn = (callback, delay) => globalThis.setTimeout(callback, delay),
+            clearTimeoutFn = (handle) => globalThis.clearTimeout(handle),
+            writePageText = core.writePageText,
+            titlesDiffer = core.titlesDiffer,
+            parseThumbnailUrl = core.parseThumbnailUrl,
+            log = () => {},
+            t = (_key, fallback) => fallback
+        } = deps;
+
+        // Size and format name the picture slot, the _custom_N suffix names
+        // which version of it.
+        const thumbParts = (url) => {
+            const parsed = parseThumbnailUrl?.(url);
+            if (!parsed) return null;
+            const variant = /_custom_\d+$/.exec(parsed.quality)?.[0] || '';
+            const size = `${parsed.webp ? 'vi_webp' : 'vi'}/${parsed.quality.slice(0, parsed.quality.length - variant.length)}`;
+            return { videoId: parsed.videoId, size, variant };
+        };
+
+        const cardVideoId = (el) => {
+            const anchor = el.matches?.('a[href]') ? el : el.closest?.('a[href]');
+            const href = String(anchor?.getAttribute?.('href') || '');
+            // A Mix or playlist card links to its first video, whose title
+            // isn't the card's. A row inside the playlist is that video.
+            if (/[?&]list=/.test(href) && !el.closest?.('ytd-playlist-video-renderer, ytd-playlist-panel-video-renderer')) return null;
+            const match = /[?&]v=([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/.exec(href)
+                || /\/shorts\/([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/.exec(href);
+            return match ? match[1] : null;
+        };
+
+        // A lockup title keeps its typography on one inner span.
+        const textTarget = (el) => {
+            const only = el.children?.length === 1 ? el.children[0] : null;
+            return only?.tagName === 'SPAN' ? only : el;
+        };
+
+        return {
+            id: 'keepFirstSeenTitles',
+            name: t('feature_keepFirstSeenTitles_name', 'Keep First Titles and Thumbnails'),
+            description: t('feature_keepFirstSeenTitles_desc', 'Keeps showing the first title and thumbnail you saw for each video when YouTube tests others or the creator changes them. It remembers up to 2,000 videos on this device. DeArrow and Anti-Translate come first while they\'re on.'),
+            group: 'Content',
+            icon: 'history',
+            _MAX_WRITES_PER_TITLE: 3,
+            _timer: null,
+            _saveTimer: null,
+            _store: null,
+            _titles: null,
+            _thumbs: null,
+            _onThumbError: null,
+
+            _schedule(delay = 400) {
+                if (this._timer) return;
+                this._timer = setTimeoutFn(() => {
+                    this._timer = null;
+                    this._process();
+                }, delay);
+            },
+
+            _read() {
+                const raw = storageReadJSON(FIRST_SEEN_KEY, null);
+                const store = new Map();
+                if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return store;
+                for (const [videoId, entry] of Object.entries(raw)) {
+                    if (!/^[A-Za-z0-9_-]{11}$/.test(videoId) || !entry || typeof entry !== 'object') continue;
+                    const thumbs = {};
+                    for (const [size, url] of Object.entries(entry.i || {})) {
+                        if (typeof url === 'string' && thumbParts(url)?.videoId === videoId) thumbs[size] = url;
+                    }
+                    store.set(videoId, { t: typeof entry.t === 'string' ? entry.t.slice(0, FIRST_SEEN_MAX_TITLE) : '', i: thumbs });
+                }
+                while (store.size > FIRST_SEEN_MAX_VIDEOS) store.delete(store.keys().next().value);
+                return store;
+            },
+
+            // Another tab may have recorded videos since this one loaded.
+            // What it saw first stays first. Videos only it knows go in
+            // front, so the cap drops those (and any this tab let go of)
+            // before this tab's own.
+            _save() {
+                if (!this._store) return;
+                const merged = new Map();
+                for (const [videoId, theirs] of this._read()) {
+                    const mine = this._store.get(videoId);
+                    if (!mine) {
+                        merged.set(videoId, theirs);
+                        continue;
+                    }
+                    if (theirs.t) mine.t = theirs.t;
+                    Object.assign(mine.i, theirs.i);
+                }
+                for (const [videoId, entry] of this._store) merged.set(videoId, entry);
+                while (merged.size > FIRST_SEEN_MAX_VIDEOS) merged.delete(merged.keys().next().value);
+                this._store = merged;
+                const kept = [...this._store].filter(([, entry]) => entry.t || Object.keys(entry.i).length);
+                try {
+                    storageWriteJSON(FIRST_SEEN_KEY, Object.fromEntries(kept));
+                } catch (error) {
+                    log(`first titles not saved: ${error?.message || error}`);
+                }
+            },
+
+            _changed() {
+                if (this._saveTimer) return;
+                this._saveTimer = setTimeoutFn(() => {
+                    this._saveTimer = null;
+                    this._save();
+                }, 2000);
+            },
+
+            // Oldest first out once the store is full.
+            _remember(videoId) {
+                let entry = this._store.get(videoId);
+                if (entry) return entry;
+                if (this._store.size >= FIRST_SEEN_MAX_VIDEOS) this._store.delete(this._store.keys().next().value);
+                entry = { t: '', i: {} };
+                this._store.set(videoId, entry);
+                return entry;
+            },
+
+            _titlesTaken() {
+                return readSetting('antiTranslate') === true || readSetting('deArrow') === true;
+            },
+
+            _thumbsTaken() {
+                return (readSetting('deArrow') === true && readSetting('daReplaceThumbs') === true)
+                    || readSetting('antiTranslateThumbnails') === true;
+            },
+
+            _process() {
+                if (!this._store) return;
+                const titles = !this._titlesTaken();
+                const thumbs = !this._thumbsTaken();
+                documentRef.querySelectorAll(FIRST_SEEN_CARD_TITLES).forEach((el) => this._processCard(el, titles, thumbs));
+            },
+
+            _processCard(el, titles, thumbs) {
+                const videoId = cardVideoId(el);
+                const written = this._titles.get(el);
+                if (written && (written.videoId !== videoId || !titles)) this._restoreTitle(el);
+                if (!videoId) return;
+                const host = el.closest?.(FIRST_SEEN_CARD_HOSTS) || null;
+                // The DeArrow extension's own crowd branding is on this card.
+                if (host?.querySelector?.('.cbCustomTitle, .cbCustomThumbnailCanvas')) return;
+                if (titles && !el.hasAttribute?.('data-ytkit-normalized') && !el.hasAttribute?.('ytkit-antitranslate')) {
+                    this._keepTitle(el, videoId);
+                }
+                const img = thumbs ? host?.querySelector?.(FIRST_SEEN_THUMBS) : null;
+                if (img) this._keepThumb(img, videoId);
+            },
+
+            _keepTitle(el, videoId) {
+                const target = textTarget(el);
+                const shown = String(target.textContent || '').trim();
+                if (!shown) return;
+                const prior = this._titles.get(el);
+                const entry = this._store.get(videoId);
+                if (!entry?.t) {
+                    // Never record what this feature wrote itself.
+                    if (prior) return;
+                    this._remember(videoId).t = shown.slice(0, FIRST_SEEN_MAX_TITLE);
+                    this._changed();
+                    return;
+                }
+                if (!titlesDiffer?.(shown, entry.t)) return;
+                // A renderer that keeps putting its title back gets three
+                // writes, not a loop.
+                const count = prior ? prior.count : 0;
+                if (count >= this._MAX_WRITES_PER_TITLE) return;
+                const attributes = prior ? prior.attributes : [];
+                const swap = (node, name) => {
+                    const value = node?.getAttribute?.(name);
+                    if (typeof value !== 'string' || !value.includes(shown)) return;
+                    attributes.push([node, name, value]);
+                    node.setAttribute(name, value.replace(shown, () => entry.t));
+                };
+                swap(el, 'title');
+                swap(el, 'aria-label');
+                swap(el.closest?.('h3[title]'), 'title');
+                const undo = writePageText(target, entry.t);
+                el.setAttribute(FIRST_SEEN_ATTR, videoId);
+                this._titles.set(el, { videoId, undo, attributes, count: count + 1 });
+            },
+
+            _restoreTitle(el) {
+                const state = this._titles?.get(el);
+                el.removeAttribute?.(FIRST_SEEN_ATTR);
+                if (!state) return;
+                this._titles.delete(el);
+                state.undo?.();
+                for (const [node, name, value] of state.attributes) node.setAttribute(name, value);
+            },
+
+            _keepThumb(img, videoId) {
+                if (img.classList?.contains?.('da-replaced-thumb') || img.hasAttribute?.('data-ytkit-original-thumbnail')) return;
+                // A srcset would win over the src written here.
+                if (img.hasAttribute?.('srcset')) return;
+                const src = img.getAttribute?.('src') || '';
+                const state = this._thumbs.get(img);
+                if (state && src === state.shown) return;
+                if (state) {
+                    // YouTube drew something newer into this image.
+                    this._thumbs.delete(img);
+                    img.removeAttribute?.(FIRST_SEEN_ATTR);
+                }
+                const parts = thumbParts(src);
+                if (!parts || parts.videoId !== videoId) return;
+                const entry = this._remember(videoId);
+                const kept = entry.i[parts.size];
+                if (!kept) {
+                    if (Object.keys(entry.i).length < FIRST_SEEN_MAX_SIZES) {
+                        entry.i[parts.size] = src;
+                        this._changed();
+                    }
+                    return;
+                }
+                // The same picture under another query string stays as it is.
+                if (kept === src || thumbParts(kept)?.variant === parts.variant) return;
+                this._thumbs.set(img, { videoId, size: parts.size, shown: kept, rendered: src });
+                img.setAttribute(FIRST_SEEN_ATTR, videoId);
+                img.addEventListener?.('error', this._onThumbError);
+                img.setAttribute('src', kept);
+            },
+
+            // The kept version is gone from YouTube's servers, so what YouTube
+            // shows now becomes the one to keep.
+            _thumbFailed(img) {
+                const state = this._thumbs?.get(img);
+                if (!state || img.getAttribute?.('src') !== state.shown) return;
+                this._restoreThumb(img);
+                const entry = this._store?.get(state.videoId);
+                if (entry?.i[state.size] === state.shown) {
+                    entry.i[state.size] = state.rendered;
+                    this._changed();
+                }
+            },
+
+            _restoreThumb(img) {
+                const state = this._thumbs?.get(img);
+                img.removeAttribute?.(FIRST_SEEN_ATTR);
+                img.removeEventListener?.('error', this._onThumbError);
+                if (!state) return;
+                this._thumbs.delete(img);
+                if (img.getAttribute?.('src') === state.shown) img.setAttribute('src', state.rendered);
+            },
+
+            init() {
+                this._store = this._read();
+                this._titles = new WeakMap();
+                this._thumbs = new WeakMap();
+                this._onThumbError = (event) => this._thumbFailed(event?.currentTarget || event?.target);
+                this._schedule(1000);
+                addMutationRule(this.id, () => this._schedule(400));
+                // Cards carry their video id, so a new page needs only a pass.
+                addNavigateRule(this.id, () => this._schedule(1200));
+            },
+
+            destroy() {
+                if (this._timer) clearTimeoutFn(this._timer);
+                this._timer = null;
+                removeMutationRule(this.id);
+                removeNavigateRule(this.id);
+                if (this._saveTimer) {
+                    clearTimeoutFn(this._saveTimer);
+                    this._saveTimer = null;
+                    this._save();
+                }
+                documentRef.querySelectorAll(`[${FIRST_SEEN_ATTR}]`).forEach((el) => {
+                    if (el.tagName === 'IMG') this._restoreThumb(el);
+                    else this._restoreTitle(el);
+                });
+                this._store = null;
+                this._titles = null;
+                this._thumbs = null;
+                this._onThumbError = null;
+            }
+        };
+    }
+
     const api = Object.freeze({
         createAntiTranslateFeatures,
+        createFirstSeenFeature,
+        FIRST_SEEN_KEY,
         LOCKUP_TAGS_ATTR
     });
     const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});

@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.124.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `571` entries across `18` categories |
-| Runtime graph | `155` modules, including `60` peeled feature modules and `370` declared feature IDs |
+| Settings schema | `572` entries across `18` categories |
+| Runtime graph | `155` modules, including `60` peeled feature modules and `371` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 564 settings, with its default, the values it takes and which builds have it.
+Every one of the 565 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -335,7 +335,7 @@ Every one of the 564 settings, with its default, the values it takes and which b
 | <a id="setting-classicSidebar"></a><strong>Classic Sidebar</strong><br><code>classicSidebar</code> | Keeps the menus in the left sidebar open under their old headings. Subscriptions goes back under Shorts, and You shows all its links. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-sidebarChannelsByName"></a><strong>Sidebar Channels A to Z</strong><br><code>sidebarChannelsByName</code> | Lists your subscriptions in the left sidebar by name, including the ones behind Show more | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-redirectHomeToSubs"></a><strong>Redirect Home to Subscriptions</strong><br><code>redirectHomeToSubs</code> | Automatically redirect the YouTube homepage to your subscriptions feed | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
-| <a id="setting-shareMenuCleaner"></a><strong>Clean Share Menu</strong><br><code>shareMenuCleaner</code> | Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube's redirect page | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-shareMenuCleaner"></a><strong>Clean Share Menu</strong><br><code>shareMenuCleaner</code> | Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube's redirect page. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-openInNewTab"></a><strong>Open Videos in New Tab</strong><br><code>openInNewTab</code> | Makes video links on the home/subscriptions page open in a new tab instead of navigating away | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-searchWhileWatching"></a><strong>Search While Watching</strong><br><code>searchWhileWatching</code> | Show YouTube search results in a lightweight watch-page panel without interrupting playback. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v4.49.0</code> |
 | <a id="setting-openInAlternativeFrontend"></a><strong>Open In Alternative Frontend</strong><br><code>openInAlternativeFrontend</code> | Adds a button next to the player that opens the video on another site, such as an Invidious or Piped server. | Default: Off | Extension + userscript<br>GitHub-full only<br>Global<br>Live apply + reversible teardown<br>Store-sensitive<br>Since <code>v0.1.0</code> |
@@ -442,7 +442,7 @@ Every one of the 564 settings, with its default, the values it takes and which b
 | <a id="setting-cinemaAmbientGlow"></a><strong>Cinema Ambient Glow</strong><br><code>cinemaAmbientGlow</code> | Projects dominant video colors as a soft glow behind the player for an immersive cinema feel | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-transcriptViewer"></a><strong>Transcript Sidebar</strong><br><code>transcriptViewer</code> | Adds a clickable transcript panel in the sidebar with timestamp navigation and export (txt/srt/clipboard/LLM prompt) | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v0.1.0</code> |
 | <a id="setting-transcriptPreferredLanguage"></a><strong>Transcript preferred language</strong><br><code>transcriptPreferredLanguage</code> | Chooses the preferred transcript caption language; auto follows the browser language before the English and first-track fallbacks. | Default: <code>auto</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.47.0</code> |
-| <a id="setting-stickyChat"></a><strong>Sticky Live Chat</strong><br><code>stickyChat</code> | Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-stickyChat"></a><strong>Sticky Live Chat</strong><br><code>stickyChat</code> | Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-restoreClassicWatchLayout"></a><strong>Classic Watch Layout</strong><br><code>restoreClassicWatchLayout</code> | Undoes the side-panel watch page YouTube started testing in October 2026. Comments and the description go back under the video, recommendations go back to the right and the theater button returns. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Experimental<br>Since <code>v4.98.0</code> |
 | <a id="setting-watchLayoutFlagOverrides"></a><strong>Extra Layout Flags</strong><br><code>watchLayoutFlagOverrides</code> | Astra already turns off the flags behind the side-panel page. Add a flag name per line to turn off more of them, or put a minus sign in front of one of Astra's to leave it on. | Default: Empty | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Experimental<br>Since <code>v4.98.0</code> |
 | <a id="setting-hideAutoChapters"></a><strong>Hide AI Chapters</strong><br><code>hideAutoChapters</code> | Removes the chapters YouTube generates on its own, from the progress bar and the chapters panel. Chapters the creator wrote in the description stay. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v4.98.0</code> |
@@ -637,7 +637,7 @@ Every one of the 564 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Video Hider and content filtering</strong>: 53 settings</summary>
+<summary><strong>Video Hider and content filtering</strong>: 54 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -694,6 +694,7 @@ Every one of the 564 settings, with its default, the values it takes and which b
 | <a id="setting-sponsoredContentFilter"></a><strong>Sponsored Content Filter</strong><br><code>sponsoredContentFilter</code> | Collapse comment and description blocks that look like sponsorships or affiliate promotions. Each item explains the match and can be restored. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v4.59.1</code> |
 | <a id="setting-bulkCardActions"></a><strong>Bulk Card Actions</strong><br><code>bulkCardActions</code> | Adds a button for picking several videos at once, so you can hide or allow them, copy their links, save up to 50 to one of your playlists, or tell YouTube you're not interested in up to 25. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-feedTriageProfile"></a><strong>Feed Triage Profile</strong><br><code>feedTriageProfile</code> | Flip on a curated focus recipe: hides Shorts, live streams, upcoming premieres, mixes, watched videos, and AI Summary. Toggling off restores prior values. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-keepFirstSeenTitles"></a><strong>Keep First Titles and Thumbnails</strong><br><code>keepFirstSeenTitles</code> | Keeps showing the first title and thumbnail you saw for each video when YouTube tests others or the creator changes them. It remembers up to 2,000 videos on this device. DeArrow and Anti-Translate come first while they're on. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v4.125.0</code> |
 
 </details>
 

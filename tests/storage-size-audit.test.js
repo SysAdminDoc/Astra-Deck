@@ -173,7 +173,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Highlight Sound Cues adds 84 for its three toggles.
     // Weekly Watch Limit and Lock My Limits add 96 with the week total and the lock record.
     // The two "ends at" switches add 59.
-    assert.equal(assessment.totalBytes, 188665);
+    // Keep First Titles and Thumbnails adds 28.
+    assert.equal(assessment.totalBytes, 188693);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

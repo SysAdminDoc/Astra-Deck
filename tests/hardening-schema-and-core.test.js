@@ -153,11 +153,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Chat Highlight Rules and Members Only Chat 561,
     // Black Screen Before a Reminder 562, Highlight Sound Cues and its
     // two kinds 565, Weekly Watch Limit, Lock My Limits and their two
-    // records 569, the two "ends at" switches 571.
+    // records 569, the two "ends at" switches 571, Keep First Titles
+    // and Thumbnails 572.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 571,
-        'SETTINGS_SCHEMA must cover all 571 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 572,
+        'SETTINGS_SCHEMA must cover all 572 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

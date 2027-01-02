@@ -2547,6 +2547,12 @@
   "feature_antiTranslateChannelExceptions_name": {
     "message": "Keep Translated Titles For"
   },
+  "feature_keepFirstSeenTitles_name": {
+    "message": "Keep First Titles and Thumbnails"
+  },
+  "feature_keepFirstSeenTitles_desc": {
+    "message": "Keeps showing the first title and thumbnail you saw for each video when YouTube tests others or the creator changes them. It remembers up to 2,000 videos on this device. DeArrow and Anti-Translate come first while they're on."
+  },
   "feature_antiTranslateChapters_desc": {
     "message": "Shows chapter titles in their original language, in the chapter list and beside the player's clock."
   },

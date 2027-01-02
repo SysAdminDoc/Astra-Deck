@@ -2536,6 +2536,12 @@
   "feature_antiTranslateChannelExceptions_name": {
     "message": "الإبقاء على العناوين المترجمة لـ"
   },
+  "feature_keepFirstSeenTitles_name": {
+    "message": "الاحتفاظ بالعناوين والصور المصغرة الأولى"
+  },
+  "feature_keepFirstSeenTitles_desc": {
+    "message": "يواصل عرض أول عنوان وأول صورة مصغرة رأيتهما لكل فيديو عندما يختبر YouTube غيرهما أو يغيّرهما صاحب القناة. يتذكر حتى 2000 فيديو على هذا الجهاز. تكون الأولوية لـ DeArrow ومنع الترجمة ما داما مفعّلين."
+  },
   "feature_antiTranslateChapters_desc": {
     "message": "يعرض عناوين الفصول بلغتها الأصلية في قائمة الفصول وبجانب توقيت المشغّل."
   },

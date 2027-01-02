@@ -2536,6 +2536,12 @@
   "feature_antiTranslateChannelExceptions_name": {
     "message": "번역된 제목 유지 채널"
   },
+  "feature_keepFirstSeenTitles_name": {
+    "message": "처음 본 제목과 썸네일 유지"
+  },
+  "feature_keepFirstSeenTitles_desc": {
+    "message": "YouTube가 다른 제목이나 썸네일을 테스트하거나 크리에이터가 바꿔도 각 동영상에서 처음 본 제목과 썸네일을 계속 표시합니다. 이 기기에 동영상을 최대 2,000개까지 기억합니다. DeArrow와 자동 번역 방지가 켜져 있으면 그쪽이 우선합니다."
+  },
   "feature_antiTranslateChapters_desc": {
     "message": "챕터 목록과 플레이어의 시간 표시 옆에 나오는 챕터 제목을 원래 언어로 표시합니다."
   },

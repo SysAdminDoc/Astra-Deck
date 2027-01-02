@@ -47,13 +47,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P3
 
-- [ ] P3: Keep the first title and thumbnail you saw for each video
-  Why: creators rotate titles and thumbnails in A/B tests and rename videos after publishing, and one extension exists only to stop that.
-  Evidence: remove-multi-titles-yt README ("remembers the first title and thumbnail you see for each video and keeps showing exactly those").
-  Touches: the title pipeline shared with DeArrow and anti-translate, a capped local store.
-  Acceptance: with the switch on, a video's card shows the first title and thumbnail recorded for it, DeArrow and anti-translate still win when they're on, and the store is capped and cleared with local data.
-  Complexity: M
-
 - [ ] P3: Let Watch Page Tabs sit in the right column, with related, playlist and chat tabs
   Why: a top Greasy Fork script puts info, comments, related videos, the playlist and chat in tabs beside the player. Astra's Watch Page Tabs (since 0.1.0) already tabs the description, comments, chapters and transcript, but only below the player.
   Evidence: YouTube + (10,277 installs, code updated 2027-01-01); `watchPageTabs` in `extension/ytkit.js` (`:30139`).

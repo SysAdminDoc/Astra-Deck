@@ -2536,6 +2536,12 @@
   "feature_antiTranslateChannelExceptions_name": {
     "message": "翻訳タイトルを維持するチャンネル"
   },
+  "feature_keepFirstSeenTitles_name": {
+    "message": "最初のタイトルとサムネイルを保持"
+  },
+  "feature_keepFirstSeenTitles_desc": {
+    "message": "YouTube が別のものをテストしたり作成者が変更したりしても、各動画で最初に見たタイトルとサムネイルを表示し続けます。このデバイスに最大 2,000 本の動画を記憶します。DeArrow と翻訳防止がオンの間はそちらが優先されます。"
+  },
   "feature_antiTranslateChapters_desc": {
     "message": "チャプター一覧と、プレーヤーの時間表示の横に出るチャプター名を元の言語で表示します。"
   },

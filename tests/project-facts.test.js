@@ -52,8 +52,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Chat Highlight Rules and Members Only Chat 561,
     // Black Screen Before a Reminder 562, Highlight Sound Cues and its
     // two kinds 565, Weekly Watch Limit, Lock My Limits and their two
-    // records 569, the two "ends at" switches 571.
-    assert.equal(facts.schemaEntries, 571);
+    // records 569, the two "ends at" switches 571, Keep First Titles
+    // and Thumbnails 572.
+    assert.equal(facts.schemaEntries, 572);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -97,8 +98,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Selectable Second Subtitles and Caption Study Mode 360, Study Cards
     // and its stills 362, Chat Highlight Rules and Members Only Chat 364,
     // Black Screen Before a Reminder 365, Highlight Sound Cues and its
-    // two kinds 368, Weekly Watch Limit and Lock My Limits 370.
-    assert.equal(facts.featureIds.length, 370);
+    // two kinds 368, Weekly Watch Limit and Lock My Limits 370, Keep First
+    // Titles and Thumbnails 371.
+    assert.equal(facts.featureIds.length, 371);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -118,7 +120,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`571` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`572` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

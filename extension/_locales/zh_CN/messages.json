@@ -2536,6 +2536,12 @@
   "feature_antiTranslateChannelExceptions_name": {
     "message": "保留以下频道的翻译标题"
   },
+  "feature_keepFirstSeenTitles_name": {
+    "message": "保留最初的标题和缩略图"
+  },
+  "feature_keepFirstSeenTitles_desc": {
+    "message": "当 YouTube 测试其他标题和缩略图或创作者更改它们时，继续显示你在每个视频上最先看到的标题和缩略图。在此设备上最多记住 2,000 个视频。DeArrow 和反翻译开启时优先使用它们。"
+  },
   "feature_antiTranslateChapters_desc": {
     "message": "在章节列表中以及播放器时间旁边，以原始语言显示章节标题。"
   },

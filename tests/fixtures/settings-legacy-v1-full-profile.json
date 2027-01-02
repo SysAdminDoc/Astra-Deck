@@ -648,6 +648,7 @@
     "_dwCapLock",
     "remainingTimeEndsAt",
     "playlistDurationEndsAt",
+    "keepFirstSeenTitles",
     "chatHighlightRules",
     "chatMembersOnly",
     "dwBlackScreenFirst"

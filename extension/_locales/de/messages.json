@@ -2536,6 +2536,12 @@
   "feature_antiTranslateChannelExceptions_name": {
     "message": "Übersetzte Titel behalten für"
   },
+  "feature_keepFirstSeenTitles_name": {
+    "message": "Erste Titel und Vorschaubilder behalten"
+  },
+  "feature_keepFirstSeenTitles_desc": {
+    "message": "Zeigt für jedes Video weiter den ersten Titel und das erste Vorschaubild, die du gesehen hast, wenn YouTube andere testet oder der Creator sie ändert. Merkt sich bis zu 2.000 Videos auf diesem Gerät. DeArrow und Anti-Übersetzung haben Vorrang, solange sie an sind."
+  },
   "feature_antiTranslateChapters_desc": {
     "message": "Zeigt Kapiteltitel in der Originalsprache, in der Kapitelliste und neben der Zeitanzeige des Players."
   },
