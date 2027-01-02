@@ -2071,6 +2071,30 @@
   "dwDailyLimitHint": {
     "message": "Wenn du diese Erinnerung schließt, bleibt sie bis zum Beginn deines nächsten lokalen Tages stumm."
   },
+  "dwWeeklyLimitTitle": {
+    "message": "Wochenlimit erreicht"
+  },
+  "dwWeeklyLimitBadgeTpl": {
+    "message": "{minutes} Min. diese Woche"
+  },
+  "dwWeeklyLimitBlockMessage": {
+    "message": "Du hast dein Limit von {limit} Minuten für diese Woche erreicht. Videos bleiben pausiert, bis deine nächste Woche beginnt."
+  },
+  "dwWeeklyLimitHardHint": {
+    "message": "Diese harte Sperre endet, wenn deine nächste Woche beginnt."
+  },
+  "dwWeeklyLimitMessageTplOne": {
+    "message": "Du hast diese Woche {minutes} Minute geschaut. Mach für heute Schluss oder komm morgen wieder."
+  },
+  "dwWeeklyLimitMessageTplOther": {
+    "message": "Du hast diese Woche {minutes} Minuten geschaut. Mach für heute Schluss oder komm morgen wieder."
+  },
+  "dwCapLockPendingTpl": {
+    "message": "Deine Limits sind gesperrt. Diese Änderung gilt ab {time}."
+  },
+  "dwCapLockPendingHintTpl": {
+    "message": "Deine Änderung an diesen Limits gilt ab {time}."
+  },
   "dwDailyLimitLeaveButton": {
     "message": "Dieses Video verlassen"
   },
@@ -3678,6 +3702,24 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "Bildschirmzeit, Zeitlimit, Tageslimit"
+  },
+  "feature_dwCapLockHours_desc": {
+    "message": "Eine lockerere Änderung an deinem Tages- oder Wochenlimit wartet so viele Stunden, bevor sie gilt. Dazu zählen ein höheres oder gar kein Limit, Schlummern statt harter Sperre, eine kürzere Sperrfrist und das Ausschalten von Digital Wellbeing. Eine strengere Änderung gilt sofort."
+  },
+  "feature_dwCapLockHours_name": {
+    "message": "Meine Limits sperren"
+  },
+  "feature_dwCapLockHours_search": {
+    "message": "Sperre, Verpflichtung, Wartezeit, Verzögerung, Selbstkontrolle"
+  },
+  "feature_dwWeeklyCapMin_desc": {
+    "message": "Wie viele Minuten du pro Woche schauen willst, oder 0 für kein Wochenlimit. Es funktioniert wie das Tageslimit und nutzt dieselbe Aktion. Die Woche beginnt am Sonntag oder Montag, je nach Sprache deines Browsers."
+  },
+  "feature_dwWeeklyCapMin_name": {
+    "message": "Wöchentliches Limit"
+  },
+  "feature_dwWeeklyCapMin_search": {
+    "message": "Wochenlimit, Bildschirmzeit, Zeitlimit"
   },
   "feature_dwDailyCapMode_desc": {
     "message": "Lege fest, ob das Tageslimit Videos bis Mitternacht sperrt oder ob du es schlummern lassen oder schließen kannst."
@@ -7584,6 +7626,9 @@
   },
   "rangeMinutesTpl": {
     "message": "{count} Min."
+  },
+  "rangeHoursTpl": {
+    "message": "{count} Std."
   },
   "reactionSenderChooseOne": {
     "message": "Wähle mindestens eine verfügbare Reaktion aus."

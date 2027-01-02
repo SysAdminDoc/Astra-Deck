@@ -2082,6 +2082,30 @@
   "dwDailyLimitHint": {
     "message": "Dismissing this reminder will keep it quiet until your next local day starts."
   },
+  "dwWeeklyLimitTitle": {
+    "message": "Weekly Limit Reached"
+  },
+  "dwWeeklyLimitBadgeTpl": {
+    "message": "{minutes} Min This Week"
+  },
+  "dwWeeklyLimitBlockMessage": {
+    "message": "You have reached your {limit}-minute limit for this week. Videos stay paused until your next week starts."
+  },
+  "dwWeeklyLimitHardHint": {
+    "message": "This hard block resets when your next week starts."
+  },
+  "dwWeeklyLimitMessageTplOne": {
+    "message": "You have watched {minutes} minute this week. Take the rest of the day off, or come back tomorrow."
+  },
+  "dwWeeklyLimitMessageTplOther": {
+    "message": "You have watched {minutes} minutes this week. Take the rest of the day off, or come back tomorrow."
+  },
+  "dwCapLockPendingTpl": {
+    "message": "Your limits are locked. This change takes effect {time}."
+  },
+  "dwCapLockPendingHintTpl": {
+    "message": "Your change to these limits takes effect {time}."
+  },
   "dwDailyLimitLeaveButton": {
     "message": "Leave This Video"
   },
@@ -3695,6 +3719,24 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "screen time, time limit, daily cap"
+  },
+  "feature_dwCapLockHours_desc": {
+    "message": "Makes a looser change to your daily or weekly limit wait this many hours before it applies. That covers a higher limit or none, Snooze in place of Hard block, a shorter lock and turning Digital Wellbeing off. A stricter change applies right away."
+  },
+  "feature_dwCapLockHours_name": {
+    "message": "Lock My Limits"
+  },
+  "feature_dwCapLockHours_search": {
+    "message": "lock, commitment, cooldown, delay, self control"
+  },
+  "feature_dwWeeklyCapMin_desc": {
+    "message": "How many minutes a week you want to watch, or 0 for no weekly limit. It works like the daily limit and uses the same action. Weeks start on Sunday or Monday, the way your browser's language has it."
+  },
+  "feature_dwWeeklyCapMin_name": {
+    "message": "Weekly Watch Limit"
+  },
+  "feature_dwWeeklyCapMin_search": {
+    "message": "weekly limit, weekly allowance, screen time, time limit"
   },
   "feature_dwDailyCapMode_desc": {
     "message": "Choose whether reaching the daily limit blocks videos until midnight or lets you snooze or dismiss it."
@@ -7612,6 +7654,9 @@
   },
   "rangeMinutesTpl": {
     "message": "{count} min"
+  },
+  "rangeHoursTpl": {
+    "message": "{count} hr"
   },
   "reactionSenderChooseOne": {
     "message": "Choose at least one available reaction."

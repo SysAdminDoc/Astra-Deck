@@ -2071,6 +2071,30 @@
   "dwDailyLimitHint": {
     "message": "إغلاق هذا التذكير سيُسكته حتى يبدأ يومك المحلي التالي."
   },
+  "dwWeeklyLimitTitle": {
+    "message": "تم بلوغ الحد الأسبوعي"
+  },
+  "dwWeeklyLimitBadgeTpl": {
+    "message": "{minutes} دقيقة هذا الأسبوع"
+  },
+  "dwWeeklyLimitBlockMessage": {
+    "message": "لقد بلغت حدك البالغ {limit} دقيقة لهذا الأسبوع. تبقى الفيديوهات متوقفة حتى يبدأ أسبوعك التالي."
+  },
+  "dwWeeklyLimitHardHint": {
+    "message": "يُعاد ضبط هذا الحظر عند بدء أسبوعك التالي."
+  },
+  "dwWeeklyLimitMessageTplOne": {
+    "message": "شاهدت {minutes} دقيقة هذا الأسبوع. خذ بقية اليوم راحة، أو عد غدًا."
+  },
+  "dwWeeklyLimitMessageTplOther": {
+    "message": "شاهدت {minutes} دقيقة هذا الأسبوع. خذ بقية اليوم راحة، أو عد غدًا."
+  },
+  "dwCapLockPendingTpl": {
+    "message": "حدودك مقفلة. يسري هذا التغيير {time}."
+  },
+  "dwCapLockPendingHintTpl": {
+    "message": "يسري تغييرك على هذه الحدود {time}."
+  },
   "dwDailyLimitLeaveButton": {
     "message": "مغادرة هذا الفيديو"
   },
@@ -3678,6 +3702,24 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "وقت الشاشة، حد زمني، حد يومي"
+  },
+  "feature_dwCapLockHours_desc": {
+    "message": "يجعل أي تغيير يخفف حدك اليومي أو الأسبوعي ينتظر هذا العدد من الساعات قبل أن يسري. يشمل ذلك رفع الحد أو إلغاءه، واختيار الغفوة بدل الحظر التام، وتقصير القفل، وإيقاف الرفاهية الرقمية. أما التغيير الأشد فيسري فورًا."
+  },
+  "feature_dwCapLockHours_name": {
+    "message": "قفل حدودي"
+  },
+  "feature_dwCapLockHours_search": {
+    "message": "قفل، التزام، مهلة، تأخير، ضبط النفس"
+  },
+  "feature_dwWeeklyCapMin_desc": {
+    "message": "عدد الدقائق التي تريد مشاهدتها في الأسبوع، أو 0 لعدم وجود حد أسبوعي. يعمل مثل الحد اليومي ويستخدم الإجراء نفسه. يبدأ الأسبوع يوم الأحد أو الاثنين حسب لغة المتصفح."
+  },
+  "feature_dwWeeklyCapMin_name": {
+    "message": "حد المشاهدة الأسبوعي"
+  },
+  "feature_dwWeeklyCapMin_search": {
+    "message": "حد أسبوعي، وقت الشاشة، حد زمني"
   },
   "feature_dwDailyCapMode_desc": {
     "message": "اختر ما إذا كان الوصول إلى الحد اليومي يحظر الفيديوهات حتى منتصف الليل أو يتيح لك تأجيله أو إغلاقه."
@@ -7584,6 +7626,9 @@
   },
   "rangeMinutesTpl": {
     "message": "{count} دقيقة"
+  },
+  "rangeHoursTpl": {
+    "message": "{count} ساعة"
   },
   "reactionSenderChooseOne": {
     "message": "اختر تفاعلًا واحدًا متاحًا على الأقل."

@@ -2071,6 +2071,30 @@
   "dwDailyLimitHint": {
     "message": "Si descartas este aviso, no volverá a aparecer hasta que empiece tu próximo día local."
   },
+  "dwWeeklyLimitTitle": {
+    "message": "Límite semanal alcanzado"
+  },
+  "dwWeeklyLimitBadgeTpl": {
+    "message": "{minutes} min esta semana"
+  },
+  "dwWeeklyLimitBlockMessage": {
+    "message": "Has llegado a tu límite de {limit} minutos de esta semana. Los videos quedan en pausa hasta que empiece tu próxima semana."
+  },
+  "dwWeeklyLimitHardHint": {
+    "message": "Este bloqueo total se reinicia cuando empieza tu próxima semana."
+  },
+  "dwWeeklyLimitMessageTplOne": {
+    "message": "Has visto {minutes} minuto esta semana. Tómate el resto del día libre o vuelve mañana."
+  },
+  "dwWeeklyLimitMessageTplOther": {
+    "message": "Has visto {minutes} minutos esta semana. Tómate el resto del día libre o vuelve mañana."
+  },
+  "dwCapLockPendingTpl": {
+    "message": "Tus límites están bloqueados. Este cambio se aplica el {time}."
+  },
+  "dwCapLockPendingHintTpl": {
+    "message": "Tu cambio en estos límites se aplica el {time}."
+  },
   "dwDailyLimitLeaveButton": {
     "message": "Salir de este video"
   },
@@ -3678,6 +3702,24 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "tiempo de pantalla, límite de tiempo, tope diario"
+  },
+  "feature_dwCapLockHours_desc": {
+    "message": "Hace que un cambio que afloje tu límite diario o semanal espere estas horas antes de aplicarse. Eso incluye subir el límite o quitarlo, Posponer en lugar de Bloqueo total, un bloqueo más corto y desactivar Bienestar digital. Un cambio más estricto se aplica al momento."
+  },
+  "feature_dwCapLockHours_name": {
+    "message": "Bloquear mis límites"
+  },
+  "feature_dwCapLockHours_search": {
+    "message": "bloqueo, compromiso, espera, retraso, autocontrol"
+  },
+  "feature_dwWeeklyCapMin_desc": {
+    "message": "Cuántos minutos por semana quieres ver, o 0 para no tener límite semanal. Funciona como el límite diario y usa la misma acción. La semana empieza el domingo o el lunes, según el idioma de tu navegador."
+  },
+  "feature_dwWeeklyCapMin_name": {
+    "message": "Límite semanal"
+  },
+  "feature_dwWeeklyCapMin_search": {
+    "message": "límite semanal, tiempo de pantalla, límite de tiempo"
   },
   "feature_dwDailyCapMode_desc": {
     "message": "Elige si al llegar al límite diario los videos se bloquean hasta la medianoche o puedes posponerlo o descartarlo."
@@ -7584,6 +7626,9 @@
   },
   "rangeMinutesTpl": {
     "message": "{count} min"
+  },
+  "rangeHoursTpl": {
+    "message": "{count} h"
   },
   "reactionSenderChooseOne": {
     "message": "Elige al menos una reacción disponible."

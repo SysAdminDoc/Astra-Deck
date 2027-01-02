@@ -63,8 +63,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 553 with Study Cards and its stills,
     // 555 with Chat Highlight Rules and Members Only Chat,
     // 556 with Black Screen Before a Reminder,
-    // 559 with Highlight Sound Cues and its two kinds.
-    assert.equal(entries.length, 559);
+    // 559 with Highlight Sound Cues and its two kinds,
+    // 562 with Weekly Watch Limit, Lock My Limits and the week's total.
+    assert.equal(entries.length, 562);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

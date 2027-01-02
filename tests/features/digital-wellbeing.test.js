@@ -14,7 +14,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { createDigitalWellbeingFeature } = require('../../extension/features/digital-wellbeing');
+const { createDigitalWellbeingFeature, resolveCapLock, capRules, weekKey } = require('../../extension/features/digital-wellbeing');
 const { fakeTreeDocument } = require('../helpers/monolith');
 
 function stubEnvironment(t, { hasVideo = true, paused = false, hidden = false, pathname = '/watch' } = {}) {
@@ -95,7 +95,7 @@ function stubEnvironment(t, { hasVideo = true, paused = false, hidden = false, p
 
 // A regular window unless a test says otherwise: without Astra's core loaded,
 // the module itself treats the window as maybe private.
-function build({ settings = {}, store = {}, t = (_key, fallback) => fallback, privateWindow = false, saves = [] } = {}) {
+function build({ settings = {}, store = {}, t = (_key, fallback) => fallback, privateWindow = false, saves = [], toasts = [] } = {}) {
     const styles = [];
     const feature = createDigitalWellbeingFeature({
         appState: { settings },
@@ -105,6 +105,7 @@ function build({ settings = {}, store = {}, t = (_key, fallback) => fallback, pr
         },
         settingsManager: { save: (value) => saves.push(JSON.parse(JSON.stringify(value))) },
         keepLedgersInMemory: () => privateWindow,
+        showToast: (message) => toasts.push(message),
         t,
         injectStyle: (css, id) => {
             const handle = { id, css, removed: false, remove() { this.removed = true; } };
@@ -840,4 +841,89 @@ test('in hard mode the daily limit stays blocked until local midnight', (t) => {
     settings.dwDailyCapMode = 'snooze';
     feature._tick();
     assert.equal(feature._overlay, null, 'snooze mode lets go, and today was already dismissed there');
+});
+
+test('a locked limit holds a looser change for the lock, restarts on a new one, and lets a stricter one through', () => {
+    const hour = 60 * 60 * 1000;
+    const locked = { digitalWellbeing: true, dwDailyCapMin: 60, dwDailyCapMode: 'hard', dwCapLockHours: 24 };
+    const start = resolveCapLock({}, capRules(locked), 0);
+    assert.deepEqual(start.record.rules, capRules(locked), 'turning the lock on applies at once');
+
+    const off = capRules({ ...locked, digitalWellbeing: false, dwDailyCapMode: 'snooze', dwDailyCapMin: 30 });
+    const waiting = resolveCapLock(start.record, off, 1000);
+    assert.equal(waiting.started, true);
+    assert.equal(waiting.pendingUntil, 1000 + 24 * hour);
+    assert.deepEqual(waiting.effective, { on: true, daily: 30, weekly: 0, hard: true, lockHours: 24 },
+        'the stricter 30 minutes applies now, the rest waits');
+
+    const later = resolveCapLock(waiting.record, off, 1000 + 23 * hour);
+    assert.equal(later.started, false);
+    assert.equal(later.effective.on, true, 'still held an hour before');
+    const other = resolveCapLock(later.record, { ...off, daily: 0 }, 1000 + 23 * hour);
+    assert.equal(other.started, true, 'another looser change starts the wait over');
+    assert.equal(other.pendingUntil, 1000 + 47 * hour);
+
+    const done = resolveCapLock(later.record, off, 1000 + 24 * hour);
+    assert.deepEqual(done.effective, off, 'after the lock the change applies');
+    assert.deepEqual(done.record, {}, 'and with Digital Wellbeing off nothing is held');
+
+    const setBack = resolveCapLock(waiting.record, off, 500);
+    assert.equal(setBack.pendingUntil, 500 + 24 * hour, 'a clock set back starts the wait over');
+});
+
+test('switched off under a lock, Digital Wellbeing holds itself on and keeps blocking until the lock lets go', (t) => {
+    const env = overlayEnvironment(t, { paused: false });
+    globalThis.location.assign = () => {};
+    const settings = { digitalWellbeing: true, dwDailyCapMin: 1, dwDailyCapMode: 'hard', dwCapLockHours: 2 };
+    const toasts = [];
+    const saves = [];
+    const { feature } = build({ settings, toasts, saves });
+    settings.dwWatchTimeToday = { date: feature._todayKey(), seconds: 60 };
+    feature._tick();
+    assert.equal(feature._overlay?.dataset.locked, 'true');
+    assert.ok(settings._dwCapLock.rules, 'the lock record is saved');
+
+    settings.digitalWellbeing = false;
+    settings.dwDailyCapMode = 'snooze';
+    assert.equal(feature.holdsOn(settings), true, 'the runtime keeps it running');
+    feature._tick();
+    assert.equal(toasts.length, 1, 'a notice says when the change applies');
+    assert.match(toasts[0], /takes effect/);
+    assert.equal(feature._overlay?.dataset.locked, 'true', 'still blocked');
+    assert.equal(saves.at(-1)._dwCapLock.requested.on, false, 'the waiting change survives a reload');
+
+    // Two hours on.
+    settings._dwCapLock.since -= 2 * 60 * 60 * 1000 + 1;
+    feature._tick();
+    assert.equal(feature.holdsOn(settings), false);
+    assert.equal(feature._overlay, null, 'the hold ends');
+    env.video.paused = false;
+    feature._tick();
+    assert.equal(feature._overlay, null, 'and it stays out of the way until the runtime stops it');
+});
+
+test('the weekly limit counts the whole week, starts with the locale week, and resets with a new one', (t) => {
+    const env = overlayEnvironment(t, { paused: false });
+    const wednesday = new Date(2027, 0, 6, 12);
+    assert.equal(weekKey(wednesday, 'en-US'), '2027-01-03', 'US weeks start on Sunday');
+    assert.equal(weekKey(wednesday, 'de-DE'), '2027-01-04', 'German weeks start on Monday');
+
+    const settings = { dwWeeklyCapMin: 120 };
+    const { feature } = build({ settings });
+    const week = feature._weekKey();
+    settings.dwWatchTimeToday = { date: feature._todayKey(), seconds: 10 };
+    settings.dwWatchTimeWeek = { week, seconds: 120 * 60 - 1 };
+    feature._tick();
+    assert.equal(feature._overlay?.dataset.kind, 'cap', 'the last second of the week reaches it');
+    const text = feature._overlay.children[0].children.find((node) => node.className === 'ytkit-wellbeing-msg').textContent;
+    assert.match(text, /watched 120 minutes this week/);
+    feature._clearOverlay();
+
+    feature._flushToday();
+    assert.equal(settings.dwWatchTimeWeek.seconds, 120 * 60, 'the counted second joins the week');
+    assert.equal(settings.dwWatchTimeToday.seconds, 11);
+
+    settings.dwWatchTimeWeek = { week: '2001-01-01', seconds: 999999 };
+    assert.equal(feature._loadWeek().seconds, 11, 'a new week starts from today');
+    env.video.paused = false;
 });

@@ -2071,6 +2071,30 @@
   "dwDailyLimitHint": {
     "message": "关闭此提醒后，在你的下一个本地日开始之前不会再出现。"
   },
+  "dwWeeklyLimitTitle": {
+    "message": "已达到每周上限"
+  },
+  "dwWeeklyLimitBadgeTpl": {
+    "message": "本周 {minutes} 分钟"
+  },
+  "dwWeeklyLimitBlockMessage": {
+    "message": "你已达到本周 {limit} 分钟的上限。视频会保持暂停，直到下一周开始。"
+  },
+  "dwWeeklyLimitHardHint": {
+    "message": "此强制阻止会在下一周开始时重置。"
+  },
+  "dwWeeklyLimitMessageTplOne": {
+    "message": "你本周已观看 {minutes} 分钟。今天剩下的时间休息一下，或者明天再来。"
+  },
+  "dwWeeklyLimitMessageTplOther": {
+    "message": "你本周已观看 {minutes} 分钟。今天剩下的时间休息一下，或者明天再来。"
+  },
+  "dwCapLockPendingTpl": {
+    "message": "你的上限已锁定。此更改将于 {time} 生效。"
+  },
+  "dwCapLockPendingHintTpl": {
+    "message": "你对这些上限的更改将于 {time} 生效。"
+  },
   "dwDailyLimitLeaveButton": {
     "message": "离开此视频"
   },
@@ -3678,6 +3702,24 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "屏幕使用时间, 时间限制, 每日上限"
+  },
+  "feature_dwCapLockHours_desc": {
+    "message": "放宽每日或每周上限的更改要等这么多小时才生效，包括调高或取消上限、用暂缓代替强制阻止、缩短锁定时间以及关闭数字健康。更严格的更改会立即生效。"
+  },
+  "feature_dwCapLockHours_name": {
+    "message": "锁定我的上限"
+  },
+  "feature_dwCapLockHours_search": {
+    "message": "锁定, 承诺, 冷静期, 延迟, 自律"
+  },
+  "feature_dwWeeklyCapMin_desc": {
+    "message": "每周想观看的分钟数，设为 0 表示没有每周上限。它与每日上限的工作方式相同，并使用相同的操作。一周从星期日或星期一开始，取决于浏览器的语言。"
+  },
+  "feature_dwWeeklyCapMin_name": {
+    "message": "每周观看上限"
+  },
+  "feature_dwWeeklyCapMin_search": {
+    "message": "每周上限, 屏幕使用时间, 时间限制"
   },
   "feature_dwDailyCapMode_desc": {
     "message": "选择达到每日上限后是将视频封锁到午夜，还是允许稍后提醒或关闭。"
@@ -7584,6 +7626,9 @@
   },
   "rangeMinutesTpl": {
     "message": "{count} 分钟"
+  },
+  "rangeHoursTpl": {
+    "message": "{count} 小时"
   },
   "reactionSenderChooseOne": {
     "message": "请至少选择一个可用的表情反应。"

@@ -412,12 +412,19 @@
   "dwBreakIntervalMin": 30,
   "dwDailyCapMin": 0,
   "dwDailyCapMode": "snooze",
+  "dwWeeklyCapMin": 0,
+  "dwCapLockHours": 0,
   "dwDimPage": false,
   "dwBlackScreenFirst": false,
   "dwWatchTimeToday": {
     "date": "",
     "seconds": 0
   },
+  "dwWatchTimeWeek": {
+    "week": "",
+    "seconds": 0
+  },
+  "_dwCapLock": {},
   "shortsDailyLimitMin": 0,
   "shortsDailyLimitMode": "hard",
   "shortsWatchTimeToday": {

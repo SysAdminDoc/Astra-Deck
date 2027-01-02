@@ -20,6 +20,98 @@
     // the black screen was the cue people most wanted to use. The fade itself
     // is shorter, so the screen sits fully black for a moment.
     const BLACK_HOLD_MS = 2000;
+    const HOUR_MS = 60 * 60 * 1000;
+
+    const dateKey = (date) => [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0')
+    ].join('-');
+
+    // The local date the week started on, by the locale's first day of the
+    // week (Sunday in the US), Monday where the browser can't say.
+    function weekKey(now = new Date(), locale = globalThis.YTKitCore?.formatLocale?.() || globalThis.navigator?.language) {
+        let firstDay = 1;
+        try {
+            const info = new Intl.Locale(locale || 'en-US');
+            const week = typeof info.getWeekInfo === 'function' ? info.getWeekInfo() : info.weekInfo;
+            if (Number.isInteger(week?.firstDay)) firstDay = week.firstDay % 7;
+        } catch (_) { /* reason: an unknown locale keeps Monday */ }
+        const back = (now.getDay() - firstDay + 7) % 7;
+        return dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - back));
+    }
+
+    // ── Commitment lock ──
+    //
+    // The limits as set, and the limits as enforced. With a lock on, a change
+    // that makes any of them looser (a higher or no limit, snooze in place of
+    // the hard block, a shorter lock, Digital Wellbeing off) waits out the
+    // lock, counted from the latest such change. A stricter change applies at
+    // once. The record lives in `_dwCapLock`, so the wait survives a reload.
+    const whole = (value, max) => {
+        const number = Math.floor(Number(value));
+        return Number.isFinite(number) ? Math.min(max, Math.max(0, number)) : 0;
+    };
+
+    function capRules(settings = {}) {
+        return {
+            on: settings.digitalWellbeing === true,
+            daily: whole(settings.dwDailyCapMin, 1440),
+            weekly: whole(settings.dwWeeklyCapMin, 10080),
+            hard: settings.dwDailyCapMode === 'hard',
+            lockHours: whole(settings.dwCapLockHours, 168)
+        };
+    }
+
+    const RULE_KEYS = ['on', 'daily', 'weekly', 'hard', 'lockHours'];
+    const sameRules = (a, b) => !!a && !!b && RULE_KEYS.every((key) => a[key] === b[key]);
+    // 0 is no limit, the loosest of all.
+    const tighterLimit = (a, b) => (a === 0 ? b : b === 0 ? a : Math.min(a, b));
+    const strictest = (a, b) => ({
+        on: a.on || b.on,
+        daily: tighterLimit(a.daily, b.daily),
+        weekly: tighterLimit(a.weekly, b.weekly),
+        hard: a.hard || b.hard,
+        lockHours: Math.max(a.lockHours, b.lockHours)
+    });
+    const readRules = (value) => (value && typeof value === 'object' ? capRules({
+        digitalWellbeing: value.on === true,
+        dwDailyCapMin: value.daily,
+        dwWeeklyCapMin: value.weekly,
+        dwDailyCapMode: value.hard === true ? 'hard' : 'snooze',
+        dwCapLockHours: value.lockHours
+    }) : null);
+
+    // { record, effective, pendingUntil, started }: the record to store, the
+    // limits to enforce now, when the waiting change applies (0 for none),
+    // and whether that wait began with this call.
+    function resolveCapLock(record, requested, now = Date.now()) {
+        const committed = readRules(record?.rules);
+        // With no lock in force there is nothing to keep.
+        const settle = (rules) => ({
+            record: rules.on && rules.lockHours > 0 ? { rules } : {},
+            effective: rules,
+            pendingUntil: 0,
+            started: false
+        });
+        if (!committed || !committed.on || committed.lockHours === 0) return settle(requested);
+        const effective = strictest(committed, requested);
+        if (sameRules(effective, requested)) return settle(requested);
+        const waiting = readRules(record.requested);
+        const since = Number(record.since);
+        // The same change as before keeps its start. A start in the future
+        // means the clock was set back, so the wait starts over.
+        const same = sameRules(waiting, requested) && Number.isFinite(since) && since <= now;
+        const start = same ? since : now;
+        const pendingUntil = start + effective.lockHours * HOUR_MS;
+        if (now >= pendingUntil) return settle(requested);
+        return {
+            record: { rules: effective, requested, since: start },
+            effective,
+            pendingUntil,
+            started: !same
+        };
+    }
 
     function createDigitalWellbeingFeature(deps = {}) {
         const {
@@ -31,6 +123,7 @@
             // In a private window, or wherever Astra can't tell, watch time
             // stays in this tab's memory (docs/privacy-policy.md).
             keepLedgersInMemory = () => (globalThis.YTKitCore?.privateContextState?.() ?? 'unknown') !== 'regular',
+            showToast = () => {},
             t = (_key, fallback) => fallback
         } = deps;
 
@@ -68,11 +161,59 @@
             _dim: null,
 
             _todayKey() {
-                const now = new Date();
-                const year = now.getFullYear();
-                const month = String(now.getMonth() + 1).padStart(2, '0');
-                const day = String(now.getDate()).padStart(2, '0');
-                return `${year}-${month}-${day}`;
+                return dateKey(new Date());
+            },
+
+            _weekKey() {
+                return weekKey(new Date());
+            },
+
+            // The limits in force now, and when a looser change waiting on
+            // the lock applies (0 for none). _syncCapLock keeps them current.
+            _capRules: null,
+            _capPendingUntil: 0,
+            _rules() {
+                return this._capRules || capRules(appState.settings);
+            },
+
+            // Digital Wellbeing switched off while the lock still holds keeps
+            // running until the lock lets go. Read by the runtime's lifecycle.
+            holdsOn(settings = appState.settings) {
+                return resolveCapLock(settings?._dwCapLock, capRules(settings || {})).effective.on === true;
+            },
+
+            _formatWhen(time) {
+                const options = { weekday: 'short', hour: 'numeric', minute: '2-digit' };
+                try {
+                    return new Intl.DateTimeFormat(globalThis.YTKitCore?.formatLocale?.(), options).format(new Date(time));
+                } catch (_) {
+                    return new Intl.DateTimeFormat('en-US', options).format(new Date(time));
+                }
+            },
+
+            _syncCapLock() {
+                const stored = appState.settings._dwCapLock;
+                const result = resolveCapLock(stored, capRules(appState.settings));
+                // The hold on a switched-off Digital Wellbeing just ended. The
+                // runtime stops the feature on its next pass; until then it
+                // stands still.
+                if (this._capRules?.on === true && !result.effective.on && appState.settings.digitalWellbeing !== true) {
+                    this._holdEnded = true;
+                    this._clearOverlay();
+                    this._setDim(0);
+                }
+                this._capRules = result.effective;
+                this._capPendingUntil = result.pendingUntil;
+                if (JSON.stringify(result.record) !== JSON.stringify(stored || {})) {
+                    appState.settings._dwCapLock = result.record;
+                    try { settingsManager.save(appState.settings); } catch (e) {
+                        DebugManager.log('DigitalWellbeing', `lock save failed: ${e.message}`);
+                    }
+                }
+                if (result.started) {
+                    showToast(t('dwCapLockPendingTpl', 'Your limits are locked. This change takes effect {time}.')
+                        .replace('{time}', () => this._formatWhen(result.pendingUntil)), '#f59e0b', { duration: 6 });
+                }
             },
 
             _formatMinutes(value) {
@@ -123,6 +264,18 @@
                 const persisted = this._persistedToday();
                 return { date: persisted.date, seconds: persisted.seconds + this._pendingSeconds };
             },
+            // The week's total. A week with no entry yet starts from today's,
+            // which is 0 on the first day of a week and right on an update.
+            _persistedWeek() {
+                const raw = this._ledger('dwWatchTimeWeek') || {};
+                const week = this._weekKey();
+                if (raw.week !== week) return { week, seconds: this._persistedToday().seconds };
+                return { week, seconds: whole(raw.seconds, Number.MAX_SAFE_INTEGER) };
+            },
+            _loadWeek() {
+                const persisted = this._persistedWeek();
+                return { week: persisted.week, seconds: persisted.seconds + this._pendingSeconds };
+            },
             // Milliseconds left of the daily limit's snooze. More than a whole
             // snooze means the clock was set back, so it counts as over.
             _capSnoozeLeft() {
@@ -137,9 +290,13 @@
             },
             _mergeToday(snoozeUntil = this._persistedToday().snoozeUntil) {
                 // Read again first, so another tab's seconds survive.
+                const week = this._loadWeek();
                 const merged = this._loadToday();
                 if (snoozeUntil) merged.snoozeUntil = snoozeUntil;
                 this._pendingSeconds = 0;
+                // Saved together with the day's total, by _saveToday.
+                if (keepLedgersInMemory()) this._memoryLedgers.dwWatchTimeWeek = week;
+                else appState.settings.dwWatchTimeWeek = week;
                 this._saveToday(merged);
             },
 
@@ -216,29 +373,42 @@
             },
 
             _capBlocks() {
-                return appState.settings.dwDailyCapMode === 'hard';
+                return this._rules().hard;
             },
 
             _isLockedCap() {
                 return this._overlay?.dataset?.kind === 'cap' && this._overlay.dataset.locked === 'true';
             },
 
-            _showDailyCapOverlay(today, dailyCap, todayKey) {
-                const minutes = this._formatMinutes(today.seconds / 60);
-                const shared = {
+            // `total` is the day's watch time, or the week's for the weekly limit.
+            _showDailyCapOverlay(total, cap, todayKey, weekly = false) {
+                const minutes = this._formatMinutes(total.seconds / 60);
+                const shared = weekly ? {
+                    title: t('dwWeeklyLimitTitle', 'Weekly Limit Reached'),
+                    badge: t('dwWeeklyLimitBadgeTpl', '{minutes} Min This Week').replace('{minutes}', () => minutes)
+                } : {
                     title: t('dwDailyLimitTitle', 'Daily Limit Reached'),
                     badge: t('dwDailyLimitBadgeTpl', '{minutes} Min Today').replace('{minutes}', () => minutes)
                 };
+                // A looser change waiting on the lock says when it applies.
+                const pendingHint = this._capPendingUntil > Date.now()
+                    ? t('dwCapLockPendingHintTpl', 'Your change to these limits takes effect {time}.')
+                        .replace('{time}', () => this._formatWhen(this._capPendingUntil))
+                    : '';
                 // Hard mode has no dismissal or snooze to remember, so nothing
                 // from earlier in the day (or from snooze mode) lets it go.
                 if (this._capBlocks()) {
-                    const limitMinutes = this._formatMinutes(dailyCap / 60);
+                    const limitMinutes = this._formatMinutes(cap / 60);
                     this._showOverlay('cap', {
                         ...shared,
                         locked: true,
-                        message: t('dwDailyLimitBlockMessage', 'You have reached your {limit}-minute limit for today. Videos stay paused until your next local midnight.')
+                        message: (weekly
+                            ? t('dwWeeklyLimitBlockMessage', 'You have reached your {limit}-minute limit for this week. Videos stay paused until your next week starts.')
+                            : t('dwDailyLimitBlockMessage', 'You have reached your {limit}-minute limit for today. Videos stay paused until your next local midnight.'))
                             .replace('{limit}', () => limitMinutes),
-                        hint: t('dwShortsHardBlockHint', 'This hard block resets at your next local midnight.'),
+                        hint: pendingHint || (weekly
+                            ? t('dwWeeklyLimitHardHint', 'This hard block resets when your next week starts.')
+                            : t('dwShortsHardBlockHint', 'This hard block resets at your next local midnight.')),
                         buttonText: t('dwDailyLimitLeaveButton', 'Leave This Video'),
                         onAction: () => this._goHome()
                     });
@@ -246,11 +416,15 @@
                 }
                 this._showOverlay('cap', {
                     ...shared,
-                    message: tCount(Math.floor(today.seconds / 60), 'dwDailyLimitMessageTpl',
-                        'You have watched {minutes} minute today. Take the rest of the day off, or come back tomorrow with a fresh reset.',
-                        'You have watched {minutes} minutes today. Take the rest of the day off, or come back tomorrow with a fresh reset.')
+                    message: (weekly
+                        ? tCount(Math.floor(total.seconds / 60), 'dwWeeklyLimitMessageTpl',
+                            'You have watched {minutes} minute this week. Take the rest of the day off, or come back tomorrow.',
+                            'You have watched {minutes} minutes this week. Take the rest of the day off, or come back tomorrow.')
+                        : tCount(Math.floor(total.seconds / 60), 'dwDailyLimitMessageTpl',
+                            'You have watched {minutes} minute today. Take the rest of the day off, or come back tomorrow with a fresh reset.',
+                            'You have watched {minutes} minutes today. Take the rest of the day off, or come back tomorrow with a fresh reset.'))
                         .replace('{minutes}', () => minutes),
-                    hint: t('dwDailyLimitHint', 'Dismissing this reminder will keep it quiet until your next local day starts.'),
+                    hint: pendingHint || t('dwDailyLimitHint', 'Dismissing this reminder will keep it quiet until your next local day starts.'),
                     buttonText: t('dwDailyLimitDismissButton', 'Dismiss Until Tomorrow'),
                     onDismiss: () => this._setCapDismissDate(todayKey),
                     onSnooze: () => this._snoozeCap()
@@ -478,7 +652,12 @@
                 }, BLACK_HOLD_MS);
             },
 
+            _holdEnded: false,
+
             _tick() {
+                this._syncCapLock();
+                if (this._holdEnded && appState.settings.digitalWellbeing !== true) return;
+                this._holdEnded = false;
                 this._count();
                 this._setDim(this._dimStep());
             },
@@ -504,7 +683,10 @@
                 const steps = [near(seconds('dwBreakIntervalMin'), watched - this._sessionStart, 0)];
                 const capBlocks = this._capBlocks();
                 if (capBlocks || this._getCapDismissDate() !== this._todayKey()) {
-                    steps.push(near(seconds('dwDailyCapMin'), watched, capBlocks ? 0 : this._capSnoozeLeft()));
+                    const rules = this._rules();
+                    const snoozeLeft = capBlocks ? 0 : this._capSnoozeLeft();
+                    steps.push(near(rules.daily * 60, watched, snoozeLeft));
+                    if (rules.weekly > 0) steps.push(near(rules.weekly * 60, this._loadWeek().seconds, snoozeLeft));
                 }
                 if (this._isShortsRoute()) {
                     const shorts = this._loadShortsToday();
@@ -584,13 +766,23 @@
                 if (!this._sessionStart) this._sessionStart = today.seconds ?? 0;
                 const sessionElapsed = today.seconds - this._sessionStart;
                 const breakEvery = (parseInt(appState.settings.dwBreakIntervalMin) || 0) * 60;
-                const dailyCap   = (parseInt(appState.settings.dwDailyCapMin) || 0) * 60;
+                const rules = this._rules();
+                const dailyCap = rules.daily * 60;
+                const weeklyCap = rules.weekly * 60;
                 const todayKey = this._todayKey();
                 const capDismissedDate = this._getCapDismissDate();
-                if (dailyCap > 0 && today.seconds >= dailyCap && !this._overlay
-                    && (this._capBlocks() || (capDismissedDate !== todayKey && !this._capSnoozeLeft()))) {
+                const capDue = !this._overlay
+                    && (this._capBlocks() || (capDismissedDate !== todayKey && !this._capSnoozeLeft()));
+                if (capDue && dailyCap > 0 && today.seconds >= dailyCap) {
                     this._showDailyCapOverlay(today, dailyCap, todayKey);
                     return;
+                }
+                if (capDue && weeklyCap > 0) {
+                    const week = this._loadWeek();
+                    if (week.seconds >= weeklyCap) {
+                        this._showDailyCapOverlay(week, weeklyCap, todayKey, true);
+                        return;
+                    }
                 }
                 if (shortsActive && this._showShortsLimitOverlay(shortsToday, shortsLimit)) return;
                 if (breakEvery > 0 && sessionElapsed >= breakEvery && !this._overlay) {
@@ -810,6 +1002,7 @@
                         .ytkit-wellbeing-btn:hover { transform: none; }
                     }
                 `, this.id, true);
+                this._syncCapLock();
                 this._timer = setInterval(() => this._tick(), 1000);
                 // A closed or backgrounded tab used to drop up to 29 counted
                 // seconds. pagehide is the last reliable moment to merge them.
@@ -852,6 +1045,9 @@
                 this._pendingSeconds = 0;
                 this._pendingShortsSeconds = 0;
                 this._lastTodayKey = null;
+                this._capRules = null;
+                this._capPendingUntil = 0;
+                this._holdEnded = false;
             }
         };
     }
@@ -877,6 +1073,50 @@
         };
     }
 
+    // A weekly limit beside the daily one, and the lock on both. Sliders under
+    // the parent, read on every tick.
+    function createCapLockSettings({ t = (_key, fallback) => fallback } = {}) {
+        const minutes = (value) => (Number(value) > 0
+            ? t('rangeMinutesTpl', '{count} min').replace('{count}', String(value))
+            : t('toggleStateOff', 'Off'));
+        return [
+            {
+                id: 'dwWeeklyCapMin',
+                name: t('feature_dwWeeklyCapMin_name', 'Weekly Watch Limit'),
+                description: t('feature_dwWeeklyCapMin_desc', 'How many minutes a week you want to watch, or 0 for no weekly limit. It works like the daily limit and uses the same action. Weeks start on Sunday or Monday, the way your browser\'s language has it.'),
+                group: 'Advanced',
+                icon: 'timer',
+                isSubFeature: true,
+                parentId: 'digitalWellbeing',
+                type: 'range',
+                min: 0,
+                max: 3000,
+                step: 30,
+                formatValue: minutes,
+                init() {},
+                destroy() {}
+            },
+            {
+                id: 'dwCapLockHours',
+                name: t('feature_dwCapLockHours_name', 'Lock My Limits'),
+                description: t('feature_dwCapLockHours_desc', 'Makes a looser change to your daily or weekly limit wait this many hours before it applies. That covers a higher limit or none, Snooze in place of Hard block, a shorter lock and turning Digital Wellbeing off. A stricter change applies right away.'),
+                group: 'Advanced',
+                icon: 'shield-check',
+                isSubFeature: true,
+                parentId: 'digitalWellbeing',
+                type: 'range',
+                min: 0,
+                max: 168,
+                step: 1,
+                formatValue: (value) => (Number(value) > 0
+                    ? t('rangeHoursTpl', '{count} hr').replace('{count}', String(value))
+                    : t('toggleStateOff', 'Off')),
+                init() {},
+                destroy() {}
+            }
+        ];
+    }
+
     // Black Screen First, a switch under the parent read when a reminder opens.
     function createBlackScreenSetting({ t = (_key, fallback) => fallback } = {}) {
         return {
@@ -896,6 +1136,7 @@
     features.digitalWellbeing = Object.freeze({
         createDigitalWellbeingFeature,
         createDailyCapModeSetting,
+        createCapLockSettings,
         createBlackScreenSetting
     });
 
@@ -903,7 +1144,11 @@
         module.exports = {
             createDigitalWellbeingFeature,
             createDailyCapModeSetting,
-            createBlackScreenSetting
+            createCapLockSettings,
+            createBlackScreenSetting,
+            resolveCapLock,
+            capRules,
+            weekKey
         };
     }
 })();

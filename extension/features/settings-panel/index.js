@@ -5054,7 +5054,7 @@ function buildSettingsPanel() {
                 try { destroyFeatureLifecycle(feature, reason); } catch (err) {
                     DebugManager.log('Reset', `Destroy failed for "${feature.id}": ${err.message}`);
                 }
-                if (on) {
+                if (on || feature.holdsOn?.(appState.settings) === true) {
                     try { initFeatureLifecycle(feature, reason); } catch (err) {
                         DebugManager.log('Reset', `Init failed for "${feature.id}": ${err.message}`);
                     }
@@ -7160,7 +7160,9 @@ function attachUIEventListeners() {
                                 console.error(`[YTKit] Error initializing "${featureId}":`, err);
                                 DebugManager.log('Toggle', `Init failed for "${featureId}": ${err.message}`);
                             }
-                        } else {
+                        } else if (feature.holdsOn?.(appState.settings) !== true) {
+                            // A feature holding itself on (Digital Wellbeing's
+                            // lock) stops once the hold ends instead.
                             try { destroyFeatureLifecycle(feature, 'toggle'); } catch(err) {
                                 console.error(`[YTKit] Error destroying "${featureId}":`, err);
                                 DebugManager.log('Toggle', `Destroy failed for "${featureId}": ${err.message}`);

@@ -642,6 +642,10 @@
     "captionSoundCues",
     "captionSoundCueBrackets",
     "captionSoundCueMusic",
+    "dwWeeklyCapMin",
+    "dwCapLockHours",
+    "dwWatchTimeWeek",
+    "_dwCapLock",
     "chatHighlightRules",
     "chatMembersOnly",
     "dwBlackScreenFirst"

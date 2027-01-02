@@ -5091,9 +5091,13 @@ const STORAGE_KEYS = Object.freeze({
             dwBreakIntervalMin: 30,          // 0 = off
             dwDailyCapMin: 0,                // 0 = off
             dwDailyCapMode: 'snooze',        // hard | snooze
+            dwWeeklyCapMin: 0,               // 0 = off
+            dwCapLockHours: 0,               // 0 = no lock
             dwDimPage: false,
             dwBlackScreenFirst: false,
             dwWatchTimeToday: { date: '', seconds: 0 },
+            dwWatchTimeWeek: { week: '', seconds: 0 },
+            _dwCapLock: {},                  // the limits the lock holds, and a looser change waiting on it
             shortsDailyLimitMin: 0,           // 0 = off
             shortsDailyLimitMode: 'hard',     // hard | snooze
             shortsWatchTimeToday: { date: '', seconds: 0, snoozeUntil: 0 },
@@ -6737,7 +6741,10 @@ const STORAGE_KEYS = Object.freeze({
             // The switch in the top bar has to outlive the change it makes.
             '_profileSwitchPair',
             'profileSwitchButton',
-            'dwWatchTimeToday'
+            'dwWatchTimeToday',
+            'dwWatchTimeWeek',
+            // A profile switch must not carry a lock away.
+            '_dwCapLock'
         ]);
     }
 
@@ -7183,7 +7190,9 @@ const STORAGE_KEYS = Object.freeze({
     function shouldFeatureBeActive(feature, settings = appState.settings || {}, page = appState.currentPage || getCurrentPage()) {
         if (!feature || feature._arrayKey) return false;
         if (isRetiredCommentFeature(feature)) return false;
-        if (!isFeatureEnabledInSettings(feature, settings)) return false;
+        // A feature switched off can hold itself on for a while: Digital
+        // Wellbeing does while its lock holds.
+        if (!isFeatureEnabledInSettings(feature, settings) && feature.holdsOn?.(settings) !== true) return false;
         if (getFeatureDisableNotice(feature.id)) return false;
         if (globalThis.YTKitFeatures?.otherCopies?.current?.isStandingBy(feature.id)) return false;
         if (feature.pages && !feature.pages.includes(page)) return false;
@@ -29170,6 +29179,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             settingsManager,
             DebugManager,
             injectStyle,
+            showToast,
             t
         }) || {
             // Descriptor only. The behaviour lives in
@@ -29240,6 +29250,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             destroy() {}
         },
         ...[globalThis.YTKitFeatures?.digitalWellbeing?.createDailyCapModeSetting?.({ t })].filter(Boolean),
+        // Weekly Watch Limit and Lock My Limits, also in features/digital-wellbeing/index.js.
+        ...(globalThis.YTKitFeatures?.digitalWellbeing?.createCapLockSettings?.({ t }) || []),
         {
             id: 'shortsDailyLimitMode',
             name: t('feature_shortsDailyLimitMode_name', 'Shorts Limit Action'),

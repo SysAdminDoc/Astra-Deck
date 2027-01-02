@@ -89,6 +89,7 @@ const PURPOSE_OVERRIDES = Object.freeze({
     deArrowChannelOverrides: 'Stores per-channel DeArrow modes so a channel can use replacements, originals, or disable processing.',
 
     dwWatchTimeToday: 'Stores the dated, merge-safe daily watch-time accumulator used by Digital Wellbeing.',
+    dwWatchTimeWeek: 'Stores the week-keyed watch-time total that the Weekly Watch Limit counts against.',
     shortsWatchTimeToday: 'Stores the dated Shorts budget ledger and any active snooze deadline. Settings shows the current-day value as read-only status.',
     transcriptAiTarget: 'Chooses the external AI workspace opened by Transcript to AI Handoff after copying the prepared transcript.',
 

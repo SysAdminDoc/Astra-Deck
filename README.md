@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.123.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `565` entries across `18` categories |
-| Runtime graph | `155` modules, including `60` peeled feature modules and `368` declared feature IDs |
+| Settings schema | `569` entries across `18` categories |
+| Runtime graph | `155` modules, including `60` peeled feature modules and `370` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 559 settings, with its default, the values it takes and which builds have it.
+Every one of the 562 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -882,7 +882,7 @@ Every one of the 559 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Research, wellbeing, and AI</strong>: 21 settings</summary>
+<summary><strong>Research, wellbeing, and AI</strong>: 24 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -890,9 +890,12 @@ Every one of the 559 settings, with its default, the values it takes and which b
 | <a id="setting-dwBreakIntervalMin"></a><strong>Break Reminder Interval</strong><br><code>dwBreakIntervalMin</code> | How many minutes you watch before the next break reminder. Set it to 0 for no reminders. | Default: <code>30</code><br>Range: <code>0 to 1440</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-dwDailyCapMin"></a><strong>Daily Watch Limit</strong><br><code>dwDailyCapMin</code> | How many minutes a day you want to watch before Astra Deck tells you, or 0 for no limit. | Default: <code>0</code><br>Range: <code>0 to 1440</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-dwDailyCapMode"></a><strong>Daily Limit Action</strong><br><code>dwDailyCapMode</code> | Choose whether reaching the daily limit blocks videos until midnight or lets you snooze or dismiss it. | Default: <code>snooze</code><br>Values: <code>hard</code>, <code>snooze</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.119.0</code> |
+| <a id="setting-dwWeeklyCapMin"></a><strong>Weekly Watch Limit</strong><br><code>dwWeeklyCapMin</code> | How many minutes a week you want to watch, or 0 for no weekly limit. It works like the daily limit and uses the same action. Weeks start on Sunday or Monday, the way your browser's language has it. | Default: <code>0</code><br>Range: <code>0 to 10080</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.124.0</code> |
+| <a id="setting-dwCapLockHours"></a><strong>Lock My Limits</strong><br><code>dwCapLockHours</code> | Makes a looser change to your daily or weekly limit wait this many hours before it applies. That covers a higher limit or none, Snooze in place of Hard block, a shorter lock and turning Digital Wellbeing off. A stricter change applies right away. | Default: <code>0</code><br>Range: <code>0 to 168</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.124.0</code> |
 | <a id="setting-dwDimPage"></a><strong>Dim YouTube Before a Reminder</strong><br><code>dwDimPage</code> | Darkens the video and the page in small steps over the last five minutes before a break or a limit, so the reminder doesn't come out of nowhere. Text stays easy to read. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.115.0</code> |
 | <a id="setting-dwBlackScreenFirst"></a><strong>Black Screen Before a Reminder</strong><br><code>dwBlackScreenFirst</code> | Fades the screen to black for two seconds before a break or limit reminder shows its text. With Reduced Motion on, it cuts to black without the fade. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.124.0</code> |
 | <a id="setting-dwWatchTimeToday"></a><strong>DW watch time today</strong><br><code>dwWatchTimeToday</code> | Stores the dated, merge-safe daily watch-time accumulator used by Digital Wellbeing. | Default: <code>{&quot;date&quot;:&quot;&quot;,&quot;seconds&quot;:0}</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v0.1.0</code> |
+| <a id="setting-dwWatchTimeWeek"></a><strong>DW watch time week</strong><br><code>dwWatchTimeWeek</code> | Stores the week-keyed watch-time total that the Weekly Watch Limit counts against. | Default: <code>{&quot;week&quot;:&quot;&quot;,&quot;seconds&quot;:0}</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.124.0</code> |
 | <a id="setting-localAiSummary"></a><strong>Local AI Summary (Browser Built-In)</strong><br><code>localAiSummary</code> | Summarizes the video with Chrome's built-in model. Without it, Astra uses the AI provider you set up, or picks key lines from the captions on your device if you haven't set one up. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Experimental<br>Since <code>v0.1.0</code> |
 | <a id="setting-localAiTranscriptQa"></a><strong>Transcript Q&amp;A</strong><br><code>localAiTranscriptQa</code> | Ask questions about the video and get answers that link to the moment they come from. It works with Chrome's built-in AI or the AI service you set up. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v0.1.0</code> |
 | <a id="setting-transcriptQaLane"></a><strong>Transcript Q&amp;A provider</strong><br><code>transcriptQaLane</code> | Choose on-device processing or the configured OpenAI, Anthropic, Gemini, or Ollama provider. | Default: <code>on-device</code><br>Values: <code>on-device</code>, <code>configured-provider</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v4.84.3</code> |

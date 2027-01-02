@@ -2071,6 +2071,30 @@
   "dwDailyLimitHint": {
     "message": "이 알림을 닫으면 다음 현지 날짜가 시작될 때까지 다시 표시되지 않습니다."
   },
+  "dwWeeklyLimitTitle": {
+    "message": "주간 한도에 도달했습니다"
+  },
+  "dwWeeklyLimitBadgeTpl": {
+    "message": "이번 주 {minutes}분"
+  },
+  "dwWeeklyLimitBlockMessage": {
+    "message": "이번 주 한도 {limit}분에 도달했습니다. 다음 주가 시작될 때까지 동영상이 일시정지됩니다."
+  },
+  "dwWeeklyLimitHardHint": {
+    "message": "이 하드 차단은 다음 주가 시작되면 초기화됩니다."
+  },
+  "dwWeeklyLimitMessageTplOne": {
+    "message": "이번 주에 {minutes}분 시청했습니다. 오늘은 그만 쉬거나 내일 다시 오세요."
+  },
+  "dwWeeklyLimitMessageTplOther": {
+    "message": "이번 주에 {minutes}분 시청했습니다. 오늘은 그만 쉬거나 내일 다시 오세요."
+  },
+  "dwCapLockPendingTpl": {
+    "message": "한도가 잠겨 있습니다. 이 변경은 {time}에 적용됩니다."
+  },
+  "dwCapLockPendingHintTpl": {
+    "message": "이 한도에 대한 변경은 {time}에 적용됩니다."
+  },
   "dwDailyLimitLeaveButton": {
     "message": "이 동영상 나가기"
   },
@@ -3678,6 +3702,24 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "스크린 타임, 시간 제한, 일일 한도"
+  },
+  "feature_dwCapLockHours_desc": {
+    "message": "일일 또는 주간 한도를 느슨하게 하는 변경은 이 시간이 지나야 적용됩니다. 한도를 올리거나 없애기, 하드 차단 대신 다시 알림, 잠금 시간 줄이기, 디지털 웰빙 끄기가 해당됩니다. 더 엄격한 변경은 바로 적용됩니다."
+  },
+  "feature_dwCapLockHours_name": {
+    "message": "내 한도 잠그기"
+  },
+  "feature_dwCapLockHours_search": {
+    "message": "잠금, 약속, 대기 시간, 지연, 자기 통제"
+  },
+  "feature_dwWeeklyCapMin_desc": {
+    "message": "일주일에 시청하려는 분 수이며, 0이면 주간 한도가 없습니다. 일일 한도처럼 작동하고 같은 동작을 사용합니다. 한 주는 브라우저 언어에 따라 일요일 또는 월요일에 시작합니다."
+  },
+  "feature_dwWeeklyCapMin_name": {
+    "message": "주간 시청 한도"
+  },
+  "feature_dwWeeklyCapMin_search": {
+    "message": "주간 한도, 스크린 타임, 시간 제한"
   },
   "feature_dwDailyCapMode_desc": {
     "message": "일일 한도에 도달하면 자정까지 동영상을 차단할지, 다시 알림이나 닫기를 허용할지 선택합니다."
@@ -7584,6 +7626,9 @@
   },
   "rangeMinutesTpl": {
     "message": "{count}분"
+  },
+  "rangeHoursTpl": {
+    "message": "{count}시간"
   },
   "reactionSenderChooseOne": {
     "message": "사용 가능한 반응을 하나 이상 선택하세요."

@@ -2071,6 +2071,30 @@
   "dwDailyLimitHint": {
     "message": "このリマインダーを閉じると、次のローカルの日が始まるまで表示されません。"
   },
+  "dwWeeklyLimitTitle": {
+    "message": "週の上限に達しました"
+  },
+  "dwWeeklyLimitBadgeTpl": {
+    "message": "今週 {minutes} 分"
+  },
+  "dwWeeklyLimitBlockMessage": {
+    "message": "今週の上限 {limit} 分に達しました。次の週が始まるまで動画は一時停止したままです。"
+  },
+  "dwWeeklyLimitHardHint": {
+    "message": "このハードブロックは次の週が始まるとリセットされます。"
+  },
+  "dwWeeklyLimitMessageTplOne": {
+    "message": "今週は {minutes} 分見ました。今日はこのあと休むか、また明日どうぞ。"
+  },
+  "dwWeeklyLimitMessageTplOther": {
+    "message": "今週は {minutes} 分見ました。今日はこのあと休むか、また明日どうぞ。"
+  },
+  "dwCapLockPendingTpl": {
+    "message": "上限はロック中です。この変更は {time} に適用されます。"
+  },
+  "dwCapLockPendingHintTpl": {
+    "message": "これらの上限への変更は {time} に適用されます。"
+  },
   "dwDailyLimitLeaveButton": {
     "message": "この動画を離れる"
   },
@@ -3678,6 +3702,24 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "スクリーンタイム, 時間制限, 1日の制限"
+  },
+  "feature_dwCapLockHours_desc": {
+    "message": "1日または週の上限をゆるめる変更は、この時間が経つまで適用されません。上限を上げる・なくす、ハードブロックをスヌーズに変える、ロックを短くする、デジタルウェルビーイングをオフにする、がこれに当たります。厳しくする変更はすぐに適用されます。"
+  },
+  "feature_dwCapLockHours_name": {
+    "message": "上限をロック"
+  },
+  "feature_dwCapLockHours_search": {
+    "message": "ロック, コミットメント, 待ち時間, 遅延, 自制"
+  },
+  "feature_dwWeeklyCapMin_desc": {
+    "message": "1週間に見たい分数。0にすると週の上限はありません。1日の上限と同じように働き、同じ動作を使います。週はブラウザーの言語に合わせて日曜日か月曜日に始まります。"
+  },
+  "feature_dwWeeklyCapMin_name": {
+    "message": "週の視聴上限"
+  },
+  "feature_dwWeeklyCapMin_search": {
+    "message": "週の上限, スクリーンタイム, 時間制限"
   },
   "feature_dwDailyCapMode_desc": {
     "message": "1 日の上限に達したとき、午前 0 時まで動画をブロックするか、スヌーズや閉じるを許可するかを選びます。"
@@ -7584,6 +7626,9 @@
   },
   "rangeMinutesTpl": {
     "message": "{count} 分"
+  },
+  "rangeHoursTpl": {
+    "message": "{count} 時間"
   },
   "reactionSenderChooseOne": {
     "message": "利用可能なリアクションを1つ以上選択してください。"

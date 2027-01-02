@@ -2071,6 +2071,30 @@
   "dwDailyLimitHint": {
     "message": "Si vous fermez ce rappel, il restera silencieux jusqu’au début de votre prochaine journée locale."
   },
+  "dwWeeklyLimitTitle": {
+    "message": "Limite hebdomadaire atteinte"
+  },
+  "dwWeeklyLimitBadgeTpl": {
+    "message": "{minutes} min cette semaine"
+  },
+  "dwWeeklyLimitBlockMessage": {
+    "message": "Vous avez atteint votre limite de {limit} minutes pour cette semaine. Les vidéos restent en pause jusqu'au début de votre prochaine semaine."
+  },
+  "dwWeeklyLimitHardHint": {
+    "message": "Ce blocage strict se réinitialise au début de votre prochaine semaine."
+  },
+  "dwWeeklyLimitMessageTplOne": {
+    "message": "Vous avez regardé {minutes} minute cette semaine. Prenez le reste de la journée, ou revenez demain."
+  },
+  "dwWeeklyLimitMessageTplOther": {
+    "message": "Vous avez regardé {minutes} minutes cette semaine. Prenez le reste de la journée, ou revenez demain."
+  },
+  "dwCapLockPendingTpl": {
+    "message": "Vos limites sont verrouillées. Cette modification s'applique {time}."
+  },
+  "dwCapLockPendingHintTpl": {
+    "message": "Votre modification de ces limites s'applique {time}."
+  },
   "dwDailyLimitLeaveButton": {
     "message": "Quitter cette vidéo"
   },
@@ -3678,6 +3702,24 @@
   },
   "feature_dwDailyCapMin_search": {
     "message": "temps d'écran, limite de temps, plafond quotidien"
+  },
+  "feature_dwCapLockHours_desc": {
+    "message": "Fait attendre ce nombre d'heures toute modification qui assouplit votre limite quotidienne ou hebdomadaire. Cela comprend une limite plus haute ou aucune, la mise en veille au lieu du blocage strict, un verrou plus court et la désactivation du bien-être numérique. Une modification plus stricte s'applique tout de suite."
+  },
+  "feature_dwCapLockHours_name": {
+    "message": "Verrouiller mes limites"
+  },
+  "feature_dwCapLockHours_search": {
+    "message": "verrou, engagement, délai, attente, maîtrise de soi"
+  },
+  "feature_dwWeeklyCapMin_desc": {
+    "message": "Le nombre de minutes que vous voulez regarder par semaine, ou 0 pour aucune limite hebdomadaire. Elle fonctionne comme la limite quotidienne et utilise la même action. La semaine commence le dimanche ou le lundi, selon la langue de votre navigateur."
+  },
+  "feature_dwWeeklyCapMin_name": {
+    "message": "Limite hebdomadaire"
+  },
+  "feature_dwWeeklyCapMin_search": {
+    "message": "limite hebdomadaire, temps d'écran, limite de temps"
   },
   "feature_dwDailyCapMode_desc": {
     "message": "Choisissez si la limite quotidienne bloque les vidéos jusqu'à minuit ou si vous pouvez la reporter ou la fermer."
@@ -7584,6 +7626,9 @@
   },
   "rangeMinutesTpl": {
     "message": "{count} min"
+  },
+  "rangeHoursTpl": {
+    "message": "{count} h"
   },
   "reactionSenderChooseOne": {
     "message": "Choisissez au moins une réaction disponible."

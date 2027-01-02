@@ -47,13 +47,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P3
 
-- [ ] P3: A commitment lock for the hard daily cap, and weekly allowances
-  Why: Cold Turkey and Freedom charge for locks and rolling allowances; Astra's hard cap (4.119.0) can be switched off in one click.
-  Evidence: Cold Turkey's features page ("Allowances ... can be set for a rolling window of time or for every scheduled block, day, week or month"), Freedom's Premium page; `dwDailyCapMode` has `hard` and `snooze` only.
-  Touches: `extension/features/digital-wellbeing/index.js`, `extension/core/settings-schema.js`, `extension/_locales/*`.
-  Acceptance: an optional lock the user sets for themselves delays turning off the cap. The switch flips at once to a pending state, and a notice says when it takes effect; there's no dialog and no typed phrase. The cap can also count per week. Tests cover the delay and the weekly reset.
-  Complexity: M
-
 - [ ] P3: Keep the first title and thumbnail you saw for each video
   Why: creators rotate titles and thumbnails in A/B tests and rename videos after publishing, and one extension exists only to stop that.
   Evidence: remove-multi-titles-yt README ("remembers the first title and thumbnail you see for each video and keeps showing exactly those").

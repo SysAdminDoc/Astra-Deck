@@ -171,7 +171,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Chat Highlight Rules and Members Only Chat add 48.
     // Black Screen Before a Reminder adds 27 for its toggle.
     // Highlight Sound Cues adds 84 for its three toggles.
-    assert.equal(assessment.totalBytes, 188510);
+    // Weekly Watch Limit and Lock My Limits add 96 with the week total and the lock record.
+    assert.equal(assessment.totalBytes, 188606);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);
