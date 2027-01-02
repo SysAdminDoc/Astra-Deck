@@ -5658,6 +5658,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "Couldn't remove that word. Try again."
   },
+  "spCaptionWordsExport": {
+    "message": "Export for Anki"
+  },
+  "spCaptionWordsExported": {
+    "message": "Exported {count} words. Import the file in Anki."
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "Couldn't export the words. Try again."
+  },
   "sbOwnRangeMarkStart": {
     "message": "Mark where a skip range starts"
   },

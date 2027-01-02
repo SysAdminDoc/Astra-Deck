@@ -675,6 +675,16 @@ button {
   font-size: 10px;
 }
 
+.sp-words-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.sp-words-actions:has(> [hidden]:only-child) {
+  display: none;
+}
+
 .sp-words-list {
   list-style: none;
   margin: 0;

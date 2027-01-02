@@ -47,13 +47,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: once 1.6.0 is stable, the userscript installs and runs in ScriptCat, and ScriptCat becomes an optional third fixture.
   Complexity: M
 
-- [ ] P3: Export saved caption words for Anki
-  Why: Language Reactor and Kitsumi both export saved words, and a word list that can't leave the browser is half of what learners want from it.
-  Evidence: Language Reactor's export menu, Kitsumi's README. Look Up Caption Words (4.131.0) saves words to `ytkit-caption-words` with the line, video and time.
-  Touches: `extension/sidepanel.js` (the Saved words section), `extension/features/caption-words/index.js`.
-  Acceptance: the side panel's Saved words section has an Export button that downloads a tab-separated file Anki imports as is (word, meaning, line, a link to the moment), with the word's language in a tag. Nothing is sent anywhere.
-  Complexity: S
-
 - [ ] P3: A lighter live chat for long streams
   Why: HyperChat and two chat CPU scripts (35,000 installs between them) exist because YouTube's chat gets heavy over hours.
   Evidence: livetl.app/hyperchat/about ("reduces the CPU and memory usage of the default YouTube live chat significantly"), Greasy Fork 396532.

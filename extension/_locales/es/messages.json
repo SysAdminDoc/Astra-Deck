@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "No se pudo quitar esa palabra. Inténtalo de nuevo."
   },
+  "spCaptionWordsExport": {
+    "message": "Exportar para Anki"
+  },
+  "spCaptionWordsExported": {
+    "message": "Se exportaron {count} palabras. Importa el archivo en Anki."
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "No se pudieron exportar las palabras. Inténtalo de nuevo."
+  },
   "sbOwnRangeMarkStart": {
     "message": "Marcar dónde empieza un rango para omitir"
   },

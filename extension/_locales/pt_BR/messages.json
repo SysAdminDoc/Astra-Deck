@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "Não foi possível remover essa palavra. Tente de novo."
   },
+  "spCaptionWordsExport": {
+    "message": "Exportar para o Anki"
+  },
+  "spCaptionWordsExported": {
+    "message": "{count} palavras exportadas. Importe o arquivo no Anki."
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "Não foi possível exportar as palavras. Tente de novo."
+  },
   "sbOwnRangeMarkStart": {
     "message": "Marcar onde começa um trecho para pular"
   },

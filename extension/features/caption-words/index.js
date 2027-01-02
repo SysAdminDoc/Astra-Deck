@@ -110,6 +110,45 @@
         return next;
     }
 
+    const escapeHtml = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    // Anki reads the cell as HTML, so a leading = + - @ becomes an entity:
+    // Anki shows the character, and a spreadsheet sees text, not a formula.
+    function ankiCell(html) {
+        const guarded = String(html).replace(/^[=+\-@]/, (character) => `&#${character.charCodeAt(0)};`);
+        return /["\t\r\n]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
+    }
+
+    function clock(seconds) {
+        const total = Math.max(0, Math.floor(Number(seconds) || 0));
+        const hours = Math.floor(total / 3600);
+        const minutes = Math.floor((total % 3600) / 60);
+        const rest = String(total % 60).padStart(2, '0');
+        return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${rest}` : `${minutes}:${rest}`;
+    }
+
+    // A tab-separated file Anki 2.1.54+ imports as is, oldest word first:
+    // the word on the front, its meaning, the caption line and a link to
+    // that moment on the back, and the word's language as a tag.
+    function buildAnkiFile(store) {
+        const rows = Object.values(sanitizeWords(store)).sort((a, b) => a.saved - b.saved);
+        const lines = ['#separator:Tab', '#html:true', '#columns:Front\tBack\tTags', '#tags column:3'];
+        for (const row of rows) {
+            const back = [];
+            if (row.translation) back.push(escapeHtml(row.translation));
+            if (row.line) back.push(`<i>${escapeHtml(row.line)}</i>`);
+            if (/^[A-Za-z0-9_-]{11}$/.test(String(row.videoId || ''))) {
+                const href = `https://www.youtube.com/watch?v=${row.videoId}&t=${Math.floor(row.time) || 0}s`;
+                // Single quotes keep the cell free of the file's quote character.
+                back.push(`<a href='${escapeHtml(href)}'>YouTube ${clock(row.time)}</a>`);
+            }
+            const tags = ['astra-deck', 'caption-word'];
+            if (row.language) tags.push(`lang-${row.language}`);
+            lines.push([ankiCell(escapeHtml(row.word)), ankiCell(back.join('<br>')), ankiCell(tags.join(' '))].join('\t'));
+        }
+        return { text: `${lines.join('\r\n')}\r\n`, count: rows.length };
+    }
+
     // Models wrap JSON in a fence or a sentence; this takes the outer object.
     function parseMeaning(value) {
         const unmark = globalThis.YTKitCore?.aiSummaryArtifacts?.dropAiMarkBetweenTokens;
@@ -638,6 +677,7 @@
         wordKey,
         withWord,
         withoutWord,
+        buildAnkiFile,
         parseMeaning,
         buildMeaningPrompt,
         captionLanguage

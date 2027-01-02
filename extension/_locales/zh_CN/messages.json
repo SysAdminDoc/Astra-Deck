@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "无法移除这个单词。请再试一次。"
   },
+  "spCaptionWordsExport": {
+    "message": "导出到 Anki"
+  },
+  "spCaptionWordsExported": {
+    "message": "已导出 {count} 个单词。请在 Anki 中导入该文件。"
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "无法导出单词。请再试一次。"
+  },
   "sbOwnRangeMarkStart": {
     "message": "标记跳过片段的开头"
   },

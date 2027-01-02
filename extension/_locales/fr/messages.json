@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "Impossible de retirer ce mot. Réessayez."
   },
+  "spCaptionWordsExport": {
+    "message": "Exporter pour Anki"
+  },
+  "spCaptionWordsExported": {
+    "message": "{count} mots exportés. Importez le fichier dans Anki."
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "Impossible d’exporter les mots. Réessayez."
+  },
   "sbOwnRangeMarkStart": {
     "message": "Marquer le début d’une plage à ignorer"
   },

@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "Das Wort konnte nicht entfernt werden. Versuch es noch einmal."
   },
+  "spCaptionWordsExport": {
+    "message": "Für Anki exportieren"
+  },
+  "spCaptionWordsExported": {
+    "message": "{count} Wörter exportiert. Importiere die Datei in Anki."
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "Die Wörter konnten nicht exportiert werden. Versuch es noch einmal."
+  },
   "sbOwnRangeMarkStart": {
     "message": "Anfang eines Überspringbereichs markieren"
   },

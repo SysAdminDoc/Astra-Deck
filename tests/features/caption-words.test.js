@@ -7,7 +7,8 @@ const {
     createCaptionWordsFeature,
     splitWords,
     wordKey,
-    withWord
+    withWord,
+    buildAnkiFile
 } = require('../../extension/features/caption-words/index.js');
 
 const settle = async () => {
@@ -312,4 +313,22 @@ test('without an on-device translator the AI service answers, and with neither t
     assert.match(meaning.textContent, /No translator is available/);
     assert.equal(meaning.getAttribute('data-tone'), 'error');
     neither.feature.destroy();
+});
+
+test('the Anki file is tab separated, oldest word first, with the line, a link and the language tag', () => {
+    const store = {
+        'es:amigo': { word: 'amigo', language: 'es', translation: 'friend "pal"', line: 'hola amigo', videoId: VIDEO_ID, time: 75, saved: 2 },
+        'es:=suma': { word: '=suma', language: 'es', translation: 'sum', line: '', videoId: '', time: 0, saved: 1 }
+    };
+    const { text, count } = buildAnkiFile(store);
+    assert.equal(count, 2);
+    const lines = text.split('\r\n');
+    assert.deepEqual(lines.slice(0, 4), ['#separator:Tab', '#html:true', '#columns:Front\tBack\tTags', '#tags column:3']);
+    assert.equal(lines[4], '&#61;suma\tsum\tastra-deck caption-word lang-es', 'a leading = is an entity, never a formula');
+    const [front, back, tags] = lines[5].split('\t');
+    assert.equal(front, 'amigo');
+    assert.equal(back, "friend &quot;pal&quot;<br><i>hola amigo</i><br><a href='https://www.youtube.com/watch?v=abcdefghijk&amp;t=75s'>YouTube 1:15</a>");
+    assert.equal(tags, 'astra-deck caption-word lang-es');
+    assert.equal(lines.at(-1), '', 'the file ends with a line break');
+    assert.equal(buildAnkiFile({}).count, 0);
 });

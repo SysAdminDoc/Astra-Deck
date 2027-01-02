@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "تعذّرت إزالة هذه الكلمة. حاول مرة أخرى."
   },
+  "spCaptionWordsExport": {
+    "message": "تصدير إلى Anki"
+  },
+  "spCaptionWordsExported": {
+    "message": "تم تصدير {count} كلمة. استورد الملف في Anki."
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "تعذّر تصدير الكلمات. حاول مرة أخرى."
+  },
   "sbOwnRangeMarkStart": {
     "message": "تحديد بداية نطاق التخطي"
   },

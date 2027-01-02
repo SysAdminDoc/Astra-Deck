@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "その単語を削除できませんでした。もう一度お試しください。"
   },
+  "spCaptionWordsExport": {
+    "message": "Anki 用に書き出す"
+  },
+  "spCaptionWordsExported": {
+    "message": "{count} 語を書き出しました。Anki でファイルを読み込んでください。"
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "単語を書き出せませんでした。もう一度お試しください。"
+  },
   "sbOwnRangeMarkStart": {
     "message": "スキップ範囲の始まりを指定"
   },

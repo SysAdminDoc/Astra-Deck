@@ -154,6 +154,7 @@ const wordsSection = $('#sp-caption-words');
 const wordsCount = $('#sp-caption-words-count');
 const wordsList = $('#sp-caption-words-list');
 const wordsEmpty = $('#sp-caption-words-empty');
+const wordsExport = $('#sp-caption-words-export');
 const SETTINGS_KEY = 'ytSuiteSettings';
 
 try {
@@ -757,6 +758,34 @@ async function removeCaptionWord(key, index) {
     }
 }
 
+// The file is built here from the stored words, so nothing is sent anywhere.
+async function exportCaptionWords() {
+    const words = globalThis.YTKitFeatures?.captionWords;
+    if (!words?.buildAnkiFile) return;
+    let url = '';
+    try {
+        const data = await ext.storage.local.get(words.STORAGE_KEY) || {};
+        const { text, count } = words.buildAnkiFile(data[words.STORAGE_KEY]);
+        if (!count) return;
+        url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `astra-deck-caption-words-${new Date().toISOString().slice(0, 10)}.txt`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setRefreshStatus(t('spCaptionWordsExported', 'Exported {count} words. Import the file in Anki.')
+            .replace('{count}', new Intl.NumberFormat(formatLocale()).format(count)), 'success');
+    } catch (_) {
+        // reason: storage or the download can fail, and the status line says so
+        setRefreshStatus(t('spCaptionWordsExportFailed', "Couldn't export the words. Try again."), 'warn');
+    } finally {
+        if (url) setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+}
+
+if (wordsExport) wordsExport.addEventListener('click', () => { void exportCaptionWords(); });
+
 async function renderCaptionWords() {
     const words = globalThis.YTKitFeatures?.captionWords;
     if (!wordsSection || !wordsList || !words?.withoutWord) return;
@@ -822,6 +851,7 @@ async function renderCaptionWords() {
         wordsList.appendChild(li);
     });
     wordsList.hidden = rows.length === 0;
+    if (wordsExport) wordsExport.hidden = rows.length === 0;
     if (rows.length) {
         hideEmpty(wordsEmpty);
     } else {

@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "Не удалось удалить это слово. Попробуйте ещё раз."
   },
+  "spCaptionWordsExport": {
+    "message": "Экспорт для Anki"
+  },
+  "spCaptionWordsExported": {
+    "message": "Экспортировано слов: {count}. Импортируйте файл в Anki."
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "Не удалось экспортировать слова. Попробуйте ещё раз."
+  },
   "sbOwnRangeMarkStart": {
     "message": "Отметить начало отрезка для пропуска"
   },

@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "단어를 삭제하지 못했습니다. 다시 시도하세요."
   },
+  "spCaptionWordsExport": {
+    "message": "Anki용으로 내보내기"
+  },
+  "spCaptionWordsExported": {
+    "message": "단어 {count}개를 내보냈습니다. Anki에서 파일을 가져오세요."
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "단어를 내보내지 못했습니다. 다시 시도하세요."
+  },
   "sbOwnRangeMarkStart": {
     "message": "건너뛰기 구간 시작 지점 표시"
   },

@@ -5637,6 +5637,15 @@
   "spCaptionWordsRemoveFailed": {
     "message": "Impossibile rimuovere questa parola. Riprova."
   },
+  "spCaptionWordsExport": {
+    "message": "Esporta per Anki"
+  },
+  "spCaptionWordsExported": {
+    "message": "{count} parole esportate. Importa il file in Anki."
+  },
+  "spCaptionWordsExportFailed": {
+    "message": "Impossibile esportare le parole. Riprova."
+  },
   "sbOwnRangeMarkStart": {
     "message": "Segna dove inizia un intervallo da saltare"
   },
