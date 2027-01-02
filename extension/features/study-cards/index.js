@@ -349,15 +349,31 @@
                 toast(message.replace('{count}', () => String(cards.length)), '#22c55e', {
                     action: {
                         text: t('studyCardDeleteSaved', 'Delete saved cards'),
+                        // Only the exported cards go, and Undo merges them back
+                        // into the store as it is then: a card saved in the
+                        // meantime, here or in another tab, stays either way.
                         onClick: () => {
-                            setCards([]);
-                            this._updateExportButton(0);
+                            const exported = new Set(cards.map((card) => card.id));
+                            const current = readCards();
+                            const removed = current.filter((card) => exported.has(card.id));
+                            const kept = current.filter((card) => !exported.has(card.id));
+                            if (setCards(kept) === false) {
+                                toast(t('studyCardSaveFailed', 'The card couldn\u2019t be saved. Browser storage may be full.'), '#ef4444');
+                                return;
+                            }
+                            this._updateExportButton(kept.length);
                             toast(t('studyCardDeleted', 'Saved study cards deleted.'), '#22c55e', {
                                 action: {
                                     text: t('undo', 'Undo'),
                                     onClick: () => {
-                                        setCards(cards);
-                                        this._updateExportButton(cards.length);
+                                        const latest = readCards();
+                                        const present = new Set(latest.map((card) => card.id));
+                                        const merged = [...removed.filter((card) => !present.has(card.id)), ...latest];
+                                        if (setCards(merged) === false) {
+                                            toast(t('studyCardSaveFailed', 'The card couldn\u2019t be saved. Browser storage may be full.'), '#ef4444');
+                                            return;
+                                        }
+                                        this._updateExportButton(merged.length);
                                     }
                                 }
                             });

@@ -196,3 +196,39 @@ test('staging a second undo point of the same kind collects the first payload', 
     const recovered = await env.helpers.readResetSnapshot();
     assert.equal(recovered.snapshotId, second.snapshotId);
 });
+
+function loadRestoreLocalStorageSnapshot(local, { failSet = false } = {}) {
+    const start = popupSource.indexOf('async function restoreLocalStorageSnapshot(');
+    const end = popupSource.indexOf('\n}\n', start) + 3;
+    assert.ok(start > -1, 'popup.js must declare restoreLocalStorageSnapshot');
+    const ext = {
+        storage: {
+            local: {
+                get: () => Object.fromEntries(local),
+                set: (items) => {
+                    if (failSet) throw new Error('quota');
+                    for (const [k, v] of Object.entries(items)) local.set(k, v);
+                },
+                remove: (keys) => { for (const key of [].concat(keys)) local.delete(key); }
+            }
+        }
+    };
+    return new Function('ext', 'callExtensionApi', 'hasChromeStorageLocal', 'IMPORT_SNAPSHOT_KEY', 'RESET_SNAPSHOT_KEY',
+        popupSource.slice(start, end) + '; return restoreLocalStorageSnapshot;'
+    )(ext, async (target, method, arg) => target[method](arg), () => true, '_importSnapshot', '_resetSnapshot');
+}
+
+test('a restore whose write fails leaves the current data and the Undo pointer in place', async () => {
+    const local = new Map([['ytSuiteSettings', { theme: 'light' }], ['_importSnapshot', { snapshotId: 'import-1' }]]);
+    const restore = loadRestoreLocalStorageSnapshot(local, { failSet: true });
+    await assert.rejects(restore({ ytSuiteSettings: { theme: 'dark' } }));
+    assert.deepEqual(local.get('ytSuiteSettings'), { theme: 'light' });
+    assert.deepEqual(local.get('_importSnapshot'), { snapshotId: 'import-1' }, 'Undo can still be tried again');
+});
+
+test('a restore puts the snapshot back, drops keys added since, and keeps the pointers', async () => {
+    const local = new Map([['ytSuiteSettings', { theme: 'light' }], ['added-later', 1], ['_resetSnapshot', { snapshotId: 'reset-1' }]]);
+    await loadRestoreLocalStorageSnapshot(local)({ ytSuiteSettings: { theme: 'dark' } });
+    assert.deepEqual([...local.keys()].sort(), ['_resetSnapshot', 'ytSuiteSettings']);
+    assert.deepEqual(local.get('ytSuiteSettings'), { theme: 'dark' });
+});

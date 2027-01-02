@@ -6231,19 +6231,24 @@ const STORAGE_KEYS = Object.freeze({
                 delete importedData.aiSummaryArtifactsData;
                 const extraDomainWrites = this._extraDomainWrites(importedData);
                 if (importedData.exportVersion >= 3) {
+                    // A list the file doesn't carry stays as it is. A Highlight
+                    // Pack holds settings, bookmarks and summaries only, and
+                    // reading its missing lists as empty ones cleared them.
+                    const carries = (key) => Object.prototype.hasOwnProperty.call(importedData, key);
+                    const carriesHidden = Array.isArray(importedData.hiddenVideos) || Array.isArray(importedData.filteredVideoPosts);
                     settings = this._sanitize(importedData.settings || {});
-                    rawHiddenVideos = getImportedFilteredVideoPosts(importedData);
+                    rawHiddenVideos = carriesHidden ? getImportedFilteredVideoPosts(importedData) : null;
                     rawAllowedVideos = importedData.allowedVideos;
                     rawMarkedWatchedVideos = importedData.markedWatchedVideos;
                     rawBlockedChannels = importedData.blockedChannels;
                     rawAllowedChannels = importedData.allowedChannels;
                     rawBookmarks = importedData.bookmarks;
-                    hiddenVideos = sanitizeImportedHiddenVideos(rawHiddenVideos);
-                    allowedVideos = sanitizeImportedVideoIdList(rawAllowedVideos, IMPORT_LIMITS.allowedVideos);
-                    markedWatchedVideos = sanitizeImportedMarkedWatchedVideos(rawMarkedWatchedVideos);
-                    blockedChannels = sanitizeImportedBlockedChannels(rawBlockedChannels);
-                    allowedChannels = sanitizeImportedAllowedChannels(rawAllowedChannels);
-                    bookmarks = sanitizeImportedBookmarks(rawBookmarks);
+                    hiddenVideos = carriesHidden ? sanitizeImportedHiddenVideos(rawHiddenVideos) : null;
+                    allowedVideos = carries('allowedVideos') ? sanitizeImportedVideoIdList(rawAllowedVideos, IMPORT_LIMITS.allowedVideos) : null;
+                    markedWatchedVideos = carries('markedWatchedVideos') ? sanitizeImportedMarkedWatchedVideos(rawMarkedWatchedVideos) : null;
+                    blockedChannels = carries('blockedChannels') ? sanitizeImportedBlockedChannels(rawBlockedChannels) : null;
+                    allowedChannels = carries('allowedChannels') ? sanitizeImportedAllowedChannels(rawAllowedChannels) : null;
+                    bookmarks = carries('bookmarks') ? sanitizeImportedBookmarks(rawBookmarks) : null;
                 } else if (importedData.exportVersion >= 2) {
                     settings = this._sanitize(importedData.settings || {});
                     rawHiddenVideos = getImportedFilteredVideoPosts(importedData);
@@ -8451,7 +8456,10 @@ const STORAGE_KEYS = Object.freeze({
         if (filteredChanges[STORAGE_KEYS.watchTime]) {
             const tracker = getFeatureById('watchTimeTracker');
             if (tracker?._invalidateStatsCache) {
-                const isWatchTimeImport = typeof source === 'string' && source.startsWith('takeout-');
+                // A Takeout import or a backup import (and their Undo) replaces
+                // the ledger, so this tab's unsaved seconds go with the old one.
+                const isWatchTimeImport = typeof source === 'string'
+                    && (source.startsWith('takeout-') || source === 'import' || source === 'import-undo');
                 tracker._invalidateStatsCache(
                     filteredChanges[STORAGE_KEYS.watchTime].newValue,
                     { discardPending: isWatchTimeImport }
@@ -33706,10 +33714,18 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (returnFocus && this._saveBtn && !this._saveBtn.hidden) this._saveBtn.focus?.();
             },
 
-            async _saveToPlaylist(target, ids) {
+            async _saveToPlaylist(target, pickedIds) {
                 this._closePlaylistMenu(true);
                 const session = this._innertubeSession();
                 if (this._saveRunning || !session) return;
+                // The picks can change while the playlists load: save only
+                // videos that are still picked.
+                this._dropStalePicks(true);
+                const ids = pickedIds.filter(id => this._selected?.has(id));
+                if (!ids.length) {
+                    showToast(t('bulkScrubSelectFirst', 'Pick some videos first.'), '#6b7280');
+                    return;
+                }
                 const token = this._lifecycleToken;
                 this._saveRunning = true;
                 this._setSaveBusy(true);
@@ -36067,7 +36083,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (identity.provider !== 'chrome-on-device') {
                     this._destroySession();
                     const { context, prompt } = build(globalThis.YTKitCore?.displayLanguage?.());
-                    return { context, response: await this._callProvider(prompt) };
+                    return { context, response: await this._callProvider(prompt, transcript.videoId, signal) };
                 }
                 // A long video's passages can be more than the model holds on their own.
                 const sizes = [32000, 16000, 8000];
@@ -36103,7 +36119,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 throw this._localAiError('LOCAL_AI_TOO_LONG', refusal);
             },
 
-            async _callProvider(prompt) {
+            async _callProvider(prompt, videoId, signal) {
                 const remote = getFeatureById('aiVideoSummary');
                 if (!remote?._requestByoHostAccess || !remote?._callLLM) {
                     const error = new Error('The configured provider lane is unavailable in this build.');
@@ -36111,6 +36127,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     throw error;
                 }
                 await remote._requestByoHostAccess(this.id);
+                // The access prompt can sit open while the panel closes or the
+                // page moves on; the question isn't sent after that.
+                assertCurrentTranscriptRequest(videoId, signal);
                 return remote._callLLM(prompt);
             },
 

@@ -225,6 +225,28 @@ test('Export writes the CSV and the ZIP, and Delete saved cards can be undone', 
     p.feature.destroy();
 });
 
+test('Delete saved cards takes only the exported ones, and its Undo keeps cards saved since', () => {
+    const p = page();
+    p.feature.init();
+    const saveLine = (text, time) => {
+        p.line.textContent = text;
+        p.video.currentTime = time;
+        p.video.listeners.timeupdate();
+        return p.feature.save();
+    };
+    saveLine('Uno', 10);
+    p.feature.exportCards();
+    const deleteSaved = p.toasts.at(-1).options.action.onClick;
+    saveLine('Dos', 20);
+    deleteSaved();
+    assert.deepEqual(p.stored().map((card) => card.front), ['Dos'], 'a card saved after the export stays');
+    const undo = p.toasts.at(-1).options.action.onClick;
+    saveLine('Tres', 30);
+    undo();
+    assert.deepEqual(p.stored().map((card) => card.front), ['Uno', 'Dos', 'Tres']);
+    p.feature.destroy();
+});
+
 test('the userscript saves text only and exports the CSV alone', () => {
     const p = page({ isExtension: false });
     p.feature.init();

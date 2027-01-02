@@ -6535,7 +6535,11 @@ function attachUIEventListeners() {
             // value here. A list left off keeps its old copy in memory, and
             // the next change to it saves that copy over the import: the
             // marked-watched list was missing.
-            const reloadImportedLists = (source) => {
+            // Watch time joins only when the import replaced it: Watch Time
+            // Tracker then drops its cached ledger, which would otherwise be
+            // saved back over the restored one on the next tick.
+            const watchTimeNow = () => StorageManager.get(STORAGE_KEYS.watchTime, null);
+            const reloadImportedLists = (source, watchTimeBefore) => {
                 const lists = [
                     [STORAGE_KEYS.settings, settingsManager.defaults],
                     [STORAGE_KEYS.hiddenVideos, []],
@@ -6546,23 +6550,28 @@ function attachUIEventListeners() {
                     [STORAGE_KEYS.importedFilterRules, []],
                     [STORAGE_KEYS.bookmarks, {}]
                 ];
+                if (STORAGE_KEYS.watchTime && watchTimeNow() !== watchTimeBefore) {
+                    lists.push([STORAGE_KEYS.watchTime, { days: {}, total: 0 }]);
+                }
                 handleExternalStorageChanges(Object.fromEntries(lists.map(([key, fallback]) => [
                     key, { newValue: StorageManager.get(key, fallback) }
                 ])), source, { forceApplyLocal: true });
             };
             if (e.target.closest('#ytkit-import')) {
                 handleFileImport(async (content) => {
+                    const watchTimeBefore = watchTimeNow();
                     const result = await settingsManager.importAllSettingsDetailed(content);
                     if (result?.ok) {
-                        reloadImportedLists('import');
+                        reloadImportedLists('import', watchTimeBefore);
                         showToast(result.message, '#22c55e', {
                             duration: 8,
                             action: {
                                 text: t('toastActionUndo', 'Undo'),
                                 onClick: async () => {
+                                    const watchTimeBeforeUndo = watchTimeNow();
                                     const undo = await settingsManager.undoLastSettingsImport();
                                     if (undo?.ok) {
-                                        reloadImportedLists('import-undo');
+                                        reloadImportedLists('import-undo', watchTimeBeforeUndo);
                                         showToast(undo.message, '#6b7280', { duration: 4, tone: 'neutral' });
                                         setPanelStatus(undo.message, 'warn');
                                     } else {

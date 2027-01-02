@@ -1733,6 +1733,46 @@ test('an import and its Undo hand every imported list to the page, marked-watche
     });
 });
 
+test('an import that restores watch time hands it to the page, and one that doesn\'t leaves it be', async () => {
+    const keys = { settings: 'k-settings', watchTime: 'k-time' };
+    const store = { 'k-time': { days: {}, total: 60 } };
+    const pushed = [];
+    let carriesWatchTime = true;
+    await buildRealPanel([], {}, {
+        storageKeys: keys,
+        deps: {
+            StorageManager: { get: (key, fallback) => (key in store ? store[key] : fallback), set() {}, setSync: async () => ({ ok: true }) },
+            settingsManager: {
+                defaults: {},
+                save: async () => ({ ok: true }),
+                importAllSettingsDetailed: async () => {
+                    if (carriesWatchTime) store['k-time'] = { days: {}, total: 3600 };
+                    return { ok: true, message: 'Imported' };
+                }
+            },
+            handleFileImport: (callback) => callback('{}'),
+            handleExternalStorageChanges: (changes, source) => pushed.push({ changes, source }),
+            showToast() {}
+        },
+        async act(doc, runtime) {
+            runtime.attachUIEventListeners();
+            doc.body.classList.add(PANEL_OPEN_CLASS);
+            const importButton = doc.getElementById('ytkit-import');
+            const click = () => {
+                for (const handler of doc.listeners.get('click') || []) handler({ target: importButton, preventDefault() {}, stopPropagation() {} });
+            };
+            click();
+            await new Promise((resolve) => setImmediate(resolve));
+            assert.equal(pushed[0].changes['k-time']?.newValue?.total, 3600,
+                'the tracker drops its cached ledger instead of saving it back');
+            carriesWatchTime = false;
+            click();
+            await new Promise((resolve) => setImmediate(resolve));
+            assert.equal('k-time' in pushed[1].changes, false, 'an import without watch time keeps this tab\'s unsaved seconds');
+        }
+    });
+});
+
 test('Watch Time Tracker shows its totals in its own card, live, with a reset that can be undone', async (t) => {
     const settings = { watchTimeTracker: true };
     let counted = { today: 60, week: 600, total: 6000 };

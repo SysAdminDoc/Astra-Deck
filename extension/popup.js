@@ -5256,11 +5256,20 @@ async function readLocalStorageSnapshot() {
     return snapshot;
 }
 
+// Writes the snapshot first, then drops the keys it doesn't have. Clearing
+// first meant a failed write left storage empty, and the Undo pointers went
+// with the clear, so there was nothing left to retry from. The pointers stay:
+// each caller removes its own once the restore is done.
 async function restoreLocalStorageSnapshot(snapshot) {
-    await storageClear();
-    if (snapshot && Object.keys(snapshot).length > 0) {
-        await callExtensionApi(ext?.storage?.local, 'set', snapshot);
+    const next = snapshot && typeof snapshot === 'object' ? snapshot : {};
+    if (!hasChromeStorageLocal('set')) throw new Error('Extension storage is unavailable in this context');
+    if (Object.keys(next).length > 0) {
+        await callExtensionApi(ext.storage.local, 'set', next);
     }
+    const current = await callExtensionApi(ext.storage.local, 'get', null);
+    const stale = Object.keys(current || {}).filter((key) => !Object.prototype.hasOwnProperty.call(next, key)
+        && key !== IMPORT_SNAPSHOT_KEY && key !== RESET_SNAPSHOT_KEY);
+    if (stale.length) await callExtensionApi(ext.storage.local, 'remove', stale);
 }
 
 function undoSnapshotExpired(snapshot) {

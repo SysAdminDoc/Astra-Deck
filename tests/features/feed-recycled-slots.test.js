@@ -354,3 +354,38 @@ test('Save to playlist appears only signed in and saves the picks in one request
     assert.equal(h.count(), '0 selected');
     assert.equal(toasts.at(-1), 'Videos saved to Mine: 2');
 });
+
+test('Save to playlist never saves a video unpicked while the playlists loaded', async () => {
+    const calls = [];
+    let listed;
+    const session = {
+        hasSignedInCookies: () => true,
+        listSaveTargets: (ids) => new Promise((resolve) => {
+            calls.push(['list', ids]);
+            listed = () => resolve([{ playlistId: 'PLmine', title: 'Mine', hasAll: false }]);
+        }),
+        async addVideos(playlistId, ids) {
+            calls.push(['add', playlistId, ids]);
+            return ids.length;
+        }
+    };
+    const h = bulkFeed({
+        YTKitCore: { InnertubeSession: session },
+        TranscriptService: { _getInnertubeApiKey: () => '0123456789abcdefghij' },
+        describeFailureCause: (error) => error.message,
+        showToast() {}
+    });
+    h.pick(h.first);
+    h.feature._actionBar.children.find((button) => button.textContent === 'Save to playlist').click();
+    await h.settle();
+    h.pick(h.first);
+    h.pick(h.second);
+    listed();
+    await h.settle();
+    assert.ok(h.feature._playlistMenu, 'the playlists are listed');
+    h.feature._playlistMenu.children[0].click();
+    await h.settle();
+    assert.deepEqual(JSON.parse(JSON.stringify(calls)).filter(([kind]) => kind === 'add'), [],
+        'A was unpicked before the playlist was chosen');
+    assert.equal(h.count(), '1 selected', 'B stays picked');
+});

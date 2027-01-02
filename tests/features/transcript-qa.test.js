@@ -427,6 +427,28 @@ test('Transcript Q&A uses the configured provider only after its existing grant 
     assert.equal(saved.turns[0].claims[0].text, 'The configured provider found evidence.');
 });
 
+test('a question is not sent when the panel closes while the provider access prompt is open', async () => {
+    const sent = [];
+    let grant;
+    const fixture = makeFeature({
+        lane: 'configured-provider',
+        remote: {
+            _requestByoHostAccess: () => new Promise((resolve) => { grant = resolve; }),
+            async _callLLM(prompt) { sent.push(prompt); return '{}'; }
+        }
+    });
+    fixture.feature._openQaPanel();
+    await settle();
+    fixture.feature._input.value = 'What is supported?';
+    const asking = fixture.feature._askQuestion();
+    await settle();
+    assert.equal(typeof grant, 'function', 'the access prompt is up');
+    fixture.feature._closePanel({ restoreFocus: false });
+    grant();
+    await asking;
+    assert.deepEqual(sent, [], 'the transcript and question never reach the provider');
+});
+
 test('Transcript Q&A answers through Ollama with the model box left empty', async () => {
     const fixture = makeFeature({ lane: 'configured-provider', provider: 'ollama', model: '' });
     fixture.feature._openQaPanel();

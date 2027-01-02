@@ -30,6 +30,12 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Dual Subtitles on Auto could show the same language as the captions on screen when a preferred transcript language was set. It picks one that isn't on screen now, and follows along when you switch YouTube's captions mid-video.
 - Caption Study Mode didn't start on a video whose player loaded late, and its Replay line button stayed on videos with no captions, where it did nothing. It waits for the player, and the button shows only when there's a line to replay.
 - Save line in Study Cards turned down the line on screen after you seeked back into it, Replay line included. It saves it now, linked to the point you went back to.
+- Importing a Highlight Pack from the in-page settings panel emptied your hidden videos, allowed videos, marked-watched videos and blocked and allowed channels, since the pack doesn't carry those lists. Lists a file doesn't have are left as they are now.
+- After importing a backup in the in-page panel, Watch Time Tracker went on saving its old totals over the restored ones. It picks up the imported totals, and the same goes for Undo.
+- In the popup, if Undo Import or Undo Reset failed partway, your current data was already cleared and the Undo button was gone. It writes the old data first now, so a failed Undo leaves everything in place to try again.
+- Bulk Save to playlist could save a video you'd unpicked while your playlists were loading. It saves only what's still picked when you choose the playlist.
+- Closing Transcript Q&A while the browser asked for access to your AI provider didn't stop the question. Once you allowed access, the question and the transcript went out anyway. They don't now.
+- Delete saved cards, after a Study Cards export, also removed cards saved after the export, and its Undo then wrote over cards saved later still. It removes only the exported cards now, and Undo puts them back beside the newer ones.
 - A regex filter that repeats a backreference, like `(.+)\1+$`, could spend half a second on one long comment or chat message. Filters shaped like that are refused when you enter them, and a backreference counts toward the existing limit on open-ended repeats.
 
 ### Changed

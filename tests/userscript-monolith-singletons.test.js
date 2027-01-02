@@ -205,6 +205,27 @@ test('settingsManager.importAllSettingsDetailed returns a result object, not a b
     assert.equal(read('settings')?.hideCreateButton, false, 'the import must actually persist settings');
 });
 
+test('importing a Highlight Pack leaves the hidden, allowed and blocked lists alone', async () => {
+    const { obj, read } = loadSettingsManager();
+    await obj.importAllSettingsDetailed(VALID_BACKUP);
+    assert.deepEqual(read('hiddenVideos'), ['abcdefghijk']);
+    // What createHighlightExport writes: settings, bookmarks and summaries, no lists.
+    const pack = JSON.stringify({
+        astraDeckBackup: true,
+        astraDeckHighlightExport: true,
+        exportVersion: 5,
+        backupSchemaVersion: 2,
+        settings: { hideCreateButton: true },
+        bookmarks: { abcdefghijk: [{ time: 12, label: 'Intro' }] },
+        aiSummaries: {}
+    });
+    const result = await obj.importAllSettingsDetailed(pack);
+    assert.equal(result.ok, true, result.message);
+    assert.deepEqual(read('hiddenVideos'), ['abcdefghijk'], 'a list the pack does not carry is kept');
+    assert.deepEqual(read('blockedChannels')?.length, 1);
+    assert.equal(read('settings')?.hideCreateButton, true);
+});
+
 test('settingsManager.importAllSettingsDetailed reports a message on malformed input', async () => {
     const { obj } = loadSettingsManager();
     for (const bad of ['not json at all', '[]', '{}']) {
