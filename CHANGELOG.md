@@ -14,6 +14,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Fixed
 
 - Show Playlist Duration kept its speed-adjusted total at the old speed until more rows loaded. It updates when you change the speed now.
+- The first-run card left Skip Upscaled Tiers and the two sound cue kinds off its list of what starts on. It names them now.
 
 ## [4.124.0] (2027-01-01)
 
