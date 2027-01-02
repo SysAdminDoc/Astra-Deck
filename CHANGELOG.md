@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.135.0] (2027-01-02)
+
 ### Added
 
 - Keep Deleted Chat Messages is a new Live Chat switch. A message YouTube marks as deleted stays where it was, struck through, with YouTube's deleted label after it, and it stays even when you've hidden moderation activity from the chat menu.
