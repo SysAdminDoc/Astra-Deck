@@ -23,6 +23,7 @@ export const FOUNDATION_MODULES = Object.freeze(
         "core/diagnostic-log.js",
         "core/external-api-health.js",
         "core/regex-safety.js",
+        "core/chat-rules.js",
         "core/predicate-sandbox.js",
         "core/video-type.js",
         "core/playability.js",
