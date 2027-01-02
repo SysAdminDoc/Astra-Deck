@@ -114,8 +114,11 @@
     // and doesn't say where it lands. Between JSON tokens it breaks the parse and
     // inside a cue ID it breaks the match, so it goes from both. Claim prose keeps it.
     const AI_MARK_CHARS = String.fromCharCode(0x200b, 0x034f, 0x2060);
-    const AI_MARK_FOUND = new RegExp(`[${AI_MARK_CHARS}]`);
-    const AI_MARK_ALL = new RegExp(`[${AI_MARK_CHARS}]`, 'g');
+    // An alternation, not a class: U+034F is a combining mark, which a
+    // character class would join to the character before it.
+    const AI_MARK_SOURCE = [...AI_MARK_CHARS].join('|');
+    const AI_MARK_FOUND = new RegExp(AI_MARK_SOURCE);
+    const AI_MARK_ALL = new RegExp(AI_MARK_SOURCE, 'g');
 
     function cueIdFrom(value) {
         return String(value || '').replace(AI_MARK_ALL, '').trim().toUpperCase();

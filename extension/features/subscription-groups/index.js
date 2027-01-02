@@ -992,7 +992,7 @@
                 if (!target) return;
                 if (!target.hasAttribute('data-ytkit-creator-name')) {
                     // Read before the attribute turns the link's own text to 0.
-                    const size = typeof getComputedStyle === 'function' ? getComputedStyle(target).fontSize : '';
+                    const size = typeof globalThis.getComputedStyle === 'function' ? globalThis.getComputedStyle(target).fontSize : '';
                     if (size) target.style.setProperty('--ytkit-creator-size', size);
                 }
                 if (target.getAttribute('data-ytkit-creator-name') !== name) target.setAttribute('data-ytkit-creator-name', name);

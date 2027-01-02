@@ -1435,9 +1435,10 @@
         var formats = response.streamingData && response.streamingData.adaptiveFormats;
         if (!formats || !formats.length) return null;
         var byHeight = {};
-        for (var d = 0; data && d < data.length; d++) {
-            var h = data[d] && parseInt(data[d].qualityLabel, 10);
-            if (h && data[d].quality && !byHeight[h]) byHeight[h] = data[d].quality;
+        var levels = data || [];
+        for (var d = 0; d < levels.length; d++) {
+            var h = levels[d] && parseInt(levels[d].qualityLabel, 10);
+            if (h && levels[d].quality && !byHeight[h]) byHeight[h] = levels[d].quality;
         }
         var tagged = {}, plain = {};
         for (var i = 0; i < formats.length; i++) {
@@ -1458,9 +1459,10 @@
         var fromFormats = upscaledFromFormats(p, data);
         if (fromFormats) return fromFormats;
         var out = {};
-        for (var i = 0; data && i < data.length; i++) {
-            var details = data[i] && data[i].paygatedQualityDetails;
-            if (details && /super\s*resolution/i.test(details.paygatedIndicatorText || '')) out[data[i].quality] = true;
+        var levels = data || [];
+        for (var i = 0; i < levels.length; i++) {
+            var details = levels[i] && levels[i].paygatedQualityDetails;
+            if (details && /super\s*resolution/i.test(details.paygatedIndicatorText || '')) out[levels[i].quality] = true;
         }
         return out;
     }

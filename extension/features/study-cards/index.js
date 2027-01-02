@@ -179,7 +179,7 @@
 
     function dataUrlToBytes(dataUrl) {
         const base64 = String(dataUrl).slice(String(dataUrl).indexOf(',') + 1);
-        const binary = typeof atob === 'function' ? atob(base64) : Buffer.from(base64, 'base64').toString('binary');
+        const binary = atob(base64);
         const bytes = new Uint8Array(binary.length);
         for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
         return bytes;
