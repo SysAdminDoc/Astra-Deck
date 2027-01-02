@@ -9,11 +9,11 @@ Reference locale: **en** (4229 keys; 1103 feature name/description keys).
 | ar | 4181 (98.9%) | 48 (1.1%) | 0 (0%) | 0 (0%) | 98.9% |
 | de | 4133 (97.7%) | 96 (2.3%) | 0 (0%) | 0 (0%) | 97.7% |
 | es | 4149 (98.1%) | 80 (1.9%) | 0 (0%) | 0 (0%) | 98.1% |
-| fr | 4136 (97.8%) | 92 (2.2%) | 1 (0%) | 0 (0%) | 97.8% |
-| it | 4141 (97.9%) | 87 (2.1%) | 1 (0%) | 0 (0%) | 97.9% |
+| fr | 4136 (97.8%) | 93 (2.2%) | 0 (0%) | 0 (0%) | 97.8% |
+| it | 4141 (97.9%) | 88 (2.1%) | 0 (0%) | 0 (0%) | 97.9% |
 | ja | 4188 (99%) | 41 (1%) | 0 (0%) | 0 (0%) | 99.0% |
 | ko | 4181 (98.9%) | 48 (1.1%) | 0 (0%) | 0 (0%) | 98.9% |
-| pt_BR | 4141 (97.9%) | 87 (2.1%) | 1 (0%) | 0 (0%) | 97.9% |
+| pt_BR | 4141 (97.9%) | 88 (2.1%) | 0 (0%) | 0 (0%) | 97.9% |
 | ru | 4181 (98.9%) | 48 (1.1%) | 0 (0%) | 0 (0%) | 98.9% |
 | zh_CN | 4194 (99.2%) | 35 (0.8%) | 0 (0%) | 0 (0%) | 99.2% |
 
@@ -27,10 +27,10 @@ The queue below lists `feature_*_(name|desc)` messages that still match EN after
 | de | 0 | 0 | 0 | 18 | None |
 | es | 0 | 0 | 0 | 14 | None |
 | fr | 0 | 0 | 0 | 17 | None |
-| it | 1 | 0 | 1 | 14 | feature_ytKey_i_name |
+| it | 0 | 0 | 0 | 15 | None |
 | ja | 0 | 0 | 0 | 10 | None |
 | ko | 0 | 0 | 0 | 10 | None |
-| pt_BR | 1 | 0 | 1 | 16 | feature_ytKey_i_name |
+| pt_BR | 0 | 0 | 0 | 17 | None |
 | ru | 0 | 0 | 0 | 9 | None |
 | zh_CN | 0 | 0 | 0 | 10 | None |
 
@@ -42,9 +42,9 @@ Templates made only of placeholders and punctuation count as intentional too. Re
 
 - de: `Original`, `Feed`, `Global`, `Downloader`, `offline`, `Video`, `Gaming`, `Player`, `Format`, `Community`, `Status`, `Downloads`, `Auth`, `live`, `Live`, `LIVE`, `Start · 0:00`, `Dashboard`, `Astra Deck: Dashboard`, `System`, `Playlists`, `Charts`, `Playables`, `Podcasts`, `1x (Normal)`, `Videos`, `Browser`
 - es: `Original`, `Feed`, `Global`, `Local`, `Video`, `Gaming`, `intro`, `host {host}`, `est.`, `Sub`, `control`, `Error`, `General`, `{count} videos`, `Watch Feed`, `Watch Feed · {count}`, `Sans serif`, `1x (Normal)`, `{count} min`, `Videos`
-- fr: `Original`, `Global`, `Local`, `intro`, `outro`, `sponsor`, `est.`, `Format`, `Playlists`, `budget {used}/{limit}`, `{count} services`, `Maintenance`, `Interaction`, `Extension`, `Sections`, `Note`, `Question`, `minutes`, `Sans serif`, `Charts`, `Podcasts`, `{count} notification`, `{count} notifications`, `{count} min`, `surfaces`, `Standard`, `Posts`
-- it: `Feed`, `Downloader`, `offline`, `Video`, `Gaming`, `Player`, `Community`, `intro`, `outro`, `sponsor`, `host {host}`, `budget {used}/{limit}`, `cache {state}`, `driver`, `legacy`, `Home`, `Privacy`, `{count} err`, `Sans serif`, `{count} min`, `Standard`, `Live`, `Browser`
-- pt_BR: `Original`, `Feed`, `Global`, `Local`, `Downloader`, `offline`, `Player`, `host {host}`, `est.`, `Playlists`, `Status`, `Sub`, `Downloads`, `cache {state}`, `{count} item`, `Podcasts`, `1x (Normal)`, `{count} min`, `Posts`
+- fr: `Original`, `Global`, `Local`, `intro`, `outro`, `sponsor`, `est.`, `Format`, `Playlists`, `budget {used}/{limit}`, `{count} services`, `Maintenance`, `Interaction`, `Extension`, `Sections`, `Note`, `Question`, `minutes`, `Sans serif`, `Charts`, `Podcasts`, `{count} notification`, `{count} notifications`, `{count} min`, `surfaces`, `Standard`, `Posts`, `Description`
+- it: `Feed`, `Downloader`, `offline`, `Video`, `Gaming`, `Player`, `Community`, `intro`, `outro`, `sponsor`, `host {host}`, `budget {used}/{limit}`, `cache {state}`, `driver`, `legacy`, `Home`, `Privacy`, `{count} err`, `Sans serif`, `{count} min`, `Standard`, `Live`, `Browser`, `I: miniplayer`
+- pt_BR: `Original`, `Feed`, `Global`, `Local`, `Downloader`, `offline`, `Player`, `host {host}`, `est.`, `Playlists`, `Status`, `Sub`, `Downloads`, `cache {state}`, `{count} item`, `Podcasts`, `1x (Normal)`, `{count} min`, `Posts`, `I: miniplayer`
 - ja: `Q&A`
 - ko: `Q&A`
 

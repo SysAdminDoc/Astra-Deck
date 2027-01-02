@@ -107,18 +107,20 @@ const REVIEWED_IDENTICAL_BY_LOCALE = Object.freeze({
         'Playlists', 'budget {used}/{limit}', '{count} services', 'Maintenance',
         'Interaction', 'Extension', 'Sections', 'Note', 'Question', 'minutes', 'Sans serif', 'Charts',
         'Podcasts', '{count} notification', '{count} notifications', '{count} min', 'surfaces', 'Standard',
-        'Posts'
+        'Posts', 'Description'
     ]),
     it: Object.freeze([
         'Feed', 'Downloader', 'offline', 'Video', 'Gaming', 'Player', 'Community', 'intro', 'outro',
         'sponsor', 'host {host}', 'budget {used}/{limit}', 'cache {state}', 'driver',
         'legacy', 'Home', 'Privacy', '{count} err',
-        'Sans serif', '{count} min', 'Standard', 'Live', 'Browser'
+        'Sans serif', '{count} min', 'Standard', 'Live', 'Browser',
+        // YouTube's own name for the player in Italian and Portuguese.
+        'I: miniplayer'
     ]),
     pt_BR: Object.freeze([
         'Original', 'Feed', 'Global', 'Local', 'Downloader', 'offline', 'Player',
         'host {host}', 'est.', 'Playlists', 'Status', 'Sub', 'Downloads', 'cache {state}',
-        '{count} item', 'Podcasts', '1x (Normal)', '{count} min', 'Posts'
+        '{count} item', 'Podcasts', '1x (Normal)', '{count} min', 'Posts', 'I: miniplayer'
     ]),
     ja: Object.freeze(['Q&A']),
     ko: Object.freeze(['Q&A'])
