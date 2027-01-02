@@ -1146,6 +1146,7 @@ button {
   .sp-empty-action:focus-visible,
   .sp-refresh-btn:focus-visible,
   .sp-close:focus-visible,
+  .sp-watched-title:focus-visible,
   .sp-skip-link:focus {
     outline: 2px solid Highlight;
     outline-offset: 2px;
