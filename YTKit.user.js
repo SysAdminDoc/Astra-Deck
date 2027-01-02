@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         YTKit v4.124.0
+// @name         YTKit v4.125.0
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.124.0
+// @version      4.125.0
 // @description  The Astra Deck YouTube extension as a userscript, with the same features, settings panel and themes. Loads its three YTKit libraries through @require, and downloads use the optional Astra Downloader companion app.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -48,19 +48,19 @@
 // @connect      generativelanguage.googleapis.com
 // @connect      apiv1.filmot.com
 // @connect      *
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/YTKit-core.user.js#sha256=a991584dc80740d1656b8d1c33d09355b4f60ceb5e1e2f02e6f493fc63c58879
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/YTKit-features.user.js#sha256=7f8f031a946435112eb0f08f3fe915ebc41393b77494d75cbf395e0faefab086
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/YTKit-app.user.js#sha256=a6ac387100d197f2cd34cc9f33b3c6eed49e33aecae8b0189d9f638fe24cea6e
-// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/ar/messages.json#sha256=c3375b2ce858e176ba89aa3fe529cd6b1a8d2834221c3c2ba1b338e07971e1ae
-// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/de/messages.json#sha256=3f20f4d32f100c0195e146cb36f0e7efbfcab5599dc138dfaa95a411d3dc5a23
-// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/es/messages.json#sha256=ca34aabe8e4ea5818214d636b1139b7f666fa1b8cfe7d4188d6e848aa74cee7d
-// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/fr/messages.json#sha256=f13658813b0abaab72021a5c178a2fc6a9ca9770a468ebfa6573ee2987c080bf
-// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/it/messages.json#sha256=779725b57984e29077b650224a719c9387039dc85747eac72359ed2981c74343
-// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/ja/messages.json#sha256=2aa0524c8cf2efea194c25b9d032ea054bdd2aa5ea7677ce472470590913e0ce
-// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/ko/messages.json#sha256=646961005ff2344645bdb0c1f2052f67097da6cb21a6a8113976267ef08e5399
-// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/pt_BR/messages.json#sha256=f675938f422ff5e5367a802464a7b54dc7481603530024a334da55085f5741f3
-// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/ru/messages.json#sha256=3cf2b6786c3049a167e5770bf58c5f7fd001ac5d8c0acbcf12574f9fc8762a5d
-// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@a472c4a517f0c344c7c9976f3c0846aa200ff8b8/extension/_locales/zh_CN/messages.json#sha256=e45735abf057c7b3e659b32d6b38c67cec53f5c77fbd4922714a8c270f527935
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/YTKit-core.user.js#sha256=303920f18820a456cf0779ae7789028ddd9e7e793fd35181f1de8271cffac3f6
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/YTKit-features.user.js#sha256=38c38700f652319f5992855c41771072b7b98d8c4629fa6babaa7bfc6e8d2393
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/YTKit-app.user.js#sha256=8e8800a4a7a3d0438a77528f720d935835db81e2944d407ee6fd44594822033e
+// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/ar/messages.json#sha256=b3ee3f152c9ef9fad7b27ca589dd82d707db66828ea30c07fec0fa7e4854517f
+// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/de/messages.json#sha256=1635f9dfc3f6db5ae3c4cd3f9df4ac44832cbbcf5c6e2465a0c9ec2b052b40a2
+// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/es/messages.json#sha256=09b4a9ec03aff2b9a66e3707a1c8e9b626193c2397fd359340a640e8ddf9f030
+// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/fr/messages.json#sha256=5b1a30b210da4135a63ea7026d8444895a83fc43dfe96ba8d385cd3e4f9cfe67
+// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/it/messages.json#sha256=e5f4c73bbcaa2669551afa53b747da696fcd9cb951880806f17946432d973ad6
+// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/ja/messages.json#sha256=97855c74511ca327632741cec1c6d77970b9d04ab59c18280632c552fa151662
+// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/ko/messages.json#sha256=c59ebabd827f1e4bde571472e52ee7605d3b50a93ef9c66aecd74efadb3f3a63
+// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/pt_BR/messages.json#sha256=df6218d69b20943ab75ae3f5f1b65a77dd25ec1a3d0a972c6573b1c6b2288e6a
+// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/ru/messages.json#sha256=1219e151ab6da90b22d3348628378b07664a9fcd91c86dc4931b4511a4c0714f
+// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.125.0/extension/_locales/zh_CN/messages.json#sha256=0ffcc38c2f6a23466ed7b193cb7dac8d675d9cb21e28da7c72bbfaa700f3aca1
 // ==/UserScript==
 
 // Generated by sync-userscript.js. Do not edit: the code that runs is the
@@ -73,7 +73,7 @@
 // to probe the LAN. The extension refuses it for the same reason.
 
 const ASTRA_DECK_BUILD = {
-	"version": "4.124.0",
+	"version": "4.125.0",
 	"runtimeId": "astra-deck-userscript",
 	"menuLabel": "Open Astra Deck settings",
 	"credentialMenuLabel": "AI provider key",
@@ -134,7 +134,7 @@ const ASTRA_DECK_BUILD = {
 			"https://*/*"
 		],
 		"minimum_chrome_version": "120",
-		"version": "4.124.0",
+		"version": "4.125.0",
 		"x-ytkit-build-profile": "github-full",
 		"x-ytkit-host": "userscript"
 	},
@@ -1403,6 +1403,8 @@ const ASTRA_DECK_BUILD = {
 		"feature_antiTranslateAudioTrack_search": "dubbing, dubbed audio, AI dubbing, original voice, original language",
 		"feature_antiTranslateChannelExceptions_desc": "Channels whose titles stay the way YouTube shows them. Put one channel ID (UC...) or /channel/ link on each line, not a @name, since those can change owners.",
 		"feature_antiTranslateChannelExceptions_name": "Keep Translated Titles For",
+		"feature_keepFirstSeenTitles_name": "Keep First Titles and Thumbnails",
+		"feature_keepFirstSeenTitles_desc": "Keeps showing the first title and thumbnail you saw for each video when YouTube tests others or the creator changes them. It remembers up to 2,000 videos on this device. DeArrow and Anti-Translate come first while they're on.",
 		"feature_antiTranslateChapters_desc": "Shows chapter titles in their original language, in the chapter list and beside the player's clock.",
 		"feature_antiTranslateChapters_name": "Anti-Translate Chapters",
 		"feature_antiTranslateThumbnails_desc": "Shows the original thumbnail when YouTube swaps in a translated one. It asks YouTube about each video, without your cookies.",
@@ -1464,23 +1466,23 @@ const ASTRA_DECK_BUILD = {
 		"feature_autoMaxSkipUpscaled_desc": "Leaves out the tiers YouTube makes by upscaling a lower-resolution upload with AI (marked Super resolution), so the best quality is the real upload",
 		"feature_youtubeKeysOff_name": "Turn Off YouTube’s Keys",
 		"feature_youtubeKeysOff_desc": "Pick which of YouTube’s own player keys do nothing, so a stray key press can’t pause, mute or skip the video. Typing in search, comments and chat works as before.",
-		"feature_ytKey_space_name": "Space: play and pause",
-		"feature_ytKey_k_name": "K: play and pause",
-		"feature_ytKey_j_name": "J: back 10 seconds",
-		"feature_ytKey_l_name": "L: forward 10 seconds",
-		"feature_ytKey_seekArrows_name": "Left and right arrows: back and forward 5 seconds",
-		"feature_ytKey_volumeArrows_name": "Up and down arrows: volume",
-		"feature_ytKey_m_name": "M: mute",
-		"feature_ytKey_f_name": "F: full screen",
-		"feature_ytKey_t_name": "T: theater mode",
-		"feature_ytKey_i_name": "I: miniplayer",
-		"feature_ytKey_c_name": "C: captions",
-		"feature_ytKey_digits_name": "0 to 9: jump to a point in the video",
-		"feature_ytKey_homeEnd_name": "Home and End: start and end of the video",
-		"feature_ytKey_frames_name": "Comma and period: one frame back or forward",
-		"feature_ytKey_speed_name": "< and >: slower and faster",
-		"feature_ytKey_nextPrevious_name": "Shift+N and Shift+P: next and previous video",
-		"feature_ytKey_slash_name": "/: jump to the search box",
+		"ytKeyRow_space": "Space: play and pause",
+		"ytKeyRow_k": "K: play and pause",
+		"ytKeyRow_j": "J: back 10 seconds",
+		"ytKeyRow_l": "L: forward 10 seconds",
+		"ytKeyRow_seekArrows": "Left and right arrows: back and forward 5 seconds",
+		"ytKeyRow_volumeArrows": "Up and down arrows: volume",
+		"ytKeyRow_m": "M: mute",
+		"ytKeyRow_f": "F: full screen",
+		"ytKeyRow_t": "T: theater mode",
+		"ytKeyRow_i": "I: miniplayer",
+		"ytKeyRow_c": "C: captions",
+		"ytKeyRow_digits": "0 to 9: jump to a point in the video",
+		"ytKeyRow_homeEnd": "Home and End: start and end of the video",
+		"ytKeyRow_frames": "Comma and period: one frame back or forward",
+		"ytKeyRow_speed": "< and >: slower and faster",
+		"ytKeyRow_nextPrevious": "Shift+N and Shift+P: next and previous video",
+		"ytKeyRow_slash": "/: jump to the search box",
 		"feature_autoMaxResolution_search": "1080p, 1440p, 4K, HD, resolution, video quality, highest quality, blurry video",
 		"feature_autoOpenChapters_desc": "Automatically open the chapters panel when available",
 		"feature_autoOpenChapters_name": "Auto-Open Chapters",
@@ -2306,6 +2308,8 @@ const ASTRA_DECK_BUILD = {
 		"feature_remainingTimeDisplay_name": "Remaining Time Display",
 		"feature_remainingTimeHideFullscreen_desc": "Hide the remaining time readout while the player is fullscreen",
 		"feature_remainingTimeHideFullscreen_name": "Hide in Fullscreen",
+		"feature_remainingTimeEndsAt_desc": "Adds the clock time the video ends at your current speed, like \"ends 9:42 PM\", in your own clock format.",
+		"feature_remainingTimeEndsAt_name": "Show When It Ends",
 		"feature_rememberVolume_desc": "Persist your volume level across videos and sessions",
 		"feature_rememberVolume_name": "Remember Volume",
 		"feature_rememberVolume_search": "default volume, save volume, volume resets",
@@ -2387,7 +2391,7 @@ const ASTRA_DECK_BUILD = {
 		"feature_settingsProfiles_desc": "Save your settings under a name, like Work or Music, and switch between them right here.",
 		"feature_settingsProfiles_name": "Settings Profiles",
 		"feature_settingsProfiles_search": "save my settings, switch settings, several setups, backup",
-		"feature_shareMenuCleaner_desc": "Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube's redirect page",
+		"feature_shareMenuCleaner_desc": "Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube's redirect page.",
 		"feature_shareMenuCleaner_name": "Clean Share Menu",
 		"feature_shortsAsRegularVideo_desc": "Adds normal playback controls and a seek bar to Shorts, and stops them from looping.",
 		"feature_shortsAsRegularVideo_name": "Shorts Player Controls",
@@ -2406,6 +2410,8 @@ const ASTRA_DECK_BUILD = {
 		"feature_showLocalDownloadButton_search": "save video, download video, download music, mp4, mp3, save offline",
 		"feature_showPlaylistDuration_desc": "Display total playlist runtime and speed-adjusted estimate next to the playlist header",
 		"feature_showPlaylistDuration_name": "Show Playlist Duration",
+		"feature_playlistDurationEndsAt_desc": "Adds the clock time the playlist ends at your current speed. On a video in the playlist it counts from where you are.",
+		"feature_playlistDurationEndsAt_name": "Show When the Playlist Ends",
 		"feature_showStatisticsDashboard_desc": "Track videos watched, time on YouTube, and videos hidden",
 		"feature_showStatisticsDashboard_name": "Statistics Dashboard",
 		"feature_showTimeInTabTitle_desc": "Prepend current playback time [5:23] to the browser tab title",
@@ -2448,7 +2454,7 @@ const ASTRA_DECK_BUILD = {
 		"feature_squareAvatars_name": "Square Avatars",
 		"feature_squareSearchBar_desc": "Remove rounded corners from the search bar",
 		"feature_squareSearchBar_name": "Square Search Bar",
-		"feature_stickyChat_desc": "Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity",
+		"feature_stickyChat_desc": "Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity.",
 		"feature_stickyChat_name": "Sticky Live Chat",
 		"feature_stickyVideo_desc": "Fills the window with the video on watch pages. Scroll down to read comments beside it, and back to the top to fill the window again.",
 		"feature_stickyVideo_name": "Theater Split",
@@ -3093,6 +3099,7 @@ const ASTRA_DECK_BUILD = {
 		"rangeDimTpl": "{percent}% dim",
 		"rangeMinutesTpl": "{count} min",
 		"rangeHoursTpl": "{count} hr",
+		"endsAtTpl": "ends {time}",
 		"reactionSenderChooseOne": "Choose at least one available reaction.",
 		"reactionSenderCollapseAria": "Collapse panel",
 		"reactionSenderEmpty": "No reactions found. Open the reaction button, then refresh.",
@@ -4066,6 +4073,8 @@ const ASTRA_DECK_BUILD = {
 		"toastActionUndo": "Undo",
 		"toastAgeBypassNeedsAttention": "Age-restriction bypass couldn't handle this video. The diagnostic log has the details.",
 		"toastAgeBypassed": "Age restriction bypassed",
+		"toastAgeBypassStricterTier": "This video uses a stricter age check that the bypass can't get past, so YouTube's own prompt is back.",
+		"toastAgeBypassNoEmbed": "This video's owner turned off playback on other sites, so the bypass can't open it.",
 		"toastAlreadyPoppedOut": "The video is already popped out",
 		"toastAutoDownloadStarted": "Auto-download started",
 		"toastBadgeError": "Issue",

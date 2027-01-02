@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.124.0
+// @version      4.125.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -854,7 +854,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.124.0';
+	const YTKIT_VERSION = '4.125.0';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -3259,6 +3259,7 @@ const STORAGE_KEYS = Object.freeze({
 			remainingTimeDisplay: false,
 			remainingTimeCompact: false,
 			remainingTimeHideFullscreen: false,
+			remainingTimeEndsAt: false,
 			autoExitFullscreen: false,
 			playbackErrorRecovery: false,
 			persistentQueue: true,
@@ -3280,6 +3281,7 @@ const STORAGE_KEYS = Object.freeze({
 			forceDvr: false,
 			replayChatDensity: false,
 			showPlaylistDuration: false,
+			playlistDurationEndsAt: false,
 			showTimeInTabTitle: false,
 			customProgressBarColor: '#ff0000',
 			compactUnfixedHeader: false,
@@ -3293,6 +3295,7 @@ const STORAGE_KEYS = Object.freeze({
 			hideWatchedMode: 'dim',
 			antiTranslate: false,
 			antiTranslateChannelExceptions: '',
+			keepFirstSeenTitles: false,
 			pauseOtherTabs: false,
 			abLoop: false,
 			fineSpeedControl: false,
@@ -10307,7 +10310,13 @@ const STORAGE_KEYS = Object.freeze({
 				}
 				const hideFs = appState?.settings?.remainingTimeHideFullscreen && document.fullscreenElement;
 				this._el.style.display = hideFs ? 'none' : '';
-				if (!hideFs) this._el.textContent = `(-${this._formatTime(remaining)})`;
+				if (hideFs) return;
+				const endsAt = appState?.settings?.remainingTimeEndsAt === true && remaining > 0
+					? globalThis.YTKitCore?.formatEndsAt?.(remaining) || ''
+					: '';
+				this._el.textContent = endsAt
+					? `(-${this._formatTime(remaining)} · ${t('endsAtTpl', 'ends {time}').replace('{time}', () => endsAt)})`
+					: `(-${this._formatTime(remaining)})`;
 			},
 			init() {
 				this._handler = () => this._update();
@@ -10327,6 +10336,11 @@ const STORAGE_KEYS = Object.freeze({
 				this._attach();
 				this._fullscreenHandler = () => this._update();
 				document.addEventListener('fullscreenchange', this._fullscreenHandler);
+				if (appState?.settings?.remainingTimeEndsAt === true) {
+					this._interval = setInterval(() => {
+						if (!document.hidden && this._videoRef?.paused) this._update();
+					}, 30000);
+				}
 				addNavigateRule('remainTime', () => {
 					this._el = null;
 					this._scheduleUpdate(2000);
@@ -10335,6 +10349,7 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			destroy() {
 				if (this._updateTimer) { clearTimeout(this._updateTimer); this._updateTimer = null; }
+				if (this._interval) { clearInterval(this._interval); this._interval = null; }
 				if (this._videoRef && this._handler) {
 					this._videoRef.removeEventListener('timeupdate', this._handler);
 					this._videoRef.removeEventListener('ratechange', this._handler);
@@ -10353,6 +10368,7 @@ const STORAGE_KEYS = Object.freeze({
 		},
 		{ id: 'remainingTimeCompact', name: t('feature_remainingTimeCompact_name', 'Compact Remaining Time'), description: t('feature_remainingTimeCompact_desc', 'Show remaining time as minutes (e.g. -1h24m) instead of full h:mm:ss.'), group: 'Playback', icon: 'clock', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
 		{ id: 'remainingTimeHideFullscreen', name: t('feature_remainingTimeHideFullscreen_name', 'Hide in Fullscreen'), description: t('feature_remainingTimeHideFullscreen_desc', 'Hide the remaining time readout while the player is fullscreen'), group: 'Playback', icon: 'eye-off', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
+		{ id: 'remainingTimeEndsAt', name: t('feature_remainingTimeEndsAt_name', 'Show When It Ends'), description: t('feature_remainingTimeEndsAt_desc', 'Adds the clock time the video ends at your current speed, like "ends 9:42 PM", in your own clock format.'), group: 'Playback', icon: 'clock', isSubFeature: true, parentId: 'remainingTimeDisplay', init(){}, destroy(){} },
 		{
 			id: 'autoExitFullscreen',
 			name: t('feature_autoExitFullscreen_name', 'Auto-Exit Fullscreen at End'),
@@ -10557,10 +10573,31 @@ const STORAGE_KEYS = Object.freeze({
 				const speed = video?.playbackRate || 1;
 				let text = this._formatDuration(totalSecs);
 				if (speed !== 1) text += ` (${this._formatDuration(Math.round(totalSecs / speed))} at ${speed}x)`;
+				if (appState?.settings?.playlistDurationEndsAt === true) {
+					const endsAt = globalThis.YTKitCore?.formatEndsAt?.(this._secondsLeft(rows, video, totalSecs) / speed) || '';
+					if (endsAt) text += ` · ${t('endsAtTpl', 'ends {time}').replace('{time}', () => endsAt)}`;
+				}
 				badge.textContent = text;
+			},
+			_secondsLeft(rows, video, totalSecs) {
+				const current = isWatchPagePath() ? rows.findIndex(row => row.hasAttribute?.('selected')) : -1;
+				if (current < 0) return totalSecs;
+				const read = (row) => globalThis.YTKitCore?.readDurationSeconds?.(row) || 0;
+				const after = rows.slice(current + 1).reduce((sum, row) => sum + read(row), 0);
+				const here = video?.duration > 0 ? Math.max(0, video.duration - video.currentTime) : read(rows[current]);
+				return after + here;
 			},
 			init() {
 				this._scheduleCalculate(2000);
+				this._rateHandler = (event) => {
+					if (event.target === getMainVideoElement() && document.querySelector('.ytkit-playlist-duration')) this._scheduleCalculate(300);
+				};
+				document.addEventListener('ratechange', this._rateHandler, true);
+				if (appState?.settings?.playlistDurationEndsAt === true) {
+					this._clock = setInterval(() => {
+						if (!document.hidden && document.querySelector('.ytkit-playlist-duration')) this._calculate();
+					}, 60000);
+				}
 				addNavigateRule('playlistDur', () => this._scheduleCalculate(2000));
 				addMutationRule(this.id, () => {
 					if (this._calculateTimer) return;
@@ -10572,11 +10609,16 @@ const STORAGE_KEYS = Object.freeze({
 			destroy() {
 				if (this._calculateTimer) clearTimeout(this._calculateTimer);
 				this._calculateTimer = null;
+				if (this._rateHandler) document.removeEventListener('ratechange', this._rateHandler, true);
+				this._rateHandler = null;
+				clearInterval(this._clock);
+				this._clock = null;
 				removeNavigateRule('playlistDur');
 				removeMutationRule(this.id);
 				document.querySelectorAll('.ytkit-playlist-duration').forEach(el => el.remove());
 			}
 		},
+		{ id: 'playlistDurationEndsAt', name: t('feature_playlistDurationEndsAt_name', 'Show When the Playlist Ends'), description: t('feature_playlistDurationEndsAt_desc', 'Adds the clock time the playlist ends at your current speed. On a video in the playlist it counts from where you are.'), group: 'Playback', icon: 'clock', isSubFeature: true, parentId: 'showPlaylistDuration', init(){}, destroy(){} },
 		{
 			id: 'showTimeInTabTitle',
 			name: t('feature_showTimeInTabTitle_name', 'Show Time in Tab Title'),
@@ -11491,6 +11533,21 @@ const STORAGE_KEYS = Object.freeze({
 				destroy() {}
 			}
 		]),
+		globalThis.YTKitFeatures?.antiTranslate?.createFirstSeenFeature?.({
+			documentRef: document,
+			readSetting: (key) => appState.settings?.[key],
+			storageReadJSON,
+			storageWriteJSON,
+			addMutationRule,
+			removeMutationRule,
+			addNavigateRule,
+			removeNavigateRule,
+			writePageText,
+			titlesDiffer,
+			parseThumbnailUrl,
+			log: (message) => DebugManager.log('FirstSeen', message),
+			t
+		}) || { id: 'keepFirstSeenTitles', name: t('feature_keepFirstSeenTitles_name', 'Keep First Titles and Thumbnails'), group: 'Content', icon: 'history', init() { DebugManager.log('FirstSeen', 'Feature module unavailable'); }, destroy() {} },
 		{
 			id: 'pauseOtherTabs',
 			name: t('feature_pauseOtherTabs_name', 'Pause Other Tabs on Play'),
@@ -14031,6 +14088,7 @@ const STORAGE_KEYS = Object.freeze({
 			_ageGate: null,
 			_ageGateDisplay: '',
 			_lastDegradationKey: '',
+			_embedTimer: null,
 			_reportDegraded(message, videoId = getVideoId() || 'unknown') {
 				const detail = String(message || 'The age-gate response could not be handled.');
 				const key = `${videoId}:${detail}`;
@@ -14056,6 +14114,8 @@ const STORAGE_KEYS = Object.freeze({
 				});
 			},
 			_restorePlayer() {
+				clearTimeout(this._embedTimer);
+				this._embedTimer = null;
 				this._iframe?.remove();
 				if (this._player?.isConnected && this._originalContent) {
 					this._player.replaceChildren(this._originalContent);
@@ -14085,6 +14145,15 @@ const STORAGE_KEYS = Object.freeze({
 					);
 				}
 				if (this._iframe?.isConnected && this._iframe.dataset.ytkitVideoId === videoId) return;
+				if (playerResponse?.playabilityStatus?.playableInEmbed === false) {
+					const key = `${videoId}:no-embed`;
+					if (this._lastDegradationKey !== key) {
+						this._lastDegradationKey = key;
+						DiagnosticLog.record('age-restriction-bypass', `${videoId}: not playable in embeds`);
+						showToast(t('toastAgeBypassNoEmbed', "This video's owner turned off playback on other sites, so the bypass can't open it."), '#f59e0b', { duration: 8 });
+					}
+					return;
+				}
 				DebugManager.log('AgeBypass', `Attempting bypass for ${videoId}`);
 				try {
 					const { text: html } = await extensionFetchText({
@@ -14119,11 +14188,29 @@ const STORAGE_KEYS = Object.freeze({
 					player.appendChild(iframe);
 					if (ageGate) ageGate.style.display = 'none';
 					this._clearDegraded();
-					showToast(t('toastAgeBypassed', 'Age restriction bypassed'), '#22c55e');
+					this._embedTimer = setTimeout(() => this._watchEmbed(iframe, videoId), 500);
 				} catch(e) {
 					DebugManager.log('AgeBypass', 'Failed: ' + e.message);
 					this._reportDegraded(describeFailureCause(e), videoId);
 				}
+			},
+			_watchEmbed(iframe, videoId, tries = 0) {
+				this._embedTimer = null;
+				if (this._iframe !== iframe || !iframe.isConnected) return;
+				const bypassed = () => showToast(t('toastAgeBypassed', 'Age restriction bypassed'), '#22c55e');
+				let doc = null;
+				try { doc = iframe.contentDocument; } catch (_) {   }
+				if (!doc) { bypassed(); return; }
+				const error = doc.querySelector('.ytp-error');
+				if (error && !error.hidden && error.style?.display !== 'none') {
+					DiagnosticLog.record('age-restriction-bypass', `${videoId}: the embed showed its error screen`);
+					this._restorePlayer();
+					showToast(t('toastAgeBypassStricterTier', "This video uses a stricter age check that the bypass can't get past, so YouTube's own prompt is back."), '#f59e0b', { duration: 8 });
+					return;
+				}
+				const video = doc.querySelector('video');
+				if ((video && (video.currentTime > 0 || video.readyState >= 2)) || tries >= 30) { bypassed(); return; }
+				this._embedTimer = setTimeout(() => this._watchEmbed(iframe, videoId, tries + 1), 500);
 			},
 			_scheduleBypass() {
 				clearTimeout(this._bypassTimer);
@@ -14377,7 +14464,7 @@ const STORAGE_KEYS = Object.freeze({
 		}), {
 			id: 'stickyChat',
 			name: t('feature_stickyChat_name', 'Sticky Live Chat'),
-			description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity'),
+			description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity.'),
 			group: 'Live Chat',
 			icon: 'message-circle'
 		}),
@@ -18335,7 +18422,7 @@ const STORAGE_KEYS = Object.freeze({
 		{
 			id: 'shareMenuCleaner',
 			name: t('feature_shareMenuCleaner_name', 'Clean Share Menu'),
-			description: t('feature_shareMenuCleaner_desc', 'Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube\'s redirect page'),
+			description: t('feature_shareMenuCleaner_desc', 'Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube\'s redirect page.'),
 			group: 'Watch Page',
 			icon: 'share-2',
 			_styleEl: null,

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Core Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.124.0
+// @version      4.125.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -8890,8 +8890,9 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 		return error;
 	}
 	const AI_MARK_CHARS = String.fromCharCode(0x200b, 0x034f, 0x2060);
-	const AI_MARK_FOUND = new RegExp(`[${AI_MARK_CHARS}]`);
-	const AI_MARK_ALL = new RegExp(`[${AI_MARK_CHARS}]`, 'g');
+	const AI_MARK_SOURCE = [...AI_MARK_CHARS].join('|');
+	const AI_MARK_FOUND = new RegExp(AI_MARK_SOURCE);
+	const AI_MARK_ALL = new RegExp(AI_MARK_SOURCE, 'g');
 	function cueIdFrom(value) {
 		return String(value || '').replace(AI_MARK_ALL, '').trim().toUpperCase();
 	}
@@ -10048,6 +10049,7 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		{ id: 'filmotTitleCache', location: 'extension-local', privateContext: 'memory', key: 'ytkit-filmot-cache', backup: 'exclude', reason: 'Rebuildable network cache.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'returnDislikeCache', location: 'extension-local', privateContext: 'memory', key: 'ytkit-ryd-cache', backup: 'exclude', reason: 'Rebuildable network cache.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'passedOverVideos', location: 'extension-local', privateContext: 'memory', key: 'ytkit-passed-over', backup: 'exclude', reason: 'How often each video was on screen on Home in this browser. The counts expire within a month.', credentialScrub: 'not-applicable', migration: 'none' },
+		{ id: 'firstSeenTitles', location: 'extension-local', privateContext: 'memory', key: 'ytkit-first-seen', backup: 'exclude', reason: 'The first title and thumbnail this browser showed for up to 2,000 videos. Rebuilt as videos are seen again.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'followedChannels', location: 'extension-local', privateContext: 'memory', key: 'ytkit-followed-channels', backup: 'exclude', reason: 'Read again from YouTube\'s sidebar on every visit.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'aiLabelVerdicts', location: 'extension-local', privateContext: 'memory', key: 'ytkit-ai-label-verdicts', backup: 'exclude', reason: 'Rebuildable cache of YouTube\'s own AI labels.', credentialScrub: 'not-applicable', migration: 'none' },
 		{ id: 'featureCrashCounts', location: 'extension-local', key: 'ytkit_crash_counts', backup: 'exclude', reason: 'Installation-specific diagnostics.', credentialScrub: 'not-applicable', migration: 'none' },
@@ -13362,8 +13364,21 @@ __astraDeckRegistry["core/date-time.js"] = function (globalThis, self, window, c
 		}
 		return formatDurationFallback(seconds, options);
 	}
+	function formatEndsAt(seconds, options = {}) {
+		const now = Number.isFinite(options.now) ? options.now : Date.now();
+		const end = new Date(now + Math.max(0, Number(seconds) || 0) * 1000);
+		const sameDay = end.toDateString() === new Date(now).toDateString();
+		const format = { hour: 'numeric', minute: '2-digit', ...(sameDay ? {} : { weekday: 'short' }) };
+		const locale = options.locale ?? core.formatLocale?.();
+		try {
+			return new Intl.DateTimeFormat(locale, format).format(end);
+		} catch (_) {
+			return new Intl.DateTimeFormat('en-US', format).format(end);
+		}
+	}
 	Object.assign(core, {
 		formatDuration,
+		formatEndsAt,
 		formatAbsoluteYouTubeDate,
 		formatApproximateYouTubeDate,
 		formatRelativeTimestamp,
@@ -15277,6 +15292,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "remainingTimeDisplay", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "remainingTimeCompact", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "remainingTimeHideFullscreen", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.48.0" }),
+	Object.freeze({ key: "remainingTimeEndsAt", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.125.0" }),
 	Object.freeze({ key: "autoExitFullscreen", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "playbackErrorRecovery", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "persistentQueue", category: "content-filter", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
@@ -15299,6 +15315,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "feedPrefilter", category: "content-filter", type: "boolean", defaultValue: false, risk: "experimental", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.69.0" }),
 	Object.freeze({ key: "replayChatDensity", category: "watch-player", type: "boolean", defaultValue: false, risk: "experimental", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.59.1" }),
 	Object.freeze({ key: "showPlaylistDuration", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "playlistDurationEndsAt", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.125.0" }),
 	Object.freeze({ key: "showTimeInTabTitle", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "customProgressBarColor", category: "shell", type: "string", maxLength: 64, pattern: "^(?:|#[0-9A-Fa-f]{3,8}|rgba?\\([^)]{1,64}\\)|hsla?\\([^)]{1,64}\\)|[A-Za-z]{1,24})$", defaultValue: "#ff0000", risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "compactUnfixedHeader", category: "shell", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -15571,6 +15588,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "antiTranslateThumbnails", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.69.0" }),
 	Object.freeze({ key: "antiTranslateChapters", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.70.0" }),
 	Object.freeze({ key: "antiTranslateChannelExceptions", category: "playback-audio", type: "string", maxLength: 16000, defaultValue: "", risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.103.0" }),
+	Object.freeze({ key: "keepFirstSeenTitles", category: "content-filter", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.125.0" }),
 	Object.freeze({ key: "monetizationIndicator", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subscriptionGroups", category: "subscriptions", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subscriptionGroupData", category: "subscriptions", type: "object", defaultValue: {}, risk: "safe", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
@@ -30386,9 +30404,10 @@ void 0;
 		var formats = response.streamingData && response.streamingData.adaptiveFormats;
 		if (!formats || !formats.length) return null;
 		var byHeight = {};
-		for (var d = 0; data && d < data.length; d++) {
-			var h = data[d] && parseInt(data[d].qualityLabel, 10);
-			if (h && data[d].quality && !byHeight[h]) byHeight[h] = data[d].quality;
+		var levels = data || [];
+		for (var d = 0; d < levels.length; d++) {
+			var h = levels[d] && parseInt(levels[d].qualityLabel, 10);
+			if (h && levels[d].quality && !byHeight[h]) byHeight[h] = levels[d].quality;
 		}
 		var tagged = {}, plain = {};
 		for (var i = 0; i < formats.length; i++) {
@@ -30408,9 +30427,10 @@ void 0;
 		var fromFormats = upscaledFromFormats(p, data);
 		if (fromFormats) return fromFormats;
 		var out = {};
-		for (var i = 0; data && i < data.length; i++) {
-			var details = data[i] && data[i].paygatedQualityDetails;
-			if (details && /super\s*resolution/i.test(details.paygatedIndicatorText || '')) out[data[i].quality] = true;
+		var levels = data || [];
+		for (var i = 0; i < levels.length; i++) {
+			var details = levels[i] && levels[i].paygatedQualityDetails;
+			if (details && /super\s*resolution/i.test(details.paygatedIndicatorText || '')) out[levels[i].quality] = true;
 		}
 		return out;
 	}
