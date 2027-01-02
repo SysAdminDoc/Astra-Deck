@@ -6,6 +6,16 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+
+- Chat Filter Rules take more than words now. `@name` catches messages from someone or mentioning them, `role:member`, `role:moderator`, `role:owner` and `role:verified` pick people by role, `type:superchat`, `type:sticker` and `type:membership` pick kinds of message, and `/pattern/i` on its own line is a regular expression. An old comma list of words works the way it did. The settings panel refuses a rule it can't use and says why. Rules by role and kind of message come from YtcFilter by the LiveTL team.
+- Chat Highlight Rules mark matching chat messages instead of hiding them. Put your own @handle there to spot replies to you. The idea comes from BetterTTV's highlighted keywords.
+- Members Only Chat shows only chat messages from channel members, moderators and the owner.
+
+### Fixed
+
+- In the userscript, the chat bot filter hid anyone whose name merely contained "bot", Abbott included. It goes by the same whole-word check as the extension now.
+
 ## [4.123.0] (2027-01-01)
 
 ### Added

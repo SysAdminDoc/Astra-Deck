@@ -27,6 +27,10 @@ const {
 } = require('./helpers/monolith');
 const { sources } = require('./helpers/source');
 
+require('../extension/core/regex-safety.js');
+const chatRules = require('../extension/core/chat-rules.js');
+const { createChatRulesPass } = require('../extension/features/chat-filter/index.js');
+
 // ── (a) preciseViewCounts ───────────────────────────────────────────────────
 
 test('a navigation clears the precise-view markers off the recycled metadata element', () => {
@@ -116,6 +120,7 @@ function liveChat(messages, { keywords = '' } = {}) {
         document: documentRef,
         window: { location: { pathname: '/live_chat' } },
         isLiveChatPath: () => true,
+        YTKitCore: { chatRules },
         appState: { settings: { chatKeywordFilter: keywords } },
     };
 }
@@ -169,18 +174,27 @@ test('the fingerprint distinguishes two messages from the same author', () => {
         'and an unchanged message must not be re-judged on every pass');
 });
 
+// The userscript's chat rules pass lives in features/chat-filter/index.js.
+function chatPass(globals) {
+    return createChatRulesPass({
+        document: globals.document,
+        window: globals.window,
+        isLiveChatPath: globals.isLiveChatPath,
+        getSettings: () => globals.appState.settings,
+        chatRules
+    });
+}
+
 test('the keyword filter un-hides a recycled node whose verdict flipped', () => {
     const message = chatMessage('Someone', 'spoiler ahead');
-    const api = loadDeclarationsFrom(sources.ytkit,
-        ['_lastKeywordHash', 'liveChatMessageFingerprint', 'applyKeywordFilter'],
-        liveChat([message], { keywords: 'spoiler' }));
+    const pass = chatPass(liveChat([message], { keywords: 'spoiler' }));
 
-    api.applyKeywordFilter();
+    pass.apply();
     assert.equal(message.style.display, 'none', 'a matching message is hidden');
     assert.equal(message.classList.contains('yt-suite-hidden-keyword'), true);
 
     message.text = 'nothing to see here';
-    api.applyKeywordFilter();
+    pass.apply();
     assert.equal(message.style.display, '',
         'the non-empty-keyword path also needs an un-hide, not only the cleared-keywords path');
     assert.equal(message.classList.contains('yt-suite-hidden-keyword'), false);
@@ -189,15 +203,30 @@ test('the keyword filter un-hides a recycled node whose verdict flipped', () => 
 test('clearing the keyword list reveals everything it had hidden', () => {
     const message = chatMessage('Someone', 'spoiler ahead');
     const globals = liveChat([message], { keywords: 'spoiler' });
-    const api = loadDeclarationsFrom(sources.ytkit,
-        ['_lastKeywordHash', 'liveChatMessageFingerprint', 'applyKeywordFilter'], globals);
+    const pass = chatPass(globals);
 
-    api.applyKeywordFilter();
+    pass.apply();
     assert.equal(message.style.display, 'none');
 
     globals.appState.settings.chatKeywordFilter = '';
-    api.applyKeywordFilter();
+    pass.apply();
     assert.equal(message.style.display, '', 'turning the filter off must give the messages back');
+});
+
+test('the userscript chat pass judges a reused row again when its author becomes a member', () => {
+    const message = chatMessage('@newcomer', 'hello @me');
+    const globals = liveChat([message]);
+    globals.appState.settings = { chatMembersOnly: true, chatHighlightRules: '@me' };
+    const pass = chatPass(globals);
+
+    pass.apply();
+    assert.equal(message.style.display, 'none', 'Members only leaves out a non-member, mention or not');
+    assert.equal(message.hasAttribute('data-ytkit-chat-highlight'), false);
+
+    message.setAttribute('author-type', 'member');
+    pass.apply();
+    assert.equal(message.style.display, '', 'same words, new role: judged again');
+    assert.equal(message.hasAttribute('data-ytkit-chat-highlight'), true, 'and the mention of @me is marked');
 });
 
 // ── (c) removeAllShorts ─────────────────────────────────────────────────────

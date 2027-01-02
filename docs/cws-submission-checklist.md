@@ -48,12 +48,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 124 | `true` on every entry |
-| `store-safe` | firefox | A | 124 | omitted |
-| `chromium-store` | chromium | B | 123 | `true` on every entry |
-| `chromium-store` | firefox | B | 123 | omitted |
-| `github-full` | chromium | A | 124 | `true` on every entry |
-| `github-full` | firefox | A | 124 | omitted |
+| `store-safe` | chromium | A | 126 | `true` on every entry |
+| `store-safe` | firefox | A | 126 | omitted |
+| `chromium-store` | chromium | B | 125 | `true` on every entry |
+| `chromium-store` | firefox | B | 125 | omitted |
+| `github-full` | chromium | A | 126 | `true` on every entry |
+| `github-full` | firefox | A | 126 | omitted |
 
 #### Resource set A
 
@@ -98,6 +98,7 @@ Entry 2 resource paths:
 - `core/diagnostic-log.js`
 - `core/external-api-health.js`
 - `core/regex-safety.js`
+- `core/chat-rules.js`
 - `core/predicate-sandbox.js`
 - `core/video-type.js`
 - `core/playability.js`
@@ -164,6 +165,7 @@ Entry 2 resource paths:
 - `features/auto-max-quality/index.js`
 - `features/youtube-keys/index.js`
 - `features/study-cards/index.js`
+- `features/chat-filter/index.js`
 - `features/shorts-controls/index.js`
 - `features/channel-length-sort/index.js`
 - `features/anti-translate/index.js`
@@ -246,6 +248,7 @@ Entry 2 resource paths:
 - `core/diagnostic-log.js`
 - `core/external-api-health.js`
 - `core/regex-safety.js`
+- `core/chat-rules.js`
 - `core/predicate-sandbox.js`
 - `core/video-type.js`
 - `core/playability.js`
@@ -312,6 +315,7 @@ Entry 2 resource paths:
 - `features/auto-max-quality/index.js`
 - `features/youtube-keys/index.js`
 - `features/study-cards/index.js`
+- `features/chat-filter/index.js`
 - `features/shorts-controls/index.js`
 - `features/channel-length-sort/index.js`
 - `features/anti-translate/index.js`

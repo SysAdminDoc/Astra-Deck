@@ -4750,6 +4750,8 @@ const STORAGE_KEYS = Object.freeze({
                 'emoji', 'topFan', 'superChats', 'levelUp', 'bots', 'modeNotices'
             ],
             chatKeywordFilter: '',
+            chatHighlightRules: '',
+            chatMembersOnly: false,
             hiddenActionButtonsManager: true,
             hiddenActionButtons: [
                 'like', 'share', 'ask', 'clip',
@@ -12181,17 +12183,26 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             group: 'Live Chat',
             icon: 'sparkles'
         }),
-        {
+        // features/chat-filter/index.js: Chat Filter Rules, Chat Highlight
+        // Rules and Members Only Chat, judged by core/chat-rules.js.
+        ...(globalThis.YTKitFeatures?.chatFilter?.createChatFilterFeatures?.({
+            t,
+            getSettings: () => appState.settings,
+            isLiveChatPath,
+            addMutationRule,
+            removeMutationRule,
+            injectStyle
+        }) || [{
             id: 'chatKeywordFilter',
-            name: t('feature_chatKeywordFilter_name', 'Chat Keyword Filter'),
-            description: t('feature_chatKeywordFilter_desc', 'Hide chat messages containing these words (comma-separated)'),
+            name: t('feature_chatKeywordFilter_name', 'Chat Filter Rules'),
             group: 'Live Chat',
             icon: 'filter',
             type: 'textarea',
             settingKey: 'chatKeywordFilter',
-            init() { addMutationRule(this.id, applyKeywordFilter); },
-            destroy() { removeMutationRule(this.id); }
-        },
+            _moduleUnavailable: true,
+            init() { DebugManager.log('ChatFilter', 'Feature module unavailable'); },
+            destroy() {}
+        }]),
         {
             id: 'hiddenActionButtonsManager',
             name: t('feature_hiddenActionButtonsManager_name', 'Hide Action Buttons'),
@@ -38598,7 +38609,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             if (msg.dataset.ytkitBotChecked === fingerprint) return;
             msg.dataset.ytkitBotChecked = fingerprint;
             const authorName = msg.querySelector('#author-name')?.textContent.toLowerCase() || '';
-            if (authorName.includes('bot')) {
+            // The extension's chat frame asks the same question. A bare
+            // substring test here hid people like Abbott or Botany.
+            if (globalThis.YTKitCore?.chatRules?.isLikelyBotName?.(authorName)) {
                 msg.style.display = 'none';
                 msg.classList.add('yt-suite-hidden-bot');
             } else if (msg.classList.contains('yt-suite-hidden-bot')) {
@@ -38606,50 +38619,6 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // this it stays invisible for the rest of the stream.
                 msg.style.display = '';
                 msg.classList.remove('yt-suite-hidden-bot');
-            }
-        });
-    }
-
-    let _lastKeywordHash = '';
-    function applyKeywordFilter() {
-        const path = window.location.pathname;
-        if (!isLiveChatPath(path)) return;
-        const keywordsRaw = appState.settings.chatKeywordFilter;
-        const currentHash = keywordsRaw || '';
-
-        // If keywords changed, recheck all messages
-        if (currentHash !== _lastKeywordHash) {
-            _lastKeywordHash = currentHash;
-            document.querySelectorAll('yt-live-chat-text-message-renderer[data-ytkit-kw-checked]').forEach(el => {
-                delete el.dataset.ytkitKwChecked;
-            });
-        }
-
-        const messages = document.querySelectorAll('yt-live-chat-text-message-renderer');
-        if (!keywordsRaw || !keywordsRaw.trim()) {
-            messages.forEach(el => {
-                el.dataset.ytkitKwChecked = liveChatMessageFingerprint(el);
-                if (el.classList.contains('yt-suite-hidden-keyword')) {
-                    el.style.display = '';
-                    el.classList.remove('yt-suite-hidden-keyword');
-                }
-            });
-            return;
-        }
-        const keywords = keywordsRaw.toLowerCase().split(',').map(k => k.trim()).filter(Boolean);
-        messages.forEach(msg => {
-            const fingerprint = liveChatMessageFingerprint(msg);
-            if (msg.dataset.ytkitKwChecked === fingerprint) return;
-            msg.dataset.ytkitKwChecked = fingerprint;
-            const messageText = msg.querySelector('#message')?.textContent.toLowerCase() || '';
-            const authorText = msg.querySelector('#author-name')?.textContent.toLowerCase() || '';
-            const shouldHide = keywords.some(k => messageText.includes(k) || authorText.includes(k));
-            if (shouldHide) {
-                msg.style.display = 'none';
-                msg.classList.add('yt-suite-hidden-keyword');
-            } else if (msg.classList.contains('yt-suite-hidden-keyword')) {
-                msg.style.display = '';
-                msg.classList.remove('yt-suite-hidden-keyword');
             }
         });
     }
@@ -39601,7 +39570,7 @@ html:not([dark]) {
         if (isLiveChatFrame()) {
             const CHAT_FEATURE_IDS = new Set([
                 'hideLiveChatEngagement', 'premiumLiveChat', 'hiddenChatElementsManager', 'reactionSpammer',
-                'chatKeywordFilter', 'hideAiSummary', 'defaultToLiveChat'
+                'chatKeywordFilter', 'chatHighlightRules', 'chatMembersOnly', 'hideAiSummary', 'defaultToLiveChat'
             ]);
             const chatFeatures = features.filter(f =>
                 CHAT_FEATURE_IDS.has(f.id) || CHAT_FEATURE_IDS.has(f.parentId)

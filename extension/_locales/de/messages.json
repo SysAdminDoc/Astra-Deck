@@ -2990,10 +2990,31 @@
     "message": "Fan-Abzeichen"
   },
   "feature_chatKeywordFilter_desc": {
-    "message": "Chat-Nachrichten mit diesen Wörtern ausblenden (kommagetrennt)"
+    "message": "Blendet Chatnachrichten aus, die zu einer Regel passen. Trenne Regeln mit Kommas oder neuen Zeilen. Ein Wort trifft die Nachricht oder den Namen, @name trifft Nachrichten von jemandem oder mit einer Erwähnung dieser Person, role: und type: wählen Personen und Nachrichtenarten, und /muster/i steht in einer eigenen Zeile."
   },
   "feature_chatKeywordFilter_name": {
-    "message": "Chat-Schlüsselwort-Filter"
+    "message": "Chat-Filterregeln"
+  },
+  "chatKeywordFilterPlaceholder": {
+    "message": "spoiler\n@jemand\ntype:sticker"
+  },
+  "chatRulesTextFormat": {
+    "message": "Rollen sind member, moderator, owner und verified. Typen sind superchat, sticker und membership. Ein Muster braucht ein schließendes /, zum Beispiel /gratis geschenk/i."
+  },
+  "feature_chatHighlightRules_name": {
+    "message": "Chat-Hervorhebungsregeln"
+  },
+  "feature_chatHighlightRules_desc": {
+    "message": "Markiert Chatnachrichten, die zu einer Regel passen, statt sie auszublenden. Trage hier deinen eigenen @handle ein, damit Antworten an dich auffallen. Die Regeln schreibst du wie bei den Chat-Filterregeln."
+  },
+  "chatHighlightRulesPlaceholder": {
+    "message": "@deinhandle\nrole:moderator"
+  },
+  "feature_chatMembersOnly_name": {
+    "message": "Nur Mitglieder im Chat"
+  },
+  "feature_chatMembersOnly_desc": {
+    "message": "Zeigt nur Chatnachrichten von Kanalmitgliedern, Moderatoren und dem Kanalinhaber. Super Chats, Sticker und Mitgliedschaftsmeldungen bleiben. In einem Chat ohne Mitglieder wird nichts angezeigt."
   },
   "feature_chatStyleComments_desc": {
     "message": "Gibt Kommentaren ein übersichtlicheres Layout. Angepinnte Kommentare, Herzen, Antworten und YouTubes eigene Schaltflächen bleiben."

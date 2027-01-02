@@ -638,7 +638,9 @@
     "dualSubtitleSelectable",
     "captionStudyMode",
     "captionStudyCards",
-    "captionStudyCardFrames"
+    "captionStudyCardFrames",
+    "chatHighlightRules",
+    "chatMembersOnly"
   ],
   "expectedAbsent": [
     "preferredQuality",

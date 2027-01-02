@@ -2990,10 +2990,31 @@
     "message": "ファンバッジ"
   },
   "feature_chatKeywordFilter_desc": {
-    "message": "指定したワードを含むチャットメッセージを非表示（カンマ区切り）"
+    "message": "ルールに一致するチャットメッセージを隠します。ルールはカンマか改行で区切ります。単語はメッセージか名前に一致し、@名前 はその人の投稿かその人へのメンションに一致し、role: と type: は人とメッセージの種類を選びます。/パターン/i は 1 行に単独で書きます。"
   },
   "feature_chatKeywordFilter_name": {
-    "message": "チャットキーワードフィルター"
+    "message": "チャットフィルターのルール"
+  },
+  "chatKeywordFilterPlaceholder": {
+    "message": "ネタバレ\n@だれか\ntype:sticker"
+  },
+  "chatRulesTextFormat": {
+    "message": "ロールは member、moderator、owner、verified です。種類は superchat、sticker、membership です。パターンは /無料 プレゼント/i のように / で閉じます。"
+  },
+  "feature_chatHighlightRules_name": {
+    "message": "チャットのハイライトのルール"
+  },
+  "feature_chatHighlightRules_desc": {
+    "message": "ルールに一致するチャットメッセージを隠さずに目立たせます。自分の @ハンドル をここに入れると、自分への返信が見つけやすくなります。ルールの書き方はチャットフィルターのルールと同じです。"
+  },
+  "chatHighlightRulesPlaceholder": {
+    "message": "@あなたのハンドル\nrole:moderator"
+  },
+  "feature_chatMembersOnly_name": {
+    "message": "メンバー限定チャット"
+  },
+  "feature_chatMembersOnly_desc": {
+    "message": "チャンネルメンバー、モデレーター、オーナーのチャットメッセージだけを表示します。Super Chat、ステッカー、メンバーシップのお知らせは残ります。メンバーがいないチャットでは何も表示されません。"
   },
   "feature_chatStyleComments_desc": {
     "message": "コメントを見やすいレイアウトにします。固定コメント、クリエイターのハート、返信、YouTube のボタンはそのままです。"

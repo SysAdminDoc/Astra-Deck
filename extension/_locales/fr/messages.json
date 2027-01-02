@@ -2990,10 +2990,31 @@
     "message": "Badges de fan"
   },
   "feature_chatKeywordFilter_desc": {
-    "message": "Masquer les messages du chat contenant ces mots (séparés par des virgules)"
+    "message": "Masque les messages du chat qui correspondent à une règle. Séparez les règles par des virgules ou des retours à la ligne. Un mot vise le message ou le nom, @nom trouve les messages d'une personne ou qui la mentionnent, role: et type: choisissent des personnes et des types de message, et /motif/i se met sur sa propre ligne."
   },
   "feature_chatKeywordFilter_name": {
-    "message": "Filter par mots-clés du chat"
+    "message": "Règles du filtre du chat"
+  },
+  "chatKeywordFilterPlaceholder": {
+    "message": "spoiler\n@pseudo\ntype:sticker"
+  },
+  "chatRulesTextFormat": {
+    "message": "Les rôles sont member, moderator, owner et verified. Les types sont superchat, sticker et membership. Un motif doit se terminer par /, comme /cadeau gratuit/i."
+  },
+  "feature_chatHighlightRules_name": {
+    "message": "Règles de mise en avant du chat"
+  },
+  "feature_chatHighlightRules_desc": {
+    "message": "Met en avant les messages du chat qui correspondent à une règle au lieu de les masquer. Indiquez ici votre propre @identifiant pour repérer les réponses qui vous sont adressées. Les règles s'écrivent comme dans Règles du filtre du chat."
+  },
+  "chatHighlightRulesPlaceholder": {
+    "message": "@votreidentifiant\nrole:moderator"
+  },
+  "feature_chatMembersOnly_name": {
+    "message": "Chat réservé aux membres"
+  },
+  "feature_chatMembersOnly_desc": {
+    "message": "N'affiche que les messages du chat des membres de la chaîne, des modérateurs et du propriétaire. Les Super Chats, les stickers et les annonces d'adhésion restent. Dans un chat sans membres, rien ne s'affiche."
   },
   "feature_chatStyleComments_desc": {
     "message": "Donne aux commentaires une présentation plus claire. Les commentaires épinglés, les cœurs du créateur, les réponses et les boutons de YouTube restent là."

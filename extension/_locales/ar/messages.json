@@ -2990,10 +2990,31 @@
     "message": "شارات المعجبين"
   },
   "feature_chatKeywordFilter_desc": {
-    "message": "إخفاء رسائل الدردشة التي تحتوي على هذه الكلمات (مفصولة بفواصل)"
+    "message": "يخفي رسائل الدردشة التي تطابق قاعدة. افصل بين القواعد بفواصل أو بأسطر جديدة. الكلمة تطابق الرسالة أو الاسم، و@اسم يطابق رسائل شخص ما أو الرسائل التي تذكره، وrole: وtype: يختاران الأشخاص وأنواع الرسائل، و/نمط/i يُكتب في سطر وحده."
   },
   "feature_chatKeywordFilter_name": {
-    "message": "فلتر كلمات الدردشة"
+    "message": "قواعد فلتر الدردشة"
+  },
+  "chatKeywordFilterPlaceholder": {
+    "message": "حرق\n@شخص\ntype:sticker"
+  },
+  "chatRulesTextFormat": {
+    "message": "الأدوار هي member وmoderator وowner وverified. الأنواع هي superchat وsticker وmembership. يحتاج النمط إلى / في آخره، مثل /هدية مجانية/i."
+  },
+  "feature_chatHighlightRules_name": {
+    "message": "قواعد تمييز الدردشة"
+  },
+  "feature_chatHighlightRules_desc": {
+    "message": "يميّز رسائل الدردشة التي تطابق قاعدة بدلاً من إخفائها. ضع @معرّفك هنا لتلاحظ الردود الموجهة إليك. تُكتب القواعد بالطريقة نفسها كما في قواعد فلتر الدردشة."
+  },
+  "chatHighlightRulesPlaceholder": {
+    "message": "@معرفك\nrole:moderator"
+  },
+  "feature_chatMembersOnly_name": {
+    "message": "دردشة الأعضاء فقط"
+  },
+  "feature_chatMembersOnly_desc": {
+    "message": "يعرض رسائل الدردشة من أعضاء القناة والمشرفين والمالك فقط. تبقى رسائل Super Chat والملصقات وأخبار العضوية. في دردشة بلا أعضاء لن يظهر شيء."
   },
   "feature_chatStyleComments_desc": {
     "message": "يمنح التعليقات تخطيطاً أنظف. وتبقى التعليقات المثبتة وقلوب منشئ المحتوى والردود وأزرار YouTube كما هي."

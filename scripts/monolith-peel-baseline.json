@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2027-01-01",
+  "recordedAt": "2027-01-02",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 296,
-  "featureModuleCount": 57,
+  "inlineOnlyFeatureIdCount": 295,
+  "featureModuleCount": 60,
   "inlineOnlyFeatureIds": [
     "abLoop",
     "actionToasts",
@@ -52,7 +52,6 @@
     "channelSubCount",
     "chapterJumpButtons",
     "chapterNavButtons",
-    "chatKeywordFilter",
     "chronologicalNotifications",
     "cinemaAmbientGlow",
     "classicLayoutProfile",

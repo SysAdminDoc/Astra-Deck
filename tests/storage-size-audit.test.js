@@ -168,7 +168,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Turn Off YouTube's Keys adds 47 for its toggle and its empty list.
     // Selectable Second Subtitles and Caption Study Mode add 56 for two toggles.
     // Study Cards and its stills toggle add 56 more.
-    assert.equal(assessment.totalBytes, 188351);
+    // Chat Highlight Rules and Members Only Chat add 48.
+    assert.equal(assessment.totalBytes, 188399);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

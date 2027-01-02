@@ -2990,10 +2990,31 @@
     "message": "Badge fan"
   },
   "feature_chatKeywordFilter_desc": {
-    "message": "Nascondi i messaggi della chat che contengono queste parole (separate da virgola)"
+    "message": "Nasconde i messaggi della chat che rispettano una regola. Separa le regole con virgole o a capo. Una parola cerca nel messaggio o nel nome, @nome trova i messaggi di qualcuno o che lo menzionano, role: e type: scelgono persone e tipi di messaggio, e /schema/i va su una riga a sé."
   },
   "feature_chatKeywordFilter_name": {
-    "message": "Filtro parole chiave chat"
+    "message": "Regole del filtro chat"
+  },
+  "chatKeywordFilterPlaceholder": {
+    "message": "spoiler\n@qualcuno\ntype:sticker"
+  },
+  "chatRulesTextFormat": {
+    "message": "I ruoli sono member, moderator, owner e verified. I tipi sono superchat, sticker e membership. Uno schema deve chiudersi con /, come /regalo gratis/i."
+  },
+  "feature_chatHighlightRules_name": {
+    "message": "Regole di evidenziazione chat"
+  },
+  "feature_chatHighlightRules_desc": {
+    "message": "Evidenzia i messaggi della chat che rispettano una regola invece di nasconderli. Metti qui il tuo @handle per notare le risposte rivolte a te. Le regole si scrivono come in Regole del filtro chat."
+  },
+  "chatHighlightRulesPlaceholder": {
+    "message": "@iltuohandle\nrole:moderator"
+  },
+  "feature_chatMembersOnly_name": {
+    "message": "Chat solo membri"
+  },
+  "feature_chatMembersOnly_desc": {
+    "message": "Mostra solo i messaggi della chat di membri del canale, moderatori e proprietario. Super Chat, sticker e avvisi sui membri restano. In una chat senza membri non si vede niente."
   },
   "feature_chatStyleComments_desc": {
     "message": "Dà ai commenti un aspetto più pulito. Restano i commenti fissati, i cuori del creator, le risposte e i pulsanti di YouTube."

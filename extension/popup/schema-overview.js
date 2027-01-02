@@ -361,7 +361,7 @@ const SCHEMA_KEYS_EDITED_BY_BACKUP = new Set(['featureSchedules', 'syncSafePrefs
 // Text settings that hold one entry per line, or code. A one-line <input>
 // drops line breaks as soon as it is given the value, so these need a textarea.
 const MULTILINE_TEXT_SETTINGS = new Set([
-    'quickLinkItems', 'chatKeywordFilter', 'hideVideosKeywordFilter', 'watchLayoutFlagOverrides',
+    'quickLinkItems', 'chatKeywordFilter', 'chatHighlightRules', 'hideVideosKeywordFilter', 'watchLayoutFlagOverrides',
     'customCssCode', 'commentFilterRules', 'commentBlockedAuthors', 'antiTranslateChannelExceptions',
     'advancedLocalPredicateCode'
 ]);

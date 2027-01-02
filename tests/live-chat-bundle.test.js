@@ -9,6 +9,8 @@ const REPO_ROOT = path.join(__dirname, '..');
 const EXTENSION_ROOT = path.join(REPO_ROOT, 'extension');
 const manifest = JSON.parse(fs.readFileSync(path.join(EXTENSION_ROOT, 'manifest.json'), 'utf8'));
 const liveChatModule = require('../extension/features/live-chat/index.js');
+require('../extension/core/regex-safety.js');
+const chatRules = require('../extension/core/chat-rules.js');
 const { featureFileSource, runtimeModules } = require('./helpers/source');
 
 function getScriptGroups() {
@@ -29,6 +31,8 @@ test('live-chat manifest entry declares only its scoped dependency graph', () =>
         'core/styles.js',
         'core/settings-schema.js',
         'core/policy-profile.js',
+        'core/regex-safety.js',
+        'core/chat-rules.js',
         'features/live-chat/index.js',
         'live-chat.js'
     ]);
@@ -318,6 +322,7 @@ test('live-chat runtime applies settings, profile gates reactions, and tears dow
     };
     const runtime = liveChatModule.createLiveChatRuntime({
         browser,
+        chatRules,
         document,
         injectStyle,
         policy: {
@@ -468,6 +473,8 @@ test('live-chat module declares the complete scoped feature set', () => {
         'hiddenChatElementsManager',
         'reactionSpammer',
         'chatKeywordFilter',
+        'chatHighlightRules',
+        'chatMembersOnly',
         'defaultToLiveChat'
     ]);
 });

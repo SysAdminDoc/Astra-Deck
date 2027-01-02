@@ -3003,10 +3003,31 @@
     "message": "Fan Badges"
   },
   "feature_chatKeywordFilter_desc": {
-    "message": "Hide chat messages containing these words (comma-separated)"
+    "message": "Hides chat messages that match a rule. Separate rules with commas or new lines. A word matches the message or the name, @name catches messages from someone or mentioning them, role: and type: pick people and kinds of message, and /pattern/i goes on its own line."
   },
   "feature_chatKeywordFilter_name": {
-    "message": "Chat Keyword Filter"
+    "message": "Chat Filter Rules"
+  },
+  "chatKeywordFilterPlaceholder": {
+    "message": "spoiler\n@someone\ntype:sticker"
+  },
+  "chatRulesTextFormat": {
+    "message": "Roles are member, moderator, owner and verified. Types are superchat, sticker and membership. A pattern needs a closing /, like /free gift/i."
+  },
+  "feature_chatHighlightRules_name": {
+    "message": "Chat Highlight Rules"
+  },
+  "feature_chatHighlightRules_desc": {
+    "message": "Marks chat messages that match a rule instead of hiding them. Put your own @handle here to spot replies to you. The rules are written the same way as Chat Filter Rules."
+  },
+  "chatHighlightRulesPlaceholder": {
+    "message": "@yourhandle\nrole:moderator"
+  },
+  "feature_chatMembersOnly_name": {
+    "message": "Members Only Chat"
+  },
+  "feature_chatMembersOnly_desc": {
+    "message": "Shows only chat messages from channel members, moderators and the owner. Super Chats, stickers and membership news stay. In a chat with no members, nothing shows."
   },
   "feature_chatStyleComments_desc": {
     "message": "Gives comments a cleaner layout. Pinned comments, creator hearts, replies and YouTube's own buttons all stay."

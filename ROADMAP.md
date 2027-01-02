@@ -10,13 +10,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P2
 
-- [ ] P2: Live chat rules by role, type and regex, a members-only view, and highlighted mentions
-  Why: Astra's chat filter matches a comma list of words, while YtcFilter, HyperChat and BetterTTV filter by who's speaking and highlight what matters instead of only hiding it.
-  Evidence: YtcFilter's store listing and `ytcf-logic.ts`, livetl.app/hyperchat, BetterTTV's listing ("Custom keywords targeting phrases, words, users, and chat badges"); `extension/features/live-chat/index.js:270-272`. The chat content group in `extension/manifest.json:323-330` doesn't load `core/regex-safety.js`.
-  Touches: `extension/features/live-chat/index.js`, `extension/live-chat.js`, `extension/live-chat.css`, the chat group in `extension/manifest.json` and the userscript build, `extension/core/settings-schema.js`.
-  Acceptance: a rule can match author role (member, moderator, owner, verified), message type (Super Chat, membership) or a regex run through `core/regex-safety.js`. A Members only switch shows only member messages. Keywords and the user's own handle can highlight a row instead of hiding it. A bad regex shows an error and doesn't throw. The filter's cache key covers role and type, so a recycled row is judged again when either changes. The old `chatKeywordFilter` list becomes keyword rules on update. Rule matching has tests in the extension and the userscript.
-  Complexity: M
-
 - [ ] P2: Size on-device summaries to the model's input quota and summarize long transcripts in parts
   Why: the local summary condenses every transcript to 4,000 characters of passages sampled from start to finish, so a long video gets a thin sample even when the model could read more.
   Evidence: `extension/features/local-summary/index.js:15` (`MODEL_INPUT_CHARS`) and `condenseTranscript` (`:197-218`), which scores passages across the whole transcript; `tests/features/local-summary-key-lines.test.js:115`; Chrome's Summarizer guidance (updated 2026-11-27) says to check `inputQuota` and `measureInputUsage()`.

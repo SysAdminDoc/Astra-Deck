@@ -2990,10 +2990,31 @@
     "message": "팬 배지"
   },
   "feature_chatKeywordFilter_desc": {
-    "message": "특정 단어가 포함된 채팅 메시지 숨기기 (쉼표로 구분)"
+    "message": "규칙에 맞는 채팅 메시지를 숨깁니다. 규칙은 쉼표나 줄바꿈으로 구분하세요. 단어는 메시지나 이름에서 찾고, @이름은 그 사람이 쓴 메시지나 그 사람을 언급한 메시지를 찾으며, role:과 type:은 사람과 메시지 종류를 고릅니다. /패턴/i는 한 줄에 따로 씁니다."
   },
   "feature_chatKeywordFilter_name": {
-    "message": "채팅 키워드 필터"
+    "message": "채팅 필터 규칙"
+  },
+  "chatKeywordFilterPlaceholder": {
+    "message": "스포일러\n@누군가\ntype:sticker"
+  },
+  "chatRulesTextFormat": {
+    "message": "역할은 member, moderator, owner, verified입니다. 종류는 superchat, sticker, membership입니다. 패턴은 /무료 선물/i처럼 /로 닫아야 합니다."
+  },
+  "feature_chatHighlightRules_name": {
+    "message": "채팅 강조 규칙"
+  },
+  "feature_chatHighlightRules_desc": {
+    "message": "규칙에 맞는 채팅 메시지를 숨기지 않고 강조합니다. 내 @핸들을 여기에 넣으면 나에게 온 답글이 눈에 띕니다. 규칙은 채팅 필터 규칙과 같은 방식으로 씁니다."
+  },
+  "chatHighlightRulesPlaceholder": {
+    "message": "@내핸들\nrole:moderator"
+  },
+  "feature_chatMembersOnly_name": {
+    "message": "멤버 전용 채팅"
+  },
+  "feature_chatMembersOnly_desc": {
+    "message": "채널 멤버, 운영자, 소유자의 채팅 메시지만 보여줍니다. 슈퍼챗, 스티커, 멤버십 소식은 그대로 남습니다. 멤버가 없는 채팅에서는 아무것도 보이지 않습니다."
   },
   "feature_chatStyleComments_desc": {
     "message": "댓글을 더 깔끔한 레이아웃으로 보여 줍니다. 고정 댓글, 크리에이터 하트, 답글, YouTube 버튼은 그대로 남습니다."

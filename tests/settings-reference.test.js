@@ -60,8 +60,9 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 547 with Keep Creator Caption Styles,
     // 549 with Turn Off YouTube's Keys and its list,
     // 551 with Selectable Second Subtitles and Caption Study Mode,
-    // 553 with Study Cards and its stills.
-    assert.equal(entries.length, 553);
+    // 553 with Study Cards and its stills,
+    // 555 with Chat Highlight Rules and Members Only Chat.
+    assert.equal(entries.length, 555);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

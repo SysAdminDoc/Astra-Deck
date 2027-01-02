@@ -8,6 +8,9 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('node:vm');
 
+require('../../extension/core/regex-safety.js');
+require('../../extension/core/chat-rules.js');
+
 // Both tables, evaluated as written. The monolith's runs in the page and the
 // module's in the chat frame, so a selector fixed in only one looks fine in the
 // other's tests.
@@ -72,20 +75,8 @@ test('recycled chat renderers re-evaluate instead of keeping the previous messag
     const source = fs.readFileSync(
         path.join(__dirname, '..', '..', 'extension', 'features', 'live-chat', 'index.js'), 'utf8');
 
-    // Live chat recycles yt-live-chat-text-message-renderer nodes the same way
-    // the feed recycles card renderers. A settings-only signature let a
-    // recycled node keep the verdict computed for the message it used to hold,
-    // so a hidden node stayed hidden over innocent new text.
-    const scanStart = source.indexOf('function scanMessageFilters()');
-    const scanBody = source.slice(scanStart, source.indexOf('function createReactionController'));
-    assert.match(scanBody, /const settingsSignature = /,
-        'the settings part of the signature must be named separately');
-    assert.match(scanBody, /const signature = `\$\{settingsSignature\}[\s\S]{0,80}\$\{author\}/,
-        'the per-message signature must include the author');
-    assert.notEqual(scanBody.indexOf('const author ='), -1, 'anchor: the author declaration must exist or the ordering is vacuous');
-    assert.ok(scanBody.indexOf('const signature =') > scanBody.indexOf('const author ='),
-        'the signature must be computed after reading the content it covers');
-
+    // The message filter's recycling is checked by driving the runtime in the
+    // two tests below. This one keeps the premium scan's author check.
     const premiumStart = source.indexOf('function scanPremiumMessages()');
     const premiumBody = source.slice(premiumStart, source.indexOf('function scanMessageFilters'));
     assert.doesNotMatch(premiumBody, /renderer:not\(\[data-ytkit-livechat-enhanced\]\)/,
@@ -105,7 +96,7 @@ test('a recycled chat renderer is filtered again when only the end of its messag
     body.textContent = `${lead} hello`;
     const message = fakeNode({ tag: 'yt-live-chat-text-message-renderer' });
     message.querySelector = (selector) => (selector === '#author-name' ? author : (selector === '#message' ? body : null));
-    const doc = fakeTreeDocument((selector) => (selector === 'yt-live-chat-text-message-renderer' ? [message] : null));
+    const doc = fakeTreeDocument((selector) => (String(selector).includes('yt-live-chat-text-message-renderer') ? [message] : null));
     let onMutation = null;
     const win = {
         location: { pathname: '/live_chat' },
@@ -131,6 +122,49 @@ test('a recycled chat renderer is filtered again when only the end of its messag
     onMutation();
     assert.equal(message.dataset.ytkitChatFiltered, '1', 'the keyword at the end of the new message is caught');
     runtime.destroy();
+});
+
+test('a reused chat row is judged again when its author becomes a member, and a highlight only marks it', async () => {
+    const { fakeTreeDocument, fakeNode } = require('../helpers/monolith');
+    const { createLiveChatRuntime } = require('../../extension/features/live-chat/index.js');
+    const author = fakeNode({ tag: 'span' });
+    author.textContent = '@newcomer';
+    const body = fakeNode({ tag: 'span' });
+    body.textContent = 'hello @me';
+    const message = fakeNode({ tag: 'yt-live-chat-text-message-renderer' });
+    message.querySelector = (selector) => (selector === '#author-name' ? author : (selector === '#message' ? body : null));
+    // The row query and teardown's query for marked rows both find the one row.
+    const doc = fakeTreeDocument((selector) => (/yt-live-chat-text-message-renderer|data-ytkit-chat/.test(String(selector)) ? [message] : null));
+    let onMutation = null;
+    const styles = [];
+    const runtime = createLiveChatRuntime({
+        document: doc,
+        window: {
+            location: { pathname: '/live_chat' },
+            MutationObserver: class { constructor(fn) { onMutation = fn; } observe() {} disconnect() {} },
+            requestAnimationFrame: (fn) => fn(),
+            addEventListener() {},
+            removeEventListener() {}
+        },
+        browser: { storage: { local: { get: async () => ({ ytSuiteSettings: { chatMembersOnly: true, chatHighlightRules: '@me' } }) }, onChanged: { addListener() {}, removeListener() {} } } },
+        core: {},
+        schemaApi: {},
+        injectStyle: (_css, id) => { styles.push(id); return fakeNode(); }
+    });
+    await runtime.start();
+    onMutation();
+    assert.equal(message.dataset.ytkitChatFiltered, '1', 'Members only leaves out a non-member, mention or not');
+    assert.equal(message.dataset.ytkitChatFilterReason, 'members');
+    assert.equal(message.hasAttribute('data-ytkit-chat-highlight'), false, 'a hidden row is never marked');
+    assert.ok(styles.includes('chatHighlightRules'), 'the highlight style is there while a highlight rule is');
+
+    // Same words in the same node, but the author is a member now.
+    message.setAttribute('author-type', 'member');
+    onMutation();
+    assert.notEqual(message.dataset.ytkitChatFiltered, '1', 'the role changed, so the old verdict must not stand');
+    assert.equal(message.hasAttribute('data-ytkit-chat-highlight'), true, 'the mention of @me is marked');
+    runtime.destroy();
+    assert.equal(message.hasAttribute('data-ytkit-chat-highlight'), false, 'teardown takes the mark off');
 });
 
 test('the chat mode-notice toggle hides the renderer and ships on by default', () => {

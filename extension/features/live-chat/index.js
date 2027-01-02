@@ -8,12 +8,15 @@
     const REACTION_STATE_KEY = 'ytkitReactionSpammerState';
     const PREMIUM_ATTRIBUTE = 'data-ytkit-livechat-premium';
     const RUNTIME_ATTRIBUTE = 'data-ytkit-live-chat-runtime';
+    const HIGHLIGHT_ATTRIBUTE = 'data-ytkit-chat-highlight';
     const CHAT_FEATURE_IDS = Object.freeze([
         'hideLiveChatEngagement',
         'premiumLiveChat',
         'hiddenChatElementsManager',
         'reactionSpammer',
         'chatKeywordFilter',
+        'chatHighlightRules',
+        'chatMembersOnly',
         'defaultToLiveChat'
     ]);
     // The chat's Top chat / Live chat menu. Its entries carry no stable
@@ -68,6 +71,8 @@
         reactionSpammer: false,
         reactionSpammerMinIntervalMs: 500,
         chatKeywordFilter: '',
+        chatHighlightRules: '',
+        chatMembersOnly: false,
         defaultToLiveChat: false,
         safeStoreProfile: true,
         githubFullProfile: false
@@ -142,6 +147,8 @@
             findSettingEntry: schemaApi.findSettingEntry
         });
         const injectStyle = options.injectStyle || core.injectStyle;
+        // core/chat-rules.js loads ahead of this file in the chat frame.
+        const chatRules = options.chatRules || core.chatRules || scope.YTKitCore?.chatRules || null;
         const translate = typeof options.t === 'function'
             ? options.t
             : (typeof core.t === 'function' ? core.t : null);
@@ -253,42 +260,47 @@
         }
 
         function restoreFilteredMessages() {
-            doc.querySelectorAll('[data-ytkit-chat-filtered="1"]').forEach((message) => {
-                message.style.display = message.dataset.ytkitChatFilterDisplay || '';
+            const marked = `[data-ytkit-chat-filtered="1"], [data-ytkit-chat-filter-signature], [${HIGHLIGHT_ATTRIBUTE}]`;
+            doc.querySelectorAll(marked).forEach((message) => {
+                if (message.dataset?.ytkitChatFiltered === '1') {
+                    message.style.display = message.dataset.ytkitChatFilterDisplay || '';
+                }
                 delete message.dataset.ytkitChatFiltered;
                 delete message.dataset.ytkitChatFilterDisplay;
                 delete message.dataset.ytkitChatFilterReason;
                 delete message.dataset.ytkitChatFilterSignature;
+                message.removeAttribute?.(HIGHLIGHT_ATTRIBUTE);
             });
         }
 
+        // The bot filter plus the chat rules: Chat Filter Rules, Chat Highlight
+        // Rules and Members Only Chat, judged by core/chat-rules.js so the
+        // userscript's chat pass reaches the same verdict for the same row.
         function scanMessageFilters() {
+            if (!chatRules) return;
             const hidden = settings.hiddenChatElementsManager && Array.isArray(settings.hiddenChatElements)
                 ? settings.hiddenChatElements
                 : [];
             const hideBots = hidden.includes('bots');
-            const keywords = String(settings.chatKeywordFilter || '').toLowerCase()
-                .split(',').map((value) => value.trim()).filter(Boolean);
-            const settingsSignature = `${hideBots}:${keywords.join('|')}`;
-            doc.querySelectorAll('yt-live-chat-text-message-renderer').forEach((message) => {
-                const author = message.querySelector?.('#author-name')?.textContent?.toLowerCase() || '';
-                const text = message.querySelector?.('#message')?.textContent?.toLowerCase() || '';
-                // The signature must cover the CONTENT, not just the settings.
-                // Live chat recycles its message renderers the same way the feed
-                // recycles card renderers, so a settings-only signature let a
-                // recycled node keep the verdict computed for the message it
-                // used to hold: a hidden node stayed hidden over innocent new
-                // text, and a cleared node stayed visible over text that should
-                // have been filtered. The whole text goes in (a chat message
-                // is at most 200 characters): a prefix let two messages that
-                // differ only past it share one verdict.
-                const signature = `${settingsSignature}:${author.length}:${text.length}:${author}:${text}`;
+            const compiled = chatRules.compileSettings(settings);
+            // With nothing to do, applySettings has already put every row back.
+            if (!hideBots && !compiled.active) return;
+            const settingsSignature = `${hideBots ? 1 : 0}:${compiled.key}`;
+            doc.querySelectorAll(chatRules.ROW_SELECTOR).forEach((message) => {
+                const info = chatRules.readRow(message, compiled);
+                // Live chat recycles its row elements the way the feed recycles
+                // cards, so the signature covers what the row holds now: the
+                // whole text and name (a chat message is at most 200
+                // characters), the kind of row and the author's roles. A
+                // settings-only signature let a reused row keep the verdict of
+                // the message it used to hold.
+                const signature = `${settingsSignature}:${info.type}:${info.roles.join(',')}:`
+                    + `${info.author.length}:${info.text.length}:${info.author}:${info.text}`;
                 if (message.dataset?.ytkitChatFilterSignature === signature) return;
-                // Word-boundary/suffix match only: a bare substring test hid
-                // legitimate users like "Abbott" or "Botany" by default.
-                const reason = hideBots && /\bbot\b|bot$/.test(author)
+                const verdict = hideBots && info.type === 'text' && chatRules.isLikelyBotName(info.author)
                     ? 'bot'
-                    : (keywords.some((keyword) => author.includes(keyword) || text.includes(keyword)) ? 'keyword' : '');
+                    : chatRules.judgeRow(info, compiled);
+                const reason = verdict === 'highlight' ? '' : verdict;
                 if (reason) {
                     if (message.dataset.ytkitChatFiltered !== '1') {
                         message.dataset.ytkitChatFilterDisplay = message.style.display || '';
@@ -302,6 +314,8 @@
                     delete message.dataset.ytkitChatFilterDisplay;
                     delete message.dataset.ytkitChatFilterReason;
                 }
+                if (verdict === 'highlight') message.setAttribute?.(HIGHLIGHT_ATTRIBUTE, '');
+                else message.removeAttribute?.(HIGHLIGHT_ATTRIBUTE);
                 message.dataset.ytkitChatFilterSignature = signature;
             });
         }
@@ -607,6 +621,8 @@
                 .filter(Boolean)
                 .join(', ');
             setStyle('hiddenChatElementsManager', selectors, Boolean(selectors), false);
+            const highlighting = Boolean(chatRules?.compileSettings(settings).highlight.length);
+            setStyle('chatHighlightRules', chatRules?.HIGHLIGHT_CSS || '', highlighting, true);
         }
 
         async function syncReactionController() {
@@ -685,7 +701,15 @@
             await applySettings(await readSettings());
             if (destroyed) return false;
             observer = new win.MutationObserver(queueScan);
-            observer.observe(doc.documentElement, { childList: true, subtree: true });
+            // A reused row can change its author's role or its text in place,
+            // with no child added or removed, so those changes count too.
+            observer.observe(doc.documentElement, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ['author-type', 'type']
+            });
             storageListener = (changes, areaName) => {
                 if (areaName !== 'local' || !changes?.[SETTINGS_KEY]) return;
                 void applySettings(changes[SETTINGS_KEY].newValue || {});
@@ -711,7 +735,7 @@
             restoreEngagementNodes();
             restorePremiumMessages();
             restoreFilteredMessages();
-            ['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer']
+            ['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules']
                 .forEach((id) => setStyle(id, '', false));
             doc.documentElement?.removeAttribute?.(PREMIUM_ATTRIBUTE);
             doc.documentElement?.removeAttribute?.(RUNTIME_ATTRIBUTE);

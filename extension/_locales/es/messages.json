@@ -2990,10 +2990,31 @@
     "message": "Insignias de fan"
   },
   "feature_chatKeywordFilter_desc": {
-    "message": "Ocultar mensajes del chat que contengan estas palabras (separadas por comas)"
+    "message": "Oculta los mensajes del chat que cumplen una regla. Separa las reglas con comas o saltos de línea. Una palabra busca en el mensaje o en el nombre, @nombre encuentra los mensajes de alguien o que lo mencionan, role: y type: eligen personas y tipos de mensaje, y /patrón/i va en su propia línea."
   },
   "feature_chatKeywordFilter_name": {
-    "message": "Filter de palabras clave del chat"
+    "message": "Reglas del filtro del chat"
+  },
+  "chatKeywordFilterPlaceholder": {
+    "message": "spoiler\n@alguien\ntype:sticker"
+  },
+  "chatRulesTextFormat": {
+    "message": "Los roles son member, moderator, owner y verified. Los tipos son superchat, sticker y membership. Un patrón necesita otra / al final, como /regalo gratis/i."
+  },
+  "feature_chatHighlightRules_name": {
+    "message": "Reglas para resaltar en el chat"
+  },
+  "feature_chatHighlightRules_desc": {
+    "message": "Marca los mensajes del chat que cumplen una regla en vez de ocultarlos. Pon aquí tu propio @identificador para ver las respuestas que te dirigen. Las reglas se escriben igual que en Reglas del filtro del chat."
+  },
+  "chatHighlightRulesPlaceholder": {
+    "message": "@tuidentificador\nrole:moderator"
+  },
+  "feature_chatMembersOnly_name": {
+    "message": "Chat solo para miembros"
+  },
+  "feature_chatMembersOnly_desc": {
+    "message": "Muestra solo los mensajes del chat de miembros del canal, moderadores y el propietario. Los Super Chats, los stickers y los avisos de membresía se quedan. En un chat sin miembros no se ve nada."
   },
   "feature_chatStyleComments_desc": {
     "message": "Da a los comentarios un diseño más limpio. Se mantienen los comentarios fijados, los corazones del creador, las respuestas y los botones de YouTube."

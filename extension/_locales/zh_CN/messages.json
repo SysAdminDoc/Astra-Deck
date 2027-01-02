@@ -2990,10 +2990,31 @@
     "message": "粉丝徽章"
   },
   "feature_chatKeywordFilter_desc": {
-    "message": "隐藏包含指定词语的聊天消息（逗号分隔）"
+    "message": "隐藏符合规则的聊天消息。规则之间用逗号或换行分隔。单词匹配消息或名称，@名称 匹配某人发的消息或提到此人的消息，role: 和 type: 选择人和消息类型，/模式/i 要单独写一行。"
   },
   "feature_chatKeywordFilter_name": {
-    "message": "聊天关键词过滤"
+    "message": "聊天过滤规则"
+  },
+  "chatKeywordFilterPlaceholder": {
+    "message": "剧透\n@某人\ntype:sticker"
+  },
+  "chatRulesTextFormat": {
+    "message": "角色有 member、moderator、owner 和 verified。类型有 superchat、sticker 和 membership。模式需要以 / 结尾，例如 /免费 礼物/i。"
+  },
+  "feature_chatHighlightRules_name": {
+    "message": "聊天高亮规则"
+  },
+  "feature_chatHighlightRules_desc": {
+    "message": "标出符合规则的聊天消息，而不是隐藏它们。在这里填入你自己的 @账号名，就能看到回复你的消息。规则写法与聊天过滤规则相同。"
+  },
+  "chatHighlightRulesPlaceholder": {
+    "message": "@你的账号名\nrole:moderator"
+  },
+  "feature_chatMembersOnly_name": {
+    "message": "仅会员聊天"
+  },
+  "feature_chatMembersOnly_desc": {
+    "message": "只显示频道会员、管理员和所有者的聊天消息。超级留言、贴纸和会员动态会保留。没有会员的聊天里什么都不会显示。"
   },
   "feature_chatStyleComments_desc": {
     "message": "让评论的布局更清爽。置顶评论、创作者的爱心、回复和 YouTube 自带按钮都会保留。"

@@ -96,6 +96,8 @@
     "modeNotices"
   ],
   "chatKeywordFilter": "",
+  "chatHighlightRules": "",
+  "chatMembersOnly": false,
   "hiddenActionButtonsManager": true,
   "hiddenActionButtons": [
     "like",
