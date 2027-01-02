@@ -201,7 +201,7 @@ test('feature-driven playback-rate writes are not persisted as user preference',
     const src = sources.ytkit;
     assert.match(src, /function setProgrammaticPlaybackRate\(video, rate\)/,
         'a shared tagging helper must exist');
-    assert.match(src, /if \(isProgrammaticPlaybackRateChange\(\)\) return;/,
+    assert.match(src, /if \(isProgrammaticPlaybackRateChange\(\)( \|\| isSilenceSpeedUp\(getMainVideoElement\(\)\))?\) return;/,
         'perChannelSpeed must skip programmatic ratechange events');
 
     for (const marker of [

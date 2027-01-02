@@ -4116,6 +4116,12 @@ const STORAGE_KEYS = Object.freeze({
     function isProgrammaticPlaybackRateChange() {
         return Date.now() < programmaticRateUntil;
     }
+    // Speed Through Silence (ytkit-main.js) marks the video with the rate it
+    // raised it to. That rate isn't the user's, so nothing remembers it.
+    function isSilenceSpeedUp(video) {
+        const marked = Number(video?.getAttribute?.('data-ytkit-silence-rate'));
+        return marked > 0 && video.playbackRate === marked;
+    }
 
     // A live stream plays at its live edge, so a remembered speed above 1x
     // keeps running into the edge and the stream stalls. The watch player no
@@ -15848,7 +15854,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 if (this._activeIsLive || isLiveStreamPlaying()) return;
                 if (!channelId) return;
                 const video = getMainVideoElement();
-                if (!video) return;
+                if (!video || isSilenceSpeedUp(video)) return;
                 const speeds = this._getSpeeds();
                 if (video.playbackRate === 1) {
                     if (!Object.prototype.hasOwnProperty.call(speeds, channelId)) return;
@@ -15890,7 +15896,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     document.addEventListener(type, this._inputHandler, { capture: true, passive: true });
                 }
                 this._rateHandler = () => {
-                    if (isProgrammaticPlaybackRateChange()) return;
+                    if (isProgrammaticPlaybackRateChange() || isSilenceSpeedUp(getMainVideoElement())) return;
                     // Nothing on a live stream is saved or re-applied: an
                     // untagged reset to 1x there was answered with the saved
                     // speed again, which put the stream back at the edge.

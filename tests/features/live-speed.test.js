@@ -153,6 +153,7 @@ function perChannelSpeed(page, video, writes, store) {
         getMainVideoElement: () => video,
         isLiveStreamPlaying: page.isLiveStreamPlaying,
         isProgrammaticPlaybackRateChange: () => false,
+        isSilenceSpeedUp: loadDeclarations(['isSilenceSpeedUp']).isSilenceSpeedUp,
         setProgrammaticPlaybackRate: rateWriter(writes),
         schedulePlayerTask: (_id, run) => tasks.push(run),
         cancelPlayerTask() {},
@@ -222,6 +223,37 @@ test('Per-Channel Speed takes back a speed it applied before the stream showed a
     video.playbackRate = 1.25;
     runTask();
     assert.deepEqual(writes, [2, 1], 'a speed the user picks afterwards is left alone');
+});
+
+test('Per-Channel Speed neither keeps nor re-applies the speed Speed Through Silence sets', () => {
+    const page = watchPage();
+    const attrs = new Map();
+    const video = {
+        playbackRate: 1,
+        getAttribute: (name) => (attrs.has(name) ? attrs.get(name) : null)
+    };
+    const writes = [];
+    const store = { 'ytkit-channel-speeds': { '@alpha': 1.25 } };
+    const { runTask, navigate } = perChannelSpeed(page, video, writes, store);
+    const ratechange = page.listeners.get('ratechange');
+    runTask();
+    assert.equal(video.playbackRate, 1.25);
+    writes.length = 0;
+
+    // A quiet stretch doubles the rate and marks it.
+    attrs.set('data-ytkit-silence-rate', '2.5');
+    video.playbackRate = 2.5;
+    ratechange();
+    navigate();
+    assert.deepEqual(store['ytkit-channel-speeds'], { '@alpha': 1.25 },
+        'the quiet-stretch speed is not the channel\'s speed');
+
+    // Sound is back: the mark goes, the rate returns, nothing fights it.
+    attrs.delete('data-ytkit-silence-rate');
+    video.playbackRate = 1.25;
+    ratechange();
+    assert.deepEqual(writes, []);
+    assert.equal(video.playbackRate, 1.25);
 });
 
 test('Live Catch-Up Speed Reset finds the edge from the badge, not from seekable', () => {

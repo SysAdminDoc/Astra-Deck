@@ -411,6 +411,7 @@ test('perChannelSpeed removes 1x overrides and saves navigation against the outg
         'isProgrammaticPlaybackRateChange',
         'setProgrammaticPlaybackRate',
         'isLiveStreamPlaying',
+        'isSilenceSpeedUp',
         't',
         '"use strict"; return (' + objectLiteral + ');'
     )(
@@ -428,6 +429,7 @@ test('perChannelSpeed removes 1x overrides and saves navigation against the outg
         () => {},
         () => false,
         (videoEl, rate) => { videoEl.playbackRate = rate; },
+        () => false,
         () => false,
         (_k, fb) => fb
     );

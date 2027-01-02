@@ -51,8 +51,13 @@ function bootstrapAudioBridge() {
 
     function makeVideo(id) {
         const listeners = new Map();
+        const attrs = new Map();
         return {
             id,
+            attrs,
+            setAttribute(name, value) { attrs.set(name, String(value)); },
+            getAttribute(name) { return attrs.has(name) ? attrs.get(name) : null; },
+            removeAttribute(name) { attrs.delete(name); },
             playbackRate: 1,
             volume: 1,
             paused: false,
@@ -473,16 +478,20 @@ test('Speed Through Silence doubles the rate in quiet stretches and gives the us
     assert.equal(video.playbackRate, 1.25, 'a short gap is not a quiet stretch');
     bridge.tickAutoGain();
     assert.equal(video.playbackRate, 2.5);
+    assert.equal(video.getAttribute('data-ytkit-silence-rate'), '2.5',
+        'the sped-up rate is marked so Per-Channel Speed does not keep it');
 
     bridge.setLevel(0.05);
     bridge.tickAutoGain();
     assert.equal(video.playbackRate, 1.25, 'sound brings the user rate straight back');
+    assert.equal(video.getAttribute('data-ytkit-silence-rate'), null);
 
     // The user picks a speed while it's sped up: theirs stays.
     bridge.setLevel(0.001);
     for (let i = 0; i < 3; i++) bridge.tickAutoGain();
     assert.equal(video.playbackRate, 2.5);
     video.setRate(1.75);
+    assert.equal(video.getAttribute('data-ytkit-silence-rate'), null, 'a speed the user picks is theirs to keep');
     bridge.setLevel(0.05);
     bridge.tickAutoGain();
     assert.equal(video.playbackRate, 1.75);

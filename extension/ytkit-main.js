@@ -2860,6 +2860,7 @@
     var SILENCE_QUIET_LEVEL = 0.008;
     var SILENCE_LOUD_LEVEL = 0.012;
     var SILENCE_MAX_RATE = 4;
+    var SILENCE_RATE_ATTR = 'data-ytkit-silence-rate';
     var _audioSyncAttr = 'data-ytkit-audio-sync-offset';
     var _audioAutoGainAttr = 'data-ytkit-audio-auto-gain';
     var _audioHighPassAttr = 'data-ytkit-audio-high-pass';
@@ -3199,6 +3200,17 @@
         syncSilenceMeter();
     }
 
+    // While the rate is raised the video carries the raised rate here, so
+    // Per-Channel Speed Memory in the isolated world doesn't save it as the
+    // user's speed and then put it back once the sound returns.
+    function markSilenceRate(video, rate) {
+        if (!video || typeof video.setAttribute !== 'function') return;
+        try {
+            if (rate) video.setAttribute(SILENCE_RATE_ATTR, String(rate));
+            else video.removeAttribute(SILENCE_RATE_ATTR);
+        } catch (e) { /* reason: the element may be gone */ }
+    }
+
     function restoreSilenceRate() {
         var video = _silenceVideo;
         var base = _silenceBaseRate;
@@ -3206,6 +3218,7 @@
         _silenceBaseRate = null;
         _silenceAppliedRate = null;
         _silenceQuietMs = 0;
+        markSilenceRate(video, null);
         // Only a rate this feature set goes back; one somebody else set since
         // is theirs.
         if (video && base !== null && video.playbackRate === applied) {
@@ -3217,6 +3230,7 @@
         if (_silenceBaseRate === null || !_silenceVideo) return;
         // The speed menu or another feature changed the rate while sped up.
         if (_silenceVideo.playbackRate !== _silenceAppliedRate) {
+            markSilenceRate(_silenceVideo, null);
             _silenceBaseRate = null;
             _silenceAppliedRate = null;
             _silenceQuietMs = 0;
@@ -3280,9 +3294,12 @@
         if (!(fast > base)) return;
         _silenceBaseRate = base;
         _silenceAppliedRate = fast;
+        // Marked first: the ratechange event reaches the isolated world later.
+        markSilenceRate(video, fast);
         try {
             video.playbackRate = fast;
         } catch (e) {
+            markSilenceRate(video, null);
             _silenceBaseRate = null;
             _silenceAppliedRate = null;
         }
