@@ -6549,6 +6549,27 @@
   "watchPageTabTranscript": {
     "message": "대본"
   },
+  "watchPageTabRelated": {
+    "message": "관련 동영상"
+  },
+  "watchPageTabPlaylist": {
+    "message": "재생목록"
+  },
+  "watchPageTabChat": {
+    "message": "채팅"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "탭 막대 위치"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "탭을 동영상 아래에 두거나, 오른쪽 열 맨 위에 두고 관련 동영상, 재생목록, 채팅 탭을 더합니다. 그 경우 댓글도 오른쪽 열로 옮겨집니다. 시어터 분할, 관련 동영상 숨기기, 집중 모드를 켜거나 창이 좁으면 막대는 동영상 아래에 남습니다."
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "동영상 아래"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "오른쪽 열"
+  },
   "feature_watchProgress_desc": {
     "message": "시청 기록에 따라 동영상 썸네일에 색상 진행 표시줄 표시 (로컬 저장)"
   },

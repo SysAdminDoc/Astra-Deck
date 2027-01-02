@@ -19,13 +19,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P3
 
-- [ ] P3: Let Watch Page Tabs sit in the right column, with related, playlist and chat tabs
-  Why: a top Greasy Fork script puts info, comments, related videos, the playlist and chat in tabs beside the player. Astra's Watch Page Tabs (since 0.1.0) already tabs the description, comments, chapters and transcript, but only below the player.
-  Evidence: YouTube + (10,277 installs, code updated 2027-01-01); `watchPageTabs` in `extension/ytkit.js` (`:30139`).
-  Touches: Watch Page Tabs in `extension/ytkit.js`, its render tests, and how it meets Theater Split and Classic Watch Layout.
-  Acceptance: a placement option puts the bar in the right column and adds related, playlist and chat. The chosen tab holds across videos. Theater Split and the classic layout either work with it or send the bar back below the player. Turning it off restores YouTube's layout.
-  Complexity: M
-
 - [ ] P3: Try the userscript in ScriptCat 1.6.0
   Why: ScriptCat's 1.6.0 beta moves GM APIs out of the page's reach, and the smoke covers only Tampermonkey and Violentmonkey.
   Evidence: ScriptCat's v1.6.0-beta release (2026-12-28); `scripts/smoke-userscript-managers.js:151-155` refuses other managers.

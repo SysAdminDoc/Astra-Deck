@@ -67,8 +67,8 @@ test('settings reference covers every user-facing schema entry with audited purp
     // 562 with Weekly Watch Limit, Lock My Limits and the week's total,
     // 564 with the two "ends at" switches,
     // 565 with Keep First Titles and Thumbnails,
-    // 567 with Summaries in the Group Digest and its cap, 570 with summary length, format and focus, 571 with Skip Ranges of Your Own, 572 with Remember Watched Titles, 573 with Sum Up the Comments, 574 with Describe the Paused Frame, 575 with Look Up Caption Words, 576 with Local Playlists, 577 with Lighter Live Chat, 580 with the three live chat extras.
-    assert.equal(entries.length, 580);
+    // 567 with Summaries in the Group Digest and its cap, 570 with summary length, format and focus, 571 with Skip Ranges of Your Own, 572 with Remember Watched Titles, 573 with Sum Up the Comments, 574 with Describe the Paused Frame, 575 with Look Up Caption Words, 576 with Local Playlists, 577 with Lighter Live Chat, 580 with the three live chat extras, 581 with Tab Bar Position.
+    assert.equal(entries.length, 581);
     assert.deepEqual(entries.map((entry) => entry.key), expectedKeys);
     for (const entry of entries) {
         assert.ok(entry.title.length >= 2, `${entry.key} needs a readable title`);

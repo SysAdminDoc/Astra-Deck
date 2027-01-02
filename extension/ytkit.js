@@ -5269,6 +5269,7 @@ const STORAGE_KEYS = Object.freeze({
             dearrowPeekButton: false,
             videoAgeColors: false,
             watchPageTabs: false,
+            watchPageTabsPlacement: 'below',
             redditComments: false,
             featureDisableFeed: true,
             releaseUpdateNotice: true,
@@ -30446,102 +30447,42 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             }
         },
 
-        // ── Watch Page Tabs (Desc / Comments / Chapters / Transcript) ──
-        {
+        // ── Watch Page Tabs, in features/watch-page-tabs/index.js ──
+        // Under the video or at the top of the right column. The position
+        // row shares the module, so both load together.
+        createLazyFeatureEntry(['features/watch-page-tabs/index.js'], () => globalThis.YTKitFeatures?.watchPageTabs?.createWatchPageTabsFeature?.({
+            t,
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            readSetting: (key) => appState.settings?.[key],
+            watchPage: PageTypes.WATCH
+        }), {
             id: 'watchPageTabs',
             name: t('feature_watchPageTabs_name', 'Watch Page Tabs'),
             description: t('feature_watchPageTabs_desc', 'Horizontal tab bar above the comments/description area to quickly switch views on the watch page'),
+            nameKey: 'feature_watchPageTabs_name',
+            descriptionKey: 'feature_watchPageTabs_desc',
             group: 'Watch Page',
             icon: 'layout',
-            pages: [PageTypes.WATCH],
-            _tabsEl: null, _styleEl: null, _navRule: null, _injectTimer: null,
-            _scheduleInject(delay = 1500) {
-                if (this._injectTimer) clearTimeout(this._injectTimer);
-                this._injectTimer = setTimeout(() => {
-                    this._injectTimer = null;
-                    this._inject();
-                }, delay);
-            },
-            _activate(which) {
-                const below = document.querySelector('#below.ytd-watch-flexy');
-                if (!below) return;
-                const desc = below.querySelector('ytd-watch-metadata, #description-inline-expander, ytd-text-inline-expander');
-                const comments = document.querySelector('ytd-comments#comments');
-                const chapters = document.querySelector('ytd-macro-markers-list-renderer, ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-description-chapters"]');
-                const setVis = (el, vis) => { if (!el) return; el.style.display = vis ? '' : 'none'; };
-                setVis(desc, which === 'desc');
-                setVis(comments, which === 'comments');
-                setVis(chapters, which === 'chapters');
-                // YouTube's panel opens and closes through its own buttons. An
-                // inline display would outlive the page's next open of it.
-                const core = globalThis.YTKitCore;
-                if (which === 'transcript') {
-                    document.querySelector(core?.TRANSCRIPT_OPEN_BUTTON)?.click();
-                } else if (this._tabsEl?.querySelector('.ytkit-wtab--active')?.dataset.wtab === 'transcript') {
-                    core?.getTranscriptPanelElement?.(document, { open: true })
-                        ?.querySelector(core.TRANSCRIPT_CLOSE_BUTTON)?.click();
-                }
-                this._tabsEl?.querySelectorAll('.ytkit-wtab').forEach(b => {
-                    b.classList.toggle('ytkit-wtab--active', b.dataset.wtab === which);
-                    b.setAttribute('aria-pressed', String(b.dataset.wtab === which));
-                });
-            },
-            _inject() {
-                const below = document.querySelector('#below.ytd-watch-flexy');
-                if (!below || below.querySelector('.ytkit-wtabs')) return;
-                const bar = document.createElement('div');
-                bar.className = 'ytkit-wtabs';
-                bar.setAttribute('role', 'group');
-                bar.setAttribute('aria-label', t('watchPageTabsLabel', 'Watch page views'));
-                for (const [key, label] of [
-                    ['desc', t('watchPageTabDescription', 'Description')],
-                    ['comments', t('watchPageTabComments', 'Comments')],
-                    ['chapters', t('watchPageTabChapters', 'Chapters')],
-                    ['transcript', t('watchPageTabTranscript', 'Transcript')]
-                ]) {
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'ytkit-wtab';
-                    b.dataset.wtab = key;
-                    b.textContent = label;
-                    b.onclick = () => this._activate(key);
-                    bar.appendChild(b);
-                }
-                below.prepend(bar);
-                this._tabsEl = bar;
-                this._activate('desc');
-            },
-            init() {
-                this._styleEl = injectStyle(`
-                    .ytkit-wtabs {
-                        display: flex; gap: 6px; padding: 8px 0; margin: 4px 0 12px;
-                        border-bottom: 1px solid var(--yt-spec-10-percent-layer, #303030);
-                    }
-                    .ytkit-wtab {
-                        background: transparent; color: var(--yt-spec-text-primary, #f1f1f1);
-                        border: 1px solid transparent; border-radius: 10px;
-                        padding: 6px 14px; font: 500 13px Roboto, system-ui, sans-serif;
-                        cursor: pointer;
-                    }
-                    .ytkit-wtab:hover { background: var(--yt-spec-badge-chip-background, #272727); }
-                    .ytkit-wtab--active { background: #89b4fa; color: #1e1e2e; }
-                `, this.id, true);
-                this._navRule = () => {
-                    this._tabsEl = null;
-                    this._scheduleInject(1200);
-                };
-                this._scheduleInject(1500);
-                addNavigateRule('watchPageTabs', this._navRule);
-            },
-            destroy() {
-                if (this._injectTimer) clearTimeout(this._injectTimer);
-                this._injectTimer = null;
-                removeNavigateRule('watchPageTabs');
-                this._tabsEl?.remove(); this._tabsEl = null;
-                document.querySelectorAll('#below.ytd-watch-flexy [style*="display: none"]').forEach(el => el.style.display = '');
-                this._styleEl?.remove(); this._styleEl = null;
-            }
-        },
+            pages: [PageTypes.WATCH]
+        }),
+        createLazyFeatureEntry(['features/watch-page-tabs/index.js'], () => globalThis.YTKitFeatures?.watchPageTabs?.createWatchPageTabsPlacementFeature?.({ t }), {
+            id: 'watchPageTabsPlacement',
+            name: t('feature_watchPageTabsPlacement_name', 'Tab Bar Position'),
+            description: t('feature_watchPageTabsPlacement_desc', 'Keep the tabs under the video, or put them at the top of the right column with Related, Playlist and Chat tabs added. The comments move into the right column there. Theater Split, Hide Related Videos, Focused Mode and narrow windows keep the bar under the video.'),
+            nameKey: 'feature_watchPageTabsPlacement_name',
+            descriptionKey: 'feature_watchPageTabsPlacement_desc',
+            group: 'Watch Page',
+            icon: 'panel-right',
+            isSubFeature: true,
+            parentId: 'watchPageTabs',
+            type: 'select',
+            options: [
+                { value: 'below', label: t('watchPageTabsPlacementBelow', 'Under the video') },
+                { value: 'sidebar', label: t('watchPageTabsPlacementSidebar', 'Right column') }
+            ]
+        }),
 
         // ── Reddit search link ──
         // Reddit refuses the search endpoint to anyone signed out, so the

@@ -644,6 +644,7 @@
   "dearrowPeekButton": false,
   "videoAgeColors": false,
   "watchPageTabs": false,
+  "watchPageTabsPlacement": "below",
   "redditComments": false,
   "diagnosticLog": false,
   "featureDisableFeed": true,

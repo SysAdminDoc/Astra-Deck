@@ -6549,6 +6549,27 @@
   "watchPageTabTranscript": {
     "message": "Transcription"
   },
+  "watchPageTabRelated": {
+    "message": "Suggestions"
+  },
+  "watchPageTabPlaylist": {
+    "message": "Playlist"
+  },
+  "watchPageTabChat": {
+    "message": "Chat"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "Position de la barre d'onglets"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "Gardez les onglets sous la vidéo, ou placez-les en haut de la colonne de droite avec les onglets Suggestions, Playlist et Chat en plus. Les commentaires passent alors dans la colonne de droite. Avec Mode cinéma divisé, Masquer suggestions, Mode concentré ou une fenêtre étroite, la barre reste sous la vidéo."
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "Sous la vidéo"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "Colonne de droite"
+  },
   "feature_watchProgress_desc": {
     "message": "Afficher des barres de progression colorées sur les miniatures selon votre historique de visionnage (enregistré localement)"
   },

@@ -6549,6 +6549,27 @@
   "watchPageTabTranscript": {
     "message": "Транскрипт"
   },
+  "watchPageTabRelated": {
+    "message": "Похожие"
+  },
+  "watchPageTabPlaylist": {
+    "message": "Плейлист"
+  },
+  "watchPageTabChat": {
+    "message": "Чат"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "Положение панели вкладок"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "Оставьте вкладки под видео или поместите их наверх правой колонки, добавив вкладки «Похожие», «Плейлист» и «Чат». Тогда комментарии тоже переходят в правую колонку. При разделённом режиме кинотеатра, скрытых похожих, режиме фокуса и узком окне панель остаётся под видео."
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "Под видео"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "Правая колонка"
+  },
   "feature_watchProgress_desc": {
     "message": "Показывать цветные полосы прогресса на миниатюрах видео на основе вашей истории просмотров (сохраняется локально)"
   },

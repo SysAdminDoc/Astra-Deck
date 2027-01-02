@@ -6549,6 +6549,27 @@
   "watchPageTabTranscript": {
     "message": "Trascrizione"
   },
+  "watchPageTabRelated": {
+    "message": "Correlati"
+  },
+  "watchPageTabPlaylist": {
+    "message": "Playlist"
+  },
+  "watchPageTabChat": {
+    "message": "Chat"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "Posizione della barra delle schede"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "Tieni le schede sotto il video, oppure mettile in cima alla colonna destra con in più le schede Correlati, Playlist e Chat. Lì i commenti si spostano nella colonna destra. Con Modalità cinema divisa, Nascondi correlati, Modalità concentrazione o una finestra stretta, la barra resta sotto il video."
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "Sotto il video"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "Colonna destra"
+  },
   "feature_watchProgress_desc": {
     "message": "Mostra barre di avanzamento colorate sulle miniature dei video in base alla cronologia di visione (salvata localmente)"
   },

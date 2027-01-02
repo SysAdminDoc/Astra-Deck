@@ -6549,6 +6549,27 @@
   "watchPageTabTranscript": {
     "message": "字幕稿"
   },
+  "watchPageTabRelated": {
+    "message": "相关视频"
+  },
+  "watchPageTabPlaylist": {
+    "message": "播放列表"
+  },
+  "watchPageTabChat": {
+    "message": "聊天"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "标签栏位置"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "把标签留在视频下方，或放到右侧栏顶部，并加上相关视频、播放列表和聊天标签。这时评论也会移到右侧栏。开启影院模式分屏、隐藏相关视频、专注模式或窗口较窄时，标签栏留在视频下方。"
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "视频下方"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "右侧栏"
+  },
   "feature_watchProgress_desc": {
     "message": "根据本地保存的观看历史在视频缩略图上显示彩色进度条"
   },

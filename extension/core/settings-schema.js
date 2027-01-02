@@ -899,6 +899,7 @@ const SETTINGS_SCHEMA = Object.freeze([
     // ─── watch-player ───
     Object.freeze({ key: "videoAgeColors", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
     Object.freeze({ key: "watchPageTabs", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
+    Object.freeze({ key: "watchPageTabsPlacement", category: "watch-player", type: "string", defaultValue: "below", enum: Object.freeze(["below","sidebar"]), risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.136.0" }),
 
     // ─── research-ai ───
     Object.freeze({ key: "redditComments", category: "research-ai", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),

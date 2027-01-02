@@ -6549,6 +6549,27 @@
   "watchPageTabTranscript": {
     "message": "النص المكتوب"
   },
+  "watchPageTabRelated": {
+    "message": "ذات صلة"
+  },
+  "watchPageTabPlaylist": {
+    "message": "قائمة التشغيل"
+  },
+  "watchPageTabChat": {
+    "message": "الدردشة"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "موضع شريط التبويبات"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "أبقِ التبويبات أسفل الفيديو، أو ضعها أعلى العمود الأيمن مع إضافة تبويبات ذات صلة وقائمة التشغيل والدردشة. تنتقل التعليقات عندها إلى العمود الأيمن. مع تقسيم وضع المسرح أو إخفاء الفيديوهات ذات الصلة أو وضع التركيز أو نافذة ضيقة، يبقى الشريط أسفل الفيديو."
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "أسفل الفيديو"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "العمود الأيمن"
+  },
   "feature_watchProgress_desc": {
     "message": "عرض أشرطة تقدم ملونة على صور الفيديو المصغرة بناءً على سجل المشاهدة (محفوظ محلياً)"
   },

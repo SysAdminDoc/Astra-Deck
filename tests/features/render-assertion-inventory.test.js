@@ -26,7 +26,7 @@ const RENDER_ASSERTION_INVENTORY = Object.freeze([
     ['miniPlayerBar', 'feature-render-surfaces.test.js', 'miniPlayerBar builds one bar carrying the current video thumbnail and title', "loadFeature('miniPlayerBar'"],
     ['playlistSearch', 'feature-render-surfaces.test.js', 'playlistSearch builds one bar and reports the unfiltered item count', "loadFeature('playlistSearch'"],
     ['abLoop', 'feature-render-surfaces.test.js', 'abLoop draws the loop region across the progress bar once both points are set', "loadFeature('abLoop'"],
-    ['watchPageTabs', 'feature-render-surfaces.test.js', 'watchPageTabs builds one tab bar and opens on the description', "loadFeature('watchPageTabs'"],
+    ['watchPageTabs', 'watch-page-tabs.test.js', 'Watch Page Tabs builds one tab bar under the video and opens on the description', 'createWatchPageTabsFeature('],
     ['playbackStatsOverlay', 'feature-render-surfaces.test.js', 'playbackStatsOverlay builds a hidden overlay and a toggle that reports its state', "loadFeature('playbackStatsOverlay'"],
     ['sbPerChannelProfiles', 'feature-render-surfaces.test.js', 'sbPerChannelProfiles renders a chip that says whether this channel overrides the global set', "loadFeature('sbPerChannelProfiles'"],
     ['videoVisualFilters', 'feature-render-surfaces.test.js', 'videoVisualFilters renders one row per adjustable channel, showing its current value', "loadFeature('videoVisualFilters'"],

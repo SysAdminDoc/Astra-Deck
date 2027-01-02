@@ -6549,6 +6549,27 @@
   "watchPageTabTranscript": {
     "message": "Transkript"
   },
+  "watchPageTabRelated": {
+    "message": "Ähnliche"
+  },
+  "watchPageTabPlaylist": {
+    "message": "Playlist"
+  },
+  "watchPageTabChat": {
+    "message": "Chat"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "Position der Tab-Leiste"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "Lass die Tabs unter dem Video oder setze sie oben in die rechte Spalte, zusammen mit den Tabs Ähnliche, Playlist und Chat. Die Kommentare wandern dort in die rechte Spalte. Bei Theater-Aufteilung, Verwandte ausblenden, Fokus-Modus und schmalen Fenstern bleibt die Leiste unter dem Video."
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "Unter dem Video"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "Rechte Spalte"
+  },
   "feature_watchProgress_desc": {
     "message": "Farbige Fortschrittsbalken auf Video-Thumbnails basierend auf dem Wiedergabeverlauf anzeigen (lokal gespeichert)"
   },

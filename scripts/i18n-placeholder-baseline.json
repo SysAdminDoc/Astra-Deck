@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "referenceLocale": "en",
-  "referenceKeys": 4450,
+  "referenceKeys": 4457,
   "locales": {
     "ar": 0,
-    "de": 2,
-    "es": 2,
-    "fr": 2,
-    "it": 0,
+    "de": 3,
+    "es": 3,
+    "fr": 3,
+    "it": 1,
     "ja": 0,
     "ko": 0,
-    "pt_BR": 0,
+    "pt_BR": 1,
     "ru": 0,
     "zh_CN": 0
   }

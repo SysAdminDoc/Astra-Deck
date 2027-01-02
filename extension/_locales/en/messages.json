@@ -6574,6 +6574,27 @@
   "watchPageTabTranscript": {
     "message": "Transcript"
   },
+  "watchPageTabRelated": {
+    "message": "Related"
+  },
+  "watchPageTabPlaylist": {
+    "message": "Playlist"
+  },
+  "watchPageTabChat": {
+    "message": "Chat"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "Tab Bar Position"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "Keep the tabs under the video, or put them at the top of the right column with Related, Playlist and Chat tabs added. The comments move into the right column there. Theater Split, Hide Related Videos, Focused Mode and narrow windows keep the bar under the video."
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "Under the video"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "Right column"
+  },
   "feature_watchProgress_desc": {
     "message": "Show colored progress bars on video thumbnails based on your watch history (saved locally)"
   },

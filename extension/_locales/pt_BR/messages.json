@@ -6549,6 +6549,27 @@
   "watchPageTabTranscript": {
     "message": "Transcrição"
   },
+  "watchPageTabRelated": {
+    "message": "Relacionados"
+  },
+  "watchPageTabPlaylist": {
+    "message": "Playlist"
+  },
+  "watchPageTabChat": {
+    "message": "Chat"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "Posição da Barra de Abas"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "Deixe as abas embaixo do vídeo ou coloque-as no topo da coluna da direita, com abas de Relacionados, Playlist e Chat a mais. Nesse caso os comentários vão para a coluna da direita. Com Divisão em Modo Cinema, Ocultar relacionados, Modo Focado ou uma janela estreita, a barra fica embaixo do vídeo."
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "Embaixo do vídeo"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "Coluna da direita"
+  },
   "feature_watchProgress_desc": {
     "message": "Exibir barras de progresso coloridas nas miniaturas de vídeo com base no seu histórico de exibição (salvo localmente)"
   },

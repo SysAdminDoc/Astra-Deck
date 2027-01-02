@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "recordedAt": "2027-01-02",
   "reason": "Accepted actionToasts inline: it is a setting showToast reads at call time, with no behavior a module could hold.",
-  "inlineOnlyFeatureIdCount": 295,
-  "featureModuleCount": 60,
+  "inlineOnlyFeatureIdCount": 294,
+  "featureModuleCount": 66,
   "inlineOnlyFeatureIds": [
     "abLoop",
     "actionToasts",
@@ -294,7 +294,6 @@
     "volumeWheelMode",
     "watchHistoryAnalytics",
     "watchLaterQuickAdd",
-    "watchPageTabs",
     "watchProgress",
     "watchTimeTracker",
     "wheelSeek",

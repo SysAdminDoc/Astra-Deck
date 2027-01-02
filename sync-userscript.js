@@ -12,7 +12,7 @@
 //                           modules it imports, the MAIN-world scripts, the
 //                           live-chat group, core/bridge-token.js
 //   YTKit-features.user.js  the peeled feature modules
-//   YTKit-app.user.js       extension/ytkit.js
+//   YTKit-app.user.js       extension/ytkit.js and the settings panel module
 //
 // Libraries only REGISTER each file as a function. The host runs them in the
 // order and world the manifest gives them. Every file here is generated: edit
@@ -805,11 +805,19 @@ function readBuildPlan(repoRoot = REPO_ROOT) {
         locales,
         libraries: {
             core: coreFiles,
-            features: unique([criticalFeature, ...features]),
-            app: ['ytkit.js'],
+            features: unique([criticalFeature, ...features])
+                .filter((modulePath) => !APP_LIBRARY_FEATURES.includes(modulePath)),
+            app: [...APP_LIBRARY_FEATURES.filter((modulePath) => features.includes(modulePath)), 'ytkit.js'],
         },
     };
 }
+
+// The feature library filled up against the 2 MiB record cap on 2027-01-02
+// while the app library had about 500 KB free. The settings panel, the
+// largest feature module at about 260 KB bundled, rides with ytkit.js, the
+// only code that opens it. Libraries only register files, so which one
+// carries a module changes nothing about when or how it runs.
+const APP_LIBRARY_FEATURES = Object.freeze(['features/settings-panel/index.js']);
 
 function unique(list) {
     return [...new Set(list)];

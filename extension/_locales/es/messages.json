@@ -6549,6 +6549,27 @@
   "watchPageTabTranscript": {
     "message": "Transcripción"
   },
+  "watchPageTabRelated": {
+    "message": "Relacionados"
+  },
+  "watchPageTabPlaylist": {
+    "message": "Lista"
+  },
+  "watchPageTabChat": {
+    "message": "Chat"
+  },
+  "feature_watchPageTabsPlacement_name": {
+    "message": "Posición de la barra de pestañas"
+  },
+  "feature_watchPageTabsPlacement_desc": {
+    "message": "Deja las pestañas debajo del video o ponlas arriba en la columna derecha, con pestañas de Relacionados, Lista y Chat. Ahí los comentarios pasan a la columna derecha. Con Modo cine dividido, Ocultar relacionados, Modo enfocado o una ventana estrecha, la barra se queda debajo del video."
+  },
+  "watchPageTabsPlacementBelow": {
+    "message": "Debajo del video"
+  },
+  "watchPageTabsPlacementSidebar": {
+    "message": "Columna derecha"
+  },
   "feature_watchProgress_desc": {
     "message": "Mostrar barras de progreso de colores en las Thumbnails de video según tu historial de visualización (guardado localmente)"
   },

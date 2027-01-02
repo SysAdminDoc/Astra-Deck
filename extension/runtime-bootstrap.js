@@ -188,6 +188,7 @@
         "features/frame-describe/index.js",
         "features/caption-words/index.js",
         "features/local-playlists/index.js",
+        "features/watch-page-tabs/index.js",
         "features/comment-draft/index.js",
         "features/comment-summary/index.js",
         "features/channel-intro-outro/index.js",
@@ -284,6 +285,9 @@
         ],
         "features/local-playlists/index.js": [
             "localPlaylists"
+        ],
+        "features/watch-page-tabs/index.js": [
+            "watchPageTabs"
         ],
         "features/comment-draft/index.js": [
             "commentDraft"

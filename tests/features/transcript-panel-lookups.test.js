@@ -2,7 +2,7 @@
 
 // YouTube keeps every rollout's transcript panel in the page from the start, hidden,
 // and a content script can't see an element's player data. Measured 2026-11-01.
-// These are the monolith's own readers of that panel.
+// These are the monolith's own readers of that panel, and Watch Page Tabs'.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -10,6 +10,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { loadFeature } = require('../helpers/monolith');
+const { createWatchPageTabsFeature } = require('../../extension/features/watch-page-tabs/index.js');
 
 const SERVICE = fs.readFileSync(path.join(__dirname, '../../extension/core/transcript-service.js'), 'utf8');
 const MONOLITH = fs.readFileSync(path.join(__dirname, '../../extension/ytkit.js'), 'utf8');
@@ -112,7 +113,8 @@ test('Auto-Open Transcript leaves an open panel alone', () => {
 });
 
 function tabs(page) {
-    const feature = loadFeature('watchPageTabs', { document: page.document, YTKitCore: realCore() });
+    const feature = createWatchPageTabsFeature({ document: page.document, core: realCore() });
+    feature._placement = 'below';
     const buttons = ['desc', 'comments', 'chapters', 'transcript'].map((key) => {
         const button = { dataset: { wtab: key }, active: false, attrs: {} };
         button.classList = { toggle: (_name, on) => { button.active = on; } };
