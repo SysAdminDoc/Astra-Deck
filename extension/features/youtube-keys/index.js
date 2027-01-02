@@ -41,23 +41,23 @@
         } = deps;
         // Literal keys, so the locale checks can see each one.
         const labels = {
-            space: t('feature_ytKey_space_name', 'Space: play and pause'),
-            k: t('feature_ytKey_k_name', 'K: play and pause'),
-            j: t('feature_ytKey_j_name', 'J: back 10 seconds'),
-            l: t('feature_ytKey_l_name', 'L: forward 10 seconds'),
-            seekArrows: t('feature_ytKey_seekArrows_name', 'Left and right arrows: back and forward 5 seconds'),
-            volumeArrows: t('feature_ytKey_volumeArrows_name', 'Up and down arrows: volume'),
-            m: t('feature_ytKey_m_name', 'M: mute'),
-            f: t('feature_ytKey_f_name', 'F: full screen'),
-            t: t('feature_ytKey_t_name', 'T: theater mode'),
-            i: t('feature_ytKey_i_name', 'I: miniplayer'),
-            c: t('feature_ytKey_c_name', 'C: captions'),
-            digits: t('feature_ytKey_digits_name', '0 to 9: jump to a point in the video'),
-            homeEnd: t('feature_ytKey_homeEnd_name', 'Home and End: start and end of the video'),
-            frames: t('feature_ytKey_frames_name', 'Comma and period: one frame back or forward'),
-            speed: t('feature_ytKey_speed_name', '< and >: slower and faster'),
-            nextPrevious: t('feature_ytKey_nextPrevious_name', 'Shift+N and Shift+P: next and previous video'),
-            slash: t('feature_ytKey_slash_name', '/: jump to the search box')
+            space: t('ytKeyRow_space', 'Space: play and pause'),
+            k: t('ytKeyRow_k', 'K: play and pause'),
+            j: t('ytKeyRow_j', 'J: back 10 seconds'),
+            l: t('ytKeyRow_l', 'L: forward 10 seconds'),
+            seekArrows: t('ytKeyRow_seekArrows', 'Left and right arrows: back and forward 5 seconds'),
+            volumeArrows: t('ytKeyRow_volumeArrows', 'Up and down arrows: volume'),
+            m: t('ytKeyRow_m', 'M: mute'),
+            f: t('ytKeyRow_f', 'F: full screen'),
+            t: t('ytKeyRow_t', 'T: theater mode'),
+            i: t('ytKeyRow_i', 'I: miniplayer'),
+            c: t('ytKeyRow_c', 'C: captions'),
+            digits: t('ytKeyRow_digits', '0 to 9: jump to a point in the video'),
+            homeEnd: t('ytKeyRow_homeEnd', 'Home and End: start and end of the video'),
+            frames: t('ytKeyRow_frames', 'Comma and period: one frame back or forward'),
+            speed: t('ytKeyRow_speed', '< and >: slower and faster'),
+            nextPrevious: t('ytKeyRow_nextPrevious', 'Shift+N and Shift+P: next and previous video'),
+            slash: t('ytKeyRow_slash', '/: jump to the search box')
         };
         const parent = {
             // A literal id, so the settings reference can find this copy.

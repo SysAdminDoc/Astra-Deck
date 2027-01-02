@@ -33,7 +33,7 @@
         return {
             id: 'stickyChat',
             name: t('feature_stickyChat_name', 'Sticky Live Chat'),
-            description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity'),
+            description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity.'),
             group: 'Live Chat',
             icon: 'message-circle',
             _styleEl: null,

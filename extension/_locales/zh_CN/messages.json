@@ -2719,55 +2719,55 @@
   "feature_youtubeKeysOff_desc": {
     "message": "选择 YouTube 播放器的哪些按键不起作用，这样误按按键也不会让视频暂停、静音或跳转。在搜索、评论和聊天中打字照常可用。"
   },
-  "feature_ytKey_space_name": {
+  "ytKeyRow_space": {
     "message": "空格：播放和暂停"
   },
-  "feature_ytKey_k_name": {
+  "ytKeyRow_k": {
     "message": "K：播放和暂停"
   },
-  "feature_ytKey_j_name": {
+  "ytKeyRow_j": {
     "message": "J：后退 10 秒"
   },
-  "feature_ytKey_l_name": {
+  "ytKeyRow_l": {
     "message": "L：前进 10 秒"
   },
-  "feature_ytKey_seekArrows_name": {
+  "ytKeyRow_seekArrows": {
     "message": "左右方向键：后退和前进 5 秒"
   },
-  "feature_ytKey_volumeArrows_name": {
+  "ytKeyRow_volumeArrows": {
     "message": "上下方向键：音量"
   },
-  "feature_ytKey_m_name": {
+  "ytKeyRow_m": {
     "message": "M：静音"
   },
-  "feature_ytKey_f_name": {
+  "ytKeyRow_f": {
     "message": "F：全屏"
   },
-  "feature_ytKey_t_name": {
+  "ytKeyRow_t": {
     "message": "T：影院模式"
   },
-  "feature_ytKey_i_name": {
+  "ytKeyRow_i": {
     "message": "I：迷你播放器"
   },
-  "feature_ytKey_c_name": {
+  "ytKeyRow_c": {
     "message": "C：字幕"
   },
-  "feature_ytKey_digits_name": {
+  "ytKeyRow_digits": {
     "message": "0 到 9：跳到视频中的某个位置"
   },
-  "feature_ytKey_homeEnd_name": {
+  "ytKeyRow_homeEnd": {
     "message": "Home 和 End：视频开头和结尾"
   },
-  "feature_ytKey_frames_name": {
+  "ytKeyRow_frames": {
     "message": "逗号和句号：后退或前进一帧"
   },
-  "feature_ytKey_speed_name": {
+  "ytKeyRow_speed": {
     "message": "< 和 >：变慢和变快"
   },
-  "feature_ytKey_nextPrevious_name": {
+  "ytKeyRow_nextPrevious": {
     "message": "Shift+N 和 Shift+P：下一个和上一个视频"
   },
-  "feature_ytKey_slash_name": {
+  "ytKeyRow_slash": {
     "message": "/：跳到搜索框"
   },
   "feature_autoMaxResolution_search": {

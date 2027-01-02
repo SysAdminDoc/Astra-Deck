@@ -2719,55 +2719,55 @@
   "feature_youtubeKeysOff_desc": {
     "message": "Выберите, какие клавиши плеера YouTube ничего не делают, чтобы случайное нажатие не ставило видео на паузу, не выключало звук и не перематывало его. Ввод в поиске, комментариях и чате работает как раньше."
   },
-  "feature_ytKey_space_name": {
+  "ytKeyRow_space": {
     "message": "Пробел: воспроизведение и пауза"
   },
-  "feature_ytKey_k_name": {
+  "ytKeyRow_k": {
     "message": "K: воспроизведение и пауза"
   },
-  "feature_ytKey_j_name": {
+  "ytKeyRow_j": {
     "message": "J: назад на 10 секунд"
   },
-  "feature_ytKey_l_name": {
+  "ytKeyRow_l": {
     "message": "L: вперёд на 10 секунд"
   },
-  "feature_ytKey_seekArrows_name": {
+  "ytKeyRow_seekArrows": {
     "message": "Стрелки влево и вправо: назад и вперёд на 5 секунд"
   },
-  "feature_ytKey_volumeArrows_name": {
+  "ytKeyRow_volumeArrows": {
     "message": "Стрелки вверх и вниз: громкость"
   },
-  "feature_ytKey_m_name": {
+  "ytKeyRow_m": {
     "message": "M: выключить звук"
   },
-  "feature_ytKey_f_name": {
+  "ytKeyRow_f": {
     "message": "F: полноэкранный режим"
   },
-  "feature_ytKey_t_name": {
+  "ytKeyRow_t": {
     "message": "T: широкоэкранный режим"
   },
-  "feature_ytKey_i_name": {
+  "ytKeyRow_i": {
     "message": "I: мини-проигрыватель"
   },
-  "feature_ytKey_c_name": {
+  "ytKeyRow_c": {
     "message": "C: субтитры"
   },
-  "feature_ytKey_digits_name": {
+  "ytKeyRow_digits": {
     "message": "От 0 до 9: перейти к месту в видео"
   },
-  "feature_ytKey_homeEnd_name": {
+  "ytKeyRow_homeEnd": {
     "message": "Home и End: начало и конец видео"
   },
-  "feature_ytKey_frames_name": {
+  "ytKeyRow_frames": {
     "message": "Запятая и точка: кадр назад или вперёд"
   },
-  "feature_ytKey_speed_name": {
+  "ytKeyRow_speed": {
     "message": "< и >: медленнее и быстрее"
   },
-  "feature_ytKey_nextPrevious_name": {
+  "ytKeyRow_nextPrevious": {
     "message": "Shift+N и Shift+P: следующее и предыдущее видео"
   },
-  "feature_ytKey_slash_name": {
+  "ytKeyRow_slash": {
     "message": "/: перейти к строке поиска"
   },
   "feature_autoMaxResolution_search": {

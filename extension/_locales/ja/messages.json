@@ -2719,55 +2719,55 @@
   "feature_youtubeKeysOff_desc": {
     "message": "YouTube プレーヤーのキーのうち、押しても何もしないものを選びます。うっかりキーを押しても、動画が一時停止、ミュート、スキップされません。検索、コメント、チャットへの入力はこれまでどおり使えます。"
   },
-  "feature_ytKey_space_name": {
+  "ytKeyRow_space": {
     "message": "スペース: 再生と一時停止"
   },
-  "feature_ytKey_k_name": {
+  "ytKeyRow_k": {
     "message": "K: 再生と一時停止"
   },
-  "feature_ytKey_j_name": {
+  "ytKeyRow_j": {
     "message": "J: 10 秒戻る"
   },
-  "feature_ytKey_l_name": {
+  "ytKeyRow_l": {
     "message": "L: 10 秒進む"
   },
-  "feature_ytKey_seekArrows_name": {
+  "ytKeyRow_seekArrows": {
     "message": "左右の矢印キー: 5 秒戻る・進む"
   },
-  "feature_ytKey_volumeArrows_name": {
+  "ytKeyRow_volumeArrows": {
     "message": "上下の矢印キー: 音量"
   },
-  "feature_ytKey_m_name": {
+  "ytKeyRow_m": {
     "message": "M: ミュート"
   },
-  "feature_ytKey_f_name": {
+  "ytKeyRow_f": {
     "message": "F: 全画面"
   },
-  "feature_ytKey_t_name": {
+  "ytKeyRow_t": {
     "message": "T: シアターモード"
   },
-  "feature_ytKey_i_name": {
+  "ytKeyRow_i": {
     "message": "I: ミニプレーヤー"
   },
-  "feature_ytKey_c_name": {
+  "ytKeyRow_c": {
     "message": "C: 字幕"
   },
-  "feature_ytKey_digits_name": {
+  "ytKeyRow_digits": {
     "message": "0〜9: 動画の途中へ移動"
   },
-  "feature_ytKey_homeEnd_name": {
+  "ytKeyRow_homeEnd": {
     "message": "Home と End: 動画の最初と最後"
   },
-  "feature_ytKey_frames_name": {
+  "ytKeyRow_frames": {
     "message": "カンマとピリオド: 1 フレーム戻る・進む"
   },
-  "feature_ytKey_speed_name": {
+  "ytKeyRow_speed": {
     "message": "< と >: 遅く・速く"
   },
-  "feature_ytKey_nextPrevious_name": {
+  "ytKeyRow_nextPrevious": {
     "message": "Shift+N と Shift+P: 次の動画と前の動画"
   },
-  "feature_ytKey_slash_name": {
+  "ytKeyRow_slash": {
     "message": "/: 検索ボックスへ移動"
   },
   "feature_autoMaxResolution_search": {

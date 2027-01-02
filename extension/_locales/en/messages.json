@@ -2730,55 +2730,55 @@
   "feature_youtubeKeysOff_desc": {
     "message": "Pick which of YouTube’s own player keys do nothing, so a stray key press can’t pause, mute or skip the video. Typing in search, comments and chat works as before."
   },
-  "feature_ytKey_space_name": {
+  "ytKeyRow_space": {
     "message": "Space: play and pause"
   },
-  "feature_ytKey_k_name": {
+  "ytKeyRow_k": {
     "message": "K: play and pause"
   },
-  "feature_ytKey_j_name": {
+  "ytKeyRow_j": {
     "message": "J: back 10 seconds"
   },
-  "feature_ytKey_l_name": {
+  "ytKeyRow_l": {
     "message": "L: forward 10 seconds"
   },
-  "feature_ytKey_seekArrows_name": {
+  "ytKeyRow_seekArrows": {
     "message": "Left and right arrows: back and forward 5 seconds"
   },
-  "feature_ytKey_volumeArrows_name": {
+  "ytKeyRow_volumeArrows": {
     "message": "Up and down arrows: volume"
   },
-  "feature_ytKey_m_name": {
+  "ytKeyRow_m": {
     "message": "M: mute"
   },
-  "feature_ytKey_f_name": {
+  "ytKeyRow_f": {
     "message": "F: full screen"
   },
-  "feature_ytKey_t_name": {
+  "ytKeyRow_t": {
     "message": "T: theater mode"
   },
-  "feature_ytKey_i_name": {
+  "ytKeyRow_i": {
     "message": "I: miniplayer"
   },
-  "feature_ytKey_c_name": {
+  "ytKeyRow_c": {
     "message": "C: captions"
   },
-  "feature_ytKey_digits_name": {
+  "ytKeyRow_digits": {
     "message": "0 to 9: jump to a point in the video"
   },
-  "feature_ytKey_homeEnd_name": {
+  "ytKeyRow_homeEnd": {
     "message": "Home and End: start and end of the video"
   },
-  "feature_ytKey_frames_name": {
+  "ytKeyRow_frames": {
     "message": "Comma and period: one frame back or forward"
   },
-  "feature_ytKey_speed_name": {
+  "ytKeyRow_speed": {
     "message": "< and >: slower and faster"
   },
-  "feature_ytKey_nextPrevious_name": {
+  "ytKeyRow_nextPrevious": {
     "message": "Shift+N and Shift+P: next and previous video"
   },
-  "feature_ytKey_slash_name": {
+  "ytKeyRow_slash": {
     "message": "/: jump to the search box"
   },
   "feature_autoMaxResolution_search": {
@@ -5518,7 +5518,7 @@
     "message": "save my settings, switch settings, several setups, backup"
   },
   "feature_shareMenuCleaner_desc": {
-    "message": "Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube's redirect page"
+    "message": "Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube's redirect page."
   },
   "feature_shareMenuCleaner_name": {
     "message": "Clean Share Menu"
@@ -5707,7 +5707,7 @@
     "message": "Square Search Bar"
   },
   "feature_stickyChat_desc": {
-    "message": "Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity"
+    "message": "Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity."
   },
   "feature_stickyChat_name": {
     "message": "Sticky Live Chat"

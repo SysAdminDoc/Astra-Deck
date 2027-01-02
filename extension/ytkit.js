@@ -19517,7 +19517,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         }), {
             id: 'stickyChat',
             name: t('feature_stickyChat_name', 'Sticky Live Chat'),
-            description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity'),
+            description: t('feature_stickyChat_desc', 'Keeps the live chat panel pinned at the top of the sidebar when scrolling. In fullscreen, chat floats over the video, where you can drag it and set its opacity.'),
             group: 'Live Chat',
             icon: 'message-circle'
         }),
@@ -24328,7 +24328,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         {
             id: 'shareMenuCleaner',
             name: t('feature_shareMenuCleaner_name', 'Clean Share Menu'),
-            description: t('feature_shareMenuCleaner_desc', 'Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube\'s redirect page'),
+            description: t('feature_shareMenuCleaner_desc', 'Removes social media buttons from the share dialog, leaving only the URL copy option. Links in descriptions and comments go straight to their site instead of through YouTube\'s redirect page.'),
             group: 'Watch Page',
             icon: 'share-2',
             _styleEl: null,

@@ -2719,55 +2719,55 @@
   "feature_youtubeKeysOff_desc": {
     "message": "Wähle, welche Player-Tasten von YouTube nichts tun, damit ein versehentlicher Tastendruck das Video nicht anhält, stummschaltet oder überspringt. Tippen in Suche, Kommentaren und Chat funktioniert wie bisher."
   },
-  "feature_ytKey_space_name": {
+  "ytKeyRow_space": {
     "message": "Leertaste: Wiedergabe und Pause"
   },
-  "feature_ytKey_k_name": {
+  "ytKeyRow_k": {
     "message": "K: Wiedergabe und Pause"
   },
-  "feature_ytKey_j_name": {
+  "ytKeyRow_j": {
     "message": "J: 10 Sekunden zurück"
   },
-  "feature_ytKey_l_name": {
+  "ytKeyRow_l": {
     "message": "L: 10 Sekunden vor"
   },
-  "feature_ytKey_seekArrows_name": {
+  "ytKeyRow_seekArrows": {
     "message": "Pfeil links und rechts: 5 Sekunden zurück und vor"
   },
-  "feature_ytKey_volumeArrows_name": {
+  "ytKeyRow_volumeArrows": {
     "message": "Pfeil hoch und runter: Lautstärke"
   },
-  "feature_ytKey_m_name": {
+  "ytKeyRow_m": {
     "message": "M: Stummschalten"
   },
-  "feature_ytKey_f_name": {
+  "ytKeyRow_f": {
     "message": "F: Vollbild"
   },
-  "feature_ytKey_t_name": {
+  "ytKeyRow_t": {
     "message": "T: Kinomodus"
   },
-  "feature_ytKey_i_name": {
+  "ytKeyRow_i": {
     "message": "I: Miniplayer"
   },
-  "feature_ytKey_c_name": {
+  "ytKeyRow_c": {
     "message": "C: Untertitel"
   },
-  "feature_ytKey_digits_name": {
+  "ytKeyRow_digits": {
     "message": "0 bis 9: zu einer Stelle im Video springen"
   },
-  "feature_ytKey_homeEnd_name": {
+  "ytKeyRow_homeEnd": {
     "message": "Pos1 und Ende: Anfang und Ende des Videos"
   },
-  "feature_ytKey_frames_name": {
+  "ytKeyRow_frames": {
     "message": "Komma und Punkt: ein Bild zurück oder vor"
   },
-  "feature_ytKey_speed_name": {
+  "ytKeyRow_speed": {
     "message": "< und >: langsamer und schneller"
   },
-  "feature_ytKey_nextPrevious_name": {
+  "ytKeyRow_nextPrevious": {
     "message": "Umschalt+N und Umschalt+P: nächstes und vorheriges Video"
   },
-  "feature_ytKey_slash_name": {
+  "ytKeyRow_slash": {
     "message": "/: zum Suchfeld springen"
   },
   "feature_autoMaxResolution_search": {

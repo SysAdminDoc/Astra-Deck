@@ -2719,55 +2719,55 @@
   "feature_youtubeKeysOff_desc": {
     "message": "Choisissez quelles touches du lecteur YouTube ne font rien, pour qu'une touche pressée par erreur ne mette pas la vidéo en pause, ne coupe pas le son et ne la fasse pas avancer. La saisie dans la recherche, les commentaires et le chat fonctionne comme avant."
   },
-  "feature_ytKey_space_name": {
+  "ytKeyRow_space": {
     "message": "Espace : lecture et pause"
   },
-  "feature_ytKey_k_name": {
+  "ytKeyRow_k": {
     "message": "K : lecture et pause"
   },
-  "feature_ytKey_j_name": {
+  "ytKeyRow_j": {
     "message": "J : reculer de 10 secondes"
   },
-  "feature_ytKey_l_name": {
+  "ytKeyRow_l": {
     "message": "L : avancer de 10 secondes"
   },
-  "feature_ytKey_seekArrows_name": {
+  "ytKeyRow_seekArrows": {
     "message": "Flèches gauche et droite : reculer et avancer de 5 secondes"
   },
-  "feature_ytKey_volumeArrows_name": {
+  "ytKeyRow_volumeArrows": {
     "message": "Flèches haut et bas : volume"
   },
-  "feature_ytKey_m_name": {
+  "ytKeyRow_m": {
     "message": "M : couper le son"
   },
-  "feature_ytKey_f_name": {
+  "ytKeyRow_f": {
     "message": "F : plein écran"
   },
-  "feature_ytKey_t_name": {
+  "ytKeyRow_t": {
     "message": "T : mode cinéma"
   },
-  "feature_ytKey_i_name": {
+  "ytKeyRow_i": {
     "message": "I : mini-lecteur"
   },
-  "feature_ytKey_c_name": {
+  "ytKeyRow_c": {
     "message": "C : sous-titres"
   },
-  "feature_ytKey_digits_name": {
+  "ytKeyRow_digits": {
     "message": "0 à 9 : aller à un point de la vidéo"
   },
-  "feature_ytKey_homeEnd_name": {
+  "ytKeyRow_homeEnd": {
     "message": "Début et Fin : début et fin de la vidéo"
   },
-  "feature_ytKey_frames_name": {
+  "ytKeyRow_frames": {
     "message": "Virgule et point : une image en arrière ou en avant"
   },
-  "feature_ytKey_speed_name": {
+  "ytKeyRow_speed": {
     "message": "< et > : plus lent et plus rapide"
   },
-  "feature_ytKey_nextPrevious_name": {
+  "ytKeyRow_nextPrevious": {
     "message": "Maj+N et Maj+P : vidéo suivante et précédente"
   },
-  "feature_ytKey_slash_name": {
+  "ytKeyRow_slash": {
     "message": "/ : aller à la barre de recherche"
   },
   "feature_autoMaxResolution_search": {
