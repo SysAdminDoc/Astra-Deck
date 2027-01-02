@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.130.0] (2027-01-01)
+
 ### Added
 
 - Describe the Paused Frame adds a Describe button to the player for viewers who are blind or have low vision. Press it and the video pauses, then Chrome's built-in AI describes what's on screen (people, what's happening, the setting and any text, quoted). The description shows under the player and your screen reader reads it out without moving focus. You can ask one question about the same frame, and pressing Describe again starts fresh. The frame never leaves your computer, and the button only shows up where the browser's built-in AI can take pictures. It's off until you turn it on.
