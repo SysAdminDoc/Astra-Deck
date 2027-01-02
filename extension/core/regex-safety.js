@@ -29,10 +29,31 @@
         // the open-ended quantifier count. The nesting scan below only sees
         // groups quantified THEMSELVES, so count across the whole pattern.
         // Four yields ~O(n^4), tolerable under the 200-char cap.
+        // A backreference (\1, \k<name>) re-matches whatever its group took,
+        // so it adds the group's length and the comparison as two more open
+        // ends: `(.+)\1$` is cubic. Repeating one, as in `(.+)\1+$`, spent
+        // about 450 ms on 2,000 characters, so a quantified backreference is
+        // refused outright.
         let openEndedQuantifiers = 0;
         for (let qi = 0; qi < pattern.length; qi += 1) {
             const qc = pattern[qi];
-            if (qc === '\\') { qi += 1; continue; }
+            if (qc === '\\') {
+                const escaped = pattern[qi + 1];
+                let end = -1;
+                if (escaped >= '1' && escaped <= '9') {
+                    end = qi + 2;
+                    while (end < pattern.length && pattern[end] >= '0' && pattern[end] <= '9') end += 1;
+                } else if (escaped === 'k' && pattern[qi + 2] === '<') {
+                    const close = pattern.indexOf('>', qi + 3);
+                    if (close !== -1) end = close + 1;
+                }
+                if (end === -1) { qi += 1; continue; }
+                const after = pattern[end];
+                if (after === '+' || after === '*' || /^\{\d+,\}/.test(pattern.slice(end))) return true;
+                openEndedQuantifiers += 2;
+                qi = end - 1;
+                continue;
+            }
             if (qc === '[') {
                 while (qi < pattern.length && pattern[qi] !== ']') {
                     if (pattern[qi] === '\\') qi += 1;

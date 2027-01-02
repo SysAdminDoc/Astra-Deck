@@ -15,6 +15,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Fixed
 
 - In the userscript, the chat bot filter hid anyone whose name merely contained "bot", Abbott included. It goes by the same whole-word check as the extension now.
+- A regex filter that repeats a backreference, like `(.+)\1+$`, could spend half a second on one long comment or chat message. Filters shaped like that are refused when you enter them, and a backreference counts toward the existing limit on open-ended repeats.
 
 ## [4.123.0] (2027-01-01)
 

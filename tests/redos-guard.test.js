@@ -75,6 +75,19 @@ test('the shared guard still accepts filters people actually write', () => {
     }
 });
 
+test('the guard counts backreferences and refuses a repeated one', () => {
+    // Each of these passed the guard and spent 450 to 500 ms of CPU on 2,000
+    // characters. A chat message or comment can be that long.
+    const hasUnsafeRegexQuantifiers = loadGuard();
+    for (const pattern of ['(.+)\\1+$', '(a+)\\1+b', '(.*)\\1*x', '(?<w>.+)\\k<w>+$', '(.+)\\1{2,}$', '(.+)\\1\\1$']) {
+        assert.equal(hasUnsafeRegexQuantifiers(pattern), true, `${pattern} must be refused`);
+    }
+    // A repeated-word rule and a bounded repeat stay usable.
+    for (const pattern of ['(\\w+) \\1', '(ab)\\1{2}', '\\d{4}']) {
+        assert.equal(hasUnsafeRegexQuantifiers(pattern), false, `${pattern} must keep working`);
+    }
+});
+
 test('the guard bounds pattern length as well as shape', () => {
     const hasUnsafeRegexQuantifiers = loadGuard();
     assert.equal(hasUnsafeRegexQuantifiers('a'.repeat(200)), false);
