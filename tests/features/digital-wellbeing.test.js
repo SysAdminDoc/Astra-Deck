@@ -781,6 +781,8 @@ function blackScreenChecks(t, env, feature, settings, styles) {
 
     const css = styles[0].css;
     assert.match(css, /\[data-phase="black"\] \.ytkit-wellbeing-card \{ visibility: hidden; \}/);
+    assert.match(css, /\.ytkit-wellbeing-overlay\[data-phase="card"\] \{ animation: none; \}/,
+        'the overlay does not fade in again from clear when the card shows');
     const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
     assert.match(reduced, /\.ytkit-wellbeing-overlay\[data-phase="black"\],[\s\S]*?\{ animation: none; \}/);
 }

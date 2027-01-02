@@ -630,6 +630,9 @@
                     .ytkit-wellbeing-overlay[data-phase] { background: #000; }
                     .ytkit-wellbeing-overlay[data-phase="black"] { animation: ytkit-wb-black 1500ms ease-in; }
                     .ytkit-wellbeing-overlay[data-phase="black"] .ytkit-wellbeing-card { visibility: hidden; }
+                    /* The overlay keeps its black, so only the card fades in. Going
+                       back to the overlay's own fade would restart it at 0 opacity. */
+                    .ytkit-wellbeing-overlay[data-phase="card"] { animation: none; }
                     .ytkit-wellbeing-overlay[data-phase="card"] .ytkit-wellbeing-card { animation: ytkit-wb-fade 220ms ease-out; }
                     @keyframes ytkit-wb-black { from { background-color: rgba(0,0,0,0); } to { background-color: #000; } }
                     .ytkit-wellbeing-card {
