@@ -9,6 +9,12 @@
     const PREMIUM_ATTRIBUTE = 'data-ytkit-livechat-premium';
     const RUNTIME_ATTRIBUTE = 'data-ytkit-live-chat-runtime';
     const HIGHLIGHT_ATTRIBUTE = 'data-ytkit-chat-highlight';
+    // Read by core/live-chat-light.js in the page world, which caps the rows
+    // YouTube's list keeps and batches new ones.
+    const LIGHT_ATTRIBUTE = 'data-ytkit-chat-light';
+    const TICKER_ITEMS_SELECTOR = 'yt-live-chat-ticker-renderer #items > *';
+    const TICKER_BACKGROUND = '--ytkit-ticker-bg';
+    const TICKER_REPAINT_MS = 1000;
     const CHAT_FEATURE_IDS = Object.freeze([
         'hideLiveChatEngagement',
         'premiumLiveChat',
@@ -17,7 +23,8 @@
         'chatKeywordFilter',
         'chatHighlightRules',
         'chatMembersOnly',
-        'defaultToLiveChat'
+        'defaultToLiveChat',
+        'lightLiveChat'
     ]);
     // The chat's Top chat / Live chat menu. Its entries carry no stable
     // names, so the order is the handle: Top first, Live second, in every
@@ -74,6 +81,7 @@
         chatHighlightRules: '',
         chatMembersOnly: false,
         defaultToLiveChat: false,
+        lightLiveChat: false,
         safeStoreProfile: true,
         githubFullProfile: false
     });
@@ -135,6 +143,21 @@
         }
     `;
 
+    // Lighter Live Chat. Rows out of view skip layout and paint. The Super
+    // Chat ticker's color bar is rebuilt by YouTube on every animation frame,
+    // so the bar YouTube draws is blanked and the runtime hands its color to
+    // the item once a second instead, after YouTube Live CPU Tamer by knoa
+    // (https://greasyfork.org/scripts/396532).
+    const LIGHT_CSS = `
+        yt-live-chat-item-list-renderer #items > * {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 40px;
+        }
+        ${TICKER_ITEMS_SELECTOR} #container {
+            background: var(${TICKER_BACKGROUND}, none) !important;
+        }
+    `;
+
     function createLiveChatRuntime(options = {}) {
         const scope = options.scope || globalThis;
         const doc = options.document || scope.document;
@@ -178,6 +201,7 @@
         let pageHideListener = null;
         let scanQueued = false;
         let reactionController = null;
+        let tickerTimer = null;
         // Live chat is picked once per chat load, so switching back to Top
         // chat by hand sticks.
         let liveViewSettled = false;
@@ -318,6 +342,35 @@
                 else message.removeAttribute?.(HIGHLIGHT_ATTRIBUTE);
                 message.dataset.ytkitChatFilterSignature = signature;
             });
+        }
+
+        // Hands each ticker item the color bar YouTube last drew for it. A
+        // new item gets its color on the next scan; the rest wait for the
+        // once-a-second pass.
+        function paintTickers(all) {
+            doc.querySelectorAll(TICKER_ITEMS_SELECTOR).forEach((item) => {
+                if (!all && item.style.getPropertyValue(TICKER_BACKGROUND)) return;
+                const background = item.querySelector?.('#container')?.style?.background || '';
+                if (background) item.style.setProperty(TICKER_BACKGROUND, background);
+            });
+        }
+
+        function restoreTickers() {
+            doc.querySelectorAll(TICKER_ITEMS_SELECTOR).forEach((item) => {
+                item.style.removeProperty(TICKER_BACKGROUND);
+            });
+        }
+
+        function syncLightChat() {
+            const on = settings.lightLiveChat === true;
+            doc.documentElement?.toggleAttribute?.(LIGHT_ATTRIBUTE, on);
+            if (on && !tickerTimer) {
+                tickerTimer = win.setInterval(() => paintTickers(true), TICKER_REPAINT_MS);
+            } else if (!on && tickerTimer) {
+                win.clearInterval(tickerTimer);
+                tickerTimer = null;
+            }
+            if (!on) restoreTickers();
         }
 
         function createReactionController() {
@@ -623,6 +676,7 @@
             setStyle('hiddenChatElementsManager', selectors, Boolean(selectors), false);
             const highlighting = Boolean(chatRules?.compileSettings(settings).highlight.length);
             setStyle('chatHighlightRules', chatRules?.HIGHLIGHT_CSS || '', highlighting, true);
+            setStyle('lightLiveChat', LIGHT_CSS, settings.lightLiveChat === true);
         }
 
         async function syncReactionController() {
@@ -666,6 +720,7 @@
             scanEngagement();
             scanPremiumMessages();
             scanMessageFilters();
+            if (settings.lightLiveChat === true) paintTickers(false);
         }
 
         function queueScan() {
@@ -682,6 +737,7 @@
             restorePremiumMessages();
             restoreFilteredMessages();
             applyStyles();
+            syncLightChat();
             await syncReactionController();
             scan();
         }
@@ -732,11 +788,15 @@
             pageHideListener = null;
             reactionController?.destroy();
             reactionController = null;
+            if (tickerTimer) win.clearInterval(tickerTimer);
+            tickerTimer = null;
             restoreEngagementNodes();
             restorePremiumMessages();
             restoreFilteredMessages();
-            ['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules']
+            restoreTickers();
+            ['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules', 'lightLiveChat']
                 .forEach((id) => setStyle(id, '', false));
+            doc.documentElement?.removeAttribute?.(LIGHT_ATTRIBUTE);
             doc.documentElement?.removeAttribute?.(PREMIUM_ATTRIBUTE);
             doc.documentElement?.removeAttribute?.(RUNTIME_ATTRIBUTE);
         }

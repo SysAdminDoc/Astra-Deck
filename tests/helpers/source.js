@@ -58,6 +58,9 @@ function userscriptModulePaths(runtime = sources.userscript) {
     if (paths.has(build.mainWorldModule)) {
         for (const file of build.modules.mainWorld || []) paths.add(file);
     }
+    if (paths.has(build.liveChatMainWorldModule)) {
+        for (const file of build.modules.liveChatMainWorld || []) paths.add(file);
+    }
     return paths;
 }
 

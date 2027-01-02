@@ -304,3 +304,53 @@ test('the chat frame switches a stream from Top chat to Live chat once per load'
     assert.deepEqual(clicks, ['live']);
     runtime.destroy();
 });
+
+test('Lighter Live Chat marks the frame for the page world and repaints the ticker once a second', async () => {
+    const { fakeTreeDocument, fakeNode } = require('../helpers/monolith');
+    const { createLiveChatRuntime } = require('../../extension/features/live-chat/index.js');
+    const bar = fakeNode({ tag: 'div' });
+    bar.style.setProperty('background', 'linear-gradient(90deg, red, red 40%, blue 40%, blue)');
+    const item = fakeNode({ tag: 'yt-live-chat-ticker-paid-message-item-renderer' });
+    item.querySelector = (selector) => (selector === '#container' ? bar : null);
+    const doc = fakeTreeDocument((selector) => (selector === 'yt-live-chat-ticker-renderer #items > *' ? [item] : null));
+    const intervals = [];
+    let onMutation = null;
+    const win = {
+        location: { pathname: '/live_chat' },
+        MutationObserver: class { constructor(fn) { onMutation = fn; } observe() {} disconnect() {} },
+        requestAnimationFrame: (fn) => fn(),
+        setInterval: (fn, ms) => intervals.push({ fn, ms, cleared: false }),
+        clearInterval: (id) => { intervals[id - 1].cleared = true; },
+        addEventListener() {},
+        removeEventListener() {}
+    };
+    const styles = new Map();
+    const runtime = createLiveChatRuntime({
+        document: doc,
+        window: win,
+        browser: { storage: { local: { get: async () => ({ ytSuiteSettings: { lightLiveChat: true } }) }, onChanged: { addListener() {}, removeListener() {} } } },
+        core: {},
+        schemaApi: {},
+        injectStyle: (css, id) => { styles.set(id, css); return fakeNode(); }
+    });
+    await runtime.start();
+    assert.equal(doc.documentElement.hasAttribute('data-ytkit-chat-light'), true, 'core/live-chat-light.js reads this in the page world');
+    assert.match(styles.get('lightLiveChat') || '', /content-visibility: auto/);
+    assert.match(styles.get('lightLiveChat') || '', /#container \{\s*background: var\(--ytkit-ticker-bg, none\) !important/);
+    assert.equal(item.style.getPropertyValue('--ytkit-ticker-bg'), 'linear-gradient(90deg, red, red 40%, blue 40%, blue)');
+
+    // YouTube redraws the bar every frame. The item keeps the color it has
+    // through chat scans and picks up the new one on the once-a-second pass.
+    bar.style.setProperty('background', 'linear-gradient(90deg, red, red 30%, blue 30%, blue)');
+    onMutation();
+    assert.equal(item.style.getPropertyValue('--ytkit-ticker-bg'), 'linear-gradient(90deg, red, red 40%, blue 40%, blue)');
+    assert.equal(intervals.length, 1);
+    assert.equal(intervals[0].ms, 1000);
+    intervals[0].fn();
+    assert.equal(item.style.getPropertyValue('--ytkit-ticker-bg'), 'linear-gradient(90deg, red, red 30%, blue 30%, blue)');
+
+    runtime.destroy();
+    assert.equal(doc.documentElement.hasAttribute('data-ytkit-chat-light'), false);
+    assert.equal(item.style.getPropertyValue('--ytkit-ticker-bg'), '');
+    assert.equal(intervals[0].cleared, true);
+});

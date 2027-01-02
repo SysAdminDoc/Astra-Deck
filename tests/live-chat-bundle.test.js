@@ -475,7 +475,8 @@ test('live-chat module declares the complete scoped feature set', () => {
         'chatKeywordFilter',
         'chatHighlightRules',
         'chatMembersOnly',
-        'defaultToLiveChat'
+        'defaultToLiveChat',
+        'lightLiveChat'
     ]);
 });
 

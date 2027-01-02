@@ -3148,6 +3148,12 @@
   "feature_chatMembersOnly_desc": {
     "message": "只显示频道会员、管理员和所有者的聊天消息。超级留言、贴纸和会员动态会保留。没有会员的聊天里什么都不会显示。"
   },
+  "feature_lightLiveChat_name": {
+    "message": "轻量直播聊天"
+  },
+  "feature_lightLiveChat_desc": {
+    "message": "适合长时间直播。聊天只保留最新的 100 条消息，而不是 250 条，新消息每秒分两批加入。超级留言滚动条每秒只重绘一次颜色，而不是每一帧都重绘。"
+  },
   "feature_chatStyleComments_desc": {
     "message": "让评论的布局更清爽。置顶评论、创作者的爱心、回复和 YouTube 自带按钮都会保留。"
   },

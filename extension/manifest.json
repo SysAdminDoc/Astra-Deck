@@ -344,6 +344,22 @@
       "all_frames": true,
       "run_at": "document_idle",
       "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://*.youtube.com/live_chat*"
+      ],
+      "exclude_matches": [
+        "https://m.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://studio.youtube.com/*"
+      ],
+      "js": [
+        "core/live-chat-light.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "world": "MAIN"
     }
   ],
   "web_accessible_resources": [

@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.133.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `583` entries across `18` categories |
-| Runtime graph | `160` modules, including `65` peeled feature modules and `376` declared feature IDs |
+| Settings schema | `584` entries across `18` categories |
+| Runtime graph | `160` modules, including `65` peeled feature modules and `377` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -244,7 +244,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 
 SponsorBlock and DeArrow use [SponsorBlock API/database data](https://sponsor.ajay.app/) licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Astra may reformat titles and draw the segments on the progress bar. Those changes are Astra's own, and SponsorBlock doesn't endorse them. Dislike estimates come from [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
-Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. Hide Shorts Remix Button follows [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798) by Ricardo Moura. Load Subtitle File follows [YouTube Local Subtitles](https://greasyfork.org/scripts/579408) by FaQxD. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq. Turn Off YouTube's Keys follows [Youtube Keystrokes Blocker](https://github.com/Life-Experimentalist/Youtube-Keystrokes-Blocker) by Life Experimentalist. Caption Study Mode follows the per-line pausing in [asbplayer](https://github.com/killergerbah/asbplayer) by killergerbah and in Language Reactor, and Study Cards from Captions follows [youtube2Anki](https://github.com/dobladov/youtube2Anki) by dobladov. Chat Filter Rules by role and kind of message follow [YtcFilter](https://github.com/LiveTL/LiveTL) by the LiveTL team, and Chat Highlight Rules follow the highlighted keywords and users in [BetterTTV](https://betterttv.com).
+Several features started as ideas from userscripts on Greasy Fork. Comment Timestamps on the Progress Bar follows [YouTube Comment Timestamps](https://greasyfork.org/scripts/613069) by shuriken48 and [Ricardo Moura's progress bar markers](https://greasyfork.org/scripts/611911). Open Streams on Live Chat follows [YouTube - Default To Live Chat](https://greasyfork.org/scripts/604260) by EndzE. Speed Through Silence follows [YouTubeTempo](https://greasyfork.org/scripts/542866) by Hasan Beder, and Vocal Remover follows [Youtube HTML5 Karaoke](https://greasyfork.org/scripts/423603) by heyqule. Hide Shorts Remix Button follows [YouTube Hide Shorts Remix](https://greasyfork.org/scripts/612798) by Ricardo Moura. Load Subtitle File follows [YouTube Local Subtitles](https://greasyfork.org/scripts/579408) by FaQxD. The in-place Shorts redirect follows [YouTube Shorts to Watch](https://greasyfork.org/scripts/610137) by csjune and [Redirect YouTube Shorts](https://greasyfork.org/scripts/538083) by fznhq. Turn Off YouTube's Keys follows [Youtube Keystrokes Blocker](https://github.com/Life-Experimentalist/Youtube-Keystrokes-Blocker) by Life Experimentalist. Caption Study Mode follows the per-line pausing in [asbplayer](https://github.com/killergerbah/asbplayer) by killergerbah and in Language Reactor, and Study Cards from Captions follows [youtube2Anki](https://github.com/dobladov/youtube2Anki) by dobladov. Chat Filter Rules by role and kind of message follow [YtcFilter](https://github.com/LiveTL/LiveTL) by the LiveTL team, and Chat Highlight Rules follow the highlighted keywords and users in [BetterTTV](https://betterttv.com). Lighter Live Chat's slower Super Chat ticker follows [YouTube Live CPU Tamer](https://greasyfork.org/scripts/396532) by knoa, and its lighter chat for long streams was inspired by [HyperChat](https://livetl.app/hyperchat) by the LiveTL team.
 
 ## License
 
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 576 settings, with its default, the values it takes and which builds have it.
+Every one of the 577 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -738,7 +738,7 @@ Every one of the 576 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Live chat</strong>: 10 settings</summary>
+<summary><strong>Live chat</strong>: 11 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -752,6 +752,7 @@ Every one of the 576 settings, with its default, the values it takes and which b
 | <a id="setting-chatKeywordFilter"></a><strong>Chat Filter Rules</strong><br><code>chatKeywordFilter</code> | Hides chat messages that match a rule. Separate rules with commas or new lines. A word matches the message or the name, @name catches messages from someone or mentioning them, role: and type: pick people and kinds of message, and /pattern/i goes on its own line. | Default: Empty | Extension + userscript<br>Store-safe + GitHub-full<br>Live chat<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-chatHighlightRules"></a><strong>Chat Highlight Rules</strong><br><code>chatHighlightRules</code> | Marks chat messages that match a rule instead of hiding them. Put your own @handle here to spot replies to you. The rules are written the same way as Chat Filter Rules. | Default: Empty | Extension + userscript<br>Store-safe + GitHub-full<br>Live chat<br>Live apply<br>Since <code>v4.124.0</code> |
 | <a id="setting-chatMembersOnly"></a><strong>Members Only Chat</strong><br><code>chatMembersOnly</code> | Shows only chat messages from channel members, moderators and the owner. Super Chats, stickers and membership news stay. In a chat with no members, nothing shows. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Live chat<br>Live apply<br>Since <code>v4.124.0</code> |
+| <a id="setting-lightLiveChat"></a><strong>Lighter Live Chat</strong><br><code>lightLiveChat</code> | For long streams. Chat keeps its newest 100 messages instead of 250 and adds new ones in batches twice a second. The Super Chat ticker repaints its colors once a second instead of on every frame. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Live chat<br>Live apply + reversible teardown<br>Since <code>v4.134.0</code> |
 
 </details>
 

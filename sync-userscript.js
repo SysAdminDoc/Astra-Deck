@@ -41,6 +41,7 @@ const MAX_RECORD_BYTES = 2 * 1024 * 1024;
 const REGISTRY_GLOBAL = '__astraDeckUserscriptModules';
 const REGISTRY_LOCAL = '__astraDeckRegistry';
 const MAIN_WORLD_MODULE = '@main-world';
+const LIVE_CHAT_MAIN_WORLD_MODULE = '@live-chat-main-world';
 const LOCALE_RESOURCE_PREFIX = 'astra-locale-';
 const RUNTIME_ID = 'astra-deck-userscript';
 const MODULE_PARAMS = 'globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes';
@@ -734,14 +735,16 @@ function readBuildPlan(repoRoot = REPO_ROOT) {
     const manifest = JSON.parse(readText(repoRoot, 'extension/manifest.json'));
     const groups = manifest.content_scripts || [];
     const isLiveChatGroup = (group) => (group.matches || []).some((match) => match.includes('/live_chat'));
-    const mainGroup = groups.find((group) => group.world === 'MAIN');
+    const mainGroup = groups.find((group) => group.world === 'MAIN' && !isLiveChatGroup(group));
     const runtimeGroup = groups.find((group) => Array.isArray(group['x-ytkit-runtime-modules']));
     const isEarlyIsolatedGroup = (group) => group.world !== 'MAIN' && group.run_at === 'document_start' && !isLiveChatGroup(group);
     const startGroup = groups.find(isEarlyIsolatedGroup);
     // The early page-world switches (core/early-switches.js): ISOLATED,
     // document_start, after the MAIN group.
     const earlyGroup = groups.find((group, index) => index > groups.indexOf(mainGroup) && isEarlyIsolatedGroup(group));
-    const liveChatGroup = groups.find(isLiveChatGroup);
+    const liveChatGroup = groups.find((group) => isLiveChatGroup(group) && group.world !== 'MAIN');
+    // The live chat frame's page-world scripts (core/live-chat-light.js).
+    const liveChatMainGroup = groups.find((group) => isLiveChatGroup(group) && group.world === 'MAIN');
     if (!mainGroup || !runtimeGroup || !startGroup || !earlyGroup || !liveChatGroup) {
         throw new Error('manifest.json no longer has the five content-script groups the userscript host mirrors');
     }
@@ -784,6 +787,7 @@ function readBuildPlan(repoRoot = REPO_ROOT) {
     return {
         manifest,
         mainWorld: mainGroup.js,
+        liveChatMainWorld: liveChatMainGroup?.js || [],
         bridgeToken: startGroup.js[0],
         earlyCss: startGroup.css || [],
         // In the extension early-switches.js imports the channel module; the
@@ -823,9 +827,9 @@ function wrapRegisteredFile(relativePath, body, strict) {
     ].join('\n');
 }
 
-function wrapMainWorld(files, bodies) {
+function wrapMainWorld(files, bodies, moduleName = MAIN_WORLD_MODULE) {
     const parts = [
-        `${REGISTRY_LOCAL}[${JSON.stringify(MAIN_WORLD_MODULE)}] = function () {`,
+        `${REGISTRY_LOCAL}[${JSON.stringify(moduleName)}] = function () {`,
         // Not a directive: the page-world scripts keep their own modes.
         'void 0;'
     ];
@@ -871,6 +875,11 @@ function buildLibrarySource(library, plan, version, repoRoot = REPO_ROOT) {
         const bodies = plan.mainWorld.map((relativePath) =>
             compactForUserscript(readText(repoRoot, `extension/${relativePath}`), `extension/${relativePath}`));
         parts.push(wrapMainWorld(plan.mainWorld, bodies));
+        if (plan.liveChatMainWorld.length) {
+            const chatBodies = plan.liveChatMainWorld.map((relativePath) =>
+                compactForUserscript(readText(repoRoot, `extension/${relativePath}`), `extension/${relativePath}`));
+            parts.push(wrapMainWorld(plan.liveChatMainWorld, chatBodies, LIVE_CHAT_MAIN_WORLD_MODULE));
+        }
     }
     parts.push(`})(globalThis.${REGISTRY_GLOBAL} || (globalThis.${REGISTRY_GLOBAL} = Object.create(null)));`, '');
     const text = parts.join('\n');
@@ -923,8 +932,13 @@ function buildHostData(plan, version, repoRoot = REPO_ROOT) {
         ...plan.liveChat,
         MAIN_WORLD_MODULE,
     ]);
-    const optionalModules = unique([...plan.earlyStart, ...plan.features])
-        .filter((modulePath) => !requiredModules.includes(modulePath));
+    // The chat frame's page-world bundle is optional like a feature module:
+    // without it the chat runtime still runs, minus Lighter Live Chat's row cap.
+    const optionalModules = unique([
+        ...plan.earlyStart,
+        ...plan.features,
+        ...(plan.liveChatMainWorld.length ? [LIVE_CHAT_MAIN_WORLD_MODULE] : []),
+    ]).filter((modulePath) => !requiredModules.includes(modulePath));
     return {
         version,
         runtimeId: RUNTIME_ID,
@@ -940,6 +954,7 @@ function buildHostData(plan, version, repoRoot = REPO_ROOT) {
         optionalHostPermissions: plan.manifest.optional_host_permissions || [],
         featureSettings: plan.featureSettings,
         mainWorldModule: MAIN_WORLD_MODULE,
+        liveChatMainWorldModule: LIVE_CHAT_MAIN_WORLD_MODULE,
         requiredModules,
         optionalModules,
         modules: {
@@ -954,6 +969,8 @@ function buildHostData(plan, version, repoRoot = REPO_ROOT) {
             liveChat: plan.liveChat,
             // Informational: these run inside the one mainWorldModule bundle.
             mainWorld: plan.mainWorld,
+            // And these inside liveChatMainWorldModule, in the chat frame.
+            liveChatMainWorld: plan.liveChatMainWorld,
         },
         css: {
             early: plan.earlyCss.map((file) => readText(repoRoot, `extension/${file}`)).join('\n'),

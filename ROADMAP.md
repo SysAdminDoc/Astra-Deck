@@ -40,9 +40,9 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: once 1.6.0 is stable, the userscript installs and runs in ScriptCat, and ScriptCat becomes an optional third fixture.
   Complexity: M
 
-- [ ] P3: A lighter live chat for long streams
-  Why: HyperChat and two chat CPU scripts (35,000 installs between them) exist because YouTube's chat gets heavy over hours.
-  Evidence: livetl.app/hyperchat/about ("reduces the CPU and memory usage of the default YouTube live chat significantly"), Greasy Fork 396532.
-  Touches: `extension/live-chat.js`.
-  Acceptance: a switch caps the chat's kept rows and batches new ones. A two-hour stream's chat frame holds steady memory in a probe.
-  Complexity: M
+- [ ] P3: Probe Lighter Live Chat on a two-hour stream
+  Why: Lighter Live Chat (`lightLiveChat`) shipped with unit tests against a stand-in for YouTube's chat list, but nobody has watched the real chat frame with it on.
+  Evidence: `core/live-chat-light.js` wraps `flushActiveItems_` on the list's `polymerController` (read from YouTube's live_chat_base script on 2027-01-01; the server sends `maxItemsToDisplay: 250`).
+  Touches: a probe script under `scripts/` that loads the extension headless on a busy 24/7 stream's `/live_chat?is_popout=1&v=<id>` and samples CDP `Performance.getMetrics` (JSHeapUsedSize, Nodes) plus the `#items` row count every minute.
+  Acceptance: with the switch on, the frame keeps at most 100 rows, new rows land about twice a second, and heap and node counts stay flat across two hours. With it off, the same probe shows YouTube's 250-row behavior.
+  Complexity: S

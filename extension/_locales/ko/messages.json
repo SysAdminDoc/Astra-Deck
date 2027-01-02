@@ -3148,6 +3148,12 @@
   "feature_chatMembersOnly_desc": {
     "message": "채널 멤버, 운영자, 소유자의 채팅 메시지만 보여줍니다. 슈퍼챗, 스티커, 멤버십 소식은 그대로 남습니다. 멤버가 없는 채팅에서는 아무것도 보이지 않습니다."
   },
+  "feature_lightLiveChat_name": {
+    "message": "가벼운 실시간 채팅"
+  },
+  "feature_lightLiveChat_desc": {
+    "message": "긴 방송용입니다. 채팅은 250개 대신 최신 메시지 100개만 남기고, 새 메시지는 1초에 두 번 묶어서 추가합니다. 슈퍼챗 티커는 색을 매 프레임이 아니라 1초에 한 번 다시 그립니다."
+  },
   "feature_chatStyleComments_desc": {
     "message": "댓글을 더 깔끔한 레이아웃으로 보여 줍니다. 고정 댓글, 크리에이터 하트, 답글, YouTube 버튼은 그대로 남습니다."
   },

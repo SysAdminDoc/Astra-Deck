@@ -182,6 +182,7 @@ const ASTRA_DECK_BUILD = {
 		]
 	},
 	"mainWorldModule": "@main-world",
+	"liveChatMainWorldModule": "@live-chat-main-world",
 	"requiredModules": [
 		"core/bridge-token.js",
 		"core/browser-api.js",
@@ -351,7 +352,8 @@ const ASTRA_DECK_BUILD = {
 		"features/transcript-viewer/index.js",
 		"features/reaction-spammer/index.js",
 		"features/spaced-review/index.js",
-		"features/watched-titles/index.js"
+		"features/watched-titles/index.js",
+		"@live-chat-main-world"
 	],
 	"modules": {
 		"bridgeToken": "core/bridge-token.js",
@@ -558,6 +560,9 @@ const ASTRA_DECK_BUILD = {
 			"core/auto-chapters.js",
 			"core/channel-length-sort.js",
 			"ytkit-main.js"
+		],
+		"liveChatMainWorld": [
+			"core/live-chat-light.js"
 		]
 	},
 	"css": {
@@ -1617,6 +1622,8 @@ const ASTRA_DECK_BUILD = {
 		"chatHighlightRulesPlaceholder": "@yourhandle\nrole:moderator",
 		"feature_chatMembersOnly_name": "Members Only Chat",
 		"feature_chatMembersOnly_desc": "Shows only chat messages from channel members, moderators and the owner. Super Chats, stickers and membership news stay. In a chat with no members, nothing shows.",
+		"feature_lightLiveChat_name": "Lighter Live Chat",
+		"feature_lightLiveChat_desc": "For long streams. Chat keeps its newest 100 messages instead of 250 and adds new ones in batches twice a second. The Super Chat ticker repaints its colors once a second instead of on every frame.",
 		"feature_chatStyleComments_desc": "Gives comments a cleaner layout. Pinned comments, creator hearts, replies and YouTube's own buttons all stay.",
 		"feature_chatStyleComments_name": "Studio Comments",
 		"feature_chronologicalNotifications_desc": "Sort notifications chronologically (newest first)",
@@ -6548,11 +6555,9 @@ const ASTRA_DECK_BUILD = {
     // injected; it never runs in the sandbox. GM_addElement is the only route
     // that clears YouTube's Trusted Types and script-src policy under every
     // manager; a manager without it gets the ISOLATED runtime alone.
-    function injectMainWorld() {
-        const mainWorld = registry[BUILD.mainWorldModule];
-        if (typeof mainWorld !== 'function') throw new Error('MAIN-world bundle is missing');
+    function injectPageBundle(bundle) {
         if (!GM_API.addElement) throw new Error('GM_addElement is not granted; page-world features are off');
-        const code = '(' + Function.prototype.toString.call(mainWorld) + ')();';
+        const code = '(' + Function.prototype.toString.call(bundle) + ')();';
         const node = GM_API.addElement(document.documentElement, 'script', { textContent: code });
         // Tampermonkey returns null when it couldn't add the element (a strict
         // page CSP, a manager setting). Retrying with a plain inline script
@@ -6560,6 +6565,12 @@ const ASTRA_DECK_BUILD = {
         // managers returned undefined even on success, so only null counts.
         if (node === null) throw new Error('GM_addElement returned null, so the page-world scripts did not load');
         if (node && typeof node.remove === 'function') node.remove();
+    }
+
+    function injectMainWorld() {
+        const mainWorld = registry[BUILD.mainWorldModule];
+        if (typeof mainWorld !== 'function') throw new Error('MAIN-world bundle is missing');
+        injectPageBundle(mainWorld);
         document.documentElement.setAttribute('data-astra-deck-userscript', BUILD.version);
     }
 
@@ -6749,6 +6760,15 @@ const ASTRA_DECK_BUILD = {
             } catch (error) {
                 hostState.phase = 'failed';
                 recordError('live chat runtime', error);
+            }
+            // The chat's page-world half. Libraries from before it existed
+            // don't carry it, and the chat runs without it.
+            const chatPageWorld = registry[BUILD.liveChatMainWorldModule];
+            if (typeof chatPageWorld !== 'function') return;
+            try {
+                injectPageBundle(chatPageWorld);
+            } catch (error) {
+                recordError('live chat page world', error);
             }
         });
     }

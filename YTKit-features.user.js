@@ -11112,6 +11112,15 @@ __astraDeckRegistry["features/chat-filter/index.js"] = function (globalThis, sel
 				icon: 'user-check',
 				init() { pass.sync(); },
 				destroy() { pass.sync(); }
+			},
+			{
+				id: 'lightLiveChat',
+				name: t('feature_lightLiveChat_name', 'Lighter Live Chat'),
+				description: t('feature_lightLiveChat_desc', 'For long streams. Chat keeps its newest 100 messages instead of 250 and adds new ones in batches twice a second. The Super Chat ticker repaints its colors once a second instead of on every frame.'),
+				group: 'Live Chat',
+				icon: 'gauge',
+				init() {},
+				destroy() {}
 			}
 		];
 	}

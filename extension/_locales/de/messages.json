@@ -3148,6 +3148,12 @@
   "feature_chatMembersOnly_desc": {
     "message": "Zeigt nur Chatnachrichten von Kanalmitgliedern, Moderatoren und dem Kanalinhaber. Super Chats, Sticker und Mitgliedschaftsmeldungen bleiben. In einem Chat ohne Mitglieder wird nichts angezeigt."
   },
+  "feature_lightLiveChat_name": {
+    "message": "Leichterer Live-Chat"
+  },
+  "feature_lightLiveChat_desc": {
+    "message": "Für lange Streams. Der Chat behält seine neuesten 100 Nachrichten statt 250 und fügt neue zweimal pro Sekunde gebündelt hinzu. Die Super-Chat-Leiste zeichnet ihre Farben einmal pro Sekunde statt in jedem Frame neu."
+  },
   "feature_chatStyleComments_desc": {
     "message": "Gibt Kommentaren ein übersichtlicheres Layout. Angepinnte Kommentare, Herzen, Antworten und YouTubes eigene Schaltflächen bleiben."
   },

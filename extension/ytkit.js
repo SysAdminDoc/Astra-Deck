@@ -4758,6 +4758,7 @@ const STORAGE_KEYS = Object.freeze({
             chatKeywordFilter: '',
             chatHighlightRules: '',
             chatMembersOnly: false,
+            lightLiveChat: false,
             hiddenActionButtonsManager: true,
             hiddenActionButtons: [
                 'like', 'share', 'ask', 'clip',

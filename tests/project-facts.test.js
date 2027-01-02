@@ -53,8 +53,8 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Black Screen Before a Reminder 562, Highlight Sound Cues and its
     // two kinds 565, Weekly Watch Limit, Lock My Limits and their two
     // records 569, the two "ends at" switches 571, Keep First Titles
-    // and Thumbnails 572, Summaries in the Group Digest and its cap 574, summary length, format and focus 577, Skip Ranges of Your Own 578, Remember Watched Titles 579, Sum Up the Comments 580, Describe the Paused Frame 581, Look Up Caption Words 582, Local Playlists 583.
-    assert.equal(facts.schemaEntries, 583);
+    // and Thumbnails 572, Summaries in the Group Digest and its cap 574, summary length, format and focus 577, Skip Ranges of Your Own 578, Remember Watched Titles 579, Sum Up the Comments 580, Describe the Paused Frame 581, Look Up Caption Words 582, Local Playlists 583, Lighter Live Chat 584.
+    assert.equal(facts.schemaEntries, 584);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -99,8 +99,8 @@ test('project facts are collected from the shipped source surfaces', () => {
     // and its stills 362, Chat Highlight Rules and Members Only Chat 364,
     // Black Screen Before a Reminder 365, Highlight Sound Cues and its
     // two kinds 368, Weekly Watch Limit and Lock My Limits 370, Keep First
-    // Titles and Thumbnails 371, Remember Watched Titles 372, Sum Up the Comments 373, Describe the Paused Frame 374, Look Up Caption Words 375, Local Playlists 376.
-    assert.equal(facts.featureIds.length, 376);
+    // Titles and Thumbnails 371, Remember Watched Titles 372, Sum Up the Comments 373, Describe the Paused Frame 374, Look Up Caption Words 375, Local Playlists 376, Lighter Live Chat 377.
+    assert.equal(facts.featureIds.length, 377);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -120,7 +120,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`583` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`584` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

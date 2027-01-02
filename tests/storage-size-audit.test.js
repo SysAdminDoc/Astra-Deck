@@ -180,7 +180,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Describe the Paused Frame adds 28.
     // Look Up Caption Words adds 26.
     // Local Playlists adds 23.
-    assert.equal(assessment.totalBytes, 188996);
+    // Lighter Live Chat adds 22.
+    assert.equal(assessment.totalBytes, 189018);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

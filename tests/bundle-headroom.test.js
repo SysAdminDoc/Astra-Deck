@@ -273,6 +273,7 @@ test('every bundled module compacts with its CSS intact and still parses', () =>
         ...plan.libraries.features,
         ...plan.libraries.app,
         ...plan.mainWorld,
+        ...plan.liveChatMainWorld,
     ])];
     assert.ok(files.includes('ytkit.js') && files.includes('background.js'),
         'the plan must cover the app and the worker, or this checked a fraction of the bundle');

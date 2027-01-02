@@ -83,6 +83,9 @@ const shipped = new Set(registered);
 if (registered.has(build.mainWorldModule)) {
     for (const file of build.modules.mainWorld) shipped.add(file);
 }
+if (registered.has(build.liveChatMainWorldModule)) {
+    for (const file of build.modules.liveChatMainWorld || []) shipped.add(file);
+}
 
 const plan = readBuildPlan(REPO_ROOT);
 const manifest = plan.manifest;

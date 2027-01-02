@@ -6,6 +6,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+
+- Lighter Live Chat is a new Live Chat switch for long streams. With it on, the chat keeps its newest 100 messages instead of YouTube's 250 and adds new messages in batches twice a second rather than one at a time. Messages out of view skip layout and paint. The Super Chat ticker also stops repainting its color bar on every frame and updates it once a second, the fix YouTube Live CPU Tamer by knoa made popular. It works in the chat under a video and in the pop-out chat, in the extension and the userscript, and it's off until you turn it on.
+
 ## [4.133.0] (2027-01-01)
 
 ### Added

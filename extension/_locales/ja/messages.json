@@ -3148,6 +3148,12 @@
   "feature_chatMembersOnly_desc": {
     "message": "チャンネルメンバー、モデレーター、オーナーのチャットメッセージだけを表示します。Super Chat、ステッカー、メンバーシップのお知らせは残ります。メンバーがいないチャットでは何も表示されません。"
   },
+  "feature_lightLiveChat_name": {
+    "message": "軽量ライブチャット"
+  },
+  "feature_lightLiveChat_desc": {
+    "message": "長時間の配信向けです。チャットは 250 件ではなく最新の 100 件だけを残し、新しいメッセージを 1 秒に 2 回まとめて追加します。Super Chat のティッカーは色をフレームごとではなく 1 秒に 1 回だけ描き直します。"
+  },
   "feature_chatStyleComments_desc": {
     "message": "コメントを見やすいレイアウトにします。固定コメント、クリエイターのハート、返信、YouTube のボタンはそのままです。"
   },

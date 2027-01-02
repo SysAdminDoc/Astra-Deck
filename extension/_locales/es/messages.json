@@ -3148,6 +3148,12 @@
   "feature_chatMembersOnly_desc": {
     "message": "Muestra solo los mensajes del chat de miembros del canal, moderadores y el propietario. Los Super Chats, los stickers y los avisos de membresía se quedan. En un chat sin miembros no se ve nada."
   },
+  "feature_lightLiveChat_name": {
+    "message": "Chat en directo más ligero"
+  },
+  "feature_lightLiveChat_desc": {
+    "message": "Para directos largos. El chat conserva sus 100 mensajes más recientes en lugar de 250 y añade los nuevos en lotes dos veces por segundo. La barra de Super Chats repinta sus colores una vez por segundo en lugar de en cada fotograma."
+  },
   "feature_chatStyleComments_desc": {
     "message": "Da a los comentarios un diseño más limpio. Se mantienen los comentarios fijados, los corazones del creador, las respuestas y los botones de YouTube."
   },

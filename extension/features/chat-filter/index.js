@@ -1,7 +1,8 @@
 /**
- * Astra Deck: Chat Filter Rules, Chat Highlight Rules and Members Only Chat
+ * Astra Deck: Chat Filter Rules, Chat Highlight Rules, Members Only Chat and
+ * Lighter Live Chat
  *
- * The three settings rows, and the chat pass the userscript runs inside the
+ * Those settings rows, and the chat pass the userscript runs inside the
  * live chat frame. The extension keeps ytkit.js out of that frame and runs
  * features/live-chat/index.js there instead. Both judge every row through
  * core/chat-rules.js, so the two builds can't disagree about one.
@@ -124,6 +125,17 @@
                 icon: 'user-check',
                 init() { pass.sync(); },
                 destroy() { pass.sync(); }
+            },
+            {
+                // The chat frame does the work: features/live-chat/index.js
+                // and core/live-chat-light.js read the setting there.
+                id: 'lightLiveChat',
+                name: t('feature_lightLiveChat_name', 'Lighter Live Chat'),
+                description: t('feature_lightLiveChat_desc', 'For long streams. Chat keeps its newest 100 messages instead of 250 and adds new ones in batches twice a second. The Super Chat ticker repaints its colors once a second instead of on every frame.'),
+                group: 'Live Chat',
+                icon: 'gauge',
+                init() {},
+                destroy() {}
             }
         ];
     }

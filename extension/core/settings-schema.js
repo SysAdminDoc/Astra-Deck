@@ -249,6 +249,7 @@ const SETTINGS_SCHEMA = Object.freeze([
     Object.freeze({ key: "chatKeywordFilter", category: "live-chat", type: "string", maxLength: 20000, defaultValue: "", risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
     Object.freeze({ key: "chatHighlightRules", category: "live-chat", type: "string", maxLength: 20000, defaultValue: "", risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
     Object.freeze({ key: "chatMembersOnly", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
+    Object.freeze({ key: "lightLiveChat", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.134.0" }),
 
     // ─── watch-player ───
     Object.freeze({ key: "hiddenActionButtonsManager", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),

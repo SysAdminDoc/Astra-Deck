@@ -15428,6 +15428,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "chatKeywordFilter", category: "live-chat", type: "string", maxLength: 20000, defaultValue: "", risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "chatHighlightRules", category: "live-chat", type: "string", maxLength: 20000, defaultValue: "", risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
 	Object.freeze({ key: "chatMembersOnly", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
+	Object.freeze({ key: "lightLiveChat", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.134.0" }),
 	Object.freeze({ key: "hiddenActionButtonsManager", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hiddenActionButtons", category: "watch-player", type: "array", defaultValue: ["like","share","ask","clip","thanks","save","sponsor","moreActions"], knownValues: Object.freeze(["like","dislike","share","ask","clip","thanks","save","sponsor","moreActions"]), risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hiddenPlayerControlsManager", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -23589,6 +23590,10 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 	const PREMIUM_ATTRIBUTE = 'data-ytkit-livechat-premium';
 	const RUNTIME_ATTRIBUTE = 'data-ytkit-live-chat-runtime';
 	const HIGHLIGHT_ATTRIBUTE = 'data-ytkit-chat-highlight';
+	const LIGHT_ATTRIBUTE = 'data-ytkit-chat-light';
+	const TICKER_ITEMS_SELECTOR = 'yt-live-chat-ticker-renderer #items > *';
+	const TICKER_BACKGROUND = '--ytkit-ticker-bg';
+	const TICKER_REPAINT_MS = 1000;
 	const CHAT_FEATURE_IDS = Object.freeze([
 		'hideLiveChatEngagement',
 		'premiumLiveChat',
@@ -23597,7 +23602,8 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		'chatKeywordFilter',
 		'chatHighlightRules',
 		'chatMembersOnly',
-		'defaultToLiveChat'
+		'defaultToLiveChat',
+		'lightLiveChat'
 	]);
 	const CHAT_VIEW_ITEMS_SELECTOR = '#live-chat-view-selector-sub-menu tp-yt-paper-listbox > a.yt-simple-endpoint';
 	const CHAT_ELEMENT_SELECTORS = Object.freeze({
@@ -23638,10 +23644,12 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		chatHighlightRules: '',
 		chatMembersOnly: false,
 		defaultToLiveChat: false,
+		lightLiveChat: false,
 		safeStoreProfile: true,
 		githubFullProfile: false
 	});
 	const REACTION_CSS = `#ytkit-reaction-spammer-launcher,#ytkit-reaction-spammer-panel{--rs-bg:var(--yt-sys-color-baseline--menu-background,var(--yt-spec-menu-background,#111720));--rs-chip:var(--yt-sys-color-baseline--additive-background,var(--yt-spec-badge-chip-background,#202938));--rs-line:var(--yt-sys-color-baseline--outline,var(--yt-spec-10-percent-layer,rgba(255,255,255,.14)));--rs-text:var(--yt-sys-color-baseline--text-primary,var(--yt-spec-text-primary,#f8fafc));--rs-dim:var(--yt-sys-color-baseline--text-secondary,var(--yt-spec-text-secondary,#cbd5e1));--rs-warn:var(--rs-dim);--rs-heart:var(--rs-text)}html[${PREMIUM_ATTRIBUTE}] #ytkit-reaction-spammer-launcher,html[${PREMIUM_ATTRIBUTE}] #ytkit-reaction-spammer-panel{--rs-bg:#111720;--rs-chip:#202938;--rs-line:rgba(255,255,255,.14);--rs-text:#f8fafc;--rs-dim:#cbd5e1;--rs-warn:#fde68a;--rs-heart:var(--ytkit-accent,#a78bfa)}#ytkit-reaction-spammer-launcher{position:fixed;inset-inline-end:12px;bottom:12px;z-index:2147483645;min-width:44px;min-height:44px;border:1px solid rgba(var(--ytkit-accent-rgb,167,139,250),.45);border-radius:12px;background:var(--rs-bg);color:var(--rs-heart);cursor:pointer;font:700 16px/1 Roboto,Arial,sans-serif}#ytkit-reaction-spammer-panel{position:fixed;inset-inline-end:12px;bottom:64px;z-index:2147483646;width:min(280px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 80px));box-sizing:border-box;overflow:auto;padding:12px;border:1px solid var(--rs-line);border-radius:12px;background:var(--rs-bg);color:var(--rs-text);box-shadow:0 20px 60px rgba(0,0,0,.5);font:12px/1.4 Roboto,Arial,sans-serif}#ytkit-reaction-spammer-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px}#ytkit-reaction-spammer-panel h2{margin:0;font-size:14px}#ytkit-reaction-spammer-panel button,#ytkit-reaction-spammer-panel input{min-height:32px;box-sizing:border-box}#ytkit-reaction-spammer-panel button,#ytkit-reaction-spammer-panel input[type="number"]{border:1px solid var(--rs-line);border-radius:8px;background:var(--rs-chip);color:inherit}#ytkit-reaction-spammer-panel button{padding:0 10px;cursor:pointer}#ytkit-reaction-spammer-panel input[type="number"]{min-width:0;padding:0 8px;font:inherit}#ytkit-reaction-spammer-panel input[type="checkbox"]{width:16px;height:16px;min-height:16px;margin:0;accent-color:var(--ytkit-accent,#a78bfa)}#ytkit-reaction-spammer-panel button:focus-visible,#ytkit-reaction-spammer-panel input:focus-visible{outline:2px solid var(--ytkit-accent,#a78bfa);outline-offset:2px}.ytkit-rs-options{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.ytkit-rs-options p{margin:0}.ytkit-rs-options label{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:1px solid var(--rs-line);border-radius:8px;font-size:18px;cursor:pointer}.ytkit-rs-controls{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px}.ytkit-rs-warning{margin:8px 0;color:var(--rs-warn)}.ytkit-rs-status{min-height:18px;margin-top:8px;color:var(--rs-dim)}@media (forced-colors:active){#ytkit-reaction-spammer-launcher,#ytkit-reaction-spammer-panel{border:1px solid ButtonText}}`;
+	const LIGHT_CSS = `yt-live-chat-item-list-renderer #items > *{content-visibility:auto;contain-intrinsic-size:auto 40px}${TICKER_ITEMS_SELECTOR} #container{background:var(${TICKER_BACKGROUND},none)!important}`;
 	function createLiveChatRuntime(options = {}) {
 		const scope = options.scope || globalThis;
 		const doc = options.document || scope.document;
@@ -23683,6 +23691,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		let pageHideListener = null;
 		let scanQueued = false;
 		let reactionController = null;
+		let tickerTimer = null;
 		let liveViewSettled = false;
 		function isChatPath() {
 			return String(win.location?.pathname || '').startsWith('/live_chat');
@@ -23798,6 +23807,29 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 				else message.removeAttribute?.(HIGHLIGHT_ATTRIBUTE);
 				message.dataset.ytkitChatFilterSignature = signature;
 			});
+		}
+		function paintTickers(all) {
+			doc.querySelectorAll(TICKER_ITEMS_SELECTOR).forEach((item) => {
+				if (!all && item.style.getPropertyValue(TICKER_BACKGROUND)) return;
+				const background = item.querySelector?.('#container')?.style?.background || '';
+				if (background) item.style.setProperty(TICKER_BACKGROUND, background);
+			});
+		}
+		function restoreTickers() {
+			doc.querySelectorAll(TICKER_ITEMS_SELECTOR).forEach((item) => {
+				item.style.removeProperty(TICKER_BACKGROUND);
+			});
+		}
+		function syncLightChat() {
+			const on = settings.lightLiveChat === true;
+			doc.documentElement?.toggleAttribute?.(LIGHT_ATTRIBUTE, on);
+			if (on && !tickerTimer) {
+				tickerTimer = win.setInterval(() => paintTickers(true), TICKER_REPAINT_MS);
+			} else if (!on && tickerTimer) {
+				win.clearInterval(tickerTimer);
+				tickerTimer = null;
+			}
+			if (!on) restoreTickers();
 		}
 		function createReactionController() {
 			let launcher = null;
@@ -24054,6 +24086,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			setStyle('hiddenChatElementsManager', selectors, Boolean(selectors), false);
 			const highlighting = Boolean(chatRules?.compileSettings(settings).highlight.length);
 			setStyle('chatHighlightRules', chatRules?.HIGHLIGHT_CSS || '', highlighting, true);
+			setStyle('lightLiveChat', LIGHT_CSS, settings.lightLiveChat === true);
 		}
 		async function syncReactionController() {
 			if (destroyed) return;
@@ -24088,6 +24121,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			scanEngagement();
 			scanPremiumMessages();
 			scanMessageFilters();
+			if (settings.lightLiveChat === true) paintTickers(false);
 		}
 		function queueScan() {
 			if (scanQueued || destroyed) return;
@@ -24102,6 +24136,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			restorePremiumMessages();
 			restoreFilteredMessages();
 			applyStyles();
+			syncLightChat();
 			await syncReactionController();
 			scan();
 		}
@@ -24147,11 +24182,15 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			pageHideListener = null;
 			reactionController?.destroy();
 			reactionController = null;
+			if (tickerTimer) win.clearInterval(tickerTimer);
+			tickerTimer = null;
 			restoreEngagementNodes();
 			restorePremiumMessages();
 			restoreFilteredMessages();
-			['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules']
+			restoreTickers();
+			['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules', 'lightLiveChat']
 				.forEach((id) => setStyle(id, '', false));
+			doc.documentElement?.removeAttribute?.(LIGHT_ATTRIBUTE);
 			doc.documentElement?.removeAttribute?.(PREMIUM_ATTRIBUTE);
 			doc.documentElement?.removeAttribute?.(RUNTIME_ATTRIBUTE);
 		}
@@ -32885,6 +32924,116 @@ void 0;
 		if (enabled && _isOwnNavigate(event)) scheduleSampler('navigate');
 	});
 })();
+})();
+;
+};
+__astraDeckRegistry["@live-chat-main-world"] = function () {
+void 0;
+(() => {
+	'use strict';
+	const ATTRIBUTE = 'data-ytkit-chat-light';
+	const LIST_TAG = 'yt-live-chat-item-list-renderer';
+	const METHOD = 'flushActiveItems_';
+	const KEPT_ROWS = 100;
+	const BATCH_MS = 500;
+	function createLiveChatLight(options = {}) {
+		const doc = options.document || globalThis.document;
+		const schedule = options.setTimeout || globalThis.setTimeout.bind(globalThis);
+		const now = options.now || (() => Date.now());
+		const Observer = options.MutationObserver || globalThis.MutationObserver;
+		const patched = new WeakSet();
+		const lastFlush = new WeakMap();
+		const waiting = new WeakSet();
+		let listObserver = null;
+		function enabled() {
+			return Boolean(doc.documentElement?.hasAttribute?.(ATTRIBUTE));
+		}
+		function controllerOf(element) {
+			for (const candidate of [element?.polymerController, element?.inst, element]) {
+				if (candidate && typeof candidate[METHOD] === 'function') return candidate;
+			}
+			return null;
+		}
+		function methodOwner(controller) {
+			let owner = controller;
+			while (owner && !Object.prototype.hasOwnProperty.call(owner, METHOD)) owner = Object.getPrototypeOf(owner);
+			return owner || null;
+		}
+		function connected(controller) {
+			const host = controller.hostElement || controller;
+			return host.isConnected !== false;
+		}
+		function flushCapped(controller, original, args) {
+			lastFlush.set(controller, now());
+			const data = controller.data;
+			if (!data || typeof data !== 'object') return original.apply(controller, args);
+			const had = Object.prototype.hasOwnProperty.call(data, 'maxItemsToDisplay');
+			const limit = data.maxItemsToDisplay;
+			data.maxItemsToDisplay = Number.isFinite(limit) && limit > 0 ? Math.min(limit, KEPT_ROWS) : KEPT_ROWS;
+			try {
+				return original.apply(controller, args);
+			} finally {
+				if (had) data.maxItemsToDisplay = limit;
+				else delete data.maxItemsToDisplay;
+			}
+		}
+		function patch(owner) {
+			if (!owner || patched.has(owner)) return;
+			const original = owner[METHOD];
+			patched.add(owner);
+			owner[METHOD] = function flushActiveItems_(...args) {
+				if (!enabled()) return original.apply(this, args);
+				const wait = BATCH_MS - (now() - (lastFlush.get(this) || 0));
+				if (wait <= 0) return flushCapped(this, original, args);
+				if (!waiting.has(this)) {
+					waiting.add(this);
+					schedule(() => {
+						waiting.delete(this);
+						if (connected(this)) this[METHOD]();
+					}, wait);
+				}
+				return undefined;
+			};
+		}
+		function install() {
+			const controller = controllerOf(doc.querySelector?.(LIST_TAG));
+			if (!controller) return false;
+			patch(methodOwner(controller));
+			return true;
+		}
+		function stopWatchingForList() {
+			listObserver?.disconnect();
+			listObserver = null;
+		}
+		function sync() {
+			if (!enabled()) {
+				stopWatchingForList();
+				return;
+			}
+			if (install()) {
+				stopWatchingForList();
+				return;
+			}
+			if (listObserver || typeof Observer !== 'function') return;
+			listObserver = new Observer(() => {
+				if (install()) stopWatchingForList();
+			});
+			listObserver.observe(doc.documentElement, { childList: true, subtree: true });
+		}
+		function start() {
+			if (typeof Observer === 'function' && doc.documentElement) {
+				new Observer(sync).observe(doc.documentElement, { attributes: true, attributeFilter: [ATTRIBUTE] });
+			}
+			sync();
+		}
+		return Object.freeze({ install, start, sync });
+	}
+	const api = Object.freeze({ ATTRIBUTE, BATCH_MS, KEPT_ROWS, createLiveChatLight });
+	if (typeof module !== 'undefined' && module.exports) {
+		module.exports = api;
+	} else if (String(globalThis.location?.pathname || '').startsWith('/live_chat')) {
+		createLiveChatLight().start();
+	}
 })();
 ;
 };

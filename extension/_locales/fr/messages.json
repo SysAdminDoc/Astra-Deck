@@ -3148,6 +3148,12 @@
   "feature_chatMembersOnly_desc": {
     "message": "N'affiche que les messages du chat des membres de la chaîne, des modérateurs et du propriétaire. Les Super Chats, les stickers et les annonces d'adhésion restent. Dans un chat sans membres, rien ne s'affiche."
   },
+  "feature_lightLiveChat_name": {
+    "message": "Chat en direct allégé"
+  },
+  "feature_lightLiveChat_desc": {
+    "message": "Pour les longs directs. Le chat garde ses 100 derniers messages au lieu de 250 et ajoute les nouveaux par lots deux fois par seconde. Le bandeau des Super Chats redessine ses couleurs une fois par seconde au lieu de le faire à chaque image."
+  },
   "feature_chatStyleComments_desc": {
     "message": "Donne aux commentaires une présentation plus claire. Les commentaires épinglés, les cœurs du créateur, les réponses et les boutons de YouTube restent là."
   },

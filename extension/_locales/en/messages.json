@@ -3161,6 +3161,12 @@
   "feature_chatMembersOnly_desc": {
     "message": "Shows only chat messages from channel members, moderators and the owner. Super Chats, stickers and membership news stay. In a chat with no members, nothing shows."
   },
+  "feature_lightLiveChat_name": {
+    "message": "Lighter Live Chat"
+  },
+  "feature_lightLiveChat_desc": {
+    "message": "For long streams. Chat keeps its newest 100 messages instead of 250 and adds new ones in batches twice a second. The Super Chat ticker repaints its colors once a second instead of on every frame."
+  },
   "feature_chatStyleComments_desc": {
     "message": "Gives comments a cleaner layout. Pinned comments, creator hearts, replies and YouTube's own buttons all stay."
   },
