@@ -357,8 +357,14 @@
                     .ytkit-local-ai-time:hover{background:rgba(147,197,253,0.14);}
                     .ytkit-local-ai-modal__close{flex:none;align-self:flex-start;min-height:36px;margin-top:14px;padding:6px 14px;border-radius:6px;border:1px solid #52525b;background:#27272a;color:#e5e7eb;cursor:pointer;}
                     .ytkit-local-ai-modal__close:hover{background:#3f3f46;}
+                    .ytkit-local-ai-time:focus-visible,.ytkit-local-ai-modal__close:focus-visible{outline:2px solid #60a5fa;outline-offset:2px;}
+                    html:not([dark]) .ytkit-local-ai-modal__body{background:#fff;color:#0f172a;border-color:#cbd5e1;}
+                    html:not([dark]) .ytkit-local-ai-modal__close{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;}
+                    html:not([dark]) .ytkit-local-ai-modal__close:hover{background:#e2e8f0;}
                     html:not([dark]) .ytkit-local-ai-time{color:#1d4ed8;border-color:#94a3b8;}
                     html:not([dark]) .ytkit-local-ai-time:hover{background:#eff6ff;}
+                    html:not([dark]) .ytkit-local-ai-time:focus-visible,html:not([dark]) .ytkit-local-ai-modal__close:focus-visible{outline-color:#1d4ed8;}
+                    @media (forced-colors: active){.ytkit-local-ai-modal__body{border:1px solid CanvasText;}.ytkit-local-ai-time,.ytkit-local-ai-modal__close{border-color:ButtonText;}}
                 `, 'local-ai');
             },
 

@@ -37,6 +37,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Bulk Save to playlist could save a video you'd unpicked while your playlists were loading. It saves only what's still picked when you choose the playlist.
 - Closing Transcript Q&A while the browser asked for access to your AI provider didn't stop the question. Once you allowed access, the question and the transcript went out anyway. They don't now.
 - Delete saved cards, after a Study Cards export, also removed cards saved after the export, and its Undo then wrote over cards saved later still. It removes only the exported cards now, and Undo puts them back beside the newer ones.
+- On light YouTube, the Local Summary dialog stayed dark while its timestamps switched to dark blue, so they were hard to read. The dialog is light there now, and its timestamps and Close button show a focus ring.
+- On light YouTube, the transcript batch panel stayed dark while its done, failed and running labels switched to dark colors. The panel turns light with them now.
 - A regex filter that repeats a backreference, like `(.+)\1+$`, could spend half a second on one long comment or chat message. Filters shaped like that are refused when you enter them, and a backreference counts toward the existing limit on open-ended repeats.
 
 ### Changed

@@ -105,6 +105,15 @@
                     .ytkit-transcript-batch-status[data-state="success"] { color: #22c55e !important; }
                     .ytkit-transcript-batch-status[data-state="failed"] { color: #f87171 !important; }
                     .ytkit-transcript-batch-status[data-state="running"] { color: #60a5fa !important; }
+                    /* Light YouTube: the panel turns light too, or the darker status colors below sat on the dark panel. */
+                    html:not([dark]) .ytkit-transcript-batch-panel {
+                        background: #f8fafc !important;
+                        color: #0f172a !important;
+                        border-color: rgba(15,23,42,0.14) !important;
+                    }
+                    html:not([dark]) .ytkit-transcript-batch-row { border-top-color: rgba(15,23,42,0.08) !important; }
+                    html:not([dark]) .ytkit-transcript-batch-name { color: #0f172a !important; }
+                    html:not([dark]) .ytkit-transcript-batch-meta { color: #475569 !important; }
                     html:not([dark]) .ytkit-transcript-batch-status[data-state="success"] { color: #166534 !important; }
                     html:not([dark]) .ytkit-transcript-batch-status[data-state="failed"] { color: #b3261e !important; }
                     html:not([dark]) .ytkit-transcript-batch-status[data-state="running"] { color: #1d4ed8 !important; }
