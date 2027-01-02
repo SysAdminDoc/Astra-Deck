@@ -4759,6 +4759,9 @@ const STORAGE_KEYS = Object.freeze({
             chatHighlightRules: '',
             chatMembersOnly: false,
             lightLiveChat: false,
+            chatKeepDeleted: false,
+            chatAlternateRows: false,
+            chatSuperChatBar: false,
             hiddenActionButtonsManager: true,
             hiddenActionButtons: [
                 'like', 'share', 'ask', 'clip',

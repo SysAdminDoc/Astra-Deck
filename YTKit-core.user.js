@@ -15429,6 +15429,9 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "chatHighlightRules", category: "live-chat", type: "string", maxLength: 20000, defaultValue: "", risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
 	Object.freeze({ key: "chatMembersOnly", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.124.0" }),
 	Object.freeze({ key: "lightLiveChat", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.134.0" }),
+	Object.freeze({ key: "chatKeepDeleted", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.135.0" }),
+	Object.freeze({ key: "chatAlternateRows", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.135.0" }),
+	Object.freeze({ key: "chatSuperChatBar", category: "live-chat", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "live-chat", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.135.0" }),
 	Object.freeze({ key: "hiddenActionButtonsManager", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hiddenActionButtons", category: "watch-player", type: "array", defaultValue: ["like","share","ask","clip","thanks","save","sponsor","moreActions"], knownValues: Object.freeze(["like","dislike","share","ask","clip","thanks","save","sponsor","moreActions"]), risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hiddenPlayerControlsManager", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
@@ -23594,6 +23597,13 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 	const TICKER_ITEMS_SELECTOR = 'yt-live-chat-ticker-renderer #items > *';
 	const TICKER_BACKGROUND = '--ytkit-ticker-bg';
 	const TICKER_REPAINT_MS = 1000;
+	const ROW_ITEMS_SELECTOR = 'yt-live-chat-item-list-renderer #items > *';
+	const STRIPE_ATTRIBUTE = 'data-ytkit-chat-stripe';
+	const PAID_ROWS_SELECTOR = 'yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer';
+	const SUPERCHAT_BAR_ID = 'ytkit-superchat-bar';
+	const SUPERCHAT_DETAIL_ID = 'ytkit-scb-detail';
+	const SUPERCHAT_BAR_SIZE = 5;
+	const SUPERCHAT_SEEN_LIMIT = 2000;
 	const CHAT_FEATURE_IDS = Object.freeze([
 		'hideLiveChatEngagement',
 		'premiumLiveChat',
@@ -23603,7 +23613,10 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		'chatHighlightRules',
 		'chatMembersOnly',
 		'defaultToLiveChat',
-		'lightLiveChat'
+		'lightLiveChat',
+		'chatKeepDeleted',
+		'chatAlternateRows',
+		'chatSuperChatBar'
 	]);
 	const CHAT_VIEW_ITEMS_SELECTOR = '#live-chat-view-selector-sub-menu tp-yt-paper-listbox > a.yt-simple-endpoint';
 	const CHAT_ELEMENT_SELECTORS = Object.freeze({
@@ -23645,11 +23658,17 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		chatMembersOnly: false,
 		defaultToLiveChat: false,
 		lightLiveChat: false,
+		chatKeepDeleted: false,
+		chatAlternateRows: false,
+		chatSuperChatBar: false,
 		safeStoreProfile: true,
 		githubFullProfile: false
 	});
 	const REACTION_CSS = `#ytkit-reaction-spammer-launcher,#ytkit-reaction-spammer-panel{--rs-bg:var(--yt-sys-color-baseline--menu-background,var(--yt-spec-menu-background,#111720));--rs-chip:var(--yt-sys-color-baseline--additive-background,var(--yt-spec-badge-chip-background,#202938));--rs-line:var(--yt-sys-color-baseline--outline,var(--yt-spec-10-percent-layer,rgba(255,255,255,.14)));--rs-text:var(--yt-sys-color-baseline--text-primary,var(--yt-spec-text-primary,#f8fafc));--rs-dim:var(--yt-sys-color-baseline--text-secondary,var(--yt-spec-text-secondary,#cbd5e1));--rs-warn:var(--rs-dim);--rs-heart:var(--rs-text)}html[${PREMIUM_ATTRIBUTE}] #ytkit-reaction-spammer-launcher,html[${PREMIUM_ATTRIBUTE}] #ytkit-reaction-spammer-panel{--rs-bg:#111720;--rs-chip:#202938;--rs-line:rgba(255,255,255,.14);--rs-text:#f8fafc;--rs-dim:#cbd5e1;--rs-warn:#fde68a;--rs-heart:var(--ytkit-accent,#a78bfa)}#ytkit-reaction-spammer-launcher{position:fixed;inset-inline-end:12px;bottom:12px;z-index:2147483645;min-width:44px;min-height:44px;border:1px solid rgba(var(--ytkit-accent-rgb,167,139,250),.45);border-radius:12px;background:var(--rs-bg);color:var(--rs-heart);cursor:pointer;font:700 16px/1 Roboto,Arial,sans-serif}#ytkit-reaction-spammer-panel{position:fixed;inset-inline-end:12px;bottom:64px;z-index:2147483646;width:min(280px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 80px));box-sizing:border-box;overflow:auto;padding:12px;border:1px solid var(--rs-line);border-radius:12px;background:var(--rs-bg);color:var(--rs-text);box-shadow:0 20px 60px rgba(0,0,0,.5);font:12px/1.4 Roboto,Arial,sans-serif}#ytkit-reaction-spammer-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px}#ytkit-reaction-spammer-panel h2{margin:0;font-size:14px}#ytkit-reaction-spammer-panel button,#ytkit-reaction-spammer-panel input{min-height:32px;box-sizing:border-box}#ytkit-reaction-spammer-panel button,#ytkit-reaction-spammer-panel input[type="number"]{border:1px solid var(--rs-line);border-radius:8px;background:var(--rs-chip);color:inherit}#ytkit-reaction-spammer-panel button{padding:0 10px;cursor:pointer}#ytkit-reaction-spammer-panel input[type="number"]{min-width:0;padding:0 8px;font:inherit}#ytkit-reaction-spammer-panel input[type="checkbox"]{width:16px;height:16px;min-height:16px;margin:0;accent-color:var(--ytkit-accent,#a78bfa)}#ytkit-reaction-spammer-panel button:focus-visible,#ytkit-reaction-spammer-panel input:focus-visible{outline:2px solid var(--ytkit-accent,#a78bfa);outline-offset:2px}.ytkit-rs-options{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.ytkit-rs-options p{margin:0}.ytkit-rs-options label{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:1px solid var(--rs-line);border-radius:8px;font-size:18px;cursor:pointer}.ytkit-rs-controls{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px}.ytkit-rs-warning{margin:8px 0;color:var(--rs-warn)}.ytkit-rs-status{min-height:18px;margin-top:8px;color:var(--rs-dim)}@media (forced-colors:active){#ytkit-reaction-spammer-launcher,#ytkit-reaction-spammer-panel{border:1px solid ButtonText}}`;
-	const LIGHT_CSS = `yt-live-chat-item-list-renderer #items > *{content-visibility:auto;contain-intrinsic-size:auto 40px}${TICKER_ITEMS_SELECTOR} #container{background:var(${TICKER_BACKGROUND},none)!important}`;
+	const LIGHT_CSS = `${ROW_ITEMS_SELECTOR}{content-visibility:auto;contain-intrinsic-size:auto 40px}${TICKER_ITEMS_SELECTOR} #container{background:var(${TICKER_BACKGROUND},none)!important}`;
+	const KEEP_DELETED_CSS = `yt-live-chat-text-message-renderer[is-deleted]:not([in-banner]){display:flex!important}yt-live-chat-text-message-renderer[is-deleted] #message{display:inline!important;text-decoration:line-through}yt-live-chat-text-message-renderer[is-deleted] #show-original{display:none!important}yt-live-chat-text-message-renderer[is-deleted] #deleted-state{margin-inline-start:4px}`;
+	const ALTERNATE_ROWS_CSS = `${ROW_ITEMS_SELECTOR}[${STRIPE_ATTRIBUTE}="1"]:not([${HIGHLIGHT_ATTRIBUTE}]){background-color:rgba(128,128,128,0.1)}html[${PREMIUM_ATTRIBUTE}] ${ROW_ITEMS_SELECTOR}[${STRIPE_ATTRIBUTE}="1"]:not(:hover):not(:focus-within):not([author-is-owner]):not([${HIGHLIGHT_ATTRIBUTE}]){background:#111f31!important}`;
+	const SUPERCHAT_BAR_CSS = `#${SUPERCHAT_BAR_ID}{--scb-chip:var(--yt-sys-color-baseline--additive-background,var(--yt-spec-badge-chip-background,rgba(255,255,255,.08)));--scb-line:var(--yt-sys-color-baseline--outline,var(--yt-spec-10-percent-layer,rgba(255,255,255,.14)));--scb-text:var(--yt-sys-color-baseline--text-primary,var(--yt-spec-text-primary,#f8fafc));--scb-dim:var(--yt-sys-color-baseline--text-secondary,var(--yt-spec-text-secondary,#cbd5e1));flex:none;padding:6px 8px;border-bottom:1px solid var(--scb-line);color:var(--scb-text);font:12px/1.4 Roboto,Arial,sans-serif}html[${PREMIUM_ATTRIBUTE}] #${SUPERCHAT_BAR_ID}{--scb-chip:#0d1928;--scb-line:rgba(255,255,255,.1);--scb-text:#f8fafc;--scb-dim:#cbd5e1}#${SUPERCHAT_BAR_ID} ul{display:flex;gap:6px;margin:0;padding:0;list-style:none;overflow-x:auto}#${SUPERCHAT_BAR_ID} li{flex:none}#${SUPERCHAT_BAR_ID} button{display:inline-flex;align-items:center;gap:6px;min-height:28px;max-width:180px;padding:0 10px;border:1px solid var(--scb-line);border-inline-start:3px solid var(--ytkit-scb-tier,var(--ytkit-accent,#a78bfa));border-radius:8px;background:var(--scb-chip);color:inherit;font:inherit;cursor:pointer}#${SUPERCHAT_BAR_ID} button[aria-expanded="true"]{border-color:var(--ytkit-accent,#a78bfa)}#${SUPERCHAT_BAR_ID} button:focus-visible{outline:2px solid var(--ytkit-accent,#a78bfa);outline-offset:2px}#${SUPERCHAT_BAR_ID} .ytkit-scb-amount{font-weight:700}#${SUPERCHAT_BAR_ID} .ytkit-scb-author{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--scb-dim)}#${SUPERCHAT_BAR_ID} .ytkit-scb-detail{margin:6px 0 0;overflow-wrap:anywhere}#${SUPERCHAT_BAR_ID} .ytkit-scb-detail[hidden]{display:none}#${SUPERCHAT_BAR_ID} .ytkit-scb-who{margin-inline-end:6px;font-weight:700}@media (forced-colors:active){#${SUPERCHAT_BAR_ID} button{border:1px solid ButtonText}#${SUPERCHAT_BAR_ID} button[aria-expanded="true"]{outline:2px solid Highlight}}`;
 	function createLiveChatRuntime(options = {}) {
 		const scope = options.scope || globalThis;
 		const doc = options.document || scope.document;
@@ -23692,6 +23711,11 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 		let scanQueued = false;
 		let reactionController = null;
 		let tickerTimer = null;
+		let stripeCount = 0;
+		let superChats = [];
+		let seenSuperChats = new Set();
+		let superChatBar = null;
+		let openSuperChat = null;
 		let liveViewSettled = false;
 		function isChatPath() {
 			return String(win.location?.pathname || '').startsWith('/live_chat');
@@ -23830,6 +23854,145 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 				tickerTimer = null;
 			}
 			if (!on) restoreTickers();
+		}
+		function scanStripes() {
+			doc.querySelectorAll(ROW_ITEMS_SELECTOR).forEach((row) => {
+				const id = row.id || '';
+				if (row.dataset.ytkitChatStripeId === id && row.hasAttribute?.(STRIPE_ATTRIBUTE)) return;
+				row.dataset.ytkitChatStripeId = id;
+				row.setAttribute(STRIPE_ATTRIBUTE, String(stripeCount % 2));
+				stripeCount += 1;
+			});
+		}
+		function restoreStripes() {
+			doc.querySelectorAll(ROW_ITEMS_SELECTOR).forEach((row) => {
+				row.removeAttribute?.(STRIPE_ATTRIBUTE);
+				if (row.dataset) delete row.dataset.ytkitChatStripeId;
+			});
+		}
+		function readSuperChat(row) {
+			const text = (selector) => row.querySelector?.(selector)?.textContent?.trim() || '';
+			const amount = text('#purchase-amount') || text('#purchase-amount-chip');
+			if (!amount) return null;
+			const author = text('#author-name');
+			const messageNode = row.querySelector?.('#message');
+			const message = messageNode?.textContent?.trim() || '';
+			return {
+				id: row.id || `${author}|${amount}|${message}`,
+				author,
+				amount,
+				message,
+				sticker: !messageNode,
+				tier: row.style?.getPropertyValue?.('--yt-live-chat-paid-message-primary-color') || ''
+			};
+		}
+		function superChatDetail() {
+			return superChatBar?.querySelector?.(`#${SUPERCHAT_DETAIL_ID}`) || null;
+		}
+		function showSuperChat(id) {
+			openSuperChat = superChats.some((entry) => entry.id === id) ? id : null;
+			(superChatBar?.querySelectorAll?.('button') || []).forEach((button) => {
+				button.setAttribute('aria-expanded', String(button.dataset.superChatId === openSuperChat));
+			});
+			const detail = superChatDetail();
+			if (!detail) return;
+			const entry = superChats.find((item) => item.id === openSuperChat);
+			detail.replaceChildren();
+			detail.hidden = !entry;
+			if (!entry) return;
+			const who = doc.createElement('strong');
+			who.className = 'ytkit-scb-who';
+			who.textContent = entry.author;
+			const body = doc.createElement('span');
+			body.textContent = entry.sticker
+				? t('liveChatSuperChatStickerNote', 'A Super Sticker, with no message')
+				: (entry.message || t('liveChatSuperChatNoMessage', 'This Super Chat has no message.'));
+			detail.append(who, body);
+		}
+		function ensureSuperChatBar() {
+			if (superChatBar) return superChatBar;
+			const bar = doc.createElement('section');
+			bar.id = SUPERCHAT_BAR_ID;
+			bar.setAttribute('aria-label', t('liveChatSuperChatBarLabel', 'Recent Super Chats'));
+			const list = doc.createElement('ul');
+			const detail = doc.createElement('p');
+			detail.id = SUPERCHAT_DETAIL_ID;
+			detail.className = 'ytkit-scb-detail';
+			detail.setAttribute('aria-live', 'polite');
+			detail.hidden = true;
+			bar.append(list, detail);
+			bar.addEventListener('keydown', (event) => {
+				if (event.key !== 'Escape' || !openSuperChat) return;
+				event.preventDefault();
+				event.stopPropagation();
+				showSuperChat(null);
+			});
+			superChatBar = bar;
+			return bar;
+		}
+		function placeSuperChatBar() {
+			if (!superChatBar || (superChatBar.isConnected && superChatBar.parentElement)) return;
+			doc.querySelector('yt-live-chat-item-list-renderer')?.insertAdjacentElement?.('beforebegin', superChatBar);
+		}
+		function renderSuperChatBar() {
+			const bar = ensureSuperChatBar();
+			const list = bar.querySelector('ul');
+			const focusedId = bar.contains?.(doc.activeElement) ? doc.activeElement?.dataset?.superChatId : null;
+			list.replaceChildren();
+			superChats.forEach((entry) => {
+				const item = doc.createElement('li');
+				const button = doc.createElement('button');
+				button.type = 'button';
+				button.dataset.superChatId = entry.id;
+				button.setAttribute('aria-controls', SUPERCHAT_DETAIL_ID);
+				button.setAttribute('aria-expanded', 'false');
+				if (entry.tier) button.style.setProperty('--ytkit-scb-tier', entry.tier);
+				const amount = doc.createElement('span');
+				amount.className = 'ytkit-scb-amount';
+				amount.textContent = entry.amount;
+				const author = doc.createElement('span');
+				author.className = 'ytkit-scb-author';
+				author.textContent = entry.author;
+				button.append(amount, author);
+				button.addEventListener('click', () => showSuperChat(openSuperChat === entry.id ? null : entry.id));
+				item.append(button);
+				list.append(item);
+				if (entry.id === focusedId) button.focus?.({ preventScroll: true });
+			});
+			showSuperChat(openSuperChat);
+			placeSuperChatBar();
+		}
+		function scanSuperChats() {
+			const rows = doc.querySelectorAll(PAID_ROWS_SELECTOR);
+			let added = false;
+			rows.forEach((row) => {
+				const entry = readSuperChat(row);
+				if (!entry || seenSuperChats.has(entry.id)) return;
+				seenSuperChats.add(entry.id);
+				superChats.unshift(entry);
+				added = true;
+			});
+			if (seenSuperChats.size > SUPERCHAT_SEEN_LIMIT) {
+				seenSuperChats = new Set(superChats.map((entry) => entry.id));
+				rows.forEach((row) => {
+					const entry = readSuperChat(row);
+					if (entry) seenSuperChats.add(entry.id);
+				});
+			}
+			superChats = superChats.slice(0, SUPERCHAT_BAR_SIZE);
+			if (added) renderSuperChatBar();
+			else placeSuperChatBar();
+		}
+		function removeSuperChatBar() {
+			superChatBar?.remove();
+			superChatBar = null;
+			openSuperChat = null;
+			superChats = [];
+			seenSuperChats = new Set();
+		}
+		function syncChatExtras() {
+			if (settings.chatAlternateRows !== true) restoreStripes();
+			if (settings.chatSuperChatBar !== true) removeSuperChatBar();
 		}
 		function createReactionController() {
 			let launcher = null;
@@ -24087,6 +24250,9 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			const highlighting = Boolean(chatRules?.compileSettings(settings).highlight.length);
 			setStyle('chatHighlightRules', chatRules?.HIGHLIGHT_CSS || '', highlighting, true);
 			setStyle('lightLiveChat', LIGHT_CSS, settings.lightLiveChat === true);
+			setStyle('chatKeepDeleted', KEEP_DELETED_CSS, settings.chatKeepDeleted === true);
+			setStyle('chatAlternateRows', ALTERNATE_ROWS_CSS, settings.chatAlternateRows === true);
+			setStyle('chatSuperChatBar', SUPERCHAT_BAR_CSS, settings.chatSuperChatBar === true);
 		}
 		async function syncReactionController() {
 			if (destroyed) return;
@@ -24122,6 +24288,8 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			scanPremiumMessages();
 			scanMessageFilters();
 			if (settings.lightLiveChat === true) paintTickers(false);
+			if (settings.chatAlternateRows === true) scanStripes();
+			if (settings.chatSuperChatBar === true) scanSuperChats();
 		}
 		function queueScan() {
 			if (scanQueued || destroyed) return;
@@ -24137,6 +24305,7 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			restoreFilteredMessages();
 			applyStyles();
 			syncLightChat();
+			syncChatExtras();
 			await syncReactionController();
 			scan();
 		}
@@ -24188,7 +24357,10 @@ __astraDeckRegistry["features/live-chat/index.js"] = function (globalThis, self,
 			restorePremiumMessages();
 			restoreFilteredMessages();
 			restoreTickers();
-			['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules', 'lightLiveChat']
+			restoreStripes();
+			removeSuperChatBar();
+			['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules',
+				'lightLiveChat', 'chatKeepDeleted', 'chatAlternateRows', 'chatSuperChatBar']
 				.forEach((id) => setStyle(id, '', false));
 			doc.documentElement?.removeAttribute?.(LIGHT_ATTRIBUTE);
 			doc.documentElement?.removeAttribute?.(PREMIUM_ATTRIBUTE);

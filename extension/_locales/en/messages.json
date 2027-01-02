@@ -3167,6 +3167,33 @@
   "feature_lightLiveChat_desc": {
     "message": "For long streams. Chat keeps its newest 100 messages instead of 250 and adds new ones in batches twice a second. The Super Chat ticker repaints its colors once a second instead of on every frame."
   },
+  "feature_chatKeepDeleted_name": {
+    "message": "Keep Deleted Chat Messages"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "Chat messages YouTube marks as deleted stay in place, struck through, with YouTube's deleted label after them. They stay even when the chat menu hides moderation activity."
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "Shade Alternate Chat Rows"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "Shades every other chat message so a busy chat is easier to follow. A message keeps its shade as the chat scrolls."
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "Super Chat Bar"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "Pins a bar above the chat with the last 5 Super Chats and Super Stickers and their amounts. Select one to read its message. The bar shows up with the first one it sees."
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "Recent Super Chats"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "A Super Sticker, with no message"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "This Super Chat has no message."
+  },
   "feature_chatStyleComments_desc": {
     "message": "Gives comments a cleaner layout. Pinned comments, creator hearts, replies and YouTube's own buttons all stay."
   },

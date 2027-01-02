@@ -11121,6 +11121,33 @@ __astraDeckRegistry["features/chat-filter/index.js"] = function (globalThis, sel
 				icon: 'gauge',
 				init() {},
 				destroy() {}
+			},
+			{
+				id: 'chatKeepDeleted',
+				name: t('feature_chatKeepDeleted_name', 'Keep Deleted Chat Messages'),
+				description: t('feature_chatKeepDeleted_desc', 'Chat messages YouTube marks as deleted stay in place, struck through, with YouTube\'s deleted label after them. They stay even when the chat menu hides moderation activity.'),
+				group: 'Live Chat',
+				icon: 'eye',
+				init() {},
+				destroy() {}
+			},
+			{
+				id: 'chatAlternateRows',
+				name: t('feature_chatAlternateRows_name', 'Shade Alternate Chat Rows'),
+				description: t('feature_chatAlternateRows_desc', 'Shades every other chat message so a busy chat is easier to follow. A message keeps its shade as the chat scrolls.'),
+				group: 'Live Chat',
+				icon: 'rows-3',
+				init() {},
+				destroy() {}
+			},
+			{
+				id: 'chatSuperChatBar',
+				name: t('feature_chatSuperChatBar_name', 'Super Chat Bar'),
+				description: t('feature_chatSuperChatBar_desc', 'Pins a bar above the chat with the last 5 Super Chats and Super Stickers and their amounts. Select one to read its message. The bar shows up with the first one it sees.'),
+				group: 'Live Chat',
+				icon: 'circle-dollar-sign',
+				init() {},
+				destroy() {}
 			}
 		];
 	}

@@ -3154,6 +3154,33 @@
   "feature_lightLiveChat_desc": {
     "message": "긴 방송용입니다. 채팅은 250개 대신 최신 메시지 100개만 남기고, 새 메시지는 1초에 두 번 묶어서 추가합니다. 슈퍼챗 티커는 색을 매 프레임이 아니라 1초에 한 번 다시 그립니다."
   },
+  "feature_chatKeepDeleted_name": {
+    "message": "삭제된 채팅 메시지 남기기"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "YouTube가 삭제됨으로 표시한 채팅 메시지를 취소선을 그은 채 제자리에 남기고, 뒤에 YouTube의 삭제 표시를 붙입니다. 채팅 메뉴에서 관리 활동을 숨겨도 남아 있습니다."
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "채팅 줄 번갈아 음영"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "채팅 메시지를 한 줄씩 번갈아 음영 처리해 바쁜 채팅을 따라가기 쉽게 합니다. 채팅이 흘러가도 각 메시지는 자기 음영을 유지합니다."
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "슈퍼챗 바"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "채팅 위에 최근 슈퍼챗과 슈퍼 스티커 5개를 금액과 함께 보여 주는 바를 고정합니다. 하나를 선택하면 메시지를 읽을 수 있습니다. 바는 처음 하나가 보이면 나타납니다."
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "최근 슈퍼챗"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "메시지 없는 슈퍼 스티커"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "이 슈퍼챗에는 메시지가 없습니다."
+  },
   "feature_chatStyleComments_desc": {
     "message": "댓글을 더 깔끔한 레이아웃으로 보여 줍니다. 고정 댓글, 크리에이터 하트, 답글, YouTube 버튼은 그대로 남습니다."
   },

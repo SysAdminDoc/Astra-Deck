@@ -3154,6 +3154,33 @@
   "feature_lightLiveChat_desc": {
     "message": "适合长时间直播。聊天只保留最新的 100 条消息，而不是 250 条，新消息每秒分两批加入。超级留言滚动条每秒只重绘一次颜色，而不是每一帧都重绘。"
   },
+  "feature_chatKeepDeleted_name": {
+    "message": "保留已删除的聊天消息"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "被 YouTube 标为已删除的聊天消息会留在原处，加上删除线，后面跟着 YouTube 的已删除标记。即使聊天菜单隐藏了管理操作，它们也会保留。"
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "聊天行交替底色"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "每隔一条聊天消息加一层底色，热闹的聊天更容易跟上。聊天滚动时，每条消息都保持自己的底色。"
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "超级留言栏"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "在聊天上方固定一栏，列出最近 5 条超级留言和超级贴纸及其金额。选中一条即可阅读内容。看到第一条后这一栏才会出现。"
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "最近的超级留言"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "超级贴纸，没有留言"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "这条超级留言没有文字。"
+  },
   "feature_chatStyleComments_desc": {
     "message": "让评论的布局更清爽。置顶评论、创作者的爱心、回复和 YouTube 自带按钮都会保留。"
   },

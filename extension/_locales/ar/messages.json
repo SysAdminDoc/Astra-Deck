@@ -3154,6 +3154,33 @@
   "feature_lightLiveChat_desc": {
     "message": "للبثوث الطويلة. تحتفظ الدردشة بأحدث 100 رسالة بدلًا من 250 وتضيف الرسائل الجديدة على دفعات مرتين في الثانية. ويعيد شريط Super Chat رسم ألوانه مرة واحدة في الثانية بدلًا من كل إطار."
   },
+  "feature_chatKeepDeleted_name": {
+    "message": "إبقاء رسائل الدردشة المحذوفة"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "تبقى رسائل الدردشة التي يضع عليها YouTube علامة الحذف في مكانها مشطوبة، وبعدها علامة الحذف من YouTube. وتبقى حتى عندما تُخفي قائمة الدردشة نشاط الإشراف."
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "تظليل صفوف الدردشة بالتناوب"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "يظلل رسالة دردشة من كل رسالتين لتسهل متابعة الدردشة المزدحمة. وتحتفظ كل رسالة بتظليلها أثناء تمرير الدردشة."
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "لوحة Super Chat"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "تثبّت فوق الدردشة لوحة بآخر 5 رسائل Super Chat وملصقات Super Sticker مع مبالغها. اختر واحدة لقراءة رسالتها. تظهر اللوحة مع أول رسالة تراها."
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "أحدث رسائل Super Chat"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "ملصق Super Sticker بلا رسالة"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "لا تحتوي رسالة Super Chat هذه على نص."
+  },
   "feature_chatStyleComments_desc": {
     "message": "يمنح التعليقات تخطيطاً أنظف. وتبقى التعليقات المثبتة وقلوب منشئ المحتوى والردود وأزرار YouTube كما هي."
   },

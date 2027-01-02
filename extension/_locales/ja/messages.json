@@ -3154,6 +3154,33 @@
   "feature_lightLiveChat_desc": {
     "message": "長時間の配信向けです。チャットは 250 件ではなく最新の 100 件だけを残し、新しいメッセージを 1 秒に 2 回まとめて追加します。Super Chat のティッカーは色をフレームごとではなく 1 秒に 1 回だけ描き直します。"
   },
+  "feature_chatKeepDeleted_name": {
+    "message": "削除されたチャットを残す"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "YouTube が削除済みにしたチャットメッセージを、取り消し線付きでその場に残し、後ろに YouTube の削除表示を付けます。チャットメニューでモデレーションの操作を非表示にしていても残ります。"
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "チャットの行を交互に色分け"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "チャットメッセージを 1 行おきに薄く色付けして、流れの速いチャットを追いやすくします。色はチャットが流れても各メッセージに付いたままです。"
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "Super Chat バー"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "チャットの上に、直近 5 件の Super Chat と Super Sticker を金額付きで並べたバーを固定します。選ぶとそのメッセージを読めます。バーは最初の 1 件を見つけた時点で表示されます。"
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "最近の Super Chat"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "Super Sticker（メッセージなし）"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "この Super Chat にはメッセージがありません。"
+  },
   "feature_chatStyleComments_desc": {
     "message": "コメントを見やすいレイアウトにします。固定コメント、クリエイターのハート、返信、YouTube のボタンはそのままです。"
   },

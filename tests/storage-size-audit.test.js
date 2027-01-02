@@ -181,7 +181,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Look Up Caption Words adds 26.
     // Local Playlists adds 23.
     // Lighter Live Chat adds 22.
-    assert.equal(assessment.totalBytes, 189018);
+    // Keep Deleted Chat Messages, Shade Alternate Chat Rows and Super Chat Bar add 75.
+    assert.equal(assessment.totalBytes, 189093);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

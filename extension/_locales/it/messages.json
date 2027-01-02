@@ -3152,7 +3152,34 @@
     "message": "Chat dal vivo più leggera"
   },
   "feature_lightLiveChat_desc": {
-    "message": "Per le dirette lunghe. La chat conserva i suoi 100 messaggi più recenti invece di 250 e aggiunge i nuovi a gruppi due volte al secondo. La barra dei Super Chat ridisegna i colori una volta al secondo invece che a ogni fotogramma."
+    "message": "Per le dirette lunghe. La chat conserva i suoi 100 messaggi più recenti invece di 250 e aggiunge i nuovi a gruppi due volte al secondo. Il ticker dei Super Chat ridisegna i colori una volta al secondo invece che a ogni fotogramma."
+  },
+  "feature_chatKeepDeleted_name": {
+    "message": "Mantieni i messaggi eliminati della chat"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "I messaggi della chat che YouTube segna come eliminati restano al loro posto, barrati, seguiti dall'etichetta di eliminazione di YouTube. Restano anche quando il menu della chat nasconde l'attività di moderazione."
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "Ombreggia righe alterne della chat"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "Ombreggia un messaggio della chat su due, così una chat affollata è più facile da seguire. Ogni messaggio mantiene la sua ombreggiatura mentre la chat scorre."
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "Barra dei Super Chat"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "Fissa sopra la chat una barra con gli ultimi 5 Super Chat e Super Sticker e i loro importi. Scegline uno per leggerne il messaggio. La barra compare con il primo che vede."
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "Super Chat recenti"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "Un Super Sticker, senza messaggio"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "Questo Super Chat non ha un messaggio."
   },
   "feature_chatStyleComments_desc": {
     "message": "Dà ai commenti un aspetto più pulito. Restano i commenti fissati, i cuori del creator, le risposte e i pulsanti di YouTube."

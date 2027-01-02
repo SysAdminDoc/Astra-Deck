@@ -3154,6 +3154,33 @@
   "feature_lightLiveChat_desc": {
     "message": "Para transmissões longas. O chat mantém as 100 mensagens mais recentes em vez de 250 e adiciona as novas em lotes duas vezes por segundo. A faixa de Super Chats redesenha as cores uma vez por segundo em vez de a cada quadro."
   },
+  "feature_chatKeepDeleted_name": {
+    "message": "Manter Mensagens Apagadas do Chat"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "Mensagens do chat que o YouTube marca como apagadas ficam no lugar, riscadas, com o aviso de apagada do YouTube depois delas. Elas ficam também quando o menu do chat oculta a atividade de moderação."
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "Sombrear Linhas Alternadas do Chat"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "Sombreia uma mensagem do chat a cada duas para ficar mais fácil acompanhar um chat movimentado. Cada mensagem mantém a sua cor enquanto o chat rola."
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "Barra de Super Chats"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "Fixa acima do chat uma barra com os últimos 5 Super Chats e Super Stickers e seus valores. Escolha um para ler a mensagem. A barra aparece com o primeiro que ela vê."
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "Super Chats recentes"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "Um Super Sticker, sem mensagem"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "Este Super Chat não tem mensagem."
+  },
   "feature_chatStyleComments_desc": {
     "message": "Deixa os comentários com um visual mais limpo. Comentários fixados, corações do criador, respostas e os botões do YouTube continuam lá."
   },

@@ -3152,7 +3152,34 @@
     "message": "Chat en directo más ligero"
   },
   "feature_lightLiveChat_desc": {
-    "message": "Para directos largos. El chat conserva sus 100 mensajes más recientes en lugar de 250 y añade los nuevos en lotes dos veces por segundo. La barra de Super Chats repinta sus colores una vez por segundo en lugar de en cada fotograma."
+    "message": "Para directos largos. El chat conserva sus 100 mensajes más recientes en lugar de 250 y añade los nuevos en lotes dos veces por segundo. El ticker de Super Chats repinta sus colores una vez por segundo en lugar de en cada fotograma."
+  },
+  "feature_chatKeepDeleted_name": {
+    "message": "Conservar mensajes eliminados del chat"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "Los mensajes del chat que YouTube marca como eliminados se quedan en su sitio, tachados, con la etiqueta de eliminado de YouTube detrás. Se quedan también cuando el menú del chat oculta la actividad de moderación."
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "Sombrear filas alternas del chat"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "Sombrea un mensaje del chat de cada dos para que un chat con mucho movimiento sea más fácil de seguir. Cada mensaje conserva su tono mientras el chat avanza."
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "Barra de Super Chats"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "Fija sobre el chat una barra con los últimos 5 Super Chats y Super Stickers y sus importes. Elige uno para leer su mensaje. La barra aparece con el primero que ve."
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "Super Chats recientes"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "Un Super Sticker, sin mensaje"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "Este Super Chat no tiene mensaje."
   },
   "feature_chatStyleComments_desc": {
     "message": "Da a los comentarios un diseño más limpio. Se mantienen los comentarios fijados, los corazones del creador, las respuestas y los botones de YouTube."

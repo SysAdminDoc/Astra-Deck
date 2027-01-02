@@ -6,6 +6,16 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+
+- Keep Deleted Chat Messages is a new Live Chat switch. A message YouTube marks as deleted stays where it was, struck through, with YouTube's deleted label after it, and it stays even when you've hidden moderation activity from the chat menu.
+- Shade Alternate Chat Rows shades every other chat message so a busy chat is easier to follow. Each message keeps its shade while the chat scrolls, so the stripes don't flicker as old messages drop off the top. It works with Astra's dark chat style too.
+- Super Chat Bar pins a row above the chat with the last 5 Super Chats and Super Stickers and their amounts, newest first. Select one to read its message underneath, and Escape closes it. The bar shows up with the first one it sees and keeps working when Super Chats are hidden from the chat itself.
+
+### Fixed
+
+- In German, Spanish and Italian, Lighter Live Chat's description now calls the Super Chat ticker a ticker, so it doesn't share a name with the new Super Chat Bar.
+
 ## [4.134.0] (2027-01-02)
 
 ### Added

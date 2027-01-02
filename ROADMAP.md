@@ -26,13 +26,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: a placement option puts the bar in the right column and adds related, playlist and chat. The chosen tab holds across videos. Theater Split and the classic layout either work with it or send the bar back below the player. Turning it off restores YouTube's layout.
   Complexity: M
 
-- [ ] P3: Live chat extras: keep deleted messages visible, alternate row shading, a pinned Super Chat bar
-  Why: BetterTTV and HyperChat users lean on these, and Astra can only hide Super Chats.
-  Evidence: BetterTTV's listing ("Split chat lines for easy reading • See deleted links and messages"), HyperChat's settings ("The superchat bar will appear upon reload or when the next superchat arrives").
-  Touches: `extension/live-chat.js`, `extension/live-chat.css`, settings, locales.
-  Acceptance: each is its own switch, deleted messages show struck through instead of vanishing, and the Super Chat bar lists the last few with their amounts.
-  Complexity: M
-
 - [ ] P3: Try the userscript in ScriptCat 1.6.0
   Why: ScriptCat's 1.6.0 beta moves GM APIs out of the page's reach, and the smoke covers only Tampermonkey and Violentmonkey.
   Evidence: ScriptCat's v1.6.0-beta release (2026-12-28); `scripts/smoke-userscript-managers.js:151-155` refuses other managers.

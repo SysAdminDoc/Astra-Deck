@@ -3154,6 +3154,33 @@
   "feature_lightLiveChat_desc": {
     "message": "Pour les longs directs. Le chat garde ses 100 derniers messages au lieu de 250 et ajoute les nouveaux par lots deux fois par seconde. Le bandeau des Super Chats redessine ses couleurs une fois par seconde au lieu de le faire à chaque image."
   },
+  "feature_chatKeepDeleted_name": {
+    "message": "Garder les messages supprimés du chat"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "Les messages du chat que YouTube marque comme supprimés restent à leur place, barrés, suivis de la mention de suppression de YouTube. Ils restent aussi quand le menu du chat masque l'activité de modération."
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "Ombrer une ligne de chat sur deux"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "Ombre un message du chat sur deux pour suivre plus facilement un chat chargé. Chaque message garde son ombrage quand le chat défile."
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "Barre des Super Chats"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "Épingle au-dessus du chat une barre avec les 5 derniers Super Chats et Super Stickers et leurs montants. Choisissez-en un pour lire son message. La barre apparaît avec le premier qu'elle voit."
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "Super Chats récents"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "Un Super Sticker, sans message"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "Ce Super Chat n'a pas de message."
+  },
   "feature_chatStyleComments_desc": {
     "message": "Donne aux commentaires une présentation plus claire. Les commentaires épinglés, les cœurs du créateur, les réponses et les boutons de YouTube restent là."
   },

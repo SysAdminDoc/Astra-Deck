@@ -15,6 +15,14 @@
     const TICKER_ITEMS_SELECTOR = 'yt-live-chat-ticker-renderer #items > *';
     const TICKER_BACKGROUND = '--ytkit-ticker-bg';
     const TICKER_REPAINT_MS = 1000;
+    // YouTube's chat list renders one element per message straight under #items.
+    const ROW_ITEMS_SELECTOR = 'yt-live-chat-item-list-renderer #items > *';
+    const STRIPE_ATTRIBUTE = 'data-ytkit-chat-stripe';
+    const PAID_ROWS_SELECTOR = 'yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer';
+    const SUPERCHAT_BAR_ID = 'ytkit-superchat-bar';
+    const SUPERCHAT_DETAIL_ID = 'ytkit-scb-detail';
+    const SUPERCHAT_BAR_SIZE = 5;
+    const SUPERCHAT_SEEN_LIMIT = 2000;
     const CHAT_FEATURE_IDS = Object.freeze([
         'hideLiveChatEngagement',
         'premiumLiveChat',
@@ -24,7 +32,10 @@
         'chatHighlightRules',
         'chatMembersOnly',
         'defaultToLiveChat',
-        'lightLiveChat'
+        'lightLiveChat',
+        'chatKeepDeleted',
+        'chatAlternateRows',
+        'chatSuperChatBar'
     ]);
     // The chat's Top chat / Live chat menu. Its entries carry no stable
     // names, so the order is the handle: Top first, Live second, in every
@@ -82,6 +93,9 @@
         chatMembersOnly: false,
         defaultToLiveChat: false,
         lightLiveChat: false,
+        chatKeepDeleted: false,
+        chatAlternateRows: false,
+        chatSuperChatBar: false,
         safeStoreProfile: true,
         githubFullProfile: false
     });
@@ -149,12 +163,87 @@
     // the item once a second instead, after YouTube Live CPU Tamer by knoa
     // (https://greasyfork.org/scripts/396532).
     const LIGHT_CSS = `
-        yt-live-chat-item-list-renderer #items > * {
+        ${ROW_ITEMS_SELECTOR} {
             content-visibility: auto;
             contain-intrinsic-size: auto 40px;
         }
         ${TICKER_ITEMS_SELECTOR} #container {
             background: var(${TICKER_BACKGROUND}, none) !important;
+        }
+    `;
+
+    // Keeping deleted messages and shading every other row follow BetterTTV
+    // (https://betterttv.com), and the Super Chat bar follows HyperChat by the
+    // LiveTL team (https://livetl.app/hyperchat).
+    //
+    // A message YouTube marks as deleted keeps its text in #message, and the
+    // row gets [is-deleted]. YouTube's own sheet hides that text, and it hides
+    // the whole row while the chat menu filters moderation activity (the
+    // --yt-live-chat-item-mod-activity-display variable). removeChatItemAction
+    // and removeChatItemByAuthorAction take a message out of the list for
+    // good; those stay gone, since only the server sends them and one of
+    // them may be the answer to a viewer hiding someone.
+    const KEEP_DELETED_CSS = `
+        yt-live-chat-text-message-renderer[is-deleted]:not([in-banner]) {
+            display: flex !important;
+        }
+        yt-live-chat-text-message-renderer[is-deleted] #message {
+            display: inline !important;
+            text-decoration: line-through;
+        }
+        yt-live-chat-text-message-renderer[is-deleted] #show-original {
+            display: none !important;
+        }
+        yt-live-chat-text-message-renderer[is-deleted] #deleted-state {
+            margin-inline-start: 4px;
+        }
+    `;
+
+    // Premium chat draws each message as a card with its own background, so
+    // its shade sits between the card and the hover colors and leaves hover,
+    // focus, the owner's messages and highlighted ones alone.
+    const ALTERNATE_ROWS_CSS = `
+        ${ROW_ITEMS_SELECTOR}[${STRIPE_ATTRIBUTE}="1"]:not([${HIGHLIGHT_ATTRIBUTE}]) {
+            background-color: rgba(128, 128, 128, 0.1);
+        }
+        html[${PREMIUM_ATTRIBUTE}] ${ROW_ITEMS_SELECTOR}[${STRIPE_ATTRIBUTE}="1"]:not(:hover):not(:focus-within):not([author-is-owner]):not([${HIGHLIGHT_ATTRIBUTE}]) {
+            background: #111f31 !important;
+        }
+    `;
+
+    const SUPERCHAT_BAR_CSS = `
+        #${SUPERCHAT_BAR_ID} {
+            --scb-chip: var(--yt-sys-color-baseline--additive-background, var(--yt-spec-badge-chip-background, rgba(255,255,255,.08)));
+            --scb-line: var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer, rgba(255,255,255,.14)));
+            --scb-text: var(--yt-sys-color-baseline--text-primary, var(--yt-spec-text-primary, #f8fafc));
+            --scb-dim: var(--yt-sys-color-baseline--text-secondary, var(--yt-spec-text-secondary, #cbd5e1));
+            flex: none;
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--scb-line);
+            color: var(--scb-text);
+            font: 12px/1.4 Roboto, Arial, sans-serif;
+        }
+        html[${PREMIUM_ATTRIBUTE}] #${SUPERCHAT_BAR_ID} {
+            --scb-chip: #0d1928; --scb-line: rgba(255,255,255,.1); --scb-text: #f8fafc; --scb-dim: #cbd5e1;
+        }
+        #${SUPERCHAT_BAR_ID} ul { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+        #${SUPERCHAT_BAR_ID} li { flex: none; }
+        #${SUPERCHAT_BAR_ID} button {
+            display: inline-flex; align-items: center; gap: 6px; min-height: 28px; max-width: 180px;
+            padding: 0 10px; border: 1px solid var(--scb-line);
+            border-inline-start: 3px solid var(--ytkit-scb-tier, var(--ytkit-accent, #a78bfa));
+            border-radius: 8px; background: var(--scb-chip); color: inherit; font: inherit; cursor: pointer;
+        }
+        #${SUPERCHAT_BAR_ID} button[aria-expanded="true"] { border-color: var(--ytkit-accent, #a78bfa); }
+        #${SUPERCHAT_BAR_ID} button:focus-visible { outline: 2px solid var(--ytkit-accent, #a78bfa); outline-offset: 2px; }
+        #${SUPERCHAT_BAR_ID} .ytkit-scb-amount { font-weight: 700; }
+        #${SUPERCHAT_BAR_ID} .ytkit-scb-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--scb-dim); }
+        #${SUPERCHAT_BAR_ID} .ytkit-scb-detail { margin: 6px 0 0; overflow-wrap: anywhere; }
+        #${SUPERCHAT_BAR_ID} .ytkit-scb-detail[hidden] { display: none; }
+        #${SUPERCHAT_BAR_ID} .ytkit-scb-who { margin-inline-end: 6px; font-weight: 700; }
+        @media (forced-colors: active) {
+            #${SUPERCHAT_BAR_ID} button { border: 1px solid ButtonText; }
+            #${SUPERCHAT_BAR_ID} button[aria-expanded="true"] { outline: 2px solid Highlight; }
         }
     `;
 
@@ -202,6 +291,12 @@
         let scanQueued = false;
         let reactionController = null;
         let tickerTimer = null;
+        let stripeCount = 0;
+        // Newest first, SUPERCHAT_BAR_SIZE at most.
+        let superChats = [];
+        let seenSuperChats = new Set();
+        let superChatBar = null;
+        let openSuperChat = null;
         // Live chat is picked once per chat load, so switching back to Top
         // chat by hand sticks.
         let liveViewSettled = false;
@@ -371,6 +466,165 @@
                 tickerTimer = null;
             }
             if (!on) restoreTickers();
+        }
+
+        // Each message takes the next shade the first time it shows, keyed to
+        // its id. Shading by position would flip every row each time YouTube
+        // trims the oldest one, and a renderer it reuses for a new message
+        // takes the next shade too.
+        function scanStripes() {
+            doc.querySelectorAll(ROW_ITEMS_SELECTOR).forEach((row) => {
+                const id = row.id || '';
+                if (row.dataset.ytkitChatStripeId === id && row.hasAttribute?.(STRIPE_ATTRIBUTE)) return;
+                row.dataset.ytkitChatStripeId = id;
+                row.setAttribute(STRIPE_ATTRIBUTE, String(stripeCount % 2));
+                stripeCount += 1;
+            });
+        }
+
+        function restoreStripes() {
+            doc.querySelectorAll(ROW_ITEMS_SELECTOR).forEach((row) => {
+                row.removeAttribute?.(STRIPE_ATTRIBUTE);
+                if (row.dataset) delete row.dataset.ytkitChatStripeId;
+            });
+        }
+
+        // A Super Sticker has no #message at all; a Super Chat can have an
+        // empty one.
+        function readSuperChat(row) {
+            const text = (selector) => row.querySelector?.(selector)?.textContent?.trim() || '';
+            const amount = text('#purchase-amount') || text('#purchase-amount-chip');
+            // Rendered before YouTube filled it in; the next scan reads it.
+            if (!amount) return null;
+            const author = text('#author-name');
+            const messageNode = row.querySelector?.('#message');
+            const message = messageNode?.textContent?.trim() || '';
+            return {
+                id: row.id || `${author}|${amount}|${message}`,
+                author,
+                amount,
+                message,
+                sticker: !messageNode,
+                tier: row.style?.getPropertyValue?.('--yt-live-chat-paid-message-primary-color') || ''
+            };
+        }
+
+        function superChatDetail() {
+            return superChatBar?.querySelector?.(`#${SUPERCHAT_DETAIL_ID}`) || null;
+        }
+
+        function showSuperChat(id) {
+            openSuperChat = superChats.some((entry) => entry.id === id) ? id : null;
+            (superChatBar?.querySelectorAll?.('button') || []).forEach((button) => {
+                button.setAttribute('aria-expanded', String(button.dataset.superChatId === openSuperChat));
+            });
+            const detail = superChatDetail();
+            if (!detail) return;
+            const entry = superChats.find((item) => item.id === openSuperChat);
+            detail.replaceChildren();
+            detail.hidden = !entry;
+            if (!entry) return;
+            const who = doc.createElement('strong');
+            who.className = 'ytkit-scb-who';
+            who.textContent = entry.author;
+            const body = doc.createElement('span');
+            body.textContent = entry.sticker
+                ? t('liveChatSuperChatStickerNote', 'A Super Sticker, with no message')
+                : (entry.message || t('liveChatSuperChatNoMessage', 'This Super Chat has no message.'));
+            detail.append(who, body);
+        }
+
+        function ensureSuperChatBar() {
+            if (superChatBar) return superChatBar;
+            const bar = doc.createElement('section');
+            bar.id = SUPERCHAT_BAR_ID;
+            bar.setAttribute('aria-label', t('liveChatSuperChatBarLabel', 'Recent Super Chats'));
+            const list = doc.createElement('ul');
+            const detail = doc.createElement('p');
+            detail.id = SUPERCHAT_DETAIL_ID;
+            detail.className = 'ytkit-scb-detail';
+            detail.setAttribute('aria-live', 'polite');
+            detail.hidden = true;
+            bar.append(list, detail);
+            bar.addEventListener('keydown', (event) => {
+                if (event.key !== 'Escape' || !openSuperChat) return;
+                event.preventDefault();
+                event.stopPropagation();
+                showSuperChat(null);
+            });
+            superChatBar = bar;
+            return bar;
+        }
+
+        // Just above YouTube's chat list, once there's something to show.
+        function placeSuperChatBar() {
+            if (!superChatBar || (superChatBar.isConnected && superChatBar.parentElement)) return;
+            doc.querySelector('yt-live-chat-item-list-renderer')?.insertAdjacentElement?.('beforebegin', superChatBar);
+        }
+
+        function renderSuperChatBar() {
+            const bar = ensureSuperChatBar();
+            const list = bar.querySelector('ul');
+            const focusedId = bar.contains?.(doc.activeElement) ? doc.activeElement?.dataset?.superChatId : null;
+            list.replaceChildren();
+            superChats.forEach((entry) => {
+                const item = doc.createElement('li');
+                const button = doc.createElement('button');
+                button.type = 'button';
+                button.dataset.superChatId = entry.id;
+                button.setAttribute('aria-controls', SUPERCHAT_DETAIL_ID);
+                button.setAttribute('aria-expanded', 'false');
+                if (entry.tier) button.style.setProperty('--ytkit-scb-tier', entry.tier);
+                const amount = doc.createElement('span');
+                amount.className = 'ytkit-scb-amount';
+                amount.textContent = entry.amount;
+                const author = doc.createElement('span');
+                author.className = 'ytkit-scb-author';
+                author.textContent = entry.author;
+                button.append(amount, author);
+                button.addEventListener('click', () => showSuperChat(openSuperChat === entry.id ? null : entry.id));
+                item.append(button);
+                list.append(item);
+                if (entry.id === focusedId) button.focus?.({ preventScroll: true });
+            });
+            showSuperChat(openSuperChat);
+            placeSuperChatBar();
+        }
+
+        function scanSuperChats() {
+            const rows = doc.querySelectorAll(PAID_ROWS_SELECTOR);
+            let added = false;
+            rows.forEach((row) => {
+                const entry = readSuperChat(row);
+                if (!entry || seenSuperChats.has(entry.id)) return;
+                seenSuperChats.add(entry.id);
+                superChats.unshift(entry);
+                added = true;
+            });
+            if (seenSuperChats.size > SUPERCHAT_SEEN_LIMIT) {
+                // Rows still in the chat stay known, so they aren't listed again.
+                seenSuperChats = new Set(superChats.map((entry) => entry.id));
+                rows.forEach((row) => {
+                    const entry = readSuperChat(row);
+                    if (entry) seenSuperChats.add(entry.id);
+                });
+            }
+            superChats = superChats.slice(0, SUPERCHAT_BAR_SIZE);
+            if (added) renderSuperChatBar();
+            else placeSuperChatBar();
+        }
+
+        function removeSuperChatBar() {
+            superChatBar?.remove();
+            superChatBar = null;
+            openSuperChat = null;
+            superChats = [];
+            seenSuperChats = new Set();
+        }
+
+        function syncChatExtras() {
+            if (settings.chatAlternateRows !== true) restoreStripes();
+            if (settings.chatSuperChatBar !== true) removeSuperChatBar();
         }
 
         function createReactionController() {
@@ -677,6 +931,9 @@
             const highlighting = Boolean(chatRules?.compileSettings(settings).highlight.length);
             setStyle('chatHighlightRules', chatRules?.HIGHLIGHT_CSS || '', highlighting, true);
             setStyle('lightLiveChat', LIGHT_CSS, settings.lightLiveChat === true);
+            setStyle('chatKeepDeleted', KEEP_DELETED_CSS, settings.chatKeepDeleted === true);
+            setStyle('chatAlternateRows', ALTERNATE_ROWS_CSS, settings.chatAlternateRows === true);
+            setStyle('chatSuperChatBar', SUPERCHAT_BAR_CSS, settings.chatSuperChatBar === true);
         }
 
         async function syncReactionController() {
@@ -721,6 +978,8 @@
             scanPremiumMessages();
             scanMessageFilters();
             if (settings.lightLiveChat === true) paintTickers(false);
+            if (settings.chatAlternateRows === true) scanStripes();
+            if (settings.chatSuperChatBar === true) scanSuperChats();
         }
 
         function queueScan() {
@@ -738,6 +997,7 @@
             restoreFilteredMessages();
             applyStyles();
             syncLightChat();
+            syncChatExtras();
             await syncReactionController();
             scan();
         }
@@ -794,7 +1054,10 @@
             restorePremiumMessages();
             restoreFilteredMessages();
             restoreTickers();
-            ['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules', 'lightLiveChat']
+            restoreStripes();
+            removeSuperChatBar();
+            ['hideLiveChatEngagement', 'hideAiSummary', 'hiddenChatElementsManager', 'reactionSpammer', 'chatHighlightRules',
+                'lightLiveChat', 'chatKeepDeleted', 'chatAlternateRows', 'chatSuperChatBar']
                 .forEach((id) => setStyle(id, '', false));
             doc.documentElement?.removeAttribute?.(LIGHT_ATTRIBUTE);
             doc.documentElement?.removeAttribute?.(PREMIUM_ATTRIBUTE);

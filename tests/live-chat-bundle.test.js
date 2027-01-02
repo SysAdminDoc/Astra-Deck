@@ -476,7 +476,10 @@ test('live-chat module declares the complete scoped feature set', () => {
         'chatHighlightRules',
         'chatMembersOnly',
         'defaultToLiveChat',
-        'lightLiveChat'
+        'lightLiveChat',
+        'chatKeepDeleted',
+        'chatAlternateRows',
+        'chatSuperChatBar'
     ]);
 });
 

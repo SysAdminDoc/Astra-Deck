@@ -1,6 +1,7 @@
 /**
- * Astra Deck: Chat Filter Rules, Chat Highlight Rules, Members Only Chat and
- * Lighter Live Chat
+ * Astra Deck: Chat Filter Rules, Chat Highlight Rules, Members Only Chat,
+ * Lighter Live Chat, Keep Deleted Chat Messages, Shade Alternate Chat Rows
+ * and Super Chat Bar
  *
  * Those settings rows, and the chat pass the userscript runs inside the
  * live chat frame. The extension keeps ytkit.js out of that frame and runs
@@ -134,6 +135,34 @@
                 description: t('feature_lightLiveChat_desc', 'For long streams. Chat keeps its newest 100 messages instead of 250 and adds new ones in batches twice a second. The Super Chat ticker repaints its colors once a second instead of on every frame.'),
                 group: 'Live Chat',
                 icon: 'gauge',
+                init() {},
+                destroy() {}
+            },
+            // These three also work in the chat frame, in features/live-chat/index.js.
+            {
+                id: 'chatKeepDeleted',
+                name: t('feature_chatKeepDeleted_name', 'Keep Deleted Chat Messages'),
+                description: t('feature_chatKeepDeleted_desc', 'Chat messages YouTube marks as deleted stay in place, struck through, with YouTube\'s deleted label after them. They stay even when the chat menu hides moderation activity.'),
+                group: 'Live Chat',
+                icon: 'eye',
+                init() {},
+                destroy() {}
+            },
+            {
+                id: 'chatAlternateRows',
+                name: t('feature_chatAlternateRows_name', 'Shade Alternate Chat Rows'),
+                description: t('feature_chatAlternateRows_desc', 'Shades every other chat message so a busy chat is easier to follow. A message keeps its shade as the chat scrolls.'),
+                group: 'Live Chat',
+                icon: 'rows-3',
+                init() {},
+                destroy() {}
+            },
+            {
+                id: 'chatSuperChatBar',
+                name: t('feature_chatSuperChatBar_name', 'Super Chat Bar'),
+                description: t('feature_chatSuperChatBar_desc', 'Pins a bar above the chat with the last 5 Super Chats and Super Stickers and their amounts. Select one to read its message. The bar shows up with the first one it sees.'),
+                group: 'Live Chat',
+                icon: 'circle-dollar-sign',
                 init() {},
                 destroy() {}
             }

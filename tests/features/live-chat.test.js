@@ -354,3 +354,120 @@ test('Lighter Live Chat marks the frame for the page world and repaints the tick
     assert.equal(item.style.getPropertyValue('--ytkit-ticker-bg'), '');
     assert.equal(intervals[0].cleared, true);
 });
+
+test('deleted messages stay struck through, and each message keeps its row shade as the chat trims', async () => {
+    const { fakeTreeDocument, fakeNode } = require('../helpers/monolith');
+    const { createLiveChatRuntime } = require('../../extension/features/live-chat/index.js');
+    const row = (id) => {
+        const node = fakeNode({ tag: 'yt-live-chat-text-message-renderer' });
+        node.id = id;
+        return node;
+    };
+    let rows = [row('a'), row('b'), row('c')];
+    const doc = fakeTreeDocument((selector) => (selector === 'yt-live-chat-item-list-renderer #items > *' ? rows : null));
+    let onMutation = null;
+    const win = {
+        location: { pathname: '/live_chat' },
+        MutationObserver: class { constructor(fn) { onMutation = fn; } observe() {} disconnect() {} },
+        requestAnimationFrame: (fn) => fn(),
+        addEventListener() {},
+        removeEventListener() {}
+    };
+    const styles = new Map();
+    const runtime = createLiveChatRuntime({
+        document: doc,
+        window: win,
+        browser: { storage: { local: { get: async () => ({ ytSuiteSettings: { chatKeepDeleted: true, chatAlternateRows: true } }) }, onChanged: { addListener() {}, removeListener() {} } } },
+        core: {},
+        schemaApi: {},
+        injectStyle: (css, id) => { styles.set(id, css); return fakeNode(); }
+    });
+    await runtime.start();
+    const deleted = styles.get('chatKeepDeleted') || '';
+    assert.match(deleted, /yt-live-chat-text-message-renderer\[is-deleted\]:not\(\[in-banner\]\) \{\s*display: flex !important/,
+        'a row the chat menu hides as moderation activity comes back');
+    assert.match(deleted, /\[is-deleted\] #message \{\s*display: inline !important;\s*text-decoration: line-through/);
+    assert.match(styles.get('chatAlternateRows') || '', /\[data-ytkit-chat-stripe="1"\]/);
+
+    const shades = () => rows.map((node) => `${node.id}:${node.getAttribute('data-ytkit-chat-stripe')}`);
+    assert.deepEqual(shades(), ['a:0', 'b:1', 'c:0']);
+    // YouTube drops the oldest row and adds one. Shading by position would
+    // flip every row here.
+    rows = [rows[1], rows[2], row('d')];
+    onMutation();
+    assert.deepEqual(shades(), ['b:1', 'c:0', 'd:1']);
+    // A recycled renderer holding a new message takes the next shade.
+    rows[0].id = 'e';
+    onMutation();
+    assert.deepEqual(shades(), ['e:0', 'c:0', 'd:1']);
+
+    runtime.destroy();
+    assert.deepEqual(rows.map((node) => node.getAttribute('data-ytkit-chat-stripe')), [null, null, null]);
+});
+
+test('the Super Chat bar lists the last five with their amounts and opens a message on demand', async () => {
+    const { fakeTreeDocument, fakeNode } = require('../helpers/monolith');
+    const { createLiveChatRuntime } = require('../../extension/features/live-chat/index.js');
+    const text = (value) => {
+        const node = fakeNode({ tag: 'span' });
+        node.textContent = value;
+        return node;
+    };
+    const paid = (id, author, amount, message) => {
+        const node = fakeNode({ tag: message == null ? 'yt-live-chat-paid-sticker-renderer' : 'yt-live-chat-paid-message-renderer' });
+        node.id = id;
+        const parts = {
+            '#author-name': text(author),
+            '#purchase-amount': message == null ? null : text(amount),
+            '#purchase-amount-chip': message == null ? text(amount) : null,
+            '#message': message == null ? null : text(message)
+        };
+        node.querySelector = (selector) => parts[selector] || null;
+        return node;
+    };
+    let rows = [paid('p1', 'Ana', '$5.00', 'hello'), paid('p2', 'Ben', '$2.00', null)];
+    const doc = fakeTreeDocument((selector) => (
+        selector === 'yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer' ? rows : null));
+    const list = doc.createElement('yt-live-chat-item-list-renderer');
+    doc.body.append(list);
+    let onMutation = null;
+    const win = {
+        location: { pathname: '/live_chat' },
+        MutationObserver: class { constructor(fn) { onMutation = fn; } observe() {} disconnect() {} },
+        requestAnimationFrame: (fn) => fn(),
+        addEventListener() {},
+        removeEventListener() {}
+    };
+    const runtime = createLiveChatRuntime({
+        document: doc,
+        window: win,
+        browser: { storage: { local: { get: async () => ({ ytSuiteSettings: { chatSuperChatBar: true } }) }, onChanged: { addListener() {}, removeListener() {} } } },
+        core: {},
+        schemaApi: {},
+        injectStyle: () => fakeNode()
+    });
+    await runtime.start();
+    const bar = doc.querySelector('#ytkit-superchat-bar');
+    assert.ok(bar, 'the bar is placed once a Super Chat shows');
+    assert.ok(doc.body.children.indexOf(bar) === doc.body.children.indexOf(list) - 1, 'it sits just above the chat list');
+    const chips = () => bar.querySelectorAll('button').map((button) => button.textContent);
+    assert.deepEqual(chips(), ['$2.00Ben', '$5.00Ana'], 'newest first');
+
+    rows = [...rows, paid('p3', 'Cy', '$1.00', 'a'), paid('p4', 'Di', '$1.00', 'b'), paid('p5', 'Ed', '$1.00', 'c'), paid('p6', 'Flo', '$20.00', '')];
+    onMutation();
+    assert.deepEqual(chips(), ['$20.00Flo', '$1.00Ed', '$1.00Di', '$1.00Cy', '$2.00Ben']);
+
+    const detail = bar.querySelector('#ytkit-scb-detail');
+    const [flo, , , , ben] = bar.querySelectorAll('button');
+    flo.dispatchEvent({ type: 'click' });
+    assert.equal(flo.getAttribute('aria-expanded'), 'true');
+    assert.equal(detail.textContent, 'FloThis Super Chat has no message.');
+    ben.dispatchEvent({ type: 'click' });
+    assert.equal(flo.getAttribute('aria-expanded'), 'false');
+    assert.equal(detail.textContent, 'BenA Super Sticker, with no message');
+    ben.dispatchEvent({ type: 'click' });
+    assert.equal(detail.hidden, true);
+
+    runtime.destroy();
+    assert.ok(!doc.querySelector('#ytkit-superchat-bar'), 'destroy takes the bar away');
+});

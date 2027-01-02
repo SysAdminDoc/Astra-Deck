@@ -3152,7 +3152,34 @@
     "message": "Leichterer Live-Chat"
   },
   "feature_lightLiveChat_desc": {
-    "message": "Für lange Streams. Der Chat behält seine neuesten 100 Nachrichten statt 250 und fügt neue zweimal pro Sekunde gebündelt hinzu. Die Super-Chat-Leiste zeichnet ihre Farben einmal pro Sekunde statt in jedem Frame neu."
+    "message": "Für lange Streams. Der Chat behält seine neuesten 100 Nachrichten statt 250 und fügt neue zweimal pro Sekunde gebündelt hinzu. Der Super-Chat-Ticker zeichnet seine Farben einmal pro Sekunde statt in jedem Frame neu."
+  },
+  "feature_chatKeepDeleted_name": {
+    "message": "Gelöschte Chatnachrichten behalten"
+  },
+  "feature_chatKeepDeleted_desc": {
+    "message": "Chatnachrichten, die YouTube als gelöscht markiert, bleiben durchgestrichen an ihrem Platz, gefolgt von YouTubes Gelöscht-Hinweis. Sie bleiben auch, wenn das Chatmenü Moderationsaktivitäten ausblendet."
+  },
+  "feature_chatAlternateRows_name": {
+    "message": "Chatzeilen abwechselnd schattieren"
+  },
+  "feature_chatAlternateRows_desc": {
+    "message": "Schattiert jede zweite Chatnachricht, damit man einem vollen Chat leichter folgen kann. Eine Nachricht behält ihre Schattierung, während der Chat weiterläuft."
+  },
+  "feature_chatSuperChatBar_name": {
+    "message": "Super-Chat-Leiste"
+  },
+  "feature_chatSuperChatBar_desc": {
+    "message": "Heftet über dem Chat eine Leiste mit den letzten 5 Super Chats und Super Stickern samt Betrag an. Wähle einen aus, um seine Nachricht zu lesen. Die Leiste erscheint mit dem ersten, den sie sieht."
+  },
+  "liveChatSuperChatBarLabel": {
+    "message": "Letzte Super Chats"
+  },
+  "liveChatSuperChatStickerNote": {
+    "message": "Ein Super Sticker, ohne Nachricht"
+  },
+  "liveChatSuperChatNoMessage": {
+    "message": "Dieser Super Chat hat keine Nachricht."
   },
   "feature_chatStyleComments_desc": {
     "message": "Gibt Kommentaren ein übersichtlicheres Layout. Angepinnte Kommentare, Herzen, Antworten und YouTubes eigene Schaltflächen bleiben."
