@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Conserva una piccola immagine del fotogramma con ogni scheda di studio. Lo userscript salva solo il testo."
   },
+  "feature_captionSoundCues_name": {
+    "message": "Evidenzia i suoni nei sottotitoli"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "Mostra i suoni tra parentesi, come [Musica] o (risate), e le righe con una nota musicale con un colore proprio e più piccole, così si distinguono dal parlato. Si basa su parentesi e note, quindi funziona con qualsiasi lingua dei sottotitoli."
+  },
+  "feature_captionSoundCues_search": {
+    "message": "suoni, sottotitoli, musica, parentesi, effetti sonori, non udenti"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "Suoni tra parentesi"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "Evidenzia i suoni tra parentesi, come [Applausi] o (porta che sbatte)."
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "parentesi, applausi, risate, effetti sonori"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "Righe musicali"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "Evidenzia le righe segnate da una nota musicale, come i testi cantati."
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "nota musicale, testo, canto, canzone"
+  },
   "studyCardSave": {
     "message": "Salva la riga come scheda di studio"
   },

@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Guarda uma imagem pequena do quadro com cada cartão de estudo. O userscript salva só o texto."
   },
+  "feature_captionSoundCues_name": {
+    "message": "Destacar sons nas legendas"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "Mostra os sons entre colchetes, como [Música] ou (risos), e as linhas com uma nota musical em cor própria e tamanho menor, para que se destaquem da fala. Ele se guia pelos colchetes e notas, então funciona em qualquer idioma de legenda."
+  },
+  "feature_captionSoundCues_search": {
+    "message": "sons, legendas, música, colchetes, efeitos sonoros, surdos"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "Sons entre colchetes"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "Destaca os sons entre colchetes, como [Aplausos] ou (porta batendo)."
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "colchetes, aplausos, risos, efeitos sonoros"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "Linhas de música"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "Destaca as linhas marcadas com uma nota musical, como letras cantadas."
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "nota musical, letra, canto, canção"
+  },
   "studyCardSave": {
     "message": "Salvar linha como cartão de estudo"
   },

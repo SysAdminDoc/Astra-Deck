@@ -1307,6 +1307,202 @@
 
     // Caption Study Mode and Selectable Second Subtitles, spread into the
     // settings list right after the Dual Subtitles rows.
+    // ── Sound cue highlights ──
+    //
+    // Non-speech cues in YouTube's captions, found by their brackets and by
+    // music notes rather than by English words, so every caption language
+    // works. A line with a note is a music line as a whole. Otherwise each
+    // bracketed run of up to 60 characters, full-width brackets included, is a
+    // cue. A line with neither is left exactly as YouTube drew it.
+    const SOUND_CUE_RE = /\[[^[\]\n]{1,60}\]|\([^()\n]{1,60}\)|［[^［］\n]{1,60}］|（[^（）\n]{1,60}）|【[^【】\n]{1,60}】|〔[^〔〕\n]{1,60}〕/g;
+    const MUSIC_NOTE_RE = /[♪♫♬♩]/;
+    const SOUND_CUE_CLASS = 'ytkit-sound-cue';
+    const CUE_BRACKETS_ATTR = 'data-ytkit-cue-brackets';
+    const CUE_MUSIC_ATTR = 'data-ytkit-cue-music';
+
+    // One caption line's parts, [{ text, cue }], cue being '', 'bracket' or 'music'.
+    function splitSoundCues(text) {
+        const value = String(text || '');
+        if (!value) return [];
+        if (MUSIC_NOTE_RE.test(value)) return [{ text: value, cue: 'music' }];
+        const parts = [];
+        let last = 0;
+        for (const match of value.matchAll(SOUND_CUE_RE)) {
+            if (match.index > last) parts.push({ text: value.slice(last, match.index), cue: '' });
+            parts.push({ text: match[0], cue: 'bracket' });
+            last = match.index + match[0].length;
+        }
+        if (last < value.length) parts.push({ text: value.slice(last), cue: '' });
+        return parts;
+    }
+
+    // Wraps the cues of every caption line in a span. Only the look changes:
+    // the text, and so whatever reads captions, stays the same.
+    function createSoundCueRuntime(options = {}) {
+        const doc = options.document || (typeof document !== 'undefined' ? document : null);
+        const Observer = options.MutationObserver
+            || (typeof MutationObserver !== 'undefined' ? MutationObserver : null);
+        const every = options.setInterval || ((fn, ms) => setInterval(fn, ms));
+        const stopEvery = options.clearInterval || ((id) => clearInterval(id));
+        const plain = new WeakMap();    // caption line -> text already known to have no cue
+        const watched = new Map();      // caption container -> its observer
+        let poll = null;
+
+        function shape(segment) {
+            const text = segment.textContent || '';
+            if (plain.get(segment) === text) return;
+            // Shaped already, unless YouTube redrew the line with the same words.
+            if (segment.querySelector?.(`.${SOUND_CUE_CLASS}`)) return;
+            const parts = splitSoundCues(text);
+            if (!parts.some(part => part.cue)) {
+                plain.set(segment, text);
+                return;
+            }
+            // Plain text only: anything else YouTube put in the line stays put.
+            const foreign = Array.from(segment.childNodes || [])
+                .some(node => node.nodeType !== 3 && !node.classList?.contains?.(SOUND_CUE_CLASS));
+            if (foreign) {
+                plain.set(segment, text);
+                return;
+            }
+            const nodes = parts.map((part) => {
+                if (!part.cue) return doc.createTextNode(part.text);
+                const span = doc.createElement('span');
+                span.className = SOUND_CUE_CLASS;
+                span.dataset.cue = part.cue;
+                span.textContent = part.text;
+                return span;
+            });
+            segment.replaceChildren(...nodes);
+        }
+
+        function scan(container) {
+            container.querySelectorAll('.ytp-caption-segment').forEach(shape);
+        }
+
+        function attach() {
+            if (!doc || !Observer) return;
+            for (const [container, observer] of watched) {
+                if (container.isConnected) continue;
+                observer.disconnect();
+                watched.delete(container);
+            }
+            for (const container of doc.querySelectorAll('.ytp-caption-window-container')) {
+                if (watched.has(container)) continue;
+                const observer = new Observer(() => scan(container));
+                observer.observe(container, { childList: true, subtree: true, characterData: true });
+                watched.set(container, observer);
+                scan(container);
+            }
+        }
+
+        return {
+            start() {
+                if (poll !== null) return;
+                attach();
+                // The player, and its caption container, can come later.
+                poll = every(() => {
+                    if (!watched.size || Array.from(watched.keys()).some(container => !container.isConnected)) attach();
+                }, 2000);
+            },
+            stop() {
+                if (poll !== null) stopEvery(poll);
+                poll = null;
+                for (const observer of watched.values()) observer.disconnect();
+                watched.clear();
+                const parents = new Set();
+                doc?.querySelectorAll(`.${SOUND_CUE_CLASS}`).forEach((span) => {
+                    if (span.parentNode) parents.add(span.parentNode);
+                    span.replaceWith(doc.createTextNode(span.textContent));
+                });
+                parents.forEach(parent => parent.normalize?.());
+            },
+            attach,
+            shape
+        };
+    }
+
+    function createSoundCueFeatures(deps = {}) {
+        const t = typeof deps.t === 'function' ? deps.t : (_key, fallback) => fallback;
+        const doc = deps.document || (typeof document !== 'undefined' ? document : null);
+        const settings = () => deps.appState?.settings || {};
+        const injectStyle = typeof deps.injectStyle === 'function' ? deps.injectStyle : () => ({ remove() {} });
+        const getFeatureById = typeof deps.getFeatureById === 'function' ? deps.getFeatureById : () => null;
+        const reapply = () => {
+            const parent = getFeatureById('captionSoundCues');
+            if (parent?._runtime) parent._apply();
+        };
+        return [
+            {
+                id: 'captionSoundCues',
+                name: t('feature_captionSoundCues_name', 'Highlight Sound Cues in Captions'),
+                description: t('feature_captionSoundCues_desc', 'Shows sound cues in brackets, like [Music] or (laughing), and lines with a music note in their own color and a smaller size, so they stand apart from speech. It goes by the brackets and notes, so it works in any caption language.'),
+                group: 'Video Player',
+                icon: 'subtitles',
+                _runtime: null,
+                _styleEl: null,
+                // A creator-styled track keeps its own colors.
+                _apply() {
+                    const html = doc?.documentElement;
+                    if (!html) return;
+                    const on = (key, attr) => {
+                        if (settings()[key] !== false) html.setAttribute(attr, '');
+                        else html.removeAttribute(attr);
+                    };
+                    on('captionSoundCueBrackets', CUE_BRACKETS_ATTR);
+                    on('captionSoundCueMusic', CUE_MUSIC_ATTR);
+                },
+                init() {
+                    this._styleEl = injectStyle(`
+                        html[${CUE_BRACKETS_ATTR}]:not([data-ytkit-creator-captions]) .${SOUND_CUE_CLASS}[data-cue="bracket"] {
+                            color: #fcd34d !important;
+                            font-size: 0.85em;
+                            font-style: italic;
+                        }
+                        html[${CUE_MUSIC_ATTR}]:not([data-ytkit-creator-captions]) .${SOUND_CUE_CLASS}[data-cue="music"] {
+                            color: #c4b5fd !important;
+                            font-size: 0.9em;
+                            font-style: italic;
+                        }
+                    `, this.id, true);
+                    this._apply();
+                    this._runtime = createSoundCueRuntime({ document: doc });
+                    this._runtime.start();
+                },
+                destroy() {
+                    this._runtime?.stop();
+                    this._runtime = null;
+                    this._styleEl?.remove?.();
+                    this._styleEl = null;
+                    doc?.documentElement?.removeAttribute?.(CUE_BRACKETS_ATTR);
+                    doc?.documentElement?.removeAttribute?.(CUE_MUSIC_ATTR);
+                }
+            },
+            {
+                id: 'captionSoundCueBrackets',
+                name: t('feature_captionSoundCueBrackets_name', 'Bracketed Cues'),
+                description: t('feature_captionSoundCueBrackets_desc', 'Highlight cues in brackets, like [Applause] or (door slams).'),
+                group: 'Video Player',
+                icon: 'subtitles',
+                isSubFeature: true,
+                parentId: 'captionSoundCues',
+                init: reapply,
+                destroy: reapply
+            },
+            {
+                id: 'captionSoundCueMusic',
+                name: t('feature_captionSoundCueMusic_name', 'Music Lines'),
+                description: t('feature_captionSoundCueMusic_desc', 'Highlight lines marked with a music note, like sung lyrics.'),
+                group: 'Video Player',
+                icon: 'music',
+                isSubFeature: true,
+                parentId: 'captionSoundCues',
+                init: reapply,
+                destroy: reapply
+            }
+        ];
+    }
+
     function createCaptionStudyFeatures(deps = {}) {
         const t = typeof deps.t === 'function' ? deps.t : (_key, fallback) => fallback;
         const doc = deps.document || (typeof document !== 'undefined' ? document : null);
@@ -1381,7 +1577,10 @@
         createCaptionStudyController,
         createCaptionStudyRuntime,
         createCaptionStudyFeatures,
-        isNonSpeechCue
+        isNonSpeechCue,
+        splitSoundCues,
+        createSoundCueRuntime,
+        createSoundCueFeatures
     });
 
     // v4.47.0 NF5 wave 1: register with the v4.7.0 lifecycle module so
@@ -1419,7 +1618,10 @@
             createCaptionStudyController,
             createCaptionStudyRuntime,
             createCaptionStudyFeatures,
-            isNonSpeechCue
+            isNonSpeechCue,
+            splitSoundCues,
+            createSoundCueRuntime,
+            createSoundCueFeatures
         };
     }
 })();

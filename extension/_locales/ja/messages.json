@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "学習カードごとに動画の小さな静止画を保存します。ユーザースクリプトはテキストだけを保存します。"
   },
+  "feature_captionSoundCues_name": {
+    "message": "字幕の効果音を強調"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "[音楽] や (笑い) のような括弧内の効果音と、音符の付いた行を専用の色と小さめのサイズで表示し、セリフと区別しやすくします。括弧と音符で判断するので、どの字幕言語でも使えます。"
+  },
+  "feature_captionSoundCues_search": {
+    "message": "効果音, 字幕, 音楽, 括弧, 聴覚障害"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "括弧内の効果音"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "[拍手] や (ドアが閉まる音) のような括弧内の効果音を強調します。"
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "括弧, 拍手, 笑い, 効果音"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "音楽の行"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "歌詞など、音符の付いた行を強調します。"
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "音符, 歌詞, 歌"
+  },
   "studyCardSave": {
     "message": "行を学習カードとして保存"
   },

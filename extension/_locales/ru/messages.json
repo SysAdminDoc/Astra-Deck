@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Сохраняет небольшой кадр из видео с каждой учебной карточкой. Юзерскрипт сохраняет только текст."
   },
+  "feature_captionSoundCues_name": {
+    "message": "Выделять звуки в субтитрах"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "Показывает звуковые пометки в скобках, например [Музыка] или (смех), и строки с нотой своим цветом и чуть мельче, чтобы они отличались от речи. Ориентируется на скобки и ноты, поэтому работает с субтитрами на любом языке."
+  },
+  "feature_captionSoundCues_search": {
+    "message": "звуки, субтитры, музыка, скобки, звуковые эффекты, слабослышащие"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "Пометки в скобках"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "Выделяет пометки в скобках, например [Аплодисменты] или (хлопает дверь)."
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "скобки, аплодисменты, смех, звуковые эффекты"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "Музыкальные строки"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "Выделяет строки с нотой, например текст песни."
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "нота, текст песни, пение"
+  },
   "studyCardSave": {
     "message": "Сохранить строку как учебную карточку"
   },

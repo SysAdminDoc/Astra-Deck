@@ -5269,6 +5269,9 @@ const STORAGE_KEYS = Object.freeze({
             captionStudyMode: false,
             captionStudyCards: false,
             captionStudyCardFrames: true,
+            captionSoundCues: false,
+            captionSoundCueBrackets: true,
+            captionSoundCueMusic: true,
             subtitleStyling: false,
             subStyleFontSize: 100,           // 50-300%
             subStyleFontFamily: 'default',   // default | sans | serif | mono | 'YouTube Sans'
@@ -31147,6 +31150,13 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {},
             destroy() {}
         }]),
+        // Highlight Sound Cues in Captions, also in features/subtitles/index.js.
+        ...(globalThis.YTKitFeatures?.subtitles?.createSoundCueFeatures?.({
+            appState,
+            injectStyle,
+            getFeatureById,
+            t
+        }) || []),
         // Study Cards from Captions lives in features/study-cards/index.js.
         ...(globalThis.YTKitFeatures?.studyCards?.createStudyCardsFeatures?.({
             pages: [PageTypes.WATCH],

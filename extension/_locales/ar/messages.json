@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "يحفظ صورة صغيرة من الفيديو مع كل بطاقة دراسة. السكربت يحفظ النص فقط."
   },
+  "feature_captionSoundCues_name": {
+    "message": "تمييز المؤثرات الصوتية في الترجمة"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "يعرض المؤثرات الصوتية بين الأقواس، مثل [موسيقى] أو (ضحك)، والأسطر التي تحمل علامة موسيقية بلون خاص وحجم أصغر حتى تتميز عن الكلام. يعتمد على الأقواس والعلامات الموسيقية، لذا يعمل مع أي لغة ترجمة."
+  },
+  "feature_captionSoundCues_search": {
+    "message": "مؤثرات صوتية، ترجمة، موسيقى، أقواس، ضعاف السمع"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "المؤثرات بين الأقواس"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "تمييز المؤثرات بين الأقواس، مثل [تصفيق] أو (صوت باب)."
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "أقواس، تصفيق، ضحك، مؤثرات صوتية"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "أسطر الموسيقى"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "تمييز الأسطر التي تحمل علامة موسيقية، مثل كلمات الأغاني."
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "علامة موسيقية، كلمات أغنية، غناء"
+  },
   "studyCardSave": {
     "message": "حفظ السطر كبطاقة دراسة"
   },

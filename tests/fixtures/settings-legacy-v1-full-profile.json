@@ -639,6 +639,9 @@
     "captionStudyMode",
     "captionStudyCards",
     "captionStudyCardFrames",
+    "captionSoundCues",
+    "captionSoundCueBrackets",
+    "captionSoundCueMusic",
     "chatHighlightRules",
     "chatMembersOnly",
     "dwBlackScreenFirst"

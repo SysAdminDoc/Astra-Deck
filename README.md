@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.123.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `562` entries across `18` categories |
-| Runtime graph | `155` modules, including `60` peeled feature modules and `365` declared feature IDs |
+| Settings schema | `565` entries across `18` categories |
+| Runtime graph | `155` modules, including `60` peeled feature modules and `368` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 556 settings, with its default, the values it takes and which builds have it.
+Every one of the 559 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -852,7 +852,7 @@ Every one of the 556 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Subtitles</strong>: 19 settings</summary>
+<summary><strong>Subtitles</strong>: 22 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -866,6 +866,9 @@ Every one of the 556 settings, with its default, the values it takes and which b
 | <a id="setting-captionStudyMode"></a><strong>Caption Study Mode</strong><br><code>captionStudyMode</code> | Pauses the video at the end of each caption line so you can read it or say it back, and adds a Replay line button to the player controls. It follows the captions on screen, or your transcript language when captions are off. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.123.0</code> |
 | <a id="setting-captionStudyCards"></a><strong>Study Cards from Captions</strong><br><code>captionStudyCards</code> | Adds Save line and Export buttons to the player controls. Save line keeps the caption line on screen, the second subtitle line when Dual Subtitles shows one, a link to that moment and a still of the frame. Export writes a CSV that Anki imports, with the stills in a ZIP to copy into Anki's collection.media folder. Nothing leaves your browser. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.123.0</code> |
 | <a id="setting-captionStudyCardFrames"></a><strong>Save a Still with Each Card</strong><br><code>captionStudyCardFrames</code> | Keeps a small picture of the video frame with each study card. The userscript saves text only. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.123.0</code> |
+| <a id="setting-captionSoundCues"></a><strong>Highlight Sound Cues in Captions</strong><br><code>captionSoundCues</code> | Shows sound cues in brackets, like [Music] or (laughing), and lines with a music note in their own color and a smaller size, so they stand apart from speech. It goes by the brackets and notes, so it works in any caption language. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.124.0</code> |
+| <a id="setting-captionSoundCueBrackets"></a><strong>Bracketed Cues</strong><br><code>captionSoundCueBrackets</code> | Highlight cues in brackets, like [Applause] or (door slams). | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.124.0</code> |
+| <a id="setting-captionSoundCueMusic"></a><strong>Music Lines</strong><br><code>captionSoundCueMusic</code> | Highlight lines marked with a music note, like sung lyrics. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.124.0</code> |
 | <a id="setting-subtitleStyling"></a><strong>Subtitle Styling</strong><br><code>subtitleStyling</code> | Override YouTube caption appearance: font size, family, and color, plus background, position, and shadow | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-subStyleFontSize"></a><strong>Caption Font Size</strong><br><code>subStyleFontSize</code> | Scale caption text from 50% to 300% | Default: <code>100</code><br>Range: <code>50 to 300</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-subStyleFontFamily"></a><strong>Caption Font Family</strong><br><code>subStyleFontFamily</code> | Choose the typeface used for captions | Default: <code>default</code><br>Values: <code>default</code>, <code>sans</code>, <code>serif</code>, <code>mono</code>, <code>YouTube Sans</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v0.1.0</code> |

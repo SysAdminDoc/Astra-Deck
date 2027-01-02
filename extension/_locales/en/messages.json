@@ -3612,6 +3612,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Keeps a small picture of the video frame with each study card. The userscript saves text only."
   },
+  "feature_captionSoundCues_name": {
+    "message": "Highlight Sound Cues in Captions"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "Shows sound cues in brackets, like [Music] or (laughing), and lines with a music note in their own color and a smaller size, so they stand apart from speech. It goes by the brackets and notes, so it works in any caption language."
+  },
+  "feature_captionSoundCues_search": {
+    "message": "sound cues, captions, subtitles, music, brackets, sound effects, deaf, hard of hearing"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "Bracketed Cues"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "Highlight cues in brackets, like [Applause] or (door slams)."
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "brackets, applause, laughter, sound effects"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "Music Lines"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "Highlight lines marked with a music note, like sung lyrics."
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "music note, lyrics, singing, song"
+  },
   "studyCardSave": {
     "message": "Save line as a study card"
   },

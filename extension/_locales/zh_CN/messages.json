@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "为每张学习卡片保存一张小的视频画面。用户脚本只保存文字。"
   },
+  "feature_captionSoundCues_name": {
+    "message": "突出显示字幕中的声音提示"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "用单独的颜色和较小的字号显示括号中的声音提示（如 [音乐] 或（笑声））以及带音符的行，让它们与对白区分开。它依据括号和音符判断，因此适用于任何字幕语言。"
+  },
+  "feature_captionSoundCues_search": {
+    "message": "声音提示, 字幕, 音乐, 括号, 音效, 听障"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "括号中的提示"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "突出显示括号中的提示，如 [掌声] 或（关门声）。"
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "括号, 掌声, 笑声, 音效"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "音乐行"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "突出显示带音符的行，如演唱的歌词。"
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "音符, 歌词, 演唱"
+  },
   "studyCardSave": {
     "message": "把本行保存为学习卡片"
   },

@@ -170,7 +170,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Study Cards and its stills toggle add 56 more.
     // Chat Highlight Rules and Members Only Chat add 48.
     // Black Screen Before a Reminder adds 27 for its toggle.
-    assert.equal(assessment.totalBytes, 188426);
+    // Highlight Sound Cues adds 84 for its three toggles.
+    assert.equal(assessment.totalBytes, 188510);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

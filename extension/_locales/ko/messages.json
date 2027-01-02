@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "학습 카드마다 영상의 작은 정지 화면을 함께 보관합니다. 사용자 스크립트는 텍스트만 저장합니다."
   },
+  "feature_captionSoundCues_name": {
+    "message": "자막의 소리 표시 강조"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "[음악]이나 (웃음)처럼 괄호 안의 소리 표시와 음표가 붙은 줄을 별도 색상과 작은 크기로 보여 주어 대사와 구분되게 합니다. 괄호와 음표를 기준으로 하므로 어떤 자막 언어에서도 작동합니다."
+  },
+  "feature_captionSoundCues_search": {
+    "message": "소리 표시, 자막, 음악, 괄호, 효과음, 청각 장애"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "괄호 안의 소리"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "[박수]나 (문 닫히는 소리)처럼 괄호 안의 소리 표시를 강조합니다."
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "괄호, 박수, 웃음, 효과음"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "음악 줄"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "노래 가사처럼 음표가 붙은 줄을 강조합니다."
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "음표, 가사, 노래"
+  },
   "studyCardSave": {
     "message": "줄을 학습 카드로 저장"
   },

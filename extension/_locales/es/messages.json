@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Guarda una imagen pequeña del fotograma con cada tarjeta de estudio. El userscript solo guarda texto."
   },
+  "feature_captionSoundCues_name": {
+    "message": "Resaltar sonidos en los subtítulos"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "Muestra los sonidos entre corchetes, como [Música] o (risas), y las líneas con una nota musical en su propio color y un tamaño menor, para que se distingan del diálogo. Se guía por los corchetes y las notas, así que funciona en cualquier idioma de subtítulos."
+  },
+  "feature_captionSoundCues_search": {
+    "message": "sonidos, subtítulos, música, corchetes, efectos de sonido, sordos"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "Sonidos entre corchetes"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "Resalta los sonidos entre corchetes, como [Aplausos] o (portazo)."
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "corchetes, aplausos, risas, efectos de sonido"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "Líneas de música"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "Resalta las líneas marcadas con una nota musical, como letras cantadas."
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "nota musical, letra, canto, canción"
+  },
   "studyCardSave": {
     "message": "Guardar línea como tarjeta de estudio"
   },

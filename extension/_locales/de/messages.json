@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Speichert zu jeder Lernkarte ein kleines Bild des Videos. Das Userscript speichert nur Text."
   },
+  "feature_captionSoundCues_name": {
+    "message": "Geräuschhinweise in Untertiteln hervorheben"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "Zeigt Geräuschhinweise in Klammern, etwa [Musik] oder (lacht), und Zeilen mit einer Musiknote in eigener Farbe und etwas kleiner, damit sie sich von Sprache abheben. Es richtet sich nach Klammern und Noten und funktioniert daher in jeder Untertitelsprache."
+  },
+  "feature_captionSoundCues_search": {
+    "message": "Geräusche, Untertitel, Musik, Klammern, Soundeffekte, hörgeschädigt"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "Hinweise in Klammern"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "Hebt Hinweise in Klammern hervor, etwa [Applaus] oder (Tür knallt)."
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "Klammern, Applaus, Lachen, Soundeffekte"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "Musikzeilen"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "Hebt Zeilen mit einer Musiknote hervor, etwa gesungene Texte."
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "Musiknote, Liedtext, Gesang"
+  },
   "studyCardSave": {
     "message": "Zeile als Lernkarte speichern"
   },

@@ -3595,6 +3595,33 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Garde une petite image de la vidéo avec chaque fiche d'étude. Le userscript n'enregistre que le texte."
   },
+  "feature_captionSoundCues_name": {
+    "message": "Mettre en valeur les sons dans les sous-titres"
+  },
+  "feature_captionSoundCues_desc": {
+    "message": "Affiche les indications sonores entre crochets, comme [Musique] ou (rires), et les lignes avec une note de musique dans leur propre couleur et en plus petit, pour les distinguer des paroles. Il se fie aux crochets et aux notes, donc il fonctionne dans toutes les langues de sous-titres."
+  },
+  "feature_captionSoundCues_search": {
+    "message": "sons, sous-titres, musique, crochets, effets sonores, malentendants"
+  },
+  "feature_captionSoundCueBrackets_name": {
+    "message": "Indications entre crochets"
+  },
+  "feature_captionSoundCueBrackets_desc": {
+    "message": "Met en valeur les indications entre crochets, comme [Applaudissements] ou (porte qui claque)."
+  },
+  "feature_captionSoundCueBrackets_search": {
+    "message": "crochets, applaudissements, rires, effets sonores"
+  },
+  "feature_captionSoundCueMusic_name": {
+    "message": "Lignes de musique"
+  },
+  "feature_captionSoundCueMusic_desc": {
+    "message": "Met en valeur les lignes marquées d'une note de musique, comme les paroles chantées."
+  },
+  "feature_captionSoundCueMusic_search": {
+    "message": "note de musique, paroles, chant, chanson"
+  },
   "studyCardSave": {
     "message": "Enregistrer la ligne comme fiche d'étude"
   },

@@ -15,6 +15,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - When the on-device model still turns the captions down as too long, the key lines you get say so.
 - Black Screen Before a Reminder, under Digital Wellbeing, fades the screen to black for two seconds before a break or limit reminder shows its text. With Reduced Motion on it cuts straight to black. The idea comes from a 2026 study where a plain black screen was the cue people most wanted to keep using.
 - A subscription group can be marked as one creator in its Edit Channels panel, for someone with a main channel, a clips channel and a VOD channel. Its videos then show the group's name in place of each channel's own, and the Group Digest counts the group as one creator. The link still opens the channel the video came from. The mark travels with JSON and OPML exports. Grayjay users asked for this.
+- Highlight Sound Cues in Captions shows cues like [Music] or (laughing) and lines with a music note in their own color and a little smaller, so they're easy to tell from speech. It goes by brackets (full-width ones too) and music notes, so it works in any caption language. Bracketed Cues and Music Lines switch each kind on or off, and a creator-styled track keeps its own colors. The idea comes from a 2026 study where marked sound cues made captions easier to follow for deaf, hard-of-hearing and ADHD viewers.
 
 ### Fixed
 

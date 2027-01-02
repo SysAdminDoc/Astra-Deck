@@ -103,13 +103,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: on pause, Describe sends the frame to the on-device model, reads the answer through a polite live region, and accepts one follow-up question. It's off where image input isn't available. On Edge the answer carries Microsoft's watermark, so the screen reader check in `Roadmap_Blocked.md` also confirms it doesn't change what's spoken.
   Complexity: M
 
-- [ ] P3: Highlight sound cues in captions
-  Why: captions that mark non-speech cues lowered cognitive load for deaf, hard-of-hearing and ADHD learners in a 2026 study.
-  Evidence: arXiv 2603.15977.
-  Touches: `extension/features/subtitles/index.js`.
-  Acceptance: cues in brackets, full-width brackets included, and lines marked with ♪ get their own color and size, and each can be turned off. Cue types come from the bracket and the symbol, not a list of English words, so other caption languages work. Plain text is unchanged.
-  Complexity: S
-
 - [ ] P3: Show the clock time a video or playlist finishes at the current speed
   Why: Chrono does it and Astra's remaining-time display stops at a duration.
   Evidence: Chrono README ("give it a time to finish by, or the minutes you have, and it tells you the speed you need").

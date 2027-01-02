@@ -151,11 +151,12 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Turn Off YouTube's Keys and its list 555, Selectable Second
     // Subtitles and Caption Study Mode 557, Study Cards and its stills 559,
     // Chat Highlight Rules and Members Only Chat 561,
-    // Black Screen Before a Reminder 562.
+    // Black Screen Before a Reminder 562, Highlight Sound Cues and its
+    // two kinds 565.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 562,
-        'SETTINGS_SCHEMA must cover all 562 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 565,
+        'SETTINGS_SCHEMA must cover all 565 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {
