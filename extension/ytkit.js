@@ -6432,6 +6432,9 @@ const STORAGE_KEYS = Object.freeze({
                 return {
                     ok: true,
                     summary,
+                    // The stored lists beyond the core ones the file replaced
+                    // (Watch Time among them), so this tab reloads only those.
+                    replacedKeys: Object.keys(extraDomainWrites),
                     heldInMemory,
                     message: heldInMemory
                         ? `${message} ${t('privateImportHeldNotice', 'This is a private window, so imported history, Watch Feed and bookmarks last only until you close it.')}`
@@ -6598,7 +6601,8 @@ const STORAGE_KEYS = Object.freeze({
             return {
                 ok: true,
                 message: t('statusSettingsImportUndone', 'Import undone. Previous settings and local data restored.'),
-                restored: outcome.restored
+                restored: outcome.restored,
+                replacedKeys: Object.keys(outcome.restored?.extraDomains || {})
             };
         },
         importYouTubeTakeoutWatchHistory(jsonString) {

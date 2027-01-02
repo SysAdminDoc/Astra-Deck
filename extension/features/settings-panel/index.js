@@ -6386,7 +6386,7 @@ function updateAllToggleStates() {
         document.querySelectorAll('.ytkit-feature-custom').forEach((controls) => {
             if (appState.settings[controls.dataset.followsSetting] !== false) controls._ytkitRefresh?.();
         });
-        globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(document, appState.settings, t);
+        globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(document, ledgerSettings(), t);
         // A card note about another setting (Video Loop Button's Player Dock
         // note) shows while that setting is on. Every refresh re-reads it, so
         // the popup, another tab, an import or an undo moves it too.
@@ -6542,11 +6542,13 @@ function attachUIEventListeners() {
             // value here. A list left off keeps its old copy in memory, and
             // the next change to it saves that copy over the import: the
             // marked-watched list was missing.
-            // Watch time joins only when the import replaced it: Watch Time
-            // Tracker then drops its cached ledger, which would otherwise be
-            // saved back over the restored one on the next tick.
-            const watchTimeNow = () => StorageManager.get(STORAGE_KEYS.watchTime, null);
-            const reloadImportedLists = (source, watchTimeBefore) => {
+            // Watch time joins only when the import (or its Undo) says it
+            // replaced it: Watch Time Tracker then drops its cached ledger,
+            // which would otherwise be saved back over the restored one on
+            // the next tick. Comparing the stored value before and after
+            // also fired when the tracker saved during the import, and threw
+            // away the seconds it hadn't saved yet.
+            const reloadImportedLists = (source, replacedKeys) => {
                 const lists = [
                     [STORAGE_KEYS.settings, settingsManager.defaults],
                     [STORAGE_KEYS.hiddenVideos, []],
@@ -6557,7 +6559,7 @@ function attachUIEventListeners() {
                     [STORAGE_KEYS.importedFilterRules, []],
                     [STORAGE_KEYS.bookmarks, {}]
                 ];
-                if (STORAGE_KEYS.watchTime && watchTimeNow() !== watchTimeBefore) {
+                if (STORAGE_KEYS.watchTime && Array.isArray(replacedKeys) && replacedKeys.includes(STORAGE_KEYS.watchTime)) {
                     lists.push([STORAGE_KEYS.watchTime, { days: {}, total: 0 }]);
                 }
                 handleExternalStorageChanges(Object.fromEntries(lists.map(([key, fallback]) => [
@@ -6566,19 +6568,17 @@ function attachUIEventListeners() {
             };
             if (e.target.closest('#ytkit-import')) {
                 handleFileImport(async (content) => {
-                    const watchTimeBefore = watchTimeNow();
                     const result = await settingsManager.importAllSettingsDetailed(content);
                     if (result?.ok) {
-                        reloadImportedLists('import', watchTimeBefore);
+                        reloadImportedLists('import', result.replacedKeys);
                         showToast(result.message, '#22c55e', {
                             duration: 8,
                             action: {
                                 text: t('toastActionUndo', 'Undo'),
                                 onClick: async () => {
-                                    const watchTimeBeforeUndo = watchTimeNow();
                                     const undo = await settingsManager.undoLastSettingsImport();
                                     if (undo?.ok) {
-                                        reloadImportedLists('import-undo', watchTimeBeforeUndo);
+                                        reloadImportedLists('import-undo', undo.replacedKeys);
                                         showToast(undo.message, '#6b7280', { duration: 4, tone: 'neutral' });
                                         setPanelStatus(undo.message, 'warn');
                                     } else {

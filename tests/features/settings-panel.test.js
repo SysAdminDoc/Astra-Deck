@@ -1747,7 +1747,9 @@ test('an import that restores watch time hands it to the page, and one that does
                 save: async () => ({ ok: true }),
                 importAllSettingsDetailed: async () => {
                     if (carriesWatchTime) store['k-time'] = { days: {}, total: 3600 };
-                    return { ok: true, message: 'Imported' };
+                    // The tracker saving mid-import is not the import's doing.
+                    else store['k-time'] = { days: {}, total: 3605 };
+                    return { ok: true, message: 'Imported', replacedKeys: carriesWatchTime ? ['k-time'] : [] };
                 }
             },
             handleFileImport: (callback) => callback('{}'),
