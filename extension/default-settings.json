@@ -413,6 +413,7 @@
   "dwDailyCapMin": 0,
   "dwDailyCapMode": "snooze",
   "dwDimPage": false,
+  "dwBlackScreenFirst": false,
   "dwWatchTimeToday": {
     "date": "",
     "seconds": 0

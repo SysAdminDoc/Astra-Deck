@@ -3667,6 +3667,15 @@
   "feature_dwDimPage_search": {
     "message": "escurecer a tela, lembrete gradual, lembrete suave"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "Escurece a tela até o preto por dois segundos antes que um lembrete de pausa ou de limite mostre o texto. Com Movimento Reduzido ativado, a tela fica preta na hora, sem transição."
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "Tela preta antes de um lembrete"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "tela preta, escurecer, pausa, lembrete"
+  },
   "feature_elementZapper_desc": {
     "message": "Clique em uma prateleira, painel ou promoção para ocultá-lo e continuar ocultando."
   },

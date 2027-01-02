@@ -3667,6 +3667,15 @@
   "feature_dwDimPage_search": {
     "message": "화면 어둡게, 점진적 알림, 부드러운 알림"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "휴식 또는 한도 알림이 문구를 표시하기 전에 2초 동안 화면을 검게 페이드합니다. 모션 감소가 켜져 있으면 페이드 없이 바로 검게 바뀝니다."
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "알림 전에 검은 화면"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "검은 화면, 페이드 아웃, 암전, 휴식 알림"
+  },
   "feature_elementZapper_desc": {
     "message": "선반, 패널, 프로모션을 클릭해 숨기면 계속 숨겨진 상태로 유지됩니다."
   },

@@ -3667,6 +3667,15 @@
   "feature_dwDimPage_search": {
     "message": "Bildschirm abdunkeln, langsam ausblenden, sanfte Erinnerung"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "Blendet den Bildschirm zwei Sekunden lang zu Schwarz aus, bevor eine Pausen- oder Limit-Erinnerung ihren Text zeigt. Mit reduzierter Bewegung wird er ohne Überblendung sofort schwarz."
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "Schwarzer Bildschirm vor einer Erinnerung"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "schwarzer Bildschirm, ausblenden, Pause, Erinnerung"
+  },
   "feature_elementZapper_desc": {
     "message": "Klicke auf ein Regal, Panel oder eine Werbung, um sie auszublenden, und halte sie dauerhaft ausgeblendet."
   },

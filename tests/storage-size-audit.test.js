@@ -169,7 +169,8 @@ test('typical local payload is not storage.sync eligible', () => {
     // Selectable Second Subtitles and Caption Study Mode add 56 for two toggles.
     // Study Cards and its stills toggle add 56 more.
     // Chat Highlight Rules and Members Only Chat add 48.
-    assert.equal(assessment.totalBytes, 188399);
+    // Black Screen Before a Reminder adds 27 for its toggle.
+    assert.equal(assessment.totalBytes, 188426);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);

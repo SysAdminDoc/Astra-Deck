@@ -15,6 +15,11 @@
     // how many steps. Short intervals use their second half.
     const DIM_LEAD = 5 * 60;
     const DIM_STEPS = 5;
+    // With Black Screen First, a reminder opens as a plain black screen and
+    // its card shows this long after. A 2026 study (arXiv 2604.19424) found
+    // the black screen was the cue people most wanted to use. The fade itself
+    // is shorter, so the screen sits fully black for a moment.
+    const BLACK_HOLD_MS = 2000;
 
     function createDigitalWellbeingFeature(deps = {}) {
         const {
@@ -159,7 +164,11 @@
                 });
             },
 
+            _blackTimer: null,
+
             _clearOverlay() {
+                clearTimeout(this._blackTimer);
+                this._blackTimer = null;
                 if (this._overlayKeyHandler) {
                     document.removeEventListener('keydown', this._overlayKeyHandler, true);
                     this._overlayKeyHandler = null;
@@ -309,6 +318,8 @@
                 o.className = 'ytkit-wellbeing-overlay';
                 o.dataset.kind = kind;
                 o.dataset.locked = locked ? 'true' : 'false';
+                const blackFirst = appState.settings.dwBlackScreenFirst === true;
+                if (blackFirst) o.dataset.phase = 'black';
 
                 const card = document.createElement('div');
                 card.className = 'ytkit-wellbeing-card';
@@ -428,7 +439,19 @@
                     if (!locked && pressedHere && event.target === o) dismissOverlay();
                 });
                 o.showModal();
-                requestAnimationFrame(() => button.focus({ preventScroll: true }));
+                const focusButton = () => button.focus({ preventScroll: true });
+                if (!blackFirst) {
+                    requestAnimationFrame(focusButton);
+                    return;
+                }
+                // The card stays hidden, and out of the Tab order, until the
+                // black moment is over.
+                this._blackTimer = setTimeout(() => {
+                    this._blackTimer = null;
+                    if (this._overlay !== o) return;
+                    o.dataset.phase = 'card';
+                    focusButton();
+                }, BLACK_HOLD_MS);
             },
 
             _tick() {
@@ -578,6 +601,13 @@
                     }
                     .ytkit-wellbeing-overlay::backdrop { background: transparent; }
                     @keyframes ytkit-wb-fade { from { opacity: 0; } to { opacity: 1; } }
+                    /* Black Screen First: black behind the card the whole time,
+                       so the page never shows through again before it closes. */
+                    .ytkit-wellbeing-overlay[data-phase] { background: #000; }
+                    .ytkit-wellbeing-overlay[data-phase="black"] { animation: ytkit-wb-black 1500ms ease-in; }
+                    .ytkit-wellbeing-overlay[data-phase="black"] .ytkit-wellbeing-card { visibility: hidden; }
+                    .ytkit-wellbeing-overlay[data-phase="card"] .ytkit-wellbeing-card { animation: ytkit-wb-fade 220ms ease-out; }
+                    @keyframes ytkit-wb-black { from { background-color: rgba(0,0,0,0); } to { background-color: #000; } }
                     .ytkit-wellbeing-card {
                         width: min(480px, calc(100vw - 24px));
                         display: grid;
@@ -745,7 +775,10 @@
                         html[data-ytkit-wind-down] body::after { display: none; }
                     }
                     @media (prefers-reduced-motion: reduce) {
-                        .ytkit-wellbeing-overlay { animation: none; }
+                        /* Straight to black, then the card, with no fade. */
+                        .ytkit-wellbeing-overlay,
+                        .ytkit-wellbeing-overlay[data-phase="black"],
+                        .ytkit-wellbeing-overlay[data-phase="card"] .ytkit-wellbeing-card { animation: none; }
                         .ytkit-wellbeing-btn { transition: none; }
                         .ytkit-wellbeing-btn:hover { transform: none; }
                     }
@@ -783,6 +816,8 @@
                     document.removeEventListener('keydown', this._overlayKeyHandler, true);
                     this._overlayKeyHandler = null;
                 }
+                clearTimeout(this._blackTimer);
+                this._blackTimer = null;
                 this._overlay?.remove(); this._overlay = null;
                 this._overlayReturnFocus = null;
                 this._styleEl?.remove(); this._styleEl = null;
@@ -815,16 +850,33 @@
         };
     }
 
+    // Black Screen First, a switch under the parent read when a reminder opens.
+    function createBlackScreenSetting({ t = (_key, fallback) => fallback } = {}) {
+        return {
+            id: 'dwBlackScreenFirst',
+            name: t('feature_dwBlackScreenFirst_name', 'Black Screen Before a Reminder'),
+            description: t('feature_dwBlackScreenFirst_desc', 'Fades the screen to black for two seconds before a break or limit reminder shows its text. With Reduced Motion on, it cuts to black without the fade.'),
+            group: 'Advanced',
+            icon: 'moon',
+            isSubFeature: true,
+            parentId: 'digitalWellbeing',
+            init() {},
+            destroy() {}
+        };
+    }
+
     const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
     features.digitalWellbeing = Object.freeze({
         createDigitalWellbeingFeature,
-        createDailyCapModeSetting
+        createDailyCapModeSetting,
+        createBlackScreenSetting
     });
 
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = {
             createDigitalWellbeingFeature,
-            createDailyCapModeSetting
+            createDailyCapModeSetting,
+            createBlackScreenSetting
         };
     }
 })();

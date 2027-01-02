@@ -3667,6 +3667,15 @@
   "feature_dwDimPage_search": {
     "message": "画面を暗く, 徐々に知らせる, やさしいリマインダー"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "休憩や上限のリマインダーが文字を表示する前に、2 秒かけて画面を黒にフェードします。モーション軽減がオンのときは、フェードせずにすぐ黒になります。"
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "リマインダーの前に画面を黒にする"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "黒い画面, 暗転, フェードアウト, 休憩リマインダー"
+  },
   "feature_elementZapper_desc": {
     "message": "棚、パネル、プロモーションをクリックして非表示にし、以後も非表示のままにします。"
   },

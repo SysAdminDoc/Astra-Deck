@@ -3667,6 +3667,15 @@
   "feature_dwDimPage_search": {
     "message": "oscurecer pantalla, aviso gradual, recordatorio suave"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "Funde la pantalla a negro durante dos segundos antes de que un aviso de pausa o de límite muestre su texto. Con Movimiento reducido activado, pasa a negro sin fundido."
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "Pantalla negra antes de un aviso"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "pantalla negra, fundido a negro, pausa, aviso"
+  },
   "feature_elementZapper_desc": {
     "message": "Haz clic en un estante, panel o promoción para ocultarlo y que siga oculto."
   },

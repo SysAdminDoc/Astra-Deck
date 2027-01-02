@@ -5092,6 +5092,7 @@ const STORAGE_KEYS = Object.freeze({
             dwDailyCapMin: 0,                // 0 = off
             dwDailyCapMode: 'snooze',        // hard | snooze
             dwDimPage: false,
+            dwBlackScreenFirst: false,
             dwWatchTimeToday: { date: '', seconds: 0 },
             shortsDailyLimitMin: 0,           // 0 = off
             shortsDailyLimitMode: 'hard',     // hard | snooze
@@ -29256,6 +29257,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             init() {},
             destroy() {}
         },
+        ...[globalThis.YTKitFeatures?.digitalWellbeing?.createBlackScreenSetting?.({ t })].filter(Boolean),
 
         // ═══════════════════════════════════════════════════════════════════
         // v3.9.0 — New Feature Wave

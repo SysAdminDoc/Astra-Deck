@@ -3684,6 +3684,15 @@
   "feature_dwDimPage_search": {
     "message": "darken screen, fade out, gradual reminder, wind down, grayscale, less jarring break reminder"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "Fades the screen to black for two seconds before a break or limit reminder shows its text. With Reduced Motion on, it cuts to black without the fade."
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "Black Screen Before a Reminder"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "black screen, fade to black, blackout, pause cue, break reminder"
+  },
   "feature_elementZapper_desc": {
     "message": "Click a shelf, panel, or promo to hide it, and keep hiding it."
   },

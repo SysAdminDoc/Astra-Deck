@@ -3667,6 +3667,15 @@
   "feature_dwDimPage_search": {
     "message": "assombrir l'écran, rappel progressif, rappel en douceur"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "Fait passer l'écran au noir pendant deux secondes avant qu'un rappel de pause ou de limite affiche son texte. Avec Mouvement réduit activé, l'écran passe au noir sans fondu."
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "Écran noir avant un rappel"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "écran noir, fondu au noir, pause, rappel"
+  },
   "feature_elementZapper_desc": {
     "message": "Cliquez sur une section, un panneau ou une promo pour le masquer, et le garder masqué."
   },

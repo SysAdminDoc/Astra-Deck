@@ -3667,6 +3667,15 @@
   "feature_dwDimPage_search": {
     "message": "scurire lo schermo, promemoria graduale, promemoria più dolce"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "Sfuma lo schermo al nero per due secondi prima che un promemoria di pausa o di limite mostri il testo. Con Movimento ridotto attivo, passa al nero senza dissolvenza."
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "Schermo nero prima di un promemoria"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "schermo nero, dissolvenza al nero, pausa, promemoria"
+  },
   "feature_elementZapper_desc": {
     "message": "Clicca su una sezione, un pannello o una promo per nasconderli e continuare a nasconderli."
   },

@@ -3667,6 +3667,15 @@
   "feature_dwDimPage_search": {
     "message": "تعتيم الشاشة, تذكير تدريجي, تذكير لطيف"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "تُظلم الشاشة حتى السواد لمدة ثانيتين قبل أن يعرض تذكير الاستراحة أو الحد نصه. عند تشغيل تقليل الحركة، تصبح سوداء مباشرة دون تلاشٍ."
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "شاشة سوداء قبل التذكير"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "شاشة سوداء، إظلام، تلاشي، تذكير بالاستراحة"
+  },
   "feature_elementZapper_desc": {
     "message": "انقر على رف أو لوحة أو إعلان لإخفائه، ويبقى مخفياً."
   },

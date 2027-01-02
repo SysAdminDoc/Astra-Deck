@@ -704,6 +704,60 @@ test('text on a fully dimmed page keeps 4.5:1 in both themes', (t) => {
     }
 });
 
+test('Black Screen First holds the screen black for two seconds before the card, and Reduced Motion drops the fade', (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const env = overlayEnvironment(t, { paused: false });
+    const settings = { dwBreakIntervalMin: 1, dwBlackScreenFirst: true };
+    const { feature, styles } = build({ settings });
+    // Torn down in the body: overlayEnvironment's restore is the first after
+    // hook, so a destroy() hook would find no window left.
+    feature.init();
+    try {
+        blackScreenChecks(t, env, feature, settings, styles);
+    } finally {
+        feature.destroy();
+    }
+});
+
+function blackScreenChecks(t, env, feature, settings, styles) {
+    const showBreak = () => {
+        env.video.paused = false;
+        feature._sessionStart = 1;
+        feature._pendingSeconds = 60;
+        feature._tick();
+        return feature._overlay;
+    };
+
+    const overlay = showBreak();
+    assert.equal(overlay?.dataset.kind, 'break');
+    assert.equal(overlay.dataset.phase, 'black');
+    assert.equal(env.video.paused, true, 'the video stops as the screen goes dark');
+    const button = overlay.querySelector('.ytkit-wellbeing-btn');
+    t.mock.timers.tick(1999);
+    assert.equal(overlay.dataset.phase, 'black');
+    assert.ok(env.documentRef.activeElement !== button, 'nothing to press while the card is hidden');
+    t.mock.timers.tick(1);
+    assert.equal(overlay.dataset.phase, 'card');
+    assert.ok(env.documentRef.activeElement === button, 'the card takes focus when it shows');
+
+    // Dismissed in the black moment, nothing fires later on a gone prompt.
+    feature._clearOverlay();
+    const early = showBreak();
+    feature._clearOverlay();
+    t.mock.timers.tick(2000);
+    assert.equal(early.dataset.phase, 'black');
+    assert.equal(feature._overlay, null);
+
+    settings.dwBlackScreenFirst = false;
+    assert.equal(showBreak().dataset.phase, undefined, 'off, the card shows at once');
+    feature._clearOverlay();
+
+    const css = styles[0].css;
+    assert.match(css, /\[data-phase="black"\] \.ytkit-wellbeing-card \{ visibility: hidden; \}/);
+    const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+    assert.match(reduced, /\.ytkit-wellbeing-overlay\[data-phase="black"\],[\s\S]*?\{ animation: none; \}/);
+}
+
 test('in hard mode the daily limit stays blocked until local midnight', (t) => {
     const env = overlayEnvironment(t, { paused: false });
     const visited = [];

@@ -3667,6 +3667,15 @@
   "feature_dwDimPage_search": {
     "message": "调暗屏幕, 渐进提醒, 温和提醒"
   },
+  "feature_dwBlackScreenFirst_desc": {
+    "message": "在休息或限额提醒显示文字之前，先用两秒把屏幕渐变成黑色。开启“减少动效”时，会直接变黑，不做渐变。"
+  },
+  "feature_dwBlackScreenFirst_name": {
+    "message": "提醒前黑屏"
+  },
+  "feature_dwBlackScreenFirst_search": {
+    "message": "黑屏, 渐黑, 淡出, 休息提醒"
+  },
   "feature_elementZapper_desc": {
     "message": "点击某个分区、面板或推广内容即可隐藏，并持续隐藏。"
   },

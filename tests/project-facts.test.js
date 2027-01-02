@@ -49,8 +49,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Skip AI-Upscaled Tiers 552, Keep Creator Caption Styles 553,
     // Turn Off YouTube's Keys and its list 555, Selectable Second
     // Subtitles and Caption Study Mode 557, Study Cards and its stills 559,
-    // Chat Highlight Rules and Members Only Chat 561.
-    assert.equal(facts.schemaEntries, 561);
+    // Chat Highlight Rules and Members Only Chat 561,
+    // Black Screen Before a Reminder 562.
+    assert.equal(facts.schemaEntries, 562);
     assert.equal(facts.schemaCategories, 18);
     // The runtime graph includes the semantic zero-ad fallback beside the
     // selector-backed document-start shell layer. core/feed-prefilter.js is
@@ -92,8 +93,9 @@ test('project facts are collected from the shipped source surfaces', () => {
     // Skip AI-Upscaled Tiers 356, Keep Creator Caption Styles 357,
     // Turn Off YouTube's Keys 358 (its key rows build their ids at runtime),
     // Selectable Second Subtitles and Caption Study Mode 360, Study Cards
-    // and its stills 362, Chat Highlight Rules and Members Only Chat 364.
-    assert.equal(facts.featureIds.length, 364);
+    // and its stills 362, Chat Highlight Rules and Members Only Chat 364,
+    // Black Screen Before a Reminder 365.
+    assert.equal(facts.featureIds.length, 365);
     assert.equal(facts.selectorPackFiles.length, 33);
     assert.equal(facts.selectorSurfaces.length, 35);
     assert.deepEqual(facts.selectorAliases, ['channelProfile', 'masthead']);
@@ -113,7 +115,7 @@ test('project-facts validation rejects missing and stale rendered blocks', () =>
 
     assert.deepEqual(validateDocument(`intro\n${block}\n`, facts), []);
     assert.match(
-        validateDocument(`intro\n${block.replace('`561` entries', '`511` entries')}\n`, facts)[0],
+        validateDocument(`intro\n${block.replace('`562` entries', '`511` entries')}\n`, facts)[0],
         /stale/
     );
     assert.match(validateDocument('intro\n', facts)[0], /exactly one/);

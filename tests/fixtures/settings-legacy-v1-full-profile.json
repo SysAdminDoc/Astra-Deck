@@ -640,7 +640,8 @@
     "captionStudyCards",
     "captionStudyCardFrames",
     "chatHighlightRules",
-    "chatMembersOnly"
+    "chatMembersOnly",
+    "dwBlackScreenFirst"
   ],
   "expectedAbsent": [
     "preferredQuality",
