@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         YTKit v4.125.0
+// @name         YTKit v4.126.0
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.125.0
+// @version      4.126.0
 // @description  The Astra Deck YouTube extension as a userscript, with the same features, settings panel and themes. Loads its three YTKit libraries through @require, and downloads use the optional Astra Downloader companion app.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -48,19 +48,19 @@
 // @connect      generativelanguage.googleapis.com
 // @connect      apiv1.filmot.com
 // @connect      *
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/YTKit-core.user.js#sha256=303920f18820a456cf0779ae7789028ddd9e7e793fd35181f1de8271cffac3f6
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/YTKit-features.user.js#sha256=38c38700f652319f5992855c41771072b7b98d8c4629fa6babaa7bfc6e8d2393
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/YTKit-app.user.js#sha256=8e8800a4a7a3d0438a77528f720d935835db81e2944d407ee6fd44594822033e
-// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/ar/messages.json#sha256=b3ee3f152c9ef9fad7b27ca589dd82d707db66828ea30c07fec0fa7e4854517f
-// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/de/messages.json#sha256=1635f9dfc3f6db5ae3c4cd3f9df4ac44832cbbcf5c6e2465a0c9ec2b052b40a2
-// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/es/messages.json#sha256=09b4a9ec03aff2b9a66e3707a1c8e9b626193c2397fd359340a640e8ddf9f030
-// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/fr/messages.json#sha256=5b1a30b210da4135a63ea7026d8444895a83fc43dfe96ba8d385cd3e4f9cfe67
-// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/it/messages.json#sha256=e5f4c73bbcaa2669551afa53b747da696fcd9cb951880806f17946432d973ad6
-// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/ja/messages.json#sha256=97855c74511ca327632741cec1c6d77970b9d04ab59c18280632c552fa151662
-// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/ko/messages.json#sha256=c59ebabd827f1e4bde571472e52ee7605d3b50a93ef9c66aecd74efadb3f3a63
-// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/pt_BR/messages.json#sha256=df6218d69b20943ab75ae3f5f1b65a77dd25ec1a3d0a972c6573b1c6b2288e6a
-// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/ru/messages.json#sha256=1219e151ab6da90b22d3348628378b07664a9fcd91c86dc4931b4511a4c0714f
-// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3aeb31e93d01aee043d4b92279dea16d9a41b0c1/extension/_locales/zh_CN/messages.json#sha256=0ffcc38c2f6a23466ed7b193cb7dac8d675d9cb21e28da7c72bbfaa700f3aca1
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/YTKit-core.user.js#sha256=0599b5722ba56c25c669414b8d3c225f08d009e68eb46e308c7b38860043a2ca
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/YTKit-features.user.js#sha256=38143254b46c29fc42398c91c0a565bbc6de7101dbda72c0991b1e6e776a5cbd
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/YTKit-app.user.js#sha256=57b7ac7b584a190d5ccb41ed4e092f6593a48140694c6171cd6838fe6a152ff8
+// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/ar/messages.json#sha256=f520c2c29e7d33a908830a73fa9f77a89854b6321a5db18f0d038fd8f9689b4a
+// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/de/messages.json#sha256=2dd1d0e965c2b96d1ad43eaebfc2a14abc9b5dca999fcde4c0ae533bc133e893
+// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/es/messages.json#sha256=51a4764f3ad072d8c70192b38fbc6a3e56f78421b803637c249053bd03de1d53
+// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/fr/messages.json#sha256=14a2e0c528af1949e4f2f1e7dde73aebab702ad06adb0b3a56d0587cb891dfd5
+// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/it/messages.json#sha256=c2b6a747f3b1dbbe91cb23f7c81fa3aaf6c52237d9e76fe725bb5bcc8c654bc0
+// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/ja/messages.json#sha256=ba28ba8feb1cf10098889b130f99fbc604da473ac7d17536b517c41d3826c47f
+// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/ko/messages.json#sha256=67c8812da19679059464b97d06d566d327c740b437b95dfde3efd588d1a00ae2
+// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/pt_BR/messages.json#sha256=3d5da0347b10a6decd32be2a1469e8ff70bcdf5266be085993b2d1fc0f942103
+// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/ru/messages.json#sha256=b5d70e1131cedbe7538018b6aa61d33dbd94a19f83ac4d85e1e30c86e2c0cf2a
+// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.126.0/extension/_locales/zh_CN/messages.json#sha256=e55d71af38745f050f07f313f110815f41d5e9d34c26d420b87b8b7e565336d9
 // ==/UserScript==
 
 // Generated by sync-userscript.js. Do not edit: the code that runs is the
@@ -73,7 +73,7 @@
 // to probe the LAN. The extension refuses it for the same reason.
 
 const ASTRA_DECK_BUILD = {
-	"version": "4.125.0",
+	"version": "4.126.0",
 	"runtimeId": "astra-deck-userscript",
 	"menuLabel": "Open Astra Deck settings",
 	"credentialMenuLabel": "AI provider key",
@@ -134,7 +134,7 @@ const ASTRA_DECK_BUILD = {
 			"https://*/*"
 		],
 		"minimum_chrome_version": "120",
-		"version": "4.125.0",
+		"version": "4.126.0",
 		"x-ytkit-build-profile": "github-full",
 		"x-ytkit-host": "userscript"
 	},
@@ -3853,6 +3853,26 @@ const ASTRA_DECK_BUILD = {
 		"subscriptionDigestRenderedTplOne": "{shown} shown / {channels} channel",
 		"subscriptionDigestRenderedTplOther": "{shown} shown / {channels} channels",
 		"subscriptionDigestTitle": "Group Digest",
+		"feature_subscriptionDigestSummaries_name": "Summaries in the Group Digest",
+		"feature_subscriptionDigestSummaries_desc": "Adds a Summaries button to each group in the Group Digest. It summarizes the group's new uploads with Chrome's built-in AI, or with the AI provider you set up, which then gets each video's captions.",
+		"feature_subscriptionDigestSummaryCap_name": "Summaries per Run",
+		"feature_subscriptionDigestSummaryCap_desc": "How many new uploads one press of Summaries summarizes. The rest are listed without one.",
+		"subscriptionDigestSummaries": "Summaries",
+		"subscriptionDigestSummariesButtonAriaTpl": "Summarize the new uploads from {group}",
+		"subscriptionDigestSummariesAriaTpl": "Summaries of new uploads from {group}",
+		"subscriptionDigestSummariesTitleTpl": "New from {group}",
+		"subscriptionDigestSummariesNone": "Nothing new from this group on the page yet. Scroll the feed to load more.",
+		"subscriptionDigestSummaryWaiting": "Waiting…",
+		"subscriptionDigestSummarySkipped": "Not summarized this run.",
+		"subscriptionDigestSummariesNoModel": "Summaries need Chrome's built-in AI or your own AI key. You can add a key in the Astra Deck popup.",
+		"subscriptionDigestSummariesRunningTpl": "Summarizing {current} of {total}…",
+		"subscriptionDigestSummaryWorking": "Summarizing…",
+		"subscriptionDigestSummaryNoCaptions": "No captions to summarize.",
+		"subscriptionDigestSummaryFailed": "The AI couldn't summarize this one.",
+		"subscriptionDigestSummariesDoneTplOne": "Summarized {done} of {count} new upload.",
+		"subscriptionDigestSummariesDoneTplOther": "Summarized {done} of {count} new uploads.",
+		"subscriptionDigestSummariesByDevice": "Chrome's built-in AI wrote them on this device.",
+		"subscriptionDigestSummariesByProvider": "Your AI provider wrote them from each video's captions.",
 		"subscriptionDigestView": "View",
 		"subscriptionDigestViewAriaTpl": "View {group} subscriptions",
 		"subscriptionExportCsvAria": "Export subscription groups as CSV",

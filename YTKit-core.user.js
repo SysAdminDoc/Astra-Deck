@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Core Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.125.0
+// @version      4.126.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -15597,6 +15597,8 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "subscriptionLastVisitData", category: "subscriptions", type: "object", defaultValue: {}, risk: "safe", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subscriptionUnsubscribeStagingData", category: "subscriptions", type: "object", defaultValue: {}, risk: "safe", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subscriptionAiTags", category: "subscriptions", type: "boolean", defaultValue: false, risk: "api", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0", requires: Object.freeze(["summarizerApi"]) }),
+	Object.freeze({ key: "subscriptionDigestSummaries", category: "subscriptions", type: "boolean", defaultValue: false, risk: "api", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.126.0" }),
+	Object.freeze({ key: "subscriptionDigestSummaryCap", category: "subscriptions", type: "number", defaultValue: 5, min: 1, max: 20, risk: "safe", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.126.0" }),
 	Object.freeze({ key: "subscriptionAiTagData", category: "subscriptions", type: "object", defaultValue: {}, risk: "safe", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subscriptionFilterLive", category: "subscriptions", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.47.0" }),
 	Object.freeze({ key: "subscriptionFilterStreamed", category: "subscriptions", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "subscriptions", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.47.0" }),
@@ -21426,8 +21428,8 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: 'https://api.openai.com',
-			purpose: 'BYO-key OpenAI summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
-			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
+			purpose: 'BYO-key OpenAI summaries (Group Digest ones too), transcript Q&A, comment drafts, and transcript-translation fallback.',
+			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft', 'subscriptionDigestSummaries'],
 			credentialsPolicy: 'byo-key',
 			profile: 'github-full',
 			hostGrant: 'runtime-optional',
@@ -21436,8 +21438,8 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: 'https://api.anthropic.com',
-			purpose: 'BYO-key Anthropic summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
-			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
+			purpose: 'BYO-key Anthropic summaries (Group Digest ones too), transcript Q&A, comment drafts, and transcript-translation fallback.',
+			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft', 'subscriptionDigestSummaries'],
 			credentialsPolicy: 'byo-key',
 			profile: 'github-full',
 			hostGrant: 'runtime-optional',
@@ -21446,8 +21448,8 @@ __astraDeckRegistry["core/data-flow.js"] = function (globalThis, self, window, c
 		}),
 		Object.freeze({
 			origin: 'https://generativelanguage.googleapis.com',
-			purpose: 'BYO-key Gemini summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
-			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
+			purpose: 'BYO-key Gemini summaries (Group Digest ones too), transcript Q&A, comment drafts, and transcript-translation fallback.',
+			requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft', 'subscriptionDigestSummaries'],
 			credentialsPolicy: 'byo-key',
 			profile: 'github-full',
 			hostGrant: 'runtime-optional',

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.125.0
+// @version      4.126.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -854,7 +854,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.125.0';
+	const YTKIT_VERSION = '4.126.0';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -3595,6 +3595,8 @@ const STORAGE_KEYS = Object.freeze({
 			subscriptionUnsubscribeStagingData: {},
 			subscriptionAiTags: false,
 			subscriptionAiTagData: {},
+			subscriptionDigestSummaries: false,
+			subscriptionDigestSummaryCap: 5,
 			subscriptionFilterLive: false,
 			subscriptionFilterStreamed: false,
 			localAiSummary: false,
@@ -27966,6 +27968,10 @@ const STORAGE_KEYS = Object.freeze({
 			isSafeObjectKey,
 			MediaDLManager,
 			extensionFetchJson,
+			fetchTranscript: (videoId, options) => TranscriptService.fetchTranscript(videoId, options),
+			getFeatureById,
+			sendRuntimeMessage,
+			windowRef: window,
 			t
 		}), {
 			id: 'subscriptionGroups',
@@ -27989,6 +27995,8 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			destroy() { this.init(); }
 		},
+		{ id: 'subscriptionDigestSummaries', name: t('feature_subscriptionDigestSummaries_name', 'Summaries in the Group Digest'), description: t('feature_subscriptionDigestSummaries_desc', 'Adds a Summaries button to each group in the Group Digest. It summarizes the group\'s new uploads with Chrome\'s built-in AI, or with the AI provider you set up, which then gets each video\'s captions.'), group: 'Subscriptions', icon: 'sparkles', isSubFeature: true, parentId: 'subscriptionGroups', init() { const parent = getFeatureById(this.parentId); if (parent?._digestPanel) parent._renderDigestPanel(); }, destroy() { this.init(); } },
+		{ id: 'subscriptionDigestSummaryCap', name: t('feature_subscriptionDigestSummaryCap_name', 'Summaries per Run'), description: t('feature_subscriptionDigestSummaryCap_desc', 'How many new uploads one press of Summaries summarizes. The rest are listed without one.'), group: 'Subscriptions', icon: 'list-ordered', isSubFeature: true, parentId: 'subscriptionGroups', type: 'range', min: 1, max: 20, step: 1, init() {}, destroy() {} },
 		createLazyFeatureEntry(['features/local-summary/index.js'], () => globalThis.YTKitFeatures?.localSummary?.createLocalSummaryFeature?.({
 			PageTypes,
 			injectStyle,

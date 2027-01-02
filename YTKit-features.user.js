@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.125.0
+// @version      4.126.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -17275,6 +17275,25 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 		}
 		return changed ? next : null;
 	}
+	const DIGEST_FEATURE_ID = 'subscriptionDigestSummaries';
+	const DIGEST_DEVICE_CHARS = 4000;
+	const DIGEST_PROVIDER_CHARS = 24000;
+	const DIGEST_MIN_TRANSCRIPT_CHARS = 50;
+	const DIGEST_CAP_DEFAULT = 5;
+	const DIGEST_CAP_MAX = 20;
+	function sampleTranscript(text, maxChars) {
+		const value = String(text || '');
+		if (value.length <= maxChars) return value;
+		const parts = 4;
+		const gap = ' \u2026 ';
+		const size = Math.floor((maxChars - gap.length * (parts - 1)) / parts);
+		const slices = [];
+		for (let index = 0; index < parts; index += 1) {
+			const start = Math.round(index * (value.length - size) / (parts - 1));
+			slices.push(value.slice(start, start + size));
+		}
+		return slices.join(gap);
+	}
 	function createSubscriptionGroupsFeature(deps = {}) {
 		const {
 			PageTypes = { SUBSCRIPTIONS: 'subscriptions' },
@@ -17310,6 +17329,10 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			isSafeObjectKey = (key) => /^[A-Za-z0-9_-]{1,128}$/.test(String(key || '')),
 			MediaDLManager = null,
 			extensionFetchJson = null,
+			fetchTranscript = async () => null,
+			getFeatureById = () => null,
+			sendRuntimeMessage = async () => null,
+			windowRef = globalThis,
 			t = (_key, fallback) => fallback
 		} = deps;
 		const tCount = (count, key, one, other) => (
@@ -17325,6 +17348,103 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				DebugManager?.log?.('SubGroups', `${context}: ${globalThis.YTKitCore?.failureDiagnosticText?.(error) || String(error?.message || error)}`);
 			} catch (_) {   }
 		};
+		const readCore = () => globalThis.YTKitCore || {};
+		const transcriptText = (segments) => segments
+			.map((segment) => String(segment?.text || '').trim())
+			.filter(Boolean)
+			.join(' ');
+		const providerReady = async (remote) => {
+			if (typeof remote?._callLLM !== 'function' || typeof remote._requestByoHostAccess !== 'function') return false;
+			try {
+				remote._resolveByoHosts?.(DIGEST_FEATURE_ID);
+				const response = await sendRuntimeMessage({
+					type: 'YTKIT_AI_PROVIDER_READY',
+					provider: appState?.settings?.aiSummaryProvider || 'openai'
+				});
+				return response?.ok === true && response.ready === true;
+			} catch (error) {
+				logFailure('digest-provider-check', error);
+				return false;
+			}
+		};
+		const readDigestLanes = async (signal) => {
+			const localAi = readCore().localAi;
+			let device = false;
+			if (localAi?.has?.('summarizer', windowRef)) {
+				try {
+					device = await localAi.availability('summarizer', {}, windowRef) !== 'unavailable';
+				} catch (error) {
+					logFailure('digest-model-check', error);
+				}
+			}
+			signal.throwIfAborted();
+			const provider = await providerReady(getFeatureById('aiVideoSummary'));
+			signal.throwIfAborted();
+			return { device, provider };
+		};
+		const summarizeOnDevice = async (transcript, signal) => {
+			const core = readCore();
+			const localAi = core.localAi;
+			const languages = await localAi.pickLanguages?.('summarizer', {
+				input: transcript.language,
+				output: core.displayLanguage?.()
+			}, windowRef);
+			signal.throwIfAborted();
+			if (['unavailable', 'language'].includes(languages?.availability)) return '';
+			let summarizer = null;
+			try {
+				summarizer = await localAi.create('summarizer', {
+					type: 'tldr',
+					length: 'short',
+					format: 'plain-text',
+					...languages?.options,
+					signal
+				}, windowRef);
+				signal.throwIfAborted();
+				const input = sampleTranscript(transcriptText(transcript.segments), DIGEST_DEVICE_CHARS);
+				return String(await summarizer.summarize(input, {
+					context: transcript.title ? `The video is titled "${transcript.title}".` : '',
+					signal
+				}) || '').trim();
+			} catch (error) {
+				signal.throwIfAborted();
+				logFailure('digest-on-device-summary', error);
+				return '';
+			} finally {
+				try { summarizer?.destroy?.(); } catch (_) {   }
+			}
+		};
+		const summarizeWithProvider = async (videoId, transcript, signal) => {
+			const remote = getFeatureById('aiVideoSummary');
+			await remote._requestByoHostAccess(DIGEST_FEATURE_ID);
+			signal.throwIfAborted();
+			const artifacts = readCore().aiSummaryArtifacts;
+			const prepared = artifacts.prepareCues(transcript.segments, { maxChars: DIGEST_PROVIDER_CHARS });
+			const answer = await remote._callLLM(artifacts.buildPrompt({
+				title: transcript.title,
+				videoId,
+				language: transcript.language,
+				prepared
+			}));
+			signal.throwIfAborted();
+			return artifacts.parseSummaryResponse(answer, prepared.cues).summary;
+		};
+		const summarizeUpload = async (videoId, lanes, signal) => {
+			const result = await fetchTranscript(videoId, { signal });
+			signal.throwIfAborted();
+			const segments = result?.status === 'ready' && Array.isArray(result.segments) ? result.segments : [];
+			if (transcriptText(segments).length < DIGEST_MIN_TRANSCRIPT_CHARS) return { missing: 'captions' };
+			const transcript = { segments, title: result.title || '', language: result.language || '' };
+			if (lanes.device) {
+				const summary = await summarizeOnDevice(transcript, signal);
+				if (summary) return { summary, lane: 'device' };
+			}
+			if (lanes.provider) {
+				const summary = await summarizeWithProvider(videoId, transcript, signal);
+				if (summary) return { summary, lane: 'provider' };
+			}
+			return { missing: 'model' };
+		};
 		return {
 			id: 'subscriptionGroups',
 			name: t('feature_subscriptionGroups_name', 'Subscription Groups'),
@@ -17338,6 +17458,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			_styleElement: null,
 			_toolbar: null,
 			_digestPanel: null,
+			_digestRun: null,
 			_healthPanel: null,
 			_membersPanel: null,
 			_activeGroupId: '',
@@ -17418,7 +17539,7 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 			},
 			_ensureStyles() {
 				if (this._styleElement) return;
-				this._styleElement = injectStyle(`.ytkit-sub-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}.ytkit-sub-toolbar__label{font:600 11px/1 Roboto,Arial,sans-serif;color:rgba(255,255,255,0.55);letter-spacing:.04em;text-transform:uppercase}.ytkit-sub-toolbar__pair{display:inline-flex;align-items:center;gap:8px;max-width:100%}.ytkit-sub-toolbar select,.ytkit-sub-toolbar button:not(.ytkit-sub-group-chip){min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e5e7eb;font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-toolbar button:not(.ytkit-sub-group-chip):hover{background:rgba(255,255,255,0.1)}.ytkit-sub-toolbar select:focus-visible,.ytkit-sub-toolbar button:focus-visible,.ytkit-sub-group-chip:focus-visible,.ytkit-sub-digest-close:focus-visible,.ytkit-sub-digest-row button:focus-visible,.ytkit-sub-group-dialog__card button:focus-visible,.ytkit-sub-group-dialog__card input:focus-visible,.ytkit-sub-health-row button:focus-visible,.ytkit-sub-health-actions button:focus-visible,.ytkit-sub-members-close:focus-visible,.ytkit-sub-members-row input:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ytkit-sub-toolbar button[data-action="export"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32)}.ytkit-sub-toolbar button[data-action="scan-stale"]{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.32);color:#bfdbfe}.ytkit-sub-toolbar button[data-action="digest"]{background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.32);color:#bae6fd}.ytkit-sub-toolbar button[data-action="health"]{background:rgba(124,58,237,0.14);border-color:rgba(124,58,237,0.36);color:#ddd6fe}.ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{background:rgba(245,158,11,0.13);border-color:rgba(245,158,11,0.34);color:#fde68a}.ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.36);color:#fecaca}.ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-group-chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:4px 10px;border-radius:6px;background:rgba(124,58,237,0.16);border:1px solid rgba(124,58,237,0.32);color:#e9d5ff;font:600 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}.ytkit-sub-group-chip[data-depth="1"]{margin-inline-start:10px;background:rgba(59,130,246,0.13);border-color:rgba(59,130,246,0.28);color:#bfdbfe}.ytkit-sub-group-chip:not([data-active="1"]):hover{filter:brightness(1.25)}.ytkit-sub-group-chip[data-active="1"]:hover{background:#6d28d9}.ytkit-sub-new-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;background:#22c55e;color:#022c14;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-digest-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-digest-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-digest-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-digest-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-digest-close,.ytkit-sub-digest-row button{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-digest-close:hover,.ytkit-sub-digest-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-group-dialog__card input{min-height:34px;outline:none}.ytkit-sub-group-dialog__card button{min-height:30px;outline:none;touch-action:manipulation}.ytkit-sub-digest-list{display:flex;flex-direction:column;gap:6px}.ytkit-sub-digest-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto auto;align-items:center;gap:8px;padding:8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-digest-row[data-depth="1"]{margin-inline-start:16px}.ytkit-sub-digest-actions{display:flex;gap:6px}.ytkit-sub-digest-row button[disabled],.ytkit-sub-health-actions button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-digest-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:700}.ytkit-sub-digest-count{font-variant-numeric:tabular-nums;color:#bae6fd;font-weight:700}.ytkit-sub-digest-muted{color:rgba(226,232,240,0.58);font-variant-numeric:tabular-nums}.ytkit-sub-digest-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-groups-empty{display:flex;flex:1 1 260px;flex-direction:column;gap:2px;min-width:220px;padding:8px 10px;border:1px dashed rgba(148,163,184,0.28)}.ytkit-sub-groups-empty strong{color:#f8fafc;font:700 12px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-groups-empty span{color:rgba(226,232,240,0.68);font:11px/1.35 Roboto,Arial,sans-serif}.ytkit-sub-health-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ytkit-sub-health-stat{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);color:rgba(226,232,240,0.78);font:600 11px/1.4 Roboto,Arial,sans-serif}.ytkit-sub-health-stat b{color:#f8fafc;font-variant-numeric:tabular-nums}.ytkit-sub-health-stat[data-tone="warn"] b{color:#fde68a}.ytkit-sub-health-stat[data-tone="staged"] b{color:#bbf7d0}.ytkit-sub-health-section{margin:12px 0 6px;color:rgba(226,232,240,0.66);font:700 11px/1.3 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}.ytkit-sub-health-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-health-row button{min-height:26px;padding:4px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ytkit-sub-health-actions button{min-height:28px;padding:5px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-actions button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-error{padding:10px;border-radius:6px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:#fecaca}.ytkit-sub-dead-card{outline:1px solid rgba(245,158,11,0.34);outline-offset:-1px}.ytkit-sub-staged-card{outline:1px solid rgba(34,197,94,0.42);outline-offset:-1px}.ytkit-sub-dead-badge,.ytkit-sub-staged-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-dead-badge{background:#f59e0b;color:#1f1300}.ytkit-sub-staged-badge{background:#22c55e;color:#022c14}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row) > :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge){flex:none;align-self:center;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)){flex-wrap:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :first-child{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :not(:first-child){flex-shrink:0}.ytkit-sub-hidden-by-group,.ytkit-sub-hidden-by-type{display:none!important}[data-ytkit-creator-name],[data-ytkit-creator-name] *{font-size:0!important}[data-ytkit-creator-name]::before{content:attr(data-ytkit-creator-name);font-size:var(--ytkit-creator-size,1.2rem)}.ytkit-sub-group-empty{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.28);color:#fde68a;font:12px/1.45 Roboto,Arial,sans-serif}.ytkit-sub-members-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-members-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-members-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.ytkit-sub-members-action{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#f8fafc);font:700 12px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-sub-members-action:hover{background:var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12))}.ytkit-sub-members-action--danger{color:#fecaca;border-color:rgba(239,68,68,0.4)}html:not([dark]) .ytkit-sub-members-action{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.18)}html:not([dark]) .ytkit-sub-members-action--danger{color:#991b1b;border-color:rgba(153,27,27,0.35)}.ytkit-sub-members-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-members-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-members-creator{display:flex;align-items:center;gap:8px;margin-top:8px;color:#e5e7eb;font:12px/1.3 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-sub-members-creator input{accent-color:#7c3aed;cursor:pointer;margin:0}.ytkit-sub-members-creator input:focus-visible{outline:2px solid currentColor;outline-offset:2px}html:not([dark]) .ytkit-sub-members-creator{color:var(--yt-spec-text-primary,#0f0f0f)}.ytkit-sub-members-close{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-members-close:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-members-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;max-height:280px;overflow:auto}.ytkit-sub-members-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055);cursor:pointer}.ytkit-sub-members-row:hover{background:rgba(255,255,255,0.07)}.ytkit-sub-members-row input{accent-color:#7c3aed;cursor:pointer}.ytkit-sub-members-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:600}.ytkit-sub-members-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-group-dialog{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:rgba(0,0,0,0.55);font-family:Roboto,Arial,sans-serif}.ytkit-sub-group-dialog::backdrop{background:transparent}.ytkit-sub-group-dialog__card{width:min(420px,100%);min-width:min(320px,100%);box-sizing:border-box;padding:18px;border-radius:12px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#e5e7eb);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:13px/1.5 Roboto,Arial,sans-serif;box-shadow:0 22px 48px rgba(0,0,0,.6)}.ytkit-sub-group-dialog__title{font:600 14px/1.3 Roboto,Arial,sans-serif;color:var(--yt-spec-text-primary,#fafafa);margin-bottom:10px}.ytkit-sub-group-dialog__input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#fff);font:13px Roboto,Arial,sans-serif;box-sizing:border-box}.ytkit-sub-group-dialog__actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.ytkit-sub-group-dialog__button{padding:6px 12px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#e5e7eb);cursor:pointer;font:600 12px/1 Roboto,Arial,sans-serif}.ytkit-sub-group-dialog__button--primary{border-color:rgba(var(--ytkit-accent-rgb,124,58,237),0.5);background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}html:not([dark]) .ytkit-sub-toolbar{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar__label{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-toolbar select,html:not([dark]) .ytkit-sub-toolbar button:not(.ytkit-sub-group-chip){background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.12);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-toolbar button:not(.ytkit-sub-group-chip):hover{background:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar button[data-action="scan-stale"]{color:#1d4ed8}html:not([dark]) .ytkit-sub-toolbar button[data-action="digest"]{color:#075985}html:not([dark]) .ytkit-sub-toolbar button[data-action="health"]{color:#5b21b6}html:not([dark]) .ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{color:#92400e}html:not([dark]) .ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{color:#166534}html:not([dark]) .ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{color:#b91c1c}html:not([dark]) .ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{color:#166534}html:not([dark]) .ytkit-sub-group-chip{background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.38);color:#5b21b6}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}html:not([dark]) .ytkit-sub-group-chip[data-depth="1"]{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.34);color:#1d4ed8}html:not([dark]) .ytkit-sub-group-chip:not([data-active="1"]):hover{filter:brightness(0.94)}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]:hover{background:#6d28d9}html:not([dark]) .ytkit-sub-group-empty{background:rgba(245,158,11,0.1);border-color:rgba(180,83,9,0.4);color:#92400e}html:not([dark]) .ytkit-sub-digest-panel,html:not([dark]) .ytkit-sub-members-panel,html:not([dark]) .ytkit-sub-group-dialog__card{background:var(--yt-spec-raised-background,#fff);border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f);box-shadow:0 14px 32px rgba(15,23,42,0.18)}html:not([dark]) .ytkit-sub-digest-title,html:not([dark]) .ytkit-sub-members-title{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-meta,html:not([dark]) .ytkit-sub-members-meta,html:not([dark]) .ytkit-sub-digest-muted{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-digest-close,html:not([dark]) .ytkit-sub-digest-row button,html:not([dark]) .ytkit-sub-health-row button,html:not([dark]) .ytkit-sub-health-actions button,html:not([dark]) .ytkit-sub-members-close,html:not([dark]) .ytkit-sub-group-dialog__button{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-close:hover,html:not([dark]) .ytkit-sub-digest-row button:hover,html:not([dark]) .ytkit-sub-health-row button:hover,html:not([dark]) .ytkit-sub-health-actions button:hover,html:not([dark]) .ytkit-sub-members-close:hover,html:not([dark]) .ytkit-sub-group-dialog__button:hover{background:rgba(15,23,42,0.08)}html:not([dark]) .ytkit-sub-digest-row,html:not([dark]) .ytkit-sub-health-row,html:not([dark]) .ytkit-sub-members-row,html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty,html:not([dark]) .ytkit-sub-health-stat{background:rgba(15,23,42,0.035);border-color:rgba(15,23,42,0.1)}html:not([dark]) .ytkit-sub-digest-name,html:not([dark]) .ytkit-sub-members-name{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-count{color:#075985}html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-groups-empty{border-color:rgba(71,85,105,0.28)}html:not([dark]) .ytkit-sub-groups-empty strong{color:#0f172a}html:not([dark]) .ytkit-sub-groups-empty span{color:#475569}html:not([dark]) .ytkit-sub-health-stat{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-stat b{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-health-section{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-error{background:rgba(220,38,38,0.08);border-color:rgba(185,28,28,0.28);color:#991b1b}html:not([dark]) .ytkit-sub-group-dialog{background:rgba(15,23,42,0.28)}html:not([dark]) .ytkit-sub-group-dialog__input{background:#fff;border-color:rgba(15,23,42,0.2);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-group-dialog__button--primary{background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}`, 'subscription-groups', true);
+				this._styleElement = injectStyle(`.ytkit-sub-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}.ytkit-sub-toolbar__label{font:600 11px/1 Roboto,Arial,sans-serif;color:rgba(255,255,255,0.55);letter-spacing:.04em;text-transform:uppercase}.ytkit-sub-toolbar__pair{display:inline-flex;align-items:center;gap:8px;max-width:100%}.ytkit-sub-toolbar select,.ytkit-sub-toolbar button:not(.ytkit-sub-group-chip){min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e5e7eb;font:600 12px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-toolbar button:not(.ytkit-sub-group-chip):hover{background:rgba(255,255,255,0.1)}.ytkit-sub-toolbar select:focus-visible,.ytkit-sub-toolbar button:focus-visible,.ytkit-sub-group-chip:focus-visible,.ytkit-sub-digest-close:focus-visible,.ytkit-sub-digest-row button:focus-visible,.ytkit-sub-group-dialog__card button:focus-visible,.ytkit-sub-group-dialog__card input:focus-visible,.ytkit-sub-health-row button:focus-visible,.ytkit-sub-health-actions button:focus-visible,.ytkit-sub-members-close:focus-visible,.ytkit-sub-members-row input:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ytkit-sub-toolbar button[data-action="export"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32)}.ytkit-sub-toolbar button[data-action="scan-stale"]{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.32);color:#bfdbfe}.ytkit-sub-toolbar button[data-action="digest"]{background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.32);color:#bae6fd}.ytkit-sub-toolbar button[data-action="health"]{background:rgba(124,58,237,0.14);border-color:rgba(124,58,237,0.36);color:#ddd6fe}.ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{background:rgba(245,158,11,0.13);border-color:rgba(245,158,11,0.34);color:#fde68a}.ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.36);color:#fecaca}.ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.32);color:#bbf7d0}.ytkit-sub-toolbar button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-group-chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:4px 10px;border-radius:6px;background:rgba(124,58,237,0.16);border:1px solid rgba(124,58,237,0.32);color:#e9d5ff;font:600 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}.ytkit-sub-group-chip[data-depth="1"]{margin-inline-start:10px;background:rgba(59,130,246,0.13);border-color:rgba(59,130,246,0.28);color:#bfdbfe}.ytkit-sub-group-chip:not([data-active="1"]):hover{filter:brightness(1.25)}.ytkit-sub-group-chip[data-active="1"]:hover{background:#6d28d9}.ytkit-sub-new-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;background:#22c55e;color:#022c14;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-digest-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-digest-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-digest-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-digest-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-digest-close,.ytkit-sub-digest-row button{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-digest-close:hover,.ytkit-sub-digest-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-group-dialog__card input{min-height:34px;outline:none}.ytkit-sub-group-dialog__card button{min-height:30px;outline:none;touch-action:manipulation}.ytkit-sub-digest-list{display:flex;flex-direction:column;gap:6px}.ytkit-sub-digest-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto auto;align-items:center;gap:8px;padding:8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-digest-row[data-depth="1"]{margin-inline-start:16px}.ytkit-sub-digest-actions{display:flex;gap:6px}.ytkit-sub-digest-row button[disabled],.ytkit-sub-health-actions button[disabled]{opacity:.45;cursor:not-allowed}.ytkit-sub-digest-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:700}.ytkit-sub-digest-count{font-variant-numeric:tabular-nums;color:#bae6fd;font-weight:700}.ytkit-sub-digest-muted{color:rgba(226,232,240,0.58);font-variant-numeric:tabular-nums}.ytkit-sub-digest-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-digest-summaries{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.22)}.ytkit-sub-digest-uploads{display:flex;flex-direction:column;gap:8px;margin:8px 0 0;padding:0;list-style:none}.ytkit-sub-digest-upload{padding:8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-digest-upload a{color:#f8fafc;font-weight:700;text-decoration:none;overflow-wrap:anywhere}.ytkit-sub-digest-upload a:hover{text-decoration:underline}.ytkit-sub-digest-upload a:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ytkit-sub-digest-summary{margin:4px 0 0;overflow-wrap:anywhere}.ytkit-sub-digest-summary[data-tone="error"]{color:#fca5a5}html:not([dark]) .ytkit-sub-digest-upload{background:rgba(0,0,0,0.03);border-color:rgba(15,23,42,0.1)}html:not([dark]) .ytkit-sub-digest-upload a{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-summary[data-tone="error"]{color:#b91c1c}.ytkit-sub-groups-empty{display:flex;flex:1 1 260px;flex-direction:column;gap:2px;min-width:220px;padding:8px 10px;border:1px dashed rgba(148,163,184,0.28)}.ytkit-sub-groups-empty strong{color:#f8fafc;font:700 12px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-groups-empty span{color:rgba(226,232,240,0.68);font:11px/1.35 Roboto,Arial,sans-serif}.ytkit-sub-health-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ytkit-sub-health-stat{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);color:rgba(226,232,240,0.78);font:600 11px/1.4 Roboto,Arial,sans-serif}.ytkit-sub-health-stat b{color:#f8fafc;font-variant-numeric:tabular-nums}.ytkit-sub-health-stat[data-tone="warn"] b{color:#fde68a}.ytkit-sub-health-stat[data-tone="staged"] b{color:#bbf7d0}.ytkit-sub-health-section{margin:12px 0 6px;color:rgba(226,232,240,0.66);font:700 11px/1.3 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}.ytkit-sub-health-row{display:grid;grid-template-columns:minmax(160px,1fr) auto auto;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055)}.ytkit-sub-health-row button{min-height:26px;padding:4px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-row button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ytkit-sub-health-actions button{min-height:28px;padding:5px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none}.ytkit-sub-health-actions button:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-health-error{padding:10px;border-radius:6px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:#fecaca}.ytkit-sub-dead-card{outline:1px solid rgba(245,158,11,0.34);outline-offset:-1px}.ytkit-sub-staged-card{outline:1px solid rgba(34,197,94,0.42);outline-offset:-1px}.ytkit-sub-dead-badge,.ytkit-sub-staged-badge{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:4px;font:700 10px/1.4 Roboto,Arial,sans-serif;letter-spacing:.04em}.ytkit-sub-dead-badge{background:#f59e0b;color:#1f1300}.ytkit-sub-staged-badge{background:#22c55e;color:#022c14}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row) > :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge){flex:none;align-self:center;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)){flex-wrap:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :first-child{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is(.ytContentMetadataViewModelMetadataRow,.yt-content-metadata-view-model__metadata-row):has(> :is(.ytkit-sub-new-badge,.ytkit-sub-dead-badge,.ytkit-sub-staged-badge)) > :not(:first-child){flex-shrink:0}.ytkit-sub-hidden-by-group,.ytkit-sub-hidden-by-type{display:none!important}[data-ytkit-creator-name],[data-ytkit-creator-name] *{font-size:0!important}[data-ytkit-creator-name]::before{content:attr(data-ytkit-creator-name);font-size:var(--ytkit-creator-size,1.2rem)}.ytkit-sub-group-empty{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.28);color:#fde68a;font:12px/1.45 Roboto,Arial,sans-serif}.ytkit-sub-members-panel{margin:-6px 0 14px;padding:12px;border-radius:8px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.22);color:#e5e7eb;font:12px/1.45 Roboto,Arial,sans-serif;box-shadow:0 14px 28px rgba(0,0,0,0.24)}.ytkit-sub-members-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ytkit-sub-members-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.ytkit-sub-members-action{min-height:30px;padding:6px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.06));color:var(--yt-spec-text-primary,#f8fafc);font:700 12px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-sub-members-action:hover{background:var(--yt-spec-10-percent-layer,rgba(255,255,255,0.12))}.ytkit-sub-members-action--danger{color:#fecaca;border-color:rgba(239,68,68,0.4)}html:not([dark]) .ytkit-sub-members-action{background:rgba(0,0,0,0.05);color:var(--yt-spec-text-primary,#0f0f0f);border-color:rgba(0,0,0,0.18)}html:not([dark]) .ytkit-sub-members-action--danger{color:#991b1b;border-color:rgba(153,27,27,0.35)}.ytkit-sub-members-title{margin:0;color:#f8fafc;font:700 13px/1.2 Roboto,Arial,sans-serif}.ytkit-sub-members-meta{color:rgba(226,232,240,0.62);font:11px/1.3 Roboto,Arial,sans-serif}.ytkit-sub-members-creator{display:flex;align-items:center;gap:8px;margin-top:8px;color:#e5e7eb;font:12px/1.3 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-sub-members-creator input{accent-color:#7c3aed;cursor:pointer;margin:0}.ytkit-sub-members-creator input:focus-visible{outline:2px solid currentColor;outline-offset:2px}html:not([dark]) .ytkit-sub-members-creator{color:var(--yt-spec-text-primary,#0f0f0f)}.ytkit-sub-members-close{min-height:28px;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.04);color:#e5e7eb;font:700 11px/1 Roboto,Arial,sans-serif;cursor:pointer;outline:none;touch-action:manipulation}.ytkit-sub-members-close:hover{background:rgba(255,255,255,0.08)}.ytkit-sub-members-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;max-height:280px;overflow:auto}.ytkit-sub-members-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055);cursor:pointer}.ytkit-sub-members-row:hover{background:rgba(255,255,255,0.07)}.ytkit-sub-members-row input{accent-color:#7c3aed;cursor:pointer}.ytkit-sub-members-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8fafc;font-weight:600}.ytkit-sub-members-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62)}.ytkit-sub-group-dialog{position:fixed;inset:0;z-index:9300;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:rgba(0,0,0,0.55);font-family:Roboto,Arial,sans-serif}.ytkit-sub-group-dialog::backdrop{background:transparent}.ytkit-sub-group-dialog__card{width:min(420px,100%);min-width:min(320px,100%);box-sizing:border-box;padding:18px;border-radius:12px;background:var(--yt-spec-menu-background,#0f0f10);color:var(--yt-spec-text-primary,#e5e7eb);border:1px solid var(--yt-spec-10-percent-layer,#3f3f46);font:13px/1.5 Roboto,Arial,sans-serif;box-shadow:0 22px 48px rgba(0,0,0,.6)}.ytkit-sub-group-dialog__title{font:600 14px/1.3 Roboto,Arial,sans-serif;color:var(--yt-spec-text-primary,#fafafa);margin-bottom:10px}.ytkit-sub-group-dialog__input{width:100%;padding:8px 10px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#fff);font:13px Roboto,Arial,sans-serif;box-sizing:border-box}.ytkit-sub-group-dialog__actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.ytkit-sub-group-dialog__button{padding:6px 12px;border-radius:6px;border:1px solid var(--yt-spec-10-percent-layer,rgba(255,255,255,0.14));background:var(--yt-spec-badge-chip-background,rgba(255,255,255,0.04));color:var(--yt-spec-text-primary,#e5e7eb);cursor:pointer;font:600 12px/1 Roboto,Arial,sans-serif}.ytkit-sub-group-dialog__button--primary{border-color:rgba(var(--ytkit-accent-rgb,124,58,237),0.5);background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}html:not([dark]) .ytkit-sub-toolbar{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar__label{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-toolbar select,html:not([dark]) .ytkit-sub-toolbar button:not(.ytkit-sub-group-chip){background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.12);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-toolbar button:not(.ytkit-sub-group-chip):hover{background:rgba(0,0,0,0.1)}html:not([dark]) .ytkit-sub-toolbar button[data-action="scan-stale"]{color:#1d4ed8}html:not([dark]) .ytkit-sub-toolbar button[data-action="digest"]{color:#075985}html:not([dark]) .ytkit-sub-toolbar button[data-action="health"]{color:#5b21b6}html:not([dark]) .ytkit-sub-toolbar button[data-action="stage-unsubscribe"]{color:#92400e}html:not([dark]) .ytkit-sub-toolbar button[data-action="undo-staged-unsubscribe"]{color:#166534}html:not([dark]) .ytkit-sub-toolbar button[data-action="unsubscribe-staged"]{color:#b91c1c}html:not([dark]) .ytkit-sub-toolbar button[data-action="export-unsubscribe-log"]{color:#166534}html:not([dark]) .ytkit-sub-group-chip{background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.38);color:#5b21b6}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]{background:#7c3aed;color:#fff}html:not([dark]) .ytkit-sub-group-chip[data-depth="1"]{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.34);color:#1d4ed8}html:not([dark]) .ytkit-sub-group-chip:not([data-active="1"]):hover{filter:brightness(0.94)}html:not([dark]) .ytkit-sub-group-chip[data-active="1"]:hover{background:#6d28d9}html:not([dark]) .ytkit-sub-group-empty{background:rgba(245,158,11,0.1);border-color:rgba(180,83,9,0.4);color:#92400e}html:not([dark]) .ytkit-sub-digest-panel,html:not([dark]) .ytkit-sub-members-panel,html:not([dark]) .ytkit-sub-group-dialog__card{background:var(--yt-spec-raised-background,#fff);border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f);box-shadow:0 14px 32px rgba(15,23,42,0.18)}html:not([dark]) .ytkit-sub-digest-title,html:not([dark]) .ytkit-sub-members-title{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-meta,html:not([dark]) .ytkit-sub-members-meta,html:not([dark]) .ytkit-sub-digest-muted{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-digest-close,html:not([dark]) .ytkit-sub-digest-row button,html:not([dark]) .ytkit-sub-health-row button,html:not([dark]) .ytkit-sub-health-actions button,html:not([dark]) .ytkit-sub-members-close,html:not([dark]) .ytkit-sub-group-dialog__button{background:var(--yt-spec-badge-chip-background,rgba(0,0,0,0.04));border-color:rgba(15,23,42,0.16);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-close:hover,html:not([dark]) .ytkit-sub-digest-row button:hover,html:not([dark]) .ytkit-sub-health-row button:hover,html:not([dark]) .ytkit-sub-health-actions button:hover,html:not([dark]) .ytkit-sub-members-close:hover,html:not([dark]) .ytkit-sub-group-dialog__button:hover{background:rgba(15,23,42,0.08)}html:not([dark]) .ytkit-sub-digest-row,html:not([dark]) .ytkit-sub-health-row,html:not([dark]) .ytkit-sub-members-row,html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty,html:not([dark]) .ytkit-sub-health-stat{background:rgba(15,23,42,0.035);border-color:rgba(15,23,42,0.1)}html:not([dark]) .ytkit-sub-digest-name,html:not([dark]) .ytkit-sub-members-name{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-digest-count{color:#075985}html:not([dark]) .ytkit-sub-digest-empty,html:not([dark]) .ytkit-sub-members-empty{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-groups-empty{border-color:rgba(71,85,105,0.28)}html:not([dark]) .ytkit-sub-groups-empty strong{color:#0f172a}html:not([dark]) .ytkit-sub-groups-empty span{color:#475569}html:not([dark]) .ytkit-sub-health-stat{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-stat b{color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-health-section{color:var(--yt-spec-text-secondary,#606060)}html:not([dark]) .ytkit-sub-health-error{background:rgba(220,38,38,0.08);border-color:rgba(185,28,28,0.28);color:#991b1b}html:not([dark]) .ytkit-sub-group-dialog{background:rgba(15,23,42,0.28)}html:not([dark]) .ytkit-sub-group-dialog__input{background:#fff;border-color:rgba(15,23,42,0.2);color:var(--yt-spec-text-primary,#0f0f0f)}html:not([dark]) .ytkit-sub-group-dialog__button--primary{background:var(--ytkit-accent,#a78bfa);color:var(--ytkit-accent-contrast,#14181f)}`, 'subscription-groups', true);
 			},
 			_readGroups() {
 				const data = appState?.settings?.[this._GROUPS_KEY];
@@ -18133,6 +18254,8 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 				return entries;
 			},
 			_closeDigestPanel(restoreFocus = false) {
+				this._digestRun?.abort();
+				this._digestRun = null;
 				this._digestPanel?.remove();
 				this._digestPanel = null;
 				this._syncPanelButtons();
@@ -18227,6 +18350,121 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						'subscriptionChannelsMarkedReadTpl',
 						'Marked {count} {channels} read for {group}'
 					).replace('{count}', marked).replace('{channels}', () => channelLabel).replace('{group}', () => label), '#22c55e', { duration: 4 });
+				}
+			},
+			_digestSummaryCap() {
+				const value = Math.round(Number(appState?.settings?.subscriptionDigestSummaryCap));
+				return Number.isFinite(value) && value >= 1 ? Math.min(DIGEST_CAP_MAX, value) : DIGEST_CAP_DEFAULT;
+			},
+			_newGroupUploads(groupId) {
+				const groups = this._readGroups();
+				if (!groups[groupId]) return [];
+				const allowed = this._getGroupChannelIdSet(groupId, groups);
+				const seen = new Set();
+				const uploads = [];
+				for (const item of this._collectRenderedCardSummaries()) {
+					if (!item.isNew || !this._groupSetHas(allowed, item.channelId)) continue;
+					const videoId = this._cardVideoId(item.card);
+					if (!videoId || seen.has(videoId)) continue;
+					seen.add(videoId);
+					uploads.push({ videoId, title: item.title || videoId, channelName: item.channelName || '' });
+				}
+				return uploads;
+			},
+			async _summarizeGroupDigest(groupId) {
+				const panel = this._digestPanel;
+				if (!panel) return;
+				this._digestRun?.abort();
+				panel.querySelector('.ytkit-sub-digest-summaries')?.remove();
+				const name = this._readGroups()[groupId]?.name || groupId;
+				const uploads = this._newGroupUploads(groupId);
+				const cap = this._digestSummaryCap();
+				const section = document.createElement('section');
+				section.className = 'ytkit-sub-digest-summaries';
+				section.setAttribute('aria-label', t('subscriptionDigestSummariesAriaTpl', 'Summaries of new uploads from {group}')
+					.replace('{group}', () => name));
+				const heading = document.createElement('h4');
+				heading.className = 'ytkit-sub-digest-title';
+				heading.textContent = t('subscriptionDigestSummariesTitleTpl', 'New from {group}').replace('{group}', () => name);
+				const status = document.createElement('div');
+				status.className = 'ytkit-sub-digest-meta';
+				status.setAttribute('role', 'status');
+				const list = document.createElement('ol');
+				list.className = 'ytkit-sub-digest-uploads';
+				section.append(heading, status, list);
+				panel.appendChild(section);
+				if (!uploads.length) {
+					status.textContent = t('subscriptionDigestSummariesNone', 'Nothing new from this group on the page yet. Scroll the feed to load more.');
+					return;
+				}
+				const rows = uploads.map((upload, index) => {
+					const item = document.createElement('li');
+					item.className = 'ytkit-sub-digest-upload';
+					const link = document.createElement('a');
+					link.href = `/watch?v=${encodeURIComponent(upload.videoId)}`;
+					link.textContent = upload.title;
+					const channel = document.createElement('div');
+					channel.className = 'ytkit-sub-digest-muted';
+					channel.textContent = upload.channelName;
+					const summary = document.createElement('p');
+					summary.className = 'ytkit-sub-digest-summary';
+					summary.textContent = index < cap
+						? t('subscriptionDigestSummaryWaiting', 'Waiting\u2026')
+						: t('subscriptionDigestSummarySkipped', 'Not summarized this run.');
+					item.append(link, channel, summary);
+					list.appendChild(item);
+					return { upload, summary };
+				});
+				const controller = new AbortController();
+				this._digestRun = controller;
+				const { signal } = controller;
+				try {
+					const lanes = await readDigestLanes(signal);
+					if (!lanes.device && !lanes.provider) {
+						status.textContent = t('subscriptionDigestSummariesNoModel', 'Summaries need Chrome\'s built-in AI or your own AI key. You can add a key in the Astra Deck popup.');
+						rows.forEach((row) => { row.summary.textContent = t('subscriptionDigestSummarySkipped', 'Not summarized this run.'); });
+						return;
+					}
+					const total = Math.min(cap, rows.length);
+					const lanesUsed = new Set();
+					let done = 0;
+					for (let index = 0; index < total; index += 1) {
+						const row = rows[index];
+						status.textContent = t('subscriptionDigestSummariesRunningTpl', 'Summarizing {current} of {total}\u2026')
+							.replace('{current}', String(index + 1))
+							.replace('{total}', String(total));
+						row.summary.textContent = t('subscriptionDigestSummaryWorking', 'Summarizing\u2026');
+						try {
+							const result = await summarizeUpload(row.upload.videoId, lanes, signal);
+							if (result.summary) {
+								row.summary.textContent = result.summary;
+								lanesUsed.add(result.lane);
+								done += 1;
+							} else {
+								row.summary.textContent = result.missing === 'captions'
+									? t('subscriptionDigestSummaryNoCaptions', 'No captions to summarize.')
+									: t('subscriptionDigestSummaryFailed', 'The AI couldn\'t summarize this one.');
+							}
+						} catch (error) {
+							if (signal.aborted) return;
+							logFailure('digest-summary', error);
+							row.summary.textContent = describeFailureCause(error);
+							row.summary.dataset.tone = 'error';
+						}
+					}
+					const notes = [tCount(rows.length, 'subscriptionDigestSummariesDoneTpl',
+						'Summarized {done} of {count} new upload.', 'Summarized {done} of {count} new uploads.')
+						.replace('{done}', String(done))
+						.replace('{count}', () => String(rows.length))];
+					if (lanesUsed.has('device')) notes.push(t('subscriptionDigestSummariesByDevice', 'Chrome\'s built-in AI wrote them on this device.'));
+					if (lanesUsed.has('provider')) notes.push(t('subscriptionDigestSummariesByProvider', 'Your AI provider wrote them from each video\'s captions.'));
+					status.textContent = notes.join(' ');
+				} catch (error) {
+					if (signal.aborted) return;
+					logFailure('digest-summaries', error);
+					status.textContent = describeFailureCause(error);
+				} finally {
+					if (this._digestRun === controller) this._digestRun = null;
 				}
 			},
 			_toggleDigestPanel() {
@@ -18595,6 +18833,16 @@ __astraDeckRegistry["features/subscription-groups/index.js"] = function (globalT
 						this._applySort();
 					});
 					actions.append(mark, view);
+					if (entry.groupId && appState?.settings?.subscriptionDigestSummaries === true) {
+						const summarize = document.createElement('button');
+						summarize.type = 'button';
+						summarize.textContent = t('subscriptionDigestSummaries', 'Summaries');
+						summarize.disabled = entry.newVideos === 0;
+						summarize.setAttribute('aria-label', t('subscriptionDigestSummariesButtonAriaTpl', 'Summarize the new uploads from {group}')
+							.replace('{group}', () => entry.name));
+						summarize.addEventListener('click', () => { void this._summarizeGroupDigest(entry.groupId); });
+						actions.append(summarize);
+					}
 					row.append(name, count, rendered, actions);
 					list.appendChild(row);
 				};

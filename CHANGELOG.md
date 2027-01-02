@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.126.0] (2027-01-01)
+
 ### Added
 
 - The Group Digest can summarize a group's new uploads. Turn on Summaries in the Group Digest, then press Summaries on a group to get a short summary of each new video since your last visit. Chrome's built-in AI writes them on your device when it can, and otherwise the AI provider you set up with your own key does, from each video's captions. Summaries per Run sets how many one press covers (5 to start, up to 20), and the rest are listed without one.
