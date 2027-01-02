@@ -48,12 +48,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 130 | `true` on every entry |
-| `store-safe` | firefox | A | 130 | omitted |
-| `chromium-store` | chromium | B | 129 | `true` on every entry |
-| `chromium-store` | firefox | B | 129 | omitted |
-| `github-full` | chromium | A | 130 | `true` on every entry |
-| `github-full` | firefox | A | 130 | omitted |
+| `store-safe` | chromium | A | 131 | `true` on every entry |
+| `store-safe` | firefox | A | 131 | omitted |
+| `chromium-store` | chromium | B | 130 | `true` on every entry |
+| `chromium-store` | firefox | B | 130 | omitted |
+| `github-full` | chromium | A | 131 | `true` on every entry |
+| `github-full` | firefox | A | 131 | omitted |
 
 #### Resource set A
 
@@ -189,6 +189,7 @@ Entry 2 resource paths:
 - `features/local-summary/index.js`
 - `features/frame-describe/index.js`
 - `features/caption-words/index.js`
+- `features/local-playlists/index.js`
 - `features/comment-draft/index.js`
 - `features/comment-summary/index.js`
 - `features/channel-intro-outro/index.js`
@@ -343,6 +344,7 @@ Entry 2 resource paths:
 - `features/local-summary/index.js`
 - `features/frame-describe/index.js`
 - `features/caption-words/index.js`
+- `features/local-playlists/index.js`
 - `features/comment-draft/index.js`
 - `features/comment-summary/index.js`
 - `features/channel-intro-outro/index.js`

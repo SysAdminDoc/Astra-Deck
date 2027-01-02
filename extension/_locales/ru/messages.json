@@ -5079,6 +5079,162 @@
   "feature_persistentQueueAutoAdvance_desc": {
     "message": "Удалять просмотренное видео и автоматически запускать следующий элемент ленты просмотра."
   },
+  "feature_localPlaylists_name": {
+    "message": "Локальные плейлисты"
+  },
+  "feature_localPlaylists_desc": {
+    "message": "Свои именованные плейлисты прямо в этом браузере, без аккаунта YouTube. Сохраняйте видео в плейлист с любой миниатюры или под видео, импортируйте плейлист YouTube и смотрите список по порядку. На этой карточке плейлисты создаются, переименовываются и удаляются, и они попадают в резервные копии."
+  },
+  "localListsSavedInTpl": {
+    "message": "Изменить списки для «{title}», сейчас в {count}"
+  },
+  "localListsSaveTpl": {
+    "message": "Сохранить «{title}» в список"
+  },
+  "localListsInListButton": {
+    "message": "В списке"
+  },
+  "localListsSaveButton": {
+    "message": "Сохранить в список"
+  },
+  "localListsPickerTitle": {
+    "message": "Сохранить в список"
+  },
+  "localListsClose": {
+    "message": "Закрыть"
+  },
+  "localListsYourLists": {
+    "message": "Ваши списки"
+  },
+  "localListsPickerEmpty": {
+    "message": "Списков пока нет. Введите название ниже, и видео попадёт в новый список."
+  },
+  "localListsNewName": {
+    "message": "Название нового списка"
+  },
+  "localListsCreate": {
+    "message": "Создать"
+  },
+  "localListsFullTpl": {
+    "message": "Список «{name}» заполнен (видео: {count})."
+  },
+  "localListsAddedTpl": {
+    "message": "Сохранено в «{name}»."
+  },
+  "localListsRemovedTpl": {
+    "message": "Убрано из «{name}»."
+  },
+  "localListsTooManyTpl": {
+    "message": "Списков уже {count}, больше нельзя. Сначала удалите один."
+  },
+  "localListsCreatedTpl": {
+    "message": "Создан список «{name}», видео сохранено в нём."
+  },
+  "localListsCreateList": {
+    "message": "Создать список"
+  },
+  "localListsMadeTpl": {
+    "message": "Создан список «{name}»."
+  },
+  "localListsImportLabel": {
+    "message": "Ссылка или ID плейлиста YouTube"
+  },
+  "localListsImporting": {
+    "message": "Импорт…"
+  },
+  "localListsImport": {
+    "message": "Импорт"
+  },
+  "localListsEmpty": {
+    "message": "Списков пока нет. Создайте список здесь или нажмите кнопку списка на любой миниатюре."
+  },
+  "localListsRenameLabelTpl": {
+    "message": "Новое название для «{name}»"
+  },
+  "localListsSaveName": {
+    "message": "Сохранить название"
+  },
+  "localListsRenamed": {
+    "message": "Переименовано."
+  },
+  "localListsCountTpl": {
+    "message": "Видео: {count}"
+  },
+  "localListsHideVideos": {
+    "message": "Скрыть видео"
+  },
+  "localListsShowVideos": {
+    "message": "Показать видео"
+  },
+  "localListsPlay": {
+    "message": "Смотреть"
+  },
+  "localListsPlayTpl": {
+    "message": "Смотреть «{name}»"
+  },
+  "localListsRename": {
+    "message": "Переименовать"
+  },
+  "localListsRenameTpl": {
+    "message": "Переименовать «{name}»"
+  },
+  "localListsDelete": {
+    "message": "Удалить"
+  },
+  "localListsDeleteTpl": {
+    "message": "Удалить «{name}»"
+  },
+  "localListsPlayFromHere": {
+    "message": "Смотреть отсюда"
+  },
+  "localListsPlayFromTpl": {
+    "message": "Смотреть «{name}» с «{title}»"
+  },
+  "localListsRemove": {
+    "message": "Убрать"
+  },
+  "localListsRemoveTpl": {
+    "message": "Убрать «{title}» из «{name}»"
+  },
+  "localListsNoVideos": {
+    "message": "В этом списке пока ничего нет."
+  },
+  "localListsNothingToPlay": {
+    "message": "В этом списке пока нет видео."
+  },
+  "localListsPlayChunkTpl": {
+    "message": "По порядку будет показано видео: {count}. Для остальных нажмите «Смотреть отсюда»."
+  },
+  "localListsDeletedTpl": {
+    "message": "Список «{name}» удалён"
+  },
+  "localListsImportBadLink": {
+    "message": "Это не похоже на ссылку или ID плейлиста YouTube."
+  },
+  "localListsImportUnavailable": {
+    "message": "Для импорта нужна страница YouTube. Откройте эту панель на YouTube и попробуйте снова."
+  },
+  "localListsImportProgressTpl": {
+    "message": "Импорт… пока {count}"
+  },
+  "localListsImportNone": {
+    "message": "Видео не получено. Возможно, плейлист закрытый или пустой."
+  },
+  "localListsImportedNameTpl": {
+    "message": "Импортированный плейлист {id}"
+  },
+  "localListsImportedCappedTpl": {
+    "message": "Создан список «{name}» с первыми видео ({count}), больше в список не помещается."
+  },
+  "localListsImportedTpl": {
+    "message": "Создан список «{name}». Видео: {count}."
+  },
+  "localListsImportFailed": {
+    "message": "Не удалось импортировать плейлист."
+  },
+  "localListsSaveFailed": {
+    "message": "Не удалось сохранить список. Возможно, хранилище браузера заполнено."
+  },
   "feature_persistentQueueAutoAdvance_name": {
     "message": "Автопереход в ленте просмотра"
   },

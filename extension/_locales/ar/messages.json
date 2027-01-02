@@ -5079,6 +5079,162 @@
   "feature_persistentQueueAutoAdvance_desc": {
     "message": "يزيل الفيديو المنتهي ويبدأ تلقائياً العنصر التالي في خلاصة المشاهدة."
   },
+  "feature_localPlaylists_name": {
+    "message": "قوائم تشغيل محلية"
+  },
+  "feature_localPlaylists_desc": {
+    "message": "احتفظ بقوائم تشغيل مسمّاة خاصة بك في هذا المتصفح، دون حساب YouTube. احفظ فيديو في إحداها من أي صورة مصغّرة أو أسفل الفيديو، واستورد قائمة تشغيل من YouTube، وشغّل قائمة بالترتيب. تُنشئ هذه البطاقة القوائم وتعيد تسميتها وتحذفها، وتُضمَّن القوائم في النسخ الاحتياطية."
+  },
+  "localListsSavedInTpl": {
+    "message": "تغيير قوائم {title}، وهو الآن في {count}"
+  },
+  "localListsSaveTpl": {
+    "message": "حفظ {title} في قائمة"
+  },
+  "localListsInListButton": {
+    "message": "في قائمة"
+  },
+  "localListsSaveButton": {
+    "message": "حفظ في قائمة"
+  },
+  "localListsPickerTitle": {
+    "message": "حفظ في قائمة"
+  },
+  "localListsClose": {
+    "message": "إغلاق"
+  },
+  "localListsYourLists": {
+    "message": "قوائمك"
+  },
+  "localListsPickerEmpty": {
+    "message": "لا توجد قوائم بعد. اكتب اسمًا أدناه وسيُضاف الفيديو إليها."
+  },
+  "localListsNewName": {
+    "message": "اسم القائمة الجديدة"
+  },
+  "localListsCreate": {
+    "message": "إنشاء"
+  },
+  "localListsFullTpl": {
+    "message": "القائمة {name} ممتلئة ({count} فيديو)."
+  },
+  "localListsAddedTpl": {
+    "message": "تم الحفظ في {name}."
+  },
+  "localListsRemovedTpl": {
+    "message": "تمت الإزالة من {name}."
+  },
+  "localListsTooManyTpl": {
+    "message": "لديك {count} قائمة، وهذا الحد الأقصى. احذف واحدة أولًا."
+  },
+  "localListsCreatedTpl": {
+    "message": "تم إنشاء {name} وحفظ الفيديو فيها."
+  },
+  "localListsCreateList": {
+    "message": "إنشاء قائمة"
+  },
+  "localListsMadeTpl": {
+    "message": "تم إنشاء {name}."
+  },
+  "localListsImportLabel": {
+    "message": "رابط أو معرّف قائمة تشغيل على YouTube"
+  },
+  "localListsImporting": {
+    "message": "جارٍ الاستيراد…"
+  },
+  "localListsImport": {
+    "message": "استيراد"
+  },
+  "localListsEmpty": {
+    "message": "لا توجد قوائم بعد. أنشئ واحدة هنا أو استخدم زر القائمة على أي صورة مصغّرة."
+  },
+  "localListsRenameLabelTpl": {
+    "message": "اسم جديد لـ {name}"
+  },
+  "localListsSaveName": {
+    "message": "حفظ الاسم"
+  },
+  "localListsRenamed": {
+    "message": "تمت إعادة التسمية."
+  },
+  "localListsCountTpl": {
+    "message": "الفيديوهات: {count}"
+  },
+  "localListsHideVideos": {
+    "message": "إخفاء الفيديوهات"
+  },
+  "localListsShowVideos": {
+    "message": "عرض الفيديوهات"
+  },
+  "localListsPlay": {
+    "message": "تشغيل"
+  },
+  "localListsPlayTpl": {
+    "message": "تشغيل {name}"
+  },
+  "localListsRename": {
+    "message": "إعادة تسمية"
+  },
+  "localListsRenameTpl": {
+    "message": "إعادة تسمية {name}"
+  },
+  "localListsDelete": {
+    "message": "حذف"
+  },
+  "localListsDeleteTpl": {
+    "message": "حذف {name}"
+  },
+  "localListsPlayFromHere": {
+    "message": "التشغيل من هنا"
+  },
+  "localListsPlayFromTpl": {
+    "message": "تشغيل {name} بدءًا من {title}"
+  },
+  "localListsRemove": {
+    "message": "إزالة"
+  },
+  "localListsRemoveTpl": {
+    "message": "إزالة {title} من {name}"
+  },
+  "localListsNoVideos": {
+    "message": "هذه القائمة فارغة بعد."
+  },
+  "localListsNothingToPlay": {
+    "message": "لا توجد في هذه القائمة فيديوهات للتشغيل بعد."
+  },
+  "localListsPlayChunkTpl": {
+    "message": "سيتم تشغيل {count} فيديو بالترتيب. استخدم التشغيل من هنا للباقي."
+  },
+  "localListsDeletedTpl": {
+    "message": "تم حذف {name}"
+  },
+  "localListsImportBadLink": {
+    "message": "هذا لا يبدو رابطًا أو معرّفًا لقائمة تشغيل على YouTube."
+  },
+  "localListsImportUnavailable": {
+    "message": "يحتاج الاستيراد إلى صفحة YouTube. افتح هذه اللوحة على YouTube وحاول مرة أخرى."
+  },
+  "localListsImportProgressTpl": {
+    "message": "جارٍ الاستيراد… {count} حتى الآن"
+  },
+  "localListsImportNone": {
+    "message": "لم تصل أي فيديوهات. قد تكون قائمة التشغيل خاصة أو فارغة."
+  },
+  "localListsImportedNameTpl": {
+    "message": "قائمة تشغيل مستوردة {id}"
+  },
+  "localListsImportedCappedTpl": {
+    "message": "تم إنشاء {name} بأول {count} فيديو، وهذا أقصى ما تتسع له القائمة."
+  },
+  "localListsImportedTpl": {
+    "message": "تم إنشاء {name}. الفيديوهات: {count}."
+  },
+  "localListsImportFailed": {
+    "message": "تعذّر استيراد قائمة التشغيل."
+  },
+  "localListsSaveFailed": {
+    "message": "تعذّر حفظ القائمة. قد تكون مساحة تخزين المتصفح ممتلئة."
+  },
   "feature_persistentQueueAutoAdvance_name": {
     "message": "التقدّم التلقائي في خلاصة المشاهدة"
   },

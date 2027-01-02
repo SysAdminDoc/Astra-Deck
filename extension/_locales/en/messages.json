@@ -5098,6 +5098,162 @@
   "feature_persistentQueueAutoAdvance_desc": {
     "message": "Remove the finished video and start the next Watch Feed entry automatically."
   },
+  "feature_localPlaylists_name": {
+    "message": "Local Playlists"
+  },
+  "feature_localPlaylists_desc": {
+    "message": "Keep your own named playlists in this browser, with no YouTube account. Save a video to one from any thumbnail or under the video, import a YouTube playlist, and play a list in order. This card creates, renames and deletes them, and they go along with backups."
+  },
+  "localListsSavedInTpl": {
+    "message": "Change lists for {title}, saved in {count} now"
+  },
+  "localListsSaveTpl": {
+    "message": "Save {title} to a list"
+  },
+  "localListsInListButton": {
+    "message": "In a list"
+  },
+  "localListsSaveButton": {
+    "message": "Save to list"
+  },
+  "localListsPickerTitle": {
+    "message": "Save to a list"
+  },
+  "localListsClose": {
+    "message": "Close"
+  },
+  "localListsYourLists": {
+    "message": "Your lists"
+  },
+  "localListsPickerEmpty": {
+    "message": "No lists yet. Name one below and the video goes in it."
+  },
+  "localListsNewName": {
+    "message": "New list name"
+  },
+  "localListsCreate": {
+    "message": "Create"
+  },
+  "localListsFullTpl": {
+    "message": "{name} is full ({count} videos)."
+  },
+  "localListsAddedTpl": {
+    "message": "Saved to {name}."
+  },
+  "localListsRemovedTpl": {
+    "message": "Taken out of {name}."
+  },
+  "localListsTooManyTpl": {
+    "message": "You have {count} lists, the most this keeps. Delete one first."
+  },
+  "localListsCreatedTpl": {
+    "message": "Made {name} and saved the video to it."
+  },
+  "localListsCreateList": {
+    "message": "Create list"
+  },
+  "localListsMadeTpl": {
+    "message": "Made {name}."
+  },
+  "localListsImportLabel": {
+    "message": "YouTube playlist link or ID"
+  },
+  "localListsImporting": {
+    "message": "Importing…"
+  },
+  "localListsImport": {
+    "message": "Import"
+  },
+  "localListsEmpty": {
+    "message": "No lists yet. Make one here, or use the list button on any thumbnail."
+  },
+  "localListsRenameLabelTpl": {
+    "message": "New name for {name}"
+  },
+  "localListsSaveName": {
+    "message": "Save name"
+  },
+  "localListsRenamed": {
+    "message": "Renamed."
+  },
+  "localListsCountTpl": {
+    "message": "Videos: {count}"
+  },
+  "localListsHideVideos": {
+    "message": "Hide videos"
+  },
+  "localListsShowVideos": {
+    "message": "Show videos"
+  },
+  "localListsPlay": {
+    "message": "Play"
+  },
+  "localListsPlayTpl": {
+    "message": "Play {name}"
+  },
+  "localListsRename": {
+    "message": "Rename"
+  },
+  "localListsRenameTpl": {
+    "message": "Rename {name}"
+  },
+  "localListsDelete": {
+    "message": "Delete"
+  },
+  "localListsDeleteTpl": {
+    "message": "Delete {name}"
+  },
+  "localListsPlayFromHere": {
+    "message": "Play from here"
+  },
+  "localListsPlayFromTpl": {
+    "message": "Play {name} from {title}"
+  },
+  "localListsRemove": {
+    "message": "Remove"
+  },
+  "localListsRemoveTpl": {
+    "message": "Remove {title} from {name}"
+  },
+  "localListsNoVideos": {
+    "message": "Nothing in this list yet."
+  },
+  "localListsNothingToPlay": {
+    "message": "This list has no videos to play yet."
+  },
+  "localListsPlayChunkTpl": {
+    "message": "Playing {count} videos in order. Use Play from here for the rest."
+  },
+  "localListsDeletedTpl": {
+    "message": "Deleted {name}"
+  },
+  "localListsImportBadLink": {
+    "message": "That doesn’t look like a YouTube playlist link or ID."
+  },
+  "localListsImportUnavailable": {
+    "message": "Importing needs a YouTube page. Open this panel on YouTube and try again."
+  },
+  "localListsImportProgressTpl": {
+    "message": "Importing… {count} so far"
+  },
+  "localListsImportNone": {
+    "message": "No videos came back. The playlist may be private or empty."
+  },
+  "localListsImportedNameTpl": {
+    "message": "Imported playlist {id}"
+  },
+  "localListsImportedCappedTpl": {
+    "message": "Made {name} with the first {count} videos, the most a list holds."
+  },
+  "localListsImportedTpl": {
+    "message": "Made {name}. Videos: {count}."
+  },
+  "localListsImportFailed": {
+    "message": "The playlist couldn’t be imported."
+  },
+  "localListsSaveFailed": {
+    "message": "The list couldn't be saved. Browser storage may be full."
+  },
   "feature_persistentQueueAutoAdvance_name": {
     "message": "Watch Feed Auto-Advance"
   },

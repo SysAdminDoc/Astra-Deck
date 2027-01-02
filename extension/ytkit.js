@@ -4849,6 +4849,7 @@ const STORAGE_KEYS = Object.freeze({
             playbackErrorRecovery: false,
             persistentQueue: true,
             persistentQueueAutoAdvance: true,
+            localPlaylists: false,                    // Local Playlists: named lists kept in this browser, no account
             shortsSpeedControl: false,
             shortsAutoAdvance: false,
             stopShortsLooping: false,
@@ -31416,6 +31417,53 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             isSubFeature: true,
             parentId: 'captionStudyMode',
             pages: [PageTypes.WATCH]
+        }),
+
+        // Local Playlists, named lists kept in this browser, in features/local-playlists/index.js.
+        // It borrows the Watch Feed's card and watch-page readers, which stay
+        // on its feature object whether or not the Watch Feed is on.
+        createLazyFeatureEntry(['features/local-playlists/index.js'], () => globalThis.YTKitFeatures?.localPlaylists?.createLocalPlaylistsFeature?.({
+            t,
+            injectStyle,
+            showToast,
+            getStore: () => StorageManager.get('ytkit-local-playlists', { v: 1, lists: [] }),
+            setStore: (store) => {
+                const write = StorageManager.setSync('ytkit-local-playlists', store);
+                if (write?.then) write.then((result) => {
+                    if (!result || result.ok !== false) return;
+                    DiagnosticLog?.record('localPlaylists.store', result.error?.message || 'save failed');
+                    showToast(t('localListsSaveFailed', 'The list couldn\'t be saved. Browser storage may be full.'), '#ef4444', { tone: 'error' });
+                });
+                return true;
+            },
+            onStorageChanged,
+            addNavigateRule,
+            removeNavigateRule,
+            addScopedMutationRule,
+            removeScopedMutationRule,
+            registerPersistentButton,
+            unregisterPersistentButton,
+            installDialogFocusContract,
+            readCard: (card) => getFeatureById('persistentQueue')?._extractCardData?.(card) || null,
+            findThumbnail: (card, link) => getFeatureById('persistentQueue')?._findThumbnailContainer?.(card, link) || null,
+            currentVideo: () => getFeatureById('persistentQueue')?._currentVideoData?.() || null,
+            browse: (payload) => {
+                const session = globalThis.YTKitCore?.InnertubeSession;
+                if (!session?.post) return Promise.reject(new Error('YouTube requests are unavailable in this browser context'));
+                const clientVersion = TranscriptService?._getClientVersion?.();
+                return session.post('browse', payload, {
+                    doc: document,
+                    apiKey: TranscriptService?._getInnertubeApiKey?.() || '',
+                    ...(clientVersion ? { clientVersion } : {})
+                });
+            },
+            debugLog: (tag, message) => DebugManager.log(tag, message)
+        }), {
+            id: 'localPlaylists',
+            name: t('feature_localPlaylists_name', 'Local Playlists'),
+            description: t('feature_localPlaylists_desc', 'Keep your own named playlists in this browser, with no YouTube account. Save a video to one from any thumbnail or under the video, import a YouTube playlist, and play a list in order. This card creates, renames and deletes them, and they go along with backups.'),
+            group: 'Content',
+            icon: 'folder-video'
         }),
 
         // ── AI Video Summary ──

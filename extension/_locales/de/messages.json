@@ -5079,6 +5079,162 @@
   "feature_persistentQueueAutoAdvance_desc": {
     "message": "Entfernt das beendete Video und startet automatisch den nächsten Watch-Feed-Eintrag."
   },
+  "feature_localPlaylists_name": {
+    "message": "Lokale Playlists"
+  },
+  "feature_localPlaylists_desc": {
+    "message": "Eigene benannte Playlists in diesem Browser, ganz ohne YouTube-Konto. Speichere ein Video von jedem Vorschaubild oder unter dem Video in einer Liste, importiere eine YouTube-Playlist und spiele eine Liste der Reihe nach ab. Auf dieser Karte legst du Listen an, benennst sie um und löschst sie. Sie sind in Sicherungen enthalten."
+  },
+  "localListsSavedInTpl": {
+    "message": "Listen für {title} ändern, jetzt in {count}"
+  },
+  "localListsSaveTpl": {
+    "message": "{title} in einer Liste speichern"
+  },
+  "localListsInListButton": {
+    "message": "In einer Liste"
+  },
+  "localListsSaveButton": {
+    "message": "In Liste speichern"
+  },
+  "localListsPickerTitle": {
+    "message": "In einer Liste speichern"
+  },
+  "localListsClose": {
+    "message": "Schließen"
+  },
+  "localListsYourLists": {
+    "message": "Deine Listen"
+  },
+  "localListsPickerEmpty": {
+    "message": "Noch keine Listen. Gib unten einen Namen ein, dann landet das Video darin."
+  },
+  "localListsNewName": {
+    "message": "Name der neuen Liste"
+  },
+  "localListsCreate": {
+    "message": "Erstellen"
+  },
+  "localListsFullTpl": {
+    "message": "{name} ist voll ({count} Videos)."
+  },
+  "localListsAddedTpl": {
+    "message": "In {name} gespeichert."
+  },
+  "localListsRemovedTpl": {
+    "message": "Aus {name} entfernt."
+  },
+  "localListsTooManyTpl": {
+    "message": "Du hast {count} Listen, mehr geht nicht. Lösche zuerst eine."
+  },
+  "localListsCreatedTpl": {
+    "message": "{name} angelegt und das Video darin gespeichert."
+  },
+  "localListsCreateList": {
+    "message": "Liste anlegen"
+  },
+  "localListsMadeTpl": {
+    "message": "{name} angelegt."
+  },
+  "localListsImportLabel": {
+    "message": "Link oder ID einer YouTube-Playlist"
+  },
+  "localListsImporting": {
+    "message": "Wird importiert…"
+  },
+  "localListsImport": {
+    "message": "Importieren"
+  },
+  "localListsEmpty": {
+    "message": "Noch keine Listen. Leg hier eine an oder nutze die Listen-Schaltfläche auf einem Vorschaubild."
+  },
+  "localListsRenameLabelTpl": {
+    "message": "Neuer Name für {name}"
+  },
+  "localListsSaveName": {
+    "message": "Namen speichern"
+  },
+  "localListsRenamed": {
+    "message": "Umbenannt."
+  },
+  "localListsCountTpl": {
+    "message": "Videos: {count}"
+  },
+  "localListsHideVideos": {
+    "message": "Videos ausblenden"
+  },
+  "localListsShowVideos": {
+    "message": "Videos zeigen"
+  },
+  "localListsPlay": {
+    "message": "Abspielen"
+  },
+  "localListsPlayTpl": {
+    "message": "{name} abspielen"
+  },
+  "localListsRename": {
+    "message": "Umbenennen"
+  },
+  "localListsRenameTpl": {
+    "message": "{name} umbenennen"
+  },
+  "localListsDelete": {
+    "message": "Löschen"
+  },
+  "localListsDeleteTpl": {
+    "message": "{name} löschen"
+  },
+  "localListsPlayFromHere": {
+    "message": "Ab hier abspielen"
+  },
+  "localListsPlayFromTpl": {
+    "message": "{name} ab {title} abspielen"
+  },
+  "localListsRemove": {
+    "message": "Entfernen"
+  },
+  "localListsRemoveTpl": {
+    "message": "{title} aus {name} entfernen"
+  },
+  "localListsNoVideos": {
+    "message": "Diese Liste ist noch leer."
+  },
+  "localListsNothingToPlay": {
+    "message": "In dieser Liste ist noch nichts zum Abspielen."
+  },
+  "localListsPlayChunkTpl": {
+    "message": "{count} Videos werden der Reihe nach abgespielt. Für den Rest nimm Ab hier abspielen."
+  },
+  "localListsDeletedTpl": {
+    "message": "{name} gelöscht"
+  },
+  "localListsImportBadLink": {
+    "message": "Das sieht nicht nach einem Link oder einer ID einer YouTube-Playlist aus."
+  },
+  "localListsImportUnavailable": {
+    "message": "Zum Importieren braucht es eine YouTube-Seite. Öffne diesen Bereich auf YouTube und versuch es noch einmal."
+  },
+  "localListsImportProgressTpl": {
+    "message": "Wird importiert… bisher {count}"
+  },
+  "localListsImportNone": {
+    "message": "Es kamen keine Videos zurück. Die Playlist ist vielleicht privat oder leer."
+  },
+  "localListsImportedNameTpl": {
+    "message": "Importierte Playlist {id}"
+  },
+  "localListsImportedCappedTpl": {
+    "message": "{name} mit den ersten {count} Videos angelegt, mehr fasst eine Liste nicht."
+  },
+  "localListsImportedTpl": {
+    "message": "{name} angelegt. Videos: {count}."
+  },
+  "localListsImportFailed": {
+    "message": "Die Playlist konnte nicht importiert werden."
+  },
+  "localListsSaveFailed": {
+    "message": "Die Liste konnte nicht gespeichert werden. Der Browserspeicher ist eventuell voll."
+  },
   "feature_persistentQueueAutoAdvance_name": {
     "message": "Watch-Feed automatisch weiter"
   },

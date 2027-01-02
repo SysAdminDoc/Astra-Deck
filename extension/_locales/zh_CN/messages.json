@@ -5079,6 +5079,162 @@
   "feature_persistentQueueAutoAdvance_desc": {
     "message": "移除已播完的视频，并自动开始播放观看列表中的下一项。"
   },
+  "feature_localPlaylists_name": {
+    "message": "本地播放列表"
+  },
+  "feature_localPlaylists_desc": {
+    "message": "无需 YouTube 账号，把自己命名的播放列表保存在这个浏览器里。可以从任意缩略图或视频下方把视频存进列表，导入 YouTube 播放列表，并按顺序播放列表。在这张卡片上可以创建、重命名和删除列表，列表也会包含在备份中。"
+  },
+  "localListsSavedInTpl": {
+    "message": "更改 {title} 所在的列表，目前在 {count} 个列表中"
+  },
+  "localListsSaveTpl": {
+    "message": "将 {title} 保存到列表"
+  },
+  "localListsInListButton": {
+    "message": "已在列表中"
+  },
+  "localListsSaveButton": {
+    "message": "保存到列表"
+  },
+  "localListsPickerTitle": {
+    "message": "保存到列表"
+  },
+  "localListsClose": {
+    "message": "关闭"
+  },
+  "localListsYourLists": {
+    "message": "你的列表"
+  },
+  "localListsPickerEmpty": {
+    "message": "还没有列表。在下方输入名称，视频就会放进这个新列表。"
+  },
+  "localListsNewName": {
+    "message": "新列表名称"
+  },
+  "localListsCreate": {
+    "message": "创建"
+  },
+  "localListsFullTpl": {
+    "message": "{name} 已满（{count} 个视频）。"
+  },
+  "localListsAddedTpl": {
+    "message": "已保存到 {name}。"
+  },
+  "localListsRemovedTpl": {
+    "message": "已从 {name} 移出。"
+  },
+  "localListsTooManyTpl": {
+    "message": "你已有 {count} 个列表，已达上限。请先删除一个。"
+  },
+  "localListsCreatedTpl": {
+    "message": "已创建 {name} 并把视频存入其中。"
+  },
+  "localListsCreateList": {
+    "message": "创建列表"
+  },
+  "localListsMadeTpl": {
+    "message": "已创建 {name}。"
+  },
+  "localListsImportLabel": {
+    "message": "YouTube 播放列表链接或 ID"
+  },
+  "localListsImporting": {
+    "message": "正在导入…"
+  },
+  "localListsImport": {
+    "message": "导入"
+  },
+  "localListsEmpty": {
+    "message": "还没有列表。在这里创建一个，或使用任意缩略图上的列表按钮。"
+  },
+  "localListsRenameLabelTpl": {
+    "message": "{name} 的新名称"
+  },
+  "localListsSaveName": {
+    "message": "保存名称"
+  },
+  "localListsRenamed": {
+    "message": "已重命名。"
+  },
+  "localListsCountTpl": {
+    "message": "视频：{count}"
+  },
+  "localListsHideVideos": {
+    "message": "隐藏视频"
+  },
+  "localListsShowVideos": {
+    "message": "显示视频"
+  },
+  "localListsPlay": {
+    "message": "播放"
+  },
+  "localListsPlayTpl": {
+    "message": "播放 {name}"
+  },
+  "localListsRename": {
+    "message": "重命名"
+  },
+  "localListsRenameTpl": {
+    "message": "重命名 {name}"
+  },
+  "localListsDelete": {
+    "message": "删除"
+  },
+  "localListsDeleteTpl": {
+    "message": "删除 {name}"
+  },
+  "localListsPlayFromHere": {
+    "message": "从这里播放"
+  },
+  "localListsPlayFromTpl": {
+    "message": "从 {title} 开始播放 {name}"
+  },
+  "localListsRemove": {
+    "message": "移出"
+  },
+  "localListsRemoveTpl": {
+    "message": "将 {title} 移出 {name}"
+  },
+  "localListsNoVideos": {
+    "message": "这个列表还是空的。"
+  },
+  "localListsNothingToPlay": {
+    "message": "这个列表还没有可播放的视频。"
+  },
+  "localListsPlayChunkTpl": {
+    "message": "将按顺序播放 {count} 个视频。其余视频请使用“从这里播放”。"
+  },
+  "localListsDeletedTpl": {
+    "message": "已删除 {name}"
+  },
+  "localListsImportBadLink": {
+    "message": "这看起来不像 YouTube 播放列表的链接或 ID。"
+  },
+  "localListsImportUnavailable": {
+    "message": "导入需要 YouTube 页面。请在 YouTube 上打开此面板后重试。"
+  },
+  "localListsImportProgressTpl": {
+    "message": "正在导入… 目前 {count} 个"
+  },
+  "localListsImportNone": {
+    "message": "没有返回任何视频。该播放列表可能是私享的或为空。"
+  },
+  "localListsImportedNameTpl": {
+    "message": "导入的播放列表 {id}"
+  },
+  "localListsImportedCappedTpl": {
+    "message": "已用前 {count} 个视频创建 {name}，这是一个列表的上限。"
+  },
+  "localListsImportedTpl": {
+    "message": "已创建 {name}。视频：{count}。"
+  },
+  "localListsImportFailed": {
+    "message": "无法导入该播放列表。"
+  },
+  "localListsSaveFailed": {
+    "message": "无法保存列表。浏览器存储空间可能已满。"
+  },
   "feature_persistentQueueAutoAdvance_name": {
     "message": "观看列表自动播放下一项"
   },

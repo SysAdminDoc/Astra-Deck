@@ -38,6 +38,7 @@ const CONVERTED_FILES = Object.freeze([
     'extension/features/local-summary/index.js',
     'extension/features/frame-describe/index.js',
     'extension/features/caption-words/index.js',
+    'extension/features/local-playlists/index.js',
     'extension/features/comment-draft/index.js',
     'extension/features/comment-summary/index.js',
     'extension/features/watch-page-restyle/index.js',

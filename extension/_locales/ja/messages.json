@@ -5079,6 +5079,162 @@
   "feature_persistentQueueAutoAdvance_desc": {
     "message": "再生が終わった動画を削除し、ウォッチフィードの次の項目を自動的に再生します。"
   },
+  "feature_localPlaylists_name": {
+    "message": "ローカル再生リスト"
+  },
+  "feature_localPlaylists_desc": {
+    "message": "YouTube アカウントなしで、名前付きの再生リストをこのブラウザーに保存できます。サムネイルや動画の下から動画をリストに保存し、YouTube の再生リストを読み込み、リストを順番に再生できます。このカードでリストの作成、名前の変更、削除ができ、リストはバックアップにも含まれます。"
+  },
+  "localListsSavedInTpl": {
+    "message": "{title} のリストを変更 (現在 {count} 件)"
+  },
+  "localListsSaveTpl": {
+    "message": "{title} をリストに保存"
+  },
+  "localListsInListButton": {
+    "message": "リストに保存済み"
+  },
+  "localListsSaveButton": {
+    "message": "リストに保存"
+  },
+  "localListsPickerTitle": {
+    "message": "リストに保存"
+  },
+  "localListsClose": {
+    "message": "閉じる"
+  },
+  "localListsYourLists": {
+    "message": "あなたのリスト"
+  },
+  "localListsPickerEmpty": {
+    "message": "まだリストがありません。下に名前を入力すると、動画がそのリストに入ります。"
+  },
+  "localListsNewName": {
+    "message": "新しいリストの名前"
+  },
+  "localListsCreate": {
+    "message": "作成"
+  },
+  "localListsFullTpl": {
+    "message": "{name} はいっぱいです ({count} 本)。"
+  },
+  "localListsAddedTpl": {
+    "message": "{name} に保存しました。"
+  },
+  "localListsRemovedTpl": {
+    "message": "{name} から外しました。"
+  },
+  "localListsTooManyTpl": {
+    "message": "リストは {count} 個までです。先にどれかを削除してください。"
+  },
+  "localListsCreatedTpl": {
+    "message": "{name} を作成し、動画を保存しました。"
+  },
+  "localListsCreateList": {
+    "message": "リストを作成"
+  },
+  "localListsMadeTpl": {
+    "message": "{name} を作成しました。"
+  },
+  "localListsImportLabel": {
+    "message": "YouTube 再生リストのリンクまたは ID"
+  },
+  "localListsImporting": {
+    "message": "読み込んでいます…"
+  },
+  "localListsImport": {
+    "message": "インポート"
+  },
+  "localListsEmpty": {
+    "message": "まだリストがありません。ここで作成するか、サムネイルのリストボタンを使ってください。"
+  },
+  "localListsRenameLabelTpl": {
+    "message": "{name} の新しい名前"
+  },
+  "localListsSaveName": {
+    "message": "名前を保存"
+  },
+  "localListsRenamed": {
+    "message": "名前を変更しました。"
+  },
+  "localListsCountTpl": {
+    "message": "動画: {count}"
+  },
+  "localListsHideVideos": {
+    "message": "動画を隠す"
+  },
+  "localListsShowVideos": {
+    "message": "動画を表示"
+  },
+  "localListsPlay": {
+    "message": "再生"
+  },
+  "localListsPlayTpl": {
+    "message": "{name} を再生"
+  },
+  "localListsRename": {
+    "message": "名前を変更"
+  },
+  "localListsRenameTpl": {
+    "message": "{name} の名前を変更"
+  },
+  "localListsDelete": {
+    "message": "削除"
+  },
+  "localListsDeleteTpl": {
+    "message": "{name} を削除"
+  },
+  "localListsPlayFromHere": {
+    "message": "ここから再生"
+  },
+  "localListsPlayFromTpl": {
+    "message": "{name} を {title} から再生"
+  },
+  "localListsRemove": {
+    "message": "外す"
+  },
+  "localListsRemoveTpl": {
+    "message": "{title} を {name} から外す"
+  },
+  "localListsNoVideos": {
+    "message": "このリストはまだ空です。"
+  },
+  "localListsNothingToPlay": {
+    "message": "このリストには再生できる動画がまだありません。"
+  },
+  "localListsPlayChunkTpl": {
+    "message": "{count} 本を順番に再生します。残りは「ここから再生」を使ってください。"
+  },
+  "localListsDeletedTpl": {
+    "message": "{name} を削除しました"
+  },
+  "localListsImportBadLink": {
+    "message": "YouTube 再生リストのリンクや ID ではないようです。"
+  },
+  "localListsImportUnavailable": {
+    "message": "読み込みには YouTube のページが必要です。YouTube でこのパネルを開いて、もう一度お試しください。"
+  },
+  "localListsImportProgressTpl": {
+    "message": "読み込んでいます… ここまで {count} 本"
+  },
+  "localListsImportNone": {
+    "message": "動画が返ってきませんでした。再生リストが非公開か空の可能性があります。"
+  },
+  "localListsImportedNameTpl": {
+    "message": "読み込んだ再生リスト {id}"
+  },
+  "localListsImportedCappedTpl": {
+    "message": "{name} を最初の {count} 本で作成しました。リストに入るのはここまでです。"
+  },
+  "localListsImportedTpl": {
+    "message": "{name} を作成しました。動画: {count}。"
+  },
+  "localListsImportFailed": {
+    "message": "再生リストを読み込めませんでした。"
+  },
+  "localListsSaveFailed": {
+    "message": "リストを保存できませんでした。ブラウザーのストレージがいっぱいの可能性があります。"
+  },
   "feature_persistentQueueAutoAdvance_name": {
     "message": "ウォッチフィードの自動送り"
   },

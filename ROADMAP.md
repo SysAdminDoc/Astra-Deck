@@ -33,13 +33,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: each is its own switch, deleted messages show struck through instead of vanishing, and the Super Chat bar lists the last few with their amounts.
   Complexity: M
 
-- [ ] P3: Named local playlists with no account
-  Why: NewPipe, LibreTube and Invidious keep playlists on the device, and Astra has one local queue.
-  Evidence: independent-youtube-playlist-manager README ("saving and organizing YouTube playlists without signing in"), NewPipe README, Invidious #1150.
-  Touches: the Watch Feed store, a playlist picker, backup and restore.
-  Acceptance: create, rename and delete named lists, add from any card, import a YouTube playlist into one, and play a list in order. Lists travel with backups.
-  Complexity: M
-
 - [ ] P3: Try the userscript in ScriptCat 1.6.0
   Why: ScriptCat's 1.6.0 beta moves GM APIs out of the page's reach, and the smoke covers only Tampermonkey and Violentmonkey.
   Evidence: ScriptCat's v1.6.0-beta release (2026-12-28); `scripts/smoke-userscript-managers.js:151-155` refuses other managers.

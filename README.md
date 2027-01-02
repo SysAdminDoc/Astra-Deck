@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.132.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `582` entries across `18` categories |
-| Runtime graph | `159` modules, including `64` peeled feature modules and `375` declared feature IDs |
+| Settings schema | `583` entries across `18` categories |
+| Runtime graph | `160` modules, including `65` peeled feature modules and `376` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 575 settings, with its default, the values it takes and which builds have it.
+Every one of the 576 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -638,7 +638,7 @@ Every one of the 575 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Video Hider and content filtering</strong>: 54 settings</summary>
+<summary><strong>Video Hider and content filtering</strong>: 55 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -687,6 +687,7 @@ Every one of the 575 settings, with its default, the values it takes and which b
 | <a id="setting-hideVideosWatchedRatio"></a><strong>Hide videos watched ratio</strong><br><code>hideVideosWatchedRatio</code> | Hides cards whose visible progress reaches this percentage; zero disables the rule. | Default: <code>0</code><br>Range: <code>0 to 100</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-persistentQueue"></a><strong>Watch Feed</strong><br><code>persistentQueue</code> | Build a local Watch Feed from video pages and thumbnails, then play it in order. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
 | <a id="setting-persistentQueueAutoAdvance"></a><strong>Watch Feed Auto-Advance</strong><br><code>persistentQueueAutoAdvance</code> | Remove the finished video and start the next Watch Feed entry automatically. | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply<br>Since <code>v4.48.0</code> |
+| <a id="setting-localPlaylists"></a><strong>Local Playlists</strong><br><code>localPlaylists</code> | Keep your own named playlists in this browser, with no YouTube account. Save a video to one from any thumbnail or under the video, import a YouTube playlist, and play a list in order. This card creates, renames and deletes them, and they go along with backups. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Global<br>Live apply + reversible teardown<br>Since <code>v4.133.0</code> |
 | <a id="setting-feedPrefilter"></a><strong>Filter Feeds Before Render</strong><br><code>feedPrefilter</code> | Takes blocked channels out of what YouTube loads as you scroll and move between pages, so their cards don't flash up first. The first page you open is cleaned right after it loads. Playlists and the player aren't touched. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Experimental<br>Since <code>v4.69.0</code> |
 | <a id="setting-hideWatchedVideos"></a><strong>Hide Watched Videos</strong><br><code>hideWatchedVideos</code> | Dim or hide videos with a red progress bar (already watched) from feeds | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideWatchedMode"></a><strong>Hide watched mode</strong><br><code>hideWatchedMode</code> | Chooses whether Hide Watched Videos dims matched cards or removes them from view. | Default: <code>dim</code><br>Values: <code>dim</code>, <code>hide</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Feeds<br>Live apply<br>Since <code>v0.1.0</code> |

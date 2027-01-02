@@ -10,8 +10,8 @@ This document orients a new contributor to the moving parts. It describes the v4
 | Release | `v4.132.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `582` entries across `18` categories |
-| Runtime graph | `159` modules, including `64` peeled feature modules and `375` declared feature IDs |
+| Settings schema | `583` entries across `18` categories |
+| Runtime graph | `160` modules, including `65` peeled feature modules and `376` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |

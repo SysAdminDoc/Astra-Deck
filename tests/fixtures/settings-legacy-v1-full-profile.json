@@ -659,6 +659,7 @@
     "aiCommentSummary",
     "describePausedFrame",
     "captionWordLookup",
+    "localPlaylists",
     "chatHighlightRules",
     "chatMembersOnly",
     "dwBlackScreenFirst"

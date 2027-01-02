@@ -192,6 +192,7 @@
   "playbackErrorRecovery": false,
   "persistentQueue": true,
   "persistentQueueAutoAdvance": true,
+  "localPlaylists": false,
   "shortsSpeedControl": false,
   "shortsAutoAdvance": false,
   "stopShortsLooping": false,

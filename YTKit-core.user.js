@@ -10115,6 +10115,7 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		{ id: 'ownSkipRanges', location: 'extension-local', privateContext: 'memory', key: 'ytkit-own-skip-ranges', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'own-skip-ranges-v1' },
 		{ id: 'watchedTitles', location: 'extension-local', privateContext: 'memory', key: 'ytkit-watched-titles', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'watched-titles-v1' },
 		{ id: 'captionWords', location: 'extension-local', privateContext: 'memory', key: 'ytkit-caption-words', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'caption-words-v1' },
+		{ id: 'localPlaylists', location: 'extension-local', privateContext: 'memory', key: 'ytkit-local-playlists', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'local-playlists-v1' },
 		{ id: 'credentialVault', location: 'extension-session-and-indexeddb', key: 'ytkit-credential-vault', backup: 'exclude', reason: 'Credentials are intentionally non-portable and write-only.', credentialScrub: 'entire-domain', migration: 'none' },
 		{ id: 'deArrowIdentity', location: 'extension-local', key: 'ytkit-da-user-id', backup: 'exclude', reason: 'Pseudonymous API identity must rotate with a new installation.', credentialScrub: 'entire-domain', migration: 'none' },
 		{ id: 'deArrowCache', location: 'extension-local', privateContext: 'memory', key: 'da_branding_cache', backup: 'exclude', reason: 'Rebuildable network cache.', credentialScrub: 'not-applicable', migration: 'none' },
@@ -10804,6 +10805,38 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		rows.sort((a, b) => a[1].saved - b[1].saved);
 		return Object.fromEntries(rows.slice(-CAPTION_WORD_LIMITS.maxWords));
 	}
+	const LOCAL_PLAYLIST_LIMITS = Object.freeze({ maxLists: 50, maxItems: 500, maxName: 80, maxTitle: 200, maxChannel: 120 });
+	const LOCAL_PLAYLIST_ID = /^l[a-z0-9]{6,24}$/;
+	function sanitizeLocalPlaylists(value) {
+		const lists = [];
+		const ids = new Set();
+		for (const raw of isPlainObject(value) && Array.isArray(value.lists) ? value.lists : []) {
+			if (!isPlainObject(raw)) continue;
+			const id = String(raw.id || '');
+			const name = cleanStudyCardText(raw.name, LOCAL_PLAYLIST_LIMITS.maxName);
+			if (!LOCAL_PLAYLIST_ID.test(id) || ids.has(id) || !name) continue;
+			ids.add(id);
+			const seen = new Set();
+			const items = [];
+			for (const row of Array.isArray(raw.items) ? raw.items : []) {
+				const videoId = String(row?.id || '');
+				if (!isPlainObject(row) || !VIDEO_ID_PATTERN.test(videoId) || seen.has(videoId)) continue;
+				seen.add(videoId);
+				const addedAt = Number(row.addedAt);
+				items.push({
+					id: videoId,
+					title: cleanStudyCardText(row.title, LOCAL_PLAYLIST_LIMITS.maxTitle) || videoId,
+					channel: cleanStudyCardText(row.channel, LOCAL_PLAYLIST_LIMITS.maxChannel),
+					addedAt: Number.isFinite(addedAt) && addedAt > 0 ? addedAt : 0
+				});
+				if (items.length >= LOCAL_PLAYLIST_LIMITS.maxItems) break;
+			}
+			const created = Number(raw.created);
+			lists.push({ id, name, created: Number.isFinite(created) && created > 0 ? created : 0, items });
+			if (lists.length >= LOCAL_PLAYLIST_LIMITS.maxLists) break;
+		}
+		return { v: 1, lists };
+	}
 	function sanitizePlaylistResume(value) {
 		if (!isPlainObject(value)) return {};
 		const rows = [];
@@ -10960,6 +10993,7 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		case 'ownSkipRanges': return sanitizeOwnSkipRanges(value);
 		case 'watchedTitles': return sanitizeWatchedTitles(value);
 		case 'captionWords': return sanitizeCaptionWords(value);
+		case 'localPlaylists': return sanitizeLocalPlaylists(value);
 		case 'aiTranscriptQa': {
 			const qaSanitizer = globalThis.YTKitCore?.aiSummaryArtifacts?.sanitizeQaStore;
 			if (typeof qaSanitizer === 'function') return qaSanitizer(value);
@@ -10977,6 +11011,7 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		if (['hiddenVideos', 'allowedVideos', 'markedWatchedVideos', 'blockedChannels', 'allowedChannels', 'watchLaterRemovalLog', 'recommendationScrubSessions', 'subscriptionUnsubscribeSessions', 'transcriptIndex', 'elementZapperRules', 'importedFilterRules', 'studyCards'].includes(id)) return [];
 		if (id === 'videoFilterListSubscription') return sanitizeVideoFilterListSubscription({});
 		if (id === 'persistentQueue') return { v: 1, items: [] };
+		if (id === 'localPlaylists') return { v: 1, lists: [] };
 		if (id === 'reactionSpammerState') return sanitizeReactionState({});
 		if (id === 'localeOverride' || id === 'digitalWellbeingDismissal') return '';
 		if (id === 'debugPreference') return false;
@@ -11539,6 +11574,8 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		WATCHED_TITLE_LIMITS,
 		sanitizeCaptionWords,
 		CAPTION_WORD_LIMITS,
+		sanitizeLocalPlaylists,
+		LOCAL_PLAYLIST_LIMITS,
 		normalizeFilterListUrl,
 		sanitizeFilterListRules,
 		sanitizeRemoteFilterListRules,
@@ -15460,6 +15497,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "playbackErrorRecovery", category: "playback-audio", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "persistentQueue", category: "content-filter", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "persistentQueueAutoAdvance", category: "content-filter", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.48.0" }),
+	Object.freeze({ key: "localPlaylists", category: "content-filter", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.133.0" }),
 	Object.freeze({ key: "shortsSpeedControl", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "shortsAutoAdvance", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.48.0" }),
 	Object.freeze({ key: "stopShortsLooping", category: "shorts", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.113.0" }),
