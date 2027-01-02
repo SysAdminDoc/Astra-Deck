@@ -14,6 +14,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 - Redirect Shorts can no longer bounce a Short back and forth forever. When YouTube's own page sends the watch page straight back to the Short without reloading, that now counts as a bounce too. Astra tries once more, then lets the Short play where it is, with or without session storage.
 - Hide Related Videos and Focused Mode no longer hide the playlist you're watching. Both fold away the right column when nothing in it is worth keeping, and the playlist panel, with its list and its loop and shuffle buttons, now counts as worth keeping. Without a playlist the column still folds away.
+- Remember Volume now works on a Short you open from a watch page. YouTube keeps the watch player hidden on the page there, and Astra set that player's volume and saved its changes instead of the Short's. It now follows the video on screen, and only a change you make to that video is saved. Other features that act on the playing video get the same fix on Shorts.
 
 ## [4.127.0] (2027-01-01)
 

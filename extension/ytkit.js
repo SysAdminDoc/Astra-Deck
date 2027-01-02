@@ -20961,11 +20961,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 }, delay);
             },
 
+            // The video on screen and its player. After a watch page, a Short
+            // opened without a reload comes after the watch player YouTube
+            // keeps, so the first <video> on the page is the hidden one.
+            _video() {
+                return getMainVideoElement?.() || document.querySelector('video');
+            },
+            _player() {
+                const onShorts = typeof isShortsPagePath === 'function' && isShortsPagePath();
+                return (onShorts && document.querySelector('#shorts-player')) || document.querySelector('#movie_player');
+            },
+
             _apply() {
                 const level = appState.settings.rememberVolumeLevel ?? 100;
-                const video = document.querySelector('video');
+                const video = this._video();
                 if (!video) return;
-                const playerApi = document.querySelector('#movie_player');
+                const playerApi = this._player();
                 if (VolumeCurveController) {
                     VolumeCurveController.setLogicalVolume(video, Number(level) / 100, {
                         player: playerApi
@@ -20984,10 +20995,12 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 addNavigateRule('rememberVolume', () => this._scheduleApply(1500));
                 this._scheduleApply(1500);
 
-                // Save volume changes
-                this._saveHandler = () => {
-                    const video = document.querySelector('video');
-                    if (!video) return;
+                // Save volume changes, only from the video on screen. A preview
+                // or the hidden watch player changing its own volume is not a
+                // choice to remember.
+                this._saveHandler = (event) => {
+                    const video = this._video();
+                    if (!video || (event?.target && event.target !== video)) return;
                     const logicalVolume = VolumeCurveController
                         ? VolumeCurveController.readLogicalVolume(video, video.volume)
                         : video.volume;

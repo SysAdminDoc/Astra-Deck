@@ -41,8 +41,21 @@
         return root.querySelector?.('#movie_player') || null;
     }
 
+    // A Short opened from a watch page without a reload sits after the watch
+    // player YouTube keeps, so on a Shorts route the first main video is the
+    // hidden one. There the reel on screen comes first.
+    function isShortsRoute(root) {
+        const loc = root.location || (typeof location !== 'undefined' ? location : null);
+        return typeof loc?.pathname === 'string' && loc.pathname.startsWith('/shorts/');
+    }
+
     function getMainVideoElement(root = getDefaultDocument()) {
         if (!root?.querySelector) return null;
+        if (isShortsRoute(root)) {
+            const reel = root.querySelector('ytd-reel-video-renderer[is-active] video')
+                || root.querySelector('#shorts-player video');
+            if (reel) return reel;
+        }
         return root.querySelector('video.html5-main-video')
             || root.querySelector('#movie_player video')
             || null;

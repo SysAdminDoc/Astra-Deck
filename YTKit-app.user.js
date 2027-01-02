@@ -7238,18 +7238,18 @@ const STORAGE_KEYS = Object.freeze({
 			group: 'Content',
 			icon: 'external-link',
 			_landing: true,
-			_sentBackTwice(videoId, landing) {
+			_sentBackTwice(videoId, landing, cameBack = false) {
 				const now = Date.now();
 				let last = null;
 				try { last = JSON.parse(sessionStorage.getItem('ytkit-shorts-redirect')); }
 				catch (_) {   }
-				const startedAt = performance.timeOrigin || now;
-				const bounced = landing && last?.id === videoId && startedAt - last.at < 10000;
+				if (!last && cameBack) last = this._lastRedirect || null;
+				const startedAt = landing ? (performance.timeOrigin || now) : now;
+				const bounced = (landing || cameBack) && last?.id === videoId && startedAt - last.at < 10000;
 				if (bounced && last.tries >= 2) return true;
+				this._lastRedirect = { id: videoId, at: now, tries: bounced ? last.tries + 1 : 1 };
 				try {
-					sessionStorage.setItem('ytkit-shorts-redirect', JSON.stringify({
-						id: videoId, at: now, tries: bounced ? last.tries + 1 : 1,
-					}));
+					sessionStorage.setItem('ytkit-shorts-redirect', JSON.stringify(this._lastRedirect));
 				} catch (_) {   }
 				return false;
 			},
@@ -7284,22 +7284,32 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			init() {
 				let seriesList = '';
+				let lastWatch = null;
 				const redirectRule = () => {
 					const landing = this._landing;
 					this._landing = false;
 					const { pathname } = window.location;
+					const cameFrom = lastWatch;
+					lastWatch = null;
 					if (!pathname.startsWith('/shorts/')) {
 						seriesList = /^\/show\/VL([\w-]+)/.exec(pathname)?.[1] || '';
+						if (pathname === '/watch') {
+							let watchId = '';
+							try { watchId = new URL(window.location.href).searchParams.get('v') || ''; }
+							catch (_) {   }
+							if (watchId) lastWatch = { id: watchId, at: Date.now() };
+						}
 						return;
 					}
 					const videoId = pathname.split('/')[2];
 					if (!videoId) return;
+					const cameBack = cameFrom?.id === videoId && Date.now() - cameFrom.at < 10000;
 					if (videoId === this._lastInAppId && Date.now() - (this._poppedAt || 0) < 1500) {
 						this._lastInAppId = null;
 						if (typeof history !== 'undefined') history.back();
 						return;
 					}
-					if (this._sentBackTwice(videoId, landing)) return;
+					if (this._sentBackTwice(videoId, landing, cameBack)) return;
 					const url = this._watchUrl(videoId, window.location, seriesList);
 					if (!this._openInApp(videoId, url, 'replace')) window.location.replace(url.href);
 				};
@@ -7735,7 +7745,7 @@ const STORAGE_KEYS = Object.freeze({
 			}
 		},
 		cssFeature('hideRelatedVideos', 'Hide Related Videos', 'Remove the related videos panel on watch pages', 'Watch Page', 'panel-right',
-			`ytd-watch-flexy #related{display:none!important}ytd-watch-flexy #secondary:not(:has(ytd-live-chat-frame:not([hidden]),.ytkit-bookmarks-container,#ytkit-transcript-panel,ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]:not([target-id="engagement-panel-ads"]))){display:none!important}ytd-watch-flexy #primary{max-width:none!important}`, { isParent: true }),
+			`ytd-watch-flexy #related{display:none!important}ytd-watch-flexy #secondary:not(:has(ytd-live-chat-frame:not([hidden]),.ytkit-bookmarks-container,#ytkit-transcript-panel,ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]:not([target-id="engagement-panel-ads"]),ytd-playlist-panel-renderer#playlist:not([hidden]))){display:none!important}ytd-watch-flexy #primary{max-width:none!important}`, { isParent: true }),
 		{
 			id: 'expandVideoWidth',
 			name: t('feature_expandVideoWidth_name', 'Expand Video Width'),
@@ -15668,11 +15678,18 @@ const STORAGE_KEYS = Object.freeze({
 					this._apply();
 				}, delay);
 			},
+			_video() {
+				return getMainVideoElement?.() || document.querySelector('video');
+			},
+			_player() {
+				const onShorts = typeof isShortsPagePath === 'function' && isShortsPagePath();
+				return (onShorts && document.querySelector('#shorts-player')) || document.querySelector('#movie_player');
+			},
 			_apply() {
 				const level = appState.settings.rememberVolumeLevel ?? 100;
-				const video = document.querySelector('video');
+				const video = this._video();
 				if (!video) return;
-				const playerApi = document.querySelector('#movie_player');
+				const playerApi = this._player();
 				if (VolumeCurveController) {
 					VolumeCurveController.setLogicalVolume(video, Number(level) / 100, {
 						player: playerApi
@@ -15688,9 +15705,9 @@ const STORAGE_KEYS = Object.freeze({
 			init() {
 				addNavigateRule('rememberVolume', () => this._scheduleApply(1500));
 				this._scheduleApply(1500);
-				this._saveHandler = () => {
-					const video = document.querySelector('video');
-					if (!video) return;
+				this._saveHandler = (event) => {
+					const video = this._video();
+					if (!video || (event?.target && event.target !== video)) return;
 					const logicalVolume = VolumeCurveController
 						? VolumeCurveController.readLogicalVolume(video, video.volume)
 						: video.volume;
@@ -16357,7 +16374,7 @@ const STORAGE_KEYS = Object.freeze({
 			pages: [PageTypes.WATCH],
 			_styleEl: null,
 			init() {
-				const css = `ytd-watch-next-secondary-results-renderer{display:none!important}ytd-compact-autoplay-renderer{display:none!important}#masthead-container{display:none!important}ytd-mini-guide-renderer{display:none!important}tp-yt-app-drawer{display:none!important}ytd-watch-flexy #primary{max-width:none!important}ytd-watch-flexy #columns{max-width:1200px!important;margin:0 auto!important}ytd-app{margin-top:0!important}ytd-page-manager{margin-top:0!important}.ytp-endscreen-content{display:none!important}ytd-watch-flexy #secondary:not(:has(.ytkit-bookmarks-container,#ytkit-transcript-panel,ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])){display:none!important}#comments:not([hidden]){display:block!important}`;
+				const css = `ytd-watch-next-secondary-results-renderer{display:none!important}ytd-compact-autoplay-renderer{display:none!important}#masthead-container{display:none!important}ytd-mini-guide-renderer{display:none!important}tp-yt-app-drawer{display:none!important}ytd-watch-flexy #primary{max-width:none!important}ytd-watch-flexy #columns{max-width:1200px!important;margin:0 auto!important}ytd-app{margin-top:0!important}ytd-page-manager{margin-top:0!important}.ytp-endscreen-content{display:none!important}ytd-watch-flexy #secondary:not(:has(.ytkit-bookmarks-container,#ytkit-transcript-panel,ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"],ytd-playlist-panel-renderer#playlist:not([hidden]))){display:none!important}#comments:not([hidden]){display:block!important}`;
 				this._styleEl = injectStyle(css, this.id, true);
 			},
 			destroy() { this._styleEl?.remove(); this._styleEl = null; }
