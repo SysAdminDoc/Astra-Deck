@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.129.0] (2027-01-01)
+
 ### Added
 
 - Sum Up the Comments puts a Sum up button next to the comment sort menu. Press it and the comments already loaded on the page get grouped into a few themes (praise, corrections, questions and the rest), each with a short summary and how many comments it covers. It uses Chrome's built-in AI when the browser has it, or the AI service you set up for video summaries, and it says how many comments it read so you know to scroll for more. Replies and repeated comments are left out, and it's off until you turn it on.
