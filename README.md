@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.128.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `579` entries across `18` categories |
-| Runtime graph | `156` modules, including `61` peeled feature modules and `372` declared feature IDs |
+| Settings schema | `580` entries across `18` categories |
+| Runtime graph | `157` modules, including `62` peeled feature modules and `373` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 572 settings, with its default, the values it takes and which builds have it.
+Every one of the 573 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -700,7 +700,7 @@ Every one of the 572 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Comments</strong>: 28 settings</summary>
+<summary><strong>Comments</strong>: 29 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -721,6 +721,7 @@ Every one of the 572 settings, with its default, the values it takes and which b
 | <a id="setting-notificationHideRead"></a><strong>Hide Read Notifications</strong><br><code>notificationHideRead</code> | Hide notifications that YouTube marks as already read. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v4.51.1</code> |
 | <a id="setting-commentNavigator"></a><strong>Comment Navigator</strong><br><code>commentNavigator</code> | Floating thread navigator with live counts for visible comments and filtered results | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-commentDraft"></a><strong>Comment Draft Button</strong><br><code>commentDraft</code> | Adds a Draft button to YouTube's comment box that turns a few words into a comment, using Chrome's built-in AI or the AI service you set up. Nothing is posted until you press Comment. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v4.115.0</code> |
+| <a id="setting-aiCommentSummary"></a><strong>Sum Up the Comments</strong><br><code>aiCommentSummary</code> | Adds a Sum up button above the comments. It groups the comments loaded on the page into themes, such as praise, corrections and questions, using Chrome's built-in AI or the AI service you set up, and says how many it read. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v4.129.0</code> |
 | <a id="setting-commentTranslate"></a><strong>Translate Comments</strong><br><code>commentTranslate</code> | Adds a Translate link under comments in other languages. Chrome translates them on your device, and the link tells you if your browser can't. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v4.54.0</code> |
 | <a id="setting-commentTranslateTarget"></a><strong>Translate Comments Into</strong><br><code>commentTranslateTarget</code> | Language to translate comments into. Auto follows your browser language. | Default: <code>auto</code><br>Values: <code>auto</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>de</code>, <code>it</code>, <code>pt</code>, <code>ru</code>, <code>ja</code>, <code>ko</code>, <code>zh</code>, <code>ar</code>, <code>hi</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply<br>Since <code>v4.54.0</code> |
 | <a id="setting-commentFilterManager"></a><strong>Comment Filter</strong><br><code>commentFilterManager</code> | Hides comments that contain words you don't want to see or come from people you'd rather skip. Write the rules below. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Comments<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

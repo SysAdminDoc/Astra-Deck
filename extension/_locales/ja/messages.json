@@ -807,6 +807,60 @@
   "commentDraftWorkingProvider": {
     "message": "AI プロバイダーで作成しています…"
   },
+  "commentSummaryButton": {
+    "message": "要約"
+  },
+  "commentSummaryButtonTitle": {
+    "message": "ページに読み込まれたコメントをテーマ別にまとめます"
+  },
+  "commentSummaryClose": {
+    "message": "閉じる"
+  },
+  "commentSummaryFailed": {
+    "message": "今回はコメントを要約できませんでした。もう一度お試しください。"
+  },
+  "commentSummaryHeadingTpl": {
+    "message": "{count} 件のコメントの傾向"
+  },
+  "commentSummaryKindCorrection": {
+    "message": "訂正"
+  },
+  "commentSummaryKindOther": {
+    "message": "その他"
+  },
+  "commentSummaryKindPraise": {
+    "message": "称賛"
+  },
+  "commentSummaryKindQuestion": {
+    "message": "質問"
+  },
+  "commentSummaryNone": {
+    "message": "まだコメントが読み込まれていません。少し下にスクロールしてから、もう一度「要約」を押してください。"
+  },
+  "commentSummaryReadTpl": {
+    "message": "ページに読み込まれたコメントのうち {count} 件を読みました。さらに読むにはスクロールしてから、もう一度「要約」を押してください。"
+  },
+  "commentSummaryStop": {
+    "message": "停止"
+  },
+  "commentSummaryThemeCountTpl": {
+    "message": "{count} 件のコメント"
+  },
+  "commentSummaryThemeOne": {
+    "message": "1 件のコメント"
+  },
+  "commentSummaryTitle": {
+    "message": "コメントのテーマ"
+  },
+  "commentSummaryUnavailable": {
+    "message": "このブラウザには内蔵モデルがなく、AI プロバイダーも設定されていません。"
+  },
+  "commentSummaryWorking": {
+    "message": "デバイス上でコメントを読んでいます…"
+  },
+  "commentSummaryWorkingProvider": {
+    "message": "AI プロバイダーでコメントを読んでいます…"
+  },
   "commentDuplicateHide": {
     "message": "類似コメントを非表示"
   },
@@ -3192,6 +3246,12 @@
   },
   "feature_commentDraft_name": {
     "message": "コメント下書きボタン"
+  },
+  "feature_aiCommentSummary_desc": {
+    "message": "コメント欄の上に「要約」ボタンを追加します。ページに読み込まれたコメントを、称賛・訂正・質問などのテーマ別に、Chrome の内蔵 AI か設定した AI サービスでまとめ、読んだ件数も表示します。"
+  },
+  "feature_aiCommentSummary_name": {
+    "message": "コメントを要約"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "ほぼ同じ内容のコメントを 1 行にまとめ、開いて見られるようにします。コピペのスパム対策に便利です。"

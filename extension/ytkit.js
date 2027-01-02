@@ -5150,6 +5150,7 @@ const STORAGE_KEYS = Object.freeze({
             advancedLocalPredicateCode: '',
             // v3.25.0 — Content filtering superset (Phase 2 completion)
             commentDraft: false,
+            aiCommentSummary: false,        // Sum up button above the comments
             commentTranslate: false,
             commentTranslateTarget: 'auto',
             commentFilterManager: false,
@@ -29040,6 +29041,27 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             id: 'commentDraft',
             name: t('feature_commentDraft_name', 'Comment Draft Button'),
             description: t('feature_commentDraft_desc', 'Adds a Draft button to YouTube\'s comment box that turns a few words into a comment, using Chrome\'s built-in AI or the AI service you set up. Nothing is posted until you press Comment.'),
+            group: 'Comments',
+            icon: 'message-square',
+            pages: [PageTypes.WATCH]
+        }),
+
+        createLazyFeatureEntry(['features/comment-summary/index.js'], () => globalThis.YTKitFeatures?.commentSummary?.createCommentSummaryFeature?.({
+            PageTypes,
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            addScopedMutationRule,
+            removeScopedMutationRule,
+            getFeatureById,
+            sendRuntimeMessage,
+            getSettings: () => appState.settings,
+            debugLog: (tag, message) => DebugManager.log(tag, message),
+            t
+        }), {
+            id: 'aiCommentSummary',
+            name: t('feature_aiCommentSummary_name', 'Sum Up the Comments'),
+            description: t('feature_aiCommentSummary_desc', 'Adds a Sum up button above the comments. It groups the comments loaded on the page into themes, such as praise, corrections and questions, using Chrome\'s built-in AI or the AI service you set up, and says how many it read.'),
             group: 'Comments',
             icon: 'message-square',
             pages: [PageTypes.WATCH]

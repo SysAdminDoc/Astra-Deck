@@ -807,6 +807,60 @@
   "commentDraftWorkingProvider": {
     "message": "جارٍ الكتابة عبر مزود الذكاء الاصطناعي…"
   },
+  "commentSummaryButton": {
+    "message": "تلخيص"
+  },
+  "commentSummaryButtonTitle": {
+    "message": "تجميع التعليقات المحمّلة في الصفحة حسب الموضوع"
+  },
+  "commentSummaryClose": {
+    "message": "إغلاق"
+  },
+  "commentSummaryFailed": {
+    "message": "تعذّر تلخيص التعليقات هذه المرة. حاول مرة أخرى."
+  },
+  "commentSummaryHeadingTpl": {
+    "message": "ماذا تقول التعليقات ({count})"
+  },
+  "commentSummaryKindCorrection": {
+    "message": "تصحيح"
+  },
+  "commentSummaryKindOther": {
+    "message": "أخرى"
+  },
+  "commentSummaryKindPraise": {
+    "message": "إشادة"
+  },
+  "commentSummaryKindQuestion": {
+    "message": "السؤال"
+  },
+  "commentSummaryNone": {
+    "message": "لم تُحمَّل أي تعليقات بعد. مرّر لأسفل قليلًا، ثم اضغط «تلخيص» مرة أخرى."
+  },
+  "commentSummaryReadTpl": {
+    "message": "تمت قراءة {count} من التعليقات المحمّلة في الصفحة. مرّر لتحميل المزيد، ثم اضغط «تلخيص» مرة أخرى."
+  },
+  "commentSummaryStop": {
+    "message": "إيقاف"
+  },
+  "commentSummaryThemeCountTpl": {
+    "message": "عدد التعليقات: {count}"
+  },
+  "commentSummaryThemeOne": {
+    "message": "تعليق واحد"
+  },
+  "commentSummaryTitle": {
+    "message": "موضوعات التعليقات"
+  },
+  "commentSummaryUnavailable": {
+    "message": "لا يحتوي هذا المتصفح على نموذج مدمج، ولم يُعدّ أي مزود ذكاء اصطناعي."
+  },
+  "commentSummaryWorking": {
+    "message": "جارٍ قراءة التعليقات على جهازك…"
+  },
+  "commentSummaryWorkingProvider": {
+    "message": "جارٍ قراءة التعليقات عبر مزود الذكاء الاصطناعي…"
+  },
   "commentDuplicateHide": {
     "message": "إخفاء التعليقات المتشابهة"
   },
@@ -3192,6 +3246,12 @@
   },
   "feature_commentDraft_name": {
     "message": "زر مسودة التعليق"
+  },
+  "feature_aiCommentSummary_desc": {
+    "message": "يضيف زر «تلخيص» فوق التعليقات. يجمّع التعليقات المحمّلة في الصفحة في موضوعات، مثل الإشادة والتصحيحات والأسئلة، باستخدام الذكاء الاصطناعي المدمج في Chrome أو الخدمة التي أعددتها، ويذكر عدد التعليقات التي قرأها."
+  },
+  "feature_aiCommentSummary_name": {
+    "message": "تلخيص التعليقات"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "يجمع التعليقات شبه المتطابقة في سطر واحد يمكنك فتحه. مفيد ضد الرسائل المزعجة المنسوخة."

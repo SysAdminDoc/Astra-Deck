@@ -807,6 +807,60 @@
   "commentDraftWorkingProvider": {
     "message": "Wird mit deinem KI-Anbieter geschrieben…"
   },
+  "commentSummaryButton": {
+    "message": "Zusammenfassen"
+  },
+  "commentSummaryButtonTitle": {
+    "message": "Die geladenen Kommentare nach Themen gruppieren"
+  },
+  "commentSummaryClose": {
+    "message": "Schließen"
+  },
+  "commentSummaryFailed": {
+    "message": "Die Kommentare konnten diesmal nicht zusammengefasst werden. Versuch es noch einmal."
+  },
+  "commentSummaryHeadingTpl": {
+    "message": "Was {count} Kommentare sagen"
+  },
+  "commentSummaryKindCorrection": {
+    "message": "Korrektur"
+  },
+  "commentSummaryKindOther": {
+    "message": "Sonstiges"
+  },
+  "commentSummaryKindPraise": {
+    "message": "Lob"
+  },
+  "commentSummaryKindQuestion": {
+    "message": "Frage"
+  },
+  "commentSummaryNone": {
+    "message": "Es sind noch keine Kommentare geladen. Scroll ein Stück nach unten und klick dann noch einmal auf „Zusammenfassen“."
+  },
+  "commentSummaryReadTpl": {
+    "message": "{count} der geladenen Kommentare gelesen. Scroll für mehr und klick dann noch einmal auf „Zusammenfassen“."
+  },
+  "commentSummaryStop": {
+    "message": "Stopp"
+  },
+  "commentSummaryThemeCountTpl": {
+    "message": "{count} Kommentare"
+  },
+  "commentSummaryThemeOne": {
+    "message": "1 Kommentar"
+  },
+  "commentSummaryTitle": {
+    "message": "Themen der Kommentare"
+  },
+  "commentSummaryUnavailable": {
+    "message": "Dieser Browser hat kein integriertes Modell, und es ist kein KI-Anbieter eingerichtet."
+  },
+  "commentSummaryWorking": {
+    "message": "Kommentare werden auf deinem Gerät gelesen…"
+  },
+  "commentSummaryWorkingProvider": {
+    "message": "Kommentare werden mit deinem KI-Anbieter gelesen…"
+  },
   "commentDuplicateHide": {
     "message": "Ähnliche Kommentare ausblenden"
   },
@@ -3192,6 +3246,12 @@
   },
   "feature_commentDraft_name": {
     "message": "Entwurf-Schaltfläche für Kommentare"
+  },
+  "feature_aiCommentSummary_desc": {
+    "message": "Fügt über den Kommentaren eine Schaltfläche „Zusammenfassen“ hinzu. Sie gruppiert die auf der Seite geladenen Kommentare nach Themen wie Lob, Korrekturen und Fragen, mit Chromes eingebauter KI oder dem KI-Dienst, den du eingerichtet hast, und sagt, wie viele sie gelesen hat."
+  },
+  "feature_aiCommentSummary_name": {
+    "message": "Kommentare zusammenfassen"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Fasst fast gleiche Kommentare in einer Zeile zusammen, die du aufklappen kannst. Hilft gegen kopierten Spam."

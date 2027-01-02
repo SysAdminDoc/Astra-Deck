@@ -807,6 +807,60 @@
   "commentDraftWorkingProvider": {
     "message": "正在通过你的 AI 提供商撰写…"
   },
+  "commentSummaryButton": {
+    "message": "总结"
+  },
+  "commentSummaryButtonTitle": {
+    "message": "将页面上已加载的评论按主题分组"
+  },
+  "commentSummaryClose": {
+    "message": "关闭"
+  },
+  "commentSummaryFailed": {
+    "message": "这次无法总结评论，请重试。"
+  },
+  "commentSummaryHeadingTpl": {
+    "message": "{count} 条评论在说什么"
+  },
+  "commentSummaryKindCorrection": {
+    "message": "纠正"
+  },
+  "commentSummaryKindOther": {
+    "message": "其他"
+  },
+  "commentSummaryKindPraise": {
+    "message": "称赞"
+  },
+  "commentSummaryKindQuestion": {
+    "message": "问题"
+  },
+  "commentSummaryNone": {
+    "message": "还没有加载评论。请向下滚动一点，然后再次点击“总结”。"
+  },
+  "commentSummaryReadTpl": {
+    "message": "已读取页面上加载的 {count} 条评论。滚动以加载更多，然后再次点击“总结”。"
+  },
+  "commentSummaryStop": {
+    "message": "停止"
+  },
+  "commentSummaryThemeCountTpl": {
+    "message": "{count} 条评论"
+  },
+  "commentSummaryThemeOne": {
+    "message": "1 条评论"
+  },
+  "commentSummaryTitle": {
+    "message": "评论主题"
+  },
+  "commentSummaryUnavailable": {
+    "message": "此浏览器没有内置模型，也未设置 AI 提供商。"
+  },
+  "commentSummaryWorking": {
+    "message": "正在你的设备上读取评论…"
+  },
+  "commentSummaryWorkingProvider": {
+    "message": "正在通过你的 AI 提供商读取评论…"
+  },
   "commentDuplicateHide": {
     "message": "隐藏相似评论"
   },
@@ -3192,6 +3246,12 @@
   },
   "feature_commentDraft_name": {
     "message": "评论草稿按钮"
+  },
+  "feature_aiCommentSummary_desc": {
+    "message": "在评论区上方添加“总结”按钮。它用 Chrome 内置 AI 或你设置的 AI 服务，把页面上已加载的评论按称赞、纠正、提问等主题分组，并说明读取了多少条。"
+  },
+  "feature_aiCommentSummary_name": {
+    "message": "总结评论"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "把内容几乎相同的评论折叠成一行，可点开查看。适合对付复制粘贴的垃圾评论。"

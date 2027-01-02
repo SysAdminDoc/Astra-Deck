@@ -807,6 +807,60 @@
   "commentDraftWorkingProvider": {
     "message": "Rédaction avec votre fournisseur d’IA…"
   },
+  "commentSummaryButton": {
+    "message": "Résumer"
+  },
+  "commentSummaryButtonTitle": {
+    "message": "Regrouper par thèmes les commentaires chargés sur la page"
+  },
+  "commentSummaryClose": {
+    "message": "Fermer"
+  },
+  "commentSummaryFailed": {
+    "message": "Impossible de résumer les commentaires cette fois. Réessayez."
+  },
+  "commentSummaryHeadingTpl": {
+    "message": "Ce que disent {count} commentaires"
+  },
+  "commentSummaryKindCorrection": {
+    "message": "Correction"
+  },
+  "commentSummaryKindOther": {
+    "message": "Autre"
+  },
+  "commentSummaryKindPraise": {
+    "message": "Éloge"
+  },
+  "commentSummaryKindQuestion": {
+    "message": "Question"
+  },
+  "commentSummaryNone": {
+    "message": "Aucun commentaire n’est encore chargé. Faites défiler un peu, puis appuyez de nouveau sur Résumer."
+  },
+  "commentSummaryReadTpl": {
+    "message": "{count} des commentaires chargés sur la page ont été lus. Faites défiler pour en charger plus, puis appuyez de nouveau sur Résumer."
+  },
+  "commentSummaryStop": {
+    "message": "Arrêter"
+  },
+  "commentSummaryThemeCountTpl": {
+    "message": "{count} commentaires"
+  },
+  "commentSummaryThemeOne": {
+    "message": "1 commentaire"
+  },
+  "commentSummaryTitle": {
+    "message": "Thèmes des commentaires"
+  },
+  "commentSummaryUnavailable": {
+    "message": "Ce navigateur n’a pas de modèle intégré et aucun fournisseur d’IA n’est configuré."
+  },
+  "commentSummaryWorking": {
+    "message": "Lecture des commentaires sur votre appareil…"
+  },
+  "commentSummaryWorkingProvider": {
+    "message": "Lecture des commentaires avec votre fournisseur d’IA…"
+  },
   "commentDuplicateHide": {
     "message": "Masquer les commentaires similaires"
   },
@@ -3192,6 +3246,12 @@
   },
   "feature_commentDraft_name": {
     "message": "Bouton Brouillon de commentaire"
+  },
+  "feature_aiCommentSummary_desc": {
+    "message": "Ajoute un bouton Résumer au-dessus des commentaires. Il regroupe par thèmes les commentaires chargés sur la page, comme les éloges, les corrections et les questions, avec l'IA intégrée de Chrome ou le service d'IA que vous avez configuré, et indique combien il en a lu."
+  },
+  "feature_aiCommentSummary_name": {
+    "message": "Résumer les commentaires"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Regroupe les commentaires presque identiques sur une seule ligne à déplier. Pratique contre le spam copié."

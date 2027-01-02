@@ -807,6 +807,60 @@
   "commentDraftWorkingProvider": {
     "message": "AI 제공업체로 작성하는 중…"
   },
+  "commentSummaryButton": {
+    "message": "요약"
+  },
+  "commentSummaryButtonTitle": {
+    "message": "페이지에 불러온 댓글을 주제별로 묶습니다"
+  },
+  "commentSummaryClose": {
+    "message": "닫기"
+  },
+  "commentSummaryFailed": {
+    "message": "이번에는 댓글을 요약하지 못했습니다. 다시 시도하세요."
+  },
+  "commentSummaryHeadingTpl": {
+    "message": "댓글 {count}개의 반응"
+  },
+  "commentSummaryKindCorrection": {
+    "message": "정정"
+  },
+  "commentSummaryKindOther": {
+    "message": "기타"
+  },
+  "commentSummaryKindPraise": {
+    "message": "칭찬"
+  },
+  "commentSummaryKindQuestion": {
+    "message": "질문"
+  },
+  "commentSummaryNone": {
+    "message": "아직 불러온 댓글이 없습니다. 조금 아래로 스크롤한 다음 요약을 다시 누르세요."
+  },
+  "commentSummaryReadTpl": {
+    "message": "페이지에 불러온 댓글 중 {count}개를 읽었습니다. 더 보려면 스크롤한 다음 요약을 다시 누르세요."
+  },
+  "commentSummaryStop": {
+    "message": "중지"
+  },
+  "commentSummaryThemeCountTpl": {
+    "message": "댓글 {count}개"
+  },
+  "commentSummaryThemeOne": {
+    "message": "댓글 1개"
+  },
+  "commentSummaryTitle": {
+    "message": "댓글 주제"
+  },
+  "commentSummaryUnavailable": {
+    "message": "이 브라우저에는 내장 모델이 없고 AI 제공업체도 설정되어 있지 않습니다."
+  },
+  "commentSummaryWorking": {
+    "message": "기기에서 댓글을 읽는 중…"
+  },
+  "commentSummaryWorkingProvider": {
+    "message": "AI 제공업체로 댓글을 읽는 중…"
+  },
   "commentDuplicateHide": {
     "message": "비슷한 댓글 숨기기"
   },
@@ -3192,6 +3246,12 @@
   },
   "feature_commentDraft_name": {
     "message": "댓글 초안 버튼"
+  },
+  "feature_aiCommentSummary_desc": {
+    "message": "댓글 위에 요약 버튼을 추가합니다. 페이지에 불러온 댓글을 칭찬, 정정, 질문 같은 주제별로 Chrome 내장 AI나 설정한 AI 서비스로 묶고, 몇 개를 읽었는지 알려 줍니다."
+  },
+  "feature_aiCommentSummary_name": {
+    "message": "댓글 요약"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "거의 같은 댓글을 펼쳐 볼 수 있는 한 줄로 묶습니다. 복사해 붙인 스팸을 걸러 내기 좋습니다."

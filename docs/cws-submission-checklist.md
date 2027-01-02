@@ -48,12 +48,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 127 | `true` on every entry |
-| `store-safe` | firefox | A | 127 | omitted |
-| `chromium-store` | chromium | B | 126 | `true` on every entry |
-| `chromium-store` | firefox | B | 126 | omitted |
-| `github-full` | chromium | A | 127 | `true` on every entry |
-| `github-full` | firefox | A | 127 | omitted |
+| `store-safe` | chromium | A | 128 | `true` on every entry |
+| `store-safe` | firefox | A | 128 | omitted |
+| `chromium-store` | chromium | B | 127 | `true` on every entry |
+| `chromium-store` | firefox | B | 127 | omitted |
+| `github-full` | chromium | A | 128 | `true` on every entry |
+| `github-full` | firefox | A | 128 | omitted |
 
 #### Resource set A
 
@@ -188,6 +188,7 @@ Entry 2 resource paths:
 - `features/watch-later/index.js`
 - `features/local-summary/index.js`
 - `features/comment-draft/index.js`
+- `features/comment-summary/index.js`
 - `features/channel-intro-outro/index.js`
 - `features/home-feed/index.js`
 - `features/sidebar-order/index.js`
@@ -339,6 +340,7 @@ Entry 2 resource paths:
 - `features/watch-later/index.js`
 - `features/local-summary/index.js`
 - `features/comment-draft/index.js`
+- `features/comment-summary/index.js`
 - `features/channel-intro-outro/index.js`
 - `features/home-feed/index.js`
 - `features/sidebar-order/index.js`

@@ -755,6 +755,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 
     // ─── comments ───
     Object.freeze({ key: "commentDraft", category: "comments", type: "boolean", defaultValue: false, risk: "api", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.115.0" }),
+    Object.freeze({ key: "aiCommentSummary", category: "comments", type: "boolean", defaultValue: false, risk: "api", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.129.0" }),
     Object.freeze({ key: "commentTranslate", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.54.0" }),
     Object.freeze({ key: "commentTranslateTarget", category: "comments", type: "string", defaultValue: "auto", enum: COMMENT_TRANSLATE_LANGUAGES, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.54.0" }),
     Object.freeze({ key: "commentFilterManager", category: "comments", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "comments", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),

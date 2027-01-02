@@ -807,6 +807,60 @@
   "commentDraftWorkingProvider": {
     "message": "Пишем с помощью вашего поставщика ИИ…"
   },
+  "commentSummaryButton": {
+    "message": "Обобщить"
+  },
+  "commentSummaryButtonTitle": {
+    "message": "Сгруппировать загруженные на странице комментарии по темам"
+  },
+  "commentSummaryClose": {
+    "message": "Закрыть"
+  },
+  "commentSummaryFailed": {
+    "message": "Сейчас не удалось обобщить комментарии. Попробуйте ещё раз."
+  },
+  "commentSummaryHeadingTpl": {
+    "message": "Что говорят комментарии ({count})"
+  },
+  "commentSummaryKindCorrection": {
+    "message": "Исправление"
+  },
+  "commentSummaryKindOther": {
+    "message": "Другое"
+  },
+  "commentSummaryKindPraise": {
+    "message": "Похвала"
+  },
+  "commentSummaryKindQuestion": {
+    "message": "Вопрос"
+  },
+  "commentSummaryNone": {
+    "message": "Комментарии ещё не загрузились. Прокрутите немного вниз и снова нажмите «Обобщить»."
+  },
+  "commentSummaryReadTpl": {
+    "message": "Прочитано комментариев на странице: {count}. Прокрутите, чтобы загрузить больше, и снова нажмите «Обобщить»."
+  },
+  "commentSummaryStop": {
+    "message": "Стоп"
+  },
+  "commentSummaryThemeCountTpl": {
+    "message": "Комментариев: {count}"
+  },
+  "commentSummaryThemeOne": {
+    "message": "1 комментарий"
+  },
+  "commentSummaryTitle": {
+    "message": "Темы комментариев"
+  },
+  "commentSummaryUnavailable": {
+    "message": "В этом браузере нет встроенной модели, а поставщик ИИ не настроен."
+  },
+  "commentSummaryWorking": {
+    "message": "Читаем комментарии на вашем устройстве…"
+  },
+  "commentSummaryWorkingProvider": {
+    "message": "Читаем комментарии с помощью вашего поставщика ИИ…"
+  },
   "commentDuplicateHide": {
     "message": "Скрыть похожие комментарии"
   },
@@ -3192,6 +3246,12 @@
   },
   "feature_commentDraft_name": {
     "message": "Кнопка черновика комментария"
+  },
+  "feature_aiCommentSummary_desc": {
+    "message": "Добавляет над комментариями кнопку «Обобщить». Она группирует загруженные на странице комментарии по темам, например похвала, исправления и вопросы, с помощью встроенного ИИ Chrome или настроенного вами ИИ-сервиса и сообщает, сколько комментариев прочитано."
+  },
+  "feature_aiCommentSummary_name": {
+    "message": "Обобщение комментариев"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Сворачивает почти одинаковые комментарии в одну строку, которую можно раскрыть. Помогает от копируемого спама."

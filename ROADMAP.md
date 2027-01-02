@@ -40,13 +40,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: create, rename and delete named lists, add from any card, import a YouTube playlist into one, and play a list in order. Lists travel with backups.
   Complexity: M
 
-- [ ] P3: An AI summary of the comments
-  Why: Eightify sells a Top Comments overview in Pro.
-  Evidence: Eightify's store listing.
-  Touches: AI Video Summary, the comment readers in `extension/ytkit.js`.
-  Acceptance: a button groups the loaded top comments into themes (praise, corrections, questions) with the user's provider or the on-device model, and says how many comments it read.
-  Complexity: M
-
 - [ ] P3: Describe the paused frame for blind and low-vision viewers
   Why: ViDscribe shows on-demand description and questions about a frame help these viewers, and Chrome's Prompt API now takes image input.
   Evidence: arXiv 2603.14662; chromestatus 5134603979063296; the frame grab at `extension/ytkit.js:15567`.

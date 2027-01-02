@@ -807,6 +807,60 @@
   "commentDraftWorkingProvider": {
     "message": "Scrittura con il tuo provider IA…"
   },
+  "commentSummaryButton": {
+    "message": "Riassumi"
+  },
+  "commentSummaryButtonTitle": {
+    "message": "Raggruppa per temi i commenti caricati nella pagina"
+  },
+  "commentSummaryClose": {
+    "message": "Chiudi"
+  },
+  "commentSummaryFailed": {
+    "message": "Questa volta non è stato possibile riassumere i commenti. Riprova."
+  },
+  "commentSummaryHeadingTpl": {
+    "message": "Cosa dicono {count} commenti"
+  },
+  "commentSummaryKindCorrection": {
+    "message": "Correzione"
+  },
+  "commentSummaryKindOther": {
+    "message": "Altro"
+  },
+  "commentSummaryKindPraise": {
+    "message": "Elogio"
+  },
+  "commentSummaryKindQuestion": {
+    "message": "Domanda"
+  },
+  "commentSummaryNone": {
+    "message": "Non sono ancora stati caricati commenti. Scorri un po' verso il basso, poi premi di nuovo Riassumi."
+  },
+  "commentSummaryReadTpl": {
+    "message": "Letti {count} dei commenti caricati nella pagina. Scorri per caricarne altri, poi premi di nuovo Riassumi."
+  },
+  "commentSummaryStop": {
+    "message": "Ferma"
+  },
+  "commentSummaryThemeCountTpl": {
+    "message": "{count} commenti"
+  },
+  "commentSummaryThemeOne": {
+    "message": "1 commento"
+  },
+  "commentSummaryTitle": {
+    "message": "Temi dei commenti"
+  },
+  "commentSummaryUnavailable": {
+    "message": "Questo browser non ha un modello integrato e non è configurato alcun provider IA."
+  },
+  "commentSummaryWorking": {
+    "message": "Lettura dei commenti sul tuo dispositivo…"
+  },
+  "commentSummaryWorkingProvider": {
+    "message": "Lettura dei commenti con il tuo provider IA…"
+  },
   "commentDuplicateHide": {
     "message": "Nascondi commenti simili"
   },
@@ -3192,6 +3246,12 @@
   },
   "feature_commentDraft_name": {
     "message": "Pulsante Bozza per i commenti"
+  },
+  "feature_aiCommentSummary_desc": {
+    "message": "Aggiunge un pulsante Riassumi sopra i commenti. Raggruppa per temi i commenti caricati nella pagina, come elogi, correzioni e domande, con l'IA integrata di Chrome o il servizio di IA che hai configurato, e dice quanti ne ha letti."
+  },
+  "feature_aiCommentSummary_name": {
+    "message": "Riassumi i commenti"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Raggruppa i commenti quasi uguali in una riga sola che puoi aprire. Utile contro lo spam copiato."

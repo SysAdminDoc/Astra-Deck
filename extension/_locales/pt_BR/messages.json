@@ -807,6 +807,60 @@
   "commentDraftWorkingProvider": {
     "message": "Escrevendo com o seu provedor de IA…"
   },
+  "commentSummaryButton": {
+    "message": "Resumir"
+  },
+  "commentSummaryButtonTitle": {
+    "message": "Agrupa por temas os comentários carregados na página"
+  },
+  "commentSummaryClose": {
+    "message": "Fechar"
+  },
+  "commentSummaryFailed": {
+    "message": "Não foi possível resumir os comentários desta vez. Tente de novo."
+  },
+  "commentSummaryHeadingTpl": {
+    "message": "O que dizem {count} comentários"
+  },
+  "commentSummaryKindCorrection": {
+    "message": "Correção"
+  },
+  "commentSummaryKindOther": {
+    "message": "Outro"
+  },
+  "commentSummaryKindPraise": {
+    "message": "Elogio"
+  },
+  "commentSummaryKindQuestion": {
+    "message": "Pergunta"
+  },
+  "commentSummaryNone": {
+    "message": "Nenhum comentário foi carregado ainda. Role um pouco para baixo e clique em Resumir de novo."
+  },
+  "commentSummaryReadTpl": {
+    "message": "Foram lidos {count} dos comentários carregados na página. Role para carregar mais e clique em Resumir de novo."
+  },
+  "commentSummaryStop": {
+    "message": "Parar"
+  },
+  "commentSummaryThemeCountTpl": {
+    "message": "{count} comentários"
+  },
+  "commentSummaryThemeOne": {
+    "message": "1 comentário"
+  },
+  "commentSummaryTitle": {
+    "message": "Temas dos comentários"
+  },
+  "commentSummaryUnavailable": {
+    "message": "Este navegador não tem um modelo integrado e nenhum provedor de IA está configurado."
+  },
+  "commentSummaryWorking": {
+    "message": "Lendo os comentários no seu dispositivo…"
+  },
+  "commentSummaryWorkingProvider": {
+    "message": "Lendo os comentários com o seu provedor de IA…"
+  },
   "commentDuplicateHide": {
     "message": "Ocultar comentários semelhantes"
   },
@@ -3192,6 +3246,12 @@
   },
   "feature_commentDraft_name": {
     "message": "Botão de rascunho de comentário"
+  },
+  "feature_aiCommentSummary_desc": {
+    "message": "Adiciona um botão Resumir acima dos comentários. Ele agrupa por temas os comentários carregados na página, como elogios, correções e perguntas, com a IA integrada do Chrome ou o serviço de IA que você configurou, e informa quantos leu."
+  },
+  "feature_aiCommentSummary_name": {
+    "message": "Resumir os comentários"
   },
   "feature_commentDuplicateCollapse_desc": {
     "message": "Junta comentários quase iguais em uma linha que você pode abrir. Bom contra spam copiado."

@@ -186,6 +186,7 @@
         "features/watch-later/index.js",
         "features/local-summary/index.js",
         "features/comment-draft/index.js",
+        "features/comment-summary/index.js",
         "features/channel-intro-outro/index.js",
         "features/home-feed/index.js",
         "features/sidebar-order/index.js",
@@ -274,6 +275,9 @@
         ],
         "features/comment-draft/index.js": [
             "commentDraft"
+        ],
+        "features/comment-summary/index.js": [
+            "aiCommentSummary"
         ],
         "features/channel-intro-outro/index.js": [
             "perChannelIntroOutro"
