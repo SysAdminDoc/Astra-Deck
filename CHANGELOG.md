@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.123.0] (2027-01-01)
+
 ### Added
 - Study Cards from Captions, in Subtitle settings, adds Save line and Export buttons to the player controls. Save line keeps the caption line on screen (or the one that just ended), the second line when Dual Subtitles shows one, a link to the moment the line started and a small still of the frame. Export writes a CSV that Anki imports as it is, with the stills in a ZIP to copy into Anki's collection.media folder, and then offers to delete the saved cards, with Undo. Up to 500 cards stay in this browser and go into your backups. The userscript saves text only and exports just the CSV. The idea comes from [youtube2Anki](https://github.com/dobladov/youtube2Anki) by dobladov and [asbplayer](https://github.com/killergerbah/asbplayer).
 - Caption Study Mode, in Subtitle settings, pauses the video at the end of each caption line so you can read it or say it back. A Replay line button in the player controls plays the line again and pauses at its end. It follows the captions on screen, or your transcript language when captions are off. Auto-generated captions pause in the gaps between phrases, worked out from their word timings, and lines like [Music] don't pause at all. Nothing pauses during ads or live streams. The idea comes from [asbplayer](https://github.com/killergerbah/asbplayer) by killergerbah and from Language Reactor.

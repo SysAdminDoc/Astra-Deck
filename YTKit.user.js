@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         YTKit v4.122.0
+// @name         YTKit v4.123.0
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.122.0
+// @version      4.123.0
 // @description  The Astra Deck YouTube extension as a userscript, with the same features, settings panel and themes. Loads its three YTKit libraries through @require, and downloads use the optional Astra Downloader companion app.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -48,19 +48,19 @@
 // @connect      generativelanguage.googleapis.com
 // @connect      apiv1.filmot.com
 // @connect      *
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/YTKit-core.user.js#sha256=a31ce9e44f5305ac974085553b3ad2294184581ae9c9c5cad5bfa8533cc72349
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/YTKit-features.user.js#sha256=b4cddd7bf18c2dc349219f229fe4f7d58f40acdf181150505d134675f1a03ff2
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/YTKit-app.user.js#sha256=3283dcc45e5190114d05e97dec49290fe8260ba2cd09e3c3b57280dcbd913811
-// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/ar/messages.json#sha256=86a79fa51f51e76d0e0ae3cb6f4d2f6f0454bcf65bad164d625ec2aee2a6fe5e
-// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/de/messages.json#sha256=f04d7597a885b0b1e4a97c462186f74687f562e66c5d3d0b321344928afcfb37
-// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/es/messages.json#sha256=e1e29c76c36708a5b63126474529331e4786cfd5b90c51f581ea9cc796d9e225
-// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/fr/messages.json#sha256=ca1fe0f27d3eeea4b60fd4de312ac84d9a63b8861afe42abab35ecc1e5f553ce
-// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/it/messages.json#sha256=f55468069a25ac64f17bc03047e5a7e25d1b9d0c841b62add41c022696423b0a
-// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/ja/messages.json#sha256=368ea3cb04d579902e178dcce62ae05b5432c4cea9741eab0fd4066f6f9898c4
-// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/ko/messages.json#sha256=2fcf1c16352fde881cfcc58bfbc5379fde7f3315bebd2b5327059941e60234be
-// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/pt_BR/messages.json#sha256=b47a566c5d7e15c742fb612a3663d1648323f36a58adbb42cfa976fe4b72e1e9
-// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/ru/messages.json#sha256=0951a6f12ae1648ff8cfcf5256dae4c9389dab6d96167b0608904e66abae5949
-// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@3880df220173751f9a48f3daf6435a9bd5430079/extension/_locales/zh_CN/messages.json#sha256=ce5401c55a970da6286977ed4bbc0eee6c891cc29c6caeaba3f5c69a42bd15fe
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/YTKit-core.user.js#sha256=58c599094aec5623b49cc3f4d091011633e94726a662984f13c8976f485cdaf3
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/YTKit-features.user.js#sha256=9451bcd88d0fb91275e6a3d8a43f96d39d017e3329efe43aae6a0a1178a64a8f
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/YTKit-app.user.js#sha256=ee448dbb840a4f56d4af31a8a07b0c698d67a469911b6054148532fad1f516ff
+// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/ar/messages.json#sha256=15edb7546bd54a4dfeeb2acc0a7da939ce4af6905a5f717b27938a2e1309833e
+// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/de/messages.json#sha256=44538a353459355165299e8e5b3b31dfdd173de209e97f4ac342d2e9ffee1047
+// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/es/messages.json#sha256=6d995f87a078337dd115f58c907aded03fb38ee28951b6b849de5efe4a7f2a67
+// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/fr/messages.json#sha256=5b67f49e4073d13f0c0f72fa7b44d76fa8232e8d51b51c8a7fac86713c399f87
+// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/it/messages.json#sha256=7c90673adcfa315d98502e2062e785ef4730720f95b1be497f1be0daa54b2fd5
+// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/ja/messages.json#sha256=da89ecc3f7b80916a6e2ef013eaa8500fdb03910a0374d07fa9eb324b1d4fbba
+// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/ko/messages.json#sha256=5dc588bece72f00832f60fe388ccdb9482be856e705a88dd6c32459d4bfbe436
+// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/pt_BR/messages.json#sha256=753b8ff03e8c0dc1859439a5395d3425d9cd3fe35674599d721d367fc81382fa
+// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/ru/messages.json#sha256=f8fd2bf9dc04e53666cfefe9e759eb78313aa4d81849cde366cc100c72ff77b3
+// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.123.0/extension/_locales/zh_CN/messages.json#sha256=243896ae3bedff3561a5716e6a1a96bc75f27645017de0a84956cedc5400f9e9
 // ==/UserScript==
 
 // Generated by sync-userscript.js. Do not edit: the code that runs is the
@@ -73,7 +73,7 @@
 // to probe the LAN. The extension refuses it for the same reason.
 
 const ASTRA_DECK_BUILD = {
-	"version": "4.122.0",
+	"version": "4.123.0",
 	"runtimeId": "astra-deck-userscript",
 	"menuLabel": "Open Astra Deck settings",
 	"credentialMenuLabel": "AI provider key",
@@ -134,7 +134,7 @@ const ASTRA_DECK_BUILD = {
 			"https://*/*"
 		],
 		"minimum_chrome_version": "120",
-		"version": "4.122.0",
+		"version": "4.123.0",
 		"x-ytkit-build-profile": "github-full",
 		"x-ytkit-host": "userscript"
 	},
@@ -307,6 +307,8 @@ const ASTRA_DECK_BUILD = {
 		"features/classic-watch-layout/index.js",
 		"features/hide-auto-chapters/index.js",
 		"features/auto-max-quality/index.js",
+		"features/youtube-keys/index.js",
+		"features/study-cards/index.js",
 		"features/shorts-controls/index.js",
 		"features/channel-length-sort/index.js",
 		"features/anti-translate/index.js",
@@ -467,6 +469,8 @@ const ASTRA_DECK_BUILD = {
 			"features/classic-watch-layout/index.js",
 			"features/hide-auto-chapters/index.js",
 			"features/auto-max-quality/index.js",
+			"features/youtube-keys/index.js",
+			"features/study-cards/index.js",
 			"features/shorts-controls/index.js",
 			"features/channel-length-sort/index.js",
 			"features/anti-translate/index.js",
@@ -1444,6 +1448,25 @@ const ASTRA_DECK_BUILD = {
 		"feature_autoMaxResolution_name": "Always Best Quality",
 		"feature_autoMaxSkipUpscaled_name": "Skip AI-Upscaled Tiers",
 		"feature_autoMaxSkipUpscaled_desc": "Leaves out the tiers YouTube makes by upscaling a lower-resolution upload with AI (marked Super resolution), so the best quality is the real upload",
+		"feature_youtubeKeysOff_name": "Turn Off YouTube’s Keys",
+		"feature_youtubeKeysOff_desc": "Pick which of YouTube’s own player keys do nothing, so a stray key press can’t pause, mute or skip the video. Typing in search, comments and chat works as before.",
+		"feature_ytKey_space_name": "Space: play and pause",
+		"feature_ytKey_k_name": "K: play and pause",
+		"feature_ytKey_j_name": "J: back 10 seconds",
+		"feature_ytKey_l_name": "L: forward 10 seconds",
+		"feature_ytKey_seekArrows_name": "Left and right arrows: back and forward 5 seconds",
+		"feature_ytKey_volumeArrows_name": "Up and down arrows: volume",
+		"feature_ytKey_m_name": "M: mute",
+		"feature_ytKey_f_name": "F: full screen",
+		"feature_ytKey_t_name": "T: theater mode",
+		"feature_ytKey_i_name": "I: miniplayer",
+		"feature_ytKey_c_name": "C: captions",
+		"feature_ytKey_digits_name": "0 to 9: jump to a point in the video",
+		"feature_ytKey_homeEnd_name": "Home and End: start and end of the video",
+		"feature_ytKey_frames_name": "Comma and period: one frame back or forward",
+		"feature_ytKey_speed_name": "< and >: slower and faster",
+		"feature_ytKey_nextPrevious_name": "Shift+N and Shift+P: next and previous video",
+		"feature_ytKey_slash_name": "/: jump to the search box",
 		"feature_autoMaxResolution_search": "1080p, 1440p, 4K, HD, resolution, video quality, highest quality, blurry video",
 		"feature_autoOpenChapters_desc": "Automatically open the chapters panel when available",
 		"feature_autoOpenChapters_name": "Auto-Open Chapters",
@@ -1711,6 +1734,27 @@ const ASTRA_DECK_BUILD = {
 		"feature_dualLanguageSubtitles_desc": "Show an independently selected second caption track below YouTube captions when available",
 		"feature_dualLanguageSubtitles_name": "Dual-language Subtitles",
 		"feature_dualSubtitleLanguage_desc": "The second caption language, shown under YouTube's own captions.",
+		"feature_dualSubtitleSelectable_name": "Selectable Second Subtitles",
+		"feature_dualSubtitleSelectable_desc": "Lets you select the second subtitle line, so a popup dictionary like Yomitan can read it. Clicks anywhere else on the video still reach the player.",
+		"feature_captionStudyMode_name": "Caption Study Mode",
+		"feature_captionStudyMode_desc": "Pauses the video at the end of each caption line so you can read it or say it back, and adds a Replay line button to the player controls. It follows the captions on screen, or your transcript language when captions are off.",
+		"captionStudyReplay": "Replay line",
+		"feature_captionStudyCards_name": "Study Cards from Captions",
+		"feature_captionStudyCards_desc": "Adds Save line and Export buttons to the player controls. Save line keeps the caption line on screen, the second subtitle line when Dual Subtitles shows one, a link to that moment and a still of the frame. Export writes a CSV that Anki imports, with the stills in a ZIP to copy into Anki’s collection.media folder. Nothing leaves your browser.",
+		"feature_captionStudyCardFrames_name": "Save a Still with Each Card",
+		"feature_captionStudyCardFrames_desc": "Keeps a small picture of the video frame with each study card. The userscript saves text only.",
+		"studyCardSave": "Save line as a study card",
+		"studyCardExport": "Export cards",
+		"studyCardExportCount": "Export {count} study cards",
+		"studyCardSaved": "Line saved. {count} study cards.",
+		"studyCardNoLine": "There’s no caption line to save. Turn captions on and try again.",
+		"studyCardFull": "Study cards are full. Export them and delete the saved ones to save more.",
+		"studyCardSaveFailed": "The card couldn’t be saved. Browser storage may be full.",
+		"studyCardNone": "No study cards saved yet.",
+		"studyCardExported": "Exported {count} study cards. Import the CSV in Anki.",
+		"studyCardExportedPictures": "Exported {count} study cards. Copy the pictures from the ZIP into Anki’s collection.media folder, then import the CSV.",
+		"studyCardDeleteSaved": "Delete saved cards",
+		"studyCardDeleted": "Saved study cards deleted.",
 		"feature_dualSubtitleLanguage_name": "Second Subtitle Language",
 		"feature_dwBreakIntervalMin_desc": "How many minutes you watch before the next break reminder. Set it to 0 for no reminders.",
 		"feature_dwBreakIntervalMin_name": "Break Reminder Interval",
@@ -2390,6 +2434,8 @@ const ASTRA_DECK_BUILD = {
 		"feature_subStyleFontSize_name": "Caption Font Size",
 		"feature_subStyleTextShadow_desc": "Add a dark shadow so captions stay readable over bright video",
 		"feature_subStyleTextShadow_name": "Caption Text Shadow",
+		"feature_subStyleKeepCreatorStyles_desc": "Leave colors and placement alone on captions their creator styled, like color-coded speakers or lines moved off on-screen text",
+		"feature_subStyleKeepCreatorStyles_name": "Keep Creator Caption Styles",
 		"feature_subscriptionAiTags_desc": "Shift+click a group to get tags for it from Chrome's built-in AI. The video titles stay on your computer.",
 		"feature_subscriptionAiTags_name": "AI Tags For Subscription Groups",
 		"feature_subscriptionGroups_desc": "Sort your subscriptions into named groups with the Edit Channels panel, then filter the Subscriptions page by them. Bring in channels from Google Takeout or NewPipe, and save your groups as JSON, CSV or OPML.",

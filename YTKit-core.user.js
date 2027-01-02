@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Core Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.122.0
+// @version      4.123.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -9790,6 +9790,7 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		{ id: 'transcriptIndex', location: 'youtube-indexeddb', db: 'ytkit-transcript-index', store: 'transcripts', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'transcript-index-v1' },
 		{ id: 'aiSummaries', location: 'extension-local', privateContext: 'memory', key: 'ytkit-ai-summaries', backup: 'include', strategy: 'replace', credentialScrub: 'sensitive-keys', migration: 'ai-summary-store-v1' },
 		{ id: 'aiTranscriptQa', location: 'extension-local', privateContext: 'memory', key: 'ytkit-ai-transcript-qa', backup: 'include', strategy: 'replace', credentialScrub: 'sensitive-keys', migration: 'transcript-qa-store-v1' },
+		{ id: 'studyCards', location: 'extension-local', privateContext: 'memory', key: 'ytkit-study-cards', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'study-cards-v1' },
 		{ id: 'elementZapperRules', location: 'extension-local', key: 'ytkit-element-zapper-rules', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'element-zapper-rules-v1' },
 		{ id: 'importedFilterRules', location: 'extension-local', key: IMPORTED_FILTER_RULES_KEY, backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'imported-filter-rules-v1' },
 		{ id: 'credentialVault', location: 'extension-session-and-indexeddb', key: 'ytkit-credential-vault', backup: 'exclude', reason: 'Credentials are intentionally non-portable and write-only.', credentialScrub: 'entire-domain', migration: 'none' },
@@ -10474,6 +10475,54 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		}
 		return [...byId.values()].sort((a, b) => a.indexedAt - b.indexedAt).slice(-1000);
 	}
+	const STUDY_CARD_LIMITS = Object.freeze({
+		maxCards: 500,
+		maxText: 500,
+		maxImageChars: 300 * 1024,
+		maxTotalChars: 16 * 1024 * 1024,
+		imagePrefix: 'data:image/jpeg;base64,'
+	});
+	function cleanStudyCardText(value, max = STUDY_CARD_LIMITS.maxText) {
+		return String(value ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+	}
+	function studyCardChars(card) {
+		return card.front.length + card.back.length + card.title.length + card.image.length;
+	}
+	function sanitizeStudyCards(value) {
+		const seen = new Set();
+		const cards = [];
+		for (const raw of Array.isArray(value) ? value : []) {
+			if (!isPlainObject(raw)) continue;
+			const id = String(raw.id || '');
+			const videoId = String(raw.videoId || '');
+			const front = cleanStudyCardText(raw.front);
+			if (!/^[a-z0-9]{6,24}$/.test(id) || seen.has(id) || !/^[A-Za-z0-9_-]{11}$/.test(videoId) || !front) continue;
+			seen.add(id);
+			const prefix = STUDY_CARD_LIMITS.imagePrefix;
+			const image = typeof raw.image === 'string' && raw.image.startsWith(prefix)
+				&& raw.image.length <= STUDY_CARD_LIMITS.maxImageChars && /^[A-Za-z0-9+/=]+$/.test(raw.image.slice(prefix.length))
+				? raw.image
+				: '';
+			cards.push({
+				id,
+				videoId,
+				time: Math.max(0, Math.min(360000, Math.floor(Number(raw.time) || 0))),
+				title: cleanStudyCardText(raw.title, 200),
+				front,
+				back: cleanStudyCardText(raw.back),
+				image,
+				savedAt: cleanStudyCardText(raw.savedAt, 40)
+			});
+		}
+		const kept = cards.slice(-STUDY_CARD_LIMITS.maxCards);
+		let total = kept.reduce((sum, card) => sum + studyCardChars(card), 0);
+		for (let index = 0; total > STUDY_CARD_LIMITS.maxTotalChars && index < kept.length; index += 1) {
+			total -= kept[index].image.length;
+			kept[index] = { ...kept[index], image: '' };
+		}
+		while (total > STUDY_CARD_LIMITS.maxTotalChars && kept.length) total -= studyCardChars(kept.shift());
+		return kept;
+	}
 	function sanitizeDomainValue(id, value) {
 		switch (id) {
 		case 'hiddenVideos': return sanitizeVideoIds(value, LOCAL_VIDEO_LIST_MAX);
@@ -10512,6 +10561,7 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 			if (typeof summarySanitizer === 'function') return summarySanitizer(value);
 			return isPlainObject(value) ? safeClone(value) : {};
 		}
+		case 'studyCards': return sanitizeStudyCards(value);
 		case 'aiTranscriptQa': {
 			const qaSanitizer = globalThis.YTKitCore?.aiSummaryArtifacts?.sanitizeQaStore;
 			if (typeof qaSanitizer === 'function') return qaSanitizer(value);
@@ -10526,7 +10576,7 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		return value === undefined || value === null ? 0 : 1;
 	}
 	function defaultDomainValue(id) {
-		if (['hiddenVideos', 'allowedVideos', 'markedWatchedVideos', 'blockedChannels', 'allowedChannels', 'watchLaterRemovalLog', 'recommendationScrubSessions', 'subscriptionUnsubscribeSessions', 'transcriptIndex', 'elementZapperRules', 'importedFilterRules'].includes(id)) return [];
+		if (['hiddenVideos', 'allowedVideos', 'markedWatchedVideos', 'blockedChannels', 'allowedChannels', 'watchLaterRemovalLog', 'recommendationScrubSessions', 'subscriptionUnsubscribeSessions', 'transcriptIndex', 'elementZapperRules', 'importedFilterRules', 'studyCards'].includes(id)) return [];
 		if (id === 'videoFilterListSubscription') return sanitizeVideoFilterListSubscription({});
 		if (id === 'persistentQueue') return { v: 1, items: [] };
 		if (id === 'reactionSpammerState') return sanitizeReactionState({});
@@ -11084,6 +11134,8 @@ __astraDeckRegistry["core/persisted-domains.js"] = function (globalThis, self, w
 		parseHighlightExport,
 		sanitizeMigratedDomains,
 		sanitizeDomainValue,
+		STUDY_CARD_LIMITS,
+		sanitizeStudyCards,
 		normalizeFilterListUrl,
 		sanitizeFilterListRules,
 		sanitizeRemoteFilterListRules,
@@ -14885,6 +14937,8 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "quickLinkItems", category: "nav", type: "string", maxLength: 4000, defaultValue: "History | /feed/history\nWatch Later | /playlist?list=WL\nPlaylists | /feed/library\nLiked Videos | /playlist?list=LL\nSubscriptions | /feed/subscriptions\nFor You Page | /", risk: "safe", profile: "both", scope: "global", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "autoMaxResolution", category: "quality-codec", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "autoMaxSkipUpscaled", category: "quality-codec", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.121.0" }),
+	Object.freeze({ key: "youtubeKeysOff", category: "watch-player", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.123.0" }),
+	Object.freeze({ key: "youtubeKeysOffList", category: "watch-player", type: "array", defaultValue: [], knownValues: Object.freeze(["space","k","j","l","seekArrows","volumeArrows","m","f","t","i","c","digits","homeEnd","frames","speed","nextPrevious","slash"]), risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.123.0" }),
 	Object.freeze({ key: "hideMerchShelf", category: "feed", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hideAiSummary", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "hideAskAi", category: "watch-player", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
@@ -15328,6 +15382,10 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "watchHistoryAnalytics", category: "research-ai", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "dualLanguageSubtitles", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.51.1" }),
 	Object.freeze({ key: "dualSubtitleLanguage", category: "subtitles", type: "string", defaultValue: "auto", enum: DUAL_SUBTITLE_LANGUAGES, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.51.1" }),
+	Object.freeze({ key: "dualSubtitleSelectable", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.123.0" }),
+	Object.freeze({ key: "captionStudyMode", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.123.0" }),
+	Object.freeze({ key: "captionStudyCards", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.123.0" }),
+	Object.freeze({ key: "captionStudyCardFrames", category: "subtitles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.123.0" }),
 	Object.freeze({ key: "subtitleStyling", category: "subtitles", type: "boolean", defaultValue: false, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subStyleFontSize", category: "subtitles", type: "number", defaultValue: 100, min: 50, max: 300, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subStyleFontFamily", category: "subtitles", type: "string", defaultValue: "default", enum: Object.freeze(["default","sans","serif","mono","YouTube Sans"]), risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
@@ -15336,6 +15394,7 @@ const SETTINGS_SCHEMA = Object.freeze([
 	Object.freeze({ key: "subStyleBgColor", category: "subtitles", type: "string", maxLength: 64, pattern: "^(?:|#[0-9A-Fa-f]{3,8}|rgba?\\([^)]{1,64}\\)|hsla?\\([^)]{1,64}\\)|[A-Za-z]{1,24})$", defaultValue: "#000000", risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subStyleBottomOffset", category: "subtitles", type: "number", defaultValue: 10, min: 0, max: 90, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "subStyleTextShadow", category: "subtitles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
+	Object.freeze({ key: "subStyleKeepCreatorStyles", category: "subtitles", type: "boolean", defaultValue: true, risk: "safe", profile: "both", scope: "player", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "4.123.0" }),
 	Object.freeze({ key: "filmotTitleRestore", category: "enrichment", type: "boolean", defaultValue: false, risk: "api", profile: "github-full", scope: "feed", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "4.107.0" }),
 	Object.freeze({ key: "aiVideoSummary", category: "research-ai", type: "boolean", defaultValue: false, risk: "api", profile: "github-full", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: true, internal: false, since: "0.1.0" }),
 	Object.freeze({ key: "aiSummaryEndpoint", category: "research-ai", type: "string", maxLength: 2048, pattern: "^(?:|https?://[^\\s<>]{1,2040})$", defaultValue: "https://api.openai.com/v1/chat/completions", risk: "api", profile: "github-full", scope: "watch", vehicle: 'both', immediateApply: true, destroyRequired: false, internal: false, since: "0.1.0", labelKey: "AI summary endpoint URL", descriptionKey: "Chat-completions endpoint for OpenAI, Anthropic, Gemini, or a local Ollama." }),
@@ -30499,11 +30558,19 @@ void 0;
 	var TIMING_ATTR = 'data-ytkit-caption-timing';
 	var CAPTION_STATE_ATTR = 'data-ytkit-caption-state';
 	var CAPTION_TASK_ID = 'ytkit-main:captionRules';
+	var WANT_TRACK_ATTR = 'data-ytkit-want-caption-track';
+	var TRACK_ATTR = 'data-ytkit-caption-track';
+	var WATCH_STYLES_ATTR = 'data-ytkit-watch-caption-styles';
+	var STYLED_ATTR = 'data-ytkit-caption-styled';
+	var PEN_STYLE_KEYS = ['fcForeColor', 'foForeAlpha', 'bcBackColor', 'boBackAlpha', 'etEdgeType'];
+	var PLACED_ABOVE = 75;
 	var CAPTION_CHOICE_KEY = 'yt-player-caption-persistence';
 	var CAPTION_CONTROLS = '.ytp-subtitles-button, .ytp-settings-menu, .ytkit-po-cc';
 	var MAX_CAPTION_SHIFT_MS = 10000;
 	var skipAuto = false;
 	var timing = false;
+	var watchTrack = false;
+	var watchStyles = false;
 	var shift = { videoId: '', ms: 0 };
 	var lastTiming = '';
 	var allowedVideoId = '';
@@ -30586,6 +30653,21 @@ void 0;
 			return '';
 		}
 	}
+	function captionTextIsStyled(text) {
+		var data;
+		try { data = JSON.parse(text); } catch (_) { return false; }
+		var pens = data && Array.isArray(data.pens) ? data.pens : [];
+		for (var i = 0; i < pens.length; i++) {
+			for (var k = 0; k < PEN_STYLE_KEYS.length; k++) {
+				if (pens[i] && pens[i][PEN_STYLE_KEYS[k]] !== undefined) return true;
+			}
+		}
+		var spots = data && Array.isArray(data.wpWinPositions) ? data.wpWinPositions : [];
+		for (var j = 0; j < spots.length; j++) {
+			if (spots[j] && typeof spots[j].avVerPos === 'number' && spots[j].avVerPos < PLACED_ABOVE) return true;
+		}
+		return false;
+	}
 	function patchCaptionRequests() {
 		if (requestsPatched || typeof window.XMLHttpRequest !== 'function') return;
 		requestsPatched = true;
@@ -30601,8 +30683,12 @@ void 0;
 				get: function() {
 					var value = native.get.call(xhr);
 					var request = requests.get(xhr);
-					if (!request || typeof value !== 'string' || xhr.readyState !== 4
-						|| !shift.ms || request.videoId !== shift.videoId) return value;
+					if (!request || typeof value !== 'string' || xhr.readyState !== 4) return value;
+					if (watchStyles && request.styled === undefined) {
+						request.styled = captionTextIsStyled(value);
+						_NATIVE.setAttribute(STYLED_ATTR, request.videoId + '|' + (request.styled ? 'yes' : 'no'));
+					}
+					if (!shift.ms || request.videoId !== shift.videoId) return value;
 					if (request.source !== value || request.ms !== shift.ms) {
 						request.source = value;
 						request.ms = shift.ms;
@@ -30633,18 +30719,29 @@ void 0;
 			keepCaptionChoice(function() { player.setOption('captions', 'reload', true); });
 		} catch (_) {   }
 	}
+	function publishActiveTrack(player) {
+		if (!watchTrack || player !== getActivePlayer()) return;
+		var active = null;
+		try { active = player.getOption('captions', 'track'); } catch (_) {   }
+		var language = hasActiveCaptionTrack(active) ? normalizeLang(active.languageCode) : '';
+		_NATIVE.setAttribute(TRACK_ATTR, getPlayerVideoId(player) + '|' + language);
+	}
 	function applyCaptionRules() {
-		if (!skipAuto && !timing) return true;
+		if (!skipAuto && !timing && !watchTrack) return true;
 		var player = getActivePlayer();
 		if (!player || typeof player.getOption !== 'function' || typeof player.addEventListener !== 'function') return false;
 		if (!captionPlayers.has(player)) {
 			captionPlayers.add(player);
 			player.addEventListener('captionschanged', function() {
-				Promise.resolve().then(function() { dropAutoCaptions(player); });
+				Promise.resolve().then(function() {
+					dropAutoCaptions(player);
+					publishActiveTrack(player);
+				});
 			});
 		}
 		dropAutoCaptions(player);
-		if (!timing) return true;
+		publishActiveTrack(player);
+		if (!timing) return !watchTrack || getPlayerVideoId(player) === getUrlVideoId();
 		var videoId = getUrlVideoId();
 		if (!videoId || getPlayerVideoId(player) !== videoId || typeof player.getPlayerResponse !== 'function') return false;
 		var response = player.getPlayerResponse();
@@ -30656,7 +30753,7 @@ void 0;
 		return true;
 	}
 	function scheduleCaptionRules(reason) {
-		if (!skipAuto && !timing) return;
+		if (!skipAuto && !timing && !watchTrack) return;
 		if (!_mainTasks) {
 			applyCaptionRules();
 			return;
@@ -30673,8 +30770,24 @@ void 0;
 	function syncCaptionRules() {
 		var nextSkip = _bridgeGet(SKIP_ATTR) === 'on';
 		var nextTiming = String(_bridgeGet(TIMING_ATTR) || '');
-		if (nextSkip === skipAuto && nextTiming === lastTiming) return;
-		var started = (nextSkip && !skipAuto) || (Boolean(nextTiming) && !timing);
+		var nextWatch = _bridgeGet(WANT_TRACK_ATTR) === 'on';
+		var nextStyles = _bridgeGet(WATCH_STYLES_ATTR) === 'on';
+		if (nextSkip === skipAuto && nextTiming === lastTiming && nextWatch === watchTrack
+			&& nextStyles === watchStyles) return;
+		var started = (nextSkip && !skipAuto) || (Boolean(nextTiming) && !timing) || (nextWatch && !watchTrack);
+		if (nextWatch !== watchTrack) {
+			watchTrack = nextWatch;
+			if (!watchTrack) _NATIVE.removeAttribute(TRACK_ATTR);
+		}
+		if (nextStyles !== watchStyles) {
+			watchStyles = nextStyles;
+			if (watchStyles) {
+				patchCaptionRequests();
+				reloadCaptions();
+			} else {
+				_NATIVE.removeAttribute(STYLED_ATTR);
+			}
+		}
 		skipAuto = nextSkip;
 		if (skipAuto && !listeningForChoice) {
 			listeningForChoice = true;
@@ -30696,11 +30809,11 @@ void 0;
 			if (!timing) _NATIVE.removeAttribute(CAPTION_STATE_ATTR);
 		}
 		if (started) scheduleCaptionRules('attribute');
-		else if (!skipAuto && !timing && _mainTasks) _mainTasks.cancel(CAPTION_TASK_ID);
+		else if (!skipAuto && !timing && !watchTrack && _mainTasks) _mainTasks.cancel(CAPTION_TASK_ID);
 	}
-	_obsRegister([SKIP_ATTR, TIMING_ATTR], syncCaptionRules);
+	_obsRegister([SKIP_ATTR, TIMING_ATTR, WANT_TRACK_ATTR, WATCH_STYLES_ATTR], syncCaptionRules);
 	_NATIVE.addEventListener(NAVIGATE_EVENT, function(event) {
-		if ((!skipAuto && !timing) || !_isOwnNavigate(event)) return;
+		if ((!skipAuto && !timing && !watchTrack) || !_isOwnNavigate(event)) return;
 		if (allowedVideoId && allowedVideoId !== getUrlVideoId()) allowedVideoId = '';
 		scheduleCaptionRules('navigate');
 	});
@@ -30715,6 +30828,60 @@ void 0;
 		appliedKey = '';
 		schedule('navigate');
 	});
+	sync();
+})();
+(function() {
+	'use strict';
+	if (typeof window === 'undefined' || typeof document === 'undefined' || !document.documentElement) return;
+	var KEYS_ATTR = 'data-ytkit-youtube-keys-off';
+	var PRESSABLE = 'button, a[href], summary, [role="button"], [role="link"], [role="menuitem"], '
+		+ '[role="menuitemcheckbox"], [role="menuitemradio"], [role="checkbox"], [role="switch"], '
+		+ '[role="tab"], [role="option"], [role="radio"]';
+	var off = {};
+	var anyOff = false;
+	function keyRow(event) {
+		var key = String(event.key || '');
+		if (key === ' ' || event.code === 'Space') return 'space';
+		if (key === 'ArrowLeft' || key === 'ArrowRight') return 'seekArrows';
+		if (key === 'ArrowUp' || key === 'ArrowDown') return 'volumeArrows';
+		if (key === 'Home' || key === 'End') return 'homeEnd';
+		if (/^[0-9]$/.test(key)) return 'digits';
+		if (key === ',' || key === '.') return 'frames';
+		if (key === '<' || key === '>') return 'speed';
+		if (key === '/') return 'slash';
+		var letter = key.length === 1 ? key.toLowerCase() : '';
+		if (event.shiftKey) return letter === 'n' || letter === 'p' ? 'nextPrevious' : '';
+		return /^[kjlmftic]$/.test(letter) ? letter : '';
+	}
+	function typedInto(target) {
+		if (!target) return false;
+		if (target.isContentEditable) return true;
+		return /^(INPUT|TEXTAREA|SELECT)$/.test(String(target.tagName || '').toUpperCase());
+	}
+	function stopYouTubeKey(event) {
+		if (!anyOff || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+		var row = keyRow(event);
+		if (!row || !off[row]) return;
+		var path = typeof event.composedPath === 'function' ? event.composedPath() : null;
+		var target = (path && path[0]) || event.target;
+		if (typedInto(target)) return;
+		if (row === 'space' && target && typeof target.closest === 'function' && target.closest(PRESSABLE)) return;
+		event.stopImmediatePropagation();
+	}
+	function sync() {
+		var next = {};
+		var any = false;
+		var rows = String(_bridgeGet(KEYS_ATTR) || '').split(',');
+		for (var i = 0; i < rows.length; i++) {
+			var row = rows[i].trim();
+			if (row) { next[row] = true; any = true; }
+		}
+		off = next;
+		anyOff = any;
+	}
+	window.addEventListener('keydown', stopYouTubeKey, true);
+	window.addEventListener('keyup', stopYouTubeKey, true);
+	_obsRegister([KEYS_ATTR], sync);
 	sync();
 })();
 (function() {

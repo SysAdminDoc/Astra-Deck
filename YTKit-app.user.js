@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit App Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.122.0
+// @version      4.123.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -854,7 +854,7 @@ __astraDeckRegistry["ytkit.js"] = function (globalThis, self, window, chrome, br
 			text: response.responseText || ''
 		};
 	}
-	const YTKIT_VERSION = '4.122.0';
+	const YTKIT_VERSION = '4.123.0';
 	const SELECTOR_ASSET_STORAGE_KEY = 'ytkit-selector-asset';
 	const SELECTOR_ASSET_SCHEDULE_KEY = 'ytkit-selector-asset-schedule';
 	const SELECTOR_AUTO_REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1000;
@@ -3150,6 +3150,8 @@ const STORAGE_KEYS = Object.freeze({
 			quickLinkItems: 'History | /feed/history\nWatch Later | /playlist?list=WL\nPlaylists | /feed/library\nLiked Videos | /playlist?list=LL\nSubscriptions | /feed/subscriptions\nFor You Page | /',
 			autoMaxResolution: true,
 			autoMaxSkipUpscaled: true,
+			youtubeKeysOff: false,
+			youtubeKeysOffList: [],
 			hideMerchShelf: true,
 			hideAiSummary: true,
 			hideAskAi: true,
@@ -3636,6 +3638,10 @@ const STORAGE_KEYS = Object.freeze({
 			watchHistoryAnalytics: false,
 			dualLanguageSubtitles: false,
 			dualSubtitleLanguage: 'auto',
+			dualSubtitleSelectable: false,
+			captionStudyMode: false,
+			captionStudyCards: false,
+			captionStudyCardFrames: true,
 			subtitleStyling: false,
 			subStyleFontSize: 100,
 			subStyleFontFamily: 'default',
@@ -3644,6 +3650,7 @@ const STORAGE_KEYS = Object.freeze({
 			subStyleBgColor: '#000000',
 			subStyleBottomOffset: 10,
 			subStyleTextShadow: true,
+			subStyleKeepCreatorStyles: true,
 			aiVideoSummary: false,
 			aiSummaryEndpoint: 'https://api.openai.com/v1/chat/completions',
 			aiSummaryModel: '',
@@ -5173,7 +5180,8 @@ const STORAGE_KEYS = Object.freeze({
 				cues: transcript.segments.map(segment => ({
 					start: Math.max(0, Number(segment.startMs) || 0) / 1000,
 					end: Number.isFinite(Number(segment.endMs)) ? Number(segment.endMs) / 1000 : null,
-					text: String(segment.text || '')
+					text: String(segment.text || ''),
+					...(Array.isArray(segment.words) && segment.words.length ? { words: segment.words } : {})
 				})),
 				source: transcript.provenance?.source === 'dom-panel' ? 'panel' : 'api',
 				track: transcript.track || (transcript.provenance?.source === 'dom-panel' ? null : track),
@@ -7804,6 +7812,20 @@ const STORAGE_KEYS = Object.freeze({
 				destroy() {}
 			}
 		]),
+		...(globalThis.YTKitFeatures?.youtubeKeys?.createYouTubeKeysFeatures?.({
+			publishBridgeAttribute,
+			clearBridgeAttribute,
+			getSettings: () => appState.settings,
+			t
+		}) || [{
+			id: 'youtubeKeysOff',
+			name: t('feature_youtubeKeysOff_name', 'Turn Off YouTube\u2019s Keys'),
+			group: 'Video Player',
+			icon: 'sliders',
+			_moduleUnavailable: true,
+			init() { DebugManager.log('YouTubeKeys', 'Feature module unavailable'); },
+			destroy() {}
+		}]),
 		cssFeature('hideMerchShelf', 'Hide Merch Shelf', 'Remove merchandise promotions below videos', 'Watch Page', 'shopping-bag',
 			'ytd-merch-shelf-renderer'),
 		cssFeature('hideAskAi', t('feature_hideAskAi_name', 'Hide Ask AI'), t('feature_hideAskAi_desc', 'Remove Ask buttons, panels, and search suggestions, on Shorts too'), 'Watch Page', 'bot-off',
@@ -11061,7 +11083,8 @@ const STORAGE_KEYS = Object.freeze({
 				}
 			},
 			_drawCaptionsOntoCanvas(ctx, canvas) {
-				const captionEls = Array.from(document.querySelectorAll('.ytp-caption-segment, .caption-visual-line'));
+				let captionEls = Array.from(document.querySelectorAll('#movie_player .caption-visual-line'));
+				if (!captionEls.length) captionEls = Array.from(document.querySelectorAll('#movie_player .ytp-caption-segment'));
 				if (!captionEls.length) return;
 				const lines = captionEls.map(el => (el.textContent || '').trim()).filter(Boolean);
 				if (!lines.length) return;
@@ -23715,13 +23738,19 @@ const STORAGE_KEYS = Object.freeze({
 					const bgRgba = `rgba(${br}, ${bg}, ${bb}, ${bgOp})`;
 					const bot = s.subStyleBottomOffset ?? 10;
 					const shadow = s.subStyleTextShadow !== false ? '2px 2px 4px rgba(0,0,0,0.9)' : 'none';
-					css = `.ytp-caption-segment{font-size:${sizePct}%!important;color:${s.subStyleColor || '#ffffff'}!important;background:${bgRgba}!important;${fam ? `font-family: ${fam} !important;` : ''} text-shadow:${shadow}!important;padding:2px 6px!important}.caption-window,.ytp-caption-window-container{bottom:${bot}%!important}`;
+					const keep = s.subStyleKeepCreatorStyles !== false ? 'html:not([data-ytkit-creator-captions]) ' : '';
+					css = `.ytp-caption-segment{font-size:${sizePct}%!important;${fam ? `font-family: ${fam} !important;` : ''} padding:2px 6px!important}${keep}.ytp-caption-segment{color:${s.subStyleColor || '#ffffff'}!important;background:${bgRgba}!important;text-shadow:${shadow}!important}${keep}.caption-window,${keep}.ytp-caption-window-container{bottom:${bot}%!important}`;
 				}
 				if (this._styleEl) this._styleEl.textContent = css;
 				else this._styleEl = injectStyle(css, this.id, true);
+				this._creatorCaptions ||= globalThis.YTKitFeatures?.subtitles?.createCreatorCaptionWatcher?.({
+					document, getVideoId, publishBridgeAttribute, clearBridgeAttribute, addNavigateRule, removeNavigateRule
+				}) || null;
+				if (s.subStyleKeepCreatorStyles !== false) this._creatorCaptions?.start();
+				else this._creatorCaptions?.stop();
 			},
 			init() { this._apply(); },
-			destroy() { this._styleEl?.remove(); this._styleEl = null; }
+			destroy() { this._styleEl?.remove(); this._styleEl = null; this._creatorCaptions?.stop(); }
 		},
 		{
 			id: 'subStyleFontSize',
@@ -23840,8 +23869,19 @@ const STORAGE_KEYS = Object.freeze({
 			icon: 'sun',
 			isSubFeature: true,
 			parentId: 'subtitleStyling',
-			init() {},
-			destroy() {}
+			init() { if (getFeatureById(this.parentId)?._initialized) getFeatureById(this.parentId)._apply(); },
+			destroy() { if (getFeatureById(this.parentId)?._initialized) getFeatureById(this.parentId)._apply(); }
+		},
+		{
+			id: 'subStyleKeepCreatorStyles',
+			name: t('feature_subStyleKeepCreatorStyles_name', 'Keep Creator Caption Styles'),
+			description: t('feature_subStyleKeepCreatorStyles_desc', 'Leave colors and placement alone on captions their creator styled, like color-coded speakers or lines moved off on-screen text'),
+			group: 'Video Player',
+			icon: 'palette',
+			isSubFeature: true,
+			parentId: 'subtitleStyling',
+			init() { if (getFeatureById(this.parentId)?._initialized) getFeatureById(this.parentId)._apply(); },
+			destroy() { if (getFeatureById(this.parentId)?._initialized) getFeatureById(this.parentId)._apply(); }
 		},
 		{
 			id: 'dualLanguageSubtitles',
@@ -23868,6 +23908,12 @@ const STORAGE_KEYS = Object.freeze({
 					getPlayerResponseGlobal: () => (typeof _rw !== 'undefined' && _rw
 						? _rw.ytInitialPlayerResponse
 						: null),
+					getCaptionTracks: async (videoId, { signal } = {}) => {
+						const listed = await TranscriptService._getCaptionTracks(videoId, { signal });
+						return Array.isArray(listed?.tracks) ? listed.tracks : [];
+					},
+					publishBridgeAttribute,
+					clearBridgeAttribute,
 					extensionFetchJson,
 					fetchCaptionTrack: (track, tracks, options) => fetchTranscriptWithFallback(tracks, track, {
 						signal: options?.signal,
@@ -23912,6 +23958,66 @@ const STORAGE_KEYS = Object.freeze({
 			},
 			destroy() {}
 		},
+		...(globalThis.YTKitFeatures?.subtitles?.createCaptionStudyFeatures?.({
+			appState,
+			pages: [PageTypes.WATCH],
+			addNavigateRule,
+			removeNavigateRule,
+			getVideoId,
+			getMainVideoElement,
+			getCaptionOffset: () => globalThis.YTKitFeatures?.captionTiming?.offsetSeconds?.() || 0,
+			getCaptionTracks: async (videoId, { signal } = {}) => {
+				const listed = await TranscriptService._getCaptionTracks(videoId, { signal });
+				return Array.isArray(listed?.tracks) ? listed.tracks : [];
+			},
+			fetchCaptionTrack: (track, tracks, options) => fetchTranscriptWithFallback(tracks, track, {
+				signal: options?.signal,
+				strictTrack: true,
+				allowDomFallback: false
+			}),
+			publishBridgeAttribute,
+			clearBridgeAttribute,
+			t
+		}) || [{
+			id: 'captionStudyMode',
+			name: t('feature_captionStudyMode_name', 'Caption Study Mode'),
+			group: 'Video Player',
+			icon: 'graduation-cap',
+			_moduleUnavailable: true,
+			init() {},
+			destroy() {}
+		}]),
+		...(globalThis.YTKitFeatures?.studyCards?.createStudyCardsFeatures?.({
+			pages: [PageTypes.WATCH],
+			addNavigateRule,
+			removeNavigateRule,
+			getVideoId,
+			getMainVideoElement,
+			getVideoTitle: () => document.querySelector('h1.ytd-watch-metadata yt-formatted-string, #title h1')?.textContent?.trim() || '',
+			getSettings: () => appState.settings,
+			getCards: () => StorageManager.get('ytkit-study-cards', []),
+			setCards: (cards) => {
+				const write = StorageManager.setSync('ytkit-study-cards', cards);
+				if (write?.then) write.then((result) => {
+					if (!result || result.ok !== false) return;
+					DiagnosticLog?.record('studyCards.store', result.error?.message || 'save failed');
+					showToast(t('studyCardSaveFailed', 'The card couldn\'t be saved. Browser storage may be full.'), '#ef4444', { tone: 'error' });
+				});
+				return true;
+			},
+			exportFile: handleFileExport,
+			showToast,
+			isExtension: hasExtensionContext(),
+			t
+		}) || [{
+			id: 'captionStudyCards',
+			name: t('feature_captionStudyCards_name', 'Study Cards from Captions'),
+			group: 'Video Player',
+			icon: 'book-open',
+			_moduleUnavailable: true,
+			init() {},
+			destroy() {}
+		}]),
 		{
 			id: 'aiVideoSummary',
 			name: t('feature_aiVideoSummary_name', 'AI Video Summary'),

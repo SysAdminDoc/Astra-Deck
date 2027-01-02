@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.122.0
+// @version      4.123.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -4401,7 +4401,55 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 			? '2px 2px 4px rgba(0,0,0,0.9)'
 			: 'none';
 		const colorHex = normaliseHex(s.subStyleColor, '#ffffff') || '#ffffff';
-		return `.ytp-caption-segment{font-size:${sizePct}%!important;color:${colorHex}!important;background:${bgRgba}!important;${fam ? `font-family: ${fam} !important;` : ''} text-shadow:${shadow}!important;padding:2px 6px!important}.caption-window,.ytp-caption-window-container{bottom:${bottom}%!important}`;
+		const keep = s.subStyleKeepCreatorStyles !== false ? `html:not([${CREATOR_CAPTIONS_ATTR}]) ` : '';
+		return `.ytp-caption-segment{font-size:${sizePct}%!important;${fam ? `font-family: ${fam} !important;` : ''} padding:2px 6px!important}${keep}.ytp-caption-segment{color:${colorHex}!important;background:${bgRgba}!important;text-shadow:${shadow}!important}${keep}.caption-window,${keep}.ytp-caption-window-container{bottom:${bottom}%!important}`;
+	}
+	const WATCH_CAPTION_STYLES_ATTR = 'data-ytkit-watch-caption-styles';
+	const CAPTION_STYLED_ATTR = 'data-ytkit-caption-styled';
+	const CREATOR_CAPTIONS_ATTR = 'data-ytkit-creator-captions';
+	function createCreatorCaptionWatcher(options = {}) {
+		const doc = options.document || (typeof document !== 'undefined' ? document : null);
+		const getVideoId = typeof options.getVideoId === 'function' ? options.getVideoId : () => '';
+		const publish = typeof options.publishBridgeAttribute === 'function' ? options.publishBridgeAttribute : () => {};
+		const clear = typeof options.clearBridgeAttribute === 'function' ? options.clearBridgeAttribute : () => {};
+		const addNavigateRule = typeof options.addNavigateRule === 'function' ? options.addNavigateRule : () => {};
+		const removeNavigateRule = typeof options.removeNavigateRule === 'function' ? options.removeNavigateRule : () => {};
+		const Observer = options.MutationObserver
+			|| (typeof MutationObserver !== 'undefined' ? MutationObserver : null);
+		let observer = null;
+		let running = false;
+		const root = () => doc?.documentElement || null;
+		const update = () => {
+			const html = root();
+			if (!running || !html) return;
+			const videoId = String(getVideoId() || '');
+			const styled = Boolean(videoId) && html.getAttribute?.(CAPTION_STYLED_ATTR) === `${videoId}|yes`;
+			if (styled) html.setAttribute?.(CREATOR_CAPTIONS_ATTR, '');
+			else html.removeAttribute?.(CREATOR_CAPTIONS_ATTR);
+		};
+		return {
+			start() {
+				if (running || !root()) return;
+				running = true;
+				if (Observer) {
+					observer = new Observer(update);
+					observer.observe(root(), { attributes: true, attributeFilter: [CAPTION_STYLED_ATTR] });
+				}
+				addNavigateRule('subtitleStylingCreatorCaptions', update);
+				publish(WATCH_CAPTION_STYLES_ATTR, 'on');
+				update();
+			},
+			update,
+			stop() {
+				if (!running) return;
+				running = false;
+				observer?.disconnect?.();
+				observer = null;
+				removeNavigateRule('subtitleStylingCreatorCaptions');
+				clear(WATCH_CAPTION_STYLES_ATTR);
+				root()?.removeAttribute?.(CREATOR_CAPTIONS_ATTR);
+			}
+		};
 	}
 	function normaliseLanguageCode(value) {
 		return String(value || '')
@@ -4565,6 +4613,24 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 			|| track?.languageCode;
 		return String(label || '').trim();
 	}
+	const WANT_CAPTION_TRACK_ATTR = 'data-ytkit-want-caption-track';
+	const CAPTION_TRACK_ATTR = 'data-ytkit-caption-track';
+	const DUAL_SELECTABLE_ATTR = 'data-ytkit-dual-selectable';
+	const captionTrackWanters = new Set();
+	function wantCaptionTrack(owner, publish) {
+		captionTrackWanters.add(owner);
+		publish(WANT_CAPTION_TRACK_ATTR, 'on');
+	}
+	function releaseCaptionTrack(owner, clear) {
+		captionTrackWanters.delete(owner);
+		if (captionTrackWanters.size === 0) clear(WANT_CAPTION_TRACK_ATTR);
+	}
+	function publishedCaptionLanguage(doc, videoId) {
+		const published = String(doc?.documentElement?.getAttribute?.(CAPTION_TRACK_ATTR) || '');
+		const split = published.indexOf('|');
+		const current = String(videoId || '');
+		return split > 0 && current && published.slice(0, split) === current ? published.slice(split + 1) : '';
+	}
 	function createDualLanguageSubtitlesRuntime(options = {}) {
 		const doc = options.document || (typeof document !== 'undefined' ? document : null);
 		const win = options.window || (typeof window !== 'undefined' ? window : null);
@@ -4590,6 +4656,15 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 		const getPlayerResponseGlobal = typeof options.getPlayerResponseGlobal === 'function'
 			? options.getPlayerResponseGlobal
 			: () => null;
+		const getCaptionTracks = typeof options.getCaptionTracks === 'function'
+			? options.getCaptionTracks
+			: null;
+		const publishBridgeAttribute = typeof options.publishBridgeAttribute === 'function'
+			? options.publishBridgeAttribute
+			: () => {};
+		const clearBridgeAttribute = typeof options.clearBridgeAttribute === 'function'
+			? options.clearBridgeAttribute
+			: () => {};
 		const extensionFetchJson = typeof options.extensionFetchJson === 'function'
 			? options.extensionFetchJson
 			: null;
@@ -4627,6 +4702,7 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 			_started: false,
 			_styleEl: null,
 			_overlay: null,
+			_textEl: null,
 			_video: null,
 			_timeHandler: null,
 			_resizeHandler: null,
@@ -4650,7 +4726,7 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 					if (code) return String(code).replace(/^\.?a?\./, '');
 				} catch (_) {
 				}
-				return '';
+				return publishedCaptionLanguage(doc, getVideoId?.());
 			},
 			_primaryLanguage() {
 				const preferred = this._settings().transcriptPreferredLanguage;
@@ -4686,6 +4762,7 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 			_removeOverlay() {
 				this._overlay?.remove?.();
 				this._overlay = null;
+				this._textEl = null;
 				this._lastCueKey = '';
 			},
 			_detachVideo() {
@@ -4752,7 +4829,7 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				const cueKey = cue ? `${cue.start}|${cue.end}|${cue.text}` : '';
 				if (cueKey !== this._lastCueKey) {
 					this._lastCueKey = cueKey;
-					this._overlay.textContent = cue?.text || '';
+					(this._textEl || this._overlay).textContent = cue?.text || '';
 					this._overlay.hidden = !cue;
 				}
 				if (cue) this._positionOverlay();
@@ -4770,8 +4847,18 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				overlay.setAttribute('aria-label', t('dualSubtitleTrackAria', 'Secondary subtitles'));
 				const language = getCaptionTrackLanguage(track);
 				if (language) overlay.dataset.language = language;
+				const text = doc.createElement('span');
+				text.className = 'ytkit-dual-subtitles-text';
+				const keepFromPlayer = (event) => {
+					if (doc.documentElement?.hasAttribute?.(DUAL_SELECTABLE_ATTR)) event.stopPropagation?.();
+				};
+				for (const type of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick']) {
+					text.addEventListener?.(type, keepFromPlayer);
+				}
+				overlay.appendChild(text);
 				player.appendChild(overlay);
 				this._overlay = overlay;
+				this._textEl = text;
 				this._positionOverlay();
 				return true;
 			},
@@ -4782,11 +4869,25 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				this._loadController = controller;
 				const token = ++this._loadToken;
 				const videoId = String(getVideoId?.() || '');
-				const tracks = this._captionTracks();
+				let tracks = this._captionTracks();
+				let listed = false;
+				if ((!Array.isArray(tracks) || tracks.length === 0) && getCaptionTracks && videoId) {
+					try {
+						tracks = await getCaptionTracks(videoId, { signal: controller.signal });
+						listed = Array.isArray(tracks);
+					} catch (_) {
+						tracks = [];
+					}
+					if (!this._started || token !== this._loadToken || controller.signal.aborted
+						|| String(getVideoId?.() || '') !== videoId) {
+						if (this._loadController === controller) this._loadController = null;
+						return;
+					}
+				}
 				if (!Array.isArray(tracks) || tracks.length === 0) {
 					if (this._loadController === controller) this._loadController = null;
 					this._removeOverlay();
-					if (this._retryCount < 6) {
+					if (!listed && this._retryCount < 6) {
 						this._retryCount += 1;
 						this._scheduleLoad(700);
 					}
@@ -4851,12 +4952,13 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 			},
 			_ensureStyles() {
 				if (this._styleEl || typeof injectStyle !== 'function') return;
-				this._styleEl = injectStyle(`#movie_player .ytkit-dual-subtitles-layer{position:absolute;left:50%;bottom:8%;z-index:4;width:min(90%,960px);box-sizing:border-box;padding:4px 12px;transform:translateX(-50%);color:#f8fafc;background:rgba(0,0,0,.72);border-radius:4px;font:600 clamp(14px,2.1vw,26px)/1.28 Roboto,Arial,sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.95);unicode-bidi:plaintext;pointer-events:none;user-select:none}#movie_player .ytkit-dual-subtitles-layer[hidden]{display:none!important}html:not([dark]) #movie_player .ytkit-dual-subtitles-layer{color:#111827;background:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(255,255,255,.85)}@media (forced-colors:active){#movie_player .ytkit-dual-subtitles-layer{color:CanvasText;background:Canvas;border:1px solid CanvasText;text-shadow:none}}`, 'dualLanguageSubtitles', true);
+				this._styleEl = injectStyle(`#movie_player .ytkit-dual-subtitles-layer{position:absolute;left:50%;bottom:8%;z-index:4;width:min(90%,960px);box-sizing:border-box;padding:4px 12px;transform:translateX(-50%);color:#f8fafc;background:rgba(0,0,0,.72);border-radius:4px;font:600 clamp(14px,2.1vw,26px)/1.28 Roboto,Arial,sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.95);unicode-bidi:plaintext;pointer-events:none;user-select:none}#movie_player .ytkit-dual-subtitles-layer[hidden]{display:none!important}html[${DUAL_SELECTABLE_ATTR}] #movie_player .ytkit-dual-subtitles-text{pointer-events:auto;-webkit-user-select:text;user-select:text;cursor:text}html:not([dark]) #movie_player .ytkit-dual-subtitles-layer{color:#111827;background:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(255,255,255,.85)}@media (forced-colors:active){#movie_player .ytkit-dual-subtitles-layer{color:CanvasText;background:Canvas;border:1px solid CanvasText;text-shadow:none}}`, 'dualLanguageSubtitles', true);
 			},
 			init() {
 				if (this._started || !doc) return;
 				this._started = true;
 				this._ensureStyles();
+				wantCaptionTrack(this.id, publishBridgeAttribute);
 				this._navRule = () => this._resetForNavigation();
 				addNavigateRule(this.id, this._navRule);
 				if (!this._loadTimer) this._resetForNavigation();
@@ -4870,6 +4972,7 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				this._loadTimer = null;
 				removeNavigateRule(this.id);
 				this._navRule = null;
+				releaseCaptionTrack(this.id, clearBridgeAttribute);
 				this._removeOverlay();
 				this._detachVideo();
 				this._cues = [];
@@ -4877,6 +4980,440 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 				this._styleEl = null;
 			}
 		};
+	}
+	const STUDY_PHRASE_GAP = 0.9;
+	const STUDY_LONG_PHRASE = 8;
+	const STUDY_SHORT_GAP = 0.45;
+	const STUDY_TAIL = 1.2;
+	const STUDY_LEAD = 0.15;
+	const STUDY_MIN_LINE = 0.5;
+	const STUDY_EARLY = 0.03;
+	const STUDY_LATE = 0.35;
+	const STUDY_EVENTS = Object.freeze(['play', 'playing', 'pause', 'waiting', 'seeking', 'seeked',
+		'ratechange', 'timeupdate', 'emptied', 'ended', 'loadedmetadata']);
+	function isNonSpeechCue(text) {
+		const value = String(text || '').trim();
+		if (!value) return true;
+		if (/^[[(][^\])]*[\])]$/.test(value)) return true;
+		return !/[\p{L}\p{N}]/u.test(value);
+	}
+	function studyLinesFromWords(cues) {
+		const words = [];
+		for (const cue of cues) {
+			const own = Array.isArray(cue.words) ? cue.words : null;
+			if (own && own.length) {
+				for (const word of own) {
+					const start = Number(word?.start);
+					const text = String(word?.text || '').trim();
+					if (Number.isFinite(start) && text) words.push({ start, text });
+				}
+			} else {
+				words.push({ start: Number(cue.start), text: String(cue.text).trim() });
+			}
+		}
+		words.sort((left, right) => left.start - right.start);
+		const lines = [];
+		let first = 0;
+		for (let index = 0; index < words.length; index += 1) {
+			const next = words[index + 1];
+			const gap = next ? next.start - words[index].start : Infinity;
+			const long = next && next.start - words[first].start >= STUDY_LONG_PHRASE;
+			if (gap < STUDY_PHRASE_GAP && !(long && gap >= STUDY_SHORT_GAP)) continue;
+			const lastStart = words[index].start;
+			lines.push({
+				start: words[first].start,
+				pauseAt: next ? Math.min(next.start - STUDY_LEAD, lastStart + STUDY_TAIL) : lastStart + STUDY_TAIL,
+				text: words.slice(first, index + 1).map((word) => word.text).join(' ')
+			});
+			first = index + 1;
+		}
+		return lines;
+	}
+	function studyLinesFromCues(cues) {
+		const lines = [];
+		for (let index = 0; index < cues.length; index += 1) {
+			const cue = cues[index];
+			const start = Number(cue.start);
+			const end = cue.end == null ? NaN : Number(cue.end);
+			const nextStart = Number(cues[index + 1]?.start);
+			let pauseAt = Number.isFinite(end) && end > start ? end : NaN;
+			if (Number.isFinite(nextStart) && nextStart > start && !(pauseAt <= nextStart)) pauseAt = nextStart;
+			if (!Number.isFinite(pauseAt)) continue;
+			lines.push({ start, pauseAt, text: String(cue.text).trim() });
+		}
+		const merged = [];
+		for (const line of lines) {
+			const last = merged[merged.length - 1];
+			const together = last && line.start <= last.start + 0.01;
+			const tooShort = last && last.pauseAt - last.start < STUDY_MIN_LINE && line.start - last.pauseAt < 0.3;
+			if (together || tooShort) {
+				last.pauseAt = Math.max(last.pauseAt, line.pauseAt);
+				last.text = `${last.text} ${line.text}`;
+			} else {
+				merged.push({ ...line });
+			}
+		}
+		return merged;
+	}
+	function buildStudyLines(cues) {
+		const list = (Array.isArray(cues) ? cues : [])
+			.filter((cue) => cue && Number.isFinite(Number(cue.start)) && !isNonSpeechCue(cue.text))
+			.sort((left, right) => Number(left.start) - Number(right.start));
+		if (list.length === 0) return [];
+		const timed = list.some((cue) => Array.isArray(cue.words) && cue.words.length > 0);
+		return (timed ? studyLinesFromWords(list) : studyLinesFromCues(list))
+			.filter((line) => line.pauseAt > line.start);
+	}
+	function createCaptionStudyController(port = {}) {
+		const media = port.media;
+		const setTimer = typeof port.setTimeout === 'function' ? port.setTimeout : (fn, ms) => setTimeout(fn, ms);
+		const clearTimer = typeof port.clearTimeout === 'function' ? port.clearTimeout : (id) => clearTimeout(id);
+		const isSuspended = typeof port.isSuspended === 'function' ? port.isSuspended : () => false;
+		const getOffset = typeof port.getOffset === 'function' ? port.getOffset : () => 0;
+		let lines = [];
+		let next = 0;
+		let last = -1;
+		let replaying = -1;
+		let timer = null;
+		let generation = 0;
+		let wasSuspended = false;
+		const offset = () => Number(getOffset()) || 0;
+		const now = () => Number(media.time()) - offset();
+		function cancel() {
+			generation += 1;
+			if (timer != null) clearTimer(timer);
+			timer = null;
+		}
+		function firstAfter(time) {
+			let low = 0;
+			let high = lines.length;
+			while (low < high) {
+				const middle = (low + high) >> 1;
+				if (lines[middle].pauseAt > time + STUDY_EARLY) high = middle;
+				else low = middle + 1;
+			}
+			return low;
+		}
+		function rebase() { next = firstAfter(now()); }
+		function arm() {
+			cancel();
+			if (lines.length === 0) return;
+			if (isSuspended()) { wasSuspended = true; return; }
+			if (wasSuspended) { wasSuspended = false; rebase(); }
+			if (media.paused()) return;
+			const rate = Number(media.rate());
+			if (!(rate > 0)) return;
+			const line = lines[next];
+			if (!line) return;
+			const remaining = line.pauseAt - now();
+			if (remaining <= STUDY_EARLY) {
+				if (remaining < -STUDY_LATE) {
+					rebase();
+					arm();
+					return;
+				}
+				last = next;
+				next += 1;
+				media.pause();
+				return;
+			}
+			const ms = (remaining * 1000) / rate;
+			const mine = generation;
+			timer = setTimer(() => {
+				if (mine !== generation) return;
+				timer = null;
+				arm();
+			}, ms > 120 ? ms - 60 : Math.max(8, ms));
+		}
+		return {
+			setLines(value) {
+				lines = Array.isArray(value) ? value : [];
+				last = -1;
+				replaying = -1;
+				rebase();
+				arm();
+			},
+			handle(type) {
+				if (type === 'pause' || type === 'waiting' || type === 'seeking' || type === 'emptied' || type === 'ended') {
+					cancel();
+					return;
+				}
+				if (type === 'seeked') {
+					rebase();
+					const target = lines[replaying];
+					if (target && Math.abs(now() - target.start) < 0.5) next = replaying;
+					replaying = -1;
+				}
+				arm();
+			},
+			replay() {
+				if (lines.length === 0) return false;
+				const time = now();
+				let index = -1;
+				const paused = lines[last];
+				if (paused && media.paused() && time >= paused.start && time <= paused.pauseAt + 1) {
+					index = last;
+				} else {
+					const upcoming = firstAfter(time);
+					index = lines[upcoming] && lines[upcoming].start <= time ? upcoming : upcoming - 1;
+				}
+				if (index < 0) return false;
+				cancel();
+				next = index;
+				replaying = index;
+				media.seek(Math.max(0, lines[index].start + offset()));
+				media.play();
+				return true;
+			},
+			state() { return { next, last, lines: lines.length, armed: timer != null }; },
+			destroy() {
+				cancel();
+				lines = [];
+				next = 0;
+				last = -1;
+			}
+		};
+	}
+	const SVG_NS = 'http://www.w3.org/2000/svg';
+	function createCaptionStudyRuntime(options = {}) {
+		const doc = options.document || (typeof document !== 'undefined' ? document : null);
+		const win = options.window || (typeof window !== 'undefined' ? window : null);
+		const appState = options.appState || { settings: {} };
+		const noop = () => {};
+		const addNavigateRule = typeof options.addNavigateRule === 'function' ? options.addNavigateRule : noop;
+		const removeNavigateRule = typeof options.removeNavigateRule === 'function' ? options.removeNavigateRule : noop;
+		const getVideoId = typeof options.getVideoId === 'function' ? options.getVideoId : () => '';
+		const getMainVideoElement = typeof options.getMainVideoElement === 'function'
+			? options.getMainVideoElement
+			: () => doc?.querySelector?.('#movie_player video') || null;
+		const getCaptionOffset = typeof options.getCaptionOffset === 'function' ? options.getCaptionOffset : () => 0;
+		const getCaptionTracks = typeof options.getCaptionTracks === 'function' ? options.getCaptionTracks : async () => [];
+		const fetchCaptionTrack = typeof options.fetchCaptionTrack === 'function' ? options.fetchCaptionTrack : async () => null;
+		const publishBridgeAttribute = typeof options.publishBridgeAttribute === 'function' ? options.publishBridgeAttribute : noop;
+		const clearBridgeAttribute = typeof options.clearBridgeAttribute === 'function' ? options.clearBridgeAttribute : noop;
+		const setTimer = typeof options.setTimeout === 'function' ? options.setTimeout : (fn, delay) => setTimeout(fn, delay);
+		const clearTimer = typeof options.clearTimeout === 'function' ? options.clearTimeout : (id) => clearTimeout(id);
+		const t = (key, fallback) => {
+			try {
+				return (typeof options.t === 'function' && options.t(key, fallback)) || fallback;
+			} catch (_) {
+				return fallback;
+			}
+		};
+		const runtime = {
+			id: 'captionStudyMode',
+			_started: false,
+			_video: null,
+			_handler: null,
+			_controller: null,
+			_loadController: null,
+			_loadToken: 0,
+			_language: '',
+			_button: null,
+			_injectTimer: null,
+			_injectTries: 0,
+			_player() { return doc?.querySelector?.('#movie_player') || null; },
+			_suspended() {
+				const player = this._player();
+				if (player?.classList?.contains?.('ad-showing') || player?.classList?.contains?.('ad-interrupting')) return true;
+				return this._video?.duration === Infinity;
+			},
+			_attach() {
+				let video = null;
+				try { video = getMainVideoElement(); } catch (_) { video = null; }
+				if (!video?.addEventListener) return false;
+				if (video === this._video) return true;
+				this._detach();
+				this._video = video;
+				this._handler = (event) => {
+					if (event?.type === 'play') this._checkLanguage();
+					this._controller?.handle(event?.type);
+				};
+				for (const type of STUDY_EVENTS) video.addEventListener(type, this._handler);
+				return true;
+			},
+			_detach() {
+				if (this._video && this._handler) {
+					for (const type of STUDY_EVENTS) this._video.removeEventListener?.(type, this._handler);
+				}
+				this._video = null;
+				this._handler = null;
+			},
+			_checkLanguage() {
+				const language = publishedCaptionLanguage(doc, getVideoId());
+				if (language && this._language && !languageCodesMatch(language, this._language)) this._load();
+			},
+			_pickTrack(tracks) {
+				const preferred = appState?.settings?.transcriptPreferredLanguage;
+				const language = publishedCaptionLanguage(doc, getVideoId())
+					|| (preferred && preferred !== 'auto' ? preferred : '')
+					|| win?.navigator?.language
+					|| '';
+				const track = pickPreferredCaptionTrack(tracks, language)
+					|| tracks.find((item) => item && !isAutoGeneratedCaptionTrack(item))
+					|| tracks[0]
+					|| null;
+				return { track, language: getCaptionTrackLanguage(track) || language };
+			},
+			async _load() {
+				if (!this._started) return;
+				this._loadController?.abort();
+				const controller = new AbortController();
+				this._loadController = controller;
+				const token = ++this._loadToken;
+				const videoId = String(getVideoId() || '');
+				const stale = () => !this._started || token !== this._loadToken || controller.signal.aborted
+					|| String(getVideoId() || '') !== videoId;
+				this._controller?.setLines([]);
+				if (!videoId || !this._attach()) return;
+				let lines = [];
+				try {
+					const tracks = await getCaptionTracks(videoId, { signal: controller.signal });
+					if (stale()) return;
+					const { track, language } = this._pickTrack(Array.isArray(tracks) ? tracks : []);
+					if (!track) return;
+					const result = await fetchCaptionTrack(track, tracks, { signal: controller.signal });
+					if (stale()) return;
+					lines = buildStudyLines(result?.cues);
+					this._language = language;
+				} catch (_) {
+					lines = [];
+				}
+				if (stale()) return;
+				if (this._loadController === controller) this._loadController = null;
+				this._attach();
+				this._controller?.setLines(lines);
+				this._injectButton();
+			},
+			_injectButton() {
+				if (!this._started || !doc?.createElement) return;
+				const raw = doc.querySelector?.('#movie_player .ytp-right-controls');
+				const controls = raw && !raw.closest?.('ytd-video-preview, #inline-preview-player') ? raw : null;
+				if (!controls) {
+					if (this._injectTries < 5 && !this._injectTimer) {
+						this._injectTries += 1;
+						this._injectTimer = setTimer(() => {
+							this._injectTimer = null;
+							this._injectButton();
+						}, 1000);
+					}
+					return;
+				}
+				this._injectTries = 0;
+				if (this._button && controls.contains?.(this._button)) return;
+				this._button?.remove?.();
+				const button = doc.createElement('button');
+				button.type = 'button';
+				button.className = 'ytp-button ytkit-player-btn ytkit-study-replay';
+				const label = t('captionStudyReplay', 'Replay line');
+				button.title = label;
+				button.setAttribute('aria-label', label);
+				if (typeof doc.createElementNS === 'function') {
+					const svg = doc.createElementNS(SVG_NS, 'svg');
+					svg.setAttribute('viewBox', '0 0 24 24');
+					svg.setAttribute('width', '20');
+					svg.setAttribute('height', '20');
+					svg.setAttribute('aria-hidden', 'true');
+					const path = doc.createElementNS(SVG_NS, 'path');
+					path.setAttribute('fill', 'currentColor');
+					path.setAttribute('d', 'M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z');
+					svg.appendChild(path);
+					button.appendChild(svg);
+				}
+				button.addEventListener('click', (event) => {
+					this._controller?.replay();
+					if (event?.detail > 0) button.blur?.();
+				});
+				button.addEventListener('keydown', (event) => {
+					if (event?.key === ' ' || event?.key === 'Enter') event.stopPropagation?.();
+				});
+				controls.insertBefore(button, controls.firstChild);
+				this._button = button;
+			},
+			_reset() {
+				this._loadController?.abort();
+				this._loadController = null;
+				this._loadToken += 1;
+				this._language = '';
+				this._controller?.setLines([]);
+				this._detach();
+				this._load();
+			},
+			init() {
+				if (this._started || !doc) return;
+				this._started = true;
+				this._controller = createCaptionStudyController({
+					media: {
+						time: () => Number(this._video?.currentTime) || 0,
+						rate: () => Number(this._video?.playbackRate) || 0,
+						paused: () => this._video?.paused !== false,
+						pause: () => this._video?.pause?.(),
+						play: () => {
+							const started = this._video?.play?.();
+							started?.catch?.(() => {});
+						},
+						seek: (seconds) => { if (this._video) this._video.currentTime = seconds; }
+					},
+					isSuspended: () => this._suspended(),
+					getOffset: getCaptionOffset,
+					setTimeout: setTimer,
+					clearTimeout: clearTimer
+				});
+				wantCaptionTrack(this.id, publishBridgeAttribute);
+				addNavigateRule(this.id, () => this._reset());
+				this._reset();
+			},
+			destroy() {
+				this._started = false;
+				this._loadController?.abort();
+				this._loadController = null;
+				this._loadToken += 1;
+				if (this._injectTimer) clearTimer(this._injectTimer);
+				this._injectTimer = null;
+				removeNavigateRule(this.id);
+				releaseCaptionTrack(this.id, clearBridgeAttribute);
+				this._controller?.destroy();
+				this._controller = null;
+				this._detach();
+				this._button?.remove?.();
+				this._button = null;
+			}
+		};
+		return runtime;
+	}
+	function createCaptionStudyFeatures(deps = {}) {
+		const t = typeof deps.t === 'function' ? deps.t : (_key, fallback) => fallback;
+		const doc = deps.document || (typeof document !== 'undefined' ? document : null);
+		return [
+			{
+				id: 'dualSubtitleSelectable',
+				name: t('feature_dualSubtitleSelectable_name', 'Selectable Second Subtitles'),
+				description: t('feature_dualSubtitleSelectable_desc', 'Lets you select the second subtitle line, so a popup dictionary like Yomitan can read it. Clicks anywhere else on the video still reach the player.'),
+				group: 'Video Player',
+				icon: 'type',
+				isSubFeature: true,
+				parentId: 'dualLanguageSubtitles',
+				init() { doc?.documentElement?.setAttribute?.(DUAL_SELECTABLE_ATTR, ''); },
+				destroy() { doc?.documentElement?.removeAttribute?.(DUAL_SELECTABLE_ATTR); }
+			},
+			{
+				id: 'captionStudyMode',
+				name: t('feature_captionStudyMode_name', 'Caption Study Mode'),
+				description: t('feature_captionStudyMode_desc', 'Pauses the video at the end of each caption line so you can read it or say it back, and adds a Replay line button to the player controls. It follows the captions on screen, or your transcript language when captions are off.'),
+				group: 'Video Player',
+				icon: 'graduation-cap',
+				pages: deps.pages,
+				_runtime: null,
+				init() {
+					this._runtime = createCaptionStudyRuntime({ ...deps, t });
+					this._runtime.init();
+				},
+				destroy() {
+					this._runtime?.destroy();
+					this._runtime = null;
+				}
+			}
+		];
 	}
 	const featureSpec = Object.freeze({
 		id: 'subtitleStyling',
@@ -4901,7 +5438,13 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 		parsePreferredLanguageList,
 		pickPreferredCaptionTrack,
 		pickSecondaryCaptionTrack,
-		createDualLanguageSubtitlesRuntime
+		createDualLanguageSubtitlesRuntime,
+		createCreatorCaptionWatcher,
+		buildStudyLines,
+		createCaptionStudyController,
+		createCaptionStudyRuntime,
+		createCaptionStudyFeatures,
+		isNonSpeechCue
 	});
 	try {
 		if (globalThis.YTKitCore && typeof globalThis.YTKitCore.getLifecycle === 'function') {
@@ -4924,7 +5467,13 @@ __astraDeckRegistry["features/subtitles/index.js"] = function (globalThis, self,
 			parsePreferredLanguageList,
 			pickPreferredCaptionTrack,
 			pickSecondaryCaptionTrack,
-			createDualLanguageSubtitlesRuntime
+			createDualLanguageSubtitlesRuntime,
+			createCreatorCaptionWatcher,
+			buildStudyLines,
+			createCaptionStudyController,
+			createCaptionStudyRuntime,
+			createCaptionStudyFeatures,
+			isNonSpeechCue
 		};
 	}
 })();
@@ -9725,6 +10274,505 @@ __astraDeckRegistry["features/auto-max-quality/index.js"] = function (globalThis
 	if (typeof module !== 'undefined' && module.exports) {
 		module.exports = api;
 	}
+})();
+};
+__astraDeckRegistry["features/youtube-keys/index.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
+'use strict';
+(function () {
+	'use strict';
+	const FEATURE_ID = 'youtubeKeysOff';
+	const LIST_KEY = 'youtubeKeysOffList';
+	const BRIDGE_ATTR = 'data-ytkit-youtube-keys-off';
+	const KEY_ROWS = Object.freeze([
+		'space', 'k', 'j', 'l', 'seekArrows', 'volumeArrows', 'm', 'f', 't', 'i', 'c',
+		'digits', 'homeEnd', 'frames', 'speed', 'nextPrevious', 'slash'
+	]);
+	function offRows(value) {
+		return Array.isArray(value) ? KEY_ROWS.filter((id) => value.includes(id)) : [];
+	}
+	function createYouTubeKeysFeatures(deps = {}) {
+		const {
+			publishBridgeAttribute = () => {},
+			clearBridgeAttribute = () => {},
+			getSettings = () => ({}),
+			t = (_key, fallback) => fallback
+		} = deps;
+		const labels = {
+			space: t('feature_ytKey_space_name', 'Space: play and pause'),
+			k: t('feature_ytKey_k_name', 'K: play and pause'),
+			j: t('feature_ytKey_j_name', 'J: back 10 seconds'),
+			l: t('feature_ytKey_l_name', 'L: forward 10 seconds'),
+			seekArrows: t('feature_ytKey_seekArrows_name', 'Left and right arrows: back and forward 5 seconds'),
+			volumeArrows: t('feature_ytKey_volumeArrows_name', 'Up and down arrows: volume'),
+			m: t('feature_ytKey_m_name', 'M: mute'),
+			f: t('feature_ytKey_f_name', 'F: full screen'),
+			t: t('feature_ytKey_t_name', 'T: theater mode'),
+			i: t('feature_ytKey_i_name', 'I: miniplayer'),
+			c: t('feature_ytKey_c_name', 'C: captions'),
+			digits: t('feature_ytKey_digits_name', '0 to 9: jump to a point in the video'),
+			homeEnd: t('feature_ytKey_homeEnd_name', 'Home and End: start and end of the video'),
+			frames: t('feature_ytKey_frames_name', 'Comma and period: one frame back or forward'),
+			speed: t('feature_ytKey_speed_name', '< and >: slower and faster'),
+			nextPrevious: t('feature_ytKey_nextPrevious_name', 'Shift+N and Shift+P: next and previous video'),
+			slash: t('feature_ytKey_slash_name', '/: jump to the search box')
+		};
+		const parent = {
+			id: 'youtubeKeysOff',
+			name: t('feature_youtubeKeysOff_name', 'Turn Off YouTube\u2019s Keys'),
+			description: t('feature_youtubeKeysOff_desc', 'Pick which of YouTube\u2019s own player keys do nothing, so a stray key press can\u2019t pause, mute or skip the video. Typing in search, comments and chat works as before.'),
+			group: 'Video Player',
+			icon: 'sliders',
+			_publish() {
+				const rows = offRows(getSettings()?.[LIST_KEY]);
+				if (rows.length) publishBridgeAttribute(BRIDGE_ATTR, rows.join(','));
+				else clearBridgeAttribute(BRIDGE_ATTR);
+			},
+			init() { this._publish(); },
+			destroy() { clearBridgeAttribute(BRIDGE_ATTR); }
+		};
+		const rows = KEY_ROWS.map((value) => ({
+			id: `ytKey_${value}`,
+			name: labels[value],
+			group: 'Video Player',
+			icon: 'x-circle',
+			isSubFeature: true,
+			parentId: FEATURE_ID,
+			_arrayKey: LIST_KEY,
+			_arrayValue: value,
+			init() {},
+			destroy() {}
+		}));
+		return [parent, ...rows];
+	}
+	const surface = Object.freeze({ BRIDGE_ATTR, KEY_ROWS, LIST_KEY, createYouTubeKeysFeatures, offRows });
+	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
+	features.youtubeKeys = surface;
+	if (typeof module !== 'undefined' && module.exports) module.exports = surface;
+})();
+};
+__astraDeckRegistry["features/study-cards/index.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
+'use strict';
+(function () {
+	'use strict';
+	const STORAGE_KEY = 'ytkit-study-cards';
+	const FRAME_WIDTH = 480;
+	const RECENT_LINE_SECONDS = 4;
+	const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+	const persisted = () => globalThis.YTKitCore?.persistedDomains || {};
+	const LIMITS = () => persisted().STUDY_CARD_LIMITS || { maxCards: 500, maxTotalChars: 16 * 1024 * 1024, maxImageChars: 300 * 1024, imagePrefix: 'data:image/jpeg;base64,' };
+	const sanitizeStudyCards = (value) => (typeof persisted().sanitizeStudyCards === 'function'
+		? persisted().sanitizeStudyCards(value)
+		: []);
+	const cleanText = (value, max = 500) => String(value ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+	function cardsSize(cards) {
+		return cards.reduce((sum, card) => sum + card.front.length + card.back.length + card.title.length + card.image.length, 0);
+	}
+	function readCaptionText(root) {
+		if (!root?.querySelectorAll) return '';
+		let parts = Array.from(root.querySelectorAll('.caption-visual-line'));
+		if (parts.length === 0) parts = Array.from(root.querySelectorAll('.ytp-caption-segment'));
+		return cleanText(parts.map((part) => part.textContent || '').join(' '));
+	}
+	function readSecondLine(root) {
+		const layer = root?.querySelector?.('.ytkit-dual-subtitles-layer');
+		if (!layer || layer.hidden) return '';
+		return cleanText(layer.textContent);
+	}
+	function escapeHtml(value) {
+		return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	}
+	function ankiField(html) {
+		const guarded = String(html).replace(/^[=+\-@\t\r]/, (character) => `&#${character.charCodeAt(0)};`);
+		return /[",\r\n]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
+	}
+	function formatClock(seconds) {
+		const total = Math.max(0, Math.floor(Number(seconds) || 0));
+		const hours = Math.floor(total / 3600);
+		const minutes = Math.floor((total % 3600) / 60);
+		const rest = String(total % 60).padStart(2, '0');
+		return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${rest}` : `${minutes}:${rest}`;
+	}
+	function cardLink(card) {
+		return `https://www.youtube.com/watch?v=${card.videoId}&t=${card.time}s`;
+	}
+	function imageName(card) {
+		return `astra-card-${card.id}.jpg`;
+	}
+	function buildAnkiCsv(cards, options = {}) {
+		const withImages = options.images !== false;
+		const lines = ['#separator:Comma', '#html:true', '#columns:Front,Back,Tags', '#tags column:3'];
+		for (const card of cards) {
+			const back = [];
+			if (card.back) back.push(escapeHtml(card.back));
+			const label = `${card.title || card.videoId} ${formatClock(card.time)}`;
+			back.push(`<a href="${escapeHtml(cardLink(card))}">${escapeHtml(label)}</a>`);
+			if (withImages && card.image) back.push(`<img src="${imageName(card)}">`);
+			lines.push([
+				ankiField(escapeHtml(card.front)),
+				ankiField(back.join('<br>')),
+				ankiField(`astra-deck yt-${card.videoId}`)
+			].join(','));
+		}
+		return `${lines.join('\r\n')}\r\n`;
+	}
+	const CRC_TABLE = (() => {
+		const table = new Uint32Array(256);
+		for (let n = 0; n < 256; n += 1) {
+			let c = n;
+			for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+			table[n] = c >>> 0;
+		}
+		return table;
+	})();
+	function crc32(bytes) {
+		let crc = 0xffffffff;
+		for (let index = 0; index < bytes.length; index += 1) crc = CRC_TABLE[(crc ^ bytes[index]) & 0xff] ^ (crc >>> 8);
+		return (crc ^ 0xffffffff) >>> 0;
+	}
+	function dosDateTime(date) {
+		const time = (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2);
+		const day = ((Math.max(1980, date.getFullYear()) - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate();
+		return { time, day };
+	}
+	function createStoredZip(files, date = new Date()) {
+		const encoder = new TextEncoder();
+		const { time, day } = dosDateTime(date);
+		const locals = [];
+		const centrals = [];
+		let offset = 0;
+		for (const file of files) {
+			const name = encoder.encode(file.name);
+			const data = file.bytes;
+			const crc = crc32(data);
+			const local = new Uint8Array(30 + name.length);
+			const view = new DataView(local.buffer);
+			view.setUint32(0, 0x04034b50, true);
+			view.setUint16(4, 20, true);
+			view.setUint16(6, 0x0800, true);
+			view.setUint16(8, 0, true);
+			view.setUint16(10, time, true);
+			view.setUint16(12, day, true);
+			view.setUint32(14, crc, true);
+			view.setUint32(18, data.length, true);
+			view.setUint32(22, data.length, true);
+			view.setUint16(26, name.length, true);
+			local.set(name, 30);
+			const central = new Uint8Array(46 + name.length);
+			const cview = new DataView(central.buffer);
+			cview.setUint32(0, 0x02014b50, true);
+			cview.setUint16(4, 20, true);
+			cview.setUint16(6, 20, true);
+			cview.setUint16(8, 0x0800, true);
+			cview.setUint16(10, 0, true);
+			cview.setUint16(12, time, true);
+			cview.setUint16(14, day, true);
+			cview.setUint32(16, crc, true);
+			cview.setUint32(20, data.length, true);
+			cview.setUint32(24, data.length, true);
+			cview.setUint16(28, name.length, true);
+			cview.setUint32(42, offset, true);
+			central.set(name, 46);
+			locals.push(local, data);
+			centrals.push(central);
+			offset += local.length + data.length;
+		}
+		const centralSize = centrals.reduce((sum, part) => sum + part.length, 0);
+		const end = new Uint8Array(22);
+		const eview = new DataView(end.buffer);
+		eview.setUint32(0, 0x06054b50, true);
+		eview.setUint16(8, files.length, true);
+		eview.setUint16(10, files.length, true);
+		eview.setUint32(12, centralSize, true);
+		eview.setUint32(16, offset, true);
+		const out = new Uint8Array(offset + centralSize + end.length);
+		let at = 0;
+		for (const part of [...locals, ...centrals, end]) {
+			out.set(part, at);
+			at += part.length;
+		}
+		return out;
+	}
+	function dataUrlToBytes(dataUrl) {
+		const base64 = String(dataUrl).slice(String(dataUrl).indexOf(',') + 1);
+		const binary = typeof atob === 'function' ? atob(base64) : Buffer.from(base64, 'base64').toString('binary');
+		const bytes = new Uint8Array(binary.length);
+		for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+		return bytes;
+	}
+	function newCardId() {
+		const random = new Uint32Array(2);
+		if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(random);
+		else { random[0] = Math.floor(Math.random() * 0xffffffff); random[1] = Math.floor(Math.random() * 0xffffffff); }
+		return `${Date.now().toString(36)}${random[0].toString(36)}`.slice(0, 20);
+	}
+	const SVG_NS = 'http://www.w3.org/2000/svg';
+	const ICONS = Object.freeze({
+		save: 'M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1zm5 4v3H8v2h3v3h2v-3h3v-2h-3V7z',
+		export: 'M5 20h14v-2H5v2zm7-3 5-5h-3V4h-4v8H7l5 5z'
+	});
+	function createStudyCardsFeatures(deps = {}) {
+		const t = typeof deps.t === 'function' ? deps.t : (_key, fallback) => fallback;
+		const doc = deps.document || (typeof document !== 'undefined' ? document : null);
+		const getCards = typeof deps.getCards === 'function' ? deps.getCards : () => [];
+		const setCards = typeof deps.setCards === 'function' ? deps.setCards : () => true;
+		const getVideoId = typeof deps.getVideoId === 'function' ? deps.getVideoId : () => '';
+		const getVideoTitle = typeof deps.getVideoTitle === 'function' ? deps.getVideoTitle : () => '';
+		const getMainVideoElement = typeof deps.getMainVideoElement === 'function'
+			? deps.getMainVideoElement
+			: () => doc?.querySelector?.('#movie_player video') || null;
+		const getSettings = typeof deps.getSettings === 'function' ? deps.getSettings : () => ({});
+		const exportFile = typeof deps.exportFile === 'function' ? deps.exportFile : () => {};
+		const toast = typeof deps.showToast === 'function' ? deps.showToast : () => {};
+		const addNavigateRule = typeof deps.addNavigateRule === 'function' ? deps.addNavigateRule : () => {};
+		const removeNavigateRule = typeof deps.removeNavigateRule === 'function' ? deps.removeNavigateRule : () => {};
+		const setTimer = typeof deps.setTimeout === 'function' ? deps.setTimeout : (fn, ms) => setTimeout(fn, ms);
+		const clearTimer = typeof deps.clearTimeout === 'function' ? deps.clearTimeout : (id) => clearTimeout(id);
+		const isExtension = deps.isExtension !== false;
+		const now = typeof deps.now === 'function' ? deps.now : () => new Date();
+		const readCards = () => sanitizeStudyCards(getCards());
+		const parent = {
+			id: 'captionStudyCards',
+			name: t('feature_captionStudyCards_name', 'Study Cards from Captions'),
+			description: t('feature_captionStudyCards_desc', 'Adds Save line and Export buttons to the player controls. Save line keeps the caption line on screen, the second subtitle line when Dual Subtitles shows one, a link to that moment and a still of the frame. Export writes a CSV that Anki imports, with the stills in a ZIP to copy into Anki\u2019s collection.media folder. Nothing leaves your browser.'),
+			group: 'Video Player',
+			icon: 'book-open',
+			pages: deps.pages,
+			_video: null,
+			_onTime: null,
+			_last: null,
+			_saveButton: null,
+			_exportButton: null,
+			_injectTimer: null,
+			_injectTries: 0,
+			_player() { return doc?.querySelector?.('#movie_player') || null; },
+			_sample() {
+				const player = this._player();
+				const text = readCaptionText(player);
+				const time = Number(this._video?.currentTime) || 0;
+				if (!text) return;
+				if (!this._last || this._last.text !== text || this._last.videoId !== getVideoId()) {
+					this._last = { text, since: time, seen: time, second: readSecondLine(player), videoId: getVideoId() };
+				} else {
+					this._last.seen = time;
+					this._last.second = readSecondLine(player) || this._last.second;
+				}
+			},
+			_attachVideo() {
+				let video = null;
+				try { video = getMainVideoElement(); } catch (_) { video = null; }
+				if (video === this._video) return;
+				if (this._video && this._onTime) this._video.removeEventListener?.('timeupdate', this._onTime);
+				this._video = video || null;
+				this._onTime = video ? () => this._sample() : null;
+				if (video && this._onTime) video.addEventListener?.('timeupdate', this._onTime);
+			},
+			_frame() {
+				const video = this._video;
+				if (!isExtension || getSettings()?.captionStudyCardFrames === false) return '';
+				if (!video?.videoWidth || !video?.videoHeight || !doc?.createElement) return '';
+				try {
+					const canvas = doc.createElement('canvas');
+					canvas.width = Math.min(FRAME_WIDTH, video.videoWidth);
+					canvas.height = Math.round(canvas.width * (video.videoHeight / video.videoWidth));
+					canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+					const image = canvas.toDataURL('image/jpeg', 0.8);
+					return image.startsWith(LIMITS().imagePrefix) && image.length <= LIMITS().maxImageChars ? image : '';
+				} catch (_) {
+					return '';
+				}
+			},
+			save() {
+				const videoId = String(getVideoId() || '');
+				if (!VIDEO_ID.test(videoId)) return null;
+				this._attachVideo();
+				this._sample();
+				const time = Number(this._video?.currentTime) || 0;
+				const last = this._last;
+				const recent = last && last.videoId === videoId && time - last.seen <= RECENT_LINE_SECONDS && time >= last.since - 1;
+				if (!recent) {
+					toast(t('studyCardNoLine', 'There\u2019s no caption line to save. Turn captions on and try again.'), '#f59e0b');
+					return null;
+				}
+				const cards = readCards();
+				const card = {
+					id: newCardId(),
+					videoId,
+					time: Math.floor(last.since),
+					title: cleanText(getVideoTitle(), 200),
+					front: last.text,
+					back: last.second || '',
+					image: this._frame(),
+					savedAt: now().toISOString()
+				};
+				if (cards.length >= LIMITS().maxCards || cardsSize(cards) + cardsSize([card]) > LIMITS().maxTotalChars) {
+					toast(t('studyCardFull', 'Study cards are full. Export them and delete the saved ones to save more.'), '#ef4444', {
+						action: { text: t('studyCardExport', 'Export cards'), onClick: () => this.exportCards() }
+					});
+					return null;
+				}
+				const next = [...cards, card];
+				if (setCards(next) === false) {
+					toast(t('studyCardSaveFailed', 'The card couldn\u2019t be saved. Browser storage may be full.'), '#ef4444');
+					return null;
+				}
+				this._updateExportButton(next.length);
+				toast(t('studyCardSaved', 'Line saved. {count} study cards.').replace('{count}', () => String(next.length)), '#22c55e', {
+					action: {
+						text: t('undo', 'Undo'),
+						onClick: () => {
+							const kept = readCards().filter((item) => item.id !== card.id);
+							setCards(kept);
+							this._updateExportButton(kept.length);
+						}
+					}
+				});
+				return card;
+			},
+			exportCards() {
+				const cards = readCards();
+				if (cards.length === 0) {
+					toast(t('studyCardNone', 'No study cards saved yet.'), '#f59e0b');
+					return null;
+				}
+				const stamp = now().toISOString().slice(0, 10);
+				const withImages = isExtension && cards.some((card) => card.image);
+				exportFile(`astra-deck-study-cards-${stamp}.csv`, buildAnkiCsv(cards, { images: withImages }), 'text/csv;charset=utf-8');
+				if (withImages) {
+					const files = cards.filter((card) => card.image).map((card) => ({ name: imageName(card), bytes: dataUrlToBytes(card.image) }));
+					exportFile(`astra-deck-study-cards-${stamp}-pictures.zip`, createStoredZip(files, now()), 'application/zip');
+				}
+				const message = withImages
+					? t('studyCardExportedPictures', 'Exported {count} study cards. Copy the pictures from the ZIP into Anki\u2019s collection.media folder, then import the CSV.')
+					: t('studyCardExported', 'Exported {count} study cards. Import the CSV in Anki.');
+				toast(message.replace('{count}', () => String(cards.length)), '#22c55e', {
+					action: {
+						text: t('studyCardDeleteSaved', 'Delete saved cards'),
+						onClick: () => {
+							setCards([]);
+							this._updateExportButton(0);
+							toast(t('studyCardDeleted', 'Saved study cards deleted.'), '#22c55e', {
+								action: {
+									text: t('undo', 'Undo'),
+									onClick: () => {
+										setCards(cards);
+										this._updateExportButton(cards.length);
+									}
+								}
+							});
+						}
+					}
+				});
+				return { cards: cards.length, pictures: withImages };
+			},
+			_button(kind, label, onClick) {
+				const button = doc.createElement('button');
+				button.type = 'button';
+				button.className = `ytp-button ytkit-player-btn ytkit-study-card-${kind}`;
+				button.title = label;
+				button.setAttribute('aria-label', label);
+				if (typeof doc.createElementNS === 'function') {
+					const svg = doc.createElementNS(SVG_NS, 'svg');
+					svg.setAttribute('viewBox', '0 0 24 24');
+					svg.setAttribute('width', '20');
+					svg.setAttribute('height', '20');
+					svg.setAttribute('aria-hidden', 'true');
+					const path = doc.createElementNS(SVG_NS, 'path');
+					path.setAttribute('fill', 'currentColor');
+					path.setAttribute('d', ICONS[kind]);
+					svg.appendChild(path);
+					button.appendChild(svg);
+				}
+				button.addEventListener('click', (event) => {
+					onClick();
+					if (event?.detail > 0) button.blur?.();
+				});
+				button.addEventListener('keydown', (event) => {
+					if (event?.key === ' ' || event?.key === 'Enter') event.stopPropagation?.();
+				});
+				return button;
+			},
+			_updateExportButton(count = readCards().length) {
+				const button = this._exportButton;
+				if (!button) return;
+				const label = t('studyCardExportCount', 'Export {count} study cards').replace('{count}', () => String(count));
+				button.title = label;
+				button.setAttribute('aria-label', label);
+				button.hidden = count === 0;
+			},
+			_inject() {
+				if (!doc?.createElement) return;
+				const raw = doc.querySelector?.('#movie_player .ytp-right-controls');
+				const controls = raw && !raw.closest?.('ytd-video-preview, #inline-preview-player') ? raw : null;
+				if (!controls) {
+					if (this._injectTries < 5 && !this._injectTimer) {
+						this._injectTries += 1;
+						this._injectTimer = setTimer(() => {
+							this._injectTimer = null;
+							this._inject();
+						}, 1000);
+					}
+					return;
+				}
+				this._injectTries = 0;
+				this._attachVideo();
+				if (this._saveButton && controls.contains?.(this._saveButton)) return;
+				this._removeButtons();
+				this._saveButton = this._button('save', t('studyCardSave', 'Save line as a study card'), () => this.save());
+				this._exportButton = this._button('export', t('studyCardExport', 'Export cards'), () => this.exportCards());
+				controls.insertBefore(this._exportButton, controls.firstChild);
+				controls.insertBefore(this._saveButton, controls.firstChild);
+				this._updateExportButton();
+			},
+			_removeButtons() {
+				this._saveButton?.remove?.();
+				this._exportButton?.remove?.();
+				this._saveButton = null;
+				this._exportButton = null;
+			},
+			init() {
+				addNavigateRule(this.id, () => {
+					this._last = null;
+					this._injectTries = 0;
+					this._inject();
+				});
+				this._inject();
+			},
+			destroy() {
+				removeNavigateRule(this.id);
+				if (this._injectTimer) clearTimer(this._injectTimer);
+				this._injectTimer = null;
+				if (this._video && this._onTime) this._video.removeEventListener?.('timeupdate', this._onTime);
+				this._video = null;
+				this._onTime = null;
+				this._last = null;
+				this._removeButtons();
+			}
+		};
+		const frames = {
+			id: 'captionStudyCardFrames',
+			name: t('feature_captionStudyCardFrames_name', 'Save a Still with Each Card'),
+			description: t('feature_captionStudyCardFrames_desc', 'Keeps a small picture of the video frame with each study card. The userscript saves text only.'),
+			group: 'Video Player',
+			icon: 'image',
+			isSubFeature: true,
+			parentId: 'captionStudyCards',
+			init() {},
+			destroy() {}
+		};
+		return [parent, frames];
+	}
+	const surface = Object.freeze({
+		STORAGE_KEY,
+		buildAnkiCsv,
+		createStoredZip,
+		createStudyCardsFeatures,
+		crc32,
+		dataUrlToBytes,
+		readCaptionText
+	});
+	const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
+	features.studyCards = surface;
+	if (typeof module !== 'undefined' && module.exports) module.exports = surface;
 })();
 };
 __astraDeckRegistry["features/shorts-controls/index.js"] = function (globalThis, self, window, chrome, browser, fetch, importScripts, trustedTypes) {
