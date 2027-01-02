@@ -182,7 +182,7 @@ The live browser checks run at desktop sizes and need network access, Firefox an
 throwaway profiles and never touch your own. The userscript manager check
 downloads only the add-ons pinned in `scripts/userscript-manager-fixtures.json`
 and compares each one's size and SHA-256 before it installs anything. It
-currently passes with Violentmonkey 2.47.0 and Tampermonkey 5.5.1 in Firefox.
+currently passes with Violentmonkey 2.50.0 and Tampermonkey 5.5.1 in Firefox.
 With `--browser chromium` it gets Tampermonkey 5.5.1 from the Chrome Web
 Store's update service instead, turns on its **Allow User Scripts** switch the
 way a user does and runs the same checks. That lane needs a browser that still

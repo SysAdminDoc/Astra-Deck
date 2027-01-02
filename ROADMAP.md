@@ -8,16 +8,14 @@ From the 2027-01-01 research pass (`RESEARCH.md`). Items that need a signed-in Y
 
 Three rules hold for every item below, so the items don't repeat them. New text goes into all 11 `extension/_locales/*/messages.json` catalogues. A new store is registered in `extension/core/persisted-domains.js` with `privateContext: 'memory'`, a size cap, and backup, restore and Clear data coverage, and an old key it replaces is migrated on update and still imports from an old backup. New controls work by click and by keyboard (Tab, Enter, Space, Escape), have names a screen reader reads, and pass the existing focus, contrast and forced-color tests.
 
-### P2
-
-- [ ] P2: Move the Violentmonkey smoke fixture to 2.50.0
-  Why: the userscript manager smoke installs Violentmonkey 2.47.0, three releases behind what AMO serves.
-  Evidence: `scripts/userscript-manager-fixtures.json:8`; AMO's version list (2.50.0, 2026-10-26); the 2.50.7 beta (2026-12-20) scopes `GM_cookie` to the script's domains.
-  Touches: `scripts/userscript-manager-fixtures.json`.
-  Acceptance: the fixture pins 2.50.0 with its SHA-256 and size, and `scripts/smoke-userscript-managers.js` passes on it. Repeat when 2.50.7 reaches AMO.
-  Complexity: S
-
 ### P3
+
+- [ ] P3: Move the Violentmonkey smoke fixture to 2.50.7 once AMO serves it
+  Why: the 2.50.7 beta (2026-12-20) scopes `GM_cookie` to the script's domains. The smoke pins 2.50.0, which is still what AMO serves (checked 2027-01-02).
+  Evidence: `scripts/userscript-manager-fixtures.json:8`; AMO's `current_version` for `violentmonkey` is 2.50.0, file 5170937.
+  Touches: `scripts/userscript-manager-fixtures.json`, `CONTRIBUTING.md`.
+  Acceptance: once AMO's current version is 2.50.7 or later, the fixture pins it with its SHA-256 and size, and `node scripts/smoke-userscript-managers.js --manager violentmonkey` passes on it.
+  Complexity: S
 
 - [ ] P3: Try the userscript in ScriptCat 1.6.0
   Why: ScriptCat's 1.6.0 beta moves GM APIs out of the page's reach, and the smoke covers only Tampermonkey and Violentmonkey.

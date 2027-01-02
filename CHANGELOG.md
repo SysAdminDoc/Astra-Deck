@@ -6,6 +6,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Tests
+
+- The userscript manager smoke installs Violentmonkey 2.50.0, the version AMO serves now, in place of 2.47.0. It passes there with the same results, and a tampered library still runs because Violentmonkey doesn't check `@require` hashes.
+
 ## [4.136.0] (2027-01-02)
 
 ### Added
