@@ -151,7 +151,7 @@ function page({ isExtension = true, frames = true } = {}) {
         setTimeout: () => 0,
         clearTimeout() {}
     });
-    return { feature, framesRow, player, line, second, controls, video, toasts, files, stored: () => stored };
+    return { feature, framesRow, player, line, second, controls, video, toasts, files, stored: () => stored, setStored: (next) => { stored = next; } };
 }
 
 test('Save line keeps the line on screen, the second line, the moment it started and a still', () => {
@@ -244,6 +244,22 @@ test('Delete saved cards takes only the exported ones, and its Undo keeps cards 
     saveLine('Tres', 30);
     undo();
     assert.deepEqual(p.stored().map((card) => card.front), ['Uno', 'Dos', 'Tres']);
+    p.feature.destroy();
+});
+
+test('Undo of Delete saved cards stops at the card limit instead of overfilling the store', () => {
+    const p = page();
+    p.feature.init();
+    p.video.listeners.timeupdate();
+    const saved = p.feature.save();
+    p.feature.exportCards();
+    p.toasts.at(-1).options.action.onClick();
+    const undo = p.toasts.at(-1).options.action.onClick;
+    const full = Array.from({ length: persisted.STUDY_CARD_LIMITS.maxCards }, (_, i) => ({ ...saved, id: `${saved.id}${i}`, image: '' }));
+    p.setStored(full);
+    undo();
+    assert.equal(p.stored().length, full.length, 'the store stays at the limit');
+    assert.match(p.toasts.at(-1).message, /Study cards are full/);
     p.feature.destroy();
 });
 

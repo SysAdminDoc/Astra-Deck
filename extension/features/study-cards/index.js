@@ -247,8 +247,10 @@
                     this._last = { text, since: time, seen: time, second: readSecondLine(player), videoId: getVideoId() };
                 } else if (time < this._last.since || time - this._last.seen > RECENT_LINE_SECONDS) {
                     // Seeking back into the line (Replay line does), or meeting
-                    // the same words later on, shows it again from here.
-                    this._last = { ...this._last, since: time, seen: time, second: readSecondLine(player) || this._last.second };
+                    // the same words later on, shows it again from here. The
+                    // second line is read fresh, since the same words later can
+                    // carry another translation; the next sample fills it in.
+                    this._last = { ...this._last, since: time, seen: time, second: readSecondLine(player) };
                 } else {
                     this._last.seen = time;
                     this._last.second = readSecondLine(player) || this._last.second;
@@ -369,6 +371,12 @@
                                         const latest = readCards();
                                         const present = new Set(latest.map((card) => card.id));
                                         const merged = [...removed.filter((card) => !present.has(card.id)), ...latest];
+                                        // Cards saved since can fill the store; the limits
+                                        // hold for Undo as they do for Save line.
+                                        if (merged.length > LIMITS().maxCards || cardsSize(merged) > LIMITS().maxTotalChars) {
+                                            toast(t('studyCardFull', 'Study cards are full. Export them and delete the saved ones to save more.'), '#ef4444');
+                                            return;
+                                        }
                                         if (setCards(merged) === false) {
                                             toast(t('studyCardSaveFailed', 'The card couldn\u2019t be saved. Browser storage may be full.'), '#ef4444');
                                             return;
