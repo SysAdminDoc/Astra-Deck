@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "Qui nessun modello di IA ha potuto scrivere un riepilogo, quindi Astra ha scelto le righe che spiccano nei sottotitoli. Sono riportate parola per parola e i sottotitoli non sono stati inviati da nessuna parte."
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "Il modello di IA sul dispositivo non riusciva a contenere i sottotitoli di questo video, quindi Astra ha scelto le righe che spiccano. Sono riportate parola per parola e i sottotitoli non sono stati inviati da nessuna parte."
+  },
   "localSummaryKeyLinesTitle": {
     "message": "Righe chiave"
   },
   "localSummaryLoading": {
     "message": "Lettura dei sottotitoli…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "Riepilogo della parte {current} di {total}…"
   },
   "localSummaryTooShort": {
     "message": "I sottotitoli sono troppo brevi per scegliere delle righe chiave."

@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "Nenhum modelo de IA pôde escrever um resumo aqui, então o Astra escolheu as linhas que mais se destacam nas legendas. Elas estão palavra por palavra, e as legendas não foram enviadas a lugar nenhum."
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "O modelo de IA do dispositivo não conseguiu comportar as legendas deste vídeo, então o Astra escolheu as linhas que mais se destacam. Elas estão palavra por palavra, e as legendas não foram enviadas a lugar nenhum."
+  },
   "localSummaryKeyLinesTitle": {
     "message": "Linhas principais"
   },
   "localSummaryLoading": {
     "message": "Lendo as legendas…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "Resumindo a parte {current} de {total}…"
   },
   "localSummaryTooShort": {
     "message": "As legendas são curtas demais para escolher linhas principais."

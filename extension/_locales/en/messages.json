@@ -6655,11 +6655,17 @@
   "localSummaryKeyLinesNote": {
     "message": "No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They’re word for word, and the captions weren’t sent anywhere."
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "The on-device AI model couldn’t hold this video’s captions, so Astra picked the lines that stand out instead. They’re word for word, and the captions weren’t sent anywhere."
+  },
   "localSummaryKeyLinesTitle": {
     "message": "Key lines"
   },
   "localSummaryLoading": {
     "message": "Reading the captions…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "Summarizing part {current} of {total}…"
   },
   "localSummaryTooShort": {
     "message": "The captions are too short to pick key lines from."

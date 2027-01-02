@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "여기서는 요약을 작성할 수 있는 AI 모델이 없어 Astra가 자막에서 눈에 띄는 줄을 골랐습니다. 자막 원문 그대로이며, 자막은 어디에도 전송되지 않았습니다."
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "기기용 AI 모델이 이 동영상의 자막을 모두 담을 수 없어 Astra가 눈에 띄는 줄을 대신 골랐습니다. 자막 원문 그대로이며, 자막은 어디에도 전송되지 않았습니다."
+  },
   "localSummaryKeyLinesTitle": {
     "message": "핵심 줄"
   },
   "localSummaryLoading": {
     "message": "자막을 읽는 중…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "{total}개 중 {current}번째 부분 요약 중…"
   },
   "localSummaryTooShort": {
     "message": "자막이 너무 짧아 핵심 줄을 고를 수 없습니다."

@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "这里没有可以撰写摘要的 AI 模型，因此 Astra 从字幕中挑出了较突出的语句。内容与字幕逐字一致，字幕也没有发送到任何地方。"
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "设备端 AI 模型装不下这个视频的字幕，因此 Astra 挑出了较突出的语句。内容与字幕逐字一致，字幕也没有发送到任何地方。"
+  },
   "localSummaryKeyLinesTitle": {
     "message": "关键语句"
   },
   "localSummaryLoading": {
     "message": "正在读取字幕…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "正在摘要第 {current} 部分，共 {total} 部分…"
   },
   "localSummaryTooShort": {
     "message": "字幕太短，无法挑选关键语句。"

@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "ここでは要約を書ける AI モデルがなかったため、Astra が字幕の中から目立つ行を選びました。字幕の文言そのままで、字幕はどこにも送信していません。"
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "デバイス上の AI モデルではこの動画の字幕を読み切れなかったため、Astra が目立つ行を選びました。字幕の文言そのままで、字幕はどこにも送信していません。"
+  },
   "localSummaryKeyLinesTitle": {
     "message": "重要な行"
   },
   "localSummaryLoading": {
     "message": "字幕を読み込み中…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "パート {current}/{total} を要約しています…"
   },
   "localSummaryTooShort": {
     "message": "字幕が短すぎるため、重要な行を選べません。"

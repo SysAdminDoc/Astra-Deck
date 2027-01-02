@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "Hier konnte kein KI-Modell eine Zusammenfassung schreiben, deshalb hat Astra die auffälligsten Zeilen aus den Untertiteln herausgesucht. Sie sind wortwörtlich, und die Untertitel wurden nirgendwohin gesendet."
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "Das KI-Modell auf dem Gerät konnte die Untertitel dieses Videos nicht fassen, deshalb hat Astra stattdessen die auffälligsten Zeilen herausgesucht. Sie sind wortwörtlich, und die Untertitel wurden nirgendwohin gesendet."
+  },
   "localSummaryKeyLinesTitle": {
     "message": "Wichtige Zeilen"
   },
   "localSummaryLoading": {
     "message": "Untertitel werden gelesen…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "Teil {current} von {total} wird zusammengefasst…"
   },
   "localSummaryTooShort": {
     "message": "Die Untertitel sind zu kurz, um wichtige Zeilen auszuwählen."

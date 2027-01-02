@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "Здесь не нашлось модели ИИ, которая могла бы написать сводку, поэтому Astra выбрала самые заметные строки субтитров. Они приведены дословно, а субтитры никуда не отправлялись."
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "Модель ИИ на устройстве не смогла вместить субтитры этого видео, поэтому Astra выбрала самые заметные строки. Они приведены дословно, а субтитры никуда не отправлялись."
+  },
   "localSummaryKeyLinesTitle": {
     "message": "Ключевые строки"
   },
   "localSummaryLoading": {
     "message": "Чтение субтитров…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "Сводка части {current} из {total}…"
   },
   "localSummaryTooShort": {
     "message": "Субтитры слишком короткие, чтобы выбрать ключевые строки."

@@ -11,6 +11,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Chat Filter Rules take more than words now. `@name` catches messages from someone or mentioning them, `role:member`, `role:moderator`, `role:owner` and `role:verified` pick people by role, `type:superchat`, `type:sticker` and `type:membership` pick kinds of message, and `/pattern/i` on its own line is a regular expression. An old comma list of words works the way it did. The settings panel refuses a rule it can't use and says why. Rules by role and kind of message come from YtcFilter by the LiveTL team.
 - Chat Highlight Rules mark matching chat messages instead of hiding them. Put your own @handle there to spot replies to you. The idea comes from BetterTTV's highlighted keywords.
 - Members Only Chat shows only chat messages from channel members, moderators and the owner.
+- Local Summary reads as much of a long video as Chrome's on-device model can hold. When the captions are longer than that, it summarizes them in up to six parts and then sums up the parts, showing which part it's on. Closing the dialog stops it between parts. Browsers that don't report how much the model holds keep the 4,000-character sample from before.
+- When the on-device model still turns the captions down as too long, the key lines you get say so.
 
 ### Fixed
 

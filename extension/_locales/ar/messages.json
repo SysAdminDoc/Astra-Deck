@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "لم يتمكن أي نموذج ذكاء اصطناعي من كتابة ملخص هنا، لذلك اختار Astra الأسطر البارزة من الترجمة. الأسطر منقولة حرفيًا، ولم تُرسل الترجمة إلى أي مكان."
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "لم يتسع نموذج الذكاء الاصطناعي على الجهاز لترجمة هذا الفيديو، لذلك اختار Astra الأسطر البارزة بدلًا من ذلك. الأسطر منقولة حرفيًا، ولم تُرسل الترجمة إلى أي مكان."
+  },
   "localSummaryKeyLinesTitle": {
     "message": "أسطر رئيسية"
   },
   "localSummaryLoading": {
     "message": "جارٍ قراءة الترجمة…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "جارٍ تلخيص الجزء {current} من {total}…"
   },
   "localSummaryTooShort": {
     "message": "الترجمة أقصر من أن تُختار منها أسطر رئيسية."

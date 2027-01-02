@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "Aucun modèle d’IA n’a pu rédiger de résumé ici. Astra a donc choisi les lignes qui ressortent dans les sous-titres. Elles sont reprises mot pour mot, et les sous-titres n’ont été envoyés nulle part."
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "Le modèle d’IA de l’appareil ne pouvait pas contenir les sous-titres de cette vidéo. Astra a donc choisi les lignes qui ressortent. Elles sont reprises mot pour mot, et les sous-titres n’ont été envoyés nulle part."
+  },
   "localSummaryKeyLinesTitle": {
     "message": "Lignes clés"
   },
   "localSummaryLoading": {
     "message": "Lecture des sous-titres…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "Résumé de la partie {current} sur {total}…"
   },
   "localSummaryTooShort": {
     "message": "Les sous-titres sont trop courts pour en tirer des lignes clés."

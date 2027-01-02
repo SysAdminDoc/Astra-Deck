@@ -10,13 +10,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P2
 
-- [ ] P2: Size on-device summaries to the model's input quota and summarize long transcripts in parts
-  Why: the local summary condenses every transcript to 4,000 characters of passages sampled from start to finish, so a long video gets a thin sample even when the model could read more.
-  Evidence: `extension/features/local-summary/index.js:15` (`MODEL_INPUT_CHARS`) and `condenseTranscript` (`:197-218`), which scores passages across the whole transcript; `tests/features/local-summary-key-lines.test.js:115`; Chrome's Summarizer guidance (updated 2026-11-27) says to check `inputQuota` and `measureInputUsage()`.
-  Touches: `extension/features/local-summary/index.js`, `extension/core/local-ai.js`, the local summary tests.
-  Acceptance: input is measured against `inputQuota`. A transcript that doesn't fit is split into a bounded number of parts, each part summarized, then the parts summarized together after a last quota check. Cancel stops between parts. Without the quota API, today's sampler stays. `QuotaExceededError` shows a plain message. A test with a stubbed quota covers the split.
-  Complexity: M
-
 - [ ] P2: Search the titles of videos you've watched, locally
   Why: "searching your watch history is completely broken" drew 1,007 points on r/youtube, and Astra keeps watch progress but no title index.
   Evidence: old.reddit 1yurz29 (2026-12-27); Watch Progress and the Takeout importer store ids and times, not searchable titles.

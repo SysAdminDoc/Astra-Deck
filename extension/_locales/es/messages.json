@@ -6627,11 +6627,17 @@
   "localSummaryKeyLinesNote": {
     "message": "Ningún modelo de IA pudo escribir un resumen aquí, así que Astra eligió las líneas que más destacan en los subtítulos. Son textuales y los subtítulos no se enviaron a ningún sitio."
   },
+  "localSummaryKeyLinesTooLongNote": {
+    "message": "El modelo de IA del dispositivo no pudo abarcar los subtítulos de este video, así que Astra eligió las líneas que más destacan. Son textuales y los subtítulos no se enviaron a ningún sitio."
+  },
   "localSummaryKeyLinesTitle": {
     "message": "Líneas clave"
   },
   "localSummaryLoading": {
     "message": "Leyendo los subtítulos…"
+  },
+  "localSummaryPartProgressTpl": {
+    "message": "Resumiendo la parte {current} de {total}…"
   },
   "localSummaryTooShort": {
     "message": "Los subtítulos son demasiado cortos para elegir líneas clave."

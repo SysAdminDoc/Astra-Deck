@@ -639,3 +639,76 @@ test('closing the summary stops the model itself', async () => {
     assert.equal(chrome.created[0].signal.aborted, true);
     assert.ok(feature._modal === null, 'the key lines didn\'t open in its place');
 });
+
+// Sixty sentences, about 4,200 characters, so a quota of 500 units at four
+// characters a unit takes three parts.
+const LONG_CAPTIONS = captions(Array.from({ length: 60 }, (_v, index) =>
+    `Step ${index} of the brake job sets caliper bolt number ${index} to its torque.`));
+
+function quotaModel(calls, options = {}) {
+    return {
+        has: (kind) => kind === 'summarizer',
+        availability: async () => 'available',
+        create: async () => ({
+            inputQuota: 500,
+            measureInputUsage: async (text) => Math.ceil(String(text).length / 4),
+            summarize: async (text, summarizeOptions = {}) => {
+                calls.push({ text, context: summarizeOptions.context || '' });
+                return options.summarize ? options.summarize(calls.length) : `S${calls.length}`;
+            },
+            destroy: () => {}
+        })
+    };
+}
+
+test('a transcript past the input quota is summarized in parts, then the parts together', async () => {
+    const calls = [];
+    const { feature } = dialogFeature({ localAi: quotaModel(calls), fetchTranscript: transcriptOf(LONG_CAPTIONS) });
+
+    await feature._summarize();
+
+    assert.equal(calls.length, 4, 'three parts and one pass over their summaries');
+    assert.ok(calls.slice(0, 3).every((call) => Math.ceil(call.text.length / 4) <= 500), 'every part fits the quota');
+    assert.ok(calls[0].text.startsWith('Step 0 '), 'the first part starts at the start');
+    assert.ok(calls[2].text.includes('Step 59 '), 'the last part reaches the end');
+    assert.equal(calls[3].text, 'S1\n\nS2\n\nS3');
+    assert.match(calls[3].context, /consecutive parts/);
+    assert.equal(feature._modalText.textContent, 'S4');
+});
+
+test('closing between parts stops the run before the next part', async () => {
+    const calls = [];
+    let feature = null;
+    ({ feature } = dialogFeature({
+        localAi: quotaModel(calls, {
+            summarize: (count) => {
+                feature._closeModal();
+                return `S${count}`;
+            }
+        }),
+        fetchTranscript: transcriptOf(LONG_CAPTIONS)
+    }));
+
+    await feature._summarize();
+
+    assert.equal(calls.length, 1);
+    assert.ok(feature._modal === null, 'nothing reopened the dialog');
+});
+
+test('a transcript that fits the quota goes to the model whole, and a refusal says why', async () => {
+    const calls = [];
+    const { feature } = dialogFeature({ localAi: quotaModel(calls), fetchTranscript: transcriptOf(SHORT_CAPTIONS) });
+    await feature._summarize();
+    assert.equal(calls.length, 1);
+    assert.ok(calls[0].text.includes('brake caliper that sticks'), 'the whole transcript, not a sample');
+
+    const refused = dialogFeature({
+        localAi: quotaModel([], {
+            summarize: () => { throw Object.assign(new Error('Too much text'), { name: 'QuotaExceededError' }); }
+        }),
+        fetchTranscript: transcriptOf(SHORT_CAPTIONS)
+    }).feature;
+    await refused._summarize();
+    assert.equal(refused._modalTitle.textContent, 'Key lines');
+    assert.match(refused._modalText.textContent, /couldn\u2019t hold this video\u2019s captions/);
+});

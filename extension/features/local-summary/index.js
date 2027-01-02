@@ -14,6 +14,13 @@
 
     const MODEL_INPUT_CHARS = 4000;
     const MIN_TRANSCRIPT_CHARS = 50;
+    // A transcript past the model's input quota is summarized in parts, then the
+    // parts together. More parts than this and it's sampled down to fit them.
+    const MAX_SUMMARY_PARTS = 6;
+    // measureInputUsage is exact for the text it's given, but a part is cut by a
+    // characters-per-unit estimate, so each one keeps some room.
+    const QUOTA_MARGIN = 0.9;
+    const PARTS_CONTEXT = 'These are summaries of consecutive parts of one video, in order.';
 
     const MIN_KEY_LINES = 3;
     const MAX_KEY_LINES = 8;
@@ -194,6 +201,13 @@
         const passages = buildPassages(segments);
         const whole = passages.map((passage) => passage.text).join(' ');
         if (whole.length <= limit) return whole;
+        const kept = keptPassages(passages, limit, options);
+        if (!kept.length) return whole.slice(0, limit);
+        return kept.map((passage) => passage.text).join(' ');
+    }
+
+    // The strongest passages that fit in limit characters, in their own order.
+    function keptPassages(passages, limit, options = {}) {
         const scored = scorePassages(passages, options);
         const share = limit / STRETCHES;
         const stretchOf = stretchReader(scored, STRETCHES);
@@ -215,8 +229,67 @@
         }
         // Whatever a quiet stretch left over goes to the next strongest passages.
         for (const passage of ranked) if (!kept.has(passage.index)) take(passage);
-        if (!kept.size) return whole.slice(0, limit);
-        return passages.filter((_passage, index) => kept.has(index)).map((passage) => passage.text).join(' ');
+        return passages.filter((_passage, index) => kept.has(index));
+    }
+
+    // What the summarizer holds, or 0 when this browser doesn't say.
+    function readQuota(summarizer) {
+        const quota = Number(summarizer?.inputQuota);
+        if (typeof summarizer?.measureInputUsage !== 'function') return 0;
+        return Number.isFinite(quota) && quota > 0 ? quota : 0;
+    }
+
+    // Runs of whole passages, each at most maxChars.
+    function splitPassages(passages, maxChars) {
+        const parts = [];
+        let current = [];
+        let size = 0;
+        for (const passage of passages) {
+            const text = passage.text.slice(0, maxChars);
+            if (current.length && size + text.length + 1 > maxChars) {
+                parts.push(current.join(' '));
+                current = [];
+                size = 0;
+            }
+            current.push(text);
+            size += text.length + 1;
+        }
+        if (current.length) parts.push(current.join(' '));
+        return parts;
+    }
+
+    // The texts to summarize, in order: the whole transcript when it fits, or up
+    // to MAX_SUMMARY_PARTS parts of it. Null when the quota can't be read.
+    async function planSummaryParts(summarizer, segments, options = {}) {
+        const quota = readQuota(summarizer);
+        if (!quota) return null;
+        const passages = buildPassages(segments);
+        const whole = passages.map((passage) => passage.text).join(' ');
+        const usage = Number(await summarizer.measureInputUsage(whole, { signal: options.signal }));
+        if (!Number.isFinite(usage) || usage <= 0) return null;
+        if (usage <= quota) return [whole];
+        const partChars = Math.floor(quota * (whole.length / usage) * QUOTA_MARGIN);
+        const longest = passages.reduce((most, passage) => Math.max(most, passage.text.length), 0);
+        // Every part but the last is filled to within one passage of partChars.
+        const room = partChars - longest - 1;
+        if (room < 200) return [condenseTranscript(segments, { ...options, maxChars: Math.max(200, partChars) })];
+        const pool = whole.length > room * MAX_SUMMARY_PARTS
+            ? keptPassages(passages, room * MAX_SUMMARY_PARTS, options)
+            : passages;
+        return splitPassages(pool, partChars).slice(0, MAX_SUMMARY_PARTS);
+    }
+
+    // Cuts text at a word until the summarizer says it fits.
+    async function fitToQuota(summarizer, text, quota, options = {}) {
+        let fitted = text;
+        for (let tries = 0; tries < 3; tries += 1) {
+            const usage = Number(await summarizer.measureInputUsage(fitted, options));
+            if (!Number.isFinite(usage) || usage <= quota) return fitted;
+            const cut = Math.floor(fitted.length * (quota / usage) * QUOTA_MARGIN);
+            const space = fitted.lastIndexOf(' ', cut);
+            fitted = fitted.slice(0, space > cut / 2 ? space : cut);
+        }
+        return fitted;
     }
 
     function formatTimestamp(totalSeconds) {
@@ -334,7 +407,9 @@
                     this._renderModal(this._title(), t('localSummaryTooShort', 'The captions are too short to pick key lines from.'));
                     return;
                 }
-                this._renderKeyLines(lines, run.videoId);
+                this._renderKeyLines(lines, run.videoId, run.tooLong
+                    ? t('localSummaryKeyLinesTooLongNote', 'The on-device AI model couldn\u2019t hold this video\u2019s captions, so Astra picked the lines that stand out instead. They\u2019re word for word, and the captions weren\u2019t sent anywhere.')
+                    : '');
             },
 
             _title() {
@@ -416,11 +491,7 @@
                         : await (win.Summarizer || win.ai?.summarizer)?.create?.(options);
                     assertCurrentTranscriptRequest(run.videoId, run.signal);
                     if (!summarizer) throw new Error('Summarizer factory returned no instance');
-                    const result = await summarizer.summarize(condenseTranscript(transcript.segments, {
-                        maxChars: MODEL_INPUT_CHARS,
-                        title: transcript.title,
-                        locale: transcript.language
-                    }), { signal: run.signal });
+                    const result = await this._summarizeParts(summarizer, transcript, run);
                     assertCurrentTranscriptRequest(run.videoId, run.signal);
                     const text = String(result || '').trim();
                     if (!text) throw new Error('Summarizer returned no text');
@@ -432,10 +503,48 @@
                     if (error?.name === 'AbortError' && run.signal.aborted) throw error;
                     assertCurrentTranscriptRequest(run.videoId, run.signal);
                     debugLog('LocalAI', `On-device summarizer failed: ${error?.message}`);
+                    // Key lines then say why the model didn't write the summary.
+                    if (error?.name === 'QuotaExceededError') run.tooLong = true;
                     return false;
                 } finally {
                     summarizer?.destroy?.();
                 }
+            },
+
+            // https://developer.chrome.com/docs/ai/summarizer-api: a browser that
+            // reports inputQuota gets the whole transcript, in parts when it's
+            // longer than that. One that doesn't gets the 4,000-character sample.
+            async _summarizeParts(summarizer, transcript, run) {
+                const options = { title: transcript.title, locale: transcript.language, signal: run.signal };
+                const parts = await planSummaryParts(summarizer, transcript.segments, options);
+                assertCurrentTranscriptRequest(run.videoId, run.signal);
+                if (!parts) {
+                    return summarizer.summarize(condenseTranscript(transcript.segments, {
+                        ...options,
+                        maxChars: MODEL_INPUT_CHARS
+                    }), { signal: run.signal });
+                }
+                if (parts.length === 1) return summarizer.summarize(parts[0], { signal: run.signal });
+                const quota = readQuota(summarizer);
+                const summaries = [];
+                for (let index = 0; index < parts.length; index += 1) {
+                    assertCurrentTranscriptRequest(run.videoId, run.signal);
+                    this._renderModal(this._title(), t('localSummaryPartProgressTpl', 'Summarizing part {current} of {total}\u2026')
+                        .replace('{current}', String(index + 1))
+                        .replace('{total}', String(parts.length)));
+                    const part = await fitToQuota(summarizer, parts[index], quota, { signal: run.signal });
+                    assertCurrentTranscriptRequest(run.videoId, run.signal);
+                    const summary = String(await summarizer.summarize(part, { signal: run.signal }) || '').trim();
+                    if (summary) summaries.push(summary);
+                }
+                assertCurrentTranscriptRequest(run.videoId, run.signal);
+                if (!summaries.length) return '';
+                const joined = await fitToQuota(summarizer, summaries.join('\n\n'), quota, {
+                    context: PARTS_CONTEXT,
+                    signal: run.signal
+                });
+                assertCurrentTranscriptRequest(run.videoId, run.signal);
+                return summarizer.summarize(joined, { context: PARTS_CONTEXT, signal: run.signal });
             },
 
             _closeModal({ restoreFocus = true } = {}) {
@@ -457,10 +566,10 @@
                 }
             },
 
-            _renderKeyLines(lines, videoId) {
+            _renderKeyLines(lines, videoId, note = '') {
                 this._renderModal(
                     t('localSummaryKeyLinesTitle', 'Key lines'),
-                    t('localSummaryKeyLinesNote', 'No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They\u2019re word for word, and the captions weren\u2019t sent anywhere.')
+                    note || t('localSummaryKeyLinesNote', 'No AI model could write a summary here, so Astra picked the lines that stand out in the captions. They\u2019re word for word, and the captions weren\u2019t sent anywhere.')
                 );
                 const list = doc.createElement('ol');
                 list.className = 'ytkit-local-ai-lines';
@@ -603,7 +712,8 @@
         buildPassages,
         condenseTranscript,
         createLocalSummaryFeature,
-        pickKeyLines
+        pickKeyLines,
+        planSummaryParts
     });
 
     if (typeof module !== 'undefined' && module.exports) {
@@ -611,7 +721,8 @@
             buildPassages,
             condenseTranscript,
             createLocalSummaryFeature,
-            pickKeyLines
+            pickKeyLines,
+            planSummaryParts
         };
     }
 })();
