@@ -9916,6 +9916,66 @@
   "subscriptionDigestTitle": {
     "message": "ملخص المجموعات"
   },
+  "feature_subscriptionDigestSummaries_name": {
+    "message": "ملخصات الفيديوهات في ملخص المجموعات"
+  },
+  "feature_subscriptionDigestSummaries_desc": {
+    "message": "يضيف زر الملخصات إلى كل مجموعة في ملخص المجموعات. يلخّص الفيديوهات الجديدة للمجموعة باستخدام الذكاء الاصطناعي المدمج في Chrome، أو مزوّد الذكاء الاصطناعي الذي أعددته، والذي يتلقى حينها ترجمة كل فيديو."
+  },
+  "feature_subscriptionDigestSummaryCap_name": {
+    "message": "عدد الملخصات في كل مرة"
+  },
+  "feature_subscriptionDigestSummaryCap_desc": {
+    "message": "عدد الفيديوهات الجديدة التي تلخّصها ضغطة واحدة على الملخصات. تظهر البقية في القائمة بلا ملخص."
+  },
+  "subscriptionDigestSummaries": {
+    "message": "الملخصات"
+  },
+  "subscriptionDigestSummariesButtonAriaTpl": {
+    "message": "تلخيص الفيديوهات الجديدة من {group}"
+  },
+  "subscriptionDigestSummariesAriaTpl": {
+    "message": "ملخصات الفيديوهات الجديدة من {group}"
+  },
+  "subscriptionDigestSummariesTitleTpl": {
+    "message": "الجديد من {group}"
+  },
+  "subscriptionDigestSummariesNone": {
+    "message": "لا جديد من هذه المجموعة في الصفحة بعد. مرّر الخلاصة لتحميل المزيد."
+  },
+  "subscriptionDigestSummaryWaiting": {
+    "message": "في الانتظار…"
+  },
+  "subscriptionDigestSummarySkipped": {
+    "message": "لم يُلخَّص في هذه المرة."
+  },
+  "subscriptionDigestSummariesNoModel": {
+    "message": "تحتاج الملخصات إلى الذكاء الاصطناعي المدمج في Chrome أو مفتاح ذكاء اصطناعي خاص بك. يمكنك إضافة مفتاح من نافذة Astra Deck المنبثقة."
+  },
+  "subscriptionDigestSummariesRunningTpl": {
+    "message": "جارٍ تلخيص {current} من {total}…"
+  },
+  "subscriptionDigestSummaryWorking": {
+    "message": "جارٍ التلخيص…"
+  },
+  "subscriptionDigestSummaryNoCaptions": {
+    "message": "لا توجد ترجمة لتلخيصها."
+  },
+  "subscriptionDigestSummaryFailed": {
+    "message": "تعذّر على الذكاء الاصطناعي تلخيص هذا الفيديو."
+  },
+  "subscriptionDigestSummariesDoneTplOne": {
+    "message": "تم تلخيص {done} من {count} فيديو جديد."
+  },
+  "subscriptionDigestSummariesDoneTplOther": {
+    "message": "تم تلخيص {done} من {count} فيديوهات جديدة."
+  },
+  "subscriptionDigestSummariesByDevice": {
+    "message": "كتبها الذكاء الاصطناعي المدمج في Chrome على هذا الجهاز."
+  },
+  "subscriptionDigestSummariesByProvider": {
+    "message": "كتبها مزوّد الذكاء الاصطناعي من ترجمة كل فيديو."
+  },
   "subscriptionDigestView": {
     "message": "عرض"
   },

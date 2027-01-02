@@ -243,8 +243,8 @@
         }),
         Object.freeze({
             origin: 'https://api.openai.com',
-            purpose: 'BYO-key OpenAI summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
-            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
+            purpose: 'BYO-key OpenAI summaries (Group Digest ones too), transcript Q&A, comment drafts, and transcript-translation fallback.',
+            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft', 'subscriptionDigestSummaries'],
             credentialsPolicy: 'byo-key',
             profile: 'github-full',
             hostGrant: 'runtime-optional',
@@ -253,8 +253,8 @@
         }),
         Object.freeze({
             origin: 'https://api.anthropic.com',
-            purpose: 'BYO-key Anthropic summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
-            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
+            purpose: 'BYO-key Anthropic summaries (Group Digest ones too), transcript Q&A, comment drafts, and transcript-translation fallback.',
+            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft', 'subscriptionDigestSummaries'],
             credentialsPolicy: 'byo-key',
             profile: 'github-full',
             hostGrant: 'runtime-optional',
@@ -263,8 +263,8 @@
         }),
         Object.freeze({
             origin: 'https://generativelanguage.googleapis.com',
-            purpose: 'BYO-key Gemini summaries, transcript Q&A, comment drafts, and transcript-translation fallback.',
-            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft'],
+            purpose: 'BYO-key Gemini summaries (Group Digest ones too), transcript Q&A, comment drafts, and transcript-translation fallback.',
+            requiredByFeatures: ['aiVideoSummary', 'localAiTranscriptQa', 'transcriptViewer', 'commentDraft', 'subscriptionDigestSummaries'],
             credentialsPolicy: 'byo-key',
             profile: 'github-full',
             hostGrant: 'runtime-optional',

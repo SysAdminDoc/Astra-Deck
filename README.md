@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.125.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `572` entries across `18` categories |
+| Settings schema | `574` entries across `18` categories |
 | Runtime graph | `155` modules, including `60` peeled feature modules and `371` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 565 settings, with its default, the values it takes and which builds have it.
+Every one of the 567 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -753,7 +753,7 @@ Every one of the 565 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Subscriptions</strong>: 13 settings</summary>
+<summary><strong>Subscriptions</strong>: 15 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -767,6 +767,8 @@ Every one of the 565 settings, with its default, the values it takes and which b
 | <a id="setting-subscriptionLastVisitData"></a><strong>Subscription last visit data</strong><br><code>subscriptionLastVisitData</code> | Stores bounded per-channel visit timestamps used to calculate new-since-last-visit counts. | Default: Empty object | Extension + userscript<br>Store-safe + GitHub-full<br>Subscriptions<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-subscriptionUnsubscribeStagingData"></a><strong>Subscription unsubscribe staging data</strong><br><code>subscriptionUnsubscribeStagingData</code> | Stores stale-channel unsubscribe candidates during their 30-day review and recovery window. | Default: Empty object | Extension + userscript<br>Store-safe + GitHub-full<br>Subscriptions<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-subscriptionAiTags"></a><strong>AI Tags For Subscription Groups</strong><br><code>subscriptionAiTags</code> | Shift+click a group to get tags for it from Chrome's built-in AI. The video titles stay on your computer. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Subscriptions<br>Live apply + reversible teardown<br>Requires <code>summarizerApi</code><br>Remote API<br>Since <code>v0.1.0</code> |
+| <a id="setting-subscriptionDigestSummaries"></a><strong>Summaries in the Group Digest</strong><br><code>subscriptionDigestSummaries</code> | Adds a Summaries button to each group in the Group Digest. It summarizes the group's new uploads with Chrome's built-in AI, or with the AI provider you set up, which then gets each video's captions. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Subscriptions<br>Live apply<br>Remote API<br>Since <code>v4.126.0</code> |
+| <a id="setting-subscriptionDigestSummaryCap"></a><strong>Summaries per Run</strong><br><code>subscriptionDigestSummaryCap</code> | How many new uploads one press of Summaries summarizes. The rest are listed without one. | Default: <code>5</code><br>Range: <code>1 to 20</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Subscriptions<br>Live apply<br>Since <code>v4.126.0</code> |
 | <a id="setting-subscriptionAiTagData"></a><strong>Subscription AI tag data</strong><br><code>subscriptionAiTagData</code> | Stores generated subscription-group tags and generation timestamps locally. | Default: Empty object | Extension + userscript<br>Store-safe + GitHub-full<br>Subscriptions<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-subscriptionFilterLive"></a><strong>Subscription filter live</strong><br><code>subscriptionFilterLive</code> | Filters currently live cards from the extension subscription view controls. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Subscriptions<br>Live apply<br>Since <code>v4.47.0</code> |
 | <a id="setting-subscriptionFilterStreamed"></a><strong>Subscription filter streamed</strong><br><code>subscriptionFilterStreamed</code> | Filters completed livestream recordings from the extension subscription view controls. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Subscriptions<br>Live apply<br>Since <code>v4.47.0</code> |

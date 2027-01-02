@@ -649,6 +649,8 @@
     "remainingTimeEndsAt",
     "playlistDurationEndsAt",
     "keepFirstSeenTitles",
+    "subscriptionDigestSummaries",
+    "subscriptionDigestSummaryCap",
     "chatHighlightRules",
     "chatMembersOnly",
     "dwBlackScreenFirst"

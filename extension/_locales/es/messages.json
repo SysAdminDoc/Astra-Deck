@@ -9916,6 +9916,66 @@
   "subscriptionDigestTitle": {
     "message": "Resumen del grupo"
   },
+  "feature_subscriptionDigestSummaries_name": {
+    "message": "Resúmenes en el resumen del grupo"
+  },
+  "feature_subscriptionDigestSummaries_desc": {
+    "message": "Añade un botón Resúmenes a cada grupo del resumen del grupo. Resume los videos nuevos del grupo con la IA integrada de Chrome o con el proveedor de IA que configuraste, que entonces recibe los subtítulos de cada video."
+  },
+  "feature_subscriptionDigestSummaryCap_name": {
+    "message": "Resúmenes por ejecución"
+  },
+  "feature_subscriptionDigestSummaryCap_desc": {
+    "message": "Cuántos videos nuevos resume cada pulsación de Resúmenes. Los demás aparecen sin resumen."
+  },
+  "subscriptionDigestSummaries": {
+    "message": "Resúmenes"
+  },
+  "subscriptionDigestSummariesButtonAriaTpl": {
+    "message": "Resumir los videos nuevos de {group}"
+  },
+  "subscriptionDigestSummariesAriaTpl": {
+    "message": "Resúmenes de los videos nuevos de {group}"
+  },
+  "subscriptionDigestSummariesTitleTpl": {
+    "message": "Nuevo de {group}"
+  },
+  "subscriptionDigestSummariesNone": {
+    "message": "Todavía no hay nada nuevo de este grupo en la página. Desplázate por el feed para cargar más."
+  },
+  "subscriptionDigestSummaryWaiting": {
+    "message": "En espera…"
+  },
+  "subscriptionDigestSummarySkipped": {
+    "message": "No se resumió en esta ejecución."
+  },
+  "subscriptionDigestSummariesNoModel": {
+    "message": "Los resúmenes necesitan la IA integrada de Chrome o tu propia clave de IA. Puedes añadir una clave en la ventana emergente de Astra Deck."
+  },
+  "subscriptionDigestSummariesRunningTpl": {
+    "message": "Resumiendo {current} de {total}…"
+  },
+  "subscriptionDigestSummaryWorking": {
+    "message": "Resumiendo…"
+  },
+  "subscriptionDigestSummaryNoCaptions": {
+    "message": "No hay subtítulos para resumir."
+  },
+  "subscriptionDigestSummaryFailed": {
+    "message": "La IA no pudo resumir este video."
+  },
+  "subscriptionDigestSummariesDoneTplOne": {
+    "message": "Se resumió {done} de {count} video nuevo."
+  },
+  "subscriptionDigestSummariesDoneTplOther": {
+    "message": "Se resumieron {done} de {count} videos nuevos."
+  },
+  "subscriptionDigestSummariesByDevice": {
+    "message": "Los escribió la IA integrada de Chrome en este dispositivo."
+  },
+  "subscriptionDigestSummariesByProvider": {
+    "message": "Los escribió tu proveedor de IA a partir de los subtítulos de cada video."
+  },
   "subscriptionDigestView": {
     "message": "Vista"
   },

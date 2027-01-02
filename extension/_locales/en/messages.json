@@ -9984,6 +9984,66 @@
   "subscriptionDigestTitle": {
     "message": "Group Digest"
   },
+  "feature_subscriptionDigestSummaries_name": {
+    "message": "Summaries in the Group Digest"
+  },
+  "feature_subscriptionDigestSummaries_desc": {
+    "message": "Adds a Summaries button to each group in the Group Digest. It summarizes the group's new uploads with Chrome's built-in AI, or with the AI provider you set up, which then gets each video's captions."
+  },
+  "feature_subscriptionDigestSummaryCap_name": {
+    "message": "Summaries per Run"
+  },
+  "feature_subscriptionDigestSummaryCap_desc": {
+    "message": "How many new uploads one press of Summaries summarizes. The rest are listed without one."
+  },
+  "subscriptionDigestSummaries": {
+    "message": "Summaries"
+  },
+  "subscriptionDigestSummariesButtonAriaTpl": {
+    "message": "Summarize the new uploads from {group}"
+  },
+  "subscriptionDigestSummariesAriaTpl": {
+    "message": "Summaries of new uploads from {group}"
+  },
+  "subscriptionDigestSummariesTitleTpl": {
+    "message": "New from {group}"
+  },
+  "subscriptionDigestSummariesNone": {
+    "message": "Nothing new from this group on the page yet. Scroll the feed to load more."
+  },
+  "subscriptionDigestSummaryWaiting": {
+    "message": "Waiting…"
+  },
+  "subscriptionDigestSummarySkipped": {
+    "message": "Not summarized this run."
+  },
+  "subscriptionDigestSummariesNoModel": {
+    "message": "Summaries need Chrome's built-in AI or your own AI key. You can add a key in the Astra Deck popup."
+  },
+  "subscriptionDigestSummariesRunningTpl": {
+    "message": "Summarizing {current} of {total}…"
+  },
+  "subscriptionDigestSummaryWorking": {
+    "message": "Summarizing…"
+  },
+  "subscriptionDigestSummaryNoCaptions": {
+    "message": "No captions to summarize."
+  },
+  "subscriptionDigestSummaryFailed": {
+    "message": "The AI couldn't summarize this one."
+  },
+  "subscriptionDigestSummariesDoneTplOne": {
+    "message": "Summarized {done} of {count} new upload."
+  },
+  "subscriptionDigestSummariesDoneTplOther": {
+    "message": "Summarized {done} of {count} new uploads."
+  },
+  "subscriptionDigestSummariesByDevice": {
+    "message": "Chrome's built-in AI wrote them on this device."
+  },
+  "subscriptionDigestSummariesByProvider": {
+    "message": "Your AI provider wrote them from each video's captions."
+  },
   "subscriptionDigestView": {
     "message": "View"
   },

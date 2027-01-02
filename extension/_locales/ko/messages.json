@@ -9916,6 +9916,66 @@
   "subscriptionDigestTitle": {
     "message": "그룹 요약"
   },
+  "feature_subscriptionDigestSummaries_name": {
+    "message": "그룹 요약의 동영상 요약"
+  },
+  "feature_subscriptionDigestSummaries_desc": {
+    "message": "그룹 요약의 각 그룹에 요약 버튼을 추가합니다. 그룹의 새 업로드를 Chrome 내장 AI나 설정한 AI 제공업체로 요약하며, 제공업체를 쓰면 각 동영상의 자막이 그쪽으로 전송됩니다."
+  },
+  "feature_subscriptionDigestSummaryCap_name": {
+    "message": "한 번에 요약할 개수"
+  },
+  "feature_subscriptionDigestSummaryCap_desc": {
+    "message": "요약을 한 번 누를 때 요약할 새 업로드 수입니다. 나머지는 요약 없이 목록에 표시됩니다."
+  },
+  "subscriptionDigestSummaries": {
+    "message": "요약"
+  },
+  "subscriptionDigestSummariesButtonAriaTpl": {
+    "message": "{group}의 새 업로드 요약"
+  },
+  "subscriptionDigestSummariesAriaTpl": {
+    "message": "{group} 새 업로드 요약"
+  },
+  "subscriptionDigestSummariesTitleTpl": {
+    "message": "{group}의 새 동영상"
+  },
+  "subscriptionDigestSummariesNone": {
+    "message": "아직 페이지에 이 그룹의 새 동영상이 없습니다. 피드를 스크롤해서 더 불러오세요."
+  },
+  "subscriptionDigestSummaryWaiting": {
+    "message": "대기 중…"
+  },
+  "subscriptionDigestSummarySkipped": {
+    "message": "이번에는 요약하지 않았습니다."
+  },
+  "subscriptionDigestSummariesNoModel": {
+    "message": "요약하려면 Chrome 내장 AI나 본인의 AI 키가 필요합니다. 키는 Astra Deck 팝업에서 추가할 수 있습니다."
+  },
+  "subscriptionDigestSummariesRunningTpl": {
+    "message": "{total}개 중 {current}번째 요약 중…"
+  },
+  "subscriptionDigestSummaryWorking": {
+    "message": "요약 중…"
+  },
+  "subscriptionDigestSummaryNoCaptions": {
+    "message": "요약할 자막이 없습니다."
+  },
+  "subscriptionDigestSummaryFailed": {
+    "message": "AI가 이 동영상을 요약하지 못했습니다."
+  },
+  "subscriptionDigestSummariesDoneTplOne": {
+    "message": "새 업로드 {count}개 중 {done}개를 요약했습니다."
+  },
+  "subscriptionDigestSummariesDoneTplOther": {
+    "message": "새 업로드 {count}개 중 {done}개를 요약했습니다."
+  },
+  "subscriptionDigestSummariesByDevice": {
+    "message": "Chrome 내장 AI가 이 기기에서 작성했습니다."
+  },
+  "subscriptionDigestSummariesByProvider": {
+    "message": "AI 제공업체가 각 동영상의 자막으로 작성했습니다."
+  },
   "subscriptionDigestView": {
     "message": "보기"
   },

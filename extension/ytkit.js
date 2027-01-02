@@ -5209,6 +5209,8 @@ const STORAGE_KEYS = Object.freeze({
             subscriptionUnsubscribeStagingData: {},    // { channelId: { channelId, channelName, ageDays, stagedAt, undoUntil, reason, source } }
             subscriptionAiTags: false,                 // Master toggle for AI-generated group tags
             subscriptionAiTagData: {},                 // { groupId: { tags: string[], generatedAt: ms } }
+            subscriptionDigestSummaries: false,        // Summaries button per group in the Group Digest
+            subscriptionDigestSummaryCap: 5,           // Uploads one Summaries run summarizes
             subscriptionFilterLive: false,             // Hide live/streaming cards from subscription feed
             subscriptionFilterStreamed: false,          // Hide previously-streamed cards from subscription feed
             // v3.30.0 — Research workspace
@@ -35795,6 +35797,10 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             isSafeObjectKey,
             MediaDLManager,
             extensionFetchJson,
+            fetchTranscript: (videoId, options) => TranscriptService.fetchTranscript(videoId, options),
+            getFeatureById,
+            sendRuntimeMessage,
+            windowRef: window,
             t
         }), {
             // Descriptor only. The behaviour lives in
@@ -35820,6 +35826,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
             destroy() { this.init(); }
         },
+        { id: 'subscriptionDigestSummaries', name: t('feature_subscriptionDigestSummaries_name', 'Summaries in the Group Digest'), description: t('feature_subscriptionDigestSummaries_desc', 'Adds a Summaries button to each group in the Group Digest. It summarizes the group\'s new uploads with Chrome\'s built-in AI, or with the AI provider you set up, which then gets each video\'s captions.'), group: 'Subscriptions', icon: 'sparkles', isSubFeature: true, parentId: 'subscriptionGroups', init() { const parent = getFeatureById(this.parentId); if (parent?._digestPanel) parent._renderDigestPanel(); }, destroy() { this.init(); } },
+        { id: 'subscriptionDigestSummaryCap', name: t('feature_subscriptionDigestSummaryCap_name', 'Summaries per Run'), description: t('feature_subscriptionDigestSummaryCap_desc', 'How many new uploads one press of Summaries summarizes. The rest are listed without one.'), group: 'Subscriptions', icon: 'list-ordered', isSubFeature: true, parentId: 'subscriptionGroups', type: 'range', min: 1, max: 20, step: 1, init() {}, destroy() {} },
         // ═══════════════════════════════════════════════════════════════════
         //  LOCAL AI SUMMARY — Chrome built-in ai.summarizer when available
         // ═══════════════════════════════════════════════════════════════════

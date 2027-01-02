@@ -75,13 +75,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: a button groups the loaded top comments into themes (praise, corrections, questions) with the user's provider or the on-device model, and says how many comments it read.
   Complexity: M
 
-- [ ] P3: A digest of new uploads from one subscription group
-  Why: TubeOnAI, Glasp and NoteGPT all meter channel digests by channel count.
-  Evidence: TubeOnAI's comparison (2026-12-17), Glasp and NoteGPT pricing pages.
-  Touches: `extension/features/subscription-groups/index.js`, the RSS reader, AI Video Summary.
-  Acceptance: pick a group, and a digest page lists its new uploads since the last visit with a summary each, on the user's own key or the on-device model, with a per-run cap.
-  Complexity: L
-
 - [ ] P3: Describe the paused frame for blind and low-vision viewers
   Why: ViDscribe shows on-demand description and questions about a frame help these viewers, and Chrome's Prompt API now takes image input.
   Evidence: arXiv 2603.14662; chromestatus 5134603979063296; the frame grab at `extension/ytkit.js:15567`.

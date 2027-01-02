@@ -9916,6 +9916,66 @@
   "subscriptionDigestTitle": {
     "message": "Riepilogo gruppi"
   },
+  "feature_subscriptionDigestSummaries_name": {
+    "message": "Riassunti nel riepilogo gruppi"
+  },
+  "feature_subscriptionDigestSummaries_desc": {
+    "message": "Aggiunge un pulsante Riassunti a ogni gruppo del riepilogo gruppi. Riassume i nuovi video del gruppo con l'IA integrata di Chrome o con il fornitore di IA che hai configurato, che riceve così i sottotitoli di ogni video."
+  },
+  "feature_subscriptionDigestSummaryCap_name": {
+    "message": "Riassunti per esecuzione"
+  },
+  "feature_subscriptionDigestSummaryCap_desc": {
+    "message": "Quanti nuovi video riassume ogni clic su Riassunti. Gli altri vengono elencati senza riassunto."
+  },
+  "subscriptionDigestSummaries": {
+    "message": "Riassunti"
+  },
+  "subscriptionDigestSummariesButtonAriaTpl": {
+    "message": "Riassumi i nuovi video di {group}"
+  },
+  "subscriptionDigestSummariesAriaTpl": {
+    "message": "Riassunti dei nuovi video di {group}"
+  },
+  "subscriptionDigestSummariesTitleTpl": {
+    "message": "Novità da {group}"
+  },
+  "subscriptionDigestSummariesNone": {
+    "message": "Ancora niente di nuovo da questo gruppo nella pagina. Scorri il feed per caricarne altri."
+  },
+  "subscriptionDigestSummaryWaiting": {
+    "message": "In attesa…"
+  },
+  "subscriptionDigestSummarySkipped": {
+    "message": "Non riassunto in questa esecuzione."
+  },
+  "subscriptionDigestSummariesNoModel": {
+    "message": "Per i riassunti serve l'IA integrata di Chrome o una tua chiave di IA. Puoi aggiungere una chiave nel popup di Astra Deck."
+  },
+  "subscriptionDigestSummariesRunningTpl": {
+    "message": "Riassunto {current} di {total}…"
+  },
+  "subscriptionDigestSummaryWorking": {
+    "message": "Riassunto in corso…"
+  },
+  "subscriptionDigestSummaryNoCaptions": {
+    "message": "Nessun sottotitolo da riassumere."
+  },
+  "subscriptionDigestSummaryFailed": {
+    "message": "L'IA non è riuscita a riassumere questo video."
+  },
+  "subscriptionDigestSummariesDoneTplOne": {
+    "message": "Riassunto {done} di {count} nuovo video."
+  },
+  "subscriptionDigestSummariesDoneTplOther": {
+    "message": "Riassunti {done} di {count} nuovi video."
+  },
+  "subscriptionDigestSummariesByDevice": {
+    "message": "Li ha scritti l'IA integrata di Chrome su questo dispositivo."
+  },
+  "subscriptionDigestSummariesByProvider": {
+    "message": "Li ha scritti il tuo fornitore di IA dai sottotitoli di ogni video."
+  },
   "subscriptionDigestView": {
     "message": "Vista"
   },

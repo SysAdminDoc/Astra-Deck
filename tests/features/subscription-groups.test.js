@@ -1332,3 +1332,110 @@ test('Unwatched first moves cards with any watched bar YouTube draws to the end'
 
     assert.deepEqual(placed, ['fresh', 'alsoFresh', 'lockup', 'ytw', 'legacy']);
 });
+
+// Summaries in the Group Digest. The feed cards are stubbed at the two
+// readers the digest already uses; the run, its lanes and its cap are real.
+function digestFeature({ localAi = null, providerReady = true, cap = 2 } = {}) {
+    const CH1 = 'UCaaaaaaaaaaaaaaaaaaaaaa';
+    const CH2 = 'UCbbbbbbbbbbbbbbbbbbbbbb';
+    const CH3 = 'UCcccccccccccccccccccccc';
+    const fetched = [];
+    const hostCalls = [];
+    const prompts = [];
+    const remote = {
+        _resolveByoHosts() {},
+        async _requestByoHostAccess(id) { hostCalls.push(id); },
+        async _callLLM(prompt) {
+            prompts.push(prompt);
+            return JSON.stringify({ summary: 'Provider summary.', bullets: [{ text: 'A point.', citations: ['C0001'] }] });
+        }
+    };
+    const { feature } = makeFeature({
+        subscriptionGroupData: {
+            tech: { name: 'Tech', channelIds: [CH1, CH2] },
+            other: { name: 'Other', channelIds: [CH3] }
+        },
+        subscriptionDigestSummaries: true,
+        subscriptionDigestSummaryCap: cap
+    }, {
+        deps: {
+            fetchTranscript: async (videoId) => {
+                fetched.push(videoId);
+                return { status: 'ready', title: `Title ${videoId}`, language: 'en', segments: [{ text: `Captions for ${videoId} that run long enough to summarize well.`, start: 0 }] };
+            },
+            getFeatureById: (id) => (id === 'aiVideoSummary' ? remote : null),
+            sendRuntimeMessage: async (message) => (message.type === 'YTKIT_AI_PROVIDER_READY' ? { ok: true, ready: providerReady } : null)
+        }
+    });
+    const card = (videoId, channelId, isNew) => ({ card: { videoId }, channelId, channelName: channelId.slice(0, 4), title: `Title ${videoId}`, isNew });
+    feature._collectRenderedCardSummaries = () => [
+        card('v1aaaaaaaaa', CH1, true),
+        card('v1aaaaaaaaa', CH1, true),
+        card('v2aaaaaaaaa', CH2, true),
+        card('v3aaaaaaaaa', CH1, false),
+        card('v4aaaaaaaaa', CH3, true),
+        card('v5aaaaaaaaa', CH2, true),
+        card('v6aaaaaaaaa', CH1, true)
+    ];
+    feature._cardVideoId = (item) => item.videoId;
+    feature._digestPanel = new FakeNode('section');
+    return { feature, fetched, hostCalls, prompts, localAi };
+}
+
+async function withDigestCore(localAi, run) {
+    const previousDocument = globalThis.document;
+    const previousCore = globalThis.YTKitCore;
+    globalThis.document = new FakeDocument();
+    globalThis.YTKitCore = { localAi, aiSummaryArtifacts: loadCore('ai-summary-artifacts.js').aiSummaryArtifacts };
+    try {
+        return await run();
+    } finally {
+        globalThis.document = previousDocument;
+        if (previousCore === undefined) delete globalThis.YTKitCore;
+        else globalThis.YTKitCore = previousCore;
+    }
+}
+
+const digestRows = (feature) => feature._digestPanel.querySelector('.ytkit-sub-digest-uploads').children
+    .map((item) => [item.children[0].textContent, item.children[2].textContent]);
+
+test('Summaries sums up a group\'s new uploads once each, up to the cap, on-device first and then the AI key', async () => {
+    const inputs = [];
+    const localAi = {
+        has: () => true,
+        availability: async () => 'available',
+        pickLanguages: async () => ({ availability: 'available', options: {} }),
+        // The model answers the first upload and gives nothing for the second.
+        create: async () => ({
+            async summarize(text) { inputs.push(text); return inputs.length === 1 ? 'Device summary.' : ''; },
+            destroy() {}
+        })
+    };
+    await withDigestCore(localAi, async () => {
+        const env = digestFeature({ localAi });
+        await env.feature._summarizeGroupDigest('tech');
+        assert.deepEqual(digestRows(env.feature), [
+            ['Title v1aaaaaaaaa', 'Device summary.'],
+            ['Title v2aaaaaaaaa', 'Provider summary.'],
+            ['Title v5aaaaaaaaa', 'Not summarized this run.'],
+            ['Title v6aaaaaaaaa', 'Not summarized this run.']
+        ]);
+        assert.deepEqual(env.fetched, ['v1aaaaaaaaa', 'v2aaaaaaaaa'], 'captions are read only for the uploads the cap allows');
+        assert.deepEqual(env.hostCalls, ['subscriptionDigestSummaries']);
+        assert.match(env.prompts[0], /Video ID: v2aaaaaaaaa/);
+        const status = env.feature._digestPanel.querySelector('.ytkit-sub-digest-meta').textContent;
+        assert.match(status, /^Summarized 2 of 4 new uploads\./);
+        assert.match(status, /built-in AI/);
+        assert.match(status, /AI provider/);
+    });
+});
+
+test('with neither Chrome\'s model nor a key, Summaries says what it needs and reads no captions', async () => {
+    await withDigestCore(null, async () => {
+        const env = digestFeature({ providerReady: false });
+        await env.feature._summarizeGroupDigest('tech');
+        assert.deepEqual(env.fetched, []);
+        assert.match(env.feature._digestPanel.querySelector('.ytkit-sub-digest-meta').textContent, /your own AI key/);
+        assert.ok(digestRows(env.feature).every(([, summary]) => summary === 'Not summarized this run.'));
+    });
+});

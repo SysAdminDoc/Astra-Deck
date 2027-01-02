@@ -9916,6 +9916,66 @@
   "subscriptionDigestTitle": {
     "message": "Gruppenübersicht"
   },
+  "feature_subscriptionDigestSummaries_name": {
+    "message": "Zusammenfassungen in der Gruppenübersicht"
+  },
+  "feature_subscriptionDigestSummaries_desc": {
+    "message": "Fügt jeder Gruppe in der Gruppenübersicht eine Schaltfläche Zusammenfassungen hinzu. Sie fasst die neuen Uploads der Gruppe mit Chromes integrierter KI zusammen oder mit dem KI-Anbieter, den du eingerichtet hast. Der bekommt dann die Untertitel jedes Videos."
+  },
+  "feature_subscriptionDigestSummaryCap_name": {
+    "message": "Zusammenfassungen pro Durchlauf"
+  },
+  "feature_subscriptionDigestSummaryCap_desc": {
+    "message": "Wie viele neue Uploads ein Klick auf Zusammenfassungen zusammenfasst. Die übrigen werden ohne Zusammenfassung aufgelistet."
+  },
+  "subscriptionDigestSummaries": {
+    "message": "Zusammenfassungen"
+  },
+  "subscriptionDigestSummariesButtonAriaTpl": {
+    "message": "Neue Uploads von {group} zusammenfassen"
+  },
+  "subscriptionDigestSummariesAriaTpl": {
+    "message": "Zusammenfassungen der neuen Uploads von {group}"
+  },
+  "subscriptionDigestSummariesTitleTpl": {
+    "message": "Neu von {group}"
+  },
+  "subscriptionDigestSummariesNone": {
+    "message": "Von dieser Gruppe ist auf der Seite noch nichts Neues. Scrolle im Feed, um mehr zu laden."
+  },
+  "subscriptionDigestSummaryWaiting": {
+    "message": "Wartet…"
+  },
+  "subscriptionDigestSummarySkipped": {
+    "message": "In diesem Durchlauf nicht zusammengefasst."
+  },
+  "subscriptionDigestSummariesNoModel": {
+    "message": "Für Zusammenfassungen brauchst du Chromes integrierte KI oder einen eigenen KI-Schlüssel. Einen Schlüssel kannst du im Astra-Deck-Popup hinzufügen."
+  },
+  "subscriptionDigestSummariesRunningTpl": {
+    "message": "Fasse {current} von {total} zusammen…"
+  },
+  "subscriptionDigestSummaryWorking": {
+    "message": "Wird zusammengefasst…"
+  },
+  "subscriptionDigestSummaryNoCaptions": {
+    "message": "Keine Untertitel zum Zusammenfassen."
+  },
+  "subscriptionDigestSummaryFailed": {
+    "message": "Die KI konnte dieses Video nicht zusammenfassen."
+  },
+  "subscriptionDigestSummariesDoneTplOne": {
+    "message": "{done} von {count} neuem Upload zusammengefasst."
+  },
+  "subscriptionDigestSummariesDoneTplOther": {
+    "message": "{done} von {count} neuen Uploads zusammengefasst."
+  },
+  "subscriptionDigestSummariesByDevice": {
+    "message": "Chromes integrierte KI hat sie auf diesem Gerät geschrieben."
+  },
+  "subscriptionDigestSummariesByProvider": {
+    "message": "Dein KI-Anbieter hat sie aus den Untertiteln jedes Videos geschrieben."
+  },
   "subscriptionDigestView": {
     "message": "Ansicht"
   },

@@ -107,6 +107,32 @@
         return changed ? next : null;
     }
 
+    // Group Digest summaries. The on-device model takes a short sample of
+    // the captions, the AI provider a longer one, and a run stops after the
+    // reader's cap.
+    const DIGEST_FEATURE_ID = 'subscriptionDigestSummaries';
+    const DIGEST_DEVICE_CHARS = 4000;
+    const DIGEST_PROVIDER_CHARS = 24000;
+    const DIGEST_MIN_TRANSCRIPT_CHARS = 50;
+    const DIGEST_CAP_DEFAULT = 5;
+    const DIGEST_CAP_MAX = 20;
+
+    // Evenly spaced slices of a long transcript, so a short model input
+    // still hears the middle and the end.
+    function sampleTranscript(text, maxChars) {
+        const value = String(text || '');
+        if (value.length <= maxChars) return value;
+        const parts = 4;
+        const gap = ' \u2026 ';
+        const size = Math.floor((maxChars - gap.length * (parts - 1)) / parts);
+        const slices = [];
+        for (let index = 0; index < parts; index += 1) {
+            const start = Math.round(index * (value.length - size) / (parts - 1));
+            slices.push(value.slice(start, start + size));
+        }
+        return slices.join(gap);
+    }
+
     function createSubscriptionGroupsFeature(deps = {}) {
         const {
             PageTypes = { SUBSCRIPTIONS: 'subscriptions' },
@@ -143,6 +169,10 @@
             isSafeObjectKey = (key) => /^[A-Za-z0-9_-]{1,128}$/.test(String(key || '')),
             MediaDLManager = null,
             extensionFetchJson = null,
+            fetchTranscript = async () => null,
+            getFeatureById = () => null,
+            sendRuntimeMessage = async () => null,
+            windowRef = globalThis,
             t = (_key, fallback) => fallback
         } = deps;
 
@@ -166,6 +196,115 @@
             } catch (_) { /* reason: diagnostics must never break the surface reporting them */ }
         };
 
+        // Digest summaries run the on-device model first and then the AI
+        // provider the reader set up, the order Local AI Summary uses.
+        // Captions reach the provider only from a click on Summaries with
+        // the switch on.
+        const readCore = () => globalThis.YTKitCore || {};
+        const transcriptText = (segments) => segments
+            .map((segment) => String(segment?.text || '').trim())
+            .filter(Boolean)
+            .join(' ');
+
+        const providerReady = async (remote) => {
+            if (typeof remote?._callLLM !== 'function' || typeof remote._requestByoHostAccess !== 'function') return false;
+            try {
+                // Throws when this build or the privacy profile rules the provider out.
+                remote._resolveByoHosts?.(DIGEST_FEATURE_ID);
+                const response = await sendRuntimeMessage({
+                    type: 'YTKIT_AI_PROVIDER_READY',
+                    provider: appState?.settings?.aiSummaryProvider || 'openai'
+                });
+                return response?.ok === true && response.ready === true;
+            } catch (error) {
+                logFailure('digest-provider-check', error);
+                return false;
+            }
+        };
+
+        const readDigestLanes = async (signal) => {
+            const localAi = readCore().localAi;
+            let device = false;
+            if (localAi?.has?.('summarizer', windowRef)) {
+                try {
+                    device = await localAi.availability('summarizer', {}, windowRef) !== 'unavailable';
+                } catch (error) {
+                    logFailure('digest-model-check', error);
+                }
+            }
+            signal.throwIfAborted();
+            const provider = await providerReady(getFeatureById('aiVideoSummary'));
+            signal.throwIfAborted();
+            return { device, provider };
+        };
+
+        const summarizeOnDevice = async (transcript, signal) => {
+            const core = readCore();
+            const localAi = core.localAi;
+            const languages = await localAi.pickLanguages?.('summarizer', {
+                input: transcript.language,
+                output: core.displayLanguage?.()
+            }, windowRef);
+            signal.throwIfAborted();
+            if (['unavailable', 'language'].includes(languages?.availability)) return '';
+            let summarizer = null;
+            try {
+                summarizer = await localAi.create('summarizer', {
+                    type: 'tldr',
+                    length: 'short',
+                    format: 'plain-text',
+                    ...languages?.options,
+                    signal
+                }, windowRef);
+                signal.throwIfAborted();
+                const input = sampleTranscript(transcriptText(transcript.segments), DIGEST_DEVICE_CHARS);
+                return String(await summarizer.summarize(input, {
+                    context: transcript.title ? `The video is titled "${transcript.title}".` : '',
+                    signal
+                }) || '').trim();
+            } catch (error) {
+                signal.throwIfAborted();
+                logFailure('digest-on-device-summary', error);
+                return '';
+            } finally {
+                try { summarizer?.destroy?.(); } catch (_) { /* reason: summarizer teardown is best-effort */ }
+            }
+        };
+
+        const summarizeWithProvider = async (videoId, transcript, signal) => {
+            const remote = getFeatureById('aiVideoSummary');
+            await remote._requestByoHostAccess(DIGEST_FEATURE_ID);
+            signal.throwIfAborted();
+            const artifacts = readCore().aiSummaryArtifacts;
+            const prepared = artifacts.prepareCues(transcript.segments, { maxChars: DIGEST_PROVIDER_CHARS });
+            const answer = await remote._callLLM(artifacts.buildPrompt({
+                title: transcript.title,
+                videoId,
+                language: transcript.language,
+                prepared
+            }));
+            signal.throwIfAborted();
+            return artifacts.parseSummaryResponse(answer, prepared.cues).summary;
+        };
+
+        // { summary, lane } once a lane answered, { missing } when none could.
+        const summarizeUpload = async (videoId, lanes, signal) => {
+            const result = await fetchTranscript(videoId, { signal });
+            signal.throwIfAborted();
+            const segments = result?.status === 'ready' && Array.isArray(result.segments) ? result.segments : [];
+            if (transcriptText(segments).length < DIGEST_MIN_TRANSCRIPT_CHARS) return { missing: 'captions' };
+            const transcript = { segments, title: result.title || '', language: result.language || '' };
+            if (lanes.device) {
+                const summary = await summarizeOnDevice(transcript, signal);
+                if (summary) return { summary, lane: 'device' };
+            }
+            if (lanes.provider) {
+                const summary = await summarizeWithProvider(videoId, transcript, signal);
+                if (summary) return { summary, lane: 'provider' };
+            }
+            return { missing: 'model' };
+        };
+
         return {
             id: 'subscriptionGroups',
             name: t('feature_subscriptionGroups_name', 'Subscription Groups'),
@@ -179,6 +318,7 @@
             _styleElement: null,
             _toolbar: null,
             _digestPanel: null,
+            _digestRun: null,
             _healthPanel: null,
             _membersPanel: null,
             _activeGroupId: '',     // '' = all subscriptions
@@ -310,6 +450,17 @@
                     .ytkit-sub-digest-count{font-variant-numeric:tabular-nums;color:#bae6fd;font-weight:700;}
                     .ytkit-sub-digest-muted{color:rgba(226,232,240,0.58);font-variant-numeric:tabular-nums;}
                     .ytkit-sub-digest-empty{padding:10px;border-radius:6px;background:rgba(255,255,255,0.035);color:rgba(226,232,240,0.62);}
+                    .ytkit-sub-digest-summaries{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.22);}
+                    .ytkit-sub-digest-uploads{display:flex;flex-direction:column;gap:8px;margin:8px 0 0;padding:0;list-style:none;}
+                    .ytkit-sub-digest-upload{padding:8px;border-radius:6px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.055);}
+                    .ytkit-sub-digest-upload a{color:#f8fafc;font-weight:700;text-decoration:none;overflow-wrap:anywhere;}
+                    .ytkit-sub-digest-upload a:hover{text-decoration:underline;}
+                    .ytkit-sub-digest-upload a:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
+                    .ytkit-sub-digest-summary{margin:4px 0 0;overflow-wrap:anywhere;}
+                    .ytkit-sub-digest-summary[data-tone="error"]{color:#fca5a5;}
+                    html:not([dark]) .ytkit-sub-digest-upload{background:rgba(0,0,0,0.03);border-color:rgba(15,23,42,0.1);}
+                    html:not([dark]) .ytkit-sub-digest-upload a{color:var(--yt-spec-text-primary,#0f0f0f);}
+                    html:not([dark]) .ytkit-sub-digest-summary[data-tone="error"]{color:#b91c1c;}
                     .ytkit-sub-groups-empty{display:flex;flex:1 1 260px;flex-direction:column;gap:2px;min-width:220px;padding:8px 10px;border:1px dashed rgba(148,163,184,0.28);}
                     .ytkit-sub-groups-empty strong{color:#f8fafc;font:700 12px/1.3 Roboto,Arial,sans-serif;}
                     .ytkit-sub-groups-empty span{color:rgba(226,232,240,0.68);font:11px/1.35 Roboto,Arial,sans-serif;}
@@ -1237,6 +1388,8 @@
             },
 
             _closeDigestPanel(restoreFocus = false) {
+                this._digestRun?.abort();
+                this._digestRun = null;
                 this._digestPanel?.remove();
                 this._digestPanel = null;
                 this._syncPanelButtons();
@@ -1348,6 +1501,128 @@
                         'subscriptionChannelsMarkedReadTpl',
                         'Marked {count} {channels} read for {group}'
                     ).replace('{count}', marked).replace('{channels}', () => channelLabel).replace('{group}', () => label), '#22c55e', { duration: 4 });
+                }
+            },
+
+            _digestSummaryCap() {
+                const value = Math.round(Number(appState?.settings?.subscriptionDigestSummaryCap));
+                return Number.isFinite(value) && value >= 1 ? Math.min(DIGEST_CAP_MAX, value) : DIGEST_CAP_DEFAULT;
+            },
+
+            // The group's new uploads on the page, once each, in the feed's
+            // order (newest first on Subscriptions).
+            _newGroupUploads(groupId) {
+                const groups = this._readGroups();
+                if (!groups[groupId]) return [];
+                const allowed = this._getGroupChannelIdSet(groupId, groups);
+                const seen = new Set();
+                const uploads = [];
+                for (const item of this._collectRenderedCardSummaries()) {
+                    if (!item.isNew || !this._groupSetHas(allowed, item.channelId)) continue;
+                    const videoId = this._cardVideoId(item.card);
+                    if (!videoId || seen.has(videoId)) continue;
+                    seen.add(videoId);
+                    uploads.push({ videoId, title: item.title || videoId, channelName: item.channelName || '' });
+                }
+                return uploads;
+            },
+
+            // One upload at a time, up to the cap. Closing the digest stops
+            // the run between two uploads.
+            async _summarizeGroupDigest(groupId) {
+                const panel = this._digestPanel;
+                if (!panel) return;
+                this._digestRun?.abort();
+                panel.querySelector('.ytkit-sub-digest-summaries')?.remove();
+                const name = this._readGroups()[groupId]?.name || groupId;
+                const uploads = this._newGroupUploads(groupId);
+                const cap = this._digestSummaryCap();
+                const section = document.createElement('section');
+                section.className = 'ytkit-sub-digest-summaries';
+                section.setAttribute('aria-label', t('subscriptionDigestSummariesAriaTpl', 'Summaries of new uploads from {group}')
+                    .replace('{group}', () => name));
+                const heading = document.createElement('h4');
+                heading.className = 'ytkit-sub-digest-title';
+                heading.textContent = t('subscriptionDigestSummariesTitleTpl', 'New from {group}').replace('{group}', () => name);
+                const status = document.createElement('div');
+                status.className = 'ytkit-sub-digest-meta';
+                status.setAttribute('role', 'status');
+                const list = document.createElement('ol');
+                list.className = 'ytkit-sub-digest-uploads';
+                section.append(heading, status, list);
+                panel.appendChild(section);
+                if (!uploads.length) {
+                    status.textContent = t('subscriptionDigestSummariesNone', 'Nothing new from this group on the page yet. Scroll the feed to load more.');
+                    return;
+                }
+                const rows = uploads.map((upload, index) => {
+                    const item = document.createElement('li');
+                    item.className = 'ytkit-sub-digest-upload';
+                    const link = document.createElement('a');
+                    link.href = `/watch?v=${encodeURIComponent(upload.videoId)}`;
+                    link.textContent = upload.title;
+                    const channel = document.createElement('div');
+                    channel.className = 'ytkit-sub-digest-muted';
+                    channel.textContent = upload.channelName;
+                    const summary = document.createElement('p');
+                    summary.className = 'ytkit-sub-digest-summary';
+                    summary.textContent = index < cap
+                        ? t('subscriptionDigestSummaryWaiting', 'Waiting\u2026')
+                        : t('subscriptionDigestSummarySkipped', 'Not summarized this run.');
+                    item.append(link, channel, summary);
+                    list.appendChild(item);
+                    return { upload, summary };
+                });
+                const controller = new AbortController();
+                this._digestRun = controller;
+                const { signal } = controller;
+                try {
+                    const lanes = await readDigestLanes(signal);
+                    if (!lanes.device && !lanes.provider) {
+                        status.textContent = t('subscriptionDigestSummariesNoModel', 'Summaries need Chrome\'s built-in AI or your own AI key. You can add a key in the Astra Deck popup.');
+                        rows.forEach((row) => { row.summary.textContent = t('subscriptionDigestSummarySkipped', 'Not summarized this run.'); });
+                        return;
+                    }
+                    const total = Math.min(cap, rows.length);
+                    const lanesUsed = new Set();
+                    let done = 0;
+                    for (let index = 0; index < total; index += 1) {
+                        const row = rows[index];
+                        status.textContent = t('subscriptionDigestSummariesRunningTpl', 'Summarizing {current} of {total}\u2026')
+                            .replace('{current}', String(index + 1))
+                            .replace('{total}', String(total));
+                        row.summary.textContent = t('subscriptionDigestSummaryWorking', 'Summarizing\u2026');
+                        try {
+                            const result = await summarizeUpload(row.upload.videoId, lanes, signal);
+                            if (result.summary) {
+                                row.summary.textContent = result.summary;
+                                lanesUsed.add(result.lane);
+                                done += 1;
+                            } else {
+                                row.summary.textContent = result.missing === 'captions'
+                                    ? t('subscriptionDigestSummaryNoCaptions', 'No captions to summarize.')
+                                    : t('subscriptionDigestSummaryFailed', 'The AI couldn\'t summarize this one.');
+                            }
+                        } catch (error) {
+                            if (signal.aborted) return;
+                            logFailure('digest-summary', error);
+                            row.summary.textContent = describeFailureCause(error);
+                            row.summary.dataset.tone = 'error';
+                        }
+                    }
+                    const notes = [tCount(rows.length, 'subscriptionDigestSummariesDoneTpl',
+                        'Summarized {done} of {count} new upload.', 'Summarized {done} of {count} new uploads.')
+                        .replace('{done}', String(done))
+                        .replace('{count}', () => String(rows.length))];
+                    if (lanesUsed.has('device')) notes.push(t('subscriptionDigestSummariesByDevice', 'Chrome\'s built-in AI wrote them on this device.'));
+                    if (lanesUsed.has('provider')) notes.push(t('subscriptionDigestSummariesByProvider', 'Your AI provider wrote them from each video\'s captions.'));
+                    status.textContent = notes.join(' ');
+                } catch (error) {
+                    if (signal.aborted) return;
+                    logFailure('digest-summaries', error);
+                    status.textContent = describeFailureCause(error);
+                } finally {
+                    if (this._digestRun === controller) this._digestRun = null;
                 }
             },
 
@@ -1753,6 +2028,16 @@
                         this._applySort();
                     });
                     actions.append(mark, view);
+                    if (entry.groupId && appState?.settings?.subscriptionDigestSummaries === true) {
+                        const summarize = document.createElement('button');
+                        summarize.type = 'button';
+                        summarize.textContent = t('subscriptionDigestSummaries', 'Summaries');
+                        summarize.disabled = entry.newVideos === 0;
+                        summarize.setAttribute('aria-label', t('subscriptionDigestSummariesButtonAriaTpl', 'Summarize the new uploads from {group}')
+                            .replace('{group}', () => entry.name));
+                        summarize.addEventListener('click', () => { void this._summarizeGroupDigest(entry.groupId); });
+                        actions.append(summarize);
+                    }
                     row.append(name, count, rendered, actions);
                     list.appendChild(row);
                 };

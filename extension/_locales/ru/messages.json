@@ -9916,6 +9916,66 @@
   "subscriptionDigestTitle": {
     "message": "Сводка групп"
   },
+  "feature_subscriptionDigestSummaries_name": {
+    "message": "Краткие пересказы в сводке групп"
+  },
+  "feature_subscriptionDigestSummaries_desc": {
+    "message": "Добавляет кнопку «Пересказы» к каждой группе в сводке групп. Она кратко пересказывает новые видео группы с помощью встроенного ИИ Chrome или настроенного вами ИИ-провайдера, который тогда получает субтитры каждого видео."
+  },
+  "feature_subscriptionDigestSummaryCap_name": {
+    "message": "Пересказов за один запуск"
+  },
+  "feature_subscriptionDigestSummaryCap_desc": {
+    "message": "Сколько новых видео пересказывает одно нажатие «Пересказы». Остальные показываются в списке без пересказа."
+  },
+  "subscriptionDigestSummaries": {
+    "message": "Пересказы"
+  },
+  "subscriptionDigestSummariesButtonAriaTpl": {
+    "message": "Пересказать новые видео группы {group}"
+  },
+  "subscriptionDigestSummariesAriaTpl": {
+    "message": "Пересказы новых видео группы {group}"
+  },
+  "subscriptionDigestSummariesTitleTpl": {
+    "message": "Новое в группе {group}"
+  },
+  "subscriptionDigestSummariesNone": {
+    "message": "На странице пока нет ничего нового из этой группы. Прокрутите ленту, чтобы загрузить больше."
+  },
+  "subscriptionDigestSummaryWaiting": {
+    "message": "Ожидание…"
+  },
+  "subscriptionDigestSummarySkipped": {
+    "message": "В этот раз не пересказано."
+  },
+  "subscriptionDigestSummariesNoModel": {
+    "message": "Для пересказов нужен встроенный ИИ Chrome или ваш собственный ключ ИИ. Ключ можно добавить во всплывающем окне Astra Deck."
+  },
+  "subscriptionDigestSummariesRunningTpl": {
+    "message": "Пересказ {current} из {total}…"
+  },
+  "subscriptionDigestSummaryWorking": {
+    "message": "Пересказываю…"
+  },
+  "subscriptionDigestSummaryNoCaptions": {
+    "message": "Нет субтитров для пересказа."
+  },
+  "subscriptionDigestSummaryFailed": {
+    "message": "ИИ не смог пересказать это видео."
+  },
+  "subscriptionDigestSummariesDoneTplOne": {
+    "message": "Пересказано {done} из {count} нового видео."
+  },
+  "subscriptionDigestSummariesDoneTplOther": {
+    "message": "Пересказано {done} из {count} новых видео."
+  },
+  "subscriptionDigestSummariesByDevice": {
+    "message": "Их написал встроенный ИИ Chrome на этом устройстве."
+  },
+  "subscriptionDigestSummariesByProvider": {
+    "message": "Их написал ваш ИИ-провайдер по субтитрам каждого видео."
+  },
   "subscriptionDigestView": {
     "message": "Вид"
   },

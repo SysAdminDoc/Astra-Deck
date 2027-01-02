@@ -9916,6 +9916,66 @@
   "subscriptionDigestTitle": {
     "message": "グループダイジェスト"
   },
+  "feature_subscriptionDigestSummaries_name": {
+    "message": "グループダイジェストの要約"
+  },
+  "feature_subscriptionDigestSummaries_desc": {
+    "message": "グループダイジェストの各グループに「要約」ボタンを追加します。グループの新着動画を Chrome の内蔵 AI、または設定した AI プロバイダで要約します。プロバイダを使う場合は各動画の字幕がそのプロバイダに送られます。"
+  },
+  "feature_subscriptionDigestSummaryCap_name": {
+    "message": "1 回あたりの要約数"
+  },
+  "feature_subscriptionDigestSummaryCap_desc": {
+    "message": "「要約」を 1 回押したときに要約する新着動画の数です。残りは要約なしで一覧に表示されます。"
+  },
+  "subscriptionDigestSummaries": {
+    "message": "要約"
+  },
+  "subscriptionDigestSummariesButtonAriaTpl": {
+    "message": "{group} の新着動画を要約"
+  },
+  "subscriptionDigestSummariesAriaTpl": {
+    "message": "{group} の新着動画の要約"
+  },
+  "subscriptionDigestSummariesTitleTpl": {
+    "message": "{group} の新着"
+  },
+  "subscriptionDigestSummariesNone": {
+    "message": "このグループの新着はまだページにありません。フィードをスクロールして読み込んでください。"
+  },
+  "subscriptionDigestSummaryWaiting": {
+    "message": "待機中…"
+  },
+  "subscriptionDigestSummarySkipped": {
+    "message": "今回は要約していません。"
+  },
+  "subscriptionDigestSummariesNoModel": {
+    "message": "要約には Chrome の内蔵 AI か自分の AI キーが必要です。キーは Astra Deck のポップアップで追加できます。"
+  },
+  "subscriptionDigestSummariesRunningTpl": {
+    "message": "{total} 件中 {current} 件目を要約中…"
+  },
+  "subscriptionDigestSummaryWorking": {
+    "message": "要約中…"
+  },
+  "subscriptionDigestSummaryNoCaptions": {
+    "message": "要約できる字幕がありません。"
+  },
+  "subscriptionDigestSummaryFailed": {
+    "message": "AI はこの動画を要約できませんでした。"
+  },
+  "subscriptionDigestSummariesDoneTplOne": {
+    "message": "新着 {count} 件中 {done} 件を要約しました。"
+  },
+  "subscriptionDigestSummariesDoneTplOther": {
+    "message": "新着 {count} 件中 {done} 件を要約しました。"
+  },
+  "subscriptionDigestSummariesByDevice": {
+    "message": "Chrome の内蔵 AI がこのデバイス上で作成しました。"
+  },
+  "subscriptionDigestSummariesByProvider": {
+    "message": "AI プロバイダが各動画の字幕から作成しました。"
+  },
   "subscriptionDigestView": {
     "message": "表示"
   },

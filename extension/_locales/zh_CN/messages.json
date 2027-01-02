@@ -9916,6 +9916,66 @@
   "subscriptionDigestTitle": {
     "message": "分组摘要"
   },
+  "feature_subscriptionDigestSummaries_name": {
+    "message": "分组摘要中的视频总结"
+  },
+  "feature_subscriptionDigestSummaries_desc": {
+    "message": "在分组摘要的每个分组上添加一个“总结”按钮。它用 Chrome 内置 AI 或你设置的 AI 服务商总结该分组的新上传视频，使用服务商时，每个视频的字幕会发送给它。"
+  },
+  "feature_subscriptionDigestSummaryCap_name": {
+    "message": "每次总结数量"
+  },
+  "feature_subscriptionDigestSummaryCap_desc": {
+    "message": "每按一次“总结”会总结多少个新上传视频。其余的会列出，但不带总结。"
+  },
+  "subscriptionDigestSummaries": {
+    "message": "总结"
+  },
+  "subscriptionDigestSummariesButtonAriaTpl": {
+    "message": "总结 {group} 的新上传视频"
+  },
+  "subscriptionDigestSummariesAriaTpl": {
+    "message": "{group} 新上传视频的总结"
+  },
+  "subscriptionDigestSummariesTitleTpl": {
+    "message": "{group} 的新视频"
+  },
+  "subscriptionDigestSummariesNone": {
+    "message": "页面上还没有这个分组的新视频。滚动订阅内容以加载更多。"
+  },
+  "subscriptionDigestSummaryWaiting": {
+    "message": "等待中…"
+  },
+  "subscriptionDigestSummarySkipped": {
+    "message": "本次未总结。"
+  },
+  "subscriptionDigestSummariesNoModel": {
+    "message": "总结需要 Chrome 内置 AI 或你自己的 AI 密钥。你可以在 Astra Deck 弹出窗口中添加密钥。"
+  },
+  "subscriptionDigestSummariesRunningTpl": {
+    "message": "正在总结第 {current} 个，共 {total} 个…"
+  },
+  "subscriptionDigestSummaryWorking": {
+    "message": "正在总结…"
+  },
+  "subscriptionDigestSummaryNoCaptions": {
+    "message": "没有可总结的字幕。"
+  },
+  "subscriptionDigestSummaryFailed": {
+    "message": "AI 无法总结这个视频。"
+  },
+  "subscriptionDigestSummariesDoneTplOne": {
+    "message": "已总结 {count} 个新上传中的 {done} 个。"
+  },
+  "subscriptionDigestSummariesDoneTplOther": {
+    "message": "已总结 {count} 个新上传中的 {done} 个。"
+  },
+  "subscriptionDigestSummariesByDevice": {
+    "message": "由 Chrome 内置 AI 在此设备上生成。"
+  },
+  "subscriptionDigestSummariesByProvider": {
+    "message": "由你的 AI 服务商根据每个视频的字幕生成。"
+  },
   "subscriptionDigestView": {
     "message": "查看"
   },

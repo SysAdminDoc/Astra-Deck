@@ -588,6 +588,8 @@
   "subscriptionLastVisitData": {},
   "subscriptionUnsubscribeStagingData": {},
   "subscriptionAiTags": false,
+  "subscriptionDigestSummaries": false,
+  "subscriptionDigestSummaryCap": 5,
   "subscriptionAiTagData": {},
   "subscriptionFilterLive": false,
   "subscriptionFilterStreamed": false,
