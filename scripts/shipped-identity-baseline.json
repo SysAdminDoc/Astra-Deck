@@ -538,6 +538,8 @@
     "subsVlcPlaylist",
     "subscriptionAiTagData",
     "subscriptionAiTags",
+    "subscriptionDigestSummaries",
+    "subscriptionDigestSummaryCap",
     "subscriptionFilterLive",
     "subscriptionFilterStreamed",
     "subscriptionGroupData",
