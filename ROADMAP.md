@@ -10,13 +10,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P2
 
-- [ ] P2: Check four breakages rivals shipped against Astra's versions of the same features
-  Why: 2026 store reviews report these broken in rival extensions, and Astra ships all four features.
-  Evidence: AMO reviews of a Shorts blocker stuck in a redirect loop (2026-12-07), a recommendations blocker that took the playlist Next and Replay buttons (2026-12-29), forced quality that never reached Shorts (2026-06-12), and volume and caption defaults that didn't stick (2026-12-14).
-  Touches: a probe in `scripts/`, plus whichever of Redirect Shorts, the related-video hiders, the quality forcer or Remember Volume turns out broken.
-  Acceptance: a probe run shows no loop when YouTube sends `/watch` back to `/shorts`, Next and Replay stay in a playlist with related videos and the end screen hidden, forced quality applies on `#shorts-player`, and volume and caption defaults hold across two navigations. Anything broken gets fixed in the same pass.
-  Complexity: S
-
 - [ ] P2: Move the Violentmonkey smoke fixture to 2.50.0
   Why: the userscript manager smoke installs Violentmonkey 2.47.0, three releases behind what AMO serves.
   Evidence: `scripts/userscript-manager-fixtures.json:8`; AMO's version list (2.50.0, 2026-10-26); the 2.50.7 beta (2026-12-20) scopes `GM_cookie` to the script's domains.

@@ -109,6 +109,21 @@ test('formats from the previous video leave the label to decide', () => {
     assert.equal(pick('TMO4NH8HAHQ', { responseVideoId: 'someOtherId' }), 'hd1080', 'with no label and no formats, nothing is skipped');
 });
 
+test('on a Short the quality goes to the Shorts player, not the watch player YouTube keeps beside it', () => {
+    // A signed-out probe on 2027-01-01 opened a Short directly and found both
+    // #movie_player and #shorts-player on the page.
+    const start = mainWorldSource.indexOf('    function isShortsPath() {');
+    const end = mainWorldSource.indexOf('    function getVideoId() {', start);
+    assert.ok(start > -1 && end > start, 'the player lookup must exist');
+    const players = { movie_player: { id: 'movie_player' }, 'shorts-player': { id: 'shorts-player' } };
+    const lookup = (pathname) => vm.runInNewContext(`${mainWorldSource.slice(start, end)} getPlayer().id`, {
+        location: { pathname },
+        document: { getElementById: (id) => players[id] || null, querySelector: () => null },
+    });
+    assert.equal(lookup('/shorts/cx_R8_5d94M'), 'shorts-player');
+    assert.equal(lookup('/watch'), 'movie_player');
+});
+
 test('a quality picked for a context stays as chosen', () => {
     const forcer = qualityForcer({ href: 'https://www.youtube.com/watch?v=0N1_0SUGlDQ', bridge: { 'data-ytkit-quality-target': 'hd1080' } });
     forcer.setSkip(true);
