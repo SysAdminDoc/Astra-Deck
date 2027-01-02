@@ -4821,6 +4821,12 @@
   "feature_localAiTranscriptQa_name": {
     "message": "文字起こし Q&A"
   },
+  "feature_describePausedFrame_desc": {
+    "message": "プレーヤーに「説明」ボタンを追加します。動画を一時停止し、画面に映っている内容を Chrome の内蔵 AI が説明して、スクリーンリーダーが読み上げます。その内容について1つ質問もできます。フレームはデバイスの外に出ません。ボタンは内蔵 AI が画像を見られる環境でのみ表示されます。"
+  },
+  "feature_describePausedFrame_name": {
+    "message": "一時停止中のフレームを説明"
+  },
   "feature_localSubtitleFile_desc": {
     "message": "パソコンの .srt または .vtt ファイルを読み込み、動画に字幕として表示するボタンをプレーヤーに追加します。"
   },
@@ -6872,6 +6878,51 @@
   },
   "localAiModelDownloading": {
     "message": "デバイス上の AI モデルをダウンロード中"
+  },
+  "frameDescribeAsk": {
+    "message": "質問する"
+  },
+  "frameDescribeAskHint": {
+    "message": "質問は1フレームにつき1つです。新しく質問するには、もう一度「説明」を押してください。"
+  },
+  "frameDescribeAskLabel": {
+    "message": "このフレームについて1つ質問する"
+  },
+  "frameDescribeButton": {
+    "message": "説明"
+  },
+  "frameDescribeButtonTitle": {
+    "message": "一時停止してこのフレームを説明"
+  },
+  "frameDescribeClose": {
+    "message": "閉じる"
+  },
+  "frameDescribeFailed": {
+    "message": "今回はフレームを説明できませんでした。もう一度お試しください。"
+  },
+  "frameDescribeHeadingTpl": {
+    "message": "{time} のフレーム"
+  },
+  "frameDescribeNoFrame": {
+    "message": "映像がまだ読み込まれていません。少し待ってからもう一度お試しください。"
+  },
+  "frameDescribeProtected": {
+    "message": "この動画の映像は読み取れないため、説明できません。"
+  },
+  "frameDescribeQuestionFailed": {
+    "message": "今回は質問に答えられませんでした。"
+  },
+  "frameDescribeStop": {
+    "message": "停止"
+  },
+  "frameDescribeThinking": {
+    "message": "質問について考えています…"
+  },
+  "frameDescribeUnavailable": {
+    "message": "このブラウザの内蔵 AI は画像を見ることができません。"
+  },
+  "frameDescribeWorking": {
+    "message": "フレームを見ています…"
   },
   "localAiOtherLanguage": {
     "message": "デバイス上の AI モデルはまだあなたの言語で書けないため、動画の言語か英語で表示しています。"

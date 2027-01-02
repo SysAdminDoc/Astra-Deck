@@ -5219,6 +5219,7 @@ const STORAGE_KEYS = Object.freeze({
             // v3.30.0 — Research workspace
             localAiSummary: false,                     // Uses Chrome's built-in ai.summarizer when available
             localAiTranscriptQa: false,                // Uses Chrome's Prompt API (Gemini Nano) for transcript Q&A
+            describePausedFrame: false,               // Describe button on the player (on-device Prompt API with image input)
             transcriptQaLane: 'on-device',             // on-device | configured-provider
             researchSpacedReview: false,               // Export study/work data to Markdown + CSV
             researchTranscriptIndex: false,            // IndexedDB-backed transcript search across visited videos
@@ -35948,6 +35949,23 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             description: t('feature_localAiSummary_desc', 'Summarizes the video with Chrome\u2019s built-in model. Without it, Astra uses the AI provider you set up, or picks key lines from the captions on your device if you haven\u2019t set one up.'),
             group: 'Research',
             icon: 'sparkles',
+            pages: [PageTypes.WATCH]
+        }),
+        createLazyFeatureEntry(['features/frame-describe/index.js'], () => globalThis.YTKitFeatures?.frameDescribe?.createFrameDescribeFeature?.({
+            PageTypes,
+            injectStyle,
+            addNavigateRule,
+            removeNavigateRule,
+            addScopedMutationRule,
+            removeScopedMutationRule,
+            debugLog: (tag, message) => DebugManager.log(tag, message),
+            t
+        }), {
+            id: 'describePausedFrame',
+            name: t('feature_describePausedFrame_name', 'Describe the Paused Frame'),
+            description: t('feature_describePausedFrame_desc', 'Adds a Describe button to the player. It pauses the video and has Chrome\'s built-in AI describe the picture on screen, which your screen reader reads out, and you can ask one question about it. The frame stays on your device. The button only shows where the built-in AI can look at pictures.'),
+            group: 'Research',
+            icon: 'eye',
             pages: [PageTypes.WATCH]
         }),
         // ═══════════════════════════════════════════════════════════════════

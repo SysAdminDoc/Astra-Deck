@@ -4821,6 +4821,12 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Вопросы по расшифровке"
   },
+  "feature_describePausedFrame_desc": {
+    "message": "Добавляет в плеер кнопку «Описать». Она ставит видео на паузу, и встроенный ИИ Chrome описывает изображение на экране, а программа чтения с экрана зачитывает описание. Можно задать один вопрос о кадре. Кадр остаётся на вашем устройстве. Кнопка появляется только там, где встроенный ИИ умеет смотреть изображения."
+  },
+  "feature_describePausedFrame_name": {
+    "message": "Описание кадра на паузе"
+  },
   "feature_localSubtitleFile_desc": {
     "message": "Добавляет в плеер кнопку, которая загружает файл .srt или .vtt с компьютера и показывает его как субтитры к видео."
   },
@@ -6872,6 +6878,51 @@
   },
   "localAiModelDownloading": {
     "message": "Загрузка модели ИИ на устройство"
+  },
+  "frameDescribeAsk": {
+    "message": "Спросить"
+  },
+  "frameDescribeAskHint": {
+    "message": "Один вопрос на кадр. Чтобы задать новый, снова нажмите «Описать»."
+  },
+  "frameDescribeAskLabel": {
+    "message": "Задайте один вопрос об этом кадре"
+  },
+  "frameDescribeButton": {
+    "message": "Описать"
+  },
+  "frameDescribeButtonTitle": {
+    "message": "Поставить на паузу и описать этот кадр"
+  },
+  "frameDescribeClose": {
+    "message": "Закрыть"
+  },
+  "frameDescribeFailed": {
+    "message": "Сейчас не удалось описать кадр. Попробуйте ещё раз."
+  },
+  "frameDescribeHeadingTpl": {
+    "message": "Кадр на {time}"
+  },
+  "frameDescribeNoFrame": {
+    "message": "Изображение ещё не загрузилось. Попробуйте чуть позже."
+  },
+  "frameDescribeProtected": {
+    "message": "Изображение этого видео нельзя прочитать, поэтому его нельзя описать."
+  },
+  "frameDescribeQuestionFailed": {
+    "message": "Сейчас не удалось ответить на этот вопрос."
+  },
+  "frameDescribeStop": {
+    "message": "Стоп"
+  },
+  "frameDescribeThinking": {
+    "message": "Думаем над вашим вопросом…"
+  },
+  "frameDescribeUnavailable": {
+    "message": "Встроенный ИИ этого браузера не умеет смотреть изображения."
+  },
+  "frameDescribeWorking": {
+    "message": "Смотрим на кадр…"
   },
   "localAiOtherLanguage": {
     "message": "Модель ИИ на устройстве пока не пишет на вашем языке, поэтому текст на языке видео или на английском."

@@ -657,6 +657,7 @@
     "sbOwnRanges",
     "watchedTitleSearch",
     "aiCommentSummary",
+    "describePausedFrame",
     "chatHighlightRules",
     "chatMembersOnly",
     "dwBlackScreenFirst"

@@ -117,7 +117,7 @@
             { labelKey: 'settingsSectionFilters', fallback: 'Filters', match: /.*/ }
         ],
         'Watch Page': [
-            { labelKey: 'settingsSectionTranscriptAi', fallback: 'Transcript & AI', match: /^(transcriptAiHandoff|transcriptViewer|aiVideoSummary|keyMoments|copyChapterMarkdown|localAiSummary|localAiTranscriptQa|transcriptQaLane|researchTranscriptIndex|researchTranscriptSearchPanel|researchSpacedReview)$/ },
+            { labelKey: 'settingsSectionTranscriptAi', fallback: 'Transcript & AI', match: /^(transcriptAiHandoff|transcriptViewer|aiVideoSummary|keyMoments|copyChapterMarkdown|localAiSummary|localAiTranscriptQa|describePausedFrame|transcriptQaLane|researchTranscriptIndex|researchTranscriptSearchPanel|researchSpacedReview)$/ },
             { labelKey: 'settingsSectionPlayerChrome', fallback: 'Player chrome', match: /^(removeScrubber|softBottomGradient|hideSeekChip|keepControlsWhileSeeking|hideChannelWatermark|alwaysShowProgressBar|autoSkipChapters|chapterNavButtons|hideAutoplayToggle|floatingLogoOnWatch|stickyVideo|scrollToPlayer|playlistEnhancer|playlistSearch|watchPageTabs|focusedMode|zenMode)$/ },
             // YouTube's own AI surfaces, kept together so the whole answer to
             // "turn this off" is visible at once. These sit ahead of Page

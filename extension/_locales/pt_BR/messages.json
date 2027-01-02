@@ -4821,6 +4821,12 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Perguntas sobre a transcrição"
   },
+  "feature_describePausedFrame_desc": {
+    "message": "Adiciona um botão Descrever ao player. Ele pausa o vídeo e pede à IA integrada do Chrome que descreva a imagem na tela, que o seu leitor de tela lê em voz alta, e você pode fazer uma pergunta sobre ela. O quadro fica no seu dispositivo. O botão só aparece onde a IA integrada consegue ver imagens."
+  },
+  "feature_describePausedFrame_name": {
+    "message": "Descrever o quadro pausado"
+  },
   "feature_localSubtitleFile_desc": {
     "message": "Adiciona ao player um botão que carrega um arquivo .srt ou .vtt do seu computador e o mostra como legendas no vídeo."
   },
@@ -6872,6 +6878,51 @@
   },
   "localAiModelDownloading": {
     "message": "Baixando o modelo de IA no dispositivo"
+  },
+  "frameDescribeAsk": {
+    "message": "Perguntar"
+  },
+  "frameDescribeAskHint": {
+    "message": "Uma pergunta por quadro. Clique em Descrever de novo para fazer outra."
+  },
+  "frameDescribeAskLabel": {
+    "message": "Faça uma pergunta sobre este quadro"
+  },
+  "frameDescribeButton": {
+    "message": "Descrever"
+  },
+  "frameDescribeButtonTitle": {
+    "message": "Pausar e descrever este quadro"
+  },
+  "frameDescribeClose": {
+    "message": "Fechar"
+  },
+  "frameDescribeFailed": {
+    "message": "Não foi possível descrever o quadro desta vez. Tente de novo."
+  },
+  "frameDescribeHeadingTpl": {
+    "message": "Quadro em {time}"
+  },
+  "frameDescribeNoFrame": {
+    "message": "A imagem ainda não carregou. Tente de novo daqui a pouco."
+  },
+  "frameDescribeProtected": {
+    "message": "A imagem deste vídeo não pode ser lida, então não pode ser descrita."
+  },
+  "frameDescribeQuestionFailed": {
+    "message": "Não foi possível responder a essa pergunta desta vez."
+  },
+  "frameDescribeStop": {
+    "message": "Parar"
+  },
+  "frameDescribeThinking": {
+    "message": "Pensando na sua pergunta…"
+  },
+  "frameDescribeUnavailable": {
+    "message": "A IA integrada deste navegador não consegue ver imagens."
+  },
+  "frameDescribeWorking": {
+    "message": "Olhando o quadro…"
   },
   "localAiOtherLanguage": {
     "message": "O modelo de IA do dispositivo ainda não escreve no seu idioma, então isto está no idioma do vídeo ou em inglês."

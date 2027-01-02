@@ -6,6 +6,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+
+- Describe the Paused Frame adds a Describe button to the player for viewers who are blind or have low vision. Press it and the video pauses, then Chrome's built-in AI describes what's on screen (people, what's happening, the setting and any text, quoted). The description shows under the player and your screen reader reads it out without moving focus. You can ask one question about the same frame, and pressing Describe again starts fresh. The frame never leaves your computer, and the button only shows up where the browser's built-in AI can take pictures. It's off until you turn it on.
+
 ### Fixed
 
 - Sum Up the Comments now works with Edge's built-in AI. Edge tucks an invisible AI mark into what its model writes, and where that mark landed the themes couldn't be read, so the summary failed. The built-in model is now asked for the answer in a fixed shape, which Edge leaves unmarked, and any mark that still turns up between the pieces of the answer is skipped.

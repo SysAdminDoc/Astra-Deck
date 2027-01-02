@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.129.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `580` entries across `18` categories |
-| Runtime graph | `157` modules, including `62` peeled feature modules and `373` declared feature IDs |
+| Settings schema | `581` entries across `18` categories |
+| Runtime graph | `158` modules, including `63` peeled feature modules and `374` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 573 settings, with its default, the values it takes and which builds have it.
+Every one of the 574 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -890,7 +890,7 @@ Every one of the 573 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Research, wellbeing, and AI</strong>: 27 settings</summary>
+<summary><strong>Research, wellbeing, and AI</strong>: 28 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -906,6 +906,7 @@ Every one of the 573 settings, with its default, the values it takes and which b
 | <a id="setting-dwWatchTimeWeek"></a><strong>DW watch time week</strong><br><code>dwWatchTimeWeek</code> | Stores the week-keyed watch-time total that the Weekly Watch Limit counts against. | Default: <code>{&quot;week&quot;:&quot;&quot;,&quot;seconds&quot;:0}</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v4.124.0</code> |
 | <a id="setting-localAiSummary"></a><strong>Local AI Summary (Browser Built-In)</strong><br><code>localAiSummary</code> | Summarizes the video with Chrome's built-in model. Without it, Astra uses the AI provider you set up, or picks key lines from the captions on your device if you haven't set one up. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Experimental<br>Since <code>v0.1.0</code> |
 | <a id="setting-localAiTranscriptQa"></a><strong>Transcript Q&amp;A</strong><br><code>localAiTranscriptQa</code> | Ask questions about the video and get answers that link to the moment they come from. It works with Chrome's built-in AI or the AI service you set up. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v0.1.0</code> |
+| <a id="setting-describePausedFrame"></a><strong>Describe the Paused Frame</strong><br><code>describePausedFrame</code> | Adds a Describe button to the player. It pauses the video and has Chrome's built-in AI describe the picture on screen, which your screen reader reads out, and you can ask one question about it. The frame stays on your device. The button only shows where the built-in AI can look at pictures. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Requires <code>promptApi</code><br>Experimental<br>Since <code>v4.130.0</code> |
 | <a id="setting-transcriptQaLane"></a><strong>Transcript Q&amp;A provider</strong><br><code>transcriptQaLane</code> | Choose on-device processing or the configured OpenAI, Anthropic, Gemini, or Ollama provider. | Default: <code>on-device</code><br>Values: <code>on-device</code>, <code>configured-provider</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v4.84.3</code> |
 | <a id="setting-researchSpacedReview"></a><strong>Study / Work Export</strong><br><code>researchSpacedReview</code> | Exports your timestamp bookmarks and watch time as Markdown or CSV. It can also collect the transcripts of up to 20 videos on the page. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-researchTranscriptIndex"></a><strong>Transcript Search Index</strong><br><code>researchTranscriptIndex</code> | Saves the captions of videos you watch so you can search them later, without opening YouTube's transcript panel. They stay on this device, in the browser's IndexedDB storage. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |

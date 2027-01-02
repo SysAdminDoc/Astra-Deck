@@ -4840,6 +4840,12 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Transcript Q&A"
   },
+  "feature_describePausedFrame_desc": {
+    "message": "Adds a Describe button to the player. It pauses the video and has Chrome's built-in AI describe the picture on screen, which your screen reader reads out, and you can ask one question about it. The frame stays on your device. The button only shows where the built-in AI can look at pictures."
+  },
+  "feature_describePausedFrame_name": {
+    "message": "Describe the Paused Frame"
+  },
   "feature_localSubtitleFile_desc": {
     "message": "Adds a player button that loads an .srt or .vtt file from your computer and shows it as captions on the video."
   },
@@ -6900,6 +6906,51 @@
   },
   "localAiModelDownloading": {
     "message": "Downloading on-device AI model"
+  },
+  "frameDescribeAsk": {
+    "message": "Ask"
+  },
+  "frameDescribeAskHint": {
+    "message": "One question per frame. Press Describe again for a new one."
+  },
+  "frameDescribeAskLabel": {
+    "message": "Ask one question about this frame"
+  },
+  "frameDescribeButton": {
+    "message": "Describe"
+  },
+  "frameDescribeButtonTitle": {
+    "message": "Pause and describe this frame"
+  },
+  "frameDescribeClose": {
+    "message": "Close"
+  },
+  "frameDescribeFailed": {
+    "message": "The frame couldn’t be described this time. Try again."
+  },
+  "frameDescribeHeadingTpl": {
+    "message": "Frame at {time}"
+  },
+  "frameDescribeNoFrame": {
+    "message": "The picture hasn’t loaded yet. Try again in a moment."
+  },
+  "frameDescribeProtected": {
+    "message": "This video’s picture can’t be read, so it can’t be described."
+  },
+  "frameDescribeQuestionFailed": {
+    "message": "That question couldn’t be answered this time."
+  },
+  "frameDescribeStop": {
+    "message": "Stop"
+  },
+  "frameDescribeThinking": {
+    "message": "Thinking about your question…"
+  },
+  "frameDescribeUnavailable": {
+    "message": "This browser’s built-in AI can’t look at pictures."
+  },
+  "frameDescribeWorking": {
+    "message": "Looking at the frame…"
   },
   "localAiOtherLanguage": {
     "message": "The on-device AI model can’t write in your language yet, so this is in the video’s language or English."

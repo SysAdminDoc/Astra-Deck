@@ -598,6 +598,7 @@
   "subscriptionFilterStreamed": false,
   "localAiSummary": false,
   "localAiTranscriptQa": false,
+  "describePausedFrame": false,
   "transcriptQaLane": "on-device",
   "researchSpacedReview": false,
   "researchTranscriptIndex": false,

@@ -4821,6 +4821,12 @@
   "feature_localAiTranscriptQa_name": {
     "message": "대본 Q&A"
   },
+  "feature_describePausedFrame_desc": {
+    "message": "플레이어에 설명 버튼을 추가합니다. 동영상을 일시정지하고 Chrome 내장 AI가 화면 속 장면을 설명하면 스크린 리더가 읽어 주며, 그 장면에 대해 질문 하나를 할 수 있습니다. 프레임은 기기 밖으로 나가지 않습니다. 버튼은 내장 AI가 이미지를 볼 수 있는 곳에서만 나타납니다."
+  },
+  "feature_describePausedFrame_name": {
+    "message": "일시정지한 프레임 설명"
+  },
   "feature_localSubtitleFile_desc": {
     "message": "컴퓨터의 .srt 또는 .vtt 파일을 불러와 동영상에 자막으로 보여 주는 버튼을 플레이어에 추가합니다."
   },
@@ -6872,6 +6878,51 @@
   },
   "localAiModelDownloading": {
     "message": "기기용 AI 모델 다운로드 중"
+  },
+  "frameDescribeAsk": {
+    "message": "질문하기"
+  },
+  "frameDescribeAskHint": {
+    "message": "프레임마다 질문은 하나입니다. 새로 물으려면 설명을 다시 누르세요."
+  },
+  "frameDescribeAskLabel": {
+    "message": "이 프레임에 대해 질문 하나 하기"
+  },
+  "frameDescribeButton": {
+    "message": "설명"
+  },
+  "frameDescribeButtonTitle": {
+    "message": "일시정지하고 이 프레임 설명"
+  },
+  "frameDescribeClose": {
+    "message": "닫기"
+  },
+  "frameDescribeFailed": {
+    "message": "이번에는 프레임을 설명하지 못했습니다. 다시 시도하세요."
+  },
+  "frameDescribeHeadingTpl": {
+    "message": "{time} 프레임"
+  },
+  "frameDescribeNoFrame": {
+    "message": "화면이 아직 불러와지지 않았습니다. 잠시 후 다시 시도하세요."
+  },
+  "frameDescribeProtected": {
+    "message": "이 동영상의 화면은 읽을 수 없어 설명할 수 없습니다."
+  },
+  "frameDescribeQuestionFailed": {
+    "message": "이번에는 질문에 답하지 못했습니다."
+  },
+  "frameDescribeStop": {
+    "message": "중지"
+  },
+  "frameDescribeThinking": {
+    "message": "질문에 대해 생각하는 중…"
+  },
+  "frameDescribeUnavailable": {
+    "message": "이 브라우저의 내장 AI는 이미지를 볼 수 없습니다."
+  },
+  "frameDescribeWorking": {
+    "message": "프레임을 보는 중…"
   },
   "localAiOtherLanguage": {
     "message": "기기용 AI 모델이 아직 사용자의 언어로 쓰지 못해 동영상의 언어나 영어로 표시합니다."

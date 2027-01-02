@@ -247,12 +247,12 @@ The runtime loader and its packaged JavaScript modules are web-accessible becaus
 
 | Build profile | Browser target | Exact resource set | Paths | `use_dynamic_url` |
 | --- | --- | --- | ---: | --- |
-| `store-safe` | chromium | A | 128 | `true` on every entry |
-| `store-safe` | firefox | A | 128 | omitted |
-| `chromium-store` | chromium | B | 127 | `true` on every entry |
-| `chromium-store` | firefox | B | 127 | omitted |
-| `github-full` | chromium | A | 128 | `true` on every entry |
-| `github-full` | firefox | A | 128 | omitted |
+| `store-safe` | chromium | A | 129 | `true` on every entry |
+| `store-safe` | firefox | A | 129 | omitted |
+| `chromium-store` | chromium | B | 128 | `true` on every entry |
+| `chromium-store` | firefox | B | 128 | omitted |
+| `github-full` | chromium | A | 129 | `true` on every entry |
+| `github-full` | firefox | A | 129 | omitted |
 
 #### Resource set A
 
@@ -386,6 +386,7 @@ Entry 2 resource paths:
 - `features/filmot-title-restore/index.js`
 - `features/watch-later/index.js`
 - `features/local-summary/index.js`
+- `features/frame-describe/index.js`
 - `features/comment-draft/index.js`
 - `features/comment-summary/index.js`
 - `features/channel-intro-outro/index.js`
@@ -538,6 +539,7 @@ Entry 2 resource paths:
 - `features/filmot-title-restore/index.js`
 - `features/watch-later/index.js`
 - `features/local-summary/index.js`
+- `features/frame-describe/index.js`
 - `features/comment-draft/index.js`
 - `features/comment-summary/index.js`
 - `features/channel-intro-outro/index.js`

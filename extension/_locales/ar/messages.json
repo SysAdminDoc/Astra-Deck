@@ -4821,6 +4821,12 @@
   "feature_localAiTranscriptQa_name": {
     "message": "أسئلة وأجوبة النص"
   },
+  "feature_describePausedFrame_desc": {
+    "message": "يضيف زر «وصف» إلى المشغّل. يوقف الفيديو مؤقتًا ويطلب من الذكاء الاصطناعي المدمج في Chrome وصف الصورة على الشاشة، فيقرؤها قارئ الشاشة، ويمكنك طرح سؤال واحد عنها. يبقى الإطار على جهازك. لا يظهر الزر إلا حيث يستطيع الذكاء الاصطناعي المدمج رؤية الصور."
+  },
+  "feature_describePausedFrame_name": {
+    "message": "وصف الإطار المتوقف"
+  },
   "feature_localSubtitleFile_desc": {
     "message": "يضيف زرًا إلى المشغل يحمّل ملف ‎.srt أو ‎.vtt من جهازك ويعرضه كترجمة على الفيديو."
   },
@@ -6872,6 +6878,51 @@
   },
   "localAiModelDownloading": {
     "message": "جارٍ تنزيل نموذج الذكاء الاصطناعي على الجهاز"
+  },
+  "frameDescribeAsk": {
+    "message": "اسأل"
+  },
+  "frameDescribeAskHint": {
+    "message": "سؤال واحد لكل إطار. اضغط «وصف» مرة أخرى لطرح سؤال جديد."
+  },
+  "frameDescribeAskLabel": {
+    "message": "اطرح سؤالًا واحدًا عن هذا الإطار"
+  },
+  "frameDescribeButton": {
+    "message": "وصف"
+  },
+  "frameDescribeButtonTitle": {
+    "message": "أوقف مؤقتًا وصِف هذا الإطار"
+  },
+  "frameDescribeClose": {
+    "message": "إغلاق"
+  },
+  "frameDescribeFailed": {
+    "message": "تعذّر وصف الإطار هذه المرة. حاول مرة أخرى."
+  },
+  "frameDescribeHeadingTpl": {
+    "message": "الإطار عند {time}"
+  },
+  "frameDescribeNoFrame": {
+    "message": "لم تُحمَّل الصورة بعد. حاول مرة أخرى بعد لحظة."
+  },
+  "frameDescribeProtected": {
+    "message": "تتعذّر قراءة صورة هذا الفيديو، لذا لا يمكن وصفها."
+  },
+  "frameDescribeQuestionFailed": {
+    "message": "تعذّرت الإجابة عن هذا السؤال هذه المرة."
+  },
+  "frameDescribeStop": {
+    "message": "إيقاف"
+  },
+  "frameDescribeThinking": {
+    "message": "جارٍ التفكير في سؤالك…"
+  },
+  "frameDescribeUnavailable": {
+    "message": "لا يستطيع الذكاء الاصطناعي المدمج في هذا المتصفح رؤية الصور."
+  },
+  "frameDescribeWorking": {
+    "message": "جارٍ النظر إلى الإطار…"
   },
   "localAiOtherLanguage": {
     "message": "لا يكتب نموذج الذكاء الاصطناعي على الجهاز بلغتك بعد، لذلك هذا النص بلغة الفيديو أو بالإنجليزية."

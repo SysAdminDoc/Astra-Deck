@@ -4821,6 +4821,12 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Transkript-Fragen"
   },
+  "feature_describePausedFrame_desc": {
+    "message": "Fügt dem Player eine Schaltfläche „Beschreiben“ hinzu. Sie hält das Video an und lässt Chromes eingebaute KI das Bild beschreiben, das dein Screenreader vorliest, und du kannst eine Frage dazu stellen. Das Bild bleibt auf deinem Gerät. Die Schaltfläche erscheint nur, wo die eingebaute KI Bilder ansehen kann."
+  },
+  "feature_describePausedFrame_name": {
+    "message": "Angehaltenes Bild beschreiben"
+  },
   "feature_localSubtitleFile_desc": {
     "message": "Fügt dem Player eine Schaltfläche hinzu, die eine .srt- oder .vtt-Datei von deinem Computer lädt und als Untertitel im Video zeigt."
   },
@@ -6872,6 +6878,51 @@
   },
   "localAiModelDownloading": {
     "message": "KI-Modell wird auf das Gerät geladen"
+  },
+  "frameDescribeAsk": {
+    "message": "Fragen"
+  },
+  "frameDescribeAskHint": {
+    "message": "Eine Frage pro Bild. Klick noch einmal auf „Beschreiben“ für eine neue."
+  },
+  "frameDescribeAskLabel": {
+    "message": "Eine Frage zu diesem Bild stellen"
+  },
+  "frameDescribeButton": {
+    "message": "Beschreiben"
+  },
+  "frameDescribeButtonTitle": {
+    "message": "Anhalten und dieses Bild beschreiben"
+  },
+  "frameDescribeClose": {
+    "message": "Schließen"
+  },
+  "frameDescribeFailed": {
+    "message": "Das Bild konnte diesmal nicht beschrieben werden. Versuch es noch einmal."
+  },
+  "frameDescribeHeadingTpl": {
+    "message": "Bild bei {time}"
+  },
+  "frameDescribeNoFrame": {
+    "message": "Das Bild ist noch nicht geladen. Versuch es gleich noch einmal."
+  },
+  "frameDescribeProtected": {
+    "message": "Das Bild dieses Videos lässt sich nicht lesen und daher nicht beschreiben."
+  },
+  "frameDescribeQuestionFailed": {
+    "message": "Diese Frage konnte diesmal nicht beantwortet werden."
+  },
+  "frameDescribeStop": {
+    "message": "Stopp"
+  },
+  "frameDescribeThinking": {
+    "message": "Deine Frage wird bearbeitet…"
+  },
+  "frameDescribeUnavailable": {
+    "message": "Die eingebaute KI dieses Browsers kann keine Bilder ansehen."
+  },
+  "frameDescribeWorking": {
+    "message": "Bild wird angesehen…"
   },
   "localAiOtherLanguage": {
     "message": "Das KI-Modell auf deinem Gerät kann deine Sprache noch nicht schreiben, darum ist dies in der Sprache des Videos oder auf Englisch."

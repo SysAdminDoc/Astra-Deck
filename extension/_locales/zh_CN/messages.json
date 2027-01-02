@@ -4821,6 +4821,12 @@
   "feature_localAiTranscriptQa_name": {
     "message": "转录问答"
   },
+  "feature_describePausedFrame_desc": {
+    "message": "在播放器中添加“描述”按钮。它会暂停视频，让 Chrome 内置 AI 描述屏幕上的画面，由屏幕阅读器朗读，你还可以就画面提一个问题。画面不会离开你的设备。只有在内置 AI 能查看图片时才会显示该按钮。"
+  },
+  "feature_describePausedFrame_name": {
+    "message": "描述暂停的画面"
+  },
   "feature_localSubtitleFile_desc": {
     "message": "在播放器中添加一个按钮，可从电脑加载 .srt 或 .vtt 文件并作为字幕显示在视频上。"
   },
@@ -6872,6 +6878,51 @@
   },
   "localAiModelDownloading": {
     "message": "正在下载设备端 AI 模型"
+  },
+  "frameDescribeAsk": {
+    "message": "提问"
+  },
+  "frameDescribeAskHint": {
+    "message": "每个画面只能问一个问题。再次点击“描述”即可重新提问。"
+  },
+  "frameDescribeAskLabel": {
+    "message": "就这个画面提一个问题"
+  },
+  "frameDescribeButton": {
+    "message": "描述"
+  },
+  "frameDescribeButtonTitle": {
+    "message": "暂停并描述这个画面"
+  },
+  "frameDescribeClose": {
+    "message": "关闭"
+  },
+  "frameDescribeFailed": {
+    "message": "这次无法描述画面，请重试。"
+  },
+  "frameDescribeHeadingTpl": {
+    "message": "{time} 的画面"
+  },
+  "frameDescribeNoFrame": {
+    "message": "画面还没有加载。请稍后再试。"
+  },
+  "frameDescribeProtected": {
+    "message": "无法读取这个视频的画面，因此无法描述。"
+  },
+  "frameDescribeQuestionFailed": {
+    "message": "这次无法回答这个问题。"
+  },
+  "frameDescribeStop": {
+    "message": "停止"
+  },
+  "frameDescribeThinking": {
+    "message": "正在思考你的问题…"
+  },
+  "frameDescribeUnavailable": {
+    "message": "此浏览器的内置 AI 无法查看图片。"
+  },
+  "frameDescribeWorking": {
+    "message": "正在查看画面…"
   },
   "localAiOtherLanguage": {
     "message": "设备端 AI 模型还不能用你的语言写作，所以这里用的是视频的语言或英语。"

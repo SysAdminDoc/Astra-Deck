@@ -40,13 +40,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: create, rename and delete named lists, add from any card, import a YouTube playlist into one, and play a list in order. Lists travel with backups.
   Complexity: M
 
-- [ ] P3: Describe the paused frame for blind and low-vision viewers
-  Why: ViDscribe shows on-demand description and questions about a frame help these viewers, and Chrome's Prompt API now takes image input.
-  Evidence: arXiv 2603.14662; chromestatus 5134603979063296; the frame grab at `extension/ytkit.js:15567`.
-  Touches: `extension/core/local-ai.js`, a new control on the player, a live region.
-  Acceptance: on pause, Describe sends the frame to the on-device model, reads the answer through a polite live region, and accepts one follow-up question. It's off where image input isn't available. On Edge the answer carries Microsoft's watermark, so the screen reader check in `Roadmap_Blocked.md` also confirms it doesn't change what's spoken.
-  Complexity: M
-
 - [ ] P3: Try the userscript in ScriptCat 1.6.0
   Why: ScriptCat's 1.6.0 beta moves GM APIs out of the page's reach, and the smoke covers only Tampermonkey and Violentmonkey.
   Evidence: ScriptCat's v1.6.0-beta release (2026-12-28); `scripts/smoke-userscript-managers.js:151-155` refuses other managers.

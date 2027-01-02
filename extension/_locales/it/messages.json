@@ -4821,6 +4821,12 @@
   "feature_localAiTranscriptQa_name": {
     "message": "Domande sulla trascrizione"
   },
+  "feature_describePausedFrame_desc": {
+    "message": "Aggiunge al player un pulsante Descrivi. Mette in pausa il video e fa descrivere all'IA integrata di Chrome l'immagine sullo schermo, che il tuo lettore di schermo legge ad alta voce, e puoi fare una domanda al riguardo. Il fotogramma resta sul tuo dispositivo. Il pulsante compare solo dove l'IA integrata può guardare le immagini."
+  },
+  "feature_describePausedFrame_name": {
+    "message": "Descrivi il fotogramma in pausa"
+  },
   "feature_localSubtitleFile_desc": {
     "message": "Aggiunge al player un pulsante che carica un file .srt o .vtt dal tuo computer e lo mostra come sottotitoli sul video."
   },
@@ -6872,6 +6878,51 @@
   },
   "localAiModelDownloading": {
     "message": "Download del modello di IA sul dispositivo"
+  },
+  "frameDescribeAsk": {
+    "message": "Chiedi"
+  },
+  "frameDescribeAskHint": {
+    "message": "Una domanda per fotogramma. Premi di nuovo Descrivi per farne un'altra."
+  },
+  "frameDescribeAskLabel": {
+    "message": "Fai una domanda su questo fotogramma"
+  },
+  "frameDescribeButton": {
+    "message": "Descrivi"
+  },
+  "frameDescribeButtonTitle": {
+    "message": "Metti in pausa e descrivi questo fotogramma"
+  },
+  "frameDescribeClose": {
+    "message": "Chiudi"
+  },
+  "frameDescribeFailed": {
+    "message": "Questa volta non è stato possibile descrivere il fotogramma. Riprova."
+  },
+  "frameDescribeHeadingTpl": {
+    "message": "Fotogramma a {time}"
+  },
+  "frameDescribeNoFrame": {
+    "message": "L'immagine non è ancora stata caricata. Riprova tra un momento."
+  },
+  "frameDescribeProtected": {
+    "message": "L'immagine di questo video non può essere letta, quindi non può essere descritta."
+  },
+  "frameDescribeQuestionFailed": {
+    "message": "Questa volta non è stato possibile rispondere alla domanda."
+  },
+  "frameDescribeStop": {
+    "message": "Ferma"
+  },
+  "frameDescribeThinking": {
+    "message": "Sto pensando alla tua domanda…"
+  },
+  "frameDescribeUnavailable": {
+    "message": "L'IA integrata di questo browser non può guardare le immagini."
+  },
+  "frameDescribeWorking": {
+    "message": "Sto guardando il fotogramma…"
   },
   "localAiOtherLanguage": {
     "message": "Il modello di IA sul dispositivo non scrive ancora nella tua lingua, quindi questo testo è nella lingua del video o in inglese."
