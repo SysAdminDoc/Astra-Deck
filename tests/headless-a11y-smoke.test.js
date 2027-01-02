@@ -131,8 +131,13 @@ test('rendered accessibility fixes remain pinned at their root causes', () => {
         'the side panel must loosen compact heading metrics before 320px reflow');
     assert.match(
         ytkit,
-        /#secondary:not\(:has\(ytd-live-chat-frame:not\(\[hidden\]\), \.ytkit-bookmarks-container, #ytkit-transcript-panel, ytd-engagement-panel-section-list-renderer\[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"\]:not\(\[target-id="engagement-panel-ads"\]\)\)\)/,
-        'related-video hiding must preserve transcript and bookmark surfaces and an open YouTube panel'
+        /#secondary:not\(:has\(ytd-live-chat-frame:not\(\[hidden\]\), \.ytkit-bookmarks-container, #ytkit-transcript-panel, ytd-engagement-panel-section-list-renderer\[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"\]:not\(\[target-id="engagement-panel-ads"\]\), ytd-playlist-panel-renderer#playlist:not\(\[hidden\]\)\)\)/,
+        'related-video hiding must preserve transcript and bookmark surfaces, an open YouTube panel and the playlist being played'
+    );
+    assert.match(
+        ytkit,
+        /\[target-id="engagement-panel-comments-section"\]\[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"\], ytd-playlist-panel-renderer#playlist:not\(\[hidden\]\)\)\) \{ display: none !important; \}/,
+        'Focused Mode must keep the playlist being played when it collapses the right column'
     );
 });
 
