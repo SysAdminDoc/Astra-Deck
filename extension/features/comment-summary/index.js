@@ -152,7 +152,7 @@
                 if (this._styleElement) return;
                 this._styleElement = injectStyle(`
                     .ytkit-comment-summary-bar{display:inline-flex;align-items:center;margin-inline-start:16px;}
-                    .ytkit-comment-summary-bar button,.ytkit-comment-summary__close{min-height:36px;padding:0 14px;border:0;border-radius:18px;background:rgba(255,255,255,0.1);color:#f1f1f1;font:500 14px/36px Roboto,Arial,sans-serif;cursor:pointer;}
+                    .ytkit-comment-summary-bar button,.ytkit-comment-summary__close{min-height:36px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,255,255,0.1);color:#f1f1f1;font:500 14px/36px Roboto,Arial,sans-serif;cursor:pointer;}
                     .ytkit-comment-summary-bar button:hover,.ytkit-comment-summary__close:hover{background:rgba(255,255,255,0.2);}
                     .ytkit-comment-summary-bar button:focus-visible,.ytkit-comment-summary__close:focus-visible{outline:2px solid #3ea6ff;outline-offset:2px;}
                     .ytkit-comment-summary{margin:12px 0 20px;padding:12px 16px;border:1px solid rgba(255,255,255,0.14);border-radius:12px;color:#f1f1f1;font:400 14px/20px Roboto,Arial,sans-serif;}

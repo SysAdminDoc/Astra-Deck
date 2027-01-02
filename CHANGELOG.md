@@ -9,6 +9,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Fixed
 
 - Sum Up the Comments now works with Edge's built-in AI. Edge tucks an invisible AI mark into what its model writes, and where that mark landed the themes couldn't be read, so the summary failed. The built-in model is now asked for the answer in a fixed shape, which Edge leaves unmarked, and any mark that still turns up between the pieces of the answer is skipped.
+- The Sum up and Close buttons of Sum Up the Comments have the same rounded corners as the rest of Astra Deck's buttons instead of full pills.
 
 ## [4.129.0] (2027-01-01)
 
