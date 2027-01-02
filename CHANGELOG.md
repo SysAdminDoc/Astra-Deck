@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.136.0] (2027-01-02)
+
 ### Added
 
 - Watch Page Tabs has a new Tab Bar Position setting. Pick Right column and the bar moves to the top of the right column, where it adds Related, Playlist and Chat tabs next to Comments, Chapters and Transcript, and the comments move over with it. A live stream opens on Chat and a playlist on Playlist, and whichever tab you pick stays picked on the next video. Theater Split, Hide Related Videos, Focused Mode and narrow windows put the bar back under the video, and turning the feature off puts the comments back where YouTube had them.

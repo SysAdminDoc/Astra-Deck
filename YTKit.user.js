@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         YTKit v4.135.0
+// @name         YTKit v4.136.0
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.135.0
+// @version      4.136.0
 // @description  The Astra Deck YouTube extension as a userscript, with the same features, settings panel and themes. Loads its three YTKit libraries through @require, and downloads use the optional Astra Downloader companion app.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -48,19 +48,19 @@
 // @connect      generativelanguage.googleapis.com
 // @connect      apiv1.filmot.com
 // @connect      *
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/YTKit-core.user.js#sha256=90214d4ce65cacd816888510c4499716108e5c8ceb0b589918da6287b0fa67be
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/YTKit-features.user.js#sha256=84e195f4c1a0bc9390e96b3299f660c322db4c15a528f134bd56fff02dbc60f9
-// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/YTKit-app.user.js#sha256=2c814b81b2a74fbdb115edf6ea542a83ba8c2dcd5da4be827bc3071baa64c831
-// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/ar/messages.json#sha256=c83c3084b21af5ee728eec714bf06afa4aa2b287e9f18b94a31b896adf44e9c9
-// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/de/messages.json#sha256=53fbe3da988e2608a398204c56d83e138badc702a1d7098d06023bcdcc540c35
-// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/es/messages.json#sha256=1ae113daf71a4a7ca7e2d8d7eb41cd2ca4498f624cee7dcb167a4418c54010df
-// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/fr/messages.json#sha256=5ca2a46055f5e2545fe29d1343b864522261f6bc56719bda621a1ba0eb559426
-// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/it/messages.json#sha256=74cc6be19f6829d0b0c5632d2a25de6adbb209f493de40c1ea5aad02624b8ce1
-// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/ja/messages.json#sha256=441f921427b50f54777d07d52ed82b9815ef22486eff190112654249ba6b9f3f
-// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/ko/messages.json#sha256=ddfa7c27b5d512f9d1cc6daf3ea656b11c6583e456a9e5fd4fc494f3ec71721b
-// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/pt_BR/messages.json#sha256=624a34f35cd3b06838300939ad331b788fa6d2ac4c3903490189d4ff0aa68ed7
-// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/ru/messages.json#sha256=f0e8c0aeda962c5175ac3045f95330ee74e09914ab12b5718a5f4e79c00031da
-// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@67761945a64bfedbe9ab0cc8ac70ec3859253fc2/extension/_locales/zh_CN/messages.json#sha256=e3179995aa4c68763bf216be3ab0ee39b081ad5ed91ae4cf256ce5b2612b2c46
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/YTKit-core.user.js#sha256=10075968aa26f84474722a343a0d4808a784f9d2d4a9173e341598a87302fe8b
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/YTKit-features.user.js#sha256=e1afeac8ac82b83b2e019a6c3abca29557315ed23c04fd11caedcc7feb94c004
+// @require      https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/YTKit-app.user.js#sha256=cdd72c65b11c0382ca52a8ac03eb788deca4d16ee0f7c63ca29186838003ce51
+// @resource     astra-locale-ar https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/ar/messages.json#sha256=3e13a7a8f486899536dd961d968cf762cab064463affc17af6a772b4716dfdfe
+// @resource     astra-locale-de https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/de/messages.json#sha256=c2287f72e7c52c16514633ec3b4dd25e13240aa4c4d9a2e4dabf7a24b0ef330d
+// @resource     astra-locale-es https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/es/messages.json#sha256=85104262173607c4ecc9099f75b17482c3df0c4845d7ee9261f3fda47fe36c32
+// @resource     astra-locale-fr https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/fr/messages.json#sha256=e5403ac379b4341be7555ac9c0665df8f8e6db550ccd7d988c03f4eba1d2954a
+// @resource     astra-locale-it https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/it/messages.json#sha256=c1eff4d1d6ab214114eb301841494e48f0f5a18138f06574634fbf2e0eda1b89
+// @resource     astra-locale-ja https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/ja/messages.json#sha256=1c5fc52990e6b4048ab9c8e89e0dfad1b98dbc1169ea3afd5382eac20190b601
+// @resource     astra-locale-ko https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/ko/messages.json#sha256=635dae9e10d094e5ed76a1c1f05549eeca0bcafa92cca86664960a15da5ef694
+// @resource     astra-locale-pt_BR https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/pt_BR/messages.json#sha256=76f2435df8fd8a75f83f4a7512676b05da364607701fd58fb5474c4d06f1975e
+// @resource     astra-locale-ru https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/ru/messages.json#sha256=6768112a20462850f8bada755441c18577681ca831344bb9bad9ce682f434cd4
+// @resource     astra-locale-zh_CN https://cdn.jsdelivr.net/gh/SysAdminDoc/Astra-Deck@v4.136.0/extension/_locales/zh_CN/messages.json#sha256=edf859dd68b54e5e4c26b4e73a3071073466f597c3dc9d36a3eb9731aacf3a4b
 // ==/UserScript==
 
 // Generated by sync-userscript.js. Do not edit: the code that runs is the
@@ -73,7 +73,7 @@
 // to probe the LAN. The extension refuses it for the same reason.
 
 const ASTRA_DECK_BUILD = {
-	"version": "4.135.0",
+	"version": "4.136.0",
 	"runtimeId": "astra-deck-userscript",
 	"menuLabel": "Open Astra Deck settings",
 	"credentialMenuLabel": "AI provider key",
@@ -134,7 +134,7 @@ const ASTRA_DECK_BUILD = {
 			"https://*/*"
 		],
 		"minimum_chrome_version": "120",
-		"version": "4.135.0",
+		"version": "4.136.0",
 		"x-ytkit-build-profile": "github-full",
 		"x-ytkit-host": "userscript"
 	},
