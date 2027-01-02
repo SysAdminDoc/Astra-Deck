@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { fakeTreeDocument } = require('../helpers/monolith');
 require('../../extension/core/failure-copy.js');
+require('../../extension/core/ai-summary-artifacts.js');
 const {
     createCommentSummaryFeature,
     readLoadedComments,
@@ -48,7 +49,11 @@ function onDevice(answer, seen = {}) {
         has: (kind) => kind === 'prompt',
         availability: async () => 'available',
         create: async () => ({
-            prompt: async (prompt) => { seen.prompt = prompt; return answer; },
+            prompt: async (prompt, options = {}) => {
+                (seen.asks = seen.asks || []).push(options.responseConstraint ? 'schema' : 'plain');
+                seen.prompt = prompt;
+                return typeof answer === 'function' ? answer(options) : answer;
+            },
             destroy() { seen.destroyed = true; }
         })
     };
@@ -167,4 +172,21 @@ test('leaving the video takes the button and the themes away', async () => {
     page.feature.destroy();
     assert.equal(page.feature._state, null);
     assert.ok(!page.header.querySelector('.ytkit-comment-summary-bar'), 'the button is gone');
+});
+
+test('Edge\'s AI mark between the JSON tokens keeps the themes, and a model without schemas is asked again', async () => {
+    const mark = String.fromCharCode(0x200b, 0x034f, 0x2060, 0x200b);
+    const marked = `{${mark}"themes":[{"kind":"praise",${mark}"label":"Clear${mark}","summary":"Liked it.","count":2}]}`;
+    assert.deepEqual(parseThemes(marked, 3).map((t) => [t.kind, t.count]), [['praise', 2]]);
+
+    const seen = {};
+    const page = setup({
+        localAi: onDevice((options) => {
+            if (options.responseConstraint) throw Object.assign(new Error('schema'), { name: 'NotSupportedError' });
+            return THEMES;
+        }, seen)
+    });
+    await press(page.state.button);
+    assert.deepEqual(seen.asks, ['schema', 'plain']);
+    assert.equal(page.state.list.children.length, 3);
 });

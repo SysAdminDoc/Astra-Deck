@@ -33,6 +33,31 @@
         `Answer with JSON only, in this shape: {"themes":[{"kind":"praise","label":"...","summary":"...","count":3}]}, with at most ${MAX_THEMES} themes, the biggest first.`
     ].join(' ');
 
+    // Handed to the Prompt API so the answer holds this shape. Edge also leaves
+    // its AI mark off an answer made this way.
+    const THEMES_SCHEMA = Object.freeze({
+        type: 'object',
+        properties: {
+            themes: {
+                type: 'array',
+                maxItems: MAX_THEMES,
+                items: {
+                    type: 'object',
+                    properties: {
+                        kind: { type: 'string' },
+                        label: { type: 'string' },
+                        summary: { type: 'string' },
+                        count: { type: 'number' }
+                    },
+                    required: ['kind', 'label', 'summary', 'count'],
+                    additionalProperties: false
+                }
+            }
+        },
+        required: ['themes'],
+        additionalProperties: false
+    });
+
     function cleanText(value, max) {
         return String(value ?? '').replace(/[\u200b\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
     }
@@ -64,7 +89,10 @@
     // Models wrap JSON in a code fence or a sentence, so this takes the outer
     // object and checks every field. Anything it can't use is dropped.
     function parseThemes(value, readCount) {
-        const text = String(value ?? '');
+        // Edge marks on-device text as AI-written with characters JSON can't
+        // parse between its tokens; the mark inside the strings stays.
+        const unmark = globalThis.YTKitCore?.aiSummaryArtifacts?.dropAiMarkBetweenTokens;
+        const text = typeof unmark === 'function' ? unmark(String(value ?? '')) : String(value ?? '');
         const start = text.indexOf('{');
         const end = text.lastIndexOf('}');
         if (start < 0 || end <= start) return null;
@@ -202,7 +230,14 @@
                     }, win);
                     signal.throwIfAborted();
                     this._setStatus(t('commentSummaryWorking', 'Reading the comments on your device\u2026'));
-                    return String(await session.prompt(prompt, { signal }) || '');
+                    try {
+                        return String(await session.prompt(prompt, { signal, responseConstraint: THEMES_SCHEMA }) || '');
+                    } catch (error) {
+                        // A model that can't hold to a schema still reads the shape in the instructions.
+                        if (error?.name !== 'NotSupportedError') throw error;
+                        signal.throwIfAborted();
+                        return String(await session.prompt(prompt, { signal }) || '');
+                    }
                 } catch (error) {
                     signal.throwIfAborted();
                     debugLog('CommentSummary', `On-device summary failed: ${error?.message}`);

@@ -9809,6 +9809,7 @@ __astraDeckRegistry["core/ai-summary-artifacts.js"] = function (globalThis, self
 		QA_SCHEMA_VERSION,
 		artifactToMarkdown,
 		appendQaTurn,
+		dropAiMarkBetweenTokens,
 		SUMMARY_FOCUSES,
 		SUMMARY_FORMATS,
 		SUMMARY_LENGTHS,
