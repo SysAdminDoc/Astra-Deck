@@ -211,6 +211,15 @@
         };
     }
 
+    // Hands the main thread back between chunks of long work. scheduler.yield()
+    // (Chrome 129+, Firefox 142+) picks the work up again ahead of other queued
+    // tasks, where a zero timeout waits at the back of the queue.
+    function yieldToMain() {
+        const scheduler = globalThis.scheduler;
+        if (typeof scheduler?.yield === 'function') return scheduler.yield();
+        return new Promise((resolve) => setTimeout(resolve, 0));
+    }
+
     async function scanTranscriptRecordsChunked(records, query, options = {}) {
         const normalizedQuery = normalizeSearchQuery(query);
         if (normalizedQuery.length < 3) return [];
@@ -219,7 +228,7 @@
         const maxHits = Math.max(1, Math.min(200, Number(options.maxHits) || 200));
         const yieldControl = typeof options.yieldControl === 'function'
             ? options.yieldControl
-            : () => new Promise((resolve) => setTimeout(resolve, 0));
+            : yieldToMain;
         const onChunk = typeof options.onChunk === 'function' ? options.onChunk : () => {};
         const hits = [];
         let chunkBytes = 0;
@@ -264,6 +273,7 @@
         estimateRecordBytes,
         planTranscriptEviction,
         summarizeTranscriptIndex,
-        scanTranscriptRecordsChunked
+        scanTranscriptRecordsChunked,
+        yieldToMain
     });
 })();

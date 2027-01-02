@@ -51,7 +51,7 @@ function build({ stored = null, settings = {}, hider = null } = {}) {
         now: () => state.minute * 60000,
         isPageVisible: () => state.visible,
         IntersectionObserverCtor: class {
-            constructor(callback) { this.callback = callback; this.targets = new Set(); observer = this; }
+            constructor(callback, options) { this.callback = callback; this.options = options; this.targets = new Set(); observer = this; }
             observe(target) { this.targets.add(target); }
             unobserve(target) { this.targets.delete(target); }
             disconnect() { this.targets.clear(); }
@@ -66,6 +66,7 @@ function build({ stored = null, settings = {}, hider = null } = {}) {
     return {
         feature, state, appState, verdicts, goto, show, timers,
         observed: () => observer?.targets.size || 0,
+        observerOptions: () => observer?.options,
         wait: () => withTimers(() => { while (timers.length) timers.shift().fn(); }),
         watch: (card, id) => withTimers(() => verdicts().watch(card, id)),
         // YouTube reports a feed that grew as it was scrolled the same way.
@@ -89,6 +90,8 @@ test('a video seen in enough separate visits and never opened is hidden from the
     env.visit();
     assert.equal(env.verdicts().hides(A), true);
     assert.equal(env.verdicts().hides(B), false);
+    // Half the card in view, reported at most every 100 ms per card.
+    assert.deepEqual(env.observerOptions(), { threshold: 0.5, delay: 100 });
 });
 
 test('one visit counts once, and so does coming back within half an hour', () => {

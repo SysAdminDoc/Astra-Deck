@@ -73,6 +73,29 @@ test('1000 by 200000 fixture yields within 2 MB and cancellation applies by the 
     assert.ok(chunks[0].records > 0 && chunks[0].records < records.length);
 });
 
+test('long scans yield through scheduler.yield() where it exists, and a zero timeout elsewhere', async (t) => {
+    const helpers = loadHelpers();
+    const records = Array.from({ length: 40 }, (_, index) => ({
+        videoId: `B${String(index).padStart(10, '0')}`,
+        title: `Fixture ${index}`,
+        text: index === 39 ? `${'y'.repeat(20000)} the last line` : 'y'.repeat(20000)
+    }));
+    const previous = globalThis.scheduler;
+    t.after(() => { globalThis.scheduler = previous; });
+
+    let yields = 0;
+    globalThis.scheduler = { yield() { yields += 1; return Promise.resolve(); } };
+    const hits = await helpers.scanTranscriptRecordsChunked(records, 'the last line', { maxChunkBytes: 65536 });
+    assert.equal(hits.length, 1);
+    assert.ok(yields > 0, 'scheduler.yield() hands the thread back between chunks');
+
+    globalThis.scheduler = undefined;
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const pending = helpers.yieldToMain();
+    t.mock.timers.tick(0);
+    await pending;
+});
+
 test('malformed and captionless transcript records fail before an IndexedDB write', () => {
     const helpers = loadHelpers();
     assert.throws(() => helpers.prepareTranscriptRecord({ videoId: '../bad', text: 'caption' }), /Invalid transcript video id/);

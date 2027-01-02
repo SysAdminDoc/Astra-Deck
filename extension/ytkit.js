@@ -36843,7 +36843,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         });
                         afterKey = result.afterKey;
                         done = result.done;
-                        if (!done) await new Promise((resolve) => setTimeout(resolve, 0));
+                        if (!done) await helpers.yieldToMain();
                     }
                     helpers.throwIfAborted(signal);
                     await new Promise((resolve, reject) => {

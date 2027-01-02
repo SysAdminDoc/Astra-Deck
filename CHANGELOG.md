@@ -22,6 +22,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - With Speed Through Silence and Per-Channel Speed Memory both on, the doubled speed of a quiet stretch was saved as the channel's speed and came back once the sound did, so videos got stuck fast. That speed isn't remembered now.
 - A regex filter that repeats a backreference, like `(.+)\1+$`, could spend half a second on one long comment or chat message. Filters shaped like that are refused when you enter them, and a backreference counts toward the existing limit on open-ended repeats.
 
+### Changed
+
+- Searching saved transcripts and upgrading the transcript index hand the page back between chunks with `scheduler.yield()` where the browser has it, so the rest of YouTube's work doesn't wait behind them. Hide Videos You Pass Over hears about a card at most every 100 ms while you scroll, in browsers that support that.
+
 ## [4.123.0] (2027-01-01)
 
 ### Added

@@ -106,7 +106,9 @@
             seen = new Set();
             stopLooking();
             if (onHome && typeof IntersectionObserverCtor === 'function') {
-                observer = new IntersectionObserverCtor(onLook, { threshold: 0.5 });
+                // delay spaces out the reports for a card flicking in and out of
+                // view while scrolling (Firefox 163+ and Chrome; others ignore it).
+                observer = new IntersectionObserverCtor(onLook, { threshold: 0.5, delay: 100 });
             }
         }
 
