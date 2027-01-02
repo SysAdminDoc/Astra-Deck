@@ -89,7 +89,10 @@
         return [parent, ...rows];
     }
 
-    const surface = Object.freeze({ BRIDGE_ATTR, KEY_ROWS, LIST_KEY, createYouTubeKeysFeatures, offRows });
+    // The list setting and the row tokens the in-page panel offers, for
+    // scripts/check-settings.js to hold against the popup's knownValues.
+    const ARRAY_MODELS = Object.freeze([Object.freeze({ key: LIST_KEY, values: KEY_ROWS })]);
+    const surface = Object.freeze({ ARRAY_MODELS, BRIDGE_ATTR, KEY_ROWS, LIST_KEY, createYouTubeKeysFeatures, offRows });
     const features = globalThis.YTKitFeatures || (globalThis.YTKitFeatures = {});
     features.youtubeKeys = surface;
     if (typeof module !== 'undefined' && module.exports) module.exports = surface;

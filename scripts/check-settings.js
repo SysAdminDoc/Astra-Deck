@@ -392,9 +392,35 @@ for (const key of runtimeArrayKeys) {
         issues.push(`in-page _arrayKey "${key}" has no schema knownValues vocabulary`);
     }
 }
+// Feature modules that build their sub-toggle rows in code publish the same
+// model as ARRAY_MODELS ({ key, values }) on their exported surface.
+const FEATURES_DIR = path.join(REPO_ROOT, 'extension', 'features');
+const moduleArrayModels = new Map();
+for (const name of fs.readdirSync(FEATURES_DIR)) {
+    const file = path.join(FEATURES_DIR, name, 'index.js');
+    if (!fs.existsSync(file) || !fs.readFileSync(file, 'utf8').includes('ARRAY_MODELS')) continue;
+    for (const model of require(file).ARRAY_MODELS || []) {
+        moduleArrayModels.set(model.key, { file: `extension/features/${name}/index.js`, values: [...model.values] });
+    }
+}
+for (const [key, model] of moduleArrayModels) {
+    const entry = SETTINGS_SCHEMA.find((candidate) => candidate.key === key);
+    if (!entry || !Array.isArray(entry.knownValues)) {
+        issues.push(`${model.file} models "${key}" but the schema has no knownValues for it`);
+    }
+}
 for (const entry of SETTINGS_SCHEMA.filter((candidate) => Array.isArray(candidate.knownValues))) {
     const marker = `_arrayKey:'${entry.key}'`;
     const markerAt = ytkitSource.indexOf(marker);
+    const moduleModel = moduleArrayModels.get(entry.key);
+    if (markerAt === -1 && moduleModel) {
+        const known = new Set(entry.knownValues);
+        const missing = moduleModel.values.filter((token) => !known.has(token));
+        if (missing.length) {
+            issues.push(`knownValues for "${entry.key}" omit in-page token(s): ${missing.join(', ')}`);
+        }
+        continue;
+    }
     if (markerAt === -1) {
         issues.push(`knownValues entry "${entry.key}" has no in-page _arrayKey sub-toggle model`);
         continue;
