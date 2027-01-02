@@ -654,8 +654,12 @@ test('sponsorBlock stale cache markers are category-filtered and annotated', () 
     assert.ok(renderEnd > renderStart, '_renderBarSegments must close before _clearBarSegments');
     const renderBody = block.slice(renderStart, renderEnd);
 
-    assert.match(renderBody, /const\s+enabledCats\s*=\s*this\._getEnabledCategories\(\)/,
+    // _activeCategories() is the enabled categories read fresh, plus the
+    // ranges someone marked on the player while that switch is on.
+    assert.match(renderBody, /const\s+enabledCats\s*=\s*this\._activeCategories\(\)/,
         'Cached segment rendering must re-read the current enabled categories');
+    assert.match(block, /_activeCategories\(\)\s*\{\s*const\s+cats\s*=\s*this\._getEnabledCategories\(\);/,
+        'the active categories must come from a fresh read of the enabled ones');
     assert.match(renderBody, /enabledCats\.includes\(seg\.category\)/,
         'Cached segments from disabled categories must not render markers');
     assert.match(renderBody, /bar\.dataset\.ytkitCacheSource\s*=\s*'stale'/,
