@@ -79,7 +79,7 @@
                 this._btn = btn;
             },
             async _removeWatched(btn) {
-                if (!doc) return;
+                if (!doc || !this._isWatchLater()) return;
                 btn.disabled = true;
                 btn.setAttribute?.('aria-busy', 'true');
                 btn.textContent = t('watchLaterScanning', 'Scanning…');
@@ -98,16 +98,15 @@
                         return;
                     }
                     let removed = 0;
-                    const startedOnWatchLater = this._isWatchLater();
+                    const here = () => !this._destroyed && this._isWatchLater();
                     for (let i = 0; i < targets.length; i++) {
-                        if (this._destroyed || (startedOnWatchLater && !this._isWatchLater())) break;
+                        if (!here()) break;
                         btn.textContent = t('watchLaterRemovingProgress', 'Removing {current} / {total}…')
                             .replace('{current}', String(i + 1))
                             .replace('{total}', String(targets.length));
                         const videoId = targets[i];
                         const row = findRowForVideo(doc, PLAYLIST_PAGE_ROW_SELECTOR, readPlaylistPageRow, videoId);
                         if (!row) continue;
-                        const here = () => !this._destroyed && (!startedOnWatchLater || this._isWatchLater());
                         if (await removePlaylistRow(row, { videoId, alive: here })) removed++;
                         else if (!here()) break;
                         // Small gap so YouTube's Polymer can process each mutation
@@ -144,6 +143,12 @@
                 const css = `.ytkit-wl-cleanup{margin-inline-start:8px;padding:8px 14px;background:#7f1d1d;color:#fecaca;border:1px solid #991b1b;border-radius:6px;font:600 13px/1 Roboto,Arial,sans-serif;cursor:pointer}.ytkit-wl-cleanup:hover{background:#991b1b;color:#fff}.ytkit-wl-cleanup:disabled{opacity:.7;cursor:progress}.ytkit-wl-cleanup:focus-visible{outline:2px solid var(--yt-spec-call-to-action,#3ea6ff);outline-offset:2px}html:not([dark]) .ytkit-wl-cleanup{background:#fee2e2;color:#991b1b;border-color:rgba(153,27,27,0.4)}html:not([dark]) .ytkit-wl-cleanup:hover{background:#fecaca;color:#7f1d1d}`;
                 this._styleEl = injectStyle(css, this.id, true);
                 this._navRule = () => {
+                    // The playlist header can carry over to another playlist,
+                    // whose own "Remove from" item the button would then press.
+                    if (!this._isWatchLater()) {
+                        (this._btn || doc?.getElementById?.('ytkit-wl-cleanup'))?.remove?.();
+                        this._btn = null;
+                    }
                     if (this._navTimer) clearTimeout(this._navTimer);
                     this._navTimer = setTimeout(() => {
                         this._navTimer = null;
@@ -212,7 +217,6 @@
             _matched: null,
             _running: false,
             _undoRunning: false,
-            _lastSessionId: null,
             _sessionSequence: 0,
             _undoAllBtn: null,
             _UNDO_BATCH_LIMIT: 25,
@@ -521,10 +525,18 @@
                 const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
                 return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
             },
+            // Exports what the filters match, in the order shown. Rows loaded
+            // since the last preview are matched first.
             _exportScan(format) {
-                const entries = this._scanRows().map(({ videoId, title, channel, durationSec, watchedPct, watchedState, ageDays, publishedAt }) => (
+                this._refreshPreview();
+                const rows = Array.isArray(this._matched) ? this._matched : this._scanRows();
+                const entries = rows.map(({ videoId, title, channel, durationSec, watchedPct, watchedState, ageDays, publishedAt }) => (
                     { videoId, title, channel, durationSec, watchedPct, watchedState, ageDays, publishedAt, url: `https://www.youtube.com/watch?v=${videoId}` }
                 ));
+                if (!entries.length) {
+                    showToast(t('wlwbEmptyTitle', 'No videos in this view'), '#f59e0b', { duration: 3, tone: 'warning' });
+                    return;
+                }
                 const stamp = new Date().toISOString().slice(0, 10);
                 if (format === 'csv') {
                     const head = 'videoId,title,channel,durationSec,watchedPct,watchedState,ageDays,publishedAt,url';
@@ -559,7 +571,6 @@
                     url: `https://www.youtube.com/watch?v=${videoId}`
                 }));
                 storageWriteJSON(this._LOG_KEY, [...current, ...records].slice(-500));
-                this._lastSessionId = sessionId;
                 return sessionId;
             },
 
@@ -572,10 +583,6 @@
                 return this._readRemovalLog()
                     .filter(entry => entry?.videoId && !entry.restoredAt)
                     .sort((a, b) => (Number(b.removedAt) || 0) - (Number(a.removedAt) || 0));
-            },
-
-            _latestSessionId() {
-                return this._recoverableLog().find(entry => entry.sessionId)?.sessionId || null;
             },
 
             _updateRemovalLogEntry(entry, update) {
@@ -672,7 +679,13 @@
                     body
                 });
                 if (!response.ok) throw new Error(`YouTube returned HTTP ${response.status}`);
-                return response.json();
+                // A refused edit still comes back as HTTP 200; only the payload
+                // status says whether the video went back in.
+                const data = await response.json();
+                if (!String(data?.status || '').includes('SUCCEEDED')) {
+                    throw new Error('YouTube did not change Watch Later');
+                }
+                return data;
             },
 
             async _restoreEntry(entry, { silent = false } = {}) {
@@ -701,11 +714,13 @@
                 }
             },
 
+            // A toast's Undo passes its own run. The panel's Undo all passes
+            // nothing and restores the videos the panel lists, whichever run
+            // removed them.
             async _undoSession(sessionId = null) {
                 if (this._undoRunning) return 0;
-                const targetSession = sessionId || this._lastSessionId || this._latestSessionId();
                 const entries = this._recoverableLog()
-                    .filter(entry => !targetSession || entry.sessionId === targetSession)
+                    .filter(entry => !sessionId || entry.sessionId === sessionId)
                     .slice(0, this._UNDO_BATCH_LIMIT);
                 if (!entries.length) {
                     showToast(t('wlwbNothingToUndo', 'No removed Watch Later videos are waiting for Undo.'), '#f59e0b', {
@@ -715,6 +730,8 @@
                     return 0;
                 }
                 this._undoRunning = true;
+                this._renderRecovery();
+                this._undoAllBtn?.setAttribute?.('aria-busy', 'true');
                 let restored = 0;
                 try {
                     for (const entry of entries) {
@@ -722,6 +739,7 @@
                     }
                 } finally {
                     this._undoRunning = false;
+                    this._undoAllBtn?.removeAttribute?.('aria-busy');
                 }
                 this._renderRecovery();
                 showToast(tCount(entries.length, 'wlwbRestoredBatchTpl',
@@ -755,14 +773,18 @@
                 this._running = true;
                 runBtn.disabled = true;
                 const removed = [];
+                let attempted = 0;
                 let sessionId = null;
                 try {
                     for (let i = 0; i < batch.length; i++) {
                         if (!this._isWatchLater() || !this._panel?.isConnected) break;
+                        attempted++;
                         runBtn.textContent = t('wlwbRemovingTpl', `Removing ${i + 1} / ${batch.length}…`)
                             .replace('{current}', String(i + 1))
                             .replace('{total}', String(batch.length));
-                        if (!batch[i].row.isConnected) continue;
+                        // _removeRow finds the row again by video: YouTube
+                        // rebinds rows after each removal, so a detached
+                        // element from the scan doesn't mean the video is gone.
                         const ok = await this._removeRow(batch[i]);
                         if (ok) removed.push(batch[i]);
                     }
@@ -786,12 +808,36 @@
                         onClick: () => this._undoSession(sessionId)
                     };
                 }
-                showToast(tCount(removed.length, 'wlwbRemovedToastTpl',
-                    'Removed {count} video{remaining}. Recovery list is in the removal log.',
-                    'Removed {count} videos{remaining}. Recovery list is in the removal log.')
-                    .replace('{count}', String(removed.length))
-                    .replace('{remaining}', remainingNote), '#22c55e', toastOptions);
+                const failed = attempted - removed.length;
+                // Same note Remove Watched gives when YouTube's menu item is
+                // missing. One toast replaces another, so it rides along.
+                const failedNote = failed > 0
+                    ? tCount(failed, 'watchLaterRemoveFailed',
+                        'Couldn\'t remove {count} video. YouTube\'s menu item wasn\'t found.',
+                        'Couldn\'t remove {count} videos. YouTube\'s menu item wasn\'t found.')
+                        .replace('{count}', String(failed))
+                    : '';
+                const removedText = removed.length
+                    ? tCount(removed.length, 'wlwbRemovedToastTpl',
+                        'Removed {count} video{remaining}. Recovery list is in the removal log.',
+                        'Removed {count} videos{remaining}. Recovery list is in the removal log.')
+                        .replace('{count}', String(removed.length))
+                        .replace('{remaining}', remainingNote)
+                    : '';
+                if (failed > 0) toastOptions.tone = 'warning';
+                if (removedText || failedNote) showToast([removedText, failedNote].filter(Boolean).join(' '), failed > 0 ? '#f59e0b' : '#22c55e', toastOptions);
                 this._refreshPreview();
+            },
+
+            _closeForOtherPage() {
+                (this._btn || doc?.getElementById?.('ytkit-wl-workbench'))?.remove?.();
+                this._btn = null;
+                this._panel?.remove?.();
+                this._panel = null;
+                this._undoAllBtn = null;
+                this._matched = null;
+                this._ageHydrationToken++;
+                this._ageHydrating = false;
             },
 
             _togglePanel() {
@@ -982,6 +1028,9 @@
                     @media (forced-colors: active) { .ytkit-wlwb-panel, .ytkit-wlwb-open { border: 1px solid ButtonText; } }
                 `, this.id, true);
                 this._navRule = () => {
+                    // Another playlist reuses the page: the panel would scan,
+                    // and export, that playlist's rows as Watch Later.
+                    if (!this._isWatchLater()) this._closeForOtherPage();
                     clearTimeout(this._injectTimer);
                     this._injectTimer = setTimeout(() => { this._injectTimer = null; this._injectButton(); }, 1500);
                 };
@@ -997,7 +1046,6 @@
                 this._navRule = null;
                 this._matched = null;
                 this._undoAllBtn = null;
-                this._lastSessionId = null;
                 this._ageHydrationToken++;
                 this._ageHydrating = false;
                 this._ageCache = null;

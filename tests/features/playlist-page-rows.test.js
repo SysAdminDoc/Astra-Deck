@@ -311,11 +311,19 @@ const C = 'CCCCCCCCCCC';
 
 test('Remove Watched takes the watched videos and nothing else, though YouTube reuses the rows', async () => {
     const page = playlistWithMenu([{ id: A, watched: 95 }, { id: B, watched: 40 }, { id: C, watched: 100 }]);
-    const feature = createWatchLaterCleanupFeature(featureGlobals(page.document));
+    const location = { search: '?list=WL' };
+    const feature = createWatchLaterCleanupFeature({ ...featureGlobals(page.document), window: { location } });
     const btn = { disabled: false, textContent: '' };
     await feature._removeWatched(btn);
     assert.deepEqual(page.removed, [A, C]);
     assert.deepEqual(page.list.map((video) => video.id), [B]);
+
+    // Off Watch Later the button would press another playlist's "Remove from".
+    location.search = '?list=PLother';
+    const other = playlistWithMenu([{ id: A, watched: 100 }]);
+    const offPage = createWatchLaterCleanupFeature({ ...featureGlobals(other.document), window: { location } });
+    await offPage._removeWatched({ disabled: false, textContent: '' });
+    assert.deepEqual(other.removed, [], 'nothing is removed from another playlist');
 });
 
 test('the Workbench scans lockup rows and removes one through its own menu', async () => {

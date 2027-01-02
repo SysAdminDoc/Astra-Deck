@@ -20,6 +20,11 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - In the userscript, the chat bot filter hid anyone whose name merely contained "bot", Abbott included. It goes by the same whole-word check as the extension now.
 - With Turn Off YouTube's Keys set to block the arrow keys or Home and End, those keys stopped working inside YouTube's player settings menu and in other menus, tab lists and sliders on the page. They move through those again, and stay off on the player itself.
 - With Speed Through Silence and Per-Channel Speed Memory both on, the doubled speed of a quiet stretch was saved as the channel's speed and came back once the sound did, so videos got stuck fast. That speed isn't remembered now.
+- Undo in the Watch Later Workbench said a video was back even when YouTube had turned the edit down, and dropped it from the recovery list. It says the restore failed now and keeps the video listed so you can try again.
+- The Workbench's Undo all did nothing once the latest run was restored, even with older removals still listed. It restores everything the panel lists, and the button shows it's busy while it works.
+- Export CSV and Export JSON in the Workbench wrote every loaded row, not the matches the filters and sort showed. They export the matches now.
+- Going from Watch Later to another playlist left the Workbench open, scanning and exporting that playlist's rows. The Remove Watched button could stay behind too, and pressing it there removed watched videos from the other playlist. Both go away when you leave Watch Later.
+- Remove matched in the Workbench skipped videos whose rows YouTube redrew during the run, and showed a green toast even when some couldn't be removed. It finds those rows again, and the toast says how many failed.
 - A regex filter that repeats a backreference, like `(.+)\1+$`, could spend half a second on one long comment or chat message. Filters shaped like that are refused when you enter them, and a backreference counts toward the existing limit on open-ended repeats.
 
 ### Changed

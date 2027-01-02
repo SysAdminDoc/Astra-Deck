@@ -140,7 +140,7 @@ test('Watch Later falls back to the third-party cookie and respects an explicit 
 });
 
 test('Watch Later sends an unsigned page request without session cookies', async (t) => {
-    const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ ok: true }));
+    const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ status: 'STATUS_SUCCEEDED' }));
     const feature = createWatchLaterWorkbenchFeature({
         document: { cookie: 'OTHER_SAPISID=ignored; SAPISID=', querySelectorAll: () => [] },
         TranscriptService: { _getInnertubeApiKey: () => '0123456789abcdefghij' }
@@ -154,7 +154,7 @@ test('Watch Later sends an unsigned page request without session cookies', async
 test('watchLaterWorkbench appends recoverable sessions and restores one item or the whole bounded session', async (t) => {
     let log = [];
     t.mock.method(Date, 'now', () => 1700000001000);
-    const pageFetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ playlistEdit: 'ok' }));
+    const pageFetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ status: 'STATUS_SUCCEEDED' }));
     const feature = createWatchLaterWorkbenchFeature({
         document: {
             cookie: 'SAPISID=base=',
@@ -196,6 +196,38 @@ test('watchLaterWorkbench appends recoverable sessions and restores one item or 
     assert.equal(restored, 1, 'Undo all should restore the remaining item in the session');
     assert.equal(log.every(entry => entry.restoredAt > 0), true);
     assert.equal(pageFetch.mock.callCount(), 2);
+});
+
+function restoreFeature(t, payloads) {
+    let log = [];
+    const toasts = [];
+    t.mock.method(globalThis, 'fetch', async () => Response.json(payloads.shift() || { status: 'STATUS_SUCCEEDED' }));
+    const feature = createWatchLaterWorkbenchFeature({
+        document: { cookie: 'SAPISID=base=', querySelectorAll: () => [] },
+        storageReadJSON: (_key, fallback) => log.length ? log : fallback,
+        storageWriteJSON: (_key, value) => { log = value; },
+        showToast: (message, color) => toasts.push({ message, color }),
+        TranscriptService: { _getInnertubeApiKey: () => '0123456789abcdefghij' }
+    });
+    return { feature, toasts, log: () => log };
+}
+
+test('Watch Later Undo keeps a video recoverable when YouTube refuses the edit with HTTP 200', async (t) => {
+    const { feature, toasts, log } = restoreFeature(t, [{ status: 'STATUS_FAILED' }]);
+    feature._appendLog([{ videoId: 'videoA123456', title: 'A', channel: 'Channel A' }]);
+    assert.equal(await feature._restoreEntry(log()[0]), false);
+    assert.equal(log()[0].restoredAt, null, 'the video stays in the recovery list');
+    assert.equal(toasts.at(-1).color, '#f59e0b', 'the failure is said, not a green success');
+});
+
+test('the panel\'s Undo all restores every listed video, whichever run removed it', async (t) => {
+    const { feature, log } = restoreFeature(t, []);
+    const first = feature._appendLog([{ videoId: 'videoA123456', title: 'A' }]);
+    const second = feature._appendLog([{ videoId: 'videoB123456', title: 'B' }]);
+    assert.notEqual(first, second);
+    assert.equal(await feature._undoSession(second), 1, 'a toast\'s Undo restores its own run');
+    assert.equal(await feature._undoSession(), 1, 'the earlier run is still listed, so Undo all reaches it');
+    assert.equal(log().every(entry => entry.restoredAt > 0), true);
 });
 
 test('watchLaterWorkbench routes its user-facing copy through locale keys', () => {
