@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Astra Deck YTKit Feature Library
 // @namespace    https://github.com/SysAdminDoc/Astra-Deck
-// @version      4.126.0
+// @version      4.127.0
 // @description  Part of the Astra Deck YTKit userscript; loaded by YTKit.user.js through @require. Runs nothing by itself.
 // @author       Matthew Parker
 // @homepageURL  https://github.com/SysAdminDoc/Astra-Deck
@@ -29402,6 +29402,16 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 		const mirror = normalize(settings.sponsorBlockMirrorUrl);
 		return Array.from(new Set([primary, mirror].filter(Boolean)));
 	}
+	const OWN_CATEGORY = 'own';
+	const OWN_RANGES_KEY = 'ytkit-own-skip-ranges';
+	const OWN_MIN_SECONDS = 0.5;
+	function formatClock(seconds) {
+		const total = Math.max(0, Math.floor(Number(seconds) || 0));
+		const hours = Math.floor(total / 3600);
+		const minutes = Math.floor((total % 3600) / 60);
+		const secs = String(total % 60).padStart(2, '0');
+		return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${secs}` : `${minutes}:${secs}`;
+	}
 	function createSponsorBlockFeature(deps = {}) {
 		const {
 			appState = { settings: {} },
@@ -29419,6 +29429,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 			removeNavigateRule = () => {},
 			injectStyle = () => null,
 			announceA11y = () => {},
+			showToast = null,
 			publishAntiAdblockState = () => {},
 			getZeroAdStatus = async () => ({ ok: true, enabled: true, paused: false, pauseUntil: null }),
 			pauseZeroAdRules = async () => ({ ok: false, error: 'Recovery is unavailable.' }),
@@ -29462,6 +29473,10 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 			_antiAdblockBusy: false,
 			_antiAdblockActionError: '',
 			_zeroAdStatus: null,
+			_ownButton: null,
+			_ownButtonTimer: null,
+			_ownButtonState: '',
+			_pendingOwnStart: null,
 			_generation: 0,
 			_initialized: false,
 			_CATEGORY_MAP: {
@@ -29485,6 +29500,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				music_offtopic: '#ff9900',
 				filler: '#7300FF',
 				poi_highlight: '#ff1684',
+				[OWN_CATEGORY]: '#f9a8d4',
 			},
 			_CACHE_KEY: 'sb_segments_cache',
 			_CACHE_TTL_MS: 12 * 60 * 60 * 1000,
@@ -29524,6 +29540,144 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 			},
 			_getCategoryKey(categories) {
 				return [...new Set(categories)].sort().join(',');
+			},
+			_ownOn() {
+				return appState.settings.sbOwnRanges === true;
+			},
+			_activeCategories() {
+				const cats = this._getEnabledCategories();
+				return this._ownOn() ? [...cats, OWN_CATEGORY] : cats;
+			},
+			_readOwnStore() {
+				const stored = storageReadJSON(OWN_RANGES_KEY, {});
+				const sanitize = globalThis.YTKitCore?.persistedDomains?.sanitizeDomainValue;
+				if (typeof sanitize === 'function') return sanitize('ownSkipRanges', stored);
+				return stored && typeof stored === 'object' && !Array.isArray(stored) ? { ...stored } : {};
+			},
+			_ownRangesFor(videoId) {
+				const ranges = this._readOwnStore()[videoId]?.ranges;
+				return Array.isArray(ranges) ? ranges : [];
+			},
+			_saveOwnRanges(videoId, ranges) {
+				const store = this._readOwnStore();
+				if (ranges.length) store[videoId] = { ranges, ts: Date.now() };
+				else delete store[videoId];
+				const sanitize = globalThis.YTKitCore?.persistedDomains?.sanitizeDomainValue;
+				storageWriteJSON(OWN_RANGES_KEY, typeof sanitize === 'function' ? sanitize('ownSkipRanges', store) : store);
+			},
+			_ownSegments(videoId) {
+				if (!this._ownOn() || !videoId) return [];
+				return this._ownRangesFor(videoId).map(([start, end]) => ({
+					UUID: `own:${start}:${end}`,
+					category: OWN_CATEGORY,
+					actionType: 'skip',
+					segment: [start, end]
+				}));
+			},
+			_syncOwnSegments() {
+				if (!this._initialized) return;
+				if (this._videoId && getVideoId() === this._videoId) {
+					this._segments = [
+						...this._segments.filter((seg) => seg.category !== OWN_CATEGORY),
+						...this._ownSegments(this._videoId)
+					];
+					if (this._segments.length) this._renderBarSegments();
+					else this._clearBarSegments();
+					this._scheduleNextSkip();
+				}
+				if (!this._ownOn()) this._pendingOwnStart = null;
+				this._renderOwnButton();
+			},
+			_tellOwn(message) {
+				if (typeof showToast === 'function') showToast(message, '#f9a8d4');
+				else announceA11y(message);
+			},
+			_onOwnButton() {
+				const video = getMainVideoElement();
+				const videoId = getVideoId();
+				if (!video || !videoId || videoId !== this._videoId || this._isAdPlaying()) return;
+				const now = Math.round((Number(video.currentTime) || 0) * 10) / 10;
+				const ranges = this._ownRangesFor(videoId);
+				if (this._pendingOwnStart === null) {
+					const inside = ranges.find(([start, end]) => now >= start && now < end);
+					if (inside) {
+						this._saveOwnRanges(videoId, ranges.filter((range) => range !== inside));
+						this._tellOwn(t('sbOwnRangeRemoved', 'Skip range removed.'));
+					} else {
+						this._pendingOwnStart = now;
+						this._tellOwn(t('sbOwnRangeStartedTpl', 'Skip range starts at {time}. Press the button again where it ends.')
+							.replace('{time}', () => formatClock(now)));
+					}
+				} else {
+					const start = Math.min(this._pendingOwnStart, now);
+					const end = Math.max(this._pendingOwnStart, now);
+					this._pendingOwnStart = null;
+					if (end - start < OWN_MIN_SECONDS) {
+						this._tellOwn(t('sbOwnRangeCanceled', 'Skip range canceled.'));
+					} else {
+						this._saveOwnRanges(videoId, [...ranges, [start, end]]);
+						if (now < end) this._keptSegments.add(`own:${start}:${end}`);
+						this._tellOwn(t('sbOwnRangeSavedTpl', 'This video now skips {start} to {end}.')
+							.replace('{start}', () => formatClock(start))
+							.replace('{end}', () => formatClock(end)));
+					}
+				}
+				this._syncOwnSegments();
+			},
+			_ownButtonLabel() {
+				const video = getMainVideoElement();
+				if (this._pendingOwnStart !== null) {
+					return {
+						state: 'pending',
+						text: '[ \u2026',
+						label: t('sbOwnRangeMarkEndTpl', 'Mark where the skip range ends. It starts at {time}.')
+							.replace('{time}', () => formatClock(this._pendingOwnStart))
+					};
+				}
+				const time = Number(video?.currentTime) || 0;
+				if (video && this._segments.some((seg) => seg.category === OWN_CATEGORY
+					&& time >= seg.segment[0] && time < seg.segment[1])) {
+					return { state: 'inside', text: '[\u00d7]', label: t('sbOwnRangeRemove', 'Remove this skip range') };
+				}
+				return { state: 'idle', text: '[ ]', label: t('sbOwnRangeMarkStart', 'Mark where a skip range starts') };
+			},
+			_renderOwnButton() {
+				clearTimeout(this._ownButtonTimer);
+				this._ownButtonTimer = null;
+				if (!this._initialized || !this._ownOn()) {
+					this._ownButton?.remove();
+					this._ownButton = null;
+					this._ownButtonState = '';
+					return;
+				}
+				let button = this._ownButton;
+				if (!button || button.isConnected === false) {
+					const player = getMoviePlayerElement();
+					const controls = player?.querySelector?.('.ytp-right-controls');
+					if (!controls) {
+						this._ownButtonTimer = setTimeout(() => this._renderOwnButton(), 1000);
+						return;
+					}
+					button = document.createElement('button');
+					button.type = 'button';
+					button.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-sb-own-btn';
+					button.addEventListener('click', (event) => {
+						event.stopPropagation();
+						this._onOwnButton();
+					});
+					controls.insertBefore(button, controls.firstChild);
+					this._ownButton = button;
+					this._ownButtonState = '';
+				}
+				const { state, text, label } = this._ownButtonLabel();
+				const key = `${state}|${label}`;
+				if (key === this._ownButtonState) return;
+				this._ownButtonState = key;
+				button.textContent = text;
+				button.title = label;
+				button.setAttribute('aria-label', label);
+				button.classList.toggle('ytkit-player-btn--warn', state === 'pending');
+				button.classList.toggle('ytkit-player-btn--active', state === 'inside');
 			},
 			_getCache() {
 				if (this._cache && typeof this._cache === 'object' && !Array.isArray(this._cache)) return this._cache;
@@ -29720,11 +29874,14 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				this._videoId = videoId;
 				this._segments = [];
 				this._forgetPlayback();
+				this._pendingOwnStart = null;
 				this._clearBarSegments();
+				this._renderOwnButton();
 				const gen = this._generation;
 				const fetched = await this._fetchSegments(videoId);
 				if (gen !== this._generation || getVideoId() !== videoId) return;
-				this._segments = fetched;
+				this._segments = [...fetched, ...this._ownSegments(videoId)];
+				this._renderOwnButton();
 				if (this._segments.length) {
 					DebugManager.log('SponsorBlock', `Loaded ${this._segments.length} segments for ${videoId}`);
 					this._renderBarSegments();
@@ -29741,7 +29898,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				const video = getMainVideoElement();
 				if (!video || video.paused) return;
 				const currentTime = video.currentTime;
-				const enabledCats = this._getEnabledCategories();
+				const enabledCats = this._activeCategories();
 				const landing = this._landingPoints(enabledCats, video);
 				for (const seg of this._segments) {
 					if (!enabledCats.includes(seg.category)) continue;
@@ -29755,8 +29912,10 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 						video.currentTime = end;
 						DebugManager.log('SponsorBlock', `Skipped ${seg.category}: ${start.toFixed(1)}s -> ${end.toFixed(1)}s`);
 						try {
-							announceA11y(t('sbSkippedAnnounceTpl', 'Skipped {category} segment.')
-								.replace('{category}', () => this._skipCategoryLabel(seg.category)));
+							announceA11y(seg.category === OWN_CATEGORY
+								? t('sbOwnRangeSkippedAnnounce', 'Skipped your skip range.')
+								: t('sbSkippedAnnounceTpl', 'Skipped {category} segment.')
+									.replace('{category}', () => this._skipCategoryLabel(seg.category)));
 						} catch (_) {
 						}
 						this._scheduleNextSkip();
@@ -29774,6 +29933,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 					preview: () => t('sbSkipCategory_preview', 'preview or recap'),
 					music_offtopic: () => t('sbSkipCategory_music_offtopic', 'non-music section'),
 					filler: () => t('sbSkipCategory_filler', 'filler tangent'),
+					[OWN_CATEGORY]: () => t('sbSkipCategory_own', 'your skip range'),
 				};
 				return labels[category]?.() || category.replace(/_/g, ' ');
 			},
@@ -29806,7 +29966,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				this._landedAt = null;
 				this._rewoundInto.clear();
 				if (ownSkip) return;
-				const enabledCats = this._getEnabledCategories();
+				const enabledCats = this._activeCategories();
 				const ahead = this._segments.filter((seg) => enabledCats.includes(seg.category) && seg.segment[1] > time);
 				const inside = ahead.filter((seg) => seg.segment[0] <= time && this._skippedSegments.has(this._segmentKey(seg)));
 				let until = Math.max(...inside.map(({ segment }) => segment[1]));
@@ -29826,9 +29986,12 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				if (this._isKeptSegment(seg)) return;
 				this._keptSegments.add(this._segmentKey(seg));
 				this._renderBarSegments();
+				this._renderOwnButton();
 				try {
-					announceA11y(t('sbSegmentKeptAnnounceTpl', 'Playing this {category} segment. It won\'t be skipped until you leave this video.')
-						.replace('{category}', () => this._skipCategoryLabel(seg.category)));
+					announceA11y(seg.category === OWN_CATEGORY
+						? t('sbOwnRangeKeptAnnounce', 'Playing your skip range. It won\'t be skipped until you leave this video, and the skip range button removes it.')
+						: t('sbSegmentKeptAnnounceTpl', 'Playing this {category} segment. It won\'t be skipped until you leave this video.')
+							.replace('{category}', () => this._skipCategoryLabel(seg.category)));
 				} catch (_) {
 				}
 			},
@@ -29893,7 +30056,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				}
 				const currentTime = video.currentTime;
 				const rate = video.playbackRate || 1;
-				const enabledCats = this._getEnabledCategories();
+				const enabledCats = this._activeCategories();
 				const landing = this._landingPoints(enabledCats, video);
 				let minDelay = Infinity;
 				for (const seg of this._segments) {
@@ -29931,7 +30094,7 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				const progressBar = getPlayerProgressBar();
 				if (!video || !progressBar || !video.duration) return;
 				const duration = video.duration;
-				const enabledCats = this._getEnabledCategories();
+				const enabledCats = this._activeCategories();
 				for (const seg of this._segments) {
 					if (!enabledCats.includes(seg.category)) continue;
 					const [start, submittedEnd] = seg.segment;
@@ -30280,6 +30443,10 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				document.addEventListener('pointerup', this._barPointerUpHandler, true);
 				this._barPointerMoveHandler = (event) => self._onBarPointerMove(event);
 				document.addEventListener('pointermove', this._barPointerMoveHandler, { capture: true, passive: true });
+				this._timeHandler = (event) => {
+					if (self._ownButton && isMainVideoEvent(event)) self._renderOwnButton();
+				};
+				document.addEventListener('timeupdate', this._timeHandler, true);
 				const reloadSegments = () => {
 					self._videoId = null;
 					self._segments = [];
@@ -30351,6 +30518,9 @@ __astraDeckRegistry["features/sponsorblock/index.js"] = function (globalThis, se
 				if (this._barPointerDownHandler) document.removeEventListener('pointerdown', this._barPointerDownHandler, true);
 				if (this._barPointerUpHandler) document.removeEventListener('pointerup', this._barPointerUpHandler, true);
 				if (this._barPointerMoveHandler) document.removeEventListener('pointermove', this._barPointerMoveHandler, true);
+				if (this._timeHandler) document.removeEventListener('timeupdate', this._timeHandler, true);
+				this._pendingOwnStart = null;
+				this._renderOwnButton();
 				this._hoverLabel?.remove();
 				this._hoverLabel = null;
 				if (this._durationHandler) document.removeEventListener('durationchange', this._durationHandler, true);
@@ -32824,7 +32994,71 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 					if (this._runController === controller) this._runController = null;
 				}
 			},
+			_preset() {
+				const settings = getSettings() || {};
+				const raw = { length: settings.aiSummaryLength, format: settings.aiSummaryFormat, focus: settings.aiSummaryFocus };
+				return readCore().aiSummaryArtifacts?.normalizeSummaryPreset?.(raw)
+					|| { length: 'medium', format: 'bullets', focus: 'key-points' };
+			},
+			_showAnswer(text, notes) {
+				this._renderModal(this._title(), [text, ...notes.filter(Boolean)].join('\n\n'));
+			},
+			_otherLanguageNote(languages) {
+				return languages?.fellBack
+					? t('localAiOtherLanguage', 'The on-device AI model can\u2019t write in your language yet, so this is in the video\u2019s language or English.')
+					: '';
+			},
+			async _promptOnDevice(run, transcript, preset) {
+				const core = readCore();
+				const localAi = core.localAi;
+				const instructions = core.aiSummaryArtifacts?.buildOnDeviceSummaryPrompt?.(preset);
+				if (!instructions || typeof localAi?.create !== 'function') return false;
+				const languages = await localAi.pickLanguages?.('prompt', {
+					input: transcript.language,
+					output: core.displayLanguage?.()
+				}, win);
+				assertCurrentTranscriptRequest(run.videoId, run.signal);
+				if (!languages || ['unavailable', 'language'].includes(languages.availability)) return false;
+				let session = null;
+				try {
+					session = await localAi.create('prompt', {
+						...languages.options,
+						initialPrompts: [{ role: 'system', content: instructions }],
+						signal: run.signal,
+						onDownloadProgress: (progress) => {
+							if (run.signal.aborted) return;
+							const label = t('localAiModelDownloading', 'Downloading on-device AI model');
+							this._renderModal(this._title(), localAi.formatDownloadProgress?.(progress, label) || `${label}\u2026`);
+						}
+					}, win);
+					assertCurrentTranscriptRequest(run.videoId, run.signal);
+					const captions = condenseTranscript(transcript.segments, {
+						title: transcript.title,
+						locale: transcript.language,
+						maxChars: MODEL_INPUT_CHARS
+					});
+					const text = String(await session?.prompt?.(`Title: ${transcript.title || '(video)'}\n\nCaptions:\n${captions}`, { signal: run.signal }) || '').trim();
+					assertCurrentTranscriptRequest(run.videoId, run.signal);
+					if (!text) return false;
+					this._showAnswer(text, [this._otherLanguageNote(languages)]);
+					return true;
+				} catch (error) {
+					if (error?.name === 'AbortError' && run.signal.aborted) throw error;
+					assertCurrentTranscriptRequest(run.videoId, run.signal);
+					debugLog('LocalAI', `On-device prompt failed: ${error?.message}`);
+					return false;
+				} finally {
+					session?.destroy?.();
+				}
+			},
 			async _summarizeOnDevice(run) {
+				const preset = this._preset();
+				const needsPrompt = preset.format === 'qa' || preset.focus !== 'key-points';
+				if (needsPrompt && readCore().localAi?.has?.('prompt', win)) {
+					const transcript = await this._loadTranscript(run);
+					if (!transcript) return true;
+					if (await this._promptOnDevice(run, transcript, preset)) return true;
+				}
 				if (!this._hasApi()) return false;
 				const localAi = readCore().localAi;
 				const availability = localAi?.availability
@@ -32843,8 +33077,8 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 				let summarizer = null;
 				try {
 					const options = {
-						type: 'tldr',
-						length: 'medium',
+						type: preset.format === 'paragraph' ? 'tldr' : 'key-points',
+						length: preset.length,
 						format: 'plain-text',
 						...languages?.options,
 						signal: run.signal
@@ -32865,9 +33099,10 @@ __astraDeckRegistry["features/local-summary/index.js"] = function (globalThis, s
 					assertCurrentTranscriptRequest(run.videoId, run.signal);
 					const text = String(result || '').trim();
 					if (!text) throw new Error('Summarizer returned no text');
-					this._renderModal(this._title(), languages?.fellBack
-						? `${text}\n\n${t('localAiOtherLanguage', 'The on-device AI model can\u2019t write in your language yet, so this is in the video\u2019s language or English.')}`
-						: text);
+					this._showAnswer(text, [
+						this._otherLanguageNote(languages),
+						needsPrompt ? t('localSummaryPresetFallback', 'Q&A and the focus choices need Chrome\u2019s on-device Prompt API, which isn\u2019t ready here, so this is a plain summary.') : ''
+					]);
 					return true;
 				} catch (error) {
 					if (error?.name === 'AbortError' && run.signal.aborted) throw error;
