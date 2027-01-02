@@ -10570,6 +10570,12 @@
   "toastAgeBypassed": {
     "message": "Altersbeschränkung umgangen"
   },
+  "toastAgeBypassStricterTier": {
+    "message": "Dieses Video nutzt eine strengere Altersprüfung, an der die Umgehung nicht vorbeikommt. Die Abfrage von YouTube ist wieder da."
+  },
+  "toastAgeBypassNoEmbed": {
+    "message": "Der Inhaber dieses Videos hat die Wiedergabe auf anderen Websites abgeschaltet, daher kann die Umgehung es nicht öffnen."
+  },
   "toastAlreadyPoppedOut": {
     "message": "Das Video ist bereits in einem eigenen Fenster geöffnet"
   },

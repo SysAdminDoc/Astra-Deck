@@ -10,7 +10,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'extension', 'ma
 const { runtimeModules } = require('../helpers/source');
 const { fakeNode, fakeTreeDocument, loadFeature } = require('../helpers/monolith');
 
-function ageGateFixture({ embedText = 'ytInitialPlayerResponse' } = {}) {
+function ageGateFixture({ embedText = 'ytInitialPlayerResponse', playability = { status: 'LOGIN_REQUIRED' } } = {}) {
     const originalVideo = fakeNode({ tag: 'video' });
     const nativeError = fakeNode({ tag: 'div', text: 'Sign in to confirm your age' });
     const player = fakeNode({ tag: 'div', children: [originalVideo, nativeError] });
@@ -27,7 +27,7 @@ function ageGateFixture({ embedText = 'ytInitialPlayerResponse' } = {}) {
     const toasts = [];
     const feature = loadFeature('ageRestrictionBypass', {
         document: documentRef,
-        _rw: { ytInitialPlayerResponse: { playabilityStatus: { status: 'LOGIN_REQUIRED' } } },
+        _rw: { ytInitialPlayerResponse: { playabilityStatus: playability } },
         getVideoId: () => 'dQw4w9WgXcQ',
         classifyAgeRestriction: () => ({ blocked: true, drifted: false, status: 'LOGIN_REQUIRED' }),
         extensionFetchText: async () => ({ text: embedText }),
@@ -39,10 +39,12 @@ function ageGateFixture({ embedText = 'ytInitialPlayerResponse' } = {}) {
     return { feature, player, ageGate, originalVideo, nativeError, health, diagnostics, toasts };
 }
 
-test('ageRestrictionBypass replaces the gated player with one accessible embed', async () => {
+test('ageRestrictionBypass replaces the gated player with one accessible embed', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
     const { feature, player, ageGate, health, toasts } = ageGateFixture();
 
     await feature._bypass();
+    t.mock.timers.tick(500);
 
     assert.equal(player.children.length, 1, 'the native error contents are moved out before the embed attaches');
     const [iframe] = player.children;
@@ -92,4 +94,34 @@ test('playability classifier loads before the ytkit runtime only on normal pages
     assert.ok(normalScripts.indexOf('core/playability.js') < normalScripts.indexOf('ytkit.js'));
     assert.equal(chat.js.includes('core/playability.js'), false,
         'scope-minimal live chat must not inherit normal-player canaries');
+});
+
+// The embed only gets past the lowest age tier. A stricter one shows the
+// embed's own error screen, and the bypass puts YouTube's prompt back.
+test('a stricter age tier puts the native player back and says why', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { feature, player, ageGate, originalVideo, nativeError, diagnostics, toasts } = ageGateFixture();
+    await feature._bypass();
+    const [iframe] = player.children;
+    let error = null;
+    const video = { currentTime: 0, readyState: 0 };
+    iframe.contentDocument = { querySelector: (selector) => (selector === '.ytp-error' ? error : selector === 'video' ? video : null) };
+
+    t.mock.timers.tick(500);
+    assert.equal(toasts.length, 0, 'still loading, so no word yet');
+    error = { hidden: false, style: {} };
+    t.mock.timers.tick(500);
+    assert.deepEqual(player.children, [originalVideo, nativeError]);
+    assert.equal(ageGate.style.display, '');
+    assert.match(toasts.at(-1)[0], /stricter age check/);
+    assert.match(diagnostics.at(-1)[1], /error screen/);
+});
+
+test('a video kept off other sites is left alone with a notice', async () => {
+    const { feature, player, toasts } = ageGateFixture({ playability: { status: 'LOGIN_REQUIRED', playableInEmbed: false } });
+    await feature._bypass();
+    await feature._bypass();
+    assert.equal(player.children[0].tagName, 'VIDEO', 'no embed replaces it');
+    assert.equal(toasts.length, 1, 'said once');
+    assert.match(toasts[0][0], /turned off playback on other sites/);
 });

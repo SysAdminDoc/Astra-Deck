@@ -10570,6 +10570,12 @@
   "toastAgeBypassed": {
     "message": "Restricción de edad omitida"
   },
+  "toastAgeBypassStricterTier": {
+    "message": "Este video usa una verificación de edad más estricta que la omisión no puede superar, así que vuelve el aviso de YouTube."
+  },
+  "toastAgeBypassNoEmbed": {
+    "message": "El propietario de este video desactivó la reproducción en otros sitios, así que la omisión no puede abrirlo."
+  },
   "toastAlreadyPoppedOut": {
     "message": "El vídeo ya está abierto en una ventana aparte"
   },

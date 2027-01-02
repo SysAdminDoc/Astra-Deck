@@ -10570,6 +10570,12 @@
   "toastAgeBypassed": {
     "message": "تم تجاوز قيود العمر"
   },
+  "toastAgeBypassStricterTier": {
+    "message": "يستخدم هذا الفيديو تحققًا أشد من العمر لا يستطيع التجاوز تخطيه، لذا عادت رسالة YouTube الأصلية."
+  },
+  "toastAgeBypassNoEmbed": {
+    "message": "أوقف مالك هذا الفيديو تشغيله على المواقع الأخرى، لذا لا يستطيع التجاوز فتحه."
+  },
   "toastAlreadyPoppedOut": {
     "message": "الفيديو مفتوح بالفعل في نافذة منفصلة"
   },

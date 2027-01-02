@@ -10648,6 +10648,12 @@
     "message": "Age restriction bypassed",
     "description": "Toast message."
   },
+  "toastAgeBypassStricterTier": {
+    "message": "This video uses a stricter age check that the bypass can't get past, so YouTube's own prompt is back."
+  },
+  "toastAgeBypassNoEmbed": {
+    "message": "This video's owner turned off playback on other sites, so the bypass can't open it."
+  },
   "toastAlreadyPoppedOut": {
     "message": "The video is already popped out",
     "description": "Toast message."

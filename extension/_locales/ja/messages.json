@@ -10570,6 +10570,12 @@
   "toastAgeBypassed": {
     "message": "年齢制限を回避しました"
   },
+  "toastAgeBypassStricterTier": {
+    "message": "この動画はより厳しい年齢確認を使っていて回避できないため、YouTube の表示に戻しました。"
+  },
+  "toastAgeBypassNoEmbed": {
+    "message": "この動画は所有者が他のサイトでの再生をオフにしているため、回避では開けません。"
+  },
   "toastAlreadyPoppedOut": {
     "message": "動画はすでに別ウィンドウで開いています"
   },

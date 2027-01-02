@@ -10570,6 +10570,12 @@
   "toastAgeBypassed": {
     "message": "已绕过年龄限制"
   },
+  "toastAgeBypassStricterTier": {
+    "message": "此视频使用更严格的年龄验证，绕过无法通过，因此已恢复 YouTube 自己的提示。"
+  },
+  "toastAgeBypassNoEmbed": {
+    "message": "此视频的所有者关闭了在其他网站上的播放，因此绕过无法打开它。"
+  },
   "toastAlreadyPoppedOut": {
     "message": "视频已在单独窗口中，无需再次弹出"
   },

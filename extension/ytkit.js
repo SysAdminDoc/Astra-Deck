@@ -19078,6 +19078,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             _ageGate: null,
             _ageGateDisplay: '',
             _lastDegradationKey: '',
+            _embedTimer: null,
 
             _reportDegraded(message, videoId = getVideoId() || 'unknown') {
                 const detail = String(message || 'The age-gate response could not be handled.');
@@ -19106,6 +19107,8 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             },
 
             _restorePlayer() {
+                clearTimeout(this._embedTimer);
+                this._embedTimer = null;
                 this._iframe?.remove();
                 if (this._player?.isConnected && this._originalContent) {
                     this._player.replaceChildren(this._originalContent);
@@ -19136,6 +19139,16 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     );
                 }
                 if (this._iframe?.isConnected && this._iframe.dataset.ytkitVideoId === videoId) return;
+                // The embed can't play what its owner keeps off other sites.
+                if (playerResponse?.playabilityStatus?.playableInEmbed === false) {
+                    const key = `${videoId}:no-embed`;
+                    if (this._lastDegradationKey !== key) {
+                        this._lastDegradationKey = key;
+                        DiagnosticLog.record('age-restriction-bypass', `${videoId}: not playable in embeds`);
+                        showToast(t('toastAgeBypassNoEmbed', "This video's owner turned off playback on other sites, so the bypass can't open it."), '#f59e0b', { duration: 8 });
+                    }
+                    return;
+                }
                 DebugManager.log('AgeBypass', `Attempting bypass for ${videoId}`);
 
                 try {
@@ -19172,11 +19185,33 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     player.appendChild(iframe);
                     if (ageGate) ageGate.style.display = 'none';
                     this._clearDegraded();
-                    showToast(t('toastAgeBypassed', 'Age restriction bypassed'), '#22c55e');
+                    this._embedTimer = setTimeout(() => this._watchEmbed(iframe, videoId), 500);
                 } catch(e) {
                     DebugManager.log('AgeBypass', 'Failed: ' + e.message);
                     this._reportDegraded(describeFailureCause(e), videoId);
                 }
+            },
+
+            // The embed only gets past YouTube's lowest age tier (yt-dlp #18197).
+            // A stricter one shows the embed's own error screen, so watch for it
+            // for up to 15 seconds and put YouTube's prompt back, saying why.
+            _watchEmbed(iframe, videoId, tries = 0) {
+                this._embedTimer = null;
+                if (this._iframe !== iframe || !iframe.isConnected) return;
+                const bypassed = () => showToast(t('toastAgeBypassed', 'Age restriction bypassed'), '#22c55e');
+                let doc = null;
+                try { doc = iframe.contentDocument; } catch (_) { /* reason: a frame we can't read can't be checked */ }
+                if (!doc) { bypassed(); return; }
+                const error = doc.querySelector('.ytp-error');
+                if (error && !error.hidden && error.style?.display !== 'none') {
+                    DiagnosticLog.record('age-restriction-bypass', `${videoId}: the embed showed its error screen`);
+                    this._restorePlayer();
+                    showToast(t('toastAgeBypassStricterTier', "This video uses a stricter age check that the bypass can't get past, so YouTube's own prompt is back."), '#f59e0b', { duration: 8 });
+                    return;
+                }
+                const video = doc.querySelector('video');
+                if ((video && (video.currentTime > 0 || video.readyState >= 2)) || tries >= 30) { bypassed(); return; }
+                this._embedTimer = setTimeout(() => this._watchEmbed(iframe, videoId, tries + 1), 500);
             },
 
             _scheduleBypass() {

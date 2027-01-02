@@ -10570,6 +10570,12 @@
   "toastAgeBypassed": {
     "message": "연령 제한을 우회했습니다"
   },
+  "toastAgeBypassStricterTier": {
+    "message": "이 동영상은 우회할 수 없는 더 엄격한 연령 확인을 사용하므로 YouTube의 안내로 돌아갔습니다."
+  },
+  "toastAgeBypassNoEmbed": {
+    "message": "이 동영상의 소유자가 다른 사이트에서의 재생을 꺼 두어 우회로 열 수 없습니다."
+  },
   "toastAlreadyPoppedOut": {
     "message": "동영상이 이미 별도 창으로 열려 있습니다"
   },

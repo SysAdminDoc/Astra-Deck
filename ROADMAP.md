@@ -96,13 +96,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: on pause, Describe sends the frame to the on-device model, reads the answer through a polite live region, and accepts one follow-up question. It's off where image input isn't available. On Edge the answer carries Microsoft's watermark, so the screen reader check in `Roadmap_Blocked.md` also confirms it doesn't change what's spoken.
   Complexity: M
 
-- [ ] P3: Say when Age Restriction Bypass hits a stricter tier
-  Why: yt-dlp's maintainers say the embed route only gets past the lowest tier.
-  Evidence: yt-dlp #18197 (2026-12-06); `extension/ytkit.js:18897` uses the embed route.
-  Touches: Age Restriction Bypass in `extension/ytkit.js`, locales.
-  Acceptance: when the embed route fails, the notice says this video uses a stricter age tier the bypass can't open.
-  Complexity: S
-
 - [ ] P3: Try the userscript in ScriptCat 1.6.0
   Why: ScriptCat's 1.6.0 beta moves GM APIs out of the page's reach, and the smoke covers only Tampermonkey and Violentmonkey.
   Evidence: ScriptCat's v1.6.0-beta release (2026-12-28); `scripts/smoke-userscript-managers.js:151-155` refuses other managers.

@@ -10570,6 +10570,12 @@
   "toastAgeBypassed": {
     "message": "Limitazione d'età aggirata"
   },
+  "toastAgeBypassStricterTier": {
+    "message": "Questo video usa una verifica dell'età più severa che l'aggiramento non riesce a superare, quindi è tornato l'avviso di YouTube."
+  },
+  "toastAgeBypassNoEmbed": {
+    "message": "Il proprietario di questo video ha disattivato la riproduzione su altri siti, quindi l'aggiramento non può aprirlo."
+  },
   "toastAlreadyPoppedOut": {
     "message": "Il video è già aperto in una finestra separata"
   },

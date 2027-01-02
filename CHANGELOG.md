@@ -9,6 +9,7 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 ### Added
 
 - Remaining Time Display can show the clock time the video ends at your current speed, like "ends 9:42 PM", with Show When It Ends. Show Playlist Duration has the same option for a whole playlist, and on a video in the playlist it counts from where you are. Both use your own 12- or 24-hour clock, and name the day once it's past midnight. The idea comes from Chrono.
+- Age Restriction Bypass says so when a video uses a stricter age check than it can get past, and puts YouTube's own prompt back in place of an embed that only shows an error. A video whose owner turned off playback on other sites gets its own notice, and the bypass leaves it alone.
 
 ### Fixed
 
