@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.128.0] (2027-01-01)
+
 ### Added
 
 - You can search the videos you've watched. Turn on Remember Watched Titles and every video you watch for 10 seconds or more (or half of a short one) gets its title, channel and date saved. The dashboard side panel then has a Watched videos box where a few words from a title or channel, in any order, find it again. Japanese and Chinese titles match too, even when you type the words without spaces. The list keeps your newest 2,000 videos, stays in this browser (only in memory in a private window), goes with your backups and empties with Clear data. It's in the extension only, since the userscript has no side panel.

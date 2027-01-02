@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "4.127.0.selector.1",
+  "assetVersion": "4.128.0.selector.1",
   "packs": {
     "appShell": {
       "stable": [
@@ -1230,5 +1230,5 @@
       "notes": "Route state is best read from ytd-watch-flexy[video-id]."
     }
   },
-  "digest": "sha256:a3f4be260353bdb46528e5f3f6205456d0e93a7b1c64a157747b1cf3e3b1ef7e"
+  "digest": "sha256:8cbb2ba04796bba04f8399484379781eff710be762f2633c69bf96626862a86c"
 }
