@@ -54,13 +54,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: an optional lock the user sets for themselves delays turning off the cap. The switch flips at once to a pending state, and a notice says when it takes effect; there's no dialog and no typed phrase. The cap can also count per week. Tests cover the delay and the weekly reset.
   Complexity: M
 
-- [ ] P3: A dim-to-black moment before the break reminder
-  Why: a 2026 study found a plain black screen was the cue people most wanted to use against mindless scrolling.
-  Evidence: arXiv 2604.19424 ("the black screen, intended as a control, elicited the greatest intention to use the app"); the break reminders are text overlays (`extension/features/digital-wellbeing/index.js`).
-  Touches: `extension/features/digital-wellbeing/index.js`, settings, locales.
-  Acceptance: a style option fades the player to black for two seconds before the reminder text, and honors Reduced Motion.
-  Complexity: S
-
 - [ ] P3: Keep the first title and thumbnail you saw for each video
   Why: creators rotate titles and thumbnails in A/B tests and rename videos after publishing, and one extension exists only to stop that.
   Evidence: remove-multi-titles-yt README ("remembers the first title and thumbnail you see for each video and keeps showing exactly those").
@@ -129,13 +122,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Evidence: yt-dlp #18197 (2026-12-06); `extension/ytkit.js:18897` uses the embed route.
   Touches: Age Restriction Bypass in `extension/ytkit.js`, locales.
   Acceptance: when the embed route fails, the notice says this video uses a stricter age tier the bypass can't open.
-  Complexity: S
-
-- [ ] P3: Yield with `scheduler.yield()` and space out the passed-over observer
-  Why: the two long loops yield through `setTimeout(0)`, and the passed-over observer fires on every scroll crossing.
-  Evidence: MDN `Scheduler.yield()` (Chrome 129+, Firefox 142+); Firefox 163 adds the IntersectionObserver `delay` option; `extension/core/transcript-index.js:222`, `extension/ytkit.js:36638`, `extension/features/passed-over/index.js:109`.
-  Touches: those three files.
-  Acceptance: both loops use `scheduler.yield()` when it exists and `setTimeout` otherwise, and the observer passes `delay: 100`. Existing tests pass.
   Complexity: S
 
 - [ ] P3: Try the userscript in ScriptCat 1.6.0
