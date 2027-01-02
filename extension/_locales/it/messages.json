@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Conserva una piccola immagine del fotogramma con ogni scheda di studio. Lo userscript salva solo il testo."
   },
+  "feature_captionWordLookup_name": {
+    "message": "Cerca le parole dei sottotitoli"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "Con la modalità studio sottotitoli attiva, passa il puntatore su una parola dei sottotitoli, fai clic o raggiungila con Tab per vedere cosa significa in quella riga, dal traduttore integrato del browser o dal servizio di IA che hai configurato. Il video va in pausa finché la scheda è aperta. Le parole salvate vengono sottolineate nei sottotitoli successivi e il pannello laterale le elenca."
+  },
+  "captionWordClose": {
+    "message": "Chiudi"
+  },
+  "captionWordLooking": {
+    "message": "Ricerca in corso…"
+  },
+  "captionWordSave": {
+    "message": "Salva parola"
+  },
+  "captionWordSaved": {
+    "message": "Salvato"
+  },
+  "captionWordSameLanguage": {
+    "message": "Questi sottotitoli sono già nella tua lingua."
+  },
+  "captionWordFailed": {
+    "message": "Questa volta non è stato possibile cercare questa parola."
+  },
+  "captionWordUnavailable": {
+    "message": "Nessun traduttore disponibile. Questo browser non ha un traduttore integrato per queste lingue e non è configurato alcun servizio di IA."
+  },
+  "captionWordNoMeaning": {
+    "message": "Non è arrivato alcun significato per questa parola."
+  },
+  "captionWordSaveFailed": {
+    "message": "Impossibile salvare la parola. Lo spazio di archiviazione del browser potrebbe essere pieno."
+  },
   "feature_captionSoundCues_name": {
     "message": "Evidenzia i suoni nei sottotitoli"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "Nessuna corrispondenza"
+  },
+  "spCaptionWordsTitle": {
+    "message": "Parole salvate"
+  },
+  "spCaptionWordsCopy": {
+    "message": "Le parole salvate dai sottotitoli, con il loro significato in quella riga."
+  },
+  "spCaptionWordsListAria": {
+    "message": "Parole salvate"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "Parole: {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "Passa il puntatore su una parola dei sottotitoli e premi Salva parola per tenerla qui."
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "Ancora nessuna parola salvata"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "Apri il video a {time}"
+  },
+  "spCaptionWordsRemove": {
+    "message": "Rimuovi"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "Rimuovi {word}"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "Impossibile rimuovere questa parola. Riprova."
   },
   "sbOwnRangeMarkStart": {
     "message": "Segna dove inizia un intervallo da saltare"

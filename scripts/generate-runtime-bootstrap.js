@@ -66,6 +66,7 @@ const LAZY_SETTINGS_MODULES = Object.freeze({
     'features/watch-later/index.js': ['watchLaterCleanup', 'watchLaterWorkbench'],
     'features/local-summary/index.js': ['localAiSummary'],
     'features/frame-describe/index.js': ['describePausedFrame'],
+    'features/caption-words/index.js': ['captionWordLookup'],
     'features/comment-draft/index.js': ['commentDraft'],
     'features/comment-summary/index.js': ['aiCommentSummary'],
     'features/channel-intro-outro/index.js': ['perChannelIntroOutro'],

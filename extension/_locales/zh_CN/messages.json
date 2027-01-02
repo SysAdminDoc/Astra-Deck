@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "为每张学习卡片保存一张小的视频画面。用户脚本只保存文字。"
   },
+  "feature_captionWordLookup_name": {
+    "message": "查询字幕单词"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "开启字幕学习模式后，将指针悬停在字幕中的单词上、点击它或用 Tab 移到它上面，即可查看它在这一行中的意思。释义来自浏览器内置的翻译器或你设置的 AI 服务。卡片打开时视频会暂停。已保存的单词会在之后的字幕中加下划线，侧边栏会列出它们。"
+  },
+  "captionWordClose": {
+    "message": "关闭"
+  },
+  "captionWordLooking": {
+    "message": "正在查询…"
+  },
+  "captionWordSave": {
+    "message": "保存单词"
+  },
+  "captionWordSaved": {
+    "message": "已保存"
+  },
+  "captionWordSameLanguage": {
+    "message": "这些字幕已经是你的语言。"
+  },
+  "captionWordFailed": {
+    "message": "这次没能查询这个单词。"
+  },
+  "captionWordUnavailable": {
+    "message": "没有可用的翻译器。此浏览器没有适用于这些语言的内置翻译器，也没有设置 AI 服务。"
+  },
+  "captionWordNoMeaning": {
+    "message": "没有返回这个单词的释义。"
+  },
+  "captionWordSaveFailed": {
+    "message": "无法保存这个单词。浏览器存储空间可能已满。"
+  },
   "feature_captionSoundCues_name": {
     "message": "突出显示字幕中的声音提示"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "没有匹配项"
+  },
+  "spCaptionWordsTitle": {
+    "message": "已保存的单词"
+  },
+  "spCaptionWordsCopy": {
+    "message": "你从字幕中保存的单词，以及它们在那一行中的意思。"
+  },
+  "spCaptionWordsListAria": {
+    "message": "已保存的单词"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "单词：{count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "将指针悬停在字幕中的单词上并按“保存单词”，它就会留在这里。"
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "还没有保存的单词"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "从 {time} 打开视频"
+  },
+  "spCaptionWordsRemove": {
+    "message": "移除"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "移除 {word}"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "无法移除这个单词。请再试一次。"
   },
   "sbOwnRangeMarkStart": {
     "message": "标记跳过片段的开头"

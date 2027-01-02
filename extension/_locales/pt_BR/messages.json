@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Guarda uma imagem pequena do quadro com cada cartão de estudo. O userscript salva só o texto."
   },
+  "feature_captionWordLookup_name": {
+    "message": "Consultar palavras das legendas"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "Com o modo de estudo com legendas ativado, passe o cursor sobre uma palavra da legenda, clique nela ou chegue até ela com Tab para ver o que ela significa naquela linha, pelo tradutor integrado do navegador ou pelo serviço de IA que você configurou. O vídeo pausa enquanto o cartão está aberto. As palavras salvas aparecem sublinhadas nas legendas seguintes, e o painel lateral lista todas elas."
+  },
+  "captionWordClose": {
+    "message": "Fechar"
+  },
+  "captionWordLooking": {
+    "message": "Consultando…"
+  },
+  "captionWordSave": {
+    "message": "Salvar palavra"
+  },
+  "captionWordSaved": {
+    "message": "Salvo"
+  },
+  "captionWordSameLanguage": {
+    "message": "Estas legendas já estão no seu idioma."
+  },
+  "captionWordFailed": {
+    "message": "Não foi possível consultar esta palavra desta vez."
+  },
+  "captionWordUnavailable": {
+    "message": "Nenhum tradutor disponível. Este navegador não tem um tradutor integrado para esses idiomas, e nenhum serviço de IA está configurado."
+  },
+  "captionWordNoMeaning": {
+    "message": "Nenhum significado voltou para esta palavra."
+  },
+  "captionWordSaveFailed": {
+    "message": "Não foi possível salvar a palavra. O armazenamento do navegador pode estar cheio."
+  },
   "feature_captionSoundCues_name": {
     "message": "Destacar sons nas legendas"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "Nenhum resultado"
+  },
+  "spCaptionWordsTitle": {
+    "message": "Palavras salvas"
+  },
+  "spCaptionWordsCopy": {
+    "message": "Palavras que você salvou das legendas, com o que significavam naquela linha."
+  },
+  "spCaptionWordsListAria": {
+    "message": "Palavras salvas"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "Palavras: {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "Passe o cursor sobre uma palavra da legenda e toque em Salvar palavra para guardá-la aqui."
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "Nenhuma palavra salva ainda"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "Abrir o vídeo em {time}"
+  },
+  "spCaptionWordsRemove": {
+    "message": "Remover"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "Remover {word}"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "Não foi possível remover essa palavra. Tente de novo."
   },
   "sbOwnRangeMarkStart": {
     "message": "Marcar onde começa um trecho para pular"

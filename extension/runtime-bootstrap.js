@@ -186,6 +186,7 @@
         "features/watch-later/index.js",
         "features/local-summary/index.js",
         "features/frame-describe/index.js",
+        "features/caption-words/index.js",
         "features/comment-draft/index.js",
         "features/comment-summary/index.js",
         "features/channel-intro-outro/index.js",
@@ -276,6 +277,9 @@
         ],
         "features/frame-describe/index.js": [
             "describePausedFrame"
+        ],
+        "features/caption-words/index.js": [
+            "captionWordLookup"
         ],
         "features/comment-draft/index.js": [
             "commentDraft"

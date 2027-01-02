@@ -3750,6 +3750,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Keeps a small picture of the video frame with each study card. The userscript saves text only."
   },
+  "feature_captionWordLookup_name": {
+    "message": "Look Up Caption Words"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "With Caption Study Mode on, hover, click or Tab to a word in the captions to see what it means in that line, from your browser's built-in translator or the AI service you set up. The video pauses while the card is open. Saved words are underlined in later captions, and the side panel lists them."
+  },
+  "captionWordClose": {
+    "message": "Close"
+  },
+  "captionWordLooking": {
+    "message": "Looking it up…"
+  },
+  "captionWordSave": {
+    "message": "Save word"
+  },
+  "captionWordSaved": {
+    "message": "Saved"
+  },
+  "captionWordSameLanguage": {
+    "message": "These captions are already in your language."
+  },
+  "captionWordFailed": {
+    "message": "This word couldn’t be looked up this time."
+  },
+  "captionWordUnavailable": {
+    "message": "No translator is available. This browser has no built-in translator for these languages, and no AI service is set up."
+  },
+  "captionWordNoMeaning": {
+    "message": "No meaning came back for this word."
+  },
+  "captionWordSaveFailed": {
+    "message": "The word couldn't be saved. Browser storage may be full."
+  },
   "feature_captionSoundCues_name": {
     "message": "Highlight Sound Cues in Captions"
   },
@@ -5594,6 +5627,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "No matches"
+  },
+  "spCaptionWordsTitle": {
+    "message": "Saved words"
+  },
+  "spCaptionWordsCopy": {
+    "message": "Words you saved from captions, with what they meant in that line."
+  },
+  "spCaptionWordsListAria": {
+    "message": "Saved words"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "Words: {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "Hover a word in the captions and press Save word to keep it here."
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "No saved words yet"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "Open the video at {time}"
+  },
+  "spCaptionWordsRemove": {
+    "message": "Remove"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "Remove {word}"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "Couldn't remove that word. Try again."
   },
   "sbOwnRangeMarkStart": {
     "message": "Mark where a skip range starts"

@@ -658,6 +658,7 @@
     "watchedTitleSearch",
     "aiCommentSummary",
     "describePausedFrame",
+    "captionWordLookup",
     "chatHighlightRules",
     "chatMembersOnly",
     "dwBlackScreenFirst"

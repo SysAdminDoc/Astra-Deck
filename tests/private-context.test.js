@@ -23,7 +23,7 @@ const PRIVATE_IDS = [
     'playlistResume', 'persistentQueue', 'watchLaterRemovalLog', 'recommendationScrubSessions',
     'subscriptionUnsubscribeSessions', 'usageStats', 'aiSummaries', 'aiTranscriptQa', 'studyCards',
     'deArrowCache', 'sponsorBlockCache', 'returnDislikeCache', 'aiLabelVerdicts', 'passedOverVideos',
-    'followedChannels', 'ownSkipRanges', 'watchedTitles'
+    'followedChannels', 'ownSkipRanges', 'watchedTitles', 'captionWords'
 ];
 const keyOf = (id) => persisted.DURABLE_DOMAIN_REGISTRY.find((entry) => entry.id === id).key;
 

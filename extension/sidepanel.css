@@ -675,6 +675,85 @@ button {
   font-size: 10px;
 }
 
+.sp-words-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.sp-words-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.024);
+  min-width: 0;
+}
+
+.sp-words-text {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sp-words-word {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.sp-words-meaning {
+  color: var(--text-secondary);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.sp-words-line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 10px;
+  text-decoration: none;
+  border-radius: var(--radius-tight);
+}
+
+a.sp-words-line:hover {
+  text-decoration: underline;
+}
+
+.sp-words-remove {
+  flex: none;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: var(--radius-tight);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sp-words-remove:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.sp-words-line:focus-visible,
+.sp-words-remove:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
 .sp-search-wrap {
   position: relative;
   display: grid;
@@ -1147,6 +1226,8 @@ button {
   .sp-refresh-btn:focus-visible,
   .sp-close:focus-visible,
   .sp-watched-title:focus-visible,
+  .sp-words-line:focus-visible,
+  .sp-words-remove:focus-visible,
   .sp-skip-link:focus {
     outline: 2px solid Highlight;
     outline-offset: 2px;

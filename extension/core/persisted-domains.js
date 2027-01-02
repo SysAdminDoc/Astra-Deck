@@ -142,6 +142,7 @@
         { id: 'importedFilterRules', location: 'extension-local', key: IMPORTED_FILTER_RULES_KEY, backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'imported-filter-rules-v1' },
         { id: 'ownSkipRanges', location: 'extension-local', privateContext: 'memory', key: 'ytkit-own-skip-ranges', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'own-skip-ranges-v1' },
         { id: 'watchedTitles', location: 'extension-local', privateContext: 'memory', key: 'ytkit-watched-titles', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'watched-titles-v1' },
+        { id: 'captionWords', location: 'extension-local', privateContext: 'memory', key: 'ytkit-caption-words', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'caption-words-v1' },
 
         { id: 'credentialVault', location: 'extension-session-and-indexeddb', key: 'ytkit-credential-vault', backup: 'exclude', reason: 'Credentials are intentionally non-portable and write-only.', credentialScrub: 'entire-domain', migration: 'none' },
         { id: 'deArrowIdentity', location: 'extension-local', key: 'ytkit-da-user-id', backup: 'exclude', reason: 'Pseudonymous API identity must rotate with a new installation.', credentialScrub: 'entire-domain', migration: 'none' },
@@ -916,6 +917,35 @@
         return Object.fromEntries(rows.slice(-WATCHED_TITLE_LIMITS.maxVideos));
     }
 
+    // Look Up Caption Words: { 'language:word': { word, language, translation,
+    // line, videoId, time, saved } }, saved in ms, the newest 2,000 words.
+    const CAPTION_WORD_LIMITS = Object.freeze({ maxWords: 2000, maxWord: 60, maxTranslation: 200, maxLine: 300, maxKey: 100 });
+    const CAPTION_WORD_LANGUAGE = /^[a-z]{2,3}$/;
+
+    function sanitizeCaptionWords(value) {
+        if (!isPlainObject(value)) return {};
+        const rows = [];
+        for (const [key, raw] of Object.entries(value)) {
+            if (typeof key !== 'string' || !key || key.length > CAPTION_WORD_LIMITS.maxKey || !isPlainObject(raw)) continue;
+            const word = cleanStudyCardText(raw.word, CAPTION_WORD_LIMITS.maxWord);
+            const saved = Number(raw.saved);
+            if (!word || !Number.isFinite(saved) || saved <= 0) continue;
+            const language = String(raw.language || '');
+            const time = Math.floor(Number(raw.time));
+            rows.push([key, {
+                word,
+                language: CAPTION_WORD_LANGUAGE.test(language) ? language : '',
+                translation: cleanStudyCardText(raw.translation, CAPTION_WORD_LIMITS.maxTranslation),
+                line: cleanStudyCardText(raw.line, CAPTION_WORD_LIMITS.maxLine),
+                videoId: VIDEO_ID_PATTERN.test(String(raw.videoId || '')) ? raw.videoId : '',
+                time: Number.isFinite(time) && time > 0 ? time : 0,
+                saved
+            }]);
+        }
+        rows.sort((a, b) => a[1].saved - b[1].saved);
+        return Object.fromEntries(rows.slice(-CAPTION_WORD_LIMITS.maxWords));
+    }
+
     function sanitizePlaylistResume(value) {
         if (!isPlainObject(value)) return {};
         const rows = [];
@@ -1084,6 +1114,7 @@
         case 'studyCards': return sanitizeStudyCards(value);
         case 'ownSkipRanges': return sanitizeOwnSkipRanges(value);
         case 'watchedTitles': return sanitizeWatchedTitles(value);
+        case 'captionWords': return sanitizeCaptionWords(value);
         case 'aiTranscriptQa': {
             const qaSanitizer = globalThis.YTKitCore?.aiSummaryArtifacts?.sanitizeQaStore;
             if (typeof qaSanitizer === 'function') return qaSanitizer(value);
@@ -1738,6 +1769,8 @@
         sanitizeOwnSkipRanges,
         sanitizeWatchedTitles,
         WATCHED_TITLE_LIMITS,
+        sanitizeCaptionWords,
+        CAPTION_WORD_LIMITS,
         normalizeFilterListUrl,
         sanitizeFilterListRules,
         sanitizeRemoteFilterListRules,

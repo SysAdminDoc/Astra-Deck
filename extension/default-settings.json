@@ -656,6 +656,7 @@
   "captionStudyMode": false,
   "captionStudyCards": false,
   "captionStudyCardFrames": true,
+  "captionWordLookup": false,
   "captionSoundCues": false,
   "captionSoundCueBrackets": true,
   "captionSoundCueMusic": true,

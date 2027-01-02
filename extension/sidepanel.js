@@ -150,6 +150,10 @@ const watchedCount = $('#sp-watched-count');
 const watchedSearch = $('#sp-watched-search');
 const watchedList = $('#sp-watched-list');
 const watchedEmpty = $('#sp-watched-empty');
+const wordsSection = $('#sp-caption-words');
+const wordsCount = $('#sp-caption-words-count');
+const wordsList = $('#sp-caption-words-list');
+const wordsEmpty = $('#sp-caption-words-empty');
 const SETTINGS_KEY = 'ytSuiteSettings';
 
 try {
@@ -719,6 +723,114 @@ if (watchedSearch) {
     });
 }
 
+// Look Up Caption Words saves words from the watch page into its own store.
+// Like Watched videos, the section shows while the setting is on or any word
+// is kept, and each row can be removed here.
+function formatWordTime(seconds) {
+    const total = Math.max(0, Math.floor(Number(seconds) || 0));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = String(total % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+}
+
+async function removeCaptionWord(key, index) {
+    const words = globalThis.YTKitFeatures?.captionWords;
+    if (!words) return;
+    try {
+        const data = await ext.storage.local.get(words.STORAGE_KEY) || {};
+        await ext.storage.local.set({ [words.STORAGE_KEY]: words.withoutWord(data[words.STORAGE_KEY], key) });
+    } catch (_) {
+        // reason: a failed write leaves the word listed, and the status line says so
+        setRefreshStatus(t('spCaptionWordsRemoveFailed', "Couldn't remove that word. Try again."), 'warn');
+        return;
+    }
+    await renderCaptionWords();
+    const buttons = wordsList ? wordsList.querySelectorAll('.sp-words-remove') : [];
+    const next = buttons[Math.min(index, buttons.length - 1)];
+    const heading = wordsSection?.hidden ? null : wordsSection?.querySelector('.sp-section-title');
+    if (next) {
+        next.focus();
+    } else if (heading) {
+        heading.tabIndex = -1;
+        heading.focus();
+    }
+}
+
+async function renderCaptionWords() {
+    const words = globalThis.YTKitFeatures?.captionWords;
+    if (!wordsSection || !wordsList || !words?.withoutWord) return;
+    let data = {};
+    try {
+        data = await ext.storage.local.get([words.STORAGE_KEY, SETTINGS_KEY]) || {};
+    } catch (_) {
+        // reason: storage is unavailable in a static preview, so the section stays hidden
+        wordsSection.hidden = true;
+        return;
+    }
+    const store = data[words.STORAGE_KEY] && typeof data[words.STORAGE_KEY] === 'object' && !Array.isArray(data[words.STORAGE_KEY])
+        ? data[words.STORAGE_KEY] : {};
+    const rows = Object.entries(store)
+        .filter(([, row]) => row && typeof row === 'object' && typeof row.word === 'string' && row.word)
+        .sort((a, b) => (Number(b[1].saved) || 0) - (Number(a[1].saved) || 0));
+    const on = data[SETTINGS_KEY]?.captionWordLookup === true;
+    wordsSection.hidden = !on && rows.length === 0;
+    if (wordsSection.hidden) return;
+
+    setText(wordsCount, t('spCaptionWordsCountTpl', 'Words: {count}').replace('{count}', new Intl.NumberFormat(formatLocale()).format(rows.length)));
+    wordsList.textContent = '';
+    rows.slice(0, 200).forEach(([key, row], index) => {
+        const li = document.createElement('li');
+        const text = document.createElement('div');
+        text.className = 'sp-words-text';
+        const word = document.createElement('span');
+        word.className = 'sp-words-word';
+        word.dir = 'auto';
+        if (row.language) word.lang = row.language;
+        word.textContent = row.word;
+        text.appendChild(word);
+        if (row.translation) {
+            const meaning = document.createElement('span');
+            meaning.className = 'sp-words-meaning';
+            meaning.dir = 'auto';
+            meaning.textContent = row.translation;
+            text.appendChild(meaning);
+        }
+        if (row.line) {
+            const line = /^[A-Za-z0-9_-]{11}$/.test(String(row.videoId || ''))
+                ? document.createElement('a') : document.createElement('span');
+            line.className = 'sp-words-line';
+            line.dir = 'auto';
+            if (row.language) line.lang = row.language;
+            line.textContent = row.line;
+            if (line.tagName === 'A') {
+                line.href = `https://www.youtube.com/watch?v=${encodeURIComponent(row.videoId)}${row.time > 0 ? `&t=${Math.floor(row.time)}s` : ''}`;
+                line.target = '_blank';
+                line.rel = 'noopener noreferrer';
+                line.title = t('spCaptionWordsOpenAt', 'Open the video at {time}').replace('{time}', formatWordTime(row.time));
+            }
+            text.appendChild(line);
+        }
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'sp-words-remove';
+        remove.textContent = t('spCaptionWordsRemove', 'Remove');
+        remove.setAttribute('aria-label', t('spCaptionWordsRemoveAria', 'Remove {word}').replace('{word}', row.word));
+        remove.addEventListener('click', () => { void removeCaptionWord(key, index); });
+        li.appendChild(text);
+        li.appendChild(remove);
+        wordsList.appendChild(li);
+    });
+    wordsList.hidden = rows.length === 0;
+    if (rows.length) {
+        hideEmpty(wordsEmpty);
+    } else {
+        showEmpty(wordsEmpty, t('spCaptionWordsEmpty', 'Hover a word in the captions and press Save word to keep it here.'), 'idle', {
+            title: t('spCaptionWordsEmptyTitle', 'No saved words yet')
+        });
+    }
+}
+
 // Settings panel
 let _settingsSchema = null;
 let _settingsState = {};
@@ -1119,6 +1231,7 @@ if (ext?.storage?.onChanged) {
             }
         }
         if (changes[SETTINGS_KEY] || changes[globalThis.YTKitFeatures?.watchedTitles?.STORAGE_KEY]) void renderWatched();
+        if (changes[SETTINGS_KEY] || changes[globalThis.YTKitFeatures?.captionWords?.STORAGE_KEY]) void renderCaptionWords();
         scheduleStorageRedraw();
     });
 }
@@ -1215,6 +1328,7 @@ async function refresh() {
         const settingsLoaded = await loadSettings();
         renderSettings(settingsSearch?.value || '');
         await renderWatched();
+        await renderCaptionWords();
         if (!settingsLoaded) {
             setRefreshStatus(t('spStatusSettingsLoadFailed', 'Diagnostics updated; quick settings could not load'), 'warn');
         } else {

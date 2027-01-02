@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "학습 카드마다 영상의 작은 정지 화면을 함께 보관합니다. 사용자 스크립트는 텍스트만 저장합니다."
   },
+  "feature_captionWordLookup_name": {
+    "message": "자막 단어 찾아보기"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "자막 학습 모드가 켜져 있으면 자막의 단어에 포인터를 올리거나, 클릭하거나, Tab으로 이동해 그 줄에서의 뜻을 볼 수 있습니다. 뜻은 브라우저에 내장된 번역기나 설정한 AI 서비스에서 가져옵니다. 카드가 열려 있는 동안 동영상이 일시정지됩니다. 저장한 단어는 이후 자막에 밑줄로 표시되고 사이드 패널에 목록으로 나타납니다."
+  },
+  "captionWordClose": {
+    "message": "닫기"
+  },
+  "captionWordLooking": {
+    "message": "찾는 중…"
+  },
+  "captionWordSave": {
+    "message": "단어 저장"
+  },
+  "captionWordSaved": {
+    "message": "저장됨"
+  },
+  "captionWordSameLanguage": {
+    "message": "이 자막은 이미 사용자의 언어입니다."
+  },
+  "captionWordFailed": {
+    "message": "이번에는 이 단어를 찾지 못했습니다."
+  },
+  "captionWordUnavailable": {
+    "message": "사용할 수 있는 번역기가 없습니다. 이 브라우저에는 이 언어들을 위한 내장 번역기가 없고, 설정된 AI 서비스도 없습니다."
+  },
+  "captionWordNoMeaning": {
+    "message": "이 단어의 뜻을 받지 못했습니다."
+  },
+  "captionWordSaveFailed": {
+    "message": "단어를 저장하지 못했습니다. 브라우저 저장 공간이 가득 찼을 수 있습니다."
+  },
   "feature_captionSoundCues_name": {
     "message": "자막의 소리 표시 강조"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "일치 항목 없음"
+  },
+  "spCaptionWordsTitle": {
+    "message": "저장한 단어"
+  },
+  "spCaptionWordsCopy": {
+    "message": "자막에서 저장한 단어와 그 줄에서의 뜻입니다."
+  },
+  "spCaptionWordsListAria": {
+    "message": "저장한 단어"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "단어: {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "자막의 단어에 포인터를 올리고 단어 저장을 누르면 여기에 남습니다."
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "아직 저장한 단어가 없습니다"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "{time}부터 동영상 열기"
+  },
+  "spCaptionWordsRemove": {
+    "message": "삭제"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "{word} 삭제"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "단어를 삭제하지 못했습니다. 다시 시도하세요."
   },
   "sbOwnRangeMarkStart": {
     "message": "건너뛰기 구간 시작 지점 표시"

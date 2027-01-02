@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Speichert zu jeder Lernkarte ein kleines Bild des Videos. Das Userscript speichert nur Text."
   },
+  "feature_captionWordLookup_name": {
+    "message": "Untertitelwörter nachschlagen"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "Bei eingeschaltetem Untertitel-Lernmodus zeigst du mit der Maus auf ein Wort im Untertitel, klickst es an oder springst mit Tab dorthin und siehst, was es in dieser Zeile bedeutet. Die Bedeutung kommt vom integrierten Übersetzer deines Browsers oder vom eingerichteten KI-Dienst. Das Video pausiert, solange die Karte offen ist. Gespeicherte Wörter werden in späteren Untertiteln unterstrichen, und die Seitenleiste listet sie auf."
+  },
+  "captionWordClose": {
+    "message": "Schließen"
+  },
+  "captionWordLooking": {
+    "message": "Wird nachgeschlagen…"
+  },
+  "captionWordSave": {
+    "message": "Wort speichern"
+  },
+  "captionWordSaved": {
+    "message": "Gespeichert"
+  },
+  "captionWordSameLanguage": {
+    "message": "Diese Untertitel sind schon in deiner Sprache."
+  },
+  "captionWordFailed": {
+    "message": "Dieses Wort konnte diesmal nicht nachgeschlagen werden."
+  },
+  "captionWordUnavailable": {
+    "message": "Kein Übersetzer verfügbar. Dieser Browser hat keinen integrierten Übersetzer für diese Sprachen, und kein KI-Dienst ist eingerichtet."
+  },
+  "captionWordNoMeaning": {
+    "message": "Für dieses Wort kam keine Bedeutung zurück."
+  },
+  "captionWordSaveFailed": {
+    "message": "Das Wort konnte nicht gespeichert werden. Der Browserspeicher ist eventuell voll."
+  },
   "feature_captionSoundCues_name": {
     "message": "Geräuschhinweise in Untertiteln hervorheben"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "Keine Treffer"
+  },
+  "spCaptionWordsTitle": {
+    "message": "Gespeicherte Wörter"
+  },
+  "spCaptionWordsCopy": {
+    "message": "Wörter, die du aus Untertiteln gespeichert hast, mit ihrer Bedeutung in der jeweiligen Zeile."
+  },
+  "spCaptionWordsListAria": {
+    "message": "Gespeicherte Wörter"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "Wörter: {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "Zeig mit der Maus auf ein Wort im Untertitel und drück Wort speichern, um es hier zu behalten."
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "Noch keine gespeicherten Wörter"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "Video bei {time} öffnen"
+  },
+  "spCaptionWordsRemove": {
+    "message": "Entfernen"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "{word} entfernen"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "Das Wort konnte nicht entfernt werden. Versuch es noch einmal."
   },
   "sbOwnRangeMarkStart": {
     "message": "Anfang eines Überspringbereichs markieren"

@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Garde une petite image de la vidéo avec chaque fiche d'étude. Le userscript n'enregistre que le texte."
   },
+  "feature_captionWordLookup_name": {
+    "message": "Chercher les mots des sous-titres"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "Avec le mode étude des sous-titres activé, survolez un mot des sous-titres, cliquez dessus ou atteignez-le avec Tab pour voir ce qu’il veut dire dans cette ligne, d’après le traducteur intégré du navigateur ou le service d’IA que vous avez configuré. La vidéo se met en pause tant que la fiche est ouverte. Les mots enregistrés sont soulignés dans les sous-titres suivants, et le panneau latéral les liste."
+  },
+  "captionWordClose": {
+    "message": "Fermer"
+  },
+  "captionWordLooking": {
+    "message": "Recherche…"
+  },
+  "captionWordSave": {
+    "message": "Enregistrer le mot"
+  },
+  "captionWordSaved": {
+    "message": "Enregistré"
+  },
+  "captionWordSameLanguage": {
+    "message": "Ces sous-titres sont déjà dans votre langue."
+  },
+  "captionWordFailed": {
+    "message": "Ce mot n’a pas pu être recherché cette fois."
+  },
+  "captionWordUnavailable": {
+    "message": "Aucun traducteur disponible. Ce navigateur n’a pas de traducteur intégré pour ces langues, et aucun service d’IA n’est configuré."
+  },
+  "captionWordNoMeaning": {
+    "message": "Aucun sens n’est revenu pour ce mot."
+  },
+  "captionWordSaveFailed": {
+    "message": "Le mot n’a pas pu être enregistré. Le stockage du navigateur est peut-être plein."
+  },
   "feature_captionSoundCues_name": {
     "message": "Mettre en valeur les sons dans les sous-titres"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "Aucun résultat"
+  },
+  "spCaptionWordsTitle": {
+    "message": "Mots enregistrés"
+  },
+  "spCaptionWordsCopy": {
+    "message": "Les mots enregistrés depuis les sous-titres, avec leur sens dans cette ligne."
+  },
+  "spCaptionWordsListAria": {
+    "message": "Mots enregistrés"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "Mots : {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "Survolez un mot des sous-titres et appuyez sur Enregistrer le mot pour le garder ici."
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "Aucun mot enregistré pour l’instant"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "Ouvrir la vidéo à {time}"
+  },
+  "spCaptionWordsRemove": {
+    "message": "Retirer"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "Retirer {word}"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "Impossible de retirer ce mot. Réessayez."
   },
   "sbOwnRangeMarkStart": {
     "message": "Marquer le début d’une plage à ignorer"

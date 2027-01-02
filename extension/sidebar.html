@@ -135,6 +135,18 @@
       <ul class="sp-watched-list" id="sp-watched-list" data-i18n-attr-aria-label="spWatchedListAria" aria-label="Watched videos"></ul>
       <div class="sp-empty" id="sp-watched-empty" hidden role="status"></div>
     </section>
+    <section class="sp-section" id="sp-caption-words" aria-labelledby="sp-caption-words-heading" hidden>
+      <header class="sp-section-head">
+        <div>
+          <p class="sp-section-kicker" data-i18n="spLocalOnly">Local only</p>
+          <h2 class="sp-section-title" id="sp-caption-words-heading" data-i18n="spCaptionWordsTitle">Saved words</h2>
+          <p class="sp-section-copy" data-i18n="spCaptionWordsCopy">Words you saved from captions, with what they meant in that line.</p>
+        </div>
+        <span class="sp-section-meta" id="sp-caption-words-count" aria-live="polite"></span>
+      </header>
+      <ul class="sp-words-list" id="sp-caption-words-list" data-i18n-attr-aria-label="spCaptionWordsListAria" aria-label="Saved words"></ul>
+      <div class="sp-empty" id="sp-caption-words-empty" hidden role="status"></div>
+    </section>
 
     <section class="sp-section" id="sp-settings" aria-labelledby="sp-settings-heading">
       <header class="sp-section-head">
@@ -168,6 +180,7 @@
   <script src="core/settings-schema.js"></script>
   <script src="core/settings-controller.js"></script>
   <script src="features/watched-titles/index.js"></script>
+  <script src="features/caption-words/index.js"></script>
   <script src="sidepanel.js"></script>
 </body>
 </html>

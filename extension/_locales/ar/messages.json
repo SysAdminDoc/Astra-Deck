@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "يحفظ صورة صغيرة من الفيديو مع كل بطاقة دراسة. السكربت يحفظ النص فقط."
   },
+  "feature_captionWordLookup_name": {
+    "message": "البحث عن كلمات الترجمة"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "عند تشغيل وضع الدراسة بالترجمة، مرّر المؤشر فوق كلمة في الترجمة أو انقر عليها أو انتقل إليها بمفتاح Tab لترى معناها في ذلك السطر، من المترجم المدمج في متصفحك أو من خدمة الذكاء الاصطناعي التي أعددتها. يتوقف الفيديو مؤقتًا ما دامت البطاقة مفتوحة. تظهر الكلمات المحفوظة مسطّرة في الترجمات اللاحقة، وتسردها اللوحة الجانبية."
+  },
+  "captionWordClose": {
+    "message": "إغلاق"
+  },
+  "captionWordLooking": {
+    "message": "جارٍ البحث…"
+  },
+  "captionWordSave": {
+    "message": "حفظ الكلمة"
+  },
+  "captionWordSaved": {
+    "message": "تم الحفظ"
+  },
+  "captionWordSameLanguage": {
+    "message": "هذه الترجمة بلغتك بالفعل."
+  },
+  "captionWordFailed": {
+    "message": "تعذّر البحث عن هذه الكلمة هذه المرة."
+  },
+  "captionWordUnavailable": {
+    "message": "لا يتوفر مترجم. لا يحتوي هذا المتصفح على مترجم مدمج لهذه اللغات، ولم يتم إعداد خدمة ذكاء اصطناعي."
+  },
+  "captionWordNoMeaning": {
+    "message": "لم يصل أي معنى لهذه الكلمة."
+  },
+  "captionWordSaveFailed": {
+    "message": "تعذّر حفظ الكلمة. قد تكون مساحة تخزين المتصفح ممتلئة."
+  },
   "feature_captionSoundCues_name": {
     "message": "تمييز المؤثرات الصوتية في الترجمة"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "لا توجد تطابقات"
+  },
+  "spCaptionWordsTitle": {
+    "message": "الكلمات المحفوظة"
+  },
+  "spCaptionWordsCopy": {
+    "message": "كلمات حفظتها من الترجمة، مع معناها في ذلك السطر."
+  },
+  "spCaptionWordsListAria": {
+    "message": "الكلمات المحفوظة"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "الكلمات: {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "مرّر المؤشر فوق كلمة في الترجمة واضغط حفظ الكلمة لتبقى هنا."
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "لا توجد كلمات محفوظة بعد"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "افتح الفيديو عند {time}"
+  },
+  "spCaptionWordsRemove": {
+    "message": "إزالة"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "إزالة {word}"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "تعذّرت إزالة هذه الكلمة. حاول مرة أخرى."
   },
   "sbOwnRangeMarkStart": {
     "message": "تحديد بداية نطاق التخطي"

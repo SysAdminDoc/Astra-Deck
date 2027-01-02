@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Сохраняет небольшой кадр из видео с каждой учебной карточкой. Юзерскрипт сохраняет только текст."
   },
+  "feature_captionWordLookup_name": {
+    "message": "Поиск слов в субтитрах"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "Когда включён режим изучения по субтитрам, наведите указатель на слово в субтитрах, нажмите на него или перейдите к нему клавишей Tab, чтобы увидеть, что оно значит в этой строке. Значение даёт встроенный переводчик браузера или настроенный вами сервис ИИ. Пока карточка открыта, видео стоит на паузе. Сохранённые слова подчёркиваются в следующих субтитрах, а боковая панель показывает их список."
+  },
+  "captionWordClose": {
+    "message": "Закрыть"
+  },
+  "captionWordLooking": {
+    "message": "Ищем…"
+  },
+  "captionWordSave": {
+    "message": "Сохранить слово"
+  },
+  "captionWordSaved": {
+    "message": "Сохранено"
+  },
+  "captionWordSameLanguage": {
+    "message": "Эти субтитры уже на вашем языке."
+  },
+  "captionWordFailed": {
+    "message": "На этот раз найти это слово не удалось."
+  },
+  "captionWordUnavailable": {
+    "message": "Переводчик недоступен. В этом браузере нет встроенного переводчика для этих языков, и сервис ИИ не настроен."
+  },
+  "captionWordNoMeaning": {
+    "message": "Для этого слова значение не пришло."
+  },
+  "captionWordSaveFailed": {
+    "message": "Не удалось сохранить слово. Возможно, хранилище браузера заполнено."
+  },
   "feature_captionSoundCues_name": {
     "message": "Выделять звуки в субтитрах"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "Нет совпадений"
+  },
+  "spCaptionWordsTitle": {
+    "message": "Сохранённые слова"
+  },
+  "spCaptionWordsCopy": {
+    "message": "Слова, которые вы сохранили из субтитров, и их значение в той строке."
+  },
+  "spCaptionWordsListAria": {
+    "message": "Сохранённые слова"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "Слов: {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "Наведите указатель на слово в субтитрах и нажмите «Сохранить слово», чтобы оно появилось здесь."
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "Сохранённых слов пока нет"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "Открыть видео на {time}"
+  },
+  "spCaptionWordsRemove": {
+    "message": "Удалить"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "Удалить {word}"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "Не удалось удалить это слово. Попробуйте ещё раз."
   },
   "sbOwnRangeMarkStart": {
     "message": "Отметить начало отрезка для пропуска"

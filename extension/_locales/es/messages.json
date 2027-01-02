@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "Guarda una imagen pequeña del fotograma con cada tarjeta de estudio. El userscript solo guarda texto."
   },
+  "feature_captionWordLookup_name": {
+    "message": "Consultar palabras de los subtítulos"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "Con el modo de estudio con subtítulos activado, pasa el cursor sobre una palabra de los subtítulos, haz clic en ella o llega con Tab para ver qué significa en esa línea, según el traductor integrado del navegador o el servicio de IA que configuraste. El video se pausa mientras la tarjeta está abierta. Las palabras guardadas aparecen subrayadas en los subtítulos siguientes y el panel lateral las muestra."
+  },
+  "captionWordClose": {
+    "message": "Cerrar"
+  },
+  "captionWordLooking": {
+    "message": "Buscando…"
+  },
+  "captionWordSave": {
+    "message": "Guardar palabra"
+  },
+  "captionWordSaved": {
+    "message": "Guardado"
+  },
+  "captionWordSameLanguage": {
+    "message": "Estos subtítulos ya están en tu idioma."
+  },
+  "captionWordFailed": {
+    "message": "No se pudo consultar esta palabra esta vez."
+  },
+  "captionWordUnavailable": {
+    "message": "No hay ningún traductor disponible. Este navegador no tiene un traductor integrado para estos idiomas y no hay ningún servicio de IA configurado."
+  },
+  "captionWordNoMeaning": {
+    "message": "No llegó ningún significado para esta palabra."
+  },
+  "captionWordSaveFailed": {
+    "message": "No se pudo guardar la palabra. Puede que el almacenamiento del navegador esté lleno."
+  },
   "feature_captionSoundCues_name": {
     "message": "Resaltar sonidos en los subtítulos"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "Sin coincidencias"
+  },
+  "spCaptionWordsTitle": {
+    "message": "Palabras guardadas"
+  },
+  "spCaptionWordsCopy": {
+    "message": "Palabras que guardaste de los subtítulos, con lo que significaban en esa línea."
+  },
+  "spCaptionWordsListAria": {
+    "message": "Palabras guardadas"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "Palabras: {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "Pasa el cursor sobre una palabra de los subtítulos y pulsa Guardar palabra para tenerla aquí."
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "Todavía no hay palabras guardadas"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "Abrir el video en {time}"
+  },
+  "spCaptionWordsRemove": {
+    "message": "Quitar"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "Quitar {word}"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "No se pudo quitar esa palabra. Inténtalo de nuevo."
   },
   "sbOwnRangeMarkStart": {
     "message": "Marcar dónde empieza un rango para omitir"

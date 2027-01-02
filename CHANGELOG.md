@@ -6,6 +6,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+
+- Look Up Caption Words works alongside Caption Study Mode. Hover, click or Tab to any word in YouTube's captions and a small card shows what it means in that line, with the whole line translated under it. The meaning comes from Chrome's built-in translator when it knows your language pair, or from the AI service you set up for summaries. The video pauses while the card is open and plays on when you close it (Escape works too). Japanese and Chinese captions, which have no spaces, split into words as well. Press Save word to keep one, and saved words get a dotted underline in later captions. The side panel lists them with the line they came from and a link back to that moment, and you can remove any of them there. Saved words stay in this browser and are included in backups. It's off until you turn it on.
+
 ## [4.130.0] (2027-01-01)
 
 ### Added

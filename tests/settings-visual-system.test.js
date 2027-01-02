@@ -184,8 +184,9 @@ test('every shell and subtitle setting renders a real settings card', () => {
     for (const match of studyCards.matchAll(/\bid:\s*'([A-Za-z][A-Za-z0-9]*)'/g)) featureIds.add(match[1]);
     // 69 with Keep Creator Caption Styles, 71 with Selectable Second
     // Subtitles and Caption Study Mode, 73 with Study Cards and its stills,
-    // 76 with Sound Cue Highlighting and its two kinds.
-    assert.equal(visualSettingKeys.length, 76);
+    // 76 with Sound Cue Highlighting and its two kinds, 77 with Look Up
+    // Caption Words.
+    assert.equal(visualSettingKeys.length, 77);
     assert.deepEqual(visualSettingKeys.filter((key) => !featureIds.has(key)), []);
     assert.match(settingsPanel, /card\.dataset\.settingKey = f\.settingKey \|\| f\.id/);
     assertUserscriptRunsSettingsPanel();

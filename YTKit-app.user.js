@@ -3662,6 +3662,7 @@ const STORAGE_KEYS = Object.freeze({
 			captionStudyMode: false,
 			captionStudyCards: false,
 			captionStudyCardFrames: true,
+			captionWordLookup: false,
 			captionSoundCues: false,
 			captionSoundCueBrackets: true,
 			captionSoundCueMusic: true,
@@ -24206,6 +24207,37 @@ const STORAGE_KEYS = Object.freeze({
 			init() {},
 			destroy() {}
 		}]),
+		createLazyFeatureEntry(['features/caption-words/index.js'], () => globalThis.YTKitFeatures?.captionWords?.createCaptionWordsFeature?.({
+			pages: [PageTypes.WATCH],
+			injectStyle,
+			addNavigateRule,
+			removeNavigateRule,
+			getFeatureById,
+			sendRuntimeMessage,
+			getVideoId,
+			getSettings: () => appState.settings,
+			getWords: () => StorageManager.get('ytkit-caption-words', {}),
+			setWords: (words) => {
+				const write = StorageManager.setSync('ytkit-caption-words', words);
+				if (write?.then) write.then((result) => {
+					if (!result || result.ok !== false) return;
+					DiagnosticLog?.record('captionWords.store', result.error?.message || 'save failed');
+					showToast(t('captionWordSaveFailed', 'The word couldn\'t be saved. Browser storage may be full.'), '#ef4444', { tone: 'error' });
+				});
+				return true;
+			},
+			debugLog: (tag, message) => DebugManager.log(tag, message),
+			t
+		}), {
+			id: 'captionWordLookup',
+			name: t('feature_captionWordLookup_name', 'Look Up Caption Words'),
+			description: t('feature_captionWordLookup_desc', 'With Caption Study Mode on, hover, click or Tab to a word in the captions to see what it means in that line, from your browser\'s built-in translator or the AI service you set up. The video pauses while the card is open. Saved words are underlined in later captions, and the side panel lists them.'),
+			group: 'Video Player',
+			icon: 'languages',
+			isSubFeature: true,
+			parentId: 'captionStudyMode',
+			pages: [PageTypes.WATCH]
+		}),
 		{
 			id: 'aiVideoSummary',
 			name: t('feature_aiVideoSummary_name', 'AI Video Summary'),

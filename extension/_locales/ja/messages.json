@@ -3733,6 +3733,39 @@
   "feature_captionStudyCardFrames_desc": {
     "message": "学習カードごとに動画の小さな静止画を保存します。ユーザースクリプトはテキストだけを保存します。"
   },
+  "feature_captionWordLookup_name": {
+    "message": "字幕の単語を調べる"
+  },
+  "feature_captionWordLookup_desc": {
+    "message": "字幕学習モードがオンのとき、字幕の単語にポインターを合わせるか、クリックするか、Tab で移動すると、その行での意味が表示されます。意味はブラウザー内蔵の翻訳機能か、設定した AI サービスから取得します。カードを開いている間は動画が一時停止します。保存した単語は以降の字幕で下線付きになり、サイドパネルに一覧表示されます。"
+  },
+  "captionWordClose": {
+    "message": "閉じる"
+  },
+  "captionWordLooking": {
+    "message": "調べています…"
+  },
+  "captionWordSave": {
+    "message": "単語を保存"
+  },
+  "captionWordSaved": {
+    "message": "保存済み"
+  },
+  "captionWordSameLanguage": {
+    "message": "この字幕はすでにあなたの言語です。"
+  },
+  "captionWordFailed": {
+    "message": "今回はこの単語を調べられませんでした。"
+  },
+  "captionWordUnavailable": {
+    "message": "使える翻訳機能がありません。このブラウザーにはこれらの言語の内蔵翻訳機能がなく、AI サービスも設定されていません。"
+  },
+  "captionWordNoMeaning": {
+    "message": "この単語の意味は返ってきませんでした。"
+  },
+  "captionWordSaveFailed": {
+    "message": "単語を保存できませんでした。ブラウザーのストレージがいっぱいの可能性があります。"
+  },
   "feature_captionSoundCues_name": {
     "message": "字幕の効果音を強調"
   },
@@ -5573,6 +5606,36 @@
   },
   "spWatchedNoMatchTitle": {
     "message": "一致なし"
+  },
+  "spCaptionWordsTitle": {
+    "message": "保存した単語"
+  },
+  "spCaptionWordsCopy": {
+    "message": "字幕から保存した単語と、その行での意味です。"
+  },
+  "spCaptionWordsListAria": {
+    "message": "保存した単語"
+  },
+  "spCaptionWordsCountTpl": {
+    "message": "単語: {count}"
+  },
+  "spCaptionWordsEmpty": {
+    "message": "字幕の単語にポインターを合わせ、単語を保存を押すとここに残ります。"
+  },
+  "spCaptionWordsEmptyTitle": {
+    "message": "保存した単語はまだありません"
+  },
+  "spCaptionWordsOpenAt": {
+    "message": "{time} から動画を開く"
+  },
+  "spCaptionWordsRemove": {
+    "message": "削除"
+  },
+  "spCaptionWordsRemoveAria": {
+    "message": "{word} を削除"
+  },
+  "spCaptionWordsRemoveFailed": {
+    "message": "その単語を削除できませんでした。もう一度お試しください。"
   },
   "sbOwnRangeMarkStart": {
     "message": "スキップ範囲の始まりを指定"
