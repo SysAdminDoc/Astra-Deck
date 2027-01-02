@@ -28,6 +28,9 @@
             settingsManager = { save() {} },
             DebugManager = { log() {} },
             injectStyle = () => ({ remove() {} }),
+            // In a private window, or wherever Astra can't tell, watch time
+            // stays in this tab's memory (docs/privacy-policy.md).
+            keepLedgersInMemory = () => (globalThis.YTKitCore?.privateContextState?.() ?? 'unknown') !== 'regular',
             t = (_key, fallback) => fallback
         } = deps;
 
@@ -92,8 +95,17 @@
             // total. Two tabs each writing an absolute total meant the last
             // writer won and the daily cap undercounted every parallel session.
             _pendingSeconds: 0,
+            // The two ledgers as this tab keeps them when they stay out of
+            // storage. They start from the saved totals, so a limit still
+            // counts what the regular window watched, and never go back.
+            _memoryLedgers: {},
+            _ledger(key) {
+                if (!keepLedgersInMemory()) return appState.settings[key];
+                if (!(key in this._memoryLedgers)) this._memoryLedgers[key] = appState.settings[key];
+                return this._memoryLedgers[key];
+            },
             _persistedToday() {
-                const raw = appState.settings.dwWatchTimeToday || { date: '', seconds: 0 };
+                const raw = this._ledger('dwWatchTimeToday') || { date: '', seconds: 0 };
                 const today = this._todayKey();
                 if (raw.date !== today) return { date: today, seconds: 0 };
                 const persisted = { date: today, seconds: raw.seconds || 0 };
@@ -129,7 +141,7 @@
             // changing the existing daily cap semantics.
             _pendingShortsSeconds: 0,
             _persistedShortsToday() {
-                const raw = appState.settings.shortsWatchTimeToday || {};
+                const raw = this._ledger('shortsWatchTimeToday') || {};
                 const today = this._todayKey();
                 if (raw.date !== today) return { date: today, seconds: 0, snoozeUntil: 0 };
                 const normalize = (value) => Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
@@ -271,14 +283,19 @@
             },
 
             _saveToday(state, key = 'dwWatchTimeToday') {
-                appState.settings[key] = state;
+                // Kept off appState.settings entirely, or the next save of any
+                // setting would carry it to storage anyway.
+                const inMemory = keepLedgersInMemory();
+                if (inMemory) this._memoryLedgers[key] = state;
+                else appState.settings[key] = state;
                 if (key === 'shortsWatchTimeToday') {
                     globalThis.YTKitCore?.refreshShortsLedgerPresentation?.(
                         globalThis.document,
-                        appState.settings,
+                        inMemory ? { ...appState.settings, shortsWatchTimeToday: state } : appState.settings,
                         t
                     );
                 }
+                if (inMemory) return;
                 if (typeof settingsManager !== 'undefined' && settingsManager.save) {
                     try { settingsManager.save(appState.settings); } catch (e) {
                         DebugManager.log('DigitalWellbeing', `save failed: ${e.message}`);

@@ -93,7 +93,9 @@ function stubEnvironment(t, { hasVideo = true, paused = false, hidden = false, p
     return { documentRef, windowRef, video, documentListeners, windowListeners, intervals, restore };
 }
 
-function build({ settings = {}, store = {}, t = (_key, fallback) => fallback } = {}) {
+// A regular window unless a test says otherwise: without Astra's core loaded,
+// the module itself treats the window as maybe private.
+function build({ settings = {}, store = {}, t = (_key, fallback) => fallback, privateWindow = false, saves = [] } = {}) {
     const styles = [];
     const feature = createDigitalWellbeingFeature({
         appState: { settings },
@@ -101,7 +103,8 @@ function build({ settings = {}, store = {}, t = (_key, fallback) => fallback } =
             get: (key, fallbackValue) => (key in store ? store[key] : fallbackValue),
             set: (key, value) => { store[key] = value; }
         },
-        settingsManager: { save() {} },
+        settingsManager: { save: (value) => saves.push(JSON.parse(JSON.stringify(value))) },
+        keepLedgersInMemory: () => privateWindow,
         t,
         injectStyle: (css, id) => {
             const handle = { id, css, removed: false, remove() { this.removed = true; } };
@@ -702,6 +705,27 @@ test('text on a fully dimmed page keeps 4.5:1 in both themes', (t) => {
         const ratio = (light + 0.05) / (dark + 0.05);
         assert.ok(ratio >= 4.5, `${text} on ${ground}: ${ratio.toFixed(2)}`);
     }
+});
+
+test('in a private window watch time stays in the tab and still counts toward the limit', (t) => {
+    const env = overlayEnvironment(t, { paused: false, pathname: '/shorts/abc' });
+    const stored = { date: '', seconds: 0 };
+    const settings = { dwDailyCapMin: 60, shortsDailyLimitMin: 0, dwWatchTimeToday: stored };
+    const saves = [];
+    const { feature } = build({ settings, privateWindow: true, saves });
+    const today = feature._todayKey();
+    settings.dwWatchTimeToday = { date: today, seconds: 59 * 60 + 30 };
+
+    for (let i = 0; i < 30; i += 1) feature._tick();
+    feature._flushToday();
+    feature._flushShortsToday();
+    assert.deepEqual(settings.dwWatchTimeToday, { date: today, seconds: 59 * 60 + 30 }, 'the saved total is never written');
+    assert.equal(settings.shortsWatchTimeToday, undefined);
+    assert.deepEqual(saves, [], 'nothing is saved from a private window');
+    assert.equal(feature._loadToday().seconds, 60 * 60, 'the regular total plus this tab');
+    assert.equal(feature._loadShortsToday().seconds, 30);
+    assert.equal(feature._overlay?.dataset.kind, 'cap', 'the limit still applies');
+    assert.equal(env.video.paused, true);
 });
 
 test('Black Screen First holds the screen black for two seconds before the card, and Reduced Motion drops the fade', (t) => {

@@ -1383,6 +1383,7 @@ test('digitalWellbeing watch-time accumulator advances past 30s (does not freeze
     );
     const saves = [];
     const feature = mod.createDigitalWellbeingFeature({
+        keepLedgersInMemory: () => false,
         appState: { settings: { dwDailyCapMin: 0, dwBreakIntervalMin: 0 } },
         settingsManager: { save: (s) => saves.push(s) },
         DebugManager: { log() {} },
@@ -1426,6 +1427,7 @@ test('digitalWellbeing refreshes the rendered Shorts ledger after a batched save
     };
     try {
         const feature = mod.createDigitalWellbeingFeature({
+            keepLedgersInMemory: () => false,
             appState: { settings },
             settingsManager: { save() {} }
         });
@@ -1610,6 +1612,7 @@ test('digitalWellbeing enforces a Shorts budget with an inaccessible hard block 
         global.location = hard.locationRef;
         global.document = hard.documentRef;
         const hardFeature = mod.createDigitalWellbeingFeature({
+            keepLedgersInMemory: () => false,
             appState: { settings: hard.settings },
             DebugManager: { log() {} }
         });
@@ -1636,6 +1639,7 @@ test('digitalWellbeing enforces a Shorts budget with an inaccessible hard block 
         global.location = paused.locationRef;
         global.document = paused.documentRef;
         const pausedFeature = mod.createDigitalWellbeingFeature({
+            keepLedgersInMemory: () => false,
             appState: { settings: paused.settings },
             DebugManager: { log() {} }
         });
@@ -1648,6 +1652,7 @@ test('digitalWellbeing enforces a Shorts budget with an inaccessible hard block 
         global.location = snooze.locationRef;
         global.document = snooze.documentRef;
         const snoozeFeature = mod.createDigitalWellbeingFeature({
+            keepLedgersInMemory: () => false,
             appState: { settings: snooze.settings },
             DebugManager: { log() {} }
         });
@@ -1723,6 +1728,7 @@ test('the Shorts daily ledger re-keys at the local midnight rollover', () => {
         };
 
         const feature = mod.createDigitalWellbeingFeature({
+            keepLedgersInMemory: () => false,
             appState: { settings },
             DebugManager: { log() {} }
         });
