@@ -140,6 +140,22 @@
         return Array.from(new Set([primary, mirror].filter(Boolean)));
     }
 
+    // Skip ranges someone marks on the player themselves. They stay in this
+    // browser (core/persisted-domains.js sanitizes them and carries them in
+    // backups) and skip like any segment, under a category the SponsorBlock
+    // request never names.
+    const OWN_CATEGORY = 'own';
+    const OWN_RANGES_KEY = 'ytkit-own-skip-ranges';
+    const OWN_MIN_SECONDS = 0.5;
+
+    function formatClock(seconds) {
+        const total = Math.max(0, Math.floor(Number(seconds) || 0));
+        const hours = Math.floor(total / 3600);
+        const minutes = Math.floor((total % 3600) / 60);
+        const secs = String(total % 60).padStart(2, '0');
+        return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${secs}` : `${minutes}:${secs}`;
+    }
+
     function createSponsorBlockFeature(deps = {}) {
         const {
             appState = { settings: {} },
@@ -157,6 +173,7 @@
             removeNavigateRule = () => {},
             injectStyle = () => null,
             announceA11y = () => {},
+            showToast = null,
             publishAntiAdblockState = () => {},
             getZeroAdStatus = async () => ({ ok: true, enabled: true, paused: false, pauseUntil: null }),
             pauseZeroAdRules = async () => ({ ok: false, error: 'Recovery is unavailable.' }),
@@ -201,6 +218,10 @@
             _antiAdblockBusy: false,
             _antiAdblockActionError: '',
             _zeroAdStatus: null,
+            _ownButton: null,
+            _ownButtonTimer: null,
+            _ownButtonState: '',
+            _pendingOwnStart: null,
             // Bumped on destroy() so any in-flight _fetchSegments cannot
             // repopulate _segments/DOM after the feature was torn down.
             _generation: 0,
@@ -227,6 +248,7 @@
                 music_offtopic: '#ff9900',
                 filler: '#7300FF',
                 poi_highlight: '#ff1684',
+                [OWN_CATEGORY]: '#f9a8d4',
             },
             _CACHE_KEY: 'sb_segments_cache',
             _CACHE_TTL_MS: 12 * 60 * 60 * 1000,
@@ -279,6 +301,169 @@
 
             _getCategoryKey(categories) {
                 return [...new Set(categories)].sort().join(',');
+            },
+
+            _ownOn() {
+                return appState.settings.sbOwnRanges === true;
+            },
+
+            // What skips, paints and counts as a seek target. The request to
+            // SponsorBlock still asks only for _getEnabledCategories().
+            _activeCategories() {
+                const cats = this._getEnabledCategories();
+                return this._ownOn() ? [...cats, OWN_CATEGORY] : cats;
+            },
+
+            _readOwnStore() {
+                const stored = storageReadJSON(OWN_RANGES_KEY, {});
+                const sanitize = globalThis.YTKitCore?.persistedDomains?.sanitizeDomainValue;
+                if (typeof sanitize === 'function') return sanitize('ownSkipRanges', stored);
+                return stored && typeof stored === 'object' && !Array.isArray(stored) ? { ...stored } : {};
+            },
+
+            _ownRangesFor(videoId) {
+                const ranges = this._readOwnStore()[videoId]?.ranges;
+                return Array.isArray(ranges) ? ranges : [];
+            },
+
+            _saveOwnRanges(videoId, ranges) {
+                const store = this._readOwnStore();
+                if (ranges.length) store[videoId] = { ranges, ts: Date.now() };
+                else delete store[videoId];
+                const sanitize = globalThis.YTKitCore?.persistedDomains?.sanitizeDomainValue;
+                storageWriteJSON(OWN_RANGES_KEY, typeof sanitize === 'function' ? sanitize('ownSkipRanges', store) : store);
+            },
+
+            _ownSegments(videoId) {
+                if (!this._ownOn() || !videoId) return [];
+                return this._ownRangesFor(videoId).map(([start, end]) => ({
+                    UUID: `own:${start}:${end}`,
+                    category: OWN_CATEGORY,
+                    actionType: 'skip',
+                    segment: [start, end]
+                }));
+            },
+
+            // After a mark, a removal, or the setting changing under a loaded video.
+            _syncOwnSegments() {
+                if (!this._initialized) return;
+                if (this._videoId && getVideoId() === this._videoId) {
+                    this._segments = [
+                        ...this._segments.filter((seg) => seg.category !== OWN_CATEGORY),
+                        ...this._ownSegments(this._videoId)
+                    ];
+                    if (this._segments.length) this._renderBarSegments();
+                    else this._clearBarSegments();
+                    this._scheduleNextSkip();
+                }
+                if (!this._ownOn()) this._pendingOwnStart = null;
+                this._renderOwnButton();
+            },
+
+            _tellOwn(message) {
+                if (typeof showToast === 'function') showToast(message, '#f9a8d4');
+                else announceA11y(message);
+            },
+
+            // One button: the first press marks the start, the second the end.
+            // Pressed inside a range (clicked on the bar, or paused there), it
+            // removes that range.
+            _onOwnButton() {
+                const video = getMainVideoElement();
+                const videoId = getVideoId();
+                if (!video || !videoId || videoId !== this._videoId || this._isAdPlaying()) return;
+                const now = Math.round((Number(video.currentTime) || 0) * 10) / 10;
+                const ranges = this._ownRangesFor(videoId);
+                if (this._pendingOwnStart === null) {
+                    const inside = ranges.find(([start, end]) => now >= start && now < end);
+                    if (inside) {
+                        this._saveOwnRanges(videoId, ranges.filter((range) => range !== inside));
+                        this._tellOwn(t('sbOwnRangeRemoved', 'Skip range removed.'));
+                    } else {
+                        this._pendingOwnStart = now;
+                        this._tellOwn(t('sbOwnRangeStartedTpl', 'Skip range starts at {time}. Press the button again where it ends.')
+                            .replace('{time}', () => formatClock(now)));
+                    }
+                } else {
+                    const start = Math.min(this._pendingOwnStart, now);
+                    const end = Math.max(this._pendingOwnStart, now);
+                    this._pendingOwnStart = null;
+                    if (end - start < OWN_MIN_SECONDS) {
+                        this._tellOwn(t('sbOwnRangeCanceled', 'Skip range canceled.'));
+                    } else {
+                        this._saveOwnRanges(videoId, [...ranges, [start, end]]);
+                        // Marked from the end back to the start, the video sits
+                        // inside it. Throwing the person out of what they're
+                        // looking at would be a surprise, so it plays this time.
+                        if (now < end) this._keptSegments.add(`own:${start}:${end}`);
+                        this._tellOwn(t('sbOwnRangeSavedTpl', 'This video now skips {start} to {end}.')
+                            .replace('{start}', () => formatClock(start))
+                            .replace('{end}', () => formatClock(end)));
+                    }
+                }
+                this._syncOwnSegments();
+            },
+
+            _ownButtonLabel() {
+                const video = getMainVideoElement();
+                if (this._pendingOwnStart !== null) {
+                    return {
+                        state: 'pending',
+                        // i18n-static: bracket glyphs; the aria-label carries the localized label
+                        text: '[ \u2026',
+                        label: t('sbOwnRangeMarkEndTpl', 'Mark where the skip range ends. It starts at {time}.')
+                            .replace('{time}', () => formatClock(this._pendingOwnStart))
+                    };
+                }
+                const time = Number(video?.currentTime) || 0;
+                // From the loaded segments, since this runs on every timeupdate.
+                if (video && this._segments.some((seg) => seg.category === OWN_CATEGORY
+                    && time >= seg.segment[0] && time < seg.segment[1])) {
+                    // i18n-static: bracket glyphs; the aria-label carries the localized label
+                    return { state: 'inside', text: '[\u00d7]', label: t('sbOwnRangeRemove', 'Remove this skip range') };
+                }
+                // i18n-static: bracket glyphs; the aria-label carries the localized label
+                return { state: 'idle', text: '[ ]', label: t('sbOwnRangeMarkStart', 'Mark where a skip range starts') };
+            },
+
+            _renderOwnButton() {
+                clearTimeout(this._ownButtonTimer);
+                this._ownButtonTimer = null;
+                if (!this._initialized || !this._ownOn()) {
+                    this._ownButton?.remove();
+                    this._ownButton = null;
+                    this._ownButtonState = '';
+                    return;
+                }
+                let button = this._ownButton;
+                if (!button || button.isConnected === false) {
+                    const player = getMoviePlayerElement();
+                    const controls = player?.querySelector?.('.ytp-right-controls');
+                    if (!controls) {
+                        // The controls come in a moment after the page does.
+                        this._ownButtonTimer = setTimeout(() => this._renderOwnButton(), 1000);
+                        return;
+                    }
+                    button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'ytp-button ytkit-player-btn ytkit-player-btn--text ytkit-sb-own-btn';
+                    button.addEventListener('click', (event) => {
+                        event.stopPropagation();
+                        this._onOwnButton();
+                    });
+                    controls.insertBefore(button, controls.firstChild);
+                    this._ownButton = button;
+                    this._ownButtonState = '';
+                }
+                const { state, text, label } = this._ownButtonLabel();
+                const key = `${state}|${label}`;
+                if (key === this._ownButtonState) return;
+                this._ownButtonState = key;
+                button.textContent = text;
+                button.title = label;
+                button.setAttribute('aria-label', label);
+                button.classList.toggle('ytkit-player-btn--warn', state === 'pending');
+                button.classList.toggle('ytkit-player-btn--active', state === 'inside');
             },
 
             _getCache() {
@@ -505,7 +690,9 @@
                 this._videoId = videoId;
                 this._segments = [];
                 this._forgetPlayback();
+                this._pendingOwnStart = null;
                 this._clearBarSegments();
+                this._renderOwnButton();
                 const gen = this._generation;
                 const fetched = await this._fetchSegments(videoId);
                 // Guard: bail if destroy() fired while awaiting (generation
@@ -513,7 +700,8 @@
                 // we paint this video's segment bars onto the new one and
                 // _scheduleNextSkip auto-skips it using the wrong timestamps.
                 if (gen !== this._generation || getVideoId() !== videoId) return;
-                this._segments = fetched;
+                this._segments = [...fetched, ...this._ownSegments(videoId)];
+                this._renderOwnButton();
                 if (this._segments.length) {
                     DebugManager.log('SponsorBlock', `Loaded ${this._segments.length} segments for ${videoId}`);
                     this._renderBarSegments();
@@ -538,7 +726,7 @@
                 const video = getMainVideoElement();
                 if (!video || video.paused) return;
                 const currentTime = video.currentTime;
-                const enabledCats = this._getEnabledCategories();
+                const enabledCats = this._activeCategories();
                 const landing = this._landingPoints(enabledCats, video);
                 for (const seg of this._segments) {
                     if (!enabledCats.includes(seg.category)) continue;
@@ -562,8 +750,10 @@
                         // are human-friendly via the SB label map but fall back
                         // to the raw category id.
                         try {
-                            announceA11y(t('sbSkippedAnnounceTpl', 'Skipped {category} segment.')
-                                .replace('{category}', () => this._skipCategoryLabel(seg.category)));
+                            announceA11y(seg.category === OWN_CATEGORY
+                                ? t('sbOwnRangeSkippedAnnounce', 'Skipped your skip range.')
+                                : t('sbSkippedAnnounceTpl', 'Skipped {category} segment.')
+                                    .replace('{category}', () => this._skipCategoryLabel(seg.category)));
                         } catch (_) {
                             // reason: announcement is best-effort
                         }
@@ -585,6 +775,7 @@
                     preview: () => t('sbSkipCategory_preview', 'preview or recap'),
                     music_offtopic: () => t('sbSkipCategory_music_offtopic', 'non-music section'),
                     filler: () => t('sbSkipCategory_filler', 'filler tangent'),
+                    [OWN_CATEGORY]: () => t('sbSkipCategory_own', 'your skip range'),
                 };
                 return labels[category]?.() || category.replace(/_/g, ' ');
             },
@@ -632,7 +823,7 @@
                 this._landedAt = null;
                 this._rewoundInto.clear();
                 if (ownSkip) return;
-                const enabledCats = this._getEnabledCategories();
+                const enabledCats = this._activeCategories();
                 const ahead = this._segments.filter((seg) => enabledCats.includes(seg.category) && seg.segment[1] > time);
                 const inside = ahead.filter((seg) => seg.segment[0] <= time && this._skippedSegments.has(this._segmentKey(seg)));
                 let until = Math.max(...inside.map(({ segment }) => segment[1]));
@@ -658,9 +849,12 @@
                 if (this._isKeptSegment(seg)) return;
                 this._keptSegments.add(this._segmentKey(seg));
                 this._renderBarSegments();
+                this._renderOwnButton();
                 try {
-                    announceA11y(t('sbSegmentKeptAnnounceTpl', 'Playing this {category} segment. It won\'t be skipped until you leave this video.')
-                        .replace('{category}', () => this._skipCategoryLabel(seg.category)));
+                    announceA11y(seg.category === OWN_CATEGORY
+                        ? t('sbOwnRangeKeptAnnounce', 'Playing your skip range. It won\'t be skipped until you leave this video, and the skip range button removes it.')
+                        : t('sbSegmentKeptAnnounceTpl', 'Playing this {category} segment. It won\'t be skipped until you leave this video.')
+                            .replace('{category}', () => this._skipCategoryLabel(seg.category)));
                 } catch (_) {
                     // reason: announcement is best-effort
                 }
@@ -744,7 +938,7 @@
                 }
                 const currentTime = video.currentTime;
                 const rate = video.playbackRate || 1;
-                const enabledCats = this._getEnabledCategories();
+                const enabledCats = this._activeCategories();
                 const landing = this._landingPoints(enabledCats, video);
                 let minDelay = Infinity;
                 for (const seg of this._segments) {
@@ -794,7 +988,7 @@
                 const progressBar = getPlayerProgressBar();
                 if (!video || !progressBar || !video.duration) return;
                 const duration = video.duration;
-                const enabledCats = this._getEnabledCategories();
+                const enabledCats = this._activeCategories();
                 for (const seg of this._segments) {
                     if (!enabledCats.includes(seg.category)) continue;
                     const [start, submittedEnd] = seg.segment;
@@ -1322,6 +1516,11 @@
                 document.addEventListener('pointerup', this._barPointerUpHandler, true);
                 this._barPointerMoveHandler = (event) => self._onBarPointerMove(event);
                 document.addEventListener('pointermove', this._barPointerMoveHandler, { capture: true, passive: true });
+                // The skip range button offers removal while the video is inside one.
+                this._timeHandler = (event) => {
+                    if (self._ownButton && isMainVideoEvent(event)) self._renderOwnButton();
+                };
+                document.addEventListener('timeupdate', this._timeHandler, true);
                 const reloadSegments = () => {
                     self._videoId = null;
                     self._segments = [];
@@ -1403,6 +1602,9 @@
                 if (this._barPointerDownHandler) document.removeEventListener('pointerdown', this._barPointerDownHandler, true);
                 if (this._barPointerUpHandler) document.removeEventListener('pointerup', this._barPointerUpHandler, true);
                 if (this._barPointerMoveHandler) document.removeEventListener('pointermove', this._barPointerMoveHandler, true);
+                if (this._timeHandler) document.removeEventListener('timeupdate', this._timeHandler, true);
+                this._pendingOwnStart = null;
+                this._renderOwnButton();
                 this._hoverLabel?.remove();
                 this._hoverLabel = null;
                 if (this._durationHandler) document.removeEventListener('durationchange', this._durationHandler, true);

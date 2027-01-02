@@ -5466,6 +5466,42 @@
   "feature_sbLandEarly_desc": {
     "message": "Lit le dernier instant de chaque segment ignoré pour que le premier mot qui suit ne soit pas coupé."
   },
+  "feature_sbOwnRanges_name": {
+    "message": "Vos propres plages à ignorer"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "Ajoute un bouton [ ] au lecteur. Appuyez dessus là où commence un passage à ignorer, puis là où il se termine, et cette vidéo l’ignorera ensuite. Vos plages restent dans ce navigateur, s’affichent sur la barre de progression et suivent vos sauvegardes. Appuyez sur le bouton dans une plage pour la supprimer."
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "Marquer le début d’une plage à ignorer"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "Marquer la fin de la plage à ignorer. Elle commence à {time}."
+  },
+  "sbOwnRangeRemove": {
+    "message": "Supprimer cette plage à ignorer"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "La plage à ignorer commence à {time}. Appuyez de nouveau sur le bouton là où elle se termine."
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "Cette vidéo ignore maintenant de {start} à {end}."
+  },
+  "sbOwnRangeCanceled": {
+    "message": "Plage à ignorer annulée."
+  },
+  "sbOwnRangeRemoved": {
+    "message": "Plage à ignorer supprimée."
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "Votre plage a été ignorée."
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "Lecture de votre plage. Elle ne sera pas ignorée tant que vous resterez sur cette vidéo, et le bouton des plages à ignorer la supprime."
+  },
+  "sbSkipCategory_own": {
+    "message": "votre plage à ignorer"
+  },
   "feature_sbLandEarly_name": {
     "message": "Reprendre un instant plus tôt"
   },

@@ -5466,6 +5466,42 @@
   "feature_sbLandEarly_desc": {
     "message": "スキップした区間の最後の一瞬を再生し、直後の最初の言葉が途切れないようにします。"
   },
+  "feature_sbOwnRanges_name": {
+    "message": "自分で決めるスキップ範囲"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "プレーヤーに [ ] ボタンを追加します。飛ばしたい部分の始まりで押し、終わりでもう一度押すと、その動画では以後その部分をスキップします。範囲はこのブラウザに保存され、シークバーに表示され、バックアップにも含まれます。範囲の中でボタンを押すと削除できます。"
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "スキップ範囲の始まりを指定"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "スキップ範囲の終わりを指定。始まりは {time} です。"
+  },
+  "sbOwnRangeRemove": {
+    "message": "このスキップ範囲を削除"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "スキップ範囲は {time} から始まります。終わりでもう一度ボタンを押してください。"
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "この動画では {start} から {end} をスキップします。"
+  },
+  "sbOwnRangeCanceled": {
+    "message": "スキップ範囲を取り消しました。"
+  },
+  "sbOwnRangeRemoved": {
+    "message": "スキップ範囲を削除しました。"
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "自分のスキップ範囲をスキップしました。"
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "自分のスキップ範囲を再生しています。この動画を離れるまでスキップされません。スキップ範囲ボタンで削除できます。"
+  },
+  "sbSkipCategory_own": {
+    "message": "自分のスキップ範囲"
+  },
   "feature_sbLandEarly_name": {
     "message": "少し手前から再開する"
   },

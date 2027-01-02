@@ -5466,6 +5466,42 @@
   "feature_sbLandEarly_desc": {
     "message": "건너뛴 각 구간의 마지막 순간을 재생해 바로 뒤의 첫 단어가 잘리지 않게 합니다."
   },
+  "feature_sbOwnRanges_name": {
+    "message": "직접 정하는 건너뛰기 구간"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "플레이어에 [ ] 버튼을 추가합니다. 건너뛰고 싶은 부분이 시작되는 곳에서 누르고 끝나는 곳에서 한 번 더 누르면, 그 동영상은 이후로 그 부분을 건너뜁니다. 구간은 이 브라우저에 저장되고, 진행률 표시줄에 보이며, 백업에도 포함됩니다. 구간 안에서 버튼을 누르면 삭제됩니다."
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "건너뛰기 구간 시작 지점 표시"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "건너뛰기 구간 끝 지점 표시. 시작은 {time}입니다."
+  },
+  "sbOwnRangeRemove": {
+    "message": "이 건너뛰기 구간 삭제"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "건너뛰기 구간이 {time}에 시작됩니다. 끝나는 곳에서 버튼을 한 번 더 누르세요."
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "이제 이 동영상은 {start}부터 {end}까지 건너뜁니다."
+  },
+  "sbOwnRangeCanceled": {
+    "message": "건너뛰기 구간을 취소했습니다."
+  },
+  "sbOwnRangeRemoved": {
+    "message": "건너뛰기 구간을 삭제했습니다."
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "내 건너뛰기 구간을 건너뛰었습니다."
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "내 건너뛰기 구간을 재생합니다. 이 동영상을 나갈 때까지 건너뛰지 않으며, 건너뛰기 구간 버튼으로 삭제할 수 있습니다."
+  },
+  "sbSkipCategory_own": {
+    "message": "내 건너뛰기 구간"
+  },
   "feature_sbLandEarly_name": {
     "message": "조금 일찍 이어서 재생"
   },

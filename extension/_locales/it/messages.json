@@ -5466,6 +5466,42 @@
   "feature_sbLandEarly_desc": {
     "message": "Riproduce l'ultimo istante di ogni segmento saltato, così la prima parola che segue non viene tagliata."
   },
+  "feature_sbOwnRanges_name": {
+    "message": "Intervalli da saltare personali"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "Aggiunge un pulsante [ ] al player. Premilo dove inizia una parte che vuoi saltare e di nuovo dove finisce, e da quel momento il video la salta. I tuoi intervalli restano in questo browser, compaiono sulla barra di avanzamento e seguono i tuoi backup. Premi il pulsante dentro un intervallo per rimuoverlo."
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "Segna dove inizia un intervallo da saltare"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "Segna dove finisce l'intervallo da saltare. Inizia a {time}."
+  },
+  "sbOwnRangeRemove": {
+    "message": "Rimuovi questo intervallo da saltare"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "L'intervallo da saltare inizia a {time}. Premi di nuovo il pulsante dove finisce."
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "Ora questo video salta da {start} a {end}."
+  },
+  "sbOwnRangeCanceled": {
+    "message": "Intervallo da saltare annullato."
+  },
+  "sbOwnRangeRemoved": {
+    "message": "Intervallo da saltare rimosso."
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "Il tuo intervallo è stato saltato."
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "Riproduzione del tuo intervallo. Non verrà saltato finché non lasci questo video, e il pulsante degli intervalli da saltare lo rimuove."
+  },
+  "sbSkipCategory_own": {
+    "message": "il tuo intervallo da saltare"
+  },
   "feature_sbLandEarly_name": {
     "message": "Riprendi un attimo prima"
   },

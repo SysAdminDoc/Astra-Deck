@@ -5466,6 +5466,42 @@
   "feature_sbLandEarly_desc": {
     "message": "播放每个被跳过片段的最后一刻，避免后面的第一个字被截断。"
   },
+  "feature_sbOwnRanges_name": {
+    "message": "自己的跳过片段"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "在播放器上添加一个 [ ] 按钮。在想跳过的部分开头按一下，在结尾再按一下，这个视频以后就会跳过它。你的片段保存在此浏览器中，显示在进度条上，并随备份一起保存。在片段内按下按钮即可删除它。"
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "标记跳过片段的开头"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "标记跳过片段的结尾。它从 {time} 开始。"
+  },
+  "sbOwnRangeRemove": {
+    "message": "删除这个跳过片段"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "跳过片段从 {time} 开始。在结尾处再按一次按钮。"
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "这个视频现在会跳过 {start} 到 {end}。"
+  },
+  "sbOwnRangeCanceled": {
+    "message": "已取消跳过片段。"
+  },
+  "sbOwnRangeRemoved": {
+    "message": "已删除跳过片段。"
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "已跳过你的片段。"
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "正在播放你的片段。在离开此视频之前不会跳过，跳过片段按钮可以删除它。"
+  },
+  "sbSkipCategory_own": {
+    "message": "你的跳过片段"
+  },
   "feature_sbLandEarly_name": {
     "message": "提前一点恢复播放"
   },

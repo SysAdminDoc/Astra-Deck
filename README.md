@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.126.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `577` entries across `18` categories |
+| Settings schema | `578` entries across `18` categories |
 | Runtime graph | `155` modules, including `60` peeled feature modules and `371` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 570 settings, with its default, the values it takes and which builds have it.
+Every one of the 571 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -776,7 +776,7 @@ Every one of the 570 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>SponsorBlock, DeArrow, and enrichment</strong>: 50 settings</summary>
+<summary><strong>SponsorBlock, DeArrow, and enrichment</strong>: 51 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -820,6 +820,7 @@ Every one of the 570 settings, with its default, the values it takes and which b
 | <a id="setting-sbCat_poi_highlight"></a><strong>Highlight Point of Interest</strong><br><code>sbCat_poi_highlight</code> | Jump to the highlight/point of interest (disabled by default) | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v0.1.0</code> |
 | <a id="setting-sbReplayRewound"></a><strong>Play Segments You Rewind Into</strong><br><code>sbReplayRewound</code> | Once a segment was skipped, going back into it plays it. Playing up to it from earlier still skips it. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
 | <a id="setting-sbLandEarly"></a><strong>Resume a Moment Early</strong><br><code>sbLandEarly</code> | Plays the last moment of each skipped segment, so the first word after it isn't cut off. | Default: <code>0</code><br>Range: <code>0 to 3</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.115.0</code> |
+| <a id="setting-sbOwnRanges"></a><strong>Skip Ranges of Your Own</strong><br><code>sbOwnRanges</code> | Adds a [ ] button to the player. Press it where a part you want skipped starts and again where it ends, and that video skips it from then on. Your ranges stay in this browser, show on the progress bar, and go with your backups. Press the button inside a range to remove it. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Since <code>v4.127.0</code> |
 | <a id="setting-sbPerChannelProfiles"></a><strong>SponsorBlock Per-Channel Profiles</strong><br><code>sbPerChannelProfiles</code> | Adds a button next to the channel name where you pick which parts SponsorBlock skips on that channel. SponsorBlock has to be on. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v4.47.0</code> |
 | <a id="setting-sbPerChannelProfilesData"></a><strong>SB per channel profiles data</strong><br><code>sbPerChannelProfilesData</code> | Stores extension-only SponsorBlock category overrides keyed by channel. | Default: Empty object | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Deferred apply<br>Remote API<br>Since <code>v4.47.0</code> |
 | <a id="setting-returnDislike"></a><strong>Return YouTube Dislike</strong><br><code>returnDislike</code> | Restore an estimated dislike count, using the public Return YouTube Dislike service. Your cookies aren't sent. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Player<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v0.1.0</code> |

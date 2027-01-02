@@ -24,13 +24,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: a probe run shows no loop when YouTube sends `/watch` back to `/shorts`, Next and Replay stay in a playlist with related videos and the end screen hidden, forced quality applies on `#shorts-player`, and volume and caption defaults hold across two navigations. Anything broken gets fixed in the same pass.
   Complexity: S
 
-- [ ] P2: Skip ranges of your own, kept on this device
-  Why: a SponsorBlock reviewer lost hours of marks on a 4-hour video because they can't be kept locally, and Astra has A-B Loop and SponsorBlock but no private ranges.
-  Evidence: AMO SponsorBlock review (2026-06-05); no custom or local segment code. Different from the held SponsorBlock submission item in `Roadmap_Blocked.md`, since nothing is sent.
-  Touches: the skip engine in `extension/features/sponsorblock/`, storage, the progress bar markers.
-  Acceptance: mark a start and end on the player. Ranges persist per video, skip like SponsorBlock segments, show on the progress bar, and travel with backup and restore. Nothing is sent anywhere.
-  Complexity: M
-
 - [ ] P2: Move the Violentmonkey smoke fixture to 2.50.0
   Why: the userscript manager smoke installs Violentmonkey 2.47.0, three releases behind what AMO serves.
   Evidence: `scripts/userscript-manager-fixtures.json:8`; AMO's version list (2.50.0, 2026-10-26); the 2.50.7 beta (2026-12-20) scopes `GM_cookie` to the script's domains.

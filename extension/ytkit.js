@@ -5061,6 +5061,7 @@ const STORAGE_KEYS = Object.freeze({
             sbCat_poi_highlight: false,
             sbReplayRewound: false,
             sbLandEarly: 0,
+            sbOwnRanges: false,               // Skip ranges marked on the player, kept in this browser
             sbPerChannelProfiles: false,       // Per-channel SponsorBlock skip category overrides
             sbPerChannelProfilesData: {},      // { channelId: { categories: { sponsor: true, intro: false, ... }, updatedAt: ts } }
             showStatisticsDashboard: false,
@@ -27366,6 +27367,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             removeNavigateRule,
             injectStyle,
             announceA11y,
+            showToast,
             publishAntiAdblockState,
             getZeroAdStatus: () => requestZeroAdControl('YTKIT_ZERO_AD_STATUS'),
             pauseZeroAdRules: () => requestZeroAdControl('YTKIT_ZERO_AD_PAUSE_SESSION'),
@@ -27405,6 +27407,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
         // SponsorBlock reads both as it plays, so neither has anything to start.
         { id: 'sbReplayRewound', name: t('feature_sbReplayRewound_name', 'Play Segments You Rewind Into'), description: t('feature_sbReplayRewound_desc', 'Once a segment was skipped, going back into it plays it. Playing up to it from earlier still skips it.'), group: 'Content', icon: 'rewind', isSubFeature: true, parentId: 'sponsorBlock', init(){}, destroy(){} },
         { id: 'sbLandEarly', name: t('feature_sbLandEarly_name', 'Resume a Moment Early'), description: t('feature_sbLandEarly_desc', 'Plays the last moment of each skipped segment, so the first word after it isn\'t cut off.'), group: 'Content', icon: 'timer', isSubFeature: true, parentId: 'sponsorBlock', type: 'range', min: 0, max: 3, step: 0.5, formatValue: value => (Number(value) > 0 ? t('bufferTargetSecondsTpl', '{count}s').replace('{count}', () => Number(value).toLocaleString(globalThis.YTKitCore?.formatLocale?.())) : t('toggleStateOff', 'Off')), init(){}, destroy(){} },
+        { id: 'sbOwnRanges', name: t('feature_sbOwnRanges_name', 'Skip Ranges of Your Own'), description: t('feature_sbOwnRanges_desc', 'Adds a [ ] button to the player. Press it where a part you want skipped starts and again where it ends, and that video skips it from then on. Your ranges stay in this browser, show on the progress bar, and go with your backups. Press the button inside a range to remove it.'), group: 'Content', icon: 'skip-forward', isSubFeature: true, parentId: 'sponsorBlock', init() { getFeatureById('sponsorBlock')?._syncOwnSegments?.(); }, destroy() { getFeatureById('sponsorBlock')?._syncOwnSegments?.(); } },
 
         // ── SponsorBlock Per-Channel Profiles ──
         {

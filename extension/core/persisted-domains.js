@@ -140,6 +140,7 @@
         { id: 'studyCards', location: 'extension-local', privateContext: 'memory', key: 'ytkit-study-cards', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'study-cards-v1' },
         { id: 'elementZapperRules', location: 'extension-local', key: 'ytkit-element-zapper-rules', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'element-zapper-rules-v1' },
         { id: 'importedFilterRules', location: 'extension-local', key: IMPORTED_FILTER_RULES_KEY, backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'imported-filter-rules-v1' },
+        { id: 'ownSkipRanges', location: 'extension-local', privateContext: 'memory', key: 'ytkit-own-skip-ranges', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'own-skip-ranges-v1' },
 
         { id: 'credentialVault', location: 'extension-session-and-indexeddb', key: 'ytkit-credential-vault', backup: 'exclude', reason: 'Credentials are intentionally non-portable and write-only.', credentialScrub: 'entire-domain', migration: 'none' },
         { id: 'deArrowIdentity', location: 'extension-local', key: 'ytkit-da-user-id', backup: 'exclude', reason: 'Pseudonymous API identity must rotate with a new installation.', credentialScrub: 'entire-domain', migration: 'none' },
@@ -859,6 +860,37 @@
         return Object.fromEntries(rows.slice(-500));
     }
 
+    // Skip ranges marked on the player: { videoId: { ranges: [[start, end]], ts } },
+    // seconds to a tenth, newest 2,000 videos and 100 ranges a video.
+    const OWN_SKIP_RANGE_LIMITS = Object.freeze({ maxVideos: 2000, maxPerVideo: 100, minSeconds: 0.5, maxSeconds: 864000 });
+
+    function sanitizeOwnSkipRanges(value) {
+        if (!isPlainObject(value)) return {};
+        const rows = [];
+        for (const [id, raw] of Object.entries(value)) {
+            if (!VIDEO_ID_PATTERN.test(id) || !isPlainObject(raw)) continue;
+            const seen = new Set();
+            const ranges = [];
+            for (const pair of Array.isArray(raw.ranges) ? raw.ranges : []) {
+                if (!Array.isArray(pair)) continue;
+                const start = Math.round(Number(pair[0]) * 10) / 10;
+                const end = Math.round(Number(pair[1]) * 10) / 10;
+                if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0
+                    || end > OWN_SKIP_RANGE_LIMITS.maxSeconds || end - start < OWN_SKIP_RANGE_LIMITS.minSeconds) continue;
+                const key = `${start}:${end}`;
+                if (seen.has(key)) continue;
+                seen.add(key);
+                ranges.push([start, end]);
+            }
+            if (!ranges.length) continue;
+            ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+            const ts = Number(raw.ts);
+            rows.push([id, { ranges: ranges.slice(0, OWN_SKIP_RANGE_LIMITS.maxPerVideo), ts: Number.isFinite(ts) && ts > 0 ? ts : 0 }]);
+        }
+        rows.sort((a, b) => a[1].ts - b[1].ts);
+        return Object.fromEntries(rows.slice(-OWN_SKIP_RANGE_LIMITS.maxVideos));
+    }
+
     function sanitizePlaylistResume(value) {
         if (!isPlainObject(value)) return {};
         const rows = [];
@@ -1025,6 +1057,7 @@
             return isPlainObject(value) ? safeClone(value) : {};
         }
         case 'studyCards': return sanitizeStudyCards(value);
+        case 'ownSkipRanges': return sanitizeOwnSkipRanges(value);
         case 'aiTranscriptQa': {
             const qaSanitizer = globalThis.YTKitCore?.aiSummaryArtifacts?.sanitizeQaStore;
             if (typeof qaSanitizer === 'function') return qaSanitizer(value);
@@ -1676,6 +1709,7 @@
         sanitizeDomainValue,
         STUDY_CARD_LIMITS,
         sanitizeStudyCards,
+        sanitizeOwnSkipRanges,
         normalizeFilterListUrl,
         sanitizeFilterListRules,
         sanitizeRemoteFilterListRules,

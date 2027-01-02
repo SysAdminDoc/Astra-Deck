@@ -5466,6 +5466,42 @@
   "feature_sbLandEarly_desc": {
     "message": "Reproduz o último instante de cada segmento pulado, para que a primeira palavra depois dele não seja cortada."
   },
+  "feature_sbOwnRanges_name": {
+    "message": "Seus Próprios Trechos para Pular"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "Adiciona um botão [ ] ao player. Toque nele onde começa uma parte que você quer pular e de novo onde ela termina, e esse vídeo passa a pular essa parte. Seus trechos ficam neste navegador, aparecem na barra de progresso e vão junto com seus backups. Toque no botão dentro de um trecho para removê-lo."
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "Marcar onde começa um trecho para pular"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "Marcar onde termina o trecho para pular. Ele começa em {time}."
+  },
+  "sbOwnRangeRemove": {
+    "message": "Remover este trecho para pular"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "O trecho para pular começa em {time}. Toque no botão de novo onde ele termina."
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "Agora este vídeo pula de {start} a {end}."
+  },
+  "sbOwnRangeCanceled": {
+    "message": "Trecho para pular cancelado."
+  },
+  "sbOwnRangeRemoved": {
+    "message": "Trecho para pular removido."
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "Seu trecho foi pulado."
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "Reproduzindo seu trecho. Ele não será pulado até você sair deste vídeo, e o botão de trechos para pular o remove."
+  },
+  "sbSkipCategory_own": {
+    "message": "seu trecho para pular"
+  },
   "feature_sbLandEarly_name": {
     "message": "Retomar um instante antes"
   },

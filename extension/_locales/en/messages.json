@@ -5487,6 +5487,42 @@
   "feature_sbLandEarly_desc": {
     "message": "Plays the last moment of each skipped segment, so the first word after it isn't cut off."
   },
+  "feature_sbOwnRanges_name": {
+    "message": "Skip Ranges of Your Own"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "Adds a [ ] button to the player. Press it where a part you want skipped starts and again where it ends, and that video skips it from then on. Your ranges stay in this browser, show on the progress bar, and go with your backups. Press the button inside a range to remove it."
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "Mark where a skip range starts"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "Mark where the skip range ends. It starts at {time}."
+  },
+  "sbOwnRangeRemove": {
+    "message": "Remove this skip range"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "Skip range starts at {time}. Press the button again where it ends."
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "This video now skips {start} to {end}."
+  },
+  "sbOwnRangeCanceled": {
+    "message": "Skip range canceled."
+  },
+  "sbOwnRangeRemoved": {
+    "message": "Skip range removed."
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "Skipped your skip range."
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "Playing your skip range. It won't be skipped until you leave this video, and the skip range button removes it."
+  },
+  "sbSkipCategory_own": {
+    "message": "your skip range"
+  },
   "feature_sbLandEarly_name": {
     "message": "Resume a Moment Early"
   },

@@ -5466,6 +5466,42 @@
   "feature_sbLandEarly_desc": {
     "message": "Spielt den letzten Moment jedes übersprungenen Abschnitts ab, damit das erste Wort danach nicht abgeschnitten wird."
   },
+  "feature_sbOwnRanges_name": {
+    "message": "Eigene Überspringbereiche"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "Fügt dem Player eine Schaltfläche [ ] hinzu. Drück sie dort, wo ein Teil beginnt, den du überspringen willst, und noch einmal, wo er endet. Dieses Video überspringt ihn ab dann. Deine Bereiche bleiben in diesem Browser, erscheinen auf der Fortschrittsleiste und kommen mit deinen Sicherungen mit. Drück die Schaltfläche in einem Bereich, um ihn zu entfernen."
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "Anfang eines Überspringbereichs markieren"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "Ende des Überspringbereichs markieren. Er beginnt bei {time}."
+  },
+  "sbOwnRangeRemove": {
+    "message": "Diesen Überspringbereich entfernen"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "Der Überspringbereich beginnt bei {time}. Drück die Schaltfläche noch einmal, wo er endet."
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "Dieses Video überspringt jetzt {start} bis {end}."
+  },
+  "sbOwnRangeCanceled": {
+    "message": "Überspringbereich abgebrochen."
+  },
+  "sbOwnRangeRemoved": {
+    "message": "Überspringbereich entfernt."
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "Dein Überspringbereich wurde übersprungen."
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "Dein Überspringbereich wird abgespielt. Er wird nicht übersprungen, bis du dieses Video verlässt, und die Schaltfläche für Überspringbereiche entfernt ihn."
+  },
+  "sbSkipCategory_own": {
+    "message": "dein Überspringbereich"
+  },
   "feature_sbLandEarly_name": {
     "message": "Etwas früher weiterspielen"
   },

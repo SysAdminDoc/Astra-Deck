@@ -5466,6 +5466,42 @@
   "feature_sbLandEarly_desc": {
     "message": "Reproduce el último instante de cada segmento saltado para que no se corte la primera palabra que sigue."
   },
+  "feature_sbOwnRanges_name": {
+    "message": "Tus propios rangos para omitir"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "Añade un botón [ ] al reproductor. Púlsalo donde empieza una parte que quieres omitir y otra vez donde termina, y ese video la omitirá desde entonces. Tus rangos se quedan en este navegador, aparecen en la barra de progreso y van con tus copias de seguridad. Pulsa el botón dentro de un rango para quitarlo."
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "Marcar dónde empieza un rango para omitir"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "Marcar dónde termina el rango para omitir. Empieza en {time}."
+  },
+  "sbOwnRangeRemove": {
+    "message": "Quitar este rango para omitir"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "El rango para omitir empieza en {time}. Pulsa el botón otra vez donde termina."
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "Este video ahora omite de {start} a {end}."
+  },
+  "sbOwnRangeCanceled": {
+    "message": "Rango para omitir cancelado."
+  },
+  "sbOwnRangeRemoved": {
+    "message": "Rango para omitir quitado."
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "Se omitió tu rango."
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "Reproduciendo tu rango. No se omitirá hasta que salgas de este video, y el botón de rangos para omitir lo quita."
+  },
+  "sbSkipCategory_own": {
+    "message": "tu rango para omitir"
+  },
   "feature_sbLandEarly_name": {
     "message": "Reanudar un momento antes"
   },

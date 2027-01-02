@@ -382,6 +382,7 @@
   "sbCat_poi_highlight": false,
   "sbReplayRewound": false,
   "sbLandEarly": 0,
+  "sbOwnRanges": false,
   "sbPerChannelProfiles": false,
   "sbPerChannelProfilesData": {},
   "showStatisticsDashboard": false,

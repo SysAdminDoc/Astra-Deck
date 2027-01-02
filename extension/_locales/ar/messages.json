@@ -5466,6 +5466,42 @@
   "feature_sbLandEarly_desc": {
     "message": "يشغّل اللحظة الأخيرة من كل مقطع يتم تخطيه حتى لا تُقطع الكلمة الأولى بعده."
   },
+  "feature_sbOwnRanges_name": {
+    "message": "نطاقات تخطٍّ خاصة بك"
+  },
+  "feature_sbOwnRanges_desc": {
+    "message": "يضيف زر [ ] إلى المشغل. اضغطه حيث يبدأ جزء تريد تخطيه ثم اضغطه مرة أخرى حيث ينتهي، وسيتخطاه هذا الفيديو من الآن فصاعدًا. تبقى نطاقاتك في هذا المتصفح، وتظهر على شريط التقدم، وتنتقل مع نسخك الاحتياطية. اضغط الزر داخل نطاق لإزالته."
+  },
+  "sbOwnRangeMarkStart": {
+    "message": "تحديد بداية نطاق التخطي"
+  },
+  "sbOwnRangeMarkEndTpl": {
+    "message": "تحديد نهاية نطاق التخطي. يبدأ عند {time}."
+  },
+  "sbOwnRangeRemove": {
+    "message": "إزالة نطاق التخطي هذا"
+  },
+  "sbOwnRangeStartedTpl": {
+    "message": "يبدأ نطاق التخطي عند {time}. اضغط الزر مرة أخرى حيث ينتهي."
+  },
+  "sbOwnRangeSavedTpl": {
+    "message": "يتخطى هذا الفيديو الآن من {start} إلى {end}."
+  },
+  "sbOwnRangeCanceled": {
+    "message": "تم إلغاء نطاق التخطي."
+  },
+  "sbOwnRangeRemoved": {
+    "message": "تمت إزالة نطاق التخطي."
+  },
+  "sbOwnRangeSkippedAnnounce": {
+    "message": "تم تخطي نطاقك."
+  },
+  "sbOwnRangeKeptAnnounce": {
+    "message": "جارٍ تشغيل نطاقك. لن يتم تخطيه حتى تغادر هذا الفيديو، ويزيله زر نطاقات التخطي."
+  },
+  "sbSkipCategory_own": {
+    "message": "نطاق التخطي الخاص بك"
+  },
   "feature_sbLandEarly_name": {
     "message": "الاستئناف قبل النهاية بلحظة"
   },
