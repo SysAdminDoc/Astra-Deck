@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.132.0] (2027-01-01)
+
 ### Added
 
 - The side panel's Saved words list has an Export for Anki button. It downloads a text file that Anki 2.1.54 or newer imports as is, with the word on the front and its meaning, the caption line and a link back to that moment on the back. Each card is tagged with the word's language. The file is made in your browser and nothing is sent anywhere.
