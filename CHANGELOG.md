@@ -6,6 +6,8 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+## [4.133.0] (2027-01-01)
+
 ### Added
 
 - Local Playlists lets you keep named playlists in this browser without a YouTube account. A small list button on each thumbnail, and a Save to list button under the video, open a picker where you tick the lists a video belongs in or name a new one. The setting's card in Astra Deck's settings is where you create, rename and delete lists (Delete has an Undo), see what's in each one and take videos out. Paste a YouTube playlist link there to import it as a new list of up to 500 videos. Play hands the list to YouTube's own playlist player, 50 videos at a time, and Play from here starts partway down. Lists go along with backups, and in a private window they're kept in memory only. It's off until you turn it on.
