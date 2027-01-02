@@ -2503,6 +2503,54 @@
   "feature_aiVideoSummary_desc": {
     "message": "根据字幕总结视频，可使用你自己的 OpenAI、Anthropic 或 Gemini 密钥，或电脑上的 Ollama。"
   },
+  "feature_aiSummaryLength_name": {
+    "message": "摘要长度"
+  },
+  "feature_aiSummaryLength_desc": {
+    "message": "摘要写多长。本地 AI 摘要也使用这个设置。"
+  },
+  "feature_aiSummaryFormat_name": {
+    "message": "摘要格式"
+  },
+  "feature_aiSummaryFormat_desc": {
+    "message": "要点列表、一段文字，或问题和答案。每种格式都保留时间戳链接。"
+  },
+  "feature_aiSummaryFocus_name": {
+    "message": "摘要重点"
+  },
+  "feature_aiSummaryFocus_desc": {
+    "message": "摘要关注什么。在设备上，问答和重点需要 Chrome 的 Prompt API。"
+  },
+  "aiSummaryLengthShort": {
+    "message": "短"
+  },
+  "aiSummaryLengthMedium": {
+    "message": "中"
+  },
+  "aiSummaryLengthLong": {
+    "message": "长"
+  },
+  "aiSummaryFormatBullets": {
+    "message": "要点列表"
+  },
+  "aiSummaryFormatParagraph": {
+    "message": "段落"
+  },
+  "aiSummaryFormatQa": {
+    "message": "问答"
+  },
+  "aiSummaryFocusKeyPoints": {
+    "message": "要点"
+  },
+  "aiSummaryFocusActionable": {
+    "message": "该做什么"
+  },
+  "aiSummaryFocusQuestions": {
+    "message": "提出的问题"
+  },
+  "localSummaryPresetFallback": {
+    "message": "问答和重点需要设备端 Chrome 的 Prompt API，但这里还没准备好，所以这是普通摘要。"
+  },
   "feature_aiVideoSummary_name": {
     "message": "AI 视频摘要"
   },

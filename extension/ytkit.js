@@ -5294,6 +5294,9 @@ const STORAGE_KEYS = Object.freeze({
             aiSummaryEndpoint: 'https://api.openai.com/v1/chat/completions',
             aiSummaryModel: '',              // empty = the provider's own default
             aiSummaryProvider: 'openai',     // openai | anthropic | gemini | ollama
+            aiSummaryLength: 'medium',       // short | medium | long
+            aiSummaryFormat: 'bullets',      // bullets | paragraph | qa
+            aiSummaryFocus: 'key-points',    // key-points | actionable | questions
             copyChapterMarkdown: false,
             chapterJumpButtons: false,
 
@@ -31585,16 +31588,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 const overview = document.createElement('p');
                 overview.className = 'ytkit-aisum-overview';
                 overview.textContent = clean.summary;
-                const bullets = document.createElement('ul');
-                bullets.className = 'ytkit-aisum-bullets';
+                // Each format keeps its items' own citations: a list for
+                // bullets, one paragraph of cited sentences, or question and answer pairs.
+                const format = clean.preset?.format || 'bullets';
+                const bullets = document.createElement({ paragraph: 'p', qa: 'dl' }[format] || 'ul');
+                bullets.className = { paragraph: 'ytkit-aisum-paragraph', qa: 'ytkit-aisum-qa' }[format] || 'ytkit-aisum-bullets';
                 for (const bullet of clean.bullets) {
-                    const item = document.createElement('li');
+                    const item = document.createElement({ paragraph: 'span', qa: 'dd' }[format] || 'li');
                     const text = document.createElement('span');
                     text.textContent = bullet.text;
                     const citations = document.createElement('span');
                     citations.className = 'ytkit-aisum-citations';
                     this._appendCitations(citations, clean, bullet.citations);
                     item.append(text, citations);
+                    if (format === 'qa') {
+                        const question = document.createElement('dt');
+                        question.textContent = bullet.question;
+                        bullets.appendChild(question);
+                    }
                     bullets.appendChild(item);
                 }
                 const tldr = document.createElement('p');
@@ -31753,16 +31764,22 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         ? `${options.laneNotice} ${providerStatus}`
                         : providerStatus);
                     const service = globalThis.YTKitCore.aiSummaryArtifacts;
+                    const settings = appState.settings;
+                    const preset = service.normalizeSummaryPreset({
+                        length: settings.aiSummaryLength,
+                        format: settings.aiSummaryFormat,
+                        focus: settings.aiSummaryFocus
+                    });
                     const prompt = service.buildPrompt({
                         title: transcript.title,
                         videoId,
                         language: transcript.language,
-                        prepared: transcript.prepared
+                        prepared: transcript.prepared,
+                        preset
                     });
                     const response = await this._callLLM(prompt);
                     if (runToken !== this._runToken || getVideoId() !== videoId) return;
-                    const parsed = service.parseSummaryResponse(response, transcript.prepared.cues);
-                    const settings = appState.settings;
+                    const parsed = service.parseSummaryResponse(response, transcript.prepared.cues, { preset });
                     const artifact = service.createArtifact({
                         videoId,
                         title: transcript.title,
@@ -31813,7 +31830,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                     .ytkit-aisum-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
                     .ytkit-aisum-head h3 { margin: 0; color: #f8fafc; font-size: 16px; }
                     .ytkit-aisum-close { min-width:36px; min-height:36px; background: transparent; border: none; color: #cdd6f4; font-size: 20px; cursor: pointer; }
-                    .ytkit-aisum-content h4{margin:0 0 4px;color:#fff;font-size:15px}.ytkit-aisum-meta{margin:0 0 12px;color:#bac2de;font-size:11px}.ytkit-aisum-overview{margin:0 0 12px}.ytkit-aisum-bullets{display:grid;gap:8px;margin:0 0 12px;padding-left:20px}.ytkit-aisum-bullets li{padding-left:2px}.ytkit-aisum-citations{display:inline-flex;gap:5px;margin-left:7px;vertical-align:baseline}.ytkit-aisum-citation{display:inline-flex;padding:2px 6px;border:1px solid #585b70;border-radius:6px;color:#89b4fa;text-decoration:none;font:700 11px/1.3 system-ui}.ytkit-aisum-tldr{margin:12px 0;padding:10px;border-left:3px solid #cba6f7;background:rgba(203,166,247,.08)}
+                    .ytkit-aisum-content h4{margin:0 0 4px;color:#fff;font-size:15px}.ytkit-aisum-meta{margin:0 0 12px;color:#bac2de;font-size:11px}.ytkit-aisum-overview{margin:0 0 12px}.ytkit-aisum-bullets{display:grid;gap:8px;margin:0 0 12px;padding-left:20px}.ytkit-aisum-bullets li{padding-left:2px}.ytkit-aisum-paragraph{margin:0 0 12px;line-height:1.55}.ytkit-aisum-paragraph>span{margin-right:.35em}.ytkit-aisum-qa{display:grid;gap:4px;margin:0 0 12px}.ytkit-aisum-qa dt{margin-top:6px;color:#fff;font-weight:700}.ytkit-aisum-qa dd{margin:0 0 0 12px}.ytkit-aisum-citations{display:inline-flex;gap:5px;margin-left:7px;vertical-align:baseline}.ytkit-aisum-citation{display:inline-flex;padding:2px 6px;border:1px solid #585b70;border-radius:6px;color:#89b4fa;text-decoration:none;font:700 11px/1.3 system-ui}.ytkit-aisum-tldr{margin:12px 0;padding:10px;border-left:3px solid #cba6f7;background:rgba(203,166,247,.08)}
                     .ytkit-aisum-actions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.ytkit-aisum-actions button,.ytkit-aisum-library-row button{min-height:36px;padding:7px 10px;border:1px solid #585b70;border-radius:6px;background:#313244;color:#cdd6f4;font-weight:700;cursor:pointer}.ytkit-aisum-actions .ytkit-aisum-delete,.ytkit-aisum-library-row .ytkit-aisum-delete{color:#fecaca;border-color:#7f1d1d}.ytkit-aisum-library{margin-top:12px;border-top:1px solid #45475a;padding-top:10px}.ytkit-aisum-library summary{min-height:36px;cursor:pointer;font-weight:700}.ytkit-aisum-search{box-sizing:border-box;width:100%;min-height:40px;margin:8px 0;padding:8px 10px;border:1px solid #585b70;border-radius:6px;background:#11111b;color:#cdd6f4}.ytkit-aisum-library-results{display:grid;gap:6px}.ytkit-aisum-library-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.ytkit-aisum-library-open{display:flex;align-items:center;text-align:start;white-space:pre}.ytkit-aisum-library-title{min-width:0;overflow:hidden;text-overflow:ellipsis}.ytkit-aisum-library-date{flex:none;font-weight:500}.ytkit-aisum-search::placeholder{color:#a6adc8;opacity:1}.ytkit-aisum-empty,.ytkit-aisum-status{color:#bac2de}.ytkit-aisum-status--error{color:#fca5a5}.ytkit-aisum-actions button:hover,.ytkit-aisum-library-row button:hover{background:#45475a}.ytkit-aisum-citation:hover{background:rgba(137,180,250,.14)}
                     .ytkit-aisum-panel :focus-visible{outline:3px solid #89b4fa;outline-offset:2px}html:not([dark]) .ytkit-aisum-panel :focus-visible{outline-color:#1d4ed8}html:not([dark]) .ytkit-aisum-panel{background:#fff;color:#1f2937;border-color:#cbd5e1}html:not([dark]) .ytkit-aisum-content h4{color:#111827}html:not([dark]) .ytkit-aisum-meta,html:not([dark]) .ytkit-aisum-empty,html:not([dark]) .ytkit-aisum-status{color:#4b5563}html:not([dark]) .ytkit-aisum-actions button,html:not([dark]) .ytkit-aisum-library-row button,html:not([dark]) .ytkit-aisum-search{background:#f8fafc;color:#1f2937;border-color:#94a3b8}html:not([dark]) .ytkit-aisum-actions button:hover,html:not([dark]) .ytkit-aisum-library-row button:hover{background:#e2e8f0}html:not([dark]) .ytkit-aisum-search::placeholder{color:#4b5563}html:not([dark]) .ytkit-aisum-citation{color:#1d4ed8;border-color:#94a3b8}html:not([dark]) .ytkit-aisum-library{border-top-color:#cbd5e1}
                     @media(max-width:600px){.ytkit-aisum-panel{top:64px;inset-inline-end:8px;width:calc(100vw - 16px);max-height:calc(100vh - 72px)}}@media(forced-colors:active){.ytkit-aisum-panel,.ytkit-aisum-actions button,.ytkit-aisum-library-row button,.ytkit-aisum-search,.ytkit-aisum-citation{border:1px solid CanvasText;color:CanvasText;background:Canvas}}@media(prefers-reduced-motion:reduce){.ytkit-aisum-panel *{transition:none!important;scroll-behavior:auto!important}}
@@ -31838,6 +31855,9 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 this._styleEl?.remove(); this._styleEl = null;
             }
         },
+        { id: 'aiSummaryLength', name: t('feature_aiSummaryLength_name', 'Summary Length'), description: t('feature_aiSummaryLength_desc', 'How long the summary is. Local AI Summary uses this too.'), group: 'Watch Page', icon: 'move-vertical', isSubFeature: true, parentId: 'aiVideoSummary', type: 'select', options: [{value:'short',label:t('aiSummaryLengthShort', 'Short')},{value:'medium',label:t('aiSummaryLengthMedium', 'Medium')},{value:'long',label:t('aiSummaryLengthLong', 'Long')}], init(){}, destroy(){} },
+        { id: 'aiSummaryFormat', name: t('feature_aiSummaryFormat_name', 'Summary Format'), description: t('feature_aiSummaryFormat_desc', 'Bullets, one paragraph, or questions with their answers. Every format keeps its timestamp links.'), group: 'Watch Page', icon: 'list', isSubFeature: true, parentId: 'aiVideoSummary', type: 'select', options: [{value:'bullets',label:t('aiSummaryFormatBullets', 'Bullets')},{value:'paragraph',label:t('aiSummaryFormatParagraph', 'Paragraph')},{value:'qa',label:t('aiSummaryFormatQa', 'Q&A')}], init(){}, destroy(){} },
+        { id: 'aiSummaryFocus', name: t('feature_aiSummaryFocus_name', 'Summary Focus'), description: t('feature_aiSummaryFocus_desc', 'What the summary pays attention to. On your device, Q&A and a focus need Chrome\u2019s Prompt API.'), group: 'Watch Page', icon: 'list-filter', isSubFeature: true, parentId: 'aiVideoSummary', type: 'select', options: [{value:'key-points',label:t('aiSummaryFocusKeyPoints', 'Key points')},{value:'actionable',label:t('aiSummaryFocusActionable', 'What to do')},{value:'questions',label:t('aiSummaryFocusQuestions', 'Questions it raises')}], init(){}, destroy(){} },
 
         // ── Copy Chapter Markdown ──
         {

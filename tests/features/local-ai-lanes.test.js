@@ -80,6 +80,7 @@ function dialogFeature(options = {}) {
         window: options.window || {},
         core: {
             localAi: options.localAi,
+            aiSummaryArtifacts: require('../../extension/core/ai-summary-artifacts'),
             displayLanguage: () => options.displayLanguage || 'en',
             toast: { raiseActiveToasts: () => doc.dialogEvents.push('raise') }
         },
@@ -94,7 +95,7 @@ function dialogFeature(options = {}) {
             sent.push(message);
             return { ok: true, ready: options.providerReady === true };
         },
-        getSettings: () => ({ aiSummaryProvider: options.provider || 'openai' }),
+        getSettings: () => ({ aiSummaryProvider: options.provider || 'openai', ...options.settings }),
         fetchTranscript: (...args) => {
             state.transcriptReads += 1;
             return (options.fetchTranscript || transcriptOf(SHORT_CAPTIONS))(...args);
@@ -638,6 +639,39 @@ test('closing the summary stops the model itself', async () => {
     assert.equal(given.aborted, true);
     assert.equal(chrome.created[0].signal.aborted, true);
     assert.ok(feature._modal === null, 'the key lines didn\'t open in its place');
+});
+
+test('a Q&A preset goes to the Prompt API on the device, and without it the Summarizer says why', async () => {
+    const chrome = chromeSummarizer();
+    const sessions = [];
+    const prompted = [];
+    chrome.window.LanguageModel = {
+        availability: async () => 'available',
+        create: async (options) => {
+            sessions.push(options);
+            return { prompt: async (text) => { prompted.push(text); return 'Q: What is it?\nA: A test.'; }, destroy() {} };
+        }
+    };
+    const settings = { aiSummaryFormat: 'qa', aiSummaryLength: 'short' };
+    const { feature } = dialogFeature({ ...chrome, settings });
+    await feature._summarize();
+    assert.equal(chrome.created.length, 0, 'the Summarizer has no Q&A type, so it is not asked');
+    assert.match(sessions[0].initialPrompts[0].content, /Write 3-4 questions .*"Q: "/);
+    assert.match(prompted[0], /^Title: .*\n\nCaptions:\n/);
+    assert.equal(feature._modalText.textContent, 'Q: What is it?\nA: A test.');
+
+    delete chrome.window.LanguageModel;
+    const fallback = dialogFeature({ ...chrome, settings });
+    await fallback.feature._summarize();
+    assert.equal(chrome.created[0].type, 'key-points');
+    assert.equal(chrome.created[0].length, 'short');
+    assert.match(fallback.feature._modalText.textContent, /^A short summary\.\n\nQ&A and the focus choices need Chrome\u2019s on-device Prompt API/);
+
+    const paragraph = dialogFeature({ ...chrome, settings: { aiSummaryFormat: 'paragraph', aiSummaryLength: 'long' } });
+    await paragraph.feature._summarize();
+    assert.equal(chrome.created[1].type, 'tldr');
+    assert.equal(chrome.created[1].length, 'long');
+    assert.equal(paragraph.feature._modalText.textContent, 'A short summary.');
 });
 
 // Sixty sentences, about 4,200 characters, so a quota of 500 units at four

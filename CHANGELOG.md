@@ -6,6 +6,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 ## [Unreleased]
 
+### Added
+
+- AI Video Summary has three new choices. Summary Length picks short, medium or long, Summary Format picks bullets, one paragraph or Q&A, and Summary Focus picks key points, what to do, or the questions the video raises. Every format keeps its timestamp links, in the panel and in the copied Markdown. Local AI Summary follows the same choices. On your device, bullets and a paragraph use Chrome's Summarizer at the length you picked, and Q&A or a focus goes to Chrome's Prompt API. When that isn't ready, you get a plain summary with a note saying so. Local AI Summary now writes key points by default instead of a one-paragraph TL;DR.
+
 ## [4.126.0] (2027-01-01)
 
 ### Added

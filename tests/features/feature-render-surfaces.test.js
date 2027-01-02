@@ -1323,6 +1323,24 @@ test('aiVideoSummary renders a bullet per citation-bearing point, with seekable 
     assert.match(tldr.textContent, /^TL;DR: Caching is hard\./);
 });
 
+test('aiVideoSummary renders Q&A as question and answer pairs and a paragraph as one cited block', () => {
+    const { feature, doc } = aiSummaryFixture();
+    feature._renderArtifact(artifactInput({
+        preset: { format: 'qa' },
+        bullets: [{ question: 'Why is caching hard?', text: 'Invalidation', citations: ['C0001'] }]
+    }));
+    const qa = collect(doc.body.children[0], 'ytkit-aisum-qa')[0];
+    assert.deepEqual(qa.children.map((child) => child.tagName), ['DT', 'DD']);
+    assert.equal(qa.children[0].textContent, 'Why is caching hard?');
+    assert.equal(collect(qa, 'ytkit-aisum-citation').length, 1, 'the answer keeps its timestamp');
+
+    feature._renderArtifact(artifactInput({ preset: { format: 'paragraph' } }));
+    const paragraph = collect(doc.body.children[0], 'ytkit-aisum-paragraph')[0];
+    assert.equal(paragraph.tagName, 'P');
+    assert.equal(paragraph.children.length, 2, 'one cited sentence per item');
+    assert.equal(collect(doc.body.children[0], 'ytkit-aisum-bullets').length, 0);
+});
+
 test('aiVideoSummary hides the TL;DR line when the model gave none it could cite', () => {
     const { feature, doc } = aiSummaryFixture();
 

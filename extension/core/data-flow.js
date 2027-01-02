@@ -426,6 +426,9 @@
         aiSummaryEndpoint: 'aiVideoSummary',
         aiSummaryModel: 'aiVideoSummary',
         aiSummaryProvider: 'aiVideoSummary',
+        aiSummaryLength: 'aiVideoSummary',
+        aiSummaryFormat: 'aiVideoSummary',
+        aiSummaryFocus: 'aiVideoSummary',
         transcriptQaLane: 'localAiTranscriptQa',
         // subscriptionAiTags is intentionally NOT mapped: per the schema
         // description it uses Chrome's built-in Summarizer (no remote

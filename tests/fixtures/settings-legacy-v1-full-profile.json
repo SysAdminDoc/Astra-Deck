@@ -651,6 +651,9 @@
     "keepFirstSeenTitles",
     "subscriptionDigestSummaries",
     "subscriptionDigestSummaryCap",
+    "aiSummaryLength",
+    "aiSummaryFormat",
+    "aiSummaryFocus",
     "chatHighlightRules",
     "chatMembersOnly",
     "dwBlackScreenFirst"

@@ -2503,6 +2503,54 @@
   "feature_aiVideoSummary_desc": {
     "message": "Resume o vídeo a partir das legendas, com sua própria chave da OpenAI, Anthropic ou Gemini, ou com o Ollama no seu computador."
   },
+  "feature_aiSummaryLength_name": {
+    "message": "Tamanho do Resumo"
+  },
+  "feature_aiSummaryLength_desc": {
+    "message": "O tamanho do resumo. O Resumo IA Local também usa isso."
+  },
+  "feature_aiSummaryFormat_name": {
+    "message": "Formato do Resumo"
+  },
+  "feature_aiSummaryFormat_desc": {
+    "message": "Tópicos, um parágrafo ou perguntas com as respostas. Todo formato mantém os links com horário."
+  },
+  "feature_aiSummaryFocus_name": {
+    "message": "Foco do Resumo"
+  },
+  "feature_aiSummaryFocus_desc": {
+    "message": "No que o resumo presta atenção. No seu dispositivo, perguntas e respostas e um foco precisam da Prompt API do Chrome."
+  },
+  "aiSummaryLengthShort": {
+    "message": "Curto"
+  },
+  "aiSummaryLengthMedium": {
+    "message": "Médio"
+  },
+  "aiSummaryLengthLong": {
+    "message": "Longo"
+  },
+  "aiSummaryFormatBullets": {
+    "message": "Tópicos"
+  },
+  "aiSummaryFormatParagraph": {
+    "message": "Parágrafo"
+  },
+  "aiSummaryFormatQa": {
+    "message": "Perguntas"
+  },
+  "aiSummaryFocusKeyPoints": {
+    "message": "Pontos principais"
+  },
+  "aiSummaryFocusActionable": {
+    "message": "O que fazer"
+  },
+  "aiSummaryFocusQuestions": {
+    "message": "Perguntas que levanta"
+  },
+  "localSummaryPresetFallback": {
+    "message": "Perguntas e respostas e os focos precisam da Prompt API do Chrome no dispositivo, que não está pronta aqui, então este é um resumo simples."
+  },
   "feature_aiVideoSummary_name": {
     "message": "Resumo de Vídeo por IA"
   },

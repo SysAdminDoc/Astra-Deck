@@ -2514,6 +2514,54 @@
   "feature_aiVideoSummary_desc": {
     "message": "Sums up the video from its captions, using your own key for OpenAI, Anthropic or Gemini, or Ollama on your computer."
   },
+  "feature_aiSummaryLength_name": {
+    "message": "Summary Length"
+  },
+  "feature_aiSummaryLength_desc": {
+    "message": "How long the summary is. Local AI Summary uses this too."
+  },
+  "feature_aiSummaryFormat_name": {
+    "message": "Summary Format"
+  },
+  "feature_aiSummaryFormat_desc": {
+    "message": "Bullets, one paragraph, or questions with their answers. Every format keeps its timestamp links."
+  },
+  "feature_aiSummaryFocus_name": {
+    "message": "Summary Focus"
+  },
+  "feature_aiSummaryFocus_desc": {
+    "message": "What the summary pays attention to. On your device, Q&A and a focus need Chrome’s Prompt API."
+  },
+  "aiSummaryLengthShort": {
+    "message": "Short"
+  },
+  "aiSummaryLengthMedium": {
+    "message": "Medium"
+  },
+  "aiSummaryLengthLong": {
+    "message": "Long"
+  },
+  "aiSummaryFormatBullets": {
+    "message": "Bullets"
+  },
+  "aiSummaryFormatParagraph": {
+    "message": "Paragraph"
+  },
+  "aiSummaryFormatQa": {
+    "message": "Q&A"
+  },
+  "aiSummaryFocusKeyPoints": {
+    "message": "Key points"
+  },
+  "aiSummaryFocusActionable": {
+    "message": "What to do"
+  },
+  "aiSummaryFocusQuestions": {
+    "message": "Questions it raises"
+  },
+  "localSummaryPresetFallback": {
+    "message": "Q&A and the focus choices need Chrome’s on-device Prompt API, which isn’t ready here, so this is a plain summary."
+  },
   "feature_aiVideoSummary_name": {
     "message": "AI Video Summary"
   },

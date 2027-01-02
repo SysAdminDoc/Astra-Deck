@@ -2503,6 +2503,54 @@
   "feature_aiVideoSummary_desc": {
     "message": "Riassume il video dai suoi sottotitoli, con la tua chiave OpenAI, Anthropic o Gemini oppure con Ollama sul tuo computer."
   },
+  "feature_aiSummaryLength_name": {
+    "message": "Lunghezza del riepilogo"
+  },
+  "feature_aiSummaryLength_desc": {
+    "message": "Quanto è lungo il riepilogo. Lo usa anche il Riepilogo AI locale."
+  },
+  "feature_aiSummaryFormat_name": {
+    "message": "Formato del riepilogo"
+  },
+  "feature_aiSummaryFormat_desc": {
+    "message": "Elenco puntato, un paragrafo o domande con le risposte. Ogni formato mantiene i suoi link ai minuti."
+  },
+  "feature_aiSummaryFocus_name": {
+    "message": "Focus del riepilogo"
+  },
+  "feature_aiSummaryFocus_desc": {
+    "message": "A cosa presta attenzione il riepilogo. Sul tuo dispositivo, domande e risposte e un focus richiedono la Prompt API di Chrome."
+  },
+  "aiSummaryLengthShort": {
+    "message": "Breve"
+  },
+  "aiSummaryLengthMedium": {
+    "message": "Medio"
+  },
+  "aiSummaryLengthLong": {
+    "message": "Lungo"
+  },
+  "aiSummaryFormatBullets": {
+    "message": "Elenco puntato"
+  },
+  "aiSummaryFormatParagraph": {
+    "message": "Paragrafo"
+  },
+  "aiSummaryFormatQa": {
+    "message": "Domande"
+  },
+  "aiSummaryFocusKeyPoints": {
+    "message": "Punti chiave"
+  },
+  "aiSummaryFocusActionable": {
+    "message": "Cosa fare"
+  },
+  "aiSummaryFocusQuestions": {
+    "message": "Domande che solleva"
+  },
+  "localSummaryPresetFallback": {
+    "message": "Domande e risposte e i focus richiedono la Prompt API di Chrome sul dispositivo, che qui non è pronta, quindi questo è un riepilogo semplice."
+  },
   "feature_aiVideoSummary_name": {
     "message": "Riepilogo video AI"
   },

@@ -2503,6 +2503,54 @@
   "feature_aiVideoSummary_desc": {
     "message": "يلخّص الفيديو من ترجمته النصية باستخدام مفتاحك الخاص لخدمة OpenAI أو Anthropic أو Gemini، أو عبر Ollama على جهازك."
   },
+  "feature_aiSummaryLength_name": {
+    "message": "طول الملخص"
+  },
+  "feature_aiSummaryLength_desc": {
+    "message": "مدى طول الملخص. يستخدمه الملخص المحلي بالذكاء الاصطناعي أيضًا."
+  },
+  "feature_aiSummaryFormat_name": {
+    "message": "تنسيق الملخص"
+  },
+  "feature_aiSummaryFormat_desc": {
+    "message": "نقاط، أو فقرة واحدة، أو أسئلة مع إجاباتها. يحتفظ كل تنسيق بروابط التوقيت."
+  },
+  "feature_aiSummaryFocus_name": {
+    "message": "تركيز الملخص"
+  },
+  "feature_aiSummaryFocus_desc": {
+    "message": "ما يركز عليه الملخص. على جهازك، تحتاج الأسئلة والأجوبة والتركيز إلى Prompt API في Chrome."
+  },
+  "aiSummaryLengthShort": {
+    "message": "قصير"
+  },
+  "aiSummaryLengthMedium": {
+    "message": "متوسط"
+  },
+  "aiSummaryLengthLong": {
+    "message": "طويل"
+  },
+  "aiSummaryFormatBullets": {
+    "message": "نقاط"
+  },
+  "aiSummaryFormatParagraph": {
+    "message": "فقرة"
+  },
+  "aiSummaryFormatQa": {
+    "message": "سؤال وجواب"
+  },
+  "aiSummaryFocusKeyPoints": {
+    "message": "النقاط الرئيسية"
+  },
+  "aiSummaryFocusActionable": {
+    "message": "ما يجب فعله"
+  },
+  "aiSummaryFocusQuestions": {
+    "message": "الأسئلة التي يطرحها"
+  },
+  "localSummaryPresetFallback": {
+    "message": "تحتاج الأسئلة والأجوبة وخيارات التركيز إلى Prompt API في Chrome على الجهاز، وهي غير جاهزة هنا، لذلك هذا ملخص عادي."
+  },
   "feature_aiVideoSummary_name": {
     "message": "ملخص الفيديو بالذكاء الاصطناعي"
   },

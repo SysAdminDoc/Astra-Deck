@@ -2503,6 +2503,54 @@
   "feature_aiVideoSummary_desc": {
     "message": "자막을 바탕으로 동영상을 요약합니다. OpenAI, Anthropic, Gemini의 내 키 또는 컴퓨터의 Ollama를 사용합니다."
   },
+  "feature_aiSummaryLength_name": {
+    "message": "요약 길이"
+  },
+  "feature_aiSummaryLength_desc": {
+    "message": "요약의 길이입니다. 로컬 AI 요약도 이 설정을 씁니다."
+  },
+  "feature_aiSummaryFormat_name": {
+    "message": "요약 형식"
+  },
+  "feature_aiSummaryFormat_desc": {
+    "message": "글머리 기호, 한 문단, 또는 질문과 답. 어떤 형식이든 타임스탬프 링크는 그대로 남습니다."
+  },
+  "feature_aiSummaryFocus_name": {
+    "message": "요약 초점"
+  },
+  "feature_aiSummaryFocus_desc": {
+    "message": "요약이 무엇에 주목할지 정합니다. 기기에서는 Q&A와 초점 지정에 Chrome의 Prompt API가 필요합니다."
+  },
+  "aiSummaryLengthShort": {
+    "message": "짧게"
+  },
+  "aiSummaryLengthMedium": {
+    "message": "보통"
+  },
+  "aiSummaryLengthLong": {
+    "message": "길게"
+  },
+  "aiSummaryFormatBullets": {
+    "message": "글머리 기호"
+  },
+  "aiSummaryFormatParagraph": {
+    "message": "문단"
+  },
+  "aiSummaryFormatQa": {
+    "message": "Q&A"
+  },
+  "aiSummaryFocusKeyPoints": {
+    "message": "핵심 요점"
+  },
+  "aiSummaryFocusActionable": {
+    "message": "할 일"
+  },
+  "aiSummaryFocusQuestions": {
+    "message": "던지는 질문"
+  },
+  "localSummaryPresetFallback": {
+    "message": "Q&A와 초점 지정에는 기기의 Chrome Prompt API가 필요한데 여기서는 준비되지 않아 일반 요약을 보여 줍니다."
+  },
   "feature_aiVideoSummary_name": {
     "message": "AI 동영상 요약"
   },

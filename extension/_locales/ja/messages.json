@@ -2503,6 +2503,54 @@
   "feature_aiVideoSummary_desc": {
     "message": "字幕をもとに動画を要約します。OpenAI、Anthropic、Gemini の自分のキー、またはパソコン上の Ollama を使います。"
   },
+  "feature_aiSummaryLength_name": {
+    "message": "要約の長さ"
+  },
+  "feature_aiSummaryLength_desc": {
+    "message": "要約の長さです。ローカル AI 要約でも使われます。"
+  },
+  "feature_aiSummaryFormat_name": {
+    "message": "要約の形式"
+  },
+  "feature_aiSummaryFormat_desc": {
+    "message": "箇条書き、1 つの段落、または質問と答え。どの形式でもタイムスタンプのリンクは残ります。"
+  },
+  "feature_aiSummaryFocus_name": {
+    "message": "要約の重点"
+  },
+  "feature_aiSummaryFocus_desc": {
+    "message": "要約が何に注目するかです。デバイス上では、Q&A と重点の指定に Chrome の Prompt API が必要です。"
+  },
+  "aiSummaryLengthShort": {
+    "message": "短い"
+  },
+  "aiSummaryLengthMedium": {
+    "message": "普通"
+  },
+  "aiSummaryLengthLong": {
+    "message": "長い"
+  },
+  "aiSummaryFormatBullets": {
+    "message": "箇条書き"
+  },
+  "aiSummaryFormatParagraph": {
+    "message": "段落"
+  },
+  "aiSummaryFormatQa": {
+    "message": "Q&A"
+  },
+  "aiSummaryFocusKeyPoints": {
+    "message": "要点"
+  },
+  "aiSummaryFocusActionable": {
+    "message": "やること"
+  },
+  "aiSummaryFocusQuestions": {
+    "message": "投げかける疑問"
+  },
+  "localSummaryPresetFallback": {
+    "message": "Q&A と重点の指定にはデバイス上の Chrome の Prompt API が必要ですが、ここでは準備ができていないため、通常の要約を表示しています。"
+  },
   "feature_aiVideoSummary_name": {
     "message": "AI 動画要約"
   },

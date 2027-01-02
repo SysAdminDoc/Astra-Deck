@@ -154,11 +154,11 @@ test('v5.0.0 settings-schema exports the required surface', () => {
     // Black Screen Before a Reminder 562, Highlight Sound Cues and its
     // two kinds 565, Weekly Watch Limit, Lock My Limits and their two
     // records 569, the two "ends at" switches 571, Keep First Titles
-    // and Thumbnails 572, Summaries in the Group Digest and its cap 574.
+    // and Thumbnails 572, Summaries in the Group Digest and its cap 574, summary length, format and focus 577.
     // Keep the literal so a future schema addition must bump this
     // number deliberately.
-    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 574,
-        'SETTINGS_SCHEMA must cover all 574 non-credential settings');
+    assert.equal(settingsSchemaModule.SETTINGS_SCHEMA.length, 577,
+        'SETTINGS_SCHEMA must cover all 577 non-credential settings');
 });
 
 test('v5.0.0 schema entries carry full metadata with values from the canonical enums', () => {

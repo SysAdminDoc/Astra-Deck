@@ -2503,6 +2503,54 @@
   "feature_aiVideoSummary_desc": {
     "message": "Кратко пересказывает видео по субтитрам с вашим ключом OpenAI, Anthropic или Gemini либо через Ollama на вашем компьютере."
   },
+  "feature_aiSummaryLength_name": {
+    "message": "Длина резюме"
+  },
+  "feature_aiSummaryLength_desc": {
+    "message": "Насколько длинным будет резюме. Локальное AI-резюме тоже это использует."
+  },
+  "feature_aiSummaryFormat_name": {
+    "message": "Формат резюме"
+  },
+  "feature_aiSummaryFormat_desc": {
+    "message": "Список, один абзац или вопросы с ответами. В каждом формате остаются ссылки на время."
+  },
+  "feature_aiSummaryFocus_name": {
+    "message": "Акцент резюме"
+  },
+  "feature_aiSummaryFocus_desc": {
+    "message": "На что обращает внимание резюме. На устройстве для вопросов с ответами и акцента нужен Prompt API в Chrome."
+  },
+  "aiSummaryLengthShort": {
+    "message": "Короткое"
+  },
+  "aiSummaryLengthMedium": {
+    "message": "Среднее"
+  },
+  "aiSummaryLengthLong": {
+    "message": "Длинное"
+  },
+  "aiSummaryFormatBullets": {
+    "message": "Список"
+  },
+  "aiSummaryFormatParagraph": {
+    "message": "Абзац"
+  },
+  "aiSummaryFormatQa": {
+    "message": "Вопросы"
+  },
+  "aiSummaryFocusKeyPoints": {
+    "message": "Главное"
+  },
+  "aiSummaryFocusActionable": {
+    "message": "Что делать"
+  },
+  "aiSummaryFocusQuestions": {
+    "message": "Вопросы, которые оно поднимает"
+  },
+  "localSummaryPresetFallback": {
+    "message": "Для вопросов с ответами и акцентов нужен Prompt API в Chrome на устройстве, но здесь он не готов, поэтому это обычное резюме."
+  },
   "feature_aiVideoSummary_name": {
     "message": "AI-резюме видео"
   },

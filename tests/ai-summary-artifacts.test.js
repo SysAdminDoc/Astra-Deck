@@ -62,6 +62,66 @@ test('artifacts preserve provenance, search locally, export timestamps, and dele
     assert.deepEqual(artifacts.deleteArtifact(store, artifact.artifactId), {});
 });
 
+test('summary presets shape the prompt, and the default prompt reads as it always did', () => {
+    const prepared = artifacts.prepareCues(segments);
+    const args = { title: 'Test', videoId: 'abc123DEF45', language: 'en', prepared };
+    const plain = artifacts.buildPrompt(args);
+    assert.equal(artifacts.buildPrompt({ ...args, preset: { length: 'medium', format: 'bullets', focus: 'key-points' } }), plain);
+    assert.match(plain, /"bullets":\[\{"text":"specific finding","citations":\["C0001"\]\}\]/);
+    assert.match(plain, /Write 5-8 bullets\./);
+    const qa = artifacts.buildPrompt({ ...args, preset: { length: 'short', format: 'qa', focus: 'actionable' } });
+    assert.match(qa, /"question":"a question the video answers"/);
+    assert.match(qa, /Write 3-4 questions .* Every answer and the TL;DR must cite/);
+    assert.match(qa, /Focus on what the viewer can do/);
+    assert.match(artifacts.buildPrompt({ ...args, preset: { length: 'long', format: 'paragraph' } }), /Write 9-12 sentences that read in order as one paragraph/);
+    assert.deepEqual({ ...artifacts.normalizeSummaryPreset({ length: 'huge', format: 'essay', focus: 1 }) },
+        { length: 'medium', format: 'bullets', focus: 'key-points' });
+    const device = artifacts.buildOnDeviceSummaryPrompt({ format: 'qa', focus: 'questions' });
+    assert.match(device, /starting with "Q: "/);
+    assert.match(device, /questions the video raises/);
+    assert.doesNotMatch(device, /cue ID/);
+});
+
+test('Q&A and paragraph summaries keep their citations through parse, save and export', () => {
+    const prepared = artifacts.prepareCues(segments);
+    const qaPreset = { format: 'qa', focus: 'questions' };
+    const qa = artifacts.parseSummaryResponse(JSON.stringify({
+        summary: 'An overview.',
+        bullets: [
+            { question: 'What did they find?', text: 'The central finding.', citations: ['C0002'] },
+            { text: 'An answer with no question.', citations: ['C0001'] }
+        ],
+        tldr: { text: 'The conclusion.', citations: ['C0003'] }
+    }), prepared.cues, { preset: qaPreset });
+    assert.equal(qa.bullets.length, 1, 'an answer with no question is dropped');
+    assert.equal(qa.preset.format, 'qa');
+    const saved = artifacts.sanitizeArtifact(artifacts.createArtifact({
+        videoId: 'abc123DEF45', title: 'Test', language: 'en', provider: 'openai', model: 'm',
+        generatedAt: '2026-07-14T12:00:00.000Z', result: qa, cues: prepared.cues
+    }));
+    assert.equal(saved.bullets[0].question, 'What did they find?');
+    assert.equal(artifacts.searchArtifacts(artifacts.mergeArtifact({}, saved), 'what did they find').length, 1);
+    const qaMarkdown = artifacts.artifactToMarkdown(saved);
+    assert.match(qaMarkdown, /\*\*Q:\*\* What did they find\?\n\*\*A:\*\* The central finding\\\. \[1:05\]\(https:\/\/www\.youtube\.com\/watch\?v=abc123DEF45&t=65s\)/);
+
+    const paragraph = artifacts.parseSummaryResponse(JSON.stringify({
+        summary: 'An overview.',
+        bullets: [
+            { text: 'First sentence.', citations: ['C0001'] },
+            { text: 'Second sentence.', citations: ['C0002'] }
+        ]
+    }), prepared.cues, { preset: { format: 'paragraph' } });
+    const paragraphMarkdown = artifacts.artifactToMarkdown(artifacts.createArtifact({
+        videoId: 'abc123DEF45', title: 'Test', language: 'en', provider: 'openai', model: 'm',
+        generatedAt: '2026-07-14T12:00:00.000Z', result: paragraph, cues: prepared.cues
+    }));
+    assert.match(paragraphMarkdown, /First sentence\\\. \[0:00\]\([^)]+\) Second sentence\\\. \[1:05\]\([^)]+\)/);
+    assert.doesNotMatch(paragraphMarkdown, /^- /m);
+    // A summary saved before presets existed still reads as bullets.
+    const { preset: _dropped, ...legacy } = saved;
+    assert.equal(artifacts.sanitizeArtifact({ ...legacy, bullets: [{ text: 'Old point.', citations: ['C0002'] }] }).preset.format, 'bullets');
+});
+
 test('video highlight bundles combine transcript, bookmarks, notes, and cited summaries into Obsidian links', () => {
     const prepared = artifacts.prepareCues(segments);
     const result = artifacts.parseSummaryResponse(JSON.stringify({

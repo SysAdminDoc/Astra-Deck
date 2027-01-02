@@ -2503,6 +2503,54 @@
   "feature_aiVideoSummary_desc": {
     "message": "Fasst das Video anhand der Untertitel zusammen, mit deinem eigenen Schlüssel für OpenAI, Anthropic oder Gemini oder mit Ollama auf deinem Computer."
   },
+  "feature_aiSummaryLength_name": {
+    "message": "Länge der Zusammenfassung"
+  },
+  "feature_aiSummaryLength_desc": {
+    "message": "Wie lang die Zusammenfassung wird. Die lokale AI-Zusammenfassung nutzt das auch."
+  },
+  "feature_aiSummaryFormat_name": {
+    "message": "Format der Zusammenfassung"
+  },
+  "feature_aiSummaryFormat_desc": {
+    "message": "Stichpunkte, ein Absatz oder Fragen mit ihren Antworten. Jedes Format behält seine Zeitstempel-Links."
+  },
+  "feature_aiSummaryFocus_name": {
+    "message": "Schwerpunkt der Zusammenfassung"
+  },
+  "feature_aiSummaryFocus_desc": {
+    "message": "Worauf die Zusammenfassung achtet. Auf deinem Gerät brauchen Fragen und Antworten sowie ein Schwerpunkt Chromes Prompt API."
+  },
+  "aiSummaryLengthShort": {
+    "message": "Kurz"
+  },
+  "aiSummaryLengthMedium": {
+    "message": "Mittel"
+  },
+  "aiSummaryLengthLong": {
+    "message": "Lang"
+  },
+  "aiSummaryFormatBullets": {
+    "message": "Stichpunkte"
+  },
+  "aiSummaryFormatParagraph": {
+    "message": "Absatz"
+  },
+  "aiSummaryFormatQa": {
+    "message": "F&A"
+  },
+  "aiSummaryFocusKeyPoints": {
+    "message": "Kernpunkte"
+  },
+  "aiSummaryFocusActionable": {
+    "message": "Was du tun kannst"
+  },
+  "aiSummaryFocusQuestions": {
+    "message": "Fragen, die es aufwirft"
+  },
+  "localSummaryPresetFallback": {
+    "message": "Fragen und Antworten und die Schwerpunkte brauchen Chromes Prompt API auf dem Gerät, die hier nicht bereit ist. Darum ist das eine einfache Zusammenfassung."
+  },
   "feature_aiVideoSummary_name": {
     "message": "AI-Videozusammenfassung"
   },

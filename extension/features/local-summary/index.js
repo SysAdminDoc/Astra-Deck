@@ -457,9 +457,80 @@
                 }
             },
 
+            // The summary presets the own-key summary reads too.
+            _preset() {
+                const settings = getSettings() || {};
+                const raw = { length: settings.aiSummaryLength, format: settings.aiSummaryFormat, focus: settings.aiSummaryFocus };
+                return readCore().aiSummaryArtifacts?.normalizeSummaryPreset?.(raw)
+                    || { length: 'medium', format: 'bullets', focus: 'key-points' };
+            },
+
+            _showAnswer(text, notes) {
+                this._renderModal(this._title(), [text, ...notes.filter(Boolean)].join('\n\n'));
+            },
+
+            _otherLanguageNote(languages) {
+                return languages?.fellBack
+                    ? t('localAiOtherLanguage', 'The on-device AI model can\u2019t write in your language yet, so this is in the video\u2019s language or English.')
+                    : '';
+            },
+
+            // https://developer.chrome.com/docs/ai/prompt-api: the Summarizer
+            // has no type for Q&A or a focus, so Chrome's Prompt API writes those.
+            async _promptOnDevice(run, transcript, preset) {
+                const core = readCore();
+                const localAi = core.localAi;
+                const instructions = core.aiSummaryArtifacts?.buildOnDeviceSummaryPrompt?.(preset);
+                if (!instructions || typeof localAi?.create !== 'function') return false;
+                const languages = await localAi.pickLanguages?.('prompt', {
+                    input: transcript.language,
+                    output: core.displayLanguage?.()
+                }, win);
+                assertCurrentTranscriptRequest(run.videoId, run.signal);
+                if (!languages || ['unavailable', 'language'].includes(languages.availability)) return false;
+                let session = null;
+                try {
+                    session = await localAi.create('prompt', {
+                        ...languages.options,
+                        initialPrompts: [{ role: 'system', content: instructions }],
+                        signal: run.signal,
+                        onDownloadProgress: (progress) => {
+                            if (run.signal.aborted) return;
+                            const label = t('localAiModelDownloading', 'Downloading on-device AI model');
+                            this._renderModal(this._title(), localAi.formatDownloadProgress?.(progress, label) || `${label}\u2026`);
+                        }
+                    }, win);
+                    assertCurrentTranscriptRequest(run.videoId, run.signal);
+                    const captions = condenseTranscript(transcript.segments, {
+                        title: transcript.title,
+                        locale: transcript.language,
+                        maxChars: MODEL_INPUT_CHARS
+                    });
+                    const text = String(await session?.prompt?.(`Title: ${transcript.title || '(video)'}\n\nCaptions:\n${captions}`, { signal: run.signal }) || '').trim();
+                    assertCurrentTranscriptRequest(run.videoId, run.signal);
+                    if (!text) return false;
+                    this._showAnswer(text, [this._otherLanguageNote(languages)]);
+                    return true;
+                } catch (error) {
+                    if (error?.name === 'AbortError' && run.signal.aborted) throw error;
+                    assertCurrentTranscriptRequest(run.videoId, run.signal);
+                    debugLog('LocalAI', `On-device prompt failed: ${error?.message}`);
+                    return false;
+                } finally {
+                    session?.destroy?.();
+                }
+            },
+
             // True once the model has answered or there is nothing to answer about;
             // false sends the run to the next lane.
             async _summarizeOnDevice(run) {
+                const preset = this._preset();
+                const needsPrompt = preset.format === 'qa' || preset.focus !== 'key-points';
+                if (needsPrompt && readCore().localAi?.has?.('prompt', win)) {
+                    const transcript = await this._loadTranscript(run);
+                    if (!transcript) return true;
+                    if (await this._promptOnDevice(run, transcript, preset)) return true;
+                }
                 if (!this._hasApi()) return false;
                 const localAi = readCore().localAi;
                 const availability = localAi?.availability
@@ -479,8 +550,9 @@
                 let summarizer = null;
                 try {
                     const options = {
-                        type: 'tldr',
-                        length: 'medium',
+                        // The Summarizer's own types: key points for bullets, a TL;DR for a paragraph.
+                        type: preset.format === 'paragraph' ? 'tldr' : 'key-points',
+                        length: preset.length,
                         format: 'plain-text',
                         ...languages?.options,
                         signal: run.signal
@@ -501,9 +573,10 @@
                     assertCurrentTranscriptRequest(run.videoId, run.signal);
                     const text = String(result || '').trim();
                     if (!text) throw new Error('Summarizer returned no text');
-                    this._renderModal(this._title(), languages?.fellBack
-                        ? `${text}\n\n${t('localAiOtherLanguage', 'The on-device AI model can\u2019t write in your language yet, so this is in the video\u2019s language or English.')}`
-                        : text);
+                    this._showAnswer(text, [
+                        this._otherLanguageNote(languages),
+                        needsPrompt ? t('localSummaryPresetFallback', 'Q&A and the focus choices need Chrome\u2019s on-device Prompt API, which isn\u2019t ready here, so this is a plain summary.') : ''
+                    ]);
                     return true;
                 } catch (error) {
                     if (error?.name === 'AbortError' && run.signal.aborted) throw error;

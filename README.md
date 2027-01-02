@@ -230,7 +230,7 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.126.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `574` entries across `18` categories |
+| Settings schema | `577` entries across `18` categories |
 | Runtime graph | `155` modules, including `60` peeled feature modules and `371` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 567 settings, with its default, the values it takes and which builds have it.
+Every one of the 570 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -887,7 +887,7 @@ Every one of the 567 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Research, wellbeing, and AI</strong>: 24 settings</summary>
+<summary><strong>Research, wellbeing, and AI</strong>: 27 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -913,6 +913,9 @@ Every one of the 567 settings, with its default, the values it takes and which b
 | <a id="setting-aiSummaryEndpoint"></a><strong>AI summary endpoint URL</strong><br><code>aiSummaryEndpoint</code> | Chat-completions endpoint for OpenAI, Anthropic, Gemini, or a local Ollama. | Default: <code>https://api.openai.com/v1/chat/completions</code> | Extension + userscript<br>GitHub-full only<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v0.1.0</code> |
 | <a id="setting-aiSummaryModel"></a><strong>AI summary model</strong><br><code>aiSummaryModel</code> | Leave empty to use your provider's current model. With Ollama, empty means the first model you've installed. | Default: Empty | Extension + userscript<br>GitHub-full only<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v0.1.0</code> |
 | <a id="setting-aiSummaryProvider"></a><strong>AI summary provider</strong><br><code>aiSummaryProvider</code> | Provider id: openai, anthropic, gemini, or ollama (local). | Default: <code>openai</code><br>Values: <code>openai</code>, <code>anthropic</code>, <code>gemini</code>, <code>ollama</code> | Extension + userscript<br>GitHub-full only<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v0.1.0</code> |
+| <a id="setting-aiSummaryLength"></a><strong>AI summary length</strong><br><code>aiSummaryLength</code> | How long AI Video Summary and Local AI Summary write. | Default: <code>medium</code><br>Values: <code>short</code>, <code>medium</code>, <code>long</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v4.127.0</code> |
+| <a id="setting-aiSummaryFormat"></a><strong>AI summary format</strong><br><code>aiSummaryFormat</code> | Bullets, one paragraph, or questions with answers. Citations stay in each. | Default: <code>bullets</code><br>Values: <code>bullets</code>, <code>paragraph</code>, <code>qa</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v4.127.0</code> |
+| <a id="setting-aiSummaryFocus"></a><strong>AI summary focus</strong><br><code>aiSummaryFocus</code> | Key points, what the viewer can do, or the questions the video raises. | Default: <code>key-points</code><br>Values: <code>key-points</code>, <code>actionable</code>, <code>questions</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Remote API<br>Since <code>v4.127.0</code> |
 | <a id="setting-transcriptAiHandoff"></a><strong>Transcript → AI One-Click Handoff</strong><br><code>transcriptAiHandoff</code> | Adds a player-button that copies the transcript and opens your chosen AI tool with a summarization prompt pre-filled | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-transcriptAiTarget"></a><strong>Transcript AI target</strong><br><code>transcriptAiTarget</code> | Chooses the external AI workspace opened by Transcript to AI Handoff after copying the prepared transcript. | Default: <code>notebooklm</code><br>Values: <code>notebooklm</code>, <code>chatgpt</code>, <code>claude</code>, <code>gemini</code>, <code>perplexity</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v0.1.0</code> |
 

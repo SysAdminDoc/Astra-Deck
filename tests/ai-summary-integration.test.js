@@ -198,7 +198,7 @@ test('the extension summary UI is wired to the shared artifact service', () => {
     assert.match(block, /this\._fetchTranscript\(videoId, \{ signal: controller\.signal \}\)/);
     assert.match(block, /this\._runController\?\.abort\(\)/);
     assert.match(block, /buildPrompt\(/);
-    assert.match(block, /parseSummaryResponse\(response, transcript\.prepared\.cues\)/);
+    assert.match(block, /parseSummaryResponse\(response, transcript\.prepared\.cues, \{ preset \}\)/);
     assert.match(block, /mergeArtifact\(this\._readArtifacts\(\), artifact\)/);
     assert.match(block, /searchArtifacts\(this\._readArtifacts\(\), search\.value\)/);
     assert.match(block, /deleteArtifact\(before, artifactId\)/);

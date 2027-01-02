@@ -31,13 +31,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
   Acceptance: mark a start and end on the player. Ranges persist per video, skip like SponsorBlock segments, show on the progress bar, and travel with backup and restore. Nothing is sent anywhere.
   Complexity: M
 
-- [ ] P2: Summary presets for length, format and focus
-  Why: Eightify and Recall sell these choices, and Astra's summary settings cover only the provider, model and endpoint.
-  Evidence: Eightify's store listing ("Customize focus (insightful, actionable, controversial, funny), format (list or Q&A), length"), Recall's pricing page; no summary length or style setting. Chrome's Summarizer takes only `key-points`, `tldr`, `teaser` and `headline` as its type, so Q&A and a focus aren't native there. `buildPrompt` (`extension/core/ai-summary-artifacts.js:93`) asks for 5 to 8 cited bullets and `parseSummaryResponse` (`:162`) rejects an answer without them.
-  Touches: AI Video Summary in `extension/ytkit.js`, `extension/core/ai-summary-artifacts.js` (`buildPrompt`, `parseSummaryResponse`), `extension/features/local-summary/index.js` (Summarizer `type` and `length` at `:401-403`), `extension/core/settings-schema.js`, the render and export tests.
-  Acceptance: short, medium or long; bullets, paragraph or Q&A; and a focus (key points, actionable, questions). Presets map to the Summarizer's own type and length where one fits. Q&A and focus use the Prompt API on the device and the prompt for own-key providers, and where neither is available the choice says so. Citations stay in every format, and the parser, renderer and export accept each one. The prompt builder has tests.
-  Complexity: M
-
 - [ ] P2: Move the Violentmonkey smoke fixture to 2.50.0
   Why: the userscript manager smoke installs Violentmonkey 2.47.0, three releases behind what AMO serves.
   Evidence: `scripts/userscript-manager-fixtures.json:8`; AMO's version list (2.50.0, 2026-10-26); the 2.50.7 beta (2026-12-20) scopes `GM_cookie` to the script's domains.

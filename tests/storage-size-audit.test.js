@@ -175,7 +175,7 @@ test('typical local payload is not storage.sync eligible', () => {
     // The two "ends at" switches add 59.
     // Keep First Titles and Thumbnails adds 28.
     // Summaries in the Group Digest and its cap add 69.
-    assert.equal(assessment.totalBytes, 188762);
+    assert.equal(assessment.totalBytes, 188847);
     assert.equal(assessment.ok, false);
     assert.equal(assessment.totalOk, false);
     assert.equal(assessment.perItemOk, false);
