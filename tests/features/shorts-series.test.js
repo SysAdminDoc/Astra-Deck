@@ -330,6 +330,19 @@ test('Back from the watch page steps over the Short it replaced', () => {
     assert.equal(page.wants.length, 2, 'opening it again later still redirects');
 });
 
+test('a Short YouTube\'s router keeps sending back from the watch page is retried once, then left to play', () => {
+    // No page load in between, and no session storage to count in.
+    const page = inAppSession();
+    for (let i = 0; i < 4; i++) {
+        page.go('/shorts/XGK5rHmUVi0');
+        page.go('/watch?v=XGK5rHmUVi0');
+    }
+    assert.equal(page.wants.length, 2);
+    page.go('/');
+    page.go('/shorts/XGK5rHmUVi0');
+    assert.equal(page.wants.length, 3, 'opening it again from another page still redirects');
+});
+
 // ── Shorts Player Controls ──────────────────────────────────────────────────
 
 const REEL_VIDEO = { tag: 'video', ancestors: [{ tag: 'ytd-reel-video-renderer' }] };

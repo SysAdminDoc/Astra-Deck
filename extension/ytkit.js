@@ -9987,20 +9987,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
             // back to /shorts/. The tab remembers the last redirect, so a Short
             // that lands right back gets one more try and then stays put.
             // Counted from when this page started loading, not from when it
-            // finished, so a slow load can't hide the bounce.
-            _sentBackTwice(videoId, landing) {
+            // finished, so a slow load can't hide the bounce. YouTube's own
+            // router can send it back too, with no page load: the watch page
+            // of that Short turns straight back into it (`cameBack`). Those
+            // are counted from now, and in memory when storage is off, since
+            // nothing else would stop that loop.
+            _sentBackTwice(videoId, landing, cameBack = false) {
                 const now = Date.now();
                 let last = null;
                 try { last = JSON.parse(sessionStorage.getItem('ytkit-shorts-redirect')); }
                 catch (_) { /* reason: blocked or damaged storage reads as no memory */ }
-                const startedAt = performance.timeOrigin || now;
-                const bounced = landing && last?.id === videoId && startedAt - last.at < 10000;
+                if (!last && cameBack) last = this._lastRedirect || null;
+                const startedAt = landing ? (performance.timeOrigin || now) : now;
+                const bounced = (landing || cameBack) && last?.id === videoId && startedAt - last.at < 10000;
                 if (bounced && last.tries >= 2) return true;
+                this._lastRedirect = { id: videoId, at: now, tries: bounced ? last.tries + 1 : 1 };
                 try {
-                    sessionStorage.setItem('ytkit-shorts-redirect', JSON.stringify({
-                        id: videoId, at: now, tries: bounced ? last.tries + 1 : 1,
-                    }));
-                } catch (_) { /* reason: without storage the redirect still works, it just can't count */ }
+                    sessionStorage.setItem('ytkit-shorts-redirect', JSON.stringify(this._lastRedirect));
+                } catch (_) { /* reason: without storage the redirect still works, and only a bounce inside the page is counted */ }
                 return false;
             },
             // The watch address for a Short, keeping a shared link's own
@@ -10047,16 +10051,28 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 // A series plays in order through its list, and an episode's own
                 // link doesn't name it. The series page it was opened from does.
                 let seriesList = '';
+                // The watch page this tab was last on, to tell YouTube sending
+                // a Short back from someone opening it again.
+                let lastWatch = null;
                 const redirectRule = () => {
                     const landing = this._landing;
                     this._landing = false;
                     const { pathname } = window.location;
+                    const cameFrom = lastWatch;
+                    lastWatch = null;
                     if (!pathname.startsWith('/shorts/')) {
                         seriesList = /^\/show\/VL([\w-]+)/.exec(pathname)?.[1] || '';
+                        if (pathname === '/watch') {
+                            let watchId = '';
+                            try { watchId = new URL(window.location.href).searchParams.get('v') || ''; }
+                            catch (_) { /* reason: an address that doesn't parse names no video */ }
+                            if (watchId) lastWatch = { id: watchId, at: Date.now() };
+                        }
                         return;
                     }
                     const videoId = pathname.split('/')[2];
                     if (!videoId) return;
+                    const cameBack = cameFrom?.id === videoId && Date.now() - cameFrom.at < 10000;
                     // Back from the watch page lands on the Short it replaced.
                     // Redirecting that again would trap Back, so it steps over it.
                     if (videoId === this._lastInAppId && Date.now() - (this._poppedAt || 0) < 1500) {
@@ -10064,7 +10080,7 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                         if (typeof history !== 'undefined') history.back();
                         return;
                     }
-                    if (this._sentBackTwice(videoId, landing)) return;
+                    if (this._sentBackTwice(videoId, landing, cameBack)) return;
                     const url = this._watchUrl(videoId, window.location, seriesList);
                     if (!this._openInApp(videoId, url, 'replace')) window.location.replace(url.href);
                 };

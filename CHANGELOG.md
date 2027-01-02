@@ -10,6 +10,10 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 
 - You can search the videos you've watched. Turn on Remember Watched Titles and every video you watch for 10 seconds or more (or half of a short one) gets its title, channel and date saved. The dashboard side panel then has a Watched videos box where a few words from a title or channel, in any order, find it again. Japanese and Chinese titles match too, even when you type the words without spaces. The list keeps your newest 2,000 videos, stays in this browser (only in memory in a private window), goes with your backups and empties with Clear data. It's in the extension only, since the userscript has no side panel.
 
+### Fixed
+
+- Redirect Shorts can no longer bounce a Short back and forth forever. When YouTube's own page sends the watch page straight back to the Short without reloading, that now counts as a bounce too. Astra tries once more, then lets the Short play where it is, with or without session storage.
+
 ## [4.127.0] (2027-01-01)
 
 ### Added
