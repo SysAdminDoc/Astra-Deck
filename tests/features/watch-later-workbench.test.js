@@ -230,6 +230,15 @@ test('the panel\'s Undo all restores every listed video, whichever run removed i
     assert.equal(log().every(entry => entry.restoredAt > 0), true);
 });
 
+test('Undo all leaves alone removals another tab logged after the panel listed its own', async (t) => {
+    const { feature, log } = restoreFeature(t, []);
+    feature._appendLog([{ videoId: 'videoA123456', title: 'A' }]);
+    feature._shownRecovery = new Set(log().map(entry => feature._recoveryKey(entry)));
+    feature._appendLog([{ videoId: 'videoB123456', title: 'B' }]);
+    assert.equal(await feature._undoSession(), 1, 'only the listed video comes back');
+    assert.ok(!log().find(entry => entry.videoId === 'videoB123456').restoredAt);
+});
+
 test('watchLaterWorkbench routes its user-facing copy through locale keys', () => {
     const block = featureSlice('watchLaterWorkbench');
     assert.match(block, /heading\.textContent = t\('feature_watchLaterWorkbench_name', 'Watch Later Workbench'\)/,

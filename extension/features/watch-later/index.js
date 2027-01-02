@@ -219,6 +219,7 @@
             _undoRunning: false,
             _sessionSequence: 0,
             _undoAllBtn: null,
+            _shownRecovery: null,
             _UNDO_BATCH_LIMIT: 25,
             _AGE_FETCH_LIMIT: 25,
             _AGE_PACE_MS: 100,
@@ -597,12 +598,19 @@
                 return true;
             },
 
+            _recoveryKey(entry) {
+                return entry?.id ? `id:${entry.id}` : `${entry?.videoId}|${entry?.removedAt}`;
+            },
+
             _renderRecovery() {
                 if (!this._panel || !doc) return;
                 const status = this._panel.querySelector('.ytkit-wlwb-recovery-status');
                 const list = this._panel.querySelector('.ytkit-wlwb-recovery-list');
                 if (!status || !list) return;
                 const entries = this._recoverableLog().slice(0, this._UNDO_BATCH_LIMIT);
+                // Undo all restores what's listed here, not removals another
+                // tab logged since.
+                this._shownRecovery = new Set(entries.map(entry => this._recoveryKey(entry)));
                 status.textContent = entries.length
                     ? tCount(entries.length, 'wlwbRecoveryStatusTpl',
                         '{count} removed video is available to restore.',
@@ -719,8 +727,9 @@
             // removed them.
             async _undoSession(sessionId = null) {
                 if (this._undoRunning) return 0;
+                const shown = !sessionId && this._shownRecovery instanceof Set ? this._shownRecovery : null;
                 const entries = this._recoverableLog()
-                    .filter(entry => !sessionId || entry.sessionId === sessionId)
+                    .filter(entry => (sessionId ? entry.sessionId === sessionId : !shown || shown.has(this._recoveryKey(entry))))
                     .slice(0, this._UNDO_BATCH_LIMIT);
                 if (!entries.length) {
                     showToast(t('wlwbNothingToUndo', 'No removed Watch Later videos are waiting for Undo.'), '#f59e0b', {
