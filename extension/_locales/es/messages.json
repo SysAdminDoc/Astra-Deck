@@ -5472,6 +5472,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "Añade un botón [ ] al reproductor. Púlsalo donde empieza una parte que quieres omitir y otra vez donde termina, y ese video la omitirá desde entonces. Tus rangos se quedan en este navegador, aparecen en la barra de progreso y van con tus copias de seguridad. Pulsa el botón dentro de un rango para quitarlo."
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "Recordar títulos vistos"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "Guarda el título, el canal y la fecha de cada video que ves durante 10 segundos o más, para que puedas buscarlos desde el panel lateral. Se queda en este navegador, guarda hasta 2000 videos y no se envía nada a ningún sitio."
+  },
+  "spWatchedTitle": {
+    "message": "Videos vistos"
+  },
+  "spWatchedCopy": {
+    "message": "Busca los títulos y canales de los videos que viste en este navegador."
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "Palabras de un título o canal"
+  },
+  "spWatchedSearchAria": {
+    "message": "Buscar videos vistos"
+  },
+  "spWatchedListAria": {
+    "message": "Videos vistos"
+  },
+  "spWatchedCountTpl": {
+    "message": "Videos: {count}"
+  },
+  "spWatchedEmpty": {
+    "message": "Aquí aparecen los videos que ves durante 10 segundos o más."
+  },
+  "spWatchedNoMatch": {
+    "message": "Ningún video visto coincide con esas palabras."
+  },
+  "spWatchedEmptyTitle": {
+    "message": "Todavía no has visto nada"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "Sin coincidencias"
+  },
   "sbOwnRangeMarkStart": {
     "message": "Marcar dónde empieza un rango para omitir"
   },

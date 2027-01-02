@@ -5472,6 +5472,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "Ajoute un bouton [ ] au lecteur. Appuyez dessus là où commence un passage à ignorer, puis là où il se termine, et cette vidéo l’ignorera ensuite. Vos plages restent dans ce navigateur, s’affichent sur la barre de progression et suivent vos sauvegardes. Appuyez sur le bouton dans une plage pour la supprimer."
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "Se souvenir des titres regardés"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "Garde le titre, la chaîne et la date de chaque vidéo regardée pendant 10 secondes ou plus, pour que vous puissiez les rechercher depuis le panneau latéral. Tout reste dans ce navigateur, jusqu’à 2 000 vidéos, et rien n’est envoyé nulle part."
+  },
+  "spWatchedTitle": {
+    "message": "Vidéos regardées"
+  },
+  "spWatchedCopy": {
+    "message": "Recherchez les titres et les chaînes des vidéos regardées dans ce navigateur."
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "Des mots d’un titre ou d’une chaîne"
+  },
+  "spWatchedSearchAria": {
+    "message": "Rechercher dans les vidéos regardées"
+  },
+  "spWatchedListAria": {
+    "message": "Vidéos regardées"
+  },
+  "spWatchedCountTpl": {
+    "message": "Vidéos : {count}"
+  },
+  "spWatchedEmpty": {
+    "message": "Les vidéos regardées pendant 10 secondes ou plus s’affichent ici."
+  },
+  "spWatchedNoMatch": {
+    "message": "Aucune vidéo regardée ne correspond à ces mots."
+  },
+  "spWatchedEmptyTitle": {
+    "message": "Rien de regardé pour l’instant"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "Aucun résultat"
+  },
   "sbOwnRangeMarkStart": {
     "message": "Marquer le début d’une plage à ignorer"
   },

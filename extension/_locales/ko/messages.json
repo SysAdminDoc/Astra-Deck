@@ -5472,6 +5472,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "플레이어에 [ ] 버튼을 추가합니다. 건너뛰고 싶은 부분이 시작되는 곳에서 누르고 끝나는 곳에서 한 번 더 누르면, 그 동영상은 이후로 그 부분을 건너뜁니다. 구간은 이 브라우저에 저장되고, 진행률 표시줄에 보이며, 백업에도 포함됩니다. 구간 안에서 버튼을 누르면 삭제됩니다."
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "시청한 제목 기억"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "10초 이상 본 동영상의 제목, 채널, 날짜를 기억해 대시보드 사이드 패널에서 검색할 수 있게 합니다. 이 브라우저에만 저장되고, 최대 2,000개까지 보관하며, 어디로도 전송되지 않습니다."
+  },
+  "spWatchedTitle": {
+    "message": "시청한 동영상"
+  },
+  "spWatchedCopy": {
+    "message": "이 브라우저에서 본 동영상의 제목과 채널을 검색합니다."
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "제목이나 채널의 단어"
+  },
+  "spWatchedSearchAria": {
+    "message": "시청한 동영상 검색"
+  },
+  "spWatchedListAria": {
+    "message": "시청한 동영상"
+  },
+  "spWatchedCountTpl": {
+    "message": "동영상: {count}"
+  },
+  "spWatchedEmpty": {
+    "message": "10초 이상 본 동영상이 여기에 표시됩니다."
+  },
+  "spWatchedNoMatch": {
+    "message": "그 단어와 맞는 시청한 동영상이 없습니다."
+  },
+  "spWatchedEmptyTitle": {
+    "message": "아직 시청한 동영상이 없습니다"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "일치 항목 없음"
+  },
   "sbOwnRangeMarkStart": {
     "message": "건너뛰기 구간 시작 지점 표시"
   },

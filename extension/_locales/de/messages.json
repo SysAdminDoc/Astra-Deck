@@ -5472,6 +5472,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "Fügt dem Player eine Schaltfläche [ ] hinzu. Drück sie dort, wo ein Teil beginnt, den du überspringen willst, und noch einmal, wo er endet. Dieses Video überspringt ihn ab dann. Deine Bereiche bleiben in diesem Browser, erscheinen auf der Fortschrittsleiste und kommen mit deinen Sicherungen mit. Drück die Schaltfläche in einem Bereich, um ihn zu entfernen."
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "Angesehene Titel merken"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "Merkt sich Titel, Kanal und Datum jedes Videos, das du 10 Sekunden oder länger ansiehst, damit du sie in der Seitenleiste des Dashboards durchsuchen kannst. Es bleibt in diesem Browser, fasst bis zu 2.000 Videos, und nichts wird irgendwohin gesendet."
+  },
+  "spWatchedTitle": {
+    "message": "Angesehene Videos"
+  },
+  "spWatchedCopy": {
+    "message": "Durchsuche Titel und Kanäle der Videos, die du in diesem Browser angesehen hast."
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "Wörter aus einem Titel oder Kanal"
+  },
+  "spWatchedSearchAria": {
+    "message": "Angesehene Videos durchsuchen"
+  },
+  "spWatchedListAria": {
+    "message": "Angesehene Videos"
+  },
+  "spWatchedCountTpl": {
+    "message": "Videos: {count}"
+  },
+  "spWatchedEmpty": {
+    "message": "Die Videos, die du 10 Sekunden oder länger ansiehst, erscheinen hier."
+  },
+  "spWatchedNoMatch": {
+    "message": "Kein angesehenes Video passt zu diesen Wörtern."
+  },
+  "spWatchedEmptyTitle": {
+    "message": "Noch nichts angesehen"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "Keine Treffer"
+  },
   "sbOwnRangeMarkStart": {
     "message": "Anfang eines Überspringbereichs markieren"
   },

@@ -4837,6 +4837,7 @@ const STORAGE_KEYS = Object.freeze({
             forceH264: false,
             titleNormalization: false,
             watchProgress: false,
+            watchedTitleSearch: false,        // Titles of watched videos, searched from the side panel
 
             // v3.2.0 features
             autoDismissStillWatching: false,
@@ -14491,6 +14492,24 @@ html[dark] [fill="red"], html[dark] [fill="#FF0000"], html[dark] [fill="#F00"] {
                 document.querySelectorAll('.ytkit-progress-bar').forEach(el => el.remove());
             }
         },
+        // Remember Watched Titles lives in features/watched-titles/index.js,
+        // and the dashboard side panel searches what it keeps.
+        (globalThis.YTKitFeatures?.watchedTitles?.createWatchedTitlesFeature?.({
+            t,
+            PageTypes,
+            getVideoId,
+            getMainVideoElement,
+            readPage: () => ({
+                videoId: document.querySelector('ytd-watch-flexy')?.getAttribute('video-id') || '',
+                title: document.querySelector('ytd-watch-metadata h1 yt-formatted-string, h1.ytd-watch-metadata yt-formatted-string')?.textContent?.trim() || '',
+                channel: document.querySelector('ytd-watch-metadata ytd-channel-name a, ytd-video-owner-renderer ytd-channel-name a')?.textContent?.trim() || ''
+            }),
+            getStore: () => StorageManager.get('ytkit-watched-titles', {}),
+            setStore: (store) => StorageManager.set('ytkit-watched-titles', store),
+            addNavigateRule,
+            removeNavigateRule,
+            isExtension: hasExtensionContext()
+        }) || { id: 'watchedTitleSearch', name: t('feature_watchedTitleSearch_name', 'Remember Watched Titles'), group: 'Content', icon: 'history', _moduleUnavailable: true, init() {}, destroy() {} }),
 
         // ─── v3.2.0: Quick Wins ───
 

@@ -201,6 +201,7 @@
         "features/reaction-spammer/index.js",
         "features/spaced-review/index.js",
         "features/download-ui/index.js",
+        "features/watched-titles/index.js",
         "ytkit.js"
     ]
     );

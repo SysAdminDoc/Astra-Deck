@@ -3255,6 +3255,7 @@ const STORAGE_KEYS = Object.freeze({
 			forceH264: false,
 			titleNormalization: false,
 			watchProgress: false,
+			watchedTitleSearch: false,
 			autoDismissStillWatching: false,
 			remainingTimeDisplay: false,
 			remainingTimeCompact: false,
@@ -10160,6 +10161,22 @@ const STORAGE_KEYS = Object.freeze({
 				document.querySelectorAll('.ytkit-progress-bar').forEach(el => el.remove());
 			}
 		},
+		(globalThis.YTKitFeatures?.watchedTitles?.createWatchedTitlesFeature?.({
+			t,
+			PageTypes,
+			getVideoId,
+			getMainVideoElement,
+			readPage: () => ({
+				videoId: document.querySelector('ytd-watch-flexy')?.getAttribute('video-id') || '',
+				title: document.querySelector('ytd-watch-metadata h1 yt-formatted-string, h1.ytd-watch-metadata yt-formatted-string')?.textContent?.trim() || '',
+				channel: document.querySelector('ytd-watch-metadata ytd-channel-name a, ytd-video-owner-renderer ytd-channel-name a')?.textContent?.trim() || ''
+			}),
+			getStore: () => StorageManager.get('ytkit-watched-titles', {}),
+			setStore: (store) => StorageManager.set('ytkit-watched-titles', store),
+			addNavigateRule,
+			removeNavigateRule,
+			isExtension: hasExtensionContext()
+		}) || { id: 'watchedTitleSearch', name: t('feature_watchedTitleSearch_name', 'Remember Watched Titles'), group: 'Content', icon: 'history', _moduleUnavailable: true, init() {}, destroy() {} }),
 		{
 			id: 'autoDismissStillWatching',
 			name: t('feature_autoDismissStillWatching_name', 'Auto-Dismiss "Still Watching?"'),

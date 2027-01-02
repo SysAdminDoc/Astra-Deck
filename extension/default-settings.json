@@ -182,6 +182,7 @@
   "forceH264": false,
   "titleNormalization": false,
   "watchProgress": false,
+  "watchedTitleSearch": false,
   "autoDismissStillWatching": false,
   "remainingTimeDisplay": false,
   "remainingTimeCompact": false,

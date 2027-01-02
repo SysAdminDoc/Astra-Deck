@@ -5472,6 +5472,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "Adiciona um botão [ ] ao player. Toque nele onde começa uma parte que você quer pular e de novo onde ela termina, e esse vídeo passa a pular essa parte. Seus trechos ficam neste navegador, aparecem na barra de progresso e vão junto com seus backups. Toque no botão dentro de um trecho para removê-lo."
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "Lembrar Títulos Assistidos"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "Guarda o título, o canal e a data de cada vídeo que você assiste por 10 segundos ou mais, para você pesquisar no painel lateral. Fica neste navegador, guarda até 2.000 vídeos e nada é enviado para lugar nenhum."
+  },
+  "spWatchedTitle": {
+    "message": "Vídeos assistidos"
+  },
+  "spWatchedCopy": {
+    "message": "Pesquise os títulos e canais dos vídeos que você assistiu neste navegador."
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "Palavras de um título ou canal"
+  },
+  "spWatchedSearchAria": {
+    "message": "Pesquisar vídeos assistidos"
+  },
+  "spWatchedListAria": {
+    "message": "Vídeos assistidos"
+  },
+  "spWatchedCountTpl": {
+    "message": "Vídeos: {count}"
+  },
+  "spWatchedEmpty": {
+    "message": "Os vídeos que você assiste por 10 segundos ou mais aparecem aqui."
+  },
+  "spWatchedNoMatch": {
+    "message": "Nenhum vídeo assistido combina com essas palavras."
+  },
+  "spWatchedEmptyTitle": {
+    "message": "Nada assistido ainda"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "Nenhum resultado"
+  },
   "sbOwnRangeMarkStart": {
     "message": "Marcar onde começa um trecho para pular"
   },

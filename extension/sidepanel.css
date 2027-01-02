@@ -627,6 +627,54 @@ button {
   color: var(--text-muted);
 }
 
+.sp-watched-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.sp-watched-list li {
+  display: grid;
+  gap: 2px;
+  padding: 7px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.024);
+  min-width: 0;
+}
+
+.sp-watched-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+  border-radius: var(--radius-tight);
+}
+
+.sp-watched-title:hover {
+  text-decoration: underline;
+}
+
+.sp-watched-title:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sp-watched-meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
 .sp-search-wrap {
   position: relative;
   display: grid;

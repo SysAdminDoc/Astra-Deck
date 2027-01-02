@@ -5493,6 +5493,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "Adds a [ ] button to the player. Press it where a part you want skipped starts and again where it ends, and that video skips it from then on. Your ranges stay in this browser, show on the progress bar, and go with your backups. Press the button inside a range to remove it."
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "Remember Watched Titles"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "Keeps the title, channel and date of each video you watch for 10 seconds or more, so you can search them from the dashboard side panel. It stays in this browser, holds up to 2,000 videos, and nothing is sent anywhere."
+  },
+  "spWatchedTitle": {
+    "message": "Watched videos"
+  },
+  "spWatchedCopy": {
+    "message": "Search the titles and channels of videos you've watched in this browser."
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "Words from a title or channel"
+  },
+  "spWatchedSearchAria": {
+    "message": "Search watched videos"
+  },
+  "spWatchedListAria": {
+    "message": "Watched videos"
+  },
+  "spWatchedCountTpl": {
+    "message": "Videos: {count}"
+  },
+  "spWatchedEmpty": {
+    "message": "The videos you watch for 10 seconds or more show up here."
+  },
+  "spWatchedNoMatch": {
+    "message": "No watched video matches those words."
+  },
+  "spWatchedEmptyTitle": {
+    "message": "Nothing watched yet"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "No matches"
+  },
   "sbOwnRangeMarkStart": {
     "message": "Mark where a skip range starts"
   },

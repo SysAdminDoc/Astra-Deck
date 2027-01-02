@@ -5472,6 +5472,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "Aggiunge un pulsante [ ] al player. Premilo dove inizia una parte che vuoi saltare e di nuovo dove finisce, e da quel momento il video la salta. I tuoi intervalli restano in questo browser, compaiono sulla barra di avanzamento e seguono i tuoi backup. Premi il pulsante dentro un intervallo per rimuoverlo."
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "Ricorda i titoli guardati"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "Conserva titolo, canale e data di ogni video che guardi per almeno 10 secondi, così puoi cercarli dal pannello laterale. Resta in questo browser, tiene fino a 2.000 video e non viene inviato niente da nessuna parte."
+  },
+  "spWatchedTitle": {
+    "message": "Video guardati"
+  },
+  "spWatchedCopy": {
+    "message": "Cerca titoli e canali dei video che hai guardato in questo browser."
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "Parole da un titolo o un canale"
+  },
+  "spWatchedSearchAria": {
+    "message": "Cerca nei video guardati"
+  },
+  "spWatchedListAria": {
+    "message": "Video guardati"
+  },
+  "spWatchedCountTpl": {
+    "message": "Video: {count}"
+  },
+  "spWatchedEmpty": {
+    "message": "Qui compaiono i video che guardi per almeno 10 secondi."
+  },
+  "spWatchedNoMatch": {
+    "message": "Nessun video guardato corrisponde a queste parole."
+  },
+  "spWatchedEmptyTitle": {
+    "message": "Non hai ancora guardato nulla"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "Nessuna corrispondenza"
+  },
   "sbOwnRangeMarkStart": {
     "message": "Segna dove inizia un intervallo da saltare"
   },

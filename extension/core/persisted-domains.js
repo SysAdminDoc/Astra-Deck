@@ -141,6 +141,7 @@
         { id: 'elementZapperRules', location: 'extension-local', key: 'ytkit-element-zapper-rules', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'element-zapper-rules-v1' },
         { id: 'importedFilterRules', location: 'extension-local', key: IMPORTED_FILTER_RULES_KEY, backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'imported-filter-rules-v1' },
         { id: 'ownSkipRanges', location: 'extension-local', privateContext: 'memory', key: 'ytkit-own-skip-ranges', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'own-skip-ranges-v1' },
+        { id: 'watchedTitles', location: 'extension-local', privateContext: 'memory', key: 'ytkit-watched-titles', backup: 'include', strategy: 'replace', credentialScrub: 'not-applicable', migration: 'watched-titles-v1' },
 
         { id: 'credentialVault', location: 'extension-session-and-indexeddb', key: 'ytkit-credential-vault', backup: 'exclude', reason: 'Credentials are intentionally non-portable and write-only.', credentialScrub: 'entire-domain', migration: 'none' },
         { id: 'deArrowIdentity', location: 'extension-local', key: 'ytkit-da-user-id', backup: 'exclude', reason: 'Pseudonymous API identity must rotate with a new installation.', credentialScrub: 'entire-domain', migration: 'none' },
@@ -891,6 +892,30 @@
         return Object.fromEntries(rows.slice(-OWN_SKIP_RANGE_LIMITS.maxVideos));
     }
 
+    // Remember Watched Titles: { videoId: { title, channel, first, last } },
+    // first and last watched in ms, the newest 2,000 videos.
+    const WATCHED_TITLE_LIMITS = Object.freeze({ maxVideos: 2000, maxTitle: 200, maxChannel: 100 });
+
+    function sanitizeWatchedTitles(value) {
+        if (!isPlainObject(value)) return {};
+        const rows = [];
+        for (const [id, raw] of Object.entries(value)) {
+            if (!VIDEO_ID_PATTERN.test(id) || !isPlainObject(raw)) continue;
+            const title = cleanStudyCardText(raw.title, WATCHED_TITLE_LIMITS.maxTitle);
+            const last = Number(raw.last);
+            if (!title || !Number.isFinite(last) || last <= 0) continue;
+            const first = Number(raw.first);
+            rows.push([id, {
+                title,
+                channel: cleanStudyCardText(raw.channel, WATCHED_TITLE_LIMITS.maxChannel),
+                first: Number.isFinite(first) && first > 0 && first <= last ? first : last,
+                last
+            }]);
+        }
+        rows.sort((a, b) => a[1].last - b[1].last);
+        return Object.fromEntries(rows.slice(-WATCHED_TITLE_LIMITS.maxVideos));
+    }
+
     function sanitizePlaylistResume(value) {
         if (!isPlainObject(value)) return {};
         const rows = [];
@@ -1058,6 +1083,7 @@
         }
         case 'studyCards': return sanitizeStudyCards(value);
         case 'ownSkipRanges': return sanitizeOwnSkipRanges(value);
+        case 'watchedTitles': return sanitizeWatchedTitles(value);
         case 'aiTranscriptQa': {
             const qaSanitizer = globalThis.YTKitCore?.aiSummaryArtifacts?.sanitizeQaStore;
             if (typeof qaSanitizer === 'function') return qaSanitizer(value);
@@ -1710,6 +1736,8 @@
         STUDY_CARD_LIMITS,
         sanitizeStudyCards,
         sanitizeOwnSkipRanges,
+        sanitizeWatchedTitles,
+        WATCHED_TITLE_LIMITS,
         normalizeFilterListUrl,
         sanitizeFilterListRules,
         sanitizeRemoteFilterListRules,

@@ -346,7 +346,8 @@ const ASTRA_DECK_BUILD = {
 		"features/watch-page-restyle/index.js",
 		"features/transcript-viewer/index.js",
 		"features/reaction-spammer/index.js",
-		"features/spaced-review/index.js"
+		"features/spaced-review/index.js",
+		"features/watched-titles/index.js"
 	],
 	"modules": {
 		"bridgeToken": "core/bridge-token.js",
@@ -510,7 +511,8 @@ const ASTRA_DECK_BUILD = {
 			"features/watch-page-restyle/index.js",
 			"features/transcript-viewer/index.js",
 			"features/reaction-spammer/index.js",
-			"features/spaced-review/index.js"
+			"features/spaced-review/index.js",
+			"features/watched-titles/index.js"
 		],
 		"app": "ytkit.js",
 		"background": "background.js",
@@ -2381,6 +2383,18 @@ const ASTRA_DECK_BUILD = {
 		"feature_sbLandEarly_desc": "Plays the last moment of each skipped segment, so the first word after it isn't cut off.",
 		"feature_sbOwnRanges_name": "Skip Ranges of Your Own",
 		"feature_sbOwnRanges_desc": "Adds a [ ] button to the player. Press it where a part you want skipped starts and again where it ends, and that video skips it from then on. Your ranges stay in this browser, show on the progress bar, and go with your backups. Press the button inside a range to remove it.",
+		"feature_watchedTitleSearch_name": "Remember Watched Titles",
+		"feature_watchedTitleSearch_desc": "Keeps the title, channel and date of each video you watch for 10 seconds or more, so you can search them from the dashboard side panel. It stays in this browser, holds up to 2,000 videos, and nothing is sent anywhere.",
+		"spWatchedTitle": "Watched videos",
+		"spWatchedCopy": "Search the titles and channels of videos you've watched in this browser.",
+		"spWatchedSearchPlaceholder": "Words from a title or channel",
+		"spWatchedSearchAria": "Search watched videos",
+		"spWatchedListAria": "Watched videos",
+		"spWatchedCountTpl": "Videos: {count}",
+		"spWatchedEmpty": "The videos you watch for 10 seconds or more show up here.",
+		"spWatchedNoMatch": "No watched video matches those words.",
+		"spWatchedEmptyTitle": "Nothing watched yet",
+		"spWatchedNoMatchTitle": "No matches",
 		"sbOwnRangeMarkStart": "Mark where a skip range starts",
 		"sbOwnRangeMarkEndTpl": "Mark where the skip range ends. It starts at {time}.",
 		"sbOwnRangeRemove": "Remove this skip range",

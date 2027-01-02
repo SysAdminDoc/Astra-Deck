@@ -5472,6 +5472,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "在播放器上添加一个 [ ] 按钮。在想跳过的部分开头按一下，在结尾再按一下，这个视频以后就会跳过它。你的片段保存在此浏览器中，显示在进度条上，并随备份一起保存。在片段内按下按钮即可删除它。"
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "记住看过的标题"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "记下你观看 10 秒或更久的每个视频的标题、频道和日期，方便在仪表盘侧边栏中搜索。只保存在此浏览器中，最多 2,000 个视频，不会发送到任何地方。"
+  },
+  "spWatchedTitle": {
+    "message": "已观看的视频"
+  },
+  "spWatchedCopy": {
+    "message": "搜索你在此浏览器中看过的视频的标题和频道。"
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "标题或频道中的词"
+  },
+  "spWatchedSearchAria": {
+    "message": "搜索看过的视频"
+  },
+  "spWatchedListAria": {
+    "message": "已观看的视频"
+  },
+  "spWatchedCountTpl": {
+    "message": "视频：{count}"
+  },
+  "spWatchedEmpty": {
+    "message": "你观看 10 秒或更久的视频会显示在这里。"
+  },
+  "spWatchedNoMatch": {
+    "message": "没有与这些词匹配的已看视频。"
+  },
+  "spWatchedEmptyTitle": {
+    "message": "还没有看过的视频"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "没有匹配项"
+  },
   "sbOwnRangeMarkStart": {
     "message": "标记跳过片段的开头"
   },

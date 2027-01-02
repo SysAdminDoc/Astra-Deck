@@ -5472,6 +5472,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "プレーヤーに [ ] ボタンを追加します。飛ばしたい部分の始まりで押し、終わりでもう一度押すと、その動画では以後その部分をスキップします。範囲はこのブラウザに保存され、シークバーに表示され、バックアップにも含まれます。範囲の中でボタンを押すと削除できます。"
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "視聴したタイトルを記録"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "10 秒以上見た動画のタイトル、チャンネル、日付を記録し、ダッシュボードのサイドパネルから検索できるようにします。このブラウザ内にだけ保存され、最大 2,000 本まで記録し、どこにも送信されません。"
+  },
+  "spWatchedTitle": {
+    "message": "視聴済みの動画"
+  },
+  "spWatchedCopy": {
+    "message": "このブラウザで見た動画のタイトルとチャンネルを検索します。"
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "タイトルやチャンネルの言葉"
+  },
+  "spWatchedSearchAria": {
+    "message": "視聴した動画を検索"
+  },
+  "spWatchedListAria": {
+    "message": "視聴済みの動画"
+  },
+  "spWatchedCountTpl": {
+    "message": "動画: {count}"
+  },
+  "spWatchedEmpty": {
+    "message": "10 秒以上見た動画がここに表示されます。"
+  },
+  "spWatchedNoMatch": {
+    "message": "その言葉に合う視聴済みの動画はありません。"
+  },
+  "spWatchedEmptyTitle": {
+    "message": "まだ視聴した動画はありません"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "一致なし"
+  },
   "sbOwnRangeMarkStart": {
     "message": "スキップ範囲の始まりを指定"
   },

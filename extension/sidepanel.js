@@ -145,6 +145,11 @@ const settingsEmpty = $('#sp-settings-empty');
 const settingsCount = $('#sp-settings-count');
 const settingsSearch = $('#sp-settings-search');
 const settingsClear = $('#sp-settings-clear');
+const watchedSection = $('#sp-watched');
+const watchedCount = $('#sp-watched-count');
+const watchedSearch = $('#sp-watched-search');
+const watchedList = $('#sp-watched-list');
+const watchedEmpty = $('#sp-watched-empty');
 const SETTINGS_KEY = 'ytSuiteSettings';
 
 try {
@@ -639,6 +644,81 @@ function countStoredItems(value) {
     return 0;
 }
 
+// Remember Watched Titles writes the store from the watch page, and this
+// section searches it. It shows while the setting is on or anything is kept,
+// so turning the setting off still leaves the list findable until Clear data.
+async function renderWatched() {
+    const watched = globalThis.YTKitFeatures?.watchedTitles;
+    if (!watchedSection || !watchedList || !watched?.searchWatched) return;
+    let data = {};
+    try {
+        data = await ext.storage.local.get([watched.STORAGE_KEY, SETTINGS_KEY]) || {};
+    } catch (_) {
+        // reason: storage is unavailable in a static preview, so the section stays hidden
+        watchedSection.hidden = true;
+        return;
+    }
+    const store = data[watched.STORAGE_KEY] && typeof data[watched.STORAGE_KEY] === 'object' ? data[watched.STORAGE_KEY] : {};
+    const total = countStoredItems(store);
+    const on = data[SETTINGS_KEY]?.watchedTitleSearch === true;
+    watchedSection.hidden = !on && total === 0;
+    if (watchedSection.hidden) return;
+
+    setText(watchedCount, t('spWatchedCountTpl', 'Videos: {count}').replace('{count}', new Intl.NumberFormat(formatLocale()).format(total)));
+    const query = watchedSearch?.value || '';
+    const locale = formatLocale() || (typeof navigator !== 'undefined' ? navigator.language : 'en');
+    const rows = watched.searchWatched(store, query, { locale, limit: 50 });
+    const dates = new Intl.DateTimeFormat(formatLocale(), { dateStyle: 'medium' });
+    watchedList.textContent = '';
+    for (const row of rows) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'sp-watched-title';
+        link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(row.videoId)}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.dir = 'auto';
+        link.textContent = row.title;
+        const meta = document.createElement('span');
+        meta.className = 'sp-watched-meta';
+        meta.dir = 'auto';
+        const when = row.last ? dates.format(new Date(row.last)) : '';
+        meta.textContent = [row.channel, when].filter(Boolean).join(' · ');
+        li.appendChild(link);
+        li.appendChild(meta);
+        watchedList.appendChild(li);
+    }
+    watchedList.hidden = rows.length === 0;
+    if (rows.length) {
+        hideEmpty(watchedEmpty);
+    } else if (total) {
+        showEmpty(watchedEmpty, t('spWatchedNoMatch', 'No watched video matches those words.'), 'idle', {
+            title: t('spWatchedNoMatchTitle', 'No matches')
+        });
+    } else {
+        showEmpty(watchedEmpty, t('spWatchedEmpty', 'The videos you watch for 10 seconds or more show up here.'), 'idle', {
+            title: t('spWatchedEmptyTitle', 'Nothing watched yet')
+        });
+    }
+}
+
+if (watchedSearch) {
+    let _watchedDebounce = null;
+    watchedSearch.addEventListener('input', () => {
+        clearTimeout(_watchedDebounce);
+        _watchedDebounce = setTimeout(() => { void renderWatched(); }, 120);
+    });
+    watchedSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && watchedSearch.value) {
+            e.preventDefault();
+            e.stopPropagation();
+            clearTimeout(_watchedDebounce);
+            watchedSearch.value = '';
+            void renderWatched();
+        }
+    });
+}
+
 // Settings panel
 let _settingsSchema = null;
 let _settingsState = {};
@@ -1038,6 +1118,7 @@ if (ext?.storage?.onChanged) {
                 } catch (_) { /* reason: focus restore is best-effort */ }
             }
         }
+        if (changes[SETTINGS_KEY] || changes[globalThis.YTKitFeatures?.watchedTitles?.STORAGE_KEY]) void renderWatched();
         scheduleStorageRedraw();
     });
 }
@@ -1133,6 +1214,7 @@ async function refresh() {
         ]);
         const settingsLoaded = await loadSettings();
         renderSettings(settingsSearch?.value || '');
+        await renderWatched();
         if (!settingsLoaded) {
             setRefreshStatus(t('spStatusSettingsLoadFailed', 'Diagnostics updated; quick settings could not load'), 'warn');
         } else {

@@ -230,8 +230,8 @@ The packages land in `build/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the other 
 | Release | `v4.127.0` |
 | Runtime floors | Node `>=24`; Chrome 120+ / equivalent Chromium release; Firefox 153+ |
 | Extension locales | `11`: `ar`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt_BR`, `ru`, `zh_CN` |
-| Settings schema | `578` entries across `18` categories |
-| Runtime graph | `155` modules, including `60` peeled feature modules and `371` declared feature IDs |
+| Settings schema | `579` entries across `18` categories |
+| Runtime graph | `156` modules, including `61` peeled feature modules and `372` declared feature IDs |
 | Selector surfaces | `35` shipped surfaces from `33` selector packs (`2` aliases) |
 | Build profiles | `store-safe`, `chromium-store`, `github-full`; github-full adds 7 full-only origins |
 | Themes | `7` named color themes plus `oledTheme`, `denseMode`, `tokenThemeBridge` controls |
@@ -253,7 +253,7 @@ Several features started as ideas from userscripts on Greasy Fork. Comment Times
 <!-- BEGIN GENERATED SETTINGS REFERENCE -->
 ## Settings reference
 
-Every one of the 571 settings, with its default, the values it takes and which builds have it.
+Every one of the 572 settings, with its default, the values it takes and which builds have it.
 
 `Extension only` settings aren't in the userscript. `GitHub-full only` ones need that build or the userscript. `Deferred apply` means a change shows the next time that part of the page is drawn.
 
@@ -400,7 +400,7 @@ Every one of the 571 settings, with its default, the values it takes and which b
 </details>
 
 <details>
-<summary><strong>Watch page and player controls</strong>: 81 settings</summary>
+<summary><strong>Watch page and player controls</strong>: 82 settings</summary>
 
 | Setting | Purpose | Default and accepted values | Availability and behavior |
 | --- | --- | --- | --- |
@@ -430,6 +430,7 @@ Every one of the 571 settings, with its default, the values it takes and which b
 | <a id="setting-hiddenWatchElements"></a><strong>Hidden watch elements</strong><br><code>hiddenWatchElements</code> | Lists watch-page sections and actions hidden while the Watch Elements manager is enabled. | Default: 8 selected entries<br>Choices: <code>joinButton</code>, <code>askButton</code>, <code>saveButton</code>, <code>moreActions</code>, <code>askAISection</code>, <code>podcastSection</code>, <code>transcriptSection</code>, <code>channelInfoCards</code> | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply<br>Since <code>v0.1.0</code> |
 | <a id="setting-hideCollaborations"></a><strong>Hide Collaborations</strong><br><code>hideCollaborations</code> | Hide multi-creator collaboration uploads from your subscriptions feed | Default: On | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
 | <a id="setting-watchProgress"></a><strong>Watch Progress Indicators</strong><br><code>watchProgress</code> | Show colored progress bars on video thumbnails based on your watch history (saved locally) | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v0.1.0</code> |
+| <a id="setting-watchedTitleSearch"></a><strong>Remember Watched Titles</strong><br><code>watchedTitleSearch</code> | Keeps the title, channel and date of each video you watch for 10 seconds or more, so you can search them from the dashboard side panel. It stays in this browser, holds up to 2,000 videos, and nothing is sent anywhere. | Default: Off | Extension only<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v4.128.0</code> |
 | <a id="setting-fullscreenScroll"></a><strong>Scroll in Fullscreen</strong><br><code>fullscreenScroll</code> | Scroll down while fullscreen to read the description, comments, and related videos; scroll back up to return to the video | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Since <code>v4.48.0</code> |
 | <a id="setting-replayChatDensity"></a><strong>Replay Chat Density</strong><br><code>replayChatDensity</code> | Show an optional activity sparkline above the progress bar for videos with replay chat, with click-to-seek highlights. | Default: Off | Extension + userscript<br>Store-safe + GitHub-full<br>Watch page<br>Live apply + reversible teardown<br>Experimental<br>Since <code>v4.59.1</code> |
 | <a id="setting-videoInsights"></a><strong>Video Insights</strong><br><code>videoInsights</code> | Shows the video's category, exact upload date, channel ID and tags. When the page is missing some of them, it asks YouTube once, without your cookies. | Default: Off | Extension + userscript<br>GitHub-full only<br>Watch page<br>Live apply + reversible teardown<br>Remote API<br>Since <code>v4.49.0</code> |

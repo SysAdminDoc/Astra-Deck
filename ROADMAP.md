@@ -10,13 +10,6 @@ Three rules hold for every item below, so the items don't repeat them. New text 
 
 ### P2
 
-- [ ] P2: Search the titles of videos you've watched, locally
-  Why: "searching your watch history is completely broken" drew 1,007 points on r/youtube, and Astra keeps watch progress but no title index.
-  Evidence: old.reddit 1yurz29 (2026-12-27); Watch Progress and the Takeout importer store ids and times, not searchable titles.
-  Touches: the watch progress store in `extension/ytkit.js`, an index like `extension/core/transcript-index.js`, a search box in the side panel (extension only, since the userscript has no side panel).
-  Acceptance: opt-in. Watched titles, channels and dates go into a capped local index that backup, export and Clear data include, and that stays in memory in a private window. Words are split with `Intl.Segmenter`, as `extension/features/local-summary/index.js:85` already does, so Japanese and Chinese titles match. A search finds a past video by words from its title. A storage size test pins the cap.
-  Complexity: M
-
 - [ ] P2: Check four breakages rivals shipped against Astra's versions of the same features
   Why: 2026 store reviews report these broken in rival extensions, and Astra ships all four features.
   Evidence: AMO reviews of a Shorts blocker stuck in a redirect loop (2026-12-07), a recommendations blocker that took the playlist Next and Replay buttons (2026-12-29), forced quality that never reached Shorts (2026-06-12), and volume and caption defaults that didn't stick (2026-12-14).

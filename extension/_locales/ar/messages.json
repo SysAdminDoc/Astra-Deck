@@ -5472,6 +5472,42 @@
   "feature_sbOwnRanges_desc": {
     "message": "يضيف زر [ ] إلى المشغل. اضغطه حيث يبدأ جزء تريد تخطيه ثم اضغطه مرة أخرى حيث ينتهي، وسيتخطاه هذا الفيديو من الآن فصاعدًا. تبقى نطاقاتك في هذا المتصفح، وتظهر على شريط التقدم، وتنتقل مع نسخك الاحتياطية. اضغط الزر داخل نطاق لإزالته."
   },
+  "feature_watchedTitleSearch_name": {
+    "message": "تذكر عناوين ما شاهدته"
+  },
+  "feature_watchedTitleSearch_desc": {
+    "message": "يحفظ عنوان كل فيديو تشاهده لمدة 10 ثوانٍ أو أكثر وقناته وتاريخه، لتبحث فيها من اللوحة الجانبية. يبقى في هذا المتصفح، ويحفظ حتى 2000 فيديو، ولا يُرسل شيء إلى أي مكان."
+  },
+  "spWatchedTitle": {
+    "message": "الفيديوهات التي تمت مشاهدتها"
+  },
+  "spWatchedCopy": {
+    "message": "ابحث في عناوين وقنوات الفيديوهات التي شاهدتها في هذا المتصفح."
+  },
+  "spWatchedSearchPlaceholder": {
+    "message": "كلمات من عنوان أو قناة"
+  },
+  "spWatchedSearchAria": {
+    "message": "البحث في الفيديوهات التي شاهدتها"
+  },
+  "spWatchedListAria": {
+    "message": "الفيديوهات التي تمت مشاهدتها"
+  },
+  "spWatchedCountTpl": {
+    "message": "الفيديوهات: {count}"
+  },
+  "spWatchedEmpty": {
+    "message": "تظهر هنا الفيديوهات التي تشاهدها لمدة 10 ثوانٍ أو أكثر."
+  },
+  "spWatchedNoMatch": {
+    "message": "لا يوجد فيديو شاهدته يطابق هذه الكلمات."
+  },
+  "spWatchedEmptyTitle": {
+    "message": "لم تشاهد شيئًا بعد"
+  },
+  "spWatchedNoMatchTitle": {
+    "message": "لا توجد تطابقات"
+  },
   "sbOwnRangeMarkStart": {
     "message": "تحديد بداية نطاق التخطي"
   },
