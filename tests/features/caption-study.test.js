@@ -250,6 +250,73 @@ test('the study runtime studies the track on screen and puts a Replay line butto
     assert.deepEqual(bridge.at(-1), ['clear', 'data-ytkit-want-caption-track']);
 });
 
+test('Replay line goes away on a video with no captions and comes back on one that has them', async () => {
+    const { doc, controls, video } = fakeDom();
+    let tracks = [{ languageCode: 'es', kind: '', vssId: '.es' }];
+    const runtime = createCaptionStudyRuntime({
+        document: doc,
+        window: { navigator: { language: 'es' } },
+        appState: { settings: {} },
+        getVideoId: () => 'vid12345678',
+        getMainVideoElement: () => video,
+        getCaptionTracks: async () => tracks,
+        fetchCaptionTrack: async () => ({ cues: [{ start: 1, end: 2, text: 'Hola' }] }),
+        publishBridgeAttribute() {},
+        clearBridgeAttribute() {},
+        setTimeout: () => 0,
+        clearTimeout() {},
+        t: (_key, fallback) => fallback
+    });
+    runtime.init();
+    await runtime._load();
+    assert.equal(controls.children.length, 1);
+    tracks = [];
+    await runtime._load();
+    assert.equal(controls.children.length, 0, 'nothing to replay, so no button');
+    tracks = [{ languageCode: 'es', kind: '', vssId: '.es' }];
+    await runtime._load();
+    assert.equal(controls.children.length, 1);
+    runtime.destroy();
+});
+
+test('Dual Subtitles on auto shows the language that is not on screen, even with a preferred transcript language', async () => {
+    const { doc, html, video } = fakeDom();
+    const fetched = [];
+    const runtime = createDualLanguageSubtitlesRuntime({
+        document: doc,
+        window: { navigator: { language: 'en-US' }, addEventListener() {}, removeEventListener() {} },
+        appState: { settings: { dualSubtitleLanguage: 'auto', transcriptPreferredLanguage: 'en, fr' } },
+        getVideoId: () => 'vid12345678',
+        getMainVideoElement: () => video,
+        getCaptionTracks: async () => [{ languageCode: 'ja', vssId: '.ja' }, { languageCode: 'en', vssId: '.en' }],
+        fetchCaptionTrack: async (track) => {
+            fetched.push(track.languageCode);
+            return { track, cues: [{ start: 0, end: 5, text: 'line' }] };
+        },
+        addNavigateRule() {},
+        removeNavigateRule() {},
+        injectStyle: (css) => ({ css, remove() {} }),
+        setTimeout: () => 0,
+        clearTimeout() {},
+        t: (_key, fallback) => fallback
+    });
+    runtime.init();
+    html.setAttribute('data-ytkit-caption-track', 'vid12345678|ja');
+    await runtime._load();
+    assert.equal(fetched.at(-1), 'en', 'Japanese is on screen, so English goes below it');
+
+    // The viewer switches YouTube's captions to English: the second line follows.
+    html.setAttribute('data-ytkit-caption-track', 'vid12345678|en');
+    let scheduled = 0;
+    runtime._scheduleLoad = () => { scheduled += 1; };
+    runtime._checkPrimaryLanguage();
+    assert.equal(scheduled, 1);
+    delete runtime._scheduleLoad;
+    await runtime._load();
+    assert.equal(fetched.at(-1), 'ja');
+    runtime.destroy();
+});
+
 test('Selectable Second Subtitles keeps clicks on the words from the player, and only there', async () => {
     const { doc, html, player, video } = fakeDom();
     const runtime = createDualLanguageSubtitlesRuntime({

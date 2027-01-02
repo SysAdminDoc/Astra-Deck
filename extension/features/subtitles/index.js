@@ -448,6 +448,7 @@
             _loadController: null,
             _loadToken: 0,
             _retryCount: 0,
+            _loadedPrimary: '',
             _cues: [],
             _lastCueKey: '',
             _navRule: null,
@@ -476,12 +477,24 @@
                 return publishedCaptionLanguage(doc, getVideoId?.());
             },
 
+            // What's on screen comes first: a preferred transcript language
+            // checked before it made "auto" avoid that language instead and
+            // show the on-screen track a second time.
             _primaryLanguage() {
+                const active = this._activeCaptionLanguage();
+                if (active) return active;
                 const preferred = this._settings().transcriptPreferredLanguage;
-                if (preferred && preferred !== 'auto') return preferred;
-                return this._activeCaptionLanguage()
-                    || win?.navigator?.language
+                if (preferred && preferred !== 'auto') return parsePreferredLanguageList(preferred)[0] || '';
+                return win?.navigator?.language
                     || (typeof navigator !== 'undefined' ? navigator.language : '');
+            },
+
+            // The viewer picked another caption track, or the page published
+            // it after the first load: "auto" picks its second track again.
+            _checkPrimaryLanguage() {
+                if (this._loadTimer || (this._settings().dualSubtitleLanguage || 'auto') !== 'auto') return;
+                const active = normaliseLanguageCode(this._activeCaptionLanguage());
+                if (active && active !== this._loadedPrimary) this._resetForNavigation();
             },
 
             _playerResponse() {
@@ -545,7 +558,10 @@
                 if (this._video === video) return true;
                 this._detachVideo();
                 this._video = video;
-                this._timeHandler = () => this._renderCue();
+                this._timeHandler = () => {
+                    this._checkPrimaryLanguage();
+                    if (this._video) this._renderCue();
+                };
                 for (const eventName of ['timeupdate', 'seeking', 'seeked', 'loadedmetadata', 'durationchange']) {
                     video.addEventListener(eventName, this._timeHandler);
                 }
@@ -665,6 +681,7 @@
                 }
 
                 const settings = this._settings();
+                this._loadedPrimary = normaliseLanguageCode(this._activeCaptionLanguage());
                 const track = pickSecondaryCaptionTrack(
                     tracks,
                     settings.dualSubtitleLanguage || 'auto',
@@ -1072,6 +1089,8 @@
             _button: null,
             _injectTimer: null,
             _injectTries: 0,
+            _loadTimer: null,
+            _attachTries: 0,
 
             _player() { return doc?.querySelector?.('#movie_player') || null; },
 
@@ -1135,17 +1154,30 @@
                 const stale = () => !this._started || token !== this._loadToken || controller.signal.aborted
                     || String(getVideoId() || '') !== videoId;
                 this._controller?.setLines([]);
-                if (!videoId || !this._attach()) return;
+                if (!videoId) return;
+                if (!this._attach()) {
+                    // The player can mount its video after the page moves.
+                    if (this._attachTries < 5 && !this._loadTimer) {
+                        this._attachTries += 1;
+                        this._loadTimer = setTimer(() => {
+                            this._loadTimer = null;
+                            this._load();
+                        }, 1000);
+                    }
+                    return;
+                }
+                this._attachTries = 0;
                 let lines = [];
                 try {
                     const tracks = await getCaptionTracks(videoId, { signal: controller.signal });
                     if (stale()) return;
                     const { track, language } = this._pickTrack(Array.isArray(tracks) ? tracks : []);
-                    if (!track) return;
-                    const result = await fetchCaptionTrack(track, tracks, { signal: controller.signal });
-                    if (stale()) return;
-                    lines = buildStudyLines(result?.cues);
-                    this._language = language;
+                    if (track) {
+                        const result = await fetchCaptionTrack(track, tracks, { signal: controller.signal });
+                        if (stale()) return;
+                        lines = buildStudyLines(result?.cues);
+                        this._language = language;
+                    }
                 } catch (_) {
                     // reason: a video without captions has nothing to pause on
                     lines = [];
@@ -1154,7 +1186,17 @@
                 if (this._loadController === controller) this._loadController = null;
                 this._attach();
                 this._controller?.setLines(lines);
-                this._injectButton();
+                // No lines, nothing to replay: the button goes until a video has some.
+                if (lines.length) this._injectButton();
+                else this._removeButton();
+            },
+
+            _removeButton() {
+                if (this._injectTimer) clearTimer(this._injectTimer);
+                this._injectTimer = null;
+                this._injectTries = 0;
+                this._button?.remove?.();
+                this._button = null;
             },
 
             _injectButton() {
@@ -1210,6 +1252,9 @@
                 this._loadController?.abort();
                 this._loadController = null;
                 this._loadToken += 1;
+                if (this._loadTimer) clearTimer(this._loadTimer);
+                this._loadTimer = null;
+                this._attachTries = 0;
                 this._language = '';
                 this._controller?.setLines([]);
                 this._detach();
@@ -1247,15 +1292,14 @@
                 this._loadController?.abort();
                 this._loadController = null;
                 this._loadToken += 1;
-                if (this._injectTimer) clearTimer(this._injectTimer);
-                this._injectTimer = null;
+                if (this._loadTimer) clearTimer(this._loadTimer);
+                this._loadTimer = null;
                 removeNavigateRule(this.id);
                 releaseCaptionTrack(this.id, clearBridgeAttribute);
                 this._controller?.destroy();
                 this._controller = null;
                 this._detach();
-                this._button?.remove?.();
-                this._button = null;
+                this._removeButton();
             }
         };
         return runtime;

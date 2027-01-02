@@ -245,6 +245,10 @@
                 if (!text) return;
                 if (!this._last || this._last.text !== text || this._last.videoId !== getVideoId()) {
                     this._last = { text, since: time, seen: time, second: readSecondLine(player), videoId: getVideoId() };
+                } else if (time < this._last.since || time - this._last.seen > RECENT_LINE_SECONDS) {
+                    // Seeking back into the line (Replay line does), or meeting
+                    // the same words later on, shows it again from here.
+                    this._last = { ...this._last, since: time, seen: time, second: readSecondLine(player) || this._last.second };
                 } else {
                     this._last.seen = time;
                     this._last.second = readSecondLine(player) || this._last.second;

@@ -192,6 +192,19 @@ test('with no caption line, or one long gone, nothing is saved and the toast say
     p.feature.destroy();
 });
 
+test('a line seeked back into, as Replay line does, is saved from where it shows again', () => {
+    const p = page();
+    p.feature.init();
+    p.video.currentTime = 11.5;
+    p.video.listeners.timeupdate();
+    p.video.currentTime = 10;
+    const card = p.feature.save();
+    assert.ok(card, 'the line on screen is saved');
+    assert.equal(card.front, 'Buenos días');
+    assert.equal(card.time, 10);
+    p.feature.destroy();
+});
+
 test('Export writes the CSV and the ZIP, and Delete saved cards can be undone', () => {
     const p = page();
     p.feature.init();

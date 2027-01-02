@@ -14,7 +14,6 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Local Summary reads as much of a long video as Chrome's on-device model can hold. When the captions are longer than that, it summarizes them in up to six parts and then sums up the parts, showing which part it's on. Closing the dialog stops it between parts. Browsers that don't report how much the model holds keep the 4,000-character sample from before.
 - When the on-device model still turns the captions down as too long, the key lines you get say so.
 - Black Screen Before a Reminder, under Digital Wellbeing, fades the screen to black for two seconds before a break or limit reminder shows its text. With Reduced Motion on it cuts straight to black. The idea comes from a 2026 study where a plain black screen was the cue people most wanted to keep using.
-- A subscription group can be marked as one creator in its Edit Channels panel, for someone with a main channel, a clips channel and a VOD channel. Its videos then show the group's name in place of each channel's own, and the Group Digest counts the group as one creator. The link still opens the channel the video came from. The mark travels with JSON and OPML exports. Grayjay users asked for this.
 
 ### Fixed
 
@@ -26,6 +25,9 @@ All notable changes to Astra Deck are documented here. Versions are listed newes
 - Export CSV and Export JSON in the Workbench wrote every loaded row, not the matches the filters and sort showed. They export the matches now.
 - Going from Watch Later to another playlist left the Workbench open, scanning and exporting that playlist's rows. The Remove Watched button could stay behind too, and pressing it there removed watched videos from the other playlist. Both go away when you leave Watch Later.
 - Remove matched in the Workbench skipped videos whose rows YouTube redrew during the run, and showed a green toast even when some couldn't be removed. It finds those rows again, and the toast says how many failed.
+- Dual Subtitles on Auto could show the same language as the captions on screen when a preferred transcript language was set. It picks one that isn't on screen now, and follows along when you switch YouTube's captions mid-video.
+- Caption Study Mode didn't start on a video whose player loaded late, and its Replay line button stayed on videos with no captions, where it did nothing. It waits for the player, and the button shows only when there's a line to replay.
+- Save line in Study Cards turned down the line on screen after you seeked back into it, Replay line included. It saves it now, linked to the point you went back to.
 - A regex filter that repeats a backreference, like `(.+)\1+$`, could spend half a second on one long comment or chat message. Filters shaped like that are refused when you enter them, and a backreference counts toward the existing limit on open-ended repeats.
 
 ### Changed
