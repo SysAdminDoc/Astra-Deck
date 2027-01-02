@@ -253,11 +253,12 @@ test('the study runtime studies the track on screen and puts a Replay line butto
 test('Replay line goes away on a video with no captions and comes back on one that has them', async () => {
     const { doc, controls, video } = fakeDom();
     let tracks = [{ languageCode: 'es', kind: '', vssId: '.es' }];
+    let videoId = 'vid12345678';
     const runtime = createCaptionStudyRuntime({
         document: doc,
         window: { navigator: { language: 'es' } },
         appState: { settings: {} },
-        getVideoId: () => 'vid12345678',
+        getVideoId: () => videoId,
         getMainVideoElement: () => video,
         getCaptionTracks: async () => tracks,
         fetchCaptionTrack: async () => ({ cues: [{ start: 1, end: 2, text: 'Hola' }] }),
@@ -276,6 +277,9 @@ test('Replay line goes away on a video with no captions and comes back on one th
     tracks = [{ languageCode: 'es', kind: '', vssId: '.es' }];
     await runtime._load();
     assert.equal(controls.children.length, 1);
+    videoId = '';
+    await runtime._load();
+    assert.equal(controls.children.length, 0, 'off a watch page the miniplayer gets no Replay line button');
     runtime.destroy();
 });
 
@@ -311,6 +315,15 @@ test('Dual Subtitles on auto shows the language that is not on screen, even with
     runtime._scheduleLoad = () => { scheduled += 1; };
     runtime._checkPrimaryLanguage();
     assert.equal(scheduled, 1);
+    assert.equal(runtime._video, video, 'the video stays attached, so a reload that finds nothing still hears the next switch');
+    runtime._checkPrimaryLanguage();
+    assert.equal(scheduled, 1, 'the same switch reloads once');
+    html.setAttribute('data-ytkit-caption-track', 'vid12345678|fr');
+    runtime._loadController = new AbortController();
+    runtime._checkPrimaryLanguage();
+    assert.equal(scheduled, 1, 'a load in flight is left to finish');
+    runtime._loadController = null;
+    html.setAttribute('data-ytkit-caption-track', 'vid12345678|en');
     delete runtime._scheduleLoad;
     await runtime._load();
     assert.equal(fetched.at(-1), 'ja');

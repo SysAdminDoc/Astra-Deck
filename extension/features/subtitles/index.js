@@ -492,9 +492,18 @@
             // The viewer picked another caption track, or the page published
             // it after the first load: "auto" picks its second track again.
             _checkPrimaryLanguage() {
-                if (this._loadTimer || (this._settings().dualSubtitleLanguage || 'auto') !== 'auto') return;
+                if (this._loadTimer || this._loadController) return;
+                if ((this._settings().dualSubtitleLanguage || 'auto') !== 'auto') return;
                 const active = normaliseLanguageCode(this._activeCaptionLanguage());
-                if (active && active !== this._loadedPrimary) this._resetForNavigation();
+                if (!active || active === this._loadedPrimary) return;
+                this._loadToken += 1;
+                this._retryCount = 0;
+                this._loadedPrimary = active;
+                this._cues = [];
+                this._removeOverlay();
+                // The video stays attached: a reload that finds no second
+                // track still has to notice the viewer's next switch.
+                this._scheduleLoad(450);
             },
 
             _playerResponse() {
@@ -739,6 +748,7 @@
                 this._loadController = null;
                 this._loadToken += 1;
                 this._retryCount = 0;
+                this._loadedPrimary = '';
                 this._cues = [];
                 this._removeOverlay();
                 this._detachVideo();
@@ -820,6 +830,7 @@
                 this._removeOverlay();
                 this._detachVideo();
                 this._cues = [];
+                this._loadedPrimary = '';
                 this._styleEl?.remove?.();
                 this._styleEl = null;
             }
@@ -1154,7 +1165,12 @@
                 const stale = () => !this._started || token !== this._loadToken || controller.signal.aborted
                     || String(getVideoId() || '') !== videoId;
                 this._controller?.setLines([]);
-                if (!videoId) return;
+                if (!videoId) {
+                    // Off a watch page the miniplayer keeps the control bar;
+                    // a Replay line button there would replay nothing.
+                    this._removeButton();
+                    return;
+                }
                 if (!this._attach()) {
                     // The player can mount its video after the page moves.
                     if (this._attachTries < 5 && !this._loadTimer) {
