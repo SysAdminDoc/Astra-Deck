@@ -130,6 +130,21 @@ test('Space still presses a focused button, and held Ctrl, Alt or Meta is never 
     assert.equal(page.press('k', { target: player, isComposing: true }), true);
 });
 
+test('arrows, Home and End still move through menus, tabs and sliders', () => {
+    const page = openPage('seekArrows,volumeArrows,homeEnd,k');
+    const inside = (role) => ({ tagName: 'DIV', closest: (list) => (list.includes(`[role="${role}"]`) ? {} : null) });
+    // YouTube's player settings menu, and a tab list in Astra's own panel.
+    assert.equal(page.press('ArrowDown', { target: inside('menuitem') }), true);
+    assert.equal(page.press('ArrowUp', { target: inside('menu') }), true);
+    assert.equal(page.press('ArrowRight', { target: inside('tab') }), true);
+    assert.equal(page.press('End', { target: inside('listbox') }), true);
+    assert.equal(page.press('ArrowLeft', { target: inside('slider') }), true);
+    // On the player itself they stay off, and a letter in a menu is still YouTube's.
+    assert.equal(page.press('ArrowDown', { target: player }), false);
+    assert.equal(page.press('Home', { target: player }), false);
+    assert.equal(page.press('k', { target: inside('menuitem') }), false);
+});
+
 test('Shift+N and Shift+P go by their own row, and the filter follows the setting live', () => {
     const page = openPage();
     assert.equal(page.press('N', { target: player, shiftKey: true }), true, 'nothing is off yet');

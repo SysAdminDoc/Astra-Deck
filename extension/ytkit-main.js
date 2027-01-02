@@ -2290,7 +2290,8 @@
     // listener goes on window in the capture phase at document start, so it
     // runs before every key listener YouTube adds, and stops a keydown (and
     // its keyup) for a row that's off. Nothing typed into a field, nothing with
-    // Ctrl, Alt or Meta, and no Space on a focused control is touched.
+    // Ctrl, Alt or Meta, no Space on a focused control, and no arrow, Home or
+    // End inside a menu, tab list, listbox or slider is touched.
 (function() {
     'use strict';
     if (typeof window === 'undefined' || typeof document === 'undefined' || !document.documentElement) return;
@@ -2300,6 +2301,13 @@
     var PRESSABLE = 'button, a[href], summary, [role="button"], [role="link"], [role="menuitem"], '
         + '[role="menuitemcheckbox"], [role="menuitemradio"], [role="checkbox"], [role="switch"], '
         + '[role="tab"], [role="option"], [role="radio"]';
+    // Arrows, Home and End move focus or a value inside these, so a press there
+    // is the widget's: YouTube's settings menu and Astra's own menus and tabs.
+    var NAVIGABLE = '[role="menu"], [role="menubar"], [role="menuitem"], [role="menuitemcheckbox"], '
+        + '[role="menuitemradio"], [role="listbox"], [role="option"], [role="tablist"], [role="tab"], '
+        + '[role="radiogroup"], [role="radio"], [role="tree"], [role="treeitem"], [role="grid"], '
+        + '[role="gridcell"], [role="slider"], [role="spinbutton"], [role="scrollbar"]';
+    var NAVIGATION_ROWS = { seekArrows: true, volumeArrows: true, homeEnd: true };
     var off = {};
     var anyOff = false;
 
@@ -2331,7 +2339,9 @@
         var path = typeof event.composedPath === 'function' ? event.composedPath() : null;
         var target = (path && path[0]) || event.target;
         if (typedInto(target)) return;
-        if (row === 'space' && target && typeof target.closest === 'function' && target.closest(PRESSABLE)) return;
+        var canClose = target && typeof target.closest === 'function';
+        if (row === 'space' && canClose && target.closest(PRESSABLE)) return;
+        if (NAVIGATION_ROWS[row] && canClose && target.closest(NAVIGABLE)) return;
         event.stopImmediatePropagation();
     }
 

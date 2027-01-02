@@ -9,8 +9,8 @@
  * phase at document start so it runs before every listener YouTube adds. This
  * module only publishes which rows are off, as a comma list in
  * data-ytkit-youtube-keys-off. Keys typed into a field, any key held with
- * Ctrl, Alt or Meta, and Space on a focused button or link go through as
- * before.
+ * Ctrl, Alt or Meta, Space on a focused button or link, and arrows, Home
+ * and End inside a menu, tab list, listbox or slider go through as before.
  *
  * The idea comes from Youtube Keystrokes Blocker by Life Experimentalist
  * (https://github.com/Life-Experimentalist/Youtube-Keystrokes-Blocker).
